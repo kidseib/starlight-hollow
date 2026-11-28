@@ -3,11 +3,12 @@
 Build notes, newest first. Player-facing changes only; the development detail lives in
 `DEVELOPMENT_LOG.md` and `docs/ITERATIONS.md`.
 
-## Android test build — 0.1.5-beta.3 (2026-11-28)
+## 0.1.5-beta.3 — clearer steps and fresh choices (2026-11-28)
 
 - The goal speaker now asks Pip for a useful next step. He can point to an arch, sign, world gate or Starberry and speak what to do there; gentle hints also arrive when a child wanders without finding an activity.
 - A wrong answer gets a short feedback pause. After three wrong choices, sign pads and world-gate stones move to new places and all choices wake again. Pip changes the hint, and earned pattern-lift steps remain lit.
-- The goal speaker has a larger touch target on Android. This is a debug-signed, side-by-side test app (`com.starlighthollow.game.test`); it keeps a separate save from the published game. Real-device behavior still needs playtesting.
+- The goal speaker has a larger touch target on Android. The shared game changes also ship in the Windows build; Windows uses its installed speech voice, while Android uses the native offline voice plugin and fixed render buffer.
+- The Android APK is a debug-signed, side-by-side test app (`com.starlighthollow.game.test`) with a separate save from the earlier published app. The Windows package is unsigned. Both still need real-device playtesting.
 
 ## Android test build — 0.1.5-beta.2 (2026-11-28)
 
