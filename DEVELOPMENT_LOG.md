@@ -5,6 +5,30 @@ long-form narrative is in `docs/ITERATIONS.md`; player-facing notes are in `CHAN
 
 ---
 
+## Iteration 33 — a clearer path and fresh choices after three misses (unreleased)
+
+**Reported:** a young child has trouble knowing where to go, and wrong puzzle zaps feel repeatable without changing the question.
+
+**Changed:** the goal speaker now gives contextual help: a nearby active sign repeats its prompt; a nearby world puzzle repeats its instruction or a hint; otherwise Pip points toward a Starberry, the nearest unsolved sign, a meadow arch or an unsolved island gate and says what to do. Pip's automatic nudge also reaches children who keep walking, after a longer quiet interval. Hidden keepsakes remain unmarked.
+
+Both learning signs and all six world puzzles now pause briefly after a wrong answer, so rapid zaps during feedback do not count. After the **third wrong choice** in a round, every choice moves to a different existing slot, all choices wake again, and the next round begins with a more helpful line. A sign's total miss count still feeds its learning record; the Pattern Peaks lift keeps every step already earned. Memory signs replay their sequence after the shuffle. The right answer is always available, and no save key changes.
+
+**Checked:** 115 Node tests pass, including choice-slot derangement, sign retry lock/reshuffle, world-puzzle retry lock and preserved pattern progress, and context-sensitive help. Vite build, Capacitor sync and Android debug APK compilation pass. The side-by-side test package is `com.starlighthollow.game.test`, versionCode 3; the APK archive validates. Visual/child-device play remains unverified here because the Cloud preview gateway did not open and no Android device is attached.
+
+---
+
+## Iteration 32 — Android display stability and audible objectives (unreleased)
+
+**Reported on a physical Android device:** the picture flickers intermittently, and the game lacks useful sound and spoken objectives. There is no device model, Android version or logcat capture yet, so the rendering cause is a code-based hypothesis rather than a confirmed diagnosis.
+
+**Changed:** Android now holds its WebGL drawing buffer at a fixed 1.25 pixel ratio instead of reallocating it during the resolution governor's steps. Resizes settle for 180 ms, and the WebView and window backgrounds match the game's dark canvas backing to avoid a bright flash if a surface is briefly exposed. Other platforms keep adaptive resolution. Web Audio resumes after a real tap and does not queue music while suspended. Each zone gets a quiet procedural ambience, and the pause screen has a sound-and-voice check.
+
+**Narration:** a small Capacitor plugin chooses the best installed **offline English** Android TextToSpeech voice. Pip now speaks the current objective on arriving in a world; the goal chip's speaker button repeats it at any time. The opening instructions describe touch controls on touch devices. Music ducks while Pip speaks. If the device has no offline English voice, captions remain and a hint asks a grown-up to install one. Android 11+ package visibility declares the TTS service query.
+
+**Checked:** 109 Node tests pass, Vite build succeeds, Capacitor sync succeeds, and Gradle compiles a debug APK with the native plugin. The test APK uses a separate `.test` application ID, so it can be installed beside the published beta without replacing its save. The APK has not yet been installed or played on the reported phone, so neither the flicker fix nor the sound output is confirmed there. Android voice quality still depends on which offline voice the device has installed; studio-recorded narration remains a separate content task.
+
+---
+
 ## Iteration 31 — Frame budget, a real Android target, and a publishable beta (2026-11-28)
 
 **Chosen because** the request for this iteration was explicit: spend it on the engine and frame rate,

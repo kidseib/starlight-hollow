@@ -40,6 +40,10 @@ those chunks (`python3 - <<'PY'` … base64 split into 20000-character files, so
   `src/engine/renderQuality.js`; `window.__starlight.perf` exposes draw calls, triangles, FPS and the
   current ratio for measurements.
 
+- **Android display and speech.** Android uses a fixed 1.25 WebGL pixel ratio and a dark WebView/window backing after a physical-device flicker report. Retest on hardware before restoring live drawing-buffer reallocations. `StarlightVoicePlugin.java` selects an installed offline English Android TTS voice; `src/engine/voice.js` uses its completion callback for dialogue chains. Keep captions and the no-voice hint working if an offline voice is unavailable. `_updateGoal` owns both the HUD label and the spoken objective; the goal speaker button is the touch replay path.
+
+- **Child guidance and retries.** `Game.speakObjective` turns the goal speaker into contextual help and may point Pip at a main-path target; never point it at hidden keepsakes. Sign and world-puzzle choices move to different existing slots after three wrong answers in a round (`reshuffledSlots`), with a short retry lock to stop rapid zaps. Keep the right choice available, preserve the Pattern Peaks lift's earned steps, and keep total misses for the per-subject learning record. A shuffle is session-only and needs no save key.
+
 - Keep the child's experience forgiving: wrong answers never lose progress, hints arrive by
   themselves, and every activity is understandable from pictures plus speech.
 - Use the existing station, audio, voice and save systems instead of parallel ones.

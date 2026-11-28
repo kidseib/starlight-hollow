@@ -25,6 +25,7 @@ import {
   puzzleSkill,
 } from '../src/game/worldPuzzles.js';
 import { writeSave, loadSave } from '../src/engine/save.js';
+import { Game } from '../src/game/game.js';
 
 let store;
 test.beforeEach(() => {
@@ -208,6 +209,48 @@ test('answering is exact, and lines are written for the puzzle in hand', () => {
     assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding/);
   }
   assert.equal(isCorrect(puzzleFor('invented'), 'moss'), false);
+});
+
+test('three wrong world stones reshuffle without losing a pattern step or allowing rapid zaps', () => {
+  const def = puzzleFor('peaks-lift');
+  const spoken = [];
+  let shuffles = 0;
+  const stones = Object.fromEntries(['sun', 'leaf'].map((id) => [id, {
+    id, state: 'active', setState(state) { this.state = state; },
+  }]));
+  const site = {
+    setStateFor(id, state) { stones[id]?.setState(state); },
+    shuffleChoices() {
+      shuffles++;
+      Object.values(stones).forEach((stone) => stone.setState('active'));
+    },
+  };
+  const game = Object.assign(Object.create(Game.prototype), {
+    puzzleMisses: new Map(),
+    puzzleRoundMisses: new Map(),
+    puzzleRetryLock: new Map(),
+    puzzleRetryEpoch: new Map(),
+    puzzleProgress: new Map([[def.id, 1]]),
+    solvedPuzzles: new Set(),
+    timers: [],
+    audio: { wrong() {}, whoosh() {} },
+    hud: { showFeedback() {}, showBubble() {} },
+    voice: { say(line) { spoken.push(line); } },
+    _puzzleLevel: () => 'normal',
+  });
+  for (let i = 0; i < 3; i++) {
+    const stone = i === 0 ? stones.sun : stones.leaf;
+    assert.equal(game._answerPuzzle(def, site, stone), false);
+    assert.equal(game._answerPuzzle(def, site, stone), false, 'another zap during feedback is ignored');
+    assert.equal(game.puzzleMisses.get(def.id), i + 1);
+    game.timers.find((timer) => timer.t === 0.7).fn();
+    game.timers.length = 0;
+    game.puzzleRetryLock.set(def.id, 0);
+  }
+  assert.equal(shuffles, 1);
+  assert.equal(game.puzzleRoundMisses.get(def.id), 0);
+  assert.equal(game.puzzleProgress.get(def.id), 1, 'earned pattern progress survives the shuffle');
+  assert.match(spoken[2], /stones are moving/i);
 });
 
 test('junk saves cannot invent a solved puzzle, and solved ids are kept once', () => {

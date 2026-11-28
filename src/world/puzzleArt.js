@@ -11,7 +11,8 @@
 import * as THREE from 'three';
 import { glyphTexture, makeSprite } from './textures.js';
 import { mergeStatic } from './staticMerge.js';
-import { mulberry32 } from '../engine/utils.js';
+import { mulberry32, lerp, smoothstep } from '../engine/utils.js';
+import { reshuffledSlots } from '../game/choiceShuffle.js';
 
 const _tmpVec = new THREE.Vector3();
 
@@ -101,6 +102,15 @@ function buildChoiceStone(choice, accent) {
     shake: 0,
     pop: 0,
     accent,
+    slotPosition: null,
+    moveFrom: null,
+    moveTime: 1,
+    moveTo(position) {
+      this.moveFrom = this.group.position.clone();
+      this.slotPosition.copy(position);
+      this.baseY = position.y;
+      this.moveTime = 0;
+    },
     setState(next) {
       if (this.state === next) return;
       this.state = next;
@@ -117,6 +127,15 @@ function buildChoiceStone(choice, accent) {
     },
     update(dt, time, camera, calm) {
       const g = this.group;
+      if (this.moveTime < 1 && this.moveFrom) {
+        this.moveTime = Math.min(1, this.moveTime + dt / 0.7);
+        const t = smoothstep(0, 1, this.moveTime);
+        g.position.x = lerp(this.moveFrom.x, this.slotPosition.x, t);
+        g.position.z = lerp(this.moveFrom.z, this.slotPosition.z, t);
+        g.position.y = lerp(this.moveFrom.y, this.baseY, t) + (calm ? 0 : Math.sin(t * Math.PI) * 0.22);
+      } else if (this.slotPosition) {
+        g.position.set(this.slotPosition.x, this.baseY, this.slotPosition.z);
+      }
       if (camera) {
         // g.position is island-local; the camera is in world space. Use the
         // true world position or the stone faces the wrong way.
@@ -129,7 +148,7 @@ function buildChoiceStone(choice, accent) {
       const bob = awake && !calm ? Math.sin(time * 1.6 + g.position.x) * 0.035 : 0;
       this.pop = Math.max(0, this.pop - dt * 2);
       g.scale.setScalar(targetScale + this.pop * 0.06);
-      g.position.y = this.baseY + bob;
+      g.position.y += bob;
       if (this.shake > 0) {
         this.shake = Math.max(0, this.shake - dt * 1.8);
         g.rotation.z = Math.sin(time * 40) * this.shake * 0.06;
@@ -1089,6 +1108,7 @@ export function buildPuzzleSite(island, def) {
     const y = island.heightAtLocal(choice.at.x, choice.at.z);
     stone.group.position.set(choice.at.x, y, choice.at.z);
     stone.baseY = y;
+    stone.slotPosition = stone.group.position.clone();
     site.add(stone.group);
     choices.push(stone);
   }
@@ -1124,6 +1144,13 @@ export function buildPuzzleSite(island, def) {
     setStateFor(id, state) {
       const stone = choices.find((c) => c.id === id);
       if (stone) stone.setState(state);
+    },
+    shuffleChoices(rng = Math.random) {
+      const slots = reshuffledSlots(choices.map((stone) => stone.slotPosition.clone()), rng);
+      choices.forEach((stone, index) => {
+        stone.moveTo(slots[index]);
+        stone.setState('active');
+      });
     },
     applyStep(count) {
       if (mechanism.applyStep) mechanism.applyStep(count);

@@ -56,11 +56,13 @@ bubble, wrong answers flash the pad + "Try again!" + repeat + hint after ~2.7 s,
 solve the plinth (⭐ marker), burst sparkles and award 6 sparkles. Pads use a yaw-only billboard so
 they are always readable.
 
-Gentle second chances: after two misses on a `pick` or `pattern` sign, one wrong choice dims to a
-quiet grey (`pad.state === 'dim'`, no aim assist, no glow) and "Easier now!" appears; each further
-miss removes one more, never below two choices and never the answer. `sequence` and `memory` signs
-keep every pad because their order is the puzzle. Leaving the sign (18 m) and returning restores
-all choices and the attempts counter.
+Gentle second chances: wrong zaps pause briefly so rapid repeat fire cannot count as multiple tries.
+Depending on the subject difficulty, a wrong choice on a `pick` or `pattern` sign may dim to a
+quiet grey (`pad.state === 'dim'`, no aim assist, no glow). After three wrong choices, every pad
+moves to a different slot, all choices wake again, and Pip gives a fresh hint. `sequence` and
+`memory` signs keep every pad because their order matters; memory also replays its demonstration.
+Leaving the sign (18 m) and returning restores all choices and the round's miss count. Total misses
+still count toward the learning record.
 
 ### World puzzles (knowledge that moves the place)
 
@@ -77,8 +79,9 @@ Rules live in `src/game/worldPuzzles.js`; the art in `src/world/puzzleArt.js`; a
 retrying and saving stay in `game.js` and reuse the Starbolt, aim assist, `R` repeat, speech bubble,
 voice, feedback, `recordAttempt` and the per-subject difficulty. Each has a 15 m aim range, 8 sparkles,
 one sound, one line and a permanent saved state (`puzzles`). Wrong choices never punish: the stone
-flickers, the hint repeats, and after 1/2/3 misses (stretch/normal/gentle) the wrong stones dim one by
-one, never the answer. Plaques billboard and are readable from the approach; solved sites stay changed
+flickers and the hint repeats. Rapid repeat zaps are ignored during feedback; difficulty may dim wrong
+stones, and after three misses every stone moves to a different slot and reactivates. Earned pattern
+steps remain lit. Plaques billboard and are readable from the approach; solved sites stay changed
 and silent. Instructions are deliberately explicit about *what to do*, but the counting puzzle never
 speaks the number and the sound puzzle never names the animal until the hint.
 

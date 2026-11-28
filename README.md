@@ -11,7 +11,7 @@ No timers. No lives. No wrong-answer punishment. Everything a child meets is spo
 [Progress review](docs/REVIEW.md) ·
 [Report feedback](https://github.com/kidseib/starlight-hollow/issues/new)
 
-> **Status:** the **0.1.5 beta** ships Windows x64 and an Android sideload APK. Six themed islands now each carry a knowledge gate that changes the place itself; the engine batches static scenery, detaches far islands and adapts resolution to hold a steadier frame. The Android build is debug-signed and has not run on a physical device yet. See [Roadmap and status](#roadmap-and-status).
+> **Status:** the public **0.1.5-beta.1** ships Windows x64 and an Android sideload APK. The **0.1.5-beta.3 Android test build** adds native offline speech, display/audio fixes, clearer spoken directions and fresh choice positions after three wrong answers. The test app uses a separate package and save. Flicker, voice quality and child usability still need a real-device retest. See [Roadmap and status](#roadmap-and-status).
 
 ## Why it feels different
 
@@ -86,7 +86,7 @@ Aiming is assisted on every device, and the suction cone is deliberately wide. C
 
 **Next, in priority order:** test the APK on a real Android phone/tablet and the Windows build on a real PC (audio, controller, save/reopen); publish the source that matches these builds; replace the debug APK with a signed release/AAB; local two-player co-op; child profiles and a fuller grown-up dashboard; telling-time and measurement activities; richer creature behaviour and character voice.
 
-**Known limits:** the voice is the operating system's speech synthesis, so pronunciation warmth varies by machine; the Android APK is debug-signed and sideload-only; Android and controller hardware have not been tested; islands are compact and some asset families repeat. The cloud test browser renders in software, so the draw-call and triangle counts — not its FPS readout — are the performance evidence.
+**Known limits:** voice quality depends on the installed speech voice; the Android APK is debug-signed and sideload-only; the reported Android flicker and audio problems still need a retest with the new build; controller hardware has not been tested; islands are compact and some asset families repeat. The cloud test browser renders in software, so the draw-call and triangle counts — not its FPS readout — are the performance evidence.
 
 ## Build from source
 
@@ -101,7 +101,7 @@ npm run dev
 ```
 
 ```bash
-node --test tests/*.test.js   # 106 tests: saves, progression, signs, tools, gates, puzzles, performance
+node --test tests/*.test.js   # saves, progression, signs, tools, gates, puzzles, voice, performance
 npm run build                 # production web bundle
 npm run build:windows         # Windows: portable EXE, installer and ZIP in artifacts/
 npx cap sync android          # copy dist into the Android project
@@ -116,7 +116,7 @@ cd android && ./gradlew assembleDebug   # Android: app-debug.apk (debug-signed)
 | Android app | Capacitor 7 WebView shell, Android SDK 35, landscape immersive activity |
 | Renderer budget | Static mesh batching, far-island detachment, adaptive resolution (`src/world/staticMerge.js`, `src/engine/renderQuality.js`) |
 | Art and sound | Original procedural geometry, canvas-drawn signs, synthesised music and effects |
-| Font and speech | Bundled Fredoka font; speech through the OS Web Speech API |
+| Font and speech | Bundled Fredoka font; native offline Android TTS or the OS Web Speech API elsewhere |
 | Save data | Local storage with a previous-checkpoint fallback |
 
 Three.js (MIT) and Fredoka (SIL Open Font License) are used under their licenses; their texts ship with the Windows app.

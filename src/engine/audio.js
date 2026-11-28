@@ -14,7 +14,8 @@ const ZONE_MUSIC = {
 };
 
 export class GameAudio {
-  constructor() {
+  constructor({ nativeAndroid = false } = {}) {
+    this.nativeAndroid = nativeAndroid;
     this.ctx = null;
     this.muted = false;
     this.zone = 'meadow';
@@ -23,6 +24,8 @@ export class GameAudio {
     this.stepLength = 0.46;
     this.musicPlaying = true;
     this.listenerPos = null;
+    this.speechActive = false;
+    this.ambientClock = 5;
   }
 
   init() {
@@ -31,15 +34,15 @@ export class GameAudio {
     if (!AC) return;
     this.ctx = new AC();
     this.master = this.ctx.createGain();
-    this.master.gain.value = 0.5;
+    this.master.gain.value = this.nativeAndroid ? 0.55 : 0.5;
     this.master.connect(this.ctx.destination);
 
     this.sfxBus = this.ctx.createGain();
-    this.sfxBus.gain.value = 0.55;
+    this.sfxBus.gain.value = this.nativeAndroid ? 0.68 : 0.55;
     this.sfxBus.connect(this.master);
 
     this.musicBus = this.ctx.createGain();
-    this.musicBus.gain.value = 0.22;
+    this.musicBus.gain.value = this.nativeAndroid ? 0.32 : 0.22;
     this.musicBus.connect(this.master);
 
     // A soft echo keeps the bells sounding spacious and magical.
@@ -61,12 +64,20 @@ export class GameAudio {
   }
 
   resume() {
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    if (!this.ctx || this.ctx.state === 'running') return Promise.resolve();
+    return this.ctx.resume().catch(() => {});
+  }
+
+  setSpeechActive(active) {
+    this.speechActive = !!active;
+    if (!this.ctx || !this.musicBus) return;
+    const target = active ? 0.055 : (this.nativeAndroid ? 0.32 : 0.22);
+    this.musicBus.gain.setTargetAtTime(target, this.ctx.currentTime, 0.12);
   }
 
   setMuted(muted) {
     this.muted = muted;
-    if (this.master) this.master.gain.value = muted ? 0 : 0.5;
+    if (this.master) this.master.gain.value = muted ? 0 : (this.nativeAndroid ? 0.55 : 0.5);
   }
 
   setZone(zoneId) {
@@ -74,12 +85,13 @@ export class GameAudio {
     this.zone = zoneId;
     this.musicStep = 0;
     this.musicClock = 0;
+    this.ambientClock = 4;
   }
 
   // ---- primitives ----------------------------------------------------------
 
   tone({ freq = 440, to = null, type = 'sine', dur = 0.18, gain = 0.2, at = 0, attack = 0.006, bus = 'sfx', echo = 0 }) {
-    if (!this.ctx || this.muted) return;
+    if (!this.ctx || this.ctx.state !== 'running' || this.muted) return;
     const t0 = this.ctx.currentTime + at;
     const osc = this.ctx.createOscillator();
     osc.type = type;
@@ -104,7 +116,7 @@ export class GameAudio {
   }
 
   noise({ dur = 0.2, gain = 0.16, freq = 1200, q = 1, at = 0, type = 'bandpass', bus = 'sfx' }) {
-    if (!this.ctx || this.muted) return;
+    if (!this.ctx || this.ctx.state !== 'running' || this.muted) return;
     const t0 = this.ctx.currentTime + at;
     const rate = this.ctx.sampleRate;
     const len = Math.max(32, Math.floor(rate * dur));
@@ -375,7 +387,12 @@ export class GameAudio {
   // ---- music --------------------------------------------------------------
 
   update(dt) {
-    if (!this.ctx || this.muted || !this.musicPlaying) return;
+    if (!this.ctx || this.ctx.state !== 'running' || this.muted || !this.musicPlaying) return;
+    this.ambientClock -= dt;
+    if (this.ambientClock <= 0) {
+      this.ambientClock = 7 + Math.random() * 5;
+      this.playAmbience();
+    }
     const song = ZONE_MUSIC[this.zone] || ZONE_MUSIC.meadow;
     this.musicClock += dt;
     while (this.musicClock >= this.stepLength) {
@@ -412,6 +429,31 @@ export class GameAudio {
       if (step % 4 === 2) {
         this.noise({ dur: 0.9, gain: 0.02, freq: 5200, q: 0.6, bus: 'music' });
       }
+    }
+  }
+
+  /** Quiet place-specific sounds between the melody phrases. */
+  playAmbience() {
+    switch (this.zone) {
+      case 'meadow':
+      case 'grove':
+      case 'words':
+        this.tone({ freq: 760, to: 1050, dur: 0.18, gain: 0.035, bus: 'music', echo: 0.12 });
+        this.tone({ freq: 980, to: 700, dur: 0.23, gain: 0.025, at: 0.22, bus: 'music', echo: 0.12 });
+        break;
+      case 'falls':
+      case 'cove':
+        this.noise({ dur: 1.5, gain: 0.035, freq: this.zone === 'falls' ? 950 : 420,
+          q: 0.5, type: 'lowpass', bus: 'music' });
+        break;
+      case 'peaks':
+        this.noise({ dur: 1.2, gain: 0.023, freq: 650, q: 0.5, bus: 'music' });
+        break;
+      case 'hollow':
+        this.tone({ freq: 523, to: 784, dur: 0.85, gain: 0.028, bus: 'music', echo: 0.4 });
+        break;
+      default:
+        break;
     }
   }
 }

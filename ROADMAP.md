@@ -27,7 +27,12 @@ every development iteration; `docs/GAME_DESIGN.md` tracks the current design.
    once-a-session hello.
 7. **A real-device pass** — touch and gamepad were proved with emulated pointer events and an injected
    pad. The first Android APK and Windows 0.1.5 build now exist (iteration 31), but neither has run on
-   physical hardware.
+   physical hardware in a verified pass. Iteration 32 addresses reported Android flicker and missing
+   speech with a fixed WebGL buffer and native offline TTS; retest that APK on the affected device,
+   including audio after background/resume and whether the display still flickers.
+   Iteration 33 adds contextual Pip guidance and three-miss choice reshuffles; try those with a child
+   on the same device, especially whether the help button is discoverable and the moving choices are
+   easy to track.
 8. **A real Windows playtest of the current beta** — both editions, narration with the network off,
    save and reopen, installer shortcut, uninstall. The source still has to be published to match the
    binaries.

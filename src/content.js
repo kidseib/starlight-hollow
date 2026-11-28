@@ -868,6 +868,7 @@ export const ZONE_STAR_ORDER = ['grove', 'falls', 'peaks', 'words', 'cove'];
 export const PIP_LINES = {
   intro: 'Hi there! I am Pip. The Star Tree has gone to sleep, and only five Starberries can wake it. Follow the glowing signs, and zap them with your blaster!',
   intro2: 'Walk with W A S D, look with the mouse, and hop with space. When you see a glowing sign, click to zap it!',
+  introTouch: 'Move with the thumb pad, drag to look around, and tap the glowing zap button when you see a sign. Tap the speaker by your goal to hear what to do next!',
   goal: 'Five paths leave the meadow. Each one hides a Starberry. Let us go!',
   allStars: 'You found all five Starberries! Bring them to the Star Tree in the meadow!',
   endingSoon: 'The Star Tree is waking up! Look at all those lights!',

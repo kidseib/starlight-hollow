@@ -136,6 +136,9 @@ export class Game {
     // the only state a child can lose and it costs nothing.
     this.puzzleProgress = new Map();
     this.puzzleMisses = new Map();
+    this.puzzleRoundMisses = new Map();
+    this.puzzleRetryLock = new Map();
+    this.puzzleRetryEpoch = new Map();
     this._puzzleTold = new Set();
     this.aimPuzzle = null;
     this._gateTold = new Set();
@@ -542,9 +545,13 @@ export class Game {
     this.hud.setTool?.(this.tool);
     this.whisk.setCalm(reducedMotion());
 
-    const intro = this.visited.size > 0 ? [{ text: ZONE_GREETINGS[this.currentZoneId], face: this.currentZoneId === 'meadow' ? '🌻' : '✨' }] : [
+    const touchIntro = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    const intro = this.visited.size > 0 ? [
+      { text: ZONE_GREETINGS[this.currentZoneId], face: this.currentZoneId === 'meadow' ? '🌻' : '✨' },
+      { text: this.objectiveSpeech, face: '🐣' },
+    ] : [
       { text: PIP_LINES.intro, face: '🐣' },
-      { text: PIP_LINES.intro2, face: '🐣' },
+      { text: touchIntro ? PIP_LINES.introTouch : PIP_LINES.intro2, face: '🐣' },
       { text: PIP_LINES.goal, face: '✨' },
     ];
     this._sayThen(intro);
@@ -627,8 +634,64 @@ export class Game {
       this._cancelSayChain();
       nearest.repeatPrompt();
     } else {
-      this.hud.replayBubble();
+      this.speakObjective();
     }
+  }
+
+  speakObjective() {
+    if (this.state !== 'play' || !this.objectiveSpeech) return;
+    this._cancelSayChain();
+    const active = (this.currentData?.stations ?? []).find((station) => station.active && !station.solved);
+    if (active) { active.repeatPrompt(); return; }
+
+    const zone = this.currentData?.zone;
+    const nearbyPuzzle = puzzlesInZone(this.currentZoneId).find((def) =>
+      !this.solvedPuzzles.has(def.id) && zone &&
+      Math.hypot(this.player.position.x - zone.origin.x - def.at.x,
+        this.player.position.z - zone.origin.z - def.at.z) < 20
+    );
+    if (nearbyPuzzle) {
+      const site = this.puzzleSites.get(nearbyPuzzle.id);
+      if (site) this.companion?.pointAt(site.centerWorld(), { force: true });
+      const line = (this.puzzleMisses.get(nearbyPuzzle.id) ?? 0) > 0
+        ? nearbyPuzzle.hint : nearbyPuzzle.instruction;
+      this.hud.showBubble(line, nearbyPuzzle.icon);
+      this.voice.say(line);
+      return;
+    }
+
+    let target = null;
+    let line = this.objectiveSpeech;
+    const berry = this.starberries[this.currentZoneId];
+    if (berry?.group.visible && berry.state !== 'collected') {
+      target = berry.group.position;
+      line = 'Follow Pip and the bright beam to the Starberry in the middle of this island!';
+    } else {
+      const nextSign = (this.currentData?.stations ?? [])
+        .filter((station) => !station.solved)
+        .sort((a, b) => a.distanceTo(this.player.position) - b.distanceTo(this.player.position))[0];
+      if (nextSign) {
+        target = nextSign.center;
+        line = 'Follow Pip to a glowing sign. Listen to the question, then zap the picture or word you choose.';
+      } else if (zone?.kind === 'hub' && this.starCount() < ZONE_STAR_ORDER.length) {
+        const portal = (this.currentData?.portals ?? [])
+          .filter((p) => !this.stars[p.def.to] && !this._portalLocked(p.def))
+          .sort((a, b) => a.worldPosition.distanceTo(this.player.position) - b.worldPosition.distanceTo(this.player.position))[0];
+        if (portal) {
+          target = portal.worldPosition;
+          line = `Follow Pip to the arch for ${ZONE_BY_ID[portal.def.to]?.name ?? 'another island'}. Walk through it to find a Starberry.`;
+        }
+      } else if (zone?.kind !== 'hub') {
+        const puzzle = puzzlesInZone(this.currentZoneId).find((p) => !this.solvedPuzzles.has(p.id));
+        if (puzzle) {
+          target = this.puzzleSites.get(puzzle.id)?.centerWorld();
+          line = `Follow Pip to ${puzzle.title}. ${puzzle.instruction}`;
+        }
+      }
+    }
+    if (target) this.companion?.pointAt(target, { force: true });
+    this.hud.showBubble(line, '🐣');
+    this.voice.say(line);
   }
 
   starCount() {
@@ -925,6 +988,7 @@ export class Game {
       this.companion?.snap();
     }
 
+    this._updateGoal();
     const firstVisit = !this.visited.has(zoneId);
     if (firstVisit && this.state === 'play') {
       // Arriving somewhere new outranks whatever Pip was still saying.
@@ -932,12 +996,13 @@ export class Game {
       this.hud.showBanner(zone.name, zone.subtitle, 4200);
       this.audio.unlock();
       const greeting = ZONE_GREETINGS[zoneId] ?? zone.name;
-      this.hud.showBubble(greeting, zone.kind === 'hub' ? '🌻' : '✨');
-      this.voice.say(greeting);
+      this._sayThen([
+        { text: greeting, face: zone.kind === 'hub' ? '🌻' : '✨' },
+        { text: this.objectiveSpeech, face: '🐣' },
+      ]);
       this.visited.add(zoneId);
     }
     if (this.state === 'play') this._save();
-    this._updateGoal();
   }
 
   async travelTo(zoneId) {
@@ -1075,24 +1140,49 @@ export class Game {
     const zone = ZONE_BY_ID[this.currentZoneId];
     if (!zone) return;
     let goal = '';
+    let speech = '';
     if (zone.kind === 'hub') {
       const count = this.starCount();
       const holding = this.heldOrnaments().length;
-      if (holding > 0) goal = '🪄 Hang your shard on the Star Tree';
-      else if (isComplete([...this.placed])) goal = '🌟 The Star Tree is decorated';
-      else if (this.placed.size > 0) goal = `🎀 ${this.placed.size} of ${ORNAMENTS.length} ornaments`;
-      else if (this.endingPlayed) goal = '✨ Explore the hollow with Pip';
-      else if (count >= ZONE_STAR_ORDER.length) goal = '🌟 Visit the Star Tree!';
-      else if (count === 0) goal = '🍃 Choose a glowing arch';
-      else goal = `💖 ${count} of ${ZONE_STAR_ORDER.length} Starberries · keep exploring`;
+      if (holding > 0) {
+        goal = '🪄 Hang your shard on the Star Tree';
+        speech = 'Find the matching empty shape on the Star Tree and zap it to hang your shard.';
+      } else if (isComplete([...this.placed])) {
+        goal = '🌟 The Star Tree is decorated';
+        speech = 'You decorated the Star Tree! Explore the islands and find more surprises with Pip.';
+      } else if (this.placed.size > 0) {
+        goal = `🎀 ${this.placed.size} of ${ORNAMENTS.length} ornaments`;
+        speech = 'Look for glowing star shards on the islands, then bring them to the Star Tree.';
+      } else if (this.endingPlayed) {
+        goal = '✨ Explore the hollow with Pip';
+        speech = 'The Star Tree is awake. You can keep exploring, finding keepsakes and visiting Lantern Hollow.';
+      } else if (count >= ZONE_STAR_ORDER.length) {
+        goal = '🌟 Visit the Star Tree!';
+        speech = 'You found all five Starberries. Go to the Star Tree in the meadow to wake it!';
+      } else if (count === 0) {
+        goal = '🍃 Choose a glowing arch';
+        speech = 'Choose a glowing arch in the meadow. Explore its island and try the glowing signs to find a Starberry.';
+      } else {
+        goal = `💖 ${count} of ${ZONE_STAR_ORDER.length} Starberries · keep exploring`;
+        speech = `You have ${count} Starberries. Choose another glowing arch and try its signs to find more.`;
+      }
     } else if (zone.id === HOLLOW.zone) {
       goal = HOLLOW.goal;
+      speech = 'Explore Lantern Hollow. Follow the moonlight and look in quiet corners for hidden treasures.';
     } else if (this.stars[zone.id]) {
       goal = '🏠 Back through the arch';
+      speech = 'You found this island’s Starberry. Walk back through the glowing arch to the meadow, or stay and explore.';
     } else {
       const solved = zone.stations.filter((s) => this.solvedStations.has(s.id)).length;
-      goal = solved >= zone.stations.length ? '💖 Collect your Starberry!' : `${solved} of ${zone.stations.length} signs solved`;
+      if (solved >= zone.stations.length) {
+        goal = '💖 Collect your Starberry!';
+        speech = 'You solved every sign here! Follow the glowing beam to the middle of the island and collect your Starberry.';
+      } else {
+        goal = `${solved} of ${zone.stations.length} signs solved`;
+        speech = `Explore ${zone.name}. Find a glowing sign, listen to Pip, and zap your answer. ${zone.stations.length - solved} signs are waiting.`;
+      }
     }
+    this.objectiveSpeech = speech;
     this.hud.setGoal(goal);
   }
 
@@ -1202,17 +1292,18 @@ export class Game {
       let puzzleAngle = 0.22;
       for (const def of puzzlesInZone(this.currentZoneId)) {
         if (this.solvedPuzzles.has(def.id)) continue;
+        if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0) continue;
         const site = this.puzzleSites.get(def.id);
         if (!site) continue;
         const level = this._puzzleLevel(def);
         const dim = dimmedChoices(
           def,
-          this.puzzleMisses.get(def.id) ?? 0,
+          this.puzzleRoundMisses.get(def.id) ?? 0,
           level,
           this.puzzleProgress.get(def.id) ?? 0
         );
         for (const stone of site.choices) {
-          if (dim.includes(stone.id)) continue;
+          if (dim.includes(stone.id) || stone.state === 'dim' || stone.state === 'wrong' || stone.state === 'sleep') continue;
           const point = stone.worldPoint();
           const v = point.sub(camPos);
           if (v.length() > PUZZLE_AIM_RANGE) continue;
@@ -1927,6 +2018,8 @@ export class Game {
     const zone = this.islands.get(this.currentZoneId)?.zone;
     if (!zone) return;
     for (const def of puzzlesInZone(zone.id)) {
+      const lock = this.puzzleRetryLock.get(def.id) ?? 0;
+      if (lock > 0) this.puzzleRetryLock.set(def.id, Math.max(0, lock - dt));
       const site = this.puzzleSites.get(def.id);
       if (!site) continue;
       site.update(dt, time, this.camera, calm, this.player.position);
@@ -1974,6 +2067,7 @@ export class Game {
 
   _answerPuzzle(def, site, stone) {
     if (!def || !site || !stone || this.solvedPuzzles.has(def.id)) return false;
+    if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0 || ['wrong', 'dim', 'sleep'].includes(stone.state)) return false;
     if (def.sequence?.length) return this._answerPattern(def, site, stone);
     if (isCorrect(def, stone.id)) {
       this._solvePuzzle(def, site);
@@ -2014,6 +2108,9 @@ export class Game {
     const misses = this.puzzleMisses.get(def.id) ?? 0;
     this.learning = recordAttempt(this.learning, def.subject, { misses });
     this.puzzleMisses.delete(def.id);
+    this.puzzleRoundMisses.delete(def.id);
+    this.puzzleRetryLock.delete(def.id);
+    this.puzzleRetryEpoch.delete(def.id);
     this.puzzleProgress.delete(def.id);
     this.solvedPuzzles.add(def.id);
     site.applySolved(true, !reducedMotion());
@@ -2037,31 +2134,46 @@ export class Game {
   _wrongPuzzle(def, site, stone, progress = 0) {
     const misses = (this.puzzleMisses.get(def.id) ?? 0) + 1;
     this.puzzleMisses.set(def.id, misses);
+    const round = (this.puzzleRoundMisses.get(def.id) ?? 0) + 1;
+    this.puzzleRoundMisses.set(def.id, round);
+    const shuffle = round >= 3;
+    const epoch = (this.puzzleRetryEpoch.get(def.id) ?? 0) + 1;
+    this.puzzleRetryEpoch.set(def.id, epoch);
+    this.puzzleRetryLock.set(def.id, shuffle ? 1.5 : 0.8);
     this.audio.wrong();
     this.companion?.droop();
     stone.setState('wrong');
-    this.hud.showFeedback('Try again!', 'again');
+    this.hud.showFeedback(shuffle ? 'Watch them move!' : 'Try again!', 'again');
     const level = this._puzzleLevel(def);
-    const dim = dimmedChoices(def, misses, level, progress);
+    const dim = shuffle ? [] : dimmedChoices(def, round, level, progress);
     this.timers.push({
       t: 0.7,
       fn: () => {
-        if (this.solvedPuzzles.has(def.id)) return;
-        for (const id of dim) site.setStateFor(id, 'dim');
-        if (!dim.includes(stone.id)) stone.setState('active');
+        if (this.solvedPuzzles.has(def.id) || this.puzzleRetryEpoch.get(def.id) !== epoch) return;
+        if (shuffle) {
+          site.shuffleChoices();
+          this.puzzleRoundMisses.set(def.id, 0);
+          this.audio.whoosh();
+          this.hud.showFeedback('Look again!', 'good');
+        } else {
+          for (const id of dim) site.setStateFor(id, 'dim');
+          if (!dim.includes(stone.id)) stone.setState('active');
+        }
       },
     });
     const needed = new Set(def.sequence ? def.sequence.slice(progress) : [def.answer]);
     const wrongChoices = def.choices.filter((c) => !needed.has(c.id));
     const last = wrongChoices.length > 0 && wrongChoices.every((c) => dim.includes(c.id));
-    this.voice.say(wrongLine(def, { last }));
+    const line = wrongLine(def, { last, miss: round, reshuffle: shuffle });
+    this.hud.showBubble(line, def.icon);
+    this.voice.say(line);
     if (def.kind === 'sound') {
       this.timers.push({ t: 1.3, fn: () => this.audio.creatureCall(def.call) });
     }
     this.timers.push({
-      t: hintDelay(level) + 1.4,
+      t: shuffle ? 7 : hintDelay(level) + 1.4,
       fn: () => {
-        if (this.solvedPuzzles.has(def.id)) return;
+        if (this.solvedPuzzles.has(def.id) || this.puzzleRetryEpoch.get(def.id) !== epoch) return;
         const hint = def.hint;
         this.hud.showBubble(hint, def.icon);
         this.voice.say(hint);
@@ -2133,7 +2245,9 @@ export class Game {
   _updateCompanionHint(dt) {
     if (!this.companion) return;
     const moving = Math.hypot(this.player.velocity.x, this.player.velocity.z) > 0.4;
-    this.idleTimer = moving || this.aimPad ? 0 : this.idleTimer + dt;
+    // A child can be lost while walking too. Aiming at an activity means Pip
+    // should stay quiet; otherwise wandering earns a slower, gentle nudge.
+    this.idleTimer = this.aimPad || this.aimPuzzle ? 0 : this.idleTimer + dt * (moving ? 0.55 : 1);
     // Pip's Bell makes the nudge arrive much sooner.
     if (this.idleTimer < (this.hasUpgrade('bell') ? 3.5 : 9)) return;
     const stations = this.currentData?.stations ?? [];
@@ -2152,6 +2266,18 @@ export class Game {
       if (nearPuzzle) return;
     }
     if (!this.companion.canPoint()) return;
+    if (zone?.kind === 'hub' && this.starCount() < ZONE_STAR_ORDER.length) {
+      const portal = (this.currentData?.portals ?? [])
+        .filter((p) => !this.stars[p.def.to] && !this._portalLocked(p.def))
+        .sort((a, b) => a.worldPosition.distanceTo(this.player.position) - b.worldPosition.distanceTo(this.player.position))[0];
+      if (portal && this.companion.pointAt(portal.worldPosition)) {
+        const line = 'Follow me to a glowing arch. Walk through it to find another Starberry!';
+        this.hud.showBubble(line, '🐣');
+        this.voice.say(line);
+        this.idleTimer = 0;
+        return;
+      }
+    }
     const next = stations
       .filter((s) => !s.solved)
       .sort((a, b) => a.distanceTo(this.player.position) - b.distanceTo(this.player.position))[0];

@@ -279,8 +279,10 @@ export function isCorrect(puzzle, choiceId) {
 }
 
 /** Pip's line when a stone answers. `last` is the only remaining stone. */
-export function wrongLine(puzzle, { last = false } = {}) {
+export function wrongLine(puzzle, { last = false, miss = 1, reshuffle = false } = {}) {
   if (!puzzle) return 'Try again!';
+  if (reshuffle) return `The stones are moving. Look again! ${puzzle.hint ?? puzzle.instruction}`;
+  if (miss === 2) return puzzle.hint ?? puzzle.wrong ?? 'Try once more!';
   if (last) return puzzle.hint ?? puzzle.wrong ?? 'Try once more!';
   return puzzle.wrong ?? 'Try again!';
 }

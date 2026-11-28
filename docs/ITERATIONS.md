@@ -4,6 +4,20 @@ A running record so future sessions do not repeat work. Newest first.
 
 ---
 
+## Iteration 33 - Pip guides the next step and choices move after three misses
+
+- The goal speaker gives a nearby activity's real prompt or hint, then points Pip toward the next main-path target when none is close. Wandering can trigger a slower automatic nudge even while the child is moving. Secret finds keep their unmarked discovery design.
+- Sign pads and six world-gate stone sets pause briefly after a wrong zap. On the third wrong choice, every choice changes slot, all choices return, and Pip varies the spoken hint. Pattern-lift progress persists through a shuffle; memory signs replay their demonstration. Miss totals still feed learning difficulty.
+- 115 tests cover slot movement, retry locks, pattern progress and contextual guidance. Web build, Capacitor sync and Android APK packaging pass; a child-device playtest remains to be checked.
+
+
+## Iteration 32 - Android display and spoken objectives
+
+- Kept Android's WebGL drawing buffer at a fixed 1.25 ratio, delayed orientation resizes until settled, and matched the WebView/window backing to the game's dark background to reduce visible surface flashes. This addresses likely code causes of intermittent flicker; a device log is still needed to confirm the cause.
+- Added an Android native, offline-English TTS bridge with voice quality selection and completion callbacks. Pip speaks objectives on world entry, the goal chip has a replay button, and touch players hear touch-specific opening controls. Ambient sound, speech ducking, tap-to-resume Web Audio and a sound test button make audio audible and easier to check.
+- 109 tests and the web build pass; Capacitor sync and debug APK compilation pass. Hardware playback and voice quality are unverified.
+
+
 ## Iteration 31 - Frame budget, batching and the first Android build
 
 - **Measured first.** The meadow's opening view was 203 draw calls / 167,599 triangles with 9,112 meshes attached to the scene; one island alone held ~900 meshes, and all seven islands plus every horizon island stayed in the graph. That is CPU-side draw submission and matrix-walk cost, not a triangle-budget problem.

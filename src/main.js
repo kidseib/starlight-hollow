@@ -1,5 +1,6 @@
 import "@fontsource-variable/fredoka";
 import * as THREE from 'three';
+import { Capacitor } from '@capacitor/core';
 import { Input } from './engine/input.js';
 import { GameAudio } from './engine/audio.js';
 import { Voice } from './engine/voice.js';
@@ -12,11 +13,13 @@ import { AdaptiveResolution } from './engine/renderQuality.js';
 const canvas = document.getElementById('game');
 
 const coarsePointer = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+const nativeAndroid = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 const renderer = new THREE.WebGLRenderer({
   canvas,
   // MSAA is expensive on phone GPUs and high-DPI screens hide the jaggies.
   antialias: !coarsePointer,
   powerPreference: 'high-performance',
+  alpha: false,
 });
 renderer.setSize(window.innerWidth, window.innerHeight, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -27,7 +30,10 @@ renderer.toneMappingExposure = 1.08;
 // are actually slow. A 3x phone screen does not need 3x the pixels to look good.
 const quality = new AdaptiveResolution(renderer, {
   deviceRatio: window.devicePixelRatio || 1,
-  maxRatio: 1.75,
+  // Reallocating a WebGL drawing buffer can expose the WebView background for
+  // one frame on Android. Keep a fixed, affordable buffer while playing.
+  maxRatio: nativeAndroid ? 1.25 : 1.75,
+  adaptive: !nativeAndroid,
 });
 const perf = { fps: 0, frameMs: 0, drawCalls: 0, triangles: 0, pixelRatio: quality.pixelRatio, qualitySteps: 0 };
 
@@ -36,9 +42,12 @@ const camera = new THREE.PerspectiveCamera(74, window.innerWidth / window.innerH
 scene.add(camera);
 
 const input = new Input(canvas);
-const audio = new GameAudio();
+const audio = new GameAudio({ nativeAndroid });
 const voice = new Voice();
+voice.onSpeechStart = () => audio.setSpeechActive(true);
+voice.onSpeechEnd = () => audio.setSpeechActive(false);
 const hud = new HUD({ voice, audio });
+voice.onUnavailable = () => hud.showHint('Speech is unavailable. Ask a grown-up to install an English voice in Android settings.', 8000);
 const game = new Game({ scene, camera, renderer, input, audio, voice, hud });
 
 const touchControls = new TouchControls({ input, coarsePointer });
@@ -73,7 +82,7 @@ playBtn?.addEventListener('click', () => {
   if (started) return;
   started = true;
   audio.init();
-  audio.resume();
+  void audio.resume().then(() => audio.ui());
   voice.warmUp();
   titleScreen?.classList.add('hidden');
   game.start();
@@ -100,6 +109,12 @@ muteBtn?.addEventListener('click', () => {
   audio.ui();
   setMuted(!muted);
 });
+document.getElementById('sound-test-btn')?.addEventListener('click', () => {
+  if (muted) setMuted(false);
+  audio.init();
+  void audio.resume().then(() => audio.chime(2));
+  voice.say('Pip here! I can tell you where to go and what to try next.');
+});
 
 const motionBtn = document.getElementById('motion-btn');
 function paintMotion() {
@@ -114,6 +129,11 @@ motionBtn?.addEventListener('click', () => {
 
 const repeatInstruction = () => game.repeatInstruction();
 hud.repeatBtn?.addEventListener('click', repeatInstruction);
+document.getElementById('goal-speak')?.addEventListener('click', () => game.speakObjective());
+
+// Android can suspend Web Audio on a focus change. A real tap is allowed to
+// resume it; this also restores effects after returning from system settings.
+document.addEventListener('pointerdown', () => audio.resume(), { passive: true });
 
 window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -138,11 +158,19 @@ canvas.addEventListener('pointerlockerror', () => {
   hud.showHint('Hold the mouse button and drag to look around!', 6000);
 });
 
+let viewportWidth = window.innerWidth;
+let viewportHeight = window.innerHeight;
+let resizeTimer = null;
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
-  quality.resize();
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (window.innerWidth === viewportWidth && window.innerHeight === viewportHeight) return;
+    viewportWidth = window.innerWidth;
+    viewportHeight = window.innerHeight;
+    camera.aspect = viewportWidth / viewportHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(viewportWidth, viewportHeight, false);
+  }, nativeAndroid ? 180 : 0);
 });
 
 let lastTime = performance.now();

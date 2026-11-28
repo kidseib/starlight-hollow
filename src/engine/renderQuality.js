@@ -28,10 +28,11 @@ export function nextRenderScale(scale, avgMs, config = {}) {
 export class AdaptiveResolution {
   /**
    * @param {import('three').WebGLRenderer} renderer
-   * @param {{ deviceRatio?: number, maxRatio?: number, startScale?: number }} options
+   * @param {{ deviceRatio?: number, maxRatio?: number, startScale?: number, adaptive?: boolean }} options
    */
   constructor(renderer, options = {}) {
     this.renderer = renderer;
+    this.adaptive = options.adaptive !== false;
     const device = options.deviceRatio ?? globalThis.devicePixelRatio ?? 1;
     this.base = Math.min(device, options.maxRatio ?? 1.75);
     this.scale = Math.min(1, options.startScale ?? (this.base > 1.5 ? 0.85 : 1));
@@ -51,7 +52,8 @@ export class AdaptiveResolution {
   }
 
   resize() {
-    this.apply();
+    // setPixelRatio reallocates the WebGL drawing buffer. The renderer already
+    // uses the current ratio when setSize runs, so no second allocation is needed.
   }
 
   /**
@@ -60,6 +62,7 @@ export class AdaptiveResolution {
    * slam the quality to the floor.
    */
   sample(dt) {
+    if (!this.adaptive) return false;
     if (!Number.isFinite(dt) || dt <= 0) return false;
     const ms = Math.min(dt * 1000, 80);
     this.avgMs += (ms - this.avgMs) * 0.06;

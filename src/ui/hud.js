@@ -60,10 +60,11 @@ export class HUD {
 
   replayBubble() {
     // Game handles sign replay; only ordinary dialogue can fall back to the bubble.
-    if (this.bubbleOwner || !this.bubble || this.bubble.classList.contains('hidden')) return;
+    if (this.bubbleOwner || !this.bubble || this.bubble.classList.contains('hidden')) return false;
     const text = this.bubbleText.textContent;
     this.showBubble(text, this.bubbleFace.textContent);
     this.voice?.say(text);
+    return true;
   }
 
   setVisible(on) {

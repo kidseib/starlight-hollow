@@ -161,10 +161,12 @@ export class Companion {
    * Float towards a place of interest and chatter about it for a few seconds.
    * Returns false when Pip is busy or still cooling down.
    */
-  pointAt(worldPos) {
-    if (!this.canPoint()) return false;
+  pointAt(worldPos, { force = false } = {}) {
+    if (!force && !this.canPoint()) return false;
+    const wasCooling = this.pointCooldown > 0 || !!this.point;
     this.point = worldPos.clone();
     this.pointTimer = 6.5;
+    if (force && wasCooling) return true;
     this.pointCooldown = 30;
     this.flutter = 1;
     this.audio?.chime?.(2);

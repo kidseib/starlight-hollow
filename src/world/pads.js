@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { glyphTexture, makeSprite } from './textures.js';
-import { damp } from '../engine/utils.js';
+import { damp, lerp, smoothstep } from '../engine/utils.js';
 
 export const PAD_STATE_COLORS = {
   sleep: 0xbfa3d8,
@@ -21,6 +21,8 @@ export class GlyphPad {
     this.label = spec.text ?? spec.shape ?? (spec.count !== undefined ? String(spec.count) : '');
     this.basePosition = position.clone();
     this.homeY = position.y;
+    this.moveFrom = null;
+    this.moveTime = 1;
     this.phase = (opts.index ?? 0) * 1.7 + (opts.seed ?? 0) * 0.7;
     this.state = 'sleep';
     this.highlighted = false;
@@ -87,9 +89,25 @@ export class GlyphPad {
     this.highlighted = on;
   }
 
+  moveTo(position) {
+    this.moveFrom = this.group.position.clone();
+    this.basePosition.copy(position);
+    this.homeY = position.y;
+    this.moveTime = 0;
+  }
+
   update(dt, camera, time) {
     const g = this.group;
-    g.position.y = this.homeY + Math.sin(time * 1.3 + this.phase) * 0.08;
+    if (this.moveTime < 1 && this.moveFrom) {
+      this.moveTime = Math.min(1, this.moveTime + dt / 0.65);
+      const t = smoothstep(0, 1, this.moveTime);
+      g.position.x = lerp(this.moveFrom.x, this.basePosition.x, t);
+      g.position.z = lerp(this.moveFrom.z, this.basePosition.z, t);
+      g.position.y = lerp(this.moveFrom.y, this.homeY, t) + Math.sin(t * Math.PI) * 0.28;
+    } else {
+      g.position.set(this.basePosition.x, this.homeY, this.basePosition.z);
+    }
+    g.position.y += Math.sin(time * 1.3 + this.phase) * 0.08;
 
     // Yaw-only billboard: pads stay upright but always readable.
     const dx = camera.position.x - g.position.x;

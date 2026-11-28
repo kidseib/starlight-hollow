@@ -42,6 +42,17 @@ test('adaptive resolution leaves a 1x screen at native resolution', () => {
   assert.equal(quality.pixelRatio, 1);
 });
 
+test('Android-sized fixed buffer does not reallocate during changing frame times', () => {
+  const calls = [];
+  const quality = new AdaptiveResolution({ setPixelRatio: (ratio) => calls.push(ratio) }, {
+    deviceRatio: 3, maxRatio: 1.25, adaptive: false,
+  });
+  for (let i = 0; i < 400; i++) quality.sample(i % 2 ? 0.012 : 0.06);
+  quality.resize();
+  assert.deepEqual(calls, [1.25]);
+  assert.equal(quality.steps, 0);
+});
+
 test('static props merge by material and keep animated objects intact', () => {
   const root = new THREE.Group();
   root.position.set(20, 3, -4);

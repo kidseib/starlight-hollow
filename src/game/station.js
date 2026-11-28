@@ -4,6 +4,7 @@ import { buildStationBase, buildPatternTile } from '../world/props.js';
 import { mulberry32, shuffleInPlace, clamp } from '../engine/utils.js';
 import { ENCOURAGE_LINES, PRAISE_LINES } from '../content.js';
 import { subjectOfStation, narrowAfter, hintDelay } from './progress.js';
+import { reshuffledSlots } from './choiceShuffle.js';
 
 function hashString(str) {
   let h = 2166136261;
@@ -40,6 +41,9 @@ export class Station {
     this.feedbackCooldown = 0;
     this.encourageIndex = 0;
     this.mistakes = 0;
+    this.roundMisses = 0;
+    this.retryLock = 0;
+    this.retryEpoch = 0;
     // Which subject this sign teaches decides how gentle it gets, on its own.
     this.subject = subjectOfStation(def, island?.zone?.id ?? null);
     this.level = ctx.levelFor?.(this.subject) ?? 'normal';
@@ -199,6 +203,9 @@ export class Station {
     this.active = true;
     this.progress = 0;
     this.mistakes = 0;
+    this.roundMisses = 0;
+    this.retryLock = 0;
+    this.retryEpoch++;
     this._refreshLevel();
     this.ctx.onPrompt?.();
     if (this.def.type === 'pattern') {
@@ -227,6 +234,8 @@ export class Station {
     this.watching = false;
     this.progress = 0;
     this.timers.length = 0;
+    this.retryLock = 0;
+    this.retryEpoch++;
     if (!this.solved) {
       for (const pad of this.pads) pad.setState('sleep');
     }
@@ -257,6 +266,7 @@ export class Station {
       this.activate();
       return 'activated';
     }
+    if (this.retryLock > 0 || pad.state === 'dim' || pad.state === 'wrong') return 'wait';
     if (this.watching) return 'watching';
     if (pad.state === 'correct') return 'already';
 
@@ -307,20 +317,43 @@ export class Station {
     this.ctx.audio?.wrong();
     this.ctx.onWrong?.(this);
     this.mistakes += 1;
-    const line = ENCOURAGE_LINES[this.encourageIndex % ENCOURAGE_LINES.length];
+    this.roundMisses += 1;
+    const shuffle = this.roundMisses >= 3;
+    const epoch = ++this.retryEpoch;
+    this.retryLock = shuffle ? 1.5 : 0.8;
+    const line = shuffle
+      ? 'Let us try a fresh view! Watch the signs move, then listen again.'
+      : ENCOURAGE_LINES[this.encourageIndex % ENCOURAGE_LINES.length];
     this.encourageIndex += 1;
     this.feedbackCooldown = 1.7;
-    this.ctx.hud?.showFeedback('Try again!', 'again');
+    this.ctx.hud?.showFeedback(shuffle ? 'Watch them move!' : 'Try again!', 'again');
     this.ctx.voice?.say(line, { pitch: 1.18 });
     this._schedule(0.75, () => {
+      if (epoch !== this.retryEpoch) return;
       for (const pad of list) if (!this.solved && pad.state === 'wrong') pad.setState('active');
-      if (!this.solved && this.active) this._narrowChoices();
+      if (!this.solved && this.active) {
+        if (shuffle) this._shuffleChoices();
+        else this._narrowChoices();
+      }
     });
-    if (this.def.type === 'pattern') this._schedule(1.3, () => this._playPatternLoop());
-    this._schedule(hintDelay(this._refreshLevel()), () => {
-      if (this.solved || !this.active) return;
+    if (this.def.type === 'pattern') this._schedule(1.3, () => {
+      if (epoch === this.retryEpoch) this._playPatternLoop();
+    });
+    this._schedule(shuffle ? 4 : hintDelay(this._refreshLevel()), () => {
+      if (this.solved || !this.active || epoch !== this.retryEpoch) return;
       this._showRetryHint();
     });
+  }
+
+  _shuffleChoices() {
+    const slots = reshuffledSlots(this.pads.map((p) => p.basePosition.clone()));
+    this.pads.forEach((pad, index) => {
+      pad.moveTo(slots[index]);
+      pad.setState('active');
+    });
+    this.roundMisses = 0;
+    this.ctx.audio?.whoosh?.();
+    this.ctx.hud?.showFeedback('Look again!', 'good');
   }
 
   /**
@@ -333,10 +366,10 @@ export class Station {
   _narrowChoices() {
     if (this.def.type !== 'pick' && this.def.type !== 'pattern') return;
     const threshold = narrowAfter(this._refreshLevel());
-    if (this.mistakes < threshold) return;
+    if (this.roundMisses < threshold) return;
     // At the threshold the first wrong choice fades; each further miss takes one
     // more, but there are always two choices left and never the answer alone.
-    const keep = Math.max(2, this.pads.length - (this.mistakes - threshold + 1));
+    const keep = Math.max(2, this.pads.length - (this.roundMisses - threshold + 1));
     let hide = this.pads.filter((p) => p.state === 'active' && p.key !== this.def.answerKey).length - (keep - 1);
     if (hide <= 0) return;
     let hidden = 0;
@@ -359,18 +392,36 @@ export class Station {
     }
     pad.setState('wrong');
     this.progress = 0;
+    this.mistakes += 1;
+    this.roundMisses += 1;
+    const shuffle = this.roundMisses >= 3;
+    const epoch = ++this.retryEpoch;
+    this.retryLock = shuffle ? 1.5 : 0.8;
     this.ctx.audio?.wrong();
     this.ctx.onWrong?.(this);
     this.feedbackCooldown = 1.9;
-    this.ctx.hud?.showFeedback('Start again!', 'again');
-    const line = ENCOURAGE_LINES[this.encourageIndex % ENCOURAGE_LINES.length];
+    this.ctx.hud?.showFeedback(shuffle ? 'Watch them move!' : 'Start again!', 'again');
+    const line = shuffle
+      ? 'Let us move the signs and try a fresh view. Watch closely!'
+      : ENCOURAGE_LINES[this.encourageIndex % ENCOURAGE_LINES.length];
     this.encourageIndex += 1;
     this.ctx.voice?.say(line, { pitch: 1.18 });
     this._schedule(0.8, () => {
-      if (!this.solved && this.active) for (const p of this.pads) p.setState('active');
+      if (this.solved || !this.active || epoch !== this.retryEpoch) return;
+      if (shuffle) {
+        this._shuffleChoices();
+        if (this.def.type === 'memory') {
+          this.watching = true;
+          this._schedule(0.9, () => {
+            if (epoch === this.retryEpoch && this.active) this._playMemory();
+          });
+        }
+      } else {
+        for (const p of this.pads) p.setState('active');
+      }
     });
     this._schedule(2.9, () => {
-      if (this.solved || !this.active) return;
+      if (this.solved || !this.active || epoch !== this.retryEpoch || this.watching) return;
       this._showRetryHint();
     });
   }
@@ -434,6 +485,7 @@ export class Station {
   update(dt, time, camera, playerPos, quiet = false) {
     this.time = time;
     this.feedbackCooldown = Math.max(0, this.feedbackCooldown - dt);
+    this.retryLock = Math.max(0, this.retryLock - dt);
 
     for (let i = this.timers.length - 1; i >= 0; i--) {
       this.timers[i].t -= dt;
@@ -470,7 +522,7 @@ export class Station {
 
   /** Pads worth aiming at right now. */
   aimCandidates() {
-    if (!this.active || this.solved) return [];
+    if (!this.active || this.solved || this.retryLock > 0) return [];
     return this.pads.filter((p) => p.state === 'active');
   }
 
