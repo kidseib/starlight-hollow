@@ -6,12 +6,12 @@ You wake in Sunbeam Meadow with a small firefly-bird named **Pip** on your shoul
 
 No timers. No lives. No wrong-answer punishment. Everything a child meets is spoken aloud, so reading is never a requirement to play.
 
-[Download the latest Windows or Android beta](https://github.com/kidseib/starlight-hollow/releases/latest) ·
+[Download the Windows or Android 0.1.5-beta.3 test build](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.3) ·
 [Changelog](CHANGELOG.md) · [Design reference](docs/GAME_DESIGN.md) ·
 [Progress review](docs/REVIEW.md) ·
 [Report feedback](https://github.com/kidseib/starlight-hollow/issues/new)
 
-> **Status:** the public **0.1.5-beta.1** ships Windows x64 and an Android sideload APK. The **0.1.5-beta.3 Android test build** adds native offline speech, display/audio fixes, clearer spoken directions and fresh choice positions after three wrong answers. The test app uses a separate package and save. Flicker, voice quality and child usability still need a real-device retest. See [Roadmap and status](#roadmap-and-status).
+> **Status:** the public **0.1.5-beta.3 prerelease** ships a Windows x64 ZIP and Android test APK. It adds native offline Android speech, display/audio fixes, clearer spoken directions and fresh choice positions after three wrong answers. The Android test app uses a separate package and save. Flicker, voice quality and child usability still need a real-device retest. See [Roadmap and status](#roadmap-and-status).
 
 ## Why it feels different
 
@@ -84,7 +84,7 @@ Aiming is assisted on every device, and the suction cone is deliberately wide. C
 
 **Done and playable:** the seven places above, 29 learning signs, six world-embedded knowledge gates, 13 keepsakes, the garden → arbor → moon-phase loop, hub growth, the Star Tree Workshop, four market gifts, the Starberry quest and ending, four input paths, calm motion, the Lantern Hollow second world with its unlock and prizes, batched scenery with far-island detachment, adaptive resolution, and a fullscreen landscape Android build.
 
-**Next, in priority order:** test the APK on a real Android phone/tablet and the Windows build on a real PC (audio, controller, save/reopen); publish the source that matches these builds; replace the debug APK with a signed release/AAB; local two-player co-op; child profiles and a fuller grown-up dashboard; telling-time and measurement activities; richer creature behaviour and character voice.
+**Next, in priority order:** test the APK on a real Android phone/tablet and the Windows build on a real PC (audio, controller, save/reopen); replace the debug APK with a signed release/AAB; local two-player co-op; child profiles and a fuller grown-up dashboard; telling-time and measurement activities; richer creature behaviour and character voice.
 
 **Known limits:** voice quality depends on the installed speech voice; the Android APK is debug-signed and sideload-only; the reported Android flicker and audio problems still need a retest with the new build; controller hardware has not been tested; islands are compact and some asset families repeat. The cloud test browser renders in software, so the draw-call and triangle counts — not its FPS readout — are the performance evidence.
 
