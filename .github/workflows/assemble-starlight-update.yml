@@ -1,0 +1,48 @@
+name: Assemble Starlight beta.3 source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify and assemble source
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, pathlib, tarfile
+          stage = pathlib.Path('.github/starlight-update')
+          manifest = json.loads((stage / 'manifest.json').read_text())
+          pieces = [(stage / f'{i:02}.txt').read_text().strip() for i in range(1, manifest['parts'] + 1)]
+          archive = base64.b64decode(''.join(pieces), validate=True)
+          assert hashlib.sha256(archive).hexdigest() == manifest['sha256'], 'archive checksum mismatch'
+          expected = set(manifest['paths'])
+          with tarfile.open(fileobj=io.BytesIO(archive), mode='r:xz') as tar:
+              members = tar.getmembers()
+              assert {m.name for m in members} == expected, 'unexpected archive paths'
+              for member in members:
+                  assert member.isfile() and not member.name.startswith('/') and '..' not in pathlib.PurePosixPath(member.name).parts
+                  target = pathlib.Path(member.name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(tar.extractfile(member).read())
+          lock = pathlib.Path('package-lock.json').read_bytes()
+          encoded = base64.b64encode(lock).decode()
+          lockdir = pathlib.Path('.github/lock-parts')
+          for old in lockdir.glob('*.txt'):
+              old.unlink()
+          for i in range(0, len(encoded), 20000):
+              (lockdir / f'{i // 20000 + 1:02}.txt').write_text(encoded[i:i + 20000] + '\n')
+          print(f'Assembled {len(expected)} source files and lockfile chunks.')
+          PY
+      - name: Commit source
+        shell: bash
+        run: |
+          git config user.name 'Starlight Hollow build bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -m 'Ship Android beta.3 guidance, audio and puzzle retries'
+          git push origin HEAD:main
