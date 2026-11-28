@@ -1,6 +1,7 @@
 # Starlight Hollow — working notes for future agents
 
-Read this first, then `DEVELOPMENT_LOG.md` (what happened), `ROADMAP.md` (what is next) and
+Read this first, then `HANDOFF.md` (current status and what to leave for the next agent),
+`DEVELOPMENT_LOG.md` (what happened), `ROADMAP.md` (what is next) and
 `docs/GAME_DESIGN.md` (how the game works). `docs/ITERATIONS.md` holds the long-form history.
 
 ## What the project is

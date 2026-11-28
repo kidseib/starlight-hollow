@@ -7,7 +7,7 @@ You wake in Sunbeam Meadow with a small firefly-bird named **Pip** on your shoul
 No timers. No lives. No wrong-answer punishment. Everything a child meets is spoken aloud, so reading is never a requirement to play.
 
 [Download the Windows or Android 0.1.5-beta.3 test build](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.3) ·
-[Changelog](CHANGELOG.md) · [Design reference](docs/GAME_DESIGN.md) ·
+[Changelog](CHANGELOG.md) · [Agent handoff](HANDOFF.md) · [Design reference](docs/GAME_DESIGN.md) ·
 [Progress review](docs/REVIEW.md) ·
 [Report feedback](https://github.com/kidseib/starlight-hollow/issues/new)
 
