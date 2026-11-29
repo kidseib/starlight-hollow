@@ -12,7 +12,7 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased
+## 0.1.5-beta.24 — 29 November 2026
 
 **The Crate Ferry: count in fives across the water.**
 
@@ -130,6 +130,7 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.24](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.24) | 2026-11-29 | The Crate Ferry: count in fives (5, 10, 15) to load a raft with crates; the far-bank lanterns light when it is full; 575 clips |
 | [0.1.5-beta.22](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.22) | 2026-11-29 | The Twin Spouts: count by twos to wake five water spouts, sending a lantern boat down the flume; 564 clips |
 | [0.1.5-beta.21](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.21) | 2026-11-29 | The Hollow Word Tree: a second blending gate where three panes light one letter at a time and the door opens onto a walk-in hollow; 558 clips |
 | [0.1.5-beta.20](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.20) | 2026-11-29 | The Counting Steps: only the next number is accepted and every count raises a real stone you can walk on; 11 baked number words among 552 clips, and a smaller manifest that keeps the bundle in budget |

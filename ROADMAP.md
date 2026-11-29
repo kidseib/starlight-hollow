@@ -27,13 +27,18 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   Spouts; 2/4/6/8/10 opens five water jets, and a lantern boat sails into the
   pool. 564 clips, 156 tests.
 
+- **B-12 growth — counting in fives** (iteration 42, beta.24): The Crate Ferry.
+  5/10/15 loads groups of five crates onto a raft; a full load lights the
+  far-bank lanterns. Numbers reach fifteen; 575 clips, 161 tests, and both CI
+  gates root-caused (smoke batching, Windows model cache).
+
 ## Now — M4 mechanic families
 
-1. **B-12 growth: a group-of-five crossing** in the falls, reusing the crossing
-   mechanism with a `step: 5` field (5, 10, 15).
-2. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
+1. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
    screen reads as a place rather than a dashboard.
-3. **A third blending word** once the two stations have been heard by a human.
+2. **A third blending word** once the two stations have been heard by a human.
+3. **B-12 growth**: a count-then-choose gate to twenty (bake the words
+   sixteen–twenty first).
 
 ## Now — M1 stability and device truth
 
@@ -60,11 +65,14 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 564 clips.** The Twin Spouts lines are newest,
-  then the Hollow Word Tree lines and *cat*, the number words, phoneme clips,
-  invented names, letter sounds.
-- The boot-and-play CI gate failed once (run 46276587262 attempt 1) and passed
-  unchanged on re-run. Watch for a pattern.
+- **No human has listened to the 575 clips.** The Crate Ferry lines and the new
+  number words eleven–fifteen are newest, then the Twin Spouts lines, the Hollow
+  Word Tree lines and *cat*, the phoneme clips, invented names, letter sounds.
+- The boot-and-play CI gate was measuring the scenery batcher, not the game:
+  the same build reports ~980 draw calls before batching and ~95 after. Run
+  46276587262 attempt 1 failed on that timing and passed on re-run. The gate now
+  waits for batching to settle and judges the median of 60 frames; five
+  consecutive fresh boots passed (94–98 draw calls).
 - Three build-it stations and one counting crossing exist; each family is ready
   for more.
 - `v0.1.5-beta.11`'s Windows package shipped with no clips (Windows path bug in
