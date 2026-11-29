@@ -21,7 +21,8 @@ test('the market offers four distinct gifts a child can afford after one island'
   assert.equal(new Set(SHOP_ITEMS.map((item) => item.id)).size, 4);
   for (const item of SHOP_ITEMS) {
     assert.ok(Number.isInteger(item.price) && item.price > 0, `${item.id} needs a whole-number price`);
-    assert.ok(item.icon && item.name && item.line && item.blurb, `${item.id} needs pictures and a spoken line`);
+    assert.ok(item.shape && item.name && item.line && item.blurb, `${item.id} needs a painted picture and a spoken line`);
+    assert.equal(item.icon, undefined, `${item.id} must not carry an emoji icon`);
   }
   // One island pays 6 sparkles per sign plus its scattered sparkles, which is
   // comfortably more than the cheapest gift.
@@ -68,7 +69,7 @@ test('cards read as owned, ready or saving', () => {
   assert.deepEqual(status.map((item) => item.status), ['owned', 'ready', 'saving', 'saving']);
   assert.equal(status[0].owned, true);
   assert.equal(status[2].affordable, false);
-  assert.equal(status[0].icon, '🧲');
+  assert.equal(status[0].shape, 'magnet');
 });
 
 test('every gift can be collected in one shopping trip', () => {

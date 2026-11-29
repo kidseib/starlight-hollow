@@ -277,21 +277,9 @@ export function glyphTexture(spec) {
 
   const kind = spec.kind || 'letter';
   if (kind === 'letter') {
-    if (spec.marker) {
-      // Letter plus a picture card, so a child who cannot read still knows
-      // which letter is which. The letter stays the pad's key.
-      drawText(ctx, spec.text, 122, CREAM, INK, 13, 74);
-      ctx.beginPath();
-      ctx.arc(128, 182, 64, 0, Math.PI * 2);
-      ctx.fillStyle = '#fff6e2';
-      ctx.fill();
-      ctx.lineWidth = 6;
-      ctx.strokeStyle = 'rgba(38,49,79,0.55)';
-      ctx.stroke();
-      drawEmoji(ctx, spec.marker, 128, 185, 88);
-    } else {
-      drawText(ctx, spec.text, 190);
-    }
+    // No borrowed emoji pictures: the letter is the learning, and the spoken
+    // line names the sound. One big hand-lettered glyph reads at any size.
+    drawText(ctx, spec.text, 190);
   } else if (kind === 'number') {
     drawText(ctx, spec.text, 150, CREAM, INK, 15, 94);
     drawDots(ctx, Math.max(1, Math.min(9, parseInt(spec.text, 10) || 1)), true);

@@ -13,7 +13,7 @@
 
     <div id="ui">
       <div class="hud-top">
-        <div class="chip" id="chip-stars" title="Starberries">
+        <div class="chip hidden" id="chip-stars" title="Starberries">
           <span class="chip-label">Starberries</span>
           <span class="stars" id="star-slots"><i>☆</i><i>☆</i><i>☆</i><i>☆</i><i>☆</i></span>
         </div>
@@ -21,11 +21,11 @@
           <span class="ico">✨</span><span id="sparkle-count">0</span>
         </div>
         <div class="chip" id="chip-discoveries" title="Hidden treasures found">
-          <span class="disc-ico" aria-hidden="true"><i></i></span><span id="discovery-count">0/13</span>
+          <span class="disc-ico" aria-hidden="true"><i></i></span><span class="disc-pips" id="disc-pips" role="img" aria-label="Treasures found"></span>
         </div>
         <div class="upgrade-row hidden" id="upgrade-row" aria-label="Gifts from Momo"></div>
         <div class="chip chip-tool" id="chip-tool" title="Active tool">
-          <span class="chip-icon" id="tool-icon">🔮</span>
+          <img class="chip-icon" id="tool-icon" alt="" width="22" height="22">
           <span class="chip-label" id="tool-name">Starbolt</span>
         </div>
         <div class="chip chip-bundles hidden" id="chip-bundles" title="Bundles in your basket" aria-label="Bundles in your basket">
@@ -33,12 +33,12 @@
           <span class="bundle-pair" data-kind="dust"><span class="bundle-ico" aria-hidden="true">🌾</span><b id="bundle-dust">0</b></span>
           <span class="bundle-pair" data-kind="mote"><span class="bundle-ico" aria-hidden="true">✨</span><b id="bundle-mote">0</b></span>
         </div>
-        <div class="chip chip-zone" id="chip-zone">Sunbeam Meadow</div>
-        <div class="chip chip-controls" id="chip-controls" data-device="mouse" aria-label="Controls">
+        <div class="chip chip-zone hidden" id="chip-zone">Sunbeam Meadow</div>
+        <div class="chip chip-controls hidden" id="chip-controls" data-device="mouse" aria-label="Controls">
           <span class="ico" aria-hidden="true">🎮</span><span id="controls-text">WASD move · mouse look · click zap</span>
         </div>
         <div class="chip chip-goal" id="chip-goal">
-          <span class="ico">🔮</span><span id="goal-text">Follow Pip</span>
+          <img class="ico" id="goal-icon" alt="" width="20" height="20"><span id="goal-text">Follow Pip</span>
           <button id="goal-speak" type="button" aria-label="Ask Pip what to do next" title="Ask Pip for help">🔊</button>
         </div>
       </div>

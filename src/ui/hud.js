@@ -2,6 +2,18 @@
 // at a time. Text always mirrors the spoken line so grown-ups can follow too.
 
 import { legendFor } from '../game/controls.js';
+import { shapeDataUrl } from '../world/ornaments.js';
+
+/** Four chips is the whole persistent HUD: goal, sparkles, treasures, tool. */
+export const HUD_CHIP_BUDGET = 4;
+export const PERSISTENT_CHIPS = ['chip-goal', 'chip-sparkles', 'chip-discoveries', 'chip-tool'];
+
+/** One bud per hidden treasure; found buds are lit and grow. */
+export function pipSlots(found, total) {
+  const slots = Math.max(0, Math.floor(Number(total) || 0));
+  const lit = Math.max(0, Math.min(slots, Math.floor(Number(found) || 0)));
+  return Array.from({ length: slots }, (_, i) => i < lit);
+}
 
 export class HUD {
   constructor({ voice, audio } = {}) {
@@ -49,6 +61,10 @@ export class HUD {
     this.toolIcon = document.getElementById('tool-icon');
     this.toolName = document.getElementById('tool-name');
     this.device = 'mouse';
+    this.discoveryPips = document.getElementById('disc-pips');
+    this.goalIcon = document.getElementById('goal-icon');
+    if (this.goalIcon) this.goalIcon.src = shapeDataUrl('star', { size: 64 });
+    this._discLit = -1;
     this.fader = document.getElementById('fader');
     this.ui = document.getElementById('ui');
 
@@ -157,16 +173,29 @@ export class HUD {
   }
 
   setDiscoveries(count, total) {
-    this.discoveryCount ||= document.getElementById('discovery-count');
     this.discoveryChip ||= document.getElementById('chip-discoveries');
-    if (!this.discoveryCount) return;
-    const text = `${count}/${total}`;
-    if (this.discoveryCount.textContent === text) return;
-    this.discoveryCount.textContent = text;
-    this.discoveryChip.classList.toggle('is-full', total > 0 && count >= total);
-    this.discoveryChip.classList.remove('pulse');
-    void this.discoveryChip.offsetWidth;
-    this.discoveryChip.classList.add('pulse');
+    this.discoveryPips ||= document.getElementById('disc-pips');
+    if (!this.discoveryPips) return;
+    const states = pipSlots(count, total);
+    if (this.discoveryPips.children.length !== states.length) {
+      this.discoveryPips.textContent = '';
+      for (let i = 0; i < states.length; i += 1) {
+        const bud = document.createElement('i');
+        bud.className = 'pip';
+        this.discoveryPips.appendChild(bud);
+      }
+    }
+    Array.from(this.discoveryPips.children).forEach((bud, i) => {
+      bud.classList.toggle('lit', states[i]);
+      bud.classList.toggle('fresh', states[i] && this._discLit >= 0 && i === count - 1);
+    });
+    this.discoveryPips.setAttribute('aria-label', `${count} of ${total} treasures found`);
+    if (this._discLit === count) return;
+    this._discLit = count;
+    this.discoveryChip?.classList.toggle('is-full', total > 0 && count >= total);
+    this.discoveryChip?.classList.remove('pulse');
+    void this.discoveryChip?.offsetWidth;
+    this.discoveryChip?.classList.add('pulse');
   }
 
   /**
@@ -314,8 +343,10 @@ export class HUD {
    */
   /** The tool chip: which of the two tools is in the child's hands right now. */
   setTool(tool) {
-    const info = tool === 'whisk' ? { icon: '🌀', name: 'Leafwhisk' } : { icon: '🔮', name: 'Starbolt' };
-    if (this.toolIcon) this.toolIcon.textContent = info.icon;
+    const info = tool === 'whisk'
+      ? { shape: 'flower', name: 'Leafwhisk' }
+      : { shape: 'star', name: 'Starbolt' };
+    if (this.toolIcon) this.toolIcon.src = shapeDataUrl(info.shape, { size: 64 });
     if (this.toolName) this.toolName.textContent = info.name;
     if (this.toolChip) {
       this.toolChip.dataset.tool = tool;
@@ -409,17 +440,13 @@ export class HUD {
 
       const ico = document.createElement('span');
       ico.className = 'shop-ico';
-      if (item.image) {
-        const img = document.createElement('img');
-        img.src = item.image;
-        img.alt = '';
-        img.style.width = '52px';
-        img.style.height = '52px';
-        img.style.display = 'block';
-        ico.appendChild(img);
-      } else {
-        ico.textContent = item.owned ? '\u2b50' : item.icon;
-      }
+      const img = document.createElement('img');
+      img.src = item.image ?? shapeDataUrl(item.shape ?? 'star', { size: 96, plate: true });
+      img.alt = '';
+      img.style.width = '52px';
+      img.style.height = '52px';
+      img.style.display = 'block';
+      ico.appendChild(img);
 
       const name = document.createElement('span');
       name.className = 'shop-name';
@@ -431,7 +458,14 @@ export class HUD {
 
       const price = document.createElement('span');
       price.className = 'shop-price';
-      price.textContent = item.owned ? '⭐' : `✨ ${item.price}`;
+      const spark = document.createElement('img');
+      spark.src = shapeDataUrl('star', { size: 48 });
+      spark.alt = '';
+      spark.width = 18;
+      spark.height = 18;
+      spark.style.display = 'inline-block';
+      spark.style.verticalAlign = '-3px';
+      price.append(spark, document.createTextNode(item.owned ? ' Yours!' : ` ${item.price}`));
 
       card.append(ico, name, blurb, price);
       this.shopItems.appendChild(card);

@@ -17,6 +17,9 @@ export const SHAPE_STYLE = {
   // Market gifts reuse the same painter so no card is left with an emoji.
   magnet: { fill: '#ff8a8a', edge: '#b83b4b', shine: '#ffe0e0' },
   rainbow: { fill: '#a9e0ff', edge: '#3f80c8', shine: '#f0fbff' },
+  // The stone every answer pad sits on, drawn by this painter rather than
+  // assembled from primitives, so pads match the world on every platform.
+  pad: { fill: '#3a4766', edge: '#161d33', shine: '#6c7ba3' },
 };
 
 function traceShape(ctx, shape) {
@@ -67,6 +70,15 @@ function traceShape(ctx, shape) {
     ctx.lineTo(94, 44);
     ctx.lineTo(88, 34);
     ctx.lineTo(40, 34);
+    ctx.closePath();
+  } else if (shape === 'pad') {
+    // A soft, slightly irregular slab: ink outline, rounded corners, a warm
+    // inner face and a rim that catches the light.
+    ctx.moveTo(20, 26);
+    ctx.quadraticCurveTo(64, 14, 108, 26);
+    ctx.quadraticCurveTo(118, 62, 108, 102);
+    ctx.quadraticCurveTo(64, 116, 20, 102);
+    ctx.quadraticCurveTo(10, 62, 20, 26);
     ctx.closePath();
   } else if (shape === 'magnet') {
     // A horseshoe magnet: two silver-tipped legs and a fat red bend.
@@ -120,6 +132,19 @@ export function paintShape(ctx, shape, size = 128, opts = {}) {
   ctx.fill();
   ctx.globalAlpha = 1;
 
+  if (shape === 'pad') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(28, 32);
+    ctx.quadraticCurveTo(64, 24, 100, 32);
+    ctx.quadraticCurveTo(108, 62, 100, 96);
+    ctx.quadraticCurveTo(64, 106, 28, 96);
+    ctx.quadraticCurveTo(20, 62, 28, 32);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 250, 240, 0.10)';
+    ctx.fill();
+    ctx.restore();
+  }
   if (shape === 'bell') {
     ctx.beginPath();
     ctx.moveTo(34, 74);

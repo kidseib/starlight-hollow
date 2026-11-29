@@ -43,9 +43,9 @@ export const WORLD_PUZZLES = [
     success: 'Moss! You read the word, and the bramble curled away. The path is open!',
     wrong: 'Almost! Try another stone. Listen again: mmm... oss... moss.',
     choices: [
-      { id: 'moss', glyph: { kind: 'word', text: 'moss', marker: '🌿' }, at: { x: 30.6, z: 12.8 } },
-      { id: 'milk', glyph: { kind: 'word', text: 'milk', marker: '🥛' }, at: { x: 33.8, z: 10.2 } },
-      { id: 'mud', glyph: { kind: 'word', text: 'mud', marker: '🟤' }, at: { x: 37.4, z: 11.4 } },
+      { id: 'moss', glyph: { kind: 'word', text: 'moss' }, at: { x: 30.6, z: 12.8 } },
+      { id: 'milk', glyph: { kind: 'word', text: 'milk' }, at: { x: 33.8, z: 10.2 } },
+      { id: 'mud', glyph: { kind: 'word', text: 'mud' }, at: { x: 37.4, z: 11.4 } },
     ],
     answer: 'moss',
     // The gate hides a real dell: a hedge ring with the arch as its only way in.
@@ -327,9 +327,9 @@ export const WORLD_PUZZLES = [
     wrong: 'Almost. Listen again: mmm... ooo... nnn... moon.',
     veil: 'moths',
     choices: [
-      { id: 'moon', glyph: { kind: 'word', text: 'moon', marker: '🌕' }, at: { x: -12.4, z: 21.4 } },
-      { id: 'moth', glyph: { kind: 'word', text: 'moth', marker: '🦋' }, at: { x: -15.7, z: 19.3 } },
-      { id: 'moss', glyph: { kind: 'word', text: 'moss', marker: '🌿' }, at: { x: -18.6, z: 16.1 } },
+      { id: 'moon', glyph: { kind: 'word', text: 'moon' }, at: { x: -12.4, z: 21.4 } },
+      { id: 'moth', glyph: { kind: 'word', text: 'moth' }, at: { x: -15.7, z: 19.3 } },
+      { id: 'moss', glyph: { kind: 'word', text: 'moss' }, at: { x: -18.6, z: 16.1 } },
     ],
     answer: 'moon',
     pocket: { x: -21.4, z: 26.2, r: 5.2 },

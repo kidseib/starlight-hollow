@@ -1,6 +1,21 @@
 import * as THREE from 'three';
 import { glyphTexture, makeSprite } from './textures.js';
+import { paintShape } from './ornaments.js';
 import { damp, lerp, smoothstep } from '../engine/utils.js';
+
+// One texture shared by every pad: 256 px, drawn once by the shape painter.
+let PAD_TILE = null;
+function padTileTexture() {
+  if (PAD_TILE) return PAD_TILE;
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  paintShape(canvas.getContext('2d'), 'pad', 256);
+  PAD_TILE = new THREE.CanvasTexture(canvas);
+  PAD_TILE.colorSpace = THREE.SRGBColorSpace;
+  PAD_TILE.needsUpdate = true;
+  return PAD_TILE;
+}
 
 export const PAD_STATE_COLORS = {
   sleep: 0xbfa3d8,
@@ -33,9 +48,11 @@ export class GlyphPad {
     this.group = new THREE.Group();
     this.group.position.copy(position);
 
+    // The slab is one painter-drawn texture, not a stack of primitives: the
+    // same ink outline and warm face the world uses, on every platform.
     this.backing = new THREE.Mesh(
-      new THREE.CircleGeometry(0.83, 44),
-      new THREE.MeshBasicMaterial({ color: 0x1b2340, transparent: true, opacity: 0.55, depthWrite: false })
+      new THREE.PlaneGeometry(2.02, 2.02),
+      new THREE.MeshBasicMaterial({ map: padTileTexture(), transparent: true, depthWrite: false })
     );
     this.backing.position.z = 0.012;
     this.backing.renderOrder = 2;

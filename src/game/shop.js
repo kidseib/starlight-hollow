@@ -11,7 +11,6 @@ export const SHOP_ITEMS = [
   {
     id: 'magnet',
     shape: 'magnet',
-    icon: '🧲',
     name: 'Star Magnet',
     price: 40,
     blurb: 'Sparkles fly to you',
@@ -20,7 +19,6 @@ export const SHOP_ITEMS = [
   {
     id: 'bell',
     shape: 'bell',
-    icon: '🔔',
     name: "Pip's Bell",
     price: 70,
     blurb: 'Pip helps sooner',
@@ -29,7 +27,6 @@ export const SHOP_ITEMS = [
   {
     id: 'lantern',
     shape: 'lantern',
-    icon: '🏮',
     name: 'Sky Lantern',
     price: 90,
     blurb: 'Hangs on the Star Tree',
@@ -38,7 +35,6 @@ export const SHOP_ITEMS = [
   {
     id: 'rainbow',
     shape: 'rainbow',
-    icon: '🌈',
     name: 'Rainbow Blaster',
     price: 110,
     blurb: 'Rainbow zaps',
@@ -412,7 +408,7 @@ export class MarketStall {
       const icon = pictureSprite(jarIconTexture(item.id), 0.3);
       icon.position.set(0, 0.24, 0.1);
       jar.add(icon);
-      const sold = pictureSprite(glyphTexture({ kind: 'icon', text: '⭐' }), 0.34);
+      const sold = pictureSprite(glyphTexture({ kind: 'shape', shape: 'star' }), 0.34);
       sold.position.set(0, 0.24, 0.1);
       sold.visible = false;
       jar.add(sold);
