@@ -1,5 +1,11 @@
 # Performance budgets and measured baselines
 
+> Iteration 37 raised the JS raw ceiling from 1,000 kB to 1,050 kB. The cause is
+> the compiled voice script (`src/spoken-lines.js`, 476 sentences, ~80 kB of text)
+> which ships as bundle data so a clip can be found by text without a network
+> round trip. Gzip stayed under its unchanged 300 kB ceiling, and the audio itself
+> is a separate static asset streamed per line.
+
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
 date.
@@ -10,7 +16,7 @@ date.
 |---|---|---|
 | Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
 | Triangles, opening view | ≤ 140,000 | review |
-| JS bundle (raw / gzip) | 1,000 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
+| JS bundle (raw / gzip) | 1,050 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
 | CSS (raw / gzip) | 60 kB / 20 kB | same |
 | Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |
 | Android frames in budget | ≥ 95% | same |
@@ -44,6 +50,13 @@ measurement.**
 The draw-call count matches the 0.1.5-beta.1 release note (61 calls / 109,824
 triangles) within two calls, which is good evidence that static batching is
 stable and that this baseline is comparable across builds.
+
+### Iteration 37 addition
+
+With the 476-line script compiled in, the production build measured 974 kB raw /
+264 kB gzip of JavaScript and 18.2 kB / 5.1 kB of CSS on the same machine, tests
+138, build 1.80 s. That is 80 kB of text for the whole script, and the audio is
+not in the bundle at all.
 
 ## How to measure
 

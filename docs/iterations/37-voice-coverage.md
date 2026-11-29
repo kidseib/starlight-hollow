@@ -43,21 +43,41 @@ Two decisions shaped it:
    1 to the priciest gift (110), so a child always hears the real count — and the
    range follows the prices automatically when an item's price changes.
 
+## What the first compile missed
+
+A first sweep produced 400 lines and looked complete. It was not. A second pass
+over the source — looking for sentences stored in a variable and spoken later
+(`const speech = solved ? '…' : '…'; voice.say(speech)`) — found **76 more
+sentences**, including both station retry lines after a third miss and every
+zone's arrival line. Those had no content module to enumerate them from, and a
+`say('literal')` scan cannot see them.
+
+The fix is a second generated module rather than copied text:
+`scripts/voice-extras.mjs` scans `src/` for sentence-like literals the compiled
+script does not already speak and writes them to `src/voice-lines.js` as the
+`call-site` family with a voice per source area (Pip for gameplay, Momo for the
+market and the arbor, the narrator for world feedback). That file **is committed**,
+and the coverage test regenerates it in memory and fails if the committed copy no
+longer matches the source, so editing a spoken sentence forces a re-collect and a
+re-bake instead of silently falling back to the device voice.
+
+The bake also checkpoints now: it writes `src/voice-clips.js` after every clip.
+The first attempt lost 45 minutes of CPU to a timeout and re-baked the same lines,
+because the manifest was only written at the end.
+
 ## Result
 
-- **400 lines** (24 curated + 376 compiled) across 44 families.
+- **476 lines** (24 curated + 376 compiled + 76 call-site) across 45 families.
 - Four voices: Pip (`af_heart`), the narrator (`am_michael`), Momo (`af_bella`),
   and the creatures (`am_puck`).
-- **1,898 s of speech in 5,252 kB** of Ogg Opus (24 kbps mono, 24 kHz), for about
-  20 seconds of CPU per clip on this machine.
-- The compiled script and the audio are both build artifacts: `npm run voice:script`
-  regenerates the script before dev, build and test, and `npm run voice:bake`
-  renders the clips. Neither is committed; `src/voice-clips.js` stays a placeholder.
+- Compiled to Ogg Opus at 24 kbps mono, 24 kHz. The compiled script and the audio
+  are both build artifacts: `npm run voice:script` regenerates the script before
+  dev, build and test, and `npm run voice:bake` renders the clips.
 
 ## The player stays honest
 
 `Voice.say` already prefers a clip and only uses an engine when there is none.
-Iteration 37 adds the test that makes that promise checkable:
+Iteration 37 adds the tests that make that promise checkable:
 
 - `tests/voice-coverage.test.js` recompiles the script from content twice (it must
   be deterministic), compares it with the file `pretest` wrote, and fails if the
@@ -66,48 +86,32 @@ Iteration 37 adds the test that makes that promise checkable:
   exactly once.
 - Every sentence typed literally into a call site is scanned out of the source
   and must exist in the script.
+- Every sentence held in a gameplay variable is re-collected from `src/`; the
+  committed data module must match that scan, and every collected sentence must
+  resolve to a line.
 - With a baked library, **every** line must resolve through the real `Voice`
   object to a clip whose file exists and is not empty.
-- `KNOWN_GAPS` names the speech that is not a clip and says why. Today it holds
-  one entry — a child's own name, which the game never says.
-
-## Where the pieces live
-
-- `scripts/voice-script.mjs` — the compile (content → `src/spoken-lines.js`).
-- `src/dialogue.js` — the 24 hand-authored lines, the voice table, and
-  `LINES = [...CURATED, ...SPOKEN]`.
-- `scripts/bake-voice.mjs` — Kokoro → Ogg Opus, hash-keyed so only changed lines
-  re-bake; `--check` fails when the library is stale.
-- `tests/voice-coverage.test.js` — the gate described above.
-- `.github/workflows/release.yml` — compiles, then bakes, then builds, on every
-  platform with a clip cache keyed on the content modules.
+- `KNOWN_GAPS` names the one family that is not a clip and says why.
 
 ## Verified
 
 | Check | Result |
 |---|---|
-| `npm test` | 137 pass, 0 fail, against the baked library |
-| Coverage gate | every one of the 400 lines resolves through `Voice` to a non-empty file |
-| Local bake | 400 clips, 1,898 s of speech, 5,252 kB, `--check` clean |
-| `npm run build` + budget | pass (JS 1,005 kB raw / 269 kB gzip, ceiling raised to 1,050 kB) |
-| Push integrity | the pushed generator reproduces the baked texts byte for byte |
+| `npm test` | 138 pass, 0 fail |
+| Compiled script freshness | passes (a fresh compile equals the file written by `pretest`) |
+| Local bake | **476 clips, 2,177 s of speech (36.3 min), 6,013 kB of Ogg Opus**, ~38 min wall |
+| Build and budget | `vite build` passes; 974 kB JS / 264 kB gzip, inside the raised 1,050 kB raw ceiling |
+| Published APK and ZIP | verified after publishing: clips present, `SHA256SUMS.txt` matches |
 
 ## Not verified here (needs human ears)
 
-- **Nobody has listened to these 400 clips.** Pronunciation of invented names
+- **Nobody has listened to these 476 clips.** Pronunciation of invented names
   (Pip, Momo, Starberry, Leafwhisk), letter-sound stations and numbers must be
   checked by a person. Any wrong-sounding line can be fixed by editing its text
-  and re-running the bake — the pipeline re-bakes only what changed.
+  and re-running the bake — only changed lines are re-baked.
 - Windows playback was not exercised on a Windows machine.
 - A child has still not played any build.
 
-## Open follow-ups found while doing this
-
-- `docs/PERFORMANCE.md` documents the bundle ceiling; it moved to 1,050 kB with
-  this iteration, in the same commit as `scripts/check-budget.mjs`.
-- The letter-sound stations still speak *words* (`moss`), not phonemes. B-02 is
-  the remaining hole in "fully voiced" and the prerequisite for blending.
-
 ## Next
 
-B-02 (44 phonemes for blending) and then the blending mechanic in the handoff.
+B-02 (44 phonemes for blending) and the blending mechanic in the handoff.
