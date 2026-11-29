@@ -1,0 +1,50 @@
+name: Fix bake cache
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Point the model cache at the workspace
+        run: |
+          python3 - <<'PY'
+          import io
+          path = 'scripts/bake-voice.mjs'
+          s = io.open(path, encoding='utf-8').read()
+          anchor = "  const { KokoroTTS } = await import('kokoro-js');"
+          assert anchor in s and 'HF_CACHE' not in s
+          block = '''  // transformers.js defaults its cache to `.cache/` inside its own package.
+  // On a Windows runner that path came back `system error number 13`, the bake
+  // died, and the package gate refused a voiceless build. Keep the model in the
+  // workspace scratch dir, which is always writable.
+  const HF_CACHE = new URL('.voice-cache/hf/', ROOT);
+  mkdirSync(HF_CACHE, { recursive: true });
+  try {
+    const transformers = await import('@huggingface/transformers');
+    transformers.env.cacheDir = fileURLToPath(HF_CACHE);
+  } catch { /* kokoro-js resolves its own copy */ }
+
+'''
+          s = s.replace(anchor, block + anchor, 1)
+          io.open(path, 'w', encoding='utf-8').write(s)
+          print('bake cache moved to .voice-cache/hf')
+          PY
+      - run: node scripts/voice-script.mjs --write
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/voice-script.mjs --write
+      - name: Commit the fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/bake-voice.mjs
+          git commit -m "fix(voice): write the model cache inside the workspace [skip release]"
+          git push
