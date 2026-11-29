@@ -107,7 +107,12 @@ async function main() {
     for (const line of LINES) {
       const clip = clips[line.id];
       if (!clip) continue;
-      ordered[line.id] = clip;
+      // Build the shipped entry explicitly: a manifest restored from the cache
+      // may still carry `text`, and copying the cached object verbatim would
+      // copy that duplicate text straight back into the bundle.
+      ordered[line.id] = {
+        id: clip.id, file: clip.file, ms: clip.ms, voice: clip.voice, hash: clip.hash, bytes: clip.bytes,
+      };
       totalMs += clip.ms;
       totalBytes += clip.bytes;
     }
