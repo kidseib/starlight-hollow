@@ -1,0 +1,76 @@
+name: Fix the voice cache
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Stop shipping sentence text, compact the manifest, always rewrite it
+        run: |
+          python3 - <<'PY'
+          import io
+          path = 'scripts/bake-voice.mjs'
+          s = io.open(path, encoding='utf-8').read()
+
+          # 1. The manifest is described by the machine, not a human.
+          old = '      bytes: statSync(outPath).size,\n      text: line.text,\n    };'
+          new = '''      bytes: statSync(outPath).size,
+      // No `text` here on purpose: the manifest ships to every device, and the
+      // sentences already live in the spoken script. At 552 clips the copied
+      // text alone was ~50 kB of duplicate JavaScript, enough to break the
+      // bundle budget for no benefit. Change detection uses `hash`.''' + '\n    };'
+          assert old in s, 'clip shape anchor missing'
+          s = s.replace(old, new)
+
+          # 2. Compact, not pretty-printed.
+          old = 'export default ${JSON.stringify(data, null, 2)};'
+          assert old in s, 'manifest anchor missing'
+          s = s.replace(old, 'export default ${JSON.stringify(data)};')
+
+          # 3. Rewrite the manifest even when every clip came from the cache.
+          early = '''  if (!stale.length) {
+    console.log(`bake-voice: all ${LINES.length} clips are current`);
+    return;
+  }
+'''
+          assert early in s, 'early return anchor missing'
+          s = s.replace(early, '', 1)
+          anchor = '    return { totalMs, totalBytes };\n  };\n'
+          assert anchor in s, 'save anchor missing'
+          moved = anchor + '''
+  // Rewrite the manifest even when every clip is current. A cache hit must
+  // not keep an older manifest format alive: 0.1.5-beta.16 and .17 both shipped
+  // an over-budget bundle because a stale cache kept the old shape.
+  if (!stale.length) {
+    console.log(`bake-voice: all ${LINES.length} clips are current`);
+    save();
+    return;
+  }
+'''
+          s = s.replace(anchor, moved, 1)
+
+          io.open(path, 'w', encoding='utf-8').write(s)
+          print('bake-voice: compact manifest, no duplicated text, always rewritten')
+          PY
+      - run: npm test
+      - run: npm run build
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/bake-voice.mjs
+          git commit -m "perf(voice): compact clip manifest, and always rewrite it on a cache hit [skip release]"
+          git push
