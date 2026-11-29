@@ -84,6 +84,24 @@ const loadMs = Date.now() - started;
 await page.waitForSelector('#play-btn', { state: 'visible', timeout: 30000 });
 await page.waitForTimeout(600);
 
+// Report-only: measure the establishing view the child sees first, on the title screen, before Play. This never gates; it is quoted beside the
+// graded play frame so both numbers come from the same run.
+const introCallsRaw = await page.evaluate(() => new Promise((resolve) => {
+  const renderer = window.__starlight?.renderer;
+  const calls = [];
+  let n = 0;
+  const tick = () => {
+    calls.push(renderer?.info?.render?.calls ?? 0);
+    n += 1;
+    if (n >= 45) resolve(calls);
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}));
+const introSorted = [...introCallsRaw].sort((a, b) => a - b);
+const introCalls = introSorted[Math.floor(introSorted.length / 2)] ?? 0;
+const introPeak = introSorted[introSorted.length - 1] ?? 0;
+
 await page.click('#play-btn');
 // A fixed sleep is a race: a loaded runner can take longer than any guess, and
 // a click can be swallowed while the renderer warms up. Wait for the real play
@@ -102,25 +120,6 @@ if (!reached) {
     .then(() => true)
     .catch(() => false);
 }
-// Report-only: measure the establishing view the child sees first, before the
-// camera settles onto the player. This never gates; it is quoted beside the
-// graded play frame so both numbers come from the same run.
-const introCallsRaw = await page.evaluate(() => new Promise((resolve) => {
-  const renderer = window.__starlight?.renderer;
-  const calls = [];
-  let n = 0;
-  const tick = () => {
-    calls.push(renderer?.info?.render?.calls ?? 0);
-    n += 1;
-    if (n >= 45) resolve(calls);
-    else requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}));
-const introSorted = [...introCallsRaw].sort((a, b) => a - b);
-const introCalls = introSorted[Math.floor(introSorted.length / 2)] ?? 0;
-const introPeak = introSorted[introSorted.length - 1] ?? 0;
-
 // The first seconds are an establishing camera; the frame a child actually
 // plays in is the first-person view once the camera is on the player. Wait for
 // that (bounded, and reported honestly if it never happens) so a fast runner
