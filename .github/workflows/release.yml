@@ -1,0 +1,326 @@
+name: Release
+
+# One pipeline, one version, one tag, one published prerelease.
+#
+# On a green push to main this workflow decides the next version, builds the
+# Windows package and the Android APK from that exact commit, runs the tests and
+# a real boot-and-play smoke test, then publishes a prerelease with checksums.
+# Stable releases are promoted deliberately with a workflow_dispatch bump; a
+# published stable tag is never rewritten.
+#
+# See docs/RELEASE.md for the rules this file implements.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.github/lock-parts/**'
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump for this run'
+        type: choice
+        options: [prerelease, patch, minor, major]
+        default: prerelease
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  # 1. Decide the version, write it into package.json and the Android manifest,
+  #    and commit that exact source so every artifact below is built from the
+  #    same SHA. The commit carries [skip release] so it cannot loop.
+  prepare:
+    name: Decide version
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.head_commit &&
+       !contains(github.event.head_commit.message, '[skip release]'))
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Next version
+        id: version
+        env:
+          BUMP: ${{ github.event.inputs.bump || 'prerelease' }}
+        run: node scripts/version.mjs bump "$BUMP" --version-code "${GITHUB_RUN_NUMBER}" --github-output
+
+      - name: Refuse a version that already exists
+        run: |
+          if git rev-parse "refs/tags/${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "::error::Tag ${{ steps.version.outputs.tag }} already exists. Published versions are immutable."
+            exit 1
+          fi
+
+      - name: Commit the version
+        id: commit
+        run: |
+          git config user.name  "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add package.json package-lock.json android/app/build.gradle
+          if git diff --cached --quiet; then
+            echo "No version files changed"
+          else
+            git commit -m "chore(release): ${{ steps.version.outputs.tag }} [skip release]"
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # 2. Everything that can be proved on a cheap runner, in one place: the whole
+  #    test suite (not a subset), the production build, the size budget.
+  web:
+    name: Tests and web build
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+      - name: Full test suite
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Bundle budget
+        run: node scripts/check-budget.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 7
+
+  # 3. A build that passes unit tests can still fail to open. This starts the
+  #    real bundle in a real Chromium, presses Play, and asserts the game runs.
+  smoke:
+    name: Boot and play smoke test
+    needs: [prepare, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Install browser
+        run: |
+          npm install -g playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+
+      - name: Boot, press Play, assert the game runs
+        run: |
+          npx vite preview --host 127.0.0.1 --port 3001 > preview.log 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill $PREVIEW_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3001/; then break; fi
+            sleep 1
+          done
+          PLAYWRIGHT_PATH="$(npm root -g)/playwright" node scripts/smoke.mjs http://127.0.0.1:3001/
+
+      - name: Preview log
+        if: always()
+        run: cat preview.log || true
+
+  # 4. Android: the same web bundle inside the Capacitor shell. Debug-signed so
+  #    it installs beside the published app without Play Store involvement.
+  android:
+    name: Android APK
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Name and inspect the APK
+        run: |
+          mkdir -p release-assets
+          cp android/app/build/outputs/apk/debug/app-debug.apk \
+             "release-assets/Starlight-Hollow-Android-${{ needs.prepare.outputs.version }}.apk"
+          ls -l release-assets
+          (command -v aapt >/dev/null && aapt dump badging release-assets/*.apk | head -5) || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  # 5. Windows: portable EXE + installer, zipped by desktop/bundle.mjs.
+  windows:
+    name: Windows package
+    needs: prepare
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build portable, installer and ZIP
+        run: npm run build:windows
+
+      - name: Verify ZIP contents
+        shell: pwsh
+        run: |
+          $zip = 'artifacts/Starlight-Hollow-Windows-x64.zip'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $zip))
+          try {
+            $actual = @($archive.Entries | ForEach-Object FullName | Sort-Object)
+            $expected = @('START-HERE.txt', 'Starlight-Hollow-Portable.exe', 'Starlight-Hollow-Setup.exe')
+            if (Compare-Object $actual $expected) { throw "Unexpected ZIP entries: $actual" }
+            foreach ($entry in $archive.Entries) {
+              $stream = $entry.Open()
+              try { $buffer = New-Object byte[] 1048576; while ($stream.Read($buffer, 0, $buffer.Length) -gt 0) {} }
+              finally { $stream.Dispose() }
+            }
+            "ZIP is CRC-clean with $($actual.Count) entries"
+          } finally { $archive.Dispose() }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-zip
+          path: artifacts/Starlight-Hollow-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  # 6. Publish. Only runs when every build and check above succeeded.
+  publish:
+    name: Publish prerelease
+    needs: [prepare, web, smoke, android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded
+
+      - name: Collect assets and checksums
+        run: |
+          mkdir -p release-assets
+          find downloaded -type f \( -name '*.apk' -o -name '*.zip' \) -exec cp {} release-assets/ \;
+          ls -l release-assets
+          node scripts/asset-manifest.mjs release-assets --json assets.json --sums release-assets/SHA256SUMS.txt
+
+      - name: Generate release notes
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          node scripts/release-notes.mjs \
+            --out release-notes.md \
+            --version "$VERSION" \
+            --assets assets.json \
+            --checksums release-assets/SHA256SUMS.txt \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --commit "${{ needs.prepare.outputs.commit }}"
+
+      - name: Create the prerelease and attach assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+          COMMIT: ${{ needs.prepare.outputs.commit }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Release $TAG already exists; published versions are immutable."
+            exit 1
+          fi
+          FLAGS=""
+          if [ "$PRERELEASE" = "true" ]; then FLAGS="--prerelease"; else FLAGS="--latest"; fi
+          gh release create "$TAG" \
+            --target "$COMMIT" \
+            --title "Starlight Hollow $VERSION" \
+            --notes-file release-notes.md \
+            $FLAGS
+          gh release upload "$TAG" release-assets/*.apk release-assets/*.zip release-assets/SHA256SUMS.txt
+
+      # The release is only "published" if a stranger can download what it
+      # advertises and get the bytes that were verified.
+      - name: Re-download and verify the published assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          mkdir -p verified
+          gh release download "$TAG" --dir verified
+          cd verified
+          sha256sum -c SHA256SUMS.txt
+          echo "Verified:"; ls -l
