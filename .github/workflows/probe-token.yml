@@ -6,15 +6,34 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Try to create and delete a draft release
+      - name: Remove earlier probe draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE "/repos/${{ github.repository }}/releases/462742274" && echo removed-old || echo no-old
+      - name: Tag ref then release without target
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -x
-          gh api -X POST "/repos/${{ github.repository }}/releases" \
-            -f tag_name="probe-token-${{ github.run_id }}" \
-            -f name="probe" -F draft=true || echo "POST_FAILED=$?"
-          gh api "/repos/${{ github.repository }}/releases?per_page=100" \
-            --jq '.[] | select(.tag_name | startswith("probe-token")) | .id' > ids.txt || true
-          cat ids.txt
-          while read -r id; do gh api -X DELETE "/repos/${{ github.repository }}/releases/$id" && echo "deleted $id"; done < ids.txt
+          SHA=$(git rev-parse HEAD)
+          echo "$SHA"
+          gh api -X POST "/repos/${{ github.repository }}/git/refs" \
+            -f ref="refs/tags/probe-tag-${{ github.run_id }}" -f sha="$SHA" || echo "REF_FAILED=$?"
+          printf 'probe notes\n' > notes.md
+          gh release create "probe-tag-${{ github.run_id }}" --prerelease --title probe --notes-file notes.md || echo "CREATE_NOTARGET_FAILED=$?"
+      - name: Release with target and prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -x
+          SHA=$(git rev-parse HEAD)
+          gh release create "probe-target-${{ github.run_id }}" --target "$SHA" --prerelease --title probe2 --notes-file notes.md || echo "CREATE_TARGET_FAILED=$?"
+      - name: Clean up probe releases and tags
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -x
+          gh api "/repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | select(.tag_name | test("^probe-")) | .id' | while read -r id; do gh api -X DELETE "/repos/${{ github.repository }}/releases/$id" && echo "deleted release $id"; done
+          gh api "/repos/${{ github.repository }}/git/matching-refs/tags/probe-" --jq '.[].ref' | while read -r ref; do gh api -X DELETE "/repos/${{ github.repository }}/git/$ref" && echo "deleted $ref"; done
