@@ -4,11 +4,27 @@ import { Capacitor } from '@capacitor/core';
 import { Input } from './engine/input.js';
 import { GameAudio } from './engine/audio.js';
 import { Voice } from './engine/voice.js';
+import { writeSave, importSave } from './engine/save.js';
 import { HUD } from './ui/hud.js';
 import { TouchControls } from './ui/touch.js';
 import { Game } from './game/game.js';
 import { reducedMotion, setReducedMotion } from './engine/motion.js';
 import { AdaptiveResolution } from './engine/renderQuality.js';
+import { attachLifecycle } from './engine/lifecycle.js';
+import './saveCode.css';
+
+// A save code restored from the pause screen is applied before anything reads
+// the disk. The reload that follows can flush the old progress on its way out;
+// this runs afterwards and wins, so a restore is never a half-restore.
+function applyPendingRestore() {
+  let code = null;
+  try { code = sessionStorage.getItem('starlight-hollow-restore'); } catch { return; }
+  if (!code) return;
+  try { sessionStorage.removeItem('starlight-hollow-restore'); } catch { /* best effort */ }
+  const imported = importSave(code);
+  if (imported) writeSave(imported);
+}
+applyPendingRestore();
 
 const canvas = document.getElementById('game');
 
@@ -60,7 +76,6 @@ input.onDevice = (device) => {
 input.onPause = () => {
   // Start is a toggle, like Escape: a pad-only child can always pause and come back.
   if (game.state === 'play') game.pause();
-  else if (game.state === 'paused') game.resume();
   else if (game.state === 'paused') game.resume();
   else if (game.state === 'shop') game.closeShop();
 };
@@ -147,11 +162,10 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyM') setMuted(!muted);
 });
 
-window.addEventListener('pagehide', () => game.flushProgress());
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && game.state === 'play') game.pause();
-});
+// Android pauses the whole WebView when the child leaves the app. One owner
+// for that transition: pause, flush the save, and restore audio and speech on
+// return, so a phone call never costs progress or leaves Pip mute.
+attachLifecycle({ doc: document, win: window, game, audio, voice });
 
 // If the browser refuses pointer lock, tell the child how to look around.
 canvas.addEventListener('pointerlockerror', () => {
