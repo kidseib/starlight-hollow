@@ -21,6 +21,7 @@ jobs:
       - run: npm ci
       - run: python3 patches/40-apply.py
       - run: npm test
+      - run: npm run build
       - run: npm run check:budget
       - name: Commit
         run: |
