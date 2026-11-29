@@ -19,10 +19,11 @@
 // re-bakes one clip, and `--check` in CI catches a script change that was never
 // baked.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, statSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { LINES, VOICES } from '../src/dialogue.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -131,13 +132,13 @@ async function main() {
 
   let made = 0;
   for (const { line, hash, file } of stale) {
-    const wav = new URL(`${line.id}.wav`, TMP);
+    const wav = fileURLToPath(new URL(`${line.id}.wav`, TMP));
+    const out = fileURLToPath(new URL(file, OUT_DIR));
     const started = Date.now();
     const audio = await model.generate(line.text, { voice: VOICES[line.voice] ?? VOICES.pip });
-    await audio.save(wav.pathname);
-    const out = new URL(file, OUT_DIR);
-    encode(wav.pathname, out.pathname);
-    rmSync(wav.pathname, { force: true });
+    await audio.save(wav);
+    encode(wav, out);
+    rmSync(wav, { force: true });
     // Kokoro renders at 24 kHz; the encoded length is what the player needs.
     const samples = audio.audio.length;
     const ms = Math.round((samples / (audio.sampling_rate || 24000)) * 1000);
@@ -147,7 +148,7 @@ async function main() {
       ms,
       voice: line.voice,
       hash,
-      bytes: statSync(out.pathname).size,
+      bytes: statSync(out).size,
       text: line.text,
     };
     made++;
@@ -156,7 +157,7 @@ async function main() {
 
   // Drop clips whose line no longer exists, so the library cannot drift.
   const ids = new Set(LINES.map((l) => l.id));
-  for (const file of existsSync(OUT_DIR) ? (await import('node:fs')).readdirSync(OUT_DIR) : []) {
+  for (const file of readdirSync(OUT_DIR)) {
     const id = file.replace(/\.ogg$/, '');
     if (file.endsWith('.ogg') && !ids.has(id)) rmSync(new URL(file, OUT_DIR), { force: true });
   }
