@@ -1,0 +1,122 @@
+build: 1042b90
+run 1: exit 0
+{
+  "url": "http://127.0.0.1:3001/",
+  "loadMs": 7318,
+  "playWaitMs": 2012,
+  "clickRetried": false,
+  "state": "play",
+  "zone": "meadow",
+  "drawCalls": 94,
+  "triangles": 113630,
+  "pixelRatio": 1,
+  "buffer": [
+    1280,
+    720
+  ],
+  "goal": "🍃 Choose a glowing arch",
+  "audioWarnings": [],
+  "consoleErrors": [],
+  "failures": []
+}
+
+smoke: PASS
+run 2: exit 1
+{
+  "url": "http://127.0.0.1:3001/",
+  "loadMs": 7611,
+  "playWaitMs": 2018,
+  "clickRetried": false,
+  "state": "play",
+  "zone": "meadow",
+  "drawCalls": 977,
+  "triangles": 157949,
+  "pixelRatio": 1,
+  "buffer": [
+    1280,
+    720
+  ],
+  "goal": "🍃 Choose a glowing arch",
+  "audioWarnings": [],
+  "consoleErrors": [],
+  "failures": [
+    "draw calls 977 exceed budget 900"
+  ]
+}
+
+smoke: FAILED — draw calls 977 exceed budget 900
+run 3: exit 1
+{
+  "url": "http://127.0.0.1:3001/",
+  "loadMs": 7614,
+  "playWaitMs": 2016,
+  "clickRetried": false,
+  "state": "play",
+  "zone": "meadow",
+  "drawCalls": 981,
+  "triangles": 157957,
+  "pixelRatio": 1,
+  "buffer": [
+    1280,
+    720
+  ],
+  "goal": "🍃 Choose a glowing arch",
+  "audioWarnings": [],
+  "consoleErrors": [],
+  "failures": [
+    "draw calls 981 exceed budget 900"
+  ]
+}
+
+smoke: FAILED — draw calls 981 exceed budget 900
+run 4: exit 1
+{
+  "url": "http://127.0.0.1:3001/",
+  "loadMs": 7501,
+  "playWaitMs": 2011,
+  "clickRetried": false,
+  "state": "play",
+  "zone": "meadow",
+  "drawCalls": 980,
+  "triangles": 157955,
+  "pixelRatio": 1,
+  "buffer": [
+    1280,
+    720
+  ],
+  "goal": "🍃 Choose a glowing arch",
+  "audioWarnings": [],
+  "consoleErrors": [],
+  "failures": [
+    "draw calls 980 exceed budget 900"
+  ]
+}
+
+smoke: FAILED — draw calls 980 exceed budget 900
+run 5: exit 1
+{
+  "url": "http://127.0.0.1:3001/",
+  "loadMs": 7482,
+  "playWaitMs": 2010,
+  "clickRetried": false,
+  "state": "play",
+  "zone": "meadow",
+  "drawCalls": 976,
+  "triangles": 157947,
+  "pixelRatio": 1,
+  "buffer": [
+    1280,
+    720
+  ],
+  "goal": "🍃 Choose a glowing arch",
+  "audioWarnings": [],
+  "consoleErrors": [],
+  "failures": [
+    "draw calls 976 exceed budget 900"
+  ]
+}
+
+smoke: FAILED — draw calls 976 exceed budget 900
+failures: 4
+--- preview log ---
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m3001[22m/[39m
