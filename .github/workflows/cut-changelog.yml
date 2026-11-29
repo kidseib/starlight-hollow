@@ -1,0 +1,52 @@
+name: Cut changelog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Cut
+        run: |
+          python3 - <<'PY'
+          import io
+          path = 'CHANGELOG.md'
+          s = io.open(path, encoding='utf-8').read()
+          if '## 0.1.5-beta.21' in s:
+              print('already cut')
+              raise SystemExit(0)
+          placeholder = (
+              '\n\n_Nothing yet. The next iteration (B-12 growth: skip counting by twos)'
+              ' adds its entry here._\n\n## 0.1.5-beta.21 — 29 November 2026'
+          )
+          marker = '## Unreleased\n\n**The Hollow Word Tree'
+          if marker not in s:
+              raise SystemExit('unexpected changelog shape')
+          s = s.replace(marker, '## Unreleased' + placeholder + '\n\n**The Hollow Word Tree', 1)
+          row = (
+              '| [0.1.5-beta.21](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.21)'
+              ' | 2026-11-29 | The Hollow Word Tree: a second blending gate where three'
+              ' panes light one letter at a time and the door opens onto a walk-in hollow; 558 clips |\n'
+          )
+          anchor = '| [0.1.5-beta.20]'
+          if row not in s:
+              k = s.index(anchor)
+              s = s[:k] + row + s[k:]
+          io.open(path, 'w', encoding='utf-8').write(s)
+          print('cut 0.1.5-beta.21')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): 0.1.5-beta.21 [skip release]"
+          git push
