@@ -1,0 +1,42 @@
+name: Diagnose smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm install -g playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - name: Run smoke and capture everything
+        run: |
+          (npx vite preview --host 127.0.0.1 --port 3001 >/tmp/preview.log 2>&1 &)
+          sleep 3
+          set +e
+          PLAYWRIGHT_PATH=$(npm root -g)/playwright node scripts/smoke.mjs http://127.0.0.1:3001/ >smoke-report.txt 2>&1
+          echo "SMOKE EXIT $?" >> smoke-report.txt
+          echo '--- preview log ---' >> smoke-report.txt
+          tail -40 /tmp/preview.log >> smoke-report.txt
+          set -e
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add smoke-report.txt
+          git commit -m "ci: smoke report [skip release]" || true
+          git push || true
