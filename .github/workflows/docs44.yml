@@ -1,0 +1,28 @@
+name: Docs iteration 44
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 patches/44docs.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund > /dev/null && npm test > /dev/null && npm run build > /dev/null
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f patches/44docs.py
+          git add -A
+          git commit -m "docs(iteration 44): the Twenty Steps and the lighter hub [skip release]"
+          git push
