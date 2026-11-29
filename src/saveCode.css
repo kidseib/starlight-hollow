@@ -1,0 +1,33 @@
+/* Save code: a grown-up tool, so it is quiet, monospaced and copyable. */
+.grownup-save {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.grownup-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid rgba(38, 49, 79, .12);
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+  resize: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.grownup-save-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.grownup-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8792ad;
+}
