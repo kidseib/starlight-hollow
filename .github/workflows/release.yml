@@ -90,7 +90,8 @@ jobs:
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # 2. Everything that can be proved on a cheap runner, in one place: the whole
-  #    test suite (not a subset), the production build, the size budget.
+  #    test suite (not a subset), the production build, the size budget, and the
+  #    voice library baked from the script before the build copies it in.
   web:
     name: Tests and web build
     needs: prepare
@@ -117,7 +118,7 @@ jobs:
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
-          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
           node scripts/bake-voice.mjs
 
       - name: Full test suite
@@ -215,7 +216,7 @@ jobs:
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
-          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
           node scripts/bake-voice.mjs
 
       - run: npm run build
@@ -269,7 +270,7 @@ jobs:
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
-          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
           node scripts/bake-voice.mjs
 
       - name: Build portable, installer and ZIP
