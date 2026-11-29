@@ -22,6 +22,8 @@
 // can silently drift back to the device voice.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { LINES, lineForText, normaliseLine } from '../src/dialogue.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -111,7 +113,11 @@ export const CALL_SITE_LINES = ${JSON.stringify(lines, null, 2)};
 `;
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+// Cross-platform on purpose: a `'/'`-based check never matches a Windows path,
+// so this tool would silently do nothing in a Windows CI job.
+const invokedDirectly = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
   const extras = collectExtras();
   if (process.argv.includes('--write')) {
     writeFileSync(MODULE, renderExtras(extras));
