@@ -7,6 +7,7 @@
 // animation softens or stops under `reducedMotion()`.
 
 import * as THREE from 'three';
+import { mergeStatic } from './staticMerge.js';
 import { makeSprite } from './textures.js';
 import { reducedMotion } from '../engine/motion.js';
 import {
@@ -82,6 +83,14 @@ export class Garden {
     this._buildBowl();
     this._buildLanterns();
     this._buildArbor();
+
+    // Each posy cluster is a small bush of 20+ meshes that only ever moves as a
+    // whole (the bed shows or hides it), so merge inside the cluster. That keeps
+    // the toggle and turns ~140 draw calls into a handful, which is what lets a
+    // child's phone draw the whole hub without dropping frames.
+    for (const cluster of this.posyClusters) {
+      mergeStatic(cluster, { tag: 'garden-posy-static' });
+    }
 
     this.group.traverse((o) => {
       if (o.isMesh) o.castShadow = false;

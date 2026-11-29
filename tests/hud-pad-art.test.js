@@ -61,3 +61,11 @@ test('the remaining borrowed pictures are only the animal picture pads', () => {
   assert.ok(icons.length > 0, 'picture pads still exist');
   assert.ok(new Set(icons).size <= 34, 'no new emoji pictures snuck in');
 });
+
+test('the hub garden merges each posy cluster instead of drawing every petal', () => {
+  const garden = read('src/world/garden.js');
+  assert.ok(/import \{ mergeStatic \} from '\.\/staticMerge\.js'/.test(garden), 'the garden uses the merger');
+  assert.ok(/for \(const cluster of this\.posyClusters\) \{\s*mergeStatic\(cluster/.test(garden), 'each posy cluster is merged as a unit');
+  // The cluster is what the save toggles, so merging inside it keeps the state.
+  assert.ok(/this\.posyClusters\.forEach\(\(cluster/.test(garden), 'gift state still toggles whole clusters');
+});
