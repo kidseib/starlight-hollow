@@ -1,0 +1,20 @@
+name: probe-release-token
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to create and delete a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -x
+          gh api -X POST "/repos/${{ github.repository }}/releases" \
+            -f tag_name="probe-token-${{ github.run_id }}" \
+            -f name="probe" -F draft=true || echo "POST_FAILED=$?"
+          gh api "/repos/${{ github.repository }}/releases?per_page=100" \
+            --jq '.[] | select(.tag_name | startswith("probe-token")) | .id' > ids.txt || true
+          cat ids.txt
+          while read -r id; do gh api -X DELETE "/repos/${{ github.repository }}/releases/$id" && echo "deleted $id"; done < ids.txt
