@@ -102,6 +102,25 @@ if (!reached) {
     .then(() => true)
     .catch(() => false);
 }
+// Report-only: measure the establishing view the child sees first, before the
+// camera settles onto the player. This never gates; it is quoted beside the
+// graded play frame so both numbers come from the same run.
+const introCallsRaw = await page.evaluate(() => new Promise((resolve) => {
+  const renderer = window.__starlight?.renderer;
+  const calls = [];
+  let n = 0;
+  const tick = () => {
+    calls.push(renderer?.info?.render?.calls ?? 0);
+    n += 1;
+    if (n >= 45) resolve(calls);
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}));
+const introSorted = [...introCallsRaw].sort((a, b) => a - b);
+const introCalls = introSorted[Math.floor(introSorted.length / 2)] ?? 0;
+const introPeak = introSorted[introSorted.length - 1] ?? 0;
+
 // The first seconds are an establishing camera; the frame a child actually
 // plays in is the first-person view once the camera is on the player. Wait for
 // that (bounded, and reported honestly if it never happens) so a fast runner
@@ -213,6 +232,8 @@ const summary = {
   zone: report.zone,
   drawCalls: report.drawCalls,
   drawCallsPeak: report.drawCallsPeak,
+  introCalls,
+  introPeak,
   triangles: report.triangles,
   pixelRatio: report.pixelRatio,
   buffer: report.buffer,
