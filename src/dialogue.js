@@ -8,9 +8,8 @@
 // everything else still falls back to the old engine.
 //
 // Voices: Pip is `af_heart` (warm, unhurried). The narrator is `am_michael`
-// (lower, calmer). Momo keeps the market and the garden, and the creatures are
-// bright little visitors. Add a line here, run the bake, and the coverage test
-// fails until the clip exists.
+// (lower, calmer). Add a line here, run the bake, and the coverage test fails
+// until the clip exists.
 
 import { SPOKEN } from './spoken-lines.js';
 

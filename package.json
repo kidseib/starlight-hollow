@@ -1,7 +1,7 @@
 {
   "name": "starlight-hollow",
   "private": true,
-  "version": "0.1.5-beta.13",
+  "version": "0.1.5-beta.9",
   "type": "module",
   "description": "Starlight Hollow - a first-person educational adventure for young explorers.",
   "scripts": {
@@ -13,18 +13,20 @@
     "pretest": "node scripts/voice-script.mjs --write",
     "test": "node --test tests/*.test.js",
     "voice:script": "node scripts/voice-script.mjs --write",
+    "voice:extras": "node scripts/voice-extras.mjs --write",
+    "voice:audit": "node scripts/voice-extras.mjs",
     "test:smoke": "node scripts/smoke.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "release:version": "node scripts/version.mjs",
     "release:notes": "node scripts/release-notes.mjs",
     "build:windows": "npm run build && electron-builder --win nsis portable --x64 --publish never && node desktop/bundle.mjs",
-    "voice:bake": "npm run voice:script && node scripts/bake-voice.mjs",
+    "voice:bake": "npm run voice:extras && npm run voice:script && node scripts/bake-voice.mjs",
     "voice:check": "node scripts/bake-voice.mjs --check"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
-    "@fontsource-variable/fredoka": "5.2.8",
+    "@fontsource-variable/fredoka": "^5.2.8",
     "three": "^0.169.0"
   },
   "devDependencies": {

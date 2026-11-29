@@ -28,6 +28,7 @@ import { HOLLOW, HOLLOW_LOOT, HOLLOW_GATES } from '../src/game/hollow.js';
 import { SHOP_ITEMS } from '../src/game/shop.js';
 import { ORNAMENTS } from '../src/game/workshop.js';
 import { CURIO_LINES, stoneFact } from '../src/game/curios.js';
+import { CALL_SITE_LINES } from '../src/voice-lines.js';
 import {
   GIFT_LINES, GIFT_FULL, GIFT_EMPTY, BASKET_HINT, ARBOR_LINES, ARBOR_EMPTY,
   ARBOR_MAX, moonPhase,
@@ -212,6 +213,11 @@ export async function buildScript() {
   for (const puzzle of WORLD_PUZZLES) {
     add('travel-puzzle', `Follow Pip to ${puzzle.title}. ${puzzle.instruction}`, VOICE_OF.pip);
   }
+
+  // ---- sentences held in gameplay variables ---------------------------------
+  // `scripts/voice-extras.mjs` collects the copy that is picked into a variable
+  // and spoken later, which a `say('…')` scan cannot see.
+  for (const line of CALL_SITE_LINES) add('call-site', line.text, VOICE_OF[line.voice] ?? VOICE_OF.pip);
 
   // ---- literals written straight into the call sites ------------------------
   for (const literal of scanLiterals()) add('line', literal, VOICE_OF.pip);
