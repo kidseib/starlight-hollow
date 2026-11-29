@@ -20,6 +20,8 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import * as content from '../src/content.js';
 import { SECRETS } from '../src/game/secrets.js';
@@ -302,7 +304,13 @@ export const SPOKEN = ${JSON.stringify(lines, null, 2)};
 `;
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+// `import.meta.url.endsWith(argv[1].split('/').pop())` looks fine on a Unix
+// runner and is a silent no-op on Windows, where argv[1] is a backslash path.
+// That made `--write` exit 0 without writing anything, and the Windows build
+// failed on a missing generated module.
+const invokedDirectly = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
   const script = await buildScript();
   if (process.argv.includes('--write')) {
     writeFileSync(new URL('src/spoken-lines.js', ROOT), renderModule(script));
