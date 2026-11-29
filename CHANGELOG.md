@@ -6,17 +6,17 @@ Child-visible changes, newest first. Development detail lives in
 
 Release notes for every build are generated from this file by
 `scripts/release-notes.mjs`, so a feature commit should add its entry under
-`## Unreleased
-
-_Nothing yet. The next iteration (B-02 growth: a second blending gate) adds its entry here._
-
-## Unreleased` while the work is fresh.
+`## Unreleased` while the work is fresh.
 
 > The file was restructured in iteration 34 (0.1.5-beta.5): the long-form 0.1.x
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
 ## Unreleased
+
+_Nothing yet. The next iteration (B-02 growth: a second blending gate) adds its entry here._
+
+## 0.1.5-beta.20 — 29 November 2026
 
 **The Counting Steps: count your way across the brook.**
 
