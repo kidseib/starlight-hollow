@@ -32,6 +32,12 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   far-bank lanterns. Numbers reach fifteen; 575 clips, 161 tests, and both CI
   gates root-caused (smoke batching, Windows model cache).
 
+## Done
+
+- Iteration 43: four-chip HUD with bud pips; painter-drawn pad slab and market
+  cards; garden posies and market stall merged (897/896/898 draw calls on three
+  independent smoke runs); beta.28 published.
+
 ## Now — M4 mechanic families
 
 1. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the

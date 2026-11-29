@@ -6,7 +6,7 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.24](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.24)**
+- **Latest published release: [0.1.5-beta.28](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.28)** — run 46309331460, all six jobs green; 575 clips in both packages; draw calls 897/896/898 on three independent smoke runs of e21f085.
   (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). Run 46289886115,
   attempt 1, **all six jobs green**, published 18:28:59Z. Local artifacts were
   deleted, both assets re-downloaded, `sha256sum -c SHA256SUMS.txt` passed, and
@@ -58,7 +58,13 @@ status on GitHub; older notes describe what was true when they were written.
 those runs failed or were cancelled and never published. beta.22 came from
 attempt 2 of run 46276587262; beta.24 came from attempt 1 of run 46289886115.
 
-## Next concrete action: B-08/B-09 — a quieter HUD and a pad that looks drawn
+## Next concrete action: count to twenty at the Counting Steps
+
+The HUD and pad work (B-08/B-09) shipped in beta.28. Next: extend the counting
+family through twenty with the same station kinds and number-word plumbing —
+every accepted value exact, distractors never a valid step, forward-only
+progress, and a spoken self-demonstration after the instruction. Then paint the
+remaining ~29 animal picture pads (documented remainder of B-09).
 
 **Start here.** Three numbers stations in a row have grown the falls; the next
 playability gain is the screen itself. Read `src/game/hud.js`, the pad markup in

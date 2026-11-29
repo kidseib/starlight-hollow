@@ -12,6 +12,18 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.28 — 29 November 2026
+
+**A quieter screen, hand-drawn signs, and a lighter world.**
+
+- The play screen keeps four things in view: where to go, your sparkles, your
+  treasures and your tool. The rest waits in the pause screen.
+- Treasures show as little buds that grow and glow as you find them, instead of
+  a number to read.
+- Every answer sign now sits on a painted stone slab, and market cards use the
+  same hand-drawn pictures as the world.
+- The hub draws far fewer little pieces, so the world stays smooth on a phone.
+
 ## 0.1.5-beta.24 — 29 November 2026
 
 **The Crate Ferry: count in fives across the water.**
