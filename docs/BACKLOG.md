@@ -1,0 +1,62 @@
+# Backlog
+
+Ordered by what unblocks the most. IDs are stable; reference them in commits and
+iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
+
+## P0 — release blockers (M1–M2)
+
+| ID | Item | Size | Depends | Done when |
+|---|---|---|---|---|
+| B-01 | Voice library: `src/dialogue.js`, bake pipeline, manifest test (`docs/VOICE.md`) | L | — | 100% line coverage gate green; no TTS needed to play |
+| B-02 | Phoneme pack: 44 recorded sounds + CVC word bank | M | B-01 | Listening panel signs off; `grove-b` teaches /b/ |
+| B-03 | Replace runtime TTS in `voice.js` with the clip player; keep TTS fallback behind a flag | M | B-01 | Full sign solve with zero TTS voices installed |
+| B-04 | Save durability: IndexedDB or dual-key write + export/import; fuzz 1,000 saves | M | — | Kill-during-write recovery 100%; fuzz clean |
+| B-05 | Android lifecycle: `onPause`/`onResume`, `visibilitychange`, `AudioContext` resume, speech re-arm | S | — | Audio survives background/resume on device |
+| B-06 | Android flicker: reproduce with logcat, fix cause, replace the global 1.25 ratio with device tiers | M | device | 30 min with no flash on the reporting device |
+
+## P1 — experience (M3–M5)
+
+| ID | Item | Size | Depends | Done when |
+|---|---|---|---|---|
+| B-07 | Title as a guided demo: Pip speaks, a 3-second hands-off demo, one giant Play | M | B-01 | 9/10 children press Play unaided |
+| B-08 | HUD reduction: max 4 chips, progress shown as growing objects not `0/13` | M | — | A child can name every chip's meaning |
+| B-09 | Pad art through the shape painter — remove emoji from all pads and market cards | M | — | Identical art on Windows, Android, web |
+| B-10 | Spoken market: jars you zap, prices spoken, no text grid | M | B-01 | Purchase completed with captions off |
+| B-11 | Sound painting family (blending) | L | B-01 | Playable on 4 inputs; opens a world gate |
+| B-12 | Number crossing family | L | — | Same |
+| B-13 | Rhythm clap family | M | audio | Same |
+| B-14 | Air-trace letter formation | L | — | Same |
+| B-15 | Sun clock + time activities | M | — | A gate opens at a spoken time |
+| B-16 | Market maths: coins and change | M | B-10 | A purchase needs counting |
+| B-17 | Measure bridge | M | — | A crossing needs the right length |
+| B-18 | Curriculum coverage: sets 4–7, sight words, bonds to 20, place value | XL | B-11…B-14 | `docs/CURRICULUM.md` fully covered |
+
+## P1 — reliability
+
+| ID | Item | Size | Depends | Done when |
+|---|---|---|---|---|
+| B-19 | Extract `game.js` subsystems (aim, puzzles, market, garden, hollow) behind the existing pure modules | L | — | No file over 60 kB; behaviour unchanged; tests green |
+| B-20 | Device-tier render policy replacing the fixed Android pixel ratio | M | B-06 | Low tier hits p95 ≤ 33 ms; high tier renders sharper |
+| B-21 | Frame-pacing instrumentation in the perf hook (p50/p95, jank count) | S | — | Numbers readable on device via `window.__starlight.perf` |
+
+## P2 — together, grown-ups, polish (M6–M9)
+
+| ID | Item | Size | Depends | Done when |
+|---|---|---|---|---|
+| B-22 | Pip helper-mode co-op (second controller/touch) | L | B-03 | Sibling joins in one tap; Pip can point, gather, cheer |
+| B-23 | Three child profiles, isolated saves | M | B-04 | Profiles never share progress |
+| B-24 | Grown-up dashboard: per-subject progress, session length reminder, export | M | B-23 | Parent can read progress without a manual |
+| B-25 | Accessibility: text scale, caption size, colour-blind palettes, one-switch | M | — | All five verified on device |
+| B-26 | Creature behaviours: reactions, names, running gags, humour pass | L | — | Every creature does something a child can trigger |
+| B-27 | Art pass: one landmark per island, one vertical route, lighting | XL | — | No repeated hero asset within an island |
+| B-28 | Audio pass: layered music, transitions, ducking curves | M | B-01 | Music never fights speech |
+| B-29 | Lantern Hollow act two: a second reason to return | M | — | A child asks to go back |
+
+## Engineering debt
+
+| ID | Item | Size |
+|---|---|---|
+| B-30 | Split `docs/GAME_DESIGN.md` §9 (stale "no Android build" claims) and keep design docs current | S |
+| B-31 | Move per-iteration notes into `docs/iterations/` (this iteration starts it) | S |
+| B-32 | Save migration tests: 0.1.0 → current, one per published shape | M |
+| B-33 | Add per-zone lazy loading if the voice budget needs it | M |
