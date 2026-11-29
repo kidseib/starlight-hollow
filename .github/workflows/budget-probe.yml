@@ -1,0 +1,41 @@
+name: Budget probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/voice-script.mjs --write
+      - run: npm run build
+      - name: Record the real numbers
+        run: |
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "=== check-budget"
+            node scripts/check-budget.mjs 2>&1 || echo "check-budget exit: $?"
+            echo "=== largest js"
+            find dist -name '*.js' -printf '%s %p\n' | sort -nr | head -5
+            echo "=== dist files"
+            find dist -type f | wc -l
+            echo "=== node/npm"
+            node -v; npm -v
+          } > budget-probe.txt
+          cat budget-probe.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add budget-probe.txt
+          git commit -m "chore: budget probe [skip release]"
+          git push
