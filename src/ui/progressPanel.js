@@ -1,6 +1,8 @@
 import { SUBJECTS, SUBJECT_LABELS, LEVEL_LABELS, LEVELS, summaryOf } from '../game/progress.js';
+import { loadSave, exportSave, importSave } from '../engine/save.js';
 
 const CYCLE = ['auto', ...LEVELS];
+const RESTORE_KEY = 'starlight-hollow-restore';
 
 /**
  * The grown-up corner on the pause screen.
@@ -60,5 +62,67 @@ export function renderProgressPanel(root, { report, difficulty, onSet } = {}) {
   foot.className = 'grownup-foot';
   foot.textContent = 'Auto follows each subject’s own record. Gentle and Stretch change the size of the question, never the sparkles.';
   root.append(foot);
+
+  // ---- save code ---------------------------------------------------------
+  // The whole adventure in one copyable line. A parent moving to a new phone
+  // should not lose the island map; a child never needs to see this block.
+  const saveBox = document.createElement('div');
+  saveBox.className = 'grownup-save';
+
+  const saveNote = document.createElement('p');
+  saveNote.className = 'grownup-note';
+  saveNote.textContent = 'Save code — copy it somewhere safe, or paste one from another device.';
+
+  const stored = loadSave();
+  const codeField = document.createElement('textarea');
+  codeField.className = 'grownup-code';
+  codeField.readOnly = true;
+  codeField.rows = 2;
+  codeField.spellcheck = false;
+  codeField.value = stored ? exportSave(stored) : '';
+  codeField.setAttribute('aria-label', 'Current save code');
+
+  const copyRow = document.createElement('div');
+  copyRow.className = 'grownup-save-row';
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'grownup-btn';
+  copyBtn.textContent = 'Copy code';
+  copyBtn.addEventListener('click', () => {
+    codeField.select();
+    const done = () => { copyBtn.textContent = 'Copied'; };
+    try {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(codeField.value).then(done, done);
+      else done();
+    } catch { done(); }
+  });
+  copyRow.append(copyBtn);
+
+  const pasteField = document.createElement('input');
+  pasteField.className = 'grownup-code';
+  pasteField.placeholder = 'Paste a save code';
+  pasteField.setAttribute('aria-label', 'Paste a save code to restore');
+
+  const status = document.createElement('p');
+  status.className = 'grownup-note';
+
+  const restore = document.createElement('button');
+  restore.type = 'button';
+  restore.className = 'grownup-btn';
+  restore.textContent = 'Restore';
+  restore.addEventListener('click', () => {
+    const imported = importSave(pasteField.value);
+    if (!imported) {
+      status.textContent = 'That code did not work. Check it was copied whole.';
+      return;
+    }
+    status.textContent = 'Restoring…';
+    try { sessionStorage.setItem(RESTORE_KEY, pasteField.value.trim()); } catch { /* reload still applies nothing */ }
+    location.reload();
+  });
+  copyRow.append(pasteField, restore);
+
+  saveBox.append(saveNote, codeField, copyRow, status);
+  root.append(saveBox);
   return root;
 }

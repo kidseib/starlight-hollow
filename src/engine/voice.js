@@ -134,4 +134,18 @@ export class Voice {
       this.browser.speechSynthesis.speak(u);
     } catch { /* subtitles still work */ }
   }
+
+  /**
+   * Coming back from the background: Android may have torn down the TTS engine
+   * and the WebView may still believe an utterance is speaking. Drop the stale
+   * channel (releasing the music duck) and let the caller repeat the line.
+   */
+  rearm() {
+    ++this.token;
+    const wasBusy = this.busy;
+    this.busy = false;
+    this._stopEngines();
+    if (wasBusy) this.onSpeechEnd?.();
+    if (this.webSupported) this.warmUp();
+  }
 }
