@@ -1,69 +1,61 @@
 # Roadmap
 
-Ordered by how much it helps a five-to-seven-year-old play on their own. Updated at the end of
-every development iteration; `docs/GAME_DESIGN.md` tracks the current design.
+Ordered by what most helps a five-to-seven-year-old play on their own. Milestones
+and their acceptance criteria live in `PLAN.md`; item detail in
+`docs/BACKLOG.md`. Updated at the end of every iteration.
 
-## Now (next two iterations)
+## Done
 
-1. ~~**Knowledge that changes the island everywhere**~~ — done in iterations 29–30: all six themed
-   worlds have a world-embedded gate. The Grove bramble opens a pocket, the Falls raise a lily path,
-   the Glade wakes a rune path, the Peaks pattern-lift a deck to a sky shelf, the Cove counts open a
-   shell, and the Hollow's moonword parts a moth curtain. The next step is to make each payoff a
-   little more visible from the approach and to add a second, optional use for the same knowledge.
-2. ~~**Secrets behind a small puzzle**~~ — done in iteration 27: the grove's storybook sleeps behind a
-   leaf drift the Leafwhisk sips away and the peaks' star chart behind a frost bell one bolt rings. Both
-   doors stay open in the save. A third nook needing a jump from a ledge is still open below.
-2. **A grotto veil that reads as fabric** — it is a glow and a translucent sheet today; woven ribbons
-   or drifting motes in the arch would sell "asleep" better.
-3. **A keepsake worth finding further out** — the meadow's three are close to the path; one grove or
-   peaks find could need a jump or a gadget so the last keepsake feels like a journey.
-4. ~~**A second thing to spend bundles on**~~ — done in iteration 24: a full bed hands every further
-   gift to the Moon Arbor, six lights wake it and a moon moth moves in, and wishes keep accepting
-   bundles forever.
-5. ~~**A use for what the whisk gathers**~~ — done in iteration 23: petals, sun puffs and mote lanterns
-   each grow their own spot in Pip's garden on the meadow path.
-6. ~~**A second use for the Leafwhisk beyond leaves**~~ — done in iteration 22: petals, dust and glow
-   motes are authored, gatherable scenery in every themed world, each with its own bundle and its own
-   once-a-session hello.
-7. **A real-device pass** — touch and gamepad were proved with emulated pointer events and an injected
-   pad. The first Android APK and Windows 0.1.5 build now exist (iteration 31), but neither has run on
-   physical hardware in a verified pass. Iteration 32 addresses reported Android flicker and missing
-   speech with a fixed WebGL buffer and native offline TTS; retest that APK on the affected device,
-   including audio after background/resume and whether the display still flickers.
-   Iteration 33 adds contextual Pip guidance and three-miss choice reshuffles; try those with a child
-   on the same device, especially whether the help button is discoverable and the moving choices are
-   easy to track.
-8. **A real Windows playtest of the current beta** — both editions, narration with the network off,
-   save and reopen, installer shortcut, uninstall. The source still has to be published to match the
-   binaries.
-9. **Engine follow-through** — the portrait/title screens and dense creature crowds are the next
-   draw-call hotspots after static batching; profile on a real mid-range phone and a laptop iGPU
-   before adding more scenery.
+- **M0 — Truth and tooling** (iteration 34, 29 Nov 2026): master plan, audit,
+  engine and voice ADRs, standards, automated release pipeline, measured
+  baselines.
+- 0.1.0 → 0.1.5-beta.3: the seven places, 29 signs, six world gates, 13
+  keepsakes, garden → arbor → moon phases, hub growth, workshop, market,
+  Starberry quest, four input paths, calm motion, Lantern Hollow, batched
+  scenery, Android build.
 
-## Next
+## Now — M1 stability and device truth
 
-9. **Telling-time activity** for a sixth island: an analogue clock face with a spoken time.
-10. **Per-subject adaptive practice**: the per-sign choice narrowing now exists; extend the idea to
-    choosing which signs a child meets first based on earlier misses.
-11. **A care loop for Momo** — a small daily errand for the marketkeeper, so the stall feels alive
-    between purchases.
-12. ~~**Touch controls**~~ — done: thumb stick, drag-look, and zap/tool/jump/pause buttons, proved with
-    emulated touch.
+1. **Save durability** (B-04): IndexedDB or dual-key writes, export/import, 1,000
+   case fuzz, kill-during-write recovery.
+2. **Android lifecycle** (B-05): `onPause`/`onResume`, `visibilitychange`,
+   `AudioContext` resume, speech re-arm, so audio survives background/resume.
+3. **Android flicker** (B-06): reproduce with logcat on the reporting device,
+   fix the cause, then replace the global 1.25 pixel ratio with device tiers.
+4. **Physical pass**: one Android phone/tablet and one Windows PC through
+   `docs/PLAYTEST.md`.
 
-## Later
+## Next — M2 voice foundation
 
-13. Local split-screen co-op.
-14. Parent profile settings and difficulty overrides.
-15. Accessibility pass: caption size, colour-blind-safe pad palettes (reduced motion now exists).
+5. **Shipped voice library** (B-01, B-03): `src/dialogue.js`, bake pipeline,
+   manifest + coverage test, clip player with queue and ducking.
+6. **Phoneme pack** (B-02): 44 recorded sounds and a CVC word bank.
+7. **Fallback policy**: TTS only for text that cannot be pre-rendered, and only
+   when no clip exists.
 
-## Known issues
+## Next — M3 non-reading usability
 
+8. Title as a guided demo (B-07).
+9. HUD reduction (B-08) and pad art through the shape painter (B-09).
+10. Spoken market (B-10).
+
+## Later — M4 to M9
+
+11. Four new activity families and curriculum breadth (`docs/CURRICULUM.md`).
+12. World landmarks, vertical routes, creature behaviour and humour.
+13. Pip helper-mode co-op, child profiles, grown-up dashboard, accessibility.
+14. Art polish and audio mix.
+15. Release readiness: signed Android build, store assets, full QA matrix.
+
+## Known issues (honest, current)
+
+- **No physical playtest of any build.** No child has been observed playing.
 - The Windows beta is unsigned; SmartScreen warns on first launch.
-- Speech depends on an installed English OS voice; subtitles are the fallback.
-- The arbor's moon is a stylised carve: the terminator is faked in the camera's frame, so the lit side
-  always faces the child and the dark side is flat indigo. That is deliberate for legibility at 5 m,
-  not an astronomical simulation.
-- Pip's garden and the arbor exist only in the meadow; the other islands have gathering but no place
-  of their own for what it makes.
-- Cloud browser software rendering runs at roughly 4 fps, so timing-sensitive checks need polling
-  rather than fixed waits.
+- Speech depends on the device's installed voice until M2 ships recorded audio;
+  on a device with no offline voice the game is silent apart from captions.
+- The Android APK is debug-signed and sideload-only.
+- Controller support exists in code and has never been tested on hardware.
+- The cloud browser used for automated checks is a virtualised desktop GPU; its
+  frame rate is not evidence of phone performance.
+- `docs/GAME_DESIGN.md` §9 still lists gaps from before the Android build; treat
+  `PLAN.md` and this file as current (tracked as B-30).

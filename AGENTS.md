@@ -1,158 +1,290 @@
-# Starlight Hollow — working notes for future agents
+# Starlight Hollow — permanent instructions for agents
 
-Read this first, then `HANDOFF.md` (current status and what to leave for the next agent),
-`DEVELOPMENT_LOG.md` (what happened), `ROADMAP.md` (what is next) and
-`docs/GAME_DESIGN.md` (how the game works). `docs/ITERATIONS.md` holds the long-form history.
+Read this first, then `PLAN.md` (where the project is going), `HANDOFF.md` (what
+the last agent left), `docs/BACKLOG.md` (what to do next) and
+`docs/GAME_DESIGN.md` (how the game works). `docs/iterations/` is the history.
 
-## What the project is
+---
 
-An original first-person educational adventure for children aged 5–7, built with Three.js and
-vanilla JavaScript, bundled by Vite, packaged for Windows with Electron and for Android with Capacitor. Six themed
-islands around Sunbeam Meadow, 29 short learning signs, a companion named Pip, and a Starberry quest
-that wakes the Star Tree.
-Everything a child meets is spoken aloud; text on screen only mirrors the speech.
+## 1. Mission
 
-## Commands
+An outstanding first-person adventure that a five-to-seven-year-old **chooses to
+play again**, where learning is a verb in the world and never a quiz between
+worlds.
+
+Three tests decide whether a change belongs:
+
+1. **Can a child who cannot read use it alone?** Speech, pictures and
+   demonstration carry every objective. Text only mirrors speech.
+2. **Would a child ask for it again tomorrow?** Exploration, discovery and
+   surprise before repetition and reward tables.
+3. **Is it kind?** No failure, no timers, no loss, no ads, no accounts, no
+   purchases, no network.
+
+## 2. Non-negotiables
+
+- **Offline.** No network calls during play. The Windows app blocks them; the
+  web build must not need them.
+- **No monetisation, no accounts, no analytics, no personal data.** Ever.
+- **No failure states.** Wrong answers never lose progress, never end a turn,
+  never cost a resource.
+- **Everything spoken.** A child must be able to finish the whole game with the
+  sound on and the text ignored.
+- **All four inputs.** Every core action reachable on keyboard, mouse, touch and
+  gamepad.
+- **Old saves keep loading.** The key `starlight-hollow-save-v1` is a contract.
+- **Respect the frame budget** (§5.1).
+- **Say what was not tested.** A successful build is not a playtest.
+
+## 3. Repository map
+
+| Path | What lives there |
+|---|---|
+| `src/content.js` | Zones, stations, pads, creatures, prompts — content is data |
+| `src/game/*.js` | Rules and gameplay: `game.js` (orchestrator), station, progress, tools, gifts, secrets, hubBloom, workshop, worldPuzzles, shop, companion, creatures |
+| `src/world/*.js` | Three.js scene building: terrain, props, garden, discoveries, growth, gates, puzzle art, whisk, ornaments, curios, staticMerge |
+| `src/engine/*.js` | audio, input, voice, save, motion, renderQuality, utils |
+| `src/ui/*.js` | hud, touch, progressPanel |
+| `tests/` | 115 pure-rule tests, `node --test` |
+| `scripts/` | Release tooling: version, notes, budget, smoke, asset manifest, baseline |
+| `desktop/` | Electron main process, installer, ZIP bundler |
+| `android/` | Capacitor shell, TTS plugin, manifest |
+| `docs/` | Design, ADRs, standards, backlog, playtest, iteration history |
+
+## 4. Commands
 
 ```bash
-npm ci                 # restore dependencies (keep package-lock.json)
-npm run dev            # Vite on 0.0.0.0:3000
-node --test tests/*.test.js
-npm run build          # production web bundle
-npm run build:windows  # Windows targets + ZIP (electron-builder, signAndEditExecutable false)
-npx cap sync android   # copy dist into android/
-cd android && ./gradlew assembleDebug   # Android APK (needs JDK 21 + SDK 35)
+npm ci                    # install (keep package-lock.json)
+npm run dev               # Vite on 0.0.0.0:3000
+npm test                  # 115 tests, node --test
+npm run build             # production bundle
+npm run check:budget      # shipped-size gate
+npm run test:smoke        # real browser: press Play, assert the game runs
+npm run build:windows     # portable EXE + installer + ZIP (needs Windows/Wine)
+npx cap sync android && (cd android && ./gradlew assembleDebug)
+node scripts/version.mjs show
 ```
-```
 
-The Android SDK/JDK live in ignored `.toolchains/`; `android/local.properties` is also ignored and
-must point at the local SDK.
+`package-lock.json` is committed normally. Do not add a second lockfile format or
+split it into fragments.
 
-The GitHub repository stores `package-lock.json` as base64 chunks in `.github/lock-parts/`; the
-Windows workflow rebuilds the lockfile from them before `npm ci`. If you change the lockfile, rebuild
-those chunks (`python3 - <<'PY'` … base64 split into 20000-character files, sorted by name).
+## 5. Architecture rules
 
-## Ground rules
+### 5.1 Frame budget
 
-- **Respect the frame budget.** Static scenery must go through `mergeStatic()`
-  (`src/world/staticMerge.js`) or an InstancedMesh, never hundreds of one-off meshes. Keep animated
-  subtrees in `keep`. Only the island being explored should stay attached to the scene; extend
-  `Game._updateVisibility` when adding a new scene-level decoration. The resolution governor lives in
-  `src/engine/renderQuality.js`; `window.__starlight.perf` exposes draw calls, triangles, FPS and the
-  current ratio for measurements.
+Static scenery must go through `mergeStatic()` (`src/world/staticMerge.js`) or an
+`InstancedMesh` — never hundreds of one-off meshes. Keep animated subtrees in
+`keep`. Only the island being explored stays attached; extend
+`Game._updateVisibility` when adding a scene-level decoration. The resolution
+governor is `src/engine/renderQuality.js`; `window.__starlight.perf` exposes draw
+calls, triangles, FPS and ratio. Budgets and baselines are in
+`docs/PERFORMANCE.md`.
 
-- **Android display and speech.** Android uses a fixed 1.25 WebGL pixel ratio and a dark WebView/window backing after a physical-device flicker report. Retest on hardware before restoring live drawing-buffer reallocations. `StarlightVoicePlugin.java` selects an installed offline English Android TTS voice; `src/engine/voice.js` uses its completion callback for dialogue chains. Keep captions and the no-voice hint working if an offline voice is unavailable. `_updateGoal` owns both the HUD label and the spoken objective; the goal speaker button is the touch replay path.
+### 5.2 Use the existing systems
 
-- **Child guidance and retries.** `Game.speakObjective` turns the goal speaker into contextual help and may point Pip at a main-path target; never point it at hidden keepsakes. Sign and world-puzzle choices move to different existing slots after three wrong answers in a round (`reshuffledSlots`), with a short retry lock to stop rapid zaps. Keep the right choice available, preserve the Pattern Peaks lift's earned steps, and keep total misses for the per-subject learning record. A shuffle is session-only and needs no save key.
+Do not build a parallel version of anything that already exists: stations, audio,
+voice, save, HUD, input, tools. If a system needs to change, change it and its
+tests.
 
-- Keep the child's experience forgiving: wrong answers never lose progress, hints arrive by
-  themselves, and every activity is understandable from pictures plus speech.
-- Use the existing station, audio, voice and save systems instead of parallel ones.
-- Content lives in `src/content.js`. A new sign is data, not code.
-- Do not break the v1 save key (`starlight-hollow-save-v1`); older saves must keep loading.
-- Market gifts are data in `src/game/shop.js` (`SHOP_ITEMS`); their ids are what
-  `save.upgrades` stores, so renaming one would take a purchased gift away. New
-  gifts need a price, an icon, a spoken line and a real effect wired into the
-  system they change.
-- The Star Tree Workshop lives in `src/game/workshop.js` (pure rules plus the
-  shard beacons and the six tree hooks) and `src/world/ornaments.js` (one shape
-  painter used for pouch pictures, market cards, tree outlines and the 3D
-  ornaments). `save.shards` holds collected shards, `save.placed` holds hung
-  ornaments; both default to empty so older saves keep working. Hook positions
-  follow the tapered trunk (`trunkRadius(y)`), so move a row only together with
-  that helper.
-- Hidden discoveries live in `src/game/secrets.js` (data + rules) and `src/world/discoveries.js`
-  (the hollow, the meadow shelf and each island's keepsake cairn). Finding one is proximity only —
-  never add a button, prompt or marker, and never charge or punish a second visit. `save.secrets`
-  holds found ids and is sanitised to known secrets; adding a secret means adding it to `SECRETS`,
-  which the shelf, the cairns and the tests all read. Every island must hide at least two and show
-  its own finds in a cairn; the meadow shelf carries one keepsake per island plus a gem per secret,
-  and the HUD chip carries the total. `progressByWorld`/`worldTotals`/`firstFoundInWorld` are the only
-  place those counts are worked out, and a test enforces off-path placement.
-- Adaptive difficulty lives in `src/game/progress.js` (pure) and is set only from the pause
-  screen's grown-up corner (`src/ui/progressPanel.js`). Keep it per subject: `subjectOfStation`
-  files a sign, `levelFor` chooses Gentle/Just right/Stretch, and `narrowAfter`/`hintDelay` are the
-  only knobs a level may turn. Never let a level change sparkles, stars or save keys, and never let
-  one subject's record affect another. `save.learning` and `save.difficulty` are sanitised on load.
-- Every core action must be reachable on keyboard, mouse, touch and gamepad. Movement, look and zapping
-  all go through `src/engine/input.js` (keyboard + mouse, gamepad polling, and the touch entry points);
-  `src/ui/touch.js` is the thumb pad and buttons, and `src/game/controls.js` owns the legend text each
-  device shows. Never add a control that only one device can reach, and keep the HUD legend in step by
-  setting `device` through `Input.setDevice`.
-- The two tools are `src/game/tools.js` (pure: `TOOLS`, `nextTool`, `inSuction`, `suctionStrength`,
-  `GATHER_SECONDS`) and `src/world/whisk.js` (the Leafwhisk's art and debris). The switch is reachable
-  from `Q`, the right mouse button, the `#touch-tool` button and gamepad **B**; the held trigger is
-  `Input.firingHeld`, which already folds in keyboard, mouse, touch hold and pad hold. Keep a switch
-  from ever blocking movement, jumping or pausing, keep the HUD chip in step through `HUD.setTool`, and
-  keep the first switch of a session spoken. Gathering is a first-time hello only, and it is paid per
-  *family* per session (`familyReward(type, game.greeted)` for leaf, petal, dust and mote) so two
-  patches of the same family cannot be farmed; it is never a currency, the prop regrows, nothing is
-  timed and nothing is gated. Every gatherable prop must be authored 3D with a permanent `base` group
-  (structure that never vanishes), a `remnant` that appears once gathered and a `gather` group that
-  shrinks, and must live in `src/content.js` so every themed world has at least one. The
-  suction cone must stay forgiving (`SUCTION_RANGE` 7.5 m, `SUCTION_COS` 0.88) and every suction
-  animation must straighten under `reducedMotion()`.
-- Pip's garden and its Moon Arbor are the only places a gathered bundle is spent: rules in
-  `src/game/gifts.js` (pure: `giveGift`, `giveArbor`, `allSpotsFull`, `canGive`,
-  `sanitizeBundles`/`sanitizeGifts`, `arborStage`/`wishCount`, `GIFT_MAX`, `ARBOR_MAX`, `WISH_MAX`,
-  every line), art in `src/world/garden.js`, placement in `GARDEN` (`src/content.js`), save keys
-  `bundles`, `gifts`, `arbor` and `wishes`. A full bed must never refuse: `_giveGift` routes to the
-  arbor once `allSpotsFull`, and the arbor must keep accepting gifts after it wakes (each one is a
-  wish) so a basket can never fill with nowhere to go. `wishCount` sanitises to `WISH_CAP` and must not
-  clamp at `WISH_MAX`: the firefly flock stops at twelve for legibility, the wishes do not. Every wish
-  must also change something visible: `MOON_PHASES` + `moonPhase(wishes)` carry that, and the phase copy
-  belongs in the data, never hardcoded in `game.js`. The moon is a sphere lit by a shader from
-  `phase.angle` in the camera's frame (`MOON_VERT`/`MOON_FRAG` in `src/world/garden.js`, `phaseLight()`
-  in `gifts.js`): the carved crescent/half/gibbous is the lit hemisphere, so never go back to a dark disc
-  in front of the bead (it reads as an eyeball) or to a bead that only shrinks (it reads as a small
-  ball). Keep the lanterns honey-warm in every phase (a cool lamp read as "the lights went out"), tie the
-  halo's scale and opacity to the lit fraction and nudge it toward the lit edge, and keep the
-  pure-copy/sanitised-rules split. Keep one sound per event — family chime for a light,
-  `audio.arbor()` for the waking, `audio.wish()` for a wish — plus one toast and one Pip line.
-  Two hollows (only two) sleep behind a `gate`: the leaf drift opens by Leafwhisk suction in `_suck`,
-  the frost bell by a bolt through `aimGate`. Gates are one-way, saved as sanitised ids in `gates`,
-  silent on revisit, hidden-hollow while shut, and owe exactly one chime, one bubble and one line when
-  they open. Never gate the other eleven finds and never add a counter or a toast for a door.
-  An empty basket is the only refusal: answer with `ARBOR_EMPTY` or `GIFT_EMPTY` and nothing else (no
-  sound, no particles, nothing spent). Keep the leaf drift out of the basket (`BUNDLE_KINDS` is
-  petal/dust/mote only) and keep the basket chip hidden while it is empty. The garden is optional
-  scenery: never gate a sign, a keepsake or the Star Tree on it. Every animation here must stop under
-  `reducedMotion()`, including one already running when the setting changes, so read
-  `reducedMotion()` inside `Garden.update` rather than only in `setGifts`.
-- The hub's growth from keepsakes is pure data in `src/game/hubBloom.js` and 3D in
-  `src/world/growth.js`: one lantern per find, a flag per island with a find, a bed per completed
-  island, plus the staged counts that keep the meadow changing the whole way (`pavers`, `pennants`,
-  per-island `fills`, `stones`, `rim`, `fireflies`, `veil`, `step`) — and the Moonwell Grotto which
-  opens **only** at all thirteen. Keep new growth staged and monotonic: every count must come from
-  `hubBloom`, never from adding up ids in the world code, and a junk save must not over-grow it. Never derive that state by
-  adding up ids yourself, never let a save with junk ids open the grotto, and never make the grotto a
-  menu, a locked door or a purchase — it is a place you walk into, and its chest is taken by walking
-  up to it. `save.grotto` is a boolean that only accepts a literal `true`. The arch is carved stone
-  (plinth, bands, capital, keystone, wall lanterns) with a boulder outcrop behind it and a dressed
-  clearing: never leave it as bare cylinders in an empty lawn, and keep the scatter blocker at 10 m
-  so no tree grows through it. Judge hub art at 1280×720, not in the portrait preview.
-- A hub change announces itself from the same data: `growthChange(before, after)` in `hubBloom.js`
-  diffs two `hubBloom()` results into the kinds that grew and the spoken line, and only ever returns a
-  change when the sanitised count actually rose. Never write announcement copy in the world or game
-  code — add it to `KIND_LINE`/the line builder so words and geometry cannot drift. `HubGrowth.flourish`
-  and `flourishAt` only add light, a swell and a burst; they must never move the camera or take input,
-  and `audio.grow(stage)` must stay distinct from `collect()` and `star()`. Resumed saves, reloads and
-  duplicate finds must stay silent: celebrate only from the find that crossed the count.
-- Reduced motion is `src/engine/motion.js`: `reducedMotion()` follows the OS setting until someone
-  chooses in the pause screen's `Calm motion` button, and the choice lives in
-  `starlight-hollow-calm-motion` (not in the save). Any new animation must soften or stop under it.
-- Curious things live in `src/world/curios.js` (art and play state) and `src/game/curios.js` (pure
-  rules, facts and lines); the placement is `curios` data in `src/content.js`, two per island, and each
-  one is added to the scatter blockers. They must stay optional scenery: no prompt, no marker, no
-  failure, nothing lost, and a first-play sparkle reward only once per session (`curioReward`). The
-  leaf drift and crystal gather themselves back; a listening stone repeats its fact for free. Keep them
-  on the existing verbs (a bolt and the scanning gaze) so all four devices keep working — the scanning
-  stone was proved with `curioScanReady` and needs 0.7 s within 4.6 m of the aim point.
-- The meadow shelf is one row of six keepsakes on a low bench with a gem per secret along the front;
-  keep it readable from 3 m without walking around it, and keep the cove's nooks dressed by
-  `buildCoveNook()` so its finds never sit on bare sand.
-- Verify with `node --test tests/*.test.js` and `npm run build`, then look at the change in the
-  browser (`window.__starlight` exposes game, camera, scene, audio, voice and HUD).
-- Record every iteration in `docs/ITERATIONS.md` and `DEVELOPMENT_LOG.md`, and keep `CHANGELOG.md`
-  accurate for the build that was published.
-- A Windows playtest is never implied by a successful cloud build. Say what was not tested.
+### 5.3 Content is data
+
+A new sign, creature, curio or secret is an entry in `src/content.js` or its
+own data module — not code in `game.js`.
+
+### 5.4 Saves
+
+`src/engine/save.js` is the only writer. Every new key must sanitise on load,
+default for old saves, and keep a hostile save from inventing progress. Never
+change the storage key.
+
+## 6. Per-system invariants
+
+### Stations and retries
+
+`Game.speakObjective` turns the goal speaker into contextual help and may point
+Pip at a main-path target; **never** at hidden keepsakes. Sign and world-puzzle
+choices move to different existing slots after three wrong answers in a round
+(`reshuffledSlots`), with a short retry lock so rapid zaps do not count twice.
+Keep the right choice available, preserve the Pattern Peaks lift's earned steps,
+and keep total misses in the per-subject record. A shuffle is session-only.
+
+### Adaptive difficulty
+
+Lives in `src/game/progress.js` (pure). Set **only** from the pause screen's
+grown-up corner (`src/ui/progressPanel.js`). Keep it per subject:
+`subjectOfStation` files a sign, `levelFor` chooses the level, and
+`narrowAfter`/`hintDelay` are the only knobs a level may turn. Never let a level
+change sparkles, stars or save keys, and never let one subject affect another.
+`save.learning` and `save.difficulty` are sanitised on load.
+
+### Input
+
+`src/engine/input.js` is the single source of movement, look and zapping;
+`src/ui/touch.js` is the thumb pad and buttons; `src/game/controls.js` owns the
+legend text each device shows. Set `device` through `Input.setDevice` and keep
+the HUD legend in step. Never add a control only one device can reach.
+
+### Tools
+
+`src/game/tools.js` (pure) and `src/world/whisk.js` (art). The switch is **Q**,
+right mouse, `#touch-tool`, or gamepad **B**. `Input.firingHeld` folds in
+keyboard, mouse, touch and pad hold. Switching must never block movement,
+jumping or pausing. Keep the HUD chip in step via `HUD.setTool` and speak the
+first switch of a session.
+
+Gathering pays per *family* per session (`familyReward(type, game.greeted)`), is
+never a currency, regrows by itself, and is never timed or gated. Every
+gatherable prop is authored 3D with a permanent `base`, a `remnant`, and a
+`gather` group. The suction cone stays forgiving (`SUCTION_RANGE` 7.5 m,
+`SUCTION_COS` 0.88) and every suction animation straightens under
+`reducedMotion()`.
+
+### Garden, arbor and the moon
+
+Rules in `src/game/gifts.js` (pure), art in `src/world/garden.js`, placement in
+`GARDEN` (`src/content.js`), save keys `bundles`, `gifts`, `arbor`, `wishes`.
+- A full bed must never refuse: `_giveGift` routes to the arbor once
+  `allSpotsFull`, and the arbor keeps accepting gifts forever (each is a wish).
+- `wishCount` sanitises to `WISH_CAP` and must **not** clamp at `WISH_MAX`: the
+  firefly flock stops at twelve for legibility, the wishes do not.
+- Every wish changes something visible: `MOON_PHASES` + `moonPhase(wishes)` carry
+  that, and the copy lives in the data, never hardcoded in `game.js`.
+- The moon is a sphere lit by a shader from `phase.angle` in the camera's frame
+  (`MOON_VERT`/`MOON_FRAG`, `phaseLight()`). Never a dark disc in front of a bead
+  (reads as an eyeball) and never a bead that only shrinks (reads as a small
+  ball). Keep lanterns honey-warm in every phase, tie the halo to the lit
+  fraction, and keep the pure-copy/sanitised-rules split.
+- One sound per event: family chime, `audio.arbor()`, `audio.wish()`. One toast,
+  one Pip line.
+- Two hollows only sleep behind a `gate`: the leaf drift (Leafwhisk suction) and
+  the frost bell (a bolt). Gates are one-way, saved as sanitised ids in `gates`,
+  silent on revisit, hidden while shut, and owe exactly one chime, one bubble and
+  one line when they open. Never gate the other eleven finds.
+- An empty basket is the only refusal (`ARBOR_EMPTY`/`GIFT_EMPTY`), with no
+  sound, no particles and nothing spent. Keep the leaf drift out of the basket
+  (`BUNDLE_KINDS` is petal/dust/mote). The garden is optional scenery: never gate
+  a sign, a keepsake or the Star Tree on it.
+- Every garden animation stops under `reducedMotion()`, including one already
+  running when the setting changes — read `reducedMotion()` inside
+  `Garden.update`.
+
+### Hidden discoveries and hub growth
+
+- `src/game/secrets.js` (data + rules), `src/world/discoveries.js` (geometry).
+  Finding one is **proximity only**: no button, prompt or marker; never charge a
+  second visit. `save.secrets` is sanitised to known ids.
+- Every island hides at least two; the meadow shelf carries one keepsake per
+  island plus a gem per secret. `progressByWorld`/`worldTotals`/`firstFoundInWorld`
+  are the only place counts are computed, and a test enforces off-path placement.
+- Hub growth: pure data in `src/game/hubBloom.js`, 3D in `src/world/growth.js`.
+  Every count comes from `hubBloom`, never from adding up ids in world code. A
+  junk save must not over-grow it. The Moonwell Grotto opens **only** at all
+  thirteen; `save.grotto` accepts only a literal `true`; it is a place you walk
+  into, not a menu.
+- Announcements come from `growthChange(before, after)` and its line builders —
+  never write announcement copy in world or game code. `flourish`/`flourishAt`
+  add light, a swell and a burst; they must never move the camera or take input.
+  Resumed saves, reloads and duplicate finds stay silent.
+
+### Workshop, market, curios
+
+- Workshop: `src/game/workshop.js` (rules) + `src/world/ornaments.js` (one shape
+  painter for pouch, market, outlines and 3D). `save.shards`/`save.placed`.
+  Hook positions follow `trunkRadius(y)`; move a row only with that helper.
+- Market: `SHOP_ITEMS` in `src/game/shop.js`; ids are the save keys in
+  `save.upgrades`, so renaming one takes a purchased gift away. A new gift needs a
+  price, an icon, a spoken line and a real effect.
+- Curios: `src/world/curios.js` + `src/game/curios.js`, two per island, added to
+  scatter blockers. Optional scenery: no prompt, marker, failure or loss. First
+  play pays once per session (`curioReward`). The scanning stone needs 0.7 s
+  within 4.6 m (`curioScanReady`).
+- The meadow shelf is one row of six on a low bench, readable from 3 m. Judge hub
+  art at 1280×720, never in a portrait preview.
+
+### Motion
+
+`src/engine/motion.js`: `reducedMotion()` follows the OS until the player chooses
+in the pause screen; the choice lives in `starlight-hollow-calm-motion` (not the
+save). **Any new animation must soften or stop under it.**
+
+### Android
+
+`StarlightVoicePlugin.java` selects an installed offline English voice;
+`src/engine/voice.js` uses its completion callback for dialogue chains. Keep
+captions and the no-voice hint working when speech is unavailable. Android
+currently uses a fixed 1.25 WebGL pixel ratio and a dark backing after a
+physical flicker report — retest on hardware before restoring live buffer
+reallocations. `_updateGoal` owns both the HUD label and the spoken objective.
+
+> The voice plan changes this: see `docs/ADR-002-voice.md` and `docs/VOICE.md`.
+> Bundled audio replaces runtime TTS for all authored lines; the plugin remains
+> as a fallback until coverage is 100%.
+
+## 7. Voice and audio rules
+
+- Authored speech is a **shipped asset**, not a runtime synthesis call.
+- Letter sounds are recorded **phonemes** (/b/), never TTS letter names.
+- One speech channel. A new line either interrupts or queues by explicit policy;
+  two lines never overlap.
+- Speech sets `audio.setSpeechActive(true/false)` so music ducks and returns.
+- Captions mirror the clip exactly.
+- Every child-facing string has a stable line id before it is recorded.
+
+## 8. Testing and verification
+
+- `npm test` must pass; never skip or weaken a test to go green.
+- New pure rule → new test. Save shape change → migration test plus hostile-save
+  test.
+- `npm run build` and `npm run check:budget` must pass.
+- Anything touching boot, scene construction or input must pass
+  `npm run test:smoke`.
+- Look at the change with `window.__starlight` (game, camera, scene, audio,
+  voice, hud) before claiming it works.
+- **A Windows or Android playtest is never implied by a successful cloud build.**
+  State exactly what ran and what did not.
+
+## 9. Release
+
+- `.github/workflows/release.yml` is the only supported publisher
+  (`docs/RELEASE.md`).
+- Version lives in `package.json`; use `node scripts/version.mjs`. Never hand-edit
+  three files.
+- Write the `CHANGELOG.md` entry in the same commit as the change, under
+  `## Unreleased`; the pipeline turns it into release notes.
+- Tags are immutable. Never `--clobber`, never move a published tag.
+- The pipeline runs the full suite, the budget gate, the smoke test, both
+  platform builds, and re-downloads the assets to verify checksums. Do not
+  publish around it.
+
+## 10. Documentation duties
+
+After each meaningful pass:
+
+| File | What to update |
+|---|---|
+| `docs/iterations/NN-*.md` | What changed, what was verified, what was not |
+| `HANDOFF.md` | Current release, current state, next concrete action |
+| `CHANGELOG.md` | Child-visible changes, under `Unreleased` |
+| `ROADMAP.md` | When priorities move |
+| `docs/BACKLOG.md` | New items, completed items |
+| `PLAN.md` | Only when the plan itself changes |
+| `AGENTS.md` | Only for a permanent rule |
+
+`DEVELOPMENT_LOG.md` and `docs/ITERATIONS.md` are the archive through iteration
+33; new iterations go in `docs/iterations/`.
+
+## 11. Honesty rules
+
+- Distinguish **verified** from **assumed** in every report.
+- Never say "tested" when you mean "compiled", or "works" when you mean "built".
+- If a check could not run, say why and what would be needed.
+- If you break something and cannot fix it, say so in `HANDOFF.md`.
+
+## 12. Do not
+
+- Do not migrate the engine without a new ADR that satisfies
+  `docs/ADR-001-engine.md`'s tripwires.
+- Do not rewrite working systems for tidiness.
+- Do not add dependencies for something the project already does.
+- Do not commit a keystore, a token, or a child's data.
+- Do not publish, force-push or rewrite history without explicit instruction.
