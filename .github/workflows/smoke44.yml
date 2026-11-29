@@ -17,12 +17,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund > /dev/null
       - name: Install browser
         run: |
-          npm install -g playwright@1.49.1
-          npx playwright install --with-deps chromium
-      - run: npm run build
+          npm install -g playwright@1.49.1 > /dev/null
+          npx playwright install --with-deps chromium > /tmp/browser.log 2>&1
+      - run: npm run build > /dev/null
       - name: Boot, press Play, assert the game runs
         run: |
           npx vite preview --host 127.0.0.1 --port 3001 > preview.log 2>&1 &
@@ -32,7 +32,7 @@ jobs:
             if curl -fsS -o /dev/null http://127.0.0.1:3001/; then break; fi
             sleep 1
           done
-          PLAYWRIGHT_PATH="$(npm root -g)/playwright" node scripts/smoke.mjs http://127.0.0.1:3001/
+          PLAYWRIGHT_PATH="$(npm root -g)/playwright" node scripts/smoke.mjs http://127.0.0.1:3001/ | tail -40
       - name: Preview log
         if: always()
-        run: cat preview.log || true
+        run: tail -5 preview.log || true
