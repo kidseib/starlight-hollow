@@ -14,6 +14,11 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - name: Point the model cache at the workspace
         run: |
           python3 - <<'PY'
@@ -27,8 +32,6 @@ jobs:
           io.open(path, 'w', encoding='utf-8').write(s)
           print('bake cache moved to .voice-cache/hf')
           PY
-      - run: node scripts/voice-script.mjs --write
-      - run: npm ci --no-audit --no-fund
       - run: node scripts/voice-script.mjs --write
       - name: Commit the fix
         run: |
