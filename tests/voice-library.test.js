@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import { CURATED, LINES, VOICES, lineForText, lineForId, normaliseLine } from '../src/dialogue.js';
 import CLIPS from '../src/voice-clips.js';
+import { createHash } from 'node:crypto';
+
+// The manifest ships a hash, not the sentence: the hash proves the clip came
+// from these words without duplicating the whole script into the bundle.
+const hashOf = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 
 const clips = CLIPS.clips ?? {};
 const baked = Object.keys(clips).length > 0;
@@ -36,7 +41,7 @@ test('the manifest never points at lines that do not exist', () => {
     assert.ok(lineForId(id), `orphan clip ${id}`);
     assert.equal(clip.id, id);
     assert.equal(clip.file, `voice/${id}.ogg`);
-    assert.equal(clip.text, lineForId(id).text, `${id} was baked from different words`);
+    assert.equal(clip.hash, hashOf(lineForId(id).text), `${id} was baked from different words`);
     assert.ok(clip.ms > 250, `${id} is implausibly short`);
     assert.ok(clip.bytes > 500, `${id} is implausibly small`);
   }

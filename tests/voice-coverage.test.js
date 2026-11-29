@@ -8,6 +8,11 @@ import { collectExtras, renderExtras } from '../scripts/voice-extras.mjs';
 import { SPOKEN } from '../src/spoken-lines.js';
 import { Voice } from '../src/engine/voice.js';
 import CLIPS from '../src/voice-clips.js';
+import { createHash } from 'node:crypto';
+
+// The manifest ships a hash, not the sentence: the hash proves the clip came
+// from these words without duplicating the whole script into the bundle.
+const hashOf = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
 
 const clips = CLIPS.clips ?? {};
 const baked = Object.keys(clips).length > 0;
@@ -91,7 +96,7 @@ test('when the library is baked, every line plays a real clip instead of the dev
     assert.ok(existsSync(file), `missing file for ${line.id}`);
     const size = statSync(file).size;
     assert.ok(size > 500, `${line.id} clip is empty (${size} B)`);
-    assert.equal(clip.text, line.text, `${line.id} was baked from different words`);
+    assert.equal(clip.hash, hashOf(line.text), `${line.id} was baked from different words`);
   }
   assert.equal(Object.keys(clips).length >= LINES.length, true, 'the manifest has fewer clips than lines');
 });
