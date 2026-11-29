@@ -69,11 +69,11 @@ function readManifest() {
   } catch { return { clips: {} }; }
 }
 
-/** Encode a 24 kHz mono WAV to Ogg Opus at 32 kbps — clear speech, tiny files. */
+/** Encode a 24 kHz mono WAV to Ogg Opus at 24 kbps — clear speech, tiny files. */
 function encode(wavPath, outPath) {
   execFileSync(ff, [
     '-y', '-loglevel', 'error', '-i', wavPath,
-    '-c:a', 'libopus', '-b:a', '32k', '-ar', '24000', '-ac', '1',
+    '-c:a', 'libopus', '-b:a', '24k', '-ar', '24000', '-ac', '1',
     '-application', 'voip', outPath,
   ]);
 }

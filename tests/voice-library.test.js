@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
-import { LINES, VOICES, lineForText, lineForId, normaliseLine } from '../src/dialogue.js';
+import { CURATED, LINES, VOICES, lineForText, lineForId, normaliseLine } from '../src/dialogue.js';
 import CLIPS from '../src/voice-clips.js';
 
 const clips = CLIPS.clips ?? {};
 const baked = Object.keys(clips).length > 0;
 
-test('the script has unique ids, real voices and speakable sentences', () => {
+test('the authored script has unique ids, real voices and speakable sentences', () => {
+  // The compiled lines (src/spoken-lines.js) come from content the content tests
+  // already validate; this rule is about the sentences written by hand.
   const ids = new Set();
-  for (const line of LINES) {
+  for (const line of CURATED) {
     assert.equal(ids.has(line.id), false, `duplicate id ${line.id}`);
     ids.add(line.id);
     assert.ok(VOICES[line.voice], `${line.id} uses unknown voice ${line.voice}`);
