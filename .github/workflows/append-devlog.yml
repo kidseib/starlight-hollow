@@ -7,17 +7,17 @@ on:
         description: 'Iteration document to append'
         type: string
         required: false
-        default: 'docs/iterations/40-hollow-word-tree.md'
+        default: 'docs/iterations/41-twin-spouts.md'
       marker:
         description: 'Heading already present means no duplicate'
         type: string
         required: false
-        default: 'Iteration 40 — The Hollow Word Tree'
+        default: 'Iteration 41 — The Twin Spouts'
       heading:
         description: 'Heading to write'
         type: string
         required: false
-        default: '## Iteration 40 — the Hollow Word Tree: a second blending gate'
+        default: '## Iteration 41 — the Twin Spouts: counting by twos'
 
 permissions:
   contents: write
@@ -45,7 +45,6 @@ jobs:
           doc, heading = sys.argv[1], sys.argv[2]
           log = io.open('DEVELOPMENT_LOG.md', encoding='utf-8').read().rstrip()
           body = io.open(doc, encoding='utf-8').read()
-          # Drop the document's own title: the log writes the heading itself.
           lines = body.splitlines()
           if lines and lines[0].startswith('# '):
               lines = lines[1:]
@@ -57,5 +56,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add DEVELOPMENT_LOG.md
-          git commit -m "docs(devlog): iteration 40 [skip release]"
+          git commit -m "docs(devlog): iteration 41 [skip release]"
           git push

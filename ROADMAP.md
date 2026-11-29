@@ -20,27 +20,28 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 - **M2 phoneme pack + B-11 blending** (iteration 38, beta.15): the 44-sound pack,
   a ten-word CVC bank, and the Sound Arch. 535 clips.
 - **B-12 number crossing** (iteration 39, beta.20): The Counting Steps. 552 clips.
-- **B-02 growth — second blending gate** (iteration 40, beta.21): **The Hollow
-  Word Tree** in the words wood. Three panes light one letter at a time as a
-  child rebuilds *cat* from kuh/ah/tuh; the door opens onto a lit hollow you can
-  walk into. 558 clips, 152 tests.
+- **B-02 growth — second blending gate** (iteration 40, beta.21): The Hollow Word
+  Tree in the words wood; three panes light one letter at a time as a child
+  rebuilds *cat*, and the door opens onto a lit hollow. 558 clips.
+- **B-12 growth — skip counting by twos** (iteration 41, beta.22): The Twin
+  Spouts; 2/4/6/8/10 opens five water jets, and a lantern boat sails into the
+  pool. 564 clips, 156 tests.
 
 ## Now — M4 mechanic families
 
-1. **B-12 growth: skip counting by twos** in the falls, reusing the crossing
-   mechanism and `numbers.js`; then a group-of-five crossing.
+1. **B-12 growth: a group-of-five crossing** in the falls, reusing the crossing
+   mechanism with a `step: 5` field (5, 10, 15).
 2. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
    screen reads as a place rather than a dashboard.
-3. **A third blending word** once the two stations have been heard by a human
-   (a new sound pack word only after the current 43 phonemes are checked).
+3. **A third blending word** once the two stations have been heard by a human.
 
 ## Now — M1 stability and device truth
 
 4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
 5. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the cat gate
-   lines, the 11 number words and the 43 phoneme clips.
+   `docs/PLAYTEST.md`, including a listening pass that starts with the Twin
+   Spouts lines, the cat gate, the 11 number words and the 43 phoneme clips.
 
 ## Next — M3 non-reading usability
 
@@ -59,10 +60,13 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 558 clips.** The cat gate lines and the word
-  *cat* are newest (then number words, phoneme clips, invented names, letter
-  sounds).
-- Two blending gates and one counting gate exist; each family is ready for more.
+- **No human has listened to the 564 clips.** The Twin Spouts lines are newest,
+  then the Hollow Word Tree lines and *cat*, the number words, phoneme clips,
+  invented names, letter sounds.
+- The boot-and-play CI gate failed once (run 46276587262 attempt 1) and passed
+  unchanged on re-run. Watch for a pattern.
+- Three build-it stations and one counting crossing exist; each family is ready
+  for more.
 - `v0.1.5-beta.11`'s Windows package shipped with no clips (Windows path bug in
   the bake, hidden by `continue-on-error`). Fixed in beta.14 and now gated; do
   not hand out beta.11 for Windows. The release is left in place pending the
