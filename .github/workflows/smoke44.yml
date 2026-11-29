@@ -22,8 +22,6 @@ jobs:
         run: |
           npm install -g playwright@1.49.1
           npx playwright install --with-deps chromium
-      - name: Bake the voice library
-        run: npm run voice:bake
       - run: npm run build
       - name: Boot, press Play, assert the game runs
         run: |
