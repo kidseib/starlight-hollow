@@ -8,15 +8,22 @@
 // everything else still falls back to the old engine.
 //
 // Voices: Pip is `af_heart` (warm, unhurried). The narrator is `am_michael`
-// (lower, calmer). Add a line here, run the bake, and the coverage test fails
-// until the clip exists.
+// (lower, calmer). Momo keeps the market and the garden, and the creatures are
+// bright little visitors. Add a line here, run the bake, and the coverage test
+// fails until the clip exists.
 
+import { SPOKEN } from './spoken-lines.js';
+
+// One voice per character. Pip is the guide a child spends the most time with,
+// Momo runs the market and the garden, and the creatures are visitors.
 export const VOICES = {
   pip: 'af_heart',
   narrator: 'am_michael',
+  momo: 'af_bella',
+  creature: 'am_puck',
 };
 
-export const LINES = [
+export const CURATED = [
   // ---- meeting Pip -------------------------------------------------------
   { id: 'pip-hello', text: 'Hello! I am Pip. I am so glad you came.', voice: 'pip' },
   { id: 'pip-look', text: 'Look around with your mouse, or with the stick on a controller.', voice: 'pip' },
@@ -53,6 +60,11 @@ export const LINES = [
   { id: 'pattern-watch', text: 'Watch the order, then copy it. One, two, three. Ready?', voice: 'pip' },
   { id: 'pattern-again', text: 'Now you! Same order!', voice: 'pip' },
 ];
+
+// The hand-authored lines above, plus everything compiled from the content
+// modules by `scripts/voice-script.mjs`. Curated ids come first so they keep
+// their stable names; everything else is generated and hash-id'd.
+export const LINES = [...CURATED, ...SPOKEN];
 
 const normalise = (text) => String(text)
   .replace(/[\u2018\u2019]/g, "'")
