@@ -56,5 +56,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add DEVELOPMENT_LOG.md
-          git commit -m "docs(devlog): iteration 41 [skip release]"
+          git commit -m "docs(devlog): append iteration entry [skip release]"
           git push
