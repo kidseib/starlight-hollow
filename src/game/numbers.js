@@ -81,3 +81,36 @@ export function isNextCount(sequence, progress, id) {
   const next = crossingStep(sequence, progress);
   return next !== null && String(id) === String(next);
 }
+
+/** The even numbers a child skip-counts in the falls: 2, 4, 6, 8, 10. */
+export const SKIP_BY_TWOS = ['2', '4', '6', '8', '10'];
+
+/** Skip-counting steps: `count` numbers, each `step` beyond the last. */
+export function skipOrder(step = 2, count = 5) {
+  return Array.from({ length: Math.max(0, count) }, (_, i) => String((i + 1) * step));
+}
+
+/** The next number a skip-counting station waits for, or null when done. */
+export function skipStep(sequence, progress = 0) {
+  return sequence[Math.max(0, progress)] ?? null;
+}
+
+export function skipIsNext(sequence, progress, id) {
+  return skipStep(sequence, progress) === id;
+}
+
+export function skipComplete(sequence, progress = 0) {
+  return sequence.length > 0 && progress >= sequence.length;
+}
+
+/**
+ * A number that is not a step of this sequence. For a multiples-of-two walk it
+ * is always odd, so a distractor can never look like a valid next step.
+ */
+export function skipDistractor(sequence) {
+  const used = new Set(sequence);
+  for (let n = 1; n <= HIGHEST_BAKED; n += 2) {
+    if (!used.has(String(n))) return String(n);
+  }
+  return '1';
+}

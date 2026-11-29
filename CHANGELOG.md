@@ -14,7 +14,14 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-_Nothing yet. The next iteration (B-12 growth: skip counting by twos) adds its entry here._
+**The Twin Spouts: count by twos and wake the falls.**
+
+- Five spouts sleep on the cliff above a wooden flume. Listen: two, four,
+  six, eight, ten! Zap the number stones in twos and each spout pours.
+- Count every spout awake and the streams join, the flume fills, and a
+  little lantern boat sails down into a glowing pool.
+- A wrong number never closes a spout; Pip counts by twos again and points
+  at the next one.
 
 ## 0.1.5-beta.21 — 29 November 2026
 
