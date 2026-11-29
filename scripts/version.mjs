@@ -11,7 +11,8 @@
 //   node scripts/version.mjs set <x.y.z[-beta.N]> [--version-code N] [--github-output]
 //
 // Flags
-//   --version-code N   value for android versionCode (CI passes the run number)
+//   --version-code N   force a value (default: derived, and never below the
+//                      versionCode already in android/app/build.gradle)
 //   --github-output    append version/tag/prerelease/version_code to $GITHUB_OUTPUT
 //   --dry-run          print what would change without writing
 
@@ -56,10 +57,23 @@ export function bump(version, kind) {
   throw new Error(`Unknown bump: ${kind}`);
 }
 
-/** Android wants a monotonically increasing integer; CI passes the run number. */
+/**
+ * Android needs a monotonically increasing integer, and a lower one cannot
+ * install over a higher one already on the device. The version itself encodes a
+ * safe ordering (0.1.5-beta.5 -> 10505), and `setVersion` additionally refuses
+ * to go below whatever build.gradle already holds, so a mis-numbered CI run
+ * cannot strand testers on an old code.
+ */
 export function defaultVersionCode(version) {
-  const { major, minor, patch } = parse(version);
-  return major * 100000 + minor * 1000 + patch * 10;
+  const { major, minor, patch, channel, build } = parse(version);
+  const beta = channel ? (build ?? 0) : 0;
+  return major * 1000000 + minor * 10000 + patch * 100 + beta;
+}
+
+function readGradleVersionCode() {
+  if (!existsSync(gradlePath)) return null;
+  const match = /versionCode\s+(\d+)/.exec(readFileSync(gradlePath, 'utf8'));
+  return match ? Number(match[1]) : null;
 }
 
 /** Keep the two "version" fields in the lockfile aligned without re-resolving deps. */
@@ -89,8 +103,13 @@ function syncGradle(version, versionCode, dryRun) {
   return { changed: true, path: 'android/app/build.gradle' };
 }
 
-function setVersion(version, versionCode, { dryRun = false } = {}) {
+function setVersion(version, requestedCode, { dryRun = false } = {}) {
   parse(version);
+  const previousCode = readGradleVersionCode();
+  const versionCode = Math.max(
+    Number.isFinite(requestedCode) ? requestedCode : defaultVersionCode(version),
+    (previousCode ?? 0) + 1,
+  );
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
   const previous = pkg.version;
   pkg.version = version;
@@ -99,7 +118,7 @@ function setVersion(version, versionCode, { dryRun = false } = {}) {
   }
   const gradle = syncGradle(version, versionCode, dryRun);
   const lock = syncLock(version, dryRun);
-  return { previous, version, versionCode, gradle, lock };
+  return { previous, version, versionCode, gradle, lock, previousCode };
 }
 
 function emit(result, githubOutput) {
@@ -116,6 +135,7 @@ function emit(result, githubOutput) {
     appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join('\n')}\n`);
   }
   if (result.previous) console.log(`previous=${result.previous}`);
+  if (result.previousCode != null) console.log(`previous_version_code=${result.previousCode}`);
 }
 
 const argv = process.argv.slice(2);
@@ -133,14 +153,14 @@ try {
   } else if (command === 'bump') {
     const kind = argv[1] ?? 'prerelease';
     const next = bump(readVersion(), kind);
-    const versionCode = Number(flag('version-code') ?? defaultVersionCode(next));
-    const result = setVersion(next, versionCode, { dryRun: has('dry-run') });
+    const requested = flag('version-code');
+    const result = setVersion(next, requested == null ? null : Number(requested), { dryRun: has('dry-run') });
     emit(result, has('github-output'));
   } else if (command === 'set') {
     const next = argv[1];
     if (!next) throw new Error('set needs a version');
-    const versionCode = Number(flag('version-code') ?? defaultVersionCode(next));
-    const result = setVersion(next, versionCode, { dryRun: has('dry-run') });
+    const requested = flag('version-code');
+    const result = setVersion(next, requested == null ? null : Number(requested), { dryRun: has('dry-run') });
     emit(result, has('github-output'));
   } else {
     throw new Error(`Unknown command: ${command}`);

@@ -66,7 +66,7 @@ jobs:
         id: version
         env:
           BUMP: ${{ github.event.inputs.bump || 'prerelease' }}
-        run: node scripts/version.mjs bump "$BUMP" --version-code "${GITHUB_RUN_NUMBER}" --github-output
+        run: node scripts/version.mjs bump "$BUMP" --github-output
 
       - name: Refuse a version that already exists
         run: |
