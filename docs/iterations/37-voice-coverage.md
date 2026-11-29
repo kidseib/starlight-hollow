@@ -115,3 +115,49 @@ Iteration 37 adds the tests that make that promise checkable:
 ## Next
 
 B-02 (44 phonemes for blending) and the blending mechanic in the handoff.
+
+## Release 0.1.5-beta.14 — verified from a clean download
+
+**Published:** 29 November 2026, <https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.14>
+(prerelease). Workflow run 46249691805: all six jobs green — Decide version,
+Tests and web build, Android APK, Windows package, Boot and play smoke test,
+Publish prerelease.
+
+**Measured, not assumed.** Both assets were downloaded again from the release
+page after publishing and checked against the published `SHA256SUMS.txt`:
+
+| Check | Result |
+| --- | --- |
+| `sha256sum -c SHA256SUMS.txt` | APK **OK**, Windows ZIP **OK** |
+| Android APK size | 10,709,040 B (10.2 MiB) |
+| Windows ZIP size | 235,405,179 B (224.5 MiB) |
+| Clips in the APK | **476** (`assets/public/voice/*.ogg`) |
+| Clips in the Windows app | **476** (inside `resources/app.asar`, `/dist/voice/*.ogg`) |
+| Call-site family in both | **76** clips, e.g. `call-site-0545d9ae.ogg`, 21,661 B |
+
+The Windows figure matters most: beta.11's Windows package was published with
+**no clips at all**. The cause was `URL.pathname` in `scripts/bake-voice.mjs`,
+which is `/D:/…` on Windows and resolved to `D:\D:\…`, so the bake died on its
+first clip and — because the bake step is best-effort — the job still packaged
+an empty `dist/voice`. Fixed with `fileURLToPath()`, and the Windows job now
+fails loudly if the `dist` it is about to pack carries fewer than 400 clips.
+
+Families observed in the shipped APK: `market-poor` 110, `call-site` 76,
+`station-prompt` 29, `station-hint` 29, `creature-intro` 21, `creature-fact` 21
+(45 families in total; 476 lines = 24 curated + 376 compiled + 76 call-site).
+
+**The CI bake stayed best-effort on purpose**: the "Bake the voice library"
+step still has `continue-on-error: true` so a flaky model download cannot hide
+the rest of the pipeline. The gate that keeps this honest is a separate,
+hard-failing audit step that recompiles the script, proves every call-site
+sentence resolves to a line, and runs the full suite (138 tests) — it ran on
+this run, in the "Tests and web build" job, and the smoke job reported the clip
+count in the bundle.
+
+**Known gap, unchanged:** nobody has listened to these 476 clips. Pronunciation
+of invented names (Pip, Momo, Starberry, Leafwhisk), the letter sounds in the
+grove and the number stations is unverified by ear.
+
+**Next task: B-11, the blending mechanic.** M2 voice coverage is now complete
+enough to build on; blending starts with the B-02 phoneme clips, because
+blending a word out of sounds needs real isolated sounds, not synthesised words.
