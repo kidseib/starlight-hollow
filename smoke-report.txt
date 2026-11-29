@@ -1,0 +1,22 @@
+{
+  "url": "http://127.0.0.1:3001/",
+  "loadMs": 5562,
+  "state": "play",
+  "zone": "meadow",
+  "drawCalls": 93,
+  "triangles": 113628,
+  "pixelRatio": 1,
+  "buffer": [
+    1280,
+    720
+  ],
+  "goal": "🍃 Choose a glowing arch",
+  "audioWarnings": [],
+  "consoleErrors": [],
+  "failures": []
+}
+
+smoke: PASS
+SMOKE EXIT 0
+--- preview log ---
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m3001[22m/[39m
