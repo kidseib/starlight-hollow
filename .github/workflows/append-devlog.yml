@@ -1,24 +1,23 @@
 name: Append development log
 
 # DEVELOPMENT_LOG.md is ~107 KB and is appended to once per iteration. Writing it
-# whole through the contents API truncates it (it has bitten twice), so the
-# append happens here, in the repo, from a small record file. Manual only: it
-# never runs on a push.
+# whole through the contents API truncates it, so the append happens here, in the
+# repo, from a small record file. Manual only: it never runs on a push.
 on:
   workflow_dispatch:
     inputs:
       source:
         description: 'Markdown file whose body is appended'
         required: true
-        default: 'docs/releases/0.1.5-beta.14.md'
+        default: 'docs/iterations/38-blending.md'
       marker:
-        description: 'Line that must not already be in the log'
+        description: 'Text that must not already be in the log'
         required: true
-        default: '## Release 0.1.5-beta.14 — verified from a clean download'
+        default: 'Iteration 38 — The Sound Arch'
       heading:
-        description: 'Heading written before the body, in DEVELOPMENT_LOG.md'
+        description: 'Heading written before the body'
         required: true
-        default: '## Iteration 37 — every spoken line is baked, not just 24'
+        default: '## Iteration 38 — the Sound Arch: blending changes the world'
 
 permissions:
   contents: write
@@ -38,25 +37,15 @@ jobs:
           MARKER: ${{ inputs.marker }}
           SOURCE: ${{ inputs.source }}
         run: |
-          ITER=docs/iterations/37-voice-coverage.md
           if grep -qF "$MARKER" DEVELOPMENT_LOG.md; then
-            echo "Already recorded in DEVELOPMENT_LOG.md"
-          else
-            printf '\n%s\n\n' "$HEADING" >> DEVELOPMENT_LOG.md
-            cat "$SOURCE" >> DEVELOPMENT_LOG.md
-            echo "DEVELOPMENT_LOG.md is now $(wc -c < DEVELOPMENT_LOG.md) bytes"
-          fi
-          if [ -f "$ITER" ] && ! grep -qF "$MARKER" "$ITER"; then
-            printf '\n' >> "$ITER"
-            cat "$SOURCE" >> "$ITER"
-            echo "$ITER is now $(wc -c < "$ITER") bytes"
-          fi
-          git config user.name  "starlight-hollow[bot]"
-          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
-          git add DEVELOPMENT_LOG.md "$ITER"
-          if git diff --cached --quiet; then
-            echo "Nothing to commit"
+            echo "Already recorded"
             exit 0
           fi
-          git commit -m "docs: record the beta.14 release in the log and iteration 37 [skip release]"
+          printf '\n%s\n\n' "$HEADING" >> DEVELOPMENT_LOG.md
+          cat "$SOURCE" >> DEVELOPMENT_LOG.md
+          echo "DEVELOPMENT_LOG.md is now $(wc -c < DEVELOPMENT_LOG.md) bytes"
+          git config user.name  "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add DEVELOPMENT_LOG.md
+          git commit -m "docs: record iteration 38 in the development log [skip release]"
           git push origin HEAD:main
