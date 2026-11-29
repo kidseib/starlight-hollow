@@ -1,0 +1,136 @@
+#!/usr/bin/env node
+// Boot-and-play smoke test for the production build.
+//
+// This is not a unit test: it starts a real Chromium, loads the real bundle,
+// clicks Play like a child would, and asserts the game reached play state with a
+// sane renderer. It catches the class of failure that unit tests cannot — a
+// broken import graph, a missing asset, a throw during world construction — and
+// it is the gate that stops a "green" build that cannot actually open.
+//
+// It deliberately asserts *draw calls*, not FPS: CI GPUs are software
+// rasterisers and their frame rate means nothing. Pixel rate and frame time are
+// measured on real hardware (docs/PLAYTEST.md).
+//
+// Usage:
+//   node scripts/smoke.mjs [url]
+//   PLAYWRIGHT_PATH=/usr/local/lib/node_modules/playwright node scripts/smoke.mjs
+//
+// Exit codes: 0 pass, 1 assertion failure, 2 harness failure.
+
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const playwrightPath = process.env.PLAYWRIGHT_PATH || 'playwright';
+
+let chromium;
+try {
+  ({ chromium } = require(playwrightPath));
+} catch (error) {
+  console.error(`smoke: cannot load playwright from "${playwrightPath}" — ${error.message}`);
+  process.exit(2);
+}
+
+const url = process.argv[2] || process.env.SMOKE_URL || 'http://127.0.0.1:3001/';
+const maxDrawCalls = Number(process.env.SMOKE_MAX_DRAW_CALLS || 900);
+const settleMs = Number(process.env.SMOKE_SETTLE_MS || 6000);
+
+const failures = [];
+const fail = (message) => failures.push(message);
+
+let browser;
+try {
+  browser = await chromium.launch({
+    args: [
+      '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader',
+      '--use-gl=angle',
+      '--disable-dev-shm-usage',
+      '--autoplay-policy=no-user-gesture-required',
+    ],
+  });
+} catch (error) {
+  console.error(`smoke: could not launch Chromium — ${error.message}`);
+  process.exit(2);
+}
+
+const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+const page = await context.newPage();
+
+const consoleErrors = [];
+page.on('console', (message) => {
+  if (message.type() === 'error') consoleErrors.push(message.text());
+});
+page.on('pageerror', (error) => consoleErrors.push(`pageerror: ${error.message}`));
+page.on('requestfailed', (request) => {
+  const failure = request.failure()?.errorText ?? '';
+  // A cancelled request is usually the browser closing; anything else is real.
+  if (!/ERR_ABORTED/.test(failure)) consoleErrors.push(`request failed: ${request.url()} ${failure}`);
+});
+
+const started = Date.now();
+await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+const loadMs = Date.now() - started;
+
+await page.waitForSelector('#play-btn', { state: 'visible', timeout: 30000 });
+await page.waitForTimeout(600);
+
+await page.click('#play-btn');
+await page.waitForTimeout(settleMs);
+
+const report = await page.evaluate(() => {
+  const api = window.__starlight ?? {};
+  const renderer = api.renderer;
+  const gl = renderer?.getContext?.();
+  return {
+    state: api.game?.state ?? null,
+    zone: api.game?.currentZoneId ?? null,
+    drawCalls: renderer?.info?.render?.calls ?? 0,
+    triangles: renderer?.info?.render?.triangles ?? 0,
+    pixelRatio: renderer?.getPixelRatio?.() ?? null,
+    buffer: gl ? [gl.drawingBufferWidth, gl.drawingBufferHeight] : null,
+    goal: document.querySelector('#goal-text')?.textContent ?? null,
+    titleHidden: document.querySelector('#title-screen')?.classList.contains('hidden') ?? null,
+  };
+});
+
+// A save is written during normal play; if storage is broken the game must still
+// run, but a thrown exception would have surfaced in consoleErrors.
+await page.evaluate(() => {
+  try {
+    localStorage.setItem('smoke-probe', '1');
+    localStorage.removeItem('smoke-probe');
+  } catch (error) {
+    throw new Error(`localStorage unusable: ${error.message}`);
+  }
+});
+
+await browser.close();
+
+if (report.state !== 'play') fail(`game did not reach play state (state=${report.state})`);
+if (!report.titleHidden) fail('title screen did not hide after Play');
+if (!report.goal) fail('no goal text was produced');
+if (!(report.drawCalls > 0)) fail('renderer reported no draw calls');
+if (report.drawCalls > maxDrawCalls) fail(`draw calls ${report.drawCalls} exceed budget ${maxDrawCalls}`);
+if (!(report.triangles > 0)) fail('renderer reported no triangles');
+if (consoleErrors.length) fail(`${consoleErrors.length} console/page error(s)`);
+
+const summary = {
+  url,
+  loadMs,
+  state: report.state,
+  zone: report.zone,
+  drawCalls: report.drawCalls,
+  triangles: report.triangles,
+  pixelRatio: report.pixelRatio,
+  buffer: report.buffer,
+  goal: report.goal,
+  consoleErrors,
+  failures,
+};
+console.log(JSON.stringify(summary, null, 2));
+
+if (failures.length) {
+  console.error(`\nsmoke: FAILED — ${failures.join('; ')}`);
+  process.exit(1);
+}
+console.log('\nsmoke: PASS');
