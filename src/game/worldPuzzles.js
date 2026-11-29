@@ -85,6 +85,35 @@ export const WORLD_PUZZLES = [
     shelf: { x: -9.6, z: -48, r: 5 },
   },
 
+  // The Hollow Word Tree: the second blending station, in the words woods.
+  // The arch waits behind a plinth and lifts; the tree is a door that opens
+  // when the word is whole.
+  {
+    id: 'words-cat',
+    zone: 'words',
+    kind: 'blend',
+    mechanism: 'hollow-tree',
+    subject: 'letters',
+    title: 'The Hollow Word Tree',
+    at: { x: -14, z: -30 },
+    faceTo: { x: 0, z: 0 },
+    icon: '🌳',
+    word: 'cat',
+    instruction:
+      'This old tree is holding a word inside. Listen: kuh... ah... tuh. Three sounds make cat! Zap the sound stones in that order and the tree will open its door.',
+    hint: 'Kuh... ah... tuh. That is cat! Zap the stone that says kuh first, then ah, then tuh.',
+    success: 'Kuh... ah... tuh... cat! You built the word yourself, and the old tree is opening its door. Go and see inside!',
+    wrong: 'That sound is not next. Listen again: kuh... ah... tuh. Try the first sound, kuh.',
+    pattern: [],
+    sequence: ['c', 'a', 't'],
+    choices: [
+      { id: 'c', glyph: phonemeGlyph('c'), at: { x: -10.5, z: -25.5 } },
+      { id: 'a', glyph: phonemeGlyph('a'), at: { x: -16.5, z: -24.5 } },
+      { id: 't', glyph: phonemeGlyph('t'), at: { x: -8.5, z: -28.5 } },
+      { id: 'p', glyph: phonemeGlyph(distractorFor('cat')), at: { x: -17.5, z: -28.5 } },
+    ],
+    answer: 'c',
+  },
   // The Counting Steps: the number-crossing family (B-12). Five stones sleep
   // under a brook; the child zaps the number stones in counting order and each
   // correct count raises one more stone out of the water, until the crossing is

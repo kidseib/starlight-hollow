@@ -635,6 +635,143 @@ function buildCountCrossing(island, def, accent, palette) {
   };
 }
 
+/**
+ * The Hollow Word Tree — the second blending station. The Sound Arch stands
+ * back and lifts a shelf; this old tree is a door. Each sound the child zaps in
+ * order lights one pane of bark-glass and paints its letter, and when the word
+ * is whole the door swings inward and the hollow fills with warm light. The
+ * reward is a place the child can walk into, not a ledge overhead.
+ */
+function buildHollowWordTree(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const bark = mat(0x6b5741, { rough: 0.95 });
+  const barkDark = mat(0x4f3f2e, { rough: 1 });
+
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.6, 6.4, 10), bark);
+  trunk.position.y = 3.2;
+  base.add(trunk);
+
+  // Roots, so the tree belongs to the world instead of sitting on it.
+  for (let i = 0; i < 6; i += 1) {
+    const a = (i / 6) * Math.PI * 2 + 0.3;
+    const rootStem = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.34, 1.5, 5), barkDark);
+    rootStem.position.set(Math.cos(a) * 2.1, 0.45, Math.sin(a) * 2.1);
+    rootStem.rotation.z = Math.cos(a) * 0.5;
+    rootStem.rotation.x = -Math.sin(a) * 0.5;
+    base.add(rootStem);
+  }
+
+  // The hollow and its door, on the face turned toward the arrival path.
+  const hollow = new THREE.Mesh(
+    new THREE.CircleGeometry(1.45, 20),
+    new THREE.MeshBasicMaterial({ color: 0x2a1d12 }),
+  );
+  hollow.position.set(0, 1.95, 2.02);
+  hollow.visible = false;
+  base.add(hollow);
+
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(-1.5, 1.95, 2.1);
+  base.add(doorPivot);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(3.0, 3.0, 0.16), mat(0x7a6349, { rough: 0.9 }));
+  door.position.set(1.5, 0, 0);
+  doorPivot.add(door);
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.16, 0.05, 6, 12),
+    mat(0xc9a86a, { emissive: 0xc9a86a, emissiveIntensity: 0.2 }),
+  );
+  ring.position.set(2.6, 0, 0.12);
+  doorPivot.add(ring);
+
+  // Three bark-glass panes above the door: the word, one sound at a time.
+  const panes = [];
+  for (let i = 0; i < 3; i += 1) {
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.08, 6, 14), barkDark);
+    frame.position.set((i - 1) * 1.05, 4.35, 1.94);
+    base.add(frame);
+    const glyph = def.choices.find((choice) => choice.id === def.sequence[i]);
+    const face = new THREE.Mesh(
+      new THREE.CircleGeometry(0.38, 16),
+      new THREE.MeshBasicMaterial(
+        glyph
+          ? { map: glyphTexture(glyph.glyph), transparent: true, depthWrite: false }
+          : { color: 0xfff0c0 },
+      ),
+    );
+    face.position.set((i - 1) * 1.05, 4.35, 1.98);
+    face.visible = false;
+    base.add(face);
+    panes.push(face);
+  }
+
+  // The warmth inside, and fireflies that only exist once it opens.
+  const glow = new THREE.Sprite(
+    new THREE.SpriteMaterial({ color: 0xffc978, transparent: true, opacity: 0, depthWrite: false }),
+  );
+  glow.scale.set(3.4, 3.4, 1);
+  glow.position.set(0, 2.0, 1.7);
+  base.add(glow);
+  const motes = [];
+  for (let i = 0; i < 8; i += 1) {
+    const mote = new THREE.Sprite(
+      new THREE.SpriteMaterial({ color: 0xffe3a3, transparent: true, opacity: 0, depthWrite: false }),
+    );
+    mote.scale.set(0.22, 0.22, 1);
+    mote.position.set(Math.sin(i * 2.1) * 1.1, 1.2 + (i % 4) * 0.5, 1.4 + Math.cos(i * 1.4) * 0.4);
+    mote.userData.baseY = mote.position.y;
+    base.add(mote);
+    motes.push(mote);
+  }
+
+  // A crown of leaf clumps, taller than the trunk so it reads as a tree.
+  for (let i = 0; i < 5; i += 1) {
+    const a = (i / 5) * Math.PI * 2;
+    const clump = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.35 + (i % 2) * 0.3, 0),
+      mat(i % 2 ? 0x7fae6a : 0x8fbe73, { rough: 0.9 }),
+    );
+    clump.position.set(Math.cos(a) * 1.15, 6.5 + (i % 3) * 0.35, Math.sin(a) * 1.15);
+    base.add(clump);
+  }
+
+  let opened = false;
+  let doorSwing = 0;
+  let lit = 0;
+  return {
+    group: root,
+    applyStep(step) {
+      lit = Math.max(lit, step);
+      for (let i = 0; i < panes.length; i += 1) panes[i].visible = i < lit;
+    },
+    open() {
+      opened = true;
+      hollow.visible = true;
+      this.applyStep(panes.length);
+    },
+    update(dt, time, camera, calm) {
+      const want = opened ? -1.75 : 0;
+      if (Math.abs(doorSwing - want) > 0.001) {
+        doorSwing += Math.sign(want - doorSwing) * Math.min(Math.abs(want - doorSwing), dt * 1.6);
+        doorPivot.rotation.y = doorSwing;
+      }
+      const target = opened ? 0.85 : 0;
+      glow.material.opacity += (target - glow.material.opacity) * Math.min(1, dt * 2);
+      const pulse = calm ? 0.6 : 0.6 + 0.4 * Math.sin(time * 1.6);
+      glow.scale.setScalar(3.4 + pulse * 0.25);
+      for (const [i, mote] of motes.entries()) {
+        mote.material.opacity = opened ? 0.55 + 0.35 * Math.sin(time * 1.3 + i) : 0;
+        mote.position.y = mote.userData.baseY + (calm || !opened ? 0 : Math.sin(time * 0.8 + i) * 0.2);
+      }
+    },
+  };
+}
+
 function buildRunePath(island, def, accent) {
   const root = new THREE.Group();
   const base = new THREE.Group();
@@ -1119,7 +1256,13 @@ export function buildPuzzleSite(island, def) {
   else if (def.kind === 'pattern') mechanism = buildPatternLift(island, def, accent);
   // The blending arch is the pattern lift's skeleton: an arch of empty
   // sockets that fills as each sound is earned. Same mechanics, new question.
-  else if (def.kind === 'blend') mechanism = buildPatternLift(island, def, accent);
+  else if (def.kind === 'blend') {
+    // The arch lifts a shelf; the words tree opens a door. One mechanism
+    // family, but a child should meet a new place rather than a clone.
+    mechanism = def.mechanism === 'hollow-tree'
+      ? buildHollowWordTree(island, def, accent)
+      : buildPatternLift(island, def, accent);
+  }
   // The counting crossing is the count gate's brook, built one stone at a
   // time: every number the child zaps raises the next sleeping stone.
   else if (def.kind === 'crossing') mechanism = buildCountCrossing(island, def, accent, palette);

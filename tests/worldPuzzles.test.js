@@ -40,9 +40,9 @@ test.beforeEach(() => {
   });
 });
 
-test('eight world challenges, at least one in every world, and several kinds', () => {
-  assert.equal(WORLD_PUZZLES.length, 8);
-  assert.equal(new Set(PUZZLE_IDS).size, 8);
+test('nine world challenges, at least one in every world, and several kinds', () => {
+  assert.equal(WORLD_PUZZLES.length, 9);
+  assert.equal(new Set(PUZZLE_IDS).size, 9);
   assert.deepEqual([...new Set(WORLD_PUZZLES.map((p) => p.kind))].sort(), [...PUZZLE_KINDS].sort());
   for (const zone of ZONES.filter((z) => z.kind !== 'hub')) {
     assert.ok(puzzlesInZone(zone.id).length >= 1, `${zone.id} has a world challenge`);

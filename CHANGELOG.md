@@ -14,7 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-_Nothing yet. The next iteration (B-02 growth: a second blending gate) adds its entry here._
+**The Hollow Word Tree: a word hides inside an old tree.**
+
+- A new old tree stands in the whispering woods with three glass panes above
+  its door. Listen: kuh, ah, tuh! Zap those three sound stones in order and
+  the panes light up one letter at a time.
+- Build the whole word and the tree’s door creaks open on a warm,
+  firefly-lit hollow you can walk into.
+- A wrong sound never takes a pane back; Pip repeats the sounds and points at
+  the next one.
 
 ## 0.1.5-beta.20 — 29 November 2026
 
