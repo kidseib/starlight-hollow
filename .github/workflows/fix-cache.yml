@@ -1,0 +1,57 @@
+name: Fix the voice cache
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: The cache key must cover the manifest generator
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = '.github/workflows/release.yml';
+          let src = fs.readFileSync(path, 'utf8');
+          const from = "'scripts/voice-script.mjs', 'scripts/voice-extras.mjs') }}";
+          const to = "'scripts/voice-script.mjs', 'scripts/voice-extras.mjs', 'scripts/bake-voice.mjs') }}";
+          const hits = src.split(from).length - 1;
+          if (hits !== 3) throw new Error(`expected 3 cache keys, found ${hits}`);
+          fs.writeFileSync(path, src.split(from).join(to));
+          console.log('release.yml: all 3 voice cache keys now hash bake-voice.mjs');
+          NODE
+      - name: Ship the manifest compact, not pretty-printed
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = 'scripts/bake-voice.mjs';
+          let src = fs.readFileSync(path, 'utf8');
+          const from = 'export default ${JSON.stringify(data, null, 2)};';
+          const to = 'export default ${JSON.stringify(data)};';
+          if (!src.includes(from)) throw new Error('manifest anchor missing');
+          src = src.replace(from, to);
+          const comment = '    // Compact on purpose: indentation for 552 clips costs ~25 kB in the\n    // shipped bundle and buys nothing a machine reads.\n';
+          src = src.replace('    writeFileSync(MANIFEST,', comment + '    writeFileSync(MANIFEST,');
+          fs.writeFileSync(path, src);
+          console.log('bake-voice: manifest is written compact');
+          NODE
+      - run: npm test
+      - run: npm run build
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows/release.yml scripts/bake-voice.mjs
+          git commit -m "perf(voice): compact clip manifest, and make the cache key cover its generator [skip release]"
+          git push
