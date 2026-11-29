@@ -1,3 +1,248 @@
+# Starlight Hollow — permanent instructions for agents
+
+Read this first, then `PLAN.md` (where the project is going), `HANDOFF.md` (what
+the last agent left), `docs/BACKLOG.md` (what to do next) and
+`docs/GAME_DESIGN.md` (how the game works). `docs/iterations/` is the history.
+
+---
+
+## 1. Mission
+
+An outstanding first-person adventure that a five-to-seven-year-old **chooses to
+play again**, where learning is a verb in the world and never a quiz between
+worlds.
+
+Three tests decide whether a change belongs:
+
+1. **Can a child who cannot read use it alone?** Speech, pictures and
+   demonstration carry every objective. Text only mirrors speech.
+2. **Would a child ask for it again tomorrow?** Exploration, discovery and
+   surprise before repetition and reward tables.
+3. **Is it kind?** No failure, no timers, no loss, no ads, no accounts, no
+   purchases, no network.
+
+## 2. Non-negotiables
+
+- **Offline.** No network calls during play. The Windows app blocks them; the
+  web build must not need them.
+- **No monetisation, no accounts, no analytics, no personal data.** Ever.
+- **No failure states.** Wrong answers never lose progress, never end a turn,
+  never cost a resource.
+- **Everything spoken.** A child must be able to finish the whole game with the
+  sound on and the text ignored.
+- **All four inputs.** Every core action reachable on keyboard, mouse, touch and
+  gamepad.
+- **Old saves keep loading.** The key `starlight-hollow-save-v1` is a contract.
+- **Respect the frame budget** (§5.1).
+- **Say what was not tested.** A successful build is not a playtest.
+
+## 3. Repository map
+
+| Path | What lives there |
+|---|---|
+| `src/content.js` | Zones, stations, pads, creatures, prompts — content is data |
+| `src/game/*.js` | Rules and gameplay: `game.js` (orchestrator), station, progress, tools, gifts, secrets, hubBloom, workshop, worldPuzzles, shop, companion, creatures |
+| `src/world/*.js` | Three.js scene building: terrain, props, garden, discoveries, growth, gates, puzzle art, whisk, ornaments, curios, staticMerge |
+| `src/engine/*.js` | audio, input, voice, save, motion, renderQuality, utils |
+| `src/ui/*.js` | hud, touch, progressPanel |
+| `tests/` | 115 pure-rule tests, `node --test` |
+| `scripts/` | Release tooling: version, notes, budget, smoke, asset manifest, baseline |
+| `desktop/` | Electron main process, installer, ZIP bundler |
+| `android/` | Capacitor shell, TTS plugin, manifest |
+| `docs/` | Design, ADRs, standards, backlog, playtest, iteration history |
+
+## 4. Commands
+
+```bash
+npm ci                    # install (keep package-lock.json)
+npm run dev               # Vite on 0.0.0.0:3000
+npm test                  # 115 tests, node --test
+npm run build             # production bundle
+npm run check:budget      # shipped-size gate
+npm run test:smoke        # real browser: press Play, assert the game runs
+npm run build:windows     # portable EXE + installer + ZIP (needs Windows/Wine)
+npx cap sync android && (cd android && ./gradlew assembleDebug)
+node scripts/version.mjs show
+```
+
+`package-lock.json` is committed normally. Do not add a second lockfile format or
+split it into fragments.
+
+## 5. Architecture rules
+
+### 5.1 Frame budget
+
+Static scenery must go through `mergeStatic()` (`src/world/staticMerge.js`) or an
+`InstancedMesh` — never hundreds of one-off meshes. Keep animated subtrees in
+`keep`. Only the island being explored stays attached; extend
+`Game._updateVisibility` when adding a scene-level decoration. The resolution
+governor is `src/engine/renderQuality.js`; `window.__starlight.perf` exposes draw
+calls, triangles, FPS and ratio. Budgets and baselines are in
+`docs/PERFORMANCE.md`.
+
+### 5.2 Use the existing systems
+
+Do not build a parallel version of anything that already exists: stations, audio,
+voice, save, HUD, input, tools. If a system needs to change, change it and its
+tests.
+
+### 5.3 Content is data
+
+A new sign, creature, curio or secret is an entry in `src/content.js` or its
+own data module — not code in `game.js`.
+
+### 5.4 Saves
+
+`src/engine/save.js` is the only writer. Every new key must sanitise on load,
+default for old saves, and keep a hostile save from inventing progress. Never
+change the storage key.
+
+## 6. Per-system invariants
+
+### Stations and retries
+
+`Game.speakObjective` turns the goal speaker into contextual help and may point
+Pip at a main-path target; **never** at hidden keepsakes. Sign and world-puzzle
+choices move to different existing slots after three wrong answers in a round
+(`reshuffledSlots`), with a short retry lock so rapid zaps do not count twice.
+Keep the right choice available, preserve the Pattern Peaks lift's earned steps,
+and keep total misses in the per-subject record. A shuffle is session-only.
+
+### Adaptive difficulty
+
+Lives in `src/game/progress.js` (pure). Set **only** from the pause screen's
+grown-up corner (`src/ui/progressPanel.js`). Keep it per subject:
+`subjectOfStation` files a sign, `levelFor` chooses the level, and
+`narrowAfter`/`hintDelay` are the only knobs a level may turn. Never let a level
+change sparkles, stars or save keys, and never let one subject affect another.
+`save.learning` and `save.difficulty` are sanitised on load.
+
+### Input
+
+`src/engine/input.js` is the single source of movement, look and zapping;
+`src/ui/touch.js` is the thumb pad and buttons; `src/game/controls.js` owns the
+legend text each device shows. Set `device` through `Input.setDevice` and keep
+the HUD legend in step. Never add a control only one device can reach.
+
+### Tools
+
+`src/game/tools.js` (pure) and `src/world/whisk.js` (art). The switch is **Q**,
+right mouse, `#touch-tool`, or gamepad **B**. `Input.firingHeld` folds in
+keyboard, mouse, touch and pad hold. Switching must never block movement,
+jumping or pausing. Keep the HUD chip in step via `HUD.setTool` and speak the
+first switch of a session.
+
+Gathering pays per *family* per session (`familyReward(type, game.greeted)`), is
+never a currency, regrows by itself, and is never timed or gated. Every
+gatherable prop is authored 3D with a permanent `base`, a `remnant`, and a
+`gather` group. The suction cone stays forgiving (`SUCTION_RANGE` 7.5 m,
+`SUCTION_COS` 0.88) and every suction animation straightens under
+`reducedMotion()`.
+
+### Garden, arbor and the moon
+
+Rules in `src/game/gifts.js` (pure), art in `src/world/garden.js`, placement in
+`GARDEN` (`src/content.js`), save keys `bundles`, `gifts`, `arbor`, `wishes`.
+- A full bed must never refuse: `_giveGift` routes to the arbor once
+  `allSpotsFull`, and the arbor keeps accepting gifts forever (each is a wish).
+- `wishCount` sanitises to `WISH_CAP` and must **not** clamp at `WISH_MAX`: the
+  firefly flock stops at twelve for legibility, the wishes do not.
+- Every wish changes something visible: `MOON_PHASES` + `moonPhase(wishes)` carry
+  that, and the copy lives in the data, never hardcoded in `game.js`.
+- The moon is a sphere lit by a shader from `phase.angle` in the camera's frame
+  (`MOON_VERT`/`MOON_FRAG`, `phaseLight()`). Never a dark disc in front of a bead
+  (reads as an eyeball) and never a bead that only shrinks (reads as a small
+  ball). Keep lanterns honey-warm in every phase, tie the halo to the lit
+  fraction, and keep the pure-copy/sanitised-rules split.
+- One sound per event: family chime, `audio.arbor()`, `audio.wish()`. One toast,
+  one Pip line.
+- Two hollows only sleep behind a `gate`: the leaf drift (Leafwhisk suction) and
+  the frost bell (a bolt). Gates are one-way, saved as sanitised ids in `gates`,
+  silent on revisit, hidden while shut, and owe exactly one chime, one bubble and
+  one line when they open. Never gate the other eleven finds.
+- An empty basket is the only refusal (`ARBOR_EMPTY`/`GIFT_EMPTY`), with no
+  sound, no particles and nothing spent. Keep the leaf drift out of the basket
+  (`BUNDLE_KINDS` is petal/dust/mote). The garden is optional scenery: never gate
+  a sign, a keepsake or the Star Tree on it.
+- Every garden animation stops under `reducedMotion()`, including one already
+  running when the setting changes — read `reducedMotion()` inside
+  `Garden.update`.
+
+### Hidden discoveries and hub growth
+
+- `src/game/secrets.js` (data + rules), `src/world/discoveries.js` (geometry).
+  Finding one is **proximity only**: no button, prompt or marker; never charge a
+  second visit. `save.secrets` is sanitised to known ids.
+- Every island hides at least two; the meadow shelf carries one keepsake per
+  island plus a gem per secret. `progressByWorld`/`worldTotals`/`firstFoundInWorld`
+  are the only place counts are computed, and a test enforces off-path placement.
+- Hub growth: pure data in `src/game/hubBloom.js`, 3D in `src/world/growth.js`.
+  Every count comes from `hubBloom`, never from adding up ids in world code. A
+  junk save must not over-grow it. The Moonwell Grotto opens **only** at all
+  thirteen; `save.grotto` accepts only a literal `true`; it is a place you walk
+  into, not a menu.
+- Announcements come from `growthChange(before, after)` and its line builders —
+  never write announcement copy in world or game code. `flourish`/`flourishAt`
+  add light, a swell and a burst; they must never move the camera or take input.
+  Resumed saves, reloads and duplicate finds stay silent.
+
+### Workshop, market, curios
+
+- Workshop: `src/game/workshop.js` (rules) + `src/world/ornaments.js` (one shape
+  painter for pouch, market, outlines and 3D). `save.shards`/`save.placed`.
+  Hook positions follow `trunkRadius(y)`; move a row only with that helper.
+- Market: `SHOP_ITEMS` in `src/game/shop.js`; ids are the save keys in
+  `save.upgrades`, so renaming one takes a purchased gift away. A new gift needs a
+  price, an icon, a spoken line and a real effect.
+- Curios: `src/world/curios.js` + `src/game/curios.js`, two per island, added to
+  scatter blockers. Optional scenery: no prompt, marker, failure or loss. First
+  play pays once per session (`curioReward`). The scanning stone needs 0.7 s
+  within 4.6 m (`curioScanReady`).
+- The meadow shelf is one row of six on a low bench, readable from 3 m. Judge hub
+  art at 1280×720, never in a portrait preview.
+
+### Motion
+
+`src/engine/motion.js`: `reducedMotion()` follows the OS until the player chooses
+in the pause screen; the choice lives in `starlight-hollow-calm-motion` (not the
+save). **Any new animation must soften or stop under it.**
+
+### Android
+
+`StarlightVoicePlugin.java` selects an installed offline English voice;
+`src/engine/voice.js` uses its completion callback for dialogue chains. Keep
+captions and the no-voice hint working when speech is unavailable. Android
+currently uses a fixed 1.25 WebGL pixel ratio and a dark backing after a
+physical flicker report — retest on hardware before restoring live buffer
+reallocations. `_updateGoal` owns both the HUD label and the spoken objective.
+
+> The voice plan changes this: see `docs/ADR-002-voice.md` and `docs/VOICE.md`.
+> Bundled audio replaces runtime TTS for all authored lines; the plugin remains
+> as a fallback until coverage is 100%.
+
+## 7. Voice and audio rules
+
+- Authored speech is a **shipped asset**, not a runtime synthesis call.
+- Letter sounds are recorded **phonemes** (/b/), never TTS letter names.
+- One speech channel. A new line either interrupts or queues by explicit policy;
+  two lines never overlap.
+- Speech sets `audio.setSpeechActive(true/false)` so music ducks and returns.
+- Captions mirror the clip exactly.
+- Every child-facing string has a stable line id before it is recorded.
+
+## 8. Testing and verification
+
+- `npm test` must pass; never skip or weaken a test to go green.
+- New pure rule → new test. Save shape change → migration test plus hostile-save
+  test.
+- `npm run build` and `npm run check:budget` must pass.
+- Anything touching boot, scene construction or input must pass
+  `npm run test:smoke`.
+- Look at the change with `window.__starlight` (game, camera, scene, audio,
+  voice, hud) before claiming it works.
+- **A Windows or Android playtest is never implied by a successful cloud build.**
+  State exactly what ran and what did not.
+
 ## 9. Release
 
 - `.github/workflows/release.yml` is the only supported publisher
