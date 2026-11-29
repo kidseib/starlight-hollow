@@ -1,0 +1,66 @@
+name: Smoke settle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Wait for batching before measuring
+        run: |
+          python3 - <<'PY'
+          import io
+          path = 'scripts/smoke.mjs'
+          s = io.open(path, encoding='utf-8').read()
+          anchor = 'await page.waitForTimeout(Math.min(settleMs, 2000));\n'
+          assert anchor in s
+          settle = io.open('patches/smoke-settle.js', encoding='utf-8').read()
+          s = s.replace(anchor, anchor + settle, 1)
+          s = s.replace('  settledMs', '  settledMs')
+          s = s.replace('  playWaitMs,\n  clickRetried,', '  playWaitMs,\n  settledMs,\n  clickRetried,', 1)
+          io.open(path, 'w', encoding='utf-8').write(s)
+          print('smoke waits for batching to settle')
+          PY
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm install -g playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - name: Boot five times
+        run: |
+          set +e
+          (npx vite preview --host 127.0.0.1 --port 3001 >/tmp/preview.log 2>&1 &)
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3001/; then break; fi
+            sleep 1
+          done
+          : > smoke-stability.txt
+          echo "build: $(git rev-parse --short HEAD)" >> smoke-stability.txt
+          failures=0
+          for run in 1 2 3 4 5; do
+            PLAYWRIGHT_PATH=$(npm root -g)/playwright node scripts/smoke.mjs http://127.0.0.1:3001/ >"/tmp/smoke-$run.txt" 2>&1
+            code=$?
+            if [ $code -ne 0 ]; then failures=$((failures + 1)); fi
+            echo "run $run: exit $code" >> smoke-stability.txt
+            grep -E '"state"|"playWaitMs"|"settledMs"|"drawCalls"|"drawCallsPeak"|"triangles"|smoke: (PASS|FAILED)' "/tmp/smoke-$run.txt" >> smoke-stability.txt || true
+          done
+          echo "failures: $failures" >> smoke-stability.txt
+      - name: Commit the fix and the results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/smoke.mjs smoke-stability.txt
+          git commit -m "fix(smoke): settle scenery batching before measuring [skip release]" || true
+          git push || true
