@@ -106,6 +106,20 @@ jobs:
           cache: npm
 
       - run: npm ci --no-audit --no-fund
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-q8-v1
+
+      - name: Bake the voice library
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: |
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          node scripts/bake-voice.mjs
+
       - name: Full test suite
         run: npm test
       - name: Production build
@@ -147,6 +161,12 @@ jobs:
           name: web-dist
           path: dist
 
+      - name: The voice library is in the build
+        run: |
+          count=$(find dist/voice -name '*.ogg' | wc -l)
+          echo "voice clips in the built bundle: $count"
+          test "$count" -ge 20
+
       - name: Boot, press Play, assert the game runs
         run: |
           npx vite preview --host 127.0.0.1 --port 3001 > preview.log 2>&1 &
@@ -184,6 +204,20 @@ jobs:
           java-version: '21'
 
       - run: npm ci --no-audit --no-fund
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-q8-v1
+
+      - name: Bake the voice library
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: |
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          node scripts/bake-voice.mjs
+
       - run: npm run build
       - run: npx cap sync android
 
@@ -224,6 +258,19 @@ jobs:
           cache: npm
 
       - run: npm ci --no-audit --no-fund
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-q8-v1
+
+      - name: Bake the voice library
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: |
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          node scripts/bake-voice.mjs
 
       - name: Build portable, installer and ZIP
         run: npm run build:windows
