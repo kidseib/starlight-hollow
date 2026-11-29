@@ -11,12 +11,13 @@ const crossing = WORLD_PUZZLES.find((p) => p.kind === 'crossing');
 
 test('every count a five-year-old needs has a spoken word, and no count invents one', () => {
   assert.deepEqual(NUMBER_WORDS.slice(0, 6), ['zero', 'one', 'two', 'three', 'four', 'five']);
-  assert.equal(HIGHEST_BAKED, 10);
+  assert.equal(HIGHEST_BAKED, 15);
   assert.equal(countWord('0'), 'zero');
   assert.equal(countWord('7'), 'seven');
   assert.equal(countWord('10'), 'ten');
   // Anything that is not a count must not become a number word by accident.
-  for (const bad of ['11', '-1', '1.5', 'one', '', '  ', null, undefined]) {
+  assert.equal(countWord('15'), 'fifteen');
+  for (const bad of ['16', '-1', '1.5', 'one', '', '  ', null, undefined]) {
     assert.equal(countWord(bad), null, `countWord(${JSON.stringify(bad)})`);
   }
 });

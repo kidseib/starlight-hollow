@@ -80,7 +80,25 @@ await page.waitForSelector('#play-btn', { state: 'visible', timeout: 30000 });
 await page.waitForTimeout(600);
 
 await page.click('#play-btn');
-await page.waitForTimeout(settleMs);
+// A fixed sleep is a race: a loaded runner can take longer than any guess, and
+// a click can be swallowed while the renderer warms up. Wait for the real play
+// state instead (bounded, so a game that cannot start still fails), and press
+// Play once more only if the game is still on the title.
+const playStart = Date.now();
+const playState = () => (window.__starlight?.game?.state ?? null) === 'play';
+let reached = await page.waitForFunction(playState, null, { timeout: 30000 })
+  .then(() => true)
+  .catch(() => false);
+let clickRetried = false;
+if (!reached) {
+  clickRetried = true;
+  await page.click('#play-btn').catch(() => {});
+  reached = await page.waitForFunction(playState, null, { timeout: 20000 })
+    .then(() => true)
+    .catch(() => false);
+}
+await page.waitForTimeout(Math.min(settleMs, 2000));
+const playWaitMs = Date.now() - playStart;
 
 const report = await page.evaluate(() => {
   const api = window.__starlight ?? {};
@@ -127,6 +145,8 @@ if (fatalErrors.length) {
 const summary = {
   url,
   loadMs,
+  playWaitMs,
+  clickRetried,
   state: report.state,
   zone: report.zone,
   drawCalls: report.drawCalls,

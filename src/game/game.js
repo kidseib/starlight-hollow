@@ -2065,7 +2065,7 @@ export class Game {
         this.timers.push({ t: 2.1 + i * 0.55, fn: () => this.audio.chime(i) });
       });
     }
-    if ((def.kind === 'blend' || def.kind === 'skip') && def.sequence) this._demoSounds(def);
+    if (['blend', 'skip', 'groups'].includes(def.kind) && def.sequence) this._demoSounds(def);
   }
 
   /**
@@ -2075,7 +2075,7 @@ export class Game {
    * cuts off the sentence that explains it.
    */
   _demoSounds(def) {
-    const speak = def.kind === 'crossing' || def.kind === 'skip' ? countWord : phonemeSay;
+    const speak = ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord : phonemeSay;
     const sounds = (def.sequence ?? []).map((id) => speak(id)).filter(Boolean);
     if (!sounds.length) return;
     let tries = 0;
@@ -2116,7 +2116,7 @@ export class Game {
       // A blending step is a *sound*, not a note: the arch says the phoneme
       // the stone carries, so building the word is audible as well as visible.
       const spoken = def.kind === 'blend' ? phonemeSay(stone.id)
-        : def.kind === 'crossing' || def.kind === 'skip' ? countWord(stone.id) : null;
+        : ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord(stone.id) : null;
       if (spoken) this.voice.say(spoken, { interrupt: true });
       else this.audio.chime(Math.min(4, next));
       stone.setState('correct');
@@ -2174,7 +2174,7 @@ export class Game {
     // Before the hint, the stone says the sound it carries. That is how a
     // child explores a blending arch without reading: tap a stone, hear it.
     const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id)
-      : def.kind === 'crossing' || def.kind === 'skip' ? countWord(stone.id) : null;
+      : ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord(stone.id) : null;
     if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();

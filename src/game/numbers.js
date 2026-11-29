@@ -19,8 +19,8 @@
 
 /** Number words for the counts a five-to-seven-year-old meets here. */
 export const NUMBER_WORDS = [
-  'zero', 'one', 'two', 'three', 'four', 'five',
-  'six', 'seven', 'eight', 'nine', 'ten',
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
 ];
 
 /** The highest number baked into a clip. Keep in step with the bake. */
@@ -113,4 +113,36 @@ export function skipDistractor(sequence) {
     if (!used.has(String(n))) return String(n);
   }
   return '1';
+}
+
+/** The groups a child counts on the ferry: five, ten, fifteen. */
+export const GROUP_OF_FIVE = ['5', '10', '15'];
+
+/** Group-counting steps: `count` multiples of `step`. */
+export function groupOrder(count = 3, step = 5) {
+  return Array.from({ length: Math.max(0, count) }, (_, i) => String((i + 1) * step));
+}
+
+export function groupStep(sequence, progress = 0) {
+  return sequence[Math.max(0, progress)] ?? null;
+}
+
+export function groupIsNext(sequence, progress, id) {
+  return groupStep(sequence, progress) === id;
+}
+
+export function groupComplete(sequence, progress = 0) {
+  return sequence.length > 0 && progress >= sequence.length;
+}
+
+/**
+ * A number that is not a group of five. Counting in fives is the whole lesson,
+ * so the single distractor is never a multiple of five.
+ */
+export function groupDistractor(sequence) {
+  const used = new Set(sequence);
+  for (let n = 5; n <= HIGHEST_BAKED; n += 1) {
+    if (n % 5 !== 0 && !used.has(String(n))) return String(n);
+  }
+  return '6';
 }

@@ -14,7 +14,14 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-_Nothing yet. The next iteration (B-12 growth: a group-of-five crossing) adds its entry here._
+**The Crate Ferry: count in fives across the water.**
+
+- A little ferry waits at the falls with a crane and a raft. Listen: five,
+  ten, fifteen! Zap the number stones in fives and each group loads five
+  crates aboard.
+- Fill the ferry and the far bank lanterns light up.
+- A wrong number never unloads a crate; Pip counts in fives again and points
+  at the next group.
 
 ## 0.1.5-beta.22 — 29 November 2026
 
