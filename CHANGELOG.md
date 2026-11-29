@@ -10,7 +10,7 @@ Release notes for every build are generated from this file by
 
 _Nothing yet. The next iteration (B-02 growth: a second blending gate) adds its entry here._
 
-## 0.1.5-beta.20 — 29 November 2026` while the work is fresh.
+## Unreleased` while the work is fresh.
 
 > The file was restructured in iteration 34 (0.1.5-beta.5): the long-form 0.1.x
 > entries remain verbatim on each release page and in git history at tag
