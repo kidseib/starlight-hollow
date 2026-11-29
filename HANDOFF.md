@@ -6,24 +6,33 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.9](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.9)**
-  (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). All six pipeline
-  jobs green; both assets re-downloaded and hash-verified after publishing.
+- **Latest published release: [0.1.5-beta.10](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.10)**
+  (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`), the first build in
+  which every spoken line is a bundled clip. Verify its job list and assets on
+  GitHub before trusting this line.
 - The pipeline owns publishing. A version bump, full tests, budget, a real
   boot-and-play smoke test, both platform builds, the voice bake and a
   re-download verification all happen on a green push to `main`.
-- **Pip has a baked voice.** 24 authored lines are baked offline with Kokoro-82M
-  (Apache-2.0) into Ogg Opus, and the clips are inside the shipped APK (checked:
-  24 files under `assets/public/voice/`). Every line that is not baked still uses
-  the installed device voice, so nothing went silent.
+- **The game is voiced end to end.** The spoken surface is *compiled* from the
+  content modules by `scripts/voice-script.mjs` into `src/spoken-lines.js`:
+  **400 lines** (24 curated + 376 compiled) across 44 families, in four character
+  voices (Pip `af_heart`, narrator `am_michael`, Momo `af_bella`, creatures
+  `am_puck`). Baked offline with Kokoro-82M into 1,898 s of Ogg Opus (5,252 kB).
+  `tests/voice-coverage.test.js` fails the build if any known line lacks a
+  non-empty clip, if the compile is not reproducible, or if a sentence typed into
+  a call site was never registered.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
   Backgrounding the app pauses, flushes, then restores audio and speech.
-- Tests: **130 passing** (`node --test`). Bundle: 864 kB JS / 239 kB gzip, plus
-  322 kB of voice clips (generated at build time, not committed).
-- **Nobody has heard the audio yet.** The files decode and ship correctly;
-  quality, pace and pronunciation need human ears. This is the top verification
-  gap alongside the physical playtest.
+- Tests: **137 passing** (`node --test`). Bundle: 1,005 kB JS / 269 kB gzip
+  (ceiling 1,050 kB), plus ~5 MB of voice clips. Both the compiled script
+  (`src/spoken-lines.js`) and the audio are build artifacts: `npm run
+  voice:script` runs before dev/build/test.
+- **Nobody has heard the audio yet.** 400 clips decode and ship correctly, but
+  pronunciation of invented names (Pip, Momo, Starberry, Leafwhisk), the letter
+  sounds in the grove and the number stations need a human listening pass. Fix a
+  line by editing its text and re-running `npm run voice:bake`; only changed
+  lines re-bake.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. Unchanged, and still the largest unknown.
 
@@ -34,6 +43,7 @@ status on GitHub; older notes describe what was true when they were written.
 | 34 | The paper trail: plan, ADRs, backlog, standards, release pipeline | beta.4–beta.5 |
 | 35 | Save durability, save codes, Android lifecycle (`docs/iterations/35-durability.md`) | beta.6 |
 | 36 | Baked Kokoro voice library, clip player, CI bake (`docs/iterations/36-voice.md`) | beta.9 |
+| 37 | The whole spoken surface compiled and baked, with a coverage gate (`docs/iterations/37-voice-coverage.md`) | beta.10 |
 
 `v0.1.5-beta.7` and `v0.1.5-beta.8` **do not exist**: those pipeline runs failed on
 CI toolchain problems (no ffmpeg on the runner, then a Windows install error) and
@@ -41,17 +51,18 @@ were never published. Versions are only consumed when a release is created.
 
 ## Next concrete actions (in order)
 
-1. **Expand the voice script to every child-facing line**, then bake again. The
-   mechanics are in place; this is content work in `src/dialogue.js`. Lines that
-   are dynamic (names, counts) need either a template bake or the device voice.
-2. **B-02 phoneme pack**: 44 letter sounds recorded as phonemes, never TTS.
+1. **B-02 phoneme pack**: 44 letter sounds as phonemes, never TTS. This is the
+   one remaining hole in "fully voiced" and the prerequisite for blending.
+2. **Voice listening pass** (needs a person): play each family once with the sound
+   on and list every mispronounced line.
 3. **B-11 blending family**: the first new mechanic — sound painting that opens a
    gate. Design the lines into `src/dialogue.js` before building the art.
 4. **First physical pass**: any Android phone and any Windows PC, using
    `docs/PLAYTEST.md`. Listen to Pip on both.
 
-Do not start M4 (new mechanics) before M2 (voice) is at full coverage — every new
-activity would otherwise need re-baking later.
+Every new activity adds sentences to the script, and the compile plus the coverage
+gate will tell you exactly which clips to bake — so content can now run ahead of
+recording.
 
 ## Things that will bite you
 
@@ -60,8 +71,18 @@ activity would otherwise need re-baking later.
 - CI runners have no `ffmpeg`; the bake installs `@ffmpeg-installer/ffmpeg`.
 - The bake is best-effort in the pipeline (`continue-on-error`). A bake failure
   shows as a warning and the build ships without clips. Check the release APK if
-  you need to be sure: `unzip -l <apk> | grep public/voice`.
-- `src/voice-clips.js` is generated by the bake; do not hand-edit it.
+  you need to be sure: `unzip -l <apk> | grep public/voice | wc -l`.
+- `src/voice-clips.js` is generated by the bake; do not hand-edit it, and do not
+  commit a baked one — the tracked copy is a placeholder so a fresh checkout
+  does not claim clips it does not have.
+- `src/spoken-lines.js` is gitignored and generated. `npm run voice:script` runs
+  automatically before `dev`, `build` and `test`; if you import `src/dialogue.js`
+  directly from a script, run the compile first (the generator does it for you).
+- The full bake takes ~32 minutes on a laptop (400 lines, ~5 s each). CI caches
+  `public/voice` + the manifest keyed on the content modules, so an unchanged
+  script is a cache hit; a changed one costs one slow release.
+- Changing content changes the script: run `node scripts/voice-script.mjs --write`
+  then `npm run voice:bake`, or the coverage test fails the build.
 
 ## Leave the next agent a note
 
