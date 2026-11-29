@@ -14,6 +14,10 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+_Nothing yet. The next iteration (B-11 blending) adds its entry here._
+
+## 0.1.5-beta.14 — 29 November 2026
+
 **Pip, Momo and the little creatures say everything themselves now.**
 
 - Every sentence in the game is spoken by a warm recorded voice: the sign
@@ -25,6 +29,10 @@ Release notes for every build are generated from this file by
 - A line sounds the same on a phone and on a computer, every time, because it is
   the same clip. Your device's own voice is only used for a sentence the game
   has never said before.
+- The Windows download now really contains all 476 clips. An earlier Windows
+  package (0.1.5-beta.11) shipped without them, so the game would have spoken in
+  the computer's voice there; this build fixes that, and the build now refuses to
+  hand over a Windows package with no voice in it.
 
 ## 0.1.5-beta.9 — 29 November 2026
 
@@ -66,6 +74,8 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.14](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.14) | 2026-11-29 | Every spoken line in the game is a baked clip, on Windows and Android: 476 clips, 76 of them call-site lines that used to fall back to the device voice |
+| [0.1.5-beta.13](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.13) | 2026-11-29 | Voice library coverage, superseded by beta.14 |
 | [0.1.5-beta.9](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.9) | 2026-11-29 | Pip's real baked voice ships on Windows and Android; verified saves and lifecycle |
 | [0.1.5-beta.6](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.6) | 2026-11-29 | Saves verified and repaired; save codes; backgrounding no longer costs progress |
 | [0.1.5-beta.5](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.5) | 2026-11-29 | Automated releases: every green change publishes checked, verified Windows and Android builds |
