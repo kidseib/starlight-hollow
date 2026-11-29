@@ -98,6 +98,14 @@ export class Garden {
 
     this.setGifts(gifts);
     this.setArbor(arbor, wishes);
+
+    // Everything outside the gift clusters, the arbor and the butterfly is
+    // rigid scenery: merge it once so the bed, bowl and lantern post cost a
+    // few draws rather than dozens.
+    mergeStatic(this.group, {
+      keep: [...this.posyClusters, this.arborGroup, this.wingsLeft?.parent].filter(Boolean),
+      tag: 'garden-static',
+    });
   }
 
   // ------------------------------------------------------------- scenery ----

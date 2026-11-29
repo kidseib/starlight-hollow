@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeStatic } from '../world/staticMerge.js';
 import { glyphTexture, makeSprite } from '../world/textures.js';
 
 /**
@@ -268,6 +269,13 @@ export class MarketStall {
     this.blinkTimer = 2.5;
     this.blink = 0;
     this._buildStall();
+    // The stall itself is rigid; the jars, lanterns and Momo move. Merge the
+    // structure into its material buckets so the market costs a handful of
+    // draw calls instead of ~60 on the frame a child walks up to it.
+    mergeStatic(this.group, {
+      keep: [...this.jars.map((j) => j.group), ...this.lanterns.map((l) => l.group)],
+      tag: 'market-stall-static',
+    });
     this._buildMomo();
     this.setOwned(owned);
   }
