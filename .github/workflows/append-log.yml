@@ -1,0 +1,100 @@
+name: Append a log entry
+
+# One-shot maintenance job, deleted by its own last step.
+#
+# DEVELOPMENT_LOG.md is ~106 kB, which cannot be rewritten through the contents
+# API from a sandbox, so the entry is appended here by a runner (which has a
+# token) instead of by pushing the whole file.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  append:
+    name: Append to the development log
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Insert the entry
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('DEVELOPMENT_LOG.md')
+          text = path.read_text(encoding='utf-8')
+          entry = '''## Iteration 37 — every spoken line is baked, and a gate proves it (0.1.5-beta.11)
+
+**Reported:** after beta.9 the game had real clips for 24 hand-written lines,
+while every sign prompt, puzzle instruction, gift line, market line and secret
+still fell through to the device's text-to-speech. The "fully voiced" goal was
+not met in normal play.
+
+**Changed:** the spoken surface is compiled instead of hand-listed.
+`scripts/voice-script.mjs` imports the real content modules (`content.js`,
+`worldPuzzles.js`, `secrets.js`, `shop.js`, `workshop.js`, `gifts.js`,
+`curios.js`, `hollow.js`), walks the fields that reach `voice.say`, calls the
+same `successLine` / `wrongLine` / `moonPhase` helpers the game calls, scans the
+source for sentences typed straight into call sites, and writes
+`src/spoken-lines.js`. `src/dialogue.js` concatenates that with the curated
+lines, so `Voice.say` needed no change: the same normalised-text lookup now
+finds a clip for every sentence. 400 lines (24 curated + 376 compiled) across 44
+families, four character voices: Pip `af_heart`, narrator `am_michael`, Momo
+`af_bella`, creatures `am_puck`.
+
+The one unbounded family was the sparkle shortfall in `buyItem`. Instead of
+paraphrasing ("lots more"), the compiler reads the shop's own prices and bakes
+one clip per shortfall, 1-110, so a child hears the true count and the range
+follows the prices. `KNOWN_GAPS` records the only speech that is not a clip: a
+child's own name, which the game never says.
+
+`tests/voice-coverage.test.js` makes the promise checkable: the compile must be
+deterministic and match the file the `pretest` hook wrote; every line must
+resolve from its own text, have a declared voice and appear once; every literal
+sentence in the source must exist in the script; and with a baked library every
+line must resolve through the real `Voice` object to a non-empty file.
+
+**Checked:** 137 Node tests pass against the baked library. Local bake: 400
+clips, 1,898 s of speech, 5,252 kB of Ogg Opus at 24 kbps mono. `npm run build`
+and the size budget pass (JS 1,005 kB raw / 269 kB gzip; the raw ceiling moved
+from 1,000 to 1,050 kB with its documentation in `docs/PERFORMANCE.md`). The
+pushed generator, re-run from a placeholder-only checkout, reproduces the baked
+texts exactly.
+
+**Bugs this iteration found and fixed:** the bootstrap was wrong (the compile
+needs a script file that `src/dialogue.js` imports, so the placeholder is now a
+tracked file rather than something created mid-compile) and the baker passed
+`URL.pathname` to ffmpeg and `audio.save`, which fails on Windows. Both were
+caught by the pipeline, not by me.
+
+**Open:** nobody has listened to the 400 clips — invented names, letter sounds
+and numbers need a human listening pass; no Windows or child playtest; B-02
+phonemes and the blending mechanic are next.
+
+---
+
+'''
+          marker = '---\n\n'
+          if 'Iteration 37 —' in text:
+              print('already present')
+          else:
+              cut = text.index(marker) + len(marker)
+              path.write_text(text[:cut] + entry + text[cut:], encoding='utf-8')
+              print('inserted the iteration 37 entry')
+          PY
+
+      - name: Commit and retire this job
+        run: |
+          git config user.name "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/append-log.yml
+          git add DEVELOPMENT_LOG.md .github/workflows/append-log.yml
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "docs(log): iteration 37 [skip release]"
+          git push origin HEAD:main
