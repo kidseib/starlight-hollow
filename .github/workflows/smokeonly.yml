@@ -18,14 +18,11 @@ jobs:
         with:
           name: web-dist
           path: dist
-          run-id: 46297186005
+          run-id: 46305078229
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Smoke
         run: |
           npx vite preview --host 127.0.0.1 --port 3001 > preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3001/ && break; sleep 1; done
           PLAYWRIGHT_PATH="$(npm root -g)/playwright" node scripts/smoke.mjs http://127.0.0.1:3001/ || echo "SMOKE_EXIT=$?"
-          echo '--- preview log ---'
-          tail -30 preview.log
-          echo '--- assets ---'
-          ls dist/assets | head
+          grep -E 'drawCalls|settledMs|playWaitMs|failures|smoke:' preview.log || true
