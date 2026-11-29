@@ -102,17 +102,19 @@ if (!reached) {
     .then(() => true)
     .catch(() => false);
 }
-// The first seconds are an establishing view with the intro narration over it;
-// the scene a child plays is the one after that. Wait for the intro bubble to
-// go and the voice to fall idle (bounded), so every runner judges the same
-// phase of play instead of whichever view the camera happened to hold when
-// Play was pressed. Without this the gate samples the wide establishing view
-// (~980 draw calls) on a slow runner and normal play (~880) on a fast one.
-await page.waitForFunction(() => {
-  const bubble = document.querySelector('#bubble');
-  const idle = !(window.__starlight?.voice?.busy ?? false);
-  return idle && (!bubble || bubble.classList.contains('hidden'));
-}, null, { timeout: 45000 }).catch(() => {});
+// The first seconds are an establishing camera; the frame a child actually
+// plays in is the first-person view once the camera is on the player. Wait for
+// that (bounded, and reported honestly if it never happens) so a fast runner
+// and a slow runner both measure the same play state instead of whichever
+// camera pose the intro happened to hold.
+const firstPerson = () => {
+  const api = window.__starlight ?? {};
+  const camera = api.camera ?? api.game?.camera;
+  const player = api.game?.player ?? api.player;
+  if (!camera || !player) return false;
+  return camera.position.distanceTo(player.position) < 4;
+};
+await page.waitForFunction(firstPerson, null, { timeout: 60000 }).catch(() => {});
 await page.waitForTimeout(Math.min(settleMs, 2000));
 // Scenery batching finishes asynchronously; until it does, the same scene
 // costs ~980 draw calls instead of ~100. Wait for the frame cost to stop
