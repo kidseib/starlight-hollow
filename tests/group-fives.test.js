@@ -13,12 +13,14 @@ import { lineForText } from '../src/dialogue.js';
 
 const fives = puzzleFor('falls-fives');
 
-test('the number words reach fifteen, so 5, 10 and 15 are all spoken', () => {
-  assert.equal(NUMBER_WORDS.length, 16);
-  assert.equal(HIGHEST_BAKED, 15);
+test('the number words reach twenty, so 5, 10 and 15 are all spoken', () => {
+  assert.equal(NUMBER_WORDS.length, 21);
+  assert.equal(HIGHEST_BAKED, 20);
   assert.equal(countWord('10'), 'ten');
   assert.equal(countWord('15'), 'fifteen');
-  assert.equal(countWord('16'), null, 'no clip is baked for sixteen');
+  assert.equal(countWord('16'), 'sixteen');
+  assert.equal(countWord('20'), 'twenty');
+  assert.equal(countWord('21'), null, 'no clip is baked for twenty-one');
 });
 
 test('the group-of-five sequence is exact: 5, 10, 15', () => {

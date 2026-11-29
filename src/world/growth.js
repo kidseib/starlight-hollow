@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { makeSprite } from './textures.js';
+import { mergeStatic } from './staticMerge.js';
 import { hubBloom, grottoWhisper, GROTTO, PAVER_COUNT, PENNANT_COUNT, RIM_COUNT, FIREFLY_COUNT } from '../game/hubBloom.js';
 import { WORLD_IDS } from '../game/secrets.js';
 
@@ -121,6 +122,10 @@ export class HubGrowth {
       const finial = new THREE.Mesh(new THREE.SphereGeometry(0.035, 5, 4), mat(0xffd166, { metalness: 0.4, roughness: 0.35 }));
       finial.position.set(cageX, 1.5, 0);
       post.add(finial);
+      // The pole, frame and finial never move; only the glass, roof and glow
+      // change when a keepsake lights the lamp. Bake the rest of the post into
+      // one buffer so thirteen lamps cost ten calls instead of a hundred.
+      mergeStatic(post, { keep: [cage, roof, glow], tag: 'hub-lantern-static' });
       this.group.add(post);
       this.lanterns.push({ cage, glow, roof });
     }
@@ -140,6 +145,7 @@ export class HubGrowth {
       const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.32, 0.02), mat(WORLD_COLORS[zone] ?? 0xffffff, { roughness: 0.7 }));
       cloth.position.set(0.27, 1.45, 0);
       holder.add(cloth);
+      mergeStatic(holder, { keep: [cloth], tag: 'hub-flag-static' });
       const knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 5), mat(0xffd166, { metalness: 0.4 }));
       knob.position.y = 1.72;
       holder.add(knob);
@@ -202,6 +208,9 @@ export class HubGrowth {
       centre.position.set(0, 0.16, 0);
       plant.add(centre);
       bed.add(plant);
+      // The bed itself is still; only the flowers fill in, so the whole planter
+      // can share one buffer and keep its per-stem reveal.
+      mergeStatic(bed, { keep: [plant], tag: 'hub-bed-static' });
       this.group.add(bed);
       this.beds.push({ zone, plant, centre, stems });
     });
@@ -239,6 +248,9 @@ export class HubGrowth {
         caps.push(cap);
       }
       holder.visible = false;
+      // A flagstone is five meshes that always appear together; one buffer per
+      // stone keeps the pair-at-a-time reveal without the draw calls.
+      mergeStatic(holder, { tag: 'hub-paver-static' });
       this.group.add(holder);
       this.pavers.push({ holder, base, top, caps });
     }
@@ -248,14 +260,15 @@ export class HubGrowth {
   _buildPennants() {
     const wood = mat(0x8b6b4a);
     const [x0, x1, z, top] = [1.3, 7.3, 19.9, 2.45];
+    const frame = new THREE.Group();
     for (const px of [x0, x1]) {
       const y = this._y(px, z);
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.065, top, 6), wood);
       post.position.set(px, y + top / 2, z);
-      this.group.add(post);
+      frame.add(post);
       const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 5), mat(0xffd166, { metalness: 0.4, roughness: 0.35 }));
       knob.position.set(px, y + top + 0.04, z);
-      this.group.add(knob);
+      frame.add(knob);
     }
     const pointAt = (t) => {
       const x = x0 + (x1 - x0) * t;
@@ -263,7 +276,9 @@ export class HubGrowth {
     };
     const curve = new THREE.CatmullRomCurve3(Array.from({ length: 13 }, (_, i) => pointAt(i / 12)));
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 26, 0.018, 4, false), mat(0xe8d9b8, { roughness: 0.9 }));
-    this.group.add(rope);
+    frame.add(rope);
+    mergeStatic(frame, { tag: 'hub-bunting-static' });
+    this.group.add(frame);
     for (let i = 0; i < PENNANT_COUNT; i++) {
       const p = pointAt((i + 0.5) / PENNANT_COUNT);
       const colour = WORLD_COLORS[WORLD_IDS[i % WORLD_IDS.length]] ?? 0xffd166;
@@ -574,9 +589,11 @@ export class HubGrowth {
         blob.scale.y = 0.85;
         tree.add(blob);
       }
+      mergeStatic(tree, { tag: 'hub-treeline-static' });
       this.group.add(tree);
     });
     // A worn approach: scattered stones and tufts between path and arch.
+    const flora = new THREE.Group();
     for (let i = 0; i < 8; i++) {
       const t = i / 7;
       const ax = cx + 2.6 - t * 3.4 + Math.sin(i * 2.3) * 0.8;
@@ -585,13 +602,13 @@ export class HubGrowth {
       pebble.position.set(ax, this._y(ax, az) + 0.06, az);
       pebble.rotation.set(i, i * 1.7, i * 0.6);
       pebble.scale.y = 0.55;
-      this.group.add(pebble);
+      flora.add(pebble);
       if (i % 2 === 0) {
         for (let f = 0; f < 3; f++) {
           const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.3, 3), bushMat);
           tuft.position.set(ax + Math.cos(i + f) * 0.3, this._y(ax, az) + 0.15, az + Math.sin(i + f) * 0.3);
           tuft.rotation.z = (f - 1) * 0.3;
-          this.group.add(tuft);
+          flora.add(tuft);
         }
       }
     }
@@ -604,8 +621,10 @@ export class HubGrowth {
       bush.position.set(x, this._y(x, z) + 0.35, z);
       bush.rotation.set(i, i * 2, i * 0.4);
       bush.scale.y = 0.8;
-      this.group.add(bush);
+      flora.add(bush);
     }
+    mergeStatic(flora, { tag: 'hub-flora-static' });
+    this.group.add(flora);
   }
 
   /** Apply a found list (already sanitised by the caller) and the chest flag. */

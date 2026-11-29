@@ -5,19 +5,23 @@ import {
   NUMBER_WORDS, HIGHEST_BAKED, countWord, countingOrder, distractorNumber,
   numberGlyph, crossingStep, crossingIsNext, crossingComplete, isNextCount,
 } from '../src/game/numbers.js';
-import { WORLD_PUZZLES, PUZZLE_KINDS, puzzleSkill } from '../src/game/worldPuzzles.js';
+import { WORLD_PUZZLES, PUZZLE_KINDS, puzzleSkill, puzzleFor } from '../src/game/worldPuzzles.js';
 
 const crossing = WORLD_PUZZLES.find((p) => p.kind === 'crossing');
 
 test('every count a five-year-old needs has a spoken word, and no count invents one', () => {
   assert.deepEqual(NUMBER_WORDS.slice(0, 6), ['zero', 'one', 'two', 'three', 'four', 'five']);
-  assert.equal(HIGHEST_BAKED, 15);
+  assert.equal(HIGHEST_BAKED, 20);
   assert.equal(countWord('0'), 'zero');
   assert.equal(countWord('7'), 'seven');
   assert.equal(countWord('10'), 'ten');
-  // Anything that is not a count must not become a number word by accident.
+  // The teens now have words, all the way to twenty.
+  assert.deepEqual(NUMBER_WORDS.slice(16), ['sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']);
   assert.equal(countWord('15'), 'fifteen');
-  for (const bad of ['16', '-1', '1.5', 'one', '', '  ', null, undefined]) {
+  assert.equal(countWord('16'), 'sixteen');
+  assert.equal(countWord('20'), 'twenty');
+  // Anything that is not a count must not become a number word by accident.
+  for (const bad of ['21', '-1', '1.5', 'one', '', '  ', null, undefined]) {
     assert.equal(countWord(bad), null, `countWord(${JSON.stringify(bad)})`);
   }
 });
@@ -77,6 +81,37 @@ test('the crossing is a real gate in the falls, with the numbers it needs', () =
   assert.equal(extra, distractorNumber(crossing.sequence));
   assert.equal(isNextCount(crossing.sequence, 0, extra), false);
 });
+
+test('the second crossing counts the teens from sixteen to twenty', () => {
+  const twenty = puzzleFor('falls-twenty');
+  assert.ok(twenty, 'the world has the twenty step crossing');
+  assert.equal(twenty.zone, 'falls');
+  assert.equal(twenty.kind, 'crossing');
+  assert.equal(twenty.subject, 'numbers');
+  assert.deepEqual(twenty.sequence, ['16', '17', '18', '19', '20']);
+  assert.equal(twenty.answer, '16');
+
+  // Every stone it asks for has a real baked word, and the order is exact.
+  for (const id of twenty.sequence) assert.ok(countWord(id), `no baked word for ${id}`);
+  let progress = 0;
+  for (const id of twenty.sequence) {
+    assert.equal(isNextCount(twenty.sequence, progress, id), true, `${id} was not accepted`);
+    progress += 1;
+  }
+  assert.equal(crossingComplete(twenty.sequence, progress), true);
+
+  // The extra stone is a teen that never appears as a step, so no tap on it
+  // can skip ahead.
+  const ids = twenty.choices.map((c) => c.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const extra = ids.find((id) => !twenty.sequence.includes(id));
+  assert.equal(extra, '13');
+  assert.equal(isNextCount(twenty.sequence, 0, extra), false);
+  assert.match(twenty.instruction, /sixteen, seventeen, eighteen, nineteen, twenty/i);
+  assert.match(twenty.success, /twenty/i);
+  assert.match(twenty.instruction, /zap/i);
+});
+
 
 test('the crossing speaks to a child who cannot read', () => {
   // Every line a child hears is a real sentence, not a label.

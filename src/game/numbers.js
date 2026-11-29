@@ -21,6 +21,7 @@
 export const NUMBER_WORDS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
   'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+  'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
 ];
 
 /** The highest number baked into a clip. Keep in step with the bake. */
@@ -42,6 +43,19 @@ export function countWord(id) {
 export function countingOrder(length = 5) {
   return Array.from({ length: Math.max(0, length) }, (_, i) => String(i + 1));
 }
+
+/**
+ * A run of counting steps that starts higher up: the teens from sixteen.
+ * `countingRange(16, 5)` is "16"…"20". Used by the second crossing, where the
+ * child has already counted one to five and now counts the teens to twenty.
+ */
+export function countingRange(start = 1, length = 5) {
+  const first = Math.max(0, Math.floor(start));
+  return Array.from({ length: Math.max(0, length) }, (_, i) => String(first + i));
+}
+
+/** The counting steps that take a child from sixteen to twenty. */
+export const TEENS_TO_TWENTY = countingRange(16, 5);
 
 /** The stone face for a number. */
 export function numberGlyph(id) {

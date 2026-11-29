@@ -2065,7 +2065,10 @@ export class Game {
         this.timers.push({ t: 2.1 + i * 0.55, fn: () => this.audio.chime(i) });
       });
     }
-    if (['blend', 'skip', 'groups'].includes(def.kind) && def.sequence) this._demoSounds(def);
+    // The counting families speak their whole run after the instruction, so a
+    // child hears sixteen…twenty before choosing. The blend arch does the same
+    // with its phonemes, and never before Pip has finished the explaining line.
+    if (['blend', 'crossing', 'skip', 'groups'].includes(def.kind) && def.sequence) this._demoSounds(def);
   }
 
   /**
