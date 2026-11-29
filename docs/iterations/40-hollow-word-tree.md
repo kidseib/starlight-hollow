@@ -58,12 +58,13 @@ selected by `def.mechanism === 'hollow-tree'`, so the arch code is untouched.
 
 ## Voice
 
-New lines: the gate’s instruction, hint, success and wrong lines, plus its
-travel line (six new clips: 9 instruction / 9 hint / 9 success / 18 wrong-take /
-9 travel in the shipped library, up from 8 each). The word’s phoneme clips and
-`blend-word-cat` were already in the 552, so those counts are unchanged. The
-bake is best-effort; the audit step compiles both scripts and the coverage test
-fails the release if any sentence lacks a clip or any clip lacks a line.
+The gate adds six shipped clips (instruction, hint, success, two wrong-take
+lines, travel). Shipped library after this build: 9 puzzle-instruction, 9
+puzzle-hint, 9 puzzle-success, 18 puzzle-wrong, 9 travel-puzzle. The word’s
+phoneme clips and `blend-word-cat` were already in the 552, so those counts are
+unchanged. The bake is best-effort; the audit step compiles both scripts and the
+coverage test fails the release if any sentence lacks a clip or any clip lacks a
+line.
 
 ## Measured release
 
