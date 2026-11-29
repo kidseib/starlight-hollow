@@ -14,6 +14,11 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+_Nothing yet. The next iteration (B-12, the number-crossing family) adds its
+entry here._
+
+## 0.1.5-beta.15 — 29 November 2026
+
 **The Sound Arch: hear a word, then build it.**
 
 - A new arch in Letterleaf Grove is waiting for its word. Three stones each carry
@@ -84,6 +89,7 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.15](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.15) | 2026-11-29 | The Sound Arch: a child blends real phonemes into a word and the world changes; 44 spoken sounds and ten words baked (535 clips shipped) |
 | [0.1.5-beta.14](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.14) | 2026-11-29 | Every spoken line in the game is a baked clip, on Windows and Android: 476 clips, 76 of them call-site lines that used to fall back to the device voice |
 | [0.1.5-beta.13](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.13) | 2026-11-29 | Voice library coverage, superseded by beta.14 |
 | [0.1.5-beta.9](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.9) | 2026-11-29 | Pip's real baked voice ships on Windows and Android; verified saves and lifecycle |
