@@ -6,13 +6,21 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Try the real tag ref and a control ref
+      - uses: actions/checkout@v4
+      - name: Old commit vs current head
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
-          REPO="${{ github.repository }}"
-          gh api -X POST "/repos/$REPO/git/refs" -f ref="refs/tags/v0.1.5-beta.29" -f sha="7fe40e3c0de14fe2135ac8e58bf4c9c396cf5f29"; echo "REAL_REF_EXIT=$?"
-          gh api -X POST "/repos/$REPO/git/refs" -f ref="refs/tags/v0.1.5-beta.299" -f sha="7fe40e3c0de14fe2135ac8e58bf4c9c396cf5f29"; echo "CTRL_REF_EXIT=$?"
-          gh api -X DELETE "/repos/$REPO/git/refs/tags/v0.1.5-beta.29"; echo "DEL_REAL=$?"
-          gh api -X DELETE "/repos/$REPO/git/refs/tags/v0.1.5-beta.299"; echo "DEL_CTRL=$?"
+          HEAD_SHA=$(git rev-parse HEAD)
+          printf 'notes\n' > notes.md
+          gh release create "probe-old-${{ github.run_id }}" --target 7fe40e3c0de14fe2135ac8e58bf4c9c396cf5f29 --prerelease --title probe-old --notes-file notes.md; echo "OLD_EXIT=$?"
+          gh release create "probe-new-${{ github.run_id }}" --target "$HEAD_SHA" --prerelease --title probe-new --notes-file notes.md; echo "NEW_EXIT=$?"
+      - name: Clean up
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          gh api "/repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | select(.tag_name | test("^probe-")) | .id' | while read -r id; do gh api -X DELETE "/repos/${{ github.repository }}/releases/$id" && echo "deleted release $id"; done
+          echo cleanup-done
