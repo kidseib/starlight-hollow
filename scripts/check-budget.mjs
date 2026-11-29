@@ -20,7 +20,11 @@ const dist = process.argv[2] ?? 'dist';
 const KiB = 1024;
 
 const BUDGETS = {
-  js: { raw: 1000 * KiB, gzip: 300 * KiB, label: 'JavaScript' },
+  // 1,050 kB raw: iteration 37 adds the compiled voice script (400 sentences,
+  // ~67 kB of text) to the bundle so a clip can be found by its words with no
+  // network round trip. Gzip, the number a child's download actually sees,
+  // stays well inside its unchanged 300 kB ceiling.
+  js: { raw: 1050 * KiB, gzip: 300 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };
 
