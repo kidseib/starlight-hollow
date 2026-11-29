@@ -597,6 +597,26 @@ function buildCountCrossing(island, def, accent, palette) {
   return {
     group: root,
     water,
+    // Counting progress: each number the child zaps raises one more stone.
+    applyStep(count) {
+      target = Math.max(0, Math.min(stones.length, count)) / stones.length;
+    },
+    // Risen stones are solid ground; the water around them is not.
+    surfaceAt(wx, wz) {
+      const dx = wx - (island.zone.origin.x + def.at.x);
+      const dz = wz - (island.zone.origin.z + def.at.z);
+      const cos = Math.cos(base.rotation.y);
+      const sin = Math.sin(base.rotation.y);
+      const lx = dx * cos - dz * sin;
+      const lz = dx * sin + dz * cos;
+      for (const stone of stones) {
+        if (stone.position.y < 0.2) continue;
+        if (Math.hypot(lx - stone.position.x, lz - stone.position.z) <= 0.95) {
+          return gy + stone.position.y + 0.13;
+        }
+      }
+      return null;
+    },
     open(animate) {
       target = 1;
       if (!animate) risen = 1;
@@ -1100,6 +1120,9 @@ export function buildPuzzleSite(island, def) {
   // The blending arch is the pattern lift's skeleton: an arch of empty
   // sockets that fills as each sound is earned. Same mechanics, new question.
   else if (def.kind === 'blend') mechanism = buildPatternLift(island, def, accent);
+  // The counting crossing is the count gate's brook, built one stone at a
+  // time: every number the child zaps raises the next sleeping stone.
+  else if (def.kind === 'crossing') mechanism = buildCountCrossing(island, def, accent, palette);
   else if (def.kind === 'add') mechanism = buildShellGate(island, def, accent, palette);
   else mechanism = buildRunePath(island, def, accent);
 

@@ -14,6 +14,7 @@
 
 import { narrowAfter } from './progress.js';
 import { phonemeGlyph, distractorFor } from './phonics.js';
+import { countingOrder, distractorNumber, numberGlyph } from './numbers.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -82,6 +83,36 @@ export const WORLD_PUZZLES = [
     // The reward is reachable only by the arch: it lifts a shelf once the
     // word is built, and the shelf is where the sparkle cache sits.
     shelf: { x: -9.6, z: -48, r: 5 },
+  },
+
+  // The Counting Steps: the number-crossing family (B-12). Five stones sleep
+  // under a brook; the child zaps the number stones in counting order and each
+  // correct count raises one more stone out of the water, until the crossing is
+  // walkable. Counting, not choosing: the next stone is always the next number.
+  {
+    id: 'falls-steps',
+    zone: 'falls',
+    kind: 'crossing',
+    subject: 'numbers',
+    title: 'The Counting Steps',
+    at: { x: -4, z: -30 },
+    faceTo: { x: 0, z: 0 },
+    icon: '🪨',
+    instruction:
+      'Five stones are sleeping under the water. Count with me and zap the number stones in order: one, two, three, four, five. Each one you get right rises up for you to step on.',
+    hint: 'Count with me: one, two, three, four, five. Zap number one first, then two, then three.',
+    success: 'One, two, three, four, five! Every stone rose out of the water and made a path across the brook. Walk over!',
+    wrong: 'That is not the next number. Start at one and count up: one, two, three...',
+    sequence: countingOrder(5),
+    choices: [
+      { id: '1', glyph: numberGlyph('1'), at: { x: -9.0, z: -24.8 } },
+      { id: '2', glyph: numberGlyph('2'), at: { x: -6.0, z: -23.6 } },
+      { id: '3', glyph: numberGlyph('3'), at: { x: -3.0, z: -24.6 } },
+      { id: '4', glyph: numberGlyph('4'), at: { x: 0.0, z: -25.6 } },
+      { id: '5', glyph: numberGlyph('5'), at: { x: 3.0, z: -26.8 } },
+      { id: distractorNumber(countingOrder(5)), glyph: numberGlyph(distractorNumber(countingOrder(5))), at: { x: 5.6, z: -28.0 } },
+    ],
+    answer: '1',
   },
 
   // ------------------------------------------------------- Tallybrook Falls --
@@ -219,7 +250,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -341,6 +372,7 @@ export function puzzleSkill(puzzle) {
     case 'pattern': return 'completing a pattern';
     case 'add': return 'adding two groups';
     case 'blend': return 'blending sounds into a word';
+    case 'crossing': return 'counting in order';
     default: return 'problem solving';
   }
 }

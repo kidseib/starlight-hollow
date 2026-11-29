@@ -14,8 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-_Nothing yet. The next iteration (B-12, the number-crossing family) adds its
-entry here._
+**The Counting Steps: count your way across the brook.**
+
+- A new crossing at Tallybrook Falls is asleep under the water. Pip counts
+  with you: one, two, three, four, five. Zap the number stones in counting
+  order and each right number lifts a real stepping stone out of the brook.
+- Every number you touch says its own name, so you can hear what you are
+  counting. A number that is not next never takes back the steps you built.
+- Count all five and the whole path rises: walk across on the stones you made.
+- The game can now say every number from zero to ten.
 
 ## 0.1.5-beta.15 — 29 November 2026
 

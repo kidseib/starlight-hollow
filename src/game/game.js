@@ -39,6 +39,7 @@ import {
 } from './worldPuzzles.js';
 import { buildPuzzleSite } from '../world/puzzleArt.js';
 import { phonemeSay } from './phonics.js';
+import { countWord } from './numbers.js';
 import { HubGrowth } from '../world/growth.js';
 import { Garden } from '../world/garden.js';
 import { grottoLoot, GROTTO, growthChange } from './hubBloom.js';
@@ -2074,7 +2075,8 @@ export class Game {
    * cuts off the sentence that explains it.
    */
   _demoSounds(def) {
-    const sounds = (def.sequence ?? []).map((id) => phonemeSay(id)).filter(Boolean);
+    const speak = def.kind === 'crossing' ? countWord : phonemeSay;
+    const sounds = (def.sequence ?? []).map((id) => speak(id)).filter(Boolean);
     if (!sounds.length) return;
     let tries = 0;
     const play = () => {
@@ -2113,8 +2115,9 @@ export class Game {
       site.applyStep(next);
       // A blending step is a *sound*, not a note: the arch says the phoneme
       // the stone carries, so building the word is audible as well as visible.
-      const phoneme = def.kind === 'blend' ? phonemeSay(stone.id) : null;
-      if (phoneme) this.voice.say(phoneme, { interrupt: true });
+      const spoken = def.kind === 'blend' ? phonemeSay(stone.id)
+        : def.kind === 'crossing' ? countWord(stone.id) : null;
+      if (spoken) this.voice.say(spoken, { interrupt: true });
       else this.audio.chime(Math.min(4, next));
       stone.setState('correct');
       const thisStone = stone;
@@ -2170,7 +2173,8 @@ export class Game {
     this.puzzleRetryLock.set(def.id, shuffle ? 1.5 : 0.8);
     // Before the hint, the stone says the sound it carries. That is how a
     // child explores a blending arch without reading: tap a stone, hear it.
-    const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id) : null;
+    const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id)
+      : def.kind === 'crossing' ? countWord(stone.id) : null;
     if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();
