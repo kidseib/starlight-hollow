@@ -37,6 +37,9 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 - Iteration 43: four-chip HUD with bud pips; painter-drawn pad slab and market
   cards; garden posies and market stall merged (897/896/898 draw calls on three
   independent smoke runs); beta.28 published.
+- Iteration 44: hub growth merged (worst local frame 806→674, CI 757/753/757 on
+  one commit, 143/139 calls of margin); The Twenty Steps counts to twenty;
+  spoken counting demonstration for every crossing; beta.31 published.
 
 ## Now — M4 mechanic families
 

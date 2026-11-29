@@ -12,6 +12,23 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.31 — 30 November 2026
+
+**Count all the way to twenty, and a lighter hub.**
+
+- Five stones at the falls now carry the teen numbers. Count with Pip: sixteen,
+  seventeen, eighteen, nineteen, twenty. The 13 stone is a decoy, never a step.
+- Pip says the whole count aloud after explaining, the way blends and fives
+  already did, so nobody has to guess the order.
+- Sixteen to twenty joined the spoken numbers.
+- The hub draws about 140 fewer separate pieces, so the walk stays smooth on a
+  phone.
+
+## 0.1.5-beta.30 — 29 November 2026
+
+Artifact-only rebuild published while the beta.31 notes were prepared; the
+pipeline had no CHANGELOG section for it. Same code as beta.31.
+
 ## 0.1.5-beta.28 — 29 November 2026
 
 **A quieter screen, hand-drawn signs, and a lighter world.**

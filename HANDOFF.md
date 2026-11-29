@@ -6,7 +6,7 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.28](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.28)** — run 46309331460, all six jobs green; 575 clips in both packages; draw calls 897/896/898 on three independent smoke runs of e21f085.
+- **Latest published release: [0.1.5-beta.31](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.31)** — six pipeline jobs green. Play frame 757/753/757, title frame 761/757/761 on commit 5b7a360 (143/139 calls under the 900 budget). 586 clips in both bundles.
   (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). Run 46289886115,
   attempt 1, **all six jobs green**, published 18:28:59Z. Local artifacts were
   deleted, both assets re-downloaded, `sha256sum -c SHA256SUMS.txt` passed, and
@@ -58,7 +58,12 @@ status on GitHub; older notes describe what was true when they were written.
 those runs failed or were cancelled and never published. beta.22 came from
 attempt 2 of run 46276587262; beta.24 came from attempt 1 of run 46289886115.
 
-## Next concrete action: count to twenty at the Counting Steps
+## Next concrete action: the third blending word
+
+Counting runs one to twenty as of beta.31. Next: the third blending word for the
+Sound Arch family, with the same rules — exact phonemes, no invented sounds,
+distractors that are never a valid next sound, forward-only progress, and the
+spoken demonstration after the instruction. Then B-06/B-07/B-10.
 
 The HUD and pad work (B-08/B-09) shipped in beta.28. Next: extend the counting
 family through twenty with the same station kinds and number-word plumbing —

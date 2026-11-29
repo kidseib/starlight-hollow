@@ -132,3 +132,18 @@ npm run test:smoke               # needs a local Playwright install
 node scripts/version.mjs show
 node scripts/release-notes.mjs --out /tmp/notes.md --version 0.0.0 --assets /dev/null
 ```
+
+## Freeze main while a release is building
+
+`gh release create --target <sha>` can only create the tag when that commit is
+still the tip of `main`. If anything (docs, DEVLOG, cleanup) is pushed between
+the version commit and the publish job, GitHub answers:
+
+```
+HTTP 403: Resource not accessible by integration
+```
+
+and no tag or release is created. The token is fine — direct tag-ref creation at
+an old commit is refused the same way, while a release at the tip succeeds. So
+push nothing to `main` until the publish job has finished. If a release does fail
+this way, do not retry the same run: publish a fresh version from the new tip.
