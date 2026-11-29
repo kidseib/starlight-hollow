@@ -9,6 +9,3 @@ artifacts/Starlight-Hollow-Windows-x64.zip
 
 # Baked voice clips are generated, never committed.
 public/voice/
-
-# Compiled from the content modules by scripts/voice-script.mjs (npm run voice:script).
-src/spoken-lines.js
