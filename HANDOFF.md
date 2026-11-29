@@ -6,59 +6,62 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- `main` holds the source. The automated pipeline `.github/workflows/release.yml`
-  now owns publishing: on a green push it versions, builds Windows and Android
-  from one commit, runs the full suite plus a browser boot test, publishes a
-  prerelease and verifies the uploaded checksums.
-- The pipeline is **live and observed green**: run 46216915541 published
-  **0.1.5-beta.5** (Windows ZIP 223,413,827 B, Android APK 4,404,146 B,
-  `SHA256SUMS.txt`), all six jobs passing, assets re-downloaded and verified.
-  The last hand-built release was 0.1.5-beta.3.
-- Android `versionCode` is now `10505` (derived from the version, never lower than
-  the previous build). The beta.4 APK carried code `2` — below beta.3's `3` — so
-  that one build cannot install over beta.3; use beta.5 or later.
-- **Iteration 35**: saves are verified on write and repaired if a write is
-  dropped; a grown-up can export/import the adventure as one save code; and
-  backgrounding the app (phone call, home button) pauses, flushes, then restores
-  audio and speech on return. Tests: 125 (10 new).
-- **Nothing about gameplay changed** in the foundation iteration. Saves,
-  progression, the seven places, 29 signs and six gates are untouched.
-- Tests: 125 passing. Bundle: 864.1 kB JS (238.9 kB gzip), 17.8 kB CSS — all
-  inside the budget enforced by `scripts/check-budget.mjs`. Opening view: 59 draw
-  calls, 109,990 triangles (measured 29 Nov 2026).
-- The boot-and-play smoke test has run for real in CI: the built bundle starts in
-  Chromium, Play is pressed, and the game reaches `play` state.
+- **Latest published release: [0.1.5-beta.9](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.9)**
+  (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). All six pipeline
+  jobs green; both assets re-downloaded and hash-verified after publishing.
+- The pipeline owns publishing. A version bump, full tests, budget, a real
+  boot-and-play smoke test, both platform builds, the voice bake and a
+  re-download verification all happen on a green push to `main`.
+- **Pip has a baked voice.** 24 authored lines are baked offline with Kokoro-82M
+  (Apache-2.0) into Ogg Opus, and the clips are inside the shipped APK (checked:
+  24 files under `assets/public/voice/`). Every line that is not baked still uses
+  the installed device voice, so nothing went silent.
+- Saves: writes are read back and verified, a failed write is repaired from the
+  last checkpoint, and a grown-up can export/restore the adventure as one code.
+  Backgrounding the app pauses, flushes, then restores audio and speech.
+- Tests: **130 passing** (`node --test`). Bundle: 864 kB JS / 239 kB gzip, plus
+  322 kB of voice clips (generated at build time, not committed).
+- **Nobody has heard the audio yet.** The files decode and ship correctly;
+  quality, pace and pronunciation need human ears. This is the top verification
+  gap alongside the physical playtest.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
-  no child session has been recorded. This is the largest unknown in the project.
+  no child session. Unchanged, and still the largest unknown.
 
-## What changed in iteration 34
+## Recent iterations
 
-The paper trail and the release path, not the game:
+| Iteration | What shipped | Release |
+|---|---|---|
+| 34 | The paper trail: plan, ADRs, backlog, standards, release pipeline | beta.4–beta.5 |
+| 35 | Save durability, save codes, Android lifecycle (`docs/iterations/35-durability.md`) | beta.6 |
+| 36 | Baked Kokoro voice library, clip player, CI bake (`docs/iterations/36-voice.md`) | beta.9 |
 
-- New: `PLAN.md`, `docs/QUALITY_AUDIT.md`, `docs/ADR-001-engine.md`,
-  `docs/ADR-002-voice.md`, `docs/VOICE.md`, `docs/PERFORMANCE.md`,
-  `docs/RELEASE.md`, `docs/TEST_PLAN.md`, `docs/PLAYTEST.md`,
-  `docs/CURRICULUM.md`, `docs/BACKLOG.md`, `docs/iterations/34-foundation.md`.
-- New: `scripts/version.mjs`, `release-notes.mjs`, `check-budget.mjs`,
-  `smoke.mjs`, `asset-manifest.mjs`, `baseline.mjs`.
-- `AGENTS.md` rewritten; `ROADMAP.md` renumbered; `CHANGELOG.md` restructured;
-  `README.md` corrected; the old `windows-beta.yml` workflow retired.
-- `package-lock.json` is committed normally; the `.github/lock-parts/` workaround
-  was removed.
+`v0.1.5-beta.7` and `v0.1.5-beta.8` **do not exist**: those pipeline runs failed on
+CI toolchain problems (no ffmpeg on the runner, then a Windows install error) and
+were never published. Versions are only consumed when a release is created.
 
 ## Next concrete actions (in order)
 
-1. **B-01/B-03 voice** (next): add `src/dialogue.js`, the bake pipeline and the
-   manifest coverage test, then switch `Voice.say` to the clip player. Free and
-   redistributable options are already decided in `docs/ADR-002-voice.md`.
-   Kokoro-82M (Apache-2.0) is the approved model; nothing paid is required.
-2. **B-11 blending**: the first new mechanic family, a sound-painting puzzle that
-   opens a world gate. Design it so the bake pipeline can voice it directly.
-3. **First physical pass**: any Android phone and any Windows PC, using
-   `docs/PLAYTEST.md`. Do this before content expansion.
+1. **Expand the voice script to every child-facing line**, then bake again. The
+   mechanics are in place; this is content work in `src/dialogue.js`. Lines that
+   are dynamic (names, counts) need either a template bake or the device voice.
+2. **B-02 phoneme pack**: 44 letter sounds recorded as phonemes, never TTS.
+3. **B-11 blending family**: the first new mechanic — sound painting that opens a
+   gate. Design the lines into `src/dialogue.js` before building the art.
+4. **First physical pass**: any Android phone and any Windows PC, using
+   `docs/PLAYTEST.md`. Listen to Pip on both.
 
-Do not start M4 (new mechanics) before M2 (voice) — every new activity would
-otherwise need re-recording or re-baking later.
+Do not start M4 (new mechanics) before M2 (voice) is at full coverage — every new
+activity would otherwise need re-baking later.
+
+## Things that will bite you
+
+- `onnxruntime-node` fails to install unless `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`
+  is set: without it the installer fetches a GPU tarball that 404s.
+- CI runners have no `ffmpeg`; the bake installs `@ffmpeg-installer/ffmpeg`.
+- The bake is best-effort in the pipeline (`continue-on-error`). A bake failure
+  shows as a warning and the build ships without clips. Check the release APK if
+  you need to be sure: `unzip -l <apk> | grep public/voice`.
+- `src/voice-clips.js` is generated by the bake; do not hand-edit it.
 
 ## Leave the next agent a note
 
