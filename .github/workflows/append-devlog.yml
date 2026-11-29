@@ -1,6 +1,6 @@
 name: Append development log
 
-# DEVELOPMENT_LOG.md is ~107 KB and is appended to once per iteration. Writing it
+# DEVELOPMENT_LOG.md is ~113 KB and is appended to once per iteration. Writing it
 # whole through the contents API truncates it, so the append happens here, in the
 # repo, from a small record file. Manual only: it never runs on a push.
 on:
@@ -9,15 +9,15 @@ on:
       source:
         description: 'Markdown file whose body is appended'
         required: true
-        default: 'docs/iterations/38-blending.md'
+        default: 'docs/iterations/39-number-crossing.md'
       marker:
         description: 'Text that must not already be in the log'
         required: true
-        default: 'Iteration 38 — The Sound Arch'
+        default: 'Iteration 39 — The Counting Steps'
       heading:
         description: 'Heading written before the body'
         required: true
-        default: '## Iteration 38 — the Sound Arch: blending changes the world'
+        default: '## Iteration 39 — the Counting Steps: counting builds the way across'
 
 permissions:
   contents: write
@@ -47,5 +47,5 @@ jobs:
           git config user.name  "starlight-hollow[bot]"
           git config user.email "starlight-hollow[bot]@users.noreply.github.com"
           git add DEVELOPMENT_LOG.md
-          git commit -m "docs: record iteration 38 in the development log [skip release]"
+          git commit -m "docs: record iteration 39 in the development log [skip release]"
           git push origin HEAD:main
