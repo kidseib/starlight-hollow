@@ -19,7 +19,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: python3 patches/iter40.py
+      - run: python3 patches/40-apply.py
       - run: npm test
       - run: npm run check:budget
       - name: Commit
