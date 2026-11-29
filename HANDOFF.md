@@ -17,9 +17,13 @@ status on GitHub; older notes describe what was true when they were written.
 - Android `versionCode` is now `10505` (derived from the version, never lower than
   the previous build). The beta.4 APK carried code `2` — below beta.3's `3` — so
   that one build cannot install over beta.3; use beta.5 or later.
+- **Iteration 35**: saves are verified on write and repaired if a write is
+  dropped; a grown-up can export/import the adventure as one save code; and
+  backgrounding the app (phone call, home button) pauses, flushes, then restores
+  audio and speech on return. Tests: 125 (10 new).
 - **Nothing about gameplay changed** in the foundation iteration. Saves,
   progression, the seven places, 29 signs and six gates are untouched.
-- Tests: 115 passing. Bundle: 864.1 kB JS (238.9 kB gzip), 17.8 kB CSS — all
+- Tests: 125 passing. Bundle: 864.1 kB JS (238.9 kB gzip), 17.8 kB CSS — all
   inside the budget enforced by `scripts/check-budget.mjs`. Opening view: 59 draw
   calls, 109,990 triangles (measured 29 Nov 2026).
 - The boot-and-play smoke test has run for real in CI: the built bundle starts in
@@ -44,13 +48,13 @@ The paper trail and the release path, not the game:
 
 ## Next concrete actions (in order)
 
-1. **B-01/B-03 voice**: add `src/dialogue.js`, the bake pipeline and the manifest
-   coverage test, then switch `Voice.say` to the clip player. Free and
+1. **B-01/B-03 voice** (next): add `src/dialogue.js`, the bake pipeline and the
+   manifest coverage test, then switch `Voice.say` to the clip player. Free and
    redistributable options are already decided in `docs/ADR-002-voice.md`.
-2. **B-04 save durability**: dual-key writes plus export/import, then the 1,000
-   case fuzz.
-3. **B-05 Android lifecycle**: `onPause`/`onResume` and `AudioContext` resume.
-4. **First physical pass**: any Android phone and any Windows PC, using
+   Kokoro-82M (Apache-2.0) is the approved model; nothing paid is required.
+2. **B-11 blending**: the first new mechanic family, a sound-painting puzzle that
+   opens a world gate. Design it so the bake pipeline can voice it directly.
+3. **First physical pass**: any Android phone and any Windows PC, using
    `docs/PLAYTEST.md`. Do this before content expansion.
 
 Do not start M4 (new mechanics) before M2 (voice) — every new activity would

@@ -14,7 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-Nothing yet.
+**Your adventure stays safe.**
+
+- A phone call, the home button or a closed laptop no longer costs progress:
+  the game saves exactly where you were, and the music and Pip's voice come back
+  when you do.
+- Grown-ups can copy a save code from the pause screen and use it to move the
+  whole adventure to another device.
+- A save that fails to write is now spotted and repaired instead of quietly
+  taking the old one with it.
 
 ## 0.1.5-beta.5 — 29 November 2026
 
