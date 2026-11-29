@@ -14,7 +14,17 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-Nothing yet.
+**Pip, Momo and the little creatures say everything themselves now.**
+
+- Every sentence in the game is spoken by a warm recorded voice: the sign
+  questions, hints, puzzle instructions, praise, secret reveals, the market, the
+  gifts, the moon and the Star Tree. It works with no voice installed and no
+  internet.
+- Momo the snail has her own voice in the market and the garden, and each little
+  creature introduces itself in a bright visitor's voice.
+- A line sounds the same on a phone and on a computer, every time, because it is
+  the same clip. Your device's own voice is only used for a sentence the game
+  has never said before.
 
 ## 0.1.5-beta.9 — 29 November 2026
 
