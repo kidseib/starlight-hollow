@@ -6,8 +6,8 @@
 // never shipped: only the audio it produces is.
 //
 // One-time setup on any machine (not needed on a play device):
-//   ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install --no-save kokoro-js@1.2.1
-//   python3 -m pip install --user imageio-ffmpeg      # or have ffmpeg on PATH
+//   ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install --no-save kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
+//   python3 -m pip install --user imageio-ffmpeg      # alternative encoder
 //
 // Then:
 //   node scripts/bake-voice.mjs            # bake anything missing or changed
@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { LINES, VOICES } from '../src/dialogue.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -40,6 +41,13 @@ function ffmpeg() {
   for (const path of candidates) {
     if (path && existsSync(path)) return path;
   }
+  // CI runners do not ship ffmpeg. This package is a static binary installed
+  // alongside kokoro-js (`npm install --no-save @ffmpeg-installer/ffmpeg`).
+  try {
+    const require = createRequire(import.meta.url);
+    const bundled = require('@ffmpeg-installer/ffmpeg').path;
+    if (bundled && existsSync(bundled)) return bundled;
+  } catch { /* fall through */ }
   try {
     return execFileSync('python3', ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'], { encoding: 'utf8' }).trim();
   } catch {
@@ -49,7 +57,8 @@ function ffmpeg() {
 
 const ff = ffmpeg();
 if (!ff) {
-  console.error('bake-voice: no ffmpeg. Install it or `pip install imageio-ffmpeg`.');
+  console.error('bake-voice: no ffmpeg.');
+  console.error('  npm install --no-save @ffmpeg-installer/ffmpeg   (or have ffmpeg on PATH)');
   process.exit(1);
 }
 
