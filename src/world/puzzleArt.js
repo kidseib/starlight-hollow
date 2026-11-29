@@ -1472,6 +1472,172 @@ function buildShellGate(island, def, accent, palette) {
   };
 }
 
+/**
+ * The Whispering Tide Pool — the third blending station. The arch and the tree
+ * both answer slowly; this one is alive. Three shell sockets sit on a cairn,
+ * the water sleeps low in a stone basin, and each sound the child zaps lifts
+ * the water and lights one shell. When the word is whole the pool brims over,
+ * a small fish rises out of it and swims a slow circle, and drops fall back
+ * into the basin. The reward is the pool itself: a thing that is awake.
+ */
+function buildTidePool(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const rimStone = mat(0x9fc7bd, { rough: 0.9 });
+  const rimDark = mat(0x6d9a92, { rough: 1 });
+  const shellStone = mat(0xfff0da, { rough: 0.7 });
+
+  // The basin first, so everything else sits in it.
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(4.35, 4.1, 0.9, 22), rimDark);
+  basin.position.y = 0.12;
+  base.add(basin);
+
+  const waterMat = new THREE.MeshStandardMaterial({
+    color: 0x6fe0d2,
+    emissive: 0x2a8d84,
+    emissiveIntensity: 0.22,
+    roughness: 0.3,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.86,
+  });
+  const water = new THREE.Mesh(new THREE.CircleGeometry(3.95, 30), waterMat);
+  water.rotation.x = -Math.PI / 2;
+  water.position.y = 0.12;
+  base.add(water);
+
+  for (let i = 0; i < 12; i += 1) {
+    const a = (i / 12) * Math.PI * 2;
+    const rock = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(0.78 + (i % 3) * 0.12, 0),
+      i % 2 ? rimStone : rimDark,
+    );
+    rock.position.set(Math.cos(a) * (4.35 + (i % 2) * 0.18), 0.34, Math.sin(a) * 4.15);
+    rock.rotation.set(i * 0.6, a, i * 0.35);
+    rock.scale.set(1, 0.6, 1);
+    base.add(rock);
+  }
+
+  // The cairn and its three shells: the word, one sound at a time.
+  const cairn = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.95, 2.4, 8), rimStone);
+  cairn.position.set(0, 1.2, -5.4);
+  base.add(cairn);
+  const shells = [];
+  for (let i = 0; i < 3; i += 1) {
+    const holder = new THREE.Group();
+    holder.position.set((i - 1) * 1.5, 2.8, -5.2);
+    base.add(holder);
+    const shell = new THREE.Mesh(
+      new THREE.SphereGeometry(0.5, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+      shellStone,
+    );
+    shell.rotation.x = Math.PI / 2.1;
+    holder.add(shell);
+    const glyph = def.choices.find((choice) => choice.id === def.sequence[i]);
+    const face = new THREE.Mesh(
+      new THREE.CircleGeometry(0.3, 16),
+      new THREE.MeshBasicMaterial(
+        glyph
+          ? { map: glyphTexture(glyph.glyph), transparent: true, depthWrite: false }
+          : { color: 0xfff0c0 },
+      ),
+    );
+    face.position.z = 0.33;
+    face.visible = false;
+    holder.add(face);
+    shells.push({ holder, face });
+  }
+
+  // The fish, dormant until the pool wakes.
+  const fish = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.ConeGeometry(0.34, 1.1, 8),
+    mat(0xffa94d, { rough: 0.6, emissive: 0xff7a1f, emissiveIntensity: 0.08 }),
+  );
+  body.rotation.z = Math.PI / 2;
+  fish.add(body);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.42, 4), mat(0xff8f2e, { rough: 0.6 }));
+  tail.rotation.z = -Math.PI / 2.1;
+  tail.position.x = -0.62;
+  fish.add(tail);
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 6), mat(0x1e2a2a));
+  eye.position.set(0.36, 0.1, 0.2);
+  fish.add(eye);
+  fish.visible = false;
+  base.add(fish);
+
+  // Droplets that only fall once there is something to splash about.
+  const drops = [];
+  for (let i = 0; i < 7; i += 1) {
+    const drop = new THREE.Sprite(
+      new THREE.SpriteMaterial({ color: 0xd8fff8, transparent: true, opacity: 0, depthWrite: false }),
+    );
+    drop.scale.set(0.3, 0.3, 1);
+    drop.position.set(0, 0.4, 0);
+    base.add(drop);
+    drops.push(drop);
+  }
+
+  const waterRest = 0.12;
+  const waterFull = 0.46;
+  let opened = false;
+  let lit = 0;
+  let swell = 0;
+
+  return {
+    group: root,
+    applyStep(step) {
+      lit = Math.max(lit, step);
+      for (let i = 0; i < shells.length; i += 1) shells[i].face.visible = i < lit;
+      swell = Math.max(swell, (lit / shells.length) * 0.55);
+    },
+    open(animate) {
+      opened = true;
+      this.applyStep(shells.length);
+      if (!animate) swell = 1;
+      fish.visible = true;
+    },
+    update(dt, time, camera, calm) {
+      const target = opened ? 1 : swell;
+      swell += (target - swell) * Math.min(1, dt * 1.8);
+      water.position.y = waterRest + (waterFull - waterRest) * swell
+        + (calm ? 0 : Math.sin(time * 1.4) * 0.02);
+      water.scale.setScalar(1 + swell * 0.02);
+      if (opened) {
+        const a = calm ? 0.9 : time * 0.9;
+        fish.position.set(
+          Math.cos(a) * 2.3,
+          water.position.y + 0.34 + (calm ? 0 : Math.sin(time * 1.6) * 0.12),
+          Math.sin(a) * 1.9,
+        );
+        fish.rotation.y = -a + Math.PI / 2;
+      }
+      for (const [i, drop] of drops.entries()) {
+        if (!opened) {
+          drop.material.opacity = 0;
+          continue;
+        }
+        const t = (time * 0.55 + i * 0.14) % 1;
+        drop.position.set(
+          Math.sin(i * 2.3) * (1.2 + t * 1.6),
+          0.4 + t * 2.4,
+          Math.cos(i * 1.7) * (1.0 + t * 1.4),
+        );
+        drop.material.opacity = (1 - t) * 0.7;
+      }
+      for (let i = 0; i < shells.length; i += 1) {
+        shells[i].holder.position.y = 2.8 + (i < lit ? 0.06 : 0)
+          + (calm ? 0 : Math.sin(time * 1.8 + i) * 0.02);
+      }
+    },
+  };
+}
+
 export function buildPuzzleSite(island, def) {
   const palette = island.zone.palette;
   const accent = palette.accent;
@@ -1487,7 +1653,9 @@ export function buildPuzzleSite(island, def) {
     // family, but a child should meet a new place rather than a clone.
     mechanism = def.mechanism === 'hollow-tree'
       ? buildHollowWordTree(island, def, accent)
-      : buildPatternLift(island, def, accent);
+      : def.mechanism === 'tide-pool'
+        ? buildTidePool(island, def, accent)
+        : buildPatternLift(island, def, accent);
   }
   // The counting crossing is the count gate's brook, built one stone at a
   // time: every number the child zaps raises the next sleeping stone.

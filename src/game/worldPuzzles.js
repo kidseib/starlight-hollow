@@ -342,6 +342,38 @@ export const WORLD_PUZZLES = [
     pocket: { x: 36.3, z: 6.8, r: 4.4 },
   },
 
+  // The Whispering Tide Pool: the third blending station, and the first with a
+  // digraph. A child who has built sun and cat meets `sh`: two letters that are
+  // still one sound. Nothing is read — /fff/ /ih/ /shh/ are spoken, the shells
+  // carry the letters, and the sleeping pool wakes when the word is whole. The
+  // 13 stone in the falls taught decoys; here the `p` shell is never a step.
+  {
+    id: 'cove-tide',
+    zone: 'cove',
+    kind: 'blend',
+    mechanism: 'tide-pool',
+    subject: 'letters',
+    title: 'The Whispering Tide Pool',
+    at: { x: -12, z: -34 },
+    faceTo: { x: 0, z: 0 },
+    icon: '🐟',
+    word: 'fish',
+    instruction:
+      'This tide pool is fast asleep. Listen: fff... ih... shh. Three sounds make fish! Zap the shells in that order and the pool will wake up.',
+    hint: 'Fff... ih... shh. That is fish! Zap the shell that says fff first, then ih, then shh.',
+    success: 'Fff... ih... shh... fish! The tide pool woke up with a splash, and a little fish came home. Watch it swim!',
+    wrong: 'That sound is not next. Listen again: fff... ih... shh. Try the first sound, fff.',
+    pattern: [],
+    sequence: ['f', 'i', 'sh'],
+    choices: [
+      { id: 'f', glyph: phonemeGlyph('f'), at: { x: -16.6, z: -29.4 } },
+      { id: 'i', glyph: phonemeGlyph('i'), at: { x: -12.4, z: -28.2 } },
+      { id: 'sh', glyph: phonemeGlyph('sh'), at: { x: -8.2, z: -29.8 } },
+      { id: 'p', glyph: phonemeGlyph(distractorFor('fish')), at: { x: -20.2, z: -33.2 } },
+    ],
+    answer: 'f',
+  },
+
   // ---------------------------------------------------------- Lantern Hollow --
   {
     id: 'hollow-moon',

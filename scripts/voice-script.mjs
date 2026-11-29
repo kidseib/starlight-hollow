@@ -31,7 +31,7 @@ import { SHOP_ITEMS } from '../src/game/shop.js';
 import { ORNAMENTS } from '../src/game/workshop.js';
 import { CURIO_LINES, stoneFact } from '../src/game/curios.js';
 import { CALL_SITE_LINES } from '../src/voice-lines.js';
-import { PHONEMES, CVC_WORDS } from '../src/game/phonics.js';
+import { PHONEMES, BLEND_WORDS } from '../src/game/phonics.js';
 import { NUMBER_WORDS } from '../src/game/numbers.js';
 import {
   GIFT_LINES, GIFT_FULL, GIFT_EMPTY, BASKET_HINT, ARBOR_LINES, ARBOR_EMPTY,
@@ -226,7 +226,7 @@ export async function buildScript() {
   // these by id, so the pack has to be complete even though the first gate only
   // asks for three of them.
   for (const sound of PHONEMES) add('phoneme', sound.say, VOICE_OF.pip, { force: true });
-  for (const word of CVC_WORDS) add('blend-word', word.word, VOICE_OF.pip, { force: true });
+  for (const word of BLEND_WORDS) add('blend-word', word.word, VOICE_OF.pip, { force: true });
 
   // B-12. Number words are baked for every count the crossing can ask for, so
   // "seven" is the same seven in every build and needs no installed voice.

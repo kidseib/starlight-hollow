@@ -98,7 +98,19 @@ export const CVC_WORDS = [
   { id: 'fox', word: 'fox', sounds: ['f', 'o', 'x'] },
 ];
 
-const WORD_BY_ID = new Map(CVC_WORDS.map((word) => [word.id, word]));
+/**
+ * The next step after pure CVC: a digraph is two letters but still one sound.
+ * `fish` is fff + ih + shh, so sounding it out really does produce the word,
+ * while the child meets `sh` as a single thing to listen for.
+ */
+export const DIGRAPH_WORDS = [
+  { id: 'fish', word: 'fish', sounds: ['f', 'i', 'sh'] },
+];
+
+/** Every word a blending station may ask for. */
+export const BLEND_WORDS = [...CVC_WORDS, ...DIGRAPH_WORDS];
+
+const WORD_BY_ID = new Map(BLEND_WORDS.map((word) => [word.id, word]));
 
 export function wordById(id) {
   return WORD_BY_ID.get(id) ?? null;

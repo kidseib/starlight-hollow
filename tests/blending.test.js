@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  PHONEMES, CVC_WORDS, phonemeById, phonemeSay, wordById, soundsOf,
+  PHONEMES, CVC_WORDS, BLEND_WORDS, DIGRAPH_WORDS, phonemeById, phonemeSay,
+  phonemeGlyph, wordById, soundsOf,
   blendStep, blendIsNext, blendComplete, distractorFor, spellWord,
 } from '../src/game/phonics.js';
 import {
@@ -54,6 +55,17 @@ test('the word bank is three known sounds that say the word', () => {
     assert.equal(spellWord(word.id), word.word.toUpperCase(), `${word.id} paints a different word`);
   }
   assert.equal(wordById('nope'), null);
+});
+
+test('the digraph word keeps three sounds and four letters', () => {
+  assert.equal(DIGRAPH_WORDS.length, 1);
+  const fish = DIGRAPH_WORDS[0];
+  assert.equal(fish.sounds.length, 3);
+  assert.deepEqual(fish.sounds, ['f', 'i', 'sh']);
+  assert.equal(fish.sounds.map((id) => phonemeById(id).letter).join(''), 'FISH');
+  assert.equal(spellWord('fish'), 'FISH');
+  assert.ok(BLEND_WORDS.includes(fish), 'the digraph word is missing from the bank');
+  assert.equal(BLEND_WORDS.length, CVC_WORDS.length + DIGRAPH_WORDS.length);
 });
 
 test('blending only advances, and a wrong sound never takes progress back', () => {
@@ -164,4 +176,63 @@ test('the tree narrows like a gate, never like a quiz', () => {
   }
   assert.equal(puzzleSkill(tree), puzzleSkill(arch), 'both stations teach the same skill');
   assert.ok(PUZZLE_KINDS.includes('blend'));
+});
+
+const TIDE = 'cove-tide';
+const tide = puzzleFor(TIDE);
+
+test('the Whispering Tide Pool is a third blending gate with a digraph', () => {
+  assert.ok(tide, 'the cove needs the third blending word');
+  assert.equal(tide.kind, 'blend');
+  assert.equal(tide.zone, 'cove');
+  assert.notEqual(tide.zone, arch.zone);
+  assert.notEqual(tide.zone, tree.zone, 'a third gate in a third place, not a reskin');
+  assert.equal(tide.mechanism, 'tide-pool');
+  assert.equal(tide.word, 'fish');
+  assert.deepEqual(tide.sequence, soundsOf('fish'));
+  assert.deepEqual(tide.sequence, ['f', 'i', 'sh']);
+  assert.deepEqual(
+    tide.sequence.map(phonemeSay),
+    ['fff', 'ih', 'shh'],
+    'the fish sounds are not the sounds of fish',
+  );
+  // `sh` is two letters and one sound: the point of the third word.
+  assert.equal(phonemeGlyph('sh').text, 'SH');
+  assert.equal(spellWord('fish'), 'FISH');
+  assert.equal(tide.answer, 'f');
+  const ids = tide.choices.map((c) => c.id);
+  for (const id of tide.sequence) assert.ok(ids.includes(id), `no stone for /${id}/`);
+  const extras = ids.filter((id) => !tide.sequence.includes(id));
+  assert.equal(extras.length, 1, 'exactly one distractor');
+  for (const id of extras) {
+    assert.equal(tide.sequence.includes(id), false, `/${id}/ is both distractor and step`);
+    assert.ok(phonemeById(id), `/${id}/ is not a real sound`);
+  }
+  for (const choice of tide.choices) {
+    assert.equal(choice.glyph.kind, 'word', `${choice.id} has no letter`);
+    assert.ok(Number.isFinite(choice.at.x) && Number.isFinite(choice.at.z), `${choice.id} has no place`);
+    assert.ok(Math.hypot(choice.at.x - tide.at.x, choice.at.z - tide.at.z) < 12, `${choice.id} is out of aim range of the pool`);
+  }
+  assert.match(tide.instruction, /fish/);
+  assert.match(tide.instruction, /fff\.\.\. ih\.\.\. shh/);
+  assert.match(tide.hint, /fish/);
+  assert.match(successLine(tide), /fish/i);
+  assert.match(wrongLine(tide), /fff/);
+  assert.equal(puzzleSkill(tide), puzzleSkill(arch), 'all three stations teach blending');
+});
+
+test('the tide pool takes only the next sound and keeps its decoy dead', () => {
+  for (let progress = 0; progress < tide.sequence.length; progress += 1) {
+    const next = blendStep(tide.word, progress);
+    for (const choice of tide.choices) {
+      const advanced = blendIsNext(tide.word, progress, choice.id) ? progress + 1 : progress;
+      assert.ok(advanced >= progress, 'progress went backwards');
+      if (choice.id === next) assert.equal(advanced, progress + 1, `/${choice.id}/ did not advance`);
+      else assert.equal(advanced, progress, `/${choice.id}/ advanced a step it should not`);
+    }
+  }
+  assert.equal(blendComplete(tide.word, 0), false);
+  assert.equal(blendComplete(tide.word, tide.sequence.length), true);
+  const decoy = tide.choices.find((c) => !tide.sequence.includes(c.id)).id;
+  assert.deepEqual(dimmedChoices(tide, 12, 'gentle', 0), [decoy]);
 });
