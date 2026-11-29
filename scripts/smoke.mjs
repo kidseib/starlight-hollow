@@ -34,6 +34,11 @@ const url = process.argv[2] || process.env.SMOKE_URL || 'http://127.0.0.1:3001/'
 const maxDrawCalls = Number(process.env.SMOKE_MAX_DRAW_CALLS || 900);
 const settleMs = Number(process.env.SMOKE_SETTLE_MS || 6000);
 
+// A CI container has no sound card. Chromium then logs playback failures that
+// say nothing about the game, so they are reported but do not fail the gate —
+// what must never happen is a silent *code* error, and those still fail it.
+const audioNoise = /(NotAllowedError|NotSupportedError|play\(\) failed|no supported source|AudioContext|autoplay|Failed to load because)/i;
+
 const failures = [];
 const fail = (message) => failures.push(message);
 
@@ -106,13 +111,18 @@ await page.evaluate(() => {
 
 await browser.close();
 
+const audioWarnings = consoleErrors.filter((text) => audioNoise.test(text));
+const fatalErrors = consoleErrors.filter((text) => !audioNoise.test(text));
+
 if (report.state !== 'play') fail(`game did not reach play state (state=${report.state})`);
 if (!report.titleHidden) fail('title screen did not hide after Play');
 if (!report.goal) fail('no goal text was produced');
 if (!(report.drawCalls > 0)) fail('renderer reported no draw calls');
 if (report.drawCalls > maxDrawCalls) fail(`draw calls ${report.drawCalls} exceed budget ${maxDrawCalls}`);
 if (!(report.triangles > 0)) fail('renderer reported no triangles');
-if (consoleErrors.length) fail(`${consoleErrors.length} console/page error(s)`);
+if (fatalErrors.length) {
+  fail(`${fatalErrors.length} console/page error(s): ${fatalErrors.slice(0, 3).join(' | ')}`);
+}
 
 const summary = {
   url,
@@ -124,7 +134,8 @@ const summary = {
   pixelRatio: report.pixelRatio,
   buffer: report.buffer,
   goal: report.goal,
-  consoleErrors,
+  audioWarnings,
+  consoleErrors: fatalErrors,
   failures,
 };
 console.log(JSON.stringify(summary, null, 2));
@@ -132,5 +143,8 @@ console.log(JSON.stringify(summary, null, 2));
 if (failures.length) {
   console.error(`\nsmoke: FAILED — ${failures.join('; ')}`);
   process.exit(1);
+}
+if (audioWarnings.length) {
+  console.log(`\nsmoke: ${audioWarnings.length} audio warning(s) ignored (no sound device in this container)`);
 }
 console.log('\nsmoke: PASS');
