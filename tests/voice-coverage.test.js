@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { buildScript, renderModule, scanLiterals, speakable, KNOWN_GAPS } from '../scripts/voice-script.mjs';
 import { LINES, CURATED, VOICES, lineForText, normaliseLine } from '../src/dialogue.js';
+import { CALL_SITE_LINES } from '../src/voice-lines.js';
+import { collectExtras, renderExtras } from '../scripts/voice-extras.mjs';
 import { SPOKEN } from '../src/spoken-lines.js';
 import { Voice } from '../src/engine/voice.js';
 import CLIPS from '../src/voice-clips.js';
@@ -39,6 +41,23 @@ test('every line the game can say is in the script, once', () => {
   assert.ok(SPOKEN.length > 200, 'the compiled script is empty');
 });
 
+test('sentences held in gameplay variables are collected, current and in the script', () => {
+  // `collectExtras` scans the source for sentence-like literals the compiled
+  // script does not already speak. An empty result is the coverage guarantee;
+  // a stale file is a drift bug, because editing copy must force a re-bake.
+  const onDisk = readFileSync(new URL('../src/voice-lines.js', import.meta.url), 'utf8');
+  assert.equal(onDisk, renderExtras(), 'src/voice-lines.js is stale: run `npm run voice:extras`');
+  const collected = collectExtras();
+  assert.ok(collected.length > 40, `only ${collected.length} call-site sentences collected`);
+  for (const line of collected) {
+    assert.ok(lineForText(line.text), `“${line.text.slice(0, 48)}” is spoken in code but has no line`);
+  }
+  for (const line of CALL_SITE_LINES) {
+    assert.equal(lineForText(line.text)?.text, line.text, `“${line.text.slice(0, 48)}” does not resolve`);
+    assert.ok(VOICES[line.voice], `${line.text.slice(0, 32)} uses unknown voice ${line.voice}`);
+  }
+});
+
 test('no sentence typed straight into a call site falls through the script', () => {
   const missing = scanLiterals()
     .filter((text) => speakable(text))
@@ -48,7 +67,7 @@ test('no sentence typed straight into a call site falls through the script', () 
 
 test('every family in the script is spoken by a real character', () => {
   const families = new Set(SPOKEN.map((line) => line.family));
-  for (const family of ['station-prompt', 'puzzle-instruction', 'secret-hidden', 'creature-fact', 'market-line', 'gift-line']) {
+  for (const family of ['station-prompt', 'puzzle-instruction', 'secret-hidden', 'creature-fact', 'market-line', 'gift-line', 'call-site']) {
     assert.ok(families.has(family), `the script has no ${family} lines`);
   }
 });
