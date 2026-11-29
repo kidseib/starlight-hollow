@@ -1,6 +1,9 @@
-// Pip speaks through Android's installed offline voice in the app. The browser
-// build keeps Web Speech. Subtitles remain visible if neither can speak.
+// Pip speaks through a baked clip when one exists, and otherwise through the
+// installed Android voice (app) or Web Speech (browser). Subtitles remain
+// visible if neither can speak.
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import CLIPS from '../voice-clips.js';
+import { lineForText } from '../dialogue.js';
 
 const NICE_VOICES = [
   'google us english', 'samantha', 'karen', 'moira', 'tessa',
@@ -24,6 +27,9 @@ export class Voice {
     this.onSpeechEnd = null;
     this.onUnavailable = null;
     this.warnedUnavailable = false;
+    this.clipCache = new Map();
+    this.playingClip = null;
+    this.pendingFinish = null;
     if (this.webSupported) {
       this._choose();
       browser.speechSynthesis.addEventListener?.('voiceschanged', () => this._choose());
@@ -47,7 +53,7 @@ export class Voice {
     if (!text) return;
     this.lastText = text;
     this.lastOpts = opts;
-    if (!this.supported || !this.enabled) { opts.onEnd?.(); return; }
+    if (!this.enabled) { opts.onEnd?.(); return; }
     const token = ++this.token;
     const { pitch = 1.08, rate = 0.92, interrupt = true } = opts;
     if (interrupt) this._stopEngines();
@@ -59,6 +65,15 @@ export class Voice {
       this.onSpeechEnd?.();
       opts.onEnd?.();
     };
+    // A baked clip beats any installed voice: same words, same warmth, every
+    // device, no engine to configure. Everything unbaked keeps the old path.
+    const clip = this._clipFor(text);
+    if (clip && this._playClip(clip)) { this.pendingFinish = finish; return; }
+    if (!this.supported) {
+      this._warnUnavailable();
+      finish();
+      return;
+    }
     if (this.native) {
       this.native.speak({ text, pitch, rate }).then(finish).catch((error) => {
         if (token !== this.token || error?.code === 'CANCELLED') return;
@@ -94,6 +109,59 @@ export class Voice {
     }
   }
 
+  /** The baked clip for this exact line, if the library has one. */
+  _clipFor(text) {
+    const line = lineForText(text);
+    if (!line) return null;
+    return CLIPS.clips?.[line.id] ?? null;
+  }
+
+  /**
+   * Play a baked clip. Returns false (never throws) so the caller can fall back
+   * to a speech engine — a missing file or a browser refusing autoplay must
+   * never silence an instruction.
+   */
+  _playClip(clip) {
+    if (typeof Audio !== 'function' || typeof document === 'undefined') return false;
+    let audio = this.clipCache.get(clip.id);
+    if (!audio) {
+      try {
+        audio = new Audio(new URL(clip.file, document.baseURI).href);
+        audio.preload = 'auto';
+        this.clipCache.set(clip.id, audio);
+      } catch { return false; }
+    }
+    audio.onended = () => {
+      if (this.playingClip === audio) this.playingClip = null;
+      const finish = this.pendingFinish;
+      this.pendingFinish = null;
+      finish?.();
+    };
+    audio.onerror = () => {
+      if (this.playingClip === audio) this.playingClip = null;
+      const finish = this.pendingFinish;
+      this.pendingFinish = null;
+      this.clipCache.delete(clip.id);
+      this._warnUnavailable();
+      finish?.();
+    };
+    try {
+      audio.currentTime = 0;
+      const started = audio.play();
+      started?.catch?.(() => {
+        const finish = this.pendingFinish;
+        this.pendingFinish = null;
+        this.playingClip = null;
+        finish?.();
+      });
+    } catch {
+      this.pendingFinish = null;
+      return false;
+    }
+    this.playingClip = audio;
+    return true;
+  }
+
   _warnUnavailable() {
     if (this.warnedUnavailable) return;
     this.warnedUnavailable = true;
@@ -105,6 +173,12 @@ export class Voice {
   }
 
   _stopEngines() {
+    if (this.playingClip) {
+      const clip = this.playingClip;
+      this.playingClip = null;
+      clip.onended = null;
+      try { clip.pause(); clip.currentTime = 0; } catch { /* already gone */ }
+    }
     if (this.native) this.native.stop().catch(() => {});
     if (this.webSupported) {
       try { this.browser.speechSynthesis.cancel(); } catch { /* no installed engine */ }
