@@ -1,0 +1,48 @@
+name: Fix the voice manifest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Stop shipping the sentence text inside the clip manifest
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = 'scripts/bake-voice.mjs';
+          let src = fs.readFileSync(path, 'utf8');
+          const from = '      bytes: statSync(outPath).size,\n      text: line.text,\n    };';
+          const to = [
+            '      bytes: statSync(outPath).size,',
+            '      // No `text` here on purpose: the manifest ships to every device, and the',
+            '      // sentences already live in the spoken script. At 552 clips the copied',
+            '      // text alone was ~50 kB of duplicate JavaScript, enough to break the',
+            '      // bundle budget for no benefit. Change detection uses `hash`.',
+            '    };',
+          ].join('\n');
+          if (!src.includes(from)) throw new Error('anchor missing');
+          fs.writeFileSync(path, src.replace(from, to));
+          console.log('bake-voice: manifest no longer duplicates sentence text');
+          NODE
+      - run: npm test
+      - run: npm run build
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/bake-voice.mjs
+          git commit -m "perf(voice): stop bundling every sentence inside the clip manifest [skip release]"
+          git push
