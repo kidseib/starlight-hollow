@@ -1,0 +1,107 @@
+# Voice system specification
+
+Status: design accepted (`docs/ADR-002-voice.md`), implementation planned for M2.
+This file is the contract between content, the bake pipeline and the runtime.
+
+## Principles
+
+1. **A line that has no audio is a build failure.** Never a silent moment.
+2. **Speech is authored, not synthesised at play time.** Same words, same warmth,
+   every device, every launch.
+3. **One channel.** Speech never overlaps itself; a new line interrupts or queues
+   according to an explicit policy.
+4. **Text mirrors speech, never replaces it.** Captions exist for adults and for
+   accessibility, not as the instruction channel.
+5. **Phonics is recorded, not spelled.** Letter *sounds* are phoneme assets.
+
+## Content model
+
+```js
+// src/dialogue.js (new)
+export const LINES = {
+  'pip.intro': { speaker: 'pip', text: 'Hi there! I am Pip...', tags: ['intro'] },
+  'station.grove.b.prompt': { speaker: 'pip', text: 'Which letter starts the word... ball?' },
+  'momo.gift.tooFew': { speaker: 'momo', text: 'You need {missing} more sparkles for that.' },
+  'phoneme.b': { speaker: 'phonics', text: '/b/', phoneme: true },
+};
+```
+
+Rules:
+
+- IDs are `area.subject.detail`, lowercase, stable forever; renaming one is a
+  content migration, not a refactor.
+- `{name}` placeholders are filled from a whitelist of runtime values (numbers,
+  item names). Each combination needs either its own recorded line or a
+  pre-rendered number bank (`number.0` … `number.20`, `number.tens`).
+- Legacy strings in `src/content.js` keep working during migration: the loader
+  maps existing prompt/hint fields to generated ids.
+
+## Build pipeline
+
+```
+npm run voice:build
+  → reads src/dialogue.js (and legacy content strings)
+  → renders missing lines into public/voice/<id>__<speaker>.<ext>
+  → writes public/voice/manifest.json
+  → fails on: missing line, empty text, duplicate id, > 12 s duration
+```
+
+Manifest entry:
+
+```json
+{
+  "id": "pip.intro",
+  "speaker": "pip",
+  "file": "pip.intro__pip.opus",
+  "duration": 6.4,
+  "bytes": 41234,
+  "textHash": "sha256:…",
+  "phonemes": null
+}
+```
+
+`textHash` is the guard against drift: changing the words without re-baking is
+caught by a test, not by a child hearing the old sentence.
+
+## Runtime rules
+
+- `Voice.say(id | text, { interrupt, priority, onEnd })`.
+- One active line. `interrupt: true` stops the current line and starts the new
+  one; `interrupt: false` queues behind it.
+- Priorities: `hint` < `feedback` < `objective` < `story`. A higher priority may
+  interrupt a lower one; never the reverse.
+- `audio.setSpeechActive(true/false)` on start/end so music ducks to 0.055 and
+  returns to the zone level within 0.35 s.
+- Every line is replayable: the goal speaker, the bubble replay button and `R`
+  all resolve to the same clip.
+- Preload per zone on arrival; a line that has not loaded waits for its buffer
+  rather than skipping.
+- Captions always mirror the clip, with the same words, including punctuation.
+
+## Assets
+
+- Format: Opus in Ogg for Windows/web, AAC/M4A for Android where Opus is
+  unreliable on old WebViews. Ship both only if measurement demands it.
+- Target: 48 kbps mono, 24 kHz, normalised to −16 LUFS with a true-peak ceiling
+  of −1 dBTP.
+- Budget: ≤ 9 MB total for the base game; per-zone folders so a zone can be
+  lazy-loaded if the budget is exceeded.
+
+## Acceptance tests
+
+1. Every id in `LINES` has a manifest entry and a file (unit test, CI gate).
+2. Changing a line's text without re-baking fails the same test.
+3. On a device with **zero** TTS voices installed, a full sign solves with audio.
+4. Two lines triggered in the same frame produce one voice, not two.
+5. Interrupting a line mid-word leaves no stuck `speechActive` state (music
+   returns).
+6. The phonics panel listens to all 44 phonemes and signs off.
+
+## Migration plan (M2)
+
+1. Add `src/dialogue.js` with the 40 highest-value lines (intro, goal, praise,
+   encouragement, gate teaching, first-sign prompts).
+2. Build the bake script and the manifest test.
+3. Switch `Voice.say` to the player; keep TTS behind a feature flag.
+4. Move `content.js` prompts to ids zone by zone, keeping text as the caption.
+5. Delete the flag once coverage is 100%.

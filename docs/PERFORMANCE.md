@@ -1,0 +1,90 @@
+# Performance budgets and measured baselines
+
+Performance is a budget, not an opinion. This file records the numbers a change
+must stay inside, how each number is measured, and what was measured on which
+date.
+
+## Budgets
+
+| Metric | Budget | Gate |
+|---|---|---|
+| Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
+| Triangles, opening view | ≤ 140,000 | review |
+| JS bundle (raw / gzip) | 1,000 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
+| CSS (raw / gzip) | 60 kB / 20 kB | same |
+| Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |
+| Android frames in budget | ≥ 95% | same |
+| Windows frame rate | 60 fps at 1080p | physical device |
+| Cold start (to title) | ≤ 6 s | physical device |
+| Peak RSS | ≤ 450 MB | physical device |
+| APK size | ≤ 60 MB | CI artifact size |
+| Long-session hitch | none > 100 ms in 30 min | device trace |
+
+## Measured baseline — 29 November 2026, 0.1.5-beta.3 source
+
+Environment: production `vite build`, served by `vite preview`, loaded in a
+Chromium-based browser with a virtualised desktop GPU (ANGLE/D3D11), viewport
+1280×720. **This is a build-integrity and draw-call baseline, not a phone
+measurement.**
+
+| Metric | Value |
+|---|---|
+| Build time | 1.76 s |
+| JS | 864.1 kB raw · 238.9 kB gzip |
+| CSS | 17.8 kB raw · 5.0 kB gzip |
+| `dist/` | 956 kB across 6 files |
+| Tests | 115 pass, 479 ms |
+| Draw calls | **59** |
+| Triangles | **109,990** |
+| Adaptive pixel ratio reached | 0.81 (governor stepped down 4 times under load) |
+| Drawing buffer | 829 × 622 |
+| Game state after one click on Play | `play`, zone `meadow`, goal "🍃 Choose a glowing arch" |
+| HUD chips in DOM | 8 |
+
+The draw-call count matches the 0.1.5-beta.1 release note (61 calls / 109,824
+triangles) within two calls, which is good evidence that static batching is
+stable and that this baseline is comparable across builds.
+
+## How to measure
+
+### Draw calls and triangles (any machine)
+
+```bash
+npm run build
+npx vite preview --host 0.0.0.0 --port 3001
+# open the game, press Play, then in the console:
+window.__starlight.perf
+```
+
+In CI the same numbers are read headlessly by `scripts/smoke.mjs`, which fails
+the build above 900 draw calls.
+
+### Frame rate (real hardware only)
+
+1. Install the debug APK on the reference device; connect `adb`.
+2. `adb shell dumpsys gfxinfo com.starlighthollow.game.test reset`
+3. Play for 90 s across a hub view and one busy island.
+4. `adb shell dumpsys gfxinfo com.starlighthollow.game.test`
+5. Record p50/p90/p95 and janky-frame percentage in `docs/PLAYTEST.md`.
+
+Windows: enable the in-game perf hook, run at 1920×1080 on the reference laptop,
+sample 60 s idle + 60 s moving, record p95 frame time.
+
+## Reference hardware
+
+| Tier | Device | Why |
+|---|---|---|
+| Android low | 4-year-old mid-range (Snapdragon 6-series / Helio G, 4 GB RAM) | The audience's hand-me-down phone |
+| Android mid | Pixel 6a or Galaxy A54 | Realistic tablet/phone for a family |
+| Windows low | Intel UHD 620 laptop, 8 GB RAM | School/family laptop |
+| Windows mid | Any discrete GPU | Comfort check |
+
+## Regression policy
+
+- CI fails on: bundle budget, draw-call ceiling, or a smoke-test failure.
+- A draw-call or triangle regression > 10% in the opening view must be explained
+  in the commit or fixed before merge.
+- Frame-time regressions are found only on hardware; the playtest record in
+  `docs/PLAYTEST.md` is the evidence, and it must be re-run before a stable
+  release.
+- Never quote cloud-browser FPS as evidence. It is a virtualised desktop GPU.
