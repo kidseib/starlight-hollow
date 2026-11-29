@@ -315,6 +315,20 @@ jobs:
       - name: Build portable, installer and ZIP
         run: npm run build:windows
 
+      - name: The package carries the voice library
+        # The bake above stays best-effort so a flaky model download does not
+        # hide the rest of the pipeline, but a released package must never talk
+        # with the device voice. `dist/**` is what electron-builder packs, so an
+        # empty `dist/voice` here means a voiceless app would be published.
+        shell: bash
+        run: |
+          count=$(find dist/voice -name '*.ogg' 2>/dev/null | wc -l | tr -d ' ')
+          echo "voice clips packed into the Windows app: $count"
+          if [ "$count" -lt 400 ]; then
+            echo "::error::dist carries $count voice clips. Refusing to ship a Windows package that would fall back to device speech."
+            exit 1
+          fi
+
       - name: Verify ZIP contents
         shell: pwsh
         run: |
