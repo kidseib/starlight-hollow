@@ -15,35 +15,32 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 - **M1 save and lifecycle** (iteration 35): verified writes, save codes,
   Android pause/resume.
 - **M1 voice pipeline** (iteration 36): Kokoro baked offline, clip player, CI bake.
-- **M2 voice coverage** (iteration 37, beta.14): 476 lines / 45 families compiled
-  and baked, verified inside both shipped packages; coverage test fails the build
-  on a missing, stale or empty line.
+- **M2 voice coverage** (iteration 37, beta.14): the whole spoken surface compiled
+  and baked, verified inside both shipped packages.
 - **M2 phoneme pack + B-11 blending** (iteration 38, beta.15): the 44-sound pack,
-  a ten-word CVC bank, and the Sound Arch — a build-it gate where a child hears
-  `/sss/ /uh/ /nnn/`, zaps the sound stones in order and fills the arch, which
-  then lifts a sky shelf. 535 clips shipped and verified in both packages.
-- **B-12 number crossing** (iteration 39, beta.20): The Counting Steps at
-  Tallybrook Falls. Only the next number is accepted, each count raises a real
-  stone that can be walked on, every count is spoken, and the station
-  demonstrates the count after the instruction. 11 baked number words; 552 clips
-  shipped and verified in the APK and inside the Windows asar; 149 tests.
+  a ten-word CVC bank, and the Sound Arch. 535 clips.
+- **B-12 number crossing** (iteration 39, beta.20): The Counting Steps. 552 clips.
+- **B-02 growth — second blending gate** (iteration 40, beta.21): **The Hollow
+  Word Tree** in the words wood. Three panes light one letter at a time as a
+  child rebuilds *cat* from kuh/ah/tuh; the door opens onto a lit hollow you can
+  walk into. 558 clips, 152 tests.
 
 ## Now — M4 mechanic families
 
-1. **B-02 growth: a second blending gate** (word `cat`) from the existing pack and
-   bank; give it its own mechanism rather than a copied arch.
-2. **More number gates**: skip counting by twos, a group-of-five crossing, and a
-   count-then-choose gate that reuses `numbers.js`.
-3. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
+1. **B-12 growth: skip counting by twos** in the falls, reusing the crossing
+   mechanism and `numbers.js`; then a group-of-five crossing.
+2. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
    screen reads as a place rather than a dashboard.
+3. **A third blending word** once the two stations have been heard by a human
+   (a new sound pack word only after the current 43 phonemes are checked).
 
 ## Now — M1 stability and device truth
 
 4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
 5. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the 11 number
-   words and the 43 phoneme clips.
+   `docs/PLAYTEST.md`, including a listening pass that starts with the cat gate
+   lines, the 11 number words and the 43 phoneme clips.
 
 ## Next — M3 non-reading usability
 
@@ -62,10 +59,10 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 552 clips.** Number words are the newest and
-  unverified ("three" and "zero" first), then the phoneme clips, then the
-  invented names (Pip, Momo, Starberry, Leafwhisk) and letter sounds.
-- One blending gate and one counting gate exist; both packs are ready for more.
+- **No human has listened to the 558 clips.** The cat gate lines and the word
+  *cat* are newest (then number words, phoneme clips, invented names, letter
+  sounds).
+- Two blending gates and one counting gate exist; each family is ready for more.
 - `v0.1.5-beta.11`'s Windows package shipped with no clips (Windows path bug in
   the bake, hidden by `continue-on-error`). Fixed in beta.14 and now gated; do
   not hand out beta.11 for Windows. The release is left in place pending the

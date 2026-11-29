@@ -1,51 +1,61 @@
 name: Append development log
 
-# DEVELOPMENT_LOG.md is ~113 KB and is appended to once per iteration. Writing it
-# whole through the contents API truncates it, so the append happens here, in the
-# repo, from a small record file. Manual only: it never runs on a push.
 on:
   workflow_dispatch:
     inputs:
-      source:
-        description: 'Markdown file whose body is appended'
-        required: true
-        default: 'docs/iterations/39-number-crossing.md'
+      doc:
+        description: 'Iteration document to append'
+        type: string
+        required: false
+        default: 'docs/iterations/40-hollow-word-tree.md'
       marker:
-        description: 'Text that must not already be in the log'
-        required: true
-        default: 'Iteration 39 — The Counting Steps'
+        description: 'Heading already present means no duplicate'
+        type: string
+        required: false
+        default: 'Iteration 40 — The Hollow Word Tree'
       heading:
-        description: 'Heading written before the body'
-        required: true
-        default: '## Iteration 39 — the Counting Steps: counting builds the way across'
+        description: 'Heading to write'
+        type: string
+        required: false
+        default: '## Iteration 40 — the Hollow Word Tree: a second blending gate'
 
 permissions:
   contents: write
 
 jobs:
   append:
-    name: Append to DEVELOPMENT_LOG.md
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Append and commit
+          fetch-depth: 0
+      - name: Append
         env:
+          DOC: ${{ inputs.doc }}
           HEADING: ${{ inputs.heading }}
           MARKER: ${{ inputs.marker }}
-          SOURCE: ${{ inputs.source }}
         run: |
           if grep -qF "$MARKER" DEVELOPMENT_LOG.md; then
-            echo "Already recorded"
+            echo "already appended; nothing to do"
             exit 0
           fi
-          printf '\n%s\n\n' "$HEADING" >> DEVELOPMENT_LOG.md
-          cat "$SOURCE" >> DEVELOPMENT_LOG.md
-          echo "DEVELOPMENT_LOG.md is now $(wc -c < DEVELOPMENT_LOG.md) bytes"
-          git config user.name  "starlight-hollow[bot]"
-          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          python3 - "$DOC" "$HEADING" <<'PY'
+          import io, sys
+          doc, heading = sys.argv[1], sys.argv[2]
+          log = io.open('DEVELOPMENT_LOG.md', encoding='utf-8').read().rstrip()
+          body = io.open(doc, encoding='utf-8').read()
+          # Drop the document's own title: the log writes the heading itself.
+          lines = body.splitlines()
+          if lines and lines[0].startswith('# '):
+              lines = lines[1:]
+          io.open('DEVELOPMENT_LOG.md', 'w', encoding='utf-8').write(
+              log + '\n\n' + heading + '\n' + '\n'.join(lines).strip() + '\n')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add DEVELOPMENT_LOG.md
-          git commit -m "docs: record iteration 39 in the development log [skip release]"
-          git push origin HEAD:main
+          git commit -m "docs(devlog): iteration 40 [skip release]"
+          git push
