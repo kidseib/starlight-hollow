@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, statSync } 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { LINES, VOICES } from '../src/dialogue.js';
 
 const ROOT = new URL('..', import.meta.url);
@@ -45,99 +46,77 @@ function ffmpeg() {
   // alongside kokoro-js (`npm install --no-save @ffmpeg-installer/ffmpeg`).
   try {
     const require = createRequire(import.meta.url);
-    const bundled = require('@ffmpeg-installer/ffmpeg').path;
-    if (bundled && existsSync(bundled)) return bundled;
-  } catch { /* fall through */ }
-  try {
-    return execFileSync('python3', ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'], { encoding: 'utf8' }).trim();
+    return require('@ffmpeg-installer/ffmpeg').path;
   } catch {
     return null;
   }
 }
 
-const ff = ffmpeg();
-if (!ff) {
-  console.error('bake-voice: no ffmpeg.');
-  console.error('  npm install --no-save @ffmpeg-installer/ffmpeg   (or have ffmpeg on PATH)');
-  process.exit(1);
+function encode(wav, out) {
+  const bin = ffmpeg();
+  if (!bin) {
+    throw new Error('no ffmpeg: install @ffmpeg-installer/ffmpeg or set FFMPEG');
+  }
+  // 24 kHz mono, 24 kbps: speech stays clear and the whole 476-line library
+  // fits in a few megabytes, which matters on a phone download.
+  execFileSync(bin, ['-y', '-loglevel', 'error', '-i', wav, '-c:a', 'libopus', '-b:a', '24k', '-ac', '1', '-ar', '24000', out]);
 }
 
-function readManifest() {
-  try {
-    const raw = readFileSync(MANIFEST, 'utf8');
-    return JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
-  } catch { return { clips: {} }; }
+let clips = {};
+try {
+  clips = (await import('../src/voice-clips.js')).default.clips;
+} catch { /* first bake */ }
+
+const stale = [];
+for (const line of LINES) {
+  const hash = hashOf(line.text);
+  const file = `${line.id.replace(/[^a-z0-9-]/gi, '-')}.ogg`;
+  const existing = clips[line.id];
+  const fileUrl = new URL(file, OUT_DIR);
+  const present = existing && existing.hash === hash && existsSync(fileUrl) && statSync(fileUrl).size > 0;
+  if (force || !present) stale.push({ line, hash, file });
 }
 
-/** Encode a 24 kHz mono WAV to Ogg Opus at 24 kbps — clear speech, tiny files. */
-function encode(wavPath, outPath) {
-  execFileSync(ff, [
-    '-y', '-loglevel', 'error', '-i', wavPath,
-    '-c:a', 'libopus', '-b:a', '24k', '-ar', '24000', '-ac', '1',
-    '-application', 'voip', outPath,
-  ]);
+if (checkOnly) {
+  if (stale.length) {
+    console.error(`bake-voice: ${stale.length} of ${LINES.length} lines have no current clip (run npm run voice:bake)`);
+    process.exit(1);
+  }
+  console.log(`bake-voice: all ${LINES.length} clips are current`);
+  process.exit(0);
 }
 
 async function main() {
-  const previous = readManifest();
-  const clips = {};
-  const stale = [];
-
-  for (const line of LINES) {
-    const hash = hashOf(`${line.voice}:${line.text}`);
-    const file = `${line.id}.ogg`;
-    const known = previous.clips?.[line.id];
-    const onDisk = existsSync(new URL(file, OUT_DIR));
-    if (known && known.hash === hash && onDisk && !force) {
-      clips[line.id] = known;
-      continue;
-    }
-    stale.push({ line, hash, file });
-  }
-
-  if (checkOnly) {
-    if (stale.length) {
-      console.error(`bake-voice: ${stale.length} line(s) need baking:`);
-      for (const { line } of stale) console.error(`  ${line.id}`);
-      process.exit(1);
-    }
-    console.log(`bake-voice: ${LINES.length} clips up to date`);
+  if (!stale.length) {
+    console.log(`bake-voice: all ${LINES.length} clips are current`);
     return;
   }
-
-  if (!stale.length) {
-    console.log(`bake-voice: nothing to do (${LINES.length} clips)`);
-  }
-
+  console.log(`bake-voice: ${stale.length} clips to bake`);
   mkdirSync(OUT_DIR, { recursive: true });
   mkdirSync(TMP, { recursive: true });
 
-  let tts = null;
-  if (stale.length) {
-    try {
-      ({ KokoroTTS: tts } = await import('kokoro-js'));
-    } catch {
-      console.error('bake-voice: kokoro-js is not installed.');
-      console.error('  ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install --no-save kokoro-js@1.2.1');
-      process.exit(1);
-    }
-  }
+  const { KokoroTTS } = await import('kokoro-js');
+  console.log('bake-voice: loading Kokoro-82M (q8, cpu)…');
+  const model = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', {
+    dtype: 'q8',
+    device: 'cpu',
+  });
 
-  let model = null;
-  if (tts) {
-    console.log('bake-voice: loading Kokoro-82M (q8, cpu)…');
-    model = await tts.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'cpu' });
-  }
-
-  // Write after every clip. A bake is a long CPU job and the model download is
-  // the only slow part of a re-run; losing the manifest meant re-baking
-  // everything from scratch after an interruption.
+  // Checkpointed after every clip: a 40-minute bake that loses everything to
+  // one interruption is a bake nobody has the patience to rerun.
   const save = () => {
-    const ordered = Object.fromEntries(LINES.map((line) => [line.id, clips[line.id]]).filter(([, c]) => c));
-    const totalMs = Object.values(ordered).reduce((n, c) => n + c.ms, 0);
-    const totalBytes = Object.values(ordered).reduce((n, c) => n + (c.bytes ?? 0), 0);
-    // A JS module rather than JSON: Vite, Electron and `node --test` all import
-    // it the same way, with no import attributes to remember.
+    let totalMs = 0;
+    let totalBytes = 0;
+    const ordered = {};
+    for (const line of LINES) {
+      const clip = clips[line.id];
+      if (!clip) continue;
+      ordered[line.id] = clip;
+      totalMs += clip.ms;
+      totalBytes += clip.bytes;
+    }
+    // A plain object, not JSON.parse of a file: the bundler treats it
+    // like any other module, with no import attributes to remember.
     const data = {
       engine: 'Kokoro-82M v1.0 (Apache-2.0), q8 ONNX, CPU',
       generated: new Date().toISOString().slice(0, 10),
@@ -152,12 +131,18 @@ async function main() {
   let made = 0;
   for (const { line, hash, file } of stale) {
     const wav = new URL(`${line.id}.wav`, TMP);
+    // `URL.pathname` is `/D:/…` on Windows, and resolving that produces
+    // `D:\D:\…`: the first Windows bake died on exactly that and, because the
+    // step is best-effort, shipped a package with no clips at all. Convert the
+    // file URL to a native path instead of reading its pathname.
+    const wavPath = fileURLToPath(wav);
     const started = Date.now();
     const audio = await model.generate(line.text, { voice: VOICES[line.voice] ?? VOICES.pip });
-    await audio.save(wav.pathname);
+    await audio.save(wavPath);
     const out = new URL(file, OUT_DIR);
-    encode(wav.pathname, out.pathname);
-    rmSync(wav.pathname, { force: true });
+    const outPath = fileURLToPath(out);
+    encode(wavPath, outPath);
+    rmSync(wavPath, { force: true });
     // Kokoro renders at 24 kHz; the encoded length is what the player needs.
     const samples = audio.audio.length;
     const ms = Math.round((samples / (audio.sampling_rate || 24000)) * 1000);
@@ -167,7 +152,7 @@ async function main() {
       ms,
       voice: line.voice,
       hash,
-      bytes: statSync(out.pathname).size,
+      bytes: statSync(outPath).size,
       text: line.text,
     };
     made++;
