@@ -8,11 +8,15 @@ Release notes for every build are generated from this file by
 `scripts/release-notes.mjs`, so a feature commit should add its entry under
 `## Unreleased` while the work is fresh.
 
-> The file was restructured at 0.2.0: the long-form 0.1.x entries remain verbatim
-> on each release page and in git history at tag `v0.1.5-beta.3`. New entries stay
-> short and player-facing.
+> The file was restructured in iteration 34 (0.1.5-beta.5): the long-form 0.1.x
+> entries remain verbatim on each release page and in git history at tag
+> `v0.1.5-beta.3`. New entries stay short and player-facing.
 
 ## Unreleased
+
+Nothing yet.
+
+## 0.1.5-beta.5 — 29 November 2026
 
 **A build you can trust, and a plan worth following.**
 
@@ -24,6 +28,8 @@ Release notes for every build are generated from this file by
   the published file and comparing its hash.
 - Nothing about the game itself changed in this update. Saves, progression and
 the seven places are exactly as they were in 0.1.5-beta.3.
+- The Android build number is now derived from the version and can never go
+  backwards, so each new APK installs straight over the last one.
 
 ## Release index
 
@@ -31,6 +37,8 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.5](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.5) | 2026-11-29 | Automated releases: every green change publishes checked, verified Windows and Android builds |
+| [0.1.5-beta.4](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.4) | 2026-11-29 | First pipeline-built release; identical game, Android build number too low — use beta.5 |
 | [0.1.5-beta.3](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.3) | 2026-11-28 | Pip speaks the next step; choices reshuffle after three misses; Android native speech and a steadier render buffer |
 | [0.1.5-beta.2](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.2) | 2026-11-28 | Android offline speech, quieter ambience, speech-aware music, sound test |
 | [0.1.5-beta.1](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.1) | 2026-11-28 | Static batching (203 → 61 draw calls), six knowledge gates, first Android APK |

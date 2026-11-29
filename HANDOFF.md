@@ -10,13 +10,20 @@ status on GitHub; older notes describe what was true when they were written.
   now owns publishing: on a green push it versions, builds Windows and Android
   from one commit, runs the full suite plus a browser boot test, publishes a
   prerelease and verifies the uploaded checksums.
-- The last hand-built release is **0.1.5-beta.3** (Windows ZIP + Android debug
-  APK). The first pipeline release follows this commit and is the proof the
-  pipeline works; check its run before trusting the process blind.
+- The pipeline is **live and observed green**: run 46216915541 published
+  **0.1.5-beta.5** (Windows ZIP 223,413,827 B, Android APK 4,404,146 B,
+  `SHA256SUMS.txt`), all six jobs passing, assets re-downloaded and verified.
+  The last hand-built release was 0.1.5-beta.3.
+- Android `versionCode` is now `10505` (derived from the version, never lower than
+  the previous build). The beta.4 APK carried code `2` — below beta.3's `3` — so
+  that one build cannot install over beta.3; use beta.5 or later.
 - **Nothing about gameplay changed** in the foundation iteration. Saves,
   progression, the seven places, 29 signs and six gates are untouched.
-- Tests: 115 passing. Bundle: 864 kB JS (239 kB gzip). Opening view: 59 draw
+- Tests: 115 passing. Bundle: 864.1 kB JS (238.9 kB gzip), 17.8 kB CSS — all
+  inside the budget enforced by `scripts/check-budget.mjs`. Opening view: 59 draw
   calls, 109,990 triangles (measured 29 Nov 2026).
+- The boot-and-play smoke test has run for real in CI: the built bundle starts in
+  Chromium, Play is pressed, and the game reaches `play` state.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session has been recorded. This is the largest unknown in the project.
 
