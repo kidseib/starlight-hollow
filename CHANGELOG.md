@@ -14,8 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-**Your adventure stays safe.**
+Nothing yet.
 
+## 0.1.5-beta.9 — 29 November 2026
+
+**Pip has a real voice, and your adventure stays safe.**
+
+- Pip now speaks in a warm, real voice made just for the game. It works with no
+  voice to install and no internet needed. Listen for the difference when you
+  press Play.
 - A phone call, the home button or a closed laptop no longer costs progress:
   the game saves exactly where you were, and the music and Pip's voice come back
   when you do.
@@ -23,6 +30,10 @@ Release notes for every build are generated from this file by
   whole adventure to another device.
 - A save that fails to write is now spotted and repaired instead of quietly
   taking the old one with it.
+
+> The published notes for beta.9 were generated from the entry above while it
+> still described only the save work; the voice library shipped in the same
+> build and is recorded here and in `docs/iterations/36-voice.md`.
 
 ## 0.1.5-beta.5 — 29 November 2026
 
@@ -45,8 +56,10 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.9](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.9) | 2026-11-29 | Pip's real baked voice ships on Windows and Android; verified saves and lifecycle |
+| [0.1.5-beta.6](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.6) | 2026-11-29 | Saves verified and repaired; save codes; backgrounding no longer costs progress |
 | [0.1.5-beta.5](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.5) | 2026-11-29 | Automated releases: every green change publishes checked, verified Windows and Android builds |
-| [0.1.5-beta.4](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.4) | 2026-11-29 | First pipeline-built release; identical game, Android build number too low — use beta.5 |
+| [0.1.5-beta.4](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.4) | 2026-11-29 | First pipeline-built release; identical game, Android build number too low — use later |
 | [0.1.5-beta.3](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.3) | 2026-11-28 | Pip speaks the next step; choices reshuffle after three misses; Android native speech and a steadier render buffer |
 | [0.1.5-beta.2](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.2) | 2026-11-28 | Android offline speech, quieter ambience, speech-aware music, sound test |
 | [0.1.5-beta.1](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.1) | 2026-11-28 | Static batching (203 → 61 draw calls), six knowledge gates, first Android APK |
