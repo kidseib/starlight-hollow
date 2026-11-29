@@ -14,6 +14,10 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+_Nothing yet. The next iteration (B-12 growth: a group-of-five crossing) adds its entry here._
+
+## 0.1.5-beta.22 — 29 November 2026
+
 **The Twin Spouts: count by twos and wake the falls.**
 
 - Five spouts sleep on the cliff above a wooden flume. Listen: two, four,
@@ -119,6 +123,7 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.22](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.22) | 2026-11-29 | The Twin Spouts: count by twos to wake five water spouts, sending a lantern boat down the flume; 564 clips |
 | [0.1.5-beta.21](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.21) | 2026-11-29 | The Hollow Word Tree: a second blending gate where three panes light one letter at a time and the door opens onto a walk-in hollow; 558 clips |
 | [0.1.5-beta.20](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.20) | 2026-11-29 | The Counting Steps: only the next number is accepted and every count raises a real stone you can walk on; 11 baked number words among 552 clips, and a smaller manifest that keeps the bundle in budget |
 | [0.1.5-beta.15](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.15) | 2026-11-29 | The Sound Arch: a child blends real phonemes into a word and the world changes; 44 spoken sounds and ten words baked (535 clips shipped) |
