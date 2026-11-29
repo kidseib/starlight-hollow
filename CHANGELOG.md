@@ -14,7 +14,17 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-_Nothing yet. The next iteration (B-11 blending) adds its entry here._
+**The Sound Arch: hear a word, then build it.**
+
+- A new arch in Letterleaf Grove is waiting for its word. Three stones each carry
+  a sound — sss, uhh, nnn. Tap them in the order you hear them, and the arch
+  paints the word into its empty sockets as it fills with light.
+- Every sound in the game can now be spoken: 44 sounds, from sss and mmm to shh
+  and ay, plus ten little words to build with them.
+- Tap a stone and it says its own sound, so you can try sounds until the word
+  comes together. A sound that is not next never takes away the ones you built.
+- Finishing the word lifts a little sky shelf that was out of reach: the place
+  changes, not just the score.
 
 ## 0.1.5-beta.14 — 29 November 2026
 

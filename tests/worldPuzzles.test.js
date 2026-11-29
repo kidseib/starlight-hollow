@@ -40,13 +40,16 @@ test.beforeEach(() => {
   });
 });
 
-test('six puzzles, one in every world, and several kinds of knowing', () => {
-  assert.equal(WORLD_PUZZLES.length, 6);
-  assert.equal(new Set(PUZZLE_IDS).size, 6);
+test('seven world challenges, at least one in every world, and several kinds', () => {
+  assert.equal(WORLD_PUZZLES.length, 7);
+  assert.equal(new Set(PUZZLE_IDS).size, 7);
   assert.deepEqual([...new Set(WORLD_PUZZLES.map((p) => p.kind))].sort(), [...PUZZLE_KINDS].sort());
   for (const zone of ZONES.filter((z) => z.kind !== 'hub')) {
-    assert.equal(puzzlesInZone(zone.id).length, 1, `${zone.id} has exactly one world challenge`);
+    assert.ok(puzzlesInZone(zone.id).length >= 1, `${zone.id} has a world challenge`);
   }
+  // The grove is the reading world, so it holds both the word gate and the
+  // Sound Arch that teaches a child to build a word out of its sounds.
+  assert.equal(puzzlesInZone('grove').length, 2, 'the grove teaches reading and blending');
   for (const puzzle of WORLD_PUZZLES) {
     const zone = ZONE_BY_ID[puzzle.zone];
     assert.ok(zone, `${puzzle.id} lives in a real zone`);
@@ -206,7 +209,7 @@ test('answering is exact, and lines are written for the puzzle in hand', () => {
     }
     assert.equal(successLine(puzzle), puzzle.success);
     assert.equal(wrongLine(puzzle), puzzle.wrong);
-    assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding/);
+    assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding|blending/);
   }
   assert.equal(isCorrect(puzzleFor('invented'), 'moss'), false);
 });

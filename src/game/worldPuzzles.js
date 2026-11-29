@@ -13,6 +13,7 @@
  */
 
 import { narrowAfter } from './progress.js';
+import { phonemeGlyph, distractorFor } from './phonics.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -45,6 +46,42 @@ export const WORLD_PUZZLES = [
     answer: 'moss',
     // The gate hides a real dell: a hedge ring with the arch as its only way in.
     pocket: { x: 42.4, z: 18.8, r: 7 },
+  },
+
+  // The Sound Arch: the blending gate (B-11). Three empty sockets wait on the
+  // arch; each sound stone carries one letter. Zap them in the order you hear
+  // them and the word paints itself into the arch, which lifts a little sky
+  // shelf into reach. Nothing is read: the child hears /sss/ /uh/ /nnn/, taps
+  // the stones that make those sounds, and the place changes. `sequence` is
+  // deliberate reuse — the shared pattern machinery already gives
+  // step-by-step progress, forgiving retries and narrowing.
+  {
+    id: 'grove-sounds',
+    zone: 'grove',
+    kind: 'blend',
+    subject: 'letters',
+    title: 'The Sound Arch',
+    at: { x: -8, z: -40 },
+    faceTo: { x: 0, z: 0 },
+    icon: '🎨',
+    word: 'sun',
+    instruction:
+      'This arch has three empty sockets. Listen: sss... uhh... nnn. Three sounds! Zap the stones in that order and the arch will paint the word for you.',
+    hint: 'Sss... uhh... nnn. That is sun! Zap the stone that says sss first, then uhh, then nnn.',
+    success: 'Sss... uhh... nnn... sun! You blended the sounds yourself, and the arch is full of light!',
+    wrong: 'That sound is not next. Listen again: sss... uhh... nnn. Try the first sound.',
+    pattern: [],
+    sequence: ['s', 'u', 'n'],
+    choices: [
+      { id: 's', glyph: phonemeGlyph('s'), at: { x: -13.4, z: -33.6 } },
+      { id: 'u', glyph: phonemeGlyph('u'), at: { x: -9.4, z: -32.4 } },
+      { id: 'n', glyph: phonemeGlyph('n'), at: { x: -5.4, z: -33.8 } },
+      { id: 'p', glyph: phonemeGlyph(distractorFor('sun')), at: { x: -2.4, z: -35.6 } },
+    ],
+    answer: 's',
+    // The reward is reachable only by the arch: it lifts a shelf once the
+    // word is built, and the shelf is where the sparkle cache sits.
+    shelf: { x: -9.6, z: -48, r: 5 },
   },
 
   // ------------------------------------------------------- Tallybrook Falls --
@@ -182,7 +219,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -303,6 +340,7 @@ export function puzzleSkill(puzzle) {
     case 'sound': return 'matching a sound to its animal';
     case 'pattern': return 'completing a pattern';
     case 'add': return 'adding two groups';
+    case 'blend': return 'blending sounds into a word';
     default: return 'problem solving';
   }
 }

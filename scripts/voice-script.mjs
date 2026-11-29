@@ -31,6 +31,7 @@ import { SHOP_ITEMS } from '../src/game/shop.js';
 import { ORNAMENTS } from '../src/game/workshop.js';
 import { CURIO_LINES, stoneFact } from '../src/game/curios.js';
 import { CALL_SITE_LINES } from '../src/voice-lines.js';
+import { PHONEMES, CVC_WORDS } from '../src/game/phonics.js';
 import {
   GIFT_LINES, GIFT_FULL, GIFT_EMPTY, BASKET_HINT, ARBOR_LINES, ARBOR_EMPTY,
   ARBOR_MAX, moonPhase,
@@ -100,8 +101,10 @@ export async function buildScript() {
 
   const maxPrice = () => Math.max(1, ...SHOP_ITEMS.map((item) => item.price ?? 0));
 
-  const add = (family, text, voice = VOICE_OF.pip) => {
-    if (!speakable(text)) return;
+  // `force` is for the phonics pack: a phoneme is spoken as "sss" and a word
+  // as "sun", both shorter than a sentence, and both must still be baked.
+  const add = (family, text, voice = VOICE_OF.pip, { force = false } = {}) => {
+    if (!force && !speakable(text)) return;
     const key = normalise(text).toLowerCase();
     if (seen.has(key)) return;
     const line = { id: `${family}-${hashOf(text)}`, text: String(text).trim(), voice, family };
@@ -215,6 +218,14 @@ export async function buildScript() {
   for (const puzzle of WORLD_PUZZLES) {
     add('travel-puzzle', `Follow Pip to ${puzzle.title}. ${puzzle.instruction}`, VOICE_OF.pip);
   }
+
+  // ---- phonics: the 44 sounds, and the words they build ----------------------
+  // B-02. Every sound is baked once in Pip's voice, from the spelling that is
+  // *said* rather than the letter's name ("sss", never "ess"). The arch zaps
+  // these by id, so the pack has to be complete even though the first gate only
+  // asks for three of them.
+  for (const sound of PHONEMES) add('phoneme', sound.say, VOICE_OF.pip, { force: true });
+  for (const word of CVC_WORDS) add('blend-word', word.word, VOICE_OF.pip, { force: true });
 
   // ---- sentences held in gameplay variables ---------------------------------
   // `scripts/voice-extras.mjs` collects the copy that is picked into a variable

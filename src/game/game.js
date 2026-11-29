@@ -38,6 +38,7 @@ import {
   dimmedChoices, successLine, wrongLine, PUZZLE_SPARKLES, PUZZLE_WAKE_RADIUS, PUZZLE_AIM_RANGE,
 } from './worldPuzzles.js';
 import { buildPuzzleSite } from '../world/puzzleArt.js';
+import { phonemeSay } from './phonics.js';
 import { HubGrowth } from '../world/growth.js';
 import { Garden } from '../world/garden.js';
 import { grottoLoot, GROTTO, growthChange } from './hubBloom.js';
@@ -2063,6 +2064,29 @@ export class Game {
         this.timers.push({ t: 2.1 + i * 0.55, fn: () => this.audio.chime(i) });
       });
     }
+    if (def.kind === 'blend' && def.sequence) this._demoSounds(def);
+  }
+
+  /**
+   * The demonstration for a blending arch: the three sounds, one after
+   * another, after Pip has finished the spoken instruction. Waiting on
+   * `voice.busy` instead of a guessed duration means the demonstration never
+   * cuts off the sentence that explains it.
+   */
+  _demoSounds(def) {
+    const sounds = (def.sequence ?? []).map((id) => phonemeSay(id)).filter(Boolean);
+    if (!sounds.length) return;
+    let tries = 0;
+    const play = () => {
+      if (this.voice.busy && (tries += 1) < 8) {
+        this.timers.push({ t: 1.3, fn: play });
+        return;
+      }
+      sounds.forEach((text, i) => {
+        this.timers.push({ t: 0.2 + i * 0.9, fn: () => this.voice.say(text, { interrupt: true }) });
+      });
+    };
+    this.timers.push({ t: 1.2, fn: play });
   }
 
   _answerPuzzle(def, site, stone) {
@@ -2087,7 +2111,11 @@ export class Game {
       const next = progress + 1;
       this.puzzleProgress.set(def.id, next);
       site.applyStep(next);
-      this.audio.chime(Math.min(4, next));
+      // A blending step is a *sound*, not a note: the arch says the phoneme
+      // the stone carries, so building the word is audible as well as visible.
+      const phoneme = def.kind === 'blend' ? phonemeSay(stone.id) : null;
+      if (phoneme) this.voice.say(phoneme, { interrupt: true });
+      else this.audio.chime(Math.min(4, next));
       stone.setState('correct');
       const thisStone = stone;
       this.timers.push({
@@ -2140,6 +2168,10 @@ export class Game {
     const epoch = (this.puzzleRetryEpoch.get(def.id) ?? 0) + 1;
     this.puzzleRetryEpoch.set(def.id, epoch);
     this.puzzleRetryLock.set(def.id, shuffle ? 1.5 : 0.8);
+    // Before the hint, the stone says the sound it carries. That is how a
+    // child explores a blending arch without reading: tap a stone, hear it.
+    const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id) : null;
+    if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();
     stone.setState('wrong');

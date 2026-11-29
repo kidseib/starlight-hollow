@@ -1097,6 +1097,9 @@ export function buildPuzzleSite(island, def) {
   if (def.kind === 'word') mechanism = buildVeilGate(island, def, accent);
   else if (def.kind === 'count') mechanism = buildCountCrossing(island, def, accent, palette);
   else if (def.kind === 'pattern') mechanism = buildPatternLift(island, def, accent);
+  // The blending arch is the pattern lift's skeleton: an arch of empty
+  // sockets that fills as each sound is earned. Same mechanics, new question.
+  else if (def.kind === 'blend') mechanism = buildPatternLift(island, def, accent);
   else if (def.kind === 'add') mechanism = buildShellGate(island, def, accent, palette);
   else mechanism = buildRunePath(island, def, accent);
 
