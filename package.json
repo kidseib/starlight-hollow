@@ -6,15 +6,19 @@
   "description": "Starlight Hollow - a first-person educational adventure for young explorers.",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
+    "predev": "node scripts/voice-script.mjs --write",
     "build": "vite build",
+    "prebuild": "node scripts/voice-script.mjs --write",
     "preview": "vite preview --host 0.0.0.0 --port 3001",
+    "pretest": "node scripts/voice-script.mjs --write",
     "test": "node --test tests/*.test.js",
+    "voice:script": "node scripts/voice-script.mjs --write",
     "test:smoke": "node scripts/smoke.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "release:version": "node scripts/version.mjs",
     "release:notes": "node scripts/release-notes.mjs",
     "build:windows": "npm run build && electron-builder --win nsis portable --x64 --publish never && node desktop/bundle.mjs",
-    "voice:bake": "node scripts/bake-voice.mjs",
+    "voice:bake": "npm run voice:script && node scripts/bake-voice.mjs",
     "voice:check": "node scripts/bake-voice.mjs --check"
   },
   "dependencies": {

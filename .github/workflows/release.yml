@@ -91,7 +91,7 @@ jobs:
 
   # 2. Everything that can be proved on a cheap runner, in one place: the whole
   #    test suite (not a subset), the production build, the size budget, and the
-  #    voice library baked from the script before the build copies it in.
+  #    voice library baked from the compiled script before the build copies it in.
   web:
     name: Tests and web build
     needs: prepare
@@ -114,12 +114,24 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-82m-q8-v1
 
+      # The spoken script is generated from the content modules, and the clips are
+      # keyed by its text, so an unchanged script is a cache hit and a changed one
+      # re-bakes only the lines that changed.
+      - name: Cache the baked voice library
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/voice
+            src/voice-clips.js
+          key: voice-clips-v2-${{ hashFiles('src/dialogue.js', 'src/content.js', 'src/game/**', 'scripts/voice-script.mjs', 'scripts/bake-voice.mjs') }}
+
       - name: Bake the voice library
         continue-on-error: true
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
+          node scripts/voice-script.mjs --write
           node scripts/bake-voice.mjs
 
       - name: Full test suite
@@ -167,8 +179,8 @@ jobs:
         run: |
           count=$(find dist/voice -name '*.ogg' 2>/dev/null | wc -l | tr -d ' ')
           echo "voice clips in the built bundle: $count"
-          if [ "$count" -lt 20 ]; then
-            echo "::warning::No voice library in this build. The game falls back to installed speech."
+          if [ "$count" -lt 380 ]; then
+            echo "::warning::This build carries $count voice clips, fewer than the ~400 in the script. The game falls back to installed speech for the rest."
           fi
 
       - name: Boot, press Play, assert the game runs
@@ -215,12 +227,21 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-82m-q8-v1
 
+      - name: Cache the baked voice library
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/voice
+            src/voice-clips.js
+          key: voice-clips-v2-${{ hashFiles('src/dialogue.js', 'src/content.js', 'src/game/**', 'scripts/voice-script.mjs', 'scripts/bake-voice.mjs') }}
+
       - name: Bake the voice library
         continue-on-error: true
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
+          node scripts/voice-script.mjs --write
           node scripts/bake-voice.mjs
 
       - run: npm run build
@@ -270,12 +291,21 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-82m-q8-v1
 
+      - name: Cache the baked voice library
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/voice
+            src/voice-clips.js
+          key: voice-clips-v2-${{ hashFiles('src/dialogue.js', 'src/content.js', 'src/game/**', 'scripts/voice-script.mjs', 'scripts/bake-voice.mjs') }}
+
       - name: Bake the voice library
         continue-on-error: true
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
+          node scripts/voice-script.mjs --write
           node scripts/bake-voice.mjs
 
       - name: Build portable, installer and ZIP
