@@ -6,7 +6,11 @@ Child-visible changes, newest first. Development detail lives in
 
 Release notes for every build are generated from this file by
 `scripts/release-notes.mjs`, so a feature commit should add its entry under
-`## Unreleased` while the work is fresh.
+`## Unreleased
+
+_Nothing yet. The next iteration (B-02 growth: a second blending gate) adds its entry here._
+
+## 0.1.5-beta.20 — 29 November 2026` while the work is fresh.
 
 > The file was restructured in iteration 34 (0.1.5-beta.5): the long-form 0.1.x
 > entries remain verbatim on each release page and in git history at tag
@@ -96,6 +100,7 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.20](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.20) | 2026-11-29 | The Counting Steps: only the next number is accepted and every count raises a real stone you can walk on; 11 baked number words among 552 clips, and a smaller manifest that keeps the bundle in budget |
 | [0.1.5-beta.15](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.15) | 2026-11-29 | The Sound Arch: a child blends real phonemes into a word and the world changes; 44 spoken sounds and ten words baked (535 clips shipped) |
 | [0.1.5-beta.14](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.14) | 2026-11-29 | Every spoken line in the game is a baked clip, on Windows and Android: 476 clips, 76 of them call-site lines that used to fall back to the device voice |
 | [0.1.5-beta.13](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.13) | 2026-11-29 | Voice library coverage, superseded by beta.14 |
