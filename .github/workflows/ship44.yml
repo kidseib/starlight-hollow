@@ -1,0 +1,32 @@
+name: Ship iteration 44
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the iteration 44 patches
+        run: python3 patches/44a.py && python3 patches/44b.py && python3 patches/44c.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:budget
+      - name: Commit the code and remove the patch scripts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f patches/44a.py patches/44b.py patches/44c.py
+          git add -A
+          git commit -m "feat(iteration 44): merge the hub growth and add The Twenty Steps [skip release]"
+          git push
