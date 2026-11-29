@@ -33,6 +33,11 @@ try {
 const url = process.argv[2] || process.env.SMOKE_URL || 'http://127.0.0.1:3001/';
 const maxDrawCalls = Number(process.env.SMOKE_MAX_DRAW_CALLS || 900);
 const settleMs = Number(process.env.SMOKE_SETTLE_MS || 6000);
+// The scene is not settled until the establishing view gives way to play;
+// that view costs ~980 calls, play ~60-880. Waiting for the count to fall
+// under this ceiling is what makes the gate deterministic, instead of
+// measuring whichever pose the camera happened to hold when Play was pressed.
+const settleCeiling = Number(process.env.SMOKE_SETTLE_CEILING || 600);
 
 // A CI container has no sound card. Chromium then logs playback failures that
 // say nothing about the game, so they are reported but do not fail the gate —
@@ -116,9 +121,9 @@ await page.waitForTimeout(Math.min(settleMs, 2000));
 const settleStart = Date.now();
 let lastCalls = -1;
 let steady = 0;
-while (Date.now() - settleStart < 20000) {
+while (Date.now() - settleStart < 25000) {
   const calls = await page.evaluate(() => window.__starlight?.renderer?.info?.render?.calls ?? 0);
-  if (calls > 0 && Math.abs(calls - lastCalls) <= 2) steady += 1;
+  if (calls > 0 && calls <= settleCeiling && Math.abs(calls - lastCalls) <= 2) steady += 1;
   else steady = 0;
   lastCalls = calls;
   if (steady >= 6) break;
