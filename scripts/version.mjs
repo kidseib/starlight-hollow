@@ -17,6 +17,8 @@
 //   --dry-run          print what would change without writing
 
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('..', import.meta.url);
 const pkgPath = new URL('package.json', ROOT);
@@ -43,6 +45,34 @@ function parse(version) {
 function format({ major, minor, patch, channel, build }) {
   const base = `${major}.${minor}.${patch}`;
   return channel ? `${base}-${channel}.${build}` : base;
+}
+
+/** Does a tag exist in this clone? */
+function tagExists(tag) {
+  try {
+    execFileSync('git', ['rev-parse', '--verify', '--quiet', `refs/tags/${tag}`], {
+      stdio: 'ignore',
+      cwd: fileURLToPath(ROOT),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Bump, but never hand back a version whose tag is already there. Cancelling a
+ * run can leave a tag behind with no release; `gh release create` would attach
+ * the next release to that tag's old commit, so the pipeline refuses it and the
+ * pipeline deadlocks on a version nobody can publish. Skipping to the first free
+ * build number keeps a cancelled run from blocking the next one.
+ */
+export function bumpPastTags(version, kind) {
+  let next = bump(version, kind);
+  if (kind !== 'prerelease') return next;
+  let guard = 0;
+  while (tagExists(`v${next}`) && (guard += 1) < 500) next = bump(next, 'prerelease');
+  return next;
 }
 
 export function bump(version, kind) {
@@ -80,33 +110,31 @@ function readGradleVersionCode() {
 function syncLock(version, dryRun) {
   const lockPath = new URL('package-lock.json', ROOT);
   if (!existsSync(lockPath)) return null;
-  const raw = readFileSync(lockPath, 'utf8');
-  const lock = JSON.parse(raw);
-  let changed = false;
-  if (lock.version !== version) { lock.version = version; changed = true; }
-  if (lock.packages?.[''] && lock.packages[''].version !== version) {
-    lock.packages[''].version = version;
-    changed = true;
-  }
-  if (!changed) return { changed: false, path: 'package-lock.json' };
+  const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
+  const previous = lock.version;
+  lock.version = version;
+  if (lock.packages && lock.packages['']) lock.packages[''].version = version;
   if (!dryRun) writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
-  return { changed: true, path: 'package-lock.json' };
+  return { previous, version };
 }
 
+/** versionName/versionCode in the Android project, so the APK matches the tag. */
 function syncGradle(version, versionCode, dryRun) {
   if (!existsSync(gradlePath)) return null;
-  const before = readFileSync(gradlePath, 'utf8');
-  let after = before.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
-  after = after.replace(/versionName\s+"[^"]*"/, `versionName "${version}"`);
-  if (after === before) return { changed: false, path: 'android/app/build.gradle' };
-  if (!dryRun) writeFileSync(gradlePath, after);
-  return { changed: true, path: 'android/app/build.gradle' };
+  const source = readFileSync(gradlePath, 'utf8');
+  const before = /versionName\s+"([^"]+)"/.exec(source)?.[1] ?? null;
+  const updated = source
+    .replace(/versionName\s+"[^"]+"/, `versionName "${version}"`)
+    .replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
+  if (!dryRun) writeFileSync(gradlePath, updated);
+  return { previous: before, version };
 }
 
-function setVersion(version, requestedCode, { dryRun = false } = {}) {
+/** Write the version everywhere it is advertised. */
+export function setVersion(version, versionCode = null, { dryRun = false } = {}) {
   parse(version);
   const previousCode = readGradleVersionCode();
-  const versionCode = Math.max(
+  const code = Math.max(
     Number.isFinite(requestedCode) ? requestedCode : defaultVersionCode(version),
     (previousCode ?? 0) + 1,
   );
@@ -152,7 +180,7 @@ try {
     emit({ version, versionCode: defaultVersionCode(version) }, has('github-output'));
   } else if (command === 'bump') {
     const kind = argv[1] ?? 'prerelease';
-    const next = bump(readVersion(), kind);
+    const next = bumpPastTags(readVersion(), kind);
     const requested = flag('version-code');
     const result = setVersion(next, requested == null ? null : Number(requested), { dryRun: has('dry-run') });
     emit(result, has('github-output'));
