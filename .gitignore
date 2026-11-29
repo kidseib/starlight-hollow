@@ -6,3 +6,6 @@ windows-build/
 artifacts/Starlight-Hollow-Windows-x64.zip
 
 .toolchains/
+
+# Baked voice clips are generated, never committed.
+public/voice/

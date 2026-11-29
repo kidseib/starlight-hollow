@@ -13,7 +13,9 @@
     "check:budget": "node scripts/check-budget.mjs",
     "release:version": "node scripts/version.mjs",
     "release:notes": "node scripts/release-notes.mjs",
-    "build:windows": "npm run build && electron-builder --win nsis portable --x64 --publish never && node desktop/bundle.mjs"
+    "build:windows": "npm run build && electron-builder --win nsis portable --x64 --publish never && node desktop/bundle.mjs",
+    "voice:bake": "node scripts/bake-voice.mjs",
+    "voice:check": "node scripts/bake-voice.mjs --check"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
