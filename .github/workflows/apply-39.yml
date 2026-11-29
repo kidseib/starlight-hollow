@@ -23,7 +23,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Apply the iteration 39 edits
-        run: node patches/apply-39.mjs
+        run: node patches/apply-39a.mjs && node patches/apply-39b.mjs
       - name: Full suite must pass before anything is committed
         run: npm test
       - name: Build must pass before anything is committed
