@@ -1,6 +1,6 @@
 # Iteration 34 — foundation, tooling and truth
 
-Date: 29 November 2026 · Build: 0.1.5-beta.3 → first pipeline release
+Date: 29 November 2026 · Build: 0.1.5-beta.3 → 0.1.5-beta.5
 
 ## What this iteration was for
 
@@ -40,17 +40,49 @@ rendering changes.
 | Bundle budget | JS 864.1 kB raw / 238.9 kB gzip; CSS 17.8 / 5.0 — within budget |
 | `actionlint` on `release.yml` | clean |
 | YAML parse | 6 jobs, outputs correct |
-| `version.mjs bump --dry-run` | 0.1.5-beta.3 → 0.1.5-beta.4, tag and versionCode correct |
+| `version.mjs bump --dry-run` | 0.1.5-beta.4 → 0.1.5-beta.5, tag `v0.1.5-beta.5`, versionCode 10505 |
 | `release-notes.mjs` | renders downloads, provenance and the not-verified block |
 | Game boot (cloud browser, production build) | reached `play`, zone `meadow`, goal "Choose a glowing arch", 59 draw calls, 109,990 triangles, no console errors |
 
+## The pipeline, proved
+
+Two live runs, on the real repository:
+
+| Run | Commit | Jobs | Published |
+|---|---|---|---|
+| [46216303090](https://github.com/kidseib/starlight-hollow/actions/runs/46216303090) | `61fd5f0` | 6/6 green | `v0.1.5-beta.4` (prerelease) |
+| [46216915541](https://github.com/kidseib/starlight-hollow/actions/runs/46216915541) | `5dcea49` | 6/6 green | `v0.1.5-beta.5` (prerelease) |
+
+What beta.5 demonstrates, checked after the fact from outside CI:
+
+- `Decide version` bumped `0.1.5-beta.4` → `0.1.5-beta.5`, wrote
+  `versionCode 10505`, and committed it with `[skip release]`.
+- `Tests and web build` (115 tests, build, budget), `Boot and play smoke test`
+  (Chromium, pressed Play, reached `play`), `Android APK` and `Windows package`
+  all passed on that same commit.
+- `Publish` created tag `v0.1.5-beta.5` as a **prerelease**, attached the APK
+  (4,404,146 B), the Windows ZIP (223,413,827 B) and `SHA256SUMS.txt`, then
+  re-downloaded all three and verified them.
+- Independent re-download here: both binaries match `SHA256SUMS.txt`.
+- The published APK reports `versionName 0.1.5-beta.5`, `versionCode 10505`,
+  package `com.starlighthollow.game.test` (read from its binary manifest).
+- The notes are generated from `CHANGELOG.md` and carry the
+  "Not checked by this pipeline" block.
+
+### Defect this found, and the fix
+
+The first run passed the workflow run number as `--version-code`, producing
+versionCode `2` — below the `3` already published in beta.3, so that APK would
+not install over the previous one. `scripts/version.mjs` now derives the code
+from the version and clamps it above the value in `build.gradle`; the workflow
+override is gone. Recorded in `docs/RELEASE.md` and `AGENTS.md` so it cannot
+come back.
+
 ## Not verified here
 
-- The GitHub Actions run itself: the workflow is committed and validated by
-  `actionlint`, but the first live run is the proof (see the release it creates).
-- `scripts/smoke.mjs` under Playwright on this machine: the sandbox cannot
-  install Chromium's system libraries. The same assertions were confirmed by
-  hand against the live build in the cloud browser.
+- `scripts/smoke.mjs` on *this* machine: the sandbox cannot install Chromium's
+  system libraries. It has now run for real in CI (job `Boot and play smoke
+  test`), which is the environment that matters.
 - Any physical Android or Windows playtest. Unchanged from before this iteration.
 - Audio quality, pronunciation, touch latency, thermals.
 

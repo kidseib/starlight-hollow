@@ -1,3 +1,36 @@
+# Release procedure
+
+The pipeline in `.github/workflows/release.yml` is the only supported way to
+publish a build. It exists because the previous process was manual, ran 3 of 18
+test files, could overwrite a published asset, and produced release notes that
+were not backed by a re-download.
+
+## What happens on a green push to `main`
+
+```
+prepare → web (tests, build, budget) → smoke (real browser, press Play)
+        → android (APK)  → windows (ZIP)  → publish (tag, notes, assets, verify)
+```
+
+1. **prepare** decides the next version from `package.json`, writes it into
+   `package.json`, `package-lock.json` and `android/app/build.gradle`, and
+   commits that exact source with `[skip release]` in the message so it cannot
+   recurse. It refuses to continue if the tag already exists.
+2. **web** runs the **full** suite (`npm test`), the production build and the
+   bundle budget.
+3. **smoke** installs Chromium, serves the built bundle, presses Play and fails
+   if the game does not reach `play` state with a sane renderer and no console
+   errors.
+4. **android** builds the debug APK from the same commit and renames it
+   `Starlight-Hollow-Android-<version>.apk`.
+5. **windows** builds the portable EXE, installer and ZIP, and verifies the ZIP
+   has exactly the expected entries and is CRC-clean.
+6. **publish** computes SHA-256 for every asset, writes `SHA256SUMS.txt`, builds
+   the notes from `CHANGELOG.md`, creates the tag at the build commit, publishes
+   the prerelease, **re-downloads the assets** and verifies the checksums.
+
+Nothing publishes if any earlier job fails.
+
 ### Proven runs
 
 | Run | Commit | Result |
