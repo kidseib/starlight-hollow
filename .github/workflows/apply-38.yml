@@ -1,0 +1,51 @@
+name: Apply iteration 38 edits
+
+# One-off, manual. game.js and puzzleArt.js are too large for the contents API,
+# so their edits are applied here, verified, and only then committed. Delete this
+# workflow and patches/ once the change is on main.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    name: Apply, test, commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Apply the edits
+        run: node patches/apply-38.mjs
+
+      - name: Compile the voice script and collect call sites
+        run: |
+          node scripts/voice-script.mjs --write
+          node scripts/voice-extras.mjs
+
+      - name: Full test suite
+        run: npm test
+
+      - name: Production build and budget
+        run: |
+          npm run build
+          node scripts/check-budget.mjs
+
+      - name: Commit the applied edits
+        run: |
+          git config user.name  "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat(blending): the Sound Arch, its 44 sounds and its tests"
+          git push origin HEAD:main
