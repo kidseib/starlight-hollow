@@ -97,6 +97,17 @@ if (!reached) {
     .then(() => true)
     .catch(() => false);
 }
+// The first seconds are an establishing view with the intro narration over it;
+// the scene a child plays is the one after that. Wait for the intro bubble to
+// go and the voice to fall idle (bounded), so every runner judges the same
+// phase of play instead of whichever view the camera happened to hold when
+// Play was pressed. Without this the gate samples the wide establishing view
+// (~980 draw calls) on a slow runner and normal play (~880) on a fast one.
+await page.waitForFunction(() => {
+  const bubble = document.querySelector('#bubble');
+  const idle = !(window.__starlight?.voice?.busy ?? false);
+  return idle && (!bubble || bubble.classList.contains('hidden'));
+}, null, { timeout: 45000 }).catch(() => {});
 await page.waitForTimeout(Math.min(settleMs, 2000));
 // Scenery batching finishes asynchronously; until it does, the same scene
 // costs ~980 draw calls instead of ~100. Wait for the frame cost to stop
@@ -145,7 +156,7 @@ const samples = await page.evaluate(() => new Promise((resolve) => {
     calls.push(renderer?.info?.render?.calls ?? 0);
     tris.push(renderer?.info?.render?.triangles ?? 0);
     n += 1;
-    if (n >= 60) resolve({ calls, tris });
+    if (n >= 150) resolve({ calls, tris });
     else requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
