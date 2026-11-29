@@ -1,0 +1,38 @@
+name: ship45
+
+# Temporary: applies the iteration 45 diff from compressed patches, proves it
+# with the real test suite and build, then commits and pushes. Deleted with the
+# other scaffolding once the release is out.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the iteration 45 diff
+        run: |
+          base64 -d patches/45a.patch.b64 | gunzip > /tmp/a.patch
+          base64 -d patches/45b.patch.b64 | gunzip > /tmp/b.patch
+          git apply --whitespace=nowarn /tmp/a.patch /tmp/b.patch
+          git diff --stat
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Commit and push
+        run: |
+          git config user.name 'Error.Seib'
+          git config user.email 'kidseib@gmail.com'
+          git add -A
+          git commit -m 'feat(iteration 45): the Whispering Tide Pool blends fish [skip release]'
+          git push
