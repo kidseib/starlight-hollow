@@ -153,7 +153,10 @@ async function main() {
       voice: line.voice,
       hash,
       bytes: statSync(outPath).size,
-      text: line.text,
+      // No `text` here on purpose: the manifest ships to every device, and the
+      // sentences already live in the spoken script. At 552 clips the copied
+      // text alone was ~50 kB of duplicate JavaScript, enough to break the
+      // bundle budget for no benefit. Change detection uses `hash`.
     };
     made++;
     save();
