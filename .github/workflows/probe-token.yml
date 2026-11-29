@@ -6,24 +6,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Compare creation paths
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -x
-          set +e
-          SHA=$(git rev-parse HEAD); echo "SHA=$SHA"
-          printf 'probe notes\n' > notes.md
-          gh release create "probe-a-${{ github.run_id }}" --target "$SHA" --prerelease --title probe-a --notes-file notes.md; echo "A_EXIT=$?"
-          gh release create "probe-b-${{ github.run_id }}" --target "$SHA" --draft --title probe-b --notes-file notes.md; echo "B_EXIT=$?"
-          gh release edit "probe-b-${{ github.run_id }}" --draft=false --prerelease; echo "C_EXIT=$?"
-      - name: Clean up probe releases and tags
-        if: always()
+      - name: Try the real tag ref and a control ref
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
-          gh api "/repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | select(.tag_name | test("^probe-")) | .id' | while read -r id; do gh api -X DELETE "/repos/${{ github.repository }}/releases/$id" && echo "deleted release $id"; done
-          gh api "/repos/${{ github.repository }}/git/matching-refs/tags/probe-" --jq '.[].ref' | while read -r ref; do gh api -X DELETE "/repos/${{ github.repository }}/git/$ref" && echo "deleted $ref"; done
-          echo cleanup-done
+          REPO="${{ github.repository }}"
+          gh api -X POST "/repos/$REPO/git/refs" -f ref="refs/tags/v0.1.5-beta.29" -f sha="7fe40e3c0de14fe2135ac8e58bf4c9c396cf5f29"; echo "REAL_REF_EXIT=$?"
+          gh api -X POST "/repos/$REPO/git/refs" -f ref="refs/tags/v0.1.5-beta.299" -f sha="7fe40e3c0de14fe2135ac8e58bf4c9c396cf5f29"; echo "CTRL_REF_EXIT=$?"
+          gh api -X DELETE "/repos/$REPO/git/refs/tags/v0.1.5-beta.29"; echo "DEL_REAL=$?"
+          gh api -X DELETE "/repos/$REPO/git/refs/tags/v0.1.5-beta.299"; echo "DEL_CTRL=$?"
