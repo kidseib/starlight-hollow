@@ -1,0 +1,36 @@
+name: land49fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Revert the cancelled version commit and make start instant
+        run: |
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          git revert --no-commit e7c184a
+          perl -0pi -e 's/if \(startKey\(e\)\) \{ greetFromTitle\(\); beginPlay\(\); \}/if (startKey(e)) beginPlay();/' src/main.js
+          perl -0pi -e 's/if \(padStartEdge\(titlePadPrev, buttons\)\) \{\s*greetFromTitle\(\);\s*beginPlay\(\);\s*\}/if (padStartEdge(titlePadPrev, buttons)) beginPlay();/' src/main.js
+          if grep -q "greetFromTitle(); beginPlay();" src/main.js; then echo "start path still narrates first"; exit 1; fi
+          grep -n "startKey(e)\|padStartEdge(titlePadPrev" -A1 src/main.js
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:budget
+      - name: Commit
+        run: |
+          git status --short
+          git add -A
+          git commit -m "fix(title): starting the game never gets in its own way [skip release]"
+          git push origin HEAD:main
