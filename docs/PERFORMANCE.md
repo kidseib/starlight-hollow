@@ -11,6 +11,13 @@
 > build measured 1,053 kB raw the first time the counting cairn's eleven new
 > lines were in it — 3 kB over the old ceiling. Gzip measured 274 kB of its
 > unchanged 300 kB. The ceiling moves with the measured manifest, not silently.
+>
+> Iteration 53 measured the beta.43 CI build at **1,131,158 B raw / 301,137 B
+> gzip** with The Broken Span and 633 clips: 4,758 B over the old 1,126,400 B raw
+> ceiling, while gzip stayed 6,063 B inside its unchanged 307,200 B ceiling. The
+> raw ceiling moved to **1,110 kB (1,136,640 B)** in the same commit as the
+> measurement; gzip did not move. The added bridge code and nine clip entries
+> account for the growth; no unrelated dependency was added.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
@@ -22,7 +29,7 @@ date.
 |---|---|---|
 | Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
 | Triangles, opening view | ≤ 140,000 | review |
-| JS bundle (raw / gzip) | 1,100 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
+| JS bundle (raw / gzip) | 1,110 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
 | CSS (raw / gzip) | 60 kB / 20 kB | same |
 | Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |
 | Android frames in budget | ≥ 95% | same |
