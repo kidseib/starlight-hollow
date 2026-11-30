@@ -1,0 +1,34 @@
+name: Correct iteration 49 cleanup note
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Correct the cleanup list
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'docs/iterations/49-guided-title.md'
+          s = io.open(p, encoding='utf-8').read()
+          old = "Removed from `main` after publishing: `.github/workflows/land49.yml`,\n`.github/workflows/land49fix.yml` and `patches/p49_00..04`. Only `release.yml`\nand `append-devlog.yml` remain."
+          new = "Removed from `main` after publishing: `.github/workflows/land49.yml`,\n`.github/workflows/land49fix.yml`, `.github/workflows/land49css.yml`,\n`.github/workflows/land49css2.yml` and `.github/workflows/land49docs.yml`, plus\n`patches/d49_00`…`d49_04` and the stale `patches/p49css`. Only `release.yml`\nand `append-devlog.yml` remain."
+          assert old in s
+          io.open(p, 'w', encoding='utf-8').write(s.replace(old, new))
+          PY
+          git diff --stat
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/iterations/49-guided-title.md
+          git commit -m "docs: correct iteration 49 cleanup list [skip release]"
+          git push
