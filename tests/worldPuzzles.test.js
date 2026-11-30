@@ -40,9 +40,9 @@ test.beforeEach(() => {
   });
 });
 
-test('fourteen world challenges, at least one in every world, and several kinds', () => {
-  assert.equal(WORLD_PUZZLES.length, 14);
-  assert.equal(new Set(PUZZLE_IDS).size, 14);
+test('fifteen world challenges, at least one in every world, and several kinds', () => {
+  assert.equal(WORLD_PUZZLES.length, 15);
+  assert.equal(new Set(PUZZLE_IDS).size, 15);
   assert.deepEqual([...new Set(WORLD_PUZZLES.map((p) => p.kind))].sort(), [...PUZZLE_KINDS].sort());
   for (const zone of ZONES.filter((z) => z.kind !== 'hub')) {
     assert.ok(puzzlesInZone(zone.id).length >= 1, `${zone.id} has a world challenge`);
@@ -51,6 +51,7 @@ test('fourteen world challenges, at least one in every world, and several kinds'
   // Sound Arch that teaches a child to build a word out of its sounds.
   assert.equal(puzzlesInZone('grove').length, 2, 'the grove teaches reading and blending');
   assert.equal(puzzlesInZone('cove').length, 2, 'the cove adds a third blending word by the sea');
+  assert.equal(puzzlesInZone('peaks').length, 2, 'the peaks hold the pattern lift and the measure bridge');
   // The falls is the number world: the counting gate, the crossing, the teens
   // crossing to twenty, skip counting and groups of five.
   assert.equal(puzzlesInZone('falls').length, 6, 'the falls teaches counting, crossing, teens to twenty, skip counting, groups of five and choosing the next number');

@@ -12,6 +12,34 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.43 — 30 November 2026
+
+**A bridge that asks you to measure.**
+
+- The Broken Span in Pattern Peaks has two gaps. The near gap is three glowing
+  steps wide; the far gap is five. Three loose planks carry two, three and five
+  painted footprints, so the length is a picture a child can count, not a label
+  to read.
+- Zap the matching plank and that span becomes a real walkable bridge. A wrong
+  plank never removes a span that already fits; the first plank stays seated
+  while the remaining stones re-arm for the far gap. Three misses narrow the
+  choices instead of shuffling a finished span back into the pile.
+- Every plank names its length when tapped, every seated plank is heard landing,
+  and Pip's demonstration pulses the glowing rungs before asking for the first
+  measurement. The same aim-and-zap path works with mouse, tap, arrow keys plus
+  Enter/Space, and a controller's d-pad/stick plus A or RT.
+- **Found while playing:** the first version of the bridge sat flush with the
+  ground and read as a flat dock; it also left a half-step seam between the near
+  bank and the first plank that dropped a child into the finished crossing. The
+  banks and spans now rise above a framed black ravine, the near bank overlaps
+  the plank, and the far lookout has moved out of the walking line.
+- The seated-plank line now also updates the caption instead of leaving the old
+  objective on screen while Pip speaks. The four-chip HUD, saves, progression,
+  offline play and no-reading input stay exactly as they were.
+- Nine new lines are baked through the same bundled Kokoro voice; the library is
+  now 633 clips. Each plank length and each spoken instruction is one clip, so a
+  slow zap cannot scramble a sentence.
+
 ## 0.1.5-beta.42 — 30 November 2026
 
 **A purchase now needs counting.**

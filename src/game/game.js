@@ -52,6 +52,7 @@ import {
 import { buildPuzzleSite } from '../world/puzzleArt.js';
 import { phonemeSay } from './phonics.js';
 import { countWord } from './numbers.js';
+import { plankLine } from './measure.js';
 import { HubGrowth } from '../world/growth.js';
 import { Garden } from '../world/garden.js';
 import { grottoLoot, GROTTO, growthChange } from './hubBloom.js';
@@ -2263,6 +2264,37 @@ export class Game {
     // child hears sixteen…twenty before choosing. The blend arch does the same
     // with its phonemes, and never before Pip has finished the explaining line.
     if (['blend', 'crossing', 'skip', 'groups', 'next'].includes(def.kind) && def.sequence) this._demoSounds(def);
+    if (def.kind === 'measure') this._demoMeasure(def, site);
+  }
+
+  /**
+   * B-17's demonstration: speak the instruction, then light the step stones in
+   * each gap, one at a time. The child sees three steps and five steps before
+   * touching a plank, and the chimes arrive only after Pip has stopped talking.
+   */
+  _demoMeasure(def, site) {
+    let tries = 0;
+    const play = () => {
+      if (this.voice.busy && (tries += 1) < 10) {
+        this.timers.push({ t: 1.1, fn: play });
+        return;
+      }
+      let i = 0;
+      for (const gap of def.gapSteps ?? []) {
+        for (let s = 0; s < gap; s += 1) {
+          const index = i;
+          this.timers.push({
+            t: 0.15 + index * 0.28,
+            fn: () => {
+              site.pulseGap?.(index);
+              this.audio.chime(index % 5);
+            },
+          });
+          i += 1;
+        }
+      }
+    };
+    this.timers.push({ t: 1.1, fn: play });
   }
 
   /**
@@ -2315,6 +2347,16 @@ export class Game {
       if (said) this.voice.say(said, { interrupt: true });
       return false;
     }
+    // A plank already seated in the bridge is a finished measurement. Tapping
+    // it again names its length without taking a retry or unseating it.
+    if (def.kind === 'measure' && stone.state === 'correct') {
+      const said = plankLine(stone.choice?.steps);
+      if (said) {
+        this.hud.showBubble(said, def.icon);
+        this.voice.say(said, { interrupt: true });
+      }
+      return false;
+    }
     if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0 || ['wrong', 'dim', 'sleep'].includes(stone.state)) return false;
     if (def.sequence?.length) return this._answerPattern(def, site, stone);
     if (isCorrect(def, stone.id)) {
@@ -2338,9 +2380,13 @@ export class Game {
       // A blending step is a *sound*, not a note: the arch says the phoneme
       // the stone carries, so building the word is audible as well as visible.
       const spoken = def.kind === 'blend' ? phonemeSay(stone.id)
-        : ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord(stone.id) : null;
-      if (spoken) this.voice.say(spoken, { interrupt: true });
-      else if (def.kind !== 'next') this.audio.chime(Math.min(4, next));
+        : ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord(stone.id)
+          : def.kind === 'measure' ? plankLine(stone.choice?.steps) : null;
+      if (spoken) {
+        this.voice.say(spoken, { interrupt: true });
+        if (def.kind === 'measure') this.hud.showBubble(spoken, def.icon);
+      } else if (def.kind !== 'next') this.audio.chime(Math.min(4, next));
+      if (def.kind === 'measure') this.audio.plank?.();
       stone.setState('correct');
       if (def.kind === 'next') {
         // The chosen stone stays lit as one step of the stair, and the cairn
@@ -2356,7 +2402,7 @@ export class Game {
             this.voice.say(round.line);
           },
         });
-      } else {
+      } else if (def.kind !== 'measure') {
         const thisStone = stone;
         this.timers.push({
           t: 0.45,
@@ -2405,14 +2451,18 @@ export class Game {
     this.puzzleMisses.set(def.id, misses);
     const round = (this.puzzleRoundMisses.get(def.id) ?? 0) + 1;
     this.puzzleRoundMisses.set(def.id, round);
-    const shuffle = round >= 3;
+    // A measure bridge keeps its seated plank where it is. Shuffling the loose
+    // planks after three misses would make a finished span look unfinished, so
+    // this puzzle narrows instead of reshuffling.
+    const shuffle = round >= 3 && def.kind !== 'measure';
     const epoch = (this.puzzleRetryEpoch.get(def.id) ?? 0) + 1;
     this.puzzleRetryEpoch.set(def.id, epoch);
     this.puzzleRetryLock.set(def.id, shuffle ? 1.5 : 0.8);
     // Before the hint, the stone says the sound it carries. That is how a
     // child explores a blending arch without reading: tap a stone, hear it.
     const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id)
-      : ['crossing', 'skip', 'groups', 'next'].includes(def.kind) ? countWord(stone.id) : null;
+      : ['crossing', 'skip', 'groups', 'next'].includes(def.kind) ? countWord(stone.id)
+        : def.kind === 'measure' ? plankLine(stone.choice?.steps) : null;
     if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();

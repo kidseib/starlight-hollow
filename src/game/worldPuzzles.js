@@ -18,6 +18,7 @@ import {
   countingOrder, distractorNumber, numberGlyph, skipOrder, skipDistractor,
   groupOrder, groupDistractor, countingRange,
 } from './numbers.js';
+import { MEASURE_GAPS, plankGlyph } from './measure.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -334,6 +335,41 @@ export const WORLD_PUZZLES = [
   },
 
   // --------------------------------------------------------- Pattern Peaks --
+  // B-17: measure bridge. The ravine needs two planks, not one guess. The near
+  // gap is three painted steps, the far gap five; three loose planks carry two,
+  // three and five marks. The first matching plank stays in the bridge and the
+  // remaining planks re-arm for the far gap, so the child measures twice.
+  {
+    id: 'peaks-bridge',
+    zone: 'peaks',
+    kind: 'measure',
+    mechanism: 'measure-bridge',
+    subject: 'numbers',
+    title: 'The Broken Span',
+    at: { x: -40, z: 4 },
+    // Face straight south down the island. The generic choice stones are built
+    // in island space rather than under the bridge's rotated art group; keeping
+    // this rotation at zero is what puts the loose planks beside the approach.
+    faceTo: { x: -40, z: 5 },
+    icon: '🌉',
+    gapSteps: MEASURE_GAPS,
+    instruction:
+      'This bridge has two broken spans. The near gap is three steps wide, and the far gap is five. Each loose plank has painted steps too. Zap the plank that is the same length as the gap in front of you.',
+    hint:
+      'Count the glowing steps across the gap, then count the step marks on each plank. The near gap is three steps and the far gap is five. Match the plank to the gap you are crossing.',
+    success:
+      'Three steps, then five! Both planks fit, and the bridge is whole. Walk across the ravine and look at the view!',
+    wrong:
+      'That plank does not match this gap. Count the steps across the gap, then count the step marks painted on the plank.',
+    sequence: ['three', 'five'],
+    choices: [
+      { id: 'two', steps: 2, glyph: plankGlyph(2), at: { x: -34, z: 9 } },
+      { id: 'three', steps: 3, glyph: plankGlyph(3), at: { x: -37, z: 12 } },
+      { id: 'five', steps: 5, glyph: plankGlyph(5), at: { x: -33, z: 13 } },
+    ],
+    answer: 'three',
+  },
+
   {
     id: 'peaks-lift',
     zone: 'peaks',
@@ -451,7 +487,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -577,6 +613,7 @@ export function puzzleSkill(puzzle) {
     case 'skip': return 'counting by twos';
     case 'groups': return 'counting in groups of five';
     case 'next': return 'counting on to the next number';
+    case 'measure': return 'counting and comparing lengths';
     default: return 'problem solving';
   }
 }

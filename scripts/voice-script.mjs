@@ -33,6 +33,7 @@ import { CURIO_LINES, stoneFact } from '../src/game/curios.js';
 import { CALL_SITE_LINES } from '../src/voice-lines.js';
 import { PHONEMES, BLEND_WORDS } from '../src/game/phonics.js';
 import { NUMBER_WORDS } from '../src/game/numbers.js';
+import { MEASURE_PLANKS, plankLine } from '../src/game/measure.js';
 import {
   GIFT_LINES, GIFT_FULL, GIFT_EMPTY, BASKET_HINT, ARBOR_LINES, ARBOR_EMPTY,
   ARBOR_MAX, moonPhase,
@@ -151,6 +152,9 @@ export async function buildScript() {
     // a question, keeps the prompt in one breath and one clip.
     for (const round of puzzle.rounds ?? []) add('puzzle-round', round.line, VOICE_OF.pip);
   }
+  // B-17: each loose plank names its own length when tapped. These are whole
+  // clauses, not stitched number words, so a slow tap cannot scramble them.
+  for (const steps of MEASURE_PLANKS) add('measure-plank', plankLine(steps), VOICE_OF.pip);
 
   // ---- secrets, gates and the hollow ---------------------------------------
   for (const secret of SECRETS) {

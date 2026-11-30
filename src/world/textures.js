@@ -242,6 +242,75 @@ function paintPicture(ctx, name, size, cx, cy) {
   else paintAnimal(ctx, name, size, cx, cy);
 }
 
+/**
+ * A pair of little painted footprints, used on B-17's planks. Length is shown
+ * by how many of these a plank carries, not by a numeral: a five-step gap and a
+ * five-step plank are the same picture.
+ */
+function drawStepMark(ctx, x, y, size = 13) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = '#fff8e4';
+  ctx.strokeStyle = 'rgba(38,49,79,0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(-size * 0.22, size * 0.16, size * 0.32, size * 0.45, -0.18, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(size * 0.24, -size * 0.18, size * 0.3, size * 0.36, 0.16, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** A loose plank with a countable row of painted steps. */
+function drawPlank(ctx, spec) {
+  const steps = Math.max(1, Math.min(9, Number(spec.steps) || 1));
+  const max = Math.max(steps, Number(spec.max) || 5);
+  // The board grows with its length, so a two-step plank is visibly shorter
+  // than a five-step plank even before a child counts the marks on it.
+  const width = 72 + (steps / max) * 144;
+  const height = 68;
+  const left = 128 - width / 2;
+  const top = 128 - height / 2;
+  ctx.save();
+  ctx.shadowColor = 'rgba(20,26,48,0.35)';
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = '#b97a43';
+  roundRect(ctx, left, top, width, height, 14);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#5a3a21';
+  ctx.stroke();
+  // A darker underside edge and a few grain strokes make it read as wood.
+  ctx.beginPath();
+  ctx.moveTo(left + 10, top + height - 8);
+  ctx.lineTo(left + width - 10, top + height - 8);
+  ctx.strokeStyle = 'rgba(72,42,22,0.5)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  for (let i = 1; i < 4; i++) {
+    const y = top + (height / 4) * i;
+    ctx.beginPath();
+    ctx.moveTo(left + 14, y);
+    ctx.bezierCurveTo(left + width * 0.35, y - 5, left + width * 0.65, y + 5, left + width - 14, y);
+    ctx.strokeStyle = 'rgba(92,51,22,0.22)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  const gap = width / (steps + 1);
+  for (let i = 0; i < steps; i++) {
+    drawStepMark(ctx, left + gap * (i + 1), 128, Math.min(15, gap * 0.24));
+  }
+  // End bands read as the cut ends of the board.
+  ctx.fillStyle = 'rgba(93,56,30,0.55)';
+  ctx.fillRect(left + 5, top + 7, 5, height - 14);
+  ctx.fillRect(left + width - 10, top + 7, 5, height - 14);
+  ctx.restore();
+}
+
 /** One horizontal line of pictures, centred on cx. */
 function drawRow(ctx, picture, count, cx, cy, size, gap) {
   const n = Math.max(1, Math.min(6, count));
@@ -376,6 +445,8 @@ export function glyphTexture(spec) {
         ctx.fillText('?', cx, 130);
       }
     }
+  } else if (kind === 'plank') {
+    drawPlank(ctx, spec);
   } else if (kind === 'mystery') {
     drawText(ctx, '?', 190, '#ffe9a8', INK, 18);
   }

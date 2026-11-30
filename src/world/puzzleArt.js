@@ -998,6 +998,274 @@ function buildCrateFerry(island, def, accent) {
   };
 }
 
+/**
+ * The Broken Span — B-17's measure bridge. Two gaps interrupt a ravine
+ * crossing; each gap carries a row of glowing steps. The loose planks carry
+ * the same painted steps, and only the matching length seats into the bridge.
+ * The first plank stays put while the remaining plank stones re-arm for the
+ * far gap, so the child measures twice. A wrong plank never removes progress.
+ */
+function buildMeasureBridge(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const oc = island.zone.origin;
+  const cos = Math.cos(base.rotation.y);
+  const sin = Math.sin(base.rotation.y);
+  const toLocal = (wx, wz) => {
+    const dx = wx - (oc.x + def.at.x);
+    const dz = wz - (oc.z + def.at.z);
+    return { lx: dx * cos - dz * sin, lz: dx * sin + dz * cos };
+  };
+  const toWorld = (lx, lz) => ({
+    x: oc.x + def.at.x + lx * cos + lz * sin,
+    z: oc.z + def.at.z - lx * sin + lz * cos,
+  });
+
+  const wood = mat(0x9d6a3f, { rough: 0.9 });
+  const woodDark = mat(0x6f4a2d, { rough: 1 });
+  const stone = mat(0x8b87aa);
+  const stoneDark = mat(0x6f6a94);
+  const glowing = mat(0xffe7b0, { emissive: accent, emissiveIntensity: 0.8, rough: 0.35 });
+
+  const staticGroup = new THREE.Group();
+  base.add(staticGroup);
+
+  // The ravine is a dark drop under the crossing. It is scenery, not a second
+  // terrain: the bridge itself is the only floor that rises above it.
+  const ravine = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.2, 11.0),
+    new THREE.MeshBasicMaterial({ color: 0x1d1830 }),
+  );
+  ravine.rotation.x = -Math.PI / 2;
+  // Above the island's ground, so the drop is visible instead of buried in
+  // the purple turf. The stone banks sit higher still and frame the opening.
+  ravine.position.set(0, 0.09, -2.6);
+  staticGroup.add(ravine);
+  // Chipped side stones break the flat dark rectangle into a rocky ravine.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 5; i += 1) {
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.26 + (i % 2) * 0.1, 0), stoneDark);
+      rock.position.set(side * (2.15 + (i % 2) * 0.12), 0.22, 2.4 - i * 2.2);
+      rock.scale.set(1.25, 0.7, 1);
+      rock.rotation.y = i * 1.3 + side;
+      staticGroup.add(rock);
+    }
+    // A low broken rim catches the eye and keeps the drop from reading as a
+    // painted black rectangle on the grass.
+    for (let i = 0; i < 6; i += 1) {
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.4 + (i % 2) * 0.12, 1.25), stoneDark);
+      rim.position.set(side * 2.28, 0.26, 2.15 - i * 1.65);
+      rim.rotation.y = (i % 2 ? 0.09 : -0.07) * side;
+      staticGroup.add(rim);
+    }
+  }
+
+  // Splintered stubs at the broken edges. They make the word "broken" visible
+  // before a child can count a single step.
+  const stubs = [
+    [0, 1.55, 0.9, -0.08], [-1.1, 1.5, 1.0, 0.15],
+    [0.1, -1.45, 0.95, 0.07], [1.0, -1.5, 0.8, -0.14],
+    [-0.25, -5.85, 1.0, -0.06], [0.95, -5.9, 0.85, 0.12],
+  ];
+  for (const [x, z, length, tilt] of stubs) {
+    const stub = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.12, length), woodDark);
+    stub.position.set(x, 0.57, z);
+    stub.rotation.x = tilt;
+    stub.rotation.y = tilt * 1.8;
+    staticGroup.add(stub);
+  }
+
+  // Three stone landings: the near bank, the middle pier and the far bank.
+  // The near bank reaches the first span's lip. A half-step seam here used to
+  // let a child fall between the bank and a finished plank; overlap is cheap.
+  const nearBank = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.62, 2.5), stone);
+  nearBank.position.set(0, 0.31, 2.25);
+  staticGroup.add(nearBank);
+  const midPier = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.6, 1.4), stoneDark);
+  midPier.position.set(0, 0.3, -2.2);
+  staticGroup.add(midPier);
+  const farBank = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.62, 2.4), stone);
+  farBank.position.set(0, 0.31, -7.1);
+  staticGroup.add(farBank);
+
+  // Cut-stone lips make the two broken edges read from a distance.
+  for (const z of [1.5, -1.5, -2.9, -5.9]) {
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.16, 0.2), woodDark);
+    lip.position.set(0, 0.55, z);
+    staticGroup.add(lip);
+  }
+
+  // A low guard rail on each side, with a deliberate break over both gaps.
+  for (const side of [-1, 1]) {
+    for (const z of [2.9, 0.0, -3.9, -6.8]) {
+      if (z === 0.0 || z === -3.9) continue; // the broken spans have no rail yet
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.11, 1.15, 5), woodDark);
+      post.position.set(side * 2.05, 1.2, z);
+      staticGroup.add(post);
+    }
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.9), wood);
+    rail.position.set(side * 2.05, 1.68, 2.45);
+    staticGroup.add(rail);
+    const farRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 2.2), wood);
+    farRail.position.set(side * 2.05, 1.68, -7.0);
+    staticGroup.add(farRail);
+  }
+
+  // The five-step far side has a little lookout: two lanterns and a crystal.
+  const lanterns = [];
+  for (const side of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 2.0, 5), woodDark);
+    post.position.set(side * 2.45, 1.65, -8.0);
+    staticGroup.add(post);
+    const lamp = new THREE.Sprite(
+      new THREE.SpriteMaterial({ color: 0xffd27a, transparent: true, opacity: 0.08, depthWrite: false }),
+    );
+    lamp.scale.set(0.55, 0.55, 1);
+    lamp.position.set(side * 2.45, 2.75, -8.0);
+    base.add(lamp);
+    lanterns.push(lamp);
+  }
+  const lookout = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.44, 0),
+    mat(0xfff1c8, { emissive: 0xffd166, emissiveIntensity: 0.9, rough: 0.25 }),
+  );
+  // Off the centre line: a child walks straight off the far plank and must not
+  // find a crystal in their face at the end of the crossing.
+  lookout.position.set(1.75, 1.55, -7.7);
+  lookout.scale.setScalar(0.72);
+  base.add(lookout);
+
+  // The two loose bridge spans. They are invisible until the matching plank
+  // is chosen; their studs repeat the gap's count on the bridge itself.
+  const gaps = def.gapSteps ?? [3, 5];
+  const spanCentres = [-0.25, -4.4];
+  const spanDepths = [2.5, 3.0];
+  const spans = [];
+  for (let i = 0; i < gaps.length; i += 1) {
+    const span = new THREE.Group();
+    span.position.set(0, 0.7, spanCentres[i]);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.14, spanDepths[i]), wood);
+    span.add(deck);
+    for (const side of [-1, 1]) {
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.1, spanDepths[i]), woodDark);
+      edge.position.set(side * 1.94, 0.09, 0);
+      span.add(edge);
+    }
+    for (let s = 0; s < gaps[i]; s += 1) {
+      const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.045, 6), glowing);
+      stud.position.set(0, 0.09, (s - (gaps[i] - 1) / 2) * 0.42);
+      span.add(stud);
+    }
+    span.visible = false;
+    span.userData.grow = 1;
+    base.add(span);
+    spans.push(span);
+  }
+
+  // The glowing steps in each gap are the measuring picture: three on the
+  // near span, five on the far one. They are hidden as soon as a plank covers
+  // them, so a solved span never shows a second, contradictory length.
+  const gapMarkers = [];
+  const allMarkers = [];
+  for (let i = 0; i < gaps.length; i += 1) {
+    const marks = [];
+    for (let s = 0; s < gaps[i]; s += 1) {
+      // Glowing rungs across the dark gap. A row along the view axis would be
+      // hidden by perspective; a rung across the width is countable at a glance
+      // from the bank, and three rungs clearly differ from five.
+      // Each rung owns its glow so the demonstration can pulse one at a time.
+      const marker = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.07, 0.24), glowing.clone());
+      marker.position.set(0, 0.3, spanCentres[i] + (s - (gaps[i] - 1) / 2) * 0.62);
+      base.add(marker);
+      marks.push(marker);
+      allMarkers.push(marker);
+    }
+    gapMarkers.push(marks);
+  }
+
+  mergeStatic(staticGroup, { tag: 'measure-bridge-static' });
+
+  let progress = 0;
+  let solved = false;
+  return {
+    group: root,
+    applyStep(count) {
+      progress = Math.max(0, Math.min(gaps.length, count));
+      spans.forEach((span, i) => {
+        span.visible = i < progress;
+        if (span.visible) span.userData.grow = 0;
+      });
+      gapMarkers.forEach((marks, i) => {
+        for (const marker of marks) marker.visible = i >= progress;
+      });
+      if (progress >= gaps.length) solved = true;
+    },
+    open(animate) {
+      this.applyStep(gaps.length);
+      if (!animate) spans.forEach((span) => { span.scale.z = 1; });
+    },
+    pulseGap(index) {
+      const marker = allMarkers[index];
+      if (marker && marker.visible) {
+        marker.scale.set(1.15, 1, 1);
+        marker.material.emissiveIntensity = 2.4;
+      }
+    },
+    blockPlayer(pos) {
+      if (solved) return null;
+      const { lx, lz } = toLocal(pos.x, pos.z);
+      if (Math.abs(lx) > 2.2) return null;
+      // The first gap stops a child at the near lip; after the first plank,
+      // the second gap stops them on the middle pier. They can always walk
+      // back to the loose planks without losing the span already built.
+      const edge = progress === 0 ? 1.0 : -2.9;
+      if (lz < edge && lz > edge - 2.8) {
+        const p = toWorld(0, edge + 0.04);
+        return { x: p.x, z: p.z };
+      }
+      return null;
+    },
+    surfaceAt(wx, wz) {
+      const { lx, lz } = toLocal(wx, wz);
+      if (Math.abs(lx) > 2.2) return null;
+      if (lz <= 3.5 && lz >= 1.0) return gy + 0.64; // near bank meets the span
+      if (lz <= -1.5 && lz >= -2.9) return gy + 0.62; // middle pier
+      if (lz <= -5.9 && lz >= -8.3) return gy + 0.64; // far bank
+      if (progress >= 1 && lz < 1.0 && lz > -1.5) return gy + 0.8;
+      if (progress >= 2 && lz < -2.9 && lz > -5.9) return gy + 0.8;
+      return null;
+    },
+    update(dt, time, camera, calm) {
+      spans.forEach((span, i) => {
+        if (!span.visible) return;
+        span.userData.grow = Math.min(1, span.userData.grow + dt * 2.4);
+        const g = span.userData.grow;
+        // A small settle and a firm stop, not a floating platform.
+        span.scale.z = 0.35 + g * 0.65;
+        span.position.y = 0.7 + (1 - g) * 0.35;
+        if (i === 0 && progress === 1 && !calm) span.position.y += Math.sin(time * 1.8) * 0.008;
+      });
+      for (const [i, marker] of allMarkers.entries()) {
+        if (!marker.visible) continue;
+        marker.scale.x += (1 - marker.scale.x) * Math.min(1, dt * 7);
+        marker.scale.z = 1;
+        marker.material.emissiveIntensity += (0.8 - marker.material.emissiveIntensity) * Math.min(1, dt * 4);
+        if (!calm) marker.position.y = 0.3 + Math.sin(time * 2.2 + i) * 0.012;
+      }
+      const pulse = calm ? 0.5 : 0.5 + 0.5 * Math.sin(time * 1.5);
+      lookout.rotation.y += calm ? 0 : dt * 0.35;
+      for (const [i, lamp] of lanterns.entries()) {
+        lamp.material.opacity = progress >= gaps.length ? 0.62 + pulse * 0.2 : 0.08 + i * 0.01;
+      }
+    },
+  };
+}
+
 function buildRunePath(island, def, accent) {
   const root = new THREE.Group();
   const base = new THREE.Group();
@@ -1826,6 +2094,7 @@ export function buildPuzzleSite(island, def) {
   }
   // The counting crossing is the count gate's brook, built one stone at a
   // time: every number the child zaps raises the next sleeping stone.
+  else if (def.kind === 'measure') mechanism = buildMeasureBridge(island, def, accent);
   else if (def.kind === 'groups') mechanism = buildCrateFerry(island, def, accent);
   // The counting cairn is the choose gate: the crossings raise a run of stones,
   // this one asks which number comes after the one Pip says.
@@ -1889,6 +2158,9 @@ export function buildPuzzleSite(island, def) {
     },
     applyStep(count) {
       if (mechanism.applyStep) mechanism.applyStep(count);
+    },
+    pulseGap(index) {
+      if (mechanism.pulseGap) mechanism.pulseGap(index);
     },
     blockPlayer(pos) {
       return mechanism.blockPlayer ? mechanism.blockPlayer(pos) : null;

@@ -214,6 +214,13 @@ export class GameAudio {
     this.noise({ dur: 0.12, gain: 0.09, freq: 380, type: 'lowpass' });
   }
 
+  /** B-17: a wooden plank settling into a stone bridge. */
+  plank() {
+    this.noise({ dur: 0.18, gain: 0.1, freq: 340, type: 'lowpass' });
+    this.tone({ freq: 196, to: 147, type: 'triangle', dur: 0.16, gain: 0.09, echo: 0.12 });
+    this.tone({ freq: 294, to: 220, type: 'sine', dur: 0.1, gain: 0.045, at: 0.03 });
+  }
+
   whoosh() {
     this.noise({ dur: 0.38, gain: 0.12, freq: 1200, q: 0.7 });
   }
