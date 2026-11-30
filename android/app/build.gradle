@@ -7,7 +7,7 @@ android {
         applicationId "com.starlighthollow.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10546
+        versionCode 10547
         versionName "0.1.5-beta.43"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
