@@ -12,7 +12,7 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## 0.1.5-beta.34 — 30 November 2026
+## 0.1.5-beta.35 — 30 November 2026
 
 **The cairn that counts with you.**
 
@@ -26,6 +26,9 @@ lights and the stair is whole to climb.
 hint that counts up one at a time.
 - New spoken prompts: one sentence per round (“Sixteen. Which stone comes
 next?”), so the number and the question arrive in one breath.
+- Published as beta.35: the beta.34 pipeline run stopped at the bundle-budget
+gate (the baked clip manifest measured 1,053 kB against a 1,050 kB ceiling) and
+never published, so no beta.34 release exists.
 
 ## 0.1.5-beta.33 — 30 November 2026
 
