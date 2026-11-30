@@ -17,7 +17,7 @@ jobs:
 
       - name: Apply the verified docs patch
         run: |
-          gzip -dc .payload/docs.gz > /tmp/iter52docs.patch
+          cat .payload/docs.b64-* | sed 's/B64://g' | tr -d '\r\n' | base64 -d | gzip -dc > /tmp/iter52docs.patch
           echo "2ba3a04af05327c6a2d167864b717b4d2fbb1ac36483a9c52623c06760979767  /tmp/iter52docs.patch" | sha256sum -c -
           git apply --index /tmp/iter52docs.patch
 
