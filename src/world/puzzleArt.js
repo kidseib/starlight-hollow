@@ -1673,20 +1673,46 @@ function buildNumberCairn(island, def, accent) {
   // Five step-slabs in a spiral, one per round. They wait low and dark beside
   // the cairn and climb into a stair as the numbers are earned.
   const steps = [];
+  const baseYaw = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
   for (let i = 0; i < 5; i += 1) {
-    const a = -Math.PI * 0.62 + (i / 5) * Math.PI * 1.45;
+    // A half-turn on the open south-east side: clear of the six answer stones
+    // (they ring the cairn at 6.5) and tucked against the plinth skirt (2.51 at
+    // its widest). A full ring hid three of the five steps behind the stack.
+    const a = Math.PI * (-0.42 + (i / 4) * 0.84);
+    const reach = 3.15 - i * 0.05;
+    const lx = Math.cos(a) * reach;
+    const lz = Math.sin(a) * reach;
+    // Each step is a solid block standing on the ground under its own spot: the
+    // shelf slopes, so a flat fan buried its uphill steps. A block reads as a
+    // step a child can climb; a floating disc read as a porthole in the grass.
+    const wx = lx * Math.cos(baseYaw) + lz * Math.sin(baseYaw);
+    const wz = -lx * Math.sin(baseYaw) + lz * Math.cos(baseYaw);
+    const ground = island.heightAtLocal(def.at.x + wx, def.at.z + wz) - gy;
+    const topY = 0.62 + i * 0.46;
+    const blockH = Math.max(0.3, topY - ground);
     const holder = new THREE.Group();
-    holder.position.set(Math.cos(a) * 2.75, 0.42 + i * 0.36, Math.sin(a) * 2.55);
+    holder.position.set(lx, ground, lz);
     holder.rotation.y = -a + Math.PI / 2;
     base.add(holder);
 
-    const slabMat = mat(0x747c7c, { rough: 1 });
-    const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.2, 7), slabMat);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.02, blockH, 7), stoneWarm);
+    body.position.y = blockH / 2;
+    holder.add(body);
+
+    // A dark ink rim separates the step from the teal grass however close the
+    // child stands; the warm sandstone top reads as a step before it is earned.
+    const rimMat = mat(0x45504a, { rough: 1 });
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.1, 7), rimMat);
+    rim.position.y = blockH - 0.02;
+    holder.add(rim);
+    const slabMat = mat(0xdcc79a, { rough: 0.85 });
+    const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.9, 0.12, 7), slabMat);
+    slab.position.y = blockH + 0.05;
     holder.add(slab);
 
     const glyph = def.choices.find((choice) => choice.id === def.sequence[i]);
     const face = new THREE.Mesh(
-      new THREE.CircleGeometry(0.34, 16),
+      new THREE.CircleGeometry(0.4, 16),
       new THREE.MeshBasicMaterial(
         glyph
           ? { map: glyphTexture(glyph.glyph), transparent: true, depthWrite: false }
@@ -1694,11 +1720,11 @@ function buildNumberCairn(island, def, accent) {
       ),
     );
     face.rotation.x = -Math.PI / 2;
-    face.position.y = 0.12;
+    face.position.y = blockH + 0.12;
     face.visible = false;
     holder.add(face);
 
-    steps.push({ holder, slabMat, face, restY: holder.position.y });
+    steps.push({ holder, slabMat, rimMat, face, restY: holder.position.y });
   }
 
   // The capstone and its lantern: quiet until the count is whole.
@@ -1736,9 +1762,11 @@ function buildNumberCairn(island, def, accent) {
       for (let i = 0; i < steps.length; i += 1) {
         const on = i < lit;
         steps[i].face.visible = on;
-        steps[i].slabMat.color.set(on ? 0xc9c2a6 : 0x747c7c);
+        steps[i].slabMat.color.set(on ? 0xffe9bd : 0xdcc79a);
         steps[i].slabMat.emissive.set(on ? accent : 0x000000);
-        steps[i].slabMat.emissiveIntensity = on ? 0.35 : 0;
+        steps[i].slabMat.emissiveIntensity = on ? 0.5 : 0;
+        steps[i].rimMat.emissive.set(on ? accent : 0x000000);
+        steps[i].rimMat.emissiveIntensity = on ? 0.18 : 0;
       }
     },
     open(animate) {
@@ -1751,10 +1779,10 @@ function buildNumberCairn(island, def, accent) {
       rise += (target - rise) * Math.min(1, dt * 2.2);
       for (let i = 0; i < steps.length; i += 1) {
         const s = steps[i];
-        const lift = i < lit ? 0.16 * (0.45 + rise * 0.55) : 0;
-        s.holder.position.y = s.restY + lift
-          + (calm ? 0 : Math.sin(time * 1.5 + i) * 0.02);
-        s.holder.rotation.y += dt * (i < lit ? 0.35 : 0.05);
+        // A step is a block of stone, not a floating disc: it stays put and
+        // only settles on its ground when it is earned.
+        const lift = i < lit ? 0.12 * (0.45 + rise * 0.55) : 0;
+        s.holder.position.y = s.restY + lift;
       }
       cap.position.y = capY + 0.5 + (opened && !calm ? Math.sin(time * 1.7) * 0.08 : 0);
       lantern.material.opacity = opened

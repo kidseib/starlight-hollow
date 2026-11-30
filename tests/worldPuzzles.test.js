@@ -107,8 +107,8 @@ test('the pattern lift asks for the next shapes in order, and never loses a step
   assert.equal(patternComplete(lift, 3), true);
 
   // The row on the arch really does continue into the answer.
-  const row = lift.pattern.map((g) => g.text);
-  assert.deepEqual(row, ['🌙', '⭐', '🌙', '⭐', '🌙']);
+  const row = lift.pattern.map((g) => g.picture);
+  assert.deepEqual(row, ['moon', 'star', 'moon', 'star', 'moon']);
   assert.deepEqual(lift.sequence, ['star', 'moon', 'star']);
 
   // Narrowing only ever removes shapes that are not needed by the rest of the

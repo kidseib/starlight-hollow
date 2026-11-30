@@ -57,9 +57,16 @@ test('animal picture pads are painted, not borrowed', () => {
   // the memory pads are drawn by `animalArt.js` and share one look everywhere.
   const puzzles = read('src/game/worldPuzzles.js');
   const pictures = [...puzzles.matchAll(/kind: 'picture', picture: '([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual(pictures, ['frog', 'bird', 'owl'], 'the listening path asks with painted friends');
+  const animals = ['frog', 'bird', 'owl', 'dog', 'cat', 'bee', 'butterfly', 'ladybug', 'fish', 'turtle', 'crab'];
+  assert.deepEqual(
+    pictures.filter((name) => animals.includes(name)),
+    ['frog', 'bird', 'owl'],
+    'the listening path asks with painted friends'
+  );
   const art = read('src/world/animalArt.js');
-  for (const name of pictures) assert.ok(art.includes(`function ${name}(ctx)`), `${name} has a painter`);
+  for (const name of pictures.filter((n) => animals.includes(n))) {
+    assert.ok(art.includes(`function ${name}(ctx)`), `${name} has a painter`);
+  }
 });
 
 test('the hub garden merges each posy cluster instead of drawing every petal', () => {

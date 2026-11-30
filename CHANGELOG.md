@@ -12,6 +12,24 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Unreleased
+
+**Every picture on every pad is painted by hand.**
+
+- The moon, sun, leaf, hat, sock and watching eyes now come from the game's own
+brush, like the animals before them. So do the star, flower, apple, strawberry,
+wave, ball, palette, sparkle, balance and number tiles. No pad in the game
+borrows the platform emoji font any more: the same moon appears on Windows,
+Android and the web.
+- Counting groups are painted too. Three fish, five ladybugs, seven crabs are
+drawn one by one, so a child counts the same picture she can see and name.
+- The Counting Cairn's spiral stair is rebuilt as five solid stone steps with
+warm sandstone tops and dark edges. They stand on the grass beside the cairn
+instead of sinking into it, so the stair reads from the approach and can be
+climbed.
+- Every new picture keeps an ink outline and one bright accent, so it holds up at
+pad distance on a phone in daylight as well as on a desktop.
+
 ## 0.1.5-beta.36 — 30 November 2026
 
 **The animals are painted by hand.**

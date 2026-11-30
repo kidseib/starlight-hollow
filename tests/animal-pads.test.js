@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { ANIMAL_PICTURES, hasAnimalPicture, paintAnimal } from '../src/world/animalArt.js';
+import { hasIconPicture } from '../src/world/iconArt.js';
 import { WORLD_PUZZLES } from '../src/game/worldPuzzles.js';
 import { ZONES } from '../src/content.js';
 
@@ -30,7 +31,7 @@ test('every animal picture a pad asks for is painted', () => {
     ...pictureGlyphs(read('src/game/worldPuzzles.js')),
   ];
   assert.ok(used.length >= 14, `picture pads exist (${used.length})`);
-  for (const name of used) assert.ok(hasAnimalPicture(name), `${name} is a known animal`);
+  for (const name of used) assert.ok(hasAnimalPicture(name) || hasIconPicture(name), `${name} is painted`);
 });
 
 test('no animal pad borrows the platform emoji font any more', () => {
@@ -51,7 +52,7 @@ test('the animal pads in the live data are the painted ones, with stable keys', 
     }
     for (const pad of station.pads.filter((p) => p.kind === 'picture')) {
       assert.ok(pad.key, `${station.id}: every picture pad carries its key`);
-      assert.ok(hasAnimalPicture(pad.picture), `${station.id}: ${pad.picture} is painted`);
+      assert.ok(hasAnimalPicture(pad.picture) || hasIconPicture(pad.picture), `${station.id}: ${pad.picture} is painted`);
     }
   }
   const listening = WORLD_PUZZLES.find((p) => p.kind === 'sound');
@@ -113,13 +114,13 @@ test('the painter draws every animal without needing a real canvas', () => {
 
 test('picture pads are textured by the painter, not by emoji text', () => {
   const textures = read('src/world/textures.js');
-  assert.ok(/import \{ paintAnimal \} from '\.\/animalArt\.js'/.test(textures), 'textures imports the painter');
+  assert.ok(/import \{ paintAnimal, hasAnimalPicture \} from '\.\/animalArt\.js'/.test(textures), 'textures imports the animal painter');
   assert.ok(
-    /kind === 'picture'[\s\S]{0,260}paintAnimal\(ctx, spec\.picture/.test(textures),
-    'the picture branch paints the animal'
+    /kind === 'picture'[\s\S]{0,420}paintPicture\(ctx, spec\.picture/.test(textures),
+    'the picture branch paints through the picture chooser'
   );
   assert.ok(
-    !/kind === 'picture'[\s\S]{0,260}drawEmoji/.test(textures),
+    !/kind === 'picture'[\s\S]{0,420}drawEmoji/.test(textures),
     'the picture branch does not fall back to emoji'
   );
 });

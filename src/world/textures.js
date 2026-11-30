@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { paintAnimal } from './animalArt.js';
+import { paintAnimal, hasAnimalPicture } from './animalArt.js';
+import { paintIcon, hasIconPicture } from './iconArt.js';
 
 const FONT = "'Fredoka Variable', 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif";
 const INK = '#26314f';
@@ -230,28 +231,39 @@ function drawOperator(ctx, kind, x, y, size) {
   ctx.restore();
 }
 
-/** One horizontal line of emoji, centred on cx. */
-function drawRow(ctx, emoji, count, cx, cy, size, gap) {
+/**
+ * Paint one named picture: an animal friend or one of the small icons (moon,
+ * sock, berry...). Every picture pad goes through here so no pad depends on the
+ * platform emoji font.
+ */
+function paintPicture(ctx, name, size, cx, cy) {
+  if (hasAnimalPicture(name)) paintAnimal(ctx, name, size, cx, cy);
+  else if (hasIconPicture(name)) paintIcon(ctx, name, size, cx, cy);
+  else paintAnimal(ctx, name, size, cx, cy);
+}
+
+/** One horizontal line of pictures, centred on cx. */
+function drawRow(ctx, picture, count, cx, cy, size, gap) {
   const n = Math.max(1, Math.min(6, count));
   const total = n * size + (n - 1) * gap;
   for (let i = 0; i < n; i++) {
-    drawEmoji(ctx, emoji, cx - total / 2 + size / 2 + i * (size + gap), cy, size);
+    paintPicture(ctx, picture, size, cx - total / 2 + size / 2 + i * (size + gap), cy);
   }
 }
 
-/** A vertical stack of emoji, centred on cy. */
-function drawColumn(ctx, emoji, count, cx, cy, size, maxSize) {
+/** A vertical stack of pictures, centred on cy. */
+function drawColumn(ctx, picture, count, cx, cy, size, maxSize) {
   const n = Math.max(1, Math.min(5, count));
   const s = Math.min(maxSize, size * (n <= 2 ? 1 : n === 3 ? 0.82 : 0.7));
   const gap = 4;
   const total = n * s + (n - 1) * gap;
   for (let i = 0; i < n; i++) {
-    drawEmoji(ctx, emoji, cx, cy - total / 2 + s / 2 + i * (s + gap), s);
+    paintPicture(ctx, picture, s, cx, cy - total / 2 + s / 2 + i * (s + gap));
   }
 }
 
-/** A tidy grid of emoji inside a box, used for counting groups. */
-function drawGrid(ctx, emoji, count, box) {
+/** A tidy grid of painted pictures inside a box, used for counting groups. */
+function drawGrid(ctx, picture, count, box) {
   const n = Math.max(1, Math.min(9, count));
   const cols = Math.min(3, n);
   const rows = Math.ceil(n / cols);
@@ -264,7 +276,7 @@ function drawGrid(ctx, emoji, count, box) {
     const inRow = Math.min(cols, n - r * cols);
     const x = box.x + box.w / 2 + (c - (inRow - 1) / 2) * cellW;
     const y = box.y + box.h / 2 + (r - (rows - 1) / 2) * cellH;
-    drawEmoji(ctx, emoji, x, y, size);
+    paintPicture(ctx, picture, size, x, y);
   }
 }
 
@@ -303,30 +315,31 @@ export function glyphTexture(spec) {
   } else if (kind === 'shape') {
     drawShape(ctx, spec.shape, spec.color || '#ffd166');
   } else if (kind === 'picture') {
-    // Animal friends are painted by the world's own brush, never borrowed from
-    // the platform emoji font, so every platform sees the same character.
+    // Every picture a pad asks for is painted by the world's own brush, never
+    // borrowed from the platform emoji font, so every platform sees the same
+    // character.
     drawPlate(ctx);
-    paintAnimal(ctx, spec.picture, 150, 128, 134);
+    paintPicture(ctx, spec.picture, 150, 128, 134);
   } else if (kind === 'icon') {
-    // A few non-animal pictures still use the platform font until their own
-    // painter lands; the animal pads no longer do.
+    // Kept for world portal markers, which are scenery rather than pads. Pads
+    // never use this branch any more.
     drawPlate(ctx);
     drawEmoji(ctx, spec.text, 128, 134, 148);
   } else if (kind === 'group') {
     // A countable group of one thing: how many ladybugs are there?
     drawPlate(ctx);
-    drawGrid(ctx, spec.emoji ?? spec.text ?? '⭐', spec.count ?? 1, { x: 18, y: 26, w: 220, h: 200 });
+    drawGrid(ctx, spec.picture, spec.count ?? 1, { x: 18, y: 26, w: 220, h: 200 });
   } else if (kind === 'sum') {
     drawPlate(ctx);
-    drawColumn(ctx, spec.emoji, spec.a, 56, 128, 56, 62);
+    drawColumn(ctx, spec.picture, spec.a, 56, 128, 56, 62);
     drawOperator(ctx, '+', 128, 128, 66);
-    drawColumn(ctx, spec.emoji, spec.b, 202, 128, 54, 44);
+    drawColumn(ctx, spec.picture, spec.b, 202, 128, 54, 44);
   } else if (kind === 'take') {
     drawPlate(ctx);
     const topSize = Math.min(40, 214 / Math.max(1, spec.from));
-    drawRow(ctx, spec.emoji, spec.from, 128, 62, topSize, 4);
+    drawRow(ctx, spec.picture, spec.from, 128, 62, topSize, 4);
     drawOperator(ctx, '-', 62, 176, 96);
-    drawRow(ctx, spec.emoji, spec.take, 162, 176, 40, 4);
+    drawRow(ctx, spec.picture, spec.take, 162, 176, 40, 4);
   } else if (kind === 'seq') {
     // Sign for "what comes next": a few tiles and one empty slot.
     drawPlate(ctx);
@@ -347,7 +360,7 @@ export function glyphTexture(spec) {
       if (i < items.length) {
         const item = items[i];
         if (item.kind === 'shape') drawShape(ctx, item.shape, item.color || '#ffd166', cx, 128, 21);
-        else drawEmoji(ctx, item.text, cx, 128, 40);
+        else paintPicture(ctx, item.picture, 54, cx, 128);
       } else {
         ctx.beginPath();
         roundRect(ctx, cx - w / 2 + 3, top + 3, w - 6, w - 6, 12);
