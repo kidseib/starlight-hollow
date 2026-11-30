@@ -51,11 +51,18 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   (beta.34 never existed: its run stopped at the bundle-budget gate, which then
   moved to a measured 1,100 kB).
 
+- Iteration 47: every animal picture pad painted by the game's own brush (eleven
+  animals, a new `picture` glyph kind, no emoji font in any animal pad); teen
+  numerals lose their counting dots; the Cairn moved onto flat ground with its
+  six stones fanned around it. 754/758 draw calls (146 under 900), 181 tests,
+  604 clips, bundle 1060.8 kB raw / 283.7 kB gzip; beta.36 published.
+
 ## Now — M4 mechanic families
 
-1. **B-09 remainder**: paint the rest of the animal picture pads through the
-   shape painter, so the last pad quizzes read as a picture rather than an
-   emoji on a slab. The named next task in `HANDOFF.md`.
+1. **B-09 tail**: the animal half is painted (iteration 47). What remains are
+   the non-animal icons — moon, sun, leaf, hat, sock, eyes — and the counting
+   groups, plus the cairn stair's contrast at close range. The named next task
+   in `HANDOFF.md`.
 
 ## Now — M1 stability and device truth
 
@@ -82,9 +89,10 @@ and their acceptance criteria live in `PLAN.md`; item detail in
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 575 clips.** The Crate Ferry lines and the new
-  number words eleven–fifteen are newest, then the Twin Spouts lines, the Hollow
-  Word Tree lines and *cat*, the phoneme clips, invented names, letter sounds.
+- **No human has listened to the 604 clips.** The Counting Cairn's lines and the
+  number words fifteen–twenty are newest, then the tide pool lines and *fish*,
+  the Twin Spouts lines, the Hollow Word Tree lines and *cat*, the phoneme
+  clips, invented names, letter sounds.
 - The boot-and-play CI gate was measuring the scenery batcher, not the game:
   the same build reports ~980 draw calls before batching and ~95 after. Run
   46276587262 attempt 1 failed on that timing and passed on re-run. The gate now

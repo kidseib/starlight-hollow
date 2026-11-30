@@ -6,7 +6,7 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.35](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.35)** — run 46338254202, all six jobs read as success. Play frame 755, title frame 759 (145 calls under the 900 budget). 175 tests, 604 clips in both bundles, JS 1052.5 kB raw / 281.3 kB gzip against 1,100/300. Detail: `docs/iterations/46-counting-cairn.md`.
+- **Latest published release: [0.1.5-beta.36](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.36)** — run 46347600986, all six jobs read as success. Play frame 754, title frame 758 (146 calls under the 900 budget). 181 tests, 604 clips in both bundles, JS 1060.8 kB raw / 283.7 kB gzip against 1,100/300. Detail: `docs/iterations/47-animal-pads.md`.
 - **beta.23 was prepared but never published**: its Windows job found 0 clips
   because the Kokoro model had been cached inside `node_modules` and ONNX
   Runtime could not read it (Windows error 13). No tag or release exists for it;
@@ -25,17 +25,18 @@ status on GitHub; older notes describe what was true when they were written.
   them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **175 passing**. Build: passes. Budget: **1052.5 kB JS / 281.3 kB
-  gzip** against 1,100/300 (raised in iteration 46 with this measurement); CSS
-  18.8 kB / 5.2 kB gzip.
+- Tests: **181 passing**. Build: passes. Budget: **1060.8 kB JS / 283.7 kB
+  gzip** against 1,100/300 (raised in iteration 46 with a measurement; unchanged
+  here); CSS 18.8 kB / 5.2 kB gzip.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** Newest unverified: the Counting Cairn's
-  instruction, hint, success and wrong lines, its five round prompts, and the
-  number words fifteen to twenty in that new phrasing — then the tide pool
-  lines and *fish*, the Twin Spouts lines, the cat gate, and the phoneme clips.
+- **Nobody has heard the audio.** Iteration 47 added no dialogue, so the newest
+  unheard lines are still the Counting Cairn's: its instruction, hint, success
+  and wrong lines, its five round prompts, and the number words fifteen to
+  twenty in that new phrasing — then the tide pool lines and *fish*, the Twin
+  Spouts lines, the cat gate, and the phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. The largest unknown.
 
@@ -47,28 +48,35 @@ status on GitHub; older notes describe what was true when they were written.
 | 44 | Hub growth merged, The Twenty Steps, spoken counting demonstrations | beta.31 |
 | 45 | The Whispering Tide Pool: third blending word and first digraph (*fish*) | beta.33 |
 | 46 | The Counting Cairn: choose the number that comes next, 15→20 | beta.35 |
+| 47 | Every animal picture pad painted by the game's own brush; cairn moved off the cliff edge; counting dots only under 1–9 | beta.36 |
 
 `v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23` and `.34` **do not
 exist**: those runs failed or were cancelled and never published. beta.34's run
 stopped at the bundle-budget gate after baking the new lines, and beta.35 was the
 release that followed the fix.
 
-## Next concrete action: the animal picture pads (B-09 remainder)
+## Next concrete action: the last icon pads, and the cairn stair's contrast
 
-The number family is now complete for this milestone: counting crossings,
-teens to twenty, skip counting by twos, groups of five, and choosing the next
-number. The remaining B-09 work is the visual half of the answer pads: paint
-the animal pictures through the shape painter so the last pad quizzes read as
-a picture a child recognises rather than an emoji on a slab, matching the
-hand-painted market cards and the chip HUD from iteration 43.
+The animal half of B-09 is done: frog, bird, owl, dog, cat, bee, butterfly,
+ladybug, fish, turtle and crab are painted in `src/world/animalArt.js`, and every
+pad and sign that used an animal emoji now uses them. What is left of B-09 is the
+smaller set of non-animal icons still drawn as platform emoji — moon, sun, leaf,
+hat, sock, eyes — plus the counting-group pictures. Paint those through the same
+`picture` glyph path, with a test per icon, so no pad in the game depends on an
+emoji font.
 
-Rules for it: same aim-and-press path on every input, no reading, spoken
+Second, the art gap this iteration's browser session exposed: the Counting
+Cairn's spiral stair reads faint at close range against the grass. Give the
+slabs a stronger edge and a warmer top, and check it by eye from the approach.
+
+Rules unchanged: same aim-and-press path on every input, no reading, spoken
 prompt and demonstration, forgiving retries, new tests alongside the existing
-175, a smoke run measured under 900, and the bundle ceiling of 1,100/300 left
-alone unless a measurement forces it.
+181, a smoke run measured under 900, and the 1,100/300 ceiling left alone unless
+a measurement forces a justification in `scripts/check-budget.mjs` and
+`docs/PERFORMANCE.md`.
 
-After that: B-06/B-07 need hardware (Android flicker, guided title demo), and
-the physical playtest comes before any device-only tuning.
+After that: B-06/B-07 need hardware (Android flicker, guided title demo), and the
+physical playtest comes before any device-only tuning.
 
 ## Things that will bite you
 
@@ -101,6 +109,11 @@ the physical playtest comes before any device-only tuning.
   costs ~980 calls, after ~95; the old fixed delay was timing the batcher, which
   is why the gate was flaky. Do not replace it with a sleep.
 - Never hand-edit `main` while the release pipeline is building from it.
+- **A push made with the Actions `GITHUB_TOKEN` does not start another
+  workflow.** A helper workflow that commits and pushes to `main` lands the code
+  but triggers no Release run, because GitHub suppresses runs caused by that
+  token. Dispatch `release.yml` (bump `prerelease`) after such a push, or push
+  with a user token.
 - The bake is best-effort; the Windows job hard-fails under 400 clips, and the
   coverage step guards every authored line.
 - `onnxruntime-node` needs `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`; runners have no
