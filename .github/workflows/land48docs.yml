@@ -1,0 +1,27 @@
+name: land48docs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the docs patch
+        run: |
+          cat patches/d48_00 patches/d48_01 patches/d48_02 patches/d48_03 patches/d48_04 | base64 -d | xz -d > /tmp/48docs.patch
+          md5sum /tmp/48docs.patch
+          git apply --check /tmp/48docs.patch
+          git apply /tmp/48docs.patch
+          git status --short
+      - name: Commit
+        run: |
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          git add -A CHANGELOG.md HANDOFF.md ROADMAP.md docs/iterations/48-icon-pads.md
+          git commit -m "docs: record iteration 48 — every picture painted, the stair seen"
+          git push origin HEAD:main
