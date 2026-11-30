@@ -2,7 +2,7 @@
 // at a time. Text always mirrors the spoken line so grown-ups can follow too.
 
 import { legendFor } from '../game/controls.js';
-import { COIN_VALUES, coinBreakdown, coinChoices, priceWords } from '../game/shop.js';
+import { COIN_VALUES, coinBreakdown, coinChoices, payCoinStates, priceWords } from '../game/shop.js';
 import { shapeDataUrl } from '../world/ornaments.js';
 
 /** Four chips is the whole persistent HUD: goal, sparkles, treasures, tool. */
@@ -553,6 +553,15 @@ export class HUD {
     this._renderPayBowl(coins);
     this._renderPayChange(0, false);
     this._updatePayMeter(paid, price);
+    // A previous settled purchase disabled every coin; arm this bowl from the
+    // current purse instead of inheriting the old tray's disabled buttons.
+    for (const { value, disabled } of payCoinStates({ purse, paid })) {
+      const coin = this.payCoins?.querySelector(`.shop-coin[data-value="${value}"]`);
+      if (coin) {
+        coin.disabled = disabled;
+        coin.classList.remove('aimed');
+      }
+    }
     if (this.payTotal) {
       this.payTotal.textContent = String(paid);
       this.payTotal.setAttribute('aria-label', `${paid} sparkles counted`);
@@ -576,9 +585,9 @@ export class HUD {
     }
     if (this.shopPurse) this.shopPurse.textContent = String(purse);
     if (line !== null && this.shopLine) this.shopLine.textContent = line;
-    const choices = coinChoices(purse, paid);
-    for (const coin of this.payCoins?.querySelectorAll('.shop-coin') ?? []) {
-      coin.disabled = done || !choices.includes(Number(coin.dataset.value));
+    for (const { value, disabled } of payCoinStates({ purse, paid, done })) {
+      const coin = this.payCoins?.querySelector(`.shop-coin[data-value="${value}"]`);
+      if (coin) coin.disabled = disabled;
     }
     if (done) {
       this.payCoins?.querySelectorAll('.shop-coin.aimed').forEach((coin) => coin.classList.remove('aimed'));

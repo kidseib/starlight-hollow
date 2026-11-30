@@ -12,7 +12,7 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## 0.1.5-beta.41 — 30 November 2026
+## 0.1.5-beta.42 — 30 November 2026
 
 **A purchase now needs counting.**
 
@@ -34,6 +34,9 @@ Release notes for every build are generated from this file by
 - Twelve new lines are spoken through the bundled Kokoro voice — the library is
   now 624 clips. The payment, each coin value, each running total and the change
   are separate clips, so a slow tap can never scramble the sentence.
+- **Found while playing:** after one jar was paid for, the next jar's bowl
+  opened with every coin still disabled, so a second purchase was impossible in
+  the same visit. The bowl now arms its coins from the purse each time it opens.
 - Four-chip HUD, saves, progression, offline play and the no-reading market all
   stay exactly as they were.
 

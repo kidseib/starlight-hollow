@@ -122,6 +122,16 @@ export function payStatus({ price = 0, paid = 0, purse = 0 } = {}) {
   };
 }
 
+/**
+ * Which coin buttons a bowl offers. `done` disables all of them while the
+ * change is spoken; reopening a bowl must re-arm the coins, or a child who
+ * buys one jar cannot buy a second in the same visit.
+ */
+export function payCoinStates({ purse = 0, paid = 0, done = false } = {}) {
+  const choices = coinChoices(purse, paid);
+  return COIN_VALUES.map((value) => ({ value, disabled: !!done || !choices.includes(value) }));
+}
+
 /** What Momo says when the coin bowl opens. One clip per gift. */
 export function payLine(item) {
   if (!item) return '';

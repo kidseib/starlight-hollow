@@ -7,6 +7,7 @@ import {
   COIN_VALUES,
   coinBreakdown,
   coinChoices,
+  payCoinStates,
   payStatus,
   payLine,
   coinValueLine,
@@ -55,6 +56,27 @@ test('the tray never offers a coin the purse cannot cover', () => {
   assert.equal(over.enough, true);
   assert.equal(over.change, 10);
   assert.equal(over.remaining, 0);
+});
+
+test('a reopened bowl arms its coins again after a settled purchase', () => {
+  // The browser exposed this: after one exact purchase every coin was left
+  // disabled, so opening a second jar offered a bowl no child could fill.
+  assert.deepEqual(payCoinStates({ purse: 127, paid: 0 }), [
+    { value: 10, disabled: false },
+    { value: 20, disabled: false },
+    { value: 50, disabled: false },
+  ]);
+  assert.deepEqual(payCoinStates({ purse: 27, paid: 0 }), [
+    { value: 10, disabled: false },
+    { value: 20, disabled: false },
+    { value: 50, disabled: true },
+  ]);
+  assert.ok(payCoinStates({ purse: 127, paid: 100, done: true }).every((coin) => coin.disabled));
+
+  const hud = read('src/ui/hud.js');
+  const open = hud.slice(hud.indexOf('showShopPayment('), hud.indexOf('updateShopPayment('));
+  assert.ok(open.includes('payCoinStates({ purse, paid })'), 'opening must re-arm from the purse');
+  assert.ok(hud.includes('payCoinStates({ purse, paid, done })'), 'settling must disable the coins');
 });
 
 test('every counted line is spoken words, never digits or stale instructions', () => {
@@ -110,7 +132,7 @@ test('the coin bowl is wired to the same aim-and-press path as the shelf', () =>
     'onCoin?.(Number(coin.dataset.value))',
     "this.shopMode === 'pay'",
     "querySelectorAll('.shop-coin:not(:disabled)')",
-    'coinChoices(purse, paid)',
+    'payCoinStates({ purse, paid, done })',
     "coin.classList.add('aimed')",
     'coin.focus({ preventScroll: true })',
     'purse = null',
