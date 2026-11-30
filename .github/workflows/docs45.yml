@@ -1,0 +1,30 @@
+name: docs45
+
+# Temporary: writes the iteration 45 docs, proves the tree with the real suite
+# and build, then commits. Removed with the rest of the scaffolding.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the docs and drop the scaffolding
+        run: python3 patches/45docs.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Commit and push
+        run: |
+          git config user.name 'Error.Seib'
+          git config user.email 'kidseib@gmail.com'
+          git add -A
+          git commit -m 'docs(iteration 45): the Tide Pool, and no scaffolding [skip release]'
+          git push
