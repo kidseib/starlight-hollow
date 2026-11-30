@@ -6,42 +6,36 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.33](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.33)** — six jobs green. Play frame 757, title frame 760 (143 calls under the 900 budget). 171 tests, 593 clips in both bundles. Detail: `docs/iterations/45-tide-pool.md`.
-  (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). Run 46289886115,
-  attempt 1, **all six jobs green**, published 18:28:59Z. Local artifacts were
-  deleted, both assets re-downloaded, `sha256sum -c SHA256SUMS.txt` passed, and
-  both packages were opened: **575 clips in the APK and 575 inside the Windows
-  asar**, every one of the 575 authored lines present in both. Measured: APK
-  11,711,377 B; Windows ZIP 237,281,253 B; asar 20,644,802 B; voice 7,111,888 B
-  in the asar and 7,114,059 B in the APK (two independent bakes). Detail:
-  `docs/iterations/42-crate-ferry.md`.
+- **Latest published release: [0.1.5-beta.35](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.35)** — run 46338254202, all six jobs read as success. Play frame 755, title frame 759 (145 calls under the 900 budget). 175 tests, 604 clips in both bundles, JS 1052.5 kB raw / 281.3 kB gzip against 1,100/300. Detail: `docs/iterations/46-counting-cairn.md`.
 - **beta.23 was prepared but never published**: its Windows job found 0 clips
   because the Kokoro model had been cached inside `node_modules` and ONNX
   Runtime could not read it (Windows error 13). No tag or release exists for it;
   beta.24 is the first release with the Crate Ferry. Nothing was overwritten.
-- **The game is voiced end to end**: 575 clips, baked offline by Kokoro-82M.
+- **The game is voiced end to end**: 604 clips, baked offline by Kokoro-82M.
   Script compiled by `scripts/voice-script.mjs`, call-site sentences by
   `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
   `am_michael`, Momo `af_bella`, creatures `am_puck`.
-- **Four build-it stations now exist.** The Sound Arch (`grove-sounds`) builds
-  *sun*; the Hollow Word Tree (`words-cat`, `mechanism: 'hollow-tree'`) builds
-  *cat* behind a door that opens onto a walk-in hollow; The Twin Spouts
-  (`falls-spouts`, kind `skip`) counts 2/4/6/8/10; **The Crate Ferry**
-  (`falls-fives`, kind `groups`, `mechanism: 'crate-ferry'`) counts 5/10/15 and
-  loads crates onto a raft until the far-bank lanterns light. The Counting Steps
-  (`falls-steps`) still builds the path across the brook. Eleven world
-  challenges.
+- **Eight build-it stations now exist.** The Sound Arch (`grove-sounds`) builds
+  *sun*; the Hollow Word Tree builds *cat*; the Whispering Tide Pool builds
+  *fish*; the Counting Steps and The Twenty Steps raise crossings for 1–5 and
+  16–20; the Twin Spouts skip-count 2/4/6/8/10; the Crate Ferry counts in
+  fives; **the Counting Cairn** (`falls-cairn`, kind `next`,
+  `mechanism: 'number-cairn'`) says a number and asks for the stone with the
+  number that comes next, fifteen to twenty. Fourteen world challenges, six of
+  them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **161 passing**. Build: passes. Budget: **954.9 kB JS / 259.2 kB gzip**
-  against 1,050/300; CSS 18.2 kB / 5.1 kB gzip.
+- Tests: **175 passing**. Build: passes. Budget: **1052.5 kB JS / 281.3 kB
+  gzip** against 1,100/300 (raised in iteration 46 with this measurement); CSS
+  18.8 kB / 5.2 kB gzip.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** Newest unverified: the six Crate Ferry lines
-  and the number words eleven–fifteen, then the Twin Spouts lines, the Hollow
-  Word Tree lines and *cat*, the phoneme clips, invented names and letter sounds.
+- **Nobody has heard the audio.** Newest unverified: the Counting Cairn's
+  instruction, hint, success and wrong lines, its five round prompts, and the
+  number words fifteen to twenty in that new phrasing — then the tide pool
+  lines and *fish*, the Twin Spouts lines, the cat gate, and the phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. The largest unknown.
 
@@ -49,32 +43,32 @@ status on GitHub; older notes describe what was true when they were written.
 
 | Iteration | What shipped | Release |
 |---|---|---|
-| 39 | The Counting Steps: counting crossing, 11 number words, 552 clips | beta.20 |
-| 40 | The Hollow Word Tree: second blending gate (*cat*), 558 clips | beta.21 |
-| 41 | The Twin Spouts: skip counting by twos, 564 clips | beta.22 |
-| 42 | The Crate Ferry: counting in fives, 575 clips, both CI gates root-caused (`docs/iterations/42-crate-ferry.md`) | beta.24 |
+| 43 | Four-chip HUD, hand-painted pad and market cards, merged garden and stall | beta.28 |
+| 44 | Hub growth merged, The Twenty Steps, spoken counting demonstrations | beta.31 |
+| 45 | The Whispering Tide Pool: third blending word and first digraph (*fish*) | beta.33 |
+| 46 | The Counting Cairn: choose the number that comes next, 15→20 | beta.35 |
 
-`v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19` and `.23` **do not exist**:
-those runs failed or were cancelled and never published. beta.22 came from
-attempt 2 of run 46276587262; beta.24 came from attempt 1 of run 46289886115.
+`v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23` and `.34` **do not
+exist**: those runs failed or were cancelled and never published. beta.34's run
+stopped at the bundle-budget gate after baking the new lines, and beta.35 was the
+release that followed the fix.
 
-## Next concrete action: a count-then-choose gate to twenty
+## Next concrete action: the animal picture pads (B-09 remainder)
 
-Three blending words now exist (sun, cat, fish), so blending is done for this
-milestone. The open number task is the *other* half of B-12: a gate that asks
-which number comes next, with stones as the answer pad, instead of the sequence
-crossings that ask the child to tap numbers in order. It should reuse the
-counting crossings' spoken number words (they run to twenty already) and the
-shared blend/sequence machinery, with these rules:
+The number family is now complete for this milestone: counting crossings,
+teens to twenty, skip counting by twos, groups of five, and choosing the next
+number. The remaining B-09 work is the visual half of the answer pads: paint
+the animal pictures through the shape painter so the last pad quizzes read as
+a picture a child recognises rather than an emoji on a slab, matching the
+hand-painted market cards and the chip HUD from iteration 43.
 
-1. Speak a number; the child chooses the stone with the number that comes next.
-   Every accepted value exact, the decoy never the answer, forward-only.
-2. No reading: stones show numerals and speak themselves when tapped, and the
-   demonstration plays after the instruction.
-3. A world change worth walking to — a thing that opens, rises or wakes.
-4. New tests alongside the existing 171; a measured smoke run under 900.
-5. Then the B-09 remainder (animal picture pads) and B-06/B-07 once hardware
-   exists for them.
+Rules for it: same aim-and-press path on every input, no reading, spoken
+prompt and demonstration, forgiving retries, new tests alongside the existing
+175, a smoke run measured under 900, and the bundle ceiling of 1,100/300 left
+alone unless a measurement forces it.
+
+After that: B-06/B-07 need hardware (Android flicker, guided title demo), and
+the physical playtest comes before any device-only tuning.
 
 ## Things that will bite you
 

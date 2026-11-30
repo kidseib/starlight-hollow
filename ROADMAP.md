@@ -45,13 +45,17 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   word and the first digraph (`fish`); 757/760 draw calls (143 under 900), 171
   tests, 593 clips; beta.33 published.
 
+- Iteration 46: The Counting Cairn at Tallybrook Falls — Pip says a number,
+  the child finds the stone with the number that comes next, fifteen to twenty;
+  755/759 draw calls (145 under 900), 175 tests, 604 clips; beta.35 published
+  (beta.34 never existed: its run stopped at the bundle-budget gate, which then
+  moved to a measured 1,100 kB).
+
 ## Now — M4 mechanic families
 
-1. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
-   screen reads as a place rather than a dashboard.
-2. **B-12 growth**: a count-then-choose gate to twenty — hear a number, then
-   choose which number comes next from stones, rather than tapping a sequence.
-3. **B-09 remainder**: paint the rest of the animal picture pads.
+1. **B-09 remainder**: paint the rest of the animal picture pads through the
+   shape painter, so the last pad quizzes read as a picture rather than an
+   emoji on a slab. The named next task in `HANDOFF.md`.
 
 ## Now — M1 stability and device truth
 
