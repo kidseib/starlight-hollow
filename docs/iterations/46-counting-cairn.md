@@ -39,7 +39,7 @@ finished explaining, and a placed stone is ignored without a penalty.
 | tests | 171 | **175** |
 | voice script | 593 lines | **604 lines** |
 | clips per package | 593 | **604** |
-| web bundle raw / gzip | 986.3 kB / 269.1 kB | **1052.5 kB / 281.3 kB** |
+| packaged web bundle raw / gzip | 1045.0 kB / 279.5 kB | **1052.5 kB / 281.3 kB** |
 
 The smoke gate is unchanged and still fails at 900 on the graded play frame; the
 hub did not change, so its cost did not either. The new mechanism lives in the
