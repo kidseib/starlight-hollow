@@ -77,6 +77,14 @@ stay published; this is the second time that ordering bit, so the release
 checklist in `docs/RELEASE.md` now says: the CHANGELOG entry for the next
 version goes in *before* the release is dispatched.
 
+## Cleanup
+
+The temporary tooling built for this iteration is gone from `main`:
+`patches/45a.patch.b64`, `patches/45b.patch.b64`, `patches/45docs.py`,
+`.github/workflows/ship45.yml`, `.github/workflows/docs45.yml` and
+`.github/workflows/peek45.yml`. `patches/` no longer exists and the only
+workflows left are `release.yml` and `append-devlog.yml`.
+
 ## Open
 
 Nobody has listened to any clip. The new lines that need your ear are the
