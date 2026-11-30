@@ -1,0 +1,32 @@
+name: wrap46
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  wrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Write the iteration 46 docs
+        run: |
+          base64 -d patches/46wrap.py.b64 | gunzip > patches/46wrap.py
+          python3 patches/46wrap.py
+          git status --short
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Commit
+        run: |
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          git rm -q patches/46wrap.py patches/46wrap.py.b64
+          git add -A
+          git commit -m "docs(iteration 46): the Counting Cairn, measured [skip release]"
+          git push origin HEAD:main
