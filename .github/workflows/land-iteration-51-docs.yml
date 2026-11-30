@@ -1,0 +1,33 @@
+name: Land iteration 51 docs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the recorded docs patch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/kidseib/starlight-hollow/git/blobs/36629825646c86d779a862155d16ee5c1e81e621 \
+            -o /tmp/docs-blob.json
+          jq -r .content /tmp/docs-blob.json | base64 -d > /tmp/docs51.patch.gz
+          gzip -t /tmp/docs51.patch.gz
+          gunzip -c /tmp/docs51.patch.gz > /tmp/docs51.patch
+          git apply --check /tmp/docs51.patch
+          git apply /tmp/docs51.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md HANDOFF.md ROADMAP.md docs/BACKLOG.md docs/iterations/51-spoken-market.md
+          git commit -m "docs: record iteration 51 and beta.40 [skip release]"
+          git push origin HEAD:main
