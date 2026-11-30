@@ -12,7 +12,8 @@ jobs:
           ref: main
       - name: Apply the iteration 47 docs patch
         run: |
-          cat patches/d47part0 patches/d47part1 patches/d47part2 | base64 -d | gunzip > /tmp/47docs.patch
+          cat patches/d47part0 patches/d47part1 patches/d47p2a patches/d47p2b | base64 -d | gunzip > /tmp/47docs.patch
+          md5sum /tmp/47docs.patch
           git apply --check /tmp/47docs.patch
           git apply /tmp/47docs.patch
           git status --short
