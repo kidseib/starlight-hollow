@@ -259,6 +259,50 @@ export const WORLD_PUZZLES = [
     answer: '6',
   },
 
+  // The Counting Cairn: the falls' *choose* gate (B-12's other half). The
+  // crossings ask a child to count a run in order; here Pip says one number and
+  // the child finds the stone with the number that comes next. Five rounds walk
+  // fifteen to twenty. Nothing is read: the number is spoken, every stone
+  // carries a numeral and says itself when tapped, and the cairn builds a
+  // spiral stair out of the numbers the child gets right.
+  {
+    id: 'falls-cairn',
+    zone: 'falls',
+    kind: 'next',
+    mechanism: 'number-cairn',
+    subject: 'numbers',
+    title: 'The Counting Cairn',
+    at: { x: 40, z: -24 },
+    faceTo: { x: 0, z: 0 },
+    icon: '🪨',
+    instruction:
+      'This cairn loves a counting game. I will say a number, and you zap the stone with the number that comes next. Count up with me and we will climb all the way to twenty!',
+    hint: 'Count up one at a time from the number I said. After fifteen comes sixteen, after sixteen comes seventeen. Zap the stone with the number that comes next.',
+    success:
+      'Fifteen, sixteen, seventeen, eighteen, nineteen, twenty! You found every next number, and the cairn has stacked itself into a spiral stair. Climb up and look!',
+    wrong:
+      'That one is not next. Count up from the number I said: fifteen... sixteen... seventeen. Try the stone after mine.',
+    rounds: [
+      { from: 15, next: 16, line: 'Fifteen. Which stone comes next?' },
+      { from: 16, next: 17, line: 'Sixteen. Which stone comes next?' },
+      { from: 17, next: 18, line: 'Seventeen. Which stone comes next?' },
+      { from: 18, next: 19, line: 'Eighteen. Which stone comes next?' },
+      { from: 19, next: 20, line: 'Nineteen. Which stone comes next?' },
+    ],
+    sequence: ['16', '17', '18', '19', '20'],
+    choices: [
+      // Fourteen is the one stone that is never a step: close enough to look
+      // plausible beside the teens, and it has a real spoken word when tapped.
+      { id: '14', glyph: numberGlyph('14'), at: { x: 32.6, z: -19.4 } },
+      { id: '16', glyph: numberGlyph('16'), at: { x: 35.4, z: -18.2 } },
+      { id: '17', glyph: numberGlyph('17'), at: { x: 38.2, z: -17.4 } },
+      { id: '18', glyph: numberGlyph('18'), at: { x: 41.0, z: -18.0 } },
+      { id: '19', glyph: numberGlyph('19'), at: { x: 43.4, z: -19.6 } },
+      { id: '20', glyph: numberGlyph('20'), at: { x: 44.6, z: -22.2 } },
+    ],
+    answer: '16',
+  },
+
   // ------------------------------------------------------ Storysong Glade ---
   {
     id: 'words-path',
@@ -402,7 +446,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -527,6 +571,7 @@ export function puzzleSkill(puzzle) {
     case 'crossing': return 'counting in order';
     case 'skip': return 'counting by twos';
     case 'groups': return 'counting in groups of five';
+    case 'next': return 'counting on to the next number';
     default: return 'problem solving';
   }
 }

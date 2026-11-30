@@ -1638,6 +1638,145 @@ function buildTidePool(island, def, accent) {
   };
 }
 
+/**
+ * The Counting Cairn — the falls' choose-the-next-number gate. A stack of worn
+ * plinths with five step-slabs waiting beside it, one for each number the child
+ * earns. Every right answer lifts a slab into a spiral stair and paints its
+ * numeral on top; at twenty the cairn's lantern lights and the stair is whole,
+ * so the reward is a place to climb rather than a number changing colour.
+ */
+function buildNumberCairn(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const stone = mat(0x9aa3a0, { rough: 0.95 });
+  const stoneWarm = mat(0xb7b09a, { rough: 0.9 });
+
+  // Four worn plinths, each smaller than the last: a cairn that is already a
+  // little mountain before the child adds to it.
+  for (let i = 0; i < 4; i += 1) {
+    const r = 2.35 - i * 0.38;
+    const slab = new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r + 0.16, 0.58 - i * 0.03, 9),
+      i % 2 ? stoneWarm : stone,
+    );
+    slab.position.y = 0.3 + i * 0.55;
+    slab.rotation.y = i * 0.5;
+    base.add(slab);
+  }
+  const capY = 0.3 + 3 * 0.55 + 0.28;
+
+  // Five step-slabs in a spiral, one per round. They wait low and dark beside
+  // the cairn and climb into a stair as the numbers are earned.
+  const steps = [];
+  for (let i = 0; i < 5; i += 1) {
+    const a = -Math.PI * 0.62 + (i / 5) * Math.PI * 1.45;
+    const holder = new THREE.Group();
+    holder.position.set(Math.cos(a) * 2.75, 0.42 + i * 0.36, Math.sin(a) * 2.55);
+    holder.rotation.y = -a + Math.PI / 2;
+    base.add(holder);
+
+    const slabMat = mat(0x747c7c, { rough: 1 });
+    const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.2, 7), slabMat);
+    holder.add(slab);
+
+    const glyph = def.choices.find((choice) => choice.id === def.sequence[i]);
+    const face = new THREE.Mesh(
+      new THREE.CircleGeometry(0.34, 16),
+      new THREE.MeshBasicMaterial(
+        glyph
+          ? { map: glyphTexture(glyph.glyph), transparent: true, depthWrite: false }
+          : { color: 0xf2e2b8 },
+      ),
+    );
+    face.rotation.x = -Math.PI / 2;
+    face.position.y = 0.12;
+    face.visible = false;
+    holder.add(face);
+
+    steps.push({ holder, slabMat, face, restY: holder.position.y });
+  }
+
+  // The capstone and its lantern: quiet until the count is whole.
+  const cap = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.34, 0),
+    mat(0xffe6b0, { rough: 0.5, emissive: accent, emissiveIntensity: 0.05 }),
+  );
+  cap.position.y = capY + 0.5;
+  base.add(cap);
+  const lantern = new THREE.Sprite(
+    new THREE.SpriteMaterial({ color: 0xffd98a, transparent: true, opacity: 0.18, depthWrite: false }),
+  );
+  lantern.scale.set(1.5, 1.5, 1);
+  lantern.position.y = capY + 0.95;
+  base.add(lantern);
+
+  const fireflies = [];
+  for (let i = 0; i < 6; i += 1) {
+    const fly = new THREE.Sprite(
+      new THREE.SpriteMaterial({ color: 0xfff0b8, transparent: true, opacity: 0, depthWrite: false }),
+    );
+    fly.scale.set(0.26, 0.26, 1);
+    base.add(fly);
+    fireflies.push(fly);
+  }
+
+  let opened = false;
+  let lit = 0;
+  let rise = 0;
+
+  return {
+    group: root,
+    applyStep(step) {
+      lit = Math.max(lit, step);
+      for (let i = 0; i < steps.length; i += 1) {
+        const on = i < lit;
+        steps[i].face.visible = on;
+        steps[i].slabMat.color.set(on ? 0xc9c2a6 : 0x747c7c);
+        steps[i].slabMat.emissive.set(on ? accent : 0x000000);
+        steps[i].slabMat.emissiveIntensity = on ? 0.35 : 0;
+      }
+    },
+    open(animate) {
+      opened = true;
+      this.applyStep(steps.length);
+      if (!animate) rise = 1;
+    },
+    update(dt, time, camera, calm) {
+      const target = opened ? 1 : 0;
+      rise += (target - rise) * Math.min(1, dt * 2.2);
+      for (let i = 0; i < steps.length; i += 1) {
+        const s = steps[i];
+        const lift = i < lit ? 0.16 * (0.45 + rise * 0.55) : 0;
+        s.holder.position.y = s.restY + lift
+          + (calm ? 0 : Math.sin(time * 1.5 + i) * 0.02);
+        s.holder.rotation.y += dt * (i < lit ? 0.35 : 0.05);
+      }
+      cap.position.y = capY + 0.5 + (opened && !calm ? Math.sin(time * 1.7) * 0.08 : 0);
+      lantern.material.opacity = opened
+        ? 0.55 + 0.2 * (calm ? 0.5 : Math.sin(time * 1.9))
+        : 0.18;
+      for (const [i, fly] of fireflies.entries()) {
+        if (!opened) {
+          fly.material.opacity = 0;
+          continue;
+        }
+        const a = time * 0.7 + i * 1.05;
+        fly.position.set(
+          Math.cos(a) * (1.6 + i * 0.12),
+          capY - 0.2 + Math.sin(time * 1.3 + i) * 0.5,
+          Math.sin(a) * (1.5 + i * 0.1),
+        );
+        fly.material.opacity = 0.5 + 0.35 * Math.sin(time * 2 + i);
+      }
+    },
+  };
+}
+
 export function buildPuzzleSite(island, def) {
   const palette = island.zone.palette;
   const accent = palette.accent;
@@ -1660,6 +1799,9 @@ export function buildPuzzleSite(island, def) {
   // The counting crossing is the count gate's brook, built one stone at a
   // time: every number the child zaps raises the next sleeping stone.
   else if (def.kind === 'groups') mechanism = buildCrateFerry(island, def, accent);
+  // The counting cairn is the choose gate: the crossings raise a run of stones,
+  // this one asks which number comes after the one Pip says.
+  else if (def.kind === 'next') mechanism = buildNumberCairn(island, def, accent);
   else if (def.kind === 'skip') mechanism = buildSkipSpouts(island, def, accent);
   else if (def.kind === 'crossing') mechanism = buildCountCrossing(island, def, accent, palette);
   else if (def.kind === 'add') mechanism = buildShellGate(island, def, accent, palette);

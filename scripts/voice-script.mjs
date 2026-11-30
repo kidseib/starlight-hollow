@@ -146,6 +146,10 @@ export async function buildScript() {
     add('puzzle-wrong', wrongLine(puzzle), VOICE_OF.pip);
     add('puzzle-wrong', wrongLine(puzzle, { last: true }), VOICE_OF.pip);
     add('puzzle-wrong', wrongLine(puzzle, { miss: 3, reshuffle: true }), VOICE_OF.pip);
+    // The counting cairn asks one whole sentence per round ("Fifteen. Which
+    // stone comes next?"). Baking the sentence, not stitching a number word to
+    // a question, keeps the prompt in one breath and one clip.
+    for (const round of puzzle.rounds ?? []) add('puzzle-round', round.line, VOICE_OF.pip);
   }
 
   // ---- secrets, gates and the hollow ---------------------------------------

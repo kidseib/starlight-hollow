@@ -2068,7 +2068,7 @@ export class Game {
     // The counting families speak their whole run after the instruction, so a
     // child hears sixteen…twenty before choosing. The blend arch does the same
     // with its phonemes, and never before Pip has finished the explaining line.
-    if (['blend', 'crossing', 'skip', 'groups'].includes(def.kind) && def.sequence) this._demoSounds(def);
+    if (['blend', 'crossing', 'skip', 'groups', 'next'].includes(def.kind) && def.sequence) this._demoSounds(def);
   }
 
   /**
@@ -2078,6 +2078,24 @@ export class Game {
    * cuts off the sentence that explains it.
    */
   _demoSounds(def) {
+    // The counting cairn demonstrates its rule by asking its first question
+    // once Pip has finished explaining — the sentence itself says the starting
+    // number, so the child hears the prompt before touching a stone.
+    if (def.kind === 'next') {
+      const line = def.rounds?.[0]?.line;
+      if (!line) return;
+      let asked = 0;
+      const ask = () => {
+        if (this.voice.busy && (asked += 1) < 8) {
+          this.timers.push({ t: 1.3, fn: ask });
+          return;
+        }
+        this.hud.showBubble(line, def.icon);
+        this.voice.say(line);
+      };
+      this.timers.push({ t: 1.2, fn: ask });
+      return;
+    }
     const speak = ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord : phonemeSay;
     const sounds = (def.sequence ?? []).map((id) => speak(id)).filter(Boolean);
     if (!sounds.length) return;
@@ -2096,6 +2114,13 @@ export class Game {
 
   _answerPuzzle(def, site, stone) {
     if (!def || !site || !stone || this.solvedPuzzles.has(def.id)) return false;
+    // A stone already placed in the cairn's stair is part of the answer, not a
+    // miss: tapping it again simply says its number and never costs a round.
+    if (def.kind === 'next' && stone.state === 'correct') {
+      const said = countWord(stone.id);
+      if (said) this.voice.say(said, { interrupt: true });
+      return false;
+    }
     if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0 || ['wrong', 'dim', 'sleep'].includes(stone.state)) return false;
     if (def.sequence?.length) return this._answerPattern(def, site, stone);
     if (isCorrect(def, stone.id)) {
@@ -2121,15 +2146,31 @@ export class Game {
       const spoken = def.kind === 'blend' ? phonemeSay(stone.id)
         : ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord(stone.id) : null;
       if (spoken) this.voice.say(spoken, { interrupt: true });
-      else this.audio.chime(Math.min(4, next));
+      else if (def.kind !== 'next') this.audio.chime(Math.min(4, next));
       stone.setState('correct');
-      const thisStone = stone;
-      this.timers.push({
-        t: 0.45,
-        fn: () => {
-          if (!this.solvedPuzzles.has(def.id) && thisStone.state === 'correct') thisStone.setState('active');
-        },
-      });
+      if (def.kind === 'next') {
+        // The chosen stone stays lit as one step of the stair, and the cairn
+        // asks its next question as a whole sentence: "Sixteen. Which stone
+        // comes next?" A used stone is never reverted to active here.
+        this.audio.chime(Math.min(4, next));
+        const round = def.rounds?.[next];
+        this.timers.push({
+          t: 0.7,
+          fn: () => {
+            if (this.solvedPuzzles.has(def.id) || !round) return;
+            this.hud.showBubble(round.line, def.icon);
+            this.voice.say(round.line);
+          },
+        });
+      } else {
+        const thisStone = stone;
+        this.timers.push({
+          t: 0.45,
+          fn: () => {
+            if (!this.solvedPuzzles.has(def.id) && thisStone.state === 'correct') thisStone.setState('active');
+          },
+        });
+      }
       if (patternComplete(def, next)) this._solvePuzzle(def, site);
       return true;
     }
@@ -2177,7 +2218,7 @@ export class Game {
     // Before the hint, the stone says the sound it carries. That is how a
     // child explores a blending arch without reading: tap a stone, hear it.
     const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id)
-      : ['crossing', 'skip', 'groups'].includes(def.kind) ? countWord(stone.id) : null;
+      : ['crossing', 'skip', 'groups', 'next'].includes(def.kind) ? countWord(stone.id) : null;
     if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();
