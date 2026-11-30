@@ -42,7 +42,7 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   spoken counting demonstration for every crossing; beta.31 published.
 
 - Iteration 45: The Whispering Tide Pool at Pebblecount Cove, the third blending
-  word and the first digraph (`fish`); 755/759 draw calls (145 under 900), 171
+  word and the first digraph (`fish`); 757/760 draw calls (143 under 900), 171
   tests, 593 clips; beta.33 published.
 
 ## Now — M4 mechanic families

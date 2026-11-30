@@ -6,7 +6,7 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.33](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.33)** — six jobs green. Play frame 755, title frame 759 (145 calls under the 900 budget). 171 tests, 593 clips in both bundles. Detail: `docs/iterations/45-tide-pool.md`.
+- **Latest published release: [0.1.5-beta.33](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.33)** — six jobs green. Play frame 757, title frame 760 (143 calls under the 900 budget). 171 tests, 593 clips in both bundles. Detail: `docs/iterations/45-tide-pool.md`.
   (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). Run 46289886115,
   attempt 1, **all six jobs green**, published 18:28:59Z. Local artifacts were
   deleted, both assets re-downloaded, `sha256sum -c SHA256SUMS.txt` passed, and

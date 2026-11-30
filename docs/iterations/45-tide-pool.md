@@ -27,13 +27,17 @@ path for keyboard, mouse, controller and touch. No reading is needed to start.
 
 | | before (beta.31) | after (beta.33) |
 | --- | --- | --- |
-| graded play frame | 757 / 753 / 757 | **755** |
-| title frame | 761 / 757 / 761 | **759** |
-| margin under 900 | 143 / 139 | **145** |
+| graded play frame | 757 / 753 / 757 | **757** |
+| title frame | 761 / 757 / 761 | **760** |
+| margin under 900 | 143 / 139 | **143** |
 | tests | 168 | **171** |
 | web bundle | 981.65 kB / 267.87 kB gz | **986.33 kB / 269.11 kB gz** |
 | voice script | 586 lines | **593 lines** |
 | clips per package | 586 | **593** |
+
+These are the released beta.33 run's own numbers (run 46332334787, smoke job
+141565004757). The beta.32 run on the same code measured 755 play and 759 title;
+both are under the unchanged 900 budget.
 
 The gate still fails at 900 on the graded play frame; the budget is unchanged.
 New lines baked for this station: the instruction, hint, success, wrong and
