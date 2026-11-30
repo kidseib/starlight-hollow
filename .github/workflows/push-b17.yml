@@ -1,0 +1,33 @@
+name: One-shot B-17 push
+
+on:
+  workflow_dispatch:
+    inputs:
+      part1:
+        description: First half of the base64 tar payload
+        required: true
+      part2:
+        description: Second half of the base64 tar payload
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply the B-17 payload
+        env:
+          PART1: ${{ inputs.part1 }}
+          PART2: ${{ inputs.part2 }}
+        run: |
+          printf '%s%s' "$PART1" "$PART2" | base64 -d | tar -xzf -
+          git config user.name "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add CHANGELOG.md scripts/voice-script.mjs src/engine/audio.js src/game/game.js src/game/worldPuzzles.js src/game/measure.js src/world/puzzleArt.js src/world/textures.js tests/worldPuzzles.test.js tests/measure-bridge.test.js
+          git commit -m "feat: add the Broken Span measure bridge"
+          git push origin HEAD:main
