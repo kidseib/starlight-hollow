@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { HUD_CHIP_BUDGET, PERSISTENT_CHIPS, pipSlots } from '../src/ui/hud.js';
+import { HUD_CHIP_BUDGET, PERSISTENT_CHIPS, chipPlan, goalProgress, pipSlots } from '../src/ui/hud.js';
 import { SHAPE_STYLE } from '../src/world/ornaments.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -18,6 +18,18 @@ test('the persistent HUD is four chips, and they are the four a child needs', ()
   for (const id of ['chip-stars', 'chip-zone', 'chip-controls']) {
     assert.ok(chips.some(([, cls, chipId]) => chipId === id && /\bhidden\b/.test(cls)), `${id} must start hidden`);
   }
+  // The four are painted, not borrowed from a platform emoji font: a chip a
+  // child must read by shape cannot turn into a tofu box on a device.
+  const start = html.indexOf('<div class="hud-top">');
+  const end = html.indexOf('<div id="crosshair"');
+  const hudMarkup = html.slice(start, end);
+  assert.ok(!hudMarkup.includes('🔊'), 'the help button is a drawn speaker, not an emoji');
+  assert.ok(!hudMarkup.includes('<span class="ico">✨</span>'), 'the sparkle chip is painted');
+  assert.ok(hudMarkup.includes('id="sparkle-icon"'), 'sparkles have a painted icon');
+  assert.ok(hudMarkup.includes('<svg viewBox="0 0 24 24"'), 'the help speaker is inline SVG');
+  assert.ok(hudMarkup.includes('id="tool-icon"') && hudMarkup.includes('id="goal-icon"'), 'tool and goal icons are images');
+  const hud = read('src/ui/hud.js');
+  assert.ok(hud.includes("shapeDataUrl('star'"), 'the sparkle icon is painted by the shape painter');
 });
 
 test('treasure progress is a row of growing buds, never a 0/13 counter', () => {
@@ -28,6 +40,51 @@ test('treasure progress is a row of growing buds, never a 0/13 counter', () => {
   assert.deepEqual(pipSlots(0, 13), Array(13).fill(false));
   assert.deepEqual(pipSlots(3, 13).filter(Boolean).length, 3);
   assert.equal(pipSlots(99, 4).filter(Boolean).length, 4, 'never lights more buds than exist');
+});
+
+test('the basket takes the tool slot, so four chips stay four chips', () => {
+  assert.deepEqual(chipPlan(0), PERSISTENT_CHIPS);
+  assert.equal(chipPlan(3).length, HUD_CHIP_BUDGET);
+  assert.ok(chipPlan(3).includes('chip-bundles'));
+  assert.ok(!chipPlan(3).includes('chip-tool'));
+  assert.deepEqual(chipPlan(-2), PERSISTENT_CHIPS, 'a negative basket is empty');
+});
+
+test('goal progress is a count of lit objects, clamped to the row', () => {
+  assert.deepEqual(goalProgress('berry', 2, 5), { kind: 'berry', lit: 2, total: 5 });
+  assert.deepEqual(goalProgress('sign', 99, 3), { kind: 'sign', lit: 3, total: 3 });
+  assert.deepEqual(goalProgress('ornament', -4, 6), { kind: 'ornament', lit: 0, total: 6 });
+  assert.deepEqual(goalProgress('', 2, 5), { kind: '', lit: 2, total: 5 });
+  assert.deepEqual(goalProgress('berry', 2, 0), { kind: 'berry', lit: 0, total: 0 });
+});
+
+test('the goal chip carries its progress as pips, and no goal string is a fraction', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('id="goal-pips"'), 'the goal row exists');
+  assert.ok(html.includes('class="goal-pips hidden"'), 'it starts hidden until there is progress');
+  const game = read('src/game/game.js');
+  const start = game.indexOf('_updateGoal()');
+  const end = game.indexOf('_updateAim()', start);
+  const body = game.slice(start, end);
+  const goals = body.split('\n').filter((line) => /^\s*goal = /.test(line));
+  assert.ok(goals.length >= 6, 'the goal builder is present');
+  for (const line of goals) {
+    assert.ok(!/\bof\b/.test(line.replace(/\$\{[^}]*\}/g, '')), `no fraction in: ${line.trim()}`);
+    assert.ok(!/\p{Extended_Pictographic}/u.test(line), `no emoji prefix in: ${line.trim()}`);
+  }
+  assert.ok(body.includes('setGoalProgress('), 'the goal pips are driven from world state');
+});
+
+test('a hidden chip is actually not drawn', () => {
+  const css = read('src/style.css');
+  assert.ok(/\.chip\.hidden\s*\{[^}]*display:\s*none/.test(css), 'the chip rule must beat `.chip { display }`');
+  assert.ok(/\.goal-pips\.hidden\s*\{[^}]*display:\s*none/.test(css), 'an empty goal row is hidden too');
+});
+
+test('the basket hides the tool chip while it is carrying bundles', () => {
+  const hud = read('src/ui/hud.js');
+  assert.ok(hud.includes("this.toolChip?.classList.toggle('hidden', total > 0)"), 'the tool slot yields to the basket');
+  assert.ok(hud.includes("this.bundleChip.classList.toggle('hidden', total === 0)"), 'an empty basket stays hidden');
 });
 
 test('every pad sits on one painter-drawn slab', () => {

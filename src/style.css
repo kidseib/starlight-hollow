@@ -80,6 +80,12 @@ canvas#game {
   letter-spacing: 0.2px;
 }
 
+/* `.chip` sets a display, so the generic `.hidden` rule cannot win by itself.
+   A chip that is out of the four is not just dimmed: it is gone. */
+.chip.hidden {
+  display: none;
+}
+
 .chip-bundles {
   gap: 10px;
   padding: 9px 14px;
@@ -155,6 +161,13 @@ canvas#game {
 
 .chip-tool .chip-icon { font-size: 1rem; line-height: 1; }
 
+.chip-sparkles .chip-icon,
+#sparkle-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
 body[data-tool="whisk"] .chip-tool {
   border-color: rgba(95, 214, 196, 0.95);
   box-shadow: 0 0 0 3px rgba(95, 214, 196, 0.18);
@@ -177,6 +190,50 @@ body[data-tool="whisk"] .chip-tool {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Progress inside the goal chip: objects that light and grow, never a fraction. */
+.goal-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.goal-pips.hidden {
+  display: none;
+}
+
+.goal-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(58, 49, 72, 0.18);
+  box-shadow: inset 0 0 0 2px rgba(58, 49, 72, 0.14);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.goal-pip.lit {
+  transform: scale(1.35);
+}
+
+.goal-pips[data-kind="berry"] .goal-pip.lit {
+  background: #ff8fb8;
+  box-shadow: 0 0 8px rgba(255, 143, 184, 0.9);
+}
+
+.goal-pips[data-kind="sign"] .goal-pip.lit {
+  background: #ffc94b;
+  box-shadow: 0 0 8px rgba(255, 201, 75, 0.95);
+}
+
+.goal-pips[data-kind="ornament"] .goal-pip.lit {
+  background: #5fd6c4;
+  box-shadow: 0 0 8px rgba(95, 214, 196, 0.95);
+}
+
+#goal-speak svg {
+  display: block;
 }
 
 #goal-speak {

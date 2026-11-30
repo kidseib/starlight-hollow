@@ -18,7 +18,7 @@
           <span class="stars" id="star-slots"><i>☆</i><i>☆</i><i>☆</i><i>☆</i><i>☆</i></span>
         </div>
         <div class="chip" id="chip-sparkles">
-          <span class="ico">✨</span><span id="sparkle-count">0</span>
+          <img class="chip-icon" id="sparkle-icon" alt="" width="22" height="22"><span id="sparkle-count">0</span>
         </div>
         <div class="chip" id="chip-discoveries" title="Hidden treasures found">
           <span class="disc-ico" aria-hidden="true"><i></i></span><span class="disc-pips" id="disc-pips" role="img" aria-label="Treasures found"></span>
@@ -39,7 +39,8 @@
         </div>
         <div class="chip chip-goal" id="chip-goal">
           <img class="ico" id="goal-icon" alt="" width="20" height="20"><span id="goal-text">Follow Pip</span>
-          <button id="goal-speak" type="button" aria-label="Ask Pip what to do next" title="Ask Pip for help">🔊</button>
+          <span class="goal-pips hidden" id="goal-pips" aria-hidden="true"></span>
+          <button id="goal-speak" type="button" aria-label="Ask Pip what to do next" title="Ask Pip for help"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </div>
 

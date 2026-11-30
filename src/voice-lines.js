@@ -11,16 +11,6 @@ export const CALL_SITE_LINES = [
     "where": "src/game/game.js"
   },
   {
-    "text": "🌟 Visit the Star Tree!",
-    "voice": "pip",
-    "where": "src/game/game.js"
-  },
-  {
-    "text": "💖 Collect your Starberry!",
-    "voice": "pip",
-    "where": "src/game/game.js"
-  },
-  {
     "text": "A hidden treasure!",
     "voice": "pip",
     "where": "src/game/game.js"
@@ -92,6 +82,11 @@ export const CALL_SITE_LINES = [
   },
   {
     "text": "Choose a glowing arch in the meadow. Explore its island and try the glowing signs to find a Starberry.",
+    "voice": "pip",
+    "where": "src/game/game.js"
+  },
+  {
+    "text": "Collect your Starberry!",
     "voice": "pip",
     "where": "src/game/game.js"
   },
@@ -349,6 +344,11 @@ export const CALL_SITE_LINES = [
     "text": "Try once more!",
     "voice": "narrator",
     "where": "src/game/worldPuzzles.js"
+  },
+  {
+    "text": "Visit the Star Tree!",
+    "voice": "pip",
+    "where": "src/game/game.js"
   },
   {
     "text": "Watch them move!",

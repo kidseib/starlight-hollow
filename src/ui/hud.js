@@ -8,11 +8,30 @@ import { shapeDataUrl } from '../world/ornaments.js';
 export const HUD_CHIP_BUDGET = 4;
 export const PERSISTENT_CHIPS = ['chip-goal', 'chip-sparkles', 'chip-discoveries', 'chip-tool'];
 
+/**
+ * There are four chips on screen and never a fifth. The basket is the one
+ * contextual slot: while a child carries bundles it takes the tool chip's
+ * place, because what is in the basket matters more than what is in hand.
+ */
+export function chipPlan(basket = 0) {
+  const carrying = Math.max(0, Math.floor(Number(basket) || 0)) > 0;
+  return carrying
+    ? ['chip-goal', 'chip-sparkles', 'chip-discoveries', 'chip-bundles']
+    : [...PERSISTENT_CHIPS];
+}
+
 /** One bud per hidden treasure; found buds are lit and grow. */
 export function pipSlots(found, total) {
   const slots = Math.max(0, Math.floor(Number(total) || 0));
   const lit = Math.max(0, Math.min(slots, Math.floor(Number(found) || 0)));
   return Array.from({ length: slots }, (_, i) => i < lit);
+}
+
+/** The goal chip's growing row: what is done, out of how many, of what kind. */
+export function goalProgress(kind, done, total) {
+  const count = Math.max(0, Math.floor(Number(total) || 0));
+  const lit = Math.max(0, Math.min(count, Math.floor(Number(done) || 0)));
+  return { kind: kind || '', lit, total: count };
 }
 
 export class HUD {
@@ -31,6 +50,8 @@ export class HUD {
     this.bannerSub = document.getElementById('banner-sub');
     this.sparkleCount = document.getElementById('sparkle-count');
     this.sparkleChip = document.getElementById('chip-sparkles');
+    this.sparkleIcon = document.getElementById('sparkle-icon');
+    if (this.sparkleIcon) this.sparkleIcon.src = shapeDataUrl('star', { size: 64 });
     this.starSlots = document.querySelectorAll('#star-slots i');
     this.zoneChip = document.getElementById('chip-zone');
     this.goalText = document.getElementById('goal-text');
@@ -62,6 +83,7 @@ export class HUD {
     this.toolName = document.getElementById('tool-name');
     this.device = 'mouse';
     this.discoveryPips = document.getElementById('disc-pips');
+    this.goalPips = document.getElementById('goal-pips');
     this.goalIcon = document.getElementById('goal-icon');
     if (this.goalIcon) this.goalIcon.src = shapeDataUrl('star', { size: 64 });
     this._discLit = -1;
@@ -153,6 +175,39 @@ export class HUD {
     if (this.goalText) this.goalText.textContent = text;
   }
 
+  /**
+   * Draw the goal's progress as objects that light and grow. A child counts
+   * them by shape, not by reading a fraction. An empty kind hides the row.
+   */
+  setGoalProgress(kind, done, total) {
+    this.goalPips ||= document.getElementById('goal-pips');
+    const row = this.goalPips;
+    if (!row) return;
+    const { kind: k, lit, total: n } = goalProgress(kind, done, total);
+    if (!k || n === 0) {
+      row.classList.add('hidden');
+      row.textContent = '';
+      row.removeAttribute('data-kind');
+      row.removeAttribute('aria-label');
+      return;
+    }
+    row.dataset.kind = k;
+    row.classList.remove('hidden');
+    if (row.children.length !== n) {
+      row.textContent = '';
+      for (let i = 0; i < n; i += 1) {
+        const pip = document.createElement('i');
+        pip.className = 'goal-pip';
+        row.appendChild(pip);
+      }
+    }
+    Array.from(row.children).forEach((pip, i) => {
+      pip.classList.toggle('lit', i < lit);
+    });
+    const noun = k === 'berry' ? 'Starberries' : k === 'sign' ? 'signs' : 'ornaments';
+    row.setAttribute('aria-label', `${lit} of ${n} ${noun}`);
+  }
+
   setSparkles(n) {
     if (!this.sparkleCount) return;
     if (this.sparkleCount.textContent !== String(n)) {
@@ -218,7 +273,9 @@ export class HUD {
         changed = true;
       }
     }
+    // The basket and the tool share one slot, so the HUD stays at four chips.
     this.bundleChip.classList.toggle('hidden', total === 0);
+    this.toolChip?.classList.toggle('hidden', total > 0);
     if (changed && total > 0) {
       this.bundleChip.classList.remove('pulse');
       void this.bundleChip.offsetWidth;

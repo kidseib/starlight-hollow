@@ -1143,49 +1143,60 @@ export class Game {
     if (!zone) return;
     let goal = '';
     let speech = '';
+    let progress = ['', 0, 0];
     if (zone.kind === 'hub') {
       const count = this.starCount();
       const holding = this.heldOrnaments().length;
       if (holding > 0) {
-        goal = '🪄 Hang your shard on the Star Tree';
+        goal = 'Hang your shard on the Star Tree';
         speech = 'Find the matching empty shape on the Star Tree and zap it to hang your shard.';
+        progress = ['ornament', this.placed.size, ORNAMENTS.length];
       } else if (isComplete([...this.placed])) {
-        goal = '🌟 The Star Tree is decorated';
+        goal = 'The Star Tree is decorated';
         speech = 'You decorated the Star Tree! Explore the islands and find more surprises with Pip.';
+        progress = ['berry', count, ZONE_STAR_ORDER.length];
       } else if (this.placed.size > 0) {
-        goal = `🎀 ${this.placed.size} of ${ORNAMENTS.length} ornaments`;
+        goal = 'Hang your ornaments';
         speech = 'Look for glowing star shards on the islands, then bring them to the Star Tree.';
+        progress = ['ornament', this.placed.size, ORNAMENTS.length];
       } else if (this.endingPlayed) {
-        goal = '✨ Explore the hollow with Pip';
+        goal = 'Explore the hollow with Pip';
         speech = 'The Star Tree is awake. You can keep exploring, finding keepsakes and visiting Lantern Hollow.';
+        progress = ['berry', count, ZONE_STAR_ORDER.length];
       } else if (count >= ZONE_STAR_ORDER.length) {
-        goal = '🌟 Visit the Star Tree!';
+        goal = 'Visit the Star Tree!';
         speech = 'You found all five Starberries. Go to the Star Tree in the meadow to wake it!';
+        progress = ['berry', count, ZONE_STAR_ORDER.length];
       } else if (count === 0) {
-        goal = '🍃 Choose a glowing arch';
+        goal = 'Choose a glowing arch';
         speech = 'Choose a glowing arch in the meadow. Explore its island and try the glowing signs to find a Starberry.';
+        progress = ['berry', 0, ZONE_STAR_ORDER.length];
       } else {
-        goal = `💖 ${count} of ${ZONE_STAR_ORDER.length} Starberries · keep exploring`;
+        goal = 'Find the Starberries';
         speech = `You have ${count} Starberries. Choose another glowing arch and try its signs to find more.`;
+        progress = ['berry', count, ZONE_STAR_ORDER.length];
       }
     } else if (zone.id === HOLLOW.zone) {
       goal = HOLLOW.goal;
       speech = 'Explore Lantern Hollow. Follow the moonlight and look in quiet corners for hidden treasures.';
     } else if (this.stars[zone.id]) {
-      goal = '🏠 Back through the arch';
+      goal = 'Back through the arch';
       speech = 'You found this island’s Starberry. Walk back through the glowing arch to the meadow, or stay and explore.';
     } else {
       const solved = zone.stations.filter((s) => this.solvedStations.has(s.id)).length;
       if (solved >= zone.stations.length) {
-        goal = '💖 Collect your Starberry!';
+        goal = 'Collect your Starberry!';
         speech = 'You solved every sign here! Follow the glowing beam to the middle of the island and collect your Starberry.';
+        progress = ['sign', zone.stations.length, zone.stations.length];
       } else {
-        goal = `${solved} of ${zone.stations.length} signs solved`;
+        goal = 'Try the glowing signs';
         speech = `Explore ${zone.name}. Find a glowing sign, listen to Pip, and zap your answer. ${zone.stations.length - solved} signs are waiting.`;
+        progress = ['sign', solved, zone.stations.length];
       }
     }
     this.objectiveSpeech = speech;
     this.hud.setGoal(goal);
+    this.hud.setGoalProgress(progress[0], progress[1], progress[2]);
   }
 
   // ------------------------------------------------------------------- aim --
