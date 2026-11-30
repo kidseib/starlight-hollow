@@ -12,6 +12,21 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.34 — 30 November 2026
+
+**The cairn that counts with you.**
+
+- New at Tallybrook Falls: a stack of worn stones plays a counting game. Pip says
+a number, and the child zaps the stone carrying the number that comes next —
+fifteen, sixteen, seventeen, eighteen, nineteen, twenty.
+- Every stone shows a numeral and says its own number when tapped. Each right
+answer lifts one more slab into a spiral stair; at twenty the cairn's lantern
+lights and the stair is whole to climb.
+- A wrong stone never takes a step away: Pip repeats the question, then offers a
+hint that counts up one at a time.
+- New spoken prompts: one sentence per round (“Sixteen. Which stone comes
+next?”), so the number and the question arrive in one breath.
+
 ## 0.1.5-beta.33 — 30 November 2026
 
 **A tide pool that wakes up when you build its word.**
