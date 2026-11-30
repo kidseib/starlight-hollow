@@ -140,10 +140,7 @@ function pollTitlePad() {
   const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : null;
   const pad = pads ? Array.from(pads).find((p) => p && p.connected !== false) : null;
   const buttons = pad?.buttons;
-  if (padStartEdge(titlePadPrev, buttons)) {
-    greetFromTitle();
-    beginPlay();
-  }
+  if (padStartEdge(titlePadPrev, buttons)) beginPlay();
   titlePadPrev = padStartHeld(buttons);
 }
 
@@ -199,7 +196,7 @@ window.addEventListener('keydown', (e) => {
   // every other key is a first touch that makes Pip speak. Both are forgiving:
   // nothing is required and nothing can be got wrong.
   if (!started) {
-    if (startKey(e)) { greetFromTitle(); beginPlay(); }
+    if (startKey(e)) beginPlay();
     else if (!e.repeat) greetFromTitle();
   }
   if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
