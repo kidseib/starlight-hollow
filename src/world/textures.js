@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paintAnimal } from './animalArt.js';
 
 const FONT = "'Fredoka Variable', 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif";
 const INK = '#26314f';
@@ -267,6 +268,15 @@ function drawGrid(ctx, emoji, count, box) {
   }
 }
 
+/**
+ * How many counting dots belong under a numeral. Only a single digit gets
+ * them; nine dots under "16" would teach a child the wrong number.
+ */
+export function numberDots(text) {
+  const n = parseInt(text, 10);
+  return Number.isFinite(n) && n >= 1 && n <= 9 ? n : 0;
+}
+
 /** Build a 256px transparent glyph canvas texture for a pad or sign. */
 export function glyphTexture(spec) {
   const canvas = document.createElement('canvas');
@@ -282,15 +292,24 @@ export function glyphTexture(spec) {
     drawText(ctx, spec.text, 190);
   } else if (kind === 'number') {
     drawText(ctx, spec.text, 150, CREAM, INK, 15, 94);
-    drawDots(ctx, Math.max(1, Math.min(9, parseInt(spec.text, 10) || 1)), true);
+    // Counting dots only under a single digit: nine dots under sixteen would
+    // teach the wrong number, and the teens are read from the numeral itself.
+    const dots = numberDots(spec.text);
+    if (dots) drawDots(ctx, dots, true);
   } else if (kind === 'word') {
     drawText(ctx, spec.text, 74, CREAM, INK, 12);
   } else if (kind === 'dots') {
     drawDots(ctx, spec.count);
   } else if (kind === 'shape') {
     drawShape(ctx, spec.shape, spec.color || '#ffd166');
+  } else if (kind === 'picture') {
+    // Animal friends are painted by the world's own brush, never borrowed from
+    // the platform emoji font, so every platform sees the same character.
+    drawPlate(ctx);
+    paintAnimal(ctx, spec.picture, 150, 128, 134);
   } else if (kind === 'icon') {
-    // Picture cards: a warm plate keeps every emoji readable on the dark sign.
+    // A few non-animal pictures still use the platform font until their own
+    // painter lands; the animal pads no longer do.
     drawPlate(ctx);
     drawEmoji(ctx, spec.text, 128, 134, 148);
   } else if (kind === 'group') {

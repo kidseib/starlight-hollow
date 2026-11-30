@@ -52,14 +52,14 @@ test('decorative emoji are gone from letter/word pads and market cards', () => {
   assert.ok(!/\p{Extended_Pictographic}/u.test(shopMarkup), 'no emoji price or owned badge');
 });
 
-test('the remaining borrowed pictures are only the animal picture pads', () => {
-  // Documented remainder: the animal pictures on `kind: 'icon'` pads still use
-  // the platform emoji font. They are content, not chrome, and each needs its
-  // own painted character before B-09 is finished.
+test('animal picture pads are painted, not borrowed', () => {
+  // B-09's remainder is finished: the friends on the sound-matching path and
+  // the memory pads are drawn by `animalArt.js` and share one look everywhere.
   const puzzles = read('src/game/worldPuzzles.js');
-  const icons = [...puzzles.matchAll(/kind: 'icon', text: '([^']+)'/g)].map((m) => m[1]);
-  assert.ok(icons.length > 0, 'picture pads still exist');
-  assert.ok(new Set(icons).size <= 34, 'no new emoji pictures snuck in');
+  const pictures = [...puzzles.matchAll(/kind: 'picture', picture: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(pictures, ['frog', 'bird', 'owl'], 'the listening path asks with painted friends');
+  const art = read('src/world/animalArt.js');
+  for (const name of pictures) assert.ok(art.includes(`function ${name}(ctx)`), `${name} has a painter`);
 });
 
 test('the hub garden merges each posy cluster instead of drawing every petal', () => {

@@ -6,6 +6,7 @@ import {
   isSequenceCorrect, patternComplete, dimmedChoices,
 } from '../src/game/worldPuzzles.js';
 import { countWord, countingRange } from '../src/game/numbers.js';
+import { numberDots } from '../src/world/textures.js';
 
 const cairn = puzzleFor('falls-cairn');
 
@@ -91,4 +92,27 @@ test('the cairn is a place on the falls with a reward worth walking to', () => {
   }
   assert.ok(cairn.success.toLowerCase().includes('twenty'), 'the reward names the whole count');
   assert.ok(cairn.success.toLowerCase().includes('stair'), 'the cairn really changes shape');
+
+  // The falls' plateau ends east of x = 40 and the ground drops away. A stone
+  // past that edge sinks below the crest; twenty once hid behind nineteen.
+  for (const choice of cairn.choices) {
+    assert.ok(choice.at.x < 40, `${choice.id} stands on the flat shelf, not the cliff`);
+    assert.ok(choice.at.z > -26, `${choice.id} stays on the shelf`);
+    assert.ok(Math.hypot(choice.at.x - at.x, choice.at.z - at.z) <= 7,
+      `${choice.id} rings the cairn closely enough to read together`);
+  }
+  const zs = cairn.choices.map((c) => c.at.z);
+  assert.ok(Math.max(...zs) - Math.min(...zs) <= 10, 'the fan fits one view');
+});
+
+test('a teen numeral never carries single-digit counting dots', () => {
+  // A pad's dots are a counting aid, not decoration. Nine dots under "16"
+  // would tell a child the number is nine.
+  assert.equal(numberDots('16'), 0);
+  assert.equal(numberDots('20'), 0);
+  assert.equal(numberDots('14'), 0);
+  assert.equal(numberDots('7'), 7);
+  assert.equal(numberDots('1'), 1);
+  assert.equal(numberDots('0'), 0);
+  for (const choice of cairn.choices) assert.equal(numberDots(choice.glyph.text), 0);
 });

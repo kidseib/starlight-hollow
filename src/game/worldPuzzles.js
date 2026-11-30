@@ -272,7 +272,10 @@ export const WORLD_PUZZLES = [
     mechanism: 'number-cairn',
     subject: 'numbers',
     title: 'The Counting Cairn',
-    at: { x: 40, z: -24 },
+    // On the flat shelf west of the falls lip. The first placement sat on the
+    // cliff edge, so the last two stones sank below the crest and twenty hid
+    // behind nineteen; the whole cairn moved into the clear.
+    at: { x: 35, z: -22 },
     faceTo: { x: 0, z: 0 },
     icon: '🪨',
     instruction:
@@ -293,12 +296,14 @@ export const WORLD_PUZZLES = [
     choices: [
       // Fourteen is the one stone that is never a step: close enough to look
       // plausible beside the teens, and it has a real spoken word when tapped.
-      { id: '14', glyph: numberGlyph('14'), at: { x: 32.6, z: -19.4 } },
-      { id: '16', glyph: numberGlyph('16'), at: { x: 35.4, z: -18.2 } },
-      { id: '17', glyph: numberGlyph('17'), at: { x: 38.2, z: -17.4 } },
-      { id: '18', glyph: numberGlyph('18'), at: { x: 41.0, z: -18.0 } },
-      { id: '19', glyph: numberGlyph('19'), at: { x: 43.4, z: -19.6 } },
-      { id: '20', glyph: numberGlyph('20'), at: { x: 44.6, z: -22.2 } },
+      // A fan around the cairn's open face: three stones either side of the
+      // approach, so the mound and its rising stair stay in view between them.
+      { id: '14', glyph: numberGlyph('14'), at: { x: 31.4, z: -16.6 } },
+      { id: '16', glyph: numberGlyph('16'), at: { x: 33.0, z: -15.8 } },
+      { id: '17', glyph: numberGlyph('17'), at: { x: 34.8, z: -15.5 } },
+      { id: '18', glyph: numberGlyph('18'), at: { x: 28.6, z: -21.1 } },
+      { id: '19', glyph: numberGlyph('19'), at: { x: 28.6, z: -22.9 } },
+      { id: '20', glyph: numberGlyph('20'), at: { x: 29.1, z: -24.6 } },
     ],
     answer: '16',
   },
@@ -321,9 +326,9 @@ export const WORLD_PUZZLES = [
     call: 'frog',
     callLine: 'Croak... croak...',
     choices: [
-      { id: 'frog', glyph: { kind: 'icon', text: '🐸' }, at: { x: -30.2, z: 22.0 } },
-      { id: 'bird', glyph: { kind: 'icon', text: '🐤' }, at: { x: -34.0, z: 20.4 } },
-      { id: 'owl', glyph: { kind: 'icon', text: '🦉' }, at: { x: -37.8, z: 22.0 } },
+      { id: 'frog', glyph: { kind: 'picture', picture: 'frog' }, at: { x: -30.2, z: 22.0 } },
+      { id: 'bird', glyph: { kind: 'picture', picture: 'bird' }, at: { x: -34.0, z: 20.4 } },
+      { id: 'owl', glyph: { kind: 'picture', picture: 'owl' }, at: { x: -37.8, z: 22.0 } },
     ],
     answer: 'frog',
   },

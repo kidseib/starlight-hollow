@@ -12,6 +12,21 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.36 — 30 November 2026
+
+**The animals are painted by hand.**
+
+- Every animal picture on a pad is now drawn by the game's own brush: the frog,
+chick and owl on the Listening Path, the memory friends (dog, cat, bee,
+butterfly, ladybug, fish, turtle, crab) and the station signs. No platform emoji
+font, so the same frog appears on Windows, Android and the web.
+- Teen numbers no longer carry counting dots. Nine dots under "16" could teach
+the wrong number, so dots now appear only under 1–9.
+- The Counting Cairn moved onto the flat shelf west of the falls lip. Its six
+stones now ring the cairn in a fan, so all of them stand on even ground and the
+cairn shows between them; before, the last two sank below the crest and twenty
+hid behind nineteen.
+
 ## 0.1.5-beta.35 — 30 November 2026
 
 **The cairn that counts with you.**
