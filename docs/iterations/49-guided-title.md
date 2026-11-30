@@ -156,7 +156,9 @@ packaged bundles 1,096,913 B and 1,096,915 B. The APK grew 34,714 B and the ZIP
 ## Cleanup
 
 Removed from `main` after publishing: `.github/workflows/land49.yml`,
-`.github/workflows/land49fix.yml` and `patches/p49_00..04`. Only `release.yml`
+`.github/workflows/land49fix.yml`, `.github/workflows/land49css.yml`,
+`.github/workflows/land49css2.yml` and `.github/workflows/land49docs.yml`, plus
+`patches/d49_00`…`d49_04` and the stale `patches/p49css`. Only `release.yml`
 and `append-devlog.yml` remain. Local scratch (archives, unpacked asar, patch
 fragments, `dist/`) was deleted.
 
