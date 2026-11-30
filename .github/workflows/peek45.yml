@@ -1,0 +1,18 @@
+name: peek45
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/jobs/${{ inputs.job }}/logs" -o /tmp/job.log
+          grep -inE 'drawCalls|introCalls|draw|budget' /tmp/job.log | tail -12
