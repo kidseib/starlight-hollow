@@ -57,25 +57,29 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   six stones fanned around it. 754/758 draw calls (146 under 900), 181 tests,
   604 clips, bundle 1060.8 kB raw / 283.7 kB gzip; beta.36 published.
 
-## Now — M4 mechanic families
+- Iteration 48: **B-09 closed.** Every remaining pad, sign, pattern, counting
+group, sum and take is painted by the game's own brush (seventeen new icon
+painters, a shared `picture` path for rows, columns and grids); no pad depends on
+an emoji font. The Counting Cairn's spiral stair is rebuilt as five solid stone
+steps with dark rims and warm tops, seated on the terrain and no longer spinning.
+757/761 draw calls (143 under 900), 189 tests, 604 clips (byte-identical to
+beta.36 — no new dialogue), bundle 1071.2 kB raw / 286.0 kB gzip; beta.37
+published.
 
-1. **B-09 tail**: the animal half is painted (iteration 47). What remains are
-   the non-animal icons — moon, sun, leaf, hat, sock, eyes — and the counting
-   groups, plus the cairn stair's contrast at close range. The named next task
-   in `HANDOFF.md`.
+## Now — M3 non-reading usability
+
+1. **B-07 guided title demo**: a cold boot teaches walk, look and press by
+   watching Pip do it once, spoken, then invites the child to try; any real input
+   skips it. The named next task in `HANDOFF.md`.
+2. **B-10 spoken market**: prices and choices said aloud as the child faces them.
 
 ## Now — M1 stability and device truth
 
-4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
+3. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
-5. **Physical pass**: one Android phone/tablet and one Windows PC through
+4. **Physical pass**: one Android phone/tablet and one Windows PC through
    `docs/PLAYTEST.md`, including a listening pass that starts with the Twin
    Spouts lines, the cat gate, the 11 number words and the 43 phoneme clips.
-
-## Next — M3 non-reading usability
-
-6. Title as a guided demo (B-07).
-7. Spoken market (B-10).
 
 ## Later — M5 to M9
 
@@ -98,8 +102,9 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   46276587262 attempt 1 failed on that timing and passed on re-run. The gate now
   waits for batching to settle and judges the median of 60 frames; five
   consecutive fresh boots passed (94–98 draw calls).
-- Three build-it stations and one counting crossing exist; each family is ready
-  for more.
+- Eight build-it stations now exist (Sound Arch, Word Tree, Tide Pool, Counting
+  Steps, Twenty Steps, Twin Spouts, Crate Ferry, Counting Cairn); each family is
+  ready for more.
 - `v0.1.5-beta.11`'s Windows package shipped with no clips (Windows path bug in
   the bake, hidden by `continue-on-error`). Fixed in beta.14 and now gated; do
   not hand out beta.11 for Windows. The release is left in place pending the

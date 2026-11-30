@@ -12,7 +12,7 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased
+## 0.1.5-beta.37 — 30 November 2026
 
 **Every picture on every pad is painted by hand.**
 
