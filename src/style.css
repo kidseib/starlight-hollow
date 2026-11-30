@@ -791,8 +791,14 @@ body[data-tool="whisk"] .chip-tool {
   transform: translateY(-1px);
 }
 
+/* The pulse is a glow, never a transform: the button's box must hold still so
+   an automated click (and a small child's aim) always lands where it looks. */
 @keyframes play-pulse {
-  50% { transform: translateY(-3px) scale(1.025); }
+  50% {
+    box-shadow: 0 12px 0 #c58413, 0 22px 40px rgba(30, 20, 70, 0.4),
+      0 0 0 14px rgba(255, 226, 122, 0.2);
+    filter: brightness(1.06);
+  }
 }
 
 .grown-up {
