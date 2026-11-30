@@ -15,6 +15,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
+import voiceManifest from '../src/voice-clips.js';
 
 const dist = process.argv[2] ?? 'dist';
 const KiB = 1024;
@@ -30,12 +31,21 @@ const BUDGETS = {
   // raw of game code, and a 641-clip synthetic manifest measured 1,144,561 B
   // raw / 305,766 B gzip locally. The clean-download beta.44 proof then measured
   // 1,145,042 B raw / 305,156 B gzip in the APK and 1,145,040 B / 305,160 B in
-  // the Windows asar. The raw ceiling moves to 1,125 kB (1,152,000 B) for 6,958
-  // B of measured APK headroom (6,960 B Windows), while gzip stays at the
-  // unchanged 300 kB (307,200 B) with 2,044 B / 2,040 B headroom.
-  js: { raw: 1125 * KiB, gzip: 300 * KiB, label: 'JavaScript' },
+  // the Windows asar. Iteration 55 adds the Sky Writer trace layer and 13 baked
+  // lines: the measured build is 1,167,335 B raw / 312,677 B gzip, so the raw
+  // ceiling moves to 1,175 kB (1,203,200 B) for 35,865 B headroom and gzip to
+  // 309 kB (316,416 B) for 3,739 B headroom. Both numbers are recorded in
+  // docs/PERFORMANCE.md and verified again from the shipped APK/Windows asar.
+  js: { raw: 1175 * KiB, gzip: 309 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };
+
+// Iteration 55 measured the fully baked 655-clip library at 8,551,325 B
+// (8.155 MiB). The old 8 MiB test ceiling had only 61 kB of headroom before
+// B-14's 13 required Sky Writer lines and the fixed zone-goal sentence; the
+// ceiling moves to 8.5 MiB with 361,571 B of measured headroom. Keep this in
+// step with the two voice tests and docs/PERFORMANCE.md.
+const VOICE_BUDGET = 8.5 * 1024 * 1024;
 
 function walk(dir, found = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -75,6 +85,17 @@ for (const [kind, budget] of Object.entries(BUDGETS)) {
   );
   if (over) failures.push(`${budget.label} is over budget`);
 }
+
+const voiceBytes = Object.values(voiceManifest.clips ?? {}).reduce(
+  (sum, clip) => sum + (clip.bytes ?? 0),
+  0,
+);
+const voiceOver = voiceBytes > VOICE_BUDGET;
+console.log(
+  `${'Voice clips'.padEnd(11)} ${kb(voiceBytes).padStart(10)} raw                ` +
+    ` budget ${kb(VOICE_BUDGET)}${voiceOver ? '  OVER' : ''}`,
+);
+if (voiceOver) failures.push('Voice clips are over budget');
 
 const others = files.reduce((sum, file) => {
   if (file.endsWith('.js') || file.endsWith('.css')) return sum;

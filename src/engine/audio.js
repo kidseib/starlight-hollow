@@ -240,6 +240,19 @@ export class GameAudio {
     this.tone({ freq: 1046, to: 1568, type: 'triangle', dur: 0.09, gain: 0.08 });
   }
 
+  /** B-14: a soft chalk tick as a letter stroke is earned. */
+  traceMark(step = 1) {
+    const note = [523.25, 659.25, 783.99, 1046.5][Math.max(0, Math.min(3, step - 1))];
+    this.tone({ freq: note, type: 'sine', dur: 0.12, gain: 0.055, echo: 0.18 });
+    this.noise({ dur: 0.035, gain: 0.018, freq: 3200, q: 1.2 });
+  }
+
+  /** A gentle slipped-chalk sound for a direction hint; never a buzzer. */
+  traceSlip() {
+    this.tone({ freq: 392, to: 294, type: 'sine', dur: 0.16, gain: 0.045, echo: 0.12 });
+    this.noise({ dur: 0.06, gain: 0.02, freq: 2200, q: 0.9 });
+  }
+
   whoosh() {
     this.noise({ dur: 0.38, gain: 0.12, freq: 1200, q: 0.7 });
   }

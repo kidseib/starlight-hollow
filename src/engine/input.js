@@ -199,6 +199,16 @@ export class Input {
     return this.firing || this.down('KeyE') || this.down('Enter') || this.touch.holding || this.pad.holding;
   }
 
+  /**
+   * B-14: the same held trigger also drives a trace. Mouse fallback users hold
+   * the left button and drag to look, so `dragging` is a pen too; pointer-lock
+   * mouse, keyboard E/Enter, controller RT/X and touch's Zap button all already
+   * feed `firingHeld`. One state, four devices.
+   */
+  get traceHeld() {
+    return this.firingHeld || this.dragging;
+  }
+
   setTouchJump(held) {
     this.touch.jump = !!held;
   }

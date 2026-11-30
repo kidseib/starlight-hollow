@@ -12,6 +12,43 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.45 — 30 November 2026
+
+**Write a letter in the sky.**
+
+- The Sky Writer is a new puzzle on the Pattern Peaks sky shelf. A glowing
+  slate shows a capital **L** being drawn stroke by stroke: start at the star,
+  straight down, then across to the right. The child copies it with the
+  reticle, then writes a capital **T**: across the top first, then down the
+  middle. The sky shelf lights when both letters are written.
+- This is drawing, not another answer pad. Hold the trigger and move the
+  reticle along the glowing path; lift between strokes. Mouse, tap, keyboard
+  (E or Enter), and a controller's RT or X all use the same held trigger and the
+  same camera ray. Nothing asks the child to read: the slate shows the stroke
+  order with numbered stars and arrows while Pip says the direction aloud.
+- A wrong start or a stroke drawn backwards never removes work, never counts a
+  miss and never costs a sparkle. It only brings the spoken hint back and
+  flashes the slate's edge. A partly drawn stroke can be resumed after a pause
+  or a walk away, and the start star is still there when the child returns.
+- Each stroke lands with its own pen sound, each letter ends with a warm chime,
+  and the finished slate opens the Sky Writer's star medallions. The four-chip
+  HUD, saves, progression, offline play and the existing aim path are unchanged.
+- **Found while playing:** after the demonstration, the first stroke had no
+  glowing start star because the slate treated "no live stroke" as "nothing to
+  show". The active stroke now stays lit until it is earned, including after a
+  walk-away.
+- **Found while playing:** at a phone-sized viewport the grown-up pause panel
+  was taller than the screen and centred, pushing Continue above the top edge.
+  The panel now scrolls from the top while it is taller than the viewport, and
+  Continue returns keyboard focus to the game instead of leaving it on a hidden
+  button.
+- **Also found while playing:** the Pattern Peaks objective used a sentence
+  assembled at runtime, so it fell through to the device voice and showed the
+  "Speech is unavailable" warning. It is now one fixed baked sentence; the goal
+  pips still show how many signs are waiting. The voice library is **655
+  clips**; every new Sky Writer instruction, hint, round call, correction,
+  success line and the fixed objective line is one bundled Kokoro clip.
+
 ## 0.1.5-beta.44 — 30 November 2026
 
 **A glade that claps back.**

@@ -150,7 +150,15 @@ export async function buildScript() {
     // The counting cairn asks one whole sentence per round ("Fifteen. Which
     // stone comes next?"). Baking the sentence, not stitching a number word to
     // a question, keeps the prompt in one breath and one clip.
-    for (const round of puzzle.rounds ?? []) add('puzzle-round', round.line, VOICE_OF.pip);
+    for (const round of puzzle.rounds ?? []) {
+      add('puzzle-round', round.line, VOICE_OF.pip);
+      // B-14 rounds carry the short turn reminder and the direction hint as
+      // whole authored sentences. Bake each one; never stitch a direction to a
+      // letter at play time.
+      add('puzzle-round', round.turn, VOICE_OF.pip);
+      add('puzzle-hint', round.hint, VOICE_OF.pip);
+      add('puzzle-success', round.success, VOICE_OF.pip);
+    }
   }
   // B-17: each loose plank names its own length when tapped. These are whole
   // clauses, not stitched number words, so a slow tap cannot scramble them.

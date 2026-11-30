@@ -10,6 +10,7 @@
 
 import * as THREE from 'three';
 import { glyphTexture, makeSprite } from './textures.js';
+import { traceGuide, tracePointAt } from '../game/trace.js';
 import { mergeStatic } from './staticMerge.js';
 import { mulberry32, lerp, smoothstep } from '../engine/utils.js';
 import { reshuffledSlots } from '../game/choiceShuffle.js';
@@ -2074,6 +2075,441 @@ function buildNumberCairn(island, def, accent) {
 }
 
 /**
+ * B-14: the live writing face of the Sky Writer. The guide is drawn on a
+ * canvas pinned to the standing stone, so the letter, the start star and the
+ * direction arrows always face the child. The same canvas paints the
+traced ink, the silent demonstration and the pen tip.
+ *
+ * It is deliberately a 2D surface on a 3D slate: a child traces what they see,
+ * while the stone turns to face them. No answer pad, no reading prompt.
+ */
+function buildTraceSheet(stone, accent = 0xffb3d9) {
+  const SIZE = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const ctx = canvas.getContext('2d');
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.6, 1.6),
+    new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false }),
+  );
+  plane.position.set(0, 1.32, 0.655);
+  plane.renderOrder = 4;
+  // The standing stone's own glyph face is hidden: this overlay is the slate.
+  stone.face.visible = false;
+  stone.group.add(plane);
+
+  let guide = traceGuide(0);
+  let state = null;
+  let demo = null;
+  let pen = null;
+  let solved = false;
+  let wrongFlash = 0;
+
+  const px = (point) => ({ x: SIZE / 2 + point.x * 300, y: SIZE / 2 - point.y * 300 });
+
+  function path(points) {
+    if (!points.length) return;
+    ctx.beginPath();
+    const first = px(points[0]);
+    ctx.moveTo(first.x, first.y);
+    for (let i = 1; i < points.length; i += 1) {
+      const p = px(points[i]);
+      ctx.lineTo(p.x, p.y);
+    }
+  }
+
+  function star(x, y, radius, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    for (let i = 0; i < 10; i += 1) {
+      const r = i % 2 === 0 ? radius : radius * 0.44;
+      const a = -Math.PI / 2 + (i / 10) * Math.PI * 2;
+      const sx = Math.cos(a) * r;
+      const sy = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = radius * 1.6;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function arrow(stroke) {
+    if (!stroke?.points?.length) return;
+    const a = px(stroke.points[stroke.points.length - 2] ?? stroke.points[0]);
+    const b = px(stroke.points[stroke.points.length - 1]);
+    const angle = Math.atan2(b.y - a.y, b.x - a.x);
+    const tip = { x: b.x + Math.cos(angle) * 23, y: b.y + Math.sin(angle) * 23 };
+    ctx.save();
+    ctx.translate(tip.x, tip.y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(13, 0);
+    ctx.lineTo(-10, -11);
+    ctx.lineTo(-5, 0);
+    ctx.lineTo(-10, 11);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 243, 176, 0.9)';
+    ctx.shadowColor = 'rgba(255, 214, 120, 0.9)';
+    ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function partial(stroke, amount) {
+    const points = [];
+    const steps = 22;
+    const total = Math.max(0, Math.min(1, amount));
+    for (let i = 0; i <= steps; i += 1) {
+      points.push(tracePointAt(guide.id, stroke.index, total * (i / steps) * stroke.total));
+    }
+    return points;
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    // With no live state (after the demonstration, or after a walk-away), the
+    // first unearned stroke is still the active one: its glowing star is the
+    // only instruction a pre-reader needs when they come back to the slate.
+    const activeStroke = demo
+      ? demo.stroke
+      : state && !state.done ? state.strokeIndex : solved ? -1 : 0;
+    const completed = demo ? demo.stroke : state ? state.strokeIndex : 0;
+
+    for (const stroke of guide.strokes) {
+      const isActive = stroke.index === activeStroke;
+      const isDone = solved || stroke.index < completed || (state?.done && !demo);
+      const points = stroke.points.map(px);
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.setLineDash(isActive || !isDone ? [12, 12] : []);
+      ctx.lineWidth = isActive ? 11 : 8;
+      ctx.strokeStyle = isActive
+        ? 'rgba(255, 246, 205, 0.94)'
+        : isDone
+          ? 'rgba(255, 210, 120, 0.78)'
+          : 'rgba(255, 240, 220, 0.46)';
+      path(stroke.points);
+      ctx.stroke();
+      ctx.restore();
+
+      if (isActive) {
+        const start = points[0];
+        star(start.x, start.y, 20, 'rgba(255, 218, 110, 0.98)');
+        arrow(stroke);
+        ctx.save();
+        ctx.font = '700 20px system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(255, 250, 225, 0.9)';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(stroke.index + 1), start.x, start.y - 31);
+        ctx.restore();
+      }
+    }
+
+    // Completed strokes stay bright: the world remembers the part already
+    // written, even while the next stroke is waiting.
+    for (const stroke of guide.strokes.slice(0, Math.max(0, completed))) {
+      const points = stroke.points.map(px);
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 20;
+      ctx.strokeStyle = 'rgba(255, 231, 151, 0.92)';
+      ctx.shadowColor = 'rgba(255, 211, 92, 0.9)';
+      ctx.shadowBlur = 14;
+      path(stroke.points);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Live ink, or the demonstration's travelling stroke.
+    const live = demo
+      ? { stroke: guide.strokes[demo.stroke], amount: demo.progress }
+      : state && !state.done && state.strokeIndex < guide.strokes.length
+        ? { stroke: guide.strokes[state.strokeIndex], amount: state.progress / guide.strokes[state.strokeIndex].total }
+        : null;
+    if (live?.stroke) {
+      const points = partial(live.stroke, live.amount).map(px);
+      if (points.length > 1) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 22;
+        ctx.strokeStyle = demo ? 'rgba(255, 218, 110, 0.98)' : 'rgba(170, 255, 232, 0.98)';
+        ctx.shadowColor = demo ? 'rgba(255, 206, 80, 0.95)' : 'rgba(112, 255, 214, 0.95)';
+        ctx.shadowBlur = 16;
+        path(points);
+        ctx.stroke();
+        const tip = points[points.length - 1];
+        ctx.beginPath();
+        ctx.arc(tip.x, tip.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = demo ? '#ffe39a' : '#b9ffe9';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    if (pen && !demo) {
+      const p = px(pen);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 240, 0.9)';
+      ctx.shadowColor = 'rgba(124, 255, 226, 0.9)';
+      ctx.shadowBlur = 18;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (wrongFlash > 0) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 132, 150, ${0.35 + wrongFlash * 0.4})`;
+      ctx.lineWidth = 9;
+      ctx.strokeRect(6, 6, SIZE - 12, SIZE - 12);
+      ctx.restore();
+    }
+    texture.needsUpdate = true;
+  }
+
+  const api = {
+    plane,
+    setLetter(index = 0) {
+      guide = traceGuide(index);
+      state = null;
+      demo = null;
+      pen = null;
+      solved = false;
+      render();
+    },
+    setState(next) {
+      state = next;
+      render();
+    },
+    setDemo(stroke = 0, progress = 0) {
+      demo = { stroke, progress: Math.max(0, Math.min(1, progress)) };
+      render();
+    },
+    clearDemo() {
+      demo = null;
+      render();
+    },
+    setPen(point, visible = true) {
+      pen = visible ? point : null;
+      render();
+    },
+    flashWrong() {
+      wrongFlash = 1;
+      plane.material.color.setHex(0xffb3c0);
+      render();
+      setTimeout(() => {
+        wrongFlash = 0;
+        plane.material.color.setHex(0xffffff);
+        render();
+      }, 340);
+    },
+    setSolved() {
+      solved = true;
+      state = null;
+      demo = null;
+      render();
+    },
+    accent,
+  };
+  render();
+  return api;
+}
+
+/**
+ * The Sky Writer's setting (`sky-writer`): a low sky shelf, a star arch with two letter
+ * medallions, and a little telescope shelf behind it. The slate itself is the
+ * standing stone; this mechanism is the place that lights up as each letter is
+ * written and opens into an aurora when both are whole.
+ */
+function buildTraceWriter(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const stone = mat(0x8b87aa);
+  const stoneDark = mat(0x6f6a94);
+  const cream = mat(0xffe8b0, { rough: 0.55, emissive: accent, emissiveIntensity: 0.12 });
+
+  // The shelf under the writing stone: a low paved ring, not a raised platform
+  // that would bury the stone's foot or block the approach.
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.95, 0.14, 14), stoneDark);
+  deck.position.y = 0.07;
+  base.add(deck);
+  const deckRing = new THREE.Mesh(
+    new THREE.TorusGeometry(2.55, 0.055, 6, 32),
+    mat(accent, { emissive: accent, emissiveIntensity: 0.25, rough: 0.5 }),
+  );
+  deckRing.rotation.x = Math.PI / 2;
+  deckRing.position.y = 0.16;
+  base.add(deckRing);
+  for (let i = 0; i < 10; i += 1) {
+    const a = (i / 10) * Math.PI * 2;
+    const chip = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), mat(i % 2 ? 0x77739a : 0x9a96b8));
+    chip.position.set(Math.cos(a) * 3.75, 0.12, Math.sin(a) * 3.75);
+    chip.scale.set(1, 0.5, 1);
+    base.add(chip);
+  }
+
+  // A star arch behind the slate, with one medallion for each capital.
+  const arch = new THREE.Group();
+  arch.position.set(0, 0, -2.75);
+  base.add(arch);
+  const halo = new THREE.Mesh(
+    new THREE.TorusGeometry(2.55, 0.1, 7, 36),
+    mat(0xb6b0cc, { rough: 0.65, emissive: accent, emissiveIntensity: 0.08 }),
+  );
+  halo.position.y = 3.55;
+  arch.add(halo);
+  for (const side of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.28, 3.4, 7), stone);
+    post.position.set(side * 2.55, 1.7, 0);
+    arch.add(post);
+    const foot = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 0), stoneDark);
+    foot.position.set(side * 2.55, 0.3, 0);
+    foot.scale.set(1.2, 0.55, 1);
+    arch.add(foot);
+  }
+  const medallions = [];
+  for (let i = 0; i < 2; i += 1) {
+    const holder = new THREE.Group();
+    holder.position.set((i - 0.5) * 1.55, 3.55, 0.18);
+    arch.add(holder);
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.56, 22), stoneDark);
+    holder.add(disc);
+    const trim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.6, 0.045, 6, 22),
+      mat(accent, { rough: 0.5, emissive: accent, emissiveIntensity: 0.3 }),
+    );
+    holder.add(trim);
+    const faceMat = new THREE.MeshBasicMaterial({
+      map: glyphTexture({ kind: 'letter', text: def.rounds?.[i]?.id ?? 'L' }),
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.25,
+    });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), faceMat);
+    face.position.z = 0.03;
+    face.renderOrder = 3;
+    holder.add(face);
+    const glow = makeSprite(accent, 1.7, 0.05);
+    glow.position.z = 0.02;
+    holder.add(glow);
+    medallions.push({ holder, face, faceMat, glow, trim });
+  }
+
+  // A tiny telescope shelf floats behind the arch: the place the written
+  // letters are meant to be read from. It is scenery, not a platform to climb.
+  const lookout = new THREE.Group();
+  lookout.position.set(0, 5.5, -5.2);
+  arch.add(lookout);
+  const lookDisc = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.05, 0.5, 12), stone);
+  lookout.add(lookDisc);
+  const lookUnder = new THREE.Mesh(new THREE.ConeGeometry(1.75, 2.4, 9), stoneDark);
+  lookUnder.position.y = -1.35;
+  lookUnder.rotation.x = Math.PI;
+  lookout.add(lookUnder);
+  const scope = new THREE.Group();
+  scope.position.set(0.35, 1.15, 0);
+  scope.rotation.z = -0.28;
+  lookout.add(scope);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 1.9, 8), mat(0xc9a86a, { rough: 0.55 }));
+  tube.rotation.z = Math.PI / 2;
+  scope.add(tube);
+  const lens = new THREE.Mesh(
+    new THREE.CircleGeometry(0.24, 12),
+    new THREE.MeshBasicMaterial({ color: 0x9fe8ff }),
+  );
+  lens.position.x = 0.95;
+  lens.rotation.y = Math.PI / 2;
+  scope.add(lens);
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 1.05, 5), stoneDark);
+  stand.position.set(0.15, 0.58, 0);
+  lookout.add(stand);
+
+  // Aurora ribbons that only wake when both letters are written.
+  const aurora = [];
+  for (let i = 0; i < 5; i += 1) {
+    const ribbon = makeSprite(i % 2 ? 0x9ad8ff : 0xffb3d9, 6.5, 0);
+    ribbon.position.set((i - 2) * 2.4, 5.8 + (i % 3) * 0.5, -4.2);
+    ribbon.scale.set(6.5, 1.2 + i * 0.24, 1);
+    arch.add(ribbon);
+    aurora.push(ribbon);
+  }
+  const starDust = [];
+  for (let i = 0; i < 9; i += 1) {
+    const mote = makeSprite(0xffe6b0, 0.4, 0);
+    mote.position.set(Math.cos(i * 2.1) * 2.4, 4.2 + (i % 4) * 0.55, 0.5);
+    mote.userData.base = mote.position.clone();
+    arch.add(mote);
+    starDust.push(mote);
+  }
+
+  let lit = 0;
+  let round = 0;
+  let solved = false;
+  return {
+    group: root,
+    applyStep(count) {
+      lit = Math.max(lit, Math.max(0, Math.min(2, Math.trunc(Number(count) || 0))));
+      for (let i = 0; i < medallions.length; i += 1) {
+        const m = medallions[i];
+        m.faceMat.opacity = i < lit ? 1 : i === round ? 0.6 : 0.22;
+        m.trim.material.emissiveIntensity = i < lit ? 1.1 : i === round ? 0.35 : 0.1;
+        m.glow.material.opacity = i < lit ? 0.4 : i === round ? 0.16 : 0.03;
+      }
+    },
+    setRound(index) {
+      round = Math.max(0, Math.min(1, Math.trunc(Number(index) || 0)));
+      this.applyStep(lit);
+    },
+    open() {
+      solved = true;
+      lit = 2;
+      this.applyStep(2);
+    },
+    update(dt, time, camera, calm) {
+      const pulse = calm ? 0.6 : 0.5 + 0.5 * Math.sin(time * 1.7);
+      for (const [i, m] of medallions.entries()) {
+        if (i < lit) m.glow.material.opacity = 0.35 + pulse * 0.2;
+        m.face.rotation.z = calm ? 0 : Math.sin(time * 0.8 + i) * 0.03;
+      }
+      for (const [i, ribbon] of aurora.entries()) {
+        ribbon.material.opacity = solved ? 0.08 + 0.1 * (0.5 + 0.5 * Math.sin(time * 0.9 + i)) : 0;
+        ribbon.position.x = (i - 2) * 2.4 + (calm ? 0 : Math.sin(time * 0.35 + i) * 0.5);
+      }
+      for (const [i, mote] of starDust.entries()) {
+        if (!solved) {
+          mote.material.opacity = 0;
+          continue;
+        }
+        const t = (time * 0.22 + i * 0.13) % 1;
+        mote.position.copy(mote.userData.base);
+        mote.position.y += t * 2.2;
+        mote.material.opacity = (1 - t) * 0.5;
+      }
+      deckRing.material.emissiveIntensity = solved ? 0.7 : 0.22 + (calm ? 0 : pulse * 0.12);
+      lens.material.color.setHex(solved ? 0xfff2b0 : 0x9fe8ff);
+    },
+  };
+}
+
+/**
  * B-13: the Clapping Glade. A low wooden bandstand under a vine arch, a row of
  * carved beat tiles and three drum stones in front of it. The first rhythm has
  * three beats, the second four; a completed glade lights its lanterns and opens
@@ -2335,6 +2771,7 @@ export function buildPuzzleSite(island, def) {
   // time: every number the child zaps raises the next sleeping stone.
   else if (def.kind === 'measure') mechanism = buildMeasureBridge(island, def, accent);
   else if (def.kind === 'rhythm') mechanism = buildRhythmGlade(island, def, accent);
+  else if (def.kind === 'trace') mechanism = buildTraceWriter(island, def, accent);
   else if (def.kind === 'groups') mechanism = buildCrateFerry(island, def, accent);
   // The counting cairn is the choose gate: the crossings raise a run of stones,
   // this one asks which number comes after the one Pip says.
@@ -2356,6 +2793,14 @@ export function buildPuzzleSite(island, def) {
     site.add(stone.group);
     choices.push(stone);
   }
+
+  // The trace slate is the standing stone's face, redrawn as an interactive
+  // guide. It is attached to the stone so it turns with the stone's friendly
+  // face-the-player behaviour, and it shares the same world-space plane the
+  // game raycasts for the reticle sample.
+  let traceArt = null;
+  if (def.kind === 'trace' && choices[0]) traceArt = buildTraceSheet(choices[0], accent);
+  const traceRaycaster = new THREE.Raycaster();
 
   // The approach: worn flat stones from the island's path to the puzzle, so it
   // reads as a place the path leads to and then stops at.
@@ -2408,6 +2853,17 @@ export function buildPuzzleSite(island, def) {
     pulseBeat(index) {
       if (mechanism.pulseBeat) mechanism.pulseBeat(index);
     },
+    /** Where the reticle hits the writing slate, in the slate's normalized
+     *  contract space [-1, 1]. Null means the reticle is off the slate. */
+    tracePoint(camera) {
+      if (!traceArt || !camera) return null;
+      traceRaycaster.setFromCamera({ x: 0, y: 0 }, camera);
+      const hit = traceRaycaster.intersectObject(traceArt.plane, false)[0];
+      if (!hit) return null;
+      const local = traceArt.plane.worldToLocal(hit.point.clone());
+      return { x: local.x / 0.8, y: local.y / 0.8 };
+    },
+    traceArt,
     blockPlayer(pos) {
       return mechanism.blockPlayer ? mechanism.blockPlayer(pos) : null;
     },
@@ -2418,6 +2874,7 @@ export function buildPuzzleSite(island, def) {
       solved = nextSolved;
       if (nextSolved) {
         mechanism.open(animate);
+        traceArt?.setSolved();
         for (const stone of choices) if (stone.state !== 'correct') stone.setState('correct');
       }
     },

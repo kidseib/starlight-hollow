@@ -56,6 +56,7 @@ import { plankLine } from './measure.js';
 import {
   rhythmComplete, rhythmRound, rhythmRoundComplete, rhythmStep,
 } from './rhythm.js';
+import { createTraceState, traceRelease, traceSample } from './trace.js';
 import { HubGrowth } from '../world/growth.js';
 import { Garden } from '../world/garden.js';
 import { grottoLoot, GROTTO, growthChange } from './hubBloom.js';
@@ -163,6 +164,10 @@ export class Game {
     this.puzzleDemoLock = new Map();
     this._puzzleTold = new Set();
     this.aimPuzzle = null;
+    // B-14: one live air-trace. The state is pure (`trace.js`); this object only
+    // binds it to the slate, its demonstration and the current reticle sample.
+    this.trace = null;
+    this.traceDemo = null;
     this._gateTold = new Set();
     this._gateTick = 0;
     this.aimGate = null;
@@ -592,6 +597,7 @@ export class Game {
   pause() {
     if (this.state !== 'play') return;
     this._stopSuck();
+    this._clearTrace();
     this.flushProgress();
     this.state = 'paused';
     this.input.enabled = false;
@@ -1202,6 +1208,7 @@ export class Game {
     if (this.transitioning) return;
     this.transitioning = true;
     this.hud.hideBubble();
+    this._clearTrace();
     this.audio.portal();
     this.voice.stop();
     await this.hud.fade(true);
@@ -1381,7 +1388,10 @@ export class Game {
         progress = ['sign', zone.stations.length, zone.stations.length];
       } else {
         goal = 'Try the glowing signs';
-        speech = `Explore ${zone.name}. Find a glowing sign, listen to Pip, and zap your answer. ${zone.stations.length - solved} signs are waiting.`;
+        // A fixed sentence, not a count interpolated at runtime: this line is
+        // baked like every other instruction, so a device with no speech engine
+        // never falls back to a warning. The goal pips still show the count.
+        speech = 'Explore this island. Find a glowing sign, listen to Pip, and zap your answer.';
         progress = ['sign', solved, zone.stations.length];
       }
     }
@@ -1846,6 +1856,12 @@ export class Game {
   _fire() {
     if (this.transitioning) return;
     if (this.tool === 'whisk') return;
+    // B-14: holding the zap trigger on the Sky Writer is a pen, not a bolt.
+    // Nothing is answered by the first press; the trace begins on this frame.
+    if (this.aimPuzzle?.def.kind === 'trace') {
+      this._beginTrace(this.aimPuzzle.def, this.aimPuzzle.site);
+      return;
+    }
     if (this.aimHook) {
       this.blaster.fire(this.aimHook.worldPosition.clone(), { type: 'hook', hook: this.aimHook });
       return;
@@ -2273,6 +2289,7 @@ export class Game {
     if (['blend', 'crossing', 'skip', 'groups', 'next'].includes(def.kind) && def.sequence) this._demoSounds(def);
     if (def.kind === 'measure') this._demoMeasure(def, site);
     if (def.kind === 'rhythm') this._demoRhythm(def, site);
+    if (def.kind === 'trace') this._demoTrace(def, site, 0);
   }
 
   /**
@@ -2369,6 +2386,182 @@ export class Game {
   }
 
   /**
+   * B-14's silent writing demonstration. Pip's instruction has already named
+   * the letter and its direction; this draws the letter stroke by stroke on the
+   * slate, with a travelling pen, then says the short "your turn" line. The
+   * second letter speaks its own line first. Nothing is accepted while it
+   * draws, and nothing is counted wrong.
+   */
+  _demoTrace(def, site, index = 0) {
+    if (!def || !site || this.solvedPuzzles.has(def.id)) return;
+    const round = def.rounds?.[index];
+    if (!round) return;
+    this._clearTrace();
+    this.puzzleDemoLock.set(def.id, true);
+    site.setRound?.(index);
+    site.traceArt?.setLetter(index);
+    const start = () => {
+      if (this.state !== 'play' || this.solvedPuzzles.has(def.id)) return;
+      if (index > 0) {
+        this.hud.showBubble(round.line, def.icon);
+        this.voice.say(round.line, {
+          interrupt: true,
+          onEnd: () => this.timers.push({ t: 0.3, fn: () => this._beginTraceDemo(def, site, index) }),
+        });
+      } else {
+        this._beginTraceDemo(def, site, index);
+      }
+    };
+    let tries = 0;
+    const waitForVoice = () => {
+      if (this.voice.busy && (tries += 1) < 18) {
+        this.timers.push({ t: 0.55, fn: waitForVoice });
+        return;
+      }
+      start();
+    };
+    this.timers.push({ t: index > 0 ? 0.2 : 0.8, fn: waitForVoice });
+  }
+
+  _beginTraceDemo(def, site, index = 0) {
+    if (this.state !== 'play' || this.solvedPuzzles.has(def.id)) return;
+    const round = def.rounds?.[index];
+    if (!round) return;
+    this.traceDemo = { def, site, index, stroke: 0, t: 0, wait: 0.2 };
+  }
+
+  _updateTraceDemo(dt) {
+    const demo = this.traceDemo;
+    if (!demo) return;
+    const round = demo.def.rounds?.[demo.index];
+    if (!round || this.solvedPuzzles.has(demo.def.id) || this.state !== 'play') {
+      this._clearTrace();
+      return;
+    }
+    demo.wait = Math.max(0, demo.wait - dt);
+    if (demo.wait > 0) return;
+    if (demo.stroke >= round.strokes.length) {
+      demo.site.traceArt?.clearDemo();
+      this.puzzleDemoLock.set(demo.def.id, false);
+      this.traceDemo = null;
+      this.hud.showBubble(round.turn, demo.def.icon);
+      this.voice.say(round.turn);
+      return;
+    }
+    demo.t = Math.min(0.85, demo.t + dt);
+    const amount = demo.t / 0.85;
+    demo.site.traceArt?.setDemo(demo.stroke, amount);
+    if (amount >= 1) {
+      demo.stroke += 1;
+      demo.t = 0;
+      demo.wait = 0.16;
+      this.audio.chime(Math.min(4, demo.stroke + 1));
+    }
+  }
+
+  /**
+   * B-14: start or resume a trace on the aimed slate. The same held trigger
+   * across keyboard, mouse, controller and touch samples the same camera ray.
+   */
+  _beginTrace(def, site) {
+    if (!def || !site || this.solvedPuzzles.has(def.id)) return false;
+    if (this.puzzleDemoLock.get(def.id)) return false;
+    if (this.trace?.def.id === def.id) return true;
+    const done = Math.max(0, Math.min(def.rounds.length - 1, this.puzzleProgress.get(def.id) ?? 0));
+    this.trace = { def, site, state: createTraceState(done), hintCooldown: 0 };
+    site.setRound?.(done);
+    site.traceArt?.setLetter(done);
+    site.traceArt?.setState(this.trace.state);
+    this.audio.traceMark(0);
+    this.hud.showBubble(def.rounds[done].turn, def.icon);
+    return true;
+  }
+
+  _updateTrace(dt) {
+    if (this.traceDemo) {
+      this._updateTraceDemo(dt);
+      return;
+    }
+    const trace = this.trace;
+    if (!trace) return;
+    if (this.state !== 'play' || this.solvedPuzzles.has(trace.def.id)) {
+      this._clearTrace();
+      return;
+    }
+    trace.hintCooldown = Math.max(0, trace.hintCooldown - dt);
+    const zone = this.currentData?.zone;
+    if (zone) {
+      const px = zone.origin.x + trace.def.at.x;
+      const pz = zone.origin.z + trace.def.at.z;
+      if (Math.hypot(this.player.position.x - px, this.player.position.z - pz) > 12) {
+        this._clearTrace();
+        return;
+      }
+    }
+    const held = !!this.input.traceHeld;
+    if (!held) {
+      if (trace.state.started || trace.state.strokeDone) {
+        const released = traceRelease(trace.state);
+        trace.site.traceArt?.setState(trace.state);
+        trace.site.traceArt?.setPen(null, false);
+        if (released.letterDone) this._finishTraceLetter(trace);
+      }
+      return;
+    }
+    const point = trace.site.tracePoint?.(this.camera);
+    if (!point) {
+      trace.site.traceArt?.setPen(null, false);
+      return;
+    }
+    const sample = traceSample(trace.state, point);
+    trace.site.traceArt?.setState(trace.state);
+    trace.site.traceArt?.setPen(point, true);
+    if (sample.wrongDirection && trace.hintCooldown <= 0) {
+      trace.hintCooldown = 4;
+      const round = trace.def.rounds[trace.state.index];
+      if (round?.hint) {
+        this.hud.showBubble(round.hint, trace.def.icon);
+        this.voice.say(round.hint, { interrupt: true });
+      }
+      trace.site.traceArt?.flashWrong();
+      this.audio.traceSlip();
+    }
+    if (sample.strokeDone) this.audio.traceMark(trace.state.strokeIndex + 1);
+  }
+
+  _finishTraceLetter(trace) {
+    if (!trace || this.solvedPuzzles.has(trace.def.id)) return;
+    const completed = (this.puzzleProgress.get(trace.def.id) ?? 0) + 1;
+    this.puzzleProgress.set(trace.def.id, completed);
+    trace.site.applyStep?.(completed);
+    trace.site.traceArt?.setState(trace.state);
+    this.audio.correct();
+    this.companion?.celebrate();
+    this.fx?.burst(trace.site.centerWorld(), 0xffe6b0, 18);
+    this.trace = null;
+    if (completed >= trace.def.rounds.length) {
+      trace.site.traceArt?.setSolved();
+      this._solvePuzzle(trace.def, trace.site);
+      return;
+    }
+    const round = trace.def.rounds[completed - 1];
+    // The next call is a demonstration, not a punishable input window. Lock
+    // before the success line finishes so a tap cannot start the next letter
+    // underneath the demonstration that is about to draw it.
+    this.puzzleDemoLock.set(trace.def.id, true);
+    this.hud.showBubble(round.success, trace.def.icon);
+    this.voice.say(round.success, { interrupt: true });
+    this.timers.push({ t: 1.3, fn: () => this._demoTrace(trace.def, trace.site, completed) });
+  }
+
+  _clearTrace() {
+    if (this.trace) this.puzzleDemoLock.delete(this.trace.def.id);
+    if (this.traceDemo) this.puzzleDemoLock.delete(this.traceDemo.def.id);
+    this.trace = null;
+    this.traceDemo = null;
+  }
+
+  /**
    * The demonstration for a blending arch: the three sounds, one after
    * another, after Pip has finished the spoken instruction. Waiting on
    * `voice.busy` instead of a guessed duration means the demonstration never
@@ -2411,6 +2604,9 @@ export class Game {
 
   _answerPuzzle(def, site, stone) {
     if (!def || !site || !stone || this.solvedPuzzles.has(def.id)) return false;
+    // A trace slate is never a discrete answer. Its bolt path starts a pen;
+    // a stray hit must not solve or penalise the letter.
+    if (def.kind === 'trace') return false;
     // A stone already placed in the cairn's stair is part of the answer, not a
     // miss: tapping it again simply says its number and never costs a round.
     if (def.kind === 'next' && stone.state === 'correct') {
@@ -3067,6 +3263,7 @@ export class Game {
       this._updateMarket(dt, time);
       this._updateAim();
       if (this.input.consumeFire()) this._fire();
+      this._updateTrace(dt);
       this._checkEnding();
       this._updateCompanionHint(dt);
     }

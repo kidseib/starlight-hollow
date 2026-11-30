@@ -20,6 +20,7 @@ import {
 } from './numbers.js';
 import { MEASURE_GAPS, plankGlyph } from './measure.js';
 import { RHYTHM_PADS, RHYTHM_ROUNDS, RHYTHM_SEQUENCE, rhythmGlyph } from './rhythm.js';
+import { TRACE_LETTERS } from './trace.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -403,6 +404,35 @@ export const WORLD_PUZZLES = [
     answer: 'three',
   },
 
+  // B-14: air-trace letter formation. The Sky Writer is a standing slate on a
+  // little sky shelf. The child traces a capital L and then a capital T with the
+  // reticle: start at the glowing star, follow the stroke, lift between strokes.
+  // A demonstration draws the path first; a wrong direction only brings the
+  // hint back. The slate art lives in `buildTraceWriter`; the rules in
+  // `src/game/trace.js`.
+  {
+    id: 'peaks-trace',
+    zone: 'peaks',
+    kind: 'trace',
+    mechanism: 'sky-writer',
+    subject: 'letters',
+    title: 'The Sky Writer',
+    at: { x: -20, z: -10 },
+    faceTo: { x: 0, z: 0 },
+    icon: '✨',
+    instruction:
+      'This is the Sky Writer. Watch the star draw a capital L. Start at the top, straight down, then across to the right. Copy it with your spark.',
+    hint: TRACE_LETTERS[0].hint,
+    success:
+      'A capital L and a capital T, shining in the sky! The Sky Writer lit the whole shelf.',
+    rounds: TRACE_LETTERS,
+    letters: TRACE_LETTERS,
+    choices: [
+      { id: 'trace', glyph: { kind: 'letter', text: 'L' }, at: { x: -20, z: -10 } },
+    ],
+    answer: 'trace',
+  },
+
   {
     id: 'peaks-lift',
     zone: 'peaks',
@@ -520,7 +550,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm', 'trace'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -648,6 +678,7 @@ export function puzzleSkill(puzzle) {
     case 'next': return 'counting on to the next number';
     case 'measure': return 'counting and comparing lengths';
     case 'rhythm': return 'listening and copying a rhythm';
+    case 'trace': return 'forming letters with the right stroke order';
     default: return 'problem solving';
   }
 }

@@ -40,9 +40,9 @@ test.beforeEach(() => {
   });
 });
 
-test('sixteen world challenges, at least one in every world, and several kinds', () => {
-  assert.equal(WORLD_PUZZLES.length, 16);
-  assert.equal(new Set(PUZZLE_IDS).size, 16);
+test('seventeen world challenges, at least one in every world, and several kinds', () => {
+  assert.equal(WORLD_PUZZLES.length, 17);
+  assert.equal(new Set(PUZZLE_IDS).size, 17);
   assert.deepEqual([...new Set(WORLD_PUZZLES.map((p) => p.kind))].sort(), [...PUZZLE_KINDS].sort());
   for (const zone of ZONES.filter((z) => z.kind !== 'hub')) {
     assert.ok(puzzlesInZone(zone.id).length >= 1, `${zone.id} has a world challenge`);
@@ -52,7 +52,7 @@ test('sixteen world challenges, at least one in every world, and several kinds',
   assert.equal(puzzlesInZone('grove').length, 2, 'the grove teaches reading and blending');
   assert.equal(puzzlesInZone('words').length, 3, 'the glade teaches a word, a listening path and a rhythm');
   assert.equal(puzzlesInZone('cove').length, 2, 'the cove adds a third blending word by the sea');
-  assert.equal(puzzlesInZone('peaks').length, 2, 'the peaks hold the pattern lift and the measure bridge');
+  assert.equal(puzzlesInZone('peaks').length, 3, 'the peaks hold the pattern lift, the measure bridge and the sky writer');
   // The falls is the number world: the counting gate, the crossing, the teens
   // crossing to twenty, skip counting and groups of five.
   assert.equal(puzzlesInZone('falls').length, 6, 'the falls teaches counting, crossing, teens to twenty, skip counting, groups of five and choosing the next number');
@@ -60,10 +60,16 @@ test('sixteen world challenges, at least one in every world, and several kinds',
     const zone = ZONE_BY_ID[puzzle.zone];
     assert.ok(zone, `${puzzle.id} lives in a real zone`);
     assert.notEqual(zone.kind, 'hub', `${puzzle.id} is out in a themed world`);
-    assert.ok(puzzle.title && puzzle.instruction && puzzle.hint && puzzle.success && puzzle.wrong,
+    assert.ok(puzzle.title && puzzle.instruction && puzzle.hint && puzzle.success,
       `${puzzle.id} has all its spoken lines`);
-    assert.ok(puzzle.choices.length >= 3, `${puzzle.id} offers real choices`);
-    assert.ok(choiceById(puzzle, puzzle.answer), `${puzzle.id}'s answer is one of its choices`);
+    if (puzzle.kind === 'trace') {
+      assert.equal(puzzle.choices.length, 1, 'the Sky Writer has one writing slate, not an answer row');
+      assert.ok(puzzle.choices[0].id === 'trace');
+    } else {
+      assert.ok(puzzle.wrong, `${puzzle.id} has a wrong-answer line`);
+      assert.ok(puzzle.choices.length >= 3, `${puzzle.id} offers real choices`);
+      assert.ok(choiceById(puzzle, puzzle.answer), `${puzzle.id}'s answer is one of its choices`);
+    }
     assert.equal(new Set(puzzle.choices.map((c) => c.id)).size, puzzle.choices.length, 'no duplicate stones');
     assert.ok(puzzle.instruction.length > 30, `${puzzle.id} explains itself in a sentence`);
     assert.ok(['letters', 'words', 'numbers', 'patterns', 'memory'].includes(puzzle.subject));
@@ -214,8 +220,8 @@ test('answering is exact, and lines are written for the puzzle in hand', () => {
       assert.equal(isCorrect(puzzle, choice.id), false);
     }
     assert.equal(successLine(puzzle), puzzle.success);
-    assert.equal(wrongLine(puzzle), puzzle.wrong);
-    assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding|blending|listening/);
+    if (puzzle.kind !== 'trace') assert.equal(wrongLine(puzzle), puzzle.wrong);
+    assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding|blending|listening|forming/);
   }
   assert.equal(isCorrect(puzzleFor('invented'), 'moss'), false);
 });

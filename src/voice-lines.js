@@ -3,7 +3,7 @@
 // `npm run voice:bake`. The coverage test fails when this file is stale, so a
 // spoken sentence cannot drift back to the device voice unnoticed.
 //
-// 76 call-site sentences.
+// 77 call-site sentences.
 export const CALL_SITE_LINES = [
   {
     "text": "✨ A soft magic breeze keeps you safe!",
@@ -107,6 +107,11 @@ export const CALL_SITE_LINES = [
   },
   {
     "text": "Explore Lantern Hollow. Follow the moonlight and look in quiet corners for hidden treasures.",
+    "voice": "pip",
+    "where": "src/game/game.js"
+  },
+  {
+    "text": "Explore this island. Find a glowing sign, listen to Pip, and zap your answer.",
     "voice": "pip",
     "where": "src/game/game.js"
   },

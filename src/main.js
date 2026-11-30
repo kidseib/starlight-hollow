@@ -181,6 +181,9 @@ function pollShopPad() {
 
 resumeBtn?.addEventListener('click', () => {
   audio.ui();
+  // The pause screen is hidden immediately; leaving focus on its button would
+  // strand keyboard/switch focus behind the game. Put focus back on the page.
+  resumeBtn?.blur();
   game.resume();
 });
 

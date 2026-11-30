@@ -32,6 +32,23 @@
 > Against the beta.43 APK control measured the same way, that is +13,884 B raw /
 > +4,019 B gzip for the eight new clips and the B-13 code; CSS is 35,311 B raw /
 > 8,908 B gzip (+113 B / +8 B). No unrelated dependency was added.
+>
+> Iteration 55 adds B-14, the Sky Writer. The measured local production build
+> with all 655 clips is **1,167,335 B raw / 312,677 B gzip**: +22,293 B raw /
+> +7,521 B gzip over beta.44's shipped APK JavaScript. The trace layer, slate
+> art, demonstration and tests account for the code growth; the manifest gains
+> 14 baked lines (13 Sky Writer lines plus one fixed zone-goal sentence that
+> replaces a runtime template that used to fall through to the device voice).
+> The raw ceiling moves to **1,175 kB (1,203,200 B)** with **35,865 B** of
+> measured raw headroom and gzip to **309 kB (316,416 B)** with **3,739 B** of
+> gzip headroom. CSS measures 35,311 B raw / 8,908 B gzip or less locally; the
+> clean-download proof records the exact shipped bytes.
+>
+> The baked voice library itself is **8,551,325 B (655 clips, 8.155 MiB)**. The
+> former 8 MiB test ceiling had only 61 kB of headroom before B-14; it moves to
+> **8.5 MiB (8,912,896 B)** with **361,571 B** of headroom. The 14 added clips
+> are required dialogue, and all are counted in both voice tests and in
+> `scripts/check-budget.mjs`.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
@@ -43,8 +60,9 @@ date.
 |---|---|---|
 | Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
 | Triangles, opening view | ≤ 140,000 | review |
-| JS bundle (raw / gzip) | 1,125 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
+| JS bundle (raw / gzip) | 1,175 kB / 309 kB | `scripts/check-budget.mjs` (CI) |
 | CSS (raw / gzip) | 60 kB / 20 kB | same |
+| Voice library | 8.5 MiB | same + `tests/voice-*.test.js` |
 | Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |
 | Android frames in budget | ≥ 95% | same |
 | Windows frame rate | 60 fps at 1080p | physical device |

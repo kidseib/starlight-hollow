@@ -868,6 +868,19 @@ body[data-tool="whisk"] .chip-tool {
 #ending {
   background: rgba(22, 28, 54, 0.6);
   backdrop-filter: blur(10px);
+  /* The grown-up panel is taller than a phone. Centre it when there is room,
+     and let it scroll from the top when there is not, so Continue can never be
+     pushed above the viewport. */
+  justify-content: flex-start;
+  padding: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#pause-screen > .panel,
+#ending > .panel {
+  margin-block: auto;
+  flex: 0 0 auto;
 }
 
 .panel {
