@@ -3,8 +3,17 @@ name: One-shot B-17 push
 on:
   workflow_dispatch:
     inputs:
-      payload:
-        description: Base64 gzipped git patch
+      part1:
+        description: First quarter of the base64 gzipped git patch
+        required: true
+      part2:
+        description: Second quarter
+        required: true
+      part3:
+        description: Third quarter
+        required: true
+      part4:
+        description: Fourth quarter
         required: true
 
 permissions:
@@ -19,9 +28,12 @@ jobs:
           fetch-depth: 0
       - name: Apply the B-17 patch
         env:
-          PAYLOAD: ${{ inputs.payload }}
+          PART1: ${{ inputs.part1 }}
+          PART2: ${{ inputs.part2 }}
+          PART3: ${{ inputs.part3 }}
+          PART4: ${{ inputs.part4 }}
         run: |
-          printf '%s' "$PAYLOAD" | base64 -d | gunzip > /tmp/b17.patch
+          printf '%s%s%s%s' "$PART1" "$PART2" "$PART3" "$PART4" | base64 -d | gunzip > /tmp/b17.patch
           git apply --whitespace=nowarn /tmp/b17.patch
           git config user.name "starlight-hollow[bot]"
           git config user.email "starlight-hollow[bot]@users.noreply.github.com"
