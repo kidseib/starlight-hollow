@@ -89,14 +89,38 @@
         <div class="logo-mark">✨</div>
         <h1>Starlight Hollow</h1>
         <p class="tagline">Wake the sleeping Star Tree with letters, numbers and wonder.</p>
-        <button id="play-btn" class="big-btn">Play</button>
-        <div class="controls-card">
-          <div><b>Walk</b><span>W A S D or arrow keys</span></div>
-          <div><b>Look around</b><span>Move the mouse</span></div>
-          <div><b>Jump</b><span>Space</span></div>
-          <div><b>Zap a glowing sign</b><span>Click</span></div>
-          <div><b>Hear it again</b><span>R</span></div>
+
+        <!-- B-07: no reading. Pip shows walk, look and zap, says them the first
+             time the child touches anything, then points at the one big button. -->
+        <div class="demo-stage" id="demo-stage" aria-hidden="true">
+          <div class="demo-ground"></div>
+          <div class="demo-wheel"><span class="demo-stick"></span></div>
+          <div class="demo-eye"><span></span></div>
+          <div class="demo-pip">
+            <svg class="pip-art" viewBox="0 0 120 120" role="presentation">
+              <path class="pip-tuft" d="M60 22 l5 9 10 2 -7 7 2 10 -10 -5 -10 5 2 -10 -7 -7 10 -2 z" />
+              <ellipse class="pip-foot" cx="47" cy="100" rx="10" ry="5" />
+              <ellipse class="pip-foot" cx="73" cy="100" rx="10" ry="5" />
+              <ellipse class="pip-body" cx="60" cy="66" rx="34" ry="31" />
+              <path class="pip-wing" d="M31 62 q-9 10 2 19 q8 5 12 -4" />
+              <ellipse class="pip-eye" cx="48" cy="58" rx="5" ry="6" />
+              <ellipse class="pip-eye" cx="72" cy="58" rx="5" ry="6" />
+              <circle class="pip-glint" cx="49.6" cy="56" r="1.7" />
+              <circle class="pip-glint" cx="73.6" cy="56" r="1.7" />
+              <path class="pip-beak" d="M60 66 l9 6 -9 5 -9 -5 z" />
+              <ellipse class="pip-cheek" cx="39" cy="68" rx="5" ry="3.4" />
+              <ellipse class="pip-cheek" cx="81" cy="68" rx="5" ry="3.4" />
+            </svg>
+            <span class="pip-whisk"><span class="whisk-star">✦</span></span>
+          </div>
+          <span class="demo-spark">✦</span>
+          <span class="demo-pointer">▼</span>
         </div>
+
+        <button id="play-btn" class="big-btn play-btn" type="button" aria-label="Play">
+          <span class="play-tri" aria-hidden="true">▶</span><span>Play</span>
+        </button>
+
         <p class="grown-up">For explorers aged 5–7 · Everyone talks out loud, so turn your sound on 🔊</p>
       </div>
     </div>

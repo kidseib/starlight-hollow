@@ -31,6 +31,12 @@ export const CURATED = [
   { id: 'pip-gather', text: 'You can gather petals, dust and motes. They grow back, so take your time.', voice: 'pip' },
   { id: 'pip-repeat', text: 'If you forget what to do, press R and I will tell you again.', voice: 'pip' },
 
+  // ---- the guided title (B-07) ------------------------------------------
+  { id: 'title-walk', text: 'Look! This is how I walk.', voice: 'pip' },
+  { id: 'title-look', text: 'And this is how I look around.', voice: 'pip' },
+  { id: 'title-zap', text: 'This is my whisk. Zap! It tickles.', voice: 'pip' },
+  { id: 'title-play', text: 'When you are ready, press the big glowing button. I will wait right here.', voice: 'pip' },
+
   // ---- the meadow --------------------------------------------------------
   { id: 'meadow-goal', text: 'Five paths leave the meadow. Each one hides a Starberry. Let us go!', voice: 'pip' },
   { id: 'meadow-arch', text: 'Choose a glowing arch. Each one leads somewhere new.', voice: 'pip' },

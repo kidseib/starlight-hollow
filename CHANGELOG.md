@@ -12,6 +12,27 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Unreleased
+
+**The title shows you how to play, out loud.**
+
+- Pip now stands on the title in a little meadow and demonstrates the three
+things a first minute needs: walking on the round pad, looking with the big eye,
+and zapping with the whisk. The demonstration plays by itself, hands off, in a
+three-second loop.
+- Touch anything, press any key, or press a button on a controller, and Pip's
+voice wakes up and names each pose as it repeats: “Look! This is how I walk.”
+“And this is how I look around.” “This is my whisk. Zap! It tickles.” Then a
+bouncing arrow points at the one big glowing button: “When you are ready, press
+the big glowing button. I will wait right here.”
+- The card of key names is gone from the title. Nothing on the way into the game
+asks a child to read.
+- Play is one giant button, and every input path reaches it: mouse, tap, Enter,
+Space, W A S D, the arrow keys, or a controller's A or Start. Mute and “say it
+again” can never start the game by accident.
+- Four new lines are spoken by Pip through the same bundled voice as every other
+line: 608 clips in the library.
+
 ## 0.1.5-beta.37 — 30 November 2026
 
 **Every picture on every pad is painted by hand.**

@@ -583,34 +583,216 @@ body[data-tool="whisk"] .chip-tool {
   box-shadow: 0 6px 0 #c58413, 0 12px 24px rgba(30, 20, 70, 0.4);
 }
 
-.controls-card {
-  margin: 30px auto 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 22px;
-  max-width: 620px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  border-radius: 22px;
-  padding: 16px 22px;
-  backdrop-filter: blur(6px);
+/* ---- the guided title demonstration (B-07) ----------------------------
+   Pip shows walk, look and zap on a patch of meadow. Nothing here is text: a
+   pre-reader learns the three actions by watching, then hears Pip name them
+   the first time they touch anything. */
+.demo-stage {
+  position: relative;
+  width: min(560px, 86vw);
+  height: 206px;
+  margin: 4px auto 14px;
 }
 
-.controls-card div {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  color: #eef7ff;
+.demo-ground {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 30px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(120, 232, 160, 0.55) 0%, rgba(120, 232, 160, 0) 70%);
 }
 
-.controls-card b {
-  font-size: 18px;
+.demo-pip {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: 150px;
+  height: 150px;
+  transform: translateX(-50%);
+  transition: transform 0.45s ease;
+}
+
+.pip-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px rgba(30, 20, 70, 0.28));
+  transition: transform 0.45s ease;
+}
+
+.pip-body { fill: #fff4d8; stroke: #34405a; stroke-width: 4.5; }
+.pip-wing { fill: none; stroke: #34405a; stroke-width: 4; stroke-linecap: round; }
+.pip-eye { fill: #2f3a4a; }
+.pip-glint { fill: #ffffff; }
+.pip-beak { fill: #ffb04a; stroke: #34405a; stroke-width: 3.5; stroke-linejoin: round; }
+.pip-cheek { fill: #ffc79a; opacity: 0.85; }
+.pip-foot { fill: #ffb04a; stroke: #34405a; stroke-width: 3; }
+.pip-tuft { fill: #ffe28a; stroke: #34405a; stroke-width: 3.5; stroke-linejoin: round; }
+
+.pip-whisk {
+  position: absolute;
+  right: -8px;
+  bottom: 48px;
+  width: 52px;
+  height: 15px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #a7f6cd, #46cfa0);
+  border: 3px solid #2c6b58;
+  opacity: 0;
+  transform: rotate(36deg) translateY(8px);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.whisk-star {
+  position: absolute;
+  right: -12px;
+  top: -20px;
+  font-size: 26px;
+  color: #ffe27a;
+  text-shadow: 0 0 10px rgba(255, 226, 122, 0.9);
+}
+
+.demo-wheel,
+.demo-eye {
+  position: absolute;
+  bottom: 36px;
+  /* Both pictograms stay visible so a child can see all three things they
+     will use; the cue being demonstrated brightens to full strength. */
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.demo-wheel {
+  left: 8%;
+  width: 74px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 3px solid rgba(255, 246, 216, 0.75);
+}
+
+.demo-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -12px 0 0 -10px;
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow: 0 3px 0 rgba(60, 40, 120, 0.35);
+}
+
+.demo-eye {
+  right: 7%;
+  width: 74px;
+  height: 48px;
+  border-radius: 50% / 62%;
+  border: 3px solid rgba(255, 246, 216, 0.8);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.demo-eye span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: #34405a;
+  transition: transform 0.5s ease;
+}
+
+.demo-spark {
+  position: absolute;
+  right: 22%;
+  bottom: 108px;
+  font-size: 34px;
+  color: #ffe27a;
+  opacity: 0;
+  text-shadow: 0 0 14px rgba(255, 226, 122, 0.9);
+}
+
+.demo-pointer {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  font-size: 54px;
+  line-height: 1;
   color: #fff6d8;
+  opacity: 0;
+  filter: drop-shadow(0 6px 10px rgba(30, 20, 70, 0.5));
 }
 
-.controls-card span {
-  font-size: 17px;
-  opacity: 0.9;
+.is-walk .demo-wheel { opacity: 1; }
+.is-walk .demo-stick { animation: stick-tilt 0.9s ease-in-out infinite; }
+.is-walk .demo-pip { animation: pip-step 0.9s ease-in-out infinite; }
+
+@keyframes stick-tilt {
+  50% { transform: translateX(6px) rotate(8deg); }
+}
+
+@keyframes pip-step {
+  50% { transform: translateX(-50%) translate(9px, -7px) rotate(-3deg); }
+}
+
+.is-look .demo-eye { opacity: 1; }
+.is-look .pip-art { transform: rotate(-7deg); }
+.is-look .demo-eye span { animation: eye-sweep 1.6s ease-in-out infinite; }
+
+@keyframes eye-sweep {
+  50% { transform: translateX(14px); }
+}
+
+.is-zap .pip-whisk { opacity: 1; transform: rotate(-6deg) translateY(-2px); }
+.is-zap .demo-spark { animation: spark-pop 1s ease-out infinite; }
+
+@keyframes spark-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  40% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.is-point .demo-pointer { opacity: 1; animation: point-bob 1.1s ease-in-out infinite; }
+
+@keyframes point-bob {
+  50% { transform: translate(-50%, 7px); }
+}
+
+/* Calm motion still shows each pose; it just stops bouncing the picture. */
+#title-screen.calm .demo-pip,
+#title-screen.calm .demo-stick,
+#title-screen.calm .demo-eye span,
+#title-screen.calm .demo-spark,
+#title-screen.calm .demo-pointer,
+#title-screen.calm .play-btn {
+  animation: none !important;
+}
+
+.play-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: min(72vw, 430px);
+  margin-top: 2px;
+  font-size: clamp(38px, 5.2vw, 54px);
+  padding: 16px 46px 22px;
+  animation: play-pulse 2.6s ease-in-out infinite;
+}
+
+.play-tri {
+  font-size: 0.74em;
+  transform: translateY(-1px);
+}
+
+@keyframes play-pulse {
+  50% { transform: translateY(-3px) scale(1.025); }
 }
 
 .grown-up {

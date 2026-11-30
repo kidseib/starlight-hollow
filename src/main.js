@@ -7,6 +7,7 @@ import { Voice } from './engine/voice.js';
 import { writeSave, importSave } from './engine/save.js';
 import { HUD } from './ui/hud.js';
 import { TouchControls } from './ui/touch.js';
+import { TitleDemo, startKey, padStartEdge, padStartHeld } from './ui/titleDemo.js';
 import { Game } from './game/game.js';
 import { reducedMotion, setReducedMotion } from './engine/motion.js';
 import { AdaptiveResolution } from './engine/renderQuality.js';
@@ -93,15 +94,58 @@ const endingBtn = document.getElementById('ending-btn');
 
 let started = false;
 
-playBtn?.addEventListener('click', () => {
+// B-07: the title demonstrates itself. The loop runs silently so a child who
+// only watches still sees walk, look and zap; the first touch anywhere lets Pip
+// name the three poses, then the rest pose points at the one big button.
+const demoStage = document.getElementById('demo-stage');
+titleScreen?.classList.toggle('calm', reducedMotion());
+const titleDemo = new TitleDemo({ stage: demoStage, voice, calm: reducedMotion() });
+titleDemo.start();
+
+function beginPlay() {
   if (started) return;
   started = true;
   audio.init();
   void audio.resume().then(() => audio.ui());
   voice.warmUp();
+  titleDemo.stop();
   titleScreen?.classList.add('hidden');
   game.start();
-});
+}
+
+playBtn?.addEventListener('click', beginPlay);
+
+// A first gesture unlocks audio (browsers refuse speech before one) and is the
+// moment Pip starts talking. It never starts the game by itself.
+let titleGreeted = false;
+function greetFromTitle() {
+  if (started || titleGreeted) return;
+  titleGreeted = true;
+  audio.init();
+  void audio.resume();
+  voice.warmUp();
+  titleDemo.narrate();
+}
+
+// Touch and mouse: a tap anywhere but the Play button is what makes Pip speak.
+// Tapping Play itself goes straight in, because that is the whole invitation.
+document.addEventListener('pointerdown', (event) => {
+  if (event.target?.closest?.('#play-btn')) return;
+  greetFromTitle();
+}, { passive: true });
+
+let titlePadPrev = false;
+function pollTitlePad() {
+  if (started) return;
+  const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : null;
+  const pad = pads ? Array.from(pads).find((p) => p && p.connected !== false) : null;
+  const buttons = pad?.buttons;
+  if (padStartEdge(titlePadPrev, buttons)) {
+    greetFromTitle();
+    beginPlay();
+  }
+  titlePadPrev = padStartHeld(buttons);
+}
 
 resumeBtn?.addEventListener('click', () => {
   audio.ui();
@@ -151,6 +195,13 @@ document.getElementById('goal-speak')?.addEventListener('click', () => game.spea
 document.addEventListener('pointerdown', () => audio.resume(), { passive: true });
 
 window.addEventListener('keydown', (e) => {
+  // On the title any movement key or Enter/Space is an invitation to play, and
+  // every other key is a first touch that makes Pip speak. Both are forgiving:
+  // nothing is required and nothing can be got wrong.
+  if (!started) {
+    if (startKey(e)) { greetFromTitle(); beginPlay(); }
+    else if (!e.repeat) greetFromTitle();
+  }
   if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
     repeatInstruction();
   }
@@ -198,6 +249,8 @@ function loop(now) {
   lastTime = now;
   elapsed += dt;
   input.pollGamepad(dt);
+  pollTitlePad();
+  titleDemo.update(dt);
   game.update(dt, elapsed);
   renderer.render(scene, camera);
 
