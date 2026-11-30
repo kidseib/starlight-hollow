@@ -101,14 +101,29 @@ beta.39 published, all six jobs read individually.
   beta.42 published, all six jobs read individually. Detail:
   `docs/iterations/52-market-coins.md`.
 
+- Iteration 53: **B-17 closed.** The Broken Span in Pattern Peaks is a two-span
+  measure bridge: near gap three rungs, far gap five, planks painted with two,
+  three and five step marks. A matching plank seats a real walkable span; the
+  first span stays while the far stones re-arm. A wrong plank costs nothing and
+  three misses narrow the choices without moving a seated span. 722/732 draw
+  calls (168/178 under 900), 222 tests, **633 clips**, bundle 1,131,158 B raw /
+  301,137 B gzip measured by CI against the measured 1,110/300 ceilings; beta.43
+  published. Five build jobs read individually as success; the publish job
+  created the release, then failed its post-upload re-download on a CDN stream
+  error, and the assets were independently verified. Detail:
+  `docs/iterations/53-measure-bridge.md`.
+
 ## Now — M3 non-reading usability
 
-1. **B-17 measure bridge**: a crossing needs the right length. The named next
-   task in `HANDOFF.md`; build it on the existing station and number families.
-2. **B-16 child acceptance**: watch a child count coins into the bowl with
+1. **B-13 rhythm clap**: a listen-and-copy rhythm family. The named next task in
+   `HANDOFF.md`; build it on the existing station path and voice library.
+2. **B-17 child acceptance**: watch a child measure the near and far gaps with
+   captions off and no reading, including a wrong plank and a second attempt. A
+   browser completed the crossing in beta.43; only a child session proves it.
+3. **B-16 child acceptance**: watch a child count coins into the bowl with
    captions off and no reading, then buy a second jar. A browser completed exact
    and overpaid purchases in beta.42; only a child session proves the acceptance.
-3. **B-08 acceptance**: observe a child naming the four chips and using the goal
+4. **B-08 acceptance**: observe a child naming the four chips and using the goal
    pips without being told. Needs a child, not a browser.
 
 ## Now — M1 stability and device truth
@@ -116,13 +131,13 @@ beta.39 published, all six jobs read individually.
 4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
 5. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the four
-   market price lines, the title lines, the Twin Spouts lines, the cat gate, the
-   11 number words and the 43 phoneme clips.
+   `docs/PLAYTEST.md`, including a listening pass that starts with the nine
+   Broken Span lines, the title lines, the B-16 payment lines, the Twin Spouts
+   lines, the cat gate, the number words and the 43 phoneme clips.
 
 ## Later — M5 to M9
 
-8. Rhythm clap (B-13), air-trace letters (B-14), sun clock (B-15).
+8. Air-trace letters (B-14), sun clock (B-15).
 9. Curriculum breadth (B-18): sets 4–7, sight words, bonds to 20, place value.
 10. World landmarks, vertical routes, creature behaviour and humour.
 11. Pip helper-mode co-op, child profiles, grown-up dashboard, accessibility.
@@ -131,16 +146,20 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 624 clips.** The twelve new B-16 lines
-  (`market-pay-*`, `coin-value-*`, `coin-change-*`) are the newest bytes. The
+- **No human has listened to the 633 clips.** The nine new B-17 lines
+  (`measure-plank-*` plus six puzzle/travel sentences) are the newest bytes. The
   four guided-title lines (`title-walk`, `title-look`, `title-zap`, `title-play`)
-  remain the first audio a child hears; then the B-16 lines, the B-10 market
-  prices, the Counting Cairn and the number words fifteen–twenty, then the tide
-  pool lines and *fish*, the Twin Spouts lines, the Hollow Word Tree lines and
-  *cat*, the phoneme clips, invented names, letter sounds.
+  remain the first audio a child hears; then the B-17 lines, the B-16 payment
+  lines, the B-10 market prices, the Counting Cairn and the number words
+  fifteen–twenty, then the tide pool lines and *fish*, the Twin Spouts lines, the
+  Hollow Word Tree lines and *cat*, the phoneme clips, invented names, letter
+  sounds.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
+- **B-17's acceptance is unproven**: a browser measured and crossed both spans
+  without reading and recovered from a wrong second plank, but a child doing it
+  with captions off needs a child session.
 - **B-16's acceptance is unproven**: a browser completed exact and overpaid
   coin purchases without reading, but a child doing it with captions off needs a
   child session.

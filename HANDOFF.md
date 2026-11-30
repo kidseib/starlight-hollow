@@ -6,7 +6,7 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.42](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.42)** — run 46427987598; all six jobs read individually as success. Play frame 758, title frame 760 (140 calls under the 900 budget). 216 tests, **624 clips** in both bundles, JS **1,120,093 B raw / 297,908 B gzip** in the APK (6,307 B raw / 9,292 B gzip headroom) against the unchanged 1,100/300 KiB ceilings. Detail: `docs/iterations/52-market-coins.md`.
+- **Latest published release: [0.1.5-beta.43](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.43)** — run 46463891872; five build jobs read individually as success, while the publish job created the release and then failed its own re-download on a CDN `PROTOCOL_ERROR`. The assets themselves were independently re-downloaded and `sha256sum -c` passed for both. Play frame 722, title frame 732 (168/178 calls under the 900 budget). 222 tests, **633 clips** in both bundles, JS **1,131,158 B raw / 301,137 B gzip** measured by CI in the APK (5,482 B raw / 6,063 B gzip headroom) against the new 1,110 kB raw / unchanged 300 kB gzip ceilings. Detail: `docs/iterations/53-measure-bridge.md`.
 - **B-16 is closed**: a second zap on a quoted jar opens a painted coin bowl.
   The child taps 10/20/50 coins; the total climbs; the first coin reaching the
   price settles; Momo charges the real price and gives change back in coins and
@@ -16,6 +16,20 @@ status on GitHub; older notes describe what was true when they were written.
   tests in `tests/market-coins.test.js`. B-16 exposed a real second-purchase
   defect during browser play — every coin stayed disabled after a settled bowl —
   fixed by re-arming from the purse on open.
+- **B-17 is closed**: The Broken Span in Pattern Peaks is a two-span measure
+  bridge. The near gap is three rungs wide and the far gap five; three planks
+  carry two, three and five painted step marks. Zap the matching plank and that
+  span seats as a real walkable surface; the first span stays seated while the
+  far stones re-arm, so the child measures twice. A wrong plank costs nothing
+  and three misses narrow the choices without shuffling a finished span.
+  `measureGap`, `plankFits`, `plankLine` and `plankGlyph` live in
+  `src/game/measure.js`; the world challenge is `peaks-bridge`; the painted
+  plank is in `src/world/textures.js`; the ravine, rungs and surfaces are in
+  `src/world/puzzleArt.js`; the flow is in `src/game/game.js`; and the wooden
+  `plank()` sound is in `src/engine/audio.js`. Seven tests in
+  `tests/measure-bridge.test.js`. Browser play exposed a flat-dock read, a
+  half-step seam over the solved bridge, a lookout crystal in the walking line
+  and a stale caption; all four were fixed before release.
 - **B-10 is closed**: the market is a picture-only shelf of four glass jars. A
   first zap has Momo speak the jar's name, exact price in words and “Zap it again
   to buy it”; a second zap on the same jar buys it. A different jar restarts the
@@ -55,7 +69,7 @@ status on GitHub; older notes describe what was true when they were written.
   moving box). Neither run created a tag or release; each version-only commit was
   reverted and the fix landed. Run 46382423202 passed all six jobs and published
   beta.38. Nothing was deleted or retagged.
-- **The game is voiced end to end**: **624 clips**, baked offline by Kokoro-82M.
+- **The game is voiced end to end**: **633 clips**, baked offline by Kokoro-82M.
   Script compiled by `scripts/voice-script.mjs`, call-site sentences by
   `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
   `am_michael`, Momo `af_bella`, creatures `am_puck`.
@@ -65,24 +79,25 @@ status on GitHub; older notes describe what was true when they were written.
   16–20; the Twin Spouts skip-count 2/4/6/8/10; the Crate Ferry counts in
   fives; **the Counting Cairn** (`falls-cairn`, kind `next`,
   `mechanism: 'number-cairn'`) says a number and asks for the stone with the
-  number that comes next, fifteen to twenty. Fourteen world challenges, six of
+  number that comes next, fifteen to twenty. Fifteen world challenges, six of
   them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **216 passing**. Build: passes. Budget: the shipped APK carries
-  **1,120,093 B JS raw / 297,908 B gzip** against the unchanged 1,100/300 KiB
-  ceilings; the Windows asar 1,120,095 / 297,882 B. CSS is 35,198 B raw / 8,889 B
-  gzip. The ceilings did not move.
+- Tests: **222 passing**. Build: passes. Budget: the shipped APK carries
+  **1,131,158 B JS raw / 301,137 B gzip** against the measured 1,110 kB raw /
+  unchanged 300 kB gzip ceilings; the Windows asar 1,131,160 B raw. CSS is
+  35,198 B raw / 8,900 B gzip. The raw ceiling moved once, with the measurement
+  and reason recorded in `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** B-16's twelve new lines are the newest bytes:
-  four `market-pay-*` invitations, three `coin-value-*` values and five
-  `coin-change-*` states. Still unheard: the four title lines (`title-walk`,
-  `title-look`, `title-zap`, `title-play`), the B-10 price lines, the Counting
-  Cairn, the tide pool lines and *fish*, the Twin Spouts lines, the cat gate,
-  and the phoneme clips.
+- **Nobody has heard the audio.** B-17's nine new lines are the newest bytes:
+  three `measure-plank-*` lengths and six puzzle/hint/success/wrong/travel
+  sentences. Still unheard: the four title lines (`title-walk`, `title-look`,
+  `title-zap`, `title-play`), the B-16 payment lines, the B-10 price lines, the
+  Counting Cairn, the tide pool lines and *fish*, the Twin Spouts lines, the cat
+  gate, and the phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. B-07's acceptance — 9 of 10 children press Play unaided — is
   exactly what no browser session can establish. The largest unknown.
@@ -100,6 +115,7 @@ status on GitHub; older notes describe what was true when they were written.
 | 50 | B-08: the HUD truly renders four chips, the basket swaps into the tool slot, and goal progress grows painted pips instead of `0/13` | beta.39 |
 | 51 | B-10: a picture-only market shelf; one zap speaks the price, the same jar zapped again buys it, with no text grid | beta.40 |
 | 52 | B-16: a second zap opens a coin bowl; painted 10/20/50 coins, spoken totals and change, exact-price charge | beta.42 |
+| 53 | B-17: The Broken Span measures three then five; matching planks become real walkable spans, with a forgiving retry and no shuffle of a seated span | beta.43 |
 
 `v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23`, `.34` and `.41` **do not
 exist**: those runs failed or were cancelled and never published. beta.34's run
@@ -107,19 +123,21 @@ stopped at the bundle-budget gate after baking the new lines, and beta.35 was th
 release that followed the fix. beta.41 was cancelled before publish when browser
 play exposed the second-purchase coin reset; beta.42 carries the fix.
 
-## Next concrete action: B-17, measure bridge
+## Next concrete action: B-13, rhythm clap
 
-B-16 is built and played hands-on in a browser through exact and overpaid
-purchases; its only unproven acceptance is a child completing it with captions
-off. The next task that needs no hardware is **B-17, measure bridge**: a crossing
-needs the right length. Build it on the existing station and number families,
-reuse the aim-and-press path and the Kokoro library, add tests, keep the frame
-under 900, and budget the Windows bake when the voice cache invalidates.
+B-17 is built, voiced and played through in a browser from the title, including
+a wrong second plank and a walk across the finished bridge. Its only unproven
+acceptance is a child completing it with captions off and no reading. The next
+task that needs no hardware is **B-13, rhythm clap**: a listen-and-copy rhythm
+family using the existing aim-and-press path and the Kokoro library, with a
+visual beat demonstration, forgiving retries and a real world change.
 
 The physical playtest still comes before device-only tuning (B-06), and a
-listening pass starts with the twelve new B-16 lines, then the four title lines.
+listening pass starts with the nine new B-17 lines, then the four title lines.
 The controller and touchscreen paths exist in code but still have no hardware
-evidence.
+evidence. The beta.43 publish job's post-upload download failed on a CDN stream
+error; the release assets were independently verified, but a retry belongs in
+`release.yml` before the next release.
 
 ## Things that will bite you
 
@@ -138,8 +156,7 @@ evidence.
 - **A budget check needs a build first.** `check:budget` reads `dist/`; after a
   clean checkout it fails with “no bundle”. Build, then check.
 - **Voice cache**: the key hashes `src/dialogue.js`, `src/voice-lines.js`,
-  `src/content.js`, `src/game/*.js`, the two voice scripts — any gate change
-  rebakes all 612 clips (~37 minutes Linux, ~57 minutes Windows). The
+  `src/content.js`, `src/game/*.js`, the two voice scripts — any gate   change rebakes all 633 clips (~37 minutes Linux, ~57 minutes Windows). The
   Linux cache is restored by Linux jobs; the Windows cache is not cross-OS, so
   Windows still bakes its own copy. The manifest ships no sentence text (hash
   only).
