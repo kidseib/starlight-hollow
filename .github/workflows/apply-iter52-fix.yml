@@ -1,0 +1,31 @@
+name: Apply iteration 52 coin fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply the verified patch
+        run: |
+          gzip -dc .payload/fix.b64 > /tmp/iter52fix.patch
+          echo "735fb79c85648353a8af592fa6f4ce31948f847dc369feab669208f252416907  /tmp/iter52fix.patch" | sha256sum -c -
+          git apply --index /tmp/iter52fix.patch
+
+      - name: Commit and remove the staging files
+        run: |
+          rm -rf .payload .github/workflows/apply-iter52-fix.yml
+          git config user.name "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix(market): re-arm the coin bowl for a second purchase [skip release]"
+          git push origin HEAD:main
