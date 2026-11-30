@@ -123,30 +123,46 @@ beta.39 published, all six jobs read individually.
   measured 1,152,000/307,200 ceilings; beta.44 published, all six jobs read
   individually as success. Detail: `docs/iterations/54-clapping-glade.md`.
 
+- Iteration 55: **B-14 closed.** The Sky Writer on the Pattern Peaks sky shelf
+  teaches capital **L** (top to bottom, then left to right) and capital **T**
+  (across the top, then down the middle) as a held-reticle air trace. A silent
+  demonstration draws each stroke, the start star stays lit, a wrong direction
+  only brings the hint back, a partial stroke resumes after a pause or walk
+  away, and the second letter waits for the first. The four-input path is the
+  same held trigger; the phone pause panel and a runtime-assembled Pattern Peaks
+  objective were fixed during browser play. 467/466/179 draw calls (433/434/721
+  under 900), 241 tests, **655 clips**, bundle 1,167,342 B raw / 311,736 B gzip
+  in the APK against measured 1,203,200/316,416 ceilings; beta.45 published,
+  all six jobs read individually as success. Detail:
+  `docs/iterations/55-sky-writer.md`.
+
 ## Now — M3 non-reading usability
 
-1. **B-14 air-trace letter formation**: draw a letter in the air with the
-   reticle; the next unresolved playable family and the named next task in
-   `HANDOFF.md`. Build it on the existing aim path and voice library.
+1. **B-18 curriculum coverage** (XL): sets 4–7, sight words, bonds to 20 and
+   place value; the next unresolved backlog task and the named next task in
+   `HANDOFF.md`.
 2. **B-13 child acceptance**: watch a child copy both rhythms with captions off
    and no reading, including a wrong drum and a second attempt. A browser solved
    it in beta.44; only a child session proves the acceptance.
-3. **B-17 child acceptance**: watch a child measure the near and far gaps with
+3. **B-14 child acceptance**: watch a child form both capitals with captions off
+   and no reading, including a wrong-direction start and a pause/retry. A
+   browser completed L then T in beta.45; only a child session proves it.
+4. **B-17 child acceptance**: watch a child measure the near and far gaps with
    captions off and no reading, including a wrong plank and a second attempt. A
    browser completed the crossing in beta.43; only a child session proves it.
-4. **B-16 child acceptance**: watch a child count coins into the bowl with
+5. **B-16 child acceptance**: watch a child count coins into the bowl with
    captions off and no reading, then buy a second jar. A browser completed exact
    and overpaid purchases in beta.42; only a child session proves the acceptance.
-5. **B-08 acceptance**: observe a child naming the four chips and using the goal
+6. **B-08 acceptance**: observe a child naming the four chips and using the goal
    pips without being told. Needs a child, not a browser.
 
 ## Now — M1 stability and device truth
 
-4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
+7. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
-6. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the eight
-   Clapping Glade lines, the nine Broken Span lines, the title lines, the B-16
+8. **Physical pass**: one Android phone/tablet and one Windows PC through
+   `docs/PLAYTEST.md`, including a listening pass that starts with the 14
+   Sky Writer lines, the nine Broken Span lines, the title lines, the B-16
    payment lines, the Twin Spouts lines, the cat gate, the number words and the
    43 phoneme clips.
 
@@ -161,20 +177,26 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 641 clips.** The eight new B-13 lines are the
-  newest bytes: five puzzle lines and two `puzzle-round-*` calls, plus the
-  changed travel line. The four guided-title lines (`title-walk`, `title-look`,
-  `title-zap`, `title-play`) remain the first audio a child hears; then the B-13
-  lines, the B-17 lines, the B-16 payment lines, the B-10 market prices, the
-  Counting Cairn and the number words fifteen–twenty, then the tide pool lines
-  and *fish*, the Twin Spouts lines, the Hollow Word Tree lines and *cat*, the
-  phoneme clips, invented names, letter sounds.
+- **No human has listened to the 655 clips.** The 14 new B-14 lines are the
+  newest bytes: the Sky Writer instruction, hint, final success, two
+  corrections, both round and turn calls, both letter successes, the changed
+  travel line and the fixed Pattern Peaks zone-goal sentence. The four
+  guided-title lines (`title-walk`, `title-look`, `title-zap`, `title-play`)
+  remain the first audio a child hears; then the B-14 lines, the B-13 lines, the
+  B-17 lines, the B-16 payment lines, the B-10 market prices, the Counting Cairn
+  and the number words fifteen–twenty, then the tide pool lines and *fish*, the
+  Twin Spouts lines, the Hollow Word Tree lines and *cat*, the phoneme clips,
+  invented names, letter sounds.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
 - **B-13's acceptance is unproven**: a browser copied both rhythms without
   reading, recovered from a wrong drum and a wrong second-round beat, and kept
   progress across a walk-away; a child doing it with captions off still needs a
+  child session.
+- **B-14's acceptance is unproven**: a browser formed capital L then capital T
+  with no reading, recovered from a wrong-direction start and resumed a partial
+  stroke after pause/Continue; a child doing it with captions off still needs a
   child session.
 - **B-17's acceptance is unproven**: a browser measured and crossed both spans
   without reading and recovered from a wrong second plank, but a child doing it

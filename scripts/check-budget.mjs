@@ -31,20 +31,23 @@ const BUDGETS = {
   // raw of game code, and a 641-clip synthetic manifest measured 1,144,561 B
   // raw / 305,766 B gzip locally. The clean-download beta.44 proof then measured
   // 1,145,042 B raw / 305,156 B gzip in the APK and 1,145,040 B / 305,160 B in
-  // the Windows asar. Iteration 55 adds the Sky Writer trace layer and 13 baked
-  // lines: the measured build is 1,167,335 B raw / 312,677 B gzip, so the raw
-  // ceiling moves to 1,175 kB (1,203,200 B) for 35,865 B headroom and gzip to
-  // 309 kB (316,416 B) for 3,739 B headroom. Both numbers are recorded in
-  // docs/PERFORMANCE.md and verified again from the shipped APK/Windows asar.
+  // the Windows asar. Iteration 55 adds the Sky Writer trace layer and 14 baked
+  // lines: the shipped packages measure 1,167,342 B raw / 311,736 B gzip in the
+  // APK and 1,167,347 B / 311,684 B in the Windows asar, so the raw ceiling
+  // moves to 1,175 kB (1,203,200 B) for 35,858 B APK headroom and gzip to
+  // 309 kB (316,416 B) for 4,680 B APK headroom (Windows 35,853 B / 4,732 B).
+  // Both numbers are recorded in docs/PERFORMANCE.md and verified again from
+  // the shipped APK/Windows asar.
   js: { raw: 1175 * KiB, gzip: 309 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };
 
-// Iteration 55 measured the fully baked 655-clip library at 8,551,325 B
-// (8.155 MiB). The old 8 MiB test ceiling had only 61 kB of headroom before
-// B-14's 13 required Sky Writer lines and the fixed zone-goal sentence; the
-// ceiling moves to 8.5 MiB with 361,571 B of measured headroom. Keep this in
-// step with the two voice tests and docs/PERFORMANCE.md.
+// Iteration 55 measured the fully baked 655-clip library at 8,552,118 B in the
+// APK and 8,549,294 B in the Windows asar. The local bake declared 8,551,325 B.
+// The old 8 MiB test ceiling had only 61 kB of headroom before B-14's 14 new
+// lines; the ceiling moves to 8.5 MiB with 360,778 B of shipped APK headroom
+// (363,602 B Windows). Keep this in step with the two voice tests and
+// docs/PERFORMANCE.md.
 const VOICE_BUDGET = 8.5 * 1024 * 1024;
 
 function walk(dir, found = []) {
