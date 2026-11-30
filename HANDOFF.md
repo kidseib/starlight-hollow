@@ -6,7 +6,16 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.40](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.40)** — run 46403281794; all six jobs read individually as success. Play frame 758, title frame 762 (142 calls under the 900 budget). 209 tests, 612 clips in both bundles, JS 1,105,904 B raw / 294,829 B gzip in the APK (1,079.98 / 287.92 KiB) against 1,100/300 KiB. Detail: `docs/iterations/51-spoken-market.md`.
+- **Latest published release: [0.1.5-beta.42](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.42)** — run 46427987598; all six jobs read individually as success. Play frame 758, title frame 760 (140 calls under the 900 budget). 216 tests, **624 clips** in both bundles, JS **1,120,093 B raw / 297,908 B gzip** in the APK (6,307 B raw / 9,292 B gzip headroom) against the unchanged 1,100/300 KiB ceilings. Detail: `docs/iterations/52-market-coins.md`.
+- **B-16 is closed**: a second zap on a quoted jar opens a painted coin bowl.
+  The child taps 10/20/50 coins; the total climbs; the first coin reaching the
+  price settles; Momo charges the real price and gives change back in coins and
+  words. No wrong coin, no timer, no way to lose sparkles. `payStatus`,
+  `coinBreakdown`, `coinChoices`, `payCoinStates` and the three spoken-line
+  builders live in `src/game/shop.js`; the tray is in `src/ui/hud.js`; seven
+  tests in `tests/market-coins.test.js`. B-16 exposed a real second-purchase
+  defect during browser play — every coin stayed disabled after a settled bowl —
+  fixed by re-arming from the purse on open.
 - **B-10 is closed**: the market is a picture-only shelf of four glass jars. A
   first zap has Momo speak the jar's name, exact price in words and “Zap it again
   to buy it”; a second zap on the same jar buys it. A different jar restarts the
@@ -46,7 +55,7 @@ status on GitHub; older notes describe what was true when they were written.
   moving box). Neither run created a tag or release; each version-only commit was
   reverted and the fix landed. Run 46382423202 passed all six jobs and published
   beta.38. Nothing was deleted or retagged.
-- **The game is voiced end to end**: 612 clips, baked offline by Kokoro-82M.
+- **The game is voiced end to end**: **624 clips**, baked offline by Kokoro-82M.
   Script compiled by `scripts/voice-script.mjs`, call-site sentences by
   `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
   `am_michael`, Momo `af_bella`, creatures `am_puck`.
@@ -60,20 +69,20 @@ status on GitHub; older notes describe what was true when they were written.
   them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **209 passing**. Build: passes. Budget: the shipped APK carries
-  **1,105,904 B JS raw / 294,829 B gzip** (1,079.98 / 287.92 KiB) against the
-  unchanged 1,100/300 KiB ceilings; the Windows asar 1,105,906 / 294,807 B.
-  CSS is 27,707 B raw / 7,396 B gzip (27.1 / 7.2 KiB). The ceilings did not move.
+- Tests: **216 passing**. Build: passes. Budget: the shipped APK carries
+  **1,120,093 B JS raw / 297,908 B gzip** against the unchanged 1,100/300 KiB
+  ceilings; the Windows asar 1,120,095 / 297,882 B. CSS is 35,198 B raw / 8,889 B
+  gzip. The ceilings did not move.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** B-10's four Momo price lines
-  (`market-price-b886636c` forty, `market-price-19a0fea6` seventy,
-  `market-price-d183cabe` ninety, `market-price-ee880537` one hundred and ten)
-  are the newest bytes. Still unheard: the four title lines (`title-walk`,
-  `title-look`, `title-zap`, `title-play`), the Counting Cairn, the tide pool
-  lines and *fish*, the Twin Spouts lines, the cat gate, and the phoneme clips.
+- **Nobody has heard the audio.** B-16's twelve new lines are the newest bytes:
+  four `market-pay-*` invitations, three `coin-value-*` values and five
+  `coin-change-*` states. Still unheard: the four title lines (`title-walk`,
+  `title-look`, `title-zap`, `title-play`), the B-10 price lines, the Counting
+  Cairn, the tide pool lines and *fish*, the Twin Spouts lines, the cat gate,
+  and the phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. B-07's acceptance — 9 of 10 children press Play unaided — is
   exactly what no browser session can establish. The largest unknown.
@@ -90,24 +99,25 @@ status on GitHub; older notes describe what was true when they were written.
 | 49 | The guided title: a hands-off walk/look/zap demonstration, Pip's voice on the first touch, one giant Play and no key-name card | beta.38 |
 | 50 | B-08: the HUD truly renders four chips, the basket swaps into the tool slot, and goal progress grows painted pips instead of `0/13` | beta.39 |
 | 51 | B-10: a picture-only market shelf; one zap speaks the price, the same jar zapped again buys it, with no text grid | beta.40 |
+| 52 | B-16: a second zap opens a coin bowl; painted 10/20/50 coins, spoken totals and change, exact-price charge | beta.42 |
 
-`v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23` and `.34` **do not
+`v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23`, `.34` and `.41` **do not
 exist**: those runs failed or were cancelled and never published. beta.34's run
 stopped at the bundle-budget gate after baking the new lines, and beta.35 was the
-release that followed the fix.
+release that followed the fix. beta.41 was cancelled before publish when browser
+play exposed the second-purchase coin reset; beta.42 carries the fix.
 
-## Next concrete action: B-16, market maths
+## Next concrete action: B-17, measure bridge
 
-B-10 is built and played hands-on in a browser; its only unproven acceptance is
-a child completing the two-zap purchase with captions off. The next task that
-needs no hardware is **B-16, market maths**: make a purchase need counting, with
-coins and change spoken and shown, building directly on the shelf. Reuse the
-existing market economy, the aim-and-press path and the Kokoro library; add
-tests, keep the frame under 900, and budget the Windows bake when the voice cache
-invalidates.
+B-16 is built and played hands-on in a browser through exact and overpaid
+purchases; its only unproven acceptance is a child completing it with captions
+off. The next task that needs no hardware is **B-17, measure bridge**: a crossing
+needs the right length. Build it on the existing station and number families,
+reuse the aim-and-press path and the Kokoro library, add tests, keep the frame
+under 900, and budget the Windows bake when the voice cache invalidates.
 
 The physical playtest still comes before device-only tuning (B-06), and a
-listening pass starts with the four new price lines, then the four title lines.
+listening pass starts with the twelve new B-16 lines, then the four title lines.
 The controller and touchscreen paths exist in code but still have no hardware
 evidence.
 

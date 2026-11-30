@@ -93,14 +93,21 @@ beta.39 published, all six jobs read individually.
   unchanged 1,100/300; beta.40 published, all six jobs read individually. Detail:
   `docs/iterations/51-spoken-market.md`.
 
+- Iteration 52: **B-16 closed.** A second zap on a quoted jar opens a wooden coin
+  bowl. Painted 10/20/50 coins climb a spoken total; the first coin reaching the
+  price settles; Momo charges the real price and gives change back in coins and
+  words. 758/760 draw calls (140 under 900), 216 tests, **624 clips**, bundle
+  1,120,093 B raw / 297,908 B gzip in the APK against unchanged 1,100/300;
+  beta.42 published, all six jobs read individually. Detail:
+  `docs/iterations/52-market-coins.md`.
+
 ## Now — M3 non-reading usability
 
-1. **B-16 market maths**: coins and change in Momo's market, building on the
-   spoken jar shelf. The named next task in `HANDOFF.md`; a purchase should need
-   counting rather than only a purse big enough.
-2. **B-10 child acceptance**: watch a child buy from the picture jars with
-   captions off and no reading. A browser completed the interaction in beta.40;
-   only a child session can prove the written acceptance.
+1. **B-17 measure bridge**: a crossing needs the right length. The named next
+   task in `HANDOFF.md`; build it on the existing station and number families.
+2. **B-16 child acceptance**: watch a child count coins into the bowl with
+   captions off and no reading, then buy a second jar. A browser completed exact
+   and overpaid purchases in beta.42; only a child session proves the acceptance.
 3. **B-08 acceptance**: observe a child naming the four chips and using the goal
    pips without being told. Needs a child, not a browser.
 
@@ -115,8 +122,7 @@ beta.39 published, all six jobs read individually.
 
 ## Later — M5 to M9
 
-8. Rhythm clap (B-13), air-trace letters (B-14), sun clock (B-15), measure
-   bridge (B-17).
+8. Rhythm clap (B-13), air-trace letters (B-14), sun clock (B-15).
 9. Curriculum breadth (B-18): sets 4–7, sight words, bonds to 20, place value.
 10. World landmarks, vertical routes, creature behaviour and humour.
 11. Pip helper-mode co-op, child profiles, grown-up dashboard, accessibility.
@@ -125,16 +131,19 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 612 clips.** The four Momo price lines
-  (`market-price` for the magnet, bell, lantern and rainbow) are the newest
-  bytes. The four guided-title lines (`title-walk`, `title-look`, `title-zap`,
-  `title-play`) remain the first audio a child hears; then the market prices and
-  the Counting Cairn's lines and the number words fifteen–twenty, then the tide
+- **No human has listened to the 624 clips.** The twelve new B-16 lines
+  (`market-pay-*`, `coin-value-*`, `coin-change-*`) are the newest bytes. The
+  four guided-title lines (`title-walk`, `title-look`, `title-zap`, `title-play`)
+  remain the first audio a child hears; then the B-16 lines, the B-10 market
+  prices, the Counting Cairn and the number words fifteen–twenty, then the tide
   pool lines and *fish*, the Twin Spouts lines, the Hollow Word Tree lines and
   *cat*, the phoneme clips, invented names, letter sounds.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
+- **B-16's acceptance is unproven**: a browser completed exact and overpaid
+  coin purchases without reading, but a child doing it with captions off needs a
+  child session.
 - **B-10's acceptance is unproven**: a browser completed the two-zap purchase
   without reading, but a child doing it with captions off needs a child session.
 - **B-08's acceptance is unproven**: the four chips and growing pips were seen in

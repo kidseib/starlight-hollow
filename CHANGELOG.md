@@ -319,6 +319,7 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.42](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.42) | 2026-11-30 | B-16: count painted coins into Momo's bowl, hear every value and total, and get change back; 624 clips |
 | [0.1.5-beta.24](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.24) | 2026-11-29 | The Crate Ferry: count in fives (5, 10, 15) to load a raft with crates; the far-bank lanterns light when it is full; 575 clips |
 | [0.1.5-beta.22](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.22) | 2026-11-29 | The Twin Spouts: count by twos to wake five water spouts, sending a lantern boat down the flume; 564 clips |
 | [0.1.5-beta.21](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.21) | 2026-11-29 | The Hollow Word Tree: a second blending gate where three panes light one letter at a time and the door opens onto a walk-in hollow; 558 clips |
