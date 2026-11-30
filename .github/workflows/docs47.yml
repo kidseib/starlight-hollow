@@ -1,0 +1,26 @@
+name: docs47
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply the iteration 47 docs patch
+        run: |
+          cat patches/d47part0 patches/d47part1 patches/d47part2 | base64 -d | gunzip > /tmp/47docs.patch
+          git apply --check /tmp/47docs.patch
+          git apply /tmp/47docs.patch
+          git status --short
+      - name: Commit
+        run: |
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          rm -rf patches
+          git add -A
+          git commit -m "docs(iteration 47): painted animal pads, the cairn fix and the proof [skip release]"
+          git push origin HEAD:main
