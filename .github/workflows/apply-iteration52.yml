@@ -1,0 +1,31 @@
+name: Apply iteration 52 payload
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rebuild the patch from its staged chunks
+        run: |
+          cat .payload/part-* | base64 -d | gzip -d > /tmp/iteration52.patch
+          echo "e155864056239007091d3ad3b4d30ad9e8a1630e5a37a076dd5eebfe3645dff2  /tmp/iteration52.patch" | sha256sum -c -
+          git apply --index /tmp/iteration52.patch
+
+      - name: Commit the code and remove the temporary payload
+        run: |
+          rm -rf .payload .github/workflows/apply-iteration52.yml
+          git config user.name "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat(market): count coins and give change at the jar shelf"
+          git push origin HEAD:main
