@@ -84,26 +84,39 @@ that had kept six chips painted since iteration 43 is fixed. 756/760 draw calls
 293,296 B gzip in the APK (1,075.9 / 286.4 KiB) against unchanged 1,100/300;
 beta.39 published, all six jobs read individually.
 
+- Iteration 51: **B-10 closed.** Momo's market is a picture-only shelf of four
+  glass jars. A first zap speaks the jar's name, price in words and “Zap it
+  again to buy it”; a second zap on the same jar buys it. Mouse/tap, arrows plus
+  Enter/Space and d-pad/stick plus A/RT share the same aim-and-zap path. 758/762
+  draw calls (142 under 900), 209 tests, 612 clips in both bundles, bundle
+  1,105,904 B raw / 294,829 B gzip in the APK (1,079.98 / 287.92 KiB) against
+  unchanged 1,100/300; beta.40 published, all six jobs read individually. Detail:
+  `docs/iterations/51-spoken-market.md`.
+
 ## Now — M3 non-reading usability
 
-1. **B-10 spoken market**: prices and choices said aloud as the child faces them.
-   The named next task in `HANDOFF.md`. B-08 is closed in beta.39; only a child
-   session can prove its acceptance that a child can name every chip.
-2. **B-08 acceptance**: observe a child naming the four chips and using the goal
+1. **B-16 market maths**: coins and change in Momo's market, building on the
+   spoken jar shelf. The named next task in `HANDOFF.md`; a purchase should need
+   counting rather than only a purse big enough.
+2. **B-10 child acceptance**: watch a child buy from the picture jars with
+   captions off and no reading. A browser completed the interaction in beta.40;
+   only a child session can prove the written acceptance.
+3. **B-08 acceptance**: observe a child naming the four chips and using the goal
    pips without being told. Needs a child, not a browser.
 
 ## Now — M1 stability and device truth
 
-3. **Android flicker** (B-06): reproduce with logcat on the reporting device,
+4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
-4. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the Twin
-   Spouts lines, the cat gate, the 11 number words and the 43 phoneme clips.
+5. **Physical pass**: one Android phone/tablet and one Windows PC through
+   `docs/PLAYTEST.md`, including a listening pass that starts with the four
+   market price lines, the title lines, the Twin Spouts lines, the cat gate, the
+   11 number words and the 43 phoneme clips.
 
 ## Later — M5 to M9
 
-8. Rhythm clap (B-13), air-trace letters (B-14), sun clock (B-15), market maths
-   (B-16), measure bridge (B-17).
+8. Rhythm clap (B-13), air-trace letters (B-14), sun clock (B-15), measure
+   bridge (B-17).
 9. Curriculum breadth (B-18): sets 4–7, sight words, bonds to 20, place value.
 10. World landmarks, vertical routes, creature behaviour and humour.
 11. Pip helper-mode co-op, child profiles, grown-up dashboard, accessibility.
@@ -112,17 +125,18 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 608 clips.** The two re-cut B-08 goal labels
-  (`call-site-51be4d40` "Collect your Starberry!", `call-site-d9215742` "Visit
-  the Star Tree!") are the newest bytes, though B-08 adds no spoken dialogue.
-  The four guided-title lines (`title-walk`, `title-look`, `title-zap`,
-  `title-play`) remain the first audio a child hears; then the Counting Cairn's
-  lines and the number words fifteen–twenty, then the tide pool lines and
-  *fish*, the Twin Spouts lines, the Hollow Word Tree lines and *cat*, the
-  phoneme clips, invented names, letter sounds.
+- **No human has listened to the 612 clips.** The four Momo price lines
+  (`market-price` for the magnet, bell, lantern and rainbow) are the newest
+  bytes. The four guided-title lines (`title-walk`, `title-look`, `title-zap`,
+  `title-play`) remain the first audio a child hears; then the market prices and
+  the Counting Cairn's lines and the number words fifteen–twenty, then the tide
+  pool lines and *fish*, the Twin Spouts lines, the Hollow Word Tree lines and
+  *cat*, the phoneme clips, invented names, letter sounds.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
+- **B-10's acceptance is unproven**: a browser completed the two-zap purchase
+  without reading, but a child doing it with captions off needs a child session.
 - **B-08's acceptance is unproven**: the four chips and growing pips were seen in
   a real browser, but whether a child can name every chip needs a child session.
 - The boot-and-play CI gate was measuring the scenery batcher, not the game:

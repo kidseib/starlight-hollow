@@ -12,7 +12,7 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased
+## 0.1.5-beta.40 — 30 November 2026
 
 **Momo's market speaks, and you buy with two zaps.**
 
@@ -20,7 +20,7 @@ Release notes for every build are generated from this file by
 of four big glass jars, with only the painted gift inside each one. No names, no
 blurbs and no price text are drawn on the shelf.
 - Zap a jar once and Momo says its name and exact price in words — “Star Magnet.
-Forty sparkles. Zap it again to buy it.” Zap the same jar again to buy it. Zap a
+forty sparkles. Zap it again to buy it.” Zap the same jar again to buy it. Zap a
 different jar and she quotes that one instead, so a child can never spend
 sparkles on a jar they have only just met.
 - A gold halo marks the jars the child can afford; jars still being saved for
