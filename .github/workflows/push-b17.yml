@@ -3,18 +3,13 @@ name: One-shot B-17 push
 on:
   workflow_dispatch:
     inputs:
-      part1:
-        description: First quarter of the base64 gzipped git patch
+      index:
+        description: Chunk number, or final to apply
         required: true
-      part2:
-        description: Second quarter
-        required: true
-      part3:
-        description: Third quarter
-        required: true
-      part4:
-        description: Fourth quarter
-        required: true
+      part:
+        description: Base64 chunk; empty for final
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,17 +21,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Apply the B-17 patch
+      - name: Stage or apply the B-17 patch
         env:
-          PART1: ${{ inputs.part1 }}
-          PART2: ${{ inputs.part2 }}
-          PART3: ${{ inputs.part3 }}
-          PART4: ${{ inputs.part4 }}
+          INDEX: ${{ inputs.index }}
+          PART: ${{ inputs.part }}
         run: |
-          printf '%s%s%s%s' "$PART1" "$PART2" "$PART3" "$PART4" | base64 -d | gunzip > /tmp/b17.patch
-          git apply --whitespace=nowarn /tmp/b17.patch
           git config user.name "starlight-hollow[bot]"
           git config user.email "starlight-hollow[bot]@users.noreply.github.com"
-          git add CHANGELOG.md scripts/voice-script.mjs src/engine/audio.js src/game/game.js src/game/worldPuzzles.js src/game/measure.js src/world/puzzleArt.js src/world/textures.js tests/worldPuzzles.test.js tests/measure-bridge.test.js
-          git commit -m "feat: add the Broken Span measure bridge"
+          if [ "$INDEX" = "final" ]; then
+            cat .payload/b17.* > /tmp/b17.b64
+            base64 -d < /tmp/b17.b64 | gunzip > /tmp/b17.patch
+            git apply --whitespace=nowarn /tmp/b17.patch
+            git rm -r .payload
+            git add CHANGELOG.md scripts/voice-script.mjs src/engine/audio.js src/game/game.js src/game/worldPuzzles.js src/game/measure.js src/world/puzzleArt.js src/world/textures.js tests/worldPuzzles.test.js tests/measure-bridge.test.js
+            git commit -m "feat: add the Broken Span measure bridge"
+          else
+            mkdir -p .payload
+            printf '%s' "$PART" > ".payload/b17.$INDEX"
+            git add .payload
+            git commit -m "chore: stage B-17 payload $INDEX [skip release]"
+          fi
           git push origin HEAD:main
