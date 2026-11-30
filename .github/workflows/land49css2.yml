@@ -1,0 +1,45 @@
+name: land49css2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Revert the failed version commit and keep the Play button still
+        run: |
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          git revert --no-commit 2a790aa
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/style.css')
+          s = p.read_text()
+          old = "@keyframes play-pulse {\n  50% { transform: translateY(-3px) scale(1.025); }\n}"
+          new = ("/* The pulse is a glow, never a transform: the button's box must hold still so\n"
+                 "   an automated click (and a small child's aim) always lands where it looks. */\n"
+                 "@keyframes play-pulse {\n  50% {\n    box-shadow: 0 12px 0 #c58413, 0 22px 40px rgba(30, 20, 70, 0.4),\n      0 0 0 14px rgba(255, 226, 122, 0.2);\n    filter: brightness(1.06);\n  }\n}")
+          assert old in s, 'pulse keyframes not found'
+          p.write_text(s.replace(old, new))
+          print('pulse is now a glow')
+          PY
+          grep -n "The pulse is a glow" src/style.css
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:budget
+      - name: Commit
+        run: |
+          git status --short
+          git add -A
+          git commit -m "fix(title): the Play button pulses a glow, not a moving box [skip release]"
+          git push origin HEAD:main
