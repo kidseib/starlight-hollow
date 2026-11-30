@@ -1,18 +1,27 @@
 name: peek45
 on:
   workflow_dispatch:
-    inputs:
-      job:
-        required: true
 permissions:
-  actions: read
-  contents: read
+  contents: write
 jobs:
-  peek:
+  fix:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: python3 patches/45fix.py
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Commit
         run: |
-          curl -sL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/jobs/${{ inputs.job }}/logs" -o /tmp/job.log
-          grep -inE 'drawCalls|introCalls|draw|budget' /tmp/job.log | tail -12
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          git add -A
+          git commit -m "docs(iteration 45): smoke numbers corrected [skip release]" || exit 0
+          git push origin HEAD:main
