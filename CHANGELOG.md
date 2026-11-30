@@ -12,6 +12,26 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.39 — 30 November 2026
+
+**The play screen is four things, and it fills up as you play.**
+
+- The play HUD now shows at most four chips: sparkles, discoveries, the tool in
+your paw, and one goal. When Pip hands you the Starberry basket it takes the tool
+chip's place and gives it back afterwards — the basket is never a fifth chip.
+- The goal chip says what to do and shows progress as little growing objects
+instead of `0/13`: a berry, a sign or an ornament lights up each time the child
+finds one. The fractions and emoji prefixes are gone from every goal.
+- **Found while playing:** the old HUD was still drawing six chips even after the
+four-chip budget, because the chip's `display` rule overrode the `hidden` class.
+The HUD now truly renders four in every state — idle, carrying the basket, in a
+station and back in the meadow.
+- The sparkle chip and the goal's "say it again" speaker are painted by the game
+instead of an emoji, so they look the same on Windows, Android and the web.
+- No new spoken dialogue. The two goal labels that the voice compiler collects
+lost their emoji prefixes and were re-cut, so the library is still 608 clips;
+every guidance line B-08 triggers was already in the library.
+
 ## 0.1.5-beta.38 — 30 November 2026
 
 **The title shows you how to play, out loud.**

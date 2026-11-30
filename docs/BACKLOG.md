@@ -19,7 +19,7 @@ iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
 | ID | Item | Size | Depends | Done when |
 |---|---|---|---|---|
 | B-07 | Title as a guided demo: Pip speaks, a 3-second hands-off demo, one giant Play | M | B-01 | 9/10 children press Play unaided |
-| B-08 | HUD reduction: max 4 chips, progress shown as growing objects not `0/13` | M | — | A child can name every chip's meaning |
+| B-08 | **Done in beta.39.** HUD reduction: max 4 chips, progress shown as growing objects not `0/13` | M | — | Four chips render; a child can name every chip's meaning (still needs a child) |
 | B-09 | Pad art through the shape painter — remove emoji from all pads and market cards | M | — | Identical art on Windows, Android, web |
 | B-10 | Spoken market: jars you zap, prices spoken, no text grid | M | B-01 | Purchase completed with captions off |
 | B-11 | Sound painting family (blending) | L | B-01 | Playable on 4 inputs; opens a world gate |

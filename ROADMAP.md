@@ -75,11 +75,22 @@ controller A/Start — begins instantly, and mute/repeat never start the game.
 clips (four new title lines), bundle 1,074.7 kB raw / 287.2 kB gzip;
 beta.38 published.
 
+- Iteration 50: **B-08 closed.** The HUD renders at most four chips in every
+state; the Starberry basket swaps into the tool slot instead of adding a fifth;
+the goal chip shows painted berry/sign/ornament pips that light as the child
+progresses, with every fraction and emoji prefix removed. The latent CSS defect
+that had kept six chips painted since iteration 43 is fixed. 756/760 draw calls
+(144 under 900), 204 tests, 608 clips in both bundles, bundle 1,101,724 B raw /
+293,296 B gzip in the APK (1,075.9 / 286.4 KiB) against unchanged 1,100/300;
+beta.39 published, all six jobs read individually.
+
 ## Now — M3 non-reading usability
 
-1. **B-08 HUD reduction**: at most four chips, progress shown as growing objects
-   rather than `0/13`. The named next task in `HANDOFF.md`.
-2. **B-10 spoken market**: prices and choices said aloud as the child faces them.
+1. **B-10 spoken market**: prices and choices said aloud as the child faces them.
+   The named next task in `HANDOFF.md`. B-08 is closed in beta.39; only a child
+   session can prove its acceptance that a child can name every chip.
+2. **B-08 acceptance**: observe a child naming the four chips and using the goal
+   pips without being told. Needs a child, not a browser.
 
 ## Now — M1 stability and device truth
 
@@ -101,15 +112,19 @@ beta.38 published.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 608 clips.** The four guided-title lines
-  (`title-walk`, `title-look`, `title-zap`, `title-play`) are newest and are the
-  first audio a child hears; then the Counting Cairn's lines and the number
-  words fifteen–twenty, then the tide pool lines and *fish*, the Twin Spouts
-  lines, the Hollow Word Tree lines and *cat*, the phoneme clips, invented
-  names, letter sounds.
+- **No human has listened to the 608 clips.** The two re-cut B-08 goal labels
+  (`call-site-51be4d40` "Collect your Starberry!", `call-site-d9215742` "Visit
+  the Star Tree!") are the newest bytes, though B-08 adds no spoken dialogue.
+  The four guided-title lines (`title-walk`, `title-look`, `title-zap`,
+  `title-play`) remain the first audio a child hears; then the Counting Cairn's
+  lines and the number words fifteen–twenty, then the tide pool lines and
+  *fish*, the Twin Spouts lines, the Hollow Word Tree lines and *cat*, the
+  phoneme clips, invented names, letter sounds.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
+- **B-08's acceptance is unproven**: the four chips and growing pips were seen in
+  a real browser, but whether a child can name every chip needs a child session.
 - The boot-and-play CI gate was measuring the scenery batcher, not the game:
   the same build reports ~980 draw calls before batching and ~95 after. Run
   46276587262 attempt 1 failed on that timing and passed on re-run. The gate now

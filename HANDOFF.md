@@ -6,7 +6,16 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.38](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.38)** — run 46382423202, all six jobs read as success. Play frame 756, title frame 760 (144 calls under the 900 budget). 199 tests, 608 clips in both bundles, JS 1,074.7 kB raw / 287.2 kB gzip against 1,100/300. Detail: `docs/iterations/49-guided-title.md`.
+- **Latest published release: [0.1.5-beta.39](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.39)** — run 46389442036; all six jobs read individually as success. Play frame 756, title frame 760 (144 calls under the 900 budget). 204 tests, 608 clips in both bundles, JS 1,101,724 B raw / 293,296 B gzip in the APK (1,075.9 KiB / 286.4 KiB) against 1,100/300 KiB. Detail: `docs/iterations/50-hud-four-chips.md`.
+- **B-08 is closed**: the play HUD renders at most four chips — sparkles,
+  discoveries, the tool, and one goal. The basket swaps into the tool chip's slot;
+  it never adds a fifth. The goal chip shows progress as growing painted pips
+  (berry, sign, ornament) and no fractions or emoji prefixes remain. The real
+  defect exposed in browser play was CSS: `.chip { display:inline-flex }` beat
+  `.hidden`, so six chips had been painted all along despite iteration 43's
+  budget. `.chip.hidden` now wins. `chipPlan`, `goalProgress`, `setGoalProgress`
+  and `setBundles` live in `src/ui/hud.js`; `tests/hud-pad-art.test.js` has five
+  new tests.
 - **B-07 is closed**: the title is a guided demonstration. Pip stands in a little
   meadow between a movement pad and a big eye; a six-second loop shows walk, look
   and zap and then rests, pointing at the one giant Play button. The first touch,
@@ -44,18 +53,21 @@ status on GitHub; older notes describe what was true when they were written.
   them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **199 passing**. Build: passes. Budget: **1,074.7 kB JS /
-  287.2 kB gzip** against 1,100/300 (raised in iteration 46 with a
-  measurement; unchanged here); CSS 22.1 kB / 6.0 kB gzip.
+- Tests: **204 passing**. Build: passes. Budget: the shipped APK carries
+  **1,101,724 B JS raw / 293,296 B gzip** (1,075.9 / 286.4 KiB) against the
+  unchanged 1,100/300 KiB ceilings; the Windows asar 1,101,726 / 293,280 B.
+  CSS is 23,315 B raw / 6,295 B gzip (22.8 / 6.1 KiB). The ceilings did not move.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** The four new title lines are the newest and the
-  first a child hears: `title-walk`, `title-look`, `title-zap`, `title-play`.
-  After those, the newest unheard lines are the Counting Cairn's, then the tide
-  pool lines and *fish*, the Twin Spouts lines, the cat gate, and the phoneme
-  clips.
+- **Nobody has heard the audio.** B-08 added no spoken dialogue; its two goal
+  labels were re-cut without emoji (`call-site-51be4d40` "Collect your
+  Starberry!" and `call-site-d9215742` "Visit the Star Tree!") and are the only
+  new audio bytes. Still unheard after those: the four title lines
+  (`title-walk`, `title-look`, `title-zap`, `title-play`), the Counting Cairn,
+  the tide pool lines and *fish*, the Twin Spouts lines, the cat gate, and the
+  phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. B-07's acceptance — 9 of 10 children press Play unaided — is
   exactly what no browser session can establish. The largest unknown.
@@ -70,28 +82,28 @@ status on GitHub; older notes describe what was true when they were written.
 | 47 | Every animal picture pad painted by the game's own brush; cairn moved off the cliff edge; counting dots only under 1–9 | beta.36 |
 | 48 | Every remaining picture pad and counting group painted; the cairn's stair rebuilt as five solid stone steps | beta.37 |
 | 49 | The guided title: a hands-off walk/look/zap demonstration, Pip's voice on the first touch, one giant Play and no key-name card | beta.38 |
+| 50 | B-08: the HUD truly renders four chips, the basket swaps into the tool slot, and goal progress grows painted pips instead of `0/13` | beta.39 |
 
 `v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23` and `.34` **do not
 exist**: those runs failed or were cancelled and never published. beta.34's run
 stopped at the bundle-budget gate after baking the new lines, and beta.35 was the
 release that followed the fix.
 
-## Next concrete action: B-08, the HUD reduced to four chips
+## Next concrete action: B-10, the spoken market
 
-B-07 is closed and seen working in a browser. The next task that needs no
-hardware is **B-08**: the play HUD still carries more chips than a pre-reader can
-hold in mind. Reduce the HUD to at most four chips and show progress as growing
-objects rather than `0/13` counters, so a child can name what every chip means and
-watch the world fill up instead of reading a fraction. Keep the aim-and-press
-path, the forgiving retries and the spoken guidance; add tests alongside the
-existing 199, keep the measured frame under 900, and leave the 1,100/300
-budget alone unless a measurement forces a justified change in
-`scripts/check-budget.mjs` and `docs/PERFORMANCE.md`.
+B-08 is closed and was played hands-on in a browser; its only unproven acceptance
+is a child naming every chip, which needs a child. The next task that needs no
+hardware is **B-10**: the market is still a text grid of jars and prices. Make it
+a place a pre-reader can shop — jars you face and zap, prices spoken by Momo,
+pictures that show what a sparkle buys, and a purchase that completes with
+captions off. Reuse the existing market economy, the aim-and-press path and the
+Kokoro library; add tests, keep the frame under 900, and treat a new spoken
+purchase line as a real bake (the cache key will invalidate, so budget the time).
 
-After that: B-10 (spoken market) needs no hardware either. B-06 (Android flicker)
-and the guided title's real feel need a device; the physical playtest comes
-before any device-only tuning, and the four new title clips need a listening
-pass first.
+After that: the physical playtest still comes before device-only tuning (B-06),
+and a listening pass starts with the four title lines and the two re-cut goal
+labels. The controller and touchscreen paths exist in code but still have no
+hardware evidence.
 
 ## Things that will bite you
 
