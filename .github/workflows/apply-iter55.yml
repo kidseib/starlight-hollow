@@ -2,11 +2,6 @@ name: Apply iteration 55
 
 on:
   workflow_dispatch:
-    inputs:
-      payload:
-        description: 'base64(gzip(iter55 patch))'
-        required: true
-        type: string
 
 permissions:
   contents: write
@@ -24,9 +19,7 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Reconstruct patch
-        env:
-          PAYLOAD: ${{ inputs.payload }}
-        run: printf '%s' "$PAYLOAD" | base64 -d | gzip -dc > /tmp/iter55.patch
+        run: cat patches/iter55/part-*.b64 | base64 -d | gzip -dc > /tmp/iter55.patch
       - name: Apply patch
         run: git apply --index /tmp/iter55.patch
       - name: Install
@@ -39,6 +32,7 @@ jobs:
         run: node scripts/check-budget.mjs
       - name: Commit source
         run: |
+          rm -rf patches/iter55
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
