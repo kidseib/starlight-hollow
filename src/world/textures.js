@@ -311,6 +311,140 @@ function drawPlank(ctx, spec) {
   ctx.restore();
 }
 
+/**
+ * B-13: the three painted drum faces. A hand means clap, a boot means stomp and
+ * a mallet on a woodblock means tap. They are drawn by the game's brush, not a
+ * platform emoji font, so the same three instruments read on every build.
+ */
+function drawBeat(ctx, beat) {
+  ctx.save();
+  ctx.translate(128, 128);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(20,26,48,0.35)';
+  ctx.shadowBlur = 10;
+
+  const spark = (x, y, len, angle) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(len, 0);
+    ctx.strokeStyle = '#ffe08a';
+    ctx.lineWidth = 7;
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  if (beat === 'clap') {
+    // Two mitts meeting in the middle, with a little burst of sound.
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side * 30, 4);
+      ctx.rotate(side * -0.34);
+      ctx.beginPath();
+      roundRect(ctx, -20, -30, 40, 66, 17);
+      ctx.fillStyle = '#ffd08a';
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      // Four little finger bumps along the top edge.
+      for (let i = 0; i < 4; i += 1) {
+        ctx.beginPath();
+        ctx.arc(-14 + i * 9.4, -30, 6, Math.PI, Math.PI * 2);
+        ctx.fillStyle = '#ffd08a';
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.ellipse(side * 18, 26, 13, 8, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd08a';
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+    }
+    for (const [x, y, len, a] of [[0, -66, 20, -1.1], [52, -52, 16, -0.5], [-52, -52, 16, 3.64]]) {
+      spark(x, y, len, a);
+    }
+    ctx.beginPath();
+    ctx.arc(0, 3, 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff6d8';
+    ctx.fill();
+  } else if (beat === 'stomp') {
+    // A chunky boot print: toe, sole and heel, landing with impact lines.
+    ctx.save();
+    ctx.rotate(-0.2);
+    ctx.beginPath();
+    ctx.moveTo(-28, -45);
+    ctx.quadraticCurveTo(-14, -62, 2, -52);
+    ctx.quadraticCurveTo(16, -46, 14, -18);
+    ctx.lineTo(42, 18);
+    ctx.quadraticCurveTo(52, 38, 34, 50);
+    ctx.quadraticCurveTo(10, 60, -8, 42);
+    ctx.lineTo(-34, 8);
+    ctx.quadraticCurveTo(-44, -10, -38, -28);
+    ctx.closePath();
+    ctx.fillStyle = '#f7a05f';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    // Sole tread: three little cream bars, so it reads as a boot at a glance.
+    for (let i = 0; i < 3; i += 1) {
+      ctx.beginPath();
+      roundRect(ctx, -22 + i * 14, 22, 9, 16, 4);
+      ctx.fillStyle = '#fff3d1';
+      ctx.fill();
+    }
+    ctx.restore();
+    for (const [x, y, len, a] of [[-68, -58, 22, -1.4], [70, -58, 22, -1.7], [-74, 42, 18, 3.4]]) {
+      spark(x, y, len, a);
+    }
+  } else {
+    // A little wooden block and its mallet: tap-tap.
+    ctx.beginPath();
+    roundRect(ctx, -65, 8, 108, 62, 12);
+    ctx.fillStyle = '#c47a43';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.beginPath();
+    roundRect(ctx, -50, 28, 78, 10, 5);
+    ctx.fillStyle = '#6f4324';
+    ctx.fill();
+    // Mallet crossing the block.
+    ctx.save();
+    ctx.translate(26, -30);
+    ctx.rotate(0.55);
+    ctx.beginPath();
+    roundRect(ctx, -8, -52, 14, 92, 7);
+    ctx.fillStyle = '#ffe1a4';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -54, 17, 0, Math.PI * 2);
+    ctx.fillStyle = '#9ce8d4';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.restore();
+    for (const [x, y, len, a] of [[-52, -58, 20, -1.0], [-72, -34, 15, 3.3]]) {
+      spark(x, y, len, a);
+    }
+  }
+  ctx.restore();
+}
+
 /** One horizontal line of pictures, centred on cx. */
 function drawRow(ctx, picture, count, cx, cy, size, gap) {
   const n = Math.max(1, Math.min(6, count));
@@ -447,6 +581,8 @@ export function glyphTexture(spec) {
     }
   } else if (kind === 'plank') {
     drawPlank(ctx, spec);
+  } else if (kind === 'beat') {
+    drawBeat(ctx, spec.beat);
   } else if (kind === 'mystery') {
     drawText(ctx, '?', 190, '#ffe9a8', INK, 18);
   }

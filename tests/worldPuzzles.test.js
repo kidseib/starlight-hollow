@@ -40,9 +40,9 @@ test.beforeEach(() => {
   });
 });
 
-test('fifteen world challenges, at least one in every world, and several kinds', () => {
-  assert.equal(WORLD_PUZZLES.length, 15);
-  assert.equal(new Set(PUZZLE_IDS).size, 15);
+test('sixteen world challenges, at least one in every world, and several kinds', () => {
+  assert.equal(WORLD_PUZZLES.length, 16);
+  assert.equal(new Set(PUZZLE_IDS).size, 16);
   assert.deepEqual([...new Set(WORLD_PUZZLES.map((p) => p.kind))].sort(), [...PUZZLE_KINDS].sort());
   for (const zone of ZONES.filter((z) => z.kind !== 'hub')) {
     assert.ok(puzzlesInZone(zone.id).length >= 1, `${zone.id} has a world challenge`);
@@ -50,6 +50,7 @@ test('fifteen world challenges, at least one in every world, and several kinds',
   // The grove is the reading world, so it holds both the word gate and the
   // Sound Arch that teaches a child to build a word out of its sounds.
   assert.equal(puzzlesInZone('grove').length, 2, 'the grove teaches reading and blending');
+  assert.equal(puzzlesInZone('words').length, 3, 'the glade teaches a word, a listening path and a rhythm');
   assert.equal(puzzlesInZone('cove').length, 2, 'the cove adds a third blending word by the sea');
   assert.equal(puzzlesInZone('peaks').length, 2, 'the peaks hold the pattern lift and the measure bridge');
   // The falls is the number world: the counting gate, the crossing, the teens
@@ -214,7 +215,7 @@ test('answering is exact, and lines are written for the puzzle in hand', () => {
     }
     assert.equal(successLine(puzzle), puzzle.success);
     assert.equal(wrongLine(puzzle), puzzle.wrong);
-    assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding|blending/);
+    assert.match(puzzleSkill(puzzle), /reading|counting|matching|pattern|adding|blending|listening/);
   }
   assert.equal(isCorrect(puzzleFor('invented'), 'moss'), false);
 });

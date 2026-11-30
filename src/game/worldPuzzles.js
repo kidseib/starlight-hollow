@@ -19,6 +19,7 @@ import {
   groupOrder, groupDistractor, countingRange,
 } from './numbers.js';
 import { MEASURE_GAPS, plankGlyph } from './measure.js';
+import { RHYTHM_PADS, RHYTHM_ROUNDS, RHYTHM_SEQUENCE, rhythmGlyph } from './rhythm.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -334,6 +335,38 @@ export const WORLD_PUZZLES = [
     answer: 'frog',
   },
 
+  // B-13: the Clapping Glade. Pip plays a short rhythm on three drums; the
+  // child copies it. The first rhythm is three beats, the second four, and both
+  // are answered on the same aim-and-zap stones. The reward is the glade itself:
+  // lanterns light and the sleeping flowers open around the bandstand.
+  {
+    id: 'words-rhythm',
+    zone: 'words',
+    kind: 'rhythm',
+    mechanism: 'rhythm-glade',
+    subject: 'words',
+    title: 'The Clapping Glade',
+    at: { x: 35, z: -18 },
+    faceTo: { x: 0, z: 0 },
+    icon: '🥁',
+    instruction:
+      'This is the Clapping Glade. I will say a word and play one beat for each part. Listen, then copy my beats on the three drums. Each drum makes its own sound. Watch the beat lights, then zap the drums in the same order.',
+    hint:
+      'Listen again. I will play the word parts slowly. Watch each beat light up, then zap the drums in the same order. You can try as many times as you like.',
+    success:
+      'You copied both rhythms! Starberry has three parts, and Starlight Hollow has four. The Clapping Glade is awake. Every lantern is glowing, and the flowers are dancing!',
+    wrong:
+      'That drum is not next. Listen to the word parts again and watch the glowing beat. Then try the drum that matches it.',
+    rounds: RHYTHM_ROUNDS,
+    sequence: RHYTHM_SEQUENCE,
+    choices: RHYTHM_PADS.map((pad) => ({
+      id: pad.id,
+      glyph: rhythmGlyph(pad.beat),
+      at: pad.at,
+    })),
+    answer: 'clap',
+  },
+
   // --------------------------------------------------------- Pattern Peaks --
   // B-17: measure bridge. The ravine needs two planks, not one guess. The near
   // gap is three painted steps, the far gap five; three loose planks carry two,
@@ -487,7 +520,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -614,6 +647,7 @@ export function puzzleSkill(puzzle) {
     case 'groups': return 'counting in groups of five';
     case 'next': return 'counting on to the next number';
     case 'measure': return 'counting and comparing lengths';
+    case 'rhythm': return 'listening and copying a rhythm';
     default: return 'problem solving';
   }
 }

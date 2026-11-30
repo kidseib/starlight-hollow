@@ -221,6 +221,25 @@ export class GameAudio {
     this.tone({ freq: 294, to: 220, type: 'sine', dur: 0.1, gain: 0.045, at: 0.03 });
   }
 
+  /**
+   * B-13: three one-shot drums a child can tell apart with their eyes shut.
+   * Clap is a bright hand crack, stomp is low and soft, tap is a tiny woodblock.
+   */
+  rhythmBeat(kind = 'clap') {
+    if (kind === 'stomp') {
+      this.tone({ freq: 118, to: 66, type: 'triangle', dur: 0.22, gain: 0.17, echo: 0.06 });
+      this.noise({ dur: 0.16, gain: 0.1, freq: 220, type: 'lowpass' });
+      return;
+    }
+    if (kind === 'tap') {
+      this.tone({ freq: 1568, to: 1174, type: 'triangle', dur: 0.07, gain: 0.09 });
+      this.noise({ dur: 0.045, gain: 0.035, freq: 4800, q: 1.8 });
+      return;
+    }
+    this.noise({ dur: 0.1, gain: 0.13, freq: 2600, q: 0.8, type: 'highpass' });
+    this.tone({ freq: 1046, to: 1568, type: 'triangle', dur: 0.09, gain: 0.08 });
+  }
+
   whoosh() {
     this.noise({ dur: 0.38, gain: 0.12, freq: 1200, q: 0.7 });
   }

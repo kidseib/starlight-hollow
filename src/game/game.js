@@ -53,6 +53,9 @@ import { buildPuzzleSite } from '../world/puzzleArt.js';
 import { phonemeSay } from './phonics.js';
 import { countWord } from './numbers.js';
 import { plankLine } from './measure.js';
+import {
+  rhythmComplete, rhythmRound, rhythmRoundComplete, rhythmStep,
+} from './rhythm.js';
 import { HubGrowth } from '../world/growth.js';
 import { Garden } from '../world/garden.js';
 import { grottoLoot, GROTTO, growthChange } from './hubBloom.js';
@@ -154,6 +157,10 @@ export class Game {
     this.puzzleRoundMisses = new Map();
     this.puzzleRetryLock = new Map();
     this.puzzleRetryEpoch = new Map();
+    // B-13: a rhythm demonstration is a performance, not a punishable input
+    // window. Taps during the demo are ignored without a miss; the lock is
+    // cleared when the last demonstrated beat has sounded.
+    this.puzzleDemoLock = new Map();
     this._puzzleTold = new Set();
     this.aimPuzzle = null;
     this._gateTold = new Set();
@@ -2265,6 +2272,7 @@ export class Game {
     // with its phonemes, and never before Pip has finished the explaining line.
     if (['blend', 'crossing', 'skip', 'groups', 'next'].includes(def.kind) && def.sequence) this._demoSounds(def);
     if (def.kind === 'measure') this._demoMeasure(def, site);
+    if (def.kind === 'rhythm') this._demoRhythm(def, site);
   }
 
   /**
@@ -2295,6 +2303,69 @@ export class Game {
       }
     };
     this.timers.push({ t: 1.1, fn: play });
+  }
+
+  /**
+   * B-13's demonstration: after Pip's instruction, speak the round's one-line
+   * invitation, wait for that clip to finish, then play the pattern on the
+   * drums while the matching carved beats light in order. Inputs are ignored
+   * (never counted wrong) until the last beat has sounded. The second round is
+   * demonstrated the same way as soon as the first is copied.
+   */
+  _demoRhythm(def, site, roundIndex = null) {
+    const progress = this.puzzleProgress.get(def.id) ?? 0;
+    const info = rhythmRound(progress);
+    const index = roundIndex ?? info.index;
+    const round = def.rounds?.[index];
+    if (!round || this.solvedPuzzles.has(def.id)) return;
+    site.setRound(index);
+    site.applyStep(0);
+    this.puzzleDemoLock.set(def.id, true);
+
+    let speakTries = 0;
+    let playTries = 0;
+    const speak = () => {
+      // A missing/broken voice must never hold the demo lock forever. The cap
+      // is generous (about eight seconds) but finite; the visual beat demo
+      // still runs even if the device has no speech at all.
+      if (this.voice.busy && (speakTries += 1) < 12) {
+        this.timers.push({ t: 0.7, fn: speak });
+        return;
+      }
+      this.hud.showBubble(round.line, def.icon);
+      this.voice.say(round.line);
+      this.timers.push({ t: 0.5, fn: play });
+    };
+
+    const play = () => {
+      if (this.voice.busy && (playTries += 1) < 12) {
+        this.timers.push({ t: 0.55, fn: play });
+        return;
+      }
+      round.beats.forEach((beat, i) => {
+        this.timers.push({
+          t: 0.25 + i * 0.62,
+          fn: () => {
+            if (this.solvedPuzzles.has(def.id)) return;
+            site.pulseBeat(i);
+            this.audio.rhythmBeat(beat);
+          },
+        });
+      });
+      const finish = 0.25 + round.beats.length * 0.62 + 0.18;
+      this.timers.push({
+        t: finish,
+        fn: () => {
+          if (this.solvedPuzzles.has(def.id)) return;
+          this.puzzleDemoLock.set(def.id, false);
+          site.setReady(true);
+        },
+      });
+    };
+
+    // The first invitation waits for the instruction already being spoken; the
+    // second arrives only after the first round has been completed.
+    this.timers.push({ t: 0.9, fn: speak });
   }
 
   /**
@@ -2357,7 +2428,12 @@ export class Game {
       }
       return false;
     }
+    // A rhythm demo is a performance. Taps while it plays are simply not a
+    // turn: they never cost a retry, and the child can copy the last beat the
+    // moment the demo finishes.
+    if (def.kind === 'rhythm' && this.puzzleDemoLock.get(def.id)) return false;
     if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0 || ['wrong', 'dim', 'sleep'].includes(stone.state)) return false;
+    if (def.kind === 'rhythm') return this._answerRhythm(def, site, stone);
     if (def.sequence?.length) return this._answerPattern(def, site, stone);
     if (isCorrect(def, stone.id)) {
       this._solvePuzzle(def, site);
@@ -2365,6 +2441,54 @@ export class Game {
     }
     this._wrongPuzzle(def, site, stone, 0);
     return false;
+  }
+
+  /**
+   * B-13: a beat, not a shape. The current round's sequence is copied one drum
+   * at a time; the completed row stays lit until the round's short celebration,
+   * then the next rhythm is demonstrated. A wrong drum speaks only for itself
+   * and never clears a beat the child already copied.
+   */
+  _answerRhythm(def, site, stone) {
+    const progress = this.puzzleProgress.get(def.id) ?? 0;
+    const expected = rhythmStep(progress);
+    if (stone.id !== expected) {
+      this.audio.rhythmBeat(stone.id);
+      this._wrongPuzzle(def, site, stone, progress);
+      return false;
+    }
+    const round = rhythmRound(progress);
+    const next = progress + 1;
+    this.puzzleProgress.set(def.id, next);
+    site.applyStep(next - round.start);
+    this.audio.rhythmBeat(stone.id);
+    stone.setState('correct');
+    const thisStone = stone;
+    this.timers.push({
+      t: 0.38,
+      fn: () => {
+        if (!this.solvedPuzzles.has(def.id) && thisStone.state === 'correct') thisStone.setState('active');
+      },
+    });
+    if (rhythmComplete(next)) {
+      this._solvePuzzle(def, site);
+      return true;
+    }
+    const completed = rhythmRoundComplete(next);
+    if (completed >= 0) {
+      // The next rhythm is a fresh call. The pads re-arm together and the
+      // second demo begins only after the first rhythm's lights have settled.
+      this.puzzleDemoLock.set(def.id, true);
+      for (const choice of def.choices) site.setStateFor(choice.id, 'active');
+      this.timers.push({
+        t: 0.8,
+        fn: () => {
+          if (this.solvedPuzzles.has(def.id)) return;
+          this._demoRhythm(def, site, completed + 1);
+        },
+      });
+    }
+    return true;
   }
 
   /**
@@ -2453,8 +2577,9 @@ export class Game {
     this.puzzleRoundMisses.set(def.id, round);
     // A measure bridge keeps its seated plank where it is. Shuffling the loose
     // planks after three misses would make a finished span look unfinished, so
-    // this puzzle narrows instead of reshuffling.
-    const shuffle = round >= 3 && def.kind !== 'measure';
+    // this puzzle narrows instead of reshuffling. A rhythm glade's drums are
+    // instruments in fixed places; moving them would break the call-and-response.
+    const shuffle = round >= 3 && !['measure', 'rhythm'].includes(def.kind);
     const epoch = (this.puzzleRetryEpoch.get(def.id) ?? 0) + 1;
     this.puzzleRetryEpoch.set(def.id, epoch);
     this.puzzleRetryLock.set(def.id, shuffle ? 1.5 : 0.8);
@@ -2463,6 +2588,7 @@ export class Game {
     const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id)
       : ['crossing', 'skip', 'groups', 'next'].includes(def.kind) ? countWord(stone.id)
         : def.kind === 'measure' ? plankLine(stone.choice?.steps) : null;
+    if (def.kind === 'rhythm') this.audio.rhythmBeat(stone.id);
     if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();

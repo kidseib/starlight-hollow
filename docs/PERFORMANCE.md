@@ -18,6 +18,16 @@
 > raw ceiling moved to **1,110 kB (1,136,640 B)** in the same commit as the
 > measurement; gzip did not move. The added bridge code and nine clip entries
 > account for the growth; no unrelated dependency was added.
+>
+> Iteration 54 adds B-13, the Clapping Glade. Comparing clean builds of `649b0cf`
+> and the B-13 tree with the same placeholder voice manifest measures **+12,488 B
+> raw / +3,580 B gzip** of game code. A 641-clip synthetic manifest (beta.43's
+> 633 entries plus the eight new B-13 entries) built at **1,144,561 B raw /
+> 305,766 B gzip** locally. The raw ceiling therefore moves to **1,125 kB
+> (1,152,000 B)** in the same commit — about 7.4 kB of raw headroom over that
+> measurement — while gzip stays at its unchanged 300 kB (307,200 B). The
+> exact shipped beta.44 bytes are recorded from the clean-download proof once the
+> release is published; no unrelated dependency was added.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
@@ -29,7 +39,7 @@ date.
 |---|---|---|
 | Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
 | Triangles, opening view | ≤ 140,000 | review |
-| JS bundle (raw / gzip) | 1,110 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
+| JS bundle (raw / gzip) | 1,125 kB / 300 kB | `scripts/check-budget.mjs` (CI) |
 | CSS (raw / gzip) | 60 kB / 20 kB | same |
 | Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |
 | Android frames in budget | ≥ 95% | same |

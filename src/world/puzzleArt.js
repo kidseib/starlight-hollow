@@ -2073,6 +2073,240 @@ function buildNumberCairn(island, def, accent) {
   };
 }
 
+/**
+ * B-13: the Clapping Glade. A low wooden bandstand under a vine arch, a row of
+ * carved beat tiles and three drum stones in front of it. The first rhythm has
+ * three beats, the second four; a completed glade lights its lanterns and opens
+ * every flower around the stage. The child copies a pattern, not a word.
+ */
+function buildRhythmGlade(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const wood = mat(0x9d6a3f, { rough: 0.9 });
+  const woodDark = mat(0x6f4a2d, { rough: 1 });
+  const woodLight = mat(0xc98b52, { rough: 0.85 });
+  const stone = mat(0x8b87aa);
+  const stoneDark = mat(0x6f6a94);
+  const glowMat = mat(0xffe7b0, { emissive: accent, emissiveIntensity: 0.8, rough: 0.35 });
+  const staticGroup = new THREE.Group();
+  base.add(staticGroup);
+
+  // The bandstand is a shallow wooden disc, low enough to walk onto. Its
+  // surface is returned below so the player's feet stay on the boards.
+  const stageTop = 0.16;
+  const stage = new THREE.Mesh(new THREE.CylinderGeometry(4.7, 4.9, 0.3, 24), wood);
+  stage.position.y = stageTop - 0.15;
+  staticGroup.add(stage);
+  const stageRim = new THREE.Mesh(new THREE.TorusGeometry(4.72, 0.1, 6, 32), woodDark);
+  stageRim.rotation.x = Math.PI / 2;
+  stageRim.position.y = stageTop;
+  staticGroup.add(stageRim);
+  const stageInlay = new THREE.Mesh(
+    new THREE.RingGeometry(2.7, 3.25, 30),
+    new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }),
+  );
+  stageInlay.rotation.x = -Math.PI / 2;
+  stageInlay.position.y = stageTop + 0.012;
+  base.add(stageInlay);
+
+  // Seats around the back, so the place reads as a little amphitheatre rather
+  // than a plinth. They are scenery; the stage stays clear for walking.
+  for (let i = 0; i < 7; i += 1) {
+    const a = Math.PI * 1.12 + (i / 6) * Math.PI * 0.76;
+    const x = Math.cos(a) * 6.2;
+    const z = Math.sin(a) * 6.2;
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.45, 0.85), i % 2 ? stone : stoneDark);
+    seat.position.set(x, 0.3, z);
+    seat.rotation.y = -a + Math.PI / 2;
+    staticGroup.add(seat);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.35, 0.6), woodDark);
+    leg.position.set(x, 0.1, z + 0.2);
+    leg.rotation.y = seat.rotation.y;
+    staticGroup.add(leg);
+  }
+
+  // The vine arch and carved beat ribbon behind the drums. The rows are built
+  // once per rhythm and toggled, so switching rounds never needs a new texture.
+  const arch = new THREE.Group();
+  arch.position.set(0, 0, -4.2);
+  base.add(arch);
+  for (const side of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 5.2, 7), woodDark);
+    post.position.set(side * 3.7, 2.6, 0);
+    staticGroup.add(post);
+    const curl = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.12, 6, 14, Math.PI * 1.4), woodLight);
+    curl.position.set(side * 3.35, 4.95, 0);
+    curl.rotation.set(0.2, side * 0.3, side * 0.5);
+    staticGroup.add(curl);
+  }
+  const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 7.8, 7), wood);
+  lintel.rotation.z = Math.PI / 2;
+  lintel.position.y = 5.15;
+  staticGroup.add(lintel);
+  const banner = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.16, 0.18), woodLight);
+  banner.position.y = 3.65;
+  staticGroup.add(banner);
+  // Two soft lanterns hanging from the arch, dark until the glade wakes.
+  const archLanterns = [];
+  for (const side of [-1, 1]) {
+    const string = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.55, 4), woodDark);
+    string.position.set(side * 2.5, 4.8, 0.1);
+    staticGroup.add(string);
+    const lamp = makeSprite(0xffd27a, 0.75, 0.06);
+    lamp.position.set(side * 2.5, 4.45, 0.1);
+    base.add(lamp);
+    archLanterns.push(lamp);
+  }
+
+  const beatRows = [];
+  for (const [roundIndex, round] of (def.rounds ?? []).entries()) {
+    const row = new THREE.Group();
+    row.position.set(0, 0, 0);
+    const beats = [];
+    const width = round.beats.length;
+    for (let i = 0; i < width; i += 1) {
+      const choice = def.choices.find((c) => c.id === round.beats[i]);
+      const tile = buildGlyphTile(choice?.glyph ?? { kind: 'beat', beat: round.beats[i] }, 0.68, accent);
+      tile.group.position.set((i - (width - 1) / 2) * 0.92, 2.6, 0.12);
+      row.add(tile.group);
+      const halo = makeSprite(accent, 1.15, 0.04);
+      halo.position.set((i - (width - 1) / 2) * 0.92, 2.6, 0.22);
+      row.add(halo);
+      beats.push({ tile, halo, pulse: 0 });
+    }
+    row.visible = roundIndex === 0;
+    arch.add(row);
+    beatRows.push({ row, beats });
+  }
+
+  // Flowers around the rim. Each is a handful of painted petals that open when
+  // both rhythms are copied; they are the visible "the glade is awake" cue.
+  const flowers = [];
+  const flowerSpots = [
+    [-5.4, 0.3], [5.4, 0.3], [-4.9, -3.2], [4.9, -3.2], [-2.4, -5.6], [2.4, -5.6],
+  ];
+  for (const [x, z] of flowerSpots) {
+    const flower = new THREE.Group();
+    flower.position.set(x, 0, z);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.75, 4), mat(0x5f9c74));
+    stem.position.y = 0.38;
+    flower.add(stem);
+    const head = new THREE.Group();
+    head.position.y = 0.8;
+    for (let p = 0; p < 5; p += 1) {
+      const a = (p / 5) * Math.PI * 2;
+      const petal = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), mat(0xffb4d8, { rough: 0.7 }));
+      petal.scale.set(1.5, 0.5, 0.9);
+      petal.position.set(Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2);
+      petal.rotation.y = -a;
+      head.add(petal);
+    }
+    const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 0), mat(0xffe08a, { emissive: 0xffc46b, emissiveIntensity: 0.4 }));
+    head.add(heart);
+    head.scale.setScalar(0.18);
+    flower.add(head);
+    base.add(flower);
+    flowers.push({ group: flower, head });
+  }
+
+  // A few floating petals keep the stage alive after the solve.
+  const motes = [];
+  for (let i = 0; i < 7; i += 1) {
+    const mote = makeSprite(i % 2 ? 0xffb4d8 : 0xffe08a, 0.34, 0);
+    mote.position.set((i - 3) * 1.1, 1.2 + (i % 3) * 0.4, 0.4);
+    mote.userData.baseY = mote.position.y;
+    base.add(mote);
+    motes.push(mote);
+  }
+
+  mergeStatic(staticGroup, { tag: 'rhythm-glade-static' });
+
+  let roundIndex = 0;
+  let lit = 0;
+  let bloom = 0;
+  let solved = false;
+  return {
+    group: root,
+    setRound(index) {
+      roundIndex = Math.max(0, Math.min(beatRows.length - 1, index));
+      lit = 0;
+      for (const [i, row] of beatRows.entries()) row.row.visible = i === roundIndex;
+      for (const beat of beatRows[roundIndex]?.beats ?? []) {
+        beat.halo.material.opacity = 0.035;
+        beat.tile.edge.visible = false;
+      }
+    },
+    applyStep(count) {
+      lit = Math.max(0, Math.min(beatRows[roundIndex]?.beats.length ?? 0, Number(count) || 0));
+      for (const [i, beat] of (beatRows[roundIndex]?.beats ?? []).entries()) {
+        beat.halo.material.opacity = i < lit ? 0.5 : 0.035;
+        beat.tile.edge.visible = i < lit;
+      }
+    },
+    pulseBeat(index) {
+      const beat = beatRows[roundIndex]?.beats[index];
+      if (!beat) return;
+      beat.pulse = 1;
+      beat.halo.material.opacity = 0.85;
+    },
+    open(animate) {
+      solved = true;
+      if (!animate) bloom = 1;
+      for (const row of beatRows) for (const beat of row.beats) beat.halo.material.opacity = 0.65;
+    },
+    surfaceAt(wx, wz) {
+      const origin = island.zone.origin;
+      const dx = wx - (origin.x + def.at.x);
+      const dz = wz - (origin.z + def.at.z);
+      const cos = Math.cos(base.rotation.y);
+      const sin = Math.sin(base.rotation.y);
+      const lx = dx * cos - dz * sin;
+      const lz = dx * sin + dz * cos;
+      if (lx * lx + lz * lz <= 4.5 * 4.5) return gy + stageTop + 0.01;
+      return null;
+    },
+    update(dt, time, camera, calm) {
+      const target = solved ? 1 : 0;
+      bloom += (target - bloom) * Math.min(1, dt * 2.3);
+      for (const [i, flower] of flowers.entries()) {
+        const open = Math.max(0, Math.min(1, bloom * 1.25 - i * 0.04));
+        flower.head.scale.setScalar(0.18 + open * 0.82);
+        flower.head.rotation.y = calm ? 0 : Math.sin(time * 1.1 + i) * 0.16;
+        flower.group.rotation.z = calm ? 0 : Math.sin(time * 0.85 + i * 1.7) * 0.035 * open;
+      }
+      for (const [i, row] of beatRows.entries()) {
+        for (const [beatIndex, beat] of row.beats.entries()) {
+          beat.pulse = Math.max(0, beat.pulse - dt * 2.4);
+          if (beat.pulse > 0) beat.halo.material.opacity = Math.max(0.4, beat.pulse);
+          else if (i === roundIndex) beat.halo.material.opacity = beatIndex < lit ? 0.5 : 0.035;
+          const s = 1 + beat.pulse * 0.12;
+          beat.tile.group.scale.setScalar(s);
+          if (i === roundIndex) beat.tile.edge.visible = beatIndex < lit || beat.pulse > 0;
+        }
+      }
+      for (const [i, lamp] of archLanterns.entries()) {
+        lamp.material.opacity = solved ? 0.34 + 0.12 * (calm ? 0.5 : Math.sin(time * 1.8 + i)) : 0.06;
+      }
+      for (const [i, mote] of motes.entries()) {
+        if (!solved) {
+          mote.material.opacity = 0;
+          continue;
+        }
+        const t = (time * 0.35 + i * 0.14) % 1;
+        mote.position.y = 0.8 + t * 3.0;
+        mote.material.opacity = (1 - t) * 0.55;
+        mote.position.x = (i - 3) * 1.1 + Math.sin(time * 0.8 + i) * 0.35;
+      }
+      stageInlay.material.opacity = 0.12 + (solved ? 0.22 : 0.08) * (calm ? 0.6 : 0.6 + 0.4 * Math.sin(time * 1.6));
+    },
+  };
+}
+
 export function buildPuzzleSite(island, def) {
   const palette = island.zone.palette;
   const accent = palette.accent;
@@ -2095,6 +2329,7 @@ export function buildPuzzleSite(island, def) {
   // The counting crossing is the count gate's brook, built one stone at a
   // time: every number the child zaps raises the next sleeping stone.
   else if (def.kind === 'measure') mechanism = buildMeasureBridge(island, def, accent);
+  else if (def.kind === 'rhythm') mechanism = buildRhythmGlade(island, def, accent);
   else if (def.kind === 'groups') mechanism = buildCrateFerry(island, def, accent);
   // The counting cairn is the choose gate: the crossings raise a run of stones,
   // this one asks which number comes after the one Pip says.
@@ -2159,8 +2394,14 @@ export function buildPuzzleSite(island, def) {
     applyStep(count) {
       if (mechanism.applyStep) mechanism.applyStep(count);
     },
+    setRound(index) {
+      if (mechanism.setRound) mechanism.setRound(index);
+    },
     pulseGap(index) {
       if (mechanism.pulseGap) mechanism.pulseGap(index);
+    },
+    pulseBeat(index) {
+      if (mechanism.pulseBeat) mechanism.pulseBeat(index);
     },
     blockPlayer(pos) {
       return mechanism.blockPlayer ? mechanism.blockPlayer(pos) : null;

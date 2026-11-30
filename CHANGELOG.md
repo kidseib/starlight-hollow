@@ -12,6 +12,37 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.44 — 30 November 2026
+
+**A glade that claps back.**
+
+- The Clapping Glade in Storysong Glade is a two-round call-and-response drum
+  circle. Pip says a word — *Starberry*, then *Starlight Hollow* — and plays one
+  beat for each part of the word on three painted drums: a hand clap, a boot
+  stomp and a little woodblock tap. The child listens to the rhythm and copies
+  it back in the same order.
+- The first rhythm is three parts, the second is four, and the second is only
+  offered after the first is copied. Every beat lights its own carved tile on
+  the beat ribbon, every drum has its own sound, and the whole pattern is played
+  again slowly whenever the child asks.
+- A wrong drum never clears a beat already copied and never costs a sparkle.
+  Tapping during Pip's demonstration is ignored, not counted as a miss, so an
+  eager child is never punished for joining in early. After the last part the
+  glade wakes: lanterns light and the painted flowers open around the bandstand.
+- The same aim-and-zap path works with a mouse, a tap, the arrow keys plus
+  Enter/Space, and a controller's d-pad/stick plus A or RT. No reading is needed:
+  every drum carries a painted face and the spoken line names the word and its
+  parts.
+- Eight new lines are baked through the same bundled Kokoro voice; the library
+  is now 641 clips. Every instruction, hint, round call, correction and success
+  line is one clip, so a slow tap cannot scramble a sentence.
+- **Found while playing:** at 390×844 the goal chip cut its objective off at
+  “Try the g…”. The phone HUD now wraps that one sentence onto a second line
+  instead of ellipsizing it; the four-chip invariant and the rest of the layout
+  are unchanged.
+- The four-chip HUD, saves, progression, offline play and the no-reading input
+  path stay exactly as they were.
+
 ## 0.1.5-beta.43 — 30 November 2026
 
 **A bridge that asks you to measure.**

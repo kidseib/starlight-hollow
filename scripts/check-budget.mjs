@@ -20,14 +20,19 @@ const dist = process.argv[2] ?? 'dist';
 const KiB = 1024;
 
 const BUDGETS = {
-  // 1,110 kB raw: iteration 37 added the compiled voice script (476 sentences,
+  // 1,125 kB raw: iteration 37 added the compiled voice script (476 sentences,
   // ~80 kB of text); iteration 46 measured the baked clip manifest (604 clips,
   // ~89 kB) at 1,053 kB and raised the ceiling to 1,100. Iteration 53 shipped
   // The Broken Span plus nine clips and measured the baked bundle at 1,131,158 B
   // raw — 4,758 B over 1,100 kB — with gzip still at 301,137 B under the
-  // unchanged 300 kB. The ceiling moves with the measured manifest, not silently;
-  // docs/PERFORMANCE.md records the same measurement and reason.
-  js: { raw: 1110 * KiB, gzip: 300 * KiB, label: 'JavaScript' },
+  // unchanged 300 kB. Iteration 54 adds the Clapping Glade and eight clips:
+  // comparing clean builds with the same placeholder manifest shows +12,488 B
+  // raw of game code, and a 641-clip synthetic manifest measured 1,144,561 B
+  // raw / 305,766 B gzip locally. The measured release bytes and the exact
+  // clean-download figures are recorded in docs/PERFORMANCE.md; the raw ceiling
+  // moves to 1,125 kB (1,152,000 B) for about 7.4 kB of real headroom, while
+  // gzip stays at the unchanged 300 kB.
+  js: { raw: 1125 * KiB, gzip: 300 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };
 

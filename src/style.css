@@ -968,6 +968,16 @@ body[data-tool="whisk"] .chip-tool {
   .chip-goal {
     max-width: 100%;
     margin-left: 0;
+    border-radius: 26px;
+  }
+  /* On a narrow phone the goal and its pips share one row with the speaker.
+     Let the one sentence wrap instead of cutting a child's objective off at
+     "Try the g...". The chip grows downward; the four-chip invariant holds. */
+  .chip-goal #goal-text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.08;
   }
   .bubble-body p {
     font-size: 21px;
