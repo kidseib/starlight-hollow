@@ -419,9 +419,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.prepare.outputs.tag }}
-        run: |
-          mkdir -p verified
-          gh release download "$TAG" --dir verified
-          cd verified
-          sha256sum -c SHA256SUMS.txt
-          echo "Verified:"; ls -l
+          # A CDN stream error after a successful upload should cost a retry, not
+          # a red release. The script still fails on a genuinely missing asset
+          # or a bad checksum; tests/release-verify.test.js proves both paths.
+          RELEASE_VERIFY_ATTEMPTS: '4'
+          RELEASE_VERIFY_DELAY_SECONDS: '5'
+        run: bash scripts/verify-release.sh "$TAG" verified
