@@ -1,0 +1,25 @@
+name: peek45
+
+# Temporary: print only the draw-call lines from a finished job's log.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: job id
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Grep the job log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "/repos/${{ github.repository }}/actions/jobs/${{ inputs.job }}/logs" > /tmp/job.log
+          wc -c /tmp/job.log
+          grep -inE 'draw|calls|median|peak|frame|budget|smoke' /tmp/job.log | tail -40
