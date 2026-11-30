@@ -66,11 +66,19 @@ steps with dark rims and warm tops, seated on the terrain and no longer spinning
 beta.36 — no new dialogue), bundle 1071.2 kB raw / 286.0 kB gzip; beta.37
 published.
 
+- Iteration 49: **B-07 closed.** The title is a guided demonstration: a six-second
+hands-off loop shows walk, look and zap in a little meadow, the first touch or
+key lets Pip name each pose, and a bouncing arrow points at one giant Play. The
+key-name card is gone. Any start input — mouse, tap, Enter/Space, WASD, arrows,
+controller A/Start — begins instantly, and mute/repeat never start the game.
+756/760 draw calls (144 under 900), 199 tests, 608
+clips (four new title lines), bundle 1,074.7 kB raw / 287.2 kB gzip;
+beta.38 published.
+
 ## Now — M3 non-reading usability
 
-1. **B-07 guided title demo**: a cold boot teaches walk, look and press by
-   watching Pip do it once, spoken, then invites the child to try; any real input
-   skips it. The named next task in `HANDOFF.md`.
+1. **B-08 HUD reduction**: at most four chips, progress shown as growing objects
+   rather than `0/13`. The named next task in `HANDOFF.md`.
 2. **B-10 spoken market**: prices and choices said aloud as the child faces them.
 
 ## Now — M1 stability and device truth
@@ -93,10 +101,15 @@ published.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 604 clips.** The Counting Cairn's lines and the
-  number words fifteen–twenty are newest, then the tide pool lines and *fish*,
-  the Twin Spouts lines, the Hollow Word Tree lines and *cat*, the phoneme
-  clips, invented names, letter sounds.
+- **No human has listened to the 608 clips.** The four guided-title lines
+  (`title-walk`, `title-look`, `title-zap`, `title-play`) are newest and are the
+  first audio a child hears; then the Counting Cairn's lines and the number
+  words fifteen–twenty, then the tide pool lines and *fish*, the Twin Spouts
+  lines, the Hollow Word Tree lines and *cat*, the phoneme clips, invented
+  names, letter sounds.
+- **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
+  needs a child session. The flow was played through the real input path in a
+  cloud browser only.
 - The boot-and-play CI gate was measuring the scenery batcher, not the game:
   the same build reports ~980 draw calls before batching and ~95 after. Run
   46276587262 attempt 1 failed on that timing and passed on re-run. The gate now

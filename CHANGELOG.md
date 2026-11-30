@@ -12,7 +12,7 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased
+## 0.1.5-beta.38 — 30 November 2026
 
 **The title shows you how to play, out loud.**
 
