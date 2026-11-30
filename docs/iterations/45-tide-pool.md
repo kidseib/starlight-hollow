@@ -1,0 +1,62 @@
+# Iteration 45 — the Whispering Tide Pool
+
+Release: [0.1.5-beta.33](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.33).
+The third blending word is playable at Pebblecount Cove; the run id and the
+clean-download clip counts are recorded in `DEVELOPMENT_LOG.md`.
+
+## What was built
+
+Three sounds, three shells, one very sleepy pool. The child hears fff — ih — shh,
+zaps the shells in that order, and the water rises with each sound. When *fish*
+is whole the pool brims over, a small orange fish rises and swims a slow circle,
+and drops fall back into the basin. The reward is the place itself waking up,
+plus the usual sparkles and banner.
+
+This is also the first word with a digraph. `sh` is two letters and one sound,
+so a child who has already built *sun* and *cat* meets a new idea by listening
+rather than reading. The sound pack already had `sh` as one of the 44 phonemes;
+the word bank gained a `DIGRAPH_WORDS` list next to the pure CVC words so the
+"three letters, three sounds" invariant of the CVC bank stays true and tested.
+
+Same rules as the other two gates: exact phonemes, a decoy (`p`) that can never
+advance a step, forward-only progress, a spoken demonstration after the
+instruction, a hint that repeats the sounds, and the shared aim-and-press input
+path for keyboard, mouse, controller and touch. No reading is needed to start.
+
+## Measured
+
+| | before (beta.31) | after (beta.33) |
+| --- | --- | --- |
+| graded play frame | 757 / 753 / 757 | **755** |
+| title frame | 761 / 757 / 761 | **759** |
+| margin under 900 | 143 / 139 | **145** |
+| tests | 168 | **171** |
+| web bundle | 981.65 kB / 267.87 kB gz | **986.33 kB / 269.11 kB gz** |
+| voice script | 586 lines | **593 lines** |
+| clips per package | 586 | **593** |
+
+The gate still fails at 900 on the graded play frame; the budget is unchanged.
+New lines baked for this station: the instruction, hint, success, wrong and
+travel line, plus the word *fish*. The new mechanism adds no measurable cost to
+the graded frame because it lives in the cove, but its meshes are counted in the
+cove itself: a stone rim, a basin, three shell sockets, a fish and seven splash
+drops.
+
+## The release-notes gap
+
+beta.32 was built and published green from the same source, but its notes said
+there was no CHANGELOG section: the entry is written before the version is
+chosen, and beta.32's run started before the entry existed. It was not retagged
+or edited. beta.33 exists solely to publish the same code with real notes. Both
+stay published; this is the second time that ordering bit, so the release
+checklist in `docs/RELEASE.md` now says: the CHANGELOG entry for the next
+version goes in *before* the release is dispatched.
+
+## Open
+
+Nobody has listened to any clip. The new lines that need your ear are the
+instruction ("This tide pool is fast asleep..."), the hint, the success line,
+the wrong line, the travel line, and the word clip *fish* — in particular
+whether "fff... ih... shh" reads as three sounds rather than one run-on, and
+whether Kokoro makes *shh* a single sound instead of "ess-aitch". No child
+playtest and no Android hardware run.

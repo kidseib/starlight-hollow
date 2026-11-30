@@ -6,7 +6,7 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.31](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.31)** — six pipeline jobs green. Play frame 757/753/757, title frame 761/757/761 on commit 5b7a360 (143/139 calls under the 900 budget). 586 clips in both bundles.
+- **Latest published release: [0.1.5-beta.33](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.33)** — six jobs green. Play frame 755, title frame 759 (145 calls under the 900 budget). 171 tests, 593 clips in both bundles. Detail: `docs/iterations/45-tide-pool.md`.
   (prerelease, Windows ZIP + Android APK + `SHA256SUMS.txt`). Run 46289886115,
   attempt 1, **all six jobs green**, published 18:28:59Z. Local artifacts were
   deleted, both assets re-downloaded, `sha256sum -c SHA256SUMS.txt` passed, and
@@ -58,36 +58,23 @@ status on GitHub; older notes describe what was true when they were written.
 those runs failed or were cancelled and never published. beta.22 came from
 attempt 2 of run 46276587262; beta.24 came from attempt 1 of run 46289886115.
 
-## Next concrete action: the third blending word
+## Next concrete action: a count-then-choose gate to twenty
 
-Counting runs one to twenty as of beta.31. Next: the third blending word for the
-Sound Arch family, with the same rules — exact phonemes, no invented sounds,
-distractors that are never a valid next sound, forward-only progress, and the
-spoken demonstration after the instruction. Then B-06/B-07/B-10.
+Three blending words now exist (sun, cat, fish), so blending is done for this
+milestone. The open number task is the *other* half of B-12: a gate that asks
+which number comes next, with stones as the answer pad, instead of the sequence
+crossings that ask the child to tap numbers in order. It should reuse the
+counting crossings' spoken number words (they run to twenty already) and the
+shared blend/sequence machinery, with these rules:
 
-The HUD and pad work (B-08/B-09) shipped in beta.28. Next: extend the counting
-family through twenty with the same station kinds and number-word plumbing —
-every accepted value exact, distractors never a valid step, forward-only
-progress, and a spoken self-demonstration after the instruction. Then paint the
-remaining ~29 animal picture pads (documented remainder of B-09).
-
-**Start here.** Three numbers stations in a row have grown the falls; the next
-playability gain is the screen itself. Read `src/game/hud.js`, the pad markup in
-`index.html` and the shape painter used by `src/world/puzzleArt.js`.
-
-1. Build the answer pad from the same hand-drawn shapes as the world (no CSS
-   rectangles): each choice reads as a stone/tile with a soft outline, a lift on
-   focus and a press that sinks it.
-2. Shrink the persistent HUD to the minimum a non-reader needs (goal icon +
-   Pip's voice); move counts and grown-up controls behind the pause screen.
-3. Keep every input path working: keyboard focus ring, mouse hover, controller
-   focus move, touch target at least 44 px, and the existing aim-and-press path.
-4. Tests: pad focus order, choice labels still map to the same values, HUD hides
-   without losing the goal line, and no regression in the 161.
-5. Release through the pipeline, then verify the clips in both packages.
-
-After that: a count-then-choose gate to twenty (bake sixteen–twenty first), the
-third blending word, then B-06/B-07/B-10.
+1. Speak a number; the child chooses the stone with the number that comes next.
+   Every accepted value exact, the decoy never the answer, forward-only.
+2. No reading: stones show numerals and speak themselves when tapped, and the
+   demonstration plays after the instruction.
+3. A world change worth walking to — a thing that opens, rises or wakes.
+4. New tests alongside the existing 171; a measured smoke run under 900.
+5. Then the B-09 remainder (animal picture pads) and B-06/B-07 once hardware
+   exists for them.
 
 ## Things that will bite you
 

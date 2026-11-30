@@ -12,6 +12,23 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.33 — 30 November 2026
+
+**A tide pool that wakes up when you build its word.**
+
+- New at Pebblecount Cove: three shells, three sounds. Zap fff, ih and shh in
+  order and the sleeping pool brims over — a little fish pops up and swims a
+  happy circle.
+- `sh` is the first sound made of two letters, so children who know sun and cat
+  meet a digraph by listening, not by reading.
+- Pip says the sounds, repeats them as a hint, and celebrates when the word is
+  whole, like the other two word stations.
+
+## 0.1.5-beta.32 — 30 November 2026
+
+Artifact-only build of the same code, published while the beta.33 notes were
+prepared; the pipeline had no CHANGELOG section for it.
+
 ## 0.1.5-beta.31 — 30 November 2026
 
 **Count all the way to twenty, and a lighter hub.**

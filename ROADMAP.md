@@ -41,13 +41,17 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   one commit, 143/139 calls of margin); The Twenty Steps counts to twenty;
   spoken counting demonstration for every crossing; beta.31 published.
 
+- Iteration 45: The Whispering Tide Pool at Pebblecount Cove, the third blending
+  word and the first digraph (`fish`); 755/759 draw calls (145 under 900), 171
+  tests, 593 clips; beta.33 published.
+
 ## Now — M4 mechanic families
 
 1. **B-08/B-09**: HUD reduction and pad art through the shape painter, so the
    screen reads as a place rather than a dashboard.
-2. **A third blending word** once the two stations have been heard by a human.
-3. **B-12 growth**: a count-then-choose gate to twenty (bake the words
-   sixteen–twenty first).
+2. **B-12 growth**: a count-then-choose gate to twenty — hear a number, then
+   choose which number comes next from stones, rather than tapping a sequence.
+3. **B-09 remainder**: paint the rest of the animal picture pads.
 
 ## Now — M1 stability and device truth
 
