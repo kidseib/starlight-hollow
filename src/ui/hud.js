@@ -2,7 +2,7 @@
 // at a time. Text always mirrors the spoken line so grown-ups can follow too.
 
 import { legendFor } from '../game/controls.js';
-import { priceWords } from '../game/shop.js';
+import { COIN_VALUES, coinBreakdown, coinChoices, priceWords } from '../game/shop.js';
 import { shapeDataUrl } from '../world/ornaments.js';
 
 /** Four chips is the whole persistent HUD: goal, sparkles, treasures, tool. */
@@ -77,12 +77,36 @@ export class HUD {
     this.shopPurse = document.getElementById('shop-purse');
     this.shopLine = document.getElementById('shop-line');
     this.shopClose = document.getElementById('shop-close');
+    this.shopPay = document.getElementById('shop-pay');
+    this.payTarget = document.getElementById('pay-target');
+    this.payBowl = document.getElementById('pay-bowl');
+    this.payChange = document.getElementById('pay-change');
+    this.payCoins = document.getElementById('pay-coins');
+    this.payTotal = document.getElementById('pay-total');
+    this.payFill = document.getElementById('pay-fill');
+    this.payPicture = document.getElementById('pay-picture');
+    this.payBack = document.getElementById('pay-back');
+    this.payDemo = document.getElementById('pay-demo');
+    this.shopMode = 'shelf';
+    this._payState = null;
     this.shopHandlers = {};
+    this.shelfHandlers = {};
     this.shopClose?.addEventListener('click', () => this.shopHandlers.onClose?.());
     this.shopItems?.addEventListener('click', (e) => {
       const jar = e.target.closest('.shop-jar');
       if (jar) this.shopHandlers.onZap?.(jar.dataset.id);
     });
+    this.payCoins?.addEventListener('click', (e) => {
+      const coin = e.target.closest('.shop-coin');
+      if (!coin || coin.disabled) return;
+      // Mouse and touch have no separate aim step: the coin just pressed is the
+      // coin the child means, so move the visible ring there before counting it.
+      this.payCoins.querySelectorAll('.shop-coin').forEach((el) => el.classList.remove('aimed'));
+      coin.classList.add('aimed');
+      coin.focus({ preventScroll: true });
+      this.shopHandlers.onCoin?.(Number(coin.dataset.value));
+    });
+    this.payBack?.addEventListener('click', () => this.shopHandlers.onBack?.());
     // The shelf is a dialog, not a form: keep arrow/Enter working even after a
     // purchase rerender drops focus to the page body.
     document.addEventListener('keydown', (e) => {
@@ -93,8 +117,8 @@ export class HUD {
         return;
       }
       if (e.code !== 'Enter' && e.code !== 'NumpadEnter' && e.code !== 'Space') return;
-      if (e.repeat || e.target?.closest?.('.shop-jar')) return;
-      // A focused jar activates natively; this covers focus lost to the page.
+      if (e.repeat || e.target?.closest?.('button')) return;
+      // A focused button activates natively; this covers focus lost to the page.
       e.preventDefault();
       this.zapShopFocus();
     });
@@ -498,10 +522,178 @@ export class HUD {
    */
   showShop({ items = [], sparkles = 0, line = '', handlers = {} } = {}) {
     this.shopHandlers = handlers;
+    this.shelfHandlers = handlers;
+    this.shopMode = 'shelf';
+    this.shopPay?.classList.add('hidden');
+    this.shopPay?.setAttribute('aria-hidden', 'true');
+    this.shopItems?.classList.remove('hidden');
+    this.shopItems?.setAttribute('aria-hidden', 'false');
+    this._payState = null;
     this._renderShop(items, sparkles, line);
     this.shop?.classList.remove('hidden');
     this.shop?.setAttribute('aria-hidden', 'false');
     this.moveShopFocus(1);
+  }
+
+  /** B-16: open the coin tray for one jar, without leaving the shelf's input path. */
+  showShopPayment({ item = null, price = 0, paid = 0, purse = 0, coins = [], line = '', image = null, handlers = {} } = {}) {
+    if (!this.shop || !this.shopPay) return;
+    this.shopHandlers = handlers;
+    this.shopMode = 'pay';
+    this._payState = { item, price, paid, purse, coins: [...coins] };
+    this.shopItems?.classList.add('hidden');
+    this.shopItems?.setAttribute('aria-hidden', 'true');
+    this.shopPay.classList.remove('hidden');
+    this.shopPay.setAttribute('aria-hidden', 'false');
+    this.shopPay.classList.remove('settled', 'enough');
+    this.payDemo?.classList.remove('done');
+    if (this.payPicture) this.payPicture.src = image ?? shapeDataUrl(item?.shape ?? 'star', { size: 128 });
+    this._renderPayTarget(price);
+    this._buildPayCoins();
+    this._renderPayBowl(coins);
+    this._renderPayChange(0, false);
+    this._updatePayMeter(paid, price);
+    if (this.payTotal) {
+      this.payTotal.textContent = String(paid);
+      this.payTotal.setAttribute('aria-label', `${paid} sparkles counted`);
+    }
+    if (this.shopLine) this.shopLine.textContent = line;
+    if (this.shopPurse) this.shopPurse.textContent = String(purse);
+    this.payCoins?.querySelectorAll('.shop-coin').forEach((coin) => coin.classList.remove('aimed'));
+    this.moveShopFocus(1);
+  }
+
+  /** A coin landed: update the total, the bowl and which coins still fit. */
+  updateShopPayment({ paid = 0, price = 0, purse = 0, coins = null, change = 0, done = false, line = null } = {}) {
+    if (!this.shopPay) return;
+    this._payState = { ...(this._payState ?? {}), paid, price, purse, ...(coins ? { coins: [...coins] } : {}) };
+    this._renderPayBowl(coins ?? this._payState.coins ?? paid);
+    this._renderPayChange(change, done);
+    this._updatePayMeter(paid, price);
+    if (this.payTotal) {
+      this.payTotal.textContent = String(paid);
+      this.payTotal.setAttribute('aria-label', `${paid} sparkles counted`);
+    }
+    if (this.shopPurse) this.shopPurse.textContent = String(purse);
+    if (line !== null && this.shopLine) this.shopLine.textContent = line;
+    const choices = coinChoices(purse, paid);
+    for (const coin of this.payCoins?.querySelectorAll('.shop-coin') ?? []) {
+      coin.disabled = done || !choices.includes(Number(coin.dataset.value));
+    }
+    if (done) {
+      this.payCoins?.querySelectorAll('.shop-coin.aimed').forEach((coin) => coin.classList.remove('aimed'));
+      this.payBack?.focus({ preventScroll: true });
+      return;
+    }
+    const aimed = this.payCoins?.querySelector('.shop-coin.aimed');
+    if (!aimed || aimed.disabled) {
+      const next = [...(this.payCoins?.querySelectorAll('.shop-coin:not(:disabled)') ?? [])][0];
+      this.payCoins?.querySelectorAll('.shop-coin').forEach((coin) => coin.classList.remove('aimed'));
+      next?.classList.add('aimed');
+      next?.focus({ preventScroll: true });
+    }
+  }
+
+  /** Show the change coins while Momo says the change line, then return to the shelf. */
+  showShopChange({ change = 0, coins = null, line = '', image = null, purse = null } = {}) {
+    if (!this._payState) return;
+    const { paid, price, purse: oldPurse, coins: oldCoins } = this._payState;
+    this.updateShopPayment({ paid, price, purse: purse ?? oldPurse, coins: coins ?? oldCoins, change, done: true, line });
+    if (image && this.payPicture) this.payPicture.src = image;
+    this.shopPay?.classList.add('settled');
+    this.payDemo?.classList.add('done');
+  }
+
+  /** Leave the coin tray without buying anything. No penalty, no lost sparkles. */
+  endShopPayment() {
+    const focusId = this._payState?.item?.id ?? null;
+    this.shopMode = 'shelf';
+    this.shopHandlers = this.shelfHandlers;
+    this.shopPay?.classList.add('hidden');
+    this.shopPay?.setAttribute('aria-hidden', 'true');
+    this.shopItems?.classList.remove('hidden');
+    this.shopItems?.setAttribute('aria-hidden', 'false');
+    this.shopPay?.classList.remove('settled', 'enough');
+    if (this.payChange) {
+      this.payChange.textContent = '';
+      this.payChange.classList.add('hidden');
+      this.payChange.classList.remove('exact');
+    }
+    this._payState = null;
+    const jar = focusId ? this.shopItems?.querySelector(`.shop-jar[data-id="${focusId}"]`) : null;
+    if (jar) {
+      this.selectShopJar(focusId);
+      jar.focus({ preventScroll: true });
+    } else {
+      this.moveShopFocus(1);
+    }
+  }
+
+  _payCoinFace(value, kind = '') {
+    const face = document.createElement('span');
+    face.className = `pay-coin-face${kind ? ` ${kind}` : ''}`;
+    face.dataset.value = String(value);
+    face.textContent = String(value);
+    face.setAttribute('aria-hidden', 'true');
+    return face;
+  }
+
+  _renderPayTarget(price) {
+    if (!this.payTarget) return;
+    this.payTarget.textContent = '';
+    for (const value of coinBreakdown(price)) this.payTarget.appendChild(this._payCoinFace(value, 'target'));
+    this.payTarget.dataset.price = String(price);
+    this.payTarget.setAttribute('aria-label', `${price} sparkles to count`);
+  }
+
+  _buildPayCoins() {
+    if (!this.payCoins || this.payCoins.children.length) return;
+    for (const value of COIN_VALUES) {
+      const coin = document.createElement('button');
+      coin.type = 'button';
+      coin.className = 'shop-coin';
+      coin.dataset.value = String(value);
+      coin.setAttribute('aria-label', `${value} sparkle coin`);
+      coin.appendChild(this._payCoinFace(value, 'button'));
+      this.payCoins.appendChild(coin);
+    }
+  }
+
+  _renderPayBowl(paidOrCoins) {
+    if (!this.payBowl) return;
+    const coins = Array.isArray(paidOrCoins) ? paidOrCoins : coinBreakdown(paidOrCoins);
+    const total = coins.reduce((sum, value) => sum + value, 0);
+    this.payBowl.textContent = '';
+    for (const value of coins) this.payBowl.appendChild(this._payCoinFace(value, 'landed'));
+    this.payBowl.dataset.total = String(total);
+    this.payBowl.setAttribute('aria-label', `${total} sparkles in the bowl`);
+  }
+
+  _renderPayChange(change, done = false) {
+    if (!this.payChange) return;
+    this.payChange.textContent = '';
+    this.payChange.classList.remove('exact');
+    if (change > 0) {
+      for (const value of coinBreakdown(change)) this.payChange.appendChild(this._payCoinFace(value, 'change'));
+      this.payChange.classList.remove('hidden');
+      return;
+    }
+    if (done) {
+      const star = document.createElement('img');
+      star.src = shapeDataUrl('star', { size: 64 });
+      star.alt = '';
+      this.payChange.appendChild(star);
+      this.payChange.classList.add('exact');
+      this.payChange.classList.remove('hidden');
+      return;
+    }
+    this.payChange.classList.add('hidden');
+  }
+
+  _updatePayMeter(paid, price) {
+    const pct = price > 0 ? Math.max(0, Math.min(100, Math.round((paid / price) * 100))) : 0;
+    if (this.payFill) this.payFill.style.width = `${pct}%`;
+    this.shopPay?.classList.toggle('enough', paid >= price && price > 0);
   }
 
   refreshShop({ items = [], sparkles = 0 } = {}) {
@@ -509,6 +701,11 @@ export class HUD {
     const aimed = this.shopItems.querySelector('.shop-jar.aimed')?.dataset.id ?? null;
     this._renderShop(items, sparkles, null);
     if (aimed) this.selectShopJar(aimed);
+  }
+
+  /** Keep the hidden caption in step with the line Momo just spoke. */
+  setShopLine(text = '') {
+    if (this.shopLine && text !== null) this.shopLine.textContent = text;
   }
 
   _renderShop(items, sparkles, line) {
@@ -564,16 +761,23 @@ export class HUD {
 
   /** Move the shelf aim with a pad or the arrow keys; ends wrap around. */
   moveShopFocus(step = 1) {
-    const jars = [...(this.shopItems?.querySelectorAll('.shop-jar') ?? [])];
-    if (!jars.length) return;
-    const current = jars.findIndex((jar) => jar.classList.contains('aimed'));
-    const next = shopFocusStep(jars.length, current, step);
-    jars.forEach((jar, i) => jar.classList.toggle('aimed', i === next));
-    jars[next].focus({ preventScroll: true });
+    const selector = this.shopMode === 'pay' ? '.shop-coin:not(:disabled)' : '.shop-jar';
+    const list = this.shopMode === 'pay' ? this.payCoins?.querySelectorAll(selector) : this.shopItems?.querySelectorAll(selector);
+    const targets = [...(list ?? [])];
+    if (!targets.length) return;
+    const current = targets.findIndex((el) => el.classList.contains('aimed'));
+    const next = shopFocusStep(targets.length, current, step);
+    targets.forEach((el, i) => el.classList.toggle('aimed', i === next));
+    targets[next].focus({ preventScroll: true });
   }
 
-  /** Zap whichever jar is aimed; the first jar is always a safe default. */
+  /** Zap whichever jar or coin is aimed; the first enabled target is a safe default. */
   zapShopFocus() {
+    if (this.shopMode === 'pay') {
+      const coin = this.payCoins?.querySelector('.shop-coin.aimed:not(:disabled)') ?? this.payCoins?.querySelector('.shop-coin:not(:disabled)');
+      if (coin) this.shopHandlers.onCoin?.(Number(coin.dataset.value));
+      return;
+    }
     const jar = this.shopItems?.querySelector('.shop-jar.aimed') ?? this.shopItems?.querySelector('.shop-jar');
     if (jar) this.shopHandlers.onZap?.(jar.dataset.id);
   }
@@ -594,10 +798,18 @@ export class HUD {
   }
 
   hideShop() {
+    this.shopMode = 'shelf';
     this.shop?.classList.add('hidden');
     this.shop?.setAttribute('aria-hidden', 'true');
+    this.shopPay?.classList.add('hidden');
+    this.shopPay?.setAttribute('aria-hidden', 'true');
+    this.shopPay?.classList.remove('settled', 'enough');
+    this.shopItems?.classList.remove('hidden');
     this.shopItems?.querySelectorAll('.shop-jar').forEach((jar) => jar.classList.remove('aimed'));
+    this.payCoins?.querySelectorAll('.shop-coin').forEach((coin) => coin.classList.remove('aimed'));
+    this._payState = null;
     this.shopHandlers = {};
+    this.shelfHandlers = {};
   }
 
   shakeShop(id) {

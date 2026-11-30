@@ -27,7 +27,7 @@ import * as content from '../src/content.js';
 import { SECRETS } from '../src/game/secrets.js';
 import { WORLD_PUZZLES, successLine, wrongLine } from '../src/game/worldPuzzles.js';
 import { HOLLOW, HOLLOW_LOOT, HOLLOW_GATES } from '../src/game/hollow.js';
-import { SHOP_ITEMS, priceLine } from '../src/game/shop.js';
+import { SHOP_ITEMS, COIN_VALUES, priceLine, payLine, coinValueLine, changeLine } from '../src/game/shop.js';
 import { ORNAMENTS } from '../src/game/workshop.js';
 import { CURIO_LINES, stoneFact } from '../src/game/curios.js';
 import { CALL_SITE_LINES } from '../src/voice-lines.js';
@@ -173,11 +173,17 @@ export async function buildScript() {
     add('market-line', item.line, VOICE_OF.momo);
     add('market-blurb', `${item.name}. ${item.blurb}.`, VOICE_OF.momo);
     add('market-price', priceLine(item), VOICE_OF.momo);
+    add('market-pay', payLine(item), VOICE_OF.momo);
     add('market-owned', `${item.name} is already yours!`, VOICE_OF.momo);
   }
   add('market-greet', 'Welcome to my market! Your sparkles can buy my lovely gifts.', VOICE_OF.momo);
   add('market-leave', 'Come back any time!', VOICE_OF.momo);
   add('market-owned', 'You already have that one! It is yours for ever.', VOICE_OF.momo);
+  // B-16: the counting tray's short lines. Each coin value and each possible
+  // change amount is its own clip, so the value a child drops and the change
+  // Momo returns are never stitched from fragments or left to device TTS.
+  for (const value of COIN_VALUES) add('coin-value', coinValueLine(value), VOICE_OF.momo);
+  for (const change of [0, 10, 20, 30, 40]) add('coin-change', changeLine(change), VOICE_OF.momo);
   // A shortfall is a real number between 1 and the priciest gift, so every one
   // of them is a real clip: a child hears "you need seven more", never a
   // placeholder, and never the device voice. The range comes from the shop

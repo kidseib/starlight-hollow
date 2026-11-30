@@ -79,6 +79,72 @@ export function priceLine(item) {
   return `${item.name}. ${priceWords(item.price)} sparkles. Zap it again to buy it.`;
 }
 
+/**
+ * B-16: the market's coin tray. Coins are payment pictures, not a second
+ * currency: the total is counted into a bowl, the purse is charged the real
+ * price, and any overpay comes back as change. The values stay small and
+ * familiar (ten, twenty, fifty) so a five-to-seven-year-old can count them.
+ */
+export const COIN_VALUES = [10, 20, 50];
+
+/** The fewest useful coins for a price, largest first. Purely visual. */
+export function coinBreakdown(amount) {
+  let left = Math.max(0, Math.floor(Number(amount) || 0));
+  const coins = [];
+  for (const value of [50, 20, 10]) {
+    while (left >= value) {
+      coins.push(value);
+      left -= value;
+    }
+  }
+  return coins;
+}
+
+/** Coins a child can still add without spending more than the purse holds. */
+export function coinChoices(purse = 0, paid = 0) {
+  const remaining = Math.max(0, Math.floor(Number(purse) || 0) - Math.floor(Number(paid) || 0));
+  return COIN_VALUES.filter((value) => value <= remaining);
+}
+
+/** The arithmetic the coin tray and its tests share. */
+export function payStatus({ price = 0, paid = 0, purse = 0 } = {}) {
+  const target = Math.max(0, Math.floor(Number(price) || 0));
+  const count = Math.max(0, Math.floor(Number(paid) || 0));
+  const wallet = Math.max(0, Math.floor(Number(purse) || 0));
+  return {
+    price: target,
+    paid: count,
+    purse: wallet,
+    remaining: Math.max(0, wallet - count),
+    change: Math.max(0, count - target),
+    enough: count >= target,
+    choices: coinChoices(wallet, count),
+  };
+}
+
+/** What Momo says when the coin bowl opens. One clip per gift. */
+export function payLine(item) {
+  if (!item) return '';
+  return `${item.name} costs ${priceWords(item.price)} sparkles. Tap coins into the bowl.`;
+}
+
+/** A coin's own value, spoken as it lands. */
+export function coinValueLine(value) {
+  const words = priceWords(value);
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)} sparkles.`;
+}
+
+/**
+ * Change is always a multiple of ten and never more than forty in this shelf,
+ * because the coin values are ten, twenty and fifty and the bowl settles on
+ * the first coin that reaches the price. The compiler bakes every sentence.
+ */
+export function changeLine(change) {
+  const coins = Math.max(0, Math.floor(Number(change) || 0));
+  if (coins === 0) return 'That is exactly right!';
+  return `That is enough! Here is your change: ${priceWords(coins)} sparkles.`;
+}
+
 /** How each card should look right now. Pure so it can be tested without a browser. */
 export function shopStatus({ owned = [], sparkles = 0 } = {}) {
   const have = new Set(owned);

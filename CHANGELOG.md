@@ -12,6 +12,31 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.41 — 30 November 2026
+
+**A purchase now needs counting.**
+
+- Zap a jar once to hear its price, then zap it again and Momo opens a wooden
+  coin bowl. The coins are big painted 10s, 20s and 50s, and the only ones in the
+  bowl are coins that fit in the purse.
+- Tap coins into the bowl and the total climbs. The purchase settles the moment
+  the coins reach the price; there is no wrong coin and no way to lose sparkles.
+  The purse is charged the real price, never the coins poured in.
+- If the child overpays, Momo counts the change back coin by coin and says the
+  amount. “Ten sparkles back.” The change lands in the purse, so the numbers add
+  up in the world as well as on the screen.
+- Every coin names its value when tapped, every total is spoken, and the last
+  coin is followed by the jar's lid popping. A child can count along without
+  reading a single word.
+- The same aim-and-zap path works with a mouse, a tap, the arrow keys plus
+  Enter/Space, or a controller's d-pad/stick plus A or RT. Back or Escape puts
+  the coins away and returns the aim to the jar that was being paid for.
+- Twelve new lines are spoken through the bundled Kokoro voice — the library is
+  now 624 clips. The payment, each coin value, each running total and the change
+  are separate clips, so a slow tap can never scramble the sentence.
+- Four-chip HUD, saves, progression, offline play and the no-reading market all
+  stay exactly as they were.
+
 ## 0.1.5-beta.40 — 30 November 2026
 
 **Momo's market speaks, and you buy with two zaps.**

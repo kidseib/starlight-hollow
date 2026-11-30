@@ -186,6 +186,26 @@ export class GameAudio {
     this.tone({ freq: 1568, type: 'sine', dur: 0.16, gain: 0.05, at: 0.05 });
   }
 
+  /**
+   * B-16: one warm coin tick. Bigger coins sit lower, so the three values are
+   * distinguishable by ear before a child can read the numerals.
+   */
+  coin(value = 10) {
+    const base = value >= 50 ? 523.25 : value >= 20 ? 659.25 : 783.99;
+    this.tone({ freq: base, type: 'triangle', dur: 0.12, gain: 0.075, echo: 0.18 });
+    this.tone({ freq: base * 2, type: 'sine', dur: 0.16, gain: 0.028, at: 0.025, echo: 0.22 });
+    this.noise({ dur: 0.045, gain: 0.014, freq: 5400, q: 1.6 });
+  }
+
+  /** The change dish: a short, uneven clink cascade. */
+  coins(change = 0) {
+    const count = Math.max(1, Math.min(4, Math.round((Number(change) || 0) / 10) || 1));
+    const scale = [1046.5, 1318.5, 1174.7, 1568];
+    for (let i = 0; i < count; i += 1) {
+      this.tone({ freq: scale[i], type: 'sine', dur: 0.22 + i * 0.02, gain: 0.052 - i * 0.006, at: i * 0.055, echo: 0.35 });
+    }
+  }
+
   jump() {
     this.tone({ freq: 320, to: 620, type: 'sine', dur: 0.16, gain: 0.11 });
   }

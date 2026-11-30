@@ -57,7 +57,8 @@ test('the two-zap path is wired for mouse, keyboard and pad', () => {
   const game = read('src/game/game.js');
   assert.ok(game.includes('zapShopJar(id)'), 'game owns the jar zap');
   assert.ok(game.includes('this.shopTargetId !== id'), 'a different jar starts a new price, not a purchase');
-  assert.ok(game.includes('this.voice.say(priceLine(item))'), 'the first zap speaks name, price and next step');
+  assert.ok(game.includes('const line = priceLine(item)') && game.includes('this.voice.say(line)'), 'the first zap speaks name, price and next step');
+  assert.ok(game.includes('return this.beginShopPayment(item);'), 'the second zap opens the coin bowl, not a silent charge');
   assert.ok(game.includes('this.shopTargetId = null;') && game.includes('this.hud.selectShopJar(null)'), 'a purchase clears the aim');
 
   const hud = read('src/ui/hud.js');

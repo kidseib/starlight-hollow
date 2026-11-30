@@ -94,6 +94,32 @@
         </div>
         <p class="sr-only" id="shop-line" aria-live="polite"></p>
         <div class="shop-items" id="shop-items"></div>
+        <div class="shop-pay hidden" id="shop-pay" aria-hidden="true">
+          <div class="pay-stage">
+            <div class="pay-jar" aria-hidden="true">
+              <span class="pay-jar-lid"></span>
+              <span class="pay-jar-glass"><img id="pay-picture" alt=""></span>
+            </div>
+            <div class="pay-board">
+              <div class="pay-target" id="pay-target" aria-hidden="true"></div>
+              <div class="pay-bowl-row">
+                <div class="pay-bowl" id="pay-bowl" aria-hidden="true"></div>
+                <div class="pay-change hidden" id="pay-change" aria-hidden="true"></div>
+              </div>
+              <div class="pay-meter" aria-hidden="true"><span id="pay-fill"></span></div>
+            </div>
+          </div>
+          <div class="pay-readout" aria-hidden="true">
+            <span class="pay-total" id="pay-total">0</span>
+            <span class="pay-demo" id="pay-demo"><i></i></span>
+          </div>
+          <div class="pay-coins" id="pay-coins" role="group" aria-label="Sparkle coins"></div>
+          <button id="pay-back" class="pay-back" type="button" aria-label="Back to the jars">
+            <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+              <path d="M27 10L13 24l14 14" fill="none" stroke="#fff7e8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
         <div class="shop-shelf" aria-hidden="true"></div>
       </div>
     </div>

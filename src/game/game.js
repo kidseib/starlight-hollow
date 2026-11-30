@@ -11,7 +11,19 @@ import { SparkleManager, Starberry } from './collectibles.js';
 import { Player } from './player.js';
 import { Blaster } from './blaster.js';
 import { Companion } from './companion.js';
-import { MarketStall, SHOP_ITEMS, itemById, purchase, shopStatus, priceLine } from './shop.js';
+import {
+  MarketStall,
+  SHOP_ITEMS,
+  COIN_VALUES,
+  itemById,
+  purchase,
+  shopStatus,
+  priceLine,
+  payLine,
+  payStatus,
+  coinValueLine,
+  changeLine,
+} from './shop.js';
 import { ShardField, Workshop, ORNAMENTS, SHARD_IDS, collectShard, place, workshopStatus, isComplete } from './workshop.js';
 import { shapeDataUrl } from '../world/ornaments.js';
 import { loadSave, writeSave } from '../engine/save.js';
@@ -162,6 +174,11 @@ export class Game {
     this.marketZoneId = null;
     this.shopOpen = false;
     this.shopTargetId = null;
+    this.shopPaying = null;
+    this.shopPaid = 0;
+    this.shopCoins = [];
+    this.shopSettling = false;
+    this.shopToken = 0;
     this._marketHinted = false;
     this.aimShop = null;
     this.aimHook = null;
@@ -712,6 +729,11 @@ export class Game {
     if (!this.market || this.shopOpen || this.state !== 'play') return;
     this.shopOpen = true;
     this.shopTargetId = null;
+    this.shopPaying = null;
+    this.shopPaid = 0;
+    this.shopCoins = [];
+    this.shopSettling = false;
+    this.shopToken += 1;
     this.state = 'shop';
     this.input.enabled = false;
     this.input.releaseLock();
@@ -739,6 +761,11 @@ export class Game {
     if (!this.shopOpen) return;
     this.shopOpen = false;
     this.shopTargetId = null;
+    this.shopPaying = null;
+    this.shopPaid = 0;
+    this.shopCoins = [];
+    this.shopSettling = false;
+    this.shopToken += 1;
     this.state = 'play';
     this.hud.hideShop();
     this.input.enabled = true;
@@ -747,39 +774,164 @@ export class Game {
   }
 
   /**
-   * B-10: a jar is a two-zap conversation. The first zap makes Momo say the
-   * real price and the way to buy; the second zap on the same jar buys it. A
-   * different jar starts over, so a child can never spend sparkles on a jar
-   * they have only just discovered. Nothing here is timed and nothing is lost
-   * on a miss.
+   * B-10/B-16: a jar is a two-zap conversation. The first zap makes Momo say
+   * the real price; the second zap on the same jar opens the coin bowl instead
+   * of charging silently. A different jar starts over, so a child can never
+   * spend sparkles on a jar they have only just discovered. Nothing here is
+   * timed and nothing is lost on a miss.
    */
   zapShopJar(id) {
     if (!this.shopOpen) return null;
     const item = itemById(id);
     if (!item) return null;
+    if (this.shopPaying) return null;
     this.audio.jar?.();
     this.hud.zapJar(id);
     if (this.hasUpgrade(id)) {
       this.shopTargetId = id;
       this.hud.selectShopJar(id);
-      this.voice.say(`${item.name} is already yours!`);
+      const line = `${item.name} is already yours!`;
+      this.hud.setShopLine(line);
+      this.voice.say(line);
       return { ok: false, reason: 'owned', item };
     }
     if (this.shopTargetId !== id) {
       this.shopTargetId = id;
       this.hud.selectShopJar(id);
-      this.voice.say(priceLine(item));
+      const line = priceLine(item);
+      this.hud.setShopLine(line);
+      this.voice.say(line);
       return { ok: false, reason: 'price', item };
     }
-    const result = this.buyItem(id);
-    if (result?.ok) {
-      this.shopTargetId = null;
-      this.hud.selectShopJar(null);
-    }
-    return result;
+    return this.beginShopPayment(item);
   }
 
-  buyItem(id) {
+  /**
+   * B-16: the second zap opens a counting bowl. The child adds ten, twenty and
+   * fifty coins until the bowl reaches the price; the first coin that reaches
+   * it settles the purchase. The purse is still charged the real price, so an
+   * overpay is not lost: the difference is shown and spoken as change. If the
+   * purse cannot cover the jar, the same friendly saving line as before plays
+   * and the shelf stays open.
+   */
+  beginShopPayment(item) {
+    if (!this.shopOpen || !item || this.shopPaying) return null;
+    if (this.sparkleCount < item.price) {
+      const missing = item.price - this.sparkleCount;
+      this.market?.reject();
+      this.hud.shakeShop(item.id);
+      this.audio.ui?.();
+      this.voice.say(this._shopShortfallLine(missing));
+      return { ok: false, reason: 'cost', item, missing };
+    }
+    this.shopToken += 1;
+    this.shopPaying = item;
+    this.shopPaid = 0;
+    this.shopCoins = [];
+    this.shopSettling = false;
+    this.shopTargetId = item.id;
+    this.hud.showShopPayment({
+      item,
+      price: item.price,
+      paid: 0,
+      purse: this.sparkleCount,
+      coins: [],
+      line: payLine(item),
+      image: this.shapeImage(item.shape),
+      handlers: {
+        onCoin: (value) => this.payShopCoin(value),
+        onBack: () => this.cancelShopPayment(),
+        onClose: () => this.closeShop(),
+      },
+    });
+    this.voice.say(payLine(item));
+    this.audio.ui?.();
+    return { ok: false, reason: 'pay', item };
+  }
+
+  /** One coin lands. Settling waits for the spoken value, so lines never overlap. */
+  payShopCoin(value) {
+    if (!this.shopOpen || !this.shopPaying || this.shopSettling) return null;
+    const coin = Math.floor(Number(value) || 0);
+    if (!COIN_VALUES.includes(coin)) return null;
+    if (this.shopPaid + coin > this.sparkleCount) return null;
+    const item = this.shopPaying;
+    this.shopPaid += coin;
+    this.shopCoins.push(coin);
+    const status = payStatus({ price: item.price, paid: this.shopPaid, purse: this.sparkleCount });
+    this.audio.coin?.(coin);
+    this.hud.updateShopPayment({
+      paid: this.shopPaid,
+      price: item.price,
+      purse: this.sparkleCount,
+      coins: [...this.shopCoins],
+      change: status.change,
+      done: status.enough,
+      line: status.enough ? changeLine(status.change) : null,
+    });
+    if (!status.enough) {
+      this.voice.say(coinValueLine(coin));
+      return status;
+    }
+    this.shopSettling = true;
+    const token = this.shopToken;
+    this.voice.say(changeLine(status.change), {
+      onEnd: () => this._finishShopPayment(status.change, token),
+    });
+    return status;
+  }
+
+  _finishShopPayment(change, token) {
+    if (token !== this.shopToken || !this.shopOpen || !this.shopPaying || !this.shopSettling) return;
+    const item = this.shopPaying;
+    const result = this.buyItem(item.id, { announce: false });
+    if (!result?.ok) {
+      this.shopPaying = null;
+      this.shopPaid = 0;
+      this.shopSettling = false;
+      this.hud.endShopPayment();
+      return;
+    }
+    this.audio.coins?.(change);
+    this.hud.showShopChange({
+      change,
+      coins: [...this.shopCoins],
+      line: changeLine(change),
+      image: this.shapeImage(item.shape),
+      purse: this.sparkleCount,
+    });
+    this.shopTargetId = null;
+    this.hud.selectShopJar(null);
+    this.shopPaying = null;
+    this.shopPaid = 0;
+    this.shopCoins = [];
+    this.shopSettling = false;
+    this.voice.say(result.item.line, {
+      onEnd: () => {
+        if (token === this.shopToken && this.shopOpen) this.hud.endShopPayment();
+      },
+    });
+  }
+
+  cancelShopPayment() {
+    if (!this.shopPaying) return;
+    const item = this.shopPaying;
+    this.shopToken += 1;
+    this.shopPaying = null;
+    this.shopPaid = 0;
+    this.shopCoins = [];
+    this.shopSettling = false;
+    this.shopTargetId = item.id;
+    this.voice.stop();
+    this.hud.setShopLine(priceLine(item));
+    this.hud.endShopPayment();
+  }
+
+  _shopShortfallLine(missing) {
+    return `You need ${missing} more sparkles for that. Sparkles hide all over the islands!`;
+  }
+
+  buyItem(id, { announce = true } = {}) {
     const result = purchase({ owned: [...this.upgrades], sparkles: this.sparkleCount }, id);
     if (!result.ok) {
       this.market?.reject();
@@ -787,7 +939,7 @@ export class Game {
       this.audio.ui?.();
       const line = result.reason === 'owned'
         ? 'You already have that one! It is yours for ever.'
-        : `You need ${result.missing} more sparkles for that. Sparkles hide all over the islands!`;
+        : this._shopShortfallLine(result.missing);
       this.voice.say(line);
       return result;
     }
@@ -803,7 +955,7 @@ export class Game {
     this.fx?.fountain(this.market.momoWorld(), 0xffc46b, 30);
     this.hud.toast(result.item.name, result.item.icon, this.shapeImage(result.item.shape));
     this.hud.showBanner(result.item.name, result.item.blurb, 3200);
-    this.voice.say(result.item.line);
+    if (announce) this.voice.say(result.item.line);
     this._applyUpgrades();
     this.hud.refreshShop({ items: this.marketItems(), sparkles: this.sparkleCount });
     this._saveDirty = true;
