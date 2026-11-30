@@ -1,0 +1,31 @@
+name: doc46fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Correct the packaged-bundle row
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'docs/iterations/46-counting-cairn.md'
+          s = io.open(p, encoding='utf-8').read()
+          old = '| web bundle raw / gzip | 986.3 kB / 269.1 kB |'
+          new = '| packaged web bundle raw / gzip | 1045.0 kB / 279.5 kB |'
+          assert old in s
+          io.open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+          PY
+          git diff --stat
+      - name: Commit
+        run: |
+          git config user.name "Error.Seib"
+          git config user.email "kidseib@gmail.com"
+          git add -A
+          git commit -m "docs(iteration 46): like-for-like bundle figures [skip release]"
+          git push origin HEAD:main
