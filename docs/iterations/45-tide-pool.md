@@ -42,6 +42,31 @@ the graded frame because it lives in the cove, but its meshes are counted in the
 cove itself: a stone rim, a basin, three shell sockets, a fish and seven splash
 drops.
 
+## Verified from clean downloads
+
+Both assets of beta.33 were downloaded into an empty directory and checked
+against the published `SHA256SUMS.txt` (`sha256sum -c`: both OK), then unpacked
+— the APK zip, and the Windows portable's embedded 7z plus `resources/app.asar`.
+
+| | APK | Windows ZIP |
+| --- | --- | --- |
+| clips | 593 | 593 |
+| clip bytes | 7,465,794 | 7,463,401 |
+| bundle JavaScript | 1,070,091 B | 1,070,093 B |
+
+Families in both: market 125, call 76, puzzle 65, station 58, phoneme 43,
+creature 42, secret 26, number 21, travel 19, gift 15.
+
+In both bundle scripts: `cove-tide`, `tide-pool`, and the station's spoken lines,
+next to `falls-twenty`, `sixteen, seventeen`, `chip-discoveries`, `disc-pips`,
+`garden-posy-static`, `market-stall-static`, `hub-lantern-static` and
+`hub-paver-static`. The control is beta.31, whose two packages do not contain
+`cove-tide` or `tide-pool` at all. (The substring `fish` appears in beta.31 too,
+because the word is used elsewhere in the game's copy, so it is not a usable
+marker on its own.)
+
+Pipeline run 46332334787, all six jobs read as success.
+
 ## The release-notes gap
 
 beta.32 was built and published green from the same source, but its notes said
