@@ -144,6 +144,37 @@ function pollTitlePad() {
   titlePadPrev = padStartHeld(buttons);
 }
 
+// B-10 also has to work for a pad-only child. The shelf is DOM, so the browser
+// will not move its focus for us: left/right walk the jars, A (or RT) zaps the
+// aimed one, and Start closes the market through the existing pause path.
+let shopPadPrev = { a: false, left: false, right: false };
+let shopPadWasOpen = false;
+function pollShopPad() {
+  if (game.state !== 'shop') {
+    shopPadPrev = { a: false, left: false, right: false };
+    shopPadWasOpen = false;
+    return;
+  }
+  const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : null;
+  const pad = pads ? Array.from(pads).find((p) => p && p.connected !== false) : null;
+  const buttons = pad?.buttons;
+  const axis = pad?.axes?.[0] ?? 0;
+  const a = !!(buttons?.[0]?.pressed || buttons?.[7]?.pressed);
+  const left = !!(buttons?.[14]?.pressed) || axis < -0.55;
+  const right = !!(buttons?.[15]?.pressed) || axis > 0.55;
+  // The A press that opened the market must not immediately quote a jar. Seed
+  // the edge detector with whatever is held on the first shop frame.
+  if (!shopPadWasOpen) {
+    shopPadPrev = { a, left, right };
+    shopPadWasOpen = true;
+    return;
+  }
+  if (left && !shopPadPrev.left) hud.moveShopFocus(-1);
+  if (right && !shopPadPrev.right) hud.moveShopFocus(1);
+  if (a && !shopPadPrev.a) hud.zapShopFocus();
+  shopPadPrev = { a, left, right };
+}
+
 resumeBtn?.addEventListener('click', () => {
   audio.ui();
   game.resume();
@@ -247,6 +278,7 @@ function loop(now) {
   elapsed += dt;
   input.pollGamepad(dt);
   pollTitlePad();
+  pollShopPad();
   titleDemo.update(dt);
   game.update(dt, elapsed);
   renderer.render(scene, camera);

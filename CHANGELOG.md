@@ -12,6 +12,29 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Unreleased
+
+**Momo's market speaks, and you buy with two zaps.**
+
+- The market is no longer a grid of name-and-price cards. It is a wooden shelf
+of four big glass jars, with only the painted gift inside each one. No names, no
+blurbs and no price text are drawn on the shelf.
+- Zap a jar once and Momo says its name and exact price in words — “Star Magnet.
+Forty sparkles. Zap it again to buy it.” Zap the same jar again to buy it. Zap a
+different jar and she quotes that one instead, so a child can never spend
+sparkles on a jar they have only just met.
+- A gold halo marks the jars the child can afford; jars still being saved for
+soften and wait. Bought jars pop their lid and wear a star, so the shelf itself
+remembers the collection.
+- The same aim-and-zap path works with a mouse, a tap, the arrow keys plus
+Enter/Space, or a controller's d-pad/stick plus A or RT. Start or Escape leaves
+the market. Nothing is timed and a miss never costs anything.
+- Four new price lines are spoken by Momo through the bundled Kokoro voice — the
+library is now 612 clips. Each line is one clip, so the price and the “zap again”
+instruction cannot play out of order.
+- The purse stays a plain number, and the market needs no captions: every word a
+child needs is spoken.
+
 ## 0.1.5-beta.39 — 30 November 2026
 
 **The play screen is four things, and it fills up as you play.**

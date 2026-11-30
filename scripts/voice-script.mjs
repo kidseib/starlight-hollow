@@ -27,7 +27,7 @@ import * as content from '../src/content.js';
 import { SECRETS } from '../src/game/secrets.js';
 import { WORLD_PUZZLES, successLine, wrongLine } from '../src/game/worldPuzzles.js';
 import { HOLLOW, HOLLOW_LOOT, HOLLOW_GATES } from '../src/game/hollow.js';
-import { SHOP_ITEMS } from '../src/game/shop.js';
+import { SHOP_ITEMS, priceLine } from '../src/game/shop.js';
 import { ORNAMENTS } from '../src/game/workshop.js';
 import { CURIO_LINES, stoneFact } from '../src/game/curios.js';
 import { CALL_SITE_LINES } from '../src/voice-lines.js';
@@ -172,6 +172,7 @@ export async function buildScript() {
   for (const item of SHOP_ITEMS) {
     add('market-line', item.line, VOICE_OF.momo);
     add('market-blurb', `${item.name}. ${item.blurb}.`, VOICE_OF.momo);
+    add('market-price', priceLine(item), VOICE_OF.momo);
     add('market-owned', `${item.name} is already yours!`, VOICE_OF.momo);
   }
   add('market-greet', 'Welcome to my market! Your sparkles can buy my lovely gifts.', VOICE_OF.momo);

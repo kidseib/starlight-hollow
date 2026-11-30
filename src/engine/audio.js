@@ -153,6 +153,13 @@ export class GameAudio {
     this.noise({ dur: 0.08, gain: 0.05, freq: 3200 });
   }
 
+  /** A glass jar tapped by a whisk: a tiny bright clink, not a world zap. */
+  jar() {
+    this.tone({ freq: 1320, to: 1760, type: 'sine', dur: 0.09, gain: 0.09 });
+    this.tone({ freq: 2093, type: 'sine', dur: 0.06, gain: 0.045, at: 0.035 });
+    this.noise({ dur: 0.05, gain: 0.025, freq: 4200, q: 2.2 });
+  }
+
   correct() {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((f, i) => {

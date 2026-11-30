@@ -49,6 +49,36 @@ export function itemById(id) {
   return SHOP_ITEMS.find((item) => item.id === id) ?? null;
 }
 
+/**
+ * Prices are heard, not read. Spelling the number out here means the voice
+ * compiler and the screen both use the same words, and a child never hears
+ * "forty" pronounced as four-zero.
+ */
+const ONES = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+  'seventeen', 'eighteen', 'nineteen',
+];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+export function priceWords(price) {
+  const n = Math.max(0, Math.floor(Number(price) || 0));
+  if (n < 20) return ONES[n];
+  if (n < 100) return n % 10 === 0 ? TENS[Math.floor(n / 10)] : `${TENS[Math.floor(n / 10)]}-${ONES[n % 10]}`;
+  if (n < 200) {
+    const rest = n - 100;
+    if (!rest) return 'one hundred';
+    return `one hundred and ${priceWords(rest)}`;
+  }
+  return String(n);
+}
+
+/** What Momo says when a jar is first zapped: name, real price, what to do next. */
+export function priceLine(item) {
+  if (!item) return '';
+  return `${item.name}. ${priceWords(item.price)} sparkles. Zap it again to buy it.`;
+}
+
 /** How each card should look right now. Pure so it can be tested without a browser. */
 export function shopStatus({ owned = [], sparkles = 0 } = {}) {
   const have = new Set(owned);

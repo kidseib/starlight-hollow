@@ -1032,174 +1032,369 @@ body[data-tool="whisk"] .chip-tool {
   to { opacity: 1; }
 }
 
-.shop-panel {
-  width: min(720px, 96vw);
-  max-height: 92vh;
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shop-scene {
+  position: relative;
+  width: min(980px, 96vw);
+  max-height: 94vh;
   overflow: auto;
-  padding: 22px 24px 20px;
-  border-radius: 28px;
-  background: linear-gradient(170deg, #fffaf0 0%, #fff3e0 55%, #ffe9d6 100%);
-  border: 3px solid #fff;
-  box-shadow: 0 26px 60px rgba(24, 32, 56, 0.45);
-  text-align: center;
+  padding: 0 26px 26px;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 210, 138, 0.18), transparent 34%),
+    radial-gradient(circle at 86% 78%, rgba(255, 150, 190, 0.16), transparent 40%),
+    linear-gradient(180deg, #352147 0%, #4a2c5f 46%, #6d4168 100%);
+  border: 4px solid #ffd9a1;
+  box-shadow: 0 30px 70px rgba(17, 16, 38, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.12);
   animation: panel-pop 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 
 @keyframes panel-pop {
-  from { transform: scale(0.92) translateY(12px); opacity: 0; }
+  from { transform: scale(0.94) translateY(12px); opacity: 0; }
   to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-.shop-head {
+.shop-awning {
+  position: relative;
+  height: clamp(58px, 9vh, 88px);
+  margin: 0 -26px;
+  border-radius: 30px 30px 14px 14px;
+  background: repeating-linear-gradient(90deg, #ff9dbb 0 54px, #fff2d8 54px 108px);
+  box-shadow: 0 10px 18px rgba(20, 16, 38, 0.28), inset 0 -8px 0 rgba(120, 60, 80, 0.14);
+}
+
+.shop-awning::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -17px;
+  height: 20px;
+  background: radial-gradient(circle at 27px 0, #fff2d8 0 26px, transparent 27px) 0 0 / 54px 20px repeat-x;
+  filter: drop-shadow(0 4px 3px rgba(20, 16, 38, 0.18));
+}
+
+.shop-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  margin-top: -44px;
+  padding: 0 8px;
 }
 
-.shop-badge {
-  font-size: 34px;
-  filter: drop-shadow(0 4px 8px rgba(244, 165, 28, 0.35));
-}
-
-.shop-panel h2 {
-  margin: 0;
-  font-size: clamp(22px, 3.4vw, 32px);
-  color: var(--ink);
-  letter-spacing: 0.3px;
+.shop-sign {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fffaf0, #ffe2ad);
+  border: 4px solid #9a5414;
+  box-shadow: 0 8px 16px rgba(20, 16, 38, 0.32), inset 0 -4px 0 rgba(154, 84, 20, 0.16);
 }
 
 .shop-purse-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  min-width: 96px;
+  justify-content: center;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: #fff;
-  border: 2px solid var(--gold);
-  color: var(--ink);
-  font-size: 18px;
-  box-shadow: 0 4px 10px rgba(244, 165, 28, 0.18);
+  background: linear-gradient(160deg, #fffdf4, #ffe9b8);
+  border: 3px solid #ffd166;
+  color: #49320a;
+  font-size: 25px;
+  box-shadow: 0 8px 16px rgba(20, 16, 38, 0.3), inset 0 -3px 0 rgba(201, 138, 16, 0.2);
 }
 
-.shop-line {
-  margin: 10px auto 16px;
-  max-width: 44ch;
-  font-size: 17px;
-  color: var(--ink-soft);
-  line-height: 1.35;
+.shop-purse-chip b {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.shop-close {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 247, 232, 0.5);
+  background: rgba(30, 20, 48, 0.38);
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(20, 16, 38, 0.26);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.shop-close:hover,
+.shop-close:focus-visible {
+  background: rgba(30, 20, 48, 0.62);
+  transform: scale(1.06);
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
 }
 
 .shop-items {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: clamp(6px, 1.8vw, 22px);
+  padding: clamp(24px, 4vh, 44px) 4px 4px;
 }
 
-@media (max-width: 620px) {
-  .shop-items { grid-template-columns: 1fr; }
-}
-
-.shop-card {
+.shop-jar {
   appearance: none;
-  border: 3px solid #fff;
-  border-radius: 22px;
-  padding: 14px 10px 12px;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
   font-family: inherit;
-  color: var(--ink);
   cursor: pointer;
-  background: linear-gradient(160deg, #ffffff, #eef6ff 70%, #e2f0ff);
-  box-shadow: 0 10px 20px rgba(38, 49, 79, 0.16);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
-.shop-card:hover,
-.shop-card:focus-visible {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 16px 28px rgba(38, 49, 79, 0.24);
-  border-color: var(--gold);
+.shop-jar:focus-visible {
   outline: none;
 }
 
-.shop-card:active {
-  transform: translateY(-1px) scale(0.99);
+.jar-glow {
+  position: absolute;
+  inset: 9% 3% 7%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.4), transparent 70%);
+  filter: blur(8px);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.25s ease;
 }
 
-.shop-ico {
-  font-size: 42px;
-  line-height: 1;
-  filter: drop-shadow(0 5px 8px rgba(38, 49, 79, 0.18));
-}
-
-.shop-name {
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.shop-blurb {
-  font-size: 13px;
-  color: var(--ink-soft);
-  min-height: 16px;
-}
-
-.shop-price {
-  margin-top: 4px;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #5b3a06;
-  font-weight: 700;
-  font-size: 16px;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
-}
-
-.shop-card.saving .shop-price {
-  background: #e6ebf5;
-  color: #6b7794;
-}
-
-.shop-card.saving {
+.shop-jar.ready .jar-glow {
   opacity: 0.9;
+  animation: jar-breathe 2.8s ease-in-out infinite;
 }
 
-.shop-card.owned {
-  background: linear-gradient(160deg, #fffdf3, #fff2c9 70%, #ffe6a8);
-  border-color: var(--gold);
+.shop-jar.saving .jar-glow {
+  background: radial-gradient(circle, rgba(150, 170, 200, 0.28), transparent 70%);
+  opacity: 0.4;
 }
 
-.shop-card.owned .shop-ico {
+.shop-jar.owned .jar-glow {
+  opacity: 0.95;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.72), transparent 68%);
+}
+
+.jar-glass {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: min(100%, 156px);
+  height: clamp(150px, 25vh, 218px);
+  overflow: hidden;
+  border-radius: 26% 26% 34% 34% / 17% 17% 30% 30%;
+  border: 4px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.56), rgba(210, 235, 255, 0.3) 52%, rgba(140, 180, 220, 0.25));
+  box-shadow:
+    inset 12px 0 18px rgba(255, 255, 255, 0.42),
+    inset -10px -8px 18px rgba(60, 90, 140, 0.2),
+    0 16px 22px rgba(18, 16, 36, 0.3);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.jar-glass::after {
+  content: "";
+  position: absolute;
+  left: 11%;
+  top: 7%;
+  width: 17%;
+  height: 66%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0));
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+
+.jar-picture {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(20, 30, 60, 0.28));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.jar-lid {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  height: 26px;
+  margin-bottom: -7px;
+  border-radius: 10px 10px 5px 5px;
+  border: 3px solid #8f5a16;
+  background: linear-gradient(180deg, #ffe6ae, #d79a3c);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 4px 8px rgba(20, 16, 36, 0.24);
+  transition: transform 0.2s ease;
+}
+
+.jar-owned {
+  position: absolute;
+  z-index: 3;
+  top: 2px;
+  right: 3%;
+  width: 54px;
+  height: 54px;
+  opacity: 0;
+  transform: scale(0.3) rotate(-24deg);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 1.5, 0.4, 1);
+  pointer-events: none;
+}
+
+.jar-owned img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 6px rgba(20, 16, 36, 0.3));
+}
+
+.shop-jar.owned .jar-owned {
+  opacity: 1;
+  transform: scale(1) rotate(0);
   animation: owned-bob 2.4s ease-in-out infinite;
 }
 
-.shop-card.owned .shop-price {
-  background: #fff;
-  color: #a8760e;
-  box-shadow: inset 0 0 0 2px var(--gold);
+.shop-jar.owned .jar-lid {
+  transform: translateY(-12px) rotate(-13deg);
+}
+
+.jar-call {
+  position: absolute;
+  z-index: 4;
+  bottom: 2px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #ffd166;
+  opacity: 0;
+  transform: scale(0.4);
+  box-shadow: 0 0 0 7px rgba(255, 209, 102, 0.18);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.shop-jar.aimed .jar-call {
+  opacity: 1;
+  transform: scale(1);
+  animation: jar-call 1.15s ease-in-out infinite;
+}
+
+.shop-jar.aimed .jar-glass {
+  border-color: #ffd166;
+  box-shadow:
+    0 0 0 6px rgba(255, 209, 102, 0.22),
+    inset 12px 0 18px rgba(255, 255, 255, 0.42),
+    inset -10px -8px 18px rgba(60, 90, 140, 0.2),
+    0 18px 26px rgba(18, 16, 36, 0.34);
+  transform: translateY(-4px);
+}
+
+.shop-jar.aimed .jar-picture {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.shop-jar.saving .jar-picture {
+  filter: saturate(0.55) opacity(0.78) drop-shadow(0 8px 8px rgba(20, 30, 60, 0.22));
+}
+
+.shop-jar.owned .jar-picture {
+  filter: drop-shadow(0 8px 10px rgba(120, 80, 10, 0.24));
+}
+
+.shop-jar.zapped .jar-glass {
+  animation: jar-clink 0.48s ease;
+}
+
+.shop-jar.shake .jar-glass {
+  animation: jar-shake 0.44s ease;
+}
+
+.shop-shelf {
+  height: 18px;
+  margin: 0 4px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b06a3c, #7a4424);
+  box-shadow: 0 10px 0 rgba(22, 14, 30, 0.26), inset 0 3px 0 rgba(255, 222, 170, 0.28);
+}
+
+@keyframes jar-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes jar-call {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.16); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 209, 102, 0.28); }
+}
+
+@keyframes jar-clink {
+  0% { transform: translateY(-4px) rotate(0); }
+  25% { transform: translateY(-10px) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+  75% { transform: translateY(-7px) rotate(-1deg); }
+  100% { transform: translateY(-4px) rotate(0); }
+}
+
+@keyframes jar-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px) rotate(-1.5deg); }
+  50% { transform: translateX(6px) rotate(1.5deg); }
+  75% { transform: translateX(-4px); }
 }
 
 @keyframes owned-bob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-5px); }
 }
 
-.shop-card.shake {
-  animation: card-shake 0.45s ease;
+@media (max-width: 700px) {
+  .shop-scene { padding: 0 16px 20px; }
+  .shop-awning { margin: 0 -16px; }
+  .shop-items { grid-template-columns: repeat(2, 1fr); gap: 10px 16px; padding-top: 30px; }
+  .jar-glass { height: clamp(124px, 22vh, 178px); }
+  .shop-sign { width: 62px; height: 62px; }
+  .shop-sign svg { width: 48px; height: 48px; }
+  .shop-close { width: 54px; height: 54px; }
+  .shop-top { margin-top: -38px; }
+  .jar-owned { width: 44px; height: 44px; }
 }
 
-@keyframes card-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-7px) rotate(-1.5deg); }
-  45% { transform: translateX(6px) rotate(1.5deg); }
-  70% { transform: translateX(-4px); }
-}
-
-.shop-done {
-  margin-top: 16px;
+@media (max-height: 680px) {
+  .shop-items { padding-top: 22px; }
+  .jar-glass { height: clamp(116px, 20vh, 168px); }
+  .shop-awning { height: 52px; }
 }
 
 /* ---------- Discovery chip ---------- */

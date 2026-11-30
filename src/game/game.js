@@ -11,7 +11,7 @@ import { SparkleManager, Starberry } from './collectibles.js';
 import { Player } from './player.js';
 import { Blaster } from './blaster.js';
 import { Companion } from './companion.js';
-import { MarketStall, SHOP_ITEMS, itemById, purchase, shopStatus } from './shop.js';
+import { MarketStall, SHOP_ITEMS, itemById, purchase, shopStatus, priceLine } from './shop.js';
 import { ShardField, Workshop, ORNAMENTS, SHARD_IDS, collectShard, place, workshopStatus, isComplete } from './workshop.js';
 import { shapeDataUrl } from '../world/ornaments.js';
 import { loadSave, writeSave } from '../engine/save.js';
@@ -161,6 +161,7 @@ export class Game {
     this.market = null;
     this.marketZoneId = null;
     this.shopOpen = false;
+    this.shopTargetId = null;
     this._marketHinted = false;
     this.aimShop = null;
     this.aimHook = null;
@@ -710,6 +711,7 @@ export class Game {
   openShop() {
     if (!this.market || this.shopOpen || this.state !== 'play') return;
     this.shopOpen = true;
+    this.shopTargetId = null;
     this.state = 'shop';
     this.input.enabled = false;
     this.input.releaseLock();
@@ -725,12 +727,7 @@ export class Game {
       sparkles: this.sparkleCount,
       line,
       handlers: {
-        onBuy: (id) => this.buyItem(id),
-        onSpeak: (id) => {
-          const item = itemById(id);
-          if (!item) return;
-          this.voice.say(this.hasUpgrade(id) ? `${item.name} is already yours!` : `${item.name}. ${item.blurb}.`);
-        },
+        onZap: (id) => this.zapShopJar(id),
         onClose: () => this.closeShop(),
       },
     });
@@ -741,11 +738,45 @@ export class Game {
   closeShop() {
     if (!this.shopOpen) return;
     this.shopOpen = false;
+    this.shopTargetId = null;
     this.state = 'play';
     this.hud.hideShop();
     this.input.enabled = true;
     this.input.requestLock();
     this.voice.say('Come back any time!');
+  }
+
+  /**
+   * B-10: a jar is a two-zap conversation. The first zap makes Momo say the
+   * real price and the way to buy; the second zap on the same jar buys it. A
+   * different jar starts over, so a child can never spend sparkles on a jar
+   * they have only just discovered. Nothing here is timed and nothing is lost
+   * on a miss.
+   */
+  zapShopJar(id) {
+    if (!this.shopOpen) return null;
+    const item = itemById(id);
+    if (!item) return null;
+    this.audio.jar?.();
+    this.hud.zapJar(id);
+    if (this.hasUpgrade(id)) {
+      this.shopTargetId = id;
+      this.hud.selectShopJar(id);
+      this.voice.say(`${item.name} is already yours!`);
+      return { ok: false, reason: 'owned', item };
+    }
+    if (this.shopTargetId !== id) {
+      this.shopTargetId = id;
+      this.hud.selectShopJar(id);
+      this.voice.say(priceLine(item));
+      return { ok: false, reason: 'price', item };
+    }
+    const result = this.buyItem(id);
+    if (result?.ok) {
+      this.shopTargetId = null;
+      this.hud.selectShopJar(null);
+    }
+    return result;
   }
 
   buyItem(id) {

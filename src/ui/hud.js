@@ -2,6 +2,7 @@
 // at a time. Text always mirrors the spoken line so grown-ups can follow too.
 
 import { legendFor } from '../game/controls.js';
+import { priceWords } from '../game/shop.js';
 import { shapeDataUrl } from '../world/ornaments.js';
 
 /** Four chips is the whole persistent HUD: goal, sparkles, treasures, tool. */
@@ -25,6 +26,17 @@ export function pipSlots(found, total) {
   const slots = Math.max(0, Math.floor(Number(total) || 0));
   const lit = Math.max(0, Math.min(slots, Math.floor(Number(found) || 0)));
   return Array.from({ length: slots }, (_, i) => i < lit);
+}
+
+/**
+ * The market's aim: left and right wrap around the shelf, so a controller child
+ * can never get stuck on an end jar. `current` may be -1 for "nothing aimed".
+ */
+export function shopFocusStep(length, current, step) {
+  const count = Math.max(0, Math.floor(Number(length) || 0));
+  if (!count) return -1;
+  if (current < 0 || current >= count) return step < 0 ? count - 1 : 0;
+  return ((current + (step < 0 ? -1 : 1)) % count + count) % count;
 }
 
 /** The goal chip's growing row: what is done, out of how many, of what kind. */
@@ -68,13 +80,24 @@ export class HUD {
     this.shopHandlers = {};
     this.shopClose?.addEventListener('click', () => this.shopHandlers.onClose?.());
     this.shopItems?.addEventListener('click', (e) => {
-      const card = e.target.closest('.shop-card');
-      if (card) this.shopHandlers.onBuy?.(card.dataset.id);
+      const jar = e.target.closest('.shop-jar');
+      if (jar) this.shopHandlers.onZap?.(jar.dataset.id);
     });
-    this.shopItems?.addEventListener('pointerenter', (e) => {
-      const card = e.target.closest?.('.shop-card');
-      if (card) this.shopHandlers.onSpeak?.(card.dataset.id);
-    }, true);
+    // The shelf is a dialog, not a form: keep arrow/Enter working even after a
+    // purchase rerender drops focus to the page body.
+    document.addEventListener('keydown', (e) => {
+      if (!this.shop || this.shop.classList.contains('hidden')) return;
+      if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+        e.preventDefault();
+        this.moveShopFocus(e.code === 'ArrowRight' ? 1 : -1);
+        return;
+      }
+      if (e.code !== 'Enter' && e.code !== 'NumpadEnter' && e.code !== 'Space') return;
+      if (e.repeat || e.target?.closest?.('.shop-jar')) return;
+      // A focused jar activates natively; this covers focus lost to the page.
+      e.preventDefault();
+      this.zapShopFocus();
+    });
     this.controlsChip = document.getElementById('chip-controls');
     this.controlsText = document.getElementById('controls-text');
     this.repeatKey = document.getElementById('repeat-key');
@@ -468,19 +491,24 @@ export class HUD {
   }
 
   /**
-   * The market panel. Cards stay clickable even when the child cannot afford
-   * them, so Momo can answer with a friendly voice instead of a dead button.
+   * B-10: a shelf of jars, not a page of prices. Each jar is a big painted
+   * picture and a name/price that only Momo's voice supplies, so a child can
+   * aim and zap without reading a word. The tiny line is an aria-live caption
+   * for screen readers; it is never drawn on the shelf.
    */
   showShop({ items = [], sparkles = 0, line = '', handlers = {} } = {}) {
     this.shopHandlers = handlers;
     this._renderShop(items, sparkles, line);
     this.shop?.classList.remove('hidden');
     this.shop?.setAttribute('aria-hidden', 'false');
+    this.moveShopFocus(1);
   }
 
   refreshShop({ items = [], sparkles = 0 } = {}) {
     if (!this.shopItems) return;
+    const aimed = this.shopItems.querySelector('.shop-jar.aimed')?.dataset.id ?? null;
     this._renderShop(items, sparkles, null);
+    if (aimed) this.selectShopJar(aimed);
   }
 
   _renderShop(items, sparkles, line) {
@@ -489,58 +517,95 @@ export class HUD {
     if (this.shopPurse) this.shopPurse.textContent = String(sparkles);
     this.shopItems.innerHTML = '';
     for (const item of items) {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = `shop-card ${item.status}`;
-      card.dataset.id = item.id;
-      card.setAttribute('aria-label', `${item.name}, ${item.owned ? 'yours already' : `${item.price} sparkles`}`);
+      const jar = document.createElement('button');
+      jar.type = 'button';
+      jar.className = `shop-jar ${item.status}${item.owned ? ' owned' : ''}`;
+      jar.dataset.id = item.id;
+      jar.setAttribute(
+        'aria-label',
+        item.owned
+          ? `${item.name}, yours already. Zap to hear Momo.`
+          : `${item.name}, ${priceWords(item.price)} sparkles. Zap once to hear the price, twice to buy.`
+      );
 
-      const ico = document.createElement('span');
-      ico.className = 'shop-ico';
+      const glow = document.createElement('span');
+      glow.className = 'jar-glow';
+      glow.setAttribute('aria-hidden', 'true');
+
+      const lid = document.createElement('span');
+      lid.className = 'jar-lid';
+      lid.setAttribute('aria-hidden', 'true');
+
+      const glass = document.createElement('span');
+      glass.className = 'jar-glass';
       const img = document.createElement('img');
-      img.src = item.image ?? shapeDataUrl(item.shape ?? 'star', { size: 96, plate: true });
+      img.className = 'jar-picture';
+      img.src = item.image ?? shapeDataUrl(item.shape ?? 'star', { size: 128 });
       img.alt = '';
-      img.style.width = '52px';
-      img.style.height = '52px';
-      img.style.display = 'block';
-      ico.appendChild(img);
+      img.draggable = false;
+      glass.appendChild(img);
 
-      const name = document.createElement('span');
-      name.className = 'shop-name';
-      name.textContent = item.name;
+      const owned = document.createElement('span');
+      owned.className = 'jar-owned';
+      owned.setAttribute('aria-hidden', 'true');
+      const star = document.createElement('img');
+      star.src = shapeDataUrl('star', { size: 64 });
+      star.alt = '';
+      owned.appendChild(star);
 
-      const blurb = document.createElement('span');
-      blurb.className = 'shop-blurb';
-      blurb.textContent = item.owned ? 'Yours!' : item.blurb;
+      const call = document.createElement('span');
+      call.className = 'jar-call';
+      call.setAttribute('aria-hidden', 'true');
 
-      const price = document.createElement('span');
-      price.className = 'shop-price';
-      const spark = document.createElement('img');
-      spark.src = shapeDataUrl('star', { size: 48 });
-      spark.alt = '';
-      spark.width = 18;
-      spark.height = 18;
-      spark.style.display = 'inline-block';
-      spark.style.verticalAlign = '-3px';
-      price.append(spark, document.createTextNode(item.owned ? ' Yours!' : ` ${item.price}`));
-
-      card.append(ico, name, blurb, price);
-      this.shopItems.appendChild(card);
+      jar.append(glow, lid, glass, owned, call);
+      this.shopItems.appendChild(jar);
     }
+  }
+
+  /** Move the shelf aim with a pad or the arrow keys; ends wrap around. */
+  moveShopFocus(step = 1) {
+    const jars = [...(this.shopItems?.querySelectorAll('.shop-jar') ?? [])];
+    if (!jars.length) return;
+    const current = jars.findIndex((jar) => jar.classList.contains('aimed'));
+    const next = shopFocusStep(jars.length, current, step);
+    jars.forEach((jar, i) => jar.classList.toggle('aimed', i === next));
+    jars[next].focus({ preventScroll: true });
+  }
+
+  /** Zap whichever jar is aimed; the first jar is always a safe default. */
+  zapShopFocus() {
+    const jar = this.shopItems?.querySelector('.shop-jar.aimed') ?? this.shopItems?.querySelector('.shop-jar');
+    if (jar) this.shopHandlers.onZap?.(jar.dataset.id);
+  }
+
+  selectShopJar(id) {
+    for (const jar of this.shopItems?.querySelectorAll('.shop-jar') ?? []) {
+      jar.classList.toggle('aimed', jar.dataset.id === id);
+    }
+  }
+
+  /** A glassy bounce when a jar is zapped, so the tap has a visible answer. */
+  zapJar(id) {
+    const jar = this.shopItems?.querySelector(`.shop-jar[data-id="${id}"]`);
+    if (!jar) return;
+    jar.classList.remove('zapped');
+    void jar.offsetWidth;
+    jar.classList.add('zapped');
   }
 
   hideShop() {
     this.shop?.classList.add('hidden');
     this.shop?.setAttribute('aria-hidden', 'true');
+    this.shopItems?.querySelectorAll('.shop-jar').forEach((jar) => jar.classList.remove('aimed'));
     this.shopHandlers = {};
   }
 
   shakeShop(id) {
-    const card = this.shopItems?.querySelector(`.shop-card[data-id="${id}"]`);
-    if (!card) return;
-    card.classList.remove('shake');
-    void card.offsetWidth;
-    card.classList.add('shake');
+    const jar = this.shopItems?.querySelector(`.shop-jar[data-id="${id}"]`);
+    if (!jar) return;
+    jar.classList.remove('shake');
+    void jar.offsetWidth;
+    jar.classList.add('shake');
   }
 
   showPause(show, progressText = '') {
