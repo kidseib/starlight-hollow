@@ -382,6 +382,7 @@ Full notes for each of these are on its release page.
 
 | Version | Date | Headline |
 |---|---|---|
+| [0.1.5-beta.44](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.44) | 2026-11-30 | B-13: The Clapping Glade copies Starberry in three beats and Starlight Hollow in four; 641 clips |
 | [0.1.5-beta.43](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.43) | 2026-11-30 | B-17: The Broken Span needs planks of three then five painted steps; matching planks become real walkable spans; 633 clips |
 | [0.1.5-beta.42](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.42) | 2026-11-30 | B-16: count painted coins into Momo's bowl, hear every value and total, and get change back; 624 clips |
 | [0.1.5-beta.24](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.24) | 2026-11-29 | The Crate Ferry: count in fives (5, 10, 15) to load a raft with crates; the far-bank lanterns light when it is full; 575 clips |

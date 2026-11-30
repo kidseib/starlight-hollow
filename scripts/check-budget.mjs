@@ -28,10 +28,11 @@ const BUDGETS = {
   // unchanged 300 kB. Iteration 54 adds the Clapping Glade and eight clips:
   // comparing clean builds with the same placeholder manifest shows +12,488 B
   // raw of game code, and a 641-clip synthetic manifest measured 1,144,561 B
-  // raw / 305,766 B gzip locally. The measured release bytes and the exact
-  // clean-download figures are recorded in docs/PERFORMANCE.md; the raw ceiling
-  // moves to 1,125 kB (1,152,000 B) for about 7.4 kB of real headroom, while
-  // gzip stays at the unchanged 300 kB.
+  // raw / 305,766 B gzip locally. The clean-download beta.44 proof then measured
+  // 1,145,042 B raw / 305,156 B gzip in the APK and 1,145,040 B / 305,160 B in
+  // the Windows asar. The raw ceiling moves to 1,125 kB (1,152,000 B) for 6,958
+  // B of measured APK headroom (6,960 B Windows), while gzip stays at the
+  // unchanged 300 kB (307,200 B) with 2,044 B / 2,040 B headroom.
   js: { raw: 1125 * KiB, gzip: 300 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };

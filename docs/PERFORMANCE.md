@@ -26,8 +26,12 @@
 > 305,766 B gzip** locally. The raw ceiling therefore moves to **1,125 kB
 > (1,152,000 B)** in the same commit — about 7.4 kB of raw headroom over that
 > measurement — while gzip stays at its unchanged 300 kB (307,200 B). The
-> exact shipped beta.44 bytes are recorded from the clean-download proof once the
-> release is published; no unrelated dependency was added.
+> clean-download proof of the published beta.44 packages measured **1,145,042 B
+> raw / 305,156 B gzip** in the APK and 1,145,040 B / 305,160 B in the Windows
+> asar: **6,958 B raw and 2,044 B gzip headroom** (Windows 6,960 B / 2,040 B).
+> Against the beta.43 APK control measured the same way, that is +13,884 B raw /
+> +4,019 B gzip for the eight new clips and the B-13 code; CSS is 35,311 B raw /
+> 8,908 B gzip (+113 B / +8 B). No unrelated dependency was added.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which

@@ -10,8 +10,8 @@ iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
 | B-01 | Voice library: `src/dialogue.js`, bake pipeline, manifest test (`docs/VOICE.md`) | L | — | 100% line coverage gate green; no TTS needed to play |
 | B-02 | Phoneme pack: 44 recorded sounds + CVC word bank | M | B-01 | Listening panel signs off; `grove-b` teaches /b/ |
 | B-03 | Replace runtime TTS in `voice.js` with the clip player; keep TTS fallback behind a flag | M | B-01 | Full sign solve with zero TTS voices installed |
-| B-04 | Save durability: IndexedDB or dual-key write + export/import; fuzz 1,000 saves | M | — | Kill-during-write recovery 100%; fuzz clean |
-| B-05 | Android lifecycle: `onPause`/`onResume`, `visibilitychange`, `AudioContext` resume, speech re-arm | S | — | Audio survives background/resume on device |
+| B-04 | **Implemented in beta.9; real kill/device proof open.** Save durability: dual-key write + export/import; fuzz 1,000 saves | M | — | Dropped/truncated writes and 1,000 hostile saves pass in `save-durability.test.js`; a real process kill on hardware is still unverified |
+| B-05 | **Implemented in beta.9; device proof open.** Android lifecycle: pause/resume, `visibilitychange`, `AudioContext` resume, speech re-arm | S | — | Unit tests pass; audio surviving background/resume needs a physical device |
 | B-06 | Android flicker: reproduce with logcat, fix cause, replace the global 1.25 ratio with device tiers | M | device | 30 min with no flash on the reporting device |
 
 ## P1 — experience (M3–M5)
@@ -24,8 +24,8 @@ iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
 | B-10 | **Done in beta.40.** Spoken market: jars you zap, prices spoken, no text grid | M | B-01 | Browser purchase completed with no reading; child acceptance still open |
 | B-11 | Sound painting family (blending) | L | B-01 | Playable on 4 inputs; opens a world gate |
 | B-12 | Number crossing family | L | — | Same |
-| B-13 | **Next.** Rhythm clap family | M | audio | Same |
-| B-14 | Air-trace letter formation | L | — | Same |
+| B-13 | **Done in beta.44.** Rhythm clap: copy Starberry in three beats, Starlight Hollow in four | M | audio | Browser copied both rounds with a wrong-drum retry; child acceptance still open |
+| B-14 | **Next.** Air-trace letter formation | L | — | Draw a letter with the reticle; playable on four inputs; a child can form it without reading |
 | B-15 | Sun clock + time activities | M | — | A gate opens at a spoken time |
 | B-16 | **Done in beta.42.** Market maths: coins and change | M | B-10 | A purchase needs counting; browser exact and overpaid purchases completed, child acceptance still open |
 | B-17 | **Done in beta.43.** Measure bridge | M | — | A crossing needs the right length; browser completed both spans with a wrong retry, child acceptance still open |

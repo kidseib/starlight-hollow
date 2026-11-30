@@ -27,7 +27,11 @@ prepare → web (tests, build, budget) → smoke (real browser, press Play)
    has exactly the expected entries and is CRC-clean.
 6. **publish** computes SHA-256 for every asset, writes `SHA256SUMS.txt`, builds
    the notes from `CHANGELOG.md`, creates the tag at the build commit, publishes
-   the prerelease, **re-downloads the assets** and verifies the checksums.
+   the prerelease, **re-downloads the assets** and verifies the checksums. The
+   re-download is bounded-retried (four attempts, 5/10/15 s backoff); each
+   attempt starts clean, and a genuinely missing asset or bad checksum still
+   fails after the last attempt. `tests/release-verify.test.js` proves both the
+   recovery and the failure paths.
 
 Nothing publishes if any earlier job fails.
 
@@ -35,6 +39,7 @@ Nothing publishes if any earlier job fails.
 
 | Run | Commit | Result |
 |---|---|---|
+| [46487274153](https://github.com/kidseib/starlight-hollow/actions/runs/46487274153) | `f1c125c` | 6/6 green including publish, `v0.1.5-beta.44` published |
 | [46216303090](https://github.com/kidseib/starlight-hollow/actions/runs/46216303090) | `61fd5f0` | 6/6 green, `v0.1.5-beta.4` published |
 | [46216915541](https://github.com/kidseib/starlight-hollow/actions/runs/46216915541) | `5dcea49` | 6/6 green, `v0.1.5-beta.5` published |
 

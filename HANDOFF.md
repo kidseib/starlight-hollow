@@ -6,7 +6,8 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.43](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.43)** — run 46463891872; five build jobs read individually as success, while the publish job created the release and then failed its own re-download on a CDN `PROTOCOL_ERROR`. The assets themselves were independently re-downloaded and `sha256sum -c` passed for both. Play frame 722, title frame 732 (168/178 calls under the 900 budget). 222 tests, **633 clips** in both bundles, JS **1,131,158 B raw / 301,137 B gzip** measured by CI in the APK (5,482 B raw / 6,063 B gzip headroom) against the new 1,110 kB raw / unchanged 300 kB gzip ceilings. Detail: `docs/iterations/53-measure-bridge.md`.
+- **Latest published release: [0.1.5-beta.44](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.44)** — run 46487274153; **all six jobs, including publish, were read individually as success**. Target commit `2a8ac8d3d9f79008788714e0ecff17da6bdc1b37`. Play frame 757, title frame 761 (143/139 calls under the 900 budget). 231 tests, **641 clips** in both bundles, JS **1,145,042 B raw / 305,156 B gzip** in the APK and 1,145,040 B / 305,160 B in the Windows asar, against the measured 1,152,000 B raw / unchanged 307,200 B gzip ceilings (6,958 B / 2,044 B raw/gzip headroom). The old publish-job CDN failure is fixed with bounded retries; detail and clean-download proof: `docs/iterations/54-clapping-glade.md`.
+- **B-13 is closed**: The Clapping Glade in Storysong Glade is a two-round call-and-response drum puzzle. Pip names *Starberry* (three parts: clap, clap, stomp) and *Starlight Hollow* (four: stomp, clap, tap, clap) and the child copies each rhythm on painted hand, boot and finger drums. The second call waits for the first; wrong drums, ignored demo taps, walking away and a part-copied second round never erase earned beats. Solving opens the glade's flowers and lanterns. `rhythm.js`, `_demoRhythm`/`_answerRhythm`, `buildRhythmGlade` and `rhythmBeat` are the code; six tests live in `tests/rhythm-glade.test.js`.
 - **B-16 is closed**: a second zap on a quoted jar opens a painted coin bowl.
   The child taps 10/20/50 coins; the total climbs; the first coin reaching the
   price settles; Momo charges the real price and gives change back in coins and
@@ -69,7 +70,7 @@ status on GitHub; older notes describe what was true when they were written.
   moving box). Neither run created a tag or release; each version-only commit was
   reverted and the fix landed. Run 46382423202 passed all six jobs and published
   beta.38. Nothing was deleted or retagged.
-- **The game is voiced end to end**: **633 clips**, baked offline by Kokoro-82M.
+- **The game is voiced end to end**: **641 clips**, baked offline by Kokoro-82M.
   Script compiled by `scripts/voice-script.mjs`, call-site sentences by
   `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
   `am_michael`, Momo `af_bella`, creatures `am_puck`.
@@ -83,21 +84,22 @@ status on GitHub; older notes describe what was true when they were written.
   them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **222 passing**. Build: passes. Budget: the shipped APK carries
-  **1,131,158 B JS raw / 301,137 B gzip** against the measured 1,110 kB raw /
-  unchanged 300 kB gzip ceilings; the Windows asar 1,131,160 B raw. CSS is
-  35,198 B raw / 8,900 B gzip. The raw ceiling moved once, with the measurement
-  and reason recorded in `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`.
+- Tests: **231 passing**. Build: passes. Budget: the shipped APK carries
+  **1,145,042 B JS raw / 305,156 B gzip** against the unchanged 1,152,000 B raw /
+  307,200 B gzip ceilings; the Windows asar is 1,145,040 B raw / 305,160 B gzip.
+  CSS is 35,311 B raw / 8,908 B gzip. The raw ceiling was raised for the 641-clip
+  beta.44 manifest, with the measurement and reason recorded in
+  `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** B-17's nine new lines are the newest bytes:
-  three `measure-plank-*` lengths and six puzzle/hint/success/wrong/travel
-  sentences. Still unheard: the four title lines (`title-walk`, `title-look`,
-  `title-zap`, `title-play`), the B-16 payment lines, the B-10 price lines, the
-  Counting Cairn, the tide pool lines and *fish*, the Twin Spouts lines, the cat
-  gate, and the phoneme clips.
+- **Nobody has heard the audio.** B-13's eight new lines are the newest bytes:
+  five puzzle lines and two `puzzle-round-*` calls, plus the changed travel line.
+  Still unheard: the four title lines (`title-walk`, `title-look`, `title-zap`,
+  `title-play`), the B-17 nine lines, the B-16 payment lines, the B-10 price
+  lines, the Counting Cairn, the tide pool lines and *fish*, the Twin Spouts
+  lines, the cat gate, and the phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. B-07's acceptance — 9 of 10 children press Play unaided — is
   exactly what no browser session can establish. The largest unknown.
@@ -116,6 +118,7 @@ status on GitHub; older notes describe what was true when they were written.
 | 51 | B-10: a picture-only market shelf; one zap speaks the price, the same jar zapped again buys it, with no text grid | beta.40 |
 | 52 | B-16: a second zap opens a coin bowl; painted 10/20/50 coins, spoken totals and change, exact-price charge | beta.42 |
 | 53 | B-17: The Broken Span measures three then five; matching planks become real walkable spans, with a forgiving retry and no shuffle of a seated span | beta.43 |
+| 54 | B-13: The Clapping Glade copies Starberry in three beats and Starlight Hollow in four; the glade flowers open; bounded publish retries | beta.44 |
 
 `v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23`, `.34` and `.41` **do not
 exist**: those runs failed or were cancelled and never published. beta.34's run
@@ -123,21 +126,21 @@ stopped at the bundle-budget gate after baking the new lines, and beta.35 was th
 release that followed the fix. beta.41 was cancelled before publish when browser
 play exposed the second-purchase coin reset; beta.42 carries the fix.
 
-## Next concrete action: B-13, rhythm clap
+## Next concrete action: B-14, air-trace letter formation
 
-B-17 is built, voiced and played through in a browser from the title, including
-a wrong second plank and a walk across the finished bridge. Its only unproven
-acceptance is a child completing it with captions off and no reading. The next
-task that needs no hardware is **B-13, rhythm clap**: a listen-and-copy rhythm
-family using the existing aim-and-press path and the Kokoro library, with a
-visual beat demonstration, forgiving retries and a real world change.
+B-13 is built, voiced and played through in a browser, including a deliberate
+wrong drum, a wrong second-round beat, a walk-away retry and both rounds solved.
+Its only unproven acceptance is a child completing it with captions off and no
+reading. The next unresolved playable family that needs no hardware is **B-14,
+air-trace letter formation**: draw a letter in the air with the reticle and let
+the world respond, using the existing aim path and Kokoro library.
 
 The physical playtest still comes before device-only tuning (B-06), and a
-listening pass starts with the nine new B-17 lines, then the four title lines.
+listening pass starts with the eight new B-13 lines, then the four title lines.
 The controller and touchscreen paths exist in code but still have no hardware
-evidence. The beta.43 publish job's post-upload download failed on a CDN stream
-error; the release assets were independently verified, but a retry belongs in
-`release.yml` before the next release.
+evidence. The publish job now bounds its re-download with four attempts and
+linear backoff; a transient CDN stream error no longer reds a run that published
+everything, while missing assets and bad checksums still fail.
 
 ## Things that will bite you
 
@@ -156,7 +159,7 @@ error; the release assets were independently verified, but a retry belongs in
 - **A budget check needs a build first.** `check:budget` reads `dist/`; after a
   clean checkout it fails with “no bundle”. Build, then check.
 - **Voice cache**: the key hashes `src/dialogue.js`, `src/voice-lines.js`,
-  `src/content.js`, `src/game/*.js`, the two voice scripts — any gate   change rebakes all 633 clips (~37 minutes Linux, ~57 minutes Windows). The
+  `src/content.js`, `src/game/*.js`, the two voice scripts — any gate   change rebakes all 641 clips (~37 minutes Linux, ~57 minutes Windows). The
   Linux cache is restored by Linux jobs; the Windows cache is not cross-OS, so
   Windows still bakes its own copy. The manifest ships no sentence text (hash
   only).
@@ -169,6 +172,11 @@ error; the release assets were independently verified, but a retry belongs in
   (≤20 s), then judges the median of 60 frames. Before batching the same scene
   costs ~980 calls, after ~95; the old fixed delay was timing the batcher, which
   is why the gate was flaky. Do not replace it with a sleep.
+- **The publish job now retries its own re-download.** `scripts/verify-release.sh`
+  makes four bounded attempts with 5/10/15 s backoff, re-downloading and
+  checksumming from scratch each time. `tests/release-verify.test.js` proves a
+  transient stream error recovers, while a missing asset or bad checksum still
+  fails after every attempt. Do not relax the checksum or remove the retry.
 - Never hand-edit `main` while the release pipeline is building from it.
 - **A push made with the Actions `GITHUB_TOKEN` does not start another
   workflow.** A helper workflow that commits and pushes to `main` lands the code

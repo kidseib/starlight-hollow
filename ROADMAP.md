@@ -113,31 +113,46 @@ beta.39 published, all six jobs read individually.
   error, and the assets were independently verified. Detail:
   `docs/iterations/53-measure-bridge.md`.
 
+- Iteration 54: **B-13 closed.** The Clapping Glade in Storysong Glade is a
+  two-round call-and-response drum puzzle. *Starberry* is three beats, *Starlight
+  Hollow* is four; the second call waits for the first, wrong drums keep copied
+  beats, demo taps are ignored, and solving opens the glade's flowers and
+  lanterns. The publish job now bounds its post-upload re-download with four
+  attempts and backoff. 761/757 draw calls (139/143 under 900), 231 tests,
+  **641 clips**, bundle 1,145,042 B raw / 305,156 B gzip in the APK against the
+  measured 1,152,000/307,200 ceilings; beta.44 published, all six jobs read
+  individually as success. Detail: `docs/iterations/54-clapping-glade.md`.
+
 ## Now — M3 non-reading usability
 
-1. **B-13 rhythm clap**: a listen-and-copy rhythm family. The named next task in
-   `HANDOFF.md`; build it on the existing station path and voice library.
-2. **B-17 child acceptance**: watch a child measure the near and far gaps with
+1. **B-14 air-trace letter formation**: draw a letter in the air with the
+   reticle; the next unresolved playable family and the named next task in
+   `HANDOFF.md`. Build it on the existing aim path and voice library.
+2. **B-13 child acceptance**: watch a child copy both rhythms with captions off
+   and no reading, including a wrong drum and a second attempt. A browser solved
+   it in beta.44; only a child session proves the acceptance.
+3. **B-17 child acceptance**: watch a child measure the near and far gaps with
    captions off and no reading, including a wrong plank and a second attempt. A
    browser completed the crossing in beta.43; only a child session proves it.
-3. **B-16 child acceptance**: watch a child count coins into the bowl with
+4. **B-16 child acceptance**: watch a child count coins into the bowl with
    captions off and no reading, then buy a second jar. A browser completed exact
    and overpaid purchases in beta.42; only a child session proves the acceptance.
-4. **B-08 acceptance**: observe a child naming the four chips and using the goal
+5. **B-08 acceptance**: observe a child naming the four chips and using the goal
    pips without being told. Needs a child, not a browser.
 
 ## Now — M1 stability and device truth
 
 4. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
-5. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the nine
-   Broken Span lines, the title lines, the B-16 payment lines, the Twin Spouts
-   lines, the cat gate, the number words and the 43 phoneme clips.
+6. **Physical pass**: one Android phone/tablet and one Windows PC through
+   `docs/PLAYTEST.md`, including a listening pass that starts with the eight
+   Clapping Glade lines, the nine Broken Span lines, the title lines, the B-16
+   payment lines, the Twin Spouts lines, the cat gate, the number words and the
+   43 phoneme clips.
 
 ## Later — M5 to M9
 
-8. Air-trace letters (B-14), sun clock (B-15).
+8. Sun clock (B-15).
 9. Curriculum breadth (B-18): sets 4–7, sight words, bonds to 20, place value.
 10. World landmarks, vertical routes, creature behaviour and humour.
 11. Pip helper-mode co-op, child profiles, grown-up dashboard, accessibility.
@@ -146,17 +161,21 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 633 clips.** The nine new B-17 lines
-  (`measure-plank-*` plus six puzzle/travel sentences) are the newest bytes. The
-  four guided-title lines (`title-walk`, `title-look`, `title-zap`, `title-play`)
-  remain the first audio a child hears; then the B-17 lines, the B-16 payment
-  lines, the B-10 market prices, the Counting Cairn and the number words
-  fifteen–twenty, then the tide pool lines and *fish*, the Twin Spouts lines, the
-  Hollow Word Tree lines and *cat*, the phoneme clips, invented names, letter
-  sounds.
+- **No human has listened to the 641 clips.** The eight new B-13 lines are the
+  newest bytes: five puzzle lines and two `puzzle-round-*` calls, plus the
+  changed travel line. The four guided-title lines (`title-walk`, `title-look`,
+  `title-zap`, `title-play`) remain the first audio a child hears; then the B-13
+  lines, the B-17 lines, the B-16 payment lines, the B-10 market prices, the
+  Counting Cairn and the number words fifteen–twenty, then the tide pool lines
+  and *fish*, the Twin Spouts lines, the Hollow Word Tree lines and *cat*, the
+  phoneme clips, invented names, letter sounds.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
+- **B-13's acceptance is unproven**: a browser copied both rhythms without
+  reading, recovered from a wrong drum and a wrong second-round beat, and kept
+  progress across a walk-away; a child doing it with captions off still needs a
+  child session.
 - **B-17's acceptance is unproven**: a browser measured and crossed both spans
   without reading and recovered from a wrong second plank, but a child doing it
   with captions off needs a child session.
