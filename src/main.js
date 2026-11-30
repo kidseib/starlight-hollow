@@ -110,6 +110,10 @@ function beginPlay() {
   voice.warmUp();
   titleDemo.stop();
   titleScreen?.classList.add('hidden');
+  // The title button is now hidden; leaving focus on it strands keyboard and
+  // screen-reader focus behind the game. Return focus to the page before the
+  // world takes over.
+  playBtn?.blur();
   game.start();
 }
 

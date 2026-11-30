@@ -2208,6 +2208,11 @@ function buildRhythmGlade(island, def, accent) {
     }
     const heart = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 0), mat(0xffe08a, { emissive: 0xffc46b, emissiveIntensity: 0.4 }));
     head.add(heart);
+    // Six flowers times five petals is thirty draw calls for scenery that only
+    // opens and sways as one head. Merge the petals inside each head so the
+    // animation still scales/turns the whole bloom, and the glade adds three
+    // calls per flower instead of seven.
+    mergeStatic(head, { tag: 'rhythm-flower-head' });
     head.scale.setScalar(0.18);
     flower.add(head);
     base.add(flower);

@@ -150,14 +150,19 @@ test('the rhythm is wired to the shared aim path, demo, sound and world art', ()
     "!['measure', 'rhythm'].includes(def.kind)",
     'this.puzzleDemoLock.set(def.id, true)',
     'this.puzzleDemoLock.set(def.id, false)',
+    'this.hud.showBubble(nextRound.line, def.icon)',
   ]) {
     assert.ok(game.includes(marker), `game wiring missing: ${marker}`);
   }
+  const roundCaption = game.indexOf('this.hud.showBubble(nextRound.line, def.icon)');
+  const nextDemo = game.indexOf('this._demoRhythm(def, site, completed + 1)');
+  assert.ok(roundCaption > 0 && nextDemo > roundCaption, 'the second call is named before it is demonstrated');
   const art = read('src/world/puzzleArt.js');
   for (const marker of [
     'buildRhythmGlade',
     "def.kind === 'rhythm'",
     'rhythm-glade-static',
+    'rhythm-flower-head',
     'pulseBeat(index)',
     'setRound(index)',
     'surfaceAt(wx, wz)',

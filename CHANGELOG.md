@@ -40,6 +40,10 @@ Release notes for every build are generated from this file by
   “Try the g…”. The phone HUD now wraps that one sentence onto a second line
   instead of ellipsizing it; the four-chip invariant and the rest of the layout
   are unchanged.
+- **Also found while playing:** the second rhythm could begin while the caption
+  still showed the previous miss, and starting play left keyboard focus on the
+  hidden Play button. The new call is now named the moment the first row is
+  copied, and starting play returns focus to the game.
 - The four-chip HUD, saves, progression, offline play and the no-reading input
   path stay exactly as they were.
 

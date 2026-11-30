@@ -2478,7 +2478,11 @@ export class Game {
     if (completed >= 0) {
       // The next rhythm is a fresh call. The pads re-arm together and the
       // second demo begins only after the first rhythm's lights have settled.
+      // Name the new rhythm now so the caption never sits on the old miss
+      // while the second call is being prepared.
       this.puzzleDemoLock.set(def.id, true);
+      const nextRound = def.rounds?.[completed + 1];
+      if (nextRound?.line) this.hud.showBubble(nextRound.line, def.icon);
       for (const choice of def.choices) site.setStateFor(choice.id, 'active');
       this.timers.push({
         t: 0.8,
