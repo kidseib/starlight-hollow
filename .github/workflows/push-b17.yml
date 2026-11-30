@@ -1,15 +1,7 @@
-name: One-shot B-17 push
+name: One-shot iteration 53 docs push
 
 on:
   workflow_dispatch:
-    inputs:
-      index:
-        description: Chunk number, or final to apply
-        required: true
-      part:
-        description: Base64 chunk; empty for final
-        required: false
-        default: ''
 
 permissions:
   contents: write
@@ -21,24 +13,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Stage or apply the B-17 patch
-        env:
-          INDEX: ${{ inputs.index }}
-          PART: ${{ inputs.part }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Apply the iteration 53 patch
         run: |
+          cat .payload/iter53.* > /tmp/iter53.b64
+          base64 -d < /tmp/iter53.b64 | gunzip > /tmp/iter53.patch
+          git apply --whitespace=nowarn /tmp/iter53.patch
+          git rm -r .payload
+          npm test
           git config user.name "starlight-hollow[bot]"
           git config user.email "starlight-hollow[bot]@users.noreply.github.com"
-          if [ "$INDEX" = "final" ]; then
-            cat .payload/b17.* > /tmp/b17.b64
-            base64 -d < /tmp/b17.b64 | gunzip > /tmp/b17.patch
-            git apply --whitespace=nowarn /tmp/b17.patch
-            git rm -r .payload
-            git add CHANGELOG.md scripts/voice-script.mjs src/engine/audio.js src/game/game.js src/game/worldPuzzles.js src/game/measure.js src/world/puzzleArt.js src/world/textures.js tests/worldPuzzles.test.js tests/measure-bridge.test.js
-            git commit -m "feat: add the Broken Span measure bridge"
-          else
-            mkdir -p .payload
-            printf '%s' "$PART" > ".payload/b17.$INDEX"
-            git add .payload
-            git commit -m "chore: stage B-17 payload $INDEX [skip release]"
-          fi
+          git add CHANGELOG.md HANDOFF.md ROADMAP.md docs/BACKLOG.md docs/iterations/53-measure-bridge.md
+          git commit -m "docs: record iteration 53 and the Broken Span [skip release]"
           git push origin HEAD:main
