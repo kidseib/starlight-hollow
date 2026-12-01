@@ -71,8 +71,9 @@ The curriculum map — phonics order, maths progression, and the activity famili
 planned to replace "zap one of three pads" — is in
 [docs/CURRICULUM.md](docs/CURRICULUM.md).
 
-**Not in the build yet:** telling time, money, measurement, place value, letter
-formation, local co-op, separate child profiles, and a full parent dashboard.
+**Still ahead:** local co-op, separate child profiles, a full parent dashboard,
+and the first physical/child playtest. Time, money, measurement, place value and
+letter formation now all have shipped world activities.
 
 ## Toys, tools and things to find
 
