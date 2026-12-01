@@ -273,7 +273,8 @@ func _physics_process(delta: float) -> void:
 		if explorer.position.distance_to(sky_writer.position) < 7.5:
 			sky_writer.approach()
 	var nearby := island.nearest_lesson(explorer.position)
-	if nearby:
+	var shopping := island.id == "meadow" and market.quote >= 0
+	if nearby and not shopping:
 		nearby.help_after = progress.help_after(nearby.definition.get("study", ""))
 		nearby.approach()
 	if island.id == "meadow":
