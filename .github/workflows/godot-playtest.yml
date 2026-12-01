@@ -1,0 +1,66 @@
+name: Godot Windows playtest
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [godot-development]
+    paths:
+      - 'godot/**'
+      - '.github/workflows/godot-playtest.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GODOT_VERSION: '4.7.2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Godot and Windows export template
+        shell: bash
+        run: |
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl --fail --silent --show-error --location --retry 2 \
+            "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          # ZIP member range for the Windows x86-64 release template in 4.7.2.
+          # This fetches 38 MB out of the 1.28 GB official template archive.
+          curl --fail --silent --show-error --location --retry 2 --max-filesize 39000000 \
+            --range 1243455716-1281346115 "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
+            -o "$RUNNER_TEMP/windows-template.range"
+          python - <<'PY'
+          import os
+          import struct
+          import zlib
+          from pathlib import Path
+
+          member = (Path(os.environ["RUNNER_TEMP"]) / "windows-template.range").read_bytes()
+          assert member[:4] == b"PK\x03\x04"
+          name_length, extra_length = struct.unpack_from("<HH", member, 26)
+          assert member[30:30 + name_length] == b"templates/windows_release_x86_64.exe"
+          start = 30 + name_length + extra_length
+          exe = zlib.decompress(member[start:start + 37890306], -15)
+          assert len(exe) == 109268480 and zlib.crc32(exe) == 518542888 and exe[:2] == b"MZ"
+          root = Path.home() / ".local/share/godot/export_templates" / (os.environ["GODOT_VERSION"] + ".stable")
+          root.mkdir(parents=True, exist_ok=True)
+          (root / "windows_release_x86_64.exe").write_bytes(exe)
+          PY
+      - name: Import, smoke test and export
+        shell: bash
+        run: |
+          engine="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          "$engine" --headless --path godot --editor --import
+          "$engine" --headless --path godot --script res://tests/slice_smoke.gd
+          mkdir -p godot/build/windows
+          "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe
+          file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Starlight-Hollow-Godot-Windows-x64
+          path: godot/build/windows/StarlightHollow.exe
+          if-no-files-found: error
+          retention-days: 30
