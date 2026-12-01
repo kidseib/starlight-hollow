@@ -49,9 +49,9 @@ const BUDGETS = {
   // Iteration 57 adds B-18 breadth: The Storykeeper's Library, 27 authored pages
   // (all remaining sets 4–7 graphemes, six sight words, four number pages), 63
   // net-new baked clips and the library art. The full 749-clip local production build
-  // measured 1,216,765 B raw / 322,655 B gzip. Raw moves to 1,225 kB
-  // (1,254,400 B) for 37,635 B of headroom; gzip moves to 322 kB (329,728 B)
-  // for 7,073 B. The growth is authored curriculum copy and page
+  // measured 1,216,783 B raw / 323,559 B gzip. Raw moves to 1,225 kB
+  // (1,254,400 B) for 37,617 B of headroom; gzip moves to 322 kB (329,728 B)
+  // for 6,169 B. The growth is authored curriculum copy and page
   // data, not a dependency. Measure the shipped packages again in
   // docs/PERFORMANCE.md before changing either number.
   js: { raw: 1225 * KiB, gzip: 322 * KiB, label: 'JavaScript' },

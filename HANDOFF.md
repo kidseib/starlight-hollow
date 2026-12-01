@@ -6,8 +6,9 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
-- **Latest published release: [0.1.5-beta.46](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.46)** — run 46543701930; **all six jobs, including publish, were read individually as success**. Target commit `7ebbb716c2ed5f710226e48e63fa71f487e49671`; published 2026-12-01T01:25:53Z, exactly one prerelease. Title frame **758**, play frame **754**, solved Storykeeper's Tree view **842** (58 under 900); CI smoke frame 755/peak 755, intro 759. 251 tests, **686 clips** in both bundles, JS **1,191,359 B raw / 317,744 B gzip** in the APK and 1,191,361 B / 317,687 B in the Windows asar, against the measured 1,203,200 B raw / 321,536 B gzip ceilings (11,841 B / 3,792 B APK headroom; 11,839 B / 3,849 B Windows). Voice bytes 8,878,478 B APK / 8,875,626 B Windows against 8,912,896 B. Detail and clean-download proof: `docs/iterations/56-storykeeper-tree.md`.
-- **B-18 is a representative slice, not closure.** The Storykeeper's Tree in Storysong Glade is a fully voiced nine-page lesson: **h** (set 4), **ll** (set 5), **x** = /ks/ (set 6), **sh** (set 7), the sight words **the** and **and**, bonds 10+10 and 12+8, and one place-value page (one ten and four ones = 14). A wrong stone speaks a correction and keeps every lantern; three misses fade the wrong stones, never the answer; a half-finished tree repaints the saved page, and a solved tree stays solved. The full grapheme/sight-word breadth of sets 4–7 is **not** covered and remains the next B-18 work. `lesson.js`, `words-story`, `storyRound`/`storyComplete`, `buildStoryTree` and `tests/lesson-tree.test.js` are the code; the iteration note records the four input paths.
+- **Latest published release: [0.1.5-beta.47](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.47)** — run 46568921100; **all six jobs, including publish, were read individually as success**. Target commit `758add40c41ec43d16e06d5017788e136da49819`; published 2026-12-01T04:39:56Z, exactly one prerelease, tag list checked. Local title frame **758**, play frame **754**, Library front **119** calls at 640×360; 262 tests locally and the CI full suite, sentence coverage, build and budget all passed. **749 clips**; JS **1,216,779 B raw / 323,483 B gzip** in the APK and 1,216,778 B / 323,481 B in the Windows asar, against the measured 1,254,400 B raw / 329,728 B gzip ceilings (37,621 B / 6,245 B APK headroom; 37,622 B / 6,247 B Windows). Voice bytes 9,583,883 B APK / 9,581,242 B Windows against 9,961,472 B. Clean downloads, hashes, beta.46 control and marker counts: `docs/iterations/57-curriculum-breadth.md`. Previous: beta.46 (run 46543701930, target `7ebbb716`, 686 clips, 1,191,359 B APK JS).
+- **B-18 is closed in beta.47.** The Storykeeper's Tree (beta.46) and The Storykeeper's Library (beta.47) together teach every set 4–7 grapheme once — **e, u, r, b, f, l, ck, ss, ff, j, v, w, y, z, ch, th, ng** in the Library, plus **h, ll, x, sh** at the Tree — all eight sight words **the, and, I, to, go, see, my, you** as whole printed words, four bonds to
+twenty (10+10, 12+8, 9+11, 15+5) and three place-value pages (14, 12, 17). The Library is 27 pages in three nine-page books; every page is fully voiced, a wrong stone keeps every lantern and never dims the answer, progress saves per page, and the four-input aim path completed all 27 pages. `lesson.js`, `words-story`, `words-library`, `storyRound`/`storyComplete`, `libraryRound`/`libraryComplete`, `buildStoryTree` and `tests/story-library.test.js` are the code; `docs/iterations/57-curriculum-breadth.md` records the playtests and the measured Library front frame (119 calls at 640×360, 120 at 800×450). The cloud browser cannot rasterise canvas text, so the Library screenshot does not show the stone glyphs; that needs a hardware/child pass.
 - **B-14 is closed**: The Sky Writer on the Pattern Peaks sky shelf is a two-letter air-trace. A painted slate demonstrates capital **L** (start at the top, straight down, then across to the right), then capital **T** (across the top first, then down the middle). The child holds the existing zap trigger and follows the glowing path with the reticle, lifting between strokes. A wrong-direction start, backwards drag or off-path wobble never removes earned progress, never counts a miss and never costs a sparkle; it only brings the spoken hint back. A partial stroke resumes after a pause or walk away, and the second letter is only offered after the first is written. `trace.js`, `_beginTrace`/`_updateTrace`/`_demoTrace`/`_finishTraceLetter`, `buildTraceSheet`/`buildTraceWriter`, `Input.traceHeld`, `traceMark`/`traceSlip` and ten tests in `tests/air-trace.test.js` are the code.
 - **B-13 is closed**: The Clapping Glade in Storysong Glade is a two-round call-and-response drum puzzle. Pip names *Starberry* (three parts: clap, clap, stomp) and *Starlight Hollow* (four: stomp, clap, tap, clap) and the child copies each rhythm on painted hand, boot and finger drums. The second call waits for the first; wrong drums, ignored demo taps, walking away and a part-copied second round never erase earned beats. Solving opens the glade's flowers and lanterns. `rhythm.js`, `_demoRhythm`/`_answerRhythm`, `buildRhythmGlade` and `rhythmBeat` are the code; six tests live in `tests/rhythm-glade.test.js`.
 - **B-16 is closed**: a second zap on a quoted jar opens a painted coin bowl.
@@ -72,11 +73,12 @@ status on GitHub; older notes describe what was true when they were written.
   moving box). Neither run created a tag or release; each version-only commit was
   reverted and the fix landed. Run 46382423202 passed all six jobs and published
   beta.38. Nothing was deleted or retagged.
-- **The game is voiced end to end**: **686 clips**, baked offline by Kokoro-82M.
+- **The game is voiced end to end**: **749 clips**, baked offline by Kokoro-82M.
   Script compiled by `scripts/voice-script.mjs`, call-site sentences by
   `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
-  `am_michael`, Momo `af_bella`, creatures `am_puck`. The shipped families are
-  pip 424, momo 178, creature 45, narrator 39.
+  `am_michael`, Momo `af_bella`, creatures `am_puck`. The local bake's families
+  are pip 486, momo 178, creature 45, narrator 40; the shipped package counts are
+  measured in `docs/iterations/57-curriculum-breadth.md`.
 - **Eight build-it stations now exist.** The Sound Arch (`grove-sounds`) builds
   *sun*; the Hollow Word Tree builds *cat*; the Whispering Tide Pool builds
   *fish*; the Counting Steps and The Twenty Steps raise crossings for 1–5 and
@@ -87,28 +89,29 @@ status on GitHub; older notes describe what was true when they were written.
   them in the falls.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **251 passing**. Build: passes. Budget: the shipped APK carries
-  **1,191,359 B JS raw / 317,744 B gzip** against the measured 1,203,200 B raw /
-  321,536 B gzip ceilings; the Windows asar is 1,191,361 B raw / 317,687 B gzip.
-  CSS is 35,453 B raw / 8,950 B gzip against 61,440 / 20,480. The gzip ceiling
-  moved from 316,416 B to 321,536 B for the 686-clip beta.46 manifest and B-18
-  code; raw stayed 1,203,200 B. The measurement and reason are recorded in
-  `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`.
+- Tests: **262 passing**. Build: passes. The local beta.47 build carries
+  **1,216,783 B JS raw / 323,559 B gzip** against the measured 1,225 kB /
+  322 kB (1,254,400 / 329,728 B) ceilings; CSS is 35,453 B raw / 8,962 B gzip
+  against 61,440 / 20,480; the 749-clip voice library declares **9,583,463 B**
+  against 9,961,472 B. The raw and gzip ceilings moved for the authored
+  curriculum and clip manifest; both reasons are recorded in
+  `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`. The shipped package
+  bytes are measured after release and are authoritative.
 - **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
   empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
   hard-fails under 400 packed clips. The release itself is left in place,
   awaiting the user's decision.
-- **Nobody has heard the audio.** B-18's 31 net-new lines are the newest bytes:
-  nine page questions, nine page successes, the story
-  instruction/hint/success/correction, the changed travel line, four first-page
-  choice sounds and six sight-word clips. The exact ids are listed in
-  `docs/iterations/56-storykeeper-tree.md`; the **/ks/** reading of **x**, the
-  **ll** and **sh** sounds, the two sight words and the number phrasing are the
-  first listening checks. Still unheard: the B-14 14 lines, the four title lines
-  (`title-walk`, `title-look`, `title-zap`, `title-play`), the B-13 eight lines,
-  the B-17 nine lines, the B-16 payment lines, the B-10 price lines, the
-  Counting Cairn, the tide pool lines and *fish*, the Twin Spouts lines, the cat
-  gate, and the phoneme clips.
+- **Nobody has heard the audio.** beta.47's **63 net-new** lines are the newest
+  bytes: 27 Library page questions, 28 success lines (page successes and book
+  endings), the instruction and hint, two sight-word clips, the travel line, two
+  corrections and a call-site line. Three re-baked page-choice prompts and four
+  repaired bare-letter successes replace old files. The first listening checks
+  are **ck, ss, ff, ch, th, ng**, the six new sight words and the number
+  phrasing; the full list is in `docs/iterations/57-curriculum-breadth.md`. Still unheard:
+  beta.46's 31 story lines (**/ks/** for **x**, **ll**, **sh**), the B-14 14
+  lines, the four title lines, the B-13 lines, the B-17 lines, the B-16 payment
+  lines, the B-10 price lines, the Counting Cairn, the tide pool lines and
+  *fish*, the Twin Spouts lines, the cat gate, and the phoneme clips.
 - **Still no physical playtest of any build** — no Android device, no Windows PC,
   no child session. B-07's acceptance — 9 of 10 children press Play unaided — is
   exactly what no browser session can establish. The largest unknown.
@@ -130,6 +133,7 @@ status on GitHub; older notes describe what was true when they were written.
 | 54 | B-13: The Clapping Glade copies Starberry in three beats and Starlight Hollow in four; the glade flowers open; bounded publish retries | beta.44 |
 | 55 | B-14: The Sky Writer traces capital L then T with the reticle, with a glowing start star, forgiving wrong directions, a phone pause fix and a baked zone line | beta.45 |
 | 56 | B-18 slice: The Storykeeper's Tree teaches h/ll/x/sh, the/and, bonds to 20 and place value across nine voiced pages; four input paths; corrected title/play frame measurements | beta.46 |
+| 57 | B-18 closes: The Storykeeper's Library adds 27 voiced pages — every remaining set 4–7 grapheme, six sight words, four number pages — on all four input paths; aim theft and camera-under-book fixes | beta.47 |
 
 `v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23`, `.34` and `.41` **do not
 exist**: those runs failed or were cancelled and never published. beta.34's run
@@ -137,21 +141,22 @@ stopped at the bundle-budget gate after baking the new lines, and beta.35 was th
 release that followed the fix. beta.41 was cancelled before publish when browser
 play exposed the second-purchase coin reset; beta.42 carries the fix.
 
-## Next concrete action: B-18 breadth
+## Next concrete action: B-15, the sun clock
 
-beta.46's Storykeeper's Tree is a real, fully voiced, four-input nine-page slice,
-but B-18 is not closed. The next unresolved work is **B-18 breadth**: the
-remaining graphemes of sets 4–7, the other six sight words, more bond and
-place-value pages, and a check that the whole of `docs/CURRICULUM.md` is
-reachable. Keep the lesson-story mechanism and extend its page bank rather than
-building a second quiz.
+B-18 closed in beta.47: `docs/CURRICULUM.md` is fully covered by the Tree and
+Library. The next unresolved development task is **B-15, a sun clock and time
+activities** (M). Build a sundial the child can read and set: Pip names a time of
+day — sunrise, midday, sunset — and the child turns the shadow to match it; a
+gate opens at the spoken time. It must be a world verb, not a text clock, and it
+must work on all four input paths with one baked clip per utterance. This is the
+first item under “Now” in `ROADMAP.md` and the B-15 row in `docs/BACKLOG.md`.
 
-Its only unproven acceptance is a child playing with captions off and no
-reading. B-07 and B-08 child-comprehension acceptance still need a child, and
-B-13/B-14/B-16/B-17 each need that same child pass. A listening pass starts with
-the 31 net-new B-18 clips, especially the **/ks/** reading of **x**, the **ll**
-and **sh** sounds and the two sight words, then the B-14 lines and the four
-title lines.
+B-18's only unproven acceptance is a child playing the 27 Library pages with
+captions off and no reading. B-07 and B-08 child-comprehension acceptance still
+need a child, and B-13/B-14/B-16/B-17 each need that same child pass. A listening
+pass starts with beta.47's 63 new Library clips — **ck, ss, ff, ch, th, ng**, the
+six sight words and the number phrasing — then beta.46's 31 story lines, the
+B-14 lines and the four title lines.
 
 The physical playtest still comes before device-only tuning (B-06). Controller
 and touchscreen paths were driven through real browser events but still have no
@@ -176,9 +181,10 @@ linear backoff; beta.46 verified on attempt 1.
   clean checkout it fails with “no bundle”. Build, then check.
 - **Voice cache**: the key hashes `src/dialogue.js`, `src/voice-lines.js`,
   `src/content.js`, `src/game/*.js`, the two voice scripts — any gate change
-  rebakes all 686 clips. beta.46 baked 3153 s (~53 minutes) on each OS. The Linux
-  cache is restored by Linux jobs; the Windows cache is not cross-OS, so Windows
-  still bakes its own copy. The manifest ships no sentence text (hash only).
+  rebakes all 749 clips. beta.47 bakes three copies independently (tests, APK,
+  Windows), roughly 53 minutes per OS. The Linux cache is restored by Linux
+  jobs; the Windows cache is not cross-OS, so Windows still bakes its own copy.
+  The manifest ships no sentence text (hash only).
 - **The Windows bake needs a writable model cache.** `bake-voice.mjs` sets
   `transformers.env.cacheDir` to `.voice-cache/hf/`; without it Windows fails
   with `system error number 13` and, because the step is `continue-on-error`, the

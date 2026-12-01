@@ -76,24 +76,108 @@ Layout at 390×844: no horizontal overflow; bubble 359×86; four chips; focus
 returned to the body. The keyboard run also read the wrong-answer bubble and
 confirmed progress stayed at the same page.
 
-The Library's front draw-call frame could not be measured: a single
-software-WebGL frame at the Library stalls headless Chromium, and the attempts
-timed out. **No Library draw number is claimed.** The CI gate's play frame is
-**754** (peak 754), intro **758**, 157,695 triangles at 1280×720; that is 146
-calls under the 900 ceiling.
+The Library's front frame was measured after stopping the animation loop and
+rendering one frame: **119 calls / 119,574 triangles at 640×360**, and **120
+calls at 800×450**, with the site ready. Both are well under the 900 ceiling.
+(The earlier attempts stalled because the software-rendered loop was still
+running; they were not a draw-call result.) The CI gate's meadow play frame is
+**754** (peak 754), intro **758**, 157,695 triangles at 1280×720.
+
+A **cloud-browser rendering limitation** was found while taking the Library
+screenshot: this headless Chromium draws no canvas text at all, even for a
+minimal `fillText('A')` page with a system font. `document.fonts` reports the
+Fredoka faces as `error`; both WOFF2 files are present and served with 200 and
+`font/woff2`. Vector pictures render, but letters, words and numbers do not.
+That is why the screenshot shows blank stone faces and an empty speech bubble.
+It is not a game defect in the bundle: a device with system fonts rasterises
+these same textures, and the font files are in `dist`. **Glyph appearance and
+text legibility therefore remain visually unverified in this runner**; the
+data-level tests and a real hardware pass must cover it.
 
 ## Verification before release
 
 - `npm test`: **262 tests, 262 pass, 0 fail**.
 - `npm run build`: pass.
-- `npm run check:budget`: JS **1,216,765 B raw / 322,655 B gzip** (1188.3 /
-  316.0 KiB) against 1225 / 322 KiB; CSS 34.6 / 8.8 KiB; voice 9358.9 KiB against
-  9728. The raw ceiling moved for the authored curriculum and manifest; the
+- `npm run check:budget`: JS **1,216,783 B raw / 323,559 B gzip** (1188.3 /
+  316.0 KiB) against 1225 / 322 KiB; CSS 35,453 B / 8,962 B; voice 9358.9 KiB
+  against 9728. The raw ceiling moved for the authored curriculum and manifest; the
   reasons are in `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`.
-- CI smoke: `state: play`, zone meadow, **754/754** draw calls, 157,695
-  triangles, no console errors, PASS.
-- Clean-download of both beta.47 packages, asset hashes and the beta.46 control
-  are recorded after the release below.
+- Smoke gate: `state: play`, zone meadow, **754/754** draw calls, 157,695
+  triangles, no console errors, PASS locally; the CI **Boot and play smoke
+test** job passed on the shipped commit.
+
+## Release and clean-download proof
+
+Run [46568921100](https://github.com/kidseib/starlight-hollow/actions/runs/46568921100)
+was dispatched from `main` at `c3db612`; the version commit is
+`758add40c41ec43d16e06d5017788e136da49819`. Every job was read individually
+and succeeded:
+
+| Job | Started → completed (UTC) | Result |
+|---|---|---|
+| Decide version | 03:29:47 → 03:30:00 | success |
+| Tests and web build | 03:30:03 → 04:36:53 | success |
+| Windows package | 03:30:03 → 04:06:39 | success |
+| Android APK | 03:30:03 → 04:17:17 | success |
+| Boot and play smoke test | 04:36:56 → 04:39:38 | success |
+| Publish prerelease | 04:39:41 → 04:40:18 | success |
+
+It created exactly one prerelease,
+[v0.1.5-beta.47](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.47),
+at `758add4`, published **2026-12-01T04:39:56Z**, not a draft. The tag list has
+no second beta.47; beta.46 remains the previous release. The test job's full
+suite, sentence-coverage check, production build and bundle check all passed;
+its locally recorded count before packaging was **262 tests, 262 pass, 0 fail**.
+
+Fresh downloads from the published release, in a new directory:
+
+```text
+e208e1c4df225a67527f6ccfbb4eefeae62c7a1cf0173e0f8ea702dc86858fcf  Starlight-Hollow-Android-0.1.5-beta.47.apk
+f59a7e14cd4afe81f3910689b5e1dad206ca79a613c1566e7cca4108cfff846b  Starlight-Hollow-Windows-x64.zip
+both OK against SHA256SUMS.txt (208 B)
+```
+
+The APK is **14,281,184 B**; the Windows ZIP is **242,159,912 B**; the
+checksum file is **208 B**. The APK expands to 1,196 files / 20,574,122 B. The
+Windows ZIP holds three files (portable exe, setup exe, START-HERE) / 242,160,668
+B; the portable's `app.asar` is 23,340,971 B. Unpacking the APK and that asar:
+
+| Measure | beta.46 APK | beta.47 APK | Delta | beta.46 asar | beta.47 asar | Delta |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| JavaScript | 1,191,359 B | 1,216,779 B | +25,420 B | 1,191,361 B | 1,216,778 B | +25,417 B |
+| JavaScript gzip level 9 | 318,702 B | 323,483 B | +4,781 B | 318,676 B | 323,481 B | +4,805 B |
+| CSS | 35,453 B | 35,453 B | 0 B | 35,453 B | 35,453 B | 0 B |
+| CSS gzip level 9 | 8,962 B | 8,962 B | 0 B | 8,962 B | 8,962 B | 0 B |
+| Voice clips | 686 | 749 | +63 | 686 | 749 | +63 |
+| Voice bytes | 8,878,478 B | 9,583,883 B | +705,405 B | 8,875,626 B | 9,581,242 B | +705,616 B |
+
+The gzip column is **Node `zlib.gzipSync({level: 9})`**, the method
+`scripts/check-budget.mjs` uses. Iteration 56's 317,744 B was measured with the
+`gzip -9` command, which produces a 958 B smaller stream on the same beta.46
+file; both beta.46 packages were re-downloaded and re-measured here so the
+control uses one method. Against the measured **1,254,400 B raw / 329,728 B
+gzip** ceilings, the shipped APK has **37,621 B / 6,245 B** of headroom and the
+Windows asar **37,622 B / 6,247 B**. CSS has 25,987 B / 11,518 B of headroom
+against 61,440 / 20,480. The **9,961,472 B** voice ceiling leaves **377,589 B**
+(APK) and **380,230 B** (Windows).
+
+Both packages carry the same family counts: **pip 486, momo 178, creature 45,
+narrator 40**. beta.46 was pip 424, momo 178, creature 45, narrator 39, so the
+net change is +62 Pip and +1 narrator. The filenames show **70 new clips against
+7 removed**: 27 page questions, 32 success lines (the page successes, book
+endings and four re-baked bare-letter corrections), the instruction and hint,
+two new standalone sight-word clips, the travel invitation, two wrong-answer
+lines, a call-site line and the three page-choice prompts renamed from
+`phoneme`. That is **63 net new** and one clip per utterance.
+
+Both minified bundles carry `words-library` **1** and
+`The Storykeeper's Library` **4**; beta.46 has **0** of each. `story-tree` is
+3 (was 2), `story-tree-static` 1 (unchanged), `The Storykeeper's Tree` 4
+(unchanged), `words-story` 1 (unchanged). The preserved markers are identical
+in both betas: `sky-writer` 1, `words-rhythm` 1, `rhythm-glade` 2,
+`The Clapping Glade` 4, `The Sky Writer` 4, `title-screen` 1 and `play-btn` 2.
+Both APK HTML shells carry the four chip ids (`chip-sparkles`,
+`chip-discoveries`, `chip-tool`, `chip-goal`).
 
 ## Open gaps
 
@@ -106,5 +190,8 @@ calls under the 900 ceiling.
 - **Pause/reopen on Escape is not verified in the cloud browser.** Headless
   Chromium crashes on a real pointer-lock exit; the playtest stubs pointer lock.
   The in-place second use was verified without reloading a save.
-- **Library front draw calls are unmeasured** for the software-renderer reason
-  above. The smoke play frame is measured at 754.
+- **Canvas text does not render in the cloud browser.** The Library screenshot
+  cannot show stone glyphs or bubble text; a minimal system-font canvas also
+  draws nothing. Font files are present and served. A hardware or child session
+  must confirm the letters, words and numbers look right. Library front draw
+  calls are measured at **119/120**.

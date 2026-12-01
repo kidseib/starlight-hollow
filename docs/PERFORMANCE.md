@@ -101,20 +101,33 @@
 > **Iteration 57 adds B-18 breadth, The Storykeeper's Library.** It authors 27
 > pages in three books: every remaining set 4–7 grapheme, all six remaining
 > sight words, four number pages and nine book-transition lines. The local
-> production build with the full **749-clip** manifest measured **1,216,765 B
-> raw / 322,655 B gzip**, and the manifest declares **9,583,463 B**. The raw
-> ceiling moves to **1,225 kB (1,254,400 B)** with **37,635 B** of local
-> headroom; gzip moves to **322 kB (329,728 B)** with **7,073 B** of headroom.
+> production build with the full **749-clip** manifest measured **1,216,783 B
+> raw / 323,559 B gzip**, and the manifest declares **9,583,463 B**. The raw
+> ceiling moves to **1,225 kB (1,254,400 B)** with **37,617 B** of local
+> headroom; gzip moves to **322 kB (329,728 B)** with **6,169 B** of headroom.
 > Both moves are authored curriculum copy, 63 net-new voice entries and the
 > Library art, not a dependency. Voice moves to **9.5 MiB (9,961,472 B)** with
-> **378,009 B** of local headroom for the 63 new required clips. The published
-> beta.47 packages are measured after release and recorded in
-> `docs/iterations/57-curriculum-breadth.md`; those numbers are authoritative if
-> they differ. CI smoke with the beta.47 tree measured **play 754 / peak 754**,
-> intro **758 / peak 758**, 157,695 triangles, 1280×720. The Library's front
-> frame could not be measured in this cloud browser: a single software-WebGL
-> frame at the Library stalls headless Chromium, so no Library draw-call number
-> is claimed here.
+> **378,009 B** of local headroom for the 63 new required clips.
+>
+> **Measured from the published beta.47 assets.** The APK carries **1,216,779 B
+> JavaScript / 323,483 B gzip level 9** and **749 clips / 9,583,883 B**; the
+> Windows asar carries **1,216,778 B / 323,481 B gzip level 9** and **749 clips /
+> 9,581,242 B**. Raw headroom is 37,621 B / 37,622 B; gzip headroom is 6,245 B /
+> 6,247 B; voice headroom is 377,589 B / 380,230 B. CSS is unchanged at
+> 35,453 B / 8,962 B. The beta.46 control, re-downloaded and measured the same
+> way, is 1,191,359 B / 318,702 B (APK) and 1,191,361 B / 318,676 B (Windows);
+> iteration 56's 317,744 B was a `gzip -9` command result, 958 B smaller than
+> Node zlib on the same file. Clean-download hashes and package sizes are in
+> `docs/iterations/57-curriculum-breadth.md`.
+>
+> Smoke with the beta.47 tree measured **play 754 / peak 754**, intro **758 /
+> peak 758**, 157,695 triangles, 1280×720. The Library's front
+> frame, with its animation loop stopped and one software-WebGL frame drawn,
+> measured **119 calls / 119,574 triangles at 640×360** and **120 calls at
+> 800×450**, both far under the 900-call ceiling. The cloud browser cannot draw
+> canvas text at all (even a minimal system-font `fillText` page is blank), so
+> the screenshot cannot be used to judge stone glyphs; the font files are
+> present and served. This is a runner limitation, not a bundle defect.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
