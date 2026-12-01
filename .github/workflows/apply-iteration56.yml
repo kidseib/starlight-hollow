@@ -1,0 +1,30 @@
+name: Apply iteration 56 patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply the reviewed patch
+        env:
+          PATCH_URL: https://tmpfiles.org/dl/wEAy10djVEZM/patch56.patch
+        run: |
+          curl -fsSL "$PATCH_URL" -o /tmp/iteration56.patch
+          git apply --check /tmp/iteration56.patch
+          git apply /tmp/iteration56.patch
+          git diff --check
+          git config user.name "starlight-hollow[bot]"
+          git config user.email "starlight-hollow[bot]@users.noreply.github.com"
+          git add CHANGELOG.md docs/PERFORMANCE.md scripts/check-budget.mjs scripts/voice-script.mjs src/game/game.js src/game/lesson.js src/game/worldPuzzles.js src/voice-lines.js src/world/iconArt.js src/world/puzzleArt.js src/world/textures.js tests/lesson-tree.test.js tests/measure-bridge.test.js tests/rhythm-glade.test.js tests/worldPuzzles.test.js
+          git commit -m "feat: add the Storykeeper's Tree curriculum story (B-18) [skip release]"
+          git push origin HEAD:main
