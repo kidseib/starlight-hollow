@@ -1,0 +1,134 @@
+extends SceneTree
+
+const MEADOW := preload("res://world/meadow.tscn")
+
+var errors := 0
+var meadow: Node3D
+var explorer: Explorer
+var station: ShapeStation
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	meadow = MEADOW.instantiate()
+	root.add_child(meadow)
+	explorer = meadow.get_node("Explorer")
+	station = meadow.get_node("ShapeStation")
+	await _frames(3)
+	_check(not explorer.active, "Start screen holds movement")
+	await _capture("title")
+	_key(KEY_ENTER, true)
+	await _frames(2)
+	_key(KEY_ENTER, false)
+	_check(explorer.active and meadow.get_node("Explorer/Voice").playing, "Enter starts and plays the recorded tutorial")
+	var spawn := explorer.position
+	_key(KEY_W, true)
+	await _frames(98)
+	_key(KEY_W, false)
+	_check(explorer.position.distance_to(spawn) > 6, "Keyboard walks over imported terrain")
+	_check(explorer.is_on_floor(), "Imported terrain has functioning floor collision")
+	_check(station.prompted, "Approach plays the shape lesson")
+	await process_frame
+	var hud: Control = meadow.get_node("Screen/HUD")
+	_check(hud.caption_card.visible and hud.caption_card.size.y <= 100.0, "Narration caption fits its lower-screen panel")
+	await _capture("lesson")
+	_point_at(station.pads[1].global_position)
+	await _zap_key()
+	_check(station.misses == 1 and not station.solved, "Circle registers a loss-free miss through aim and zap")
+	await _zap_key()
+	_check(station.misses == 2 and meadow.get_node("Explorer/Voice").stream == station.lesson.hint, "Second miss plays triangle hint")
+	_point_at(station.pads[0].global_position)
+	await _frames(3)
+	var spots := explorer.controls()
+	_touch(3, spots.move + Vector2(30, 0), true)
+	await _frames(2)
+	var thumb_active := explorer.thumb.x > 0.2
+	_touch(4, spots.zap, true)
+	await _frames(3)
+	_touch(4, spots.zap, false)
+	_touch(3, spots.move, false)
+	await _frames(2)
+	_check(thumb_active and explorer.thumb == Vector2.ZERO and station.solved, "Touch can move and zap concurrently, then releases movement")
+	_check(meadow.get_node("Screen/HUD").complete, "Solved state is reflected in the HUD")
+	await _capture("solved")
+	var look_from := root.get_visible_rect().size * Vector2(0.71, 0.44)
+	_touch(6, look_from, true)
+	var yaw := explorer.rotation.y
+	var drag := InputEventScreenDrag.new()
+	drag.index = 6
+	drag.position = look_from + Vector2(40, 0)
+	drag.relative = Vector2(40, 0)
+	root.push_input(drag, true)
+	_touch(6, drag.position, false)
+	_check(absf(explorer.rotation.y - yaw) > 0.15 and explorer.look_finger == -1, "Touch drag turns the camera and releases look")
+	_touch(5, spots.pause, true)
+	await _frames(2)
+	_touch(5, spots.pause, false)
+	_check(not explorer.active, "Touch pauses")
+	_key(KEY_ESCAPE, true)
+	await _frames(2)
+	_key(KEY_ESCAPE, false)
+	_check(explorer.active, "Escape resumes")
+	explorer.position.y = -22.0
+	await _frames(3)
+	_check(explorer.position.distance_to(spawn) < 1.0 and station.solved, "Fall recovery preserves progress")
+	meadow.get_node("Explorer/Voice").stop()
+	await create_timer(0.12).timeout
+	meadow.queue_free()
+	await process_frame
+	print("Slice smoke: %d failure(s)" % errors)
+	quit(1 if errors else 0)
+
+
+func _point_at(target: Vector3) -> void:
+	var offset := target - explorer.camera.global_position
+	explorer.rotation.y = atan2(-offset.x, -offset.z)
+	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+
+
+func _zap_key() -> void:
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(2)
+
+
+func _key(code: Key, down: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _touch(index: int, pos: Vector2, down: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = pos
+	event.pressed = down
+	root.push_input(event, true)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _capture(name: String) -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var result := root.get_texture().get_image().save_png(args[0].path_join(name + ".png"))
+	_check(result == OK, "Saved %s screenshot" % name)
+
+
+func _check(condition: bool, description: String) -> void:
+	if not condition:
+		errors += 1
+		push_error(description)
+	else:
+		print("PASS: ", description)

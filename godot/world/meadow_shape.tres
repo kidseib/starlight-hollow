@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShapeLesson" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://world/shape_lesson.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/voice/station-prompt-51cf70b5.wav" id="2"]
+[ext_resource type="AudioStream" path="res://assets/voice/station-hint-44194190.wav" id="3"]
+[ext_resource type="AudioStream" path="res://assets/voice/praise-47aa2927.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/voice/encourage-eda25cda.wav" id="5"]
+
+[resource]
+script = ExtResource("1")
+choices = PackedStringArray("triangle", "circle", "square")
+colors = PackedColorArray(1, 0.82, 0.4, 1, 0.56, 0.84, 1, 1, 1, 0.62, 0.77, 1)
+answer = "triangle"
+prompt = ExtResource("2")
+prompt_caption = "Welcome, explorer! Zap the triangle to wake up your blaster!"
+hint = ExtResource("3")
+hint_caption = "A triangle has three pointy corners. Zap that one!"
+praise = ExtResource("4")
+retry = ExtResource("5")

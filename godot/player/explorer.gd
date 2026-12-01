@@ -1,0 +1,153 @@
+class_name Explorer
+extends CharacterBody3D
+
+signal narration_requested
+signal pause_requested
+signal target_changed(target: ZapTarget)
+
+@onready var camera: Camera3D = $Camera
+@onready var blaster: Node3D = $Camera/Blaster
+@onready var aim: RayCast3D = $Camera/Aim
+var active := false
+var touch_mode := false
+var move_finger := -1
+var look_finger := -1
+var thumb := Vector2.ZERO
+var current_target: ZapTarget
+var pending_zap := false
+var pending_jump := false
+var recoil := 0.0
+
+
+func _ready() -> void:
+	touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+
+
+func set_active(value: bool) -> void:
+	active = value
+	blaster.visible = value
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode else Input.MOUSE_MODE_VISIBLE
+	move_finger = -1
+	look_finger = -1
+	thumb = Vector2.ZERO
+	pending_zap = false
+	pending_jump = false
+	velocity = Vector3.ZERO
+
+
+func controls() -> Dictionary:
+	var frame := get_viewport().get_visible_rect().size
+	return {
+		"move": Vector2(92, frame.y - 96),
+		"zap": frame - Vector2(78, 100),
+		"jump": frame - Vector2(182, 66),
+		"replay": Vector2(frame.x - 52, 51),
+		"pause": Vector2(frame.x - 135, 51),
+	}
+
+
+func _input(event: InputEvent) -> void:
+	if not active:
+		return
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		if not touch_mode:
+			touch_mode = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		_handle_touch(event)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_look(event.relative * 0.0027)
+	elif event.is_action_pressed("pause"):
+		pause_requested.emit()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("replay"):
+		narration_requested.emit()
+	elif event.is_action_pressed("zap") and not (event is InputEventMouseButton and touch_mode):
+		pending_zap = true
+	elif event.is_action_pressed("jump"):
+		pending_jump = true
+
+
+func _handle_touch(event: InputEvent) -> void:
+	var spots := controls()
+	if event is InputEventScreenTouch:
+		if not event.pressed:
+			if event.index == move_finger:
+				move_finger = -1
+				thumb = Vector2.ZERO
+			if event.index == look_finger:
+				look_finger = -1
+			return
+		if event.position.distance_to(spots.zap) < 54:
+			pending_zap = true
+		elif event.position.distance_to(spots.jump) < 42:
+			pending_jump = true
+		elif event.position.distance_to(spots.replay) < 38:
+			narration_requested.emit()
+		elif event.position.distance_to(spots.pause) < 38:
+			pause_requested.emit()
+		elif event.position.distance_to(spots.move) < 105 and move_finger == -1:
+			move_finger = event.index
+			thumb = ((event.position - Vector2(spots.move)) / 56.0).limit_length()
+		elif look_finger == -1:
+			look_finger = event.index
+	elif event is InputEventScreenDrag:
+		if event.index == move_finger:
+			thumb = ((event.position - Vector2(spots.move)) / 56.0).limit_length()
+		elif event.index == look_finger:
+			_look(event.relative * 0.005)
+
+
+func _physics_process(delta: float) -> void:
+	if not active:
+		return
+	var move := Input.get_vector("left", "right", "forward", "back") + thumb
+	var joy := Input.get_connected_joypads()
+	if not joy.is_empty():
+		move += _stick(joy[0], JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
+		_look(_stick(joy[0], JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y) * delta * 2.1)
+	move = move.limit_length()
+	var direction := basis * Vector3(move.x, 0, move.y)
+	velocity.x = move_toward(velocity.x, direction.x * 5.8, delta * 28.0)
+	velocity.z = move_toward(velocity.z, direction.z * 5.8, delta * 28.0)
+	if not is_on_floor():
+		velocity.y -= delta * 16.0
+	elif pending_jump:
+		velocity.y = 5.1
+	pending_jump = false
+	move_and_slide()
+	aim.force_raycast_update()
+	var target := aim.get_collider() as ZapTarget
+	if target != current_target:
+		current_target = target
+		target_changed.emit(target)
+	recoil = move_toward(recoil, 0.0, delta * 5.4)
+	blaster.position.z = -0.89 + recoil * 0.13
+	if pending_zap:
+		pending_zap = false
+		recoil = 1.0
+		_zap_flash()
+		if current_target:
+			current_target.zap()
+
+
+func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
+	var axes := Vector2(Input.get_joy_axis(device, x), Input.get_joy_axis(device, y))
+	var strength := clampf((axes.length() - 0.19) / 0.81, 0.0, 1.0)
+	return axes.normalized() * strength
+
+
+func _look(amount: Vector2) -> void:
+	rotate_y(-amount.x)
+	camera.rotation.x = clampf(camera.rotation.x - amount.y, -1.32, 1.32)
+
+
+func _zap_flash() -> void:
+	var bolt := Scenery.orb(get_parent(), 0.08, Vector3.ZERO, Scenery.material(Color("#ffeb9d"), 1.0))
+	bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bolt.global_position = blaster.global_transform * Vector3(0, 0.005, -0.63)
+	var endpoint := aim.get_collision_point() if aim.is_colliding() else aim.to_global(aim.target_position)
+	var flash := bolt.create_tween()
+	flash.tween_property(bolt, "global_position", endpoint, 0.11)
+	flash.tween_property(bolt, "scale", Vector3.ZERO, 0.07)
+	flash.tween_callback(bolt.queue_free)
