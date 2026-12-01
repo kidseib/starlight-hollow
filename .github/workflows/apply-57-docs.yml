@@ -1,0 +1,31 @@
+name: Apply iteration 57 docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: 'gzip + base64 patch'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply patch
+        env:
+          PATCH: ${{ inputs.patch }}
+        run: |
+          set -euo pipefail
+          echo "$PATCH" | base64 -d | gunzip | git apply --index
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: record beta.47 release, packages and Library proof [skip release]"
+          git push
