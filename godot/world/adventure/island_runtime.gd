@@ -51,6 +51,9 @@ func _ready() -> void:
 		add_child(landscape)
 		Scenery.restore_vertex_colors(landscape)
 		landscape.find_child("Walkable", true, false).create_trimesh_collision()
+		var scenery := StorybookScenery.new()
+		scenery.setup(id, definition, landscape, _scenery_exclusions())
+		add_child(scenery)
 	if not definition.puzzles.is_empty():
 		var art := load("res://assets/models/%s-puzzles.glb" % id) as PackedScene
 		if art:
@@ -96,6 +99,21 @@ func _ready() -> void:
 	update_berry()
 
 
+func _scenery_exclusions() -> Array[Vector4]:
+	var out: Array[Vector4] = [Vector4(0, 0, 7, 0)]
+	for spec: Dictionary in definition.stations + definition.puzzles:
+		if spec.has("at"):
+			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 4.0, 0))
+	for spec: Dictionary in definition.portals:
+		if spec.has("at"):
+			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 3.2, 0))
+	for spec: Dictionary in definition.friends:
+		out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 2.4, 0))
+	for spec: Dictionary in definition.secrets:
+		out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 1.8, 0))
+	return out
+
+
 func tick(delta: float, explorer: Explorer) -> void:
 	if not enabled:
 		return
@@ -106,7 +124,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 		friend.position.y = float(definition.friends[i].at[1]) + 0.07 * absf(sin(time * 2.2 + i)) + 0.7 * sin(PI * friend_hops[i])
 		var look := Vector3(explorer.position.x, friend.position.y, explorer.position.z)
 		if look.distance_squared_to(friend.position) > 0.02:
-			friend.look_at(look)
+			friend.rotation.y = atan2(look.x - friend.position.x, look.z - friend.position.z)
 	for portal in portals:
 		var swirl: MeshInstance3D = portal.get_meta("swirl")
 		swirl.rotate_y(delta * 0.45)
@@ -253,8 +271,41 @@ func _add_friends() -> void:
 		friend.add_child(target)
 		target.position.y = 0.7
 		target.zapped.connect(_greet.bind(friends.size(), spec.fact))
+		_decorate_friend(friend)
+		_keep_out(friend)
 		friends.append(friend)
 		friend_hops.append(0.0)
+
+
+func _decorate_friend(friend: Node3D) -> void:
+	var ink := Scenery.material(Color("#25283d"))
+	var blush := Scenery.material(Color("#ff9fb2"), 0.55)
+	var foot := Scenery.material(Color("#6c5b7b"))
+	var mouth := Scenery.orb(friend, 0.12, Vector3(0, 0.47, 0.60), ink)
+	mouth.scale = Vector3(1.35, 0.45, 0.32)
+	for side in [-1.0, 1.0]:
+		var cheek := Scenery.orb(friend, 0.10, Vector3(side * 0.33, 0.55, 0.51), blush)
+		cheek.scale = Vector3(1.3, 0.75, 0.4)
+		var shoe := Scenery.orb(friend, 0.14, Vector3(side * 0.22, 0.08, 0.28), foot)
+		shoe.scale = Vector3(1.1, 0.7, 1.35)
+	var tuft_mesh := PrismMesh.new()
+	tuft_mesh.size = Vector3(0.28, 0.36, 0.20)
+	var tuft := Scenery.place(friend, tuft_mesh, Vector3(0, 1.30, 0.08), blush)
+	tuft.rotation.z = PI
+
+
+func _keep_out(friend: Node3D) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = 0.78
+	cylinder.height = 1.5
+	shape.shape = cylinder
+	shape.position.y = 0.75
+	body.add_child(shape)
+	friend.add_child(body)
 
 
 func _greet(index: int, recording: Array) -> void:

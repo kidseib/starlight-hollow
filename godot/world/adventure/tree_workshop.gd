@@ -10,6 +10,7 @@ var ornaments := {}
 var hung_models := {}
 var relics := {}
 var lanterns: Array[Node3D] = []
+var hooks: Array[ZapTarget] = []
 var gate: StaticBody3D
 var chamber: Node3D
 var chest: ZapTarget
@@ -24,6 +25,7 @@ func setup(data: AdventureContent, progress: AdventureSave) -> void:
 func _ready() -> void:
 	var wood := Scenery.material(Color("#83546a"))
 	var bronze := Scenery.material(Color("#ffc487"), 0.21)
+	var stone := Scenery.material(Color("#8a748e"))
 	var base := Vector3(0, 0, 9.5)
 	var models := preload("res://assets/models/ornaments.glb").instantiate() as Node3D
 	add_child(models)
@@ -33,6 +35,7 @@ func _ready() -> void:
 		add_child(hook)
 		hook.position = base + Vector3((i - 2.5) * 1.10, 1.32, 0)
 		hook.zapped.connect(hang.bind(item))
+		hooks.append(hook)
 		Scenery.column(self, 0.095, 1.62, hook.position - Vector3.UP * 0.77, wood, 8)
 		var medallion := Scenery.column(hook, 0.50, 0.17, Vector3.ZERO, wood, 14)
 		medallion.rotation.x = PI / 2
@@ -46,17 +49,28 @@ func _ready() -> void:
 	add_child(shelf)
 	shelf.position = Vector3(6.4, 0.1, 21.5)
 	shelf.rotation.y = -0.53
+	var ground_ray := PhysicsRayQueryParameters3D.create(shelf.global_position + Vector3.UP * 8.0, shelf.global_position - Vector3.UP * 8.0, 1)
+	var ground_hit := get_world_3d().direct_space_state.intersect_ray(ground_ray)
+	if not ground_hit.is_empty():
+		shelf.global_position.y = ground_hit.position.y + 0.1
 	Scenery.box(shelf, Vector3(5.7, 0.17, 1.18), Vector3(0, 1.02, 0), wood)
 	Scenery.box(shelf, Vector3(5.7, 0.16, 1.18), Vector3(0, 1.89, 0), wood)
 	for side in [-2.68, 2.68]:
 		Scenery.box(shelf, Vector3(0.20, 2.40, 0.94), Vector3(side, 1.1, 0), wood)
+		Scenery.box(shelf, Vector3(0.54, 0.28, 0.54), Vector3(side, -0.08, 0), stone)
+	var label_face := FaceCamera.new()
+	shelf.add_child(label_face)
+	label_face.position = Vector3(0, 2.47, 0)
+	Scenery.box(label_face, Vector3(3.5, 0.82, 0.14), Vector3(0, 0, -0.12), wood)
+	Scenery.box(label_face, Vector3(3.62, 0.08, 0.2), Vector3(0, 0.45, -0.1), bronze)
 	var sign := Label3D.new()
 	sign.text = "Discovery Shelf"
 	sign.font_size = 50
 	sign.pixel_size = 0.011
-	sign.outline_size = 10
-	shelf.add_child(sign)
-	sign.position = Vector3(0, 2.47, 0)
+	sign.outline_size = 12
+	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	label_face.add_child(sign)
+	sign.position = Vector3(0, 0, 0.03)
 	for i in catalog.hub.keepsakes.size():
 		var spec: Dictionary = catalog.hub.keepsakes[i]
 		var color := Scenery.material(AdventureContent.color(int(spec.color)), 0.25)
@@ -69,11 +83,25 @@ func _ready() -> void:
 		var lamp := Node3D.new()
 		add_child(lamp)
 		lamp.position = point
+		var lamp_ray := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 5.0, point - Vector3.UP * 5.0, 1)
+		var lamp_hit := get_world_3d().direct_space_state.intersect_ray(lamp_ray)
+		if not lamp_hit.is_empty():
+			lamp.global_position.y = lamp_hit.position.y + 1.275
 		Scenery.column(lamp, 0.08, 1.29, Vector3.DOWN * 0.63, wood, 7)
 		Scenery.orb(lamp, 0.19, Vector3.ZERO, bronze)
+		Scenery.box(lamp, Vector3(0.30, 0.16, 0.30), Vector3(0, -1.22, 0), stone)
 		lanterns.append(lamp)
 	_build_grotto(wood, bronze)
 	refresh()
+
+
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	for hook in hooks:
+		var offset: Vector3 = camera.global_position - hook.global_position
+		hook.global_rotation = Vector3(0, atan2(offset.x, offset.z), 0)
 
 
 func hang(item: Dictionary) -> void:

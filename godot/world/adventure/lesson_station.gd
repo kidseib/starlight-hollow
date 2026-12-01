@@ -28,6 +28,7 @@ var wait := 0.0
 var watching := false
 var feedback := 0.0
 var sign_icon: Sprite3D
+var center_target: ZapTarget
 var page := 0
 var round_ask: Array = []
 var choices: Array
@@ -60,12 +61,12 @@ func _ready() -> void:
 	Scenery.column(self, 2.48, 0.22, Vector3(0, 0.09, 0), ink)
 	Scenery.column(self, 2.31, 0.1, Vector3(0, 0.23, 0), marble)
 	Scenery.ring(self, 2.25, 0.08, Vector3(0, 0.28, 0), idle_surface)
-	var center := ZapTarget.new(Vector3(1.65, 1.6, 0.8))
-	add_child(center)
-	center.position = Vector3(0, 3.24, 0)
-	center.zapped.connect(replay)
-	Scenery.orb(center, 0.79, Vector3.ZERO, ink).scale.z = 0.33
-	sign_icon = Scenery.picture(center, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36))
+	center_target = ZapTarget.new(Vector3(1.65, 1.6, 0.8))
+	add_child(center_target)
+	center_target.position = Vector3(0, 3.24, 0)
+	center_target.zapped.connect(replay)
+	Scenery.orb(center_target, 0.79, Vector3.ZERO, ink).scale.z = 0.33
+	sign_icon = Scenery.picture(center_target, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36), false)
 
 	var glyph_mesh := PrismMesh.new()
 	glyph_mesh.size = Vector3(0.62, 0.51, 0.19)
@@ -76,8 +77,8 @@ func _ready() -> void:
 		for item: Dictionary in definition.rounds:
 			count = maxi(count, item.choices.size())
 	for i in count:
-		var at := Vector3((i - (count - 1) * 0.5) * 1.51, 1.44, 0.77)
-		var target := ZapTarget.new(Vector3(1.44, 1.36, 1.10))
+		var at := Vector3((i - (count - 1) * 0.5) * 1.62, 1.44, 0.77)
+		var target := ZapTarget.new(Vector3(1.38, 1.36, 1.10))
 		add_child(target)
 		target.position = at
 		target.zapped.connect(select.bind(i))
@@ -86,10 +87,11 @@ func _ready() -> void:
 		tiles.append(Scenery.orb(target, 0.72, Vector3.ZERO, idle_surface))
 		tiles.back().scale.z = 0.52
 		Scenery.orb(target, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
-		icons.append(Scenery.picture(target, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.24, Vector3(0, 0, 0.39)))
+		icons.append(Scenery.picture(target, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.18, Vector3(0, 0, 0.39), false))
+	rotation.y = atan2(-global_position.x, -global_position.z)
 	for i in definition.pattern.size():
-		Scenery.picture(self, catalog.glyph(definition.pattern[i]), 0.84,
-			Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.89, 2.58, 0.73))
+		Scenery.picture(self, catalog.glyph(definition.pattern[i]), 0.86,
+			Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.96, 2.58, 0.73), false)
 	if definition.kind in ["sequence", "memory", "rhythm"]:
 		for i in definition.answers.size():
 			var x: float = (i - (definition.answers.size() - 1) * 0.5) * 0.42
@@ -190,13 +192,21 @@ func select(index: int) -> void:
 	feedback = 0.22
 
 
+func _face(camera: Camera3D, target: Node3D) -> void:
+	if not is_instance_valid(target):
+		return
+	var offset: Vector3 = camera.global_position - target.global_position
+	if offset.length_squared() > 0.04:
+		target.global_rotation = Vector3(0, atan2(offset.x, offset.z), 0)
+
+
 func _process(delta: float) -> void:
 	time += delta
 	var camera := get_viewport().get_camera_3d()
 	if camera:
-		var offset := sign_icon.get_parent().to_local(camera.global_position) as Vector3
-		offset.y = 0
-		sign_icon.position = offset.normalized() * 0.37
+		_face(camera, center_target)
+		for target in targets:
+			_face(camera, target)
 	beacon.position.y = 4.68 + sin(time * 2.6) * 0.17
 	if feedback > 0.0:
 		feedback -= delta

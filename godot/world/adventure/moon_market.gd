@@ -13,6 +13,7 @@ var quote := -1
 var order := -1
 var paid := 0
 var coins: Array[ZapTarget] = []
+var jars: Array[ZapTarget] = []
 var tray: Node3D
 var balance: Label3D
 var owned: Array[Label3D] = []
@@ -44,6 +45,7 @@ func _ready() -> void:
 		add_child(jar)
 		jar.position = Vector3((i - 1.5) * 1.53, 1.82, 0.15)
 		jar.zapped.connect(choose.bind(i))
+		jars.append(jar)
 		var colors := ["#6ce9db", "#ffc477", "#d0aaff", "#ffa0c8"]
 		var glass := Scenery.material(Color(colors[i]), 0.22)
 		Scenery.orb(jar, 0.56, Vector3.ZERO, glass).scale = Vector3(1.0, 1.04, 0.75)
@@ -132,9 +134,16 @@ func _label(root: Node3D, label: String, at: Vector3, scale: float) -> Label3D:
 
 
 func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera:
+		for jar in jars:
+			var offset: Vector3 = camera.global_position - jar.global_position
+			jar.global_rotation = Vector3(0, atan2(offset.x, offset.z), 0)
+		if is_instance_valid(tray):
+			var tray_offset: Vector3 = camera.global_position - tray.global_position
+			tray.global_rotation = Vector3(0, atan2(tray_offset.x, tray_offset.z), 0)
 	if quote < 0:
 		return
-	var camera := get_viewport().get_camera_3d()
 	if camera and camera.global_position.distance_to(global_position) > 13.0:
 		quote = -1
 		order = -1

@@ -55,11 +55,11 @@ static func ring(parent: Node3D, radius: float, thickness: float, at: Vector3, s
 	return place(parent, mesh, at, surface)
 
 
-static func picture(parent: Node3D, texture: Texture2D, width: float, at: Vector3) -> Sprite3D:
+static func picture(parent: Node3D, texture: Texture2D, width: float, at: Vector3, billboard := true) -> Sprite3D:
 	var icon := Sprite3D.new()
 	icon.texture = texture
 	icon.pixel_size = width / texture.get_width()
-	icon.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	icon.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y if billboard else BaseMaterial3D.BILLBOARD_DISABLED
 	icon.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	parent.add_child(icon)
 	icon.position = at

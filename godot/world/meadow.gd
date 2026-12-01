@@ -58,6 +58,7 @@ func _ready() -> void:
 	add_child(tree_block)
 	meadow_extras.append(tree_block)
 	_build_trail()
+	_add_storybook_scenery()
 	hud.explorer = explorer
 	hud.entered.connect(_enter)
 	hud.legacy_imported.connect(_import_legacy)
@@ -323,6 +324,26 @@ func _process(delta: float) -> void:
 	mossy.look_at(Vector3(explorer.position.x, mossy.position.y, explorer.position.z))
 
 
+func _add_storybook_scenery() -> void:
+	var data: Dictionary = catalog.zones["meadow"]
+	var blockers: Array[Vector4] = [
+		Vector4(0, 0, 7, 0), Vector4(0, 9.5, 6, 0), Vector4(0, 20, 5, 0),
+		Vector4(6.4, 21.5, 5, 0), Vector4(-10.5, 14, 4, 0),
+	]
+	for spec: Dictionary in data.stations + data.puzzles:
+		if spec.has("at"):
+			blockers.append(Vector4(float(spec.at[0]), float(spec.at[2]), 4.0, 0))
+	for spec: Dictionary in data.portals:
+		if spec.has("at"):
+			blockers.append(Vector4(float(spec.at[0]), float(spec.at[2]), 3.2, 0))
+	for i in range(1, 16):
+		var t := i / 16.0
+		blockers.append(Vector4(-13 * t + sin(t * PI) * 1.15, lerpf(30, 21.6, t), 2.2, 0))
+	var scenery := StorybookScenery.new()
+	scenery.setup("meadow", data, $Meadow, blockers)
+	add_child(scenery)
+
+
 func _build_trail() -> void:
 	var path := Node3D.new()
 	add_child(path)
@@ -348,6 +369,12 @@ func _build_trail() -> void:
 		if i % 4 == 0:
 			var side := -1.35 if i % 8 == 0 else 1.35
 			var post := point + Vector3(side, 0, -side * 0.5)
+			ray.from = post + Vector3.UP * 3
+			ray.to = post - Vector3.UP * 4
+			var post_hit := get_world_3d().direct_space_state.intersect_ray(ray)
+			if not post_hit.is_empty():
+				post.y = post_hit.position.y
+			Scenery.box(path, Vector3(0.28, 0.12, 0.28), post + Vector3.UP * 0.02, stone)
 			Scenery.column(path, 0.10, 0.76, post + Vector3.UP * 0.36, bronze, 7)
 			Scenery.column(path, 0.21, 0.1, post + Vector3.UP * 0.78, bronze, 7)
 			Scenery.orb(path, 0.16, post + Vector3.UP * 0.95, lamp)

@@ -9,6 +9,8 @@ var solved := false
 var prompted := false
 var misses := 0
 var pads: Array[MeshInstance3D] = []
+var pad_nodes: Array[ZapTarget] = []
+var signpost: ZapTarget
 var beacon: MeshInstance3D
 var clock := 0.0
 
@@ -29,6 +31,7 @@ func _ready() -> void:
 		add_child(pad)
 		pad.position = Vector3(x, 1.34, 0)
 		pad.zapped.connect(select.bind(i))
+		pad_nodes.append(pad)
 		var backing := Scenery.column(pad, 0.65, 0.22, Vector3.ZERO, gold)
 		backing.rotation_degrees.x = 90
 		var face := Scenery.column(pad, 0.59, 0.22, Vector3(0, 0, 0.055), stone)
@@ -50,7 +53,7 @@ func _ready() -> void:
 				push_error("Unknown shape in lesson: " + lesson.choices[i])
 				continue
 		pads.append(glyph)
-	var signpost := ZapTarget.new(Vector3(1.4, 1.25, 0.7))
+	signpost = ZapTarget.new(Vector3(1.4, 1.25, 0.7))
 	add_child(signpost)
 	signpost.position = Vector3(0, 2.95, -0.32)
 	signpost.zapped.connect(replay)
@@ -65,10 +68,24 @@ func _ready() -> void:
 	marker.size = Vector3(0.55, 0.45, 0.12)
 	beacon = Scenery.place(self, marker, Vector3(0, 4.05, 0), gold)
 	beacon.rotation_degrees.z = 180
+	rotation.y = atan2(-global_position.x, -global_position.z)
+
+
+func _face(camera: Camera3D, target: Node3D) -> void:
+	if not is_instance_valid(target):
+		return
+	var offset: Vector3 = camera.global_position - target.global_position
+	if offset.length_squared() > 0.04:
+		target.global_rotation = Vector3(0, atan2(offset.x, offset.z), 0)
 
 
 func _process(delta: float) -> void:
 	clock += delta
+	var camera := get_viewport().get_camera_3d()
+	if camera:
+		_face(camera, signpost)
+		for pad in pad_nodes:
+			_face(camera, pad)
 	beacon.position.y = 4.08 + sin(clock * 3.0) * 0.16
 	beacon.rotation.y = sin(clock * 1.5) * 0.3
 
