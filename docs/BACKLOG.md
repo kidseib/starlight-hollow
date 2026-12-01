@@ -29,7 +29,7 @@ iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
 | B-15 | Sun clock + time activities | M | — | A gate opens at a spoken time |
 | B-16 | **Done in beta.42.** Market maths: coins and change | M | B-10 | A purchase needs counting; browser exact and overpaid purchases completed, child acceptance still open |
 | B-17 | **Done in beta.43.** Measure bridge | M | — | A crossing needs the right length; browser completed both spans with a wrong retry, child acceptance still open |
-| B-18 | **Next.** Curriculum coverage: sets 4–7, sight words, bonds to 20, place value | XL | B-11…B-14 (all done) | `docs/CURRICULUM.md` fully covered |
+| B-18 | **Slice shipped in beta.46; breadth open.** Curriculum coverage: sets 4–7, sight words, bonds to 20, place value | XL | B-11…B-14 (all done) | `docs/CURRICULUM.md` fully covered. beta.46's Storykeeper's Tree covers one grapheme per set (**h**, **ll**, **x**, **sh**), two sight words (**the**, **and**), two bonds (10+10, 12+8) and one place-value page; the remaining graphemes and sight words are still to build |
 
 ## P1 — reliability
 

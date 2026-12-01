@@ -40,6 +40,15 @@ Taught through play:
 **Critical:** letter sounds are recorded phonemes (/b/), never letter names read
 by a speech engine (`docs/ADR-002-voice.md`).
 
+## Lesson-story coverage
+
+The Storykeeper's Tree (beta.46) is the first lesson story. It covers a
+representative slice: **h** (set 4), **ll** (set 5), **x** = /ks/ (set 6), **sh**
+(set 7), the sight words **the** and **and**, the bonds 10 + 10 and 12 + 8, and
+one place-value page (one ten and four ones = 14). It is not full coverage of
+sets 4–7 or of the eight sight words; the remaining graphemes and words stay on
+the B-18 backlog row.
+
 ## Mathematics
 
 | Strand | 5-year-old | 6-year-old | 7-year-old |

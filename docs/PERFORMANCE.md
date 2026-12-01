@@ -89,6 +89,14 @@
 > library is **686 clips / 8,871,678 B**, leaving **41,218 B** under the
 > unchanged 8.5 MiB voice ceiling. `npm test` on the release tree: **251 tests,
 > 251 pass**.
+>
+> **Measured from the published beta.46 assets.** The APK carries
+> **1,191,359 B JavaScript / 317,744 B gzip -9** and **686 clips / 8,878,478 B**;
+> the Windows asar carries **1,191,361 B / 317,687 B gzip -9** and **686 clips /
+> 8,875,626 B**. Raw headroom is 11,841 B / 11,839 B; gzip headroom is 3,792 B /
+> 3,849 B; voice headroom is 34,418 B / 37,270 B. CSS is unchanged at 35,453 B /
+> 8,950 B gzip. The clean-download hashes and unpacking detail are in
+> `docs/iterations/56-storykeeper-tree.md`.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which

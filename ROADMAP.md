@@ -130,17 +130,30 @@ beta.39 published, all six jobs read individually.
   only brings the hint back, a partial stroke resumes after a pause or walk
   away, and the second letter waits for the first. The four-input path is the
   same held trigger; the phone pause panel and a runtime-assembled Pattern Peaks
-  objective were fixed during browser play. 467/466/179 draw calls (433/434/721
-  under 900), 241 tests, **655 clips**, bundle 1,167,342 B raw / 311,736 B gzip
-  in the APK against measured 1,203,200/316,416 ceilings; beta.45 published,
-  all six jobs read individually as success. Detail:
+  objective were fixed during browser play. The reported 467/466 title/play
+  frames were **withdrawn in iteration 56**: the same 1280×720 method measured
+  758/754 on the beta.46 tree. 241 tests, **655 clips**, bundle 1,167,342 B raw /
+  311,736 B gzip in the APK against measured 1,203,200/316,416 ceilings; beta.45
+  published, all six jobs read individually as success. Detail:
   `docs/iterations/55-sky-writer.md`.
+
+- Iteration 56: **B-18 slice.** The Storykeeper's Tree in Storysong Glade is a
+  nine-page, fully voiced lesson puzzle: one grapheme from each of sets 4–7
+  (**h**, **ll**, **x**, **sh**), the sight words **the** and **and**, bonds to
+  twenty (10+10, 12+8) and place value (one ten and four ones). Every page keeps
+  its lanterns on a wrong answer; a half-finished tree repaints the saved page
+  and a completed tree stays solved. 758/754 draw calls and 842 on the solved
+  story view (58 under 900), 251 tests, **686 clips**, bundle 1,191,001 B raw /
+  318,637 B gzip locally against the measured 1,203,200/321,536 ceilings;
+  beta.46 published. Detail: `docs/iterations/56-storykeeper-tree.md`.
 
 ## Now — M3 non-reading usability
 
-1. **B-18 curriculum coverage** (XL): sets 4–7, sight words, bonds to 20 and
-   place value; the next unresolved backlog task and the named next task in
-   `HANDOFF.md`.
+1. **B-18 curriculum breadth** (XL, partially landed in beta.46). The
+   Storykeeper's Tree is a real nine-page slice, not full coverage. Still to
+   build: the remaining graphemes of sets 4–7, more sight words, more bond and
+   place-value pages, and a check that the whole of `docs/CURRICULUM.md` is
+   reachable. This is the named next task in `HANDOFF.md`.
 2. **B-13 child acceptance**: watch a child copy both rhythms with captions off
    and no reading, including a wrong drum and a second attempt. A browser solved
    it in beta.44; only a child session proves the acceptance.
@@ -161,10 +174,10 @@ beta.39 published, all six jobs read individually.
 7. **Android flicker** (B-06): reproduce with logcat on the reporting device,
    fix the cause, then replace the global 1.25 pixel ratio with device tiers.
 8. **Physical pass**: one Android phone/tablet and one Windows PC through
-   `docs/PLAYTEST.md`, including a listening pass that starts with the 14
-   Sky Writer lines, the nine Broken Span lines, the title lines, the B-16
-   payment lines, the Twin Spouts lines, the cat gate, the number words and the
-   43 phoneme clips.
+   `docs/PLAYTEST.md`, including a listening pass that starts with the 31 new
+   Storykeeper's Tree lines, then the 14 Sky Writer lines, the four title lines,
+   the nine Broken Span lines, the B-16 payment lines, the Twin Spouts lines,
+   the cat gate, the number words and the 43 phoneme clips.
 
 ## Later — M5 to M9
 
@@ -177,16 +190,21 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 655 clips.** The 14 new B-14 lines are the
-  newest bytes: the Sky Writer instruction, hint, final success, two
-  corrections, both round and turn calls, both letter successes, the changed
-  travel line and the fixed Pattern Peaks zone-goal sentence. The four
-  guided-title lines (`title-walk`, `title-look`, `title-zap`, `title-play`)
-  remain the first audio a child hears; then the B-14 lines, the B-13 lines, the
+- **No human has listened to the 686 clips.** The 31 net-new B-18 lines are the
+  newest bytes: nine page questions, nine page successes, the story
+  instruction/hint/success/correction, the travel invitation, four first-page
+  choice sounds and six sight-word clips. They need the user's ear for the
+  **/ks/** reading of **x**, the **ll** and **sh** sounds, the two sight words and
+  the number phrasing. Then the 14 B-14 lines, the four guided-title lines
+  (`title-walk`, `title-look`, `title-zap`, `title-play`), the B-13 lines, the
   B-17 lines, the B-16 payment lines, the B-10 market prices, the Counting Cairn
   and the number words fifteen–twenty, then the tide pool lines and *fish*, the
   Twin Spouts lines, the Hollow Word Tree lines and *cat*, the phoneme clips,
-  invented names, letter sounds.
+  invented names and letter sounds.
+- **B-18's acceptance is unproven**: a browser completed all nine pages on keyboard,
+  mouse, controller and touchscreen inputs with captions off, including a wrong
+  answer, a pause/Continue and a half-finished re-entry; a child doing it without
+  reading still needs a child session.
 - **B-07's acceptance is unproven**: whether 9 of 10 children press Play unaided
   needs a child session. The flow was played through the real input path in a
   cloud browser only.
