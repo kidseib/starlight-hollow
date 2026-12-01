@@ -5,6 +5,11 @@ dist/
 windows-build/
 artifacts/Starlight-Hollow-Windows-x64.zip
 
+# Local release/verification scratch. Never part of the game or the release.
+tmp/
+downloads/
+release-check/
+
 .toolchains/
 
 # Baked voice clips are generated, never committed.

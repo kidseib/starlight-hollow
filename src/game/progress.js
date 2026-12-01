@@ -14,7 +14,7 @@
  */
 
 /** The five things this game teaches. Order is the order the panel shows. */
-export const SUBJECTS = ['letters', 'words', 'numbers', 'patterns', 'memory'];
+export const SUBJECTS = ['letters', 'words', 'numbers', 'patterns', 'memory', 'time'];
 
 export const SUBJECT_LABELS = {
   letters: 'Letters & sounds',
@@ -22,6 +22,7 @@ export const SUBJECT_LABELS = {
   numbers: 'Numbers & counting',
   patterns: 'Patterns & shapes',
   memory: 'Memory & listening',
+  time: 'Time of day',
 };
 
 export const LEVELS = ['gentle', 'normal', 'stretch'];
@@ -52,6 +53,8 @@ const LEARN_SUBJECT = {
   Colors: 'patterns',
   Memory: 'memory',
   'Picture memory': 'memory',
+  Time: 'time',
+  'Time of day': 'time',
 };
 
 const ZONE_SUBJECT = {

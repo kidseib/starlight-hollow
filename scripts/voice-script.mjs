@@ -144,6 +144,11 @@ export async function buildScript() {
     add('puzzle-hint', puzzle.hint, VOICE_OF.pip);
     add('puzzle-success', puzzle.success, VOICE_OF.pip);
     add('puzzle-success', successLine(puzzle), VOICE_OF.pip);
+    // B-15: the Sun Clock can be played again after its gate is open. Both the
+    // invitation and the practice completion are whole authored sentences.
+    add('puzzle-replay', puzzle.replay, VOICE_OF.pip);
+    add('puzzle-success', puzzle.replaySuccess, VOICE_OF.pip);
+    add('sunstone-discovery', puzzle.discovery, VOICE_OF.pip);
     add('puzzle-wrong', puzzle.wrong, VOICE_OF.pip);
     add('puzzle-wrong', wrongLine(puzzle), VOICE_OF.pip);
     add('puzzle-wrong', wrongLine(puzzle, { last: true }), VOICE_OF.pip);

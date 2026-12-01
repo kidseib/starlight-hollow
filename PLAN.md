@@ -25,17 +25,17 @@ Three tests decide whether a feature belongs:
 3. **Is it kind?** No failure, no timers, no loss, no advertising, no accounts,
    no purchases, no network.
 
-## 2. Where the game stands (measured, 29 Nov 2026)
+## 2. Where the game stands (measured, 1 Dec 2026)
 
 | Measure | Value | How it was measured |
 |---|---|---|
-| Source | 42+ modules, ~17.9 k lines, vanilla JS + Three.js | repository |
-| Tests | 115 passing, 0 failing, 0.48 s | `npm test` |
-| Production bundle | 864.1 kB JS (238.9 kB gzip), 17.8 kB CSS | `npm run build` + `scripts/check-budget.mjs` |
-| Opening view | 59 draw calls, 109,990 triangles at 1280×720 | `window.__starlight.perf` in a real browser |
-| Content | 7 places, 29 signs, 6 world gates, 13 keepsakes, 6 ornaments, 4 gifts | `src/content.js` |
-| Platforms | Windows x64 ZIP (223 MB), Android debug APK (4.4 MB), web | published releases |
-| Voice | OS text-to-speech only; silent on devices with no offline voice | `src/engine/voice.js`, Android plugin |
+| Source | 45+ modules, vanilla JS + Three.js | repository |
+| Tests | **270 passing**, 0 failing, ~1.3 s | `npm test` |
+| Production bundle | **1,128.1 kB JS (307.0 kB gzip)**, 35.5 kB CSS local; voice clips bake in CI | `npm run build` + `scripts/check-budget.mjs` |
+| Budget | 1,225 kB raw / 322 kB gzip JS; 9,728 kB voice | `scripts/check-budget.mjs` (measured ceilings) |
+| Content | 7 places, 29 signs, **20 world challenges** (one meadow hub exception), 13 keepsakes, 6 ornaments, 4 gifts | `src/content.js`, `src/game/worldPuzzles.js` |
+| Platforms | Windows x64 ZIP, Android debug APK, web | published releases |
+| Voice | **767 authored Kokoro clips** in the beta.48 tree; installed speech only as fallback | `scripts/voice-script.mjs`, CI bake |
 | Physical playtests | **none recorded** | `HANDOFF.md`, release notes |
 
 ## 3. The three structural problems
@@ -66,7 +66,7 @@ cannot be understood is worth less than a plain one that can.
 | M2 | **Voice foundation** | 3 wk | 100% of child-facing lines play from bundled audio, including on a device with no TTS voice at all; phonics spot-check passes |
 | M3 | **Non-reading usability** | 2 wk | 9/10 children aged 5–7 solve the first sign unaided within 90 s in a moderated test |
 | M4 | **Mechanic depth** | 4–5 wk | Four new activity families shipped and playable on keyboard, mouse, touch and gamepad; ≥40% of signs no longer `pick` |
-| M5 | **Curriculum breadth** | 3–4 wk | Time, money, measurement, place value, letter formation and decodable texts each have at least one world activity |
+| M5 | **Curriculum breadth** | 3–4 wk | Time, money, measurement, place value, letter formation and decodable texts each have at least one world activity — all six now exist, with time in the Sun Clock |
 | M6 | **World and characters** | 4–6 wk | Every island has one landmark set piece and one vertical route; creatures react to the child |
 | M7 | **Together and grown-ups** | 3–4 wk | Pip helper-mode co-op, three child profiles, accessibility pass |
 | M8 | **Art polish** | 4 wk | Cohesive handcrafted pass; no repeated hero asset within an island |

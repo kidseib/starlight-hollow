@@ -21,6 +21,11 @@ import {
 import { MEASURE_GAPS, plankGlyph } from './measure.js';
 import { RHYTHM_PADS, RHYTHM_ROUNDS, RHYTHM_SEQUENCE, rhythmGlyph } from './rhythm.js';
 import { TRACE_LETTERS } from './trace.js';
+import {
+  SUNDIAL_AT, SUNDIAL_CHOICE_AT, SUNDIAL_FACE_TO, SUNDIAL_ID, SUNDIAL_POCKET,
+  SUNDIAL_ROUNDS, sundialReplayLine, sundialReplaySuccess, sundialSuccess,
+  sunstoneDiscovery,
+} from './sundial.js';
 import { STORY_ROUNDS, firstStoryChoices, LIBRARY_ROUNDS, firstLibraryChoices } from './lesson.js';
 
 export const PUZZLE_SPARKLES = 8;
@@ -31,6 +36,42 @@ export const PUZZLE_WAKE_RADIUS = 13;
 export const PUZZLE_AIM_RANGE = 15;
 
 export const WORLD_PUZZLES = [
+  // ------------------------------------------------------- Sunbeam Meadow --
+  // B-15: the one hub puzzle, a deliberate exception to the themed-world rule.
+  // The Sun Clock is a world object in the meadow the child already explores,
+  // not a station in a menu. The child holds the zap trigger on its golden
+  // handle and sweeps the reticle to turn the shadow to the sun Pip names.
+  // All three suns open a gate behind the dial onto a sunlit terrace.
+  {
+    id: SUNDIAL_ID,
+    zone: 'meadow',
+    kind: 'sundial',
+    mechanism: 'sun-clock',
+    subject: 'time',
+    hubException: true,
+    replayable: true,
+    title: 'The Sun Clock',
+    at: SUNDIAL_AT,
+    faceTo: SUNDIAL_FACE_TO,
+    pocket: SUNDIAL_POCKET,
+    icon: '☀️',
+    instruction:
+      'This is the Sun Clock. Three suns are carved around it: sunrise, midday and sunset. Hold your spark on the golden handle and turn the shadow to the sun I name.',
+    hint:
+      'Hold your spark on the golden handle. Turn the shadow until it points at the sun I named. Take all the time you like.',
+    success: sundialSuccess(),
+    discovery: sunstoneDiscovery(),
+    replay: sundialReplayLine(),
+    replaySuccess: sundialReplaySuccess(),
+    wrong:
+      'The shadow is still between the suns. Turn it a little more. Nothing is lost.',
+    rounds: SUNDIAL_ROUNDS,
+    choices: [
+      { id: 'dial', glyph: { kind: 'picture', picture: 'sun' }, at: SUNDIAL_CHOICE_AT },
+    ],
+    answer: 'dial',
+  },
+
   // ------------------------------------------------------- Letterleaf Grove --
   {
     id: 'grove-bramble',
@@ -632,7 +673,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm', 'trace', 'lesson'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm', 'trace', 'lesson', 'sundial'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -773,6 +814,7 @@ export function puzzleSkill(puzzle) {
     case 'rhythm': return 'listening and copying a rhythm';
     case 'trace': return 'forming letters with the right stroke order';
     case 'lesson': return 'listening to pages of sounds, words and numbers';
+    case 'sundial': return 'ordering sunrise, midday and sunset';
     default: return 'problem solving';
   }
 }

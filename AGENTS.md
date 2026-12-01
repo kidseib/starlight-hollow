@@ -45,7 +45,7 @@ Three tests decide whether a change belongs:
 | `src/world/*.js` | Three.js scene building: terrain, props, garden, discoveries, growth, gates, puzzle art, whisk, ornaments, curios, staticMerge |
 | `src/engine/*.js` | audio, input, voice, save, motion, renderQuality, utils |
 | `src/ui/*.js` | hud, touch, progressPanel |
-| `tests/` | 115 pure-rule tests, `node --test` |
+| `tests/` | 270 pure-rule tests, `node --test` |
 | `scripts/` | Release tooling: version, notes, budget, smoke, asset manifest, baseline |
 | `desktop/` | Electron main process, installer, ZIP bundler |
 | `android/` | Capacitor shell, TTS plugin, manifest |
@@ -56,7 +56,7 @@ Three tests decide whether a change belongs:
 ```bash
 npm ci                    # install (keep package-lock.json)
 npm run dev               # Vite on 0.0.0.0:3000
-npm test                  # 115 tests, node --test
+npm test                  # 270 tests, node --test
 npm run build             # production bundle
 npm run check:budget      # shipped-size gate
 npm run test:smoke        # real browser: press Play, assert the game runs
@@ -111,11 +111,28 @@ and keep total misses in the per-subject record. A shuffle is session-only.
 ### Adaptive difficulty
 
 Lives in `src/game/progress.js` (pure). Set **only** from the pause screen's
-grown-up corner (`src/ui/progressPanel.js`). Keep it per subject:
-`subjectOfStation` files a sign, `levelFor` chooses the level, and
-`narrowAfter`/`hintDelay` are the only knobs a level may turn. Never let a level
-change sparkles, stars or save keys, and never let one subject affect another.
-`save.learning` and `save.difficulty` are sanitised on load.
+grown-up corner (`src/ui/progressPanel.js`). Keep it per subject: **letters,
+words, numbers, patterns, memory and time** (six). `subjectOfStation` files a
+sign, `levelFor` chooses the level, and `narrowAfter`/`hintDelay` are the only
+knobs a level may turn. Never let a level change sparkles, stars or save keys,
+and never let one subject affect another. `save.learning` and
+`save.difficulty` are sanitised on load; a save without `time` gains its default
+rather than failing.
+
+### The Sun Clock (B-15)
+
+`src/game/sundial.js` is the pure rule/data half and `buildSundial` in
+`src/world/puzzleArt.js` is the art. It is the **one documented hub world-puzzle
+exception**: `meadow-sundial`, `hubException: true`, `replayable: true`. The dial
+has one golden handle, not an answer row; the child holds the existing
+`Input.traceHeld` path and sweeps the shadow to sunrise, midday or sunset. The
+shadow is a screen-space angle; do not invert its sign or move the suns without
+rechecking all four inputs against the visible left/top/right seats. A miss costs
+nothing, partial progress survives a walk-away, and `solvedPuzzles` gates the
+gate and the **8-sparkle** award. Replaying a solved clock must never call
+`_solvePuzzle`; it loops practice and pays nothing. The terrace's Sunstone is a
+spoken discovery, not a second currency. Any new line is a baked clip; the
+`time` subject must remain backward-compatible in saves.
 
 ### Input
 

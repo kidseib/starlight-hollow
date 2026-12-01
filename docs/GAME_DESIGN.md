@@ -34,7 +34,7 @@ Pillars:
 
 | Zone | Id | Theme | Curriculum focus | Signs | Starberry |
 |---|---|---|---|---|---|
-| Sunbeam Meadow | `meadow` | Hub, green/blue | Shapes, colours (tutorial) | 2 | — (tree) |
+| Sunbeam Meadow | `meadow` | Hub, green/blue | Shapes, colours, time (tutorial + Sun Clock) | 2 | — (tree) |
 | Letterleaf Grove | `grove` | Mint forest | Letters, beginning/ending sounds, spelling SUN | 5 | ✓ |
 | Tallybrook Falls | `falls` | Teal water | Counting, adding, taking away, comparing, number order | 5 | ✓ |
 | Pattern Peaks | `peaks` | Lavender sky | Patterns, shape recognition, memory (3 and 4 lights) | 5 | ✓ |
@@ -66,14 +66,16 @@ still count toward the learning record.
 
 ### World puzzles (knowledge that moves the place)
 
-Three clearings take knowledge out of the sign and put it into the island. They are built as scenery,
-found by walking, and explained by Pip's voice the first time a child comes within 13 m.
+Twenty world challenges take knowledge out of the sign and put it into the world. Most are clearings
+built as scenery, found by walking, and explained by Pip's voice the first time a child comes within
+13 m. The Sun Clock is the one documented hub exception: it belongs in Sunbeam Meadow's opening walk.
 
 | Place | What the child does | What changes |
 | --- | --- | --- |
 | The Sleepy Bramble (Letterleaf Grove) | reads `moss` on a standing stone and zaps it | the bramble curtain retracts into the gate posts for good |
 | The Lily Crossing (Tallybrook Falls) | counts six floating lilies and zaps `6` | five sunken stepping stones rise into a walkable path |
 | The Listening Path (Storysong Glade) | matches a croak to the frog stone | six rune slabs wake in sequence and light a path |
+| **The Sun Clock** (Sunbeam Meadow) | holds the spark on the dial's golden handle and turns the shadow to the named sun — sunrise, midday, sunset | a sun gate opens onto a terrace with the Sunstone; the clock stays playable |
 
 Rules live in `src/game/worldPuzzles.js`; the art in `src/world/puzzleArt.js`; aiming, teaching,
 retrying and saving stay in `game.js` and reuse the Starbolt, aim assist, `R` repeat, speech bubble,
@@ -383,7 +385,8 @@ walking away mid-sip only leaves the curtain thinner for next time.
 - **Signs**: 256 px canvas glyphs (`src/world/textures.js`) drawn with Fredoka; letters/numbers get a
   cream + ink outline; icons get a warm round picture plate; arithmetic uses vector +/− symbols.
 - **Audio**: fully synthesised (`src/engine/audio.js`) — per-zone generative melodies, zaps, chimes,
-  praise, soft wrong-answer tones, footsteps. Voice is the Web Speech API (`src/engine/voice.js`);
+  praise, soft wrong-answer tones, footsteps. Authored speech is bundled Kokoro audio (767 clips in
+  the beta.48 working tree) played by `src/engine/voice.js`, with installed speech only as a fallback;
   every bubble can be replayed with the 🔁 button.
 - **HUD**: star chips, sparkle counter, zone chip, goal chip, speech bubble, feedback flash, toasts,
   banner, hint, crosshair that warms when something is aimable.
@@ -407,8 +410,8 @@ its debris fly straight, and is remembered across sessions (`starlight-hollow-ca
 Three.js with Vite 5, vanilla ES modules, no UI framework. The Windows release uses Electron and
 electron-builder. Deterministic procedural world generation (seeded `mulberry32`) keeps the game
 small. The Fredoka font is bundled; the Windows app blocks HTTP(S) requests during play. Spoken
-instructions use the operating system's Web Speech service and require a local English voice for
-offline narration.
+instructions use baked Kokoro clips that ship inside the web, Windows and Android packages; the
+Web Speech service remains a fallback when a clip is missing.
 
 Performance approach: one island visible at a time by distance culling (`_updateVisibility`),
 frustum culling, sprite-based glows, shared geometries within a station, `pixelRatio` capped at 2.
@@ -436,14 +439,14 @@ from the thirteen keepsakes, so the shelf, the cairns, the grotto and the hub's 
 
 0. A use for what the Leafwhisk gathers (a dye, a gift for Momo, a lantern to hang) — gathering is a
    whole-game verb now that every themed world has its own family, but the bundles are still only a
-   celebration. Also: no touch or pad hardware has been tried, and there is no Windows build yet.
+   celebration. Also: no touch or pad hardware has been tried, and no human Windows pass has been run.
 1. A second sparkle sink (decorating the Star Tree) and a care loop for Momo, so saving
    continues after all three gifts are bought.
 2. Parent dashboard and a grown-up progress corner (per-subject stats, profile settings).
-3. Telling-time curriculum (no clock activity yet).
-4. Touch controls for Android; split-screen/local co-op; sandbox mode.
-5. Per-subject adaptive practice beyond the per-sign choice narrowing introduced in iteration 9, and a
+3. Touch controls for Android; split-screen/local co-op; sandbox mode.
+4. Per-subject adaptive practice beyond the per-sign choice narrowing introduced in iteration 9, and a
    second purpose for the Leafwhisk beyond gathering leaf drifts.
-6. Finish the two-pattern wrong/correct input capture; verify the filled blank after reloading.
-7. A human Windows playtest of the current beta (both editions, narration offline, save/reopen,
-   installer shortcut, uninstall).
+5. Finish the two-pattern wrong/correct input capture; verify the filled blank after reloading.
+6. A human Windows playtest of the current beta (both editions, narration offline, save/reopen,
+   installer shortcut, uninstall), plus a first child session and a listening pass for the new
+   Sun Clock lines.

@@ -32,7 +32,7 @@ and their acceptance criteria live in `PLAN.md`; item detail in
   far-bank lanterns. Numbers reach fifteen; 575 clips, 161 tests, and both CI
   gates root-caused (smoke batching, Windows model cache).
 
-## Done
+## Done — earlier milestones
 
 - Iteration 43: four-chip HUD with bud pips; painter-drawn pad slab and market
   cards; garden posies and market stall merged (897/896/898 draw calls on three
@@ -159,25 +159,33 @@ beta.39 published, all six jobs read individually.
   published, all six jobs read individually. Detail:
   `docs/iterations/57-curriculum-breadth.md`.
 
+- Iteration 58: **B-15 closed.** The Sun Clock in Sunbeam Meadow is a carved
+  sundial with one golden handle. The child holds the existing zap trigger and
+  sweeps the shadow to **sunrise**, **midday** or **sunset**; all three seat
+  with a forgiving hold, and a miss only brings the hint back. The three suns
+  open a sun gate beside the dial onto a terrace with the **Sunstone**
+  discovery and the existing **8 sparkles**, saved once; the clock then replays
+  as practice with no second reward. **Time** becomes the sixth adaptive
+  subject with a backward-compatible default. 270 tests, build and budget
+  green; browser play completed the first solve and a full practice loop. This
+  is the one documented hub world-puzzle exception. Detail:
+  `docs/iterations/58-sun-clock.md`.
+
 ## Now — M3 non-reading usability
 
-1. **B-15 sun clock** (M): a sundial the child can read and set. Pip names a
-   time — sunrise, midday, sunset — and the child turns the shadow to match it;
-   a gate opens at the spoken time. No reading required. This is the named next
-   development task in `HANDOFF.md`.
-2. **B-13 child acceptance**: watch a child copy both rhythms with captions off
+1. **B-13 child acceptance**: watch a child copy both rhythms with captions off
    and no reading, including a wrong drum and a second attempt. A browser solved
    it in beta.44; only a child session proves the acceptance.
-3. **B-14 child acceptance**: watch a child form both capitals with captions off
+2. **B-14 child acceptance**: watch a child form both capitals with captions off
    and no reading, including a wrong-direction start and a pause/retry. A
    browser completed L then T in beta.45; only a child session proves it.
-4. **B-17 child acceptance**: watch a child measure the near and far gaps with
+3. **B-17 child acceptance**: watch a child measure the near and far gaps with
    captions off and no reading, including a wrong plank and a second attempt. A
    browser completed the crossing in beta.43; only a child session proves it.
-5. **B-16 child acceptance**: watch a child count coins into the bowl with
+4. **B-16 child acceptance**: watch a child count coins into the bowl with
    captions off and no reading, then buy a second jar. A browser completed exact
    and overpaid purchases in beta.42; only a child session proves the acceptance.
-6. **B-08 acceptance**: observe a child naming the four chips and using the goal
+5. **B-08 acceptance**: observe a child naming the four chips and using the goal
    pips without being told. Needs a child, not a browser.
 
 ## Now — M1 stability and device truth
@@ -200,11 +208,15 @@ beta.39 published, all six jobs read individually.
 ## Known issues (honest, current)
 
 - **No physical playtest of any build.** No child has been observed playing.
-- **No human has listened to the 749 clips.** The 63 net-new Library lines are
-  the newest bytes: 27 page questions, 28 success lines, the instruction and
-  hint, two sight words, the travel line, two corrections and a call-site line
-  (three re-baked choice prompts and four repaired bare-letter successes replace
-  old files). They need the user's ear for **ck, ss, ff, ch, th, ng**, the sight
+- **No human has listened to the 767 clips.** The 18 net-new Sun Clock lines
+  are the newest bytes (three round asks, three hints, three successes, the
+  instruction, hint, wrong line, final success, replay invitation, practice
+  success and Sunstone discovery). The first listening checks are the Sun
+  Clock's **sunrise**, **midday** and **sunset** lines. Then the 63 Library
+  lines: 27 page questions, 28 success lines, the instruction and hint, two
+  sight words, the travel line, two corrections and a call-site line (three
+  re-baked choice prompts and four repaired bare-letter successes replace old
+  files). They need the user's ear for **ck, ss, ff, ch, th, ng**, the sight
   words and the number phrasing. Then the 14 B-14 lines, the four guided-title lines
   (`title-walk`, `title-look`, `title-zap`, `title-play`), the B-13 lines, the
   B-17 lines, the B-16 payment lines, the B-10 market prices, the Counting Cairn

@@ -12,6 +12,22 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Unreleased
+
+**The Sun Clock.**
+
+- A carved sundial now stands in Sunbeam Meadow, facing the landing path. Pip
+  names **sunrise**, **midday** and **sunset**; hold the spark on the golden
+  handle and sweep the shadow to the sun being asked for. There is no timer and
+  no way to lose a turn: stop halfway, walk away or miss the sun and the hint
+  comes back.
+- Finding all three suns opens a sun gate beside the dial onto a sunlit terrace.
+  The **Sunstone** there is the discovery, and the completed clock pays the
+  existing **8 sparkles** once. The terrace stays open, and the clock can be
+  played again for the joy of it without paying a second reward.
+- The new **Time** strand joins the grown-up corner's six per-subject records;
+  old saves gain it automatically.
+
 ## 0.1.5-beta.47 — 1 December 2026
 
 **The Storykeeper's Library.**

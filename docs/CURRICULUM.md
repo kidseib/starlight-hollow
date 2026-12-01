@@ -102,7 +102,9 @@ valid, and each must change something in the world when solved.
 
 ## Adaptive difficulty
 
-Per subject, never global (`src/game/progress.js`). The level may change:
+Per subject, never global (`src/game/progress.js`). The six records are letters,
+words, numbers, patterns, memory and time; `time` arrives with a default for old
+saves. The level may change:
 
 - how many misses before a wrong choice fades (1 / 2 / 3),
 - how soon a hint arrives (1.9 / 2.7 / 3.6 s),

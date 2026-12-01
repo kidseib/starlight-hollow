@@ -6,7 +6,9 @@ status on GitHub; older notes describe what was true when they were written.
 
 ## Where the project stands
 
+- **Current working tree: B-15, the Sun Clock, is implemented and verified locally; it has not been published yet.** 270 tests, production build and bundle budget pass. The browser completed the first solve (sunrise → midday → sunset), opened the gate, paid the existing **8 sparkles** once, showed the terrace Sunstone, and completed a full practice loop without a second reward. The release pipeline is the remaining step; see `docs/iterations/58-sun-clock.md`.
 - **Latest published release: [0.1.5-beta.47](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.47)** — run 46568921100; **all six jobs, including publish, were read individually as success**. Target commit `758add40c41ec43d16e06d5017788e136da49819`; published 2026-12-01T04:39:56Z, exactly one prerelease, tag list checked. Local title frame **758**, play frame **754**, Library front **119** calls at 640×360; 262 tests locally and the CI full suite, sentence coverage, build and budget all passed. **749 clips**; JS **1,216,779 B raw / 323,483 B gzip** in the APK and 1,216,778 B / 323,481 B in the Windows asar, against the measured 1,254,400 B raw / 329,728 B gzip ceilings (37,621 B / 6,245 B APK headroom; 37,622 B / 6,247 B Windows). Voice bytes 9,583,883 B APK / 9,581,242 B Windows against 9,961,472 B. Clean downloads, hashes, beta.46 control and marker counts: `docs/iterations/57-curriculum-breadth.md`. Previous: beta.46 (run 46543701930, target `7ebbb716`, 686 clips, 1,191,359 B APK JS).
+- **B-15 is implemented (beta.48 pending).** The Sun Clock is the one documented hub world-puzzle exception. `src/game/sundial.js` holds the pure rules and lines, `buildSundial` in `src/world/puzzleArt.js` holds the dial, shadow, sun gate and terrace, and `game.js` binds the existing held-zap path to the one golden handle. Sunrise, midday and sunset are three forgiving rounds; the dial faces the landing path and the gate sits beside it. Solving saves `meadow-sundial`, pays **8 sparkles** once, opens the gate and speaks the **Sunstone** discovery; replay is practice-only. `time` is the sixth adaptive subject and old saves default it. Browser checks covered the approach, instruction bubble, first solve, gate open, saved reload and a full replay loop; see `docs/iterations/58-sun-clock.md`.
 - **B-18 is closed in beta.47.** The Storykeeper's Tree (beta.46) and The Storykeeper's Library (beta.47) together teach every set 4–7 grapheme once — **e, u, r, b, f, l, ck, ss, ff, j, v, w, y, z, ch, th, ng** in the Library, plus **h, ll, x, sh** at the Tree — all eight sight words **the, and, I, to, go, see, my, you** as whole printed words, four bonds to
 twenty (10+10, 12+8, 9+11, 15+5) and three place-value pages (14, 12, 17). The Library is 27 pages in three nine-page books; every page is fully voiced, a wrong stone keeps every lantern and never dims the answer, progress saves per page, and the four-input aim path completed all 27 pages. `lesson.js`, `words-story`, `words-library`, `storyRound`/`storyComplete`, `libraryRound`/`libraryComplete`, `buildStoryTree` and `tests/story-library.test.js` are the code; `docs/iterations/57-curriculum-breadth.md` records the playtests and the measured Library front frame (119 calls at 640×360, 120 at 800×450). The cloud browser cannot rasterise canvas text, so the Library screenshot does not show the stone glyphs; that needs a hardware/child pass.
 - **B-14 is closed**: The Sky Writer on the Pattern Peaks sky shelf is a two-letter air-trace. A painted slate demonstrates capital **L** (start at the top, straight down, then across to the right), then capital **T** (across the top first, then down the middle). The child holds the existing zap trigger and follows the glowing path with the reticle, lifting between strokes. A wrong-direction start, backwards drag or off-path wobble never removes earned progress, never counts a miss and never costs a sparkle; it only brings the spoken hint back. A partial stroke resumes after a pause or walk away, and the second letter is only offered after the first is written. `trace.js`, `_beginTrace`/`_updateTrace`/`_demoTrace`/`_finishTraceLetter`, `buildTraceSheet`/`buildTraceWriter`, `Input.traceHeld`, `traceMark`/`traceSlip` and ten tests in `tests/air-trace.test.js` are the code.
@@ -73,7 +75,7 @@ twenty (10+10, 12+8, 9+11, 15+5) and three place-value pages (14, 12, 17). The L
   moving box). Neither run created a tag or release; each version-only commit was
   reverted and the fix landed. Run 46382423202 passed all six jobs and published
   beta.38. Nothing was deleted or retagged.
-- **The game is voiced end to end**: **749 clips**, baked offline by Kokoro-82M.
+- **The game is voiced end to end**: **767 clips in the beta.48 working tree** (749 shipped in beta.47), baked offline by Kokoro-82M.
   Script compiled by `scripts/voice-script.mjs`, call-site sentences by
   `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
   `am_michael`, Momo `af_bella`, creatures `am_puck`. The local bake's families
@@ -84,12 +86,14 @@ twenty (10+10, 12+8, 9+11, 15+5) and three place-value pages (14, 12, 17). The L
   *fish*; the Counting Steps and The Twenty Steps raise crossings for 1–5 and
   16–20; the Twin Spouts skip-count 2/4/6/8/10; the Crate Ferry counts in
   fives; **the Counting Cairn** (`falls-cairn`, kind `next`,
-  `mechanism: 'number-cairn'`) says a number and asks for the stone with the
-  number that comes next, fifteen to twenty. Fifteen world challenges, six of
-  them in the falls.
+  `  mechanism: 'number-cairn'`) says a number and asks for the stone with the
+  number that comes next, fifteen to twenty. **Twenty world challenges** now
+  exist: six in the falls, five in the words wood, three in the peaks, two each
+  in the grove and cove, one in Lantern Hollow, plus the Sun Clock as the one
+  documented meadow hub exception.
 - Saves: writes are read back and verified, a failed write is repaired from the
   last checkpoint, and a grown-up can export/restore the adventure as one code.
-- Tests: **262 passing**. Build: passes. The local beta.47 build carries
+- Tests: **270 passing**. Build: passes. The local beta.47 build carries
   **1,216,783 B JS raw / 323,559 B gzip** against the measured 1,225 kB /
   322 kB (1,254,400 / 329,728 B) ceilings; CSS is 35,453 B raw / 8,962 B gzip
   against 61,440 / 20,480; the 749-clip voice library declares **9,583,463 B**
@@ -141,22 +145,24 @@ stopped at the bundle-budget gate after baking the new lines, and beta.35 was th
 release that followed the fix. beta.41 was cancelled before publish when browser
 play exposed the second-purchase coin reset; beta.42 carries the fix.
 
-## Next concrete action: B-15, the sun clock
+## Next concrete action: publish and verify beta.48
 
-B-18 closed in beta.47: `docs/CURRICULUM.md` is fully covered by the Tree and
-Library. The next unresolved development task is **B-15, a sun clock and time
-activities** (M). Build a sundial the child can read and set: Pip names a time of
-day — sunrise, midday, sunset — and the child turns the shadow to match it; a
-gate opens at the spoken time. It must be a world verb, not a text clock, and it
-must work on all four input paths with one baked clip per utterance. This is the
-first item under “Now” in `ROADMAP.md` and the B-15 row in `docs/BACKLOG.md`.
+B-15 is implemented in this working tree; the next action is the normal release
+pipeline: commit the source and docs, let `release.yml` decide **0.1.5-beta.48**,
+build the web/Windows/Android assets with the full 767-clip bake, read every job
+individually, download both assets, verify `SHA256SUMS`, unpack and compare the
+APK/Windows clip and marker counts with beta.47, then append exactly one DEVLOG
+entry. Do not hand-edit the version.
 
-B-18's only unproven acceptance is a child playing the 27 Library pages with
+B-15's only unproven acceptance is a child turning the shadow with captions off
+and no reading; the browser path is not a child session. B-18's only unproven acceptance is a child playing the 27 Library pages with
 captions off and no reading. B-07 and B-08 child-comprehension acceptance still
 need a child, and B-13/B-14/B-16/B-17 each need that same child pass. A listening
-pass starts with beta.47's 63 new Library clips — **ck, ss, ff, ch, th, ng**, the
-six sight words and the number phrasing — then beta.46's 31 story lines, the
-B-14 lines and the four title lines.
+pass starts with the 18 new Sun Clock lines — the three **sunrise / midday /
+sunset** asks, their hints and successes, the final success, replay invitation,
+practice success and Sunstone discovery — then beta.47's 63 Library clips
+(**ck, ss, ff, ch, th, ng**, the six sight words and the number phrasing), then
+beta.46's 31 story lines, the B-14 lines and the four title lines.
 
 The physical playtest still comes before device-only tuning (B-06). Controller
 and touchscreen paths were driven through real browser events but still have no
@@ -181,7 +187,7 @@ linear backoff; beta.46 verified on attempt 1.
   clean checkout it fails with “no bundle”. Build, then check.
 - **Voice cache**: the key hashes `src/dialogue.js`, `src/voice-lines.js`,
   `src/content.js`, `src/game/*.js`, the two voice scripts — any gate change
-  rebakes all 749 clips. beta.47 bakes three copies independently (tests, APK,
+  rebakes all 767 clips. beta.48 bakes three copies independently (tests, APK,
   Windows), roughly 53 minutes per OS. The Linux cache is restored by Linux
   jobs; the Windows cache is not cross-OS, so Windows still bakes its own copy.
   The manifest ships no sentence text (hash only).

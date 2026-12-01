@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { glyphTexture, makeSprite } from './textures.js';
 import { traceGuide, tracePointAt } from '../game/trace.js';
+import { SUNDIAL_GATE_SIDE, SUNDIAL_MARKS, SUNDIAL_POCKET } from '../game/sundial.js';
 import { mergeStatic } from './staticMerge.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32, lerp, smoothstep } from '../engine/utils.js';
@@ -2778,6 +2779,390 @@ function buildRhythmGlade(island, def, accent) {
  * answer stones keep their places, so the child learns where the choices are
  * even though the letters, words and numbers on them change.
  */
+function buildSundial(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const staticGroup = new THREE.Group();
+  base.add(staticGroup);
+  // The terrace lives beside the dial so the sun gate is visible from the
+  // landing path instead of being hidden directly behind the face.
+  const terraceStatic = new THREE.Group();
+  terraceStatic.position.set(SUNDIAL_GATE_SIDE, 0, 0);
+  base.add(terraceStatic);
+  const stone = mat(0x8b87aa);
+  const stoneDark = mat(0x6b668a);
+  const stoneWarm = mat(0xb3a486, { rough: 0.82 });
+  const gold = mat(0xffd27a, { rough: 0.42, emissive: 0xffb84a, emissiveIntensity: 0.2 });
+  const cream = mat(0xfff0c7, { rough: 0.55, emissive: 0xffd27a, emissiveIntensity: 0.08 });
+  const leaf = mat(0x6ec36c, { rough: 0.95 });
+  const leafAlt = mat(0x8fe08a, { rough: 0.95 });
+
+  // A low paved ring, not a platform the child has to climb. The dial itself
+  // stands at eye height, and the path arrives from the landing meadow.
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(4.55, 4.8, 0.13, 18), stoneDark);
+  deck.position.y = 0.065;
+  staticGroup.add(deck);
+  const deckRing = new THREE.Mesh(
+    new THREE.TorusGeometry(3.82, 0.055, 6, 36),
+    mat(0xffd27a, { rough: 0.45, emissive: 0xffb84a, emissiveIntensity: 0.28 }),
+  );
+  deckRing.rotation.x = Math.PI / 2;
+  deckRing.position.y = 0.15;
+  staticGroup.add(deckRing);
+  for (let i = 0; i < 12; i += 1) {
+    const a = (i / 12) * Math.PI * 2;
+    const chip = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), mat(i % 2 ? 0x77739a : 0xa39ec0));
+    chip.position.set(Math.cos(a) * 4.62, 0.11, Math.sin(a) * 4.62);
+    chip.scale.set(1, 0.45, 1);
+    staticGroup.add(chip);
+  }
+
+  // The plinth and the big carved dial. The face is dark slate so the golden
+  // shadow reads from the approach, and the three sun medallions sit on a
+  // shallow arc: low left, high centre, low right.
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.92, 1.4, 7), stone);
+  plinth.position.set(0, 1.0, 0);
+  staticGroup.add(plinth);
+  const plinthFoot = new THREE.Mesh(new THREE.DodecahedronGeometry(0.92, 0), stoneDark);
+  plinthFoot.position.set(0, 0.34, 0);
+  plinthFoot.scale.set(1.35, 0.55, 1.1);
+  staticGroup.add(plinthFoot);
+  const plinthCollar = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.09, 6, 20), gold);
+  plinthCollar.rotation.x = Math.PI / 2;
+  plinthCollar.position.set(0, 1.62, 0);
+  staticGroup.add(plinthCollar);
+
+  const dial = new THREE.Group();
+  dial.position.set(0, 3.18, 0.26);
+  base.add(dial);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(2.02, 36), mat(0x303b5d, { rough: 0.62 }));
+  face.position.z = 0.01;
+  dial.add(face);
+  const faceRim = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.11, 7, 40), stoneWarm);
+  faceRim.position.z = 0.04;
+  dial.add(faceRim);
+  const faceInner = new THREE.Mesh(new THREE.TorusGeometry(1.88, 0.035, 6, 36), gold);
+  faceInner.position.z = 0.07;
+  dial.add(faceInner);
+
+  const marks = [];
+  for (const [index, mark] of SUNDIAL_MARKS.entries()) {
+    const holder = new THREE.Group();
+    holder.position.set(Math.sin(mark.angle) * 1.46, Math.cos(mark.angle) * 1.46, 0.20);
+    dial.add(holder);
+    const plate = new THREE.Mesh(new THREE.CircleGeometry(0.42, 22), mat(0x596482, { rough: 0.8 }));
+    holder.add(plate);
+    const iconMat = new THREE.MeshBasicMaterial({
+      map: glyphTexture({ kind: 'picture', picture: 'sun' }),
+      transparent: true,
+      depthWrite: false,
+    });
+    const icon = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72), iconMat);
+    icon.position.z = 0.035;
+    holder.add(icon);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.035, 6, 24), mat(mark.colour, { rough: 0.3, emissive: mark.colour, emissiveIntensity: 0.35 }));
+    // The ring dims for the two suns that are not being asked for. Standard
+    // material opacity only reads when the material is transparent.
+    ring.material.transparent = true;
+    ring.position.z = 0.055;
+    holder.add(ring);
+    // Sunrise and sunset sit on a painted horizon; midday has a crown of light.
+    if (mark.id !== 'midday') {
+      const horizon = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.045, 0.045), mat(0x303b5d));
+      horizon.position.set(0, -0.30, 0.08);
+      holder.add(horizon);
+    }
+    const glow = makeSprite(mark.colour, 1.2, 0.12);
+    glow.position.z = 0.08;
+    holder.add(glow);
+    marks.push({ index, holder, iconMat, ring, glow, mark });
+  }
+
+  const shadowPivot = new THREE.Group();
+  shadowPivot.position.set(0, 3.18, 0.42);
+  base.add(shadowPivot);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    color: 0x2a2440,
+    transparent: true,
+    opacity: 0.78,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 1.45), shadowMat);
+  shadow.geometry.translate(0, 0.725, 0);
+  shadowPivot.add(shadow);
+  const shadowEdge = new THREE.Mesh(new THREE.PlaneGeometry(0.035, 1.45), mat(0xffd27a, { rough: 0.4, emissive: 0xffb84a, emissiveIntensity: 0.6 }));
+  shadowEdge.geometry.translate(0, 0.725, 0.006);
+  shadowPivot.add(shadowEdge);
+  const shadowTip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), gold);
+  shadowTip.position.y = 1.26;
+  shadowPivot.add(shadowTip);
+
+  // The golden grab handle is the aim target. It is deliberately large: a
+  // child points at the centre of the dial, holds, and sweeps the shadow.
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.055, 7, 24), gold);
+  handle.position.set(0, 3.18, 0.57);
+  base.add(handle);
+  const handleCore = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), cream);
+  handleCore.position.set(0, 3.18, 0.58);
+  base.add(handleCore);
+  const handleGlow = makeSprite(0xffd27a, 1.1, 0.16);
+  handleGlow.position.set(0, 3.18, 0.62);
+  base.add(handleGlow);
+
+  // The sun above the dial is the landmark seen from the landing path.
+  const sunGroup = new THREE.Group();
+  sunGroup.position.set(0, 5.55, -0.2);
+  base.add(sunGroup);
+  const sunCore = new THREE.Mesh(
+    new THREE.SphereGeometry(0.50, 16, 12),
+    mat(0xffdf7a, { rough: 0.3, emissive: 0xffb84a, emissiveIntensity: 1.1 }),
+  );
+  sunGroup.add(sunCore);
+  const sunHalo = makeSprite(0xffd27a, 3.2, 0.08);
+  sunGroup.add(sunHalo);
+  for (let i = 0; i < 10; i += 1) {
+    const a = (i / 10) * Math.PI * 2;
+    const ray = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.42, 4), gold);
+    ray.position.set(Math.cos(a) * 0.82, Math.sin(a) * 0.82, 0);
+    ray.rotation.z = -a - Math.PI / 2;
+    sunGroup.add(ray);
+  }
+
+  // The physical sun gate and the terrace behind it. The hedge wraps the
+  // terrace, so a child can see the discovery through the gate but cannot walk
+  // around it until the three suns are found.
+  const gateZ = -3.15;
+  const gate = new THREE.Group();
+  gate.position.set(SUNDIAL_GATE_SIDE, 0, gateZ);
+  base.add(gate);
+  for (const side of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.42, 4.25, 7), stone);
+    post.position.set(side * 2.5, 2.12, gateZ);
+    terraceStatic.add(post);
+    const finial = new THREE.Mesh(new THREE.DodecahedronGeometry(0.34, 0), gold);
+    finial.position.set(side * 2.5, 4.3, gateZ);
+    terraceStatic.add(finial);
+  }
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.32, 0.46), stoneWarm);
+  lintel.position.set(0, 4.05, gateZ);
+  terraceStatic.add(lintel);
+  const lintelSun = new THREE.Mesh(new THREE.CircleGeometry(0.3, 18), gold);
+  lintelSun.position.set(0, 4.08, gateZ + 0.26);
+  terraceStatic.add(lintelSun);
+  const gateVeil = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.55, 3.6),
+    new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }),
+  );
+  gateVeil.position.set(0, 1.9, 0.02);
+  gate.add(gateVeil);
+  const gateDoors = [];
+  for (const side of [-1, 1]) {
+    const pivot = new THREE.Group();
+    pivot.position.set(side * 2.05, 0, 0);
+    gate.add(pivot);
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(2.0, 3.55, 0.16), mat(0x6b5372, { rough: 0.78 }));
+    panel.position.set(-side * 1.0, 1.82, 0);
+    pivot.add(panel);
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(0.06, 3.2, 0.04), gold);
+    seam.position.set(-side * 0.98, 1.8, 0.1);
+    pivot.add(seam);
+    gateDoors.push({ pivot, side });
+  }
+  // The sunlit terrace is a low circular deck with a sunstone on a pedestal.
+  const terraceZ = -7.0;
+  const terrace = new THREE.Mesh(new THREE.CylinderGeometry(4.7, 4.95, 0.12, 22), stoneWarm);
+  terrace.position.set(0, 0.06, terraceZ);
+  terraceStatic.add(terrace);
+  const terraceRing = new THREE.Mesh(new THREE.TorusGeometry(4.42, 0.055, 6, 36), gold);
+  terraceRing.rotation.x = Math.PI / 2;
+  terraceRing.position.set(0, 0.14, terraceZ);
+  terraceStatic.add(terraceRing);
+  for (let i = 0; i < 11; i += 1) {
+    const a = (i / 11) * Math.PI * 2;
+    const x = Math.cos(a) * 5.35;
+    const z = terraceZ + Math.sin(a) * 5.35;
+    if (z > -3.5) continue;
+    const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.58 + (i % 3) * 0.12, 0), i % 2 ? leaf : leafAlt);
+    bush.position.set(x, 0.55, z);
+    bush.scale.set(1.2, 0.9, 1.1);
+    terraceStatic.add(bush);
+  }
+  for (let i = 0; i < 5; i += 1) {
+    const x = (i - 2) * 1.05;
+    const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.58, 0.08, 7), stoneDark);
+    slab.position.set(x, 0.05, terraceZ + 2.85 + Math.abs(i - 2) * 0.18);
+    slab.rotation.y = i * 0.4;
+    terraceStatic.add(slab);
+  }
+  const sunstonePedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.7, 1.1, 7), stone);
+  sunstonePedestal.position.set(0, 0.55, terraceZ - 1.25);
+  terraceStatic.add(sunstonePedestal);
+  const sunstone = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.52, 0),
+    mat(0xffd166, { rough: 0.18, emissive: 0xffb84a, emissiveIntensity: 0.85 }),
+  );
+  sunstone.position.set(SUNDIAL_GATE_SIDE, 1.55, terraceZ - 1.25);
+  base.add(sunstone);
+  const sunstoneGlow = makeSprite(0xffd27a, 2.4, 0.12);
+  sunstoneGlow.position.copy(sunstone.position);
+  base.add(sunstoneGlow);
+  for (let i = 0; i < 8; i += 1) {
+    const a = (i / 8) * Math.PI * 2 + 0.35;
+    const x = Math.cos(a) * (2.7 + (i % 2) * 0.35);
+    const z = terraceZ + Math.sin(a) * (2.7 + (i % 2) * 0.35);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.8, 5), leaf);
+    stem.position.set(x, 0.44, z);
+    terraceStatic.add(stem);
+    const bloom = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), i % 2 ? gold : cream);
+    bloom.scale.set(1, 0.7, 1);
+    bloom.position.set(x, 0.9, z);
+    terraceStatic.add(bloom);
+  }
+  mergeStatic(terraceStatic, { tag: 'sun-terrace-static' });
+
+  // An invisible, generous face for the reticle. It is a plane at the dial's
+  // front, so the same mouse, touch, keyboard and controller ray drives it.
+  const hitPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.5, 4.5),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }),
+  );
+  hitPlane.position.set(0, 3.18, 0.58);
+  base.add(hitPlane);
+
+  mergeStatic(staticGroup, { tag: 'sun-clock-static' });
+
+  let angle = SUNDIAL_MARKS[0].angle;
+  let roundIndex = 0;
+  let gateT = 0;
+  let gateTarget = 0;
+  let opened = false;
+  let ready = false;
+  const raycaster = new THREE.Raycaster();
+  const _point = new THREE.Vector3();
+
+  const applyGate = (t) => {
+    gateDoors[0].pivot.rotation.y = -t * 1.35;
+    gateDoors[1].pivot.rotation.y = t * 1.35;
+    gateVeil.material.opacity = 0.22 * (1 - t);
+    gateVeil.visible = t < 0.98;
+    sunstoneGlow.material.opacity = 0.12 + t * 0.34;
+    sunstone.scale.setScalar(0.82 + t * 0.18);
+  };
+
+  const mechanism = {
+    group: root,
+    setRound(index) {
+      roundIndex = Math.max(0, Math.min(marks.length - 1, Number(index) || 0));
+      for (const item of marks) {
+        const active = item.index === roundIndex;
+        item.iconMat.opacity = active ? 1 : 0.55;
+        item.ring.material.opacity = active ? 0.95 : 0.42;
+        item.glow.material.opacity = active ? 0.28 : 0.08;
+      }
+    },
+    setShadow(next) {
+      if (!Number.isFinite(Number(next))) return;
+      angle = Math.max(-1.28, Math.min(1.28, Number(next)));
+      shadowPivot.rotation.z = -angle;
+      const near = Math.abs(angle - (marks[roundIndex]?.mark.angle ?? 0)) < 0.22;
+      shadowMat.opacity = near ? 0.95 : 0.72;
+      shadowEdge.material.emissiveIntensity = near ? 1.2 : 0.55;
+      shadowTip.material.emissiveIntensity = near ? 1.2 : 0.45;
+    },
+    dialPoint(camera) {
+      if (!camera) return null;
+      raycaster.setFromCamera({ x: 0, y: 0 }, camera);
+      const hit = raycaster.intersectObject(hitPlane, false)[0];
+      if (!hit) return null;
+      const local = hitPlane.worldToLocal(hit.point.clone());
+      if (Math.hypot(local.x, local.y) > 2.2) return null;
+      return { x: local.x / 1.95, y: local.y / 1.95 };
+    },
+    open(animate = true) {
+      opened = true;
+      gateTarget = 1;
+      if (!animate) {
+        gateT = 1;
+        applyGate(1);
+      }
+    },
+    blockPlayer(pos) {
+      if (opened) return null;
+      const cx = island.zone.origin.x + SUNDIAL_POCKET.x;
+      const cz = island.zone.origin.z + SUNDIAL_POCKET.z;
+      const dx = pos.x - cx;
+      const dz = pos.z - cz;
+      const d = Math.hypot(dx, dz);
+      if (d >= SUNDIAL_POCKET.r) return null;
+      const safe = SUNDIAL_POCKET.r + 0.15;
+      return { x: cx + (dx / (d || 1)) * safe, z: cz + (dz / (d || 1)) * safe };
+    },
+    update(dt, time, camera, calm) {
+      if (gateT !== gateTarget) {
+        gateT = calm ? gateTarget : Math.min(gateTarget, gateT + dt / 1.15);
+        applyGate(gateT);
+      }
+      handleGlow.material.opacity = ready ? 0.22 + Math.sin(time * 2.4) * 0.09 : 0.05;
+      handle.scale.setScalar(ready ? 1.05 + Math.sin(time * 2.4) * 0.025 : 1);
+      sunHalo.material.opacity = calm ? 0.15 : 0.15 + Math.sin(time * 1.2) * 0.035;
+      sunGroup.rotation.z = calm ? 0 : Math.sin(time * 0.35) * 0.04;
+      for (const item of marks) {
+        const active = item.index === roundIndex;
+        item.glow.material.opacity = active ? 0.24 + (calm ? 0 : Math.sin(time * 2.1 + item.index) * 0.06) : 0.06;
+      }
+      if (opened) {
+        sunstone.rotation.y += dt * (calm ? 0 : 0.6);
+        sunstoneGlow.material.opacity = 0.34 + (calm ? 0 : Math.sin(time * 1.4) * 0.08);
+      }
+    },
+    _setReady(on) { ready = !!on; },
+  };
+
+  const dialHandle = {
+    id: 'dial',
+    group: base,
+    state: 'sleep',
+    setState(next) {
+      this.state = next;
+      if (next === 'active' || next === 'correct') mechanism._setReady(true);
+      if (next === 'sleep') mechanism._setReady(false);
+    },
+    setGlyph() {},
+    worldPoint(out = new THREE.Vector3()) {
+      base.updateWorldMatrix(true, false);
+      _point.set(0, 3.18, 0.58);
+      base.localToWorld(_point);
+      return out.copy(_point);
+    },
+    update() {},
+  };
+
+  mechanism.setRound(0);
+  mechanism.setShadow(angle);
+  return {
+    group: root,
+    handle: dialHandle,
+    marks,
+    update: mechanism.update,
+    open: mechanism.open,
+    blockPlayer: mechanism.blockPlayer,
+    dialPoint: mechanism.dialPoint,
+    setShadow: mechanism.setShadow,
+    setRound: mechanism.setRound,
+    setReady: mechanism._setReady,
+    sunstonePoint(out = new THREE.Vector3()) {
+      base.updateWorldMatrix(true, false);
+      return sunstone.getWorldPosition(out);
+    },
+  };
+}
+
 function buildStoryTree(island, def, accent) {
   const root = new THREE.Group();
   const gy = island.heightAtLocal(def.at.x, def.at.z);
@@ -3098,6 +3483,7 @@ export function buildPuzzleSite(island, def) {
   else if (def.kind === 'rhythm') mechanism = buildRhythmGlade(island, def, accent);
   else if (def.kind === 'trace') mechanism = buildTraceWriter(island, def, accent);
   else if (def.kind === 'lesson') mechanism = buildStoryTree(island, def, accent);
+  else if (def.kind === 'sundial') mechanism = buildSundial(island, def, accent);
   else if (def.kind === 'groups') mechanism = buildCrateFerry(island, def, accent);
   // The counting cairn is the choose gate: the crossings raise a run of stones,
   // this one asks which number comes after the one Pip says.
@@ -3110,14 +3496,20 @@ export function buildPuzzleSite(island, def) {
   site.add(mechanism.group);
 
   const choices = [];
-  for (const choice of def.choices) {
-    const stone = buildChoiceStone(choice, accent, def.kind === 'lesson');
-    const y = island.heightAtLocal(choice.at.x, choice.at.z);
-    stone.group.position.set(choice.at.x, y, choice.at.z);
-    stone.baseY = y;
-    stone.slotPosition = stone.group.position.clone();
-    site.add(stone.group);
-    choices.push(stone);
+  if (def.kind === 'sundial') {
+    // The dial itself is the aim target. Its handle is already part of the
+    // mechanism, so there is no answer row and no separate standing stone.
+    if (mechanism.handle) choices.push(mechanism.handle);
+  } else {
+    for (const choice of def.choices) {
+      const stone = buildChoiceStone(choice, accent, def.kind === 'lesson');
+      const y = island.heightAtLocal(choice.at.x, choice.at.z);
+      stone.group.position.set(choice.at.x, y, choice.at.z);
+      stone.baseY = y;
+      stone.slotPosition = stone.group.position.clone();
+      site.add(stone.group);
+      choices.push(stone);
+    }
   }
 
   // The trace slate is the standing stone's face, redrawn as an interactive
@@ -3195,6 +3587,15 @@ export function buildPuzzleSite(island, def) {
     pulseBeat(index) {
       if (mechanism.pulseBeat) mechanism.pulseBeat(index);
     },
+    setShadow(angle) {
+      mechanism.setShadow?.(angle);
+    },
+    dialPoint(camera) {
+      return mechanism.dialPoint?.(camera) ?? null;
+    },
+    sunstonePoint() {
+      return mechanism.sunstonePoint?.() ?? null;
+    },
     /** Where the reticle hits the writing slate, in the slate's normalized
      *  contract space [-1, 1]. Null means the reticle is off the slate. */
     tracePoint(camera) {
@@ -3217,7 +3618,13 @@ export function buildPuzzleSite(island, def) {
       if (nextSolved) {
         mechanism.open(animate);
         traceArt?.setSolved();
-        for (const stone of choices) if (stone.state !== 'correct') stone.setState('correct');
+        for (const stone of choices) {
+          // The Sun Clock stays live after its gate opens so the three suns can
+          // be played again. The solve is already saved; replay never pays a
+          // second reward.
+          if (def.kind === 'sundial' && def.replayable) stone.setState('active');
+          else if (stone.state !== 'correct') stone.setState('correct');
+        }
       }
     },
     update(dt, time, camera, calm, player) {

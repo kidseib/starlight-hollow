@@ -57,6 +57,10 @@ import {
   rhythmComplete, rhythmRound, rhythmRoundComplete, rhythmStep,
 } from './rhythm.js';
 import { createTraceState, traceRelease, traceSample } from './trace.js';
+import {
+  shadowAngleFromPoint, sundialRound, sundialSeat,
+  SUNDIAL_AT, SUNDIAL_DWELL, SUNDIAL_ID, SUNDIAL_POCKET,
+} from './sundial.js';
 import { HubGrowth } from '../world/growth.js';
 import { Garden } from '../world/garden.js';
 import { grottoLoot, GROTTO, growthChange } from './hubBloom.js';
@@ -168,6 +172,10 @@ export class Game {
     // binds it to the slate, its demonstration and the current reticle sample.
     this.trace = null;
     this.traceDemo = null;
+    // B-15: the live Sun Clock turn. The rules stay in `sundial.js`; this binds
+    // the held reticle to the dial and the current spoken sun.
+    this.sundial = null;
+    this._sunstoneTold = false;
     this._gateTold = new Set();
     this._gateTick = 0;
     this.aimGate = null;
@@ -306,6 +314,10 @@ export class Game {
         // Pip's garden needs a clear pocket, but a child must be able to walk right
         // up to the bed and aim without feeling pushed away.
         blockers.push({ x: GARDEN.x, z: GARDEN.z, r: 2.2 });
+        // B-15: the Sun Clock and its terrace are a deliberate hub pocket. Keep
+        // scatter and trees clear of the dial approach and the gate.
+        blockers.push({ x: SUNDIAL_AT.x, z: SUNDIAL_AT.z, r: 4.2 });
+        blockers.push({ x: SUNDIAL_POCKET.x, z: SUNDIAL_POCKET.z, r: SUNDIAL_POCKET.r });
       }
       if (zone.id === MARKET.zone) blockers.push({ x: MARKET.x, z: MARKET.z, r: 4.6 });
 
@@ -598,6 +610,7 @@ export class Game {
     if (this.state !== 'play') return;
     this._stopSuck();
     this._clearTrace();
+    this._clearSundial();
     this.flushProgress();
     this.state = 'paused';
     this.input.enabled = false;
@@ -1209,6 +1222,7 @@ export class Game {
     this.transitioning = true;
     this.hud.hideBubble();
     this._clearTrace();
+    this._clearSundial();
     this.audio.portal();
     this.voice.stop();
     await this.hud.fade(true);
@@ -1505,7 +1519,7 @@ export class Game {
     if (!bestPad && !this.aimHook && !this.aimCreature && !this.aimShop && !this.aimGift) {
       let puzzleAngle = 0.22;
       for (const def of puzzlesInZone(this.currentZoneId)) {
-        if (this.solvedPuzzles.has(def.id)) continue;
+        if (this.solvedPuzzles.has(def.id) && !def.replayable) continue;
         if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0) continue;
         const site = this.puzzleSites.get(def.id);
         if (!site) continue;
@@ -1856,10 +1870,19 @@ export class Game {
   _fire() {
     if (this.transitioning) return;
     if (this.tool === 'whisk') return;
+    // Once a Sun Clock turn has begun, the held trigger keeps turning it even
+    // after the reticle has swept away from the handle. A press elsewhere does
+    // not fire a stray bolt or restart the round.
+    if (this.sundial) return;
     // B-14: holding the zap trigger on the Sky Writer is a pen, not a bolt.
     // Nothing is answered by the first press; the trace begins on this frame.
     if (this.aimPuzzle?.def.kind === 'trace') {
       this._beginTrace(this.aimPuzzle.def, this.aimPuzzle.site);
+      return;
+    }
+    // B-15: the held trigger grabs the Sun Clock's handle instead of firing.
+    if (this.aimPuzzle?.def.kind === 'sundial') {
+      this._beginSundial(this.aimPuzzle.def, this.aimPuzzle.site);
       return;
     }
     if (this.aimHook) {
@@ -2249,7 +2272,9 @@ export class Game {
       if (!site) continue;
       site.update(dt, time, this.camera, calm, this.player.position);
       if (this.solvedPuzzles.has(def.id)) {
-        site.setReady(false);
+        // A solved Sun Clock keeps its handle live so the three suns can be
+        // played again; the gate is already open and no reward is paid twice.
+        site.setReady(!!def.replayable);
         continue;
       }
       // A shut curtain is a real barrier: its hedge ring/valves keep a child
@@ -2304,6 +2329,7 @@ export class Game {
     if (def.kind === 'rhythm') this._demoRhythm(def, site);
     if (def.kind === 'trace') this._demoTrace(def, site, 0);
     if (def.kind === 'lesson') this._firstLessonPage(def, site);
+    if (def.kind === 'sundial') site.setRound?.(0);
   }
 
   /**
@@ -2604,6 +2630,153 @@ export class Game {
   }
 
   /**
+   * B-15: grab the Sun Clock's handle. The same held zap trigger used by the
+   * Sky Writer turns the shadow; no new control is introduced. A solved clock
+   * is replayable, but its practice run never calls `_solvePuzzle` again.
+   */
+  _beginSundial(def, site) {
+    if (!def || !site || this.sundial?.def.id === def.id) return !!this.sundial;
+    const practice = this.solvedPuzzles.has(def.id);
+    const progress = practice ? 0 : Math.max(0, Math.min(def.rounds.length - 1, this.puzzleProgress.get(def.id) ?? 0));
+    const round = sundialRound(progress);
+    const start = round.angle > 0 ? round.angle - 1.15 : round.angle + 1.15;
+    this.sundial = { def, site, practice, progress, angle: start, dwell: 0, hold: 0, hintCooldown: 0 };
+    site.setRound?.(progress);
+    site.setShadow?.(start);
+    this.audio?.sunTurn?.(start);
+    const line = practice ? def.replay : round.line;
+    this.hud.showBubble(line, def.icon);
+    this.voice.say(line, { interrupt: true });
+    return true;
+  }
+
+  _updateSundial(dt) {
+    const s = this.sundial;
+    if (!s) return;
+    if (this.state !== 'play' || (this.solvedPuzzles.has(s.def.id) && !s.def.replayable)) {
+      this._clearSundial();
+      return;
+    }
+    const zone = this.currentData?.zone;
+    if (zone) {
+      const px = zone.origin.x + s.def.at.x;
+      const pz = zone.origin.z + s.def.at.z;
+      if (Math.hypot(this.player.position.x - px, this.player.position.z - pz) > 14) {
+        this._clearSundial();
+        return;
+      }
+    }
+    s.hintCooldown = Math.max(0, s.hintCooldown - dt);
+    if (!this.input.traceHeld) {
+      s.dwell = 0;
+      s.hold = 0;
+      return;
+    }
+    const point = s.site.dialPoint?.(this.camera);
+    if (!point) {
+      s.dwell = 0;
+      return;
+    }
+    const angle = shadowAngleFromPoint(point);
+    if (angle === null) return;
+    const previous = s.angle;
+    s.angle = angle;
+    s.site.setShadow?.(angle);
+    s.turnClock = Math.max(0, (s.turnClock ?? 0) - dt);
+    if (Math.abs(angle - previous) > 0.045 && s.turnClock <= 0) {
+      s.turnClock = 0.17;
+      this.audio?.sunTurn?.(angle);
+    }
+    const round = sundialRound(s.progress);
+    if (sundialSeat(angle, round.angle)) {
+      s.dwell += dt;
+      if (s.dwell >= SUNDIAL_DWELL) this._advanceSundial();
+      return;
+    }
+    s.dwell = 0;
+    s.hold += dt;
+    if (s.hold > 1.6 && s.hintCooldown <= 0) {
+      s.hintCooldown = 4;
+      this.audio?.sunTurn?.(angle);
+      this.hud.showBubble(round.hint, s.def.icon);
+      this.voice.say(round.hint, { interrupt: true });
+    }
+  }
+
+  _advanceSundial() {
+    const s = this.sundial;
+    if (!s) return;
+    const round = sundialRound(s.progress);
+    this.audio?.sunSeal?.();
+    this.fx?.burst(s.site.centerWorld(), { color: 0xffe6b0, count: 14, speed: 2.2, life: 0.8, size: 0.36 });
+    const next = s.progress + 1;
+    if (s.practice) {
+      s.dwell = 0;
+      s.hold = 0;
+      if (next >= s.def.rounds.length) {
+        s.progress = 0;
+        s.angle = sundialRound(0).angle + 1.15;
+        s.site.setRound?.(0);
+        s.site.setShadow?.(s.angle);
+        this.hud.showBubble(s.def.replaySuccess, s.def.icon);
+        this.voice.say(s.def.replaySuccess, { interrupt: true });
+        this.audio?.star?.();
+        return;
+      }
+      s.progress = next;
+      s.site.setRound?.(next);
+      this.hud.showBubble(round.success, s.def.icon);
+      this.voice.say(round.success, { interrupt: true });
+      this.timers.push({ t: 1.2, fn: () => {
+        if (this.sundial !== s) return;
+        const ask = sundialRound(s.progress);
+        this.hud.showBubble(ask.line, s.def.icon);
+        this.voice.say(ask.line, { interrupt: true });
+      } });
+      return;
+    }
+    if (next >= s.def.rounds.length) {
+      this._clearSundial();
+      this._solvePuzzle(s.def, s.site);
+      return;
+    }
+    s.progress = next;
+    s.dwell = 0;
+    s.hold = 0;
+    this.puzzleProgress.set(s.def.id, next);
+    s.site.setRound?.(next);
+    this.hud.showBubble(round.success, s.def.icon);
+    this.voice.say(round.success, { interrupt: true });
+    this.timers.push({ t: 1.2, fn: () => {
+      if (this.sundial !== s) return;
+      const ask = sundialRound(s.progress);
+      this.hud.showBubble(ask.line, s.def.icon);
+      this.voice.say(ask.line, { interrupt: true });
+    } });
+  }
+
+  _clearSundial() {
+    this.sundial = null;
+  }
+
+  /** The terrace reward is a place and a named thing, not another score. */
+  _updateSunstoneDiscovery() {
+    if (this._sunstoneTold || this.state !== 'play' || !this.solvedPuzzles.has(SUNDIAL_ID)) return;
+    const site = this.puzzleSites.get(SUNDIAL_ID);
+    const point = site?.sunstonePoint?.();
+    if (!point || point.distanceTo(this.player.position) > 3.2) return;
+    this._sunstoneTold = true;
+    const def = puzzlesInZone('meadow').find((p) => p.id === SUNDIAL_ID);
+    const line = def?.discovery;
+    if (!line) return;
+    this.hud.showBanner('The Sunstone', 'Warm from a whole day of sunshine', 3800);
+    this.hud.showBubble(line, '☀️');
+    this.voice.say(line, { interrupt: true });
+    this.audio?.star?.();
+    this.fx?.burst(point.clone().setY(point.y + 0.4), { color: 0xffe6b0, count: 22, speed: 2.6, life: 1.1, size: 0.45, gravity: -0.6 });
+  }
+
+  /**
    * The demonstration for a blending arch: the three sounds, one after
    * another, after Pip has finished the spoken instruction. Waiting on
    * `voice.busy` instead of a guessed duration means the demonstration never
@@ -2861,7 +3034,8 @@ export class Game {
     this.solvedPuzzles.add(def.id);
     site.applySolved(true, !reducedMotion());
     this.addSparkles(PUZZLE_SPARKLES, false);
-    this.audio.correct();
+    if (def.kind === 'sundial') this.audio.sunGate?.();
+    else this.audio.correct();
     this.companion?.celebrate();
     this.hud.showBanner(def.title, `${PUZZLE_SPARKLES} sparkles`, 3600);
     const line = successLine(def);
@@ -3374,6 +3548,8 @@ export class Game {
       this._updateAim();
       if (this.input.consumeFire()) this._fire();
       this._updateTrace(dt);
+      this._updateSundial(dt);
+      this._updateSunstoneDiscovery();
       this._checkEnding();
       this._updateCompanionHint(dt);
     }

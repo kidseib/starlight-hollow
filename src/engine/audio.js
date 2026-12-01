@@ -253,6 +253,30 @@ export class GameAudio {
     this.noise({ dur: 0.06, gain: 0.02, freq: 2200, q: 0.9 });
   }
 
+  /** B-15: a warm, low stone-on-stone turn as the shadow sweeps. */
+  sunTurn(angle = 0) {
+    const shift = Math.max(-1, Math.min(1, Number(angle) || 0));
+    this.tone({ freq: 246 + shift * 18, to: 294 + shift * 24, type: 'sine', dur: 0.18, gain: 0.04, echo: 0.2 });
+    this.noise({ dur: 0.08, gain: 0.018, freq: 1800, q: 1.1 });
+  }
+
+  /** B-15: the shadow settles on a carved sun. */
+  sunSeal() {
+    this.tone({ freq: 659.25, type: 'triangle', dur: 0.34, gain: 0.09, echo: 0.24 });
+    this.tone({ freq: 987.77, type: 'sine', dur: 0.4, gain: 0.045, at: 0.06, echo: 0.3 });
+    this.noise({ dur: 0.05, gain: 0.014, freq: 3200, q: 1.4 });
+  }
+
+  /** B-15: the sun gate opens; a broad, sunny rise under the solve chime. */
+  sunGate() {
+    const notes = [261.63, 329.63, 392, 523.25, 659.25, 783.99];
+    notes.forEach((f, i) => {
+      this.tone({ freq: f, type: 'triangle', dur: 0.7, gain: 0.1 - i * 0.008, at: i * 0.09, echo: 0.32 });
+    });
+    this.tone({ freq: 130.81, type: 'sine', dur: 1.4, gain: 0.06, echo: 0.18 });
+    this.noise({ dur: 0.4, gain: 0.025, freq: 3600, q: 0.9 });
+  }
+
   whoosh() {
     this.noise({ dur: 0.38, gain: 0.12, freq: 1200, q: 0.7 });
   }

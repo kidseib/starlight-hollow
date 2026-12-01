@@ -107,7 +107,7 @@ test('garbage in a save cannot produce a broken report or difficulty', () => {
   assert.deepEqual(cleaned.numbers, { attempts: 0, firstTry: 0, misses: 0 });
   assert.equal(Object.hasOwn(cleaned, 'extra'), false);
   assert.deepEqual(sanitizeDifficulty({ letters: 'gentle', numbers: 'impossible' }), {
-    letters: 'gentle', words: 'auto', numbers: 'auto', patterns: 'auto', memory: 'auto',
+    letters: 'gentle', words: 'auto', numbers: 'auto', patterns: 'auto', memory: 'auto', time: 'auto',
   });
 });
 
