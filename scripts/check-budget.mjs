@@ -46,17 +46,26 @@ const BUDGETS = {
   // the story copy and state machine; no unrelated dependency was added.
   // Both numbers are recorded in docs/PERFORMANCE.md and verified again from
   // the shipped APK/Windows asar.
-  js: { raw: 1175 * KiB, gzip: 314 * KiB, label: 'JavaScript' },
+  // Iteration 57 adds B-18 breadth: The Storykeeper's Library, 27 authored pages
+  // (all remaining sets 4–7 graphemes, six sight words, four number pages), 63
+  // net-new baked clips and the library art. The full 749-clip local production build
+  // measured 1,216,765 B raw / 322,655 B gzip. Raw moves to 1,225 kB
+  // (1,254,400 B) for 37,635 B of headroom; gzip moves to 322 kB (329,728 B)
+  // for 7,073 B. The growth is authored curriculum copy and page
+  // data, not a dependency. Measure the shipped packages again in
+  // docs/PERFORMANCE.md before changing either number.
+  js: { raw: 1225 * KiB, gzip: 322 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };
 
-// Iteration 55 measured the fully baked 655-clip library at 8,552,118 B in the
-// APK and 8,549,294 B in the Windows asar. Iteration 56 adds 31 B-18 clips: the
-// local bake declares 686 clips and 8,871,678 B, which leaves 41,218 B under the
-// unchanged 8.5 MiB (8,912,896 B) ceiling. The clean-download beta.46 packages
-// are measured again in docs/PERFORMANCE.md. Keep this in step with the two
-// voice tests and docs/PERFORMANCE.md.
-const VOICE_BUDGET = 8.5 * 1024 * 1024;
+// Iteration 56 measured 686 clips and 8,871,678 B under an 8.5 MiB ceiling.
+// Iteration 57 adds 63 net-new clips: 27 Library questions, 27 successes, the
+// phonics situations. The local bake declares 749 clips and 9,583,463 B
+// (9,358.9 KiB); the 9.5 MiB (9,961,472 B) ceiling leaves 378,009 B. Every
+// added clip is required curriculum dialogue; none is decorative. Keep this in
+// step with the two voice tests and docs/PERFORMANCE.md, and measure the
+// shipped APK/Windows totals again before release.
+const VOICE_BUDGET = 9.5 * 1024 * 1024;
 
 function walk(dir, found = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

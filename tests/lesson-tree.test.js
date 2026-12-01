@@ -80,13 +80,14 @@ test('story progress is monotonic and only completes after the ninth page', () =
   assert.deepEqual(storyWrongChoices(1), ['ck', 'ss', 'ff']);
 });
 
-test('the story tree is a real fourth puzzle in Storysong Glade with four fixed stones', () => {
+test('the story tree is a real puzzle in Storysong Glade with four fixed stones', () => {
   assert.ok(story, 'words-story is registered');
   assert.equal(story.zone, 'words');
   assert.equal(story.kind, 'lesson');
   assert.equal(story.subject, 'words');
   assert.equal(PUZZLE_KINDS.includes('lesson'), true);
-  assert.equal(puzzlesInZone('words').filter((p) => p.kind === 'lesson').length, 1);
+  assert.equal(puzzlesInZone('words').filter((p) => p.kind === 'lesson').length, 2);
+  assert.equal(puzzlesInZone('words').find((p) => p.id === 'words-library').rounds.length, 27);
   assert.equal(story.choices.length, 4);
   assert.deepEqual(story.choices.map((c) => [c.at.x, c.at.z]), [
     [29.8, 23.2], [32.6, 21.8], [35.4, 21.8], [38.2, 23.2],
@@ -153,11 +154,12 @@ test('the world builds a lantern tree, dynamic glyphs and the new page art', () 
     'setGlyph(glyph)',
     'this.faceMat.map = glyphTexture(glyph)',
     'paintPage(round)',
-    'lightLanterns(count)',
+    'lightLanterns(total <= 9 ? answered : Math.ceil((answered / total) * 9))',
     'pageMat.map = glyphTexture(spec)',
     'new THREE.InstancedMesh',
     'new THREE.SphereGeometry(0.28',
     'flowerMesh.setMatrixAt',
+    'const r = def.library ? 3.15 : 1.75;',
     'get roundIndex() { return roundIndex; },',
   ]) {
     assert.ok(art.includes(marker), `story-tree art missing: ${marker}`);

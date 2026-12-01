@@ -3,7 +3,7 @@
 // `npm run voice:bake`. The coverage test fails when this file is stale, so a
 // spoken sentence cannot drift back to the device voice unnoticed.
 //
-// 79 call-site sentences.
+// 142 call-site sentences.
 export const CALL_SITE_LINES = [
   {
     "text": "✨ A soft magic breeze keeps you safe!",
@@ -61,6 +61,11 @@ export const CALL_SITE_LINES = [
     "where": "src/game/hubBloom.js"
   },
   {
+    "text": "A story word! Find the word I.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "A wish for the arbor!",
     "voice": "momo",
     "where": "src/game/gifts.js"
@@ -69,6 +74,26 @@ export const CALL_SITE_LINES = [
     "text": "Another lamp is lit!",
     "voice": "narrator",
     "where": "src/game/hubBloom.js"
+  },
+  {
+    "text": "Another story word! Find the word go.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Another story word! Find the word my.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Another story word! Find the word see.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Another story word! Find the word you.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "Auto follows each subject’s own record. Gentle and Stretch change the size of the question, never the sparkles.",
@@ -81,9 +106,49 @@ export const CALL_SITE_LINES = [
     "where": "src/game/game.js"
   },
   {
+    "text": "Bell ends with lll. Two letters, one lll sound. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Book one. Egg begins with eh. Which letter says eh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Book three. A story word! Find the word to.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Book two. Jam begins with juh. Which letter says juh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Bug begins with buh. Which letter says buh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Buh! Bug begins with buh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Chip begins with chuh. Which two letters say chuh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Choose a glowing arch in the meadow. Explore its island and try the glowing signs to find a Starberry.",
     "voice": "pip",
     "where": "src/game/game.js"
+  },
+  {
+    "text": "Chuh! Chip begins with chuh. Two letters, one sound.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "Collect your Starberry!",
@@ -94,6 +159,26 @@ export const CALL_SITE_LINES = [
     "text": "Crystals grow slowly, one tiny layer at a time.",
     "voice": "pip",
     "where": "src/game/curios.js"
+  },
+  {
+    "text": "Duck ends with kuh. Two letters make one kuh sound. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Duck ends with kuh. Which two letters say kuh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Eh! Egg begins with eh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Every book is open! The Storykeeper's Library is glowing, and every page is yours.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
   },
   {
     "text": "Every keepsake is home! The grotto behind the Star Tree is awake.",
@@ -116,6 +201,21 @@ export const CALL_SITE_LINES = [
     "where": "src/game/game.js"
   },
   {
+    "text": "Fff! Fish begins with fff. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Fifteen and five make twenty. The whole frame is glowing!",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Fifteen fireflies are glowing. How many more make twenty?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Find the matching empty shape on the Star Tree and zap it to hang your shard.",
     "voice": "pip",
     "where": "src/game/game.js"
@@ -124,6 +224,11 @@ export const CALL_SITE_LINES = [
     "text": "Fireflies gathered at the sleeping grotto!",
     "voice": "narrator",
     "where": "src/game/hubBloom.js"
+  },
+  {
+    "text": "Fish begins with fff. Which letter says fff?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "Follow me to a glowing arch. Walk through it to find another Starberry!",
@@ -141,6 +246,11 @@ export const CALL_SITE_LINES = [
     "where": "src/game/game.js"
   },
   {
+    "text": "Fox ends with ks. You found the ks sound.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Fresh dust is already drifting up.",
     "voice": "pip",
     "where": "src/game/curios.js"
@@ -149,6 +259,11 @@ export const CALL_SITE_LINES = [
     "text": "Hold the mouse button and drag to look around!",
     "voice": "pip",
     "where": "src/main.js"
+  },
+  {
+    "text": "Huh! Hen begins with huh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "It hums softly.",
@@ -161,9 +276,19 @@ export const CALL_SITE_LINES = [
     "where": "src/game/worldPuzzles.js"
   },
   {
+    "text": "Juh! Jam begins with juh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Lantern Hollow! The moon keeps a garden here. Listen to the water.",
     "voice": "pip",
     "where": "src/game/game.js"
+  },
+  {
+    "text": "Leaf begins with lll. Which letter says lll?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "Let us move the signs and try a fresh view. Watch closely!",
@@ -181,9 +306,29 @@ export const CALL_SITE_LINES = [
     "where": "src/game/game.js"
   },
   {
+    "text": "Listen once more. Each page says its sound, word or number. Choose the stone that matches. There is no hurry, and no page is ever lost.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
+  },
+  {
+    "text": "Lll! Leaf begins with lll. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Look for glowing star shards on the islands, then bring them to the Star Tree.",
     "voice": "pip",
     "where": "src/game/game.js"
+  },
+  {
+    "text": "Mess ends with sss. Two letters make one sss sound. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Mess ends with sss. Which two letters say sss?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "More leaves are already gathering.",
@@ -194,6 +339,41 @@ export const CALL_SITE_LINES = [
     "text": "My garden is full! Look at the bare arbor behind it — one more gift and it will wake.",
     "voice": "momo",
     "where": "src/game/gifts.js"
+  },
+  {
+    "text": "Ngg! Ring ends with ngg. Two letters, one sound.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Nine and eleven make twenty. Every firefly is home!",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Nine fireflies are glowing. How many more make twenty?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "One bundle of ten and seven more makes seventeen. Seventeen pebbles!",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "One bundle of ten and two more makes twelve. Twelve pebbles!",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "One bundle of ten pebbles, and seven more pebbles. How many pebbles altogether?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "One bundle of ten pebbles, and two more pebbles. How many pebbles altogether?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "One more keepsake and this little door will wake up.",
@@ -221,9 +401,39 @@ export const CALL_SITE_LINES = [
     "where": "src/game/game.js"
   },
   {
+    "text": "Puff ends with fff. Book one is finished! A new book is opening.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Puff ends with fff. Which two letters say fff?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Rabbit begins with rrr. Which letter says rrr?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Ring ends with ngg. Which two letters say ngg?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Rrr! Rabbit begins with rrr. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Save code — copy it somewhere safe, or paste one from another device.",
     "voice": "pip",
     "where": "src/ui/progressPanel.js"
+  },
+  {
+    "text": "Ship starts with shh. Two letters, one shh sound.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "Something in the hollow grew!",
@@ -259,6 +469,11 @@ export const CALL_SITE_LINES = [
     "text": "That code did not work. Check it was copied whole.",
     "voice": "pip",
     "where": "src/ui/progressPanel.js"
+  },
+  {
+    "text": "That stone is not the answer. Listen once more, then try another. Every lantern you lit stays bright.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
   },
   {
     "text": "That's Momo's market. Zap it to see what your sparkles can buy!",
@@ -346,12 +561,32 @@ export const CALL_SITE_LINES = [
     "where": "src/game/curios.js"
   },
   {
+    "text": "Thh! Thin begins with thh. Two letters, one sound.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Thin begins with thh. Which two letters say thh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Thirteen keepsakes woke the grotto. The moonwell kept something for you.",
     "voice": "narrator",
     "where": "src/game/hubBloom.js"
   },
   {
+    "text": "This is the Storykeeper's Library. Three little books are waiting. Listen to each page, then zap the stone that answers it. Every page lights a lantern.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
+  },
+  {
     "text": "This is the Storykeeper's Tree. Listen to the page, then zap the stone that answers it. Every page lights a lantern.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
+  },
+  {
+    "text": "Three little books are waiting inside.",
     "voice": "narrator",
     "where": "src/game/worldPuzzles.js"
   },
@@ -361,9 +596,29 @@ export const CALL_SITE_LINES = [
     "where": "src/game/worldPuzzles.js"
   },
   {
+    "text": "Uh! Umbrella begins with uh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Umbrella begins with uh. Which letter says uh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Van begins with vvv. Which letter says vvv?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
     "text": "Visit the Star Tree!",
     "voice": "pip",
     "where": "src/game/game.js"
+  },
+  {
+    "text": "Vvv! Van begins with vvv. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "Watch them move!",
@@ -374,6 +629,51 @@ export const CALL_SITE_LINES = [
     "text": "Water always finds its way downhill.",
     "voice": "pip",
     "where": "src/game/curios.js"
+  },
+  {
+    "text": "Web begins with wuh. Which letter says wuh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Wuh! Web begins with wuh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yak begins with yuh. Which letter says yuh?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yes! You found the word go.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yes! You found the word I. Book two is finished! One more book is opening.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yes! You found the word my.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yes! You found the word see.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yes! You found the word to.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Yes! You found the word you.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   },
   {
     "text": "You decorated the Star Tree! Explore the islands and find more surprises with Pip.",
@@ -399,5 +699,20 @@ export const CALL_SITE_LINES = [
     "text": "You solved every sign here! Follow the glowing beam to the middle of the island and collect your Starberry.",
     "voice": "pip",
     "where": "src/game/game.js"
+  },
+  {
+    "text": "Yuh! Yak begins with yuh. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Zip begins with zzz. Which letter says zzz?",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
+  },
+  {
+    "text": "Zzz! Zip begins with zzz. You found it.",
+    "voice": "pip",
+    "where": "src/game/lesson.js"
   }
 ];

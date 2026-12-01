@@ -12,6 +12,50 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.47 — 1 December 2026
+
+**The Storykeeper's Library.**
+
+- A second Storykeeper's Tree has opened in Storysong Glade: **The
+  Storykeeper's Library**. Its standing book holds **27 pages in three little
+  books**, and every page lights another lantern on the same nine-lamp bough. It
+  finishes the curriculum the first tree began instead of repeating it.
+- **All remaining set 4–7 graphemes** now have a page: **e, u, r, b, f, l**, then
+  **ck, ss, ff**, then **j, v, w, y, z**, then **ch, th, ng**. Together with the
+  first tree's **h, ll, x, sh**, every grapheme in the sets is taught once, by
+  sound, with a real word the child can hear.
+- **All eight sight words** are now asked as whole printed words: the, and, I,
+  to, go, see, my, you. Each is spoken as a word, never sounded out letter by
+  letter.
+- **Four more number pages:** 9 + 11 and 15 + 5 make twenty, and one ten plus
+  two/seven ones makes 12/17. No fractions. Every answer stays at or below
+  twenty, and every page can be checked by counting the painted frame.
+- The three books end on real sentences (“Book one is finished…”, “Book two is
+  finished…”, “Every book is open!”), so a child reaches a stopping place every
+  nine pages. Progress saves between pages; walking away or pausing never loses
+  a lantern. A wrong stone speaks a gentle correction, keeps every lantern, and
+  the answer never dims.
+- The same aim-and-zap path works with keyboard, mouse, controller and
+  touchscreen. The full 27-page Library was completed on each path; the keyboard
+  run included a deliberate wrong answer that kept its page and a second
+  in-place reopen after the tree was solved.
+- **Fixed while reviewing the script:** four earlier success lines printed bare
+  letters (“H!”, “x”) that Kokoro would read as letter names rather than sounds.
+  They now name the sound itself, and a regression test rejects bare letter
+  names in phonics successes.
+- **Fixed while wiring the Library:** page narrowing read the first tree's page
+  answers for every lesson. The Library now narrows against its own page, so a
+  wrong stone on page 10 can never dim the current answer.
+- **Fixed while playing:** two wandering creatures sat in the Library's front
+  aim cone and could steal a shot from the stones. They now wander clear of it,
+  with a regression test that keeps the approach open.
+- **Fixed while playing:** a child could walk under the Library's open-book
+  cover and fill the camera with its underside. The Library now stops at the
+  stone line, where the page and all four answer stones are in view.
+- Every new page, success, book ending and the Library's first instruction is
+  one bundled Kokoro clip. The voice library is **749 clips**; none of the new
+  lines falls through to the device voice.
+
 ## 0.1.5-beta.46 — 30 November 2026
 
 **Nine pages, one lantern tree.**

@@ -42,12 +42,20 @@ by a speech engine (`docs/ADR-002-voice.md`).
 
 ## Lesson-story coverage
 
-The Storykeeper's Tree (beta.46) is the first lesson story. It covers a
-representative slice: **h** (set 4), **ll** (set 5), **x** = /ks/ (set 6), **sh**
-(set 7), the sight words **the** and **and**, the bonds 10 + 10 and 12 + 8, and
-one place-value page (one ten and four ones = 14). It is not full coverage of
-sets 4–7 or of the eight sight words; the remaining graphemes and words stay on
-the B-18 backlog row.
+The Storykeeper's Tree (beta.46) and The Storykeeper's Library (beta.47) are
+two lesson stories. Together they cover all 21 graphemes in sets 4–7, all eight
+sight words, four bonds to twenty and three place-value pages:
+
+- Tree: **h**, **ll**, **x** = /ks/, **sh**; **the**, **and**; 10 + 10, 12 + 8;
+  one ten and four ones = 14.
+- Library book one: **e, u, r, b, f, l, ck, ss, ff**.
+- Library book two: **j, v, w, y, z, ch, th, ng**; sight word **I**.
+- Library book three: **to, go, see, my, you**; 9 + 11 and 15 + 5; one ten and
+  two/seven ones = 12/17.
+
+Every page is heard as a whole sentence, every choice is a picture or a printed
+word/number, and every success names the sound rather than reading a bare
+letter's name.
 
 ## Mathematics
 

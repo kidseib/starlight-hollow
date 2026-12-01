@@ -40,9 +40,9 @@ test.beforeEach(() => {
   });
 });
 
-test('eighteen world challenges, at least one in every world, and several kinds', () => {
-  assert.equal(WORLD_PUZZLES.length, 18);
-  assert.equal(new Set(PUZZLE_IDS).size, 18);
+test('nineteen world challenges, at least one in every world, and several kinds', () => {
+  assert.equal(WORLD_PUZZLES.length, 19);
+  assert.equal(new Set(PUZZLE_IDS).size, 19);
   assert.deepEqual([...new Set(WORLD_PUZZLES.map((p) => p.kind))].sort(), [...PUZZLE_KINDS].sort());
   for (const zone of ZONES.filter((z) => z.kind !== 'hub')) {
     assert.ok(puzzlesInZone(zone.id).length >= 1, `${zone.id} has a world challenge`);
@@ -50,7 +50,7 @@ test('eighteen world challenges, at least one in every world, and several kinds'
   // The grove is the reading world, so it holds both the word gate and the
   // Sound Arch that teaches a child to build a word out of its sounds.
   assert.equal(puzzlesInZone('grove').length, 2, 'the grove teaches reading and blending');
-  assert.equal(puzzlesInZone('words').length, 4, 'the glade teaches a word, a listening path, a rhythm and the story tree');
+  assert.equal(puzzlesInZone('words').length, 5, 'the glade teaches a word, a listening path, a rhythm, the story tree and its Library');
   assert.equal(puzzlesInZone('cove').length, 2, 'the cove adds a third blending word by the sea');
   assert.equal(puzzlesInZone('peaks').length, 3, 'the peaks hold the pattern lift, the measure bridge and the sky writer');
   // The falls is the number world: the counting gate, the crossing, the teens

@@ -97,6 +97,24 @@
 > 3,849 B; voice headroom is 34,418 B / 37,270 B. CSS is unchanged at 35,453 B /
 > 8,950 B gzip. The clean-download hashes and unpacking detail are in
 > `docs/iterations/56-storykeeper-tree.md`.
+>
+> **Iteration 57 adds B-18 breadth, The Storykeeper's Library.** It authors 27
+> pages in three books: every remaining set 4–7 grapheme, all six remaining
+> sight words, four number pages and nine book-transition lines. The local
+> production build with the full **749-clip** manifest measured **1,216,765 B
+> raw / 322,655 B gzip**, and the manifest declares **9,583,463 B**. The raw
+> ceiling moves to **1,225 kB (1,254,400 B)** with **37,635 B** of local
+> headroom; gzip moves to **322 kB (329,728 B)** with **7,073 B** of headroom.
+> Both moves are authored curriculum copy, 63 net-new voice entries and the
+> Library art, not a dependency. Voice moves to **9.5 MiB (9,961,472 B)** with
+> **378,009 B** of local headroom for the 63 new required clips. The published
+> beta.47 packages are measured after release and recorded in
+> `docs/iterations/57-curriculum-breadth.md`; those numbers are authoritative if
+> they differ. CI smoke with the beta.47 tree measured **play 754 / peak 754**,
+> intro **758 / peak 758**, 157,695 triangles, 1280×720. The Library's front
+> frame could not be measured in this cloud browser: a single software-WebGL
+> frame at the Library stalls headless Chromium, so no Library draw-call number
+> is claimed here.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
@@ -108,9 +126,9 @@ date.
 |---|---|---|
 | Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
 | Triangles, opening view | ≤ 140,000 | review |
-| JS bundle (raw / gzip) | 1,175 kB / 314 kB | `scripts/check-budget.mjs` (CI) |
+| JS bundle (raw / gzip) | 1,225 kB / 322 kB | `scripts/check-budget.mjs` (CI) |
 | CSS (raw / gzip) | 60 kB / 20 kB | same |
-| Voice library | 8.5 MiB | same + `tests/voice-*.test.js` |
+| Voice library | 9.5 MiB | same + `tests/voice-*.test.js` |
 | Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |
 | Android frames in budget | ≥ 95% | same |
 | Windows frame rate | 60 fps at 1080p | physical device |

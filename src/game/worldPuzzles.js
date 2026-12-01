@@ -21,7 +21,7 @@ import {
 import { MEASURE_GAPS, plankGlyph } from './measure.js';
 import { RHYTHM_PADS, RHYTHM_ROUNDS, RHYTHM_SEQUENCE, rhythmGlyph } from './rhythm.js';
 import { TRACE_LETTERS } from './trace.js';
-import { STORY_ROUNDS, firstStoryChoices, storyAnswer } from './lesson.js';
+import { STORY_ROUNDS, firstStoryChoices, LIBRARY_ROUNDS, firstLibraryChoices } from './lesson.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -406,6 +406,50 @@ export const WORLD_PUZZLES = [
     })),
   },
 
+  // B-18 breadth: the rest of the curriculum in one sister story place. The
+  // first tree taught one page from each set; the Library finishes sets 4–7,
+  // every sight word, and four more pages of bonds and place value. It is three
+  // nine-page books so a child reaches a real ending three times and can stop
+  // between them; the same aim-and-zap stones, page art and lantern rule are
+  // unchanged. Its own answers make it independent of the first tree's page
+  // order (see dimmedChoices).
+  {
+    id: 'words-library',
+    zone: 'words',
+    kind: 'lesson',
+    mechanism: 'story-tree',
+    subject: 'words',
+    title: "The Storykeeper's Library",
+    at: { x: -40, z: 12 },
+    faceTo: { x: 0, z: 12 },
+    icon: '📚',
+    library: true,
+    coverColour: 0x2f6f7a,
+    ribbonColour: 0xffd166,
+    lampTint: 0xffe08a,
+    instruction:
+      "This is the Storykeeper's Library. Three little books are waiting. Listen to each page, then zap the stone that answers it. Every page lights a lantern.",
+    travel:
+      'Three little books are waiting inside.',
+    hint:
+      'Listen once more. Each page says its sound, word or number. Choose the stone that matches. There is no hurry, and no page is ever lost.',
+    success:
+      "Every book is open! The Storykeeper's Library is glowing, and every page is yours.",
+    wrong:
+      'That stone is not the answer. Listen once more, then try another. Every lantern you lit stays bright.',
+    rounds: LIBRARY_ROUNDS,
+    answer: LIBRARY_ROUNDS[0].answer,
+    choices: firstLibraryChoices().map((choice, index) => ({
+      ...choice,
+      at: [
+        { x: -35.2, z: 8.8 },
+        { x: -34.8, z: 10.9 },
+        { x: -34.8, z: 13.1 },
+        { x: -35.2, z: 15.2 },
+      ][index],
+    })),
+  },
+
   // --------------------------------------------------------- Pattern Peaks --
   // B-17: measure bridge. The ravine needs two planks, not one guess. The near
   // gap is three painted steps, the far gap five; three loose planks carry two,
@@ -636,7 +680,12 @@ export function dimmedChoices(puzzle, misses = 0, level = 'normal', progress = 0
   // A pattern sequence may still need a stone several steps from now, so the
   // "wrong" list is everything not in the remaining sequence. That keeps every
   // stone the child still needs, even one that has already been used.
-  const answer = puzzle.kind === 'lesson' ? storyAnswer(progress) : puzzle.answer;
+  // A lesson owns its own page bank. The glade's first tree and the Library
+  // have different answers at the same progress index, so narrowing must read
+  // the page of the puzzle in hand, never a shared first book.
+  const answer = puzzle.kind === 'lesson'
+    ? puzzle.rounds?.[progress]?.answer
+    : puzzle.answer;
   const needed = new Set(
     puzzle.sequence ? puzzle.sequence.slice(Math.max(0, progress)) : [answer]
   );

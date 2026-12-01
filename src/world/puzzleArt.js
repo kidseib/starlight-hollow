@@ -2794,6 +2794,7 @@ function buildStoryTree(island, def, accent) {
   const stoneDark = mat(0x6c6688);
   const leaf = mat(island.zone.palette.leaf, { rough: 0.92 });
   const leafAlt = mat(island.zone.palette.leafAlt, { rough: 0.95 });
+  const lampTint = def.lampTint ?? null;
 
   // A low paved ring, not a platform: the child walks up to the book.
   const deck = new THREE.Mesh(new THREE.CylinderGeometry(4.9, 5.2, 0.13, 16), stoneDark);
@@ -2854,7 +2855,7 @@ function buildStoryTree(island, def, accent) {
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.15, 5), woodDark);
     cord.position.set(x, y + 0.58, z);
     staticGroup.add(cord);
-    return { baseX: x, baseY: y, baseZ: z, tint: i % 2 ? 0xffe6b0 : accent };
+    return { baseX: x, baseY: y, baseZ: z, tint: lampTint ?? (i % 2 ? 0xffe6b0 : accent) };
   });
   const lanternMesh = new THREE.InstancedMesh(
     new THREE.SphereGeometry(0.28, 8, 6),
@@ -2884,7 +2885,7 @@ function buildStoryTree(island, def, accent) {
   lecternTop.position.set(0, 1.23, 0.7);
   lecternTop.rotation.x = -0.08;
   staticGroup.add(lecternTop);
-  const cover = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 2.0), mat(0x5b4a8a, { rough: 0.8 }));
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 2.0), mat(def.coverColour ?? 0x5b4a8a, { rough: 0.8 }));
   cover.position.set(0, 1.45, 0.6);
   cover.rotation.x = -0.3;
   staticGroup.add(cover);
@@ -2903,10 +2904,25 @@ function buildStoryTree(island, def, accent) {
   const pageGlow = makeSprite(accent, 3.3, 0.06);
   pageGlow.position.set(0, 2.45, 0.3);
   base.add(pageGlow);
-  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.72, 0.04), mat(0xff9ec4, { rough: 0.6 }));
+  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.72, 0.04), mat(def.ribbonColour ?? 0xff9ec4, { rough: 0.6 }));
   ribbon.position.set(0.78, 1.65, 0.55);
   ribbon.rotation.z = 0.2;
   staticGroup.add(ribbon);
+
+  // The Library is a sister place, not a second copy of the first tree: a
+  // small stack of borrowed books waits on the lectern, and the cover, ribbon
+  // and lanterns use its own colours. They merge into the static tree draw.
+  if (def.library) {
+    [0x4a8a6a, 0xa85a5a, 0x4a6a9a].forEach((colour, i) => {
+      const borrowed = new THREE.Mesh(
+        new THREE.BoxGeometry(1.35, 0.16, 0.98),
+        mat(colour, { rough: 0.82 }),
+      );
+      borrowed.position.set(2.05, 1.34 + i * 0.17, 0.64);
+      borrowed.rotation.y = -0.22 + i * 0.06;
+      staticGroup.add(borrowed);
+    });
+  }
 
   // Eight five-petal blossoms, one instanced head mesh. The stems are static and
   // merge with the rest of the tree; only the opening heads stay animated.
@@ -2983,7 +2999,10 @@ function buildStoryTree(island, def, accent) {
     const dx = pos.x - ox;
     const dz = pos.z - oz;
     const d = Math.hypot(dx, dz);
-    const r = 1.75;
+    // The Library's lectern has a wide open book and a roof-high page frame.
+    // Keep the child at the stone line so the camera never slides under the
+    // cover and fills the screen with a green slab.
+    const r = def.library ? 3.15 : 1.75;
     if (d >= r) return null;
     if (d < 0.01) return { x: ox, z: oz + r };
     return { x: ox + (dx / d) * r, z: oz + (dz / d) * r };
@@ -2993,10 +3012,16 @@ function buildStoryTree(island, def, accent) {
     group: root,
     blockPlayer,
     applyStep(count) {
-      lightLanterns(count);
+      // Nine lanterns, any number of pages: a nine-page tree lights one per
+      // page, and the Library's twenty-seven pages light one every three, so
+      // the bough still fills exactly once and never reaches page nine early.
+      const total = Math.max(1, def.rounds?.length ?? 1);
+      const answered = Math.max(0, Math.trunc(Number(count) || 0));
+      lightLanterns(total <= 9 ? answered : Math.ceil((answered / total) * 9));
     },
     setRound(index) {
-      round = Math.max(0, Math.min(8, Math.trunc(Number(index) || 0)));
+      const last = Math.max(0, (def.rounds?.length ?? 1) - 1);
+      round = Math.max(0, Math.min(last, Math.trunc(Number(index) || 0)));
       paintPage(round);
     },
     open(animate) {

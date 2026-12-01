@@ -656,11 +656,11 @@ export const ZONES = [
     ],
     portals: [{ to: 'meadow', x: 0, z: 46, label: 'Sunbeam Meadow', icon: '🌻', color: 0xffd166, home: true }],
     creatures: [
-      { kind: 'puff', species: 'Song Puff', color: '#ffe08a', accent: '#f0b93c', x: -28, z: 4, fact: 'Song Puffs hum the letters of their name. Hmmm hmmm!' },
+      { kind: 'puff', species: 'Song Puff', color: '#ffe08a', accent: '#f0b93c', x: -38, z: -20, fact: 'Song Puffs hum the letters of their name. Hmmm hmmm!' },
       { kind: 'puff', species: 'Page Puff', color: '#fff6e6', accent: '#e0c9a0', x: 24, z: 26, fact: 'Page Puffs love listening to stories. Tell them one!' },
       { kind: 'puff', species: 'Comma Puff', color: '#c9f0ff', accent: '#6fc3e0', x: 6, z: -20, fact: 'Comma Puffs like to pause and take a little rest. Whew!' },
       { kind: 'grump', x: 28, z: -4 },
-      { kind: 'grump', x: -30, z: -6 },
+      { kind: 'grump', x: -48, z: -14 },
     ],
   },
 
