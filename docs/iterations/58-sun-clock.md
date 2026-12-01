@@ -1,7 +1,10 @@
 # Iteration 58 — The Sun Clock (B-15)
 
-Release target: **0.1.5-beta.48** (pending the release pipeline at the time this
-file was written). Previous release: beta.47, 749 clips, run 46568921100.
+Released: **0.1.5-beta.48** on 1 December 2026. Run
+[46589614471](https://github.com/kidseib/starlight-hollow/actions/runs/46589614471),
+tag [`v0.1.5-beta.48`](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.48),
+target commit `105c430d3d4b69ab2e04d88dec1fb535ccdfc4bd`, published
+2026-12-01T07:33:25Z. Previous release: beta.47, 749 clips, run 46568921100.
 
 ## What changed
 
@@ -78,6 +81,48 @@ than another themed clearing.
   `artifacts/b15-final-orientation.png`, `artifacts/b15-sundial-gate-open.png`,
   `artifacts/b15-terrace.png`, `artifacts/b15-sundial-approach-2.png`.
 
+## Published release
+
+All six jobs were read individually as **success**: Decide version, Tests and web
+build, Windows package, Android APK, Boot and play smoke test, and Publish
+prerelease. The CI suite reported **270 tests, 270 pass, 0 fail**; sentence
+coverage, production build and bundle budget passed. Exactly one prerelease was
+created, with no second beta.48 and no beta.49 tag. The tag targets `105c430`.
+
+Fresh downloads in a new directory matched `SHA256SUMS.txt`:
+
+```text
+f73ded9e6c85c3b7f0b230adfe14a848f174334e1e8c904b448f807b832a0c16  Starlight-Hollow-Android-0.1.5-beta.48.apk
+b75695eda8e5a1388240e2b0d326f173520b7d4802febc050709b4f0746e0728  Starlight-Hollow-Windows-x64.zip
+both OK against SHA256SUMS.txt (208 B)
+```
+
+The APK is **14,589,563 B**; the Windows ZIP is **242,744,038 B**. The ZIP holds
+three entries (`START-HERE.txt`, portable EXE, setup EXE). The APK expands to
+**767 clips** and the portable's `app.asar` also carries **767 clips** (beta.47:
+749; **+18 net**). Package measurements:
+
+| Measure | beta.48 APK | beta.48 Windows asar |
+| --- | ---: | ---: |
+| JavaScript | 1,236,955 B | 1,236,962 B |
+| JavaScript gzip level 9 | 329,159 B | 329,136 B |
+| CSS | 35,453 B | 35,453 B |
+| CSS gzip level 9 | 8,962 B | 8,962 B |
+| Voice clips | 767 | 767 |
+| Voice bytes | 9,880,926 B | 9,877,581 B |
+
+Against the measured **1,254,400 B / 329,728 B** JS ceilings the APK has
+**17,445 B / 569 B** of headroom and the Windows asar **17,438 B / 592 B**; voice
+has 80,546 B / 83,891 B against 9,961,472 B. `check-budget` passed with its own
+rounded report (`1208.0 kB raw / 321.4 kB gzip`, voice `9648.7 kB`). The play
+frame measured **230 draw calls** at 390×844, well under 900.
+
+Both bundles contain the new markers `meadow-sundial` (1), `sun-clock` (2), `The
+Sun Clock` (6), `Sunstone` (5) and `sunstone` (12); beta.47 contains none of
+them. Preserved markers are identical in both betas: `sky-writer` 1,
+`words-library` 1, `story-tree` 3, `The Clapping Glade` 4, `The Sky Writer` 4,
+`title-screen` 1 and `play-btn` 2.
+
 ## Not verified
 
 - **No child session.** A child using the hold-and-sweep control with captions
@@ -88,8 +133,8 @@ than another themed clearing.
 - **No physical touch or controller hardware.** The shared `traceHeld` code path
   was exercised through the browser's touch state; a real touchscreen hold and a
   real controller trigger still need hardware.
-- **No Windows or Android install.** The pipeline builds both; only the release
-  job can prove their packaged bytes and the CI smoke gate can prove the web
-  bundle boots.
+- **No Windows or Android install.** Both published packages were downloaded,
+  checksummed and unpacked, and the APK/asar clip counts were checked; neither
+  was launched on a device. The CI smoke gate proves the web bundle boots.
 - The local browser's canvas text is not a glyph proof; the dial medallions and
   HUD labels were checked as layout, not as rendered words.

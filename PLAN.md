@@ -31,11 +31,11 @@ Three tests decide whether a feature belongs:
 |---|---|---|
 | Source | 45+ modules, vanilla JS + Three.js | repository |
 | Tests | **270 passing**, 0 failing, ~1.3 s | `npm test` |
-| Production bundle | **1,128.1 kB JS (307.0 kB gzip)**, 35.5 kB CSS local; voice clips bake in CI | `npm run build` + `scripts/check-budget.mjs` |
+| Production bundle | **1,236,955 B JS (329,159 B gzip)**, 35,453 B CSS in the shipped APK; voice clips bake in CI | `npm run build` + `scripts/check-budget.mjs`; package bytes measured after release |
 | Budget | 1,225 kB raw / 322 kB gzip JS; 9,728 kB voice | `scripts/check-budget.mjs` (measured ceilings) |
 | Content | 7 places, 29 signs, **20 world challenges** (one meadow hub exception), 13 keepsakes, 6 ornaments, 4 gifts | `src/content.js`, `src/game/worldPuzzles.js` |
 | Platforms | Windows x64 ZIP, Android debug APK, web | published releases |
-| Voice | **767 authored Kokoro clips** in the beta.48 tree; installed speech only as fallback | `scripts/voice-script.mjs`, CI bake |
+| Voice | **767 authored Kokoro clips** shipped in beta.48; installed speech only as fallback | `scripts/voice-script.mjs`, CI bake |
 | Physical playtests | **none recorded** | `HANDOFF.md`, release notes |
 
 ## 3. The three structural problems

@@ -385,8 +385,8 @@ walking away mid-sip only leaves the curtain thinner for next time.
 - **Signs**: 256 px canvas glyphs (`src/world/textures.js`) drawn with Fredoka; letters/numbers get a
   cream + ink outline; icons get a warm round picture plate; arithmetic uses vector +/− symbols.
 - **Audio**: fully synthesised (`src/engine/audio.js`) — per-zone generative melodies, zaps, chimes,
-  praise, soft wrong-answer tones, footsteps. Authored speech is bundled Kokoro audio (767 clips in
-  the beta.48 working tree) played by `src/engine/voice.js`, with installed speech only as a fallback;
+  praise, soft wrong-answer tones, footsteps. Authored speech is bundled Kokoro audio (767 clips
+  shipped in beta.48) played by `src/engine/voice.js`, with installed speech only as a fallback;
   every bubble can be replayed with the 🔁 button.
 - **HUD**: star chips, sparkle counter, zone chip, goal chip, speech bubble, feedback flash, toasts,
   banner, hint, crosshair that warms when something is aimable.

@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+## 0.1.5-beta.48 — 1 December 2026
+
 **The Sun Clock.**
 
 - A carved sundial now stands in Sunbeam Meadow, facing the landing path. Pip

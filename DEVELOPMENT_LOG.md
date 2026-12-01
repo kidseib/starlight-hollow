@@ -4640,3 +4640,81 @@ Both APK HTML shells carry the four chip ids (`chip-sparkles`,
   draws nothing. Font files are present and served. A hardware or child session
   must confirm the letters, words and numbers look right. Library front draw
   calls are measured at **119/120**.
+
+# Iteration 58 — The Sun Clock (B-15), beta.48
+
+Date: 1 December 2026. Target release: **0.1.5-beta.48** (prerelease).
+
+## What shipped
+
+The sundial in Sunbeam Meadow now sets **sunrise**, **midday** and **sunset**
+with the existing held spark and a sweep of the reticle. Three forgiving rounds
+open a sun gate onto a terrace with the **Sunstone** discovery. The solve saves
+`meadow-sundial`, pays the existing **8 sparkles** once, and replay is
+practice-only. **Time** joins the adaptive subjects as the sixth strand; old
+saves gain it without a storage-key change. There are **18 net-new voiced
+lines**, taking the script from 749 to **767 clips**.
+
+## Release evidence
+
+Run [46589614471](https://github.com/kidseib/starlight-hollow/actions/runs/46589614471)
+created exactly one prerelease,
+[v0.1.5-beta.48](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.48),
+at `105c430`, published **2026-12-01T07:33:25Z**, not a draft. The tag list has
+no second beta.48; beta.47 remains previous and no beta.49 exists. All six jobs
+were read individually as success:
+
+| Job | Started → completed (UTC) | Result |
+|---|---|---|
+| Decide version | 06:20:09 → 06:20:21 | success |
+| Tests and web build | 06:20:23 → 07:07:52 | success |
+| Windows package | 06:20:24 → 07:21:28 | success |
+| Android APK | 06:20:24 → 07:32:28 | success |
+| Boot and play smoke test | 07:07:54 → 07:10:20 | success |
+| Publish prerelease | 07:32:31 → 07:33:47 | success |
+
+The CI full suite recorded **270 tests, 270 pass, 0 fail**. Sentence coverage,
+the production build and the bundle budget all passed. Fresh downloads in a new
+directory matched the published checksums:
+
+```text
+f73ded9e6c85c3b7f0b230adfe14a848f174334e1e8c904b448f807b832a0c16  Starlight-Hollow-Android-0.1.5-beta.48.apk
+b75695eda8e5a1388240e2b0d326f173520b7d4802febc050709b4f0746e0728  Starlight-Hollow-Windows-x64.zip
+both OK against SHA256SUMS.txt (208 B)
+```
+
+The APK is **14,589,563 B**; the Windows ZIP is **242,744,038 B** and holds the
+portable EXE, setup EXE and `START-HERE.txt`. Both packages carry **767 voice
+clips** (beta.47: 749; **+18**).
+
+| Measure | beta.48 APK | beta.48 Windows asar |
+| --- | ---: | ---: |
+| JavaScript | 1,236,955 B | 1,236,962 B |
+| JavaScript gzip level 9 | 329,159 B | 329,136 B |
+| CSS | 35,453 B | 35,453 B |
+| CSS gzip level 9 | 8,962 B | 8,962 B |
+| Voice bytes | 9,880,926 B | 9,877,581 B |
+
+Against the measured **1,254,400 B / 329,728 B** JS ceilings, the APK has
+**17,445 B / 569 B** of headroom and the Windows asar **17,438 B / 592 B**; voice
+has 80,546 B / 83,891 B against 9,961,472 B. The gzip headroom is now under 1 kB,
+so the next authored line or module needs a deliberate budget decision rather
+than an assumption. `check-budget` passed with its rounded report
+(`1208.0 kB raw / 321.4 kB gzip`, voice `9648.7 kB`). The live play frame measured
+**230 draw calls** at 390×844, under 900 with wide headroom.
+
+The new markers are in both bundles: `meadow-sundial` 1, `sun-clock` 2, `The Sun
+Clock` 6, `Sunstone` 5, `sunstone` 12; beta.47 has none. Preserved markers are
+identical: `sky-writer` 1, `words-library` 1, `story-tree` 3, `The Clapping
+Glade` 4, `The Sky Writer` 4, `title-screen` 1 and `play-btn` 2.
+
+## Open gaps
+
+- **No human listening pass.** The 18 Sun Clock lines, especially the three
+  sun asks, their hints and the Sunstone line, still need ears.
+- **No child playtest.** The acceptance is a child turning the shadow with
+  captions off and no reading. Browser automation cannot establish it.
+- **No physical Android or Windows hardware.** Both packages were downloaded,
+  checksummed and unpacked; neither was installed or launched.
+- **Canvas text still does not render in the cloud browser.** The final dial
+  orientation was checked as layout, not as rendered glyph proof.
