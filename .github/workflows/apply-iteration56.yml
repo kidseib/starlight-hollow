@@ -17,7 +17,7 @@ jobs:
 
       - name: Apply the reviewed patch
         env:
-          PATCH_URL: https://tmpfiles.org/dl/wEAy10djVEZM/patch56.patch
+          PATCH_URL: https://tmpfiles.org/dl/1796084395.51bb057906621d7c/wEAy10djVEZM/patch56.patch
         run: |
           curl -fsSL "$PATCH_URL" -o /tmp/iteration56.patch
           git apply --check /tmp/iteration56.patch
