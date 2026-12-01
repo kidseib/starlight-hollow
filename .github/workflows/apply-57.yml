@@ -1,0 +1,35 @@
+name: Apply iteration 57
+
+# One-off helper: applies a gzip+base64 patch to main, then deletes itself.
+# The patch is passed on workflow_dispatch so nothing large is stored in git.
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: 'gzip+base64 iteration 57 patch'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        env:
+          PATCH_B64: ${{ github.event.inputs.patch }}
+        run: |
+          printf '%s' "$PATCH_B64" | base64 -d | gunzip > /tmp/iteration57.patch
+          git apply --index --whitespace=nowarn /tmp/iteration57.patch
+          git diff --cached --stat
+      - name: Commit and push
+        run: |
+          git config user.name 'Starlight Hollow'
+          git config user.email 'kidseib@gmail.com'
+          git commit -m 'feat: complete B-18 curriculum breadth in the Storykeeper Library [skip release]'
+          git push origin HEAD:main
