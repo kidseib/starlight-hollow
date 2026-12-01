@@ -65,3 +65,94 @@ jobs:
           path: godot/build/windows/StarlightHollow.exe
           if-no-files-found: error
           retention-days: 30
+
+  adventure-alpha-release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/godot-development' && contains(github.event.head_commit.message, '[godot-alpha.1]')
+    needs: windows-preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GODOT_VERSION: '4.7.2'
+      RELEASE_TAG: 'godot-alpha.1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Starlight-Hollow-Godot-Windows-x64
+          path: build/windows
+      - name: Export and verify Android arm64
+        shell: bash
+        run: |
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl -fLsS --retry 2 "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          engine="$RUNNER_TEMP/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          echo "ALPHA_ENGINE=$engine" >> "$GITHUB_ENV"
+          curl -fLsS --retry 2 --max-filesize 126000000 --range 0-125834960 \
+            "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o "$RUNNER_TEMP/android.range"
+          python - <<'PY'
+          import os, struct, zlib
+          from pathlib import Path
+
+          raw = (Path(os.environ["RUNNER_TEMP"]) / "android.range").read_bytes()
+          assert raw[:4] == b"PK\x03\x04"
+          name_length, extra_length = struct.unpack_from("<HH", raw, 26)
+          assert raw[30:30 + name_length] == b"templates/android_debug.apk"
+          start = 30 + name_length + extra_length
+          apk = zlib.decompress(raw[start:start + 125834876], -15)
+          assert len(apk) == 127260725 and zlib.crc32(apk) == 366651729
+          dest = Path.home() / ".local/share/godot/export_templates/4.7.2.stable"
+          dest.mkdir(parents=True, exist_ok=True)
+          (dest / "android_debug.apk").write_bytes(apk)
+          PY
+          "$engine" --headless --path godot --editor --import
+          settings=$(find "$HOME/.config/godot" -maxdepth 1 -name 'editor_settings-*.tres' | head -n1)
+          test -n "$settings"
+          sed -i '/^export\/android\/java_sdk_path =/d; /^export\/android\/android_sdk_path =/d; /^export\/android\/debug_keystore =/d; /^export\/android\/debug_keystore_pass =/d' "$settings"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" -storepass android \
+            -alias androiddebugkey -keypass android -dname "CN=Android Debug" -keyalg RSA -keysize 2048 -validity 10000
+          {
+            echo "export/android/java_sdk_path = \"$JAVA_HOME\""
+            echo "export/android/android_sdk_path = \"$ANDROID_HOME\""
+            echo "export/android/debug_keystore = \"$RUNNER_TEMP/debug.keystore\""
+            echo 'export/android/debug_keystore_pass = "android"'
+          } >> "$settings"
+          mkdir -p build/release
+          android="$PWD/build/release/Starlight-Hollow-Godot-Alpha-Android-arm64.apk"
+          "$engine" --headless --path godot --export-debug Android "$android"
+          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          "$build_tools/apksigner" verify "$android"
+          "$build_tools/aapt" dump badging "$android" | grep "native-code: 'arm64-v8a'"
+          ! "$build_tools/aapt" dump permissions "$android" | grep -q 'android.permission.INTERNET'
+      - name: Package and capture
+        shell: bash
+        run: |
+          zip -j build/release/Starlight-Hollow-Godot-Alpha-Windows-x64.zip build/windows/StarlightHollow.exe
+          unzip -t build/release/Starlight-Hollow-Godot-Alpha-Windows-x64.zip
+          "$ALPHA_ENGINE" --headless --fixed-fps 60 --main-pack "$PWD/build/windows/StarlightHollow.exe" \
+            --script "$PWD/godot/tests/adventure_smoke.gd"
+          LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=4 xvfb-run -a -s '-screen 0 1280x720x24' \
+            "$ALPHA_ENGINE" --path godot --audio-driver Dummy --resolution 1024x576 --fixed-fps 60 \
+            --disable-vsync --script res://tests/adventure_smoke.gd -- "$PWD/build/release" --alpha-tour
+          (cd build/release && sha256sum *.zip *.apk > SHA256SUMS.txt)
+      - name: Publish the separate Godot prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/alpha-notes.md" <<'NOTES'
+          The native Godot Adventure Alpha runs offline alongside the JavaScript beta.
+
+          - **Windows x64** — Extract the ZIP and run `StarlightHollow.exe`.
+          - **Android arm64** — Install the debug-signed APK on Android 7.0 or later. This build uses a separate app ID from the beta.
+
+          Visit Momo’s market, buy items by paying voiced coins, collect island shards and hang them at the Star Tree. Find thirteen keepsakes to open the Moonwell Grotto. Pip introduces the controls in short spoken steps. The pause menu now includes comfort settings, learning reports, and a redesigned beta save importer.
+
+          The full adventure smoke test and Windows embedded resource-pack test passed. The Android signature and arm64 package were verified. Hands-on testing and a complete pronunciation audit remain open.
+
+          Gameplay screenshots of the market, Pebblecount Cove and the importer are attached.
+          NOTES
+          gh release create "$RELEASE_TAG" build/release/* --target "$GITHUB_SHA" \
+            --title 'Starlight Hollow — Godot Adventure Alpha 1' --prerelease --latest=false --notes-file "$RUNNER_TEMP/alpha-notes.md"
