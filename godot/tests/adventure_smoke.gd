@@ -20,6 +20,12 @@ func _run() -> void:
 		await _stop_game()
 		quit(1 if errors else 0)
 		return
+	if "--alpha-tour" in OS.get_cmdline_user_args():
+		await _alpha_tour()
+		await _stop_game()
+		quit(1 if errors else 0)
+		return
+	await _exercise_hub()
 	_check(game.island.id == "meadow", "New adventure starts in Sunbeam Meadow")
 	_check(game.island.portals.size() == 6 and game.island.portals[5].get_meta("locked"), "The meadow has five open arches and one asleep")
 	await _solve(game.island.lessons[0])
@@ -83,6 +89,75 @@ func _run() -> void:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
 	print("Adventure smoke: %d failure(s)" % errors)
 	quit(1 if errors else 0)
+
+
+func _exercise_hub() -> void:
+	var store: MoonMarket = game.market
+	store.choose(0)
+	store.choose(0)
+	_check(store.order == -1, "A purchase cannot open an unaffordable coin tray")
+	game.progress.legacy_bonus = 130
+	store.choose(0)
+	store.add_coin(2)
+	_check(game.progress.upgrades.has("magnet") and game.progress.sparkles() == 90,
+		"Fifty paid for the 40-sparkle magnet returns 10 change")
+	store.choose(2)
+	store.choose(2)
+	store.add_coin(2)
+	store.add_coin(1)
+	store.add_coin(1)
+	_check(game.progress.upgrades.has("lantern") and game.progress.sparkles() == 0,
+		"The coin tray opens for a second purchase and settles an exact payment")
+	var lantern: Dictionary = game.catalog.hub.ornaments.back()
+	game.workshop.hang(lantern)
+	_check(game.progress.placed.has("lantern"), "A purchased lantern becomes a hanging ornament")
+	var workshop: TreeWorkshop = game.workshop
+	_check(not game.progress.grotto_unlocked(), "The Moonwell starts locked")
+	for item: Dictionary in game.catalog.hub.keepsakes:
+		game.progress.discoveries[item.id] = true
+	workshop.refresh()
+	var before: int = game.progress.sparkles()
+	workshop._take_treasure()
+	workshop._take_treasure()
+	_check(game.progress.grotto and game.progress.sparkles() == before + 30, "Thirteen keepsakes open the one-time Moonwell treasure")
+	var reloaded := AdventureSave.new(game.catalog, base)
+	_check(reloaded.upgrades.size() == 2 and reloaded.placed.has("lantern") and reloaded.grotto, "Hub purchases and rewards survive reload")
+	var hud: Control = game.hud
+	game._pause()
+	hud.import_button.pressed.emit()
+	await _frames(3)
+	_check(hud.get_rect().encloses(hud.import_window.get_rect()), "The beta import panel fits the game viewport")
+	hud._close_modal(hud.import_window)
+	game._enter()
+
+
+func _alpha_tour() -> void:
+	var market: MoonMarket = game.market
+	explorer.position = market.to_global(Vector3(0, 0.24, 6.6))
+	_aim(market.global_position + Vector3.UP * 1.97)
+	game.progress.legacy_bonus = 130
+	game.opening_step = -1
+	game.hud.practice_step = -1
+	game._refresh_status()
+	market.choose(0)
+	market.choose(0)
+	await _frames(10)
+	await _capture("alpha-momo-market")
+	game._pause()
+	game.hud.import_button.pressed.emit()
+	await _frames(5)
+	await _capture("alpha-import-save")
+	game.hud._close_modal(game.hud.import_window)
+	game._enter()
+	_cross_arch("cove")
+	await _frames(12)
+	var lesson: LessonStation = game.island.lessons[0]
+	explorer.position = lesson.to_global(Vector3(-2.4, 0.24, 6.8))
+	_aim(lesson.global_position + Vector3.UP * 2.15)
+	await _frames(5)
+	await _capture("alpha-pebblecount-cove")
+	for slot in 2:
+		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
 
 
 func _render_tour() -> void:
@@ -295,7 +370,9 @@ func _boot() -> void:
 
 
 func _stop_game() -> void:
+	game.explorer.set_active(false)
 	game.voice.stop()
+	game.sound.stop()
 	await process_frame
 	OS.delay_msec(140)
 	await process_frame

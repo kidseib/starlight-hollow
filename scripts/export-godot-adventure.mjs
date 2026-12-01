@@ -1,8 +1,13 @@
+import { createOrnamentMesh, paintShape } from '../src/world/ornaments.js';
+import { SHOP_ITEMS, priceLine, payLine, coinValueLine, changeLine } from '../src/game/shop.js';
+import { ORNAMENTS, shardSpot } from '../src/game/workshop.js';
+import { GROTTO } from '../src/game/hubBloom.js';
+import { subjectOfStation } from '../src/game/progress.js';
 // Run after npm ci and npm run voice:script. The native canvas dependency is
 // only used for this offline bake. Pass the path to its installed entry point.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { GARDEN, ZONES, ZONE_STAR_ORDER } from '../src/content.js';
 import { lineForText } from '../src/dialogue.js';
@@ -68,6 +73,7 @@ function addWalkSurface(art, site, spec) {
   surface.name = 'WalkSurface';
   art.add(surface);
 }
+const MARKET = { x: 11, z: 10 }; // Original beta market position.
 const modelZones = ZONES;
 const optionalKinds = new Set(['word', 'count', 'add', 'sound', 'blend', 'crossing', 'skip', 'groups', 'pattern', 'next', 'lesson', 'measure', 'rhythm']);
 const optionalPuzzles = WORLD_PUZZLES.filter(p => optionalKinds.has(p.kind));
@@ -100,7 +106,7 @@ for (const definition of modelZones) {
   const point = ({ x, z }) => [x, island.heightAtLocal(x, z), z];
   const yaw = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
   const station = (s) => ({
-    id: s.id, subject: s.learn, kind: s.type, at: point(s),
+    id: s.id, subject: s.learn, study: subjectOfStation(s, zone.id), kind: s.type, at: point(s),
     yaw: s.faceTo ? yaw(s, s.faceTo) : 0,
     sign: glyph(s.sign), pattern: (s.pattern ?? []).map(glyph),
     choices: s.pads.map(p => ({ key: padKey(p), glyph: glyph(p) })),
@@ -110,7 +116,7 @@ for (const definition of modelZones) {
   const choices = (items) => items.map(c => ({ key: String(c.id), glyph: glyph(c.glyph), say: text(c.say) }));
   const puzzle = (p) => {
     const entry = {
-      id: p.id, subject: p.title, kind: p.sequence ? 'sequence' : 'pick', mechanism: p.mechanism ?? p.kind,
+      id: p.id, subject: p.title, study: p.subject, kind: p.sequence ? 'sequence' : 'pick', mechanism: p.mechanism ?? p.kind,
       at: point(p.at), yaw: yaw(p.at, p.faceTo ?? { x: 0, z: 0 }),
       sign: glyph({ kind: 'mystery' }), pattern: [],
       choices: choices(p.choices), answers: (p.sequence ?? [p.answer]).map(String),
@@ -131,20 +137,45 @@ for (const definition of modelZones) {
     }
     return entry;
   };
+  if (zone.id === 'meadow') {
+    data.hub = {
+      market: { at: point(MARKET), items: SHOP_ITEMS.map(item => ({
+        id: item.id, name: item.name, price: item.price, quote: text(priceLine(item)),
+        pay: text(payLine(item)), confirmation: text(item.line),
+        glyph: glyph({ kind: 'ornament', shape: item.shape }),
+      })), coin: [10, 20, 50].map(coinValueLine).map(text),
+      change: [0, 10, 20, 30, 40].map(changeLine).map(text),
+        short: Array.from({ length: Math.max(...SHOP_ITEMS.map(item => item.price)) }, (_, i) =>
+          text(`You need ${i + 1} more sparkles for that. Sparkles hide all over the islands!`)) },
+      ornaments: ORNAMENTS.map(item => ({
+        ...item, collect: text(item.line), hang: text(item.placeLine),
+        icon: glyph({ kind: 'ornament', shape: item.shape }),
+      })),
+      keepsakes: SECRETS.map(s => ({ id: s.id, name: s.name, color: s.color, trophy: s.trophy })),
+      grotto: { at: point(GROTTO.local), line: text(GROTTO.line), reward: GROTTO.sparkles },
+      onboarding: ['Hello! I am Pip. I am so glad you came.', 'Look! This is how I walk.',
+        'And this is how I look around.', 'When you are ready, press the big glowing button. I will wait right here.'].map(text),
+    };
+  }
   const puzzles = optionalPuzzles.filter(p => p.zone === zone.id);
   if (puzzles.length) {
     const mechanisms = new THREE.Scene();
     for (const [index, spec] of puzzles.entries()) {
-      for (const solved of [false, true]) {
+      const steps = ['crossing', 'measure'].includes(spec.kind) ? spec.sequence.length : 1;
+      for (let step = 0; step <= steps; step++) {
+        const solved = step === steps;
         const site = buildPuzzleSite(island, spec);
         if (solved) {
           site.applyStep(spec.sequence?.length ?? spec.rounds?.length ?? 1);
           site.applySolved(true, false);
           // Resolve animated transforms to their solved resting poses.
           for (let i = 0; i < 140; i++) site.update(1 / 30, i / 30, null, true, null);
+        } else if (step > 0) {
+          site.applyStep(step);
+          for (let i = 0; i < 100; i++) site.update(1 / 30, i / 30, null, true, null);
         }
         const art = site.group.children[0];
-        art.name = `Puzzle${index}${solved ? 'Open' : 'Closed'}`;
+        art.name = `Puzzle${index}${solved ? 'Open' : step === 0 ? 'Closed' : `Step${step}`}`;
         const remove = [];
         art.traverse(node => {
           if (!node.isMesh) return;
@@ -247,7 +278,7 @@ for (const definition of modelZones) {
     return item;
   });
   data.zones[zone.id] = {
-    name: zone.name, radius: zone.radius, palette: zone.palette,
+    shard: shardSpot(zone) ? point(shardSpot(zone)) : [], name: zone.name, radius: zone.radius, palette: zone.palette,
     spawn: point(zone.spawn), center: point({ x: 0, z: 0 }), friends, sparkles, curios,
     portals: zone.portals.map(p => ({
       to: p.to, at: point(p), yaw: yaw(p, { x: 0, z: 0 }), title: p.label, color: p.color, needs: p.needs ?? "",
@@ -258,6 +289,7 @@ for (const definition of modelZones) {
       const direction = new THREE.Vector2(Math.sin(entry.yaw), Math.cos(entry.yaw));
       entry.at = point({ x: p.at.x + direction.x * 4.8, z: p.at.z + direction.y * 4.8 });
       entry.art = i;
+      entry.physical_steps = ['crossing', 'measure'].includes(p.kind) ? p.sequence.length : 1;
       return entry;
     }),
     secrets: SECRETS.filter(s => s.zone === zone.id).concat(zone.id === 'hollow' ? HOLLOW_LOOT.map(s => ({
@@ -281,6 +313,13 @@ whisk.group.name = 'Leafwhisk';
 whisk.fan.name = 'IntakeFan';
 toolScene.add(whisk.group);
 await writeModel('leafwhisk', toolScene);
+const ornaments = new THREE.Scene();
+for (const item of ORNAMENTS) {
+  const model = createOrnamentMesh(item.shape);
+  model.name = `Ornament-${item.id}`;
+  ornaments.add(model);
+}
+await writeModel('ornaments', ornaments);
 
 for (const directory of ['glyphs', 'adventure_voice']) mkdirSync(`${output}/${directory}`, { recursive: true });
 const cells = 8;
@@ -292,13 +331,23 @@ for (let start = 0; start < entries.length; start += pageSize) {
   const canvas = createCanvas(cells * tile, Math.ceil(page.length / cells) * tile);
   const ctx = canvas.getContext('2d');
   page.forEach(({ spec }, i) => {
-    ctx.drawImage(glyphTexture(spec).image, (i % cells) * tile, Math.floor(i / cells) * tile, tile, tile);
+    const x = (i % cells) * tile;
+    const y = Math.floor(i / cells) * tile;
+    if (spec.kind === 'ornament') {
+      ctx.save();
+      ctx.translate(x, y);
+      paintShape(ctx, spec.shape, tile, { plate: true });
+      ctx.restore();
+    } else {
+      ctx.drawImage(glyphTexture(spec).image, x, y, tile, tile);
+    }
   });
   writeFileSync(`${output}/glyphs/page-${start / pageSize}.png`, canvas.toBuffer('image/png'));
 }
 
 for (const [id] of voices) {
   const opus = execFileSync('unzip', ['-p', apk, `assets/public/voice/${id}.ogg`]);
+  if (existsSync(`${output}/adventure_voice/${id}.ogg`)) continue;
   execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', 'pipe:0', '-c:a', 'libvorbis', '-q:a', '4',
     `${output}/adventure_voice/${id}.ogg`], { input: opus });
 }

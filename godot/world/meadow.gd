@@ -1,8 +1,6 @@
 extends Node3D
 
 const GUIDE := preload("res://assets/voice/call-site-3dd02333.wav")
-const DESKTOP := preload("res://assets/voice/pip-line-3d7fb4d3.wav")
-const TOUCH := preload("res://assets/voice/pip-line-d95988b4.wav")
 const MOSSY_FACT := preload("res://assets/voice/creature-intro-44a7651a.wav")
 const GUIDE_CAPTION := "Follow Pip to a glowing sign. Listen to the question, then zap the picture or word you choose."
 const MOSSY_CAPTION := "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!"
@@ -24,6 +22,13 @@ var island: IslandRuntime
 var meadow_extras: Array[Node3D] = []
 var sun_clock: SunClock
 var garden: MeadowGarden
+var market: MoonMarket
+var workshop: TreeWorkshop
+var sound: AdventureSound
+var opening_step := -1
+var opening_origin := Vector3.ZERO
+var opening_yaw := 0.0
+var idle_guide := 0.0
 var sky_writer: SkyWriter
 var sockets: Node3D
 var tree_light: OmniLight3D
@@ -56,6 +61,12 @@ func _ready() -> void:
 	hud.explorer = explorer
 	hud.entered.connect(_enter)
 	hud.legacy_imported.connect(_import_legacy)
+	hud.bind_settings(explorer, progress, voice)
+	sound = AdventureSound.new()
+	add_child(sound)
+	sound.bus_volume = hud.effects_volume
+	hud.effects_changed = func(volume: float) -> void: sound.bus_volume = volume
+	explorer.zap_fired.connect(func() -> void: sound.effect("zap"))
 	explorer.pause_requested.connect(_pause)
 	explorer.narration_requested.connect(_replay)
 	explorer.tool_changed.connect(func(whisk: bool) -> void:
@@ -76,6 +87,21 @@ func _ready() -> void:
 	)
 	pip.position = Vector3(-2.8, 1.0, 26)
 	_add_tree_sockets()
+	market = MoonMarket.new()
+	market.setup(catalog, progress)
+	market.narrated.connect(_record)
+	market.chimed.connect(func() -> void: sound.effect("coin"))
+	market.purchased.connect(func(confirmation: Array) -> void:
+		queued_recording = confirmation
+		_refresh_status()
+	)
+	add_child(market)
+	workshop = TreeWorkshop.new()
+	workshop.setup(catalog, progress)
+	workshop.narrated.connect(_record)
+	workshop.changed.connect(_refresh_status)
+	add_child(workshop)
+	meadow_extras.append_array([market, workshop])
 	garden = MeadowGarden.new()
 	garden.setup(catalog, progress)
 	garden.narrated.connect(_record)
@@ -106,7 +132,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not explorer.active and (event.is_action_pressed("start") or (entered and event.is_action_pressed("pause"))):
+	if not explorer.active and not hud.modal_open() and (event.is_action_pressed("start") or (entered and event.is_action_pressed("pause"))):
 		_enter()
 		get_viewport().set_input_as_handled()
 
@@ -125,12 +151,14 @@ func _enter() -> void:
 	entered = true
 	if island.id != "meadow":
 		_guide()
-	elif explorer.touch_mode:
-		_speak(TOUCH, "Move with the thumb pad, drag to look around, and tap the glowing zap button when you see a sign. Tap the speaker by your goal to hear what to do next!")
-	elif Input.get_connected_joypads().is_empty():
-		_speak(DESKTOP, "Walk with W A S D, look with the mouse, and hop with space. When you see a glowing sign, click to zap it!")
+	elif progress.solved.is_empty():
+		opening_step = 0
+		opening_origin = explorer.position
+		opening_yaw = explorer.rotation.y
+		_record(catalog.hub.onboarding[0])
+		hud.practice_step = 0
 	else:
-		_speak(GUIDE, GUIDE_CAPTION)
+		_guide()
 
 
 func _pause() -> void:
@@ -174,6 +202,7 @@ func _finish_recording() -> void:
 
 
 func _complete() -> void:
+	progress.record_learning("patterns", station.misses)
 	progress.solved["meadow-shape"] = true
 	progress.write()
 	_refresh_status()
@@ -183,6 +212,7 @@ func _complete() -> void:
 
 
 func _complete_lesson(lesson: LessonStation) -> void:
+	progress.record_learning(lesson.definition.get("study", ""), lesson.total_misses)
 	progress.solved[lesson.definition.id] = true
 	progress.write()
 	_celebrate(lesson)
@@ -195,6 +225,7 @@ func _complete_lesson(lesson: LessonStation) -> void:
 
 func _celebrate(at: Node3D) -> void:
 	cheer = 1.65
+	sound.effect("win")
 	var confetti := GPUParticles3D.new()
 	confetti.amount = 28
 	confetti.lifetime = 1.2
@@ -225,6 +256,16 @@ func _physics_process(delta: float) -> void:
 		explorer.camera.rotation.x = -0.02
 		explorer.velocity = Vector3.ZERO
 	island.tick(delta, explorer)
+	sound.tick(delta, voice.playing and not voice.stream_paused, explorer.velocity.length() > 2 and explorer.is_on_floor())
+	_update_opening()
+	if explorer.velocity.length() > 1.2 or voice.playing:
+		idle_guide = 0
+	else:
+		idle_guide += delta
+		var wait := 11.0 if progress.upgrades.has("bell") else 24.0
+		if idle_guide >= wait:
+			idle_guide = 0
+			_guide()
 	if travel_queued:
 		return
 	if is_instance_valid(sky_writer):
@@ -233,12 +274,15 @@ func _physics_process(delta: float) -> void:
 			sky_writer.approach()
 	var nearby := island.nearest_lesson(explorer.position)
 	if nearby:
+		nearby.help_after = progress.help_after(nearby.definition.get("study", ""))
 		nearby.approach()
 	if island.id == "meadow":
 		sun_clock.tick(delta)
 		if explorer.position.distance_to(sun_clock.position) < 7.5:
 			sun_clock.approach()
 		if explorer.position.distance_to(station.position) < 8.8:
+			opening_step = -1
+			hud.practice_step = -1
 			station.approach()
 		if not progress.ended and progress.stars.size() == catalog.star_order.size() and explorer.position.distance_to(Vector3(0, 0, 4)) < 8.0:
 			progress.ended = true
@@ -252,12 +296,20 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	clock += delta
+	if not explorer.active:
+		sound.tick(delta, voice.playing and not voice.stream_paused, false)
 	cheer = maxf(0.0, cheer - delta)
 	puff_hop = maxf(0.0, puff_hop - delta * 1.5)
 	if explorer.active:
 		var offset := explorer.basis * Vector3(-1.12, 1.6 + sin(clock * 4) * 0.15, -2.85)
 		var destination := explorer.position + offset
+		if explorer.reduced_motion:
+			destination = explorer.position + explorer.basis * Vector3(-1.18, 1.65, -2.9)
 		guide_time = maxf(0.0, guide_time - delta)
+		if opening_step == 1 and not explorer.reduced_motion:
+			destination += explorer.basis.x * sin(clock * 2.7) * 0.62
+		elif opening_step == 2 and not explorer.reduced_motion:
+			destination += explorer.basis.x * sin(clock * 2.4) * 0.95
 		if guide_time > 0.0:
 			var point := navigation - explorer.position
 			var direction := Vector3(point.x, 0, point.z).normalized()
@@ -318,7 +370,13 @@ func _load_island(id: String, previous := "") -> void:
 	island.berry_collected.connect(_collect_berry)
 	island.discovery_found.connect(_discover)
 	island.bundle_gathered.connect(garden.gather)
+	island.shard_found.connect(func(line: Array) -> void:
+		_record(line)
+		_refresh_status()
+		sound.effect("win")
+	)
 	island.sparkle_found.connect(func(key: String) -> void:
+		sound.effect("coin")
 		progress.collected[key] = true
 		progress.write()
 		_refresh_status()
@@ -372,6 +430,8 @@ func _travel(id: String) -> void:
 	progress.zone = id
 	progress.write()
 	travel_queued = false
+	opening_step = -1
+	hud.practice_step = -1
 	_refresh_status()
 	_guide()
 
@@ -383,9 +443,10 @@ func _set_sky(palette: Dictionary) -> void:
 	sky.sky_horizon_color = AdventureContent.color(int(palette.skyBottom)).darkened(0.06)
 	sky.ground_horizon_color = sky.sky_horizon_color
 	environment.fog_light_color = AdventureContent.color(int(palette.fog)).darkened(0.08)
-	environment.ambient_light_color = AdventureContent.color(int(palette.ambient))
-	$Sun.light_energy = 0.44 if island.id == "hollow" else 0.77
-	$Sun.light_color = AdventureContent.color(int(palette.sun))
+	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#cebbef"), 0.26)
+	environment.ambient_light_energy = 0.35
+	$Sun.light_energy = 0.45 if island.id == "hollow" else 0.64
+	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffcca4"), 0.29)
 
 
 func _collect_berry() -> void:
@@ -442,6 +503,11 @@ func _guide() -> void:
 func _refresh_status() -> void:
 	var title: String = island.definition.name
 	var count := progress.stars.size()
+	if workshop:
+		workshop.refresh()
+	explorer.rainbow = progress.upgrades.has("rainbow")
+	if market:
+		market._refresh()
 	var goal := "Follow the glowing arches"
 	if island.id == "hollow":
 		goal = "Explore by moonlight"
@@ -492,3 +558,18 @@ func _import_legacy(code: String) -> void:
 		get_tree().reload_current_scene.call_deferred()
 	else:
 		hud.show_import_error()
+
+
+func _update_opening() -> void:
+	if opening_step < 0 or voice.playing:
+		return
+	if opening_step == 0:
+		opening_step = 1
+		_record(catalog.hub.onboarding[1])
+	elif opening_step == 1 and explorer.position.distance_to(opening_origin) > 1.0:
+		opening_step = 2
+		_record(catalog.hub.onboarding[2])
+	elif opening_step == 2 and absf(angle_difference(opening_yaw, explorer.rotation.y)) > 0.18:
+		opening_step = -1
+		_speak(GUIDE, GUIDE_CAPTION)
+	hud.practice_step = opening_step

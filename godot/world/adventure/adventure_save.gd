@@ -17,11 +17,20 @@ var gates: Dictionary = {}
 var arbor := 0
 var wishes := 0
 var legacy_bonus := 0
+var upgrades := {}
+var shards := {}
+var placed := {}
+var grotto := false
+const SUBJECTS := ["letters", "words", "numbers", "patterns", "memory", "time"]
+var learning := {}
+var difficulty := "auto"
 
 
 func _init(catalog: AdventureContent, path: String) -> void:
 	content = catalog
 	base = path
+	for subject in SUBJECTS:
+		learning[subject] = {"attempts": 0, "misses": 0, "firstTry": 0}
 	var latest := {}
 	for slot in 2:
 		var raw := FileAccess.get_file_as_string(_slot_path(slot))
@@ -79,6 +88,9 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	arbor = _bounded(latest.get("arbor"), 6) if garden_full() else 0
 	wishes = _bounded(latest.get("wishes"), 999) if arbor == 6 else 0
 	legacy_bonus = _bounded(latest.get("legacy_bonus"), 1000000)
+	_restore_hub(latest)
+	if latest.get("difficulty") in ["auto", "gentle", "normal", "stretch"]:
+		difficulty = latest.difficulty
 	if latest.get("zone") is String and content.zones.has(latest.zone) and (latest.zone != "hollow" or wishes > 0):
 		zone = latest.zone
 
@@ -95,6 +107,8 @@ func write() -> void:
 		"version": 1, "revision": revision, "zone": zone, "ended": ended,
 		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
 		"bundles": bundles, "gifts": gifts, "gates": gates.keys(), "arbor": arbor, "wishes": wishes, "legacy_bonus": legacy_bonus,
+		"upgrades": upgrades.keys(), "shards": shards.keys(), "placed": placed.keys(), "grotto": grotto,
+		"learning": learning, "difficulty": difficulty,
 	}))
 	file.flush()
 	var write_error := file.get_error()
@@ -114,7 +128,12 @@ func sparkles() -> int:
 		for secret: Dictionary in world.secrets:
 			if discoveries.has(secret.id):
 				total += int(secret.reward)
-	return total
+	for item: Dictionary in content.hub.market.items:
+		if upgrades.has(item.id):
+			total -= int(item.price)
+	if grotto:
+		total += int(content.hub.grotto.reward)
+	return maxi(0, total)
 
 
 func _slot_path(slot: int) -> String:
@@ -201,6 +220,19 @@ func _merge_legacy(old: Dictionary) -> void:
 		wishes = maxi(wishes, _bounded(old.get("wishes"), 999))
 	if stars.size() == content.star_order.size() and old.get("ended") == true:
 		ended = true
+	_restore_hub(old)
+	var spent := 0
+	for item: Dictionary in content.hub.market.items:
+		if upgrades.has(item.id):
+			spent += int(item.price)
+	if sparkles() == 0 and spent > 0:
+		# Preserve the beta's net balance even when past earnings came from
+		# activities that the native game tracks differently.
+		var held := upgrades
+		upgrades = {}
+		var earned := sparkles()
+		upgrades = held
+		legacy_bonus += maxi(0, spent - earned)
 	legacy_bonus += maxi(0, _bounded(old.get("sparkles"), 1000000) - sparkles())
 
 
@@ -214,3 +246,65 @@ static func _legacy_checksum(value: String) -> String:
 			codepoint = 0xdc00 | (rest & 0x3ff)
 		hash_value = ((hash_value ^ codepoint) * 0x01000193) & 0xffffffff
 	return "%08x" % hash_value
+
+
+func _restore_hub(data: Dictionary) -> void:
+	var ids := {}
+	var native_shards := {}
+	for item: Dictionary in content.hub.ornaments:
+		ids[item.id] = true
+		if not item.get("market", false):
+			native_shards[item.id] = true
+	upgrades.merge(_known_ids(data.get("upgrades"), ["magnet", "bell", "lantern", "rainbow"]))
+	shards.merge(_known_ids(data.get("shards"), native_shards))
+	for id: String in _known_ids(data.get("placed"), ids):
+		if shards.has(id) or (id == "lantern" and upgrades.has(id)):
+			placed[id] = true
+	grotto = grotto or (data.get("grotto") == true and grotto_unlocked())
+	var source: Variant = data.get("learning")
+	if source is Dictionary:
+		for subject in SUBJECTS:
+			var entry: Variant = source.get(subject)
+			if entry is Dictionary and _bounded(entry.get("attempts"), 100000) > learning[subject].attempts:
+				var attempts := _bounded(entry.get("attempts"), 100000)
+				learning[subject] = {
+					"attempts": attempts, "misses": _bounded(entry.get("misses"), 100000),
+					"firstTry": _bounded(entry.get("firstTry"), attempts),
+				}
+
+
+func grotto_unlocked() -> bool:
+	for keepsake: Dictionary in content.hub.keepsakes:
+		if not discoveries.has(keepsake.id):
+			return false
+	return true
+
+
+func purchase(item: Dictionary) -> bool:
+	if upgrades.has(item.id) or sparkles() < int(item.price):
+		return false
+	upgrades[item.id] = true
+	write()
+	return true
+
+
+func record_learning(subject: String, misses: int) -> void:
+	if not learning.has(subject):
+		return
+	var entry: Dictionary = learning[subject]
+	entry.attempts += 1
+	entry.misses += misses
+	entry.firstTry += int(misses == 0)
+
+
+func help_after(subject: String) -> int:
+	if difficulty != "auto":
+		return {"gentle": 1, "normal": 2, "stretch": 3}[difficulty]
+	var entry: Dictionary = learning.get(subject, {})
+	var attempts: int = entry.get("attempts", 0)
+	if attempts < 2:
+		return 2
+	var rate := float(entry.firstTry) / attempts
+	if rate <= 0.4:
+		return 1
+	return 3 if attempts >= 3 and rate >= 0.8 else 2

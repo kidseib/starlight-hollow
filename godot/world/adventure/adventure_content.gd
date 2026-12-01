@@ -10,6 +10,7 @@ var lines: Dictionary
 var star_order: Array
 var sun_clock: Dictionary
 var garden: Dictionary
+var hub: Dictionary
 var sky_writer: Dictionary
 var pages: Dictionary = {}
 var recordings: Dictionary = {}
@@ -22,6 +23,7 @@ func _init() -> void:
 	star_order = data.star_order
 	sun_clock = data.sun_clock
 	garden = data.garden
+	hub = data.hub
 	sky_writer = data.sky_writer
 
 

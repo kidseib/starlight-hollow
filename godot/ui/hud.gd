@@ -21,9 +21,21 @@ var sparkles := 0
 var using_whisk := false
 var basket_count := 0
 var import_button: Button
-var import_window: ConfirmationDialog
+var import_window: PanelContainer
 var import_text: TextEdit
 var import_error: Label
+var practice_step := -1
+var options_button: Button
+var options: PanelContainer
+var report: Label
+var save: AdventureSave
+var voice_player: AudioStreamPlayer
+var settings := ConfigFile.new()
+var captions_enabled := true
+var large_ui := false
+var effects_volume := 0.7
+var effects_changed: Callable
+var menu_stack: VBoxContainer
 
 
 func _ready() -> void:
@@ -41,6 +53,7 @@ func _ready() -> void:
 	start_card.offset_left = 54
 	start_card.offset_top = -133
 	var stack := VBoxContainer.new()
+	menu_stack = stack
 	stack.add_theme_constant_override("separation", 12)
 	start_card.add_child(stack)
 	title = _label("SUNBEAM MEADOW", 17, Color("#f5c98c"))
@@ -63,31 +76,30 @@ func _ready() -> void:
 	import_button.text = "Grown-ups • Import a beta save"
 	import_button.hide()
 	stack.add_child(import_button)
-	import_window = ConfirmationDialog.new()
-	import_window.title = "Import Starlight Hollow beta progress"
-	import_window.ok_button_text = "Import"
-	import_window.min_size = Vector2i(430, 255)
-	add_child(import_window)
+	import_window = _modal()
 	var fields := VBoxContainer.new()
+	fields.add_theme_constant_override("separation", 10)
 	import_window.add_child(fields)
-	var instruction := _label("Paste the SH1 save code from the beta game's pause screen.", 16, Color.WHITE)
-	instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	fields.add_child(instruction)
+	fields.add_child(_label("Import beta progress", 27, Color("#fff2d2")))
+	fields.add_child(_label("Paste the SH1 code from the beta pause screen.", 18, Color.WHITE))
 	import_text = TextEdit.new()
-	import_text.custom_minimum_size.y = 88
+	import_text.custom_minimum_size = Vector2(440, 96)
 	import_text.placeholder_text = "SH1.…"
 	import_text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	fields.add_child(import_text)
 	import_error = _label("", 16, Color("#ffae94"))
 	fields.add_child(import_error)
+	var actions := HBoxContainer.new()
+	fields.add_child(actions)
+	_button(actions, "Back", func() -> void: _close_modal(import_window))
+	_button(actions, "Import progress", func() -> void: legacy_imported.emit(import_text.text))
 	import_button.pressed.connect(func() -> void:
 		import_error.text = ""
-		import_window.popup_centered()
+		_open_modal(import_window)
 		import_text.grab_focus()
 	)
-	import_window.confirmed.connect(func() -> void:
-		legacy_imported.emit(import_text.text)
-	)
+	options_button = _button(stack, "Settings & learning", _show_settings)
+	options_button.hide()
 
 	caption_card = Panel.new()
 	caption_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -110,10 +122,11 @@ func _process(delta: float) -> void:
 	var playing := is_instance_valid(explorer) and explorer.active
 	if playing:
 		caption_time = maxf(0, caption_time - delta)
-	caption_card.visible = caption_time > 0 and playing
+	caption_card.visible = caption_time > 0 and playing and captions_enabled
+	caption.add_theme_font_size_override("font_size", 26 if large_ui else 22)
 	if caption_card.visible:
 		var width := minf(670, size.x - 36)
-		caption_card.size = Vector2(width, 90)
+		caption_card.size = Vector2(width, 108 if large_ui else 90)
 		var bottom := 172.0 if explorer.touch_mode else 60.0
 		caption_card.position = Vector2((size.x - width) * 0.5, size.y - bottom - caption_card.size.y)
 	queue_redraw()
@@ -123,8 +136,13 @@ func show_menu(is_pause: bool) -> void:
 	intro_shade.show()
 	start_card.show()
 	import_button.visible = is_pause
+	options_button.visible = is_pause
 	heading.text = "Take a little break" if is_pause else "Starlight Hollow"
 	enter_button.text = "Keep exploring" if is_pause else "Explore"
+
+
+func modal_open() -> bool:
+	return import_window.visible or (is_instance_valid(options) and options.visible)
 
 
 func hide_menu() -> void:
@@ -171,10 +189,12 @@ func _draw() -> void:
 		_touch_button(spots.replay, 31, "♪", 30, cream)
 		_touch_button(spots.pause, 31, "Ⅱ", 25, cream)
 	else:
-		var hint := "WASD  Walk    •    Mouse  Look    •    Space  Hop    •    Click  Use    •    Q  Tool    •    R  Listen    •    Esc  Pause"
-		if not Input.get_connected_joypads().is_empty():
+		var hint := "✦  Click     ↻  Q     ♪  R     Ⅱ  Esc"
+		if practice_step >= 0:
+			hint = ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
+		elif not Input.get_connected_joypads().is_empty():
 			hint = "Sticks  Walk / Look    •    A  Hop    •    X  Use    •    B  Tool    •    Y  Listen    •    Start  Pause"
-		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 16, cream)
+		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 22 if large_ui or practice_step >= 0 else 16, cream)
 
 
 func _touch_button(at: Vector2, radius: float, icon: String, font_size: int, color: Color) -> void:
@@ -232,4 +252,131 @@ func set_tool(whisk: bool, bundles: Dictionary) -> void:
 
 func show_import_error() -> void:
 	import_error.text = "That code could not be read. Copy the whole SH1 code."
-	import_window.popup_centered.call_deferred()
+	_open_modal(import_window)
+
+
+func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStreamPlayer) -> void:
+	explorer = player
+	save = checkpoint
+	voice_player = voice
+	settings.load(save.base + "-settings.cfg")
+	captions_enabled = settings.get_value("comfort", "captions", true)
+	large_ui = settings.get_value("comfort", "large", false)
+	explorer.aim_assist = settings.get_value("comfort", "aim", true)
+	explorer.reduced_motion = settings.get_value("comfort", "motion", false)
+	explorer.sensitivity = settings.get_value("comfort", "sensitivity", 1.0)
+	voice_player.volume_db = linear_to_db(maxf(settings.get_value("comfort", "voice", 1.0), 0.0001))
+	effects_volume = settings.get_value("comfort", "effects", 0.7)
+
+
+func _show_settings() -> void:
+	if not is_instance_valid(options):
+		options = _modal()
+		var list := VBoxContainer.new()
+		list.add_theme_constant_override("separation", 8)
+		options.add_child(list)
+		list.add_child(_label("Settings & learning", 27, Color("#fff2d2")))
+		_toggle(list, "Captions", captions_enabled, func(value: bool) -> void: captions_enabled = value, "captions")
+		_toggle(list, "Large captions and controls", large_ui, func(value: bool) -> void: large_ui = value, "large")
+		_toggle(list, "Reduced camera motion", explorer.reduced_motion, func(value: bool) -> void: explorer.reduced_motion = value, "motion")
+		_toggle(list, "Gentle aim assistance", explorer.aim_assist, func(value: bool) -> void: explorer.aim_assist = value, "aim")
+		_slider(list, "Look sensitivity", 0.25, 2.0, explorer.sensitivity, func(v: float) -> void: explorer.sensitivity = v, "sensitivity")
+		_slider(list, "Dialogue", 0.0, 1.0, settings.get_value("comfort", "voice", 1.0), func(v: float) -> void: voice_player.volume_db = linear_to_db(maxf(v, 0.0001)), "voice")
+		_slider(list, "Music and effects", 0.0, 1.0, effects_volume, func(v: float) -> void:
+			effects_volume = v
+			if effects_changed.is_valid():
+				effects_changed.call(v)
+		, "effects")
+		var difficulty_row := HBoxContainer.new()
+		list.add_child(difficulty_row)
+		difficulty_row.add_child(_label("Puzzle help", 17, Color.WHITE))
+		var levels := OptionButton.new()
+		difficulty_row.add_child(levels)
+		var modes := ["auto", "gentle", "normal", "stretch"]
+		for mode in modes:
+			levels.add_item(mode.capitalize())
+		levels.selected = modes.find(save.difficulty)
+		levels.item_selected.connect(func(index: int) -> void:
+			save.difficulty = modes[index]
+			save.write()
+		)
+		report = _label("", 16, Color("#f5d59f"))
+		list.add_child(report)
+		_button(list, "Back", func() -> void: _close_modal(options))
+	var rows: Array[String] = []
+	for subject: String in save.SUBJECTS:
+		var entry: Dictionary = save.learning[subject]
+		rows.append("%s   %d solved  •  %d first try" % [subject.capitalize(), entry.attempts, entry.firstTry])
+	report.text = "
+".join(rows)
+	_open_modal(options)
+
+
+func _modal() -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _panel(Color("#24253dfc"), Color("#e9bc79")))
+	add_child(panel)
+	panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	panel.hide()
+	return panel
+
+
+func _open_modal(panel: PanelContainer) -> void:
+	start_card.hide()
+	panel.show()
+	panel.reset_size()
+	_center_modal(panel)
+	_center_modal.call_deferred(panel)
+
+
+func _close_modal(panel: PanelContainer) -> void:
+	panel.hide()
+	start_card.show()
+
+
+func _button(root: Control, text: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size.y = 37
+	root.add_child(button)
+	button.pressed.connect(action)
+	return button
+
+
+func _toggle(root: Control, text: String, value: bool, update: Callable, key: String) -> void:
+	var check := CheckButton.new()
+	check.text = text
+	check.button_pressed = value
+	root.add_child(check)
+	check.toggled.connect(func(enabled: bool) -> void:
+		update.call(enabled)
+		_store_setting(key, enabled)
+	)
+
+
+func _slider(root: Control, text: String, low: float, high: float, value: float, update: Callable, key: String) -> void:
+	var row := HBoxContainer.new()
+	root.add_child(row)
+	var label := _label(text, 17, Color.WHITE)
+	label.custom_minimum_size.x = 175
+	row.add_child(label)
+	var track := HSlider.new()
+	track.custom_minimum_size.x = 160
+	track.min_value = low
+	track.max_value = high
+	track.step = 0.05
+	track.value = value
+	row.add_child(track)
+	track.value_changed.connect(func(amount: float) -> void:
+		update.call(amount)
+		_store_setting(key, amount)
+	)
+
+
+func _store_setting(key: String, value: Variant) -> void:
+	settings.set_value("comfort", key, value)
+	settings.save(save.base + "-settings.cfg")
+
+
+func _center_modal(panel: PanelContainer) -> void:
+	panel.position = (size - panel.size) * 0.5

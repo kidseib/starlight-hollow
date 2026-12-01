@@ -80,6 +80,8 @@ func _run() -> void:
 	await create_timer(0.12).timeout
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [meadow.save_base, slot])
+	meadow.sound.stop()
+	OS.delay_msec(75)
 	meadow.queue_free()
 	await process_frame
 	print("Slice smoke: %d failure(s)" % errors)

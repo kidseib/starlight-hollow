@@ -23,7 +23,7 @@ const island = new Island(zone);
 island.surface.name = 'Walkable';
 const station = zone.stations[0];
 const blockers = [
-  { x: 0, z: 4, r: 8 }, { ...zone.spawn, r: 7 },
+  { x: 0, z: 4, r: 8 }, { x: 11, z: 10, r: 7 }, { x: 6.4, z: 21.5, r: 3.8 }, { ...zone.spawn, r: 7 },
   ...zone.stations.map(s => ({ ...s, r: 7 })),
   ...zone.portals.map(p => ({ ...p, r: 5 })),
 ];

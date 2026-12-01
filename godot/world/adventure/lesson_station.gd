@@ -4,6 +4,7 @@ extends Node3D
 signal narrated(line: Array)
 signal completed(lesson: LessonStation)
 signal page_turned(id: String, page: int)
+signal advanced(lesson: LessonStation, step: int)
 
 var definition: Dictionary
 var catalog: AdventureContent
@@ -12,6 +13,8 @@ var solved := false
 var prompted := false
 var progress := 0
 var misses := 0
+var total_misses := 0
+var help_after := 2
 var targets: Array[ZapTarget] = []
 var tiles: Array[MeshInstance3D] = []
 var icons: Array[Sprite3D] = []
@@ -62,7 +65,8 @@ func _ready() -> void:
 	center.position = Vector3(0, 3.24, 0)
 	center.zapped.connect(replay)
 	Scenery.orb(center, 0.79, Vector3.ZERO, ink).scale.z = 0.33
-	sign_icon = Scenery.picture(center, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.29))
+	sign_icon = Scenery.picture(center, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36))
+
 	var glyph_mesh := PrismMesh.new()
 	glyph_mesh.size = Vector3(0.62, 0.51, 0.19)
 	beacon = Scenery.place(self, glyph_mesh, Vector3(0, 4.68, 0), bright_surface)
@@ -148,10 +152,11 @@ func select(index: int) -> void:
 		_play_beat(choices[index].key)
 	if choices[index].key != answers[progress]:
 		misses += 1
+		total_misses += 1
 		var line: Array = definition.get("wrong", catalog.lines.retry) if misses == 1 else definition.hint
 		narrated.emit(line)
 		feedback = 0.45
-		if misses >= 3 and definition.kind != "memory":
+		if misses >= help_after and definition.kind != "memory":
 			for i in choices.size():
 				if choices[i].key == answers[progress]:
 					_light(i)
@@ -169,6 +174,7 @@ func select(index: int) -> void:
 			_queue_line(praise, definition.rounds[page].ask)
 		return
 	progress += 1
+	advanced.emit(self, progress)
 	if progress >= answers.size():
 		_complete()
 		return
@@ -186,10 +192,15 @@ func select(index: int) -> void:
 
 func _process(delta: float) -> void:
 	time += delta
+	var camera := get_viewport().get_camera_3d()
+	if camera:
+		var offset := sign_icon.get_parent().to_local(camera.global_position) as Vector3
+		offset.y = 0
+		sign_icon.position = offset.normalized() * 0.37
 	beacon.position.y = 4.68 + sin(time * 2.6) * 0.17
 	if feedback > 0.0:
 		feedback -= delta
-		if feedback <= 0.0 and misses < 3 and not solved:
+		if feedback <= 0.0 and misses < help_after and not solved:
 			_light(-1)
 	if not round_ask.is_empty():
 		wait -= delta

@@ -5,6 +5,7 @@ signal narration_requested
 signal pause_requested
 signal target_changed(target: ZapTarget)
 signal tool_changed(is_whisk: bool)
+signal zap_fired
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -22,6 +23,12 @@ var recoil := 0.0
 var whisk: Node3D
 var fan: Node3D
 var using_whisk := false
+var sensitivity := 1.0
+var reduced_motion := false
+var aim_assist := true
+var rainbow := false
+var jump_buffer := 0.0
+var floor_grace := 0.0
 
 
 func _ready() -> void:
@@ -131,24 +138,31 @@ func _physics_process(delta: float) -> void:
 	var direction := basis * Vector3(move.x, 0, move.y)
 	velocity.x = move_toward(velocity.x, direction.x * 5.8, delta * 28.0)
 	velocity.z = move_toward(velocity.z, direction.z * 5.8, delta * 28.0)
+	floor_grace = 0.12 if is_on_floor() else maxf(0, floor_grace - delta)
+	jump_buffer = 0.14 if pending_jump else maxf(0, jump_buffer - delta)
 	if not is_on_floor():
 		velocity.y -= delta * 16.0
-	elif pending_jump:
+	if jump_buffer > 0.0 and floor_grace > 0.0:
 		velocity.y = 5.1
+		jump_buffer = 0.0
+		floor_grace = 0.0
 	pending_jump = false
 	move_and_slide()
 	aim.force_raycast_update()
 	var target := aim.get_collider() as ZapTarget
+	if not target and aim_assist and not using_whisk and pending_zap:
+		target = _assist_target()
 	if target != current_target:
 		current_target = target
 		target_changed.emit(target)
 	recoil = move_toward(recoil, 0.0, delta * 5.4)
-	blaster.position.z = -0.89 + recoil * 0.13
+	blaster.position.z = -0.89 + recoil * (0.0 if reduced_motion else 0.13)
 	if pending_zap:
 		pending_zap = false
 		if not using_whisk:
 			recoil = 1.0
 			_zap_flash()
+			zap_fired.emit()
 			if current_target:
 				current_target.zap()
 	if using_whisk:
@@ -162,12 +176,12 @@ func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
 
 
 func _look(amount: Vector2) -> void:
-	rotate_y(-amount.x)
-	camera.rotation.x = clampf(camera.rotation.x - amount.y, -1.32, 1.32)
+	rotate_y(-amount.x * sensitivity)
+	camera.rotation.x = clampf(camera.rotation.x - amount.y * sensitivity, -1.32, 1.32)
 
 
 func _zap_flash() -> void:
-	var bolt := Scenery.orb(get_parent(), 0.08, Vector3.ZERO, Scenery.material(Color("#ffeb9d"), 1.0))
+	var bolt := Scenery.orb(get_parent(), 0.08, Vector3.ZERO, Scenery.material(Color.from_hsv(fmod(Time.get_ticks_msec() * 0.001, 1.0), 0.72, 1.0) if rainbow else Color("#ffeb9d"), 1.0))
 	bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bolt.global_position = blaster.global_transform * Vector3(0, 0.005, -0.63)
 	var endpoint := aim.get_collision_point() if aim.is_colliding() else aim.to_global(aim.target_position)
@@ -187,3 +201,16 @@ func _switch_tool() -> void:
 	blaster.visible = not using_whisk
 	pending_zap = false
 	tool_changed.emit(using_whisk)
+
+
+func _assist_target() -> ZapTarget:
+	var start := camera.global_position
+	var axes := camera.global_basis
+	var endpoint := start - axes.z * 12.0
+	var space := get_world_3d().direct_space_state
+	for offset in [axes.x, -axes.x, axes.y, -axes.y]:
+		var query := PhysicsRayQueryParameters3D.create(start, endpoint + offset * 0.52, 3, [get_rid()])
+		var hit := space.intersect_ray(query)
+		if hit.get("collider") is ZapTarget:
+			return hit.collider
+	return null

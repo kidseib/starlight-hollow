@@ -8,6 +8,11 @@
   ],
   "zones": {
     "meadow": {
+      "shard": [
+        -19.73589289590687,
+        -0.5664694321373712,
+        -34.33153843918581
+      ],
       "name": "Sunbeam Meadow",
       "radius": 60,
       "palette": {
@@ -257,6 +262,7 @@
         {
           "id": "meadow-shape",
           "subject": "Shapes",
+          "study": "patterns",
           "kind": "pick",
           "at": [
             -13,
@@ -264,20 +270,20 @@
             20
           ],
           "yaw": 2.393214606066275,
-          "sign": 1,
+          "sign": 9,
           "pattern": [],
           "choices": [
             {
               "key": "triangle",
-              "glyph": 2
+              "glyph": 10
             },
             {
               "key": "circle",
-              "glyph": 3
+              "glyph": 11
             },
             {
               "key": "square",
-              "glyph": 4
+              "glyph": 12
             }
           ],
           "answers": [
@@ -295,6 +301,7 @@
         {
           "id": "meadow-color",
           "subject": "Colors",
+          "study": "patterns",
           "kind": "pick",
           "at": [
             13,
@@ -302,20 +309,20 @@
             20
           ],
           "yaw": -2.393214606066275,
-          "sign": 5,
+          "sign": 13,
           "pattern": [],
           "choices": [
             {
               "key": "pink",
-              "glyph": 6
+              "glyph": 14
             },
             {
               "key": "blue",
-              "glyph": 7
+              "glyph": 15
             },
             {
               "key": "yellow",
-              "glyph": 8
+              "glyph": 16
             }
           ],
           "answers": [
@@ -387,6 +394,11 @@
       ]
     },
     "grove": {
+      "shard": [
+        -38.25473727159717,
+        -0.28414799622158915,
+        -1.3904949770043595
+      ],
       "name": "Letterleaf Grove",
       "radius": 58,
       "palette": {
@@ -659,6 +671,7 @@
         {
           "id": "grove-b",
           "subject": "Letter sounds",
+          "study": "letters",
           "kind": "pick",
           "at": [
             -18,
@@ -666,20 +679,20 @@
             16
           ],
           "yaw": 2.297438667476622,
-          "sign": 9,
+          "sign": 17,
           "pattern": [],
           "choices": [
             {
               "key": "D",
-              "glyph": 10
+              "glyph": 18
             },
             {
               "key": "B",
-              "glyph": 11
+              "glyph": 19
             },
             {
               "key": "P",
-              "glyph": 12
+              "glyph": 20
             }
           ],
           "answers": [
@@ -697,6 +710,7 @@
         {
           "id": "grove-f",
           "subject": "Letter sounds",
+          "study": "letters",
           "kind": "pick",
           "at": [
             17,
@@ -704,20 +718,20 @@
             12
           ],
           "yaw": -2.185459278717062,
-          "sign": 13,
+          "sign": 21,
           "pattern": [],
           "choices": [
             {
               "key": "S",
-              "glyph": 14
+              "glyph": 22
             },
             {
               "key": "K",
-              "glyph": 15
+              "glyph": 23
             },
             {
               "key": "F",
-              "glyph": 16
+              "glyph": 24
             }
           ],
           "answers": [
@@ -735,6 +749,7 @@
         {
           "id": "grove-sun",
           "subject": "Spelling",
+          "study": "words",
           "kind": "sequence",
           "at": [
             -4,
@@ -742,20 +757,20 @@
             -10
           ],
           "yaw": 0.3805063771123649,
-          "sign": 0,
+          "sign": 8,
           "pattern": [],
           "choices": [
             {
               "key": "N",
-              "glyph": 17
+              "glyph": 25
             },
             {
               "key": "S",
-              "glyph": 14
+              "glyph": 22
             },
             {
               "key": "U",
-              "glyph": 18
+              "glyph": 26
             }
           ],
           "answers": [
@@ -775,6 +790,7 @@
         {
           "id": "grove-m",
           "subject": "Letter sounds",
+          "study": "letters",
           "kind": "pick",
           "at": [
             24,
@@ -782,20 +798,20 @@
             -22
           ],
           "yaw": -0.8288490587889791,
-          "sign": 19,
+          "sign": 27,
           "pattern": [],
           "choices": [
             {
               "key": "W",
-              "glyph": 20
+              "glyph": 28
             },
             {
               "key": "M",
-              "glyph": 21
+              "glyph": 29
             },
             {
               "key": "N",
-              "glyph": 17
+              "glyph": 25
             }
           ],
           "answers": [
@@ -813,6 +829,7 @@
         {
           "id": "grove-cat",
           "subject": "Listening",
+          "study": "letters",
           "kind": "pick",
           "at": [
             -24,
@@ -820,20 +837,20 @@
             -26
           ],
           "yaw": 0.7454194762741583,
-          "sign": 22,
+          "sign": 30,
           "pattern": [],
           "choices": [
             {
               "key": "T",
-              "glyph": 23
+              "glyph": 31
             },
             {
               "key": "G",
-              "glyph": 24
+              "glyph": 32
             },
             {
               "key": "C",
-              "glyph": 25
+              "glyph": 33
             }
           ],
           "answers": [
@@ -853,6 +870,7 @@
         {
           "id": "grove-bramble",
           "subject": "The Sleepy Bramble",
+          "study": "words",
           "kind": "pick",
           "mechanism": "word",
           "at": [
@@ -861,22 +879,22 @@
             14.050535362943451
           ],
           "yaw": -1.9890206563741257,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "moss",
-              "glyph": 27,
+              "glyph": 35,
               "say": []
             },
             {
               "key": "milk",
-              "glyph": 28,
+              "glyph": 36,
               "say": []
             },
             {
               "key": "mud",
-              "glyph": 29,
+              "glyph": 37,
               "say": []
             }
           ],
@@ -900,11 +918,13 @@
             "Almost! Try another stone. Listen again: mmm... oss... moss."
           ],
           "reward": 8,
-          "art": 0
+          "art": 0,
+          "physical_steps": 1
         },
         {
           "id": "grove-sounds",
           "subject": "The Sound Arch",
+          "study": "letters",
           "kind": "sequence",
           "mechanism": "blend",
           "at": [
@@ -913,27 +933,27 @@
             -35.29321275668359
           ],
           "yaw": 0.19739555984988078,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "s",
-              "glyph": 30,
+              "glyph": 38,
               "say": []
             },
             {
               "key": "u",
-              "glyph": 31,
+              "glyph": 39,
               "say": []
             },
             {
               "key": "n",
-              "glyph": 32,
+              "glyph": 40,
               "say": []
             },
             {
               "key": "p",
-              "glyph": 33,
+              "glyph": 41,
               "say": []
             }
           ],
@@ -959,7 +979,8 @@
             "That sound is not next. Listen again: sss... uhh... nnn. Try the first sound."
           ],
           "reward": 8,
-          "art": 1
+          "art": 1,
+          "physical_steps": 1
         }
       ],
       "secrets": [
@@ -1016,6 +1037,11 @@
       ]
     },
     "falls": {
+      "shard": [
+        38.26934138636983,
+        0.32329622091814625,
+        -0.9032772849360348
+      ],
       "name": "Tallybrook Falls",
       "radius": 58,
       "palette": {
@@ -1273,6 +1299,7 @@
         {
           "id": "falls-count",
           "subject": "Counting",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             -17,
@@ -1280,20 +1307,20 @@
             17
           ],
           "yaw": 2.356194490192345,
-          "sign": 34,
+          "sign": 42,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 35
+              "glyph": 43
             },
             {
               "key": "6",
-              "glyph": 36
+              "glyph": 44
             },
             {
               "key": "5",
-              "glyph": 37
+              "glyph": 45
             }
           ],
           "answers": [
@@ -1311,6 +1338,7 @@
         {
           "id": "falls-add",
           "subject": "Adding",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             16,
@@ -1318,20 +1346,20 @@
             15
           ],
           "yaw": -2.323947607757091,
-          "sign": 38,
+          "sign": 46,
           "pattern": [],
           "choices": [
             {
               "key": "5",
-              "glyph": 39
+              "glyph": 47
             },
             {
               "key": "4",
-              "glyph": 40
+              "glyph": 48
             },
             {
               "key": "6",
-              "glyph": 41
+              "glyph": 49
             }
           ],
           "answers": [
@@ -1349,6 +1377,7 @@
         {
           "id": "falls-more",
           "subject": "Comparing",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             -2,
@@ -1356,16 +1385,16 @@
             -8
           ],
           "yaw": 0.24497866312686414,
-          "sign": 42,
+          "sign": 50,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 35
+              "glyph": 43
             },
             {
               "key": "7",
-              "glyph": 43
+              "glyph": 51
             }
           ],
           "answers": [
@@ -1383,6 +1412,7 @@
         {
           "id": "falls-order",
           "subject": "Number order",
+          "study": "numbers",
           "kind": "sequence",
           "at": [
             22,
@@ -1390,24 +1420,24 @@
             -20
           ],
           "yaw": -0.8329812666744317,
-          "sign": 44,
+          "sign": 52,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 40
+              "glyph": 48
             },
             {
               "key": "2",
-              "glyph": 45
+              "glyph": 53
             },
             {
               "key": "1",
-              "glyph": 46
+              "glyph": 54
             },
             {
               "key": "3",
-              "glyph": 47
+              "glyph": 55
             }
           ],
           "answers": [
@@ -1428,6 +1458,7 @@
         {
           "id": "falls-sub",
           "subject": "Taking away",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             -22,
@@ -1435,20 +1466,20 @@
             -22
           ],
           "yaw": 0.7853981633974483,
-          "sign": 48,
+          "sign": 56,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 40
+              "glyph": 48
             },
             {
               "key": "3",
-              "glyph": 47
+              "glyph": 55
             },
             {
               "key": "2",
-              "glyph": 45
+              "glyph": 53
             }
           ],
           "answers": [
@@ -1468,6 +1499,7 @@
         {
           "id": "falls-steps",
           "subject": "The Counting Steps",
+          "study": "numbers",
           "kind": "sequence",
           "mechanism": "crossing",
           "at": [
@@ -1476,37 +1508,37 @@
             -25.242106076723353
           ],
           "yaw": 0.13255153229667402,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "1",
-              "glyph": 46,
+              "glyph": 54,
               "say": []
             },
             {
               "key": "2",
-              "glyph": 45,
+              "glyph": 53,
               "say": []
             },
             {
               "key": "3",
-              "glyph": 47,
+              "glyph": 55,
               "say": []
             },
             {
               "key": "4",
-              "glyph": 40,
+              "glyph": 48,
               "say": []
             },
             {
               "key": "5",
-              "glyph": 39,
+              "glyph": 47,
               "say": []
             },
             {
               "key": "6",
-              "glyph": 41,
+              "glyph": 49,
               "say": []
             }
           ],
@@ -1534,11 +1566,13 @@
             "That is not the next number. Start at one and count up: one, two, three..."
           ],
           "reward": 8,
-          "art": 0
+          "art": 0,
+          "physical_steps": 5
         },
         {
           "id": "falls-twenty",
           "subject": "The Twenty Steps",
+          "study": "numbers",
           "kind": "sequence",
           "mechanism": "crossing",
           "at": [
@@ -1547,37 +1581,37 @@
             -27.60244479246949
           ],
           "yaw": -0.4124104415973873,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "16",
-              "glyph": 49,
+              "glyph": 57,
               "say": []
             },
             {
               "key": "17",
-              "glyph": 50,
+              "glyph": 58,
               "say": []
             },
             {
               "key": "18",
-              "glyph": 51,
+              "glyph": 59,
               "say": []
             },
             {
               "key": "19",
-              "glyph": 52,
+              "glyph": 60,
               "say": []
             },
             {
               "key": "20",
-              "glyph": 53,
+              "glyph": 61,
               "say": []
             },
             {
               "key": "13",
-              "glyph": 54,
+              "glyph": 62,
               "say": []
             }
           ],
@@ -1605,11 +1639,13 @@
             "That is not the next teen number. Count with me: sixteen, seventeen, eighteen... Try sixteen first."
           ],
           "reward": 8,
-          "art": 1
+          "art": 1,
+          "physical_steps": 5
         },
         {
           "id": "falls-spouts",
           "subject": "The Twin Spouts",
+          "study": "numbers",
           "kind": "sequence",
           "mechanism": "spout-ladder",
           "at": [
@@ -1618,37 +1654,37 @@
             -6.588387925579889
           ],
           "yaw": -1.2722973952087173,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "2",
-              "glyph": 45,
+              "glyph": 53,
               "say": []
             },
             {
               "key": "4",
-              "glyph": 40,
+              "glyph": 48,
               "say": []
             },
             {
               "key": "6",
-              "glyph": 41,
+              "glyph": 49,
               "say": []
             },
             {
               "key": "8",
-              "glyph": 55,
+              "glyph": 63,
               "say": []
             },
             {
               "key": "10",
-              "glyph": 56,
+              "glyph": 64,
               "say": []
             },
             {
               "key": "1",
-              "glyph": 46,
+              "glyph": 54,
               "say": []
             }
           ],
@@ -1676,11 +1712,13 @@
             "That number is not next. Count by twos: two... four... six... Try two first."
           ],
           "reward": 8,
-          "art": 2
+          "art": 2,
+          "physical_steps": 1
         },
         {
           "id": "falls-fives",
           "subject": "The Crate Ferry",
+          "study": "numbers",
           "kind": "sequence",
           "mechanism": "crate-ferry",
           "at": [
@@ -1689,27 +1727,27 @@
             -3.270125515581083
           ],
           "yaw": 1.4181469983996315,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "5",
-              "glyph": 39,
+              "glyph": 47,
               "say": []
             },
             {
               "key": "10",
-              "glyph": 56,
+              "glyph": 64,
               "say": []
             },
             {
               "key": "15",
-              "glyph": 57,
+              "glyph": 65,
               "say": []
             },
             {
               "key": "6",
-              "glyph": 41,
+              "glyph": 49,
               "say": []
             }
           ],
@@ -1735,11 +1773,13 @@
             "That is not the next group. Count in fives: five... ten... fifteen. Try five first."
           ],
           "reward": 8,
-          "art": 3
+          "art": 3,
+          "physical_steps": 1
         },
         {
           "id": "falls-bridge",
           "subject": "The Sunken Crossing",
+          "study": "numbers",
           "kind": "pick",
           "mechanism": "count",
           "at": [
@@ -1748,22 +1788,22 @@
             17.3374390581189
           ],
           "yaw": -2.1587989303424644,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "5",
-              "glyph": 39,
+              "glyph": 47,
               "say": []
             },
             {
               "key": "6",
-              "glyph": 41,
+              "glyph": 49,
               "say": []
             },
             {
               "key": "7",
-              "glyph": 58,
+              "glyph": 66,
               "say": []
             }
           ],
@@ -1787,11 +1827,13 @@
             "Not that one yet. Count the lilies slowly, then try again."
           ],
           "reward": 8,
-          "art": 4
+          "art": 4,
+          "physical_steps": 1
         },
         {
           "id": "falls-cairn",
           "subject": "The Counting Cairn",
+          "study": "numbers",
           "kind": "pages",
           "mechanism": "number-cairn",
           "at": [
@@ -1800,37 +1842,37 @@
             -19.44557658295194
           ],
           "yaw": -1.0096329145065444,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "14",
-              "glyph": 59,
+              "glyph": 67,
               "say": []
             },
             {
               "key": "16",
-              "glyph": 49,
+              "glyph": 57,
               "say": []
             },
             {
               "key": "17",
-              "glyph": 50,
+              "glyph": 58,
               "say": []
             },
             {
               "key": "18",
-              "glyph": 51,
+              "glyph": 59,
               "say": []
             },
             {
               "key": "19",
-              "glyph": 52,
+              "glyph": 60,
               "say": []
             },
             {
               "key": "20",
-              "glyph": 53,
+              "glyph": 61,
               "say": []
             }
           ],
@@ -1866,36 +1908,36 @@
               ],
               "praise": [],
               "answer": "16",
-              "sign": 57,
+              "sign": 65,
               "choices": [
                 {
                   "key": "14",
-                  "glyph": 59,
+                  "glyph": 67,
                   "say": []
                 },
                 {
                   "key": "16",
-                  "glyph": 49,
+                  "glyph": 57,
                   "say": []
                 },
                 {
                   "key": "17",
-                  "glyph": 50,
+                  "glyph": 58,
                   "say": []
                 },
                 {
                   "key": "18",
-                  "glyph": 51,
+                  "glyph": 59,
                   "say": []
                 },
                 {
                   "key": "19",
-                  "glyph": 52,
+                  "glyph": 60,
                   "say": []
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": []
                 }
               ]
@@ -1907,36 +1949,36 @@
               ],
               "praise": [],
               "answer": "17",
-              "sign": 49,
+              "sign": 57,
               "choices": [
                 {
                   "key": "14",
-                  "glyph": 59,
+                  "glyph": 67,
                   "say": []
                 },
                 {
                   "key": "16",
-                  "glyph": 49,
+                  "glyph": 57,
                   "say": []
                 },
                 {
                   "key": "17",
-                  "glyph": 50,
+                  "glyph": 58,
                   "say": []
                 },
                 {
                   "key": "18",
-                  "glyph": 51,
+                  "glyph": 59,
                   "say": []
                 },
                 {
                   "key": "19",
-                  "glyph": 52,
+                  "glyph": 60,
                   "say": []
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": []
                 }
               ]
@@ -1948,36 +1990,36 @@
               ],
               "praise": [],
               "answer": "18",
-              "sign": 50,
+              "sign": 58,
               "choices": [
                 {
                   "key": "14",
-                  "glyph": 59,
+                  "glyph": 67,
                   "say": []
                 },
                 {
                   "key": "16",
-                  "glyph": 49,
+                  "glyph": 57,
                   "say": []
                 },
                 {
                   "key": "17",
-                  "glyph": 50,
+                  "glyph": 58,
                   "say": []
                 },
                 {
                   "key": "18",
-                  "glyph": 51,
+                  "glyph": 59,
                   "say": []
                 },
                 {
                   "key": "19",
-                  "glyph": 52,
+                  "glyph": 60,
                   "say": []
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": []
                 }
               ]
@@ -1989,36 +2031,36 @@
               ],
               "praise": [],
               "answer": "19",
-              "sign": 51,
+              "sign": 59,
               "choices": [
                 {
                   "key": "14",
-                  "glyph": 59,
+                  "glyph": 67,
                   "say": []
                 },
                 {
                   "key": "16",
-                  "glyph": 49,
+                  "glyph": 57,
                   "say": []
                 },
                 {
                   "key": "17",
-                  "glyph": 50,
+                  "glyph": 58,
                   "say": []
                 },
                 {
                   "key": "18",
-                  "glyph": 51,
+                  "glyph": 59,
                   "say": []
                 },
                 {
                   "key": "19",
-                  "glyph": 52,
+                  "glyph": 60,
                   "say": []
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": []
                 }
               ]
@@ -2030,42 +2072,43 @@
               ],
               "praise": [],
               "answer": "20",
-              "sign": 52,
+              "sign": 60,
               "choices": [
                 {
                   "key": "14",
-                  "glyph": 59,
+                  "glyph": 67,
                   "say": []
                 },
                 {
                   "key": "16",
-                  "glyph": 49,
+                  "glyph": 57,
                   "say": []
                 },
                 {
                   "key": "17",
-                  "glyph": 50,
+                  "glyph": 58,
                   "say": []
                 },
                 {
                   "key": "18",
-                  "glyph": 51,
+                  "glyph": 59,
                   "say": []
                 },
                 {
                   "key": "19",
-                  "glyph": 52,
+                  "glyph": 60,
                   "say": []
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": []
                 }
               ]
             }
           ],
-          "art": 5
+          "art": 5,
+          "physical_steps": 1
         }
       ],
       "secrets": [
@@ -2106,6 +2149,11 @@
       ]
     },
     "peaks": {
+      "shard": [
+        19.201903391670665,
+        -0.713274412660877,
+        33.11563537268984
+      ],
       "name": "Pattern Peaks",
       "radius": 58,
       "palette": {
@@ -2363,6 +2411,7 @@
         {
           "id": "peaks-ab",
           "subject": "Patterns",
+          "study": "patterns",
           "kind": "pattern",
           "at": [
             -15,
@@ -2370,26 +2419,26 @@
             16
           ],
           "yaw": 2.388441372627599,
-          "sign": 60,
+          "sign": 68,
           "pattern": [
-            2,
-            3,
-            2,
-            3,
-            26
+            10,
+            11,
+            10,
+            11,
+            34
           ],
           "choices": [
             {
               "key": "circle",
-              "glyph": 3
+              "glyph": 11
             },
             {
               "key": "triangle",
-              "glyph": 2
+              "glyph": 10
             },
             {
               "key": "square",
-              "glyph": 4
+              "glyph": 12
             }
           ],
           "answers": [
@@ -2407,6 +2456,7 @@
         {
           "id": "peaks-aab",
           "subject": "Patterns",
+          "study": "patterns",
           "kind": "pattern",
           "at": [
             16,
@@ -2414,27 +2464,27 @@
             10
           ],
           "yaw": -2.1293956421384594,
-          "sign": 61,
+          "sign": 69,
           "pattern": [
-            19,
-            19,
-            62,
-            19,
-            19,
-            26
+            27,
+            27,
+            70,
+            27,
+            27,
+            34
           ],
           "choices": [
             {
               "key": "star",
-              "glyph": 63
+              "glyph": 71
             },
             {
               "key": "flower",
-              "glyph": 64
+              "glyph": 72
             },
             {
               "key": "moon",
-              "glyph": 65
+              "glyph": 73
             }
           ],
           "answers": [
@@ -2452,6 +2502,7 @@
         {
           "id": "peaks-memory3",
           "subject": "Memory",
+          "study": "memory",
           "kind": "memory",
           "at": [
             0,
@@ -2459,24 +2510,24 @@
             -10
           ],
           "yaw": 0,
-          "sign": 66,
+          "sign": 74,
           "pattern": [],
           "choices": [
             {
               "key": "star",
-              "glyph": 63
+              "glyph": 71
             },
             {
               "key": "moon",
-              "glyph": 65
+              "glyph": 73
             },
             {
               "key": "flower",
-              "glyph": 64
+              "glyph": 72
             },
             {
               "key": "leaf",
-              "glyph": 67
+              "glyph": 75
             }
           ],
           "answers": [
@@ -2496,6 +2547,7 @@
         {
           "id": "peaks-shape",
           "subject": "Shapes",
+          "study": "patterns",
           "kind": "pick",
           "at": [
             22,
@@ -2503,20 +2555,20 @@
             -22
           ],
           "yaw": -0.7853981633974483,
-          "sign": 3,
+          "sign": 11,
           "pattern": [],
           "choices": [
             {
               "key": "square",
-              "glyph": 68
+              "glyph": 76
             },
             {
               "key": "triangle",
-              "glyph": 2
+              "glyph": 10
             },
             {
               "key": "circle",
-              "glyph": 69
+              "glyph": 77
             }
           ],
           "answers": [
@@ -2534,6 +2586,7 @@
         {
           "id": "peaks-memory4",
           "subject": "Memory",
+          "study": "memory",
           "kind": "memory",
           "at": [
             -22,
@@ -2541,24 +2594,24 @@
             -23
           ],
           "yaw": 0.7631795980707292,
-          "sign": 66,
+          "sign": 74,
           "pattern": [],
           "choices": [
             {
               "key": "apple",
-              "glyph": 70
+              "glyph": 78
             },
             {
               "key": "bee",
-              "glyph": 71
+              "glyph": 79
             },
             {
               "key": "twinkle",
-              "glyph": 72
+              "glyph": 80
             },
             {
               "key": "wave",
-              "glyph": 73
+              "glyph": 81
             }
           ],
           "answers": [
@@ -2581,6 +2634,7 @@
         {
           "id": "peaks-bridge",
           "subject": "The Broken Span",
+          "study": "numbers",
           "kind": "sequence",
           "mechanism": "measure-bridge",
           "at": [
@@ -2589,22 +2643,22 @@
             8.8
           ],
           "yaw": 0,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "two",
-              "glyph": 74,
+              "glyph": 82,
               "say": []
             },
             {
               "key": "three",
-              "glyph": 75,
+              "glyph": 83,
               "say": []
             },
             {
               "key": "five",
-              "glyph": 76,
+              "glyph": 84,
               "say": []
             }
           ],
@@ -2629,11 +2683,13 @@
             "That plank does not match this gap. Count the steps across the gap, then count the step marks painted on the plank."
           ],
           "reward": 8,
-          "art": 0
+          "art": 0,
+          "physical_steps": 2
         },
         {
           "id": "peaks-lift",
           "subject": "The Humming Lift",
+          "study": "patterns",
           "kind": "sequence",
           "mechanism": "pattern",
           "at": [
@@ -2642,27 +2698,27 @@
             21.231920651526455
           ],
           "yaw": -2.185459278717062,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "star",
-              "glyph": 62,
+              "glyph": 70,
               "say": []
             },
             {
               "key": "moon",
-              "glyph": 19,
+              "glyph": 27,
               "say": []
             },
             {
               "key": "sun",
-              "glyph": 0,
+              "glyph": 8,
               "say": []
             },
             {
               "key": "leaf",
-              "glyph": 77,
+              "glyph": 85,
               "say": []
             }
           ],
@@ -2688,7 +2744,8 @@
             "That shape is not next in the row. Look at the pattern again, then try."
           ],
           "reward": 8,
-          "art": 1
+          "art": 1,
+          "physical_steps": 1
         }
       ],
       "secrets": [
@@ -2745,6 +2802,11 @@
       ]
     },
     "words": {
+      "shard": [
+        -13.092531086506625,
+        0.4081860315081255,
+        -35.97143352368457
+      ],
       "name": "Storysong Glade",
       "radius": 58,
       "palette": {
@@ -3005,6 +3067,7 @@
         {
           "id": "words-sound",
           "subject": "Beginning sounds",
+          "study": "letters",
           "kind": "pick",
           "at": [
             -18,
@@ -3012,20 +3075,20 @@
             16
           ],
           "yaw": 2.297438667476622,
-          "sign": 0,
+          "sign": 8,
           "pattern": [],
           "choices": [
             {
               "key": "moon",
-              "glyph": 65
+              "glyph": 73
             },
             {
               "key": "sock",
-              "glyph": 78
+              "glyph": 86
             },
             {
               "key": "dog",
-              "glyph": 79
+              "glyph": 87
             }
           ],
           "answers": [
@@ -3043,6 +3106,7 @@
         {
           "id": "words-rhyme",
           "subject": "Rhyming",
+          "study": "words",
           "kind": "pick",
           "at": [
             17,
@@ -3050,20 +3114,20 @@
             13
           ],
           "yaw": -2.223642957895671,
-          "sign": 22,
+          "sign": 30,
           "pattern": [],
           "choices": [
             {
               "key": "hat",
-              "glyph": 80
+              "glyph": 88
             },
             {
               "key": "sun",
-              "glyph": 81
+              "glyph": 89
             },
             {
               "key": "dog",
-              "glyph": 79
+              "glyph": 87
             }
           ],
           "answers": [
@@ -3081,6 +3145,7 @@
         {
           "id": "words-cat",
           "subject": "Word building",
+          "study": "words",
           "kind": "sequence",
           "at": [
             -3,
@@ -3088,20 +3153,20 @@
             -8
           ],
           "yaw": 0.3587706702705722,
-          "sign": 22,
+          "sign": 30,
           "pattern": [],
           "choices": [
             {
               "key": "T",
-              "glyph": 23
+              "glyph": 31
             },
             {
               "key": "C",
-              "glyph": 25
+              "glyph": 33
             },
             {
               "key": "A",
-              "glyph": 82
+              "glyph": 90
             }
           ],
           "answers": [
@@ -3121,6 +3186,7 @@
         {
           "id": "words-clap",
           "subject": "Syllables",
+          "study": "words",
           "kind": "pick",
           "at": [
             21,
@@ -3128,20 +3194,20 @@
             -22
           ],
           "yaw": -0.7621465405869854,
-          "sign": 83,
+          "sign": 91,
           "pattern": [],
           "choices": [
             {
               "key": "2",
-              "glyph": 45
+              "glyph": 53
             },
             {
               "key": "3",
-              "glyph": 47
+              "glyph": 55
             },
             {
               "key": "1",
-              "glyph": 46
+              "glyph": 54
             }
           ],
           "answers": [
@@ -3159,6 +3225,7 @@
         {
           "id": "words-animals",
           "subject": "Picture memory",
+          "study": "memory",
           "kind": "memory",
           "at": [
             -22,
@@ -3166,24 +3233,24 @@
             -24
           ],
           "yaw": 0.7419472680059175,
-          "sign": 66,
+          "sign": 74,
           "pattern": [],
           "choices": [
             {
               "key": "frog",
-              "glyph": 84
+              "glyph": 92
             },
             {
               "key": "bee",
-              "glyph": 71
+              "glyph": 79
             },
             {
               "key": "butterfly",
-              "glyph": 85
+              "glyph": 93
             },
             {
               "key": "ladybug",
-              "glyph": 86
+              "glyph": 94
             }
           ],
           "answers": [
@@ -3203,6 +3270,7 @@
         {
           "id": "words-dog",
           "subject": "Word building",
+          "study": "words",
           "kind": "sequence",
           "at": [
             2,
@@ -3210,20 +3278,20 @@
             -36
           ],
           "yaw": -0.05549850524571683,
-          "sign": 87,
+          "sign": 95,
           "pattern": [],
           "choices": [
             {
               "key": "G",
-              "glyph": 24
+              "glyph": 32
             },
             {
               "key": "D",
-              "glyph": 10
+              "glyph": 18
             },
             {
               "key": "O",
-              "glyph": 88
+              "glyph": 96
             }
           ],
           "answers": [
@@ -3245,6 +3313,7 @@
         {
           "id": "words-cat",
           "subject": "The Hollow Word Tree",
+          "study": "letters",
           "kind": "sequence",
           "mechanism": "hollow-tree",
           "at": [
@@ -3253,27 +3322,27 @@
             -25.650320928022726
           ],
           "yaw": 0.43662715981354133,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "c",
-              "glyph": 89,
+              "glyph": 97,
               "say": []
             },
             {
               "key": "a",
-              "glyph": 90,
+              "glyph": 98,
               "say": []
             },
             {
               "key": "t",
-              "glyph": 91,
+              "glyph": 99,
               "say": []
             },
             {
               "key": "p",
-              "glyph": 33,
+              "glyph": 41,
               "say": []
             }
           ],
@@ -3299,11 +3368,13 @@
             "That sound is not next. Listen again: kuh... ah... tuh. Try the first sound, kuh."
           ],
           "reward": 8,
-          "art": 0
+          "art": 0,
+          "physical_steps": 1
         },
         {
           "id": "words-path",
           "subject": "The Listening Path",
+          "study": "letters",
           "kind": "pick",
           "mechanism": "sound",
           "at": [
@@ -3312,22 +3383,22 @@
             23.084239483660173
           ],
           "yaw": 2.223642957895671,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "frog",
-              "glyph": 92,
+              "glyph": 100,
               "say": []
             },
             {
               "key": "bird",
-              "glyph": 93,
+              "glyph": 101,
               "say": []
             },
             {
               "key": "owl",
-              "glyph": 94,
+              "glyph": 102,
               "say": []
             }
           ],
@@ -3351,11 +3422,13 @@
             "That friend is still sleeping. Listen once more... croak, croak!"
           ],
           "reward": 8,
-          "art": 1
+          "art": 1,
+          "physical_steps": 1
         },
         {
           "id": "words-rhythm",
           "subject": "The Clapping Glade",
+          "study": "words",
           "kind": "rhythm",
           "mechanism": "rhythm-glade",
           "at": [
@@ -3364,22 +3437,22 @@
             -15.804729539420347
           ],
           "yaw": -1.0957855705297999,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "clap",
-              "glyph": 95,
+              "glyph": 103,
               "say": []
             },
             {
               "key": "stomp",
-              "glyph": 96,
+              "glyph": 104,
               "say": []
             },
             {
               "key": "tap",
-              "glyph": 97,
+              "glyph": 105,
               "say": []
             }
           ],
@@ -3434,11 +3507,13 @@
               ]
             }
           ],
-          "art": 2
+          "art": 2,
+          "physical_steps": 1
         },
         {
           "id": "words-story",
           "subject": "The Storykeeper's Tree",
+          "study": "words",
           "kind": "pages",
           "mechanism": "story-tree",
           "at": [
@@ -3447,12 +3522,12 @@
             24.31460748037572
           ],
           "yaw": -1.929566997065469,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "e",
-              "glyph": 98,
+              "glyph": 106,
               "say": [
                 "puzzle-choice-706a483d",
                 "eh"
@@ -3460,7 +3535,7 @@
             },
             {
               "key": "u",
-              "glyph": 99,
+              "glyph": 107,
               "say": [
                 "puzzle-choice-80c3d7b3",
                 "uh"
@@ -3468,7 +3543,7 @@
             },
             {
               "key": "h",
-              "glyph": 100,
+              "glyph": 108,
               "say": [
                 "puzzle-choice-5a9213b1",
                 "huh"
@@ -3476,7 +3551,7 @@
             },
             {
               "key": "b",
-              "glyph": 101,
+              "glyph": 109,
               "say": [
                 "puzzle-choice-a44b3377",
                 "buh"
@@ -3514,11 +3589,11 @@
                 "Huh! Hen begins with huh. You found it."
               ],
               "answer": "h",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "e",
-                  "glyph": 98,
+                  "glyph": 106,
                   "say": [
                     "puzzle-choice-706a483d",
                     "eh"
@@ -3526,7 +3601,7 @@
                 },
                 {
                   "key": "u",
-                  "glyph": 99,
+                  "glyph": 107,
                   "say": [
                     "puzzle-choice-80c3d7b3",
                     "uh"
@@ -3534,7 +3609,7 @@
                 },
                 {
                   "key": "h",
-                  "glyph": 100,
+                  "glyph": 108,
                   "say": [
                     "puzzle-choice-5a9213b1",
                     "huh"
@@ -3542,7 +3617,7 @@
                 },
                 {
                   "key": "b",
-                  "glyph": 101,
+                  "glyph": 109,
                   "say": [
                     "puzzle-choice-a44b3377",
                     "buh"
@@ -3560,11 +3635,11 @@
                 "Bell ends with lll. Two letters, one lll sound. You found it."
               ],
               "answer": "ll",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "ck",
-                  "glyph": 103,
+                  "glyph": 111,
                   "say": [
                     "phoneme-348a3f15",
                     "kuh"
@@ -3572,7 +3647,7 @@
                 },
                 {
                   "key": "ss",
-                  "glyph": 104,
+                  "glyph": 112,
                   "say": [
                     "phoneme-bf9661de",
                     "sss"
@@ -3580,7 +3655,7 @@
                 },
                 {
                   "key": "ff",
-                  "glyph": 105,
+                  "glyph": 113,
                   "say": [
                     "phoneme-f6949a8c",
                     "fff"
@@ -3588,7 +3663,7 @@
                 },
                 {
                   "key": "ll",
-                  "glyph": 106,
+                  "glyph": 114,
                   "say": [
                     "phoneme-e80b2d26",
                     "lll"
@@ -3606,11 +3681,11 @@
                 "Fox ends with ks. You found the ks sound."
               ],
               "answer": "x",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "j",
-                  "glyph": 107,
+                  "glyph": 115,
                   "say": [
                     "phoneme-482acf60",
                     "juh"
@@ -3618,7 +3693,7 @@
                 },
                 {
                   "key": "v",
-                  "glyph": 108,
+                  "glyph": 116,
                   "say": [
                     "phoneme-dbe6cae2",
                     "vvv"
@@ -3626,7 +3701,7 @@
                 },
                 {
                   "key": "x",
-                  "glyph": 109,
+                  "glyph": 117,
                   "say": [
                     "phoneme-10133f79",
                     "ks"
@@ -3634,7 +3709,7 @@
                 },
                 {
                   "key": "z",
-                  "glyph": 110,
+                  "glyph": 118,
                   "say": [
                     "phoneme-40fa37ec",
                     "zzz"
@@ -3652,11 +3727,11 @@
                 "Ship starts with shh. Two letters, one shh sound."
               ],
               "answer": "sh",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "sh",
-                  "glyph": 111,
+                  "glyph": 119,
                   "say": [
                     "phoneme-0c731a5f",
                     "shh"
@@ -3664,7 +3739,7 @@
                 },
                 {
                   "key": "ch",
-                  "glyph": 112,
+                  "glyph": 120,
                   "say": [
                     "phoneme-d4543b4f",
                     "chuh"
@@ -3672,7 +3747,7 @@
                 },
                 {
                   "key": "th",
-                  "glyph": 113,
+                  "glyph": 121,
                   "say": [
                     "phoneme-ba49ace7",
                     "thh"
@@ -3680,7 +3755,7 @@
                 },
                 {
                   "key": "ng",
-                  "glyph": 114,
+                  "glyph": 122,
                   "say": [
                     "phoneme-da3fbbe6",
                     "ngg"
@@ -3698,11 +3773,11 @@
                 "The! You found the word the."
               ],
               "answer": "the",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "the",
-                  "glyph": 116,
+                  "glyph": 124,
                   "say": [
                     "sight-word-bbccdf2e",
                     "the"
@@ -3710,7 +3785,7 @@
                 },
                 {
                   "key": "and",
-                  "glyph": 117,
+                  "glyph": 125,
                   "say": [
                     "sight-word-cffa50a3",
                     "and"
@@ -3718,7 +3793,7 @@
                 },
                 {
                   "key": "you",
-                  "glyph": 118,
+                  "glyph": 126,
                   "say": [
                     "sight-word-8af56de6",
                     "you"
@@ -3726,7 +3801,7 @@
                 },
                 {
                   "key": "see",
-                  "glyph": 119,
+                  "glyph": 127,
                   "say": [
                     "sight-word-3d637fc6",
                     "see"
@@ -3744,11 +3819,11 @@
                 "And! You found the word and."
               ],
               "answer": "and",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "and",
-                  "glyph": 117,
+                  "glyph": 125,
                   "say": [
                     "sight-word-cffa50a3",
                     "and"
@@ -3756,7 +3831,7 @@
                 },
                 {
                   "key": "the",
-                  "glyph": 116,
+                  "glyph": 124,
                   "say": [
                     "sight-word-bbccdf2e",
                     "the"
@@ -3764,7 +3839,7 @@
                 },
                 {
                   "key": "my",
-                  "glyph": 120,
+                  "glyph": 128,
                   "say": [
                     "sight-word-3ece1471",
                     "my"
@@ -3772,7 +3847,7 @@
                 },
                 {
                   "key": "go",
-                  "glyph": 121,
+                  "glyph": 129,
                   "say": [
                     "sight-word-1ec558a6",
                     "go"
@@ -3790,11 +3865,11 @@
                 "Ten and ten make twenty. The whole frame is glowing!"
               ],
               "answer": "10",
-              "sign": 122,
+              "sign": 130,
               "choices": [
                 {
                   "key": "5",
-                  "glyph": 39,
+                  "glyph": 47,
                   "say": [
                     "number-word-4db2c1df",
                     "five"
@@ -3802,7 +3877,7 @@
                 },
                 {
                   "key": "10",
-                  "glyph": 56,
+                  "glyph": 64,
                   "say": [
                     "number-word-dd356244",
                     "ten"
@@ -3810,7 +3885,7 @@
                 },
                 {
                   "key": "15",
-                  "glyph": 57,
+                  "glyph": 65,
                   "say": [
                     "number-word-5cf896e6",
                     "fifteen"
@@ -3818,7 +3893,7 @@
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": [
                     "number-word-fc955a19",
                     "twenty"
@@ -3836,11 +3911,11 @@
                 "Twelve and eight make twenty. Every firefly is home!"
               ],
               "answer": "8",
-              "sign": 123,
+              "sign": 131,
               "choices": [
                 {
                   "key": "2",
-                  "glyph": 45,
+                  "glyph": 53,
                   "say": [
                     "number-word-ad782ecd",
                     "two"
@@ -3848,7 +3923,7 @@
                 },
                 {
                   "key": "6",
-                  "glyph": 41,
+                  "glyph": 49,
                   "say": [
                     "number-word-bec9703f",
                     "six"
@@ -3856,7 +3931,7 @@
                 },
                 {
                   "key": "8",
-                  "glyph": 55,
+                  "glyph": 63,
                   "say": [
                     "number-word-d479fa0e",
                     "eight"
@@ -3864,7 +3939,7 @@
                 },
                 {
                   "key": "10",
-                  "glyph": 56,
+                  "glyph": 64,
                   "say": [
                     "number-word-dd356244",
                     "ten"
@@ -3882,11 +3957,11 @@
                 "One bundle of ten and four more makes fourteen. Fourteen pebbles!"
               ],
               "answer": "14",
-              "sign": 124,
+              "sign": 132,
               "choices": [
                 {
                   "key": "4",
-                  "glyph": 40,
+                  "glyph": 48,
                   "say": [
                     "number-word-9f8f7eec",
                     "four"
@@ -3894,7 +3969,7 @@
                 },
                 {
                   "key": "10",
-                  "glyph": 56,
+                  "glyph": 64,
                   "say": [
                     "number-word-dd356244",
                     "ten"
@@ -3902,7 +3977,7 @@
                 },
                 {
                   "key": "14",
-                  "glyph": 59,
+                  "glyph": 67,
                   "say": [
                     "number-word-8a13a01d",
                     "fourteen"
@@ -3910,7 +3985,7 @@
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": [
                     "number-word-fc955a19",
                     "twenty"
@@ -3919,11 +3994,13 @@
               ]
             }
           ],
-          "art": 3
+          "art": 3,
+          "physical_steps": 1
         },
         {
           "id": "words-library",
           "subject": "The Storykeeper's Library",
+          "study": "words",
           "kind": "pages",
           "mechanism": "story-tree",
           "at": [
@@ -3932,12 +4009,12 @@
             12
           ],
           "yaw": 1.5707963267948966,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "a",
-              "glyph": 125,
+              "glyph": 133,
               "say": [
                 "puzzle-choice-fd0aa934",
                 "ah"
@@ -3945,7 +4022,7 @@
             },
             {
               "key": "e",
-              "glyph": 98,
+              "glyph": 106,
               "say": [
                 "puzzle-choice-706a483d",
                 "eh"
@@ -3953,7 +4030,7 @@
             },
             {
               "key": "i",
-              "glyph": 126,
+              "glyph": 134,
               "say": [
                 "puzzle-choice-f2fc9e17",
                 "ih"
@@ -3961,7 +4038,7 @@
             },
             {
               "key": "o",
-              "glyph": 127,
+              "glyph": 135,
               "say": [
                 "puzzle-choice-a7ce5b0c",
                 "aw"
@@ -3999,11 +4076,11 @@
                 "Eh! Egg begins with eh. You found it."
               ],
               "answer": "e",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "a",
-                  "glyph": 125,
+                  "glyph": 133,
                   "say": [
                     "puzzle-choice-fd0aa934",
                     "ah"
@@ -4011,7 +4088,7 @@
                 },
                 {
                   "key": "e",
-                  "glyph": 98,
+                  "glyph": 106,
                   "say": [
                     "puzzle-choice-706a483d",
                     "eh"
@@ -4019,7 +4096,7 @@
                 },
                 {
                   "key": "i",
-                  "glyph": 126,
+                  "glyph": 134,
                   "say": [
                     "puzzle-choice-f2fc9e17",
                     "ih"
@@ -4027,7 +4104,7 @@
                 },
                 {
                   "key": "o",
-                  "glyph": 127,
+                  "glyph": 135,
                   "say": [
                     "puzzle-choice-a7ce5b0c",
                     "aw"
@@ -4045,11 +4122,11 @@
                 "Uh! Umbrella begins with uh. You found it."
               ],
               "answer": "u",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "u",
-                  "glyph": 99,
+                  "glyph": 107,
                   "say": [
                     "puzzle-choice-80c3d7b3",
                     "uh"
@@ -4057,7 +4134,7 @@
                 },
                 {
                   "key": "e",
-                  "glyph": 98,
+                  "glyph": 106,
                   "say": [
                     "puzzle-choice-706a483d",
                     "eh"
@@ -4065,7 +4142,7 @@
                 },
                 {
                   "key": "o",
-                  "glyph": 127,
+                  "glyph": 135,
                   "say": [
                     "puzzle-choice-a7ce5b0c",
                     "aw"
@@ -4073,7 +4150,7 @@
                 },
                 {
                   "key": "a",
-                  "glyph": 125,
+                  "glyph": 133,
                   "say": [
                     "puzzle-choice-fd0aa934",
                     "ah"
@@ -4091,11 +4168,11 @@
                 "Rrr! Rabbit begins with rrr. You found it."
               ],
               "answer": "r",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "l",
-                  "glyph": 128,
+                  "glyph": 136,
                   "say": [
                     "phoneme-e80b2d26",
                     "lll"
@@ -4103,7 +4180,7 @@
                 },
                 {
                   "key": "n",
-                  "glyph": 129,
+                  "glyph": 137,
                   "say": [
                     "phoneme-7f88bb68",
                     "nnn"
@@ -4111,7 +4188,7 @@
                 },
                 {
                   "key": "r",
-                  "glyph": 130,
+                  "glyph": 138,
                   "say": [
                     "phoneme-85781735",
                     "rrr"
@@ -4119,7 +4196,7 @@
                 },
                 {
                   "key": "m",
-                  "glyph": 131,
+                  "glyph": 139,
                   "say": [
                     "phoneme-91223fd1",
                     "mmm"
@@ -4137,11 +4214,11 @@
                 "Buh! Bug begins with buh. You found it."
               ],
               "answer": "b",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "d",
-                  "glyph": 132,
+                  "glyph": 140,
                   "say": [
                     "phoneme-1107c345",
                     "duh"
@@ -4149,7 +4226,7 @@
                 },
                 {
                   "key": "b",
-                  "glyph": 101,
+                  "glyph": 109,
                   "say": [
                     "puzzle-choice-a44b3377",
                     "buh"
@@ -4157,7 +4234,7 @@
                 },
                 {
                   "key": "p",
-                  "glyph": 133,
+                  "glyph": 141,
                   "say": [
                     "phoneme-4acb05bf",
                     "puh"
@@ -4165,7 +4242,7 @@
                 },
                 {
                   "key": "t",
-                  "glyph": 134,
+                  "glyph": 142,
                   "say": [
                     "phoneme-f96349da",
                     "tuh"
@@ -4183,11 +4260,11 @@
                 "Fff! Fish begins with fff. You found it."
               ],
               "answer": "f",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "v",
-                  "glyph": 108,
+                  "glyph": 116,
                   "say": [
                     "phoneme-dbe6cae2",
                     "vvv"
@@ -4195,7 +4272,7 @@
                 },
                 {
                   "key": "s",
-                  "glyph": 135,
+                  "glyph": 143,
                   "say": [
                     "phoneme-bf9661de",
                     "sss"
@@ -4203,7 +4280,7 @@
                 },
                 {
                   "key": "z",
-                  "glyph": 110,
+                  "glyph": 118,
                   "say": [
                     "phoneme-40fa37ec",
                     "zzz"
@@ -4211,7 +4288,7 @@
                 },
                 {
                   "key": "f",
-                  "glyph": 136,
+                  "glyph": 144,
                   "say": [
                     "phoneme-f6949a8c",
                     "fff"
@@ -4229,11 +4306,11 @@
                 "Lll! Leaf begins with lll. You found it."
               ],
               "answer": "l",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "l",
-                  "glyph": 128,
+                  "glyph": 136,
                   "say": [
                     "phoneme-e80b2d26",
                     "lll"
@@ -4241,7 +4318,7 @@
                 },
                 {
                   "key": "r",
-                  "glyph": 130,
+                  "glyph": 138,
                   "say": [
                     "phoneme-85781735",
                     "rrr"
@@ -4249,7 +4326,7 @@
                 },
                 {
                   "key": "n",
-                  "glyph": 129,
+                  "glyph": 137,
                   "say": [
                     "phoneme-7f88bb68",
                     "nnn"
@@ -4257,7 +4334,7 @@
                 },
                 {
                   "key": "m",
-                  "glyph": 131,
+                  "glyph": 139,
                   "say": [
                     "phoneme-91223fd1",
                     "mmm"
@@ -4275,11 +4352,11 @@
                 "Duck ends with kuh. Two letters make one kuh sound. You found it."
               ],
               "answer": "ck",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "sh",
-                  "glyph": 111,
+                  "glyph": 119,
                   "say": [
                     "phoneme-0c731a5f",
                     "shh"
@@ -4287,7 +4364,7 @@
                 },
                 {
                   "key": "ch",
-                  "glyph": 112,
+                  "glyph": 120,
                   "say": [
                     "phoneme-d4543b4f",
                     "chuh"
@@ -4295,7 +4372,7 @@
                 },
                 {
                   "key": "ck",
-                  "glyph": 103,
+                  "glyph": 111,
                   "say": [
                     "phoneme-348a3f15",
                     "kuh"
@@ -4303,7 +4380,7 @@
                 },
                 {
                   "key": "th",
-                  "glyph": 113,
+                  "glyph": 121,
                   "say": [
                     "phoneme-ba49ace7",
                     "thh"
@@ -4321,11 +4398,11 @@
                 "Mess ends with sss. Two letters make one sss sound. You found it."
               ],
               "answer": "ss",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "ss",
-                  "glyph": 104,
+                  "glyph": 112,
                   "say": [
                     "phoneme-bf9661de",
                     "sss"
@@ -4333,7 +4410,7 @@
                 },
                 {
                   "key": "sh",
-                  "glyph": 111,
+                  "glyph": 119,
                   "say": [
                     "phoneme-0c731a5f",
                     "shh"
@@ -4341,7 +4418,7 @@
                 },
                 {
                   "key": "th",
-                  "glyph": 113,
+                  "glyph": 121,
                   "say": [
                     "phoneme-ba49ace7",
                     "thh"
@@ -4349,7 +4426,7 @@
                 },
                 {
                   "key": "ng",
-                  "glyph": 114,
+                  "glyph": 122,
                   "say": [
                     "phoneme-da3fbbe6",
                     "ngg"
@@ -4367,11 +4444,11 @@
                 "Puff ends with fff. Book one is finished! A new book is opening."
               ],
               "answer": "ff",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "v",
-                  "glyph": 108,
+                  "glyph": 116,
                   "say": [
                     "phoneme-dbe6cae2",
                     "vvv"
@@ -4379,7 +4456,7 @@
                 },
                 {
                   "key": "ff",
-                  "glyph": 105,
+                  "glyph": 113,
                   "say": [
                     "phoneme-f6949a8c",
                     "fff"
@@ -4387,7 +4464,7 @@
                 },
                 {
                   "key": "th",
-                  "glyph": 113,
+                  "glyph": 121,
                   "say": [
                     "phoneme-ba49ace7",
                     "thh"
@@ -4395,7 +4472,7 @@
                 },
                 {
                   "key": "sh",
-                  "glyph": 111,
+                  "glyph": 119,
                   "say": [
                     "phoneme-0c731a5f",
                     "shh"
@@ -4413,11 +4490,11 @@
                 "Juh! Jam begins with juh. You found it."
               ],
               "answer": "j",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "ch",
-                  "glyph": 112,
+                  "glyph": 120,
                   "say": [
                     "phoneme-d4543b4f",
                     "chuh"
@@ -4425,7 +4502,7 @@
                 },
                 {
                   "key": "z",
-                  "glyph": 110,
+                  "glyph": 118,
                   "say": [
                     "phoneme-40fa37ec",
                     "zzz"
@@ -4433,7 +4510,7 @@
                 },
                 {
                   "key": "s",
-                  "glyph": 135,
+                  "glyph": 143,
                   "say": [
                     "phoneme-bf9661de",
                     "sss"
@@ -4441,7 +4518,7 @@
                 },
                 {
                   "key": "j",
-                  "glyph": 107,
+                  "glyph": 115,
                   "say": [
                     "phoneme-482acf60",
                     "juh"
@@ -4459,11 +4536,11 @@
                 "Vvv! Van begins with vvv. You found it."
               ],
               "answer": "v",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "v",
-                  "glyph": 108,
+                  "glyph": 116,
                   "say": [
                     "phoneme-dbe6cae2",
                     "vvv"
@@ -4471,7 +4548,7 @@
                 },
                 {
                   "key": "f",
-                  "glyph": 136,
+                  "glyph": 144,
                   "say": [
                     "phoneme-f6949a8c",
                     "fff"
@@ -4479,7 +4556,7 @@
                 },
                 {
                   "key": "w",
-                  "glyph": 137,
+                  "glyph": 145,
                   "say": [
                     "phoneme-52b5f606",
                     "wuh"
@@ -4487,7 +4564,7 @@
                 },
                 {
                   "key": "b",
-                  "glyph": 101,
+                  "glyph": 109,
                   "say": [
                     "puzzle-choice-a44b3377",
                     "buh"
@@ -4505,11 +4582,11 @@
                 "Wuh! Web begins with wuh. You found it."
               ],
               "answer": "w",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "r",
-                  "glyph": 130,
+                  "glyph": 138,
                   "say": [
                     "phoneme-85781735",
                     "rrr"
@@ -4517,7 +4594,7 @@
                 },
                 {
                   "key": "y",
-                  "glyph": 138,
+                  "glyph": 146,
                   "say": [
                     "phoneme-8f16126d",
                     "yuh"
@@ -4525,7 +4602,7 @@
                 },
                 {
                   "key": "w",
-                  "glyph": 137,
+                  "glyph": 145,
                   "say": [
                     "phoneme-52b5f606",
                     "wuh"
@@ -4533,7 +4610,7 @@
                 },
                 {
                   "key": "l",
-                  "glyph": 128,
+                  "glyph": 136,
                   "say": [
                     "phoneme-e80b2d26",
                     "lll"
@@ -4551,11 +4628,11 @@
                 "Yuh! Yak begins with yuh. You found it."
               ],
               "answer": "y",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "w",
-                  "glyph": 137,
+                  "glyph": 145,
                   "say": [
                     "phoneme-52b5f606",
                     "wuh"
@@ -4563,7 +4640,7 @@
                 },
                 {
                   "key": "y",
-                  "glyph": 138,
+                  "glyph": 146,
                   "say": [
                     "phoneme-8f16126d",
                     "yuh"
@@ -4571,7 +4648,7 @@
                 },
                 {
                   "key": "j",
-                  "glyph": 107,
+                  "glyph": 115,
                   "say": [
                     "phoneme-482acf60",
                     "juh"
@@ -4579,7 +4656,7 @@
                 },
                 {
                   "key": "l",
-                  "glyph": 128,
+                  "glyph": 136,
                   "say": [
                     "phoneme-e80b2d26",
                     "lll"
@@ -4597,11 +4674,11 @@
                 "Zzz! Zip begins with zzz. You found it."
               ],
               "answer": "z",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "s",
-                  "glyph": 135,
+                  "glyph": 143,
                   "say": [
                     "phoneme-bf9661de",
                     "sss"
@@ -4609,7 +4686,7 @@
                 },
                 {
                   "key": "v",
-                  "glyph": 108,
+                  "glyph": 116,
                   "say": [
                     "phoneme-dbe6cae2",
                     "vvv"
@@ -4617,7 +4694,7 @@
                 },
                 {
                   "key": "z",
-                  "glyph": 110,
+                  "glyph": 118,
                   "say": [
                     "phoneme-40fa37ec",
                     "zzz"
@@ -4625,7 +4702,7 @@
                 },
                 {
                   "key": "j",
-                  "glyph": 107,
+                  "glyph": 115,
                   "say": [
                     "phoneme-482acf60",
                     "juh"
@@ -4643,11 +4720,11 @@
                 "Chuh! Chip begins with chuh. Two letters, one sound."
               ],
               "answer": "ch",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "ch",
-                  "glyph": 112,
+                  "glyph": 120,
                   "say": [
                     "phoneme-d4543b4f",
                     "chuh"
@@ -4655,7 +4732,7 @@
                 },
                 {
                   "key": "sh",
-                  "glyph": 111,
+                  "glyph": 119,
                   "say": [
                     "phoneme-0c731a5f",
                     "shh"
@@ -4663,7 +4740,7 @@
                 },
                 {
                   "key": "th",
-                  "glyph": 113,
+                  "glyph": 121,
                   "say": [
                     "phoneme-ba49ace7",
                     "thh"
@@ -4671,7 +4748,7 @@
                 },
                 {
                   "key": "j",
-                  "glyph": 107,
+                  "glyph": 115,
                   "say": [
                     "phoneme-482acf60",
                     "juh"
@@ -4689,11 +4766,11 @@
                 "Thh! Thin begins with thh. Two letters, one sound."
               ],
               "answer": "th",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "f",
-                  "glyph": 136,
+                  "glyph": 144,
                   "say": [
                     "phoneme-f6949a8c",
                     "fff"
@@ -4701,7 +4778,7 @@
                 },
                 {
                   "key": "th",
-                  "glyph": 113,
+                  "glyph": 121,
                   "say": [
                     "phoneme-ba49ace7",
                     "thh"
@@ -4709,7 +4786,7 @@
                 },
                 {
                   "key": "s",
-                  "glyph": 135,
+                  "glyph": 143,
                   "say": [
                     "phoneme-bf9661de",
                     "sss"
@@ -4717,7 +4794,7 @@
                 },
                 {
                   "key": "sh",
-                  "glyph": 111,
+                  "glyph": 119,
                   "say": [
                     "phoneme-0c731a5f",
                     "shh"
@@ -4735,11 +4812,11 @@
                 "Ngg! Ring ends with ngg. Two letters, one sound."
               ],
               "answer": "ng",
-              "sign": 102,
+              "sign": 110,
               "choices": [
                 {
                   "key": "n",
-                  "glyph": 129,
+                  "glyph": 137,
                   "say": [
                     "phoneme-7f88bb68",
                     "nnn"
@@ -4747,7 +4824,7 @@
                 },
                 {
                   "key": "m",
-                  "glyph": 131,
+                  "glyph": 139,
                   "say": [
                     "phoneme-91223fd1",
                     "mmm"
@@ -4755,7 +4832,7 @@
                 },
                 {
                   "key": "l",
-                  "glyph": 128,
+                  "glyph": 136,
                   "say": [
                     "phoneme-e80b2d26",
                     "lll"
@@ -4763,7 +4840,7 @@
                 },
                 {
                   "key": "ng",
-                  "glyph": 114,
+                  "glyph": 122,
                   "say": [
                     "phoneme-da3fbbe6",
                     "ngg"
@@ -4781,11 +4858,11 @@
                 "Yes! You found the word I. Book two is finished! One more book is opening."
               ],
               "answer": "I",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "to",
-                  "glyph": 139,
+                  "glyph": 147,
                   "say": [
                     "sight-word-4374aaee",
                     "to"
@@ -4793,7 +4870,7 @@
                 },
                 {
                   "key": "go",
-                  "glyph": 121,
+                  "glyph": 129,
                   "say": [
                     "sight-word-1ec558a6",
                     "go"
@@ -4801,7 +4878,7 @@
                 },
                 {
                   "key": "I",
-                  "glyph": 140,
+                  "glyph": 148,
                   "say": [
                     "sight-word-042dc451",
                     "I"
@@ -4809,7 +4886,7 @@
                 },
                 {
                   "key": "see",
-                  "glyph": 119,
+                  "glyph": 127,
                   "say": [
                     "sight-word-3d637fc6",
                     "see"
@@ -4827,11 +4904,11 @@
                 "Yes! You found the word to."
               ],
               "answer": "to",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "I",
-                  "glyph": 140,
+                  "glyph": 148,
                   "say": [
                     "sight-word-042dc451",
                     "I"
@@ -4839,7 +4916,7 @@
                 },
                 {
                   "key": "to",
-                  "glyph": 139,
+                  "glyph": 147,
                   "say": [
                     "sight-word-4374aaee",
                     "to"
@@ -4847,7 +4924,7 @@
                 },
                 {
                   "key": "my",
-                  "glyph": 120,
+                  "glyph": 128,
                   "say": [
                     "sight-word-3ece1471",
                     "my"
@@ -4855,7 +4932,7 @@
                 },
                 {
                   "key": "you",
-                  "glyph": 118,
+                  "glyph": 126,
                   "say": [
                     "sight-word-8af56de6",
                     "you"
@@ -4873,11 +4950,11 @@
                 "Yes! You found the word go."
               ],
               "answer": "go",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "see",
-                  "glyph": 119,
+                  "glyph": 127,
                   "say": [
                     "sight-word-3d637fc6",
                     "see"
@@ -4885,7 +4962,7 @@
                 },
                 {
                   "key": "the",
-                  "glyph": 116,
+                  "glyph": 124,
                   "say": [
                     "sight-word-bbccdf2e",
                     "the"
@@ -4893,7 +4970,7 @@
                 },
                 {
                   "key": "and",
-                  "glyph": 117,
+                  "glyph": 125,
                   "say": [
                     "sight-word-cffa50a3",
                     "and"
@@ -4901,7 +4978,7 @@
                 },
                 {
                   "key": "go",
-                  "glyph": 121,
+                  "glyph": 129,
                   "say": [
                     "sight-word-1ec558a6",
                     "go"
@@ -4919,11 +4996,11 @@
                 "Yes! You found the word see."
               ],
               "answer": "see",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "see",
-                  "glyph": 119,
+                  "glyph": 127,
                   "say": [
                     "sight-word-3d637fc6",
                     "see"
@@ -4931,7 +5008,7 @@
                 },
                 {
                   "key": "go",
-                  "glyph": 121,
+                  "glyph": 129,
                   "say": [
                     "sight-word-1ec558a6",
                     "go"
@@ -4939,7 +5016,7 @@
                 },
                 {
                   "key": "my",
-                  "glyph": 120,
+                  "glyph": 128,
                   "say": [
                     "sight-word-3ece1471",
                     "my"
@@ -4947,7 +5024,7 @@
                 },
                 {
                   "key": "you",
-                  "glyph": 118,
+                  "glyph": 126,
                   "say": [
                     "sight-word-8af56de6",
                     "you"
@@ -4965,11 +5042,11 @@
                 "Yes! You found the word my."
               ],
               "answer": "my",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "to",
-                  "glyph": 139,
+                  "glyph": 147,
                   "say": [
                     "sight-word-4374aaee",
                     "to"
@@ -4977,7 +5054,7 @@
                 },
                 {
                   "key": "go",
-                  "glyph": 121,
+                  "glyph": 129,
                   "say": [
                     "sight-word-1ec558a6",
                     "go"
@@ -4985,7 +5062,7 @@
                 },
                 {
                   "key": "my",
-                  "glyph": 120,
+                  "glyph": 128,
                   "say": [
                     "sight-word-3ece1471",
                     "my"
@@ -4993,7 +5070,7 @@
                 },
                 {
                   "key": "see",
-                  "glyph": 119,
+                  "glyph": 127,
                   "say": [
                     "sight-word-3d637fc6",
                     "see"
@@ -5011,11 +5088,11 @@
                 "Yes! You found the word you."
               ],
               "answer": "you",
-              "sign": 115,
+              "sign": 123,
               "choices": [
                 {
                   "key": "the",
-                  "glyph": 116,
+                  "glyph": 124,
                   "say": [
                     "sight-word-bbccdf2e",
                     "the"
@@ -5023,7 +5100,7 @@
                 },
                 {
                   "key": "you",
-                  "glyph": 118,
+                  "glyph": 126,
                   "say": [
                     "sight-word-8af56de6",
                     "you"
@@ -5031,7 +5108,7 @@
                 },
                 {
                   "key": "and",
-                  "glyph": 117,
+                  "glyph": 125,
                   "say": [
                     "sight-word-cffa50a3",
                     "and"
@@ -5039,7 +5116,7 @@
                 },
                 {
                   "key": "my",
-                  "glyph": 120,
+                  "glyph": 128,
                   "say": [
                     "sight-word-3ece1471",
                     "my"
@@ -5057,11 +5134,11 @@
                 "Nine and eleven make twenty. Every firefly is home!"
               ],
               "answer": "11",
-              "sign": 141,
+              "sign": 149,
               "choices": [
                 {
                   "key": "1",
-                  "glyph": 46,
+                  "glyph": 54,
                   "say": [
                     "number-word-fe05bcdc",
                     "one"
@@ -5069,7 +5146,7 @@
                 },
                 {
                   "key": "9",
-                  "glyph": 142,
+                  "glyph": 150,
                   "say": [
                     "number-word-b4ddce18",
                     "nine"
@@ -5077,7 +5154,7 @@
                 },
                 {
                   "key": "11",
-                  "glyph": 143,
+                  "glyph": 151,
                   "say": [
                     "number-word-cc5a0c50",
                     "eleven"
@@ -5085,7 +5162,7 @@
                 },
                 {
                   "key": "19",
-                  "glyph": 52,
+                  "glyph": 60,
                   "say": [
                     "number-word-885c39ac",
                     "nineteen"
@@ -5103,11 +5180,11 @@
                 "Fifteen and five make twenty. The whole frame is glowing!"
               ],
               "answer": "5",
-              "sign": 144,
+              "sign": 152,
               "choices": [
                 {
                   "key": "5",
-                  "glyph": 39,
+                  "glyph": 47,
                   "say": [
                     "number-word-4db2c1df",
                     "five"
@@ -5115,7 +5192,7 @@
                 },
                 {
                   "key": "10",
-                  "glyph": 56,
+                  "glyph": 64,
                   "say": [
                     "number-word-dd356244",
                     "ten"
@@ -5123,7 +5200,7 @@
                 },
                 {
                   "key": "15",
-                  "glyph": 57,
+                  "glyph": 65,
                   "say": [
                     "number-word-5cf896e6",
                     "fifteen"
@@ -5131,7 +5208,7 @@
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": [
                     "number-word-fc955a19",
                     "twenty"
@@ -5149,11 +5226,11 @@
                 "One bundle of ten and two more makes twelve. Twelve pebbles!"
               ],
               "answer": "12",
-              "sign": 145,
+              "sign": 153,
               "choices": [
                 {
                   "key": "2",
-                  "glyph": 45,
+                  "glyph": 53,
                   "say": [
                     "number-word-ad782ecd",
                     "two"
@@ -5161,7 +5238,7 @@
                 },
                 {
                   "key": "10",
-                  "glyph": 56,
+                  "glyph": 64,
                   "say": [
                     "number-word-dd356244",
                     "ten"
@@ -5169,7 +5246,7 @@
                 },
                 {
                   "key": "12",
-                  "glyph": 146,
+                  "glyph": 154,
                   "say": [
                     "number-word-b521f939",
                     "twelve"
@@ -5177,7 +5254,7 @@
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": [
                     "number-word-fc955a19",
                     "twenty"
@@ -5195,11 +5272,11 @@
                 "One bundle of ten and seven more makes seventeen. Seventeen pebbles!"
               ],
               "answer": "17",
-              "sign": 147,
+              "sign": 155,
               "choices": [
                 {
                   "key": "7",
-                  "glyph": 58,
+                  "glyph": 66,
                   "say": [
                     "number-word-a00bbe56",
                     "seven"
@@ -5207,7 +5284,7 @@
                 },
                 {
                   "key": "11",
-                  "glyph": 143,
+                  "glyph": 151,
                   "say": [
                     "number-word-cc5a0c50",
                     "eleven"
@@ -5215,7 +5292,7 @@
                 },
                 {
                   "key": "17",
-                  "glyph": 50,
+                  "glyph": 58,
                   "say": [
                     "number-word-c1777d8e",
                     "seventeen"
@@ -5223,7 +5300,7 @@
                 },
                 {
                   "key": "20",
-                  "glyph": 53,
+                  "glyph": 61,
                   "say": [
                     "number-word-fc955a19",
                     "twenty"
@@ -5232,7 +5309,8 @@
               ]
             }
           ],
-          "art": 4
+          "art": 4,
+          "physical_steps": 1
         }
       ],
       "secrets": [
@@ -5273,6 +5351,11 @@
       ]
     },
     "cove": {
+      "shard": [
+        38.25473727159717,
+        1.1371386523848077,
+        1.3904949770043618
+      ],
       "name": "Pebblecount Cove",
       "radius": 58,
       "palette": {
@@ -5542,6 +5625,7 @@
         {
           "id": "cove-count",
           "subject": "Counting",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             -17,
@@ -5549,20 +5633,20 @@
             16
           ],
           "yaw": 2.32590073027357,
-          "sign": 148,
+          "sign": 156,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 40
+              "glyph": 48
             },
             {
               "key": "5",
-              "glyph": 39
+              "glyph": 47
             },
             {
               "key": "6",
-              "glyph": 41
+              "glyph": 49
             }
           ],
           "answers": [
@@ -5580,6 +5664,7 @@
         {
           "id": "cove-add",
           "subject": "Adding",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             16,
@@ -5587,20 +5672,20 @@
             14
           ],
           "yaw": -2.289626326416521,
-          "sign": 38,
+          "sign": 46,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 40
+              "glyph": 48
             },
             {
               "key": "5",
-              "glyph": 39
+              "glyph": 47
             },
             {
               "key": "6",
-              "glyph": 41
+              "glyph": 49
             }
           ],
           "answers": [
@@ -5618,6 +5703,7 @@
         {
           "id": "cove-take",
           "subject": "Taking away",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             -2,
@@ -5625,20 +5711,20 @@
             -9
           ],
           "yaw": 0.21866894587394195,
-          "sign": 149,
+          "sign": 157,
           "pattern": [],
           "choices": [
             {
               "key": "2",
-              "glyph": 45
+              "glyph": 53
             },
             {
               "key": "3",
-              "glyph": 47
+              "glyph": 55
             },
             {
               "key": "4",
-              "glyph": 40
+              "glyph": 48
             }
           ],
           "answers": [
@@ -5656,6 +5742,7 @@
         {
           "id": "cove-match",
           "subject": "Numbers and groups",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             22,
@@ -5663,20 +5750,20 @@
             -21
           ],
           "yaw": -0.8086497862079113,
-          "sign": 39,
+          "sign": 47,
           "pattern": [],
           "choices": [
             {
               "key": "3",
-              "glyph": 150
+              "glyph": 158
             },
             {
               "key": "5",
-              "glyph": 151
+              "glyph": 159
             },
             {
               "key": "7",
-              "glyph": 152
+              "glyph": 160
             }
           ],
           "answers": [
@@ -5694,6 +5781,7 @@
         {
           "id": "cove-more",
           "subject": "Comparing",
+          "study": "numbers",
           "kind": "pick",
           "at": [
             -22,
@@ -5701,16 +5789,16 @@
             -23
           ],
           "yaw": 0.7631795980707292,
-          "sign": 42,
+          "sign": 50,
           "pattern": [],
           "choices": [
             {
               "key": "7",
-              "glyph": 153
+              "glyph": 161
             },
             {
               "key": "3",
-              "glyph": 154
+              "glyph": 162
             }
           ],
           "answers": [
@@ -5728,6 +5816,7 @@
         {
           "id": "cove-memory",
           "subject": "Picture memory",
+          "study": "memory",
           "kind": "memory",
           "at": [
             0,
@@ -5735,24 +5824,24 @@
             -34
           ],
           "yaw": 0,
-          "sign": 66,
+          "sign": 74,
           "pattern": [],
           "choices": [
             {
               "key": "turtle",
-              "glyph": 155
+              "glyph": 163
             },
             {
               "key": "crab",
-              "glyph": 156
+              "glyph": 164
             },
             {
               "key": "fish",
-              "glyph": 157
+              "glyph": 165
             },
             {
               "key": "butterfly",
-              "glyph": 85
+              "glyph": 93
             }
           ],
           "answers": [
@@ -5774,6 +5863,7 @@
         {
           "id": "cove-pebbles",
           "subject": "The Great Shell",
+          "study": "numbers",
           "kind": "pick",
           "mechanism": "add",
           "at": [
@@ -5782,22 +5872,22 @@
             5.11541503175911
           ],
           "yaw": -1.7561442767905915,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "4",
-              "glyph": 40,
+              "glyph": 48,
               "say": []
             },
             {
               "key": "5",
-              "glyph": 39,
+              "glyph": 47,
               "say": []
             },
             {
               "key": "6",
-              "glyph": 41,
+              "glyph": 49,
               "say": []
             }
           ],
@@ -5821,11 +5911,13 @@
             "Not that one yet. Count every pebble, on both rocks, then try again."
           ],
           "reward": 8,
-          "art": 0
+          "art": 0,
+          "physical_steps": 1
         },
         {
           "id": "cove-tide",
           "subject": "The Whispering Tide Pool",
+          "study": "letters",
           "kind": "sequence",
           "mechanism": "tide-pool",
           "at": [
@@ -5834,27 +5926,27 @@
             -29.47364639880213
           ],
           "yaw": 0.3392926144540447,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "f",
-              "glyph": 158,
+              "glyph": 166,
               "say": []
             },
             {
               "key": "i",
-              "glyph": 140,
+              "glyph": 148,
               "say": []
             },
             {
               "key": "sh",
-              "glyph": 159,
+              "glyph": 167,
               "say": []
             },
             {
               "key": "p",
-              "glyph": 33,
+              "glyph": 41,
               "say": []
             }
           ],
@@ -5880,7 +5972,8 @@
             "That sound is not next. Listen again: fff... ih... shh. Try the first sound, fff."
           ],
           "reward": 8,
-          "art": 1
+          "art": 1,
+          "physical_steps": 1
         }
       ],
       "secrets": [
@@ -5921,6 +6014,11 @@
       ]
     },
     "hollow": {
+      "shard": [
+        -28.52906796706018,
+        -0.9203063909095168,
+        -10.383731551367301
+      ],
       "name": "Lantern Hollow",
       "radius": 46,
       "palette": {
@@ -6144,6 +6242,7 @@
         {
           "id": "hollow-moon",
           "subject": "The Moonword",
+          "study": "words",
           "kind": "pick",
           "mechanism": "word",
           "at": [
@@ -6152,22 +6251,22 @@
             18.28500496382406
           ],
           "yaw": 2.4558631426835067,
-          "sign": 26,
+          "sign": 34,
           "pattern": [],
           "choices": [
             {
               "key": "moon",
-              "glyph": 160,
+              "glyph": 168,
               "say": []
             },
             {
               "key": "moth",
-              "glyph": 161,
+              "glyph": 169,
               "say": []
             },
             {
               "key": "moss",
-              "glyph": 27,
+              "glyph": 35,
               "say": []
             }
           ],
@@ -6191,7 +6290,8 @@
             "Almost. Listen again: mmm... ooo... nnn... moon."
           ],
           "reward": 8,
-          "art": 0
+          "art": 0,
+          "physical_steps": 1
         }
       ],
       "secrets": [
@@ -6316,6 +6416,793 @@
     "thanks": [
       "line-08178097",
       "Thank you, explorer. The meadow will remember you forever."
+    ]
+  },
+  "hub": {
+    "market": {
+      "at": [
+        11,
+        -0.4889623922487955,
+        10
+      ],
+      "items": [
+        {
+          "id": "magnet",
+          "name": "Star Magnet",
+          "price": 40,
+          "quote": [
+            "market-price-b886636c",
+            "Star Magnet. forty sparkles. Zap it again to buy it."
+          ],
+          "pay": [
+            "market-pay-2fc6c173",
+            "Star Magnet costs forty sparkles. Tap coins into the bowl."
+          ],
+          "confirmation": [
+            "market-line-e0dd60c9",
+            "The Star Magnet! Now sparkles will fly right to you from far away."
+          ],
+          "glyph": 0
+        },
+        {
+          "id": "bell",
+          "name": "Pip's Bell",
+          "price": 70,
+          "quote": [
+            "market-price-19a0fea6",
+            "Pip's Bell. seventy sparkles. Zap it again to buy it."
+          ],
+          "pay": [
+            "market-pay-78a87abd",
+            "Pip's Bell costs seventy sparkles. Tap coins into the bowl."
+          ],
+          "confirmation": [
+            "market-line-b72fcb6c",
+            "Pip's Bell! Pip will show you the next sign much sooner."
+          ],
+          "glyph": 1
+        },
+        {
+          "id": "lantern",
+          "name": "Sky Lantern",
+          "price": 90,
+          "quote": [
+            "market-price-d183cabe",
+            "Sky Lantern. ninety sparkles. Zap it again to buy it."
+          ],
+          "pay": [
+            "market-pay-7ccb2f9a",
+            "Sky Lantern costs ninety sparkles. Tap coins into the bowl."
+          ],
+          "confirmation": [
+            "market-line-f5750a4a",
+            "The Sky Lantern! Hang it on the Star Tree with your other shapes."
+          ],
+          "glyph": 2
+        },
+        {
+          "id": "rainbow",
+          "name": "Rainbow Blaster",
+          "price": 110,
+          "quote": [
+            "market-price-ee880537",
+            "Rainbow Blaster. one hundred and ten sparkles. Zap it again to buy it."
+          ],
+          "pay": [
+            "market-pay-36a43318",
+            "Rainbow Blaster costs one hundred and ten sparkles. Tap coins into the bowl."
+          ],
+          "confirmation": [
+            "market-line-699c298c",
+            "The Rainbow Blaster! Every zap you make now sparkles with colour."
+          ],
+          "glyph": 3
+        }
+      ],
+      "coin": [
+        [
+          "coin-value-294c442b",
+          "Ten sparkles."
+        ],
+        [
+          "coin-value-9e601ddd",
+          "Twenty sparkles."
+        ],
+        [
+          "coin-value-d2cb9a07",
+          "Fifty sparkles."
+        ]
+      ],
+      "change": [
+        [
+          "coin-change-ebec9664",
+          "That is exactly right!"
+        ],
+        [
+          "coin-change-ed9b9f05",
+          "That is enough! Here is your change: ten sparkles."
+        ],
+        [
+          "coin-change-fa156f05",
+          "That is enough! Here is your change: twenty sparkles."
+        ],
+        [
+          "coin-change-b4faf92e",
+          "That is enough! Here is your change: thirty sparkles."
+        ],
+        [
+          "coin-change-79415713",
+          "That is enough! Here is your change: forty sparkles."
+        ]
+      ],
+      "short": [
+        [
+          "market-poor-2d593265",
+          "You need 1 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-6b0b7d68",
+          "You need 2 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e5ad1263",
+          "You need 3 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-c4768eeb",
+          "You need 4 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-796db69d",
+          "You need 5 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-d19e250b",
+          "You need 6 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-35f3cd46",
+          "You need 7 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-58770691",
+          "You need 8 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-68e94cd7",
+          "You need 9 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-32457b16",
+          "You need 10 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-b6cbfda8",
+          "You need 11 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7839e584",
+          "You need 12 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-8a4c8955",
+          "You need 13 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-2b4b79ab",
+          "You need 14 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-ca7eadeb",
+          "You need 15 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-ef438235",
+          "You need 16 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-132b37f9",
+          "You need 17 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-56e17785",
+          "You need 18 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-d2ea16b6",
+          "You need 19 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-256d85f6",
+          "You need 20 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-4913581d",
+          "You need 21 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e110d250",
+          "You need 22 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-80d1b9cd",
+          "You need 23 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-24976768",
+          "You need 24 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-ea7ec5cf",
+          "You need 25 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-baca2371",
+          "You need 26 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-820adc96",
+          "You need 27 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-c80aa259",
+          "You need 28 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-14131f9d",
+          "You need 29 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-ba96a49b",
+          "You need 30 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-85ae28eb",
+          "You need 31 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7fe9bfd1",
+          "You need 32 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-a54c1be8",
+          "You need 33 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-499d0e42",
+          "You need 34 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-afca1cba",
+          "You need 35 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-9e503e84",
+          "You need 36 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7f9693f0",
+          "You need 37 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-4afd133f",
+          "You need 38 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-54dad9a9",
+          "You need 39 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7f1a1397",
+          "You need 40 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-9987548b",
+          "You need 41 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-3ccd9b29",
+          "You need 42 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e7ec8ec5",
+          "You need 43 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7ed59687",
+          "You need 44 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7ea333e2",
+          "You need 45 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-ceec3713",
+          "You need 46 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-64b2fb20",
+          "You need 47 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-6413331c",
+          "You need 48 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-0ba8d263",
+          "You need 49 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-fa7cd262",
+          "You need 50 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-2412ad3f",
+          "You need 51 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-412aa970",
+          "You need 52 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-02132e67",
+          "You need 53 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-a2a387d0",
+          "You need 54 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-c0939831",
+          "You need 55 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-69531f91",
+          "You need 56 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-1b4de70a",
+          "You need 57 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-4f838a7d",
+          "You need 58 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-d465fdce",
+          "You need 59 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-0e40f673",
+          "You need 60 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-15314848",
+          "You need 61 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e08f0d23",
+          "You need 62 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-a0270d0e",
+          "You need 63 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-6a14068b",
+          "You need 64 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-085e31de",
+          "You need 65 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-7824af49",
+          "You need 66 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-f08abc46",
+          "You need 67 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-200392ec",
+          "You need 68 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e944f42b",
+          "You need 69 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-6df36349",
+          "You need 70 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-9f3a4666",
+          "You need 71 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-a58aee7a",
+          "You need 72 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-da71518a",
+          "You need 73 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-051e21bd",
+          "You need 74 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-78691c04",
+          "You need 75 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-21f853e0",
+          "You need 76 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-4f5edc7a",
+          "You need 77 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-012137c2",
+          "You need 78 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-64198965",
+          "You need 79 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-47b94111",
+          "You need 80 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-20bc1637",
+          "You need 81 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-6bce2338",
+          "You need 82 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-35830a4b",
+          "You need 83 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-fbd0ade2",
+          "You need 84 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-b492fea4",
+          "You need 85 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-229bff44",
+          "You need 86 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-3f22257c",
+          "You need 87 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e5cb4132",
+          "You need 88 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-743ded18",
+          "You need 89 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-36a458f2",
+          "You need 90 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-e05850ec",
+          "You need 91 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-fe2c58ec",
+          "You need 92 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-f089f657",
+          "You need 93 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-29cdfdaf",
+          "You need 94 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-fad53ab8",
+          "You need 95 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-1b6f1722",
+          "You need 96 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-8a53ec86",
+          "You need 97 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-c48d4855",
+          "You need 98 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-9d702ead",
+          "You need 99 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-99ce14c3",
+          "You need 100 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-b2352571",
+          "You need 101 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-b671b898",
+          "You need 102 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-75775b84",
+          "You need 103 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-d8266fb0",
+          "You need 104 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-557229ab",
+          "You need 105 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-79a2180b",
+          "You need 106 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-21cef763",
+          "You need 107 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-212ebfcc",
+          "You need 108 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-4f461425",
+          "You need 109 more sparkles for that. Sparkles hide all over the islands!"
+        ],
+        [
+          "market-poor-b09a0f8f",
+          "You need 110 more sparkles for that. Sparkles hide all over the islands!"
+        ]
+      ]
+    },
+    "ornaments": [
+      {
+        "id": "star",
+        "shape": "star",
+        "name": "Golden Star",
+        "zone": "grove",
+        "island": "Letterleaf Grove",
+        "color": 16765286,
+        "line": "A Star shard! It is a golden star. Carry it to the Star Tree!",
+        "placeLine": "The Golden Star! It shines like a little sun.",
+        "collect": [
+          "shard-line-4454d6c0",
+          "A Star shard! It is a golden star. Carry it to the Star Tree!"
+        ],
+        "hang": [
+          "shard-place-c4c84a54",
+          "The Golden Star! It shines like a little sun."
+        ],
+        "icon": 4
+      },
+      {
+        "id": "moon",
+        "shape": "moon",
+        "name": "Silver Moon",
+        "zone": "falls",
+        "island": "Tallybrook Falls",
+        "color": 15002623,
+        "line": "A Star shard! It is a silver moon. Carry it to the Star Tree!",
+        "placeLine": "The Silver Moon! Now the tree has moonlight.",
+        "collect": [
+          "shard-line-9b835dc4",
+          "A Star shard! It is a silver moon. Carry it to the Star Tree!"
+        ],
+        "hang": [
+          "shard-place-9d191aa4",
+          "The Silver Moon! Now the tree has moonlight."
+        ],
+        "icon": 5
+      },
+      {
+        "id": "flower",
+        "shape": "flower",
+        "name": "Blossom",
+        "zone": "peaks",
+        "island": "Pattern Peaks",
+        "color": 16752324,
+        "line": "A Star shard! It is a pink blossom. Carry it to the Star Tree!",
+        "placeLine": "The Blossom! Pink petals for the Star Tree.",
+        "collect": [
+          "shard-line-1bc26e27",
+          "A Star shard! It is a pink blossom. Carry it to the Star Tree!"
+        ],
+        "hang": [
+          "shard-place-e9d48879",
+          "The Blossom! Pink petals for the Star Tree."
+        ],
+        "icon": 6
+      },
+      {
+        "id": "bell",
+        "shape": "bell",
+        "name": "Song Bell",
+        "zone": "words",
+        "island": "Storysong Glade",
+        "color": 16761948,
+        "line": "A Star shard! It is a song bell. Carry it to the Star Tree!",
+        "placeLine": "The Song Bell! It rings a happy note.",
+        "collect": [
+          "shard-line-d4db2ecd",
+          "A Star shard! It is a song bell. Carry it to the Star Tree!"
+        ],
+        "hang": [
+          "shard-place-b9f04de8",
+          "The Song Bell! It rings a happy note."
+        ],
+        "icon": 1
+      },
+      {
+        "id": "shell",
+        "shape": "shell",
+        "name": "Sea Shell",
+        "zone": "cove",
+        "island": "Pebblecount Cove",
+        "color": 16765620,
+        "line": "A Star shard! It is a sea shell. Carry it to the Star Tree!",
+        "placeLine": "The Sea Shell! You can hear the sea inside it.",
+        "collect": [
+          "shard-line-277c1cf0",
+          "A Star shard! It is a sea shell. Carry it to the Star Tree!"
+        ],
+        "hang": [
+          "shard-place-9f4c6c97",
+          "The Sea Shell! You can hear the sea inside it."
+        ],
+        "icon": 7
+      },
+      {
+        "id": "lantern",
+        "shape": "lantern",
+        "name": "Sky Lantern",
+        "market": true,
+        "price": 90,
+        "color": 9430742,
+        "line": "The Sky Lantern! Momo wrapped it in paper and starlight.",
+        "placeLine": "The Sky Lantern! It glows like a tiny moon.",
+        "collect": [
+          "shard-line-dab71309",
+          "The Sky Lantern! Momo wrapped it in paper and starlight."
+        ],
+        "hang": [
+          "shard-place-e6571166",
+          "The Sky Lantern! It glows like a tiny moon."
+        ],
+        "icon": 2
+      }
+    ],
+    "keepsakes": [
+      {
+        "id": "meadow-nest",
+        "name": "Snuggle Nest",
+        "color": 16765286,
+        "trophy": "egg"
+      },
+      {
+        "id": "meadow-root",
+        "name": "Root Lantern",
+        "color": 16759134,
+        "trophy": "lantern"
+      },
+      {
+        "id": "meadow-chime",
+        "name": "Shell Chime",
+        "color": 9431295,
+        "trophy": "chime"
+      },
+      {
+        "id": "grove-book",
+        "name": "Sleepy Storybook",
+        "color": 10941088,
+        "trophy": "book"
+      },
+      {
+        "id": "grove-mushroom",
+        "name": "Glow Mushroom",
+        "color": 13875455,
+        "trophy": "mushroom"
+      },
+      {
+        "id": "falls-stone",
+        "name": "Ripple Stone",
+        "color": 9426687,
+        "trophy": "stone"
+      },
+      {
+        "id": "falls-jar",
+        "name": "Bubble Jar",
+        "color": 6283456,
+        "trophy": "jar"
+      },
+      {
+        "id": "peaks-kite",
+        "name": "Wind Kite",
+        "color": 13215999,
+        "trophy": "kite"
+      },
+      {
+        "id": "peaks-chart",
+        "name": "Star Chart",
+        "color": 16769162,
+        "trophy": "chart"
+      },
+      {
+        "id": "words-drum",
+        "name": "Singing Drum",
+        "color": 16761963,
+        "trophy": "drum"
+      },
+      {
+        "id": "words-feather",
+        "name": "Story Feather",
+        "color": 16752324,
+        "trophy": "feather"
+      },
+      {
+        "id": "cove-shell",
+        "name": "Whisper Shell",
+        "color": 16766640,
+        "trophy": "shell"
+      },
+      {
+        "id": "cove-spyglass",
+        "name": "Little Spyglass",
+        "color": 9431295,
+        "trophy": "spyglass"
+      }
+    ],
+    "grotto": {
+      "at": [
+        -18,
+        -0.6790341683351229,
+        -13
+      ],
+      "line": [
+        "call-site-74e26c15",
+        "The Moonwell Grotto! Look how the water holds the sky."
+      ],
+      "reward": 30
+    },
+    "onboarding": [
+      [
+        "pip-hello",
+        "Hello! I am Pip. I am so glad you came."
+      ],
+      [
+        "title-walk",
+        "Look! This is how I walk."
+      ],
+      [
+        "title-look",
+        "And this is how I look around."
+      ],
+      [
+        "title-play",
+        "When you are ready, press the big glowing button. I will wait right here."
+      ]
     ]
   },
   "garden": {
@@ -6529,7 +7416,7 @@
       "sunstone-discovery-ad0d1102",
       "The Sunstone! It is warm from a whole day of sunshine, and it remembers every sunrise."
     ],
-    "sun": 0,
+    "sun": 8,
     "rounds": [
       {
         "angle": -0.86,

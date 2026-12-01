@@ -8,6 +8,7 @@ signal berry_collected
 signal discovery_found(id: String)
 signal sparkle_found(id: String)
 signal bundle_gathered(kind: String)
+signal shard_found(line: Array)
 
 var id: String
 var catalog: AdventureContent
@@ -25,12 +26,15 @@ var enabled := false
 var stage_art: Node3D
 var stage_parts: Dictionary = {}
 var stage_colliders: Dictionary = {}
+var partial_stages := {}
 var sparkles: MultiMeshInstance3D
 var active_sparkles: Dictionary = {}
 var curios: Array[Dictionary] = []
 var gate_items: Dictionary = {}
 var gather_target: Node3D
 var gather_time := 0.0
+var shard: Node3D
+var shard_spec: Dictionary
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -57,6 +61,7 @@ func _ready() -> void:
 			continue
 		var lesson := LessonStation.new()
 		lesson.name = spec.id
+		lesson.help_after = checkpoint.help_after(spec.get("study", ""))
 		lesson.setup(spec, catalog, accent, checkpoint.solved.has(spec.id), int(checkpoint.pages.get(spec.id, 0)))
 		if id == "meadow" and spec.id == "meadow-color":
 			lesson.rotation.y = -0.92
@@ -73,6 +78,7 @@ func _ready() -> void:
 		lessons.append(lesson)
 		if stage_art and spec.has("art"):
 			_attach_stage(spec)
+			lesson.advanced.connect(_step_forward)
 			lesson.completed.connect(func(item: LessonStation) -> void: _stage_state(item.definition.id, true))
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
@@ -86,6 +92,7 @@ func _ready() -> void:
 		else:
 			_add_discovery(spec)
 	_add_sparkles()
+	_add_shard()
 	update_berry()
 
 
@@ -120,6 +127,14 @@ func tick(delta: float, explorer: Explorer) -> void:
 			berry = null
 			berry_collected.emit()
 	_tick_sparkles(explorer.position + Vector3.UP * 0.75, delta)
+	if is_instance_valid(shard):
+		shard.rotation.y = time
+		if explorer.position.distance_to(shard.position) < 1.8:
+			checkpoint.shards[shard_spec.id] = true
+			checkpoint.write()
+			shard.queue_free()
+			shard = null
+			shard_found.emit(shard_spec.collect)
 	for key: String in secrets.keys():
 		var treasure: Node3D = secrets[key]
 		treasure.rotation.y += delta * 0.48
@@ -277,11 +292,27 @@ func _attach_stage(spec: Dictionary) -> void:
 			colliders.append(null)
 	stage_colliders[spec.id] = colliders
 	_stage_state(spec.id, checkpoint.solved.has(spec.id))
+	var steps: Array[Node3D] = []
+	for step in range(1, int(spec.get("physical_steps", 1))):
+		var part := stage_art.find_child("Puzzle%dStep%d" % [int(spec.art), step], true, false) as Node3D
+		if part:
+			part.hide()
+			# These optional intermediate surfaces are replaced by the full
+			# collision surface when the whole mechanism opens.
+			var mesh := part.find_child("WalkSurface", true, false) as MeshInstance3D
+			if mesh:
+				mesh.hide()
+				mesh.create_trimesh_collision()
+				mesh.get_child(0).set_deferred("collision_layer", 0)
+			steps.append(part)
+	partial_stages[spec.id] = steps
 
 
 func _stage_state(key: String, open: bool) -> void:
 	var stages: Array = stage_parts[key]
 	var colliders: Array = stage_colliders[key]
+	for part: Node3D in partial_stages.get(key, []):
+		_show_partial(part, false)
 	for i in 2:
 		var visible_stage := (i == 1) == open
 		stages[i].visible = visible_stage
@@ -316,7 +347,7 @@ func _tick_sparkles(player: Vector3, delta: float) -> void:
 			sparkles.multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), point))
 			sparkle_found.emit("%s:%d" % [id, index])
 			continue
-		if distance < 3.3:
+		if distance < (7.3 if checkpoint.upgrades.has("magnet") else 3.3):
 			point = point.lerp(player, 1.0 - exp(-delta * 6.0))
 			active_sparkles[index] = point
 		var sway := Vector3.UP * sin(time * 2.6 + index) * 0.13
@@ -436,3 +467,37 @@ func _open_secret_gate(item: Dictionary) -> void:
 	gate_items.erase(spec.gate.id)
 	_add_discovery(spec)
 	narrated.emit(spec.gate.open)
+
+
+func _add_shard() -> void:
+	for spec: Dictionary in catalog.hub.ornaments:
+		if spec.get("zone") != id or checkpoint.shards.has(spec.id):
+			continue
+		shard_spec = spec
+		var at := AdventureContent.vec(definition.shard)
+		var crystal := PrismMesh.new()
+		crystal.size = Vector3(0.57, 0.95, 0.42)
+		var glow := Scenery.material(AdventureContent.color(int(spec.color)), 0.8)
+		shard = Scenery.place(self, crystal, at + Vector3.UP * 1.17, glow)
+		Scenery.column(self, 0.72, 0.31, at + Vector3.UP * 0.13, Scenery.material(Color("#7b6d91")))
+		Scenery.ring(self, 0.68, 0.07, at + Vector3.UP * 0.32, glow)
+		break
+
+
+func _step_forward(lesson: LessonStation, step: int) -> void:
+	var key: String = lesson.definition.id
+	var parts: Array = partial_stages.get(key, [])
+	if step > parts.size():
+		return
+	_stage_state(key, false)
+	stage_parts[key][0].hide()
+	if stage_colliders[key][0]:
+		stage_colliders[key][0].set_deferred("collision_layer", 0)
+	_show_partial(parts[step - 1], true)
+
+
+func _show_partial(part: Node3D, showing: bool) -> void:
+	part.visible = showing
+	var mesh := part.find_child("WalkSurface", true, false)
+	if mesh:
+		mesh.get_child(0).set_deferred("collision_layer", 1 if showing else 0)
