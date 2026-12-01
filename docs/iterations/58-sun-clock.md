@@ -77,9 +77,9 @@ than another themed clearing.
   - walked to the terrace and received the one-time Sunstone discovery;
   - ran the full practice loop after solving and confirmed sparkles stayed at
     the same count and `_solvePuzzle` was not called again.
-- Screenshots (layout evidence only; Chromium does not rasterise canvas text):
-  `artifacts/b15-final-orientation.png`, `artifacts/b15-sundial-gate-open.png`,
-  `artifacts/b15-terrace.png`, `artifacts/b15-sundial-approach-2.png`.
+- Screenshots were captured during the local check (layout evidence only;
+  Chromium does not rasterise canvas text). They were not retained in the
+  release tree, so the durable evidence is the published packages and CI run.
 
 ## Published release
 
