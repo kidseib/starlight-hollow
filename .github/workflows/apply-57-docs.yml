@@ -2,11 +2,6 @@ name: Apply iteration 57 docs
 
 on:
   workflow_dispatch:
-    inputs:
-      patch:
-        description: 'gzip + base64 patch'
-        required: true
-        type: string
 
 permissions:
   contents: write
@@ -20,11 +15,10 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Apply patch
-        env:
-          PATCH: ${{ inputs.patch }}
         run: |
           set -euo pipefail
-          echo "$PATCH" | base64 -d | gunzip | git apply --index
+          cat tmp/p57.0 tmp/p57.1 tmp/p57.2 tmp/p57.3 | gunzip | git apply --index
+          git rm -f tmp/p57.0 tmp/p57.1 tmp/p57.2 tmp/p57.3 tmp/patch57.b64
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "docs: record beta.47 release, packages and Library proof [skip release]"
