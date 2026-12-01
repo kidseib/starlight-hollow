@@ -1,0 +1,333 @@
+extends SceneTree
+
+const GAME := preload("res://world/meadow.tscn")
+
+var errors := 0
+var game
+var explorer: Explorer
+var base := "user://adventure-smoke-%d" % Time.get_ticks_usec()
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	_boot()
+	await _frames(5)
+	if "--render-tour" in OS.get_cmdline_user_args():
+		await _render_tour()
+		await _stop_game()
+		quit(1 if errors else 0)
+		return
+	_check(game.island.id == "meadow", "New adventure starts in Sunbeam Meadow")
+	_check(game.island.portals.size() == 6 and game.island.portals[5].get_meta("locked"), "The meadow has five open arches and one asleep")
+	await _solve(game.island.lessons[0])
+	_check(game.progress.solved.has("meadow-color"), "The second meadow tutorial sign is playable")
+	var total := 0
+	for id: String in game.catalog.star_order:
+		_cross_arch(id)
+		await _frames(18)
+		_check(game.island.id == id, "Walk-through arch loads " + id)
+		_check(explorer.is_on_floor(), "Imported terrain supports the player in " + id)
+		if id == "grove":
+			await _capture("letterleaf-grove")
+		for lesson: LessonStation in game.island.lessons:
+			if lesson.definition.has("reward"):
+				continue
+			await _solve(lesson)
+			_check(game.progress.solved.has(lesson.definition.id), "Solved " + lesson.definition.id)
+			total += 1
+		for puzzle: LessonStation in game.island.lessons:
+			if puzzle.definition.has("reward") and puzzle.definition.id != "words-library":
+				await _solve_bonus(puzzle)
+		_check(is_instance_valid(game.island.berry), "All signs unlock the Starberry in " + id)
+		if is_instance_valid(game.island.berry):
+			explorer.position = game.island.berry.position + Vector3.DOWN
+			await _frames(4)
+		_check(game.progress.stars.has(id), "Walking into the Starberry collects it in " + id)
+		_cross_arch("meadow")
+		await _frames(6)
+		_check(game.island.id == "meadow", "Return arch leads home from " + id)
+	_check(total == 27, "All 27 island signs were exercised")
+	explorer.position = Vector3(0, 0, 9.5)
+	await _frames(5)
+	_check(game.progress.ended, "Returning five Starberries wakes the Star Tree")
+	await _capture("star-tree")
+	await _exercise_clock()
+	await _exercise_hollow()
+	await _exercise_writer()
+	_cross_arch("words")
+	await _frames(6)
+	await _exercise_library()
+	var saved_revision: int = game.progress.checkpoint
+	await _stop_game()
+	_boot()
+	await _frames(5)
+	_check(game.island.id == "words" and game.progress.stars.size() == 5 and game.progress.ended, "Restart restores island, Starberries and the ending")
+	_check(game.progress.solved.has("meadow-sundial"), "Sun Clock completion survives restart")
+	_check(int(game.progress.pages.get("words-library", 0)) == 1, "Library page survives restart")
+	_check(game.progress.wishes == 1 and game.progress.garden_full(), "Garden gifts and first wish survive restart")
+	var broken := FileAccess.open("%s-%d.json" % [base, saved_revision % 2], FileAccess.WRITE)
+	broken.store_string("{")
+	broken.close()
+	var recovered := AdventureSave.new(game.catalog, base)
+	_check(recovered.checkpoint == saved_revision - 1 and recovered.stars.size() == 5, "Corrupted latest save recovers the previous checkpoint")
+	await _exercise_legacy()
+	for lesson: LessonStation in game.island.lessons:
+		if lesson.definition.id == "words-library":
+			await _solve_bonus(lesson)
+			break
+	await _stop_game()
+	for slot in 2:
+		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
+	print("Adventure smoke: %d failure(s)" % errors)
+	quit(1 if errors else 0)
+
+
+func _render_tour() -> void:
+	await _capture("sunbeam-meadow")
+	for id in ["grove", "falls", "peaks", "words", "cove"]:
+		_cross_arch(id)
+		await _frames(8)
+		var lesson: LessonStation = game.island.lessons[0]
+		explorer.position = lesson.to_global(Vector3(-0.6, 0.3, 7.0))
+		_aim(lesson.global_position + Vector3.UP * 2.0)
+		await _frames(4)
+		await _capture(id)
+		_cross_arch("meadow")
+		await _frames(8)
+	for kind in ["petal", "dust", "mote"]:
+		game.progress.gifts[kind] = 3
+	game.progress.arbor = 6
+	game.progress.wishes = 1
+	game.island.unlock_hollow()
+	_cross_arch("hollow")
+	await _frames(11)
+	await _capture("lantern-hollow")
+	for slot in 2:
+		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
+
+
+func _exercise_clock() -> void:
+	var clock: SunClock = game.sun_clock
+	explorer.position = clock.to_global(Vector3(0, 0.15, 4.0))
+	await _frames(4)
+	var limit := 1200
+	while not clock.waiting_line.is_empty() and limit > 0:
+		limit -= 1
+		await physics_frame
+	for round_spec: Dictionary in clock.definition.rounds:
+		_aim(clock.to_global(Vector3(0, 1.68, 0.70)))
+		_key(KEY_E, true)
+		await _frames(3)
+		var angle: float = round_spec.angle
+		_aim(clock.to_global(Vector3(sin(angle) * 1.05, 1.68 + cos(angle) * 1.05, 0.46)))
+		await _frames(38)
+		_key(KEY_E, false)
+		limit = 1200
+		while not clock.waiting_line.is_empty() and limit > 0:
+			limit -= 1
+			await physics_frame
+	_check(clock.unlocked and game.progress.solved.has("meadow-sundial"), "Held aim sets sunrise, midday and sunset")
+
+
+func _exercise_hollow() -> void:
+	_cross_arch("grove")
+	await _frames(16)
+	for item: Dictionary in game.island.curios:
+		if item.spec.kind == "petal":
+			var target: ZapTarget = item.target
+			explorer.position = target.global_position + Vector3(0, -0.8, 3.1)
+			_aim(target.global_position)
+			_key(KEY_Q, true)
+			_key(KEY_Q, false)
+			_key(KEY_E, true)
+			await _frames(112)
+			_key(KEY_E, false)
+			_key(KEY_Q, true)
+			_key(KEY_Q, false)
+			break
+	_check(game.progress.bundles.petal == 1, "Leafwhisk gathering puts a posy in the basket")
+	_cross_arch("meadow")
+	await _frames(12)
+	for kind in ["petal", "dust", "mote"]:
+		game.progress.bundles[kind] = 9
+		for i in 3:
+			game.garden._give(kind)
+	for i in 7:
+		game.garden._offer()
+	_check(game.progress.garden_full() and game.progress.arbor == 6 and game.progress.wishes == 1,
+		"Nine gifts fill the garden, six light the arbor, and the next makes a wish")
+	_cross_arch("hollow")
+	await _frames(18)
+	_check(game.island.id == "hollow" and explorer.is_on_floor(), "The first real wish opens Lantern Hollow")
+	_check(game.island.gate_items.has("hollow-ferns"), "The Ferny Music Box remains behind its fern veil")
+	await _solve_bonus(game.island.lessons[0])
+	await _capture("lantern-hollow")
+	_cross_arch("meadow")
+	await _frames(16)
+
+
+func _exercise_writer() -> void:
+	_cross_arch("peaks")
+	await _frames(18)
+	var writer: SkyWriter = game.sky_writer
+	explorer.position = writer.to_global(Vector3(0, 0.15, 4.5))
+	await _frames(8)
+	for round_spec: Dictionary in writer.definition.rounds:
+		for pair: Array in round_spec.strokes:
+			var start := Vector2(pair[0][0], pair[0][1])
+			var stop := Vector2(pair[1][0], pair[1][1])
+			var center := SkyWriter.PANEL_CENTER
+			var at := start * SkyWriter.STROKE_SCALE
+			_aim(writer.to_global(center + Vector3(at.x, at.y, 0)))
+			_key(KEY_E, true)
+			await _frames(3)
+			for i in range(1, 12):
+				at = start.lerp(stop, i / 11.0) * SkyWriter.STROKE_SCALE
+				_aim(writer.to_global(center + Vector3(at.x, at.y, 0)))
+				await _frames(2)
+			_key(KEY_E, false)
+			await _frames(3)
+	_check(writer.finished and game.progress.solved.has("peaks-trace"), "Holding and tracing writes capital L and T")
+	_cross_arch("meadow")
+	await _frames(16)
+
+
+func _exercise_legacy() -> void:
+	var imported := AdventureSave.new(game.catalog, base + "-old")
+	# Produced by the beta JavaScript exportSave function, with a Unicode field.
+	var old := "SH1.bc26dc28.eyJzcGFya2xlcyI6MTIzLCJzb2x2ZWQiOlsibWVhZG93LWNvbG9yIiwibm90LWEtbGVzc29uIl0sInN0YXJzIjp7Imdyb3ZlIjp0cnVlfSwicHV6emxlcyI6WyJwZWFrcy10cmFjZSJdLCJ2aXNpdGVkIjpbIvCfjrUiXX0"
+	_check(not imported.import_legacy(old + "x"), "Damaged legacy code is rejected")
+	_check(imported.import_legacy(old), "Beta SH1 save with Unicode imports")
+	_check(imported.solved.has("meadow-color") and imported.solved.has("peaks-trace") and
+		not imported.solved.has("not-a-lesson") and not imported.stars.has("grove") and imported.sparkles() == 123,
+		"Legacy import restores supported progress and rejects unknown or unearned unlocks")
+	for slot in 2:
+		DirAccess.remove_absolute("%s-old-%d.json" % [base, slot])
+
+
+func _exercise_library() -> void:
+	var lesson: LessonStation
+	for candidate: LessonStation in game.island.lessons:
+		if candidate.definition.id == "words-library":
+			lesson = candidate
+			break
+	explorer.position = lesson.to_global(Vector3(0, 0.1, 6))
+	await _frames(4)
+	var limit := 2400
+	while (not lesson.round_ask.is_empty() or lesson.feedback > 0.0) and limit > 0:
+		limit -= 1
+		await physics_frame
+	var first: Dictionary = lesson.definition.rounds[0]
+	for i in first.choices.size():
+		if first.choices[i].key == first.answer:
+			await _zap(lesson.targets[i].global_position)
+			break
+	_check(lesson.definition.rounds.size() == 27 and lesson.page == 1, "Library changes art, answers and narration between pages")
+
+
+func _solve(lesson: LessonStation) -> void:
+	explorer.position = lesson.to_global(Vector3(0, 0.35, 5.5))
+	await _frames(4)
+	var limit := 3000
+	while lesson.watching and limit > 0:
+		limit -= 1
+		await physics_frame
+	for answer: String in lesson.definition.answers:
+		for i in lesson.choices.size():
+			if lesson.choices[i].key == answer:
+				await _zap(lesson.targets[i].global_position)
+				break
+
+
+func _solve_bonus(lesson: LessonStation) -> void:
+	explorer.position = lesson.to_global(Vector3(0, 0.35, 5.5))
+	await _frames(6)
+	lesson.approach()
+	var left := 55
+	while not lesson.solved and left > 0:
+		left -= 1
+		var wait := 2400
+		while (lesson.watching or not lesson.round_ask.is_empty() or lesson.feedback > 0.0) and wait > 0:
+			wait -= 1
+			await physics_frame
+		var index := lesson.progress if lesson.definition.kind != "pages" else 0
+		for i in lesson.choices.size():
+			if lesson.choices[i].key == lesson.answers[index]:
+				await _zap(lesson.targets[i].global_position)
+				break
+	_check(lesson.solved and lesson.definition.id in game.progress.solved, "Completed " + lesson.definition.id)
+	if game.island.stage_parts.has(lesson.definition.id):
+		var stages: Array = game.island.stage_parts[lesson.definition.id]
+		_check(stages[1].visible and not stages[0].visible, "Opened the scenery for " + lesson.definition.id)
+
+
+func _zap(point: Vector3) -> void:
+	_aim(point)
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(17)
+
+
+func _aim(point: Vector3) -> void:
+	var offset := point - explorer.camera.global_position
+	explorer.rotation.y = atan2(-offset.x, -offset.z)
+	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+
+
+func _cross_arch(destination: String) -> void:
+	for portal: Node3D in game.island.portals:
+		if portal.get_meta("destination") == destination:
+			explorer.position = portal.position + Vector3.UP * 0.14
+			return
+	_check(false, "Missing arch to " + destination)
+
+
+func _boot() -> void:
+	game = GAME.instantiate()
+	game.save_base = base
+	root.add_child(game)
+	explorer = game.explorer
+	game._enter()
+
+
+func _stop_game() -> void:
+	game.voice.stop()
+	await process_frame
+	OS.delay_msec(140)
+	await process_frame
+	game.queue_free()
+	await process_frame
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _capture(name: String) -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var result := root.get_texture().get_image().save_png(args[0].path_join(name + ".png"))
+	_check(result == OK, "Captured " + name)
+
+
+func _check(result: bool, message: String) -> void:
+	if result:
+		print("PASS: ", message)
+	else:
+		errors += 1
+		push_error(message)

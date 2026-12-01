@@ -55,6 +55,7 @@ jobs:
           engine="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           "$engine" --headless --path godot --editor --import
           "$engine" --headless --path godot --script res://tests/slice_smoke.gd
+          "$engine" --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.gd
           mkdir -p godot/build/windows
           "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe
           file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'

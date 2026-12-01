@@ -1,8 +1,6 @@
 // Offline art bake. Run from the repository root after npm ci.
-import { writeFileSync } from 'node:fs';
 import * as THREE from 'three';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { bakeInstanceBatches, writeModel } from './godot-model-bake.mjs';
 import { ZONE_BY_ID } from '../src/content.js';
 import { Island } from '../src/world/terrain.js';
 import { buildScatter, buildSkyIslands, buildWishTree } from '../src/world/props.js';
@@ -20,13 +18,6 @@ globalThis.document = {
     }),
   }),
 };
-globalThis.FileReader = class {
-  async readAsArrayBuffer(blob) {
-    this.result = await blob.arrayBuffer();
-    this.onloadend();
-  }
-};
-
 const zone = ZONE_BY_ID.meadow;
 const island = new Island(zone);
 island.surface.name = 'Walkable';
@@ -55,29 +46,7 @@ tree.name = 'StarTree';
 tree.remove(tree.children.find(child => child.isMesh && child.material.opacity === 0));
 island.group.add(tree);
 
-// Bake colored instance batches into a few portable glTF primitives.
-for (const batch of island.group.children.filter(node => node.isInstancedMesh)) {
-  const pieces = [];
-  for (let i = 0; i < batch.count; i++) {
-    const geometry = batch.geometry.clone();
-    const transform = new THREE.Matrix4();
-    batch.getMatrixAt(i, transform);
-    geometry.applyMatrix4(transform);
-    if (batch.instanceColor) {
-      const color = new THREE.Color();
-      batch.getColorAt(i, color);
-      const colors = [];
-      for (let vertex = 0; vertex < geometry.attributes.position.count; vertex++) {
-        colors.push(color.r, color.g, color.b);
-      }
-      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    }
-    pieces.push(geometry);
-  }
-  batch.material.vertexColors = Boolean(batch.instanceColor);
-  island.group.add(new THREE.Mesh(mergeGeometries(pieces), batch.material));
-  batch.removeFromParent();
-}
+bakeInstanceBatches(island);
 
 const pipScene = new THREE.Scene();
 const pip = new Companion({ scene: pipScene });
@@ -100,12 +69,6 @@ blaster.group.position.set(0, 0, 0);
 blasterScene.add(blaster.group);
 
 const assets = [['meadow', scene], ['pip', pipScene], ['mossy', creatureScene], ['blaster', blasterScene]];
-for (const [name, root] of assets) {
-  const sprites = [];
-  root.traverse(node => { if (node.isSprite) sprites.push(node); });
-  for (const sprite of sprites) sprite.removeFromParent();
-  const buffer = await new GLTFExporter().parseAsync(root, { binary: true });
-  writeFileSync(`godot/assets/models/${name}.glb`, Buffer.from(buffer));
-}
+for (const [name, root] of assets) await writeModel(name, root);
 console.log({ spawn: island.heightAtLocal(zone.spawn.x, zone.spawn.z),
   station: island.heightAtLocal(station.x, station.z), mossy: island.heightAtLocal(-22, 8) });

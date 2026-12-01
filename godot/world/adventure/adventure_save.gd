@@ -1,0 +1,216 @@
+class_name AdventureSave
+extends RefCounted
+
+var base: String
+var content: AdventureContent
+var checkpoint := 0
+var solved: Dictionary = {}
+var stars: Dictionary = {}
+var discoveries: Dictionary = {}
+var collected: Dictionary = {}
+var ended := false
+var pages: Dictionary = {}
+var zone := "meadow"
+var bundles := {"petal": 0, "dust": 0, "mote": 0}
+var gifts := {"petal": 0, "dust": 0, "mote": 0}
+var gates: Dictionary = {}
+var arbor := 0
+var wishes := 0
+var legacy_bonus := 0
+
+
+func _init(catalog: AdventureContent, path: String) -> void:
+	content = catalog
+	base = path
+	var latest := {}
+	for slot in 2:
+		var raw := FileAccess.get_file_as_string(_slot_path(slot))
+		var parser := JSON.new()
+		if raw.is_empty() or parser.parse(raw) != OK:
+			continue
+		var candidate: Variant = parser.data
+		if candidate is Dictionary and candidate.get("version") == 1 and candidate.get("revision") is float:
+			var revision: float = candidate.revision
+			if revision > checkpoint and revision <= 1000000 and revision == floorf(revision):
+				checkpoint = int(revision)
+				latest = candidate
+	if latest.is_empty():
+		return
+	var station_ids := {"meadow-sundial": true, "peaks-trace": true}
+	var discovery_ids := {"meadow-sunstone": true}
+	var sparkle_ids := {}
+	var gate_ids := {}
+	for world: Dictionary in content.zones.values():
+		for lesson: Dictionary in world.stations + world.puzzles:
+			station_ids[lesson.id] = true
+		for secret: Dictionary in world.secrets:
+			discovery_ids[secret.id] = true
+			if secret.gate is Dictionary:
+				gate_ids[secret.gate.id] = true
+	for id: String in content.zones:
+		for i in content.zones[id].sparkles.size():
+			sparkle_ids["%s:%d" % [id, i]] = true
+	collected = _known_ids(latest.get("collected"), sparkle_ids)
+	var saved_pages: Variant = latest.get("pages")
+	if saved_pages is Dictionary:
+		for world: Dictionary in content.zones.values():
+			for lesson: Dictionary in world.puzzles:
+				var page: Variant = saved_pages.get(lesson.id)
+				if lesson.has("rounds") and page is float and page >= 0 and page < lesson.rounds.size() and page == floorf(page):
+					pages[lesson.id] = int(page)
+	solved = _known_ids(latest.get("solved"), station_ids)
+	discoveries = _known_ids(latest.get("discoveries"), discovery_ids)
+	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
+	for id: String in saved_stars:
+		var complete := true
+		for lesson: Dictionary in content.zones[id].stations:
+			complete = complete and solved.has(lesson.id)
+		if complete:
+			stars[id] = true
+	ended = latest.get("ended") == true and stars.size() == content.star_order.size()
+	gates = _known_ids(latest.get("gates"), gate_ids)
+	var bundle_data: Variant = latest.get("bundles")
+	var gift_data: Variant = latest.get("gifts")
+	for kind: String in bundles:
+		if bundle_data is Dictionary:
+			bundles[kind] = _bounded(bundle_data.get(kind), 9)
+		if gift_data is Dictionary:
+			gifts[kind] = _bounded(gift_data.get(kind), 3)
+	arbor = _bounded(latest.get("arbor"), 6) if garden_full() else 0
+	wishes = _bounded(latest.get("wishes"), 999) if arbor == 6 else 0
+	legacy_bonus = _bounded(latest.get("legacy_bonus"), 1000000)
+	if latest.get("zone") is String and content.zones.has(latest.zone) and (latest.zone != "hollow" or wishes > 0):
+		zone = latest.zone
+
+
+func write() -> void:
+	var revision := checkpoint + 1
+	var dest := _slot_path(revision % 2)
+	var temp := dest + ".tmp"
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		push_warning("Could not open the adventure checkpoint for writing.")
+		return
+	file.store_string(JSON.stringify({
+		"version": 1, "revision": revision, "zone": zone, "ended": ended,
+		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
+		"bundles": bundles, "gifts": gifts, "gates": gates.keys(), "arbor": arbor, "wishes": wishes, "legacy_bonus": legacy_bonus,
+	}))
+	file.flush()
+	var write_error := file.get_error()
+	file.close()
+	if write_error != OK or DirAccess.rename_absolute(temp, dest) != OK:
+		push_warning("Could not save the adventure checkpoint.")
+		return
+	checkpoint = revision
+
+
+func sparkles() -> int:
+	var total := legacy_bonus + collected.size() + (8 if solved.has("meadow-sundial") else 0) + (8 if solved.has("peaks-trace") else 0)
+	for world: Dictionary in content.zones.values():
+		for station: Dictionary in world.stations + world.puzzles:
+			if solved.has(station.id):
+				total += int(station.get("reward", 6))
+		for secret: Dictionary in world.secrets:
+			if discoveries.has(secret.id):
+				total += int(secret.reward)
+	return total
+
+
+func _slot_path(slot: int) -> String:
+	return "%s-%d.json" % [base, slot]
+
+
+static func _known_ids(items: Variant, allowed: Variant) -> Dictionary:
+	var result := {}
+	if items is Array:
+		for id: Variant in items:
+			if id is String and allowed.has(id):
+				result[id] = true
+	return result
+
+
+func garden_full() -> bool:
+	return gifts.petal == 3 and gifts.dust == 3 and gifts.mote == 3
+
+
+static func _bounded(value: Variant, maximum: int) -> int:
+	if value is float and value == floorf(value):
+		return clampi(int(value), 0, maximum)
+	return 0
+
+
+## Merge supported fields from the beta pause menu's portable SH1 code.
+func import_legacy(code: String) -> bool:
+	var pieces := code.strip_edges().split(".")
+	if pieces.size() != 3 or pieces[0] != "SH1" or pieces[2].length() > 262144:
+		return false
+	var encoded := pieces[2].replace("-", "+").replace("_", "/")
+	encoded += "=".repeat(posmod(-encoded.length(), 4))
+	var raw := Marshalls.base64_to_utf8(encoded)
+	if raw.is_empty() or pieces[1] != _legacy_checksum(raw):
+		return false
+	var parser := JSON.new()
+	if parser.parse(raw) != OK or not parser.data is Dictionary:
+		return false
+	var old: Dictionary = parser.data
+	if not (old.has("solved") or old.has("stars") or old.has("sparkles")):
+		return false
+	_merge_legacy(old)
+	write()
+	return true
+
+
+func _merge_legacy(old: Dictionary) -> void:
+	var main_ids := {}
+	var puzzle_ids := {"meadow-sundial": true, "peaks-trace": true}
+	var secret_ids := {}
+	var gate_ids := {}
+	for world: Dictionary in content.zones.values():
+		for lesson: Dictionary in world.stations:
+			main_ids[lesson.id] = true
+		for puzzle: Dictionary in world.puzzles:
+			puzzle_ids[puzzle.id] = true
+		for treasure: Dictionary in world.secrets:
+			secret_ids[treasure.id] = true
+			if treasure.gate is Dictionary:
+				gate_ids[treasure.gate.id] = true
+	solved.merge(_known_ids(old.get("solved"), main_ids))
+	solved.merge(_known_ids(old.get("puzzles"), puzzle_ids))
+	discoveries.merge(_known_ids(old.get("secrets"), secret_ids))
+	discoveries.merge(_known_ids(old.get("hollowLoot"), secret_ids))
+	gates.merge(_known_ids(old.get("gates"), gate_ids))
+	var old_stars: Variant = old.get("stars")
+	if old_stars is Dictionary:
+		for destination: String in content.star_order:
+			if old_stars.get(destination) != true:
+				continue
+			var complete := true
+			for lesson: Dictionary in content.zones[destination].stations:
+				complete = complete and solved.has(lesson.id)
+			if complete:
+				stars[destination] = true
+	for kind: String in bundles:
+		if old.get("bundles") is Dictionary:
+			bundles[kind] = maxi(bundles[kind], _bounded(old.bundles.get(kind), 9))
+		if old.get("gifts") is Dictionary:
+			gifts[kind] = maxi(gifts[kind], _bounded(old.gifts.get(kind), 3))
+	if garden_full():
+		arbor = maxi(arbor, _bounded(old.get("arbor"), 6))
+	if arbor == 6:
+		wishes = maxi(wishes, _bounded(old.get("wishes"), 999))
+	if stars.size() == content.star_order.size() and old.get("ended") == true:
+		ended = true
+	legacy_bonus += maxi(0, _bounded(old.get("sparkles"), 1000000) - sparkles())
+
+
+static func _legacy_checksum(value: String) -> String:
+	var hash_value := 0x811c9dc5
+	for i in value.length():
+		var codepoint := value.unicode_at(i)
+		if codepoint > 0xffff:
+			var rest := codepoint - 0x10000
+			hash_value = ((hash_value ^ (0xd800 | (rest >> 10))) * 0x01000193) & 0xffffffff
+			codepoint = 0xdc00 | (rest & 0x3ff)
+		hash_value = ((hash_value ^ codepoint) * 0x01000193) & 0xffffffff
+	return "%08x" % hash_value

@@ -1,0 +1,6685 @@
+{
+  "star_order": [
+    "grove",
+    "falls",
+    "peaks",
+    "words",
+    "cove"
+  ],
+  "zones": {
+    "meadow": {
+      "name": "Sunbeam Meadow",
+      "radius": 60,
+      "palette": {
+        "skyTop": 6079743,
+        "skyBottom": 15334399,
+        "fog": 14087423,
+        "grassA": 10349180,
+        "grassB": 7657576,
+        "grassC": 12578709,
+        "edge": 15124361,
+        "trunk": 11105359,
+        "leaf": 5883758,
+        "leafAlt": 8839306,
+        "crystal": 16769162,
+        "accent": 16765286,
+        "sun": 16775133,
+        "ambient": 13363711
+      },
+      "spawn": [
+        0,
+        -1.0138452920287349,
+        30
+      ],
+      "center": [
+        0,
+        -0.2929241538228651,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend1",
+          "at": [
+            21,
+            -0.6268681149598287,
+            6
+          ],
+          "fact": [
+            "creature-intro-d1fe1d55",
+            "This is a Bumble Puff. Bumble Puffs hum when they are happy. Hmmmm!"
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          0.4763094349102805,
+          0.560807003893447,
+          -29.034855702531754
+        ],
+        [
+          -7.070927823891639,
+          0.010279318166028784,
+          29.768566966312726
+        ],
+        [
+          -6.07017945558344,
+          0.6582198969349006,
+          -42.91114553860333
+        ],
+        [
+          22.558654679431392,
+          0.23798296135442043,
+          -5.70597153098305
+        ],
+        [
+          -6.199124221327228,
+          -0.02672884180422752,
+          34.42061054009122
+        ],
+        [
+          11.54396830301679,
+          0.263563585996372,
+          44.607599936441744
+        ],
+        [
+          16.162548490970224,
+          0.18495016302086276,
+          21.230271108401357
+        ],
+        [
+          -10.578077776285873,
+          0.7230142235687205,
+          26.690577725200345
+        ],
+        [
+          39.859270920975405,
+          1.0227546937726317,
+          -19.49437454979369
+        ],
+        [
+          -6.802308101703524,
+          0.41451145040724346,
+          19.31775789928171
+        ],
+        [
+          2.0448748435719866,
+          0.31325794283569564,
+          22.387738806758733
+        ],
+        [
+          11.981562404138055,
+          0.17886151242174075,
+          14.915029678279407
+        ],
+        [
+          14.989737679592052,
+          1.020786326989867,
+          -26.934976909173336
+        ],
+        [
+          10.44662551669235,
+          0.9921804428289758,
+          -42.4441692617475
+        ],
+        [
+          -29.878289115933384,
+          0.53422512454427,
+          -29.838521424756614
+        ],
+        [
+          29.01801331965451,
+          0.553555537387114,
+          0.8012275503643669
+        ],
+        [
+          -22.29878661063629,
+          0.052898938854852195,
+          -5.780935336957524
+        ],
+        [
+          -30.329256740739538,
+          0.15197600006743128,
+          -2.4802627254294687
+        ],
+        [
+          37.014291855204085,
+          0.74999821115969,
+          -27.605419645778884
+        ],
+        [
+          -35.98638159561366,
+          0.21087543250337304,
+          -22.371864601850515
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "leaf",
+          "gather": true,
+          "regrow": 22,
+          "effect": [
+            "curio-line-e5f8d22f",
+            "Leaves everywhere! There were sparkles hiding under that drift."
+          ],
+          "regrowth": [
+            "call-site-34dd1758",
+            "More leaves are already gathering."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "stone",
+          "gather": false,
+          "regrow": 0,
+          "effect": [
+            "call-site-85929ac7",
+            "A snail carries its little house on its back."
+          ],
+          "regrowth": []
+        }
+      ],
+      "portals": [
+        {
+          "to": "grove",
+          "at": [
+            -30,
+            -1.0181192535387933,
+            -16
+          ],
+          "yaw": 1.0808390005411683,
+          "title": "Letterleaf Grove",
+          "color": 9236648,
+          "needs": ""
+        },
+        {
+          "to": "falls",
+          "at": [
+            0,
+            -0.46809054581315557,
+            -42
+          ],
+          "yaw": 0,
+          "title": "Tallybrook Falls",
+          "color": 9426687,
+          "needs": ""
+        },
+        {
+          "to": "peaks",
+          "at": [
+            30,
+            -0.6960242649564857,
+            -16
+          ],
+          "yaw": -1.0808390005411683,
+          "title": "Pattern Peaks",
+          "color": 13215999,
+          "needs": ""
+        },
+        {
+          "to": "words",
+          "at": [
+            40,
+            -0.38878086562666303,
+            14
+          ],
+          "yaw": -1.9074711461816238,
+          "title": "Storysong Glade",
+          "color": 16761963,
+          "needs": ""
+        },
+        {
+          "to": "cove",
+          "at": [
+            -40,
+            -0.965800169428531,
+            14
+          ],
+          "yaw": 1.9074711461816238,
+          "title": "Pebblecount Cove",
+          "color": 6283456,
+          "needs": ""
+        },
+        {
+          "to": "hollow",
+          "at": [
+            22,
+            -0.12990120525934978,
+            -34
+          ],
+          "yaw": -0.5743048301747018,
+          "title": "Lantern Hollow",
+          "color": 16758891,
+          "needs": "wish"
+        }
+      ],
+      "stations": [
+        {
+          "id": "meadow-shape",
+          "subject": "Shapes",
+          "kind": "pick",
+          "at": [
+            -13,
+            -0.7465301973459179,
+            20
+          ],
+          "yaw": 2.393214606066275,
+          "sign": 1,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "triangle",
+              "glyph": 2
+            },
+            {
+              "key": "circle",
+              "glyph": 3
+            },
+            {
+              "key": "square",
+              "glyph": 4
+            }
+          ],
+          "answers": [
+            "triangle"
+          ],
+          "prompt": [
+            "station-prompt-51cf70b5",
+            "Welcome, explorer! Zap the triangle to wake up your blaster!"
+          ],
+          "hint": [
+            "station-hint-44194190",
+            "A triangle has three pointy corners. Zap that one!"
+          ]
+        },
+        {
+          "id": "meadow-color",
+          "subject": "Colors",
+          "kind": "pick",
+          "at": [
+            13,
+            -0.7362529894186942,
+            20
+          ],
+          "yaw": -2.393214606066275,
+          "sign": 5,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "pink",
+              "glyph": 6
+            },
+            {
+              "key": "blue",
+              "glyph": 7
+            },
+            {
+              "key": "yellow",
+              "glyph": 8
+            }
+          ],
+          "answers": [
+            "blue"
+          ],
+          "prompt": [
+            "station-prompt-358387f9",
+            "Now zap the blue star!"
+          ],
+          "hint": [
+            "station-hint-d34d2f44",
+            "Blue is the color of the sky. Find the blue star!"
+          ]
+        }
+      ],
+      "puzzles": [],
+      "secrets": [
+        {
+          "id": "meadow-nest",
+          "at": [
+            11.2,
+            -0.725637797269816,
+            13.9
+          ],
+          "color": 16765286,
+          "trophy": "egg",
+          "name": "Snuggle Nest",
+          "reward": 10,
+          "found": [
+            "secret-hidden-b6d6a4d4",
+            "A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf."
+          ],
+          "gate": null
+        },
+        {
+          "id": "meadow-root",
+          "at": [
+            -2.8,
+            -0.2903543645547331,
+            -6.2
+          ],
+          "color": 16759134,
+          "trophy": "lantern",
+          "name": "Root Lantern",
+          "reward": 10,
+          "found": [
+            "secret-hidden-37cc99a1",
+            "A Root Lantern! It was glowing under the big tree the whole time."
+          ],
+          "gate": null
+        },
+        {
+          "id": "meadow-chime",
+          "at": [
+            -43.5,
+            -0.9631388249815228,
+            18.6
+          ],
+          "color": 9431295,
+          "trophy": "chime",
+          "name": "Shell Chime",
+          "reward": 10,
+          "found": [
+            "secret-hidden-62b13eef",
+            "A Shell Chime! It sings when the wind runs past the arch."
+          ],
+          "gate": null
+        }
+      ]
+    },
+    "grove": {
+      "name": "Letterleaf Grove",
+      "radius": 58,
+      "palette": {
+        "skyTop": 5556479,
+        "skyBottom": 15269878,
+        "fog": 13828073,
+        "grassA": 9235354,
+        "grassB": 6214791,
+        "grassC": 11925168,
+        "edge": 14271629,
+        "trunk": 9330495,
+        "leaf": 4177786,
+        "leafAlt": 8122266,
+        "crystal": 11075552,
+        "accent": 8319177,
+        "sun": 16056294,
+        "ambient": 13041641
+      },
+      "spawn": [
+        0,
+        -0.10015270457190581,
+        32
+      ],
+      "center": [
+        0,
+        -0.1100159113581714,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend0",
+          "at": [
+            -10,
+            -0.12337985007747586,
+            28
+          ],
+          "fact": [
+            "creature-intro-df8afb45",
+            "This is a Leaf Puff. Leaf Puffs sleep inside flowers. Shhh!"
+          ]
+        },
+        {
+          "id": "Friend1",
+          "at": [
+            22,
+            -0.03311268829803821,
+            26
+          ],
+          "fact": [
+            "creature-intro-afaab6a1",
+            "This is a Fuzzle Puff. Fuzzle Puffs copy the sounds they hear. Try saying hello!"
+          ]
+        },
+        {
+          "id": "Friend2",
+          "at": [
+            6,
+            -0.2894731057481746,
+            -30
+          ],
+          "fact": [
+            "creature-intro-678e40c5",
+            "This is a Violet Puff. Violet Puffs can bounce higher than a tree!"
+          ]
+        },
+        {
+          "id": "Friend3",
+          "at": [
+            43.2,
+            -0.22430450735880292,
+            19.4
+          ],
+          "fact": [
+            "creature-intro-7297db9c",
+            "This is a Bramble Puff. A Bramble Puff naps in the quiet dell behind the bramble. It says hello to anyone who reads the word!"
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          30.46569070782332,
+          1.339325342823205,
+          4.296244111106671
+        ],
+        [
+          31.925386330375346,
+          1.710292157078508,
+          17.40804393532324
+        ],
+        [
+          -0.9884188243434634,
+          0.9701311140122435,
+          -17.17539862040249
+        ],
+        [
+          6.9664875911961115,
+          1.0003219548561362,
+          33.34650821336421
+        ],
+        [
+          -31.573970101495302,
+          0.8164493697642667,
+          -31.47532799893971
+        ],
+        [
+          11.242889244710147,
+          0.9893942005008747,
+          43.73599980119469
+        ],
+        [
+          12.52362483271046,
+          0.9153795791602919,
+          8.290090411117365
+        ],
+        [
+          -22.502927213994482,
+          1.094912111361455,
+          -10.775634723096175
+        ],
+        [
+          -7.824749232048339,
+          0.8856398663542191,
+          36.795690834698156
+        ],
+        [
+          20.61689564055095,
+          1.2856037673816822,
+          29.28685969375929
+        ],
+        [
+          -26.716577932778293,
+          1.150337084266102,
+          7.813802510416147
+        ],
+        [
+          16.16295641664333,
+          1.3706016021134595,
+          11.750085788385652
+        ],
+        [
+          25.112940645552698,
+          0.8319894167332417,
+          27.07179854858408
+        ],
+        [
+          -35.67920924423188,
+          1.1169714320486805,
+          22.77854930584154
+        ],
+        [
+          18.637234929356822,
+          1.126821714363961,
+          -17.416087088372254
+        ],
+        [
+          1.911771054335287,
+          1.3567302239819483,
+          -2.3435000881505514
+        ],
+        [
+          -25.88773203201888,
+          0.8234656044742661,
+          10.617659357648414
+        ],
+        [
+          14.239907780027796,
+          0.8553512521899476,
+          1.6439264985527402
+        ],
+        [
+          36.16287890452725,
+          1.4999729607222692,
+          19.714058313989316
+        ],
+        [
+          40.891923084478805,
+          1.7520497921459066,
+          0.8719447041994578
+        ],
+        [
+          -1.7477544904203828,
+          1.1123415998331152,
+          36.36901983181081
+        ],
+        [
+          7.259823972085478,
+          1.2408675656452308,
+          -1.5628896100779144
+        ],
+        [
+          21.48167132513388,
+          1.435088342492045,
+          -3.101954720611534
+        ],
+        [
+          25.91794987366925,
+          0.7729643492381548,
+          -34.06204107150935
+        ],
+        [
+          -6.453127147847714,
+          1.2329905545601214,
+          -13.040456058139425
+        ],
+        [
+          -14.948780715635975,
+          0.7662640026708751,
+          5.2326805530811775
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "leaf",
+          "gather": true,
+          "regrow": 22,
+          "effect": [
+            "curio-line-e5f8d22f",
+            "Leaves everywhere! There were sparkles hiding under that drift."
+          ],
+          "regrowth": [
+            "call-site-34dd1758",
+            "More leaves are already gathering."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "crystal",
+          "gather": false,
+          "regrow": 18,
+          "effect": [
+            "curio-line-01f23799",
+            "That crystal rang like a tiny bell. I wonder what the others sing."
+          ],
+          "regrowth": [
+            "call-site-946d4a2b",
+            "The crystal is humming to itself."
+          ]
+        },
+        {
+          "model": "Curio2",
+          "kind": "petal",
+          "gather": true,
+          "regrow": 20,
+          "effect": [
+            "curio-line-ed2a859e",
+            "Petal confetti! A whole posy came out of the Leafwhisk."
+          ],
+          "regrowth": [
+            "call-site-a86850ca",
+            "The flowers are already nodding back."
+          ]
+        }
+      ],
+      "portals": [
+        {
+          "to": "meadow",
+          "at": [
+            0,
+            -0.5307611216765369,
+            46
+          ],
+          "yaw": 3.141592653589793,
+          "title": "Sunbeam Meadow",
+          "color": 16765286,
+          "needs": ""
+        }
+      ],
+      "stations": [
+        {
+          "id": "grove-b",
+          "subject": "Letter sounds",
+          "kind": "pick",
+          "at": [
+            -18,
+            -0.14228120412961262,
+            16
+          ],
+          "yaw": 2.297438667476622,
+          "sign": 9,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "D",
+              "glyph": 10
+            },
+            {
+              "key": "B",
+              "glyph": 11
+            },
+            {
+              "key": "P",
+              "glyph": 12
+            }
+          ],
+          "answers": [
+            "B"
+          ],
+          "prompt": [
+            "station-prompt-857b31da",
+            "Which letter starts the word... ball?"
+          ],
+          "hint": [
+            "station-hint-276b4016",
+            "Ball starts with buh. Buh, buh, ball. Zap the letter B!"
+          ]
+        },
+        {
+          "id": "grove-f",
+          "subject": "Letter sounds",
+          "kind": "pick",
+          "at": [
+            17,
+            0.0379276522487666,
+            12
+          ],
+          "yaw": -2.185459278717062,
+          "sign": 13,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "S",
+              "glyph": 14
+            },
+            {
+              "key": "K",
+              "glyph": 15
+            },
+            {
+              "key": "F",
+              "glyph": 16
+            }
+          ],
+          "answers": [
+            "F"
+          ],
+          "prompt": [
+            "station-prompt-c3c22944",
+            "Which letter starts the word... fish?"
+          ],
+          "hint": [
+            "station-hint-961ea6ec",
+            "Fish starts with fff. Listen: fff, fish. Zap the letter F!"
+          ]
+        },
+        {
+          "id": "grove-sun",
+          "subject": "Spelling",
+          "kind": "sequence",
+          "at": [
+            -4,
+            -0.18529068226632064,
+            -10
+          ],
+          "yaw": 0.3805063771123649,
+          "sign": 0,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "N",
+              "glyph": 17
+            },
+            {
+              "key": "S",
+              "glyph": 14
+            },
+            {
+              "key": "U",
+              "glyph": 18
+            }
+          ],
+          "answers": [
+            "S",
+            "U",
+            "N"
+          ],
+          "prompt": [
+            "station-prompt-3d8c31d3",
+            "Let us spell the word sun! Zap S, then U, then N."
+          ],
+          "hint": [
+            "station-hint-f6695102",
+            "Start with S. Then U. Then N. Sss, uhh, nn. Sun!"
+          ]
+        },
+        {
+          "id": "grove-m",
+          "subject": "Letter sounds",
+          "kind": "pick",
+          "at": [
+            24,
+            -0.1771031568053866,
+            -22
+          ],
+          "yaw": -0.8288490587889791,
+          "sign": 19,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "W",
+              "glyph": 20
+            },
+            {
+              "key": "M",
+              "glyph": 21
+            },
+            {
+              "key": "N",
+              "glyph": 17
+            }
+          ],
+          "answers": [
+            "M"
+          ],
+          "prompt": [
+            "station-prompt-91d57fe9",
+            "Which letter starts the word... moon?"
+          ],
+          "hint": [
+            "station-hint-7459e389",
+            "Moon starts with mmm. Mmm, moon. Zap the letter M!"
+          ]
+        },
+        {
+          "id": "grove-cat",
+          "subject": "Listening",
+          "kind": "pick",
+          "at": [
+            -24,
+            -0.3021322381020105,
+            -26
+          ],
+          "yaw": 0.7454194762741583,
+          "sign": 22,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "T",
+              "glyph": 23
+            },
+            {
+              "key": "G",
+              "glyph": 24
+            },
+            {
+              "key": "C",
+              "glyph": 25
+            }
+          ],
+          "answers": [
+            "T"
+          ],
+          "prompt": [
+            "station-prompt-c239701f",
+            "One more! Which letter ends the word... cat?"
+          ],
+          "hint": [
+            "station-hint-3fd42411",
+            "Cat ends with tuh. Cat! Zap the letter T."
+          ]
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "grove-bramble",
+          "subject": "The Sleepy Bramble",
+          "kind": "pick",
+          "mechanism": "word",
+          "at": [
+            31.613704566622765,
+            0.3397459098562456,
+            14.050535362943451
+          ],
+          "yaw": -1.9890206563741257,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "moss",
+              "glyph": 27,
+              "say": []
+            },
+            {
+              "key": "milk",
+              "glyph": 28,
+              "say": []
+            },
+            {
+              "key": "mud",
+              "glyph": 29,
+              "say": []
+            }
+          ],
+          "answers": [
+            "moss"
+          ],
+          "prompt": [
+            "puzzle-instruction-03b6eae3",
+            "This sleepy bramble only opens for a word. Listen: mmm... oss... moss. Zap the stone that says moss."
+          ],
+          "hint": [
+            "puzzle-hint-259266b9",
+            "Mmm... oss... moss. Say it with me, then zap the stone with that word."
+          ],
+          "success": [
+            "puzzle-success-31c5e544",
+            "Moss! You read the word, and the bramble curled away. The path is open!"
+          ],
+          "wrong": [
+            "puzzle-wrong-f7936dcb",
+            "Almost! Try another stone. Listen again: mmm... oss... moss."
+          ],
+          "reward": 8,
+          "art": 0
+        },
+        {
+          "id": "grove-sounds",
+          "subject": "The Sound Arch",
+          "kind": "sequence",
+          "mechanism": "blend",
+          "at": [
+            -7.058642551336717,
+            0.02872538910796807,
+            -35.29321275668359
+          ],
+          "yaw": 0.19739555984988078,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "s",
+              "glyph": 30,
+              "say": []
+            },
+            {
+              "key": "u",
+              "glyph": 31,
+              "say": []
+            },
+            {
+              "key": "n",
+              "glyph": 32,
+              "say": []
+            },
+            {
+              "key": "p",
+              "glyph": 33,
+              "say": []
+            }
+          ],
+          "answers": [
+            "s",
+            "u",
+            "n"
+          ],
+          "prompt": [
+            "puzzle-instruction-2a66b1df",
+            "This arch has three empty sockets. Listen: sss... uhh... nnn. Three sounds! Zap the stones in that order and the arch will paint the word for you."
+          ],
+          "hint": [
+            "puzzle-hint-f4c26205",
+            "Sss... uhh... nnn. That is sun! Zap the stone that says sss first, then uhh, then nnn."
+          ],
+          "success": [
+            "puzzle-success-faf812fa",
+            "Sss... uhh... nnn... sun! You blended the sounds yourself, and the arch is full of light!"
+          ],
+          "wrong": [
+            "puzzle-wrong-def404bd",
+            "That sound is not next. Listen again: sss... uhh... nnn. Try the first sound."
+          ],
+          "reward": 8,
+          "art": 1
+        }
+      ],
+      "secrets": [
+        {
+          "id": "grove-book",
+          "at": [
+            30.5,
+            -0.16815202687310898,
+            -21
+          ],
+          "color": 10941088,
+          "trophy": "book",
+          "name": "Sleepy Storybook",
+          "reward": 10,
+          "found": [
+            "secret-hidden-bbe2026e",
+            "A Sleepy Storybook! The pages smell like rain and honey."
+          ],
+          "gate": {
+            "id": "grove-drift",
+            "kind": "drift",
+            "at": [
+              28.4,
+              -0.17710315680538663,
+              -19.5
+            ],
+            "teach": [
+              "gate-teach-3a0323ff",
+              "Sleepy leaves are holding the hollow shut. Hold the Leafwhisk and sip them away."
+            ],
+            "open": [
+              "gate-open-7d3e9ef2",
+              "The leaves danced off! A hollow is open behind them."
+            ]
+          }
+        },
+        {
+          "id": "grove-mushroom",
+          "at": [
+            -26.5,
+            -0.16801134152684954,
+            7.5
+          ],
+          "color": 13875455,
+          "trophy": "mushroom",
+          "name": "Glow Mushroom",
+          "reward": 10,
+          "found": [
+            "secret-hidden-bc555189",
+            "A Glow Mushroom! It lights up when you say hello."
+          ],
+          "gate": null
+        }
+      ]
+    },
+    "falls": {
+      "name": "Tallybrook Falls",
+      "radius": 58,
+      "palette": {
+        "skyTop": 4175615,
+        "skyBottom": 15006719,
+        "fog": 13496575,
+        "grassA": 9430230,
+        "grassB": 6475721,
+        "grassC": 12776422,
+        "edge": 14995352,
+        "trunk": 8219224,
+        "leaf": 4835758,
+        "leafAlt": 9367762,
+        "crystal": 10479359,
+        "accent": 9426687,
+        "sun": 15793663,
+        "ambient": 13234431
+      },
+      "spawn": [
+        0,
+        0.3613133009767149,
+        32
+      ],
+      "center": [
+        0,
+        0.18623050855126932,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend0",
+          "at": [
+            -12,
+            0.5673135531625865,
+            30
+          ],
+          "fact": [
+            "creature-intro-7b103cac",
+            "This is a Splash Puff. Splash Puffs sneeze sparkly bubbles. Aaachoo!"
+          ]
+        },
+        {
+          "id": "Friend1",
+          "at": [
+            24,
+            0.29592629042896645,
+            24
+          ],
+          "fact": [
+            "creature-intro-42857801",
+            "This is a Pebble Puff. Pebble Puffs count their pebbles every morning. One, two, three!"
+          ]
+        },
+        {
+          "id": "Friend2",
+          "at": [
+            0,
+            0.2825588711216813,
+            -32
+          ],
+          "fact": [
+            "creature-intro-468f7289",
+            "This is a Mint Puff. Mint Puffs smell like peppermint candy. Sniff sniff!"
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          -20.014379238591005,
+          1.2239482696010429,
+          -31.867075193982732
+        ],
+        [
+          10.43968265934041,
+          1.7794105526853443,
+          36.051827167692224
+        ],
+        [
+          8.693296402047508,
+          1.3822857872042733,
+          -23.42920570515145
+        ],
+        [
+          -4.936024367823713,
+          1.3222599691636052,
+          38.41155396188292
+        ],
+        [
+          -29.75320184647381,
+          0.7579547531799671,
+          -32.039189459590816
+        ],
+        [
+          -18.489551137084984,
+          1.9320753411840395,
+          10.200825258482977
+        ],
+        [
+          7.416200759776635,
+          1.7532216512768843,
+          -11.435923583873684
+        ],
+        [
+          -23.800281267454565,
+          1.3998178735084161,
+          -36.38935414825864
+        ],
+        [
+          -8.581817465541958,
+          1.2818923140369523,
+          0.24080512072856478
+        ],
+        [
+          19.495115338801895,
+          1.5478114989539231,
+          9.786968892380834
+        ],
+        [
+          -2.716331310195014,
+          1.7288896810495864,
+          12.750376292673765
+        ],
+        [
+          11.677713064452005,
+          1.7588162205535867,
+          -11.573491676247226
+        ],
+        [
+          7.222276821042812,
+          1.6497969530852976,
+          -43.88096023270317
+        ],
+        [
+          -10.595644404955742,
+          1.442379987204195,
+          -22.770275895402172
+        ],
+        [
+          30.450827492755636,
+          1.9298133889305529,
+          -18.42183137282019
+        ],
+        [
+          5.5518749753798025,
+          1.5911785393616882,
+          16.791497282728006
+        ],
+        [
+          26.169256791043452,
+          1.9527691371364624,
+          -23.01399911207583
+        ],
+        [
+          37.41338121811977,
+          1.8226019676188439,
+          -11.970685505661127
+        ],
+        [
+          15.960776532293579,
+          1.6170044772805325,
+          13.12450659636017
+        ],
+        [
+          17.68198465148176,
+          1.5786080539197385,
+          -15.276111039784638
+        ],
+        [
+          38.744995693571546,
+          1.2600740705474487,
+          -11.65336850006179
+        ],
+        [
+          -34.080578731437804,
+          1.8579060352156649,
+          21.995063791638835
+        ],
+        [
+          34.40578696337077,
+          2.0873012883406696,
+          -24.404563453923902
+        ],
+        [
+          -29.870428577564436,
+          1.3886832833666325,
+          17.287501968446037
+        ],
+        [
+          33.65250907962937,
+          1.170372693501601,
+          1.3451256962628488
+        ],
+        [
+          -15.005410641723907,
+          0.9528457398552643,
+          -42.40791375858369
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "leaf",
+          "gather": true,
+          "regrow": 22,
+          "effect": [
+            "curio-line-e5f8d22f",
+            "Leaves everywhere! There were sparkles hiding under that drift."
+          ],
+          "regrowth": [
+            "call-site-34dd1758",
+            "More leaves are already gathering."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "stone",
+          "gather": false,
+          "regrow": 0,
+          "effect": [
+            "call-site-cdcb319a",
+            "Water always finds its way downhill."
+          ],
+          "regrowth": []
+        },
+        {
+          "model": "Curio2",
+          "kind": "dust",
+          "gather": true,
+          "regrow": 24,
+          "effect": [
+            "curio-line-effb9db8",
+            "Sunny dust! It smells like warm stone."
+          ],
+          "regrowth": [
+            "call-site-ed0feef3",
+            "Fresh dust is already drifting up."
+          ]
+        }
+      ],
+      "portals": [
+        {
+          "to": "meadow",
+          "at": [
+            0,
+            0.5516065656762014,
+            46
+          ],
+          "yaw": 3.141592653589793,
+          "title": "Sunbeam Meadow",
+          "color": 16765286,
+          "needs": ""
+        }
+      ],
+      "stations": [
+        {
+          "id": "falls-count",
+          "subject": "Counting",
+          "kind": "pick",
+          "at": [
+            -17,
+            0.41152329769578294,
+            17
+          ],
+          "yaw": 2.356194490192345,
+          "sign": 34,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 35
+            },
+            {
+              "key": "6",
+              "glyph": 36
+            },
+            {
+              "key": "5",
+              "glyph": 37
+            }
+          ],
+          "answers": [
+            "5"
+          ],
+          "prompt": [
+            "station-prompt-4656698c",
+            "How many berries? Zap the group with five berries!"
+          ],
+          "hint": [
+            "station-hint-dc280997",
+            "Count with me. One, two, three, four, five. The group with five!"
+          ]
+        },
+        {
+          "id": "falls-add",
+          "subject": "Adding",
+          "kind": "pick",
+          "at": [
+            16,
+            0.1986241105723807,
+            15
+          ],
+          "yaw": -2.323947607757091,
+          "sign": 38,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "5",
+              "glyph": 39
+            },
+            {
+              "key": "4",
+              "glyph": 40
+            },
+            {
+              "key": "6",
+              "glyph": 41
+            }
+          ],
+          "answers": [
+            "5"
+          ],
+          "prompt": [
+            "station-prompt-4ebe4607",
+            "Two berries, and three more berries. How many all together?"
+          ],
+          "hint": [
+            "station-hint-e2eb4911",
+            "Two, then three more. One, two, three, four, five! Zap five."
+          ]
+        },
+        {
+          "id": "falls-more",
+          "subject": "Comparing",
+          "kind": "pick",
+          "at": [
+            -2,
+            0.17912943561529127,
+            -8
+          ],
+          "yaw": 0.24497866312686414,
+          "sign": 42,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 35
+            },
+            {
+              "key": "7",
+              "glyph": 43
+            }
+          ],
+          "answers": [
+            "7"
+          ],
+          "prompt": [
+            "station-prompt-508faa68",
+            "Which group has more? Zap the bigger group!"
+          ],
+          "hint": [
+            "station-hint-a0b1c839",
+            "Count both groups. Which one has the most berries?"
+          ]
+        },
+        {
+          "id": "falls-order",
+          "subject": "Number order",
+          "kind": "sequence",
+          "at": [
+            22,
+            0.5130120397636773,
+            -20
+          ],
+          "yaw": -0.8329812666744317,
+          "sign": 44,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 40
+            },
+            {
+              "key": "2",
+              "glyph": 45
+            },
+            {
+              "key": "1",
+              "glyph": 46
+            },
+            {
+              "key": "3",
+              "glyph": 47
+            }
+          ],
+          "answers": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "prompt": [
+            "station-prompt-ebd4d065",
+            "Zap the numbers in order. One, two, three, four!"
+          ],
+          "hint": [
+            "station-hint-c095a86a",
+            "Start with one. Then two, three, four."
+          ]
+        },
+        {
+          "id": "falls-sub",
+          "subject": "Taking away",
+          "kind": "pick",
+          "at": [
+            -22,
+            -0.1510949043558644,
+            -22
+          ],
+          "yaw": 0.7853981633974483,
+          "sign": 48,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 40
+            },
+            {
+              "key": "3",
+              "glyph": 47
+            },
+            {
+              "key": "2",
+              "glyph": 45
+            }
+          ],
+          "answers": [
+            "3"
+          ],
+          "prompt": [
+            "station-prompt-5e2f6ca5",
+            "Five berries. Two roll away. How many are left?"
+          ],
+          "hint": [
+            "station-hint-ddd8bc4f",
+            "Count five, then take two away. One, two, three left! Zap three."
+          ]
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "falls-steps",
+          "subject": "The Counting Steps",
+          "kind": "sequence",
+          "mechanism": "crossing",
+          "at": [
+            -3.3656141435631137,
+            0.32462324439408485,
+            -25.242106076723353
+          ],
+          "yaw": 0.13255153229667402,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "1",
+              "glyph": 46,
+              "say": []
+            },
+            {
+              "key": "2",
+              "glyph": 45,
+              "say": []
+            },
+            {
+              "key": "3",
+              "glyph": 47,
+              "say": []
+            },
+            {
+              "key": "4",
+              "glyph": 40,
+              "say": []
+            },
+            {
+              "key": "5",
+              "glyph": 39,
+              "say": []
+            },
+            {
+              "key": "6",
+              "glyph": 41,
+              "say": []
+            }
+          ],
+          "answers": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "prompt": [
+            "puzzle-instruction-3b2ee3de",
+            "Five stones are sleeping under the water. Count with me and zap the number stones in order: one, two, three, four, five. Each one you get right rises up for you to step on."
+          ],
+          "hint": [
+            "puzzle-hint-5e633ae9",
+            "Count with me: one, two, three, four, five. Zap number one first, then two, then three."
+          ],
+          "success": [
+            "puzzle-success-94ed92da",
+            "One, two, three, four, five! Every stone rose out of the water and made a path across the brook. Walk over!"
+          ],
+          "wrong": [
+            "puzzle-wrong-fd05ce81",
+            "That is not the next number. Start at one and count up: one, two, three..."
+          ],
+          "reward": 8,
+          "art": 0
+        },
+        {
+          "id": "falls-twenty",
+          "subject": "The Twenty Steps",
+          "kind": "sequence",
+          "mechanism": "crossing",
+          "at": [
+            12.076069596705402,
+            0.483181507007318,
+            -27.60244479246949
+          ],
+          "yaw": -0.4124104415973873,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "16",
+              "glyph": 49,
+              "say": []
+            },
+            {
+              "key": "17",
+              "glyph": 50,
+              "say": []
+            },
+            {
+              "key": "18",
+              "glyph": 51,
+              "say": []
+            },
+            {
+              "key": "19",
+              "glyph": 52,
+              "say": []
+            },
+            {
+              "key": "20",
+              "glyph": 53,
+              "say": []
+            },
+            {
+              "key": "13",
+              "glyph": 54,
+              "say": []
+            }
+          ],
+          "answers": [
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "prompt": [
+            "puzzle-instruction-9940841c",
+            "Five more stones sleep further up the brook, and they are the teen numbers. Count with me: sixteen, seventeen, eighteen, nineteen, twenty! Zap them in that order and each stone will rise for you."
+          ],
+          "hint": [
+            "puzzle-hint-46aeff06",
+            "Count with me: sixteen, seventeen, eighteen, nineteen, twenty. Zap sixteen first, then seventeen."
+          ],
+          "success": [
+            "puzzle-success-2f6e8d00",
+            "Sixteen, seventeen, eighteen, nineteen, twenty! Five stones rose and the far path is open. You counted all the way to twenty!"
+          ],
+          "wrong": [
+            "puzzle-wrong-29959c15",
+            "That is not the next teen number. Count with me: sixteen, seventeen, eighteen... Try sixteen first."
+          ],
+          "reward": 8,
+          "art": 1
+        },
+        {
+          "id": "falls-spouts",
+          "subject": "The Twin Spouts",
+          "kind": "sequence",
+          "mechanism": "spout-ladder",
+          "at": [
+            21.41226075813464,
+            0.2340196108204525,
+            -6.588387925579889
+          ],
+          "yaw": -1.2722973952087173,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "2",
+              "glyph": 45,
+              "say": []
+            },
+            {
+              "key": "4",
+              "glyph": 40,
+              "say": []
+            },
+            {
+              "key": "6",
+              "glyph": 41,
+              "say": []
+            },
+            {
+              "key": "8",
+              "glyph": 55,
+              "say": []
+            },
+            {
+              "key": "10",
+              "glyph": 56,
+              "say": []
+            },
+            {
+              "key": "1",
+              "glyph": 46,
+              "say": []
+            }
+          ],
+          "answers": [
+            "2",
+            "4",
+            "6",
+            "8",
+            "10"
+          ],
+          "prompt": [
+            "puzzle-instruction-12f92876",
+            "Five spouts are sleeping in the falls, and each one wakes on a number you count by twos. Count with me: two, four, six, eight, ten! Zap the number stones in that order and every spout will pour."
+          ],
+          "hint": [
+            "puzzle-hint-cff802ca",
+            "Count by twos with me: two, four, six, eight, ten. Zap two first, then four, then six."
+          ],
+          "success": [
+            "puzzle-success-3163ea9f",
+            "Two, four, six, eight, ten! Every spout is pouring, the water is running down the flume, and the little lantern boat is sailing into the pool. Watch it go!"
+          ],
+          "wrong": [
+            "puzzle-wrong-2c8338c9",
+            "That number is not next. Count by twos: two... four... six... Try two first."
+          ],
+          "reward": 8,
+          "art": 2
+        },
+        {
+          "id": "falls-fives",
+          "subject": "The Crate Ferry",
+          "kind": "sequence",
+          "mechanism": "crate-ferry",
+          "at": [
+            -21.25581585127704,
+            0.31027839438878857,
+            -3.270125515581083
+          ],
+          "yaw": 1.4181469983996315,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "5",
+              "glyph": 39,
+              "say": []
+            },
+            {
+              "key": "10",
+              "glyph": 56,
+              "say": []
+            },
+            {
+              "key": "15",
+              "glyph": 57,
+              "say": []
+            },
+            {
+              "key": "6",
+              "glyph": 41,
+              "say": []
+            }
+          ],
+          "answers": [
+            "5",
+            "10",
+            "15"
+          ],
+          "prompt": [
+            "puzzle-instruction-57136909",
+            "The ferry carries crates in groups of five. Count with me: five, ten, fifteen! Zap the number stones in that order and each group of five will load onto the raft."
+          ],
+          "hint": [
+            "puzzle-hint-9266b1b2",
+            "Count in fives with me: five, ten, fifteen. Zap five first, then ten, then fifteen."
+          ],
+          "success": [
+            "puzzle-success-56ae21be",
+            "Five, ten, fifteen! Three groups of five is fifteen crates, all the way across. The far bank lanterns are lit!"
+          ],
+          "wrong": [
+            "puzzle-wrong-7fd37f30",
+            "That is not the next group. Count in fives: five... ten... fifteen. Try five first."
+          ],
+          "reward": 8,
+          "art": 3
+        },
+        {
+          "id": "falls-bridge",
+          "subject": "The Sunken Crossing",
+          "kind": "pick",
+          "mechanism": "count",
+          "at": [
+            26.00615858717835,
+            0.2741562057926017,
+            17.3374390581189
+          ],
+          "yaw": -2.1587989303424644,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "5",
+              "glyph": 39,
+              "say": []
+            },
+            {
+              "key": "6",
+              "glyph": 41,
+              "say": []
+            },
+            {
+              "key": "7",
+              "glyph": 58,
+              "say": []
+            }
+          ],
+          "answers": [
+            "6"
+          ],
+          "prompt": [
+            "puzzle-instruction-8963e186",
+            "The stones are sleeping under the water. How many lily flowers are floating? Count them, then zap the stone with your number."
+          ],
+          "hint": [
+            "puzzle-hint-9e5c1e25",
+            "Count with me: one, two, three, four, five, six. Six lilies! Zap the stone with six."
+          ],
+          "success": [
+            "puzzle-success-fb154c0f",
+            "Six lilies! The stones heard you and rose up out of the water. Walk across!"
+          ],
+          "wrong": [
+            "puzzle-wrong-fb749995",
+            "Not that one yet. Count the lilies slowly, then try again."
+          ],
+          "reward": 8,
+          "art": 4
+        },
+        {
+          "id": "falls-cairn",
+          "subject": "The Counting Cairn",
+          "kind": "pages",
+          "mechanism": "number-cairn",
+          "at": [
+            30.936144563787177,
+            0.5299158001477046,
+            -19.44557658295194
+          ],
+          "yaw": -1.0096329145065444,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "14",
+              "glyph": 59,
+              "say": []
+            },
+            {
+              "key": "16",
+              "glyph": 49,
+              "say": []
+            },
+            {
+              "key": "17",
+              "glyph": 50,
+              "say": []
+            },
+            {
+              "key": "18",
+              "glyph": 51,
+              "say": []
+            },
+            {
+              "key": "19",
+              "glyph": 52,
+              "say": []
+            },
+            {
+              "key": "20",
+              "glyph": 53,
+              "say": []
+            }
+          ],
+          "answers": [
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "prompt": [
+            "puzzle-instruction-5d77e8b3",
+            "This cairn loves a counting game. I will say a number, and you zap the stone with the number that comes next. Count up with me and we will climb all the way to twenty!"
+          ],
+          "hint": [
+            "puzzle-hint-d6dcf3e4",
+            "Count up one at a time from the number I said. After fifteen comes sixteen, after sixteen comes seventeen. Zap the stone with the number that comes next."
+          ],
+          "success": [
+            "puzzle-success-ddc4a4a4",
+            "Fifteen, sixteen, seventeen, eighteen, nineteen, twenty! You found every next number, and the cairn has stacked itself into a spiral stair. Climb up and look!"
+          ],
+          "wrong": [
+            "puzzle-wrong-593e71bb",
+            "That one is not next. Count up from the number I said: fifteen... sixteen... seventeen. Try the stone after mine."
+          ],
+          "reward": 8,
+          "rounds": [
+            {
+              "ask": [
+                "puzzle-round-c384767a",
+                "Fifteen. Which stone comes next?"
+              ],
+              "praise": [],
+              "answer": "16",
+              "sign": 57,
+              "choices": [
+                {
+                  "key": "14",
+                  "glyph": 59,
+                  "say": []
+                },
+                {
+                  "key": "16",
+                  "glyph": 49,
+                  "say": []
+                },
+                {
+                  "key": "17",
+                  "glyph": 50,
+                  "say": []
+                },
+                {
+                  "key": "18",
+                  "glyph": 51,
+                  "say": []
+                },
+                {
+                  "key": "19",
+                  "glyph": 52,
+                  "say": []
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": []
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-06bde95a",
+                "Sixteen. Which stone comes next?"
+              ],
+              "praise": [],
+              "answer": "17",
+              "sign": 49,
+              "choices": [
+                {
+                  "key": "14",
+                  "glyph": 59,
+                  "say": []
+                },
+                {
+                  "key": "16",
+                  "glyph": 49,
+                  "say": []
+                },
+                {
+                  "key": "17",
+                  "glyph": 50,
+                  "say": []
+                },
+                {
+                  "key": "18",
+                  "glyph": 51,
+                  "say": []
+                },
+                {
+                  "key": "19",
+                  "glyph": 52,
+                  "say": []
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": []
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-5bc89c85",
+                "Seventeen. Which stone comes next?"
+              ],
+              "praise": [],
+              "answer": "18",
+              "sign": 50,
+              "choices": [
+                {
+                  "key": "14",
+                  "glyph": 59,
+                  "say": []
+                },
+                {
+                  "key": "16",
+                  "glyph": 49,
+                  "say": []
+                },
+                {
+                  "key": "17",
+                  "glyph": 50,
+                  "say": []
+                },
+                {
+                  "key": "18",
+                  "glyph": 51,
+                  "say": []
+                },
+                {
+                  "key": "19",
+                  "glyph": 52,
+                  "say": []
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": []
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-f291605a",
+                "Eighteen. Which stone comes next?"
+              ],
+              "praise": [],
+              "answer": "19",
+              "sign": 51,
+              "choices": [
+                {
+                  "key": "14",
+                  "glyph": 59,
+                  "say": []
+                },
+                {
+                  "key": "16",
+                  "glyph": 49,
+                  "say": []
+                },
+                {
+                  "key": "17",
+                  "glyph": 50,
+                  "say": []
+                },
+                {
+                  "key": "18",
+                  "glyph": 51,
+                  "say": []
+                },
+                {
+                  "key": "19",
+                  "glyph": 52,
+                  "say": []
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": []
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-ff08a779",
+                "Nineteen. Which stone comes next?"
+              ],
+              "praise": [],
+              "answer": "20",
+              "sign": 52,
+              "choices": [
+                {
+                  "key": "14",
+                  "glyph": 59,
+                  "say": []
+                },
+                {
+                  "key": "16",
+                  "glyph": 49,
+                  "say": []
+                },
+                {
+                  "key": "17",
+                  "glyph": 50,
+                  "say": []
+                },
+                {
+                  "key": "18",
+                  "glyph": 51,
+                  "say": []
+                },
+                {
+                  "key": "19",
+                  "glyph": 52,
+                  "say": []
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": []
+                }
+              ]
+            }
+          ],
+          "art": 5
+        }
+      ],
+      "secrets": [
+        {
+          "id": "falls-stone",
+          "at": [
+            34,
+            0.2529583418045069,
+            4
+          ],
+          "color": 9426687,
+          "trophy": "stone",
+          "name": "Ripple Stone",
+          "reward": 10,
+          "found": [
+            "secret-hidden-60b2e688",
+            "A Ripple Stone! It still remembers the shape of the water."
+          ],
+          "gate": null
+        },
+        {
+          "id": "falls-jar",
+          "at": [
+            -33,
+            0.3166978919271552,
+            9
+          ],
+          "color": 6283456,
+          "trophy": "jar",
+          "name": "Bubble Jar",
+          "reward": 10,
+          "found": [
+            "secret-hidden-cdacbce9",
+            "A Bubble Jar! The bubbles inside never stop climbing."
+          ],
+          "gate": null
+        }
+      ]
+    },
+    "peaks": {
+      "name": "Pattern Peaks",
+      "radius": 58,
+      "palette": {
+        "skyTop": 6975231,
+        "skyBottom": 16766700,
+        "fog": 15916031,
+        "grassA": 12035829,
+        "grassB": 10127850,
+        "grassC": 14207999,
+        "edge": 15257504,
+        "trunk": 7298972,
+        "leaf": 9426687,
+        "leafAlt": 16757721,
+        "crystal": 16765172,
+        "accent": 16757721,
+        "sun": 16771574,
+        "ambient": 14996991
+      },
+      "spawn": [
+        0,
+        -0.9866284885429244,
+        32
+      ],
+      "center": [
+        0,
+        -0.32446498980578053,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend0",
+          "at": [
+            -10,
+            -0.8675857126162646,
+            30
+          ],
+          "fact": [
+            "creature-intro-a214b56f",
+            "This is a Snow Puff. Snow Puffs are cold on the outside and warm on the inside."
+          ]
+        },
+        {
+          "id": "Friend1",
+          "at": [
+            22,
+            -0.6382722555850837,
+            30
+          ],
+          "fact": [
+            "creature-intro-9afea539",
+            "This is a Star Puff. Star Puffs twinkle when they are sleepy. Twinkle, twinkle!"
+          ]
+        },
+        {
+          "id": "Friend2",
+          "at": [
+            2,
+            -0.8029113660731818,
+            -32
+          ],
+          "fact": [
+            "creature-intro-ce806536",
+            "This is a Dream Puff. Dream Puffs hum lullabies to the flowers."
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          -45.15166908118149,
+          0.8949339600676954,
+          0.17370866689812087
+        ],
+        [
+          25.522527305833773,
+          0.3552651563572792,
+          30.534253877158672
+        ],
+        [
+          -14.938535556389409,
+          0.8571292360951808,
+          15.873465496415848
+        ],
+        [
+          0.5024408830237573,
+          0.1964902938886589,
+          39.89831751319115
+        ],
+        [
+          -36.33645769035494,
+          1.4138290125561352,
+          13.510732424219226
+        ],
+        [
+          -16.675747754034152,
+          0.500161116567145,
+          -40.95536377611282
+        ],
+        [
+          -19.078515419127644,
+          0.5646280746910677,
+          -30.533351462556148
+        ],
+        [
+          9.516494009151597,
+          0.9211159337830049,
+          14.543269929765904
+        ],
+        [
+          -24.436374041375576,
+          0.8608827963187458,
+          26.157015907619137
+        ],
+        [
+          -8.885421551141576,
+          0.532819252915351,
+          43.94040016892238
+        ],
+        [
+          -18.582443737606873,
+          0.5527946099427992,
+          -34.686365453220105
+        ],
+        [
+          -23.097050521730893,
+          1.2567524096327871,
+          34.36104256834633
+        ],
+        [
+          32.41308852554949,
+          0.8039740687564518,
+          1.608367750928277
+        ],
+        [
+          5.836374721049252,
+          0.6076428975516983,
+          10.295231712664412
+        ],
+        [
+          13.108319022406437,
+          0.27342985689773625,
+          27.49804101659966
+        ],
+        [
+          -39.927938156386894,
+          1.2275784338820437,
+          6.661859779099882
+        ],
+        [
+          11.210188516719779,
+          0.9443164605680389,
+          2.177911712242084
+        ],
+        [
+          36.420376463871804,
+          1.0058832559462096,
+          -0.6119429383055616
+        ],
+        [
+          -13.822367020888741,
+          0.33219340196335656,
+          -28.465974812906804
+        ],
+        [
+          -2.5750303689158693,
+          0.3082668896658637,
+          -26.018734374620006
+        ],
+        [
+          33.34727342701612,
+          1.1105615989527475,
+          10.992474686354784
+        ],
+        [
+          -8.47822984941488,
+          0.4806805420232352,
+          12.586343017157025
+        ],
+        [
+          -37.31484005293058,
+          0.9318369168278783,
+          11.258810474943518
+        ],
+        [
+          11.064792329719202,
+          0.44239881086200483,
+          -27.980627914585572
+        ],
+        [
+          19.48202043819299,
+          0.4042036296824961,
+          -1.9126517030288628
+        ],
+        [
+          -19.861400835348018,
+          0.3918021060921959,
+          -29.62580889112259
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "crystal",
+          "gather": false,
+          "regrow": 18,
+          "effect": [
+            "curio-line-01f23799",
+            "That crystal rang like a tiny bell. I wonder what the others sing."
+          ],
+          "regrowth": [
+            "call-site-946d4a2b",
+            "The crystal is humming to itself."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "stone",
+          "gather": false,
+          "regrow": 0,
+          "effect": [
+            "call-site-f766ac46",
+            "Crystals grow slowly, one tiny layer at a time."
+          ],
+          "regrowth": []
+        },
+        {
+          "model": "Curio2",
+          "kind": "dust",
+          "gather": true,
+          "regrow": 24,
+          "effect": [
+            "curio-line-effb9db8",
+            "Sunny dust! It smells like warm stone."
+          ],
+          "regrowth": [
+            "call-site-ed0feef3",
+            "Fresh dust is already drifting up."
+          ]
+        }
+      ],
+      "portals": [
+        {
+          "to": "meadow",
+          "at": [
+            0,
+            -0.9286813095241474,
+            46
+          ],
+          "yaw": 3.141592653589793,
+          "title": "Sunbeam Meadow",
+          "color": 16765286,
+          "needs": ""
+        }
+      ],
+      "stations": [
+        {
+          "id": "peaks-ab",
+          "subject": "Patterns",
+          "kind": "pattern",
+          "at": [
+            -15,
+            -0.5691402651662323,
+            16
+          ],
+          "yaw": 2.388441372627599,
+          "sign": 60,
+          "pattern": [
+            2,
+            3,
+            2,
+            3,
+            26
+          ],
+          "choices": [
+            {
+              "key": "circle",
+              "glyph": 3
+            },
+            {
+              "key": "triangle",
+              "glyph": 2
+            },
+            {
+              "key": "square",
+              "glyph": 4
+            }
+          ],
+          "answers": [
+            "triangle"
+          ],
+          "prompt": [
+            "station-prompt-d8287fa6",
+            "Look at the row of shapes above me. Triangle, circle, triangle, circle... what comes next?"
+          ],
+          "hint": [
+            "station-hint-95eeae93",
+            "The pattern goes triangle, circle, triangle, circle. So next is a triangle!"
+          ]
+        },
+        {
+          "id": "peaks-aab",
+          "subject": "Patterns",
+          "kind": "pattern",
+          "at": [
+            16,
+            -0.4762703572352334,
+            10
+          ],
+          "yaw": -2.1293956421384594,
+          "sign": 61,
+          "pattern": [
+            19,
+            19,
+            62,
+            19,
+            19,
+            26
+          ],
+          "choices": [
+            {
+              "key": "star",
+              "glyph": 63
+            },
+            {
+              "key": "flower",
+              "glyph": 64
+            },
+            {
+              "key": "moon",
+              "glyph": 65
+            }
+          ],
+          "answers": [
+            "star"
+          ],
+          "prompt": [
+            "station-prompt-08c84158",
+            "Look at the row of pictures above me. Moon, moon, star. Moon, moon... what comes next?"
+          ],
+          "hint": [
+            "station-hint-292dbab3",
+            "After two moons comes a star. Zap the star!"
+          ]
+        },
+        {
+          "id": "peaks-memory3",
+          "subject": "Memory",
+          "kind": "memory",
+          "at": [
+            0,
+            -0.3448778561012055,
+            -10
+          ],
+          "yaw": 0,
+          "sign": 66,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "star",
+              "glyph": 63
+            },
+            {
+              "key": "moon",
+              "glyph": 65
+            },
+            {
+              "key": "flower",
+              "glyph": 64
+            },
+            {
+              "key": "leaf",
+              "glyph": 67
+            }
+          ],
+          "answers": [
+            "star",
+            "flower",
+            "moon"
+          ],
+          "prompt": [
+            "station-prompt-116f8d3f",
+            "Watch the lights, then copy them. Ready?"
+          ],
+          "hint": [
+            "station-hint-2b995ddd",
+            "Watch again. Then zap them in the same order!"
+          ]
+        },
+        {
+          "id": "peaks-shape",
+          "subject": "Shapes",
+          "kind": "pick",
+          "at": [
+            22,
+            -0.6706557580914004,
+            -22
+          ],
+          "yaw": -0.7853981633974483,
+          "sign": 3,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "square",
+              "glyph": 68
+            },
+            {
+              "key": "triangle",
+              "glyph": 2
+            },
+            {
+              "key": "circle",
+              "glyph": 69
+            }
+          ],
+          "answers": [
+            "circle"
+          ],
+          "prompt": [
+            "station-prompt-6687f788",
+            "Zap the circle!"
+          ],
+          "hint": [
+            "station-hint-28768940",
+            "A circle is perfectly round, like a ball. Zap the round one!"
+          ]
+        },
+        {
+          "id": "peaks-memory4",
+          "subject": "Memory",
+          "kind": "memory",
+          "at": [
+            -22,
+            -0.6389475549763222,
+            -23
+          ],
+          "yaw": 0.7631795980707292,
+          "sign": 66,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "apple",
+              "glyph": 70
+            },
+            {
+              "key": "bee",
+              "glyph": 71
+            },
+            {
+              "key": "twinkle",
+              "glyph": 72
+            },
+            {
+              "key": "wave",
+              "glyph": 73
+            }
+          ],
+          "answers": [
+            "bee",
+            "wave",
+            "apple",
+            "twinkle"
+          ],
+          "prompt": [
+            "station-prompt-a8b44dc8",
+            "A bigger memory game! Watch all four lights, then copy them in the same order."
+          ],
+          "hint": [
+            "station-hint-3028eac6",
+            "Watch the lights again, then repeat them. You can do it!"
+          ]
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "peaks-bridge",
+          "subject": "The Broken Span",
+          "kind": "sequence",
+          "mechanism": "measure-bridge",
+          "at": [
+            -40,
+            0.00875883134925124,
+            8.8
+          ],
+          "yaw": 0,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "two",
+              "glyph": 74,
+              "say": []
+            },
+            {
+              "key": "three",
+              "glyph": 75,
+              "say": []
+            },
+            {
+              "key": "five",
+              "glyph": 76,
+              "say": []
+            }
+          ],
+          "answers": [
+            "three",
+            "five"
+          ],
+          "prompt": [
+            "puzzle-instruction-7e8623ac",
+            "This bridge has two broken spans. The near gap is three steps wide, and the far gap is five. Each loose plank has painted steps too. Zap the plank that is the same length as the gap in front of you."
+          ],
+          "hint": [
+            "puzzle-hint-c7ba5995",
+            "Count the glowing steps across the gap, then count the step marks on each plank. The near gap is three steps and the far gap is five. Match the plank to the gap you are crossing."
+          ],
+          "success": [
+            "puzzle-success-18cddab3",
+            "Three steps, then five! Both planks fit, and the bridge is whole. Walk across the ravine and look at the view!"
+          ],
+          "wrong": [
+            "puzzle-wrong-73a395bd",
+            "That plank does not match this gap. Count the steps across the gap, then count the step marks painted on the plank."
+          ],
+          "reward": 8,
+          "art": 0
+        },
+        {
+          "id": "peaks-lift",
+          "subject": "The Humming Lift",
+          "kind": "sequence",
+          "mechanism": "pattern",
+          "at": [
+            30.078554256329145,
+            -0.4188866065911591,
+            21.231920651526455
+          ],
+          "yaw": -2.185459278717062,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "star",
+              "glyph": 62,
+              "say": []
+            },
+            {
+              "key": "moon",
+              "glyph": 19,
+              "say": []
+            },
+            {
+              "key": "sun",
+              "glyph": 0,
+              "say": []
+            },
+            {
+              "key": "leaf",
+              "glyph": 77,
+              "say": []
+            }
+          ],
+          "answers": [
+            "star",
+            "moon",
+            "star"
+          ],
+          "prompt": [
+            "puzzle-instruction-8bc40798",
+            "Look at the shapes on the arch: moon, star, moon, star, moon. Which three shapes come next? Zap them in order, and the Humming Lift will carry you up."
+          ],
+          "hint": [
+            "puzzle-hint-738b74f3",
+            "The row goes moon, star, moon, star, moon. So next comes star, then moon, then star. Zap star, then moon, then star!"
+          ],
+          "success": [
+            "puzzle-success-cbaf6456",
+            "Star, moon, star! The lift hums a happy note. Step on and ride up to the sky shelf!"
+          ],
+          "wrong": [
+            "puzzle-wrong-e277eab1",
+            "That shape is not next in the row. Look at the pattern again, then try."
+          ],
+          "reward": 8,
+          "art": 1
+        }
+      ],
+      "secrets": [
+        {
+          "id": "peaks-kite",
+          "at": [
+            33,
+            -0.25249893178576255,
+            -8
+          ],
+          "color": 13215999,
+          "trophy": "kite",
+          "name": "Wind Kite",
+          "reward": 10,
+          "found": [
+            "secret-hidden-6169e7e2",
+            "A Wind Kite! It wants to fly, so I will hold it tight."
+          ],
+          "gate": null
+        },
+        {
+          "id": "peaks-chart",
+          "at": [
+            -34,
+            -0.08227398223254491,
+            -4
+          ],
+          "color": 16769162,
+          "trophy": "chart",
+          "name": "Star Chart",
+          "reward": 10,
+          "found": [
+            "secret-hidden-5b03c72c",
+            "A Star Chart! Every star up there has a name."
+          ],
+          "gate": {
+            "id": "peaks-frost",
+            "kind": "ring",
+            "at": [
+              -31.6,
+              -0.11303726607145329,
+              -3.7
+            ],
+            "teach": [
+              "gate-teach-14122a5c",
+              "A frost veil! Ring the little bell with a bolt and watch it melt."
+            ],
+            "open": [
+              "gate-open-e5a335f8",
+              "Ding! The frost veil melted away."
+            ]
+          }
+        }
+      ]
+    },
+    "words": {
+      "name": "Storysong Glade",
+      "radius": 58,
+      "palette": {
+        "skyTop": 16757881,
+        "skyBottom": 16774108,
+        "fog": 16771535,
+        "grassA": 14411903,
+        "grassB": 12571743,
+        "grassC": 15923112,
+        "edge": 15319178,
+        "trunk": 11105359,
+        "leaf": 16751222,
+        "leafAlt": 16761999,
+        "crystal": 16769162,
+        "accent": 16761963,
+        "sun": 16773583,
+        "ambient": 16770761
+      },
+      "spawn": [
+        0,
+        0.11906853642515058,
+        32
+      ],
+      "center": [
+        0,
+        0.050018455273007544,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend0",
+          "at": [
+            -38,
+            -0.5858648358186995,
+            -20
+          ],
+          "fact": [
+            "creature-intro-64c0c53f",
+            "This is a Song Puff. Song Puffs hum the letters of their name. Hmmm hmmm!"
+          ]
+        },
+        {
+          "id": "Friend1",
+          "at": [
+            24,
+            0.09504310313082137,
+            26
+          ],
+          "fact": [
+            "creature-intro-17c5f3c7",
+            "This is a Page Puff. Page Puffs love listening to stories. Tell them one!"
+          ]
+        },
+        {
+          "id": "Friend2",
+          "at": [
+            6,
+            0.21959608103811998,
+            -20
+          ],
+          "fact": [
+            "creature-intro-1c3e2802",
+            "This is a Comma Puff. Comma Puffs like to pause and take a little rest. Whew!"
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          7.423024300433831,
+          1.2558123811179471,
+          21.002476387686905
+        ],
+        [
+          -43.73575490989056,
+          0.1965859741634346,
+          -2.554044931077219
+        ],
+        [
+          25.087815820681374,
+          1.032177854341852,
+          8.004049773783876
+        ],
+        [
+          -43.45957080537535,
+          0.32106752303144315,
+          -11.610019662487918
+        ],
+        [
+          -19.91637875232277,
+          1.3839477471818953,
+          -22.042072563377385
+        ],
+        [
+          -12.206639105488382,
+          1.855980481314179,
+          -37.274346982043454
+        ],
+        [
+          23.42963926047483,
+          1.5006180323886127,
+          33.85882758756488
+        ],
+        [
+          -14.736763985797309,
+          0.9597507683647395,
+          20.60555451065843
+        ],
+        [
+          -29.542188093971156,
+          0.5387187320078817,
+          -11.46992431620952
+        ],
+        [
+          -8.865309307946516,
+          1.2909930915134076,
+          -19.808979801923574
+        ],
+        [
+          -23.454894660434668,
+          1.1150029813653544,
+          -34.33790032923181
+        ],
+        [
+          -5.952826538735644,
+          1.4711291659836592,
+          -31.30139299479827
+        ],
+        [
+          7.760197607201306,
+          0.9319056311857137,
+          42.541498822135416
+        ],
+        [
+          -27.801617976875196,
+          1.1778170258839369,
+          30.54893255879733
+        ],
+        [
+          -3.9865807499340593,
+          1.2359647582552,
+          -4.455541257629051
+        ],
+        [
+          18.46327506896115,
+          1.5328951326114537,
+          -28.632045038203316
+        ],
+        [
+          -9.46709678005602,
+          1.9171758630578999,
+          -39.55852025519324
+        ],
+        [
+          -25.628340639092823,
+          0.7733456601296587,
+          -12.088235435886823
+        ],
+        [
+          2.1867334680582964,
+          0.9520335818728756,
+          -14.519423777453028
+        ],
+        [
+          28.606613518801264,
+          1.4855958285600452,
+          10.593853088851489
+        ],
+        [
+          23.025471661321443,
+          1.8045965436076083,
+          -20.59574660846438
+        ],
+        [
+          -27.022604917665415,
+          0.6066913027641028,
+          19.60467546342455
+        ],
+        [
+          11.613362516059912,
+          1.4077569598933237,
+          14.318783570282381
+        ],
+        [
+          16.38901219026317,
+          1.8034078889222154,
+          -21.162201914661622
+        ],
+        [
+          41.185392926757416,
+          1.4264217969133086,
+          -17.192489792570957
+        ],
+        [
+          13.23996558135389,
+          1.424478582833903,
+          1.002322846369999
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "leaf",
+          "gather": true,
+          "regrow": 22,
+          "effect": [
+            "curio-line-e5f8d22f",
+            "Leaves everywhere! There were sparkles hiding under that drift."
+          ],
+          "regrowth": [
+            "call-site-34dd1758",
+            "More leaves are already gathering."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "crystal",
+          "gather": false,
+          "regrow": 18,
+          "effect": [
+            "curio-line-01f23799",
+            "That crystal rang like a tiny bell. I wonder what the others sing."
+          ],
+          "regrowth": [
+            "call-site-946d4a2b",
+            "The crystal is humming to itself."
+          ]
+        },
+        {
+          "model": "Curio2",
+          "kind": "mote",
+          "gather": true,
+          "regrow": 26,
+          "effect": [
+            "curio-line-00a7beae",
+            "Glow motes! They settled into a tiny lantern."
+          ],
+          "regrowth": [
+            "call-site-0df731ac",
+            "The motes are already gathering again."
+          ]
+        }
+      ],
+      "portals": [
+        {
+          "to": "meadow",
+          "at": [
+            0,
+            -0.06606788928679316,
+            46
+          ],
+          "yaw": 3.141592653589793,
+          "title": "Sunbeam Meadow",
+          "color": 16765286,
+          "needs": ""
+        }
+      ],
+      "stations": [
+        {
+          "id": "words-sound",
+          "subject": "Beginning sounds",
+          "kind": "pick",
+          "at": [
+            -18,
+            -0.14105717304160897,
+            16
+          ],
+          "yaw": 2.297438667476622,
+          "sign": 0,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "moon",
+              "glyph": 65
+            },
+            {
+              "key": "sock",
+              "glyph": 78
+            },
+            {
+              "key": "dog",
+              "glyph": 79
+            }
+          ],
+          "answers": [
+            "sock"
+          ],
+          "prompt": [
+            "station-prompt-101a86c0",
+            "Sun. Ssss. Sun! Zap the picture that starts with the same sound as sun."
+          ],
+          "hint": [
+            "station-hint-8bf630db",
+            "Ssss... sock! Sock and sun both begin with ssss. Zap the sock!"
+          ]
+        },
+        {
+          "id": "words-rhyme",
+          "subject": "Rhyming",
+          "kind": "pick",
+          "at": [
+            17,
+            0.024096579220482403,
+            13
+          ],
+          "yaw": -2.223642957895671,
+          "sign": 22,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "hat",
+              "glyph": 80
+            },
+            {
+              "key": "sun",
+              "glyph": 81
+            },
+            {
+              "key": "dog",
+              "glyph": 79
+            }
+          ],
+          "answers": [
+            "hat"
+          ],
+          "prompt": [
+            "station-prompt-e2ce431d",
+            "Cat rhymes with hat! Which picture rhymes with cat? Hat, sun, or dog?"
+          ],
+          "hint": [
+            "station-hint-896cefed",
+            "Cat... hat! They rhyme. Zap the hat!"
+          ]
+        },
+        {
+          "id": "words-cat",
+          "subject": "Word building",
+          "kind": "sequence",
+          "at": [
+            -3,
+            0.05500349849803144,
+            -8
+          ],
+          "yaw": 0.3587706702705722,
+          "sign": 22,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "T",
+              "glyph": 23
+            },
+            {
+              "key": "C",
+              "glyph": 25
+            },
+            {
+              "key": "A",
+              "glyph": 82
+            }
+          ],
+          "answers": [
+            "C",
+            "A",
+            "T"
+          ],
+          "prompt": [
+            "station-prompt-bff94a42",
+            "Let us build the word cat! Zap C, then A, then T."
+          ],
+          "hint": [
+            "station-hint-bda571b1",
+            "C, then A, then T. Ccc, aah, tuh. Cat!"
+          ]
+        },
+        {
+          "id": "words-clap",
+          "subject": "Syllables",
+          "kind": "pick",
+          "at": [
+            21,
+            0.3618533423099005,
+            -22
+          ],
+          "yaw": -0.7621465405869854,
+          "sign": 83,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "2",
+              "glyph": 45
+            },
+            {
+              "key": "3",
+              "glyph": 47
+            },
+            {
+              "key": "1",
+              "glyph": 46
+            }
+          ],
+          "answers": [
+            "3"
+          ],
+          "prompt": [
+            "station-prompt-50cac79b",
+            "Listen: but-ter-fly! How many claps? Zap the number!"
+          ],
+          "hint": [
+            "station-hint-d34c2d83",
+            "Clap with me: but, ter, fly! Three claps. Zap three."
+          ]
+        },
+        {
+          "id": "words-animals",
+          "subject": "Picture memory",
+          "kind": "memory",
+          "at": [
+            -22,
+            -0.07563558355460001,
+            -24
+          ],
+          "yaw": 0.7419472680059175,
+          "sign": 66,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "frog",
+              "glyph": 84
+            },
+            {
+              "key": "bee",
+              "glyph": 71
+            },
+            {
+              "key": "butterfly",
+              "glyph": 85
+            },
+            {
+              "key": "ladybug",
+              "glyph": 86
+            }
+          ],
+          "answers": [
+            "bee",
+            "ladybug",
+            "frog"
+          ],
+          "prompt": [
+            "station-prompt-324d0109",
+            "Watch the animals light up, then copy them in the same order!"
+          ],
+          "hint": [
+            "station-hint-8dfe1157",
+            "Watch again! Then zap the same animals, in order."
+          ]
+        },
+        {
+          "id": "words-dog",
+          "subject": "Word building",
+          "kind": "sequence",
+          "at": [
+            2,
+            0.45327318208325923,
+            -36
+          ],
+          "yaw": -0.05549850524571683,
+          "sign": 87,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "G",
+              "glyph": 24
+            },
+            {
+              "key": "D",
+              "glyph": 10
+            },
+            {
+              "key": "O",
+              "glyph": 88
+            }
+          ],
+          "answers": [
+            "D",
+            "O",
+            "G"
+          ],
+          "prompt": [
+            "station-prompt-b719065f",
+            "Now let us build dog! Zap D, then O, then G."
+          ],
+          "hint": [
+            "station-hint-366f1c76",
+            "D, then O, then G. Duh, oh, guh. Dog!"
+          ]
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "words-cat",
+          "subject": "The Hollow Word Tree",
+          "kind": "sequence",
+          "mechanism": "hollow-tree",
+          "at": [
+            -11.970149766410605,
+            0.13857846886926212,
+            -25.650320928022726
+          ],
+          "yaw": 0.43662715981354133,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "c",
+              "glyph": 89,
+              "say": []
+            },
+            {
+              "key": "a",
+              "glyph": 90,
+              "say": []
+            },
+            {
+              "key": "t",
+              "glyph": 91,
+              "say": []
+            },
+            {
+              "key": "p",
+              "glyph": 33,
+              "say": []
+            }
+          ],
+          "answers": [
+            "c",
+            "a",
+            "t"
+          ],
+          "prompt": [
+            "puzzle-instruction-62171f01",
+            "This old tree is holding a word inside. Listen: kuh... ah... tuh. Three sounds make cat! Zap the sound stones in that order and the tree will open its door."
+          ],
+          "hint": [
+            "puzzle-hint-955d3678",
+            "Kuh... ah... tuh. That is cat! Zap the stone that says kuh first, then ah, then tuh."
+          ],
+          "success": [
+            "puzzle-success-c3e87648",
+            "Kuh... ah... tuh... cat! You built the word yourself, and the old tree is opening its door. Go and see inside!"
+          ],
+          "wrong": [
+            "puzzle-wrong-6545a363",
+            "That sound is not next. Listen again: kuh... ah... tuh. Try the first sound, kuh."
+          ],
+          "reward": 8,
+          "art": 0
+        },
+        {
+          "id": "words-path",
+          "subject": "The Listening Path",
+          "kind": "pick",
+          "mechanism": "sound",
+          "at": [
+            -30.18708240170946,
+            -0.33192090499099136,
+            23.084239483660173
+          ],
+          "yaw": 2.223642957895671,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "frog",
+              "glyph": 92,
+              "say": []
+            },
+            {
+              "key": "bird",
+              "glyph": 93,
+              "say": []
+            },
+            {
+              "key": "owl",
+              "glyph": 94,
+              "say": []
+            }
+          ],
+          "answers": [
+            "frog"
+          ],
+          "prompt": [
+            "puzzle-instruction-20227e7a",
+            "The path is fast asleep. Listen to the sound... which friend makes it? Zap that friend to wake the path."
+          ],
+          "hint": [
+            "puzzle-hint-d097f664",
+            "Croak... croak! It is the frog. Zap the frog and the path will wake."
+          ],
+          "success": [
+            "puzzle-success-e3bfa44f",
+            "You matched the call! The rune stones woke up one by one and lit the way."
+          ],
+          "wrong": [
+            "puzzle-wrong-1cca07d5",
+            "That friend is still sleeping. Listen once more... croak, croak!"
+          ],
+          "reward": 8,
+          "art": 1
+        },
+        {
+          "id": "words-rhythm",
+          "subject": "The Clapping Glade",
+          "kind": "rhythm",
+          "mechanism": "rhythm-glade",
+          "at": [
+            30.731418548872895,
+            0.32625281390249955,
+            -15.804729539420347
+          ],
+          "yaw": -1.0957855705297999,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "clap",
+              "glyph": 95,
+              "say": []
+            },
+            {
+              "key": "stomp",
+              "glyph": 96,
+              "say": []
+            },
+            {
+              "key": "tap",
+              "glyph": 97,
+              "say": []
+            }
+          ],
+          "answers": [
+            "clap",
+            "clap",
+            "stomp",
+            "stomp",
+            "clap",
+            "tap",
+            "clap"
+          ],
+          "prompt": [
+            "puzzle-instruction-cd1f67cb",
+            "This is the Clapping Glade. I will say a word and play one beat for each part. Listen, then copy my beats on the three drums. Each drum makes its own sound. Watch the beat lights, then zap the drums in the same order."
+          ],
+          "hint": [
+            "puzzle-hint-dfc59abc",
+            "Listen again. I will play the word parts slowly. Watch each beat light up, then zap the drums in the same order. You can try as many times as you like."
+          ],
+          "success": [
+            "puzzle-success-9336e503",
+            "You copied both rhythms! Starberry has three parts, and Starlight Hollow has four. The Clapping Glade is awake. Every lantern is glowing, and the flowers are dancing!"
+          ],
+          "wrong": [
+            "puzzle-wrong-aca54ba5",
+            "That drum is not next. Listen to the word parts again and watch the glowing beat. Then try the drum that matches it."
+          ],
+          "reward": 8,
+          "rounds": [
+            {
+              "ask": [
+                "puzzle-round-4ddd03aa",
+                "Listen: Starberry. Three parts, three beats. Copy the beats."
+              ],
+              "beats": [
+                "clap",
+                "clap",
+                "stomp"
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-cde394ac",
+                "That was Starberry! Listen: Starlight Hollow. Four parts, four beats. Copy them."
+              ],
+              "beats": [
+                "stomp",
+                "clap",
+                "tap",
+                "clap"
+              ]
+            }
+          ],
+          "art": 2
+        },
+        {
+          "id": "words-story",
+          "subject": "The Storykeeper's Tree",
+          "kind": "pages",
+          "mechanism": "story-tree",
+          "at": [
+            29.505619947668585,
+            0.15632148088313602,
+            24.31460748037572
+          ],
+          "yaw": -1.929566997065469,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "e",
+              "glyph": 98,
+              "say": [
+                "puzzle-choice-706a483d",
+                "eh"
+              ]
+            },
+            {
+              "key": "u",
+              "glyph": 99,
+              "say": [
+                "puzzle-choice-80c3d7b3",
+                "uh"
+              ]
+            },
+            {
+              "key": "h",
+              "glyph": 100,
+              "say": [
+                "puzzle-choice-5a9213b1",
+                "huh"
+              ]
+            },
+            {
+              "key": "b",
+              "glyph": 101,
+              "say": [
+                "puzzle-choice-a44b3377",
+                "buh"
+              ]
+            }
+          ],
+          "answers": [
+            "h"
+          ],
+          "prompt": [
+            "puzzle-instruction-f9f33b0d",
+            "This is the Storykeeper's Tree. Listen to the page, then zap the stone that answers it. Every page lights a lantern."
+          ],
+          "hint": [
+            "puzzle-hint-260ae0a7",
+            "Listen again. The question tells you the sound, the word or the number. Try the stone that matches, and take all the time you need."
+          ],
+          "success": [
+            "puzzle-success-7ca335f8",
+            "Every page is turned! The Storykeeper's Tree is glowing, and the whole story is yours."
+          ],
+          "wrong": [
+            "puzzle-wrong-5b17998a",
+            "Not that one. Listen again, then try another stone. Nothing you have lit will go out."
+          ],
+          "reward": 8,
+          "rounds": [
+            {
+              "ask": [
+                "puzzle-round-182e773e",
+                "New sound! Which letter says huh? Huh, huh, hen."
+              ],
+              "praise": [
+                "puzzle-success-195e3525",
+                "Huh! Hen begins with huh. You found it."
+              ],
+              "answer": "h",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "e",
+                  "glyph": 98,
+                  "say": [
+                    "puzzle-choice-706a483d",
+                    "eh"
+                  ]
+                },
+                {
+                  "key": "u",
+                  "glyph": 99,
+                  "say": [
+                    "puzzle-choice-80c3d7b3",
+                    "uh"
+                  ]
+                },
+                {
+                  "key": "h",
+                  "glyph": 100,
+                  "say": [
+                    "puzzle-choice-5a9213b1",
+                    "huh"
+                  ]
+                },
+                {
+                  "key": "b",
+                  "glyph": 101,
+                  "say": [
+                    "puzzle-choice-a44b3377",
+                    "buh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-af303873",
+                "Which spelling says lll at the end? Bell ends with lll."
+              ],
+              "praise": [
+                "puzzle-success-ef31d3ae",
+                "Bell ends with lll. Two letters, one lll sound. You found it."
+              ],
+              "answer": "ll",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "ck",
+                  "glyph": 103,
+                  "say": [
+                    "phoneme-348a3f15",
+                    "kuh"
+                  ]
+                },
+                {
+                  "key": "ss",
+                  "glyph": 104,
+                  "say": [
+                    "phoneme-bf9661de",
+                    "sss"
+                  ]
+                },
+                {
+                  "key": "ff",
+                  "glyph": 105,
+                  "say": [
+                    "phoneme-f6949a8c",
+                    "fff"
+                  ]
+                },
+                {
+                  "key": "ll",
+                  "glyph": 106,
+                  "say": [
+                    "phoneme-e80b2d26",
+                    "lll"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-25ceaba0",
+                "Which letter says ks? Fox ends with ks."
+              ],
+              "praise": [
+                "puzzle-success-676a67ca",
+                "Fox ends with ks. You found the ks sound."
+              ],
+              "answer": "x",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "j",
+                  "glyph": 107,
+                  "say": [
+                    "phoneme-482acf60",
+                    "juh"
+                  ]
+                },
+                {
+                  "key": "v",
+                  "glyph": 108,
+                  "say": [
+                    "phoneme-dbe6cae2",
+                    "vvv"
+                  ]
+                },
+                {
+                  "key": "x",
+                  "glyph": 109,
+                  "say": [
+                    "phoneme-10133f79",
+                    "ks"
+                  ]
+                },
+                {
+                  "key": "z",
+                  "glyph": 110,
+                  "say": [
+                    "phoneme-40fa37ec",
+                    "zzz"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-3ef1faed",
+                "Which two letters say shh? Ship starts with shh."
+              ],
+              "praise": [
+                "puzzle-success-578075d0",
+                "Ship starts with shh. Two letters, one shh sound."
+              ],
+              "answer": "sh",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "sh",
+                  "glyph": 111,
+                  "say": [
+                    "phoneme-0c731a5f",
+                    "shh"
+                  ]
+                },
+                {
+                  "key": "ch",
+                  "glyph": 112,
+                  "say": [
+                    "phoneme-d4543b4f",
+                    "chuh"
+                  ]
+                },
+                {
+                  "key": "th",
+                  "glyph": 113,
+                  "say": [
+                    "phoneme-ba49ace7",
+                    "thh"
+                  ]
+                },
+                {
+                  "key": "ng",
+                  "glyph": 114,
+                  "say": [
+                    "phoneme-da3fbbe6",
+                    "ngg"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-974a99b3",
+                "A story word! Find the word the."
+              ],
+              "praise": [
+                "puzzle-success-2e4c7fba",
+                "The! You found the word the."
+              ],
+              "answer": "the",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "the",
+                  "glyph": 116,
+                  "say": [
+                    "sight-word-bbccdf2e",
+                    "the"
+                  ]
+                },
+                {
+                  "key": "and",
+                  "glyph": 117,
+                  "say": [
+                    "sight-word-cffa50a3",
+                    "and"
+                  ]
+                },
+                {
+                  "key": "you",
+                  "glyph": 118,
+                  "say": [
+                    "sight-word-8af56de6",
+                    "you"
+                  ]
+                },
+                {
+                  "key": "see",
+                  "glyph": 119,
+                  "say": [
+                    "sight-word-3d637fc6",
+                    "see"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-e94a89cf",
+                "Another story word! Find the word and."
+              ],
+              "praise": [
+                "puzzle-success-c94421d5",
+                "And! You found the word and."
+              ],
+              "answer": "and",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "and",
+                  "glyph": 117,
+                  "say": [
+                    "sight-word-cffa50a3",
+                    "and"
+                  ]
+                },
+                {
+                  "key": "the",
+                  "glyph": 116,
+                  "say": [
+                    "sight-word-bbccdf2e",
+                    "the"
+                  ]
+                },
+                {
+                  "key": "my",
+                  "glyph": 120,
+                  "say": [
+                    "sight-word-3ece1471",
+                    "my"
+                  ]
+                },
+                {
+                  "key": "go",
+                  "glyph": 121,
+                  "say": [
+                    "sight-word-1ec558a6",
+                    "go"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-14848f2d",
+                "Ten fireflies are glowing. How many more fireflies make twenty?"
+              ],
+              "praise": [
+                "puzzle-success-3c31cb23",
+                "Ten and ten make twenty. The whole frame is glowing!"
+              ],
+              "answer": "10",
+              "sign": 122,
+              "choices": [
+                {
+                  "key": "5",
+                  "glyph": 39,
+                  "say": [
+                    "number-word-4db2c1df",
+                    "five"
+                  ]
+                },
+                {
+                  "key": "10",
+                  "glyph": 56,
+                  "say": [
+                    "number-word-dd356244",
+                    "ten"
+                  ]
+                },
+                {
+                  "key": "15",
+                  "glyph": 57,
+                  "say": [
+                    "number-word-5cf896e6",
+                    "fifteen"
+                  ]
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": [
+                    "number-word-fc955a19",
+                    "twenty"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-91315a99",
+                "Twelve fireflies are glowing. How many more make twenty?"
+              ],
+              "praise": [
+                "puzzle-success-9ac05b0d",
+                "Twelve and eight make twenty. Every firefly is home!"
+              ],
+              "answer": "8",
+              "sign": 123,
+              "choices": [
+                {
+                  "key": "2",
+                  "glyph": 45,
+                  "say": [
+                    "number-word-ad782ecd",
+                    "two"
+                  ]
+                },
+                {
+                  "key": "6",
+                  "glyph": 41,
+                  "say": [
+                    "number-word-bec9703f",
+                    "six"
+                  ]
+                },
+                {
+                  "key": "8",
+                  "glyph": 55,
+                  "say": [
+                    "number-word-d479fa0e",
+                    "eight"
+                  ]
+                },
+                {
+                  "key": "10",
+                  "glyph": 56,
+                  "say": [
+                    "number-word-dd356244",
+                    "ten"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-e07c002b",
+                "One bundle of ten pebbles, and four more pebbles. How many pebbles altogether?"
+              ],
+              "praise": [
+                "puzzle-success-99a3917b",
+                "One bundle of ten and four more makes fourteen. Fourteen pebbles!"
+              ],
+              "answer": "14",
+              "sign": 124,
+              "choices": [
+                {
+                  "key": "4",
+                  "glyph": 40,
+                  "say": [
+                    "number-word-9f8f7eec",
+                    "four"
+                  ]
+                },
+                {
+                  "key": "10",
+                  "glyph": 56,
+                  "say": [
+                    "number-word-dd356244",
+                    "ten"
+                  ]
+                },
+                {
+                  "key": "14",
+                  "glyph": 59,
+                  "say": [
+                    "number-word-8a13a01d",
+                    "fourteen"
+                  ]
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": [
+                    "number-word-fc955a19",
+                    "twenty"
+                  ]
+                }
+              ]
+            }
+          ],
+          "art": 3
+        },
+        {
+          "id": "words-library",
+          "subject": "The Storykeeper's Library",
+          "kind": "pages",
+          "mechanism": "story-tree",
+          "at": [
+            -35.2,
+            -0.6278570328533201,
+            12
+          ],
+          "yaw": 1.5707963267948966,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "a",
+              "glyph": 125,
+              "say": [
+                "puzzle-choice-fd0aa934",
+                "ah"
+              ]
+            },
+            {
+              "key": "e",
+              "glyph": 98,
+              "say": [
+                "puzzle-choice-706a483d",
+                "eh"
+              ]
+            },
+            {
+              "key": "i",
+              "glyph": 126,
+              "say": [
+                "puzzle-choice-f2fc9e17",
+                "ih"
+              ]
+            },
+            {
+              "key": "o",
+              "glyph": 127,
+              "say": [
+                "puzzle-choice-a7ce5b0c",
+                "aw"
+              ]
+            }
+          ],
+          "answers": [
+            "e"
+          ],
+          "prompt": [
+            "puzzle-instruction-700524f1",
+            "This is the Storykeeper's Library. Three little books are waiting. Listen to each page, then zap the stone that answers it. Every page lights a lantern."
+          ],
+          "hint": [
+            "puzzle-hint-12740130",
+            "Listen once more. Each page says its sound, word or number. Choose the stone that matches. There is no hurry, and no page is ever lost."
+          ],
+          "success": [
+            "puzzle-success-d7ed4cfc",
+            "Every book is open! The Storykeeper's Library is glowing, and every page is yours."
+          ],
+          "wrong": [
+            "puzzle-wrong-183b0478",
+            "That stone is not the answer. Listen once more, then try another. Every lantern you lit stays bright."
+          ],
+          "reward": 8,
+          "rounds": [
+            {
+              "ask": [
+                "puzzle-round-4f31d0c2",
+                "Book one. Egg begins with eh. Which letter says eh?"
+              ],
+              "praise": [
+                "puzzle-success-f0d2a77a",
+                "Eh! Egg begins with eh. You found it."
+              ],
+              "answer": "e",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "a",
+                  "glyph": 125,
+                  "say": [
+                    "puzzle-choice-fd0aa934",
+                    "ah"
+                  ]
+                },
+                {
+                  "key": "e",
+                  "glyph": 98,
+                  "say": [
+                    "puzzle-choice-706a483d",
+                    "eh"
+                  ]
+                },
+                {
+                  "key": "i",
+                  "glyph": 126,
+                  "say": [
+                    "puzzle-choice-f2fc9e17",
+                    "ih"
+                  ]
+                },
+                {
+                  "key": "o",
+                  "glyph": 127,
+                  "say": [
+                    "puzzle-choice-a7ce5b0c",
+                    "aw"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-ec814f19",
+                "Umbrella begins with uh. Which letter says uh?"
+              ],
+              "praise": [
+                "puzzle-success-96d41a48",
+                "Uh! Umbrella begins with uh. You found it."
+              ],
+              "answer": "u",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "u",
+                  "glyph": 99,
+                  "say": [
+                    "puzzle-choice-80c3d7b3",
+                    "uh"
+                  ]
+                },
+                {
+                  "key": "e",
+                  "glyph": 98,
+                  "say": [
+                    "puzzle-choice-706a483d",
+                    "eh"
+                  ]
+                },
+                {
+                  "key": "o",
+                  "glyph": 127,
+                  "say": [
+                    "puzzle-choice-a7ce5b0c",
+                    "aw"
+                  ]
+                },
+                {
+                  "key": "a",
+                  "glyph": 125,
+                  "say": [
+                    "puzzle-choice-fd0aa934",
+                    "ah"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-0c839eca",
+                "Rabbit begins with rrr. Which letter says rrr?"
+              ],
+              "praise": [
+                "puzzle-success-426ff948",
+                "Rrr! Rabbit begins with rrr. You found it."
+              ],
+              "answer": "r",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "l",
+                  "glyph": 128,
+                  "say": [
+                    "phoneme-e80b2d26",
+                    "lll"
+                  ]
+                },
+                {
+                  "key": "n",
+                  "glyph": 129,
+                  "say": [
+                    "phoneme-7f88bb68",
+                    "nnn"
+                  ]
+                },
+                {
+                  "key": "r",
+                  "glyph": 130,
+                  "say": [
+                    "phoneme-85781735",
+                    "rrr"
+                  ]
+                },
+                {
+                  "key": "m",
+                  "glyph": 131,
+                  "say": [
+                    "phoneme-91223fd1",
+                    "mmm"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-c834b5e4",
+                "Bug begins with buh. Which letter says buh?"
+              ],
+              "praise": [
+                "puzzle-success-3c1269dd",
+                "Buh! Bug begins with buh. You found it."
+              ],
+              "answer": "b",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "d",
+                  "glyph": 132,
+                  "say": [
+                    "phoneme-1107c345",
+                    "duh"
+                  ]
+                },
+                {
+                  "key": "b",
+                  "glyph": 101,
+                  "say": [
+                    "puzzle-choice-a44b3377",
+                    "buh"
+                  ]
+                },
+                {
+                  "key": "p",
+                  "glyph": 133,
+                  "say": [
+                    "phoneme-4acb05bf",
+                    "puh"
+                  ]
+                },
+                {
+                  "key": "t",
+                  "glyph": 134,
+                  "say": [
+                    "phoneme-f96349da",
+                    "tuh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-538d2a04",
+                "Fish begins with fff. Which letter says fff?"
+              ],
+              "praise": [
+                "puzzle-success-02b95851",
+                "Fff! Fish begins with fff. You found it."
+              ],
+              "answer": "f",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "v",
+                  "glyph": 108,
+                  "say": [
+                    "phoneme-dbe6cae2",
+                    "vvv"
+                  ]
+                },
+                {
+                  "key": "s",
+                  "glyph": 135,
+                  "say": [
+                    "phoneme-bf9661de",
+                    "sss"
+                  ]
+                },
+                {
+                  "key": "z",
+                  "glyph": 110,
+                  "say": [
+                    "phoneme-40fa37ec",
+                    "zzz"
+                  ]
+                },
+                {
+                  "key": "f",
+                  "glyph": 136,
+                  "say": [
+                    "phoneme-f6949a8c",
+                    "fff"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-62fcc5c2",
+                "Leaf begins with lll. Which letter says lll?"
+              ],
+              "praise": [
+                "puzzle-success-42bc041d",
+                "Lll! Leaf begins with lll. You found it."
+              ],
+              "answer": "l",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "l",
+                  "glyph": 128,
+                  "say": [
+                    "phoneme-e80b2d26",
+                    "lll"
+                  ]
+                },
+                {
+                  "key": "r",
+                  "glyph": 130,
+                  "say": [
+                    "phoneme-85781735",
+                    "rrr"
+                  ]
+                },
+                {
+                  "key": "n",
+                  "glyph": 129,
+                  "say": [
+                    "phoneme-7f88bb68",
+                    "nnn"
+                  ]
+                },
+                {
+                  "key": "m",
+                  "glyph": 131,
+                  "say": [
+                    "phoneme-91223fd1",
+                    "mmm"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-6b1cb37b",
+                "Duck ends with kuh. Which two letters say kuh?"
+              ],
+              "praise": [
+                "puzzle-success-5ca14668",
+                "Duck ends with kuh. Two letters make one kuh sound. You found it."
+              ],
+              "answer": "ck",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "sh",
+                  "glyph": 111,
+                  "say": [
+                    "phoneme-0c731a5f",
+                    "shh"
+                  ]
+                },
+                {
+                  "key": "ch",
+                  "glyph": 112,
+                  "say": [
+                    "phoneme-d4543b4f",
+                    "chuh"
+                  ]
+                },
+                {
+                  "key": "ck",
+                  "glyph": 103,
+                  "say": [
+                    "phoneme-348a3f15",
+                    "kuh"
+                  ]
+                },
+                {
+                  "key": "th",
+                  "glyph": 113,
+                  "say": [
+                    "phoneme-ba49ace7",
+                    "thh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-6bc8b757",
+                "Mess ends with sss. Which two letters say sss?"
+              ],
+              "praise": [
+                "puzzle-success-a3d8e6d1",
+                "Mess ends with sss. Two letters make one sss sound. You found it."
+              ],
+              "answer": "ss",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "ss",
+                  "glyph": 104,
+                  "say": [
+                    "phoneme-bf9661de",
+                    "sss"
+                  ]
+                },
+                {
+                  "key": "sh",
+                  "glyph": 111,
+                  "say": [
+                    "phoneme-0c731a5f",
+                    "shh"
+                  ]
+                },
+                {
+                  "key": "th",
+                  "glyph": 113,
+                  "say": [
+                    "phoneme-ba49ace7",
+                    "thh"
+                  ]
+                },
+                {
+                  "key": "ng",
+                  "glyph": 114,
+                  "say": [
+                    "phoneme-da3fbbe6",
+                    "ngg"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-006d33d9",
+                "Puff ends with fff. Which two letters say fff?"
+              ],
+              "praise": [
+                "puzzle-success-7156a290",
+                "Puff ends with fff. Book one is finished! A new book is opening."
+              ],
+              "answer": "ff",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "v",
+                  "glyph": 108,
+                  "say": [
+                    "phoneme-dbe6cae2",
+                    "vvv"
+                  ]
+                },
+                {
+                  "key": "ff",
+                  "glyph": 105,
+                  "say": [
+                    "phoneme-f6949a8c",
+                    "fff"
+                  ]
+                },
+                {
+                  "key": "th",
+                  "glyph": 113,
+                  "say": [
+                    "phoneme-ba49ace7",
+                    "thh"
+                  ]
+                },
+                {
+                  "key": "sh",
+                  "glyph": 111,
+                  "say": [
+                    "phoneme-0c731a5f",
+                    "shh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-b1ae0fe2",
+                "Book two. Jam begins with juh. Which letter says juh?"
+              ],
+              "praise": [
+                "puzzle-success-4e52da8f",
+                "Juh! Jam begins with juh. You found it."
+              ],
+              "answer": "j",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "ch",
+                  "glyph": 112,
+                  "say": [
+                    "phoneme-d4543b4f",
+                    "chuh"
+                  ]
+                },
+                {
+                  "key": "z",
+                  "glyph": 110,
+                  "say": [
+                    "phoneme-40fa37ec",
+                    "zzz"
+                  ]
+                },
+                {
+                  "key": "s",
+                  "glyph": 135,
+                  "say": [
+                    "phoneme-bf9661de",
+                    "sss"
+                  ]
+                },
+                {
+                  "key": "j",
+                  "glyph": 107,
+                  "say": [
+                    "phoneme-482acf60",
+                    "juh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-67ed0580",
+                "Van begins with vvv. Which letter says vvv?"
+              ],
+              "praise": [
+                "puzzle-success-90e8eeb2",
+                "Vvv! Van begins with vvv. You found it."
+              ],
+              "answer": "v",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "v",
+                  "glyph": 108,
+                  "say": [
+                    "phoneme-dbe6cae2",
+                    "vvv"
+                  ]
+                },
+                {
+                  "key": "f",
+                  "glyph": 136,
+                  "say": [
+                    "phoneme-f6949a8c",
+                    "fff"
+                  ]
+                },
+                {
+                  "key": "w",
+                  "glyph": 137,
+                  "say": [
+                    "phoneme-52b5f606",
+                    "wuh"
+                  ]
+                },
+                {
+                  "key": "b",
+                  "glyph": 101,
+                  "say": [
+                    "puzzle-choice-a44b3377",
+                    "buh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-efe62a25",
+                "Web begins with wuh. Which letter says wuh?"
+              ],
+              "praise": [
+                "puzzle-success-3b5b34d9",
+                "Wuh! Web begins with wuh. You found it."
+              ],
+              "answer": "w",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "r",
+                  "glyph": 130,
+                  "say": [
+                    "phoneme-85781735",
+                    "rrr"
+                  ]
+                },
+                {
+                  "key": "y",
+                  "glyph": 138,
+                  "say": [
+                    "phoneme-8f16126d",
+                    "yuh"
+                  ]
+                },
+                {
+                  "key": "w",
+                  "glyph": 137,
+                  "say": [
+                    "phoneme-52b5f606",
+                    "wuh"
+                  ]
+                },
+                {
+                  "key": "l",
+                  "glyph": 128,
+                  "say": [
+                    "phoneme-e80b2d26",
+                    "lll"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-b61dc1ed",
+                "Yak begins with yuh. Which letter says yuh?"
+              ],
+              "praise": [
+                "puzzle-success-0266e715",
+                "Yuh! Yak begins with yuh. You found it."
+              ],
+              "answer": "y",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "w",
+                  "glyph": 137,
+                  "say": [
+                    "phoneme-52b5f606",
+                    "wuh"
+                  ]
+                },
+                {
+                  "key": "y",
+                  "glyph": 138,
+                  "say": [
+                    "phoneme-8f16126d",
+                    "yuh"
+                  ]
+                },
+                {
+                  "key": "j",
+                  "glyph": 107,
+                  "say": [
+                    "phoneme-482acf60",
+                    "juh"
+                  ]
+                },
+                {
+                  "key": "l",
+                  "glyph": 128,
+                  "say": [
+                    "phoneme-e80b2d26",
+                    "lll"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-369bce74",
+                "Zip begins with zzz. Which letter says zzz?"
+              ],
+              "praise": [
+                "puzzle-success-02732bb6",
+                "Zzz! Zip begins with zzz. You found it."
+              ],
+              "answer": "z",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "s",
+                  "glyph": 135,
+                  "say": [
+                    "phoneme-bf9661de",
+                    "sss"
+                  ]
+                },
+                {
+                  "key": "v",
+                  "glyph": 108,
+                  "say": [
+                    "phoneme-dbe6cae2",
+                    "vvv"
+                  ]
+                },
+                {
+                  "key": "z",
+                  "glyph": 110,
+                  "say": [
+                    "phoneme-40fa37ec",
+                    "zzz"
+                  ]
+                },
+                {
+                  "key": "j",
+                  "glyph": 107,
+                  "say": [
+                    "phoneme-482acf60",
+                    "juh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-8f4c121f",
+                "Chip begins with chuh. Which two letters say chuh?"
+              ],
+              "praise": [
+                "puzzle-success-50528c44",
+                "Chuh! Chip begins with chuh. Two letters, one sound."
+              ],
+              "answer": "ch",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "ch",
+                  "glyph": 112,
+                  "say": [
+                    "phoneme-d4543b4f",
+                    "chuh"
+                  ]
+                },
+                {
+                  "key": "sh",
+                  "glyph": 111,
+                  "say": [
+                    "phoneme-0c731a5f",
+                    "shh"
+                  ]
+                },
+                {
+                  "key": "th",
+                  "glyph": 113,
+                  "say": [
+                    "phoneme-ba49ace7",
+                    "thh"
+                  ]
+                },
+                {
+                  "key": "j",
+                  "glyph": 107,
+                  "say": [
+                    "phoneme-482acf60",
+                    "juh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-00af8fba",
+                "Thin begins with thh. Which two letters say thh?"
+              ],
+              "praise": [
+                "puzzle-success-9226cfed",
+                "Thh! Thin begins with thh. Two letters, one sound."
+              ],
+              "answer": "th",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "f",
+                  "glyph": 136,
+                  "say": [
+                    "phoneme-f6949a8c",
+                    "fff"
+                  ]
+                },
+                {
+                  "key": "th",
+                  "glyph": 113,
+                  "say": [
+                    "phoneme-ba49ace7",
+                    "thh"
+                  ]
+                },
+                {
+                  "key": "s",
+                  "glyph": 135,
+                  "say": [
+                    "phoneme-bf9661de",
+                    "sss"
+                  ]
+                },
+                {
+                  "key": "sh",
+                  "glyph": 111,
+                  "say": [
+                    "phoneme-0c731a5f",
+                    "shh"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-0b2bd3a5",
+                "Ring ends with ngg. Which two letters say ngg?"
+              ],
+              "praise": [
+                "puzzle-success-95e4582e",
+                "Ngg! Ring ends with ngg. Two letters, one sound."
+              ],
+              "answer": "ng",
+              "sign": 102,
+              "choices": [
+                {
+                  "key": "n",
+                  "glyph": 129,
+                  "say": [
+                    "phoneme-7f88bb68",
+                    "nnn"
+                  ]
+                },
+                {
+                  "key": "m",
+                  "glyph": 131,
+                  "say": [
+                    "phoneme-91223fd1",
+                    "mmm"
+                  ]
+                },
+                {
+                  "key": "l",
+                  "glyph": 128,
+                  "say": [
+                    "phoneme-e80b2d26",
+                    "lll"
+                  ]
+                },
+                {
+                  "key": "ng",
+                  "glyph": 114,
+                  "say": [
+                    "phoneme-da3fbbe6",
+                    "ngg"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-3dbdfc50",
+                "A story word! Find the word I."
+              ],
+              "praise": [
+                "puzzle-success-3aeae309",
+                "Yes! You found the word I. Book two is finished! One more book is opening."
+              ],
+              "answer": "I",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "to",
+                  "glyph": 139,
+                  "say": [
+                    "sight-word-4374aaee",
+                    "to"
+                  ]
+                },
+                {
+                  "key": "go",
+                  "glyph": 121,
+                  "say": [
+                    "sight-word-1ec558a6",
+                    "go"
+                  ]
+                },
+                {
+                  "key": "I",
+                  "glyph": 140,
+                  "say": [
+                    "sight-word-042dc451",
+                    "I"
+                  ]
+                },
+                {
+                  "key": "see",
+                  "glyph": 119,
+                  "say": [
+                    "sight-word-3d637fc6",
+                    "see"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-43ce111a",
+                "Book three. A story word! Find the word to."
+              ],
+              "praise": [
+                "puzzle-success-4392138c",
+                "Yes! You found the word to."
+              ],
+              "answer": "to",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "I",
+                  "glyph": 140,
+                  "say": [
+                    "sight-word-042dc451",
+                    "I"
+                  ]
+                },
+                {
+                  "key": "to",
+                  "glyph": 139,
+                  "say": [
+                    "sight-word-4374aaee",
+                    "to"
+                  ]
+                },
+                {
+                  "key": "my",
+                  "glyph": 120,
+                  "say": [
+                    "sight-word-3ece1471",
+                    "my"
+                  ]
+                },
+                {
+                  "key": "you",
+                  "glyph": 118,
+                  "say": [
+                    "sight-word-8af56de6",
+                    "you"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-a456f34d",
+                "Another story word! Find the word go."
+              ],
+              "praise": [
+                "puzzle-success-ddb70efc",
+                "Yes! You found the word go."
+              ],
+              "answer": "go",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "see",
+                  "glyph": 119,
+                  "say": [
+                    "sight-word-3d637fc6",
+                    "see"
+                  ]
+                },
+                {
+                  "key": "the",
+                  "glyph": 116,
+                  "say": [
+                    "sight-word-bbccdf2e",
+                    "the"
+                  ]
+                },
+                {
+                  "key": "and",
+                  "glyph": 117,
+                  "say": [
+                    "sight-word-cffa50a3",
+                    "and"
+                  ]
+                },
+                {
+                  "key": "go",
+                  "glyph": 121,
+                  "say": [
+                    "sight-word-1ec558a6",
+                    "go"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-62c1c7ba",
+                "Another story word! Find the word see."
+              ],
+              "praise": [
+                "puzzle-success-fd82b591",
+                "Yes! You found the word see."
+              ],
+              "answer": "see",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "see",
+                  "glyph": 119,
+                  "say": [
+                    "sight-word-3d637fc6",
+                    "see"
+                  ]
+                },
+                {
+                  "key": "go",
+                  "glyph": 121,
+                  "say": [
+                    "sight-word-1ec558a6",
+                    "go"
+                  ]
+                },
+                {
+                  "key": "my",
+                  "glyph": 120,
+                  "say": [
+                    "sight-word-3ece1471",
+                    "my"
+                  ]
+                },
+                {
+                  "key": "you",
+                  "glyph": 118,
+                  "say": [
+                    "sight-word-8af56de6",
+                    "you"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-95ed462d",
+                "Another story word! Find the word my."
+              ],
+              "praise": [
+                "puzzle-success-9633e13b",
+                "Yes! You found the word my."
+              ],
+              "answer": "my",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "to",
+                  "glyph": 139,
+                  "say": [
+                    "sight-word-4374aaee",
+                    "to"
+                  ]
+                },
+                {
+                  "key": "go",
+                  "glyph": 121,
+                  "say": [
+                    "sight-word-1ec558a6",
+                    "go"
+                  ]
+                },
+                {
+                  "key": "my",
+                  "glyph": 120,
+                  "say": [
+                    "sight-word-3ece1471",
+                    "my"
+                  ]
+                },
+                {
+                  "key": "see",
+                  "glyph": 119,
+                  "say": [
+                    "sight-word-3d637fc6",
+                    "see"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-23b6233e",
+                "Another story word! Find the word you."
+              ],
+              "praise": [
+                "puzzle-success-4184621b",
+                "Yes! You found the word you."
+              ],
+              "answer": "you",
+              "sign": 115,
+              "choices": [
+                {
+                  "key": "the",
+                  "glyph": 116,
+                  "say": [
+                    "sight-word-bbccdf2e",
+                    "the"
+                  ]
+                },
+                {
+                  "key": "you",
+                  "glyph": 118,
+                  "say": [
+                    "sight-word-8af56de6",
+                    "you"
+                  ]
+                },
+                {
+                  "key": "and",
+                  "glyph": 117,
+                  "say": [
+                    "sight-word-cffa50a3",
+                    "and"
+                  ]
+                },
+                {
+                  "key": "my",
+                  "glyph": 120,
+                  "say": [
+                    "sight-word-3ece1471",
+                    "my"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-ddfca797",
+                "Nine fireflies are glowing. How many more make twenty?"
+              ],
+              "praise": [
+                "puzzle-success-9e52020c",
+                "Nine and eleven make twenty. Every firefly is home!"
+              ],
+              "answer": "11",
+              "sign": 141,
+              "choices": [
+                {
+                  "key": "1",
+                  "glyph": 46,
+                  "say": [
+                    "number-word-fe05bcdc",
+                    "one"
+                  ]
+                },
+                {
+                  "key": "9",
+                  "glyph": 142,
+                  "say": [
+                    "number-word-b4ddce18",
+                    "nine"
+                  ]
+                },
+                {
+                  "key": "11",
+                  "glyph": 143,
+                  "say": [
+                    "number-word-cc5a0c50",
+                    "eleven"
+                  ]
+                },
+                {
+                  "key": "19",
+                  "glyph": 52,
+                  "say": [
+                    "number-word-885c39ac",
+                    "nineteen"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-c9796c64",
+                "Fifteen fireflies are glowing. How many more make twenty?"
+              ],
+              "praise": [
+                "puzzle-success-a4d868ac",
+                "Fifteen and five make twenty. The whole frame is glowing!"
+              ],
+              "answer": "5",
+              "sign": 144,
+              "choices": [
+                {
+                  "key": "5",
+                  "glyph": 39,
+                  "say": [
+                    "number-word-4db2c1df",
+                    "five"
+                  ]
+                },
+                {
+                  "key": "10",
+                  "glyph": 56,
+                  "say": [
+                    "number-word-dd356244",
+                    "ten"
+                  ]
+                },
+                {
+                  "key": "15",
+                  "glyph": 57,
+                  "say": [
+                    "number-word-5cf896e6",
+                    "fifteen"
+                  ]
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": [
+                    "number-word-fc955a19",
+                    "twenty"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-e5f15359",
+                "One bundle of ten pebbles, and two more pebbles. How many pebbles altogether?"
+              ],
+              "praise": [
+                "puzzle-success-96010e3f",
+                "One bundle of ten and two more makes twelve. Twelve pebbles!"
+              ],
+              "answer": "12",
+              "sign": 145,
+              "choices": [
+                {
+                  "key": "2",
+                  "glyph": 45,
+                  "say": [
+                    "number-word-ad782ecd",
+                    "two"
+                  ]
+                },
+                {
+                  "key": "10",
+                  "glyph": 56,
+                  "say": [
+                    "number-word-dd356244",
+                    "ten"
+                  ]
+                },
+                {
+                  "key": "12",
+                  "glyph": 146,
+                  "say": [
+                    "number-word-b521f939",
+                    "twelve"
+                  ]
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": [
+                    "number-word-fc955a19",
+                    "twenty"
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": [
+                "puzzle-round-47da655b",
+                "One bundle of ten pebbles, and seven more pebbles. How many pebbles altogether?"
+              ],
+              "praise": [
+                "puzzle-success-4e8af2b4",
+                "One bundle of ten and seven more makes seventeen. Seventeen pebbles!"
+              ],
+              "answer": "17",
+              "sign": 147,
+              "choices": [
+                {
+                  "key": "7",
+                  "glyph": 58,
+                  "say": [
+                    "number-word-a00bbe56",
+                    "seven"
+                  ]
+                },
+                {
+                  "key": "11",
+                  "glyph": 143,
+                  "say": [
+                    "number-word-cc5a0c50",
+                    "eleven"
+                  ]
+                },
+                {
+                  "key": "17",
+                  "glyph": 50,
+                  "say": [
+                    "number-word-c1777d8e",
+                    "seventeen"
+                  ]
+                },
+                {
+                  "key": "20",
+                  "glyph": 53,
+                  "say": [
+                    "number-word-fc955a19",
+                    "twenty"
+                  ]
+                }
+              ]
+            }
+          ],
+          "art": 4
+        }
+      ],
+      "secrets": [
+        {
+          "id": "words-drum",
+          "at": [
+            32,
+            0.46675027579401623,
+            12
+          ],
+          "color": 16761963,
+          "trophy": "drum",
+          "name": "Singing Drum",
+          "reward": 10,
+          "found": [
+            "secret-hidden-f7c6337a",
+            "A Singing Drum! It hums when you tap it twice."
+          ],
+          "gate": null
+        },
+        {
+          "id": "words-feather",
+          "at": [
+            -33,
+            -0.5890824098213346,
+            -9
+          ],
+          "color": 16752324,
+          "trophy": "feather",
+          "name": "Story Feather",
+          "reward": 10,
+          "found": [
+            "secret-hidden-20e18874",
+            "A Story Feather! It tickles when you write with it."
+          ],
+          "gate": null
+        }
+      ]
+    },
+    "cove": {
+      "name": "Pebblecount Cove",
+      "radius": 58,
+      "palette": {
+        "skyTop": 2074592,
+        "skyBottom": 15269880,
+        "fog": 14090230,
+        "grassA": 16771496,
+        "grassB": 15979132,
+        "grassC": 16775122,
+        "edge": 15123596,
+        "trunk": 10254930,
+        "leaf": 4640692,
+        "leafAlt": 9367772,
+        "crystal": 10485744,
+        "accent": 6283456,
+        "sun": 16776174,
+        "ambient": 14090230
+      },
+      "spawn": [
+        0,
+        1.0330943145624847,
+        32
+      ],
+      "center": [
+        0,
+        0.4465048068518688,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend0",
+          "at": [
+            -26,
+            0.8151136579530615,
+            6
+          ],
+          "fact": [
+            "creature-intro-58c3d549",
+            "This is a Pebble Puff. Pebble Puffs stack little stones into towers. Count them with me!"
+          ]
+        },
+        {
+          "id": "Friend1",
+          "at": [
+            24,
+            1.2119427033916923,
+            26
+          ],
+          "fact": [
+            "creature-intro-8ff3cd8d",
+            "This is a Shell Puff. Shell Puffs can hear the sea inside their tummy. Whoosh!"
+          ]
+        },
+        {
+          "id": "Friend2",
+          "at": [
+            4,
+            0.9418246066486626,
+            -20
+          ],
+          "fact": [
+            "creature-intro-6a950aed",
+            "This is a Bubble Puff. Bubble Puffs blow numbers out of bubbles. Pop pop pop!"
+          ]
+        },
+        {
+          "id": "Friend3",
+          "at": [
+            36.4,
+            1.326293136108421,
+            6.4
+          ],
+          "fact": [
+            "creature-intro-de96d91b",
+            "This is a Tidepool Puff. A Tidepool Puff counts the pearls in its shell every night. One, two, three, four!"
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          -21.880249755829986,
+          1.9419217043395194,
+          2.8502522821409166
+        ],
+        [
+          -1.5834980049874552,
+          2.135051783080327,
+          23.313284580447483
+        ],
+        [
+          -34.440013235904296,
+          1.6592658644118152,
+          -2.6798850654855397
+        ],
+        [
+          1.9531555395690816,
+          1.515689177748694,
+          -16.685730575344376
+        ],
+        [
+          -9.810937086393695,
+          1.6401149454120985,
+          -11.44475284688124
+        ],
+        [
+          -41.31869692047348,
+          0.44351945579584523,
+          -12.818055750038473
+        ],
+        [
+          24.757031304953315,
+          2.3792407029305305,
+          -10.539116659924478
+        ],
+        [
+          21.1328436846159,
+          2.470395929081281,
+          13.387224146495937
+        ],
+        [
+          43.11551155850261,
+          1.6162333299269673,
+          -7.911041447084637
+        ],
+        [
+          -16.409172939245778,
+          1.935754974126022,
+          38.97024195949601
+        ],
+        [
+          3.252480135504463,
+          1.452494314303041,
+          6.070966728862588
+        ],
+        [
+          -3.015154817662726,
+          1.537306745472829,
+          44.56500631226512
+        ],
+        [
+          24.126877026120177,
+          2.220553299858399,
+          35.380126331341984
+        ],
+        [
+          20.560001881730265,
+          1.971145780184211,
+          -17.40269878995958
+        ],
+        [
+          25.929666792517022,
+          2.2135112466450457,
+          25.943797793858995
+        ],
+        [
+          11.238689528347797,
+          2.2304458503617894,
+          34.46239886404353
+        ],
+        [
+          -14.708670438195007,
+          1.5887325331793385,
+          41.85254141642465
+        ],
+        [
+          -1.9841783206822952,
+          2.1157122439269362,
+          -18.66576380442348
+        ],
+        [
+          -28.179190945469095,
+          1.6516498281939929,
+          25.64746843738742
+        ],
+        [
+          43.210815724759314,
+          1.6878296811512317,
+          -5.861505834368949
+        ],
+        [
+          33.26847804763588,
+          2.429955288519458,
+          -7.645022164833325
+        ],
+        [
+          -2.2697817679249876,
+          1.461035591137384,
+          -4.30264803985256
+        ],
+        [
+          -21.265782752502407,
+          1.5009984745595435,
+          -33.791654589353165
+        ],
+        [
+          2.102063918605862,
+          1.8228001848665614,
+          -33.43637211142452
+        ],
+        [
+          -34.55233328651823,
+          1.4757147518166576,
+          -7.659326287472741
+        ],
+        [
+          -39.30622109797034,
+          1.5427815149014237,
+          -3.414396868966953
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "crystal",
+          "gather": false,
+          "regrow": 18,
+          "effect": [
+            "curio-line-01f23799",
+            "That crystal rang like a tiny bell. I wonder what the others sing."
+          ],
+          "regrowth": [
+            "call-site-946d4a2b",
+            "The crystal is humming to itself."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "stone",
+          "gather": false,
+          "regrow": 0,
+          "effect": [
+            "call-site-8cae8224",
+            "A seashell is a home the sea left behind."
+          ],
+          "regrowth": []
+        },
+        {
+          "model": "Curio2",
+          "kind": "mote",
+          "gather": true,
+          "regrow": 26,
+          "effect": [
+            "curio-line-00a7beae",
+            "Glow motes! They settled into a tiny lantern."
+          ],
+          "regrowth": [
+            "call-site-0df731ac",
+            "The motes are already gathering again."
+          ]
+        }
+      ],
+      "portals": [
+        {
+          "to": "meadow",
+          "at": [
+            0,
+            0.45570274789957255,
+            46
+          ],
+          "yaw": 3.141592653589793,
+          "title": "Sunbeam Meadow",
+          "color": 16765286,
+          "needs": ""
+        }
+      ],
+      "stations": [
+        {
+          "id": "cove-count",
+          "subject": "Counting",
+          "kind": "pick",
+          "at": [
+            -17,
+            0.8609584753472657,
+            16
+          ],
+          "yaw": 2.32590073027357,
+          "sign": 148,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 40
+            },
+            {
+              "key": "5",
+              "glyph": 39
+            },
+            {
+              "key": "6",
+              "glyph": 41
+            }
+          ],
+          "answers": [
+            "5"
+          ],
+          "prompt": [
+            "station-prompt-36e16f3e",
+            "Count the ladybugs! Then zap the number that tells how many there are."
+          ],
+          "hint": [
+            "station-hint-62b67559",
+            "Count with me. One, two, three, four, five ladybugs. Zap the number five!"
+          ]
+        },
+        {
+          "id": "cove-add",
+          "subject": "Adding",
+          "kind": "pick",
+          "at": [
+            16,
+            0.9210829687480903,
+            14
+          ],
+          "yaw": -2.289626326416521,
+          "sign": 38,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 40
+            },
+            {
+              "key": "5",
+              "glyph": 39
+            },
+            {
+              "key": "6",
+              "glyph": 41
+            }
+          ],
+          "answers": [
+            "5"
+          ],
+          "prompt": [
+            "station-prompt-662713c7",
+            "Two berries here, and three more berries there. How many berries all together?"
+          ],
+          "hint": [
+            "station-hint-ac86679e",
+            "Count every berry. One, two, three, four, five berries! Zap five."
+          ]
+        },
+        {
+          "id": "cove-take",
+          "subject": "Taking away",
+          "kind": "pick",
+          "at": [
+            -2,
+            0.47507697211743616,
+            -9
+          ],
+          "yaw": 0.21866894587394195,
+          "sign": 149,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "2",
+              "glyph": 45
+            },
+            {
+              "key": "3",
+              "glyph": 47
+            },
+            {
+              "key": "4",
+              "glyph": 40
+            }
+          ],
+          "answers": [
+            "3"
+          ],
+          "prompt": [
+            "station-prompt-1bc86740",
+            "Five apples. Two roll away. How many apples are left?"
+          ],
+          "hint": [
+            "station-hint-85969c28",
+            "Five apples, take two away. One, two, three apples left. Zap three!"
+          ]
+        },
+        {
+          "id": "cove-match",
+          "subject": "Numbers and groups",
+          "kind": "pick",
+          "at": [
+            22,
+            0.7495368379493222,
+            -21
+          ],
+          "yaw": -0.8086497862079113,
+          "sign": 39,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "3",
+              "glyph": 150
+            },
+            {
+              "key": "5",
+              "glyph": 151
+            },
+            {
+              "key": "7",
+              "glyph": 152
+            }
+          ],
+          "answers": [
+            "5"
+          ],
+          "prompt": [
+            "station-prompt-ffc39004",
+            "This sign says five. Zap the group with five fish!"
+          ],
+          "hint": [
+            "station-hint-903953ca",
+            "Count each group. One, two, three, four, five. Zap the group of five fish!"
+          ]
+        },
+        {
+          "id": "cove-more",
+          "subject": "Comparing",
+          "kind": "pick",
+          "at": [
+            -22,
+            0.8520536335206631,
+            -23
+          ],
+          "yaw": 0.7631795980707292,
+          "sign": 42,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "7",
+              "glyph": 153
+            },
+            {
+              "key": "3",
+              "glyph": 154
+            }
+          ],
+          "answers": [
+            "7"
+          ],
+          "prompt": [
+            "station-prompt-89de0b6f",
+            "Which group has more crabs? Zap the group with more!"
+          ],
+          "hint": [
+            "station-hint-11e658fe",
+            "Count both groups. Seven is more than three. Zap the group of seven crabs!"
+          ]
+        },
+        {
+          "id": "cove-memory",
+          "subject": "Picture memory",
+          "kind": "memory",
+          "at": [
+            0,
+            0.8075481921305496,
+            -34
+          ],
+          "yaw": 0,
+          "sign": 66,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "turtle",
+              "glyph": 155
+            },
+            {
+              "key": "crab",
+              "glyph": 156
+            },
+            {
+              "key": "fish",
+              "glyph": 157
+            },
+            {
+              "key": "butterfly",
+              "glyph": 85
+            }
+          ],
+          "answers": [
+            "turtle",
+            "fish",
+            "crab"
+          ],
+          "prompt": [
+            "station-prompt-8758fb25",
+            "Watch the sea friends light up, then copy them in the same order!"
+          ],
+          "hint": [
+            "station-hint-d4b753ed",
+            "Watch again! Then zap the same sea friends, in order."
+          ]
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "cove-pebbles",
+          "subject": "The Great Shell",
+          "kind": "pick",
+          "mechanism": "add",
+          "at": [
+            27.282213502715255,
+            1.2372700773255072,
+            5.11541503175911
+          ],
+          "yaw": -1.7561442767905915,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "4",
+              "glyph": 40,
+              "say": []
+            },
+            {
+              "key": "5",
+              "glyph": 39,
+              "say": []
+            },
+            {
+              "key": "6",
+              "glyph": 41,
+              "say": []
+            }
+          ],
+          "answers": [
+            "5"
+          ],
+          "prompt": [
+            "puzzle-instruction-56b37f68",
+            "Three pebbles sit on the round rock, and two more on the flat rock. How many pebbles altogether? Zap the stone with your answer."
+          ],
+          "hint": [
+            "puzzle-hint-9b2aae62",
+            "Count every pebble: one, two, three, four, five. Five pebbles! Zap the stone with five."
+          ],
+          "success": [
+            "puzzle-success-a115d092",
+            "Five pebbles! The great shell heard you and creaked open. A little tidepool is waiting inside."
+          ],
+          "wrong": [
+            "puzzle-wrong-18e3811c",
+            "Not that one yet. Count every pebble, on both rocks, then try again."
+          ],
+          "reward": 8,
+          "art": 0
+        },
+        {
+          "id": "cove-tide",
+          "subject": "The Whispering Tide Pool",
+          "kind": "sequence",
+          "mechanism": "tide-pool",
+          "at": [
+            -10.40246343487134,
+            0.9328890089740456,
+            -29.47364639880213
+          ],
+          "yaw": 0.3392926144540447,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "f",
+              "glyph": 158,
+              "say": []
+            },
+            {
+              "key": "i",
+              "glyph": 140,
+              "say": []
+            },
+            {
+              "key": "sh",
+              "glyph": 159,
+              "say": []
+            },
+            {
+              "key": "p",
+              "glyph": 33,
+              "say": []
+            }
+          ],
+          "answers": [
+            "f",
+            "i",
+            "sh"
+          ],
+          "prompt": [
+            "puzzle-instruction-6a7ec471",
+            "This tide pool is fast asleep. Listen: fff... ih... shh. Three sounds make fish! Zap the shells in that order and the pool will wake up."
+          ],
+          "hint": [
+            "puzzle-hint-ff371e0f",
+            "Fff... ih... shh. That is fish! Zap the shell that says fff first, then ih, then shh."
+          ],
+          "success": [
+            "puzzle-success-2ddb02bf",
+            "Fff... ih... shh... fish! The tide pool woke up with a splash, and a little fish came home. Watch it swim!"
+          ],
+          "wrong": [
+            "puzzle-wrong-bd93386f",
+            "That sound is not next. Listen again: fff... ih... shh. Try the first sound, fff."
+          ],
+          "reward": 8,
+          "art": 1
+        }
+      ],
+      "secrets": [
+        {
+          "id": "cove-shell",
+          "at": [
+            34,
+            1.0373527124233974,
+            -6
+          ],
+          "color": 16766640,
+          "trophy": "shell",
+          "name": "Whisper Shell",
+          "reward": 10,
+          "found": [
+            "secret-hidden-7f8b36f3",
+            "A Whisper Shell! Hold it up and you can hear the waves."
+          ],
+          "gate": null
+        },
+        {
+          "id": "cove-spyglass",
+          "at": [
+            -32,
+            0.5758852103603342,
+            11
+          ],
+          "color": 9431295,
+          "trophy": "spyglass",
+          "name": "Little Spyglass",
+          "reward": 10,
+          "found": [
+            "secret-hidden-55bcd82a",
+            "A Little Spyglass! Now I can see the whole Hollow."
+          ],
+          "gate": null
+        }
+      ]
+    },
+    "hollow": {
+      "name": "Lantern Hollow",
+      "radius": 46,
+      "palette": {
+        "skyTop": 2828902,
+        "skyBottom": 10127064,
+        "fog": 7101614,
+        "grassA": 6277030,
+        "grassB": 4168851,
+        "grassC": 9429698,
+        "edge": 3813736,
+        "trunk": 7163776,
+        "leaf": 5551002,
+        "leafAlt": 8838336,
+        "crystal": 16765066,
+        "accent": 16758891,
+        "sun": 16771010,
+        "ambient": 10851558
+      },
+      "spawn": [
+        0,
+        -1.663897835429004,
+        31
+      ],
+      "center": [
+        0,
+        -0.3348650021801792,
+        0
+      ],
+      "friends": [
+        {
+          "id": "Friend0",
+          "at": [
+            -15,
+            -0.5312178479669524,
+            -4
+          ],
+          "fact": [
+            "creature-intro-228580c0",
+            "This is a Lantern Moth. A Lantern Moth carries a little light in its fluff, so it never gets lost."
+          ]
+        },
+        {
+          "id": "Friend1",
+          "at": [
+            16,
+            -1.2116812383115723,
+            13
+          ],
+          "fact": [
+            "creature-intro-23a70c56",
+            "This is a Dewdrop Puff. Dewdrop Puffs sip the evening fog through their fur. Slurp!"
+          ]
+        }
+      ],
+      "sparkles": [
+        [
+          -6.83594922747202,
+          -0.44831637817200276,
+          -29.997850023821396
+        ],
+        [
+          -21.847534558858175,
+          0.3231229986852895,
+          22.567849556078766
+        ],
+        [
+          -16.245693231111733,
+          0.8043180630186145,
+          -10.241375446548583
+        ],
+        [
+          -15.03963560960195,
+          0.19964475330282827,
+          -24.27681291212588
+        ],
+        [
+          -22.126235205680757,
+          0.2413558145670589,
+          3.3554097289915306
+        ],
+        [
+          3.51269889739095,
+          -0.07342068289979087,
+          -20.69250289954916
+        ],
+        [
+          25.787551735223353,
+          -0.21407514532745975,
+          -13.907690744802968
+        ],
+        [
+          -26.271586448576457,
+          0.2585770076709478,
+          -8.10152681204672
+        ],
+        [
+          15.88894615659008,
+          -0.12912831769944888,
+          7.241673270039871
+        ],
+        [
+          5.985389455343632,
+          0.03566764527272537,
+          -29.829276745104515
+        ],
+        [
+          18.416364550509535,
+          0.03819914219025611,
+          -28.389351928416747
+        ],
+        [
+          9.248286279568704,
+          0.42780609885445664,
+          -15.929082635156513
+        ],
+        [
+          -27.319078512522758,
+          0.06339800346742575,
+          -12.754612034685266
+        ],
+        [
+          -16.379159680554228,
+          -0.07891507105852913,
+          12.497087271244773
+        ],
+        [
+          4.591137998413914,
+          1.0282969837452196,
+          -0.6700388325733728
+        ],
+        [
+          -7.422747461029969,
+          0.5019585063893892,
+          -14.947890808068331
+        ],
+        [
+          23.149928881733736,
+          -0.13178709405012623,
+          25.7449844540446
+        ],
+        [
+          -13.145863212446011,
+          0.15527481676995625,
+          -21.746578625684364
+        ]
+      ],
+      "curios": [
+        {
+          "model": "Curio0",
+          "kind": "petal",
+          "gather": true,
+          "regrow": 20,
+          "effect": [
+            "curio-line-ed2a859e",
+            "Petal confetti! A whole posy came out of the Leafwhisk."
+          ],
+          "regrowth": [
+            "call-site-a86850ca",
+            "The flowers are already nodding back."
+          ]
+        },
+        {
+          "model": "Curio1",
+          "kind": "dust",
+          "gather": true,
+          "regrow": 24,
+          "effect": [
+            "curio-line-effb9db8",
+            "Sunny dust! It smells like warm stone."
+          ],
+          "regrowth": [
+            "call-site-ed0feef3",
+            "Fresh dust is already drifting up."
+          ]
+        },
+        {
+          "model": "Curio2",
+          "kind": "mote",
+          "gather": true,
+          "regrow": 26,
+          "effect": [
+            "curio-line-00a7beae",
+            "Glow motes! They settled into a tiny lantern."
+          ],
+          "regrowth": [
+            "call-site-0df731ac",
+            "The motes are already gathering again."
+          ]
+        },
+        {
+          "model": "Curio3",
+          "kind": "crystal",
+          "gather": false,
+          "regrow": 18,
+          "effect": [
+            "curio-line-01f23799",
+            "That crystal rang like a tiny bell. I wonder what the others sing."
+          ],
+          "regrowth": [
+            "call-site-946d4a2b",
+            "The crystal is humming to itself."
+          ]
+        }
+      ],
+      "portals": [
+        {
+          "to": "meadow",
+          "at": [
+            0,
+            -1.579417977058468,
+            -36
+          ],
+          "yaw": 0,
+          "title": "Sunbeam Meadow",
+          "color": 16765286,
+          "needs": ""
+        }
+      ],
+      "stations": [],
+      "puzzles": [
+        {
+          "id": "hollow-moon",
+          "subject": "The Moonword",
+          "kind": "pick",
+          "mechanism": "word",
+          "at": [
+            -14.960458606765139,
+            -1.412627724441601,
+            18.28500496382406
+          ],
+          "yaw": 2.4558631426835067,
+          "sign": 26,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "moon",
+              "glyph": 160,
+              "say": []
+            },
+            {
+              "key": "moth",
+              "glyph": 161,
+              "say": []
+            },
+            {
+              "key": "moss",
+              "glyph": 27,
+              "say": []
+            }
+          ],
+          "answers": [
+            "moon"
+          ],
+          "prompt": [
+            "puzzle-instruction-93bfde78",
+            "A word is carved on the moonstone: mmm... ooo... nnn. Moon. Zap the stone that says moon, and the moth curtain will lift."
+          ],
+          "hint": [
+            "puzzle-hint-82442cc9",
+            "Sound it out with me: mmm... ooo... nnn... moon! Zap the stone that says moon."
+          ],
+          "success": [
+            "puzzle-success-bd1ef153",
+            "Moon! The moth curtain shivered and lifted. A little moon garden is open."
+          ],
+          "wrong": [
+            "puzzle-wrong-45bdd549",
+            "Almost. Listen again: mmm... ooo... nnn... moon."
+          ],
+          "reward": 8,
+          "art": 0
+        }
+      ],
+      "secrets": [
+        {
+          "id": "hollow-lantern",
+          "at": [
+            -26,
+            -0.8075155913795503,
+            -18
+          ],
+          "color": 16767392,
+          "trophy": "lamp",
+          "name": "Moon Moth Lantern",
+          "reward": 12,
+          "found": [
+            "loot-line-0f555435",
+            "A Moon Moth Lantern! A moth has been keeping it warm in this quiet corner."
+          ],
+          "gate": null
+        },
+        {
+          "id": "hollow-music",
+          "at": [
+            24,
+            -1.2912717218829333,
+            4
+          ],
+          "color": 11071712,
+          "trophy": "moth",
+          "name": "Ferny Music Box",
+          "reward": 12,
+          "found": [
+            "loot-line-40ed15be",
+            "A Ferny Music Box! It plays a tiny song for the moths."
+          ],
+          "gate": {
+            "id": "hollow-ferns",
+            "kind": "drift",
+            "at": [
+              22.2,
+              -1.2483984915048028,
+              2.5
+            ],
+            "teach": [
+              "hollow-gate-b5016690",
+              "Sleepy ferns are holding this hollow shut. Hold the Leafwhisk and sip them away."
+            ],
+            "open": [
+              "hollow-gate-52990ce4",
+              "The ferns curled away! Something is humming inside."
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "lines": {
+    "arches": [
+      "meadow-arch",
+      "Choose a glowing arch. Each one leads somewhere new."
+    ],
+    "explore": [
+      "call-site-33a3f8f5",
+      "Explore this island. Find a glowing sign, listen to Pip, and zap your answer."
+    ],
+    "watch": [
+      "pattern-watch",
+      "Watch the order, then copy it. One, two, three. Ready?"
+    ],
+    "copy": [
+      "pattern-again",
+      "Now you! Same order!"
+    ],
+    "retry": [
+      "encourage-eda25cda",
+      "Almost! Try once more."
+    ],
+    "praise": [
+      "praise-47aa2927",
+      "You did it!"
+    ],
+    "collect": [
+      "call-site-ffb14752",
+      "You solved every sign here! A Starberry is waiting in the middle of the island. Follow the beam of light!"
+    ],
+    "found": [
+      "praise-starberry",
+      "You found a Starberry! Beautiful work!"
+    ],
+    "home": [
+      "call-site-05b38371",
+      "You found this island’s Starberry. Walk back through the glowing arch to the meadow, or stay and explore."
+    ],
+    "wake": [
+      "tree-all",
+      "You found all five Starberries! Bring them to the Star Tree in the meadow!"
+    ],
+    "ending": [
+      "line-e236523d",
+      "You did it! The Star Tree is awake, and every light in the hollow is singing."
+    ],
+    "bolt": [
+      "call-site-73fe2768",
+      "The Starbolt. Zap a sign, a friend or a crystal."
+    ],
+    "whisk": [
+      "call-site-648cb2db",
+      "The Leafwhisk! Hold zap near leaves and they will swirl right up."
+    ],
+    "hollow": [
+      "hollow-welcome",
+      "This is Lantern Hollow. Everything here is made of quiet light."
+    ],
+    "sleepy": [
+      "hollow-asleep-48924b1c",
+      "This arch is fast asleep. A wish for the arbor might wake it."
+    ],
+    "awake": [
+      "hollow-wake-d80587aa",
+      "The sleepy arch is awake! Follow the lanterns to Lantern Hollow."
+    ],
+    "thanks": [
+      "line-08178097",
+      "Thank you, explorer. The meadow will remember you forever."
+    ]
+  },
+  "garden": {
+    "at": [
+      -10.5,
+      -0.733291144694721,
+      14
+    ],
+    "yaw": 0.4228539261329407,
+    "gifts": {
+      "petal": {
+        "filled": [
+          [
+            "gift-line-fe6641b5",
+            "A posy for my garden! It smells like the grove."
+          ],
+          [
+            "gift-line-7111fc66",
+            "Another posy — a butterfly came to see."
+          ],
+          [
+            "gift-line-27c233ff",
+            "The last posy! My little bed is a flower cloud."
+          ]
+        ],
+        "empty": [
+          "gift-empty-fd49f7b9",
+          "The posy bed wants petals. The grove grows windflowers the Leafwhisk can gather."
+        ],
+        "full": [
+          "gift-full-ac4bbac3",
+          "My flower bed is bursting already! Keep that posy for another day."
+        ],
+        "gathered": [
+          "basket-hint-804bc3d6",
+          "A petal posy for my basket! Take it to my garden on the meadow path."
+        ]
+      },
+      "dust": {
+        "filled": [
+          [
+            "gift-line-f706a67f",
+            "A sun puff! The bowl is warm now."
+          ],
+          [
+            "gift-line-0d83120a",
+            "More sunshine — the coals are glowing."
+          ],
+          [
+            "gift-line-51adace2",
+            "The bowl is full of summer. I could nap here."
+          ]
+        ],
+        "empty": [
+          "gift-empty-4d8c32c5",
+          "The sun bowl wants a sun puff. The falls and the peaks have dusty vents to whisk."
+        ],
+        "full": [
+          "gift-full-7a42e940",
+          "The sun bowl is full of summer. Save that puff for later."
+        ],
+        "gathered": [
+          "basket-hint-d39b8f2b",
+          "A warm sun puff! My garden bowl would love that."
+        ]
+      },
+      "mote": {
+        "filled": [
+          [
+            "gift-line-484552d6",
+            "A lantern for my post! It glows like the cove."
+          ],
+          [
+            "gift-line-45fd0e64",
+            "Two lanterns — I can see the whole path."
+          ],
+          [
+            "gift-line-152716ca",
+            "Three lanterns! My garden is a little constellation."
+          ]
+        ],
+        "empty": [
+          "gift-empty-e3b3817b",
+          "The lantern post wants a glow lantern. The words cliffs and the cove have mote perches."
+        ],
+        "full": [
+          "gift-full-b3cd8cfe",
+          "Every hook on my post has a lantern. That one can stay in your basket."
+        ],
+        "gathered": [
+          "basket-hint-cea686cd",
+          "A glowing mote lantern! My garden post has room for it."
+        ]
+      }
+    },
+    "arbor": [
+      [
+        "arbor-line-7f5f0a20",
+        "A light for the arbor! It has been waiting for someone to fill it."
+      ],
+      [
+        "arbor-line-1390f38b",
+        "Two little lights. The arbor is waking up."
+      ],
+      [
+        "arbor-line-a3a6916c",
+        "Halfway! I can hear the arbor humming."
+      ],
+      [
+        "arbor-line-aec7eba5",
+        "Four lights! The moths are watching from the trees."
+      ],
+      [
+        "arbor-line-d5884ba9",
+        "One more light and the whole arbor will be glowing."
+      ],
+      [
+        "arbor-line-835f5a82",
+        "The Moon Arbor is awake! A moon moth has come to live with us."
+      ]
+    ],
+    "full": [
+      "call-site-e20144cd",
+      "My garden is full! Look at the bare arbor behind it — one more gift and it will wake."
+    ],
+    "empty": [
+      "arbor-empty-8c6ddc8f",
+      "The arbor loves any bundle — a posy, a sun puff or a mote lantern. Gather one and come back."
+    ],
+    "phases": [
+      {
+        "line": [
+          "moon-line-f4a8eb0c",
+          "The moon is full and round. That is my favourite shape!"
+        ],
+        "glow": 16773060,
+        "angle": 0
+      },
+      {
+        "line": [
+          "moon-line-b0e76652",
+          "The moon is getting smaller. It still smiles, mind you."
+        ],
+        "glow": 16767375,
+        "angle": 0.9
+      },
+      {
+        "line": [
+          "moon-line-ca4b0984",
+          "A half moon! Look, it is exactly half asleep."
+        ],
+        "glow": 16757854,
+        "angle": 1.5708
+      },
+      {
+        "line": [
+          "moon-line-b8ef8966",
+          "A crescent moon - a little rose-gold boat above my garden."
+        ],
+        "glow": 16751226,
+        "angle": 1.95
+      },
+      {
+        "line": [
+          "moon-line-12777c9a",
+          "The moon has gone dark. It is only hiding - the lanterns will keep us cosy."
+        ],
+        "glow": 10475775,
+        "angle": 3.05
+      }
+    ]
+  },
+  "sun_clock": {
+    "id": "meadow-sundial",
+    "at": [
+      -26,
+      -0.7533842785334596,
+      32
+    ],
+    "yaw": 1.6475682180646747,
+    "terrace": [
+      -33,
+      -1.2996425109916856,
+      36.7
+    ],
+    "prompt": [
+      "puzzle-instruction-5feddfa0",
+      "This is the Sun Clock. Three suns are carved around it: sunrise, midday and sunset. Hold your spark on the golden handle and turn the shadow to the sun I name."
+    ],
+    "hint": [
+      "puzzle-hint-7ccaf8e1",
+      "Hold your spark on the golden handle. Turn the shadow until it points at the sun I named. Take all the time you like."
+    ],
+    "wrong": [
+      "puzzle-wrong-1d25ca34",
+      "The shadow is still between the suns. Turn it a little more. Nothing is lost."
+    ],
+    "success": [
+      "puzzle-success-9687d811",
+      "You set the whole day! The sun gate is opening. A sunlit terrace is waiting."
+    ],
+    "replay": [
+      "puzzle-replay-8e41795d",
+      "The Sun Clock is ready again. Sunrise, midday, sunset: turn the shadow to each sun."
+    ],
+    "replay_success": [
+      "puzzle-success-2b81073b",
+      "The whole day again! The Sun Clock is smiling."
+    ],
+    "discovery": [
+      "sunstone-discovery-ad0d1102",
+      "The Sunstone! It is warm from a whole day of sunshine, and it remembers every sunrise."
+    ],
+    "sun": 0,
+    "rounds": [
+      {
+        "angle": -0.86,
+        "color": 16761963,
+        "ask": [
+          "puzzle-round-5a24fd2e",
+          "Sunrise. The sun is low and the world is waking up. Turn the shadow to the sunrise sun."
+        ],
+        "hint": [
+          "puzzle-hint-16a16116",
+          "Turn the shadow to the sun low on the left. That is sunrise."
+        ],
+        "success": [
+          "puzzle-success-1f14e7c8",
+          "Sunrise! The shadow found the low morning sun."
+        ]
+      },
+      {
+        "angle": 0,
+        "color": 16769162,
+        "ask": [
+          "puzzle-round-42f85656",
+          "Midday. The sun is high overhead. Turn the shadow to the midday sun."
+        ],
+        "hint": [
+          "puzzle-hint-4974e530",
+          "Turn the shadow straight up to the sun at the top. That is midday."
+        ],
+        "success": [
+          "puzzle-success-a627692d",
+          "Midday! The shadow found the sun high in the sky."
+        ]
+      },
+      {
+        "angle": 0.86,
+        "color": 16751222,
+        "ask": [
+          "puzzle-round-299228e4",
+          "Sunset. The sun is low and the sky is turning gold. Turn the shadow to the sunset sun."
+        ],
+        "hint": [
+          "puzzle-hint-da4f19aa",
+          "Turn the shadow to the sun low on the right. That is sunset."
+        ],
+        "success": [
+          "puzzle-success-30ab2d84",
+          "Sunset! The shadow found the sun sinking behind the hills."
+        ]
+      }
+    ]
+  },
+  "sky_writer": {
+    "id": "peaks-trace",
+    "at": [
+      -20,
+      -0.435128263529296,
+      -10
+    ],
+    "yaw": 1.1071487177940904,
+    "prompt": [
+      "puzzle-instruction-3146f3b1",
+      "This is the Sky Writer. Watch the star draw a capital L. Start at the top, straight down, then across to the right. Copy it with your spark."
+    ],
+    "complete": [
+      "puzzle-success-823ae301",
+      "A capital L and a capital T, shining in the sky! The Sky Writer lit the whole shelf."
+    ],
+    "rounds": [
+      {
+        "name": "capital L",
+        "intro": [
+          "puzzle-round-331f8b89",
+          "Capital L. Start at the glowing star at the top. Straight down, then across to the right."
+        ],
+        "turn": [
+          "puzzle-round-1aeb2a89",
+          "Your turn. Start at the star at the top. Straight down, then across to the right."
+        ],
+        "hint": [
+          "puzzle-hint-2de21326",
+          "Start at the glowing star at the top. Draw straight down, then across to the right."
+        ],
+        "praise": [
+          "puzzle-success-c06367ed",
+          "A capital L! Straight down, then across. Beautiful."
+        ],
+        "strokes": [
+          [
+            [
+              -0.5,
+              0.72
+            ],
+            [
+              -0.5,
+              -0.62
+            ]
+          ],
+          [
+            [
+              -0.5,
+              -0.62
+            ],
+            [
+              0.55,
+              -0.62
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "capital T",
+        "intro": [
+          "puzzle-round-a654d489",
+          "Capital T. Across the top first, then straight down the middle."
+        ],
+        "turn": [
+          "puzzle-round-13786765",
+          "Your turn. Across the top first, then down the middle."
+        ],
+        "hint": [
+          "puzzle-hint-e0cc174e",
+          "Start at the glowing star at the top left. Across the top first, then straight down the middle."
+        ],
+        "praise": [
+          "puzzle-success-1c813295",
+          "A capital T! Across the top, then down the middle. You wrote it yourself."
+        ],
+        "strokes": [
+          [
+            [
+              -0.55,
+              0.64
+            ],
+            [
+              0.55,
+              0.64
+            ]
+          ],
+          [
+            [
+              0,
+              0.64
+            ],
+            [
+              0,
+              -0.7
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

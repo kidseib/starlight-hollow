@@ -1,0 +1,295 @@
+class_name LessonStation
+extends Node3D
+
+signal narrated(line: Array)
+signal completed(lesson: LessonStation)
+signal page_turned(id: String, page: int)
+
+var definition: Dictionary
+var catalog: AdventureContent
+var accent: Color
+var solved := false
+var prompted := false
+var progress := 0
+var misses := 0
+var targets: Array[ZapTarget] = []
+var tiles: Array[MeshInstance3D] = []
+var icons: Array[Sprite3D] = []
+var markers: Array[MeshInstance3D] = []
+var beacon: MeshInstance3D
+var idle_surface: Material
+var bright_surface: Material
+var time := 0.0
+var show_step := -1
+var wait := 0.0
+var watching := false
+var feedback := 0.0
+var sign_icon: Sprite3D
+var page := 0
+var round_ask: Array = []
+var choices: Array
+var answers: Array
+var section := 0
+var beat_player: AudioStreamPlayer3D
+var beat_audio := {}
+
+
+func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0) -> void:
+	definition = data
+	catalog = content
+	accent = color
+	solved = finished
+	page = saved_page
+	choices = definition.choices
+	answers = definition.answers
+	if definition.kind == "pages":
+		choices = definition.rounds[page].choices
+		answers = [definition.rounds[page].answer]
+	position = AdventureContent.vec(data.at)
+	rotation.y = data.yaw
+
+
+func _ready() -> void:
+	var marble := Scenery.material(Color("#b4abd2"))
+	var ink := Scenery.material(Color("#3c405c"))
+	idle_surface = Scenery.material(accent, 0.2)
+	bright_surface = Scenery.material(Color("#ffe397"), 0.8)
+	Scenery.column(self, 2.48, 0.22, Vector3(0, 0.09, 0), ink)
+	Scenery.column(self, 2.31, 0.1, Vector3(0, 0.23, 0), marble)
+	Scenery.ring(self, 2.25, 0.08, Vector3(0, 0.28, 0), idle_surface)
+	var center := ZapTarget.new(Vector3(1.65, 1.6, 0.8))
+	add_child(center)
+	center.position = Vector3(0, 3.24, 0)
+	center.zapped.connect(replay)
+	Scenery.orb(center, 0.79, Vector3.ZERO, ink).scale.z = 0.33
+	sign_icon = Scenery.picture(center, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.29))
+	var glyph_mesh := PrismMesh.new()
+	glyph_mesh.size = Vector3(0.62, 0.51, 0.19)
+	beacon = Scenery.place(self, glyph_mesh, Vector3(0, 4.68, 0), bright_surface)
+	beacon.rotation.z = PI
+	var count: int = choices.size()
+	if definition.kind == "pages":
+		for item: Dictionary in definition.rounds:
+			count = maxi(count, item.choices.size())
+	for i in count:
+		var at := Vector3((i - (count - 1) * 0.5) * 1.51, 1.44, 0.77)
+		var target := ZapTarget.new(Vector3(1.44, 1.36, 1.10))
+		add_child(target)
+		target.position = at
+		target.zapped.connect(select.bind(i))
+		targets.append(target)
+		Scenery.column(self, 0.115, 0.86, Vector3(at.x, 0.65, at.z), marble, 8)
+		tiles.append(Scenery.orb(target, 0.72, Vector3.ZERO, idle_surface))
+		tiles.back().scale.z = 0.52
+		Scenery.orb(target, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
+		icons.append(Scenery.picture(target, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.24, Vector3(0, 0, 0.39)))
+	for i in definition.pattern.size():
+		Scenery.picture(self, catalog.glyph(definition.pattern[i]), 0.84,
+			Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.89, 2.58, 0.73))
+	if definition.kind in ["sequence", "memory", "rhythm"]:
+		for i in definition.answers.size():
+			var x: float = (i - (definition.answers.size() - 1) * 0.5) * 0.42
+			markers.append(Scenery.orb(self, 0.12, Vector3(x, 2.35, 0.91), ink))
+	if definition.kind == "pages":
+		_set_page()
+	if definition.kind == "rhythm":
+		beat_player = AudioStreamPlayer3D.new()
+		add_child(beat_player)
+		beat_player.unit_size = 6
+		beat_audio = {"clap": _beat_tone(183.0, 0.20, 0.84), "stomp": _beat_tone(64.0, 0.27, 0.28),
+			"tap": _beat_tone(710.0, 0.12, 0.45)}
+	if solved:
+		_finish_visuals()
+
+
+func approach() -> void:
+	if not prompted and not solved:
+		replay()
+
+
+func replay() -> void:
+	if solved:
+		narrated.emit(definition.get("success", catalog.lines.praise))
+		return
+	var first := not prompted
+	prompted = true
+	if definition.kind == "pages":
+		var ask: Array = definition.rounds[page].ask
+		if first and page == 0:
+			_queue_line(definition.prompt, ask)
+		else:
+			_queue_line([], ask)
+		return
+	if definition.kind == "rhythm":
+		var cue: Array = definition.rounds[section].ask
+		watching = true
+		show_step = -1
+		if first:
+			_queue_line(definition.prompt, cue)
+		else:
+			_queue_line([], cue)
+		return
+	narrated.emit(definition.prompt)
+	if definition.kind == "memory":
+		watching = true
+		show_step = -1
+		wait = catalog.clip(definition.prompt[0]).get_length() + 0.15
+		_light(-1)
+
+
+func select(index: int) -> void:
+	if solved or watching or feedback > 0.0 or not round_ask.is_empty() or index >= choices.size():
+		return
+	if definition.kind in ["memory", "pages", "rhythm"] and not prompted:
+		replay()
+		return
+	prompted = true
+	if definition.kind == "rhythm":
+		_play_beat(choices[index].key)
+	if choices[index].key != answers[progress]:
+		misses += 1
+		var line: Array = definition.get("wrong", catalog.lines.retry) if misses == 1 else definition.hint
+		narrated.emit(line)
+		feedback = 0.45
+		if misses >= 3 and definition.kind != "memory":
+			for i in choices.size():
+				if choices[i].key == answers[progress]:
+					_light(i)
+		return
+	misses = 0
+	if definition.kind == "pages":
+		var last: bool = page >= definition.rounds.size() - 1
+		if last:
+			_complete()
+		else:
+			var praise: Array = definition.rounds[page].praise
+			page += 1
+			page_turned.emit(definition.id, page)
+			_set_page()
+			_queue_line(praise, definition.rounds[page].ask)
+		return
+	progress += 1
+	if progress >= answers.size():
+		_complete()
+		return
+	_light(index)
+	markers[progress - 1].material_override = bright_surface
+	if definition.kind == "rhythm" and section == 0 and progress == definition.rounds[0].beats.size():
+		section = 1
+		replay()
+		return
+	var spoken: Array = choices[index].get("say", [])
+	if not spoken.is_empty():
+		narrated.emit(spoken)
+	feedback = 0.22
+
+
+func _process(delta: float) -> void:
+	time += delta
+	beacon.position.y = 4.68 + sin(time * 2.6) * 0.17
+	if feedback > 0.0:
+		feedback -= delta
+		if feedback <= 0.0 and misses < 3 and not solved:
+			_light(-1)
+	if not round_ask.is_empty():
+		wait -= delta
+		if wait <= 0.0:
+			var cue := round_ask
+			round_ask = []
+			_queue_line([], cue)
+		return
+	if not watching:
+		return
+	wait -= delta
+	if wait > 0.0:
+		return
+	show_step += 1
+	var demo: Array = definition.rounds[section].beats if definition.kind == "rhythm" else answers
+	if show_step >= demo.size():
+		watching = false
+		_light(-1)
+		narrated.emit(catalog.lines.copy)
+		return
+	for i in choices.size():
+		if choices[i].key == demo[show_step]:
+			_light(i)
+			if definition.kind == "rhythm":
+				_play_beat(demo[show_step])
+	wait = 0.85
+
+
+func _light(index: int) -> void:
+	for i in tiles.size():
+		tiles[i].material_override = bright_surface if index == i else idle_surface
+		icons[i].modulate = Color(1, 1, 1) if index < 0 or index == i else Color(0.58, 0.60, 0.68)
+
+
+func _finish_visuals() -> void:
+	var finished := Scenery.material(Color("#c0ff97"), 0.7)
+	beacon.material_override = finished
+	for tile in tiles:
+		tile.material_override = finished
+	for marker in markers:
+		marker.material_override = finished
+	for icon in icons:
+		icon.modulate = Color.WHITE
+
+
+func _complete() -> void:
+	solved = true
+	_finish_visuals()
+	narrated.emit(definition.get("success", catalog.lines.praise))
+	completed.emit(self)
+
+
+func _set_page() -> void:
+	var current: Dictionary = definition.rounds[page]
+	choices = current.choices
+	answers = [current.answer]
+	sign_icon.texture = catalog.glyph(current.sign)
+	for i in icons.size():
+		var enabled := i < choices.size()
+		icons[i].visible = enabled
+		targets[i].set_deferred("collision_layer", 2 if enabled else 0)
+		if enabled:
+			icons[i].texture = catalog.glyph(choices[i].glyph)
+	_light(-1)
+
+
+func _queue_line(before: Array, after: Array) -> void:
+	round_ask = []
+	if not before.is_empty():
+		narrated.emit(before)
+		wait = catalog.clip(before[0]).get_length() + 0.13
+		round_ask = after
+	else:
+		narrated.emit(after)
+		var duration := catalog.clip(after[0]).get_length()
+		wait = duration + 0.15
+		if definition.kind == "pages":
+			feedback = duration * 0.55
+
+
+func _play_beat(key: String) -> void:
+	beat_player.stream = beat_audio[key]
+	beat_player.play()
+
+
+func _beat_tone(frequency: float, length_seconds: float, noise_mix: float) -> AudioStreamWAV:
+	const RATE := 16000
+	var frames := roundi(length_seconds * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = frames
+	for frame in frames:
+		var t := float(frame) / RATE
+		var envelope := exp(-t * 32.0) * minf(1.0, t * 950.0)
+		var tone := sin(TAU * frequency * t / (1.0 + 3.0 * t))
+		var sound := lerpf(tone, random.randf_range(-1.0, 1.0), noise_mix) * envelope
+		bytes.encode_s16(frame * 2, roundi(sound * 21000.0))
+	var clip := AudioStreamWAV.new()
+	clip.format = AudioStreamWAV.FORMAT_16_BITS
+	clip.mix_rate = RATE
+	clip.data = bytes
+	return clip

@@ -107,3 +107,11 @@ func select(index: int) -> void:
 			narrated.emit(lesson.retry, "Almost! Try once more.")
 		else:
 			narrated.emit(lesson.hint, lesson.hint_caption)
+
+
+func restore_solved(value: bool) -> void:
+	solved = value
+	if solved:
+		beacon.material_override = Scenery.material(Color("#afff9e"), 0.8)
+		var index := lesson.choices.find(lesson.answer)
+		pads[index].material_override = Scenery.material(lesson.colors[index], 0.85)

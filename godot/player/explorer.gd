@@ -4,6 +4,7 @@ extends CharacterBody3D
 signal narration_requested
 signal pause_requested
 signal target_changed(target: ZapTarget)
+signal tool_changed(is_whisk: bool)
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -12,23 +13,35 @@ var active := false
 var touch_mode := false
 var move_finger := -1
 var look_finger := -1
+var zap_finger := -1
 var thumb := Vector2.ZERO
 var current_target: ZapTarget
 var pending_zap := false
 var pending_jump := false
 var recoil := 0.0
+var whisk: Node3D
+var fan: Node3D
+var using_whisk := false
 
 
 func _ready() -> void:
 	touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+	whisk = load("res://assets/models/leafwhisk.glb").instantiate()
+	camera.add_child(whisk)
+	whisk.position = Vector3(0.52, -0.41, -0.79)
+	whisk.rotation.y = 0.48
+	whisk.hide()
+	fan = whisk.find_child("IntakeFan", true, false)
 
 
 func set_active(value: bool) -> void:
 	active = value
-	blaster.visible = value
+	blaster.visible = value and not using_whisk
+	whisk.visible = value and using_whisk
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode else Input.MOUSE_MODE_VISIBLE
 	move_finger = -1
 	look_finger = -1
+	zap_finger = -1
 	thumb = Vector2.ZERO
 	pending_zap = false
 	pending_jump = false
@@ -43,6 +56,7 @@ func controls() -> Dictionary:
 		"jump": frame - Vector2(182, 66),
 		"replay": Vector2(frame.x - 52, 51),
 		"pause": Vector2(frame.x - 135, 51),
+		"tool": frame - Vector2(77, 221),
 	}
 
 
@@ -60,6 +74,8 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("pause"):
 		pause_requested.emit()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("tool"):
+		_switch_tool()
 	elif event.is_action_pressed("replay"):
 		narration_requested.emit()
 	elif event.is_action_pressed("zap") and not (event is InputEventMouseButton and touch_mode):
@@ -75,11 +91,16 @@ func _handle_touch(event: InputEvent) -> void:
 			if event.index == move_finger:
 				move_finger = -1
 				thumb = Vector2.ZERO
+			if event.index == zap_finger:
+				zap_finger = -1
 			if event.index == look_finger:
 				look_finger = -1
 			return
-		if event.position.distance_to(spots.zap) < 54:
+		if event.position.distance_to(spots.zap) < 54 and zap_finger == -1:
+			zap_finger = event.index
 			pending_zap = true
+		elif event.position.distance_to(spots.tool) < 39:
+			_switch_tool()
 		elif event.position.distance_to(spots.jump) < 42:
 			pending_jump = true
 		elif event.position.distance_to(spots.replay) < 38:
@@ -125,10 +146,13 @@ func _physics_process(delta: float) -> void:
 	blaster.position.z = -0.89 + recoil * 0.13
 	if pending_zap:
 		pending_zap = false
-		recoil = 1.0
-		_zap_flash()
-		if current_target:
-			current_target.zap()
+		if not using_whisk:
+			recoil = 1.0
+			_zap_flash()
+			if current_target:
+				current_target.zap()
+	if using_whisk:
+		fan.rotate_z(delta * (21.0 if zap_held() else 2.0))
 
 
 func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
@@ -151,3 +175,15 @@ func _zap_flash() -> void:
 	flash.tween_property(bolt, "global_position", endpoint, 0.11)
 	flash.tween_property(bolt, "scale", Vector3.ZERO, 0.07)
 	flash.tween_callback(bolt.queue_free)
+
+
+func zap_held() -> bool:
+	return active and (zap_finger >= 0 or (not touch_mode and Input.is_action_pressed("zap")))
+
+
+func _switch_tool() -> void:
+	using_whisk = not using_whisk
+	whisk.visible = using_whisk
+	blaster.visible = not using_whisk
+	pending_zap = false
+	tool_changed.emit(using_whisk)

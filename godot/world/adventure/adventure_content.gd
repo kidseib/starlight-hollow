@@ -1,0 +1,53 @@
+class_name AdventureContent
+extends RefCounted
+
+const DATA := "res://world/adventure/content.json"
+const TILE := 192
+const PAGE_SIZE := 64
+
+var zones: Dictionary
+var lines: Dictionary
+var star_order: Array
+var sun_clock: Dictionary
+var garden: Dictionary
+var sky_writer: Dictionary
+var pages: Dictionary = {}
+var recordings: Dictionary = {}
+
+
+func _init() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	zones = data.zones
+	lines = data.lines
+	star_order = data.star_order
+	sun_clock = data.sun_clock
+	garden = data.garden
+	sky_writer = data.sky_writer
+
+
+func glyph(index: int) -> AtlasTexture:
+	@warning_ignore("integer_division")
+	var page := index / PAGE_SIZE
+	var cell := index % PAGE_SIZE
+	if not pages.has(page):
+		pages[page] = load("res://assets/glyphs/page-%d.png" % page)
+	var texture := AtlasTexture.new()
+	texture.atlas = pages[page]
+	@warning_ignore("integer_division")
+	texture.region = Rect2(cell % 8 * TILE, cell / 8 * TILE, TILE, TILE)
+	texture.filter_clip = true
+	return texture
+
+
+func clip(id: String) -> AudioStream:
+	if not recordings.has(id):
+		recordings[id] = load("res://assets/adventure_voice/%s.ogg" % id)
+	return recordings[id]
+
+
+static func vec(items: Array) -> Vector3:
+	return Vector3(items[0], items[1], items[2])
+
+
+static func color(rgb: int) -> Color:
+	return Color.hex((rgb << 8) | 255)

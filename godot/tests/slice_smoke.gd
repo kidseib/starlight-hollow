@@ -14,6 +14,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	meadow = MEADOW.instantiate()
+	meadow.save_base = "user://slice-smoke-%d" % Time.get_ticks_usec()
 	root.add_child(meadow)
 	explorer = meadow.get_node("Explorer")
 	station = meadow.get_node("ShapeStation")
@@ -77,6 +78,8 @@ func _run() -> void:
 	_check(explorer.position.distance_to(spawn) < 1.0 and station.solved, "Fall recovery preserves progress")
 	meadow.get_node("Explorer/Voice").stop()
 	await create_timer(0.12).timeout
+	for slot in 2:
+		DirAccess.remove_absolute("%s-%d.json" % [meadow.save_base, slot])
 	meadow.queue_free()
 	await process_frame
 	print("Slice smoke: %d failure(s)" % errors)
