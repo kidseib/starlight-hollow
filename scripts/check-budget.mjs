@@ -36,18 +36,26 @@ const BUDGETS = {
   // APK and 1,167,347 B / 311,684 B in the Windows asar, so the raw ceiling
   // moves to 1,175 kB (1,203,200 B) for 35,858 B APK headroom and gzip to
   // 309 kB (316,416 B) for 4,680 B APK headroom (Windows 35,853 B / 4,732 B).
+  // Iteration 56 adds B-18, the Storykeeper's Tree: nine authored pages, the
+  // lesson state machine, story-tree art and 31 baked clips. The local
+  // production build with the full 686-clip manifest measured 1,191,001 B raw /
+  // 318,637 B gzip. Raw stays inside the unchanged 1,175 kB (1,203,200 B)
+  // ceiling with 12,199 B headroom. Gzip moves to 314 kB (321,536 B) with
+  // 2,899 B headroom locally; the clean-download beta.46 packages are measured
+  // again below in docs/PERFORMANCE.md and are authoritative. The added gzip is
+  // the story copy and state machine; no unrelated dependency was added.
   // Both numbers are recorded in docs/PERFORMANCE.md and verified again from
   // the shipped APK/Windows asar.
-  js: { raw: 1175 * KiB, gzip: 309 * KiB, label: 'JavaScript' },
+  js: { raw: 1175 * KiB, gzip: 314 * KiB, label: 'JavaScript' },
   css: { raw: 60 * KiB, gzip: 20 * KiB, label: 'CSS' },
 };
 
 // Iteration 55 measured the fully baked 655-clip library at 8,552,118 B in the
-// APK and 8,549,294 B in the Windows asar. The local bake declared 8,551,325 B.
-// The old 8 MiB test ceiling had only 61 kB of headroom before B-14's 14 new
-// lines; the ceiling moves to 8.5 MiB with 360,778 B of shipped APK headroom
-// (363,602 B Windows). Keep this in step with the two voice tests and
-// docs/PERFORMANCE.md.
+// APK and 8,549,294 B in the Windows asar. Iteration 56 adds 31 B-18 clips: the
+// local bake declares 686 clips and 8,871,678 B, which leaves 41,218 B under the
+// unchanged 8.5 MiB (8,912,896 B) ceiling. The clean-download beta.46 packages
+// are measured again in docs/PERFORMANCE.md. Keep this in step with the two
+// voice tests and docs/PERFORMANCE.md.
 const VOICE_BUDGET = 8.5 * 1024 * 1024;
 
 function walk(dir, found = []) {

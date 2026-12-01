@@ -140,14 +140,14 @@ test('the rhythm is wired to the shared aim path, demo, sound and world art', ()
   const game = read('src/game/game.js');
   for (const marker of [
     'this._demoRhythm(def, site)',
-    "def.kind === 'rhythm' && this.puzzleDemoLock.get(def.id)",
+    "['rhythm', 'lesson'].includes(def.kind) && this.puzzleDemoLock.get(def.id)",
     'return this._answerRhythm(def, site, stone)',
     'site.applyStep(next - round.start)',
     'site.pulseBeat(i)',
     'site.setRound(index)',
     'this.audio.rhythmBeat(beat)',
     'this.audio.rhythmBeat(stone.id)',
-    "!['measure', 'rhythm'].includes(def.kind)",
+    "!['measure', 'rhythm', 'lesson'].includes(def.kind)",
     'this.puzzleDemoLock.set(def.id, true)',
     'this.puzzleDemoLock.set(def.id, false)',
     'this.hud.showBubble(nextRound.line, def.icon)',

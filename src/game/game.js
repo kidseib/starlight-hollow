@@ -2229,8 +2229,13 @@ export class Game {
   // ------------------------------------------------------------- puzzles ----
 
   /** The level this puzzle asks for, from its own subject's record. */
-  _puzzleLevel(def) {
-    return levelFor(this.learning, def.subject, this.difficulty[def.subject]);
+  _puzzleLevel(def, progress = 0) {
+    // The Storykeeper's Tree mixes letters, words and numbers on one slate.
+    // Its current page, not the whole tree, owns the adaptive record.
+    const subject = def.kind === 'lesson'
+      ? def.rounds?.[progress]?.subject ?? def.subject
+      : def.subject;
+    return levelFor(this.learning, subject, this.difficulty[subject]);
   }
 
   _updatePuzzles(dt, time) {
@@ -2259,6 +2264,14 @@ export class Game {
         this.player.position.z - (zone.origin.z + def.at.z)
       );
       site.setReady(d < PUZZLE_WAKE_RADIUS + 8);
+      // A lesson page can be left half-finished. Keep the standing stones on the
+      // page the answer logic is using, so walking away and back never shows
+      // page one for a page-three answer. setRound is skipped while unchanged
+      // because it repaints every glyph texture.
+      if (def.kind === 'lesson' && !this.solvedPuzzles.has(def.id)) {
+        const page = Math.max(0, Math.min(def.rounds.length - 1, this.puzzleProgress.get(def.id) ?? 0));
+        if (site.roundIndex !== page) site.setRound?.(page);
+      }
       if (d < PUZZLE_WAKE_RADIUS && !this._puzzleTold.has(def.id)) this._teachPuzzle(def, site);
     }
   }
@@ -2290,6 +2303,7 @@ export class Game {
     if (def.kind === 'measure') this._demoMeasure(def, site);
     if (def.kind === 'rhythm') this._demoRhythm(def, site);
     if (def.kind === 'trace') this._demoTrace(def, site, 0);
+    if (def.kind === 'lesson') this._firstLessonPage(def, site);
   }
 
   /**
@@ -2460,6 +2474,34 @@ export class Game {
   }
 
   /**
+   * B-18: the first page is spoken only after Pip has finished explaining the
+   * tree. It is a question, not a demonstration that gives the answer away.
+   */
+  _firstLessonPage(def, site) {
+    if (this.state !== 'play' || this.solvedPuzzles.has(def.id)) return;
+    // Resume the page the child has reached. Showing page one while the answer
+    // logic expects page N would make a half-finished tree impossible to solve.
+    const progress = Math.max(0, Math.min(def.rounds.length - 1, this.puzzleProgress.get(def.id) ?? 0));
+    const round = def.rounds?.[progress];
+    if (!round) return;
+    site.setRound?.(progress);
+    let tries = 0;
+    const ask = () => {
+      if (this.state !== 'play' || this.solvedPuzzles.has(def.id)) return;
+      // The page may have turned while this invitation waited for the voice.
+      // Never let the old question overwrite the new page's caption.
+      if ((this.puzzleProgress.get(def.id) ?? 0) !== progress) return;
+      if (this.voice.busy && (tries += 1) < 20) {
+        this.timers.push({ t: 0.55, fn: ask });
+        return;
+      }
+      this.hud.showBubble(round.line, def.icon);
+      this.voice.say(round.line);
+    };
+    this.timers.push({ t: 1.2, fn: ask });
+  }
+
+  /**
    * B-14: start or resume a trace on the aimed slate. The same held trigger
    * across keyboard, mouse, controller and touch samples the same camera ray.
    */
@@ -2626,10 +2668,12 @@ export class Game {
     }
     // A rhythm demo is a performance. Taps while it plays are simply not a
     // turn: they never cost a retry, and the child can copy the last beat the
-    // moment the demo finishes.
-    if (def.kind === 'rhythm' && this.puzzleDemoLock.get(def.id)) return false;
+    // moment the demo finishes. The story tree has the same brief lock while
+    // the next page is being turned, so a tap cannot answer a page not shown.
+    if (['rhythm', 'lesson'].includes(def.kind) && this.puzzleDemoLock.get(def.id)) return false;
     if ((this.puzzleRetryLock.get(def.id) ?? 0) > 0 || ['wrong', 'dim', 'sleep'].includes(stone.state)) return false;
     if (def.kind === 'rhythm') return this._answerRhythm(def, site, stone);
+    if (def.kind === 'lesson') return this._answerLesson(def, site, stone);
     if (def.sequence?.length) return this._answerPattern(def, site, stone);
     if (isCorrect(def, stone.id)) {
       this._solvePuzzle(def, site);
@@ -2637,6 +2681,66 @@ export class Game {
     }
     this._wrongPuzzle(def, site, stone, 0);
     return false;
+  }
+
+  /**
+   * B-18: one story page at a time. A correct stone turns the page and lights
+   * its lantern. The next question waits for the page-turn line to finish, so
+   * two spoken sentences never overlap. Progress is never taken back.
+   */
+  _answerLesson(def, site, stone) {
+    const progress = this.puzzleProgress.get(def.id) ?? 0;
+    const round = def.rounds?.[progress];
+    if (!round) return false;
+    if (stone.id !== round.answer) {
+      this._wrongPuzzle(def, site, stone, progress);
+      return false;
+    }
+    const next = progress + 1;
+    const misses = this.puzzleRoundMisses.get(def.id) ?? 0;
+    this.learning = recordAttempt(this.learning, round.subject, { misses });
+    this.puzzleRoundMisses.set(def.id, 0);
+    this.puzzleProgress.set(def.id, next);
+    // A hint queued by a wrong answer on the old page must not fire after the
+    // page turns and overwrite the new question. Bumping the epoch retires
+    // every pending retry/hint closure for this tree; it never takes a page
+    // back or costs a sparkle.
+    this.puzzleRetryEpoch.set(def.id, (this.puzzleRetryEpoch.get(def.id) ?? 0) + 1);
+    this.puzzleRetryLock.delete(def.id);
+    site.applyStep?.(next);
+    stone.setState('correct');
+    this.audio.chime(Math.min(4, next));
+    this.fx?.burst(stone.worldPoint(), { color: 0xffe6b0, count: 12, speed: 2.2, life: 0.8, size: 0.35 });
+    if (next >= def.rounds.length) {
+      this._solvePuzzle(def, site);
+      return true;
+    }
+    this.puzzleDemoLock.set(def.id, true);
+    this.hud.showBubble(round.success, def.icon);
+    this.voice.say(round.success, { interrupt: true });
+    this.timers.push({ t: 1.2, fn: () => this._nextLessonPage(def, site, next) });
+    return true;
+  }
+
+  _nextLessonPage(def, site, index) {
+    if (this.state !== 'play' || this.solvedPuzzles.has(def.id)) return;
+    const round = def.rounds?.[index];
+    if (!round) return;
+    let tries = 0;
+    const turn = () => {
+      if (this.state !== 'play' || this.solvedPuzzles.has(def.id)) return;
+      // A stale page-turn must not replace a page the child already advanced.
+      if ((this.puzzleProgress.get(def.id) ?? 0) !== index) return;
+      if (this.voice.busy && (tries += 1) < 20) {
+        this.timers.push({ t: 0.55, fn: turn });
+        return;
+      }
+      site.setRound?.(index);
+      this.puzzleDemoLock.delete(def.id);
+      this.hud.showBubble(round.line, def.icon);
+      this.voice.say(round.line, { interrupt: true });
+    };
+    this.timers.push({ t: 0.4, fn: turn });
   }
 
   /**
@@ -2745,11 +2849,14 @@ export class Game {
   /** The shared reward for any world puzzle, whatever it asked. */
   _solvePuzzle(def, site) {
     const misses = this.puzzleMisses.get(def.id) ?? 0;
-    this.learning = recordAttempt(this.learning, def.subject, { misses });
+    // The story tree records each page against its own subject as it turns;
+    // recording the whole tree once more would count every page twice.
+    if (def.kind !== 'lesson') this.learning = recordAttempt(this.learning, def.subject, { misses });
     this.puzzleMisses.delete(def.id);
     this.puzzleRoundMisses.delete(def.id);
     this.puzzleRetryLock.delete(def.id);
     this.puzzleRetryEpoch.delete(def.id);
+    this.puzzleDemoLock.delete(def.id);
     this.puzzleProgress.delete(def.id);
     this.solvedPuzzles.add(def.id);
     site.applySolved(true, !reducedMotion());
@@ -2779,7 +2886,7 @@ export class Game {
     // planks after three misses would make a finished span look unfinished, so
     // this puzzle narrows instead of reshuffling. A rhythm glade's drums are
     // instruments in fixed places; moving them would break the call-and-response.
-    const shuffle = round >= 3 && !['measure', 'rhythm'].includes(def.kind);
+    const shuffle = round >= 3 && !['measure', 'rhythm', 'lesson'].includes(def.kind);
     const epoch = (this.puzzleRetryEpoch.get(def.id) ?? 0) + 1;
     this.puzzleRetryEpoch.set(def.id, epoch);
     this.puzzleRetryLock.set(def.id, shuffle ? 1.5 : 0.8);
@@ -2787,14 +2894,15 @@ export class Game {
     // child explores a blending arch without reading: tap a stone, hear it.
     const tappedSound = def.kind === 'blend' ? phonemeSay(stone.id)
       : ['crossing', 'skip', 'groups', 'next'].includes(def.kind) ? countWord(stone.id)
-        : def.kind === 'measure' ? plankLine(stone.choice?.steps) : null;
+        : def.kind === 'lesson' ? stone.choice?.say ?? null
+          : def.kind === 'measure' ? plankLine(stone.choice?.steps) : null;
     if (def.kind === 'rhythm') this.audio.rhythmBeat(stone.id);
     if (tappedSound) this.voice.say(tappedSound, { interrupt: true });
     this.audio.wrong();
     this.companion?.droop();
     stone.setState('wrong');
     this.hud.showFeedback(shuffle ? 'Watch them move!' : 'Try again!', 'again');
-    const level = this._puzzleLevel(def);
+    const level = this._puzzleLevel(def, progress);
     const dim = shuffle ? [] : dimmedChoices(def, round, level, progress);
     this.timers.push({
       t: 0.7,
@@ -2811,8 +2919,10 @@ export class Game {
         }
       },
     });
-    const needed = new Set(def.sequence ? def.sequence.slice(progress) : [def.answer]);
-    const wrongChoices = def.choices.filter((c) => !needed.has(c.id));
+    const answerNow = def.kind === 'lesson' ? def.rounds?.[progress]?.answer : def.answer;
+    const needed = new Set(def.sequence ? def.sequence.slice(progress) : [answerNow]);
+    const currentChoices = def.kind === 'lesson' ? def.rounds?.[progress]?.choices ?? [] : def.choices;
+    const wrongChoices = currentChoices.filter((c) => !needed.has(c.id));
     const last = wrongChoices.length > 0 && wrongChoices.every((c) => dim.includes(c.id));
     const line = wrongLine(def, { last, miss: round, reshuffle: shuffle });
     this.hud.showBubble(line, def.icon);

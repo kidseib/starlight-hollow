@@ -29,6 +29,8 @@ export const ICON_PICTURES = [
   'sparkle',
   'scales',
   'digits',
+  'ear',
+  'book',
 ];
 
 const INK = '#26314f';
@@ -538,6 +540,72 @@ function scales(ctx) {
   dot(ctx, 99, 60, 3, '#ef5b5b');
 }
 
+function ear(ctx) {
+  // A listening ear, with two soft sound arcs. The Storykeeper's sound pages
+  // use this instead of a letter, so the page never gives the answer away.
+  ctx.beginPath();
+  ctx.moveTo(78, 30);
+  ctx.bezierCurveTo(42, 28, 30, 58, 40, 82);
+  ctx.bezierCurveTo(48, 102, 58, 102, 58, 118);
+  ctx.bezierCurveTo(58, 126, 64, 130, 72, 128);
+  ctx.bezierCurveTo(84, 125, 86, 112, 78, 102);
+  ctx.bezierCurveTo(70, 92, 62, 86, 62, 70);
+  ctx.bezierCurveTo(62, 54, 70, 46, 84, 46);
+  ctx.bezierCurveTo(98, 46, 104, 56, 104, 70);
+  ctx.bezierCurveTo(104, 84, 96, 90, 96, 102);
+  ctx.lineWidth = 15;
+  ctx.strokeStyle = INK;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#ffd9a0';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(78, 63);
+  ctx.bezierCurveTo(68, 64, 67, 77, 76, 80);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#b8792a';
+  ctx.stroke();
+  for (const [r, alpha] of [[17, 0.9], [27, 0.55]]) {
+    ctx.beginPath();
+    ctx.arc(112, 68, r, -0.75, 0.75);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = `rgba(143,214,255,${alpha})`;
+    ctx.stroke();
+  }
+}
+
+function book(ctx) {
+  // An open storybook: two warm pages, a dark spine and a ribbon bookmark.
+  ctx.beginPath();
+  ctx.moveTo(24, 44);
+  ctx.quadraticCurveTo(62, 38, 64, 50);
+  ctx.lineTo(64, 98);
+  ctx.quadraticCurveTo(44, 92, 24, 100);
+  ctx.closePath();
+  fillInked(ctx, '#fff3d0', 5);
+  ctx.beginPath();
+  ctx.moveTo(104, 44);
+  ctx.quadraticCurveTo(66, 38, 64, 50);
+  ctx.lineTo(64, 98);
+  ctx.quadraticCurveTo(84, 92, 104, 100);
+  ctx.closePath();
+  fillInked(ctx, '#ffe6b0', 5);
+  stroke(ctx, [[64, 50], [64, 98]], 4, '#7a5a4a');
+  stroke(ctx, [[35, 58], [54, 55]], 3, 'rgba(38,49,79,0.45)');
+  stroke(ctx, [[35, 68], [54, 65]], 3, 'rgba(38,49,79,0.45)');
+  stroke(ctx, [[74, 55], [93, 58]], 3, 'rgba(38,49,79,0.45)');
+  stroke(ctx, [[74, 65], [93, 68]], 3, 'rgba(38,49,79,0.45)');
+  ctx.beginPath();
+  ctx.moveTo(58, 49);
+  ctx.lineTo(58, 82);
+  ctx.lineTo(50, 76);
+  ctx.lineTo(42, 82);
+  ctx.lineTo(42, 48);
+  ctx.closePath();
+  fillInked(ctx, '#ff9ec4', 3);
+}
+
 function digits(ctx) {
   // Three numbered tiles: the picture for "put the numbers in order".
   const tiles = [
@@ -616,6 +684,8 @@ const PAINTERS = {
   sparkle,
   scales,
   digits,
+  ear,
+  book,
 };
 
 export function hasIconPicture(name) {

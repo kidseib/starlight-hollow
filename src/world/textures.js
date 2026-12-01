@@ -160,6 +160,76 @@ function drawDots(ctx, count, compact = false) {
 }
 
 /** A warm round picture plate behind a group of emoji. */
+function drawBondFrame(ctx, spec) {
+  // A twenty frame: ten beads in each row. The lit beads are the number the
+  // child already has, so the empty beads are the bond they are working out.
+  drawPlate(ctx);
+  const total = Math.max(2, Math.min(20, Math.trunc(spec.total ?? 20)));
+  const have = Math.max(0, Math.min(total, Math.trunc(spec.have ?? 0)));
+  const perRow = Math.ceil(total / 2);
+  const r = 10;
+  const gap = 22;
+  for (let i = 0; i < total; i += 1) {
+    const row = Math.floor(i / perRow);
+    const col = i % perRow;
+    const cols = row === 0 ? perRow : total - perRow;
+    const x = 128 + (col - (cols - 1) / 2) * gap;
+    const y = 96 + row * 64;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = i < have ? '#ffd45e' : '#fffaf0';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = i < have ? '#b8792a' : 'rgba(38,49,79,0.45)';
+    ctx.stroke();
+    if (i < have) {
+      ctx.beginPath();
+      ctx.arc(x - 2, y - 2, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff6d8';
+      ctx.fill();
+    }
+  }
+}
+
+function drawPlaceBundle(ctx, spec) {
+  // One tight bundle of ten pebbles, then the loose ones beside it. The bundle
+  // is tied with a dark band so it reads as a ten, not as more loose pebbles.
+  drawPlate(ctx);
+  const tens = Math.max(0, Math.min(3, Math.trunc(spec.tens ?? 0)));
+  const ones = Math.max(0, Math.min(9, Math.trunc(spec.ones ?? 0)));
+  const pebble = (x, y, r = 8) => {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#9fe6ff';
+    ctx.fill();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+  };
+  const bundleX = 80;
+  const bundleY = 128;
+  for (let i = 0; i < 10; i += 1) {
+    pebble(bundleX + (i % 2 === 0 ? -13 : 13), bundleY - 36 + Math.floor(i / 2) * 9, 8);
+  }
+  ctx.beginPath();
+  ctx.roundedRect?.(bundleX - 28, bundleY - 48, 56, 84, 14);
+  if (!ctx.roundedRect) ctx.rect(bundleX - 28, bundleY - 48, 56, 84);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#7a5a9a';
+  ctx.stroke();
+  // One dark twine band around the middle of the bundle.
+  ctx.beginPath();
+  ctx.moveTo(bundleX - 29, bundleY);
+  ctx.lineTo(bundleX + 29, bundleY);
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = '#5b4a6e';
+  ctx.stroke();
+  for (let i = 0; i < ones; i += 1) {
+    pebble(165 + (i % 3) * 24, 146 + Math.floor(i / 3) * 22, 9);
+  }
+  void tens;
+}
+
 function drawPlate(ctx) {
   const plate = ctx.createRadialGradient(112, 100, 12, 128, 128, 118);
   plate.addColorStop(0, '#fffdf6');
@@ -583,6 +653,10 @@ export function glyphTexture(spec) {
     drawPlank(ctx, spec);
   } else if (kind === 'beat') {
     drawBeat(ctx, spec.beat);
+  } else if (kind === 'bond') {
+    drawBondFrame(ctx, spec);
+  } else if (kind === 'place') {
+    drawPlaceBundle(ctx, spec);
   } else if (kind === 'mystery') {
     drawText(ctx, '?', 190, '#ffe9a8', INK, 18);
   }

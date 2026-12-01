@@ -3,7 +3,7 @@
 // `npm run voice:bake`. The coverage test fails when this file is stale, so a
 // spoken sentence cannot drift back to the device voice unnoticed.
 //
-// 77 call-site sentences.
+// 79 call-site sentences.
 export const CALL_SITE_LINES = [
   {
     "text": "✨ A soft magic breeze keeps you safe!",
@@ -154,6 +154,11 @@ export const CALL_SITE_LINES = [
     "text": "It hums softly.",
     "voice": "pip",
     "where": "src/game/game.js"
+  },
+  {
+    "text": "Its pages are waiting.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
   },
   {
     "text": "Lantern Hollow! The moon keeps a garden here. Listen to the water.",
@@ -344,6 +349,11 @@ export const CALL_SITE_LINES = [
     "text": "Thirteen keepsakes woke the grotto. The moonwell kept something for you.",
     "voice": "narrator",
     "where": "src/game/hubBloom.js"
+  },
+  {
+    "text": "This is the Storykeeper's Tree. Listen to the page, then zap the stone that answers it. Every page lights a lantern.",
+    "voice": "narrator",
+    "where": "src/game/worldPuzzles.js"
   },
   {
     "text": "Try once more!",

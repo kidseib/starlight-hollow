@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { glyphTexture, makeSprite } from './textures.js';
 import { traceGuide, tracePointAt } from '../game/trace.js';
 import { mergeStatic } from './staticMerge.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32, lerp, smoothstep } from '../engine/utils.js';
 import { reshuffledSlots } from '../game/choiceShuffle.js';
 
@@ -41,43 +42,57 @@ function mat(color, { rough = 0.9, emissive = 0x000000, emissiveIntensity = 1 } 
  * face the player like a friendly signpost, but it is planted in the ground with
  * a mossy foot and a ring of chipped stones.
  */
-function buildChoiceStone(choice, accent) {
+function buildChoiceStone(choice, accent, simple = false) {
   const group = new THREE.Group();
   const stoneMat = mat(0x8a86a8);
   const mossMat = mat(0x5f9c74, { rough: 0.98 });
 
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, 0.24, 7), stoneMat);
-  foot.position.y = 0.12;
-  group.add(foot);
-  for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * Math.PI * 2 + 0.5;
-    const chip = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + (i % 2) * 0.05, 0), mat(0x77739a));
-    chip.position.set(Math.cos(a) * 0.7, 0.14, Math.sin(a) * 0.7);
-    chip.scale.set(1, 0.7, 1);
-    chip.rotation.y = a;
-    group.add(chip);
+  if (simple) {
+    // B-18: the story stones are a low rune pedestal, not a full standing sign.
+    // The face is still exactly the same size and height, so aiming and reading
+    // are unchanged, but four stones cost four draws instead of eleven each.
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.76, 1.0, 7), stoneMat);
+    base.position.y = 0.5;
+    group.add(base);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.07, 6, 20), mat(0x8dffd0, { rough: 0.4 }));
+    rim.rotation.x = Math.PI / 2;
+    rim.position.set(0, 1.02, 0.18);
+    group.add(rim);
+  } else {
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, 0.24, 7), stoneMat);
+    foot.position.y = 0.12;
+    group.add(foot);
+    const chipMat = mat(0x77739a);
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + 0.5;
+      const chip = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + (i % 2) * 0.05, 0), chipMat);
+      chip.position.set(Math.cos(a) * 0.7, 0.14, Math.sin(a) * 0.7);
+      chip.scale.set(1, 0.7, 1);
+      chip.rotation.y = a;
+      group.add(chip);
+    }
+
+    const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.56, 1.9, 5), stoneMat);
+    slab.position.y = 1.16;
+    slab.rotation.y = 0.32;
+    group.add(slab);
+    const cap = new THREE.Mesh(new THREE.DodecahedronGeometry(0.46, 0), mossMat);
+    cap.position.y = 2.1;
+    cap.scale.set(1, 0.5, 1);
+    group.add(cap);
+
+    // A pale stone frame holds a slate inset: the same carved-sign language as
+    // the learning boards, and enough contrast for a cream word at distance.
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.02, 2.02, 0.2), mat(0xb6b0cc, { rough: 0.8 }));
+    frame.position.set(0, 1.32, 0.42);
+    group.add(frame);
+    const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.68, 1.68, 0.12), mat(0x2f3a5e, { rough: 0.55 }));
+    plaque.position.set(0, 1.32, 0.55);
+    group.add(plaque);
+    const trim = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.035, 6, 26), mat(0x8dffd0, { rough: 0.4 }));
+    trim.position.set(0, 1.32, 0.62);
+    group.add(trim);
   }
-
-  const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.56, 1.9, 5), stoneMat);
-  slab.position.y = 1.16;
-  slab.rotation.y = 0.32;
-  group.add(slab);
-  const cap = new THREE.Mesh(new THREE.DodecahedronGeometry(0.46, 0), mossMat);
-  cap.position.y = 2.1;
-  cap.scale.set(1, 0.5, 1);
-  group.add(cap);
-
-  // A pale stone frame holds a slate inset: the same carved-sign language as the
-  // learning boards, and enough contrast for a cream word to read at distance.
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(2.02, 2.02, 0.2), mat(0xb6b0cc, { rough: 0.8 }));
-  frame.position.set(0, 1.32, 0.42);
-  group.add(frame);
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.68, 1.68, 0.12), mat(0x2f3a5e, { rough: 0.55 }));
-  plaque.position.set(0, 1.32, 0.55);
-  group.add(plaque);
-  const trim = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.035, 6, 26), mat(0x8dffd0, { rough: 0.4 }));
-  trim.position.set(0, 1.32, 0.62);
-  group.add(trim);
   const faceMat = new THREE.MeshBasicMaterial({
     map: glyphTexture(choice.glyph),
     transparent: true,
@@ -120,6 +135,15 @@ function buildChoiceStone(choice, accent) {
       const color = STATE_COLORS[next] ?? STATE_COLORS.sleep;
       this.glow.material.color.setHex(color);
       this.faceMat.opacity = next === 'dim' ? 0.16 : next === 'sleep' ? 0.62 : 1;
+    },
+    /** B-18: the story tree changes the four letter/word/number faces each
+     *  page, while the four stones stay in the same places in the world. */
+    setGlyph(glyph) {
+      if (!glyph) return;
+      const old = this.faceMat.map;
+      this.faceMat.map = glyphTexture(glyph);
+      this.faceMat.needsUpdate = true;
+      old?.dispose();
     },
     worldPoint(out = new THREE.Vector3()) {
       this.group.updateWorldMatrix(true, false);
@@ -2748,6 +2772,282 @@ function buildRhythmGlade(island, def, accent) {
   };
 }
 
+/**
+ * B-18: the Storykeeper's Tree. A broad storybook stands under a lantern tree;
+ * each page changes the carved page and lights one of nine lanterns. The four
+ * answer stones keep their places, so the child learns where the choices are
+ * even though the letters, words and numbers on them change.
+ */
+function buildStoryTree(island, def, accent) {
+  const root = new THREE.Group();
+  const gy = island.heightAtLocal(def.at.x, def.at.z);
+  const base = new THREE.Group();
+  base.position.set(def.at.x, gy, def.at.z);
+  base.rotation.y = Math.atan2(def.faceTo.x - def.at.x, def.faceTo.z - def.at.z);
+  root.add(base);
+
+  const staticGroup = new THREE.Group();
+  base.add(staticGroup);
+  const wood = mat(0x9a6a48, { rough: 0.9 });
+  const woodDark = mat(0x6d4738, { rough: 0.95 });
+  const stone = mat(0x8d87a8);
+  const stoneDark = mat(0x6c6688);
+  const leaf = mat(island.zone.palette.leaf, { rough: 0.92 });
+  const leafAlt = mat(island.zone.palette.leafAlt, { rough: 0.95 });
+
+  // A low paved ring, not a platform: the child walks up to the book.
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(4.9, 5.2, 0.13, 16), stoneDark);
+  deck.position.y = 0.065;
+  staticGroup.add(deck);
+  const deckInlay = new THREE.Mesh(
+    new THREE.TorusGeometry(3.55, 0.055, 6, 36),
+    mat(accent, { rough: 0.5, emissive: accent, emissiveIntensity: 0.18 }),
+  );
+  deckInlay.rotation.x = Math.PI / 2;
+  deckInlay.position.y = 0.15;
+  staticGroup.add(deckInlay);
+  for (let i = 0; i < 12; i += 1) {
+    const a = (i / 12) * Math.PI * 2;
+    const chip = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), mat(i % 2 ? 0x77739a : 0xa39ec0));
+    chip.position.set(Math.cos(a) * 4.85, 0.11, Math.sin(a) * 4.85);
+    chip.scale.set(1, 0.45, 1);
+    staticGroup.add(chip);
+  }
+
+  // The tree behind the book: a broad trunk and two friendly boughs.
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 1.03, 5.8, 8), wood);
+  trunk.position.set(0, 3.1, -3.1);
+  trunk.rotation.z = -0.06;
+  staticGroup.add(trunk);
+  for (const [side, tilt] of [[-1, 0.55], [1, -0.45]]) {
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.42, 3.8, 7), wood);
+    branch.position.set(side * 1.35, 5.0, -3.0);
+    branch.rotation.z = tilt;
+    staticGroup.add(branch);
+  }
+  for (const [x, y, z, s] of [
+    [-2.7, 6.0, -3.0, 1.6], [2.7, 5.9, -3.0, 1.7], [0, 6.7, -3.2, 1.9],
+    [-3.8, 5.0, -2.9, 1.1], [3.8, 4.9, -2.9, 1.2],
+  ]) {
+    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), leaf);
+    crown.position.set(x, y, z);
+    crown.scale.set(1, 0.72, 0.9);
+    crown.rotation.y = x * 0.3;
+    staticGroup.add(crown);
+  }
+  for (const [x, y, z] of [[-1.8, 6.5, -2.4], [1.9, 6.4, -2.5], [-4.1, 5.7, -2.8], [4.0, 5.6, -2.8]]) {
+    const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), leafAlt);
+    tuft.position.set(x, y, z);
+    tuft.scale.set(1, 0.55, 0.8);
+    staticGroup.add(tuft);
+  }
+
+  // Nine lanterns on the boughs. Each is a real light that wakes with a page.
+  const lanternSpecs = [
+    [-3.7, 4.9, -1.7], [-2.1, 5.7, -2.1], [-0.2, 6.0, -2.3], [1.7, 5.7, -2.1], [3.6, 4.9, -1.7],
+    [-2.8, 3.9, 0.6], [-1.0, 4.2, 1.05], [1.0, 4.2, 1.05], [2.8, 3.9, 0.6],
+  ];
+  // The nine lanterns are one instanced shell mesh and one glow point cloud:
+  // two draws for the whole bough instead of twenty-seven. Each instance still
+  // wakes on its own page, so the sequence reads one page at a time.
+  const lanterns = lanternSpecs.map(([x, y, z], i) => {
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.15, 5), woodDark);
+    cord.position.set(x, y + 0.58, z);
+    staticGroup.add(cord);
+    return { baseX: x, baseY: y, baseZ: z, tint: i % 2 ? 0xffe6b0 : accent };
+  });
+  const lanternMesh = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.28, 8, 6),
+    mat(0xffffff, { rough: 0.45, emissive: 0xffb85c, emissiveIntensity: 0.24 }),
+    lanterns.length,
+  );
+  lanternMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  base.add(lanternMesh);
+  for (const lamp of lanterns) {
+    // A dark cap above each paper globe: the shape that says "lantern" rather
+    // than "floating rock". Nine caps merge into one draw with the cords.
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.09, 6), woodDark);
+    cap.position.set(lamp.baseX, lamp.baseY + 0.3, lamp.baseZ);
+    staticGroup.add(cap);
+    const glow = makeSprite(lamp.tint, 1.35, 0);
+    glow.position.set(lamp.baseX, lamp.baseY, lamp.baseZ + 0.34);
+    base.add(glow);
+    lamp.glow = glow;
+  }
+
+  // The storybook: a standing open book on a low lectern, with one page the
+  // tree repaints for every question. The page faces the approach.
+  const lectern = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.62, 1.15, 7), woodDark);
+  lectern.position.set(0, 0.66, 0.7);
+  staticGroup.add(lectern);
+  const lecternTop = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.18, 1.4), wood);
+  lecternTop.position.set(0, 1.23, 0.7);
+  lecternTop.rotation.x = -0.08;
+  staticGroup.add(lecternTop);
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.14, 2.0), mat(0x5b4a8a, { rough: 0.8 }));
+  cover.position.set(0, 1.45, 0.6);
+  cover.rotation.x = -0.3;
+  staticGroup.add(cover);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(2.35, 2.0, 0.18), mat(0xb6b0cc, { rough: 0.75 }));
+  frame.position.set(0, 2.45, 0.35);
+  staticGroup.add(frame);
+  const pageMat = new THREE.MeshBasicMaterial({
+    map: glyphTexture(def.rounds?.[0]?.page ?? { kind: 'mystery' }),
+    transparent: true,
+    depthWrite: false,
+  });
+  const page = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.75), pageMat);
+  page.position.set(0, 2.45, 0.45);
+  page.renderOrder = 3;
+  base.add(page);
+  const pageGlow = makeSprite(accent, 3.3, 0.06);
+  pageGlow.position.set(0, 2.45, 0.3);
+  base.add(pageGlow);
+  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.72, 0.04), mat(0xff9ec4, { rough: 0.6 }));
+  ribbon.position.set(0.78, 1.65, 0.55);
+  ribbon.rotation.z = 0.2;
+  staticGroup.add(ribbon);
+
+  // Eight five-petal blossoms, one instanced head mesh. The stems are static and
+  // merge with the rest of the tree; only the opening heads stay animated.
+  const petals = [];
+  for (let p = 0; p < 5; p += 1) {
+    const pa = (p / 5) * Math.PI * 2;
+    const petal = new THREE.SphereGeometry(0.19, 6, 5);
+    petal.scale(1, 0.5, 1);
+    petal.translate(Math.cos(pa) * 0.2, 0, Math.sin(pa) * 0.2);
+    petals.push(petal);
+  }
+  const flowerGeo = mergeGeometries(petals, false) ?? new THREE.DodecahedronGeometry(0.27, 0);
+  const flowerMat = mat(0xffffff, { rough: 0.7, emissive: accent, emissiveIntensity: 0.12 });
+  const flowers = [];
+  for (let i = 0; i < 8; i += 1) {
+    const a = (i / 8) * Math.PI * 2;
+    const x = Math.cos(a) * 4.2;
+    const z = Math.sin(a) * 4.2;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.55, 5), leaf);
+    stem.position.set(x, 0.48, z);
+    staticGroup.add(stem);
+    flowers.push({ x, z, tint: i % 2 ? 0xffe08a : 0xffb3d9 });
+  }
+  const flowerMesh = new THREE.InstancedMesh(flowerGeo, flowerMat, flowers.length);
+  flowerMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  flowers.forEach((flower, i) => {
+    flowerMesh.setColorAt(i, new THREE.Color(flower.tint));
+    flowerMesh.setMatrixAt(i, new THREE.Matrix4().makeScale(0.18, 0.18, 0.18));
+  });
+  flowerMesh.instanceColor.needsUpdate = true;
+  base.add(flowerMesh);
+
+  mergeStatic(staticGroup, { tag: 'story-tree-static' });
+
+  let lit = 0;
+  let round = 0;
+  let solved = false;
+  let bloom = 0;
+  const paintPage = (index) => {
+    const spec = def.rounds?.[index]?.page ?? { kind: 'mystery' };
+    const old = pageMat.map;
+    pageMat.map = glyphTexture(spec);
+    pageMat.needsUpdate = true;
+    old?.dispose();
+  };
+  const dummy = new THREE.Object3D();
+  const tint = new THREE.Color();
+  const lightLanterns = (count) => {
+    lit = Math.max(0, Math.min(9, Math.trunc(Number(count) || 0)));
+    for (const [i, lamp] of lanterns.entries()) {
+      const on = i < lit;
+      dummy.position.set(lamp.baseX, lamp.baseY, lamp.baseZ);
+      dummy.rotation.set(0, 0, 0);
+      const scale = on ? 1.12 : 1;
+      dummy.scale.set(scale, scale * 1.18, scale);
+      dummy.updateMatrix();
+      lanternMesh.setMatrixAt(i, dummy.matrix);
+      lanternMesh.setColorAt(i, tint.setHex(on ? lamp.tint : 0x5c516b));
+      if (lamp.glow) {
+        lamp.glow.material.color.setHex(lamp.tint);
+        lamp.glow.material.opacity = on ? 0.38 : 0;
+      }
+    }
+    lanternMesh.instanceMatrix.needsUpdate = true;
+    if (lanternMesh.instanceColor) lanternMesh.instanceColor.needsUpdate = true;
+    pageGlow.material.opacity = 0.05 + lit * 0.025;
+  };
+  lightLanterns(0);
+
+  const ox = island.zone.origin.x + def.at.x;
+  const oz = island.zone.origin.z + def.at.z;
+  const blockPlayer = (pos) => {
+    if (solved) return null;
+    const dx = pos.x - ox;
+    const dz = pos.z - oz;
+    const d = Math.hypot(dx, dz);
+    const r = 1.75;
+    if (d >= r) return null;
+    if (d < 0.01) return { x: ox, z: oz + r };
+    return { x: ox + (dx / d) * r, z: oz + (dz / d) * r };
+  };
+
+  return {
+    group: root,
+    blockPlayer,
+    applyStep(count) {
+      lightLanterns(count);
+    },
+    setRound(index) {
+      round = Math.max(0, Math.min(8, Math.trunc(Number(index) || 0)));
+      paintPage(round);
+    },
+    open(animate) {
+      solved = true;
+      bloom = animate ? 0 : 1;
+      lightLanterns(9);
+      pageMat.color.setHex(0xffffff);
+      // The last page becomes a star: the story is complete, not stuck on the
+      // place-value question it was solved on.
+      const old = pageMat.map;
+      pageMat.map = glyphTexture({ kind: 'shape', shape: 'star', color: '#ffe6b0' });
+      pageMat.needsUpdate = true;
+      old?.dispose();
+    },
+    update(dt, time, camera, calm) {
+      const target = solved ? 1 : Math.min(1, lit / 9);
+      bloom += (target - bloom) * Math.min(1, dt * 2.2);
+      for (const [i, flower] of flowers.entries()) {
+        const open = Math.max(0, Math.min(1, bloom * 1.5 - i * 0.055));
+        dummy.position.set(flower.x, 0.8 + (calm ? 0 : Math.sin(time * 0.9 + i) * 0.015), flower.z);
+        dummy.rotation.set(0, calm ? 0 : Math.sin(time * 0.7 + i) * 0.2, calm ? 0 : Math.sin(time * 0.9 + i) * 0.04);
+        dummy.scale.setScalar(0.18 + open * 0.95);
+        dummy.updateMatrix();
+        flowerMesh.setMatrixAt(i, dummy.matrix);
+      }
+      flowerMesh.instanceMatrix.needsUpdate = true;
+      for (const [i, lamp] of lanterns.entries()) {
+        const swayX = calm ? 0 : Math.sin(time * 0.8 + i * 1.3) * 0.045;
+        const swayZ = calm ? 0 : Math.cos(time * 0.7 + i) * 0.035;
+        dummy.position.set(lamp.baseX + swayX, lamp.baseY, lamp.baseZ + swayZ);
+        dummy.rotation.set(0, 0, 0);
+        const scale = i < lit ? 1.12 : 1;
+        dummy.scale.set(scale, scale * 1.18, scale);
+        dummy.updateMatrix();
+        lanternMesh.setMatrixAt(i, dummy.matrix);
+        if (lamp.glow) {
+          lamp.glow.position.set(lamp.baseX + swayX, lamp.baseY, lamp.baseZ + 0.34 + swayZ);
+          if (i < lit) lamp.glow.material.opacity = 0.3 + Math.sin(time * 2 + i) * 0.06;
+        }
+      }
+      lanternMesh.instanceMatrix.needsUpdate = true;
+      page.position.y = 2.45 + (calm ? 0 : Math.sin(time * 1.1) * 0.02);
+      pageGlow.material.opacity = 0.05 + lit * 0.025 + (solved ? 0.08 : 0);
+      deckInlay.material.emissiveIntensity = solved ? 0.65 : 0.18 + lit * 0.035;
+      if (solved) {
+        page.rotation.y = calm ? 0 : Math.sin(time * 0.6) * 0.02;
+      }
+    },
+  };
+}
+
 export function buildPuzzleSite(island, def) {
   const palette = island.zone.palette;
   const accent = palette.accent;
@@ -2772,6 +3072,7 @@ export function buildPuzzleSite(island, def) {
   else if (def.kind === 'measure') mechanism = buildMeasureBridge(island, def, accent);
   else if (def.kind === 'rhythm') mechanism = buildRhythmGlade(island, def, accent);
   else if (def.kind === 'trace') mechanism = buildTraceWriter(island, def, accent);
+  else if (def.kind === 'lesson') mechanism = buildStoryTree(island, def, accent);
   else if (def.kind === 'groups') mechanism = buildCrateFerry(island, def, accent);
   // The counting cairn is the choose gate: the crossings raise a run of stones,
   // this one asks which number comes after the one Pip says.
@@ -2785,7 +3086,7 @@ export function buildPuzzleSite(island, def) {
 
   const choices = [];
   for (const choice of def.choices) {
-    const stone = buildChoiceStone(choice, accent);
+    const stone = buildChoiceStone(choice, accent, def.kind === 'lesson');
     const y = island.heightAtLocal(choice.at.x, choice.at.z);
     stone.group.position.set(choice.at.x, y, choice.at.z);
     stone.baseY = y;
@@ -2818,10 +3119,12 @@ export function buildPuzzleSite(island, def) {
 
   let ready = false;
   let solved = false;
+  let roundIndex = -1;
   return {
     def,
     group: site,
     choices,
+    get roundIndex() { return roundIndex; },
     get solved() { return solved; },
     get ready() { return ready; },
     setReady(on) {
@@ -2845,6 +3148,20 @@ export function buildPuzzleSite(island, def) {
       if (mechanism.applyStep) mechanism.applyStep(count);
     },
     setRound(index) {
+      roundIndex = index;
+      const round = def.rounds?.[index];
+      if (round) {
+        for (const [i, stone] of choices.entries()) {
+          const spec = round.choices?.[i];
+          if (!spec) continue;
+          stone.id = spec.id;
+          stone.choice.id = spec.id;
+          stone.choice.glyph = spec.glyph;
+          stone.choice.say = spec.say;
+          stone.setGlyph(spec.glyph);
+          stone.setState(solved ? 'correct' : ready ? 'active' : 'sleep');
+        }
+      }
       if (mechanism.setRound) mechanism.setRound(index);
     },
     pulseGap(index) {

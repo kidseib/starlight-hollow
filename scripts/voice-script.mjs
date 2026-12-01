@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import * as content from '../src/content.js';
 import { SECRETS } from '../src/game/secrets.js';
 import { WORLD_PUZZLES, successLine, wrongLine } from '../src/game/worldPuzzles.js';
+import { SIGHT_WORDS } from '../src/game/lesson.js';
 import { HOLLOW, HOLLOW_LOOT, HOLLOW_GATES } from '../src/game/hollow.js';
 import { SHOP_ITEMS, COIN_VALUES, priceLine, payLine, coinValueLine, changeLine } from '../src/game/shop.js';
 import { ORNAMENTS } from '../src/game/workshop.js';
@@ -150,6 +151,11 @@ export async function buildScript() {
     // The counting cairn asks one whole sentence per round ("Fifteen. Which
     // stone comes next?"). Baking the sentence, not stitching a number word to
     // a question, keeps the prompt in one breath and one clip.
+    for (const choice of puzzle.choices ?? []) {
+      // B-18: a choice stone speaks only its own sound or word when tapped, so
+      // each one is forced into the pack even though it is shorter than a line.
+      if (choice.say) add('puzzle-choice', choice.say, VOICE_OF.pip, { force: true });
+    }
     for (const round of puzzle.rounds ?? []) {
       add('puzzle-round', round.line, VOICE_OF.pip);
       // B-14 rounds carry the short turn reminder and the direction hint as
@@ -240,7 +246,7 @@ export async function buildScript() {
     add('travel-arch', `Follow Pip to the arch for ${zone.name}. Walk through it to find a Starberry.`, VOICE_OF.pip);
   }
   for (const puzzle of WORLD_PUZZLES) {
-    add('travel-puzzle', `Follow Pip to ${puzzle.title}. ${puzzle.instruction}`, VOICE_OF.pip);
+    add('travel-puzzle', `Follow Pip to ${puzzle.title}. ${puzzle.travel ?? puzzle.instruction}`, VOICE_OF.pip);
   }
 
   // ---- phonics: the 44 sounds, and the words they build ----------------------
@@ -250,6 +256,10 @@ export async function buildScript() {
   // asks for three of them.
   for (const sound of PHONEMES) add('phoneme', sound.say, VOICE_OF.pip, { force: true });
   for (const word of BLEND_WORDS) add('blend-word', word.word, VOICE_OF.pip, { force: true });
+
+  // B-18. Sight words are whole printed words, not sounded out. Bake every one
+  // the story tree can put on a stone so "the" is a word, never "tuh-huh-eh".
+  for (const word of SIGHT_WORDS) add('sight-word', word, VOICE_OF.pip, { force: true });
 
   // B-12. Number words are baked for every count the crossing can ask for, so
   // "seven" is the same seven in every build and needs no installed voice.

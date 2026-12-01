@@ -86,7 +86,7 @@ test('the measure bridge is wired to the shared aim-and-press and step machinery
     'this.hud.showBubble(spoken, def.icon)',
     'this.audio.plank?.()',
     "def.kind !== 'measure'",
-    "!['measure', 'rhythm'].includes(def.kind)",
+    "!['measure', 'rhythm', 'lesson'].includes(def.kind)",
   ]) {
     assert.ok(game.includes(marker), `game wiring missing: ${marker}`);
   }

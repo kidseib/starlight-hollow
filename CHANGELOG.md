@@ -12,6 +12,36 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## 0.1.5-beta.46 — 30 November 2026
+
+**Nine pages, one lantern tree.**
+
+- The Storykeeper's Tree is a new story puzzle in Storysong Glade. Its standing
+  book shows one page at a time: a sound, a sight word, a pair of firefly groups
+  making twenty, or a bundle of ten pebbles and four more. Aim at the stone that
+  answers the page and zap it. Every correct page turns the page, lights another
+  lantern and brings the whole tree closer to its star.
+- The nine pages cover one grapheme from each phonics set 4–7 (**h**, **ll**,
+  **x**, **sh**), the sight words **the** and **and**, bonds to twenty
+  (10 + 10 and 12 + 8) and place value (one ten and four ones). The words and
+  numbers are spoken as whole ideas; nothing asks a child to read a question.
+  There are no fractions.
+- A wrong stone speaks a gentle correction and keeps every lantern already lit.
+  After three misses the wrong stones fade, but the answer never disappears.
+  Walking away, pausing or coming back to a half-finished tree keeps the pages
+  already turned.
+- The same aim-and-zap path works with a mouse, a tap, the arrow keys plus
+  Enter/Space, and a controller's d-pad or stick plus A/RT. The tree was
+  completed on all four input paths in a browser; the keyboard path also walked
+  the hub to the tree instead of teleporting.
+- **Found while playing:** after a correct page, a pending hint from the
+  previous page could replace the new page's caption. The next page's line now
+  owns the caption immediately.
+- **Found while checking the baked script:** the travel clip repeated “Follow
+  Pip to The Storykeeper's Tree.” twice. The invitation is now one clean
+  sentence, with a regression test. The voice library is **686 clips**; the new
+  questions, successes and sight words are each one bundled Kokoro clip.
+
 ## 0.1.5-beta.45 — 30 November 2026
 
 **Write a letter in the sky.**

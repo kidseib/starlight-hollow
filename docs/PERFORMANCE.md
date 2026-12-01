@@ -61,6 +61,34 @@
 > ceiling), with 137,838 / 137,814 / 118,080 triangles. This was a virtualised
 > software GPU; the CI smoke gate is the authoritative boot-and-play ceiling.
 > `npm test` on the release tree: **241 tests, 241 pass**.
+>
+> **Correction, iteration 56.** The beta.45 title/play figures above are not
+> reproducible at 1280×720 and are withdrawn. Re-measured on a fresh save with
+> iteration 54's method — a production build in Chromium at 1280×720, the title
+> sampled for 45 animation frames before Play, then the first-person play frame
+> sampled for 150 frames after the camera reaches the player — the same session
+> measured title **758** (median; peak 758, 157,703 triangles) and play **754**
+> (median; peak 754, 157,695 triangles). All 45 and 150 raw samples were the same
+> value; the median is the sampled frame. A 390×844 sample measured 280 calls,
+> so the old 467/466 pair was neither the documented 1280×720 frame nor the
+> portrait frame; the original sampling point is not recoverable. The corrected
+> figures are **758/754 at 1280×720**, with **142** and **146** calls of margin
+> under the unchanged 900-call smoke ceiling. The graded B-18 story-tree frame
+> measured **842** calls (58 calls of margin) after the art was reduced from 932
+> to 37 story-site meshes.
+>
+> Iteration 56 adds B-18, the Storykeeper's Tree: nine authored pages, the
+> lesson state machine, story-tree art, two new page glyphs and 31 baked clips.
+> The local production build with the full 686-clip manifest measured
+> **1,191,001 B raw / 318,637 B gzip**. Raw remains inside the unchanged
+> **1,175 kB (1,203,200 B)** ceiling with **12,199 B** headroom. Gzip moves to
+> **314 kB (321,536 B)** with **2,899 B** local headroom because the new story
+> copy and lesson data compress less well than the average bundle; the
+> clean-download beta.46 package figures are recorded in
+> `docs/iterations/56-storykeeper-tree.md` and are authoritative. The baked
+> library is **686 clips / 8,871,678 B**, leaving **41,218 B** under the
+> unchanged 8.5 MiB voice ceiling. `npm test` on the release tree: **251 tests,
+> 251 pass**.
 
 Performance is a budget, not an opinion. This file records the numbers a change
 must stay inside, how each number is measured, and what was measured on which
@@ -72,7 +100,7 @@ date.
 |---|---|---|
 | Draw calls, opening view | ≤ 120 | review + smoke test ceiling 900 for any view |
 | Triangles, opening view | ≤ 140,000 | review |
-| JS bundle (raw / gzip) | 1,175 kB / 309 kB | `scripts/check-budget.mjs` (CI) |
+| JS bundle (raw / gzip) | 1,175 kB / 314 kB | `scripts/check-budget.mjs` (CI) |
 | CSS (raw / gzip) | 60 kB / 20 kB | same |
 | Voice library | 8.5 MiB | same + `tests/voice-*.test.js` |
 | Android p95 frame time | ≤ 33 ms | physical device, `docs/PLAYTEST.md` |

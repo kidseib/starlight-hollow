@@ -21,6 +21,7 @@ import {
 import { MEASURE_GAPS, plankGlyph } from './measure.js';
 import { RHYTHM_PADS, RHYTHM_ROUNDS, RHYTHM_SEQUENCE, rhythmGlyph } from './rhythm.js';
 import { TRACE_LETTERS } from './trace.js';
+import { STORY_ROUNDS, firstStoryChoices, storyAnswer } from './lesson.js';
 
 export const PUZZLE_SPARKLES = 8;
 
@@ -368,6 +369,43 @@ export const WORLD_PUZZLES = [
     answer: 'clap',
   },
 
+  // B-18: the curriculum story. One tree, nine pages: a grapheme from each
+  // phonics set 4–7, two sight words, two bonds to twenty and a place-value
+  // bundle. Each page is heard in one whole sentence, and every page lights a
+  // real lantern on the Storykeeper's Tree.
+  {
+    id: 'words-story',
+    zone: 'words',
+    kind: 'lesson',
+    mechanism: 'story-tree',
+    subject: 'words',
+    title: "The Storykeeper's Tree",
+    at: { x: 34, z: 26 },
+    faceTo: { x: 18, z: 20 },
+    icon: '📖',
+    instruction:
+      "This is the Storykeeper's Tree. Listen to the page, then zap the stone that answers it. Every page lights a lantern.",
+    travel:
+      'Its pages are waiting.',
+    hint:
+      'Listen again. The question tells you the sound, the word or the number. Try the stone that matches, and take all the time you need.',
+    success:
+      "Every page is turned! The Storykeeper's Tree is glowing, and the whole story is yours.",
+    wrong:
+      'Not that one. Listen again, then try another stone. Nothing you have lit will go out.',
+    rounds: STORY_ROUNDS,
+    answer: STORY_ROUNDS[0].answer,
+    choices: firstStoryChoices().map((choice, index) => ({
+      ...choice,
+      at: [
+        { x: 29.8, z: 23.2 },
+        { x: 32.6, z: 21.8 },
+        { x: 35.4, z: 21.8 },
+        { x: 38.2, z: 23.2 },
+      ][index],
+    })),
+  },
+
   // --------------------------------------------------------- Pattern Peaks --
   // B-17: measure bridge. The ravine needs two planks, not one guess. The near
   // gap is three painted steps, the far gap five; three loose planks carry two,
@@ -550,7 +588,7 @@ export const WORLD_PUZZLES = [
 
 export const PUZZLE_IDS = WORLD_PUZZLES.map((p) => p.id);
 
-export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm', 'trace'];
+export const PUZZLE_KINDS = ['word', 'count', 'sound', 'pattern', 'add', 'blend', 'crossing', 'skip', 'groups', 'next', 'measure', 'rhythm', 'trace', 'lesson'];
 
 export function puzzleFor(id) {
   return WORLD_PUZZLES.find((p) => p.id === id) ?? null;
@@ -598,10 +636,16 @@ export function dimmedChoices(puzzle, misses = 0, level = 'normal', progress = 0
   // A pattern sequence may still need a stone several steps from now, so the
   // "wrong" list is everything not in the remaining sequence. That keeps every
   // stone the child still needs, even one that has already been used.
+  const answer = puzzle.kind === 'lesson' ? storyAnswer(progress) : puzzle.answer;
   const needed = new Set(
-    puzzle.sequence ? puzzle.sequence.slice(Math.max(0, progress)) : [puzzle.answer]
+    puzzle.sequence ? puzzle.sequence.slice(Math.max(0, progress)) : [answer]
   );
-  const wrong = puzzle.choices.filter((c) => !needed.has(c.id));
+  // A story page replaces both the glyphs and the ids on the same four stones.
+  // Narrow the current page's choices, never the first page's stale ids.
+  const pool = puzzle.kind === 'lesson'
+    ? puzzle.rounds?.[progress]?.choices ?? []
+    : puzzle.choices;
+  const wrong = pool.filter((c) => !needed.has(c.id));
   if (!wrong.length) return [];
   // Gentle: one wrong stone lies down on the first miss. Normal: second miss.
   // Stretch waits until the third. Each further miss dims one more, never a
@@ -679,6 +723,7 @@ export function puzzleSkill(puzzle) {
     case 'measure': return 'counting and comparing lengths';
     case 'rhythm': return 'listening and copying a rhythm';
     case 'trace': return 'forming letters with the right stroke order';
+    case 'lesson': return 'listening to pages of sounds, words and numbers';
     default: return 'problem solving';
   }
 }
