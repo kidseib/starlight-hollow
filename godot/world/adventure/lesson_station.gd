@@ -57,6 +57,7 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 
 func _ready() -> void:
 	_settle_on_ground()
+	_add_base_collision()
 	var marble := Scenery.material(Color("#b4abd2"))
 	var ink := Scenery.material(Color("#3c405c"))
 	idle_surface = Scenery.material(accent, 0.2)
@@ -122,8 +123,22 @@ func _ready() -> void:
 func _settle_on_ground() -> void:
 	var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 30.0, global_position - Vector3.UP * 30.0, 1)
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	if not hit.is_empty() and hit.position.y > global_position.y + 0.05:
+	if not hit.is_empty():
 		global_position.y = hit.position.y + 0.04
+
+
+func _add_base_collision() -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = 2.35
+	cylinder.height = 0.30
+	shape.shape = cylinder
+	shape.position.y = 0.15
+	body.add_child(shape)
+	add_child(body)
 
 
 func approach() -> void:

@@ -7,6 +7,8 @@ signal target_changed(target: ZapTarget)
 signal tool_changed(is_whisk: bool)
 signal codex_requested
 signal zap_fired
+signal jumped
+signal landed
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -34,6 +36,9 @@ var coyote := 0.0
 var head_bob := 0.0
 var landing_dip := 0.0
 var was_grounded := false
+var look_velocity := Vector2.ZERO
+var whisk_swing := 0.0
+var whisk_particles: CPUParticles3D
 const WALK_SPEED := 5.4
 const GROUND_ACCEL := 52.0
 const AIR_ACCEL := 28.0
@@ -43,6 +48,7 @@ const JUMP_SPEED := 6.2
 
 
 func _ready() -> void:
+	add_to_group("explorer")
 	touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 	whisk = load("res://assets/models/leafwhisk.glb").instantiate()
 	camera.add_child(whisk)
@@ -50,6 +56,28 @@ func _ready() -> void:
 	whisk.rotation.y = 0.48
 	whisk.hide()
 	fan = whisk.find_child("IntakeFan", true, false)
+	whisk_particles = CPUParticles3D.new()
+	whisk_particles.amount = 22
+	whisk_particles.lifetime = 0.55
+	whisk_particles.local_coords = false
+	whisk_particles.direction = Vector3(0, 0, -1)
+	whisk_particles.spread = 18.0
+	whisk_particles.initial_velocity_min = 1.2
+	whisk_particles.initial_velocity_max = 2.8
+	whisk_particles.gravity = Vector3.ZERO
+	whisk_particles.scale_amount_min = 0.35
+	whisk_particles.scale_amount_max = 0.85
+	whisk_particles.color = Color("#d9fff2")
+	var mote := SphereMesh.new()
+	mote.radius = 0.035
+	mote.height = 0.07
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#e9fff6"), 1.5)
+	whisk_particles.mesh = mote
+	whisk_particles.emitting = false
+	whisk.add_child(whisk_particles)
+	whisk_particles.position = Vector3(0, 0, -0.55)
 
 
 func set_active(value: bool) -> void:
@@ -172,9 +200,15 @@ func _physics_process(delta: float) -> void:
 		jump_buffer = 0.0
 		coyote = 0.0
 		landing_dip = -0.045
+		jumped.emit()
 	pending_jump = false
+	var fall_speed := velocity.y
+	var was_floor := is_on_floor()
 	move_and_slide()
 	was_grounded = is_on_floor()
+	if was_grounded and not was_floor and fall_speed < -2.0:
+		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
+		landed.emit()
 	landing_dip = move_toward(landing_dip, 0.0, delta * 4.0)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
@@ -196,8 +230,19 @@ func _physics_process(delta: float) -> void:
 			zap_fired.emit()
 			if current_target:
 				current_target.zap()
+		else:
+			whisk_swing = 1.0
 	if using_whisk:
-		fan.rotate_z(delta * (21.0 if zap_held() else 2.0))
+		whisk_swing = move_toward(whisk_swing, 0.0, delta * 5.0)
+		if is_instance_valid(fan):
+			fan.rotate_z(delta * (21.0 if zap_held() else 2.0))
+		if is_instance_valid(whisk_particles):
+			whisk_particles.emitting = zap_held() and not reduced_motion
+		whisk.rotation.z = sin(whisk_swing * PI) * 0.18
+	else:
+		if is_instance_valid(whisk_particles):
+			whisk_particles.emitting = false
+		whisk.rotation.z = 0.0
 
 
 func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:

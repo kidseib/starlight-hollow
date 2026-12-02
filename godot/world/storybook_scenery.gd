@@ -11,6 +11,17 @@ var terrain: Node3D
 var exclusions: Array[Vector4] = []
 var rng := RandomNumberGenerator.new()
 
+const TREE_FILES := {
+"grove": ["CommonTree_1.glb", "BirchTree_1.glb"],
+"falls": ["CommonTree_2.glb", "CommonTree_3.glb"],
+"peaks": ["PineTree_3.glb", "PineTree_4.glb"],
+"words": ["BirchTree_3.glb", "CommonTree_5.glb"],
+"cove": ["BirchTree_1.glb", "CommonTree_3.glb"],
+"hollow": ["PineTree_3.glb", "CommonTree_1.glb"],
+}
+const ROCK_FILES := ["Rock_1.glb", "Rock_4.glb", "Rock_Moss_1.glb"]
+const BUSH_FILES := ["Bush_1.glb", "Bush_2.glb"]
+
 
 func setup(id: String, data: Dictionary, landscape: Node3D, blockers: Array[Vector4]) -> void:
 	zone_id = id
@@ -289,40 +300,27 @@ func _petal_material() -> StandardMaterial3D:
 func _build_shrubs() -> void:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.use_colors = true
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.55
-	mesh.height = 0.92
-	mesh.radial_segments = 9
-	mesh.rings = 5
-	multi.mesh = mesh
+	multi.mesh = _authored_mesh("res://assets/nature/" + BUSH_FILES[rng.randi_range(0, BUSH_FILES.size() - 1)])
 	multi.instance_count = 32
 	var placed := 0
 	for i in 32:
 		var at := _spot(48.0, 8.0)
 		if at == Vector3(INF, INF, INF):
 			continue
-		var scale := rng.randf_range(0.7, 1.5)
-		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale * 1.2, scale, scale * 1.2)), at + Vector3.UP * 0.35 * scale))
-		multi.set_instance_color(placed, Color("#4f9b57").lerp(Color("#9bd36a"), rng.randf()))
+		var scale := rng.randf_range(0.35, 0.75)
+		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3.ONE * scale * 100.0)
+		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.UP * 0.02))
 		placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
-	node.material_override = _petal_material()
 	add_child(node)
 
 
 func _build_rocks() -> void:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.use_colors = true
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.45
-	mesh.height = 0.7
-	mesh.radial_segments = 6
-	mesh.rings = 3
-	multi.mesh = mesh
+	multi.mesh = _authored_mesh("res://assets/nature/" + ROCK_FILES[rng.randi_range(0, ROCK_FILES.size() - 1)])
 	multi.instance_count = 34
 	var placed := 0
 	for i in 34:
@@ -330,13 +328,14 @@ func _build_rocks() -> void:
 		if at == Vector3(INF, INF, INF):
 			continue
 		var scale := rng.randf_range(0.5, 1.6)
-		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale * 0.7, scale)), at + Vector3.UP * 0.12 * scale))
-		multi.set_instance_color(placed, Color("#7d789b").lerp(Color("#c4b9d6"), rng.randf()))
+		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3(scale, scale * 0.82, scale) * 100.0)
+		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.UP * 0.02))
+		if scale > 0.9:
+			_add_rock_collision(at, 0.48 * scale)
 		placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
-	node.material_override = _petal_material()
 	add_child(node)
 
 
@@ -380,6 +379,86 @@ func _build_mushrooms() -> void:
 	cap_node.multimesh = caps
 	cap_node.material_override = _petal_material()
 	add_child(cap_node)
+
+
+func _build_trees() -> void:
+	var variants: Array = TREE_FILES.get(zone_id, ["CommonTree_1.glb", "BirchTree_1.glb"])
+	var groups := {}
+	for i in 26:
+		var at := _spot(44.0, 9.5)
+		if at == Vector3(INF, INF, INF):
+			continue
+		var key: String = variants[i % variants.size()]
+		if not groups.has(key):
+			groups[key] = []
+		groups[key].append([at, rng.randf_range(0.82, 1.32), rng.randf_range(0, TAU)])
+	for key: String in groups:
+		var entries: Array = groups[key]
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = _authored_mesh("res://assets/nature/" + key)
+		multi.instance_count = entries.size()
+		for i in entries.size():
+			var entry: Array = entries[i]
+			var at: Vector3 = entry[0]
+			var scale: float = entry[1]
+			var yaw: float = entry[2]
+			var basis := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3.ONE * scale * 100.0)
+			multi.set_instance_transform(i, Transform3D(basis, at + Vector3.UP * 0.02))
+			_add_tree_collision(at, 0.34 * scale, 3.4 * scale)
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = multi
+		add_child(node)
+	for i in 8:
+		var at := _spot(34.0, 12.0)
+		if at == Vector3(INF, INF, INF):
+			continue
+		var blossom := AdventureContent.color(int(definition.palette.accent)).lerp(Color("#ffc5d9"), 0.45)
+		Scenery.orb(self, rng.randf_range(0.08, 0.16), at + Vector3.UP * 0.08, Scenery.material(blossom, 0.15))
+
+
+func _authored_mesh(path: String) -> Mesh:
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return null
+	var node := packed.instantiate()
+	var result: Mesh = null
+	for child in node.find_children("*", "MeshInstance3D", true, false):
+		var item := child as MeshInstance3D
+		if item.mesh:
+			result = item.mesh
+			break
+	node.queue_free()
+	return result
+
+
+func _add_tree_collision(at: Vector3, radius: float, height: float) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = radius
+	cylinder.height = height
+	shape.shape = cylinder
+	shape.position.y = height * 0.5
+	body.add_child(shape)
+	body.position = at
+	add_child(body)
+
+
+func _add_rock_collision(at: Vector3, radius: float) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = radius
+	shape.shape = sphere
+	shape.position.y = radius * 0.55
+	body.add_child(shape)
+	body.position = at
+	add_child(body)
 
 
 func _build_petals() -> void:
@@ -491,94 +570,6 @@ func _build_clouds() -> void:
 	node.material_override = surface
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
-
-
-func _build_trees() -> void:
-	var specs: Array[Dictionary] = []
-	for i in 16:
-		var at := _spot(44.0, 11.0)
-		if at == Vector3(INF, INF, INF):
-			continue
-		specs.append({"at": at, "hero": false})
-	for i in 10:
-		var at := _spot(29.0, 11.5)
-		if at == Vector3(INF, INF, INF):
-			continue
-		specs.append({"at": at, "hero": true})
-
-	var trunk_mesh := CylinderMesh.new()
-	trunk_mesh.top_radius = 0.20
-	trunk_mesh.bottom_radius = 0.33
-	trunk_mesh.height = 3.2
-	trunk_mesh.radial_segments = 8
-	var crown_mesh := SphereMesh.new()
-	crown_mesh.radius = 1.0
-	crown_mesh.height = 2.0
-	crown_mesh.radial_segments = 14
-	crown_mesh.rings = 7
-	var trunk_multi := MultiMesh.new()
-	trunk_multi.transform_format = MultiMesh.TRANSFORM_3D
-	trunk_multi.use_colors = true
-	trunk_multi.mesh = trunk_mesh
-	trunk_multi.instance_count = specs.size()
-	var crown_multi := MultiMesh.new()
-	crown_multi.transform_format = MultiMesh.TRANSFORM_3D
-	crown_multi.use_colors = true
-	crown_multi.mesh = crown_mesh
-	crown_multi.instance_count = specs.size() * 3
-	var trunk_color := AdventureContent.color(int(definition.palette.trunk))
-	var leaf := AdventureContent.color(int(definition.palette.leaf))
-	var leaf_alt := AdventureContent.color(int(definition.palette.leafAlt))
-	var blossom := AdventureContent.color(int(definition.palette.accent)).lerp(Color("#ffc5d9"), 0.45)
-	var crown_at := 0
-	for index in specs.size():
-		var spec: Dictionary = specs[index]
-		var at: Vector3 = spec.at
-		var scale := rng.randf_range(0.82, 1.22)
-		var height := rng.randf_range(2.5, 4.2)
-		var yaw := rng.randf_range(0, TAU)
-		var trunk_basis := Basis(Vector3.UP, yaw).scaled(Vector3(scale, height / 3.2, scale))
-		trunk_multi.set_instance_transform(index, Transform3D(trunk_basis, at + Vector3.UP * height * 0.5))
-		trunk_multi.set_instance_color(index, trunk_color.lerp(Color("#6f4a3d"), rng.randf_range(0.0, 0.3)))
-		var crown := at + Vector3.UP * (height + 0.45 * scale)
-		var colors: Array[Color] = [leaf, leaf_alt, leaf.lerp(Color("#ffe3a0"), 0.12)]
-		var offsets: Array[Vector3] = [
-			Vector3.ZERO,
-			Vector3(0.72, 0.05, 0.30) * scale,
-			Vector3(-0.58, -0.04, -0.30) * scale,
-		]
-		var radii: Array[float] = [1.25, 0.86, 0.74]
-		for j in 3:
-			var basis := Basis(Vector3.UP, yaw + j * 1.7).scaled(Vector3(radii[j] * scale, radii[j] * scale * 0.78, radii[j] * scale))
-			crown_multi.set_instance_transform(crown_at, Transform3D(basis, crown + offsets[j]))
-			crown_multi.set_instance_color(crown_at, colors[j].lerp(blossom, 0.12 if spec.hero and j == 0 else 0.0))
-			crown_at += 1
-		if spec.hero:
-			var body := StaticBody3D.new()
-			body.collision_layer = 1
-			body.collision_mask = 0
-			var shape := CollisionShape3D.new()
-			var cylinder := CylinderShape3D.new()
-			cylinder.radius = 0.38 * scale
-			cylinder.height = height
-			shape.shape = cylinder
-			shape.position.y = height * 0.5
-			body.add_child(shape)
-			add_child(body)
-			body.position = at
-	var trunk_node := MultiMeshInstance3D.new()
-	trunk_node.multimesh = trunk_multi
-	trunk_node.material_override = _tree_material()
-	add_child(trunk_node)
-	var crown_node := MultiMeshInstance3D.new()
-	crown_node.multimesh = crown_multi
-	crown_node.material_override = _tree_material()
-	add_child(crown_node)
-	for i in 8:
-		var at := _spot(34.0, 12.0)
-		if at == Vector3(INF, INF, INF):
-			continue
-		Scenery.orb(self, rng.randf_range(0.08, 0.16), at + Vector3.UP * 0.08, Scenery.material(blossom, 0.15))
 
 
 func _tree_material() -> StandardMaterial3D:

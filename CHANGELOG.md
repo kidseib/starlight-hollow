@@ -14,6 +14,14 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+### Godot Alpha 5 (Windows and Android)
+
+- Every island now has its own chapter title and a spoken arrival and completion line, so the journey reads as one story.
+- Letterleaf Grove, Tallybrook Falls, Pattern Peaks, Storysong Glade, Pebblecount Cove and Lantern Hollow each have a distinct landmark that can be seen from the island landing.
+- After the Star Tree wakes, each island leaves a return lantern to find and light. Lighting all five makes the meadow festival lights appear and gives the story a warm postgame home.
+- Jumping, landing, the Leafwhisk and every successful zap now have clearer sound and light feedback. Island ambience plays continuously and softens under speech.
+- The pond bridge and its edge rocks can now be walked on instead of through.
+
 ### Godot Alpha 4 (Windows and Android)
 
 - Starlight Hollow opens with a short, skippable story: the Star Tree lost its light, Honey has been looking for an explorer, and the first sunbeams are waiting in Sunbeam Meadow.

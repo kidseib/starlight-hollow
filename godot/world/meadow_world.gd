@@ -598,6 +598,24 @@ func _build_pond_bridge() -> void:
 		plank.material_override = wood
 		plank.position = Vector3(-22.0 + i * 0.62, WATER_LEVEL + 0.38, 8.0)
 		add_child(plank)
+	var deck := StaticBody3D.new()
+	deck.collision_layer = 1
+	deck.collision_mask = 0
+	var deck_shape := CollisionShape3D.new()
+	var deck_box := BoxShape3D.new()
+	deck_box.size = Vector3(8.2, 0.18, 4.8)
+	deck_shape.shape = deck_box
+	deck_shape.position = Vector3(-18.2, WATER_LEVEL + 0.36, 8.0)
+	deck.add_child(deck_shape)
+	add_child(deck)
+	for i in 18:
+		var angle := TAU * i / 18.0
+		if absf(sin(angle)) < 0.20:
+			continue
+		var at := Vector3(-16.0 + cos(angle) * 7.4, 0, 8.0 + sin(angle) * 5.9)
+		var stone := _add_scene("res://assets/nature/Rock_1.glb", at, 0.55 + (i % 3) * 0.12, angle)
+		if stone:
+			_add_rock_collision(stone, 0.42)
 	for side in [-1.0, 1.0]:
 		var rail := MeshInstance3D.new()
 		var box := BoxMesh.new()

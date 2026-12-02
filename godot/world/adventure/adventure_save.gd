@@ -21,6 +21,8 @@ var upgrades := {}
 var shards := {}
 var placed := {}
 var grotto := false
+var story := {}
+var return_lights := {}
 const SUBJECTS := ["letters", "words", "numbers", "patterns", "memory", "time"]
 var learning := {}
 var difficulty := "auto"
@@ -49,6 +51,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var discovery_ids := {"meadow-sunstone": true}
 	var sparkle_ids := {}
 	var gate_ids := {}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true}
 	for world: Dictionary in content.zones.values():
 		for lesson: Dictionary in world.stations + world.puzzles:
 			station_ids[lesson.id] = true
@@ -61,6 +64,11 @@ func _init(catalog: AdventureContent, path: String) -> void:
 			discovery_ids[beam.id] = true
 		if opening.get("starling") is Dictionary:
 			discovery_ids[opening.starling.id] = true
+		var story_data: Dictionary = world.get("story", {})
+		for key in ["intro", "outro"]:
+			var line: Variant = story_data.get(key)
+			if line is Array and not line.is_empty() and line[0] is String:
+				story_ids[line[0]] = true
 	for id: String in content.zones:
 		for i in content.zones[id].sparkles.size():
 			sparkle_ids["%s:%d" % [id, i]] = true
@@ -82,6 +90,11 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		if complete:
 			stars[id] = true
 	ended = latest.get("ended") == true and stars.size() == content.star_order.size()
+	story = _known_ids(latest.get("story"), story_ids)
+	var light_ids := {}
+	for id: String in content.star_order:
+		light_ids[id] = true
+	return_lights = _known_ids(latest.get("return_lights"), light_ids) if ended else {}
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	var bundle_data: Variant = latest.get("bundles")
 	var gift_data: Variant = latest.get("gifts")
@@ -113,6 +126,7 @@ func write() -> void:
 	file.store_string(JSON.stringify({
 		"version": 1, "revision": revision, "zone": zone, "ended": ended,
 		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
+		"story": story.keys(), "return_lights": return_lights.keys(),
 		"bundles": bundles, "gifts": gifts, "gates": gates.keys(), "arbor": arbor, "wishes": wishes, "legacy_bonus": legacy_bonus,
 		"upgrades": upgrades.keys(), "shards": shards.keys(), "placed": placed.keys(), "grotto": grotto,
 		"learning": learning, "difficulty": difficulty,
@@ -326,6 +340,14 @@ func _restore_hub(data: Dictionary) -> void:
 					"attempts": attempts, "misses": _bounded(entry.get("misses"), 100000),
 					"firstTry": _bounded(entry.get("firstTry"), attempts),
 				}
+
+
+func lantern_count() -> int:
+	return return_lights.size()
+
+
+func festival_ready() -> bool:
+	return ended and lantern_count() >= content.star_order.size()
 
 
 func grotto_unlocked() -> bool:

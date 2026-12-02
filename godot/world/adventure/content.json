@@ -491,7 +491,12 @@
           ],
           "gate": null
         }
-      ]
+      ],
+      "chapter": {
+        "number": 0,
+        "title": "The Sleeping Tree",
+        "subtitle": "A quiet meadow at the edge of everything."
+      }
     },
     "grove": {
       "shard": [
@@ -1134,7 +1139,32 @@
           ],
           "gate": null
         }
-      ]
+      ],
+      "chapter": {
+        "number": 1,
+        "title": "The Lost Letters",
+        "subtitle": "A green library where every sound has a home."
+      },
+      "landmark": {
+        "kind": "book",
+        "at": [0, 0, 14],
+        "yaw": 0.0
+      },
+      "lantern_at": [
+        -6,
+        0,
+        27
+      ],
+      "story": {
+        "intro": [
+          "story-grove-arrive",
+          "Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes."
+        ],
+        "outro": [
+          "story-grove-complete",
+          "The grove is singing again! One Starberry is yours."
+        ]
+      }
     },
     "falls": {
       "shard": [
@@ -2246,7 +2276,32 @@
           ],
           "gate": null
         }
-      ]
+      ],
+      "chapter": {
+        "number": 2,
+        "title": "The Counting Falls",
+        "subtitle": "A tumbling river that counts every drop."
+      },
+      "landmark": {
+        "kind": "wheel",
+        "at": [0, 0, 14],
+        "yaw": 0.0
+      },
+      "lantern_at": [
+        6,
+        0,
+        27
+      ],
+      "story": {
+        "intro": [
+          "story-falls-arrive",
+          "Tallybrook Falls counts every drop. The numbers have tumbled out of order."
+        ],
+        "outro": [
+          "story-falls-complete",
+          "The falls are counting in order again! One Starberry is yours."
+        ]
+      }
     },
     "peaks": {
       "shard": [
@@ -2899,7 +2954,32 @@
             ]
           }
         }
-      ]
+      ],
+      "chapter": {
+        "number": 3,
+        "title": "The Pattern Keeper",
+        "subtitle": "Wind-carved steps that remember every order."
+      },
+      "landmark": {
+        "kind": "spire",
+        "at": [0, 0, 14],
+        "yaw": 0.0
+      },
+      "lantern_at": [
+        -6,
+        0,
+        27
+      ],
+      "story": {
+        "intro": [
+          "story-peaks-arrive",
+          "Pattern Peaks remembers every step. Watch, then copy the pattern."
+        ],
+        "outro": [
+          "story-peaks-complete",
+          "The peaks are steady again! One Starberry is yours."
+        ]
+      }
     },
     "words": {
       "shard": [
@@ -5448,7 +5528,32 @@
           ],
           "gate": null
         }
-      ]
+      ],
+      "chapter": {
+        "number": 4,
+        "title": "The Storysong",
+        "subtitle": "A glade where words become music and stories."
+      },
+      "landmark": {
+        "kind": "stage",
+        "at": [0, 0, 14],
+        "yaw": 0.0
+      },
+      "lantern_at": [
+        6,
+        0,
+        27
+      ],
+      "story": {
+        "intro": [
+          "story-words-arrive",
+          "Storysong Glade is full of stories. The words are waiting for you to read them."
+        ],
+        "outro": [
+          "story-words-complete",
+          "The glade is singing its story again! One Starberry is yours."
+        ]
+      }
     },
     "cove": {
       "shard": [
@@ -6111,7 +6216,32 @@
           ],
           "gate": null
         }
-      ]
+      ],
+      "chapter": {
+        "number": 5,
+        "title": "The Moonlit Tide",
+        "subtitle": "A pebble shore where the sea keeps count."
+      },
+      "landmark": {
+        "kind": "lighthouse",
+        "at": [0, 0, 14],
+        "yaw": 0.0
+      },
+      "lantern_at": [
+        -6,
+        0,
+        27
+      ],
+      "story": {
+        "intro": [
+          "story-cove-arrive",
+          "Pebblecount Cove has lost count of its pebbles. Help the tide put them back in order."
+        ],
+        "outro": [
+          "story-cove-complete",
+          "The cove is counting again! One Starberry is yours."
+        ]
+      }
     },
     "hollow": {
       "shard": [
@@ -6445,7 +6575,21 @@
             ]
           }
         }
-      ]
+      ],
+      "chapter": {
+        "number": 6,
+        "title": "Lantern Hollow",
+        "subtitle": "A quiet place made of light and wishes."
+      },
+      "landmark": {
+        "kind": "moon",
+        "at": [
+          0,
+          0,
+          22
+        ],
+        "yaw": 0.0
+      }
     }
   },
   "lines": {
@@ -6483,7 +6627,7 @@
     ],
     "home": [
       "call-site-05b38371",
-      "You found this island\u2019s Starberry. Walk back through the glowing arch to the meadow, or stay and explore."
+      "You found this island’s Starberry. Walk back through the glowing arch to the meadow, or stay and explore."
     ],
     "wake": [
       "tree-all",
@@ -7321,7 +7465,7 @@
           ],
           [
             "gift-line-7111fc66",
-            "Another posy \u2014 a butterfly came to see."
+            "Another posy — a butterfly came to see."
           ],
           [
             "gift-line-27c233ff",
@@ -7349,7 +7493,7 @@
           ],
           [
             "gift-line-0d83120a",
-            "More sunshine \u2014 the coals are glowing."
+            "More sunshine — the coals are glowing."
           ],
           [
             "gift-line-51adace2",
@@ -7377,7 +7521,7 @@
           ],
           [
             "gift-line-45fd0e64",
-            "Two lanterns \u2014 I can see the whole path."
+            "Two lanterns — I can see the whole path."
           ],
           [
             "gift-line-152716ca",
@@ -7426,11 +7570,11 @@
     ],
     "full": [
       "call-site-e20144cd",
-      "My garden is full! Look at the bare arbor behind it \u2014 one more gift and it will wake."
+      "My garden is full! Look at the bare arbor behind it — one more gift and it will wake."
     ],
     "empty": [
       "arbor-empty-8c6ddc8f",
-      "The arbor loves any bundle \u2014 a posy, a sun puff or a mote lantern. Gather one and come back."
+      "The arbor loves any bundle — a posy, a sun puff or a mote lantern. Gather one and come back."
     ],
     "phases": [
       {

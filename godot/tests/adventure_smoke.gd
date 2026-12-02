@@ -86,6 +86,7 @@ func _run() -> void:
 		if lesson.definition.id == "words-library":
 			await _solve_bonus(lesson)
 			break
+	await _exercise_return_lantern()
 	await _stop_game()
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
@@ -285,6 +286,16 @@ func _exercise_legacy() -> void:
 		"Legacy import restores supported progress and rejects unknown or unearned unlocks")
 	for slot in 2:
 		DirAccess.remove_absolute("%s-old-%d.json" % [base, slot])
+
+
+func _exercise_return_lantern() -> void:
+	_check(is_instance_valid(game.island.return_lantern), "A finished story leaves a return lantern")
+	if is_instance_valid(game.island.return_lantern):
+		var zone: String = game.island.id
+		game.island._light_return_lantern()
+		await _frames(2)
+		_check(game.progress.return_lights.has(zone), "Lighting a return lantern is saved")
+		_check(not is_instance_valid(game.island.return_lantern), "A lit return lantern leaves the island")
 
 
 func _exercise_library() -> void:

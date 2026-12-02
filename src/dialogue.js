@@ -50,6 +50,23 @@ export const CURATED = [
   { id: 'cheer-small', text: 'Yes! Beautiful!', voice: 'pip' },
   { id: 'cheer-big', text: 'You did it! The whole hollow is sparkling now!', voice: 'pip' },
 
+  // ---- the full adventure (Alpha 5) -------------------------------------
+  { id: 'story-grove-arrive', text: 'Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes.', voice: 'pip' },
+  { id: 'story-grove-complete', text: 'The grove is singing again! One Starberry is yours.', voice: 'pip' },
+  { id: 'story-falls-arrive', text: 'Tallybrook Falls counts every drop. The numbers have tumbled out of order.', voice: 'pip' },
+  { id: 'story-falls-complete', text: 'The falls are counting in order again! One Starberry is yours.', voice: 'pip' },
+  { id: 'story-peaks-arrive', text: 'Pattern Peaks remembers every step. Watch, then copy the pattern.', voice: 'pip' },
+  { id: 'story-peaks-complete', text: 'The peaks are steady again! One Starberry is yours.', voice: 'pip' },
+  { id: 'story-words-arrive', text: 'Storysong Glade is full of stories. The words are waiting for you to read them.', voice: 'pip' },
+  { id: 'story-words-complete', text: 'The glade is singing its story again! One Starberry is yours.', voice: 'pip' },
+  { id: 'story-cove-arrive', text: 'Pebblecount Cove has lost count of its pebbles. Help the tide put them back in order.', voice: 'pip' },
+  { id: 'story-cove-complete', text: 'The cove is counting again! One Starberry is yours.', voice: 'pip' },
+  { id: 'story-tree-finale', text: 'Every Starberry is home. Look! The Star Tree is waking up!', voice: 'pip' },
+  { id: 'story-lantern', text: 'A return lantern! Light it, and the hollow will remember your kindness.', voice: 'pip' },
+  { id: 'story-lantern-progress', text: 'Another lantern is shining! The hollow is getting brighter.', voice: 'pip' },
+  { id: 'story-festival', text: 'Every lantern is lit! The whole hollow is singing. This is your home now.', voice: 'narrator' },
+  { id: 'story-festival-thanks', text: 'Thank you, explorer. Come back whenever you like. The lanterns will wait for you.', voice: 'pip' },
+
   // ---- the Star Tree ----------------------------------------------------
   { id: 'tree-all', text: 'You found all five Starberries! Bring them to the Star Tree in the meadow!', voice: 'pip' },
   { id: 'tree-wake', text: 'The Star Tree is waking up! Look at all those lights!', voice: 'narrator' },

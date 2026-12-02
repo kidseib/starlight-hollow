@@ -9,6 +9,7 @@ signal discovery_found(id: String)
 signal sparkle_found(id: String)
 signal bundle_gathered(kind: String)
 signal shard_found(line: Array)
+signal lantern_lit(id: String)
 
 var id: String
 var catalog: AdventureContent
@@ -37,6 +38,10 @@ var shard: Node3D
 var shard_spec: Dictionary
 var honey: Honey
 var honey_idle := 0.0
+var landmark: Node3D
+var landmark_beam: MeshInstance3D
+var return_lantern: Node3D
+var return_target: ZapTarget
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -92,6 +97,7 @@ func _ready() -> void:
 			lesson.completed.connect(func(item: LessonStation) -> void: _stage_state(item.definition.id, true))
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
+	_add_landmark()
 	_add_friends()
 	_add_curios()
 	for spec: Dictionary in definition.secrets:
@@ -107,6 +113,7 @@ func _ready() -> void:
 	add_child(honey)
 	honey.spoke.connect(func(line: Array) -> void: narrated.emit(line))
 	honey.petted.connect(func() -> void: narrated.emit(catalog.lines.praise))
+	_add_return_lantern()
 	update_berry()
 
 
@@ -114,12 +121,15 @@ func _scenery_exclusions() -> Array[Vector4]:
 	var out: Array[Vector4] = [Vector4(0, 0, 7, 0)]
 	for spec: Dictionary in definition.stations + definition.puzzles:
 		if spec.has("at"):
-			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 4.0, 0))
+			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 7.5, 0))
 	for spec: Dictionary in definition.portals:
 		if spec.has("at"):
 			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 3.2, 0))
 	for spec: Dictionary in definition.friends:
 		out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 2.4, 0))
+	var landmark_spec: Dictionary = definition.get("landmark", {})
+	if landmark_spec.has("at"):
+		out.append(Vector4(float(landmark_spec.at[0]), float(landmark_spec.at[2]), 12.0, 0))
 	for spec: Dictionary in definition.secrets:
 		out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 1.8, 0))
 	return out
@@ -161,6 +171,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		elif gap < 2.35:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
+	_tick_landmark(delta)
+	_tick_return_lantern(delta, explorer)
 	_tick_curios(delta, explorer)
 	if is_instance_valid(berry):
 		berry.position.y = float(definition.center[1]) + 1.25 + sin(time * 2.4) * 0.21
@@ -191,6 +203,193 @@ func tick(delta: float, explorer: Explorer) -> void:
 			discovery_found.emit(key)
 
 
+func _ground_at(x: float, z: float) -> float:
+	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return hit.position.y if not hit.is_empty() else 0.0
+
+
+func _solid(parent: Node3D, shape: Shape3D, at: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position = at
+	body.add_child(collider)
+	parent.add_child(body)
+	return body
+
+
+func _add_landmark() -> void:
+	var spec: Dictionary = definition.get("landmark", {})
+	if spec.is_empty():
+		return
+	var at := AdventureContent.vec(spec.at)
+	at.y = _ground_at(at.x, at.z)
+	landmark = Node3D.new()
+	landmark.position = at
+	landmark.scale = Vector3.ONE * 1.35
+	landmark.rotation.y = float(spec.get("yaw", 0.0))
+	add_child(landmark)
+	var glow := Scenery.material(accent, 0.55)
+	var stone := Scenery.material(Color("#c9c0d6"))
+	var paper := Scenery.material(Color("#f7efd9"))
+	var dark := Scenery.material(Color("#4b4565"))
+	match String(spec.kind):
+		"book":
+			_solid(landmark, _cylinder(2.2, 0.35), Vector3(0, 0.18, 0))
+			Scenery.box(landmark, Vector3(4.5, 0.28, 2.3), Vector3(0, 0.42, 0), dark)
+			Scenery.box(landmark, Vector3(4.2, 0.16, 2.0), Vector3(0, 0.6, 0), stone)
+			for side in [-1.0, 1.0]:
+				var cover := Scenery.box(landmark, Vector3(2.15, 0.14, 2.75), Vector3(1.05 * side, 0.62, 0), dark)
+				cover.rotation.z = -0.26 * side
+				cover.rotation.y = 0.12 * side
+				var page := Scenery.box(landmark, Vector3(1.95, 0.15, 2.55), Vector3(1.02 * side, 0.76, 0), paper)
+				page.rotation.z = -0.26 * side
+				page.rotation.y = 0.12 * side
+				for row in 3:
+					var line := Scenery.box(landmark, Vector3(1.62, 0.012, 0.035), Vector3(1.0 * side, 0.86, -0.72 + row * 0.72), dark)
+					line.rotation.z = -0.26 * side
+					line.rotation.y = 0.12 * side
+			Scenery.column(landmark, 0.12, 1.45, Vector3(0, 0.95, 0), dark, 8)
+			Scenery.orb(landmark, 0.18, Vector3(0, 1.72, 0), glow)
+			for i in 5:
+				var mote := Scenery.orb(landmark, 0.10, Vector3(-1.6 + i * 0.8, 1.5 + sin(i) * 0.35, 0.4), glow)
+				mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		"wheel":
+			_solid(landmark, _cylinder(2.25, 0.5), Vector3(0, 0.25, 0))
+			var wheel := Node3D.new()
+			wheel.position = Vector3(0, 2.4, 0)
+			landmark.add_child(wheel)
+			Scenery.ring(wheel, 1.85, 0.16, Vector3.ZERO, glow).rotation.x = PI * 0.5
+			for i in 8:
+				var angle := TAU * i / 8.0
+				var spoke := Scenery.column(wheel, 0.07, 3.5, Vector3.ZERO, dark, 6)
+				spoke.rotation.z = angle
+			Scenery.orb(wheel, 0.30, Vector3.ZERO, glow)
+			for side in [-1.0, 1.0]:
+				Scenery.column(landmark, 0.30, 3.8, Vector3(side * 2.45, 1.9, 0), stone, 10)
+				Scenery.orb(landmark, 0.22, Vector3(side * 2.45, 3.86, 0), glow)
+			for i in 6:
+				var angle := TAU * i / 6.0
+				Scenery.orb(wheel, 0.16, Vector3(cos(angle) * 2.05, sin(angle) * 2.05, 0), glow)
+		"spire":
+			_solid(landmark, _cylinder(2.1, 0.55), Vector3(0, 0.27, 0))
+			Scenery.column(landmark, 1.6, 0.45, Vector3(0, 0.22, 0), dark, 8)
+			for i in 5:
+				var radius := 1.45 - i * 0.22
+				Scenery.ring(landmark, radius, 0.12, Vector3(0, 0.75 + i * 0.62, 0), glow)
+			var crown := PrismMesh.new()
+			crown.size = Vector3(0.8, 1.2, 0.8)
+			Scenery.place(landmark, crown, Vector3(0, 4.2, 0), glow).rotation.z = PI
+		"stage":
+			_solid(landmark, _box(Vector3(4.8, 0.5, 3.2)), Vector3(0, 0.25, 0))
+			Scenery.box(landmark, Vector3(4.8, 0.35, 3.2), Vector3(0, 0.36, 0), stone)
+			for side in [-1.0, 1.0]:
+				Scenery.column(landmark, 0.16, 3.6, Vector3(side * 2.25, 2.0, -0.9), dark, 8)
+			Scenery.box(landmark, Vector3(4.8, 0.28, 0.3), Vector3(0, 3.75, -0.9), dark)
+			for side in [-1.0, 1.0]:
+				var curtain := Scenery.box(landmark, Vector3(1.1, 2.7, 0.16), Vector3(side * 1.75, 2.25, -0.72), glow)
+				curtain.rotation.z = 0.08 * side
+			for i in 5:
+				Scenery.orb(landmark, 0.12, Vector3(-1.8 + i * 0.9, 0.58, 1.15), glow)
+		"lighthouse":
+			_solid(landmark, _cylinder(1.55, 0.7), Vector3(0, 0.35, 0))
+			var tower := CylinderMesh.new()
+			tower.top_radius = 0.85
+			tower.bottom_radius = 1.35
+			tower.height = 4.4
+			tower.radial_segments = 12
+			Scenery.place(landmark, tower, Vector3(0, 2.3, 0), stone)
+			Scenery.ring(landmark, 1.35, 0.16, Vector3(0, 0.55, 0), dark)
+			Scenery.box(landmark, Vector3(0.72, 1.15, 0.18), Vector3(0, 0.95, 1.12), dark)
+			for window_y in [1.85, 2.85]:
+				Scenery.box(landmark, Vector3(0.32, 0.42, 0.12), Vector3(0, window_y, 1.16), glow)
+			Scenery.column(landmark, 1.05, 0.28, Vector3(0, 4.6, 0), dark, 12)
+			Scenery.orb(landmark, 0.62, Vector3(0, 5.05, 0), glow)
+			landmark_beam = Scenery.box(landmark, Vector3(0.28, 0.22, 5.5), Vector3(0, 5.05, 0), glow)
+			landmark_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var light := OmniLight3D.new()
+			light.light_color = accent
+			light.light_energy = 1.3
+			light.omni_range = 9.0
+			light.position = Vector3(0, 5.0, 0)
+			landmark.add_child(light)
+		"moon":
+			Scenery.orb(landmark, 1.35, Vector3(0, 2.2, 0), glow)
+			Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), stone)
+			for i in 7:
+				var angle := TAU * i / 7.0
+				Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.2, 2.2 + sin(angle) * 2.2, 0), glow)
+
+
+func _tick_landmark(delta: float) -> void:
+	if not is_instance_valid(landmark):
+		return
+	if is_instance_valid(landmark_beam):
+		landmark_beam.rotation.y += delta * 0.55
+		landmark_beam.rotation.x = 0.12
+
+
+func _add_return_lantern() -> void:
+	if id == "meadow" or not checkpoint.ended or checkpoint.return_lights.has(id):
+		return
+	var at := AdventureContent.vec(definition.get("lantern_at", definition.center))
+	at.y = _ground_at(at.x, at.z)
+	return_lantern = Node3D.new()
+	return_lantern.position = at
+	add_child(return_lantern)
+	var wood := Scenery.material(Color("#5a3d2d"))
+	var glow := Scenery.material(Color("#ffd27a"), 1.7)
+	Scenery.column(return_lantern, 0.12, 2.2, Vector3(0, 1.1, 0), wood, 8)
+	Scenery.box(return_lantern, Vector3(0.55, 0.62, 0.55), Vector3(0, 2.25, 0), glow)
+	Scenery.box(return_lantern, Vector3(0.72, 0.10, 0.72), Vector3(0, 2.58, 0), wood)
+	return_target = ZapTarget.new(Vector3(1.7, 2.4, 1.7))
+	return_lantern.add_child(return_target)
+	return_target.position = Vector3(0, 2.25, 0)
+	return_target.zapped.connect(_light_return_lantern)
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffd27a")
+	light.light_energy = 0.9
+	light.omni_range = 4.5
+	light.position = Vector3(0, 2.2, 0)
+	return_lantern.add_child(light)
+
+
+func _tick_return_lantern(delta: float, explorer: Explorer) -> void:
+	if not is_instance_valid(return_lantern):
+		return
+	return_lantern.rotation.y += delta * 0.35
+	if explorer.position.distance_to(return_lantern.position) < 8.0 and not return_lantern.get_meta("told", false):
+		return_lantern.set_meta("told", true)
+		narrated.emit(["story-lantern", "A return lantern! Light it, and the hollow will remember your kindness."])
+
+
+func _light_return_lantern() -> void:
+	if not is_instance_valid(return_lantern):
+		return
+	checkpoint.return_lights[id] = true
+	checkpoint.write()
+	narrated.emit(["story-lantern", "The hollow remembers your kindness. This lantern will glow forever."])
+	return_lantern.queue_free()
+	return_lantern = null
+	if is_instance_valid(honey):
+		honey.cheer(1.5)
+	lantern_lit.emit(id)
+
+
+func _cylinder(radius: float, height: float) -> CylinderShape3D:
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	return shape
+
+
+func _box(size: Vector3) -> BoxShape3D:
+	var shape := BoxShape3D.new()
+	shape.size = size
+	return shape
 func nearest_lesson(at: Vector3) -> LessonStation:
 	var closest: LessonStation
 	var distance := 10.5

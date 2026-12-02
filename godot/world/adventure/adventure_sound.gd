@@ -4,6 +4,7 @@ extends Node
 const RATE := 22050
 const THEME_LENGTH := 19.2
 var music: AudioStreamPlayer
+var ambient: AudioStreamPlayer
 var effects: AudioStreamPlayer
 var clips := {}
 var themes := {}
@@ -15,8 +16,10 @@ var ducked := false
 
 func _ready() -> void:
 	music = AudioStreamPlayer.new()
+	ambient = AudioStreamPlayer.new()
 	effects = AudioStreamPlayer.new()
 	add_child(music)
+	add_child(ambient)
 	add_child(effects)
 	effects.max_polyphony = 4
 	clips = {
@@ -93,6 +96,9 @@ func _set_theme(id: String) -> void:
 	music.stream = _theme_stream(id)
 	music.volume_db = -18.0
 	music.play()
+	ambient.stream = _ambient_stream(id)
+	ambient.volume_db = -30.0
+	ambient.play()
 
 
 func set_zone(id: String) -> void:
@@ -107,6 +113,10 @@ func tick(delta: float, speech: bool, walking: bool) -> void:
 		music.play()
 	var target := (-24.0 if speech else -15.0) + linear_to_db(maxf(bus_volume, 0.0001))
 	music.volume_db = move_toward(music.volume_db, target, delta * 5.0)
+	var ambient_target := (-34.0 if speech else -29.0) + linear_to_db(maxf(bus_volume, 0.0001))
+	ambient.volume_db = move_toward(ambient.volume_db, ambient_target, delta * 2.5)
+	if not ambient.playing:
+		ambient.play()
 	step_time = maxf(0, step_time - delta)
 	if walking and step_time < 0.01:
 		effect("step")
@@ -119,6 +129,36 @@ func effect(key: String) -> void:
 	effects.stream = clips[key]
 	effects.volume_db = linear_to_db(maxf(bus_volume, 0.0001))
 	effects.play()
+
+
+func _ambient_stream(id: String) -> AudioStreamWAV:
+	var count := roundi(7.0 * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = hash(id) + 71
+	var smooth := 0.0
+	var low := 0.0
+	var water := id == "falls" or id == "cove"
+	var cave := id == "hollow"
+	for i in count:
+		var time := float(i) / RATE
+		smooth = lerpf(smooth, random.randf_range(-1.0, 1.0), 0.012 if cave else 0.045)
+		low = lerpf(low, smooth, 0.006)
+		var sample := smooth * (0.32 if cave else 0.22) + low * 0.38
+		if water:
+			sample += sin(TAU * (74.0 + sin(time * 0.7) * 6.0) * time) * 0.08
+		else:
+			sample += sin(TAU * 196.0 * time) * 0.012
+		var fade := minf(1.0, minf(time / 0.8, (7.0 - time) / 0.8))
+		bytes.encode_s16(i * 2, roundi(clampf(sample * fade, -1.0, 1.0) * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = count
+	return stream
 
 
 func _tone(notes: Array, length: float, gain: float, texture := 0.0, repeat_music := false) -> AudioStreamWAV:
@@ -167,4 +207,5 @@ func _noise(length: float, gain: float) -> AudioStreamWAV:
 
 func stop() -> void:
 	music.stop()
+	ambient.stop()
 	effects.stop()

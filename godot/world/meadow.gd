@@ -47,6 +47,8 @@ var guide_time := 0.0
 var guide_target: Node3D
 var travel_queued := false
 var queued_recording: Array = []
+var line_queue: Array = []
+var festival_lights: Node3D
 var entered := false
 var clock := 0.0
 var cheer := 0.0
@@ -80,10 +82,13 @@ func _ready() -> void:
 	sound.bus_volume = hud.effects_volume
 	hud.effects_changed = func(volume: float) -> void: sound.bus_volume = volume
 	explorer.zap_fired.connect(func() -> void: sound.effect("zap"))
+	explorer.jumped.connect(func() -> void: sound.effect("jump"))
+	explorer.landed.connect(func() -> void: sound.effect("land"))
 	explorer.pause_requested.connect(_pause)
 	explorer.narration_requested.connect(_replay)
 	explorer.codex_requested.connect(func() -> void: hud.toggle_codex())
 	explorer.tool_changed.connect(func(whisk: bool) -> void:
+		sound.effect("tool")
 		_record(catalog.lines.whisk if whisk else catalog.lines.bolt)
 		_refresh_status()
 	)
@@ -112,6 +117,7 @@ func _ready() -> void:
 	)
 	pip.position = Vector3(-2.8, 1.0, 26)
 	_add_tree_sockets()
+	_add_festival_lights()
 	for exit: Dictionary in catalog.zones["meadow"].portals:
 		if exit.to == "grove":
 			_add_grove_trail(AdventureContent.vec(exit.at))
@@ -205,7 +211,8 @@ func _begin_play() -> void:
 	if is_instance_valid(island.honey):
 		island.honey.cheer(0.6)
 	if island.id != "meadow":
-		_guide()
+		if not _story_intro():
+			_guide()
 	elif not progress.opening_ready():
 		opening_step = -1
 		hud.practice_step = -1
@@ -261,7 +268,11 @@ func _record(line: Array) -> void:
 
 func _finish_recording() -> void:
 	if not queued_recording.is_empty():
-		_record(queued_recording)
+		var next := queued_recording
+		queued_recording = []
+		_record(next)
+	elif not line_queue.is_empty():
+		_record(line_queue.pop_front())
 
 
 func _complete() -> void:
@@ -541,6 +552,7 @@ func _load_island(id: String, previous := "") -> void:
 	island.berry_collected.connect(_collect_berry)
 	island.discovery_found.connect(_discover)
 	island.bundle_gathered.connect(garden.gather)
+	island.lantern_lit.connect(_on_lantern_lit)
 	island.shard_found.connect(func(line: Array) -> void:
 		_record(line)
 		_refresh_status()
@@ -623,7 +635,8 @@ func _travel(id: String) -> void:
 	opening_step = -1
 	hud.practice_step = -1
 	_refresh_status()
-	_guide()
+	if not _story_intro():
+		_guide()
 
 
 func _set_sky(palette: Dictionary) -> void:
@@ -666,7 +679,13 @@ func _set_sky(palette: Dictionary) -> void:
 func _collect_berry() -> void:
 	progress.stars[island.id] = true
 	progress.write()
-	_record(catalog.lines.found)
+	var outro: Array = island.definition.get("story", {}).get("outro", [])
+	if not outro.is_empty() and not progress.story.has(outro[0]):
+		progress.story[outro[0]] = true
+		progress.write()
+		_record(outro)
+	else:
+		_record(catalog.lines.found)
 	queued_recording = catalog.lines.wake if progress.stars.size() == catalog.star_order.size() else catalog.lines.home
 	_refresh_status()
 	_celebrate(island)
@@ -740,7 +759,8 @@ func _guide() -> void:
 
 
 func _refresh_status() -> void:
-	var title: String = island.definition.name
+	var chapter: Dictionary = island.definition.get("chapter", {})
+	var title: String = "%s  •  %s" % [chapter.get("title", island.definition.name), island.definition.name]
 	var count := progress.stars.size()
 	if workshop:
 		workshop.refresh()
@@ -751,7 +771,12 @@ func _refresh_status() -> void:
 	if island.id == "hollow":
 		goal = "Explore by moonlight"
 	elif progress.ended and island.id == "meadow":
-		goal = "The Star Tree is awake"
+		if progress.festival_ready():
+			goal = "The whole hollow is singing"
+		else:
+			goal = "Light the return lanterns  •  %d / %d" % [progress.lantern_count(), catalog.star_order.size()]
+	elif progress.ended:
+		goal = "Find and light the return lantern"
 	elif island.id == "meadow" and count == catalog.star_order.size():
 		goal = "Visit the Star Tree"
 	elif island.id == "meadow":
@@ -889,6 +914,49 @@ func _update_tree() -> void:
 	tree_light.light_energy = 1.0 + beams * 0.8 if island.id == "meadow" else 0.0
 	if is_instance_valid(grove_trail):
 		grove_trail.visible = island.id == "meadow" and progress.opening_ready()
+	if is_instance_valid(festival_lights):
+		festival_lights.visible = island.id == "meadow" and progress.festival_ready()
+
+
+func _story_intro() -> bool:
+	if island.id == "meadow":
+		return false
+	var line: Array = island.definition.get("story", {}).get("intro", [])
+	if line.is_empty() or progress.story.has(line[0]):
+		return false
+	progress.story[line[0]] = true
+	progress.write()
+	_record(line)
+	return true
+
+
+func _queue_line(line: Array) -> void:
+	if not line.is_empty():
+		line_queue.append(line)
+
+
+func _on_lantern_lit(_id: String) -> void:
+	_refresh_status()
+	_celebrate(island)
+	if progress.festival_ready():
+		_queue_line(["story-festival", "Every lantern is lit! The whole hollow is singing. This is your home now."])
+		_queue_line(["story-festival-thanks", "Thank you, explorer. Come back whenever you like. The lanterns will wait for you."])
+		progress.story["story-festival"] = true
+		progress.write()
+	else:
+		_queue_line(["story-lantern-progress", "Another lantern is shining! The hollow is getting brighter."])
+
+
+func _add_festival_lights() -> void:
+	festival_lights = Node3D.new()
+	add_child(festival_lights)
+	festival_lights.position = Vector3(0, 5.8, 4.0)
+	var glow := Scenery.material(Color("#ffe6a6"), 1.6)
+	for i in 18:
+		var angle := TAU * i / 18.0
+		var at := Vector3(cos(angle) * (3.2 + (i % 3) * 0.42), sin(angle * 2.0) * 1.2, sin(angle) * (3.2 + (i % 2) * 0.4))
+		Scenery.orb(festival_lights, 0.10, at, glow)
+	festival_lights.visible = false
 
 
 func _import_legacy(code: String) -> void:

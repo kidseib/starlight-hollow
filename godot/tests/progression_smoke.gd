@@ -49,7 +49,31 @@ func _run() -> void:
 	var corrected := AdventureSave.new(content, base + "-hostile")
 	_check(corrected.zone == "meadow", "A hostile locked zone falls back to the meadow")
 
-	for suffix in ["", "-late", "-legacy", "-hostile"]:
+	var story_save := AdventureSave.new(content, base + "-story")
+	for id: String in content.star_order:
+		story_save.stars[id] = true
+		for lesson: Dictionary in content.zones[id].stations:
+			story_save.solved[lesson.id] = true
+	story_save.ended = true
+	story_save.story["story-grove-arrive"] = true
+	story_save.story["invented-story"] = true
+	story_save.return_lights["grove"] = true
+	story_save.return_lights["invented-island"] = true
+	story_save.write()
+	var story_reload := AdventureSave.new(content, base + "-story")
+	_check(story_reload.story.has("story-grove-arrive") and not story_reload.story.has("invented-story"), "Story flags are sanitised to authored lines")
+	_check(story_reload.return_lights.has("grove") and story_reload.return_lights.size() == 1, "Return lights accept only real islands")
+	_check(not story_reload.festival_ready(), "The festival waits for every return light")
+	for id: String in content.star_order:
+		story_reload.return_lights[id] = true
+	_check(story_reload.festival_ready(), "Five return lights wake the festival")
+	var hostile_lights := AdventureSave.new(content, base + "-hostile-lights")
+	hostile_lights.return_lights["grove"] = true
+	hostile_lights.write()
+	var lights_reload := AdventureSave.new(content, base + "-hostile-lights")
+	_check(lights_reload.return_lights.is_empty(), "Return lights cannot exist before the ending")
+
+	for suffix in ["", "-late", "-legacy", "-hostile", "-story", "-hostile-lights"]:
 		for slot in 2:
 			DirAccess.remove_absolute("%s%s-%d.json" % [base, suffix, slot])
 	print("Progression smoke: %d failure(s)" % errors)
