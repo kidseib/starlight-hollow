@@ -50,8 +50,8 @@ then follow the Grove Arch into the existing sign lessons.
   `progression_smoke.gd`, `music_smoke.gd`: 0 failures.
 - `voice_library_smoke.gd`: 548 files, 547 referenced ids, all decode; the new
   guide clip is extra because it is a GDScript constant, not a content id.
-- `adventure_smoke.gd`: run to completion; see `/tmp/adventure2.log` in the
-  development container (0 failing assertions; full log kept by the agent).
+- `adventure_smoke.gd`: **0 failures** to completion (133 PASS lines; full log
+  kept in the development container).
 - Screenshots from Xvfb + Mesa software OpenGL: `/tmp/c6-prompt.png`,
   `/tmp/c8-reward.png`, `/tmp/c8-shape.png`; these are development evidence,
   not a platform playtest.
@@ -60,8 +60,11 @@ then follow the Grove Arch into the existing sign lessons.
 
 - No child playtest has been done. The screenshots show the rendered scene, not
   that a five-to-seven-year-old can finish it alone.
-- The Windows and Android builds for Alpha 3 still need to be exported and
-  inspected; no physical Windows or Android device has run this pass.
+- The Windows build (`161,862,216` bytes) and Android arm64 APK
+  (`79,398,955` bytes) both exported in GitHub Actions and are attached to the
+  `godot-alpha.3` prerelease. The Windows pack is Godot 4.7.2 at offset
+  `109,175,808`; the APK has 1,340 entries and an arm64 `libgodot_android.so`.
+  Neither was run on Windows or Android hardware.
 - The Mossy rescue and the Star Tree reward are visually simple procedural
   shapes. They are readable in the screenshots but are not final art.
 - `Parameter "material" is null` and "resources still in use at exit" warnings
@@ -69,8 +72,7 @@ then follow the Grove Arch into the existing sign lessons.
 
 ## Next
 
-1. Export the Windows x64 and Android packages, inspect their resource packs,
-   and publish the `godot-alpha.3` prerelease through the normal pipeline.
-2. Commit and push this progress with the code.
-3. Replace the simple tree and tangle art with authored models in a later art
+1. Run an actual Windows and Android playtest and a child playtest.
+2. Replace the simple tree and tangle art with authored models in a later art
    pass.
+3. Keep the `godot-alpha.3` tag immutable; the next prerelease is Alpha 4.
