@@ -54,34 +54,50 @@ var large_ui := false
 var effects_volume := 0.7
 var effects_changed: Callable
 var menu_stack: VBoxContainer
+var display_font: Font
+var body_font: Font
+var tagline: Label
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	display_font = load("res://assets/fonts/Fredoka.ttf")
+	body_font = load("res://assets/fonts/Nunito.ttf")
+	var ui_theme := Theme.new()
+	ui_theme.default_font = body_font
+	ui_theme.default_font_size = 20
+	theme = ui_theme
 	intro_shade = ColorRect.new()
-	intro_shade.color = Color("#14152a50")
+	intro_shade.color = Color("#10142655")
 	add_child(intro_shade)
 	intro_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	intro_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	start_card = PanelContainer.new()
-	start_card.add_theme_stylebox_override("panel", _panel(Color("#22263deb"), Color("#f0c883")))
+	start_card.add_theme_stylebox_override("panel", _panel(Color("#1d2138f2"), Color("#f0c883"), 26))
 	add_child(start_card)
 	start_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
 	start_card.offset_left = 54
-	start_card.offset_top = -133
+	start_card.offset_top = -158
+	start_card.custom_minimum_size = Vector2(430, 0)
 	var stack := VBoxContainer.new()
 	menu_stack = stack
-	stack.add_theme_constant_override("separation", 12)
+	stack.add_theme_constant_override("separation", 10)
 	start_card.add_child(stack)
-	title = _label("SUNBEAM MEADOW", 17, Color("#f5c98c"))
+	title = _label("✦  SUNBEAM MEADOW  ✦", 16, Color("#f5c98c"))
+	title.add_theme_font_override("font", display_font)
 	stack.add_child(title)
-	heading = _label("Starlight Hollow", 44, Color("#fff8ea"))
+	heading = _label("Starlight Hollow", 47, Color("#fff8ea"))
+	heading.add_theme_font_override("font", display_font)
 	stack.add_child(heading)
+	tagline = _label("A gentle adventure for curious explorers.", 18, Color("#f3ddba"))
+	tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(tagline)
 	enter_button = Button.new()
-	enter_button.text = "Explore"
-	enter_button.custom_minimum_size = Vector2(0, 56)
-	enter_button.add_theme_font_size_override("font_size", 26)
+	enter_button.text = "Play"
+	enter_button.custom_minimum_size = Vector2(0, 58)
+	enter_button.add_theme_font_override("font", display_font)
+	enter_button.add_theme_font_size_override("font_size", 28)
 	enter_button.add_theme_color_override("font_color", Color("#252642"))
 	enter_button.add_theme_color_override("font_hover_color", Color("#252642"))
 	enter_button.add_theme_color_override("font_pressed_color", Color("#252642"))
@@ -118,6 +134,9 @@ func _ready() -> void:
 	)
 	grownups_button = _button(stack, "Grown-ups", _grownups_pressed)
 	options_button = _button(stack, "Comfort settings", _show_comfort)
+	var hint := _label("Ages 5–7   •   Sound on   •   No reading needed", 14, Color("#b9c0d8"))
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stack.add_child(hint)
 
 	caption_card = Panel.new()
 	caption_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -161,7 +180,7 @@ func show_menu(is_pause: bool) -> void:
 	grownups_button.visible = true
 	options_button.visible = true
 	heading.text = "Take a little break" if is_pause else "Starlight Hollow"
-	enter_button.text = "Keep exploring" if is_pause else "Explore"
+	enter_button.text = "Keep exploring" if is_pause else "Play"
 
 
 func modal_open() -> bool:

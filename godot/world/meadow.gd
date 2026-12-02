@@ -32,6 +32,7 @@ var opening_yaw := 0.0
 var idle_guide := 0.0
 var sky_writer: SkyWriter
 var world: MeadowWorld
+var cinematic: IntroCinematic
 var sockets: Node3D
 var tree_light: OmniLight3D
 var tree_crown: Node3D
@@ -64,6 +65,9 @@ func _ready() -> void:
 	world.setup(catalog, progress)
 	add_child(world)
 	meadow_extras.append(world)
+	if is_instance_valid(mossy):
+		mossy.scale = Vector3(1.65, 1.65, 1.65)
+		mossy.position.y = world.height_at(mossy.position.x, mossy.position.z) + 0.86
 	pip.visible = false
 	guide_target = Node3D.new()
 	add_child(guide_target)
@@ -92,7 +96,7 @@ func _ready() -> void:
 	var first_at := AdventureContent.vec(first_beam.at)
 	mossy.global_position = Vector3(first_at.x, _ground_at(first_at.x, first_at.z) + 0.04, first_at.z)
 	mossy_base_y = mossy.position.y
-	mossy.scale = Vector3.ONE * 0.66
+	mossy.scale = Vector3.ONE * 1.05
 	puff_target = ZapTarget.new(Vector3(2, 1.65, 2))
 	mossy.add_child(puff_target)
 	puff_target.position.y = 0.68
@@ -162,6 +166,11 @@ func _ready() -> void:
 	opening.rescue_cleared.connect(_on_rescue_cleared)
 	add_child(opening)
 	meadow_extras.append(opening)
+	if DisplayServer.get_name() != "headless":
+		cinematic = IntroCinematic.new()
+		add_child(cinematic)
+		cinematic.setup(catalog, world, explorer, hud, voice, island.honey)
+		cinematic.finished.connect(_begin_play)
 	_refresh_status()
 
 
@@ -177,6 +186,16 @@ func _notification(what: int) -> void:
 
 
 func _enter() -> void:
+	if is_instance_valid(cinematic) and cinematic.playing:
+		cinematic.finish()
+		return
+	if is_instance_valid(cinematic) and not cinematic.finished_once and not entered and not progress.opening_ready():
+		if cinematic.play():
+			return
+	_begin_play()
+
+
+func _begin_play() -> void:
 	explorer.set_active(true)
 	hud.hide_menu()
 	voice.stream_paused = false

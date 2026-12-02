@@ -423,6 +423,20 @@
         "bud": [
           "opening-bud-9b2c114f",
           "One more sunbeam is hiding in the Star Tree. Look up and zap the golden bud!"
+        ],
+        "cinematic": [
+          [
+            "opening-cinematic-one",
+            "Long ago, the Star Tree filled every hollow with light."
+          ],
+          [
+            "opening-cinematic-two",
+            "One night its glow faded, and the sunbeams scattered across the islands."
+          ],
+          [
+            "opening-cinematic-three",
+            "Honey has been looking for a brave explorer. That explorer is you."
+          ]
         ]
       },
       "secrets": [

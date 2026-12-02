@@ -1,16 +1,26 @@
 # Starlight Hollow — agent handoff
 
-Updated: 1 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
+Updated: 2 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
 for where this is going, then this file for what is true right now. Verify release
 status on GitHub; older notes describe what was true when they were written.
 
 > **Godot branch note, 2 December 2026.** The active work is the native Godot 4.7.2
 > build on `godot-development`, not the archived web beta described below. Resume
-> from `2b2a494` or newer. The next prerelease is `godot-alpha.2`; it is built by
-> `.github/workflows/godot-playtest.yml` on a push whose commit message contains
-> `[godot-alpha.2]`. See `ALPHA2_PROGRESS.md` for the Godot milestones and
-> `godot/tests/` for the Godot smoke suite. The web notes remain for the finished
-> 0.1.5 line.
+> from `43f7503` or newer. The prerelease name is read from `godot/VERSION`;
+> `.github/workflows/godot-playtest.yml` has no hardcoded Alpha number. A push
+> whose commit message contains `[release]`, or a manual dispatch with
+> `publish=true`, publishes that version. See `ALPHA4_PROGRESS.md` for the
+> current Godot milestones and `godot/tests/` for the Godot smoke suite. The web
+> notes remain for the finished 0.1.5 line.
+
+> **Godot Alpha 4 working state, 2 December 2026.** The native branch has the
+> Alpha 4 polish uncommitted on top of `43f7503`: the title screen, a skippable
+> voiced opening, Honey staging, a larger Mossy, authored meadow dressing and
+> path lanterns. Headless verification is green (`slice_smoke` 20 PASS,
+> `adventure_smoke` 135 PASS). A Windows x64 EXE and PCK exported and the pack
+> passed the slice smoke through `--main-pack`; Android is still the GitHub
+> Actions job. No commit, push or release has been made from this state.
+> `ALPHA4_PROGRESS.md` has the measured details and the honest gaps.
 
 ## Where the project stands
 

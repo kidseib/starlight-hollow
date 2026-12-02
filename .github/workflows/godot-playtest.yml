@@ -2,6 +2,11 @@ name: Godot Windows playtest
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the version in godot/VERSION as a prerelease'
+        type: boolean
+        default: false
   push:
     branches: [godot-development]
     paths:
@@ -11,12 +16,61 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: godot-playtest-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: '4.7.2'
+
 jobs:
-  windows-preview:
+  # Single source of truth for the Godot prerelease name. Preview jobs run on
+  # every push; a release only runs when the push carries [release] or a manual
+  # dispatch explicitly asks to publish.
+  prepare:
+    name: Read Godot version
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    env:
-      GODOT_VERSION: '4.7.2'
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate version and decide whether to publish
+        id: version
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          DISPATCH_PUBLISH: ${{ github.event.inputs.publish }}
+        run: |
+          set -euo pipefail
+          tag="$(tr -d '[:space:]' < godot/VERSION)"
+          if [[ ! "$tag" =~ ^godot-alpha\.[0-9]+$ ]]; then
+            echo "::error::godot/VERSION must contain godot-alpha.N; got '$tag'"
+            exit 1
+          fi
+          publish=false
+          if [[ "$EVENT_NAME" == "push" && "$REF" == "refs/heads/godot-development" && "$MESSAGE" == *"[release]"* ]]; then
+            publish=true
+          fi
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$DISPATCH_PUBLISH" == "true" ]]; then
+            publish=true
+          fi
+          if [[ "$publish" == "true" ]] && git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "::error::Tag $tag already exists. Published versions are immutable."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "Godot version: $tag (publish=$publish)"
+
+  windows-preview:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Download Godot and Windows export template
@@ -46,7 +100,7 @@ jobs:
           exe = zlib.decompress(member[start:start + 37890306], -15)
           assert len(exe) == 109268480 and zlib.crc32(exe) == 518542888 and exe[:2] == b"MZ"
           root = Path.home() / ".local/share/godot/export_templates" / (os.environ["GODOT_VERSION"] + ".stable")
-          root.mkdir(parents=True, exist_ok=True)
+          root.mkdir(parents=true, exist_ok=true)
           (root / "windows_release_x86_64.exe").write_bytes(exe)
           PY
       - name: Import, smoke test and export
@@ -57,10 +111,20 @@ jobs:
           "$engine" --headless --path godot --script res://tests/slice_smoke.gd
           "$engine" --headless --path godot --audio-driver Dummy --script res://tests/voice_library_smoke.gd
           "$engine" --headless --path godot --audio-driver Dummy --script res://tests/narration_smoke.gd
+          "$engine" --headless --path godot --audio-driver Dummy --script res://tests/opening_smoke.gd
+          "$engine" --headless --path godot --audio-driver Dummy --script res://tests/progression_smoke.gd
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.gd
           mkdir -p godot/build/windows
           "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe
           file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'
+      - name: Cinematic skip and completion
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          xvfb-run -a -s '-screen 0 1280x720x24' \
+            "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --path godot --audio-driver Dummy \
+            --resolution 1280x720 --script res://tests/cinematic_smoke.gd
       - uses: actions/upload-artifact@v4
         with:
           name: Starlight-Hollow-Godot-Windows-x64
@@ -68,12 +132,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-
   android-preview:
+    needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      GODOT_VERSION: '4.7.2'
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Download Godot and Android export template
@@ -97,7 +159,7 @@ jobs:
           apk = zlib.decompress(raw[start:start + 125834876], -15)
           assert len(apk) == 127260725 and zlib.crc32(apk) == 366651729
           dest = Path.home() / ".local/share/godot/export_templates/4.7.2.stable"
-          dest.mkdir(parents=True, exist_ok=True)
+          dest.mkdir(parents=true, exist_ok=true)
           (dest / "android_debug.apk").write_bytes(apk)
           PY
       - name: Export and verify Android arm64
@@ -117,10 +179,10 @@ jobs:
           } >> "$settings"
           mkdir -p godot/build/android
           "$ALPHA_ENGINE" --headless --path godot --export-debug Android build/android/StarlightHollow.apk
-          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
-          "$build_tools/apksigner" verify godot/build/android/StarlightHollow.apk
-          "$build_tools/aapt" dump badging godot/build/android/StarlightHollow.apk | grep "native-code: 'arm64-v8a'"
-          ! "$build_tools/aapt" dump permissions godot/build/android/StarlightHollow.apk | grep -q 'android.permission.INTERNET'
+          build-tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          "$build-tools/apksigner" verify godot/build/android/StarlightHollow.apk
+          "$build-tools/aapt" dump badging godot/build/android/StarlightHollow.apk | grep "native-code: 'arm64-v8a'"
+          ! "$build-tools/aapt" dump permissions godot/build/android/StarlightHollow.apk | grep -q 'android.permission.INTERNET'
       - uses: actions/upload-artifact@v4
         with:
           name: Starlight-Hollow-Godot-Android-arm64
@@ -129,22 +191,28 @@ jobs:
           retention-days: 30
 
   adventure-alpha-release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/godot-development' && contains(github.event.head_commit.message, '[godot-alpha.2]')
-    needs: windows-preview
+    if: needs.prepare.outputs.publish == 'true'
+    needs: [prepare, windows-preview, android-preview]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
     env:
       GODOT_VERSION: '4.7.2'
-      RELEASE_TAG: 'godot-alpha.2'
+      RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/download-artifact@v4
         with:
           name: Starlight-Hollow-Godot-Windows-x64
           path: build/windows
-      - name: Export and verify Android arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: Starlight-Hollow-Godot-Android-arm64
+          path: build/android
+      - name: Download the Godot engine for pack verification
         shell: bash
         run: |
           base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
@@ -152,69 +220,94 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           engine="$RUNNER_TEMP/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           echo "ALPHA_ENGINE=$engine" >> "$GITHUB_ENV"
-          curl -fLsS --retry 2 --max-filesize 126000000 --range 0-125834960 \
-            "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o "$RUNNER_TEMP/android.range"
-          python - <<'PY'
-          import os, struct, zlib
-          from pathlib import Path
-
-          raw = (Path(os.environ["RUNNER_TEMP"]) / "android.range").read_bytes()
-          assert raw[:4] == b"PK\x03\x04"
-          name_length, extra_length = struct.unpack_from("<HH", raw, 26)
-          assert raw[30:30 + name_length] == b"templates/android_debug.apk"
-          start = 30 + name_length + extra_length
-          apk = zlib.decompress(raw[start:start + 125834876], -15)
-          assert len(apk) == 127260725 and zlib.crc32(apk) == 366651729
-          dest = Path.home() / ".local/share/godot/export_templates/4.7.2.stable"
-          dest.mkdir(parents=True, exist_ok=True)
-          (dest / "android_debug.apk").write_bytes(apk)
-          PY
-          "$engine" --headless --path godot --editor --import
-          settings=$(find "$HOME/.config/godot" -maxdepth 1 -name 'editor_settings-*.tres' | head -n1)
-          test -n "$settings"
-          sed -i '/^export\/android\/java_sdk_path =/d; /^export\/android\/android_sdk_path =/d; /^export\/android\/debug_keystore =/d; /^export\/android\/debug_keystore_pass =/d' "$settings"
-          keytool -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" -storepass android \
-            -alias androiddebugkey -keypass android -dname "CN=Android Debug" -keyalg RSA -keysize 2048 -validity 10000
-          {
-            echo "export/android/java_sdk_path = \"$JAVA_HOME\""
-            echo "export/android/android_sdk_path = \"$ANDROID_HOME\""
-            echo "export/android/debug_keystore = \"$RUNNER_TEMP/debug.keystore\""
-            echo 'export/android/debug_keystore_pass = "android"'
-          } >> "$settings"
-          mkdir -p build/release
-          android="$PWD/build/release/Starlight-Hollow-Godot-Alpha-Android-arm64.apk"
-          "$engine" --headless --path godot --export-debug Android "$android"
-          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
-          "$build_tools/apksigner" verify "$android"
-          "$build_tools/aapt" dump badging "$android" | grep "native-code: 'arm64-v8a'"
-          ! "$build_tools/aapt" dump permissions "$android" | grep -q 'android.permission.INTERNET'
-      - name: Package and capture
+      - name: Verify artifacts, package downloads and checksums
         shell: bash
         run: |
-          zip -j build/release/Starlight-Hollow-Godot-Alpha-Windows-x64.zip build/windows/StarlightHollow.exe
-          unzip -t build/release/Starlight-Hollow-Godot-Alpha-Windows-x64.zip
+          set -euo pipefail
+          test -s build/windows/StarlightHollow.exe
+          test -s build/android/StarlightHollow.apk
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          exe = Path("build/windows/StarlightHollow.exe").read_bytes()
+          assert exe[:2] == b"MZ"
+          assert exe.find(b"GDPC") > 0, "Windows pack is not embedded"
+          with zipfile.ZipFile("build/android/StarlightHollow.apk") as z:
+            names = z.namelist()
+          assert "lib/arm64-v8a/libgodot_android.so" in names, "APK is not arm64"
+          PY
+          mkdir -p build/release/screenshots
+          zip -j "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip" build/windows/StarlightHollow.exe
+          unzip -t "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip"
+          cp build/android/StarlightHollow.apk "build/release/Starlight-Hollow-${RELEASE_TAG}-Android-arm64.apk"
+          cp godot/docs/screenshots/alpha4/*.png build/release/screenshots/
+          (cd build/release/screenshots && zip -q -r "../Starlight-Hollow-${RELEASE_TAG}-Screenshots.zip" .)
+          for f in godot/docs/screenshots/alpha4/*.png; do
+            cp "$f" "build/release/$(basename "$f" .png)-${RELEASE_TAG}.png"
+          done
+          cp godot/ASSET_CREDITS.md build/release/ASSET_CREDITS.md
           "$ALPHA_ENGINE" --headless --fixed-fps 60 --main-pack "$PWD/build/windows/StarlightHollow.exe" \
             --script "$PWD/godot/tests/adventure_smoke.gd"
-          LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=4 xvfb-run -a -s '-screen 0 1280x720x24' \
-            "$ALPHA_ENGINE" --path godot --audio-driver Dummy --resolution 1024x576 --fixed-fps 60 \
-            --disable-vsync --script res://tests/adventure_smoke.gd -- "$PWD/build/release" --alpha-tour
-          (cd build/release && sha256sum *.zip *.apk > SHA256SUMS.txt)
-      - name: Publish the separate Godot prerelease
+          (cd build/release && sha256sum *.zip *.apk *.png ASSET_CREDITS.md > SHA256SUMS.txt)
+      - name: Build release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          notes="godot/releases/${RELEASE_TAG}.md"
+          test -f "$notes"
+          {
+            cat "$notes"
+            echo
+            echo "## Release assets and checksums"
+            echo
+            echo '```'
+            (cd build/release && sha256sum *.zip *.apk *.png ASSET_CREDITS.md)
+            echo '```'
+            echo
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > "$RUNNER_TEMP/release-notes.md"
+      - name: Publish the Godot prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          cat > "$RUNNER_TEMP/alpha-notes.md" <<'NOTES'
-          The native Godot Adventure Alpha 2 runs offline beside the JavaScript beta.
-
-          - **Windows x64** — Extract the ZIP and run `StarlightHollow.exe`.
-          - **Android arm64** — Install the debug-signed APK on Android 7.0 or later. This build uses a separate app ID from the beta.
-
-          Alpha 2 adds a richer storybook meadow with layered foliage, flowers, clouds and distant hills; expressive golden-hour lighting; per-island music motifs; and a much livelier Honey companion with chirps, hearts, sparkles and gentle encouragement. Answer tiles now pop and sparkle when solved, wrong taps wobble without punishment, locked arches wake with a burst of light, and the grown-up gate protects learning, save and beta-import tools behind a picture sequence gate.
-
-          The Windows embedded resource-pack test, the adventure smoke test and the Android signature/arm64 checks passed. Hands-on Windows, Android and child playtests remain open, and the synthetic voice library still needs a human listening pass.
-
-          Known limitations: no hardware playtest has been done; some imported low-poly trees remain in distant views; the generated music is a short procedural loop rather than a finished soundtrack; and not every island has bespoke animation yet.
-          NOTES
-          gh release create "$RELEASE_TAG" build/release/* --target "$GITHUB_SHA" \
-            --title 'Starlight Hollow — Godot Adventure Alpha 2' --prerelease --latest=false --notes-file "$RUNNER_TEMP/alpha-notes.md"
+          gh release create "$RELEASE_TAG" \
+            build/release/*.zip build/release/*.apk build/release/*.png \
+            build/release/ASSET_CREDITS.md build/release/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Starlight Hollow — Godot Adventure ${RELEASE_TAG}" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
+      - name: Re-download and verify the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$RELEASE_TAG"
+          ref=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}")
+          obj_type=$(jq -r .object.type <<<"$ref")
+          obj_sha=$(jq -r .object.sha <<<"$ref")
+          if [[ "$obj_type" == "tag" ]]; then
+            obj_sha=$(gh api "repos/${GITHUB_REPOSITORY}/git/tags/${obj_sha}" --jq .object.sha)
+          fi
+          test "$obj_sha" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/verify"
+          gh release download "$tag" --dir "$RUNNER_TEMP/verify" --clobber
+          (cd "$RUNNER_TEMP/verify" && sha256sum -c SHA256SUMS.txt)
+          test "$(find "$RUNNER_TEMP/verify" -maxdepth 1 -name '*.png' | wc -l)" -eq 8
+          test -s "$RUNNER_TEMP/verify/ASSET_CREDITS.md"
+          python - <<'PY'
+          import glob, zipfile
+          from pathlib import Path
+          root = Path(__import__("os").environ["RUNNER_TEMP"]) / "verify"
+          win = next(root.glob("*Windows-x64.zip"))
+          with zipfile.ZipFile(win) as z:
+            assert z.namelist() == ["StarlightHollow.exe"]
+          apk = next(root.glob("*Android-arm64.apk"))
+          with zipfile.ZipFile(apk) as z:
+            assert "lib/arm64-v8a/libgodot_android.so" in z.namelist()
+          shots = next(root.glob("*Screenshots.zip"))
+          with zipfile.ZipFile(shots) as z:
+            assert len([n for n in z.namelist() if n.endswith(".png")]) == 8
+          PY

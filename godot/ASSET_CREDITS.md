@@ -1,0 +1,61 @@
+# Starlight Hollow — asset credits
+
+Alpha 4 ships the following third-party assets and tools. Project-generated
+work is listed separately so a parent, teacher or distributor can audit the
+build without opening the source tree.
+
+## Third-party assets
+
+### Quaternius Nature Pack
+
+- Used for: trees, shrubs, plants, flowers, rocks and logs in the meadow and
+  island scenes.
+- Source: <https://github.com/trebeljahr/quaternius-showcase>
+- License: CC0 1.0 Universal (public domain dedication).
+- Files live in `godot/assets/nature/`; see that folder's `README.md`.
+
+### Quaternius Animals Pack — Honeybee
+
+- Used for: the reference/fallback honeybee model; Honey's playable character is
+  built procedurally in `godot/world/honey.gd`.
+- Source: <https://github.com/trebeljahr/quaternius-showcase>
+- License: CC0 1.0 Universal.
+- Files live in `godot/assets/characters/`; see that folder's `README.md`.
+
+### Fonts
+
+- **Fredoka** — SIL Open Font License 1.1. Google Fonts; the web project uses
+  `@fontsource-variable/fredoka` and the native build bundles
+  `godot/assets/fonts/Fredoka.ttf`.
+- **Nunito** — SIL Open Font License 1.1. Google Fonts; bundled as
+  `godot/assets/fonts/Nunito.ttf`.
+- The font files are distributed under the SIL Open Font License; they are not
+  relicensed by this project.
+
+### Voice synthesis
+
+- **Kokoro-82M v1.0** — Apache License 2.0. Used to bake the authored voice
+  clips in `godot/assets/adventure_voice/` and `godot/assets/voice/`.
+- The clips are project dialogue; the model is not shipped as a runtime
+  dependency and the game makes no network calls.
+
+### Engine
+
+- **Godot Engine 4.7.2** — MIT License. <https://godotengine.org/license>
+
+## Project-generated work
+
+- The Sunbeam Meadow composition, path layout, lighting, lanterns, Star Tree
+  dressing, UI, title card, cinematic camera, procedural Honey model and
+  Mossy presentation are original Starlight Hollow work.
+- `meadow_ground.png`, `meadow_detail.png`, `cloud_soft.png` and
+  `bark.png` are generated project textures, not part of the Quaternius kit.
+- The island GLB exports in `godot/assets/models/`, the glyph sheets and the
+  adventure code are project work.
+- The Alpha 4 screenshots in `godot/docs/screenshots/alpha4/` were captured
+  from the project itself and may be redistributed with the release.
+
+## Reporting a credit problem
+
+Open an issue at <https://github.com/kidseib/starlight-hollow/issues> with the
+file name and the correction. Credit fixes are release-blocking.

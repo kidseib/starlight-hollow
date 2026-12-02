@@ -388,6 +388,8 @@ func _boot() -> void:
 	root.add_child(game)
 	explorer = game.explorer
 	game._enter()
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		game.cinematic.finish()
 
 
 func _stop_game() -> void:

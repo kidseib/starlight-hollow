@@ -47,6 +47,7 @@ func setup(data: AdventureContent, checkpoint: AdventureSave) -> void:
 func _ready() -> void:
 	_build_terrain()
 	_build_water()
+	_build_path_details()
 	_scatter_grass()
 	_scatter_flowers()
 	_plant_trees()
@@ -175,6 +176,140 @@ func _build_water() -> void:
 		reed.scale.y *= 1.8
 
 
+func _build_path_details() -> void:
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color("#8d8a82")
+	stone.roughness = 0.98
+	var pebble := StandardMaterial3D.new()
+	pebble.albedo_color = Color("#b6aa95")
+	pebble.roughness = 1.0
+	var lantern_wood := StandardMaterial3D.new()
+	lantern_wood.albedo_color = Color("#5d3b2b")
+	lantern_wood.roughness = 0.95
+	var lantern_glow := StandardMaterial3D.new()
+	lantern_glow.albedo_color = Color("#ffbf6b")
+	lantern_glow.emission_enabled = true
+	lantern_glow.emission = Color("#ffbf63")
+	lantern_glow.emission_energy_multiplier = 0.9
+	var lantern_index := 0
+	for line_index in 3:
+		var line: Array = PATHS[line_index]
+		for i in range(line.size() - 1):
+			var a: Vector2 = line[i]
+			var b: Vector2 = line[i + 1]
+			var steps := maxi(1, int(a.distance_to(b) / 2.8))
+			for step in steps:
+				var t := (float(step) + 0.5) / steps
+				var p := a.lerp(b, t)
+				var at := Vector3(p.x + rng.randf_range(-0.22, 0.22), height_at(p.x, p.y) + 0.035, p.y + rng.randf_range(-0.22, 0.22))
+				var slab := MeshInstance3D.new()
+				var slab_mesh := CylinderMesh.new()
+				slab_mesh.top_radius = rng.randf_range(0.32, 0.58)
+				slab_mesh.bottom_radius = slab_mesh.top_radius * 0.92
+				slab_mesh.height = 0.07
+				slab_mesh.radial_segments = 7
+				slab.mesh = slab_mesh
+				slab.material_override = stone
+				slab.position = at
+				slab.rotation.y = rng.randf() * TAU
+				slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				add_child(slab)
+				if rng.randf() < 0.55:
+					var chip := MeshInstance3D.new()
+					var chip_mesh := SphereMesh.new()
+					chip_mesh.radius = rng.randf_range(0.05, 0.12)
+					chip_mesh.height = chip_mesh.radius * 2.0
+					chip_mesh.radial_segments = 6
+					chip_mesh.rings = 3
+					chip.mesh = chip_mesh
+					chip.material_override = pebble
+					chip.position = at + Vector3(rng.randf_range(-0.7, 0.7), 0.02, rng.randf_range(-0.7, 0.7))
+					add_child(chip)
+				if line_index == 0 and step == steps - 1 and lantern_index < 5:
+					lantern_index += 1
+					_build_path_lantern(Vector3(p.x + 2.5, height_at(p.x + 2.5, p.y), p.y), lantern_wood, lantern_glow)
+
+
+func _build_path_lantern(at: Vector3, wood: StandardMaterial3D, glow: StandardMaterial3D) -> void:
+	var post := MeshInstance3D.new()
+	var post_mesh := CylinderMesh.new()
+	post_mesh.top_radius = 0.055
+	post_mesh.bottom_radius = 0.09
+	post_mesh.height = 1.9
+	post_mesh.radial_segments = 8
+	post.mesh = post_mesh
+	post.material_override = wood
+	post.position = at + Vector3.UP * 0.95
+	add_child(post)
+	var lamp := MeshInstance3D.new()
+	var lamp_mesh := SphereMesh.new()
+	lamp_mesh.radius = 0.105
+	lamp_mesh.height = 0.21
+	lamp_mesh.radial_segments = 12
+	lamp_mesh.rings = 6
+	lamp.mesh = lamp_mesh
+	lamp.material_override = glow
+	lamp.position = at + Vector3.UP * 1.94
+	add_child(lamp)
+	var cap := MeshInstance3D.new()
+	var cap_mesh := CylinderMesh.new()
+	cap_mesh.top_radius = 0.02
+	cap_mesh.bottom_radius = 0.17
+	cap_mesh.height = 0.12
+	cap_mesh.radial_segments = 8
+	cap.mesh = cap_mesh
+	cap.material_override = wood
+	cap.position = at + Vector3.UP * 2.10
+	add_child(cap)
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffca75")
+	light.light_energy = 0.30
+	light.omni_range = 3.6
+	light.position = at + Vector3.UP * 1.92
+	add_child(light)
+
+
+func _build_welcome_gate() -> void:
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color("#76503b")
+	wood.roughness = 0.95
+	var beam_y := height_at(0, 24.5) + 3.1
+	for side in [-1.0, 1.0]:
+		var post := MeshInstance3D.new()
+		var post_mesh := CylinderMesh.new()
+		post_mesh.top_radius = 0.16
+		post_mesh.bottom_radius = 0.24
+		post_mesh.height = 3.4
+		post_mesh.radial_segments = 12
+		post.mesh = post_mesh
+		post.material_override = wood
+		post.position = Vector3(4.0 * side, height_at(4.0 * side, 24.5) + 1.6, 24.5)
+		add_child(post)
+	var beam := MeshInstance3D.new()
+	var beam_mesh := BoxMesh.new()
+	beam_mesh.size = Vector3(8.0, 0.22, 0.32)
+	beam.mesh = beam_mesh
+	beam.material_override = wood
+	beam.position = Vector3(0, beam_y, 24.5)
+	add_child(beam)
+	var garland := StandardMaterial3D.new()
+	garland.albedo_color = Color("#f4c86c")
+	garland.emission_enabled = true
+	garland.emission = Color("#ffd98b")
+	garland.emission_energy_multiplier = 0.8
+	for i in 9:
+		var bead := MeshInstance3D.new()
+		var bead_mesh := SphereMesh.new()
+		bead_mesh.radius = 0.075
+		bead_mesh.height = 0.15
+		bead_mesh.radial_segments = 8
+		bead_mesh.rings = 4
+		bead.mesh = bead_mesh
+		bead.material_override = garland
+		bead.position = Vector3(-3.4 + i * 0.85, beam_y - 0.20 - absf(i - 4) * 0.06, 24.5)
+		add_child(bead)
+
+
 func _scatter_grass() -> void:
 	var mesh := _first_mesh("res://assets/nature/Grass.glb")
 	if mesh == null:
@@ -263,7 +398,7 @@ func _plant_trees() -> void:
 		[-44.0, -20.0, "pine4", 2.1, 0.4], [44.0, -22.0, "common3", 1.9, 2.1],
 		[-6.0, 42.0, "birch", 1.9, 1.2], [8.0, 43.0, "common2", 1.8, 2.7],
 		[-30.0, 34.0, "common5", 2.1, 0.8], [30.0, 35.0, "birch3", 2.0, 1.9],
-		[-48.0, 6.0, "willow3", 2.0, 2.1], [48.0, 8.0, "pine", 2.0, 0.3],
+		[-48.0, 6.0, "willow3", 2.0, 2.1],
 	]
 	for entry in trees:
 		var at := Vector3(entry[0], 0, entry[1])
@@ -282,6 +417,15 @@ func _plant_trees() -> void:
 		var node := _add_scene(TREE_PATHS[key], Vector3(x, 0, z), rng.randf_range(1.2, 2.0), rng.randf() * TAU)
 		if node:
 			_add_tree_collision(node, 0.25, 2.0)
+	for i in 10:
+		var angle := rng.randf() * TAU
+		var radius := rng.randf_range(44.0, 58.0)
+		var x := cos(angle) * radius
+		var z := sin(angle) * radius
+		if is_on_path(x, z, 2.5):
+			continue
+		var key: String = ["birch", "common2", "pine", "willow3"][rng.randi() % 4]
+		_add_scene(TREE_PATHS[key], Vector3(x, 0, z), rng.randf_range(1.6, 2.4), rng.randf() * TAU)
 
 
 func _build_star_tree() -> void:
@@ -290,25 +434,74 @@ func _build_star_tree() -> void:
 		return
 	_add_tree_collision(star_tree, 1.45, 5.0)
 	var bark := StandardMaterial3D.new()
-	bark.albedo_color = Color("#6b4632")
-	bark.roughness = 0.95
-	var leaf := StandardMaterial3D.new()
-	leaf.albedo_color = Color("#3e7d4f")
-	leaf.roughness = 0.9
+	bark.albedo_texture = load("res://assets/nature/bark.png")
+	bark.uv1_scale = Vector3(2.0, 2.0, 2.0)
+	bark.roughness = 0.96
+	var trunk := MeshInstance3D.new()
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.62
+	trunk_mesh.bottom_radius = 1.30
+	trunk_mesh.height = 6.6
+	trunk_mesh.radial_segments = 28
+	trunk_mesh.rings = 8
+	trunk.mesh = trunk_mesh
+	trunk.material_override = bark
+	trunk.position = Vector3(0, 3.3, 4.0)
+	trunk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	add_child(trunk)
 	# Root buttresses give the landmark a grounded, ancient silhouette.
 	for i in 7:
 		var angle := TAU * i / 7.0
 		var root := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.18
-		mesh.bottom_radius = 0.52
-		mesh.height = 2.5
-		mesh.radial_segments = 12
+		mesh.top_radius = 0.16
+		mesh.bottom_radius = 0.62
+		mesh.height = 2.8
+		mesh.radial_segments = 14
 		root.mesh = mesh
 		root.material_override = bark
-		root.position = Vector3(cos(angle) * 1.05, 0.55, 4.0 + sin(angle) * 1.05)
-		root.rotation = Vector3(sin(angle) * 0.28, angle, -cos(angle) * 0.28)
+		root.position = Vector3(cos(angle) * 1.0, 0.65, 4.0 + sin(angle) * 1.0)
+		root.rotation = Vector3(sin(angle) * 0.30, angle, -cos(angle) * 0.30)
 		add_child(root)
+	# Branches and layered canopy make a readable, ancient crown.
+	var crown_green := StandardMaterial3D.new()
+	crown_green.albedo_color = Color("#3e7d4f")
+	crown_green.roughness = 0.92
+	var crown_light := StandardMaterial3D.new()
+	crown_light.albedo_color = Color("#5f9a58")
+	crown_light.roughness = 0.92
+	for i in 6:
+		var angle := TAU * i / 6.0 + 0.25
+		var start_point := Vector3(0, 4.2 + i % 2 * 0.5, 4.0)
+		var end_point := Vector3(cos(angle) * (2.1 + (i % 3) * 0.45), 6.3 + (i % 3) * 0.55, 4.0 + sin(angle) * (2.1 + (i % 3) * 0.45))
+		var branch := MeshInstance3D.new()
+		var branch_mesh := CylinderMesh.new()
+		var length := start_point.distance_to(end_point)
+		branch_mesh.top_radius = 0.12
+		branch_mesh.bottom_radius = 0.30
+		branch_mesh.height = length
+		branch_mesh.radial_segments = 10
+		branch.mesh = branch_mesh
+		branch.material_override = bark
+		branch.position = (start_point + end_point) * 0.5
+		branch.quaternion = Quaternion(Vector3.UP, (end_point - start_point).normalized())
+		add_child(branch)
+	var moss := StandardMaterial3D.new()
+	moss.albedo_color = Color("#5d8f45")
+	moss.roughness = 1.0
+	for i in 5:
+		var angle := TAU * i / 5.0 + 0.4
+		var patch := MeshInstance3D.new()
+		var patch_mesh := SphereMesh.new()
+		patch_mesh.radius = 0.55
+		patch_mesh.height = 1.1
+		patch_mesh.radial_segments = 12
+		patch_mesh.rings = 6
+		patch.mesh = patch_mesh
+		patch.material_override = moss
+		patch.position = Vector3(cos(angle) * 1.2, 0.2, 4.0 + sin(angle) * 1.2)
+		patch.scale = Vector3(1.2, 0.28, 1.0)
+		add_child(patch)
 	var knot := MeshInstance3D.new()
 	var knot_mesh := SphereMesh.new()
 	knot_mesh.radius = 0.65
@@ -329,10 +522,10 @@ func _build_star_tree() -> void:
 	glow_mesh.rings = 10
 	glow.mesh = glow_mesh
 	var glow_mat := StandardMaterial3D.new()
-	glow_mat.albedo_color = Color("#ffd88a")
+	glow_mat.albedo_color = Color("#ffc46a")
 	glow_mat.emission_enabled = true
-	glow_mat.emission = Color("#ffbd62")
-	glow_mat.emission_energy_multiplier = 2.4
+	glow_mat.emission = Color("#ffb24e")
+	glow_mat.emission_energy_multiplier = 1.2
 	glow.material_override = glow_mat
 	glow.position = Vector3(0, 3.2, 5.8)
 	add_child(glow)
@@ -344,14 +537,46 @@ func _build_star_tree() -> void:
 	var rune_node := MeshInstance3D.new()
 	rune_node.mesh = rune
 	var rune_mat := StandardMaterial3D.new()
-	rune_mat.albedo_color = Color("#ffe6a3")
+	rune_mat.albedo_color = Color("#f5c777")
 	rune_mat.emission_enabled = true
-	rune_mat.emission = Color("#ffcb6f")
-	rune_mat.emission_energy_multiplier = 1.1
+	rune_mat.emission = Color("#ffbe5e")
+	rune_mat.emission_energy_multiplier = 0.55
 	rune_node.material_override = rune_mat
 	rune_node.position = Vector3(0, 4.9, 4.0)
 	rune_node.rotation.x = PI / 2
 	add_child(rune_node)
+	var vine_green := StandardMaterial3D.new()
+	vine_green.albedo_color = Color("#4f8d52")
+	vine_green.roughness = 0.95
+	var blossom := StandardMaterial3D.new()
+	blossom.albedo_color = Color("#e86f9f")
+	blossom.roughness = 0.8
+	for i in 6:
+		var angle := TAU * i / 6.0 + 0.3
+		var radius := 2.6 + (i % 3) * 0.35
+		var top := Vector3(cos(angle) * radius, 7.0 + (i % 2) * 0.5, 4.0 + sin(angle) * radius)
+		var length := 2.4 + (i % 4) * 0.55
+		var vine := MeshInstance3D.new()
+		var vine_mesh := CylinderMesh.new()
+		vine_mesh.top_radius = 0.035
+		vine_mesh.bottom_radius = 0.055
+		vine_mesh.height = length
+		vine_mesh.radial_segments = 6
+		vine.mesh = vine_mesh
+		vine.material_override = vine_green
+		vine.position = top - Vector3.UP * length * 0.5
+		add_child(vine)
+		for leaf in 2:
+			var leaf_node := MeshInstance3D.new()
+			var leaf_mesh := SphereMesh.new()
+			leaf_mesh.radius = 0.13
+			leaf_mesh.height = 0.22
+			leaf_mesh.radial_segments = 8
+			leaf_mesh.rings = 4
+			leaf_node.mesh = leaf_mesh
+			leaf_node.material_override = vine_green if leaf % 2 == 0 else blossom
+			leaf_node.position = top - Vector3.UP * (0.55 + leaf * 0.75) + Vector3(cos(angle + 1.2) * 0.08, 0, sin(angle + 1.2) * 0.08)
+			add_child(leaf_node)
 	# A quiet breathing light around the base makes the landmark readable at distance.
 	tree_light = OmniLight3D.new()
 	tree_light.light_color = Color("#ffd18a")
@@ -493,6 +718,7 @@ func _build_lights() -> void:
 	fill.light_color = Color("#b8d8ff")
 	fill.light_energy = 0.22
 	fill.shadow_enabled = false
+	fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(fill)
 
 

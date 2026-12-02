@@ -26,15 +26,18 @@ var pet_target: ZapTarget
 
 
 func _ready() -> void:
-	scale = Vector3(0.86, 0.86, 0.86)
+	scale = Vector3(0.72, 0.72, 0.72)
 	var gold := Scenery.material(Color("#ffc95e"), 0.12)
 	var amber := Scenery.material(Color("#d98a3a"), 0.08)
 	var dark := Scenery.material(Color("#3b2b45"))
 	var white := Scenery.material(Color("#fff8e8"))
 	var glass := Scenery.material(Color("#d8f6ff"))
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.albedo_color.a = 0.55
+	glass.albedo_color.a = 0.72
 	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	glass.emission_enabled = true
+	glass.emission = Color("#dff8ff")
+	glass.emission_energy_multiplier = 0.25
 	body = Scenery.orb(self, 0.36, Vector3.ZERO, gold)
 	body.scale = Vector3(1.0, 0.92, 1.22)
 	for z in [-0.16, 0.02, 0.20]:
@@ -52,6 +55,7 @@ func _ready() -> void:
 			eye_right = eye
 		var pupil := Scenery.orb(self, 0.055, Vector3(0.105 * side, 0.23, 0.68), dark)
 		pupil.scale = Vector3(0.8, 1.0, 0.35)
+		var glint := Scenery.orb(self, 0.018, Vector3(0.128 * side, 0.252, 0.705), white)
 		var cheek := Scenery.orb(self, 0.055, Vector3(0.17 * side, 0.11, 0.61), Scenery.material(Color("#ff9e9e"), 0.05))
 		cheek.scale = Vector3(1.0, 0.7, 0.35)
 		var antenna := Scenery.column(self, 0.018, 0.34, Vector3(0.12 * side, 0.48, 0.36), dark, 6)
@@ -92,6 +96,9 @@ func _ready() -> void:
 			wing_left = wing
 		else:
 			wing_right = wing
+		for vein in 3:
+			var line := Scenery.column(self, 0.009, 0.21, Vector3(0.30 * side, 0.25, -0.04 + (vein - 1) * 0.055), white, 4)
+			line.rotation_degrees.z = (-24.0 + 8.0 * (vein - 1)) * side
 	var stinger := Scenery.column(self, 0.075, 0.20, Vector3(0, -0.02, -0.43), amber, 6)
 	stinger.rotation_degrees.x = 90.0
 	heart = Node3D.new()
@@ -152,7 +159,7 @@ func _ready() -> void:
 func follow(player: Node3D) -> void:
 	target = player
 	if is_instance_valid(target):
-		global_position = target.global_position + target.global_basis * Vector3(1.25, 1.62, -3.05)
+		global_position = target.global_position + target.global_basis * Vector3(1.2, 1.58, -5.4)
 
 
 func cheer(strength := 1.0) -> void:
@@ -240,11 +247,11 @@ func _process(delta: float) -> void:
 	var calm_value: Variant = target.get("reduced_motion")
 	if calm_value is bool:
 		calm = calm_value
-	var desired := target.global_position + target.global_basis * Vector3(1.25, 1.62, -3.05)
+	var desired := target.global_position + target.global_basis * Vector3(1.45, 1.58, -4.25)
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
 	desired.y += bob + mood * 0.22
 	global_position = global_position.lerp(desired, 1.0 - exp(-delta * 5.0))
-	var look := guide_point if guide_point != Vector3.INF else target.global_position + Vector3.UP * 1.25
+	var look := target.global_position + Vector3.UP * 1.25
 	var offset := look - global_position
 	if offset.length_squared() > 0.02:
 		rotation.y = atan2(offset.x, offset.z)

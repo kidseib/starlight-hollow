@@ -12,6 +12,7 @@ var sun_clock: Dictionary
 var garden: Dictionary
 var hub: Dictionary
 var sky_writer: Dictionary
+var cinematic: Array = []
 var pages: Dictionary = {}
 var recordings: Dictionary = {}
 
@@ -25,6 +26,7 @@ func _init() -> void:
 	garden = data.garden
 	hub = data.hub
 	sky_writer = data.sky_writer
+	cinematic = zones.get("meadow", {}).get("opening", {}).get("cinematic", [])
 
 
 func glyph(index: int) -> AtlasTexture:

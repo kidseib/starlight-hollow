@@ -14,6 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+### Godot Alpha 4 (Windows and Android)
+
+- Starlight Hollow opens with a short, skippable story: the Star Tree lost its light, Honey has been looking for an explorer, and the first sunbeams are waiting in Sunbeam Meadow.
+- The title screen now uses the storybook typefaces, a warm card and one large **Play** button, with Grown-ups and Comfort settings kept below it.
+- Honey has a clearer face and wings, a heart reaction and a calmer place beside the child during the opening.
+- Mossy Puff is larger and turns to greet the child, so the first rescue is easier to see and understand.
+- Sunbeam Meadow now uses authored trees, shrubs, rocks and flowers, warmer light, path lanterns and a decorated Star Tree.
+- The opening remains fully spoken and picture-led; nothing can be lost, and every step can be skipped.
+
 ### Godot Alpha 3 (Windows and Android)
 
 - Sunbeam Meadow now opens with a short adventure: meet Honey, free Mossy Puff from sleepy vines with the Leafwhisk, gather three sunbeams, and wake the first golden branch of the Star Tree.
