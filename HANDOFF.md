@@ -13,14 +13,17 @@ status on GitHub; older notes describe what was true when they were written.
 > current Godot milestones and `godot/tests/` for the Godot smoke suite. The web
 > notes remain for the finished 0.1.5 line.
 
-> **Godot Alpha 4 working state, 2 December 2026.** The native branch has the
-> Alpha 4 polish uncommitted on top of `43f7503`: the title screen, a skippable
-> voiced opening, Honey staging, a larger Mossy, authored meadow dressing and
-> path lanterns. Headless verification is green (`slice_smoke` 20 PASS,
-> `adventure_smoke` 135 PASS). A Windows x64 EXE and PCK exported and the pack
-> passed the slice smoke through `--main-pack`; Android is still the GitHub
-> Actions job. No commit, push or release has been made from this state.
-> `ALPHA4_PROGRESS.md` has the measured details and the honest gaps.
+> **Godot Alpha 4 published, 2 December 2026.** Tag
+> [`godot-alpha.4`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.4)
+> points at `cfa77eb` on `godot-development`. Workflow run
+> [46953194878](https://github.com/kidseib/starlight-hollow/actions/runs/46953194878)
+> passed prepare, Windows preview, Android preview and the release job; the
+> release job published Windows ZIP, Android APK, eight screenshots, checksums
+> and asset credits, then re-downloaded and verified every file. A second fresh
+> download and `sha256sum -c` passed locally. Headless tests: `slice_smoke` 20,
+> `adventure_smoke` 135, `cinematic_smoke` 9, voice 551 clips. No hardware or
+> child playtest has been done. `ALPHA4_PROGRESS.md` has the measured details
+> and the honest gaps.
 
 ## Where the project stands
 

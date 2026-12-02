@@ -41,8 +41,8 @@ build pipeline version-aware.
   `lesson_retry_smoke.gd`: 0 failures; old-save and reload paths remain covered.
 - `cinematic_smoke.gd`: 9 PASS — the cinematic starts, skips, completes on its
   timer, and falls through to play when its lines are missing.
-- The Windows EXE embeds its PCK and the pack passed the slice smoke through
-  `--main-pack`.
+- The Windows EXE embeds its PCK and the pack passed the adventure smoke test
+  through `--main-pack`.
 - The Android APK is built and signature/arm64 checked by the GitHub Actions
   Android job.
 - The release job re-downloads every attached asset and verifies the checksum

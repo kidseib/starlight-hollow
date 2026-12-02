@@ -2,7 +2,8 @@
 
 Updated: 2026-12-02
 Branch: `godot-development`
-Base: `43f7503` plus uncommitted Alpha 4 polish
+Base: `43f7503`
+Release commit: `cfa77eb`
 Target: `godot-alpha.4` prerelease
 
 ## Mission
@@ -41,8 +42,22 @@ authored nature dressing and a child-clear path into the existing lessons.
   `--main-pack StarlightHollow.exe` passed **20/20**.
 - Eight 1280×720 screenshots were rendered with Xvfb and Mesa `llvmpipe`:
   title, two cinematic frames, spawn, meadow, station, tree and Honey.
-- The existing GitHub Actions `android-preview` and `windows-preview` jobs pass
-  on the latest branch run; Android was not rebuilt locally.
+- `cinematic_smoke.gd`: **9 PASS** — start, skip, automatic completion and the
+  empty-line fallback all reach play with the player active.
+- `opening_smoke.gd`, `progression_smoke.gd`, `parent_gate_smoke.gd` and
+  `lesson_retry_smoke.gd` all report **0 failures**, covering reload and
+  old-save paths.
+- GitHub Actions run
+  [46953194878](https://github.com/kidseib/starlight-hollow/actions/runs/46953194878)
+  on `cfa77eb` passed **prepare, windows-preview, android-preview and the release
+  job**. The release job downloaded both preview artifacts, re-ran the adventure
+  smoke through the Windows pack, published, re-downloaded every asset and
+  verified `SHA256SUMS.txt`.
+- Published prerelease:
+  <https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.4>.
+  Windows ZIP **111,902,112 B**, Android APK **104,694,673 B**, screenshots ZIP
+  **8,227,104 B**. A fresh local `gh release download` plus `sha256sum -c`
+  reported every file OK; the tag points at `cfa77eb`.
 
 ## Honest gaps
 
@@ -64,9 +79,12 @@ authored nature dressing and a child-clear path into the existing lessons.
 ## Next
 
 1. Run a Windows and Android hardware playtest and a child playtest.
-2. Add a unit-level test for the cinematic/opening handoff and the empty-clip
-   fallback.
-3. Replace Mossy, the vines and the first tree reward with authored art.
-4. Cut `godot-alpha.4` through the version-aware Godot workflow: the tag comes
-   from `godot/VERSION`, and the release notes come from
-   `godot/releases/<tag>.md`.
+2. Improve movement quality: acceleration, turn response, camera comfort and
+   collision against the authored meadow.
+3. Replace Mossy, the vines, Honey and the first tree reward with authored
+   character models and animation.
+4. Add music, exploration rewards and story development beyond the opening.
+5. Apply the Alpha 4 production standard — title, spoken objective, authored
+   dressing, verified save path and CI release — to every remaining island.
+6. Cut the next checkpoint through the version-aware workflow: bump
+   `godot/VERSION`, add `godot/releases/<tag>.md`, and push `[release]`.

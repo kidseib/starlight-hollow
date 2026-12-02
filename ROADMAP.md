@@ -4,6 +4,39 @@ Ordered by what most helps a five-to-seven-year-old play on their own. Milestone
 and their acceptance criteria live in `PLAN.md`; item detail in
 `docs/BACKLOG.md`. Updated at the end of every iteration.
 
+## Godot native track — after Alpha 4
+
+Alpha 4 (`godot-alpha.4`, commit `cfa77eb`) is a development checkpoint, not the
+finished game. The native branch now has a cohesive first opening: title card,
+skippable voiced cinematic, readable Honey and Mossy staging, authored meadow
+dressing, verified saves and a version-aware Windows/Android release pipeline.
+The work ahead is ordered by what a five-to-seven-year-old feels first.
+
+1. **Movement and comfort.** Make walking, turning, jumping, camera recovery and
+   the four input paths feel calm and predictable. Acceptance: a child crosses
+   the meadow and returns without a camera fight; no input path is second-class.
+2. **Comprehensive environmental collisions.** Give every authored tree, rock,
+   station, gate, lantern, water edge and island boundary a real collider.
+   Acceptance: no visible prop can be walked through and no fall leaves the
+   child outside the playable island; recovery remains instant.
+3. **Authored characters and animation.** Replace procedural Mossy, Honey and
+   the vine tangles with final models, materials and idle/turn/react/greet
+   animation. Acceptance: every character reads without text at 1280×720 and on
+   a phone; calm motion still stops the animation.
+4. **Music and sound.** Add layered island music, transitions, ducking under
+   speech and a human listening pass. Acceptance: music never fights a spoken
+   objective; every sound has a stable authored source.
+5. **Exploration and story.** Give each island a reason to return, a spoken
+   landmark, a discovery trail and a story beat that connects the Star Tree to
+   the child's journey. Acceptance: a child asks to visit the next island.
+6. **Production standard on every island.** Apply the Alpha 4 bar — title,
+   spoken and pictured objective, authored dressing, save/reload proof, four
+   inputs, calm motion, CI screenshots and a signed release checklist — to all
+   seven places. Acceptance: no island is a prototype behind the meadow.
+7. **Playtest and release candidate.** Run Windows, Android and child playtests,
+   record what was not tested, then promote a stable build only after the
+   playtest record is signed.
+
 ## Done
 
 - **M0 — Truth and tooling** (iteration 34): master plan, audit, engine and voice
