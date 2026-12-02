@@ -5,6 +5,7 @@ signal spoke(line: Array)
 signal petted
 
 var target: Node3D
+var guide_point := Vector3.INF
 var time := 0.0
 var mood := 0.0
 var cooldown := 0.0
@@ -25,7 +26,7 @@ var pet_target: ZapTarget
 
 
 func _ready() -> void:
-	scale = Vector3(0.5, 0.5, 0.5)
+	scale = Vector3(0.86, 0.86, 0.86)
 	var gold := Scenery.material(Color("#ffc95e"), 0.12)
 	var amber := Scenery.material(Color("#d98a3a"), 0.08)
 	var dark := Scenery.material(Color("#3b2b45"))
@@ -62,6 +63,27 @@ func _ready() -> void:
 		Scenery.orb(self, 0.045, Vector3(0.155 * side, 0.64, 0.36), gold)
 	var smile := Scenery.box(self, Vector3(0.16, 0.035, 0.025), Vector3(0, 0.10, 0.665), dark)
 	smile.rotation_degrees.z = 6.0
+	var rose := Scenery.material(Color("#f2788e"))
+	var scarf := TorusMesh.new()
+	scarf.inner_radius = 0.205
+	scarf.outer_radius = 0.29
+	scarf.rings = 28
+	scarf.ring_segments = 10
+	var scarf_node := MeshInstance3D.new()
+	scarf_node.mesh = scarf
+	scarf_node.material_override = rose
+	scarf_node.position = Vector3(0, 0.01, 0.29)
+	add_child(scarf_node)
+	var tail := Scenery.box(self, Vector3(0.13, 0.34, 0.045), Vector3(0.22, -0.12, 0.34), rose)
+	tail.rotation_degrees.z = -24.0
+	var satchel := Scenery.box(self, Vector3(0.22, 0.18, 0.13), Vector3(-0.32, -0.14, 0.05), Scenery.material(Color("#8c5b3f")))
+	satchel.rotation_degrees.z = 8.0
+	var strap := Scenery.column(self, 0.026, 0.72, Vector3(-0.20, 0.08, 0.16), Scenery.material(Color("#6b432f")), 6)
+	strap.rotation_degrees.z = 31.0
+	for side in [-1.0, 1.0]:
+		for row in 3:
+			var leg := Scenery.column(self, 0.024, 0.24, Vector3(0.22 * side, -0.24, 0.22 - row * 0.22), dark, 6)
+			leg.rotation_degrees.z = 24.0 * side
 	for side in [-1.0, 1.0]:
 		var wing := Scenery.orb(self, 0.25, Vector3(0.33 * side, 0.25, -0.04), glass)
 		wing.scale = Vector3(1.0, 0.14, 0.55)
@@ -115,6 +137,7 @@ func _ready() -> void:
 	pet_target = ZapTarget.new(Vector3(1.12, 1.12, 0.86))
 	add_child(pet_target)
 	pet_target.position = Vector3(0, 0.26, 0.35)
+	pet_target.collision_layer = 0
 	pet_target.zapped.connect(func() -> void:
 		cheer(1.35)
 		petted.emit()
@@ -129,7 +152,7 @@ func _ready() -> void:
 func follow(player: Node3D) -> void:
 	target = player
 	if is_instance_valid(target):
-		global_position = target.global_position + target.global_basis * Vector3(-2.0, 0.85, -3.0)
+		global_position = target.global_position + target.global_basis * Vector3(1.25, 1.62, -3.05)
 
 
 func cheer(strength := 1.0) -> void:
@@ -217,11 +240,11 @@ func _process(delta: float) -> void:
 	var calm_value: Variant = target.get("reduced_motion")
 	if calm_value is bool:
 		calm = calm_value
-	var desired := target.global_position + target.global_basis * Vector3(-2.0, 0.85, -3.0)
+	var desired := target.global_position + target.global_basis * Vector3(1.25, 1.62, -3.05)
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
 	desired.y += bob + mood * 0.22
 	global_position = global_position.lerp(desired, 1.0 - exp(-delta * 5.0))
-	var look := target.global_position + Vector3.UP * 1.25
+	var look := guide_point if guide_point != Vector3.INF else target.global_position + Vector3.UP * 1.25
 	var offset := look - global_position
 	if offset.length_squared() > 0.02:
 		rotation.y = atan2(offset.x, offset.z)
