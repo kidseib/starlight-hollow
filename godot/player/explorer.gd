@@ -37,6 +37,8 @@ var head_bob := 0.0
 var landing_dip := 0.0
 var was_grounded := false
 var look_velocity := Vector2.ZERO
+var jump_hold := false
+var jump_finger := -1
 var whisk_swing := 0.0
 var whisk_particles: CPUParticles3D
 const WALK_SPEED := 5.4
@@ -49,6 +51,9 @@ const JUMP_SPEED := 6.2
 
 func _ready() -> void:
 	add_to_group("explorer")
+	floor_snap_length = 0.45
+	floor_max_angle = deg_to_rad(52.0)
+	floor_constant_speed = true
 	touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 	whisk = load("res://assets/models/leafwhisk.glb").instantiate()
 	camera.add_child(whisk)
@@ -88,9 +93,11 @@ func set_active(value: bool) -> void:
 	move_finger = -1
 	look_finger = -1
 	zap_finger = -1
+	jump_finger = -1
 	thumb = Vector2.ZERO
 	pending_zap = false
 	pending_jump = false
+	jump_hold = false
 	velocity = Vector3.ZERO
 
 
@@ -142,6 +149,9 @@ func _handle_touch(event: InputEvent) -> void:
 				thumb = Vector2.ZERO
 			if event.index == zap_finger:
 				zap_finger = -1
+			if event.index == jump_finger:
+				jump_finger = -1
+				jump_hold = false
 			if event.index == look_finger:
 				look_finger = -1
 			return

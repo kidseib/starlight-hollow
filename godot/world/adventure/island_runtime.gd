@@ -317,6 +317,7 @@ func _add_landmark() -> void:
 			light.position = Vector3(0, 5.0, 0)
 			landmark.add_child(light)
 		"moon":
+			_solid(landmark, _cylinder(1.55, 0.5), Vector3(0, 0.25, 0))
 			Scenery.orb(landmark, 1.35, Vector3(0, 2.2, 0), glow)
 			Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), stone)
 			for i in 7:
@@ -345,6 +346,7 @@ func _add_return_lantern() -> void:
 	Scenery.column(return_lantern, 0.12, 2.2, Vector3(0, 1.1, 0), wood, 8)
 	Scenery.box(return_lantern, Vector3(0.55, 0.62, 0.55), Vector3(0, 2.25, 0), glow)
 	Scenery.box(return_lantern, Vector3(0.72, 0.10, 0.72), Vector3(0, 2.58, 0), wood)
+	_solid(return_lantern, _cylinder(0.32, 2.35), Vector3(0, 1.18, 0))
 	return_target = ZapTarget.new(Vector3(1.7, 2.4, 1.7))
 	return_lantern.add_child(return_target)
 	return_target.position = Vector3(0, 2.25, 0)

@@ -20,7 +20,9 @@ Release notes for every build are generated from this file by
 - Letterleaf Grove, Tallybrook Falls, Pattern Peaks, Storysong Glade, Pebblecount Cove and Lantern Hollow each have a distinct landmark that can be seen from the island landing.
 - After the Star Tree wakes, each island leaves a return lantern to find and light. Lighting all five makes the meadow festival lights appear and gives the story a warm postgame home.
 - Jumping, landing, the Leafwhisk and every successful zap now have clearer sound and light feedback. Island ambience plays continuously and softens under speech.
-- The pond bridge and its edge rocks can now be walked on instead of through.
+- Walking and jumping feel steadier: the explorer keeps contact with slopes, touch jumps can be held for height, and the camera pitch is clamped on every device.
+- Returning all five Starberries now blooms the Star Tree with five island lights and a spoken finale.
+- The pond bridge and its edge rocks can now be walked on instead of through. The pond edge, the moon landmark and the return lantern are solid.
 
 ### Godot Alpha 4 (Windows and Android)
 

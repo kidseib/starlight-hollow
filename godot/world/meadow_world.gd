@@ -616,6 +616,22 @@ func _build_pond_bridge() -> void:
 		var stone := _add_scene("res://assets/nature/Rock_1.glb", at, 0.55 + (i % 3) * 0.12, angle)
 		if stone:
 			_add_rock_collision(stone, 0.42)
+	for i in 28:
+		var angle := TAU * i / 28.0
+		var at := Vector3(-16.0 + cos(angle) * 7.4, WATER_LEVEL + 0.45, 8.0 + sin(angle) * 5.9)
+		if at.x < -13.8 and absf(at.z - 8.0) < 2.6:
+			continue
+		var rim := StaticBody3D.new()
+		rim.collision_layer = 1
+		rim.collision_mask = 0
+		var rim_shape := CollisionShape3D.new()
+		var rim_cylinder := CylinderShape3D.new()
+		rim_cylinder.radius = 0.52
+		rim_cylinder.height = 1.1
+		rim_shape.shape = rim_cylinder
+		rim.add_child(rim_shape)
+		rim.position = at
+		add_child(rim)
 	for side in [-1.0, 1.0]:
 		var rail := MeshInstance3D.new()
 		var box := BoxMesh.new()

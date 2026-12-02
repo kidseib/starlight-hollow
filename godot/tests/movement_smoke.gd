@@ -1,0 +1,86 @@
+extends SceneTree
+
+const GAME := preload("res://world/meadow.tscn")
+
+var game
+var explorer: Explorer
+var errors := 0
+var base := "user://movement-smoke-%d" % Time.get_ticks_usec()
+
+
+func _initialize() -> void:
+        call_deferred("_run")
+
+
+func _run() -> void:
+        game = GAME.instantiate()
+        game.save_base = base
+        root.add_child(game)
+        await _frames(4)
+        game._begin_play()
+        await _frames(4)
+        explorer = game.explorer
+        explorer.position = game.spawn.origin + Vector3.UP * 0.05
+        explorer.velocity = Vector3.ZERO
+        await _frames(45)
+        _check(explorer.is_on_floor(), "Explorer starts on the meadow floor")
+
+        Input.action_press("forward")
+        await _frames(40)
+        var moving_speed := Vector2(explorer.velocity.x, explorer.velocity.z).length()
+        _check(moving_speed > 4.6, "Walking reaches near full speed promptly (%.2f m/s)" % moving_speed)
+        Input.action_release("forward")
+        await _frames(24)
+        var stopped_speed := Vector2(explorer.velocity.x, explorer.velocity.z).length()
+        _check(stopped_speed < 0.5, "Releasing movement stops promptly (%.2f m/s)" % stopped_speed)
+
+        var start_y := explorer.position.y
+        var peak_y := start_y
+        var landed := false
+        explorer.pending_jump = true
+        Input.action_press("jump")
+        for i in 120:
+                await physics_frame
+                peak_y = maxf(peak_y, explorer.position.y)
+                if i > 20 and explorer.is_on_floor():
+                        landed = true
+                        break
+        Input.action_release("jump")
+        _check(peak_y - start_y > 0.55, "Jump has a child-readable arc (%.2f m)" % (peak_y - start_y))
+        _check(landed, "Jump lands back on the floor")
+
+        explorer._look(Vector2(0.0, -10000.0))
+        _check(explorer.camera.rotation.x <= 1.3201, "Camera pitch clamps looking up")
+        explorer._look(Vector2(0.0, 10000.0))
+        _check(explorer.camera.rotation.x >= -1.3201, "Camera pitch clamps looking down")
+
+        explorer._switch_tool()
+        _check(explorer.using_whisk and explorer.whisk.visible, "Tool switch shows the Leafwhisk")
+        explorer._switch_tool()
+        _check(not explorer.using_whisk and not explorer.whisk.visible, "Tool switch returns to the Starbolt")
+
+        explorer._switch_tool()
+        explorer.reduced_motion = true
+        explorer.zap_finger = 0
+        await _frames(4)
+        _check(not explorer.whisk_particles.emitting, "Reduced motion stops whisk suction particles")
+        explorer.zap_finger = -1
+        explorer.reduced_motion = false
+
+        game.queue_free()
+        await process_frame
+        print("Movement smoke: %d failure(s)" % errors)
+        quit(1 if errors else 0)
+
+
+func _frames(count: int) -> void:
+        for i in count:
+                await physics_frame
+
+
+func _check(result: bool, message: String) -> void:
+        if result:
+                print("PASS: ", message)
+        else:
+                errors += 1
+                push_error(message)

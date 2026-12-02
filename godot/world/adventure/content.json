@@ -6633,6 +6633,10 @@
       "tree-all",
       "You found all five Starberries! Bring them to the Star Tree in the meadow!"
     ],
+    "finale": [
+      "story-tree-finale",
+      "Every Starberry is home. Look! The Star Tree is waking up!"
+    ],
     "ending": [
       "line-e236523d",
       "You did it! The Star Tree is awake, and every light in the hollow is singing."

@@ -61,6 +61,7 @@ func _run() -> void:
 	explorer.position = Vector3(0, 0, 9.5)
 	await _frames(5)
 	_check(game.progress.ended, "Returning five Starberries wakes the Star Tree")
+	_check(game.ending_bloom.visible and game.ending_stars.size() == 5, "The Star Tree ending blooms with five island lights")
 	await _capture("star-tree")
 	await _exercise_clock()
 	await _exercise_hollow()

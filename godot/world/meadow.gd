@@ -49,6 +49,10 @@ var travel_queued := false
 var queued_recording: Array = []
 var line_queue: Array = []
 var festival_lights: Node3D
+var ending_bloom: Node3D
+var ending_light: OmniLight3D
+var ending_stars: Array[MeshInstance3D] = []
+var ending_time := 0.0
 var entered := false
 var clock := 0.0
 var cheer := 0.0
@@ -118,6 +122,7 @@ func _ready() -> void:
 	pip.position = Vector3(-2.8, 1.0, 26)
 	_add_tree_sockets()
 	_add_festival_lights()
+	_add_ending_bloom()
 	for exit: Dictionary in catalog.zones["meadow"].portals:
 		if exit.to == "grove":
 			_add_grove_trail(AdventureContent.vec(exit.at))
@@ -431,6 +436,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	clock += delta
+	if progress.ended:
+		_animate_ending(delta)
 	if not explorer.active:
 		sound.tick(delta, voice.playing and not voice.stream_paused, false)
 	cheer = maxf(0.0, cheer - delta)
@@ -916,6 +923,76 @@ func _update_tree() -> void:
 		grove_trail.visible = island.id == "meadow" and progress.opening_ready()
 	if is_instance_valid(festival_lights):
 		festival_lights.visible = island.id == "meadow" and progress.festival_ready()
+	if is_instance_valid(ending_bloom):
+		ending_bloom.visible = island.id == "meadow" and progress.ended
+	if progress.ended:
+		for branch in tree_branches:
+			branch.visible = true
+		if is_instance_valid(tree_top_star):
+			tree_top_star.visible = true
+		tree_light.light_energy = 4.2
+
+
+func _begin_ending() -> void:
+	ending_time = 0.0
+	if is_instance_valid(ending_light):
+		ending_light.light_energy = 2.2
+	_record(catalog.lines.get("finale", catalog.lines.ending))
+	queued_recording = catalog.lines.thanks
+
+
+func _add_ending_bloom() -> void:
+	ending_bloom = Node3D.new()
+	ending_bloom.position = Vector3(0, 0, 4)
+	add_child(ending_bloom)
+	meadow_extras.append(ending_bloom)
+	var beam := StandardMaterial3D.new()
+	beam.albedo_color = Color(1.0, 0.88, 0.58, 0.16)
+	beam.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	beam.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	beam.cull_mode = BaseMaterial3D.CULL_DISABLED
+	beam.emission_enabled = true
+	beam.emission = Color("#ffe3a1")
+	beam.emission_energy_multiplier = 1.6
+	for i in 3:
+		var shaft := CylinderMesh.new()
+		shaft.top_radius = 0.16 + i * 0.10
+		shaft.bottom_radius = 0.55 + i * 0.12
+		shaft.height = 8.6
+		shaft.radial_segments = 10
+		var column := Scenery.place(ending_bloom, shaft, Vector3((i - 1) * 0.9, 4.3, 0), beam)
+		column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i in catalog.star_order.size():
+		var zone_id: String = catalog.star_order[i]
+		var palette: Dictionary = catalog.zones[zone_id].palette
+		var glow := Scenery.material(AdventureContent.color(int(palette.accent)), 0.75)
+		var star := Scenery.orb(ending_bloom, 0.34, Vector3(0, 2.2, 0), glow)
+		star.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ending_stars.append(star)
+	ending_light = OmniLight3D.new()
+	ending_light.light_color = Color("#ffe3a1")
+	ending_light.light_energy = 0.0
+	ending_light.omni_range = 18.0
+	ending_light.position = Vector3(0, 4.2, 0)
+	ending_bloom.add_child(ending_light)
+	ending_bloom.visible = false
+
+
+func _animate_ending(delta: float) -> void:
+	if not is_instance_valid(ending_bloom) or not ending_bloom.visible:
+		return
+	ending_time += delta
+	var calm := explorer.reduced_motion
+	for i in ending_stars.size():
+		var angle := TAU * i / float(ending_stars.size()) + (0.0 if calm else ending_time * 0.55)
+		var height := 2.1 + sin(ending_time * 1.4 + i * 0.9) * 0.32
+		ending_stars[i].position = Vector3(cos(angle) * 2.45, height, sin(angle) * 2.45)
+		ending_stars[i].rotation.y = 0.0 if calm else ending_time * 0.8 + i
+		ending_stars[i].scale = Vector3.ONE * (1.0 + sin(ending_time * 2.2 + i) * 0.10)
+	if is_instance_valid(ending_light):
+		ending_light.light_energy = 2.2 + (0.0 if calm else sin(ending_time * 1.7) * 0.45)
+	if is_instance_valid(tree_crown) and not calm:
+		tree_crown.rotation.y += delta * 0.06
 
 
 func _story_intro() -> bool:

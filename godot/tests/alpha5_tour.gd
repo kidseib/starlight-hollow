@@ -29,6 +29,9 @@ func _run() -> void:
 	await _frames(20)
 	_explorer_to(Vector3(0, 0, 22), Vector3(0, 1.5, 0))
 	await _capture("meadow")
+	_explorer_to(Vector3(0, 0, 13), Vector3(0, 3.0, 4))
+	await _frames(5)
+	await _capture("ending-tree")
 	for id: String in game.catalog.star_order:
 		game._travel(id)
 		await _frames(24)

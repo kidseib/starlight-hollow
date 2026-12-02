@@ -72,8 +72,10 @@ The voice library test reports 566 files, 560 referenced ids, 0 missing.
 ## Verification already run
 
 - `slice_smoke.gd`: 20 pass, 0 failures.
-- `adventure_smoke.gd`: 138 pass, 0 failures, including the return-lantern
-  checks and save/reload.
+- `movement_smoke.gd`: 10 pass, 0 failures; walk speed, stop, jump arc,
+  camera clamps, tool switch and reduced-motion suction.
+- `adventure_smoke.gd`: 139 pass, 0 failures, including the return-lantern
+  checks, the Star Tree ending bloom and save/reload.
 - `cinematic_smoke.gd`: 9 pass under Xvfb.
 - `voice_library_smoke.gd`: 5 pass; 566 clips.
 - `facing`, `lesson_retry`, `music`, `narration`, `opening`, `parent_gate`,
@@ -81,22 +83,23 @@ The voice library test reports 566 files, 560 referenced ids, 0 missing.
 - Windows export: native `.exe` with embedded `GDPC` pack and `project.binary`.
 - Android: existing CI `android-preview` job green; downloaded APK verified as
   arm64 with `libgodot_android.so`.
-- Screenshot tour: seven 1280×720 PNGs under `/workspace/evidence/alpha5/`.
+- Screenshot tour: eight 1280×720 PNGs under `/workspace/evidence/alpha5/`,
+  including `ending-tree.png`.
 
 The full adventure smoke is slow headless; CI uses `--fixed-fps 60`. A local
 run needs a generous timeout (about ten minutes).
 
 ## Next milestones, in order
 
-1. **Movement, camera and tool feel.** Reduce input latency, improve camera
-   recovery after turns, make the Leafwhisk and blaster feel magical on every
-   input, and add tests for the feel-critical values.
-2. **Comprehensive collisions.** Every authored tree, rock, station, gate,
-   lantern, water edge and island boundary needs a real collider. Add a test
-   that walks each island and checks the player cannot leave the playable area.
-3. **Story and ending.** Connect the five island chapters into one spoken arc,
-   make the Star Tree ending a real scene, and keep the return-lantern postgame
-   meaningful. Ensure every line has a shipped clip.
+1. **Movement, camera and tool feel.** Started: floor snapping, touch jump hold,
+   pitch clamps and a movement smoke test are in. Next is camera recovery after
+   turns and richer Leafwhisk/blaster feedback.
+2. **Comprehensive collisions.** Started: pond edge, moon landmark and return
+   lantern are solid. Next is a per-island audit that checks every large prop and
+   the island boundary.
+3. **Story and ending.** Started: the Star Tree now blooms with five island
+   lights and speaks `story-tree-finale`. Next is one continuous spoken arc
+   through the five chapters.
 4. **Characters and animation.** Give Mossy, Honey and the island friends
    readable idle/turn/react/greet motion. All animation must stop or soften
    under reduced motion.
