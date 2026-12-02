@@ -1,39 +1,43 @@
 # Starlight Hollow — Alpha 2 progress
 
-Updated: 2026-12-01 21:50 UTC
-Branch: `godot-development` (the working tree was briefly switched to local `alpha2-openhands`; no second-agent file edits found, only that checkout in reflog)
-Base: `8d382e8` / tag `godot-alpha.1`
+Updated: 2026-12-01
+Branch: `godot-development`
+Checkpoint: `c667128` (Milestone 1)
+Base release: `8d382e8` / tag `godot-alpha.1`
 
 ## Mission
 
-Continue the Alpha 2 handoff: finish visual polish, educational progression and gameplay, then verify native Windows and Android builds and leave a source handoff. Do not push or publish until explicitly instructed.
+Finish Alpha 2 as a polished, voiced, child-first adventure for Windows and Android. Do not publish or merge into `main` without explicit instruction.
 
-## Completed and verified in this session
+## Milestone 1 — complete
 
-- Screenshot harness: `/tmp/alpha2_shots.gd`, output under `/workspace/evidence/`.
-- Baseline and after captures: `alpha2-before/`, `alpha2-p0/`, `alpha2-p0e/` (and intermediate runs).
-- Sign/tile readability: answer tiles and the central sign now face the camera individually; station yaw is fixed toward the hub at spawn. Whole-station yaw was tried and reverted because it moved zap targets during the automated test.
-- `world/adventure/lesson_station.gd`: per-target `_face()`, `center_target`, hub-facing station yaw, answer-tile layout retained.
-- `world/shape_station.gd`: per-pad and signpost `_face()`, `pad_nodes`, hub-facing station yaw.
-- `world/adventure/moon_market.gd`: jars and tray face the camera.
-- `world/adventure/tree_workshop.gd`: hooks face the camera; shelf and lanterns are ground-snapped; shelf label uses `FaceCamera` and a board.
-- `world/face_camera.gd`: reusable camera-facing helper.
-- `world/storybook_scenery.gd`: new deterministic scenery layer — soft instanced grass, flowers, shrubs, rocks, mushrooms, rounded trees with collision, fireflies; hides the imported flat scatter meshes that caused spikes/floaters.
-- Puffs: added eyes/cheeks/mouth/feet/tuft and a keep-out cylinder in `island_runtime.gd`; friends face the player with a stable yaw formula.
-- Trail lanterns: ground raycast plus stone footing in `meadow.gd`.
-- Tests: `slice_smoke.gd` 0 failures; `adventure_smoke.gd` 0 failures (log: `/workspace/evidence/adventure-smoke-p0g.log`).
-- Parse check: headless editor import has no script/parse errors.
+- Fixed the station-orientation regression: removed the hub-facing yaw overrides in `world/adventure/lesson_station.gd` and `world/shape_station.gd`. Stations now keep their authored approach-facing yaw.
+- All three meadow answer tiles are visible, raycast-targetable and separated on screen from the normal approach.
+- Added regression assertions to `tests/slice_smoke.gd` for frustum/ray visibility and screen separation.
+- Verified from the committed state:
+  - `slice_smoke.gd`: **0 failures**
+  - `adventure_smoke.gd`: **0 failures**
+  - headless editor import: no script/parse errors
+- Evidence: `/workspace/evidence/slice-m1b.log`, `/workspace/evidence/adventure-m1.log`, `/workspace/evidence/shots-m1/`.
 
-## Known issues / honest limits
+## Earlier Alpha 2 work retained
 
-- The extreme 65-degree side screenshot (`03-sign-oblique`) still hides two answer tiles behind the nearest tile. Front and normal approach views show all three. A dynamic off-axis station turn was tried and reverted because it broke `words-animals` in the smoke suite by moving zap targets.
-- The imported low-poly tree/rock meshes remain in some views; the new scenery layer adds rounded replacements but does not delete every original.
-- No Windows/Android build has been produced in this session yet.
-- No audio/voice generation or verification has been run in this session.
+- Camera-facing station details, market jars, workshop hooks and shelf labels.
+- `world/storybook_scenery.gd` deterministic grass, flowers, shrubs, rocks, mushrooms, rounded trees and fireflies.
+- Grounded trail lanterns and Puff character details.
+- Windows/Android export path already proven in evaluation; builds must be regenerated after gameplay changes.
+
+## Known issues / next
+
+- Milestone 2 not started: parent gate, island unlocking, wrist codex, Honey companion, progression polish.
+- Imported low-poly trees/rocks still appear in some views; continue art pass.
+- No fresh Windows/Android build after Milestone 1 yet.
+- Voice/accessibility audit not started.
+- Extreme side angles can still hide a tile behind a nearer tile; normal approach and targeting are covered by the new smoke assertions.
 
 ## Next concrete action
 
-Capture a fresh post-cleanup screenshot set, then start the parent gate: gate the meadow arches to the five islands plus tree, with spoken locked-arch lines, HUD progress, and save migration tests. After that: zero-copy wrist codex and Honey companion.
+Implement Milestone 2: parent gate and island unlocking, save migration, wrist codex, Honey companion, then run both smoke suites and capture screenshots before committing.
 
 ## Checks to rerun after each change
 
