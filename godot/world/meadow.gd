@@ -70,6 +70,7 @@ func _ready() -> void:
 	explorer.zap_fired.connect(func() -> void: sound.effect("zap"))
 	explorer.pause_requested.connect(_pause)
 	explorer.narration_requested.connect(_replay)
+	explorer.codex_requested.connect(func() -> void: hud.toggle_codex())
 	explorer.tool_changed.connect(func(whisk: bool) -> void:
 		_record(catalog.lines.whisk if whisk else catalog.lines.bolt)
 		_refresh_status()
@@ -543,6 +544,13 @@ func _refresh_status() -> void:
 		goal = "The Star Tree is awake"
 	elif island.id == "meadow" and count == catalog.star_order.size():
 		goal = "Visit the Star Tree"
+	elif island.id == "meadow":
+		if not (progress.solved.has("meadow-shape") and progress.solved.has("meadow-color")):
+			goal = "Wake the two meadow signs"
+		else:
+			var next_id := progress.next_island()
+			if not next_id.is_empty():
+				goal = "Next: %s  •  %d / %d Starberries" % [catalog.zones[next_id].name, count, catalog.star_order.size()]
 	elif island.id != "meadow":
 		var solved_count := 0
 		for lesson: Dictionary in island.definition.stations:
@@ -556,6 +564,10 @@ func _refresh_status() -> void:
 	hud.complete = station.solved and island.id == "meadow"
 	hud.set_adventure(title, goal, count, progress.sparkles())
 	hud.set_tool(explorer.using_whisk, progress.bundles)
+	if is_instance_valid(island):
+		var opened := island.refresh_portals()
+		if not opened.is_empty() and is_instance_valid(sound):
+			sound.effect("win")
 
 
 func _add_tree_sockets() -> void:

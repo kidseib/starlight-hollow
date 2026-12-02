@@ -14,6 +14,13 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+### Godot Alpha 2 (Windows and Android)
+
+- The title card now has a picture-only Grown-ups gate before the grown-up corner and beta import.
+- Islands open in story order; each locked arch wears a thicket and speaks guidance until its Starberry is earned.
+- A new Honey bee companion follows and cheers, a three-page picture codex opens with `C`, and answer signs narrow one wrong choice after two misses without ever taking away the right one.
+- The meadow goal now names the next island and Starberry count after the two meadow signs are solved.
+
 ## 0.1.5-beta.48 — 1 December 2026
 
 **The Sun Clock.**

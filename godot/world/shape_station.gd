@@ -10,6 +10,8 @@ var prompted := false
 var misses := 0
 var pads: Array[MeshInstance3D] = []
 var pad_nodes: Array[ZapTarget] = []
+var pad_materials: Array[Material] = []
+var narrowed: Array[int] = []
 var signpost: ZapTarget
 var beacon: MeshInstance3D
 var clock := 0.0
@@ -53,6 +55,7 @@ func _ready() -> void:
 				push_error("Unknown shape in lesson: " + lesson.choices[i])
 				continue
 		pads.append(glyph)
+		pad_materials.append(surface)
 	signpost = ZapTarget.new(Vector3(1.4, 1.25, 0.7))
 	add_child(signpost)
 	signpost.position = Vector3(0, 2.95, -0.32)
@@ -112,6 +115,7 @@ func select(index: int) -> void:
 	bounce.tween_property(glyph, "scale", Vector3.ONE * 1.19, 0.12)
 	bounce.tween_property(glyph, "scale", Vector3.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if lesson.choices[index] == lesson.answer:
+		_restore()
 		solved = true
 		beacon.material_override = Scenery.material(Color("#afff9e"), 0.8)
 		glyph.material_override = Scenery.material(lesson.colors[index], 0.85)
@@ -122,7 +126,24 @@ func select(index: int) -> void:
 		if misses == 1:
 			narrated.emit(lesson.retry, "Almost! Try once more.")
 		else:
+			_narrow(index)
 			narrated.emit(lesson.hint, lesson.hint_caption)
+
+
+func _narrow(index: int) -> void:
+	for i in lesson.choices.size():
+		if i != index and lesson.choices[i] != lesson.answer and not narrowed.has(i):
+			narrowed.append(i)
+			pads[i].material_override = Scenery.material(Color("#6f6a8c"), 0.02)
+			pad_nodes[i].set_deferred("collision_layer", 0)
+			return
+
+
+func _restore() -> void:
+	narrowed.clear()
+	for i in pads.size():
+		pads[i].material_override = pad_materials[i]
+		pad_nodes[i].set_deferred("collision_layer", 2)
 
 
 func restore_solved(value: bool) -> void:

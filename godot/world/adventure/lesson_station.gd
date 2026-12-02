@@ -22,6 +22,8 @@ var markers: Array[MeshInstance3D] = []
 var beacon: MeshInstance3D
 var idle_surface: Material
 var bright_surface: Material
+var dim_surface: Material
+var narrowed: Array[int] = []
 var time := 0.0
 var show_step := -1
 var wait := 0.0
@@ -58,6 +60,7 @@ func _ready() -> void:
 	var ink := Scenery.material(Color("#3c405c"))
 	idle_surface = Scenery.material(accent, 0.2)
 	bright_surface = Scenery.material(Color("#ffe397"), 0.8)
+	dim_surface = Scenery.material(accent.darkened(0.42), 0.02)
 	Scenery.column(self, 2.48, 0.22, Vector3(0, 0.09, 0), ink)
 	Scenery.column(self, 2.31, 0.1, Vector3(0, 0.23, 0), marble)
 	Scenery.ring(self, 2.25, 0.08, Vector3(0, 0.28, 0), idle_surface)
@@ -158,11 +161,13 @@ func select(index: int) -> void:
 		narrated.emit(line)
 		feedback = 0.45
 		if misses >= help_after and definition.kind != "memory":
+			_narrow()
 			for i in choices.size():
 				if choices[i].key == answers[progress]:
 					_light(i)
 		return
 	misses = 0
+	_restore_choices()
 	if definition.kind == "pages":
 		var last: bool = page >= definition.rounds.size() - 1
 		if last:
@@ -240,8 +245,30 @@ func _process(delta: float) -> void:
 
 func _light(index: int) -> void:
 	for i in tiles.size():
-		tiles[i].material_override = bright_surface if index == i else idle_surface
-		icons[i].modulate = Color(1, 1, 1) if index < 0 or index == i else Color(0.58, 0.60, 0.68)
+		tiles[i].material_override = bright_surface if index == i else (dim_surface if narrowed.has(i) else idle_surface)
+		if index < 0 or index == i:
+			icons[i].modulate = Color(1, 1, 1)
+		elif narrowed.has(i):
+			icons[i].modulate = Color(0.42, 0.42, 0.50, 0.38)
+		else:
+			icons[i].modulate = Color(0.58, 0.60, 0.68)
+
+
+func _narrow() -> void:
+	if definition.kind in ["memory", "rhythm"]:
+		return
+	for i in choices.size():
+		if choices[i].key != answers[progress] and not narrowed.has(i):
+			narrowed.append(i)
+			targets[i].set_deferred("collision_layer", 0)
+			return
+
+
+func _restore_choices() -> void:
+	narrowed.clear()
+	for i in targets.size():
+		targets[i].set_deferred("collision_layer", 2)
+	_light(-1)
 
 
 func _finish_visuals() -> void:
@@ -257,12 +284,14 @@ func _finish_visuals() -> void:
 
 func _complete() -> void:
 	solved = true
+	_restore_choices()
 	_finish_visuals()
 	narrated.emit(definition.get("success", catalog.lines.praise))
 	completed.emit(self)
 
 
 func _set_page() -> void:
+	narrowed.clear()
 	var current: Dictionary = definition.rounds[page]
 	choices = current.choices
 	answers = [current.answer]

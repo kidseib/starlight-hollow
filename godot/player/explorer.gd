@@ -5,6 +5,7 @@ signal narration_requested
 signal pause_requested
 signal target_changed(target: ZapTarget)
 signal tool_changed(is_whisk: bool)
+signal codex_requested
 signal zap_fired
 
 @onready var camera: Camera3D = $Camera
@@ -63,6 +64,7 @@ func controls() -> Dictionary:
 		"jump": frame - Vector2(182, 66),
 		"replay": Vector2(frame.x - 52, 51),
 		"pause": Vector2(frame.x - 135, 51),
+		"codex": Vector2(frame.x - 52, 102),
 		"tool": frame - Vector2(77, 221),
 	}
 
@@ -85,6 +87,8 @@ func _input(event: InputEvent) -> void:
 		_switch_tool()
 	elif event.is_action_pressed("replay"):
 		narration_requested.emit()
+	elif event.is_action_pressed("codex"):
+		codex_requested.emit()
 	elif event.is_action_pressed("zap") and not (event is InputEventMouseButton and touch_mode):
 		pending_zap = true
 	elif event.is_action_pressed("jump"):
@@ -114,6 +118,8 @@ func _handle_touch(event: InputEvent) -> void:
 			narration_requested.emit()
 		elif event.position.distance_to(spots.pause) < 38:
 			pause_requested.emit()
+		elif event.position.distance_to(spots.codex) < 38:
+			codex_requested.emit()
 		elif event.position.distance_to(spots.move) < 105 and move_finger == -1:
 			move_finger = event.index
 			thumb = ((event.position - Vector2(spots.move)) / 56.0).limit_length()

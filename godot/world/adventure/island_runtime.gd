@@ -35,6 +35,8 @@ var gather_target: Node3D
 var gather_time := 0.0
 var shard: Node3D
 var shard_spec: Dictionary
+var honey: Honey
+var honey_idle := 0.0
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -76,7 +78,11 @@ func _ready() -> void:
 			checkpoint.write()
 		)
 		lesson.narrated.connect(func(line: Array) -> void: narrated.emit(line))
-		lesson.completed.connect(func(item: LessonStation) -> void: lesson_completed.emit(item))
+		lesson.completed.connect(func(item: LessonStation) -> void:
+			if is_instance_valid(honey):
+				honey.cheer()
+			lesson_completed.emit(item)
+		)
 		add_child(lesson)
 		lessons.append(lesson)
 		if stage_art and spec.has("art"):
@@ -96,6 +102,10 @@ func _ready() -> void:
 			_add_discovery(spec)
 	_add_sparkles()
 	_add_shard()
+	honey = Honey.new()
+	add_child(honey)
+	honey.spoke.connect(func(line: Array) -> void: narrated.emit(line))
+	honey.petted.connect(func() -> void: narrated.emit(catalog.lines.praise))
 	update_berry()
 
 
@@ -118,6 +128,18 @@ func tick(delta: float, explorer: Explorer) -> void:
 	if not enabled:
 		return
 	time += delta
+	if is_instance_valid(honey):
+		if honey.target == null:
+			honey.follow(explorer)
+		if explorer.velocity.length() < 0.18:
+			honey_idle += delta
+		else:
+			honey_idle = 0.0
+		if honey_idle > 24.0:
+			honey_idle = 0.0
+			var hint_target := nearest_lesson(explorer.position)
+			if hint_target and not hint_target.solved:
+				honey.say(hint_target.definition.hint)
 	for i in friends.size():
 		var friend := friends[i]
 		friend_hops[i] = maxf(0, friend_hops[i] - delta * 1.45)
@@ -132,7 +154,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 		if portal.get_meta("locked"):
 			if gap < 4.5 and not portal.get_meta("told"):
 				portal.set_meta("told", true)
-				narrated.emit(catalog.lines.sleepy)
+				narrated.emit(catalog.lines.sleepy if portal.get_meta("destination") == "hollow" else catalog.lines.arches)
 		elif gap < 2.35:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
@@ -143,6 +165,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		if explorer.position.distance_to(berry.position) < 2.3:
 			berry.queue_free()
 			berry = null
+			if is_instance_valid(honey):
+				honey.cheer()
 			berry_collected.emit()
 	_tick_sparkles(explorer.position + Vector3.UP * 0.75, delta)
 	if is_instance_valid(shard):
@@ -159,6 +183,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		if explorer.position.distance_to(treasure.position) < 1.85:
 			treasure.queue_free()
 			secrets.erase(key)
+			if is_instance_valid(honey):
+				honey.cheer()
 			discovery_found.emit(key)
 
 
@@ -218,7 +244,7 @@ func _add_portal(spec: Dictionary) -> void:
 	arch.rotation.y = spec.yaw
 	arch.set_meta("destination", spec.to)
 	arch.set_meta("told", false)
-	var locked: bool = spec.needs == "wish" and checkpoint.wishes == 0
+	var locked: bool = not checkpoint.island_unlocked(spec.to)
 	arch.set_meta("locked", locked)
 	var stone := Scenery.material(Color("#ded0e7"))
 	var glow := Scenery.material(AdventureContent.color(int(spec.color)), 0.42)
@@ -252,10 +278,11 @@ func _add_portal(spec: Dictionary) -> void:
 	title.font_size = 52
 	title.pixel_size = 0.013
 	title.outline_size = 11
-	title.modulate = Color("#fff3d9")
+	title.modulate = Color("#fff3d9") if not locked else Color("#b9b2c8")
 	title.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	arch.add_child(title)
 	title.position = Vector3(0, 5.18, 0)
+	arch.set_meta("title_label", title)
 	if checkpoint.stars.has(spec.to):
 		Scenery.orb(arch, 0.26, Vector3(0, 5.94, 0), glow)
 	portals.append(arch)
@@ -405,11 +432,25 @@ func _tick_sparkles(player: Vector3, delta: float) -> void:
 		sparkles.multimesh.set_instance_transform(index, Transform3D(Basis(Vector3.UP, time + index), point + sway))
 
 
-func unlock_hollow() -> void:
+func refresh_portals() -> Array[String]:
+	var opened: Array[String] = []
 	for portal in portals:
-		if portal.get_meta("destination") == "hollow" and portal.get_meta("locked"):
+		var destination: String = portal.get_meta("destination")
+		if portal.get_meta("locked") and checkpoint.island_unlocked(destination):
 			portal.set_meta("locked", false)
-			portal.get_meta("thicket").queue_free()
+			portal.set_meta("told", false)
+			var thicket: Node = portal.get_meta("thicket")
+			if is_instance_valid(thicket):
+				thicket.queue_free()
+			var label: Label3D = portal.get_meta("title_label")
+			if is_instance_valid(label):
+				label.modulate = Color("#fff3d9")
+			opened.append(destination)
+	return opened
+
+
+func unlock_hollow() -> void:
+	refresh_portals()
 
 
 func _add_curios() -> void:

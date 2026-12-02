@@ -27,9 +27,11 @@ func _run() -> void:
 		return
 	await _exercise_hub()
 	_check(game.island.id == "meadow", "New adventure starts in Sunbeam Meadow")
-	_check(game.island.portals.size() == 6 and game.island.portals[5].get_meta("locked"), "The meadow has five open arches and one asleep")
+	_check(game.island.portals.size() == 6 and game.island.portals[5].get_meta("locked"), "The meadow starts with the hollow arch asleep")
+	await _solve_shape()
 	await _solve(game.island.lessons[0])
-	_check(game.progress.solved.has("meadow-color"), "The second meadow tutorial sign is playable")
+	_check(game.progress.solved.has("meadow-shape") and game.progress.solved.has("meadow-color"), "Both meadow tutorial signs are playable")
+	_check(game.progress.island_unlocked("grove") and not game.progress.island_unlocked("falls"), "Meadow signs wake the first island, not the second")
 	var total := 0
 	for id: String in game.catalog.star_order:
 		_cross_arch(id)
@@ -132,6 +134,7 @@ func _exercise_hub() -> void:
 
 
 func _alpha_tour() -> void:
+	_unlock_all_for_tour()
 	var market: MoonMarket = game.market
 	explorer.position = market.to_global(Vector3(0, 0.24, 6.6))
 	_aim(market.global_position + Vector3.UP * 1.97)
@@ -161,6 +164,7 @@ func _alpha_tour() -> void:
 
 
 func _render_tour() -> void:
+	_unlock_all_for_tour()
 	await _capture("sunbeam-meadow")
 	for id in ["grove", "falls", "peaks", "words", "cove"]:
 		_cross_arch(id)
@@ -356,9 +360,26 @@ func _aim(point: Vector3) -> void:
 func _cross_arch(destination: String) -> void:
 	for portal: Node3D in game.island.portals:
 		if portal.get_meta("destination") == destination:
+			_check(not portal.get_meta("locked"), "Arch to %s is awake before travel" % destination)
 			explorer.position = portal.position + Vector3.UP * 0.14
 			return
 	_check(false, "Missing arch to " + destination)
+
+
+func _solve_shape() -> void:
+	explorer.position = game.station.to_global(Vector3(0, 0.35, 5.5))
+	await _frames(4)
+	for i in game.station.lesson.choices.size():
+		if game.station.lesson.choices[i] == game.station.lesson.answer:
+			await _zap(game.station.pads[i].global_position)
+			break
+	_check(game.station.solved and game.progress.solved.has("meadow-shape"), "Solved the meadow shape sign")
+
+
+func _unlock_all_for_tour() -> void:
+	for id: String in game.catalog.star_order:
+		game.progress.stars[id] = true
+	game.island.refresh_portals()
 
 
 func _boot() -> void:
@@ -397,8 +418,9 @@ func _capture(name: String) -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty() or DisplayServer.get_name() == "headless":
 		return
+	var directory := args[1] if args[0].begins_with("--") and args.size() > 1 else args[0]
 	await RenderingServer.frame_post_draw
-	var result := root.get_texture().get_image().save_png(args[0].path_join(name + ".png"))
+	var result := root.get_texture().get_image().save_png(directory.path_join(name + ".png"))
 	_check(result == OK, "Captured " + name)
 
 

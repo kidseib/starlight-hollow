@@ -26,8 +26,23 @@ var import_text: TextEdit
 var import_error: Label
 var practice_step := -1
 var options_button: Button
+var grownups_button: Button
 var options: PanelContainer
+var comfort: PanelContainer
 var report: Label
+var gate: PanelContainer
+var gate_expression: Label
+var gate_entry: LineEdit
+var gate_error: Label
+var gate_answer := 0
+var parent_unlocked := false
+var codex: PanelContainer
+var codex_content: VBoxContainer
+var codex_page := 0
+var codex_title: Label
+var codex_prev: Button
+var codex_next: Button
+var codex_was_active := false
 var save: AdventureSave
 var voice_player: AudioStreamPlayer
 var settings := ConfigFile.new()
@@ -98,8 +113,8 @@ func _ready() -> void:
 		_open_modal(import_window)
 		import_text.grab_focus()
 	)
-	options_button = _button(stack, "Settings & learning", _show_settings)
-	options_button.hide()
+	grownups_button = _button(stack, "Grown-ups", _grownups_pressed)
+	options_button = _button(stack, "Comfort settings", _show_comfort)
 
 	caption_card = Panel.new()
 	caption_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -135,19 +150,31 @@ func _process(delta: float) -> void:
 func show_menu(is_pause: bool) -> void:
 	intro_shade.show()
 	start_card.show()
-	import_button.visible = is_pause
-	options_button.visible = is_pause
+	parent_unlocked = false
+	for panel in [import_window, options, comfort, gate, codex]:
+		if is_instance_valid(panel):
+			panel.hide()
+	import_button.hide()
+	grownups_button.visible = true
+	options_button.visible = true
 	heading.text = "Take a little break" if is_pause else "Starlight Hollow"
 	enter_button.text = "Keep exploring" if is_pause else "Explore"
 
 
 func modal_open() -> bool:
-	return import_window.visible or (is_instance_valid(options) and options.visible)
+	return import_window.visible or (is_instance_valid(options) and options.visible) \
+		or (is_instance_valid(comfort) and comfort.visible) \
+		or (is_instance_valid(gate) and gate.visible) \
+		or (is_instance_valid(codex) and codex.visible)
 
 
 func hide_menu() -> void:
 	start_card.hide()
 	intro_shade.hide()
+	parent_unlocked = false
+	for panel in [import_window, options, comfort, gate, codex]:
+		if is_instance_valid(panel):
+			panel.hide()
 
 
 func say(line: String, duration: float) -> void:
@@ -188,12 +215,13 @@ func _draw() -> void:
 		_touch_button(spots.jump, 36, "↑", 32, cream)
 		_touch_button(spots.replay, 31, "♪", 30, cream)
 		_touch_button(spots.pause, 31, "Ⅱ", 25, cream)
+		_touch_button(spots.codex, 31, "▤", 25, cream)
 	else:
-		var hint := "✦  Click     ↻  Q     ♪  R     Ⅱ  Esc"
+		var hint := "✦  Click     ↻  Q     ♪  R     ▤  C     Ⅱ  Esc"
 		if practice_step >= 0:
 			hint = ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
 		elif not Input.get_connected_joypads().is_empty():
-			hint = "Sticks  Walk / Look    •    A  Hop    •    X  Use    •    B  Tool    •    Y  Listen    •    Start  Pause"
+			hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
 		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 22 if large_ui or practice_step >= 0 else 16, cream)
 
 
@@ -269,13 +297,125 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 	effects_volume = settings.get_value("comfort", "effects", 0.7)
 
 
-func _show_settings() -> void:
-	if not is_instance_valid(options):
-		options = _modal()
+func _grownups_pressed() -> void:
+	if parent_unlocked:
+		_show_settings()
+	else:
+		_open_gate()
+
+
+func _open_gate() -> void:
+	if not is_instance_valid(gate):
+		gate = _modal()
+		var list := VBoxContainer.new()
+		list.add_theme_constant_override("separation", 10)
+		gate.add_child(list)
+		list.add_child(_label("Grown-ups only", 27, Color("#fff2d2")))
+		list.add_child(_label("Solve this to open learning and save tools.", 17, Color.WHITE))
+		gate_expression = _label("", 30, Color("#ffe1a5"))
+		gate_expression.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		list.add_child(gate_expression)
+		gate_entry = LineEdit.new()
+		gate_entry.custom_minimum_size = Vector2(330, 44)
+		gate_entry.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gate_entry.placeholder_text = "Type the answer"
+		gate_entry.add_theme_font_size_override("font_size", 24)
+		gate_entry.text_submitted.connect(func(_text: String) -> void: _check_gate())
+		list.add_child(gate_entry)
+		var keypad := GridContainer.new()
+		keypad.columns = 3
+		keypad.add_theme_constant_override("h_separation", 8)
+		keypad.add_theme_constant_override("v_separation", 6)
+		list.add_child(keypad)
+		for digit in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "Clear"]:
+			var key := _button(keypad, digit, func() -> void: _gate_key(digit))
+			key.custom_minimum_size = Vector2(72, 40)
+			key.add_theme_font_size_override("font_size", 20)
+		gate_error = _label("", 16, Color("#ffae94"))
+		list.add_child(gate_error)
+		var actions := HBoxContainer.new()
+		list.add_child(actions)
+		_button(actions, "Check", _check_gate)
+		_button(actions, "New problem", _new_gate)
+		_button(actions, "Cancel", func() -> void: _close_modal(gate))
+	_new_gate()
+	_open_modal(gate)
+	gate_entry.grab_focus()
+
+
+func _new_gate() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var answer := 0
+	var expression := ""
+	match rng.randi_range(0, 3):
+		0:
+			var a := rng.randi_range(4, 12)
+			var b := rng.randi_range(4, 12)
+			var d := rng.randi_range(2, 9)
+			var q := rng.randi_range(2, 9)
+			answer = a * b + q
+			expression = "(%d × %d) + %d ÷ %d" % [a, b, d * q, d]
+		1:
+			var a := rng.randi_range(3, 9)
+			var b := rng.randi_range(3, 9)
+			var c := rng.randi_range(2, 8)
+			var d := rng.randi_range(1, 20)
+			answer = (a + b) * c - d
+			expression = "(%d + %d) × %d − %d" % [a, b, c, d]
+		2:
+			var a := rng.randi_range(3, 9)
+			var b := rng.randi_range(2, 8)
+			var c := rng.randi_range(2, 8)
+			var d := rng.randi_range(1, 20)
+			answer = a * (b + c) - d
+			expression = "%d × (%d + %d) − %d" % [a, b, c, d]
+		_:
+			var a := rng.randi_range(3, 9)
+			var b := rng.randi_range(2, 8)
+			var c := rng.randi_range(2, 9)
+			answer = a * a + b * c
+			expression = "%d² + (%d × %d)" % [a, b, c]
+	gate_answer = answer
+	gate_expression.text = expression + " = ?"
+	gate_error.text = ""
+	gate_entry.text = ""
+	gate_entry.grab_focus()
+
+
+func _gate_key(value: String) -> void:
+	if value == "⌫":
+		gate_entry.text = gate_entry.text.substr(0, maxi(0, gate_entry.text.length() - 1))
+	elif value == "Clear":
+		gate_entry.text = ""
+	else:
+		gate_entry.text += value
+	gate_entry.caret_column = gate_entry.text.length()
+	gate_entry.grab_focus()
+
+
+func _check_gate() -> void:
+	var typed := gate_entry.text.strip_edges()
+	if not typed.is_valid_int():
+		gate_error.text = "Please type a whole number."
+		return
+	if int(typed) == gate_answer:
+		parent_unlocked = true
+		_close_modal(gate)
+		_show_settings()
+	else:
+		gate_error.text = "Not quite. Try again, or choose a new problem."
+		gate_entry.text = ""
+		gate_entry.grab_focus()
+
+
+func _show_comfort() -> void:
+	if not is_instance_valid(comfort):
+		comfort = _modal()
 		var list := VBoxContainer.new()
 		list.add_theme_constant_override("separation", 8)
-		options.add_child(list)
-		list.add_child(_label("Settings & learning", 27, Color("#fff2d2")))
+		comfort.add_child(list)
+		list.add_child(_label("Comfort settings", 27, Color("#fff2d2")))
 		_toggle(list, "Captions", captions_enabled, func(value: bool) -> void: captions_enabled = value, "captions")
 		_toggle(list, "Large captions and controls", large_ui, func(value: bool) -> void: large_ui = value, "large")
 		_toggle(list, "Reduced camera motion", explorer.reduced_motion, func(value: bool) -> void: explorer.reduced_motion = value, "motion")
@@ -287,6 +427,18 @@ func _show_settings() -> void:
 			if effects_changed.is_valid():
 				effects_changed.call(v)
 		, "effects")
+		_button(list, "Back", func() -> void: _close_modal(comfort))
+	_open_modal(comfort)
+
+
+func _show_settings() -> void:
+	if not is_instance_valid(options):
+		options = _modal()
+		var list := VBoxContainer.new()
+		list.add_theme_constant_override("separation", 8)
+		options.add_child(list)
+		list.add_child(_label("Grown-up corner", 27, Color("#fff2d2")))
+		list.add_child(_label("Learning report and puzzle help", 17, Color("#f5d59f")))
 		var difficulty_row := HBoxContainer.new()
 		list.add_child(difficulty_row)
 		difficulty_row.add_child(_label("Puzzle help", 17, Color.WHITE))
@@ -302,14 +454,126 @@ func _show_settings() -> void:
 		)
 		report = _label("", 16, Color("#f5d59f"))
 		list.add_child(report)
+		_button(list, "Import beta progress", func() -> void:
+			options.hide()
+			import_error.text = ""
+			_open_modal(import_window)
+			import_text.grab_focus()
+		)
 		_button(list, "Back", func() -> void: _close_modal(options))
 	var rows: Array[String] = []
 	for subject: String in save.SUBJECTS:
 		var entry: Dictionary = save.learning[subject]
 		rows.append("%s   %d solved  •  %d first try" % [subject.capitalize(), entry.attempts, entry.firstTry])
-	report.text = "
-".join(rows)
+	report.text = "\n".join(rows)
 	_open_modal(options)
+
+
+func toggle_codex() -> void:
+	if not is_instance_valid(codex):
+		codex = _modal()
+		var list := VBoxContainer.new()
+		list.add_theme_constant_override("separation", 8)
+		codex.add_child(list)
+		codex_title = _label("Explorer's Codex", 27, Color("#fff2d2"))
+		list.add_child(codex_title)
+		var scroll := ScrollContainer.new()
+		scroll.custom_minimum_size = Vector2(560, 360)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		list.add_child(scroll)
+		codex_content = VBoxContainer.new()
+		codex_content.add_theme_constant_override("separation", 7)
+		codex_content.custom_minimum_size.x = 530
+		scroll.add_child(codex_content)
+		var nav := HBoxContainer.new()
+		nav.add_theme_constant_override("separation", 8)
+		list.add_child(nav)
+		codex_prev = _button(nav, "◀", func() -> void: _turn_codex(-1))
+		codex_next = _button(nav, "▶", func() -> void: _turn_codex(1))
+		_button(nav, "Close", _close_codex)
+	if codex.visible:
+		_close_codex()
+		return
+	if modal_open():
+		return
+	codex_was_active = is_instance_valid(explorer) and explorer.active
+	codex_page = 0
+	_render_codex()
+	_open_modal(codex)
+	if is_instance_valid(explorer):
+		explorer.set_active(false)
+
+
+func _turn_codex(step: int) -> void:
+	codex_page = clampi(codex_page + step, 0, 2)
+	_render_codex()
+
+
+func _render_codex() -> void:
+	for child in codex_content.get_children():
+		child.free()
+	codex_title.text = ["Explorer's Codex — island trail", "Explorer's Codex — treasures", "Explorer's Codex — how to play"][codex_page]
+	codex_prev.disabled = codex_page == 0
+	codex_next.disabled = codex_page == 2
+	if codex_page == 0:
+		_render_islands()
+	elif codex_page == 1:
+		_render_treasures()
+	else:
+		_render_how_to()
+
+
+func _render_islands() -> void:
+	var count := save.stars.size()
+	var row := _label("★".repeat(count) + "☆".repeat(maxi(0, save.content.star_order.size() - count)), 38, Color("#ffd27a"))
+	row.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	codex_content.add_child(row)
+	codex_content.add_child(_label("%d of %d Starberries found" % [count, save.content.star_order.size()], 17, Color("#fff8ea")))
+	for zone_id: String in save.content.star_order:
+		var zone: Dictionary = save.content.zones[zone_id]
+		var solved_count := 0
+		for lesson: Dictionary in zone.stations:
+			if save.solved.has(lesson.id):
+				solved_count += 1
+		var mark := "★" if save.stars.has(zone_id) else ("▶" if save.island_unlocked(zone_id) else "✧")
+		var state := "open" if save.island_unlocked(zone_id) else "asleep"
+		codex_content.add_child(_label("%s  %s   %d / %d signs   %s" % [mark, zone.name, solved_count, zone.stations.size(), state], 18, Color("#fff8ea")))
+	codex_content.add_child(_label("Finish the meadow signs to wake the first island.", 16, Color("#f5d59f")))
+
+
+func _render_treasures() -> void:
+	var keepsakes := 0
+	for zone: Dictionary in save.content.zones.values():
+		for secret: Dictionary in zone.secrets:
+			if save.discoveries.has(secret.id):
+				keepsakes += 1
+	codex_content.add_child(_label("Keepsakes   %d / %d" % [keepsakes, save.content.hub.keepsakes.size()], 22, Color("#ffd27a")))
+	codex_content.add_child(_label("Story pages   %d" % save.pages.size(), 19, Color("#fff8ea")))
+	codex_content.add_child(_label("Sparkles   %d" % save.sparkles(), 19, Color("#fff8ea")))
+	codex_content.add_child(_label("Wishes   %d" % save.wishes, 19, Color("#fff8ea")))
+	if keepsakes == 0:
+		codex_content.add_child(_label("Look closely in quiet corners. Keepsakes shine when you are near.", 16, Color("#f5d59f")))
+
+
+func _render_how_to() -> void:
+	for line in [
+		"✦  Zap — click, E, X, or the big star",
+		"↻  Tool — Q, B, or the round arrow",
+		"♪  Listen again — R or Y",
+		"▤  Codex — C, LB, or the book button",
+		"Ⅱ  Pause — Esc or Start",
+		"Walk with the arrow keys, WASD, sticks or thumb pad.",
+		"Look around with the mouse, right stick or drag.",
+	]:
+		codex_content.add_child(_label(line, 18, Color("#fff8ea")))
+	codex_content.add_child(_label("There is no wrong answer that takes a star away. Honey will wait for you.", 16, Color("#f5d59f")))
+
+
+func _close_codex() -> void:
+	if is_instance_valid(codex):
+		codex.hide()
+	if codex_was_active and is_instance_valid(explorer):
+		explorer.set_active(true)
 
 
 func _modal() -> PanelContainer:

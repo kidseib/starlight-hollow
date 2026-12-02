@@ -91,8 +91,10 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	_restore_hub(latest)
 	if latest.get("difficulty") in ["auto", "gentle", "normal", "stretch"]:
 		difficulty = latest.difficulty
-	if latest.get("zone") is String and content.zones.has(latest.zone) and (latest.zone != "hollow" or wishes > 0):
+	if latest.get("zone") is String and content.zones.has(latest.zone):
 		zone = latest.zone
+	if zone != "meadow" and not island_unlocked(zone) and not _zone_has_progress(zone):
+		zone = "meadow"
 
 
 func write() -> void:
@@ -117,6 +119,41 @@ func write() -> void:
 		push_warning("Could not save the adventure checkpoint.")
 		return
 	checkpoint = revision
+
+
+func island_unlocked(id: String) -> bool:
+	if id == "meadow":
+		return true
+	if id == "hollow":
+		return wishes > 0
+	if stars.has(id):
+		return true
+	var index := content.star_order.find(id)
+	if index < 0:
+		return false
+	if index == 0:
+		return solved.has("meadow-shape") and solved.has("meadow-color")
+	for i in index:
+		if not stars.has(content.star_order[i]):
+			return false
+	return true
+
+
+func _zone_has_progress(id: String) -> bool:
+	for station: Dictionary in content.zones[id].stations:
+		if solved.has(station.id):
+			return true
+	for secret: Dictionary in content.zones[id].secrets:
+		if discoveries.has(secret.id):
+			return true
+	return stars.has(id)
+
+
+func next_island() -> String:
+	for id: String in content.star_order:
+		if not stars.has(id):
+			return id
+	return ""
 
 
 func sparkles() -> int:
