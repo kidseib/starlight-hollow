@@ -50,7 +50,7 @@ then follow the Grove Arch into the existing sign lessons.
   `progression_smoke.gd`, `music_smoke.gd`: 0 failures.
 - `voice_library_smoke.gd`: 548 files, 547 referenced ids, all decode; the new
   guide clip is extra because it is a GDScript constant, not a content id.
-- `adventure_smoke.gd`: **0 failures** to completion (133 PASS lines; full log
+- `adventure_smoke.gd`: **0 failures** to completion (135 PASS lines; full log
   kept in the development container).
 - Screenshots from Xvfb + Mesa software OpenGL: `/tmp/c6-prompt.png`,
   `/tmp/c8-reward.png`, `/tmp/c8-shape.png`; these are development evidence,
