@@ -100,7 +100,7 @@ jobs:
           exe = zlib.decompress(member[start:start + 37890306], -15)
           assert len(exe) == 109268480 and zlib.crc32(exe) == 518542888 and exe[:2] == b"MZ"
           root = Path.home() / ".local/share/godot/export_templates" / (os.environ["GODOT_VERSION"] + ".stable")
-          root.mkdir(parents=true, exist_ok=true)
+          root.mkdir(parents=True, exist_ok=True)
           (root / "windows_release_x86_64.exe").write_bytes(exe)
           PY
       - name: Import, smoke test and export
@@ -159,7 +159,7 @@ jobs:
           apk = zlib.decompress(raw[start:start + 125834876], -15)
           assert len(apk) == 127260725 and zlib.crc32(apk) == 366651729
           dest = Path.home() / ".local/share/godot/export_templates/4.7.2.stable"
-          dest.mkdir(parents=true, exist_ok=true)
+          dest.mkdir(parents=True, exist_ok=True)
           (dest / "android_debug.apk").write_bytes(apk)
           PY
       - name: Export and verify Android arm64
