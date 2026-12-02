@@ -68,7 +68,6 @@ func _ready() -> void:
 	marker.size = Vector3(0.55, 0.45, 0.12)
 	beacon = Scenery.place(self, marker, Vector3(0, 4.05, 0), gold)
 	beacon.rotation_degrees.z = 180
-	rotation.y = atan2(-global_position.x, -global_position.z)
 
 
 func _face(camera: Camera3D, target: Node3D) -> void:

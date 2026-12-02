@@ -88,7 +88,6 @@ func _ready() -> void:
 		tiles.back().scale.z = 0.52
 		Scenery.orb(target, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
 		icons.append(Scenery.picture(target, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.18, Vector3(0, 0, 0.39), false))
-	rotation.y = atan2(-global_position.x, -global_position.z)
 	for i in definition.pattern.size():
 		Scenery.picture(self, catalog.glyph(definition.pattern[i]), 0.86,
 			Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.96, 2.58, 0.73), false)

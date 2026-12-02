@@ -36,6 +36,16 @@ func _run() -> void:
 	var hud: Control = meadow.get_node("Screen/HUD")
 	_check(hud.caption_card.visible and hud.caption_card.size.y <= 100.0, "Narration caption fits its lower-screen panel")
 	await _capture("lesson")
+	var screen_centers: Array[Vector2] = []
+	for pad in station.pad_nodes:
+		var point := explorer.camera.unproject_position(pad.global_position)
+		var ray := PhysicsRayQueryParameters3D.create(explorer.camera.global_position, pad.global_position, 2)
+		var hit := explorer.camera.get_world_3d().direct_space_state.intersect_ray(ray)
+		_check(hit.get("collider") == pad, "Answer tile is visible and targetable from the approach")
+		screen_centers.append(point)
+	for i in screen_centers.size():
+		for j in range(i + 1, screen_centers.size()):
+			_check(screen_centers[i].distance_to(screen_centers[j]) > 40.0, "Answer tiles do not overlap on screen")
 	_point_at(station.pads[1].global_position)
 	await _zap_key()
 	_check(station.misses == 1 and not station.solved, "Circle registers a loss-free miss through aim and zap")
