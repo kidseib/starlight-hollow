@@ -83,7 +83,7 @@ func _spot(radius: float, minimum := 7.0) -> Vector3:
 func _build_grass() -> void:
 	var mesh := _grass_mesh()
 	var surface := StandardMaterial3D.new()
-	surface.albedo_color = Color("#9bd96b")
+	surface.albedo_color = Color("#9ebc83")
 	surface.vertex_color_use_as_albedo = true
 	surface.roughness = 0.92
 	surface.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -91,15 +91,15 @@ func _build_grass() -> void:
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
 	multi.mesh = mesh
-	multi.instance_count = 2600
+	multi.instance_count = 3400
 	var placed := 0
-	for i in 2600:
-		var at := _spot(36.0, 2.6)
+	for i in 3400:
+		var at := _spot(42.0, 2.2)
 		if at == Vector3(INF, INF, INF):
 			continue
-		var scale := rng.randf_range(0.55, 1.35)
+		var scale := rng.randf_range(0.65, 1.65)
 		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale, scale)), at))
-		multi.set_instance_color(placed, Color("#8fd36b").lerp(Color("#d6f59b"), rng.randf()))
+		multi.set_instance_color(placed, Color("#7fa66a").lerp(Color("#c6dfaa"), rng.randf()))
 		placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
@@ -120,23 +120,23 @@ func _grass_mesh() -> ArrayMesh:
 		var base := direction * 0.06
 		var mid := direction * 0.14 + Vector3.UP * height * 0.55 + side * 0.025
 		var tip := direction * 0.23 + Vector3.UP * height
-		tool.set_color(Color("#b9e39c"))
+		tool.set_color(Color("#91b979"))
 		tool.add_vertex(base - side)
-		tool.set_color(Color("#b9e39c"))
+		tool.set_color(Color("#91b979"))
 		tool.add_vertex(base + side)
-		tool.set_color(Color("#e8ffd2"))
+		tool.set_color(Color("#c2dc9f"))
 		tool.add_vertex(mid + side)
-		tool.set_color(Color("#b9e39c"))
+		tool.set_color(Color("#91b979"))
 		tool.add_vertex(base - side)
-		tool.set_color(Color("#e8ffd2"))
+		tool.set_color(Color("#c2dc9f"))
 		tool.add_vertex(mid + side)
-		tool.set_color(Color("#e8ffd2"))
+		tool.set_color(Color("#c2dc9f"))
 		tool.add_vertex(mid - side)
-		tool.set_color(Color("#e8ffd2"))
+		tool.set_color(Color("#c2dc9f"))
 		tool.add_vertex(mid - side)
-		tool.set_color(Color("#ffffff"))
+		tool.set_color(Color("#e1eac7"))
 		tool.add_vertex(mid + side)
-		tool.set_color(Color("#ffffff"))
+		tool.set_color(Color("#e1eac7"))
 		tool.add_vertex(tip)
 	tool.generate_normals()
 	return tool.commit()

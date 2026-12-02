@@ -75,3 +75,60 @@ static func restore_vertex_colors(root: Node) -> void:
 				var colored := surface.duplicate() as StandardMaterial3D
 				colored.vertex_color_use_as_albedo = true
 				item.set_surface_override_material(index, colored)
+
+static func pastel_imported_art(root: Node) -> void:
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+uniform float saturation : hint_range(0.0, 1.0) = 0.58;
+uniform float brightness : hint_range(0.6, 1.2) = 0.96;
+uniform vec4 tint : source_color = vec4(0.96, 0.99, 0.90, 1.0);
+varying vec3 color_at_vertex;
+varying vec3 color_at_world;
+void vertex() {
+	color_at_vertex = COLOR.rgb;
+	color_at_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	vec3 base = max(color_at_vertex * tint.rgb, vec3(0.0));
+	float light = dot(base, vec3(0.299, 0.587, 0.114));
+	base = mix(vec3(light), base, saturation) * brightness;
+	float mottle = sin(color_at_world.x * 0.21) * sin(color_at_world.z * 0.17);
+	ALBEDO = base * (0.965 + mottle * 0.035);
+	ROUGHNESS = 0.94;
+	SPECULAR = 0.14;
+}
+"""
+	var terrain := ShaderMaterial.new()
+	terrain.shader = shader
+	var cache := {}
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or item.mesh == null:
+			continue
+		for index in item.mesh.get_surface_count():
+			var source := item.get_active_material(index) as StandardMaterial3D
+			if source == null:
+				continue
+			if source.vertex_color_use_as_albedo:
+				item.set_surface_override_material(index, terrain)
+				continue
+			var key := source.get_instance_id()
+			var soft: StandardMaterial3D = cache.get(key)
+			if soft == null:
+				soft = source.duplicate() as StandardMaterial3D
+				soft.albedo_color = _quiet_color(soft.albedo_color)
+				soft.roughness = maxf(soft.roughness, 0.78)
+				soft.metallic_specular = minf(soft.metallic_specular, 0.25)
+				if soft.emission_enabled:
+					soft.emission_energy_multiplier *= 0.55
+				cache[key] = soft
+			item.set_surface_override_material(index, soft)
+
+
+static func _quiet_color(color: Color) -> Color:
+	var light := color.r * 0.299 + color.g * 0.587 + color.b * 0.114
+	var quiet := color.lerp(Color(light, light, light), 0.22)
+	quiet = quiet.lerp(Color(0.96, 0.95, 0.88), 0.05)
+	return Color(quiet.r, quiet.g, quiet.b, color.a)

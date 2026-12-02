@@ -339,6 +339,37 @@
         }
       ],
       "puzzles": [],
+      "opening": {
+        "sunbeams": [
+          {
+            "id": "meadow-sunbeam-mossy",
+            "kind": "mossy",
+            "at": [-22.0, -0.6268681149598287, 8.0]
+          },
+          {
+            "id": "meadow-sunbeam-trail",
+            "kind": "wisp",
+            "at": [-7.5, 0.0, 14.0]
+          },
+          {
+            "id": "meadow-sunbeam-root",
+            "kind": "wisp",
+            "at": [8.5, 0.0, -6.5]
+          }
+        ],
+        "starling": {
+          "id": "meadow-starling",
+          "at": [27.0, 0.0, -22.0],
+          "found": ["opening-starling-dbb4bdaf", "A little starling was hiding here. It wants to live in the Star Tree!"]
+        },
+        "intro": ["opening-intro-751e932a", "The Star Tree is sleepy. Three little sunbeams will wake it. Follow Pip!"],
+        "mossy": ["opening-mossy-7e6e3a7f", "Mossy Puff is sleepy too. Zap the little friend to wake it!"],
+        "one": ["opening-one-21bd69ea", "One sunbeam! Mossy Puff sneezed it out. Two more to find!"],
+        "two": ["opening-two-8bf026f4", "Two sunbeams! One more, explorer!"],
+        "three": ["opening-three-addf58c5", "Three sunbeams! The Star Tree is waking up. Look at all those lights!"],
+        "grove": ["opening-grove-c5a4a514", "The Grove arch is awake. Walk through when you are ready!"],
+        "return": ["opening-return-8c29b2b8", "The Star Tree remembers you. There are more adventures through the arches!"]
+      },
       "secrets": [
         {
           "id": "meadow-nest",

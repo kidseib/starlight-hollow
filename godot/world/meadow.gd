@@ -25,6 +25,7 @@ var garden: MeadowGarden
 var market: MoonMarket
 var workshop: TreeWorkshop
 var sound: AdventureSound
+var opening: OpeningQuest
 var opening_step := -1
 var opening_origin := Vector3.ZERO
 var opening_yaw := 0.0
@@ -46,6 +47,7 @@ func _ready() -> void:
 	catalog = AdventureContent.new()
 	progress = AdventureSave.new(catalog, save_base)
 	Scenery.restore_vertex_colors($Meadow)
+	Scenery.pastel_imported_art($Meadow)
 	$Meadow.find_child("Walkable", true, false).create_trimesh_collision()
 	var tree_block := StaticBody3D.new()
 	var trunk := CollisionShape3D.new()
@@ -86,6 +88,8 @@ func _ready() -> void:
 	puff_target.zapped.connect(func() -> void:
 		puff_hop = 1.0
 		_speak(MOSSY_FACT, MOSSY_CAPTION)
+		if is_instance_valid(opening):
+			opening.collect("meadow-sunbeam-mossy")
 	)
 	pip.position = Vector3(-2.8, 1.0, 26)
 	_add_tree_sockets()
@@ -130,6 +134,13 @@ func _ready() -> void:
 	add_child(sun_clock)
 	meadow_extras.append(sun_clock)
 	_load_island(progress.zone)
+	opening = OpeningQuest.new()
+	opening.setup(catalog, progress, explorer, sound)
+	opening.found.connect(_opening_found)
+	opening.completed.connect(_opening_complete)
+	opening.starling_found.connect(_opening_starling)
+	add_child(opening)
+	meadow_extras.append(opening)
 	_refresh_status()
 
 
@@ -155,6 +166,11 @@ func _enter() -> void:
 		island.honey.cheer(0.6)
 	if island.id != "meadow":
 		_guide()
+	elif not progress.opening_ready():
+		opening_step = -1
+		hud.practice_step = -1
+		if is_instance_valid(opening):
+			_record(opening.intro_line())
 	elif progress.solved.is_empty():
 		opening_step = 0
 		opening_origin = explorer.position
@@ -215,6 +231,55 @@ func _complete() -> void:
 		queued_recording = catalog.lines.arches
 
 
+func _opening_found(_id: String, line: Array) -> void:
+	if voice.playing and not line.is_empty():
+		queued_recording = line
+	else:
+		_record(line)
+	_refresh_status()
+
+
+func _opening_complete() -> void:
+	_update_tree()
+	_refresh_status()
+	_celebrate(sockets)
+	if is_instance_valid(opening):
+		_record(opening.guide_line())
+	if is_instance_valid(island):
+		island.refresh_portals()
+		if is_instance_valid(island.honey):
+			island.honey.cheer(1.8)
+	var bloom := CPUParticles3D.new()
+	bloom.amount = 42
+	bloom.lifetime = 2.6
+	bloom.one_shot = true
+	bloom.explosiveness = 0.72
+	bloom.local_coords = false
+	bloom.direction = Vector3.UP
+	bloom.spread = 80.0
+	bloom.initial_velocity_min = 1.4
+	bloom.initial_velocity_max = 3.8
+	bloom.gravity = Vector3(0, -1.2, 0)
+	bloom.scale_amount_min = 0.3
+	bloom.scale_amount_max = 0.8
+	bloom.color = Color("#ffd884")
+	var spark := SphereMesh.new()
+	spark.radius = 0.055
+	spark.height = 0.11
+	spark.material = Scenery.material(Color("#fff0b4"), 1.7)
+	bloom.mesh = spark
+	add_child(bloom)
+	bloom.global_position = Vector3(0, 5.5, 4)
+	bloom.emitting = true
+	bloom.finished.connect(bloom.queue_free)
+
+
+func _opening_starling() -> void:
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.cheer(1.8)
+	_record(catalog.zones["meadow"].opening.starling.found)
+
+
 func _complete_lesson(lesson: LessonStation) -> void:
 	progress.record_learning(lesson.definition.get("study", ""), lesson.total_misses)
 	progress.solved[lesson.definition.id] = true
@@ -262,6 +327,8 @@ func _physics_process(delta: float) -> void:
 		explorer.camera.rotation.x = -0.02
 		explorer.velocity = Vector3.ZERO
 	island.tick(delta, explorer)
+	if island.id == "meadow" and is_instance_valid(opening):
+		opening.tick(delta)
 	sound.tick(delta, voice.playing and not voice.stream_paused, explorer.velocity.length() > 2 and explorer.is_on_floor())
 	_update_opening()
 	if explorer.velocity.length() > 1.2 or voice.playing:
@@ -308,7 +375,7 @@ func _process(delta: float) -> void:
 	cheer = maxf(0.0, cheer - delta)
 	puff_hop = maxf(0.0, puff_hop - delta * 1.5)
 	if explorer.active:
-		var offset := explorer.basis * Vector3(-1.12, 1.6 + sin(clock * 4) * 0.15, -2.85)
+		var offset := explorer.basis * Vector3(-1.55, 1.48 + sin(clock * 4) * 0.13, -3.55)
 		var destination := explorer.position + offset
 		if explorer.reduced_motion:
 			destination = explorer.position + explorer.basis * Vector3(-1.18, 1.65, -2.9)
@@ -488,19 +555,24 @@ func _set_sky(palette: Dictionary) -> void:
 	sky.sky_curve = 0.22
 	sky.sun_angle_max = 14.0
 	environment.background_energy_multiplier = 0.96
-	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#ffe3bf"), 0.18)
-	environment.ambient_light_energy = 0.36
-	environment.ambient_light_sky_contribution = 0.20
+	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#ffe3bf"), 0.30)
+	environment.ambient_light_energy = 0.52
+	environment.ambient_light_sky_contribution = 0.42
 	environment.reflected_light_source = 2
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	environment.tonemap_exposure = 0.82
-	environment.fog_light_color = AdventureContent.color(int(palette.fog)).lerp(horizon, 0.34)
-	environment.fog_density = 0.0032
-	environment.fog_sky_affect = 0.06
-	$Sun.light_energy = 0.62 if island.id == "hollow" else 0.92
-	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffd9ad"), 0.16)
-	$Sun.shadow_blur = 1.4
-	$Sun.directional_shadow_max_distance = 72.0
+	environment.tonemap_exposure = 0.94
+	environment.adjustment_enabled = true
+	environment.adjustment_brightness = 1.015
+	environment.adjustment_contrast = 1.03
+	environment.adjustment_saturation = 0.84
+	environment.fog_light_color = AdventureContent.color(int(palette.fog)).lerp(horizon, 0.46)
+	environment.fog_density = 0.0024
+	environment.fog_sky_affect = 0.08
+	$Sun.light_energy = 0.52 if island.id == "hollow" else 0.78
+	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffe2bd"), 0.24)
+	$Sun.light_angular_distance = 1.2
+	$Sun.shadow_blur = 1.1
+	$Sun.directional_shadow_max_distance = 68.0
 
 func _collect_berry() -> void:
 	progress.stars[island.id] = true
@@ -530,7 +602,10 @@ func _guide() -> void:
 		navigation = Vector3(0, 0, 6)
 		line = catalog.lines.hollow
 	elif island.id == "meadow":
-		if progress.ended or progress.stars.size() == catalog.star_order.size():
+		if not progress.opening_ready():
+			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 4)
+			line = opening.guide_line() if is_instance_valid(opening) else catalog.lines.explore
+		elif progress.ended or progress.stars.size() == catalog.star_order.size():
 			navigation = Vector3(0, 0, 5)
 			line = catalog.lines.ending if progress.ended else catalog.lines.wake
 		else:
@@ -571,8 +646,10 @@ func _refresh_status() -> void:
 	elif island.id == "meadow" and count == catalog.star_order.size():
 		goal = "Visit the Star Tree"
 	elif island.id == "meadow":
-		if not (progress.solved.has("meadow-shape") and progress.solved.has("meadow-color")):
-			goal = "Wake the two meadow signs"
+		if not progress.opening_ready():
+			goal = "Wake the Star Tree  •  %d / 3 sunbeams" % progress.sunbeam_count()
+		elif not (progress.solved.has("meadow-shape") and progress.solved.has("meadow-color")):
+			goal = "Follow the Grove arch"
 		else:
 			var next_id := progress.next_island()
 			if not next_id.is_empty():
@@ -589,6 +666,8 @@ func _refresh_status() -> void:
 			goal = "Find the Starberry"
 	hud.complete = station.solved and island.id == "meadow"
 	hud.set_adventure(title, goal, count, progress.sparkles())
+	if island.id == "meadow":
+		hud.set_opening(progress.sunbeam_count(), 3)
 	hud.set_tool(explorer.using_whisk, progress.bundles)
 	if is_instance_valid(island):
 		var opened := island.refresh_portals()
@@ -607,19 +686,36 @@ func _add_tree_sockets() -> void:
 	for i in catalog.star_order.size():
 		var at := Vector3((i - 2) * 1.45, 1.85, 0)
 		Scenery.orb(sockets, 0.29, at, rose)
+	_add_tree_crown()
 	tree_light = OmniLight3D.new()
 	add_child(tree_light)
 	meadow_extras.append(tree_light)
 	tree_light.position = Vector3(0, 5.8, 4)
 	tree_light.light_color = Color("#ffd09c")
-	tree_light.light_energy = 2.4
-	tree_light.omni_range = 23.0
+	tree_light.light_energy = 3.0
+	tree_light.omni_range = 25.0
+
+
+func _add_tree_crown() -> void:
+	var crown := Node3D.new()
+	crown.position = Vector3(0, 4.7, 4.0)
+	add_child(crown)
+	meadow_extras.append(crown)
+	var glow := Scenery.material(Color("#ffe6a6"), 1.4)
+	var soft := Scenery.material(Color("#fff4cf"), 0.55)
+	for i in 34:
+		var angle := i * 2.399963
+		var ring := 1.1 + float(i % 5) * 0.42
+		var tilt := float(i % 7) / 7.0
+		var at := Vector3(cos(angle) * ring, -1.6 + tilt * 3.4, sin(angle) * ring)
+		var star := Scenery.orb(crown, 0.075 + float(i % 3) * 0.025, at, glow if i % 3 else soft)
+		star.scale.y = 1.4
 
 
 func _update_tree() -> void:
 	for i in catalog.star_order.size():
 		sockets.get_child(i).visible = progress.stars.has(catalog.star_order[i])
-	tree_light.visible = progress.ended and island.id == "meadow"
+	tree_light.visible = island.id == "meadow" and (progress.ended or progress.opening_ready())
 
 
 func _import_legacy(code: String) -> void:
@@ -631,6 +727,10 @@ func _import_legacy(code: String) -> void:
 
 func _update_opening() -> void:
 	if opening_step < 0 or voice.playing:
+		return
+	if island.id == "meadow" and not progress.opening_ready():
+		opening_step = -1
+		hud.practice_step = -1
 		return
 	if opening_step == 0:
 		opening_step = 1

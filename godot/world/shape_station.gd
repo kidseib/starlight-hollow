@@ -73,21 +73,20 @@ func _ready() -> void:
 	beacon.rotation_degrees.z = 180
 
 
-func _face(camera: Camera3D, target: Node3D) -> void:
-	if not is_instance_valid(target):
+func _face(camera: Camera3D) -> void:
+	if not is_instance_valid(camera):
 		return
-	var offset: Vector3 = camera.global_position - target.global_position
+	var offset := camera.global_position - global_position
 	if offset.length_squared() > 0.04:
-		target.global_rotation = Vector3(0, atan2(offset.x, offset.z), 0)
+		var desired := atan2(offset.x, offset.z)
+		rotation.y = lerp_angle(rotation.y, desired, 1.0 - exp(-get_process_delta_time() * 5.0))
 
 
 func _process(delta: float) -> void:
 	clock += delta
 	var camera := get_viewport().get_camera_3d()
 	if camera:
-		_face(camera, signpost)
-		for pad in pad_nodes:
-			_face(camera, pad)
+		_face(camera)
 	beacon.position.y = 4.08 + sin(clock * 3.0) * 0.16
 	beacon.rotation.y = sin(clock * 1.5) * 0.3
 

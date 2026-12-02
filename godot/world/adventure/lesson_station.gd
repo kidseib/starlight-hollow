@@ -232,21 +232,17 @@ func _answer_sparkle(at: Node3D) -> void:
 	burst.finished.connect(burst.queue_free)
 
 
-func _face(camera: Camera3D, target: Node3D) -> void:
-	if not is_instance_valid(target):
+func face_player(player: Node3D, delta: float) -> void:
+	if not is_instance_valid(player):
 		return
-	var offset: Vector3 = camera.global_position - target.global_position
+	var offset := player.global_position - global_position
 	if offset.length_squared() > 0.04:
-		target.global_rotation = Vector3(0, atan2(offset.x, offset.z), 0)
+		var desired := atan2(offset.x, offset.z)
+		rotation.y = lerp_angle(rotation.y, desired, 1.0 - exp(-delta * 5.0))
 
 
 func _process(delta: float) -> void:
 	time += delta
-	var camera := get_viewport().get_camera_3d()
-	if camera:
-		_face(camera, center_target)
-		for target in targets:
-			_face(camera, target)
 	beacon.position.y = 4.68 + sin(time * 2.6) * 0.17
 	if feedback > 0.0:
 		feedback -= delta

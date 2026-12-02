@@ -52,6 +52,7 @@ func _ready() -> void:
 		var landscape: Node3D = load("res://assets/models/%s.glb" % id).instantiate()
 		add_child(landscape)
 		Scenery.restore_vertex_colors(landscape)
+		Scenery.pastel_imported_art(landscape)
 		landscape.find_child("Walkable", true, false).create_trimesh_collision()
 		var scenery := StorybookScenery.new()
 		scenery.setup(id, definition, landscape, _scenery_exclusions())
@@ -140,6 +141,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			var hint_target := nearest_lesson(explorer.position)
 			if hint_target and not hint_target.solved:
 				honey.say(hint_target.definition.hint)
+	for lesson in lessons:
+		lesson.face_player(explorer, delta)
 	for i in friends.size():
 		var friend := friends[i]
 		friend_hops[i] = maxf(0, friend_hops[i] - delta * 1.45)

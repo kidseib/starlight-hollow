@@ -56,6 +56,11 @@ func _init(catalog: AdventureContent, path: String) -> void:
 			discovery_ids[secret.id] = true
 			if secret.gate is Dictionary:
 				gate_ids[secret.gate.id] = true
+		var opening: Dictionary = world.get("opening", {})
+		for beam: Dictionary in opening.get("sunbeams", []):
+			discovery_ids[beam.id] = true
+		if opening.get("starling") is Dictionary:
+			discovery_ids[opening.starling.id] = true
 	for id: String in content.zones:
 		for i in content.zones[id].sparkles.size():
 			sparkle_ids["%s:%d" % [id, i]] = true
@@ -132,7 +137,7 @@ func island_unlocked(id: String) -> bool:
 	if index < 0:
 		return false
 	if index == 0:
-		return solved.has("meadow-shape") and solved.has("meadow-color")
+		return sunbeam_count() >= 3 or (solved.has("meadow-shape") and solved.has("meadow-color"))
 	for i in index:
 		if not stars.has(content.star_order[i]):
 			return false
@@ -147,6 +152,19 @@ func _zone_has_progress(id: String) -> bool:
 		if discoveries.has(secret.id):
 			return true
 	return stars.has(id)
+
+
+func sunbeam_count() -> int:
+	var opening: Dictionary = content.zones["meadow"].get("opening", {})
+	var count := 0
+	for beam: Dictionary in opening.get("sunbeams", []):
+		if discoveries.has(beam.id):
+			count += 1
+	return count
+
+
+func opening_ready() -> bool:
+	return sunbeam_count() >= 3
 
 
 func next_island() -> String:

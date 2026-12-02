@@ -30,6 +30,16 @@ var aim_assist := true
 var rainbow := false
 var jump_buffer := 0.0
 var floor_grace := 0.0
+var coyote := 0.0
+var head_bob := 0.0
+var landing_dip := 0.0
+var was_grounded := false
+const WALK_SPEED := 6.1
+const GROUND_ACCEL := 42.0
+const AIR_ACCEL := 19.0
+const GROUND_FRICTION := 48.0
+const GRAVITY := 15.2
+const JUMP_SPEED := 5.65
 
 
 func _ready() -> void:
@@ -142,18 +152,33 @@ func _physics_process(delta: float) -> void:
 		_look(_stick(joy[0], JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y) * delta * 2.1)
 	move = move.limit_length()
 	var direction := basis * Vector3(move.x, 0, move.y)
-	velocity.x = move_toward(velocity.x, direction.x * 5.8, delta * 28.0)
-	velocity.z = move_toward(velocity.z, direction.z * 5.8, delta * 28.0)
-	floor_grace = 0.12 if is_on_floor() else maxf(0, floor_grace - delta)
-	jump_buffer = 0.14 if pending_jump else maxf(0, jump_buffer - delta)
-	if not is_on_floor():
-		velocity.y -= delta * 16.0
-	if jump_buffer > 0.0 and floor_grace > 0.0:
-		velocity.y = 5.1
+	var grounded := is_on_floor()
+	var accel := GROUND_ACCEL if grounded else AIR_ACCEL
+	if direction.length_squared() > 0.001:
+		velocity.x = move_toward(velocity.x, direction.x * WALK_SPEED, accel * delta)
+		velocity.z = move_toward(velocity.z, direction.z * WALK_SPEED, accel * delta)
+	else:
+		var drag := GROUND_FRICTION if grounded else AIR_ACCEL * 0.35
+		velocity.x = move_toward(velocity.x, 0.0, drag * delta)
+		velocity.z = move_toward(velocity.z, 0.0, drag * delta)
+	coyote = 0.16 if grounded else maxf(0.0, coyote - delta)
+	jump_buffer = 0.18 if pending_jump else maxf(0.0, jump_buffer - delta)
+	if not grounded:
+		velocity.y -= GRAVITY * delta
+		if velocity.y > 0.0 and not Input.is_action_pressed("jump") and not touch_mode:
+			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * 0.8 * delta)
+	if jump_buffer > 0.0 and (grounded or coyote > 0.0):
+		velocity.y = JUMP_SPEED
 		jump_buffer = 0.0
-		floor_grace = 0.0
+		coyote = 0.0
+		landing_dip = -0.045
 	pending_jump = false
 	move_and_slide()
+	was_grounded = is_on_floor()
+	landing_dip = move_toward(landing_dip, 0.0, delta * 4.0)
+	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
+	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
+	camera.position.y = 1.42 + bob + landing_dip
 	aim.force_raycast_update()
 	var target := aim.get_collider() as ZapTarget
 	if not target and aim_assist and not using_whisk and pending_zap:
@@ -212,11 +237,14 @@ func _switch_tool() -> void:
 func _assist_target() -> ZapTarget:
 	var start := camera.global_position
 	var axes := camera.global_basis
-	var endpoint := start - axes.z * 12.0
+	var endpoint := start - axes.z * 15.0
 	var space := get_world_3d().direct_space_state
-	for offset in [axes.x, -axes.x, axes.y, -axes.y]:
-		var query := PhysicsRayQueryParameters3D.create(start, endpoint + offset * 0.52, 3, [get_rid()])
-		var hit := space.intersect_ray(query)
-		if hit.get("collider") is ZapTarget:
-			return hit.collider
+	for amount in [0.0, 0.42, 0.86, 1.22]:
+		for offset in [Vector3.ZERO, axes.x, -axes.x, axes.y, -axes.y,
+				(axes.x + axes.y).normalized(), (axes.x - axes.y).normalized(),
+				(-axes.x + axes.y).normalized(), (-axes.x - axes.y).normalized()]:
+			var query := PhysicsRayQueryParameters3D.create(start, endpoint + offset * amount, 3, [get_rid()])
+			var hit := space.intersect_ray(query)
+			if hit.get("collider") is ZapTarget:
+				return hit.collider
 	return null

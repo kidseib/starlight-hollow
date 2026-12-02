@@ -25,6 +25,8 @@ var import_window: PanelContainer
 var import_text: TextEdit
 var import_error: Label
 var practice_step := -1
+var opening_count := 0
+var opening_total := 0
 var options_button: Button
 var grownups_button: Button
 var options: PanelContainer
@@ -195,14 +197,17 @@ func _draw() -> void:
 	draw_circle(center, 5.5, reticle, false, 2.2, true)
 	if not adventure_title.is_empty():
 		var font := get_theme_default_font()
+		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]
+		if opening_total > 0:
+			status_line += "  •  ☀ %d/%d" % [opening_count, opening_total]
 		var width := maxf(font.get_string_size(adventure_title, 0, -1, 20).x,
-			font.get_string_size(adventure_goal, 0, -1, 16).x) + 38.0
+				maxf(font.get_string_size(adventure_goal, 0, -1, 16).x,
+				font.get_string_size(status_line, 0, -1, 17).x)) + 38.0
 		draw_style_box(_panel(Color("#25273edf"), Color("#726582"), 14), Rect2(Vector2(18, 18), Vector2(width, 96)))
 		var middle := 18 + width * 0.5
 		_text(Vector2(middle, 38), adventure_title, 20, cream)
 		_text(Vector2(middle, 64), adventure_goal, 16, cream)
-		_text(Vector2(middle, 90), "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles],
-			17, Color("#ffd29e"))
+		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
 	elif complete:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
 	if explorer.touch_mode:
@@ -271,6 +276,12 @@ func set_adventure(area: String, goal: String, starberries: int, collected_spark
 	berries = starberries
 	sparkles = collected_sparkles
 	title.text = area.to_upper()
+
+
+func set_opening(found: int, total: int) -> void:
+	opening_count = found
+	opening_total = total
+
 
 
 func set_tool(whisk: bool, bundles: Dictionary) -> void:
