@@ -351,6 +351,7 @@ func _add_storybook_scenery() -> void:
 	var scenery := StorybookScenery.new()
 	scenery.setup("meadow", data, $Meadow, blockers)
 	add_child(scenery)
+	meadow_extras.append(scenery)
 
 
 func _build_trail() -> void:

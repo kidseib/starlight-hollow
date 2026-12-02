@@ -78,9 +78,10 @@ Commit Milestone 2, then run a hardware/child pass on the Windows build and an A
 - `world/storybook_scenery.gd` adds instanced grass, station flower beds, shrubs, rounded trees, mushrooms, petals, horizon hills and puffy cloud clusters, with per-zone palette shifts and authored-station exclusions.
 - Cloud clusters, hills and petals use `visible_instance_count` so transforms survive finalization. A missing final call was the root cause of an empty and flat meadow.
 - The meadow supports a fogged horizon without hiding the gameplay layer; station clearings keep random props out of the camera's approach.
+- The meadow scenery is registered as a meadow extra, so its hero trees and colliders stop processing and hide when the child travels. This fixed the falls-twenty ray block that appeared after widening the station clearings.
 
 ### Android
-- The `android-preview` CI job exports a debug APK from GitHub Actions using the Android export template and a temporary debug keystore; no Android SDK is installed in this container.
+- The `android-preview` CI job exports a debug APK from GitHub Actions using the Android export template and a temporary debug keystore; no Android SDK is installed in this container. The export writes to the project-relative `build/android` path, which GitHub Actions then uploads.
 
 ### Verification
 - `slice_smoke.gd`: **0 failures** after the scenery and tool-view changes.

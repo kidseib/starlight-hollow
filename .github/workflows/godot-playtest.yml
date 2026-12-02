@@ -116,7 +116,7 @@ jobs:
             echo 'export/android/debug_keystore_pass = "android"'
           } >> "$settings"
           mkdir -p godot/build/android
-          "$ALPHA_ENGINE" --headless --path godot --export-debug Android godot/build/android/StarlightHollow.apk
+          "$ALPHA_ENGINE" --headless --path godot --export-debug Android build/android/StarlightHollow.apk
           build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
           "$build_tools/apksigner" verify godot/build/android/StarlightHollow.apk
           "$build_tools/aapt" dump badging godot/build/android/StarlightHollow.apk | grep "native-code: 'arm64-v8a'"
