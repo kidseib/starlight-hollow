@@ -34,12 +34,12 @@ var coyote := 0.0
 var head_bob := 0.0
 var landing_dip := 0.0
 var was_grounded := false
-const WALK_SPEED := 6.1
-const GROUND_ACCEL := 42.0
-const AIR_ACCEL := 19.0
-const GROUND_FRICTION := 48.0
-const GRAVITY := 15.2
-const JUMP_SPEED := 5.65
+const WALK_SPEED := 5.4
+const GROUND_ACCEL := 52.0
+const AIR_ACCEL := 28.0
+const GROUND_FRICTION := 58.0
+const GRAVITY := 18.0
+const JUMP_SPEED := 6.2
 
 
 func _ready() -> void:
@@ -54,7 +54,7 @@ func _ready() -> void:
 
 func set_active(value: bool) -> void:
 	active = value
-	blaster.visible = value and not using_whisk
+	blaster.visible = false
 	whisk.visible = value and using_whisk
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode else Input.MOUSE_MODE_VISIBLE
 	move_finger = -1
@@ -229,7 +229,7 @@ func zap_held() -> bool:
 func _switch_tool() -> void:
 	using_whisk = not using_whisk
 	whisk.visible = using_whisk
-	blaster.visible = not using_whisk
+	blaster.visible = false
 	pending_zap = false
 	tool_changed.emit(using_whisk)
 

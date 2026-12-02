@@ -27,6 +27,7 @@ var import_error: Label
 var practice_step := -1
 var opening_count := 0
 var opening_total := 0
+var prompt_text := ""
 var options_button: Button
 var grownups_button: Button
 var options: PanelContainer
@@ -210,6 +211,8 @@ func _draw() -> void:
 		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
 	elif complete:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
+	if not prompt_text.is_empty() and caption_time <= 0.0:
+		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, Color("#ffe0a3"))
 	if explorer.touch_mode:
 		var spots := explorer.controls()
 		draw_circle(spots.move, 66, Color("#24263d99"), true, -1, true)
@@ -281,6 +284,10 @@ func set_adventure(area: String, goal: String, starberries: int, collected_spark
 func set_opening(found: int, total: int) -> void:
 	opening_count = found
 	opening_total = total
+
+
+func set_prompt(value: String) -> void:
+	prompt_text = value
 
 
 

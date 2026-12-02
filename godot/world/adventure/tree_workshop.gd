@@ -47,8 +47,9 @@ func _ready() -> void:
 		hung_models[item.id] = decoration
 	var shelf := Node3D.new()
 	add_child(shelf)
-	shelf.position = Vector3(6.4, 0.1, 21.5)
-	shelf.rotation.y = -0.53
+	shelf.position = Vector3(13.5, 0.1, 16.0)
+	shelf.rotation.y = -0.72
+	shelf.scale = Vector3(0.76, 0.76, 0.76)
 	var ground_ray := PhysicsRayQueryParameters3D.create(shelf.global_position + Vector3.UP * 8.0, shelf.global_position - Vector3.UP * 8.0, 1)
 	var ground_hit := get_world_3d().direct_space_state.intersect_ray(ground_ray)
 	if not ground_hit.is_empty():
@@ -63,14 +64,8 @@ func _ready() -> void:
 	label_face.position = Vector3(0, 2.47, 0)
 	Scenery.box(label_face, Vector3(3.5, 0.82, 0.14), Vector3(0, 0, -0.12), wood)
 	Scenery.box(label_face, Vector3(3.62, 0.08, 0.2), Vector3(0, 0.45, -0.1), bronze)
-	var sign := Label3D.new()
-	sign.text = "Discovery Shelf"
-	sign.font_size = 50
-	sign.pixel_size = 0.011
-	sign.outline_size = 12
-	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	label_face.add_child(sign)
-	sign.position = Vector3(0, 0, 0.03)
+	# Pre-readers find their way by the shelf itself, not a floating title.
+	label_face.visible = false
 	for i in catalog.hub.keepsakes.size():
 		var spec: Dictionary = catalog.hub.keepsakes[i]
 		var color := Scenery.material(AdventureContent.color(int(spec.color)), 0.25)

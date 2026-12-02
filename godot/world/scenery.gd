@@ -5,7 +5,10 @@ extends RefCounted
 static func material(color: Color, glow: float = 0.0) -> StandardMaterial3D:
 	var result := StandardMaterial3D.new()
 	result.albedo_color = color
-	result.roughness = 0.65
+	result.roughness = 0.72
+	result.rim_enabled = true
+	result.rim = 0.22
+	result.rim_tint = 0.55
 	if glow > 0:
 		result.emission_enabled = true
 		result.emission = color
@@ -81,9 +84,9 @@ static func pastel_imported_art(root: Node) -> void:
 	shader.code = """
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
-uniform float saturation : hint_range(0.0, 1.0) = 0.58;
-uniform float brightness : hint_range(0.6, 1.2) = 0.96;
-uniform vec4 tint : source_color = vec4(0.96, 0.99, 0.90, 1.0);
+uniform float saturation : hint_range(0.0, 1.0) = 0.72;
+uniform float brightness : hint_range(0.6, 1.2) = 0.91;
+uniform vec4 tint : source_color = vec4(0.95, 0.98, 0.88, 1.0);
 varying vec3 color_at_vertex;
 varying vec3 color_at_world;
 void vertex() {
@@ -129,6 +132,6 @@ void fragment() {
 
 static func _quiet_color(color: Color) -> Color:
 	var light := color.r * 0.299 + color.g * 0.587 + color.b * 0.114
-	var quiet := color.lerp(Color(light, light, light), 0.22)
-	quiet = quiet.lerp(Color(0.96, 0.95, 0.88), 0.05)
+	var quiet := color.lerp(Color(light, light, light), 0.12)
+	quiet = quiet.lerp(Color(0.96, 0.95, 0.88), 0.03)
 	return Color(quiet.r, quiet.g, quiet.b, color.a)

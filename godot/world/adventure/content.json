@@ -344,31 +344,86 @@
           {
             "id": "meadow-sunbeam-mossy",
             "kind": "mossy",
-            "at": [-22.0, -0.6268681149598287, 8.0]
+            "at": [
+              -7.8,
+              0.0,
+              15.2
+            ]
           },
           {
             "id": "meadow-sunbeam-trail",
             "kind": "wisp",
-            "at": [-7.5, 0.0, 14.0]
+            "jump": true,
+            "rise": 2.85,
+            "at": [
+              5.6,
+              0.0,
+              13.2
+            ]
           },
           {
             "id": "meadow-sunbeam-root",
-            "kind": "wisp",
-            "at": [8.5, 0.0, -6.5]
+            "kind": "bud",
+            "rise": 6.2,
+            "at": [
+              0.0,
+              0.0,
+              4.0
+            ]
           }
         ],
         "starling": {
           "id": "meadow-starling",
-          "at": [27.0, 0.0, -22.0],
-          "found": ["opening-starling-dbb4bdaf", "A little starling was hiding here. It wants to live in the Star Tree!"]
+          "at": [
+            17.0,
+            0.0,
+            2.2
+          ],
+          "found": [
+            "opening-starling-dbb4bdaf",
+            "A little starling was hiding behind the Star Tree. It wants to live in the branches!"
+          ]
         },
-        "intro": ["opening-intro-751e932a", "The Star Tree is sleepy. Three little sunbeams will wake it. Follow Pip!"],
-        "mossy": ["opening-mossy-7e6e3a7f", "Mossy Puff is sleepy too. Zap the little friend to wake it!"],
-        "one": ["opening-one-21bd69ea", "One sunbeam! Mossy Puff sneezed it out. Two more to find!"],
-        "two": ["opening-two-8bf026f4", "Two sunbeams! One more, explorer!"],
-        "three": ["opening-three-addf58c5", "Three sunbeams! The Star Tree is waking up. Look at all those lights!"],
-        "grove": ["opening-grove-c5a4a514", "The Grove arch is awake. Walk through when you are ready!"],
-        "return": ["opening-return-8c29b2b8", "The Star Tree remembers you. There are more adventures through the arches!"]
+        "intro": [
+          "opening-intro-751e932a",
+          "Hi! I'm Honey! The Star Tree lost its glow, but I found three tickly sunbeams. Follow me!"
+        ],
+        "mossy": [
+          "opening-mossy-7e6e3a7f",
+          "Mossy Puff is free! Zap your round friend to wake the first sunbeam."
+        ],
+        "one": [
+          "opening-one-21bd69ea",
+          "One sunbeam! Mossy Puff sneezed it out. Two more to find!"
+        ],
+        "two": [
+          "opening-two-8bf026f4",
+          "Two sunbeams! One more, explorer!"
+        ],
+        "three": [
+          "opening-three-addf58c5",
+          "Three sunbeams! The first branch is awake. Look at all those lights!"
+        ],
+        "grove": [
+          "opening-grove-c5a4a514",
+          "The Grove arch is awake! Race you there, explorer!"
+        ],
+        "return": [
+          "opening-return-8c29b2b8",
+          "The Star Tree remembers you. There are more adventures through the arches!"
+        ],
+        "rescue": [
+          "opening-rescue-7a2c914e",
+          "Mossy Puff is tangled in sleepy vines! Hold the Leafwhisk near a vine to tickle it free."
+        ],
+        "jump": [
+          "opening-jump-3ce0a712",
+          "A sunbeam is floating! Jump up and catch it!"
+        ],
+        "bud": [
+          "opening-bud-9b2c114f",
+          "One more sunbeam is hiding in the Star Tree. Look up and zap the golden bud!"
+        ]
       },
       "secrets": [
         {
@@ -6386,7 +6441,7 @@
     ],
     "explore": [
       "call-site-33a3f8f5",
-      "Explore this island. Find a glowing sign, listen to Pip, and zap your answer."
+      "Explore this island. Find a glowing sign, listen to Honey, and zap your answer."
     ],
     "watch": [
       "pattern-watch",
@@ -6414,7 +6469,7 @@
     ],
     "home": [
       "call-site-05b38371",
-      "You found this island’s Starberry. Walk back through the glowing arch to the meadow, or stay and explore."
+      "You found this island\u2019s Starberry. Walk back through the glowing arch to the meadow, or stay and explore."
     ],
     "wake": [
       "tree-all",
@@ -6477,19 +6532,19 @@
         },
         {
           "id": "bell",
-          "name": "Pip's Bell",
+          "name": "Honey's Bell",
           "price": 70,
           "quote": [
             "market-price-19a0fea6",
-            "Pip's Bell. seventy sparkles. Zap it again to buy it."
+            "Honey's Bell. seventy sparkles. Zap it again to buy it."
           ],
           "pay": [
             "market-pay-78a87abd",
-            "Pip's Bell costs seventy sparkles. Tap coins into the bowl."
+            "Honey's Bell costs seventy sparkles. Tap coins into the bowl."
           ],
           "confirmation": [
             "market-line-b72fcb6c",
-            "Pip's Bell! Pip will show you the next sign much sooner."
+            "Honey's Bell! Honey will show you the next sign much sooner."
           ],
           "glyph": 1
         },
@@ -7220,7 +7275,7 @@
     "onboarding": [
       [
         "pip-hello",
-        "Hello! I am Pip. I am so glad you came."
+        "Hello! I am Honey. I guard the Star Tree. It lost its glow, but I found three tickly sunbeams!"
       ],
       [
         "title-walk",
@@ -7252,7 +7307,7 @@
           ],
           [
             "gift-line-7111fc66",
-            "Another posy — a butterfly came to see."
+            "Another posy \u2014 a butterfly came to see."
           ],
           [
             "gift-line-27c233ff",
@@ -7280,7 +7335,7 @@
           ],
           [
             "gift-line-0d83120a",
-            "More sunshine — the coals are glowing."
+            "More sunshine \u2014 the coals are glowing."
           ],
           [
             "gift-line-51adace2",
@@ -7308,7 +7363,7 @@
           ],
           [
             "gift-line-45fd0e64",
-            "Two lanterns — I can see the whole path."
+            "Two lanterns \u2014 I can see the whole path."
           ],
           [
             "gift-line-152716ca",
@@ -7357,11 +7412,11 @@
     ],
     "full": [
       "call-site-e20144cd",
-      "My garden is full! Look at the bare arbor behind it — one more gift and it will wake."
+      "My garden is full! Look at the bare arbor behind it \u2014 one more gift and it will wake."
     ],
     "empty": [
       "arbor-empty-8c6ddc8f",
-      "The arbor loves any bundle — a posy, a sun puff or a mote lantern. Gather one and come back."
+      "The arbor loves any bundle \u2014 a posy, a sun puff or a mote lantern. Gather one and come back."
     ],
     "phases": [
       {

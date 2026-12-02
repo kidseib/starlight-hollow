@@ -18,6 +18,7 @@ var clock := 0.0
 
 
 func _ready() -> void:
+	_settle_on_ground()
 	var stone := Scenery.material(Color("#575b83"))
 	var lavender := Scenery.material(Color("#bcb5df"))
 	var wood := Scenery.material(Color("#784b4c"))
@@ -28,15 +29,17 @@ func _ready() -> void:
 	Scenery.column(self, 2.09, 0.045, Vector3(0, 0.32, 0), stone)
 	for i in lesson.choices.size():
 		var x := (i - (lesson.choices.size() - 1) * 0.5) * 1.44
-		Scenery.column(self, 0.16, 0.85, Vector3(x, 0.68, 0), wood, 8)
+		Scenery.column(self, 0.17, 1.88, Vector3(x, 1.08, 0), wood, 8)
 		var pad := ZapTarget.new(Vector3(1.31, 1.38, 0.7))
 		add_child(pad)
-		pad.position = Vector3(x, 1.34, 0)
+		pad.position = Vector3(x, 2.36, 0)
 		pad.zapped.connect(select.bind(i))
 		pad_nodes.append(pad)
-		var backing := Scenery.column(pad, 0.65, 0.22, Vector3.ZERO, gold)
+		var card := FaceCamera.new()
+		pad.add_child(card)
+		var backing := Scenery.column(card, 0.65, 0.22, Vector3.ZERO, gold)
 		backing.rotation_degrees.x = 90
-		var face := Scenery.column(pad, 0.59, 0.22, Vector3(0, 0, 0.055), stone)
+		var face := Scenery.column(card, 0.59, 0.22, Vector3(0, 0, 0.055), stone)
 		face.rotation_degrees.x = 90
 		var surface := Scenery.material(lesson.colors[i], 0.25)
 		var offset := Vector3(0, 0, 0.19)
@@ -45,11 +48,11 @@ func _ready() -> void:
 			"triangle":
 				var triangle := PrismMesh.new()
 				triangle.size = Vector3(0.88, 0.78, 0.14)
-				glyph = Scenery.place(pad, triangle, offset, surface)
+				glyph = Scenery.place(card, triangle, offset, surface)
 			"square":
-				glyph = Scenery.box(pad, Vector3(0.72, 0.72, 0.14), offset, surface)
+				glyph = Scenery.box(card, Vector3(0.72, 0.72, 0.14), offset, surface)
 			"circle":
-				glyph = Scenery.column(pad, 0.43, 0.14, offset, surface, 32)
+				glyph = Scenery.column(card, 0.43, 0.14, offset, surface, 32)
 				glyph.rotation_degrees.x = 90
 			_:
 				push_error("Unknown shape in lesson: " + lesson.choices[i])
@@ -61,32 +64,29 @@ func _ready() -> void:
 	signpost.position = Vector3(0, 2.95, -0.32)
 	signpost.zapped.connect(replay)
 	Scenery.box(self, Vector3(0.18, 2.75, 0.19), Vector3(0, 1.65, -0.34), wood)
-	var sign := Scenery.column(signpost, 0.7, 0.33, Vector3.ZERO, gold, 8)
+	var sign_card := FaceCamera.new()
+	signpost.add_child(sign_card)
+	var sign := Scenery.column(sign_card, 0.7, 0.33, Vector3.ZERO, gold, 8)
 	sign.rotation_degrees.x = 90
-	var inset := Scenery.column(signpost, 0.61, 0.32, Vector3(0, 0, 0.07), stone, 8)
+	var inset := Scenery.column(sign_card, 0.61, 0.32, Vector3(0, 0, 0.07), stone, 8)
 	inset.rotation_degrees.x = 90
 	for angle in [-45, 45]:
-		Scenery.box(signpost, Vector3(0.13, 0.67, 0.07), Vector3(0, 0, 0.27), gold).rotation_degrees.z = angle
+		Scenery.box(sign_card, Vector3(0.13, 0.67, 0.07), Vector3(0, 0, 0.27), gold).rotation_degrees.z = angle
 	var marker := PrismMesh.new()
 	marker.size = Vector3(0.55, 0.45, 0.12)
 	beacon = Scenery.place(self, marker, Vector3(0, 4.05, 0), gold)
 	beacon.rotation_degrees.z = 180
 
 
-func _face(camera: Camera3D) -> void:
-	if not is_instance_valid(camera):
-		return
-	var offset := camera.global_position - global_position
-	if offset.length_squared() > 0.04:
-		var desired := atan2(offset.x, offset.z)
-		rotation.y = lerp_angle(rotation.y, desired, 1.0 - exp(-get_process_delta_time() * 5.0))
+func _settle_on_ground() -> void:
+	var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 30.0, global_position - Vector3.UP * 30.0, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	if not hit.is_empty() and hit.position.y > global_position.y + 0.05:
+		global_position.y = hit.position.y + 0.04
 
 
 func _process(delta: float) -> void:
 	clock += delta
-	var camera := get_viewport().get_camera_3d()
-	if camera:
-		_face(camera)
 	beacon.position.y = 4.08 + sin(clock * 3.0) * 0.16
 	beacon.rotation.y = sin(clock * 1.5) * 0.3
 

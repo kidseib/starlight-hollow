@@ -1,13 +1,16 @@
 class_name AdventureSound
 extends Node
 
-const RATE := 16000
+const RATE := 22050
+const THEME_LENGTH := 19.2
 var music: AudioStreamPlayer
 var effects: AudioStreamPlayer
 var clips := {}
+var themes := {}
 var step_time := 0.0
 var bus_volume := 1.0
-var zone := "meadow"
+var zone := ""
+var ducked := false
 
 
 func _ready() -> void:
@@ -15,28 +18,95 @@ func _ready() -> void:
 	effects = AudioStreamPlayer.new()
 	add_child(music)
 	add_child(effects)
-	effects.max_polyphony = 3
+	effects.max_polyphony = 4
 	clips = {
 		"zap": _tone([540.0, 890.0], 0.16, 0.15),
-		"coin": _tone([784.0, 1174.7], 0.28, 0.15),
-		"win": _tone([523.25, 659.25, 783.99, 1046.5], 0.72, 0.20),
-		"step": _tone([82.0], 0.12, 0.11, 0.52),
+		"coin": _tone([784.0, 1174.7, 1568.0], 0.34, 0.15),
+		"win": _tone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.86, 0.20),
+		"step": _tone([82.0], 0.12, 0.10, 0.55),
+		"rustle": _noise(0.32, 0.13),
+		"sneeze": _noise(0.16, 0.22),
 	}
-	music.stream = _tone([261.63, 392.0, 523.25, 329.63, 293.66, 440.0, 392.0, 329.63,
-		261.63, 329.63, 392.0, 659.25, 293.66, 440.0, 349.23, 261.63], 16.0, 0.28, 0.0, true)
-	music.volume_db = -26.0
+	_set_theme("meadow")
+
+
+func _theme_stream(id: String) -> AudioStreamWAV:
+	if themes.has(id):
+		return themes[id]
+	var root := 261.63
+	var scale := [0, 2, 4, 7, 9, 12, 14, 16]
+	var tempo := 78.0
+	match id:
+		"grove":
+			root = 220.0; scale = [0, 2, 3, 7, 9, 12, 14, 15]; tempo = 66.0
+		"falls":
+			root = 293.66; scale = [0, 2, 5, 7, 9, 12, 14, 17]; tempo = 88.0
+		"peaks":
+			root = 329.63; scale = [0, 2, 4, 7, 9, 12, 16, 19]; tempo = 72.0
+		"words":
+			root = 349.23; scale = [0, 2, 4, 5, 7, 9, 12, 14]; tempo = 84.0
+		"cove":
+			root = 196.0; scale = [0, 3, 5, 7, 10, 12, 15, 17]; tempo = 60.0
+		"hollow":
+			root = 174.61; scale = [0, 3, 7, 10, 12, 15, 19, 22]; tempo = 54.0
+	var beat := 60.0 / tempo
+	var bars := 8
+	var chord_roots := [0, 5, 3, 4, 0, 5, 6, 4]
+	var count := roundi(THEME_LENGTH * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = hash(id)
+	for i in count:
+		var time := float(i) / RATE
+		var beat_pos := fmod(time, beat) / beat
+		var bar := mini(bars - 1, int(time / (beat * 4.0)))
+		var chord: int = chord_roots[bar]
+		var step := int(floor(time / (beat * 0.5))) % 8
+		var note_index: int = (chord + scale[step]) % 24
+		var melody_pitch := root * pow(2.0, float(note_index) / 12.0)
+		var bass_pitch := root * 0.5 * pow(2.0, float(chord) / 12.0)
+		var arp_pitch := root * pow(2.0, float((chord + scale[(step + 2) % 8]) % 24) / 12.0)
+		var env := sin(PI * minf(1.0, beat_pos * 2.0)) * exp(-beat_pos * 3.2)
+		var bass_env := exp(-fmod(time, beat * 2.0) * 2.8)
+		var voice := sin(TAU * melody_pitch * time) * 0.32
+		voice += sin(TAU * melody_pitch * 2.0 * time) * 0.10
+		voice += sin(TAU * arp_pitch * time) * 0.16 * exp(-fmod(time, beat * 0.5) * 5.0)
+		voice += sin(TAU * bass_pitch * time) * 0.22 * bass_env
+		voice += sin(TAU * bass_pitch * 2.0 * time) * 0.05 * bass_env
+		voice *= env * 0.36
+		var breath := random.randf_range(-1.0, 1.0) * 0.006 * env
+		var sample := clampf(voice + breath, -0.9, 0.9)
+		bytes.encode_s16(i * 2, roundi(sample * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = count
+	themes[id] = stream
+	return stream
+
+
+func _set_theme(id: String) -> void:
+	zone = id
+	music.stream = _theme_stream(id)
+	music.volume_db = -18.0
 	music.play()
 
 
 func set_zone(id: String) -> void:
-	zone = id
-	var scales := {"meadow": 1.0, "grove": 0.94, "falls": 1.06, "peaks": 1.12, "words": 0.98, "cove": 0.89, "hollow": 0.78}
-	music.pitch_scale = scales.get(id, 1.0)
+	if id == zone:
+		return
+	_set_theme(id)
 
 
 func tick(delta: float, speech: bool, walking: bool) -> void:
-	var target := (-32.0 if speech else -20.0) + linear_to_db(maxf(bus_volume, 0.0001))
-	music.volume_db = move_toward(music.volume_db, target, delta * 30.0)
+	ducked = speech
+	if not music.playing:
+		music.play()
+	var target := (-24.0 if speech else -15.0) + linear_to_db(maxf(bus_volume, 0.0001))
+	music.volume_db = move_toward(music.volume_db, target, delta * 5.0)
 	step_time = maxf(0, step_time - delta)
 	if walking and step_time < 0.01:
 		effect("step")
@@ -44,6 +114,8 @@ func tick(delta: float, speech: bool, walking: bool) -> void:
 
 
 func effect(key: String) -> void:
+	if not clips.has(key):
+		return
 	effects.stream = clips[key]
 	effects.volume_db = linear_to_db(maxf(bus_volume, 0.0001))
 	effects.play()
@@ -61,7 +133,7 @@ func _tone(notes: Array, length: float, gain: float, texture := 0.0, repeat_musi
 		var pitch: float = notes[mini(notes.size() - 1, int(time / beat))]
 		var t := fmod(time, beat)
 		var env := sin(PI * t / beat) * exp(-t * (2.4 if repeat_music else 9.0))
-		var wave := sin(TAU * pitch * t) * 0.76 + sin(TAU * pitch * t * 2.0) * 0.24
+		var wave := sin(TAU * pitch * t) * 0.76 + sin(TAU * pitch * 2.0 * t) * 0.24
 		var sample := lerpf(wave, random.randf_range(-1, 1), texture) * env * gain
 		bytes.encode_s16(i * 2, roundi(sample * 32767.0))
 	var stream := AudioStreamWAV.new()
@@ -71,6 +143,25 @@ func _tone(notes: Array, length: float, gain: float, texture := 0.0, repeat_musi
 	if repeat_music:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_end = count
+	return stream
+
+
+func _noise(length: float, gain: float) -> AudioStreamWAV:
+	var count := roundi(length * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = 991
+	var smooth := 0.0
+	for i in count:
+		var time := float(i) / RATE
+		var env := sin(PI * minf(1.0, time / length))
+		smooth = lerpf(smooth, random.randf_range(-1.0, 1.0), 0.18)
+		bytes.encode_s16(i * 2, roundi(clampf(smooth, -1.0, 1.0) * env * gain * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
 	return stream
 
 

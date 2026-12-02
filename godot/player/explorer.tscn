@@ -19,7 +19,7 @@ shape = SubResource("Body")
 [node name="Camera" type="Camera3D" parent="."]
 position = Vector3(0, 1.42, 0)
 current = true
-fov = 67.0
+fov = 70.0
 far = 310.0
 
 [node name="Aim" type="RayCast3D" parent="Camera"]
@@ -27,9 +27,9 @@ target_position = Vector3(0, 0, -12)
 collision_mask = 3
 
 [node name="Blaster" parent="Camera" instance=ExtResource("2")]
-position = Vector3(0.40, -0.32, -0.82)
-rotation_degrees = Vector3(0, -14, 0)
-scale = Vector3(0.78, 0.78, 0.78)
+position = Vector3(0.42, -0.36, -0.92)
+rotation_degrees = Vector3(0, -16, 0)
+scale = Vector3(0.48, 0.48, 0.48)
 visible = false
 
 [node name="Voice" type="AudioStreamPlayer" parent="."]

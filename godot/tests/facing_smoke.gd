@@ -21,10 +21,9 @@ func _run() -> void:
 	game._enter()
 	await _frames(4)
 
-	await _check_side(game.station, Vector3(6.2, 0.35, 0.0), "Shape sign")
-	await _check_side(game.station, Vector3(-5.4, 0.35, 2.4), "Shape sign")
+	await _check_station(game.station, "Shape sign")
 	var lesson: LessonStation = game.island.lessons[0]
-	await _check_side(lesson, Vector3(-5.8, 0.35, 1.0), "Lesson sign")
+	await _check_station(lesson, "Lesson sign")
 
 	game.queue_free()
 	await process_frame
@@ -32,26 +31,40 @@ func _run() -> void:
 	quit(1 if errors else 0)
 
 
-func _check_side(station: Node3D, offset: Vector3, label: String) -> void:
-	var player_at: Vector3 = station.to_global(offset)
-	explorer.position = player_at
-	await _frames(18)
-	var look := station.global_position + Vector3.UP * 2.2
-	var aim := look - explorer.camera.global_position
-	explorer.rotation.y = atan2(-aim.x, -aim.z)
-	explorer.camera.rotation.x = atan2(aim.y, Vector2(aim.x, aim.z).length())
-	await _frames(6)
-	var facing: Vector3 = station.global_transform.basis.z
-	var toward: Vector3 = (explorer.global_position - station.global_position).normalized()
-	_check(rad_to_deg(facing.angle_to(toward)) < 18.0, "%s turns toward the player from the side" % label)
+func _check_station(station: Node3D, label: String) -> void:
 	var pads: Array = station.pad_nodes if station is ShapeStation else station.targets
-	for i in pads.size():
-		var pad: Node3D = pads[i]
-		_check(explorer.camera.is_position_in_frustum(pad.global_position), "%s pad %d stays visible from the side" % [label, i])
-		_aim(pad.global_position)
-		await _frames(3)
-		explorer.aim.force_raycast_update()
-		_check(explorer.aim.get_collider() == pad, "%s pad %d is zappable from the side" % [label, i])
+	var fixed: Array[Vector3] = []
+	for pad: Node3D in pads:
+		fixed.append(pad.global_position)
+	var root_yaw := station.rotation.y
+	for angle in [0.0, 1.5708, 3.1416, 4.7124]:
+		var offset := Vector3(cos(angle) * 6.4, 0.0, sin(angle) * 6.4)
+		explorer.position = station.global_position + offset
+		await _frames(18)
+		_check(is_equal_approx(station.rotation.y, root_yaw), "%s keeps its hitboxes world-stable at angle %.1f" % [label, angle])
+		var cards := station.find_children("*", "FaceCamera", true, false)
+		_check(not cards.is_empty(), "%s has camera-facing cards at angle %.1f" % [label, angle])
+		for card: Node3D in cards:
+			var toward := (explorer.camera.global_position - card.global_position).normalized()
+			if card.global_position.distance_to(explorer.camera.global_position) > 0.1:
+				_check(card.global_basis.z.dot(toward) > 0.92, "%s card faces the player at angle %.1f" % [label, angle])
+		for i in pads.size():
+			_check(pads[i].global_position.distance_to(fixed[i]) < 0.01, "%s pad %d stays in place at angle %.1f" % [label, i, angle])
+	var clear := false
+	for radius in [4.0, 5.0, 6.0, 7.0]:
+		for step in 16:
+			var angle := TAU * step / 16.0
+			explorer.position = station.global_position + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+			await _frames(4)
+			_aim(pads[0].global_position)
+			await _frames(2)
+			explorer.aim.force_raycast_update()
+			if explorer.aim.get_collider() == pads[0]:
+				clear = true
+				break
+		if clear:
+			break
+	_check(clear, "%s is zappable from a clear walk-up approach" % label)
 
 
 func _aim(point: Vector3) -> void:

@@ -213,7 +213,10 @@ func _process(delta: float) -> void:
 	cooldown = maxf(0.0, cooldown - delta)
 	if not is_instance_valid(target):
 		return
-	var calm := bool(target.get("reduced_motion"))
+	var calm := false
+	var calm_value: Variant = target.get("reduced_motion")
+	if calm_value is bool:
+		calm = calm_value
 	var desired := target.global_position + target.global_basis * Vector3(-2.0, 0.85, -3.0)
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
 	desired.y += bob + mood * 0.22

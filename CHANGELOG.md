@@ -14,6 +14,13 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+### Godot Alpha 3 (Windows and Android)
+
+- Sunbeam Meadow now opens with a short adventure: meet Honey, free Mossy Puff from sleepy vines with the Leafwhisk, gather three sunbeams, and wake the first golden branch of the Star Tree.
+- The HUD prompt shows the next small action in pictures and words; every step is spoken and nothing can be lost.
+- The shape lesson cards sit higher and the meadow's first lesson is spaced away from the opening glade.
+- Honey is now the single visible guide, with a new spoken welcome, rescue line, and sunbeam guide.
+
 ### Godot Alpha 2 (Windows and Android)
 
 - The title card now has a picture-only Grown-ups gate before the grown-up corner and beta import.

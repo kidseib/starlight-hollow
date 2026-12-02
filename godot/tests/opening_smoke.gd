@@ -24,27 +24,43 @@ func _run() -> void:
 	_check(game.opening != null and game.opening.total == 3, "The opening quest has three sunbeams")
 	_check(game.progress.sunbeam_count() == 0, "A new save starts with no sunbeams")
 	_check(game.hud.adventure_goal.contains("0 / 3"), "The HUD shows the sunbeam count")
-	_check(game.opening.current_position().distance_to(Vector3(-22, 0, 8)) < 5.0, "Pip points at sleepy Mossy Puff first")
+	_check(Vector2(game.opening.current_position().x - -7.8, game.opening.current_position().z - 15.2).length() < 1.0, "Honey points at tangled Mossy Puff first")
 	var intro: Array = game.opening.intro_line()
 	_check(not intro.is_empty() and game.catalog.clip(intro[0]) != null, "The opening line has a shipped recording")
 
-	game.opening.collect("meadow-sunbeam-mossy")
+	_check(game.opening.tangles.size() == 3, "Mossy Puff is held by three sleepy vines")
+	explorer.using_whisk = true
+	explorer.zap_finger = 0
+	for tangle in game.opening.tangles.duplicate():
+		explorer.position = tangle.global_position + Vector3(0.0, -1.4, -2.2)
+		explorer.rotation.y = 0.0
+		explorer.camera.rotation.x = 0.0
+		for i in 16:
+			game.opening.tick(0.1)
+	_check(game.opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff")
+	_check(game.puff_target.collision_layer == 2, "Mossy Puff becomes zappable after the rescue")
+	explorer.zap_finger = -1
+	explorer.using_whisk = false
+	game.puff_target.zap()
 	await _frames(3)
 	_check(game.progress.sunbeam_count() == 1, "Waking Mossy Puff earns the first sunbeam")
 	_check(game.progress.discoveries.has("meadow-sunbeam-mossy"), "The first sunbeam is saved")
-	_check(game.opening.current_position().distance_to(Vector3(-7.5, 0, 14)) < 5.0, "The marker moves to the trail sunbeam")
+	_check(Vector2(game.opening.current_position().x - 5.6, game.opening.current_position().z - 13.2).length() < 1.0, "The marker moves to the floating trail sunbeam")
 
 	var trail: Node3D = game.opening.beams.get("meadow-sunbeam-trail")
 	_check(trail != null, "The trail sunbeam has a physical marker")
 	explorer.position = trail.global_position + Vector3.UP * 0.3
+	for i in 6:
+		game.opening.tick(0.1)
 	await _frames(5)
-	_check(game.progress.sunbeam_count() == 2, "Walking into a sunbeam collects it")
+	_check(game.progress.sunbeam_count() == 2, "Jumping into the floating sunbeam collects it")
 
 	var root_beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
 	_check(root_beam != null, "The third sunbeam has a physical marker")
-	explorer.position = root_beam.global_position + Vector3.UP * 0.3
+	var bud_target: Node3D = root_beam.get_meta("target")
+	bud_target.zap()
 	await _frames(5)
-	_check(game.progress.sunbeam_count() == 3, "The third sunbeam completes the count")
+	_check(game.progress.sunbeam_count() == 3, "Zapping the golden bud completes the count")
 	_check(game.progress.opening_ready(), "Three sunbeams wake the opening")
 	_check(game.island.portals[0].get_meta("destination") == "grove" and not game.island.portals[0].get_meta("locked"), "The Grove arch opens")
 	_check(game.tree_light.visible, "The Star Tree lights up")

@@ -4,6 +4,8 @@ extends Node3D
 signal found(id: String, line: Array)
 signal completed
 signal starling_found
+signal rescue_cleared
+signal rescue_hint
 
 var catalog: AdventureContent
 var save: AdventureSave
@@ -16,6 +18,9 @@ var marker: Node3D
 var marker_light: OmniLight3D
 var starling: Node3D
 var starling_taken := false
+var tangles: Array[Node3D] = []
+var rescue_ready := false
+var rescue_warned := false
 var time := 0.0
 var finished := false
 
@@ -34,18 +39,19 @@ func _ready() -> void:
 		if save.discoveries.has(spec.id):
 			continue
 		_build_sunbeam(spec)
+	_build_rescue()
 	_build_starling()
 	marker = Node3D.new()
 	add_child(marker)
 	var star := PrismMesh.new()
-	star.size = Vector3(0.42, 0.56, 0.12)
-	Scenery.place(marker, star, Vector3.ZERO, Scenery.material(Color("#ffe49a"), 1.3))
-	var ring := Scenery.ring(marker, 0.48, 0.035, Vector3.ZERO, Scenery.material(Color("#fff0b5"), 0.8))
+	star.size = Vector3(0.48, 0.64, 0.13)
+	Scenery.place(marker, star, Vector3.ZERO, Scenery.material(Color("#ffe49a"), 1.7))
+	var ring := Scenery.ring(marker, 0.52, 0.04, Vector3.ZERO, Scenery.material(Color("#fff0b5"), 1.0))
 	ring.rotation_degrees.x = 90.0
 	marker_light = OmniLight3D.new()
 	marker_light.light_color = Color("#ffd77e")
-	marker_light.light_energy = 0.8
-	marker_light.omni_range = 3.2
+	marker_light.light_energy = 1.0
+	marker_light.omni_range = 3.8
 	marker.add_child(marker_light)
 	_update_marker()
 
@@ -56,50 +62,126 @@ func _ground(x: float, z: float) -> float:
 	return hit.position.y if not hit.is_empty() else 0.0
 
 
-func _build_sunbeam(spec: Dictionary) -> void:
+func _height(spec: Dictionary) -> float:
+	if spec.get("kind", "") == "bud":
+		return float(spec.get("rise", 6.2))
+	if spec.get("jump", false):
+		return float(spec.get("rise", 2.85))
+	return 1.25
+
+
+func _beam_point(spec: Dictionary) -> Vector3:
 	var at := AdventureContent.vec(spec.at)
-	at.y = _ground(at.x, at.z) + 1.25
+	at.y = _ground(at.x, at.z) + _height(spec)
+	return at
+
+
+func _build_sunbeam(spec: Dictionary) -> void:
+	var at := _beam_point(spec)
 	var node := Node3D.new()
 	add_child(node)
 	node.position = at
-	var gold := Scenery.material(Color("#ffd672"), 1.15)
-	var cream := Scenery.material(Color("#fff0bf"), 0.72)
-	var core := Scenery.orb(node, 0.27, Vector3.ZERO, gold)
-	core.scale.y = 1.25
-	var star := PrismMesh.new()
-	star.size = Vector3(0.62, 0.82, 0.20)
-	Scenery.place(node, star, Vector3.ZERO, cream).rotation.z = PI
-	Scenery.ring(node, 0.43, 0.035, Vector3.ZERO, cream).rotation.z = PI * 0.5
-	var veil := gold.duplicate() as StandardMaterial3D
-	veil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	veil.albedo_color.a = 0.13
-	var column := Scenery.column(node, 0.23, 8.0, Vector3(0, 3.8, 0), veil)
-	column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var target := ZapTarget.new(Vector3(2.7, 2.9, 2.7))
-	add_child(target)
-	target.global_position = at
-	target.zapped.connect(collect.bind(spec.id))
-	node.set_meta("target", target)
+	node.set_meta("base", at)
+	var kind: String = spec.get("kind", "wisp")
+	var gold := Scenery.material(Color("#ffd672"), 1.25)
+	var cream := Scenery.material(Color("#fff0bf"), 0.95)
+	if kind == "mossy":
+		Scenery.orb(node, 0.20, Vector3.ZERO, gold).scale.y = 1.3
+		Scenery.ring(node, 0.44, 0.03, Vector3(0, -0.15, 0), cream).rotation_degrees.x = 90.0
+		var light := OmniLight3D.new()
+		light.light_color = Color("#ffd77e")
+		light.light_energy = 0.55
+		light.omni_range = 3.0
+		node.add_child(light)
+	else:
+		var core := Scenery.orb(node, 0.30, Vector3.ZERO, gold)
+		core.scale.y = 1.3
+		var star := PrismMesh.new()
+		star.size = Vector3(0.72, 0.94, 0.22)
+		Scenery.place(node, star, Vector3.ZERO, cream).rotation.z = PI
+		Scenery.ring(node, 0.50, 0.04, Vector3.ZERO, cream).rotation.z = PI * 0.5
+		var veil := gold.duplicate() as StandardMaterial3D
+		veil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		veil.albedo_color.a = 0.045
+		var column := Scenery.column(node, 0.16, 5.0, Vector3(0, 2.4, 0), veil)
+		column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var light := OmniLight3D.new()
+		light.light_color = Color("#ffd77e")
+		light.light_energy = 0.75
+		light.omni_range = 4.0
+		node.add_child(light)
+		if kind == "bud":
+			for i in 6:
+				var angle := TAU * i / 6.0
+				var petal := Scenery.orb(node, 0.16, Vector3(cos(angle) * 0.34, 0.0, sin(angle) * 0.34), cream)
+				petal.scale = Vector3(1.0, 0.35, 0.75)
+	if kind != "mossy" and not spec.get("jump", false):
+		var target := ZapTarget.new(Vector3(3.4, 3.4, 3.4))
+		add_child(target)
+		target.global_position = at
+		target.zapped.connect(collect.bind(spec.id))
+		node.set_meta("target", target)
 	var motes := CPUParticles3D.new()
-	motes.amount = 18
-	motes.lifetime = 1.3
+	motes.amount = 24
+	motes.lifetime = 1.5
 	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	motes.emission_sphere_radius = 0.32
+	motes.emission_sphere_radius = 0.42
 	motes.direction = Vector3.UP
-	motes.spread = 70.0
+	motes.spread = 75.0
 	motes.initial_velocity_min = 0.12
-	motes.initial_velocity_max = 0.48
-	motes.gravity = Vector3(0, 0.18, 0)
+	motes.initial_velocity_max = 0.55
+	motes.gravity = Vector3(0, 0.12, 0)
 	motes.scale_amount_min = 0.35
-	motes.scale_amount_max = 0.9
+	motes.scale_amount_max = 1.0
 	motes.color = Color("#ffe9a8")
 	var mote := SphereMesh.new()
-	mote.radius = 0.035
-	mote.height = 0.07
-	mote.material = Scenery.material(Color("#fff2b4"), 1.5)
+	mote.radius = 0.04
+	mote.height = 0.08
+	mote.material = Scenery.material(Color("#fff2b4"), 1.8)
 	motes.mesh = mote
 	node.add_child(motes)
+	if spec.get("jump", false):
+		_build_jump_ring(at)
 	beams[spec.id] = node
+
+
+func _build_jump_ring(at: Vector3) -> void:
+	var ring := Node3D.new()
+	add_child(ring)
+	ring.position = Vector3(at.x, _ground(at.x, at.z) + 0.12, at.z)
+	var gold := Scenery.material(Color("#ffe29a"), 0.8)
+	Scenery.ring(ring, 0.82, 0.06, Vector3.ZERO, gold).rotation_degrees.x = 90.0
+	var line := Scenery.column(ring, 0.025, at.y - ring.position.y, Vector3(0, (at.y - ring.position.y) * 0.5, 0), gold)
+	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _build_rescue() -> void:
+	var mossy := _spec("meadow-sunbeam-mossy")
+	if mossy.is_empty() or save.discoveries.has(mossy.id):
+		rescue_ready = true
+		return
+	var at := _beam_point(mossy)
+	var offsets := [Vector3(-1.7, 0.1, 0.3), Vector3(1.5, 0.05, 1.15), Vector3(0.25, 0.0, -1.55)]
+	for i in offsets.size():
+		var tangle := Node3D.new()
+		add_child(tangle)
+		tangle.position = at + offsets[i]
+		tangle.set_meta("base", tangle.position)
+		tangle.set_meta("progress", 0.0)
+		var vine := Scenery.material(Color("#557c56"), 0.02)
+		var leaf := Scenery.material(Color("#84b967"), 0.04)
+		var stem := Scenery.column(tangle, 0.075, 1.0, Vector3(0, 0.48, 0), vine, 7)
+		stem.rotation_degrees.z = 18.0 * (i - 1)
+		for j in 4:
+			var angle := TAU * j / 4.0 + i
+			var leaf_mesh := Scenery.orb(tangle, 0.20, Vector3(cos(angle) * 0.24, 0.35 + j * 0.16, sin(angle) * 0.24), leaf)
+			leaf_mesh.scale = Vector3(1.0, 0.38, 0.7)
+		var glow := OmniLight3D.new()
+		glow.light_color = Color("#b6e58b")
+		glow.light_energy = 0.3
+		glow.omni_range = 2.2
+		tangle.add_child(glow)
+		tangles.append(tangle)
 
 
 func _build_starling() -> void:
@@ -112,9 +194,9 @@ func _build_starling() -> void:
 	starling = Node3D.new()
 	add_child(starling)
 	starling.position = at
-	var blue := Scenery.material(Color("#7598d7"), 0.18)
-	var pale := Scenery.material(Color("#c8ddff"), 0.28)
-	var gold := Scenery.material(Color("#ffcf75"), 0.55)
+	var blue := Scenery.material(Color("#7598d7"), 0.22)
+	var pale := Scenery.material(Color("#c8ddff"), 0.32)
+	var gold := Scenery.material(Color("#ffcf75"), 0.6)
 	var dark := Scenery.material(Color("#31364f"))
 	Scenery.orb(starling, 0.24, Vector3.ZERO, blue).scale = Vector3(1.0, 1.15, 1.25)
 	Scenery.orb(starling, 0.19, Vector3(0, 0.25, 0.12), pale)
@@ -122,37 +204,41 @@ func _build_starling() -> void:
 	Scenery.orb(starling, 0.055, Vector3(0.09, 0.28, 0.27), dark)
 	var beak := PrismMesh.new()
 	beak.size = Vector3(0.12, 0.10, 0.22)
-	var beak_mesh := Scenery.place(starling, beak, Vector3(0, 0.20, 0.34), gold)
-	beak_mesh.rotation_degrees.z = PI
+	Scenery.place(starling, beak, Vector3(0, 0.20, 0.34), gold).rotation_degrees.z = PI
 	for side in [-1.0, 1.0]:
 		var wing := Scenery.orb(starling, 0.19, Vector3(0.23 * side, 0.04, 0.0), blue)
 		wing.scale = Vector3(0.25, 0.72, 1.1)
 		wing.rotation_degrees.z = 26.0 * side
 	Scenery.column(starling, 0.025, 0.34, Vector3(0, -0.18, -0.20), gold, 5).rotation_degrees.x = -18.0
-	var bush := Scenery.orb(starling, 0.72, Vector3(0, -0.12, -0.35), Scenery.material(Color("#668b62"), 0.0))
-	bush.scale = Vector3(1.2, 0.82, 1.0)
+	Scenery.orb(starling, 0.72, Vector3(0, -0.12, -0.35), Scenery.material(Color("#668b62"))).scale = Vector3(1.2, 0.82, 1.0)
 	var sparkle := OmniLight3D.new()
 	sparkle.light_color = Color("#a9c8ff")
-	sparkle.light_energy = 0.38
-	sparkle.omni_range = 2.5
+	sparkle.light_energy = 0.55
+	sparkle.omni_range = 3.0
 	starling.add_child(sparkle)
 
 
 func collect(id: String) -> void:
 	if save.discoveries.has(id):
 		return
+	if id == "meadow-sunbeam-mossy" and not rescue_ready:
+		rescue_hint.emit()
+		return
 	save.discoveries[id] = true
 	save.write()
 	if is_instance_valid(sound):
 		sound.effect("coin")
 	var node: Node3D = beams.get(id)
+	var at := global_position
 	if is_instance_valid(node):
-		var target: Node3D = node.get_meta("target")
-		if is_instance_valid(target):
-			target.queue_free()
+		at = node.global_position
+		if node.has_meta("target"):
+			var target: Node3D = node.get_meta("target")
+			if is_instance_valid(target):
+				target.queue_free()
 		node.queue_free()
 		beams.erase(id)
-	_burst(global_position if not is_instance_valid(node) else node.global_position)
+	_burst(at)
 	found.emit(id, line_for(id))
 	if not finished and save.sunbeam_count() >= total:
 		finished = true
@@ -163,25 +249,25 @@ func collect(id: String) -> void:
 
 func _burst(at: Vector3) -> void:
 	var burst := CPUParticles3D.new()
-	burst.amount = 24
-	burst.lifetime = 1.1
+	burst.amount = 34
+	burst.lifetime = 1.2
 	burst.one_shot = true
 	burst.explosiveness = 1.0
 	burst.local_coords = false
 	burst.direction = Vector3.UP
-	burst.spread = 65.0
-	burst.initial_velocity_min = 1.0
-	burst.initial_velocity_max = 2.8
+	burst.spread = 70.0
+	burst.initial_velocity_min = 1.2
+	burst.initial_velocity_max = 3.2
 	burst.gravity = Vector3(0, -2.0, 0)
 	burst.scale_amount_min = 0.35
 	burst.scale_amount_max = 0.9
 	burst.color = Color("#ffe5a2")
 	var spark := SphereMesh.new()
-	spark.radius = 0.045
-	spark.height = 0.09
+	spark.radius = 0.05
+	spark.height = 0.10
 	spark.radial_segments = 5
 	spark.rings = 3
-	spark.material = Scenery.material(Color("#fff1b8"), 1.6)
+	spark.material = Scenery.material(Color("#fff1b8"), 1.9)
 	burst.mesh = spark
 	add_child(burst)
 	burst.global_position = at
@@ -192,32 +278,37 @@ func _burst(at: Vector3) -> void:
 func line_for(id: String) -> Array:
 	var opening: Dictionary = catalog.zones["meadow"].get("opening", {})
 	match id:
-		"meadow-sunbeam-mossy":
-			return opening.get("one", [])
-		"meadow-sunbeam-trail":
-			return opening.get("two", [])
-		"meadow-sunbeam-root":
-			return opening.get("three", [])
-		_:
-			var data: Dictionary = opening.get("starling", {})
-			return data.get("found", [])
+		"meadow-sunbeam-mossy": return opening.get("one", [])
+		"meadow-sunbeam-trail": return opening.get("two", [])
+		"meadow-sunbeam-root": return opening.get("three", [])
+		_: return opening.get("starling", {}).get("found", [])
 
 
 func intro_line() -> Array:
-	var opening: Dictionary = catalog.zones["meadow"].get("opening", {})
-	return opening.get("intro", [])
+	return catalog.zones["meadow"].get("opening", {}).get("intro", [])
 
 
 func guide_line() -> Array:
 	var opening: Dictionary = catalog.zones["meadow"].get("opening", {})
-	if save.sunbeam_count() == 0:
-		return opening.get("mossy", opening.get("intro", []))
 	var count := save.sunbeam_count()
+	if count == 0:
+		return opening.get("mossy" if rescue_ready else "rescue", opening.get("intro", []))
 	if count == 1:
-		return opening.get("two", opening.get("one", []))
+		return opening.get("jump", opening.get("two", []))
 	if count == 2:
-		return opening.get("three", opening.get("two", []))
+		return opening.get("bud", opening.get("three", []))
 	return opening.get("grove", opening.get("return", []))
+
+
+func objective_text() -> String:
+	var count := save.sunbeam_count()
+	if count == 0:
+		return "Zap Mossy Puff" if rescue_ready else "Tickle the vines with the Leafwhisk"
+	if count == 1:
+		return "Jump into the floating sunbeam"
+	if count == 2:
+		return "Look up • zap the golden bud"
+	return "The first branch is awake! Find the Grove Arch"
 
 
 func current_position() -> Vector3:
@@ -227,7 +318,7 @@ func current_position() -> Vector3:
 		var node: Node3D = beams.get(spec.id)
 		if is_instance_valid(node):
 			return node.global_position
-		return AdventureContent.vec(spec.at)
+		return _beam_point(spec)
 	return Vector3(0, 0, 4)
 
 
@@ -236,32 +327,45 @@ func _update_marker() -> void:
 		return
 	var at := current_position()
 	marker.visible = not finished and not save.opening_ready()
-	marker.global_position = at + Vector3.UP * 3.15
+	marker.global_position = at + Vector3.UP * (1.0 if _current_jump() else 3.15)
+
+
+func _current_jump() -> bool:
+	return _spec(_current_id()).get("jump", false)
+
+
+func _current_id() -> String:
+	for spec: Dictionary in specs:
+		if not save.discoveries.has(spec.id):
+			return spec.id
+	return ""
 
 
 func tick(delta: float) -> void:
 	time += delta
 	if is_instance_valid(marker):
-		marker.rotation.y += delta * 1.4
-		marker.position.y = (current_position().y + 3.15) + sin(time * 2.8) * 0.18
+		marker.rotation.y += delta * 1.6
+		marker.position.y = current_position().y + (1.0 if _current_jump() else 3.15) + sin(time * 2.8) * 0.20
 	for key: String in beams:
 		var node: Node3D = beams[key]
 		if not is_instance_valid(node):
 			continue
+		var base: Vector3 = node.get_meta("base", node.position)
 		node.rotation.y += delta * 0.8
-		node.position.y = AdventureContent.vec(_spec(key).at).y + _ground(node.position.x, node.position.z) + 1.25 + sin(time * 2.2 + float(key.length())) * 0.16
+		node.position.y = base.y + sin(time * 2.2 + float(key.length())) * 0.16
 		for child in node.get_children():
 			if child is CPUParticles3D:
 				child.emitting = true
+	_rescue_tick(delta)
 	if is_instance_valid(player):
 		for spec: Dictionary in specs:
-			if save.discoveries.has(spec.id) or spec.get("kind", "") == "mossy":
+			if save.discoveries.has(spec.id) or spec.get("kind", "") != "wisp":
 				continue
 			var node: Node3D = beams.get(spec.id)
-			if is_instance_valid(node) and player.global_position.distance_to(node.global_position) < 1.8:
+			if is_instance_valid(node) and player.global_position.distance_to(node.global_position) < 2.35:
 				collect(spec.id)
 				break
-		if is_instance_valid(starling) and not starling_taken and player.global_position.distance_to(starling.global_position) < 2.3:
+		if is_instance_valid(starling) and not starling_taken and player.global_position.distance_to(starling.global_position) < 2.4:
 			starling_taken = true
 			save.discoveries[catalog.zones["meadow"].opening.starling.id] = true
 			save.write()
@@ -269,6 +373,55 @@ func tick(delta: float) -> void:
 				sound.effect("coin")
 			starling_found.emit()
 			_fly_starling()
+
+
+func _rescue_tick(delta: float) -> void:
+	if rescue_ready or tangles.is_empty() or not is_instance_valid(player):
+		return
+	var near := false
+	var best: Node3D = null
+	var best_distance := INF
+	for tangle in tangles:
+		if not is_instance_valid(tangle):
+			continue
+		var distance := tangle.global_position.distance_to(player.camera.global_position)
+		if distance > 5.8:
+			continue
+		near = true
+		if distance < best_distance:
+			best = tangle
+			best_distance = distance
+	if near and not player.using_whisk and not rescue_warned:
+		rescue_warned = true
+		rescue_hint.emit()
+	for tangle in tangles:
+		if not is_instance_valid(tangle):
+			continue
+		var progress: float = tangle.get_meta("progress", 0.0)
+		if tangle == best and player.using_whisk and player.zap_held():
+			progress = minf(1.0, progress + delta * 1.35)
+			var base: Vector3 = tangle.get_meta("base", tangle.position)
+			var toward := player.global_position + Vector3.UP * 1.0 - tangle.global_position
+			tangle.position = base + toward.normalized() * progress * 0.45
+			tangle.scale = Vector3.ONE * lerpf(1.0, 0.55, progress)
+		else:
+			progress = maxf(0.0, progress - delta * 0.45)
+		tangle.set_meta("progress", progress)
+		if progress >= 1.0:
+			_clear_tangle(tangle)
+	if tangles.is_empty():
+		rescue_ready = true
+		rescue_cleared.emit()
+		_update_marker()
+
+
+func _clear_tangle(tangle: Node3D) -> void:
+	tangles.erase(tangle)
+	if is_instance_valid(sound):
+		sound.effect("rustle")
+	_burst(tangle.global_position)
+	tangle.queue_free()
+	_update_marker()
 
 
 func _spec(id: String) -> Dictionary:
@@ -286,7 +439,3 @@ func _fly_starling() -> void:
 	tween.set_parallel(true)
 	tween.tween_property(starling, "global_position", home, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(starling, "scale", Vector3(0.85, 0.85, 0.85), 2.4)
-	tween.chain().tween_callback(func() -> void:
-		if is_instance_valid(starling):
-			starling.rotation.y = 0.0
-	)

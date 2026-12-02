@@ -56,6 +56,7 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 
 
 func _ready() -> void:
+	_settle_on_ground()
 	var marble := Scenery.material(Color("#b4abd2"))
 	var ink := Scenery.material(Color("#3c405c"))
 	idle_surface = Scenery.material(accent, 0.2)
@@ -68,8 +69,10 @@ func _ready() -> void:
 	add_child(center_target)
 	center_target.position = Vector3(0, 3.24, 0)
 	center_target.zapped.connect(replay)
-	Scenery.orb(center_target, 0.79, Vector3.ZERO, ink).scale.z = 0.33
-	sign_icon = Scenery.picture(center_target, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36), false)
+	var center_card := FaceCamera.new()
+	center_target.add_child(center_card)
+	Scenery.orb(center_card, 0.79, Vector3.ZERO, ink).scale.z = 0.33
+	sign_icon = Scenery.picture(center_card, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36), false)
 
 	var glyph_mesh := PrismMesh.new()
 	glyph_mesh.size = Vector3(0.62, 0.51, 0.19)
@@ -80,20 +83,26 @@ func _ready() -> void:
 		for item: Dictionary in definition.rounds:
 			count = maxi(count, item.choices.size())
 	for i in count:
-		var at := Vector3((i - (count - 1) * 0.5) * 1.62, 1.44, 0.77)
+		var at := Vector3((i - (count - 1) * 0.5) * 1.62, 2.32, 0.77)
 		var target := ZapTarget.new(Vector3(1.38, 1.36, 1.10))
 		add_child(target)
 		target.position = at
 		target.zapped.connect(select.bind(i))
 		targets.append(target)
-		Scenery.column(self, 0.115, 0.86, Vector3(at.x, 0.65, at.z), marble, 8)
-		tiles.append(Scenery.orb(target, 0.72, Vector3.ZERO, idle_surface))
+		Scenery.column(self, 0.13, 1.82, Vector3(at.x, 0.93, at.z), marble, 8)
+		var card := FaceCamera.new()
+		target.add_child(card)
+		tiles.append(Scenery.orb(card, 0.72, Vector3.ZERO, idle_surface))
 		tiles.back().scale.z = 0.52
-		Scenery.orb(target, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
-		icons.append(Scenery.picture(target, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.18, Vector3(0, 0, 0.39), false))
-	for i in definition.pattern.size():
-		Scenery.picture(self, catalog.glyph(definition.pattern[i]), 0.86,
-			Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.96, 2.58, 0.73), false)
+		Scenery.orb(card, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
+		icons.append(Scenery.picture(card, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.18, Vector3(0, 0, 0.39), false))
+	if not definition.pattern.is_empty():
+		var pattern_card := FaceCamera.new()
+		add_child(pattern_card)
+		pattern_card.position = Vector3(0, 2.58, 0)
+		for i in definition.pattern.size():
+			Scenery.picture(pattern_card, catalog.glyph(definition.pattern[i]), 0.86,
+				Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.96, 0, 0.73), false)
 	if definition.kind in ["sequence", "memory", "rhythm"]:
 		for i in definition.answers.size():
 			var x: float = (i - (definition.answers.size() - 1) * 0.5) * 0.42
@@ -108,6 +117,13 @@ func _ready() -> void:
 			"tap": _beat_tone(710.0, 0.12, 0.45)}
 	if solved:
 		_finish_visuals()
+
+
+func _settle_on_ground() -> void:
+	var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 30.0, global_position - Vector3.UP * 30.0, 1)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	if not hit.is_empty() and hit.position.y > global_position.y + 0.05:
+		global_position.y = hit.position.y + 0.04
 
 
 func approach() -> void:
@@ -232,13 +248,9 @@ func _answer_sparkle(at: Node3D) -> void:
 	burst.finished.connect(burst.queue_free)
 
 
-func face_player(player: Node3D, delta: float) -> void:
-	if not is_instance_valid(player):
-		return
-	var offset := player.global_position - global_position
-	if offset.length_squared() > 0.04:
-		var desired := atan2(offset.x, offset.z)
-		rotation.y = lerp_angle(rotation.y, desired, 1.0 - exp(-delta * 5.0))
+func face_player(_player: Node3D, _delta: float) -> void:
+	# Answer hitboxes stay world-stable; only their visual cards face the player.
+	pass
 
 
 func _process(delta: float) -> void:

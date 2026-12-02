@@ -31,6 +31,13 @@ func _run() -> void:
 	_key(KEY_W, false)
 	_check(explorer.position.distance_to(spawn) > 6, "Keyboard walks over imported terrain")
 	_check(explorer.is_on_floor(), "Imported terrain has functioning floor collision")
+	# The first-adventure sunbeams wake the optional shape sign.
+	meadow.opening.rescue_ready = true
+	for beam in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
+		meadow.opening.collect(beam)
+	await _frames(3)
+	explorer.position = station.to_global(Vector3(0.0, 0.35, 4.0))
+	await _frames(20)
 	_check(station.prompted, "Approach plays the shape lesson")
 	await process_frame
 	var hud: Control = meadow.get_node("Screen/HUD")
@@ -41,6 +48,8 @@ func _run() -> void:
 		var point := explorer.camera.unproject_position(pad.global_position)
 		var ray := PhysicsRayQueryParameters3D.create(explorer.camera.global_position, pad.global_position, 2)
 		var hit := explorer.camera.get_world_3d().direct_space_state.intersect_ray(ray)
+		if hit.get("collider") != pad:
+			print("DBG slice pad hit=", hit.get("collider"), " pad=", pad, " camera=", explorer.camera.global_position, " point=", hit.get("position"))
 		_check(hit.get("collider") == pad, "Answer tile is visible and targetable from the approach")
 		screen_centers.append(point)
 	for i in screen_centers.size():
