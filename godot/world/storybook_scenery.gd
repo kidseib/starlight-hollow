@@ -445,6 +445,7 @@ func _add_tree_collision(at: Vector3, radius: float, height: float) -> void:
 	body.add_child(shape)
 	body.position = at
 	add_child(body)
+	body.add_to_group("island_solid")
 
 
 func _add_rock_collision(at: Vector3, radius: float) -> void:
@@ -459,6 +460,7 @@ func _add_rock_collision(at: Vector3, radius: float) -> void:
 	body.add_child(shape)
 	body.position = at
 	add_child(body)
+	body.add_to_group("island_solid")
 
 
 func _build_petals() -> void:

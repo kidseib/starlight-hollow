@@ -622,6 +622,7 @@ func _build_pond_bridge() -> void:
 		if at.x < -13.8 and absf(at.z - 8.0) < 2.6:
 			continue
 		var rim := StaticBody3D.new()
+		rim.name = "PondRim%d" % i
 		rim.collision_layer = 1
 		rim.collision_mask = 0
 		var rim_shape := CollisionShape3D.new()

@@ -74,6 +74,9 @@ The voice library test reports 566 files, 560 referenced ids, 0 missing.
 - `slice_smoke.gd`: 20 pass, 0 failures.
 - `movement_smoke.gd`: 10 pass, 0 failures; walk speed, stop, jump arc,
   camera clamps, tool switch and reduced-motion suction.
+- `collision_smoke.gd`: 70 pass, 0 failures; pond rim, scenery solids,
+  landmark and sign bases, hidden gates, island boundaries and the return
+  lantern across all five islands.
 - `adventure_smoke.gd`: 139 pass, 0 failures, including the return-lantern
   checks, the Star Tree ending bloom and save/reload.
 - `cinematic_smoke.gd`: 9 pass under Xvfb.
@@ -94,9 +97,9 @@ run needs a generous timeout (about ten minutes).
 1. **Movement, camera and tool feel.** Started: floor snapping, touch jump hold,
    pitch clamps and a movement smoke test are in. Next is camera recovery after
    turns and richer Leafwhisk/blaster feedback.
-2. **Comprehensive collisions.** Started: pond edge, moon landmark and return
-   lantern are solid. Next is a per-island audit that checks every large prop and
-   the island boundary.
+2. **Comprehensive collisions.** The pond edge, moon landmark and return lantern
+   are solid, and `collision_smoke.gd` audits every island. Next is solid curios
+   and a walk-through check at ground level.
 3. **Story and ending.** Started: the Star Tree now blooms with five island
    lights and speaks `story-tree-finale`. Next is one continuous spoken arc
    through the five chapters.
