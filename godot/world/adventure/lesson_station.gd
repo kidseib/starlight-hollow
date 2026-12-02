@@ -159,6 +159,10 @@ func select(index: int) -> void:
 		total_misses += 1
 		var line: Array = definition.get("wrong", catalog.lines.retry) if misses == 1 else definition.hint
 		narrated.emit(line)
+		var wobble := create_tween()
+		wobble.tween_property(tiles[index], "rotation_degrees:z", 5.0, 0.05)
+		wobble.tween_property(tiles[index], "rotation_degrees:z", -5.0, 0.08)
+		wobble.tween_property(tiles[index], "rotation_degrees:z", 0.0, 0.06)
 		feedback = 0.45
 		if misses >= help_after and definition.kind != "memory":
 			_narrow()
@@ -179,6 +183,11 @@ func select(index: int) -> void:
 			_set_page()
 			_queue_line(praise, definition.rounds[page].ask)
 		return
+	var pop := create_tween()
+	var base_scale := tiles[index].scale
+	pop.tween_property(tiles[index], "scale", base_scale * 1.14, 0.10)
+	pop.tween_property(tiles[index], "scale", base_scale, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_answer_sparkle(targets[index])
 	progress += 1
 	advanced.emit(self, progress)
 	if progress >= answers.size():
@@ -194,6 +203,33 @@ func select(index: int) -> void:
 	if not spoken.is_empty():
 		narrated.emit(spoken)
 	feedback = 0.22
+
+
+func _answer_sparkle(at: Node3D) -> void:
+	var burst := CPUParticles3D.new()
+	burst.amount = 12
+	burst.lifetime = 0.65
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.local_coords = false
+	burst.direction = Vector3.UP
+	burst.spread = 55.0
+	burst.initial_velocity_min = 0.7
+	burst.initial_velocity_max = 1.7
+	burst.gravity = Vector3(0, -2.0, 0)
+	burst.scale_amount_min = 0.35
+	burst.scale_amount_max = 0.8
+	var spark := SphereMesh.new()
+	spark.radius = 0.04
+	spark.height = 0.08
+	spark.radial_segments = 5
+	spark.rings = 3
+	spark.material = Scenery.material(Color("#ffe7a0"), 1.4)
+	burst.mesh = spark
+	add_child(burst)
+	burst.global_position = at.global_position + Vector3.UP * 0.35
+	burst.emitting = true
+	burst.finished.connect(burst.queue_free)
 
 
 func _face(camera: Camera3D, target: Node3D) -> void:

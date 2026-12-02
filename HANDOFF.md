@@ -4,6 +4,14 @@ Updated: 1 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
 for where this is going, then this file for what is true right now. Verify release
 status on GitHub; older notes describe what was true when they were written.
 
+> **Godot branch note, 2 December 2026.** The active work is the native Godot 4.7.2
+> build on `godot-development`, not the archived web beta described below. Resume
+> from `2b2a494` or newer. The next prerelease is `godot-alpha.2`; it is built by
+> `.github/workflows/godot-playtest.yml` on a push whose commit message contains
+> `[godot-alpha.2]`. See `ALPHA2_PROGRESS.md` for the Godot milestones and
+> `godot/tests/` for the Godot smoke suite. The web notes remain for the finished
+> 0.1.5 line.
+
 ## Where the project stands
 
 - **The released beta.48 commit is `105c430`; the working tree is clean.** The Sun Clock is published. See `docs/iterations/58-sun-clock.md` and the DEVLOG entry for the measured evidence.

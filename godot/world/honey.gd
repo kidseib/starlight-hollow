@@ -16,7 +16,11 @@ var antenna_right: MeshInstance3D
 var body: MeshInstance3D
 var eye_left: MeshInstance3D
 var eye_right: MeshInstance3D
-var heart: MeshInstance3D
+var heart: Node3D
+var voice_player: AudioStreamPlayer3D
+var trail: CPUParticles3D
+var blink_at := 3.2
+var blink_for := 0.0
 var pet_target: ZapTarget
 
 
@@ -68,14 +72,51 @@ func _ready() -> void:
 			wing_right = wing
 	var stinger := Scenery.column(self, 0.075, 0.20, Vector3(0, -0.02, -0.43), amber, 6)
 	stinger.rotation_degrees.x = 90.0
-	heart = Scenery.orb(self, 0.15, Vector3(0, 0.94, 0.24), Scenery.material(Color("#ff83aa"), 0.6))
-	heart.scale = Vector3(1.0, 1.15, 0.45)
+	heart = Node3D.new()
+	add_child(heart)
+	heart.position = Vector3(0, 0.94, 0.24)
+	var heart_pink := Scenery.material(Color("#ff789f"), 0.55)
+	var heart_lobe_a := Scenery.orb(heart, 0.105, Vector3(-0.065, 0.035, 0), heart_pink)
+	heart_lobe_a.scale = Vector3(1.0, 0.95, 0.42)
+	var heart_lobe_b := Scenery.orb(heart, 0.105, Vector3(0.065, 0.035, 0), heart_pink)
+	heart_lobe_b.scale = Vector3(1.0, 0.95, 0.42)
+	var heart_tip := Scenery.orb(heart, 0.105, Vector3(0, -0.070, 0), heart_pink)
+	heart_tip.scale = Vector3(1.10, 1.28, 0.42)
+	heart_tip.rotation.z = PI * 0.25
 	heart.visible = false
+	voice_player = AudioStreamPlayer3D.new()
+	voice_player.stream = _chirp_stream()
+	voice_player.volume_db = -7.0
+	voice_player.unit_size = 5.0
+	voice_player.max_distance = 18.0
+	add_child(voice_player)
+	trail = CPUParticles3D.new()
+	trail.amount = 12
+	trail.lifetime = 0.9
+	trail.local_coords = false
+	trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	trail.emission_sphere_radius = 0.12
+	trail.direction = Vector3.DOWN
+	trail.spread = 70.0
+	trail.initial_velocity_min = 0.05
+	trail.initial_velocity_max = 0.22
+	trail.gravity = Vector3(0, 0.35, 0)
+	trail.scale_amount_min = 0.35
+	trail.scale_amount_max = 0.9
+	trail.color = Color("#ffe5a1")
+	var mote := SphereMesh.new()
+	mote.radius = 0.035
+	mote.height = 0.07
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#ffe9a8"), 1.4)
+	trail.mesh = mote
+	add_child(trail)
 	pet_target = ZapTarget.new(Vector3(1.12, 1.12, 0.86))
 	add_child(pet_target)
 	pet_target.position = Vector3(0, 0.26, 0.35)
 	pet_target.zapped.connect(func() -> void:
-		cheer(1.25)
+		cheer(1.35)
 		petted.emit()
 	)
 	var glow := OmniLight3D.new()
@@ -94,13 +135,77 @@ func follow(player: Node3D) -> void:
 func cheer(strength := 1.0) -> void:
 	mood = maxf(mood, strength)
 	heart_time = maxf(heart_time, 1.2)
+	_flutter(1.0 + strength * 0.16)
+	_sparkle_burst()
 
 
 func say(line: Array) -> void:
 	if cooldown > 0.0 or line.is_empty():
 		return
 	cooldown = 8.0
+	_flutter(1.22)
 	spoke.emit(line)
+
+
+func encourage(line: Array) -> void:
+	if cooldown > 0.0 or line.is_empty():
+		return
+	cooldown = 14.0
+	_flutter(1.15)
+	spoke.emit(line)
+
+
+func _flutter(pitch := 1.0) -> void:
+	if is_instance_valid(voice_player):
+		voice_player.pitch_scale = pitch
+		voice_player.play()
+
+
+func _sparkle_burst() -> void:
+	var burst := CPUParticles3D.new()
+	burst.amount = 20
+	burst.lifetime = 0.85
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.local_coords = false
+	burst.direction = Vector3.UP
+	burst.spread = 65.0
+	burst.initial_velocity_min = 1.1
+	burst.initial_velocity_max = 2.5
+	burst.gravity = Vector3(0, -2.6, 0)
+	burst.scale_amount_min = 0.35
+	burst.scale_amount_max = 0.9
+	burst.color = Color("#ffe4a2")
+	var spark := SphereMesh.new()
+	spark.radius = 0.045
+	spark.height = 0.09
+	spark.radial_segments = 5
+	spark.rings = 3
+	spark.material = Scenery.material(Color("#fff0b4"), 1.6)
+	burst.mesh = spark
+	add_child(burst)
+	burst.global_position = global_position + Vector3.UP * 0.35
+	burst.emitting = true
+	burst.finished.connect(burst.queue_free)
+
+
+func _chirp_stream() -> AudioStreamWAV:
+	const RATE := 16000
+	var frames := roundi(0.34 * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	for i in frames:
+		var t := float(i) / RATE
+		var gate := 1.0 if t < 0.20 else 0.0
+		var note := 880.0 if t < 0.12 else 1174.7
+		var envelope := sin(PI * minf(1.0, t / 0.20)) * exp(-fmod(t, 0.14) * 9.0) if t < 0.27 else 0.0
+		var sample := (sin(TAU * note * t) * 0.75 + sin(TAU * note * 2.0 * t) * 0.20) * envelope * gate
+		bytes.encode_s16(i * 2, roundi(sample * 12000.0))
+	var clip := AudioStreamWAV.new()
+	clip.format = AudioStreamWAV.FORMAT_16_BITS
+	clip.mix_rate = RATE
+	clip.data = bytes
+	return clip
 
 
 func _process(delta: float) -> void:
@@ -108,34 +213,52 @@ func _process(delta: float) -> void:
 	cooldown = maxf(0.0, cooldown - delta)
 	if not is_instance_valid(target):
 		return
+	var calm := bool(target.get("reduced_motion"))
 	var desired := target.global_position + target.global_basis * Vector3(-2.0, 0.85, -3.0)
-	desired.y += sin(time * 2.6) * 0.12 + mood * 0.22
+	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
+	desired.y += bob + mood * 0.22
 	global_position = global_position.lerp(desired, 1.0 - exp(-delta * 5.0))
 	var look := target.global_position + Vector3.UP * 1.25
 	var offset := look - global_position
 	if offset.length_squared() > 0.02:
 		rotation.y = atan2(offset.x, offset.z)
 	if is_instance_valid(wing_left):
-		wing_left.rotation.z = -0.42 + sin(time * 19.0) * 0.45
+		wing_left.rotation.z = -0.42 + sin(time * (19.0 + mood * 4.0)) * (0.45 + mood * 0.12)
 	if is_instance_valid(wing_right):
-		wing_right.rotation.z = 0.42 - sin(time * 19.0) * 0.45
+		wing_right.rotation.z = 0.42 - sin(time * (19.0 + mood * 4.0)) * (0.45 + mood * 0.12)
 	if is_instance_valid(antenna_left):
 		antenna_left.rotation.z = 0.24 + sin(time * 3.1) * 0.16
 	if is_instance_valid(antenna_right):
 		antenna_right.rotation.z = -0.24 - sin(time * 3.1 + 0.4) * 0.16
 	if is_instance_valid(body):
 		body.scale = Vector3(1.0, 0.92 + sin(time * 4.0) * 0.03, 1.22)
-	var blink := fmod(time, 4.6) < 0.09
+	blink_at -= delta
+	if blink_at <= 0.0:
+		blink_for = 0.09
+		blink_at = rng_blink()
+	if blink_for > 0.0:
+		blink_for -= delta
+	var eye_y := 0.16 if blink_for > 0.0 else 1.0
 	if is_instance_valid(eye_left):
-		eye_left.scale.y = 0.2 if blink else 1.0
+		eye_left.scale = Vector3(0.82, eye_y, 0.45)
 	if is_instance_valid(eye_right):
-		eye_right.scale.y = 0.2 if blink else 1.0
+		eye_right.scale = Vector3(0.82, eye_y, 0.45)
+	if is_instance_valid(body):
+		body.rotation.z = sin(time * 1.25) * (0.0 if calm else 0.035)
 	if is_instance_valid(heart):
 		heart.visible = heart_time > 0.0
 		if heart_time > 0.0:
 			heart_time = maxf(0.0, heart_time - delta)
 			heart.position.y = 0.94 + (1.2 - heart_time) * 0.32
-			heart.scale = Vector3(1.0, 1.15, 0.45) * (1.0 + sin(heart_time * 9.0) * 0.12)
+			heart.rotation.y = 0.0
+			heart.scale = Vector3.ONE * (1.0 + sin(heart_time * 9.0) * 0.12)
+	if is_instance_valid(trail):
+		trail.emitting = not calm
 	if mood > 0.0:
 		mood = maxf(0.0, mood - delta * 1.4)
-		rotate_y(delta * 5.0 * mood)
+		if not calm:
+			rotate_y(delta * 5.0 * mood)
+
+
+func rng_blink() -> float:
+	return randf_range(2.7, 5.4)

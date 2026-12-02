@@ -151,6 +151,8 @@ func _enter() -> void:
 	if entered:
 		return
 	entered = true
+	if is_instance_valid(island.honey):
+		island.honey.cheer(0.6)
 	if island.id != "meadow":
 		_guide()
 	elif progress.solved.is_empty():
@@ -228,6 +230,8 @@ func _complete_lesson(lesson: LessonStation) -> void:
 func _celebrate(at: Node3D) -> void:
 	cheer = 1.65
 	sound.effect("win")
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.cheer(1.5)
 	var confetti := GPUParticles3D.new()
 	confetti.amount = 28
 	confetti.lifetime = 1.2
@@ -328,12 +332,16 @@ func _process(delta: float) -> void:
 func _add_storybook_scenery() -> void:
 	var data: Dictionary = catalog.zones["meadow"]
 	var blockers: Array[Vector4] = [
-		Vector4(0, 0, 7, 0), Vector4(0, 9.5, 6, 0), Vector4(0, 20, 5, 0),
+		Vector4(0, 0, 7, 0), Vector4(0, 9.5, 6, 0), Vector4(0, 20, 5, 0), Vector4(0, 30, 10, 0), Vector4(0, 25, 7, 0), Vector4(0, 0, 17, 0),
 		Vector4(6.4, 21.5, 5, 0), Vector4(-10.5, 14, 4, 0),
 	]
 	for spec: Dictionary in data.stations + data.puzzles:
 		if spec.has("at"):
-			blockers.append(Vector4(float(spec.at[0]), float(spec.at[2]), 4.0, 0))
+			var x := float(spec.at[0])
+			var z := float(spec.at[2])
+			blockers.append(Vector4(x, z, 7.0, 0))
+			blockers.append(Vector4(x, z + 5.2, 5.0, 0))
+			blockers.append(Vector4(x, z - 5.2, 5.0, 0))
 	for spec: Dictionary in data.portals:
 		if spec.has("at"):
 			blockers.append(Vector4(float(spec.at[0]), float(spec.at[2]), 3.2, 0))
@@ -443,6 +451,8 @@ func _load_island(id: String, previous := "") -> void:
 	pip.position = position_on_arrival + explorer.basis * Vector3(-1.2, 1.78, -3.2)
 	guide_time = 0.0
 	_set_sky(island.definition.palette)
+	if is_instance_valid(sound):
+		sound.set_zone(island.id)
 	_update_tree()
 
 
@@ -468,15 +478,28 @@ func _travel(id: String) -> void:
 func _set_sky(palette: Dictionary) -> void:
 	var environment: Environment = $Air.environment
 	var sky := environment.sky.sky_material as ProceduralSkyMaterial
-	sky.sky_top_color = AdventureContent.color(int(palette.skyTop)).darkened(0.15)
-	sky.sky_horizon_color = AdventureContent.color(int(palette.skyBottom)).darkened(0.06)
-	sky.ground_horizon_color = sky.sky_horizon_color
-	environment.fog_light_color = AdventureContent.color(int(palette.fog)).darkened(0.08)
-	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#cebbef"), 0.26)
-	environment.ambient_light_energy = 0.35
-	$Sun.light_energy = 0.45 if island.id == "hollow" else 0.64
-	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffcca4"), 0.29)
-
+	var top := AdventureContent.color(int(palette.skyTop)).darkened(0.10)
+	var horizon := AdventureContent.color(int(palette.skyBottom)).lerp(Color("#fff3dc"), 0.07)
+	sky.sky_top_color = top
+	sky.sky_horizon_color = horizon
+	sky.ground_horizon_color = horizon
+	sky.ground_bottom_color = AdventureContent.color(int(palette.grassB)).darkened(0.12)
+	sky.sky_curve = 0.22
+	sky.sun_angle_max = 14.0
+	environment.background_energy_multiplier = 0.96
+	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#ffe3bf"), 0.18)
+	environment.ambient_light_energy = 0.36
+	environment.ambient_light_sky_contribution = 0.20
+	environment.reflected_light_source = 2
+	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+	environment.tonemap_exposure = 0.82
+	environment.fog_light_color = AdventureContent.color(int(palette.fog)).lerp(horizon, 0.34)
+	environment.fog_density = 0.0032
+	environment.fog_sky_affect = 0.06
+	$Sun.light_energy = 0.62 if island.id == "hollow" else 0.92
+	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffd9ad"), 0.16)
+	$Sun.shadow_blur = 1.4
+	$Sun.directional_shadow_max_distance = 72.0
 
 func _collect_berry() -> void:
 	progress.stars[island.id] = true
@@ -490,6 +513,8 @@ func _collect_berry() -> void:
 func _discover(id: String) -> void:
 	progress.discoveries[id] = true
 	progress.write()
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.cheer(1.3)
 	for spec: Dictionary in island.definition.secrets:
 		if spec.id == id:
 			_record(spec.found)
@@ -566,8 +591,11 @@ func _refresh_status() -> void:
 	hud.set_tool(explorer.using_whisk, progress.bundles)
 	if is_instance_valid(island):
 		var opened := island.refresh_portals()
-		if not opened.is_empty() and is_instance_valid(sound):
-			sound.effect("win")
+		if not opened.is_empty():
+			if is_instance_valid(sound):
+				sound.effect("win")
+			if is_instance_valid(island.honey):
+				island.honey.cheer(1.4)
 
 
 func _add_tree_sockets() -> void:

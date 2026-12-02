@@ -7,6 +7,7 @@ var effects: AudioStreamPlayer
 var clips := {}
 var step_time := 0.0
 var bus_volume := 1.0
+var zone := "meadow"
 
 
 func _ready() -> void:
@@ -25,6 +26,12 @@ func _ready() -> void:
 		261.63, 329.63, 392.0, 659.25, 293.66, 440.0, 349.23, 261.63], 16.0, 0.28, 0.0, true)
 	music.volume_db = -26.0
 	music.play()
+
+
+func set_zone(id: String) -> void:
+	zone = id
+	var scales := {"meadow": 1.0, "grove": 0.94, "falls": 1.06, "peaks": 1.12, "words": 0.98, "cove": 0.89, "hollow": 0.78}
+	music.pitch_scale = scales.get(id, 1.0)
 
 
 func tick(delta: float, speech: bool, walking: bool) -> void:

@@ -20,6 +20,11 @@ Release notes for every build are generated from this file by
 - Islands open in story order; each locked arch wears a thicket and speaks guidance until its Starberry is earned.
 - A new Honey bee companion follows and cheers, a three-page picture codex opens with `C`, and answer signs narrow one wrong choice after two misses without ever taking away the right one.
 - The meadow goal now names the next island and Starberry count after the two meadow signs are solved.
+- The meadow opens with a picture-clear action: **Zap the triangle to wake up your blaster**, and the blaster practice is one triangle in front of the child.
+- Honey greets the child with a heart, follows with softer wings, and chirps through its own little voice; a pause now stops both music and narration.
+- Retry help is gentler: the first wrong choice says “Almost”, the second names the right choice, and every choice stays zappable. The child can walk away and come back to the same next step.
+- Grass, flowers, shrubs, mushrooms, petals, rolling hills and puffy clouds now fill every island, with flower beds around the signs and a clearer horizon.
+- The Windows build embeds its resource pack; the Android preview APK is produced by GitHub Actions. The 536 authored voice clips all decode and every referenced line has a clip.
 
 ## 0.1.5-beta.48 — 1 December 2026
 

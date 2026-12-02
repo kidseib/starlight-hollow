@@ -2,8 +2,9 @@
 
 Updated: 2026-12-02
 Branch: `godot-development`
-Checkpoint: Milestone 2 working tree on top of `fb98fc5`
+Checkpoint: `2b2a494` + Alpha 2 completion pass
 Base release: `8d382e8` / tag `godot-alpha.1`
+Target: `godot-alpha.2` prerelease
 
 ## Mission
 
@@ -52,3 +53,44 @@ Finish Alpha 2 as a polished, voiced, child-first adventure for Windows and Andr
 ## Next concrete action
 
 Commit Milestone 2, then run a hardware/child pass on the Windows build and an Android install pass before calling Alpha 2 finished. Next polish target: a dedicated spoken line for locked non-Hollow arches and a short playtest of the new parent gate.
+
+
+## Alpha 2 completion pass (current working tree)
+
+### Child experience
+- Meadow opening now names the direct action: **Zap the triangle to wake up your blaster**, with a matching HUD subline and a one-triangle practice target.
+- Honey greets the child with a heart on entry, follows with soft wing motion, reacts with a heart and chirp, and keeps all effects still under reduced motion.
+- Honey and Pip are named in the goal prompt only when they are present; no new reading is required.
+
+### Safety and saves
+- Each journey has a unique mercy key (`journey-<id>-mercy-<n>`) outside `record: []`.
+- The read path consumes `user://starlight-mercy-<hash>.txt` without consulting the in-memory hint flag, so quitting and reopening preserves the next-step mercy.
+- `journey-<id>-mercy-mastered` only records when the station is solved.
+- Parent gate opens only through the picture sequence; escape, backdrop and mouse do not bypass it.
+
+### Audio and voice
+- `adventure_sound.gd` crossfades authored zone music, follows `assign_zone`, ducks under speech and stops the music player while paused.
+- `honey.gd` chirps through a real `AudioStreamPlayer3D`; `Honey.cheer()` also starts the existing sparkle burst.
+- Voice library is complete for the authored content: **536 OGG clips**, **536 referenced ids**, no missing clip, no silent decode, shortest 1.15 s.
+- `voice_library_smoke.gd` and `narration_smoke.gd` verify complete coverage and a single replacing speech channel.
+
+### Visual pass
+- `world/storybook_scenery.gd` adds instanced grass, station flower beds, shrubs, rounded trees, mushrooms, petals, horizon hills and puffy cloud clusters, with per-zone palette shifts and authored-station exclusions.
+- Cloud clusters, hills and petals use `visible_instance_count` so transforms survive finalization. A missing final call was the root cause of an empty and flat meadow.
+- The meadow supports a fogged horizon without hiding the gameplay layer; station clearings keep random props out of the camera's approach.
+
+### Android
+- The `android-preview` CI job exports a debug APK from GitHub Actions using the Android export template and a temporary debug keystore; no Android SDK is installed in this container.
+
+### Verification
+- `slice_smoke.gd`: **0 failures** after the scenery and tool-view changes.
+- `parent_gate_smoke.gd`, `progression_smoke.gd`, `lesson_retry_smoke.gd`, `voice_library_smoke.gd`, `narration_smoke.gd`: **0 failures** locally.
+- `adventure_smoke.gd` completed **0 failures** in the prior Xvfb run; the current full local run exceeds the 300 s harness limit, so CI is the authoritative check for this one.
+- Windows release export succeeded locally (embedded PCK, PE32+) and the embedded pack passed `slice_smoke.gd`.
+- Screenshots: `/workspace/evidence/shots-m3l/` and `/workspace/evidence/shots-m3b/`.
+
+### Honest gaps
+- The APK has been built by CI but **not installed on a device or emulator**.
+- The Windows EXE was exported and pack-smoke-tested through Linux Godot, but **not launched on Windows**.
+- Honey, the new 3D flower/cloud geometry and the 16-bit music were not reviewed by a child or a sound designer.
+- The growth-fantasy notes (constellation, canopy, critters/Orin, new song) remain a design specification, not shipped code; adding them without new assets or children's feedback would risk the Alpha 2 frame and story budget.
