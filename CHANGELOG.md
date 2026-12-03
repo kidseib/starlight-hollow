@@ -14,7 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-### Godot Alpha 6 (in progress)
+## Godot Alpha 6 — 3 December 2026
+
 
 - Each island landmark now answers a zap with its own spoken wonder: the grove storybook, the falls wheel, the peaks spire, the words stage and the cove lighthouse. Five new recordings ship with the game.
 - Island lighting is a little deeper and less washed out, so flowers, signs and landmarks stay readable in bright sun.

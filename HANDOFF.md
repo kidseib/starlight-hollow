@@ -23,14 +23,16 @@ status on GitHub; older notes describe what was true when they were written.
 > Windows PE32+ executable, a 110 MB Android arm64 APK and eight screenshots
 > including the ending. No hardware or child playtest yet.
 
-> **Godot Alpha 6 in progress, 3 December 2026.** After `godot-alpha.5`, the
-> branch adds a spoken wonder to every island landmark (five new recordings),
-> slightly deeper island lighting, a HUD-visible screenshot tour and two new
-> checks: a ground-level meadow walk and a real landmark zap. Headless: slice
-> 20, movement 12, collision 103, adventure 140, cinematic 9, voice 571 clips
-> (566 referenced, 0 missing). Windows x64 export is 184 MB and contains the new
-> clips. Not published and not playtested on hardware or with a child. See
-> `docs/iterations/59-godot-alpha-6.md`.
+> **Godot Alpha 6 published, 3 December 2026.** `godot-alpha.6` points at
+> `3e968b4`. Workflow run `47008075249` passed prepare, windows-preview,
+> android-preview and adventure-alpha-release; the release carries the Windows
+> x64 ZIP, the Android arm64 APK, eight HUD screenshots, checksums and credits.
+> The branch adds a spoken wonder to every island landmark (five new
+> recordings), slightly deeper island lighting, a HUD-visible screenshot tour
+> and two new checks: a ground-level meadow walk and a real landmark zap.
+> Headless: slice 20, movement 12, collision 103, adventure 140, cinematic 9,
+> voice 571 clips (566 referenced, 0 missing). No hardware or child playtest
+> yet. See `docs/iterations/59-godot-alpha-6.md`.
 
 > **Godot Alpha 4 published, 2 December 2026.** Tag
 > [`godot-alpha.4`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.4)

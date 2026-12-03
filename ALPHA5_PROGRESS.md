@@ -2,8 +2,8 @@
 
 Updated: 2026-12-01
 Branch: `godot-development`
-Current published prerelease: `godot-alpha.5`
-Next target: `godot-alpha.6`
+Current published prerelease: `godot-alpha.6`
+Next target: `godot-alpha.7`
 
 This file is the resume point. Read it before changing the game. It supersedes
 the obsolete cloud-capability evaluation. The mandate is full-game production,
@@ -27,7 +27,7 @@ not another vertical slice.
 
 ## Current state
 
-The native Godot branch is at Alpha 5 quality: a cohesive opening, voiced
+The native Godot branch is at Alpha 6 quality: a cohesive opening, voiced
 storybook islands, 27 island signs, five Starberries, a postgame return loop,
 Windows and Android preview builds, and a broad smoke suite.
 
@@ -102,7 +102,7 @@ release carries the Windows ZIP, the Android arm64 APK, eight 1280×720
 screenshots (including `ending-tree` and `postgame-lantern`), asset credits and
 `SHA256SUMS.txt`; the release job re-downloaded and verified them.
 
-## Alpha 6 work in progress
+## Alpha 6 published
 
 - Each island landmark is now a zappable wonder with a new recorded line
   (`landmark-grove`, `landmark-falls`, `landmark-peaks`, `landmark-words`,
@@ -116,6 +116,10 @@ screenshots (including `ending-tree` and `postgame-lantern`), asset credits and
 - `collision_smoke.gd` adds a landmark target check per island and a real zap that
   must emit `landmark-grove`.
 - Voice library now has 571 clips; 566 are referenced, 0 missing.
+- `godot-alpha.6` published on 3 December 2026 from commit `3e968b4`; workflow
+  run `47008075249` passed prepare, windows-preview, android-preview and
+  adventure-alpha-release. Assets: Windows x64 ZIP, Android arm64 APK,
+  eight screenshots, checksums and credits.
 
 ## Next milestones, in order
 
