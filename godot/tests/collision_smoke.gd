@@ -41,6 +41,19 @@ func _run() -> void:
                                         solids += 1
                         _check(solids >= 24, "Authored trees and rocks are solid in %s (%d)" % [id, solids])
                 _check(_has_solid(game.island.landmark), "Island landmark is solid in " + id)
+                for curio in game.island.curios:
+                        _check(_has_solid(curio.model), "Curio is solid in %s: %s" % [id, curio.spec.get("kind", "curio")])
+                        if curio.spec.kind == "stone":
+                                continue
+                        var zappable := false
+                        for offset in [Vector3(0, 0.2, 4), Vector3(4, 0.2, 0), Vector3(-4, 0.2, 0), Vector3(0, 0.2, -4)]:
+                                var from: Vector3 = curio.target.global_position + offset
+                                var query := PhysicsRayQueryParameters3D.create(from, curio.target.global_position, 3)
+                                var hit: Dictionary = game.island.get_world_3d().direct_space_state.intersect_ray(query)
+                                if hit.get("collider") == curio.target:
+                                        zappable = true
+                                        break
+                        _check(zappable, "Curio stays zappable in " + id)
                 for gate in game.island.gate_items.values():
                         _check(gate.target is StaticBody3D and gate.target.collision_layer == 2,
                                 "Hidden gate has a zappable body in " + id)

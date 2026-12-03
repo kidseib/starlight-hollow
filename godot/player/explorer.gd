@@ -161,6 +161,8 @@ func _handle_touch(event: InputEvent) -> void:
 		elif event.position.distance_to(spots.tool) < 39:
 			_switch_tool()
 		elif event.position.distance_to(spots.jump) < 42:
+			jump_finger = event.index
+			jump_hold = true
 			pending_jump = true
 		elif event.position.distance_to(spots.replay) < 38:
 			narration_requested.emit()
@@ -203,7 +205,8 @@ func _physics_process(delta: float) -> void:
 	jump_buffer = 0.18 if pending_jump else maxf(0.0, jump_buffer - delta)
 	if not grounded:
 		velocity.y -= GRAVITY * delta
-		if velocity.y > 0.0 and not Input.is_action_pressed("jump") and not touch_mode:
+		var holding_jump := jump_hold or Input.is_action_pressed("jump")
+		if velocity.y > 0.0 and not holding_jump:
 			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * 0.8 * delta)
 	if jump_buffer > 0.0 and (grounded or coyote > 0.0):
 		velocity.y = JUMP_SPEED

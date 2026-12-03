@@ -22,7 +22,7 @@ Release notes for every build are generated from this file by
 - Jumping, landing, the Leafwhisk and every successful zap now have clearer sound and light feedback. Island ambience plays continuously and softens under speech.
 - Walking and jumping feel steadier: the explorer keeps contact with slopes, touch jumps can be held for height, and the camera pitch is clamped on every device.
 - Returning all five Starberries now blooms the Star Tree with five island lights and a spoken finale.
-- The pond bridge and its edge rocks can now be walked on instead of through. The pond edge, the moon landmark and the return lantern are solid, and every island is checked for solid trees, rocks, signs, landmarks and boundaries.
+- The pond bridge and its edge rocks can now be walked on instead of through. The pond edge, the moon landmark and the return lantern are solid, and every island is checked for solid trees, rocks, curios, signs, landmarks and boundaries. The leaf drift at Tallybrook Falls moved out from under the wheel so it can be found and gathered.
 
 ### Godot Alpha 4 (Windows and Android)
 

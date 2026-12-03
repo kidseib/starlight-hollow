@@ -49,6 +49,18 @@ func _run() -> void:
         _check(peak_y - start_y > 0.55, "Jump has a child-readable arc (%.2f m)" % (peak_y - start_y))
         _check(landed, "Jump lands back on the floor")
 
+        var touch_start := explorer.position.y
+        var touch_peak := touch_start
+        explorer.jump_hold = true
+        explorer.pending_jump = true
+        for i in 100:
+                await physics_frame
+                touch_peak = maxf(touch_peak, explorer.position.y)
+                if i > 20 and explorer.is_on_floor():
+                        break
+        explorer.jump_hold = false
+        _check(touch_peak - touch_start > 0.55, "Touch jump hold works without a keyboard action")
+
         explorer._look(Vector2(0.0, -10000.0))
         _check(explorer.camera.rotation.x <= 1.3201, "Camera pitch clamps looking up")
         explorer._look(Vector2(0.0, 10000.0))

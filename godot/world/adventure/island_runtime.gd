@@ -662,10 +662,23 @@ func _add_curios() -> void:
 	add_child(scenery)
 	for spec: Dictionary in definition.curios:
 		var prop := scenery.find_child(spec.model, true, false) as Node3D
+		if spec.has("offset"):
+			prop.position += AdventureContent.vec(spec.offset)
 		var at := {"stone": 0.96, "mote": 1.2, "petal": 0.95, "dust": 0.6}
 		var target := ZapTarget.new(Vector3(1.64, 1.45, 1.64))
 		prop.add_child(target)
 		target.position.y = at.get(spec.kind, 0.55)
+		var body := StaticBody3D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var shape := CollisionShape3D.new()
+		var cylinder := CylinderShape3D.new()
+		cylinder.radius = 0.52 if spec.kind == "stone" else 0.26
+		cylinder.height = 0.9 if spec.kind == "stone" else 0.5
+		shape.shape = cylinder
+		shape.position.y = cylinder.height * 0.5
+		body.add_child(shape)
+		prop.add_child(body)
 		var item := {"model": prop, "target": target, "ready": 0.0, "spec": spec, "gaze": 0.0, "told": false}
 		target.zapped.connect(_zap_curio.bind(item))
 		curios.append(item)

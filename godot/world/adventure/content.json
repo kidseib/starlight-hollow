@@ -1374,6 +1374,7 @@
         {
           "model": "Curio0",
           "kind": "leaf",
+          "offset": [7.0, 0.0, -1.0],
           "gather": true,
           "regrow": 22,
           "effect": [
