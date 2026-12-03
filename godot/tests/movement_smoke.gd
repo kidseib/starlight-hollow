@@ -34,6 +34,12 @@ func _run() -> void:
         var stopped_speed := Vector2(explorer.velocity.x, explorer.velocity.z).length()
         _check(stopped_speed < 0.5, "Releasing movement stops promptly (%.2f m/s)" % stopped_speed)
 
+        var walk_start := explorer.position
+        Input.action_press("forward")
+        await _frames(210)
+        Input.action_release("forward")
+        _check(explorer.is_on_floor() and walk_start.distance_to(explorer.position) > 8.0, "A ground-level walk stays on the meadow")
+
         var start_y := explorer.position.y
         var peak_y := start_y
         var landed := false

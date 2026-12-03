@@ -661,23 +661,23 @@ func _set_sky(palette: Dictionary) -> void:
 	sky.sun_angle_max = 22.0
 	environment.background_energy_multiplier = 0.72 if meadow else 0.80
 	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#c8dcff"), 0.30)
-	environment.ambient_light_energy = 0.38 if meadow else 0.32
+	environment.ambient_light_energy = 0.38 if meadow else 0.30
 	environment.ambient_light_sky_contribution = 0.52
 	environment.reflected_light_source = 2
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	environment.tonemap_exposure = 0.92 if meadow else 0.82
+	environment.tonemap_exposure = 0.92 if meadow else 0.80
 	environment.adjustment_enabled = true
 	environment.adjustment_brightness = 0.97
-	environment.adjustment_contrast = 1.12
-	environment.adjustment_saturation = 1.10 if meadow else 1.03
+	environment.adjustment_contrast = 1.16
+	environment.adjustment_saturation = 1.10 if meadow else 1.08
 	environment.fog_light_color = AdventureContent.color(int(palette.fog)).lerp(horizon, 0.36)
 	environment.fog_density = 0.0009 if meadow else 0.0019
 	environment.fog_sky_affect = 0.12
 	environment.glow_enabled = true
-	environment.glow_intensity = 0.30
-	environment.glow_bloom = 0.05
+	environment.glow_intensity = 0.26
+	environment.glow_bloom = 0.04
 	environment.glow_hdr_threshold = 1.05
-	$Sun.light_energy = 0.64 if island.id == "hollow" else (1.15 if meadow else 1.02)
+	$Sun.light_energy = 0.64 if island.id == "hollow" else (1.12 if meadow else 0.95)
 	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffd2a0"), 0.34)
 	$Sun.light_angular_distance = 2.6
 	$Sun.shadow_blur = 2.2

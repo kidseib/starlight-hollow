@@ -14,7 +14,7 @@ carry the complete game from a strong first meadow to a finished adventure.
 | G-02 | Comprehensive environmental collisions for every authored tree, rock, station, gate, lantern, water edge and island boundary | L | No visible prop is walk-through and no fall leaves the playable island |
 | G-03 | Authored Mossy, Honey and vine character models, materials and idle/turn/react/greet animation | L | Characters read without text at 1280×720 and on a phone; calm motion stops animation |
 | G-04 | Layered island music, transitions, ducking under speech and a human listening pass | M | Music never fights a spoken objective; every sound has a stable authored source |
-| G-05 | Exploration and story pass: one return reason, spoken landmark and story beat per island | L | A child asks to visit the next island |
+| G-05 | **Done in Alpha 6.** Exploration and story pass: one return reason, spoken landmark and story beat per island | L | A child asks to visit the next island |
 | G-06 | Apply the Alpha 4 production standard to every island: title, objective, dressing, save/reload proof, four inputs, calm motion and screenshots | XL | No island is a prototype behind the meadow |
 | G-07 | Windows, Android and child playtest record for the next checkpoint | M | Hardware and child sessions recorded; limitations named honestly |
 | G-08 | Promote a stable Godot build only after the signed playtest record | S | Playtest record signed and release checklist complete |

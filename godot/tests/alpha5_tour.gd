@@ -21,17 +21,16 @@ func _run() -> void:
 	root.add_child(game)
 	await _frames(8)
 	game._enter()
+	if not game.entered:
+		game._begin_play()
 	await _frames(8)
 	for id: String in game.catalog.star_order:
 		game.progress.stars[id] = true
-	game.progress.ended = true
+	game._refresh_status()
 	game._travel("meadow")
 	await _frames(20)
 	_explorer_to(Vector3(0, 0, 22), Vector3(0, 1.5, 0))
 	await _capture("meadow")
-	_explorer_to(Vector3(0, 0, 13), Vector3(0, 3.0, 4))
-	await _frames(5)
-	await _capture("ending-tree")
 	for id: String in game.catalog.star_order:
 		game._travel(id)
 		await _frames(24)
@@ -42,11 +41,13 @@ func _run() -> void:
 		var spawn_at: Vector3 = AdventureContent.vec(island.definition.get("spawn", [0, 0, 32]))
 		_explorer_to(spawn_at + Vector3.UP * 0.05, look)
 		await _frames(3)
-		print("SHOT ", id, " player=", game.explorer.global_position, " landmark=", island.landmark.global_position if is_instance_valid(island.landmark) else "none", " cam=", game.explorer.camera.global_position, " island=", island.global_position)
-		for child in island.landmark.find_children("*", "MeshInstance3D", true, false):
-			print("MESH ", child.name, " pos=", child.global_position, " aabb=", child.get_aabb().size)
-		print("SCREEN ", game.explorer.camera.unproject_position(island.landmark.global_position + Vector3.UP * 1.0))
 		await _capture(id)
+	game.progress.ended = true
+	game._travel("meadow")
+	await _frames(24)
+	_explorer_to(Vector3(0, 0, 13), Vector3(0, 3.0, 4))
+	await _frames(5)
+	await _capture("ending-tree")
 	game._travel("grove")
 	await _frames(24)
 	if is_instance_valid(game.island.return_lantern):

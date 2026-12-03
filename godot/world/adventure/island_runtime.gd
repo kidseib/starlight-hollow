@@ -40,6 +40,9 @@ var honey: Honey
 var honey_idle := 0.0
 var landmark: Node3D
 var landmark_beam: MeshInstance3D
+var landmark_target: ZapTarget
+var wonder_line: Array = []
+var wonder_cooldown := 0.0
 var return_lantern: Node3D
 var return_target: ZapTarget
 
@@ -232,6 +235,12 @@ func _add_landmark() -> void:
 	landmark.scale = Vector3.ONE * 1.35
 	landmark.rotation.y = float(spec.get("yaw", 0.0))
 	add_child(landmark)
+	wonder_line = spec.get("wonder", [])
+	if not wonder_line.is_empty():
+		landmark_target = ZapTarget.new(Vector3(4.6, 4.6, 4.6))
+		landmark_target.position = Vector3(0, 2.4, 0.8)
+		landmark.add_child(landmark_target)
+		landmark_target.zapped.connect(_landmark_wonder)
 	var glow := Scenery.material(accent, 0.55)
 	var stone := Scenery.material(Color("#c9c0d6"))
 	var paper := Scenery.material(Color("#f7efd9"))
@@ -325,7 +334,15 @@ func _add_landmark() -> void:
 				Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.2, 2.2 + sin(angle) * 2.2, 0), glow)
 
 
+func _landmark_wonder() -> void:
+	if wonder_line.is_empty() or wonder_cooldown > 0.0:
+		return
+	wonder_cooldown = 8.0
+	narrated.emit(wonder_line)
+
+
 func _tick_landmark(delta: float) -> void:
+	wonder_cooldown = maxf(0.0, wonder_cooldown - delta)
 	if not is_instance_valid(landmark):
 		return
 	if is_instance_valid(landmark_beam):

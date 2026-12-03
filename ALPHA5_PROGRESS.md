@@ -67,20 +67,20 @@ The working tree adds 15 authored `.ogg` clips (with `.import` metadata):
 `story-lantern`, `story-lantern-progress`, `story-festival`,
 `story-festival-thanks`, `story-tree-finale`.
 
-The voice library test reports 566 files, 560 referenced ids, 0 missing.
+The voice library test reports 571 files, 566 referenced ids, 0 missing after the Alpha 6 landmark lines.
 
 ## Verification already run
 
 - `slice_smoke.gd`: 20 pass, 0 failures.
-- `movement_smoke.gd`: 11 pass, 0 failures; walk speed, stop, jump arc,
+- `movement_smoke.gd`: 12 pass, 0 failures; walk speed, stop, jump arc,
   touch jump hold, camera clamps, tool switch and reduced-motion suction.
-- `collision_smoke.gd`: 97 pass, 0 failures; pond rim, scenery solids, curios,
+- `collision_smoke.gd`: 103 pass, 0 failures; pond rim, scenery solids, curios,
   landmark and sign bases, hidden gates, island boundaries and the return
   lantern across all five islands.
 - `adventure_smoke.gd`: 140 pass, 0 failures, including the next-chapter
   teaser, return-lantern checks, the Star Tree ending bloom and save/reload.
 - `cinematic_smoke.gd`: 9 pass under Xvfb.
-- `voice_library_smoke.gd`: 5 pass; 566 clips.
+- `voice_library_smoke.gd`: 5 pass; 571 clips.
 - `facing`, `lesson_retry`, `music`, `narration`, `opening`, `parent_gate`,
   `progression`: 0 failures each.
 - Windows export: native 187.7 MB `.exe`, PE32+, embedded `GDPC` pack at
@@ -88,7 +88,9 @@ The voice library test reports 566 files, 560 referenced ids, 0 missing.
 - Android: existing CI `android-preview` job green; downloaded APK verified as
   arm64 with `libgodot_android.so`.
 - Screenshot tour: eight 1280×720 PNGs under `/workspace/evidence/alpha5/`,
-  including `ending-tree.png`.
+  including `ending-tree.png`. The Alpha 6 tour keeps the HUD visible and
+  captures the ending after the island shots; new images are in
+  `/workspace/evidence/alpha6/`.
 
 The full adventure smoke is slow headless; CI uses `--fixed-fps 60`. A local
 run needs a generous timeout (about ten minutes).
@@ -99,6 +101,21 @@ run needs a generous timeout (about ten minutes).
 release carries the Windows ZIP, the Android arm64 APK, eight 1280×720
 screenshots (including `ending-tree` and `postgame-lantern`), asset credits and
 `SHA256SUMS.txt`; the release job re-downloaded and verified them.
+
+## Alpha 6 work in progress
+
+- Each island landmark is now a zappable wonder with a new recorded line
+  (`landmark-grove`, `landmark-falls`, `landmark-peaks`, `landmark-words`,
+  `landmark-cove`). A 4.6 m target sits over the landmark; the line repeats no
+  sooner than eight seconds. The line uses the existing single speech channel.
+- Island ambient light, exposure, contrast, saturation, glow and sun energy were
+  tuned down slightly. Sunbeam Meadow keeps its warmer values.
+- The screenshot tour now enters play before capture, keeps the HUD and captures
+  the ending after the island shots. It is evidence, not a gameplay change.
+- `movement_smoke.gd` adds a ground-level meadow walk that must stay on the floor.
+- `collision_smoke.gd` adds a landmark target check per island and a real zap that
+  must emit `landmark-grove`.
+- Voice library now has 571 clips; 566 are referenced, 0 missing.
 
 ## Next milestones, in order
 

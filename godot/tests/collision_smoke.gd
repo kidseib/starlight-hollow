@@ -4,6 +4,7 @@ const GAME := preload("res://world/meadow.tscn")
 
 var game
 var errors := 0
+var wonder_heard: Array = []
 var base := "user://collision-smoke-%d" % Time.get_ticks_usec()
 
 
@@ -41,6 +42,12 @@ func _run() -> void:
                                         solids += 1
                         _check(solids >= 24, "Authored trees and rocks are solid in %s (%d)" % [id, solids])
                 _check(_has_solid(game.island.landmark), "Island landmark is solid in " + id)
+                _check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "Landmark has a spoken wonder in " + id)
+                if id == "grove":
+                        game.island.narrated.connect(_on_wonder)
+                        game.island.landmark_target.zap()
+                        await _frames(2)
+                        _check(wonder_heard.size() == 2 and wonder_heard[0] == "landmark-grove", "Zapping a landmark speaks its wonder")
                 for curio in game.island.curios:
                         _check(_has_solid(curio.model), "Curio is solid in %s: %s" % [id, curio.spec.get("kind", "curio")])
                         if curio.spec.kind == "stone":
@@ -90,6 +97,10 @@ func _has_solid(node: Node) -> bool:
 func _frames(count: int) -> void:
         for i in count:
                 await physics_frame
+
+
+func _on_wonder(line: Array) -> void:
+        wonder_heard = line
 
 
 func _check(result: bool, message: String) -> void:

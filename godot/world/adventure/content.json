@@ -1147,8 +1147,16 @@
       },
       "landmark": {
         "kind": "book",
-        "at": [0, 0, 14],
-        "yaw": 0.0
+        "at": [
+          0,
+          0,
+          14
+        ],
+        "yaw": 0.0,
+        "wonder": [
+          "landmark-grove",
+          "This storybook is older than the grove. Its pages remember every letter you found."
+        ]
       },
       "lantern_at": [
         -6,
@@ -1374,7 +1382,11 @@
         {
           "model": "Curio0",
           "kind": "leaf",
-          "offset": [7.0, 0.0, -1.0],
+          "offset": [
+            7.0,
+            0.0,
+            -1.0
+          ],
           "gather": true,
           "regrow": 22,
           "effect": [
@@ -2285,8 +2297,16 @@
       },
       "landmark": {
         "kind": "wheel",
-        "at": [0, 0, 14],
-        "yaw": 0.0
+        "at": [
+          0,
+          0,
+          14
+        ],
+        "yaw": 0.0,
+        "wonder": [
+          "landmark-falls",
+          "This wheel once counted every drop of the falls. Listen to it turn."
+        ]
       },
       "lantern_at": [
         6,
@@ -2963,8 +2983,16 @@
       },
       "landmark": {
         "kind": "spire",
-        "at": [0, 0, 14],
-        "yaw": 0.0
+        "at": [
+          0,
+          0,
+          14
+        ],
+        "yaw": 0.0,
+        "wonder": [
+          "landmark-peaks",
+          "This spire remembers every pattern the mountain ever made."
+        ]
       },
       "lantern_at": [
         -6,
@@ -5537,8 +5565,16 @@
       },
       "landmark": {
         "kind": "stage",
-        "at": [0, 0, 14],
-        "yaw": 0.0
+        "at": [
+          0,
+          0,
+          14
+        ],
+        "yaw": 0.0,
+        "wonder": [
+          "landmark-words",
+          "This little stage is waiting for a story. Yours is the best one."
+        ]
       },
       "lantern_at": [
         6,
@@ -6225,8 +6261,16 @@
       },
       "landmark": {
         "kind": "lighthouse",
-        "at": [0, 0, 14],
-        "yaw": 0.0
+        "at": [
+          0,
+          0,
+          14
+        ],
+        "yaw": 0.0,
+        "wonder": [
+          "landmark-cove",
+          "This lighthouse has kept every boat safe. Its light still remembers the way home."
+        ]
       },
       "lantern_at": [
         -6,
