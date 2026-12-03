@@ -29,3 +29,6 @@ desktop/START-HERE.generated.txt
 
 # Godot editor import caches for doc screenshots.
 godot/docs/screenshots/**/*.import
+
+# Godot import sidecars for documentation screenshots
+godot/docs/qa/**/*.import
