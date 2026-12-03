@@ -3,3 +3,7 @@ Godot 4.7.2, OpenGL Compatibility, Linux Mesa llvmpipe, 800x450.
 Player-eye diagnostic views captured under Xvfb. The camera was positioned
 for inspection and the Grove was unlocked for visual QA. These stills
 are separate from the fresh-input campaign test.
+
+return-of-light.png: 14d50eed971cf1ee2d1f85dfd8c1866609fdce64.
+Scenario A used keyboard/mouse input from a fresh save. The renderer ran during
+capture windows on a software OpenGL display; this was not a performance run.

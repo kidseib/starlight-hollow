@@ -16,6 +16,20 @@ Every claim below is either reproduced by a committed script or explicitly
 labelled as unverified. There was no human listening test, no child playtest,
 no physical GPU measurement and no Wine run of the Windows executable.
 
+## Opening route checkpoint
+
+The integrated headless suite passed 25 scripts. On the fresh route, 23
+checks passed with headless simulated touch and in a separate sampled X11
+keyboard/mouse run. Both took the normal route through the three rescues,
+S–U–N, Seed collection, Meadow return, planting and Falls reveal. The
+Windows x64 embedded pack booted in Linux Godot. Test shutdown reports some
+engine cleanup warnings. The renders and their source revisions are in
+`godot/docs/qa/alpha9/opening-route/`.
+
+The sampled graphical route is functional evidence. Continuous rendering
+stress, final-revision exploratory visual QA, Windows runtime, human
+listening and child playtesting are separate checks.
+
 ## 0. Alpha 9.1 pass (this checkpoint)
 
 Alpha 8 is closed; the active brief is `docs/ALPHA9.1-REFERENCE.md`. This pass

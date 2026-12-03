@@ -164,3 +164,10 @@ Next, use fresh final-revision captures to evaluate the relocated U rescue and t
 ### Evidence
 
 The fresh headless input route passed 23 checks from the title through the Falls reveal, using injected movement and touch look/use. No teleport or progress override was used on that route. Separately, the diagnostic images under `godot/docs/qa/alpha9/opening-route/` show the grounded tree, framed arch and relocated treadle. The Windows x64 export booted its embedded resource pack with Linux Godot. This is a development checkpoint. The complete final-revision graphical release gate, human listening, and child/device playtesting remain open.
+
+The integrated headless suite passed all 25 scripts, including the campaign
+smoke. The expanded graphical A route also passed all 23 checks with
+keyboard/mouse and rendering enabled during capture windows. Scenario B passed
+70 checks on the first checkpoint. The continuously rendered C retry was
+started separately after the first software-rendered run timed out. This
+checkpoint does not clear the public prerelease gate.
