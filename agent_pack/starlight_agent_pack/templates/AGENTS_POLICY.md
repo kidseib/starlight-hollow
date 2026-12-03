@@ -1,0 +1,2 @@
+# Merge into existing AGENTS.md
+Use MASTER_MISSION.md as the active owner mandate. Preserve existing legitimate repository rules. Windows first, portable storage, separate debug saves, simple rendering, full campaign, original cohesive art, free tools and verified licenses. Resume from ALPHA8_PROGRESS.md after interruption. Commit/push validated work; no force push or main merge. No repeated capability evaluations. Stop at consolidated human playtest or genuine blocker. Never claim AA quality from tests alone.

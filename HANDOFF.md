@@ -44,19 +44,19 @@ status on GitHub; older notes describe what was true when they were written.
 > targets 6, music 9, quest 58, adventure 140, cinematic 9. The full Windows and
 > Android CI build is the next gate. No hardware or child playtest yet.
 
-> **Godot Alpha 8 work in progress, 3 December 2026.** The worktree on
-> `godot-development` now has an opening-first meadow, portable save adoption,
-> the Alpha 8 developer console commands, authored Mossy Puff and Star Tree
-> models, and a tree/rock collision fix that restores the meadow jump. The
-> headless suite is **14 scripts, 0 failures** (`slice`, `movement`, `collision`,
-> `narration`, `progression`, `voice_library`, `hub_lifecycle`,
-> `narration_lifecycle`, `developer_console`, `storage_paths`, `adventure`
-> 140 checks, `quest`, `quest_campaign` 133 checks, `parent_gate`). The Windows
-> x64 export is 176 MB with the resource pack; the Android debug APK is 97 MB
-> and signed. New 1152×648 screenshots are in
-> `godot/docs/screenshots/alpha8/`. Committed locally as `85a4582`; not pushed, tagged or published;
-> no Windows, Android, child or listening playtest has been done. See
-> `ALPHA8_PROGRESS.md` for the exact remaining work.
+> **Godot Alpha 8.1 release candidate, 3 December 2026.** The
+> `godot-development` branch now has portable Windows data, explicit legacy
+> import, the hidden developer console, opening-first hub gating, hub audio and
+> collision lifecycle fixes, authored Mossy Puff and Star Tree models, and the
+> scaled-tree collision fix. The headless suite is **15 scripts, 0 failures**
+> (`slice`, `movement`, `collision`, `narration`, `progression`,
+> `voice_library`, `hub_lifecycle`, `narration_lifecycle`,
+> `developer_console`, `storage_paths`, `adventure` 140 checks, `quest`,
+> `quest_campaign` 133 checks, `parent_gate`). The release candidate is a
+> Windows-only developer preview with a portable ZIP, three current 1152×648
+> screenshots, checksums, credits, release notes, console instructions and save
+> instructions. No Windows hardware, gamepad, touch, child or listening
+> playtest has been done. See `ALPHA8_PROGRESS.md` for the exact remaining work.
 
 > **Godot Alpha 7 published, 3 December 2026.** `godot-alpha.7` points at
 > `7cd1b3c`. Workflow run `47035749659` passed prepare, windows-preview,

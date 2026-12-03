@@ -1,83 +1,162 @@
 # ALPHA8_PROGRESS
 
-## Current checkpoint / task
-Alpha 8.2 — authored Star Tree and Mossy Puff, opening-first hub, portable saves
-and developer tools. The Alpha 8 vertical slice is buildable on Windows and
-Android from this worktree.
+## Authority and reading order
+
+The Master Agent Pack in `agent_pack/starlight_agent_pack/` is the owner
+directive for the complete AA-quality game. Read, in order:
+
+1. `START_HERE.md`
+2. `MASTER_MISSION.md`
+3. `specs/01_ENGINEERING.md`
+4. `specs/02_GAME_DESIGN.md`
+5. `specs/03_ART_PIPELINE.md`
+6. `specs/04_TEST_RELEASE.md`
+7. `reference/GAME_REFERENCES.md`
+8. `reference/FREE_RESOURCES.md`
+9. `playtest/ISSUES.md` and the playtest images
+
+The pack is committed in this repository so a fresh agent can resume without
+the original ZIP. Preserve the complete campaign objective, simplified
+rendering, Windows-first delivery and internal Alpha 8 checkpoints. Do not
+repeat obsolete capability evaluations. Do not reset or discard useful work.
+
+## Current checkpoint
 
 - Branch: `godot-development`
-- Latest published baseline: `godot-alpha.7` (`7cd1b3c`)
-- Alpha 8 code checkpoint: `85a4582` (local only, not pushed)
-- Active task: visual and comprehension playtest on real hardware.
+- Published baseline before this checkpoint: `godot-alpha.7` (`7cd1b3c`)
+- Release candidate: `godot-alpha.8.1`, Windows-only developer preview
+- Safe code commit: `85a4582` (local Alpha 8 code checkpoint)
+- Documentation commit: `feefeb7`
+- Publication status: see the tag and workflow run recorded at the bottom of
+  this file after the release completes.
+- Active task: owner Windows hardware pass on the published ZIP, then the next
+  world-integrity and art pass.
 
-## Completed changes and evidence
-- **Opening-first hub.** `_set_opening_visibility` now hides the station,
-  market, workshop, garden, Sun Clock and grove trail until the three sunbeams
-  are collected, and `_set_hub_object_active` owns visibility, process mode,
-  collision layers and area monitoring. The meadow's own lessons use
-  `set_focus()` rather than being hidden, so the meadow still teaches.
-- **Portable saves.** `StoragePaths.prepare()` returns a status, creates the
-  portable `data/` profile and surfaces a written HUD warning instead of
-  silently falling back to `user://`. `adopt_legacy_once()` performs one explicit
-  one-time copy of the old save; `migrate_legacy()` is now only called on demand.
-  Tests cover a test root, A/B profiles, corrupt slots, hostile keys, relocation
-  and legacy import.
-- **Developer console.** Added `savepath`, `status`, `audio`, `audiostop`,
-  `audioreplay`, `quests`, `questreset`, `report` and the existing `inspect`,
-  `triggers` and `teleport` commands. `questreset` refuses outside the dev
-  profile; `report` writes diagnostics to the portable root.
-- **Authored models.** `godot/tools/build_mossy.py` and
-  `godot/tools/build_star_tree.py` are deterministic Blender scripts. They
-  produce `mossy_alpha8.glb` (1.33 × 1.03 × 1.25 m, seven materials) and
-  `star_tree_alpha8.glb` (18 canopy centres, 90 leaf lobes, lanterns, face and
-  root flare). `meadow.tscn` uses the new Mossy; `MeadowWorld` uses the new Star
-  Tree and keeps the existing glow, rune ring, canopy lights and save sockets.
-- **Collision fix.** `_add_tree_collision` and `_add_rock_collision` divide the
-  authored radius by the visual node scale, so a scaled tree no longer creates
-  an oversized invisible cylinder. `movement_smoke` now passes its jump,
-  landing and touch-jump checks (`Jump arc 1.12 m`).
-- **Lighting.** `RenderStyle` ambient fill and exposure are raised for the
-  authored models; the title, lesson and solved screenshots are in
-  `godot/docs/screenshots/alpha8/`.
+## Completed in this checkpoint
+
+### 8.1 Portable Windows data
+
+- Exported Windows uses the executable directory, never the current working
+  directory: `data/saves/{normal,dev}`, `data/settings`, `data/logs`,
+  `data/screenshots`, `data/cache`.
+- `StoragePaths.prepare()` returns a status; `Meadow` shows a grown-up warning
+  when the folder cannot be written instead of silently using `user://`.
+- Two extracted installs are independent. Moving the whole folder preserves
+  progress. Settings are per profile.
+- Old saves are **not auto-imported**. `legacyimport` in the developer console
+  explicitly copies compatible Alpha 7 `user://` saves into the normal portable
+  profile only when the target slot is empty. The Grown-ups corner still accepts
+  an SH1 beta code.
+- Tests cover test roots, A/B installs, relocation, read-only folders, corrupt
+  slots, hostile data, profile isolation and explicit legacy adoption.
+
+### 8.1 Developer console
+
+- Hidden from normal play; enabled by `--dev`, `--developer`, or
+  `data/developer.enabled`.
+- Opens with F10 or backtick/tilde. Uses a separate `dev` save. Opening releases
+  player input; closing restores mouse capture and gameplay.
+- Commands: `help`, `status`/`position`, `savepath`, `teleport`, `respawn`,
+  `noclip`, `collision`, `triggers`, `inspect`, `audio`, `audiostop`,
+  `audioreplay`, `legacyimport`, `quests`, `questreset`, `lighting`, `shadows`,
+  `fog`, `fps`, `screenshot`, `report`, `unlockall`, `newgame`, `reload`, `quit`.
+- `report` writes a local diagnostic file under the portable data root.
+- Full command reference: `godot/releases/DEVELOPER-CONSOLE.md`.
+
+### 8.2 World integrity and lifecycle
+
+- `_set_hub_object_active` now synchronises visibility, process mode,
+  `StaticBody3D` collision layers, `Area3D` monitoring/monitorable state and
+  audio players. Hiding a hub object stops its `AudioStreamPlayer` and
+  `AudioStreamPlayer3D` children.
+- Original collision layers are restored, not guessed. `ZapTarget` answer tiles
+  keep layer 2.
+- The opening-first meadow hides the station, market, workshop, garden, Sun
+  Clock and grove trail until the three sunbeams are gathered. Meadow lessons
+  remain active through `set_focus()`.
+- `_add_tree_collision` and `_add_rock_collision` divide the authored radius by
+  the visual node scale, fixing the oversized invisible tree collider and the
+  meadow jump regression.
+- Narration lifecycle logging and stale-cue cancellation remain covered by
+  `narration_lifecycle_smoke`.
+
+### 8.3 Initial art foundation
+
+- `mossy_alpha8.glb` and `star_tree_alpha8.glb` are committed project-authored
+  models with reproducible Blender scripts in `godot/tools/`.
+- Mossy is a softer, rounder companion; the Star Tree has a layered canopy,
+  lanterns, face, root flare and a warmer crown. Existing glow, rune ring,
+  canopy lights, save sockets and ending path are preserved.
+- The simple rendering default remains: no directional shadow, fog, glow or
+  screen adjustment in the normal view. Ambient fill and exposure are tuned for
+  the authored models.
+- Current screenshots: `godot/docs/screenshots/alpha8/{title,lesson,solved}.png`
+  at 1152×648. They are cloud software-rendered captures, not a quality verdict.
 
 ## Verification
-- Headless full suite, 14 scripts: **0 failures** —
-  `slice_smoke`, `movement_smoke`, `collision_smoke`, `narration_smoke`,
-  `progression_smoke`, `voice_library_smoke`, `hub_lifecycle_smoke`,
-  `narration_lifecycle_smoke`, `developer_console_smoke`,
-  `storage_paths_smoke`, `adventure_smoke` (140 checks), `quest_smoke`,
-  `quest_campaign_smoke` (133 checks) and `parent_gate_smoke`.
-- Windows x64 release export: **176 MB** executable, embedded resource pack
-  contains `world/adventure/content.json`, `star_tree_alpha8` and
-  `mossy_alpha8`; not run on Windows (no Wine in this container).
-- Android debug APK: **97 MB**, signed with the debug keystore; contains
-  `lib/arm64-v8a/libgodot_android.so`, imported new models and
-  `assets/world/adventure/content.json`; not installed on a device.
-- Xvfb + llvmpipe OpenGL screenshots: title, lesson and solved views saved at
-  1152×648. The render-mode slice reports seven input/audio checks that the
-  headless suite does not (ALSA is unavailable in the container); those are
-  environment failures, not new headless regressions.
 
-## Known defects / blockers
-- No Windows or Android hardware run; no child, listening or art playtest.
-- The meadow's first-person composition still has the title card covering part
-  of the Star Tree at 1280×720; a dedicated title camera or card shift is the
-  next visual pass.
-- The ground still reads flat in some island captures; the turquoise
-  stripes/ripples have not been isolated.
-- `voice_library_smoke` reports no summary line in this container but exits 0;
-  the reference suite is headless with the Dummy audio driver.
-- Blender 4.3.2 remains unavailable for live authoring; the scripts run only in
-  the preinstalled Blender 4.5.5 environment.
+- Headless full suite, 15 scripts, **0 failures**:
+  `slice`, `movement`, `collision`, `narration`, `progression`,
+  `voice_library`, `hub_lifecycle`, `narration_lifecycle`,
+  `developer_console`, `storage_paths`, `adventure` (140 checks),
+  `quest`, `quest_campaign` (133 checks) and `parent_gate`.
+- `hub_lifecycle_smoke` now also proves that hiding a hub object stops an audio
+  player, disables collision and areas, and restores the saved layer.
+- Windows x64 release export: native PE32+ executable, 176 MB, embedded GDPC
+  pack. The exported pack contains `world/adventure/content.json`,
+  `star_tree_alpha8` and `mossy_alpha8`.
+- The Windows-only release ZIP contains the executable, `START-HERE.txt`,
+  `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md` and `ASSET_CREDITS.md`.
+- The release workflow re-runs the smoke suite, exports Windows, runs the
+  adventure test against the exported pack, writes SHA-256 checksums, publishes
+  the prerelease, re-downloads every asset and verifies checksums, tag target,
+  archive contents and screenshot count.
+- Android is not built for this preview. The Android preset and optional CI job
+  remain in the repository.
 
-## Next exact action
-Run a Windows hardware pass on the exported ZIP: portable folder beside the EXE,
-moved folder, shortcut with unrelated CWD, read-only folder, two independent
-installs and a real gamepad/touch pass. Then judge the title composition and the
-opening-first hub at 1280×720 before changing more art.
+## Known defects and limits
 
-## Human validation still needed
-- Windows portable install, moved folder, read-only folder and two independent
-  installs.
-- Android install and touch/gamepad pass.
-- Actual child comprehension, listening pass and art judgement at 1280×720.
+- **No Windows hardware run, gamepad/touch test, child test or listening test.**
+  The build machine is Linux; a green export is not a Windows playtest.
+- The title card still covers part of the Star Tree at some 1280×720
+  compositions. A dedicated title camera or card shift is still required.
+- Some ground areas still read flat; the turquoise stripe/ripple cause is not
+  fully isolated. Follow the isolation procedure in the Master Pack.
+- Blender 4.3.2 segfaults headless here (`Segmentation fault`). The committed
+  GLBs are usable, but live mesh iteration needs Blender 4.5+ or another
+  reproducible mesh tool.
+- The five island adventures and character animation are not yet at the
+  Master Pack's complete-campaign or AA-quality bar.
+- Voice, music and mixing have not had a human listening pass.
+- Alpha 7 native saves require the explicit `legacyimport` step; there is no
+  automatic adoption.
+
+## Exact next production task
+
+1. Owner extracts the published Windows ZIP into a new writable folder, runs
+   the console checklist in `DEVELOPER-CONSOLE.md`, and records the exact hub
+   stuck point with `status`, `collision`, `triggers`, `inspect` and `report`.
+2. Fix that reproduced collider or trigger, then repeat the ordinary walking
+   route and the five island routes.
+3. Run the matching before/after screenshots at 1280×720 for the title, hub and
+   each island, then start the 8.3 world-composition and ground-art pass.
+4. Do not publish another release until the owner's playtest notes are
+   consolidated.
+
+## Commands
+
+```bash
+E=/workspace/tools/Godot_v4.7.2-stable_linux.x86_64
+$E --headless --path godot --audio-driver Dummy --script res://tests/hub_lifecycle_smoke.gd
+$E --headless --path godot --audio-driver Dummy --script res://tests/developer_console_smoke.gd
+$E --headless --path godot --audio-driver Dummy --script res://tests/storage_paths_smoke.gd
+$E --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.gd
+```
+
+## Release record
+
+- Tag: `godot-alpha.8.1` (publication pending in this release commit)
+- Release notes: `godot/releases/godot-alpha.8.1.md`
+- Publication workflow: `.github/workflows/godot-playtest.yml`
+- Actual workflow run, commit and checksum verification: append here when the
+  publication job completes.

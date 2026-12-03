@@ -58,9 +58,11 @@ build without opening the source tree.
   and may be redistributed with the release.
 - Alpha 7 adds composed per-island themes generated in `adventure_sound.gd` from
   project-authored note data. No third-party music recording is shipped.
-- The Alpha 4, Alpha 5, Alpha 6 and Alpha 7 screenshots in
-  `godot/docs/screenshots/` were captured from the project itself and may be
-  redistributed with the release.
+- Alpha 8 adds `mossy_alpha8.glb` and `star_tree_alpha8.glb`, project-authored
+  models for the Mossy Puff character and the Star Tree landmark. Their
+  reproducible Blender source scripts are in `godot/tools/`.
+- The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
+  captured from the project itself and may be redistributed with the release.
 
 ## Reporting a credit problem
 

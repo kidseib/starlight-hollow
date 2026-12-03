@@ -1,0 +1,59 @@
+STARLIGHT HOLLOW - GODOT ALPHA 8.1 DEVELOPER PREVIEW
+====================================================
+
+Windows x64 only. This is a prerelease for grown-up testing, not the finished
+game.
+
+1. Extract this ZIP to a writable folder.
+2. Run StarlightHollow.exe.
+3. The game creates a data folder beside the executable. Keep the folder
+   together when moving the game to another drive.
+
+No installer, account, network connection or purchase is needed. Windows may
+show a SmartScreen warning because this preview is unsigned.
+
+SAVES
+-----
+Progress: data/saves/normal/starlight-hollow-adventure-0.json
+Settings: data/settings/normal.cfg
+Logs:     data/logs/
+Shots:    data/screenshots/
+Cache:    data/cache/
+
+Each extracted folder has independent progress. Moving the whole folder keeps
+progress. A read-only folder shows a warning instead of silently saving to a
+shared location.
+
+DEVELOPER MODE
+--------------
+Developer mode is hidden from normal play and uses a separate dev save.
+
+Turn it on in either way:
+  - launch StarlightHollow.exe --dev
+  - create an empty file named developer.enabled inside the data folder
+
+Then press F10 or the backtick/tilde key (`). Type "help" for commands.
+Closing the console restores the mouse and gameplay. See DEVELOPER-CONSOLE.md
+for the command reference.
+
+IMPORT AN ALPHA 7 SAVE
+----------------------
+Alpha 7 native saves are not imported automatically. To copy one explicitly:
+
+1. Launch in developer mode.
+2. Open the console and type: legacyimport
+3. Quit, then launch normally. The imported save is in the normal profile.
+
+The Grown-ups corner also accepts an SH1 progress code from the earlier
+JavaScript beta. See PORTABLE-SAVES.md for details.
+
+KNOWN LIMITS
+------------
+- Not run on Windows hardware by the build machine; please report what happens.
+- No child, gamepad or touch playtest is included in this preview.
+- Some ground and title-composition art is still being refined.
+- Android and Linux builds are not part of this preview.
+- This is Alpha 8.1. It is not the final art, animation or audio pass.
+
+Credits are in ASSET_CREDITS.md. Release notes and checksums are attached to
+the GitHub prerelease.

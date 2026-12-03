@@ -71,7 +71,6 @@ func _ready() -> void:
 	if save_base.is_empty():
 		save_base = StoragePaths.save_base(profile)
 	var storage_error := StoragePaths.prepare(profile)
-	StoragePaths.adopt_legacy_once(profile)
 	progress = AdventureSave.new(catalog, save_base)
 	progress.profile = profile
 	if storage_error != OK:
@@ -686,6 +685,11 @@ func _set_hub_object_active(object: Node, active: bool) -> void:
 		var state: Array = hub_area_state.get(area, [true, true])
 		area.set_deferred("monitoring", state[0] if active else false)
 		area.set_deferred("monitorable", state[1] if active else false)
+	if not active:
+		for player: AudioStreamPlayer in object.find_children("*", "AudioStreamPlayer", true, false):
+			player.stop()
+		for player3d: AudioStreamPlayer3D in object.find_children("*", "AudioStreamPlayer3D", true, false):
+			player3d.stop()
 
 
 func _set_opening_visibility() -> void:

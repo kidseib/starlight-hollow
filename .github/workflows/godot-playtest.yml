@@ -7,6 +7,10 @@ on:
         description: 'Publish the version in godot/VERSION as a prerelease'
         type: boolean
         default: false
+      android:
+        description: 'Also build the optional Android APK'
+        type: boolean
+        default: false
   push:
     branches: [godot-development]
     paths:
@@ -48,8 +52,8 @@ jobs:
         run: |
           set -euo pipefail
           tag="$(tr -d '[:space:]' < godot/VERSION)"
-          if [[ ! "$tag" =~ ^godot-alpha\.[0-9]+$ ]]; then
-            echo "::error::godot/VERSION must contain godot-alpha.N; got '$tag'"
+          if [[ ! "$tag" =~ ^godot-alpha\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::godot/VERSION must contain godot-alpha.N or godot-alpha.N.N; got '$tag'"
             exit 1
           fi
           publish=false
@@ -118,6 +122,11 @@ jobs:
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.gd
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/quest_smoke.gd
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/quest_campaign_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/hub_lifecycle_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/narration_lifecycle_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/developer_console_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/storage_paths_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/parent_gate_smoke.gd
           mkdir -p godot/build/windows
           "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe
           file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'
@@ -137,6 +146,7 @@ jobs:
           retention-days: 30
 
   android-preview:
+    if: github.event_name == 'workflow_dispatch' && inputs.android == 'true'
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -196,7 +206,7 @@ jobs:
 
   adventure-alpha-release:
     if: needs.prepare.outputs.publish == 'true'
-    needs: [prepare, windows-preview, android-preview]
+    needs: [prepare, windows-preview]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -212,10 +222,6 @@ jobs:
         with:
           name: Starlight-Hollow-Godot-Windows-x64
           path: build/windows
-      - uses: actions/download-artifact@v4
-        with:
-          name: Starlight-Hollow-Godot-Android-arm64
-          path: build/android
       - name: Download the Godot engine for pack verification
         shell: bash
         run: |
@@ -229,30 +235,35 @@ jobs:
         run: |
           set -euo pipefail
           test -s build/windows/StarlightHollow.exe
-          test -s build/android/StarlightHollow.apk
+          test -s godot/releases/START-HERE.txt
+          test -s godot/releases/DEVELOPER-CONSOLE.md
+          test -s godot/releases/PORTABLE-SAVES.md
           python - <<'PY'
-          import os, zipfile
           from pathlib import Path
           exe = Path("build/windows/StarlightHollow.exe").read_bytes()
           assert exe[:2] == b"MZ"
           assert exe.find(b"GDPC") > 0, "Windows pack is not embedded"
-          with zipfile.ZipFile("build/android/StarlightHollow.apk") as z:
-            names = z.namelist()
-          assert "lib/arm64-v8a/libgodot_android.so" in names, "APK is not arm64"
           PY
           mkdir -p build/release/screenshots
-          zip -j "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip" build/windows/StarlightHollow.exe
+          cp godot/releases/START-HERE.txt build/release/START-HERE.txt
+          cp godot/releases/DEVELOPER-CONSOLE.md build/release/DEVELOPER-CONSOLE.md
+          cp godot/releases/PORTABLE-SAVES.md build/release/PORTABLE-SAVES.md
+          cp godot/ASSET_CREDITS.md build/release/ASSET_CREDITS.md
+          zip -j "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip" \
+            build/windows/StarlightHollow.exe \
+            build/release/START-HERE.txt \
+            build/release/DEVELOPER-CONSOLE.md \
+            build/release/PORTABLE-SAVES.md \
+            build/release/ASSET_CREDITS.md
           unzip -t "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip"
-          cp build/android/StarlightHollow.apk "build/release/Starlight-Hollow-${RELEASE_TAG}-Android-arm64.apk"
-          cp godot/docs/screenshots/alpha7/*.png build/release/screenshots/
+          cp godot/docs/screenshots/alpha8/*.png build/release/screenshots/
           (cd build/release/screenshots && zip -q -r "../Starlight-Hollow-${RELEASE_TAG}-Screenshots.zip" .)
-          for f in godot/docs/screenshots/alpha7/*.png; do
+          for f in godot/docs/screenshots/alpha8/*.png; do
             cp "$f" "build/release/$(basename "$f" .png)-${RELEASE_TAG}.png"
           done
-          cp godot/ASSET_CREDITS.md build/release/ASSET_CREDITS.md
           "$ALPHA_ENGINE" --headless --fixed-fps 60 --main-pack "$PWD/build/windows/StarlightHollow.exe" \
             --script "$PWD/godot/tests/adventure_smoke.gd"
-          (cd build/release && sha256sum *.zip *.apk *.png ASSET_CREDITS.md > SHA256SUMS.txt)
+          (cd build/release && sha256sum *.zip *.png ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md > SHA256SUMS.txt)
       - name: Build release notes
         shell: bash
         run: |
@@ -265,7 +276,7 @@ jobs:
             echo "## Release assets and checksums"
             echo
             echo '```'
-            (cd build/release && sha256sum *.zip *.apk *.png ASSET_CREDITS.md)
+            (cd build/release && sha256sum *.zip *.png ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md)
             echo '```'
             echo
             echo "- Commit: \`${GITHUB_SHA}\`"
@@ -277,8 +288,7 @@ jobs:
         shell: bash
         run: |
           gh release create "$RELEASE_TAG" \
-            build/release/*.zip build/release/*.apk build/release/*.png \
-            build/release/ASSET_CREDITS.md build/release/SHA256SUMS.txt \
+            build/release/*.zip build/release/*.png build/release/*.md build/release/*.txt \
             --target "$GITHUB_SHA" --prerelease --latest=false \
             --title "Starlight Hollow — Godot Adventure ${RELEASE_TAG}" \
             --notes-file "$RUNNER_TEMP/release-notes.md"
@@ -299,19 +309,22 @@ jobs:
           mkdir -p "$RUNNER_TEMP/verify"
           gh release download "$tag" --dir "$RUNNER_TEMP/verify" --clobber
           (cd "$RUNNER_TEMP/verify" && sha256sum -c SHA256SUMS.txt)
-          test "$(find "$RUNNER_TEMP/verify" -maxdepth 1 -name '*.png' | wc -l)" -eq 13
-          test -s "$RUNNER_TEMP/verify/ASSET_CREDITS.md"
+          test "$(find "$RUNNER_TEMP/verify" -maxdepth 1 -name '*.png' | wc -l)" -eq 3
+          for doc in ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md; do
+            test -s "$RUNNER_TEMP/verify/$doc"
+          done
           python - <<'PY'
-          import glob, zipfile
+          import os, zipfile
           from pathlib import Path
-          root = Path(__import__("os").environ["RUNNER_TEMP"]) / "verify"
+          root = Path(os.environ["RUNNER_TEMP"]) / "verify"
           win = next(root.glob("*Windows-x64.zip"))
+          expected = {
+            "StarlightHollow.exe", "START-HERE.txt", "DEVELOPER-CONSOLE.md",
+            "PORTABLE-SAVES.md", "ASSET_CREDITS.md",
+          }
           with zipfile.ZipFile(win) as z:
-            assert z.namelist() == ["StarlightHollow.exe"]
-          apk = next(root.glob("*Android-arm64.apk"))
-          with zipfile.ZipFile(apk) as z:
-            assert "lib/arm64-v8a/libgodot_android.so" in z.namelist()
+            assert set(z.namelist()) == expected, z.namelist()
           shots = next(root.glob("*Screenshots.zip"))
           with zipfile.ZipFile(shots) as z:
-            assert len([n for n in z.namelist() if n.endswith(".png")]) == 13
+            assert len([n for n in z.namelist() if n.endswith(".png")]) == 3
           PY

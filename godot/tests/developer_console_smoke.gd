@@ -26,6 +26,7 @@ func _run() -> void:
     _check(not game.explorer.active, "Opening the console releases gameplay input")
     console._run("help")
     _check(console.output.text.contains("teleport"), "Help lists teleport")
+    _check(console.output.text.contains("legacyimport"), "Help lists legacy import")
     console._run("status")
     _check(console.output.text.contains("profile=dev"), "Status reports the developer profile")
 
@@ -52,6 +53,8 @@ func _run() -> void:
     _check(console.output.text.contains("No narration events") or console.output.text.contains("playing"), "Audio history is readable")
     console._run("audioreplay")
     _check(console.output.text.contains("Replaying") or console.output.text.contains("No valid"), "Audio replay is safe")
+    console._run("legacyimport")
+    _check(console.output.text.contains("No legacy save") or console.output.text.contains("Imported"), "Legacy import is explicit and safe")
 
     console._run("triggers")
     _check(is_instance_valid(console.overlay), "Trigger overlay can be shown")

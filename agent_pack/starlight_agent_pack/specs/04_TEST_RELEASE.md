@@ -1,0 +1,31 @@
+# Test and release strategy | Windows first
+## Internal checkpoints
+8.1 portable save service + developer tools; 8.2 world/trigger integrity; 8.3 actual art pipeline, simple rendering, entire world; 8.4 complete campaign/gameplay/characters/audio; 8.5 integrated Windows playtest. Commit/push each validated slice of work, not each minor edit. No obligation to publish five separate releases. Use concise evidence. Don't spend 80% of time on tests or builds; don't skip critical checks either. Focused suite while editing, integration suite at checkpoint, full suite before prerelease. Existing CI handles cloud Linux Godot, Windows export, optional secondary builds. Preserve workflow version-aware behavior and checksums.
+
+## Regression matrix
+| Domain | Essential acceptance/evidence |
+|---|---|
+| Portable Windows | Two install roots independent, relocation, different CWD, explicit migration, read-only error, corrupt saves recovery, settings independent; test native Windows when owner available |
+| Dev mode | Launch flag enables backtick/panel in exported preview, normal mode inaccessible, input/mouse restored, commands validated, isolated profile, reports saved locally |
+| Collisions | Reproduce owner stuck location; inspect exact shape; walking routes in all zones; hidden/obsolete object collider disabled, intended solids still block, no off-island geometry, safe respawn |
+| Triggers/audio | Inactive objects cannot narrate; no duplicate signals; stale queue cancels at stage/zone transition; valid active cues spoken and captioned, settings/ducking work |
+| Rendering | Assert runtime defaults (shadow/fog/glow/adjustment off) across zones, audit overrides, matched views, ground near/oblique/distant no distracting stripes, colors readable |
+| Art | Neutral asset review, import scale/origin, animation and collision, source+license, consistent kit, handcrafted routes and landmarks, no crude hero placeholders accepted as final |
+| Gameplay | Real player input through movement, jump, camera, aim, carry/place, five quests, all Starberries, ending, postgame, reload, wrong inputs forgiving; no synthetic direct-state-only proof |
+| Accessibility | Speech/pictures for all goals, caption contrast, reduced motion, no timers/punishment, controller and touch mappings preserved, menu focus |
+| Performance | Profile real hardware if possible; cloud test reports renderer and frame timings without extrapolation, no regressions from excessive draw calls/mesh density |
+| Packaging | Windows ZIP extracts/runs with embedded PCK, no dev docs/test/tool/source/ref screenshots packed, debug feature retained in alpha, SHA256 verified on downloaded release, tag correct |
+
+Baseline reported Alpha 7 tests: slice 20, movement 12, collision 103, voice 5, narration 6, opening 22, progression 18, art 35, moving targets 6, music 9, adventure 140, cinematic 9, quest 58, quest_campaign 133. These are historical evidence, not a demand for more counts; update only meaningful coverage and don't weaken tests. Re-run relevant tests with actual Godot version. Keep actual test path and timeout from existing workflow. Full integration may need fixed FPS and sufficient time. Test automation only proves behavior exercised. Prefer physics/input simulation for gameplay. Use an independent new game and old imported save in manual review. Capture screenshots from normal play with HUD plus clean visual views. Save pose metadata, zone, version, flags, renderer and timestamp. Compare before/after same camera angle. Use actual issue repro, not screenshots alone.
+
+## CI / release mechanics
+Existing `.github/workflows/godot-playtest.yml`, `godot/VERSION` and `godot/releases/<tag>.md` use version-aware publish trigger; inspect current implementation before edits. Default branch development pushes should run focused/appropriate Windows validation, not automatically publish. Optional Android/Linux inputs with conditional jobs/dependencies; ensure skipped secondary job does not block Windows-only release. Keep export presets and shared input/compatibility. Do not spend time on local Android SDK. Avoid replacing working CI. Pin actual Godot version/template. Use release marker/manual dispatch per workflow once ready, version uniqueness and release notes. Preserve no-force-push rule.
+
+Release: portable Windows ZIP with EXE and only required runtime files, no global data. Optional README/developer launch instructions beside EXE or attached separately; empty data folder or first-launch creation. Include credits, SHA256SUMS, representative screenshots, release notes and known limitations. Do not include third-party reference game screenshots or this brief in runtime. Check pack excludes `tests/`, `docs/`, `tools/`, `releases/`, `build/`, source art, old reference packs; ensure required runtime developer overlay still included for alpha. Verify tag/commit, CI jobs, asset downloads and checksum, inspect archive/PE/PCK. Running Godot on Linux with embedded PCK is not running native Windows EXE; document difference. Windows unsigned status if applicable. If workflow currently expects Android artifact, update release condition for optional build without faking an APK. No latest-stable promotion. Stop at actual consolidated human playtest boundary; report what's materially different and what is not finished.
+
+## Owner test checklist for release
+1. Extract A and B into new writable folders. A starts fresh, play briefly, change volume; B fresh. Move A, verify progress. Import old save explicitly if desired. Confirm save path and log folder.
+2. Launch dev mode, open backtick console; teleport hub and each island, collision overlay, inspect stuck point, audio history, reset test quest, export report. Normal save unchanged.
+3. Walk hub normal path, tree, bridge, stations; confirm no hidden barriers/stale speech. Try controller if available.
+4. Complete or revisit five adventures, test wrong order/hints/restore. Listen to music/voice, observe characters and rewards. Confirm lighting actually simple, art not washed out, ground artifact gone.
+5. Score art, movement, interactions, characters, sound, direction, exploration, variety, progression and enjoyment. Record exact coords/screenshots/report for defects. Child playtest voluntary and supervised as appropriate; no false claims of user research.

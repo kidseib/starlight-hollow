@@ -6,10 +6,16 @@ the last agent left), `docs/BACKLOG.md` (what to do next) and
 
 **Active native Godot track (Alpha 8):** the owner directive in
 `agent_pack/starlight_agent_pack/MASTER_MISSION.md` supersedes historical
-evaluation notes. Read `ALPHA8_PROGRESS.md` after this file. The working branch
-is `godot-development`; Windows is the routine player build. Preserve the
-current worktree, commit validated milestones, and never reset or stash useful
-work merely to make a clean tree. See §13 for the permanent Alpha 8 rules.
+evaluation notes. Read it in this order: `START_HERE.md`, `MASTER_MISSION.md`,
+`specs/01_ENGINEERING.md`, `specs/02_GAME_DESIGN.md`,
+`specs/03_ART_PIPELINE.md`, `specs/04_TEST_RELEASE.md`,
+`reference/GAME_REFERENCES.md`, `reference/FREE_RESOURCES.md`, then
+`playtest/ISSUES.md`. The pack is authoritative for the complete AA-quality
+game, simplified rendering, Windows-first delivery and internal Alpha 8
+checkpoints. Read `ALPHA8_PROGRESS.md` after this file. The working branch is
+`godot-development`; Windows is the routine player build. Preserve the current
+worktree, commit validated milestones, and never reset or stash useful work
+merely to make a clean tree. See §13 for the permanent Alpha 8 rules.
 
 ---
 
@@ -325,8 +331,10 @@ This section is permanent for the native Godot track. It supplements, and does
 not erase, the existing web-track rules above.
 
 - **Authority.** `agent_pack/starlight_agent_pack/START_HERE.md` and
-  `MASTER_MISSION.md` are the current owner directive. Do not repeat obsolete
-  capability evaluations or ask for development permission already granted.
+  `MASTER_MISSION.md`, followed by its `specs/` and `reference/` files, are the
+  current owner directive. Do not repeat obsolete capability evaluations or ask
+  for development permission already granted. The pack is committed in this
+  repository so a fresh agent can resume without the original ZIP.
 - **Recovery.** `ALPHA8_PROGRESS.md` is the live checkpoint: branch, safe commit,
   active task, validation, known limits and next command. Update it at every
   milestone and after any interruption.
@@ -370,7 +378,11 @@ not erase, the existing web-track rules above.
   tests or software-rendered screenshots.
 - **Release.** Publish only consolidated, meaningful prereleases through the
   existing version-aware workflow. No force-push, no main merge, no separate
-  public releases for every sub-milestone. Tags are immutable.
+  public releases for every sub-milestone. Tags are immutable. The owner
+  explicitly authorised `godot-alpha.8.1` as a Windows-only developer preview
+  for testing portable storage, developer tools, lifecycle fixes and the first
+  authored models; that is the current published checkpoint, not a claim that
+  Alpha 8 is complete.
 
 ### Current Godot commands
 

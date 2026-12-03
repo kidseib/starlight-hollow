@@ -19,6 +19,16 @@ func _run() -> void:
     await _frames(8)
     _check(_active_bodies(game.station) == 0 and _active_bodies(game.market) == 0,
         "Opening-gated hub objects start without invisible collision")
+    var hub_audio := AudioStreamPlayer.new()
+    hub_audio.stream = load("res://assets/adventure_voice/station-prompt-a8b44dc8.ogg")
+    game.station.add_child(hub_audio)
+    hub_audio.play()
+    game._set_hub_object_active(game.station, false)
+    await _frames(2)
+    _check(not hub_audio.playing, "Hiding a hub object stops its audio player")
+    hub_audio.queue_free()
+    game._set_hub_object_active(game.station, true)
+    await _frames(2)
     for beam: Dictionary in game.catalog.zones["meadow"].opening.sunbeams:
         game.progress.discoveries[beam.id] = true
     game._set_opening_visibility()

@@ -14,10 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+## Godot Alpha 8.1 — 3 December 2026
+
 - The Star Tree and Mossy Puff have new hand-built shapes, with a softer Mossy and a warmer, rounder tree crown.
 - Answer stones stay targetable after travelling away from the meadow and coming home.
 - Windows installs keep their own settings and progress beside the game, so separate folders no longer share a save.
 - A developer console can be enabled for playtests without exposing it to children.
+- The hub waits for the three meadow sunbeams before the station, market, workshop, garden, Sun Clock and grove trail appear.
+- Hidden hub objects stop their collision, triggers, processing and audio together, and return correctly when the meadow comes back.
+- The meadow jump works again after a scaled-tree collision fix.
 
 ## Godot Alpha 7 — 3 December 2026
 

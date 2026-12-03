@@ -21,6 +21,7 @@ const HELP := """Commands:
   quests               Quest progress
   questreset ID        Dev profile: reset one quest and its items
   audioreplay          Replay the last valid narration cue
+  legacyimport         Copy an Alpha 7 user:// save into the normal profile
   lighting default     Restore the simple default lighting
   report               Write a local diagnostic report
   unlockall            Dev profile: mark stations and stars complete
@@ -192,6 +193,8 @@ func _run(command: String) -> void:
             _quest_reset(parts)
         "audioreplay":
             _audio_replay()
+        "legacyimport":
+            _legacy_import()
         "lighting":
             _lighting(parts)
         "report":
@@ -371,6 +374,17 @@ func _quest_reset(parts: PackedStringArray) -> void:
         game.progress.quest_items.erase(item.id)
     game.progress.write()
     _print("Reset quest %s in the dev profile." % id)
+
+
+func _legacy_import() -> void:
+    if game.profile != "dev":
+        _print("Refused: legacyimport is only available in the developer profile.")
+        return
+    var copied := StoragePaths.migrate_legacy("normal")
+    if copied > 0:
+        _print("Imported %d legacy file(s) into the normal profile. Restart without developer mode." % copied)
+    else:
+        _print("No legacy save found in Godot user:// storage. Nothing was changed.")
 
 
 func _audio_replay() -> void:
