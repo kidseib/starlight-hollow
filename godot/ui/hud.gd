@@ -216,6 +216,8 @@ func say(line: String, duration: float) -> void:
 func _draw() -> void:
 	if not is_instance_valid(explorer) or not explorer.active:
 		return
+	if is_instance_valid(start_card) and start_card.visible:
+		return
 	var center := size * 0.5
 	var ink := Color("#25273e")
 	var cream := Color("#fff2d2")

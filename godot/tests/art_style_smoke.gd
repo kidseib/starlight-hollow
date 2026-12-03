@@ -27,7 +27,9 @@ func _run() -> void:
                 _check(environment.fog_density <= 0.0010, zone + " keeps fog light")
                 var shadows: Array = game.island.find_children("ContactShadow", "MeshInstance3D", true, false)
                 _check(shadows.size() > 0, zone + " has a contact shadow")
-                _check(environment.tonemap_exposure <= 1.01, zone + " uses the shared exposure baseline")
+                _check(is_equal_approx(environment.tonemap_exposure, RenderStyle.EXPOSURE),
+                        zone + " uses the shared exposure baseline")
+                _check(RenderStyle.EXPOSURE <= 1.05, "The shared exposure stays near neutral")
         await _stop()
         print("Art style smoke: %d failure(s)" % errors)
         quit(1 if errors else 0)

@@ -455,12 +455,12 @@ func _physics_process(delta: float) -> void:
 			sky_writer.approach()
 	var nearby := island.nearest_lesson(explorer.position)
 	var shopping := island.id == "meadow" and market.quote >= 0
-	if nearby and not shopping:
+	if nearby and not shopping and nearby.is_visible_in_tree():
 		nearby.help_after = progress.help_after(nearby.definition.get("study", ""))
 		nearby.approach()
 	if island.id == "meadow":
 		sun_clock.tick(delta)
-		if explorer.position.distance_to(sun_clock.position) < 7.5:
+		if explorer.position.distance_to(sun_clock.position) < 7.5 and sun_clock.is_visible_in_tree():
 			sun_clock.approach()
 		if progress.opening_ready() and explorer.position.distance_to(station.position) < 7.2:
 			opening_step = -1

@@ -20,6 +20,13 @@ func _run() -> void:
 	await _frames(4)
 	game._enter()
 	await _frames(4)
+	# The Alpha 8 hub hides the lesson station until the opening sunbeams are
+	# gathered; walk that real gate before auditing sign facing.
+	game.opening.rescue_ready = true
+	for beam: String in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
+		game.opening.collect(beam)
+	game._set_opening_visibility()
+	await _frames(8)
 
 	await _check_station(game.station, "Shape sign")
 	var lesson: LessonStation = game.island.lessons[0]

@@ -166,17 +166,17 @@ func _build_flowers() -> void:
 	var heads := MultiMesh.new()
 	heads.transform_format = MultiMesh.TRANSFORM_3D
 	heads.use_colors = true
-	heads.mesh = _flower_head_mesh()
+	heads.mesh = _flower_mesh()
 	heads.instance_count = 1200
 	var placed := 0
 	for i in 720:
 		var at := _spot(30.0, 3.6)
 		if at == Vector3(INF, INF, INF):
 			continue
-		var scale := rng.randf_range(1.2, 1.7)
+		var scale := rng.randf_range(0.9, 1.3)
 		var yaw := rng.randf_range(0, TAU)
 		stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
-		heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale * 0.72, scale)), at + Vector3.UP * 0.33 * scale))
+		heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
 		var petal_palette := [Color("#fff2c7"), Color("#ffb7cf"), Color("#cbb6ff"), Color("#ffd28b"), Color("#b9e7ff")]
 		heads.set_instance_color(placed, petal_palette[rng.randi_range(0, petal_palette.size() - 1)])
 		placed += 1
@@ -193,10 +193,10 @@ func _build_flowers() -> void:
 			if y == INF:
 				continue
 			var at := Vector3(x, y, z)
-			var scale := rng.randf_range(1.8, 2.6)
+			var scale := rng.randf_range(1.15, 1.6)
 			var yaw := rng.randf_range(0, TAU)
 			stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
-			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale * 0.72, scale)), at + Vector3.UP * 0.33 * scale))
+			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
 			var petal_palette := [Color("#fff2c7"), Color("#ffb7cf"), Color("#cbb6ff"), Color("#ffd28b"), Color("#b9e7ff"), Color("#ff9fb2")]
 			heads.set_instance_color(placed, petal_palette[rng.randi_range(0, petal_palette.size() - 1)])
 			placed += 1
@@ -217,10 +217,10 @@ func _build_flowers() -> void:
 			if sy == INF:
 				continue
 			var at := Vector3(x, sy, z)
-			var scale := rng.randf_range(1.8, 2.4)
+			var scale := rng.randf_range(1.25, 1.7)
 			var yaw := rng.randf_range(0, TAU)
 			stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
-			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale * 0.72, scale)), at + Vector3.UP * 0.33 * scale))
+			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
 			var hero_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
 			heads.set_instance_color(placed, hero_palette[rng.randi_range(0, hero_palette.size() - 1)])
 			placed += 1
@@ -240,10 +240,10 @@ func _build_flowers() -> void:
 				if sy == INF:
 					continue
 				var at := Vector3(x, sy, z)
-				var scale := rng.randf_range(1.4, 2.0)
+				var scale := rng.randf_range(1.0, 1.4)
 				var yaw := rng.randf_range(0, TAU)
 				stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
-				heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale * 0.72, scale)), at + Vector3.UP * 0.33 * scale))
+				heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
 				var station_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
 				heads.set_instance_color(placed, station_palette[rng.randi_range(0, station_palette.size() - 1)])
 				placed += 1
@@ -261,29 +261,27 @@ func _build_flowers() -> void:
 	add_child(head_node)
 
 
-func _flower_head_mesh() -> SphereMesh:
-	var head := SphereMesh.new()
-	head.radius = 0.16
-	head.height = 0.22
-	head.radial_segments = 10
-	head.rings = 5
-	return head
-
-
 func _flower_mesh() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for petal in 5:
 		var angle := TAU * petal / 5.0
-		var direction := Vector3(cos(angle), 0, sin(angle))
-		var side := Vector3(-sin(angle), 0, cos(angle)) * 0.055
-		var center := direction * 0.085 + Vector3.UP * 0.33
-		tool.set_color(Color.WHITE)
-		tool.add_vertex(center - side + direction * 0.035)
-		tool.set_color(Color.WHITE)
-		tool.add_vertex(center + side + direction * 0.035)
-		tool.set_color(Color.WHITE)
-		tool.add_vertex(center + direction * 0.13)
+		var direction := Vector3(cos(angle), 0.0, sin(angle))
+		var side := Vector3(-sin(angle), 0.0, cos(angle))
+		var root := direction * 0.018
+		var left := root + side * 0.050 + direction * 0.035
+		var right := root - side * 0.050 + direction * 0.035
+		var tip := direction * 0.108 + Vector3.UP * 0.014
+		for vertex in [root, left, tip, root, tip, right]:
+			tool.set_color(Color.WHITE)
+			tool.add_vertex(vertex)
+	var heart := Vector3.UP * 0.006
+	for step in 6:
+		var a := TAU * step / 6.0
+		var b := TAU * (step + 1) / 6.0
+		for vertex in [heart, Vector3(cos(b) * 0.026, 0.006, sin(b) * 0.026), Vector3(cos(a) * 0.026, 0.006, sin(a) * 0.026)]:
+			tool.set_color(Color("#ffd76a"))
+			tool.add_vertex(vertex)
 	tool.generate_normals()
 	return tool.commit()
 
@@ -511,15 +509,16 @@ func _build_horizon() -> void:
 	multi.mesh = mesh
 	multi.instance_count = 26
 	var placed := 0
-	var base := AdventureContent.color(int(definition.palette.leaf)).darkened(0.30)
-	for i in 16:
-		var angle := TAU * i / 26.0 + rng.randf_range(-0.08, 0.08)
-		var distance := rng.randf_range(56.0, 82.0)
-		var at := Vector3(cos(angle) * distance, rng.randf_range(-10.0, -2.0), sin(angle) * distance)
-		var scale := rng.randf_range(7.0, 15.0)
+	var base := AdventureContent.color(int(definition.palette.leaf)).lerp(
+		AdventureContent.color(int(definition.palette.skyBottom)), 0.42)
+	for i in 20:
+		var angle := TAU * i / 20.0 + rng.randf_range(-0.06, 0.06)
+		var distance := rng.randf_range(52.0, 80.0)
+		var at := Vector3(cos(angle) * distance, rng.randf_range(-11.0, -3.0), sin(angle) * distance)
+		var scale := rng.randf_range(8.0, 16.0)
 		multi.set_instance_transform(placed, Transform3D(
-			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(3.5, 8.0), scale * 0.8)), at))
-		multi.set_instance_color(placed, base.lerp(AdventureContent.color(int(definition.palette.grassB)), rng.randf_range(0.0, 0.55)))
+			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(4.0, 8.5), scale * 0.8)), at))
+		multi.set_instance_color(placed, base.lerp(AdventureContent.color(int(definition.palette.grassB)), rng.randf_range(0.0, 0.35)))
 		placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
@@ -544,20 +543,20 @@ func _build_clouds() -> void:
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
 	multi.mesh = mesh
-	multi.instance_count = 48
+	multi.instance_count = 56
 	var placed := 0
-	var shade := Color("#f1e3c8")
-	for i in 16:
+	var shade := Color("#fffdf6")
+	for i in 14:
 		var angle := rng.randf_range(0, TAU)
-		var distance := rng.randf_range(60.0, 82.0)
-		var at := Vector3(cos(angle) * distance, rng.randf_range(21.0, 32.0), sin(angle) * distance)
-		var width := rng.randf_range(2.8, 4.8)
+		var distance := rng.randf_range(62.0, 88.0)
+		var at := Vector3(cos(angle) * distance, rng.randf_range(23.0, 34.0), sin(angle) * distance)
+		var width := rng.randf_range(2.6, 4.2)
 		var yaw := rng.randf_range(0, TAU)
-		for lobe in 3:
-			var offset := Vector3(cos(yaw + lobe * 2.1) * width * 0.45, 0.0, sin(yaw + lobe * 2.1) * width * 0.35)
+		for lobe in 4:
+			var offset := Vector3(cos(yaw + lobe * 1.7) * width * 0.42, rng.randf_range(-0.3, 0.35), sin(yaw + lobe * 1.7) * width * 0.32)
 			multi.set_instance_transform(placed, Transform3D(
-				Basis(Vector3.UP, yaw).scaled(Vector3(width * (0.75 if lobe else 1.0), rng.randf_range(0.65, 1.15), width * 0.62)), at + offset))
-			multi.set_instance_color(placed, shade.lerp(AdventureContent.color(int(definition.palette.skyBottom)), rng.randf_range(0.0, 0.18)))
+				Basis(Vector3.UP, yaw).scaled(Vector3(width * (0.8 if lobe else 1.0), width * rng.randf_range(0.5, 0.72), width * 0.8)), at + offset))
+			multi.set_instance_color(placed, shade.lerp(AdventureContent.color(int(definition.palette.skyBottom)), rng.randf_range(0.02, 0.10)))
 			placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()

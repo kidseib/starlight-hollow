@@ -23,3 +23,9 @@ desktop/START-HERE.generated.txt
 
 # Local voice-baking scratch. Never part of the game.
 .voice-cache/
+
+# Agent working memory (local only).
+.openhands/
+
+# Godot editor import caches for doc screenshots.
+godot/docs/screenshots/**/*.import

@@ -1,0 +1,128 @@
+# Playthrough A: a fresh player follows the intended adventure using normal
+# movement, look, jump and zap input. Starts from a clean isolated save.
+extends "res://tools/qa/qa_base.gd"
+
+
+func _ground_at(x: float, z: float) -> Vector3:
+	return Vector3(x, game.world.height_at(x, z), z)
+
+
+func _scenario() -> void:
+	await _skip_cinematic()
+	await _frames(10)
+	_note("spawn at %s facing %.2f" % [explorer.global_position, explorer.rotation.y])
+	_check(explorer.active, "Explorer becomes active after the opening cinematic")
+	_check(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "Mouse is captured for looking")
+	_capture("A00-spawn")
+
+	# Walk with real W input toward the tangled vines.
+	var tangle := _ground_at(-7.8, 15.2)
+	var arrived := await _walk_to(tangle, 3.0, 40.0)
+	_check(arrived, "Walked from the spawn to Mossy's tangled vines")
+	_note("at vines: %s" % explorer.global_position)
+	_capture("A01-vines")
+
+	# Switch to the Leafwhisk and hold zap to tickle the vines free.
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(3)
+	_check(explorer.using_whisk, "Q switches to the Leafwhisk")
+	if not game.opening.tangles.is_empty():
+		await _turn_to(game.opening.tangles[0].global_position, 0.15)
+	_key(KEY_E, true)
+	await _frames(300)
+	_key(KEY_E, false)
+	await _frames(10)
+	_check(game.opening.rescue_ready, "Holding the Leafwhisk near the vines frees Mossy Puff")
+	_note("rescue_ready=%s tangles=%d" % [game.opening.rescue_ready, game.opening.tangles.size()])
+	_capture("A02-rescued")
+
+	# Zap Mossy Puff to wake the first sunbeam.
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	var mossy: Vector3 = game.mossy.global_position + Vector3.UP * 0.7
+	await _walk_to(mossy, 3.6, 30.0)
+	await _turn_to(mossy, 0.06)
+	await _pitch_to(mossy)
+	for attempt in 4:
+		_key(KEY_E, true)
+		await _frames(3)
+		_key(KEY_E, false)
+		await _frames(20)
+		if game.progress.discoveries.has("meadow-sunbeam-mossy"):
+			break
+		await _turn_to(mossy, 0.04)
+	_check(game.progress.discoveries.has("meadow-sunbeam-mossy"), "Zapping Mossy Puff wakes the first sunbeam")
+	_note("sunbeams=%d" % game.progress.sunbeam_count())
+	_capture("A03-first-beam")
+
+	# Jump into the floating sunbeam.
+	var trail := _ground_at(5.6, 13.2)
+	await _walk_to(trail, 1.4, 40.0)
+	await _turn_to(trail, 0.1)
+	for attempt in 6:
+		await _jump()
+		await _frames(30)
+		if game.progress.discoveries.has("meadow-sunbeam-trail"):
+			break
+		await _walk_to(trail, 0.9, 6.0)
+	_check(game.progress.discoveries.has("meadow-sunbeam-trail"), "Jumping into the floating sunbeam catches it")
+	_note("sunbeams=%d" % game.progress.sunbeam_count())
+	_capture("A04-second-beam")
+
+	# Look up and zap the golden bud in the Star Tree.
+	var bud := _ground_at(0.0, 4.0)
+	await _walk_to(bud + Vector3(0, 0, 5.0), 1.6, 40.0)
+	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
+	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
+	_note("golden bud at %s" % bud_point)
+	for attempt in 5:
+		await _turn_to(bud_point, 0.04)
+		await _pitch_to(bud_point)
+		print("BUD try %d pos=%s dist=%.2f pitch=%.2f collider=%s" % [attempt,
+			explorer.global_position, explorer.camera.global_position.distance_to(bud_point),
+			explorer.camera.rotation.x, str(explorer.aim.get_collider())])
+		_key(KEY_E, true)
+		await _frames(3)
+		_key(KEY_E, false)
+		await _frames(20)
+		if game.progress.discoveries.has("meadow-sunbeam-root"):
+			break
+	_check(game.progress.discoveries.has("meadow-sunbeam-root"), "Looking up and zapping the golden bud wakes the third sunbeam")
+	_check(game.progress.opening_ready(), "Three sunbeams complete the opening")
+	_note("sunbeams=%d opening_ready=%s" % [game.progress.sunbeam_count(), game.progress.opening_ready()])
+	_capture("A05-opening-done")
+
+	# Solve the meadow shape station with real zaps.
+	await _frames(20)
+	var lesson: ShapeLesson = game.station.lesson
+	var right: int = lesson.choices.find(lesson.answer)
+	var pad: Node3D = game.station.pad_nodes[right]
+	await _walk_to(pad.global_position + Vector3(0, 0, 4.2), 1.6, 40.0)
+	await _turn_to(pad.global_position, 0.05)
+	await _pitch_to(pad.global_position)
+	for attempt in 4:
+		_key(KEY_E, true)
+		await _frames(3)
+		_key(KEY_E, false)
+		await _frames(20)
+		if game.station.solved:
+			break
+	_check(game.station.solved, "Zapping the right shape solves the meadow lesson")
+	_capture("A06-shape-solved")
+
+	# Travel through the Grove arch with normal walking.
+	var arch: Node3D = null
+	for portal in game.island.portals:
+		if String(portal.get_meta("destination", "")) == "grove":
+			arch = portal
+	if arch == null:
+		_check(false, "Meadow has an open arch to the grove")
+		return
+	await _walk_to(arch.global_position, 1.6, 60.0)
+	await _frames(120)
+	_check(game.island.id == "grove", "Walking into the grove arch travels to Letterleaf Grove")
+	_capture("A07-grove")
+	_note("island=%s position=%s" % [game.island.id, explorer.global_position])

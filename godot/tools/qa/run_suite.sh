@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Headless regression suite runner for Starlight Hollow.
+# Usage: tools/qa/run_suite.sh [--fast]
+#   --fast  skip the slow full-campaign tests
+# Exits non-zero if any script fails or prints a non-zero failure count.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ENGINE="${GODOT:-/workspace/tools/Godot_v4.7.2-stable_linux.x86_64}"
+LOG_DIR="${QA_LOG_DIR:-$ROOT/build/qa}"
+mkdir -p "$LOG_DIR"
+
+FAST=0
+[ "${1:-}" = "--fast" ] && FAST=1
+
+# name|flags|script
+TESTS=(
+  "slice||tests/slice_smoke.gd"
+  "movement||tests/movement_smoke.gd"
+  "collision||tests/collision_smoke.gd"
+  "collision_audit||tests/collision_audit.gd"
+  "facing||tests/facing_smoke.gd"
+  "art_style||tests/art_style_smoke.gd"
+  "music||tests/music_smoke.gd"
+  "narration||tests/narration_smoke.gd"
+  "narration_lifecycle||tests/narration_lifecycle_smoke.gd"
+  "opening||tests/opening_smoke.gd"
+  "opening_quiet||tests/opening_quiet_smoke.gd"
+  "quest_pad_body||tests/quest_pad_body_smoke.gd"
+  "progression||tests/progression_smoke.gd"
+  "lesson_retry||tests/lesson_retry_smoke.gd"
+  "moving_targets||tests/moving_targets_smoke.gd"
+  "voice_library||tests/voice_library_smoke.gd"
+  "hub_lifecycle||tests/hub_lifecycle_smoke.gd"
+  "developer_console||tests/developer_console_smoke.gd"
+  "storage_paths||tests/storage_paths_smoke.gd"
+  "parent_gate||tests/parent_gate_smoke.gd"
+)
+if [ "$FAST" -eq 0 ]; then
+  TESTS+=(
+    "adventure|--fixed-fps 60|tests/adventure_smoke.gd"
+    "quest|--fixed-fps 60|tests/quest_smoke.gd"
+    "quest_campaign|--fixed-fps 60|tests/quest_campaign_smoke.gd"
+  )
+fi
+
+fail=0
+summary=()
+for entry in "${TESTS[@]}"; do
+  name="${entry%%|*}"
+  rest="${entry#*|}"
+  flags="${rest%%|*}"
+  script="${rest#*|}"
+  out="$LOG_DIR/$name.log"
+  # shellcheck disable=SC2086
+  timeout 600 "$ENGINE" --headless --audio-driver Dummy $flags --path "$ROOT" \
+    --script "res://$script" >"$out" 2>&1
+  code=$?
+  failures="$(grep -oE '[0-9]+ failure\(s\)' "$out" | tail -1 | grep -oE '^[0-9]+' || true)"
+  if [ "$code" -ne 0 ] || { [ -n "$failures" ] && [ "$failures" -ne 0 ]; }; then
+    fail=$((fail + 1))
+    summary+=("FAIL $name (exit=$code failures=${failures:-?}) -> $out")
+  else
+    summary+=("ok   $name${failures:+ ($failures failures)}")
+  fi
+done
+
+printf '%s\n' "${summary[@]}"
+if [ "$fail" -ne 0 ]; then
+  echo "SUITE FAILED: $fail script(s)"
+  exit 1
+fi
+echo "SUITE PASSED"

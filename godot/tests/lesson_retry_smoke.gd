@@ -17,6 +17,12 @@ func _run() -> void:
 	root.add_child(game)
 	game._enter()
 	await _frames(4)
+	# Wake the opening-first hub so the shape station is actually active.
+	game.opening.rescue_ready = true
+	for beam: String in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
+		game.opening.collect(beam)
+	game._set_opening_visibility()
+	await _frames(8)
 	var station: ShapeStation = game.station
 	var lesson := station.lesson
 	var wrong := 0

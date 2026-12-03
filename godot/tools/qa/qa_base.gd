@@ -1,0 +1,297 @@
+# Reusable graphical QA harness for Starlight Hollow.
+#
+# Scenario scripts extend this class and implement `_scenario()`. The harness
+# boots the real meadow scene into an isolated save root, drives gameplay with
+# injected InputEvents (the same path a keyboard/mouse/pad uses), and captures
+# PNG frames. It is meant to run under a real display (xvfb-run) so that
+# rendering, HUD layout and screenshots are exercised; it is NOT a substitute
+# for Windows hardware testing.
+#
+# Usage:
+#   xvfb-run -a -s '-screen 0 1280x720x24' \
+#     Godot_v4.7.2-stable_linux.x86_64 --path godot --resolution 1280x720 \
+#     --script res://tools/qa/<scenario>.gd -- <output-dir>
+extends SceneTree
+
+const GAME := preload("res://world/meadow.tscn")
+
+var game: Node
+var explorer: Explorer
+var base := ""
+var out_dir := ""
+var errors := 0
+var checks := 0
+var capture_enabled := true
+var started_msec := 0
+
+# --- lifecycle -------------------------------------------------------------
+
+
+func _initialize() -> void:
+	started_msec = Time.get_ticks_msec()
+	base = "user://qa-%d-%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec() % 100000]
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--"):
+			out_dir = arg
+	if out_dir.is_empty():
+		out_dir = ProjectSettings.globalize_path("res://build/qa/shots")
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	call_deferred("_run")
+
+
+func _run() -> void:
+	await _boot(boot_with_play())
+	await _scenario()
+	_cleanup_saves()
+	await _shutdown()
+	print("QA %s: %d check(s), %d failure(s), %d s" % [
+		scenario_name(), checks, errors,
+		roundi((Time.get_ticks_msec() - started_msec) / 1000.0)])
+	quit(1 if errors else 0)
+
+
+func boot_with_play() -> bool:
+	return true
+
+
+func scenario_name() -> String:
+	return get_script().resource_path.get_file().get_basename()
+
+
+func _scenario() -> void:
+	push_error("Scenario did not implement _scenario()")
+	errors += 1
+
+
+# --- boot / shutdown -------------------------------------------------------
+
+
+func _boot(with_play_click := true) -> void:
+	game = GAME.instantiate()
+	game.save_base = base
+	root.add_child(game)
+	explorer = game.explorer
+	if with_play_click:
+		await _frames(4)
+		await _press_play()
+	await _frames(4)
+
+
+func _press_play() -> void:
+	# Click the real Play button so the title-screen path is exercised.
+	var button: Button = game.hud.enter_button
+	if not is_instance_valid(button):
+		game._enter()
+		return
+	var center := button.get_global_rect().get_center()
+	await _click(center)
+	await _frames(3)
+	_check(not game.hud.start_card.visible, "Play button leaves the title screen")
+
+
+func _skip_cinematic() -> void:
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		game.cinematic.finish()
+	await _frames(3)
+
+
+func _shutdown() -> void:
+	if is_instance_valid(game):
+		game.explorer.set_active(false)
+		if is_instance_valid(game.voice):
+			game.voice.stop()
+		if is_instance_valid(game.sound):
+			game.sound.stop()
+		await process_frame
+		OS.delay_msec(60)
+		await process_frame
+		game.queue_free()
+		await process_frame
+
+
+func _cleanup_saves() -> void:
+	for slot in 2:
+		for suffix in ["", "-dev"]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path("%s%s-%d.json" % [base, suffix, slot]))
+
+
+# --- time ------------------------------------------------------------------
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _seconds(amount: float) -> void:
+	var target := Time.get_ticks_msec() + int(amount * 1000.0)
+	while Time.get_ticks_msec() < target:
+		await physics_frame
+
+
+# --- input -----------------------------------------------------------------
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	await _frames(2)
+	_key(code, false)
+	await _frames(1)
+
+
+func _hold(code: Key, seconds: float) -> void:
+	_key(code, true)
+	await _seconds(seconds)
+	_key(code, false)
+
+
+func _mouse_move(dx: float, dy: float) -> void:
+	var event := InputEventMouseMotion.new()
+	event.relative = Vector2(dx, dy)
+	event.position = Vector2(root.size) * 0.5
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _window_point(viewport_point: Vector2) -> Vector2:
+	# The project stretches a 1152x648 canvas into the window; injected events
+	# must use screen coordinates, so apply the viewport's screen transform.
+	return root.get_screen_transform() * viewport_point
+
+
+func _click(position: Vector2) -> void:
+	var point := _window_point(position)
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	root.push_input(motion)
+	await process_frame
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		event.position = point
+		root.push_input(event)
+		await process_frame
+
+
+func _aim_at(point: Vector3) -> void:
+	var offset := point - explorer.camera.global_position
+	explorer.rotation.y = atan2(-offset.x, -offset.z)
+	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+
+
+func _zap_at(point: Vector3) -> void:
+	_aim_at(point)
+	await _frames(2)
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(16)
+
+
+# --- travel ----------------------------------------------------------------
+
+
+func _cross_arch(destination: String) -> bool:
+	for portal: Node3D in game.island.portals:
+		if portal.get_meta("destination") == destination:
+			if portal.get_meta("locked"):
+				_check(false, "Arch to %s is locked" % destination)
+				return false
+			explorer.position = portal.position + Vector3.UP * 0.14
+			return true
+	_check(false, "Missing arch to %s" % destination)
+	return false
+
+
+func _unlock_all() -> void:
+	for id: String in game.catalog.star_order:
+		game.progress.stars[id] = true
+	game.island.refresh_portals()
+
+
+# --- evidence --------------------------------------------------------------
+
+
+func _capture(name: String) -> void:
+	if not capture_enabled:
+		return
+	await RenderingServer.frame_post_draw
+	var path := out_dir.path_join(name + ".png")
+	var result := root.get_texture().get_image().save_png(path)
+	if result != OK:
+		push_error("Screenshot failed: " + path)
+		errors += 1
+
+
+func _check(result: bool, message: String) -> void:
+	checks += 1
+	if result:
+		print("PASS: ", message)
+	else:
+		errors += 1
+		push_error("FAIL: " + message)
+
+
+func _note(message: String) -> void:
+	print("NOTE: ", message)
+
+
+func _yaw_to(target: Vector3) -> float:
+	var to := target - explorer.global_position
+	return atan2(-to.x, -to.z)
+
+
+func _turn_to(target: Vector3, tolerance := 0.06) -> void:
+	var want := _yaw_to(target)
+	for i in 16:
+		var diff := wrapf(want - explorer.rotation.y, -PI, PI)
+		if absf(diff) <= tolerance:
+			return
+		_mouse_move(-diff / 0.0027, 0.0)
+		await physics_frame
+
+
+func _pitch_to(target: Vector3) -> void:
+	var to := target - explorer.camera.global_position
+	var want := atan2(to.y, Vector2(to.x, to.z).length())
+	for i in 16:
+		var diff := want - explorer.camera.rotation.x
+		if absf(diff) <= 0.03:
+			return
+		_mouse_move(0.0, -diff / 0.0027)
+		await physics_frame
+
+
+func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
+	var limit := int(max_seconds * 60.0)
+	var t := 0
+	_key(KEY_W, true)
+	while t < limit:
+		var flat := target - explorer.global_position
+		flat.y = 0.0
+		if flat.length() <= tolerance:
+			break
+		await _turn_to(explorer.global_position + flat, 0.10)
+		await physics_frame
+		t += 2
+	_key(KEY_W, false)
+	await _frames(6)
+	var end := target - explorer.global_position
+	end.y = 0.0
+	return end.length() <= tolerance
+
+
+func _jump() -> void:
+	_key(KEY_SPACE, true)
+	await _frames(4)
+	_key(KEY_SPACE, false)
+	await _frames(2)

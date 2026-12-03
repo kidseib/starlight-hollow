@@ -387,8 +387,9 @@ func _on_item_zapped(id: String) -> void:
 	changed.emit()
 
 
-func _on_pad_entered(_body: Node3D, id: String) -> void:
-	if complete or activated.has(id):
+func _on_pad_entered(body: Node3D, id: String) -> void:
+	# The island ground is also a physics body; only the explorer may stand on a pad.
+	if complete or activated.has(id) or not (body is Explorer):
 		return
 	if QuestRules.sequence_accepts(definition, id, sequence_index):
 		activated[id] = true
