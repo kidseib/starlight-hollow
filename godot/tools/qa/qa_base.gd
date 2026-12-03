@@ -288,7 +288,9 @@ func _pitch_to(target: Vector3) -> void:
 		await physics_frame
 
 
-func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
+func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when: Callable = Callable()) -> bool:
+	# stop_when lets a caller end the walk early, e.g. when an arch has
+	# already carried the player to another island.
 	var limit := int(max_seconds * 60.0)
 	var t := 0
 	var best := 1.0e9
@@ -298,6 +300,8 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
 	while t < limit:
 		var flat := target - explorer.global_position
 		flat.y = 0.0
+		if stop_when.is_valid() and bool(stop_when.call()):
+			break
 		if flat.length() <= tolerance:
 			break
 		await _turn_to(explorer.global_position + flat, 0.10)

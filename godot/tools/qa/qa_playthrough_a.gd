@@ -42,18 +42,24 @@ func _scenario() -> void:
 	_key(KEY_Q, true)
 	await _frames(2)
 	_key(KEY_Q, false)
-	var mossy: Vector3 = game.mossy.global_position + Vector3.UP * 0.7
-	await _walk_to(mossy, 3.6, 30.0)
+	# Freeing the vines sends Mossy home, so aim at the creature, not the
+	# marker node that stays behind at the old beam point.
+	await _frames(150)
+	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
+	await _walk_to(mossy, 3.4, 30.0)
 	await _turn_to(mossy, 0.06)
 	await _pitch_to(mossy)
-	for attempt in 4:
+	for attempt in 5:
 		_key(KEY_E, true)
 		await _frames(3)
 		_key(KEY_E, false)
 		await _frames(20)
 		if game.progress.discoveries.has("meadow-sunbeam-mossy"):
 			break
+		mossy = game.mossy_creature.global_position + Vector3.UP * 0.68
+		await _walk_to(mossy, 2.6, 8.0)
 		await _turn_to(mossy, 0.04)
+		await _pitch_to(mossy)
 	_check(game.progress.discoveries.has("meadow-sunbeam-mossy"), "Zapping Mossy Puff wakes the first sunbeam")
 	_note("sunbeams=%d" % game.progress.sunbeam_count())
 	_capture("A03-first-beam")
@@ -121,7 +127,7 @@ func _scenario() -> void:
 	if arch == null:
 		_check(false, "Meadow has an open arch to the grove")
 		return
-	await _walk_to(arch.global_position, 1.6, 60.0)
+	await _walk_to(arch.global_position, 1.6, 60.0, func() -> bool: return game.island.id != "meadow")
 	await _frames(120)
 	_check(game.island.id == "grove", "Walking into the grove arch travels to Letterleaf Grove")
 	_capture("A07-grove")
