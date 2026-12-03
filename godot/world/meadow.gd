@@ -70,9 +70,13 @@ func _ready() -> void:
 	profile = StoragePaths.profile_for_run()
 	if save_base.is_empty():
 		save_base = StoragePaths.save_base(profile)
-	StoragePaths.prepare(profile)
+	var storage_error := StoragePaths.prepare(profile)
+	StoragePaths.adopt_legacy_once(profile)
 	progress = AdventureSave.new(catalog, save_base)
 	progress.profile = profile
+	if storage_error != OK:
+		push_error("Storage unavailable (%d): %s" % [storage_error, save_base])
+		hud.show_storage_error("Progress cannot be saved in this folder. Move the game to a writable folder or ask a grown-up.")
 	$Meadow.visible = false
 	var old_ground := $Meadow.find_child("Walkable_col", true, false)
 	if old_ground:
@@ -662,36 +666,36 @@ func _hub_objects() -> Array:
 
 
 func _set_hub_active(active: bool) -> void:
-	var leaving := not active and hub_active
 	for object in _hub_objects():
-		if not is_instance_valid(object):
-			continue
-		object.visible = active
-		object.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
-		for body: StaticBody3D in object.find_children("*", "StaticBody3D", true, false):
-			if leaving:
-				hub_layers[body] = body.collision_layer
-			body.set_deferred("collision_layer", hub_layers.get(body, 2 if body is ZapTarget else 1) if active else 0)
-		for area: Area3D in object.find_children("*", "Area3D", true, false):
-			if leaving:
-				hub_area_state[area] = [area.monitoring, area.monitorable]
-			var state: Array = hub_area_state.get(area, [true, true])
-			area.set_deferred("monitoring", state[0] if active else false)
-			area.set_deferred("monitorable", state[1] if active else false)
+		_set_hub_object_active(object, active)
 	hub_active = active
+
+
+func _set_hub_object_active(object: Node, active: bool) -> void:
+	if not is_instance_valid(object):
+		return
+	object.visible = active
+	object.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	for body: StaticBody3D in object.find_children("*", "StaticBody3D", true, false):
+		if not active and body.collision_layer != 0:
+			hub_layers[body] = body.collision_layer
+		body.set_deferred("collision_layer", hub_layers.get(body, 2 if body is ZapTarget else 1) if active else 0)
+	for area: Area3D in object.find_children("*", "Area3D", true, false):
+		if not active:
+			hub_area_state[area] = [area.monitoring, area.monitorable]
+		var state: Array = hub_area_state.get(area, [true, true])
+		area.set_deferred("monitoring", state[0] if active else false)
+		area.set_deferred("monitorable", state[1] if active else false)
 
 
 func _set_opening_visibility() -> void:
 	var home := is_instance_valid(island) and island.id == "meadow"
 	var open := progress.opening_ready()
-	if is_instance_valid(station):
-		station.visible = home and open
-	for node in [market, workshop, garden, sun_clock]:
-		if is_instance_valid(node):
-			node.visible = home and open
+	for node in [station, market, workshop, garden, sun_clock, grove_trail]:
+		_set_hub_object_active(node, home and open)
 	if is_instance_valid(island) and island.id == "meadow":
 		for lesson in island.lessons:
-			lesson.visible = open
+			lesson.set_focus(open)
 		for portal in island.portals:
 			portal.visible = open
 

@@ -17,6 +17,12 @@ func _run() -> void:
     await _frames(5)
     game._begin_play()
     await _frames(8)
+    _check(_active_bodies(game.station) == 0 and _active_bodies(game.market) == 0,
+        "Opening-gated hub objects start without invisible collision")
+    for beam: Dictionary in game.catalog.zones["meadow"].opening.sunbeams:
+        game.progress.discoveries[beam.id] = true
+    game._set_opening_visibility()
+    await _frames(4)
     _check(_active_bodies(game.market) > 0, "The hub market has solid objects at home")
     _check(_active_bodies(game.station) > 0, "The hub shape station is solid at home")
     _check(_target_layers(game.station) == game.station.pad_nodes.size(), "Answer tiles keep their target layer at home")
@@ -34,6 +40,19 @@ func _run() -> void:
 
     game._travel("meadow")
     await _frames(18)
+    var world_body: StaticBody3D
+    for body in game.world.find_children("*", "StaticBody3D", true, false):
+        if body.collision_layer != 0:
+            world_body = body
+            break
+    if world_body:
+        var saved_layer := world_body.collision_layer
+        game.world.set_active(false)
+        await _frames(2)
+        _check(world_body.collision_layer == 0, "Meadow world collision hides with the hub")
+        game.world.set_active(true)
+        await _frames(2)
+        _check(world_body.collision_layer == saved_layer, "Meadow world restores its original collision layer")
     _check(game.station.visible == game.progress.opening_ready(), "The hub station returns with the correct opening state")
     _check(_active_bodies(game.station) > 0, "The hub station becomes solid again")
     _check(_active_bodies(game.market) > 0, "The hub market becomes solid again")

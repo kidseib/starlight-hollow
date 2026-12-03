@@ -14,6 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- The Star Tree and Mossy Puff have new hand-built shapes, with a softer Mossy and a warmer, rounder tree crown.
 - Answer stones stay targetable after travelling away from the meadow and coming home.
 - Windows installs keep their own settings and progress beside the game, so separate folders no longer share a save.
 - A developer console can be enabled for playtests without exposing it to children.

@@ -59,6 +59,7 @@ var menu_stack: VBoxContainer
 var display_font: Font
 var body_font: Font
 var tagline: Label
+var storage_notice: Label
 
 
 func _ready() -> void:
@@ -139,6 +140,10 @@ func _ready() -> void:
 	var hint := _label("Ages 5–7   •   Sound on   •   No reading needed", 14, Color("#b9c0d8"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stack.add_child(hint)
+	storage_notice = _label("", 14, Color("#ffae94"))
+	storage_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	storage_notice.hide()
+	stack.add_child(storage_notice)
 
 	caption_card = Panel.new()
 	caption_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -333,7 +338,14 @@ func show_import_error() -> void:
 	_open_modal(import_window)
 
 
+func show_storage_error(message: String) -> void:
+	storage_notice.text = message
+	storage_notice.show()
+
+
 func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStreamPlayer) -> void:
+
+
 	explorer = player
 	save = checkpoint
 	voice_player = voice

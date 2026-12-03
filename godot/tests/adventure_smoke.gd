@@ -26,6 +26,7 @@ func _run() -> void:
 		quit(1 if errors else 0)
 		return
 	await _exercise_hub()
+	await _wake_meadow()
 	_check(game.island.id == "meadow", "New adventure starts in Sunbeam Meadow")
 	_check(game.island.portals.size() == 6 and game.island.portals[5].get_meta("locked"), "The meadow starts with the hollow arch asleep")
 	await _solve_shape()
@@ -378,6 +379,14 @@ func _cross_arch(destination: String) -> void:
 			explorer.position = portal.position + Vector3.UP * 0.14
 			return
 	_check(false, "Missing arch to " + destination)
+
+
+func _wake_meadow() -> void:
+	game.opening.rescue_ready = true
+	for beam: String in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
+		game.opening.collect(beam)
+	game._set_opening_visibility()
+	await _frames(4)
 
 
 func _solve_shape() -> void:

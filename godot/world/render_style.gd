@@ -4,11 +4,11 @@ extends RefCounted
 ## Shared, deliberately simple look for every island. Advanced effects are
 ## switched off here and can be reintroduced behind their own module later.
 
-const AMBIENT_ENERGY := 0.66
+const AMBIENT_ENERGY := 0.78
 const SKY_CONTRIBUTION := 0.34
-const EXPOSURE := 0.92
+const EXPOSURE := 1.02
 const CONTRAST := 1.0
-const SATURATION := 1.0
+const SATURATION := 1.04
 const FOG_DENSITY_MEADOW := 0.0004
 const FOG_DENSITY_ISLAND := 0.0008
 const SHADOW_DISTANCE := 48.0
@@ -20,7 +20,7 @@ static var _shadow_material: ShaderMaterial
 
 
 static func apply_environment(environment: Environment, meadow: bool, horizon: Color) -> void:
-        environment.background_energy_multiplier = 0.74 if meadow else 0.78
+        environment.background_energy_multiplier = 0.82 if meadow else 0.84
         environment.ambient_light_energy = AMBIENT_ENERGY
         environment.ambient_light_sky_contribution = SKY_CONTRIBUTION
         environment.reflected_light_source = 2
@@ -42,7 +42,7 @@ static func apply_environment(environment: Environment, meadow: bool, horizon: C
 
 
 static func apply_sun(sun: DirectionalLight3D, meadow: bool, hollow: bool, color: Color) -> void:
-        sun.light_energy = 0.66 if hollow else (0.78 if meadow else 0.72)
+        sun.light_energy = 0.72 if hollow else (0.88 if meadow else 0.80)
         sun.light_color = color
         sun.light_angular_distance = SUN_ANGULAR
         sun.shadow_enabled = false

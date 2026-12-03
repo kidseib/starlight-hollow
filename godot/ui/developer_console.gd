@@ -19,6 +19,10 @@ const HELP := """Commands:
   audio                Recent narration lifecycle events
   audiostop            Stop and clear narration
   quests               Quest progress
+  questreset ID        Dev profile: reset one quest and its items
+  audioreplay          Replay the last valid narration cue
+  lighting default     Restore the simple default lighting
+  report               Write a local diagnostic report
   unlockall            Dev profile: mark stations and stars complete
   newgame              Dev profile: archive and reset the dev save
   shadows on|off       Toggle the sun shadow
@@ -37,6 +41,7 @@ var history_index := -1
 var was_active := false
 var overlay: Node3D
 var noclip_original_mask := 0
+var noclip_original_layer := 0
 var shadow_original := false
 var fog_original := false
 
@@ -183,6 +188,14 @@ func _run(command: String) -> void:
             _print("Narration stopped and queued lines cleared.")
         "quests":
             _quests()
+        "questreset":
+            _quest_reset(parts)
+        "audioreplay":
+            _audio_replay()
+        "lighting":
+            _lighting(parts)
+        "report":
+            _report()
         "unlockall":
             _unlock_all()
         "newgame":
@@ -242,11 +255,12 @@ func _noclip(parts: PackedStringArray) -> void:
     var on := parts[1].to_lower() == "on"
     if on:
         noclip_original_mask = game.explorer.collision_mask
+        noclip_original_layer = game.explorer.collision_layer
         game.explorer.collision_mask = 0
         game.explorer.collision_layer = 0
     else:
         game.explorer.collision_mask = noclip_original_mask if noclip_original_mask else 3
-        game.explorer.collision_layer = 1
+        game.explorer.collision_layer = noclip_original_layer if noclip_original_layer else 1
     _print("Noclip " + ("on" if on else "off"))
 
 
@@ -285,6 +299,14 @@ func _toggle_overlay(areas: bool) -> void:
         mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         overlay.add_child(mesh)
         mesh.global_transform = shape.global_transform
+        var label := Label3D.new()
+        label.text = "%s  L%d" % [parent.name, (parent as CollisionObject3D).collision_layer if parent is CollisionObject3D else 0]
+        label.font_size = 28
+        label.no_depth_test = true
+        label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+        label.modulate = material.albedo_color
+        overlay.add_child(label)
+        label.global_position = shape.global_position + Vector3.UP * 0.25
         count += 1
     _print("Showing %d %s shape(s)." % [count, "trigger" if areas else "collision"])
 
@@ -316,8 +338,48 @@ func _quests() -> void:
     var lines: Array[String] = []
     for id: String in game.catalog.quests:
         var quest: Dictionary = game.catalog.quests[id]
-        lines.append("%s  %s" % [id, "complete" if game.progress.quests.has(quest.id) else "open"])
+        var found := 0
+        for item: Dictionary in quest.get("items", []):
+            if game.progress.quest_items.has(item.id):
+                found += 1
+        lines.append("%s  %s  items=%d/%d" % [
+            id, "complete" if game.progress.quests.has(quest.id) else "open",
+            found, quest.get("items", []).size(),
+        ])
     _print("\n".join(lines))
+
+
+func _quest_reset(parts: PackedStringArray) -> void:
+    if game.profile != "dev":
+        _print("Refused: questreset is only available in the dev profile.")
+        return
+    if parts.size() < 2:
+        _print("Usage: questreset ID. Known: " + ", ".join(game.catalog.quests.keys()))
+        return
+    var id := parts[1]
+    var quest: Dictionary = game.catalog.quests.get(id, {})
+    if quest.is_empty():
+        for candidate: Dictionary in game.catalog.quests.values():
+            if candidate.get("id", "") == id:
+                quest = candidate
+                break
+    if quest.is_empty():
+        _print("Unknown quest id: " + id)
+        return
+    game.progress.quests.erase(quest.id)
+    for item: Dictionary in quest.get("items", []):
+        game.progress.quest_items.erase(item.id)
+    game.progress.write()
+    _print("Reset quest %s in the dev profile." % id)
+
+
+func _audio_replay() -> void:
+    if NarrationLog.last_played.is_empty():
+        _print("No valid narration cue has played yet.")
+        return
+    var cue := NarrationLog.last_played.get_basename()
+    game._speak(game.catalog.clip(cue), "Developer replay")
+    _print("Replaying " + cue)
 
 
 func _unlock_all() -> void:
@@ -346,6 +408,48 @@ func _new_dev_game() -> void:
     game.progress.profile = "dev"
     game._travel("meadow")
     _print("Dev save archived and reset.")
+
+
+func _lighting(parts: PackedStringArray) -> void:
+    if parts.size() < 2 or parts[1].to_lower() != "default":
+        _print("Usage: lighting default")
+        return
+    var env := game.get_node_or_null("Air") as WorldEnvironment
+    var sun := game.get_node_or_null("Sun") as DirectionalLight3D
+    if env == null or env.environment == null or sun == null:
+        _print("No lighting rig in this scene.")
+        return
+    var palette: Dictionary = game.island.definition.palette
+    var horizon := AdventureContent.color(int(palette.skyBottom))
+    RenderStyle.apply_environment(env.environment, game.island.id == "meadow", horizon)
+    RenderStyle.apply_sun(sun, game.island.id == "meadow", game.island.id == "hollow", AdventureContent.color(int(palette.sun)))
+    _print("Restored the simple default lighting.")
+
+
+func _report() -> void:
+    var dir := StoragePaths.log_dir()
+    DirAccess.make_dir_recursive_absolute(dir)
+    var path := dir.path_join("report-%d.txt" % Time.get_unix_time_from_system())
+    var lines: Array[String] = [
+        "Starlight Hollow developer report",
+        "time=" + Time.get_datetime_string_from_system(),
+        _status(),
+        _stats(),
+        "savepath=" + game.progress.base,
+        "portable=" + str(StoragePaths.portable()) + " error=" + str(StoragePaths.portable_error()),
+        "--- narration ---",
+        NarrationLog.describe(40),
+        "--- quests ---",
+    ]
+    for id: String in game.catalog.quests:
+        lines.append("%s=%s" % [id, "complete" if game.progress.quests.has(game.catalog.quests[id].id) else "open"])
+    var file := FileAccess.open(path, FileAccess.WRITE)
+    if file == null:
+        _print("Could not write report: %d" % FileAccess.get_open_error())
+        return
+    file.store_string("\n".join(lines))
+    file.close()
+    _print("Saved " + path)
 
 
 func _shadow(parts: PackedStringArray) -> void:
@@ -404,7 +508,7 @@ func _history(step: int) -> void:
 
 func _complete() -> void:
     var typed := input.text.strip_edges().to_lower()
-    var names := ["help", "status", "savepath", "teleport", "respawn", "noclip", "collision", "triggers", "inspect", "audio", "audiostop", "quests", "unlockall", "newgame", "shadows", "fog", "fps", "screenshot", "reload", "quit"]
+    var names := ["help", "status", "savepath", "teleport", "respawn", "noclip", "collision", "triggers", "inspect", "audio", "audiostop", "audioreplay", "quests", "questreset", "lighting", "report", "unlockall", "newgame", "shadows", "fog", "fps", "screenshot", "reload", "quit"]
     var matches: Array[String] = []
     for name in names:
         if name.begins_with(typed):

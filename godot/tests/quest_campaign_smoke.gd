@@ -15,6 +15,7 @@ func _initialize() -> void:
 func _run() -> void:
     _boot()
     await _frames(5)
+    await _wake_meadow()
     await _solve_shape()
     await _solve(game.island.lessons[0])
     _check(game.progress.island_unlocked("grove"), "Meadow signs open the normal campaign path")
@@ -138,6 +139,14 @@ func _whisk_off() -> void:
     _key(KEY_Q, false)
     await _frames(8)
     _check(not explorer.using_whisk, "Q switches back to the star bolt")
+
+
+func _wake_meadow() -> void:
+    game.opening.rescue_ready = true
+    for beam: String in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
+        game.opening.collect(beam)
+    game._set_opening_visibility()
+    await _frames(4)
 
 
 func _solve_shape() -> void:

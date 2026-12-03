@@ -30,10 +30,12 @@ func _run() -> void:
     _check(console.output.text.contains("profile=dev"), "Status reports the developer profile")
 
     var original_mask: int = game.explorer.collision_mask
+    var original_layer: int = game.explorer.collision_layer
     console._run("noclip on")
     _check(game.explorer.collision_mask == 0, "Noclip disables player collision")
     console._run("noclip off")
-    _check(game.explorer.collision_mask == original_mask, "Noclip restores the original mask")
+    _check(game.explorer.collision_mask == original_mask and game.explorer.collision_layer == original_layer,
+        "Noclip restores the original mask and layer")
 
     console._run("teleport grove")
     await _frames(18)
@@ -48,6 +50,24 @@ func _run() -> void:
 
     console._run("audio")
     _check(console.output.text.contains("No narration events") or console.output.text.contains("playing"), "Audio history is readable")
+    console._run("audioreplay")
+    _check(console.output.text.contains("Replaying") or console.output.text.contains("No valid"), "Audio replay is safe")
+
+    console._run("triggers")
+    _check(is_instance_valid(console.overlay), "Trigger overlay can be shown")
+    console._run("triggers")
+    _check(not is_instance_valid(console.overlay), "Trigger overlay can be hidden")
+
+    console._run("lighting default")
+    _check(console.output.text.contains("simple default lighting"), "Lighting default restores the baseline")
+
+    var quest_id: String = game.catalog.quests.values()[0].id
+    game.progress.quests[quest_id] = true
+    console._run("questreset " + quest_id)
+    _check(not game.progress.quests.has(quest_id), "Quest reset clears the selected quest")
+
+    console._run("report")
+    _check(console.output.text.contains("Saved "), "Developer report is written locally")
 
     console.close()
     _check(not console.visible, "Console closes")

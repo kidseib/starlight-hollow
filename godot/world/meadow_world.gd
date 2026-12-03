@@ -432,63 +432,10 @@ func _plant_trees() -> void:
 
 
 func _build_star_tree() -> void:
-	star_tree = _add_scene("res://assets/nature/Willow_2.glb", Vector3(0, 0, 4), 4.6, 0.18)
+	star_tree = _add_scene("res://assets/models/star_tree_alpha8.glb", Vector3(0, 0, 4), 4.6, 0.18)
 	if star_tree == null:
 		return
 	_add_tree_collision(star_tree, 1.45, 5.0)
-	var bark := StandardMaterial3D.new()
-	bark.albedo_texture = load("res://assets/nature/bark.png")
-	bark.uv1_scale = Vector3(2.0, 2.0, 2.0)
-	bark.roughness = 0.96
-	var trunk := MeshInstance3D.new()
-	var trunk_mesh := CylinderMesh.new()
-	trunk_mesh.top_radius = 0.62
-	trunk_mesh.bottom_radius = 1.30
-	trunk_mesh.height = 6.6
-	trunk_mesh.radial_segments = 28
-	trunk_mesh.rings = 8
-	trunk.mesh = trunk_mesh
-	trunk.material_override = bark
-	trunk.position = Vector3(0, 3.3, 4.0)
-	trunk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	add_child(trunk)
-	# Root buttresses give the landmark a grounded, ancient silhouette.
-	for i in 7:
-		var angle := TAU * i / 7.0
-		var root := MeshInstance3D.new()
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.16
-		mesh.bottom_radius = 0.62
-		mesh.height = 2.8
-		mesh.radial_segments = 14
-		root.mesh = mesh
-		root.material_override = bark
-		root.position = Vector3(cos(angle) * 1.0, 0.65, 4.0 + sin(angle) * 1.0)
-		root.rotation = Vector3(sin(angle) * 0.30, angle, -cos(angle) * 0.30)
-		add_child(root)
-	# Branches and layered canopy make a readable, ancient crown.
-	var crown_green := StandardMaterial3D.new()
-	crown_green.albedo_color = Color("#3e7d4f")
-	crown_green.roughness = 0.92
-	var crown_light := StandardMaterial3D.new()
-	crown_light.albedo_color = Color("#5f9a58")
-	crown_light.roughness = 0.92
-	for i in 6:
-		var angle := TAU * i / 6.0 + 0.25
-		var start_point := Vector3(0, 4.2 + i % 2 * 0.5, 4.0)
-		var end_point := Vector3(cos(angle) * (2.1 + (i % 3) * 0.45), 6.3 + (i % 3) * 0.55, 4.0 + sin(angle) * (2.1 + (i % 3) * 0.45))
-		var branch := MeshInstance3D.new()
-		var branch_mesh := CylinderMesh.new()
-		var length := start_point.distance_to(end_point)
-		branch_mesh.top_radius = 0.12
-		branch_mesh.bottom_radius = 0.30
-		branch_mesh.height = length
-		branch_mesh.radial_segments = 10
-		branch.mesh = branch_mesh
-		branch.material_override = bark
-		branch.position = (start_point + end_point) * 0.5
-		branch.quaternion = Quaternion(Vector3.UP, (end_point - start_point).normalized())
-		add_child(branch)
 	var moss := StandardMaterial3D.new()
 	moss.albedo_color = Color("#5d8f45")
 	moss.roughness = 1.0
@@ -505,18 +452,6 @@ func _build_star_tree() -> void:
 		patch.position = Vector3(cos(angle) * 1.2, 0.2, 4.0 + sin(angle) * 1.2)
 		patch.scale = Vector3(1.2, 0.28, 1.0)
 		add_child(patch)
-	var knot := MeshInstance3D.new()
-	var knot_mesh := SphereMesh.new()
-	knot_mesh.radius = 0.65
-	knot_mesh.height = 1.2
-	knot_mesh.radial_segments = 24
-	knot_mesh.rings = 12
-	knot.mesh = knot_mesh
-	knot.material_override = StandardMaterial3D.new()
-	knot.material_override.albedo_color = Color("#3a2a2a")
-	knot.position = Vector3(0, 3.2, 5.45)
-	knot.scale = Vector3(1.0, 1.2, 0.38)
-	add_child(knot)
 	var glow := MeshInstance3D.new()
 	var glow_mesh := SphereMesh.new()
 	glow_mesh.radius = 0.34
@@ -528,9 +463,9 @@ func _build_star_tree() -> void:
 	glow_mat.albedo_color = Color("#ffc46a")
 	glow_mat.emission_enabled = true
 	glow_mat.emission = Color("#ffb24e")
-	glow_mat.emission_energy_multiplier = 1.2
+	glow_mat.emission_energy_multiplier = 0.45
 	glow.material_override = glow_mat
-	glow.position = Vector3(0, 3.2, 5.8)
+	glow.position = Vector3(0, 6.0, 5.65)
 	add_child(glow)
 	var rune := TorusMesh.new()
 	rune.inner_radius = 1.65
@@ -865,10 +800,12 @@ func _add_tree_collision(node: Node3D, radius: float, height: float) -> void:
 	body.collision_mask = 0
 	var shape := CollisionShape3D.new()
 	var cylinder := CylinderShape3D.new()
-	cylinder.radius = radius
-	cylinder.height = height
+	# The body inherits the visual scale; keep the authored world size.
+	var inverse := 1.0 / maxf(node.scale.x, 0.001)
+	cylinder.radius = radius * inverse
+	cylinder.height = height * inverse
 	shape.shape = cylinder
-	shape.position.y = height * 0.5
+	shape.position.y = height * inverse * 0.5
 	body.add_child(shape)
 	node.add_child(body)
 
@@ -879,8 +816,11 @@ func _add_rock_collision(node: Node3D, radius: float) -> void:
 	body.collision_mask = 0
 	var shape := CollisionShape3D.new()
 	var sphere := SphereShape3D.new()
-	sphere.radius = radius
+	var inverse := 1.0 / maxf(node.scale.x, 0.001)
+	sphere.radius = radius * inverse
 	shape.shape = sphere
-	shape.position.y = radius * 0.5
+	shape.position.y = radius * inverse * 0.5
 	body.add_child(shape)
 	node.add_child(body)
+
+
