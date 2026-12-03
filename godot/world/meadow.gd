@@ -350,6 +350,17 @@ func _opening_starling() -> void:
 	_record(catalog.zones["meadow"].opening.starling.found)
 
 
+func _quest_completed(quest: IslandQuest) -> void:
+	if not progress.quests.has(quest.quest_id):
+		progress.quests[quest.quest_id] = true
+		progress.write()
+	if is_instance_valid(quest.target_node):
+		_celebrate(quest.target_node)
+	else:
+		_celebrate(quest)
+	_refresh_status()
+
+
 func _complete_lesson(lesson: LessonStation) -> void:
 	progress.record_learning(lesson.definition.get("study", ""), lesson.total_misses)
 	progress.solved[lesson.definition.id] = true
@@ -559,6 +570,7 @@ func _load_island(id: String, previous := "") -> void:
 	island.setup(id, catalog, progress)
 	island.narrated.connect(_record)
 	island.lesson_completed.connect(_complete_lesson)
+	island.quest_completed.connect(_quest_completed)
 	island.portal_reached.connect(_request_travel)
 	island.berry_collected.connect(_collect_berry)
 	island.discovery_found.connect(_discover)
@@ -577,6 +589,12 @@ func _load_island(id: String, previous := "") -> void:
 	)
 	island.enabled = true
 	add_child(island)
+	if is_instance_valid(island.quest):
+		island.quest.changed.connect(_refresh_status)
+		island.quest.cue.connect(func(name: String) -> void:
+			if is_instance_valid(sound):
+				sound.effect(name)
+		)
 	sky_writer = null
 	if id == "peaks":
 		sky_writer = SkyWriter.new()
@@ -711,9 +729,12 @@ func _update_prompt() -> void:
 			elif count == 2:
 				message = "✦  Zap the golden bud"
 	else:
-		var nearest := island.nearest_lesson(explorer.position)
-		if nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
-			message = "✦  Zap a sign"
+		if is_instance_valid(island.quest):
+			message = island.quest.nearby_prompt(explorer.position)
+		if message.is_empty():
+			var nearest := island.nearest_lesson(explorer.position)
+			if nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
+				message = "✦  Zap a sign"
 	hud.set_prompt(message)
 
 
@@ -744,6 +765,9 @@ func _guide() -> void:
 	elif is_instance_valid(island.berry):
 		navigation = island.berry.position
 		line = catalog.lines.collect
+	elif is_instance_valid(island.quest) and not island.quest.complete:
+		navigation = island.quest.navigation_target(at)
+		line = catalog.lines.explore
 	else:
 		var lesson := island.next_lesson(at)
 		navigation = lesson.position if lesson else Vector3.ZERO
@@ -792,6 +816,8 @@ func _refresh_status() -> void:
 			goal = "Return through the meadow arch"
 		elif is_instance_valid(island.berry):
 			goal = "Find the Starberry"
+		elif is_instance_valid(island.quest) and not island.quest.complete:
+			goal = island.quest.objective_text()
 	hud.complete = station.solved and island.id == "meadow"
 	hud.set_adventure(title, goal, count, progress.sparkles())
 	if island.id == "meadow":

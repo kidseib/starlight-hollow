@@ -1,11 +1,11 @@
 # Godot Alpha 7 screenshots
 
-Eight 1280×720 captures from the Godot build, taken under Xvfb with software
+Thirteen 1280×720 captures from the Godot build, taken under Xvfb with software
 OpenGL. The HUD is visible in every shot.
 
-These are the first Alpha 7 fundamentals pass, not a release build. They show
-the calmer lighting baseline, wooden sign frames, the upright grove storybook,
-the wooden falls wheel and the shared contact shadows.
+These are Alpha 7 captures, not a release build. They show the calmer lighting
+baseline, wooden sign frames, the upright grove storybook, the wooden falls
+wheel, the shared contact shadows and the five new island quests.
 
 | File | What it shows |
 |---|---|
@@ -17,6 +17,13 @@ the wooden falls wheel and the shared contact shadows.
 | `cove.png` | Pebblecount Cove and its lighthouse |
 | `ending-tree.png` | The Star Tree finale, with the five-island bloom |
 | `postgame-lantern.png` | A return lantern after the ending |
+| `quest-grove.png` | The Lost Letters quest and the Sun Arch |
+| `quest-falls.png` | The Counting Wheel quest and its three paddles |
+| `quest-peaks.png` | The Remembering Stones quest and its board |
+| `quest-words.png` | The Missing Story quest and its stage |
+| `quest-cove.png` | The Tidewreck Chest quest and its shells |
 
-Captured by `godot/tests/alpha5_tour.gd`. The tour enters play before capture so
-the HUD and spoken caption appear exactly as a child sees them.
+The eight original captures come from `godot/tests/alpha5_tour.gd`; the five
+quest captures come from `godot/tests/quest_tour.gd`. Both tours enter play
+before capture so the HUD and spoken caption appear exactly as a child sees
+them.

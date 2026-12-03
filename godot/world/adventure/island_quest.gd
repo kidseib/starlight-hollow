@@ -1,0 +1,479 @@
+class_name IslandQuest
+extends Node3D
+
+signal narrated(line: Array)
+signal honey_line(line: Array)
+signal changed
+signal completed(quest: IslandQuest)
+signal cue(name: String)
+
+const MODELS := {
+	"letters": "res://assets/models/quest/letterling.glb",
+	"wheel": "res://assets/models/quest/wheel_paddle.glb",
+	"pattern": "res://assets/models/quest/rune_stone.glb",
+	"story": "res://assets/models/quest/story_page.glb",
+	"treasure": "res://assets/models/quest/cove_shell.glb",
+	"chest": "res://assets/models/quest/treasure_chest.glb",
+}
+
+var catalog: AdventureContent
+var save: AdventureSave
+var definition: Dictionary
+var island_id := ""
+var accent := Color.WHITE
+var quest_id := ""
+var kind := ""
+var complete := false
+var carrying := ""
+var placed: Dictionary = {}
+var activated: Dictionary = {}
+var sequence_index := 0
+var item_specs: Dictionary = {}
+var item_nodes: Dictionary = {}
+var target_node: Node3D
+var target_zap: ZapTarget
+var wheel_rotor: Node3D
+var chest_lid: Node3D
+var stage_icons: Array[Sprite3D] = []
+var time := 0.0
+var explorer: Explorer
+
+
+func setup(zone_id: String, data: AdventureContent, progress: AdventureSave, color: Color) -> void:
+	island_id = zone_id
+	catalog = data
+	save = progress
+	accent = color
+	definition = data.quests.get(zone_id, {})
+	if definition.is_empty():
+		return
+	quest_id = str(definition.get("id", ""))
+	kind = str(definition.get("kind", ""))
+	complete = save.quests.has(quest_id)
+	for item: Dictionary in definition.get("items", []):
+		item_specs[str(item.id)] = item
+		if save.quest_items.has(item.id):
+			placed[item.id] = true
+	if kind == "pattern":
+		for item: Dictionary in definition.get("items", []):
+			if save.quest_items.has(item.id):
+				activated[item.id] = true
+		sequence_index = activated.size()
+
+
+func _ready() -> void:
+	if definition.is_empty():
+		queue_free()
+		return
+	_build_target()
+	for item: Dictionary in definition.get("items", []):
+		if kind == "pattern":
+			_build_pad(item)
+		elif not placed.has(item.id):
+			_build_item(item)
+		else:
+			_show_placed(item)
+	if complete:
+		_finish(true)
+	elif QuestRules.complete(definition, placed, activated):
+		_finish(false)
+
+
+func tick(delta: float, player: Explorer) -> void:
+	explorer = player
+	time += delta
+	var calm := player != null and player.reduced_motion
+	if kind != "pattern":
+		for id: String in item_nodes:
+			var node: Node3D = item_nodes[id]
+			if is_instance_valid(node) and node.visible and not calm:
+				node.position.y = float(node.get_meta("base_y", node.position.y)) + sin(time * 2.1 + float(id.hash() % 10)) * 0.08
+				node.rotation.y += delta * 0.45
+	if is_instance_valid(wheel_rotor) and (complete or placed.size() > 0):
+		wheel_rotor.rotation.z += delta * (0.35 + placed.size() * 0.28) * (0.0 if calm else 1.0)
+	if is_instance_valid(chest_lid) and complete:
+		var lid_target := -0.72 if calm else -0.72 + sin(time * 1.4) * 0.03
+		chest_lid.rotation.x = move_toward(chest_lid.rotation.x, lid_target, delta * 2.4)
+	for i in stage_icons.size():
+		if is_instance_valid(stage_icons[i]) and not calm:
+			stage_icons[i].position.y = 1.48 + sin(time * 1.6 + i) * 0.06
+
+
+func nearby_prompt(at: Vector3) -> String:
+	if complete:
+		return ""
+	if is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 5.0:
+		if carrying.is_empty():
+			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
+		return "✦  Place the %s" % carrying_label()
+	for id: String in item_nodes:
+		var node: Node3D = item_nodes[id]
+		if is_instance_valid(node) and node.visible and at.distance_to(node.global_position) < 4.6:
+			if kind == "pattern":
+				return "Step on the glowing remembering stone"
+			if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
+				return "Q  Leafwhisk  •  swirl the buried shell free"
+			return "✦  Rescue the %s" % carrying_label(id)
+	return ""
+
+
+func navigation_target(at: Vector3) -> Vector3:
+	if carrying.is_empty():
+		return QuestRules.next_item(definition, placed, activated, at)
+	if is_instance_valid(target_node):
+		return target_node.global_position
+	return at
+
+
+func objective_text() -> String:
+	if complete:
+		return "The island quest is complete"
+	if not carrying.is_empty():
+		return "Carry the %s to the %s" % [carrying_label(), definition.get("target", {}).get("label", "meeting place")]
+	match kind:
+		"letters":
+			return "Rescue the lost letters  •  %d / %d" % [placed.size(), item_specs.size()]
+		"wheel":
+			return "Repair the counting wheel  •  %d / %d" % [placed.size(), item_specs.size()]
+		"pattern":
+			return "Step the remembering stones in order  •  %d / %d" % [activated.size(), item_specs.size()]
+		"story":
+			return "Find the story pages  •  %d / %d" % [placed.size(), item_specs.size()]
+		"treasure":
+			return "Find the tidewreck shells  •  %d / %d" % [placed.size(), item_specs.size()]
+	return "Explore the island"
+
+
+func carrying_label(id := "") -> String:
+	var key := id if not id.is_empty() else carrying
+	if item_specs.has(key):
+		return str(item_specs[key].get("label", "piece"))
+	return "piece"
+
+
+func _build_target() -> void:
+	var spec: Dictionary = definition.get("target", {})
+	if spec.is_empty() or not spec.has("at"):
+		return
+	target_node = Node3D.new()
+	target_node.name = "QuestTarget"
+	add_child(target_node)
+	target_node.position = _ground_point(spec.at)
+	match kind:
+		"letters":
+			_word_arch()
+		"wheel":
+			_wheel_stand()
+		"story":
+			_story_stage()
+		"treasure":
+			_treasure_chest()
+		"pattern":
+			_pattern_board()
+	if kind != "pattern":
+		target_zap = ZapTarget.new(Vector3(2.2, 2.2, 1.3))
+		target_zap.position = Vector3(0, 1.15, 0)
+		target_node.add_child(target_zap)
+		target_zap.zapped.connect(_on_target_zapped)
+
+
+func _word_arch() -> void:
+	var wood := Scenery.material(Color("#8a5b3c"))
+	var cream := Scenery.material(Color("#fff1cf"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.35)
+	for side in [-1.0, 1.0]:
+		Scenery.box(target_node, Vector3(0.30, 2.65, 0.30), Vector3(1.35 * side, 1.32, 0), wood)
+		Scenery.orb(target_node, 0.18, Vector3(1.35 * side, 2.72, 0), gold)
+	Scenery.box(target_node, Vector3(3.05, 0.28, 0.32), Vector3(0, 2.54, 0), wood)
+	Scenery.box(target_node, Vector3(2.55, 0.20, 0.12), Vector3(0, 2.30, 0.18), cream)
+	for i in 3:
+		var slot := Scenery.ring(target_node, 0.32, 0.045, Vector3(-0.78 + i * 0.78, 1.58, 0.12), gold)
+		slot.rotation.x = PI * 0.5
+	RenderStyle.blob_shadow(target_node, 1.7, 0.22)
+
+
+func _wheel_stand() -> void:
+	var wood := Scenery.material(Color("#7a5236"))
+	var stone := Scenery.material(Color("#b9aa92"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.35)
+	Scenery.box(target_node, Vector3(2.6, 0.22, 0.7), Vector3(0, 0.12, 0), stone)
+	for side in [-1.0, 1.0]:
+		Scenery.column(target_node, 0.14, 2.15, Vector3(1.0 * side, 1.08, 0), wood, 10)
+	wheel_rotor = Node3D.new()
+	target_node.add_child(wheel_rotor)
+	wheel_rotor.position = Vector3(0, 1.45, 0.10)
+	Scenery.ring(wheel_rotor, 0.86, 0.08, Vector3.ZERO, wood)
+	Scenery.ring(wheel_rotor, 0.58, 0.04, Vector3.ZERO, gold)
+	Scenery.orb(wheel_rotor, 0.17, Vector3.ZERO, gold)
+	for i in 6:
+		var spoke := Scenery.box(wheel_rotor, Vector3(0.06, 1.56, 0.06), Vector3.ZERO, wood)
+		spoke.rotation.z = TAU * i / 6.0
+	for i in 3:
+		var slot := Scenery.box(wheel_rotor, Vector3(0.52, 0.12, 0.12), Vector3(-0.55 + i * 0.55, -0.96, 0.0), gold)
+		slot.rotation.z = -0.18 + i * 0.18
+	RenderStyle.blob_shadow(target_node, 1.5, 0.20)
+
+
+func _story_stage() -> void:
+	var wood := Scenery.material(Color("#7a5236"))
+	var paper := Scenery.material(Color("#fff1cf"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.3)
+	Scenery.box(target_node, Vector3(2.9, 0.24, 1.4), Vector3(0, 0.12, 0), wood)
+	Scenery.box(target_node, Vector3(2.5, 1.35, 0.14), Vector3(0, 1.00, -0.52), paper)
+	for i in 3:
+		var icon := Scenery.picture(target_node, catalog.glyph(int(definition.items[i].glyph)), 0.72, Vector3(-0.78 + i * 0.78, 1.48, -0.42), false)
+		stage_icons.append(icon)
+		icon.visible = false
+	Scenery.box(target_node, Vector3(2.55, 0.10, 0.18), Vector3(0, 0.30, 0.36), gold)
+	RenderStyle.blob_shadow(target_node, 1.5, 0.20)
+
+
+func _treasure_chest() -> void:
+	var chest := _model("chest")
+	if chest:
+		chest.scale = Vector3.ONE * 1.8
+		target_node.add_child(chest)
+		chest_lid = chest.find_child("lid", true, false)
+	var glow := Scenery.material(accent, 0.45)
+	var ring := Scenery.ring(target_node, 1.0, 0.06, Vector3(0, 0.07, 0), glow)
+	ring.rotation.x = PI * 0.5
+	RenderStyle.blob_shadow(target_node, 1.2, 0.24)
+
+
+func _pattern_board() -> void:
+	var wood := Scenery.material(Color("#7a5236"))
+	var paper := Scenery.material(Color("#fff1cf"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.35)
+	Scenery.column(target_node, 0.14, 1.8, Vector3(-0.75, 0.9, 0), wood, 10)
+	Scenery.column(target_node, 0.14, 1.8, Vector3(0.75, 0.9, 0), wood, 10)
+	Scenery.box(target_node, Vector3(2.0, 1.1, 0.12), Vector3(0, 1.45, 0), paper)
+	for i in 3:
+		var icon := Scenery.picture(target_node, catalog.glyph(int(item_specs[definition.sequence[i]].glyph)), 0.56, Vector3(-0.60 + i * 0.60, 1.48, 0.10), false)
+		stage_icons.append(icon)
+	Scenery.box(target_node, Vector3(1.9, 0.08, 0.15), Vector3(0, 0.90, 0), gold)
+	RenderStyle.blob_shadow(target_node, 1.2, 0.20)
+
+
+func _build_item(item: Dictionary) -> void:
+	var node := Node3D.new()
+	node.name = str(item.id)
+	add_child(node)
+	node.position = _ground_point(item.at)
+	node.set_meta("base_y", node.position.y)
+	var model := _model(kind)
+	if model:
+		node.add_child(model)
+		if kind == "letters":
+			model.scale = Vector3.ONE * 0.82
+		elif kind == "pattern":
+			model.scale = Vector3.ONE * 0.92
+	var glyph_index := int(item.get("glyph", -1))
+	if glyph_index >= 0:
+		var glyph_at := Vector3(0, 0.58, 0.48)
+		if kind == "wheel":
+			glyph_at = Vector3(0, 0.52, 0.16)
+		elif kind == "story":
+			glyph_at = Vector3(0, 0.62, 0.10)
+		elif kind == "treasure":
+			glyph_at = Vector3(0, 0.28, 0.38)
+		var glyph := Scenery.picture(node, catalog.glyph(glyph_index), 0.42, glyph_at, true)
+		glyph.no_depth_test = true
+	var glow := Scenery.material(accent, 0.5)
+	var ring := Scenery.ring(node, 0.62, 0.055, Vector3(0, 0.06, 0), glow)
+	ring.rotation.x = PI * 0.5
+	if item.get("rescue", false):
+		for i in 2:
+			var cage := Scenery.ring(node, 0.70, 0.045, Vector3(0, 0.35 + i * 0.42, 0), glow)
+			cage.rotation.x = PI * 0.5
+	var zap := ZapTarget.new(Vector3(1.5, 2.0, 1.5))
+	zap.position = Vector3(0, 0.9, 0)
+	node.add_child(zap)
+	zap.zapped.connect(_on_item_zapped.bind(str(item.id)))
+	item_nodes[item.id] = node
+
+
+func _build_pad(item: Dictionary) -> void:
+	var node := Node3D.new()
+	node.name = str(item.id)
+	add_child(node)
+	node.position = _ground_point(item.at)
+	var model := _model("rune_stone")
+	if model:
+		node.add_child(model)
+	var glyph := Scenery.picture(node, catalog.glyph(int(item.get("glyph", 26))), 0.48, Vector3(0, 1.10, 0.48), true)
+	glyph.no_depth_test = true
+	var area := Area3D.new()
+	area.collision_layer = 0
+	area.collision_mask = 1
+	var shape := CollisionShape3D.new()
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = 1.35
+	cylinder.height = 2.0
+	shape.shape = cylinder
+	shape.position.y = 0.9
+	area.add_child(shape)
+	node.add_child(area)
+	area.body_entered.connect(_on_pad_entered.bind(str(item.id)))
+	var glow := Scenery.material(accent, 0.55)
+	var ring := Scenery.ring(node, 0.85, 0.07, Vector3(0, 0.08, 0), glow)
+	ring.rotation.x = PI * 0.5
+	item_nodes[item.id] = node
+	if activated.has(item.id):
+		_set_pad_active(node, true)
+
+
+func _show_placed(item: Dictionary) -> void:
+	if not is_instance_valid(target_node):
+		return
+	var model := _model(kind)
+	if model == null:
+		return
+	match kind:
+		"letters":
+			var index := _item_index(str(item.id))
+			model.position = Vector3(-0.78 + index * 0.78, 1.10, 0.14)
+			model.scale = Vector3.ONE * 0.62
+			target_node.add_child(model)
+		"wheel":
+			var index := int(item.get("order", 1)) - 1
+			model.position = Vector3(-0.55 + index * 0.55, 0.36, 0.16)
+			model.rotation.z = -0.18 + index * 0.18
+			model.scale = Vector3.ONE * 0.62
+			if is_instance_valid(wheel_rotor):
+				wheel_rotor.add_child(model)
+			else:
+				target_node.add_child(model)
+		"story":
+			var index := _item_index(str(item.id))
+			model.position = Vector3(-0.78 + index * 0.78, 0.48, 0.22)
+			model.scale = Vector3.ONE * 0.42
+			target_node.add_child(model)
+			if index < stage_icons.size():
+				stage_icons[index].visible = true
+		"treasure":
+			model.position = Vector3(0, 0.0, 0)
+			model.scale = Vector3.ONE * 0.45
+			target_node.add_child(model)
+
+
+func _item_index(id: String) -> int:
+	for i in definition.get("items", []).size():
+		if definition.items[i].id == id:
+			return i
+	return 0
+
+
+func _on_item_zapped(id: String) -> void:
+	if complete or carrying == id:
+		return
+	if not carrying.is_empty():
+		narrated.emit(definition.get("hint", catalog.lines.retry))
+		honey_line.emit(catalog.lines.retry)
+		return
+	if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
+		narrated.emit(definition.get("carry", catalog.lines.whisk))
+		honey_line.emit(catalog.lines.whisk)
+		return
+	carrying = id
+	if item_nodes.has(id):
+		item_nodes[id].visible = false
+	cue.emit("rescue" if kind == "letters" else "coin")
+	narrated.emit(definition.get("step", catalog.lines.praise))
+	honey_line.emit(catalog.lines.praise)
+	changed.emit()
+
+
+func _on_pad_entered(_body: Node3D, id: String) -> void:
+	if complete or activated.has(id):
+		return
+	if QuestRules.sequence_accepts(definition, id, sequence_index):
+		activated[id] = true
+		sequence_index += 1
+		save.quest_items[id] = true
+		save.write()
+		_set_pad_active(item_nodes[id], true)
+		narrated.emit(definition.get("step", catalog.lines.praise))
+		honey_line.emit(catalog.lines.praise)
+		changed.emit()
+		if QuestRules.complete(definition, placed, activated):
+			_finish(false)
+	else:
+		narrated.emit(definition.get("hint", catalog.lines.retry))
+		honey_line.emit(catalog.lines.retry)
+
+
+func _on_target_zapped() -> void:
+	if complete:
+		return
+	if carrying.is_empty():
+		narrated.emit(definition.get("hint", catalog.lines.retry))
+		honey_line.emit(catalog.lines.retry)
+		return
+	var item: Dictionary = item_specs[carrying]
+	if not QuestRules.accepts(definition, item, placed):
+		if item_nodes.has(carrying):
+			item_nodes[carrying].visible = true
+		carrying = ""
+		narrated.emit(definition.get("hint", catalog.lines.retry))
+		honey_line.emit(catalog.lines.retry)
+		changed.emit()
+		return
+	var id := carrying
+	carrying = ""
+	placed[id] = true
+	save.quest_items[id] = true
+	save.write()
+	_show_placed(item)
+	if item_nodes.has(id):
+		item_nodes[id].visible = false
+	cue.emit("place")
+	narrated.emit(definition.get("step", catalog.lines.praise))
+	honey_line.emit(catalog.lines.praise)
+	changed.emit()
+	if QuestRules.complete(definition, placed, activated):
+		_finish(false)
+
+
+func _finish(restored: bool) -> void:
+	if complete and not restored:
+		return
+	complete = true
+	if not save.quests.has(quest_id):
+		save.quests[quest_id] = true
+		save.write()
+	if restored:
+		return
+	cue.emit("win")
+	narrated.emit(definition.get("done", catalog.lines.praise))
+	completed.emit(self)
+
+
+func _set_pad_active(node: Node3D, active: bool) -> void:
+	var ring := node.get_node_or_null("ActiveRing")
+	if ring:
+		ring.visible = active
+		return
+	var glow := Scenery.material(Color("#8fffe6"), 0.8)
+	var active_ring := Scenery.ring(node, 0.98, 0.06, Vector3(0, 0.09, 0), glow)
+	active_ring.name = "ActiveRing"
+	active_ring.rotation.x = PI * 0.5
+	active_ring.visible = active
+
+
+func _model(model_kind: String) -> Node3D:
+	var path: String = MODELS.get(model_kind, "")
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var scene := load(path) as PackedScene
+	if scene == null:
+		return null
+	return scene.instantiate() as Node3D
+
+
+func _ground_point(items: Array) -> Vector3:
+	var x := float(items[0])
+	var z := float(items[2])
+	var y := 0.0
+	if get_parent() != null and get_parent().has_method("_ground_at"):
+		y = float(get_parent().call("_ground_at", x, z))
+	return Vector3(x, y + float(items[1]), z)

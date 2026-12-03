@@ -25,6 +25,8 @@ func _ready() -> void:
 	clips = {
 		"zap": _tone([540.0, 890.0], 0.16, 0.15),
 		"coin": _tone([784.0, 1174.7, 1568.0], 0.34, 0.15),
+		"place": _tone([392.0, 523.25, 659.25], 0.46, 0.16),
+		"rescue": _tone([523.25, 659.25, 880.0], 0.52, 0.15),
 		"win": _tone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.86, 0.20),
 		"step": _tone([82.0], 0.12, 0.10, 0.55),
 		"rustle": _noise(0.32, 0.13),
@@ -39,22 +41,47 @@ func _theme_stream(id: String) -> AudioStreamWAV:
 	var root := 261.63
 	var scale := [0, 2, 4, 7, 9, 12, 14, 16]
 	var tempo := 78.0
+	var motif := [0, 2, 4, 7, 4, 2, 0, -3, 0, 2, 4, 9, 7, 4, 2, 0]
+	var chord_roots := [0, 5, 3, 4, 0, 5, 6, 4]
 	match id:
 		"grove":
-			root = 220.0; scale = [0, 2, 3, 7, 9, 12, 14, 15]; tempo = 66.0
+			root = 220.0
+			scale = [0, 2, 3, 7, 9, 12, 14, 15]
+			tempo = 66.0
+			motif = [0, 2, 3, 7, 9, 7, 3, 2, 0, 3, 7, 9, 12, 9, 7, 3]
+			chord_roots = [0, 3, 5, 3, 0, 5, 6, 3]
 		"falls":
-			root = 293.66; scale = [0, 2, 5, 7, 9, 12, 14, 17]; tempo = 88.0
+			root = 293.66
+			scale = [0, 2, 5, 7, 9, 12, 14, 17]
+			tempo = 88.0
+			motif = [0, 2, 5, 7, 9, 12, 9, 7, 5, 7, 9, 12, 14, 12, 9, 5]
+			chord_roots = [0, 5, 3, 4, 0, 5, 6, 4]
 		"peaks":
-			root = 329.63; scale = [0, 2, 4, 7, 9, 12, 16, 19]; tempo = 72.0
+			root = 329.63
+			scale = [0, 2, 4, 7, 9, 12, 16, 19]
+			tempo = 72.0
+			motif = [0, 4, 7, 12, 9, 7, 4, 2, 0, 4, 9, 12, 16, 12, 9, 4]
+			chord_roots = [0, 5, 3, 4, 0, 5, 6, 4]
 		"words":
-			root = 349.23; scale = [0, 2, 4, 5, 7, 9, 12, 14]; tempo = 84.0
+			root = 349.23
+			scale = [0, 2, 4, 5, 7, 9, 12, 14]
+			tempo = 84.0
+			motif = [0, 2, 4, 5, 7, 5, 4, 2, 0, 4, 7, 9, 12, 9, 7, 4]
+			chord_roots = [0, 5, 3, 4, 0, 5, 6, 4]
 		"cove":
-			root = 196.0; scale = [0, 3, 5, 7, 10, 12, 15, 17]; tempo = 60.0
+			root = 196.0
+			scale = [0, 3, 5, 7, 10, 12, 15, 17]
+			tempo = 60.0
+			motif = [0, 3, 5, 10, 7, 5, 3, 0, 0, 5, 7, 12, 10, 7, 5, 3]
+			chord_roots = [0, 5, 3, 4, 0, 5, 6, 4]
 		"hollow":
-			root = 174.61; scale = [0, 3, 7, 10, 12, 15, 19, 22]; tempo = 54.0
+			root = 174.61
+			scale = [0, 3, 7, 10, 12, 15, 19, 22]
+			tempo = 54.0
+			motif = [0, 3, 7, 12, 10, 7, 3, 0, 0, 7, 10, 15, 12, 10, 7, 3]
+			chord_roots = [0, 5, 3, 4, 0, 5, 6, 4]
 	var beat := 60.0 / tempo
 	var bars := 8
-	var chord_roots := [0, 5, 3, 4, 0, 5, 6, 4]
 	var count := roundi(THEME_LENGTH * RATE)
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
@@ -64,21 +91,22 @@ func _theme_stream(id: String) -> AudioStreamWAV:
 		var time := float(i) / RATE
 		var beat_pos := fmod(time, beat) / beat
 		var bar := mini(bars - 1, int(time / (beat * 4.0)))
+		var step := int(floor(time / (beat * 0.5))) % motif.size()
 		var chord: int = chord_roots[bar]
-		var step := int(floor(time / (beat * 0.5))) % 8
-		var note_index: int = (chord + scale[step]) % 24
+		var note_index: int = int(motif[step]) + chord
 		var melody_pitch := root * pow(2.0, float(note_index) / 12.0)
 		var bass_pitch := root * 0.5 * pow(2.0, float(chord) / 12.0)
-		var arp_pitch := root * pow(2.0, float((chord + scale[(step + 2) % 8]) % 24) / 12.0)
-		var env := sin(PI * minf(1.0, beat_pos * 2.0)) * exp(-beat_pos * 3.2)
-		var bass_env := exp(-fmod(time, beat * 2.0) * 2.8)
-		var voice := sin(TAU * melody_pitch * time) * 0.32
-		voice += sin(TAU * melody_pitch * 2.0 * time) * 0.10
-		voice += sin(TAU * arp_pitch * time) * 0.16 * exp(-fmod(time, beat * 0.5) * 5.0)
-		voice += sin(TAU * bass_pitch * time) * 0.22 * bass_env
-		voice += sin(TAU * bass_pitch * 2.0 * time) * 0.05 * bass_env
-		voice *= env * 0.36
-		var breath := random.randf_range(-1.0, 1.0) * 0.006 * env
+		var pad_pitch := root * pow(2.0, float(chord + scale[2]) / 12.0)
+		var env := sin(PI * minf(1.0, beat_pos * 2.0)) * exp(-beat_pos * 3.0)
+		var bass_env := exp(-fmod(time, beat * 2.0) * 2.6)
+		var voice := sin(TAU * melody_pitch * time) * 0.30
+		voice += sin(TAU * melody_pitch * 2.0 * time) * 0.08
+		voice += sin(TAU * melody_pitch * 0.5 * time) * 0.07
+		voice += sin(TAU * pad_pitch * time) * 0.12 * (0.55 + 0.45 * sin(time * 0.7))
+		voice += sin(TAU * bass_pitch * time) * 0.18 * bass_env
+		voice += sin(TAU * bass_pitch * 2.0 * time) * 0.04 * bass_env
+		voice *= env * 0.38
+		var breath := random.randf_range(-1.0, 1.0) * 0.005 * env
 		var sample := clampf(voice + breath, -0.9, 0.9)
 		bytes.encode_s16(i * 2, roundi(sample * 32767.0))
 	var stream := AudioStreamWAV.new()

@@ -1,0 +1,316 @@
+{
+  "grove": {
+    "id": "grove-lost-letters",
+    "kind": "letters",
+    "title": "The Lost Letters",
+    "word": "SUN",
+    "reward": 6,
+    "target": {
+      "id": "grove-word-arch",
+      "label": "Sun Arch",
+      "at": [
+        0,
+        0,
+        18
+      ]
+    },
+    "items": [
+      {
+        "id": "grove-letter-s",
+        "label": "S",
+        "glyph": 22,
+        "at": [
+          -8,
+          0,
+          24
+        ],
+        "rescue": true
+      },
+      {
+        "id": "grove-letter-u",
+        "label": "U",
+        "glyph": 26,
+        "at": [
+          8,
+          0,
+          23
+        ],
+        "rescue": true
+      },
+      {
+        "id": "grove-letter-n",
+        "label": "N",
+        "glyph": 25,
+        "at": [
+          -4,
+          0,
+          21
+        ],
+        "rescue": true
+      }
+    ],
+    "step": [
+      "praise-47aa2927",
+      "You did it!"
+    ],
+    "hint": [
+      "encourage-eda25cda",
+      "Almost! Try once more."
+    ],
+    "done": [
+      "praise-47aa2927",
+      "You did it!"
+    ]
+  },
+  "falls": {
+    "id": "falls-wheel-repair",
+    "kind": "wheel",
+    "title": "The Counting Wheel",
+    "reward": 6,
+    "target": {
+      "id": "falls-wheel-stand",
+      "label": "Counting Wheel",
+      "at": [
+        0,
+        0,
+        18
+      ]
+    },
+    "items": [
+      {
+        "id": "falls-paddle-one",
+        "label": "1",
+        "glyph": 54,
+        "order": 1,
+        "at": [
+          -9,
+          0,
+          24
+        ]
+      },
+      {
+        "id": "falls-paddle-two",
+        "label": "2",
+        "glyph": 53,
+        "order": 2,
+        "at": [
+          9,
+          0,
+          23
+        ]
+      },
+      {
+        "id": "falls-paddle-three",
+        "label": "3",
+        "glyph": 55,
+        "order": 3,
+        "at": [
+          -4,
+          0,
+          21
+        ]
+      }
+    ],
+    "step": [
+      "praise-47aa2927",
+      "You did it!"
+    ],
+    "hint": [
+      "encourage-eda25cda",
+      "Almost! Try once more."
+    ],
+    "done": [
+      "praise-47aa2927",
+      "You did it!"
+    ]
+  },
+  "peaks": {
+    "id": "peaks-step-pattern",
+    "kind": "pattern",
+    "title": "The Remembering Stones",
+    "reward": 6,
+    "target": {
+      "id": "peaks-pattern-board",
+      "label": "Pattern Board",
+      "at": [
+        0,
+        0,
+        18
+      ]
+    },
+    "items": [
+      {
+        "id": "peaks-pad-sun",
+        "label": "sun",
+        "glyph": 26,
+        "at": [
+          -7,
+          0,
+          24
+        ]
+      },
+      {
+        "id": "peaks-pad-leaf",
+        "label": "leaf",
+        "glyph": 32,
+        "at": [
+          0,
+          0,
+          21
+        ]
+      },
+      {
+        "id": "peaks-pad-star",
+        "label": "star",
+        "glyph": 22,
+        "at": [
+          7,
+          0,
+          24
+        ]
+      }
+    ],
+    "sequence": [
+      "peaks-pad-sun",
+      "peaks-pad-star",
+      "peaks-pad-leaf"
+    ],
+    "step": [
+      "praise-47aa2927",
+      "You did it!"
+    ],
+    "hint": [
+      "encourage-eda25cda",
+      "Almost! Try once more."
+    ],
+    "done": [
+      "praise-47aa2927",
+      "You did it!"
+    ]
+  },
+  "words": {
+    "id": "words-story-pages",
+    "kind": "story",
+    "title": "The Missing Story",
+    "reward": 6,
+    "target": {
+      "id": "words-story-stage",
+      "label": "Story Stage",
+      "at": [
+        0,
+        0,
+        18
+      ]
+    },
+    "items": [
+      {
+        "id": "words-page-sun",
+        "label": "sun",
+        "glyph": 89,
+        "at": [
+          -9,
+          0,
+          24
+        ]
+      },
+      {
+        "id": "words-page-dog",
+        "label": "dog",
+        "glyph": 87,
+        "at": [
+          9,
+          0,
+          23
+        ]
+      },
+      {
+        "id": "words-page-hat",
+        "label": "hat",
+        "glyph": 88,
+        "at": [
+          -4,
+          0,
+          21
+        ]
+      }
+    ],
+    "step": [
+      "praise-47aa2927",
+      "You did it!"
+    ],
+    "hint": [
+      "encourage-eda25cda",
+      "Almost! Try once more."
+    ],
+    "done": [
+      "praise-47aa2927",
+      "You did it!"
+    ]
+  },
+  "cove": {
+    "id": "cove-treasure-dive",
+    "kind": "treasure",
+    "title": "The Tidewreck Chest",
+    "reward": 6,
+    "target": {
+      "id": "cove-treasure-chest",
+      "label": "Tidewreck Chest",
+      "at": [
+        0,
+        0,
+        18
+      ]
+    },
+    "items": [
+      {
+        "id": "cove-shell-one",
+        "label": "shell",
+        "glyph": 163,
+        "at": [
+          -9,
+          0,
+          24
+        ],
+        "whisk": true
+      },
+      {
+        "id": "cove-shell-two",
+        "label": "shell",
+        "glyph": 163,
+        "at": [
+          9,
+          0,
+          23
+        ],
+        "whisk": true
+      },
+      {
+        "id": "cove-shell-three",
+        "label": "shell",
+        "glyph": 163,
+        "at": [
+          -4,
+          0,
+          21
+        ],
+        "whisk": true
+      }
+    ],
+    "step": [
+      "praise-47aa2927",
+      "You did it!"
+    ],
+    "hint": [
+      "encourage-eda25cda",
+      "Almost! Try once more."
+    ],
+    "carry": [
+      "call-site-648cb2db",
+      "The Leafwhisk! Hold zap near leaves and they will swirl right up."
+    ],
+    "done": [
+      "praise-47aa2927",
+      "You did it!"
+    ]
+  }
+}

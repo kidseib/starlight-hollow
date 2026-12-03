@@ -2,6 +2,7 @@ class_name AdventureContent
 extends RefCounted
 
 const DATA := "res://world/adventure/content.json"
+const QUESTS := "res://world/adventure/quests.json"
 const TILE := 192
 const PAGE_SIZE := 64
 
@@ -12,6 +13,7 @@ var sun_clock: Dictionary
 var garden: Dictionary
 var hub: Dictionary
 var sky_writer: Dictionary
+var quests: Dictionary
 var cinematic: Array = []
 var pages: Dictionary = {}
 var recordings: Dictionary = {}
@@ -26,6 +28,7 @@ func _init() -> void:
 	garden = data.garden
 	hub = data.hub
 	sky_writer = data.sky_writer
+	quests = JSON.parse_string(FileAccess.get_file_as_string(QUESTS))
 	cinematic = zones.get("meadow", {}).get("opening", {}).get("cinematic", [])
 
 

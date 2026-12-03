@@ -10,6 +10,7 @@ signal sparkle_found(id: String)
 signal bundle_gathered(kind: String)
 signal shard_found(line: Array)
 signal lantern_lit(id: String)
+signal quest_completed(quest: IslandQuest)
 
 var id: String
 var catalog: AdventureContent
@@ -45,6 +46,7 @@ var wonder_line: Array = []
 var wonder_cooldown := 0.0
 var return_lantern: Node3D
 var return_target: ZapTarget
+var quest: IslandQuest
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -116,6 +118,20 @@ func _ready() -> void:
 	add_child(honey)
 	honey.spoke.connect(func(line: Array) -> void: narrated.emit(line))
 	honey.petted.connect(func() -> void: narrated.emit(catalog.lines.praise))
+	if catalog.quests.has(id):
+		quest = IslandQuest.new()
+		quest.setup(id, catalog, checkpoint, accent)
+		quest.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+		quest.honey_line.connect(func(line: Array) -> void:
+			if is_instance_valid(honey):
+				honey.say(line)
+		)
+		quest.changed.connect(func() -> void:
+			if is_instance_valid(honey):
+				honey.cheer(0.65)
+		)
+		quest.completed.connect(func(item: IslandQuest) -> void: quest_completed.emit(item))
+		add_child(quest)
 	_add_return_lantern()
 	update_berry()
 
@@ -135,6 +151,13 @@ func _scenery_exclusions() -> Array[Vector4]:
 		out.append(Vector4(float(landmark_spec.at[0]), float(landmark_spec.at[2]), 12.0, 0))
 	for spec: Dictionary in definition.secrets:
 		out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 1.8, 0))
+	if catalog.quests.has(id):
+		var quest_data: Dictionary = catalog.quests[id]
+		var target: Dictionary = quest_data.get("target", {})
+		if target.has("at"):
+			out.append(Vector4(float(target.at[0]), float(target.at[2]), 5.0, 0))
+		for item: Dictionary in quest_data.get("items", []):
+			out.append(Vector4(float(item.at[0]), float(item.at[2]), 2.4, 0))
 	return out
 
 
@@ -175,6 +198,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
 	_tick_landmark(delta)
+	if is_instance_valid(quest):
+		quest.tick(delta, explorer)
 	_tick_return_lantern(delta, explorer)
 	_tick_curios(delta, explorer)
 	if is_instance_valid(berry):

@@ -23,6 +23,8 @@ var placed := {}
 var grotto := false
 var story := {}
 var return_lights := {}
+var quests := {}
+var quest_items := {}
 const SUBJECTS := ["letters", "words", "numbers", "patterns", "memory", "time"]
 var learning := {}
 var difficulty := "auto"
@@ -51,6 +53,12 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var discovery_ids := {"meadow-sunstone": true}
 	var sparkle_ids := {}
 	var gate_ids := {}
+	var quest_ids := {}
+	var quest_item_ids := {}
+	for quest: Dictionary in content.quests.values():
+		quest_ids[quest.id] = true
+		for item: Dictionary in quest.get("items", []):
+			quest_item_ids[item.id] = true
 	var story_ids := {"story-festival": true, "story-festival-thanks": true}
 	for world: Dictionary in content.zones.values():
 		for lesson: Dictionary in world.stations + world.puzzles:
@@ -95,6 +103,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	for id: String in content.star_order:
 		light_ids[id] = true
 	return_lights = _known_ids(latest.get("return_lights"), light_ids) if ended else {}
+	quests = _known_ids(latest.get("quests"), quest_ids)
+	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	var bundle_data: Variant = latest.get("bundles")
 	var gift_data: Variant = latest.get("gifts")
@@ -127,6 +137,7 @@ func write() -> void:
 		"version": 1, "revision": revision, "zone": zone, "ended": ended,
 		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
 		"story": story.keys(), "return_lights": return_lights.keys(),
+		"quests": quests.keys(), "quest_items": quest_items.keys(),
 		"bundles": bundles, "gifts": gifts, "gates": gates.keys(), "arbor": arbor, "wishes": wishes, "legacy_bonus": legacy_bonus,
 		"upgrades": upgrades.keys(), "shards": shards.keys(), "placed": placed.keys(), "grotto": grotto,
 		"learning": learning, "difficulty": difficulty,
@@ -159,6 +170,8 @@ func island_unlocked(id: String) -> bool:
 
 
 func _zone_has_progress(id: String) -> bool:
+	if content.quests.has(id) and (quests.has(content.quests[id].id) or _quest_has_items(id)):
+		return true
 	for station: Dictionary in content.zones[id].stations:
 		if solved.has(station.id):
 			return true
@@ -181,6 +194,15 @@ func opening_ready() -> bool:
 	return sunbeam_count() >= 3
 
 
+func _quest_has_items(id: String) -> bool:
+	if not content.quests.has(id):
+		return false
+	for item: Dictionary in content.quests[id].get("items", []):
+		if quest_items.has(item.id):
+			return true
+	return false
+
+
 func next_island() -> String:
 	for id: String in content.star_order:
 		if not stars.has(id):
@@ -190,6 +212,9 @@ func next_island() -> String:
 
 func sparkles() -> int:
 	var total := legacy_bonus + collected.size() + (8 if solved.has("meadow-sundial") else 0) + (8 if solved.has("peaks-trace") else 0)
+	for quest: Dictionary in content.quests.values():
+		if quests.has(quest.id):
+			total += int(quest.get("reward", 0))
 	for world: Dictionary in content.zones.values():
 		for station: Dictionary in world.stations + world.puzzles:
 			if solved.has(station.id):

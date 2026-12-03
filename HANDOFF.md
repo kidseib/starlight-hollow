@@ -34,6 +34,16 @@ status on GitHub; older notes describe what was true when they were written.
 > voice 571 clips (566 referenced, 0 missing). No hardware or child playtest
 > yet. See `docs/iterations/59-godot-alpha-6.md`.
 
+> **Godot Alpha 7 quests, 3 December 2026.** The branch now adds five optional
+> island quests: the grove's lost letters, the falls counting wheel, the peaks
+> remembering stones, the glade's missing story and the cove tidewreck chest.
+> `quests.json`, `QuestRules` and `IslandQuest` hold data, rules and 3D; saves add
+> sanitised `quests`/`quest_items`; six new GLBs and five screenshots ship. Every
+> island now has a composed theme. Headless: slice 20, movement 12, collision
+> 103, voice 5, narration 6, opening 22, progression 18, art style 35, moving
+> targets 6, music 9, quest 58, adventure 140, cinematic 9. The full Windows and
+> Android CI build is the next gate. No hardware or child playtest yet.
+
 > **Godot Alpha 7 in progress, 3 December 2026.** The branch now has a shared
 > render baseline (`godot/world/render_style.gd`), no bloom or heavy screen-space
 > effects, contact shadows on signs/friends/landmarks, wooden sign frames, a
