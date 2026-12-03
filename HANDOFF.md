@@ -34,6 +34,16 @@ status on GitHub; older notes describe what was true when they were written.
 > voice 571 clips (566 referenced, 0 missing). No hardware or child playtest
 > yet. See `docs/iterations/59-godot-alpha-6.md`.
 
+> **Godot Alpha 7 in progress, 3 December 2026.** The branch now has a shared
+> render baseline (`godot/world/render_style.gd`), no bloom or heavy screen-space
+> effects, contact shadows on signs/friends/landmarks, wooden sign frames, a
+> readable upright grove storybook, a wooden falls wheel, a subtle ground detail
+> texture, reticle lock/hit feedback and moving answer stones in Tallybrook
+> Falls and Pebblecount Cove. Headless: slice 20, movement 12, collision 103,
+> adventure 140, cinematic 9, art style 35, moving targets 6, voice 571 clips.
+> Fresh captures are in `godot/docs/screenshots/alpha7/`. Not yet published and
+> not yet hardware- or child-tested. See `ALPHA7_PROGRESS.md`.
+
 > **Godot Alpha 4 published, 2 December 2026.** Tag
 > [`godot-alpha.4`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.4)
 > points at `cfa77eb` on `godot-development`. Workflow run

@@ -5,10 +5,12 @@ extends RefCounted
 static func material(color: Color, glow: float = 0.0) -> StandardMaterial3D:
 	var result := StandardMaterial3D.new()
 	result.albedo_color = color
-	result.roughness = 0.72
+	result.roughness = 0.90
+	result.metallic = 0.0
+	result.metallic_specular = 0.06
 	result.rim_enabled = true
-	result.rim = 0.22
-	result.rim_tint = 0.55
+	result.rim = 0.10
+	result.rim_tint = 0.40
 	if glow > 0:
 		result.emission_enabled = true
 		result.emission = color
@@ -87,6 +89,8 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform float saturation : hint_range(0.0, 1.0) = 0.72;
 uniform float brightness : hint_range(0.6, 1.2) = 0.91;
 uniform vec4 tint : source_color = vec4(0.95, 0.98, 0.88, 1.0);
+uniform sampler2D detail_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform float detail_strength = 0.16;
 varying vec3 color_at_vertex;
 varying vec3 color_at_world;
 void vertex() {
@@ -105,6 +109,7 @@ void fragment() {
 """
 	var terrain := ShaderMaterial.new()
 	terrain.shader = shader
+	terrain.set_shader_parameter("detail_tex", load("res://assets/nature/meadow_detail.png"))
 	var cache := {}
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var item := node as MeshInstance3D

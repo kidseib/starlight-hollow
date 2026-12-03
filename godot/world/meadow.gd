@@ -85,7 +85,10 @@ func _ready() -> void:
 	add_child(sound)
 	sound.bus_volume = hud.effects_volume
 	hud.effects_changed = func(volume: float) -> void: sound.bus_volume = volume
-	explorer.zap_fired.connect(func() -> void: sound.effect("zap"))
+	explorer.zap_fired.connect(func() -> void:
+		sound.effect("zap")
+		hud.hit_flash = 1.0
+	)
 	explorer.jumped.connect(func() -> void: sound.effect("jump"))
 	explorer.landed.connect(func() -> void: sound.effect("land"))
 	explorer.pause_requested.connect(_pause)
@@ -104,6 +107,7 @@ func _ready() -> void:
 	var first_beam: Dictionary = catalog.zones["meadow"].opening.sunbeams[0]
 	var first_at := AdventureContent.vec(first_beam.at)
 	mossy.global_position = Vector3(first_at.x, _ground_at(first_at.x, first_at.z) + 0.04, first_at.z)
+	RenderStyle.blob_shadow(mossy, 0.78, 0.24)
 	mossy_base_y = mossy.position.y
 	mossy.scale = Vector3.ONE * 1.05
 	puff_target = ZapTarget.new(Vector3(2, 1.65, 2))
@@ -659,29 +663,9 @@ func _set_sky(palette: Dictionary) -> void:
 	sky.ground_bottom_color = AdventureContent.color(int(palette.grassB)).darkened(0.34)
 	sky.sky_curve = 0.20
 	sky.sun_angle_max = 22.0
-	environment.background_energy_multiplier = 0.72 if meadow else 0.80
-	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#c8dcff"), 0.30)
-	environment.ambient_light_energy = 0.38 if meadow else 0.30
-	environment.ambient_light_sky_contribution = 0.52
-	environment.reflected_light_source = 2
-	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	environment.tonemap_exposure = 0.92 if meadow else 0.80
-	environment.adjustment_enabled = true
-	environment.adjustment_brightness = 0.97
-	environment.adjustment_contrast = 1.16
-	environment.adjustment_saturation = 1.10 if meadow else 1.08
-	environment.fog_light_color = AdventureContent.color(int(palette.fog)).lerp(horizon, 0.36)
-	environment.fog_density = 0.0009 if meadow else 0.0019
-	environment.fog_sky_affect = 0.12
-	environment.glow_enabled = true
-	environment.glow_intensity = 0.26
-	environment.glow_bloom = 0.04
-	environment.glow_hdr_threshold = 1.05
-	$Sun.light_energy = 0.64 if island.id == "hollow" else (1.12 if meadow else 0.95)
-	$Sun.light_color = AdventureContent.color(int(palette.sun)).lerp(Color("#ffd2a0"), 0.34)
-	$Sun.light_angular_distance = 2.6
-	$Sun.shadow_blur = 2.2
-	$Sun.directional_shadow_max_distance = 120.0
+	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#d8e6ff"), 0.24)
+	RenderStyle.apply_environment(environment, meadow, horizon)
+	RenderStyle.apply_sun($Sun, meadow, island.id == "hollow", AdventureContent.color(int(palette.sun)).lerp(Color("#ffd2a0"), 0.28))
 
 func _collect_berry() -> void:
 	progress.stars[island.id] = true

@@ -1787,6 +1787,7 @@
         },
         {
           "id": "falls-spouts",
+          "moving": true,
           "subject": "The Twin Spouts",
           "study": "numbers",
           "kind": "sequence",
@@ -6158,6 +6159,7 @@
         },
         {
           "id": "cove-tide",
+          "moving": true,
           "subject": "The Whispering Tide Pool",
           "study": "letters",
           "kind": "sequence",

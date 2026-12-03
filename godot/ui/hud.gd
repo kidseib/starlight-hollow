@@ -13,6 +13,8 @@ var caption: Label
 var caption_card: Panel
 var complete := false
 var aiming := false
+var aim_pulse := 0.0
+var hit_flash := 0.0
 var caption_time := 0.0
 var adventure_title := ""
 var adventure_goal := ""
@@ -157,6 +159,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var playing := is_instance_valid(explorer) and explorer.active
+	aim_pulse = fmod(aim_pulse + delta * 2.4, 1.0) if aiming else 0.0
+	hit_flash = maxf(0.0, hit_flash - delta * 4.5)
 	if playing:
 		caption_time = maxf(0, caption_time - delta)
 	caption_card.visible = caption_time > 0 and playing and captions_enabled
@@ -215,6 +219,15 @@ func _draw() -> void:
 		_badge(Vector2(size.x * 0.5, 36), "Leafwhisk  •  Basket %d" % basket_count, 17, Color("#9df4de"))
 	draw_circle(center, 8, ink, true, -1, true)
 	draw_circle(center, 5.5, reticle, false, 2.2, true)
+	if aiming:
+		var pulse := 0.5 + 0.5 * sin(aim_pulse * TAU)
+		draw_arc(center, 13.0 + pulse * 4.0, 0.0, TAU, 28, Color(reticle, 0.30 + 0.30 * pulse), 1.6, true)
+		draw_circle(center, 1.7, reticle, true, -1, true)
+	if hit_flash > 0.0:
+		var reach := 15.0 + (1.0 - hit_flash) * 6.0
+		var hit_color := Color(reticle, hit_flash)
+		for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+			draw_line(center + direction * 9.0, center + direction * reach, hit_color, 2.0, true)
 	if not adventure_title.is_empty():
 		var font := get_theme_default_font()
 		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]

@@ -14,6 +14,15 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+### Godot Alpha 7 (in progress)
+
+- Signs are easier to read: wooden posts, a wooden frame and a warm cream face replace the pale floating cards.
+- Letterleaf Grove's storybook now stands upright like an open book, and Tallybrook Falls' counting wheel has a wooden frame.
+- Island light is calmer: no bloom or heavy screen-space effects, softer ambient fill and simple contact shadows under signs, friends and landmarks.
+- The ground carries a subtle grass detail texture, so the islands no longer depend on flat neon colour.
+- Aiming answers back: the reticle pulses over a target and a short hit marker confirms every zap.
+- Tallybrook Falls and Pebblecount Cove now drift their answer stones, so children practise tracking a moving target while keeping every choice forgiving.
+
 ## Godot Alpha 6 — 3 December 2026
 
 

@@ -4,10 +4,13 @@ Ordered by what most helps a five-to-seven-year-old play on their own. Milestone
 and their acceptance criteria live in `PLAN.md`; item detail in
 `docs/BACKLOG.md`. Updated at the end of every iteration.
 
-## Godot native track — after Alpha 6
+## Godot native track — Alpha 7 in progress
 
 Alpha 6 (`godot-alpha.6`, commit `3e968b4`) is a development checkpoint, not the
-finished game. The native branch now has a cohesive five-chapter journey: a
+finished game. Alpha 7 has begun with the fundamentals-first baseline: calmer
+light, contact shadows, readable signs and landmarks, aim feedback and the first
+moving-target puzzles in Tallybrook Falls and Pebblecount Cove. It is not yet
+published. The native branch now has a cohesive five-chapter journey: a
 skippable voiced opening, a spoken arrival, completion and landmark wonder on
 every island, solid scenery and boundaries, steadier movement and touch
 jumping, a Star Tree finale, return lanterns and a verified Windows/Android

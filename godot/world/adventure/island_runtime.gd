@@ -241,30 +241,31 @@ func _add_landmark() -> void:
 		landmark_target.position = Vector3(0, 2.4, 0.8)
 		landmark.add_child(landmark_target)
 		landmark_target.zapped.connect(_landmark_wonder)
+		RenderStyle.blob_shadow(landmark, 2.45, 0.20)
 	var glow := Scenery.material(accent, 0.55)
-	var stone := Scenery.material(Color("#c9c0d6"))
-	var paper := Scenery.material(Color("#f7efd9"))
-	var dark := Scenery.material(Color("#4b4565"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.55)
+	var stone := Scenery.material(Color("#b9aa92"))
+	var wood := Scenery.material(Color("#7a5236"))
+	var paper := Scenery.material(Color("#f7e6c4"))
+	var dark := Scenery.material(Color("#4a3b35"))
 	match String(spec.kind):
 		"book":
 			_solid(landmark, _cylinder(2.2, 0.35), Vector3(0, 0.18, 0))
-			Scenery.box(landmark, Vector3(4.5, 0.28, 2.3), Vector3(0, 0.42, 0), dark)
-			Scenery.box(landmark, Vector3(4.2, 0.16, 2.0), Vector3(0, 0.6, 0), stone)
+			Scenery.box(landmark, Vector3(4.6, 0.30, 2.1), Vector3(0, 0.43, 0), dark)
+			Scenery.box(landmark, Vector3(4.3, 0.14, 1.9), Vector3(0, 0.61, 0), stone)
 			for side in [-1.0, 1.0]:
-				var cover := Scenery.box(landmark, Vector3(2.15, 0.14, 2.75), Vector3(1.05 * side, 0.62, 0), dark)
-				cover.rotation.z = -0.26 * side
-				cover.rotation.y = 0.12 * side
-				var page := Scenery.box(landmark, Vector3(1.95, 0.15, 2.55), Vector3(1.02 * side, 0.76, 0), paper)
-				page.rotation.z = -0.26 * side
-				page.rotation.y = 0.12 * side
+				var cover := Scenery.box(landmark, Vector3(2.18, 2.78, 0.14), Vector3(1.06 * side, 1.82, -0.12), dark)
+				cover.rotation.y = 0.16 * side
+				var page := Scenery.box(landmark, Vector3(2.00, 2.60, 0.16), Vector3(1.02 * side, 1.82, 0.0), paper)
+				page.rotation.y = 0.16 * side
 				for row in 3:
-					var line := Scenery.box(landmark, Vector3(1.62, 0.012, 0.035), Vector3(1.0 * side, 0.86, -0.72 + row * 0.72), dark)
-					line.rotation.z = -0.26 * side
-					line.rotation.y = 0.12 * side
-			Scenery.column(landmark, 0.12, 1.45, Vector3(0, 0.95, 0), dark, 8)
-			Scenery.orb(landmark, 0.18, Vector3(0, 1.72, 0), glow)
+					var line := Scenery.box(landmark, Vector3(1.58, 0.030, 0.030), Vector3(1.02 * side, 1.20 + row * 0.52, 0.10), dark)
+					line.rotation.y = 0.16 * side
+			Scenery.box(landmark, Vector3(0.20, 2.82, 0.28), Vector3(0, 1.82, 0), dark)
+			Scenery.box(landmark, Vector3(0.16, 0.62, 0.04), Vector3(0.36, 1.10, 0.14), gold)
+			Scenery.orb(landmark, 0.16, Vector3(-1.12, 2.88, 0.14), gold)
 			for i in 5:
-				var mote := Scenery.orb(landmark, 0.10, Vector3(-1.6 + i * 0.8, 1.5 + sin(i) * 0.35, 0.4), glow)
+				var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.55), glow)
 				mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		"wheel":
 			_solid(landmark, _cylinder(2.25, 0.5), Vector3(0, 0.25, 0))
@@ -278,7 +279,7 @@ func _add_landmark() -> void:
 				spoke.rotation.z = angle
 			Scenery.orb(wheel, 0.30, Vector3.ZERO, glow)
 			for side in [-1.0, 1.0]:
-				Scenery.column(landmark, 0.30, 3.8, Vector3(side * 2.45, 1.9, 0), stone, 10)
+				Scenery.column(landmark, 0.30, 3.8, Vector3(side * 2.45, 1.9, 0), wood, 10)
 				Scenery.orb(landmark, 0.22, Vector3(side * 2.45, 3.86, 0), glow)
 			for i in 6:
 				var angle := TAU * i / 6.0
@@ -467,7 +468,7 @@ func _add_portal(spec: Dictionary) -> void:
 	arch.set_meta("told", false)
 	var locked: bool = not checkpoint.island_unlocked(spec.to)
 	arch.set_meta("locked", locked)
-	var stone := Scenery.material(Color("#ded0e7"))
+	var stone := Scenery.material(Color("#b9aa92"))
 	var glow := Scenery.material(AdventureContent.color(int(spec.color)), 0.42)
 	var plinth := Scenery.material(Color("#68658a"))
 	for side in [-1.0, 1.0]:
@@ -520,6 +521,7 @@ func _add_friends() -> void:
 		target.position.y = 0.7
 		target.zapped.connect(_greet.bind(friends.size(), spec.fact))
 		_decorate_friend(friend)
+		RenderStyle.blob_shadow(friend, 0.72, 0.24)
 		_keep_out(friend)
 		friends.append(friend)
 		friend_hops.append(0.0)

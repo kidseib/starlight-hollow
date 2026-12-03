@@ -26,6 +26,8 @@ var dim_surface: Material
 var narrowed: Array[int] = []
 var time := 0.0
 var show_step := -1
+var moving := false
+var choice_home: Array[Vector3] = []
 var wait := 0.0
 var watching := false
 var feedback := 0.0
@@ -48,6 +50,7 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 	page = saved_page
 	choices = definition.choices
 	answers = definition.answers
+	moving = bool(data.get("moving", false))
 	if definition.kind == "pages":
 		choices = definition.rounds[page].choices
 		answers = [definition.rounds[page].answer]
@@ -58,14 +61,16 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 func _ready() -> void:
 	_settle_on_ground()
 	_add_base_collision()
-	var marble := Scenery.material(Color("#b4abd2"))
-	var ink := Scenery.material(Color("#3c405c"))
-	idle_surface = Scenery.material(accent, 0.2)
-	bright_surface = Scenery.material(Color("#ffe397"), 0.8)
-	dim_surface = Scenery.material(accent.darkened(0.42), 0.02)
+	var wood := Scenery.material(Color("#8a5b3c"))
+	var stone := Scenery.material(Color("#b9aa92"))
+	var ink := Scenery.material(Color("#3e342f"))
+	var cream := Scenery.material(Color("#fff1cf"))
+	idle_surface = cream
+	bright_surface = Scenery.material(Color("#ffd36e"), 0.8)
+	dim_surface = Scenery.material(Color("#c9bda8"))
 	Scenery.column(self, 2.48, 0.22, Vector3(0, 0.09, 0), ink)
-	Scenery.column(self, 2.31, 0.1, Vector3(0, 0.23, 0), marble)
-	Scenery.ring(self, 2.25, 0.08, Vector3(0, 0.28, 0), idle_surface)
+	Scenery.column(self, 2.31, 0.1, Vector3(0, 0.23, 0), stone)
+	Scenery.ring(self, 2.25, 0.08, Vector3(0, 0.28, 0), wood)
 	center_target = ZapTarget.new(Vector3(1.65, 1.6, 0.8))
 	add_child(center_target)
 	center_target.position = Vector3(0, 3.24, 0)
@@ -88,11 +93,13 @@ func _ready() -> void:
 		var target := ZapTarget.new(Vector3(1.38, 1.36, 1.10))
 		add_child(target)
 		target.position = at
+		choice_home.append(at)
 		target.zapped.connect(select.bind(i))
 		targets.append(target)
-		Scenery.column(self, 0.13, 1.82, Vector3(at.x, 0.93, at.z), marble, 8)
+		Scenery.column(self, 0.13, 1.82, Vector3(at.x, 0.93, at.z), wood, 8)
 		var card := FaceCamera.new()
 		target.add_child(card)
+		Scenery.ring(card, 0.79, 0.055, Vector3(0, 0, 0.02), wood)
 		tiles.append(Scenery.orb(card, 0.72, Vector3.ZERO, idle_surface))
 		tiles.back().scale.z = 0.52
 		Scenery.orb(card, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
@@ -128,6 +135,7 @@ func _settle_on_ground() -> void:
 
 
 func _add_base_collision() -> void:
+	RenderStyle.blob_shadow(self, 2.15, 0.20)
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
 	body.collision_mask = 0
@@ -271,6 +279,9 @@ func face_player(_player: Node3D, _delta: float) -> void:
 func _process(delta: float) -> void:
 	time += delta
 	beacon.position.y = 4.68 + sin(time * 2.6) * 0.17
+	if moving and not solved:
+		for i in mini(targets.size(), choice_home.size()):
+			targets[i].position = choice_home[i] + Vector3(sin(time * 0.95 + i * 1.7) * 0.16, sin(time * 1.35 + i * 0.8) * 0.055, 0.0)
 	if feedback > 0.0:
 		feedback -= delta
 		if feedback <= 0.0 and misses < help_after and not solved:
