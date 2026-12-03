@@ -245,6 +245,8 @@ func _physics_process(delta: float) -> void:
 				current_target.zap()
 		else:
 			whisk_swing = 1.0
+			if current_target and current_target.has_meta("whisk"):
+				current_target.zap()
 	if using_whisk:
 		whisk_swing = move_toward(whisk_swing, 0.0, delta * 5.0)
 		if is_instance_valid(fan):

@@ -3,9 +3,9 @@
 Thirteen 1280×720 captures from the Godot build, taken under Xvfb with software
 OpenGL. The HUD is visible in every shot.
 
-These are Alpha 7 captures, not a release build. They show the calmer lighting
-baseline, wooden sign frames, the upright grove storybook, the wooden falls
-wheel, the shared contact shadows and the five new island quests.
+These captures accompany the `godot-alpha.7` prerelease. They show the calmer
+lighting baseline, wooden sign frames, the upright grove storybook, the wooden
+falls wheel, the shared contact shadows and the five new island quests.
 
 | File | What it shows |
 |---|---|

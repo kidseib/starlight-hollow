@@ -14,7 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-### Godot Alpha 7 (in progress)
+## Godot Alpha 7 — 3 December 2026
 
 - Signs are easier to read: wooden posts, a wooden frame and a warm cream face replace the pale floating cards.
 - Letterleaf Grove's storybook now stands upright like an open book, and Tallybrook Falls' counting wheel has a wooden frame.
@@ -25,6 +25,8 @@ Release notes for every build are generated from this file by
 - Every island now has its own optional adventure: rescue the grove's lost letters, repair the falls counting wheel, step the peaks remembering stones, stage the glade's missing story, and fill the cove's tidewreck chest. Each pays sparkles, speaks every step, and never punishes a wrong try.
 - The counting wheel returns a skipped paddle instead of taking it, so a child can always try the next number.
 - New hand-built 3D pieces (letterling, paddle, rune stone, story page, chest and shell) and a warmer, composed melody for each island.
+- The cove shells now respond to the Leafwhisk itself, so the tool shown in the prompt is the tool that works.
+- A normal-campaign test walks the arches, solves the signs, completes all five quests with real zaps, whisking and stepping, and reloads every completion without paying twice.
 
 ## Godot Alpha 6 — 3 December 2026
 

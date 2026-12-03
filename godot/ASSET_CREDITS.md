@@ -1,6 +1,6 @@
 # Starlight Hollow — asset credits
 
-Alpha 4 ships the following third-party assets and tools. Project-generated
+Alpha 7 ships the following third-party assets and tools. Project-generated
 work is listed separately so a parent, teacher or distributor can audit the
 build without opening the source tree.
 
@@ -52,8 +52,15 @@ build without opening the source tree.
   `bark.png` are generated project textures, not part of the Quaternius kit.
 - The island GLB exports in `godot/assets/models/`, the glyph sheets and the
   adventure code are project work.
-- The Alpha 4 screenshots in `godot/docs/screenshots/alpha4/` were captured
-  from the project itself and may be redistributed with the release.
+- Alpha 7 adds six project-generated quest GLBs in
+  `godot/assets/models/quest/`: letterling, wheel paddle, rune stone, story page,
+  treasure chest and cove shell. They were modelled for this project in Blender
+  and may be redistributed with the release.
+- Alpha 7 adds composed per-island themes generated in `adventure_sound.gd` from
+  project-authored note data. No third-party music recording is shipped.
+- The Alpha 4, Alpha 5, Alpha 6 and Alpha 7 screenshots in
+  `godot/docs/screenshots/` were captured from the project itself and may be
+  redistributed with the release.
 
 ## Reporting a credit problem
 

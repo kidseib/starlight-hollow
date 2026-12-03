@@ -173,6 +173,8 @@ func _build_target() -> void:
 	if kind != "pattern":
 		target_zap = ZapTarget.new(Vector3(2.2, 2.2, 1.3))
 		target_zap.position = Vector3(0, 1.15, 0)
+		if kind == "treasure":
+			target_zap.set_meta("whisk", true)
 		target_node.add_child(target_zap)
 		target_zap.zapped.connect(_on_target_zapped)
 
@@ -287,6 +289,8 @@ func _build_item(item: Dictionary) -> void:
 			cage.rotation.x = PI * 0.5
 	var zap := ZapTarget.new(Vector3(1.5, 2.0, 1.5))
 	zap.position = Vector3(0, 0.9, 0)
+	if item.get("whisk", false):
+		zap.set_meta("whisk", true)
 	node.add_child(zap)
 	zap.zapped.connect(_on_item_zapped.bind(str(item.id)))
 	item_nodes[item.id] = node

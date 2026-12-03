@@ -4,18 +4,18 @@ Ordered by what most helps a five-to-seven-year-old play on their own. Milestone
 and their acceptance criteria live in `PLAN.md`; item detail in
 `docs/BACKLOG.md`. Updated at the end of every iteration.
 
-## Godot native track — Alpha 7 in progress
+## Godot native track — Alpha 7 published, playtest checkpoint next
 
-Alpha 6 (`godot-alpha.6`, commit `3e968b4`) is a development checkpoint, not the
-finished game. Alpha 7 has begun with the fundamentals-first baseline: calmer
-light, contact shadows, readable signs and landmarks, aim feedback, moving-target
-puzzles and five optional island quests with new hand-built props and a composed
-score. It is not yet published. The native branch now has a cohesive five-chapter journey: a
-skippable voiced opening, a spoken arrival, completion and landmark wonder on
+`godot-alpha.7` is the current prerelease. It adds five optional island quests,
+six hand-built quest props, a composed theme for every island, and a verified
+normal-campaign control test. Alpha 7 is a checkpoint for playtesting, not the
+finished game: the underlying island art, characters and animation still need
+the production pass. The native branch now has a cohesive five-chapter journey:
+a skippable voiced opening, a spoken arrival, completion and landmark wonder on
 every island, solid scenery and boundaries, steadier movement and touch
 jumping, a Star Tree finale, return lanterns and a verified Windows/Android
 release pipeline. The work ahead is ordered by what a five-to-seven-year-old
-feels first.
+feels first, and the next decision waits for the Alpha 7 playtest.
 
 1. **Authored characters and animation.** Replace procedural Mossy, Honey and
    the vine tangles with final models, materials and idle/turn/react/greet
@@ -34,6 +34,12 @@ feels first.
 
 ## Done
 
+- **Godot Alpha 7** (3 December 2026, `godot-alpha.7`): five optional island
+  quests with real pickup, carrying, placement and stepping verbs; six
+  hand-built quest props; composed themes for every island; spoken quest
+  guidance and Honey reactions; a normal-campaign control test; and Windows and
+  Android builds with screenshots, checksums and credits. This is the playtest
+  checkpoint before the next production milestone.
 - **Godot Alpha 6** (3 December 2026, `godot-alpha.6`): a spoken wonder on every
   island landmark, deeper island lighting, HUD-visible screenshots, a
   ground-level meadow walk check and a real landmark zap check. Published with
