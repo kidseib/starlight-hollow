@@ -1,6 +1,6 @@
 # Starlight Hollow — agent handoff
 
-Updated: 2 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
+Updated: 3 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
 for where this is going, then this file for what is true right now. Verify release
 status on GitHub; older notes describe what was true when they were written.
 
@@ -44,15 +44,18 @@ status on GitHub; older notes describe what was true when they were written.
 > targets 6, music 9, quest 58, adventure 140, cinematic 9. The full Windows and
 > Android CI build is the next gate. No hardware or child playtest yet.
 
-> **Alpha 7 quests validated in CI, 3 December 2026.** Commit `5304bdb`; run
-> `47032471075` passed `prepare`, `windows-preview` and `android-preview`; the
-> release job stayed skipped because no `[release]` marker was pushed. Windows
-> artifact: 204,407,840-byte PE32+ executable with an embedded PCK; Android
-> artifact: 121,927,165-byte arm64 APK whose pack contains `world/adventure/
-> quests.json` and `island_quest.gdc`. The Windows job ran all smoke suites,
-> including `Quest smoke: 0 failure(s)`, before export. No release was published.
+> **Godot Alpha 7 published, 3 December 2026.** `godot-alpha.7` points at
+> `7cd1b3c`. Workflow run `47035749659` passed prepare, windows-preview,
+> android-preview and adventure-alpha-release. The release carries the Windows
+> x64 ZIP, the Android arm64 APK, thirteen 1280×720 screenshots, `SHA256SUMS.txt`
+> and `ASSET_CREDITS.md`. The release pipeline re-downloaded and checked every
+> asset; all checksums passed. Runtime packs exclude `tests/`, `docs/`, `tools/`,
+> `releases/` and `build/`, while retaining the quest data, scripts and six
+> models. `quest_campaign_smoke.gd` passes 133 checks through the normal arches
+> and real controls. This is the playtest checkpoint; no Windows, Android or
+> child playtest has been done. See `godot/releases/godot-alpha.7.md`.
 
-> **Godot Alpha 7 in progress, 3 December 2026.** The branch now has a shared
+> **Godot Alpha 7 baseline notes, 3 December 2026.** The branch now has a shared
 > render baseline (`godot/world/render_style.gd`), no bloom or heavy screen-space
 > effects, contact shadows on signs/friends/landmarks, wooden sign frames, a
 > readable upright grove storybook, a wooden falls wheel, a subtle ground detail

@@ -2,8 +2,8 @@
 
 Updated: 3 December 2026
 Branch: `godot-development`
-Current published prerelease: `godot-alpha.6`
-Next target: `godot-alpha.7`
+Current published prerelease: `godot-alpha.7`
+Next target: playtest checkpoint, then the production art and character pass
 
 This file is the resume point for Alpha 7. It supersedes the Alpha 5/6
 production order. Read this before changing the game.
@@ -135,14 +135,22 @@ six sparkles, speaks every step, and saves its pieces and completion.
 - `narration_smoke.gd`: 6 pass; `opening_smoke.gd`: 22 pass; `progression_smoke.gd`: 18 pass.
 - `music_smoke.gd`: 9 pass with a composed theme per island.
 - Fresh 1280×720 captures are in `godot/docs/screenshots/alpha7/`.
-- CI run `47032471075` (commit `5304bdb`) passed Windows and Android previews;
-  the Windows job exported a 204,407,840-byte PE32+ executable and ran
-  `Quest smoke: 0 failure(s)`. The Android APK is 121,927,165 bytes and its
-  pack contains `quests.json` and `island_quest.gdc`. No release was published.
+- `quest_campaign_smoke.gd`: 133 pass through the normal arches, signs,
+  Starberries, real zap rays, Leafwhisk switch and stepping; reloads every quest
+  without paying twice.
+- Preview CI run `47035317587` (commit `cd77fe3`) passed Windows and Android;
+  the Windows job ran `Quest smoke: 0 failure(s)` and
+  `Quest campaign smoke: 0 failure(s)` before export.
+- Published `godot-alpha.7` from commit `7cd1b3c` with workflow run
+  `47035749659`. The release pipeline re-downloaded and verified every asset.
+  Windows ZIP is 107,837,001 bytes; Android APK is 100,660,956 bytes; thirteen
+  screenshots, checksums and credits are attached. Runtime packs contain no
+  `docs/`, `tools/`, `tests/`, `releases/` or `build/` paths.
 
 ## Next concrete action
 
-The baseline, aiming feedback, moving targets and five island quests are in
-place. The next work is to deepen the art and character pass, then carry the
-quest work through a full Windows and Android CI build before publishing
-`godot-alpha.7`. The next release gate is the pipeline, not a local success.
+The five quests, composed themes, screenshots and release pipeline are done.
+Stop at the `godot-alpha.7` playtest checkpoint. After the playtest, choose the
+next production milestone from `ROADMAP.md`: authored characters and animation,
+music and sound polish, or the production-standard island pass. Do not start a
+lighting overhaul.

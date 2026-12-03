@@ -64,12 +64,24 @@ Headless, Godot 4.7.2, this tree:
 - `music_smoke.gd`: 9 pass.
 - `quest_smoke.gd`: 58 pass, including a real zap ray, placement, all five
   quests, wrong-order recovery, reload and hostile ids.
+- `quest_campaign_smoke.gd`: 133 pass through the normal arches and signs, all
+  five Starberries, real zap rays, the Leafwhisk switch, stepping, spoken
+  guidance, Honey reactions, rewards and reload.
 - `adventure_smoke.gd`: 140 pass.
 
 `quest_tour.gd` produced five 1280×720 Xvfb/OpenGL captures with the quest HUD.
+
+## Published
+
+`godot-alpha.7` was published from commit `7cd1b3c` by workflow run
+`47035749659`. The release carries Windows x64 and Android arm64 builds,
+thirteen screenshots, `SHA256SUMS.txt` and `ASSET_CREDITS.md`; the pipeline
+re-downloaded and verified every asset. Runtime packs exclude tests, docs,
+tools, releases and build output.
 
 ## Not tested
 
 - No Windows or Android hardware playtest.
 - No child playtest.
-- The full Windows/Android CI build is the next gate.
+- The cove shells were verified with the Leafwhisk in the headless control test,
+  not by hand on a device.
