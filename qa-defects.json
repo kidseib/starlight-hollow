@@ -255,6 +255,19 @@
    "fix": "world/adventure/island_quest.gd: banner moved to y=3.10 with a wood frame and smaller glyphs; letters skip the loose model because the socket face already shows the glyph",
    "status": "fixed",
    "evidence": "godot/docs/qa/alpha84/grove-arch-before-after.png"
+  },
+  {
+   "id": "QA-020",
+   "severity": "P3",
+   "area": "visual/ground props",
+   "title": "Flat pale stone discs repeat across every island and read as paper scraps at distance",
+   "repro": "Look any island release screenshot, e.g. 12-meadow-lookaround-godot-alpha.8.4.png, or walk the island paths",
+   "expected": "Ground stones read as embedded pebbles with some size variation and darker tone at distance",
+   "actual": "Dozens of identical pale flat discs sit on the grass and paths; at 20-40 m they read as white litter",
+   "root_cause": "island scenery scatters one flat stone mesh at a single pale tone with little scale spread and no distance shading",
+   "fix": "Open. Needs the 8.3 prop-placement pass: vary scale/rotation/tone, sink each stone into the ground, thin the count near paths.",
+   "status": "open",
+   "evidence": "godot/docs/qa/alpha84/island-stone-discs.png"
   }
  ]
 }

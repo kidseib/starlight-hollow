@@ -50,6 +50,13 @@ Defects found and fixed in this pass:
 - QA-003 is now re-checked: Honey's closeups (`godot/docs/qa/alpha84/honey-emotes.png`)
   show the whole character in frame with the camera 1.9 m away.
 
+A review of all 43 screenshots published with `godot-alpha.8.4` found one further
+polish item that is not fixed: pale flat stone discs repeat across every island
+and read as white litter at 20-40 m (QA-020, P3, open; evidence
+`godot/docs/qa/alpha84/island-stone-discs.png`). The same review found no
+missing assets, no HUD collisions and no untextured placeholders in the release
+frames.
+
 Still open from this pass: the stacked rock plates on the falls rim (QA-008)
 are baked into the merged `falls.glb` art, so they need the 8.3 scatter
 generator rather than a runtime fix. The grey slabs at the horizon were not
@@ -269,6 +276,7 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-017 | P2 | Unattached puzzle stage art floated over every island | Fixed |
 | QA-018 | P2 | QA harness could reuse a stale screenshot | Fixed (tooling) |
 | QA-019 | P3 | Completed word banner overlapped the arch; placed letters read as eggs | Fixed |
+| QA-020 | P3 | Pale stone discs read as white litter at distance | Open (8.3 props) |
 
 ## 11. Limitations
 
