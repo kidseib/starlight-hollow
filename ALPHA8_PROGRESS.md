@@ -24,11 +24,11 @@ repeat obsolete capability evaluations. Do not reset or discard useful work.
 
 - Branch: `godot-development`
 - Published baseline before this checkpoint: `godot-alpha.7` (`7cd1b3c`)
-- Release candidate: `godot-alpha.8.1`, Windows-only developer preview
-- Safe code commit: `85a4582` (local Alpha 8 code checkpoint)
-- Documentation commit: `feefeb7`
-- Publication status: see the tag and workflow run recorded at the bottom of
-  this file after the release completes.
+- Published release: `godot-alpha.8.1`, Windows-only developer preview
+- Release commit: `120c156` (`120c1566c22f8d48bb0c4e51a9a955f74e722189`)
+- Earlier local checkpoints: `85a4582` (code) and `feefeb7` (docs)
+- Publication status: published; workflow run `47064881123` succeeded on
+  3 December 2026. The release job re-downloaded and verified every asset.
 - Active task: owner Windows hardware pass on the published ZIP, then the next
   world-integrity and art pass.
 
@@ -155,8 +155,18 @@ $E --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.g
 
 ## Release record
 
-- Tag: `godot-alpha.8.1` (publication pending in this release commit)
+- Tag: [`godot-alpha.8.1`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.8.1)
+- Tag target: `120c1566c22f8d48bb0c4e51a9a955f74e722189`
+- Workflow: [`47064881123`](https://github.com/kidseib/starlight-hollow/actions/runs/47064881123)
+  — `prepare`, `windows-preview` and `adventure-alpha-release` succeeded;
+  `android-preview` was intentionally skipped for this Windows-only preview.
 - Release notes: `godot/releases/godot-alpha.8.1.md`
-- Publication workflow: `.github/workflows/godot-playtest.yml`
-- Actual workflow run, commit and checksum verification: append here when the
-  publication job completes.
+- Assets: Windows x64 ZIP (108,424,888 bytes), screenshots ZIP (1,919,639
+  bytes), three PNGs, `START-HERE.txt`, `DEVELOPER-CONSOLE.md`,
+  `PORTABLE-SAVES.md`, `ASSET_CREDITS.md` and `SHA256SUMS.txt`.
+- Independent verification after publication: every SHA-256 entry passed; the
+  ZIP contained exactly `StarlightHollow.exe`, `START-HERE.txt`,
+  `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md` and `ASSET_CREDITS.md`; the EXE
+  began with `MZ` and contained `GDPC`; the screenshots ZIP contained exactly
+  three PNGs. CI also ran the exported pack through `adventure_smoke` and got
+  0 failures.

@@ -44,19 +44,18 @@ status on GitHub; older notes describe what was true when they were written.
 > targets 6, music 9, quest 58, adventure 140, cinematic 9. The full Windows and
 > Android CI build is the next gate. No hardware or child playtest yet.
 
-> **Godot Alpha 8.1 release candidate, 3 December 2026.** The
-> `godot-development` branch now has portable Windows data, explicit legacy
-> import, the hidden developer console, opening-first hub gating, hub audio and
-> collision lifecycle fixes, authored Mossy Puff and Star Tree models, and the
-> scaled-tree collision fix. The headless suite is **15 scripts, 0 failures**
-> (`slice`, `movement`, `collision`, `narration`, `progression`,
-> `voice_library`, `hub_lifecycle`, `narration_lifecycle`,
-> `developer_console`, `storage_paths`, `adventure` 140 checks, `quest`,
-> `quest_campaign` 133 checks, `parent_gate`). The release candidate is a
-> Windows-only developer preview with a portable ZIP, three current 1152×648
-> screenshots, checksums, credits, release notes, console instructions and save
-> instructions. No Windows hardware, gamepad, touch, child or listening
-> playtest has been done. See `ALPHA8_PROGRESS.md` for the exact remaining work.
+> **Godot Alpha 8.1 published, 3 December 2026.** Tag `godot-alpha.8.1`
+> points at `120c156`; workflow run `47064881123` passed `prepare`,
+> `windows-preview` and `adventure-alpha-release`. The release is a Windows-only
+> developer preview: portable ZIP, three current 1152×648 screenshots,
+> `SHA256SUMS.txt`, credits, release notes, console instructions and save
+> instructions. The ZIP contains the executable, `START-HERE.txt`,
+> `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md` and `ASSET_CREDITS.md`. CI ran the
+> full headless suite with 0 failures and ran `adventure_smoke` against the
+> exported pack with 0 failures. The published assets were re-downloaded and
+> every checksum passed. `android-preview` was intentionally skipped. No Windows
+> hardware, gamepad, touch, child or listening playtest has been done. See
+> `ALPHA8_PROGRESS.md` for the exact remaining work.
 
 > **Godot Alpha 7 published, 3 December 2026.** `godot-alpha.7` points at
 > `7cd1b3c`. Workflow run `47035749659` passed prepare, windows-preview,
