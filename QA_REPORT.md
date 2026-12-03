@@ -37,6 +37,7 @@ white blobs were traced (they are the background cloud sprites, not geometry).
 | QA-028 | P2 | The carried golden star spawned inside the trunk collider at canopy height |
 | QA-029 | P2 | Planting the star changed nothing visible; `tree_unfold` was dead code |
 | QA-030 | P2 | Every island rendered washed out by filmic tonemapping over 1.6 irradiance |
+| QA-031 | P2 | The Star Tree read as a beach umbrella: the Alpha 2 placeholder tree was still drawn over it |
 
 Evidence lives in `godot/docs/qa/alpha9/` (before/after pairs, same camera).
 The canopy now renders (0.37, 0.55, 0.35) against its authored (0.28, 0.57,
@@ -52,11 +53,18 @@ home. The narration still names the Falls path in the same breath.
 playthroughs A 12/12, B 70/70, C 73/73, grove visual 13/13, return-of-light
 12/12. All on llvmpipe under Xvfb; no Windows hardware run.
 
-**Still open for 9.1.** The Star Tree landmark itself is an imported GLB whose
-seventeen flat limbs read as an umbrella from the path, and the Meadow still
-scatters its activities instead of composing a welcoming village. The grove
-arrival view is dominated by bare dirt wedges and repeated letter signboards.
-These are the next art tasks, not cosmetic polish.
+**Landmark.** QA-031: `_style_star_tree()` was dead code that recoloured the
+Alpha 2 placeholder tree instead of removing it, so a flat board umbrella was
+drawn over the modelled Star Tree. The placeholder is now hidden and three tiers
+of round tapered limbs with leaf tips reach into the canopy. The probe tool
+(`Meadow/Node87/StarTree/wish-tree-static`) is what proved which node owned the
+umbrella after two wrong guesses, so keep it for the next art pass.
+
+**Still open for 9.1.** A small brown asterisk of imported limb boards is still
+visible at the trunk top from the path, and the Meadow still scatters its
+activities instead of composing a welcoming village. The grove arrival view is
+dominated by bare dirt wedges and repeated letter signboards. These are the next
+art tasks, not cosmetic polish.
 
 ## 0a. Alpha 8.4 pass
 

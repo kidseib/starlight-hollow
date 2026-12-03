@@ -448,6 +448,7 @@ func _build_star_tree() -> void:
 	if star_tree == null:
 		return
 	_add_tree_collision(star_tree, 1.45, 5.0)
+	_shape_star_tree(star_tree)
 	var moss := StandardMaterial3D.new()
 	moss.albedo_color = Color("#5d8f45")
 	moss.roughness = 1.0
@@ -592,6 +593,64 @@ func _build_star_tree() -> void:
 	tree_light.omni_range = 16.0
 	tree_light.position = Vector3(0, 3.0, 6.0)
 	add_child(tree_light)
+
+
+## The imported tree fans seventeen flat boards out of the trunk at one
+## height, which reads as a beach umbrella from the meadow path. Hide the
+## boards and grow three tiers of round limbs that reach into the canopy.
+func _shape_star_tree(tree: Node3D) -> void:
+	var box := _bounds(tree)
+	var height := maxf(box.size.y, 1.0)
+	var base := box.position.y
+	for limb in tree.find_children("limb_*", "MeshInstance3D", true, false):
+		(limb as MeshInstance3D).visible = false
+	# The importer drops the glTF node names, so the boards are found by
+	# shape: one thin axis and one long axis, unlike the rounded canopy lobes.
+	for mesh_node in tree.find_children("*", "MeshInstance3D", true, false):
+		var board := mesh_node as MeshInstance3D
+		if board.mesh == null:
+			continue
+		var size: Vector3 = (board.global_transform * board.mesh.get_aabb()).size
+		var dims: Array[float] = [size.x, size.y, size.z]
+		dims.sort()
+		if dims[0] < 0.32 and dims[2] > 1.0:
+			board.visible = false
+	var bark := Scenery.material(Color("#6b4a33"))
+	var tiers: Array[Vector2] = [Vector2(0.36, 3), Vector2(0.46, 4), Vector2(0.56, 4)]
+	for tier in tiers:
+		var at_y := base + height * tier.x
+		var count := int(tier.y)
+		var trunk := maxf(0.020 * height, 0.10)
+		for i in count:
+			var angle := TAU * i / count + tier.x * 9.0
+			var reach := height * (0.085 + 0.015 * (i % 3))
+			var from := Vector3(cos(angle) * trunk * 0.6, at_y, 4.0 + sin(angle) * trunk * 0.6)
+			var to := Vector3(cos(angle) * reach, at_y + height * (0.08 + 0.02 * (i % 2)), 4.0 + sin(angle) * reach)
+			_branch(self, from, to, trunk * 1.2, bark)
+			var leaf := Scenery.material(Color("#4f8f5e"))
+			Scenery.orb(self, height * 0.030, to, leaf)
+			if i % 2 == 0:
+				var twig_end := to + Vector3(cos(angle + 0.5) * reach * 0.45, height * 0.07, sin(angle + 0.5) * reach * 0.45)
+				_branch(self, to, twig_end, trunk * 0.8, bark)
+
+
+func _branch(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface: Material) -> void:
+	var span := to - from
+	if span.length() < 0.01:
+		return
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius * 0.30
+	mesh.bottom_radius = radius
+	mesh.height = span.length()
+	mesh.radial_segments = 8
+	mesh.rings = 1
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.material_override = surface
+	parent.add_child(node)
+	node.position = (from + to) * 0.5
+	node.look_at_from_position(node.position, to, Vector3.UP if absf(span.normalized().y) < 0.98 else Vector3.FORWARD)
+	node.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 
 
 func _build_pond_bridge() -> void:

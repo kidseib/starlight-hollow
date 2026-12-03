@@ -1077,17 +1077,14 @@ func _on_rescue_cleared() -> void:
 
 
 func _style_star_tree() -> void:
-	var bark := Scenery.material(Color("#704735"), 0.0)
-	var bark_light := Scenery.material(Color("#98664f"), 0.0)
-	var leaves := [Scenery.material(Color("#2f6e4f"), 0.0), Scenery.material(Color("#43855b"), 0.0), Scenery.material(Color("#5b9b69"), 0.0)]
-	for name in ["wish-tree-static", "wish-tree-static2"]:
-		var tree := $Meadow.find_child(name, true, false) as MeshInstance3D
-		if tree:
-			tree.material_override = bark if name.ends_with("static") else bark_light
-	for i in 5:
-		var canopy := $Meadow.find_child("Mesh%d" % (i + 3), true, false) as MeshInstance3D
-		if canopy:
-			canopy.material_override = leaves[i % leaves.size()]
+	# The Alpha 2 placeholder tree still ships inside the meadow scene and its
+	# flat board branches read as a beach umbrella over the modelled Star Tree,
+	# so the placeholder is switched off instead of recoloured.
+	var legacy: Array[String] = ["wish-tree-static", "wish-tree-static2", "Mesh3", "Mesh4", "Mesh5", "Mesh6", "Mesh7"]
+	for name in legacy:
+		var piece := find_child(name, true, false) as MeshInstance3D
+		if piece:
+			piece.visible = false
 
 
 func _add_grove_trail(portal: Vector3) -> void:
@@ -1113,6 +1110,7 @@ func _add_tree_sockets() -> void:
 		var at := Vector3((i - 2) * 1.45, 1.85, 0)
 		Scenery.orb(sockets, 0.29, at, rose)
 	_add_tree_crown()
+	_style_star_tree()
 	tree_light = OmniLight3D.new()
 	add_child(tree_light)
 	meadow_extras.append(tree_light)

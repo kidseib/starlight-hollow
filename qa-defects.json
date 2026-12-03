@@ -402,6 +402,20 @@
       "fix": "Linear tonemapping at exposure 0.86 with ambient 0.52 and sky contribution 0.28; the canopy now renders (0.37, 0.55, 0.35)",
       "status": "fixed",
       "evidence": "Full suite and playthroughs A/B/C green; godot/docs/qa/alpha9/tree-restored-filmic.png vs tree-restored-linear.png and grove-arrival-linear.png"
+    },
+    {
+      "id": "QA-031",
+      "severity": "P2",
+      "area": "meadow / landmark",
+      "title": "The Star Tree read as a beach umbrella because the Alpha 2 placeholder tree was still drawn over it",
+      "found": "2026-12-03",
+      "repro": "Stand on the meadow path and look at the Star Tree; tools/qa/qa_probe_tree_meshes.gd lists Meadow/Node87/StarTree/wish-tree-static as visible with a 9 m bounding box",
+      "expected": "One readable tree: a modelled trunk with branches that reach into the canopy",
+      "actual": "A legacy placeholder trunk with flat board branches sat in the same spot as the imported Star Tree, and _style_star_tree() recoloured it but was never called",
+      "root_cause": "_style_star_tree() was dead code and only recoloured the placeholder instead of removing it",
+      "fix": "_style_star_tree() now hides wish-tree-static, wish-tree-static2 and the Mesh3-Mesh7 canopy and is called from _add_tree_sockets(); three tiers of round tapered limbs with leaf tips replace the board silhouette",
+      "status": "fixed",
+      "evidence": "godot/docs/qa/alpha9/star-tree-after-landmark-pass.png vs star-after-placement-fix.png; suite and playthroughs A/B/C still green"
     }
   ]
 }

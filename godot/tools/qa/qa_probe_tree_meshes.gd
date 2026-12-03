@@ -32,4 +32,27 @@ func _scenario() -> void:
 	_note("%d meshes within 14 m of the tree" % found.size())
 	for row in found.slice(0, 45):
 		print("MESH d=%.1f %s at %s scale %s albedo %s" % [row[0], row[1], row[2], row[3], row[4]])
+	var hidden: Array[String] = []
+	for node in game.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh == null:
+			continue
+		var box: AABB = mesh_node.global_transform * mesh_node.mesh.get_aabb()
+		var centre := box.get_center()
+		if centre.y > 3.6 and centre.y < 7.2 and Vector2(centre.x, centre.z - 4.0).length() < 3.4:
+			hidden.append("%s y=%.1f size=%s" % [mesh_node.name, centre.y, box.size])
+			if String(mesh_node.name).begins_with("wish"):
+				_note("path=%s visible=%s" % [game.get_path_to(mesh_node), mesh_node.is_visible_in_tree()])
+			mesh_node.visible = false
+	_note("hidden near crown: %s" % ", ".join(hidden.slice(0, 14)))
+	_capture("probe-hidden")
+	var best: Node = null
+	for node in game.find_children("*", "Node3D", true, false):
+		if best == null or node.get_child_count() > best.get_child_count():
+			best = node
+	if best != null:
+		var names: Array[String] = []
+		for child in best.get_children():
+			names.append(child.name)
+		_note("tree=%s children(%d): %s" % [best.name, best.get_child_count(), ", ".join(names.slice(0, 40))])
 	_capture("probe-tree")
