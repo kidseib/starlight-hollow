@@ -125,36 +125,7 @@ func _build_grass() -> void:
 
 
 func _grass_mesh() -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for blade in 7:
-		var angle := TAU * blade / 7.0
-		var direction := Vector3(cos(angle), 0, sin(angle))
-		var side := Vector3(-sin(angle), 0, cos(angle)) * 0.035
-		var height := rng.randf_range(0.26, 0.44)
-		var base := direction * 0.06
-		var mid := direction * 0.14 + Vector3.UP * height * 0.55 + side * 0.025
-		var tip := direction * 0.23 + Vector3.UP * height
-		tool.set_color(Color("#91b979"))
-		tool.add_vertex(base - side)
-		tool.set_color(Color("#91b979"))
-		tool.add_vertex(base + side)
-		tool.set_color(Color("#c2dc9f"))
-		tool.add_vertex(mid + side)
-		tool.set_color(Color("#91b979"))
-		tool.add_vertex(base - side)
-		tool.set_color(Color("#c2dc9f"))
-		tool.add_vertex(mid + side)
-		tool.set_color(Color("#c2dc9f"))
-		tool.add_vertex(mid - side)
-		tool.set_color(Color("#c2dc9f"))
-		tool.add_vertex(mid - side)
-		tool.set_color(Color("#e1eac7"))
-		tool.add_vertex(mid + side)
-		tool.set_color(Color("#e1eac7"))
-		tool.add_vertex(tip)
-	tool.generate_normals()
-	return tool.commit()
+	return Scenery.grass_clump_mesh(rng)
 
 
 func _build_flowers() -> void:
@@ -266,28 +237,7 @@ func _build_flowers() -> void:
 
 
 func _flower_mesh() -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for petal in 5:
-		var angle := TAU * petal / 5.0
-		var direction := Vector3(cos(angle), 0.0, sin(angle))
-		var side := Vector3(-sin(angle), 0.0, cos(angle))
-		var root := direction * 0.018
-		var left := root + side * 0.050 + direction * 0.035
-		var right := root - side * 0.050 + direction * 0.035
-		var tip := direction * 0.108 + Vector3.UP * 0.014
-		for vertex in [root, left, tip, root, tip, right]:
-			tool.set_color(Color.WHITE)
-			tool.add_vertex(vertex)
-	var heart := Vector3.UP * 0.006
-	for step in 6:
-		var a := TAU * step / 6.0
-		var b := TAU * (step + 1) / 6.0
-		for vertex in [heart, Vector3(cos(b) * 0.026, 0.006, sin(b) * 0.026), Vector3(cos(a) * 0.026, 0.006, sin(a) * 0.026)]:
-			tool.set_color(Color("#ffd76a"))
-			tool.add_vertex(vertex)
-	tool.generate_normals()
-	return tool.commit()
+	return Scenery.flower_clump_mesh()
 
 
 func _petal_material() -> StandardMaterial3D:

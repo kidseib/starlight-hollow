@@ -320,28 +320,31 @@ func _build_welcome_gate() -> void:
 
 
 func _scatter_grass() -> void:
-	var mesh := _first_mesh("res://assets/nature/Grass.glb")
-	if mesh == null:
-		return
+	var mesh := Scenery.grass_clump_mesh(rng)
+	var unit := 1.0
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
 	mm.mesh = mesh
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
-	for i in 5200:
-		var x := rng.randf_range(-52, 52)
-		var z := rng.randf_range(-52, 52)
+	for i in 16000:
+		# Bias the scatter toward the playable heart of the meadow: dense ground
+		# cover where the child actually walks, thin at the rim.
+		var spread := sqrt(rng.randf()) * 52.0
+		var angle := rng.randf() * TAU
+		var x := cos(angle) * spread
+		var z := sin(angle) * spread
 		if is_on_path(x, z, 0.3):
 			continue
 		if Vector2(x + 16, (z - 8) / 0.74).length() < 8.0:
 			continue
 		if Vector2(x, z).length() > 56.0:
 			continue
-		var s := rng.randf_range(0.55, 1.3)
+		var s := unit * rng.randf_range(0.7, 1.5)
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.4), s))
-		transforms.append(Transform3D(basis, Vector3(x, height_at(x, z) + 0.02, z)))
-		colors.append(Color(0.72 + rng.randf() * 0.2, 0.85 + rng.randf() * 0.12, 0.54 + rng.randf() * 0.15))
+		transforms.append(Transform3D(basis, Vector3(x, height_at(x, z) + 0.01, z)))
+		colors.append(Color(0.68 + rng.randf() * 0.22, 0.82 + rng.randf() * 0.15, 0.50 + rng.randf() * 0.16))
 	mm.instance_count = transforms.size()
 	for i in transforms.size():
 		mm.set_instance_transform(i, transforms[i])
@@ -359,9 +362,7 @@ func _scatter_grass() -> void:
 
 
 func _scatter_flowers() -> void:
-	var mesh := _first_mesh("res://assets/nature/Flowers.glb")
-	if mesh == null:
-		return
+	var mesh := Scenery.flower_clump_mesh()
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
@@ -369,15 +370,20 @@ func _scatter_flowers() -> void:
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
 	var palette := [Color("#ffd86c"), Color("#ff9eb5"), Color("#a8d8ff"), Color("#f3e7ff"), Color("#ffb86e")]
-	for i in 420:
-		var x := rng.randf_range(-38, 38)
-		var z := rng.randf_range(-28, 36)
-		if is_on_path(x, z, 0.8) or Vector2(x + 16, (z - 8) / 0.74).length() < 8.0:
-			continue
-		var s := rng.randf_range(0.5, 1.05)
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
-		transforms.append(Transform3D(basis, Vector3(x, height_at(x, z) + 0.02, z)))
-		colors.append(palette[rng.randi() % palette.size()])
+	var unit := 1.35
+	# Blooms grow in drifts, the way a meadow does, instead of an even sprinkle.
+	for i in 130:
+		var centre := Vector2(rng.randf_range(-40, 40), rng.randf_range(-30, 38))
+		var tint: Color = palette[rng.randi() % palette.size()]
+		for j in rng.randi_range(4, 12):
+			var x := centre.x + rng.randf_range(-2.6, 2.6)
+			var z := centre.y + rng.randf_range(-2.6, 2.6)
+			if is_on_path(x, z, 0.8) or Vector2(x + 16, (z - 8) / 0.74).length() < 8.0:
+				continue
+			var s := unit * rng.randf_range(0.8, 1.4)
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
+			transforms.append(Transform3D(basis, Vector3(x, height_at(x, z) + 0.01, z)))
+			colors.append(tint.lerp(Color.WHITE, rng.randf() * 0.25))
 	mm.instance_count = transforms.size()
 	for i in transforms.size():
 		mm.set_instance_transform(i, transforms[i])

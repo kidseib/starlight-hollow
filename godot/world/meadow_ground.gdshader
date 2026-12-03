@@ -5,6 +5,7 @@ uniform sampler2D ground_texture : source_color, filter_linear_mipmap, repeat_en
 uniform sampler2D detail_texture : source_color, filter_linear_mipmap, repeat_enable;
 uniform float detail_scale = 34.0;
 uniform float detail_strength = 0.34;
+uniform float macro_scale = 6.0;
 
 varying vec3 world_position;
 
