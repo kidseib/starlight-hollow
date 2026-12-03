@@ -74,14 +74,14 @@ static func picture(parent: Node3D, texture: Texture2D, width: float, at: Vector
 static func grass_clump_mesh(rng: RandomNumberGenerator) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for blade in 7:
-		var angle := TAU * blade / 7.0
+	for blade in 11:
+		var angle := TAU * blade / 11.0
 		var direction := Vector3(cos(angle), 0, sin(angle))
-		var side := Vector3(-sin(angle), 0, cos(angle)) * 0.035
-		var height := rng.randf_range(0.26, 0.44)
-		var base := direction * 0.06
-		var mid := direction * 0.14 + Vector3.UP * height * 0.55 + side * 0.025
-		var tip := direction * 0.23 + Vector3.UP * height
+		var side := Vector3(-sin(angle), 0, cos(angle)) * 0.022
+		var height := rng.randf_range(0.20, 0.36)
+		var base := direction * 0.05
+		var mid := direction * 0.12 + Vector3.UP * height * 0.55 + side * 0.015
+		var tip := direction * 0.26 + Vector3.UP * height
 		tool.set_color(Color("#91b979"))
 		tool.add_vertex(base - side)
 		tool.set_color(Color("#91b979"))

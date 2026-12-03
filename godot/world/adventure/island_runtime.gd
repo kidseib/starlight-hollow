@@ -12,6 +12,10 @@ signal shard_found(line: Array)
 signal lantern_lit(id: String)
 signal quest_completed(quest: IslandQuest)
 
+const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
+## Collision layer reserved for walkable terrain, used by the trail builder.
+const TERRAIN_LAYER := 4
+
 var id: String
 var catalog: AdventureContent
 var checkpoint: AdventureSave
@@ -68,10 +72,16 @@ func _ready() -> void:
 			"grassB": AdventureContent.color(int(definition.palette.grassB)),
 			"grassC": AdventureContent.color(int(definition.palette.grassC)),
 		})
-		landscape.find_child("Walkable", true, false).create_trimesh_collision()
+		var walkable: Node = landscape.find_child("Walkable", true, false)
+		walkable.create_trimesh_collision()
+		for child in walkable.get_children():
+			var body := child as StaticBody3D
+			if body != null:
+				body.collision_layer |= TERRAIN_LAYER
 		var scenery := StorybookScenery.new()
 		scenery.setup(id, definition, landscape, _scenery_exclusions())
 		add_child(scenery)
+		IslandPathsScript.build(self, definition, _terrain_height)
 	if not definition.puzzles.is_empty():
 		var art := load("res://assets/models/%s-puzzles.glb" % id) as PackedScene
 		if art:
@@ -247,6 +257,13 @@ func _ground_at(x: float, z: float) -> float:
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	return hit.position.y if not hit.is_empty() else 0.0
+
+
+## Terrain-only height: trails must not climb trees, rocks or study stations.
+func _terrain_height(x: float, z: float) -> float:
+	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), TERRAIN_LAYER)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return hit.position.y if not hit.is_empty() else INF
 
 
 func _solid(parent: Node3D, shape: Shape3D, at: Vector3) -> StaticBody3D:
