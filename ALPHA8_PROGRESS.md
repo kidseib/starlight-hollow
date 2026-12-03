@@ -95,7 +95,7 @@ repeat obsolete capability evaluations. Do not reset or discard useful work.
 
 ## Verification
 
-- Headless full suite, 15 scripts, **0 failures**:
+- Headless full suite, 15 scripts, all exit 0; 14 print `0 failure(s)` (voice library exits 0 without a summary line):
   `slice`, `movement`, `collision`, `narration`, `progression`,
   `voice_library`, `hub_lifecycle`, `narration_lifecycle`,
   `developer_console`, `storage_paths`, `adventure` (140 checks),
