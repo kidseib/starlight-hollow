@@ -447,6 +447,7 @@ func _build_star_tree() -> void:
 	star_tree = _add_scene("res://assets/models/star_tree_alpha8.glb", Vector3(0, 0, 4), 4.6, 0.18)
 	if star_tree == null:
 		return
+	_rebase_tree_parts(star_tree)
 	_add_tree_collision(star_tree, 1.45, 5.0)
 	_shape_star_tree(star_tree)
 	_fit_tree_face(star_tree)
@@ -596,11 +597,36 @@ func _build_star_tree() -> void:
 	add_child(tree_light)
 
 
+func _rebase_tree_parts(tree: Node3D) -> void:
+	# This asset's meshes are Y-up but its exported part offsets describe
+	# the Blender ground plane. Convert offsets only, keeping the meshes upright.
+	var trunk := tree.find_child("trunk", true, false) as MeshInstance3D
+	if trunk == null:
+		return
+	var origin := trunk.position
+	for part: MeshInstance3D in tree.find_children("*", "MeshInstance3D", true, false):
+		var source := part.position - origin
+		part.position = Vector3(source.x, -source.z, source.y)
+		if part.name.begins_with("limb_") or part.name.begins_with("root_") or part.name.begins_with("thread_") or part.name.begins_with("light_") or part.name.begins_with("trunk_band"):
+			part.hide()
+	var box := trunk.global_transform * trunk.mesh.get_aabb()
+	tree.position.y += height_at(0, 4) + 0.02 - box.position.y
+	var bark := Scenery.material(Color("#694d38"))
+	for i in 6:
+		var angle := TAU * i / 6.0
+		var direction := Vector3(cos(angle), 0, sin(angle))
+		var end := Vector3(0, 0, 4) + direction * (1.60 + 0.18 * (i % 3))
+		end.y = height_at(end.x, end.z) + 0.07
+		var start := Vector3(0, height_at(0, 4) + 0.72, 4) + direction * 0.64
+		_branch(self, start, end, 0.22, bark)
+
+
 ## The imported tree fans seventeen flat boards out of the trunk at one
 ## height, which reads as a beach umbrella from the meadow path. Hide the
 ## boards and grow three tiers of round limbs that reach into the canopy.
 func _shape_star_tree(tree: Node3D) -> void:
-	var box := _bounds(tree)
+	var trunk := tree.find_child("trunk", true, false) as MeshInstance3D
+	var box := trunk.global_transform * trunk.mesh.get_aabb() if trunk else _bounds(tree)
 	var height := maxf(box.size.y, 1.0)
 	var base := box.position.y
 	for limb in tree.find_children("limb_*", "MeshInstance3D", true, false):
@@ -621,18 +647,18 @@ func _shape_star_tree(tree: Node3D) -> void:
 	for tier in tiers:
 		var at_y := base + height * tier.x
 		var count := int(tier.y)
-		var trunk := maxf(0.020 * height, 0.10)
+		var trunk_width := maxf(0.020 * height, 0.10)
 		for i in count:
 			var angle := TAU * i / count + tier.x * 9.0
 			var reach := height * (0.085 + 0.015 * (i % 3))
-			var from := Vector3(cos(angle) * trunk * 0.6, at_y, 4.0 + sin(angle) * trunk * 0.6)
+			var from := Vector3(cos(angle) * trunk_width * 0.6, at_y, 4.0 + sin(angle) * trunk_width * 0.6)
 			var to := Vector3(cos(angle) * reach, at_y + height * (0.08 + 0.02 * (i % 2)), 4.0 + sin(angle) * reach)
-			_branch(self, from, to, trunk * 1.2, bark)
+			_branch(self, from, to, trunk_width * 1.2, bark)
 			var leaf := Scenery.material(Color("#4f8f5e"))
 			Scenery.orb(self, height * 0.030, to, leaf)
 			if i % 2 == 0:
 				var twig_end := to + Vector3(cos(angle + 0.5) * reach * 0.45, height * 0.07, sin(angle + 0.5) * reach * 0.45)
-				_branch(self, to, twig_end, trunk * 0.8, bark)
+				_branch(self, to, twig_end, trunk_width * 0.8, bark)
 
 
 func _fit_tree_face(tree: Node3D) -> void:

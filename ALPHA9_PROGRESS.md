@@ -143,3 +143,20 @@ Continue 9.1 in this order:
 4. **Grove arrival.** Replace the bare dirt wedges and the repeated letter
    signboards with authored rescue spaces; the Guardian already introduces the
    Lost Letters.
+
+## Grove rescue and opening checkpoint (3 December 2026)
+
+- Honey leads toward the current Meadow objective and demonstrates a rising hop near the floating sunbeam. Reduced motion keeps the guide direction and skips the animated hop. Sandstone stepping markers lead into the jump clearing.
+- The Grove now has a treadle for U and a spring cap for N. S still uses the Leafwhisk. The tool-based rescue remains available. The released Letterling reacts at pickup, and the arch still checks S–U–N and refuses out-of-order letters.
+- Established CC0 tree assets frame the Sun Arch. The Seed glade has a visible threshold, grounded steps, and a passage that clears when the word is finished. Returning to a completed Grove restores that state. The Star Tree face is below the crown, facing the Meadow path.
+- Focused quest coverage exercises standing on the treadle, standing harmlessly on the spring, landing to free N, placing both letters, and charging the completion reward exactly once. The fresh graphical scenario now continues beyond Grove arrival to test the rescue, return, planting, and Falls reveal.
+
+| Campaign part | Evidence and remaining gate |
+| --- | --- |
+| 9.1 Meadow opening | Fresh graphical walking, Leafwhisk rescue and jump exercised. Child timing, spoken comprehension and an authored cinematic pass remain open. |
+| 9.1 Lost Letters | Focused headless controls and quest persistence exercised. The end-to-end ordinary-input completion is a separate gate. |
+| 9.1 Return of the light | Existing restoration retained. Record the normal route through the Falls reveal before publishing 9.1. |
+| 9.2 Falls and Peaks | Existing playable content. Art and interaction production is pending the 9.1 gate. |
+| 9.3–9.5 | Existing playable coverage varies by chapter. Production and campaign acceptance remain open. |
+
+Next, use fresh final-revision captures to evaluate the relocated U rescue and the tree face from the path. Finish or repair the fresh-player end-to-end scenario, then replace the generic Grove rescue guidance with contextual recorded lines and refine character and glade staging before a public build.

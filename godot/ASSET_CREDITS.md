@@ -68,3 +68,7 @@ build without opening the source tree.
 
 Open an issue at <https://github.com/kidseib/starlight-hollow/issues> with the
 file name and the correction. Credit fixes are release-blocking.
+
+## Alpha 9.1 scene assembly
+
+The Grove approach reuses the existing credited nature meshes. Its authored tree placements use the island ground sampler. The treadle, spring cap, glade steps and path-facing tree face are original Godot scene geometry. These use metres, Y-up, and ground-centred origins for interactable props. Station approaches and the central aisle remain clear of the tree placements.

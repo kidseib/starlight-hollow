@@ -35,9 +35,9 @@
         "order": 2,
         "glyph": 26,
         "at": [
-          18,
+          24,
           0,
-          12
+          19
         ],
         "rescue": true,
         "whisk": true

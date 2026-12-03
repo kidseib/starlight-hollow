@@ -416,6 +416,16 @@
       "fix": "_style_star_tree() now hides wish-tree-static, wish-tree-static2 and the Mesh3-Mesh7 canopy and is called from _add_tree_sockets(); three tiers of round tapered limbs with leaf tips replace the board silhouette",
       "status": "fixed",
       "evidence": "godot/docs/qa/alpha9/star-tree-after-landmark-pass.png vs star-after-placement-fix.png; suite and playthroughs A/B/C still green"
+    },
+    {
+      "id": "QA-032",
+      "severity": "P2",
+      "area": "Grove / rescue feedback",
+      "title": "Scenery reacts after the letter is returned instead of at the rescue",
+      "expected": "The mechanism and Letterling respond when the player frees the letter",
+      "fix": "React at pickup; differentiate U via foot treadle and N via spring landing",
+      "status": "fixed in focused test",
+      "evidence": "godot/tests/quest_smoke.gd; visual scenarios remain separate"
     }
   ]
 }

@@ -5,6 +5,8 @@ Updated: 3 December 2026. Read `AGENTS.md` for the permanent rules, then
 for the current owner brief. This file records what is true right now; older
 notes below describe what was true when they were written.
 
+> **Current Alpha 9.1 checkpoint.** The Meadow guide follows the opening objectives. Grove U uses a foot-operated treadle, N uses a landing on the spring cap, and S keeps its Leafwhisk encounter. The ordered arch and save IDs are preserved. Start with the last section of `ALPHA9_PROGRESS.md` and verify the expanded fresh graphical scenario before calling the chapter complete.
+
 > **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
 > `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The
 > Sleeping Star Tree*: one complete 20–30 minute adventure from a fresh save,

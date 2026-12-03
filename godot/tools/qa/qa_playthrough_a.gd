@@ -12,7 +12,12 @@ func _scenario() -> void:
 	await _frames(10)
 	_note("spawn at %s facing %.2f" % [explorer.global_position, explorer.rotation.y])
 	_check(explorer.active, "Explorer becomes active after the opening cinematic")
-	_check(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "Mouse is captured for looking")
+	if DisplayServer.get_name() == "headless":
+		capture_enabled = false
+		_mouse_move(1.0, 0.0)
+		_check(explorer.touch_mode, "Simulated touch look is active in the headless input run")
+	else:
+		_check(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "Mouse is captured for looking")
 	_capture("A00-spawn")
 
 	# Walk with real W input toward the tangled vines.
@@ -145,7 +150,7 @@ func _finish_chapter() -> void:
 			var point: Vector3 = entry.node.global_position + Vector3.UP * 0.9
 			await _walk_to(point + Vector3(0, 0, 3.6), 0.85, 38.0)
 			await _tap(KEY_Q)
-			await _zap_at(point)
+			await _aim_and_use(point)
 			await _tap(KEY_Q)
 		else:
 			var spring := id == "grove-letter-n"
@@ -157,14 +162,18 @@ func _finish_chapter() -> void:
 		_check(quest.carrying == id and entry.done, "Rescued and carried " + id)
 		if quest.carrying != id:
 			return
+		if id == "grove-letter-n":
+			# Return along the public aisle beside the closed Seed gate.
+			await _walk_to(Vector3(5.6, 0, 12), 0.8, 30.0)
+			await _walk_to(Vector3(5.6, 0, 20), 0.8, 30.0)
 		await _walk_to(quest.target_node.global_position + Vector3(0, 0, 5), 0.9, 38.0)
-		await _zap_at(quest.target_node.global_position + Vector3.UP * 1.10)
+		await _aim_and_use(quest.target_node.global_position + Vector3.UP * 1.10)
 		_check(quest.placed.has(id), "Returned the letter to the Sun Arch")
 	_check(quest.complete and story.is_waiting_for_star(), "S-U-N opens the Star Seed glade")
 	if not quest.complete:
 		return
 	await _walk_to(story.star.global_position + Vector3(0, 0, 3.2), 0.8, 38.0)
-	await _zap_at(story.star.global_position)
+	await _aim_and_use(story.star.global_position)
 	_check(game.progress.story.get("star-shard", false), "Collected the Star Seed")
 	for portal: Node3D in game.island.portals:
 		if portal.get_meta("destination", "") == "meadow":
@@ -176,10 +185,48 @@ func _finish_chapter() -> void:
 		return
 	var reward_point: Vector3 = game.star_reward.global_position + Vector3.UP * 1.25
 	await _walk_to(reward_point + Vector3(0, 0, 3.6), 1.0, 38.0)
-	await _zap_at(reward_point)
+	await _aim_and_use(reward_point)
 	await _frames(125)
 	_check(game.progress.story.get("star-planted", false), "The planted Seed restores the Star Tree")
 	for portal: Node3D in game.island.portals:
 		if portal.get_meta("destination", "") == "falls":
 			_check(not portal.get_meta("locked", true), "The adventure opens Tallybrook Falls")
 	_capture("A08-return-of-light")
+
+
+func _aim_and_use(point: Vector3) -> void:
+	await _turn_to(point, 0.03)
+	await _pitch_to(point)
+	await _tap(KEY_E)
+	await _frames(16)
+
+
+# DisplayServerHeadless cannot capture a pointer. Inject the shipping touch
+# look and use controls for this additional run; graphical A still uses mouse.
+func _mouse_move(dx: float, dy: float) -> void:
+	if DisplayServer.get_name() != "headless":
+		super._mouse_move(dx, dy)
+		return
+	var point := root.get_visible_rect().size * Vector2(0.6, 0.33)
+	_touch_for_test(10, point, true)
+	var event := InputEventScreenDrag.new()
+	event.index = 10
+	event.position = point
+	event.relative = Vector2(dx, dy) * (0.0027 / 0.005)
+	root.push_input(event, true)
+	_touch_for_test(10, point, false)
+
+
+func _key(code: Key, pressed: bool) -> void:
+	if code == KEY_E and DisplayServer.get_name() == "headless":
+		_touch_for_test(11, explorer.controls().zap, pressed)
+	else:
+		super._key(code, pressed)
+
+
+func _touch_for_test(index: int, point: Vector2, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = point
+	event.pressed = pressed
+	root.push_input(event, true)
