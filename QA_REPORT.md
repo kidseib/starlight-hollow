@@ -112,6 +112,31 @@ Investigated and found *not* to be a defect:
   letter. Forcing `flip_h` made it worse, so the sprite orientation is right
   and no change shipped.
 
+- QA-027 (P2, tooling). The fresh-player scenario aimed at `game.mossy`, the
+  marker left at the old beam point after Mossy flies home, so the first
+  sunbeam could never be woken and four checks failed from the opening onward.
+  It now aims at `mossy_creature`. The same run showed the walk to the grove
+  arch holding W after the travel, so the capture showed the player 40 m inside
+  the new island; `_walk_to()` gained an optional `stop_when` callable.
+
+Playthrough results after the fixes, all with normal movement and input:
+
+| Scenario | Checks | Failures | Time |
+| --- | --- | --- | --- |
+| A fresh player follows the adventure | 12 | 0 | 93 s |
+| B exploratory, islands out of order | 70 | 0 | 27 s |
+| C stress: travel, save, reload, resets | 73 | 0 | 273 s |
+
+The arrival frame the player actually sees after walking through the grove arch
+is `godot/docs/qa/alpha85/arch-travel-arrival.png`; it matches the intended
+arrival composition, with the arch, both lesson stations, the storybook and
+Honey all in view.
+
+The exported Windows resource pack was extracted from the built executable and
+booted on the Linux engine (same 4.7.2 build): the title screen renders, Enter
+starts the opening cinematic, and no script errors appear. That validates the
+shipped pack contents, not Windows behaviour.
+
 Still open after this pass: QA-008 (baked falls rim slabs), QA-020 (pale stone
 discs), and the wide light/dark banding on island ground, which is baked into
 the merged island meshes and was not improved here.

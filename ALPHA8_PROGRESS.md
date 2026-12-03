@@ -228,7 +228,18 @@ test, no child playtest. All frame times come from llvmpipe software rendering.
    QA-002 baked into the generators. Re-run `qa_visual_tour.gd` and compare the
    `10-*-arrival` captures after each change.
 
-### Release record
+### Release record — godot-alpha.8.5
+
+- Tag: `godot-alpha.8.5` (QA repair checkpoint, Windows-only prerelease)
+- Notes: `godot/releases/godot-alpha.8.5.md`
+- Build: exported with Godot 4.7.2 stable, `embed_pck`, preset "Windows Desktop"
+- Assets: Windows x64 ZIP, screenshots ZIP, `START-HERE.txt`,
+  `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md`, `ASSET_CREDITS.md`,
+  `SHA256SUMS.txt`
+- Not verified: the EXE was never launched on Windows or under Wine; there is no
+  Wine in the build container.
+
+### Release record — godot-alpha.8.2
 
 - Tag: [`godot-alpha.8.2`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.8.2)
 - Tag target: `2c9967cf90226277cd1aba3f349b9fd67afbcb63`
@@ -372,6 +383,18 @@ character models and animation.
   the 8.4 capture. The atlas cell and the sibling socket glyphs are correct;
   falling confetti occluded the letters. A forced `flip_h` made it worse, so no
   change shipped.
+- **QA-027 (P2, tooling).** The fresh-player scenario aimed at `game.mossy`,
+  the marker left at the old beam point after Mossy flies home, so the first
+  sunbeam was unreachable and four checks failed from the opening on. It now
+  aims at `mossy_creature`, and `_walk_to()` takes an optional `stop_when`
+  callable so a walk can end the moment an arch has moved the player.
+- **Playthroughs after the fixes.** A (fresh player, normal walking and zapping
+  through the opening into the grove) 12/12; B (exploratory, islands out of
+  order, every optional interaction) 70/70; C (stress: repeated travel, save,
+  reload, quest resets) 73/73. `tools/qa/run_playthroughs.sh` runs all three.
+- **Export check.** The Windows build was exported from this commit and the
+  embedded pack was booted on the Linux 4.7.2 engine: title renders, Enter
+  starts the opening cinematic, no script errors. Windows itself is unverified.
 - **Still open.** QA-008 (baked falls rim slabs), QA-020 (pale stone discs),
   and the wide light/dark ground banding, which is baked into the merged island
   meshes and needs the scatter generator rather than a runtime patch.
