@@ -4,11 +4,11 @@ extends RefCounted
 ## Shared, deliberately simple look for every island. Advanced effects are
 ## switched off here and can be reintroduced behind their own module later.
 
-const AMBIENT_ENERGY := 0.52
-const SKY_CONTRIBUTION := 0.40
-const EXPOSURE := 1.0
-const CONTRAST := 1.04
-const SATURATION := 0.97
+const AMBIENT_ENERGY := 0.66
+const SKY_CONTRIBUTION := 0.34
+const EXPOSURE := 0.92
+const CONTRAST := 1.0
+const SATURATION := 1.0
 const FOG_DENSITY_MEADOW := 0.0004
 const FOG_DENSITY_ISLAND := 0.0008
 const SHADOW_DISTANCE := 48.0
@@ -20,17 +20,17 @@ static var _shadow_material: ShaderMaterial
 
 
 static func apply_environment(environment: Environment, meadow: bool, horizon: Color) -> void:
-        environment.background_energy_multiplier = 0.78 if meadow else 0.82
+        environment.background_energy_multiplier = 0.74 if meadow else 0.78
         environment.ambient_light_energy = AMBIENT_ENERGY
         environment.ambient_light_sky_contribution = SKY_CONTRIBUTION
         environment.reflected_light_source = 2
-        environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+        environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
         environment.tonemap_exposure = EXPOSURE
-        environment.adjustment_enabled = true
+        environment.adjustment_enabled = false
         environment.adjustment_brightness = 1.0
         environment.adjustment_contrast = CONTRAST
         environment.adjustment_saturation = SATURATION
-        environment.fog_enabled = true
+        environment.fog_enabled = false
         environment.fog_light_color = horizon
         environment.fog_density = FOG_DENSITY_MEADOW if meadow else FOG_DENSITY_ISLAND
         environment.fog_sky_affect = 0.08
@@ -42,10 +42,10 @@ static func apply_environment(environment: Environment, meadow: bool, horizon: C
 
 
 static func apply_sun(sun: DirectionalLight3D, meadow: bool, hollow: bool, color: Color) -> void:
-        sun.light_energy = 0.82 if hollow else (0.98 if meadow else 0.90)
+        sun.light_energy = 0.66 if hollow else (0.78 if meadow else 0.72)
         sun.light_color = color
         sun.light_angular_distance = SUN_ANGULAR
-        sun.shadow_enabled = true
+        sun.shadow_enabled = false
         sun.shadow_blur = SHADOW_BLUR
         sun.directional_shadow_max_distance = SHADOW_DISTANCE
         sun.directional_shadow_fade_start = 0.72

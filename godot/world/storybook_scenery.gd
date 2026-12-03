@@ -384,7 +384,7 @@ func _build_mushrooms() -> void:
 func _build_trees() -> void:
 	var variants: Array = TREE_FILES.get(zone_id, ["CommonTree_1.glb", "BirchTree_1.glb"])
 	var groups := {}
-	for i in 26:
+	for i in 16:
 		var at := _spot(44.0, 9.5)
 		if at == Vector3(INF, INF, INF):
 			continue
@@ -512,7 +512,7 @@ func _build_horizon() -> void:
 	multi.instance_count = 26
 	var placed := 0
 	var base := AdventureContent.color(int(definition.palette.leaf)).darkened(0.30)
-	for i in 26:
+	for i in 16:
 		var angle := TAU * i / 26.0 + rng.randf_range(-0.08, 0.08)
 		var distance := rng.randf_range(56.0, 82.0)
 		var at := Vector3(cos(angle) * distance, rng.randf_range(-10.0, -2.0), sin(angle) * distance)
@@ -528,6 +528,7 @@ func _build_horizon() -> void:
 	surface.albedo_color = Color.WHITE
 	surface.vertex_color_use_as_albedo = true
 	surface.roughness = 1.0
+	surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	node.material_override = surface
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
@@ -543,14 +544,14 @@ func _build_clouds() -> void:
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
 	multi.mesh = mesh
-	multi.instance_count = 78
+	multi.instance_count = 48
 	var placed := 0
-	var shade := Color("#fff7e8")
-	for i in 26:
+	var shade := Color("#f1e3c8")
+	for i in 16:
 		var angle := rng.randf_range(0, TAU)
-		var distance := rng.randf_range(52.0, 78.0)
+		var distance := rng.randf_range(60.0, 82.0)
 		var at := Vector3(cos(angle) * distance, rng.randf_range(21.0, 32.0), sin(angle) * distance)
-		var width := rng.randf_range(3.0, 6.2)
+		var width := rng.randf_range(2.8, 4.8)
 		var yaw := rng.randf_range(0, TAU)
 		for lobe in 3:
 			var offset := Vector3(cos(yaw + lobe * 2.1) * width * 0.45, 0.0, sin(yaw + lobe * 2.1) * width * 0.35)
@@ -562,13 +563,11 @@ func _build_clouds() -> void:
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
 	var surface := StandardMaterial3D.new()
-	surface.albedo_color = Color.WHITE
+	surface.albedo_color = Color(0.94, 0.89, 0.80, 0.62)
+	surface.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	surface.vertex_color_use_as_albedo = true
 	surface.roughness = 1.0
 	surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	surface.emission_enabled = true
-	surface.emission = Color("#fff1d8")
-	surface.emission_energy_multiplier = 0.12
 	node.material_override = surface
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)

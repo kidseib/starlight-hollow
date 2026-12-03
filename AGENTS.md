@@ -4,6 +4,13 @@ Read this first, then `PLAN.md` (where the project is going), `HANDOFF.md` (what
 the last agent left), `docs/BACKLOG.md` (what to do next) and
 `docs/GAME_DESIGN.md` (how the game works). `docs/iterations/` is the history.
 
+**Active native Godot track (Alpha 8):** the owner directive in
+`agent_pack/starlight_agent_pack/MASTER_MISSION.md` supersedes historical
+evaluation notes. Read `ALPHA8_PROGRESS.md` after this file. The working branch
+is `godot-development`; Windows is the routine player build. Preserve the
+current worktree, commit validated milestones, and never reset or stash useful
+work merely to make a clean tree. See §13 for the permanent Alpha 8 rules.
+
 ---
 
 ## 1. Mission
@@ -310,3 +317,66 @@ After each meaningful pass:
 - Do not commit a keystore, a token, or a child's data.
 - Do not publish, force-push or rewrite history without explicit instruction.
 - Do not lower `versionCode`; Android will not install the build.
+
+
+## 13. Godot Alpha 8 production mandate
+
+This section is permanent for the native Godot track. It supplements, and does
+not erase, the existing web-track rules above.
+
+- **Authority.** `agent_pack/starlight_agent_pack/START_HERE.md` and
+  `MASTER_MISSION.md` are the current owner directive. Do not repeat obsolete
+  capability evaluations or ask for development permission already granted.
+- **Recovery.** `ALPHA8_PROGRESS.md` is the live checkpoint: branch, safe commit,
+  active task, validation, known limits and next command. Update it at every
+  milestone and after any interruption.
+- **Windows first.** Routine player builds are Windows x64. Keep Android, Linux,
+  touch, gamepad and cross-platform code intact, but do not spend routine
+  development time on secondary exports. Android/Linux CI may be made optional
+  when an architectural change warrants it.
+- **Portable data.** Exported Windows keeps mutable data beside the EXE in
+  `data/` (saves, settings, logs, screenshots, cache). Editor/headless tests use
+  an injected temporary root. Android keeps normal user storage. `res://` stays
+  embedded. Never silently share AppData, auto-import a legacy save, or delete
+  user data without an explicit action.
+- **Developer tools.** Developer mode is hidden from normal play and uses a
+  separate `dev` save. It must support safe teleport, respawn, collision and
+  trigger inspection, object inspection, audio history/stop/replay, quest
+  status/reset, save paths, performance, screenshots and reload. Typing must not
+  activate gameplay; closing restores mouse capture and pause state.
+- **Lifecycle.** Hiding a hub object must synchronise visibility, processing,
+  `StaticBody3D` collision layers, `Area3D` monitoring and ray targets. Restore
+  the saved original layer, never a guessed magic value; answer tiles are
+  `ZapTarget` layer 2. Cancel stale narration by zone/source and disconnect
+  obsolete signals. A hidden object must not keep a trigger or voice alive.
+- **Rendering.** Keep the simple default: no directional shadows, fog, glow or
+  screen adjustment unless an owner-approved test justifies them. Diagnose
+  ground stripes and white highlights by isolating surfaces, textures, mipmaps,
+  normals and duplicate meshes. Art quality comes from authored forms and
+  composition, not advanced effects.
+- **Art.** Prefer coherent, appropriately licensed or original GLB assets with
+  rounded silhouettes, bevels and intentional scale. Blender headless and
+  reproducible build scripts are the production path; a crash is a tooling
+  defect to investigate, not a reason to stop art. Record source, version,
+  license, credit, hash and modifications. Never ship third-party reference
+  imagery as a game asset.
+- **Gameplay.** Complete and improve the existing five island adventures before
+  adding scope. Movement, character behaviour, physical verbs and readable
+  goals come before new effects. No failure, timers, loss, ads, accounts or
+  purchases. Every objective is spoken and pictured.
+- **Validation.** Focused headless tests while developing; the full smoke suite
+  plus a Windows export at meaningful gates. Do not weaken tests. Never claim
+  Windows runtime, hardware FPS, child enjoyment or AA quality from headless
+  tests or software-rendered screenshots.
+- **Release.** Publish only consolidated, meaningful prereleases through the
+  existing version-aware workflow. No force-push, no main merge, no separate
+  public releases for every sub-milestone. Tags are immutable.
+
+### Current Godot commands
+
+```bash
+E=/workspace/tools/Godot_v4.7.2-stable_linux.x86_64
+$E --headless --path godot --script res://tests/slice_smoke.gd
+$E --headless --path godot --audio-driver Dummy --script res://tests/hub_lifecycle_smoke.gd
+$E --headless --path godot --fixed-fps 60 --script res://tests/adventure_smoke.gd
+```

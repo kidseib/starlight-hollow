@@ -1,7 +1,7 @@
 extends Node3D
 
 const GUIDE: AudioStream = preload("res://assets/adventure_voice/opening-guide-4f1d8a2c.ogg")
-const MOSSY_FACT := preload("res://assets/voice/creature-intro-44a7651a.wav")
+const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
 const GUIDE_CAPTION := "Follow Honey to the three sparkling sunbeams. Listen to each one, then zap or jump to gather it."
 const MOSSY_CAPTION := "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!"
 
@@ -15,7 +15,12 @@ const MOSSY_CAPTION := "This is a Mossy Puff. A Mossy Puff eats sunbeams for bre
 @onready var mossy: Node3D = $Mossy
 @onready var spawn: Transform3D = explorer.global_transform
 
-var save_base := "user://starlight-hollow-adventure"
+var save_base := ""
+var profile := "normal"
+var hub_layers := {}
+var hub_area_state := {}
+var hub_active := true
+var developer_console: DeveloperConsole
 var catalog: AdventureContent
 var progress: AdventureSave
 var island: IslandRuntime
@@ -62,7 +67,12 @@ var mossy_base_y := -0.79
 
 func _ready() -> void:
 	catalog = AdventureContent.new()
+	profile = StoragePaths.profile_for_run()
+	if save_base.is_empty():
+		save_base = StoragePaths.save_base(profile)
+	StoragePaths.prepare(profile)
 	progress = AdventureSave.new(catalog, save_base)
+	progress.profile = profile
 	$Meadow.visible = false
 	var old_ground := $Meadow.find_child("Walkable_col", true, false)
 	if old_ground:
@@ -187,6 +197,10 @@ func _ready() -> void:
 		cinematic.setup(catalog, world, explorer, hud, voice, island.honey)
 		cinematic.finished.connect(_begin_play)
 	_refresh_status()
+	if profile == "dev":
+		developer_console = DeveloperConsole.new()
+		add_child(developer_console)
+		developer_console.setup(self)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -267,12 +281,22 @@ func _speak(clip: AudioStream, caption: String) -> void:
 	queued_recording = []
 	voice.stream = clip
 	voice.play()
+	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "voice", caption.left(56))
 	hud.say(caption, clip.get_length())
 
 
 func _record(line: Array) -> void:
 	if not line.is_empty():
+		NarrationLog.add("queued", line[0], island.id if is_instance_valid(island) else "boot", "signal", line[1].left(56))
 		_speak(catalog.clip(line[0]), line[1])
+
+
+func _cancel_narration(reason: String) -> void:
+	if voice.playing:
+		voice.stop()
+	queued_recording = []
+	line_queue.clear()
+	NarrationLog.cancel_zone(island.id if is_instance_valid(island) else "boot", reason)
 
 
 func _finish_recording() -> void:
@@ -556,6 +580,7 @@ func _build_trail() -> void:
 
 
 func _load_island(id: String, previous := "") -> void:
+	_cancel_narration("travel to " + id)
 	if is_instance_valid(island):
 		remove_child(island)
 		island.queue_free()
@@ -563,9 +588,7 @@ func _load_island(id: String, previous := "") -> void:
 	$Meadow.visible = false
 	if is_instance_valid(world):
 		world.set_active(home)
-	for object: Node3D in [station, mossy, sockets] + meadow_extras:
-		object.visible = home
-		object.process_mode = Node.PROCESS_MODE_INHERIT if home else Node.PROCESS_MODE_DISABLED
+	_set_hub_active(home)
 	island = IslandRuntime.new()
 	island.setup(id, catalog, progress)
 	island.narrated.connect(_record)
@@ -634,13 +657,38 @@ func _load_island(id: String, previous := "") -> void:
 	_set_opening_visibility()
 
 
+func _hub_objects() -> Array:
+	return [station, mossy, sockets, market, workshop, garden, sun_clock, opening, grove_trail]
+
+
+func _set_hub_active(active: bool) -> void:
+	var leaving := not active and hub_active
+	for object in _hub_objects():
+		if not is_instance_valid(object):
+			continue
+		object.visible = active
+		object.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+		for body: StaticBody3D in object.find_children("*", "StaticBody3D", true, false):
+			if leaving:
+				hub_layers[body] = body.collision_layer
+			body.set_deferred("collision_layer", hub_layers.get(body, 2 if body is ZapTarget else 1) if active else 0)
+		for area: Area3D in object.find_children("*", "Area3D", true, false):
+			if leaving:
+				hub_area_state[area] = [area.monitoring, area.monitorable]
+			var state: Array = hub_area_state.get(area, [true, true])
+			area.set_deferred("monitoring", state[0] if active else false)
+			area.set_deferred("monitorable", state[1] if active else false)
+	hub_active = active
+
+
 func _set_opening_visibility() -> void:
+	var home := is_instance_valid(island) and island.id == "meadow"
 	var open := progress.opening_ready()
 	if is_instance_valid(station):
-		station.visible = open
+		station.visible = home and open
 	for node in [market, workshop, garden, sun_clock]:
 		if is_instance_valid(node):
-			node.visible = open
+			node.visible = home and open
 	if is_instance_valid(island) and island.id == "meadow":
 		for lesson in island.lessons:
 			lesson.visible = open

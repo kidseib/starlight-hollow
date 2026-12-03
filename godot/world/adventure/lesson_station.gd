@@ -40,6 +40,8 @@ var answers: Array
 var section := 0
 var beat_player: AudioStreamPlayer3D
 var beat_audio := {}
+var focused := true
+var focus_layers := {}
 
 
 func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0) -> void:
@@ -132,6 +134,23 @@ func _settle_on_ground() -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	if not hit.is_empty():
 		global_position.y = hit.position.y + 0.04
+
+
+func set_focus(active: bool) -> void:
+	if active == focused:
+		return
+	var leaving := not active and focused
+	focused = active
+	visible = active
+	for body: StaticBody3D in find_children("*", "StaticBody3D", true, false):
+		if body is ZapTarget:
+			if leaving:
+				focus_layers[body] = body.collision_layer
+			body.set_deferred("collision_layer", focus_layers.get(body, 2) if active else 0)
+		else:
+			if leaving:
+				focus_layers[body] = body.collision_layer
+			body.set_deferred("collision_layer", focus_layers.get(body, 1) if active else 0)
 
 
 func _add_base_collision() -> void:
@@ -343,7 +362,7 @@ func _restore_choices() -> void:
 
 func _finish_visuals() -> void:
 	var finished := Scenery.material(Color("#c0ff97"), 0.7)
-	beacon.material_override = finished
+	beacon.visible = false
 	for tile in tiles:
 		tile.material_override = finished
 	for marker in markers:

@@ -62,7 +62,10 @@ func _ready() -> void:
 func set_active(active: bool) -> void:
 	visible = active
 	for body in find_children("*", "StaticBody3D", true, false):
-		body.collision_layer = 1 if active else 0
+		body.set_deferred("collision_layer", (2 if body is ZapTarget else 1) if active else 0)
+	for area: Area3D in find_children("*", "Area3D", true, false):
+		area.set_deferred("monitoring", active)
+		area.set_deferred("monitorable", active)
 
 
 func height_at(x: float, z: float) -> float:
@@ -429,7 +432,7 @@ func _plant_trees() -> void:
 
 
 func _build_star_tree() -> void:
-	star_tree = _add_scene("res://assets/nature/Willow_2.glb", Vector3(0, 0, 4), 5.1, 0.18)
+	star_tree = _add_scene("res://assets/nature/Willow_2.glb", Vector3(0, 0, 4), 4.6, 0.18)
 	if star_tree == null:
 		return
 	_add_tree_collision(star_tree, 1.45, 5.0)
@@ -577,6 +580,64 @@ func _build_star_tree() -> void:
 			leaf_node.material_override = vine_green if leaf % 2 == 0 else blossom
 			leaf_node.position = top - Vector3.UP * (0.55 + leaf * 0.75) + Vector3(cos(angle + 1.2) * 0.08, 0, sin(angle + 1.2) * 0.08)
 			add_child(leaf_node)
+	# Layered leaf clusters and hanging lights break up the imported canopy.
+	var leaf_mesh := SphereMesh.new()
+	leaf_mesh.radius = 1.0
+	leaf_mesh.height = 2.0
+	leaf_mesh.radial_segments = 10
+	leaf_mesh.rings = 5
+	var leaf_multi := MultiMesh.new()
+	leaf_multi.transform_format = MultiMesh.TRANSFORM_3D
+	leaf_multi.use_colors = true
+	leaf_multi.mesh = leaf_mesh
+	leaf_multi.instance_count = 22
+	var cluster_colors: Array[Color] = [
+		Color("#2f6e4f"), Color("#43855b"), Color("#5b9b69"),
+		Color("#77ad70"), Color("#3b7a52"), Color("#8ab77a"),
+	]
+	for i in 22:
+		var angle := TAU * i / 22.0 + rng.randf_range(-0.14, 0.14)
+		var radius := rng.randf_range(1.9, 4.1)
+		var at := Vector3(cos(angle) * radius, rng.randf_range(6.4, 10.6), 4.0 + sin(angle) * radius)
+		var size := rng.randf_range(0.52, 1.15)
+		leaf_multi.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(
+			size * rng.randf_range(1.0, 1.35), size * rng.randf_range(0.62, 0.92), size * rng.randf_range(0.9, 1.2))), at))
+		leaf_multi.set_instance_color(i, cluster_colors[i % cluster_colors.size()])
+	var leaves := MultiMeshInstance3D.new()
+	leaves.multimesh = leaf_multi
+	var leaf_material := StandardMaterial3D.new()
+	leaf_material.albedo_color = Color.WHITE
+	leaf_material.vertex_color_use_as_albedo = true
+	leaf_material.roughness = 0.92
+	leaves.material_override = leaf_material
+	leaves.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(leaves)
+	var star_mesh := SphereMesh.new()
+	star_mesh.radius = 1.0
+	star_mesh.height = 2.0
+	star_mesh.radial_segments = 6
+	star_mesh.rings = 3
+	var star_multi := MultiMesh.new()
+	star_multi.transform_format = MultiMesh.TRANSFORM_3D
+	star_multi.mesh = star_mesh
+	star_multi.instance_count = 12
+	for i in 12:
+		var angle := TAU * i / 12.0 + 0.2
+		var radius := rng.randf_range(1.6, 3.8)
+		var size := rng.randf_range(0.10, 0.18)
+		star_multi.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * size),
+			Vector3(cos(angle) * radius, rng.randf_range(5.0, 8.6), 4.0 + sin(angle) * radius)))
+	var stars := MultiMeshInstance3D.new()
+	stars.multimesh = star_multi
+	var star_material := StandardMaterial3D.new()
+	star_material.albedo_color = Color("#ffe4a0")
+	star_material.emission_enabled = true
+	star_material.emission = Color("#ffca72")
+	star_material.emission_energy_multiplier = 1.3
+	star_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	stars.material_override = star_material
+	stars.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(stars)
 	# A quiet breathing light around the base makes the landmark readable at distance.
 	tree_light = OmniLight3D.new()
 	tree_light.light_color = Color("#ffd18a")
@@ -704,7 +765,7 @@ func _build_sky_details() -> void:
 			cloud.no_depth_test = false
 			cloud.position = Vector3(rng.randf_range(-55, 55), rng.randf_range(22, 34), rng.randf_range(-50, -10))
 			cloud.scale = Vector3.ONE * rng.randf_range(12.0, 22.0)
-			cloud.modulate = Color(1, 1, 1, 0.32)
+			cloud.modulate = Color(0.82, 0.89, 0.94, 0.18)
 			add_child(cloud)
 
 
@@ -738,13 +799,13 @@ func _build_wildlife() -> void:
 func _build_lights() -> void:
 	var glade := OmniLight3D.new()
 	glade.light_color = Color("#ffd8a0")
-	glade.light_energy = 1.0
+	glade.light_energy = 0.55
 	glade.omni_range = 22.0
 	glade.position = Vector3(0, 3.2, 16)
 	add_child(glade)
 	var pond := OmniLight3D.new()
 	pond.light_color = Color("#9edcff")
-	pond.light_energy = 0.8
+	pond.light_energy = 0.35
 	pond.omni_range = 12.0
 	pond.position = Vector3(-16, 0.2, 8)
 	add_child(pond)

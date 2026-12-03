@@ -41,6 +41,7 @@ var honey: Honey
 var honey_idle := 0.0
 var landmark: Node3D
 var landmark_beam: MeshInstance3D
+var landmark_wheel: Node3D
 var landmark_target: ZapTarget
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -62,7 +63,11 @@ func _ready() -> void:
 		var landscape: Node3D = load("res://assets/models/%s.glb" % id).instantiate()
 		add_child(landscape)
 		Scenery.restore_vertex_colors(landscape)
-		Scenery.pastel_imported_art(landscape)
+		Scenery.pastel_imported_art(landscape, {
+			"grassA": AdventureContent.color(int(definition.palette.grassA)),
+			"grassB": AdventureContent.color(int(definition.palette.grassB)),
+			"grassC": AdventureContent.color(int(definition.palette.grassC)),
+		})
 		landscape.find_child("Walkable", true, false).create_trimesh_collision()
 		var scenery := StorybookScenery.new()
 		scenery.setup(id, definition, landscape, _scenery_exclusions())
@@ -179,6 +184,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 				honey.say(hint_target.definition.hint)
 	for lesson in lessons:
 		lesson.face_player(explorer, delta)
+		if DisplayServer.get_name() != "headless":
+			lesson.set_focus(explorer.position.distance_to(lesson.position) < 34.0)
 	for i in friends.size():
 		var friend := friends[i]
 		friend_hops[i] = maxf(0, friend_hops[i] - delta * 1.45)
@@ -293,22 +300,39 @@ func _add_landmark() -> void:
 				var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.55), glow)
 				mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		"wheel":
-			_solid(landmark, _cylinder(2.25, 0.5), Vector3(0, 0.25, 0))
-			var wheel := Node3D.new()
-			wheel.position = Vector3(0, 2.4, 0)
-			landmark.add_child(wheel)
-			Scenery.ring(wheel, 1.85, 0.16, Vector3.ZERO, glow).rotation.x = PI * 0.5
-			for i in 8:
-				var angle := TAU * i / 8.0
-				var spoke := Scenery.column(wheel, 0.07, 3.5, Vector3.ZERO, dark, 6)
-				spoke.rotation.z = angle
-			Scenery.orb(wheel, 0.30, Vector3.ZERO, glow)
+			_solid(landmark, _cylinder(2.45, 0.55), Vector3(0, 0.28, 0))
+			Scenery.box(landmark, Vector3(5.8, 0.22, 2.0), Vector3(0, 0.12, 0.95), stone)
 			for side in [-1.0, 1.0]:
-				Scenery.column(landmark, 0.30, 3.8, Vector3(side * 2.45, 1.9, 0), wood, 10)
-				Scenery.orb(landmark, 0.22, Vector3(side * 2.45, 3.86, 0), glow)
-			for i in 6:
-				var angle := TAU * i / 6.0
-				Scenery.orb(wheel, 0.16, Vector3(cos(angle) * 2.05, sin(angle) * 2.05, 0), glow)
+				Scenery.box(landmark, Vector3(0.72, 0.34, 0.92), Vector3(side * 2.42, 0.18, 0), stone)
+				Scenery.column(landmark, 0.30, 3.9, Vector3(side * 2.42, 1.98, 0), wood, 10)
+				Scenery.column(landmark, 0.18, 0.34, Vector3(side * 2.42, 4.02, 0), dark, 8)
+			Scenery.box(landmark, Vector3(5.3, 0.30, 0.36), Vector3(0, 4.22, 0), dark)
+			for side in [-1.0, 1.0]:
+				var brace := Scenery.box(landmark, Vector3(0.18, 2.7, 0.18), Vector3(side * 1.62, 1.42, 0), wood)
+				brace.rotation.z = side * 0.42
+			landmark_wheel = Node3D.new()
+			landmark_wheel.position = Vector3(0, 2.42, 0)
+			landmark.add_child(landmark_wheel)
+			var rim := Scenery.ring(landmark_wheel, 1.78, 0.15, Vector3.ZERO, wood)
+			rim.rotation.x = PI * 0.5
+			var inner := Scenery.ring(landmark_wheel, 1.62, 0.05, Vector3(0, 0, 0.05), dark)
+			inner.rotation.x = PI * 0.5
+			for i in 12:
+				var angle := TAU * i / 12.0
+				var spoke := Scenery.box(landmark_wheel, Vector3(0.10, 3.35, 0.10), Vector3.ZERO, wood)
+				spoke.rotation.z = angle
+				var paddle := Scenery.box(landmark_wheel, Vector3(0.46, 0.58, 0.16), Vector3(cos(angle) * 1.72, sin(angle) * 1.72, 0.10), paper)
+				paddle.rotation.z = angle
+				var brace := Scenery.box(landmark_wheel, Vector3(0.08, 0.32, 0.08), Vector3(cos(angle + 0.26) * 0.92, sin(angle + 0.26) * 0.92, 0.06), dark)
+				brace.rotation.z = angle + 0.26
+			Scenery.column(landmark_wheel, 0.38, 0.46, Vector3.ZERO, dark, 12)
+			Scenery.orb(landmark_wheel, 0.19, Vector3(0, 0, 0.30), gold)
+			var water := Scenery.material(Color("#6fb9c8"), 0.25)
+			water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			water.albedo_color.a = 0.72
+			Scenery.box(landmark, Vector3(4.6, 0.10, 1.25), Vector3(0, 0.33, 1.55), water)
+			for i in 5:
+				Scenery.box(landmark, Vector3(0.12, 0.34, 0.12), Vector3(-2.0 + i * 1.0, 0.52, 1.55), dark)
 		"spire":
 			_solid(landmark, _cylinder(2.1, 0.55), Vector3(0, 0.27, 0))
 			Scenery.column(landmark, 1.6, 0.45, Vector3(0, 0.22, 0), dark, 8)
@@ -374,6 +398,16 @@ func _tick_landmark(delta: float) -> void:
 	if is_instance_valid(landmark_beam):
 		landmark_beam.rotation.y += delta * 0.55
 		landmark_beam.rotation.x = 0.12
+	if is_instance_valid(landmark_wheel):
+		var running := id == "falls" and _all_stations_solved()
+		landmark_wheel.rotation.z += delta * (0.55 if running else 0.0)
+
+
+func _all_stations_solved() -> bool:
+	for spec: Dictionary in definition.get("stations", []):
+		if not checkpoint.solved.has(spec.id):
+			return false
+	return true
 
 
 func _add_return_lantern() -> void:

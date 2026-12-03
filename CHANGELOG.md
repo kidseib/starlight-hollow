@@ -14,6 +14,10 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- Answer stones stay targetable after travelling away from the meadow and coming home.
+- Windows installs keep their own settings and progress beside the game, so separate folders no longer share a save.
+- A developer console can be enabled for playtests without exposing it to children.
+
 ## Godot Alpha 7 — 3 December 2026
 
 - Signs are easier to read: wooden posts, a wooden frame and a warm cream face replace the pale floating cards.

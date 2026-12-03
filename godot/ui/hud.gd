@@ -337,7 +337,9 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 	explorer = player
 	save = checkpoint
 	voice_player = voice
-	settings.load(save.base + "-settings.cfg")
+	var settings_path := StoragePaths.settings_path(save.profile)
+	StoragePaths.ensure_parent(settings_path)
+	settings.load(settings_path)
 	captions_enabled = settings.get_value("comfort", "captions", true)
 	large_ui = settings.get_value("comfort", "large", false)
 	explorer.aim_assist = settings.get_value("comfort", "aim", true)
@@ -689,7 +691,9 @@ func _slider(root: Control, text: String, low: float, high: float, value: float,
 
 func _store_setting(key: String, value: Variant) -> void:
 	settings.set_value("comfort", key, value)
-	settings.save(save.base + "-settings.cfg")
+	var settings_path := StoragePaths.settings_path(save.profile)
+	StoragePaths.ensure_parent(settings_path)
+	settings.save(settings_path)
 
 
 func _center_modal(panel: PanelContainer) -> void:

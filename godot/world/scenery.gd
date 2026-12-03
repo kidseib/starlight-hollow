@@ -81,16 +81,17 @@ static func restore_vertex_colors(root: Node) -> void:
 				colored.vertex_color_use_as_albedo = true
 				item.set_surface_override_material(index, colored)
 
-static func pastel_imported_art(root: Node) -> void:
+static func pastel_imported_art(root: Node, palette := {}) -> void:
 	var shader := Shader.new()
 	shader.code = """
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
-uniform float saturation : hint_range(0.0, 1.0) = 0.72;
-uniform float brightness : hint_range(0.6, 1.2) = 0.91;
-uniform vec4 tint : source_color = vec4(0.95, 0.98, 0.88, 1.0);
+uniform vec3 grass_a : source_color = vec3(0.51, 0.66, 0.43);
+uniform vec3 grass_b : source_color = vec3(0.35, 0.53, 0.34);
+uniform vec3 grass_c : source_color = vec3(0.68, 0.78, 0.52);
+uniform float brightness : hint_range(0.7, 1.15) = 1.0;
 uniform sampler2D detail_tex : source_color, filter_linear_mipmap, repeat_enable;
-uniform float detail_strength = 0.16;
+uniform float detail_strength = 0.06;
 varying vec3 color_at_vertex;
 varying vec3 color_at_world;
 void vertex() {
@@ -98,17 +99,24 @@ void vertex() {
 	color_at_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 void fragment() {
-	vec3 base = max(color_at_vertex * tint.rgb, vec3(0.0));
-	float light = dot(base, vec3(0.299, 0.587, 0.114));
-	base = mix(vec3(light), base, saturation) * brightness;
-	float mottle = sin(color_at_world.x * 0.21) * sin(color_at_world.z * 0.17);
-	ALBEDO = base * (0.965 + mottle * 0.035);
-	ROUGHNESS = 0.94;
-	SPECULAR = 0.14;
+	float luma = dot(color_at_vertex, vec3(0.299, 0.587, 0.114));
+	vec3 base = mix(grass_a, grass_b, smoothstep(0.16, 0.58, luma));
+	base = mix(base, grass_c, smoothstep(0.52, 0.90, luma) * 0.42);
+	float mottle = sin(color_at_world.x * 0.07 + 1.2) * sin(color_at_world.z * 0.055);
+	mottle += sin((color_at_world.x + color_at_world.z) * 0.031) * 0.55;
+	base *= 1.0 + mottle * 0.016;
+	float grain = texture(detail_tex, color_at_world.xz * 0.045).r - 0.5;
+	base *= 1.0 + grain * detail_strength;
+	ALBEDO = base * brightness;
+	ROUGHNESS = 0.98;
+	SPECULAR = 0.04;
 }
 """
 	var terrain := ShaderMaterial.new()
 	terrain.shader = shader
+	terrain.set_shader_parameter("grass_a", palette.get("grassA", Color("#82a96e")))
+	terrain.set_shader_parameter("grass_b", palette.get("grassB", Color("#527d60")))
+	terrain.set_shader_parameter("grass_c", palette.get("grassC", Color("#b8c78a")))
 	terrain.set_shader_parameter("detail_tex", load("res://assets/nature/meadow_detail.png"))
 	var cache := {}
 	for node in root.find_children("*", "MeshInstance3D", true, false):
@@ -127,10 +135,10 @@ void fragment() {
 			if soft == null:
 				soft = source.duplicate() as StandardMaterial3D
 				soft.albedo_color = _quiet_color(soft.albedo_color)
-				soft.roughness = maxf(soft.roughness, 0.78)
-				soft.metallic_specular = minf(soft.metallic_specular, 0.25)
+				soft.roughness = maxf(soft.roughness, 0.82)
+				soft.metallic_specular = minf(soft.metallic_specular, 0.18)
 				if soft.emission_enabled:
-					soft.emission_energy_multiplier *= 0.55
+					soft.emission_energy_multiplier *= 0.45
 				cache[key] = soft
 			item.set_surface_override_material(index, soft)
 

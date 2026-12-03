@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="ShapeLesson" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://world/shape_lesson.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/voice/station-prompt-51cf70b5.wav" id="2"]
-[ext_resource type="AudioStream" path="res://assets/voice/station-hint-44194190.wav" id="3"]
-[ext_resource type="AudioStream" path="res://assets/voice/praise-47aa2927.wav" id="4"]
-[ext_resource type="AudioStream" path="res://assets/voice/encourage-eda25cda.wav" id="5"]
+[ext_resource type="AudioStream" path="res://assets/adventure_voice/station-prompt-51cf70b5.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/adventure_voice/station-hint-44194190.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/adventure_voice/praise-47aa2927.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://assets/adventure_voice/encourage-eda25cda.ogg" id="5"]
 
 [resource]
 script = ExtResource("1")

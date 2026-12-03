@@ -2,6 +2,7 @@ class_name AdventureSave
 extends RefCounted
 
 var base: String
+var profile := "normal"
 var content: AdventureContent
 var checkpoint := 0
 var solved: Dictionary = {}
@@ -134,7 +135,7 @@ func write() -> void:
 		push_warning("Could not open the adventure checkpoint for writing.")
 		return
 	file.store_string(JSON.stringify({
-		"version": 1, "revision": revision, "zone": zone, "ended": ended,
+		"version": 1, "revision": revision, "profile": profile, "zone": zone, "ended": ended,
 		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
 		"story": story.keys(), "return_lights": return_lights.keys(),
 		"quests": quests.keys(), "quest_items": quest_items.keys(),
