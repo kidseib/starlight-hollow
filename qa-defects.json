@@ -138,14 +138,15 @@
       "id": "QA-011",
       "severity": "P2",
       "area": "visual/art",
-      "title": "Far horizon fades to a washed pale band on every island",
+      "title": "Far horizon read as a flat washed band",
       "repro": "Any arrival capture, look at the horizon line",
       "expected": "Horizon colour continues the island palette",
       "actual": "A pale grey-green band separates ground and sky",
       "root_cause": "Fog and horizon card colours were tuned for an older palette",
-      "fix": null,
-      "status": "open",
-      "evidence": "build/qa/tour_after3/10-words-arrival.png"
+      "fix": "world/storybook_scenery.gd: horizon split into a pale far ridge and a deeper near ridge, each with a world-height shader fade toward the sky colour instead of one flat unshaded ring",
+      "status": "improved",
+      "evidence": "build/qa/tour_after3/10-grove-arrival.png vs build/qa/tour_horizon2/10-grove-arrival.png",
+      "note": "The hard band edge is gone; the ridges are still very subtle. Further palette work belongs to Alpha 8.3."
     }
   ]
 }

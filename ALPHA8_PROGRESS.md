@@ -225,3 +225,42 @@ test, no child playtest. All frame times come from llvmpipe software rendering.
    fixes QA-008 and QA-011, and the prop-placement rules learned from QA-001 and
    QA-002 baked into the generators. Re-run `qa_visual_tour.gd` and compare the
    `10-*-arrival` captures after each change.
+
+### Release record
+
+- Tag: [`godot-alpha.8.2`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.8.2)
+- Tag target: `2c9967cf90226277cd1aba3f349b9fd67afbcb63`
+- Workflow: [`47090011141`](https://github.com/kidseib/starlight-hollow/actions/runs/47090011141)
+  — `Read Godot version`, `windows-preview` and `adventure-alpha-release`
+  succeeded; `android-preview` was intentionally skipped for this Windows-only
+  preview.
+- Release notes: `godot/releases/godot-alpha.8.2.md`
+- Assets: Windows x64 ZIP (108,424,775 bytes), screenshots ZIP (1,704,945
+  bytes), three PNGs (`title`, `lesson`, `grove`), `START-HERE.txt`,
+  `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md`, `ASSET_CREDITS.md` and
+  `SHA256SUMS.txt`.
+- CI verification inside the release job re-downloaded every asset, checked
+  every SHA-256 entry, confirmed the EXE starts with `MZ` and contains `GDPC`,
+  confirmed the screenshots ZIP holds exactly three PNGs, and ran
+  `adventure_smoke` against the exported pack.
+- Not verified: real Windows hardware, real GPU frame times, human listening,
+  child playtesting. See `QA_REPORT.md` section 11.
+
+## Alpha 8.3 — foundational art (started)
+
+First change landed after the 8.2 build:
+
+- **Horizon depth.** `storybook_scenery.gd::_build_horizon()` used one ring of
+  flat unshaded blobs, which read as a pale band with a hard edge. It now builds
+  two rings (a pale far ridge at 78–98 m and a deeper near ridge at 54–72 m),
+  each shaded by a small height-fade shader that mixes the ridge tint toward
+  the sky at the crown. No fog, bloom or post-processing was added; this is
+  still simplified rendering.
+- Before/after: `godot/docs/qa/alpha82/horizon-grove-before.png` and
+  `horizon-grove-after.png`. Fast suite passes and `qa_visual_tour` reports 7
+  checks, 0 failures after the change.
+
+Still to do for 8.3: terrain and path language per island, the rim-cliff
+treatment (QA-008), meadow lantern placement (QA-009), chapter-title copy
+(QA-010), and baking the prop-placement rules from QA-001/QA-002 into every
+generator.

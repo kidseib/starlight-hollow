@@ -502,6 +502,16 @@ func _build_petals() -> void:
 
 
 func _build_horizon() -> void:
+	var sky := AdventureContent.color(int(definition.palette.skyBottom))
+	var leaf := AdventureContent.color(int(definition.palette.leaf))
+	var grass := AdventureContent.color(int(definition.palette.grassB))
+	# Two rings instead of one: a pale far ridge and a slightly deeper near
+	# ridge. A single flat ring read as a washed band against the sky.
+	_build_ridge_ring(18, 78.0, 98.0, -14.0, -7.0, leaf.lerp(sky, 0.30), sky, grass)
+	_build_ridge_ring(16, 54.0, 72.0, -11.0, -4.0, leaf.lerp(sky, 0.52), sky, grass)
+
+
+func _build_ridge_ring(count: int, near: float, far: float, low_y: float, high_y: float, base: Color, sky: Color, grass: Color) -> void:
 	var mesh := SphereMesh.new()
 	mesh.radius = 1.0
 	mesh.height = 2.0
@@ -511,30 +521,46 @@ func _build_horizon() -> void:
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
 	multi.mesh = mesh
-	multi.instance_count = 26
-	var placed := 0
-	var base := AdventureContent.color(int(definition.palette.leaf)).lerp(
-		AdventureContent.color(int(definition.palette.skyBottom)), 0.42)
-	for i in 20:
-		var angle := TAU * i / 20.0 + rng.randf_range(-0.06, 0.06)
-		var distance := rng.randf_range(52.0, 80.0)
-		var at := Vector3(cos(angle) * distance, rng.randf_range(-11.0, -3.0), sin(angle) * distance)
-		var scale := rng.randf_range(8.0, 16.0)
-		multi.set_instance_transform(placed, Transform3D(
-			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(4.0, 8.5), scale * 0.8)), at))
-		multi.set_instance_color(placed, base.lerp(AdventureContent.color(int(definition.palette.grassB)), rng.randf_range(0.0, 0.35)))
-		placed += 1
-	multi.visible_instance_count = placed
+	multi.instance_count = count
+	for i in count:
+		var angle := TAU * i / count + rng.randf_range(-0.09, 0.09)
+		var distance := rng.randf_range(near, far)
+		var at := Vector3(cos(angle) * distance, rng.randf_range(low_y, high_y), sin(angle) * distance)
+		var scale := rng.randf_range(9.0, 17.0)
+		multi.set_instance_transform(i, Transform3D(
+			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(4.5, 9.0), scale * 0.8)), at))
+		multi.set_instance_color(i, base.lerp(grass, rng.randf_range(0.0, 0.3)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
-	var surface := StandardMaterial3D.new()
-	surface.albedo_color = Color.WHITE
-	surface.vertex_color_use_as_albedo = true
-	surface.roughness = 1.0
-	surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	node.material_override = surface
+	node.material_override = _ridge_material(sky)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+
+
+## Fades each ridge from its palette colour at the base toward the sky colour at
+## the crown so the distant silhouette reads as depth instead of a flat wall.
+func _ridge_material(sky: Color) -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform vec3 sky_color = vec3(0.8, 0.9, 1.0);
+uniform float fade_height = 14.0;
+varying vec3 tint;
+varying float height;
+void vertex() {
+	tint = COLOR.rgb;
+	height = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+}
+void fragment() {
+	float k = clamp((height + 12.0) / fade_height, 0.0, 1.0);
+	ALBEDO = mix(tint, sky_color, k * 0.58);
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	material.set_shader_parameter("sky_color", sky)
+	return material
 
 
 func _build_clouds() -> void:

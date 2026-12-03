@@ -126,7 +126,10 @@ Still open and unfixed, recorded honestly:
   different generator from the islands and was not changed this pass.
 - The Lantern Hollow HUD reads `Lantern Hollow • Lantern Hollow` because the
   chapter title and the zone name are identical.
-- The far horizon on every island still fades to a pale band.
+- The far horizon used to fade into a flat pale band. It is now two layered
+  ridges with a height fade toward the sky (landed after the 8.2 build, so the
+  published 8.2 still shows the old band). The hard edge is gone; the ridges are
+  still subtle and need palette work in Alpha 8.3.
 
 ## 7. Audio
 
@@ -180,7 +183,7 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-008 | P3 | Stacked rock plates read as floating, falls rim | Open |
 | QA-009 | P3 | Meadow lanterns near the spawn sightline | Open |
 | QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Open |
-| QA-011 | P2 | Washed-out horizon band on all islands | Open |
+| QA-011 | P2 | Washed-out horizon band on all islands | Improved (8.3) |
 
 ## 11. Limitations
 
