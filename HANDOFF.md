@@ -44,6 +44,14 @@ status on GitHub; older notes describe what was true when they were written.
 > targets 6, music 9, quest 58, adventure 140, cinematic 9. The full Windows and
 > Android CI build is the next gate. No hardware or child playtest yet.
 
+> **Alpha 7 quests validated in CI, 3 December 2026.** Commit `5304bdb`; run
+> `47032471075` passed `prepare`, `windows-preview` and `android-preview`; the
+> release job stayed skipped because no `[release]` marker was pushed. Windows
+> artifact: 204,407,840-byte PE32+ executable with an embedded PCK; Android
+> artifact: 121,927,165-byte arm64 APK whose pack contains `world/adventure/
+> quests.json` and `island_quest.gdc`. The Windows job ran all smoke suites,
+> including `Quest smoke: 0 failure(s)`, before export. No release was published.
+
 > **Godot Alpha 7 in progress, 3 December 2026.** The branch now has a shared
 > render baseline (`godot/world/render_style.gd`), no bloom or heavy screen-space
 > effects, contact shadows on signs/friends/landmarks, wooden sign frames, a

@@ -135,6 +135,10 @@ six sparkles, speaks every step, and saves its pieces and completion.
 - `narration_smoke.gd`: 6 pass; `opening_smoke.gd`: 22 pass; `progression_smoke.gd`: 18 pass.
 - `music_smoke.gd`: 9 pass with a composed theme per island.
 - Fresh 1280×720 captures are in `godot/docs/screenshots/alpha7/`.
+- CI run `47032471075` (commit `5304bdb`) passed Windows and Android previews;
+  the Windows job exported a 204,407,840-byte PE32+ executable and ran
+  `Quest smoke: 0 failure(s)`. The Android APK is 121,927,165 bytes and its
+  pack contains `quests.json` and `island_quest.gdc`. No release was published.
 
 ## Next concrete action
 
