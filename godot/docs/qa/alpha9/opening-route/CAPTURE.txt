@@ -1,0 +1,5 @@
+Game source: 066522139bdeabf7768a4b47dbef8ad54e81d72d
+Godot 4.7.2, OpenGL Compatibility, Linux Mesa llvmpipe, 800x450.
+Player-eye diagnostic views captured under Xvfb. The camera was positioned
+for inspection and the Grove was unlocked for visual QA. These stills
+are separate from the fresh-input campaign test.

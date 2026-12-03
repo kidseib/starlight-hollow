@@ -8,7 +8,7 @@ func _ground_at(x: float, z: float) -> Vector3:
 
 
 func _scenario() -> void:
-	await _skip_cinematic()
+	await _tap(KEY_ENTER)
 	await _frames(10)
 	_note("spawn at %s facing %.2f" % [explorer.global_position, explorer.rotation.y])
 	_check(explorer.active, "Explorer becomes active after the opening cinematic")

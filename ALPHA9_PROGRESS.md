@@ -160,3 +160,7 @@ Continue 9.1 in this order:
 | 9.3–9.5 | Existing playable coverage varies by chapter. Production and campaign acceptance remain open. |
 
 Next, use fresh final-revision captures to evaluate the relocated U rescue and the tree face from the path. Finish or repair the fresh-player end-to-end scenario, then replace the generic Grove rescue guidance with contextual recorded lines and refine character and glade staging before a public build.
+
+### Evidence
+
+The fresh headless input route passed 23 checks from the title through the Falls reveal, using injected movement and touch look/use. No teleport or progress override was used on that route. Separately, the diagnostic images under `godot/docs/qa/alpha9/opening-route/` show the grounded tree, framed arch and relocated treadle. The Windows x64 export booted its embedded resource pack with Linux Godot. This is a development checkpoint. The complete final-revision graphical release gate, human listening, and child/device playtesting remain open.
