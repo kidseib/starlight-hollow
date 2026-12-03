@@ -154,12 +154,12 @@ Continue 9.1 in this order:
 | Campaign part | Evidence and remaining gate |
 | --- | --- |
 | 9.1 Meadow opening | Fresh graphical walking, Leafwhisk rescue and jump exercised. Child timing, spoken comprehension and an authored cinematic pass remain open. |
-| 9.1 Lost Letters | Focused headless controls and quest persistence exercised. The end-to-end ordinary-input completion is a separate gate. |
-| 9.1 Return of the light | Existing restoration retained. Record the normal route through the Falls reveal before publishing 9.1. |
+| 9.1 Lost Letters | The normal-input route completed the three rescues and S–U–N. Contextual rescue narration and visual refinement remain open. |
+| 9.1 Return of the light | The normal-input route returned the Seed, restored the tree and reached the Falls reveal. Final cinematic staging and human listening remain open. |
 | 9.2 Falls and Peaks | Existing playable content. Art and interaction production is pending the 9.1 gate. |
 | 9.3–9.5 | Existing playable coverage varies by chapter. Production and campaign acceptance remain open. |
 
-Next, use fresh final-revision captures to evaluate the relocated U rescue and the tree face from the path. Finish or repair the fresh-player end-to-end scenario, then replace the generic Grove rescue guidance with contextual recorded lines and refine character and glade staging before a public build.
+Next, replace the generic Grove rescue guidance with contextual recorded lines, refine the character and cinematic staging, and repeat the complete graphical gate before publishing 9.1.
 
 ### Evidence
 
@@ -168,6 +168,8 @@ The fresh headless input route passed 23 checks from the title through the Falls
 The integrated headless suite passed all 25 scripts, including the campaign
 smoke. The expanded graphical A route also passed all 23 checks with
 keyboard/mouse and rendering enabled during capture windows. Scenario B passed
-70 checks on the first checkpoint. The continuously rendered C retry was
-started separately after the first software-rendered run timed out. This
-checkpoint does not clear the public prerelease gate.
+70 checks on the first checkpoint. The continuously rendered C retry at
+640×360 passed all eight travel cycles and the node, memory, pause and save
+checks printed before the software-rendering timeout. The final frame sample
+and capture remain open, along with final-revision B. The Windows x64 build is
+available as a [GitHub Actions preview](https://github.com/kidseib/starlight-hollow/actions/runs/47186149469/artifacts/15766496241).
