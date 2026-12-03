@@ -16,6 +16,13 @@ SIZE=${SIZE:-1280x720}
 mkdir -p "$OUT"
 rm -f "$OUT"/*.req
 
+# A fresh checkout has no imported resources, and every Godot script call
+# fails with parse errors until they exist.
+if [ -z "$(ls -A .godot/imported 2>/dev/null | head -5)" ]; then
+	echo "importing resources..." >&2
+	"$GODOT" --headless --path . --import >/tmp/qa-import.log 2>&1 || true
+fi
+
 Xvfb ":$DISPLAY_NUM" -screen 0 "${SIZE}x24" >/tmp/qa-xvfb.log 2>&1 &
 XVFB_PID=$!
 trap 'kill $XVFB_PID $SHOOT_PID 2>/dev/null' EXIT
