@@ -56,6 +56,12 @@ motif, scale and tempo for each place.
   `build/`. Screenshots and credits are attached to the release separately.
 - SHA-256 checksums are attached for every downloadable asset. Asset credits are
   attached as `ASSET_CREDITS.md`.
+- Preview CI run `47035317587` passed the Windows and Android jobs on commit
+  `cd77fe3`. It reported `Quest campaign smoke: 0 failure(s)` and
+  `Quest smoke: 0 failure(s)` before export. The preview APK contained
+  `world/adventure/quests.json`, `island_quest.gdc`, `quest_rules.gdc` and all
+  six quest models, and contained no `docs/`, `tools/`, `tests/`, `releases/`
+  or `build/` paths.
 
 ## Not tested
 
