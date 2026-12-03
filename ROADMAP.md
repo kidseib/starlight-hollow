@@ -4,33 +4,32 @@ Ordered by what most helps a five-to-seven-year-old play on their own. Milestone
 and their acceptance criteria live in `PLAN.md`; item detail in
 `docs/BACKLOG.md`. Updated at the end of every iteration.
 
-## Godot native track — Alpha 7 published, playtest checkpoint next
+## Godot native track — Alpha 9 production
 
-`godot-alpha.7` is the current prerelease. It adds five optional island quests,
-six hand-built quest props, a composed theme for every island, and a verified
-normal-campaign control test. Alpha 7 is a checkpoint for playtesting, not the
-finished game: the underlying island art, characters and animation still need
-the production pass. The native branch now has a cohesive five-chapter journey:
-a skippable voiced opening, a spoken arrival, completion and landmark wonder on
-every island, solid scenery and boundaries, steadier movement and touch
-jumping, a Star Tree finale, return lanterns and a verified Windows/Android
-release pipeline. The work ahead is ordered by what a five-to-seven-year-old
-feels first, and the next decision waits for the Alpha 7 playtest.
+Alpha 8 is closed at `godot-alpha.8.5` (tag `960aa64`). The active phase is
+**Alpha 9**, defined by `docs/ALPHA9.1-REFERENCE.md` and tracked in
+`ALPHA9_PROGRESS.md`. The goal is one complete AA-quality adventure, built as
+five connected production checkpoints — not prototypes.
 
-1. **Authored characters and animation.** Replace procedural Mossy, Honey and
-   the vine tangles with final models, materials and idle/turn/react/greet
-   animation. Acceptance: every character reads without text at 1280×720 and on
-   a phone; calm motion still stops the animation.
-2. **Music and sound.** Add layered island music, transitions, ducking under
-   speech and a human listening pass. Acceptance: music never fights a spoken
-   objective; every sound has a stable authored source.
-3. **Production standard on every island.** Apply the Alpha 4 bar — title,
-   spoken and pictured objective, authored dressing, save/reload proof, four
-   inputs, calm motion, CI screenshots and a signed release checklist — to all
-   seven places. Acceptance: no island is a prototype behind the meadow.
-4. **Playtest and release candidate.** Run Windows, Android and child playtests,
-   record what was not tested, then promote a stable build only after the
-   playtest record is signed.
+1. **9.1 — The Sleeping Star Tree** (in production). A complete 20–30 minute
+   opening adventure from a fresh save: Sunbeam Meadow → Letterleaf Grove →
+   Meadow, with an authored Honey demonstration, the Mossy rescue, the ordered
+   S-U-N arch, a Grove Guardian, a Star Seed reward, a visible Star Tree
+   restoration and the Falls reveal.
+2. **9.2 — The River of Numbers.** Tallybrook Falls and Pattern Peaks as authored
+   places; the counting wheel becomes part of a place rather than a station in a
+   field. Carries QA-008 (baked falls rim slabs).
+3. **9.3 — Stories and Secrets.** Storysong Glade and Pebblecount Cove: story
+   staging, secrets worth finding, a cove that rewards curiosity.
+4. **9.4 — The Wishing Lights.** The Hollow, the finale and postgame.
+5. **9.5 — Connected campaign validation.** Whole-campaign playthrough with
+   normal input, balancing, accessibility and the final art/audio cohesion pass.
+
+Standing rules for every checkpoint: Windows-first delivery, portable storage,
+simplified rendering, authored art over post-processing, no failure states, all
+four inputs, and the autonomous QA gates (suite, campaign smoke, playthroughs
+A/B/C, graphical capture, exported-pack boot) as the release gate. Owner
+playtesting is welcome but is not a dependency.
 
 ## Done
 

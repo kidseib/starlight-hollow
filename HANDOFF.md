@@ -1,8 +1,21 @@
 # Starlight Hollow — agent handoff
 
-Updated: 3 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
-for where this is going, then this file for what is true right now. Verify release
-status on GitHub; older notes describe what was true when they were written.
+Updated: 3 December 2026. Read `AGENTS.md` for the permanent rules, then
+`ALPHA9_PROGRESS.md` for the live checkpoint and `docs/ALPHA9.1-REFERENCE.md`
+for the current owner brief. This file records what is true right now; older
+notes below describe what was true when they were written.
+
+> **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
+> `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The
+> Sleeping Star Tree*: one complete 20–30 minute adventure from a fresh save,
+> Sunbeam Meadow → Letterleaf Grove → back to the Meadow, ending in a visible
+> Star Tree restoration and the Falls reveal. The transition is committed:
+> `AGENTS.md` now names Alpha 9, `ALPHA9_PROGRESS.md` is the tracker,
+> `docs/archive/ALPHA8_PROGRESS.md` is history, and the owner brief lives at
+> `docs/ALPHA9.1-REFERENCE.md` with the original `.docx` and its three
+> historical reference images in `docs/reference/`. Do not resume Alpha 8.3,
+> 8.4 or 8.5 assignments and do not wait for owner playtesting: the autonomous
+> QA gates in `AGENTS.md` §13 are the release gate.
 
 > **Godot Alpha 8.3 QA preview, 3 December 2026.** Built on top of the published
 > `godot-alpha.8.2` (`2c9967c`). This pass restored meadow ground cover (the
@@ -65,7 +78,7 @@ status on GitHub; older notes describe what was true when they were written.
 > exported pack with 0 failures. The published assets were re-downloaded and
 > every checksum passed. `android-preview` was intentionally skipped. No Windows
 > hardware, gamepad, touch, child or listening playtest has been done. See
-> `ALPHA8_PROGRESS.md` for the exact remaining work.
+> `ALPHA9_PROGRESS.md` for the exact remaining work.
 
 > **Godot Alpha 7 published, 3 December 2026.** `godot-alpha.7` points at
 > `7cd1b3c`. Workflow run `47035749659` passed prepare, windows-preview,

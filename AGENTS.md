@@ -4,18 +4,27 @@ Read this first, then `PLAN.md` (where the project is going), `HANDOFF.md` (what
 the last agent left), `docs/BACKLOG.md` (what to do next) and
 `docs/GAME_DESIGN.md` (how the game works). `docs/iterations/` is the history.
 
-**Active native Godot track (Alpha 8):** the owner directive in
+**Active native Godot track (Alpha 9):** the owner directive in
 `agent_pack/starlight_agent_pack/MASTER_MISSION.md` supersedes historical
 evaluation notes. Read it in this order: `START_HERE.md`, `MASTER_MISSION.md`,
 `specs/01_ENGINEERING.md`, `specs/02_GAME_DESIGN.md`,
 `specs/03_ART_PIPELINE.md`, `specs/04_TEST_RELEASE.md`,
 `reference/GAME_REFERENCES.md`, `reference/FREE_RESOURCES.md`, then
 `playtest/ISSUES.md`. The pack is authoritative for the complete AA-quality
-game, simplified rendering, Windows-first delivery and internal Alpha 8
-checkpoints. Read `ALPHA8_PROGRESS.md` after this file. The working branch is
+game, simplified rendering and Windows-first delivery.
+
+Then read, in this order: `ALPHA9_PROGRESS.md` (the live checkpoint),
+`docs/ALPHA9.1-REFERENCE.md` (the current owner brief for *The Sleeping Star
+Tree*), `QA_REPORT.md` and `qa-defects.json`. Alpha 8 is closed: its record is
+`docs/archive/ALPHA8_PROGRESS.md` and is history only. The working branch is
 `godot-development`; Windows is the routine player build. Preserve the current
 worktree, commit validated milestones, and never reset or stash useful work
-merely to make a clean tree. See §13 for the permanent Alpha 8 rules.
+merely to make a clean tree. See §13 for the permanent production rules.
+
+Alpha 9 runs autonomously. Routine owner playtesting is **not** a gate: the
+autonomous QA pipeline in §13 is. Do not ask for permission already granted, do
+not repeat capability evaluations, and do not stop at a checkpoint boundary —
+9.1 through 9.5 are production checkpoints on one continuous campaign.
 
 ---
 
@@ -325,7 +334,7 @@ After each meaningful pass:
 - Do not lower `versionCode`; Android will not install the build.
 
 
-## 13. Godot Alpha 8 production mandate
+## 13. Godot Alpha 9 production mandate
 
 This section is permanent for the native Godot track. It supplements, and does
 not erase, the existing web-track rules above.
@@ -335,9 +344,10 @@ not erase, the existing web-track rules above.
   current owner directive. Do not repeat obsolete capability evaluations or ask
   for development permission already granted. The pack is committed in this
   repository so a fresh agent can resume without the original ZIP.
-- **Recovery.** `ALPHA8_PROGRESS.md` is the live checkpoint: branch, safe commit,
+- **Recovery.** `ALPHA9_PROGRESS.md` is the live checkpoint: phase, safe commit,
   active task, validation, known limits and next command. Update it at every
-  milestone and after any interruption.
+  milestone and after any interruption. `docs/archive/ALPHA8_PROGRESS.md` is
+  history only and must not be resumed.
 - **Windows first.** Routine player builds are Windows x64. Keep Android, Linux,
   touch, gamepad and cross-platform code intact, but do not spend routine
   development time on secondary exports. Android/Linux CI may be made optional
@@ -376,14 +386,13 @@ not erase, the existing web-track rules above.
   plus a Windows export at meaningful gates. Do not weaken tests. Never claim
   Windows runtime, hardware FPS, child enjoyment or AA quality from headless
   tests or software-rendered screenshots.
-- **Release.** Publish only consolidated, meaningful prereleases through the
+- **Release.** Publish consolidated, meaningful prereleases through the
   existing version-aware workflow. No force-push, no main merge, no separate
-  public releases for every sub-milestone. Tags are immutable. The owner
-  explicitly authorised Windows-only developer previews. `godot-alpha.8.2` is
-  the current published checkpoint: it carries the Alpha 8.1 storage, console
-  and lifecycle work plus the arrival-composition, companion-camera, hidden-item
-  and codex input fixes from the autonomous QA pass. It is not a claim that
-  Alpha 8 is complete.
+  public releases for every sub-milestone. Tags are immutable. Windows-only
+  developer previews are pre-authorised; the last Alpha 8 release was
+  `godot-alpha.8.5` (tag `960aa64`). Alpha 9 checkpoints (9.1 … 9.5) may be
+  published as prereleases when their validation gates are green. Do not publish
+  another Alpha 8 build.
 
 ### Autonomous QA
 
@@ -398,6 +407,13 @@ bash godot/tools/qa/qa_run.sh res://tools/qa/qa_visual_tour.gd "$PWD/build/qa/to
 `QA_REPORT.md` and `qa-defects.json` at the repository root hold the current
 findings. Fix P0 and P1 first, then P2, and retest through the failing path
 before marking anything fixed.
+
+**Alpha 9 gates.** Before calling any checkpoint done, run
+`godot/tools/qa/run_suite.sh`, `tests/quest_campaign_smoke.gd` and
+`godot/tools/qa/run_playthroughs.sh` (scenarios A, B and C), inspect a fresh
+graphical capture of the changed area, and export the Windows build to confirm
+the resource pack boots. A red gate is never reported as green; after a container
+recycle, reinstall the tooling and re-run instead of trusting earlier output.
 
 Two rules learned the hard way (Alpha 8.5):
 

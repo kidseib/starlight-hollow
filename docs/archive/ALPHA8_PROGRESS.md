@@ -1,3 +1,9 @@
+> **Archived milestone record — Alpha 8 is closed.** Alpha 8.5
+> (`godot-alpha.8.5`, tag `960aa64`) was the final Alpha 8 release. This file is
+> kept as history only: the live tracker is `ALPHA9_PROGRESS.md` and the active
+> production phase is Alpha 9.1, *The Sleeping Star Tree*. Do not resume Alpha
+> 8.3/8.4/8.5 assignments from this document.
+
 # ALPHA8_PROGRESS
 
 ## Authority and reading order

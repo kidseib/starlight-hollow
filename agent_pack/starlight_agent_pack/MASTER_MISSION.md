@@ -1,5 +1,15 @@
 # MASTER AA GAME PRODUCTION DIRECTIVE — Alpha 8
 
+> **AMENDMENT — 3 December 2026: Alpha 9 supersedes this pack's Alpha 8 wording.**
+> The active production phase is **Alpha 9.1, The Sleeping Star Tree**, defined
+> by `docs/ALPHA9.1-REFERENCE.md`. Where this pack says "Alpha 8", "ALPHA8_PROGRESS.md"
+> or "stop at consolidated human playtest", read: **Alpha 9**, `ALPHA9_PROGRESS.md`,
+> and **continue autonomously** — the owner is unavailable for routine
+> playtesting and the autonomous QA pipeline (`godot/tools/qa/`) is the gate.
+> The complete-campaign objective, Windows-first delivery, portable storage,
+> simplified rendering and free-licensed-art rules below are unchanged.
+
+
 ## Mandate and permissions
 Develop Starlight Hollow into a complete, commercially presentable AA-quality first-person, stylized educational adventure for children 5–7. AA is an aspirational quality bar, not a claim of budget or achieved quality. Game first, education naturally woven into adventures; a child should voluntarily explore, finish, replay and share it. No permanent vertical slice, generic shooting gallery, or tech demo. Original IP only. Preserve valuable current systems and content; replace inadequate prototype implementations with evidence. Authorized: edit, acquire free legally usable assets, install practical free tooling, commit/push to godot-development, build, publish prereleases. No force-push or main merge. No paid APIs/accounts/ads/purchases/network dependency during play. Do not revive historical evaluation-only instructions. No capability comparison to Gemini. Do not require authorization for routine development already authorized. Human approval of enjoyment and art is required before declaring success.
 
