@@ -133,6 +133,8 @@ func nearby_prompt(at: Vector3) -> String:
 			if kind == "pattern":
 				return "Step on the glowing remembering stone"
 			if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
+				if kind == "letters":
+					return "Q  Leafwhisk  •  tickle the sleepy letter free"
 				return "Q  Leafwhisk  •  swirl the buried shell free"
 			return "✦  Rescue the %s" % carrying_label(id)
 	return ""
@@ -296,7 +298,7 @@ func _show_carried(id: String) -> void:
 	var glyph_index := int(item_specs[id].get("glyph", -1))
 	if glyph_index < 0:
 		return
-	carried_icon = Scenery.picture(explorer.camera, catalog.glyph(glyph_index), 0.30, Vector3(0.40, -0.26, -0.82), false)
+	carried_icon = Scenery.picture(explorer.camera, catalog.glyph(glyph_index), 0.22, Vector3(0.46, -0.33, -0.86), false)
 	carried_icon.no_depth_test = true
 	carried_icon.render_priority = 2
 

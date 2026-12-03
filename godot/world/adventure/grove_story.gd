@@ -228,7 +228,7 @@ func _on_quest_changed() -> void:
 			tween.parallel().tween_property(creature, "rotation", Vector3(0, PI, 0), 1.4)
 
 
-func _on_word_complete() -> void:
+func _on_word_complete(_quest: IslandQuest = null) -> void:
 	if glade_open:
 		return
 	glade_open = true

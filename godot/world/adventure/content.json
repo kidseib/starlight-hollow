@@ -1149,11 +1149,11 @@
       "landmark": {
         "kind": "book",
         "at": [
+          14,
           0,
-          0,
-          14
+          -2
         ],
-        "yaw": 0.0,
+        "yaw": -0.55,
         "wonder": [
           "landmark-grove",
           "This storybook is older than the grove. Its pages remember every letter you found."

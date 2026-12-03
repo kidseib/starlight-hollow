@@ -338,3 +338,47 @@ character models and animation.
 - **Still open.** QA-008 (grey slabs at the falls horizon) is baked into
   `falls.glb`; hiding `Mesh` and `Mesh2` did not remove it, so it needs the
   scatter generator rather than a runtime fix.
+
+## Alpha 8.5 — autonomous QA pass, campaign restored (this pass)
+
+- **QA-021 (P1, campaign blocker).** `GroveStory._on_word_complete()` was
+  connected to `IslandQuest.completed(quest)` with a zero-argument signature.
+  Godot logged "Error calling from signal 'completed'..." and aborted the emit
+  chain, so the grove Starberry never spawned, the falls arch stayed asleep and
+  the campaign stalled on island two. The handler now takes the quest. Proof:
+  `tests/quest_campaign_smoke.gd` went from 4 failures plus null-quest cascade
+  to 143 checks, 0 failures.
+- **QA-022 (P1, world integrity).** The grove storybook landmark had no
+  collision: the player could stand inside the pages and the camera went blank.
+  Giving it a box collider then blocked the `grove-f` station approach ray and
+  made that lesson unsolvable, which is the same campaign stall by another
+  route. Fixed by collider + moving the landmark to `(14, 0, -2)`, clear of
+  every station approach.
+- **QA-023 (P2).** Honey's follow offset moved from `(1.45,1.58,-4.25)` to
+  `(1.85,1.74,-5.1)` with a 3.1 m camera-clearance sphere. She no longer covers
+  a third of the frame when the player turns toward her.
+- **QA-024/025 (P2/P3).** Letter rescuers now prompt "tickle the sleepy letter
+  free" instead of the shell wording, and the carried glyph shrank to 0.22 m so
+  it clears the narration panel.
+- **QA-026 (P2, tooling).** `qa_base._walk_to()` gained stuck detection with
+  alternating sidestep and jump dodges. Consecutive grove runs previously
+  failed different letters (a props collision, not a game defect); the scenario
+  is now deterministic at 13/13 in 79 s.
+- **Verified this pass.** `tools/qa/run_suite.sh` 25/25 scripts, 0 failures;
+  `tests/quest_campaign_smoke.gd` 143 checks, 0 failures; `qa_visual_grove.gd`
+  13 checks, 0 failures; 7 fresh captures reviewed
+  (`godot/docs/qa/alpha85/`).
+- **Investigated, not a defect.** The completed word banner looked mirrored in
+  the 8.4 capture. The atlas cell and the sibling socket glyphs are correct;
+  falling confetti occluded the letters. A forced `flip_h` made it worse, so no
+  change shipped.
+- **Still open.** QA-008 (baked falls rim slabs), QA-020 (pale stone discs),
+  and the wide light/dark ground banding, which is baked into the merged island
+  meshes and needs the scatter generator rather than a runtime patch.
+
+## Next production action
+
+Fix the baked terrain banding and the falls rim slabs in the island scatter
+generator (QA-008, QA-020), adding the rule that no solid landmark may sit
+within 8 m of a lesson approach point. Then resume Alpha 8.3 landmark
+silhouettes and signboard decluttering ahead of 8.4 character animation.

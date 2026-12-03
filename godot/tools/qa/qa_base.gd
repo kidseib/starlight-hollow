@@ -291,6 +291,9 @@ func _pitch_to(target: Vector3) -> void:
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
 	var limit := int(max_seconds * 60.0)
 	var t := 0
+	var best := 1.0e9
+	var stuck := 0
+	var dodges := 0
 	_key(KEY_W, true)
 	while t < limit:
 		var flat := target - explorer.global_position
@@ -300,10 +303,31 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
 		await _turn_to(explorer.global_position + flat, 0.10)
 		await physics_frame
 		t += 2
+		# Trees, rocks and props stand between fixed waypoints; sidestep around
+		# them the way a player would instead of grinding into the collider.
+		if flat.length() < best - 0.05:
+			best = flat.length()
+			stuck = 0
+		else:
+			stuck += 2
+		if stuck > 40:
+			stuck = 0
+			dodges += 1
+			_key(KEY_W, false)
+			var side := KEY_D if dodges % 2 == 1 else KEY_A
+			_key(side, true)
+			await _frames(14)
+			_key(side, false)
+			if dodges % 3 == 0:
+				await _jump()
+			_key(KEY_W, true)
+			await physics_frame
 	_key(KEY_W, false)
 	await _frames(6)
 	var end := target - explorer.global_position
 	end.y = 0.0
+	if end.length() > tolerance:
+		_note("walk_to %s stopped %.1f m short after %d dodge(s)" % [str(target), end.length(), dodges])
 	return end.length() <= tolerance
 
 

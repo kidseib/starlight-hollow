@@ -43,6 +43,7 @@ func _run() -> void:
             if lesson.definition.has("reward"):
                 continue
             await _solve(lesson)
+            _check(lesson.solved, "Lesson %s is solvable with controls" % lesson.definition.id)
         if is_instance_valid(game.island.berry):
             explorer.position = game.island.berry.position + Vector3.DOWN
             await _frames(4)

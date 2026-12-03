@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-03",
- "baseline": "godot-alpha.8.3 (unpublished checkpoint)",
- "release": "godot-alpha.8.4",
+ "baseline": "godot-alpha.8.4",
+ "release": "godot-alpha.8.5",
  "engine": "Godot 4.7.2 stable, GL Compatibility, llvmpipe under Xvfb",
  "defects": [
   {
@@ -268,6 +268,84 @@
    "fix": "Open. Needs the 8.3 prop-placement pass: vary scale/rotation/tone, sink each stone into the ground, thin the count near paths.",
    "status": "open",
    "evidence": "godot/docs/qa/alpha84/island-stone-discs.png"
+  },
+  {
+   "id": "QA-021",
+   "severity": "P1",
+   "area": "progression/grove",
+   "title": "Grove completion handler aborted the signal chain, stalling the campaign at island two",
+   "repro": "tools/qa/run_suite.sh, or tests/quest_campaign_smoke.gd on its own: complete The Lost Letters with real controls",
+   "expected": "Grove quest completion grants the Starberry, awakens the falls arch and the campaign continues",
+   "actual": "Godot logged \"Error calling from signal 'completed' to callable 'grove_story.gd::_on_word_complete': Method expected 0 argument(s), but called with 1\"; the Starberry never spawned and every later island check cascaded into null quest errors",
+   "root_cause": "world/adventure/grove_story.gd connected _on_word_complete() with no parameters to IslandQuest.completed(quest: IslandQuest)",
+   "fix": "_on_word_complete(_quest: IslandQuest = null); tests/quest_campaign_smoke.gd now asserts each station is solvable with controls",
+   "status": "fixed",
+   "evidence": "godot/build/qa/quest_campaign.log (before), suite run 143 checks 0 failures (after)"
+  },
+  {
+   "id": "QA-022",
+   "severity": "P1",
+   "area": "world integrity/grove",
+   "title": "Storybook landmark had no collision and blocked a lesson approach corridor",
+   "repro": "tools/qa/qa_visual_grove.gd capture G05-arch-complete; walk into the storybook; then try to solve the grove-f letter station",
+   "expected": "The landmark is solid and the player can stand in front of every lesson",
+   "actual": "The player walked inside the book and the camera filled with blank page; with a collider added at (13,0,15) the grove-f answer ray hit the book and the lesson could not be solved",
+   "root_cause": "island_runtime._add_landmark() built the book from meshes only, and the landmark sat on the north approach line of the grove-f station",
+   "fix": "Book landmark gets a 4.3x2.9x1.9 box collider and moved to (14,0,-2) in content.json, clear of all station approaches",
+   "status": "fixed",
+   "evidence": "godot/docs/qa/alpha85/{arch-view-before,arch-view-after,grove-arrival-after}.png"
+  },
+  {
+   "id": "QA-023",
+   "severity": "P2",
+   "area": "visual/companion",
+   "title": "Honey hovered 2.2 m from the camera and covered a third of the frame",
+   "repro": "tools/qa/qa_visual_grove.gd capture G06-glade-open, or turn toward Honey while standing still",
+   "expected": "The companion stays in the lower-right of the view and never blocks the landmark",
+   "actual": "Her head and wings filled the right third of the frame at close range",
+   "root_cause": "honey.gd follow offset was (1.45,1.58,-4.25) with a 2.2 m camera-clearance sphere, so a camera turn placed her inside the near field",
+   "fix": "Offset (1.85,1.74,-5.1) and clearance 3.1 m",
+   "status": "fixed",
+   "evidence": "godot/docs/qa/alpha85/{companion-before,companion-after}.png"
+  },
+  {
+   "id": "QA-024",
+   "severity": "P2",
+   "area": "ux/instruction text",
+   "title": "Letter rescuers used the shell-rescue whisk prompt",
+   "repro": "Walk up to any sleeping letterling in Letterleaf Grove",
+   "expected": "The prompt names what the player will do",
+   "actual": "\"Q Leafwhisk - swirl the buried shell free\" appeared for letters that float in a vine arch",
+   "root_cause": "island_quest.nearby_prompt() returned one whisk string for every whisk-gated item",
+   "fix": "Letter quests get \"tickle the sleepy letter free\"",
+   "status": "fixed",
+   "evidence": "godot/build/qa/shots/grove6/G01-letter-s-vines.png"
+  },
+  {
+   "id": "QA-025",
+   "severity": "P3",
+   "area": "hud",
+   "title": "Carried-item icon overlapped the narration panel",
+   "repro": "Pick up any quest piece and look at the bottom of the screen",
+   "expected": "The carried glyph sits clear of the narration box",
+   "actual": "A 0.30 m glyph at (0.40,-0.26) touched the panel corner",
+   "root_cause": "island_quest._show_carried() icon size and offset",
+   "fix": "0.22 m at (0.46,-0.33)",
+   "status": "fixed",
+   "evidence": "godot/build/qa/shots/grove6/G03-letter-woken.png"
+  },
+  {
+   "id": "QA-026",
+   "severity": "P2",
+   "area": "qa tooling",
+   "title": "Graphical walk helper ground into props and produced flaky pass/fail",
+   "repro": "Run tools/qa/qa_visual_grove.gd twice; consecutive runs failed different letters",
+   "expected": "A repeatable route to each waypoint",
+   "actual": "The helper held forward into tree and prop colliders; letter-s failed in one run and letter-n in the next",
+   "root_cause": "qa_base._walk_to() had no stuck detection or obstacle avoidance",
+   "fix": "Progress tracking with alternating sidestep and jump dodges plus a diagnostic note when it stops short",
+   "status": "fixed",
+   "evidence": "grove scenario 13/13 in consecutive runs"
   }
  ]
 }

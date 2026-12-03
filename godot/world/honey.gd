@@ -274,9 +274,9 @@ func _keep_clear_of_camera() -> void:
 	if cam == null:
 		return
 	var offset := global_position - cam.global_position
-	if offset.length() < 2.2:
+	if offset.length() < 3.1:
 		var away := offset.normalized() if offset.length() > 0.01 else -cam.global_basis.z
-		global_position = cam.global_position + away * 2.2
+		global_position = cam.global_position + away * 3.1
 
 
 func _process(delta: float) -> void:
@@ -288,7 +288,7 @@ func _process(delta: float) -> void:
 	var calm_value: Variant = target.get("reduced_motion")
 	if calm_value is bool:
 		calm = calm_value
-	var desired := target.global_position + target.global_basis * Vector3(1.45, 1.58, -4.25)
+	var desired := target.global_position + target.global_basis * Vector3(1.85, 1.74, -5.1)
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
 	if guide_point != Vector3.INF:
 		var to_guide := guide_point - target.global_position

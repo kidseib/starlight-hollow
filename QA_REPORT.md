@@ -1,4 +1,4 @@
-# Starlight Hollow — Autonomous QA Report (Alpha 8.4)
+# Starlight Hollow — Autonomous QA Report (Alpha 8.5)
 
 Date: 2026-12-03
 Branch: `godot-development`
@@ -16,7 +16,7 @@ Every claim below is either reproduced by a committed script or explicitly
 labelled as unverified. There was no human listening test, no child playtest,
 no physical GPU measurement and no Wine run of the Windows executable.
 
-## 0. Alpha 8.4 pass (this checkpoint)
+## 0a. Alpha 8.4 pass
 
 Scope: ordered-letter quest logic, quest-target feedback (sockets, word banner,
 carried item), the waterwheel jam, Honey's emote set, and a visual review of
@@ -62,6 +62,59 @@ are baked into the merged `falls.glb` art, so they need the 8.3 scatter
 generator rather than a runtime fix. The grey slabs at the horizon were not
 moved by hiding `Mesh`/`Mesh2`, which confirms they are part of the imported
 island mesh.
+
+## 0b. Alpha 8.5 QA pass (this checkpoint)
+
+Scope: an end-to-end graphical replay of the grove quest on top of the 8.4
+milestone, plus a full campaign regression run. The pass started from the
+13-check `tools/qa/qa_visual_grove.gd` scenario, then widened to
+`tools/qa/run_suite.sh` (25 scripts) and the 143-check campaign smoke.
+
+Defects found and fixed in this pass:
+
+- QA-021 (P1, campaign blocker). `GroveStory._on_word_complete()` was connected
+  to `IslandQuest.completed(quest)` but declared no parameters, so Godot raised
+  "Error calling from signal 'completed'..." and aborted the completion chain.
+  The grove Starberry never spawned, the falls arch never awoke and the
+  campaign stalled at the second island. Fixed by accepting the quest argument.
+  Verified: `tests/quest_campaign_smoke.gd` went from four failures and a
+  cascade of `null` quest errors to 143 checks, 0 failures.
+- QA-022 (P1, world integrity). The grove storybook landmark had no collision,
+  so the player could stand inside it and the camera filled with blank page
+  (before: `arch-view-before.png`). Adding a collider exposed the second half
+  of the defect: the landmark sat across the approach corridor of the
+  `grove-f` lesson, so the answer ray hit the book and that lesson became
+  unsolvable - the same campaign stall. Fixed by giving the landmark a box
+  collider and moving it to `(14, 0, -2)`, clear of every station approach
+  (after: `arch-view-after.png`, `grove-arrival-after.png`).
+- QA-023 (P2, companion framing). Honey hovered 2.2 m from the camera and
+  covered roughly a third of the frame whenever the player turned toward her
+  (before: `companion-before.png`). Fixed by moving her follow offset to
+  `(1.85, 1.74, -5.1)` and raising the camera-clearance radius to 3.1 m
+  (after: `companion-after.png`).
+- QA-024 (P2, instruction text). Every whisk-gated rescue told the player to
+  "swirl the buried shell free", including the letter rescuers, which float in
+  a vine arch. Letter rescuers now read "Q Leafwhisk - tickle the sleepy letter
+  free".
+- QA-025 (P3, HUD). The carried-item icon was 0.30 m and overlapped the bottom
+  narration panel. Reduced to 0.22 m and moved outboard.
+- QA-026 (P2, tooling). `qa_base._walk_to()` walked straight into trees and
+  props and gave flaky results: the same grove run alternated between failing
+  letter-s and failing letter-n across consecutive runs. It now detects a lack
+  of progress, sidesteps and occasionally jumps, and logs how far short it
+  stopped. The grove scenario is deterministic at 13/13.
+
+Investigated and found *not* to be a defect:
+
+- The completed word banner looked mirrored in `G05-arch-complete.png`. The
+  glyph atlas cell is correct, and the ring sockets read correctly in the same
+  frame; the apparent mirroring was falling confetti occluding part of each
+  letter. Forcing `flip_h` made it worse, so the sprite orientation is right
+  and no change shipped.
+
+Still open after this pass: QA-008 (baked falls rim slabs), QA-020 (pale stone
+discs), and the wide light/dark banding on island ground, which is baked into
+the merged island meshes and was not improved here.
 
 ## 1. What was run
 
@@ -277,6 +330,12 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-018 | P2 | QA harness could reuse a stale screenshot | Fixed (tooling) |
 | QA-019 | P3 | Completed word banner overlapped the arch; placed letters read as eggs | Fixed |
 | QA-020 | P3 | Pale stone discs read as white litter at distance | Open (8.3 props) |
+| QA-021 | P1 | Grove completion signal aborted the campaign chain | Fixed |
+| QA-022 | P1 | Storybook landmark had no collision and blocked a lesson | Fixed |
+| QA-023 | P2 | Companion hovered in the near field and blocked the view | Fixed |
+| QA-024 | P2 | Letter rescuers used the shell-rescue prompt | Fixed |
+| QA-025 | P3 | Carried-item icon overlapped the narration panel | Fixed |
+| QA-026 | P2 | Graphical walk helper was flaky against props | Fixed (tooling) |
 
 ## 11. Limitations
 
@@ -292,7 +351,13 @@ Machine-readable tracker: `qa-defects.json`.
 
 ## 12. Next production action
 
-Continue Alpha 8.3 foundational art: rebuild the falls and cove scatter so
-props are ground-snapped at generation time (QA-008), then carry the 8.4
-feedback language (sockets, banners, companion reactions) into the remaining
-puzzles and the campaign ending.
+The campaign is playable end to end again (QA-021/QA-022) and the grove quest
+is deterministic in the graphical harness (QA-026). Next: bake the ground
+banding and the falls rim slabs into the scatter generator (QA-008, QA-020
+plus the striped terrain noted in 0b), then continue Alpha 8.3 landmark
+silhouettes and signboard decluttering before 8.4 character work.
+
+A generator rule worth adding with that work: a solid landmark must not sit
+within 8 m of any lesson approach point (`station.position` plus 5.5 m along
+the station's facing), which is exactly how QA-022 turned a cosmetic fix into a
+campaign blocker.

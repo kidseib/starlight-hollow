@@ -331,6 +331,7 @@ func _add_landmark() -> void:
 				for row in 3:
 					var line := Scenery.box(landmark, Vector3(1.58, 0.030, 0.030), Vector3(1.02 * side, 1.20 + row * 0.52, 0.10), dark)
 					line.rotation.y = 0.16 * side
+			_solid(landmark, _box(Vector3(4.3, 2.9, 1.9)), Vector3(0, 1.5, 0))
 			Scenery.box(landmark, Vector3(0.20, 2.82, 0.28), Vector3(0, 1.82, 0), dark)
 			Scenery.box(landmark, Vector3(0.16, 0.62, 0.04), Vector3(0.36, 1.10, 0.14), gold)
 			Scenery.orb(landmark, 0.16, Vector3(-1.12, 2.88, 0.14), gold)

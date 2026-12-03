@@ -399,6 +399,15 @@ bash godot/tools/qa/qa_run.sh res://tools/qa/qa_visual_tour.gd "$PWD/build/qa/to
 findings. Fix P0 and P1 first, then P2, and retest through the failing path
 before marking anything fixed.
 
+Two rules learned the hard way (Alpha 8.5):
+
+- A new or changed `signal` connection must match the emitting signature. A
+  zero-argument handler on `IslandQuest.completed(quest)` aborts the whole emit
+  chain and silently blocks the campaign (QA-021).
+- Give solid props collision only after checking the lesson approach corridor:
+  each station is solved from `station.position` plus ~5.5 m along its facing,
+  and a collider in that line makes the station unsolvable (QA-022).
+
 ### Current Godot commands
 
 ```bash
