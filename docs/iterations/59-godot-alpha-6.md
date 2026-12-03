@@ -3,7 +3,7 @@
 **Date:** 3 December 2026
 **Branch:** `godot-development`
 **Base:** `9fbc07e` (`godot-alpha.5`)
-**Status:** work in progress; not published
+**Status:** published as `godot-alpha.6` from commit `3e968b4` on 3 December 2026
 
 ## What changed
 
@@ -33,8 +33,11 @@
 - `voice_library_smoke.gd`: 5 pass; 571 clips, 566 referenced, 0 missing.
 - Windows x64 export: 184 MB PE32+ executable, embedded `GDPC` pack; the pack
   contains `landmark-grove` and `landmark-cove` and the storybook caption.
-- New 1280×720 HUD screenshots captured under Xvfb in
-  `/workspace/evidence/alpha6/`.
+- New 1280×720 HUD screenshots captured under Xvfb; eight are in
+  `godot/docs/screenshots/alpha6/` and attached to the release.
+- Workflow run `47008075249` passed prepare, windows-preview, android-preview
+  and adventure-alpha-release. The release job re-downloaded and verified every
+  asset and checksum.
 
 ## Not tested
 
