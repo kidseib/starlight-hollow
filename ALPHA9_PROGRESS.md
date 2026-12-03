@@ -44,7 +44,7 @@ feedback between them.
 | Rescue Mossy | 5 min | Help a friend and discover a secret | working (Alpha 8.5) |
 | Restore first branch | 4 min | See the hub change; unlock Grove | working; transformation is thin |
 | The Lost Letters | 10 min | Rescue Letterlings, form SUN, find Star Seed | working (Alpha 8.5); pickups too uniform |
-| Return of the light | 5 min | Restore tree; celebrate; reveal Falls | missing: no return beat or tree restoration |
+| Return of the light | 5 min | Restore tree; celebrate; reveal Falls | works and is visible as of this pass (QA-028/029/030 fixed) |
 
 Acceptance (from the brief, not yet met unless a row below says so):
 
@@ -98,9 +98,44 @@ milestone of their own.
 A red gate is never reported as green. If the container is recycled, reinstall
 the tooling and re-run rather than trusting earlier output.
 
-## 7. Next action
+## 7. Done in the first 9.1 pass (3 December 2026)
 
-Begin the 9.1 Meadow pass: Star Tree as the principal landmark, an authored
-Honey demonstration route for the first 60 seconds, and a Grove Guardian at the
-grove arch who introduces the Lost Letters. Then build the return-of-the-light
-beat with a visible tree restoration and the Falls reveal.
+- **Return of the light** (QA-028, QA-029): the carried star now waits on the
+  path in front of the trunk instead of inside the collider at canopy height,
+  flies into the crown when zapped, and unfolds 22 new leaf clusters; the tree
+  stays bright through later `_update_tree()` calls. `tree_unfold` is live code
+  again instead of a dead variable. Mossy celebrates if she is home.
+
+- **Rendering** (QA-030): linear tonemapping at exposure 0.86 with ambient 0.52
+  and sky contribution 0.28. The canopy renders (0.37, 0.55, 0.35) against its
+  (0.28, 0.57, 0.34) albedo; it used to render (0.75, 0.98, 0.76). Evidence in
+  `godot/docs/qa/alpha9/`.
+
+- **Harness**: `godot/tools/qa/qa_return_of_light.gd` (12 checks, graphical,
+  normal input) and `godot/tools/qa/qa_probe_tree_meshes.gd` (mesh/albedo probe
+  that traced the "floating white blobs" to the background cloud sprites).
+
+- **Gates**: `SUITE PASSED`, playthroughs A 12/12, B 70/70, C 73/73, grove
+  visual 13/13.
+
+## 8. Next action
+
+Continue 9.1 in this order:
+
+1. **Star Tree landmark.** The imported `star_tree_alpha8.glb` reads as an
+   umbrella from the path: seventeen flat limbs at one height, a pale canopy and
+   a face nobody sees because it is above eye level. Rebuild the silhouette from
+   Scenery primitives with three limb tiers, a readable face at 1.5 m and a
+   canopy that grows with the star. Keep the existing collision capsule.
+
+2. **Meadow composition.** Move the two lesson stations and the curios onto one
+   coherent route from the spawn to the tree, with the honey guide path, so the
+   first sixty seconds read as a village rather than a field of stations.
+
+3. **Honey demonstration.** The opening line asks the child to follow; make the
+   first 60 seconds a demonstration (walk, jump a small obstacle, greet a
+   character) instead of three collectible targets.
+
+4. **Grove arrival.** Replace the bare dirt wedges and the repeated letter
+   signboards with authored rescue spaces; the Guardian already introduces the
+   Lost Letters.

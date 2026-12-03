@@ -1,4 +1,4 @@
-# Starlight Hollow — Autonomous QA Report (Alpha 8.5)
+# Starlight Hollow — Autonomous QA Report (Alpha 9.1 in production)
 
 Date: 2026-12-03
 Branch: `godot-development`
@@ -15,6 +15,48 @@ This report covers an automated QA pass performed without owner playtesting.
 Every claim below is either reproduced by a committed script or explicitly
 labelled as unverified. There was no human listening test, no child playtest,
 no physical GPU measurement and no Wine run of the Windows executable.
+
+## 0. Alpha 9.1 pass (this checkpoint)
+
+Alpha 8 is closed; the active brief is `docs/ALPHA9.1-REFERENCE.md`. This pass
+started with the beat the brief calls *Return of the light*, because it is the
+9.1 climax and the first thing that has to feel like a production game rather
+than a checklist.
+
+**New harness.** `godot/tools/qa/qa_return_of_light.gd` boots a mid-campaign
+state (three sunbeams, the grove Star shard in hand), walks the player up the
+meadow path with normal input, plants the star with `E`, and captures the tree
+before, during and after. `godot/tools/qa/qa_probe_tree_meshes.gd` lists every
+mesh near the Star Tree with its world size and albedo, which is how the stray
+white blobs were traced (they are the background cloud sprites, not geometry).
+
+**Fixed (all verified by re-running the failing path):**
+
+| ID | Severity | Defect |
+| --- | --- | --- |
+| QA-028 | P2 | The carried golden star spawned inside the trunk collider at canopy height |
+| QA-029 | P2 | Planting the star changed nothing visible; `tree_unfold` was dead code |
+| QA-030 | P2 | Every island rendered washed out by filmic tonemapping over 1.6 irradiance |
+
+Evidence lives in `godot/docs/qa/alpha9/` (before/after pairs, same camera).
+The canopy now renders (0.37, 0.55, 0.35) against its authored (0.28, 0.57,
+0.34) albedo, where it previously rendered (0.75, 0.98, 0.76).
+
+**What the beat now does.** The star waits on the path in front of the trunk.
+Zapping it flies the star into the crown, unfolds 22 new leaf clusters over
+about a second and a half, lights every branch and the top star, keeps the light
+at 4.0 through later `_update_tree()` calls, and has Mossy celebrate if she is
+home. The narration still names the Falls path in the same breath.
+
+**Validation.** Headless suite `SUITE PASSED` (including `quest_campaign`),
+playthroughs A 12/12, B 70/70, C 73/73, grove visual 13/13, return-of-light
+12/12. All on llvmpipe under Xvfb; no Windows hardware run.
+
+**Still open for 9.1.** The Star Tree landmark itself is an imported GLB whose
+seventeen flat limbs read as an umbrella from the path, and the Meadow still
+scatters its activities instead of composing a welcoming village. The grove
+arrival view is dominated by bare dirt wedges and repeated letter signboards.
+These are the next art tasks, not cosmetic polish.
 
 ## 0a. Alpha 8.4 pass
 

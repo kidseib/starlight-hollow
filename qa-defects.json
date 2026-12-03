@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-03",
-  "baseline": "godot-alpha.8.4",
-  "release": "godot-alpha.8.5",
+  "baseline": "godot-alpha.8.5",
+  "release": "alpha 9.1 in production",
   "engine": "Godot 4.7.2 stable, GL Compatibility, llvmpipe under Xvfb",
   "defects": [
     {
@@ -360,6 +360,48 @@
       "root_cause": "Scenario written before the mossy-home tween existed; _walk_to() had no way to end early when the scene changed.",
       "fix": "Aim at game.mossy_creature after the tween; _walk_to() takes an optional stop_when callable; scenario A passes one that watches the island id.",
       "evidence": "qa_playthrough_a 12/12, qa_playthrough_b 70/70, qa_playthrough_c 73/73 checks, 0 failures. godot/docs/qa/alpha85/arch-travel-arrival.png shows the arrival frame the player actually sees."
+    },
+    {
+      "id": "QA-028",
+      "severity": "P2",
+      "area": "meadow / return of the light",
+      "title": "The carried golden star spawned on top of the tree collider, buried in the canopy",
+      "found": "2026-12-03",
+      "repro": "Carry the grove Star shard back to Sunbeam Meadow with three sunbeams lit and approach the Star Tree; tools/qa/qa_return_of_light.gd reproduces it from a mid-campaign state",
+      "expected": "The star waits at a readable, reachable height in front of the Star Tree so a child can see it from the path",
+      "actual": "The reward was placed at z=3.2, inside the trunk collider, so its grounding raycast returned the collider top and the star floated at canopy height among the leaves",
+      "root_cause": "_update_star_reward() placed the reward inside the tree's own collision capsule and grounded it with a raycast against that capsule",
+      "fix": "The star waits on the path at z=9.6, 1.25 m above the ground, with its ring on the ground and its light lowered to match",
+      "status": "fixed",
+      "evidence": "qa_return_of_light 12/12; godot/docs/qa/alpha9/star-before-placement-fix.png vs star-after-placement-fix.png"
+    },
+    {
+      "id": "QA-029",
+      "severity": "P2",
+      "area": "meadow / return of the light",
+      "title": "Planting the star produced no lasting visible change to the Star Tree",
+      "found": "2026-12-03",
+      "repro": "Plant the star with three sunbeams already lit; compare the tree before and after",
+      "expected": "The Star Tree visibly transforms: more foliage, brighter light and a celebration that stays after the beat",
+      "actual": "Only a confetti burst and a narration line changed; the light energy set by _plant_star() was overwritten by the next _update_tree() and every branch was already visible from the sunbeams. tree_unfold was dead code set to 0.0 and never read",
+      "root_cause": "_update_tree() derived the whole tree state from the sunbeam count alone and no foliage was tied to the star-planted story flag",
+      "fix": "_update_tree() honours story['star-planted'] (all branches, top star, light 4.0); a restore_canopy of 22 leaf clusters unfolds over about 1.5 s and the star flies into the crown before the celebration",
+      "status": "fixed",
+      "evidence": "qa_return_of_light checks the bright light, lit branches, unfolding canopy and the flight; godot/docs/qa/alpha9/tree-restored-linear.png"
+    },
+    {
+      "id": "QA-030",
+      "severity": "P2",
+      "area": "rendering",
+      "title": "Every island rendered washed out and desaturated",
+      "found": "2026-12-03",
+      "repro": "Capture any island with tools/qa/qa_run.sh and sample the pixels; the Star Tree canopy albedo (0.28, 0.57, 0.34) rendered as (0.75, 0.98, 0.76)",
+      "expected": "Rendered colour stays close to the authored palette so the stylised greens, browns and sky read as designed",
+      "actual": "Ambient 0.78 plus a 0.88 sun through filmic tonemapping lifted every surface by roughly 2.5x and pushed mid-tones toward white, flattening the palette on every island",
+      "root_cause": "Total irradiance above 1.6 combined with TONE_MAPPER_FILMIC, which compresses highlights and desaturates",
+      "fix": "Linear tonemapping at exposure 0.86 with ambient 0.52 and sky contribution 0.28; the canopy now renders (0.37, 0.55, 0.35)",
+      "status": "fixed",
+      "evidence": "Full suite and playthroughs A/B/C green; godot/docs/qa/alpha9/tree-restored-filmic.png vs tree-restored-linear.png and grove-arrival-linear.png"
     }
   ]
 }

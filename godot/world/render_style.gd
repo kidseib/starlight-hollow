@@ -4,9 +4,9 @@ extends RefCounted
 ## Shared, deliberately simple look for every island. Advanced effects are
 ## switched off here and can be reintroduced behind their own module later.
 
-const AMBIENT_ENERGY := 0.78
-const SKY_CONTRIBUTION := 0.34
-const EXPOSURE := 1.02
+const AMBIENT_ENERGY := 0.52
+const SKY_CONTRIBUTION := 0.28
+const EXPOSURE := 0.86
 const CONTRAST := 1.0
 const SATURATION := 1.04
 const FOG_DENSITY_MEADOW := 0.0004
@@ -24,7 +24,7 @@ static func apply_environment(environment: Environment, meadow: bool, horizon: C
         environment.ambient_light_energy = AMBIENT_ENERGY
         environment.ambient_light_sky_contribution = SKY_CONTRIBUTION
         environment.reflected_light_source = 2
-        environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+        environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
         environment.tonemap_exposure = EXPOSURE
         environment.adjustment_enabled = false
         environment.adjustment_brightness = 1.0

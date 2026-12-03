@@ -71,6 +71,8 @@ var star_reward: Node3D
 var star_target: ZapTarget
 var star_planted := false
 var tree_unfold := 0.0
+var restore_canopy: Node3D
+var star_flying := false
 
 
 func _ready() -> void:
@@ -545,7 +547,38 @@ func _process(delta: float) -> void:
 		pip.scale = Vector3.ONE * 0.70
 	_update_prompt()
 	_update_star_reward()
+	_animate_restoration(delta)
 	_mossy_tick(delta)
+
+
+func _animate_restoration(delta: float) -> void:
+	if not is_instance_valid(restore_canopy) or not restore_canopy.visible:
+		return
+	if tree_unfold >= 1.0:
+		return
+	tree_unfold = minf(1.0, tree_unfold + delta * 0.7)
+	var eased := ease(clampf(tree_unfold, 0.0, 1.0), 0.4)
+	restore_canopy.scale = Vector3.ONE * maxf(0.01, eased)
+	restore_canopy.rotation.y = (1.0 - eased) * 0.5
+
+
+func _fly_star_home() -> void:
+	if not is_instance_valid(star_reward) or star_flying:
+		return
+	star_flying = true
+	if is_instance_valid(star_target):
+		star_target.collision_layer = 0
+		star_target.collision_mask = 0
+	var flight := create_tween()
+	flight.set_parallel(true)
+	flight.tween_property(star_reward, "position", Vector3(0, 5.9, 4.0), 1.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	flight.tween_property(star_reward, "scale", Vector3.ONE * 0.35, 1.15)
+	flight.chain().tween_callback(func() -> void:
+		if is_instance_valid(star_reward):
+			star_reward.visible = false
+		if is_instance_valid(tree_crown):
+			_celebrate(tree_crown)
+	)
 
 
 func _add_storybook_scenery() -> void:
@@ -736,20 +769,22 @@ func _update_star_reward() -> void:
 		return
 	star_reward = Node3D.new()
 	add_child(star_reward)
-	star_reward.position = Vector3(0, _ground_at(0, 3.2), 3.2)
+	# The star waits on the path in front of the trunk. Placing it against the
+	# tree put it on top of the trunk collider, buried in the canopy.
+	star_reward.position = Vector3(0, _ground_at(0, 9.6), 9.6)
 	var gold := Scenery.material(Color("#ffd45e"), 1.9)
 	var star := PrismMesh.new()
 	star.size = Vector3(0.34, 0.5, 0.16)
-	Scenery.place(star_reward, star, Vector3(0, 1.05, 0), gold)
-	Scenery.ring(star_reward, 0.55, 0.05, Vector3(0, 0.08, 0), Scenery.material(Color("#fff0b8"), 1.2)).rotation.x = PI * 0.5
+	star_reward.set_meta("star_mesh", Scenery.place(star_reward, star, Vector3(0, 1.25, 0), gold))
+	Scenery.ring(star_reward, 0.62, 0.05, Vector3(0, 0.06, 0), Scenery.material(Color("#fff0b8"), 1.2)).rotation.x = PI * 0.5
 	var light := OmniLight3D.new()
 	light.light_color = Color("#ffe08a")
 	light.light_energy = 1.6
 	light.omni_range = 5.0
 	star_reward.add_child(light)
-	light.position.y = 1.1
+	light.position.y = 1.3
 	star_target = ZapTarget.new(Vector3(1.5, 2.4, 1.5))
-	star_target.position = Vector3(0, 0.9, 0)
+	star_target.position = Vector3(0, 1.2, 0)
 	star_reward.add_child(star_target)
 	star_target.zapped.connect(_plant_star)
 
@@ -769,12 +804,18 @@ func _plant_star() -> void:
 	if is_instance_valid(sound):
 		sound.effect("place")
 	tree_unfold = 0.0
+	if is_instance_valid(restore_canopy):
+		restore_canopy.scale = Vector3.ONE * 0.01
+		restore_canopy.visible = true
 	for branch in tree_branches:
 		branch.visible = true
 	if is_instance_valid(tree_top_star):
 		tree_top_star.visible = true
-	tree_light.light_energy = 3.4
+	tree_light.light_energy = 4.0
 	_celebrate(tree_crown)
+	_fly_star_home()
+	if is_instance_valid(mossy_creature) and mossy_at_home:
+		mossy_creature.react("celebrate", 2.4)
 	_record(["shard-place-c4c84a54", "The Golden Star! It shines like a little sun."])
 	_queue_line(["call-site-cdcb319a", "Water always finds its way downhill. The path to Tallybrook Falls is awake!"])
 	if is_instance_valid(island):
@@ -1104,18 +1145,41 @@ func _add_tree_crown() -> void:
 		tree_branches.append(branch)
 	tree_top_star = Scenery.orb(crown, 0.62, Vector3(0, 3.55, 0.8), branch_material[0])
 	tree_top_star.scale = Vector3(1.0, 1.6, 1.0)
+	# Foliage that only exists once the golden star is planted, so the tree is
+	# visibly fuller afterwards instead of only brighter.
+	restore_canopy = Node3D.new()
+	crown.add_child(restore_canopy)
+	var leaf_mats := [Scenery.material(Color("#4f9d6a")), Scenery.material(Color("#63b174")), Scenery.material(Color("#7cc487"))]
+	for i in 22:
+		var angle := i * 2.399963
+		var ring := 1.55 + float(i % 4) * 0.5
+		var tilt := float(i % 5) / 5.0
+		var at := Vector3(cos(angle) * ring, -1.1 + tilt * 3.0, sin(angle) * ring)
+		var leaf := Scenery.orb(restore_canopy, 0.42 + float(i % 3) * 0.09, at, leaf_mats[i % 3])
+		leaf.scale = Vector3(1.15, 0.72, 1.15)
+		leaf.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	restore_canopy.scale = Vector3.ONE * 0.01
+	restore_canopy.visible = bool(progress.story.get("star-planted", false))
+	if restore_canopy.visible:
+		restore_canopy.scale = Vector3.ONE
 
 
 func _update_tree() -> void:
 	for i in catalog.star_order.size():
 		sockets.get_child(i).visible = progress.stars.has(catalog.star_order[i])
 	var beams := progress.sunbeam_count() if is_instance_valid(progress) else 0
+	var restored := bool(progress.story.get("star-planted", false))
 	for i in tree_branches.size():
-		tree_branches[i].visible = beams > i
+		tree_branches[i].visible = restored or beams > i
 	if is_instance_valid(tree_top_star):
-		tree_top_star.visible = beams > 0
+		tree_top_star.visible = restored or beams > 0
 	tree_light.visible = island.id == "meadow"
-	tree_light.light_energy = 1.0 + beams * 0.8 if island.id == "meadow" else 0.0
+	if island.id == "meadow":
+		tree_light.light_energy = 4.0 if restored else 1.0 + beams * 0.8
+	else:
+		tree_light.light_energy = 0.0
+	if is_instance_valid(restore_canopy):
+		restore_canopy.visible = restored
 	if is_instance_valid(grove_trail):
 		grove_trail.visible = island.id == "meadow" and progress.opening_ready()
 	if is_instance_valid(festival_lights):
