@@ -379,8 +379,7 @@ func _on_item_zapped(id: String) -> void:
 		honey_line.emit(catalog.lines.whisk)
 		return
 	carrying = id
-	if item_nodes.has(id):
-		item_nodes[id].visible = false
+	_set_item_shown(id, false)
 	cue.emit("rescue" if kind == "letters" else "coin")
 	narrated.emit(definition.get("step", catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
@@ -416,8 +415,7 @@ func _on_target_zapped() -> void:
 		return
 	var item: Dictionary = item_specs[carrying]
 	if not QuestRules.accepts(definition, item, placed):
-		if item_nodes.has(carrying):
-			item_nodes[carrying].visible = true
+		_set_item_shown(carrying, true)
 		carrying = ""
 		narrated.emit(definition.get("hint", catalog.lines.retry))
 		honey_line.emit(catalog.lines.retry)
@@ -429,8 +427,7 @@ func _on_target_zapped() -> void:
 	save.quest_items[id] = true
 	save.write()
 	_show_placed(item)
-	if item_nodes.has(id):
-		item_nodes[id].visible = false
+	_set_item_shown(id, false)
 	cue.emit("place")
 	narrated.emit(definition.get("step", catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
@@ -451,6 +448,16 @@ func _finish(restored: bool) -> void:
 	cue.emit("win")
 	narrated.emit(definition.get("done", catalog.lines.praise))
 	completed.emit(self)
+
+
+func _set_item_shown(id: String, shown: bool) -> void:
+	var node: Node3D = item_nodes.get(id)
+	if not is_instance_valid(node):
+		return
+	node.visible = shown
+	for child in node.get_children():
+		if child is ZapTarget:
+			child.collision_layer = 2 if shown else 0
 
 
 func _set_pad_active(node: Node3D, active: bool) -> void:

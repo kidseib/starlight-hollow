@@ -9,6 +9,8 @@ var zone_id: String
 var definition: Dictionary
 var terrain: Node3D
 var exclusions: Array[Vector4] = []
+## Ground clutter may grow inside the camera bubbles; large props may not.
+var clutter_scale := 1.0
 var rng := RandomNumberGenerator.new()
 
 const TREE_FILES := {
@@ -69,7 +71,7 @@ func _ground(x: float, z: float) -> float:
 
 func _blocked(x: float, z: float) -> bool:
 	for area in exclusions:
-		if Vector2(x - area.x, z - area.y).length() < area.z:
+		if Vector2(x - area.x, z - area.y).length() < area.z * clutter_scale:
 			return true
 	return false
 
@@ -92,6 +94,7 @@ func _spot(radius: float, minimum := 7.0) -> Vector3:
 
 
 func _build_grass() -> void:
+	clutter_scale = 0.4
 	var mesh := _grass_mesh()
 	var surface := StandardMaterial3D.new()
 	surface.albedo_color = Color("#9ebc83")
@@ -118,6 +121,7 @@ func _build_grass() -> void:
 	node.material_override = surface
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+	clutter_scale = 1.0
 
 
 func _grass_mesh() -> ArrayMesh:

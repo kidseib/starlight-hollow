@@ -34,6 +34,7 @@ TESTS=(
   "hub_lifecycle||tests/hub_lifecycle_smoke.gd"
   "developer_console||tests/developer_console_smoke.gd"
   "storage_paths||tests/storage_paths_smoke.gd"
+  "storage_recovery||tests/storage_recovery_smoke.gd"
   "parent_gate||tests/parent_gate_smoke.gd"
 )
 if [ "$FAST" -eq 0 ]; then

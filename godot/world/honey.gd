@@ -238,6 +238,18 @@ func _chirp_stream() -> AudioStreamWAV:
 	return clip
 
 
+## The guide flies ahead of the player; after a fast turn or a teleport she can
+## end up inside the lens, so nudge her back out of the way.
+func _keep_clear_of_camera() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var offset := global_position - cam.global_position
+	if offset.length() < 2.2:
+		var away := offset.normalized() if offset.length() > 0.01 else -cam.global_basis.z
+		global_position = cam.global_position + away * 2.2
+
+
 func _process(delta: float) -> void:
 	time += delta
 	cooldown = maxf(0.0, cooldown - delta)
@@ -251,6 +263,7 @@ func _process(delta: float) -> void:
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
 	desired.y += bob + mood * 0.22
 	global_position = global_position.lerp(desired, 1.0 - exp(-delta * 5.0))
+	_keep_clear_of_camera()
 	var look := target.global_position + Vector3.UP * 1.25
 	var offset := look - global_position
 	if offset.length_squared() > 0.02:

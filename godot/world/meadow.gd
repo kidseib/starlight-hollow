@@ -207,6 +207,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if hud.codex_open() and (event.is_action_pressed("pause") or event.is_action_pressed("codex") or event.is_action_pressed("ui_cancel")):
+		hud.toggle_codex()
+		get_viewport().set_input_as_handled()
+		return
 	if not explorer.active and not hud.modal_open() and (event.is_action_pressed("start") or (entered and event.is_action_pressed("pause"))):
 		_enter()
 		get_viewport().set_input_as_handled()

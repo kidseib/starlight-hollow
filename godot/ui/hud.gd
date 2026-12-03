@@ -192,6 +192,10 @@ func show_menu(is_pause: bool) -> void:
 	enter_button.text = "Keep exploring" if is_pause else "Play"
 
 
+func codex_open() -> bool:
+	return is_instance_valid(codex) and codex.visible
+
+
 func modal_open() -> bool:
 	return import_window.visible or (is_instance_valid(options) and options.visible) \
 		or (is_instance_valid(comfort) and comfort.visible) \

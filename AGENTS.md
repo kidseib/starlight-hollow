@@ -379,10 +379,25 @@ not erase, the existing web-track rules above.
 - **Release.** Publish only consolidated, meaningful prereleases through the
   existing version-aware workflow. No force-push, no main merge, no separate
   public releases for every sub-milestone. Tags are immutable. The owner
-  explicitly authorised `godot-alpha.8.1` as a Windows-only developer preview
-  for testing portable storage, developer tools, lifecycle fixes and the first
-  authored models; that is the current published checkpoint, not a claim that
+  explicitly authorised Windows-only developer previews. `godot-alpha.8.2` is
+  the current published checkpoint: it carries the Alpha 8.1 storage, console
+  and lifecycle work plus the arrival-composition, companion-camera, hidden-item
+  and codex input fixes from the autonomous QA pass. It is not a claim that
   Alpha 8 is complete.
+
+### Autonomous QA
+
+Run `godot/tools/qa/run_suite.sh` for the headless suite. Graphical harnesses
+need Xvfb plus an X grabber because engine-side captures go stale under
+llvmpipe:
+
+```bash
+bash godot/tools/qa/qa_run.sh res://tools/qa/qa_visual_tour.gd "$PWD/build/qa/tour"
+```
+
+`QA_REPORT.md` and `qa-defects.json` at the repository root hold the current
+findings. Fix P0 and P1 first, then P2, and retest through the failing path
+before marking anything fixed.
 
 ### Current Godot commands
 

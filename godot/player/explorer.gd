@@ -134,6 +134,7 @@ func _input(event: InputEvent) -> void:
 		narration_requested.emit()
 	elif event.is_action_pressed("codex"):
 		codex_requested.emit()
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("zap") and not (event is InputEventMouseButton and touch_mode):
 		pending_zap = true
 	elif event.is_action_pressed("jump"):

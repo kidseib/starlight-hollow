@@ -170,3 +170,57 @@ $E --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.g
   began with `MZ` and contained `GDPC`; the screenshots ZIP contained exactly
   three PNGs. CI also ran the exported pack through `adventure_smoke` and got
   0 failures.
+
+## Alpha 8.2 — autonomous QA pass
+
+Performed without owner playtesting. Full detail in `QA_REPORT.md`; the
+machine-readable tracker is `qa-defects.json`.
+
+**Fixed this pass**
+
+- QA-001 Arrival view blocked by scenery: `island_runtime._scenery_exclusions()`
+  now clears 6.5 m around `definition.spawn` and widens the arch exclusion from
+  3.2 m to 6.5 m.
+- QA-002 Bald foreground: `storybook_scenery.gd` lets grass grow at 40 % of the
+  exclusion radius so the bubble is clear without stripping ground cover.
+- QA-003 Companion in the lens: `honey.gd::_keep_clear_of_camera()` holds a
+  2.2 m minimum distance from the active camera.
+- QA-004 Hidden quest items kept a live `ZapTarget`: `island_quest.gd` toggles
+  visibility and collision layer together through `_set_item_shown()`.
+- QA-005 Codex input leak: explorer marks the event handled, HUD exposes
+  `codex_open()`, meadow closes the codex on Esc/pause/codex.
+- QA-006 Console `screenshot` reported success in headless; tab completion now
+  fills a unique match.
+- QA-007 Stale engine captures under llvmpipe: `qa_base.gd` settles before
+  reading the viewport and `qa_run.sh` cross-checks with an X grabber.
+
+**Evidence**
+
+- `godot/tools/qa/run_suite.sh`: 24 scripts, 0 failures.
+- `qa_playthrough_b.gd`: 70 checks, 0 failures. `qa_playthrough_c.gd`: 73
+  checks, 0 failures over eight full island cycles (nodes 2063 → 2067, static
+  memory 91.1 MB → 98.3 MB, 6 orphans).
+- `qa_visual_tour.gd`: 25 captures across the title, cinematic, first playable
+  moment and all seven islands. Before/after pairs in
+  `godot/docs/qa/alpha82/`.
+- New `tests/storage_recovery_smoke.gd`: truncated slot recovery, double
+  corruption, hostile revisions, tampered legacy codes, settings round trip.
+
+**Still open**
+
+- QA-008 Floating grey slab cluster at Tallybrook Falls (imported scenery art).
+- QA-009 Two meadow path lanterns in the spawn sightline.
+- QA-010 `Lantern Hollow • Lantern Hollow` duplicate chapter title.
+- QA-011 Washed horizon band on every island.
+
+**Limitations.** No Windows executable run, no GPU timing, no human listening
+test, no child playtest. All frame times come from llvmpipe software rendering.
+
+## Next production action
+
+1. Fix QA-008: rebuild or re-author the falls scenery model so the slab cluster
+   sits on the ground, then re-run `qa_visual_tour.gd` and compare
+   `10-falls-arrival.png`.
+2. Begin Alpha 8.3 foundational art and world design: terrain and path language
+   per island, a horizon treatment that keeps the palette (QA-011), and the
+   prop-placement rules learned from QA-001/QA-002 baked into the generators.

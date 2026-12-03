@@ -1,0 +1,199 @@
+# Starlight Hollow — Autonomous QA Report (Alpha 8.2)
+
+Date: 2026-12-03
+Branch: `godot-development`
+Baseline: `godot-alpha.8.1` (`120c156`)
+Engine: Godot 4.7.2 stable, OpenGL Compatibility renderer, Mesa llvmpipe
+(software rasteriser) inside Xvfb at 1280×720.
+
+This report covers an automated QA pass performed without owner playtesting.
+Every claim below is either reproduced by a committed script or explicitly
+labelled as unverified. There was no human listening test, no child playtest,
+no physical GPU measurement and no Wine run of the Windows executable.
+
+## 1. What was run
+
+| Harness | Kind | Result |
+| --- | --- | --- |
+| `tools/qa/run_suite.sh` (24 scripts) | headless regression | 24/24 scripts, 0 failures |
+| `tools/qa/qa_playthrough_a.gd` | graphical, normal adventure | 0 failures |
+| `tools/qa/qa_playthrough_b.gd` | graphical, five-island tour | 70 checks, 0 failures |
+| `tools/qa/qa_playthrough_c.gd` | graphical, stress loop | 73 checks, 0 failures |
+| `tools/qa/qa_visual_tour.gd` | graphical, screenshot tour | 7 checks, 25 captures |
+| `tests/storage_recovery_smoke.gd` | headless, new | 15 checks, 0 failures |
+| `tests/developer_console_smoke.gd` | headless, extended | 0 failures |
+| `tests/collision_audit.gd` | headless, extended | 0 failures |
+
+Graphical runs pair Xvfb with an external X grabber (`ImageMagick import`)
+because `Viewport.get_texture().get_image()` returns stale frames under
+llvmpipe. That distinction matters: engine-side captures in earlier passes were
+sometimes one or more frames behind, and several "visual bugs" seen then were
+capture artefacts rather than render bugs.
+
+## 2. Playthrough results
+
+Scenario A (intended path) and Scenario B (exploratory) both complete the
+meadow opening, the hub unlock, and all five star islands through the normal
+arches with ordinary movement, jumping, zapping and interacting. Scenario C
+runs eight full cycles of every island plus the meadow with jumping, tool
+switches, pause open/close, save and reload.
+
+Verified in these runs:
+
+- Title card → Play → opening cinematic → first playable meadow.
+- Meadow sunbeams, hub unlock, workshop, market, garden, Sun Clock, grove trail.
+- Island travel in both directions for `grove`, `falls`, `peaks`, `words`,
+  `cove`, `hollow`, including repeated transitions in the same session.
+- Three curios zapped and three friends greeted per island.
+- Save, reload and resume inside every island.
+- Campaign ending path via the developer harness (not via normal progression —
+  see limitations).
+
+Not verified by a human: whether the *experience* is fun, whether a 5–7 year
+old can navigate without help, and whether the ending sequence lands
+emotionally.
+
+## 3. Storage
+
+`tests/storage_recovery_smoke.gd` (new) proves:
+
+- A truncated slot falls back to the surviving slot instead of resetting.
+- Two unreadable slots start a clean campaign, and the next save repairs the
+  install.
+- String, negative and out-of-range `revision` values are rejected, so a
+  hand-edited file cannot hijack the newest-slot choice.
+- `import_legacy` merges into existing progress and never drops stars; a
+  tampered checksum is refused.
+- Settings written to the portable root round-trip through `ConfigFile`.
+
+`tests/storage_paths_smoke.gd` continues to prove portable root resolution,
+profile isolation and the read-only warning path.
+
+## 4. Collision and world integrity
+
+`tests/collision_audit.gd` was extended to sweep more of each island: walking
+routes, jumps, arch thresholds, prop colliders and island edges. All checks
+pass, including the new assertions that hidden quest items drop their
+`ZapTarget` collision layer when hidden and regain it when shown (see
+QA-004).
+
+Residual risk: the audit samples specific routes, not every square metre, and
+it runs under the same physics tick rate as the game. A player who finds a
+corner outside the sampled grid can still get stuck.
+
+## 5. Developer console
+
+Every documented command is exercised by `tests/developer_console_smoke.gd`,
+including `savepath`, `profile`, unknown-command handling, `fps`, `quest`,
+`inspect`, `screenshot`, `history`, tab completion, `respawn`, `questreset` and
+`report`. Destructive commands stay on the `dev` profile.
+
+Two improvements landed:
+
+- `screenshot` no longer claims success in headless mode; it prints
+  `Screenshot unavailable: the headless renderer draws no frames.`
+- Tab completion now fills a unique match and appends a space instead of only
+  listing candidates.
+
+## 6. Visual audit
+
+Twenty-five captures were taken across the title card, the cinematic, the first
+playable moment and all seven islands, then inspected by eye at 1:1 and at 2×
+crops. Three defects were fixed this pass; before/after pairs live in
+`godot/docs/qa/alpha82/`.
+
+- **QA-001 — arrival view blocked by scenery.** Trees, boulders and lamps could
+  spawn inside the camera bubble at the spawn point and at every arch, filling
+  the first frame a player sees. `island_runtime.gd` now excludes a 6.5 m
+  radius around `definition.spawn` and widens the portal exclusion from 3.2 m
+  to 6.5 m.
+- **QA-002 — bald foreground after the exclusion.** Widening the bubble also
+  deleted the grass, leaving an empty green band in front of the player.
+  `storybook_scenery.gd` now lets ground clutter (grass) grow inside the bubble
+  at 40 % radius while large props stay excluded.
+- **QA-003 — the guide filled the lens.** After a teleport or a fast turn,
+  Honey lerped through the camera and covered up to a quarter of the frame.
+  `honey.gd` keeps her at least 2.2 m from the active camera.
+
+Still open and unfixed, recorded honestly:
+
+- A cluster of grey slabs floats above the horizon on the Tallybrook Falls
+  approach. It comes from the imported falls scenery model and needs an art
+  fix, not a code fix.
+- Two meadow path lanterns sit close to the spawn sightline; the meadow uses a
+  different generator from the islands and was not changed this pass.
+- The Lantern Hollow HUD reads `Lantern Hollow • Lantern Hollow` because the
+  chapter title and the zone name are identical.
+- The far horizon on every island still fades to a pale band.
+
+## 7. Audio
+
+No human listening was possible. What is verifiable was verified:
+`narration_smoke`, `narration_lifecycle_smoke`, `voice_library_smoke`,
+`music_smoke` and `opening_quiet_smoke` all pass, which covers missing streams,
+duplicate tutorial lines, narration triggered by hidden objects, and music
+transitions in the covered paths. Subjective mix quality, clipping and
+"does the voice sound right" remain unverified.
+
+## 8. Child-friendly design review (desk review, not a child playtest)
+
+- The opening does state an objective (three sunbeams) and Honey speaks it.
+- The first interaction is a large, glowing, reachable target; the HUD prompt
+  names the tool.
+- Reading is needed for the HUD subtitle and the quiz captions. Voice carries
+  the same content, so a non-reader can proceed, but the captions are text-only.
+- Repetition risk: each island runs the same shape of lesson (three targets,
+  then a placement). Variation comes from the subject, not the verb.
+- Failure is forgiving: misses retry in place, no lives, no timer.
+- Unnecessary friction found: the arrival composition used to hide the island
+  behind props (QA-001) — that was the biggest "where do I go?" problem in the
+  first seconds, and it is now fixed.
+
+## 9. Performance and stability
+
+Measured under llvmpipe, so these numbers are a floor, not a GPU prediction:
+
+- Baseline: 2063 nodes, 91.1 MB static memory, ~377 ms process time per frame.
+- After eight full stress cycles: 2067 nodes, 98.3 MB, orphans 6, ~376 ms per
+  frame.
+- Save operations complete inside a frame; no measurable hitch observed.
+
+The +4 nodes and +7 MB after 40 island transitions is small but non-zero. It
+was not proven to be a leak; it was also not proven to be a fixed cache. No
+unbounded growth was seen within the bounded test.
+
+## 10. Defects
+
+Machine-readable tracker: `qa-defects.json`.
+
+| ID | Severity | Area | Status |
+| --- | --- | --- | --- |
+| QA-001 | P2 | Visual / arrival composition | Fixed |
+| QA-002 | P2 | Visual / ground coverage | Fixed |
+| QA-003 | P2 | Visual / companion camera | Fixed |
+| QA-004 | P1 | Quest items kept live colliders when hidden | Fixed |
+| QA-005 | P2 | Codex could not be closed with Esc | Fixed |
+| QA-006 | P3 | Console screenshot lied in headless | Fixed |
+| QA-007 | P2 | Screenshot harness captured stale frames | Fixed (tooling) |
+| QA-008 | P2 | Floating grey slabs, Tallybrook Falls | Open |
+| QA-009 | P3 | Meadow lanterns near the spawn sightline | Open |
+| QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Open |
+| QA-011 | P2 | Washed-out horizon band on all islands | Open |
+
+## 11. Limitations
+
+- The Windows executable was not run. All evidence is native Linux source runs
+  plus the exported pack smoke test in CI. Wine was not attempted this pass.
+- No GPU timing. Software rendering dominates the frame time above.
+- No human listening test, no child playtest, no accessibility review by a
+  person who uses the features.
+- The campaign ending was exercised through the harness, not by grinding every
+  lesson by hand.
+- "Fixed" means the failing path was retested and the regression suite still
+  passes. It does not mean the area is exhaustively correct.
+
+## 12. Next production action
+
+Fix QA-008 by rebuilding or re-authoring the falls scenery model so the slab
+cluster sits on the ground, then start Alpha 8.3 foundational art and world
+design as described in `ALPHA8_PROGRESS.md`.

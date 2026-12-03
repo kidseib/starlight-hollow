@@ -142,13 +142,18 @@ func _ready() -> void:
 
 
 func _scenery_exclusions() -> Array[Vector4]:
+	# Keep a clear bubble around every place the camera can appear: props inside it
+	# fill the whole arrival view.
 	var out: Array[Vector4] = [Vector4(0, 0, 7, 0)]
+	if definition.has("spawn"):
+		var spawn_at: Array = definition.spawn
+		out.append(Vector4(float(spawn_at[0]), float(spawn_at[2]), 6.5, 0))
 	for spec: Dictionary in definition.stations + definition.puzzles:
 		if spec.has("at"):
 			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 7.5, 0))
 	for spec: Dictionary in definition.portals:
 		if spec.has("at"):
-			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 3.2, 0))
+			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 6.5, 0))
 	for spec: Dictionary in definition.friends:
 		out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 2.4, 0))
 	var landmark_spec: Dictionary = definition.get("landmark", {})

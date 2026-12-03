@@ -501,6 +501,9 @@ func _stats() -> String:
 
 
 func _screenshot() -> void:
+    if DisplayServer.get_name() == "headless":
+        _print("Screenshot unavailable: the headless renderer draws no frames.")
+        return
     var dir := StoragePaths.screenshot_dir()
     DirAccess.make_dir_recursive_absolute(dir)
     var path := dir.path_join("starlight-%d.png" % Time.get_unix_time_from_system())
@@ -527,6 +530,10 @@ func _complete() -> void:
     for name in names:
         if name.begins_with(typed):
             matches.append(name)
+    if matches.size() == 1:
+        input.text = matches[0] + " "
+        input.caret_column = input.text.length()
+        return
     _print("  ".join(matches) if not matches.is_empty() else "No matching command.")
 
 

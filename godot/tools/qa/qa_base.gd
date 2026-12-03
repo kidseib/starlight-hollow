@@ -224,11 +224,26 @@ func _unlock_all() -> void:
 func _capture(name: String) -> void:
 	if not capture_enabled:
 		return
-	await RenderingServer.frame_post_draw
-	var path := out_dir.path_join(name + ".png")
-	var result := root.get_texture().get_image().save_png(path)
+	# The window texture can trail the live scene under software rendering, so ask
+	# an external X grabber for the shot when one is watching; fall back to the
+	# engine grab for plain single-process runs.
+	var png := out_dir.path_join(name + ".png")
+	var request := out_dir.path_join(name + ".req")
+	var file := FileAccess.open(request, FileAccess.WRITE)
+	if file != null:
+		file.close()
+		var deadline := Time.get_ticks_msec() + 4000
+		while Time.get_ticks_msec() < deadline and not FileAccess.file_exists(png):
+			await create_timer(0.1).timeout
+		DirAccess.remove_absolute(request)
+		if FileAccess.file_exists(png):
+			return
+	await create_timer(0.5).timeout
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	var result := root.get_texture().get_image().save_png(png)
 	if result != OK:
-		push_error("Screenshot failed: " + path)
+		push_error("Screenshot failed: " + png)
 		errors += 1
 
 

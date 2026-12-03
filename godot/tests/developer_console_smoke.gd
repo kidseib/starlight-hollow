@@ -72,6 +72,34 @@ func _run() -> void:
     console._run("report")
     _check(console.output.text.contains("Saved "), "Developer report is written locally")
 
+    console._run("savepath")
+    _check(console.output.text.contains("profile=dev") and console.output.text.contains("save: "),
+        "Save path reporting names the developer store")
+    console._run("bogus")
+    _check(console.output.text.contains("Unknown command"), "Unknown commands are rejected with a hint")
+    console._submit("fps")
+    console._submit("status")
+    _check(console.history.size() >= 2, "Command history grows")
+    console.input.text = "savep"
+    console._complete()
+    _check(console.input.text == "savepath ", "Tab completion fills a unique command prefix")
+    console.input.clear()
+
+    console._run("fps")
+    _check(console.output.text.contains("fps=") or console.output.text.contains("fps "), "Performance stats report")
+    console._run("quests")
+    _check(console.output.text.contains("quest") or console.output.text.contains("Quest"), "Quest listing reports")
+    console._run("inspect")
+    _check(console.output.text.contains("zone") or console.output.text.contains("Zone"),
+        "Object inspection reports the scene around the player")
+    console._run("screenshot")
+    _check(console.output.text.contains("Saved ") or console.output.text.contains("Screenshot unavailable"),
+        "Screenshot export reports a clear outcome")
+    console._run("respawn")
+    await _frames(10)
+    _check(game.explorer.global_position.distance_to(game.spawn.origin) < 2.0,
+        "Respawn returns the player to the island spawn")
+
     console.close()
     _check(not console.visible, "Console closes")
     _check(game.explorer.active, "Closing the console restores gameplay input")
