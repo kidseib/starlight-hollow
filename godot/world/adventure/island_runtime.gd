@@ -106,7 +106,7 @@ func _ready() -> void:
 		lesson.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 		lesson.completed.connect(func(item: LessonStation) -> void:
 			if is_instance_valid(honey):
-				honey.cheer()
+				honey.react("celebrate")
 			lesson_completed.emit(item)
 		)
 		add_child(lesson)
@@ -115,6 +115,7 @@ func _ready() -> void:
 			_attach_stage(spec)
 			lesson.advanced.connect(_step_forward)
 			lesson.completed.connect(func(item: LessonStation) -> void: _stage_state(item.definition.id, true))
+	_hide_unused_stages()
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
 	_add_landmark()
@@ -143,9 +144,17 @@ func _ready() -> void:
 		)
 		quest.changed.connect(func() -> void:
 			if is_instance_valid(honey):
-				honey.cheer(0.65)
+				honey.react("excited", 1.1)
 		)
-		quest.completed.connect(func(item: IslandQuest) -> void: quest_completed.emit(item))
+		quest.fumbled.connect(func() -> void:
+			if is_instance_valid(honey):
+				honey.react("curious", 1.4)
+		)
+		quest.completed.connect(func(item: IslandQuest) -> void:
+			if is_instance_valid(honey):
+				honey.react("celebrate", 2.6)
+			quest_completed.emit(item)
+		)
 		add_child(quest)
 	_add_return_lantern()
 	update_berry()
@@ -641,6 +650,8 @@ func _keep_out(friend: Node3D) -> void:
 
 func _greet(index: int, recording: Array) -> void:
 	friend_hops[index] = 1.0
+	if is_instance_valid(honey):
+		honey.react("greet")
 	narrated.emit(recording)
 
 
@@ -688,6 +699,25 @@ func _attach_stage(spec: Dictionary) -> void:
 				mesh.get_child(0).set_deferred("collision_layer", 0)
 			steps.append(part)
 	partial_stages[spec.id] = steps
+
+
+func _hide_unused_stages() -> void:
+	# Puzzle art ships every mechanism the source scene ever had; only the ones this
+	# zone attaches get driven, so the rest would hang in the air as loose plates.
+	if stage_art == null:
+		return
+	var keep: Array[Node] = []
+	for pair: Array in stage_parts.values():
+		for part in pair:
+			if part != null:
+				keep.append(part)
+	for steps: Array in partial_stages.values():
+		for part: Node in steps:
+			if part != null:
+				keep.append(part)
+	for node in stage_art.find_children("Puzzle*", "Node3D", true, false):
+		if not keep.has(node):
+			node.visible = false
 
 
 func _stage_state(key: String, open: bool) -> void:

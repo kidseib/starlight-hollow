@@ -20,8 +20,13 @@ var eye_right: MeshInstance3D
 var heart: Node3D
 var voice_player: AudioStreamPlayer3D
 var trail: CPUParticles3D
+var spin := 0.0
 var blink_at := 3.2
 var blink_for := 0.0
+var emote := ""
+var emote_time := 0.0
+var squash := 0.0
+var mouth_parts: Array[MeshInstance3D] = []
 var pet_target: ZapTarget
 
 
@@ -65,8 +70,12 @@ func _ready() -> void:
 		else:
 			antenna_right = antenna
 		Scenery.orb(self, 0.045, Vector3(0.155 * side, 0.64, 0.36), gold)
-	var smile := Scenery.box(self, Vector3(0.16, 0.035, 0.025), Vector3(0, 0.10, 0.665), dark)
-	smile.rotation_degrees.z = 6.0
+	for i in 3:
+		var width := 0.085 if i == 1 else 0.06
+		var offset := (i - 1) * 0.062
+		var segment := Scenery.box(self, Vector3(width, 0.030, 0.025), Vector3(offset, 0.095 - absf(i - 1) * 0.012, 0.665 - absf(i - 1) * 0.012), dark)
+		segment.rotation_degrees.z = (i - 1) * -14.0
+		mouth_parts.append(segment)
 	var rose := Scenery.material(Color("#f2788e"))
 	var scarf := TorusMesh.new()
 	scarf.inner_radius = 0.205
@@ -169,6 +178,26 @@ func cheer(strength := 1.0) -> void:
 	_sparkle_burst()
 
 
+func react(kind: String, seconds := 1.6) -> void:
+	if kind == emote and emote_time > seconds * 0.5:
+		return
+	emote = kind
+	emote_time = seconds
+	squash = 1.0
+	match kind:
+		"celebrate":
+			cheer(1.15)
+			spin = TAU
+		"excited":
+			_flutter(1.14)
+		"greet":
+			_flutter(1.06)
+		"sad":
+			pass
+		"curious":
+			_flutter(1.02)
+
+
 func say(line: Array) -> void:
 	if cooldown > 0.0 or line.is_empty():
 		return
@@ -261,23 +290,46 @@ func _process(delta: float) -> void:
 		calm = calm_value
 	var desired := target.global_position + target.global_basis * Vector3(1.45, 1.58, -4.25)
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
+	if guide_point != Vector3.INF:
+		var to_guide := guide_point - target.global_position
+		to_guide.y = 0.0
+		if to_guide.length() > 2.0:
+			desired += to_guide.normalized() * 0.85
+	match emote:
+		"celebrate":
+			bob += absf(sin(time * 9.0)) * 0.34
+		"excited":
+			bob += sin(time * 12.0) * 0.10
+		"sad":
+			bob -= 0.14
+		"curious":
+			bob += sin(time * 3.0) * 0.05
 	desired.y += bob + mood * 0.22
 	global_position = global_position.lerp(desired, 1.0 - exp(-delta * 5.0))
 	_keep_clear_of_camera()
 	var look := target.global_position + Vector3.UP * 1.25
+	if guide_point != Vector3.INF:
+		look = guide_point + Vector3.UP * 0.9
 	var offset := look - global_position
 	if offset.length_squared() > 0.02:
 		rotation.y = atan2(offset.x, offset.z)
+	var flap := 19.0 + mood * 4.0
+	if emote == "excited" or emote == "celebrate":
+		flap += 11.0
+	elif emote == "sad":
+		flap -= 7.0
 	if is_instance_valid(wing_left):
-		wing_left.rotation.z = -0.42 + sin(time * (19.0 + mood * 4.0)) * (0.45 + mood * 0.12)
+		wing_left.rotation.z = -0.42 + sin(time * flap) * (0.45 + mood * 0.12)
 	if is_instance_valid(wing_right):
-		wing_right.rotation.z = 0.42 - sin(time * (19.0 + mood * 4.0)) * (0.45 + mood * 0.12)
+		wing_right.rotation.z = 0.42 - sin(time * flap) * (0.45 + mood * 0.12)
 	if is_instance_valid(antenna_left):
 		antenna_left.rotation.z = 0.24 + sin(time * 3.1) * 0.16
 	if is_instance_valid(antenna_right):
 		antenna_right.rotation.z = -0.24 - sin(time * 3.1 + 0.4) * 0.16
+	squash = maxf(0.0, squash - delta * 2.6)
 	if is_instance_valid(body):
-		body.scale = Vector3(1.0, 0.92 + sin(time * 4.0) * 0.03, 1.22)
+		var puff := squash * 0.12
+		body.scale = Vector3(1.0 + puff, 0.92 + sin(time * 4.0) * 0.03 - puff * 0.7, 1.22 + puff * 0.5)
 	blink_at -= delta
 	if blink_at <= 0.0:
 		blink_for = 0.09
@@ -290,7 +342,42 @@ func _process(delta: float) -> void:
 	if is_instance_valid(eye_right):
 		eye_right.scale = Vector3(0.82, eye_y, 0.45)
 	if is_instance_valid(body):
-		body.rotation.z = sin(time * 1.25) * (0.0 if calm else 0.035)
+		var tilt := sin(time * 1.25) * (0.0 if calm else 0.035)
+		match emote:
+			"curious":
+				tilt += 0.16
+			"sad":
+				tilt -= 0.10
+			"celebrate":
+				tilt += sin(time * 8.0) * 0.12
+		body.rotation.z = tilt
+	if is_instance_valid(eye_left) and is_instance_valid(eye_right) and blink_for <= 0.0:
+		var open_scale := 1.0
+		match emote:
+			"curious":
+				open_scale = 1.18
+			"excited", "celebrate":
+				open_scale = 1.12
+			"sad":
+				open_scale = 0.72
+		eye_left.scale = Vector3(0.82, open_scale, 0.45)
+		eye_right.scale = Vector3(0.82, open_scale, 0.45)
+	if mouth_parts.size() == 3:
+		var curl := 6.0
+		var open := 1.0
+		match emote:
+			"sad":
+				curl = -20.0
+				open = 0.7
+			"excited", "celebrate":
+				curl = 22.0
+				open = 1.9
+		for i in 3:
+			var segment := mouth_parts[i]
+			if not is_instance_valid(segment):
+				continue
+			segment.scale = Vector3(1.0, open, 1.0)
+			segment.rotation_degrees.z = (i - 1) * -curl
 	if is_instance_valid(heart):
 		heart.visible = heart_time > 0.0
 		if heart_time > 0.0:
@@ -300,6 +387,14 @@ func _process(delta: float) -> void:
 			heart.scale = Vector3.ONE * (1.0 + sin(heart_time * 9.0) * 0.12)
 	if is_instance_valid(trail):
 		trail.emitting = not calm
+	if emote_time > 0.0:
+		emote_time = maxf(0.0, emote_time - delta)
+		if emote_time == 0.0:
+			emote = ""
+	if spin > 0.0 and not calm:
+		var step := minf(spin, delta * 7.5)
+		rotate_y(step)
+		spin -= step
 	if mood > 0.0:
 		mood = maxf(0.0, mood - delta * 1.4)
 		if not calm:

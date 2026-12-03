@@ -229,6 +229,8 @@ func _capture(name: String) -> void:
 	# engine grab for plain single-process runs.
 	var png := out_dir.path_join(name + ".png")
 	var request := out_dir.path_join(name + ".req")
+	# Drop any shot left by an earlier run so the wait below cannot accept it.
+	DirAccess.remove_absolute(png)
 	var file := FileAccess.open(request, FileAccess.WRITE)
 	if file != null:
 		file.close()

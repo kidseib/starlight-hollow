@@ -1,0 +1,105 @@
+# Alpha 8.4 mechanic tour: exercises the ordered letter sockets, the waterwheel
+# repair order and Honey's emote set, capturing a screenshot of each state.
+#
+#   tools/qa/qa_run.sh res://tools/qa/qa_mechanics.gd build/qa/mechanics
+extends "res://tools/qa/qa_base.gd"
+
+
+func _scenario() -> void:
+	await _press_play()
+	await _frames(14)
+	await _skip_cinematic()
+	await _frames(8)
+	_unlock_all()
+	game.island.unlock_hollow()
+	await _frames(4)
+
+	# --- Grove: letters must be placed in word order -----------------------
+	_cross_arch("grove")
+	await _frames(24)
+	_check(game.island.id == "grove", "Travelled to the grove")
+	var grove: IslandQuest = game.island.quest
+	_check(grove != null and not grove.complete, "Grove quest starts unsolved")
+	_check(grove.socket_nodes.size() == 3, "The sun arch has three letter sockets")
+
+	var arch := grove.target_node
+	explorer.position = arch.global_position + Vector3(0, 0.4, 5.6)
+	_aim_at(arch.global_position + Vector3(1.1, 1.6, 0))
+	await _frames(8)
+	await _capture("01-grove-sockets-empty")
+
+	# Out of order: the "N" letter is refused by the first socket.
+	grove._on_item_zapped("grove-letter-n")
+	await _frames(2)
+	_check(grove.carrying == "grove-letter-n", "The N letter can be carried")
+	await _capture("02-grove-carrying-letter")
+	grove._on_target_zapped()
+	await _frames(2)
+	_check(grove.carrying.is_empty() and not grove.placed.has("grove-letter-n"), "A wrong-order letter is refused")
+	await _frames(10)
+	await _capture("03-grove-letter-refused")
+
+	# In order: S, U, N fill the sockets and raise the word banner.
+	for item: Dictionary in grove.definition.items:
+		if grove.placed.has(item.id):
+			continue
+		grove._on_item_zapped(item.id)
+		await _frames(2)
+		grove._on_target_zapped()
+		await _frames(6)
+	_check(grove.complete, "The word arch completes when the letters are in order")
+	await _frames(30)
+	await _capture("04-grove-word-complete")
+	_check(is_instance_valid(grove.banner), "A word banner rises over the completed arch")
+
+	# --- Falls: the wheel jams on a skipped number -------------------------
+	_cross_arch("meadow")
+	await _frames(20)
+	_cross_arch("falls")
+	await _frames(24)
+	var falls: IslandQuest = game.island.quest
+	_check(falls != null and not falls.complete, "Falls quest starts unsolved")
+	explorer.position = falls.target_node.global_position + Vector3(0, 0.4, 5.4)
+	_aim_at(falls.target_node.global_position + Vector3(0, 1.4, 0))
+	await _frames(8)
+	await _capture("05-falls-wheel-before")
+	falls._on_item_zapped("falls-paddle-two")
+	await _frames(2)
+	falls._on_target_zapped()
+	await _frames(2)
+	_check(falls.jam > 0.0, "A skipped paddle jams the wheel")
+	await _frames(6)
+	await _capture("06-falls-wheel-jam")
+	for item: Dictionary in falls.definition.items:
+		if falls.placed.has(item.id):
+			continue
+		falls._on_item_zapped(item.id)
+		await _frames(2)
+		falls._on_target_zapped()
+		await _frames(4)
+	_check(falls.complete, "Numbered paddles repair the counting wheel")
+	await _frames(18)
+	await _capture("07-falls-wheel-repaired")
+
+	# --- Honey: guide pointing and the celebrate emote ---------------------
+	var honey: Honey = game.island.honey
+	_check(is_instance_valid(honey), "Honey follows the player")
+	honey.guide_point = falls.target_node.global_position
+	await _frames(26)
+	await _capture("08-honey-guiding")
+	honey.guide_point = Vector3.INF
+	honey.react("celebrate", 3.0)
+	await _frames(10)
+	await _capture("09-honey-celebrate")
+	honey.react("curious", 3.0)
+	await _frames(12)
+	await _capture("10-honey-curious")
+	honey.react("sad", 3.0)
+	await _frames(12)
+	await _capture("11-honey-sad")
+
+	# Closeup so the face reads in review.
+	explorer.position = honey.global_position - honey.global_basis * Vector3(0, 0.2, 1.9)
+	_aim_at(honey.global_position + Vector3.UP * 0.2)
+	await _frames(6)
+	await _capture("12-honey-closeup")

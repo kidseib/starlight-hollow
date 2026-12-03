@@ -9,7 +9,8 @@ static func item_count(definition: Dictionary) -> int:
 
 
 static func accepts(definition: Dictionary, item: Dictionary, placed: Dictionary) -> bool:
-	if definition.get("kind", "") != "wheel":
+	var kind := str(definition.get("kind", ""))
+	if kind != "wheel" and not bool(definition.get("ordered", false)):
 		return true
 	return int(item.get("order", 0)) == placed.size() + 1
 

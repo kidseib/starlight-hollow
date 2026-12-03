@@ -4,6 +4,7 @@
     "kind": "letters",
     "title": "The Lost Letters",
     "word": "SUN",
+    "ordered": true,
     "reward": 6,
     "target": {
       "id": "grove-word-arch",
@@ -18,6 +19,7 @@
       {
         "id": "grove-letter-s",
         "label": "S",
+        "order": 1,
         "glyph": 22,
         "at": [
           -8,
@@ -29,6 +31,7 @@
       {
         "id": "grove-letter-u",
         "label": "U",
+        "order": 2,
         "glyph": 26,
         "at": [
           8,
@@ -40,6 +43,7 @@
       {
         "id": "grove-letter-n",
         "label": "N",
+        "order": 3,
         "glyph": 25,
         "at": [
           -4,

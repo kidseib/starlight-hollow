@@ -29,8 +29,10 @@ repeat obsolete capability evaluations. Do not reset or discard useful work.
 - Earlier local checkpoints: `85a4582` (code) and `feefeb7` (docs)
 - Publication status: published; workflow run `47064881123` succeeded on
   3 December 2026. The release job re-downloaded and verified every asset.
-- Active task: owner Windows hardware pass on the published ZIP, then the next
-  world-integrity and art pass.
+- Latest checkpoint: Alpha 8.4 quest-feedback and companion pass (see the
+  Alpha 8.4 section below); `godot/VERSION` is `godot-alpha.8.4`.
+- Active task: publish and verify the 8.4 Windows QA preview, then continue the
+  8.3 scatter-generator work that QA-008 needs.
 
 ## Completed in this checkpoint
 
@@ -303,3 +305,36 @@ Still to do for 8.3: the rim-cliff treatment (QA-008), landmark silhouettes
 that read from the arrival point, reducing signboard clutter, and baking the
 prop-placement rules from QA-001/QA-002 into every generator. 8.4 then covers
 character models and animation.
+
+## Alpha 8.4 — quests explain themselves (this pass)
+
+- **Ordered letters (grove).** `world/adventure/quest_rules.gd` honours an
+  `ordered` flag: a letter is only accepted when it is the next one in the
+  word. `quests.json` marks the grove quest ordered and gives S/U/N order 1-3.
+  An early letter is refused, stays in the player's hands, and the socket ring
+  pulses so the refusal is visible without text.
+- **Quest feedback.** `island_quest.gd` builds socket rings for the target,
+  lights each one as it fills, shows a carried-item icon, raises a framed word
+  banner when the last item lands, and shivers the waterwheel rotor on a wrong
+  number (`jam`). `signal fumbled` drives the "try once more" line.
+- **Companion reactions.** `honey.gd` gains an emote set (`greet`, `excited`,
+  `curious`, `sad`, `celebrate`) with a squash-and-bob, and a three-piece
+  curved mouth so each state reads at gameplay distance.
+  `island_runtime.gd` wires it to friend greetings, lesson completion, quest
+  changes, quest completion and refused answers.
+- **Floating stage art (QA-017).** Every island showed all the mechanisms in
+  its `*-puzzles.glb`, including the ones it never attaches. `_hide_unused_stages()`
+  hides every `Puzzle*` node that no puzzle registered.
+- **Harness fix (QA-018).** `qa_base._capture()` deleted nothing, so a repeated
+  run into the same directory returned the earlier frame. It now removes the
+  target first; the CI release capture rejects byte-identical or undersized
+  shots and ships `CAPTURE.txt` naming the commit.
+- **New reusable scenarios.** `tools/qa/qa_mechanics.gd` (13 checks, 12
+  captures: sockets, refusal, banner, wheel jam, repaired wheel, Honey guide
+  and emotes) and `tools/qa/qa_honey_emotes.gd` (9 checks, 6 closeups), plus
+  `tools/qa/qa_probe_island_meshes.gd` for isolating merged island meshes.
+- **Evidence.** `godot/docs/qa/alpha84/{grove-arch,stage-art}-before-after.png`
+  and `honey-emotes.png`.
+- **Still open.** QA-008 (grey slabs at the falls horizon) is baked into
+  `falls.glb`; hiding `Mesh` and `Mesh2` did not remove it, so it needs the
+  scatter generator rather than a runtime fix.

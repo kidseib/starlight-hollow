@@ -1,4 +1,4 @@
-# Starlight Hollow — Autonomous QA Report (Alpha 8.3)
+# Starlight Hollow — Autonomous QA Report (Alpha 8.4)
 
 Date: 2026-12-03
 Branch: `godot-development`
@@ -16,6 +16,46 @@ Every claim below is either reproduced by a committed script or explicitly
 labelled as unverified. There was no human listening test, no child playtest,
 no physical GPU measurement and no Wine run of the Windows executable.
 
+## 0. Alpha 8.4 pass (this checkpoint)
+
+Scope: ordered-letter quest logic, quest-target feedback (sockets, word banner,
+carried item), the waterwheel jam, Honey's emote set, and a visual review of
+newly rendered states. Tooling: two new graphical scenarios,
+`tools/qa/qa_mechanics.gd` and `tools/qa/qa_honey_emotes.gd`, plus
+`tools/qa/qa_probe_island_meshes.gd` for isolating merged island meshes.
+
+What was verified in a rendered run (13 + 9 checks, 0 failures):
+
+- Grove "The Lost Letters" refuses an out-of-order letter and accepts S, U, N
+  in order; each socket fills and the word banner rises on completion.
+- Falls "The Counting Falls" jams the rotor on a skipped number and completes
+  when the paddles are placed in order.
+- Honey stays upright in every emote (`idle`, `greet`, `excited`, `curious`,
+  `sad`, `celebrate`) and her mouth now curls for each state.
+
+Defects found and fixed in this pass:
+
+- QA-017 (P2): every island that ships puzzle art displayed the mechanisms it
+  never attached, so loose puzzle plates and spirals hung in the air. Fixed by
+  hiding unattached `Puzzle*` stage nodes at island load. Evidence:
+  `godot/docs/qa/alpha84/stage-art-before-after.png`.
+- QA-018 (P2, tooling): the QA harness accepted a screenshot left by an earlier
+  run, so two passes could silently show the same frame. Fixed by deleting the
+  target file before each grab, and by adding a duplicate-image guard to the CI
+  release capture.
+- QA-019 (P3): the completed word banner overlapped the arch beam and the loose
+  letter meshes read as white eggs below the sockets. Fixed by framing and
+  raising the banner and by relying on the socket glyph for placed letters.
+  Evidence: `godot/docs/qa/alpha84/grove-arch-before-after.png`.
+- QA-003 is now re-checked: Honey's closeups (`godot/docs/qa/alpha84/honey-emotes.png`)
+  show the whole character in frame with the camera 1.9 m away.
+
+Still open from this pass: the stacked rock plates on the falls rim (QA-008)
+are baked into the merged `falls.glb` art, so they need the 8.3 scatter
+generator rather than a runtime fix. The grey slabs at the horizon were not
+moved by hiding `Mesh`/`Mesh2`, which confirms they are part of the imported
+island mesh.
+
 ## 1. What was run
 
 | Harness | Kind | Result |
@@ -25,6 +65,8 @@ no physical GPU measurement and no Wine run of the Windows executable.
 | `tools/qa/qa_playthrough_b.gd` | graphical, five-island tour | 70 checks, 0 failures |
 | `tools/qa/qa_playthrough_c.gd` | graphical, stress loop | 73 checks, 0 failures |
 | `tools/qa/qa_visual_tour.gd` | graphical, screenshot tour | 7 checks, 25 captures |
+| `tools/qa/qa_mechanics.gd` | graphical, quest feedback (8.4) | 13 checks, 12 captures |
+| `tools/qa/qa_honey_emotes.gd` | graphical, companion emotes (8.4) | 9 checks, 6 captures |
 | `tests/storage_recovery_smoke.gd` | headless, new | 15 checks, 0 failures |
 | `tests/developer_console_smoke.gd` | headless, extended | 0 failures |
 | `tests/collision_audit.gd` | headless, extended | 0 failures |
@@ -224,6 +266,9 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-014 | P2 | Islands had no path language between spawn, landmark and stations | Fixed |
 | QA-015 | P3 | Island grass clumps read as spiky plants | Fixed |
 | QA-016 | P3 | Trail ribbons climbed trees and props | Fixed |
+| QA-017 | P2 | Unattached puzzle stage art floated over every island | Fixed |
+| QA-018 | P2 | QA harness could reuse a stale screenshot | Fixed (tooling) |
+| QA-019 | P3 | Completed word banner overlapped the arch; placed letters read as eggs | Fixed |
 
 ## 11. Limitations
 
@@ -239,8 +284,7 @@ Machine-readable tracker: `qa-defects.json`.
 
 ## 12. Next production action
 
-Start Alpha 8.3 foundational art and world design as described in
-`ALPHA8_PROGRESS.md`, beginning with the horizon and terrain-rim treatment that
-also covers QA-008 and QA-011, then bake the prop-placement rules from QA-001,
-QA-002, QA-009 and QA-012
-and QA-002 into the generators.
+Continue Alpha 8.3 foundational art: rebuild the falls and cove scatter so
+props are ground-snapped at generation time (QA-008), then carry the 8.4
+feedback language (sockets, banners, companion reactions) into the remaining
+puzzles and the campaign ending.

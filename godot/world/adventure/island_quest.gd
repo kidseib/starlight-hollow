@@ -4,6 +4,7 @@ extends Node3D
 signal narrated(line: Array)
 signal honey_line(line: Array)
 signal changed
+signal fumbled
 signal completed(quest: IslandQuest)
 signal cue(name: String)
 
@@ -34,6 +35,11 @@ var target_node: Node3D
 var target_zap: ZapTarget
 var wheel_rotor: Node3D
 var chest_lid: Node3D
+var socket_nodes: Array[Node3D] = []
+var socket_flash := 0.0
+var jam := 0.0
+var carried_icon: Sprite3D
+var banner: Node3D
 var stage_icons: Array[Sprite3D] = []
 var time := 0.0
 var explorer: Explorer
@@ -66,6 +72,7 @@ func _ready() -> void:
 		queue_free()
 		return
 	_build_target()
+	_refresh_sockets()
 	for item: Dictionary in definition.get("items", []):
 		if kind == "pattern":
 			_build_pad(item)
@@ -90,13 +97,27 @@ func tick(delta: float, player: Explorer) -> void:
 				node.position.y = float(node.get_meta("base_y", node.position.y)) + sin(time * 2.1 + float(id.hash() % 10)) * 0.08
 				node.rotation.y += delta * 0.45
 	if is_instance_valid(wheel_rotor) and (complete or placed.size() > 0):
-		wheel_rotor.rotation.z += delta * (0.35 + placed.size() * 0.28) * (0.0 if calm else 1.0)
+		if jam > 0.0:
+			jam = maxf(0.0, jam - delta)
+			wheel_rotor.rotation.z += sin(time * 34.0) * delta * 0.9
+		else:
+			wheel_rotor.rotation.z += delta * (0.35 + placed.size() * 0.28) * (0.0 if calm else 1.0)
 	if is_instance_valid(chest_lid) and complete:
 		var lid_target := -0.72 if calm else -0.72 + sin(time * 1.4) * 0.03
 		chest_lid.rotation.x = move_toward(chest_lid.rotation.x, lid_target, delta * 2.4)
 	for i in stage_icons.size():
 		if is_instance_valid(stage_icons[i]) and not calm:
 			stage_icons[i].position.y = 1.48 + sin(time * 1.6 + i) * 0.06
+	if is_instance_valid(banner):
+		banner.scale = banner.scale.lerp(Vector3.ONE, 1.0 - exp(-delta * 3.2))
+	socket_flash = maxf(0.0, socket_flash - delta)
+	if placed.size() < socket_nodes.size() and not complete:
+		var waiting: Node3D = socket_nodes[placed.size()]
+		var ring := waiting.get_meta("ring") as MeshInstance3D
+		if is_instance_valid(ring):
+			ring.scale = Vector3.ONE * (1.0 + (0.0 if calm else sin(time * 3.6) * 0.10))
+			if socket_flash > 0.0:
+				ring.material_override = Scenery.material(Color("#ffb066"), 0.45)
 
 
 func nearby_prompt(at: Vector3) -> String:
@@ -188,10 +209,96 @@ func _word_arch() -> void:
 		Scenery.orb(target_node, 0.18, Vector3(1.35 * side, 2.72, 0), gold)
 	Scenery.box(target_node, Vector3(3.05, 0.28, 0.32), Vector3(0, 2.54, 0), wood)
 	Scenery.box(target_node, Vector3(2.55, 0.20, 0.12), Vector3(0, 2.30, 0.18), cream)
-	for i in 3:
-		var slot := Scenery.ring(target_node, 0.32, 0.045, Vector3(-0.78 + i * 0.78, 1.58, 0.12), gold)
-		slot.rotation.x = PI * 0.5
+	for i in definition.items.size():
+		var socket := Node3D.new()
+		socket.name = "Socket%d" % i
+		target_node.add_child(socket)
+		socket.position = Vector3(-0.78 + i * 0.78, 1.58, 0.12)
+		var ring := Scenery.ring(socket, 0.32, 0.045, Vector3.ZERO, gold)
+		ring.rotation.x = PI * 0.5
+		var face := Scenery.picture(socket, catalog.glyph(0), 0.34, Vector3(0, 0, 0.04), false)
+		face.visible = false
+		socket.set_meta("ring", ring)
+		socket.set_meta("face", face)
+		socket_nodes.append(socket)
 	RenderStyle.blob_shadow(target_node, 1.7, 0.22)
+
+
+func _spray_water() -> void:
+	if not is_instance_valid(target_node):
+		return
+	var spray := CPUParticles3D.new()
+	spray.name = "WheelSpray"
+	spray.amount = 26
+	spray.lifetime = 1.1
+	spray.one_shot = true
+	spray.explosiveness = 0.85
+	spray.local_coords = false
+	spray.direction = Vector3(0.35, 1.0, 0.0)
+	spray.spread = 26.0
+	spray.initial_velocity_min = 1.6
+	spray.initial_velocity_max = 3.2
+	spray.gravity = Vector3(0, -6.5, 0)
+	spray.scale_amount_min = 0.4
+	spray.scale_amount_max = 1.1
+	spray.color = Color("#cdeeff")
+	var drop := SphereMesh.new()
+	drop.radius = 0.05
+	drop.height = 0.10
+	drop.radial_segments = 5
+	drop.rings = 3
+	drop.material = Scenery.material(Color("#d8f4ff"), 0.3)
+	spray.mesh = drop
+	target_node.add_child(spray)
+	spray.position = Vector3(0.6, 1.9, 0.2)
+	spray.emitting = true
+	spray.finished.connect(spray.queue_free)
+
+
+func _refresh_sockets() -> void:
+	for i in socket_nodes.size():
+		var socket: Node3D = socket_nodes[i]
+		var ring := socket.get_meta("ring") as MeshInstance3D
+		var face := socket.get_meta("face") as Sprite3D
+		if not is_instance_valid(ring) or not is_instance_valid(face):
+			continue
+		ring.scale = Vector3.ONE
+		if i < placed.size():
+			face.texture = catalog.glyph(int(definition.items[i].get("glyph", 0)))
+			face.visible = true
+			ring.material_override = Scenery.material(Color("#8fffb0"), 0.5)
+		else:
+			face.visible = false
+			var waiting := i == placed.size()
+			ring.material_override = Scenery.material(Color("#ffd36e") if waiting else Color("#b3a98f"), 0.2)
+
+
+func _reveal_word() -> void:
+	if not is_instance_valid(target_node) or is_instance_valid(banner):
+		return
+	banner = Node3D.new()
+	banner.name = "WordBanner"
+	target_node.add_child(banner)
+	banner.position = Vector3(0, 3.10, 0.02)
+	Scenery.box(banner, Vector3(2.44, 0.60, 0.09), Vector3(0, 0, -0.02), Scenery.material(Color("#8a5b3c")))
+	Scenery.box(banner, Vector3(2.30, 0.48, 0.10), Vector3.ZERO, Scenery.material(Color("#fff1cf")))
+	for i in definition.items.size():
+		Scenery.picture(banner, catalog.glyph(int(definition.items[i].get("glyph", 0))), 0.32, Vector3(-0.66 + i * 0.66, 0, 0.07), false)
+	banner.scale = Vector3(0.18, 0.18, 0.18)
+
+
+func _show_carried(id: String) -> void:
+	if is_instance_valid(carried_icon):
+		carried_icon.queue_free()
+	carried_icon = null
+	if id.is_empty() or explorer == null or not is_instance_valid(explorer.camera):
+		return
+	var glyph_index := int(item_specs[id].get("glyph", -1))
+	if glyph_index < 0:
+		return
+	carried_icon = Scenery.picture(explorer.camera, catalog.glyph(glyph_index), 0.30, Vector3(0.40, -0.26, -0.82), false)
+	carried_icon.no_depth_test = true
+	carried_icon.render_priority = 2
 
 
 func _wheel_stand() -> void:
@@ -334,10 +441,8 @@ func _show_placed(item: Dictionary) -> void:
 		return
 	match kind:
 		"letters":
-			var index := _item_index(str(item.id))
-			model.position = Vector3(-0.78 + index * 0.78, 1.10, 0.14)
-			model.scale = Vector3.ONE * 0.62
-			target_node.add_child(model)
+			# The socket face already shows the letter; a second mesh reads as clutter.
+			pass
 		"wheel":
 			var index := int(item.get("order", 1)) - 1
 			model.position = Vector3(-0.55 + index * 0.55, 0.36, 0.16)
@@ -380,6 +485,7 @@ func _on_item_zapped(id: String) -> void:
 		return
 	carrying = id
 	_set_item_shown(id, false)
+	_show_carried(id)
 	cue.emit("rescue" if kind == "letters" else "coin")
 	narrated.emit(definition.get("step", catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
@@ -404,6 +510,7 @@ func _on_pad_entered(body: Node3D, id: String) -> void:
 	else:
 		narrated.emit(definition.get("hint", catalog.lines.retry))
 		honey_line.emit(catalog.lines.retry)
+		fumbled.emit()
 
 
 func _on_target_zapped() -> void:
@@ -417,17 +524,24 @@ func _on_target_zapped() -> void:
 	if not QuestRules.accepts(definition, item, placed):
 		_set_item_shown(carrying, true)
 		carrying = ""
+		_show_carried("")
+		socket_flash = 0.7
+		if kind == "wheel":
+			jam = 0.9
 		narrated.emit(definition.get("hint", catalog.lines.retry))
 		honey_line.emit(catalog.lines.retry)
+		fumbled.emit()
 		changed.emit()
 		return
 	var id := carrying
 	carrying = ""
+	_show_carried("")
 	placed[id] = true
 	save.quest_items[id] = true
 	save.write()
 	_show_placed(item)
 	_set_item_shown(id, false)
+	_refresh_sockets()
 	cue.emit("place")
 	narrated.emit(definition.get("step", catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
@@ -440,6 +554,11 @@ func _finish(restored: bool) -> void:
 	if complete and not restored:
 		return
 	complete = true
+	if kind == "letters":
+		_refresh_sockets()
+		_reveal_word()
+	elif kind == "wheel":
+		_spray_water()
 	if not save.quests.has(quest_id):
 		save.quests[quest_id] = true
 		save.write()

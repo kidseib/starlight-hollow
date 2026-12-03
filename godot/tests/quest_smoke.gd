@@ -24,6 +24,8 @@ func _run() -> void:
                         _check(FileAccess.file_exists(_model_for(quest.kind)), "Quest model exists for " + zone_id)
         _check(QuestRules.accepts({"kind": "wheel"}, {"order": 2}, {"one": true}), "Wheel accepts the next number")
         _check(not QuestRules.accepts({"kind": "wheel"}, {"order": 3}, {"one": true}), "Wheel refuses a skipped number")
+        _check(QuestRules.accepts({"kind": "letters", "ordered": true}, {"order": 1}, {}), "Ordered letters accept the first letter")
+        _check(not QuestRules.accepts({"kind": "letters", "ordered": true}, {"order": 2}, {}), "Ordered letters refuse a letter that is not next")
         _check(QuestRules.sequence_accepts({"sequence": ["a", "b"]}, "a", 0), "Pattern accepts the first step")
         _check(not QuestRules.sequence_accepts({"sequence": ["a", "b"]}, "b", 0), "Pattern refuses an out-of-order step")
 

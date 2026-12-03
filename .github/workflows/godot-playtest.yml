@@ -264,14 +264,45 @@ jobs:
             build/release/PORTABLE-SAVES.md \
             build/release/ASSET_CREDITS.md
           unzip -t "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip"
-          cp godot/docs/screenshots/alpha8/*.png build/release/screenshots/
+      - name: Capture release screenshots from this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri imagemagick
+          shots="$PWD/build/release/screenshots"
+          mkdir -p "$shots"
+          cd godot
+          for scenario in qa_visual_tour qa_mechanics qa_honey_emotes; do
+            GODOT="$ALPHA_ENGINE" QA_TIMEOUT=420 tools/qa/qa_run.sh \
+              "res://tools/qa/${scenario}.gd" "$shots"
+          done
+          count=$(find "$shots" -maxdepth 1 -name '*.png' | wc -l)
+          test "$count" -ge 8
+          small=$(find "$shots" -maxdepth 1 -name '*.png' -size -20k | wc -l)
+          test "$small" -eq 0
+          # Two frames that are byte-identical mean the grabber reused a stale shot.
+          uniq_count=$(sha256sum "$shots"/*.png | awk '{print $1}' | sort -u | wc -l)
+          test "$uniq_count" -ge 8
+          {
+            echo "Captured from commit ${GITHUB_SHA} by workflow run ${GITHUB_RUN_ID}"
+            echo "Engine: Godot ${GODOT_VERSION}-stable on Linux/Xvfb with llvmpipe software rendering"
+            echo "Scenarios: qa_visual_tour, qa_mechanics, qa_honey_emotes"
+            echo "Screenshots: ${count}"
+          } > "$shots/CAPTURE.txt"
+          cat "$shots/CAPTURE.txt"
+      - name: Package screenshots and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
           (cd build/release/screenshots && zip -q -r "../Starlight-Hollow-${RELEASE_TAG}-Screenshots.zip" .)
-          for f in godot/docs/screenshots/alpha8/*.png; do
+          for f in build/release/screenshots/*.png; do
             cp "$f" "build/release/$(basename "$f" .png)-${RELEASE_TAG}.png"
           done
           "$ALPHA_ENGINE" --headless --fixed-fps 60 --main-pack "$PWD/build/windows/StarlightHollow.exe" \
             --script "$PWD/godot/tests/adventure_smoke.gd"
-          (cd build/release && sha256sum *.zip *.png ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md > SHA256SUMS.txt)
+          cp build/release/screenshots/CAPTURE.txt build/release/CAPTURE.txt
+          (cd build/release && sha256sum *.zip *.png CAPTURE.txt ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md > SHA256SUMS.txt)
       - name: Build release notes
         shell: bash
         run: |
@@ -284,7 +315,7 @@ jobs:
             echo "## Release assets and checksums"
             echo
             echo '```'
-            (cd build/release && sha256sum *.zip *.png ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md)
+            (cd build/release && sha256sum *.zip *.png CAPTURE.txt ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md)
             echo '```'
             echo
             echo "- Commit: \`${GITHUB_SHA}\`"
@@ -317,7 +348,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/verify"
           gh release download "$tag" --dir "$RUNNER_TEMP/verify" --clobber
           (cd "$RUNNER_TEMP/verify" && sha256sum -c SHA256SUMS.txt)
-          test "$(find "$RUNNER_TEMP/verify" -maxdepth 1 -name '*.png' | wc -l)" -eq 3
+          test "$(find "$RUNNER_TEMP/verify" -maxdepth 1 -name '*.png' | wc -l)" -ge 8
+          grep -q "$GITHUB_SHA" "$RUNNER_TEMP/verify/CAPTURE.txt"
           for doc in ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md; do
             test -s "$RUNNER_TEMP/verify/$doc"
           done
@@ -334,5 +366,7 @@ jobs:
             assert set(z.namelist()) == expected, z.namelist()
           shots = next(root.glob("*Screenshots.zip"))
           with zipfile.ZipFile(shots) as z:
-            assert len([n for n in z.namelist() if n.endswith(".png")]) == 3
+            names = [n for n in z.namelist() if n.endswith(".png")]
+            assert len(names) >= 8, names
+            assert "CAPTURE.txt" in z.namelist()
           PY
