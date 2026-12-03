@@ -132,6 +132,10 @@ func nearby_prompt(at: Vector3) -> String:
 		if is_instance_valid(node) and node.visible and at.distance_to(node.global_position) < 4.6:
 			if kind == "pattern":
 				return "Step on the glowing remembering stone"
+			if authored_rescues and id == "grove-letter-u":
+				return "↓  Step on the wooden lever"
+			if authored_rescues and id == "grove-letter-n":
+				return "↑  Hop onto the spring cap"
 			if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
 				if kind == "letters":
 					return "Q  Leafwhisk  •  tickle the sleepy letter free"
@@ -475,13 +479,22 @@ func _item_index(id: String) -> int:
 
 
 func _on_item_zapped(id: String) -> void:
+	_take_item(id, false)
+
+
+func take_letter_after_rescue(id: String) -> void:
+	if authored_rescues and item_specs.has(id) and not placed.has(id):
+		_take_item(id, true)
+
+
+func _take_item(id: String, physical_rescue: bool) -> void:
 	if complete or carrying == id:
 		return
 	if not carrying.is_empty():
 		narrated.emit(definition.get("hint", catalog.lines.retry))
 		honey_line.emit(catalog.lines.retry)
 		return
-	if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
+	if not physical_rescue and item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
 		narrated.emit(definition.get("carry", catalog.lines.whisk))
 		honey_line.emit(catalog.lines.whisk)
 		return

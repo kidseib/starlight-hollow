@@ -53,14 +53,15 @@ func _scenario() -> void:
 
 	# Finish the word with the same honest interaction path.
 	for id in ["grove-letter-u", "grove-letter-n"]:
-		var node: Node3D = quest.item_nodes[id]
-		await _walk_to(node.global_position + Vector3(0, 0, 4.2), 1.4, 45.0)
-		await _turn_to(node.global_position + Vector3(0, 0.9, 0), 0.08)
-		await _pitch_to(node.global_position + Vector3(0, 0.9, 0))
-		if not explorer.using_whisk:
-			await _tap(KEY_Q)
-		await _zap_at(node.global_position + Vector3(0, 0.9, 0))
-		_check(quest.carrying == id, "A real zap wakes " + id)
+		var story: GroveStory = game.island.grove_story
+		var spring: bool = id == "grove-letter-n"
+		var trigger: Node3D = story.entries[id]["spring" if spring else "treadle"]
+		await _walk_to(trigger.global_position, 0.32, 45.0)
+		if spring:
+			await _tap(KEY_SPACE)
+			await _frames(90)
+		_check(quest.carrying == id, "Normal traversal frees " + id)
+		_capture("G-rescue-" + id)
 		if not quest.carrying == id:
 			continue
 		await _walk_to(quest.target_node.global_position + Vector3(0, 0, 5.0), 1.8, 45.0)

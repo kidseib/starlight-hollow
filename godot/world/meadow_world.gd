@@ -449,6 +449,7 @@ func _build_star_tree() -> void:
 		return
 	_add_tree_collision(star_tree, 1.45, 5.0)
 	_shape_star_tree(star_tree)
+	_fit_tree_face(star_tree)
 	var moss := StandardMaterial3D.new()
 	moss.albedo_color = Color("#5d8f45")
 	moss.roughness = 1.0
@@ -632,6 +633,33 @@ func _shape_star_tree(tree: Node3D) -> void:
 			if i % 2 == 0:
 				var twig_end := to + Vector3(cos(angle + 0.5) * reach * 0.45, height * 0.07, sin(angle + 0.5) * reach * 0.45)
 				_branch(self, to, twig_end, trunk * 0.8, bark)
+
+
+func _fit_tree_face(tree: Node3D) -> void:
+	var trunk := tree.find_child("trunk", true, false) as MeshInstance3D
+	if trunk == null:
+		return
+	var bark := trunk.global_transform * trunk.mesh.get_aabb()
+	var at := Vector3(bark.get_center().x, height_at(0, 4) + 2.45, bark.end.z - 0.10)
+	var cream := Scenery.material(Color("#ffe4ab"), 0.07)
+	var ink := Scenery.material(Color("#442f36"))
+	var face := Node3D.new()
+	add_child(face)
+	face.global_position = at
+	for name in ["left_eye", "right_eye", "left_pupil", "right_pupil", "smile_left", "smile_right"]:
+		var old := tree.find_child(name, true, false) as MeshInstance3D
+		if old:
+			old.hide()
+	for side in [-1.0, 1.0]:
+		var x: float = side * 0.35
+		Scenery.orb(face, 0.22, Vector3(x, 0.05, 0.0), cream).scale = Vector3(1, 1.32, 0.45)
+		Scenery.orb(face, 0.105, Vector3(x, 0.012, 0.10), ink).scale = Vector3(0.84, 1.24, 0.55)
+	var smile := Curve3D.new()
+	for i in 9:
+		var t := (i - 4.0) / 4.0
+		smile.add_point(Vector3(t * 0.23, -0.29 + t * t * 0.11, 0.08))
+	for i in range(1, smile.point_count):
+		_branch(face, smile.get_point_position(i - 1), smile.get_point_position(i), 0.027, ink)
 
 
 func _branch(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface: Material) -> void:

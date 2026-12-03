@@ -522,6 +522,10 @@ func _process(delta: float) -> void:
 		if is_instance_valid(island.honey):
 			island.honey.target = explorer
 			island.honey.guide_point = navigation if guide_time > 0.0 else Vector3.INF
+			var demonstrating := island.id == "meadow" and is_instance_valid(opening) and not progress.opening_ready()
+			island.honey.demonstrate_jump = demonstrating and progress.sunbeam_count() == 1
+			if demonstrating:
+				island.honey.guide_point = opening.current_position()
 		if opening_step == 1 and not explorer.reduced_motion:
 			destination += explorer.basis.x * sin(clock * 2.7) * 0.62
 		elif opening_step == 2 and not explorer.reduced_motion:

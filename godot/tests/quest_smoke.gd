@@ -64,16 +64,26 @@ func _run() -> void:
         await _frames(2)
         await _zap()
         _check(grove.placed.has("grove-letter-s"), "A real zap ray places the letter at the arch")
+        var story: GroveStory = game.island.grove_story
+        var treadle: Node3D = story.entries["grove-letter-u"].treadle
+        explorer.position = treadle.global_position + Vector3.UP * 0.12
+        await _frames(30)
+        _check(grove.carrying == "grove-letter-u", "Standing on the treadle lifts the log")
+        grove.call("_on_target_zapped")
+        _check(grove.placed.has("grove-letter-u"), "The arch accepts the rescued U")
+
+        var spring: Node3D = story.entries["grove-letter-n"].spring
+        explorer.position = spring.global_position + Vector3.UP * 0.06
+        await _frames(25)
+        _check(grove.carrying.is_empty(), "Standing still cannot bounce the spring cap")
+        _key(KEY_SPACE, true)
+        await _frames(7)
+        _key(KEY_SPACE, false)
+        await _frames(64)
+        _check(grove.carrying == "grove-letter-n", "Landing on the spring cap frees N")
         var before: int = game.progress.sparkles()
-        await _whisk(true)
-        for item: Dictionary in grove.definition.items:
-                if grove.placed.has(item.id):
-                        continue
-                grove.call("_on_item_zapped", item.id)
-                _check(grove.carrying == item.id, "Picked up letter " + item.id)
-                grove.call("_on_target_zapped")
-                _check(grove.placed.has(item.id), "Placed letter " + item.id)
-        await _whisk(false)
+        grove.call("_on_target_zapped")
+        _check(grove.placed.has("grove-letter-n"), "The arch accepts the rescued N")
         _check(grove.complete, "The word arch completes the lost-letter quest")
         _check(game.progress.quests.has("grove-lost-letters"), "Quest completion is saved")
         _check(game.progress.sparkles() == before + 6, "Quest pays its sparkle reward once")

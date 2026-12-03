@@ -6,6 +6,7 @@ signal petted
 
 var target: Node3D
 var guide_point := Vector3.INF
+var demonstrate_jump := false
 var time := 0.0
 var mood := 0.0
 var cooldown := 0.0
@@ -293,8 +294,13 @@ func _process(delta: float) -> void:
 	if guide_point != Vector3.INF:
 		var to_guide := guide_point - target.global_position
 		to_guide.y = 0.0
-		if to_guide.length() > 2.0:
-			desired += to_guide.normalized() * 0.85
+		var distance := to_guide.length()
+		if distance > 2.0:
+			var direction := to_guide.normalized()
+			desired = target.global_position + direction * minf(4.3, distance)
+			desired += Vector3.UP * 1.65 + direction.cross(Vector3.UP) * 0.75
+			if demonstrate_jump and not calm and distance < 12.0:
+				bob += 0.78 * pow(maxf(0.0, sin(time * 2.45)), 2.0)
 	match emote:
 		"celebrate":
 			bob += absf(sin(time * 9.0)) * 0.34

@@ -31,6 +31,7 @@ var met_guardian := false
 var hinted := false
 var time := 0.0
 var star_shine: MeshInstance3D
+var glade_gate: StaticBody3D
 
 
 func setup(host_quest: IslandQuest, content: AdventureContent, checkpoint: AdventureSave, audio: AdventureSound, explorer: Explorer) -> void:
@@ -113,6 +114,8 @@ func _build_rescues() -> void:
 		entry.creature = creature
 		if not saved:
 			_build_prop(id, entry)
+		elif entry.placed:
+			creature.place(_socket_position(id))
 		entries[id] = entry
 
 
@@ -144,6 +147,10 @@ func _build_prop(id: String, entry: Dictionary) -> void:
 			log.position = at + Vector3(-1.5, 0.0, -0.4)
 			log.rotation.y = 0.4
 			entry.prop = log
+			# A broad lever can be worked on foot. The original visual target
+			# remains usable as the accessible tool alternative.
+			var treadle := _lever(at + Vector3(0.95, 0, 1.35))
+			entry.treadle = treadle
 			var trunk := Scenery.column(log, 0.52, 2.1, Vector3(0, 0.46, 0), wood, 10)
 			trunk.rotation.z = PI * 0.5
 			Scenery.orb(log, 0.47, Vector3(-1.02, 0.46, 0), dark).scale = Vector3(0.55, 1.0, 1.0)
@@ -157,6 +164,7 @@ func _build_prop(id: String, entry: Dictionary) -> void:
 			Scenery.column(cap, 0.26, 0.62, Vector3(0, 0.31, 0), Scenery.material(Color("#f3e8d2")), 8)
 			var top := Scenery.orb(cap, 0.98, Vector3(0, 0.66, 0), Scenery.material(Color("#d9725c")))
 			top.scale = Vector3(1.0, 0.48, 1.0)
+			entry.spring = _lever(at + Vector3(1.55, 0, 1.35), true)
 			for j in 4:
 				var spot := Scenery.orb(cap, 0.13, Vector3(cos(j * 1.9) * 0.52, 0.86, sin(j * 1.9) * 0.52), Scenery.material(Color("#ffe9d0")))
 				spot.scale = Vector3(1.0, 0.25, 1.0)
@@ -169,11 +177,15 @@ func _rescue(id: String) -> void:
 	entry.done = true
 	save.story["rescue-" + id] = true
 	save.write()
-	var collected := save.quest_items.has(id)
+	var collected := save.quest_items.has(id) or quest.carrying == id
 	var node: Node3D = entry.node
 	node.visible = not collected
 	if entry.has("target") and entry.target is ZapTarget:
 		entry.target.collision_layer = 0 if collected else 2
+	if entry.has("treadle"):
+		entry.treadle.rotation.x = 0.20
+	if entry.has("spring"):
+		entry.spring.scale.y = 0.48
 	for vine in entry.get("vines", []):
 		if not is_instance_valid(vine):
 			continue
@@ -196,10 +208,9 @@ func _rescue(id: String) -> void:
 	creature.look_at_node(player)
 	if is_instance_valid(sound):
 		sound.effect("rescue")
-	narrated.emit(["praise-47aa2927", "You did it!"])
+
 	if is_instance_valid(guardian):
 		guardian.react("hop", 1.2)
-	_on_quest_changed()
 
 
 func _on_quest_changed() -> void:
@@ -211,17 +222,17 @@ func _on_quest_changed() -> void:
 		guardian.set_mood(StorybookCreature.Mood.HAPPY if solved > 0 else StorybookCreature.Mood.SAD)
 	for id: String in entries:
 		var entry: Dictionary = entries[id]
+		if not entry.done and (quest.carrying == id or save.quest_items.has(id)):
+			_rescue(id)
 		if not save.quest_items.has(id):
 			continue
-		if not entry.done:
-			_rescue(id)
 		if entry.get("placed", false):
 			continue
 		entry.placed = true
 		var creature: StorybookCreature = entry.creature
 		if is_instance_valid(creature):
 			creature.react("celebrate", 1.6)
-			var socket_at := _arch_position() + Vector3(-0.9 + float(quest.item_index(id)) * 0.9, 1.15, 0.5)
+			var socket_at := _socket_position(id)
 			creature.place(creature.position)
 			var tween := create_tween()
 			tween.tween_property(creature, "position", socket_at, 1.4).set_trans(Tween.TRANS_SINE)
@@ -259,6 +270,18 @@ func _build_glade() -> void:
 		for j in 2:
 			Scenery.orb(curtain, 0.12, Vector3(x + 0.1, 0.7 + j * 0.9, 0.05), Scenery.material(Color("#5fa05c")))
 	glade.set_meta("curtain", curtain)
+	# Only the passage is solid; keep ground and letter approaches unchanged.
+	glade_gate = StaticBody3D.new()
+	curtain.add_child(glade_gate)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(4.6, 2.5, 0.35)
+	shape.shape = box
+	shape.position.y = 1.25
+	glade_gate.add_child(shape)
+	glade_gate.collision_layer = 0 if quest.complete else 1
+	_dress_seed_glade(centre)
+	glade.visible = true
 	# Ring of light motes leads to the pedestal.
 	var path := Node3D.new()
 	glade.add_child(path)
@@ -286,14 +309,17 @@ func _build_glade() -> void:
 	star_target = ZapTarget.new(Vector3(1.6, 2.0, 1.6))
 	star.add_child(star_target)
 	star_target.zapped.connect(_take_star)
-	glade.visible = glade_open or save.story.get("star-shard", false)
-	if save.story.get("star-shard", false):
-		star.visible = false
+	star.visible = false
+	if quest.complete:
+		glade_open = true
+		curtain.hide()
+		star.visible = not save.story.get("star-shard", false)
 	_sync_star_target()
 
 
 func _reveal_glade() -> void:
 	glade.visible = true
+	glade_gate.set_deferred("collision_layer", 0)
 	star.visible = not save.story.get("star-shard", false)
 	var curtain: Node3D = glade.get_meta("curtain")
 	if is_instance_valid(curtain):
@@ -358,4 +384,64 @@ func _process(delta: float) -> void:
 		var creature: StorybookCreature = entry.creature
 		if is_instance_valid(creature) and not entry.done:
 			creature.tremble = maxf(creature.tremble, 0.2)
+			_work_rescue(id, entry)
 
+
+
+func _socket_position(id: String) -> Vector3:
+	return _arch_position() + Vector3(-0.9 + float(quest.item_index(id)) * 0.9, 1.15, 0.5)
+
+
+func _lever(at: Vector3, spring := false) -> Node3D:
+	var base := Node3D.new()
+	add_child(base)
+	base.position = Vector3(at.x, _ground(at.x, at.z) + 0.08, at.z)
+	var gold := Scenery.material(Color("#d89156"))
+	var burgundy := Scenery.material(Color("#945b63"))
+	if spring:
+		Scenery.column(base, 0.28, 0.23, Vector3.UP * 0.11, burgundy)
+		Scenery.orb(base, 0.72, Vector3.UP * 0.33, gold).scale = Vector3(1, 0.28, 1)
+		for i in 5:
+			var angle := TAU * i / 5.0
+			Scenery.orb(base, 0.09, Vector3(cos(angle) * 0.35, 0.49, sin(angle) * 0.35), Scenery.material(Color("#ffe4b6")))
+	else:
+		Scenery.box(base, Vector3(1.35, 0.16, 1.28), Vector3.UP * 0.11, burgundy)
+		for i in 3:
+			Scenery.box(base, Vector3(0.33, 0.13, 1.20), Vector3((i - 1) * 0.42, 0.22, 0), gold)
+	return base
+
+
+func _work_rescue(id: String, entry: Dictionary) -> void:
+	if not player.active or not quest.carrying.is_empty():
+		return
+	var trigger: Node3D = entry.get("treadle", entry.get("spring"))
+	if not is_instance_valid(trigger):
+		return
+	var gap := player.global_position - trigger.global_position
+	var close := Vector2(gap.x, gap.z).length() < 0.72
+	var activation := player.is_on_floor() if entry.has("treadle") else player.velocity.y < -0.5 and gap.y > 0.12
+	if close and absf(gap.y) < 0.83 and activation and is_instance_valid(entry.get("target")):
+		quest.take_letter_after_rescue(id)
+
+
+func _dress_seed_glade(centre: Vector3) -> void:
+	var stone := Scenery.material(Color("#80798e"))
+	var gold := Scenery.material(Color("#d6ae73"))
+	var wood := Scenery.material(Color("#6b5042"))
+	# Two low piers frame the reveal without closing the approach corridor.
+	for side in [-1, 1]:
+		var x: float = centre.x + side * 2.5
+		var z := centre.z + 5.0
+		var p := Vector3(x, _ground(x, z), z) - centre
+		Scenery.column(glade, 0.54, 0.30, p + Vector3.UP * 0.15, stone, 10)
+		Scenery.column(glade, 0.30, 2.50, p + Vector3.UP * 1.40, wood, 10)
+		Scenery.column(glade, 0.42, 0.18, p + Vector3.UP * 2.65, gold, 10)
+		Scenery.orb(glade, 0.24, p + Vector3.UP * 2.99, Scenery.material(Color("#ffe1a4"), 0.22))
+	var flint := Scenery.material(Color("#beb19a"))
+	for i in 7:
+		var x := centre.x + sin(i * 0.7) * 0.48
+		var z := centre.z + 4.3 - 0.80 * i
+		var p := Vector3(x, _ground(x, z) + 0.035, z) - centre
+		var slab := Scenery.column(glade, 0.47, 0.08, p, flint, 8)
+		slab.scale.z = 0.73
+		slab.rotation.y = i * 0.58

@@ -344,6 +344,18 @@ func _build_trees() -> void:
 		if not groups.has(key):
 			groups[key] = []
 		groups[key].append([at, rng.randf_range(0.82, 1.32), rng.randf_range(0, TAU)])
+	# Frame the Sun Arch from the landing path. Keep its central aisle and
+	# the left and right branches to the rescues clear.
+	if zone_id == "grove":
+		for point in [Vector2(-5.9, 25.3), Vector2(5.2, 25.0), Vector2(-7.0, 16.5), Vector2(7.4, 16.0)]:
+			var key: String = variants[0]
+			if not groups.has(key):
+				groups[key] = []
+			var y := _ground(point.x, point.y)
+			if not is_finite(y):
+				continue
+			var at := Vector3(point.x, y, point.y)
+			groups[key].append([at, 1.55, point.x * 0.23])
 	for key: String in groups:
 		var entries: Array = groups[key]
 		var multi := MultiMesh.new()

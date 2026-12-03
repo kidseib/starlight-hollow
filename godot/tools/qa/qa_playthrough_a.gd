@@ -132,3 +132,54 @@ func _scenario() -> void:
 	_check(game.island.id == "grove", "Walking into the grove arch travels to Letterleaf Grove")
 	_capture("A07-grove")
 	_note("island=%s position=%s" % [game.island.id, explorer.global_position])
+	if game.island.id == "grove":
+		await _finish_chapter()
+
+
+func _finish_chapter() -> void:
+	var quest: IslandQuest = game.island.quest
+	var story: GroveStory = game.island.grove_story
+	for id: String in ["grove-letter-s", "grove-letter-u", "grove-letter-n"]:
+		var entry: Dictionary = story.entries[id]
+		if id == "grove-letter-s":
+			var point: Vector3 = entry.node.global_position + Vector3.UP * 0.9
+			await _walk_to(point + Vector3(0, 0, 3.6), 0.85, 38.0)
+			await _tap(KEY_Q)
+			await _zap_at(point)
+			await _tap(KEY_Q)
+		else:
+			var spring := id == "grove-letter-n"
+			var control: Node3D = entry["spring" if spring else "treadle"]
+			await _walk_to(control.global_position, 0.30, 38.0)
+			if spring:
+				await _jump()
+				await _frames(65)
+		_check(quest.carrying == id and entry.done, "Rescued and carried " + id)
+		if quest.carrying != id:
+			return
+		await _walk_to(quest.target_node.global_position + Vector3(0, 0, 5), 0.9, 38.0)
+		await _zap_at(quest.target_node.global_position + Vector3.UP * 1.10)
+		_check(quest.placed.has(id), "Returned the letter to the Sun Arch")
+	_check(quest.complete and story.is_waiting_for_star(), "S-U-N opens the Star Seed glade")
+	if not quest.complete:
+		return
+	await _walk_to(story.star.global_position + Vector3(0, 0, 3.2), 0.8, 38.0)
+	await _zap_at(story.star.global_position)
+	_check(game.progress.story.get("star-shard", false), "Collected the Star Seed")
+	for portal: Node3D in game.island.portals:
+		if portal.get_meta("destination", "") == "meadow":
+			await _walk_to(portal.global_position, 0.7, 55.0, func() -> bool: return game.island.id == "meadow")
+			break
+	await _frames(25)
+	_check(game.island.id == "meadow", "Returned to the Meadow through its normal arch")
+	if game.island.id != "meadow" or not is_instance_valid(game.star_reward):
+		return
+	var reward_point: Vector3 = game.star_reward.global_position + Vector3.UP * 1.25
+	await _walk_to(reward_point + Vector3(0, 0, 3.6), 1.0, 38.0)
+	await _zap_at(reward_point)
+	await _frames(125)
+	_check(game.progress.story.get("star-planted", false), "The planted Seed restores the Star Tree")
+	for portal: Node3D in game.island.portals:
+		if portal.get_meta("destination", "") == "falls":
+			_check(not portal.get_meta("locked", true), "The adventure opens Tallybrook Falls")
+	_capture("A08-return-of-light")

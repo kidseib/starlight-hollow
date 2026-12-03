@@ -142,6 +142,7 @@ func _build_sunbeam(spec: Dictionary) -> void:
 	node.add_child(motes)
 	if spec.get("jump", false):
 		_build_jump_ring(at)
+		_build_jump_approach(at)
 	beams[spec.id] = node
 
 
@@ -153,6 +154,28 @@ func _build_jump_ring(at: Vector3) -> void:
 	Scenery.ring(ring, 0.82, 0.06, Vector3.ZERO, gold).rotation_degrees.x = 90.0
 	var line := Scenery.column(ring, 0.025, at.y - ring.position.y, Vector3(0, (at.y - ring.position.y) * 0.5, 0), gold)
 	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _build_jump_approach(at: Vector3) -> void:
+	var path := Node3D.new()
+	add_child(path)
+	var sandstone := Scenery.material(Color("#c9a881"))
+	var grass := Scenery.material(Color("#719965"))
+	# Flat paired footsteps lead to the clearing while leaving a broad
+	# approach for a child who steers outside the painted route.
+	for i in 5:
+		var x := at.x - 0.6 + sin(i * 0.9) * 0.35
+		var z := at.z + 1.5 + i * 1.05
+		var point := Vector3(x, _ground(x, z) + 0.045, z)
+		var slab := Scenery.column(path, 0.43, 0.085, point, sandstone, 9)
+		slab.scale.z = 0.71
+		slab.rotation.y = i * 0.6
+	for side in [-1.0, 1.0]:
+		var x: float = at.x + side * 1.36
+		var z := at.z + 0.84
+		var cairn := Vector3(x, _ground(x, z), z)
+		Scenery.orb(path, 0.41, cairn + Vector3.UP * 0.19, sandstone).scale = Vector3(0.9, 0.56, 0.78)
+		Scenery.orb(path, 0.29, cairn + Vector3.UP * 0.41, grass).scale.y = 0.49
 
 
 func _build_rescue() -> void:
