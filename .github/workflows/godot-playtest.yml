@@ -242,9 +242,9 @@ jobs:
           zip -j "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip" build/windows/StarlightHollow.exe
           unzip -t "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip"
           cp build/android/StarlightHollow.apk "build/release/Starlight-Hollow-${RELEASE_TAG}-Android-arm64.apk"
-          cp godot/docs/screenshots/alpha4/*.png build/release/screenshots/
+          cp godot/docs/screenshots/alpha5/*.png build/release/screenshots/
           (cd build/release/screenshots && zip -q -r "../Starlight-Hollow-${RELEASE_TAG}-Screenshots.zip" .)
-          for f in godot/docs/screenshots/alpha4/*.png; do
+          for f in godot/docs/screenshots/alpha5/*.png; do
             cp "$f" "build/release/$(basename "$f" .png)-${RELEASE_TAG}.png"
           done
           cp godot/ASSET_CREDITS.md build/release/ASSET_CREDITS.md
