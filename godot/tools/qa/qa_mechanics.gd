@@ -1,4 +1,4 @@
-# Alpha 8.4 mechanic tour: exercises the ordered letter sockets, the waterwheel
+# Mechanic tour: exercises the ordered letter sockets, the waterwheel
 # repair order and Honey's emote set, capturing a screenshot of each state.
 #
 #   tools/qa/qa_run.sh res://tools/qa/qa_mechanics.gd build/qa/mechanics
@@ -28,6 +28,12 @@ func _scenario() -> void:
 	await _frames(8)
 	await _capture("01-grove-sockets-empty")
 
+	# This focused diagnostic invokes quest callbacks from the arch; the
+	# ordinary-input scenarios A and visual_grove test the physical rescues.
+	# Letters now require the Leafwhisk, even in this callback-level test.
+	if not explorer.using_whisk:
+		await _tap(KEY_Q)
+	_check(explorer.using_whisk, "Leafwhisk is selected for the letter rescue")
 	# Out of order: the "N" letter is refused by the first socket.
 	grove._on_item_zapped("grove-letter-n")
 	await _frames(2)
@@ -35,7 +41,7 @@ func _scenario() -> void:
 	await _capture("02-grove-carrying-letter")
 	grove._on_target_zapped()
 	await _frames(2)
-	_check(grove.carrying.is_empty() and not grove.placed.has("grove-letter-n"), "A wrong-order letter is refused")
+	_check(grove.carrying.is_empty() and not grove.placed.has("grove-letter-n") and grove.socket_flash > 0.0, "A wrong-order letter is refused with socket feedback")
 	await _frames(10)
 	await _capture("03-grove-letter-refused")
 
@@ -45,13 +51,17 @@ func _scenario() -> void:
 			continue
 		grove._on_item_zapped(item.id)
 		await _frames(2)
+		_check(grove.carrying == item.id, "Leafwhisk collects " + str(item.id))
 		grove._on_target_zapped()
 		await _frames(6)
+		_check(grove.placed.has(item.id), "Arch accepts " + str(item.id))
 	_check(grove.complete, "The word arch completes when the letters are in order")
 	await _frames(30)
 	await _capture("04-grove-word-complete")
 	_check(is_instance_valid(grove.banner), "A word banner rises over the completed arch")
 
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	# --- Falls: the wheel jams on a skipped number -------------------------
 	_cross_arch("meadow")
 	await _frames(20)
