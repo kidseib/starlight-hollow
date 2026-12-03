@@ -99,8 +99,8 @@ Two improvements landed:
 
 Twenty-five captures were taken across the title card, the cinematic, the first
 playable moment and all seven islands, then inspected by eye at 1:1 and at 2×
-crops. Three defects were fixed this pass; before/after pairs live in
-`godot/docs/qa/alpha82/`.
+crops. Six defects were fixed this pass and one was improved; before/after pairs
+live in `godot/docs/qa/alpha82/`.
 
 - **QA-001 — arrival view blocked by scenery.** Trees, boulders and lamps could
   spawn inside the camera bubble at the spawn point and at every arch, filling
@@ -114,6 +114,16 @@ crops. Three defects were fixed this pass; before/after pairs live in
 - **QA-003 — the guide filled the lens.** After a teleport or a fast turn,
   Honey lerped through the camera and covered up to a quarter of the frame.
   `honey.gd` keeps her at least 2.2 m from the active camera.
+- **QA-009 — meadow lantern in the spawn view.** The path lantern at the last
+  segment of the first path stood 3 m ahead of the spawn. `meadow_world.gd` now
+  skips lanterns within 6 m of `SPAWN_POINT`.
+- **QA-012 — Lantern Hollow arrival blocked.** The hollow's baked lantern stand
+  sits on the spawn axis 5 m out, so it cannot be moved from code.
+  `meadow.gd` now honours an optional per-zone `spawn_yaw`; the hollow uses
+  0.42 rad, which frames the stand on the right third and shows the moon.
+  Captures: `hollow-arrival-before.png` / `hollow-arrival-after.png`.
+- **QA-010 — duplicate chapter title.** Chapter 6 is now `The Wishing Lights`
+  instead of repeating the zone name.
 
 Still open and unfixed, recorded honestly:
 
@@ -122,10 +132,6 @@ Still open and unfixed, recorded honestly:
   meshes one at a time did not remove it, so it is baked into the imported
   terrain silhouette rather than a toggleable prop. This is art polish, not a
   blocker.
-- Two meadow path lanterns sit close to the spawn sightline; the meadow uses a
-  different generator from the islands and was not changed this pass.
-- The Lantern Hollow HUD reads `Lantern Hollow • Lantern Hollow` because the
-  chapter title and the zone name are identical.
 - The far horizon used to fade into a flat pale band. It is now two layered
   ridges with a height fade toward the sky (landed after the 8.2 build, so the
   published 8.2 still shows the old band). The hard edge is gone; the ridges are
@@ -180,10 +186,11 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-005 | P2 | Codex could not be closed with Esc | Fixed |
 | QA-006 | P3 | Console screenshot lied in headless | Fixed |
 | QA-007 | P2 | Screenshot harness captured stale frames | Fixed (tooling) |
-| QA-008 | P3 | Stacked rock plates read as floating, falls rim | Open |
-| QA-009 | P3 | Meadow lanterns near the spawn sightline | Open |
-| QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Open |
+| QA-008 | P3 | Stacked rock plates read as floating, falls rim | Folded into 8.3 |
+| QA-009 | P2 | Meadow lantern stood inside the spawn view | Fixed |
+| QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Fixed (`The Wishing Lights`) |
 | QA-011 | P2 | Washed-out horizon band on all islands | Improved (8.3) |
+| QA-012 | P2 | Lantern Hollow arrival view blocked by the lantern stand | Fixed |
 
 ## 11. Limitations
 
@@ -201,5 +208,6 @@ Machine-readable tracker: `qa-defects.json`.
 
 Start Alpha 8.3 foundational art and world design as described in
 `ALPHA8_PROGRESS.md`, beginning with the horizon and terrain-rim treatment that
-also covers QA-008 and QA-011, then bake the prop-placement rules from QA-001
+also covers QA-008 and QA-011, then bake the prop-placement rules from QA-001,
+QA-002, QA-009 and QA-012
 and QA-002 into the generators.

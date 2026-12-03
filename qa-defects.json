@@ -147,6 +147,23 @@
       "status": "improved",
       "evidence": "build/qa/tour_after3/10-grove-arrival.png vs build/qa/tour_horizon2/10-grove-arrival.png",
       "note": "The hard band edge is gone; the ridges are still very subtle. Further palette work belongs to Alpha 8.3."
+    },
+    {
+      "id": "QA-012",
+      "severity": "P2",
+      "area": "Lantern Hollow / arrival framing",
+      "title": "Arrival view blocked by the lantern stand",
+      "status": "fixed",
+      "repro": [
+        "Enter Lantern Hollow from any arch",
+        "do not move"
+      ],
+      "expected": "The moon landmark is visible when the island loads.",
+      "actual": "A baked lantern stand sat dead centre 5 m ahead and hid the landmark.",
+      "root_cause": "Islands spawn at yaw 0 (facing -Z); the hollow's decorative stand is baked into the imported model on that exact axis, so it cannot be moved from code.",
+      "fix": "meadow.gd honours an optional per-zone spawn_yaw; hollow sets 0.42 rad so the stand frames the right third and the moon is visible.",
+      "evidence": "godot/docs/qa/alpha82/hollow-arrival-before.png vs hollow-arrival-after.png",
+      "regression": "qa_visual_tour 7 checks 0 failures; qa_playthrough_b 70 checks; qa_playthrough_c 73 checks"
     }
   ]
 }

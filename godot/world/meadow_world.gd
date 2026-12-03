@@ -18,6 +18,9 @@ const TREE_PATHS := {
 	"pine4": "res://assets/nature/PineTree_4.glb",
 }
 
+## Where the explorer stands when the meadow loads; path furniture keeps clear of it.
+const SPAWN_POINT := Vector2(0.0, 4.0)
+
 const PATHS := [
 	[Vector2(0, 34), Vector2(1.2, 31), Vector2(0.2, 28), Vector2(-2.2, 25), Vector2(-3.2, 22), Vector2(-2.4, 19), Vector2(0.8, 17), Vector2(1.8, 14), Vector2(1.1, 11), Vector2(0, 8), Vector2(0, 5)],
 	[Vector2(-3.2, 22), Vector2(-7, 22), Vector2(-10.5, 20.5), Vector2(-13, 20)],
@@ -229,8 +232,11 @@ func _build_path_details() -> void:
 					chip.position = at + Vector3(rng.randf_range(-0.7, 0.7), 0.02, rng.randf_range(-0.7, 0.7))
 					add_child(chip)
 				if line_index == 0 and step == steps - 1 and lantern_index < 5:
+					var spot := Vector2(p.x + 2.5, p.y)
+					if spot.distance_to(SPAWN_POINT) < 6.0:
+						continue
 					lantern_index += 1
-					_build_path_lantern(Vector3(p.x + 2.5, height_at(p.x + 2.5, p.y), p.y), lantern_wood, lantern_glow)
+					_build_path_lantern(Vector3(spot.x, height_at(spot.x, spot.y), spot.y), lantern_wood, lantern_glow)
 
 
 func _build_path_lantern(at: Vector3, wood: StandardMaterial3D, glow: StandardMaterial3D) -> void:

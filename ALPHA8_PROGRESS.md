@@ -260,6 +260,18 @@ First change landed after the 8.2 build:
   `horizon-grove-after.png`. Fast suite passes and `qa_visual_tour` reports 7
   checks, 0 failures after the change.
 
+- **Arrival framing.** QA-009 removed the meadow lantern that stood 3 m inside
+  the spawn view (`SPAWN_POINT` clearance in `meadow_world.gd`). QA-012 fixed
+  Lantern Hollow, whose baked lantern stand sat dead centre on the spawn axis:
+  `meadow.gd` now honours an optional per-zone `spawn_yaw`, and the hollow uses
+  0.42 rad so the stand frames the right third and the moon is visible.
+- **Chapter copy.** QA-010 renamed chapter 6 from the duplicate `Lantern Hollow`
+  to `The Wishing Lights`.
+- **Regression coverage.** New `tests/arrival_view_smoke.gd` (registered in
+  `tools/qa/run_suite.sh` as `arrival_view`) asserts every zone loads facing its
+  landmark within 65° and that the spawn has ground under it. Hollow measures
+  24°, every other zone 1° or less.
+
 Still to do for 8.3: terrain and path language per island, the rim-cliff
 treatment (QA-008), meadow lantern placement (QA-009), chapter-title copy
 (QA-010), and baking the prop-placement rules from QA-001/QA-002 into every

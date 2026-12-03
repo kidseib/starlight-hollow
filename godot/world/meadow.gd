@@ -638,7 +638,7 @@ func _load_island(id: String, previous := "") -> void:
 		)
 		island.add_child(sky_writer)
 	var position_on_arrival := AdventureContent.vec(island.definition.spawn) + Vector3.UP * 0.06
-	var yaw := 0.0
+	var yaw := float(island.definition.get("spawn_yaw", 0.0))
 	if home:
 		yaw = 0.0 if previous.is_empty() else yaw
 		if not previous.is_empty():

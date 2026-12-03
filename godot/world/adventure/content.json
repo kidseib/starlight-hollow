@@ -6319,6 +6319,7 @@
         -1.663897835429004,
         31
       ],
+      "spawn_yaw": 0.42,
       "center": [
         0,
         -0.3348650021801792,
@@ -6625,7 +6626,7 @@
       ],
       "chapter": {
         "number": 6,
-        "title": "Lantern Hollow",
+        "title": "The Wishing Lights",
         "subtitle": "A quiet place made of light and wishes."
       },
       "landmark": {
