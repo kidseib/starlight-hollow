@@ -13,6 +13,14 @@ status on GitHub; older notes describe what was true when they were written.
 > current Godot milestones and `godot/tests/` for the Godot smoke suite. The web
 > notes remain for the finished 0.1.5 line.
 
+> **Godot Alpha 5 in progress, 2 December 2026.** Four validated milestones are
+> pushed on `godot-development`: `108be1d` (story chapters, landmarks, return
+> lanterns), `ebbd921` (steadier movement, Star Tree finale, solid pond edges),
+> `e9c2ec6` (collision audit) and `9cb775e` (solid curios, touch jump hold,
+> reachable Falls leaf). Headless: slice 20, movement 11, collision 97,
+> adventure 140, cinematic 9. The Windows release exports to a 187.7 MB PE32+
+> executable with an embedded `GDPC` pack. No hardware or child playtest yet.
+
 > **Godot Alpha 4 published, 2 December 2026.** Tag
 > [`godot-alpha.4`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.4)
 > points at `cfa77eb` on `godot-development`. Workflow run

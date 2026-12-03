@@ -77,13 +77,14 @@ The voice library test reports 566 files, 560 referenced ids, 0 missing.
 - `collision_smoke.gd`: 97 pass, 0 failures; pond rim, scenery solids, curios,
   landmark and sign bases, hidden gates, island boundaries and the return
   lantern across all five islands.
-- `adventure_smoke.gd`: 139 pass, 0 failures, including the return-lantern
-  checks, the Star Tree ending bloom and save/reload.
+- `adventure_smoke.gd`: 140 pass, 0 failures, including the next-chapter
+  teaser, return-lantern checks, the Star Tree ending bloom and save/reload.
 - `cinematic_smoke.gd`: 9 pass under Xvfb.
 - `voice_library_smoke.gd`: 5 pass; 566 clips.
 - `facing`, `lesson_retry`, `music`, `narration`, `opening`, `parent_gate`,
   `progression`: 0 failures each.
-- Windows export: native `.exe` with embedded `GDPC` pack and `project.binary`.
+- Windows export: native 187.7 MB `.exe`, PE32+, embedded `GDPC` pack at
+  45,867,547 and `project.binary` at 90,041,398.
 - Android: existing CI `android-preview` job green; downloaded APK verified as
   arm64 with `libgodot_android.so`.
 - Screenshot tour: eight 1280×720 PNGs under `/workspace/evidence/alpha5/`,

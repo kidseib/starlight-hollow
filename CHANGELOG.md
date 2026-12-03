@@ -16,7 +16,7 @@ Release notes for every build are generated from this file by
 
 ### Godot Alpha 5 (Windows and Android)
 
-- Every island now has its own chapter title and a spoken arrival and completion line, so the journey reads as one story.
+- Every island now has its own chapter title and a spoken arrival and completion line, and the end of each chapter teases the next island by name, so the journey reads as one story.
 - Letterleaf Grove, Tallybrook Falls, Pattern Peaks, Storysong Glade, Pebblecount Cove and Lantern Hollow each have a distinct landmark that can be seen from the island landing.
 - After the Star Tree wakes, each island leaves a return lantern to find and light. Lighting all five makes the meadow festival lights appear and gives the story a warm postgame home.
 - Jumping, landing, the Leafwhisk and every successful zap now have clearer sound and light feedback. Island ambience plays continuously and softens under speech.

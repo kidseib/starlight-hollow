@@ -694,6 +694,9 @@ func _collect_berry() -> void:
 	else:
 		_record(catalog.lines.found)
 	queued_recording = catalog.lines.wake if progress.stars.size() == catalog.star_order.size() else catalog.lines.home
+	var next_chapter := _next_chapter_line()
+	if not next_chapter.is_empty():
+		_queue_line(next_chapter)
 	_refresh_status()
 	_celebrate(island)
 
@@ -993,6 +996,13 @@ func _animate_ending(delta: float) -> void:
 		ending_light.light_energy = 2.2 + (0.0 if calm else sin(ending_time * 1.7) * 0.45)
 	if is_instance_valid(tree_crown) and not calm:
 		tree_crown.rotation.y += delta * 0.06
+
+
+func _next_chapter_line() -> Array:
+	for id: String in catalog.star_order:
+		if not progress.stars.has(id):
+			return catalog.zones[id].get("story", {}).get("intro", [])
+	return []
 
 
 func _story_intro() -> bool:

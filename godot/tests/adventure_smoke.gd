@@ -32,6 +32,8 @@ func _run() -> void:
 	await _solve(game.island.lessons[0])
 	_check(game.progress.solved.has("meadow-shape") and game.progress.solved.has("meadow-color"), "Both meadow tutorial signs are playable")
 	_check(game.progress.island_unlocked("grove") and not game.progress.island_unlocked("falls"), "Meadow signs wake the first island, not the second")
+	var next_chapter: Array = game._next_chapter_line()
+	_check(next_chapter.size() == 2 and next_chapter[0] == "story-grove-arrive", "The next chapter is spoken after a Starberry")
 	var total := 0
 	for id: String in game.catalog.star_order:
 		_cross_arch(id)
