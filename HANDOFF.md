@@ -54,7 +54,7 @@ status on GitHub; older notes describe what was true when they were written.
 > 140 checks, `quest`, `quest_campaign` 133 checks, `parent_gate`). The Windows
 > x64 export is 176 MB with the resource pack; the Android debug APK is 97 MB
 > and signed. New 1152×648 screenshots are in
-> `godot/docs/screenshots/alpha8/`. Nothing is committed, tagged or published;
+> `godot/docs/screenshots/alpha8/`. Committed locally as `85a4582`; not pushed, tagged or published;
 > no Windows, Android, child or listening playtest has been done. See
 > `ALPHA8_PROGRESS.md` for the exact remaining work.
 

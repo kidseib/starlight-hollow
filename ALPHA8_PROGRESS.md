@@ -7,8 +7,7 @@ Android from this worktree.
 
 - Branch: `godot-development`
 - Latest published baseline: `godot-alpha.7` (`7cd1b3c`)
-- Worktree HEAD at this checkpoint: `07f716a` plus the uncommitted Alpha 8
-  changes listed below
+- Alpha 8 code checkpoint: `85a4582` (local only, not pushed)
 - Active task: visual and comprehension playtest on real hardware.
 
 ## Completed changes and evidence
