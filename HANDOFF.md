@@ -335,3 +335,36 @@ actually run, unresolved device feedback, and the next concrete action. Record
 the detail in `docs/iterations/NN-*.md`, player-facing words in `CHANGELOG.md`,
 and move priorities in `ROADMAP.md`. Chat-local files do not carry into another
 agent's checkout.
+
+## Alpha 9.1 publication blocker (2026-12-03)
+
+The Alpha 9.1 completion pass is finished and gated locally, but the cloud
+sandbox has **read-only GitHub access**: `git push` fails with
+`could not read Username for 'https://github.com'`, and the GitHub integration
+can only write single files through its contents API, not this 19-file commit.
+No release was published.
+
+State:
+
+- Local branch `godot-development`, current HEAD (message "Record the Alpha 9.1 publication blocker and handoff [release]"; it carries the 19-file Alpha 9.1 change as well as this note). Its parent is `79ed2e6`.
+- Remote `origin/godot-development` is **ef21e28**, two housekeeping commits on
+  top of `79ed2e6` (a build-transfer workflow was added and removed). Rebase is
+  clean because those commits only touch `.github/workflows/apply-alpha91.yml`.
+- Validated locally: suite 25/25, routes A/B/C 23/70/73 checks, Grove visual
+  13 checks, Windows x64 export plus embedded-pack adventure smoke.
+- Built artifact: `godot/build/windows/StarlightHollow.exe` (PE32+ x86-64,
+  embedded pack). Screenshots: `godot/build/qa/a91j/`.
+
+To publish from a machine with credentials:
+
+```bash
+git fetch origin
+git rebase origin/godot-development
+git push origin godot-development
+```
+
+The pushed commit message contains `[release]`, so
+`.github/workflows/godot-playtest.yml` runs the full gate, exports Windows,
+captures screenshots, writes checksums and publishes `godot-alpha.9.1` as a
+prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
+9.2 (Falls and Peaks).

@@ -250,3 +250,12 @@ restored.
   20–30 minute pacing target is unmeasured.
 - The Grove glade curtain is solid until the word completes; the route walker
   needed a held sidestep to round it, which is also how a player would pass it.
+
+### Publication status
+
+All 9.1 gate rows above pass in the local checkout (`e1cef7e`), but **the
+release is not published**. This cloud sandbox has read-only GitHub access, so
+the validated commit could not be pushed. `HANDOFF.md` records the exact rebase
+and push needed; the commit message carries `[release]`, so the normal Windows
+workflow will publish `godot-alpha.9.1` once it reaches the branch. Do not start
+9.2 production on the assumption that 9.1 is live until that tag exists.
