@@ -122,11 +122,15 @@ the tooling and re-run rather than trusting earlier output.
 
 Continue 9.1 in this order:
 
-1. **Star Tree landmark.** The imported `star_tree_alpha8.glb` reads as an
-   umbrella from the path: seventeen flat limbs at one height, a pale canopy and
-   a face nobody sees because it is above eye level. Rebuild the silhouette from
-   Scenery primitives with three limb tiers, a readable face at 1.5 m and a
-   canopy that grows with the star. Keep the existing collision capsule.
+1. **Star Tree landmark (partly done).** QA-031: `_style_star_tree()` was dead
+   code that recoloured the Alpha 2 placeholder tree, so `wish-tree-static` and
+   its `Mesh3`-`Mesh7` canopy were drawn on top of the imported tree. The
+   placeholder is now hidden and three tiers of round tapered limbs with leaf
+   tips reach into the canopy, which removes the umbrella silhouette from the
+   path. Remaining: a small asterisk of imported limb boards still shows at the
+   trunk top, and the face sits above a child's eye level. Use
+   `tools/qa/qa_probe_tree_meshes.gd` (it prints node paths and bounding boxes
+   for every mesh near the tree) before guessing which node owns a mesh again.
 
 2. **Meadow composition.** Move the two lesson stations and the curios onto one
    coherent route from the spawn to the tree, with the honey guide path, so the
