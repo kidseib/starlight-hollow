@@ -4,13 +4,15 @@ Ordered by what most helps a five-to-seven-year-old play on their own. Milestone
 and their acceptance criteria live in `PLAN.md`; item detail in
 `docs/BACKLOG.md`. Updated at the end of every iteration.
 
-## Godot native track — after Alpha 4
+## Godot native track — after Alpha 5
 
-Alpha 4 (`godot-alpha.4`, commit `cfa77eb`) is a development checkpoint, not the
-finished game. The native branch now has a cohesive first opening: title card,
-skippable voiced cinematic, readable Honey and Mossy staging, authored meadow
-dressing, verified saves and a version-aware Windows/Android release pipeline.
-The work ahead is ordered by what a five-to-seven-year-old feels first.
+Alpha 5 (`godot-alpha.5`, commit `9fbc07e`) is a development checkpoint, not the
+finished game. The native branch now has a cohesive five-chapter journey: a
+skippable voiced opening, a spoken arrival and completion on every island, a
+distinct landmark, solid scenery and boundaries, steadier movement and touch
+jumping, a Star Tree finale, return lanterns and a verified Windows/Android
+release pipeline. The work ahead is ordered by what a five-to-seven-year-old
+feels first.
 
 1. **Movement and comfort.** Make walking, turning, jumping, camera recovery and
    the four input paths feel calm and predictable. Acceptance: a child crosses
@@ -39,6 +41,11 @@ The work ahead is ordered by what a five-to-seven-year-old feels first.
 
 ## Done
 
+- **Godot Alpha 5** (3 December 2026, `godot-alpha.5`): five spoken chapters and
+  landmarks, Star Tree finale, return lanterns, steadier movement and touch
+  jump hold, solid scenery/curios/pond edges/island boundaries, 140-check
+  adventure smoke, 97-check collision smoke, Windows PE32+ export and an Android
+  arm64 APK. Published with eight 1280×720 screenshots including the ending.
 - **M0 — Truth and tooling** (iteration 34): master plan, audit, engine and voice
   ADRs, standards, automated release pipeline, measured baselines.
 - 0.1.0 → 0.1.5-beta.3: the seven places, 29 signs, six world gates, 13

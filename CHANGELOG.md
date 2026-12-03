@@ -14,7 +14,9 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-### Godot Alpha 5 (Windows and Android)
+## Godot Alpha 5 — 3 December 2026
+
+### Windows and Android
 
 - Every island now has its own chapter title and a spoken arrival and completion line, and the end of each chapter teases the next island by name, so the journey reads as one story.
 - Letterleaf Grove, Tallybrook Falls, Pattern Peaks, Storysong Glade, Pebblecount Cove and Lantern Hollow each have a distinct landmark that can be seen from the island landing.

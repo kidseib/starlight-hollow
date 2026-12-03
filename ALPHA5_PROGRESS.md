@@ -2,8 +2,8 @@
 
 Updated: 2026-12-01
 Branch: `godot-development`
-Current published prerelease: `godot-alpha.4`
-Next target: `godot-alpha.5`
+Current published prerelease: `godot-alpha.5`
+Next target: `godot-alpha.6`
 
 This file is the resume point. Read it before changing the game. It supersedes
 the obsolete cloud-capability evaluation. The mandate is full-game production,
@@ -27,7 +27,7 @@ not another vertical slice.
 
 ## Current state
 
-The native Godot branch is at Alpha 4 quality: a cohesive opening, voiced
+The native Godot branch is at Alpha 5 quality: a cohesive opening, voiced
 storybook islands, 27 island signs, five Starberries, a postgame return loop,
 Windows and Android preview builds, and a broad smoke suite.
 
@@ -92,6 +92,13 @@ The voice library test reports 566 files, 560 referenced ids, 0 missing.
 
 The full adventure smoke is slow headless; CI uses `--fixed-fps 60`. A local
 run needs a generous timeout (about ten minutes).
+
+## Published
+
+`godot-alpha.5` was published on 3 December 2026 from commit `9fbc07e`. The
+release carries the Windows ZIP, the Android arm64 APK, eight 1280×720
+screenshots (including `ending-tree` and `postgame-lantern`), asset credits and
+`SHA256SUMS.txt`; the release job re-downloaded and verified them.
 
 ## Next milestones, in order
 
