@@ -272,7 +272,34 @@ First change landed after the 8.2 build:
   landmark within 65° and that the spawn has ground under it. Hollow measures
   24°, every other zone 1° or less.
 
-Still to do for 8.3: terrain and path language per island, the rim-cliff
-treatment (QA-008), meadow lantern placement (QA-009), chapter-title copy
-(QA-010), and baking the prop-placement rules from QA-001/QA-002 into every
-generator.
+### 8.3 ground cover and path language (this pass)
+
+- **Meadow ground cover (QA-013).** `assets/nature/Grass.glb` is authored in
+  millimetres, so the old 0.55-1.3 scale produced 2 cm tufts and the meadow
+  floor rendered as a bare plane. The meadow now instances
+  `Scenery.grass_clump_mesh()` (metre-scale, 11 blades) at 16 000 clumps biased
+  toward the playable heart, and flowers use the matching procedural mesh.
+- **Ground map repaint.** `tools/art/paint_meadow_ground.py` bakes
+  `assets/nature/meadow_ground.png` (2048², seamless) from the meadow's `PATHS`
+  and pond data: organic tone variation, soft path shoulders, worn tread. The
+  matching `meadow_detail.png` is now multi-octave noise sampled at two scales
+  in `meadow_ground.gdshader`, so close-up ground has texture instead of flat
+  colour.
+- **Island trails (QA-014).** New `world/adventure/island_paths.gd` builds a
+  terrain-following ribbon from the arrival point to the landmark and from the
+  landmark to every station and portal, with a soft alpha edge and a
+  deterministic bow. Ribbons raycast only against collision layer 4, which the
+  walkable terrain now also occupies, so they cannot climb trees or stations
+  (QA-016).
+- **Island turf (QA-015).** 16 000 clumps at 0.26-0.52 scale, and the island
+  terrain shader gains a second detail octave so ground reads as grass rather
+  than a flat plane.
+- **Verification.** Full headless suite (25 scripts) passes;
+  `qa_playthrough_b` 70 checks, `qa_playthrough_c` 73 checks and
+  `qa_visual_tour` 7 checks all pass. Captures:
+  `godot/docs/qa/alpha83/{meadow-ground,island-trails}-*.png`.
+
+Still to do for 8.3: the rim-cliff treatment (QA-008), landmark silhouettes
+that read from the arrival point, reducing signboard clutter, and baking the
+prop-placement rules from QA-001/QA-002 into every generator. 8.4 then covers
+character models and animation.

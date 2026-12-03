@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-03",
   "baseline": "godot-alpha.8.1",
-  "release": "godot-alpha.8.2",
+  "release": "godot-alpha.8.3",
   "engine": "Godot 4.7.2 stable, GL Compatibility, llvmpipe under Xvfb",
   "defects": [
     {
@@ -164,6 +164,58 @@
       "fix": "meadow.gd honours an optional per-zone spawn_yaw; hollow sets 0.42 rad so the stand frames the right third and the moon is visible.",
       "evidence": "godot/docs/qa/alpha82/hollow-arrival-before.png vs hollow-arrival-after.png",
       "regression": "qa_visual_tour 7 checks 0 failures; qa_playthrough_b 70 checks; qa_playthrough_c 73 checks"
+    },
+    {
+      "id": "QA-013",
+      "severity": "P1",
+      "area": "visual/ground-cover",
+      "title": "Meadow grass rendered as a bare flat plane",
+      "repro": "Run tools/qa/art_meadow.gd and inspect meadow-spawn.png",
+      "expected": "Grass tufts cover the meadow floor",
+      "actual": "The meadow floor was a flat texture with no vegetation; only flowers were visible",
+      "root_cause": "assets/nature/Grass.glb is authored in millimetre units (10 mm blade), so at the old 0.55-1.3 scale each tuft was about 2 cm tall and invisible",
+      "fix": "Meadow now uses the procedural clump mesh shared with the islands (Scenery.grass_clump_mesh), 16000 instances biased toward the playable heart; flowers use the same metre-scale mesh",
+      "status": "fixed",
+      "verified": "tools/qa/art_meadow.gd captures + tools/qa/run_suite.sh"
+    },
+    {
+      "id": "QA-014",
+      "severity": "P2",
+      "area": "visual/navigation",
+      "title": "Islands had no path language between spawn, landmark and stations",
+      "repro": "Travel to any island with tools/qa/qa_visual_tour.gd and inspect 10-<island>-arrival.png",
+      "expected": "A visible route from the arrival point to the landmark and study stations",
+      "actual": "A flat green field with scattered signposts and no cue where to walk",
+      "root_cause": "Islands are an imported blockout mesh with no authored trails, and no runtime path was generated",
+      "fix": "New world/adventure/island_paths.gd builds terrain-following ribbons from spawn to landmark and landmark to every station and portal, raycast against a dedicated terrain collision layer",
+      "status": "fixed",
+      "verified": "tools/qa/qa_playthrough_b.gd, qa_playthrough_c.gd and docs/qa/alpha83/island-trails-after.png"
+    },
+    {
+      "id": "QA-015",
+      "severity": "P3",
+      "area": "visual/ground-cover",
+      "title": "Island grass clumps read as spiky plants",
+      "repro": "Inspect 10-<island>-arrival.png from the visual tour",
+      "expected": "Fine turf that reads as grass",
+      "actual": "Seven wide blades per clump at up to 0.7 m read as agave-like plants",
+      "root_cause": "Clump mesh had 7 blades of 0.07 m width and instances were scaled to 1.65",
+      "fix": "11 blades of 0.022 m width, 16000 instances at 0.26-0.52 scale, plus a second detail octave on the island terrain shader",
+      "status": "fixed",
+      "verified": "docs/qa/alpha83/island-trails-after.png"
+    },
+    {
+      "id": "QA-016",
+      "severity": "P3",
+      "area": "tooling/qa",
+      "title": "Trail ribbons climbed trees and props",
+      "repro": "Build trails with the default ground raycast and read the Trail mesh AABB",
+      "expected": "Ribbons follow the walkable terrain",
+      "actual": "Ribbons rose up to 4.5 m and rendered as translucent walls across the camera",
+      "root_cause": "The shared _ground_at raycast hit every layer-1 body, including trees, rocks and stations",
+      "fix": "Walkable terrain now also occupies collision layer 4 and trails raycast against that layer only; missing hits return INF and break the strip",
+      "status": "fixed",
+      "verified": "Trail AABB height 0.58 m on Letterleaf Grove"
     }
   ]
 }

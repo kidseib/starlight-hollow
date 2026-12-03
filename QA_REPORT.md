@@ -1,4 +1,4 @@
-# Starlight Hollow — Autonomous QA Report (Alpha 8.2)
+# Starlight Hollow — Autonomous QA Report (Alpha 8.3)
 
 Date: 2026-12-03
 Branch: `godot-development`
@@ -6,9 +6,10 @@ Baseline: `godot-alpha.8.1` (`120c156`)
 Engine: Godot 4.7.2 stable, OpenGL Compatibility renderer, Mesa llvmpipe
 (software rasteriser) inside Xvfb at 1280×720.
 
-The published `godot-alpha.8.2` build was cut at `2c9967c`. Fixes committed after
-that build (QA-009, QA-010, QA-012 and the QA-011 horizon work) are marked as
-fixed here and ship in Alpha 8.3; the 8.2 release notes describe the 8.2 build.
+This revision of the report covers the Alpha 8.3 art-and-QA pass on top of the
+published `godot-alpha.8.2` build (`2c9967c`). Sections 1-5 and 7-9 describe the
+8.2 pass and are unchanged where the 8.3 work did not touch them; section 6 and
+the defect table carry the 8.3 additions.
 
 This report covers an automated QA pass performed without owner playtesting.
 Every claim below is either reproduced by a committed script or explicitly
@@ -129,6 +130,30 @@ live in `godot/docs/qa/alpha82/`.
 - **QA-010 — duplicate chapter title.** Chapter 6 is now `The Wishing Lights`
   instead of repeating the zone name.
 
+Alpha 8.3 additions (captures in `godot/docs/qa/alpha83/`):
+
+- **QA-013 — the meadow had no grass.** `assets/nature/Grass.glb` is authored in
+  millimetre units, so a tuft was about 2 cm tall and invisible at the old
+  scale. The meadow now instances the procedural clump mesh that the islands
+  use, 16 000 clumps biased toward the playable heart. Before/after:
+  `meadow-ground-before.png` / `meadow-ground-after.png`.
+- **QA-014 — islands had no path language.** New `world/adventure/island_paths.gd`
+  draws a terrain-following ribbon from the arrival point to the landmark and
+  from the landmark to every study station and portal. Before/after:
+  `island-ground-before.png` / `island-trails-after.png`.
+- **QA-015 — island grass read as spiky plants.** The shared clump mesh now has
+  11 thin blades and 16 000 instances at 0.26-0.52 scale, and the island terrain
+  shader samples the detail texture at two scales so the ground is no longer a
+  flat plastic plane.
+- **QA-016 — trail ribbons climbed trees.** The first trail build used the
+  generic ground raycast, which hit trees, rocks and stations, producing 4.5 m
+  tall translucent walls across the camera. Walkable terrain now also sits on
+  collision layer 4 and trails raycast against that layer only.
+
+Also verified in this pass: the full headless suite (25 scripts, 0 failures),
+`qa_playthrough_b` (70 checks), `qa_playthrough_c` (73 checks) and
+`qa_visual_tour` (7 checks) all pass with the new ground cover and trails.
+
 Still open and unfixed, recorded honestly:
 
 - A stacked rock formation at the Tallybrook Falls rim reads as floating
@@ -195,6 +220,10 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Fixed (`The Wishing Lights`) |
 | QA-011 | P2 | Washed-out horizon band on all islands | Improved (8.3) |
 | QA-012 | P2 | Lantern Hollow arrival view blocked by the lantern stand | Fixed |
+| QA-013 | P1 | Meadow grass rendered as a bare flat plane | Fixed |
+| QA-014 | P2 | Islands had no path language between spawn, landmark and stations | Fixed |
+| QA-015 | P3 | Island grass clumps read as spiky plants | Fixed |
+| QA-016 | P3 | Trail ribbons climbed trees and props | Fixed |
 
 ## 11. Limitations
 

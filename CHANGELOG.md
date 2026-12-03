@@ -14,6 +14,12 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+## Godot Alpha 8.3 — 3 December 2026
+
+- Sunbeam Meadow is covered in grass again; the old grass was invisible because the model was a thousand times too small.
+- Every island now has a worn trail from where you arrive, past the landmark, out to each learning station, so you always know where to walk.
+- Island grass is finer and denser, and the ground has gentle colour variation instead of one flat green.
+
 ## Godot Alpha 8.1 — 3 December 2026
 
 - The Star Tree and Mossy Puff have new hand-built shapes, with a softer Mossy and a warmer, rounder tree crown.

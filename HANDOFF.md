@@ -4,6 +4,16 @@ Updated: 3 December 2026. Read `AGENTS.md` for the permanent rules, `PLAN.md`
 for where this is going, then this file for what is true right now. Verify release
 status on GitHub; older notes describe what was true when they were written.
 
+> **Godot Alpha 8.3 QA preview, 3 December 2026.** Built on top of the published
+> `godot-alpha.8.2` (`2c9967c`). This pass restored meadow ground cover (the
+> imported grass mesh was a thousand times too small), repainted the meadow
+> ground map, gave every island a terrain-following trail network from the
+> arrival point to the landmark and each study station, and replaced the spiky
+> island grass with denser fine turf. Full headless suite, `qa_playthrough_b`,
+> `qa_playthrough_c` and `qa_visual_tour` all pass. Still unverified: any human
+> playtest, any GPU other than llvmpipe, and the Wine run of the Windows
+> executable.
+
 > **Godot branch note, 2 December 2026.** The active work is the native Godot 4.7.2
 > build on `godot-development`, not the archived web beta described below. Resume
 > from `43f7503` or newer. The prerelease name is read from `godot/VERSION`;
