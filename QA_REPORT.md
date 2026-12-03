@@ -6,6 +6,10 @@ Baseline: `godot-alpha.8.1` (`120c156`)
 Engine: Godot 4.7.2 stable, OpenGL Compatibility renderer, Mesa llvmpipe
 (software rasteriser) inside Xvfb at 1280×720.
 
+The published `godot-alpha.8.2` build was cut at `2c9967c`. Fixes committed after
+that build (QA-009, QA-010, QA-012 and the QA-011 horizon work) are marked as
+fixed here and ship in Alpha 8.3; the 8.2 release notes describe the 8.2 build.
+
 This report covers an automated QA pass performed without owner playtesting.
 Every claim below is either reproduced by a committed script or explicitly
 labelled as unverified. There was no human listening test, no child playtest,
