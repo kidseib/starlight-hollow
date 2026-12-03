@@ -56,11 +56,13 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var gate_ids := {}
 	var quest_ids := {}
 	var quest_item_ids := {}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true}
 	for quest: Dictionary in content.quests.values():
 		quest_ids[quest.id] = true
 		for item: Dictionary in quest.get("items", []):
 			quest_item_ids[item.id] = true
-	var story_ids := {"story-festival": true, "story-festival-thanks": true}
+			if item.get("rescue", false):
+				story_ids["rescue-" + item.id] = true
 	for world: Dictionary in content.zones.values():
 		for lesson: Dictionary in world.stations + world.puzzles:
 			station_ids[lesson.id] = true

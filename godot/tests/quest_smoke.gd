@@ -50,7 +50,13 @@ func _run() -> void:
         _aim(first_node.global_position + Vector3(0, 0.9, 0))
         await _frames(2)
         await _zap()
-        _check(grove.carrying == "grove-letter-s", "A real zap ray reaches the first letter")
+        _check(grove.carrying.is_empty(), "A letterling asleep in vines ignores the plain blaster")
+        await _whisk(true)
+        _aim(first_node.global_position + Vector3(0, 0.9, 0))
+        await _frames(2)
+        await _zap()
+        _check(grove.carrying == "grove-letter-s", "The Leafwhisk frees the first letterling")
+        await _whisk(false)
         var arch := grove.target_node
         explorer.position = arch.global_position + Vector3(0, 0.4, 5.5)
         await _frames(3)
@@ -59,13 +65,15 @@ func _run() -> void:
         await _zap()
         _check(grove.placed.has("grove-letter-s"), "A real zap ray places the letter at the arch")
         var before: int = game.progress.sparkles()
+        await _whisk(true)
         for item: Dictionary in grove.definition.items:
                 if grove.placed.has(item.id):
                         continue
-                grove._on_item_zapped(item.id)
+                grove.call("_on_item_zapped", item.id)
                 _check(grove.carrying == item.id, "Picked up letter " + item.id)
-                grove._on_target_zapped()
+                grove.call("_on_target_zapped")
                 _check(grove.placed.has(item.id), "Placed letter " + item.id)
+        await _whisk(false)
         _check(grove.complete, "The word arch completes the lost-letter quest")
         _check(game.progress.quests.has("grove-lost-letters"), "Quest completion is saved")
         _check(game.progress.sparkles() == before + 6, "Quest pays its sparkle reward once")
@@ -180,6 +188,14 @@ func _zap() -> void:
         await _frames(3)
         _key(KEY_E, false)
         await _frames(17)
+
+
+func _whisk(on: bool) -> void:
+        if explorer.using_whisk == on:
+                return
+        _key(KEY_Q, true)
+        _key(KEY_Q, false)
+        await _frames(2)
 
 
 func _aim(point: Vector3) -> void:

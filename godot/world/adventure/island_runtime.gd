@@ -52,6 +52,7 @@ var wonder_cooldown := 0.0
 var return_lantern: Node3D
 var return_target: ZapTarget
 var quest: IslandQuest
+var grove_story: GroveStory
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -137,6 +138,7 @@ func _ready() -> void:
 	if catalog.quests.has(id):
 		quest = IslandQuest.new()
 		quest.setup(id, catalog, checkpoint, accent)
+		quest.authored_rescues = id == "grove" and quest.kind == "letters"
 		quest.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 		quest.honey_line.connect(func(line: Array) -> void:
 			if is_instance_valid(honey):
@@ -156,6 +158,11 @@ func _ready() -> void:
 			quest_completed.emit(item)
 		)
 		add_child(quest)
+		if id == "grove" and quest.kind == "letters":
+			grove_story = GroveStory.new()
+			grove_story.setup(quest, catalog, checkpoint, null, null)
+			grove_story.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+			add_child(grove_story)
 	_add_return_lantern()
 	update_berry()
 

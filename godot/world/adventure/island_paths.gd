@@ -34,6 +34,8 @@ static func build(parent: Node3D, definition: Dictionary, ground: Callable) -> v
 	for spec: Dictionary in definition.get("portals", []):
 		var at: Array = spec.get("at", [0, 0, 0])
 		routes.append([spawn_at, Vector2(float(at[0]), float(at[2]))])
+	for trail: Array in definition.get("trails", []):
+		routes.append([spawn_at, Vector2(float(trail[0]), float(trail[1]))])
 
 	var mesh := _ribbon(routes, ground)
 	if mesh == null:

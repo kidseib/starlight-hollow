@@ -22,11 +22,12 @@
         "order": 1,
         "glyph": 22,
         "at": [
-          -8,
+          -19,
           0,
-          24
+          9
         ],
-        "rescue": true
+        "rescue": true,
+        "whisk": true
       },
       {
         "id": "grove-letter-u",
@@ -34,11 +35,12 @@
         "order": 2,
         "glyph": 26,
         "at": [
-          8,
+          18,
           0,
-          23
+          12
         ],
-        "rescue": true
+        "rescue": true,
+        "whisk": true
       },
       {
         "id": "grove-letter-n",
@@ -46,11 +48,12 @@
         "order": 3,
         "glyph": 25,
         "at": [
-          -4,
+          3,
           0,
-          21
+          -9
         ],
-        "rescue": true
+        "rescue": true,
+        "whisk": true
       }
     ],
     "step": [

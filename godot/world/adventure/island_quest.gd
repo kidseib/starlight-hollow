@@ -390,7 +390,7 @@ func _build_item(item: Dictionary) -> void:
 	var glow := Scenery.material(accent, 0.5)
 	var ring := Scenery.ring(node, 0.62, 0.055, Vector3(0, 0.06, 0), glow)
 	ring.rotation.x = PI * 0.5
-	if item.get("rescue", false):
+	if item.get("rescue", false) and not authored_rescues:
 		for i in 2:
 			var cage := Scenery.ring(node, 0.70, 0.045, Vector3(0, 0.35 + i * 0.42, 0), glow)
 			cage.rotation.x = PI * 0.5
@@ -567,6 +567,27 @@ func _finish(restored: bool) -> void:
 	cue.emit("win")
 	narrated.emit(definition.get("done", catalog.lines.praise))
 	completed.emit(self)
+
+
+var authored_rescues := false
+func item_index(id: String) -> int:
+	return _item_index(id)
+
+
+func reveal_item(id: String) -> void:
+	_set_item_shown(id, true)
+	var node: Node3D = item_nodes.get(id)
+	if not is_instance_valid(node):
+		return
+	var ring := Scenery.ring(node, 0.95, 0.06, Vector3(0, 0.05, 0), Scenery.material(accent, 0.9))
+	ring.rotation.x = PI * 0.5
+	var tween := create_tween()
+	tween.tween_property(ring, "scale", Vector3(0.1, 0.1, 0.1), 1.1)
+	tween.tween_callback(ring.queue_free)
+
+
+func item_spec(id: String) -> Dictionary:
+	return item_specs.get(id, {})
 
 
 func _set_item_shown(id: String, shown: bool) -> void:

@@ -39,8 +39,6 @@ func _run() -> void:
         _check(spoken[0] > 0, "Quest speaks guidance in " + id)
         _check(honey[0] > 0, "Honey answers quest actions in " + id)
         _check(quest.objective_text() == "The island quest is complete", "HUD objective becomes complete in " + id)
-        if id == "cove":
-            await _whisk_off()
         for lesson: LessonStation in game.island.lessons:
             if lesson.definition.has("reward"):
                 continue
@@ -102,17 +100,36 @@ func _pieces(quest: IslandQuest) -> void:
         _check(quest.placed.has(item.id), "A real zap places " + str(item.id))
 
 
+func _stance(node: Node3D) -> void:
+    # A player walks around an obstacle; try eight approaches and keep the first
+    # one with a clear line to the item.
+    for i in 8:
+        var angle := float(i) * TAU / 8.0
+        explorer.position = node.global_position + Vector3(sin(angle), 0.0, cos(angle)) * 4.2 + Vector3(0, 0.4, 0)
+        await _frames(2)
+        _aim(node.global_position + Vector3(0, 0.9, 0))
+        await _frames(2)
+        explorer.aim.force_raycast_update()
+        var hit: Object = explorer.aim.get_collider()
+        if hit is ZapTarget:
+            return
+
+
 func _pickup(quest: IslandQuest, item: Dictionary) -> void:
+    if item.get("whisk", false) and not explorer.using_whisk:
+        await _whisk_on()
     var node: Node3D = quest.item_nodes[item.id]
-    explorer.position = node.global_position + Vector3(0, 0.4, 4.5)
+    await _stance(node)
     await _frames(3)
     _check(not quest.nearby_prompt(explorer.position).is_empty(), "Quest prompt appears near " + str(item.id))
     await _zap(node.global_position + Vector3(0, 0.9, 0))
 
 
 func _place(quest: IslandQuest) -> void:
+    if explorer.using_whisk:
+        await _whisk_off()
     var target := quest.target_node
-    explorer.position = target.global_position + Vector3(0, 0.4, 5.5)
+    await _stance(target)
     await _frames(3)
     await _zap(target.global_position + Vector3(0, 1.1, 0))
 
@@ -126,6 +143,8 @@ func _pattern(quest: IslandQuest) -> void:
 
 
 func _whisk_on() -> void:
+    if explorer.using_whisk:
+        return
     _key(KEY_Q, true)
     await _frames(3)
     _key(KEY_Q, false)
@@ -134,6 +153,8 @@ func _whisk_on() -> void:
 
 
 func _whisk_off() -> void:
+    if not explorer.using_whisk:
+        return
     _key(KEY_Q, true)
     await _frames(3)
     _key(KEY_Q, false)

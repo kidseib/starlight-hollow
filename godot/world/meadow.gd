@@ -63,6 +63,14 @@ var clock := 0.0
 var cheer := 0.0
 var puff_hop := 0.0
 var mossy_base_y := -0.79
+var mossy_creature: StorybookCreature
+var mossy_home := Vector3.ZERO
+var mossy_at_home := false
+var mossy_greet_cd := 0.0
+var star_reward: Node3D
+var star_target: ZapTarget
+var star_planted := false
+var tree_unfold := 0.0
 
 
 func _ready() -> void:
@@ -124,7 +132,22 @@ func _ready() -> void:
 	mossy_base_y = mossy.position.y
 	mossy.scale = Vector3.ONE * 1.05
 	puff_target = ZapTarget.new(Vector3(2, 1.65, 2))
-	mossy.add_child(puff_target)
+	mossy.visible = false
+	mossy_creature = StorybookCreature.new()
+	add_child(mossy_creature)
+	mossy_creature.setup("mossy")
+	mossy_home = Vector3(4.6, 0, 9.4)
+	mossy_home.y = _ground_at(mossy_home.x, mossy_home.z)
+	mossy_creature.place(mossy.global_position)
+	mossy_creature.rotation.y = PI
+	mossy_creature.look_at_node(explorer)
+	if progress.story.get("mossy-home", false):
+		mossy_creature.place(mossy_home)
+		mossy_at_home = true
+		mossy_creature.set_mood(StorybookCreature.Mood.HAPPY)
+	else:
+		mossy_creature.set_mood(StorybookCreature.Mood.SCARED)
+	mossy_creature.add_child(puff_target)
 	puff_target.position.y = 0.68
 	puff_target.collision_layer = 0
 	puff_target.zapped.connect(func() -> void:
@@ -512,8 +535,8 @@ func _process(delta: float) -> void:
 	pip.look_at(explorer.camera.global_position + Vector3.UP * 0.04)
 	left_wing.rotation.z = sin(clock * 24) * 0.62
 	right_wing.rotation.z = -left_wing.rotation.z
-	mossy.position.y = mossy_base_y + absf(sin(clock * 2.0)) * 0.06 + sin(PI * puff_hop) * 0.64
-	mossy.look_at(Vector3(explorer.position.x, mossy.position.y, explorer.position.z))
+	if is_instance_valid(mossy_creature):
+		mossy_creature.look_at_node(explorer)
 	honey_intro = maxf(0.0, honey_intro - delta)
 	honey_sneeze = maxf(0.0, honey_sneeze - delta)
 	if honey_intro > 0.0 and not explorer.reduced_motion:
@@ -521,6 +544,8 @@ func _process(delta: float) -> void:
 	else:
 		pip.scale = Vector3.ONE * 0.70
 	_update_prompt()
+	_update_star_reward()
+	_mossy_tick(delta)
 
 
 func _add_storybook_scenery() -> void:
@@ -665,7 +690,98 @@ func _load_island(id: String, previous := "") -> void:
 
 
 func _hub_objects() -> Array:
-	return [station, mossy, sockets, market, workshop, garden, sun_clock, opening, grove_trail]
+	return [station, mossy, mossy_creature, sockets, market, workshop, garden, sun_clock, opening, grove_trail]
+
+
+func _mossy_tick(delta: float) -> void:
+	if not is_instance_valid(mossy_creature):
+		return
+	mossy_greet_cd = maxf(0.0, mossy_greet_cd - delta)
+	if not mossy_at_home:
+		return
+	mossy_creature.look_at_node(explorer)
+	if mossy_greet_cd <= 0.0 and explorer.position.distance_to(mossy_creature.position) < 3.4:
+		mossy_greet_cd = 11.0
+		mossy_creature.greet()
+		_speak(MOSSY_FACT, MOSSY_CAPTION)
+
+
+func _send_mossy_home() -> void:
+	if not is_instance_valid(mossy_creature) or mossy_at_home:
+		return
+	mossy_at_home = true
+	mossy_creature.react("celebrate", 2.2)
+	progress.story["mossy-home"] = true
+	progress.write()
+	var tween := create_tween()
+	tween.tween_property(mossy_creature, "position", mossy_home, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(mossy_creature):
+			mossy_creature.set_mood(StorybookCreature.Mood.HAPPY)
+			mossy_creature.react("wave", 1.6)
+	)
+
+
+func _update_star_reward() -> void:
+	if island.id != "meadow":
+		if is_instance_valid(star_reward):
+			star_reward.visible = false
+		return
+	star_planted = bool(progress.story.get("star-planted", false))
+	var carried := bool(progress.story.get("star-shard", false)) and not star_planted
+	if is_instance_valid(star_reward):
+		star_reward.visible = carried
+		return
+	if not carried:
+		return
+	star_reward = Node3D.new()
+	add_child(star_reward)
+	star_reward.position = Vector3(0, _ground_at(0, 3.2), 3.2)
+	var gold := Scenery.material(Color("#ffd45e"), 1.9)
+	var star := PrismMesh.new()
+	star.size = Vector3(0.34, 0.5, 0.16)
+	Scenery.place(star_reward, star, Vector3(0, 1.05, 0), gold)
+	Scenery.ring(star_reward, 0.55, 0.05, Vector3(0, 0.08, 0), Scenery.material(Color("#fff0b8"), 1.2)).rotation.x = PI * 0.5
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffe08a")
+	light.light_energy = 1.6
+	light.omni_range = 5.0
+	star_reward.add_child(light)
+	light.position.y = 1.1
+	star_target = ZapTarget.new(Vector3(1.5, 2.4, 1.5))
+	star_target.position = Vector3(0, 0.9, 0)
+	star_reward.add_child(star_target)
+	star_target.zapped.connect(_plant_star)
+
+
+func _plant_star() -> void:
+	if star_planted:
+		return
+	star_planted = true
+	progress.story["star-planted"] = true
+	progress.stars["grove"] = true
+	progress.write()
+	if is_instance_valid(star_reward):
+		star_reward.visible = false
+	if is_instance_valid(star_target):
+		star_target.collision_layer = 0
+		star_target.collision_mask = 0
+	if is_instance_valid(sound):
+		sound.effect("place")
+	tree_unfold = 0.0
+	for branch in tree_branches:
+		branch.visible = true
+	if is_instance_valid(tree_top_star):
+		tree_top_star.visible = true
+	tree_light.light_energy = 3.4
+	_celebrate(tree_crown)
+	_record(["shard-place-c4c84a54", "The Golden Star! It shines like a little sun."])
+	_queue_line(["call-site-cdcb319a", "Water always finds its way downhill. The path to Tallybrook Falls is awake!"])
+	if is_instance_valid(island):
+		island.refresh_portals()
+		if is_instance_valid(island.honey):
+			island.honey.cheer(2.0)
+	_refresh_status()
 
 
 func _set_hub_active(active: bool) -> void:
@@ -777,7 +893,9 @@ func _discover(id: String) -> void:
 
 func _update_prompt() -> void:
 	var message := ""
-	if island.id == "meadow" and is_instance_valid(opening) and not progress.opening_ready():
+	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
+		message = "✦  Plant the golden star at the Star Tree"
+	elif island.id == "meadow" and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
 			var count := progress.sunbeam_count()
 			if count == 0 and not opening.rescue_ready:
@@ -860,6 +978,8 @@ func _refresh_status() -> void:
 	elif island.id == "meadow":
 		if not progress.opening_ready():
 			goal = "%s  •  %d / 3 sunbeams" % [opening.objective_text() if is_instance_valid(opening) else "Wake the Star Tree", progress.sunbeam_count()]
+		elif progress.story.get("star-shard", false) and not progress.story.get("star-planted", false):
+			goal = "Plant the golden star at the Star Tree"
 		elif not progress.ended:
 			goal = "The first branch is awake! Find the Grove Arch"
 		else:
@@ -899,6 +1019,10 @@ func _ground_at(x: float, z: float) -> float:
 
 
 func _on_rescue_cleared() -> void:
+	if is_instance_valid(mossy_creature):
+		mossy_creature.react("celebrate", 2.4)
+		mossy_creature.set_mood(StorybookCreature.Mood.HAPPY)
+	_send_mossy_home()
 	puff_target.collision_layer = 2
 	honey_sneeze = 0.7
 	if is_instance_valid(island) and is_instance_valid(island.honey):
