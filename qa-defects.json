@@ -97,16 +97,16 @@
     },
     {
       "id": "QA-008",
-      "severity": "P2",
+      "severity": "P3",
       "area": "visual/art",
-      "title": "Grey slab cluster floats above the Tallybrook Falls horizon",
+      "title": "Stacked rock formation at the falls rim reads as floating plates at distance",
       "repro": "Travel to falls and look east from the arch (10-falls-arrival.png)",
-      "expected": "Rock or cliff geometry sits on the ground",
-      "actual": "Six or more flat grey plates hover in mid air",
-      "root_cause": "Comes from the imported falls scenery model; not diagnosed further this pass",
+      "expected": "Distant rock formations read as grounded cliffs",
+      "actual": "The stepped plates have visible gaps and no contact shadow, so they look like they hover above the horizon",
+      "root_cause": "Comes from the imported falls scenery art. Hiding Mesh, Mesh3, Mesh4, Mesh5 and the sky meshes one at a time did not remove it, so it is baked into the walkable terrain silhouette or a static mesh that cannot be toggled without deleting terrain",
       "fix": null,
       "status": "open",
-      "evidence": "godot/build/qa/tour_ext/10-falls-arrival.png (2x crop inspected)"
+      "evidence": "build/qa/falls_probe/ (baseline plus six hidden-node variants); godot/build/qa/tour_ext/10-falls-arrival.png 2x crop"
     },
     {
       "id": "QA-009",

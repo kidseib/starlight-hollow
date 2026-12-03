@@ -117,9 +117,11 @@ crops. Three defects were fixed this pass; before/after pairs live in
 
 Still open and unfixed, recorded honestly:
 
-- A cluster of grey slabs floats above the horizon on the Tallybrook Falls
-  approach. It comes from the imported falls scenery model and needs an art
-  fix, not a code fix.
+- A stacked rock formation at the Tallybrook Falls rim reads as floating
+  plates at distance. Hiding `Mesh`, `Mesh3`, `Mesh4`, `Mesh5` and the sky
+  meshes one at a time did not remove it, so it is baked into the imported
+  terrain silhouette rather than a toggleable prop. This is art polish, not a
+  blocker.
 - Two meadow path lanterns sit close to the spawn sightline; the meadow uses a
   different generator from the islands and was not changed this pass.
 - The Lantern Hollow HUD reads `Lantern Hollow • Lantern Hollow` because the
@@ -175,7 +177,7 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-005 | P2 | Codex could not be closed with Esc | Fixed |
 | QA-006 | P3 | Console screenshot lied in headless | Fixed |
 | QA-007 | P2 | Screenshot harness captured stale frames | Fixed (tooling) |
-| QA-008 | P2 | Floating grey slabs, Tallybrook Falls | Open |
+| QA-008 | P3 | Stacked rock plates read as floating, falls rim | Open |
 | QA-009 | P3 | Meadow lanterns near the spawn sightline | Open |
 | QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Open |
 | QA-011 | P2 | Washed-out horizon band on all islands | Open |
@@ -194,6 +196,7 @@ Machine-readable tracker: `qa-defects.json`.
 
 ## 12. Next production action
 
-Fix QA-008 by rebuilding or re-authoring the falls scenery model so the slab
-cluster sits on the ground, then start Alpha 8.3 foundational art and world
-design as described in `ALPHA8_PROGRESS.md`.
+Start Alpha 8.3 foundational art and world design as described in
+`ALPHA8_PROGRESS.md`, beginning with the horizon and terrain-rim treatment that
+also covers QA-008 and QA-011, then bake the prop-placement rules from QA-001
+and QA-002 into the generators.

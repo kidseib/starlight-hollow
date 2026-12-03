@@ -208,7 +208,9 @@ machine-readable tracker is `qa-defects.json`.
 
 **Still open**
 
-- QA-008 Floating grey slab cluster at Tallybrook Falls (imported scenery art).
+- QA-008 Stacked rock plates at the falls rim read as floating at distance
+  (baked into the imported terrain; hiding the candidate meshes did not remove
+  it, so it belongs to the Alpha 8.3 terrain-rim work).
 - QA-009 Two meadow path lanterns in the spawn sightline.
 - QA-010 `Lantern Hollow • Lantern Hollow` duplicate chapter title.
 - QA-011 Washed horizon band on every island.
@@ -218,9 +220,8 @@ test, no child playtest. All frame times come from llvmpipe software rendering.
 
 ## Next production action
 
-1. Fix QA-008: rebuild or re-author the falls scenery model so the slab cluster
-   sits on the ground, then re-run `qa_visual_tour.gd` and compare
-   `10-falls-arrival.png`.
-2. Begin Alpha 8.3 foundational art and world design: terrain and path language
-   per island, a horizon treatment that keeps the palette (QA-011), and the
-   prop-placement rules learned from QA-001/QA-002 baked into the generators.
+1. Begin Alpha 8.3 foundational art and world design: terrain and path language
+   per island, a horizon and terrain-rim treatment that keeps the palette and
+   fixes QA-008 and QA-011, and the prop-placement rules learned from QA-001 and
+   QA-002 baked into the generators. Re-run `qa_visual_tour.gd` and compare the
+   `10-*-arrival` captures after each change.
