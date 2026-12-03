@@ -946,7 +946,7 @@ func _begin_ending() -> void:
 
 func _add_ending_bloom() -> void:
 	ending_bloom = Node3D.new()
-	ending_bloom.position = Vector3(0, 0, 4)
+	ending_bloom.position = Vector3(0, 0, 5.4)
 	add_child(ending_bloom)
 	meadow_extras.append(ending_bloom)
 	var beam := StandardMaterial3D.new()

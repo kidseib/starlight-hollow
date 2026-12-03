@@ -44,8 +44,10 @@ func _run() -> void:
 		await _capture(id)
 	game.progress.ended = true
 	game._travel("meadow")
+	game._begin_ending()
+	game._refresh_status()
 	await _frames(24)
-	_explorer_to(Vector3(0, 0, 13), Vector3(0, 3.0, 4))
+	_explorer_to(Vector3(0, 0, 18), Vector3(0, 3.0, 5.4))
 	await _frames(5)
 	await _capture("ending-tree")
 	game._travel("grove")
