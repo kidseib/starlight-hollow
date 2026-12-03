@@ -149,7 +149,7 @@ uniform vec3 grass_b : source_color = vec3(0.35, 0.53, 0.34);
 uniform vec3 grass_c : source_color = vec3(0.68, 0.78, 0.52);
 uniform float brightness : hint_range(0.7, 1.15) = 1.0;
 uniform sampler2D detail_tex : source_color, filter_linear_mipmap, repeat_enable;
-uniform float detail_strength = 0.06;
+uniform float detail_strength = 0.085;
 varying vec3 color_at_vertex;
 varying vec3 color_at_world;
 void vertex() {

@@ -39,8 +39,9 @@ static func build(parent: Node3D, definition: Dictionary, ground: Callable) -> v
 	if mesh == null:
 		return
 	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.roughness = 1.0
 	material.metallic_specular = 0.0
@@ -59,8 +60,8 @@ static func _ribbon(routes: Array[Array], ground: Callable) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var quads := 0
-	var earth := Color("#a17c50")
-	var earth_dark := Color("#8a6842")
+	var earth := Color("#8f6c45")
+	var earth_dark := Color("#7d5d3a")
 	for route: Array in routes:
 		var from: Vector2 = route[0]
 		var to: Vector2 = route[1]

@@ -105,13 +105,13 @@ func _build_grass() -> void:
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.use_colors = true
 	multi.mesh = mesh
-	multi.instance_count = 6000
+	multi.instance_count = 16000
 	var placed := 0
-	for i in 6000:
+	for i in 16000:
 		var at := _spot(42.0, 2.2)
 		if at == Vector3(INF, INF, INF):
 			continue
-		var scale := rng.randf_range(0.5, 1.05)
+		var scale := rng.randf_range(0.26, 0.52)
 		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale, scale)), at))
 		multi.set_instance_color(placed, Color("#7fa66a").lerp(Color("#c6dfaa"), rng.randf()))
 		placed += 1
