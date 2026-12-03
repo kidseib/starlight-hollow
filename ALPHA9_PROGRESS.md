@@ -173,3 +173,80 @@ keyboard/mouse and rendering enabled during capture windows. Scenario B passed
 checks printed before the software-rendering timeout. The final frame sample
 and capture remain open, along with final-revision B. The Windows x64 build is
 available as a [GitHub Actions preview](https://github.com/kidseib/starlight-hollow/actions/runs/47186149469/artifacts/15766496241).
+
+## Alpha 9.1 completion pass (3 December 2026)
+
+This pass finished the presentation work Codex's checkpoint left open, then ran the
+full gate from the brief. No working system was rebuilt and no Alpha 8 content was
+restored.
+
+### Art and feel
+
+- **HUD glyphs.** `godot/assets/fonts/DejaVuSans.ttf` (Bitstream Vera licence,
+  credited in `godot/ASSET_CREDITS.md`) is now the fallback face for the HUD, so
+  hearts, stars, arrows and control hints draw instead of tofu boxes.
+- **Stations.** The floating triangle prism is gone. `lesson_station.gd` builds a
+  timber booth with a hanging lantern, garland, moss ring and stepping stones,
+  and keeps the approach corridor and aim ray clear.
+- **Star Tree.** Three bark limbs with layered leaf boughs replace the glowing
+  boulder clusters. The restored state adds foliage, warms the bough material,
+  raises a golden star (depth-test off so the crown cannot swallow it) with a
+  halo, opens a soft shaft of light and fires a ring of rising motes. The boughs
+  unfurl one after another, or appear at once in reduced-motion mode.
+- **Meadow village.** Welcome gate, signpost, split-rail fences, barrels, a
+  beehive nook, a woodpile and a bench dress the spawn path.
+- **Grove clearing.** A terrain-following moss carpet with a soft edge and
+  several hundred three-blade tufts covers the bare dirt fan, held off the
+  trail, the arch corridor and the letter spots. The arch gains timber plinths,
+  ivy, hanging lanterns, bunting and a moss crown. The three rescues sit in a
+  vine bower, a log den and a mushroom ring, all non-solid so the answer ray and
+  walk routes stay clear.
+- **Honey.** Pivoted wing roots with a second under-wing lobe and translucent
+  membrane replace two flat white ovals, and brows now carry curious, happy and
+  worried expressions. Flap, hover bob and expression are unchanged elsewhere.
+- **Characters and voice.** The Grove Guardian wears a bark cloak and leaf
+  collar and faces the arrival path. It speaks the Grove intro in person once
+  per save; the zone intro no longer plays the same clip from empty air first.
+- **Imported dressing.** The translucent `pocket-static*` shell baked into
+  `grove-puzzles.glb` is hidden; it used to project as a hard-edged green wedge
+  over most of the Grove view.
+
+### Gate
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Fresh-save Meadow → Grove → Meadow → Falls with ordinary input, no overrides | **PASS** | `qa_playthrough_a`: 23 checks, 0 failures |
+| First meaningful interaction understandable inside 60 s | **PASS (automated)** | Route A reaches the first sunbeam from the title with the on-screen prompt; no human timing test |
+| At least five distinct purposeful interactions | **PASS** | Zap, Leafwhisk, jump-catch, treadle, spring landing, word placement, arch travel, star planting |
+| Three expressive, recognisable characters | **PASS** | Honey (wings, brows, emotes), Mossy Puff, Grove Guardian (cloak, staff, moods) in the fresh captures |
+| Three mechanically distinct Letterling rescues | **PASS** | Vines/Leafwhisk, log/treadle, mushroom/spring; `qa_visual_grove` 13 checks, 0 failures |
+| Two functional optional discoveries | **PASS** | Route B inspects every curio and secret: 70 checks, 0 failures |
+| Contextual spoken guidance for required objectives | **PASS (structural)** | Recorded lines fire from the owning quest step and the Guardian; no human listening |
+| Intentional environments and readable landmarks | **PASS with carried cosmetic notes** | Arch, Star Tree, booths and glade read in the fresh captures; inherited terrain bands remain |
+| Visible Star Tree restoration and staged celebration | **PASS** | Route A checks the planted Seed; restored star, halo, light shaft and bough unfurl in `a91-08-star-restored.png` |
+| Music, narration and interaction sounds | **PASS (structural)** | `music_smoke`, `voice_library`, `narration` and `narration_lifecycle` inside the suite |
+| Save and reload across major story beats | **PASS** | Route C: 73 checks, 0 failures, including save, reload and reset |
+| Full regression, campaign and graphical A/B/C | **PASS** | Suite 25/25 scripts; A 23/23, B 70/70, C 73/73 |
+| No known reproducible crash, data loss, blocker or major 9.1 defect | **PASS** | `qa-defects.json`: no open P0/P1/P2 gameplay defect; QA-011 carried as cosmetic |
+| Fresh inspected screenshots and successful Windows export | **PASS** | `build/qa/a91h/` captures inspected; Windows x64 export and embedded-pack smoke below |
+
+### Evidence
+
+- `tools/qa/run_suite.sh`: 25 scripts, `SUITE PASSED`.
+- `qa_playthrough_a`: 23 checks, 0 failures, 266 s.
+- `qa_playthrough_b`: 70 checks, 0 failures, 31 s.
+- `qa_playthrough_c`: 73 checks, 0 failures, 393 s.
+- `qa_visual_grove`: 13 checks, 0 failures, 110 s.
+- `qa_alpha91_shots`: title, cinematic, Meadow opening/path, Star Tree before,
+  restored star, Grove arrival, Guardian and rescue captures; reviewed by eye.
+- Windows x64: `StarlightHollow.exe` exported with the embedded pack and its
+  `adventure_smoke.gd` run mounted from the executable.
+
+### Carried and open
+
+- QA-011 (washed horizon band) is cosmetic, inherited from the island mesh, and
+  carried into 9.2; QA-008/009/010/020 are P3 cosmetic notes.
+- No child playtest, no human listening, no gamepad, no Windows hardware; the
+  20–30 minute pacing target is unmeasured.
+- The Grove glade curtain is solid until the word completes; the route walker
+  needed a held sidestep to round it, which is also how a player would pass it.

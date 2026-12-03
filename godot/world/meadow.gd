@@ -72,6 +72,9 @@ var star_target: ZapTarget
 var star_planted := false
 var tree_unfold := 0.0
 var restore_canopy: Node3D
+var restore_shaft: MeshInstance3D
+var bough_mats: Array[StandardMaterial3D] = []
+var bough_colors: Array[Color] = []
 var star_flying := false
 
 
@@ -807,14 +810,40 @@ func _plant_star() -> void:
 		star_target.collision_mask = 0
 	if is_instance_valid(sound):
 		sound.effect("place")
+		sound.effect("restore")
 	tree_unfold = 0.0
 	if is_instance_valid(restore_canopy):
 		restore_canopy.scale = Vector3.ONE * 0.01
 		restore_canopy.visible = true
-	for branch in tree_branches:
+	# Stagger the three boughs so the tree visibly wakes bough by bough, then
+	# send a ring of light motes up through the crown.
+	var calm := is_instance_valid(explorer) and explorer.reduced_motion
+	for i in tree_branches.size():
+		var branch: MeshInstance3D = tree_branches[i]
 		branch.visible = true
+		if calm:
+			continue
+		branch.scale = Vector3(0.30, 0.22, 0.30)
+		var grow := create_tween()
+		grow.tween_interval(0.22 * i)
+		grow.tween_property(branch, "scale", Vector3(1.45, 0.92, 1.20), 0.62).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_add_restore_motes(calm)
 	if is_instance_valid(tree_top_star):
 		tree_top_star.visible = true
+		tree_top_star.scale = Vector3.ONE * 0.2
+		var bloom := create_tween()
+		bloom.tween_interval(0.7)
+		bloom.tween_property(tree_top_star, "scale", Vector3(1.0, 1.3, 1.0), 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if is_instance_valid(restore_shaft):
+		restore_shaft.visible = true
+		restore_shaft.scale = Vector3(0.4, 0.02, 0.4)
+	for i in bough_mats.size():
+		bough_mats[i].emission_enabled = true
+		bough_mats[i].emission = Color("#ffe6a0")
+		bough_mats[i].emission_energy_multiplier = 0.30
+		bough_mats[i].albedo_color = Color("#b9d98f")
+		var rise := create_tween()
+		rise.tween_property(restore_shaft, "scale", Vector3.ONE, 1.2).set_trans(Tween.TRANS_SINE)
 	tree_light.light_energy = 4.0
 	_celebrate(tree_crown)
 	_fly_star_home()
@@ -827,6 +856,38 @@ func _plant_star() -> void:
 		if is_instance_valid(island.honey):
 			island.honey.cheer(2.0)
 	_refresh_status()
+
+
+func _add_restore_motes(calm: bool) -> void:
+	if calm:
+		return
+	var motes := CPUParticles3D.new()
+	motes.amount = 54
+	motes.lifetime = 2.4
+	motes.one_shot = true
+	motes.explosiveness = 0.86
+	motes.local_coords = false
+	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	motes.emission_sphere_radius = 3.2
+	motes.direction = Vector3.UP
+	motes.spread = 28.0
+	motes.initial_velocity_min = 0.7
+	motes.initial_velocity_max = 2.1
+	motes.gravity = Vector3(0, 0.45, 0)
+	motes.scale_amount_min = 0.4
+	motes.scale_amount_max = 1.1
+	motes.color = Color("#ffe7a8")
+	var mote := SphereMesh.new()
+	mote.radius = 0.045
+	mote.height = 0.09
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#fff1bd"), 1.6)
+	motes.mesh = mote
+	add_child(motes)
+	motes.global_position = Vector3(0, 5.2, 4.0)
+	motes.emitting = true
+	motes.finished.connect(motes.queue_free)
 
 
 func _set_hub_active(active: bool) -> void:
@@ -1105,6 +1166,24 @@ func _add_grove_trail(portal: Vector3) -> void:
 	grove_trail.visible = false
 
 
+func _limb(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface: Material) -> void:
+	var span := to - from
+	if span.length() < 0.01:
+		return
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius * 0.35
+	mesh.bottom_radius = radius
+	mesh.height = span.length()
+	mesh.radial_segments = 8
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.material_override = surface
+	parent.add_child(node)
+	node.position = (from + to) * 0.5
+	node.look_at_from_position(node.position, to, Vector3.UP if absf(span.normalized().y) < 0.98 else Vector3.FORWARD)
+	node.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+
+
 func _add_tree_sockets() -> void:
 	sockets = Node3D.new()
 	add_child(sockets)
@@ -1139,14 +1218,69 @@ func _add_tree_crown() -> void:
 		var at := Vector3(cos(angle) * ring, -1.6 + tilt * 3.4, sin(angle) * ring)
 		var star := Scenery.orb(crown, 0.075 + float(i % 3) * 0.025, at, glow if i % 3 else soft)
 		star.scale.y = 1.4
-	var branch_material := [Scenery.material(Color("#ffc94f"), 2.4), Scenery.material(Color("#ffd98b"), 2.4), Scenery.material(Color("#bfe6ff"), 2.4)]
-	var branch_spots := [Vector3(0.0, -2.15, 3.25), Vector3(-2.85, -1.65, 1.35), Vector3(2.85, -1.15, 1.75)]
+	# Three leafy boughs instead of three big glowing spheres: the old orbs read
+	# as pale boulders sitting on the trunk. The bark limbs are new geometry; the
+	# leaf clusters are what `tree_branches` hides and shows as sunbeams return.
+	var bark := Scenery.material(Color("#6d4a33"))
+	bough_mats = [Scenery.material(Color("#4f8f5e"), 0.06), Scenery.material(Color("#5ea268"), 0.06), Scenery.material(Color("#77b677"), 0.06)]
+	for mat in bough_mats:
+		bough_colors.append(mat.albedo_color)
+	var branch_spots := [Vector3(0.0, -2.25, 3.25), Vector3(-2.85, -1.65, 1.35), Vector3(2.85, -1.15, 1.75)]
 	for i in 3:
-		var branch := Scenery.orb(crown, 0.52, branch_spots[i], branch_material[i])
-		branch.scale = Vector3(1.0, 1.55, 1.0)
-		tree_branches.append(branch)
-	tree_top_star = Scenery.orb(crown, 0.62, Vector3(0, 3.55, 0.8), branch_material[0])
-	tree_top_star.scale = Vector3(1.0, 1.6, 1.0)
+		var spot: Vector3 = branch_spots[i]
+		_limb(crown, Vector3(0, -2.9, 0.1), spot, 0.15, bark)
+		var cluster := Scenery.orb(crown, 0.62, spot, bough_mats[i])
+		cluster.scale = Vector3(1.45, 0.92, 1.20)
+		cluster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tree_branches.append(cluster)
+		for j in 5:
+			var angle := TAU * j / 5.0 + i * 0.8
+			var puff := Scenery.orb(crown, 0.30, spot + Vector3(cos(angle) * 0.66, 0.24 + sin(j * 2.1) * 0.14, sin(angle) * 0.52), bough_mats[(i + j) % 3])
+			puff.scale = Vector3(1.2, 0.82, 1.05)
+			puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The restored star rides above the crown so the change of state is readable
+	# from the path, not buried inside the foliage.
+	var star_mat := Scenery.material(Color("#ffd45e"), 1.9)
+	# The crown is deep; without this the restored star hides inside the leaves.
+	star_mat.no_depth_test = true
+	star_mat.render_priority = 3
+	tree_top_star = Scenery.orb(crown, 0.78, Vector3(0, 6.6, 3.2), star_mat)
+	tree_top_star.scale = Vector3(1.0, 1.3, 1.0)
+	var halo := TorusMesh.new()
+	halo.inner_radius = 0.72
+	halo.outer_radius = 0.86
+	halo.rings = 18
+	halo.ring_segments = 6
+	var halo_mat := Scenery.material(Color("#fff0b8"), 0.8)
+	halo_mat.no_depth_test = true
+	halo_mat.render_priority = 3
+	halo.material = halo_mat
+	var halo_mesh := MeshInstance3D.new()
+	halo_mesh.mesh = halo
+	halo_mesh.name = "StarHalo"
+	halo_mesh.rotation_degrees.x = 78.0
+	halo_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tree_top_star.add_child(halo_mesh)
+	# A soft shaft of light only present after the Seed is planted.
+	var shaft_mesh := CylinderMesh.new()
+	shaft_mesh.top_radius = 0.10
+	shaft_mesh.bottom_radius = 1.65
+	shaft_mesh.height = 7.5
+	shaft_mesh.radial_segments = 14
+	var shaft_mat := StandardMaterial3D.new()
+	shaft_mat.albedo_color = Color(1.0, 0.93, 0.66, 0.16)
+	shaft_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shaft_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shaft_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	shaft_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	shaft_mesh.material = shaft_mat
+	restore_shaft = MeshInstance3D.new()
+	restore_shaft.name = "RestoreShaft"
+	restore_shaft.mesh = shaft_mesh
+	restore_shaft.position = Vector3(0, 8.0, 0)
+	restore_shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	restore_shaft.visible = false
+	crown.add_child(restore_shaft)
 	# Foliage that only exists once the golden star is planted, so the tree is
 	# visibly fuller afterwards instead of only brighter.
 	restore_canopy = Node3D.new()
@@ -1182,6 +1316,14 @@ func _update_tree() -> void:
 		tree_light.light_energy = 0.0
 	if is_instance_valid(restore_canopy):
 		restore_canopy.visible = restored
+	if is_instance_valid(restore_shaft):
+		restore_shaft.visible = restored and island.id == "meadow"
+	for i in bough_mats.size():
+		var mat := bough_mats[i]
+		mat.emission_enabled = restored
+		mat.emission = Color("#ffe6a0")
+		mat.emission_energy_multiplier = 0.30 if restored else 0.0
+		mat.albedo_color = Color("#b9d98f") if restored else bough_colors[i]
 	if is_instance_valid(grove_trail):
 		grove_trail.visible = island.id == "meadow" and progress.opening_ready()
 	if is_instance_valid(festival_lights):
@@ -1267,6 +1409,10 @@ func _next_chapter_line() -> Array:
 
 func _story_intro() -> bool:
 	if island.id == "meadow":
+		return false
+	# The Grove Guardian owns its own greeting, spoken in person beside the Sun
+	# Arch, so the zone intro must not play the same clip from empty air first.
+	if island.id == "grove":
 		return false
 	var line: Array = island.definition.get("story", {}).get("intro", [])
 	if line.is_empty() or progress.story.has(line[0]):

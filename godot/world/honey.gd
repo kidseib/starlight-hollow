@@ -13,6 +13,12 @@ var cooldown := 0.0
 var heart_time := 0.0
 var wing_left: MeshInstance3D
 var wing_right: MeshInstance3D
+var wing_left_root: Node3D
+var wing_right_root: Node3D
+var wing_left_lower: MeshInstance3D
+var wing_right_lower: MeshInstance3D
+var brow_left: MeshInstance3D
+var brow_right: MeshInstance3D
 var antenna_left: MeshInstance3D
 var antenna_right: MeshInstance3D
 var body: MeshInstance3D
@@ -99,16 +105,37 @@ func _ready() -> void:
 			var leg := Scenery.column(self, 0.024, 0.24, Vector3(0.22 * side, -0.24, 0.22 - row * 0.22), dark, 6)
 			leg.rotation_degrees.z = 24.0 * side
 	for side in [-1.0, 1.0]:
-		var wing := Scenery.orb(self, 0.25, Vector3(0.33 * side, 0.25, -0.04), glass)
-		wing.scale = Vector3(1.0, 0.14, 0.55)
-		wing.rotation_degrees.z = -24.0 * side
+		# Wings live on a pivot so the whole wing sweeps, with a second smaller
+		# lobe and painted veins instead of one flat oval per side.
+		var root := Node3D.new()
+		add_child(root)
+		root.position = Vector3(0.30 * side, 0.24, -0.03)
+		var wing_mat := StandardMaterial3D.new()
+		wing_mat.albedo_color = Color(0.90, 0.96, 1.0, 0.62)
+		wing_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		wing_mat.roughness = 0.35
+		wing_mat.metallic_specular = 0.6
+		wing_mat.emission_enabled = true
+		wing_mat.emission = Color("#d9ecff")
+		wing_mat.emission_energy_multiplier = 0.25
+		wing_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var wing := Scenery.orb(root, 0.35, Vector3(0.22 * side, 0.07, 0.0), wing_mat)
+		wing.scale = Vector3(1.25, 0.10, 0.60)
+		wing.rotation_degrees.z = -20.0 * side
+		var lower := Scenery.orb(root, 0.24, Vector3(0.15 * side, -0.10, 0.05), wing_mat)
+		lower.scale = Vector3(1.05, 0.09, 0.52)
+		lower.rotation_degrees.z = -34.0 * side
 		if side < 0:
 			wing_left = wing
+			wing_left_root = root
+			wing_left_lower = lower
 		else:
 			wing_right = wing
-		for vein in 3:
-			var line := Scenery.column(self, 0.009, 0.21, Vector3(0.30 * side, 0.25, -0.04 + (vein - 1) * 0.055), white, 4)
-			line.rotation_degrees.z = (-24.0 + 8.0 * (vein - 1)) * side
+			wing_right_root = root
+			wing_right_lower = lower
+	# Brows sit above the eyes and carry the expression at a distance.
+	brow_left = Scenery.box(self, Vector3(0.14, 0.028, 0.03), Vector3(-0.10, 0.36, 0.63), dark)
+	brow_right = Scenery.box(self, Vector3(0.14, 0.028, 0.03), Vector3(0.10, 0.36, 0.63), dark)
 	var stinger := Scenery.column(self, 0.075, 0.20, Vector3(0, -0.02, -0.43), amber, 6)
 	stinger.rotation_degrees.x = 90.0
 	heart = Node3D.new()
@@ -324,10 +351,33 @@ func _process(delta: float) -> void:
 		flap += 11.0
 	elif emote == "sad":
 		flap -= 7.0
-	if is_instance_valid(wing_left):
-		wing_left.rotation.z = -0.42 + sin(time * flap) * (0.45 + mood * 0.12)
-	if is_instance_valid(wing_right):
-		wing_right.rotation.z = 0.42 - sin(time * flap) * (0.45 + mood * 0.12)
+	var beat := sin(time * flap) * (0.45 + mood * 0.12)
+	if is_instance_valid(wing_left_root):
+		wing_left_root.rotation.z = -0.30 + beat
+		wing_left_root.rotation.y = 0.10 + sin(time * flap * 0.5) * 0.05
+	if is_instance_valid(wing_right_root):
+		wing_right_root.rotation.z = 0.30 - beat
+		wing_right_root.rotation.y = -0.10 - sin(time * flap * 0.5) * 0.05
+	if is_instance_valid(wing_left_lower):
+		wing_left_lower.rotation.z = -0.34 + beat * 0.55
+	if is_instance_valid(wing_right_lower):
+		wing_right_lower.rotation.z = 0.34 - beat * 0.55
+	if is_instance_valid(brow_left) and is_instance_valid(brow_right):
+		var lift := 0.0
+		var tilt := 0.0
+		match emote:
+			"curious":
+				lift = 0.045
+				tilt = 0.10
+			"excited", "celebrate":
+				lift = 0.055
+			"sad":
+				lift = -0.030
+				tilt = -0.22
+		brow_left.position.y = 0.36 + lift
+		brow_right.position.y = 0.36 + lift
+		brow_left.rotation.z = tilt
+		brow_right.rotation.z = -tilt
 	if is_instance_valid(antenna_left):
 		antenna_left.rotation.z = 0.24 + sin(time * 3.1) * 0.16
 	if is_instance_valid(antenna_right):

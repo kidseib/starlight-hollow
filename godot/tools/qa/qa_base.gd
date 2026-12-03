@@ -296,6 +296,8 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 	var best := 1.0e9
 	var stuck := 0
 	var dodges := 0
+	var dodge_side := KEY_D
+	var same_side := 0
 	_key(KEY_W, true)
 	while t < limit:
 		var flat := target - explorer.global_position
@@ -318,10 +320,15 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 			stuck = 0
 			dodges += 1
 			_key(KEY_W, false)
-			var side := KEY_D if dodges % 2 == 1 else KEY_A
-			_key(side, true)
-			await _frames(14)
-			_key(side, false)
+			# Hold one side for a few attempts before switching: alternating A/D
+			# on every dodge just bounces a walker off the same prop forever.
+			same_side += 1
+			if same_side > 3:
+				same_side = 0
+				dodge_side = KEY_A if dodge_side == KEY_D else KEY_D
+			_key(dodge_side, true)
+			await _frames(26)
+			_key(dodge_side, false)
 			if dodges % 3 == 0:
 				await _jump()
 			_key(KEY_W, true)

@@ -66,6 +66,15 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	display_font = load("res://assets/fonts/Fredoka.ttf")
 	body_font = load("res://assets/fonts/Nunito.ttf")
+	# Fredoka and Nunito carry no pictographs, so every icon in the HUD (star,
+	# sun, heart, arrows, music note) used to render as an empty box. DejaVu
+	# Sans is the silent fallback for those code points only.
+	var symbols := load("res://assets/fonts/DejaVuSans.ttf") as Font
+	if symbols:
+		var glyphs: Array[Font] = [symbols]
+		for font in [display_font, body_font]:
+			if font is FontFile:
+				(font as FontFile).fallbacks = glyphs
 	var ui_theme := Theme.new()
 	ui_theme.default_font = body_font
 	ui_theme.default_font_size = 20

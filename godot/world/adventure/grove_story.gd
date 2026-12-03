@@ -43,11 +43,65 @@ func setup(host_quest: IslandQuest, content: AdventureContent, checkpoint: Adven
 
 
 func _ready() -> void:
+	met_guardian = bool(save.story.get("story-grove-arrive", false))
 	_build_guardian()
+	_dress_arch()
 	_build_rescues()
 	_build_glade()
+	_build_clearing_cover()
 	quest.completed.connect(_on_word_complete)
 	quest.changed.connect(_on_quest_changed)
+
+
+func _dress_arch() -> void:
+	# A plain imported rectangle framed the Sun Arch. The dressing here is all
+	# non-solid: ivy, lanterns, bunting and plinth stones sit outside the walking
+	# corridor and never take the answer ray.
+	var arch := _arch_position()
+	var yaw := float(quest.definition.get("target", {}).get("yaw", 0.0))
+	var frame := Node3D.new()
+	add_child(frame)
+	frame.position = arch
+	frame.rotation.y = yaw
+	var wood := Scenery.material(Color("#6f4c36"))
+	var stone := Scenery.material(Color("#9b9385"))
+	var moss := Scenery.material(Color("#5f9a5b"))
+	var leaf := Scenery.material(Color("#4c8a52"))
+	var gold := Scenery.material(Color("#ffd88f"), 0.9)
+	for side in [-1.0, 1.0]:
+		var plinth := Scenery.column(frame, 0.62, 0.46, Vector3(side * 2.65, 0.23, 0), stone, 9)
+		plinth.scale.z = 0.82
+		Scenery.ring(frame, 0.64, 0.05, Vector3(side * 2.65, 0.46, 0), moss).scale.z = 0.82
+		for i in 4:
+			var angle: float = TAU * float(i) / 4.0 + side
+			Scenery.orb(frame, 0.13, Vector3(side * 2.65 + cos(angle) * 0.44, 0.50, sin(angle) * 0.34), moss).scale.y = 0.5
+		# Ivy climbing the post and spilling over the beam.
+		for i in 5:
+			var climb := Vector3(side * 2.42, 0.6 + i * 0.52, 0.12 + sin(i * 1.3) * 0.10)
+			Scenery.orb(frame, 0.12, climb, leaf if i % 2 else moss).scale = Vector3(1.1, 0.7, 0.5)
+		# Hanging lantern under the beam.
+		Scenery.column(frame, 0.016, 0.52, Vector3(side * 1.35, 3.32, 0), stone, 4)
+		Scenery.orb(frame, 0.16, Vector3(side * 1.35, 3.02, 0), gold)
+		Scenery.ring(frame, 0.19, 0.03, Vector3(side * 1.35, 3.15, 0), stone)
+		var lamp := OmniLight3D.new()
+		lamp.light_color = Color("#ffd79a")
+		lamp.light_energy = 0.45
+		lamp.omni_range = 4.2
+		lamp.position = Vector3(side * 1.35, 3.0, 0)
+		frame.add_child(lamp)
+	for i in 9:
+		var x := -1.9 + i * 0.48
+		var banner := Scenery.box(frame, Vector3(0.30, 0.42, 0.03), Vector3(x, 3.36 - absf(sin(i * 0.7)) * 0.10, 0.16), [moss, gold, leaf][i % 3])
+		banner.rotation.z = sin(i * 1.9) * 0.10
+		Scenery.column(frame, 0.012, 0.18, Vector3(x, 3.58, 0.16), wood, 4)
+	for i in 6:
+		var x := -2.2 + i * 0.88
+		Scenery.orb(frame, 0.16, Vector3(x, 3.74, 0.0), moss).scale = Vector3(1.4, 0.45, 0.8)
+	# Soft stepping stones on the approach so the threshold reads as a doorway.
+	for i in 4:
+		var step := Scenery.column(frame, 0.44 - i * 0.03, 0.06, Vector3(sin(i * 1.4) * 0.30, 0.03, 1.6 + i * 0.72), stone, 7)
+		step.scale.z = 0.62
+		step.rotation.y = i * 0.5
 
 
 func _ground(x: float, z: float) -> float:
@@ -64,15 +118,34 @@ func _arch_position() -> Vector3:
 
 
 func _build_guardian() -> void:
-	var at := _arch_position() + Vector3(-4.4, 0, 1.6)
+	var at := _arch_position() + Vector3(-2.7, 0, 4.4)
 	at.y = _ground(at.x, at.z)
 	guardian = StorybookCreature.new()
 	add_child(guardian)
 	guardian.setup("guardian")
 	guardian.place(at)
-	guardian.rotation.y = PI - 0.35
+	guardian.rotation.y = 0.28
 	guardian.set_mood(StorybookCreature.Mood.SAD)
 	guardian.look_at_node(player if is_instance_valid(player) else null)
+	# A bark cloak and leaf collar separate the mossy body from the grass behind.
+	var cloak := CylinderMesh.new()
+	cloak.top_radius = 0.34
+	cloak.bottom_radius = 0.72
+	cloak.height = 1.15
+	cloak.radial_segments = 12
+	cloak.material = Scenery.material(Color("#6b4a33"))
+	var cloak_mesh := MeshInstance3D.new()
+	cloak_mesh.name = "GuardianCloak"
+	cloak_mesh.mesh = cloak
+	cloak_mesh.position = Vector3(0, 0.72, 0)
+	cloak_mesh.scale = Vector3(1.0, 1.0, 0.82)
+	cloak_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	guardian.add_child(cloak_mesh)
+	for i in 9:
+		var angle := TAU * float(i) / 9.0
+		var leaf := Scenery.orb(guardian, 0.15, Vector3(cos(angle) * 0.46, 1.28, sin(angle) * 0.40), Scenery.material(Color("#4f8a4a")))
+		leaf.scale = Vector3(1.2, 0.55, 0.9)
+	Scenery.orb(guardian, 0.19, Vector3(0, 1.34, 0.30), Scenery.material(Color("#ffd88f"), 0.8))
 	# Staff of twisted wood with a sleepy lantern, so the silhouette reads as a guardian.
 	var staff := Node3D.new()
 	add_child(staff)
@@ -116,6 +189,7 @@ func _build_rescues() -> void:
 			_build_prop(id, entry)
 		elif entry.placed:
 			creature.place(_socket_position(id))
+		_build_rescue_alcove(id, entry)
 		entries[id] = entry
 
 
@@ -168,6 +242,230 @@ func _build_prop(id: String, entry: Dictionary) -> void:
 			for j in 4:
 				var spot := Scenery.orb(cap, 0.13, Vector3(cos(j * 1.9) * 0.52, 0.86, sin(j * 1.9) * 0.52), Scenery.material(Color("#ffe9d0")))
 				spot.scale = Vector3(1.0, 0.25, 1.0)
+
+
+func _build_rescue_alcove(id: String, entry: Dictionary) -> void:
+	# Each Letterling waits in its own little place instead of on bare ground:
+	# a vine bower, a fallen-log den and a mushroom ring. All of it is decor; no
+	# solid is added near the rescue so the answer ray and the walk line stay
+	# exactly as the quest tests expect.
+	var spot: Vector3 = entry.spot
+	var away := spot - _arch_position()
+	away.y = 0.0
+	away = away.normalized() if away.length() > 0.1 else Vector3(0, 0, -1)
+	var side := away.cross(Vector3.UP).normalized()
+	var back := spot + away * 2.5
+	back.y = _ground(back.x, back.z)
+	var wood := Scenery.material(Color("#6a4936"))
+	var bark := Scenery.material(Color("#4f3627"))
+	var leaf := Scenery.material(Color("#4d8b53"))
+	var moss := Scenery.material(Color("#619a58"))
+	var cream := Scenery.material(Color("#f2e2c2"))
+	var red := Scenery.material(Color("#d2705c"))
+	var glow := Scenery.material(Color("#ffe0a0"), 0.9)
+	var base := Node3D.new()
+	add_child(base)
+	base.position = back
+	base.rotation.y = atan2(away.x, away.z)
+	match entry.kind:
+		"vines":
+			# A timber bower with a curtain of ivy above the sleepy letter.
+			for dir in [-1.0, 1.0]:
+				Scenery.column(base, 0.10, 2.9, Vector3(dir * 1.95, 1.45, 0), wood, 7)
+				Scenery.orb(base, 0.13, Vector3(dir * 1.95, 2.92, 0), bark)
+			Scenery.box(base, Vector3(4.15, 0.16, 0.20), Vector3(0, 2.86, 0), wood)
+			for i in 11:
+				var x := -1.85 + i * 0.37
+				var drop := 0.55 + sin(i * 1.7) * 0.34
+				Scenery.column(base, 0.026, drop, Vector3(x, 2.76 - drop * 0.5, 0.0), leaf, 5)
+				Scenery.orb(base, 0.10 + (i % 2) * 0.04, Vector3(x, 2.76 - drop, 0.04), leaf).scale = Vector3(0.8, 1.25, 0.6)
+			for i in 3:
+				Scenery.orb(base, 0.22, Vector3(-1.5 + i * 1.5, 2.95, -0.1), moss).scale = Vector3(1.6, 0.55, 0.9)
+		"log":
+			# A mossy fallen trunk with a shelf of mushrooms beside the den.
+			for i in 3:
+				var left := Scenery.column(base, 0.46 - i * 0.06, 3.6, Vector3(-0.2, 0.44 + i * 0.42, i * 0.16), bark, 9)
+				left.rotation.z = PI * 0.5
+				left.rotation.y = 0.18 * i
+				Scenery.orb(base, 0.36, Vector3(-1.82, 0.46 + i * 0.42, i * 0.16), wood).scale = Vector3(0.55, 1.0, 1.0)
+			for i in 4:
+				var cap := Scenery.orb(base, 0.16, Vector3(-1.2 + i * 0.62, 1.08, -0.42), red)
+				cap.scale = Vector3(1.0, 0.42, 1.0)
+				Scenery.column(base, 0.055, 0.22, Vector3(-1.2 + i * 0.62, 0.96, -0.42), cream, 6)
+			for i in 6:
+				Scenery.orb(base, 0.18, Vector3(-1.4 + i * 0.5, 1.02, 0.10), moss).scale = Vector3(1.4, 0.4, 0.9)
+		"mushroom":
+			# A tall toadstool and a ring of little ones around the sleeping N.
+			Scenery.column(base, 0.30, 2.0, Vector3(0.9, 1.0, 0.2), cream, 9)
+			var cap := Scenery.orb(base, 1.18, Vector3(0.9, 2.02, 0.2), red)
+			cap.scale = Vector3(1.0, 0.52, 1.0)
+			for i in 7:
+				var angle := TAU * i / 7.0
+				Scenery.orb(base, 0.14, Vector3(0.9 + cos(angle) * 0.68, 2.18, 0.2 + sin(angle) * 0.58), cream).scale = Vector3(0.8, 0.35, 0.8)
+			for i in 5:
+				var angle := TAU * i / 5.0 + 0.4
+				var at := Vector3(0.9 + cos(angle) * 2.0, 0.0, 0.2 + sin(angle) * 1.7)
+				at.y = _ground(base.global_position.x + at.x, base.global_position.z + at.z) - base.global_position.y
+				Scenery.column(base, 0.10, 0.40, at + Vector3.UP * 0.20, cream, 6)
+				Scenery.orb(base, 0.30, at + Vector3.UP * 0.42, red).scale = Vector3(1.0, 0.45, 1.0)
+	# A small lantern and moss seat make the space read as somewhere, not anywhere.
+	Scenery.column(base, 0.07, 1.5, Vector3(2.4, 0.75, 0.5) - Vector3.UP * 0.0, wood, 5)
+	Scenery.orb(base, 0.13, Vector3(2.4, 1.56, 0.5), glow)
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffd79a")
+	light.light_energy = 0.4
+	light.omni_range = 3.8
+	light.position = Vector3(2.4, 1.5, 0.5)
+	base.add_child(light)
+	var stone := Scenery.material(Color("#8f8577"))
+	for i in 3:
+		var step := Scenery.column(base, 0.40, 0.07, Vector3(-0.9 + i * 0.9, 0.03, 1.9 + absf(sin(i)) * 0.2), stone, 7)
+		step.scale.z = 0.6
+		step.rotation.y = i * 0.6
+
+
+func _build_clearing_cover() -> void:
+	# The imported grove floor is bare brown earth in the middle of the island,
+	# which made the arrival read as a dirt car park. A terrain-following moss
+	# carpet with a soft edge and a few hundred tufts returns it to a forest
+	# clearing without touching the imported mesh.
+	await get_tree().physics_frame
+	var centre := Vector2(0.0, 22.0)
+	var rings := 10
+	var segments := 30
+	var radius := 23.0
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows: Array[Array] = []
+	for ring in rings + 1:
+		var row: Array[Vector3] = []
+		var t := float(ring) / rings
+		for segment in segments + 1:
+			var angle := TAU * float(segment) / segments
+			var at := centre + Vector2(cos(angle), sin(angle)) * radius * t
+			var y := _ground(at.x, at.y)
+			row.append(Vector3(at.x, y + 0.045, at.y))
+		rows.append(row)
+	var dark := Color("#5d8b4d")
+	var light := Color("#78a95f")
+	for ring in rings:
+		var t := float(ring) / rings
+		var fade := 1.0 - smoothstep(0.55, 1.0, t)
+		for segment in segments:
+			var a: Vector3 = rows[ring][segment]
+			var b: Vector3 = rows[ring][segment + 1]
+			var c: Vector3 = rows[ring + 1][segment]
+			var d: Vector3 = rows[ring + 1][segment + 1]
+			for vertex in [a, b, c, b, d, c]:
+				var point: Vector3 = vertex
+				var tint := dark.lerp(light, 0.5 + 0.5 * sin(point.x * 0.45 + point.z * 0.31))
+				tint.a = 0.78 * fade * (0.86 + 0.14 * sin(point.x * 1.7 + point.z * 2.1))
+				tool.set_color(tint)
+				tool.add_vertex(point)
+	var mesh := tool.commit()
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	material.vertex_color_use_as_albedo = true
+	material.vertex_color_is_srgb = true
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.roughness = 1.0
+	material.metallic_specular = 0.0
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.render_priority = -1
+	var carpet := MeshInstance3D.new()
+	carpet.name = "ClearingMoss"
+	carpet.mesh = mesh
+	carpet.material_override = material
+	carpet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(carpet)
+	# Tufts: one MultiMesh, deterministic, kept off the arch threshold and props.
+	# Three crossed tapered blades per tuft. A prism or a cone reads as a green
+	# crystal at this scale; thin blades read as grass and disappear at distance.
+	var tuft := _blade_tuft()
+	var tuft_mat := StandardMaterial3D.new()
+	tuft_mat.vertex_color_use_as_albedo = true
+	tuft_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	tuft_mat.roughness = 1.0
+	tuft.surface_set_material(0, tuft_mat)
+	var cluster := MultiMesh.new()
+	cluster.transform_format = MultiMesh.TRANSFORM_3D
+	cluster.use_colors = true
+	cluster.mesh = tuft
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261203
+	var placements: Array[Transform3D] = []
+	var colors: Array[Color] = []
+	var arch := _arch_position()
+	var letter_spots: Array[Vector3] = []
+	for key: String in entries:
+		letter_spots.append((entries[key] as Dictionary).spot)
+	var spawn_at := Vector2.ZERO
+	var trail_points: Array[Vector2] = []
+	var spawn_data: Array = quest.definition.get("spawn", [0, 0, 0])
+	spawn_at = Vector2(float(spawn_data[0]), float(spawn_data[2]))
+	for point: Array in quest.definition.get("trails", []):
+		trail_points.append(Vector2(float(point[0]), float(point[1])))
+	for i in 620:
+		if placements.size() >= 420:
+			break
+		var angle := rng.randf() * TAU
+		var distance := sqrt(rng.randf()) * 20.5
+		var x := centre.x + cos(angle) * distance
+		var z := centre.y + sin(angle) * distance
+		if Vector2(x - arch.x, z - arch.z).length() < 3.4:
+			continue
+		var blocked := false
+		for spot in letter_spots:
+			if Vector2(x - spot.x, z - spot.z).length() < 1.8:
+				blocked = true
+				break
+		if not blocked:
+			var here := Vector2(x, z)
+			for trail_point in trail_points:
+				if _segment_distance(here, spawn_at, trail_point) < 1.5:
+					blocked = true
+					break
+		if blocked:
+			continue
+		var y := _ground(x, z)
+		var scale := rng.randf_range(0.7, 1.25)
+		placements.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(scale, scale * rng.randf_range(0.85, 1.35), scale)), Vector3(x, y + 0.01, z)))
+		colors.append(Color("#4e7c3c").lerp(Color("#78a456"), rng.randf()))
+	cluster.instance_count = placements.size()
+	for i in placements.size():
+		cluster.set_instance_transform(i, placements[i])
+		cluster.set_instance_color(i, colors[i])
+	var tufts := MultiMeshInstance3D.new()
+	tufts.name = "ClearingTufts"
+	tufts.multimesh = cluster
+	tufts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(tufts)
+
+
+func _segment_distance(point: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	if ab.length_squared() < 0.0001:
+		return point.distance_to(a)
+	var t := clampf((point - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+	return point.distance_to(a + ab * t)
+
+
+func _blade_tuft() -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for blade in 3:
+		var yaw := TAU * float(blade) / 3.0
+		var side := Vector3(-sin(yaw), 0.0, cos(yaw)) * 0.045
+		var lean := Vector3(cos(yaw), 0.0, sin(yaw)) * 0.055
+		var mid := Vector3(0, 0.20, 0) + lean * 0.6
+		tool.add_vertex(-side)
+		tool.add_vertex(side)
+		tool.add_vertex(mid)
+		tool.add_vertex(-side * 0.8 + Vector3(0, 0.06, 0))
+		tool.add_vertex(side * 0.8 + Vector3(0, 0.06, 0))
+		tool.add_vertex(Vector3(0, 0.34, 0) + lean)
+	tool.generate_normals()
+	return tool.commit()
 
 
 func _rescue(id: String) -> void:
@@ -378,7 +676,10 @@ func _process(delta: float) -> void:
 		if guardian.global_position.distance_to(player.global_position) < 9.0 and not met_guardian:
 			met_guardian = true
 			guardian.set_mood(StorybookCreature.Mood.SAD)
-			narrated.emit(catalog.zones["grove"].get("guardian", ["story-grove-arrive", "Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes."]))
+			guardian.react("greet", 1.6)
+			save.story["story-grove-arrive"] = true
+			save.write()
+			narrated.emit(catalog.zones["grove"].get("story", {}).get("intro", ["story-grove-arrive", "Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes."]))
 	for id: String in entries:
 		var entry: Dictionary = entries[id]
 		var creature: StorybookCreature = entry.creature

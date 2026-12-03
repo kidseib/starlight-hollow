@@ -56,7 +56,9 @@ func _ready() -> void:
 	_plant_trees()
 	_build_star_tree()
 	_build_pond_bridge()
+	_build_welcome_gate()
 	_build_landmarks()
+	_build_village_dressing()
 	# Sky is kept clean; cloud cards read as smudges in this painterly palette.
 	_build_wildlife()
 	_build_lights()
@@ -666,7 +668,7 @@ func _fit_tree_face(tree: Node3D) -> void:
 	if trunk == null:
 		return
 	var bark := trunk.global_transform * trunk.mesh.get_aabb()
-	var at := Vector3(bark.get_center().x, height_at(0, 4) + 2.45, bark.end.z - 0.10)
+	var at := Vector3(bark.get_center().x, height_at(0, 4) + 2.12, bark.end.z - 0.10)
 	var cream := Scenery.material(Color("#ffe4ab"), 0.07)
 	var ink := Scenery.material(Color("#442f36"))
 	var face := Node3D.new()
@@ -812,6 +814,112 @@ func _build_landmarks() -> void:
 		var rock := _add_scene("res://assets/nature/Rock_Moss_1.glb", at, 1.1 + (i % 3) * 0.25, i * 0.9)
 		if rock:
 			_add_rock_collision(rock, 0.7)
+
+
+func _build_village_dressing() -> void:
+	# Meadow as a village, not a field of stations: one arrival gate (built
+	# above), a painted welcome sign, split-rail fences that channel the path,
+	# flower barrels, a beehive nook for Honey and a woodpile. Everything keeps
+	# clear of the walking line, the two lesson clearings and the pond.
+	var wood := Scenery.material(Color("#6f4c36"))
+	var dark := Scenery.material(Color("#4c3326"))
+	var cream := Scenery.material(Color("#f6e6c4"))
+	var amber := Scenery.material(Color("#d99a4e"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.8)
+	var leaf := Scenery.material(Color("#5c9a5e"))
+	var soil := Scenery.material(Color("#5a4130"))
+	var petal_colors := [Scenery.material(Color("#ff9ab5")), Scenery.material(Color("#ffe08a")), Scenery.material(Color("#c9b6ff")), Scenery.material(Color("#ffc38f"))]
+
+	# Painted arrival sign, angled toward the spawn path.
+	var sign := Node3D.new()
+	sign.position = Vector3(4.6, height_at(4.6, 27.4), 27.4)
+	sign.rotation.y = -0.55
+	add_child(sign)
+	for side in [-1.0, 1.0]:
+		Scenery.column(sign, 0.10, 2.15, Vector3(side * 0.82, 1.07, 0), wood, 7)
+		Scenery.orb(sign, 0.12, Vector3(side * 0.82, 2.18, 0), dark)
+	Scenery.box(sign, Vector3(1.98, 0.92, 0.14), Vector3(0, 1.68, 0.02), cream)
+	Scenery.box(sign, Vector3(2.12, 0.10, 0.18), Vector3(0, 2.19, 0.02), wood)
+	Scenery.box(sign, Vector3(2.12, 0.10, 0.18), Vector3(0, 1.17, 0.02), wood)
+	Scenery.orb(sign, 0.24, Vector3(0, 1.74, 0.12), gold).scale = Vector3(1, 1, 0.3)
+	for i in 8:
+		var angle := TAU * i / 8.0
+		Scenery.orb(sign, 0.05, Vector3(cos(angle) * 0.34, 1.74 + sin(angle) * 0.34, 0.12), gold).scale.z = 0.3
+	Scenery.column(sign, 0.03, 0.34, Vector3(0, 2.05, 0.16), dark, 4)
+	Scenery.orb(sign, 0.08, Vector3(0, 2.24, 0.16), Scenery.material(Color("#ffe6a6"), 1.2))
+	Scenery.column(sign, 0.42, 0.04, Vector3(0, 0.02, 0.1), Scenery.material(Color("#6f9b58"))).scale.z = 0.7
+
+	# Split-rail fences either side of the walk, with a gate gap at each branch.
+	for side in [-1.0, 1.0]:
+		var last := Vector3.INF
+		for z in range(10, 28, 3):
+			var x: float = side * 7.3
+			if is_on_path(x, float(z), 1.0):
+				last = Vector3.INF
+				continue
+			if Vector2(x + 7.2, z - 11.5).length() < 2.0 or Vector2(x - 8.5, z - 9.8).length() < 2.0:
+				last = Vector3.INF
+				continue
+			var foot := Vector3(x, height_at(x, float(z)), float(z))
+			Scenery.column(self, 0.09, 1.12, foot + Vector3.UP * 0.56, wood, 6)
+			if last != Vector3.INF:
+				var mid := (last + foot) * 0.5
+				var span := last.distance_to(foot)
+				for height in [0.48, 0.88]:
+					var rail := Scenery.box(self, Vector3(0.07, 0.10, span), mid + Vector3.UP * height, dark)
+					rail.rotation.y = atan2(foot.x - last.x, foot.z - last.z)
+					rail.scale.x = 1.0
+			last = foot
+
+	# Flower barrels beside the walk.
+	for spot: Vector2 in [Vector2(-6.4, 22.2), Vector2(6.0, 18.4), Vector2(-6.2, 13.2), Vector2(5.2, 25.6)]:
+		var at := Vector3(spot.x, height_at(spot.x, spot.y), spot.y)
+		Scenery.column(self, 0.44, 0.52, at + Vector3.UP * 0.26, wood, 10)
+		Scenery.ring(self, 0.47, 0.06, at + Vector3.UP * 0.50, dark)
+		Scenery.column(self, 0.38, 0.05, at + Vector3.UP * 0.52, soil, 9)
+		for i in 6:
+			var angle := TAU * i / 6.0 + spot.x
+			var petal: Material = petal_colors[i % petal_colors.size()]
+			var root := at + Vector3(cos(angle) * 0.24, 0.55, sin(angle) * 0.22)
+			Scenery.column(self, 0.014, 0.34, root + Vector3.UP * 0.17, leaf, 4)
+			Scenery.orb(self, 0.085, root + Vector3.UP * 0.36, petal).scale.y = 0.6
+			Scenery.orb(self, 0.032, root + Vector3.UP * 0.39, gold)
+
+	# Honey's nook: a little skep on a stand, with flowers and a lantern.
+	var nook := Vector3(8.9, height_at(8.9, 14.6), 14.6)
+	for side in [-1.0, 1.0]:
+		Scenery.column(self, 0.10, 0.85, nook + Vector3(side * 0.62, 0.42, 0), wood, 6)
+	Scenery.box(self, Vector3(1.55, 0.12, 1.05), nook + Vector3(0, 0.87, 0), wood)
+	var skep := Scenery.orb(self, 0.72, nook + Vector3(0, 1.52, 0), amber)
+	skep.scale = Vector3(1.0, 0.92, 1.0)
+	for i in 3:
+		var band := Scenery.ring(self, 0.60 + i * 0.03, 0.045, nook + Vector3(0, 1.28 + i * 0.24, 0), cream)
+		band.rotation.x = PI * 0.5
+		band.scale = Vector3(1.0, 1.0, 0.95)
+	Scenery.orb(self, 0.14, nook + Vector3(0, 1.25, 0.66), dark).scale.z = 0.5
+	Scenery.column(self, 0.05, 0.34, nook + Vector3(0, 2.32, 0), wood, 5)
+	Scenery.orb(self, 0.10, nook + Vector3(0, 2.50, 0), gold)
+	var nook_light := OmniLight3D.new()
+	nook_light.light_color = Color("#ffd08a")
+	nook_light.light_energy = 0.5
+	nook_light.omni_range = 4.5
+	nook_light.position = nook + Vector3(0, 2.1, 0)
+	add_child(nook_light)
+	for i in 5:
+		var angle := TAU * i / 5.0
+		var spot := nook + Vector3(cos(angle) * 1.15, 0.10, sin(angle) * 1.0)
+		Scenery.orb(self, 0.12, spot, petal_colors[i % petal_colors.size()]).scale.y = 0.6
+
+	# A woodpile and bench make the clearing feel lived in.
+	var pile := Vector3(-7.6, height_at(-7.6, 26.2), 26.2)
+	for row in 3:
+		for i in 2 + row:
+			var log := Scenery.column(self, 0.15, 1.5, pile + Vector3((i - (1 + row) * 0.5) * 0.34, 0.16 + row * 0.30, 0), dark, 6)
+			log.rotation.z = PI * 0.5
+	for side in [-1.0, 1.0]:
+		Scenery.box(self, Vector3(0.22, 0.48, 0.22), pile + Vector3(side * 1.1, 0.24, 0.72), wood)
+	Scenery.box(self, Vector3(2.4, 0.14, 0.52), pile + Vector3(0, 0.50, 0.72), wood)
+	Scenery.box(self, Vector3(2.4, 0.34, 0.12), pile + Vector3(0, 0.72, 0.94), wood)
 
 
 func _build_sky_details() -> void:

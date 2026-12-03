@@ -29,6 +29,11 @@ build without opening the source tree.
   `godot/assets/fonts/Fredoka.ttf`.
 - **Nunito** — SIL Open Font License 1.1. Google Fonts; bundled as
   `godot/assets/fonts/Nunito.ttf`.
+- **DejaVu Sans** — Bitstream Vera Fonts license (free to use, modify and
+  redistribute, with the reserved font name). Bundled as
+  `godot/assets/fonts/DejaVuSans.ttf` and used only as the HUD symbol fallback
+  for arrows, hearts and controller glyphs that Fredoka/Nunito do not contain.
+  Source: <https://dejavu-fonts.github.io/>.
 - The font files are distributed under the SIL Open Font License; they are not
   relicensed by this project.
 

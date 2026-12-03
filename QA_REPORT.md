@@ -450,3 +450,25 @@ A generator rule worth adding with that work: a solid landmark must not sit
 within 8 m of any lesson approach point (`station.position` plus 5.5 m along
 the station's facing), which is exactly how QA-022 turned a cosmetic fix into a
 campaign blocker.
+
+## Alpha 9.1 completion pass (2026-12-03)
+
+This section supersedes the Alpha 8 numbers above for the 9.1 build. The
+authoritative per-requirement gate is in `ALPHA9_PROGRESS.md`.
+
+- Integrated suite: 25 scripts, `SUITE PASSED`, 0 failures.
+- Fresh graphical route A, title → Meadow → Grove → Meadow → Falls with injected
+  ordinary input and no overrides: 23 checks, 0 failures.
+- Exploratory route B: 70 checks, 0 failures.
+- Stress route C (repeated travel, save, reload, reset, long session): 73 checks,
+  0 failures.
+- Grove visual scenario: 13 checks, 0 failures.
+- Windows x64 export: `PE32+ executable (GUI) x86-64`, embedded pack verified by
+  running `tests/adventure_smoke.gd` against the built executable (0 failures).
+- New defects QA-033 to QA-039 (HUD tofu, imported green wedge, bare Grove dirt,
+  station beacons, Star Tree boughs, duplicate Grove intro, walker oscillation)
+  are fixed with evidence in `qa-defects.json`.
+- QA-011 remains a cosmetic inherited horizon band, carried into the 9.2 terrain
+  pass; no open P0/P1/P2 gameplay defects.
+- Not verified: human listening, child playtest, gamepad/touch, Windows hardware,
+  and the 20–30 minute pacing target.

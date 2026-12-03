@@ -82,10 +82,27 @@ func _ready() -> void:
 	Scenery.orb(center_card, 0.79, Vector3.ZERO, ink).scale.z = 0.33
 	sign_icon = Scenery.picture(center_card, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36), false)
 
-	var glyph_mesh := PrismMesh.new()
-	glyph_mesh.size = Vector3(0.62, 0.51, 0.19)
-	beacon = Scenery.place(self, glyph_mesh, Vector3(0, 4.68, 0), bright_surface)
-	beacon.rotation.z = PI
+	# The old floating triangle above every station read as litter on the
+	# horizon. A little timber frame with a hanging lantern marks the same
+	# "this one is live" beacon in the world instead of in mid-air.
+	var beam_y := 3.55
+	for side in [-1.0, 1.0]:
+		Scenery.column(self, 0.11, beam_y, Vector3(side * 1.62, beam_y * 0.5, -0.9), wood, 8)
+		Scenery.orb(self, 0.17, Vector3(side * 1.62, beam_y + 0.06, -0.9), stone)
+	Scenery.box(self, Vector3(3.62, 0.16, 0.20), Vector3(0, beam_y, -0.9), wood)
+	Scenery.box(self, Vector3(3.30, 0.10, 0.26), Vector3(0, beam_y + 0.14, -0.9), stone)
+	for i in 7:
+		var leaf := Scenery.orb(self, 0.10, Vector3(-1.55 + i * 0.52, beam_y + 0.27 + sin(i * 1.7) * 0.07, -0.9), Scenery.material(Color("#5c9a5e")))
+		leaf.scale = Vector3(1.35, 0.55, 0.75)
+	Scenery.column(self, 0.018, 0.42, Vector3(0, beam_y - 0.22, -0.9), stone, 5)
+	beacon = Scenery.orb(self, 0.20, Vector3(0, beam_y - 0.55, -0.9), bright_surface)
+	Scenery.ring(self, 0.24, 0.035, Vector3(0, beam_y - 0.34, -0.9), stone)
+	Scenery.ring(self, 0.17, 0.03, Vector3(0, beam_y - 0.78, -0.9), stone)
+	# A worn moss ring and two stepping stones seat the booth on the ground.
+	Scenery.column(self, 2.62, 0.035, Vector3(0, 0.005, 0), Scenery.material(Color("#6f9b58"))).scale.z = 0.82
+	for i in 2:
+		var step := Scenery.column(self, 0.42, 0.06, Vector3((i - 0.5) * 0.62, 0.03, 1.52 + i * 0.42), stone, 7)
+		step.scale.z = 0.62
 	var count: int = choices.size()
 	if definition.kind == "pages":
 		for item: Dictionary in definition.rounds:

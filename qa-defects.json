@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-03",
   "baseline": "godot-alpha.8.5",
-  "release": "alpha 9.1 in production",
+  "release": "alpha 9.1",
   "engine": "Godot 4.7.2 stable, GL Compatibility, llvmpipe under Xvfb",
   "defects": [
     {
@@ -144,9 +144,10 @@
       "actual": "A pale grey-green band separates ground and sky",
       "root_cause": "Fog and horizon card colours were tuned for an older palette",
       "fix": "world/storybook_scenery.gd: horizon split into a pale far ridge and a deeper near ridge, each with a world-height shader fade toward the sky colour instead of one flat unshaded ring",
-      "status": "improved",
+      "status": "carried into 9.2 (cosmetic)",
       "evidence": "build/qa/tour_after3/10-grove-arrival.png vs build/qa/tour_horizon2/10-grove-arrival.png",
-      "note": "The hard band edge is gone; the ridges are still very subtle. Further palette work belongs to Alpha 8.3."
+      "note": "The hard band edge is gone; the ridges are still very subtle. Further palette work belongs to Alpha 8.3.",
+      "justification": "Inherited island-mesh horizon band; no gameplay, navigation or readability impact on 9.1 beats. Recorded for the terrain pass in 9.2."
     },
     {
       "id": "QA-012",
@@ -426,6 +427,82 @@
       "fix": "React at pickup; differentiate U via foot treadle and N via spring landing",
       "status": "fixed in focused test",
       "evidence": "godot/tests/quest_smoke.gd; visual scenarios remain separate"
+    },
+    {
+      "id": "QA-033",
+      "severity": "P2",
+      "area": "HUD / typography",
+      "title": "HUD symbols rendered as tofu boxes",
+      "repro": "Open any island and look at the hearts, star and control hints",
+      "expected": "Every symbol in the HUD has a glyph",
+      "actual": "Fredoka/Nunito lack arrows, hearts and controller symbols, so the HUD showed empty rectangles",
+      "root_cause": "The HUD font had no fallback chain",
+      "fix": "world/ui: bundle DejaVuSans.ttf and set FontFile.fallbacks on the HUD theme font",
+      "status": "fixed",
+      "evidence": "build/qa/grove-pass4/G00-arrival.png; godot/ASSET_CREDITS.md"
+    },
+    {
+      "id": "QA-034",
+      "severity": "P2",
+      "area": "Grove / imported art",
+      "title": "A translucent imported puzzle shell covered most of the Grove view",
+      "repro": "Travel to Letterleaf Grove and look right of the Sun Arch",
+      "expected": "Open clearing with the arch as the landmark",
+      "actual": "A hard-edged pale green wedge covered roughly seven screens' worth of projected area and read as scenery pasted over the sky",
+      "root_cause": "grove-puzzles.glb ships an interior backdrop mesh (pocket-static*) inside a stage that the quest keeps attached",
+      "fix": "world/adventure/island_runtime.gd: hide pocket-static* meshes inside stage art",
+      "status": "fixed",
+      "evidence": "build/qa/grove-pass4/G00-arrival.png before/after"
+    },
+    {
+      "id": "QA-035",
+      "severity": "P3",
+      "area": "Grove / environment",
+      "title": "Grove clearing floor read as bare brown dirt",
+      "expected": "A mossy forest clearing with the trail still readable",
+      "fix": "grove_story: terrain-following moss carpet, three-blade grass tufts kept off the trail, letter spots and arch corridor",
+      "status": "fixed",
+      "evidence": "build/qa/grove-pass4/G00-arrival.png and G01-letter-s-vines.png"
+    },
+    {
+      "id": "QA-036",
+      "severity": "P3",
+      "area": "Stations / landmarks",
+      "title": "Lesson stations used floating triangle beacons",
+      "expected": "An in-world booth that reads as part of the village",
+      "fix": "lesson_station.gd: timber booth, hanging lantern, garland, moss ring and stepping stones instead of the prism beacon",
+      "status": "fixed",
+      "evidence": "build/qa/a91c/a91-05-star-tree-before.png"
+    },
+    {
+      "id": "QA-037",
+      "severity": "P2",
+      "area": "Star Tree / art",
+      "title": "Restored Star Tree boughs read as glowing boulders",
+      "expected": "A tree that looks like a tree before and after restoration",
+      "fix": "meadow.gd: bark limbs and layered leaf clusters replace the glowing orbs; restored star raised above the crown with a halo and a soft light shaft",
+      "status": "fixed",
+      "evidence": "build/qa/a91c/a91-08-star-restored.png"
+    },
+    {
+      "id": "QA-038",
+      "severity": "P2",
+      "area": "Grove / narration",
+      "title": "The Grove intro played from empty air, then again at the Guardian",
+      "expected": "The worried Guardian speaks the intro in person, once per save",
+      "fix": "grove_story: Guardian owns the intro line and records it in save.story; meadow._story_intro skips the Grove",
+      "status": "fixed",
+      "evidence": "build/qa/a91c/a91-10-grove-guardian.png"
+    },
+    {
+      "id": "QA-039",
+      "severity": "P3",
+      "area": "QA tooling",
+      "title": "Graphical walker oscillated into wide props and timed out",
+      "expected": "The route helper walks around a wide obstacle like a player",
+      "fix": "qa_base._walk_to holds one strafe direction for several dodges before switching",
+      "status": "fixed",
+      "evidence": "build/qa/grove-pass4 log: 13 checks, 0 failures; route A: 23 checks, 0 failures"
     }
   ]
 }

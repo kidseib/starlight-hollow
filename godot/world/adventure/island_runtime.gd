@@ -726,6 +726,11 @@ func _hide_unused_stages() -> void:
 	for node in stage_art.find_children("Puzzle*", "Node3D", true, false):
 		if not keep.has(node):
 			node.visible = false
+	# The imported grove puzzle shells include a giant translucent "pocket" that
+	# is meant to be an interior backdrop; in the open it projects across most of
+	# the screen as a hard-edged green wedge. Nothing gameplay depends on it.
+	for shell in stage_art.find_children("pocket-static*", "MeshInstance3D", true, false):
+		(shell as MeshInstance3D).visible = false
 
 
 func _stage_state(key: String, open: bool) -> void:
