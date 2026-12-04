@@ -501,6 +501,39 @@
       "fix": "qa_base._walk_to holds one strafe direction for several dodges before switching",
       "status": "fixed",
       "evidence": "build/qa/grove-pass4 log: 13 checks, 0 failures; route A: 23 checks, 0 failures"
+    },
+    {
+      "id": "QA-040",
+      "severity": "P1",
+      "area": "Wishing Lights / credits",
+      "title": "The celebration book could not be closed with Escape or a controller, and the release job failed on it",
+      "expected": "Escape, B or the focused Continue button closes the credits and returns the child to exploration",
+      "cause": "The book pauses the explorer, and the explorer is what forwards the pause action, so _unhandled_input never saw it. Separately, losing window focus mid-read dismissed the book through the auto-pause, and the QA capture helper's _ensure_playing() called hide_menu() on the very modal it was photographing",
+      "fix": "hud._input closes the book on pause/ui_cancel; meadow._pause does the same before showing the menu; focus loss no longer pauses while a modal is open; qa_base._ensure_playing leaves a modal alone",
+      "status": "fixed",
+      "evidence": "tools/qa/qa_wishing_lights.gd: 10 checks, 0 failures (was 1 failure); all four release-screenshot scenarios now exit 0"
+    },
+    {
+      "id": "QA-041",
+      "severity": "P2",
+      "area": "Characters / rig",
+      "title": "The Grove Guardian stood 3.07 m tall in a 1.78 m slot, and every sculpt rendered as flat white clay",
+      "expected": "Each species appears at its authored height and takes the island palette",
+      "cause": "StorybookCreature._process applied scale_factor to the node while setup() had already applied it to every primitive radius and offset, so non-1.06 species were scaled twice; the new sculpt's Body node also never received a material override",
+      "fix": "The node no longer re-applies scale_factor (geometry carries it); the sculpt Body takes the species skin material; sculpt heights now measure 1.08 m (mossy) and 1.83 m (guardian) instead of 1.08 and 3.07",
+      "status": "fixed",
+      "evidence": "tools/qa/qa_character_studio.gd bounds line, studio-mossy.png and studio-guardian.png"
+    },
+    {
+      "id": "QA-042",
+      "severity": "P3",
+      "area": "QA tooling",
+      "title": "The Windows QA runner reported a fake suite failure whenever Godot wrote a warning to stderr",
+      "expected": "The Windows runner reports the engine's real exit code and a per-script summary",
+      "cause": "qa.ps1 piped a native command through 2>&1 into Out-File with ErrorActionPreference=Stop, so the first Godot warning became a terminating NativeCommandError",
+      "fix": "qa.ps1 runs the engine with Start-Process, redirecting stdout/stderr to files and reading the process exit code",
+      "status": "fixed",
+      "evidence": "qa.ps1 run: SUITE PASSED, exit 0"
     }
   ]
 }

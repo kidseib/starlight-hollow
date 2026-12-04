@@ -84,8 +84,19 @@ try {
         $arguments = @("--headless", "--audio-driver", "Dummy")
         if ($entry.Flags) { $arguments += $entry.Flags.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries) }
         $arguments += @("--path", $root, "--script", "res://$($entry.Script)")
-        & $Godot @arguments 2>&1 | Out-File -FilePath $log -Encoding utf8
-        $code = $LASTEXITCODE
+        # Never pipe a native command's stderr into Windows PowerShell with
+        # ErrorActionPreference=Stop: the first Godot warning becomes a
+        # terminating NativeCommandError and the run dies with exit 1 and no
+        # summary, which is a fake failure. Redirect streams and read the real
+        # exit code instead.
+        $errLog = "$log.err"
+        $process = Start-Process -FilePath $Godot -ArgumentList $arguments -NoNewWindow -Wait -PassThru `
+            -RedirectStandardOutput $log -RedirectStandardError $errLog
+        if (Test-Path $errLog) {
+            Get-Content $errLog | Add-Content -Path $log
+            Remove-Item $errLog -ErrorAction SilentlyContinue
+        }
+        $code = $process.ExitCode
         $match = Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1
         $failures = if ($match) { [int]$match.Matches[0].Groups[1].Value } else { $null }
         if ($code -ne 0 -or ($null -ne $failures -and $failures -ne 0)) {

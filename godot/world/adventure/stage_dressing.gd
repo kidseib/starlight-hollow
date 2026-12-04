@@ -58,7 +58,13 @@ static func _warm_materials(root: Node3D, stone: Color, grass: Color) -> void:
 				var albedo := warm.albedo_color
 				var grey := albedo.r * 0.299 + albedo.g * 0.587 + albedo.b * 0.114
 				var quiet := albedo.lerp(Color(grey, grey, grey), 0.42)
-				warm.albedo_color = quiet.lerp(stone.lerp(grass, 0.35), 0.24)
+				# Near-white, near-grey stone is the literal 'pale disc' look: a 24%
+				# pull toward the island palette leaves it at 70% brightness under
+				# sun. Desaturated light stone is pulled much further, into real
+				# stone with a warm cast; coloured props keep the gentle pass.
+				var pale := albedo.s < 0.16 and grey > 0.52
+				var target := stone.lerp(grass, 0.35).darkened(0.18) if pale else stone.lerp(grass, 0.35)
+				warm.albedo_color = quiet.lerp(target, 0.62 if pale else 0.24)
 				warm.roughness = maxf(warm.roughness, 0.9)
 				warm.metallic_specular = minf(warm.metallic_specular, 0.12)
 				cache[key] = warm

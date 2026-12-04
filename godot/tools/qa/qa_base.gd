@@ -228,6 +228,11 @@ func _ensure_playing() -> void:
 		return
 	if not is_instance_valid(explorer) or explorer.active:
 		return
+	# A modal screenshot must photograph the modal: hide_menu() would dismiss
+	# the credits we are about to capture and then the next assertion would be
+	# testing a screen that is already gone.
+	if game.hud.modal_open() or game.hud.celebration_book_open():
+		return
 	game.hud.hide_menu()
 	explorer.set_active(true)
 

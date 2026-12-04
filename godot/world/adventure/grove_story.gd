@@ -127,25 +127,8 @@ func _build_guardian() -> void:
 	guardian.rotation.y = 0.28
 	guardian.set_mood(StorybookCreature.Mood.SAD)
 	guardian.look_at_node(player if is_instance_valid(player) else null)
-	# A bark cloak and leaf collar separate the mossy body from the grass behind.
-	var cloak := CylinderMesh.new()
-	cloak.top_radius = 0.34
-	cloak.bottom_radius = 0.72
-	cloak.height = 1.15
-	cloak.radial_segments = 12
-	cloak.material = Scenery.material(Color("#6b4a33"))
-	var cloak_mesh := MeshInstance3D.new()
-	cloak_mesh.name = "GuardianCloak"
-	cloak_mesh.mesh = cloak
-	cloak_mesh.position = Vector3(0, 0.72, 0)
-	cloak_mesh.scale = Vector3(1.0, 1.0, 0.82)
-	cloak_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	guardian.add_child(cloak_mesh)
-	for i in 9:
-		var angle := TAU * float(i) / 9.0
-		var leaf := Scenery.orb(guardian, 0.15, Vector3(cos(angle) * 0.46, 1.28, sin(angle) * 0.40), Scenery.material(Color("#4f8a4a")))
-		leaf.scale = Vector3(1.2, 0.55, 0.9)
-	Scenery.orb(guardian, 0.19, Vector3(0, 1.34, 0.30), Scenery.material(Color("#ffd88f"), 0.8))
+	# The robe, hood, bark pauldrons and leaf collar are part of the guardian
+	# sculpt now, so this only adds the thing a mesh cannot: the lantern light.
 	# Staff of twisted wood with a sleepy lantern, so the silhouette reads as a guardian.
 	var staff := Node3D.new()
 	add_child(staff)

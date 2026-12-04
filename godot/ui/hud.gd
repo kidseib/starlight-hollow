@@ -56,6 +56,9 @@ var voice_player: AudioStreamPlayer
 var settings := ConfigFile.new()
 var captions_enabled := true
 var large_ui := false
+## True once the child uses the controller, false again on any key or mouse
+## input. Drives which control legend the HUD draws.
+var pad_active := false
 var effects_volume := 0.7
 var effects_changed: Callable
 var menu_stack: VBoxContainer
@@ -190,6 +193,54 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+## The handhelds this game targets have a controller permanently attached, so
+## "is a pad connected" is the wrong question: prompts must follow the device
+## the child actually just used, and switch the instant they switch.
+func _input(event: InputEvent) -> void:
+	# The celebration book pauses the explorer, and the explorer is what normally
+	# forwards Escape, so the credits could not be closed with a controller or
+	# keyboard at all. Catch cancel here, where it is always heard.
+	if celebration_book_open() and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		close_celebration_book()
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventJoypadButton:
+		pad_active = true
+	elif event is InputEventJoypadMotion:
+		if absf((event as InputEventJoypadMotion).axis_value) > 0.35:
+			pad_active = true
+	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
+		pad_active = false
+
+
+## The one-line control legend, in whichever device's words apply right now.
+func control_hint() -> String:
+	if practice_step >= 0:
+		return ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
+	if pad_active:
+		return "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
+	return "✦  Click     ↻  Q     ♪  R     ▤  C     Ⅱ  Esc"
+
+
+## Gives a modal keyboard/dpad navigation the moment it opens: without an
+## initial focus, a controller can never reach it.
+func _focus_first(node: Node) -> void:
+	var target := _first_focusable(node)
+	if target:
+		target.grab_focus()
+
+
+func _first_focusable(node: Node) -> Control:
+	for child in node.get_children():
+		var control := child as Control
+		if control and control.focus_mode != Control.FOCUS_NONE:
+			return control
+		var inner := _first_focusable(child)
+		if inner:
+			return inner
+	return null
+
+
 func show_menu(is_pause: bool) -> void:
 	intro_shade.show()
 	start_card.show()
@@ -202,6 +253,7 @@ func show_menu(is_pause: bool) -> void:
 	options_button.visible = true
 	heading.text = "Take a little break" if is_pause else "Starlight Hollow"
 	enter_button.text = "Keep exploring" if is_pause else "Play"
+	enter_button.grab_focus()
 
 
 func codex_open() -> bool:
@@ -283,7 +335,7 @@ func _draw() -> void:
 		var hint := "✦  Click     ↻  Q     ♪  R     ▤  C     Ⅱ  Esc"
 		if practice_step >= 0:
 			hint = ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
-		elif not Input.get_connected_joypads().is_empty():
+		elif pad_active:
 			hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
 		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 22 if large_ui or practice_step >= 0 else 16, cream)
 
@@ -511,6 +563,7 @@ func _show_comfort() -> void:
 		, "effects")
 		_button(list, "Back", func() -> void: _close_modal(comfort))
 	_open_modal(comfort)
+	_focus_first(comfort)
 
 
 func _show_settings() -> void:
@@ -549,6 +602,7 @@ func _show_settings() -> void:
 		rows.append("%s   %d solved  •  %d first try" % [subject.capitalize(), entry.attempts, entry.firstTry])
 	report.text = "\n".join(rows)
 	_open_modal(options)
+	_focus_first(options)
 
 
 func toggle_codex() -> void:
@@ -582,6 +636,7 @@ func toggle_codex() -> void:
 	codex_page = 0
 	_render_codex()
 	_open_modal(codex)
+	_focus_first(codex)
 	if is_instance_valid(explorer):
 		explorer.set_active(false)
 

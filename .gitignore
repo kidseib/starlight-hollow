@@ -35,3 +35,6 @@ godot/docs/screenshots/**/*.import
 
 # Godot import sidecars for documentation screenshots
 godot/docs/qa/**/*.import
+
+# QA and release artefacts written by the Windows and CI runners
+/build/

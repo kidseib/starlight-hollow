@@ -262,6 +262,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and explorer.active:
+		# A modal already holds the moment still, and losing focus mid-read must
+		# not dismiss the credits the child is reading (or the screenshot
+		# grabber's own window taking focus would close them).
+		if hud.celebration_book_open() or hud.modal_open():
+			return
 		_pause()
 
 
@@ -306,6 +311,16 @@ func _begin_play() -> void:
 
 
 func _pause() -> void:
+	# The explorer consumes the pause action before _unhandled_input sees it, so
+	# an open book or codex has to be dismissed here. Without this, Escape on
+	# the credits opened the pause menu behind the book and the child was stuck
+	# with a book that would not close.
+	if hud.celebration_book_open():
+		hud.close_celebration_book()
+		return
+	if hud.codex_open():
+		hud.toggle_codex()
+		return
 	explorer.set_active(false)
 	voice.stream_paused = true
 	hud.show_menu(true)

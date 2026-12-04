@@ -40,8 +40,13 @@ func _scenario() -> void:
 	await _frames(8)
 	_check(game.hud.get_rect().encloses(game.hud.celebration_book.get_rect()) and game.hud.celebration_return.has_focus(), "The credits fit the viewport and focus Continue")
 	await _capture("23-wishing-lights-credits")
+	var before_open: bool = game.hud.celebration_book_open()
+	var before_active: bool = explorer.active
 	await _tap(KEY_ESCAPE)
-	_check(explorer.active and not game.hud.celebration_book_open(), "Closing the book returns to exploration")
+	await _frames(3)
+	_check(explorer.active and not game.hud.celebration_book_open(),
+		"Closing the book returns to exploration (before open=%s active=%s; after open=%s active=%s)" % [
+			before_open, before_active, game.hud.celebration_book_open(), explorer.active])
 
 
 func _use_object(target: ZapTarget) -> void:

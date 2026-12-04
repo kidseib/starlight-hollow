@@ -11,6 +11,14 @@ signal reacted(kind: String)
 
 enum Mood { CALM, CURIOUS, SCARED, HAPPY, SAD, SLEEPY }
 
+## Species whose silhouette comes from a Blender sculpt. The rig still builds
+## the eyes, brows and mouth itself; the sculpt carries the body, and every part
+## it names is tinted from the island palette at runtime.
+const SCULPTS := {
+	"mossy": preload("res://assets/models/mossy_alpha10.glb"),
+	"guardian": preload("res://assets/models/guardian_alpha10.glb"),
+}
+
 const KINDS := {
 	"mossy": {
 		"body": "#cfe6b0",
@@ -60,7 +68,7 @@ var mood_time := 0.0
 var rest_mood: int = Mood.CALM
 
 var body: MeshInstance3D
-var head: MeshInstance3D
+var head: Node3D
 var face: Node3D
 var eyes: Array[Node3D] = []
 var pupils: Array[MeshInstance3D] = []
@@ -99,16 +107,11 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 	var height: float = spec.height
 	scale_factor = height / 1.06
 
-	body = Scenery.orb(self, 0.34 * scale_factor, Vector3(0, 0.42 * scale_factor, 0), skin)
-	body.scale = Vector3(1.06, 0.9, 0.98)
-	Scenery.orb(self, 0.24 * scale_factor, Vector3(0, 0.34 * scale_factor, 0.20 * scale_factor), belly).scale = Vector3(1.0, 0.95, 0.55)
-	for i in 5:
-		var angle := i * 1.7
-		var spot := Scenery.orb(self, 0.058 * scale_factor, Vector3(cos(angle) * 0.24, 0.30 + sin(angle * 1.3) * 0.22, sin(angle) * 0.26) * scale_factor, accent)
-		spot.scale = Vector3(1.0, 0.55, 1.0)
-
-	head = Scenery.orb(self, 0.255 * scale_factor, Vector3(0, 0.90 * scale_factor, 0.02 * scale_factor), skin)
-	head.scale = Vector3(1.04, 0.94, 0.98)
+	if SCULPTS.has(kind):
+		_build_sculpt(kind, skin, belly, accent)
+	else:
+		_build_primitive_body(skin, belly, accent)
+		_build_primitive_head(skin)
 	face = Node3D.new()
 	face.position = Vector3(0, 0.90 * scale_factor, 0.02 * scale_factor)
 	add_child(face)
@@ -135,27 +138,30 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 		cheek.scale = Vector3(1.3, 0.8, 0.3)
 
 	var mouth_skin := Scenery.material(Color("#5c3b46"))
-	for i in 3:
-		var offset := (i - 1) * 0.055 * scale_factor
-		var segment := Scenery.box(face, Vector3(0.058, 0.022, 0.02) * scale_factor, Vector3(offset, -0.105 * scale_factor, 0.235 * scale_factor), mouth_skin)
+	# Five short segments along one arc, not three boxes at fixed offsets: the
+	# separate boxes read as a zigzag and made a happy creature look worried.
+	for i in 5:
+		var t := (float(i) / 4.0) * 2.0 - 1.0
+		var segment := Scenery.box(face, Vector3(0.044, 0.020, 0.018) * scale_factor, Vector3(t * 0.082 * scale_factor, -0.104 * scale_factor, 0.232 * scale_factor), mouth_skin)
 		mouth.append(segment)
 
-	if spec.tuft:
+	if spec.tuft and not SCULPTS.has(kind):
 		var tuft_mesh := Scenery.orb(head, 0.075 * scale_factor, Vector3(0, 0.235 * scale_factor, -0.01 * scale_factor), accent)
 		for i in 3:
 			var stem := Scenery.orb(head, 0.052 * scale_factor, Vector3((i - 1) * 0.085 * scale_factor, 0.28 * scale_factor, -0.02 * scale_factor), accent)
 			stem.scale = Vector3(0.5, 1.5, 0.5)
 			stem.rotation.z = (i - 1) * 0.45
 		tuft = tuft_mesh
-	for side in [-1.0, 1.0]:
-		var arm := Scenery.orb(self, 0.085 * scale_factor, Vector3(0.30 * side * scale_factor, 0.44 * scale_factor, 0.05 * scale_factor), skin)
-		arm.scale = Vector3(0.72, 1.35, 0.72)
-		arm.rotation.z = 0.42 * side
-		arms.append(arm)
-		var foot := Scenery.orb(self, 0.115 * scale_factor, Vector3(0.14 * side * scale_factor, 0.055 * scale_factor, 0.10 * scale_factor), accent)
-		foot.scale = Vector3(1.0, 0.5, 1.35)
-		feet.append(foot)
-	if spec.wings:
+	if not SCULPTS.has(kind):
+		for side in [-1.0, 1.0]:
+			var arm := Scenery.orb(self, 0.085 * scale_factor, Vector3(0.30 * side * scale_factor, 0.44 * scale_factor, 0.05 * scale_factor), skin)
+			arm.scale = Vector3(0.72, 1.35, 0.72)
+			arm.rotation.z = 0.42 * side
+			arms.append(arm)
+			var foot := Scenery.orb(self, 0.115 * scale_factor, Vector3(0.14 * side * scale_factor, 0.055 * scale_factor, 0.10 * scale_factor), accent)
+			foot.scale = Vector3(1.0, 0.5, 1.35)
+			feet.append(foot)
+	if spec.wings and not SCULPTS.has(kind):
 		var wing_mesh := Scenery.material(Color("#e9f7ff"), 0.4)
 		wing_mesh.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		wing_mesh.albedo_color.a = 0.82
@@ -169,12 +175,65 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 	glow = OmniLight3D.new()
 	glow.light_color = Color("#fff0c2")
 	glow.light_energy = 0.0
-	glow.omni_range = 3.4
+	# Kept low and short-range: sitting at head height it blew the crown and the
+	# eyes out to white under bright sun.
+	glow.omni_range = 2.6
 	add_child(glow)
-	glow.position = Vector3(0, 0.7, 0.2)
+	glow.position = Vector3(0, 0.52, 0.24)
 	base_y = position.y
 	base_x = position.x
 	set_mood(Mood.CALM)
+
+
+## Instantiates the Blender sculpt and adopts its named parts. The rig's arrays
+## are filled from the sculpt, so the existing mood animation drives it with no
+## special cases: arms still wave, the tuft still sways, feet still sit down.
+func _build_sculpt(kind_name: String, skin: Material, belly: Material, accent: Material) -> void:
+	var scene: PackedScene = SCULPTS[kind_name]
+	var sculpt := scene.instantiate() as Node3D
+	add_child(sculpt)
+	sculpt.scale = Vector3.ONE * scale_factor
+	body = sculpt.find_child("Body", true, false) as MeshInstance3D
+	head = sculpt.find_child("Head", true, false) as Node3D
+	if body:
+		# Without this the sculpt keeps its flat white authoring clay, which is
+		# why the first in-game shots had a white guardian with green feet.
+		body.material_override = skin
+	var belly_node := sculpt.find_child("Belly", true, false) as MeshInstance3D
+	if belly_node:
+		belly_node.material_override = belly
+	for key in ["ArmL", "ArmR", "FootL", "FootR"]:
+		var part := sculpt.find_child(key, true, false) as MeshInstance3D
+		if part == null:
+			continue
+		part.material_override = skin if key.begins_with("Arm") else accent
+		if key.begins_with("Arm"):
+			arms.append(part)
+		else:
+			feet.append(part)
+	var tuft_node := sculpt.find_child("Tuft", true, false) as MeshInstance3D
+	if tuft_node:
+		tuft_node.material_override = accent
+		tuft = tuft_node
+	for key in ["Moss", "Bark", "Tail", "Staff"]:
+		var detail := sculpt.find_child(key, true, false) as MeshInstance3D
+		if detail:
+			detail.material_override = accent
+
+
+func _build_primitive_body(skin: Material, belly: Material, accent: Material) -> void:
+	body = Scenery.orb(self, 0.34 * scale_factor, Vector3(0, 0.42 * scale_factor, 0), skin)
+	body.scale = Vector3(1.06, 0.9, 0.98)
+	Scenery.orb(self, 0.24 * scale_factor, Vector3(0, 0.34 * scale_factor, 0.20 * scale_factor), belly).scale = Vector3(1.0, 0.95, 0.55)
+	for i in 5:
+		var angle := i * 1.7
+		var spot := Scenery.orb(self, 0.058 * scale_factor, Vector3(cos(angle) * 0.24, 0.30 + sin(angle * 1.3) * 0.22, sin(angle) * 0.26) * scale_factor, accent)
+		spot.scale = Vector3(1.0, 0.55, 1.0)
+
+
+func _build_primitive_head(skin: Material) -> void:
+	head = Scenery.orb(self, 0.255 * scale_factor, Vector3(0, 0.90 * scale_factor, 0.02 * scale_factor), skin)
+	(head as MeshInstance3D).scale = Vector3(1.04, 0.94, 0.98)
 
 
 func place(at: Vector3) -> void:
@@ -254,10 +313,13 @@ func _process(delta: float) -> void:
 	rotation.y += delta * spin
 	if hop > 0.0:
 		spin = maxf(spin, 2.2) if wave > 0.0 else spin
+	# Geometry is already authored at scale_factor (every primitive radius and
+	# offset, and the sculpt node itself), so the node must not scale again:
+	# that double-scaled the guardian to 3.07 m in a 1.78 m slot.
 	scale = Vector3(
-		scale_factor * (1.0 + (1.0 - breathe) * 0.5),
-		scale_factor * breathe * (1.0 - hop_lift * 0.12),
-		scale_factor * (1.0 + (1.0 - breathe) * 0.5)
+		1.0 + (1.0 - breathe) * 0.5,
+		breathe * (1.0 - hop_lift * 0.12),
+		1.0 + (1.0 - breathe) * 0.5
 	)
 	if hop > 0.0 and wave > 0.0:
 		rotation.y += delta * 3.4
@@ -273,7 +335,13 @@ func _pose_face(delta: float) -> void:
 		look = Vector3(clampf(local.normalized().x, -1.0, 1.0), clampf(local.normalized().y, -1.0, 1.0), 0)
 	face.rotation.y = lerpf(face.rotation.y, look.x * 0.32, minf(1.0, delta * 6.0))
 	face.rotation.x = lerpf(face.rotation.x, -look.y * 0.16, minf(1.0, delta * 6.0))
-	head.rotation.y = face.rotation.y * 0.6
+	if head:
+		head.rotation.y = face.rotation.y * 0.6
+	if SCULPTS.has(kind) and body:
+		# The sculpt has no separate head to turn, so the whole body leans
+		# toward what the creature is looking at instead. Small, slow, and it
+		# reads as attention from across the clearing.
+		body.rotation.y = lerpf(body.rotation.y, look.x * 0.14, minf(1.0, delta * 3.0))
 
 	var pupil_offset := Vector3(look.x * 0.035, look.y * 0.028, 0)
 	var eye_scale := 1.0
@@ -318,10 +386,11 @@ func _pose_face(delta: float) -> void:
 		brows[i].position.y = (0.185 + brow_tilt * 0.03) * scale_factor
 	for i in mouth.size():
 		var segment := mouth[i]
-		var curve := mouth_curve
-		var side := -1.0 if i == 0 else (1.0 if i == 2 else 0.0)
-		segment.rotation.z = curve * side * 1.5
-		segment.position.y = (-0.105 + absf(curve) * -0.012 * (1.0 if i == 1 else 0.0)) * scale_factor
+		var t := (float(i) / float(mouth.size() - 1)) * 2.0 - 1.0
+		# The mouth is an arc: ends lift for a smile, drop for a frown, and the
+		# opening scales the segments vertically so a gasp reads at a glance.
+		segment.position.y = (-0.104 + mouth_curve * 0.040 * t * t) * scale_factor
+		segment.rotation.z = mouth_curve * 0.96 * t
 		segment.scale = Vector3(1.0, mouth_open, 1.0)
 	for arm in arms:
 		arm.rotation.z = 0.42 * (1.0 if arm.position.x > 0.0 else -1.0) + sin(time * 2.2) * 0.06
@@ -329,4 +398,4 @@ func _pose_face(delta: float) -> void:
 		arms[1].rotation.z = 0.42 + sin(time * 12.0) * 0.7
 	if tuft:
 		tuft.rotation.z = sin(time * 2.4) * 0.10
-	glow.light_energy = 0.0 if mood == Mood.SCARED else (0.85 if mood == Mood.HAPPY else 0.35)
+	glow.light_energy = 0.0 if mood == Mood.SCARED else (0.55 if mood == Mood.HAPPY else 0.22)
