@@ -432,3 +432,24 @@ $E --headless --path godot --script res://tests/slice_smoke.gd
 $E --headless --path godot --audio-driver Dummy --script res://tests/hub_lifecycle_smoke.gd
 $E --headless --path godot --fixed-fps 60 --script res://tests/adventure_smoke.gd
 ```
+
+---
+
+## 14. Session policy (120-minute local limit)
+
+Freebuff enforces a hard 120-minute local limit per turn. Record the start time
+when a session begins, then hold to this schedule:
+
+| Minute | What happens |
+|---|---|
+| 0 | Session starts; record the UTC time |
+| 85 | Stop starting major implementation |
+| 105 | Finish targeted QA on what changed |
+| 115 | Commit, push, write the handoff |
+| 115–120 | Reserve; nothing new |
+
+Audits are limited to three per session and only run while their findings can
+still change the build. Redundant audits, re-running a passing suite on
+unchanged files, and long graphical soak runs do not belong inside the window.
+If the clock runs out mid-task, leave the work committed in a recoverable state
+rather than half-applied in the working tree.

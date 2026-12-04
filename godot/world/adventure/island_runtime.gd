@@ -140,6 +140,7 @@ func _ready() -> void:
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
 	_add_landmark()
+	_add_watchers()
 	_add_friends()
 	_add_curios()
 	for spec: Dictionary in definition.secrets:
@@ -255,6 +256,9 @@ func tick(delta: float, explorer: Explorer) -> void:
 	if not enabled:
 		return
 	time += delta
+	if not watchers.is_empty() and watchers[0].player == null:
+		for watcher in watchers:
+			watcher.watch(explorer)
 	if is_instance_valid(honey):
 		if honey.target == null:
 			honey.follow(explorer)
@@ -327,6 +331,30 @@ func tick(delta: float, explorer: Explorer) -> void:
 			if is_instance_valid(honey):
 				honey.cheer()
 			discovery_found.emit(key)
+
+
+## Wordless world personality: stones with eyes that watch from a distance and
+## sink out of sight when a child turns to look. No prompt, no collision, no
+## line of dialogue, so it can never become a tutorial or a scare.
+const WATCHERS := {
+	"grove": [Vector3(-7.5, 0, 3.5), Vector3(8.0, 0, -5.0)],
+	"hollow": [Vector3(-9.0, 0, 5.5), Vector3(6.5, 0, -8.0)],
+}
+var watchers: Array[Watcher] = []
+
+
+func _add_watchers() -> void:
+	for offset: Vector3 in WATCHERS.get(id, []):
+		var at := Vector3(offset.x, _ground_at(offset.x, offset.z), offset.z)
+		# Refuse a spot on top of something tall: a watcher floating in a canopy
+		# reads as a bug, not a joke.
+		if absf(at.y) > 9.0:
+			continue
+		var watcher := Watcher.new()
+		watcher.position = at
+		watcher.rotation.y = randf_range(-PI, PI)
+		add_child(watcher)
+		watchers.append(watcher)
 
 
 func _ground_at(x: float, z: float) -> float:

@@ -16,7 +16,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var bank: Dictionary = HoneyLines.BANK
+	var writer := HoneyLines.new()
+	var bank: Dictionary = writer.pools
 	for event: String in bank:
 		var pool: Array = bank[event]
 		_check(pool.size() >= 3, "%s has at least three lines (%d)" % [event, pool.size()])
@@ -59,8 +60,15 @@ func _run() -> void:
 	if heard.size() == 1:
 		var line: Array = heard[0]
 		_check(line.size() == 2, "the line is [clip id, caption]")
-		_check(String(line[0]).is_empty(), "a captioned quip has no clip id")
 		_check(String(line[1]).length() > 12, "the caption carries the writing")
+		# A baked clip is preferred; an unbaked line falls back to the chirp with
+		# an empty id, which the meadow already knows how to show.
+		if String(line[0]).is_empty():
+			_check(honey.lines.clip_id(String(line[1])) != "", "an unbaked line still has a stable clip id")
+		else:
+			var clip: AudioStream = load("res://assets/adventure_voice/%s.ogg" % line[0])
+			_check(clip != null, "the clip id resolves to a real file")
+			_check(clip.get_length() > 0.6, "the clip decodes with a sane duration (%.2fs)" % clip.get_length())
 	_check(honey.face_name != "casual", "the quip changes her face (%s)" % honey.face_name)
 
 	# A fumble joke follows the retry help instead of racing its cooldown: this

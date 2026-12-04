@@ -105,3 +105,25 @@ caught by a test, not by a child hearing the old sentence.
 3. Switch `Voice.say` to the player; keep TTS behind a feature flag.
 4. Move `content.js` prompts to ids zone by zone, keeping text as the caption.
 5. Delete the flag once coverage is 100%.
+
+## Godot library bake (native track)
+
+`godot/assets/adventure_voice/` is baked by `scripts/bake-godot-voice.mjs`.
+Setup is intentionally outside the project's shipped assets:
+
+```bash
+# portable Node in .toolchain/, then
+cd .toolchain/voice && npm init -y && ONNXRUNTIME_NODE_INSTALL_CUDA=skip \
+  npm install kokoro-js@1.2.1 @ffmpeg-installer/ffmpeg
+node scripts/bake-godot-voice.mjs           # missing/changed only
+node scripts/bake-godot-voice.mjs --check   # CI gate
+```
+
+Rules learned the hard way:
+
+- Encode **Vorbis** (`libvorbis -q:a 4`, 48 kHz mono). Godot imports Ogg Vorbis;
+  Opus-in-Ogg fails to decode and gets cached as `valid=false`.
+- After changing codec, delete the affected `.import` files or the importer will
+  keep serving the invalid cache.
+- Clip ids are content-addressed by `sha256(text)`; the runtime derives the same
+  id, so a rewritten line simply misses its clip and falls back to a chirp.

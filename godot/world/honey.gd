@@ -231,10 +231,14 @@ func quip(event: String, force := false) -> void:
 		return
 	cooldown = 10.0
 	perform(String(entry[1]), 3.2)
-	_flutter(1.08)
-	# Narration lines are [clip id, caption]; an empty id means "caption only",
-	# which the meadow plays without looking for a baked clip.
-	spoke.emit(["", String(entry[0])])
+	var text := String(entry[0])
+	var id := lines.clip_id(text)
+	# Narration lines are [clip id, caption]. If this line has not been baked
+	# yet, fall back to the chirp with a caption instead of going silent.
+	if not ResourceLoader.exists("res://assets/adventure_voice/%s.ogg" % id):
+		_flutter(1.08)
+		id = ""
+	spoke.emit([id, text])
 
 
 ## One in four ambient observations is about something strange instead of the

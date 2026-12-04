@@ -1,0 +1,99 @@
+{
+  "voice": "af_sky",
+  "speed": 1.05,
+  "note": "Honey's spoken lines. The runtime builds the clip id from the text (slug + sha256 prefix), the same way scripts/bake-godot-voice.mjs does, so editing a line here misses its clip instead of playing the old one. Keep every line speakable in about four seconds.",
+  "pools": {
+    "meadow": [
+      { "text": "This meadow is suspiciously well organised. Who mowed it?", "face": "suspicious" },
+      { "text": "The Star Tree is asleep. I checked twice. It snored.", "face": "deadpan" },
+      { "text": "That sun clock has one job and it is currently unemployed.", "face": "smug" },
+      { "text": "I once counted all the grass. Then I got bored and counted it again.", "face": "cool" },
+      { "text": "The grass is soft here. I've been told that's not a personality, but I disagree.", "face": "warm" },
+      { "text": "I saw a butterfly do a loop. Show-off.", "face": "deadpan" }
+    ],
+    "grove": [
+      { "text": "That tree has been following us. Very slowly. I respect the commitment.", "face": "suspicious" },
+      { "text": "Letterlings bite holes in words. That's why some words are shorter.", "face": "smug" },
+      { "text": "The Guardian is a big soft leaf with opinions. Do not tell it I said that.", "face": "mischief" },
+      { "text": "If a tree falls and nobody hears it, I still take credit.", "face": "cool" },
+      { "text": "Leaves are just trees being dramatic about the weather.", "face": "deadpan" },
+      { "text": "I hummed a note at that tree. It hummed back. We're not talking about it.", "face": "spooked" }
+    ],
+    "falls": [
+      { "text": "Water goes down. That is the whole trick. Very advanced.", "face": "deadpan" },
+      { "text": "These stones are warm. Either geology or a secret. I'm hoping secret.", "face": "curious" },
+      { "text": "I fell in once. The water apologised. We're fine now.", "face": "smug" },
+      { "text": "The mill is very old and very proud of it.", "face": "warm" },
+      { "text": "Every waterfall is a river showing off.", "face": "deadpan" }
+    ],
+    "peaks": [
+      { "text": "From up here everything looks like a pattern. Even you.", "face": "cool" },
+      { "text": "The lift is just a fancy staircase with self-esteem.", "face": "mischief" },
+      { "text": "Wind up here has been saying my name. Rude, but flattering.", "face": "suspicious" },
+      { "text": "I counted the clouds. Two. It's a big sky.", "face": "deadpan" }
+    ],
+    "words": [
+      { "text": "Words are just letters standing in a queue. This island has no queue.", "face": "smug" },
+      { "text": "I swallowed a letter once. It was a b. Tasted like buzzing.", "face": "mischief" },
+      { "text": "Read me the big sign. Actually don't. I like guessing.", "face": "cool" },
+      { "text": "Some words are longer than others just to feel important.", "face": "deadpan" }
+    ],
+    "cove": [
+      { "text": "Something in that pool blinked at me. I blinked back. It's a thing now.", "face": "curious" },
+      { "text": "The tide keeps borrowing the beach and never gives it back.", "face": "deadpan" },
+      { "text": "I am not scared of the dark water. I am politely avoiding it.", "face": "suspicious" },
+      { "text": "Shells are just rocks with a hobby.", "face": "cool" }
+    ],
+    "hollow": [
+      { "text": "This place smells like moonlight and old biscuits.", "face": "warm" },
+      { "text": "The lamps are lit for us. Mostly for me, but you can stand here.", "face": "smug" },
+      { "text": "Everything here is slightly too quiet. I love it. I hate it.", "face": "suspicious" },
+      { "text": "The moon looks close tonight. Show-off.", "face": "deadpan" }
+    ],
+    "idle": [
+      { "text": "I have years of experience. I have not counted them, but it's years.", "face": "smug" },
+      { "text": "If you hear footsteps behind us, that's me. Probably. Keep walking.", "face": "mischief" },
+      { "text": "I could carry you, but my arms are legally decorative.", "face": "cool" },
+      { "text": "If you get lost, I'll find you. If I get lost, we're both in trouble.", "face": "warm" },
+      { "text": "I have a very important job. I'm doing it right now. Probably.", "face": "deadpan" },
+      { "text": "That cloud looks like a spoon. Everything looks like a spoon to me.", "face": "curious" }
+    ],
+    "discovery": [
+      { "text": "Ooh. That was not on the map. I love it when the map is wrong.", "face": "mischief" },
+      { "text": "You found a secret. I found it first, but you can have this one.", "face": "smug" },
+      { "text": "That was not there yesterday. I checked. I check things.", "face": "cool" },
+      { "text": "That thing was hiding. Poorly, but still.", "face": "deadpan" },
+      { "text": "A shiny thing. My favourite kind of thing. After snacks.", "face": "warm" }
+    ],
+    "secret": [
+      { "text": "I'm not saying that rock is alive. I'm saying it moved when you blinked.", "face": "suspicious" },
+      { "text": "Whatever's in there, it's been waiting a long time. Let's be polite.", "face": "curious" },
+      { "text": "We are absolutely not supposed to be here. Keep going.", "face": "mischief" },
+      { "text": "If anyone asks, we were never in this specific hole.", "face": "smug" }
+    ],
+    "mistake": [
+      { "text": "That's fine. That's normal. I do that on purpose sometimes.", "face": "cool" },
+      { "text": "Well. The good news is nobody is keeping score. The bad news is I am.", "face": "smug" },
+      { "text": "Try again. I'll pretend I wasn't watching. I was watching.", "face": "mischief" },
+      { "text": "Happens to the best of us. Also to you.", "face": "deadpan" }
+    ],
+    "spooky": [
+      { "text": "Did you hear that? No? Great. Me neither. Moving on.", "face": "spooked" },
+      { "text": "Something under the ground just said my name. Politely, at least.", "face": "spooked" },
+      { "text": "Something just whispered my name. It got it slightly wrong, so I'm offended.", "face": "suspicious" },
+      { "text": "The trees are doing that thing again. The standing-there thing.", "face": "deadpan" },
+      { "text": "I'm not scared. My wings just do this when I'm excited. And scared.", "face": "spooked" }
+    ],
+    "prank": [
+      { "text": "I moved your hat. You weren't wearing a hat. That's the trick.", "face": "mischief" },
+      { "text": "I told the mushroom a secret. It knows too much now.", "face": "mischief" },
+      { "text": "Look behind you. Ha. Nothing. Imagine if there was, though.", "face": "smug" },
+      { "text": "I have decided that rock is called Gerald. Nobody agreed. It's done.", "face": "warm" }
+    ],
+    "farewell": [
+      { "text": "Come back soon. I'll keep the weird stuff warm.", "face": "warm" },
+      { "text": "You did the thing. I believed in you the whole time. Mostly.", "face": "warm" },
+      { "text": "Off you go. I'll guard the island. From here. Sitting down.", "face": "smug" }
+    ]
+  }
+}
