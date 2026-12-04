@@ -37,8 +37,10 @@ func _ready() -> void:
 		eye.scale = Vector3(0.92, 1.0, 0.55)
 		var pupil := Scenery.orb(eyes_root, 0.038, Vector3(0.085 * side, -0.004, 0.065), dark)
 		pupil.scale = Vector3(0.9, 1.0, 0.5)
-		var lid := Scenery.orb(eyes_root, 0.082, Vector3(0.085 * side, 0.072, 0.0), stone)
-		lid.scale = Vector3(0.95, 0.24, 0.6)
+		# The lid sits on the eye, not above it, and is slightly larger than the
+		# sclera: a closed lid has to cover the eye to read as a blink.
+		var lid := Scenery.orb(eyes_root, 0.086, Vector3(0.085 * side, 0.004, 0.045), stone)
+		lid.scale = Vector3(1.0, 1.0, 0.5)
 		lid.visible = false
 		lids.append(lid)
 
@@ -70,7 +72,10 @@ func _process(delta: float) -> void:
 	eyes_root.position.y = base_h - 0.34 * sink
 	# Track the player from a distance, slowly, so it is noticed rather than seen.
 	if distance > 0.1 and sink < 0.4:
-		var yaw := atan2(offset.x, offset.z)
-		eyes_root.rotation.y = lerp_angle(eyes_root.rotation.y, clampf(yaw, -0.7, 0.7), delta * 1.2)
+		# The eyes are a child node, so the bearing has to be relative to this
+		# stone's own facing: using the world yaw made most watchers stare past
+		# the player entirely.
+		var bearing := wrapf(atan2(offset.x, offset.z) - global_rotation.y, -PI, PI)
+		eyes_root.rotation.y = lerp_angle(eyes_root.rotation.y, clampf(bearing, -0.85, 0.85), delta * 1.2)
 	# Visible only while there is something above the stone worth seeing.
 	eyes_root.visible = sink < 0.96
