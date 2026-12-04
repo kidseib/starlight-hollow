@@ -1,6 +1,6 @@
 # Starlight Hollow — Alpha 9 progress
 
-**Active phase: Alpha 9.1 — The Sleeping Star Tree.**
+**Active phase: Alpha 9.2 — The River of Numbers (Falls and Peaks).**
 This file is the authoritative tracker for the native Godot track. Update it at
 every milestone and after any interruption. Alpha 8 is closed; its history is
 archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
@@ -8,7 +8,7 @@ archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
 - Brief: `docs/ALPHA9.1-REFERENCE.md` (transcription of
   `docs/reference/Starlight_Hollow_Alpha_9_1_Agent_Reference.docx`)
 - Branch: `godot-development`
-- Published baseline: `godot-alpha.8.5`, tag `960aa64`
+- Published baseline: `godot-alpha.9.1`, tag `fe82728`
 - Engine: `/workspace/tools/Godot_v4.7.2-stable_linux.x86_64`
 - QA findings: `QA_REPORT.md`, `qa-defects.json`
 - Working directory for engine commands: `godot/`
@@ -26,8 +26,8 @@ of the adventure, never a shooting gallery.
 
 | Checkpoint | Scope | Status |
 | --- | --- | --- |
-| 9.1 | The Sleeping Star Tree — Meadow and Grove | in production |
-| 9.2 | The River of Numbers — Falls and Peaks | not started |
+| 9.1 | The Sleeping Star Tree — Meadow and Grove | published for Windows |
+| 9.2 | The River of Numbers — Falls and Peaks | in production |
 | 9.3 | Stories and Secrets — Storysong and Cove | not started |
 | 9.4 | The Wishing Lights — Hollow, finale and postgame | not started |
 | 9.5 | Connected campaign validation, refinement, balancing | not started |
@@ -253,9 +253,20 @@ restored.
 
 ### Publication status
 
-All 9.1 gate rows above pass in the local checkout (`e1cef7e`), but **the
-release is not published**. This cloud sandbox has read-only GitHub access, so
-the validated commit could not be pushed. `HANDOFF.md` records the exact rebase
-and push needed; the commit message carries `[release]`, so the normal Windows
-workflow will publish `godot-alpha.9.1` once it reaches the branch. Do not start
-9.2 production on the assumption that 9.1 is live until that tag exists.
+The Windows prerelease was published at `fe82728`. The successful release
+workflow followed a capture fix that explicitly selects the Leafwhisk for the
+Grove. [Release](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.9.1) ·
+[Publish run](https://github.com/kidseib/starlight-hollow/actions/runs/47228514551)
+
+## Alpha 9.2 Falls checkpoint (4 December 2026)
+
+- The counting wheel now keeps 1–2–3 visible on fixed plaques, highlights the
+  next number, and returns a skipped paddle. Honey's requested guide points
+  to the next numbered paddle even when another is closer.
+- Accepted paddles attach to the wheel rim. Completing the count sets the
+  wheel turning and fills a channel and a downstream flume. Returning to the
+  Falls reconstructs partial or completed repair from the existing quest IDs.
+  Reduced motion holds the wheel still and keeps the repaired scene visible.
+- Next, give the player a sluice handle and a path that opens with the restored
+  water. Add context-specific spoken directions and stage the Falls-to-Peaks
+  handoff. The Peaks musical trail and the full 9.2 acceptance gate remain open.

@@ -8,6 +8,8 @@ signal fumbled
 signal completed(quest: IslandQuest)
 signal cue(name: String)
 
+const CountingWheel = preload("res://world/adventure/counting_wheel.gd")
+
 const MODELS := {
 	"letters": "res://assets/models/quest/letterling.glb",
 	"wheel": "res://assets/models/quest/wheel_paddle.glb",
@@ -33,7 +35,7 @@ var item_specs: Dictionary = {}
 var item_nodes: Dictionary = {}
 var target_node: Node3D
 var target_zap: ZapTarget
-var wheel_rotor: Node3D
+var wheel: CountingWheel
 var chest_lid: Node3D
 var socket_nodes: Array[Node3D] = []
 var socket_flash := 0.0
@@ -73,6 +75,8 @@ func _ready() -> void:
 		return
 	_build_target()
 	_refresh_sockets()
+	if is_instance_valid(wheel):
+		wheel.show_progress(placed.size())
 	for item: Dictionary in definition.get("items", []):
 		if kind == "pattern":
 			_build_pad(item)
@@ -96,12 +100,12 @@ func tick(delta: float, player: Explorer) -> void:
 			if is_instance_valid(node) and node.visible and not calm:
 				node.position.y = float(node.get_meta("base_y", node.position.y)) + sin(time * 2.1 + float(id.hash() % 10)) * 0.08
 				node.rotation.y += delta * 0.45
-	if is_instance_valid(wheel_rotor) and (complete or placed.size() > 0):
+	if is_instance_valid(wheel):
 		if jam > 0.0:
 			jam = maxf(0.0, jam - delta)
-			wheel_rotor.rotation.z += sin(time * 34.0) * delta * 0.9
-		else:
-			wheel_rotor.rotation.z += delta * (0.35 + placed.size() * 0.28) * (0.0 if calm else 1.0)
+			if jam == 0.0:
+				wheel.show_progress(placed.size())
+		wheel.tick(delta, complete, jam > 0.0, calm)
 	if is_instance_valid(chest_lid) and complete:
 		var lid_target := -0.72 if calm else -0.72 + sin(time * 1.4) * 0.03
 		chest_lid.rotation.x = move_toward(chest_lid.rotation.x, lid_target, delta * 2.4)
@@ -124,6 +128,10 @@ func nearby_prompt(at: Vector3) -> String:
 	if complete:
 		return ""
 	if is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 5.0:
+		if kind == "wheel":
+			if carrying.is_empty():
+				return "✦  Find paddle %d" % (placed.size() + 1)
+			return "✦  Fit paddle %s to the wheel" % carrying_label()
 		if carrying.is_empty():
 			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
 		return "✦  Place the %s" % carrying_label()
@@ -132,6 +140,8 @@ func nearby_prompt(at: Vector3) -> String:
 		if is_instance_valid(node) and node.visible and at.distance_to(node.global_position) < 4.6:
 			if kind == "pattern":
 				return "Step on the glowing remembering stone"
+			if kind == "wheel":
+				return "✦  Pick up paddle %s" % carrying_label(id)
 			if authored_rescues and id == "grove-letter-u":
 				return "↓  Step on the wooden lever"
 			if authored_rescues and id == "grove-letter-n":
@@ -146,6 +156,10 @@ func nearby_prompt(at: Vector3) -> String:
 
 func navigation_target(at: Vector3) -> Vector3:
 	if carrying.is_empty():
+		if kind == "wheel" and not complete:
+			for item: Dictionary in definition.items:
+				if QuestRules.accepts(definition, item, placed):
+					return _ground_point(item.at)
 		return QuestRules.next_item(definition, placed, activated, at)
 	if is_instance_valid(target_node):
 		return target_node.global_position
@@ -161,7 +175,7 @@ func objective_text() -> String:
 		"letters":
 			return "Rescue the lost letters  •  %d / %d" % [placed.size(), item_specs.size()]
 		"wheel":
-			return "Repair the counting wheel  •  %d / %d" % [placed.size(), item_specs.size()]
+			return "Find paddle %d  •  %d / %d fitted" % [placed.size() + 1, placed.size(), item_specs.size()]
 		"pattern":
 			return "Step the remembering stones in order  •  %d / %d" % [activated.size(), item_specs.size()]
 		"story":
@@ -308,25 +322,10 @@ func _show_carried(id: String) -> void:
 
 
 func _wheel_stand() -> void:
-	var wood := Scenery.material(Color("#7a5236"))
-	var stone := Scenery.material(Color("#b9aa92"))
-	var gold := Scenery.material(Color("#ffd36e"), 0.35)
-	Scenery.box(target_node, Vector3(2.6, 0.22, 0.7), Vector3(0, 0.12, 0), stone)
-	for side in [-1.0, 1.0]:
-		Scenery.column(target_node, 0.14, 2.15, Vector3(1.0 * side, 1.08, 0), wood, 10)
-	wheel_rotor = Node3D.new()
-	target_node.add_child(wheel_rotor)
-	wheel_rotor.position = Vector3(0, 1.45, 0.10)
-	Scenery.ring(wheel_rotor, 0.86, 0.08, Vector3.ZERO, wood)
-	Scenery.ring(wheel_rotor, 0.58, 0.04, Vector3.ZERO, gold)
-	Scenery.orb(wheel_rotor, 0.17, Vector3.ZERO, gold)
-	for i in 6:
-		var spoke := Scenery.box(wheel_rotor, Vector3(0.06, 1.56, 0.06), Vector3.ZERO, wood)
-		spoke.rotation.z = TAU * i / 6.0
-	for i in 3:
-		var slot := Scenery.box(wheel_rotor, Vector3(0.52, 0.12, 0.12), Vector3(-0.55 + i * 0.55, -0.96, 0.0), gold)
-		slot.rotation.z = -0.18 + i * 0.18
-	RenderStyle.blob_shadow(target_node, 1.5, 0.20)
+	wheel = CountingWheel.new()
+	wheel.name = "CountingWheel"
+	target_node.add_child(wheel)
+	wheel.build(catalog, definition.items)
 
 
 func _story_stage() -> void:
@@ -450,14 +449,7 @@ func _show_placed(item: Dictionary) -> void:
 			# The socket face already shows the letter; a second mesh reads as clutter.
 			pass
 		"wheel":
-			var index := int(item.get("order", 1)) - 1
-			model.position = Vector3(-0.55 + index * 0.55, 0.36, 0.16)
-			model.rotation.z = -0.18 + index * 0.18
-			model.scale = Vector3.ONE * 0.62
-			if is_instance_valid(wheel_rotor):
-				wheel_rotor.add_child(model)
-			else:
-				target_node.add_child(model)
+			wheel.fit_paddle(int(item.order) - 1, model)
 		"story":
 			var index := _item_index(str(item.id))
 			model.position = Vector3(-0.78 + index * 0.78, 0.48, 0.22)
@@ -541,8 +533,9 @@ func _on_target_zapped() -> void:
 		carrying = ""
 		_show_carried("")
 		socket_flash = 0.7
-		if kind == "wheel":
+		if is_instance_valid(wheel):
 			jam = 0.9
+			wheel.show_progress(placed.size(), true)
 		narrated.emit(definition.get("hint", catalog.lines.retry))
 		honey_line.emit(catalog.lines.retry)
 		fumbled.emit()
@@ -555,6 +548,9 @@ func _on_target_zapped() -> void:
 	save.quest_items[id] = true
 	save.write()
 	_show_placed(item)
+	if is_instance_valid(wheel):
+		jam = 0.0
+		wheel.show_progress(placed.size())
 	_set_item_shown(id, false)
 	_refresh_sockets()
 	cue.emit("place")
@@ -572,7 +568,7 @@ func _finish(restored: bool) -> void:
 	if kind == "letters":
 		_refresh_sockets()
 		_reveal_word()
-	elif kind == "wheel":
+	elif kind == "wheel" and not restored and (explorer == null or not explorer.reduced_motion):
 		_spray_water()
 	if not save.quests.has(quest_id):
 		save.quests[quest_id] = true

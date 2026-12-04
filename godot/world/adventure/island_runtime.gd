@@ -45,7 +45,7 @@ var honey: Honey
 var honey_idle := 0.0
 var landmark: Node3D
 var landmark_beam: MeshInstance3D
-var landmark_wheel: Node3D
+var landmark_water: Node3D
 var landmark_target: ZapTarget
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -307,8 +307,9 @@ func _add_landmark() -> void:
 	add_child(landmark)
 	wonder_line = spec.get("wonder", [])
 	if not wonder_line.is_empty():
-		landmark_target = ZapTarget.new(Vector3(4.6, 4.6, 4.6))
-		landmark_target.position = Vector3(0, 2.4, 0.8)
+		var is_flume: bool = spec.kind == "wheel"
+		landmark_target = ZapTarget.new(Vector3(3.8, 0.7, 0.65) if is_flume else Vector3(4.6, 4.6, 4.6))
+		landmark_target.position = Vector3(0, 2.72, 0.03) if is_flume else Vector3(0, 2.4, 0.8)
 		landmark.add_child(landmark_target)
 		landmark_target.zapped.connect(_landmark_wonder)
 		RenderStyle.blob_shadow(landmark, 2.45, 0.20)
@@ -339,39 +340,28 @@ func _add_landmark() -> void:
 				var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.55), glow)
 				mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		"wheel":
-			_solid(landmark, _cylinder(2.45, 0.55), Vector3(0, 0.28, 0))
-			Scenery.box(landmark, Vector3(5.8, 0.22, 2.0), Vector3(0, 0.12, 0.95), stone)
+			# The wheel is the repair quest in front of this landmark.
+			# Its flume carries water downstream only after the repair.
+			Scenery.box(landmark, Vector3(4.7, 0.20, 1.5), Vector3(0, 0.10, 0.16), stone)
 			for side in [-1.0, 1.0]:
-				Scenery.box(landmark, Vector3(0.72, 0.34, 0.92), Vector3(side * 2.42, 0.18, 0), stone)
-				Scenery.column(landmark, 0.30, 3.9, Vector3(side * 2.42, 1.98, 0), wood, 10)
-				Scenery.column(landmark, 0.18, 0.34, Vector3(side * 2.42, 4.02, 0), dark, 8)
-			Scenery.box(landmark, Vector3(5.3, 0.30, 0.36), Vector3(0, 4.22, 0), dark)
-			for side in [-1.0, 1.0]:
-				var brace := Scenery.box(landmark, Vector3(0.18, 2.7, 0.18), Vector3(side * 1.62, 1.42, 0), wood)
-				brace.rotation.z = side * 0.42
-			landmark_wheel = Node3D.new()
-			landmark_wheel.position = Vector3(0, 2.42, 0)
-			landmark.add_child(landmark_wheel)
-			var rim := Scenery.ring(landmark_wheel, 1.78, 0.15, Vector3.ZERO, wood)
-			rim.rotation.x = PI * 0.5
-			var inner := Scenery.ring(landmark_wheel, 1.62, 0.05, Vector3(0, 0, 0.05), dark)
-			inner.rotation.x = PI * 0.5
-			for i in 12:
-				var angle := TAU * i / 12.0
-				var spoke := Scenery.box(landmark_wheel, Vector3(0.10, 3.35, 0.10), Vector3.ZERO, wood)
-				spoke.rotation.z = angle
-				var paddle := Scenery.box(landmark_wheel, Vector3(0.46, 0.58, 0.16), Vector3(cos(angle) * 1.72, sin(angle) * 1.72, 0.10), paper)
-				paddle.rotation.z = angle
-				var brace := Scenery.box(landmark_wheel, Vector3(0.08, 0.32, 0.08), Vector3(cos(angle + 0.26) * 0.92, sin(angle + 0.26) * 0.92, 0.06), dark)
-				brace.rotation.z = angle + 0.26
-			Scenery.column(landmark_wheel, 0.38, 0.46, Vector3.ZERO, dark, 12)
-			Scenery.orb(landmark_wheel, 0.19, Vector3(0, 0, 0.30), gold)
-			var water := Scenery.material(Color("#6fb9c8"), 0.25)
-			water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			water.albedo_color.a = 0.72
-			Scenery.box(landmark, Vector3(4.6, 0.10, 1.25), Vector3(0, 0.33, 1.55), water)
-			for i in 5:
-				Scenery.box(landmark, Vector3(0.12, 0.34, 0.12), Vector3(-2.0 + i * 1.0, 0.52, 1.55), dark)
+				var x: float = side * 1.80
+				Scenery.box(landmark, Vector3(0.62, 0.30, 0.79), Vector3(x, 0.20, 0.0), stone)
+				Scenery.column(landmark, 0.19, 2.34, Vector3(x, 1.38, 0.0), wood, 8)
+				var brace := Scenery.box(landmark, Vector3(0.14, 1.16, 0.18), Vector3(x - side * 0.34, 1.99, 0.02), wood)
+				brace.rotation.z = side * -0.53
+				Scenery.orb(landmark, 0.14, Vector3(x, 2.84, 0.0), gold)
+			Scenery.box(landmark, Vector3(4.2, 0.16, 0.65), Vector3(0, 2.58, 0.05), dark)
+			for z in [-0.24, 0.34]:
+				Scenery.box(landmark, Vector3(4.26, 0.22, 0.11), Vector3(0, 2.66, z), wood)
+			Scenery.box(landmark, Vector3(0.72, 0.14, 1.34), Vector3(0, 0.37, 0.26), dark)
+			landmark_water = Node3D.new()
+			landmark.add_child(landmark_water)
+			var water := Scenery.material(Color("#5dbdd0"), 0.15)
+			Scenery.box(landmark_water, Vector3(4.16, 0.05, 0.45), Vector3(0, 2.69, 0.05), water)
+			var stream := Scenery.box(landmark_water, Vector3(0.43, 2.28, 0.12), Vector3(0, 1.53, 0.40), water)
+			stream.rotation.x = 0.08
+			Scenery.box(landmark_water, Vector3(0.61, 0.05, 1.25), Vector3(0, 0.47, 0.26), water)
+			landmark_water.hide()
 		"spire":
 			_solid(landmark, _cylinder(2.1, 0.55), Vector3(0, 0.27, 0))
 			Scenery.column(landmark, 1.6, 0.45, Vector3(0, 0.22, 0), dark, 8)
@@ -437,16 +427,8 @@ func _tick_landmark(delta: float) -> void:
 	if is_instance_valid(landmark_beam):
 		landmark_beam.rotation.y += delta * 0.55
 		landmark_beam.rotation.x = 0.12
-	if is_instance_valid(landmark_wheel):
-		var running := id == "falls" and _all_stations_solved()
-		landmark_wheel.rotation.z += delta * (0.55 if running else 0.0)
-
-
-func _all_stations_solved() -> bool:
-	for spec: Dictionary in definition.get("stations", []):
-		if not checkpoint.solved.has(spec.id):
-			return false
-	return true
+	if is_instance_valid(landmark_water):
+		landmark_water.visible = is_instance_valid(quest) and quest.complete
 
 
 func _add_return_lantern() -> void:

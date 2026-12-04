@@ -69,26 +69,30 @@ func _scenario() -> void:
 	await _frames(24)
 	var falls: IslandQuest = game.island.quest
 	_check(falls != null and not falls.complete, "Falls quest starts unsolved")
-	explorer.position = falls.target_node.global_position + Vector3(0, 0.4, 5.4)
-	_aim_at(falls.target_node.global_position + Vector3(0, 1.4, 0))
+	var wheel_view := falls.target_node.global_position + Vector3(0, 0.4, 5.4)
+	explorer.position = wheel_view
+	_aim_at(falls.target_zap.global_position)
 	await _frames(8)
+	_check(not falls.wheel.channel.visible and not game.island.landmark_water.visible, "The channel and flume start dry")
 	await _capture("05-falls-wheel-before")
-	falls._on_item_zapped("falls-paddle-two")
-	await _frames(2)
-	falls._on_target_zapped()
-	await _frames(2)
-	_check(falls.jam > 0.0, "A skipped paddle jams the wheel")
-	await _frames(6)
+	await _collect_paddle(falls, "falls-paddle-two")
+	explorer.position = wheel_view
+	await _zap_at(falls.target_zap.global_position)
+	_check(falls.placed.is_empty() and falls.carrying.is_empty() and falls.item_nodes["falls-paddle-two"].visible, "The wheel returns a skipped number")
 	await _capture("06-falls-wheel-jam")
 	for item: Dictionary in falls.definition.items:
 		if falls.placed.has(item.id):
 			continue
-		falls._on_item_zapped(item.id)
-		await _frames(2)
-		falls._on_target_zapped()
-		await _frames(4)
+		await _collect_paddle(falls, item.id)
+		explorer.position = wheel_view
+		await _zap_at(falls.target_zap.global_position)
+		_check(falls.placed.has(item.id), "The wheel accepts paddle " + str(item.order))
 	_check(falls.complete, "Numbered paddles repair the counting wheel")
-	await _frames(18)
+	_check(falls.wheel.channel.visible and game.island.landmark_water.visible, "The repair fills the nearby channel and the downstream flume")
+	# A slight angle keeps both flowing channels visible.
+	explorer.position = wheel_view + Vector3(1.9, 0.0, 0.2)
+	_aim_at(falls.target_zap.global_position)
+	await _frames(12)
 	await _capture("07-falls-wheel-repaired")
 
 	# --- Honey: guide pointing and the celebrate emote ---------------------
@@ -113,3 +117,10 @@ func _scenario() -> void:
 	_aim_at(honey.global_position + Vector3.UP * 0.2)
 	await _frames(6)
 	await _capture("12-honey-closeup")
+
+
+func _collect_paddle(quest: IslandQuest, id: String) -> void:
+	var piece: Node3D = quest.item_nodes[id]
+	explorer.position = piece.global_position + Vector3(0, 0.25, 4.0)
+	await _zap_at(piece.global_position + Vector3.UP * 0.9)
+	_check(quest.carrying == id, "Interaction ray collects " + quest.carrying_label(id))

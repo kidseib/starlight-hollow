@@ -1,11 +1,15 @@
 # Starlight Hollow — agent handoff
 
-Updated: 3 December 2026. Read `AGENTS.md` for the permanent rules, then
+Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
 `ALPHA9_PROGRESS.md` for the live checkpoint and `docs/ALPHA9.1-REFERENCE.md`
 for the current owner brief. This file records what is true right now; older
 notes below describe what was true when they were written.
 
-> **Current Alpha 9.1 checkpoint.** The Meadow guide follows the opening objectives. Grove U uses a foot-operated treadle, N uses a landing on the spring cap, and S keeps its Leafwhisk encounter. The ordered arch and save IDs are preserved. The fresh graphical route passed through the Falls reveal. Start with the last section of `ALPHA9_PROGRESS.md` for the remaining narration, staging and visual QA work.
+> **Current Alpha 9.2 checkpoint.** Alpha 9.1 shipped for Windows from
+> `fe82728`. The Falls wheel repair now has visible numbered progress, restored
+> paddles and a flowing channel. Resume with the sluice and path interaction,
+> contextual voice, and the Peaks musical trail. See the last section of
+> `ALPHA9_PROGRESS.md` for evidence and open gates.
 
 > **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
 > `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The

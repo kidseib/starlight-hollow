@@ -120,14 +120,51 @@ func _run() -> void:
         game._travel("falls")
         await _frames(18)
         var falls: IslandQuest = game.island.quest
-        falls._on_item_zapped("falls-paddle-two")
+        const ONE := "falls-paddle-one"
+        const TWO := "falls-paddle-two"
+        const THREE := "falls-paddle-three"
+        var next := falls.navigation_target(falls.item_nodes[TWO].global_position)
+        _check(next.is_equal_approx(falls._ground_point(falls.item_spec(ONE).at)), "Honey directs the player to paddle one even when paddle two is closer")
+        var initial_plate := falls.wheel.plaques[0].material_override
+        falls._on_item_zapped(TWO)
         falls._on_target_zapped()
-        _check(falls.carrying.is_empty() and not falls.placed.has("falls-paddle-two"), "A skipped number returns without a soft lock")
-        _check(falls.item_nodes["falls-paddle-two"].visible, "The returned paddle can be picked up again")
-        for item: Dictionary in falls.definition.items:
-                falls._on_item_zapped(item.id)
+        _check(falls.carrying.is_empty() and not falls.placed.has(TWO), "A skipped number returns without a soft lock")
+        _check(falls.item_nodes[TWO].visible, "The returned paddle can be picked up again")
+        _check(falls.wheel.plaques[0].material_override != initial_plate, "Refusal marks the next numbered plaque")
+        falls._on_item_zapped(ONE)
+        falls._on_target_zapped()
+        _check(falls.wheel.mounts[0].get_child_count() == 2, "Paddle one is physically fitted to its mount")
+        _check(not falls.wheel.channel.visible, "One paddle leaves the channel dry")
+
+        game._travel("meadow")
+        await _frames(18)
+        game._travel("falls")
+        await _frames(18)
+        falls = game.island.quest
+        _check(falls.placed.has(ONE) and falls.wheel.mounts[0].get_child_count() == 2, "Returning restores the mounted paddle and partial count")
+        _check(falls.objective_text().contains("paddle 2") and not falls.wheel.channel.visible, "Returning resumes at paddle two with a dry channel")
+        for id: String in [TWO, THREE]:
+                falls._on_item_zapped(id)
                 falls._on_target_zapped()
         _check(falls.complete and game.progress.quests.has("falls-wheel-repair"), "Numbered paddles repair the counting wheel")
+        _check(falls.wheel.channel.visible, "The repaired wheel fills the channel")
+        await _frames(3)
+        _check(game.island.landmark_water.visible, "The repaired wheel also restores the downstream flume")
+        var wheel := falls.wheel
+        var starting_angle := wheel.rotor.rotation.z
+        wheel.tick(0.2, true, false, true)
+        _check(is_equal_approx(wheel.rotor.rotation.z, starting_angle), "Reduced motion keeps the restored wheel still")
+        wheel.tick(0.2, true, false, false)
+        _check(not is_equal_approx(wheel.rotor.rotation.z, starting_angle), "The restored wheel visibly turns")
+        var wheel_reward: int = game.progress.sparkles()
+        game._travel("meadow")
+        await _frames(18)
+        game._travel("falls")
+        await _frames(18)
+        falls = game.island.quest
+        _check(falls.complete and falls.wheel.channel.visible and falls.wheel.mounts[2].get_child_count() == 2, "Returning reconstructs the restored wheel and channel")
+        _check(game.island.landmark_water.visible, "Returning restores water in the downstream flume")
+        _check(game.progress.sparkles() == wheel_reward and not falls.target_node.has_node("WheelSpray"), "Returning neither repeats the reward nor plays the repair burst")
 
         game._travel("words")
         await _frames(18)
