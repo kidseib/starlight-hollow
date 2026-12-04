@@ -901,6 +901,9 @@ func _plant_star() -> void:
 	progress.story["star-planted"] = true
 	progress.stars["grove"] = true
 	progress.write()
+	# The grove's Golden Star is a main-path star, so it advances the mystery like
+	# any berry; without this a third or fifth star earned here said nothing.
+	_mystery_clue()
 	if is_instance_valid(star_reward):
 		star_reward.visible = false
 	if is_instance_valid(star_target):
@@ -1121,7 +1124,10 @@ func _mystery_clue() -> void:
 			island.honey.quip_later("clue_half", 4.0)
 		elif stage == 2:
 			island.honey.quip_later("clue_all", 4.6)
-			island.reveal_star_key()
+			# The confession happens wherever the fifth star was earned; the key
+			# itself belongs to the hollow, which rebuilds it from the save.
+			if island.id == "hollow":
+				island.reveal_star_key()
 
 
 func _update_prompt() -> void:

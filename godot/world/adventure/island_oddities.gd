@@ -234,8 +234,7 @@ func _tick_whisper_trees(delta: float) -> void:
 func _build_letter() -> void:
 	letter = Node3D.new()
 	add_child(letter)
-	letter_home = center + Vector3(3.6, 1.35, -4.4)
-	letter_home.y = float(ground.call(letter_home.x, letter_home.z)) + 1.35
+	letter_home = _spot(Vector3(3.6, 0, -4.4), 5.5) + Vector3(0, 1.35, 0)
 	letter.position = letter_home
 	var paper := Scenery.material(Color("#f6ead1"), 0.05)
 	var ink := Scenery.material(Color("#3d3550"))
@@ -252,7 +251,8 @@ func _tick_letter(delta: float) -> void:
 	if not is_instance_valid(letter):
 		return
 	letter.rotation.y += delta * 0.9
-	letter.position.y = letter_home.y + sin(time * 2.1) * 0.09
+	if not letter_fled:
+		letter.position.y = letter_home.y + sin(time * 2.1) * 0.09
 	if letter_fled:
 		letter_cool -= delta
 		if letter_cool <= 0.0:
@@ -590,8 +590,10 @@ func _tick_tide(delta: float) -> void:
 func _spawn_tide() -> void:
 	var angle := randf() * TAU
 	var radius := randf_range(7.0, 10.0)
-	var at := center + Vector3(cos(angle) * radius, 0, sin(angle) * radius)
-	at.y = float(ground.call(at.x, at.z)) + 0.2
+	# Same rule as every other oddity: never place a zap target in a lesson
+	# corridor, or it eats the zap meant for the sign behind it.
+	var at := _spot(Vector3(cos(angle) * radius, 0, sin(angle) * radius), 7.0)
+	at.y += 0.2
 	var node := Node3D.new()
 	add_child(node)
 	node.position = at
