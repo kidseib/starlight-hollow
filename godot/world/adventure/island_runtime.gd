@@ -152,6 +152,7 @@ func _ready() -> void:
 	_add_sparkles()
 	_add_shard()
 	honey = Honey.new()
+	honey.region = id
 	add_child(honey)
 	honey.spoke.connect(func(line: Array) -> void: narrated.emit(line))
 	honey.petted.connect(func() -> void: narrated.emit(catalog.lines.praise))
@@ -171,10 +172,12 @@ func _ready() -> void:
 		quest.fumbled.connect(func() -> void:
 			if is_instance_valid(honey):
 				honey.react("curious", 1.4)
+				honey.quip("mistake", true)
 		)
 		quest.completed.connect(func(item: IslandQuest) -> void:
 			if is_instance_valid(honey):
 				honey.react("celebrate", 2.6)
+				honey.perform("warm", 3.4)
 			update_berry()
 			quest_completed.emit(item)
 		)

@@ -19,6 +19,13 @@ var wing_left_lower: MeshInstance3D
 var wing_right_lower: MeshInstance3D
 var brow_left: MeshInstance3D
 var brow_right: MeshInstance3D
+var brows: Array[MeshInstance3D] = []
+var lids: Array[MeshInstance3D] = []
+var pupils: Array[MeshInstance3D] = []
+## Current face and how long until it relaxes back to the resting one.
+var face_name := "casual"
+var face_time := 0.0
+var face_blend := 1.0
 var antenna_left: MeshInstance3D
 var antenna_right: MeshInstance3D
 var body: MeshInstance3D
@@ -34,7 +41,14 @@ var emote := ""
 var emote_time := 0.0
 var squash := 0.0
 var mouth_parts: Array[MeshInstance3D] = []
+var mouth_mesh := ArrayMesh.new()
+var mouth_instance: MeshInstance3D
 var pet_target: ZapTarget
+var lines := HoneyLines.new()
+## Region key for her ambient observations, set by the island that owns her.
+var region := ""
+var quip_at := 18.0
+var quip_enabled := true
 
 
 func _ready() -> void:
@@ -46,18 +60,25 @@ func _ready() -> void:
 	var model := SCULPT.instantiate() as Node3D
 	add_child(model)
 	body = model.find_child("Thorax", true, false) as MeshInstance3D
+	# The old face read as angry: near-black brows sitting straight across a pair
+	# of wide dark pupils, plus a mouth whose moulded tilt was already a scowl
+	# before any expression ran. Every feature is now a small rig with a neutral
+	# resting value that is friendly, and expressions move from there.
+	var lid_material := Scenery.material(Color("#f0b552"), 0.05)
+	var brow_material := Scenery.material(Color("#6d4630"))
 	for side in [-1.0, 1.0]:
-		var eye := Scenery.orb(self, 0.105, Vector3(0.105 * side, 0.23, 0.61), white)
-		eye.scale = Vector3(0.82, 1.0, 0.45)
+		var eye := Scenery.orb(self, 0.099, Vector3(0.102 * side, 0.232, 0.616), white)
+		eye.scale = Vector3(0.84, 1.0, 0.44)
 		if side < 0:
 			eye_left = eye
 		else:
 			eye_right = eye
-		var pupil := Scenery.orb(self, 0.055, Vector3(0.105 * side, 0.23, 0.68), dark)
-		pupil.scale = Vector3(0.8, 1.0, 0.35)
-		var glint := Scenery.orb(self, 0.018, Vector3(0.128 * side, 0.252, 0.705), white)
-		var cheek := Scenery.orb(self, 0.055, Vector3(0.17 * side, 0.11, 0.61), Scenery.material(Color("#ff9e9e"), 0.05))
-		cheek.scale = Vector3(1.0, 0.7, 0.35)
+		var pupil := Scenery.orb(self, 0.057, Vector3(0.102 * side, 0.229, 0.690), dark)
+		pupil.scale = Vector3(0.82, 1.0, 0.36)
+		pupils.append(pupil)
+		Scenery.orb(self, 0.017, Vector3(0.121 * side, 0.251, 0.712), white)
+		var cheek := Scenery.orb(self, 0.048, Vector3(0.168 * side, 0.115, 0.618), Scenery.material(Color("#ff9e9e"), 0.05))
+		cheek.scale = Vector3(1.0, 0.66, 0.3)
 		var antenna := Scenery.column(self, 0.018, 0.34, Vector3(0.12 * side, 0.48, 0.36), dark, 6)
 		antenna.rotation_degrees.z = 14.0 * side
 		if side < 0:
@@ -65,12 +86,27 @@ func _ready() -> void:
 		else:
 			antenna_right = antenna
 		Scenery.orb(self, 0.045, Vector3(0.155 * side, 0.64, 0.36), gold)
-	for i in 3:
-		var width := 0.085 if i == 1 else 0.06
-		var offset := (i - 1) * 0.062
-		var segment := Scenery.box(self, Vector3(width, 0.030, 0.025), Vector3(offset, 0.095 - absf(i - 1) * 0.012, 0.665 - absf(i - 1) * 0.012), dark)
-		segment.rotation_degrees.z = (i - 1) * -14.0
-		mouth_parts.append(segment)
+		# A chitin lid that can drop over the eye: half-lidded is the whole
+		# difference between "cool" and "staring at you".
+		var lid := Scenery.orb(self, 0.101, Vector3(0.102 * side, 0.330, 0.612), lid_material)
+		lid.scale = Vector3(0.94, 0.10, 0.44)
+		lid.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		lids.append(lid)
+		# Thin warm brows instead of heavy black bars, with the outer end lifted
+		# so the neutral face reads amused rather than cross.
+		var brow := Scenery.box(self, Vector3(0.092, 0.015, 0.022), Vector3(0.092 * side, 0.372, 0.642), brow_material)
+		# Resting brows are flat; a moulded tilt read as a scowl before any
+		# expression ran, which is the "Honey looks angry" report.
+		brow.rotation_degrees.z = 0.0
+		brows.append(brow)
+	# One smooth ribbon instead of rotated boxes: overlapping boxes always showed
+	# their corners and read as a moustache rather than a mouth.
+	mouth_instance = MeshInstance3D.new()
+	mouth_instance.mesh = mouth_mesh
+	mouth_instance.material_override = Scenery.material(Color("#4a2f3f"))
+	mouth_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mouth_instance)
+	_shape_mouth(14.0, 1.0, 0.0)
 	for side in [-1.0, 1.0]:
 		for row in 3:
 			var leg := Scenery.column(self, 0.024, 0.24, Vector3(0.22 * side, -0.24, 0.22 - row * 0.22), dark, 6)
@@ -79,9 +115,8 @@ func _ready() -> void:
 	wing_right_root = _attach_wing(model, "Right", 1.0)
 	wing_left_lower = wing_left_root.get_node("LeftLower") as MeshInstance3D
 	wing_right_lower = wing_right_root.get_node("RightLower") as MeshInstance3D
-	# Brows sit above the eyes and carry the expression at a distance.
-	brow_left = Scenery.box(self, Vector3(0.14, 0.028, 0.03), Vector3(-0.10, 0.36, 0.63), dark)
-	brow_right = Scenery.box(self, Vector3(0.14, 0.028, 0.03), Vector3(0.10, 0.36, 0.63), dark)
+	brow_left = brows[0]
+	brow_right = brows[1]
 	var stinger := Scenery.column(self, 0.075, 0.20, Vector3(0, -0.02, -0.43), amber, 6)
 	stinger.rotation_degrees.x = 90.0
 	heart = Node3D.new()
@@ -180,6 +215,30 @@ func react(kind: String, seconds := 1.6) -> void:
 			pass
 		"curious":
 			_flutter(1.02)
+
+
+## Speaks an authored line from the bank, with the face that belongs to it.
+## This is the only path for her personality: quest hints still arrive through
+## say()/encourage() and never borrow these lines.
+func quip(event: String, force := false) -> void:
+	if not quip_enabled or (not force and cooldown > 0.0):
+		return
+	if event.is_empty():
+		event = "idle"
+	var entry := lines.pick(event)
+	if entry.is_empty():
+		return
+	cooldown = 10.0
+	perform(String(entry[1]), 3.2)
+	spoke.emit([String(entry[0])])
+
+
+## One in four ambient observations is about something strange instead of the
+## region, so the world keeps threatening to be haunted without ever being so.
+func ambient_quip() -> void:
+	if region.is_empty():
+		return
+	quip("spooky" if randf() < 0.25 else region)
 
 
 func say(line: Array) -> void:
@@ -318,22 +377,7 @@ func _process(delta: float) -> void:
 		wing_left_lower.rotation.z = -0.34 + beat * 0.55
 	if is_instance_valid(wing_right_lower):
 		wing_right_lower.rotation.z = 0.34 - beat * 0.55
-	if is_instance_valid(brow_left) and is_instance_valid(brow_right):
-		var lift := 0.0
-		var tilt := 0.0
-		match emote:
-			"curious":
-				lift = 0.045
-				tilt = 0.10
-			"excited", "celebrate":
-				lift = 0.055
-			"sad":
-				lift = -0.030
-				tilt = -0.22
-		brow_left.position.y = 0.36 + lift
-		brow_right.position.y = 0.36 + lift
-		brow_left.rotation.z = tilt
-		brow_right.rotation.z = -tilt
+	_pose_face()
 	if is_instance_valid(antenna_left):
 		antenna_left.rotation.z = 0.24 + sin(time * 3.1) * 0.16
 	if is_instance_valid(antenna_right):
@@ -363,33 +407,7 @@ func _process(delta: float) -> void:
 			"celebrate":
 				tilt += sin(time * 8.0) * 0.12
 		body.rotation.z = tilt
-	if is_instance_valid(eye_left) and is_instance_valid(eye_right) and blink_for <= 0.0:
-		var open_scale := 1.0
-		match emote:
-			"curious":
-				open_scale = 1.18
-			"excited", "celebrate":
-				open_scale = 1.12
-			"sad":
-				open_scale = 0.72
-		eye_left.scale = Vector3(0.82, open_scale, 0.45)
-		eye_right.scale = Vector3(0.82, open_scale, 0.45)
-	if mouth_parts.size() == 3:
-		var curl := 6.0
-		var open := 1.0
-		match emote:
-			"sad":
-				curl = -20.0
-				open = 0.7
-			"excited", "celebrate":
-				curl = 22.0
-				open = 1.9
-		for i in 3:
-			var segment := mouth_parts[i]
-			if not is_instance_valid(segment):
-				continue
-			segment.scale = Vector3(1.0, open, 1.0)
-			segment.rotation_degrees.z = (i - 1) * -curl
+
 	if is_instance_valid(heart):
 		heart.visible = heart_time > 0.0
 		if heart_time > 0.0:
@@ -403,14 +421,153 @@ func _process(delta: float) -> void:
 		emote_time = maxf(0.0, emote_time - delta)
 		if emote_time == 0.0:
 			emote = ""
+	if face_time > 0.0:
+		face_time = maxf(0.0, face_time - delta)
+		if face_time == 0.0:
+			face_name = "casual"
 	if spin > 0.0 and not calm:
 		var step := minf(spin, delta * 7.5)
 		rotate_y(step)
 		spin -= step
+	if quip_enabled and is_instance_valid(target):
+		quip_at -= delta
+		if quip_at <= 0.0:
+			quip_at = randf_range(26.0, 46.0)
+			ambient_quip()
 	if mood > 0.0:
 		mood = maxf(0.0, mood - delta * 1.4)
 		if not calm:
 			rotate_y(delta * 5.0 * mood)
+
+
+## Every face is a point in the same five-feature space, so Honey can slide
+## between them instead of snapping: lid 0 is wide open, 1 is shut; curve
+## positive lifts the mouth corners; smirk makes one side higher than the other.
+const FACES := {
+	"casual": {"lid": 0.06, "pupil": 1.0, "eye": 1.0, "brow": 0.004, "tilt": 2.0, "asym": 0.0, "curve": 14.0, "open": 1.0, "smirk": 0.0},
+	"warm": {"lid": 0.18, "pupil": 1.02, "eye": 1.06, "brow": 0.014, "tilt": 5.0, "asym": 0.0, "curve": 22.0, "open": 1.2, "smirk": 0.0},
+	"cool": {"lid": 0.52, "pupil": 0.94, "eye": 1.0, "brow": 0.0, "tilt": 2.0, "asym": 0.0, "curve": 8.0, "open": 0.9, "smirk": 0.35},
+	"smug": {"lid": 0.44, "pupil": 0.96, "eye": 1.0, "brow": 0.008, "tilt": 8.0, "asym": 0.12, "curve": 18.0, "open": 1.0, "smirk": 0.6},
+	"mischief": {"lid": 0.16, "pupil": 1.08, "eye": 1.08, "brow": 0.018, "tilt": 12.0, "asym": -0.10, "curve": 24.0, "open": 1.25, "smirk": 0.5},
+	"suspicious": {"lid": 0.34, "pupil": 0.82, "eye": 0.96, "brow": 0.006, "tilt": -2.0, "asym": 0.20, "curve": -2.0, "open": 0.9, "smirk": 0.12},
+	"spooked": {"lid": 0.0, "pupil": 0.86, "eye": 1.18, "brow": 0.028, "tilt": -10.0, "asym": 0.06, "curve": -12.0, "open": 1.45, "smirk": 0.0},
+	"deadpan": {"lid": 0.28, "pupil": 0.92, "eye": 0.94, "brow": -0.004, "tilt": 1.0, "asym": 0.0, "curve": 2.0, "open": 0.8, "smirk": 0.0},
+	"curious": {"lid": 0.0, "pupil": 1.02, "eye": 1.12, "brow": 0.022, "tilt": 9.0, "asym": 0.14, "curve": 8.0, "open": 0.95, "smirk": 0.0},
+	"wobble": {"lid": 0.22, "pupil": 1.0, "eye": 0.86, "brow": -0.012, "tilt": -12.0, "asym": 0.0, "curve": -10.0, "open": 0.72, "smirk": 0.0},
+}
+var face_state := {}
+
+
+## Holds an expression for a moment. The face is readable at ten metres, which
+## is what makes her reactions land during play without dialogue.
+func perform(name: String, seconds := 2.6) -> void:
+	if not FACES.has(name):
+		return
+	if face_name == name and face_time > seconds * 0.5:
+		return
+	face_name = name
+	face_time = seconds
+	squash = 1.0
+	match name:
+		"spooked":
+			_flutter(1.45)
+		"mischief":
+			_flutter(1.32)
+		"smug":
+			_flutter(1.16)
+		"cool":
+			_flutter(0.92)
+		"warm":
+			_flutter(1.1)
+
+
+## Rebuilds the mouth ribbon. Positive curve lifts the corners into a smile;
+## smirk lifts one corner only, which is most of her personality.
+func _shape_mouth(curve: float, open: float, smirk: float) -> void:
+	if not is_instance_valid(mouth_instance):
+		return
+	var points := 18
+	var half := 0.080 + 0.006 * open
+	var thickness := 0.008 + 0.008 * open
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for i in points:
+		var t := (float(i) / float(points - 1)) * 2.0 - 1.0
+		var y := 0.091 + curve * 0.0012 * t * t + smirk * 0.014 * t
+		var taper := 1.0 - 0.42 * t * t
+		var z := 0.706 - 0.030 * t * t
+		verts.append(Vector3(t * half, y + thickness * taper * 0.5, z))
+		verts.append(Vector3(t * half, y - thickness * taper * 0.5, z))
+		normals.append(Vector3(0, 0, 1))
+		normals.append(Vector3(0, 0, 1))
+	for i in points - 1:
+		var a := i * 2
+		indices.append_array([a, a + 2, a + 1, a + 2, a + 3, a + 1])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_INDEX] = indices
+	mouth_mesh.clear_surfaces()
+	mouth_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+
+
+func _active_face() -> String:
+	match emote:
+		"celebrate", "excited":
+			return "warm"
+		"curious":
+			return "curious"
+		"sad":
+			return "wobble"
+	return face_name
+
+
+func _pose_face() -> void:
+	var spec: Dictionary = FACES.get(_active_face(), FACES["casual"])
+	if face_state.is_empty():
+		face_state = spec.duplicate()
+	for key: String in spec:
+		face_state[key] = lerpf(float(face_state.get(key, spec[key])), float(spec[key]), 0.2)
+	var lid := float(face_state["lid"])
+	var curve := float(face_state["curve"])
+	var open := float(face_state["open"])
+	var smirk := float(face_state["smirk"])
+	var pupil := float(face_state["pupil"])
+	var tilt := float(face_state["tilt"])
+	var asym := float(face_state["asym"])
+	var lift := float(face_state["brow"])
+	var eye_open := float(face_state["eye"])
+	var blink := 0.16 if blink_for > 0.0 else 1.0
+	for i in 2:
+		var side := -1.0 if i == 0 else 1.0
+		var eye := eye_left if i == 0 else eye_right
+		if is_instance_valid(eye):
+			eye.scale = Vector3(0.86, eye_open * blink, 0.46)
+		var pupil_mesh := pupils[i] if i < pupils.size() else null
+		if is_instance_valid(pupil_mesh):
+			pupil_mesh.scale = Vector3(0.82 * pupil, pupil * blink, 0.36)
+		var lid_mesh := lids[i] if i < lids.size() else null
+		if is_instance_valid(lid_mesh):
+			lid_mesh.scale = Vector3(0.94, 0.11 + 0.58 * lid, 0.44)
+			lid_mesh.position.y = 0.322 - 0.070 * lid
+			lid_mesh.visible = lid > 0.10
+		var brow := brows[i] if i < brows.size() else null
+		if is_instance_valid(brow):
+			brow.position.y = 0.368 + lift - (0.010 * asym * side)
+			brow.rotation_degrees.z = tilt * side + asym * 22.0 * side
+	var count := mouth_parts.size()
+	for i in count:
+		var segment := mouth_parts[i]
+		if not is_instance_valid(segment):
+			continue
+		var t := (float(i) / maxf(1.0, float(count - 1))) * 2.0 - 1.0
+		segment.position.y = 0.090 + (t * t - 0.4) * curve * 0.0016 + t * smirk * 0.012
+		segment.position.x = t * 0.038
+		segment.scale = Vector3(1.0, open, 1.0)
+		segment.rotation_degrees.z = -t * (curve * 0.8 + smirk * 10.0)
+		segment.position.z = 0.697 - absf(t) * 0.010
 
 
 func rng_blink() -> float:
