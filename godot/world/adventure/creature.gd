@@ -206,6 +206,14 @@ func _build_sculpt(kind_name: String, skin: Material, belly: Material, accent: M
 	add_child(sculpt)
 	sculpt.scale = Vector3.ONE * scale_factor
 	body = sculpt.find_child("Body", true, false) as MeshInstance3D
+	if body == null:
+		# A failed or re-imported GLB must not leave an invisible creature
+		# standing where a character should be, so fall back to the primitives.
+		push_warning("StorybookCreature: %s sculpt had no Body; using primitives" % kind_name)
+		sculpt.queue_free()
+		_build_primitive_body(skin, belly, accent)
+		_build_primitive_head(skin)
+		return
 	# A sculpt unions its head into the body, so there is no head node to turn;
 	# _pose_face leans the whole body toward the look target instead.
 	if body:
