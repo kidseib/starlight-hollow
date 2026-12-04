@@ -28,7 +28,7 @@ of the adventure, never a shooting gallery.
 | --- | --- | --- |
 | 9.1 | The Sleeping Star Tree — Meadow and Grove | published for Windows |
 | 9.2 | The River of Numbers — Falls and Peaks | validated Windows development preview |
-| 9.3 | Stories and Secrets — Storysong and Cove | Windows development preview and final QA |
+| 9.3 | Stories and Secrets — Storysong and Cove | automated gate passed, Windows development preview |
 | 9.4 | The Wishing Lights — Hollow, finale and postgame | not started |
 | 9.5 | Connected campaign validation, refinement, balancing | not started |
 
@@ -326,7 +326,10 @@ open. Alpha 9.1 remains the public prerelease.
 - The rendered mechanics scenario passed 41 checks. The
   [regional captures](docs/qa/alpha93/glade-and-cove.jpg) show both stage endings,
   the open chest and the restored beacon at diagnostic camera positions.
-  The campaign also passed from the exported Windows resource pack in Linux.
+  All 25 headless scripts passed. The graphical A, B and C scenarios passed
+  23, 70 and 73 checks, respectively. The campaign also passed from the
+  exported Windows resource pack in Linux.
+  [Windows preview workflow for b15d164](https://github.com/kidseib/starlight-hollow/actions/runs/47383319569)
 
 Next, make the final Star Tree restoration lead into Lantern Hollow's
 celebration and postgame. Preserve the existing first-wish path for older
