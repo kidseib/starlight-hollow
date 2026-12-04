@@ -449,10 +449,15 @@ func _process(delta: float) -> void:
 		spin -= step
 	if not pending_quip.is_empty():
 		pending_quip_at -= delta
-		if pending_quip_at <= 0.0 and cooldown <= 0.0:
+		# The line is only cleared once it is actually spoken: opening the book
+		# during the hold used to drop the joke for good. If it is still blocked
+		# well past its moment, it is dropped instead of ambushing the child.
+		if pending_quip_at <= 0.0 and cooldown <= 0.0 and quip_enabled:
 			var waiting := pending_quip
 			pending_quip = ""
 			quip(waiting, true)
+		elif pending_quip_at < -14.0:
+			pending_quip = ""
 	if quip_enabled and is_instance_valid(target):
 		# The meadow owns the modal flag (book, settings, parent gate) and sets
 		# quip_enabled from it, so nothing is said over a child reading.

@@ -39,9 +39,11 @@ game is `[clip id, caption]` and `meadow._speak` used to dereference the clip
 unconditionally, so the first version of this feature would have crashed on its
 first joke. `_speak` now has an explicit caption-only branch that stops the
 voice, shows the caption for a reading-length duration and logs the event as
-`captioned`. A quip never passes `force`, so it cannot cut across the retry help
-the child is already hearing, and the ambient timer is suspended while the tree
-is paused so nothing talks over the celebration book.
+`captioned`. A fumble joke is queued through `quip_later()` rather than fired
+immediately, so it cannot cut across the retry help the child is already
+hearing; the queue only skips the cooldown, never the help. `quip_enabled` is
+driven from `hud.modal_open()`, so nothing talks over the celebration book,
+settings or the grown-up gate.
 
 **Cadence.** One ambient observation every 62–112 s: about one in five is about
 something strange and one in ten is a harmless prank. Region pools hold 3–6
