@@ -5,11 +5,13 @@ Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
 for the current owner brief. This file records what is true right now; older
 notes below describe what was true when they were written.
 
-> **Current Alpha 9.4 checkpoint.** The restored Star Tree opens the moon trail.
-> Lantern Hollow now has a three-part playable celebration and a replayable
-> credits book. The original first-wish path, treasures and return lanterns
-> remain available. See `ALPHA9_PROGRESS.md` for release evidence and the
-> uninterrupted campaign gate.
+> **Current Alpha 10 development checkpoint.** Alpha 9.4 adds the playable
+> Lantern Hollow festival and persistent postgame. Alpha 9.5 connects the
+> campaign and verifies an ordinary-input fresh save through both story
+> choices. Alpha 10 starts with Honey's original character meshes and the new
+> Meadow entry composition. Start with the [live tracker](ALPHA9_PROGRESS.md)
+> and [rendered presentation captures](docs/qa/alpha10/presentation.jpg).
+> Continue with Falls rim art, terrain joins and original landmark meshes.
 
 > **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
 > `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The

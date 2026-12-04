@@ -1,6 +1,8 @@
 class_name Honey
 extends Node3D
 
+const SCULPT := preload("res://assets/models/honey_sculpt.glb")
+
 signal spoke(line: Array)
 signal petted
 
@@ -11,8 +13,6 @@ var time := 0.0
 var mood := 0.0
 var cooldown := 0.0
 var heart_time := 0.0
-var wing_left: MeshInstance3D
-var wing_right: MeshInstance3D
 var wing_left_root: Node3D
 var wing_right_root: Node3D
 var wing_left_lower: MeshInstance3D
@@ -43,21 +43,9 @@ func _ready() -> void:
 	var amber := Scenery.material(Color("#d98a3a"), 0.08)
 	var dark := Scenery.material(Color("#3b2b45"))
 	var white := Scenery.material(Color("#fff8e8"))
-	var glass := Scenery.material(Color("#d8f6ff"))
-	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.albedo_color.a = 0.72
-	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
-	glass.emission_enabled = true
-	glass.emission = Color("#dff8ff")
-	glass.emission_energy_multiplier = 0.25
-	body = Scenery.orb(self, 0.36, Vector3.ZERO, gold)
-	body.scale = Vector3(1.0, 0.92, 1.22)
-	for z in [-0.16, 0.02, 0.20]:
-		var stripe := Scenery.ring(self, 0.30, 0.045, Vector3(0, 0, z), amber)
-		stripe.rotation_degrees.x = 90.0
-		stripe.scale = Vector3(1.0, 1.0, 0.55)
-	var head := Scenery.orb(self, 0.29, Vector3(0, 0.18, 0.38), gold)
-	head.scale = Vector3(1.0, 0.96, 1.0)
+	var model := SCULPT.instantiate() as Node3D
+	add_child(model)
+	body = model.find_child("Thorax", true, false) as MeshInstance3D
 	for side in [-1.0, 1.0]:
 		var eye := Scenery.orb(self, 0.105, Vector3(0.105 * side, 0.23, 0.61), white)
 		eye.scale = Vector3(0.82, 1.0, 0.45)
@@ -83,56 +71,14 @@ func _ready() -> void:
 		var segment := Scenery.box(self, Vector3(width, 0.030, 0.025), Vector3(offset, 0.095 - absf(i - 1) * 0.012, 0.665 - absf(i - 1) * 0.012), dark)
 		segment.rotation_degrees.z = (i - 1) * -14.0
 		mouth_parts.append(segment)
-	var rose := Scenery.material(Color("#f2788e"))
-	var scarf := TorusMesh.new()
-	scarf.inner_radius = 0.205
-	scarf.outer_radius = 0.29
-	scarf.rings = 28
-	scarf.ring_segments = 10
-	var scarf_node := MeshInstance3D.new()
-	scarf_node.mesh = scarf
-	scarf_node.material_override = rose
-	scarf_node.position = Vector3(0, 0.01, 0.29)
-	add_child(scarf_node)
-	var tail := Scenery.box(self, Vector3(0.13, 0.34, 0.045), Vector3(0.22, -0.12, 0.34), rose)
-	tail.rotation_degrees.z = -24.0
-	var satchel := Scenery.box(self, Vector3(0.22, 0.18, 0.13), Vector3(-0.32, -0.14, 0.05), Scenery.material(Color("#8c5b3f")))
-	satchel.rotation_degrees.z = 8.0
-	var strap := Scenery.column(self, 0.026, 0.72, Vector3(-0.20, 0.08, 0.16), Scenery.material(Color("#6b432f")), 6)
-	strap.rotation_degrees.z = 31.0
 	for side in [-1.0, 1.0]:
 		for row in 3:
 			var leg := Scenery.column(self, 0.024, 0.24, Vector3(0.22 * side, -0.24, 0.22 - row * 0.22), dark, 6)
 			leg.rotation_degrees.z = 24.0 * side
-	for side in [-1.0, 1.0]:
-		# Wings live on a pivot so the whole wing sweeps, with a second smaller
-		# lobe and painted veins instead of one flat oval per side.
-		var root := Node3D.new()
-		add_child(root)
-		root.position = Vector3(0.30 * side, 0.24, -0.03)
-		var wing_mat := StandardMaterial3D.new()
-		wing_mat.albedo_color = Color(0.90, 0.96, 1.0, 0.62)
-		wing_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		wing_mat.roughness = 0.35
-		wing_mat.metallic_specular = 0.6
-		wing_mat.emission_enabled = true
-		wing_mat.emission = Color("#d9ecff")
-		wing_mat.emission_energy_multiplier = 0.25
-		wing_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		var wing := Scenery.orb(root, 0.35, Vector3(0.22 * side, 0.07, 0.0), wing_mat)
-		wing.scale = Vector3(1.25, 0.10, 0.60)
-		wing.rotation_degrees.z = -20.0 * side
-		var lower := Scenery.orb(root, 0.24, Vector3(0.15 * side, -0.10, 0.05), wing_mat)
-		lower.scale = Vector3(1.05, 0.09, 0.52)
-		lower.rotation_degrees.z = -34.0 * side
-		if side < 0:
-			wing_left = wing
-			wing_left_root = root
-			wing_left_lower = lower
-		else:
-			wing_right = wing
-			wing_right_root = root
-			wing_right_lower = lower
+	wing_left_root = _attach_wing(model, "Left", -1.0)
+	wing_right_root = _attach_wing(model, "Right", 1.0)
+	wing_left_lower = wing_left_root.get_node("LeftLower") as MeshInstance3D
+	wing_right_lower = wing_right_root.get_node("RightLower") as MeshInstance3D
 	# Brows sit above the eyes and carry the expression at a distance.
 	brow_left = Scenery.box(self, Vector3(0.14, 0.028, 0.03), Vector3(-0.10, 0.36, 0.63), dark)
 	brow_right = Scenery.box(self, Vector3(0.14, 0.028, 0.03), Vector3(0.10, 0.36, 0.63), dark)
@@ -191,6 +137,16 @@ func _ready() -> void:
 	glow.light_energy = 0.7
 	glow.omni_range = 2.8
 	add_child(glow)
+
+
+func _attach_wing(model: Node3D, side: String, direction: float) -> Node3D:
+	var pivot := Node3D.new()
+	add_child(pivot)
+	pivot.position = Vector3(0.30 * direction, 0.24, -0.03)
+	for lobe in ["Upper", "Lower"]:
+		var wing := model.find_child(side + lobe, true, false) as MeshInstance3D
+		wing.reparent(pivot, false)
+	return pivot
 
 
 func follow(player: Node3D) -> void:

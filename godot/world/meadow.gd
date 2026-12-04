@@ -645,6 +645,7 @@ func _build_trail() -> void:
 	var stone := Scenery.material(Color("#d7ad86"))
 	var bronze := Scenery.material(Color("#ab6447"))
 	var lamp := Scenery.material(Color("#ffdb9e"), 0.75)
+	var start := AdventureContent.vec(catalog.zones["meadow"].spawn)
 	var ray := PhysicsRayQueryParameters3D.create(Vector3.ZERO, Vector3.ZERO, 1)
 	# Build the trail after the static terrain has registered in physics.
 	await get_tree().physics_frame
@@ -663,6 +664,8 @@ func _build_trail() -> void:
 		if i % 4 == 0:
 			var side := -1.35 if i % 8 == 0 else 1.35
 			var post := point + Vector3(side, 0, -side * 0.5)
+			if Vector2(post.x - start.x, post.z - start.z).length() < 8.0:
+				continue
 			ray.from = post + Vector3.UP * 3
 			ray.to = post - Vector3.UP * 4
 			var post_hit := get_world_3d().direct_space_state.intersect_ray(ray)

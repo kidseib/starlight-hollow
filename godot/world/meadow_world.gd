@@ -18,8 +18,7 @@ const TREE_PATHS := {
 	"pine4": "res://assets/nature/PineTree_4.glb",
 }
 
-## Where the explorer stands when the meadow loads; path furniture keeps clear of it.
-const SPAWN_POINT := Vector2(0.0, 4.0)
+const WELCOME_ARCH := preload("res://assets/models/meadow_welcome_arch.glb")
 
 const PATHS := [
 	[Vector2(0, 34), Vector2(1.2, 31), Vector2(0.2, 28), Vector2(-2.2, 25), Vector2(-3.2, 22), Vector2(-2.4, 19), Vector2(0.8, 17), Vector2(1.8, 14), Vector2(1.1, 11), Vector2(0, 8), Vector2(0, 5)],
@@ -200,6 +199,8 @@ func _build_path_details() -> void:
 	lantern_glow.emission = Color("#ffbf63")
 	lantern_glow.emission_energy_multiplier = 0.9
 	var lantern_index := 0
+	var start := AdventureContent.vec(catalog.zones["meadow"].spawn)
+	var arrival := Vector2(start.x, start.z)
 	for line_index in 3:
 		var line: Array = PATHS[line_index]
 		for i in range(line.size() - 1):
@@ -235,7 +236,7 @@ func _build_path_details() -> void:
 					add_child(chip)
 				if line_index == 0 and step == steps - 1 and lantern_index < 5:
 					var spot := Vector2(p.x + 2.5, p.y)
-					if spot.distance_to(SPAWN_POINT) < 6.0:
+					if spot.distance_to(arrival) < 8.0:
 						continue
 					lantern_index += 1
 					_build_path_lantern(Vector3(spot.x, height_at(spot.x, spot.y), spot.y), lantern_wood, lantern_glow)
@@ -281,44 +282,11 @@ func _build_path_lantern(at: Vector3, wood: StandardMaterial3D, glow: StandardMa
 
 
 func _build_welcome_gate() -> void:
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color("#76503b")
-	wood.roughness = 0.95
-	var beam_y := height_at(0, 24.5) + 3.1
-	for side in [-1.0, 1.0]:
-		var post := MeshInstance3D.new()
-		var post_mesh := CylinderMesh.new()
-		post_mesh.top_radius = 0.16
-		post_mesh.bottom_radius = 0.24
-		post_mesh.height = 3.4
-		post_mesh.radial_segments = 12
-		post.mesh = post_mesh
-		post.material_override = wood
-		post.position = Vector3(4.0 * side, height_at(4.0 * side, 24.5) + 1.6, 24.5)
-		add_child(post)
-	var beam := MeshInstance3D.new()
-	var beam_mesh := BoxMesh.new()
-	beam_mesh.size = Vector3(8.0, 0.22, 0.32)
-	beam.mesh = beam_mesh
-	beam.material_override = wood
-	beam.position = Vector3(0, beam_y, 24.5)
-	add_child(beam)
-	var garland := StandardMaterial3D.new()
-	garland.albedo_color = Color("#f4c86c")
-	garland.emission_enabled = true
-	garland.emission = Color("#ffd98b")
-	garland.emission_energy_multiplier = 0.8
-	for i in 9:
-		var bead := MeshInstance3D.new()
-		var bead_mesh := SphereMesh.new()
-		bead_mesh.radius = 0.075
-		bead_mesh.height = 0.15
-		bead_mesh.radial_segments = 8
-		bead_mesh.rings = 4
-		bead.mesh = bead_mesh
-		bead.material_override = garland
-		bead.position = Vector3(-3.4 + i * 0.85, beam_y - 0.20 - absf(i - 4) * 0.06, 24.5)
-		add_child(bead)
+	var arch := WELCOME_ARCH.instantiate() as Node3D
+	arch.name = "MeadowWelcomeArch"
+	add_child(arch)
+	var at := minf(height_at(-3.8, 24.5), height_at(3.8, 24.5))
+	arch.position = Vector3(0, at - 0.03, 24.5)
 
 
 func _scatter_grass() -> void:

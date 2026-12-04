@@ -117,9 +117,9 @@
       "expected": "The spawn view is clear",
       "actual": "Two posts occupy the lower centre of the frame",
       "root_cause": "meadow_world path lanterns use their own placement pass with no spawn bubble",
-      "fix": null,
-      "status": "open",
-      "evidence": "build/qa/tour_after3/02-first-playable.png"
+      "fix": "Both Meadow path-light passes keep an 8 m radius clear around the data-defined arrival position",
+      "status": "fixed",
+      "evidence": "docs/qa/alpha10/presentation.jpg (top left: fresh Meadow arrival)"
     },
     {
       "id": "QA-010",

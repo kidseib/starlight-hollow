@@ -1,6 +1,6 @@
 # Starlight Hollow — Alpha 9 progress
 
-**Active phase: Alpha 9.5 — Complete Adventure.**
+**Active phase: Alpha 10 — AA presentation.**
 This file is the authoritative tracker for the native Godot track. Update it at
 every milestone and after any interruption. Alpha 8 is closed; its history is
 archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
@@ -367,3 +367,19 @@ profiles. Hardware playtesting and the human listening pass remain open.
   passed 92 checks in X11 with rendering enabled for capture windows.
 - The 9.4 gate passed the 25-script suite and rendered A/B/C (23/70/73).
   [Alpha 9.4 release workflow](https://github.com/kidseib/starlight-hollow/actions/runs/47388186797)
+
+
+## Alpha 10 presentation start (4 December 2026)
+
+- Honey now has an original Blender mesh with a rounded banded body, folded
+  scarf, stitched satchel, and veined wing lobes. The mesh uses the existing
+  expression rig, wing motion, dialogue, and interaction logic.
+- Meadow's entrance frames the Star Tree with an original timber arch and
+  sun medallion. Both path-light placement passes measure from the real
+  arrival point, keeping foreground posts out of the opening sightline
+  (QA-009).
+- Inspected [rendered arrival and character close-ups](docs/qa/alpha10/presentation.jpg).
+  Presentation and Honey expressions passed 4 and 9 checks respectively.
+- Continue with the Falls rim plates (QA-008), scattered pale props (QA-020)
+  and terrain banding. Extend the Meadow treatment to island landmarks and
+  character rigs, then check animations, sound and camera comfort in motion.

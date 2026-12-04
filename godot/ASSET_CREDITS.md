@@ -57,6 +57,13 @@ build without opening the source tree.
   Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
   `23f5ea0a193a37551d49f1faaaba1188a2eaa089964000dbe3530ac340d9f73d`.
 
+- These original Alpha 10 GLBs were made in Blender 4.3.2 with the included
+  source scripts:
+  - `assets/models/honey_sculpt.glb` from `tools/build_honey.py`. SHA-256
+    `0482d6b320a4fa575290e16ae6b146bfb85902cc2cddef5879771b4412737712`.
+  - `assets/models/meadow_welcome_arch.glb` from `tools/build_meadow_arch.py`.
+    SHA-256 `3db6a0b23441244d3f2c4f73cad28c143fd289ae74d70c5541f6270de02864a6`.
+
 - The Sun, Star and Leaf symbols in `assets/glyphs/trail/` are original vector
   artwork for the Pattern Peaks songboard and stones.
 - The Dog and Hat symbols in `assets/glyphs/story/` are original vector artwork
