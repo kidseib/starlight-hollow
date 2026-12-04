@@ -81,3 +81,9 @@ Two more fixes from the same read:
   chatter the brief warned about.
 
 Suite and `honey_personality` both pass after these changes.
+
+## Release correction
+
+Alpha 10.4's tag was created from `4161fda`, the commit whose suite was red, so
+it is superseded by `godot-alpha.10.5` built from the tree that passes. No tag
+was moved and nothing was force pushed.
