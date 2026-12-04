@@ -267,6 +267,15 @@ Grove. [Release](https://github.com/kidseib/starlight-hollow/releases/tag/godot-
   wheel turning and fills a channel and a downstream flume. Returning to the
   Falls reconstructs partial or completed repair from the existing quest IDs.
   Reduced motion holds the wheel still and keeps the repaired scene visible.
+- The [before and after capture](docs/qa/alpha92/falls-counting-wheel.jpg)
+  comes from `qa_mechanics.gd` at `8b00a28`. That run passed 29 checks, including
+  rays from the normal interaction input for pickup, out-of-order refusal and
+  placement. It uses diagnostic positioning and unlocks. The full 25-script
+  suite passed, including campaign and partial/completed repair restoration.
+  Graphical playthrough B passed 70 checks. A local Windows x64 export passed
+  the adventure smoke test from its embedded pack in Linux.
+  [Windows preview workflow](https://github.com/kidseib/starlight-hollow/actions/runs/47305688447)
 - Next, give the player a sluice handle and a path that opens with the restored
   water. Add context-specific spoken directions and stage the Falls-to-Peaks
   handoff. The Peaks musical trail and the full 9.2 acceptance gate remain open.
+  QA-008 is still visible on the right of the empty-wheel capture.
