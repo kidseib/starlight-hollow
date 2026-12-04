@@ -488,7 +488,8 @@ func _physics_process(delta: float) -> void:
 			sky_writer.approach()
 	var nearby := island.nearest_lesson(explorer.position)
 	var shopping := island.id == "meadow" and market.quote >= 0
-	if nearby and not shopping and nearby.is_visible_in_tree():
+	var regional_audio := is_instance_valid(island.regional_ending) and island.regional_ending.focuses_audio(explorer.position)
+	if nearby and not shopping and not regional_audio and nearby.is_visible_in_tree():
 		nearby.help_after = progress.help_after(nearby.definition.get("study", ""))
 		nearby.approach()
 	if island.id == "meadow":
@@ -1434,6 +1435,8 @@ func _story_intro() -> bool:
 		return false
 	progress.story[line[0]] = true
 	progress.write()
+	if is_instance_valid(island.regional_ending) and not island.quest.complete:
+		line = island.quest.definition.get("guide", line)
 	_record(line)
 	return true
 

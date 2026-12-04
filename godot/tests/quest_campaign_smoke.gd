@@ -29,6 +29,8 @@ func _run() -> void:
         _check(quest.item_nodes.size() == 3, "Quest shows three pieces in " + id)
         _check(quest.target_node != null and quest.target_node.visible, "Quest target is visible in " + id)
         _check(not quest.objective_text().is_empty(), "Quest has a child-facing objective in " + id)
+        if quest.definition.has("finale"):
+            _check(game.voice.stream.resource_path.get_file().get_basename() == quest.definition.guide[0], "Arrival speaks the adventure objective in " + id)
         var spoken := [0]
         var honey := [0]
         quest.narrated.connect(func(_line: Array) -> void: spoken[0] += 1)
@@ -102,6 +104,9 @@ func _complete(quest: IslandQuest) -> void:
             await _whisk_off()
             await _use_ending(0)
             _check(game.island.beacon_active and game.island.landmark_beam.visible, "The player lights the Cove beacon")
+            explorer.position = Vector3(9.5, 1.20, 22.0)
+            await _frames(14)
+            _check(game.voice.stream.resource_path.ends_with("chapter93-cove-lit.ogg"), "Nearby lessons leave the lighthouse narration audible")
         "story":
             var wrong: Dictionary = quest.definition.items[2]
             _check(QuestRules.next_story_page(quest.definition, {"words-page-hat": true}) == "words-page-sun", "An older out-of-order page remains compatible")

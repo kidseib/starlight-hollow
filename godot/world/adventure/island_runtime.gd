@@ -243,7 +243,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		if honey_idle > 24.0:
 			honey_idle = 0.0
 			var hint_target := nearest_lesson(explorer.position)
-			if hint_target and not hint_target.solved:
+			var regional_audio := is_instance_valid(regional_ending) and regional_ending.focuses_audio(explorer.position)
+			if hint_target and not hint_target.solved and not regional_audio:
 				honey.say(hint_target.definition.hint)
 	for lesson in lessons:
 		lesson.face_player(explorer, delta)

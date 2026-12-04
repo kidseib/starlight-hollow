@@ -4,6 +4,8 @@ extends Node3D
 
 signal finished
 
+const AMBIENCE_RADIUS := 11.0
+
 var quest: IslandQuest
 var spec: Dictionary
 var choices: Array[Dictionary] = []
@@ -41,6 +43,12 @@ func setup(region_quest: IslandQuest, ground: Callable, landmark: Node3D) -> voi
 
 func pending() -> bool:
 	return quest.complete and selected.is_empty()
+
+
+func focuses_audio(at: Vector3) -> bool:
+	# Nearby practice stations remain playable, but their automatic greetings
+	# must not talk over the performance or the illuminated shore path.
+	return at.distance_squared_to(global_position) < AMBIENCE_RADIUS * AMBIENCE_RADIUS
 
 
 func prompt(at: Vector3) -> String:
