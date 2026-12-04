@@ -56,9 +56,11 @@ toward the island's stone and darkened 18 %; coloured props keep the gentle pass
 
 ## Performance — all seven regions, walking, 1920×1080
 
-Packaged-class run on the AMD Radeon integrated GPU, real window at true
-1920×1080, isolated save root, injected walking input. 17/17 checks, no region
-unreached.
+Run on the AMD Radeon integrated GPU, real window at true 1920×1080, isolated
+save root, injected walking input. 17/17 checks, no region unreached. This is
+the console engine over the project's loose resources, **not** the exported
+.pck: the only true packaged measurement in this pass is the 12 s smoke on
+`StarlightHollow.exe` (71.0 FPS mean, p95 15.4 ms, 695 draw calls).
 
 | Region | Walking | Crowded | Draws (max) | p99 ms | VRAM |
 |---|---|---|---|---|---|
@@ -72,8 +74,12 @@ unreached.
 | Hollow finale | — | 80.9 | 329 | 15.0 | 164 MB |
 
 Worst mean **67.7 FPS**, worst p99 **18.8 ms**, process working set 720–747 MB
-after fourteen island loads. The 60 FPS target holds everywhere on integrated
-graphics with headroom; 720p runs 84–115 FPS.
+after fourteen island loads; 720p runs 84–115 FPS.
+
+Read that honestly: **mean** frame rate clears 60 FPS in every region and pass,
+but the p99 misses the 16.7 ms 60 Hz budget in Falls crowded (18.8 ms) and
+Meadow crowded (18.0 ms), where the 1 % low also dips to 53.2 and 55.5 FPS.
+Those two views hit 60 FPS on average, not at their worst frames.
 
 Two honest caveats:
 

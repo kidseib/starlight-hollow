@@ -6,7 +6,7 @@
 #     --script res://tools/qa/qa_character_studio.gd -- build/qa/characters
 extends SceneTree
 
-const KINDS := ["mossy", "guardian"]
+const KINDS := ["mossy", "guardian", "letterling"]
 
 
 func _initialize() -> void:

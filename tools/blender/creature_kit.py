@@ -245,16 +245,21 @@ def build_mossy(material):
 
     # Sits proud of the body surface by ~15 mm: coplanar patches z-fight and
     # vanish, which is why the first pass had no belly at all.
-    belly = sphere("Belly", (0.196, 0.105, 0.222), segments=40, rings=20)
-    place(belly, (0.0, -0.246, 0.404))
+    # The patch is a lens, not a disc: its centre must sit clearly proud of the
+    # torso or the body surface pokes through the middle and reads as a navel.
+    belly = sphere("Belly", (0.196, 0.100, 0.216), segments=40, rings=20)
+    place(belly, (0.0, -0.292, 0.410))
     shade(belly)
     set_material(belly, material)
     parts["Belly"] = belly
 
+    # Arms have to clear the torso surface or the wave animation moves something
+    # the player cannot see: the body is 0.355 wide at the waist, so these sit
+    # at 0.352 and hang forward enough to read from the front.
     for side, key in ((-1.0, "ArmL"), (1.0, "ArmR")):
-        arm = sphere(key, (0.086, 0.080, 0.158), segments=32, rings=16)
-        place(arm, (0.302 * side, -0.035, 0.412))
-        arm.rotation_euler = Euler((0.0, math.radians(18.0 * side), 0.0))
+        arm = sphere(key, (0.092, 0.086, 0.172), segments=32, rings=16)
+        place(arm, (0.352 * side, -0.075, 0.400))
+        arm.rotation_euler = Euler((0.0, math.radians(16.0 * side), 0.0))
         bpy.context.view_layer.objects.active = arm
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
         shade(arm)
@@ -293,19 +298,8 @@ def build_mossy(material):
     set_material(tail, material)
     parts["Tail"] = tail
 
-    # Asymmetric moss cushions on one shoulder: a creature that has been out in
-    # the weather, not a symmetrical toy. Tinted with the accent colour.
-    clumps = []
-    for (x, y, z, size) in ((-0.215, 0.055, 0.640, 0.062), (-0.255, 0.020, 0.585, 0.048), (-0.175, 0.105, 0.700, 0.040)):
-        clump = sphere("MossTMP", (size, size * 0.9, size * 0.72), segments=24, rings=12)
-        place(clump, (x, y, z))
-        apply_transform(clump)
-        clumps.append(clump)
-    moss = join(clumps, "Moss")
-    shade(moss)
-    set_material(moss, material)
-    parts["Moss"] = moss
-
+    # Shoulder moss clumps were dropped: half-sunk spheres on a body surface read
+    # as holes, not as weathering.
     return parts
 
 
@@ -381,9 +375,9 @@ def build_guardian(material):
     parts["Bark"] = bark
 
     for side, key in ((-1.0, "ArmL"), (1.0, "ArmR")):
-        arm = sphere(key, (0.074, 0.072, 0.178), segments=32, rings=16)
-        place(arm, (0.300 * side, -0.030, 0.435))
-        arm.rotation_euler = Euler((0.0, math.radians(14.0 * side), 0.0))
+        arm = sphere(key, (0.080, 0.076, 0.188), segments=32, rings=16)
+        place(arm, (0.322 * side, -0.060, 0.430))
+        arm.rotation_euler = Euler((0.0, math.radians(12.0 * side), 0.0))
         bpy.context.view_layer.objects.active = arm
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
         shade(arm)
@@ -397,8 +391,10 @@ def build_guardian(material):
         set_material(foot, material)
         parts[key] = foot
 
-    belly = sphere("Belly", (0.118, 0.082, 0.190), segments=32, rings=16)
-    place(belly, (0.0, -0.232, 0.408))
+    # A wide, high chest patch. The first version was a low narrow almond that
+    # read as a hole rather than a belly.
+    belly = sphere("Belly", (0.150, 0.080, 0.150), segments=32, rings=16)
+    place(belly, (0.0, -0.286, 0.470))
     shade(belly)
     set_material(belly, material)
     parts["Belly"] = belly

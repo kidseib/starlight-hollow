@@ -1,10 +1,12 @@
 class_name StorybookCreature
 extends Node3D
 
-## Rounded, expressive storybook character built from primitives.
-## Moods drive the mouth, brows, pupils and body pose, so a creature can act
-## instead of standing still. Used by Mossy Puff, the Grove Guardian and the
-## Letterlings.
+## Rounded, expressive storybook character.
+##
+## The silhouette comes from one of two places: a Blender sculpt (Mossy Puff and
+## the Grove Guardian, see SCULPTS) or, for the small fliers, rounded primitives.
+## Either way this class builds the eyes, brows and mouth and drives them from
+## moods, so a creature can act instead of standing still.
 
 signal greeted
 signal reacted(kind: String)
@@ -21,14 +23,15 @@ const SCULPTS := {
 
 const KINDS := {
 	"mossy": {
-		"body": "#cfe6b0",
-		"belly": "#f3f7da",
+		"body": "#b3d78a",
+		"belly": "#f7f8e2",
 		"accent": "#7fae57",
 		"height": 1.06,
 		"tuft": true,
 		"wings": false,
 		"eyes": 0.135,
 		"staff": false,
+		"brow": Vector2(0.185, 0.190),
 	},
 	"guardian": {
 		"body": "#5d8a52",
@@ -39,6 +42,10 @@ const KINDS := {
 		"wings": false,
 		"eyes": 0.105,
 		"staff": true,
+		# A smaller, shallower skull needs narrower brows lower on the forehead,
+		# or they read as two green bars floating above the head.
+		"brow": Vector2(0.205, 0.205),
+		"brow_width": 0.105,
 	},
 	"letterling": {
 		"body": "#bfe3ff",
@@ -93,6 +100,9 @@ var tremble := 0.0
 var spin := 0.0
 var wave := 0.0
 var scale_factor := 1.0
+## Where this species' brows sit on the face, in the rig's 1.06 m frame.
+var brow_home := Vector2(0.185, 0.190)
+var brow_width := 0.14
 
 
 func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
@@ -106,6 +116,8 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 	var white := Scenery.material(Color("#fffdf4"))
 	var height: float = spec.height
 	scale_factor = height / 1.06
+	brow_home = spec.get("brow", Vector2(0.185, 0.190))
+	brow_width = spec.get("brow_width", 0.14)
 
 	if SCULPTS.has(kind):
 		_build_sculpt(kind, skin, belly, accent)
@@ -127,7 +139,7 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 		pupil.scale = Vector3(0.9, 1.0, 0.5)
 		var shine := Scenery.orb(holder, eye_size * 0.17, Vector3(eye_size * 0.22, eye_size * 0.32, eye_size * 0.72), white)
 		shine.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var brow := Scenery.box(face, Vector3(0.14, 0.026, 0.03) * scale_factor, Vector3(0.115 * side * scale_factor, 0.185 * scale_factor, 0.19 * scale_factor), accent)
+		var brow := Scenery.box(face, Vector3(brow_width, 0.026, 0.03) * scale_factor, Vector3(0.115 * side * scale_factor, brow_home.x * scale_factor, brow_home.y * scale_factor), accent)
 		brow.rotation.z = 0.12 * side
 		eyes.append(holder)
 		pupils.append(pupil)
@@ -177,7 +189,7 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 	glow.light_energy = 0.0
 	# Kept low and short-range: sitting at head height it blew the crown and the
 	# eyes out to white under bright sun.
-	glow.omni_range = 2.6
+	glow.omni_range = 1.9
 	add_child(glow)
 	glow.position = Vector3(0, 0.52, 0.24)
 	base_y = position.y
@@ -194,7 +206,8 @@ func _build_sculpt(kind_name: String, skin: Material, belly: Material, accent: M
 	add_child(sculpt)
 	sculpt.scale = Vector3.ONE * scale_factor
 	body = sculpt.find_child("Body", true, false) as MeshInstance3D
-	head = sculpt.find_child("Head", true, false) as Node3D
+	# A sculpt unions its head into the body, so there is no head node to turn;
+	# _pose_face leans the whole body toward the look target instead.
 	if body:
 		# Without this the sculpt keeps its flat white authoring clay, which is
 		# why the first in-game shots had a white guardian with green feet.
@@ -215,7 +228,7 @@ func _build_sculpt(kind_name: String, skin: Material, belly: Material, accent: M
 	if tuft_node:
 		tuft_node.material_override = accent
 		tuft = tuft_node
-	for key in ["Moss", "Bark", "Tail", "Staff"]:
+	for key in ["Bark", "Tail", "Staff"]:
 		var detail := sculpt.find_child(key, true, false) as MeshInstance3D
 		if detail:
 			detail.material_override = accent
@@ -383,7 +396,7 @@ func _pose_face(delta: float) -> void:
 		pupils[i].position = Vector3(pupil_offset.x, pupil_offset.y, 0.135 * 0.52 * scale_factor)
 		pupils[i].scale = Vector3(0.9 * pupil_scale, 1.0 * pupil_scale, 0.5)
 		brows[i].rotation.z = brow_tilt * (1.0 if i == 0 else -1.0)
-		brows[i].position.y = (0.185 + brow_tilt * 0.03) * scale_factor
+		brows[i].position.y = (brow_home.x + brow_tilt * 0.03) * scale_factor
 	for i in mouth.size():
 		var segment := mouth[i]
 		var t := (float(i) / float(mouth.size() - 1)) * 2.0 - 1.0
@@ -398,4 +411,4 @@ func _pose_face(delta: float) -> void:
 		arms[1].rotation.z = 0.42 + sin(time * 12.0) * 0.7
 	if tuft:
 		tuft.rotation.z = sin(time * 2.4) * 0.10
-	glow.light_energy = 0.0 if mood == Mood.SCARED else (0.55 if mood == Mood.HAPPY else 0.22)
+	glow.light_energy = 0.0 if mood == Mood.SCARED else (0.34 if mood == Mood.HAPPY else 0.12)
