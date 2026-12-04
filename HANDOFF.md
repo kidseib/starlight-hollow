@@ -1,6 +1,18 @@
 # Starlight Hollow — agent handoff
 
 Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
+
+> **Alpha 10 on-hardware pass (4 December 2026).** Development now runs on the
+> owner's Windows machine with a real GPU. Portable Godot 4.7.2, the Windows
+> export templates and Blender 4.5.3 are in `.toolchain/` (gitignored); nothing
+> was installed system-wide. QA-008, QA-011, QA-020 and the ground wedge banding
+> are fixed at their causes (see `docs/iterations/61-alpha10-presentation.md`).
+> New: `godot/tools/qa/windows/{build,qa,smoke,shot-resize,shot-crop}.ps1`, the
+> shipped `--qa-benchmark` runtime probe and `--data-root=<path>` for isolated
+> QA runs. Measured on the packaged EXE at 1920x1080: 75.6 FPS mean, 13.2 ms
+> median, 15.2 ms p95, 743 draw calls, 120 MB video memory. Draw-call count is
+> the next performance item. Still no human, child, gamepad, touch or listening
+> pass. Read further down for the historical Alpha 9 notes.
 `ALPHA9_PROGRESS.md` for the live checkpoint and `docs/ALPHA9.1-REFERENCE.md`
 for the current owner brief. This file records what is true right now; older
 notes below describe what was true when they were written.

@@ -139,7 +139,7 @@ static func restore_vertex_colors(root: Node) -> void:
 				colored.vertex_color_use_as_albedo = true
 				item.set_surface_override_material(index, colored)
 
-static func pastel_imported_art(root: Node, palette := {}) -> void:
+static func pastel_imported_art(root: Node, palette := {}, island_center := Vector3.ZERO, island_radius := 0.0) -> void:
 	var shader := Shader.new()
 	shader.code = """
 shader_type spatial;
@@ -147,6 +147,9 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform vec3 grass_a : source_color = vec3(0.51, 0.66, 0.43);
 uniform vec3 grass_b : source_color = vec3(0.35, 0.53, 0.34);
 uniform vec3 grass_c : source_color = vec3(0.68, 0.78, 0.52);
+uniform vec3 rim_color : source_color = vec3(0.63, 0.57, 0.46);
+uniform vec3 island_center = vec3(0.0);
+uniform float island_radius = 0.0;
 uniform float brightness : hint_range(0.7, 1.15) = 1.0;
 uniform sampler2D detail_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform float detail_strength = 0.085;
@@ -158,13 +161,31 @@ void vertex() {
 }
 void fragment() {
 	float luma = dot(color_at_vertex, vec3(0.299, 0.587, 0.114));
-	vec3 base = mix(grass_a, grass_b, smoothstep(0.16, 0.58, luma));
-	base = mix(base, grass_c, smoothstep(0.52, 0.90, luma) * 0.42);
+	// The baked island colours swing widely across a handful of large triangles.
+	// Left raw they read as light and dark radial wedges on the ground, so the
+	// field is compressed here and the per-pixel grain carries the fine detail.
+	float field = mix(0.52, luma, 0.46);
+	vec3 base = mix(grass_a, grass_b, smoothstep(0.34, 0.66, field));
+	base = mix(base, grass_c, smoothstep(0.58, 0.84, field) * 0.26);
+	// Keep part of the painted hue so warm trails, stone rims and beach sand stay
+	// theirs; a pure luminance ramp turned every island rim into a grey band.
+	base = mix(base, color_at_vertex, 0.26);
 	float mottle = sin(color_at_world.x * 0.07 + 1.2) * sin(color_at_world.z * 0.055);
 	mottle += sin((color_at_world.x + color_at_world.z) * 0.031) * 0.55;
 	base *= 1.0 + mottle * 0.016;
 	float grain = texture(detail_tex, color_at_world.xz * 0.045).r - 0.5;
 	base *= 1.0 + grain * detail_strength;
+	float fine = texture(detail_tex, color_at_world.xz * 0.21).r - 0.5;
+	base *= 1.0 + fine * 0.035;
+	// The island rim used to read as a pale grey band across the horizon, because
+	// its baked edge colour is a very light tan. Give the outer ring a deliberate
+	// rocky edge that darkens into the sky instead of glowing against it (QA-011).
+	if (island_radius > 0.0) {
+		float distance_from_middle = length(color_at_world.xz - island_center.xz);
+		float edge = smoothstep(island_radius * 0.72, island_radius * 1.0, distance_from_middle);
+		base = mix(base, rim_color, edge * 0.82);
+		base *= 1.0 - edge * 0.26;
+	}
 	ALBEDO = base * brightness;
 	ROUGHNESS = 0.98;
 	SPECULAR = 0.04;
@@ -176,6 +197,10 @@ void fragment() {
 	terrain.set_shader_parameter("grass_b", palette.get("grassB", Color("#527d60")))
 	terrain.set_shader_parameter("grass_c", palette.get("grassC", Color("#b8c78a")))
 	terrain.set_shader_parameter("detail_tex", load("res://assets/nature/meadow_detail.png"))
+	terrain.set_shader_parameter("island_center", island_center)
+	terrain.set_shader_parameter("island_radius", island_radius)
+	var edge_tint: Color = palette.get("edge", Color(0.66, 0.59, 0.48))
+	terrain.set_shader_parameter("rim_color", edge_tint.lerp(Color(0.42, 0.40, 0.36), 0.45))
 	var cache := {}
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var item := node as MeshInstance3D
@@ -199,6 +224,104 @@ void fragment() {
 					soft.emission_energy_multiplier *= 0.45
 				cache[key] = soft
 			item.set_surface_override_material(index, soft)
+
+
+## A low-poly boulder with a mossy crown and a buried skirt, authored here so
+## ground stone has a rounded silhouette and the island palette. Imported rock
+## meshes laid flat read as pale discs at a child's eye height (QA-020).
+static func boulder_mesh(rng: RandomNumberGenerator, sides := 9) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var profile := [
+		[-0.34, 0.82],
+		[0.0, 1.0],
+		[0.34, 0.93],
+		[0.66, 0.70],
+		[0.92, 0.36],
+	]
+	var rings: Array = []
+	for tier: Array in profile:
+		var ring: Array = []
+		for i in sides:
+			var angle := TAU * float(i) / float(sides)
+			var radius: float = float(tier[1]) * (1.0 + rng.randf_range(-0.12, 0.12))
+			ring.append(Vector3(cos(angle) * radius, float(tier[0]) + rng.randf_range(-0.04, 0.04), sin(angle) * radius * 0.9))
+		rings.append(ring)
+	var crown := Vector3(rng.randf_range(-0.09, 0.09), 1.05, rng.randf_range(-0.08, 0.08))
+	var low := Color("#736c5d")
+	var high := Color("#9aa37f")
+	for ring_index in rings.size() - 1:
+		var lower: Array = rings[ring_index]
+		var upper: Array = rings[ring_index + 1]
+		for i in sides:
+			var next := (i + 1) % sides
+			var a: Vector3 = lower[i]
+			var b: Vector3 = lower[next]
+			var c: Vector3 = upper[next]
+			var d: Vector3 = upper[i]
+			var height := (a.y + b.y + c.y + d.y) * 0.25
+			var tint := low.lerp(high, clampf((height + 0.34) / 1.4, 0.0, 1.0))
+			tint = tint.lerp(tint.lightened(0.08), rng.randf_range(0.0, 0.4))
+			var outward := Vector3(a.x + c.x, 0.0, a.z + c.z)
+			_add_faceted_quad(surface, a, b, c, d, tint, outward)
+	var top: Array = rings[rings.size() - 1]
+	for i in sides:
+		var next := (i + 1) % sides
+		var rim: Vector3 = top[i]
+		var rim_next: Vector3 = top[next]
+		var outward := Vector3(rim.x + rim_next.x, 0.2, rim.z + rim_next.z)
+		_add_faceted_triangle(surface, rim, rim_next, crown, high.lerp(Color("#c3cb9c"), 0.5), outward)
+	surface.generate_normals()
+	return surface.commit()
+
+
+static func _add_faceted_quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color, outward: Vector3) -> void:
+	_add_faceted_triangle(surface, a, b, c, tint, outward)
+	_add_faceted_triangle(surface, a, c, d, tint, outward)
+
+
+## Adds one flat-shaded triangle, flipping the winding so the face always points
+## away from the boulder's axis. Culling then stays on and the facets read clean.
+static func _add_faceted_triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, tint: Color, outward: Vector3) -> void:
+	if (b - a).cross(c - a).dot(outward) < 0.0:
+		var swap := b
+		b = c
+		c = swap
+	surface.set_color(tint)
+	surface.add_vertex(a)
+	surface.set_color(tint)
+	surface.add_vertex(b)
+	surface.set_color(tint)
+	surface.add_vertex(c)
+
+
+## A chamfered stone slab standing in for a baked pancake plate. Same footprint,
+## but cut stone with a darker foot instead of a flat grey disc.
+static func stone_slab(parent: Node3D, radius: float, height: float, at: Vector3, tint: Color) -> Node3D:
+	var group := Node3D.new()
+	group.position = at
+	parent.add_child(group)
+	var body := CylinderMesh.new()
+	body.top_radius = radius * 0.93
+	body.bottom_radius = radius * 1.01
+	body.height = maxf(height, 0.18)
+	body.radial_segments = 30
+	var item := MeshInstance3D.new()
+	item.mesh = body
+	item.material_override = material(tint)
+	item.position.y = body.height * 0.5
+	group.add_child(item)
+	var foot_mesh := CylinderMesh.new()
+	foot_mesh.top_radius = radius * 1.02
+	foot_mesh.bottom_radius = radius * 0.96
+	foot_mesh.height = maxf(height * 0.34, 0.1)
+	foot_mesh.radial_segments = 30
+	var foot := MeshInstance3D.new()
+	foot.mesh = foot_mesh
+	foot.material_override = material(tint.darkened(0.26))
+	foot.position.y = foot_mesh.height * 0.5
+	group.add_child(foot)
+	return group
 
 
 static func _quiet_color(color: Color) -> Color:

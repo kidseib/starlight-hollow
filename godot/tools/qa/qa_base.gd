@@ -221,25 +221,39 @@ func _unlock_all() -> void:
 # --- evidence --------------------------------------------------------------
 
 
+## A windowed run loses focus to the console or another app, and the game pauses
+## itself on focus-out. Put the child back in control so a capture shows play.
+func _ensure_playing() -> void:
+	if not is_instance_valid(game):
+		return
+	if not is_instance_valid(explorer) or explorer.active:
+		return
+	game.hud.hide_menu()
+	explorer.set_active(true)
+
+
 func _capture(name: String) -> void:
 	if not capture_enabled:
 		return
+	_ensure_playing()
 	# The window texture can trail the live scene under software rendering, so ask
 	# an external X grabber for the shot when one is watching; fall back to the
-	# engine grab for plain single-process runs.
+	# engine grab for plain single-process runs. A Windows desktop run has no X
+	# grabber, so STARLIGHT_QA_GRABBER=0 skips the wait and uses the engine grab.
 	var png := out_dir.path_join(name + ".png")
-	var request := out_dir.path_join(name + ".req")
 	# Drop any shot left by an earlier run so the wait below cannot accept it.
 	DirAccess.remove_absolute(png)
-	var file := FileAccess.open(request, FileAccess.WRITE)
-	if file != null:
-		file.close()
-		var deadline := Time.get_ticks_msec() + 4000
-		while Time.get_ticks_msec() < deadline and not FileAccess.file_exists(png):
-			await create_timer(0.1).timeout
-		DirAccess.remove_absolute(request)
-		if FileAccess.file_exists(png):
-			return
+	if OS.get_environment("STARLIGHT_QA_GRABBER") != "0":
+		var request := out_dir.path_join(name + ".req")
+		var file := FileAccess.open(request, FileAccess.WRITE)
+		if file != null:
+			file.close()
+			var deadline := Time.get_ticks_msec() + 4000
+			while Time.get_ticks_msec() < deadline and not FileAccess.file_exists(png):
+				await create_timer(0.1).timeout
+			DirAccess.remove_absolute(request)
+			if FileAccess.file_exists(png):
+				return
 	await create_timer(0.5).timeout
 	for i in 3:
 		await RenderingServer.frame_post_draw

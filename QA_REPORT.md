@@ -406,10 +406,10 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-005 | P2 | Codex could not be closed with Esc | Fixed |
 | QA-006 | P3 | Console screenshot lied in headless | Fixed |
 | QA-007 | P2 | Screenshot harness captured stale frames | Fixed (tooling) |
-| QA-008 | P3 | Stacked rock plates read as floating, falls rim | Folded into 8.3 |
+| QA-008 | P3 | Stacked rock plates read as floating, falls rim | Fixed in Alpha 10 (stage dressing) |
 | QA-009 | P2 | Meadow lantern stood inside the spawn view | Fixed |
 | QA-010 | P3 | Duplicate `Lantern Hollow` chapter title | Fixed (`The Wishing Lights`) |
-| QA-011 | P2 | Washed-out horizon band on all islands | Improved (8.3) |
+| QA-011 | P2 | Washed-out horizon band on all islands | Fixed in Alpha 10 (terrain shader + rim) |
 | QA-012 | P2 | Lantern Hollow arrival view blocked by the lantern stand | Fixed |
 | QA-013 | P1 | Meadow grass rendered as a bare flat plane | Fixed |
 | QA-014 | P2 | Islands had no path language between spawn, landmark and stations | Fixed |
@@ -418,7 +418,7 @@ Machine-readable tracker: `qa-defects.json`.
 | QA-017 | P2 | Unattached puzzle stage art floated over every island | Fixed |
 | QA-018 | P2 | QA harness could reuse a stale screenshot | Fixed (tooling) |
 | QA-019 | P3 | Completed word banner overlapped the arch; placed letters read as eggs | Fixed |
-| QA-020 | P3 | Pale stone discs read as white litter at distance | Open (8.3 props) |
+| QA-020 | P3 | Pale stone discs read as white litter at distance | Fixed in Alpha 10 (authored boulders) |
 | QA-021 | P1 | Grove completion signal aborted the campaign chain | Fixed |
 | QA-022 | P1 | Storybook landmark had no collision and blocked a lesson | Fixed |
 | QA-023 | P2 | Companion hovered in the near field and blocked the view | Fixed |

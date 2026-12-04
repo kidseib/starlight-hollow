@@ -103,10 +103,10 @@
       "repro": "Travel to falls and look east from the arch (10-falls-arrival.png)",
       "expected": "Distant rock formations read as grounded cliffs",
       "actual": "The stepped plates have visible gaps and no contact shadow, so they look like they hover above the horizon",
-      "root_cause": "Comes from the imported falls scenery art. Hiding Mesh, Mesh3, Mesh4, Mesh5 and the sky meshes one at a time did not remove it, so it is baked into the walkable terrain silhouette or a static mesh that cannot be toggled without deleting terrain",
-      "fix": null,
-      "status": "open",
-      "evidence": "build/qa/falls_probe/ (baseline plus six hidden-node variants); godot/build/qa/tour_ext/10-falls-arrival.png 2x crop"
+      "root_cause": "The plates are decorative meshes inside the imported `falls-puzzles.glb` stage art: each mechanism ships wide, thin discs (the widest 6.8 m across and 0.58 m tall) stacked on one another, with cold blue-grey albedo and no contact shadow. Hiding individual meshes of the island (`Mesh`, `Mesh2`) never removed them because they belong to the stage-art layer, which nothing tinted",
+      "fix": "world/adventure/stage_dressing.gd (new): IslandRuntime._attach_stage() now dresses both the closed and open group of every attached mechanism. Wide thin plates (>=1.6 m across, <=1.0 m tall) are hidden and replaced in place by an authored chamfered stone slab with a darker foot and a ring of bedded stones, as a child of the same group so visibility still follows _stage_state(); remaining stage materials are warmed into the island palette and their roughness raised. worlds/scenery.gd gains Scenery.stone_slab() and _add_faceted_* helpers",
+      "status": "fixed",
+      "evidence": "godot/build/qa/alpha10/falls-wheel.png and falls-rim.png (Windows, AMD Radeon, 1280x720); stage art hidden vs shown in godot/build/qa/probe-layers/"
     },
     {
       "id": "QA-009",
@@ -142,12 +142,10 @@
       "repro": "Any arrival capture, look at the horizon line",
       "expected": "Horizon colour continues the island palette",
       "actual": "A pale grey-green band separates ground and sky",
-      "root_cause": "Fog and horizon card colours were tuned for an older palette",
-      "fix": "world/storybook_scenery.gd: horizon split into a pale far ridge and a deeper near ridge, each with a world-height shader fade toward the sky colour instead of one flat unshaded ring",
-      "status": "carried into 9.2 (cosmetic)",
-      "evidence": "build/qa/tour_after3/10-grove-arrival.png vs build/qa/tour_horizon2/10-grove-arrival.png",
-      "note": "The hard band edge is gone; the ridges are still very subtle. Further palette work belongs to Alpha 8.3.",
-      "justification": "Inherited island-mesh horizon band; no gameplay, navigation or readability impact on 9.1 beats. Recorded for the terrain pass in 9.2."
+      "root_cause": "Two causes. The island terrain shader (`Scenery.pastel_imported_art`) discarded vertex-colour hue and rebuilt the ground from luminance alone, so the baked pale-tan rim became a grey-green band; and the distant ridge ring blended its crowns fully toward the very light sky-bottom colour, producing a second pale band above it",
+      "fix": "world/scenery.gd: the terrain shader now compresses the baked brightness field (which also removed the wide radial wedge banding), keeps 26% of the painted hue, and adds an island-centre/radius-driven rim treatment that mixes the rim into a darker warm stone and darkens it. world/storybook_scenery.gd: ridge crowns fade toward a computed haze colour with a k*k curve instead of a full sky blend",
+      "status": "fixed",
+      "evidence": "godot/build/qa/alpha10/falls-horizon.png (before: godot/docs/qa/alpha82/horizon-grove-after.png); a sun-off and an unshaded pass in godot/build/qa/probe-terrain/ prove the band was albedo, not lighting"
     },
     {
       "id": "QA-012",
@@ -265,10 +263,10 @@
       "repro": "Look any island release screenshot, e.g. 12-meadow-lookaround-godot-alpha.8.4.png, or walk the island paths",
       "expected": "Ground stones read as embedded pebbles with some size variation and darker tone at distance",
       "actual": "Dozens of identical pale flat discs sit on the grass and paths; at 20-40 m they read as white litter",
-      "root_cause": "island scenery scatters one flat stone mesh at a single pale tone with little scale spread and no distance shading",
-      "fix": "Open. Needs the 8.3 prop-placement pass: vary scale/rotation/tone, sink each stone into the ground, thin the count near paths.",
-      "status": "open",
-      "evidence": "godot/docs/qa/alpha84/island-stone-discs.png"
+      "root_cause": "StorybookScenery._build_rocks() took an imported rock GLB, rotated it -90 degrees on X and scaled it by 100x, which laid a rounded rock flat into a pale disc; the same mesh and tone were repeated at low scale spread",
+      "fix": "world/storybook_scenery.gd: ground stone is now an authored low-poly boulder (Scenery.boulder_mesh()) with a mossy crown, a buried skirt, per-vertex two-tone colour, varied non-uniform scale, a small random tilt and no flat lay-down; a separate pebble pass fills bare ground. Collision moved to the new sizes. The pale blue-grey rocks inside the imported puzzle art are warmed by StageDressing._warm_materials()",
+      "status": "fixed",
+      "evidence": "godot/build/qa/alpha10/falls-ground.png vs godot/docs/qa/alpha84/island-stone-discs.png (same camera intent, Windows AMD Radeon)"
     },
     {
       "id": "QA-021",

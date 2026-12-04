@@ -383,3 +383,59 @@ profiles. Hardware playtesting and the human listening pass remain open.
 - Continue with the Falls rim plates (QA-008), scattered pale props (QA-020)
   and terrain banding. Extend the Meadow treatment to island landmarks and
   character rigs, then check animations, sound and camera comfort in motion.
+
+## Alpha 10 on-hardware pass (4 December 2026)
+
+Work moved off the cloud/llvmpipe checkpoint onto the owner's machine (ASUS ROG
+Ally Z1, Windows 11, AMD Radeon integrated). Full detail, including the measured
+numbers and everything that was *not* verified, is in
+`docs/iterations/61-alpha10-presentation.md`.
+
+### Toolchain (portable, nothing system-wide)
+
+`.toolchain/` (gitignored) holds Godot 4.7.2 stable win64 and Blender 4.5.3 LTS;
+Windows export templates are installed at
+`%APPDATA%/Godot/export_templates/4.7.2.stable`. Earlier captures in
+`godot/docs/qa/` were all software-rendered; captures from this pass are not.
+
+### Defects fixed
+
+| ID | Root cause found | Fix |
+| --- | --- | --- |
+| QA-020 | `_build_rocks()` laid a rock GLB flat at 100× scale, so it became a pale disc repeated on every island | Authored low-poly boulders with mossy crowns, buried skirts, varied scale/tilt and a pebble pass; collision follows |
+| QA-008 | Not terrain: decorative plates inside `falls-puzzles.glb`, up to 6.8 m across and 0.58 m tall, cold grey and stacked | New `world/adventure/stage_dressing.gd` warms the stage materials and replaces each wide thin plate with a chamfered stone slab plus a ring of bedded stones, inside the same group so `_stage_state()` keeps visibility |
+| QA-011 | Terrain shader rebuilt ground from luminance only (hue discarded) and the ridge faded fully to the very light sky colour | Shader compresses the baked field, keeps 26% of the painted hue and darkens the rim into warm stone using an island-centre/radius uniform; ridges fade to a computed haze on a `k*k` curve |
+| — | Wide light/dark radial wedges on island ground | Same shader change: the baked brightness field is compressed and per-pixel grain carries the detail |
+| Windows | `storage_paths_smoke` simulated read-only with `chmod`, absent on Windows, so the suite was red on the primary platform | A file placed where the `data` folder belongs fails every write on every OS; assertions unchanged |
+
+### New production tooling
+
+- `godot/tools/qa/windows/build.ps1`, `qa.ps1`, `smoke.ps1`, `shot-resize.ps1`,
+  `shot-crop.ps1`. `qa.ps1` parses `run_suite.sh` so Windows and Linux CI cannot
+  drift.
+- `--data-root=<path>` in the shipped game: a packaged run can use a throwaway
+  data root and never touch a player's saves.
+- `--qa-benchmark[=N]` (`world/qa_benchmark.gd`): the packaged build leaves the
+  title screen, renders for real and writes `data/logs/benchmark.json`.
+- `qa_base`: `STARLIGHT_QA_GRABBER=0` and `_ensure_playing()` for desktop runs.
+
+### Measured on the packaged EXE (AMD Radeon integrated, hardware)
+
+| Run | FPS mean | frame ms mean / median / p95 / max | draw calls |
+| --- | --- | --- | --- |
+| 1920×1080, 15 s | 75.6 | 13.23 / 12.96 / 15.17 / 137.8 | 743 mean, 910 max |
+| 1280×720, 15 s | 76.1 | 13.14 / 12.96 / 15.02 / 138.5 | 740 mean, 910 max |
+
+Primitives ≈ 940k, video memory 120 MB. 60 FPS holds with ~4 ms of p95 headroom
+at 1080p; the single 138 ms frame is a startup hitch. Draw calls (740 mean) are
+the next headroom item and do not change with resolution, so they are scene
+complexity rather than fill rate. Main-memory usage is **not** measured:
+`Performance.MEMORY_STATIC` reports 0 in the export.
+
+### Still open
+
+- Draw-call reduction (740 mean is above what this art style needs).
+- Human, child, gamepad, touch and listening passes: none in this pass.
+- The 1080p number is a 15 s idle opening view, not the busiest campaign moment.
+- Next art target: island landmarks and character rigs under the new palette,
+  then motion, sound and camera comfort.

@@ -33,6 +33,7 @@ var berry: Node3D
 var time := 0.0
 var enabled := false
 var stage_art: Node3D
+var terrain_root: Node3D
 var stage_parts: Dictionary = {}
 var stage_colliders: Dictionary = {}
 var partial_stages := {}
@@ -78,13 +79,18 @@ func _ready() -> void:
 	if id != "meadow":
 		var landscape: Node3D = load("res://assets/models/%s.glb" % id).instantiate()
 		add_child(landscape)
+		terrain_root = landscape
 		Scenery.restore_vertex_colors(landscape)
+		# The rim tint needs the island's own footprint, so the walkable mesh is
+		# located before the terrain shader is installed (QA-011).
+		var walkable: Node = landscape.find_child("Walkable", true, false)
+		var footprint: AABB = (walkable as Node3D).get_aabb() if walkable is Node3D else AABB()
 		Scenery.pastel_imported_art(landscape, {
 			"grassA": AdventureContent.color(int(definition.palette.grassA)),
 			"grassB": AdventureContent.color(int(definition.palette.grassB)),
 			"grassC": AdventureContent.color(int(definition.palette.grassC)),
-		})
-		var walkable: Node = landscape.find_child("Walkable", true, false)
+			"edge": AdventureContent.color(int(definition.palette.get("edge", 0xe0c793))),
+		}, footprint.get_center(), maxf(footprint.size.x, footprint.size.z) * 0.5)
 		walkable.create_trimesh_collision()
 		for child in walkable.get_children():
 			var body := child as StaticBody3D
@@ -128,6 +134,9 @@ func _ready() -> void:
 			lesson.advanced.connect(_step_forward)
 			lesson.completed.connect(func(item: LessonStation) -> void: _stage_state(item.definition.id, true))
 	_hide_unused_stages()
+	# Leftovers outside the attached mechanism groups (curios, decorations baked
+	# into the island art) get the same treatment, but only what is on screen.
+	StageDressing.sweep(stage_art, definition.palette, hash(id))
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
 	_add_landmark()
@@ -793,6 +802,10 @@ func _attach_stage(spec: Dictionary) -> void:
 	var closed := stage_art.find_child("Puzzle%dClosed" % int(spec.art), true, false) as Node3D
 	var open := stage_art.find_child("Puzzle%dOpen" % int(spec.art), true, false) as Node3D
 	stage_parts[spec.id] = [closed, open]
+	# Warm the baked art into the island palette and stand authored stone where it
+	# shipped flat grey discs that read as slabs at the rim (QA-008, QA-020).
+	StageDressing.dress(closed, definition.palette, hash(spec.id))
+	StageDressing.dress(open, definition.palette, hash(spec.id) + 7)
 	var colliders: Array[StaticBody3D] = []
 	for stage: Node3D in [closed, open]:
 		var surface := stage.find_child("WalkSurface", true, false) as MeshInstance3D

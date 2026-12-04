@@ -81,6 +81,11 @@ var star_flying := false
 
 func _ready() -> void:
 	catalog = AdventureContent.new()
+	# A QA run can point the game at a throwaway data folder so a packaged build
+	# is exercised without ever touching a player's real saves.
+	for arg in OS.get_cmdline_args():
+		if arg.begins_with("--data-root="):
+			StoragePaths.configure_test_root(arg.get_slice("=", 1))
 	profile = StoragePaths.profile_for_run()
 	if save_base.is_empty():
 		save_base = StoragePaths.save_base(profile)
@@ -234,6 +239,11 @@ func _ready() -> void:
 		developer_console = DeveloperConsole.new()
 		add_child(developer_console)
 		developer_console.setup(self)
+	if "--qa-benchmark" in OS.get_cmdline_args():
+		var benchmark := QaBenchmark.new()
+		benchmark.name = "QaBenchmark"
+		benchmark.game = self
+		add_child(benchmark)
 
 
 func _unhandled_input(event: InputEvent) -> void:

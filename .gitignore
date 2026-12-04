@@ -12,6 +12,9 @@ release-check/
 
 .toolchains/
 
+# Portable local toolchain (Godot editor, export templates, Blender).
+.toolchain/
+
 # Baked voice clips are generated, never committed.
 public/voice/
 

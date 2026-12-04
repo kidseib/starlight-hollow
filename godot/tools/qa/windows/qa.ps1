@@ -1,0 +1,105 @@
+# Windows-native QA runner for Starlight Hollow.
+#
+#   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1
+#   ... -Fast                 skip the slow full-campaign scripts
+#   ... -Scenario tools/qa/qa_alpha10_art.gd -Out build/qa/alpha10
+#
+# The headless script list is read from tools/qa/run_suite.sh so Windows and
+# Linux CI can never drift apart. Graphical scenarios run on the real desktop
+# with the engine's own screenshot grab.
+param(
+    [switch]$Fast,
+    [string]$Godot = "",
+    [string]$Out = "build/qa/windows",
+    [string[]]$Scenario = @()
+)
+
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "../../..")).Path
+$suitePath = Join-Path $root "tools/qa/run_suite.sh"
+if (-not (Test-Path $suitePath)) { throw "Cannot find $suitePath" }
+
+if (-not $Godot) {
+    if ($env:GODOT) { $Godot = $env:GODOT }
+    elseif (Get-Command godot -ErrorAction SilentlyContinue) { $Godot = (Get-Command godot).Source }
+    else {
+        $portable = Join-Path (Join-Path $root "../.toolchain") "Godot_v4.7.2-stable_win64_console.exe"
+        if (Test-Path $portable) { $Godot = (Resolve-Path $portable).Path }
+    }
+}
+if (-not $Godot -or -not (Test-Path $Godot)) { throw "Godot binary not found. Pass -Godot or set GODOT." }
+
+$outPath = if ([System.IO.Path]::IsPathRooted($Out)) { $Out } else { Join-Path $root $Out }
+New-Item -ItemType Directory -Force $outPath | Out-Null
+$env:STARLIGHT_QA_GRABBER = "0"
+
+Push-Location $root
+try {
+    & $Godot --headless --path $root --import | Out-Null
+
+    if ($Scenario.Count -gt 0) {
+        $fail = 0
+        foreach ($script in $Scenario) {
+            $name = [System.IO.Path]::GetFileNameWithoutExtension($script)
+            $log = Join-Path $outPath "$name.log"
+            Write-Output "run  $name"
+            & $Godot --path $root --audio-driver Dummy --resolution 1280x720 `
+                --script "res://$script" -- $outPath 2>&1 | Tee-Object -FilePath $log | Out-Null
+            $code = $LASTEXITCODE
+            $failures = (Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1)
+            if ($code -ne 0) { $fail++; Write-Output "FAIL $name (exit=$code) -> $log" }
+            else { Write-Output "ok   $name" }
+        }
+        if ($fail -gt 0) { Write-Output "SCENARIOS FAILED: $fail"; exit 1 }
+        Write-Output "SCENARIOS PASSED"
+        exit 0
+    }
+
+    $entries = @()
+    foreach ($line in Get-Content $suitePath) {
+        if ($line -match '^\s*"([^"|]+)\|([^|]*)\|([^"]+)"') {
+            $entries += [pscustomobject]@{ Name = $Matches[1]; Flags = $Matches[2]; Script = $Matches[3]; Slow = $false }
+        }
+    }
+    if ($entries.Count -eq 0) { throw "No test entries parsed from $suitePath" }
+
+    # Entries after the "if [ $FAST -eq 0 ]" guard are the slow full-campaign ones.
+    $guard = (Select-String -Path $suitePath -Pattern 'FAST -eq 0' | Select-Object -First 1).LineNumber
+    if ($guard) {
+        $line = 0
+        for ($i = 0; $i -lt $entries.Count; $i++) { $entries[$i].Slow = $false }
+        $allLines = Get-Content $suitePath
+        $slowScripts = @()
+        for ($n = $guard; $n -lt $allLines.Count; $n++) {
+            if ($allLines[$n] -match '^\s*"([^"|]+)\|([^|]*)\|([^"]+)"') { $slowScripts += $Matches[3] }
+        }
+        foreach ($entry in $entries) { if ($slowScripts -contains $entry.Script) { $entry.Slow = $true } }
+    }
+
+    $fail = 0
+    $summary = @()
+    foreach ($entry in $entries) {
+        if ($Fast -and $entry.Slow) { continue }
+        $log = Join-Path $outPath "$($entry.Name).log"
+        $arguments = @("--headless", "--audio-driver", "Dummy")
+        if ($entry.Flags) { $arguments += $entry.Flags.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries) }
+        $arguments += @("--path", $root, "--script", "res://$($entry.Script)")
+        & $Godot @arguments 2>&1 | Out-File -FilePath $log -Encoding utf8
+        $code = $LASTEXITCODE
+        $match = Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1
+        $failures = if ($match) { [int]$match.Matches[0].Groups[1].Value } else { $null }
+        if ($code -ne 0 -or ($null -ne $failures -and $failures -ne 0)) {
+            $fail++
+            $summary += "FAIL $($entry.Name) (exit=$code failures=$failures) -> $log"
+        }
+        else {
+            $summary += "ok   $($entry.Name)$(if ($null -ne $failures) { " ($failures failures)" })"
+        }
+    }
+    $summary | ForEach-Object { Write-Output $_ }
+    if ($fail -ne 0) { Write-Output "SUITE FAILED: $fail script(s)"; exit 1 }
+    Write-Output "SUITE PASSED"
+}
+finally {
+    Pop-Location
+}

@@ -270,24 +270,47 @@ func _build_shrubs() -> void:
 
 
 func _build_rocks() -> void:
+	# Ground stone is authored here rather than imported: the old path laid a rock
+	# GLB flat at 100x and it read as a pale grey disc repeated across every
+	# island (QA-020). Boulders now stand upright, carry the island palette in
+	# their vertex colours and are bedded into the ground.
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.mesh = _authored_mesh("res://assets/nature/" + ROCK_FILES[rng.randi_range(0, ROCK_FILES.size() - 1)])
-	multi.instance_count = 34
+	multi.mesh = Scenery.boulder_mesh(rng)
+	multi.instance_count = 44
 	var placed := 0
-	for i in 34:
-		var at := _spot(50.0, 7.0)
+	for i in 30:
+		var at := _spot(48.0, 6.0)
 		if at == Vector3(INF, INF, INF):
 			continue
-		var scale := rng.randf_range(0.5, 1.6)
-		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3(scale, scale * 0.82, scale) * 100.0)
-		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.UP * 0.02))
-		if scale > 0.9:
-			_add_rock_collision(at, 0.48 * scale)
+		var size := rng.randf_range(0.42, 1.05)
+		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) \
+			* Basis(Vector3.RIGHT, rng.randf_range(-0.08, 0.08)) \
+			* Basis(Vector3.FORWARD, rng.randf_range(-0.08, 0.08)) \
+			* Basis().scaled(Vector3(size * rng.randf_range(0.92, 1.3), size * rng.randf_range(0.76, 1.05), size))
+		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.DOWN * 0.07))
+		if size > 0.82:
+			_add_rock_collision(at, 0.5 * size)
+		placed += 1
+	# Pebbles break the silhouette of the big stones and fill the bare ground.
+	for i in 14:
+		var at := _spot(40.0, 4.0)
+		if at == Vector3(INF, INF, INF):
+			continue
+		var size := rng.randf_range(0.14, 0.28)
+		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) \
+			* Basis().scaled(Vector3(size, size * rng.randf_range(0.6, 0.9), size * rng.randf_range(0.9, 1.2)))
+		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.DOWN * 0.05))
 		placed += 1
 	multi.visible_instance_count = placed
+	var surface := StandardMaterial3D.new()
+	surface.albedo_color = Color.WHITE
+	surface.vertex_color_use_as_albedo = true
+	surface.roughness = 0.94
+	surface.metallic_specular = 0.08
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
+	node.material_override = surface
 	add_child(node)
 
 
@@ -469,8 +492,16 @@ func _build_horizon() -> void:
 	var grass := AdventureContent.color(int(definition.palette.grassB))
 	# Two rings instead of one: a pale far ridge and a slightly deeper near
 	# ridge. A single flat ring read as a washed band against the sky.
-	_build_ridge_ring(18, 78.0, 98.0, -14.0, -7.0, leaf.lerp(sky, 0.30), sky, grass)
-	_build_ridge_ring(16, 54.0, 72.0, -11.0, -4.0, leaf.lerp(sky, 0.52), sky, grass)
+	# Keep the far hills in the island's own greens. Blending them halfway to the
+	# sky produced the washed grey band that sat across every horizon (QA-011).
+	_build_ridge_ring(24, 82.0, 104.0, -15.0, -6.0, leaf.lerp(grass, 0.16), sky, grass)
+	_build_ridge_ring(20, 56.0, 74.0, -11.0, -2.5, leaf.lerp(grass, 0.34), sky, grass)
+
+
+## Distant hills fade toward haze, not toward the bright sky bottom colour: a
+## full blend made every ridge crown a pale grey-white band on the horizon.
+func _haze_color(sky: Color, grass: Color) -> Color:
+	return sky.darkened(0.16).lerp(grass, 0.22)
 
 
 func _build_ridge_ring(count: int, near: float, far: float, low_y: float, high_y: float, base: Color, sky: Color, grass: Color) -> void:
@@ -490,11 +521,11 @@ func _build_ridge_ring(count: int, near: float, far: float, low_y: float, high_y
 		var at := Vector3(cos(angle) * distance, rng.randf_range(low_y, high_y), sin(angle) * distance)
 		var scale := rng.randf_range(9.0, 17.0)
 		multi.set_instance_transform(i, Transform3D(
-			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(4.5, 9.0), scale * 0.8)), at))
+			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(5.0, 12.0), scale * 0.8)), at))
 		multi.set_instance_color(i, base.lerp(grass, rng.randf_range(0.0, 0.3)))
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
-	node.material_override = _ridge_material(sky)
+	node.material_override = _ridge_material(_haze_color(sky, grass))
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
@@ -516,7 +547,7 @@ void vertex() {
 }
 void fragment() {
 	float k = clamp((height + 12.0) / fade_height, 0.0, 1.0);
-	ALBEDO = mix(tint, sky_color, k * 0.58);
+			ALBEDO = mix(tint, sky_color, k * k * 0.42);
 }
 """
 	var material := ShaderMaterial.new()

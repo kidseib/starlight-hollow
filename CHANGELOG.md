@@ -14,6 +14,13 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+### Godot Alpha 10 (in progress)
+
+- Stones on every island are proper rounded boulders now, with mossy tops and pebbles around them, instead of the same flat pale disc repeated everywhere.
+- The Falls puzzle platforms are cut stone with a ring of set stones, not stacked grey slabs floating at the rim.
+- The horizon is warm again: the ground keeps the colour each island was painted with, so the pale grey band and the light-and-dark wedges on the grass are gone.
+- The Windows build can measure its own smoothness on a real graphics card, and the automated checks now run on Windows too.
+
 ## Godot Alpha 8.3 — 3 December 2026
 
 - Sunbeam Meadow is covered in grass again; the old grass was invisible because the model was a thousand times too small.

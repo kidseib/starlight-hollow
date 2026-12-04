@@ -64,15 +64,19 @@ func _run() -> void:
     _check(DirAccess.dir_exists_absolute(fresh_root.path_join("data/screenshots")), "Screenshots live under the portable data root")
     _check(not FileAccess.file_exists(StoragePaths.save_base() + "-0.json"), "A fresh install starts without inherited progress")
 
+    # An unwritable install has to fail the same way on Windows as on Linux, so
+    # the simulation cannot rely on chmod (absent on Windows). A file standing
+    # where the data folder belongs makes every directory and file write below
+    # it fail on every platform, which is the real condition being tested.
     var readonly_root := ProjectSettings.globalize_path(base).path_join("readonly-install")
     DirAccess.make_dir_recursive_absolute(readonly_root)
-    DirAccess.make_dir_recursive_absolute(readonly_root.path_join("data"))
-    OS.execute("chmod", ["0555", readonly_root.path_join("data")])
+    var blocker := readonly_root.path_join("data")
+    _write(blocker, "not a directory")
     StoragePaths.configure_test_root(readonly_root)
     var readonly_result := StoragePaths.ensure_writable()
-    _check(readonly_result != OK, "A read-only install reports a save failure")
+    _check(readonly_result != OK, "An unwritable install reports a save failure")
     _check(StoragePaths.portable_error() != OK, "The storage error is visible to the game")
-    OS.execute("chmod", ["0755", readonly_root.path_join("data")])
+    DirAccess.remove_absolute(blocker)
 
     var auto_root := ProjectSettings.globalize_path(base).path_join("no-auto-import")
     var auto_legacy := "user://starlight-hollow-adventure-0.json"
