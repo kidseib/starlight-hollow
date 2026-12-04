@@ -41,6 +41,9 @@ var gate_entry: LineEdit
 var gate_error: Label
 var gate_answer := 0
 var parent_unlocked := false
+var celebration_book: PanelContainer
+var celebration_return: Button
+var celebration_totals: Label
 var codex: PanelContainer
 var codex_content: VBoxContainer
 var codex_page := 0
@@ -191,7 +194,7 @@ func show_menu(is_pause: bool) -> void:
 	intro_shade.show()
 	start_card.show()
 	parent_unlocked = false
-	for panel in [import_window, options, comfort, gate, codex]:
+	for panel in [import_window, options, comfort, gate, codex, celebration_book]:
 		if is_instance_valid(panel):
 			panel.hide()
 	import_button.hide()
@@ -209,14 +212,14 @@ func modal_open() -> bool:
 	return import_window.visible or (is_instance_valid(options) and options.visible) \
 		or (is_instance_valid(comfort) and comfort.visible) \
 		or (is_instance_valid(gate) and gate.visible) \
-		or (is_instance_valid(codex) and codex.visible)
+		or (is_instance_valid(codex) and codex.visible) or celebration_book_open()
 
 
 func hide_menu() -> void:
 	start_card.hide()
 	intro_shade.hide()
 	parent_unlocked = false
-	for panel in [import_window, options, comfort, gate, codex]:
+	for panel in [import_window, options, comfort, gate, codex, celebration_book]:
 		if is_instance_valid(panel):
 			panel.hide()
 
@@ -652,6 +655,47 @@ func _close_codex() -> void:
 	if is_instance_valid(codex):
 		codex.hide()
 	if codex_was_active and is_instance_valid(explorer):
+		explorer.set_active(true)
+
+
+func celebration_book_open() -> bool:
+	return is_instance_valid(celebration_book) and celebration_book.visible
+
+
+func show_celebration_book() -> void:
+	if not explorer.active or modal_open():
+		return
+	if not is_instance_valid(celebration_book):
+		celebration_book = _modal()
+		var stack := VBoxContainer.new()
+		stack.custom_minimum_size.x = clampf(size.x - 78.0, 220.0, 416.0)
+		stack.add_theme_constant_override("separation", 11)
+		celebration_book.add_child(stack)
+		var cover := _label("★   The Wishing Lights", 31, Color("#ffdc95"))
+		cover.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(cover)
+		var greeting := _label("Thank you for bringing the light home.", 22, Color("#fff0d7"))
+		greeting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(greeting)
+		celebration_totals = _label("", 17, Color("#e2c3e6"))
+		celebration_totals.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(celebration_totals)
+		stack.add_child(HSeparator.new())
+		stack.add_child(_label("Created by kidseib and the Starlight Hollow team", 16, Color("#fff0d7")))
+		stack.add_child(_label("Godot Engine · Kokoro voice synthesis", 16, Color("#e3c5d9")))
+		stack.add_child(_label("See the download for full asset credits.", 16, Color("#e3c5d9")))
+		celebration_return = _button(stack, "Keep exploring", close_celebration_book)
+	celebration_totals.text = "%d Starberries  ·  %d discoveries  ·  %d return lanterns" % [save.stars.size(), save.discoveries.size(), save.lantern_count()]
+	_open_modal(celebration_book)
+	intro_shade.show()
+	explorer.set_active(false)
+	celebration_return.grab_focus()
+
+
+func close_celebration_book() -> void:
+	if celebration_book_open():
+		celebration_book.hide()
+		intro_shade.hide()
 		explorer.set_active(true)
 
 

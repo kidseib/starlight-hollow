@@ -54,6 +54,10 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var discovery_ids := {"meadow-sunstone": true}
 	var sparkle_ids := {}
 	var gate_ids := {}
+	gate_ids[content.finale.welcome.id] = true
+	gate_ids[content.finale.wish.id] = true
+	for bell: Dictionary in content.finale.bells:
+		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
 	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true}
@@ -164,7 +168,7 @@ func island_unlocked(id: String) -> bool:
 	if id == "meadow":
 		return true
 	if id == "hollow":
-		return wishes > 0
+		return ended or wishes > 0
 	if stars.has(id):
 		return true
 	var index := content.star_order.find(id)
@@ -413,6 +417,15 @@ func _restore_hub(data: Dictionary) -> void:
 
 func lantern_count() -> int:
 	return return_lights.size()
+
+
+func wishing_lights_complete() -> bool:
+	if not ended or not gates.has(content.finale.wish.id) or not gates.has(content.finale.welcome.id):
+		return false
+	for bell: Dictionary in content.finale.bells:
+		if not gates.has(bell.id):
+			return false
+	return true
 
 
 func festival_ready() -> bool:

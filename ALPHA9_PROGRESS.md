@@ -1,6 +1,6 @@
 # Starlight Hollow — Alpha 9 progress
 
-**Active phase: Alpha 9.3 — Stories and Secrets (Glade and Cove).**
+**Active phase: Alpha 9.4 — The Wishing Lights (finale and postgame).**
 This file is the authoritative tracker for the native Godot track. Update it at
 every milestone and after any interruption. Alpha 8 is closed; its history is
 archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
@@ -29,7 +29,7 @@ of the adventure, never a shooting gallery.
 | 9.1 | The Sleeping Star Tree — Meadow and Grove | published for Windows |
 | 9.2 | The River of Numbers — Falls and Peaks | validated Windows development preview |
 | 9.3 | Stories and Secrets — Storysong and Cove | automated gate passed, Windows development preview |
-| 9.4 | The Wishing Lights — Hollow, finale and postgame | not started |
+| 9.4 | The Wishing Lights — Hollow, finale and postgame | implemented and in release validation |
 | 9.5 | Connected campaign validation, refinement, balancing | not started |
 
 These are production checkpoints, not stopping points. Do not ask for owner
@@ -334,3 +334,18 @@ open. Alpha 9.1 remains the public prerelease.
 Next, make the final Star Tree restoration lead into Lantern Hollow's
 celebration and postgame. Preserve the existing first-wish path for older
 profiles. Hardware playtesting and the human listening pass remain open.
+
+## The Wishing Lights (4 December 2026)
+
+- The last Starberry restores the Tree and lights the moon trail to Lantern
+  Hollow. The garden's first wish still opens Hollow early.
+- Players light the welcome lantern, walk onto the three bells in any order,
+  then wish at the moon lantern to light the court. Bell progress saves
+  immediately. The court, cast, credits and music restore without replaying
+  the ending. The original Hollow activities and return lanterns still work.
+- There are seven contextual voice cues, an original Blender lantern and a
+  new musical reprise. The celebration book gives credits and shows earned
+  discoveries. It closes back to player control.
+- The campaign smoke passes the playable finale and reload. The
+  [rendered festival and credits](docs/qa/alpha94/wishing-lights.jpg) were
+  inspected from the focused scenario, which passed ten checks.

@@ -83,6 +83,12 @@ func _theme_stream(id: String) -> AudioStreamWAV:
 			tempo = 60.0
 			motif = [0, 3, 5, 10, 7, 5, 3, 0, 0, 5, 7, 12, 10, 7, 5, 3]
 			chord_roots = [0, 5, 3, 4, 0, 5, 6, 4]
+		"wishing-lights":
+			# Meadow's first phrase answers the three bell notes from Peaks.
+			root = 261.63
+			tempo = 68.0
+			motif = [0, 2, 4, 7, 4, 2, 0, -3, 12, 19, 16, 12, 7, 4, 2, 0]
+			chord_roots = [0, 5, 3, 4, 0, 5, 4, 0]
 		"hollow":
 			root = 174.61
 			scale = [0, 3, 7, 10, 12, 15, 19, 22]

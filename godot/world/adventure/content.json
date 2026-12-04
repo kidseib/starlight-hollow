@@ -6,6 +6,150 @@
     "words",
     "cove"
   ],
+  "finale": {
+    "welcome": {
+      "id": "hollow-welcome-light",
+      "at": [
+        -5.4,
+        0,
+        24.7
+      ],
+      "prompt": "Light the welcome lantern",
+      "line": [
+        "chapter94-welcome",
+        "A light for the friends you helped. Can you make the three bell stones sing? Walk over them in any order."
+      ]
+    },
+    "bells": [
+      {
+        "id": "hollow-bell-amber",
+        "at": [
+          3.7,
+          0,
+          18.2
+        ],
+        "color": "#f4c67f",
+        "chime": "trail-sun",
+        "symbol": "res://assets/glyphs/trail/sun.svg"
+      },
+      {
+        "id": "hollow-bell-violet",
+        "at": [
+          6.5,
+          0,
+          15.9
+        ],
+        "color": "#c4aff7",
+        "chime": "trail-star",
+        "symbol": "res://assets/glyphs/trail/star.svg"
+      },
+      {
+        "id": "hollow-bell-jade",
+        "at": [
+          3.7,
+          0,
+          13.3
+        ],
+        "color": "#99dfc1",
+        "chime": "trail-leaf",
+        "symbol": "res://assets/glyphs/trail/leaf.svg"
+      }
+    ],
+    "wish": {
+      "id": "hollow-wishing-light",
+      "at": [
+        0,
+        0,
+        8.7
+      ],
+      "prompt": "Send your wish to the moon"
+    },
+    "credits": {
+      "at": [
+        -3.9,
+        0,
+        8.4
+      ]
+    },
+    "lines": {
+      "invite": [
+        "chapter94-invite",
+        "The Star Tree is awake. Look for the moon arch. Your friends are waiting in Lantern Hollow."
+      ],
+      "arrival": [
+        "chapter94-arrival",
+        "Welcome to our little festival. Follow the warm path and light the first lantern."
+      ],
+      "music": [
+        "chapter94-bells",
+        "These are wishing bells. Walk over the three stones to let their notes fly."
+      ],
+      "wish": [
+        "chapter94-wish",
+        "You made the bells sing. Touch the moon lantern and make a wish of your own."
+      ],
+      "ending": [
+        "chapter94-ending",
+        "Your wish is shining! You helped the whole Hollow find its light. Come back anytime to play."
+      ],
+      "home": [
+        "chapter94-home",
+        "The wishing lights are yours to visit anytime. Play the bells, look for treasures, or read the celebration book."
+      ]
+    },
+    "echoes": [
+      {
+        "at": [
+          -2.7,
+          0,
+          6.0
+        ],
+        "zone": "grove",
+        "kind": "guardian",
+        "color": "#afd59a"
+      },
+      {
+        "at": [
+          -1.25,
+          0,
+          5.0
+        ],
+        "zone": "falls",
+        "kind": "letterling",
+        "color": "#a2dfdf"
+      },
+      {
+        "at": [
+          0.45,
+          0,
+          4.7
+        ],
+        "zone": "peaks",
+        "kind": "starling",
+        "color": "#c7b6ed"
+      },
+      {
+        "at": [
+          2.0,
+          0,
+          5.6
+        ],
+        "zone": "words",
+        "kind": "mossy",
+        "color": "#edb292"
+      },
+      {
+        "at": [
+          3.3,
+          0,
+          6.6
+        ],
+        "zone": "cove",
+        "kind": "letterling",
+        "color": "#f3d18b"
+      }
+    ]
+  },
   "zones": {
     "meadow": {
       "shard": [

@@ -44,6 +44,7 @@ var tree_crown: Node3D
 var tree_branches: Array[MeshInstance3D] = []
 var tree_top_star: MeshInstance3D
 var grove_trail: Node3D
+var moon_trail: Node3D
 var puff_target: ZapTarget
 var honey_intro := 0.0
 var honey_sneeze := 0.0
@@ -168,6 +169,7 @@ func _ready() -> void:
 	_add_tree_sockets()
 	_add_festival_lights()
 	_add_ending_bloom()
+	_add_moon_trail()
 	for exit: Dictionary in catalog.zones["meadow"].portals:
 		if exit.to == "grove":
 			_add_grove_trail(AdventureContent.vec(exit.at))
@@ -235,6 +237,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if hud.celebration_book_open() and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		hud.close_celebration_book()
+		get_viewport().set_input_as_handled()
+		return
 	if hud.codex_open() and (event.is_action_pressed("pause") or event.is_action_pressed("codex") or event.is_action_pressed("ui_cancel")):
 		hud.toggle_codex()
 		get_viewport().set_input_as_handled()
@@ -489,7 +495,8 @@ func _physics_process(delta: float) -> void:
 	var nearby := island.nearest_lesson(explorer.position)
 	var shopping := island.id == "meadow" and market.quote >= 0
 	var regional_audio := is_instance_valid(island.regional_ending) and island.regional_ending.focuses_audio(explorer.position)
-	if nearby and not shopping and not regional_audio and nearby.is_visible_in_tree():
+	var festival_audio := island.id == "hollow" and progress.ended and explorer.position.z > 4.0 and absf(explorer.position.x) < 10.0
+	if nearby and not shopping and not regional_audio and not festival_audio and nearby.is_visible_in_tree():
 		nearby.help_after = progress.help_after(nearby.definition.get("study", ""))
 		nearby.approach()
 	if island.id == "meadow":
@@ -506,8 +513,10 @@ func _physics_process(delta: float) -> void:
 			_update_tree()
 			_refresh_status()
 			_celebrate(sockets)
+			if is_instance_valid(mossy_creature) and not explorer.reduced_motion:
+				mossy_creature.react("celebrate", 2.8)
 			_record(catalog.lines.ending)
-			queued_recording = catalog.lines.thanks
+			queued_recording = catalog.finale.lines.invite
 
 
 func _process(delta: float) -> void:
@@ -692,6 +701,15 @@ func _load_island(id: String, previous := "") -> void:
 			if is_instance_valid(sound):
 				sound.effect(name)
 		)
+	if is_instance_valid(island.wishing_lights):
+		island.wishing_lights.changed.connect(_refresh_status)
+		island.wishing_lights.chime.connect(sound.effect)
+		island.wishing_lights.celebrated.connect(func() -> void:
+			sound.set_zone("wishing-lights")
+			if is_instance_valid(island.honey):
+				island.honey.cheer(2.6)
+		)
+		island.wishing_lights.credits_requested.connect(hud.show_celebration_book)
 	sky_writer = null
 	if id == "peaks":
 		sky_writer = SkyWriter.new()
@@ -726,7 +744,7 @@ func _load_island(id: String, previous := "") -> void:
 	guide_time = 0.0
 	_set_sky(island.definition.palette)
 	if is_instance_valid(sound):
-		sound.set_zone(island.id)
+		sound.set_zone("wishing-lights" if id == "hollow" and progress.wishing_lights_complete() else island.id)
 	_update_tree()
 	_set_opening_visibility()
 
@@ -1015,7 +1033,9 @@ func _update_prompt() -> void:
 			elif count == 2:
 				message = "✦  Zap the golden bud"
 	else:
-		if is_instance_valid(island.sluice):
+		if is_instance_valid(island.wishing_lights):
+			message = island.wishing_lights.prompt(explorer.position)
+		if message.is_empty() and is_instance_valid(island.sluice):
 			message = island.sluice.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.regional_ending):
 			message = island.regional_ending.prompt(explorer.position)
@@ -1032,15 +1052,22 @@ func _guide() -> void:
 	var line: Array
 	var at := explorer.position
 	if island.id == "hollow":
-		navigation = Vector3(0, 0, 6)
-		line = catalog.lines.hollow
+		var next := island.wishing_lights.guide(at)
+		navigation = next.get("at", Vector3(0, 0, 6))
+		line = next.get("line", catalog.lines.hollow)
 	elif island.id == "meadow":
-		if not progress.opening_ready():
+		if progress.ended:
+			for portal in island.portals:
+				if portal.get_meta("destination", "") == "hollow":
+					navigation = portal.position
+					break
+			line = catalog.finale.lines.home if progress.wishing_lights_complete() else catalog.finale.lines.invite
+		elif not progress.opening_ready():
 			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 4)
 			line = opening.guide_line() if is_instance_valid(opening) else catalog.lines.explore
-		elif progress.ended or progress.stars.size() == catalog.star_order.size():
+		elif progress.stars.size() == catalog.star_order.size():
 			navigation = Vector3(0, 0, 5)
-			line = catalog.lines.ending if progress.ended else catalog.lines.wake
+			line = catalog.lines.wake
 		else:
 			var distance := INF
 			for portal in island.portals:
@@ -1083,9 +1110,11 @@ func _refresh_status() -> void:
 		market._refresh()
 	var goal := "Follow the glowing arches"
 	if island.id == "hollow":
-		goal = "Explore by moonlight"
+		goal = island.wishing_lights.objective()
 	elif progress.ended and island.id == "meadow":
-		if progress.festival_ready():
+		if not progress.wishing_lights_complete():
+			goal = "Follow the moon lanterns to Lantern Hollow"
+		elif progress.festival_ready():
 			goal = "The whole hollow is singing"
 		else:
 			goal = "Light the return lanterns  •  %d / %d" % [progress.lantern_count(), catalog.star_order.size()]
@@ -1344,6 +1373,8 @@ func _update_tree() -> void:
 		grove_trail.visible = island.id == "meadow" and progress.opening_ready()
 	if is_instance_valid(festival_lights):
 		festival_lights.visible = island.id == "meadow" and progress.festival_ready()
+	if is_instance_valid(moon_trail):
+		moon_trail.visible = island.id == "meadow" and progress.ended
 	if is_instance_valid(ending_bloom):
 		ending_bloom.visible = island.id == "meadow" and progress.ended
 	if progress.ended:
@@ -1456,6 +1487,19 @@ func _on_lantern_lit(_id: String) -> void:
 		progress.write()
 	else:
 		_queue_line(["story-lantern-progress", "Another lantern is shining! The hollow is getting brighter."])
+
+
+func _add_moon_trail() -> void:
+	moon_trail = Node3D.new()
+	add_child(moon_trail)
+	moon_trail.hide()
+	var brass := Scenery.material(Color("#ad806e"))
+	var pearl := Scenery.material(Color("#ffde9a"), 0.41)
+	for point: Vector2 in [Vector2(5.4, 6.2), Vector2(7.4, 1.6), Vector2(9.7, -3.0),
+			Vector2(12.7, -9.6), Vector2(14.6, -16.8), Vector2(17.7, -23.3), Vector2(21.6, -29.1)]:
+		var at := Vector3(point.x, world.height_at(point.x, point.y), point.y)
+		Scenery.column(moon_trail, 0.13, 0.78, at + Vector3.UP * 0.37, brass, 7)
+		Scenery.orb(moon_trail, 0.20, at + Vector3.UP * 0.90, pearl)
 
 
 func _add_festival_lights() -> void:

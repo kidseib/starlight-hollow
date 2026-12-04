@@ -66,6 +66,7 @@ func _run() -> void:
     explorer.position = Vector3(0, 0, 9.5)
     await _frames(6)
     _check(game.progress.ended and game.ending_bloom.visible, "The adventure-earned Starberries wake the final Star Tree")
+    await _exercise_wishing_lights()
 
     var before: int = game.progress.sparkles()
     var profile := AdventureSave.new(game.catalog, base)
@@ -77,6 +78,15 @@ func _run() -> void:
     await _frames(5)
     _check(game.progress.quests.size() == 5 and game.progress.ended, "Reload keeps all five quests and the final restoration")
     _check(game.progress.stars.has("grove"), "Reload recovers a Grove star omitted by older builds")
+    _check(game.progress.wishing_lights_complete(), "Reload preserves the completed Wishing Lights")
+    _cross_arch("hollow")
+    await _frames(18)
+    _check(game.island.wishing_lights.book.visible and game.sound.zone == "wishing-lights", "Repeat visits restore the celebration book and music")
+    await _world_action(game.island.wishing_lights.page_post)
+    _check(game.hud.celebration_book_open(), "The celebration book stays replayable after reload")
+    await _press_escape()
+    _cross_arch("meadow")
+    await _frames(12)
     for id in ["falls", "peaks", "words", "cove"]:
         _check(game.progress.stars.has(id), "Reload retains the adventure Starberry in " + id)
     _check(game.progress.sparkles() == before, "Reload does not pay quest rewards twice")
@@ -102,6 +112,54 @@ func _run() -> void:
         DirAccess.remove_absolute("%s-%d.json" % [base, slot])
     print("Quest campaign smoke: %d failure(s)" % errors)
     quit(1 if errors else 0)
+
+
+func _exercise_wishing_lights() -> void:
+    _check(game.progress.wishes == 0 and game.progress.island_unlocked("hollow") and game.moon_trail.visible, "Restoration lights the way to Hollow without a garden wish")
+    _cross_arch("hollow")
+    await _frames(18)
+    var finale = game.island.wishing_lights
+    _check(game.island.gate_items.has("hollow-ferns"), "The original Hollow discoveries stay available")
+    _check(not finale.book.visible and finale.lanterns[1].target.collision_layer == 0, "The wish and credits wait for the playable finale")
+    await _world_action(finale.lanterns[0].target)
+    _check(game.progress.gates.has(finale.data.welcome.id), "Normal use lights the welcome lantern")
+
+    var ids := [1, 0, 2]
+    for i in ids:
+        var bell: Dictionary = finale.bells[i]
+        var step_at: Vector3 = bell.node.global_position
+        explorer.position = step_at + Vector3(0, 0.25, 1.90)
+        explorer.rotation.y = 0.0
+        await _frames(5)
+        _key(KEY_W, true)
+        await _frames(21)
+        _key(KEY_W, false)
+        _check(game.progress.gates.has(bell.spec.id), "Walking onto a bell sounds its note")
+        if i == 1:
+            var partial := AdventureSave.new(game.catalog, base)
+            _check(partial.gates.has(bell.spec.id) and not partial.wishing_lights_complete(), "One bell is saved immediately")
+    await _world_action(finale.lanterns[1].target)
+    _check(game.progress.wishing_lights_complete() and finale.constellations.visible and finale.garland.visible, "The wish finishes the celebration and transforms the Hollow")
+    _check(game.sound.zone == "wishing-lights", "The finale starts the celebration reprise")
+    await _world_action(finale.page_post)
+    _check(game.hud.celebration_book_open() and not explorer.active, "The book opens the credits and pauses movement")
+    await _press_escape()
+    _check(explorer.active and not game.hud.celebration_book_open(), "Closing the book returns player control")
+    _cross_arch("meadow")
+    await _frames(12)
+
+
+func _world_action(target: ZapTarget) -> void:
+    explorer.position = target.global_position + Vector3(0.1, -1.05, 3.0)
+    await _frames(5)
+    await _zap(target.global_position)
+
+
+func _press_escape() -> void:
+    _key(KEY_ESCAPE, true)
+    await _frames(2)
+    _key(KEY_ESCAPE, false)
+    await _frames(4)
 
 
 func _complete(quest: IslandQuest) -> void:

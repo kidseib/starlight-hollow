@@ -273,7 +273,7 @@ jobs:
           shots="$PWD/build/release/screenshots"
           mkdir -p "$shots"
           cd godot
-          for scenario in qa_visual_tour qa_mechanics qa_honey_emotes; do
+          for scenario in qa_visual_tour qa_mechanics qa_honey_emotes qa_wishing_lights; do
             GODOT="$ALPHA_ENGINE" QA_TIMEOUT=420 tools/qa/qa_run.sh \
               "res://tools/qa/${scenario}.gd" "$shots"
           done
@@ -287,7 +287,7 @@ jobs:
           {
             echo "Captured from commit ${GITHUB_SHA} by workflow run ${GITHUB_RUN_ID}"
             echo "Engine: Godot ${GODOT_VERSION}-stable on Linux/Xvfb with llvmpipe software rendering"
-            echo "Scenarios: qa_visual_tour, qa_mechanics, qa_honey_emotes"
+            echo "Scenarios: qa_visual_tour, qa_mechanics, qa_honey_emotes, qa_wishing_lights"
             echo "Screenshots: ${count}"
           } > "$shots/CAPTURE.txt"
           cat "$shots/CAPTURE.txt"

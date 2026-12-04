@@ -20,9 +20,9 @@ func _run() -> void:
 	_check(not save.island_unlocked("falls"), "Letterleaf must be finished before Tallybrook")
 	save.stars["grove"] = true
 	_check(save.island_unlocked("falls"), "A Grove Starberry wakes Tallybrook")
-	_check(not save.island_unlocked("hollow"), "Lantern Hollow still needs a wish")
+	_check(not save.island_unlocked("hollow"), "Lantern Hollow starts asleep before either invitation")
 	save.wishes = 1
-	_check(save.island_unlocked("hollow"), "A wish wakes Lantern Hollow")
+	_check(save.island_unlocked("hollow") and not save.wishing_lights_complete(), "A first wish still opens Hollow before the campaign ending")
 	_check(save.next_island() == "falls", "The codex names the next unearned island")
 
 	var late := AdventureSave.new(content, base + "-late")
@@ -61,6 +61,7 @@ func _run() -> void:
 	story_save.return_lights["invented-island"] = true
 	story_save.write()
 	var story_reload := AdventureSave.new(content, base + "-story")
+	_check(story_reload.island_unlocked("hollow") and story_reload.wishes == 0, "A restored campaign opens Hollow without a garden wish")
 	_check(story_reload.story.has("story-grove-arrive") and not story_reload.story.has("invented-story"), "Story flags are sanitised to authored lines")
 	_check(story_reload.return_lights.has("grove") and story_reload.return_lights.size() == 1, "Return lights accept only real islands")
 	_check(not story_reload.festival_ready(), "The festival waits for every return light")

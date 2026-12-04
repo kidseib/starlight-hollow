@@ -130,9 +130,9 @@
       "expected": "A distinct chapter title",
       "actual": "Lantern Hollow - Lantern Hollow",
       "root_cause": "Chapter title and zone name are the same string in content.json",
-      "fix": null,
-      "status": "open",
-      "evidence": "build/qa/tour_after3/10-hollow-arrival.png"
+      "fix": "The chapter title is The Wishing Lights and the zone name remains Lantern Hollow.",
+      "status": "fixed",
+      "evidence": "docs/qa/alpha94/wishing-lights.jpg"
     },
     {
       "id": "QA-011",

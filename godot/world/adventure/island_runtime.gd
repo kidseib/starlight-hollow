@@ -12,6 +12,7 @@ signal shard_found(line: Array)
 signal lantern_lit(id: String)
 signal quest_completed(quest: IslandQuest)
 
+const WishingLights = preload("res://world/adventure/wishing_lights.gd")
 const RegionalEnding = preload("res://world/adventure/regional_ending.gd")
 const FallsSluice = preload("res://world/adventure/falls_sluice.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
@@ -55,6 +56,7 @@ var return_lantern: Node3D
 var return_target: ZapTarget
 var quest: IslandQuest
 var grove_story: GroveStory
+var wishing_lights: WishingLights
 var sluice: FallsSluice
 var regional_ending: RegionalEnding
 var beacon_light: OmniLight3D
@@ -195,6 +197,12 @@ func _ready() -> void:
 			grove_story.setup(quest, catalog, checkpoint, null, null)
 			grove_story.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 			add_child(grove_story)
+	if id == "hollow":
+		wishing_lights = WishingLights.new()
+		wishing_lights.name = "WishingLights"
+		add_child(wishing_lights)
+		wishing_lights.build(checkpoint, _ground_at)
+		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 	_add_return_lantern()
 	update_berry()
 
@@ -244,7 +252,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			honey_idle = 0.0
 			var hint_target := nearest_lesson(explorer.position)
 			var regional_audio := is_instance_valid(regional_ending) and regional_ending.focuses_audio(explorer.position)
-			if hint_target and not hint_target.solved and not regional_audio:
+			var festival_audio := is_instance_valid(wishing_lights) and checkpoint.ended
+			if hint_target and not hint_target.solved and not regional_audio and not festival_audio:
 				honey.say(hint_target.definition.hint)
 	for lesson in lessons:
 		lesson.face_player(explorer, delta)
@@ -269,6 +278,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
 	_tick_landmark(delta, explorer.reduced_motion)
+	if is_instance_valid(wishing_lights):
+		wishing_lights.tick(delta, explorer)
 	if is_instance_valid(regional_ending):
 		regional_ending.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(quest):

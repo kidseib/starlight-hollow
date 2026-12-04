@@ -14,6 +14,7 @@ var garden: Dictionary
 var hub: Dictionary
 var sky_writer: Dictionary
 var quests: Dictionary
+var finale: Dictionary
 var cinematic: Array = []
 var pages: Dictionary = {}
 var recordings: Dictionary = {}
@@ -22,6 +23,7 @@ var recordings: Dictionary = {}
 func _init() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	zones = data.zones
+	finale = data.finale
 	lines = data.lines
 	star_order = data.star_order
 	sun_clock = data.sun_clock
