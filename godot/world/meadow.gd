@@ -1103,7 +1103,14 @@ func _mystery_clue() -> void:
 			found_here += 1
 	if found_here == 1:
 		island.honey.quip_later("clue_" + island.id, 3.6)
-	var total := progress.discoveries.size()
+	# Count only actual island secrets: the discoveries dictionary also holds the
+	# sunstone, the opening starling and light beams, which would run the beats
+	# early from finds that are not clues.
+	var total := 0
+	for zone_id: String in catalog.zones:
+		for secret: Dictionary in catalog.zones[zone_id].get("secrets", []):
+			if progress.discoveries.has(secret.id):
+				total += 1
 	if total >= 4 and not mystery_beats.has("half"):
 		mystery_beats["half"] = true
 		island.honey.quip_later("clue_half", 6.2)

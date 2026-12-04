@@ -36,7 +36,7 @@ narrator's, and he is delighted to explain how wrong he is.
 
 ## Verified
 
-Headless suite green; 87 spoken lines baked and decoded (Vorbis, 48 kHz mono);
+Headless suite green; 96 spoken lines baked and decoded (Vorbis, 48 kHz mono);
 capture scenario passes 5/5 checks with all five images written and inspected.
 No human listening test and no child playtest: the humour is a design decision,
 not a tested result.

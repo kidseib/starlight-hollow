@@ -117,7 +117,9 @@ func speak() -> void:
 	if clip != null:
 		voice.stream = clip
 		voice.play()
-	spoke.emit([id, text])
+	# Caption only: he already plays his own positional clip, and handing the id
+	# to the narrator would play the same line twice through two channels.
+	spoke.emit(["", text])
 
 
 func _process(delta: float) -> void:

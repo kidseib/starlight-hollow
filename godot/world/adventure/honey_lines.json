@@ -98,34 +98,43 @@
 
     "clue_meadow": [
       { "text": "That speck came off the Star Tree. It's warm. Why is it warm?", "face": "suspicious" },
-      { "text": "Little bits of light, all over the islands. Nothing weird about that. Nothing at all.", "face": "deadpan" }
+      { "text": "Little bits of light, all over the islands. Nothing weird about that. Nothing at all.", "face": "deadpan" },
+      { "text": "The bark is cold in one stripe. Like somebody leaned on it. Somebody small.", "face": "suspicious" }
     ],
     "clue_grove": [
       { "text": "The trees are whispering numbers. They're not even good numbers.", "face": "suspicious" },
-      { "text": "Another warm speck. I'd keep that quiet if I were you. I'm not you, though.", "face": "cool" }
+      { "text": "Another warm speck. I'd keep that quiet if I were you. I'm not you, though.", "face": "cool" },
+      { "text": "These trees keep saying she knows. I don't know who she is. I hope it's not me.", "face": "spooked" }
     ],
     "clue_falls": [
       { "text": "The water's running uphill. Just near that one rock. It's probably fine.", "face": "deadpan" },
-      { "text": "Warm speck, wet pocket. This is a very normal island.", "face": "smug" }
+      { "text": "Warm speck, wet pocket. This is a very normal island.", "face": "smug" },
+      { "text": "The wheel turned backwards for a moment there. It looked embarrassed.", "face": "deadpan" }
     ],
     "clue_peaks": [
       { "text": "The wind is humming a tune. I know that tune. I'd rather not say why.", "face": "spooked" },
-      { "text": "That's three warm specks. Or four. I've stopped counting. You should stop too.", "face": "suspicious" }
+      { "text": "That's three warm specks. Or four. I've stopped counting. You should stop too.", "face": "suspicious" },
+      { "text": "The tune has a wrong note in it. The wrong note is my name.", "face": "spooked" }
     ],
     "clue_words": [
       { "text": "The letters keep rearranging themselves. Rude, but honestly a good talent.", "face": "mischief" },
-      { "text": "You didn't hear this from me, but these specks are all pointing the same way.", "face": "suspicious" }
+      { "text": "You didn't hear this from me, but these specks are all pointing the same way.", "face": "suspicious" },
+      { "text": "A letter fell out of the air and apologised. Letters don't apologise.", "face": "curious" }
     ],
     "clue_cove": [
       { "text": "That shell was singing. Badly. I clapped anyway.", "face": "warm" },
-      { "text": "The tide keeps bringing these back. Somebody is losing a lot of light.", "face": "curious" }
+      { "text": "The tide keeps bringing these back. Somebody is losing a lot of light.", "face": "curious" },
+      { "text": "Something in the water is collecting warm things. I have no idea what. Probably nothing.", "face": "suspicious" }
     ],
     "clue_hollow": [
       { "text": "This is where the wishes go. And look how bright they are. Too bright, maybe.", "face": "spooked" },
-      { "text": "All right. If you find a nest made of stars up there, I'd like to explain first.", "face": "suspicious" }
+      { "text": "All right. If you find a nest made of stars up there, I'd like to explain first.", "face": "suspicious" },
+      { "text": "Count the lamps. There is one more than last time. Don't count the lamps.", "face": "spooked" }
     ],
     "clue_half": [
-      { "text": "Half the specks. Half a key. Half a confession. I'm working up to the rest.", "face": "cool" }
+      { "text": "Half the specks. Half a key. Half a confession. I'm working up to the rest.", "face": "cool" },
+      { "text": "Every island is missing the same thing, and I am not saying what it is yet.", "face": "suspicious" },
+      { "text": "You're getting close to a question I have been avoiding. Nice work. Annoying.", "face": "deadpan" }
     ],
     "clue_all": [
       { "text": "Okay. I have been gathering starlight. For a nest. It seemed like a good idea at night.", "face": "wobble" },

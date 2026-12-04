@@ -782,7 +782,88 @@
       "pool": "npc:wick",
       "ms": 3875,
       "bytes": 34222
+    },
+    "honey-the-bark-is-cold-in-one-stripe-l-d624ad59b7e4": {
+      "hash": "d624ad59b7e4",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The bark is cold in one stripe. Like somebody leaned on it. Somebody small.",
+      "pool": "clue_meadow",
+      "ms": 4800,
+      "bytes": 38136
+    },
+    "honey-these-trees-keep-saying-she-know-295effe78599": {
+      "hash": "295effe78599",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "These trees keep saying she knows. I don't know who she is. I hope it's not me.",
+      "pool": "clue_grove",
+      "ms": 5000,
+      "bytes": 39680
+    },
+    "honey-the-wheel-turned-backwards-for-a-9bf9c7b5b366": {
+      "hash": "9bf9c7b5b366",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The wheel turned backwards for a moment there. It looked embarrassed.",
+      "pool": "clue_falls",
+      "ms": 4125,
+      "bytes": 33807
+    },
+    "honey-the-tune-has-a-wrong-note-in-it-e7f3c6f5828b": {
+      "hash": "e7f3c6f5828b",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The tune has a wrong note in it. The wrong note is my name.",
+      "pool": "clue_peaks",
+      "ms": 4050,
+      "bytes": 32780
+    },
+    "honey-a-letter-fell-out-of-the-air-and-cc190ae8ce15": {
+      "hash": "cc190ae8ce15",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A letter fell out of the air and apologised. Letters don't apologise.",
+      "pool": "clue_words",
+      "ms": 4700,
+      "bytes": 38031
+    },
+    "honey-something-in-the-water-is-collec-7538707f688c": {
+      "hash": "7538707f688c",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Something in the water is collecting warm things. I have no idea what. Probably nothing.",
+      "pool": "clue_cove",
+      "ms": 5900,
+      "bytes": 47096
+    },
+    "honey-count-the-lamps-there-is-one-mor-5cf6336e520d": {
+      "hash": "5cf6336e520d",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Count the lamps. There is one more than last time. Don't count the lamps.",
+      "pool": "clue_hollow",
+      "ms": 4225,
+      "bytes": 33544
+    },
+    "honey-every-island-is-missing-the-same-691a1d892146": {
+      "hash": "691a1d892146",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Every island is missing the same thing, and I am not saying what it is yet.",
+      "pool": "clue_half",
+      "ms": 4850,
+      "bytes": 39353
+    },
+    "honey-you-re-getting-close-to-a-questi-9c3d1ad174ee": {
+      "hash": "9c3d1ad174ee",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "You're getting close to a question I have been avoiding. Nice work. Annoying.",
+      "pool": "clue_half",
+      "ms": 4750,
+      "bytes": 36543
     }
   },
-  "updated": "2026-12-04T22:40:09.341Z"
+  "updated": "2026-12-04T22:49:09.203Z"
 }

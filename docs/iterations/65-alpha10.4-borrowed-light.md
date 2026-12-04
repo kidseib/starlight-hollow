@@ -40,7 +40,7 @@ a flared hem, two arms and a visible goggle profile.
 ## Verified
 
 - Suite green on the final tree.
-- 87 lines available and baked; import reports zero decode errors.
+- 96 lines available and baked; import reports zero decode errors.
 - Capture scenario 5/5 checks, five images inspected at 1920x1080.
 - Not verified: human listening, loudness/ducking measurement, child reaction.
 
@@ -49,3 +49,20 @@ a flared hem, two arms and a visible goggle profile.
 The remaining islands still need their own *events* rather than clues: the
 whispering trees, the musical signals, the objects washing up in the cove. The
 voice pipeline and the capture harness make those cheap to add and prove.
+
+## What the first green check missed, and what caught it
+
+The first commit of this pass claimed a green suite in its notes without running
+it on the final tree. It was not green: the smoke test enforces at least three
+lines per pool, and seven new clue pools had two while `clue_half` had one. The
+release run for that commit therefore could not publish.
+
+The audit that followed also found two content bugs behind the red gate:
+
+- The clue count used `progress.discoveries.size()`, which also counts the
+  sunstone, the opening starling and light beams. The count now walks
+  `catalog.zones[..].secrets` and only counts real island secrets.
+- Wick played his own positional clip *and* emitted his id to the narrator,
+  which played the same line twice. He now emits a caption-only line.
+
+After the fix: 96/96 lines baked, `honey_personality` PASS, full suite PASSED.
