@@ -575,7 +575,214 @@
       "pool": "farewell",
       "ms": 3925,
       "bytes": 14499
+    },
+    "honey-that-speck-came-off-the-star-tre-d9afc7eb6acf": {
+      "hash": "d9afc7eb6acf",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "That speck came off the Star Tree. It's warm. Why is it warm?",
+      "pool": "clue_meadow",
+      "ms": 4350,
+      "bytes": 33272
+    },
+    "honey-little-bits-of-light-all-over-th-413f4010f952": {
+      "hash": "413f4010f952",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Little bits of light, all over the islands. Nothing weird about that. Nothing at all.",
+      "pool": "clue_meadow",
+      "ms": 5125,
+      "bytes": 40300
+    },
+    "honey-the-trees-are-whispering-numbers-df32e363db99": {
+      "hash": "df32e363db99",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The trees are whispering numbers. They're not even good numbers.",
+      "pool": "clue_grove",
+      "ms": 3900,
+      "bytes": 31342
+    },
+    "honey-another-warm-speck-i-d-keep-that-329c6d5b0617": {
+      "hash": "329c6d5b0617",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Another warm speck. I'd keep that quiet if I were you. I'm not you, though.",
+      "pool": "clue_grove",
+      "ms": 4475,
+      "bytes": 35890
+    },
+    "honey-the-water-s-running-uphill-just-5340df60e43f": {
+      "hash": "5340df60e43f",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The water's running uphill. Just near that one rock. It's probably fine.",
+      "pool": "clue_falls",
+      "ms": 4750,
+      "bytes": 37569
+    },
+    "honey-warm-speck-wet-pocket-this-is-a-92ab66356f2d": {
+      "hash": "92ab66356f2d",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Warm speck, wet pocket. This is a very normal island.",
+      "pool": "clue_falls",
+      "ms": 4000,
+      "bytes": 31298
+    },
+    "honey-the-wind-is-humming-a-tune-i-kno-93a92fb88234": {
+      "hash": "93a92fb88234",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The wind is humming a tune. I know that tune. I'd rather not say why.",
+      "pool": "clue_peaks",
+      "ms": 4650,
+      "bytes": 36407
+    },
+    "honey-that-s-three-warm-specks-or-four-bfd320421184": {
+      "hash": "bfd320421184",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "That's three warm specks. Or four. I've stopped counting. You should stop too.",
+      "pool": "clue_peaks",
+      "ms": 4800,
+      "bytes": 37301
+    },
+    "honey-the-letters-keep-rearranging-the-4eec43f9ea6b": {
+      "hash": "4eec43f9ea6b",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The letters keep rearranging themselves. Rude, but honestly a good talent.",
+      "pool": "clue_words",
+      "ms": 5025,
+      "bytes": 39998
+    },
+    "honey-you-didn-t-hear-this-from-me-but-d3f876a9d42a": {
+      "hash": "d3f876a9d42a",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "You didn't hear this from me, but these specks are all pointing the same way.",
+      "pool": "clue_words",
+      "ms": 4450,
+      "bytes": 36250
+    },
+    "honey-that-shell-was-singing-badly-i-c-75520dc70b29": {
+      "hash": "75520dc70b29",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "That shell was singing. Badly. I clapped anyway.",
+      "pool": "clue_cove",
+      "ms": 3475,
+      "bytes": 28241
+    },
+    "honey-the-tide-keeps-bringing-these-ba-d4d98661de48": {
+      "hash": "d4d98661de48",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The tide keeps bringing these back. Somebody is losing a lot of light.",
+      "pool": "clue_cove",
+      "ms": 4500,
+      "bytes": 35898
+    },
+    "honey-this-is-where-the-wishes-go-and-aad43ad88a6e": {
+      "hash": "aad43ad88a6e",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "This is where the wishes go. And look how bright they are. Too bright, maybe.",
+      "pool": "clue_hollow",
+      "ms": 4675,
+      "bytes": 35939
+    },
+    "honey-all-right-if-you-find-a-nest-mad-75649ed2b3fe": {
+      "hash": "75649ed2b3fe",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "All right. If you find a nest made of stars up there, I'd like to explain first.",
+      "pool": "clue_hollow",
+      "ms": 4950,
+      "bytes": 39677
+    },
+    "honey-half-the-specks-half-a-key-half-aca476d5b427": {
+      "hash": "aca476d5b427",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Half the specks. Half a key. Half a confession. I'm working up to the rest.",
+      "pool": "clue_half",
+      "ms": 4575,
+      "bytes": 36039
+    },
+    "honey-okay-i-have-been-gathering-starl-c8573431e8a5": {
+      "hash": "c8573431e8a5",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Okay. I have been gathering starlight. For a nest. It seemed like a good idea at night.",
+      "pool": "clue_all",
+      "ms": 5450,
+      "bytes": 43759
+    },
+    "honey-i-didn-t-mean-to-make-the-star-t-8c054bdc551d": {
+      "hash": "8c054bdc551d",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "I didn't mean to make the Star Tree dim. I just wanted somewhere warm to sleep.",
+      "pool": "clue_all",
+      "ms": 4825,
+      "bytes": 38957
+    },
+    "honey-put-them-back-with-me-then-the-t-dd0d7c86ac46": {
+      "hash": "dd0d7c86ac46",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Put them back with me? Then the tree wakes up and we can all pretend I planned it.",
+      "pool": "clue_all",
+      "ms": 4825,
+      "bytes": 39285
+    },
+    "wick-first": {
+      "hash": "b9e99cbdce94",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "Welcome! Do not touch the lever. I have touched the lever for you.",
+      "pool": "npc:wick",
+      "ms": 3900,
+      "bytes": 33318
+    },
+    "wick-mill": {
+      "hash": "2592d11dd9ed",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "I built the mill to grind clouds. It grinds water instead. Close enough.",
+      "pool": "npc:wick",
+      "ms": 5000,
+      "bytes": 42795
+    },
+    "wick-mistake": {
+      "hash": "de2be5b6c164",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "That was not an explosion. That was a very fast puff of enthusiasm.",
+      "pool": "npc:wick",
+      "ms": 4750,
+      "bytes": 39043
+    },
+    "wick-hint": {
+      "hash": "0edd3d199707",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "If a thing does not work, hit it gently. Then honestly. Then not gently.",
+      "pool": "npc:wick",
+      "ms": 5100,
+      "bytes": 47555
+    },
+    "wick-bye": {
+      "hash": "3cce26d415e2",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "Off you go! I'll stay here and invent a reason to be proud.",
+      "pool": "npc:wick",
+      "ms": 3875,
+      "bytes": 34222
     }
   },
-  "updated": "2026-12-04T22:15:22.370Z"
+  "updated": "2026-12-04T22:40:09.341Z"
 }

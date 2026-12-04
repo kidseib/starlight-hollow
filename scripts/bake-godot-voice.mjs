@@ -82,7 +82,24 @@ function collectLines() {
       }
     }
   }
-  const extraPath = resolve(ROOT, 'godot/tools/voice/extra_lines.json');
+  	  // NPCs carry their own voice and their own stable ids: a character's voice
+	  // is part of the character, not something a text hash should silently own.
+	  if (honey && honey.npcs) {
+	    for (const [name, npc] of Object.entries(honey.npcs)) {
+	      for (const entry of npc.lines || []) {
+	        const text = String(entry.text || '').trim();
+	        if (!text) continue;
+	        lines.push({
+	          id: entry.id || `npc-${name}-${sha(text)}`,
+	          text,
+	          voice: entry.voice || npc.voice || honey.voice || 'af_sky',
+	          speed: Number(entry.speed || npc.speed || 1.0),
+	          pool: `npc:${name}`,
+	        });
+	      }
+	    }
+	  }
+	  const extraPath = resolve(ROOT, 'godot/tools/voice/extra_lines.json');
   const extra = readJson(extraPath, null);
   if (Array.isArray(extra)) {
     for (const entry of extra) {

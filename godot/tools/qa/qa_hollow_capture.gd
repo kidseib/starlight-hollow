@@ -1,0 +1,96 @@
+# Native Windows gameplay capture. No Xvfb and no synthetic frames: this boots
+# the real meadow scene on the local GPU, walks to the characters and events the
+# current milestone added, and writes what a child would actually see.
+#
+#   Godot_v4.7.2-stable_win64_console.exe --path godot --resolution 1920x1080 \
+#     --audio-driver Dummy --script res://tools/qa/qa_hollow_capture.gd -- build/qa/hollow
+#
+# Shots: meadow-honey, grove-watcher, grove-watcher-close, falls-inventor,
+# hollow-key. The "close" shot is the one that matters for the watcher: the eyes
+# must be gone by then.
+extends "res://tools/qa/qa_base.gd"
+
+
+func _scenario() -> void:
+	await _press_play()
+	await _frames(14)
+	await _skip_cinematic()
+	await _frames(8)
+	_unlock_all()
+
+	# Honey, as a child meets her: eye height, a few metres away, in the world
+	# rather than in a studio.
+	if is_instance_valid(game.island.honey):
+		# In front of her, not behind: the face is the whole point of the shot.
+		_frame(game.island.honey.global_position + Vector3(0, 0.25, 0), 2.9, game.island.honey.global_transform.basis.z)
+		await _frames(4)
+		await _capture("meadow-honey")
+
+	_cross_arch("grove")
+	await _frames(24)
+	var watcher: Watcher = game.island.watchers[0] if not game.island.watchers.is_empty() else null
+	if is_instance_valid(watcher):
+		var at := watcher.global_position + Vector3(0, 0.30, 0)
+		# Far enough that the eyes are up, and framing the stone itself.
+		_frame(at, 5.2)
+		await _frames(6)
+		await _capture("grove-watcher")
+		# Close enough that the watcher should have sunk out of sight.
+		_frame(at, 2.6)
+		await _frames(10)
+		await _capture("grove-watcher-close")
+		_check(game.island.watchers.size() > 0, "grove has at least one watcher")
+
+	# Later islands are reached by travel rather than a walkable arch: the arch
+	# only unlocks once the previous quest is finished, which this capture skips.
+	game._travel("falls")
+	await _frames(26)
+	if is_instance_valid(game.island.inventor):
+		_frame(game.island.inventor.global_position + Vector3(0, 1.15, 0), 3.4, game.island.inventor.global_transform.basis.z)
+		await _frames(6)
+		await _capture("falls-inventor")
+		_check(true, "falls has the inventor")
+	else:
+		_check(false, "falls has the inventor")
+
+	game._travel("hollow")
+	await _frames(26)
+	game.island.reveal_star_key()
+	await _frames(20)
+	if is_instance_valid(game.island.star_key):
+		_frame(game.island.star_key.global_position, 6.5)
+		await _frames(6)
+		await _capture("hollow-key")
+		_check(true, "the star key appears in the hollow")
+	else:
+		_check(false, "the star key appears in the hollow")
+
+
+## Puts a camera at a child's eye height, `distance` metres from the target, on
+## the side the target is already facing, and looks at it.
+func _frame(target: Vector3, distance: float, facing := Vector3(0.45, 0.0, 1.0)) -> void:
+	var camera := Camera3D.new()
+	camera.fov = 62.0
+	root.add_child(camera)
+	var direction := facing
+	direction.y = 0.0
+	if direction.length_squared() < 0.01:
+		direction = Vector3(0.45, 0.0, 1.0)
+	direction = direction.normalized()
+	var from := target + direction * distance + Vector3(0, 0.95, 0)
+	camera.global_position = from
+	camera.look_at(target)
+	camera.current = true
+	_pending_camera = camera
+
+
+var _pending_camera: Camera3D
+
+
+func _restore_camera() -> void:
+	if is_instance_valid(_pending_camera):
+		_pending_camera.queue_free()
+	_pending_camera = null
+	var player_camera := explorer.get_node_or_null("Camera3D") as Camera3D
+	if player_camera:
+		player_camera.current = true

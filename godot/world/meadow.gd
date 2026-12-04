@@ -57,6 +57,9 @@ var line_queue: Array = []
 ## Set while a voice clip is being stopped on purpose, so its `finished` signal
 ## does not advance the queue over the caption that replaces it.
 var suppress_finish := false
+## Session-only record of which mystery beats have played, so a long visit does
+## not repeat the confession every time a secret is found.
+var mystery_beats := {}
 var festival_lights: Node3D
 var ending_bloom: Node3D
 var ending_light: OmniLight3D
@@ -1084,7 +1087,30 @@ func _discover(id: String) -> void:
 		if spec.id == id:
 			_record(spec.found)
 			break
+	_mystery_clue()
 	_refresh_status()
+
+
+## The clue trail. Each island's first hidden find is a piece of the Star Tree
+## mystery, and the count comes from the save's own discoveries, so nothing new
+## is stored and an old save simply arrives with its clues already found.
+func _mystery_clue() -> void:
+	if not is_instance_valid(island) or not is_instance_valid(island.honey):
+		return
+	var found_here := 0
+	for spec: Dictionary in island.definition.get("secrets", []):
+		if progress.discoveries.has(spec.id):
+			found_here += 1
+	if found_here == 1:
+		island.honey.quip_later("clue_" + island.id, 3.6)
+	var total := progress.discoveries.size()
+	if total >= 4 and not mystery_beats.has("half"):
+		mystery_beats["half"] = true
+		island.honey.quip_later("clue_half", 6.2)
+	elif total >= 7 and not mystery_beats.has("all"):
+		mystery_beats["all"] = true
+		island.honey.quip_later("clue_all", 6.8)
+		island.reveal_star_key()
 
 
 func _update_prompt() -> void:

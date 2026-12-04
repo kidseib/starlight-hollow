@@ -94,6 +94,58 @@
       { "text": "Come back soon. I'll keep the weird stuff warm.", "face": "warm" },
       { "text": "You did the thing. I believed in you the whole time. Mostly.", "face": "warm" },
       { "text": "Off you go. I'll guard the island. From here. Sitting down.", "face": "smug" }
+    ],
+
+    "clue_meadow": [
+      { "text": "That speck came off the Star Tree. It's warm. Why is it warm?", "face": "suspicious" },
+      { "text": "Little bits of light, all over the islands. Nothing weird about that. Nothing at all.", "face": "deadpan" }
+    ],
+    "clue_grove": [
+      { "text": "The trees are whispering numbers. They're not even good numbers.", "face": "suspicious" },
+      { "text": "Another warm speck. I'd keep that quiet if I were you. I'm not you, though.", "face": "cool" }
+    ],
+    "clue_falls": [
+      { "text": "The water's running uphill. Just near that one rock. It's probably fine.", "face": "deadpan" },
+      { "text": "Warm speck, wet pocket. This is a very normal island.", "face": "smug" }
+    ],
+    "clue_peaks": [
+      { "text": "The wind is humming a tune. I know that tune. I'd rather not say why.", "face": "spooked" },
+      { "text": "That's three warm specks. Or four. I've stopped counting. You should stop too.", "face": "suspicious" }
+    ],
+    "clue_words": [
+      { "text": "The letters keep rearranging themselves. Rude, but honestly a good talent.", "face": "mischief" },
+      { "text": "You didn't hear this from me, but these specks are all pointing the same way.", "face": "suspicious" }
+    ],
+    "clue_cove": [
+      { "text": "That shell was singing. Badly. I clapped anyway.", "face": "warm" },
+      { "text": "The tide keeps bringing these back. Somebody is losing a lot of light.", "face": "curious" }
+    ],
+    "clue_hollow": [
+      { "text": "This is where the wishes go. And look how bright they are. Too bright, maybe.", "face": "spooked" },
+      { "text": "All right. If you find a nest made of stars up there, I'd like to explain first.", "face": "suspicious" }
+    ],
+    "clue_half": [
+      { "text": "Half the specks. Half a key. Half a confession. I'm working up to the rest.", "face": "cool" }
+    ],
+    "clue_all": [
+      { "text": "Okay. I have been gathering starlight. For a nest. It seemed like a good idea at night.", "face": "wobble" },
+      { "text": "I didn't mean to make the Star Tree dim. I just wanted somewhere warm to sleep.", "face": "wobble" },
+      { "text": "Put them back with me? Then the tree wakes up and we can all pretend I planned it.", "face": "warm" }
     ]
+  },
+
+  "npcs": {
+    "wick": {
+      "note": "Wick, the Falls inventor. Ambitious, completely wrong, delighted about it. Distinct voice from Honey and the narrator.",
+      "voice": "am_puck",
+      "speed": 1.0,
+      "lines": [
+        { "id": "wick-first", "text": "Welcome! Do not touch the lever. I have touched the lever for you." },
+        { "id": "wick-mill", "text": "I built the mill to grind clouds. It grinds water instead. Close enough." },
+        { "id": "wick-mistake", "text": "That was not an explosion. That was a very fast puff of enthusiasm." },
+        { "id": "wick-hint", "text": "If a thing does not work, hit it gently. Then honestly. Then not gently." },
+        { "id": "wick-bye", "text": "Off you go! I'll stay here and invent a reason to be proud." }
+      ]
+    }
   }
 }

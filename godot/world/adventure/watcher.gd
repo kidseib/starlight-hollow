@@ -15,23 +15,27 @@ var blink_at := 3.0
 var blink_for := 0.0
 var sink := 0.0
 var time := 0.0
-var base_h := 0.30
+var base_h := 0.46
 
 
 func _ready() -> void:
+	# Waist-high in the meadow grass, so it has to be bigger than it looks in
+	# the scene tree or the flowers eat the eyes.
+	scale = Vector3.ONE * 1.8
 	var stone := Scenery.material(Color("#7d8a7a"), 0.02)
 	var moss := Scenery.material(Color("#6f9a5e"), 0.02)
 	var white := Scenery.material(Color("#f6f2e6"))
 	var dark := Scenery.material(Color("#3b2b45"))
 
-	var body := Scenery.orb(self, 0.44, Vector3(0, 0.14, 0), stone)
-	body.scale = Vector3(1.18, 0.52, 1.0)
-	var cap := Scenery.orb(self, 0.40, Vector3(0.04, 0.30, -0.04), moss)
-	cap.scale = Vector3(1.05, 0.22, 0.9)
+	var body := Scenery.orb(self, 0.44, Vector3(0, 0.20, 0), stone)
+	body.scale = Vector3(1.18, 0.70, 1.0)
+	# The moss sits behind and below the eyes: at eye height it hid one of them.
+	var cap := Scenery.orb(self, 0.40, Vector3(0.04, 0.34, -0.12), moss)
+	cap.scale = Vector3(1.05, 0.20, 0.85)
 
 	eyes_root = Node3D.new()
 	add_child(eyes_root)
-	eyes_root.position = Vector3(0, base_h, 0.20)
+	eyes_root.position = Vector3(0, base_h, 0.30)
 	for side in [-1.0, 1.0]:
 		var eye := Scenery.orb(eyes_root, 0.078, Vector3(0.085 * side, 0, 0.02), white)
 		eye.scale = Vector3(0.92, 1.0, 0.55)

@@ -141,6 +141,7 @@ func _ready() -> void:
 		_add_portal(spec)
 	_add_landmark()
 	_add_watchers()
+	_add_inventor()
 	_add_friends()
 	_add_curios()
 	for spec: Dictionary in definition.secrets:
@@ -259,6 +260,15 @@ func tick(delta: float, explorer: Explorer) -> void:
 	if not watchers.is_empty() and watchers[0].player == null:
 		for watcher in watchers:
 			watcher.watch(explorer)
+	if is_instance_valid(inventor):
+		if inventor.player == null:
+			inventor.watch(explorer)
+		if explorer.global_position.distance_to(inventor.global_position) < 5.5:
+			inventor.speak()
+	if is_instance_valid(star_key):
+		key_spin += delta
+		star_key.rotation.y = key_spin * 0.9
+		star_key.position.y = key_base_y + sin(key_spin * 1.7) * 0.12
 	if is_instance_valid(honey):
 		if honey.target == null:
 			honey.follow(explorer)
@@ -341,6 +351,10 @@ const WATCHERS := {
 	"hollow": [Vector3(-9.0, 0, 5.5), Vector3(6.5, 0, -8.0)],
 }
 var watchers: Array[Watcher] = []
+var inventor: FallsInventor
+var star_key: Node3D
+var key_spin := 0.0
+var key_base_y := 0.0
 
 
 func _add_watchers() -> void:
@@ -355,6 +369,46 @@ func _add_watchers() -> void:
 		watcher.rotation.y = randf_range(-PI, PI)
 		add_child(watcher)
 		watchers.append(watcher)
+
+
+## Wick only exists in the Falls, beside the mill. His lines are his own bake
+## with his own voice; the island gates when he may speak.
+func _add_inventor() -> void:
+	if id != "falls":
+		return
+	inventor = FallsInventor.new()
+	var at := landmark.position + Vector3(-3.4, 0, 2.6) if is_instance_valid(landmark) else Vector3(-3.4, 0, 2.6)
+	at.y = _ground_at(at.x, at.z)
+	inventor.position = at
+	inventor.rotation.y = 2.4
+	add_child(inventor)
+	inventor.spoke.connect(func(line: Array) -> void: narrated.emit(line))
+
+
+## The payoff object: a key of starlight appears over the landmark when the
+## seventh clue is found. Purely visual, rebuilt from the save's discoveries on
+## every visit, so it needs no state of its own.
+func reveal_star_key() -> void:
+	if is_instance_valid(star_key):
+		return
+	star_key = Node3D.new()
+	var at := landmark.position if is_instance_valid(landmark) else global_position
+	# Beside and above the landmark, never inside it: the hollow's moon is a
+	# solid sphere and a key placed at its centre is invisible.
+	key_base_y = at.y + 2.2
+	star_key.position = Vector3(at.x + 2.8, key_base_y, at.z + 1.4)
+	add_child(star_key)
+	var gold := Scenery.material(Color("#ffe08a"), 0.75)
+	Scenery.column(star_key, 0.055, 0.62, Vector3(0, 0.18, 0), gold, 8)
+	var ring := Scenery.orb(star_key, 0.17, Vector3(0, -0.20, 0), gold)
+	ring.scale = Vector3(1.0, 0.26, 1.0)
+	Scenery.box(star_key, Vector3(0.15, 0.055, 0.055), Vector3(0.10, 0.44, 0), gold)
+	Scenery.box(star_key, Vector3(0.10, 0.055, 0.055), Vector3(0.075, 0.33, 0), gold)
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffe2a0")
+	light.light_energy = 1.5
+	light.omni_range = 5.0
+	star_key.add_child(light)
 
 
 func _ground_at(x: float, z: float) -> float:
