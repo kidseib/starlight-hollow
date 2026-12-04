@@ -40,6 +40,13 @@ func _scenario() -> void:
 		await _frames(10)
 		await _capture("grove-watcher-close")
 		_check(game.island.watchers.size() > 0, "grove has at least one watcher")
+	if is_instance_valid(game.island.oddities):
+		var spots: Array[Vector3] = game.island.oddities.debug_spots()
+		if not spots.is_empty():
+			_frame(spots[0] + Vector3(0, 2.2, 0), 5.6)
+			await _frames(8)
+			await _capture("grove-whispers")
+			_check(spots.size() >= 3, "grove has three whispering trees")
 
 	# Later islands are reached by travel rather than a walkable arch: the arch
 	# only unlocks once the previous quest is finished, which this capture skips.
@@ -52,7 +59,39 @@ func _scenario() -> void:
 		_check(true, "falls has the inventor")
 	else:
 		_check(false, "falls has the inventor")
+	if is_instance_valid(game.island.oddities):
+		var contraption: Array[Vector3] = game.island.oddities.debug_spots()
+		if not contraption.is_empty():
+			_frame(contraption[0] + Vector3(0, 1.0, 0), 4.2)
+			await _frames(8)
+			await _capture("falls-contraption")
 
+	# The three remaining islands with events, one wide shot each.
+	for zone in ["peaks", "words", "cove"]:
+		game._travel(zone)
+		await _frames(26)
+		if not is_instance_valid(game.island.oddities):
+			_check(false, "%s has an event" % zone)
+			continue
+		var event_spots: Array[Vector3] = game.island.oddities.debug_spots()
+		if event_spots.is_empty():
+			_check(false, "%s has an event to see" % zone)
+			continue
+		# The cove's tide needs a moment to slide ashore before it can be shot.
+		await _frames(150 if zone == "cove" else 10)
+		event_spots = game.island.oddities.debug_spots()
+		if event_spots.is_empty():
+			_check(false, "%s has an event to see" % zone)
+			continue
+		_frame(event_spots[0] + Vector3(0, 0.9, 0), 5.4)
+		await _frames(8)
+		await _capture("%s-event" % zone)
+		_check(true, "%s has an event" % zone)
+
+	# The key needs the main-path stars that earn it. The harness is allowed to
+	# write them because it is testing the payoff, not the route.
+	for zone in ["meadow", "grove", "falls", "peaks", "words"]:
+		game.progress.stars[zone] = true
 	game._travel("hollow")
 	await _frames(26)
 	game.island.reveal_star_key()

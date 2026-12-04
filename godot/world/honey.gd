@@ -52,6 +52,10 @@ var quip_enabled := true
 ## joke can follow the retry help instead of losing a race to it.
 var pending_quip := ""
 var pending_quip_at := 0.0
+## Queued commentary, in order. One slot dropped the island clue whenever a
+## story beat was scheduled in the same frame, and the confession could only
+## ever be one line long.
+var pending_quips: Array = []
 
 
 func _ready() -> void:
@@ -247,8 +251,7 @@ func quip(event: String, force := false) -> void:
 ## cooldown for eight seconds, so a fumble joke fired immediately would never
 ## be heard.
 func quip_later(event: String, delay: float) -> void:
-	pending_quip = event
-	pending_quip_at = delay
+	pending_quips.append({"event": event, "at": delay})
 
 
 func ambient_quip() -> void:
@@ -451,17 +454,17 @@ func _process(delta: float) -> void:
 		var step := minf(spin, delta * 7.5)
 		rotate_y(step)
 		spin -= step
-	if not pending_quip.is_empty():
-		pending_quip_at -= delta
-		# The line is only cleared once it is actually spoken: opening the book
+	if not pending_quips.is_empty():
+		pending_quips[0].at -= delta
+		# A line is only cleared once it is actually spoken: opening the book
 		# during the hold used to drop the joke for good. If it is still blocked
 		# well past its moment, it is dropped instead of ambushing the child.
-		if pending_quip_at <= 0.0 and cooldown <= 0.0 and quip_enabled:
-			var waiting := pending_quip
-			pending_quip = ""
+		if pending_quips[0].at <= 0.0 and cooldown <= 0.0 and quip_enabled:
+			var waiting: String = pending_quips[0].event
+			pending_quips.pop_front()
 			quip(waiting, true)
-		elif pending_quip_at < -14.0:
-			pending_quip = ""
+		elif pending_quips[0].at < -14.0:
+			pending_quips.pop_front()
 	if quip_enabled and is_instance_valid(target):
 		# The meadow owns the modal flag (book, settings, parent gate) and sets
 		# quip_enabled from it, so nothing is said over a child reading.

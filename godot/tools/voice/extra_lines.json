@@ -1,0 +1,15 @@
+[
+  { "id": "event-whisper-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Psst. The little bee knows more than she says." },
+  { "id": "event-whisper-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "We counted the stars last night. One of them was in a pocket." },
+  { "id": "event-whisper-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Don't tell the tree. The tree worries." },
+  { "id": "event-grove-letter", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The letter runs away. Letters are not supposed to have legs, or opinions." },
+  { "id": "event-falls-pop-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The boiler sneezes soot and apologises in brass." },
+  { "id": "event-falls-pop-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "A spring escapes. It was the only thing holding the lid on." },
+  { "id": "event-falls-pop-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The gauge spins to a number that does not exist, then hides." },
+  { "id": "event-peaks-signal", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Three notes. Something far off answers with a fourth, and it is not an echo." },
+  { "id": "event-glade-sign", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The sign has changed its mind. It insists it has always said that." },
+  { "id": "event-cove-tide-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "A bottle with no message inside. Somebody drank the message." },
+  { "id": "event-cove-tide-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "One boot. Warm. Facing the sea." },
+  { "id": "event-cove-tide-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "A starfish wearing a tiny hat. It will not explain the hat." },
+  { "id": "event-key-turn", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The key turns in the air. It has been waiting for someone small enough to notice it." }
+]

@@ -1075,6 +1075,9 @@ func _collect_berry() -> void:
 		_record(outro)
 	else:
 		_record(catalog.lines.found)
+	# The berry is a main-path star: the mystery advances here even if this child
+	# never found a single hidden treasure.
+	_mystery_clue()
 	queued_recording = catalog.lines.wake if progress.stars.size() == catalog.star_order.size() else catalog.lines.home
 	var next_chapter := _next_chapter_line()
 	if not next_chapter.is_empty():
@@ -1107,22 +1110,18 @@ func _mystery_clue() -> void:
 		if progress.discoveries.has(spec.id):
 			found_here += 1
 	if found_here == 1:
-		island.honey.quip_later("clue_" + island.id, 3.6)
-	# Count only actual island secrets: the discoveries dictionary also holds the
-	# sunstone, the opening starling and light beams, which would run the beats
-	# early from finds that are not clues.
-	var total := 0
-	for zone_id: String in catalog.zones:
-		for secret: Dictionary in catalog.zones[zone_id].get("secrets", []):
-			if progress.discoveries.has(secret.id):
-				total += 1
-	if total >= 4 and not mystery_beats.has("half"):
-		mystery_beats["half"] = true
-		island.honey.quip_later("clue_half", 6.2)
-	elif total >= 7 and not mystery_beats.has("all"):
-		mystery_beats["all"] = true
-		island.honey.quip_later("clue_all", 6.8)
-		island.reveal_star_key()
+		island.honey.quip_later("clue_" + island.id, 1.4)
+	# Story progress comes from finished islands, so any child who plays the main
+	# path reaches the confession in any order they like. Secrets only add the
+	# per-island clue above; they never gate the key.
+	var stage := MysteryTrail.stage(progress.stars, catalog.star_order)
+	if stage > int(mystery_beats.get("stage", 0)):
+		mystery_beats["stage"] = stage
+		if stage == 1:
+			island.honey.quip_later("clue_half", 4.0)
+		elif stage == 2:
+			island.honey.quip_later("clue_all", 4.6)
+			island.reveal_star_key()
 
 
 func _update_prompt() -> void:

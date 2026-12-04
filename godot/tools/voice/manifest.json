@@ -863,7 +863,124 @@
       "pool": "clue_half",
       "ms": 4750,
       "bytes": 36543
+    },
+    "event-whisper-1": {
+      "hash": "dda9608d9ceb",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "Psst. The little bee knows more than she says.",
+      "pool": "narrator",
+      "ms": 2725,
+      "bytes": 23236
+    },
+    "event-whisper-2": {
+      "hash": "feb3d1892481",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "We counted the stars last night. One of them was in a pocket.",
+      "pool": "narrator",
+      "ms": 3975,
+      "bytes": 32255
+    },
+    "event-whisper-3": {
+      "hash": "01ac3472d7eb",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "Don't tell the tree. The tree worries.",
+      "pool": "narrator",
+      "ms": 2675,
+      "bytes": 22203
+    },
+    "event-grove-letter": {
+      "hash": "28c196dc1f34",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The letter runs away. Letters are not supposed to have legs, or opinions.",
+      "pool": "narrator",
+      "ms": 4850,
+      "bytes": 38785
+    },
+    "event-falls-pop-1": {
+      "hash": "806d53b57338",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The boiler sneezes soot and apologises in brass.",
+      "pool": "narrator",
+      "ms": 3725,
+      "bytes": 30326
+    },
+    "event-falls-pop-2": {
+      "hash": "bad9957a814d",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "A spring escapes. It was the only thing holding the lid on.",
+      "pool": "narrator",
+      "ms": 3900,
+      "bytes": 32462
+    },
+    "event-falls-pop-3": {
+      "hash": "6a912e92a71f",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The gauge spins to a number that does not exist, then hides.",
+      "pool": "narrator",
+      "ms": 4075,
+      "bytes": 34724
+    },
+    "event-peaks-signal": {
+      "hash": "74cad9676eef",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "Three notes. Something far off answers with a fourth, and it is not an echo.",
+      "pool": "narrator",
+      "ms": 4925,
+      "bytes": 40323
+    },
+    "event-glade-sign": {
+      "hash": "787aff96cb9a",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The sign has changed its mind. It insists it has always said that.",
+      "pool": "narrator",
+      "ms": 4600,
+      "bytes": 37853
+    },
+    "event-cove-tide-1": {
+      "hash": "4043dbef5dfa",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "A bottle with no message inside. Somebody drank the message.",
+      "pool": "narrator",
+      "ms": 4275,
+      "bytes": 34723
+    },
+    "event-cove-tide-2": {
+      "hash": "1bfdafc1dc93",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "One boot. Warm. Facing the sea.",
+      "pool": "narrator",
+      "ms": 2700,
+      "bytes": 22141
+    },
+    "event-cove-tide-3": {
+      "hash": "c1e8c80cad8d",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "A starfish wearing a tiny hat. It will not explain the hat.",
+      "pool": "narrator",
+      "ms": 4200,
+      "bytes": 34616
+    },
+    "event-key-turn": {
+      "hash": "649c1a2ad8a0",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The key turns in the air. It has been waiting for someone small enough to notice it.",
+      "pool": "narrator",
+      "ms": 5125,
+      "bytes": 42476
     }
   },
-  "updated": "2026-12-04T22:49:09.203Z"
+  "updated": "2026-12-04T23:24:41.310Z"
 }
