@@ -103,6 +103,10 @@ var scale_factor := 1.0
 ## Where this species' brows sit on the face, in the rig's 1.06 m frame.
 var brow_home := Vector2(0.185, 0.190)
 var brow_width := 0.14
+## True only when a sculpt actually provided the body. Species that have a
+## sculpt can still fall back to primitives, and the parts gates must follow
+## what happened rather than what was configured.
+var sculpted := false
 
 
 func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
@@ -157,14 +161,14 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 		var segment := Scenery.box(face, Vector3(0.044, 0.020, 0.018) * scale_factor, Vector3(t * 0.082 * scale_factor, -0.104 * scale_factor, 0.232 * scale_factor), mouth_skin)
 		mouth.append(segment)
 
-	if spec.tuft and not SCULPTS.has(kind):
+	if spec.tuft and not sculpted:
 		var tuft_mesh := Scenery.orb(head, 0.075 * scale_factor, Vector3(0, 0.235 * scale_factor, -0.01 * scale_factor), accent)
 		for i in 3:
 			var stem := Scenery.orb(head, 0.052 * scale_factor, Vector3((i - 1) * 0.085 * scale_factor, 0.28 * scale_factor, -0.02 * scale_factor), accent)
 			stem.scale = Vector3(0.5, 1.5, 0.5)
 			stem.rotation.z = (i - 1) * 0.45
 		tuft = tuft_mesh
-	if not SCULPTS.has(kind):
+	if not sculpted:
 		for side in [-1.0, 1.0]:
 			var arm := Scenery.orb(self, 0.085 * scale_factor, Vector3(0.30 * side * scale_factor, 0.44 * scale_factor, 0.05 * scale_factor), skin)
 			arm.scale = Vector3(0.72, 1.35, 0.72)
@@ -173,7 +177,7 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 			var foot := Scenery.orb(self, 0.115 * scale_factor, Vector3(0.14 * side * scale_factor, 0.055 * scale_factor, 0.10 * scale_factor), accent)
 			foot.scale = Vector3(1.0, 0.5, 1.35)
 			feet.append(foot)
-	if spec.wings and not SCULPTS.has(kind):
+	if spec.wings and not sculpted:
 		var wing_mesh := Scenery.material(Color("#e9f7ff"), 0.4)
 		wing_mesh.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		wing_mesh.albedo_color.a = 0.82
@@ -210,10 +214,13 @@ func _build_sculpt(kind_name: String, skin: Material, belly: Material, accent: M
 		# A failed or re-imported GLB must not leave an invisible creature
 		# standing where a character should be, so fall back to the primitives.
 		push_warning("StorybookCreature: %s sculpt had no Body; using primitives" % kind_name)
+		remove_child(sculpt)
 		sculpt.queue_free()
+		sculpted = false
 		_build_primitive_body(skin, belly, accent)
 		_build_primitive_head(skin)
 		return
+	sculpted = true
 	# A sculpt unions its head into the body, so there is no head node to turn;
 	# _pose_face leans the whole body toward the look target instead.
 	if body:
@@ -358,7 +365,7 @@ func _pose_face(delta: float) -> void:
 	face.rotation.x = lerpf(face.rotation.x, -look.y * 0.16, minf(1.0, delta * 6.0))
 	if head:
 		head.rotation.y = face.rotation.y * 0.6
-	if SCULPTS.has(kind) and body:
+	if sculpted and body:
 		# The sculpt has no separate head to turn, so the whole body leans
 		# toward what the creature is looking at instead. Small, slow, and it
 		# reads as attention from across the clearing.
