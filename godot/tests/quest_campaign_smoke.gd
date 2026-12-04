@@ -39,11 +39,14 @@ func _run() -> void:
         _check(spoken[0] > 0, "Quest speaks guidance in " + id)
         _check(honey[0] > 0, "Honey answers quest actions in " + id)
         _check(quest.objective_text() == "The island quest is complete", "HUD objective becomes complete in " + id)
-        for lesson: LessonStation in game.island.lessons:
-            if lesson.definition.has("reward"):
-                continue
-            await _solve(lesson)
-            _check(lesson.solved, "Lesson %s is solvable with controls" % lesson.definition.id)
+        if quest.definition.has("berry_unlock"):
+            _check(game.progress.adventure_berry_ready(id) and is_instance_valid(game.island.berry), "Completing the adventure reveals the Starberry in " + id)
+        else:
+            for lesson: LessonStation in game.island.lessons:
+                if lesson.definition.has("reward"):
+                    continue
+                await _solve(lesson)
+                _check(lesson.solved, "Lesson %s is solvable with controls" % lesson.definition.id)
         if is_instance_valid(game.island.berry):
             explorer.position = game.island.berry.position + Vector3.DOWN
             await _frames(4)
@@ -57,6 +60,7 @@ func _run() -> void:
     _boot()
     await _frames(5)
     _check(game.progress.quests.size() == 5, "Reload keeps all five quest completions")
+    _check(game.progress.stars.has("falls") and game.progress.stars.has("peaks"), "Reload retains Starberries earned through the two regional adventures")
     _check(game.progress.sparkles() == before, "Reload does not pay quest rewards twice")
     for id: String in game.catalog.star_order:
         _cross_arch(id)
@@ -64,6 +68,10 @@ func _run() -> void:
         var quest: IslandQuest = game.island.quest
         _check(quest.complete and quest.carrying.is_empty(), "Reload restores completed " + id)
         _check(quest.placed.size() + quest.activated.size() > 0, "Reload restores quest pieces in " + id)
+        if id == "falls":
+            _check(game.island.sluice.is_open and game.island.sluice.diverted_water.visible, "Reload preserves the opened crossing and flowing water")
+        if id == "peaks":
+            _check(quest.pattern_trail.visible and quest.pattern_preview < 0.0, "Reload lights the Peaks trail without replaying the motif")
         _cross_arch("meadow")
         await _frames(6)
 
@@ -82,11 +90,14 @@ func _complete(quest: IslandQuest) -> void:
             await _whisk_on()
             await _pieces(quest)
         "wheel":
+            await _operate_sluice(false)
             var wrong: Dictionary = quest.definition.items[1]
             await _pickup(quest, wrong)
             await _place(quest)
             _check(not quest.placed.has(wrong.id), "A skipped wheel number returns safely")
             await _pieces(quest)
+            _check(not is_instance_valid(game.island.berry), "The wheel needs the sluice to reveal the Falls Starberry")
+            await _operate_sluice(true)
         _:
             await _pieces(quest)
 
@@ -135,12 +146,57 @@ func _place(quest: IslandQuest) -> void:
     await _zap(target.global_position + Vector3(0, 1.1, 0))
 
 
+func _operate_sluice(expected_open: bool) -> void:
+    var sluice = game.island.sluice
+    var target: ZapTarget = game.island.sluice.target
+    explorer.position = target.global_position + Vector3(0.4, -1.2, 3.1)
+    await _frames(4)
+    await _zap(target.global_position)
+    _check(game.island.sluice.is_open == expected_open, "The sluice responds to the wheel's repair state")
+    _check(game.island.sluice.gate_blocker.collision_layer == (0 if expected_open else 1), "Crossing collision matches the gate")
+    _check(game.island.sluice.diverted_water.visible == expected_open, "Diverted water matches the gate")
+    if expected_open:
+        var entry: Vector3 = AdventureContent.vec(sluice.spec.crossing_entry)
+        explorer.position = Vector3(entry.x, game.island._ground_at(entry.x, entry.z + 0.75) + 0.34, entry.z + 0.75)
+        explorer.rotation.y = 0.0
+        await _frames(12)
+        _key(KEY_W, true)
+        await _frames(90)
+        var contacts: Array[String] = []
+        for i in explorer.get_slide_collision_count():
+            var hit := explorer.get_slide_collision(i)
+            contacts.append("%s %s" % [hit.get_collider().get_path(), hit.get_normal()])
+        _key(KEY_W, false)
+        await _frames(8)
+        _check(explorer.position.z < entry.z - 4.4 and explorer.is_on_floor(), "The explorer can walk through the open gate (%s, %s)" % [explorer.position, contacts])
+
+
 func _pattern(quest: IslandQuest) -> void:
+    var sounded: Array[String] = []
+    quest.cue.connect(func(key: String) -> void: sounded.append(key))
+    var board := quest.target_node
+    explorer.position = board.global_position + Vector3(0, 0.35, 3.0)
+    await _frames(4)
+    await _zap(board.global_position + Vector3.UP * 1.48)
+    _check(sounded == ["trail-motif"] and quest.pattern_preview >= 0.0, "The board demonstrates the pattern through the interaction ray")
+    var wrong_id: String = quest.definition.sequence[1]
+    var wrong: Node3D = quest.item_nodes[wrong_id]
+    explorer.position = wrong.global_position + Vector3.UP * 0.3
+    await _frames(5)
+    _check(quest.activated.is_empty() and not quest.pattern_trail.visible, "A wrong stone never clears progress or opens the trail")
     for id: String in quest.definition.sequence:
         var pad: Node3D = quest.item_nodes[id]
-        explorer.position = pad.global_position + Vector3(0, 0.3, 0)
-        await _frames(5)
+        # Leave the wrong stone's area before trying it again in sequence.
+        explorer.position = pad.global_position + Vector3(0, 0.3, 2.35)
+        explorer.rotation.y = 0.0
+        await _frames(3)
+        _key(KEY_W, true)
+        await _frames(26)
+        _key(KEY_W, false)
         _check(quest.activated.has(id), "Walking onto a remembering stone accepts " + id)
+    await _frames(25)
+    _check(sounded == ["trail-motif", "trail-sun", "trail-star", "trail-leaf", "trail-motif"], "Correct steps sound distinct notes and finish with the full motif")
+    _check(quest.pattern_trail.visible, "Finishing the sequence lights the trail")
 
 
 func _whisk_on() -> void:

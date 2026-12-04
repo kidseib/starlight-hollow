@@ -59,6 +59,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true}
 	for quest: Dictionary in content.quests.values():
 		quest_ids[quest.id] = true
+		if quest.has("sluice"):
+			gate_ids[quest.sluice.id] = true
 		for item: Dictionary in quest.get("items", []):
 			quest_item_ids[item.id] = true
 			if item.get("rescue", false):
@@ -93,12 +95,12 @@ func _init(catalog: AdventureContent, path: String) -> void:
 					pages[lesson.id] = int(page)
 	solved = _known_ids(latest.get("solved"), station_ids)
 	discoveries = _known_ids(latest.get("discoveries"), discovery_ids)
+	quests = _known_ids(latest.get("quests"), quest_ids)
+	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
+	gates = _known_ids(latest.get("gates"), gate_ids)
 	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
 	for id: String in saved_stars:
-		var complete := true
-		for lesson: Dictionary in content.zones[id].stations:
-			complete = complete and solved.has(lesson.id)
-		if complete:
+		if berry_requirements_met(id):
 			stars[id] = true
 	ended = latest.get("ended") == true and stars.size() == content.star_order.size()
 	story = _known_ids(latest.get("story"), story_ids)
@@ -106,9 +108,6 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	for id: String in content.star_order:
 		light_ids[id] = true
 	return_lights = _known_ids(latest.get("return_lights"), light_ids) if ended else {}
-	quests = _known_ids(latest.get("quests"), quest_ids)
-	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
-	gates = _known_ids(latest.get("gates"), gate_ids)
 	var bundle_data: Variant = latest.get("bundles")
 	var gift_data: Variant = latest.get("gifts")
 	for kind: String in bundles:
@@ -168,6 +167,27 @@ func island_unlocked(id: String) -> bool:
 		return sunbeam_count() >= 3 or (solved.has("meadow-shape") and solved.has("meadow-color"))
 	for i in index:
 		if not stars.has(content.star_order[i]):
+			return false
+	return true
+
+
+func adventure_berry_ready(id: String) -> bool:
+	var quest: Dictionary = content.quests.get(id, {})
+	if not quest.has("berry_unlock") or not quests.has(quest.id):
+		return false
+	if quest.has("sluice") and not gates.has(quest.sluice.id):
+		return false
+	for item: Dictionary in quest.items:
+		if not quest_items.has(item.id):
+			return false
+	return true
+
+
+func berry_requirements_met(id: String) -> bool:
+	if adventure_berry_ready(id):
+		return true
+	for station: Dictionary in content.zones[id].stations:
+		if not solved.has(station.id):
 			return false
 	return true
 

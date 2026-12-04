@@ -95,6 +95,15 @@ func _scenario() -> void:
 	await _frames(12)
 	await _capture("07-falls-wheel-repaired")
 
+	var sluice = game.island.sluice
+	explorer.position = sluice.global_position + Vector3(0.35, 0.2, 3.2)
+	await _zap_at(sluice.target.global_position)
+	_check(sluice.is_open and sluice.diverted_water.visible, "Pulling the sluice opens the crossing and diverts water")
+	explorer.position = sluice.global_position + Vector3(0.38, 0.2, 3.2)
+	_aim_at(sluice.to_global(Vector3(2.5, 0.85, -3.4)))
+	await _frames(12)
+	await _capture("07a-falls-crossing-open")
+
 	# --- Honey: guide pointing and the celebrate emote ---------------------
 	var honey: Honey = game.island.honey
 	_check(is_instance_valid(honey), "Honey follows the player")
@@ -117,6 +126,27 @@ func _scenario() -> void:
 	_aim_at(honey.global_position + Vector3.UP * 0.2)
 	await _frames(6)
 	await _capture("12-honey-closeup")
+
+	_cross_arch("meadow")
+	await _frames(20)
+	_cross_arch("peaks")
+	await _frames(24)
+	var peaks: IslandQuest = game.island.quest
+	var board := peaks.target_node.global_position
+	explorer.position = board + Vector3(0, 0.3, 4.8)
+	await _zap_at(board + Vector3.UP * 1.48)
+	_check(peaks.pattern_preview >= 0.0, "The Peaks board demonstrates the motif")
+	await _capture("13-peaks-songboard")
+	for id: String in peaks.definition.sequence:
+		var pad: Node3D = peaks.item_nodes[id]
+		explorer.position = pad.global_position + Vector3.UP * 0.30
+		await _frames(5)
+		_check(peaks.activated.has(id), "Played the remembering stone " + id)
+	_check(peaks.complete and peaks.pattern_trail.visible, "The three stones light the trail")
+	explorer.position = board + Vector3(3.7, 0.35, 1.9)
+	_aim_at(board + Vector3(0.6, 0.55, -4.5))
+	await _frames(12)
+	await _capture("14-peaks-singing-trail")
 
 
 func _collect_paddle(quest: IslandQuest, id: String) -> void:

@@ -12,6 +12,7 @@ signal shard_found(line: Array)
 signal lantern_lit(id: String)
 signal quest_completed(quest: IslandQuest)
 
+const FallsSluice = preload("res://world/adventure/falls_sluice.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
 ## Collision layer reserved for walkable terrain, used by the trail builder.
 const TERRAIN_LAYER := 4
@@ -53,6 +54,7 @@ var return_lantern: Node3D
 var return_target: ZapTarget
 var quest: IslandQuest
 var grove_story: GroveStory
+var sluice: FallsSluice
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -155,9 +157,20 @@ func _ready() -> void:
 		quest.completed.connect(func(item: IslandQuest) -> void:
 			if is_instance_valid(honey):
 				honey.react("celebrate", 2.6)
+			update_berry()
 			quest_completed.emit(item)
 		)
 		add_child(quest)
+		if quest.definition.has("sluice"):
+			sluice = FallsSluice.new()
+			sluice.name = "MillSluice"
+			add_child(sluice)
+			sluice.build(quest, _ground_at)
+			sluice.opened.connect(func() -> void:
+				update_berry()
+				honey.react("celebrate")
+				quest.changed.emit()
+			)
 		if id == "grove" and quest.kind == "letters":
 			grove_story = GroveStory.new()
 			grove_story.setup(quest, catalog, checkpoint, null, null)
@@ -241,7 +254,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 	_tick_return_lantern(delta, explorer)
 	_tick_curios(delta, explorer)
 	if is_instance_valid(berry):
-		berry.position.y = float(definition.center[1]) + 1.25 + sin(time * 2.4) * 0.21
+		berry.position.y = float(berry.get_meta("hover_y")) + sin(time * 2.4) * 0.21
 		berry.rotation.y += delta * 0.85
 		if explorer.position.distance_to(berry.position) < 2.3:
 			berry.queue_free()
@@ -307,9 +320,17 @@ func _add_landmark() -> void:
 	add_child(landmark)
 	wonder_line = spec.get("wonder", [])
 	if not wonder_line.is_empty():
-		var is_flume: bool = spec.kind == "wheel"
-		landmark_target = ZapTarget.new(Vector3(3.8, 0.7, 0.65) if is_flume else Vector3(4.6, 4.6, 4.6))
-		landmark_target.position = Vector3(0, 2.72, 0.03) if is_flume else Vector3(0, 2.4, 0.8)
+		var target_size := Vector3(4.6, 4.6, 4.6)
+		var target_at := Vector3(0, 2.4, 0.8)
+		match String(spec.kind):
+			"wheel":
+				target_size = Vector3(3.8, 0.7, 0.65)
+				target_at = Vector3(0, 2.72, 0.03)
+			"spire":
+				target_size = Vector3(2.1, 2.6, 0.85)
+				target_at = Vector3(0, 2.70, 0.18)
+		landmark_target = ZapTarget.new(target_size)
+		landmark_target.position = target_at
 		landmark.add_child(landmark_target)
 		landmark_target.zapped.connect(_landmark_wonder)
 		RenderStyle.blob_shadow(landmark, 2.45, 0.20)
@@ -363,14 +384,29 @@ func _add_landmark() -> void:
 			Scenery.box(landmark_water, Vector3(0.61, 0.05, 1.25), Vector3(0, 0.47, 0.26), water)
 			landmark_water.hide()
 		"spire":
-			_solid(landmark, _cylinder(2.1, 0.55), Vector3(0, 0.27, 0))
-			Scenery.column(landmark, 1.6, 0.45, Vector3(0, 0.22, 0), dark, 8)
-			for i in 5:
-				var radius := 1.45 - i * 0.22
-				Scenery.ring(landmark, radius, 0.12, Vector3(0, 0.75 + i * 0.62, 0), glow)
-			var crown := PrismMesh.new()
-			crown.size = Vector3(0.8, 1.2, 0.8)
-			Scenery.place(landmark, crown, Vector3(0, 4.2, 0), glow).rotation.z = PI
+			var slate := Scenery.material(Color("#676784"))
+			_solid(landmark, _cylinder(1.55, 0.50), Vector3(0, 0.25, 0))
+			Scenery.column(landmark, 1.53, 0.39, Vector3(0, 0.19, 0), slate, 9)
+			Scenery.column(landmark, 1.13, 0.19, Vector3(0, 0.46, 0), stone, 9)
+			for x in [-0.93, 0.93]:
+				Scenery.column(landmark, 0.14, 3.07, Vector3(x, 1.97, 0), slate, 8)
+				Scenery.orb(landmark, 0.16, Vector3(x, 3.52, 0), gold)
+			var roof := CylinderMesh.new()
+			roof.top_radius = 0.26
+			roof.bottom_radius = 1.48
+			roof.height = 0.74
+			roof.radial_segments = 7
+			Scenery.place(landmark, roof, Vector3(0, 3.86, 0), slate)
+			Scenery.column(landmark, 1.21, 0.16, Vector3(0, 3.43, 0), stone, 7)
+			Scenery.orb(landmark, 0.18, Vector3(0, 4.29, 0), gold)
+			var chime_colors := [Color("#f9cb72"), Color("#b4a6f0"), Color("#8ed2ad")]
+			for i in chime_colors.size():
+				var x := (i - 1) * 0.49
+				var y := 2.55 - i * 0.15
+				Scenery.column(landmark, 0.023, 3.42 - y, Vector3(x, (3.42 + y) * 0.5, 0), dark, 5)
+				var surface := Scenery.material(chime_colors[i], 0.17)
+				Scenery.column(landmark, 0.16, 0.64 + i * 0.12, Vector3(x, y - 0.21, 0), surface, 9)
+				Scenery.orb(landmark, 0.10, Vector3(x, y - 0.63 - i * 0.06, 0), gold)
 		"stage":
 			_solid(landmark, _box(Vector3(4.8, 0.5, 3.2)), Vector3(0, 0.25, 0))
 			Scenery.box(landmark, Vector3(4.8, 0.35, 3.2), Vector3(0, 0.36, 0), stone)
@@ -517,12 +553,16 @@ func next_lesson(at: Vector3) -> LessonStation:
 func update_berry() -> bool:
 	if id not in catalog.star_order or checkpoint.stars.has(id) or is_instance_valid(berry):
 		return false
-	for spec: Dictionary in definition.stations:
-		if not checkpoint.solved.has(spec.id):
-			return false
+	if not checkpoint.berry_requirements_met(id):
+		return false
 	berry = Node3D.new()
 	add_child(berry)
-	berry.position = AdventureContent.vec(definition.center) + Vector3.UP * 1.25
+	var at := AdventureContent.vec(definition.center)
+	if checkpoint.adventure_berry_ready(id):
+		at = AdventureContent.vec(quest.definition.berry_unlock.at)
+		at.y = _ground_at(at.x, at.z)
+	berry.position = at + Vector3.UP * 1.25
+	berry.set_meta("hover_y", berry.position.y)
 	var rose := Scenery.material(Color("#ff5e9c"), 0.68)
 	var leaf := Scenery.material(Color("#b6fa8a"), 0.28)
 	var gem := Scenery.orb(berry, 0.55, Vector3.ZERO, rose)

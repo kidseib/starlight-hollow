@@ -35,6 +35,12 @@ func _run() -> void:
 	_check(sound.music.volume_db < -12.0, "Narration ducks the music")
 	sound.tick(3.0, false, false)
 	_check(sound.music.volume_db >= -16.0, "Music returns after narration")
+	sound.set_zone("peaks")
+	sound.effect("trail-motif")
+	sound.effect("step")
+	_check(sound.trail_chimes.playing and sound.trail_chimes.stream == sound.clips["trail-motif"], "Footsteps do not interrupt the Peaks motif")
+	sound.set_zone("meadow")
+	_check(not sound.trail_chimes.playing, "Leaving Peaks stops its chimes")
 	sound.queue_free()
 	await process_frame
 	print("Music smoke: %d failure(s)" % errors)

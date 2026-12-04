@@ -414,7 +414,7 @@ func _quest_completed(quest: IslandQuest) -> void:
 		progress.quests[quest.quest_id] = true
 		progress.write()
 	if is_instance_valid(quest.target_node):
-		_celebrate(quest.target_node)
+		_celebrate(quest.target_node, quest.kind != "pattern")
 	else:
 		_celebrate(quest)
 	_refresh_status()
@@ -432,9 +432,10 @@ func _complete_lesson(lesson: LessonStation) -> void:
 	_refresh_status()
 
 
-func _celebrate(at: Node3D) -> void:
+func _celebrate(at: Node3D, play_win := true) -> void:
 	cheer = 1.65
-	sound.effect("win")
+	if play_win:
+		sound.effect("win")
 	if is_instance_valid(island) and is_instance_valid(island.honey):
 		island.honey.cheer(1.5)
 	var confetti := GPUParticles3D.new()
@@ -1013,7 +1014,9 @@ func _update_prompt() -> void:
 			elif count == 2:
 				message = "✦  Zap the golden bud"
 	else:
-		if is_instance_valid(island.quest):
+		if is_instance_valid(island.sluice):
+			message = island.sluice.prompt(explorer.position)
+		if message.is_empty() and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
 		if message.is_empty():
 			var nearest := island.nearest_lesson(explorer.position)
@@ -1048,10 +1051,13 @@ func _guide() -> void:
 		line = catalog.lines.home
 	elif is_instance_valid(island.berry):
 		navigation = island.berry.position
-		line = catalog.lines.collect
+		line = island.quest.definition.berry_unlock.line if progress.adventure_berry_ready(island.id) else catalog.lines.collect
+	elif is_instance_valid(island.sluice) and island.quest.complete and not island.sluice.is_open:
+		navigation = island.sluice.global_position
+		line = island.sluice.spec.get("ready", catalog.lines.explore)
 	elif is_instance_valid(island.quest) and not island.quest.complete:
 		navigation = island.quest.navigation_target(at)
-		line = catalog.lines.explore
+		line = island.quest.definition.get("guide", catalog.lines.explore)
 	else:
 		var lesson := island.next_lesson(at)
 		navigation = lesson.position if lesson else Vector3.ZERO
@@ -1102,6 +1108,8 @@ func _refresh_status() -> void:
 			goal = "Return through the meadow arch"
 		elif is_instance_valid(island.berry):
 			goal = "Find the Starberry"
+		elif is_instance_valid(island.sluice) and island.quest.complete and not island.sluice.is_open:
+			goal = "Pull the sluice handle"
 		elif is_instance_valid(island.quest) and not island.quest.complete:
 			goal = island.quest.objective_text()
 	hud.complete = station.solved and island.id == "meadow"

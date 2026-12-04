@@ -43,12 +43,18 @@ build without opening the source tree.
   clips in `godot/assets/adventure_voice/` and `godot/assets/voice/`.
 - The clips are project dialogue; the model is not shipped as a runtime
   dependency and the game makes no network calls.
+- The `chapter92-*` clips use the `af_heart` voice, Kokoro-82M v1.0 ONNX
+  revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`, q8 CPU, encoded with
+  FFmpeg as Ogg Vorbis. Their lines are in `world/adventure/quests.json`.
 
 ### Engine
 
 - **Godot Engine 4.7.2** — MIT License. <https://godotengine.org/license>
 
 ## Project-generated work
+
+- The Sun, Star and Leaf symbols in `assets/glyphs/trail/` are original vector
+  artwork for the Pattern Peaks songboard and stones.
 
 - The Sunbeam Meadow composition, path layout, lighting, lanterns, Star Tree
   dressing, UI, title card, cinematic camera, procedural Honey model and

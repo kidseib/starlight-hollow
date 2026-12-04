@@ -83,6 +83,40 @@
         18
       ]
     },
+    "berry_unlock": {
+      "at": [6.8, 0, 7.9],
+      "line": ["chapter92-sluice-opened", "Splash! The crossing is open. The Starberry is on the far bank."]
+    },
+    "sluice": {
+      "id": "falls-mill-sluice",
+      "at": [
+        3.7,
+        0,
+        16.7
+      ],
+      "crossing_entry": [
+        6.8,
+        0,
+        15.6
+      ],
+      "crossing_exit": [
+        6.8,
+        0,
+        9.8
+      ],
+      "ready": [
+        "chapter92-sluice-ready",
+        "The wheel is turning! Pull the golden handle to send water along the crossing."
+      ],
+      "locked": [
+        "chapter92-sluice-locked",
+        "The handle needs the counting wheel. Fit all three paddles first."
+      ],
+      "opened": [
+        "chapter92-sluice-opened",
+        "Splash! The crossing is open. The Starberry is on the far bank."
+      ]
+    },
     "items": [
       {
         "id": "falls-paddle-one",
@@ -118,17 +152,25 @@
         ]
       }
     ],
+    "guide": [
+      "chapter92-wheel-guide",
+      "Find paddles one, two, and three. Fit them to the counting wheel in that order."
+    ],
     "step": [
-      "praise-47aa2927",
-      "You did it!"
+      "chapter92-wheel-step",
+      "That paddle fits! Find the next glowing number."
     ],
     "hint": [
-      "encourage-eda25cda",
-      "Almost! Try once more."
+      "chapter92-wheel-hint",
+      "Look at the wheel. The glowing number shows which paddle goes next."
     ],
     "done": [
-      "praise-47aa2927",
-      "You did it!"
+      "chapter92-sluice-ready",
+      "The wheel is turning! Pull the golden handle to send water along the crossing."
+    ],
+    "carry": [
+      "chapter92-wheel-carry",
+      "You found a paddle! Bring it back to the counting wheel."
     ]
   },
   "peaks": {
@@ -136,6 +178,10 @@
     "kind": "pattern",
     "title": "The Remembering Stones",
     "reward": 6,
+    "berry_unlock": {
+      "at": [2.4, 0, 6],
+      "line": ["chapter92-peaks-done", "You helped the stones remember their song! Follow the little lights to the Starberry."]
+    },
     "target": {
       "id": "peaks-pattern-board",
       "label": "Pattern Board",
@@ -148,8 +194,10 @@
     "items": [
       {
         "id": "peaks-pad-sun",
+        "chime": "trail-sun",
+        "tint": "#f9cb72",
         "label": "sun",
-        "glyph": 26,
+        "symbol": "res://assets/glyphs/trail/sun.svg",
         "at": [
           -7,
           0,
@@ -158,8 +206,10 @@
       },
       {
         "id": "peaks-pad-leaf",
+        "chime": "trail-leaf",
+        "tint": "#8ed2ad",
         "label": "leaf",
-        "glyph": 32,
+        "symbol": "res://assets/glyphs/trail/leaf.svg",
         "at": [
           0,
           0,
@@ -168,8 +218,10 @@
       },
       {
         "id": "peaks-pad-star",
+        "chime": "trail-star",
+        "tint": "#b4a6f0",
         "label": "star",
-        "glyph": 22,
+        "symbol": "res://assets/glyphs/trail/star.svg",
         "at": [
           7,
           0,
@@ -182,17 +234,21 @@
       "peaks-pad-star",
       "peaks-pad-leaf"
     ],
+    "guide": [
+      "chapter92-peaks-guide",
+      "Tap the board to hear the song. Then walk to the stones in the same order."
+    ],
     "step": [
-      "praise-47aa2927",
-      "You did it!"
+      "chapter92-peaks-step",
+      "That stone sang! Follow the next picture on the board."
     ],
     "hint": [
-      "encourage-eda25cda",
-      "Almost! Try once more."
+      "chapter92-peaks-hint",
+      "The stones can wait. Try the picture that is glowing on the board."
     ],
     "done": [
-      "praise-47aa2927",
-      "You did it!"
+      "chapter92-peaks-done",
+      "You helped the stones remember their song! Follow the little lights to the Starberry."
     ]
   },
   "words": {

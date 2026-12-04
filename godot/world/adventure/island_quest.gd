@@ -8,6 +8,8 @@ signal fumbled
 signal completed(quest: IslandQuest)
 signal cue(name: String)
 
+const PATTERN_BEAT := 0.38
+
 const CountingWheel = preload("res://world/adventure/counting_wheel.gd")
 
 const MODELS := {
@@ -43,6 +45,13 @@ var jam := 0.0
 var carried_icon: Sprite3D
 var banner: Node3D
 var stage_icons: Array[Sprite3D] = []
+var pattern_plates: Array[MeshInstance3D] = []
+var pattern_trail: Node3D
+var pattern_preview := -1.0
+var pattern_shown_step := -1
+var pattern_waiting := Scenery.material(Color("#564e75"))
+var pattern_next := Scenery.material(Color("#fbc66b"), 0.27)
+var pattern_lit := Scenery.material(Color("#75d6bd"), 0.19)
 var time := 0.0
 var explorer: Explorer
 
@@ -94,7 +103,9 @@ func tick(delta: float, player: Explorer) -> void:
 	explorer = player
 	time += delta
 	var calm := player != null and player.reduced_motion
-	if kind != "pattern":
+	if kind == "pattern":
+		_tick_pattern(delta)
+	else:
 		for id: String in item_nodes:
 			var node: Node3D = item_nodes[id]
 			if is_instance_valid(node) and node.visible and not calm:
@@ -110,7 +121,7 @@ func tick(delta: float, player: Explorer) -> void:
 		var lid_target := -0.72 if calm else -0.72 + sin(time * 1.4) * 0.03
 		chest_lid.rotation.x = move_toward(chest_lid.rotation.x, lid_target, delta * 2.4)
 	for i in stage_icons.size():
-		if is_instance_valid(stage_icons[i]) and not calm:
+		if kind == "story" and is_instance_valid(stage_icons[i]) and not calm:
 			stage_icons[i].position.y = 1.48 + sin(time * 1.6 + i) * 0.06
 	if is_instance_valid(banner):
 		banner.scale = banner.scale.lerp(Vector3.ONE, 1.0 - exp(-delta * 3.2))
@@ -125,6 +136,8 @@ func tick(delta: float, player: Explorer) -> void:
 
 
 func nearby_prompt(at: Vector3) -> String:
+	if kind == "pattern" and is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 3.4:
+		return "✦  Listen to the stones" if complete else "✦  Hear the pattern here"
 	if complete:
 		return ""
 	if is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 5.0:
@@ -139,7 +152,8 @@ func nearby_prompt(at: Vector3) -> String:
 		var node: Node3D = item_nodes[id]
 		if is_instance_valid(node) and node.visible and at.distance_to(node.global_position) < 4.6:
 			if kind == "pattern":
-				return "Step on the glowing remembering stone"
+				var next_id := QuestRules.next_sequence(definition, sequence_index)
+				return "Step on the %s stone next" % item_specs[next_id].label
 			if kind == "wheel":
 				return "✦  Pick up paddle %s" % carrying_label(id)
 			if authored_rescues and id == "grove-letter-u":
@@ -156,6 +170,10 @@ func nearby_prompt(at: Vector3) -> String:
 
 func navigation_target(at: Vector3) -> Vector3:
 	if carrying.is_empty():
+		if kind == "pattern" and not complete:
+			var next_id := QuestRules.next_sequence(definition, sequence_index)
+			if item_nodes.has(next_id):
+				return item_nodes[next_id].global_position
 		if kind == "wheel" and not complete:
 			for item: Dictionary in definition.items:
 				if QuestRules.accepts(definition, item, placed):
@@ -177,7 +195,8 @@ func objective_text() -> String:
 		"wheel":
 			return "Find paddle %d  •  %d / %d fitted" % [placed.size() + 1, placed.size(), item_specs.size()]
 		"pattern":
-			return "Step the remembering stones in order  •  %d / %d" % [activated.size(), item_specs.size()]
+			var next_id := QuestRules.next_sequence(definition, sequence_index)
+			return "Step on %s  •  %d / %d" % [item_specs[next_id].label, sequence_index, item_specs.size()]
 		"story":
 			return "Find the story pages  •  %d / %d" % [placed.size(), item_specs.size()]
 		"treasure":
@@ -355,17 +374,80 @@ func _treasure_chest() -> void:
 
 
 func _pattern_board() -> void:
-	var wood := Scenery.material(Color("#7a5236"))
-	var paper := Scenery.material(Color("#fff1cf"))
-	var gold := Scenery.material(Color("#ffd36e"), 0.35)
-	Scenery.column(target_node, 0.14, 1.8, Vector3(-0.75, 0.9, 0), wood, 10)
-	Scenery.column(target_node, 0.14, 1.8, Vector3(0.75, 0.9, 0), wood, 10)
-	Scenery.box(target_node, Vector3(2.0, 1.1, 0.12), Vector3(0, 1.45, 0), paper)
-	for i in 3:
-		var icon := Scenery.picture(target_node, catalog.glyph(int(item_specs[definition.sequence[i]].glyph)), 0.56, Vector3(-0.60 + i * 0.60, 1.48, 0.10), false)
-		stage_icons.append(icon)
-	Scenery.box(target_node, Vector3(1.9, 0.08, 0.15), Vector3(0, 0.90, 0), gold)
+	var wood := Scenery.material(Color("#735159"))
+	var brass := Scenery.material(Color("#edbc75"), 0.25)
+	for side in [-1.0, 1.0]:
+		Scenery.column(target_node, 0.15, 1.91, Vector3(0.96 * side, 0.96, 0), wood, 8)
+		Scenery.orb(target_node, 0.13, Vector3(0.96 * side, 1.97, 0), brass)
+	Scenery.box(target_node, Vector3(2.27, 0.94, 0.22), Vector3(0, 1.48, 0), wood)
+	Scenery.box(target_node, Vector3(2.11, 0.11, 0.36), Vector3(0, 0.98, 0), brass)
+	for i in definition.sequence.size():
+		var x: float = (float(i) - (definition.sequence.size() - 1) * 0.5) * 0.64
+		var item: Dictionary = item_specs[definition.sequence[i]]
+		pattern_plates.append(Scenery.box(target_node, Vector3(0.53, 0.62, 0.056), Vector3(x, 1.47, 0.12), pattern_waiting))
+		Scenery.picture(target_node, load(item.symbol), 0.47, Vector3(x, 1.47, 0.16), false)
+		for dot in i + 1:
+			Scenery.orb(target_node, 0.035, Vector3(x + (dot - i * 0.5) * 0.105, 1.02, 0.21), brass)
+	var preview := ZapTarget.new(Vector3(2.3, 0.98, 0.55))
+	preview.position = Vector3(0, 1.48, 0.08)
+	target_node.add_child(preview)
+	preview.zapped.connect(_play_pattern)
+	_build_pattern_trail()
+	_refresh_pattern_plates()
 	RenderStyle.blob_shadow(target_node, 1.2, 0.20)
+
+
+func _build_pattern_trail() -> void:
+	pattern_trail = Node3D.new()
+	pattern_trail.name = "SingingTrail"
+	add_child(pattern_trail)
+	var stone := Scenery.material(Color("#b6a6b5"))
+	var light := Scenery.material(Color("#a1ecd2"), 0.42)
+	for i in 11:
+		var x := 3.5 + sin(float(i) * 0.48) * 1.06
+		var at := _ground_point([x, 0.075, 17.0 - float(i) * 0.99])
+		var slab := Scenery.column(pattern_trail, 0.49, 0.12, at, stone, 6)
+		slab.scale.z = 0.82
+		if i % 3 == 0:
+			Scenery.orb(pattern_trail, 0.11, at + Vector3(0.71, 0.14, 0), light)
+	pattern_trail.hide()
+
+
+func _play_pattern() -> void:
+	if pattern_preview >= 0.0:
+		return
+	pattern_preview = 0.0
+	pattern_shown_step = 0
+	cue.emit("trail-motif")
+	_refresh_pattern_plates()
+
+
+func _tick_pattern(delta: float) -> void:
+	if pattern_preview < 0.0:
+		return
+	pattern_preview += delta
+	var index := floori(pattern_preview / PATTERN_BEAT)
+	if index == pattern_shown_step:
+		return
+	if index >= pattern_plates.size():
+		pattern_preview = -1.0
+		pattern_shown_step = -1
+	else:
+		pattern_shown_step = index
+	_refresh_pattern_plates()
+
+
+func _refresh_pattern_plates() -> void:
+	for i in pattern_plates.size():
+		var surface := pattern_waiting
+		if pattern_shown_step >= 0:
+			if i == pattern_shown_step:
+				surface = pattern_next
+		elif i < sequence_index:
+			surface = pattern_lit
+		elif i == sequence_index:
+			surface = pattern_next
+		pattern_plates[i].material_override = surface
 
 
 func _build_item(item: Dictionary) -> void:
@@ -413,10 +495,13 @@ func _build_pad(item: Dictionary) -> void:
 	node.name = str(item.id)
 	add_child(node)
 	node.position = _ground_point(item.at)
-	var model := _model("rune_stone")
-	if model:
-		node.add_child(model)
-	var glyph := Scenery.picture(node, catalog.glyph(int(item.get("glyph", 26))), 0.48, Vector3(0, 1.10, 0.48), true)
+	var tint := Color(str(item.get("tint", "#c6afd9")))
+	Scenery.column(node, 1.01, 0.15, Vector3(0, 0.065, 0), Scenery.material(Color("#696079")), 9)
+	Scenery.column(node, 0.83, 0.12, Vector3(0, 0.17, 0), Scenery.material(tint), 9)
+	Scenery.column(node, 0.12, 1.0, Vector3(0, 0.52, -0.48), Scenery.material(Color("#735159")), 7)
+	var badge := Scenery.column(node, 0.31, 0.12, Vector3(0, 1.02, -0.30), Scenery.material(Color("#564e75")), 10)
+	badge.rotation.x = PI * 0.5
+	var glyph := Scenery.picture(node, load(item.symbol), 0.49, Vector3(0, 1.02, -0.19), true)
 	glyph.no_depth_test = true
 	var area := Area3D.new()
 	area.collision_layer = 0
@@ -430,8 +515,8 @@ func _build_pad(item: Dictionary) -> void:
 	area.add_child(shape)
 	node.add_child(area)
 	area.body_entered.connect(_on_pad_entered.bind(str(item.id)))
-	var glow := Scenery.material(accent, 0.55)
-	var ring := Scenery.ring(node, 0.85, 0.07, Vector3(0, 0.08, 0), glow)
+	var glow := Scenery.material(tint, 0.55)
+	var ring := Scenery.ring(node, 0.85, 0.06, Vector3(0, 0.24, 0), glow)
 	ring.rotation.x = PI * 0.5
 	item_nodes[item.id] = node
 	if activated.has(item.id):
@@ -494,7 +579,8 @@ func _take_item(id: String, physical_rescue: bool) -> void:
 	_set_item_shown(id, false)
 	_show_carried(id)
 	cue.emit("rescue" if kind == "letters" else "coin")
-	narrated.emit(definition.get("step", catalog.lines.praise))
+	var line_key := "carry" if kind == "wheel" else "step"
+	narrated.emit(definition.get(line_key, catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
 	changed.emit()
 
@@ -509,11 +595,14 @@ func _on_pad_entered(body: Node3D, id: String) -> void:
 		save.quest_items[id] = true
 		save.write()
 		_set_pad_active(item_nodes[id], true)
-		narrated.emit(definition.get("step", catalog.lines.praise))
+		_refresh_pattern_plates()
+		cue.emit(item_specs[id].chime)
+		if sequence_index < pattern_plates.size():
+			narrated.emit(definition.get("step", catalog.lines.praise))
 		honey_line.emit(catalog.lines.praise)
-		changed.emit()
 		if QuestRules.complete(definition, placed, activated):
 			_finish(false)
+		changed.emit()
 	else:
 		narrated.emit(definition.get("hint", catalog.lines.retry))
 		honey_line.emit(catalog.lines.retry)
@@ -554,11 +643,12 @@ func _on_target_zapped() -> void:
 	_set_item_shown(id, false)
 	_refresh_sockets()
 	cue.emit("place")
-	narrated.emit(definition.get("step", catalog.lines.praise))
+	if kind != "wheel" or placed.size() < item_specs.size():
+		narrated.emit(definition.get("step", catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
-	changed.emit()
 	if QuestRules.complete(definition, placed, activated):
 		_finish(false)
+	changed.emit()
 
 
 func _finish(restored: bool) -> void:
@@ -568,6 +658,8 @@ func _finish(restored: bool) -> void:
 	if kind == "letters":
 		_refresh_sockets()
 		_reveal_word()
+	elif kind == "pattern":
+		pattern_trail.show()
 	elif kind == "wheel" and not restored and (explorer == null or not explorer.reduced_motion):
 		_spray_water()
 	if not save.quests.has(quest_id):
@@ -575,7 +667,15 @@ func _finish(restored: bool) -> void:
 		save.write()
 	if restored:
 		return
-	cue.emit("win")
+	if kind == "pattern":
+		pattern_preview = -1.0
+		pattern_shown_step = -1
+		_refresh_pattern_plates()
+		var pause_for_last_note := create_tween()
+		pause_for_last_note.tween_interval(PATTERN_BEAT)
+		pause_for_last_note.tween_callback(_play_pattern)
+	else:
+		cue.emit("win")
 	narrated.emit(definition.get("done", catalog.lines.praise))
 	completed.emit(self)
 
@@ -617,7 +717,7 @@ func _set_pad_active(node: Node3D, active: bool) -> void:
 		ring.visible = active
 		return
 	var glow := Scenery.material(Color("#8fffe6"), 0.8)
-	var active_ring := Scenery.ring(node, 0.98, 0.06, Vector3(0, 0.09, 0), glow)
+	var active_ring := Scenery.ring(node, 0.98, 0.06, Vector3(0, 0.245, 0), glow)
 	active_ring.name = "ActiveRing"
 	active_ring.rotation.x = PI * 0.5
 	active_ring.visible = active

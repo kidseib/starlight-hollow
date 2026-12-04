@@ -6,6 +6,7 @@ const THEME_LENGTH := 19.2
 var music: AudioStreamPlayer
 var ambient: AudioStreamPlayer
 var effects: AudioStreamPlayer
+var trail_chimes: AudioStreamPlayer
 var clips := {}
 var themes := {}
 var step_time := 0.0
@@ -18,9 +19,11 @@ func _ready() -> void:
 	music = AudioStreamPlayer.new()
 	ambient = AudioStreamPlayer.new()
 	effects = AudioStreamPlayer.new()
+	trail_chimes = AudioStreamPlayer.new()
 	add_child(music)
 	add_child(ambient)
 	add_child(effects)
+	add_child(trail_chimes)
 	effects.max_polyphony = 4
 	clips = {
 		"zap": _tone([540.0, 890.0], 0.16, 0.15),
@@ -29,6 +32,11 @@ func _ready() -> void:
 		"rescue": _tone([523.25, 659.25, 880.0], 0.52, 0.15),
 		"restore": _tone([392.0, 523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], 1.9, 0.16),
 		"win": _tone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.86, 0.20),
+		"trail-sun": _tone([523.25], 0.38, 0.20),
+		"trail-star": _tone([783.99], 0.38, 0.20),
+		"trail-leaf": _tone([659.25], 0.38, 0.20),
+		"trail-motif": _tone([523.25, 783.99, 659.25], 1.14, 0.20),
+		"sluice": _tone([293.66, 392.0, 523.25, 587.33], 0.76, 0.19, 0.13),
 		"step": _tone([82.0], 0.12, 0.10, 0.55),
 		"rustle": _noise(0.32, 0.13),
 		"sneeze": _noise(0.16, 0.22),
@@ -133,6 +141,7 @@ func _set_theme(id: String) -> void:
 func set_zone(id: String) -> void:
 	if id == zone:
 		return
+	trail_chimes.stop()
 	_set_theme(id)
 
 
@@ -155,9 +164,10 @@ func tick(delta: float, speech: bool, walking: bool) -> void:
 func effect(key: String) -> void:
 	if not clips.has(key):
 		return
-	effects.stream = clips[key]
-	effects.volume_db = linear_to_db(maxf(bus_volume, 0.0001))
-	effects.play()
+	var player := trail_chimes if key.begins_with("trail-") else effects
+	player.stream = clips[key]
+	player.volume_db = linear_to_db(maxf(bus_volume, 0.0001))
+	player.play()
 
 
 func _ambient_stream(id: String) -> AudioStreamWAV:
@@ -238,3 +248,4 @@ func stop() -> void:
 	music.stop()
 	ambient.stop()
 	effects.stop()
+	trail_chimes.stop()
