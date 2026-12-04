@@ -142,6 +142,11 @@ func _ready() -> void:
 	_add_landmark()
 	_add_watchers()
 	_add_inventor()
+	# A save that already found seven clues must still see the payoff: the key is
+	# rebuilt from the save on every visit, not only on the frame the last clue
+	# is found.
+	if id == "hollow" and mystery_clues() >= 7:
+		call_deferred("reveal_star_key")
 	_add_friends()
 	_add_curios()
 	for spec: Dictionary in definition.secrets:
@@ -260,11 +265,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 	if not watchers.is_empty() and watchers[0].player == null:
 		for watcher in watchers:
 			watcher.watch(explorer)
-	if is_instance_valid(inventor):
-		if inventor.player == null:
-			inventor.watch(explorer)
-		if explorer.global_position.distance_to(inventor.global_position) < 5.5:
-			inventor.speak()
+	if is_instance_valid(inventor) and inventor.player == null:
+		inventor.watch(explorer)
 	if is_instance_valid(star_key):
 		key_spin += delta
 		star_key.rotation.y = key_spin * 0.9
@@ -373,6 +375,17 @@ func _add_watchers() -> void:
 
 ## Wick only exists in the Falls, beside the mill. His lines are his own bake
 ## with his own voice; the island gates when he may speak.
+## Real island secrets found so far, read from the save. The sunstone, the
+## opening starling and light beams are not clues and must not count.
+func mystery_clues() -> int:
+	var total := 0
+	for zone_id: String in catalog.zones:
+		for secret: Dictionary in catalog.zones[zone_id].get("secrets", []):
+			if checkpoint.discoveries.has(secret.id):
+				total += 1
+	return total
+
+
 func _add_inventor() -> void:
 	if id != "falls":
 		return

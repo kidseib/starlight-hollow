@@ -66,3 +66,18 @@ The audit that followed also found two content bugs behind the red gate:
   which played the same line twice. He now emits a caption-only line.
 
 After the fix: 96/96 lines baked, `honey_personality` PASS, full suite PASSED.
+
+## Second audit: the one that mattered
+
+The caption-only path added for Honey stopped the narrator before showing a
+caption, so a quip could cut a spoken objective mid-sentence. Captions now wait
+in the same `line_queue` as story lines whenever the narrator is speaking.
+
+Two more fixes from the same read:
+
+- The star key is rebuilt from the save whenever the Hollow loads with seven
+  clues, so a save that already finished the trail still sees the payoff.
+- Wick speaks once per approach instead of every cooldown tick, which was the
+  chatter the brief warned about.
+
+Suite and `honey_personality` both pass after these changes.

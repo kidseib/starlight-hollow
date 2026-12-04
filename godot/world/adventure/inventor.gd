@@ -23,7 +23,7 @@ var time := 0.0
 var spoken := {}
 var cooldown := 0.0
 var player: Node3D
-var greeted := false
+var was_near := false
 
 
 func _ready() -> void:
@@ -132,6 +132,12 @@ func _process(delta: float) -> void:
 	if is_instance_valid(arm):
 		arm.rotation.x = sin(time * 2.4) * 0.22
 		arm.rotation.z = sin(time * 1.7) * 0.10
+	# One line per approach. Standing next to him must not become a monologue.
+	if is_instance_valid(player):
+		var near := player.global_position.distance_to(global_position) < 5.5
+		if near and not was_near:
+			speak()
+		was_near = near
 	# Every few seconds something in his pocket goes wrong.
 	spark_at -= delta
 	if spark_at <= 0.0:

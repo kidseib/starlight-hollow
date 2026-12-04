@@ -366,6 +366,11 @@ func _replay() -> void:
 func _speak(clip: AudioStream, caption: String) -> void:
 	queued_recording = []
 	if clip == null:
+		# Commentary must never cut a spoken objective: if the narrator is
+		# talking, the caption waits its turn in the same queue as story lines.
+		if voice.playing:
+			line_queue.append(["", caption])
+			return
 		# Honey's commentary is a chirp with a caption and has no baked clip.
 		# Without this branch every quip would dereference a null stream.
 		if voice.playing:
