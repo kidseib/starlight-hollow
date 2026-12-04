@@ -275,7 +275,30 @@ Grove. [Release](https://github.com/kidseib/starlight-hollow/releases/tag/godot-
   Graphical playthrough B passed 70 checks. A local Windows x64 export passed
   the adventure smoke test from its embedded pack in Linux.
   [Windows preview workflow](https://github.com/kidseib/starlight-hollow/actions/runs/47305688447)
-- Next, give the player a sluice handle and a path that opens with the restored
-  water. Add context-specific spoken directions and stage the Falls-to-Peaks
-  handoff. The Peaks musical trail and the full 9.2 acceptance gate remain open.
-  QA-008 is still visible on the right of the empty-wheel capture.
+- At this checkpoint the sluice, spoken directions and Peaks trail were still
+  open. QA-008 remains visible on the right of the empty-wheel capture.
+
+## The River of Numbers campaign route (4 December 2026)
+
+- Falls has a persistent sluice, a ramped crossing with a working gate, and a
+  Starberry on the far bank once the child repairs the wheel and diverts water.
+- Peaks has a replayable songboard, original Sun, Star and Leaf symbols, three
+  audible notes and a lit trail to the Starberry. Footsteps and island travel
+  have explicit chime handling. Mistakes keep the accepted steps.
+- There are eleven contextual recorded lines. Falls and Peaks now support
+  earning and saving the two Starberries through the adventures. The existing
+  signs still qualify for the same rewards, and completed saves remain valid.
+- All 25 headless scripts passed. The campaign test walks the crossing, uses
+  the songboard and stones, reaches all five Starberries, and reloads both new
+  regional outcomes. It also passed from the exported Windows resource pack
+  in Linux.
+- The rendered mechanics scenario passed 35 checks. The
+  [regional captures](docs/qa/alpha92/falls-and-peaks-route.jpg) use diagnostic
+  camera positions and controlled progress to show both Starberries and the
+  songboard. The Windows development preview is built from `925bf16`.
+  [Preview workflow](https://github.com/kidseib/starlight-hollow/actions/runs/47311955803)
+
+Next, finish the 9.2 regional production gate and move to Storysong Glade.
+Tie page order to a small staged performance with a child-driven choice and
+a visible outcome before beginning the Cove lighthouse work. The Falls rim
+art, child pacing, human listening, and physical device QA remain open.

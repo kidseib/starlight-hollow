@@ -6,10 +6,10 @@ for the current owner brief. This file records what is true right now; older
 notes below describe what was true when they were written.
 
 > **Current Alpha 9.2 checkpoint.** Alpha 9.1 shipped for Windows from
-> `fe82728`. The Falls wheel repair now has visible numbered progress, restored
-> paddles and a flowing channel. Resume with the sluice and path interaction,
-> contextual voice, and the Peaks musical trail. See the last section of
-> `ALPHA9_PROGRESS.md` for evidence and open gates.
+> `fe82728`. The Falls wheel and sluice crossing and the Peaks musical trail
+> now award their Starberries through the regional adventures. Resume with the
+> remaining 9.2 gate and then the Storysong Glade performance. See the end of
+> `ALPHA9_PROGRESS.md` for evidence and open work.
 
 > **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
 > `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The
