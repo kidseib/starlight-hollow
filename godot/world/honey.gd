@@ -17,8 +17,6 @@ var wing_left_root: Node3D
 var wing_right_root: Node3D
 var wing_left_lower: MeshInstance3D
 var wing_right_lower: MeshInstance3D
-var brow_left: MeshInstance3D
-var brow_right: MeshInstance3D
 var brows: Array[MeshInstance3D] = []
 var lids: Array[MeshInstance3D] = []
 var pupils: Array[MeshInstance3D] = []
@@ -50,6 +48,10 @@ var lines := HoneyLines.new()
 var region := ""
 var quip_at := 18.0
 var quip_enabled := true
+## A quip waiting for the cooldown of a line already playing to finish, so a
+## joke can follow the retry help instead of losing a race to it.
+var pending_quip := ""
+var pending_quip_at := 0.0
 
 
 func _ready() -> void:
@@ -116,8 +118,6 @@ func _ready() -> void:
 	wing_right_root = _attach_wing(model, "Right", 1.0)
 	wing_left_lower = wing_left_root.get_node("LeftLower") as MeshInstance3D
 	wing_right_lower = wing_right_root.get_node("RightLower") as MeshInstance3D
-	brow_left = brows[0]
-	brow_right = brows[1]
 	var stinger := Scenery.column(self, 0.075, 0.20, Vector3(0, -0.02, -0.43), amber, 6)
 	stinger.rotation_degrees.x = 90.0
 	heart = Node3D.new()
@@ -239,6 +239,14 @@ func quip(event: String, force := false) -> void:
 
 ## One in four ambient observations is about something strange instead of the
 ## region, so the world keeps threatening to be haunted without ever being so.
+## Queues a quip for after the line currently being spoken. `say()` holds the
+## cooldown for eight seconds, so a fumble joke fired immediately would never
+## be heard.
+func quip_later(event: String, delay: float) -> void:
+	pending_quip = event
+	pending_quip_at = delay
+
+
 func ambient_quip() -> void:
 	if region.is_empty():
 		return
@@ -439,18 +447,21 @@ func _process(delta: float) -> void:
 		var step := minf(spin, delta * 7.5)
 		rotate_y(step)
 		spin -= step
+	if not pending_quip.is_empty():
+		pending_quip_at -= delta
+		if pending_quip_at <= 0.0 and cooldown <= 0.0:
+			var waiting := pending_quip
+			pending_quip = ""
+			quip(waiting, true)
 	if quip_enabled and is_instance_valid(target):
-		# Never talk over a paused game or an open book: a child reading the
-		# celebration page should not hear a joke arrive underneath it.
-		if get_tree().paused:
-			quip_at = maxf(quip_at, 6.0)
-		else:
-			quip_at -= delta
-			if quip_at <= 0.0:
-				# A region bank is small, so the gap is deliberately long: one
-				# observation per minute or two, not a stream of chatter.
-				quip_at = randf_range(62.0, 112.0)
-				ambient_quip()
+		# The meadow owns the modal flag (book, settings, parent gate) and sets
+		# quip_enabled from it, so nothing is said over a child reading.
+		quip_at -= delta
+		if quip_at <= 0.0:
+			# A region bank is small, so the gap is deliberately long: one
+			# observation per minute or two, not a stream of chatter.
+			quip_at = randf_range(62.0, 112.0)
+			ambient_quip()
 	if mood > 0.0:
 		mood = maxf(0.0, mood - delta * 1.4)
 		if not calm:

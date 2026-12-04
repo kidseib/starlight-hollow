@@ -7,7 +7,7 @@ chitin eyelid that can drop, a mouth that curves properly, and things to say.
 
 - She reacts to the island she is on, to failed attempts and to nothing in
   particular. About one observation in four is about something strange going on
-  in the trees, and one in four of those is a small harmless prank.
+  in the trees; one in ten is a small harmless prank.
 - She never tells you where to go. Goals still come from the narrator, and she
   will not talk over a goal, a retry or the celebration book.
 - Her lines are chirped and captioned, which is why there are a lot of them.

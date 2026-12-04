@@ -54,6 +54,9 @@ var guide_target: Node3D
 var travel_queued := false
 var queued_recording: Array = []
 var line_queue: Array = []
+## Set while a voice clip is being stopped on purpose, so its `finished` signal
+## does not advance the queue over the caption that replaces it.
+var suppress_finish := false
 var festival_lights: Node3D
 var ending_bloom: Node3D
 var ending_light: OmniLight3D
@@ -363,9 +366,16 @@ func _speak(clip: AudioStream, caption: String) -> void:
 		# Honey's commentary is a chirp with a caption and has no baked clip.
 		# Without this branch every quip would dereference a null stream.
 		if voice.playing:
+			# stop() emits finished, which would immediately pop the queue over
+			# this caption, so the handler is held off while it happens.
+			suppress_finish = true
 			voice.stop()
+			suppress_finish = false
+		var hold := maxf(2.2, 0.058 * float(caption.length()))
 		NarrationLog.add("playing", "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
-		hud.say(caption, maxf(2.2, 0.058 * float(caption.length())))
+		hud.say(caption, hold)
+		if not line_queue.is_empty():
+			get_tree().create_timer(hold).timeout.connect(_finish_recording)
 		return
 	voice.stream = clip
 	voice.play()
@@ -389,6 +399,8 @@ func _cancel_narration(reason: String) -> void:
 
 
 func _finish_recording() -> void:
+	if suppress_finish:
+		return
 	if not queued_recording.is_empty():
 		var next := queued_recording
 		queued_recording = []
@@ -569,6 +581,10 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	clock += delta
+	# The one trusted modal flag in the game: the celebration book, settings and
+	# the parent gate all count, so Honey stays quiet while any of them is open.
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.quip_enabled = not hud.modal_open()
 	if progress.ended:
 		_animate_ending(delta)
 	if not explorer.active:

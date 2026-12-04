@@ -62,6 +62,21 @@ func _run() -> void:
 		_check(String(line[0]).is_empty(), "a captioned quip has no clip id")
 		_check(String(line[1]).length() > 12, "the caption carries the writing")
 	_check(honey.face_name != "casual", "the quip changes her face (%s)" % honey.face_name)
+
+	# A fumble joke follows the retry help instead of racing its cooldown: this
+	# is the regression that made the feature silent in play.
+	honey.cooldown = 0.0
+	honey.quip_later("mistake", 0.01)
+	await _frames(4)
+	_check(heard.size() == 2, "a queued quip is spoken after the line before it (%d)" % heard.size())
+
+	# The meadow drives this from the modal flag; nothing may be said over the
+	# celebration book.
+	honey.quip_enabled = false
+	honey.cooldown = 0.0
+	honey.quip("idle", true)
+	await _frames(2)
+	_check(heard.size() == 2, "a modal silences her (%d)" % heard.size())
 	_finish()
 
 

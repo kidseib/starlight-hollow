@@ -172,9 +172,9 @@ func _ready() -> void:
 		quest.fumbled.connect(func() -> void:
 			if is_instance_valid(honey):
 				honey.react("curious", 1.4)
-				# No force: the retry line is already being spoken, and a joke
-				# must never cut across the help a child needs to hear.
-				honey.quip("mistake")
+				# The retry help is already speaking, so the joke waits for it
+				# instead of racing its cooldown and being dropped.
+				honey.quip_later("mistake", 2.4)
 		)
 		quest.completed.connect(func(item: IslandQuest) -> void:
 			if is_instance_valid(honey):

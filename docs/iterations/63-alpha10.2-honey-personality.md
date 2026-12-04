@@ -43,9 +43,17 @@ voice, shows the caption for a reading-length duration and logs the event as
 the child is already hearing, and the ambient timer is suspended while the tree
 is paused so nothing talks over the celebration book.
 
-**Cadence.** One ambient observation every 62–112 s, one in four of them about
-something strange or a harmless prank. Region pools hold 3–6 lines, so a single
-island cannot loop its observations inside one visit.
+**Cadence.** One ambient observation every 62–112 s: about one in five is about
+something strange and one in ten is a harmless prank. Region pools hold 3–6
+lines, so a long visit will hear a repeat; the pools are the limit, not the
+timer.
+
+**A joke after the help.** A fumble emits the retry clip and then the fumble
+signal, which used to mean the joke lost a race against the eight-second
+cooldown and was never spoken. `quip_later()` holds the line and speaks it once
+the retry clip has finished. The meadow drives `quip_enabled` from
+`hud.modal_open()`, the flag the celebration book and settings already use, so
+nothing is said over a child reading.
 
 ## Why the narrative is not rewritten in this pass
 
