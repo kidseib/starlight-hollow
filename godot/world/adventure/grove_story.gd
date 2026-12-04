@@ -627,7 +627,7 @@ func _reveal_glade() -> void:
 		tween.tween_property(curtain, "rotation", Vector3(0.4, 0, 0.2), 1.6)
 	_sync_star_target()
 	star_revealed.emit()
-	narrated.emit(catalog.zones["grove"].get("glade_open", ["gate-open-7d3e9ef2", "The leaves danced off! A hollow is open behind them."]))
+	narrated.emit(catalog.finale.lines.seed_revealed)
 
 
 func _take_star() -> void:
@@ -640,7 +640,7 @@ func _take_star() -> void:
 	_sync_star_target()
 	if is_instance_valid(sound):
 		sound.effect("coin")
-	narrated.emit(catalog.zones["grove"].get("star_found", ["shard-line-4454d6c0", "A Star shard! It is a golden star. Carry it to the Star Tree!"]))
+	narrated.emit(catalog.finale.lines.seed_carried)
 	star_taken.emit()
 	_on_quest_changed()
 

@@ -72,6 +72,18 @@
       ]
     },
     "lines": {
+      "seed_revealed": [
+        "chapter95-seed-revealed",
+        "The Sun Arch is open. Follow the path behind it to find the Star Seed."
+      ],
+      "seed_carried": [
+        "chapter95-seed-carried",
+        "You found the Star Seed! Take it through the meadow arch and plant it by the Star Tree."
+      ],
+      "return_lantern": [
+        "chapter95-return",
+        "Light the return lantern to remember this island. You can visit again anytime."
+      ],
       "invite": [
         "chapter94-invite",
         "The Star Tree is awake. Look for the moon arch. Your friends are waiting in Lantern Hollow."

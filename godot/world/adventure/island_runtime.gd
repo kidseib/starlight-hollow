@@ -775,6 +775,11 @@ func _add_discovery(spec: Dictionary) -> void:
 	treasure.position = AdventureContent.vec(spec.at) + Vector3.UP * 0.68
 	var shiny := Scenery.material(AdventureContent.color(int(spec.color)), 0.40)
 	match spec.trophy:
+		"lamp":
+			var lantern := WishingLights.LANTERN.instantiate() as Node3D
+			treasure.add_child(lantern)
+			lantern.position.y = -0.24
+			lantern.scale = Vector3.ONE * 0.36
 		"book":
 			Scenery.box(treasure, Vector3(0.63, 0.16, 0.48), Vector3.ZERO, shiny)
 		"lantern", "chime":

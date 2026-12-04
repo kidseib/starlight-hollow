@@ -1,6 +1,6 @@
 # Starlight Hollow — Alpha 9 progress
 
-**Active phase: Alpha 9.4 — The Wishing Lights (finale and postgame).**
+**Active phase: Alpha 9.5 — Complete Adventure.**
 This file is the authoritative tracker for the native Godot track. Update it at
 every milestone and after any interruption. Alpha 8 is closed; its history is
 archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
@@ -29,8 +29,8 @@ of the adventure, never a shooting gallery.
 | 9.1 | The Sleeping Star Tree — Meadow and Grove | published for Windows |
 | 9.2 | The River of Numbers — Falls and Peaks | validated Windows development preview |
 | 9.3 | Stories and Secrets — Storysong and Cove | automated gate passed, Windows development preview |
-| 9.4 | The Wishing Lights — Hollow, finale and postgame | implemented and in release validation |
-| 9.5 | Connected campaign validation, refinement, balancing | not started |
+| 9.4 | The Wishing Lights — Hollow, finale and postgame | QA passed, release workflow running |
+| 9.5 | Connected campaign validation, refinement, balancing | complete fresh-save route verified |
 
 These are production checkpoints, not stopping points. Do not ask for owner
 feedback between them.
@@ -349,3 +349,21 @@ profiles. Hardware playtesting and the human listening pass remain open.
 - The campaign smoke passes the playable finale and reload. The
   [rendered festival and credits](docs/qa/alpha94/wishing-lights.jpg) were
   inspected from the focused scenario, which passed ten checks.
+
+
+## Complete Adventure (4 December 2026)
+
+- Fixed the Meadow objective naming Grove after returning from later
+  chapters. Listen follows the next campaign arch, Seed, regional task or
+  return lantern. A nearby or deliberately targeted practice lesson remains
+  replayable. The Meadow recognizes the original first-wish visit as optional.
+- The Moon Moth Lantern uses the authored lantern silhouette. The normal
+  route opens the optional fern nook with the Leafwhisk and finds both
+  Hollow discoveries.
+- Independent fresh profiles passed 102 checks each with the hat and shade
+  choices. The route uses only player input, real arch crossings and regular
+  save/reload. It resumes midway and reaches the book and persistent postgame
+  without solving a practice sign. The earlier full keyboard/mouse route
+  passed 92 checks in X11 with rendering enabled for capture windows.
+- The 9.4 gate passed the 25-script suite and rendered A/B/C (23/70/73).
+  [Alpha 9.4 release workflow](https://github.com/kidseib/starlight-hollow/actions/runs/47388186797)

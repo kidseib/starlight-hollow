@@ -1,0 +1,220 @@
+extends "res://tools/qa/qa_playthrough_a.gd"
+## A fresh profile, normal control events and real arch triggers all the way
+## from the Meadow opening to the credits, an optional discovery, and reload.
+
+
+func _exercise_meadow_practice() -> void:
+	# The three sunbeams open the Grove. Scenario A independently tests practice.
+	_check(not game.station.solved, "The opening leaves Meadow practice optional")
+
+
+func _finish_chapter() -> void:
+	await super._finish_chapter()
+	if errors > 0 or not game.progress.story.has("star-planted"):
+		_check(false, "The opening must reach the planted Grove Seed")
+		return
+	for id in ["falls", "peaks", "words", "cove"]:
+		_check(game.hud.adventure_goal.contains(game.catalog.zones[id].name), "The Meadow names the upcoming chapter")
+		await _tap(KEY_R)
+		var marked := false
+		for portal: Node3D in game.island.portals:
+			if portal.get_meta("destination", "") == id:
+				marked = game.navigation.is_equal_approx(portal.global_position)
+		_check(marked, "Listen guides the player to the next campaign arch")
+		if not await _walk_arch(id):
+			return
+		var quest: IslandQuest = game.island.quest
+		var finished := false
+		match id:
+			"falls":
+				finished = await _falls(quest)
+			"peaks":
+				finished = await _peaks(quest)
+			"words":
+				finished = await _words(quest)
+			"cove":
+				finished = await _cove(quest)
+		if not finished or not await _take_berry(id):
+			return
+		await _capture("campaign-" + id)
+		if not await _walk_arch("meadow"):
+			return
+		if id == "peaks":
+			await _shutdown()
+			await _boot()
+			await _frames(12)
+			_check(game.island.id == "meadow" and game.progress.stars.has("peaks"), "Resuming midway preserves the chapter route")
+			if not game.progress.stars.has("peaks"):
+				return
+	var used_practice: bool = game.progress.solved.has("meadow-shape") or game.progress.solved.has("meadow-color")
+	for region: String in game.catalog.star_order:
+		for station: Dictionary in game.catalog.zones[region].stations:
+			used_practice = used_practice or game.progress.solved.has(station.id)
+	_check(not used_practice, "The island adventures advance the campaign without a practice sign")
+	await _walk_to(Vector3(0, 0, 9.2), 1.1, 45.0)
+	await _frames(14)
+	_check(game.progress.ended and game.moon_trail.visible, "All five adventure stars wake the Tree and light the moon trail")
+	if not game.progress.ended or not await _walk_arch("hollow"):
+		return
+	await _hollow()
+
+
+func _walk_arch(id: String) -> bool:
+	for portal: Node3D in game.island.portals:
+		if portal.get_meta("destination", "") != id:
+			continue
+		_check(not portal.get_meta("locked", true), "The next arch to %s is open" % id)
+		if portal.get_meta("locked", true):
+			return false
+		await _walk_to(portal.global_position, 1.2, 70.0, func() -> bool: return game.island.id == id)
+		await _frames(24)
+		_check(game.island.id == id, "The player walks through the arch to %s" % id)
+		return game.island.id == id
+	_check(false, "The route has an arch to %s" % id)
+	return false
+
+
+func _use_from(point: Vector3, offset: Vector3 = Vector3(0, 0, 3.6)) -> void:
+	await _walk_to(point + offset, 0.9, 40.0)
+	await _aim_and_use(point)
+
+
+func _tool(whisk: bool) -> void:
+	if explorer.using_whisk != whisk:
+		await _tap(KEY_Q)
+
+
+func _fit_items(quest: IslandQuest, whisk := false) -> bool:
+	await _tool(whisk)
+	for spec: Dictionary in quest.definition.items:
+		var piece: Node3D = quest.item_nodes[spec.id]
+		await _use_from(piece.global_position + Vector3.UP * 0.90)
+		_check(quest.carrying == spec.id, "Picked up %s" % spec.id)
+		if quest.carrying != spec.id:
+			return false
+		await _use_from(quest.target_zap.global_position)
+		_check(quest.placed.has(spec.id), "Placed %s" % spec.id)
+		if not quest.placed.has(spec.id):
+			return false
+	return quest.complete
+
+
+func _falls(quest: IslandQuest) -> bool:
+	if not await _fit_items(quest):
+		return false
+	var sluice = game.island.sluice
+	await _use_from(sluice.target.global_position)
+	_check(sluice.is_open, "The repaired wheel powers the sluice")
+	if not sluice.is_open:
+		return false
+	var entry := AdventureContent.vec(sluice.spec.crossing_entry)
+	var landing := AdventureContent.vec(sluice.spec.crossing_exit)
+	await _walk_to(entry + Vector3(0, 0, 0.78), 0.48, 34.0)
+	var crossed := await _walk_to(landing, 0.90, 30.0)
+	_check(crossed, "The reopened crossing carries the player to the far bank")
+	return crossed
+
+
+func _peaks(quest: IslandQuest) -> bool:
+	await _use_from(quest.target_node.global_position + Vector3.UP * 1.48, Vector3(-2.8, 0, 2.7))
+	_check(quest.pattern_preview >= 0.0, "The songboard replays the pattern")
+	for id: String in quest.definition.sequence:
+		var pad: Node3D = quest.item_nodes[id]
+		await _walk_to(pad.global_position, 0.65, 34.0)
+		await _frames(6)
+		_check(quest.activated.has(id), "The remembering stone sounds for %s" % id)
+	_check(quest.complete and quest.pattern_trail.visible, "All three stones light the trail")
+	if not quest.complete:
+		return false
+	var board := quest.target_node.global_position
+	await _walk_to(board + Vector3(3.6, 0, 1.4), 0.8, 32.0)
+	await _walk_to(board + Vector3(3.4, 0, -5.4), 0.9, 32.0)
+	return true
+
+
+func _words(quest: IslandQuest) -> bool:
+	if not await _fit_items(quest):
+		return false
+	var ending = game.island.regional_ending
+	var shade := "--shade" in OS.get_cmdline_user_args()
+	var index := 1 if shade else 0
+	var target: ZapTarget = ending.choices[index].target
+	var choice_id: String = ending.choices[index].spec.id
+	await _use_from(target.global_position, Vector3(0, 0, 2.5))
+	_check(ending.selected == choice_id, "The stage performs the player's chosen ending")
+	if ending.selected != choice_id:
+		return false
+	await _use_from(target.global_position, Vector3(0, 0, 2.5))
+	_check(ending.hat.visible != shade and ending.shade.visible == shade, "The chosen ending replays with the same outcome")
+	return true
+
+func _cove(quest: IslandQuest) -> bool:
+	if not await _fit_items(quest, true):
+		return false
+	await _tool(false)
+	var target: ZapTarget = game.island.regional_ending.choices[0].target
+	await _use_from(target.global_position, Vector3(1.0, 0, 3.0))
+	_check(game.island.beacon_active, "The player turns the Cove lighthouse lens")
+	if not game.island.beacon_active:
+		return false
+	await _walk_to(Vector3(5.1, 0, 13.4), 0.90, 32.0)
+	return true
+
+
+func _take_berry(id: String) -> bool:
+	_check(is_instance_valid(game.island.berry) or game.progress.stars.has(id), "The adventure reveals the Starberry in %s" % id)
+	if is_instance_valid(game.island.berry):
+		await _walk_to(game.island.berry.global_position, 0.9, 42.0, func() -> bool: return game.progress.stars.has(id))
+	await _frames(8)
+	var earned: bool = game.progress.stars.has(id)
+	_check(earned, "The player collects the Starberry in %s" % id)
+	return earned
+
+
+func _hollow() -> void:
+	var festival = game.island.wishing_lights
+	var first: ZapTarget = festival.lanterns[0].target
+	await _use_from(first.global_position)
+	_check(game.progress.gates.has(festival.data.welcome.id), "The welcome lantern is lit")
+	# Keep the crossing clear of the moon sculpture at the arrival.
+	await _walk_to(Vector3(-6.2, 0, 18.3), 0.9, 35.0)
+	await _walk_to(Vector3(1.7, 0, 15.8), 0.9, 35.0)
+	for entry: Dictionary in festival.bells:
+		await _walk_to(entry.node.global_position, 0.53, 36.0)
+		await _frames(5)
+		_check(game.progress.gates.has(entry.spec.id), "The player walks onto %s" % entry.spec.id)
+	var wish: ZapTarget = festival.lanterns[1].target
+	await _use_from(wish.global_position)
+	_check(game.progress.wishing_lights_complete(), "The player sends a wish and completes the story")
+	if not game.progress.wishing_lights_complete():
+		return
+	await _capture("campaign-festival")
+	await _use_from(festival.page_post.global_position, Vector3(0, 0, 2.6))
+	_check(game.hud.celebration_book_open(), "Opened the celebration credits")
+	await _tap(KEY_ESCAPE)
+	_check(explorer.active and not game.hud.celebration_book_open(), "The player can continue after credits")
+	var gate: ZapTarget = game.island.gate_items["hollow-ferns"].target
+	var opening := gate.global_position
+	await _tool(true)
+	await _walk_to(opening + Vector3(0, 0, 2.0), 0.55, 45.0)
+	await _turn_to(opening, 0.05)
+	await _pitch_to(opening)
+	_key(KEY_E, true)
+	await _frames(105)
+	_key(KEY_E, false)
+	_check(game.progress.gates.has("hollow-ferns"), "The Leafwhisk opens the optional fern nook")
+	if game.island.secrets.has("hollow-music"):
+		var box: Node3D = game.island.secrets["hollow-music"]
+		await _walk_to(box.global_position, 0.9, 28.0, func() -> bool: return game.progress.discoveries.has("hollow-music"))
+	_check(game.progress.discoveries.has("hollow-music"), "The player finds the Ferny Music Box")
+	await _tool(false)
+
+	var prize: Node3D = game.island.secrets["hollow-lantern"]
+	await _walk_to(prize.global_position, 0.92, 60.0, func() -> bool: return game.progress.discoveries.has("hollow-lantern"))
+	_check(game.progress.discoveries.has("hollow-lantern"), "Postgame exploration finds the Moon Moth Lantern")
+
+	await _shutdown()
+	await _boot()
+	await _frames(12)
+	_check(game.island.id == "hollow" and game.progress.wishing_lights_complete(), "Reload restores the completed Hollow")
+	_check(game.progress.discoveries.has("hollow-lantern") and game.progress.discoveries.has("hollow-music") and game.progress.stars.size() == 5, "Both optional discoveries and all five stars survive reload")

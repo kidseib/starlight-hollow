@@ -302,18 +302,32 @@ func _pause() -> void:
 
 
 func _replay() -> void:
-	if island.id == "meadow" and explorer.position.distance_to(sun_clock.position) < 10.5:
+	var target := explorer.current_target
+	if is_instance_valid(target):
+		for lesson in island.lessons:
+			if lesson.is_ancestor_of(target):
+				lesson.replay()
+				return
+		if island.id == "meadow" and station.is_ancestor_of(target):
+			station.replay()
+			return
+		if island.id == "meadow" and sun_clock.is_ancestor_of(target):
+			sun_clock.replay_hint()
+			return
+		if is_instance_valid(sky_writer) and sky_writer.is_ancestor_of(target):
+			sky_writer.replay()
+			return
+	# Close, deliberate visits to bonus activities still have a replay
+	# shortcut. From the path, Listen points to the adventure.
+	if island.id == "meadow" and explorer.position.distance_to(sun_clock.position) < 3.0:
 		sun_clock.replay_hint()
 		return
-	if is_instance_valid(sky_writer) and explorer.position.distance_to(sky_writer.position) < 9.0:
+	if is_instance_valid(sky_writer) and explorer.position.distance_to(sky_writer.position) < 3.0:
 		sky_writer.replay()
 		return
-	var nearest := island.nearest_lesson(explorer.position)
-	if nearest and not nearest.solved:
-		nearest.replay()
-		return
-	if island.id == "meadow" and not station.solved and explorer.position.distance_to(station.position) < 14.0:
-		station.replay()
+	var close_lesson := island.nearest_lesson(explorer.position)
+	if is_instance_valid(close_lesson) and close_lesson.position.distance_to(explorer.position) < 3.5:
+		close_lesson.replay()
 		return
 	_guide()
 
@@ -710,6 +724,9 @@ func _load_island(id: String, previous := "") -> void:
 				island.honey.cheer(2.6)
 		)
 		island.wishing_lights.credits_requested.connect(hud.show_celebration_book)
+	if is_instance_valid(island.grove_story):
+		island.grove_story.star_revealed.connect(_refresh_status)
+		island.grove_story.star_taken.connect(_refresh_status)
 	sky_writer = null
 	if id == "peaks":
 		sky_writer = SkyWriter.new()
@@ -1021,7 +1038,7 @@ func _update_prompt() -> void:
 	var message := ""
 	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
 		message = "✦  Plant the golden star at the Star Tree"
-	elif island.id == "meadow" and is_instance_valid(opening) and not progress.opening_ready():
+	elif island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
 			var count := progress.sunbeam_count()
 			if count == 0 and not opening.rescue_ready:
@@ -1057,27 +1074,28 @@ func _guide() -> void:
 		line = next.get("line", catalog.lines.hollow)
 	elif island.id == "meadow":
 		if progress.ended:
-			for portal in island.portals:
-				if portal.get_meta("destination", "") == "hollow":
-					navigation = portal.position
-					break
+			navigation = _guide_to_arch("hollow")
 			line = catalog.finale.lines.home if progress.wishing_lights_complete() else catalog.finale.lines.invite
-		elif not progress.opening_ready():
+		elif _carrying_seed():
+			navigation = star_reward.global_position if is_instance_valid(star_reward) else Vector3(0, 0, 9.6)
+			line = catalog.finale.lines.seed_carried
+		elif not progress.opening_ready() and progress.stars.is_empty() and not progress.island_unlocked("grove"):
 			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 4)
 			line = opening.guide_line() if is_instance_valid(opening) else catalog.lines.explore
 		elif progress.stars.size() == catalog.star_order.size():
 			navigation = Vector3(0, 0, 5)
 			line = catalog.lines.wake
 		else:
-			var distance := INF
-			for portal in island.portals:
-				var gap := at.distance_squared_to(portal.position)
-				if gap < distance and not portal.get_meta("locked") and not progress.stars.has(portal.get_meta("destination")):
-					distance = gap
-					navigation = portal.position
+			navigation = _guide_to_arch(progress.next_island())
 			line = catalog.lines.arches
-	elif progress.stars.has(island.id):
-		navigation = island.portals[0].position
+	elif is_instance_valid(island.return_lantern):
+		navigation = island.return_lantern.global_position
+		line = catalog.finale.lines.return_lantern
+	elif is_instance_valid(island.grove_story) and island.grove_story.is_waiting_for_star():
+		navigation = island.grove_story.star.global_position
+		line = catalog.finale.lines.seed_revealed
+	elif progress.stars.has(island.id) or (island.id == "grove" and _carrying_seed()):
+		navigation = _guide_to_arch("meadow")
 		line = catalog.lines.home
 	elif is_instance_valid(island.berry):
 		navigation = island.berry.position
@@ -1097,6 +1115,17 @@ func _guide() -> void:
 		line = catalog.lines.explore
 	guide_time = 5.0
 	_record(line)
+
+
+func _guide_to_arch(destination: String) -> Vector3:
+	for portal in island.portals:
+		if portal.get_meta("destination", "") == destination:
+			return portal.global_position
+	return explorer.global_position
+
+
+func _carrying_seed() -> bool:
+	return progress.story.has("star-shard") and not progress.story.has("star-planted")
 
 
 func _refresh_status() -> void:
@@ -1119,16 +1148,14 @@ func _refresh_status() -> void:
 		else:
 			goal = "Light the return lanterns  •  %d / %d" % [progress.lantern_count(), catalog.star_order.size()]
 	elif progress.ended:
-		goal = "Find and light the return lantern"
+		goal = "Find and light the return lantern" if is_instance_valid(island.return_lantern) else "Explore or return through the meadow arch"
 	elif island.id == "meadow" and count == catalog.star_order.size():
 		goal = "Visit the Star Tree"
 	elif island.id == "meadow":
-		if not progress.opening_ready():
+		if _carrying_seed():
+			goal = "Plant the golden Seed at the Star Tree"
+		elif not progress.opening_ready() and progress.stars.is_empty() and not progress.island_unlocked("grove"):
 			goal = "%s  •  %d / 3 sunbeams" % [opening.objective_text() if is_instance_valid(opening) else "Wake the Star Tree", progress.sunbeam_count()]
-		elif progress.story.get("star-shard", false) and not progress.story.get("star-planted", false):
-			goal = "Plant the golden star at the Star Tree"
-		elif not progress.ended:
-			goal = "The first branch is awake! Find the Grove Arch"
 		else:
 			var next_id := progress.next_island()
 			if not next_id.is_empty():
@@ -1139,7 +1166,9 @@ func _refresh_status() -> void:
 			if progress.solved.has(lesson.id):
 				solved_count += 1
 		goal = "%d / %d signs" % [solved_count, island.definition.stations.size()]
-		if progress.stars.has(island.id):
+		if is_instance_valid(island.grove_story) and island.grove_story.is_waiting_for_star():
+			goal = "Find the Star Seed beyond the Sun Arch"
+		elif progress.stars.has(island.id) or (island.id == "grove" and _carrying_seed()):
 			goal = "Return through the meadow arch"
 		elif is_instance_valid(island.berry):
 			goal = "Find the Starberry"

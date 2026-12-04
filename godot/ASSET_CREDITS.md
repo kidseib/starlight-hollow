@@ -43,7 +43,7 @@ build without opening the source tree.
   clips in `godot/assets/adventure_voice/` and `godot/assets/voice/`.
 - The clips are project dialogue; the model is not shipped as a runtime
   dependency and the game makes no network calls.
-- The `chapter92-*`, `chapter93-*`, and `chapter94-*` clips use the `af_heart` voice, Kokoro-82M v1.0 ONNX
+- The `chapter92-*`, `chapter93-*`, `chapter94-*`, and `chapter95-*` clips use the `af_heart` voice, Kokoro-82M v1.0 ONNX
   revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`, q8 CPU, encoded with
   FFmpeg as Ogg Vorbis. Regional lines are in `world/adventure/quests.json` and finale lines are in `world/adventure/content.json`.
 

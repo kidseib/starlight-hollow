@@ -106,6 +106,26 @@ func _scenario() -> void:
 	_note("sunbeams=%d opening_ready=%s" % [game.progress.sunbeam_count(), game.progress.opening_ready()])
 	_capture("A05-opening-done")
 
+	await _exercise_meadow_practice()
+
+	# Travel through the Grove arch with normal walking.
+	var arch: Node3D = null
+	for portal in game.island.portals:
+		if String(portal.get_meta("destination", "")) == "grove":
+			arch = portal
+	if arch == null:
+		_check(false, "Meadow has an open arch to the grove")
+		return
+	await _walk_to(arch.global_position, 1.6, 60.0, func() -> bool: return game.island.id != "meadow")
+	await _frames(120)
+	_check(game.island.id == "grove", "Walking into the grove arch travels to Letterleaf Grove")
+	_capture("A07-grove")
+	_note("island=%s position=%s" % [game.island.id, explorer.global_position])
+	if game.island.id == "grove":
+		await _finish_chapter()
+
+
+func _exercise_meadow_practice() -> void:
 	# Solve the meadow shape station with real zaps.
 	await _frames(20)
 	var lesson: ShapeLesson = game.station.lesson
@@ -123,22 +143,6 @@ func _scenario() -> void:
 			break
 	_check(game.station.solved, "Zapping the right shape solves the meadow lesson")
 	_capture("A06-shape-solved")
-
-	# Travel through the Grove arch with normal walking.
-	var arch: Node3D = null
-	for portal in game.island.portals:
-		if String(portal.get_meta("destination", "")) == "grove":
-			arch = portal
-	if arch == null:
-		_check(false, "Meadow has an open arch to the grove")
-		return
-	await _walk_to(arch.global_position, 1.6, 60.0, func() -> bool: return game.island.id != "meadow")
-	await _frames(120)
-	_check(game.island.id == "grove", "Walking into the grove arch travels to Letterleaf Grove")
-	_capture("A07-grove")
-	_note("island=%s position=%s" % [game.island.id, explorer.global_position])
-	if game.island.id == "grove":
-		await _finish_chapter()
 
 
 func _finish_chapter() -> void:
