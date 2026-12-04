@@ -359,6 +359,14 @@ func _replay() -> void:
 
 func _speak(clip: AudioStream, caption: String) -> void:
 	queued_recording = []
+	if clip == null:
+		# Honey's commentary is a chirp with a caption and has no baked clip.
+		# Without this branch every quip would dereference a null stream.
+		if voice.playing:
+			voice.stop()
+		NarrationLog.add("playing", "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
+		hud.say(caption, maxf(2.2, 0.058 * float(caption.length())))
+		return
 	voice.stream = clip
 	voice.play()
 	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "voice", caption.left(56))
@@ -366,9 +374,10 @@ func _speak(clip: AudioStream, caption: String) -> void:
 
 
 func _record(line: Array) -> void:
-	if not line.is_empty():
-		NarrationLog.add("queued", line[0], island.id if is_instance_valid(island) else "boot", "signal", line[1].left(56))
-		_speak(catalog.clip(line[0]), line[1])
+	if line.size() < 2:
+		return
+	NarrationLog.add("queued", str(line[0]), island.id if is_instance_valid(island) else "boot", "signal", str(line[1]).left(56))
+	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]))
 
 
 func _cancel_narration(reason: String) -> void:

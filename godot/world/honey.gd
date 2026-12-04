@@ -25,7 +25,6 @@ var pupils: Array[MeshInstance3D] = []
 ## Current face and how long until it relaxes back to the resting one.
 var face_name := "casual"
 var face_time := 0.0
-var face_blend := 1.0
 var antenna_left: MeshInstance3D
 var antenna_right: MeshInstance3D
 var body: MeshInstance3D
@@ -40,9 +39,11 @@ var blink_for := 0.0
 var emote := ""
 var emote_time := 0.0
 var squash := 0.0
-var mouth_parts: Array[MeshInstance3D] = []
 var mouth_mesh := ArrayMesh.new()
 var mouth_instance: MeshInstance3D
+## Signature of the shape currently in mouth_mesh, so the ribbon is rebuilt only
+## when the mouth actually moves instead of sixty times a second.
+var mouth_signature := ""
 var pet_target: ZapTarget
 var lines := HoneyLines.new()
 ## Region key for her ambient observations, set by the island that owns her.
@@ -230,7 +231,10 @@ func quip(event: String, force := false) -> void:
 		return
 	cooldown = 10.0
 	perform(String(entry[1]), 3.2)
-	spoke.emit([String(entry[0])])
+	_flutter(1.08)
+	# Narration lines are [clip id, caption]; an empty id means "caption only",
+	# which the meadow plays without looking for a baked clip.
+	spoke.emit(["", String(entry[0])])
 
 
 ## One in four ambient observations is about something strange instead of the
@@ -238,7 +242,13 @@ func quip(event: String, force := false) -> void:
 func ambient_quip() -> void:
 	if region.is_empty():
 		return
-	quip("spooky" if randf() < 0.25 else region)
+	var roll := randf()
+	if roll < 0.18:
+		quip("spooky")
+	elif roll < 0.28:
+		quip("prank")
+	else:
+		quip(region)
 
 
 func say(line: Array) -> void:
@@ -430,10 +440,17 @@ func _process(delta: float) -> void:
 		rotate_y(step)
 		spin -= step
 	if quip_enabled and is_instance_valid(target):
-		quip_at -= delta
-		if quip_at <= 0.0:
-			quip_at = randf_range(26.0, 46.0)
-			ambient_quip()
+		# Never talk over a paused game or an open book: a child reading the
+		# celebration page should not hear a joke arrive underneath it.
+		if get_tree().paused:
+			quip_at = maxf(quip_at, 6.0)
+		else:
+			quip_at -= delta
+			if quip_at <= 0.0:
+				# A region bank is small, so the gap is deliberately long: one
+				# observation per minute or two, not a stream of chatter.
+				quip_at = randf_range(62.0, 112.0)
+				ambient_quip()
 	if mood > 0.0:
 		mood = maxf(0.0, mood - delta * 1.4)
 		if not calm:
@@ -447,13 +464,13 @@ const FACES := {
 	"casual": {"lid": 0.06, "pupil": 1.0, "eye": 1.0, "brow": 0.004, "tilt": 2.0, "asym": 0.0, "curve": 14.0, "open": 1.0, "smirk": 0.0},
 	"warm": {"lid": 0.18, "pupil": 1.02, "eye": 1.06, "brow": 0.014, "tilt": 5.0, "asym": 0.0, "curve": 22.0, "open": 1.2, "smirk": 0.0},
 	"cool": {"lid": 0.52, "pupil": 0.94, "eye": 1.0, "brow": 0.0, "tilt": 2.0, "asym": 0.0, "curve": 8.0, "open": 0.9, "smirk": 0.35},
-	"smug": {"lid": 0.44, "pupil": 0.96, "eye": 1.0, "brow": 0.008, "tilt": 8.0, "asym": 0.12, "curve": 18.0, "open": 1.0, "smirk": 0.6},
+	"smug": {"lid": 0.44, "pupil": 0.96, "eye": 1.0, "brow": 0.008, "tilt": 3.0, "asym": 0.14, "curve": 18.0, "open": 1.0, "smirk": 0.6},
 	"mischief": {"lid": 0.16, "pupil": 1.08, "eye": 1.08, "brow": 0.018, "tilt": 12.0, "asym": -0.10, "curve": 24.0, "open": 1.25, "smirk": 0.5},
 	"suspicious": {"lid": 0.34, "pupil": 0.82, "eye": 0.96, "brow": 0.006, "tilt": -2.0, "asym": 0.20, "curve": -2.0, "open": 0.9, "smirk": 0.12},
-	"spooked": {"lid": 0.0, "pupil": 0.86, "eye": 1.18, "brow": 0.028, "tilt": -10.0, "asym": 0.06, "curve": -12.0, "open": 1.45, "smirk": 0.0},
+	"spooked": {"lid": 0.0, "pupil": 0.86, "eye": 1.18, "brow": 0.030, "tilt": -14.0, "asym": 0.06, "curve": -26.0, "open": 1.5, "smirk": 0.0},
 	"deadpan": {"lid": 0.28, "pupil": 0.92, "eye": 0.94, "brow": -0.004, "tilt": 1.0, "asym": 0.0, "curve": 2.0, "open": 0.8, "smirk": 0.0},
 	"curious": {"lid": 0.0, "pupil": 1.02, "eye": 1.12, "brow": 0.022, "tilt": 9.0, "asym": 0.14, "curve": 8.0, "open": 0.95, "smirk": 0.0},
-	"wobble": {"lid": 0.22, "pupil": 1.0, "eye": 0.86, "brow": -0.012, "tilt": -12.0, "asym": 0.0, "curve": -10.0, "open": 0.72, "smirk": 0.0},
+	"wobble": {"lid": 0.22, "pupil": 1.0, "eye": 0.86, "brow": -0.012, "tilt": -12.0, "asym": 0.0, "curve": -20.0, "open": 0.72, "smirk": 0.0},
 }
 var face_state := {}
 
@@ -486,6 +503,10 @@ func perform(name: String, seconds := 2.6) -> void:
 func _shape_mouth(curve: float, open: float, smirk: float) -> void:
 	if not is_instance_valid(mouth_instance):
 		return
+	var signature := "%.2f|%.2f|%.2f" % [curve, open, smirk]
+	if signature == mouth_signature:
+		return
+	mouth_signature = signature
 	var points := 18
 	var half := 0.080 + 0.006 * open
 	var thickness := 0.008 + 0.008 * open
@@ -494,7 +515,7 @@ func _shape_mouth(curve: float, open: float, smirk: float) -> void:
 	var indices := PackedInt32Array()
 	for i in points:
 		var t := (float(i) / float(points - 1)) * 2.0 - 1.0
-		var y := 0.091 + curve * 0.0012 * t * t + smirk * 0.014 * t
+		var y := 0.091 + curve * 0.0018 * t * t + smirk * 0.014 * t
 		var taper := 1.0 - 0.42 * t * t
 		var z := 0.706 - 0.030 * t * t
 		verts.append(Vector3(t * half, y + thickness * taper * 0.5, z))
@@ -556,18 +577,10 @@ func _pose_face() -> void:
 		var brow := brows[i] if i < brows.size() else null
 		if is_instance_valid(brow):
 			brow.position.y = 0.368 + lift - (0.010 * asym * side)
-			brow.rotation_degrees.z = tilt * side + asym * 22.0 * side
-	var count := mouth_parts.size()
-	for i in count:
-		var segment := mouth_parts[i]
-		if not is_instance_valid(segment):
-			continue
-		var t := (float(i) / maxf(1.0, float(count - 1))) * 2.0 - 1.0
-		segment.position.y = 0.090 + (t * t - 0.4) * curve * 0.0016 + t * smirk * 0.012
-		segment.position.x = t * 0.038
-		segment.scale = Vector3(1.0, open, 1.0)
-		segment.rotation_degrees.z = -t * (curve * 0.8 + smirk * 10.0)
-		segment.position.z = 0.697 - absf(t) * 0.010
+			# asym turns one brow only: a shared outer lift on both read as a
+			# scowl, while one raised brow reads as suspicion.
+			brow.rotation_degrees.z = tilt * side + asym * 18.0
+	_shape_mouth(curve, open, smirk)
 
 
 func rng_blink() -> float:

@@ -34,6 +34,19 @@ her region and routes a failed attempt to a `mistake` line, so a wrong answer
 gets a joke instead of a prompt. She never uses these lines for guidance:
 objectives still arrive through `say()`/`encourage()`.
 
+**The narration contract.** Quips emit `["", caption]`. Every other line in the
+game is `[clip id, caption]` and `meadow._speak` used to dereference the clip
+unconditionally, so the first version of this feature would have crashed on its
+first joke. `_speak` now has an explicit caption-only branch that stops the
+voice, shows the caption for a reading-length duration and logs the event as
+`captioned`. A quip never passes `force`, so it cannot cut across the retry help
+the child is already hearing, and the ambient timer is suspended while the tree
+is paused so nothing talks over the celebration book.
+
+**Cadence.** One ambient observation every 62–112 s, one in four of them about
+something strange or a harmless prank. Region pools hold 3–6 lines, so a single
+island cannot loop its observations inside one visit.
+
 ## Why the narrative is not rewritten in this pass
 
 Every narration clip is content-addressed: `audio.clip(text)` resolves to
@@ -48,7 +61,12 @@ her. A full script rewrite needs a re-bake pass with the voice pipeline.
 
 - `qa_honey_faces.gd` (new) renders all ten faces to `build/qa/honey/*.png` at
   1920×1080 and was inspected: casual is a soft smile, smug drops the lids and
-  lifts one brow, spooked opens the eyes and pulls the mouth down.
+  lifts one brow, spooked opens the eyes and pulls the mouth down, suspicious
+  raises one brow over narrowed eyes.
+- `tests/honey_personality_smoke.gd` (new, in `run_suite.sh`) asserts the bank's
+  shape, that every face name exists, that a pool serves all of its lines before
+  repeating, that no line is praise boilerplate, and that a live `quip()` emits
+  exactly one `["", caption]` line and changes her face.
 - Headless suite: `SUITE PASSED`, exit 0 (via `qa.ps1`).
 - Simulation only: no child playtest, no human review, no audio listening test.
   The claim "8-year-olds find it funnier" is explicitly **not** made.
@@ -57,4 +75,7 @@ her. A full script rewrite needs a re-bake pass with the voice pipeline.
 
 - Story text is unchanged; the comedy is Honey's commentary plus her reactions.
 - No new world characters or ambient props this pass.
+- The `discovery`, `secret` and `farewell` pools have no caller yet; those
+  moments already play a recorded line and a quip would talk over it, so they
+  need a queue rather than a second emitter.
 - Only the Meadow was inspected in motion; the Grove/Hollow inherit the same rig.

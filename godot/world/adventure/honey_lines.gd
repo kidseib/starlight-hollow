@@ -19,12 +19,16 @@ const BANK := {
 		["The Star Tree is asleep. I checked twice. It snored.", "deadpan"],
 		["That sun clock has one job and it is currently unemployed.", "smug"],
 		["I once counted all the grass. Then I got bored and counted it again.", "cool"],
+		["The grass is soft here. I've been told that's not a personality, but I disagree.", "warm"],
+		["I saw a butterfly do a loop. Show-off.", "deadpan"],
 	],
 	"grove": [
-		["The trees are watching us. That one is definitely watching us.", "suspicious"],
+		["That tree has been following us. Very slowly. I respect the commitment.", "suspicious"],
 		["Letterlings bite holes in words. That's why some words are shorter.", "smug"],
 		["The Guardian is a big soft leaf with opinions. Do not tell it I said that.", "mischief"],
 		["If a tree falls and nobody hears it, I still take credit.", "cool"],
+		["Leaves are just trees being dramatic about the weather.", "deadpan"],
+		["I hummed a note at that tree. It hummed back. We're not talking about it.", "spooked"],
 	],
 	"falls": [
 		["Water goes down. That is the whole trick. Very advanced.", "deadpan"],
@@ -52,8 +56,8 @@ const BANK := {
 		["Everything here is slightly too quiet. I love it. I hate it.", "suspicious"],
 	],
 	"idle": [
-		["I'm basically a professional adventurer. Don't ask for proof.", "smug"],
-		["Do you ever get the feeling we're being followed? Don't turn around. Turn around.", "mischief"],
+		["I have years of experience. I have not counted them, but it's years.", "smug"],
+		["If you hear footsteps behind us, that's me. Probably. Keep walking.", "mischief"],
 		["I could carry you, but my arms are legally decorative.", "cool"],
 		["If you get lost, I'll find you. If I get lost, we're both in trouble.", "warm"],
 		["I have a very important job. I'm doing it right now. Probably.", "deadpan"],
@@ -64,11 +68,13 @@ const BANK := {
 		["You found a secret. I found it first, but you can have this one.", "smug"],
 		["That was not there yesterday. I checked. I check things.", "cool"],
 		["That thing was hiding. Poorly, but still.", "deadpan"],
+		["A shiny thing. My favourite kind of thing. After snacks.", "warm"],
 	],
 	"secret": [
 		["I'm not saying that rock is alive. I'm saying it moved when you blinked.", "suspicious"],
 		["Whatever's in there, it's been waiting a long time. Let's be polite.", "curious"],
 		["We are absolutely not supposed to be here. Keep going.", "mischief"],
+		["If anyone asks, we were never in this specific hole.", "smug"],
 	],
 	"mistake": [
 		["That's fine. That's normal. I do that on purpose sometimes.", "cool"],
@@ -78,6 +84,7 @@ const BANK := {
 	],
 	"spooky": [
 		["Did you hear that? No? Great. Me neither. Moving on.", "spooked"],
+		["Something under the ground just said my name. Politely, at least.", "spooked"],
 		["Something just whispered my name. It got it slightly wrong, so I'm offended.", "suspicious"],
 		["The trees are doing that thing again. The standing-there thing.", "deadpan"],
 		["I'm not scared. My wings just do this when I'm excited. And scared.", "spooked"],
@@ -86,10 +93,12 @@ const BANK := {
 		["I moved your hat. You weren't wearing a hat. That's the trick.", "mischief"],
 		["I told the mushroom a secret. It knows too much now.", "mischief"],
 		["Look behind you. Ha. Nothing. Imagine if there was, though.", "smug"],
+		["I have decided that rock is called Gerald. Nobody agreed. It's done.", "warm"],
 	],
 	"farewell": [
 		["Come back soon. I'll keep the weird stuff warm.", "warm"],
 		["You did the thing. I believed in you the whole time. Mostly.", "warm"],
+		["Off you go. I'll guard the island. From here. Sitting down.", "smug"],
 	],
 }
 
