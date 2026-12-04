@@ -88,7 +88,7 @@ func build(wheel_quest: IslandQuest, ground: Callable) -> void:
 		Scenery.box(diverted_water, Vector3(0.41, 0.032, span - 0.40), Vector3(x, 0.015, 0), water)
 		for i in 8:
 			Scenery.box(diverted_water, Vector3(0.23, 0.014, 0.04), Vector3(x, 0.037, span * (i / 9.0 - 0.38)), foam)
-	_sync(quest.save.gates.has(spec.id))
+	_sync(quest.complete and quest.save.gates.has(spec.id))
 
 
 func _on_ground(x: float, z: float, ground: Callable) -> Vector3:
@@ -127,7 +127,8 @@ func _pull() -> void:
 	quest.save.write()
 	_sync(true)
 	quest.cue.emit("sluice")
-	quest.narrated.emit(spec.get("opened", quest.definition.done))
+	var line: Array = quest.catalog.lines.praise if quest.save.stars.has(quest.island_id) else spec.get("opened", quest.definition.done)
+	quest.narrated.emit(line)
 	opened.emit()
 
 

@@ -148,6 +148,57 @@ func _scenario() -> void:
 	await _frames(12)
 	await _capture("14-peaks-singing-trail")
 
+	# Stage and beacon states use real interaction rays for the final action.
+	_unlock_all()
+	game.progress.stars.erase("words")
+	game._travel("words")
+	await _frames(22)
+	var words: IslandQuest = game.island.quest
+	for item: Dictionary in words.definition.items:
+		words._on_item_zapped(item.id)
+		words._on_target_zapped()
+	_check(not words.target_zap.collision_layer and game.island.regional_ending.pending(), "The story stand clears the scene for the audience choice")
+	explorer.position = Vector3(0, 0.3, 25.4)
+	_aim_at(Vector3(0, 1.65, 16.6))
+	await _frames(12)
+	await _capture("15-storysong-choose-ending")
+	var hat_target: ZapTarget = game.island.regional_ending.choices[0].target
+	explorer.position = hat_target.global_position + Vector3(0.2, -1.10, 3.1)
+	await _zap_at(hat_target.global_position)
+	_check(game.island.regional_ending.hat.visible and not game.island.regional_ending.shade.visible, "Choosing the hat dresses the puppy")
+	_check(is_instance_valid(game.island.berry), "The performance reveals a Starberry")
+	explorer.position = Vector3(-1.7, 0.3, 21.0)
+	_aim_at(Vector3(0, 1.90, 14.8))
+	await _frames(23)
+	await _capture("16-storysong-hat-performance")
+
+	_unlock_all()
+	game.progress.stars.erase("cove")
+	game._travel("cove")
+	await _frames(22)
+	var cove: IslandQuest = game.island.quest
+	if not explorer.using_whisk:
+		await _tap(KEY_Q)
+	for item: Dictionary in cove.definition.items:
+		cove._on_item_zapped(item.id)
+		cove._on_target_zapped()
+	_check(game.island.regional_ending.pending() and not game.island.beacon_active, "The shells reveal the lens while the lighthouse is still dark")
+	var lens: ZapTarget = game.island.regional_ending.choices[0].target
+	explorer.position = Vector3(4.9, 1.12, 24.0)
+	_aim_at(Vector3(0.7, 3.35, 15.3))
+	await _frames(14)
+	await _capture("17-cove-dormant-lighthouse")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
+	explorer.position = lens.global_position + Vector3(0.2, -1.10, 3.1)
+	await _zap_at(lens.global_position)
+	_check(game.island.beacon_active and game.island.regional_ending.shore_lights.visible, "Turning the lens lights the lighthouse and shore")
+	_check(is_instance_valid(game.island.berry), "The light reveals the final island Starberry")
+	explorer.position = Vector3(8.4, 1.14, 21.6)
+	_aim_at(Vector3(1.6, 3.1, 14.1))
+	await _frames(28)
+	await _capture("18-cove-lit-lighthouse")
+
 
 func _collect_paddle(quest: IslandQuest, id: String) -> void:
 	var piece: Node3D = quest.item_nodes[id]

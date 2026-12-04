@@ -44,7 +44,10 @@ var socket_flash := 0.0
 var jam := 0.0
 var carried_icon: Sprite3D
 var banner: Node3D
-var stage_icons: Array[Sprite3D] = []
+var story_slots: Array[MeshInstance3D] = []
+var story_waiting := Scenery.material(Color("#71516a"))
+var story_next := Scenery.material(Color("#ffd387"), 0.21)
+var story_filled := Scenery.material(Color("#9dd9bc"), 0.16)
 var pattern_plates: Array[MeshInstance3D] = []
 var pattern_trail: Node3D
 var pattern_preview := -1.0
@@ -84,6 +87,7 @@ func _ready() -> void:
 		return
 	_build_target()
 	_refresh_sockets()
+	_refresh_story_slots()
 	if is_instance_valid(wheel):
 		wheel.show_progress(placed.size())
 	for item: Dictionary in definition.get("items", []):
@@ -108,7 +112,7 @@ func tick(delta: float, player: Explorer) -> void:
 	else:
 		for id: String in item_nodes:
 			var node: Node3D = item_nodes[id]
-			if is_instance_valid(node) and node.visible and not calm:
+			if is_instance_valid(node) and node.visible and not calm and kind != "treasure":
 				node.position.y = float(node.get_meta("base_y", node.position.y)) + sin(time * 2.1 + float(id.hash() % 10)) * 0.08
 				node.rotation.y += delta * 0.45
 	if is_instance_valid(wheel):
@@ -120,9 +124,6 @@ func tick(delta: float, player: Explorer) -> void:
 	if is_instance_valid(chest_lid) and complete:
 		var lid_target := -0.72 if calm else -0.72 + sin(time * 1.4) * 0.03
 		chest_lid.rotation.x = move_toward(chest_lid.rotation.x, lid_target, delta * 2.4)
-	for i in stage_icons.size():
-		if kind == "story" and is_instance_valid(stage_icons[i]) and not calm:
-			stage_icons[i].position.y = 1.48 + sin(time * 1.6 + i) * 0.06
 	if is_instance_valid(banner):
 		banner.scale = banner.scale.lerp(Vector3.ONE, 1.0 - exp(-delta * 3.2))
 	socket_flash = maxf(0.0, socket_flash - delta)
@@ -141,6 +142,8 @@ func nearby_prompt(at: Vector3) -> String:
 	if complete:
 		return ""
 	if is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 5.0:
+		if kind == "story":
+			return "✦  Find the %s page" % carrying_label(QuestRules.next_story_page(definition, placed)) if carrying.is_empty() else "✦  Place the %s page" % carrying_label()
 		if kind == "wheel":
 			if carrying.is_empty():
 				return "✦  Find paddle %d" % (placed.size() + 1)
@@ -156,6 +159,8 @@ func nearby_prompt(at: Vector3) -> String:
 				return "Step on the %s stone next" % item_specs[next_id].label
 			if kind == "wheel":
 				return "✦  Pick up paddle %s" % carrying_label(id)
+			if kind == "story":
+				return "✦  Pick up the %s page" % carrying_label(id)
 			if authored_rescues and id == "grove-letter-u":
 				return "↓  Step on the wooden lever"
 			if authored_rescues and id == "grove-letter-n":
@@ -164,6 +169,8 @@ func nearby_prompt(at: Vector3) -> String:
 				if kind == "letters":
 					return "Q  Leafwhisk  •  tickle the sleepy letter free"
 				return "Q  Leafwhisk  •  swirl the buried shell free"
+			if kind == "treasure":
+				return "✦  Uncover the shell"
 			return "✦  Rescue the %s" % carrying_label(id)
 	return ""
 
@@ -172,6 +179,10 @@ func navigation_target(at: Vector3) -> Vector3:
 	if carrying.is_empty():
 		if kind == "pattern" and not complete:
 			var next_id := QuestRules.next_sequence(definition, sequence_index)
+			if item_nodes.has(next_id):
+				return item_nodes[next_id].global_position
+		if kind == "story" and not complete:
+			var next_id := QuestRules.next_story_page(definition, placed)
 			if item_nodes.has(next_id):
 				return item_nodes[next_id].global_position
 		if kind == "wheel" and not complete:
@@ -198,7 +209,7 @@ func objective_text() -> String:
 			var next_id := QuestRules.next_sequence(definition, sequence_index)
 			return "Step on %s  •  %d / %d" % [item_specs[next_id].label, sequence_index, item_specs.size()]
 		"story":
-			return "Find the story pages  •  %d / %d" % [placed.size(), item_specs.size()]
+			return "Find the %s page  •  %d / %d" % [carrying_label(QuestRules.next_story_page(definition, placed)), placed.size(), item_specs.size()]
 		"treasure":
 			return "Find the tidewreck shells  •  %d / %d" % [placed.size(), item_specs.size()]
 	return "Explore the island"
@@ -332,10 +343,10 @@ func _show_carried(id: String) -> void:
 	carried_icon = null
 	if id.is_empty() or explorer == null or not is_instance_valid(explorer.camera):
 		return
-	var glyph_index := int(item_specs[id].get("glyph", -1))
-	if glyph_index < 0:
+	var texture := _item_picture(item_specs[id])
+	if texture == null:
 		return
-	carried_icon = Scenery.picture(explorer.camera, catalog.glyph(glyph_index), 0.22, Vector3(0.46, -0.33, -0.86), false)
+	carried_icon = Scenery.picture(explorer.camera, texture, 0.22, Vector3(0.46, -0.33, -0.86), false)
 	carried_icon.no_depth_test = true
 	carried_icon.render_priority = 2
 
@@ -348,17 +359,41 @@ func _wheel_stand() -> void:
 
 
 func _story_stage() -> void:
-	var wood := Scenery.material(Color("#7a5236"))
-	var paper := Scenery.material(Color("#fff1cf"))
-	var gold := Scenery.material(Color("#ffd36e"), 0.3)
-	Scenery.box(target_node, Vector3(2.9, 0.24, 1.4), Vector3(0, 0.12, 0), wood)
-	Scenery.box(target_node, Vector3(2.5, 1.35, 0.14), Vector3(0, 1.00, -0.52), paper)
-	for i in 3:
-		var icon := Scenery.picture(target_node, catalog.glyph(int(definition.items[i].glyph)), 0.72, Vector3(-0.78 + i * 0.78, 1.48, -0.42), false)
-		stage_icons.append(icon)
-		icon.visible = false
-	Scenery.box(target_node, Vector3(2.55, 0.10, 0.18), Vector3(0, 0.30, 0.36), gold)
+	var wood := Scenery.material(Color("#81525a"))
+	var brass := Scenery.material(Color("#ebba76"), 0.2)
+	for x in [-1.20, 1.20]:
+		Scenery.column(target_node, 0.13, 1.70, Vector3(x, 0.85, -0.10), wood, 8)
+		Scenery.orb(target_node, 0.13, Vector3(x, 1.78, -0.10), brass)
+	Scenery.box(target_node, Vector3(2.94, 1.04, 0.20), Vector3(0, 1.29, -0.18), wood)
+	for i in definition.items.size():
+		var x := float(i - 1) * 0.83
+		story_slots.append(Scenery.box(target_node, Vector3(0.70, 0.74, 0.06), Vector3(x, 1.31, -0.037), story_waiting))
+		Scenery.picture(target_node, _item_picture(definition.items[i]), 0.57, Vector3(x, 1.31, 0.009), false)
+		for dot in i + 1:
+			Scenery.orb(target_node, 0.034, Vector3(x + (dot - i * 0.5) * 0.12, 0.83, -0.015), brass)
+	Scenery.box(target_node, Vector3(2.95, 0.12, 0.28), Vector3(0, 0.77, -0.13), brass)
 	RenderStyle.blob_shadow(target_node, 1.5, 0.20)
+
+
+func _refresh_story_slots() -> void:
+	if story_slots.is_empty():
+		return
+	var next_id := QuestRules.next_story_page(definition, placed)
+	for i in story_slots.size():
+		var id: String = definition.items[i].id
+		var surface := story_waiting
+		if placed.has(id):
+			surface = story_filled
+		elif id == next_id:
+			surface = story_next
+		story_slots[i].material_override = surface
+
+
+func _item_picture(item: Dictionary) -> Texture2D:
+	if item.has("symbol"):
+		return load(item.symbol) as Texture2D
+	var index := int(item.get("glyph", -1))
+	return catalog.glyph(index) if index >= 0 else null
 
 
 func _treasure_chest() -> void:
@@ -457,22 +492,24 @@ func _build_item(item: Dictionary) -> void:
 	node.position = _ground_point(item.at)
 	node.set_meta("base_y", node.position.y)
 	var model := _model(kind)
+	if kind == "treasure":
+		_shell_nook(node)
 	if model:
 		node.add_child(model)
 		if kind == "letters":
 			model.scale = Vector3.ONE * 0.82
 		elif kind == "pattern":
 			model.scale = Vector3.ONE * 0.92
-	var glyph_index := int(item.get("glyph", -1))
-	if glyph_index >= 0:
+	var texture := _item_picture(item)
+	if texture != null:
 		var glyph_at := Vector3(0, 0.58, 0.48)
 		if kind == "wheel":
 			glyph_at = Vector3(0, 0.52, 0.16)
 		elif kind == "story":
 			glyph_at = Vector3(0, 0.62, 0.10)
 		elif kind == "treasure":
-			glyph_at = Vector3(0, 0.28, 0.38)
-		var glyph := Scenery.picture(node, catalog.glyph(glyph_index), 0.42, glyph_at, true)
+			glyph_at = Vector3(0, 0.60, 0.38)
+		var glyph := Scenery.picture(node, texture, 0.42, glyph_at, true)
 		glyph.no_depth_test = true
 	var glow := Scenery.material(accent, 0.5)
 	var ring := Scenery.ring(node, 0.62, 0.055, Vector3(0, 0.06, 0), glow)
@@ -488,6 +525,17 @@ func _build_item(item: Dictionary) -> void:
 	node.add_child(zap)
 	zap.zapped.connect(_on_item_zapped.bind(str(item.id)))
 	item_nodes[item.id] = node
+
+
+func _shell_nook(node: Node3D) -> void:
+	var sand := Scenery.material(Color("#dbb891"))
+	var rock := Scenery.material(Color("#87a5ad"))
+	var hummock := Scenery.orb(node, 0.86, Vector3(0, -0.015, 0), sand)
+	hummock.scale = Vector3(1.0, 0.23, 0.81)
+	for i in 5:
+		var angle := 0.74 * i - 1.48
+		var stone := Scenery.orb(node, 0.10 + i * 0.012, Vector3(sin(angle) * 0.77, 0.06, cos(angle) * 0.66), rock)
+		stone.scale.y = 0.54
 
 
 func _build_pad(item: Dictionary) -> void:
@@ -524,27 +572,20 @@ func _build_pad(item: Dictionary) -> void:
 
 
 func _show_placed(item: Dictionary) -> void:
-	if not is_instance_valid(target_node):
+	# Letters and pages already have picture slots. Only the mechanical pieces
+	# need an additional mesh when placed.
+	if kind not in ["wheel", "treasure"] or not is_instance_valid(target_node):
 		return
 	var model := _model(kind)
 	if model == null:
 		return
 	match kind:
-		"letters":
-			# The socket face already shows the letter; a second mesh reads as clutter.
-			pass
 		"wheel":
 			wheel.fit_paddle(int(item.order) - 1, model)
-		"story":
-			var index := _item_index(str(item.id))
-			model.position = Vector3(-0.78 + index * 0.78, 0.48, 0.22)
-			model.scale = Vector3.ONE * 0.42
-			target_node.add_child(model)
-			if index < stage_icons.size():
-				stage_icons[index].visible = true
 		"treasure":
-			model.position = Vector3(0, 0.0, 0)
-			model.scale = Vector3.ONE * 0.45
+			var index := _item_index(str(item.id))
+			model.position = Vector3(-0.73 + index * 0.73, 0.24, 0.65)
+			model.scale = Vector3.ONE * 0.55
 			target_node.add_child(model)
 
 
@@ -572,14 +613,15 @@ func _take_item(id: String, physical_rescue: bool) -> void:
 		honey_line.emit(catalog.lines.retry)
 		return
 	if not physical_rescue and item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
-		narrated.emit(definition.get("carry", catalog.lines.whisk))
-		honey_line.emit(catalog.lines.whisk)
+		var hint: Array = definition.get("whisk_hint", definition.get("carry", catalog.lines.whisk))
+		narrated.emit(hint)
+		honey_line.emit(hint)
 		return
 	carrying = id
 	_set_item_shown(id, false)
 	_show_carried(id)
 	cue.emit("rescue" if kind == "letters" else "coin")
-	var line_key := "carry" if kind == "wheel" else "step"
+	var line_key := "carry" if kind in ["wheel", "story"] else "step"
 	narrated.emit(definition.get(line_key, catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
 	changed.emit()
@@ -642,8 +684,9 @@ func _on_target_zapped() -> void:
 		wheel.show_progress(placed.size())
 	_set_item_shown(id, false)
 	_refresh_sockets()
+	_refresh_story_slots()
 	cue.emit("place")
-	if kind != "wheel" or placed.size() < item_specs.size():
+	if kind == "letters" or placed.size() < item_specs.size():
 		narrated.emit(definition.get("step", catalog.lines.praise))
 	honey_line.emit(catalog.lines.praise)
 	if QuestRules.complete(definition, placed, activated):
@@ -658,6 +701,10 @@ func _finish(restored: bool) -> void:
 	if kind == "letters":
 		_refresh_sockets()
 		_reveal_word()
+	elif kind == "story":
+		# Clear the view of the main stage while keeping the finished board nearby.
+		target_node.position.x -= 4.15
+		target_zap.collision_layer = 0
 	elif kind == "pattern":
 		pattern_trail.show()
 	elif kind == "wheel" and not restored and (explorer == null or not explorer.reduced_motion):
@@ -676,7 +723,10 @@ func _finish(restored: bool) -> void:
 		pause_for_last_note.tween_callback(_play_pattern)
 	else:
 		cue.emit("win")
-	narrated.emit(definition.get("done", catalog.lines.praise))
+	var line: Array = definition.get("done", catalog.lines.praise)
+	if kind == "pattern" and save.stars.has(island_id):
+		line = catalog.lines.praise
+	narrated.emit(line)
 	completed.emit(self)
 
 

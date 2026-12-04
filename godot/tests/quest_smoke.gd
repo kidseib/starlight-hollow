@@ -173,6 +173,17 @@ func _run() -> void:
                 words._on_item_zapped(item.id)
                 words._on_target_zapped()
         _check(words.complete and game.progress.quests.has("words-story-pages"), "Story pages complete the glade story")
+        game.progress.stars.erase("words")
+        for spec: Dictionary in game.island.definition.stations:
+                game.progress.solved[spec.id] = true
+        _check(game.island.update_berry(), "The existing lesson route still reveals the Glade berry")
+        var lesson_berry: Node3D = game.island.berry
+        if is_instance_valid(lesson_berry):
+                var old_site := lesson_berry.global_position
+                game.island.regional_ending.choices[0].target.zap()
+                _check(game.island.berry == lesson_berry and old_site.distance_to(lesson_berry.global_position) > 5.0, "The performance moves the existing berry without duplicating it")
+        game.progress.stars["words"] = true
+
 
         game._travel("cove")
         await _frames(18)

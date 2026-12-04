@@ -1016,6 +1016,8 @@ func _update_prompt() -> void:
 	else:
 		if is_instance_valid(island.sluice):
 			message = island.sluice.prompt(explorer.position)
+		if message.is_empty() and is_instance_valid(island.regional_ending):
+			message = island.regional_ending.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
 		if message.is_empty():
@@ -1055,6 +1057,9 @@ func _guide() -> void:
 	elif is_instance_valid(island.sluice) and island.quest.complete and not island.sluice.is_open:
 		navigation = island.sluice.global_position
 		line = island.sluice.spec.get("ready", catalog.lines.explore)
+	elif is_instance_valid(island.regional_ending) and island.regional_ending.pending():
+		navigation = island.regional_ending.global_position
+		line = island.regional_ending.spec.ready
 	elif is_instance_valid(island.quest) and not island.quest.complete:
 		navigation = island.quest.navigation_target(at)
 		line = island.quest.definition.get("guide", catalog.lines.explore)
@@ -1110,6 +1115,8 @@ func _refresh_status() -> void:
 			goal = "Find the Starberry"
 		elif is_instance_valid(island.sluice) and island.quest.complete and not island.sluice.is_open:
 			goal = "Pull the sluice handle"
+		elif is_instance_valid(island.regional_ending) and island.regional_ending.pending():
+			goal = island.regional_ending.spec.goal
 		elif is_instance_valid(island.quest) and not island.quest.complete:
 			goal = island.quest.objective_text()
 	hud.complete = station.solved and island.id == "meadow"

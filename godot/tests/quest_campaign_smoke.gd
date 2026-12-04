@@ -54,13 +54,17 @@ func _run() -> void:
         _cross_arch("meadow")
         await _frames(6)
     _check(game.progress.stars.size() == 5, "Normal campaign reaches all five Starberries")
+    explorer.position = Vector3(0, 0, 9.5)
+    await _frames(6)
+    _check(game.progress.ended and game.ending_bloom.visible, "The adventure-earned Starberries wake the final Star Tree")
 
     var before: int = game.progress.sparkles()
     await _stop_game()
     _boot()
     await _frames(5)
-    _check(game.progress.quests.size() == 5, "Reload keeps all five quest completions")
-    _check(game.progress.stars.has("falls") and game.progress.stars.has("peaks"), "Reload retains Starberries earned through the two regional adventures")
+    _check(game.progress.quests.size() == 5 and game.progress.ended, "Reload keeps all five quests and the final restoration")
+    for id in ["falls", "peaks", "words", "cove"]:
+        _check(game.progress.stars.has(id), "Reload retains the adventure Starberry in " + id)
     _check(game.progress.sparkles() == before, "Reload does not pay quest rewards twice")
     for id: String in game.catalog.star_order:
         _cross_arch(id)
@@ -72,6 +76,10 @@ func _run() -> void:
             _check(game.island.sluice.is_open and game.island.sluice.diverted_water.visible, "Reload preserves the opened crossing and flowing water")
         if id == "peaks":
             _check(quest.pattern_trail.visible and quest.pattern_preview < 0.0, "Reload lights the Peaks trail without replaying the motif")
+        if id == "words":
+            _check(game.island.regional_ending.selected == "words-ending-shade" and game.island.regional_ending.shade.visible, "Reload restores the selected stage ending without replay")
+        if id == "cove":
+            _check(game.island.beacon_active and game.island.regional_ending.shore_lights.visible, "Reload restores the lighthouse and shore lights")
         _cross_arch("meadow")
         await _frames(6)
 
@@ -87,8 +95,28 @@ func _complete(quest: IslandQuest) -> void:
         "pattern":
             await _pattern(quest)
         "treasure":
+            _check(not game.island.beacon_active and not game.island.regional_ending.choices[0].post.visible, "The light and lens action begin dormant")
             await _whisk_on()
             await _pieces(quest)
+            _check(not is_instance_valid(game.island.berry), "The shell chest still needs the lighthouse lens action")
+            await _whisk_off()
+            await _use_ending(0)
+            _check(game.island.beacon_active and game.island.landmark_beam.visible, "The player lights the Cove beacon")
+        "story":
+            var wrong: Dictionary = quest.definition.items[2]
+            _check(QuestRules.next_story_page(quest.definition, {"words-page-hat": true}) == "words-page-sun", "An older out-of-order page remains compatible")
+            await _pickup(quest, wrong)
+            await _place(quest)
+            _check(quest.placed.is_empty() and quest.item_nodes[wrong.id].visible, "An out-of-order page returns safely")
+            await _pieces(quest)
+            _check(not is_instance_valid(game.island.berry), "The restored pages wait for a story choice")
+            _check(game.island.regional_ending.choices[0].post.visible and game.island.regional_ending.choices[1].post.visible, "Both finishes are available")
+            await _use_ending(1)
+            var ending = game.island.regional_ending
+            _check(ending.selected == "words-ending-shade" and ending.shade.visible and not ending.hat.visible, "The audience choice changes the scene")
+            var sparkle_count: int = game.progress.sparkles()
+            await _use_ending(1)
+            _check(ending.selected == "words-ending-shade" and game.progress.sparkles() == sparkle_count, "Replaying the chosen ending grants no duplicate reward")
         "wheel":
             await _operate_sluice(false)
             var wrong: Dictionary = quest.definition.items[1]
@@ -100,6 +128,13 @@ func _complete(quest: IslandQuest) -> void:
             await _operate_sluice(true)
         _:
             await _pieces(quest)
+
+
+func _use_ending(index: int) -> void:
+    var target: ZapTarget = game.island.regional_ending.choices[index].target
+    explorer.position = target.global_position + Vector3(0.2, -1.08, 3.05)
+    await _frames(4)
+    await _zap(target.global_position)
 
 
 func _pieces(quest: IslandQuest) -> void:

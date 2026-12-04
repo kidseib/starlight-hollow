@@ -61,6 +61,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		quest_ids[quest.id] = true
 		if quest.has("sluice"):
 			gate_ids[quest.sluice.id] = true
+		for choice: Dictionary in quest.get("finale", {}).get("choices", []):
+			gate_ids[choice.id] = true
 		for item: Dictionary in quest.get("items", []):
 			quest_item_ids[item.id] = true
 			if item.get("rescue", false):
@@ -176,6 +178,8 @@ func adventure_berry_ready(id: String) -> bool:
 	if not quest.has("berry_unlock") or not quests.has(quest.id):
 		return false
 	if quest.has("sluice") and not gates.has(quest.sluice.id):
+		return false
+	if quest.has("finale") and not quest.finale.choices.any(func(choice: Dictionary) -> bool: return gates.has(choice.id)):
 		return false
 	for item: Dictionary in quest.items:
 		if not quest_items.has(item.id):

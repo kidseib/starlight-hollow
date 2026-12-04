@@ -10,9 +10,20 @@ static func item_count(definition: Dictionary) -> int:
 
 static func accepts(definition: Dictionary, item: Dictionary, placed: Dictionary) -> bool:
 	var kind := str(definition.get("kind", ""))
+	if kind == "story" and bool(definition.get("ordered", false)):
+		return str(item.id) == next_story_page(definition, placed)
 	if kind != "wheel" and not bool(definition.get("ordered", false)):
 		return true
 	return int(item.get("order", 0)) == placed.size() + 1
+
+
+static func next_story_page(definition: Dictionary, placed: Dictionary) -> String:
+	# Older profiles could place pages in any order. Keep those pages and ask
+	# for the first missing picture from the authored sequence.
+	for item: Dictionary in definition.get("items", []):
+		if not placed.has(item.id):
+			return str(item.id)
+	return ""
 
 
 static func next_sequence(definition: Dictionary, index: int) -> String:

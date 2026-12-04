@@ -269,46 +269,111 @@
       {
         "id": "words-page-sun",
         "label": "sun",
-        "glyph": 89,
         "at": [
           -9,
           0,
           24
-        ]
+        ],
+        "order": 1,
+        "symbol": "res://assets/glyphs/trail/sun.svg"
       },
       {
         "id": "words-page-dog",
         "label": "dog",
-        "glyph": 87,
         "at": [
           9,
           0,
           23
-        ]
+        ],
+        "order": 2,
+        "symbol": "res://assets/glyphs/story/dog.svg"
       },
       {
         "id": "words-page-hat",
         "label": "hat",
-        "glyph": 88,
         "at": [
           -4,
           0,
           21
-        ]
+        ],
+        "order": 3,
+        "symbol": "res://assets/glyphs/story/hat.svg"
       }
     ],
     "step": [
-      "praise-47aa2927",
-      "You did it!"
+      "chapter93-story-step",
+      "That page fits. Look for the next picture on the story stand."
     ],
     "hint": [
-      "encourage-eda25cda",
-      "Almost! Try once more."
+      "chapter93-story-hint",
+      "Try the picture with the golden frame first. The page you found is still here."
     ],
     "done": [
-      "praise-47aa2927",
-      "You did it!"
-    ]
+      "chapter93-story-ready",
+      "The sun came out. A dog found a hat. Choose the hat for the dog, or the shade for both friends."
+    ],
+    "ordered": true,
+    "finale": {
+      "goal": "Choose how the story ends",
+      "guide_at": [
+        0,
+        0,
+        20
+      ],
+      "ready": [
+        "chapter93-story-ready",
+        "The sun came out. A dog found a hat. Choose the hat for the dog, or the shade for both friends."
+      ],
+      "choices": [
+        {
+          "id": "words-ending-hat",
+          "at": [
+            -2.7,
+            0,
+            20.3
+          ],
+          "label": "Wear the hat",
+          "symbol": "res://assets/glyphs/story/hat.svg",
+          "line": [
+            "chapter93-story-hat",
+            "The dog wore the hat. It slipped over his ears! His friend giggled and helped him fix it."
+          ]
+        },
+        {
+          "id": "words-ending-shade",
+          "at": [
+            2.7,
+            0,
+            20.3
+          ],
+          "label": "Share the shade",
+          "symbol": "res://assets/glyphs/trail/sun.svg",
+          "line": [
+            "chapter93-story-shade",
+            "The dog shared his shade. Together they watched the afternoon clouds turn into sheep."
+          ]
+        }
+      ]
+    },
+    "guide": [
+      "chapter93-story-guide",
+      "Find the three missing pages. Put the sun first, then the dog, then the hat."
+    ],
+    "carry": [
+      "chapter93-story-carry",
+      "Bring that picture page back to the stage."
+    ],
+    "berry_unlock": {
+      "at": [
+        0,
+        0,
+        22.5
+      ],
+      "line": [
+        "chapter93-story-berry",
+        "Your story has a happy ending. The Starberry is in front of the stage."
+      ]
+    }
   },
   "cove": {
     "id": "cove-treasure-dive",
@@ -360,8 +425,8 @@
       }
     ],
     "step": [
-      "praise-47aa2927",
-      "You did it!"
+      "chapter93-cove-step",
+      "A shell for the chest! Count how many you still need."
     ],
     "hint": [
       "encourage-eda25cda",
@@ -372,8 +437,54 @@
       "The Leafwhisk! Hold zap near leaves and they will swirl right up."
     ],
     "done": [
-      "praise-47aa2927",
-      "You did it!"
-    ]
+      "chapter93-cove-ready",
+      "The shells opened the chest. Use its lens at the golden stand to light the lighthouse."
+    ],
+    "finale": {
+      "goal": "Turn the golden lighthouse lens",
+      "guide_at": [
+        3,
+        0,
+        17
+      ],
+      "ready": [
+        "chapter93-cove-ready",
+        "The shells opened the chest. Use its lens at the golden stand to light the lighthouse."
+      ],
+      "choices": [
+        {
+          "id": "cove-beacon-lit",
+          "at": [
+            3,
+            0,
+            17
+          ],
+          "label": "Turn the lighthouse lens",
+          "line": [
+            "chapter93-cove-lit",
+            "The lighthouse is shining again! Follow the little shore lights to the Starberry."
+          ]
+        }
+      ]
+    },
+    "guide": [
+      "chapter93-cove-guide",
+      "Use the Leafwhisk to uncover three shells. Bring them to the tidewreck chest."
+    ],
+    "whisk_hint": [
+      "chapter93-cove-guide",
+      "Use the Leafwhisk to uncover three shells. Bring them to the tidewreck chest."
+    ],
+    "berry_unlock": {
+      "at": [
+        6,
+        0,
+        8.2
+      ],
+      "line": [
+        "chapter93-cove-lit",
+        "The lighthouse is shining again! Follow the little shore lights to the Starberry."
+      ]
+    }
   }
 }

@@ -12,6 +12,7 @@ signal shard_found(line: Array)
 signal lantern_lit(id: String)
 signal quest_completed(quest: IslandQuest)
 
+const RegionalEnding = preload("res://world/adventure/regional_ending.gd")
 const FallsSluice = preload("res://world/adventure/falls_sluice.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
 ## Collision layer reserved for walkable terrain, used by the trail builder.
@@ -55,6 +56,12 @@ var return_target: ZapTarget
 var quest: IslandQuest
 var grove_story: GroveStory
 var sluice: FallsSluice
+var regional_ending: RegionalEnding
+var beacon_light: OmniLight3D
+var beacon_lens: MeshInstance3D
+var beacon_cold := Scenery.material(Color("#858ea0"))
+var beacon_warm := Scenery.material(Color("#ffe09b"), 0.85)
+var beacon_active := false
 
 
 func setup(zone_id: String, data: AdventureContent, progress: AdventureSave) -> void:
@@ -171,6 +178,18 @@ func _ready() -> void:
 				honey.react("celebrate")
 				quest.changed.emit()
 			)
+		if quest.definition.has("finale"):
+			regional_ending = RegionalEnding.new()
+			regional_ending.name = "RegionalEnding"
+			add_child(regional_ending)
+			regional_ending.setup(quest, _ground_at, landmark)
+			regional_ending.finished.connect(func() -> void:
+				_refresh_beacon()
+				update_berry()
+				quest.changed.emit()
+				honey.react("celebrate")
+			)
+			_refresh_beacon()
 		if id == "grove" and quest.kind == "letters":
 			grove_story = GroveStory.new()
 			grove_story.setup(quest, catalog, checkpoint, null, null)
@@ -248,7 +267,9 @@ func tick(delta: float, explorer: Explorer) -> void:
 		elif gap < 2.35:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
-	_tick_landmark(delta)
+	_tick_landmark(delta, explorer.reduced_motion)
+	if is_instance_valid(regional_ending):
+		regional_ending.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(quest):
 		quest.tick(delta, explorer)
 	_tick_return_lantern(delta, explorer)
@@ -329,6 +350,12 @@ func _add_landmark() -> void:
 			"spire":
 				target_size = Vector3(2.1, 2.6, 0.85)
 				target_at = Vector3(0, 2.70, 0.18)
+			"stage":
+				target_size = Vector3(3.8, 1.0, 0.65)
+				target_at = Vector3(0, 3.20, -0.68)
+			"lighthouse":
+				target_size = Vector3(1.8, 1.9, 0.75)
+				target_at = Vector3(0, 3.30, 0.92)
 		landmark_target = ZapTarget.new(target_size)
 		landmark_target.position = target_at
 		landmark.add_child(landmark_target)
@@ -431,15 +458,7 @@ func _add_landmark() -> void:
 			for window_y in [1.85, 2.85]:
 				Scenery.box(landmark, Vector3(0.32, 0.42, 0.12), Vector3(0, window_y, 1.16), glow)
 			Scenery.column(landmark, 1.05, 0.28, Vector3(0, 4.6, 0), dark, 12)
-			Scenery.orb(landmark, 0.62, Vector3(0, 5.05, 0), glow)
-			landmark_beam = Scenery.box(landmark, Vector3(0.28, 0.22, 5.5), Vector3(0, 5.05, 0), glow)
-			landmark_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			var light := OmniLight3D.new()
-			light.light_color = accent
-			light.light_energy = 1.3
-			light.omni_range = 9.0
-			light.position = Vector3(0, 5.0, 0)
-			landmark.add_child(light)
+			_build_beacon(dark, gold)
 		"moon":
 			_solid(landmark, _cylinder(1.55, 0.5), Vector3(0, 0.25, 0))
 			Scenery.orb(landmark, 1.35, Vector3(0, 2.2, 0), glow)
@@ -456,13 +475,54 @@ func _landmark_wonder() -> void:
 	narrated.emit(wonder_line)
 
 
-func _tick_landmark(delta: float) -> void:
+func _build_beacon(dark: Material, brass: Material) -> void:
+	beacon_lens = Scenery.orb(landmark, 0.54, Vector3(0, 5.08, 0), beacon_cold)
+	for i in 6:
+		var angle := float(i) * TAU / 6.0
+		Scenery.column(landmark, 0.063, 1.04, Vector3(sin(angle) * 0.72, 5.13, cos(angle) * 0.72), brass, 6)
+	var roof := CylinderMesh.new()
+	roof.top_radius = 0.14
+	roof.bottom_radius = 0.99
+	roof.height = 0.62
+	roof.radial_segments = 9
+	Scenery.place(landmark, roof, Vector3(0, 5.82, 0), dark)
+	var beam_mat := Scenery.material(Color("#ffe5ad"), 0.29)
+	beam_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	beam_mat.albedo_color.a = 0.25
+	var beam := CylinderMesh.new()
+	beam.top_radius = 1.44
+	beam.bottom_radius = 0.18
+	beam.height = 9.2
+	beam.radial_segments = 12
+	landmark_beam = Scenery.place(landmark, beam, Vector3(0, 5.08, 0), beam_mat)
+	landmark_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beacon_light = OmniLight3D.new()
+	beacon_light.light_color = Color("#ffdd91")
+	beacon_light.light_energy = 0.95
+	beacon_light.omni_range = 8.0
+	beacon_light.position = Vector3(0, 5.08, 0)
+	landmark.add_child(beacon_light)
+	_refresh_beacon()
+
+
+func _refresh_beacon() -> void:
+	if not is_instance_valid(beacon_lens):
+		return
+	beacon_active = is_instance_valid(regional_ending) and not regional_ending.selected.is_empty()
+	beacon_lens.material_override = beacon_warm if beacon_active else beacon_cold
+	landmark_beam.visible = beacon_active
+	beacon_light.visible = beacon_active
+
+
+func _tick_landmark(delta: float, reduced_motion: bool) -> void:
 	wonder_cooldown = maxf(0.0, wonder_cooldown - delta)
 	if not is_instance_valid(landmark):
 		return
-	if is_instance_valid(landmark_beam):
-		landmark_beam.rotation.y += delta * 0.55
-		landmark_beam.rotation.x = 0.12
+	if beacon_active:
+		var angle := 1.25 if reduced_motion else 1.25 + time * 0.29
+		landmark_beam.rotation = Vector3(0, angle, 0)
+		landmark_beam.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+		landmark_beam.position = Vector3(0, 5.08, 0) + Vector3(sin(angle), 0, cos(angle)) * 4.9
 	if is_instance_valid(landmark_water):
 		landmark_water.visible = is_instance_valid(quest) and quest.complete
 
@@ -551,18 +611,20 @@ func next_lesson(at: Vector3) -> LessonStation:
 
 
 func update_berry() -> bool:
-	if id not in catalog.star_order or checkpoint.stars.has(id) or is_instance_valid(berry):
+	if id not in catalog.star_order or checkpoint.stars.has(id):
 		return false
-	if not checkpoint.berry_requirements_met(id):
+	var adventure_route := checkpoint.adventure_berry_ready(id)
+	if is_instance_valid(berry):
+		# A lesson berry may already be waiting when the regional ending happens.
+		# Move that same reward so the new spoken directions and trail agree.
+		if adventure_route and not bool(berry.get_meta("adventure_route", false)):
+			_place_berry(true)
+		return false
+	if not adventure_route and not checkpoint.berry_requirements_met(id):
 		return false
 	berry = Node3D.new()
 	add_child(berry)
-	var at := AdventureContent.vec(definition.center)
-	if checkpoint.adventure_berry_ready(id):
-		at = AdventureContent.vec(quest.definition.berry_unlock.at)
-		at.y = _ground_at(at.x, at.z)
-	berry.position = at + Vector3.UP * 1.25
-	berry.set_meta("hover_y", berry.position.y)
+	_place_berry(adventure_route)
 	var rose := Scenery.material(Color("#ff5e9c"), 0.68)
 	var leaf := Scenery.material(Color("#b6fa8a"), 0.28)
 	var gem := Scenery.orb(berry, 0.55, Vector3.ZERO, rose)
@@ -577,6 +639,16 @@ func update_berry() -> bool:
 	beam_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	Scenery.ring(berry, 0.95, 0.046, Vector3(0, -0.26, 0), rose)
 	return true
+
+
+func _place_berry(adventure_route: bool) -> void:
+	var at := AdventureContent.vec(definition.center)
+	if adventure_route:
+		at = AdventureContent.vec(catalog.quests[id].berry_unlock.at)
+		at.y = _ground_at(at.x, at.z)
+	berry.position = at + Vector3.UP * 1.25
+	berry.set_meta("hover_y", berry.position.y)
+	berry.set_meta("adventure_route", adventure_route)
 
 
 func _add_portal(spec: Dictionary) -> void:
