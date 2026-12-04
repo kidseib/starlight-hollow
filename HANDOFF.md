@@ -7,8 +7,8 @@ notes below describe what was true when they were written.
 
 > **Current Alpha 9.2 checkpoint.** Alpha 9.1 shipped for Windows from
 > `fe82728`. The Falls wheel and sluice crossing and the Peaks musical trail
-> now award their Starberries through the regional adventures. Resume with the
-> remaining 9.2 gate and then the Storysong Glade performance. See the end of
+> now award their Starberries through the regional adventures. The automated
+> 9.2 gate passed. Resume with the Storysong Glade performance. See the end of
 > `ALPHA9_PROGRESS.md` for evidence and open work.
 
 > **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at

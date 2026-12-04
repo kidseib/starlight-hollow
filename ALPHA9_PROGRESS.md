@@ -27,7 +27,7 @@ of the adventure, never a shooting gallery.
 | Checkpoint | Scope | Status |
 | --- | --- | --- |
 | 9.1 | The Sleeping Star Tree — Meadow and Grove | published for Windows |
-| 9.2 | The River of Numbers — Falls and Peaks | in production |
+| 9.2 | The River of Numbers — Falls and Peaks | validated Windows development preview |
 | 9.3 | Stories and Secrets — Storysong and Cove | not started |
 | 9.4 | The Wishing Lights — Hollow, finale and postgame | not started |
 | 9.5 | Connected campaign validation, refinement, balancing | not started |
@@ -292,13 +292,16 @@ Grove. [Release](https://github.com/kidseib/starlight-hollow/releases/tag/godot-
   the songboard and stones, reaches all five Starberries, and reloads both new
   regional outcomes. It also passed from the exported Windows resource pack
   in Linux.
-- The rendered mechanics scenario passed 35 checks. The
+- The rendered mechanics scenario passed 35 checks. Graphical playthroughs A,
+  B and C passed 23, 70 and 73 checks, respectively. The
   [regional captures](docs/qa/alpha92/falls-and-peaks-route.jpg) use diagnostic
   camera positions and controlled progress to show both Starberries and the
-  songboard. The Windows development preview is built from `925bf16`.
-  [Preview workflow](https://github.com/kidseib/starlight-hollow/actions/runs/47311955803)
+  songboard. The Windows development preview is built from `925bf16`. Its
+  downloaded ZIP passed integrity checks and the campaign test also passed
+  from the downloaded executable's embedded pack in Linux.
+  [Windows x64 preview](https://github.com/kidseib/starlight-hollow/actions/runs/47311955803/artifacts/15829970440)
 
-Next, finish the 9.2 regional production gate and move to Storysong Glade.
-Tie page order to a small staged performance with a child-driven choice and
-a visible outcome before beginning the Cove lighthouse work. The Falls rim
-art, child pacing, human listening, and physical device QA remain open.
+Next, tie Storysong Glade's page order to a small staged performance with a
+child-driven choice and a visible outcome. Then tackle the Cove lighthouse.
+The Falls rim art, child pacing, human listening and physical device QA remain
+open. Alpha 9.1 remains the public prerelease.
