@@ -1,6 +1,6 @@
 # Starlight Hollow — Alpha 9 progress
 
-**Active phase: Alpha 9.2 — The River of Numbers (Falls and Peaks).**
+**Active phase: Alpha 9.3 — Stories and Secrets (Glade and Cove).**
 This file is the authoritative tracker for the native Godot track. Update it at
 every milestone and after any interruption. Alpha 8 is closed; its history is
 archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
@@ -28,7 +28,7 @@ of the adventure, never a shooting gallery.
 | --- | --- | --- |
 | 9.1 | The Sleeping Star Tree — Meadow and Grove | published for Windows |
 | 9.2 | The River of Numbers — Falls and Peaks | validated Windows development preview |
-| 9.3 | Stories and Secrets — Storysong and Cove | not started |
+| 9.3 | Stories and Secrets — Storysong and Cove | Windows development preview and final QA |
 | 9.4 | The Wishing Lights — Hollow, finale and postgame | not started |
 | 9.5 | Connected campaign validation, refinement, balancing | not started |
 
@@ -305,3 +305,29 @@ Next, tie Storysong Glade's page order to a small staged performance with a
 child-driven choice and a visible outcome. Then tackle the Cove lighthouse.
 The Falls rim art, child pacing, human listening and physical device QA remain
 open. Alpha 9.1 remains the public prerelease.
+
+## Stories and Secrets campaign route (4 December 2026)
+
+- Storysong Glade uses pictured Sun, Dog and Hat pages in order. A legacy
+  profile keeps any pages it placed before ordering was introduced. The
+  audience chooses the hat or the shade. The cast and scenery act out that
+  ending, which stays visible and can be replayed after reload.
+- Cove has shell nooks, a counted tidewreck chest, a lens stand, a rotating
+  lighthouse beam and a shore path that lights up. Both chapters can earn
+  their Starberries through the adventures. The lesson route still works and
+  an already-spawned berry follows the new path without duplication.
+- Twelve new recorded cues explain the physical actions. First arrival
+  explains the current adventure and practice signs leave the regional
+  narration clear. The headless campaign reaches all five Starberries and the
+  final Star Tree through the adventure routes, then reloads the world, the
+  shade ending and the beacon. The save loader also recovers the Grove star
+  when an older build omitted it after the player brought home and planted
+  the Seed. It verifies the Seed flags and the three placed letters.
+- The rendered mechanics scenario passed 41 checks. The
+  [regional captures](docs/qa/alpha93/glade-and-cove.jpg) show both stage endings,
+  the open chest and the restored beacon at diagnostic camera positions.
+  The campaign also passed from the exported Windows resource pack in Linux.
+
+Next, make the final Star Tree restoration lead into Lantern Hollow's
+celebration and postgame. Preserve the existing first-wish path for older
+profiles. Hardware playtesting and the human listening pass remain open.

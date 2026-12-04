@@ -41,30 +41,42 @@ func _run() -> void:
         _check(spoken[0] > 0, "Quest speaks guidance in " + id)
         _check(honey[0] > 0, "Honey answers quest actions in " + id)
         _check(quest.objective_text() == "The island quest is complete", "HUD objective becomes complete in " + id)
-        if quest.definition.has("berry_unlock"):
-            _check(game.progress.adventure_berry_ready(id) and is_instance_valid(game.island.berry), "Completing the adventure reveals the Starberry in " + id)
+        if id == "grove":
+            var seed: Node3D = game.island.grove_story.star
+            explorer.position = seed.global_position + Vector3(0, -0.65, 3.4)
+            await _frames(7)
+            await _zap(seed.global_position)
+            _check(game.progress.story.has("star-shard"), "The completed word path gives the player the Grove Seed")
         else:
-            for lesson: LessonStation in game.island.lessons:
-                if lesson.definition.has("reward"):
-                    continue
-                await _solve(lesson)
-                _check(lesson.solved, "Lesson %s is solvable with controls" % lesson.definition.id)
-        if is_instance_valid(game.island.berry):
-            explorer.position = game.island.berry.position + Vector3.DOWN
-            await _frames(4)
-        _check(game.progress.stars.has(id), "Starberry is collected in " + id)
+            _check(game.progress.adventure_berry_ready(id) and is_instance_valid(game.island.berry), "Completing the adventure reveals the Starberry in " + id)
+            if is_instance_valid(game.island.berry):
+                explorer.position = game.island.berry.position + Vector3.DOWN
+                await _frames(4)
         _cross_arch("meadow")
         await _frames(6)
+        if id == "grove":
+            var returned_seed: Vector3 = game.star_reward.global_position + Vector3.UP * 1.25
+            explorer.position = returned_seed + Vector3(0, -0.91, 3.8)
+            await _frames(7)
+            await _zap(returned_seed)
+            _check(game.progress.story.has("star-planted"), "Planting the Grove Seed opens the next region")
+        _check(game.progress.stars.has(id), "The adventure earns the campaign star for " + id)
+
     _check(game.progress.stars.size() == 5, "Normal campaign reaches all five Starberries")
     explorer.position = Vector3(0, 0, 9.5)
     await _frames(6)
     _check(game.progress.ended and game.ending_bloom.visible, "The adventure-earned Starberries wake the final Star Tree")
 
     var before: int = game.progress.sparkles()
+    var profile := AdventureSave.new(game.catalog, base)
+    _check(profile.stars.has("grove") and profile.ended, "Saved Grove Seed progress counts toward the full ending")
     await _stop_game()
+    profile.stars.erase("grove")
+    profile.write()
     _boot()
     await _frames(5)
     _check(game.progress.quests.size() == 5 and game.progress.ended, "Reload keeps all five quests and the final restoration")
+    _check(game.progress.stars.has("grove"), "Reload recovers a Grove star omitted by older builds")
     for id in ["falls", "peaks", "words", "cove"]:
         _check(game.progress.stars.has(id), "Reload retains the adventure Starberry in " + id)
     _check(game.progress.sparkles() == before, "Reload does not pay quest rewards twice")

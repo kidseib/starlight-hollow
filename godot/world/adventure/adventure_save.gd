@@ -100,12 +100,17 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	quests = _known_ids(latest.get("quests"), quest_ids)
 	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
 	gates = _known_ids(latest.get("gates"), gate_ids)
+	story = _known_ids(latest.get("story"), story_ids)
 	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
 	for id: String in saved_stars:
 		if berry_requirements_met(id):
 			stars[id] = true
+	# Builds through 9.2 could discard the earned Grove star on a restart
+	# and later save the missing flag. The planted Seed and placed letters
+	# independently prove that the player earned it.
+	if _grove_seed_planted():
+		stars["grove"] = true
 	ended = latest.get("ended") == true and stars.size() == content.star_order.size()
-	story = _known_ids(latest.get("story"), story_ids)
 	var light_ids := {}
 	for id: String in content.star_order:
 		light_ids[id] = true
@@ -169,6 +174,18 @@ func island_unlocked(id: String) -> bool:
 		return sunbeam_count() >= 3 or (solved.has("meadow-shape") and solved.has("meadow-color"))
 	for i in index:
 		if not stars.has(content.star_order[i]):
+			return false
+	return true
+
+
+func _grove_seed_planted() -> bool:
+	if not story.has("star-shard") or not story.has("star-planted"):
+		return false
+	var quest: Dictionary = content.quests["grove"]
+	if not quests.has(quest.id):
+		return false
+	for letter: Dictionary in quest.items:
+		if not quest_items.has(letter.id):
 			return false
 	return true
 

@@ -5,11 +5,11 @@ Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
 for the current owner brief. This file records what is true right now; older
 notes below describe what was true when they were written.
 
-> **Current Alpha 9.2 checkpoint.** Alpha 9.1 shipped for Windows from
-> `fe82728`. The Falls wheel and sluice crossing and the Peaks musical trail
-> now award their Starberries through the regional adventures. The automated
-> 9.2 gate passed. Resume with the Storysong Glade performance. See the end of
-> `ALPHA9_PROGRESS.md` for evidence and open work.
+> **Current Alpha 9.3 checkpoint.** Alpha 9.1 shipped for Windows from
+> `fe82728`. Falls, Peaks, Storysong and Cove now award their Starberries
+> through the regional adventures. The Glade ending and the Cove beacon save
+> and restore. Resume with the Star Tree, Lantern Hollow and postgame. See the
+> end of `ALPHA9_PROGRESS.md` for build links and QA.
 
 > **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
 > `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The
