@@ -3,8 +3,8 @@
 **Date:** 5 December 2026
 **Milestone:** 11.3 Faces and Places — third slice, shipped on `godot-development`
 **Code checkpoint:** `df37f31` (the first implementation was `30f497e`; the seam repair was `39e7c0b`)
-**Records:** `0a3169a` (the cycle-pin correction follows it)
-**Cycle:** started 12:45:52; **87 min 57 s** to records commit `0a3169a`
+**Records:** `6d3412f` (the cycle-pin correction follows it)
+**Cycle:** started 12:45:52; **109 min 47 s** to records commit `6d3412f`
 **Tags:** no new tag. `godot-alpha.11.3` remains the first-slice tag at `00a640e`
 (tag object `df94d11`); 11.0, 11.1 and 11.2 are unchanged.
 
