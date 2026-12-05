@@ -76,6 +76,11 @@ func _boot(with_play_click := true) -> void:
 		await _frames(4)
 		await _press_play()
 	await _frames(4)
+	# Reproduce a background native run whose window never takes focus. The
+	# campaign uses this to prove the yaw fallback on the same route a real
+	# unfocused run would take; normal runs leave the mouse captured.
+	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _press_play() -> void:
@@ -247,6 +252,8 @@ func _ensure_playing() -> void:
 		return
 	game.hud.hide_menu()
 	explorer.set_active(true)
+	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _capture(name: String) -> void:
