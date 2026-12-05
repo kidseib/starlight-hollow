@@ -8,9 +8,8 @@ and their acceptance criteria live in this file; item detail is in
 
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
-the operating contract. Alpha 8 and Alpha 9 are closed history; Alpha 10.8 (tag
-`1b15127`) is the last published build, and Alpha 10.9 is the release candidate
-in this commit.
+the operating contract. Alpha 8 and Alpha 9 are closed history; Alpha 10.9 (tag
+`24a808c`, published 5 December 2026) is the current published build.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
@@ -72,7 +71,8 @@ playtesting is welcome but is not a dependency.
   ring cannot auto-deliver, stepping back over a placed letter is neutral, and
   `docs/education-inventory.md` + `lesson_budget_smoke.gd` hold the remaining
   quiz count at 22 stations / 14 staged puzzles. Full suite 31/0, campaign 103/0,
-  Windows export and packaged smoke green. Note:
+  Windows export and packaged smoke green. Published as a pre-release on
+  5 December 2026 (run 47482547824, 62 assets). Note:
   `docs/iterations/70-alpha10.9-learning-by-doing.md`.
 - **Godot Alpha 8.5 → 10.8** (3–5 December 2026): the five-island campaign,
   both story endings, the Star Tree finale and the persistent postgame, ending

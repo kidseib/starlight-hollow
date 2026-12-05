@@ -1,6 +1,6 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 10.9 release candidate; the first CI run failed on an accidental Grove B solve, now fixed; final gate then publish.**
+**Status: ACTIVE — 10.9 PUBLISHED (tag `godot-alpha.10.9`, `24a808c`); next milestone is 11.0 The First Fifteen Minutes.**
 Updated: 5 December 2026 · Branch `godot-development`
 Prepared from: `624967d` · Last published: `godot-alpha.10.8` at `1b15127`
 Version: `godot-alpha.10.9` (release commit) · Last published: `godot-alpha.10.8` at `1b15127`
@@ -137,7 +137,8 @@ assuming success.
 | 5 Dec 2026 | Grove B nook moved west, off the S-letterling route | **FIXED**; exact CI headless campaign now **103 checks, 0 failures** with the walk PASS |
 | 5 Dec 2026 | Full suite after the move (`-Out build/qa/alpha10.9-c`) | **PASS — 31 scripts, 0 failures** |
 | 5 Dec 2026 | Windows export after the move | **PASS — 192,464,704 bytes**, 05:04 UTC; packaged smoke exit 0, 118.0 FPS mean / 8.36 ms p95 |
-| 5 Dec 2026 | Windowed campaign after the move | **RUNNING** in `build/qa/alpha10.9-campaign7/` |
+| 5 Dec 2026 | Windowed campaign after the move | **PASS — 103 checks, 0 failures, 349 s**; no practice solved, walk PASS |
+| 5 Dec 2026 | Corrected release run `47482547824` | **SUCCESS**; tag `godot-alpha.10.9` at `24a808c`; 62 assets verified, Windows zip 116.4 MB, checksums present |
 | 5 Dec 2026 | Independent audit #1 | **FOUND** the carry overlap, the step-back reset and the *blaster* wording; all three fixed and covered by assertions |
 | 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
 | 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
@@ -191,9 +192,8 @@ release candidate (the preparation log has 206 passing assertions).
 
 ## 7. Roadmap position
 
-**Now:** 10.9 release candidate; the first CI failure is fixed and the final
-windowed campaign is running. **Next three:** publish `godot-alpha.10.9` and
-verify the tag → 11.0 The First Fifteen Minutes → 11.1 Every Island Has an Hour.
+**Now:** 10.9 published. **Next three:** 11.0 The First Fifteen Minutes →
+11.1 Every Island Has an Hour → 11.2 Secrets Worth Telling.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -215,11 +215,8 @@ idle because a milestone finished.
 
 Take the first item that is not done. Keep this list short and concrete.
 
-1. **Publish 10.9.** Commit this reconciled record with `[release]`, push
-   `godot-development`, verify `git ls-remote --tags origin` for
-   `godot-alpha.10.9` and the release assets, then change this file and
-   `HANDOFF.md` from candidate to published. If the job fails before creating a
-   tag, fix forward in a new commit; never move a tag.
+1. ~~Publish 10.9.~~ **DONE** — tag `godot-alpha.10.9` at `24a808c`, release
+   run `47482547824`, 62 assets verified. Start at item 2.
 2. **11.0 / W2 — the first fifteen minutes.** A cold open that establishes the
    tree, Honey's scheme and one discovery before the first gate; no reading
    required. Measure a fresh-save route, capture it, and keep every existing

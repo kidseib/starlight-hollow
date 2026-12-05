@@ -8,7 +8,7 @@ session left.
 `docs/ALPHA9.1-REFERENCE.md` is the original 9.1 brief. This file records what is
 true right now; older notes below describe what was true when they were written.
 
-> **Alpha 10.9 release candidate (5 December 2026).** The opening path now
+> **Alpha 10.9 published (5 December 2026, tag `24a808c`).** The opening path now
 > teaches by doing: both Meadow stations and all five Grove stations are
 > `carry`/`step`, with no answer row left in either zone. Carry stones ring the
 > clearing at 4.8 m and the hollow sits at 2.55 m, so a child cannot pick up and
@@ -21,10 +21,12 @@ true right now; older notes below describe what was true when they were written.
 > green; `qa_complete_campaign` 103 checks green, including the arrival walk. Audits found and fixed the
 > carry overlap, step-back reset, wording and a false PowerShell exit. The first
 > `[release]` push failed in CI because the headless campaign solved Grove B by
-> accident; the nook moved west of the S route and the exact CI command now
-> passes 103/0. Windows export is 192,464,704 bytes and the packaged smoke exits
-> 0 at 118 FPS mean / 8.36 ms p95 / 784 draw calls. No human, controller, touch or
-> child pass.
+> accident; the nook moved west of the S route, the exact CI command passed
+> 103/0, and the corrected run published 62 assets from
+> [run 47482547824](https://github.com/kidseib/starlight-hollow/actions/runs/47482547824):
+> Windows zip 116.4 MB, 49 captures, checksums and the portable-save guide.
+> Windows export is 192,464,704 bytes and the packaged smoke exits 0 at 118 FPS
+> mean / 8.36 ms p95 / 784 draw calls. No human, controller, touch or child pass.
 >
 > **Alpha 10.8 published (5 December 2026, tag `1b15127`).** The mystery now
 > ends at the Star Tree: Honey brings the key, you turn it, the tree wakes. The

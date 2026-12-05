@@ -110,6 +110,12 @@ unchanged and still fails on any solved practice station. The Windows artifact
 was rebuilt after the move and the packaged smoke repeated; the workstation
 suite was rerun as `alpha10.9-c` (31/0).
 
+The corrected `[release]` commit published as `godot-alpha.10.9` at `24a808c`
+(run `47482547824`): windows-preview green with all 31 gates, 62 release assets,
+Windows zip 116,426,454 bytes, screenshots and `SHA256SUMS.txt` verified through
+the GitHub API. The tag was created only after the fixed commit passed; no tag
+was moved.
+
 ## Budget and the next slice
 
 `lesson_budget_smoke.gd` is the honest count: 22 of 29 stations are still
