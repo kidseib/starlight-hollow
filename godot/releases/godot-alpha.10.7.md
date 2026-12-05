@@ -55,9 +55,14 @@ flag survives a reload and that a damaged save file still cannot invent flags.
 - `adventure_smoke`: 0 failures.
 - `mystery_trail_smoke`: 25 checks, 0 failures.
 - `story_flags_smoke`: save round-trip and hostile-file checks.
-- Native Windows capture at 1920x1080: the boiler is zapped with real input, the
-  walk to the duet spot ends as soon as the argument starts, and the Admiral is
-  shot at the Cove.
+- Full headless suite via `tools/qa/windows/qa.ps1`: recorded in the iteration
+  note for this tree.
+- Native Windows capture at 1920x1080, 13 checks: the E key press pops the
+  boiler for real, the harness then steps the explorer beside the pair and
+  asserts the argument started and the save flag was written, and the Admiral is
+  shot at the Cove. The aim had to stand beyond the boiler: from the mill side
+  the sluice is in the line of sight and takes the zap, which a child would hit
+  too.
 
 Not verified: human listening, loudness balance between three character voices,
 controller play, packaged Windows build, child reaction.

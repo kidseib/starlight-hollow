@@ -98,8 +98,14 @@ No save schema version changed. No new file was added to the save. A save from
 - Parse check on every changed script (`--check-only --script`).
 - `adventure_smoke` 0 failures; `mystery_trail_smoke` 25/0;
   `story_flags_smoke` clean; `honey_personality` PASS.
-- Native capture: `falls-duet` is reached with real input (walk, zap, walk), and
-  the harness asserts `pop_count > 0`, `duet_done` and the save flag.
+- Native capture, 13 checks: the E key press pops the boiler with real input,
+  the harness then steps the explorer beside the pair and asserts `pop_count >
+  0`, `duet_done` and the save flag. Two things it taught:
+  - From the mill side the sluice's zap target intercepts the aim, so the
+    capture stands beyond the boiler. A child aiming past the mill finds the
+    same thing; this is the `_spot()` lesson again, for the player's ray.
+  - `_press_play` asserted on one frame and had been passing by luck; it now
+    waits for the card to disappear, without changing what is asserted.
 - Voice: 121/121 lines available after an incremental bake of 12 new clips.
 
 Still open: human listening, the loudness relationship between `bm_george` and

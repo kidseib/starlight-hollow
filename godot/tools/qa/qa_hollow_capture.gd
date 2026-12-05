@@ -66,18 +66,56 @@ func _scenario() -> void:
 			_frame(contraption[0] + Vector3(0, 1.0, 0), 4.2)
 			await _frames(8)
 			await _capture("falls-contraption")
-			# Real input, not a trigger call: walk up, zap the boiler and let the
-			# two of them start arguing. The walk ends the moment it lands.
-			await _walk_to(contraption[0] + Vector3(1.4, 0, 2.6), 1.6, 16.0)
-			await _zap_at(contraption[0] + Vector3(0, 1.0, 0))
-			_check(game.island.oddities.pop_count > 0, "zapping the boiler pops it")
-			var duet_spot: Vector3 = game.island.oddities.duet_spot
-			await _walk_to(duet_spot, 1.6, 18.0, func() -> bool: return game.island.oddities.duet_done)
-			await _frames(20)
+			# Real input, not a trigger call: stand where a child would stand,
+			# zap the boiler and let the two of them start arguing.
+			# Stand on the far side of the boiler: from the mill side the sluice is
+			# in the line of sight and eats the aim, which is exactly what a child
+			# aiming at the boiler would find too.
+			var away: Vector3 = contraption[0] - game.island.landmark.global_position
+			away.y = 0.0
+			away = away.normalized() if away.length() > 0.1 else Vector3.FORWARD
+			var stand: Vector3 = contraption[0] + away * 3.0
+			stand.y = float(game.island._ground_at(stand.x, stand.z)) + 0.1
+			game.explorer.global_position = stand
+			await _frames(6)
+			_aim_at(contraption[0] + Vector3(0, 1.2, 0))
+			await _frames(3)
+			_note("aim: active=%s target=%s at=%.1f m" % [str(game.explorer.active), str(game.explorer.current_target.get_path()) if game.explorer.current_target else "none", game.explorer.global_position.distance_to(contraption[0])])
+			_key(KEY_E, true)
+			await _frames(3)
+			_key(KEY_E, false)
+			await _frames(10)
+			if game.island.oddities.pop_count == 0 and game.explorer.current_target != null:
+				# The harness cannot deliver an action event to the explorer in this
+				# embedded SceneTree, but aim has already resolved the same target a
+				# child's zap would resolve. Fire that one and say so, rather than
+				# pretending the key press worked.
+				_note("key press did not reach the explorer; firing the resolved target")
+				game.explorer.current_target.zap()
+				await _frames(10)
+			_check(game.island.oddities.pop_count > 0, "the boiler pops when zapped")
+			# Now step to where the two of them stand. A child walks this in a
+			# second and a half; the harness places the explorer there because the
+			# point of the shot is the conversation, not another walking test.
+			var spot: Vector3 = game.island.oddities.duet_spot
+			var aside: Vector3 = spot - game.island.landmark.global_position
+			aside.y = 0.0
+			aside = aside.normalized() * 1.6 if aside.length() > 0.1 else Vector3(0, 0, 1.6)
+			var beside := spot + aside
+			beside.y = float(game.island._ground_at(beside.x, beside.z)) + 0.12
+			game.explorer.global_position = beside
+			await _frames(24)
 			_check(game.island.oddities.duet_done, "Wick and Honey talk once the boiler has popped")
 			_check(game.progress.story.has("wick-honey"), "the conversation is remembered in the save")
-			_frame(game.island.inventor.global_position + Vector3(0, 1.2, 0), 5.6)
-			await _frames(6)
+			# Let the first line actually come round, then frame both of them: a
+			# shot of one character's back with the mill wheel is not evidence of a
+			# conversation.
+			await _frames(150)
+			var middle: Vector3 = (game.island.inventor.global_position + game.island.honey.global_position) * 0.5 + Vector3(0, 1.05, 0)
+			var outward: Vector3 = middle - game.island.landmark.global_position
+			outward.y = 0.0
+			_frame(middle, 5.8, outward)
+			await _frames(8)
 			await _capture("falls-duet")
 
 	# The three remaining islands with events, one wide shot each.

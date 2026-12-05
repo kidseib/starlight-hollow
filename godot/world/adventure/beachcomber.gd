@@ -193,6 +193,9 @@ func tick(delta: float) -> void:
 		witness_at -= delta
 		if witness_at <= 0.0:
 			cooldown = 6.0
+			# Once the verdict is in, he stops staring at the tide line. Left
+			# set, he keeps his back to a child who walked up behind him.
+			has_look = false
 			if not _say_from(by_tide.get(witness_kind, general), false):
 				_say_from(general, true)
 	# The head follows whatever he is judging: the new arrival, then the child.

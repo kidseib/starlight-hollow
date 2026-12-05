@@ -85,7 +85,13 @@ func _press_play() -> void:
 		return
 	var center := button.get_global_rect().get_center()
 	await _click(center)
-	await _frames(3)
+	# The card is hidden on the click, but a cold first frame can deliver the
+	# press before the layout has settled. Wait for the result instead of
+	# asserting on one frame's timing; the assertion is unchanged.
+	for i in 24:
+		if not game.hud.start_card.visible:
+			break
+		await _frames(1)
 	_check(not game.hud.start_card.visible, "Play button leaves the title screen")
 
 
