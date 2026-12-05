@@ -29,6 +29,7 @@ var portals: Array[Node3D] = []
 var friends: Array[Node3D] = []
 var friend_hops: Array[float] = []
 var secrets: Dictionary = {}
+var secret_specs: Dictionary = {}
 var accent: Color
 var berry: Node3D
 var time := 0.0
@@ -368,10 +369,17 @@ func tick(delta: float, explorer: Explorer) -> void:
 			shard_found.emit(shard_spec.collect)
 	for key: String in secrets.keys():
 		var treasure: Node3D = secrets[key]
+		var spec: Dictionary = secret_specs.get(key, {})
+		var wanted_hour := String(spec.get("hour", ""))
+		var hour_here := is_instance_valid(hour) and hour.hour_key == wanted_hour
+		treasure.visible = wanted_hour.is_empty() or hour_here
+		if not treasure.visible:
+			continue
 		treasure.rotation.y += delta * 0.48
 		if explorer.position.distance_to(treasure.position) < 1.85:
 			treasure.queue_free()
 			secrets.erase(key)
+			secret_specs.erase(key)
 			if is_instance_valid(honey):
 				honey.cheer()
 			discovery_found.emit(key)
@@ -951,9 +959,23 @@ func _add_discovery(spec: Dictionary) -> void:
 			Scenery.box(treasure, Vector3(0.63, 0.16, 0.48), Vector3.ZERO, shiny)
 		"lantern", "chime":
 			Scenery.column(treasure, 0.24, 0.49, Vector3.ZERO, shiny, 7)
+		"kettle":
+			var body := Scenery.orb(treasure, 0.35, Vector3.ZERO, shiny)
+			body.scale = Vector3(1.0, 0.78, 1.0)
+			Scenery.orb(treasure, 0.16, Vector3(0, 0.29, 0), Scenery.material(Color("#f8df9a"), 0.7))
+			var spout := Scenery.box(treasure, Vector3(0.46, 0.13, 0.13), Vector3(0.33, 0.08, 0.0), Scenery.material(Color("#c77a35"), 0.58))
+			spout.rotation.z = 0.32
+			var handle := TorusMesh.new()
+			handle.inner_radius = 0.19
+			handle.outer_radius = 0.25
+			var loop := Scenery.place(treasure, handle, Vector3(0, 0.36, 0), shiny)
+			loop.rotation.x = PI / 2
+			for puff in 3:
+				Scenery.orb(treasure, 0.065, Vector3(0.52, 0.38 + puff * 0.16, 0.0), Scenery.material(Color("#f1fff8"), 0.55))
 		_:
 			Scenery.orb(treasure, 0.31, Vector3.ZERO, shiny).scale = Vector3(1.0, 1.28, 0.91)
 	secrets[spec.id] = treasure
+	secret_specs[spec.id] = spec
 
 
 func _attach_stage(spec: Dictionary) -> void:

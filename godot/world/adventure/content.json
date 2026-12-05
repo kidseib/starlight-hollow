@@ -835,6 +835,24 @@
             "A Shell Chime! It sings when the wind runs past the arch."
           ],
           "gate": null
+        },
+        {
+          "id": "meadow-kettle",
+          "at": [
+            -6.0,
+            -1.27,
+            18.0
+          ],
+          "color": 14259525,
+          "trophy": "kettle",
+          "name": "Moon Kettle",
+          "reward": 12,
+          "hour": "night",
+          "found": [
+            "secret-meadow-kettle",
+            "A Moon Kettle! It was whistling a lullaby to the grass. I will keep it warm."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

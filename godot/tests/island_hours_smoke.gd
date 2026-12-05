@@ -56,6 +56,28 @@ func _run() -> void:
 	_check(moods.size() == 7, "All seven hours produce distinct moods")
 	meadow_hour.apply_hour(game.progress.hour_for("meadow"), false)
 
+	# Alpha 11.2 first find: the Moon Kettle only appears at night. The guard is
+	# the hour gate, the custom trophy and the proximity discovery together.
+	var kettle_spec: Dictionary = {}
+	for candidate: Dictionary in game.catalog.zones["meadow"].secrets:
+		if candidate.id == "meadow-kettle":
+			kettle_spec = candidate
+	_check(kettle_spec.get("hour", "") == "night", "The Moon Kettle is authored as a night-only secret")
+	var kettle := game.island.secrets.get("meadow-kettle") as Node3D
+	_check(kettle != null, "The Moon Kettle exists before it is found")
+	meadow_hour.apply_hour("dawn", false)
+	await _frames(2)
+	_check(kettle != null and not kettle.visible, "The Moon Kettle is hidden during the day")
+	meadow_hour.apply_hour("night", false)
+	await _frames(2)
+	_check(kettle != null and kettle.visible, "The Moon Kettle appears at night")
+	if kettle != null:
+		explorer.global_position = kettle.global_position
+		await _frames(3)
+	_check(game.progress.discoveries.has("meadow-kettle"), "Walking to the Moon Kettle records the discovery")
+	_check(not game.island.secrets.has("meadow-kettle"), "The found Moon Kettle leaves the world")
+	meadow_hour.apply_hour(game.progress.hour_for("meadow"), false)
+
 	var zones := ["meadow", "grove", "falls", "peaks", "words", "cove", "hollow"]
 	for zone: String in zones:
 		if game.island.id != zone:

@@ -108,7 +108,10 @@ func tick(delta: float) -> void:
 	if not waiting_line.is_empty():
 		return
 	var ray_from := to_local(explorer.camera.global_position)
-	var direction := global_basis.inverse() * -explorer.camera.global_basis.z
+	var basis := global_transform.basis
+	if absf(basis.determinant()) < 0.000001:
+		return
+	var direction := basis.inverse() * -explorer.camera.global_basis.z
 	var point: Variant = Plane(Vector3.BACK, FACE_Z).intersects_ray(ray_from, direction)
 	if point == null:
 		return

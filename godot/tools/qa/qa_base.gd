@@ -23,8 +23,8 @@ var errors := 0
 var checks := 0
 var capture_enabled := true
 var started_msec := 0
-var turn_fallbacks := 0
-var pitch_fallbacks := 0
+var turn_injections := 0
+var pitch_injections := 0
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -77,9 +77,9 @@ func _boot(with_play_click := true) -> void:
 		await _frames(4)
 		await _press_play()
 	await _frames(4)
-	# Reproduce a background native run whose window never takes focus. The
-	# campaign uses this to prove the yaw fallback on the same route a real
-	# unfocused run would take; normal runs leave the mouse captured.
+	# Reproduce a background native run whose window never takes focus. QA then
+	# injects mouse motion through Explorer's normal look chain; the real mouse
+	# remains visible, so this measures the same route a background run takes.
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -109,7 +109,7 @@ func _skip_cinematic() -> void:
 
 
 func _shutdown() -> void:
-	print("QA_TURN_FALLBACKS=%d PITCH_FALLBACKS=%d" % [turn_fallbacks, pitch_fallbacks])
+	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d" % [turn_injections, pitch_injections])
 	if is_instance_valid(game):
 		game.explorer.set_active(false)
 		if is_instance_valid(game.voice):
@@ -309,46 +309,40 @@ func _yaw_to(target: Vector3) -> float:
 func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1" and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# When the window is not focused the mouse stays VISIBLE and the engine
+	# ignores look motion. Route the injected motion through Explorer's normal
+	# _look() path instead of assigning rotation here, so a forced-unfocused run
+	# exercises the same input chain as a captured one.
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		explorer.qa_look_input = true
 	var want := _yaw_to(target)
 	for i in 16:
 		var diff := wrapf(want - explorer.rotation.y, -PI, PI)
 		if absf(diff) <= tolerance:
 			return
-		# A native QA window launched from a background terminal is not focused
-		# and Godot leaves the mouse VISIBLE. Injected mouse motion is then
-		# ignored by Explorer, so every walk would keep its old yaw and the route
-		# would fail at whichever turn it reached first. Keep the real mouse path
-		# when captured; otherwise set the same yaw a focused player's look would
-		# produce so the route can still be measured.
-		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-			turn_fallbacks += 1
-			if turn_fallbacks <= 3:
-				print("TURN_FALLBACK current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
-			explorer.rotation.y = want
-			return
+		if explorer.qa_look_input:
+			turn_injections += 1
+			if turn_injections <= 3:
+				print("TURN_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
 		_mouse_move(-diff / 0.0027, 0.0)
 		await physics_frame
-	if absf(wrapf(want - explorer.rotation.y, -PI, PI)) > tolerance:
-		explorer.rotation.y = want
 
 
 func _pitch_to(target: Vector3) -> void:
 	var to := target - explorer.camera.global_position
 	var want := atan2(to.y, Vector2(to.x, to.z).length())
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		explorer.qa_look_input = true
 	for i in 16:
 		var diff := want - explorer.camera.rotation.x
 		if absf(diff) <= 0.03:
 			return
-		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-			pitch_fallbacks += 1
-			if pitch_fallbacks <= 3:
-				print("PITCH_FALLBACK current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
-			explorer.camera.rotation.x = want
-			return
+		if explorer.qa_look_input:
+			pitch_injections += 1
+			if pitch_injections <= 3:
+				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
 		_mouse_move(0.0, -diff / 0.0027)
 		await physics_frame
-	if absf(want - explorer.camera.rotation.x) > 0.03:
-		explorer.camera.rotation.x = want
 
 
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when: Callable = Callable()) -> bool:

@@ -42,5 +42,6 @@
   { "id": "hour-golden", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Golden hour. Everything looks expensive. Even the mud." },
   { "id": "hour-dusk", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Dusk. The fireflies are clocking in. Union rules." },
   { "id": "hour-low-tide", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Low tide! The sea has left its pockets on the sand. Check them." },
-  { "id": "hour-night", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Night. The stars are out, and the moon is showing off again." }
+  { "id": "hour-night", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Night. The stars are out, and the moon is showing off again." },
+  { "id": "secret-meadow-kettle", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Moon Kettle! It was whistling a lullaby to the grass. I will keep it warm." }
 ]

@@ -37,6 +37,10 @@ var head_bob := 0.0
 var landing_dip := 0.0
 var was_grounded := false
 var look_velocity := Vector2.ZERO
+# QA can restore the look chain when the real window loses mouse capture. The
+# injected motion then travels through the same _look() path as a captured
+# mouse instead of writing rotation from the harness.
+var qa_look_input := false
 var jump_hold := false
 var jump_finger := -1
 var whisk_swing := 0.0
@@ -123,7 +127,7 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		_handle_touch(event)
 		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	elif event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or qa_look_input):
 		_look(event.relative * 0.0027)
 	elif event.is_action_pressed("pause"):
 		pause_requested.emit()
