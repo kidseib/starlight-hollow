@@ -331,8 +331,8 @@ func _run() -> void:
 			_check(spire_owned, "Every spire collision body belongs to the landmark")
 			_check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "The spire keeps its spoken wonder")
 			if vane != null:
-				# The vane is a generic wind part. It turns in play and returns to
-				# its authored rest angle when reduced motion is on.
+				# The vane is a generic wind part. It turns in play and holds its
+				# current angle when reduced motion is on; it never snaps back.
 				explorer.reduced_motion = false
 				var vane_was := vane.rotation.y
 				await _frames(14)

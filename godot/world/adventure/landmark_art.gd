@@ -13,12 +13,6 @@ const STORYBOOK_MODEL := "res://assets/models/grove-storybook.glb"
 const FALLS_WHEEL_MODEL := "res://assets/models/falls-wheel.glb"
 const PEAKS_SPIRE_MODEL := "res://assets/models/peaks-spire.glb"
 
-## The one rotor currently authored among the landmark kinds. The angle is
-## declared here and written onto the imported node, so a changed GLB rest pose
-## cannot silently move the broken wheel.
-
-
-
 ## The explicit return contract between the art builders and IslandRuntime.
 ## Builders may leave a field null when a kind has no such part. Runtime code
 ## reads these fields, never string keys.

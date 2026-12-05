@@ -45,11 +45,12 @@ func _scenario() -> void:
 	var wonder: Array = game.island.wonder_line
 	_check(wonder.size() >= 2 and game.catalog.clip(str(wonder[0])) != null, "The spire wonder has a shipped recording")
 	await _wait_for_caption_clear()
-	# Ordinary interaction: stand on the central arrival path and zap the
-	# tower's ray target. No state is written to make the wonder happen; this is
-	# the same E-key ray a child uses walking in from the meadow.
+	# Ordinary interaction: walk in from the Peaks spawn along the central path,
+	# then zap the tower's ray target. No state is written to make the wonder
+	# happen; this is the same E-key ray a child uses walking in from the meadow.
 	var at := landmark.global_position + Vector3(0, 0, 8.4)
-	explorer.global_position = Vector3(at.x, game.island._ground_at(at.x, at.z) + 0.08, at.z)
+	var walked := await _walk_to(at, 1.0, 12.0)
+	_check(walked, "The player walks the central path to the spire")
 	explorer.camera.make_current()
 	_aim_at(game.island.landmark_target.global_position)
 	await _frames(3)
