@@ -26,10 +26,10 @@ const REACH := 8.0
 ## The key hangs in front of the trunk, at a small child's eye height and clear
 ## of the trunk collider (the star tree's collision cylinder is 1.45 m around
 ## z = 4).
-## The star tree's trunk is a big authored model centred on z = 4; its visible
-## face reaches about z = 6.4. The plate sits on that face and the key floats a
-## clear metre in front of it, or the first capture showed a key buried in the
-## tree's painted face.
+## The star tree's trunk is a big authored model centred on z = 4 and its
+## painted face fills the middle of it. The plate sits on the trunk's front-right
+## shoulder and the key floats a metre in front of that, so a child sees a key
+## beside a lock instead of a key stuck to the tree's mouth.
 const KEY_REST := Vector3(0.55, 1.45, 7.45)
 const LOCK_AT := Vector3(0.55, 1.34, 6.45)
 const POOL := "key"
@@ -38,6 +38,7 @@ const TURN_LINE := ["event-key-turn", "The key turns. It has been waiting for so
 
 var save: AdventureSave
 var honey: Honey
+var player: Node3D
 var ground: Callable
 var key: Node3D
 var key_light: OmniLight3D
@@ -135,6 +136,12 @@ func tick(delta: float) -> void:
 		key.rotation.y = spin * 0.9
 		if stage < 3:
 			key.position.y = base_y + (0.0 if calm else sin(spin * 1.7) * 0.10)
+	# Honey is staged at the key while the scene is live. If the child wanders
+	# off to the market or the garden, she goes with them: a companion parked at
+	# the tree for the rest of the session is a bug a child feels.
+	if stage >= 1 and stage <= 4 and is_instance_valid(player) and is_instance_valid(honey) and is_instance_valid(key):
+		if player.global_position.distance_to(key.global_position) > 12.0:
+			honey.hold_at = Vector3.INF
 	if stage == 2:
 		script_at -= delta
 		if script_at <= 0.0:

@@ -293,7 +293,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			var hint_target := nearest_lesson(explorer.position)
 			var regional_audio := is_instance_valid(regional_ending) and regional_ending.focuses_audio(explorer.position)
 			var festival_audio := is_instance_valid(wishing_lights) and checkpoint.ended
-			if hint_target and not hint_target.solved and not regional_audio and not festival_audio:
+			var duet_audio := is_instance_valid(oddities) and oddities.performing()
+			if hint_target and not hint_target.solved and not regional_audio and not festival_audio and not duet_audio:
 				honey.say(hint_target.definition.hint)
 	for lesson in lessons:
 		lesson.face_player(explorer, delta)

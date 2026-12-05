@@ -117,11 +117,15 @@ func _scenario() -> void:
 			await _frames(8)
 			await _capture("falls-duet")
 			# The save must only remember the argument once the child has heard the
-			# last line, so wait for the queue to run out and then check.
-			for i in 1500:
+			# last line, so wait out the queue and the last clip's own playing time.
+			# The budget is generous because this now waits for the line rather than
+			# for its release, and a capture run can be slower than real time.
+			for i in 4000:
 				if game.progress.story.has("wick-honey"):
 					break
 				await _frames(1)
+			if not game.progress.story.has("wick-honey"):
+				print("duet state: queue=%d hold=%.2f done=%s" % [game.island.oddities.duet_queue.size(), game.island.oddities.duet_hold, str(game.island.oddities.duet_done)])
 			_check(game.progress.story.has("wick-honey"), "the whole conversation is remembered in the save")
 
 	# The three remaining islands with events, one wide shot each.

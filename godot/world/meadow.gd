@@ -576,7 +576,8 @@ func _physics_process(delta: float) -> void:
 	var shopping := island.id == "meadow" and market.quote >= 0
 	var regional_audio := is_instance_valid(island.regional_ending) and island.regional_ending.focuses_audio(explorer.position)
 	var festival_audio := island.id == "hollow" and progress.ended and explorer.position.z > 4.0 and absf(explorer.position.x) < 10.0
-	if nearby and not shopping and not regional_audio and not festival_audio and nearby.is_visible_in_tree():
+	var duet_audio := is_instance_valid(island.oddities) and island.oddities.performing()
+	if nearby and not shopping and not regional_audio and not festival_audio and not duet_audio and nearby.is_visible_in_tree():
 		nearby.help_after = progress.help_after(nearby.definition.get("study", ""))
 		nearby.approach()
 	if island.id == "meadow":
@@ -593,6 +594,7 @@ func _physics_process(delta: float) -> void:
 		if island.id == "meadow" and FinaleRules.armed(progress.stars, catalog.star_order, progress.ended):
 			if is_instance_valid(star_finale):
 				star_finale.honey = island.honey if is_instance_valid(island) else null
+				star_finale.player = explorer
 				star_finale.approach(explorer.global_position, explorer.reduced_motion)
 			elif explorer.position.distance_to(Vector3(0, 0, 4)) < 8.0:
 				_wake_star_tree()
@@ -603,7 +605,11 @@ func _process(delta: float) -> void:
 	# The one trusted modal flag in the game: the celebration book, settings and
 	# the parent gate all count, so Honey stays quiet while any of them is open.
 	if is_instance_valid(island) and is_instance_valid(island.honey):
-		island.honey.quip_enabled = not hud.modal_open()
+		# A beat owns the channel while it plays. Her ambient observations used to
+		# be able to cut the Falls argument's last line, which then (correctly)
+		# never counted as heard.
+		var beat := is_instance_valid(island.oddities) and island.oddities.performing()
+		island.honey.quip_enabled = not hud.modal_open() and not beat
 	if progress.ended:
 		_animate_ending(delta)
 	if not explorer.active:

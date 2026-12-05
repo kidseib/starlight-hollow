@@ -440,6 +440,14 @@ func _tick_duet(delta: float) -> void:
 ## argument's last line was cut before the child heard it. The flag must not be
 ## written: the next visit replays the whole thing instead of remembering a
 ## punchline nobody heard.
+## True while the two-hander is still being performed. The island uses this to
+## hold its practice stations' automatic greetings: a lesson that says hello in
+## the middle of the argument cuts the last line and, since 10.8, that means the
+## save correctly refuses to call the argument heard.
+func performing() -> bool:
+	return not duet_queue.is_empty() or duet_hold > 0.0
+
+
 func note_line(id: String) -> void:
 	if duet_hold <= 0.0 or id.begins_with("event-duo-"):
 		return

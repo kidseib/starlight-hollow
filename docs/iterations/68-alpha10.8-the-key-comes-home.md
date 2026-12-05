@@ -99,5 +99,25 @@ The second audit found four things worth fixing, all in this build:
 - **The release note claimed the celebration book wakes at the tree.** It does
   not; the book belongs to Lantern Hollow. The sentence is gone.
 
-The first release job for this milestone failed before creating a tag. Nothing
-was published, and the tag was free for this audited commit.
+The first two release jobs for this milestone failed before creating a tag. The
+cause was the full-campaign QA harness still expecting the Star Tree to wake on
+proximity; it now drives the confession and the turn. **`godot-alpha.10.8` is
+published from `1b15127`** (green run, 2026-12-05T02:23Z), tag immutable.
+
+## After publication
+
+Two defects found while auditing the published tree are fixed on the way to
+10.9, not retagged into 10.8:
+
+- Honey's ambient quips could cut the Falls two-hander's last line. While
+  `IslandOddities.performing()` is true, the practice stations' greetings, her
+  hints and her quips all hold their tongues, so the line that makes the save
+  call the argument heard is never half-heard.
+- She could stay parked at the offered key for the rest of the session. She now
+  goes with the child if they walk more than 12 m away.
+
+`qa_hollow_capture` waits for the save to record the argument rather than for a
+fixed number of frames, and prints the beat's state if it ever does not. The
+Windows CI job now also runs `finale_smoke`, `honey_personality_smoke`,
+`mystery_trail_smoke` and `story_flags_smoke`, so the finale's own gate can no
+longer be skipped by a green run.

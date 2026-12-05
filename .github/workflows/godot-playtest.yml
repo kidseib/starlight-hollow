@@ -129,6 +129,10 @@ jobs:
           "$engine" --headless --path godot --audio-driver Dummy --script res://tests/progression_smoke.gd
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/adventure_smoke.gd
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/quest_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/finale_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/honey_personality_smoke.gd
+          "$engine" --headless --path godot --script res://tests/mystery_trail_smoke.gd
+          "$engine" --headless --path godot --script res://tests/story_flags_smoke.gd
           "$engine" --headless --fixed-fps 60 --path godot --script res://tests/quest_campaign_smoke.gd
           "$engine" --headless --fixed-fps 60 --audio-driver Dummy --path godot --script res://tools/qa/qa_complete_campaign.gd
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/hub_lifecycle_smoke.gd

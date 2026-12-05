@@ -2,14 +2,20 @@
 
 Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
 
-> **Alpha 10.8 checkpoint (5 December 2026).** The mystery now ends at the Star
-> Tree: Honey brings the key, you turn it, the tree wakes. The hollow's floating
-> key is gone and `star_finale.gd` owns the scene. Admiral Pinch and Wick have
-> postgame lines, the Admiral also gets the returned boot as geometry, and Honey
-> has an `after` ambient bank. `tests/finale_smoke.gd` is the new gate (rule,
-> staging, earshot, argument-flag timing, clip presence). 132 baked lines. Still
-> no human listening, controller, touch or child pass. Next roadmap: education
-> rework, then per-island lighting, then draw calls.
+> **Alpha 10.8 published (5 December 2026, tag `1b15127`).** The mystery now
+> ends at the Star Tree: Honey brings the key, you turn it, the tree wakes. The
+> hollow's floating key is gone and `star_finale.gd` owns the scene. Admiral
+> Pinch and Wick have postgame lines, the Admiral also gets the returned boot as
+> geometry, and Honey has an `after` ambient bank. All five oddities answer the
+> ending once per visit. `tests/finale_smoke.gd` is the new gate (rule, staging,
+> earshot, argument-flag timing, clip presence) and the Windows CI job now runs
+> it. 136 baked lines. Still no human listening, controller, touch or child pass.
+>
+> Two post-publication fixes are in the tree on the way to 10.9: a beat owns the
+> audio channel while it plays (stations, hints and quips hold, so the Falls
+> argument's last line cannot be cut), and Honey leaves the offered key if the
+> child walks away. Next roadmap: education rework, then per-island lighting,
+> then draw calls.
 
 > **Alpha 10 on-hardware pass (4 December 2026).** Development now runs on the
 > owner's Windows machine with a real GPU. Portable Godot 4.7.2, the Windows
