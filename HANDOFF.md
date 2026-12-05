@@ -4,8 +4,30 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.3 released (5 December 2026, annotated tag `godot-alpha.11.3`,
-> tag object `df94d11`, at code `00a640e`).** Letterleaf Grove's
+> **Alpha 11.3 second slice shipped (5 December 2026, code `dba9771`, no new
+> tag).** Tallybrook Falls now has an authored **11-mesh mill wheel** behind the
+> counting-wheel stand: braced oak frame, twelve buckets, iron tyres, brass hub,
+> lantern and a rotor that turns only after the repair, holding its angle under
+> reduced motion. Collision covers the plinth, both piers and a thin wheel disc;
+> the quay route stays open. A dusk/night **Last Drop** at `(3.0, 0.212, 13.2)`
+> is walked into through the ordinary proximity path, captions and voices
+> `secret-falls-lastdrop`, takes the Codex to **20** and survives a reload. All
+> six landmark kinds moved to `landmark_art.gd`'s `KINDS` registry; the runtime
+> now only places, targets the wonder and switches the beacon. The wheel GLB is
+> 11 material-merged meshes (7 static, 4 rotor), **1,624,508 bytes**, SHA-256
+> `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`, from
+> `godot/tools/build_falls_wheel.py`. The gate on the exact code passed **SUITE
+> PASSED + CAMPAIGN PASSED: 32/0 suite and 103/0 campaign in 573 s** (campaign
+> 351 s, 504 turn / 49 pitch injections; `godot/build/qa/alpha11.3-wheel-gate/`).
+> Native `qa_falls_wheel_capture` passed **22/0 in 36 s**
+> (`godot/build/qa/alpha11.3-wheel6/`); `island_hours` is **138/138** and the
+> voice set is **167**. The tag `godot-alpha.11.3` remains at `00a640e` (first
+> slice); this slice is branch-only. Next: Peaks spire, then the remaining six
+> W-09 props and character idles. No human listening, child-paced, controller,
+> touch or human visual pass was done.
+>
+> **Alpha 11.3 first slice released (5 December 2026, annotated tag
+> `godot-alpha.11.3`, tag object `df94d11`, at code `00a640e`).** Letterleaf Grove's
 > storybook is now a hand-authored Blender landmark: leather boards, gold
 > corner caps, a rounded banded spine, a fanned page block, a ribbon and two
 > loose leaves that breathe in the wind. At night a **Moonribbon** slips out of

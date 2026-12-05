@@ -1,11 +1,11 @@
 # Starlight Hollow — Mission State
 
-**Status: RELEASED — Alpha 11.3 “The Storybook Wakes” is tagged `godot-alpha.11.3` (annotated tag object `df94d11`) at code `00a640e` on `godot-development`. The Grove storybook is now a hand-authored Blender landmark and a night-only **Moonribbon** slips out of it at the foot of the plinth. The release gate on that exact commit passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 103 campaign checks / 0 failures in 579 s** (`build/qa/alpha11.3-gate3/`), with **504 turn / 49 pitch injections**; the campaign itself took **355 s**. A native capture framed the authored book and walked into the Moonribbon through the ordinary proximity path — **16 checks / 0 failures in 35 s** (`build/qa/alpha11.3-moonribbon6/`), captioned, removed and kept across a reload. `island_hours` is **122/122** and the voice set is **166** clips. `godot-alpha.11.1` remains at `f7dbaf1` (tag object `4664f41`) and `godot-alpha.11.0` at `c4a263e`; neither moved. Human listening, child-paced play, controller, touch and human visual review remain open.**
-Updated: 5 December 2026 · Branch `godot-development` · Code/tag `00a640e` / `godot-alpha.11.3`
-Records: this release-records commit; the delivery message names it because a commit cannot contain its own hash. Tag and gate code is `00a640e`
-Last published tag: `godot-alpha.11.3` at `00a640e`; `godot-alpha.11.2` at `fea35f6` untouched
-Version: `godot-alpha.11.3` (released)
-Current milestone: **11.3 — Faces and Places (in progress; first slice released); 11.4 follows**
+**Status: IN PROGRESS — Alpha 11.3's first slice is tagged `godot-alpha.11.3` (tag object `df94d11`) at `00a640e`; its second slice ships on `godot-development` at code `dba9771`.** Tallybrook Falls now has an authored 11-mesh mill wheel behind the counting-wheel stand and a dusk/night **Last Drop** at its foot. The full gate passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 103 campaign checks / 0 failures in 573 s**, with the campaign itself at **351 s** and **504 turn / 49 pitch injections** (`godot/build/qa/alpha11.3-wheel-gate/`). A native capture framed the wheel by day and night, proved the rotor only turns after the repair and stills under reduced motion, then walked into the Last Drop — **22 checks / 0 failures in 36 s** (`godot/build/qa/alpha11.3-wheel6/`), captioned, removed, ledger at 20 and kept across a reload. `island_hours` is **138/138** and the voice set is **167** clips. No new tag; `godot-alpha.11.3` still points at the first slice. Human listening, child-paced play, controller, touch and human visual review remain open.**
+Updated: 5 December 2026 · Branch `godot-development` · Code `dba9771`
+Records: the records commit that follows `dba9771`; the delivery message names it because a commit cannot contain its own hash.
+Last published tag: `godot-alpha.11.3` at `00a640e` (first slice); no tag moved
+Version: `godot-alpha.11.3` (first slice tagged; branch has the second slice)
+Current milestone: **11.3 — Faces and Places (in progress; two slices shipped); 11.4 follows**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -104,9 +104,9 @@ used as a reason to idle.
 | Shell | Git Bash; POSIX syntax; PowerShell scripts via `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` |
 | Engine | `.toolchain/Godot_v4.7.2-stable_win64_console.exe` → `4.7.2.stable.official.ed1daf0bf` |
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
-| Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` present; not launched this turn |
+| Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` 4.5.3; used this turn for `falls-wheel.glb` |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
-| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); **165 current clips** in the manifest, 767+ `.ogg` files on disk (superseded bakes included) |
+| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); **167 current clips** in the manifest, 772 `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
 | Disk | 245 GB free on C: |
 | Python | No system Python; Blender bundles its own. Do not rely on `python` in Bash |
@@ -222,6 +222,11 @@ assuming success.
 | 5 Dec 2026 | First full 11.3 gate (`build/qa/alpha11.3-gate/`) | **SUITE PASSED (32/0), CAMPAIGN FAILED (1)** — the QA walk stuck 5.0 m short of the Falls wheel after 54 dodges and could not place `falls-paddle-one`; a campaign-only rerun passed that same step, so the route is timing-flaky, not a Grove regression. Reran the gate; not recorded as a pass |
 | 5 Dec 2026 | Full 11.3 release gate on `00a640e` (`build/qa/alpha11.3-gate3/`) | **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 103/0 campaign**, campaign 355 s, gate 579 s, 504 turn / 49 pitch injections; exit 0; `island_hours` 122/0 |
 | 5 Dec 2026 | Alpha 11.3 cycle duration | **1 h 14 min 19 s** from 09:31:45 to records commit `958348b` (tag commit `00a640e` at 1 h 13 min 49 s); one failed campaign gate was diagnosed, the harness was fixed, and the gate reran, not hidden |
+| 5 Dec 2026 | 11.3 second slice — The Mill Turns (`dba9771`) | **IMPLEMENTED** — all landmark art moved to `world/adventure/landmark_art.gd` with a `KINDS` registry; `falls-wheel.glb` is 11 material-merged meshes (7 static, 4 rotor), 1,624,508 bytes, SHA-256 `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`; plinth/pier/disc collision, still-broken/turning/reduced-motion rotor, warm mill lantern and spill; dusk/night `falls-lastdrop` at `(3.0, 0.212, 13.2)`, trophy `droplet`, reward 12, baked `secret-falls-lastdrop`; Codex now 20 |
+| 5 Dec 2026 | `island_hours_smoke` on the second-slice tree (`alpha11.3-wheel-gate/island_hours.log`) | **PASS — 138 checks, 0 failures** (122 + authored-model, 11-mesh measure, collision, still/turning/reduced-motion rotor, dusk/night window, clip, hiding, walk-in, removal, reload, ledger) |
+| 5 Dec 2026 | Native `qa_falls_wheel_capture` (`godot/build/qa/alpha11.3-wheel6/`) | **PASS — 22 checks, 0 failures, 36 s**; clean day/night wheel stills, discoverable Last Drop walked into through proximity, caption, Codex at `1 / 20`, reload; stills inspected, not a human review |
+| 5 Dec 2026 | Full gate on the second-slice tree (`godot/build/qa/alpha11.3-wheel-gate/`) | **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 103/0 campaign**, suite portion 218 s, campaign 351 s, 573 s from first suite log to campaign exit, 504 turn / 49 pitch injections; exit 0. Code is `dba9771` (only records/docs changed after the run) |
+| 5 Dec 2026 | Alpha 11.3 second-slice cycle duration | **37 min** from 10:50:36 to the records commit; no new tag was created |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 
 Prior-turn evidence that may be trusted but not re-verified today:
@@ -240,12 +245,13 @@ release candidate (the preparation log has 206 passing assertions).
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 165 current Kokoro clips (the manifest) as shipped assets; the two 11.2 hour-window finds add `secret-meadow-teacup` and `secret-grove-between-bell`; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s); the seven hour lines and the hourglass hint are new in 11.1.
+- **Voice:** 167 current Kokoro clips (the manifest) as shipped assets; 11.3 adds `secret-grove-moonribbon` and `secret-falls-lastdrop`; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s); the seven hour lines and the hourglass hint are new in 11.1.
 - **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the 8.6 s cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-release/`.
 - **11.1 hour ring — released:** every island has one authored hour and a findable, zappable hourglass just off the arrival path. The seven hours (`dawn`, `green-noon`, `mist`, `golden`, `dusk`, `low-tide`, `night`) change sky, sun, fog, stars, fireflies and lamps together; the choice is saved per island and old saves use their authored hour. The hourglass hint queues behind story speech instead of interrupting it. `OpeningTimeline` is the one owner of the opening schedule and `HUD` exposes only a private caption hold. Tag `godot-alpha.11.1` at `f7dbaf1`; release records commit `138eaf8`; final pointer `ea18357` is docs-only and was not regated.
 - **11.2 Secrets Worth Telling — released:** the Meadow hides the night-only **Moon Kettle** at `(-6.0, -1.27, 18.0)` and its daylight counterpart, the **Sun Teacup**, at `(-3.0, -1.24, 18.6)` (`hours: dawn, green-noon`); Letterleaf Grove adds the **Between Bell** (`hours: dawn, dusk`) with real bell geometry. `HourRules.window()/visible_at()/window_is_valid()` own one-hour and multi-hour windows, so runtime visibility, authoring validation and tests agree. The Codex ledger now counts every authored secret (18) and shows the thirteen shelf keepsakes separately; before `d42baf7` it divided secret discoveries by 13 and could read past its own maximum. Released as annotated tag `godot-alpha.11.2` (tag object `c0bb6c7`) at `fea35f6`: gate **32/0 suite + 103/0 campaign in 449 s**, native three-find capture **34/0 in 46 s**, `island_hours` **110/110**, 165 clips. The campaign does not trigger an hour-gated find, so the capture is their playthrough proof. Human review remains open.
-- **11.3 The Storybook Wakes — released:** Letterleaf Grove's landmark is a hand-authored Blender book (`grove-storybook.glb`, 9 material-merged meshes, 535,800 bytes) with leather boards, gold corner caps, a rounded banded spine, a fanned page block, a ribbon and two loose leaves. The plinth and collision box stay procedural at the old footprint, the five motes still hang in front of the pages, the pages get one warm reading light at night, and reduced-motion stills the leaves. The night-only **Moonribbon** at `(12.3, -0.168, 0.8)` is a new split-tail trophy with a gold ring; walking into it captions `secret-grove-moonribbon`, removes it, raises the Codex treasure total to 19 and the found count by one, and survives a reload. Released as annotated tag `godot-alpha.11.3` (tag object `df94d11`) at `00a640e`: gate **32/0 suite + 103/0 campaign in 579 s** (campaign 355 s), capture **16/0 in 35 s**, `island_hours` **122/122**, 166 clips. Nine of W-09's ten placeholder targets remain.
-- **Tests:** 32 headless scripts in the release gate (`build/qa/alpha11.1-release-gate/`), including `opening_smoke` (53 checks), `island_hours_smoke` (**110 checks on the released 11.2 tree**, including all three hour-window finds, malformed-window rejection and the corrected treasure ledger), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. **`qa_complete_campaign` is a separate native gate, not one of the 32.** It needs a window, real mouse/keyboard and captures, which the headless suite cannot provide; a green suite is not campaign evidence. The proving command is `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/alpha11.1-release-gate -Campaign`; it runs the suite and the native campaign together and exits non-zero if either fails. The tagged gate run is **SUITE PASSED + CAMPAIGN PASSED, 103/0 in 382 s**. The forced-unfocused gate is **103/0 in 374 s with 504 turn / 49 pitch injections**. `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace. The released 11.2 tree (`fea35f6`) is **32/0 suite** with `island_hours` **110/110**; the tag is `godot-alpha.11.2`.
+- **11.3 The Storybook Wakes — released:** Letterleaf Grove's landmark is a hand-authored Blender book (`grove-storybook.glb`, 9 material-merged meshes, 535,800 bytes) with leather boards, gold corner caps, a rounded banded spine, a fanned page block, a ribbon and two loose leaves. The plinth and collision box stay procedural at the old footprint, the five motes still hang in front of the pages, the pages get one warm reading light at night, and reduced-motion stills the leaves. The night-only **Moonribbon** at `(12.3, -0.168, 0.8)` is a new split-tail trophy with a gold ring; walking into it captions `secret-grove-moonribbon`, removes it, raises the Codex treasure total to 19 and the found count by one, and survives a reload. Released as annotated tag `godot-alpha.11.3` (tag object `df94d11`) at `00a640e`: gate **32/0 suite + 103/0 campaign in 579 s** (campaign 355 s), capture **16/0 in 35 s**, `island_hours` **122/122**, 166 clips.
+- **11.3 second slice — The Mill Turns, shipped on branch:** all six landmark kinds now build through `landmark_art.gd`'s `KINDS` registry; the runtime keeps placement, wonder targeting and beacon state. Tallybrook Falls' missing wheel is now `falls-wheel.glb` — 11 material-merged meshes, 1,624,508 bytes — with a braced frame, twelve buckets, iron tyres, brass hub, lantern and a rotor that turns only after the repair and holds under reduced motion. The dusk/night **Last Drop** at `(3.0, 0.212, 13.2)` uses the ordinary proximity path, captions `secret-falls-lastdrop`, takes the Codex to **20** and survives a reload. Code `dba9771`; no new tag. Gate **32/0 suite + 103/0 campaign in 573 s** (campaign 351 s), capture **22/0 in 36 s**, `island_hours` **138/138**, 167 clips. Eight of W-09's ten placeholder targets remain.
+- **Tests:** 32 headless scripts in the release gate, including `opening_smoke` (53 checks), `island_hours_smoke` (**138 checks on the current 11.3 branch**, including both authored landmarks, the mill rotor, all hour-window finds, malformed-window rejection and the corrected treasure ledger), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. **`qa_complete_campaign` is a separate native gate, not one of the 32.** It needs a window, real mouse/keyboard and captures, which the headless suite cannot provide; a green suite is not campaign evidence. The proving command is `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/alpha11.1-release-gate -Campaign`; it runs the suite and the native campaign together and exits non-zero if either fails. The tagged gate run is **SUITE PASSED + CAMPAIGN PASSED, 103/0 in 382 s**. The forced-unfocused gate is **103/0 in 374 s with 504 turn / 49 pitch injections**. `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace. The released 11.2 tree (`fea35f6`) is **32/0 suite** with `island_hours` **110/110**; the tag is `godot-alpha.11.2`.
 - **11.0 design follow-ups are resolved in 11.1:** `OpeningTimeline` owns the line table, cold-open start and derived finish; `IntroCinematic` reads it and contains no `13.4` or `[0.35, 4.8, 9.2]`. `ColdOpen`'s member fallback is neutral. `HUD.force_captions` is gone; the private `hold_captions()`/`release_captions()` methods own the cinematic hold and `cinematic_smoke` covers it.
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
   ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
@@ -289,19 +295,22 @@ release candidate (the preparation log has 206 passing assertions).
 
 ## 7. Roadmap position
 
-**Now:** **11.3 Faces and Places is open and its first slice is released** as
-**`godot-alpha.11.3`** (annotated tag object `df94d11` at `00a640e`).
-The Grove storybook is now an authored Blender landmark and the night-only
-Moonribbon gives it a return reason. The release gate is **32/0 suite plus
-103/0 campaign in 579 s** (campaign 355 s), the native capture is **16/0 in
-35 s** and `island_hours` is **122/122**. `godot-alpha.11.1` remains at
-`f7dbaf1` and `godot-alpha.11.0` at `c4a263e`.
+**Now:** **11.3 Faces and Places is open and two slices are shipped.** The
+first is tagged **`godot-alpha.11.3`** (annotated tag object `df94d11` at
+`00a640e`); the second is on `godot-development` at **`dba9771`** with no new
+tag. The Grove storybook and the Falls mill wheel are both authored Blender
+landmarks, and each has a return reason: the night-only Moonribbon and the
+dusk/night Last Drop. The second slice's gate is **32/0 suite plus 103/0
+campaign in 573 s** (campaign 351 s), its native capture is **22/0 in 36 s**
+and `island_hours` is **138/138**. `godot-alpha.11.1` remains at `f7dbaf1` and
+`godot-alpha.11.0` at `c4a263e`.
 **Next milestone:** continue **11.3 Faces and Places** — replace the next most
-visible procedural props (Falls wheel, Peaks spire, Words stage, Cove
-lighthouse), then give the characters expressive idles. The 11.2 follow-up (one
-return reason per island) and W-04 (Falls/Peaks physical lessons) stay queued.
-The QA harness pocket at the Falls wheel is fixed: the hardened campaign passed
-103/0 in 373 s before the final gate.
+visible procedural props (Peaks spire, Words stage, Cove lighthouse and the
+remaining island repeats), then give the characters expressive idles. Eight of
+W-09's ten placeholder targets remain. The 11.2 follow-up (one return reason per
+island) and W-04 (Falls/Peaks physical lessons) stay queued. The Falls route
+stays clear: the hardened campaign passed 103/0 in 351 s with the new wheel
+collision.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -353,7 +362,13 @@ Take the first item that is not done. Keep this list short and concrete.
    night-only Moonribbon, reading light, leaf flutter, 122/0 `island_hours`, cap-
    ture 16/0 in 35 s and gate 32/0 + 103/0 in 579 s. Nine W-09 props and the
    character-idle pass remain; the QA Falls-wheel pocket is fixed.
-6. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
+6. ~~11.3 second slice — The Mill Turns.~~ **DONE AND SHIPPED** at `dba9771`
+   (no new tag): all landmark art moved into `landmark_art.gd`, authored Falls
+   mill wheel 11 meshes / 1,624,508 bytes, turning rotor and reduced-motion
+   hold, wheel/plinth/pier collision, dusk/night Last Drop with baked line,
+   Codex ledger and reload. `island_hours` 138/0; capture 22/0 in 36 s; gate
+   32/0 + 103/0 in 573 s (campaign 351 s). **Next:** Peaks spire.
+7. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
    festival or the Falls) on the tagged packaged EXE and record the top
    draw-call owners. Do not wait for CI.
 
