@@ -359,13 +359,7 @@ func _pose_face(delta: float) -> void:
 	var look := Vector3.ZERO
 	if is_instance_valid(look_target):
 		var toward := look_target.global_position - global_position
-		# A hidden or mid-teardown creature can briefly carry a zero-scale
-		# basis; inverting it is undefined and prints an engine error. The face
-		# simply keeps its last pose until the transform is valid again.
-		var basis := global_transform.basis
-		if absf(basis.determinant()) < 0.0001:
-			return
-		var local := basis.inverse() * toward
+		var local := global_transform.basis.inverse() * toward
 		look = Vector3(clampf(local.normalized().x, -1.0, 1.0), clampf(local.normalized().y, -1.0, 1.0), 0)
 	face.rotation.y = lerpf(face.rotation.y, look.x * 0.32, minf(1.0, delta * 6.0))
 	face.rotation.x = lerpf(face.rotation.x, -look.y * 0.16, minf(1.0, delta * 6.0))

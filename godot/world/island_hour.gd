@@ -71,7 +71,7 @@ func enter(env: Environment, sun_node: DirectionalLight3D) -> void:
 	environment = env
 	sun = sun_node
 	var saved: String = host.checkpoint.hour_for(zone_id)
-	if catalog.hours.has(saved):
+	if HourRules.is_known(catalog, saved):
 		hour_key = saved
 	apply_hour(hour_key, false)
 
@@ -96,7 +96,7 @@ func tick(delta: float, player: Node3D) -> void:
 
 
 func apply_hour(key: String, announce := true) -> void:
-	if not catalog.hours.has(key):
+	if not HourRules.is_known(catalog, key):
 		return
 	var spec: Dictionary = catalog.hours[key]
 	hour_key = key

@@ -145,7 +145,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	if saved_hours is Dictionary:
 		for zone_id: String in content.zones:
 			var chosen: Variant = saved_hours.get(zone_id)
-			if chosen is String and content.hours.has(chosen):
+			if chosen is String and HourRules.is_known(content, chosen):
 				hours[zone_id] = chosen
 
 
