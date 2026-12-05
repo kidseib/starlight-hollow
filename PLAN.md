@@ -8,11 +8,16 @@ finished. `AGENTS.md` holds the permanent rules for working on the code;
 `docs/BACKLOG.md` holds the itemised work; `docs/QUALITY_AUDIT.md` holds the
 evidence behind every claim here.
 
+> **The active product is the native Godot build on `godot-development`.**
+> `MISSION_STATE.md` and `ROADMAP.md` hold its live phase and Beta 1 roadmap;
+> the web-era milestones and measurements below are retained as the history of
+> the 0.1.5-beta.48 build, not as the current order of work.
+
 ---
 
 ## 1. Mission
 
-**An outstanding first-person adventure that a five-to-seven-year-old chooses to
+**An outstanding first-person adventure that a five-to-ten-year-old chooses to
 play again, where learning is a verb in the world and never a quiz between
 worlds.**
 

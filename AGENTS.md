@@ -1,36 +1,38 @@
 # Starlight Hollow — permanent instructions for agents
 
-Read this first, then `PLAN.md` (where the project is going), `HANDOFF.md` (what
-the last agent left), `docs/BACKLOG.md` (what to do next) and
+Read this first, then `MISSION_STATE.md` (the durable live checkpoint),
+`PLAN.md` (where the game is going), `ROADMAP.md` (the current milestone order),
+`HANDOFF.md` (what the last agent left), `docs/BACKLOG.md` (item detail) and
 `docs/GAME_DESIGN.md` (how the game works). `docs/iterations/` is the history.
 
-**Active native Godot track (Alpha 9):** the owner directive in
-`agent_pack/starlight_agent_pack/MASTER_MISSION.md` supersedes historical
-evaluation notes. Read it in this order: `START_HERE.md`, `MASTER_MISSION.md`,
-`specs/01_ENGINEERING.md`, `specs/02_GAME_DESIGN.md`,
-`specs/03_ART_PIPELINE.md`, `specs/04_TEST_RELEASE.md`,
-`reference/GAME_REFERENCES.md`, `reference/FREE_RESOURCES.md`, then
-`playtest/ISSUES.md`. The pack is authoritative for the complete AA-quality
-game, simplified rendering and Windows-first delivery.
+**Scope.** The product is the native Godot 4.7.2 game on `godot-development`,
+delivered Windows-first. Sections 1–12 below began as the web/Electron track and
+remain the design, honesty and release rules for it; where a command or
+platform detail conflicts, the native-track sections §13–§14 win. The archived
+web build is not the active product.
 
-Then read, in this order: `ALPHA9_PROGRESS.md` (the live checkpoint),
-`docs/ALPHA9.1-REFERENCE.md` (the current owner brief for *The Sleeping Star
-Tree*), `QA_REPORT.md` and `qa-defects.json`. Alpha 8 is closed: its record is
-`docs/archive/ALPHA8_PROGRESS.md` and is history only. The working branch is
-`godot-development`; Windows is the routine player build. Preserve the current
-worktree, commit validated milestones, and never reset or stash useful work
-merely to make a clean tree. See §13 for the permanent production rules.
+**Owner directive.** `agent_pack/starlight_agent_pack/MASTER_MISSION.md` and its
+`specs/` remain the authority for quality, scope and presentation: one complete
+AA-quality adventure, simplified rendering, Windows-first delivery, no failure
+states, everything spoken. Read the pack once per mission, not once per turn.
 
-Alpha 9 runs autonomously. Routine owner playtesting is **not** a gate: the
-autonomous QA pipeline in §13 is. Do not ask for permission already granted, do
-not repeat capability evaluations, and do not stop at a checkpoint boundary —
-9.1 through 9.5 are production checkpoints on one continuous campaign.
+**Mission mode.** Development is continuous and self-directed. `MISSION_STATE.md`
+holds the current phase, HEAD, verified state, roadmap position and next action.
+Read it before touching code and update it at every checkpoint. Do not ask for
+permission already granted, do not repeat capability evaluations, and never stop
+at a milestone, release, audit or context reset. The operating contract is §14.
+
+Alpha 8 and Alpha 9 are closed history (`ALPHA9_PROGRESS.md`,
+`docs/archive/ALPHA8_PROGRESS.md`). The working branch is `godot-development`;
+Windows is the routine player build. Preserve the current worktree, commit
+validated checkpoints, and never reset or stash useful work merely to make a
+clean tree.
 
 ---
 
 ## 1. Mission
 
-An outstanding first-person adventure that a five-to-seven-year-old **chooses to
+An outstanding first-person adventure that a five-to-ten-year-old **chooses to
 play again**, where learning is a verb in the world and never a quiz between
 worlds.
 
@@ -330,11 +332,12 @@ After each meaningful pass:
 - Do not rewrite working systems for tidiness.
 - Do not add dependencies for something the project already does.
 - Do not commit a keystore, a token, or a child's data.
-- Do not publish, force-push or rewrite history without explicit instruction.
+- Do not publish a stable or 1.0 release, force-push or rewrite history without
+  explicit instruction. Prerelease publication is governed by §13–§14.
 - Do not lower `versionCode`; Android will not install the build.
 
 
-## 13. Godot Alpha 9 production mandate
+## 13. Native Godot production mandate (Mission mode)
 
 This section is permanent for the native Godot track. It supplements, and does
 not erase, the existing web-track rules above.
@@ -344,10 +347,11 @@ not erase, the existing web-track rules above.
   current owner directive. Do not repeat obsolete capability evaluations or ask
   for development permission already granted. The pack is committed in this
   repository so a fresh agent can resume without the original ZIP.
-- **Recovery.** `ALPHA9_PROGRESS.md` is the live checkpoint: phase, safe commit,
-  active task, validation, known limits and next command. Update it at every
-  milestone and after any interruption. `docs/archive/ALPHA8_PROGRESS.md` is
-  history only and must not be resumed.
+- **Recovery.** `MISSION_STATE.md` is the live checkpoint: phase, safe commit,
+  active task, validation, known limits and exact next command. Update it at
+  every checkpoint and after any interruption. `ALPHA9_PROGRESS.md` and
+  `docs/archive/ALPHA8_PROGRESS.md` are history; do not resume them as active
+  plans.
 - **Windows first.** Routine player builds are Windows x64. Keep Android, Linux,
   touch, gamepad and cross-platform code intact, but do not spend routine
   development time on secondary exports. Android/Linux CI may be made optional
@@ -367,53 +371,77 @@ not erase, the existing web-track rules above.
   the saved original layer, never a guessed magic value; answer tiles are
   `ZapTarget` layer 2. Cancel stale narration by zone/source and disconnect
   obsolete signals. A hidden object must not keep a trigger or voice alive.
-- **Rendering.** Keep the simple default: no directional shadows, fog, glow or
-  screen adjustment unless an owner-approved test justifies them. Diagnose
-  ground stripes and white highlights by isolating surfaces, textures, mipmaps,
-  normals and duplicate meshes. Art quality comes from authored forms and
-  composition, not advanced effects.
+- **Rendering.** Keep the cheap default: no directional shadow maps, screen-space
+  glow, SSAO or volumetric fog unless a measured ROG Ally Z1 test justifies the
+  cost. Per-island lighting is a roadmap item: authored ambient colour, baked or
+  vertex light, emissive materials, fog cards and time-of-day palettes are
+  allowed, must stay inside the frame budget, and must be captured for review.
+  Diagnose ground stripes and white highlights by isolating surfaces, textures,
+  mipmaps, normals and duplicate meshes. Art quality comes from authored forms
+  and composition, not advanced effects.
 - **Art.** Prefer coherent, appropriately licensed or original GLB assets with
   rounded silhouettes, bevels and intentional scale. Blender headless and
   reproducible build scripts are the production path; a crash is a tooling
   defect to investigate, not a reason to stop art. Record source, version,
   license, credit, hash and modifications. Never ship third-party reference
   imagery as a game asset.
-- **Gameplay.** Complete and improve the existing five island adventures before
-  adding scope. Movement, character behaviour, physical verbs and readable
-  goals come before new effects. No failure, timers, loss, ads, accounts or
-  purchases. Every objective is spoken and pictured.
+- **Gameplay.** Complete and then deepen the existing five island adventures
+  before adding scope. Movement, character behaviour, physical verbs and
+  readable goals come before new effects. An educational beat is a **physical
+  verb in the world** — carry, pour, weigh, stack, build, tune, trace, lure,
+  light, climb — never an answer row beside a decorated sign. Legacy quiz-like
+  stations are replaced, not multiplied. No failure, timers, loss, ads, accounts
+  or purchases. Every objective is spoken and pictured.
 - **Validation.** Focused headless tests while developing; the full smoke suite
   plus a Windows export at meaningful gates. Do not weaken tests. Never claim
   Windows runtime, hardware FPS, child enjoyment or AA quality from headless
   tests or software-rendered screenshots.
-- **Release.** Publish consolidated, meaningful prereleases through the
-  existing version-aware workflow. No force-push, no main merge, no separate
-  public releases for every sub-milestone. Tags are immutable. Windows-only
-  developer previews are pre-authorised; the last Alpha 8 release was
-  `godot-alpha.8.5` (tag `960aa64`). Alpha 9 checkpoints (9.1 … 9.5) may be
-  published as prereleases when their validation gates are green. Do not publish
-  another Alpha 8 build.
+- **Release.** Publish consolidated, meaningful prereleases through
+  `.github/workflows/godot-playtest.yml`. `godot/VERSION` must match
+  `godot-alpha.N` or `godot-alpha.N.N` — that is the whole accepted grammar; a
+  patch like `10.8.1` is impossible. The tag must not already exist, and the
+  version is read from the file at publish time. A push whose commit message
+  contains `[release]`, or a manual dispatch with `publish=true`, publishes; an
+  ordinary push only runs the gates. Release notes come from
+  `godot/releases/<tag>.md`. Tags are immutable and never reused. Windows-only
+  developer previews are pre-authorised when the gates are green. The latest
+  verified publication is `godot-alpha.10.8` at `1b15127`; the next milestone is
+  `godot-alpha.10.9`. No force-push, no main merge.
 
 ### Autonomous QA
 
-Run `godot/tools/qa/run_suite.sh` for the headless suite. Graphical harnesses
-need Xvfb plus an X grabber because engine-side captures go stale under
-llvmpipe:
+The routine machine is Windows with a real GPU. Run the suite through the
+Windows runner, which reads the same script list as Linux CI:
 
 ```bash
-bash godot/tools/qa/qa_run.sh res://tools/qa/qa_visual_tour.gd "$PWD/build/qa/tour"
+powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/<fresh-dir>
 ```
+
+Graphical harnesses run on the desktop with the engine's own capture:
+
+```bash
+powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 \
+  -Out build/qa/tour -Scenario tools/qa/qa_visual_tour.gd
+```
+
+On a Linux container, `godot/tools/qa/run_suite.sh` and `qa_run.sh` with Xvfb
+plus an X grabber remain the equivalent path; engine-side captures go stale
+under llvmpipe there, which is why the Windows machine is preferred for visual
+review.
 
 `QA_REPORT.md` and `qa-defects.json` at the repository root hold the current
 findings. Fix P0 and P1 first, then P2, and retest through the failing path
 before marking anything fixed.
 
-**Alpha 9 gates.** Before calling any checkpoint done, run
-`godot/tools/qa/run_suite.sh`, `tests/quest_campaign_smoke.gd` and
-`godot/tools/qa/run_playthroughs.sh` (scenarios A, B and C), inspect a fresh
-graphical capture of the changed area, and export the Windows build to confirm
-the resource pack boots. A red gate is never reported as green; after a container
-recycle, reinstall the tooling and re-run instead of trusting earlier output.
+**Milestone gates.** Before calling any milestone done, run the full headless
+suite (it includes `qa_complete_campaign.gd`, `finale_smoke`,
+`honey_personality_smoke`, `mystery_trail_smoke` and `story_flags_smoke`),
+inspect a fresh native capture of the changed area, and export the Windows build
+to confirm the resource pack boots. `qa.ps1` reads the suite list from
+`run_suite.sh`, so Windows and CI cannot drift. A red gate is never reported as
+green; after a container recycle or toolchain change, re-run instead of trusting
+earlier output. Use a fresh `-Out` directory per run; reusing one can leave a
+stale log and a false failure.
 
 Two rules learned the hard way (Alpha 8.5):
 
@@ -427,29 +455,83 @@ Two rules learned the hard way (Alpha 8.5):
 ### Current Godot commands
 
 ```bash
-E=/workspace/tools/Godot_v4.7.2-stable_linux.x86_64
-$E --headless --path godot --script res://tests/slice_smoke.gd
-$E --headless --path godot --audio-driver Dummy --script res://tests/hub_lifecycle_smoke.gd
-$E --headless --path godot --fixed-fps 60 --script res://tests/adventure_smoke.gd
+export GODOT="$PWD/.toolchain/Godot_v4.7.2-stable_win64_console.exe"
+
+"$GODOT" --headless --path godot --script res://tests/slice_smoke.gd
+"$GODOT" --headless --path godot --audio-driver Dummy --fixed-fps 60 \
+  --script res://tests/adventure_smoke.gd
+
+# Full suite (fresh output dir every run)
+powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 \
+  -Out build/qa/<fresh-dir>
+
+# Windows export
+powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1
+
+# Native capture at 1920x1080 on the real GPU
+STARLIGHT_QA_GRABBER=0 "$GODOT" --path godot --audio-driver Dummy \
+  --resolution 1920x1080 --script res://tools/qa/qa_hollow_capture.gd -- "$PWD/godot/build/qa/hollow"
+
+# Import new audio or models before a headless test can load them
+"$GODOT" --headless --path godot --editor --quit
 ```
 
 ---
 
-## 14. Session policy (120-minute local limit)
+## 14. Continuous mission contract
 
-Freebuff enforces a hard 120-minute local limit per turn. Record the start time
-when a session begins, then hold to this schedule:
+This replaces the old 120-minute session schedule. There is **no artificial
+stopping point**: a milestone, a release, a green CI run, a finished audit or a
+context reset is a checkpoint, not an ending. After each one, read
+`MISSION_STATE.md` and continue with the next highest-impact unblocked item.
 
-| Minute | What happens |
-|---|---|
-| 0 | Session starts; record the UTC time |
-| 85 | Stop starting major implementation |
-| 105 | Finish targeted QA on what changed |
-| 115 | Commit, push, write the handoff |
-| 115–120 | Reserve; nothing new |
+**Real limits, respected.** A Freebuff turn can end at any moment — wall-clock
+limit, machine sleep, app restart, disconnect. Work is therefore organised so
+that any ending is safe:
 
-Audits are limited to three per session and only run while their findings can
-still change the build. Redundant audits, re-running a passing suite on
-unchanged files, and long graphical soak runs do not belong inside the window.
-If the clock runs out mid-task, leave the work committed in a recoverable state
-rather than half-applied in the working tree.
+- Commit and push a coherent checkpoint every 5–10 minutes of meaningful work.
+- Leave the tree buildable; never end with a half-applied edit.
+- Update `MISSION_STATE.md` with phase, HEAD, what changed, what was verified and
+  the exact next command at every checkpoint.
+- Do not budget a fixed number of minutes or reserve the end of a turn. Do not
+  stop early because the turn has already done "enough".
+
+**Genuine stop conditions.** Stop only for a platform hard limit, exhausted
+authorised resources, an explicit owner interruption, or a blocker with no
+productive alternative. When blocked, pivot to another roadmap item, record the
+blocker, and keep working. Human-dependent items (listening, controller, child,
+physical device) are recorded as open evidence gaps, never used as reasons to
+idle.
+
+**Work selection.** Take the highest player-visible impact that is unblocked,
+in this order: the current milestone's defining feature, then fixes that make it
+coherent, then the next milestone's first slice. Prefer finishing an experience
+the child can feel over starting a second one. If an item needs a human to
+judge it, implement what can be verified and mark the rest.
+
+**Authority.** Independent creative and technical decisions are authorised.
+Prereleases through `.github/workflows/godot-playtest.yml` are pre-authorised
+when the gates in §13 are green. Not authorised: force-push, moving or reusing a
+published tag, stable/1.0 publication, deleting user data, paid services,
+accounts or network dependencies, engine migration, or rewriting working
+systems for tidiness.
+
+**Audits.** At most three independent audit passes per turn, run one at a time,
+and only while their findings can still change the build. Tell each pass what
+changed since the last. Fix what is worth fixing yourself, re-check each fix,
+then run the next pass. Do not audit unchanged code repeatedly, and never let an
+audit substitute for testing.
+
+**Verification.** Focused headless test for every changed system; the full suite,
+a fresh graphical capture and a Windows export at each milestone gate. Never
+weaken a test or skip a gate to publish. Record exactly what ran and what did
+not; headless or software-rendered evidence is never described as human,
+controller, child or hardware validation.
+
+**Parallelism.** Run one heavy job at a time (suite, export, Blender render,
+voice bake). Long jobs go in the background; verify readiness and exit status
+before trusting them, and keep working while CI runs.
+
+**Cadence.** Commit small, push often, publish only consolidated milestones.
+Publishing never ends the mission: after verifying the release, start the next
+milestone.

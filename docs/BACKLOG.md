@@ -3,21 +3,39 @@
 Ordered by what unblocks the most. IDs are stable; reference them in commits and
 iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
 
-## Godot native track — after Alpha 4
+## Mission mode — the road to Beta 1
 
-The native game is the active product. Alpha 4 is a checkpoint; these items
-carry the complete game from a strong first meadow to a finished adventure.
+`MISSION_STATE.md` holds the live phase and next action; `ROADMAP.md` holds the
+milestone order. These are the workstream items behind that order. Sizes are
+rough: S ≤ 1 session, M ≤ 1 milestone, L ≥ 2 milestones.
 
-| ID | Item | Size | Done when |
-|---|---|---|---|
-| G-01 | Movement quality: acceleration, turn response, camera recovery and equal keyboard/mouse/touch/pad feel | M | A child crosses the meadow and returns without fighting the camera; every input path is playable |
-| G-02 | Comprehensive environmental collisions for every authored tree, rock, station, gate, lantern, water edge and island boundary | L | No visible prop is walk-through and no fall leaves the playable island |
-| G-03 | Authored Mossy, Honey and vine character models, materials and idle/turn/react/greet animation | L | Characters read without text at 1280×720 and on a phone; calm motion stops animation |
-| G-04 | Layered island music, transitions, ducking under speech and a human listening pass | M | Music never fights a spoken objective; every sound has a stable authored source |
-| G-05 | **Done in Alpha 6.** Exploration and story pass: one return reason, spoken landmark and story beat per island | L | A child asks to visit the next island |
-| G-06 | Apply the Alpha 4 production standard to every island: title, objective, dressing, save/reload proof, four inputs, calm motion and screenshots | XL | No island is a prototype behind the meadow |
-| G-07 | Windows, Android and child playtest record for the next checkpoint | M | Hardware and child sessions recorded; limitations named honestly |
-| G-08 | Promote a stable Godot build only after the signed playtest record | S | Playtest record signed and release checklist complete |
+| ID | Item | Milestone | Size | Done when |
+|---|---|---|---|---|
+| W-01 | Lesson-verb inventory: classify every lesson in `content.json` by the action it asks for | 10.9 | S | A generated report names every `pick`/`sequence` definition and its proposed physical replacement |
+| W-02 | Convert Meadow and Grove lessons to physical verbs (carry, sort, tune, build) | 10.9 | M | No answer row on the opening path; solved saves stay solved; campaign QA walks the new actions |
+| W-03 | Lesson-verb budget check in the suite | 10.9 | S | The suite fails if quiz-shaped lessons rise above the agreed count; the count only falls |
+| W-04 | Convert the Falls and Peaks lessons that already own a prop | 10.9/11.0 | M | The wheel, sluice, spouts and bridge replace their quiz rows without new art debt |
+| W-05 | The first fifteen minutes: cold open, Honey's scheme, one discovery before the gate | 11.0 | L | A timed fresh-save route reaches the first gate with three discoveries and no reading |
+| W-06 | Per-island hour: ambient palette, fog cards, emissive accents, street-lamp logic | 11.1 | L | Five moods captured; draw calls within +10% of the 10.8 baseline |
+| W-07 | Second-layer secrets and collection ledger | 11.2 | M | Ten new finds reachable by curiosity, each with a spoken discovery and a visible reward |
+| W-08 | Postgame return reasons for every island | 11.2 | M | Three reasons to revisit; none repeat the ending ceremony |
+| W-09 | Placeholder replacement pass: ten most visible props and landmarks in Blender | 11.3 | L | Sources, hashes, licences and credits recorded; captures show the replacements |
+| W-10 | Character relationships and visual comedy | 11.4 | L | Every island has a character beat; Honey's running scheme evolves; two supernatural encounters |
+| W-11 | Loudness and ambience pass | 11.5 | M | Per-clip loudness map; ambience beds; no overlapping lines in a capture audit |
+| W-12 | Input, camera, UI and accessibility pass | 11.6 | L | Four inputs on every core action; remap; caption scale; camera collision; one-switch feasibility |
+| W-13 | Draw-call and memory reduction on the packaged EXE | 11.7 | L | ≤450 mean draw calls; p95 ≤16.6 ms at 1080p; memory measured and bounded |
+| W-14 | Campaign, finale and postgame refinement | 12.0 | L | Three fresh packaged saves, including both endings and an unusual order; save matrix green |
+| W-15 | Beta 1 RC checklist | RC | M | No P0/P1; hardware matrix; offline verification; accessibility; release checklist |
+
+**Every milestone also runs:** the full suite, a native capture of the changed
+area, a Windows export, and one independent audit before publication.
+
+---
+
+## Archived web track
+
+The tables below describe the finished 0.1.5-beta.48 web/Electron build. They are
+history for that product, not the active roadmap.
 
 ## P0 — release blockers (M1–M2)
 

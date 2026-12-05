@@ -1,38 +1,66 @@
 # Roadmap
 
-Ordered by what most helps a five-to-seven-year-old play on their own. Milestones
+Ordered by what most helps a five-to-ten-year-old play on their own. Milestones
 and their acceptance criteria live in `PLAN.md`; item detail in
 `docs/BACKLOG.md`. Updated at the end of every iteration.
 
-## Godot native track — Alpha 9 production
+## Mission mode — the road to Beta 1
 
-Alpha 8 is closed at `godot-alpha.8.5` (tag `960aa64`). The active phase is
-**Alpha 9**, defined by `docs/ALPHA9.1-REFERENCE.md` and tracked in
-`ALPHA9_PROGRESS.md`. The goal is one complete AA-quality adventure, built as
-five connected production checkpoints — not prototypes.
+The product is the native Godot 4.7.2 adventure on `godot-development`,
+Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
+the operating contract. Alpha 8 and Alpha 9 are closed history; Alpha 10.8 (tag
+`1b15127`) is the current published build.
 
-1. **9.1 — The Sleeping Star Tree** (in production). A complete 20–30 minute
-   opening adventure from a fresh save: Sunbeam Meadow → Letterleaf Grove →
-   Meadow, with an authored Honey demonstration, the Mossy rescue, the ordered
-   S-U-N arch, a Grove Guardian, a Star Seed reward, a visible Star Tree
-   restoration and the Falls reveal.
-2. **9.2 — The River of Numbers.** Tallybrook Falls and Pattern Peaks as authored
-   places; the counting wheel becomes part of a place rather than a station in a
-   field. Carries QA-008 (baked falls rim slabs).
-3. **9.3 — Stories and Secrets.** Storysong Glade and Pebblecount Cove: story
-   staging, secrets worth finding, a cove that rewards curiosity.
-4. **9.4 — The Wishing Lights.** The Hollow, the finale and postgame.
-5. **9.5 — Connected campaign validation.** Whole-campaign playthrough with
-   normal input, balancing, accessibility and the final art/audio cohesion pass.
+Development is continuous. A milestone, release or audit is a checkpoint, not an
+ending: after verifying it, take the next highest-impact unblocked item. Every
+milestone ships one defining feature, the coherence fixes it exposes, and one
+quality slice so lighting, audio and performance do not starve. A version ships
+when its feature and gates are done, not on a date.
 
-Standing rules for every checkpoint: Windows-first delivery, portable storage,
-simplified rendering, authored art over post-processing, no failure states, all
-four inputs, and the autonomous QA gates (suite, campaign smoke, playthroughs
-A/B/C, graphical capture, exported-pack boot) as the release gate. Owner
+### Milestones
+
+| # | Milestone | Defining work | Done when |
+|---|---|---|---|
+| **10.9** | Learning by Doing | Replace the first quiz-shaped lessons with physical verbs; make the lesson-verb budget measurable | Meadow and Grove converted; pick count down; suite, campaign QA, native capture and Windows export green |
+| **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | Timed fresh-save route; three discoveries before the gate; spoken-only objectives; capture |
+| **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | Five distinct moods captured; draw calls within +10% of baseline; no framerate regression |
+| **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | Ten new finds; three return reasons; collection ledger; no dead ends |
+| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | Ten most visible placeholders replaced; sources, hashes and credits recorded; captures |
+| **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
+| **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
+| **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
+| **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | ≤450 mean draw calls; p95 ≤16.6 ms at 1080p; memory measured and bounded |
+| **12.0** | The Whole Story | Campaign, mystery, finale and postgame refinement | Three fresh packaged saves (both endings and an unusual order); save matrix; pacing |
+| **Beta 1 RC** | Content complete, fix-only | No P0/P1; hardware matrix; offline verification; accessibility; release checklist |
+| **Beyond** | 1.0 candidate and post-launch content | Owner decision |
+
+### The ten workstreams
+
+| ID | Workstream | Priority | First action |
+|---|---|---|---|
+| W1 | Education as physical play | 1 — 10.9 | Inventory the 37 pick/sequence lessons; convert Meadow and Grove; add the budget test |
+| W2 | First 15 minutes | 2 — 11.0 | Storyboard the cold open; one discovery before the first gate |
+| W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
+| W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
+| W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |
+| W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | Give Honey a running scheme and the others opinions; stage two hauntings |
+| W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |
+| W8 | Movement, camera, targeting, controller, UI, accessibility | 8 — 11.6 | Controller glyphs and remap; camera collision; caption scale |
+| W9 | Performance for the Ally | 9 — 11.7 | Profile the busiest scene; cut draw calls; measure memory |
+| W10 | Campaign, mystery, finale, postgame | 10 — 12.0 | Full-campaign save matrix and pacing; refine both endings and the postgame loop |
+
+Standing rules: Windows-first delivery, portable storage beside the EXE,
+offline play, no failure or loss, all four inputs, every objective spoken and
+pictured, no reading required, and the autonomous gates (full suite, campaign
+smoke, native capture, exported-pack boot) as the release gate. Owner
 playtesting is welcome but is not a dependency.
 
 ## Done
 
+- **Godot Alpha 8.5 → 10.8** (3–5 December 2026): the five-island campaign,
+  both story endings, the Star Tree finale and the persistent postgame, ending
+  at `godot-alpha.10.8` (tag `1b15127`). Detail in `ALPHA9_PROGRESS.md` and
+  `docs/iterations/`; the 10.8 note is `docs/iterations/68-alpha10.8-the-key-comes-home.md`.
 - **Godot Alpha 7** (3 December 2026, `godot-alpha.7`): five optional island
   quests with real pickup, carrying, placement and stepping verbs; six
   hand-built quest props; composed themes for every island; spoken quest

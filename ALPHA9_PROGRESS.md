@@ -1,9 +1,9 @@
-# Starlight Hollow — Alpha 9 progress
+# Starlight Hollow — Alpha 9/10 checkpoint history
 
-**Active phase: Alpha 10 — AA presentation.**
-This file is the authoritative tracker for the native Godot track. Update it at
-every milestone and after any interruption. Alpha 8 is closed; its history is
-archived at `docs/archive/ALPHA8_PROGRESS.md` and must not be resumed.
+> **Live state moved.** `MISSION_STATE.md` is now the authoritative tracker for
+> Mission mode. Keep this file as the detailed Alpha 9–10.8 history; do not
+> resume its "Next action" sections as an active plan. Alpha 8 is closed and
+> archived at `docs/archive/ALPHA8_PROGRESS.md`.
 
 - Brief: `docs/ALPHA9.1-REFERENCE.md` (transcription of
   `docs/reference/Starlight_Hollow_Alpha_9_1_Agent_Reference.docx`)

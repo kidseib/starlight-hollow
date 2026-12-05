@@ -1,6 +1,12 @@
 # Starlight Hollow — agent handoff
 
-Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
+Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
+`MISSION_STATE.md` for the live checkpoint and this file for what the last
+session left.
+
+`ALPHA9_PROGRESS.md` is the Alpha 9/10 checkpoint history and
+`docs/ALPHA9.1-REFERENCE.md` is the original 9.1 brief. This file records what is
+true right now; older notes below describe what was true when they were written.
 
 > **Alpha 10.8 published (5 December 2026, tag `1b15127`).** The mystery now
 > ends at the Star Tree: Honey brings the key, you turn it, the tree wakes. The
@@ -17,6 +23,13 @@ Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
 > child walks away. Next roadmap: education rework, then per-island lighting,
 > then draw calls.
 
+> **Mission mode prepared (5 December 2026).** `MISSION_STATE.md` now carries the
+> durable phase, the Beta 1 roadmap, the next-action queue and the verification
+> ledger. The old 120-minute session schedule in `AGENTS.md` §14 is replaced by a
+> continuous contract: commit every 5–10 minutes, treat every turn end as a safe
+> pause, and never stop at a milestone or release. The tree is clean, the
+> workspace and write access are verified, and the next milestone is 10.9.
+
 > **Alpha 10 on-hardware pass (4 December 2026).** Development now runs on the
 > owner's Windows machine with a real GPU. Portable Godot 4.7.2, the Windows
 > export templates and Blender 4.5.3 are in `.toolchain/` (gitignored); nothing
@@ -28,10 +41,6 @@ Updated: 4 December 2026. Read `AGENTS.md` for the permanent rules, then
 > median, 15.2 ms p95, 743 draw calls, 120 MB video memory. Draw-call count is
 > the next performance item. Still no human, child, gamepad, touch or listening
 > pass. Read further down for the historical Alpha 9 notes.
-`ALPHA9_PROGRESS.md` for the live checkpoint and `docs/ALPHA9.1-REFERENCE.md`
-for the current owner brief. This file records what is true right now; older
-notes below describe what was true when they were written.
-
 > **Current Alpha 10 development checkpoint.** Alpha 9.4 adds the playable
 > Lantern Hollow festival and persistent postgame. Alpha 9.5 connects the
 > campaign and verifies an ordinary-input fresh save through both story
