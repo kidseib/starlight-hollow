@@ -402,15 +402,18 @@ func _tick_duet(delta: float) -> void:
 			var line: Array = duet_queue.pop_front()
 			narrated.emit([String(line[0]), String(line[1]), true])
 			duet_at = _line_length(String(line[0])) + 0.35
+			# The save only records an argument the child actually heard out. A
+			# travel in the middle clears the narrator's queue, so writing the
+			# flag at the first line would lock away the payoff line for good.
+			if duet_queue.is_empty() and save != null and not save.story.has("wick-honey"):
+				save.story["wick-honey"] = true
+				save.write()
 		return
 	if duet_done or pop_count == 0 or not is_instance_valid(player):
 		return
 	if player.global_position.distance_to(duet_spot) > 4.8:
 		return
 	duet_done = true
-	if save != null:
-		save.story["wick-honey"] = true
-		save.write()
 	duet_queue = DUET.duplicate(true)
 	duet_at = 0.0
 	duet_played.emit()

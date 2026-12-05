@@ -106,7 +106,6 @@ func _scenario() -> void:
 			game.explorer.global_position = beside
 			await _frames(24)
 			_check(game.island.oddities.duet_done, "Wick and Honey talk once the boiler has popped")
-			_check(game.progress.story.has("wick-honey"), "the conversation is remembered in the save")
 			# Let the first line actually come round, then frame both of them: a
 			# shot of one character's back with the mill wheel is not evidence of a
 			# conversation.
@@ -117,6 +116,13 @@ func _scenario() -> void:
 			_frame(middle, 5.8, outward)
 			await _frames(8)
 			await _capture("falls-duet")
+			# The save must only remember the argument once the child has heard the
+			# last line, so wait for the queue to run out and then check.
+			for i in 1500:
+				if game.progress.story.has("wick-honey"):
+					break
+				await _frames(1)
+			_check(game.progress.story.has("wick-honey"), "the whole conversation is remembered in the save")
 
 	# The three remaining islands with events, one wide shot each.
 	for zone in ["peaks", "words", "cove"]:

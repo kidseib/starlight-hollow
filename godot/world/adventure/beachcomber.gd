@@ -12,6 +12,9 @@ extends Node3D
 signal spoke(line: Array)
 
 const DATA := "res://world/adventure/honey_lines.json"
+## How close the child must be to the object, and to him, before he reviews it
+## out loud. The cove is wide; a review heard from the spawn point is a bug.
+const REVIEW_RANGE := 14.0
 
 ## [[id, text], ...] for everything that is not tied to a tide object.
 var general: Array = []
@@ -28,7 +31,6 @@ var hat: Node3D
 var light: OmniLight3D
 var time := 0.0
 var player: Node3D
-var was_near := false
 var greeted := false
 var last_tide := -1
 var witness_kind := -1
@@ -167,6 +169,15 @@ func watch(target: Node3D) -> void:
 ## point of him: the cove's joke gets a critic.
 func witness(kind: int, at: Vector3) -> void:
 	last_tide = kind
+	# A verdict on something the child cannot see is a voice from nowhere. If
+	# they are across the cove, he keeps the opinion for whoever zaps him, and
+	# says nothing into their ears from thirty metres away.
+	if not is_instance_valid(player):
+		return
+	if player.global_position.distance_to(at) > REVIEW_RANGE:
+		return
+	if player.global_position.distance_to(global_position) > REVIEW_RANGE:
+		return
 	witness_kind = kind
 	witness_at = 2.3
 	look = at
@@ -215,13 +226,11 @@ func tick(delta: float) -> void:
 		hat.rotation.z = sin(time * 1.35 + 1.0) * 0.05
 	if is_instance_valid(light):
 		light.light_energy = 0.5 + maxf(0.0, sin(time * 2.2)) * 0.08
-	if is_instance_valid(player):
-		var near := player.global_position.distance_to(global_position) < 5.0
-		if near and not was_near and not greeted and not greeting.is_empty():
+	if is_instance_valid(player) and not greeted and not greeting.is_empty():
+		if player.global_position.distance_to(global_position) < 5.0:
 			greeted = true
 			has_look = false
 			_say_from([greeting], false)
-		was_near = near
 
 
 ## Says the first line in `pool` that this visit has not heard. With
