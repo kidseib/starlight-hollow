@@ -14,13 +14,13 @@ Release notes for every build are generated from this file by
 
 ## Unreleased — Alpha 11.1 (in progress)
 
-Code checkpoint: `dc7e3ee` (following `3f0c65a`); campaign gate green, not tagged or released.
+Code checkpoint: `0da9c25` (following `3f0c65a`); campaign gate green, not tagged or released.
 
 - Every island now has a little hourglass. Zap it and the whole island tries a different time of day: dawn, green noon, mist, golden hour, dusk, low tide or night. The sky, sun, fog, stars, fireflies and lamps all change together, and the island remembers the hour you chose.
 - The hourglass gives one gentle hint when you first walk near it, and waits its turn if Honey or the story is already talking.
 - The opening's timing now has one owner and the cinematic captions are held privately, so the story cannot fall out of step with its own clock.
-- The full native campaign now passes end to end: **103 checks, 0 failures, 472 s**, including the hint queue, every optional discovery, all five stars and the postgame lantern.
-- The native QA harness no longer depends on the window being focused: if the mouse is visible, walking turns and look-up pitch use the deterministic yaw/pitch the input would have produced, and count those fallbacks. This fixed the five different campaign stops, which were a look-state defect rather than five colliders.
+- The full native campaign now passes end to end: **103 checks, 0 failures, 400 s**, including the hint queue, every optional discovery, all five stars and the postgame lantern.
+- The native QA harness no longer depends on the window being focused: if the mouse is visible, walking turns and look-up pitch use the deterministic yaw/pitch the input would have produced, and count those fallbacks. The measured mechanism behind the five different stops is this look state, not a fixed collider; the five historical points were not each separately re-instrumented.
 - `island_hours_smoke` now proves that Meadow's spoken hour hint is queued behind existing speech instead of interrupting it, and hour validity has one owner in `HourRules`.
 
 

@@ -4,7 +4,7 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.1 campaign-green, not released (5 December 2026, code `dc7e3ee`,
+> **Alpha 11.1 campaign-green, not released (5 December 2026, code `0da9c25`,
 > following `3f0c65a`).** Every island has an authored hour and a findable
 > hourglass that cycles `dawn → green-noon → mist → golden → dusk → low-tide →
 > night` on a real zap and saves the child's choice. Each hour moves the sky,
@@ -14,16 +14,18 @@ session left.
 > hint-queue assertion passes) and progression **23/23**; `cinematic_smoke` is
 > 17/17. `OpeningTimeline` owns the cinematic/cold-open schedule, and
 > `HUD.force_captions` is replaced by a private caption hold. The final versioned
-> package is **192,915,800 bytes**; two packaged smoke runs report
-> **`godot-alpha.11.1`**, **117.4/117.6 FPS mean / 8.52/8.50 ms mean / 8.33 ms
+> package is **192,915,720 bytes**; two packaged smoke runs report
+> **`godot-alpha.11.1`**, **117.2/117.5 FPS mean / 8.53/8.51 ms mean / 8.33 ms
 > median and p95**, **741/742 mean, 958 max draw calls** (814 is +10% over the
 > 10.8 baseline), and 129.6 MB video memory. The native full campaign on the
-> final code is **PASS — 103 checks, 0 failures, 472 s**
-> (`godot/build/qa/alpha11.1-campaign13/`). The five earlier failures were a
-> native-window look-state defect (visible mouse, ignored yaw/pitch), not a
-> geometry blocker; the QA harness now falls back deterministically when the
-> mouse is not captured. A forced-unfocused diagnostic passed 100/103 and missed
-> only the optional Ferny nook chain; the normal run is green.
+> final code is **PASS — 103 checks, 0 failures, 400 s**
+> (`godot/build/qa/alpha11.1-campaign14/`). The measured mechanism behind the
+> variable stops is the native-window look state (visible mouse, ignored
+> yaw/pitch), not a fixed collider; the QA harness now falls back
+> deterministically when the mouse is not captured. The five historical points
+> were not each separately re-instrumented. A forced-unfocused diagnostic
+> passed 100/103 and missed only the optional Ferny nook chain; the normal run is
+> green.
 > Human/child listening, child-paced play, controller, touch and a human visual
 > review remain unproven. No 11.1 tag or release has been created.
 >

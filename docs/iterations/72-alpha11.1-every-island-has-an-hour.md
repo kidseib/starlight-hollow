@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.1 Every Island Has an Hour — **in progress**
-**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (removes the no-op passable layer; explicit body/ray split and a hint-signal test), `dc7e3ee` (final campaign-green code: deterministic QA yaw/pitch fallback, hint-queue assertion, one-owner hour validity, creature inverse guard)
+**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (removes the no-op passable layer; explicit body/ray split and a hint-signal test), `0da9c25` (final campaign-green code: deterministic QA yaw/pitch fallback, hint-queue assertion, and one-owner hour validity across save, island and tests)
 **Version:** `godot-alpha.11.1`
 **Published:** **not released and not tagged.** Existing tags were not moved; `godot-alpha.11.0` remains at `c4a263e`.
 
@@ -115,7 +115,7 @@ were rewritten to read correctly on every island, and the bake was incremental:
 - `progression_smoke`: **23 checks, 0 failures**, including unknown hour keys
   discarded on load, an old save's authored default, and `set_hour()` rejecting
   an invented hour.
-- Final headless suite (`build/qa/alpha11.1-suite-final5`, code `dc7e3ee`):
+- Final headless suite (`build/qa/alpha11.1-suite-final6`, code `0da9c25`):
   **32 scripts, 0 failures**, including `opening` 53/53, `island_hours`
   **74/74** (the new hint-queue assertion passes) and `progression` 23/23;
   `voice_library` reports **767 files, 578 referenced ids, shortest 1.15 s**.
@@ -129,26 +129,27 @@ were rewritten to read correctly on every island, and the bake was incremental:
   hourglass reads as a glass with amber sand, the three lamps are visible, and
   the night has a fuller star field, moon and fireflies. These are visual
   inspections only, not a child or human playtest.
-- Windows export `build/qa/windows-alpha11.1-final5/StarlightHollow.exe`:
-  **192,915,800 bytes**, version `godot-alpha.11.1`, BUILD.txt 11:27 UTC.
+- Windows export `build/qa/windows-alpha11.1-final6/StarlightHollow.exe`:
+  **192,915,720 bytes**, version `godot-alpha.11.1`, BUILD.txt 11:49 UTC.
 - Packaged smoke (two runs): **exit 0 both**, version `godot-alpha.11.1`.
-  Run A: **117.4 FPS mean / 8.52 ms mean / 8.33 ms median / 8.33 ms p95**,
-  741 mean / 958 max draw calls. Run B: **117.6 FPS mean / 8.50 ms mean /
+  Run A: **117.2 FPS mean / 8.53 ms mean / 8.33 ms median / 8.33 ms p95**,
+  741 mean / 958 max draw calls. Run B: **117.5 FPS mean / 8.51 ms mean /
   8.33 ms median / 8.33 ms p95**, 742 mean / 958 max draw calls. Both 129.6 MB
   video memory at 1920×1010 on the development Radeon. The 10.8 baseline was
   740 mean draw calls; +10% is 814, so 741–742 is inside the envelope. Median
   frame time is 8.33 ms in both runs.
 - Native `qa_complete_campaign` on the final code: **PASS — 103 checks, 0
-  failures, 472 s** (`build/qa/alpha11.1-campaign13/`). It opens the campaign,
+  failures, 400 s** (`build/qa/alpha11.1-campaign14/`). It opens the campaign,
   walks all arches, solves every chapter, finds both optional discoveries,
   reloads every completion and finishes through the postgame lantern.
 - Campaign history: the five pre-fix runs failed at the Words arch (**70/1,
   331 s**), Words `hat` (**64/1, 329 s**), an aborted Grove Star Seed walk, Cove
   `shell-three` (**80/1, 338 s**) and Grove `letter-u` (**16/2, 122 s**). The
-  variation was a harness look-state failure: an unfocused native window leaves
-  the mouse visible, so injected yaw and pitch are ignored and whichever
-  turn-dependent target comes next fails. `WALK_DIAG` measured `mouse=2`,
-  `active=true`, fixed yaw and a 56.6 m gap. Runs after the yaw fallback passed
+  measured mechanism behind the variation is a harness look-state failure: an
+  unfocused native window leaves the mouse visible, so injected yaw and pitch
+  are ignored and whichever turn-dependent target comes next fails. `WALK_DIAG`
+  measured `mouse=2`, `active=true`, fixed yaw and a 56.6 m gap; the five
+  historical points were not each separately re-instrumented. Runs after the yaw fallback passed
   **103/0 in 388 s** and **373 s** with the mouse captured; the forced-unfocused
   diagnostic reached **100/103 in 393 s** with `TURN_FALLBACKS=123` and
   `PITCH_FALLBACKS=32`, missing only the optional Ferny nook chain. The normal
@@ -178,7 +179,7 @@ player's look would produce only while the mouse is not captured, and the same
 for pitch, counting both fallbacks. A forced-unfocused run exercised them
 (`TURN_FALLBACKS=123`, `PITCH_FALLBACKS=32`); its opening passed, and only the
 optional Ferny nook chain still missed. The normal final campaign passed
-**103/0 in 472 s**. The direct measurement establishes the mechanism; the five
+**103/0 in 400 s**. The direct measurement establishes the mechanism; the five
 historical points were not separately re-instrumented. The forced mode is a
 diagnostic, not a replacement gate.
 
@@ -196,7 +197,7 @@ diagnostic, not a replacement gate.
   freed while their basis is singular. No check fails and the suite exits 0, but
   the teardown order remains unresolved engine-cleanliness work. The earlier
   `island_hours` 10-Object leak did not appear in the final log.
-- The final package's two smoke runs are 117.4 and 117.6 FPS mean, with a
+- The final package's two smoke runs are 117.2 and 117.5 FPS mean, with a
   8.33 ms median and p95; median frame time stayed flat.
 - No 11.1 tag, GitHub Release, or stable publication has been created. Version
   `godot-alpha.11.1` is a working prerelease string in the tree, even though the
