@@ -93,7 +93,8 @@ func set_active(value: bool) -> void:
 	active = value
 	blaster.visible = false
 	whisk.visible = value and using_whisk
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode else Input.MOUSE_MODE_VISIBLE
+	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode and not force_visible else Input.MOUSE_MODE_VISIBLE
 	move_finger = -1
 	look_finger = -1
 	zap_finger = -1

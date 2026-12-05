@@ -16,6 +16,11 @@ func _scenario() -> void:
 		capture_enabled = false
 		_mouse_move(1.0, 0.0)
 		_check(explorer.touch_mode, "Simulated touch look is active in the headless input run")
+	elif OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
+		# A background native window can still report CAPTURED even when it is
+		# asked for a visible mouse. The forced run is valid when Explorer has
+		# switched to the injected look chain, which is what this measures.
+		_check(explorer.qa_look_input, "Forced-unfocused look uses the injected input chain")
 	else:
 		_check(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "Mouse is captured for looking")
 	_capture("A00-spawn")

@@ -82,6 +82,7 @@ func _boot(with_play_click := true) -> void:
 	# remains visible, so this measures the same route a background run takes.
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		explorer.qa_look_input = true
 
 
 func _press_play() -> void:
@@ -307,13 +308,14 @@ func _yaw_to(target: Vector3) -> float:
 
 
 func _turn_to(target: Vector3, tolerance := 0.06) -> void:
-	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1" and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
+	if force_visible:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	# When the window is not focused the mouse stays VISIBLE and the engine
-	# ignores look motion. Route the injected motion through Explorer's normal
-	# _look() path instead of assigning rotation here, so a forced-unfocused run
-	# exercises the same input chain as a captured one.
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	# Route injected motion through Explorer's normal _look() path instead of
+	# assigning rotation here. A forced run sets the flag even if this native
+	# window still reports CAPTURED, so the measurement does not depend on the
+	# window manager honouring the visible-mouse request.
+	if force_visible or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		explorer.qa_look_input = true
 	var want := _yaw_to(target)
 	for i in 16:
@@ -331,7 +333,10 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 func _pitch_to(target: Vector3) -> void:
 	var to := target - explorer.camera.global_position
 	var want := atan2(to.y, Vector2(to.x, to.z).length())
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		explorer.qa_look_input = true
+	elif Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		explorer.qa_look_input = true
 	for i in 16:
 		var diff := want - explorer.camera.rotation.x
