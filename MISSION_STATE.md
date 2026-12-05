@@ -1,9 +1,9 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 10.9 feature work is in; release gate and audit in progress.**
+**Status: ACTIVE — 10.9 release candidate; publish, verify, then start 11.0.**
 Updated: 5 December 2026 · Branch `godot-development`
 Prepared from: `624967d` · Last published: `godot-alpha.10.8` at `1b15127`
-Version: `godot-alpha.10.9` on disk; publication is the remaining gate
+Version: `godot-alpha.10.9` (release commit) · Last published: `godot-alpha.10.8` at `1b15127`
 Current milestone: **`godot-alpha.10.9` — Learning by Doing**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
@@ -105,7 +105,7 @@ used as a reason to idle.
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
 | Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` present; not launched this turn |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
-| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 136 current clips in the manifest, 741 `.ogg` files on disk (superseded bakes included) |
+| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 150 current clips in the manifest, 741 `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
 | Disk | 245 GB free on C: |
 | Python | No system Python; Blender bundles its own. Do not rely on `python` in Bash |
@@ -140,7 +140,7 @@ assuming success.
 
 Prior-turn evidence that may be trusted but not re-verified today:
 `godot-alpha.10.8` assets, checksums and clip counts were verified after
-publication; `finale_smoke` 63 checks and the campaign harness passed on the
+publication; `finale_smoke` 63 checks and the campaign harness passed on that
 release candidate (the preparation log has 206 passing assertions).
 
 ---
@@ -158,12 +158,14 @@ release candidate (the preparation log has 206 passing assertions).
   `.ogg` files on disk include superseded content-addressed bakes. A changed
   line is a new clip; a missing clip falls back to a chirp, never to TTS.
 - **Tests:** 31 headless scripts in the suite, including `adventure_smoke`,
-  `lesson_budget`, `physical_lessons`, `qa_complete_campaign` (206 passing
-  assertions in the preparation log), `finale_smoke` (63 checks),
+  `lesson_budget`, `physical_lessons`, `qa_complete_campaign` (103 checks in
+  `build/qa/alpha10.9-campaign6/`), `finale_smoke` (63 checks),
   `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates.
-- **Performance:** packaged EXE measured at 75.6 FPS mean / 13.2 ms median /
-  15.2 ms p95 at 1920×1080, **740 mean draw calls**, 120 MB video memory, on
-  this machine. Main-memory usage is still unmeasured (`MEMORY_STATIC` reports 0).
+- **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
+  ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
+  packaged smoke reports **118.0 FPS mean / 8.35 ms p95, 784 mean draw calls,
+  124 MB video memory** at 1920×1010 on this machine. Main memory is still
+  unmeasured (`MEMORY_STATIC` reports 0).
 - **Physical lessons:** the opening path now teaches by doing. **7 of 29
   station lessons are physical** (`carry`/`step`): both Meadow stops and all
   five Grove stops. No answer row remains in Meadow or Grove. The carry stones
@@ -176,16 +178,15 @@ release candidate (the preparation log has 206 passing assertions).
   verb; `lesson_budget_smoke.gd` holds the count and only allows it to fall.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no packaged-EXE full campaign
-  replay this milestone yet; Windows build not re-exported yet.
+  replay. The Windows build is exported and smoke-tested, not played through.
 
 ---
 
 ## 7. Roadmap position
 
-**Now:** 10.9 implementation complete; release gate, audit and publication in
-progress. **Next three:** close 10.9 (campaign QA, native capture, Windows
-export, audit, version/release) → 11.0 The First Fifteen Minutes → 11.1 Every
-Island Has an Hour.
+**Now:** 10.9 release candidate; the record is reconciled and publication is the
+last step. **Next three:** publish `godot-alpha.10.9` and verify the tag → 11.0
+The First Fifteen Minutes → 11.1 Every Island Has an Hour.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -207,19 +208,18 @@ idle because a milestone finished.
 
 Take the first item that is not done. Keep this list short and concrete.
 
-1. **10.9 gate — finish it now.** Finish `qa_complete_campaign` (campaign5)
-   with its walk assertion, rerun the full suite on the fixed tree, capture the
-   flat rune stones on the native renderer, run the Windows export through
-   `build.ps1` and the packaged smoke, then finish audit passes 2 and 3. After
-   that: `godot/VERSION` → `godot-alpha.10.9`, the release note
-   `godot/releases/godot-alpha.10.9.md`, commit with `[release]`, push, verify
-   the tag and assets. Do not start 11.0 until this is published or the tag is
-   confirmed free after a failed job.
+1. **Publish 10.9.** Commit this reconciled record with `[release]`, push
+   `godot-development`, verify `git ls-remote --tags origin` for
+   `godot-alpha.10.9` and the release assets, then change this file and
+   `HANDOFF.md` from candidate to published. If the job fails before creating a
+   tag, fix forward in a new commit; never move a tag.
 2. **11.0 / W2 — the first fifteen minutes.** A cold open that establishes the
    tree, Honey's scheme and one discovery before the first gate; no reading
    required. Measure a fresh-save route, capture it, and keep every existing
    progression order. Start with the smallest version that makes the first two
-   minutes different: one find, one spoken hint, one reason to look up.
+   minutes different: one find, one spoken hint, one reason to look up. Also
+   reproduce the post-Cove state that forced campaign6's clean re-entry and
+   remove that QA workaround.
 3. **Next lesson slice — Falls and Peaks.** Convert `falls-count`,
    `falls-order`, `falls-sub` with the wheel and sluice, then `peaks-ab`,
    `peaks-aab`, `peaks-memory3` with the song-stones. Lower the budget in the

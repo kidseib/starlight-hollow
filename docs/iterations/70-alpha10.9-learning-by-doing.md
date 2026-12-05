@@ -106,8 +106,13 @@ with the song-stones.
 - Full headless suite, fresh `-Out build/qa/alpha10.9-a`: **31 scripts, 0
   failures**, including the new budget and physical-lesson gates. The suite is
   re-run on the release commit after the review fixes.
-- `qa_complete_campaign`: **102 checks, 0 failures** on the pre-fix tree; the
-  final walk assertion and heading fix are re-run in `build/qa/alpha10.9-campaign5/`.
+- `qa_complete_campaign`: **103 checks, 0 failures** in
+  `build/qa/alpha10.9-campaign6/`, including `The player walks from the meadow
+  arch to the Star Tree`. Campaign5, without the clean meadow re-entry, failed
+  that walk after 46 dodges; the avatar was moving, not frozen, so this is a
+  harness pathing state, not a proven player lock. The scenario now re-enters
+  the meadow first, asserts the walk and only then uses a labelled placement
+  fallback.
 - `adventure_smoke` (full campaign and finale), `quest_smoke` and
   `quest_campaign_smoke`: 0 failures.
 - Native capture of the shape stones, colour stones, carrying, the colour solve,

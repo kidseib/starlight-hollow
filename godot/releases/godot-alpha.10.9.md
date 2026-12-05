@@ -70,8 +70,9 @@ inventory and queued behind the remaining Falls and Peaks station lessons.
   `quest_campaign_smoke`: 0 failures.
 - `qa_complete_campaign`: **103 checks, 0 failures**, including the arrival walk
   to the Star Tree and the key scene after it. The scenario re-enters the meadow
-  first so a stale test-only chapter card cannot make the walk fail; the walk
-  assertion itself is not bypassed.
+  first so a chapter card or queued recording left by the test's forced
+  collection cannot make the walk fail; the walk assertion itself is not
+  bypassed.
 - Native capture of the shape stones, colour stones, carrying, the colour solve
   and the Grove spelling and B lessons.
 - Windows export: `StarlightHollow.exe`, **192,464,704 bytes**, version

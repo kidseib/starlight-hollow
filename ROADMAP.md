@@ -9,7 +9,8 @@ and their acceptance criteria live in this file; item detail is in
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
 the operating contract. Alpha 8 and Alpha 9 are closed history; Alpha 10.8 (tag
-`1b15127`) is the current published build.
+`1b15127`) is the last published build, and Alpha 10.9 is the release candidate
+in this commit.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
@@ -41,7 +42,7 @@ when its feature and gates are done, not on a date.
 
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
-| W1 | Education as physical play | 1 — 10.9 | Inventory the 29 station lessons and 18 staged puzzles; convert Meadow and Grove; add the budget test |
+| W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
 | W2 | First 15 minutes | 2 — 11.0 | Storyboard the cold open; one discovery before the first gate |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
@@ -64,6 +65,15 @@ playtesting is welcome but is not a dependency.
 
 ## Done
 
+- **Godot Alpha 10.9 — Learning by Doing** (5 December 2026,
+  `godot-alpha.10.9`): both Meadow and all five Grove stations teach by carrying
+  a rune stone to a hollow or stepping the stones in order; no answer row is
+  left on the opening path. The shape tutorial's stones are physical, the carry
+  ring cannot auto-deliver, stepping back over a placed letter is neutral, and
+  `docs/education-inventory.md` + `lesson_budget_smoke.gd` hold the remaining
+  quiz count at 22 stations / 14 staged puzzles. Full suite 31/0, campaign 103/0,
+  Windows export and packaged smoke green. Note:
+  `docs/iterations/70-alpha10.9-learning-by-doing.md`.
 - **Godot Alpha 8.5 → 10.8** (3–5 December 2026): the five-island campaign,
   both story endings, the Star Tree finale and the persistent postgame, ending
   at `godot-alpha.10.8` (tag `1b15127`). Detail in `ALPHA9_PROGRESS.md` and
