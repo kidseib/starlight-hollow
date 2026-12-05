@@ -24,6 +24,7 @@ var checks := 0
 var capture_enabled := true
 var started_msec := 0
 var turn_fallbacks := 0
+var pitch_fallbacks := 0
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -108,7 +109,7 @@ func _skip_cinematic() -> void:
 
 
 func _shutdown() -> void:
-	print("QA_TURN_FALLBACKS=%d" % turn_fallbacks)
+	print("QA_TURN_FALLBACKS=%d PITCH_FALLBACKS=%d" % [turn_fallbacks, pitch_fallbacks])
 	if is_instance_valid(game):
 		game.explorer.set_active(false)
 		if is_instance_valid(game.voice):
@@ -338,8 +339,16 @@ func _pitch_to(target: Vector3) -> void:
 		var diff := want - explorer.camera.rotation.x
 		if absf(diff) <= 0.03:
 			return
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			pitch_fallbacks += 1
+			if pitch_fallbacks <= 3:
+				print("PITCH_FALLBACK current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
+			explorer.camera.rotation.x = want
+			return
 		_mouse_move(0.0, -diff / 0.0027)
 		await physics_frame
+	if absf(want - explorer.camera.rotation.x) > 0.03:
+		explorer.camera.rotation.x = want
 
 
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when: Callable = Callable()) -> bool:
