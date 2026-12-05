@@ -14,32 +14,32 @@ const FALLS_WHEEL_MODEL := "res://assets/models/falls-wheel.glb"
 
 const KINDS := {
 	"book": {
-		"builder": "book",
+		"builder": "_book",
 		"target_size": [4.6, 4.6, 4.6],
 		"target_at": [0.0, 2.4, 0.8],
 	},
 	"wheel": {
-		"builder": "wheel",
+		"builder": "_wheel",
 		"target_size": [3.8, 0.7, 0.65],
 		"target_at": [0.0, 2.72, 0.03],
 	},
 	"spire": {
-		"builder": "spire",
+		"builder": "_spire",
 		"target_size": [2.1, 2.6, 0.85],
 		"target_at": [0.0, 2.70, 0.18],
 	},
 	"stage": {
-		"builder": "stage",
+		"builder": "_stage",
 		"target_size": [3.8, 1.0, 0.65],
 		"target_at": [0.0, 3.20, -0.68],
 	},
 	"lighthouse": {
-		"builder": "lighthouse",
+		"builder": "_lighthouse",
 		"target_size": [1.8, 1.9, 0.75],
 		"target_at": [0.0, 3.30, 0.92],
 	},
 	"moon": {
-		"builder": "moon",
+		"builder": "_moon",
 		"target_size": [4.6, 4.6, 4.6],
 		"target_at": [0.0, 2.4, 0.8],
 	},
@@ -69,23 +69,18 @@ static func build(landmark: Node3D, kind: String, accent: Color, cold: Material)
 		"light": null,
 	}
 	var entry: Dictionary = KINDS.get(kind, {})
-	match String(entry.get("builder", "")):
-		"book":
-			_book(landmark, accent, out)
-		"wheel":
-			_wheel(landmark, out)
-		"spire":
-			_spire(landmark)
-		"stage":
-			_stage(landmark, accent)
-		"lighthouse":
-			_lighthouse(landmark, accent, cold, out)
-		"moon":
-			_moon(landmark, accent)
+	var builder := String(entry.get("builder", ""))
+	if builder.is_empty():
+		return out
+	var callable := Callable(load("res://world/adventure/landmark_art.gd"), builder)
+	if not callable.is_valid():
+		push_error("LandmarkArt: unknown builder " + builder)
+		return out
+	callable.call(landmark, accent, cold, out)
 	return out
 
 
-static func _book(landmark: Node3D, accent: Color, out: Dictionary) -> void:
+static func _book(landmark: Node3D, accent: Color, _cold: Material, out: Dictionary) -> void:
 	var glow := Scenery.material(accent, 0.55)
 	var stone := Scenery.material(Color("#b9aa92"))
 	var dark := Scenery.material(Color("#4a3b35"))
@@ -124,7 +119,7 @@ static func _book(landmark: Node3D, accent: Color, out: Dictionary) -> void:
 		mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-static func _wheel(landmark: Node3D, out: Dictionary) -> void:
+static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Dictionary) -> void:
 	var stone := Scenery.material(Color("#b9aa92"))
 	var wood := Scenery.material(Color("#7a5236"))
 	var dark := Scenery.material(Color("#4a3b35"))
@@ -149,10 +144,11 @@ static func _wheel(landmark: Node3D, out: Dictionary) -> void:
 	# player can no longer walk through the mill.
 	_solid(landmark, _box(Vector3(4.7, 0.34, 1.5)), Vector3(0, 0.17, 0.16))
 	for side in [-1.0, 1.0]:
-		_solid(landmark, _box(Vector3(0.72, 3.0, 0.92)), Vector3(side * 1.70, 1.5, 0.0))
-		# The rear gantry legs sit just past the plinth; without these the
-		# visible feeder frame is walk-through from the bank side.
-		_solid(landmark, _box(Vector3(0.30, 2.58, 0.30)), Vector3(side * 1.34, 1.29, 1.08))
+		# Main posts stand behind the wheel (Godot z -1.48); the rear gantry
+		# posts stand on the near bank (z 0.64). Collide with the timber, not
+		# with the empty plinth strip between them.
+		_solid(landmark, _box(Vector3(0.42, 2.96, 0.42)), Vector3(side * 1.70, 1.48, -1.48))
+		_solid(landmark, _box(Vector3(0.30, 2.58, 0.30)), Vector3(side * 1.34, 1.30, 0.64))
 	_solid(landmark, _box(Vector3(2.36, 2.74, 0.56)), Vector3(0, 1.44, 0.05))
 	# The flume carries water downstream only after the repair. These stay
 	# procedural because the runtime toggles the whole group with the quest.
@@ -181,7 +177,7 @@ static func _wheel(landmark: Node3D, out: Dictionary) -> void:
 	landmark.add_child(spill)
 
 
-static func _spire(landmark: Node3D) -> void:
+static func _spire(landmark: Node3D, _accent: Color, _cold: Material, _out: Dictionary) -> void:
 	var gold := Scenery.material(Color("#ffd36e"), 0.55)
 	var stone := Scenery.material(Color("#b9aa92"))
 	var dark := Scenery.material(Color("#4a3b35"))
@@ -210,7 +206,7 @@ static func _spire(landmark: Node3D) -> void:
 		Scenery.orb(landmark, 0.10, Vector3(x, y - 0.63 - i * 0.06, 0), gold)
 
 
-static func _stage(landmark: Node3D, accent: Color) -> void:
+static func _stage(landmark: Node3D, accent: Color, _cold: Material, _out: Dictionary) -> void:
 	var glow := Scenery.material(accent, 0.55)
 	var stone := Scenery.material(Color("#b9aa92"))
 	var dark := Scenery.material(Color("#4a3b35"))
@@ -278,7 +274,7 @@ static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Mat
 	out["light"] = light
 
 
-static func _moon(landmark: Node3D, accent: Color) -> void:
+static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Dictionary) -> void:
 	var glow := Scenery.material(accent, 0.55)
 	var stone := Scenery.material(Color("#b9aa92"))
 	_solid(landmark, _cylinder(1.55, 0.5), Vector3(0, 0.25, 0))

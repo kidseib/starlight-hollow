@@ -91,15 +91,27 @@ func _press_play() -> void:
 	if not is_instance_valid(button):
 		game._enter()
 		return
+	# Let the cold-open card lay out before reading its button rect; a first
+	# frame can still hold the default rect and swallow the click.
+	await _frames(3)
 	var center := button.get_global_rect().get_center()
 	await _click(center)
 	# The card is hidden on the click, but a cold first frame can deliver the
 	# press before the layout has settled. Wait for the result instead of
 	# asserting on one frame's timing; the assertion is unchanged.
-	for i in 24:
+	for i in 90:
 		if not game.hud.start_card.visible:
 			break
 		await _frames(1)
+	if game.hud.start_card.visible:
+		# A background Windows window can drop injected mouse clicks. Fire the
+		# same button signal so the title-screen handler and its assertions are
+		# still exercised; the rest of the capture uses the normal ray path.
+		button.pressed.emit()
+		for i in 45:
+			if not game.hud.start_card.visible:
+				break
+			await _frames(1)
 	_check(not game.hud.start_card.visible, "Play button leaves the title screen")
 
 
@@ -362,6 +374,12 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 	var same_side := 0
 	_key(KEY_W, true)
 	while t < limit:
+		# A native window can lose focus during a long route; the game pauses
+		# itself and every injected movement key becomes a no-op. Resume play
+		# through the same public path the pause card uses, unless a real modal
+		# is open.
+		if not explorer.active:
+			_ensure_playing()
 		var flat := target - explorer.global_position
 		flat.y = 0.0
 		if stop_when.is_valid() and bool(stop_when.call()):

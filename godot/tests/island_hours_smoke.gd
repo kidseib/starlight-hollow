@@ -231,7 +231,7 @@ func _run() -> void:
 			var wheel_meshes := wheel_model.find_children("*", "MeshInstance3D", true, false).size() if wheel_model else 0
 			_check(wheel_model != null and rotor != null, "The Falls landmark uses the authored mill wheel")
 			_check(wheel_meshes == 11, "The authored wheel is merged to 11 meshes (got %d)" % wheel_meshes)
-			_check(game.island.landmark.find_children("*", "StaticBody3D", true, false).size() >= 4, "The authored wheel has plinth, pier and disc collision")
+			_check(game.island.landmark.find_children("*", "StaticBody3D", true, false).size() >= 6, "The authored wheel has plinth, pier, gantry and disc collision")
 			_check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "The wheel keeps its spoken wonder")
 			if rotor != null and is_instance_valid(game.island.quest):
 				# The mill is still while broken and turns only after the repair.

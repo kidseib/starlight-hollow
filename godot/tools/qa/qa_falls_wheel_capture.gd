@@ -19,7 +19,7 @@ func _scenario() -> void:
 	var wheel_meshes := wheel.find_children("*", "MeshInstance3D", true, false).size() if wheel else 0
 	_check(wheel != null and rotor != null, "The Falls landmark is the authored mill wheel")
 	_check(wheel_meshes == 11, "The authored wheel is merged to 11 meshes (got %d)" % wheel_meshes)
-	_check(landmark.find_children("*", "StaticBody3D", true, false).size() >= 4, "The wheel has plinth, pier and disc collision")
+	_check(landmark.find_children("*", "StaticBody3D", true, false).size() >= 6, "The wheel has plinth, pier, gantry and disc collision")
 
 	var wheel_spec := _secret("falls", "falls-lastdrop")
 	var drop_line: Array = wheel_spec.get("found", [])
@@ -29,15 +29,34 @@ func _scenario() -> void:
 	var drop := game.island.secrets.get("falls-lastdrop") as Node3D
 	_check(drop != null, "The Last Drop exists before it is found")
 
-	# The mill is still while broken; then the quest's own finish path repairs it.
-	# The axle check catches a rotor whose parent origin is not the wheel centre.
+	# The mill is still while broken, then the child repairs the counting wheel
+	# through the ordinary interaction ray. The axle check catches a rotor whose
+	# parent origin is not the wheel centre.
 	if rotor != null and is_instance_valid(game.island.quest):
 		explorer.reduced_motion = false
 		var axle := rotor.global_position
 		var angle_before := rotor.rotation.z
 		await _frames(10)
 		_check(is_equal_approx(rotor.rotation.z, angle_before), "The broken mill wheel stays still")
-		game.island.quest._finish(false)
+		_check(not game.island.quest.complete, "The counting wheel starts unrepaired")
+		_check(not game.island.landmark_water.visible, "The mill flume starts dry")
+		await _frame_wheel(landmark, "falls-wheel-broken")
+		var quest: IslandQuest = game.island.quest
+		var wheel_view: Vector3 = quest.target_node.global_position + Vector3(0, 0.4, 5.4)
+		for item: Dictionary in quest.definition.items:
+			if quest.placed.has(item.id):
+				continue
+			var piece: Node3D = quest.item_nodes.get(item.id) as Node3D
+			if piece == null:
+				continue
+			explorer.global_position = piece.global_position + Vector3(0, 0.25, 4.0)
+			await _zap_at(piece.global_position + Vector3(0, 0.9, 0))
+			_check(quest.carrying == item.id, "The interaction ray collects paddle %s" % item.label)
+			explorer.global_position = wheel_view
+			await _zap_at(quest.target_zap.global_position)
+			_check(quest.placed.has(item.id), "The counting wheel accepts paddle %s" % item.label)
+		_check(quest.complete, "The counting wheel is repaired through normal interaction")
+		_check(game.island.landmark_water.visible, "The repaired mill fills its flume")
 		await _frames(12)
 		_check(not is_equal_approx(rotor.rotation.z, angle_before), "The repaired mill wheel turns")
 		_check(rotor.global_position.distance_to(axle) < 0.001, "The wheel turns about its axle")
@@ -67,6 +86,9 @@ func _scenario() -> void:
 	var treasures_before := int(game.progress.treasure_totals().found)
 	var found: bool = await _walk_into("falls-lastdrop", drop_line)
 	_check(found, "Walking into the Last Drop records the discovery")
+	await _frames(2)
+	var drop_clip := game.catalog.clip(str(drop_line[0])) as AudioStream
+	_check(drop_clip != null and game.voice.stream == drop_clip and game.voice.playing, "The Last Drop line is playing on the voice channel")
 	_check(not game.island.secrets.has("falls-lastdrop"), "The found Last Drop leaves the world")
 	await _frames(8)
 	_check(not is_instance_valid(drop) or not drop.is_visible_in_tree(), "The found Last Drop leaves the camera")
