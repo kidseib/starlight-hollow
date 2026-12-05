@@ -179,6 +179,49 @@ func _run() -> void:
 			_check(bell_reload.discoveries.has("grove-between-bell"), "A reload keeps the Between Bell discovery")
 			hour.apply_hour(saved_hour, false)
 			await _frames(2)
+			# Alpha 11.3: the authored storybook landmark and its night-only
+			# Moonribbon. The model is replaced by a fallback slab if the GLB
+			# fails to import, so check the authored node by name.
+			var book_model := game.island.landmark.find_child("GroveStorybook", true, false) as Node3D
+			var book_leaf := book_model.find_child("PageLeft", true, false) as Node3D if book_model else null
+			_check(book_model != null and book_leaf != null, "The Grove landmark uses the authored storybook model")
+			# This test turns reduced motion on at boot to keep particles quiet, so
+			# turn it off for the live flutter proof and restore it afterwards.
+			explorer.reduced_motion = false
+			await _frames(3)
+			var leaf_before := book_leaf.rotation.z if book_leaf else 0.0
+			await _frames(14)
+			_check(book_leaf != null and absf(book_leaf.rotation.z - leaf_before) > 0.001, "The storybook leaf flutters")
+			explorer.reduced_motion = true
+			await _frames(3)
+			var still_a := book_leaf.rotation.z if book_leaf else 0.0
+			await _frames(20)
+			_check(book_leaf != null and is_equal_approx(book_leaf.rotation.z, still_a), "Reduced motion stills the storybook leaf")
+			explorer.reduced_motion = true
+			var ribbon := game.island.secrets.get("grove-moonribbon") as Node3D
+			var ribbon_spec: Dictionary = game.island.secret_specs.get("grove-moonribbon", {})
+			var ribbon_hours := HourRules.window(ribbon_spec)
+			var ribbon_line: Array = ribbon_spec.get("found", [])
+			_check(ribbon_hours.size() == 1 and ribbon_hours.has("night"), "The Moonribbon is authored for night")
+			_check(ribbon_line.size() >= 2 and game.catalog.clip(str(ribbon_line[0])) != null, "The Moonribbon line has a shipped recording")
+			_check(ribbon != null, "The Moonribbon exists before it is found")
+			hour.apply_hour("dusk", false)
+			await _frames(2)
+			_check(ribbon != null and not ribbon.visible, "The Moonribbon is hidden at dusk")
+			hour.apply_hour("night", false)
+			await _frames(2)
+			_check(ribbon != null and ribbon.visible, "The Moonribbon appears at night")
+			var treasures_before := int(game.progress.treasure_totals().found)
+			if ribbon != null:
+				explorer.global_position = ribbon.global_position
+				await _frames(3)
+			_check(game.progress.discoveries.has("grove-moonribbon"), "Reaching the Moonribbon records the discovery")
+			_check(not game.island.secrets.has("grove-moonribbon"), "The found Moonribbon leaves the world")
+			var ribbon_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(ribbon_reload.discoveries.has("grove-moonribbon"), "A reload keeps the Moonribbon discovery")
+			_check(int(game.progress.treasure_totals().found) == treasures_before + 1, "The Moonribbon increments the treasure ledger")
+			hour.apply_hour(saved_hour, false)
+			await _frames(2)
 		var before := hour.hour_key
 		var line: Array = game.catalog.hours[before].get("line", [])
 		_check(line.size() >= 2 and game.catalog.clip(str(line[0])) != null, zone + " hour line has a shipped recording")

@@ -1484,7 +1484,16 @@
       "pool": "secret",
       "ms": 5200,
       "bytes": 41026
+    },
+    "secret-grove-moonribbon": {
+      "hash": "42f2e0e7aae9",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book.",
+      "pool": "secret",
+      "ms": 6275,
+      "bytes": 49707
     }
   },
-  "updated": "2026-12-05T16:42:40.249Z"
+  "updated": "2026-12-05T17:47:06.897Z"
 }

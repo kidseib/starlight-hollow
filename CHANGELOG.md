@@ -12,6 +12,17 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Godot Alpha 11.3 — 5 December 2026
+
+**The Storybook Wakes.** Tag `godot-alpha.11.3`.
+
+- Letterleaf Grove's storybook is now a hand-authored landmark: dark green leather boards with gold corners, a fanned page block, a rounded spine with gold bands, a ribbon, and leaves that breathe in the wind.
+- At night a **Moonribbon** slips out of the book and waits at the foot of the plinth. Walk into it, hear Honey's line, and the Codex treasure count goes up; it stays found after a reload.
+- A soft reading light in front of the pages so the book reads at night without brightening the whole island.
+- One new spoken line brings the voice set to 166.
+- Verified on the tagged tree: the full suite is 32/0 and the complete native campaign is 103/0 in 355 s (579 s including the suite); `island_hours` is 122/0 and the native Moonribbon capture is 16/0 in 35 s.
+
+
 ## Godot Alpha 11.2 — 5 December 2026
 
 **Secrets Worth Telling.** Tag `godot-alpha.11.2`.

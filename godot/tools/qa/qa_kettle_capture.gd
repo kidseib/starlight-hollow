@@ -111,37 +111,3 @@ func _secret(zone: String, id: String) -> Dictionary:
 		if candidate.id == id:
 			return candidate
 	return {}
-
-
-## Stand outside the 1.85 m radius, aim the player camera, and take a still.
-func _frame_and_capture(treasure: Node3D, name: String) -> void:
-	var at := treasure.global_position
-	var approach := Vector3(at.x, game.island._ground_at(at.x, at.z + 3.1) + 0.08, at.z + 3.1)
-	explorer.global_position = approach
-	explorer.camera.make_current()
-	_aim_at(at + Vector3(0, 0.22, 0))
-	await _frames(3)
-	await _capture(name)
-
-
-## Walk forward until the save records the discovery; returns whether it did.
-func _walk_into(id: String, line: Array) -> bool:
-	_key(KEY_W, true)
-	var found := false
-	for i in 180:
-		await physics_frame
-		if game.progress.discoveries.has(id):
-			found = true
-			break
-	_key(KEY_W, false)
-	await _frames(3)
-	if found and line.size() >= 2:
-		_check(game.hud.caption.text == str(line[1]), "The %s line replaces the queued speech" % id)
-	return found
-
-
-func _wait_for_caption_clear() -> void:
-	for i in 600:
-		await process_frame
-		if not game.hud.caption_card.visible:
-			return

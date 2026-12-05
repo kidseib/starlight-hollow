@@ -17,6 +17,7 @@ const WishingLights = preload("res://world/adventure/wishing_lights.gd")
 const RegionalEnding = preload("res://world/adventure/regional_ending.gd")
 const FallsSluice = preload("res://world/adventure/falls_sluice.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
+const STORYBOOK_MODEL := "res://assets/models/grove-storybook.glb"
 ## Collision layer reserved for walkable terrain, used by the trail builder.
 const TERRAIN_LAYER := 4
 
@@ -53,6 +54,7 @@ var landmark: Node3D
 var landmark_beam: MeshInstance3D
 var landmark_water: Node3D
 var landmark_target: ZapTarget
+var storybook_leaves: Array[Node3D] = []
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
 var return_lantern: Node3D
@@ -558,23 +560,36 @@ func _add_landmark() -> void:
 	var dark := Scenery.material(Color("#4a3b35"))
 	match String(spec.kind):
 		"book":
+			# The book itself is a hand-authored GLB (Alpha 11.3): beveled
+			# leather boards, a rounded spine with raised gold bands and a
+			# fanned page block. The plinth, collision and floating motes stay
+			# procedural so the existing footprint and ZapTarget still fit.
 			_solid(landmark, _cylinder(2.2, 0.35), Vector3(0, 0.18, 0))
 			Scenery.box(landmark, Vector3(4.6, 0.30, 2.1), Vector3(0, 0.43, 0), dark)
 			Scenery.box(landmark, Vector3(4.3, 0.14, 1.9), Vector3(0, 0.61, 0), stone)
-			for side in [-1.0, 1.0]:
-				var cover := Scenery.box(landmark, Vector3(2.18, 2.78, 0.14), Vector3(1.06 * side, 1.82, -0.12), dark)
-				cover.rotation.y = 0.16 * side
-				var page := Scenery.box(landmark, Vector3(2.00, 2.60, 0.16), Vector3(1.02 * side, 1.82, 0.0), paper)
-				page.rotation.y = 0.16 * side
-				for row in 3:
-					var line := Scenery.box(landmark, Vector3(1.58, 0.030, 0.030), Vector3(1.02 * side, 1.20 + row * 0.52, 0.10), dark)
-					line.rotation.y = 0.16 * side
+			var book := _storybook_model()
+			if book:
+				book.name = "GroveStorybook"
+				landmark.add_child(book)
+				for leaf_name in ["PageLeft", "PageRight"]:
+					var leaf := book.find_child(leaf_name, true, false) as Node3D
+					if leaf:
+						leaf.set_meta("rest_z", leaf.rotation.z)
+						storybook_leaves.append(leaf)
+			else:
+				Scenery.box(landmark, Vector3(4.2, 2.7, 1.7), Vector3(0, 1.9, 0), dark)
 			_solid(landmark, _box(Vector3(4.3, 2.9, 1.9)), Vector3(0, 1.5, 0))
-			Scenery.box(landmark, Vector3(0.20, 2.82, 0.28), Vector3(0, 1.82, 0), dark)
-			Scenery.box(landmark, Vector3(0.16, 0.62, 0.04), Vector3(0.36, 1.10, 0.14), gold)
-			Scenery.orb(landmark, 0.16, Vector3(-1.12, 2.88, 0.14), gold)
+			# A warm reading light in front of the pages. At night the book was
+			# a violet silhouette; the authored boards and page lines need one
+			# soft source to read from the path, not a brighter global night.
+			var reading := OmniLight3D.new()
+			reading.light_color = Color("#ffd9a6")
+			reading.light_energy = 1.15
+			reading.omni_range = 7.5
+			reading.position = Vector3(0, 2.3, 2.4)
+			landmark.add_child(reading)
 			for i in 5:
-				var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.55), glow)
+				var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.72), glow)
 				mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		"wheel":
 			# The wheel is the repair quest in front of this landmark.
@@ -707,6 +722,12 @@ func _tick_landmark(delta: float, reduced_motion: bool) -> void:
 	wonder_cooldown = maxf(0.0, wonder_cooldown - delta)
 	if not is_instance_valid(landmark):
 		return
+	# Loose leaves breathe rather than turn: at the book's scale a whole page
+	# flip reads as a glitch, but a few centimetres of travel reads as wind.
+	for i in storybook_leaves.size():
+		var leaf := storybook_leaves[i]
+		if is_instance_valid(leaf):
+			leaf.rotation.z = float(leaf.get_meta("rest_z", 0.0)) + (0.0 if reduced_motion else sin(time * 1.15 + i * 1.7) * 0.035)
 	if beacon_active:
 		var angle := 1.25 if reduced_motion else 1.25 + time * 0.29
 		landmark_beam.rotation = Vector3(0, angle, 0)
@@ -959,6 +980,19 @@ func _add_discovery(spec: Dictionary) -> void:
 			lantern.scale = Vector3.ONE * 0.36
 		"book":
 			Scenery.box(treasure, Vector3(0.63, 0.16, 0.48), Vector3.ZERO, shiny)
+		"ribbon":
+			# A narrow ribbon with a split tail and a gold ring. The V of the
+			# tail is what reads at collectible size, not the colour alone.
+			var strip := Scenery.box(treasure, Vector3(0.26, 0.72, 0.045), Vector3(0, 0.08, 0), shiny)
+			strip.rotation.z = 0.12
+			var tail_left := Scenery.box(treasure, Vector3(0.19, 0.42, 0.045), Vector3(-0.09, -0.43, 0), shiny)
+			tail_left.rotation.z = 0.32
+			var tail_right := Scenery.box(treasure, Vector3(0.19, 0.42, 0.045), Vector3(0.09, -0.43, 0), shiny)
+			tail_right.rotation.z = -0.32
+			var ring := TorusMesh.new()
+			ring.inner_radius = 0.09
+			ring.outer_radius = 0.14
+			Scenery.place(treasure, ring, Vector3(0, 0.50, 0), Scenery.material(Color("#ffd36e"), 0.6))
 		"lantern", "chime":
 			Scenery.column(treasure, 0.24, 0.49, Vector3.ZERO, shiny, 7)
 		"cup":
@@ -1002,6 +1036,13 @@ func _add_discovery(spec: Dictionary) -> void:
 			Scenery.orb(treasure, 0.31, Vector3.ZERO, shiny).scale = Vector3(1.0, 1.28, 0.91)
 	secrets[spec.id] = treasure
 	secret_specs[spec.id] = spec
+
+
+func _storybook_model() -> Node3D:
+	if not ResourceLoader.exists(STORYBOOK_MODEL):
+		return null
+	var packed := load(STORYBOOK_MODEL) as PackedScene
+	return packed.instantiate() as Node3D if packed else null
 
 
 func _attach_stage(spec: Dictionary) -> void:

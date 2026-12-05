@@ -1550,6 +1550,24 @@
             "A Between Bell! It only rings at dawn and dusk, when the day is changing its mind."
           ],
           "gate": null
+        },
+        {
+          "id": "grove-moonribbon",
+          "at": [
+            12.3,
+            -0.168,
+            0.8
+          ],
+          "color": 15901624,
+          "trophy": "ribbon",
+          "name": "Moonribbon",
+          "reward": 12,
+          "hour": "night",
+          "found": [
+            "secret-grove-moonribbon",
+            "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

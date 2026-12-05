@@ -86,6 +86,10 @@ build without opening the source tree.
 - Alpha 8 adds `mossy_alpha8.glb` and `star_tree_alpha8.glb`, project-authored
   models for the Mossy Puff character and the Star Tree landmark. Their
   reproducible Blender source scripts are in `godot/tools/`.
+- Alpha 11.3 adds `assets/models/grove-storybook.glb`, the authored open
+  storybook landmark for Letterleaf Grove, built with Blender 4.5.3 from
+  `tools/build_grove_storybook.py`. SHA-256
+  `0ba31532c188714b010c9e3eefd50e232b88d902751c6cbae71da0b4a21a26d1`.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
   captured from the project itself and may be redistributed with the release.
 

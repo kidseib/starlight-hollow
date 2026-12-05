@@ -131,7 +131,13 @@ func _walk_arch(id: String) -> bool:
 
 
 func _use_from(point: Vector3, offset: Vector3 = Vector3(0, 0, 3.6)) -> void:
-	await _walk_to(point + offset, 0.9, 40.0)
+	var reached := await _walk_to(point + offset, 0.9, 40.0)
+	if not reached:
+		# Fixed approach points can sit behind a prop cluster. Try the other
+		# three sides before giving up; still the ordinary walk and zap.
+		for alt in [Vector3(3.6, 0, 0), Vector3(-3.6, 0, 0), Vector3(0, 0, 4.8)]:
+			if await _walk_to(point + alt, 1.2, 25.0):
+				break
 	await _aim_and_use(point)
 
 
