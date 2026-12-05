@@ -50,23 +50,15 @@ func _scenario() -> void:
 	var bottle := game.island.secrets.get("cove-bottle") as Node3D
 	_check(bottle != null, "The Tide Mail exists before it is found")
 
-	# The lighthouse's low-tide mood, then the same camera at night: the two
-	# stills show the authored whitewash, coral bands, door, windows and gallery.
-	game.island.hour.apply_hour("low-tide", false)
-	await _frames(6)
-	await _frame_lighthouse("cove-lighthouse-lowtide")
-	game.island.hour.apply_hour("night", false)
-	await _frames(6)
-	await _frame_lighthouse("cove-lighthouse-night")
-
 	game.island.hour.apply_hour("green-noon", false)
 	await _frames(6)
 	_check(bottle != null and not bottle.visible, "The Tide Mail hides outside low tide")
 	game.island.hour.apply_hour("low-tide", false)
 	await _frames(6)
 	_check(bottle != null and bottle.visible, "The Tide Mail appears at low tide")
-	# Continue the same walk from the lighthouse path to the bottle; no staging
-	# teleport. The still is taken from the approach the player actually reached.
+	# The collection happens before any beauty-frame camera staging. Continue
+	# the same walk from the lighthouse path to the bottle; the still is taken
+	# from the approach the player actually reached.
 	var approach := Vector3(bottle.global_position.x, 0.0, bottle.global_position.z + 2.9)
 	var reached := await _walk_to(approach, 0.8, 12.0)
 	_check(reached, "The player walks from the lighthouse path to the Tide Mail")
@@ -78,16 +70,27 @@ func _scenario() -> void:
 	var treasures_before := int(game.progress.treasure_totals().found)
 	var found: bool = await _walk_into("cove-bottle", line)
 	_check(found, "Walking into the Tide Mail records the discovery")
-	await _frames(2)
 	var bottle_clip := game.catalog.clip(str(line[0])) as AudioStream
-	_check(bottle_clip != null and game.voice.stream == bottle_clip and game.voice.playing, "The Tide Mail line is playing on the voice channel")
+	var line_visible := await _wait_for_exact_line(bottle_clip, str(line[1]))
+	_check(line_visible, "The Tide Mail exact line plays and is captioned")
 	_check(not game.island.secrets.has("cove-bottle"), "The found Tide Mail leaves the world")
-	_check(line.size() >= 2 and game.hud.caption_card.visible and game.hud.caption.text == str(line[1]), "The Tide Mail found line is captioned")
 	await _capture_fast("cove-tide-mail-found")
 	await _frames(8)
 	_check(not is_instance_valid(bottle) or not bottle.is_visible_in_tree(), "The found Tide Mail leaves the camera")
 	_check(int(game.progress.treasure_totals().found) == treasures_before + 1, "The Tide Mail increments the treasure ledger")
 	await _wait_for_caption_clear()
+
+	# After the beat is collected, stage only the camera for the lighthouse
+	# stills and the attributable frame sample. This does not alter the route
+	# evidence above.
+	game.island.hour.apply_hour("low-tide", false)
+	await _frames(6)
+	await _frame_lighthouse("cove-lighthouse-lowtide")
+	game.island.hour.apply_hour("night", false)
+	await _frames(6)
+	await _frame_lighthouse("cove-lighthouse-night")
+	game.island.hour.apply_hour("low-tide", false)
+	await _frames(4)
 
 	game._travel("meadow")
 	await _frames(8)
@@ -192,6 +195,16 @@ func _sample_perf(count: int) -> Dictionary:
 		"p95": times[mini(times.size() - 1, int((times.size() - 1) * 0.95))],
 		"frames": times.size(),
 	}
+
+
+## Wait for the exact shipped clip and caption instead of racing the first
+## frame after discovery. Honey's first-find quip can sit ahead in the queue.
+func _wait_for_exact_line(clip: AudioStream, text: String) -> bool:
+	for i in 360:
+		if clip != null and game.voice.stream == clip and game.voice.playing and game.hud.caption_card.visible and game.hud.caption.text == text:
+			return true
+		await process_frame
+	return false
 
 
 func _capture_fast(name: String) -> void:

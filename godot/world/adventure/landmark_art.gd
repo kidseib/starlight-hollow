@@ -99,7 +99,7 @@ static func rotor_rest(kind: String, report := true) -> float:
 ## Apply an authored rotor rest angle, or refuse to configure the rotor at all.
 ## This is the builder guard the focused regression test drives directly; the
 ## default path reports loudly through rotor_rest().
-static func configure_rotor(rotor: Node3D, kind: String, entry: Dictionary, report := true) -> bool:
+static func configure_rotor(rotor: Node3D, entry: Dictionary, report := true) -> bool:
 	if rotor == null:
 		return false
 	var rest_z := float(entry.get("rotor_rest", ROTOR_REST_MISSING))
@@ -110,6 +110,12 @@ static func configure_rotor(rotor: Node3D, kind: String, entry: Dictionary, repo
 	rotor.rotation.z = rest_z
 	rotor.set_meta("rest_z", rest_z)
 	return true
+
+
+## The builder's exposure point: a rotor with no declaration returns null and
+## therefore cannot be animated by the runtime at all.
+static func expose_rotor(rotor: Node3D, entry: Dictionary, report := true) -> Node3D:
+	return rotor if configure_rotor(rotor, entry, report) else null
 
 
 static func target(kind: String) -> Target:
@@ -195,8 +201,7 @@ static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Parts
 		if rotor != null:
 			# Set the authored rest angle explicitly. Reading rotation.z here
 			# would inherit whatever pose the importer happened to choose.
-			if not configure_rotor(rotor, "wheel", KINDS.get("wheel", {})):
-				out.rotor = null
+			out.rotor = expose_rotor(rotor, KINDS.get("wheel", {}))
 	else:
 		# A missing import must not leave an invisible quest backdrop. The
 		# fallback posts follow the same two rows as the authored frame.
