@@ -107,6 +107,7 @@ func _press_play() -> void:
 		# A background Windows window can drop injected mouse clicks. Fire the
 		# same button signal so the title-screen handler and its assertions are
 		# still exercised; the rest of the capture uses the normal ray path.
+		print("QA: Play button signal fallback")
 		button.pressed.emit()
 		for i in 45:
 			if not game.hud.start_card.visible:

@@ -19,7 +19,21 @@ func _scenario() -> void:
 	var wheel_meshes := wheel.find_children("*", "MeshInstance3D", true, false).size() if wheel else 0
 	_check(wheel != null and rotor != null, "The Falls landmark is the authored mill wheel")
 	_check(wheel_meshes == 11, "The authored wheel is merged to 11 meshes (got %d)" % wheel_meshes)
-	_check(landmark.find_children("*", "StaticBody3D", true, false).size() >= 6, "The wheel has plinth, pier, gantry and disc collision")
+	var wheel_bodies := landmark.find_children("*", "StaticBody3D", true, false)
+	_check(wheel_bodies.size() >= 6, "The wheel has plinth, pier, gantry and disc collision")
+	var main_post := false
+	var rear_post := false
+	for body in wheel_bodies:
+		var body3d := body as StaticBody3D
+		if body3d == null:
+			continue
+		var collider := body3d.get_child(0) as CollisionShape3D
+		if collider == null:
+			continue
+		var local_z: float = collider.position.z
+		main_post = main_post or absf(local_z + 1.48) < 0.05
+		rear_post = rear_post or absf(local_z - 0.64) < 0.05
+	_check(main_post and rear_post, "The wheel collides with both authored post rows")
 
 	var wheel_spec := _secret("falls", "falls-lastdrop")
 	var drop_line: Array = wheel_spec.get("found", [])

@@ -131,13 +131,19 @@ static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Dicti
 	if model:
 		model.name = "FallsWheel"
 		landmark.add_child(model)
-		out["rotor"] = model.find_child("WheelRotor", true, false) as Node3D
+		var rotor := model.find_child("WheelRotor", true, false) as Node3D
+		out["rotor"] = rotor
+		if rotor != null:
+			# A future authored rest angle must survive the broken state.
+			rotor.set_meta("rest_z", rotor.rotation.z)
 	else:
-		# A missing import must not leave an invisible quest backdrop.
+		# A missing import must not leave an invisible quest backdrop. The
+		# fallback posts follow the same two rows as the authored frame.
 		Scenery.box(landmark, Vector3(4.7, 0.20, 1.5), Vector3(0, 0.10, 0.16), stone)
 		for side in [-1.0, 1.0]:
 			var x: float = side * 1.70
-			Scenery.column(landmark, 0.19, 2.90, Vector3(x, 1.45, 0.0), wood, 8)
+			Scenery.column(landmark, 0.19, 2.90, Vector3(x, 1.45, -1.48), wood, 8)
+			Scenery.column(landmark, 0.19, 2.58, Vector3(side * 1.34, 1.29, 0.64), wood, 8)
 		Scenery.box(landmark, Vector3(4.2, 0.16, 0.65), Vector3(0, 2.74, 0.05), dark)
 	# Collision follows the visible piers and plinth, plus a thin disc in the
 	# wheel plane. The route to the quay stays open on both sides while the

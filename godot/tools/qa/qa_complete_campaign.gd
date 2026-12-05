@@ -164,6 +164,13 @@ func _fit_items(quest: IslandQuest, whisk := false) -> bool:
 func _falls(quest: IslandQuest) -> bool:
 	if not await _fit_items(quest):
 		return false
+	# The campaign reaches the wheel through the normal route; prove the
+	# authored mill responds, not just the counting-wheel puzzle.
+	var rotor := game.island.landmark_rotor as Node3D
+	var wheel_angle := rotor.rotation.z if rotor != null else 0.0
+	_check(game.island.landmark_water.visible, "The repaired mill fills its flume in the campaign")
+	await _frames(12)
+	_check(rotor != null and not is_equal_approx(rotor.rotation.z, wheel_angle), "The repaired mill wheel turns in the campaign")
 	var sluice = game.island.sluice
 	await _use_from(sluice.target.global_position)
 	_check(sluice.is_open, "The repaired wheel powers the sluice")
