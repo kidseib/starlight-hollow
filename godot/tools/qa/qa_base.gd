@@ -23,6 +23,7 @@ var errors := 0
 var checks := 0
 var capture_enabled := true
 var started_msec := 0
+var turn_fallbacks := 0
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -102,6 +103,7 @@ func _skip_cinematic() -> void:
 
 
 func _shutdown() -> void:
+	print("QA_TURN_FALLBACKS=%d" % turn_fallbacks)
 	if is_instance_valid(game):
 		game.explorer.set_active(false)
 		if is_instance_valid(game.voice):
@@ -309,6 +311,9 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 		# when captured; otherwise set the same yaw a focused player's look would
 		# produce so the route can still be measured.
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			turn_fallbacks += 1
+			if turn_fallbacks <= 3:
+				print("TURN_FALLBACK current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
 			explorer.rotation.y = want
 			return
 		_mouse_move(-diff / 0.0027, 0.0)
