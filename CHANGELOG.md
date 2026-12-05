@@ -14,7 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased — Alpha 11.1 (in progress)
 
-Code checkpoint: `9f23a3e` (following `3f0c65a`); not tagged or released.
+Code checkpoint: `cfb0ccc` (following `3f0c65a`); not tagged or released.
 
 - Every island now has a little hourglass. Zap it and the whole island tries a different time of day: dawn, green noon, mist, golden hour, dusk, low tide or night. The sky, sun, fog, stars, fireflies and lamps all change together, and the island remembers the hour you chose.
 - The hourglass gives one gentle hint when you first walk near it, and waits its turn if Honey or the story is already talking.

@@ -4,24 +4,25 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.1 in progress (5 December 2026, code `9f23a3e`, following
+> **Alpha 11.1 in progress (5 December 2026, code `cfb0ccc`, following
 > `3f0c65a`).** Every island now has an authored hour and a findable hourglass
 > that cycles `dawn → green-noon → mist → golden → dusk → low-tide → night` on a
 > real zap and saves the child's choice. Each hour moves the sky, sun, fog,
 > stars, fireflies and lamps together; the seven default moods are captured in
-> `godot/build/qa/hours-111-final3/` and native `qa_hours` is **30 checks, 0
-> failures, 68 s**. The final headless suite is **32 scripts, 0 failures**, with
-> `opening` **53/53** and `island_hours` **68/68**; `cinematic_smoke` is 17/17.
+> `godot/build/qa/hours-111-final4/` and native `qa_hours` is **30 checks, 0
+> failures, 67 s**. The final headless suite is **32 scripts, 0 failures**, with
+> `opening` **53/53** and `island_hours` **72/72**; `cinematic_smoke` is 17/17.
 > `OpeningTimeline` now owns the cinematic/cold-open schedule, and
 > `HUD.force_captions` is replaced by a private caption hold. The versioned
-> package is **192,915,784 bytes**; two packaged smoke runs report
-> **`godot-alpha.11.1`**, **116.2–117.6 FPS mean / 8.33 ms median / 8.33–9.09
-> ms p95**, **739–741 mean draw calls** (814 is +10% over the 10.8 baseline)
-> and 129.6 MB video memory. The native full campaign is **not green**: one
-> **70/1** run stopped at the Words→Meadow arch, one **64/1** run exposed the
-> solid hourglass target at the Words `hat` page (fixed in `9f23a3e` by making
-> the target passable while keeping it ray-zappable), and a third run was
-> aborted at the Grove Star Seed approach. Those runs are not passes.
+> package is **192,915,656 bytes**; three packaged smoke runs report
+> **`godot-alpha.11.1`**, **109.1–117.3 FPS mean / 8.33 ms median /
+> 8.33–10.61 ms p95**, **726–741 mean draw calls** (814 is +10% over the 10.8
+> baseline), and 129.6 MB video memory; one run was noisy. The native full
+> campaign is **not green**: **70/1** at the Words→Meadow arch, **64/1** at the
+> Words `hat` approach, an aborted Grove Star Seed run, and **80/1** at Cove
+> `shell-three`. The fourth run passed the whole Words chapter including `hat`
+> with the standard layer-2 target, so the hourglass was not the Words blocker.
+> Those runs are not passes; the campaign route remains open.
 > Human/child listening, child-paced play, controller, touch and a human visual
 > review remain unproven. No 11.1 tag or release has been created.
 >
