@@ -394,6 +394,12 @@ func _speak(clip: AudioStream, caption: String) -> void:
 func _record(line: Array) -> void:
 	if line.size() < 2:
 		return
+	# Lines that belong to a conversation carry a third element and wait their
+	# turn instead of ending the sentence already in progress. Everything else
+	# still interrupts, because a deliberate zap should answer immediately.
+	if line.size() > 2 and bool(line[2]) and voice.playing:
+		line_queue.append([str(line[0]), str(line[1])])
+		return
 	NarrationLog.add("queued", str(line[0]), island.id if is_instance_valid(island) else "boot", "signal", str(line[1]).left(56))
 	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]))
 

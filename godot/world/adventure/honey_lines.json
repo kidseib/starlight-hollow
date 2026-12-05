@@ -155,6 +155,20 @@
         { "id": "wick-hint", "text": "If a thing does not work, hit it gently. Then honestly. Then not gently." },
         { "id": "wick-bye", "text": "Off you go! I'll stay here and invent a reason to be proud." }
       ]
+    },
+    "pinch": {
+      "note": "Admiral Pinch, a hermit crab in a brass bucket who reviews whatever the Cove tide drags in. Pompous, literal, entirely sincere. British male voice so he cannot be confused with Wick or Honey.",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "lines": [
+        { "id": "pinch-hello", "text": "Ahoy. I am the Admiral of this bucket. The sea sends me things to judge.", "greet": true },
+        { "id": "pinch-bottle", "text": "A bottle with nothing in it. The sea drank the message. Six out of ten.", "tide": 0 },
+        { "id": "pinch-boot", "text": "One boot. Not a pair. That is how you know it was a good night. Seven out of ten.", "tide": 1 },
+        { "id": "pinch-starfish", "text": "That starfish has a hat and no permit. I have written to the harbour about it.", "tide": 2 },
+        { "id": "pinch-weather", "text": "I have reviewed the whole ocean. It is mostly wet. Two points out of five. I am being generous." },
+        { "id": "pinch-bucket", "text": "Do not tap the bucket. The bucket is my house. Tap the sea instead." },
+        { "id": "pinch-late", "text": "The tide is late. I have written that down. So is the book." }
+      ]
     }
   }
 }

@@ -50,8 +50,6 @@ var quip_at := 18.0
 var quip_enabled := true
 ## A quip waiting for the cooldown of a line already playing to finish, so a
 ## joke can follow the retry help instead of losing a race to it.
-var pending_quip := ""
-var pending_quip_at := 0.0
 ## Queued commentary, in order. One slot dropped the island clue whenever a
 ## story beat was scheduled in the same frame, and the confession could only
 ## ever be one line long.

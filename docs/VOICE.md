@@ -123,6 +123,13 @@ Rules learned the hard way:
 
 - Encode **Vorbis** (`libvorbis -q:a 4`, 48 kHz mono). Godot imports Ogg Vorbis;
   Opus-in-Ogg fails to decode and gets cached as `valid=false`.
+- After baking **new** files, run the importer before any test or capture:
+  `Godot_v4.7.2-stable_win64_console.exe --headless --path godot --import`.
+  A freshly written `.ogg` has no `.import` companion yet, and the runtime
+  answers `No loader found for resource` until it does. The symptom is not a
+  silent line or a failed test: `adventure_smoke` and `honey_personality_smoke`
+  can hang or die when a clip is requested every frame. Import once after the
+  bake, then test.
 - After changing codec, delete the affected `.import` files or the importer will
   keep serving the invalid cache.
 - Clip ids are content-addressed by `sha256(text)`; the runtime derives the same

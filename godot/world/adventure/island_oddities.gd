@@ -7,13 +7,18 @@ extends Node3D
 ## the reaction it did not animate.
 ##
 ## Grove: trees whisper, and a letter refuses to be caught.
-## Falls: Wick's boiler pops its spring at whoever zaps it.
+## Falls: Wick's boiler pops its spring at whoever zaps it, and once he has had
+##        to fix it, Honey and Wick have the argument they have been avoiding.
 ## Peaks: three chime stones answer each other and then something answers back.
 ## Glade: a sign rewrites itself when nobody is reading.
 ## Cove: the tide keeps leaving objects that should not be in an ocean.
 
 signal narrated(line: Array)
 signal contraption_popped
+## A tide object finished sliding ashore. The Admiral reviews it wherever he is.
+signal tide_arrived(kind: int, at: Vector3)
+## The Falls two-hander started; the island makes its characters react.
+signal duet_played
 
 const WHISPERS := [
 	["event-whisper-1", "Psst. The little bee knows more than she says."],
@@ -30,6 +35,16 @@ const TIDES := [
 	["event-cove-tide-2", "One boot. Warm. Facing the sea."],
 	["event-cove-tide-3", "A starfish wearing a tiny hat. It will not explain the hat."],
 ]
+## The one conversation in the game that is not the narrator talking to the
+## child. Wick is literal, Honey deflects, and the last line belongs to the
+## mystery: she has been counting something that does not stay put.
+const DUET := [
+	["event-duo-1", "Your bee keeps counting my rivets. She says it is for science."],
+	["event-duo-2", "It is for me. Rivets stay where you put them."],
+	["event-duo-3", "Everything stays where you bolt it. Stars do not bolt."],
+	["event-duo-4", "No. They do not."],
+	["event-duo-5", "Do not tell the tree I noticed."],
+]
 const SIGN_LINES := [
 	"PLEASE DO NOT FEED THE WORDS.",
 	"THE WORDS ARE FINE. FEED THEM.",
@@ -39,7 +54,6 @@ const SIGN_LINES := [
 
 var zone := ""
 var definition: Dictionary
-var catalog: AdventureContent
 var save: AdventureSave
 var ground: Callable
 var center := Vector3.ZERO
@@ -61,6 +75,10 @@ var gauge: Node3D
 var boiler_light: OmniLight3D
 var pop_cool := 0.0
 var pop_count := 0
+var duet_spot := Vector3.ZERO
+var duet_done := false
+var duet_queue: Array = []
+var duet_at := 0.0
 
 # Peaks
 var chime_stones: Array[Dictionary] = []
@@ -78,12 +96,11 @@ var tide_cool := 6.0
 var tide: Array[Dictionary] = []
 
 
-func build(zone_id: String, data: AdventureContent, progress: AdventureSave, ground_fn: Callable) -> void:
+func build(zone_id: String, progress: AdventureSave, ground_fn: Callable) -> void:
 	zone = zone_id
-	catalog = data
 	save = progress
 	ground = ground_fn
-	definition = data.zones[zone]
+	definition = progress.content.zones[zone]
 	center = AdventureContent.vec(definition.center)
 	match zone:
 		"grove":
@@ -91,6 +108,7 @@ func build(zone_id: String, data: AdventureContent, progress: AdventureSave, gro
 			_build_letter()
 		"falls":
 			_build_contraption()
+			_arm_duet()
 		"peaks":
 			_build_chimes()
 		"words":
@@ -123,6 +141,12 @@ func _spot(offset: Vector3, min_gap: float) -> Vector3:
 
 func watch(target: Node3D) -> void:
 	player = target
+
+
+## A clear place to stand for anything built by the island rather than by this
+## node: same rule as _spot(), one public door.
+func clear_spot(offset: Vector3, min_gap: float) -> Vector3:
+	return _spot(offset, min_gap)
 
 
 ## Where the capture harness should point to see this island's event. Returns
@@ -163,6 +187,7 @@ func tick(delta: float, explorer: Node3D) -> void:
 			_tick_letter(delta)
 		"falls":
 			_tick_contraption(delta)
+			_tick_duet(delta)
 		"peaks":
 			_tick_chimes(delta)
 		"words":
@@ -356,6 +381,44 @@ func _tick_contraption(delta: float) -> void:
 	boiler_light.light_energy = maxf(boiler_light.light_energy, pulse)
 	if is_instance_valid(gauge):
 		gauge.rotation.z = sin(time * 0.9) * 0.22
+
+
+## The argument beside the boiler. It waits until the child has actually made
+## the boiler pop, so the two of them are reacting to something that happened
+## rather than performing at a passing child. One per save.
+func _arm_duet() -> void:
+	duet_done = save != null and save.story.has("wick-honey")
+	var landmark: Node3D = get_parent().get("landmark")
+	var base := landmark.position if is_instance_valid(landmark) else center
+	duet_spot = base + Vector3(0.2, 0, 3.6)
+
+
+func _tick_duet(delta: float) -> void:
+	# Lines are released one at a time, by their own recorded length, so the
+	# exchange keeps its rhythm even if the child zaps something between them.
+	if not duet_queue.is_empty():
+		duet_at -= delta
+		if duet_at <= 0.0:
+			var line: Array = duet_queue.pop_front()
+			narrated.emit([String(line[0]), String(line[1]), true])
+			duet_at = _line_length(String(line[0])) + 0.35
+		return
+	if duet_done or pop_count == 0 or not is_instance_valid(player):
+		return
+	if player.global_position.distance_to(duet_spot) > 4.8:
+		return
+	duet_done = true
+	if save != null:
+		save.story["wick-honey"] = true
+		save.write()
+	duet_queue = DUET.duplicate(true)
+	duet_at = 0.0
+	duet_played.emit()
+
+
+func _line_length(id: String) -> float:
+	var clip: AudioStream = save.content.clip(id) if save != null else null
+	return clip.get_length() if clip != null else 3.4
 
 
 func _pop_boiler() -> void:
@@ -630,6 +693,7 @@ func _spawn_tide() -> void:
 	var tween := create_tween()
 	tween.tween_property(node, "position", at, 2.0).set_trans(Tween.TRANS_SINE)
 	tide.append({"node": node, "life": 26.0, "base_y": at.y, "bob": 0.0})
+	tide_arrived.emit(kind, at)
 
 
 func _drift_out(node: Node3D) -> void:

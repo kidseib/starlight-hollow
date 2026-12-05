@@ -143,6 +143,7 @@ func _ready() -> void:
 	_add_watchers()
 	_add_inventor()
 	_add_oddities()
+	_add_beachcomber()
 	# A save that already earned the key must still see the payoff: it is rebuilt
 	# from the save on every visit, not only on the frame the last star lands.
 	if id == "hollow" and MysteryTrail.key_earned(checkpoint.stars, catalog.star_order):
@@ -271,6 +272,10 @@ func tick(delta: float, explorer: Explorer) -> void:
 		if oddities.player == null:
 			oddities.watch(explorer)
 		oddities.tick(delta, explorer)
+	if is_instance_valid(beachcomber):
+		if beachcomber.player == null:
+			beachcomber.watch(explorer)
+		beachcomber.tick(delta)
 	if is_instance_valid(star_key):
 		key_spin += delta * (2.4 if key_turned else 1.0)
 		star_key.rotation.y = key_spin * 0.9
@@ -359,6 +364,7 @@ const WATCHERS := {
 var watchers: Array[Watcher] = []
 var inventor: FallsInventor
 var oddities: IslandOddities
+var beachcomber: Beachcomber
 var star_key: Node3D
 var key_spin := 0.0
 var key_base_y := 0.0
@@ -375,12 +381,42 @@ func _add_oddities() -> void:
 	oddities = IslandOddities.new()
 	oddities.name = "Oddities"
 	add_child(oddities)
-	oddities.build(id, catalog, checkpoint, _ground_at)
+	oddities.build(id, checkpoint, _ground_at)
 	oddities.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 	oddities.contraption_popped.connect(func() -> void:
 		if is_instance_valid(inventor):
 			inventor.speak()
 	)
+	oddities.duet_played.connect(func() -> void:
+		if is_instance_valid(inventor):
+			inventor.react()
+		if is_instance_valid(honey):
+			# She is the one being talked about, so she listens before she answers.
+			honey.perform("suspicious", 5.0)
+	)
+
+
+## Admiral Pinch only exists at the Cove, where the tide gives him something to
+## have opinions about. He is added after the oddities so he can hear them.
+func _add_beachcomber() -> void:
+	if id != "cove":
+		return
+	beachcomber = Beachcomber.new()
+	var middle := AdventureContent.vec(definition.center)
+	var at := middle + Vector3(-5.4, 0, -4.0)
+	if is_instance_valid(oddities):
+		at = oddities.clear_spot(Vector3(-5.4, 0, -4.0), 6.0)
+	else:
+		at.y = _ground_at(at.x, at.z)
+	beachcomber.position = at
+	beachcomber.rotation.y = atan2(middle.x - at.x, middle.z - at.z)
+	add_child(beachcomber)
+	beachcomber.spoke.connect(func(line: Array) -> void: narrated.emit(line))
+	if is_instance_valid(oddities):
+		oddities.tide_arrived.connect(func(kind: int, where: Vector3) -> void:
+			if is_instance_valid(beachcomber):
+				beachcomber.witness(kind, where)
+		)
 
 
 func _add_watchers() -> void:

@@ -439,3 +439,39 @@ complexity rather than fill rate. Main-memory usage is **not** measured:
 - The 1080p number is a 15 s idle opening view, not the busiest campaign moment.
 - Next art target: island landmarks and character rigs under the new palette,
   then motion, sound and camera comfort.
+
+## Alpha 10.6–10.7 — the mystery on the main path, and characters with opinions
+
+Published: `godot-alpha.10.6` (tag at `511da27`). `godot-alpha.10.7` is this
+pass; it counts as published only once its release job on the exact SHA is green.
+Notes: `godot/releases/godot-alpha.10.6.md`, `godot/releases/godot-alpha.10.7.md`.
+Detail: `docs/iterations/66-alpha10.6-islands-get-weird.md`,
+`docs/iterations/67-alpha10.7-a-critic-and-a-conversation.md`.
+
+- **10.6 renamed the mystery's gate.** `MysteryTrail` is the only owner of the
+  rule: three finished islands make Honey nervous, five produce the confession
+  and the key. The hollow's own star is excluded, order does not matter, and
+  hidden finds are flavour. `mystery_trail_smoke` covers every order.
+- **10.6 gave every island an event** (`IslandOddities`): whisper trees and a
+  fleeing letter, a boiler that pops, chime stones that summon a fourth note, a
+  sign that rewrites itself, a tide with opinions.
+- **10.6's published tag does not contain the two follow-up fixes** made in
+  `732c7fc`. That commit's release job failed only because the version was
+  already published; its code ships in 10.7 rather than moving a tag.
+- **10.7 added Admiral Pinch**, a hermit crab at the Cove whose reviews are
+  keyed to the tide objects, and **the Falls two-hander** between Wick and
+  Honey, remembered per save. Wick no longer talks over the narrator.
+
+### Open, in priority order
+
+1. **The key paid off in the ending.** It is touchable in the hollow but the
+   regional ending still does not use it. It must respect `progress.ended`, both
+   endings and a postgame save, and must not add a second ceremony after the
+   festival.
+2. **Education rework.** The remaining stations still read as furniture with a
+   quiz attached next to the authored story beats.
+3. **Lighting and atmosphere pass.** Dusk is one global exposure; islands do not
+   have their own hour.
+4. **Draw calls** (740 mean, measured on hardware): the next performance item.
+5. Human listening, loudness balance across four Kokoro voices, controller and
+   child passes: still none.

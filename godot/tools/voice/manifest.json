@@ -980,7 +980,115 @@
       "pool": "narrator",
       "ms": 5125,
       "bytes": 42476
+    },
+    "pinch-hello": {
+      "hash": "de27cec3838c",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "Ahoy. I am the Admiral of this bucket. The sea sends me things to judge.",
+      "pool": "npc:pinch",
+      "ms": 5500,
+      "bytes": 40946
+    },
+    "pinch-bottle": {
+      "hash": "7a58cf05d409",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "A bottle with nothing in it. The sea drank the message. Six out of ten.",
+      "pool": "npc:pinch",
+      "ms": 5550,
+      "bytes": 40860
+    },
+    "pinch-boot": {
+      "hash": "40298cd1b36d",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "One boot. Not a pair. That is how you know it was a good night. Seven out of ten.",
+      "pool": "npc:pinch",
+      "ms": 5850,
+      "bytes": 42474
+    },
+    "pinch-starfish": {
+      "hash": "41172cef1b6f",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "That starfish has a hat and no permit. I have written to the harbour about it.",
+      "pool": "npc:pinch",
+      "ms": 5525,
+      "bytes": 40935
+    },
+    "pinch-weather": {
+      "hash": "e51c767f6bfd",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "I have reviewed the whole ocean. It is mostly wet. Two points out of five. I am being generous.",
+      "pool": "npc:pinch",
+      "ms": 6900,
+      "bytes": 49587
+    },
+    "pinch-bucket": {
+      "hash": "13b6e5b16e23",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "Do not tap the bucket. The bucket is my house. Tap the sea instead.",
+      "pool": "npc:pinch",
+      "ms": 5350,
+      "bytes": 39850
+    },
+    "pinch-late": {
+      "hash": "0d1d9f93d43e",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "The tide is late. I have written that down. So is the book.",
+      "pool": "npc:pinch",
+      "ms": 4575,
+      "bytes": 33741
+    },
+    "event-duo-1": {
+      "hash": "472593637437",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "Your bee keeps counting my rivets. She says it is for science.",
+      "pool": "falls-duet",
+      "ms": 4000,
+      "bytes": 35818
+    },
+    "event-duo-2": {
+      "hash": "d9139f69878b",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "It is for me. Rivets stay where you put them.",
+      "pool": "falls-duet",
+      "ms": 3325,
+      "bytes": 26178
+    },
+    "event-duo-3": {
+      "hash": "d23925d83d87",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "Everything stays where you bolt it. Stars do not bolt.",
+      "pool": "falls-duet",
+      "ms": 3775,
+      "bytes": 34773
+    },
+    "event-duo-4": {
+      "hash": "c6066dec2739",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "No. They do not.",
+      "pool": "falls-duet",
+      "ms": 1800,
+      "bytes": 15037
+    },
+    "event-duo-5": {
+      "hash": "1ff78f63410d",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Do not tell the tree I noticed.",
+      "pool": "falls-duet",
+      "ms": 2550,
+      "bytes": 21201
     }
   },
-  "updated": "2026-12-04T23:24:41.310Z"
+  "updated": "2026-12-05T00:09:17.897Z"
 }

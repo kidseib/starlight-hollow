@@ -16,6 +16,9 @@ Release notes for every build are generated from this file by
 
 ### Godot Alpha 10 (in progress)
 
+- Pebblecount Cove has a harbourmaster: a hermit crab in a brass bucket who reviews whatever the tide leaves behind, out loud, in a voice of his own.
+- Wick and Honey have an argument beside the boiler once you have made it pop. It ends with her asking you not to tell the tree she noticed.
+- Wick no longer talks over the narrator mid-sentence.
 - Stones on every island are proper rounded boulders now, with mossy tops and pebbles around them, instead of the same flat pale disc repeated everywhere.
 - The Falls puzzle platforms are cut stone with a ring of set stones, not stacked grey slabs floating at the rim.
 - The horizon is warm again: the ground keeps the colour each island was painted with, so the pale grey band and the light-and-dark wedges on the grass are gone.

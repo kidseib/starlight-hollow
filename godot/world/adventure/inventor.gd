@@ -15,13 +15,13 @@ signal spoke(line: Array)
 const DATA := "res://world/adventure/honey_lines.json"
 
 var lines: Array = []
-var voice: AudioStreamPlayer3D
 var body: Node3D
 var arm: Node3D
 var spark_at := 2.5
 var time := 0.0
 var spoken := {}
 var cooldown := 0.0
+var react_time := 0.0
 var player: Node3D
 var was_near := false
 
@@ -74,11 +74,6 @@ func _ready() -> void:
 	off_arm.rotation_degrees.z = 12.0
 	Scenery.orb(body, 0.065, Vector3(-0.38, 0.62, 0), skin)
 
-	voice = AudioStreamPlayer3D.new()
-	voice.unit_size = 6.0
-	voice.max_distance = 24.0
-	voice.volume_db = -4.0
-	add_child(voice)
 	_load_lines()
 
 
@@ -94,6 +89,12 @@ func _load_lines() -> void:
 
 func watch(target: Node3D) -> void:
 	player = target
+
+
+## Wordless reaction for a moment someone else owns: the spanner goes up, the
+## rock gets faster, and he does not say a word over their conversation.
+func react(seconds := 3.0) -> void:
+	react_time = seconds
 
 
 ## Says the next unspoken line, or the first one again after a long absence.
@@ -113,13 +114,10 @@ func speak() -> void:
 	spoken[pick] = true
 	var id := String(lines[pick][0])
 	var text := String(lines[pick][1])
-	var clip: AudioStream = load("res://assets/adventure_voice/%s.ogg" % id) if not id.is_empty() else null
-	if clip != null:
-		voice.stream = clip
-		voice.play()
-	# Caption only: he already plays his own positional clip, and handing the id
-	# to the narrator would play the same line twice through two channels.
-	spoke.emit(["", text])
+	# The narrator owns the only speaking channel: handing him the id means his
+	# line queues behind whatever is already playing instead of talking over it,
+	# and the caption can never outlive the audio it belongs to.
+	spoke.emit([id, text])
 
 
 func _process(delta: float) -> void:
@@ -129,8 +127,14 @@ func _process(delta: float) -> void:
 	if is_instance_valid(body):
 		body.rotation.z = sin(time * 1.3) * 0.03
 		body.position.y = sin(time * 2.1) * 0.015
+	react_time = maxf(0.0, react_time - delta)
 	if is_instance_valid(arm):
-		arm.rotation.x = sin(time * 2.4) * 0.22
+		if react_time > 0.0:
+			# The spanner goes up and stays up: a held gesture reads, a wobble
+			# at this distance does not.
+			arm.rotation.x = lerp_angle(arm.rotation.x, -1.15, minf(1.0, delta * 5.0))
+		else:
+			arm.rotation.x = sin(time * 2.4) * 0.22
 		arm.rotation.z = sin(time * 1.7) * 0.10
 	# One line per approach. Standing next to him must not become a monologue.
 	if is_instance_valid(player):

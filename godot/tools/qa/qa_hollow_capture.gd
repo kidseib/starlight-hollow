@@ -5,7 +5,8 @@
 #   Godot_v4.7.2-stable_win64_console.exe --path godot --resolution 1920x1080 \
 #     --audio-driver Dummy --script res://tools/qa/qa_hollow_capture.gd -- build/qa/hollow
 #
-# Shots: meadow-honey, grove-watcher, grove-watcher-close, falls-inventor,
+# Shots: meadow-honey, grove-watcher, grove-watcher-close, grove-whispers,
+# falls-inventor, falls-contraption, falls-duet, <island>-event, cove-admiral,
 # hollow-key. The "close" shot is the one that matters for the watcher: the eyes
 # must be gone by then.
 extends "res://tools/qa/qa_base.gd"
@@ -65,6 +66,19 @@ func _scenario() -> void:
 			_frame(contraption[0] + Vector3(0, 1.0, 0), 4.2)
 			await _frames(8)
 			await _capture("falls-contraption")
+			# Real input, not a trigger call: walk up, zap the boiler and let the
+			# two of them start arguing. The walk ends the moment it lands.
+			await _walk_to(contraption[0] + Vector3(1.4, 0, 2.6), 1.6, 16.0)
+			await _zap_at(contraption[0] + Vector3(0, 1.0, 0))
+			_check(game.island.oddities.pop_count > 0, "zapping the boiler pops it")
+			var duet_spot: Vector3 = game.island.oddities.duet_spot
+			await _walk_to(duet_spot, 1.6, 18.0, func() -> bool: return game.island.oddities.duet_done)
+			await _frames(20)
+			_check(game.island.oddities.duet_done, "Wick and Honey talk once the boiler has popped")
+			_check(game.progress.story.has("wick-honey"), "the conversation is remembered in the save")
+			_frame(game.island.inventor.global_position + Vector3(0, 1.2, 0), 5.6)
+			await _frames(6)
+			await _capture("falls-duet")
 
 	# The three remaining islands with events, one wide shot each.
 	for zone in ["peaks", "words", "cove"]:
@@ -87,6 +101,12 @@ func _scenario() -> void:
 		await _frames(8)
 		await _capture("%s-event" % zone)
 		_check(true, "%s has an event" % zone)
+		if zone == "cove":
+			_check(is_instance_valid(game.island.beachcomber), "the cove has the Admiral")
+			if is_instance_valid(game.island.beachcomber):
+				_frame(game.island.beachcomber.global_position + Vector3(0, 1.05, 0), 3.1)
+				await _frames(8)
+				await _capture("cove-admiral")
 
 	# The key needs the main-path stars that earn it. The harness is allowed to
 	# write them because it is testing the payoff, not the route.
