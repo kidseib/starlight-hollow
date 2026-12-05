@@ -17,10 +17,17 @@ Seven stops were three floating cards and a zap. They are now things to walk to:
   answers sit on the ground as stones. Step on them in order. S, then U, then N
   makes SUN. Standing on the triangle wakes the shape dais. A wrong stone resets
   the sequence with a spoken hint, not a fail state.
+- **Checking your work is allowed.** Once a letter is part of the word, walking
+  back over that stone leaves the word alone. A child who goes back to check
+  the S after S-U does not lose it.
+- **The stones ring the clearing.** They sit 4.8 m out, and the hollow sits in
+  front at 2.55 m, so the blue star cannot be picked up and delivered by the
+  same walk. The child has to go to a stone, pick it up, and bring it back.
 - **The shape stones show their shapes.** The first build used plain coloured
   dots for the markers, which made the three stones indistinguishable at a
   distance. They now carry the shape itself at eye height, and the dais is no
-  longer the brightest thing in the frame.
+  longer the brightest thing in the frame. The prompt asks the child to step on
+  the triangle to *wake the meadow*, not to wake a tool the lesson never uses.
 - **The carried stone is held low and to the right.** At full centre-screen
   scale it hid the hollow the child needs to walk toward. It is 52% scale and
   offset now, so both the glyph and the destination stay readable.
@@ -61,9 +68,17 @@ inventory and queued behind the remaining Falls and Peaks station lessons.
   including the new `lesson_budget` and `physical_lessons` gates.
 - `adventure_smoke` (full campaign and finale), `quest_smoke` and
   `quest_campaign_smoke`: 0 failures.
+- `qa_complete_campaign`: **103 checks, 0 failures**, including the arrival walk
+  to the Star Tree and the key scene after it. The scenario re-enters the meadow
+  first so a stale test-only chapter card cannot make the walk fail; the walk
+  assertion itself is not bypassed.
 - Native capture of the shape stones, colour stones, carrying, the colour solve
   and the Grove spelling and B lessons.
-- Windows export and packaged smoke: see the release log for this build.
+- Windows export: `StarlightHollow.exe`, **192,464,704 bytes**, version
+  `godot-alpha.10.9`, built 5 December 2026. The packaged smoke exits 0 and
+  reports **118.0 FPS mean / 8.35 ms p95**, **784 mean draw calls** and 124 MB
+  video memory on the development Radeon. This is one machine, not a hardware
+  matrix.
 
 ## What this build does not contain
 

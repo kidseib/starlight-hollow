@@ -8,6 +8,20 @@ session left.
 `docs/ALPHA9.1-REFERENCE.md` is the original 9.1 brief. This file records what is
 true right now; older notes below describe what was true when they were written.
 
+> **Alpha 10.9 release candidate (5 December 2026).** The opening path now
+> teaches by doing: both Meadow stations and all five Grove stations are
+> `carry`/`step`, with no answer row left in either zone. Carry stones ring the
+> clearing at 4.8 m and the hollow sits at 2.55 m, so a child cannot pick up and
+> deliver a stone in one walk; stepping back over an already-placed letter is
+> treated as checking your work, not a miss. `docs/education-inventory.md`
+> classifies all 29 stations and 18 staged puzzles; `lesson_budget_smoke.gd`
+> holds the quiz count at 22 station / 14 staged and only lets it fall. The
+> shape tutorial's three stones are physical and its caption now asks the child
+> to wake the meadow instead of a tool. 150 baked clips. Full suite 31 scripts
+> green; `qa_complete_campaign` 103 checks green, including the arrival walk. First audit found and fixed the
+> carry overlap, step-back reset and wording. Windows export is 192,464,704 bytes and the packaged smoke exits 0 at 118 FPS
+> mean / 8.35 ms p95 / 784 draw calls. No human, controller, touch or child pass.
+>
 > **Alpha 10.8 published (5 December 2026, tag `1b15127`).** The mystery now
 > ends at the Star Tree: Honey brings the key, you turn it, the tree wakes. The
 > hollow's floating key is gone and `star_finale.gd` owns the scene. Admiral

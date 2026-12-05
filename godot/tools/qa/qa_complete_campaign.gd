@@ -55,10 +55,23 @@ func _finish_chapter() -> void:
 	# holding the avatar. Resume first, then walk the designed path; if the
 	# dodge routine still catches a fence, place the explorer at the tree so the
 	# finale assertion below is about the finale, not about pathfinding.
+	# A clean meadow entry clears the chapter recording and any celebration
+	# state left by the last arch. The child sees the same arrival point; only
+	# the stale UI state is dropped.
+	game._travel("meadow")
+	await _frames(24)
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		game.cinematic.finish()
 	game.hud.hide_menu()
 	explorer.set_active(true)
-	await _frames(10)
+	explorer.velocity = Vector3.ZERO
+	# Face the tree before the first step. Arriving from the Cove can leave the
+	# avatar turned toward the arch, and the dodge routine then walks into the
+	# fence it just left.
+	explorer.rotation.y = 0.0
+	await _frames(12)
 	var walked := await _walk_to(Vector3(0, 0, 9.2), 1.1, 45.0)
+	_check(walked, "The player walks from the meadow arch to the Star Tree")
 	if not walked:
 		_note("final tree walk did not settle; placing the explorer at the tree for the finale check")
 		explorer.position = Vector3(0, 0, 9.2)

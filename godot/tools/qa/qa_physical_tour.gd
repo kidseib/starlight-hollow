@@ -43,7 +43,7 @@ func _run() -> void:
 
 	var color := _lesson("meadow-color")
 	if color != null:
-		explorer.position = color.to_global(Vector3(-0.8, 0.3, 6.4))
+		explorer.position = color.to_global(Vector3(-0.8, 0.3, 8.2))
 		_aim(color.global_position + Vector3.UP * 1.4)
 		await _frames(24)
 		await _capture("physical-color-stones")
@@ -70,7 +70,7 @@ func _run() -> void:
 		await _capture("physical-grove-sun")
 	var letter := _lesson("grove-b")
 	if letter != null:
-		explorer.position = letter.to_global(Vector3(0.8, 0.3, 6.2))
+		explorer.position = letter.to_global(Vector3(0.8, 0.3, 7.4))
 		_aim(letter.global_position + Vector3.UP * 1.4)
 		await _frames(22)
 		await _capture("physical-grove-b")

@@ -30,10 +30,22 @@ func _run() -> void:
 	var color: LessonStation = _lesson("meadow-color")
 	_check(color != null and color.physical == "carry", "The colour lesson is a carry lesson")
 	if color != null:
-		explorer.position = color.to_global(Vector3(0, 0.3, 5.2))
+		# Start in front of the hollow, not on the centre stone (which now sits
+		# beyond it). This is the child's arrival line.
+		explorer.position = color.to_global(Vector3(0, 0.3, 3.4))
 		await _frames(6)
 		_check(color.prompted, "Walking up starts the colour lesson")
 		_check(color.item_nodes.size() == 3 and color.fixture != null, "Three loose stones and a hollow exist in the world")
+		# A stone inside the hollow's reach would be picked up and delivered on
+		# the approach, turning the carry into a touch. Keep every stone at least
+		# pickup (0.95) + deposit (1.35) away from the hollow.
+		for i in color.item_homes.size():
+			var home: Vector3 = color.item_homes[i]
+			var gap := Vector2(home.x - color.fixture.position.x, home.z - color.fixture.position.z).length()
+			_check(gap > 2.30, "Loose stone %d sits outside the hollow's reach (%.2f m)" % [i, gap])
+		explorer.position = color.to_global(Vector3(0, 0.3, 3.6))
+		await _frames(8)
+		_check(color.carrying < 0 and not color.solved, "Walking to the hollow does not pick up or deliver a stone")
 		var right := _choice_index(color, str(color.answers[0]))
 		var wrong := 0
 		for i in color.choices.size():
@@ -76,6 +88,14 @@ func _run() -> void:
 			explorer.position = sun.step_pads[index].global_position + Vector3.UP * 0.12
 			await _frames(9)
 			_check(sun.progress == letters.find(letter) + 1, "Stepping %s advances the word" % letter)
+			if letter == "S":
+				# Checking your work: step off, then back onto the S that is already
+				# part of the word. It must not reset to zero.
+				explorer.position = sun.to_global(Vector3(0, 0.3, 5.5))
+				await _frames(5)
+				explorer.position = sun.step_pads[index].global_position + Vector3.UP * 0.12
+				await _frames(9)
+				_check(sun.progress == 1 and sun.misses == 1, "Stepping back on S keeps the word and is not a miss")
 		_check(sun.solved and game.progress.solved.has("grove-sun"), "S, U and N complete the word on foot")
 
 	# The shape tutorial uses the same body verb and still reports through the

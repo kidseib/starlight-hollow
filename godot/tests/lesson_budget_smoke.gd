@@ -74,6 +74,25 @@ func _run() -> void:
 			if spec.has("physical"):
 				physical += 1
 	_check(physical == 7, "Seven station lessons teach a physical verb (%d)" % physical)
+	# The shape tutorial is a separate .tres scene, while the budget reads the
+	# JSON. They must not drift: the lesson's choices, answer and spoken caption
+	# have to be the same object the content describes.
+	var shape: ShapeLesson = load("res://world/meadow_shape.tres") as ShapeLesson
+	var shape_spec: Dictionary = {}
+	for spec: Dictionary in zones["meadow"].get("stations", []):
+		if str(spec.get("id", "")) == "meadow-shape":
+			shape_spec = spec
+	_check(shape != null and not shape_spec.is_empty(), "The shape tutorial and its content entry both load")
+	if shape != null and not shape_spec.is_empty():
+		var spec_choices: Array = shape_spec.get("choices", [])
+		var same_choices := shape.choices.size() == spec_choices.size()
+		for i in mini(shape.choices.size(), spec_choices.size()):
+			same_choices = same_choices and shape.choices[i] == str(spec_choices[i].get("key", ""))
+		_check(same_choices, "The shape tutorial's choices match content.json")
+		_check(shape.answer == str(shape_spec.get("answers", [""])[0]), "The shape tutorial's answer matches content.json")
+		var prompt: Array = shape_spec.get("prompt", [])
+		_check(not prompt.is_empty() and shape.prompt_caption == str(prompt[1]), "The shape tutorial's caption matches content.json")
+		_check(shape.prompt != null and shape.prompt.resource_path.ends_with(str(prompt[0]) + ".ogg"), "The shape tutorial plays the content's prompt clip")
 	print("Lesson budget: %d stations (%d quiz, %d physical), %d staged puzzles (%d quiz)" % [
 		stations, station_quiz, physical, puzzles, puzzle_quiz])
 	_finish()

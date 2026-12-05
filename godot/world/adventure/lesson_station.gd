@@ -209,12 +209,15 @@ func _build_carry_stones() -> void:
 		card.position = Vector3(x, 0.96, -0.05)
 		Scenery.orb(card, 0.37, Vector3.ZERO, dim).scale.z = 0.20
 		socket_icons.append(Scenery.picture(card, catalog.glyph(_answer_glyph(i)), 0.62, Vector3(0, 0, 0.07), false))
-	# The loose stones sit on plinths in a fan so the walk to each one is part of
-	# the lesson. Nothing is placed on the approach line to the hollow.
-	var spread := 56.0 if choices.size() > 1 else 0.0
+	# The loose stones ring the clearing at 4.8 m. The hollow sits at 2.55 m,
+	# so the gap between a stone and the hollow is larger than the pickup plus
+	# the deposit reach (0.95 + 1.35). A child cannot pick a stone up and have it
+	# delivered in the same step; the centre stone is beyond the hollow, not on
+	# the way in.
+	var spread := 60.0 if choices.size() > 1 else 0.0
 	for i in choices.size():
 		var angle := deg_to_rad((float(i) - (choices.size() - 1) * 0.5) * spread)
-		var home := Vector3(sin(angle) * 3.55, 0.62, cos(angle) * 3.55 + 0.55)
+		var home := Vector3(sin(angle) * 4.8, 0.62, cos(angle) * 4.8 + 0.55)
 		Scenery.column(self, 0.27, 0.18, Vector3(home.x, 0.09, home.z), stone, 9)
 		Scenery.ring(self, 0.30, 0.035, Vector3(home.x, 0.20, home.z), moss)
 		var node := Node3D.new()
@@ -362,7 +365,8 @@ func _tick_step(player: Explorer) -> void:
 	step_latch = on
 	if on < 0:
 		return
-	if str(choices[on].key) == str(answers[mini(progress, answers.size() - 1)]):
+	var key := str(choices[on].key)
+	if key == str(answers[mini(progress, answers.size() - 1)]):
 		progress += 1
 		advanced.emit(self, progress)
 		step_pads[on].material_override = Scenery.material(Color("#b7ff9c"), 0.55)
@@ -370,6 +374,12 @@ func _tick_step(player: Explorer) -> void:
 		if progress >= answers.size():
 			_complete()
 		return
+	# Stepping back over a stone that is already part of the word is checking
+	# your work, not a wrong answer. A five-year-old who walks back to S after
+	# S-U should not lose the word.
+	for i in mini(progress, answers.size()):
+		if str(answers[i]) == key:
+			return
 	misses += 1
 	total_misses += 1
 	narrated.emit(definition.get("hint", catalog.lines.retry))

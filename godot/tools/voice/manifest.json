@@ -1225,13 +1225,13 @@
       "bytes": 33102
     },
     "physical-prompt-meadow-shape": {
-      "hash": "17dff6173d9d",
+      "hash": "f6ba31409efc",
       "voice": "af_sky",
       "speed": 1,
-      "text": "Welcome, explorer! Step on the triangle stone to wake up your blaster!",
+      "text": "Welcome, explorer! Step on the triangle stone to wake the meadow!",
       "pool": "station",
-      "ms": 5050,
-      "bytes": 40125
+      "ms": 4725,
+      "bytes": 38484
     },
     "physical-hint-meadow-shape": {
       "hash": "e746febd462a",
@@ -1351,5 +1351,5 @@
       "bytes": 27375
     }
   },
-  "updated": "2026-12-05T03:39:19.763Z"
+  "updated": "2026-12-05T04:24:22.067Z"
 }

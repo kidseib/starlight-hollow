@@ -43,11 +43,25 @@ try {
             $name = [System.IO.Path]::GetFileNameWithoutExtension($script)
             $log = Join-Path $outPath "$name.log"
             Write-Output "run  $name"
-            & $Godot --path $root --audio-driver Dummy --resolution 1280x720 `
-                --script "res://$script" -- $outPath 2>&1 | Tee-Object -FilePath $log | Out-Null
-            $code = $LASTEXITCODE
-            $failures = (Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1)
-            if ($code -ne 0) { $fail++; Write-Output "FAIL $name (exit=$code) -> $log" }
+            # Same native-stream rule as the suite loop: a benign Godot warning
+            # on stderr must not become a terminating NativeCommandError.
+            $arguments = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720",
+                "--script", "res://$script", "--", $outPath)
+            $errLog = "$log.err"
+            $process = Start-Process -FilePath $Godot -ArgumentList $arguments -NoNewWindow -Wait -PassThru `
+                -RedirectStandardOutput $log -RedirectStandardError $errLog
+            if (Test-Path $errLog) {
+                Get-Content $errLog | Add-Content -Path $log
+                Remove-Item $errLog -ErrorAction SilentlyContinue
+            }
+            $code = $process.ExitCode
+            $failureMatch = (Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1)
+            $failureCount = 0
+            if ($failureMatch) { $failureCount = [int]$failureMatch.Matches[0].Groups[1].Value }
+            if ($code -ne 0 -or $failureCount -gt 0) {
+                $fail++
+                Write-Output "FAIL $name (exit=$code, $failureCount failure(s)) -> $log"
+            }
             else { Write-Output "ok   $name" }
         }
         if ($fail -gt 0) { Write-Output "SCENARIOS FAILED: $fail"; exit 1 }

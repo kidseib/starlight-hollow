@@ -3,7 +3,7 @@
 **Status: ACTIVE — 10.9 feature work is in; release gate and audit in progress.**
 Updated: 5 December 2026 · Branch `godot-development`
 Prepared from: `624967d` · Last published: `godot-alpha.10.8` at `1b15127`
-Version: `godot-alpha.10.8` on disk until the 10.9 gate closes
+Version: `godot-alpha.10.9` on disk; publication is the remaining gate
 Current milestone: **`godot-alpha.10.9` — Learning by Doing**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
@@ -130,8 +130,12 @@ assuming success.
 | 5 Dec 2026 | Remote `godot-alpha.10.8` tag = `1b15127` | PASS |
 | 5 Dec 2026 | Full headless suite (`-Out build/qa/mission-prep`) on `0706e60` | **PASS — 29 scripts, 0 failures**; later commits are docs-only; logs under `godot/build/qa/mission-prep/` |
 | 5 Dec 2026 | Full headless suite (`-Out build/qa/alpha10.9-a`) on `6bd7a2b` | **PASS — 31 scripts, 0 failures**, including `lesson_budget` and `physical_lessons`; logs under `godot/build/qa/alpha10.9-a/` |
-| 5 Dec 2026 | `qa_complete_campaign` native scenario | **IN PROGRESS** — first attempt reached the Cove with every assertion passing before the harness hit a tool timeout; rerun in `build/qa/alpha10.9-campaign3/` |
-| 5 Dec 2026 | Windows export / packaged EXE launch | **NOT RUN this milestone yet**; last local export and packaged benchmark were on the 10.8 build |
+| 5 Dec 2026 | `qa_complete_campaign` native scenario | **PASS — 102 checks, 0 failures** in `build/qa/alpha10.9-campaign4/`; its final walk used the temporary placement fallback |
+| 5 Dec 2026 | `qa_complete_campaign` after the heading, clean re-entry and walk assertion | **PASS — 103 checks, 0 failures** in `build/qa/alpha10.9-campaign6/`; the walk PASS is real |
+| 5 Dec 2026 | Full suite on the fixed tree (`-Out build/qa/alpha10.9-b`) | **PASS — 31 scripts, 0 failures**, including carry geometry, step-back and shape-content parity |
+| 5 Dec 2026 | Independent audit #1 | **FOUND** the carry overlap, the step-back reset and the *blaster* wording; all three fixed and covered by assertions |
+| 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
+| 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps |
 
 Prior-turn evidence that may be trusted but not re-verified today:
@@ -162,12 +166,14 @@ release candidate (the preparation log has 206 passing assertions).
   this machine. Main-memory usage is still unmeasured (`MEMORY_STATIC` reports 0).
 - **Physical lessons:** the opening path now teaches by doing. **7 of 29
   station lessons are physical** (`carry`/`step`): both Meadow stops and all
-  five Grove stops. No answer row remains in Meadow or Grove. **22 stations
-  remain quiz-shaped** in Falls, Peaks, Words and Cove. **14 of 18 staged
-  puzzles** still carry `pick`/`sequence`, but five of those are already
-  physical crossings; nine are answer rows. `docs/education-inventory.md` names
-  every one and its proposed verb; `lesson_budget_smoke.gd` holds the count and
-  only allows it to fall.
+  five Grove stops. No answer row remains in Meadow or Grove. The carry stones
+  ring the clearing at 4.8 m and the hollow sits at 2.55 m, so no stone can be
+  picked up and delivered in one walk; the step lessons treat an already-placed
+  letter as checking your work, not a miss. **22 stations remain quiz-shaped**
+  in Falls, Peaks, Words and Cove. **14 of 18 staged puzzles** still carry
+  `pick`/`sequence`, but five of those are already physical crossings; nine are
+  answer rows. `docs/education-inventory.md` names every one and its proposed
+  verb; `lesson_budget_smoke.gd` holds the count and only allows it to fall.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no packaged-EXE full campaign
   replay this milestone yet; Windows build not re-exported yet.
@@ -201,10 +207,11 @@ idle because a milestone finished.
 
 Take the first item that is not done. Keep this list short and concrete.
 
-1. **10.9 gate — finish it now.** `qa_complete_campaign` on the native
-   renderer, a fresh capture of the flat rune stones, Windows export through
-   `build.ps1`, packaged smoke, three audit passes with fixes, then
-   `godot/VERSION` → `godot-alpha.10.9`, release note
+1. **10.9 gate — finish it now.** Finish `qa_complete_campaign` (campaign5)
+   with its walk assertion, rerun the full suite on the fixed tree, capture the
+   flat rune stones on the native renderer, run the Windows export through
+   `build.ps1` and the packaged smoke, then finish audit passes 2 and 3. After
+   that: `godot/VERSION` → `godot-alpha.10.9`, the release note
    `godot/releases/godot-alpha.10.9.md`, commit with `[release]`, push, verify
    the tag and assets. Do not start 11.0 until this is published or the tag is
    confirmed free after a failed job.

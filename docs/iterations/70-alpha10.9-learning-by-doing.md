@@ -58,9 +58,14 @@ stone that walks itself home. No timer, no score, no failure state.
 
 ## Layout and readability
 
-- Carry stones sit on short plinths in a 56° fan around the booth; the hollow is
-  in front of the dais. The glyph is a camera-facing billboard, so it never turns
-  its back while the stone bobs.
+- Carry stones ring the clearing at 4.8 m in a 60° fan; the hollow is in front of
+  the dais at 2.55 m. The gap is larger than the pickup (0.95 m) plus the
+  deposit reach (1.35 m), so walking to the hollow cannot pick up and deliver a
+  stone in the same step. The first build placed the centre stone at 4.1 m and
+  three of the five carry lessons completed themselves on the approach; the
+  audit caught it and `physical_lessons_smoke` now asserts the gap.
+- The glyph is a camera-facing billboard, so it never turns its back while the
+  stone bobs.
 - Step stones sit in a 50°–130° fan to the right of the booth, outside the
   walk-up line. A child arriving at the sign cannot answer by accident.
 - The shape tutorial uses the same side fan and carries the shape itself on the
@@ -69,6 +74,24 @@ stone that walks itself home. No timer, no score, no failure state.
 - The carried stone is held low and to the right at 52% scale. The first capture
   had it filling the centre of the screen, which hid the hollow the child needs
   to walk toward.
+
+## Review fixes
+
+- **Carry geometry.** The loose stones moved from a 3.55 m fan to a 4.8 m ring,
+  and the centre stone is beyond the hollow rather than between the child and
+  it. The regression checks every stone's flat distance from the hollow and
+  walks the arrival line before touching a stone.
+- **Checking your work.** Stepping back onto a letter that is already part of
+  the word no longer resets it. `S`, step off, back onto `S` keeps progress at
+  one; the test does exactly that before `U` and `N`.
+- **One wording, one source.** The shape prompt now says *wake the meadow* (the
+  old line said *blaster*, and the physical lesson does not use a tool). The new
+  clip is baked, and `lesson_budget_smoke` asserts that `meadow_shape.tres` and
+  `content.json` agree on choices, answer, caption and clip.
+- **Campaign gate.** The final walk now faces the tree and clears the arrival
+  velocity first, and the scenario asserts the walk instead of silently placing
+  the explorer. The placement remains only as a labelled fallback if a future
+  fence dodge fails.
 
 ## Budget and the next slice
 
@@ -81,7 +104,10 @@ with the song-stones.
 ## Verified
 
 - Full headless suite, fresh `-Out build/qa/alpha10.9-a`: **31 scripts, 0
-  failures**, including the new budget and physical-lesson gates.
+  failures**, including the new budget and physical-lesson gates. The suite is
+  re-run on the release commit after the review fixes.
+- `qa_complete_campaign`: **102 checks, 0 failures** on the pre-fix tree; the
+  final walk assertion and heading fix are re-run in `build/qa/alpha10.9-campaign5/`.
 - `adventure_smoke` (full campaign and finale), `quest_smoke` and
   `quest_campaign_smoke`: 0 failures.
 - Native capture of the shape stones, colour stones, carrying, the colour solve,
@@ -90,3 +116,7 @@ with the song-stones.
 - **Not verified:** human listening of the 14 new Kokoro clips, a physical
   controller/touch pass, a child session, and the packaged EXE after the version
   bump. Those remain open evidence gaps, not claims.
+- The independent audit's first pass found the carry overlap, the step-back
+  reset and the *blaster* wording; all three are fixed above and covered by
+  assertions. Its suggestions to split `lesson_station.gd` and share the step
+  helper are recorded for 11.x, not done inside a release fix.
