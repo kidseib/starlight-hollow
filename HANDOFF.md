@@ -4,6 +4,11 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
+> **Recovery checkpoint (5 December 2026).** HEAD `15ccd71`, tree clean. The
+> follow-up Windows CI run `47484288073` is green across all 31 suite gates plus
+> the cinematic and campaign checks. `godot-alpha.10.9` remains the published
+> tag at `24a808c`; 11.0 The First Fifteen Minutes is ready to begin.
+
 `ALPHA9_PROGRESS.md` is the Alpha 9/10 checkpoint history and
 `docs/ALPHA9.1-REFERENCE.md` is the original 9.1 brief. This file records what is
 true right now; older notes below describe what was true when they were written.

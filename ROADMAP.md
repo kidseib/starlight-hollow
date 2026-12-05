@@ -17,6 +17,11 @@ milestone ships one defining feature, the coherence fixes it exposes, and one
 quality slice so lighting, audio and performance do not starve. A version ships
 when its feature and gates are done, not on a date.
 
+Alpha 11.0 is ready to begin. Its first slice is one discovery before the Meadow
+gate, a spoken hint and a reason to look up; it reuses the saved `discoveries`
+path and keeps every existing progression order. The timed cold-open route and
+the remaining two pre-gate discoveries follow in the same milestone.
+
 ### Milestones
 
 | # | Milestone | Defining work | Done when |
@@ -42,7 +47,7 @@ when its feature and gates are done, not on a date.
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
-| W2 | First 15 minutes | 2 — 11.0 | Storyboard the cold open; one discovery before the first gate |
+| W2 | First 15 minutes | 2 — 11.0 | Ready: one pre-gate discovery near the Meadow spawn, then the timed cold-open route |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |
