@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.1 Every Island Has an Hour — **in progress**
-**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `cfb0ccc` (removes the no-op passable layer; explicit body/ray split and a hint-signal test)
+**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (removes the no-op passable layer; explicit body/ray split and a hint-signal test)
 **Version:** `godot-alpha.11.1`
 **Published:** **not released and not tagged.** Existing tags were not moved; `godot-alpha.11.0` remains at `c4a263e`.
 
@@ -104,7 +104,7 @@ were rewritten to read correctly on every island, and the bake was incremental:
 
 ## Verification
 
-- `island_hours_smoke`: **72 checks, 0 failures**. It verifies all seven
+- `island_hours_smoke`: **73 checks, 0 failures**. It verifies all seven
   distinct moods (sky colour, fog, stars, sun, lamp visibility), an hourglass on
   every island, zapping, the saved choice, a reload, invalid-hour rejection and
   every shipped hour line, plus the hint clip.
@@ -115,8 +115,8 @@ were rewritten to read correctly on every island, and the bake was incremental:
 - `progression_smoke`: **23 checks, 0 failures**, including unknown hour keys
   discarded on load, an old save's authored default, and `set_hour()` rejecting
   an invented hour.
-- Final headless suite (`build/qa/alpha11.1-suite-final3`): **32 scripts, 0
-  failures**, including `opening` 53/53 and `island_hours` 72/72;
+- Final headless suite (`build/qa/alpha11.1-suite-final4`): **32 scripts, 0
+  failures**, including `opening` 53/53 and `island_hours` 73/73;
   `voice_library` reports **767 files, 578 referenced ids, shortest 1.15 s**.
 - Native `qa_hours` (`build/qa/hours-111-final2`): **30 checks, 0 failures,
   89 s**; final rerun after removing the no-op passable layer
@@ -128,17 +128,15 @@ were rewritten to read correctly on every island, and the bake was incremental:
   hourglass reads as a glass with amber sand, the three lamps are visible, and
   the night has a fuller star field, moon and fireflies. These are visual
   inspections only, not a child or human playtest.
-- Windows export `build/qa/windows-alpha11.1-final3/StarlightHollow.exe`:
-  **192,915,656 bytes**, version `godot-alpha.11.1`, BUILD.txt 10:18 UTC.
-- Packaged smoke (three runs): **exit 0 all**, version `godot-alpha.11.1`.
-  Run A: **109.1 FPS mean / 9.17 ms mean / 8.33 ms median / 10.61 ms p95**,
-  726 mean / 958 max draw calls. Run B: **117.3 FPS mean / 8.52 ms mean /
-  8.33 ms median / 8.33 ms p95**, 741 mean / 958 max draw calls. Run C: **116.7
-  FPS mean / 8.57 ms mean / 8.33 ms median / 9.09 ms p95**, 740 mean / 958 max.
-  All 129.6 MB video memory at 1920×1010 on the development Radeon. The 10.8
-  baseline was 740 mean draw calls; +10% is 814, so 726–741 is inside the
-  envelope. Median frame time is 8.33 ms in every run; the 109.1/10.61 run is
-  reported rather than discarded.
+- Windows export `build/qa/windows-alpha11.1-final4/StarlightHollow.exe`:
+  **192,915,656 bytes**, version `godot-alpha.11.1`, BUILD.txt 10:33 UTC.
+- Packaged smoke (two runs): **exit 0 both**, version `godot-alpha.11.1`.
+  Run A: **117.3 FPS mean / 8.53 ms mean / 8.33 ms median / 8.33 ms p95**,
+  741 mean / 958 max draw calls. Run B: **116.9 FPS mean / 8.55 ms mean /
+  8.33 ms median / 8.96 ms p95**, 740 mean / 958 max draw calls. Both 129.6 MB
+  video memory at 1920×1010 on the development Radeon. The 10.8 baseline was
+  740 mean draw calls; +10% is 814, so 740–741 is inside the envelope. Median
+  frame time is 8.33 ms in both runs.
 - Native `qa_complete_campaign`: **not green**. Attempt 1 was **70 checks / 1
   failure / 331 s**, stopping at the Words→Meadow arch. Attempt 2 was **64
   checks / 1 failure / 329 s**, stopping at the Words `hat` approach. Attempt 3
@@ -146,7 +144,8 @@ were rewritten to read correctly on every island, and the bake was incremental:
   was aborted after it did not finish; it has no completed check count. Attempt
   4 was **80 checks / 1 failure / 338 s**: it passed the entire Words chapter,
   including `hat`, with the standard layer-2 target, then stopped at
-  `cove-shell-three`. These are open evidence, not a pass.
+  `cove-shell-three`. Attempt 5 was **16 checks / 2 failures / 122 s**, stopping
+  early at Grove `letter-u`. These are open evidence, not a pass.
 
 ## What the probe showed
 
@@ -168,13 +167,13 @@ the target is layer 2, the walking body does not mask it, and the aim ray does.
 - No child-paced play session, no controller pass and no touch pass.
 - No human visual review of the seven moods; the captures above were inspected
   by the agent, not a child.
-- The native full campaign is still not green: three measured route failures
-  (Words arch, Words `hat`, Cove `shell-three`) and one aborted Grove run. The
+- The native full campaign is still not green: four measured route failures
+  (Words arch, Words `hat`, Cove `shell-three`, Grove `letter-u`) and one aborted
+  Grove run. The
   fourth run passed Words including `hat`, so the hourglass was cleared, but no
   completed full campaign yet proves the whole route.
-- The final package's three smoke runs are 109.1, 117.3 and 116.7 FPS mean.
-  The first run's 10.61 ms p95 is reported, not hidden; median frame time stayed
-  8.33 ms in all three.
+- The final package's two smoke runs are 117.3 and 116.9 FPS mean, with a
+  8.33 ms median and 8.33/8.96 ms p95; median frame time stayed flat.
 - No 11.1 tag, GitHub Release, or stable publication has been created. Version
   `godot-alpha.11.1` is a working prerelease string in the tree.
 
