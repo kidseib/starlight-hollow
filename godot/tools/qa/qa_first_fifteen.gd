@@ -1,0 +1,123 @@
+extends "res://tools/qa/qa_base.gd"
+
+## Alpha 11.0 gate: a fresh save, normal input, the First Spark, the three
+## sunbeams and the walk to the open Grove arch. The measured route starts at
+## the first control (after the opening cinematic) and ends at the arch; the
+## cinematic is a separate opening beat, not part of this route.
+
+
+func _ground_at(x: float, z: float) -> Vector3:
+	return Vector3(x, game.world.height_at(x, z), z)
+
+
+func _scenario() -> void:
+	await _tap(KEY_ENTER)
+	await _frames(10)
+	_check(explorer.active, "The opening cinematic leaves the explorer in control")
+	var route_start := Time.get_ticks_msec()
+	await _capture("first-fifteen-spawn")
+
+	# The First Spark is on the path to Mossy's vines, above eye level.
+	var sapling: Node3D = game.opening.spark_sapling
+	var spark: Node3D = game.opening.spark
+	var spark_arrived := await _walk_to(sapling.global_position + Vector3(0, 0, 2.2), 1.2, 30.0)
+	_check(spark_arrived, "The fresh route walks to the First Spark sapling")
+	_check(game.opening.spark_hinted, "The sapling hint is earned by walking, not teleporting")
+	if is_instance_valid(spark):
+		await _turn_to(spark.global_position, 0.05)
+		await _pitch_to(spark.global_position)
+		await _frames(10)
+		await _capture("first-fifteen-spark")
+		for attempt in 5:
+			await _zap_at(spark.global_position)
+			if game.progress.discoveries.has("meadow-first-spark"):
+				break
+	_check(game.progress.discoveries.has("meadow-first-spark"), "The fresh route frees the First Spark with a real zap")
+
+	# Mossy's vines.
+	var tangle := _ground_at(-7.8, 15.2)
+	_check(await _walk_to(tangle, 3.0, 40.0), "The route walks from the spark to Mossy's vines")
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(3)
+	_check(explorer.using_whisk, "Q switches to the Leafwhisk on the route")
+	if not game.opening.tangles.is_empty():
+		await _turn_to(game.opening.tangles[0].global_position, 0.15)
+	_key(KEY_E, true)
+	await _frames(300)
+	_key(KEY_E, false)
+	await _frames(10)
+	_check(game.opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff on the route")
+
+	# Mossy Puff and the first sunbeam.
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(150)
+	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
+	await _walk_to(mossy, 3.4, 30.0)
+	for attempt in 6:
+		await _zap_at(mossy)
+		if game.progress.discoveries.has("meadow-sunbeam-mossy"):
+			break
+		mossy = game.mossy_creature.global_position + Vector3.UP * 0.68
+		await _walk_to(mossy, 2.6, 8.0)
+	_check(game.progress.discoveries.has("meadow-sunbeam-mossy"), "The route wakes the first sunbeam")
+	await _capture("first-fifteen-first-beam")
+
+	# The floating trail sunbeam.
+	var trail := _ground_at(5.6, 13.2)
+	_check(await _walk_to(trail, 1.4, 40.0), "The route walks to the floating sunbeam")
+	await _turn_to(trail, 0.1)
+	for attempt in 6:
+		await _jump()
+		await _frames(30)
+		if game.progress.discoveries.has("meadow-sunbeam-trail"):
+			break
+		await _walk_to(trail, 0.9, 6.0)
+	_check(game.progress.discoveries.has("meadow-sunbeam-trail"), "The route catches the floating sunbeam")
+
+	# The golden bud, looking up.
+	var bud := _ground_at(0.0, 4.0)
+	_check(await _walk_to(bud + Vector3(0, 0, 5.0), 1.6, 40.0), "The route walks under the golden bud")
+	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
+	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
+	for attempt in 6:
+		await _zap_at(bud_point)
+		if game.progress.discoveries.has("meadow-sunbeam-root"):
+			break
+	_check(game.progress.discoveries.has("meadow-sunbeam-root"), "The route looks up and wakes the third sunbeam")
+	_check(game.progress.opening_ready(), "Three sunbeams complete the opening on the route")
+	_check(game.progress.sunbeam_count() == 3, "The timed route carries all three sunbeams")
+
+	# The first gate.
+	var arch: Node3D = null
+	for portal: Node3D in game.island.portals:
+		if String(portal.get_meta("destination", "")) == "grove":
+			arch = portal
+	if arch == null:
+		_check(false, "Meadow has a Grove arch")
+		return
+	_check(await _walk_to(arch.global_position, 3.2, 40.0), "The route walks to the first gate")
+	if not is_instance_valid(arch):
+		_check(false, "The route stopped before travelling through the gate")
+		return
+	_check(not arch.get_meta("locked"), "The Grove arch is open at the end of the route")
+	var elapsed := roundi((Time.get_ticks_msec() - route_start) / 1000.0)
+	_check(elapsed < 240, "The scripted fresh route reaches the gate inside four minutes (measured %d s)" % elapsed)
+	print("FIRST15: route_seconds=%d sunbeams=%d spark=%s" % [
+		elapsed, game.progress.sunbeam_count(),
+		str(game.progress.discoveries.has("meadow-first-spark")),
+	])
+	# The camera was pitched up at the spark; the gate capture needs the arch.
+	# Let the opening queue finish so the chapter card is not covered by a
+	# late caption. The measured route time above is already recorded.
+	await _turn_to(arch.global_position, 0.10)
+	await _pitch_to(arch.global_position)
+	var settle := 0
+	while (game.voice.playing or not game.line_queue.is_empty()) and settle < 500:
+		await _frames(1)
+		settle += 1
+	await _frames(20)
+	await _capture("first-fifteen-gate")

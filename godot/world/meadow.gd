@@ -458,6 +458,10 @@ func _opening_complete() -> void:
 	_refresh_status()
 	_celebrate(sockets)
 	if is_instance_valid(opening):
+		# The route can run faster than the speech queue: a queued “one/two
+		# sunbeams” line must not answer the open gate. Keep the spark payoff,
+		# which belongs to the optional find, and drop the superseded progress.
+		_drop_stale_opening_lines()
 		_record(opening.guide_line())
 	_set_opening_visibility()
 	if is_instance_valid(island):
@@ -1673,6 +1677,19 @@ func _queue_or_record(line: Array) -> void:
 		line_queue.append(line)
 	else:
 		_record(line)
+
+
+func _drop_stale_opening_lines() -> void:
+	if line_queue.is_empty():
+		return
+	var keep: Array = []
+	for queued in line_queue:
+		if queued is Array and not queued.is_empty():
+			var id := str(queued[0])
+			if id.begins_with("opening-") and not id.begins_with("opening-spark"):
+				continue
+		keep.append(queued)
+	line_queue = keep
 
 
 func _on_lantern_lit(_id: String) -> void:

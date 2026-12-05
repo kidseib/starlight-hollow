@@ -84,11 +84,37 @@ func _run() -> void:
 	var root_beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
 	_check(root_beam != null, "The third sunbeam has a physical marker")
 	var bud_target: Node3D = root_beam.get_meta("target")
+	# The real route can outrun the voice queue. Seed a superseded progress
+	# line, the optional spark payoff and a normal quip so the purge is proven
+	# rather than passing on an empty queue.
+	game.line_queue = [
+		["opening-two-test", "Two sunbeams!", 1.0, ""],
+		["opening-spark-found-test", "Spark!", 1.0, ""],
+		["honey-test", "Honey!", 1.0, ""],
+	]
 	bud_target.zap()
 	await _frames(5)
 	_check(game.progress.sunbeam_count() == 3, "Zapping the golden bud completes the count")
 	_check(game.progress.opening_ready(), "Three sunbeams wake the opening")
 	_check(game.island.portals[0].get_meta("destination") == "grove" and not game.island.portals[0].get_meta("locked"), "The Grove arch opens")
+	var stale_opening := false
+	for queued in game.line_queue:
+		if queued is Array and not queued.is_empty():
+			var queued_id := str(queued[0])
+			if queued_id.begins_with("opening-") and not queued_id.begins_with("opening-spark"):
+				stale_opening = true
+	_check(not stale_opening, "The open gate drops stale sunbeam progress lines")
+	var kept_spark := false
+	var kept_honey := false
+	for queued in game.line_queue:
+		if queued is Array and not queued.is_empty():
+			var queued_id := str(queued[0])
+			if queued_id == "opening-spark-found-test":
+				kept_spark = true
+			elif queued_id == "honey-test":
+				kept_honey = true
+	_check(kept_spark, "The optional spark payoff survives the gate purge")
+	_check(kept_honey, "Non-opening queued lines survive the gate purge")
 	_check(game.tree_light.visible, "The Star Tree lights up")
 	_check(game.hud.opening_total == 3 and game.hud.opening_count == 3, "The HUD mirrors the full count")
 
