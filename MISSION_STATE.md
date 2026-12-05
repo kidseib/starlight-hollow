@@ -176,7 +176,7 @@ release candidate (the preparation log has 206 passing assertions).
 - **Voice:** 152 current Kokoro clips (the manifest) as shipped assets; the
   `.ogg` files on disk include superseded content-addressed bakes. A changed
   line is a new clip; a missing clip falls back to a chirp, never to TTS.
-- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (37
+- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (38
   checks, including the First Spark and the stale-line purge), `adventure_smoke`, `lesson_budget`,
   `physical_lessons`, `qa_complete_campaign` (103 checks in
   `build/qa/alpha10.9-campaign7/`), `finale_smoke` (63 checks),
