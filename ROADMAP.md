@@ -17,11 +17,12 @@ milestone ships one defining feature, the coherence fixes it exposes, and one
 quality slice so lighting, audio and performance do not starve. A version ships
 when its feature and gates are done, not on a date.
 
-Alpha 11.0 has begun. Its first slice is in: the First Spark, a tiny star caught
-in a sapling before the Meadow gate, with a spoken hint and a reason to look up.
-It reuses the saved `discoveries` path and keeps every existing progression
-order. The timed cold-open route and the remaining pre-gate discoveries follow in
-the same milestone.
+Alpha 11.0 has begun. The First Spark is in: a little spark caught in a sapling
+before the Meadow gate, with a spoken hint and a reason to look up. A timed
+fresh-save route now reaches the open Grove arch in 31 s with the spark and all
+three sunbeams, using normal input and no teleporting. It reuses the saved
+`discoveries` path and keeps every existing progression order. The post-Cove QA
+state cleanup and the cold-open humour beat follow in the same milestone.
 
 ### Milestones
 
@@ -48,7 +49,7 @@ the same milestone.
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
-| W2 | First 15 minutes | 2 — 11.0 | First Spark shipped; next the timed fresh-save route, then the post-Cove state cleanup |
+| W2 | First 15 minutes | 2 — 11.0 | First Spark and the 31 s timed route shipped; next the post-Cove state cleanup and the cold-open beat |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |

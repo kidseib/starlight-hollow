@@ -15,7 +15,7 @@ same scale as the table above: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week.
 | W-02 | **Done in 10.9.** Convert Meadow and Grove lessons to physical verbs (carry, sort, tune, build) | 10.9 | M | No answer row on the opening path; solved saves stay solved; campaign QA walks the new actions |
 | W-03 | **Done in 10.9.** Lesson-verb budget check in the suite | 10.9 | S | The suite counts the 29 station lessons (19 `pick`) and fails if quiz-shaped lessons rise above the agreed budget; the count only falls |
 | W-04 | **Next.** Convert the Falls and Peaks lessons that already own a prop | 10.9/11.0 | M | The wheel, sluice, spouts and bridge replace their quiz rows without new art debt |
-| W-05 | The first fifteen minutes: cold open, Honey's scheme, one discovery before the gate | 11.0 | L | A timed fresh-save route reaches the first gate with three discoveries and no reading |
+| W-05 | The first fifteen minutes: cold open, Honey's scheme, one discovery before the gate | 11.0 | L | First Spark and the 31 s timed route pass with three discoveries and no reading; next the post-Cove cleanup, cold-open beat and full capture |
 | W-06 | Per-island hour: ambient palette, fog cards, emissive accents, street-lamp logic | 11.1 | L | Five moods captured; draw calls within +10% of the 10.8 baseline |
 | W-07 | Second-layer secrets and collection ledger | 11.2 | M | Ten new finds reachable by curiosity, each with a spoken discovery and a visible reward |
 | W-08 | Postgame return reasons for every island | 11.2 | M | Three reasons to revisit; none repeat the ending ceremony |
