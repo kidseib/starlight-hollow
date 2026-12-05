@@ -12,6 +12,17 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Alpha 11.3 third slice — 5 December 2026 (godot-development)
+
+**The Pattern Tower.** No new tag; `godot-alpha.11.3` stays the first-slice release.
+
+- Pattern Peaks' landmark is now a real pattern tower: a tapered slate shaft on a stone plinth, copper bands and a copper needle, red banners, Sun/Star/Leaf medallions, a glass belfry with a warm lamp, and a weather vane that turns in the wind.
+- Zap it from the normal path to hear its wonder, or just walk up: the vane keeps turning until calm motion is turned on, then holds still where it is.
+- At dusk and night a **Cloud Button** waits near the tower. Walk into it, hear Honey's line, and the Codex treasure count goes to 21; it stays found after a reload.
+- The tower is 12 material-merged nodes, down from 17, and its measured share of the frame is about 14 draw calls. A new capture measures both day and night against a hidden-tower baseline.
+- One new spoken line brings the voice set to 168.
+- Verified at code `74504e6`: full suite 32/0 and native campaign 108/0 in 456 s (656 s including the suite); `island_hours` 158/0; native tower/Cloud Button capture 37/0 in 55 s.
+
 ## Alpha 11.3 second slice — 5 December 2026 (godot-development)
 
 **The Mill Turns.** No new tag; `godot-alpha.11.3` stays the first-slice release.

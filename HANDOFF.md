@@ -4,6 +4,38 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
+> **Alpha 11.3 third slice shipped (5 December 2026, code `74504e6`, no new
+> tag).** Pattern Peaks now has an authored **12-node pattern tower**: a pointed
+> slate shaft on a stone plinth, copper needle and bands, red banners,
+> Sun/Star/Leaf medallions, a glass belfry with a warm lamp, and a weather vane
+> that turns in ordinary play and holds its angle under reduced motion. The
+> tower is built entirely through `landmark_art.gd`'s `KINDS`; the runtime stores
+> typed `Parts` and calls `LandmarkArtBuilder.tick_wind` instead of owning a
+> spire branch. `Target` is typed; a rotor kind must declare `rotor_rest` in the
+> registry; collision bodies are named `SpirePlinth`, `SpireShaft` and
+> `SpireHead` and tested for ownership. A dusk/night **Cloud Button** at
+> `[3.2, -0.3507, 10.6]` is walked into through the ordinary proximity path,
+> captions `secret-peaks-cloudbutton`, removes itself, takes the Codex to **21**
+> and survives a reload. The GLB is **12 MeshInstance3D nodes / 11 materials**,
+> 20,376 triangles, 10,396 source / 28,789 GLB vertices, 1,058,440 bytes,
+> SHA-256 `e755216a93d18d21181b3f2c8159c5dfab5d1d704dfffd0e54eab3ec4da3cd43`,
+> from `godot/tools/build_peaks_spire.py`. Final gate on `74504e6`:
+> **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 108/0 campaign**, exit 0,
+> suite **196 s**, campaign **456 s**, 504 turn / 49 pitch injections and 0
+> look fallbacks, **656 s** from first suite log to campaign exit
+> (`godot/build/qa/alpha11.3-spire-gate4/`). Native capture **37/0 in 55 s**
+> (`godot/build/qa/alpha11.3-spire10/`): a real walk from the Peaks spawn to the
+> central approach, arrival ray, wonder, caption, vane/reduced motion, Cloud
+> Button at dusk, Codex `1 / 21`, rebuild and reload; the five stills and saved
+> capture log were inspected. Measured 1920×1010 with VSync off: day **412.0
+> calls / 5.60 ms / 6.47 ms p95**, hidden baseline 398.0, delta **14.0**; night
+> **421.8 / 6.01 / 7.06 ms**, baseline 408.0, delta **13.8**. `island_hours` is
+> **158/158**; voice set **168**. The tag
+> `godot-alpha.11.3` remains at `00a640e` (first slice); this slice is
+> branch-only. Next: the Words stage or Cove lighthouse, then character idles.
+> No human listening, child-paced, controller, touch or human visual pass was
+> done.
+>
 > **Alpha 11.3 second slice shipped (5 December 2026, code `fcecd25`, no new
 > tag).** Tallybrook Falls now has an authored **11-mesh mill wheel** behind the
 > counting-wheel stand: braced oak frame, twelve buckets, iron tyres, brass hub,

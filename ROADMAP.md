@@ -8,18 +8,22 @@ and their acceptance criteria live in this file; item detail is in
 
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
-the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open with two slices
+the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open with three slices
 shipped.** The first is annotated tag `godot-alpha.11.3` (object `df94d11`) at
 `00a640e` (5 December 2026); the second is on `godot-development` at `fcecd25`
-with no new tag. The Grove storybook and Tallybrook Falls mill wheel are both
-hand-authored Blender landmarks, with the night-only **Moonribbon** and the
-dusk/night **Last Drop** as return reasons. The first slice's gate is **32/0
-suite + 103/0 campaign in 579 s** (campaign 355 s), capture **16/0 in 35 s**,
+and the third at `74504e6`, with no new tag. The Grove storybook, Tallybrook
+Falls mill wheel and Pattern Peaks pattern tower are all hand-authored Blender
+landmarks, with the night-only **Moonribbon**, the dusk/night **Last Drop** and
+the dusk/night **Cloud Button** as return reasons. The first slice's gate is
+**32/0 suite + 103/0 campaign in 579 s** (campaign 355 s), capture **16/0 in 35 s**,
 `island_hours` **122/122**. The second slice's gate is **32/0 suite + 105/0
 campaign in 547 s** (campaign 351 s), capture **39/0 in 55 s**, `island_hours`
-**140/140**. `godot-alpha.11.2` remains at `fea35f6`, `godot-alpha.11.1` at
-`f7dbaf1` and `godot-alpha.11.0` at `c4a263e`; none moved. Two of W-09's ten
-placeholder targets are replaced; eight remain.
+**140/140**. The third slice's gate on `74504e6` is **32/0 suite + 108/0 campaign
+in 656 s** (suite 196 s, campaign 456 s), capture **37/0 in 55 s** with a
+measured **14-call** spire delta and **6.47/7.06 ms** p95 at 1920×1010,
+`island_hours` **158/158**. `godot-alpha.11.2` remains at `fea35f6`,
+`godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`; none moved.
+Three of W-09's ten placeholder targets are replaced; seven remain.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
@@ -67,7 +71,7 @@ evidence.
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Released** as `godot-alpha.11.2` at `fea35f6`: Moon Kettle, Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger; gate 32/0 suite + 103/0 campaign in 449 s, native three-find capture 34/0 in 46 s, `island_hours` 110/110. Human evidence open |
-| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (2/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop shipped at `fcecd25` (no new tag). Gate 32/0 + 105/0 in 547 s, `island_hours` 140/140, capture 39/0 in 55 s. Eight targets, sources/hashes/credits and character idles remain |
+| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (3/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop shipped at `fcecd25`; Peaks pattern tower and Cloud Button shipped at `74504e6` (no new tag). Final gate 32/0 + 108/0 in 656 s, `island_hours` 158/158, capture 37/0 in 55 s with measured 14-call delta. Seven targets, sources/hashes/credits and character idles remain |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
@@ -87,7 +91,7 @@ evidence.
 | W2 | First 15 minutes | 2 — 11.0 | Released as `godot-alpha.11.0` at `c4a263e`: First Spark, cold-open beat, post-Cove path fix, 25/0 full capture, 103/0 release campaign and versioned export |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | **Released in `godot-alpha.11.2` at `fea35f6`:** Moon Kettle, Sun Teacup, Between Bell, hour windows, Codex ledger and a three-find native capture; next three postgame return reasons per island |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Released in `godot-alpha.11.1` at `f7dbaf1`:** seven island hours, hourglasses, stars/fireflies/fog/lamps, saved choices, 32/0 suite and 103/0 release campaign |
-| W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |
+| W5 | Original Blender assets and animation | 5 — 11.3 | Three of ten replaced (Grove book, Falls wheel, Peaks tower); seven and the expressive-idle pass remain |
 | W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | Give Honey a running scheme and the others opinions; stage two hauntings |
 | W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |
 | W8 | Movement, camera, targeting, controller, UI, accessibility | 8 — 11.6 | Controller glyphs and remap; camera collision; caption scale |
