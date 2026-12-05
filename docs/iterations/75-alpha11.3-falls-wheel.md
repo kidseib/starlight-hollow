@@ -2,9 +2,9 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.3 Faces and Places — second slice, shipped on `godot-development`
-**Code checkpoint:** `dba9771`
-**Records:** `5306886`
-**Cycle:** started 10:50:36; **37 min 02 s** to the records commit
+**Code checkpoint:** `d6a7fa9`
+**Records:** the new records commit after `d6a7fa9`
+**Cycle:** started 10:50:36; 65 min to the records commit
 **Tags:** no new tag. `godot-alpha.11.3` remains the first-slice tag at `00a640e`
 (tag object `df94d11`); 11.0, 11.1 and 11.2 are unchanged.
 
@@ -49,31 +49,34 @@ runtime rather than duplicated.
 4.5.3. Static timber, stone, brass and moss merge by material; the turning parts
 merge by material under one `WheelRotor` empty. The finished GLB is **11 meshes**
 (7 static, 4 rotor), **1,624,508 bytes**, SHA-256
-`0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`.
+`0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`, with
+**28,168 triangles / 45,116 vertices**.
 The near shroud is smaller than the far one so the buckets read from the
 landing path instead of the wheel looking like a ship's wheel. The lantern sits
 proud of the near post, and a warm spill light crosses the wheel face at night.
 
-The model is authored at the old local footprint (about 4.7 × 1.5 m, 3.3 m
-tall before the landmark's 1.35 scale). The flume water stays procedural because
-the runtime toggles it with the repair quest. Collision covers the plinth, both
-piers and a thin wheel disc; the route around both sides stays open.
+The model is 4.7 m wide, 2.8 m deep including the feeder gantry, and 3.3 m tall
+before the landmark's 1.35 scale. The flume water stays procedural because the
+runtime toggles it with the repair quest. Collision covers the plinth, both
+piers, both rear gantry legs and a thin wheel disc; the route around both sides
+stays open.
 
 ## Verification
 
-- Full gate `godot/build/qa/alpha11.3-wheel-gate/`: **suite 32/0; campaign
-  103/0 in 351 s** (suite portion 218 s; 573 s from the first suite log to
+- Full gate `godot/build/qa/alpha11.3-wheel-gate2/`: **suite 32/0; campaign
+  103/0 in 354 s** (suite portion 187 s; 562 s from the first suite log to
   the campaign exit),
   **504 turn / 49 pitch injections**; exit 0.
-- `island_hours_smoke`: **138 PASS / 0 FAIL**, including the authored wheel,
-  measured 11 meshes, four collision bodies, still-broken/turning/reduced-motion
-  rotor behaviour, the dusk/night window, shipped clip, walk-in, removal,
-  reload and ledger increment.
-- Native `qa_falls_wheel_capture`: **22 checks / 0 failures in 36 s**
-  (`godot/build/qa/alpha11.3-wheel6/`), day and night wheel stills, the Last
-  Drop walked into through proximity, the caption checked, the Codex opened at
-  `1 / 20`, and the save reloaded. The stills were inspected; this is not a
-  human visual review.
+- `island_hours_smoke`: **139 PASS / 0 FAIL**, including the authored wheel,
+  measured 11 meshes, six collision bodies, a turning wheel that stays on its
+  axle, still-broken/turning/reduced-motion behaviour, the dusk/night window,
+  shipped clip, walk-in, removal, reload and ledger increment.
+- Native `qa_falls_wheel_capture`: **27 checks / 0 failures in 52 s**
+  (`godot/build/qa/alpha11.3-wheel7/`), broken and repaired turning-wheel
+  stills, day and night wheel stills, the Last Drop walked into through
+  proximity, the caption checked, a real island rebuild proving the drop does
+  not respawn or pay twice, the Codex opened at `1 / 20` after it, and the save
+  reloaded. The stills were inspected; this is not a human visual review.
 - The existing `qa_moonribbon_capture` still passes **16/0 in 36 s** after the
   extraction (`build/qa/alpha11.3-moonribbon-check/`), so the book did not
   change behaviour.

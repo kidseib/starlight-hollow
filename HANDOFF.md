@@ -4,7 +4,7 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.3 second slice shipped (5 December 2026, code `dba9771`, no new
+> **Alpha 11.3 second slice shipped (5 December 2026, code `d6a7fa9`, no new
 > tag).** Tallybrook Falls now has an authored **11-mesh mill wheel** behind the
 > counting-wheel stand: braced oak frame, twelve buckets, iron tyres, brass hub,
 > lantern and a rotor that turns only after the repair, holding its angle under
@@ -17,10 +17,11 @@ session left.
 > 11 material-merged meshes (7 static, 4 rotor), **1,624,508 bytes**, SHA-256
 > `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`, from
 > `godot/tools/build_falls_wheel.py`. The gate on the exact code passed **SUITE
-> PASSED + CAMPAIGN PASSED: 32/0 suite and 103/0 campaign in 573 s** (campaign
-> 351 s, 504 turn / 49 pitch injections; `godot/build/qa/alpha11.3-wheel-gate/`).
-> Native `qa_falls_wheel_capture` passed **22/0 in 36 s**
-> (`godot/build/qa/alpha11.3-wheel6/`); `island_hours` is **138/138** and the
+> PASSED + CAMPAIGN PASSED: 32/0 suite and 103/0 campaign in 562 s** (campaign
+> 354 s, 504 turn / 49 pitch injections; `godot/build/qa/alpha11.3-wheel-gate2/`).
+> Native `qa_falls_wheel_capture` passed **27/0 in 52 s**
+> (`godot/build/qa/alpha11.3-wheel7/`), including a repaired turning still and
+> a real island rebuild; `island_hours` is **139/139** and the
 > voice set is **167**. The tag `godot-alpha.11.3` remains at `00a640e` (first
 > slice); this slice is branch-only. Next: Peaks spire, then the remaining six
 > W-09 props and character idles. No human listening, child-paced, controller,
