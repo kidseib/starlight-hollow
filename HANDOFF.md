@@ -24,8 +24,8 @@ session left.
 > through the normal interaction ray, a repaired turning still and a real
 > island rebuild; `island_hours` is **140/140** and the
 > voice set is **167**. The tag `godot-alpha.11.3` remains at `00a640e` (first
-> slice); this slice is branch-only. Next: Peaks spire, then the remaining six
-> W-09 props and character idles. No human listening, child-paced, controller,
+> slice); this slice is branch-only. Next: Peaks spire, then the remaining seven
+> W-09 targets and character idles. No human listening, child-paced, controller,
 > touch or human visual pass was done.
 >
 > **Alpha 11.3 first slice released (5 December 2026, annotated tag
