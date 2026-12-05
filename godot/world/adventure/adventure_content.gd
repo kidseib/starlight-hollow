@@ -15,7 +15,10 @@ var hub: Dictionary
 var sky_writer: Dictionary
 var quests: Dictionary
 var finale: Dictionary
+var hours: Dictionary
+var hour_hint: Array = []
 var cinematic: Array = []
+var cinematic_at: Array = []
 var pages: Dictionary = {}
 var recordings: Dictionary = {}
 
@@ -24,6 +27,8 @@ func _init() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	zones = data.zones
 	finale = data.finale
+	hours = data.get("hours", {})
+	hour_hint = data.get("hour_hint", [])
 	lines = data.lines
 	star_order = data.star_order
 	sun_clock = data.sun_clock
@@ -31,7 +36,9 @@ func _init() -> void:
 	hub = data.hub
 	sky_writer = data.sky_writer
 	quests = JSON.parse_string(FileAccess.get_file_as_string(QUESTS))
-	cinematic = zones.get("meadow", {}).get("opening", {}).get("cinematic", [])
+	var opening: Dictionary = zones.get("meadow", {}).get("opening", {})
+	cinematic = opening.get("cinematic", [])
+	cinematic_at = opening.get("cinematic_at", [])
 
 
 func glyph(index: int) -> AtlasTexture:

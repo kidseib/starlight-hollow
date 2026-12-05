@@ -799,6 +799,7 @@ func _load_island(id: String, previous := "") -> void:
 	island.portal_reached.connect(_request_travel)
 	island.berry_collected.connect(_collect_berry)
 	island.discovery_found.connect(_discover)
+	island.hour_hinted.connect(_queue_or_record)
 	island.bundle_gathered.connect(garden.gather)
 	island.lantern_lit.connect(_on_lantern_lit)
 	island.shard_found.connect(func(line: Array) -> void:
@@ -814,6 +815,8 @@ func _load_island(id: String, previous := "") -> void:
 	)
 	island.enabled = true
 	add_child(island)
+	if is_instance_valid(island.hour):
+		island.hour.turned.connect(func() -> void: sound.effect("coin"))
 	if is_instance_valid(island.quest):
 		island.quest.changed.connect(_refresh_status)
 		island.quest.cue.connect(func(name: String) -> void:
@@ -865,6 +868,8 @@ func _load_island(id: String, previous := "") -> void:
 	pip.position = position_on_arrival + explorer.basis * Vector3(-1.2, 1.78, -3.2)
 	guide_time = 0.0
 	_set_sky(island.definition.palette)
+	if is_instance_valid(island.hour):
+		island.hour.enter($Air.environment, $Sun)
 	if is_instance_valid(sound):
 		sound.set_zone("wishing-lights" if id == "hollow" and progress.wishing_lights_complete() else island.id)
 	_update_tree()

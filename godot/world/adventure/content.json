@@ -162,6 +162,166 @@
       }
     ]
   },
+  "hour_hint": [
+    "hour-hint",
+    "A little hourglass! Zap it and the whole island tries a different time of day."
+  ],
+  "hours": {
+    "dawn": {
+      "name": "Dawn",
+      "sky_top": 6987719,
+      "sky_bottom": 16766959,
+      "grass": 8366686,
+      "fog": 15915460,
+      "ambient": 16767160,
+      "sun": 16758126,
+      "sun_angle": [-18, -50],
+      "sun_energy": 0.78,
+      "ambient_energy": 0.55,
+      "background_energy": 0.86,
+      "fog_density": 0.00035,
+      "fog_sky_affect": 0.12,
+      "stars": 0.0,
+      "lamp": 0.12,
+      "sky_curve": 0.23,
+      "line": [
+        "hour-dawn",
+        "Dawn! Everything is stretching. Even the grass is yawning."
+      ]
+    },
+    "green-noon": {
+      "name": "Green Noon",
+      "sky_top": 6268888,
+      "sky_bottom": 15267812,
+      "grass": 7249749,
+      "fog": 14545891,
+      "ambient": 15004376,
+      "sun": 16774870,
+      "sun_angle": [-64, -22],
+      "sun_energy": 0.95,
+      "ambient_energy": 0.54,
+      "background_energy": 0.84,
+      "fog_density": 0.00022,
+      "fog_sky_affect": 0.08,
+      "stars": 0.0,
+      "lamp": 0.0,
+      "sky_curve": 0.18,
+      "line": [
+        "hour-green-noon",
+        "Green noon. The leaves are showing off. I respect it."
+      ]
+    },
+    "mist": {
+      "name": "Mist",
+      "sky_top": 6196904,
+      "sky_bottom": 14475754,
+      "grass": 7575418,
+      "fog": 14149864,
+      "ambient": 14280932,
+      "sun": 16773326,
+      "sun_angle": [-22, -100],
+      "sun_energy": 0.62,
+      "ambient_energy": 0.58,
+      "background_energy": 0.88,
+      "fog_density": 0.00075,
+      "fog_sky_affect": 0.20,
+      "stars": 0.0,
+      "lamp": 0.28,
+      "sky_curve": 0.20,
+      "line": [
+        "hour-mist",
+        "Mist! The whole island is wearing a cloud as a hat. Very mysterious."
+      ]
+    },
+    "golden": {
+      "name": "Golden Hour",
+      "sky_top": 9136796,
+      "sky_bottom": 16761466,
+      "grass": 10193755,
+      "fog": 16765851,
+      "ambient": 16765600,
+      "sun": 16754770,
+      "sun_angle": [-10, -35],
+      "sun_energy": 0.74,
+      "ambient_energy": 0.50,
+      "background_energy": 0.86,
+      "fog_density": 0.00045,
+      "fog_sky_affect": 0.14,
+      "stars": 0.08,
+      "lamp": 0.45,
+      "sky_curve": 0.22,
+      "line": [
+        "hour-golden",
+        "Golden hour. Everything looks expensive. Even the mud."
+      ]
+    },
+    "dusk": {
+      "name": "Dusk",
+      "sky_top": 4078191,
+      "sky_bottom": 16752266,
+      "grass": 6966389,
+      "fog": 13209502,
+      "ambient": 11045816,
+      "sun": 16747882,
+      "sun_angle": [-3, -28],
+      "sun_energy": 0.55,
+      "ambient_energy": 0.40,
+      "background_energy": 0.88,
+      "fog_density": 0.00060,
+      "fog_sky_affect": 0.18,
+      "stars": 0.55,
+      "lamp": 0.82,
+      "sky_curve": 0.24,
+      "line": [
+        "hour-dusk",
+        "Dusk. The fireflies are clocking in. Union rules."
+      ]
+    },
+    "low-tide": {
+      "name": "Low Tide",
+      "sky_top": 4426692,
+      "sky_bottom": 15267827,
+      "grass": 11899517,
+      "fog": 14217456,
+      "ambient": 14741736,
+      "sun": 16774344,
+      "sun_angle": [-58, -10],
+      "sun_energy": 0.92,
+      "ambient_energy": 0.56,
+      "background_energy": 0.84,
+      "fog_density": 0.00030,
+      "fog_sky_affect": 0.10,
+      "stars": 0.0,
+      "lamp": 0.05,
+      "sky_curve": 0.18,
+      "line": [
+        "hour-low-tide",
+        "Low tide! The sea has left its pockets on the sand. Check them."
+      ]
+    },
+    "night": {
+      "name": "Night",
+      "sky_top": 923704,
+      "sky_bottom": 3359595,
+      "grass": 3425870,
+      "fog": 3095125,
+      "ambient": 5592463,
+      "sun": 12175359,
+      "sun_angle": [-24, 150],
+      "sun_energy": 0.38,
+      "ambient_energy": 0.34,
+      "background_energy": 0.92,
+      "fog_density": 0.00045,
+      "fog_sky_affect": 0.20,
+      "stars": 1.0,
+      "lamp": 1.0,
+      "sky_curve": 0.28,
+      "line": [
+        "hour-night",
+        "Night. The stars are out, and the moon is showing off again."
+      ]
+    }
+  },
   "zones": {
     "meadow": {
       "shard": [
@@ -170,6 +330,7 @@
         -34.33153843918581
       ],
       "name": "Sunbeam Meadow",
+      "hour_start": "dawn",
       "radius": 60,
       "palette": {
         "skyTop": 6079743,
@@ -602,6 +763,7 @@
             "Honey has been looking for a brave explorer. That explorer is you."
           ]
         ],
+        "cinematic_at": [0.35, 4.8, 9.2],
         "cold_open": {
           "at": 13.4,
           "duration": 8.6,
@@ -689,6 +851,7 @@
         -1.3904949770043595
       ],
       "name": "Letterleaf Grove",
+      "hour_start": "green-noon",
       "radius": 58,
       "palette": {
         "skyTop": 5556479,
@@ -1370,6 +1533,7 @@
         -0.9032772849360348
       ],
       "name": "Tallybrook Falls",
+      "hour_start": "mist",
       "radius": 58,
       "palette": {
         "skyTop": 4175615,
@@ -2521,6 +2685,7 @@
         33.11563537268984
       ],
       "name": "Pattern Peaks",
+      "hour_start": "golden",
       "radius": 58,
       "palette": {
         "skyTop": 6975231,
@@ -3207,6 +3372,7 @@
         -35.97143352368457
       ],
       "name": "Storysong Glade",
+      "hour_start": "dusk",
       "radius": 58,
       "palette": {
         "skyTop": 16757881,
@@ -5789,6 +5955,7 @@
         1.3904949770043618
       ],
       "name": "Pebblecount Cove",
+      "hour_start": "low-tide",
       "radius": 58,
       "palette": {
         "skyTop": 2074592,
@@ -6486,6 +6653,7 @@
         -10.383731551367301
       ],
       "name": "Lantern Hollow",
+      "hour_start": "night",
       "radius": 46,
       "palette": {
         "skyTop": 2828902,

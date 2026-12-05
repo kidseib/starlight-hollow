@@ -34,5 +34,13 @@
   { "id": "physical-prompt-grove-m", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... moon? Carry the M stone to the hollow!" },
   { "id": "physical-hint-grove-m", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Moon starts with mmm. Mmm, moon. Carry the M stone." },
   { "id": "physical-prompt-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "One more! Which letter ends the word... cat? Carry the T stone to the hollow!" },
-  { "id": "physical-hint-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Cat ends with tuh. Cat! Carry the T stone." }
+  { "id": "physical-hint-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Cat ends with tuh. Cat! Carry the T stone." },
+  { "id": "hour-hint", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "A little hourglass! Zap it and the whole island tries a different time of day." },
+  { "id": "hour-dawn", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Dawn! Everything is stretching. Even the grass is yawning." },
+  { "id": "hour-green-noon", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Green noon. The leaves are showing off. I respect it." },
+  { "id": "hour-mist", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Mist! The whole island is wearing a cloud as a hat. Very mysterious." },
+  { "id": "hour-golden", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Golden hour. Everything looks expensive. Even the mud." },
+  { "id": "hour-dusk", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Dusk. The fireflies are clocking in. Union rules." },
+  { "id": "hour-low-tide", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Low tide! The sea has left its pockets on the sand. Check them." },
+  { "id": "hour-night", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Night. The stars are out, and the moon is showing off again." }
 ]

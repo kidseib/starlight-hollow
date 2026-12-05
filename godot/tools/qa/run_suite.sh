@@ -21,6 +21,7 @@ TESTS=(
   "collision_audit||tests/collision_audit.gd"
   "facing||tests/facing_smoke.gd"
   "art_style||tests/art_style_smoke.gd"
+  "island_hours||tests/island_hours_smoke.gd"
   "arrival_view||tests/arrival_view_smoke.gd"
   "music||tests/music_smoke.gd"
   "narration||tests/narration_smoke.gd"

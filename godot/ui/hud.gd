@@ -55,10 +55,12 @@ var save: AdventureSave
 var voice_player: AudioStreamPlayer
 var settings := ConfigFile.new()
 var captions_enabled := true
-## Set by the opening cinematic: captions must stay readable while the
+## Held by the opening cinematic: captions must stay readable while the
 ## explorer is deliberately inactive, or every spoken cinematic line is silent
-## text-wise as well as spoken.
-var force_captions := false
+## text-wise as well as spoken. This is private so a scene cannot leave the
+## override behind by writing a public flag; the cinematic owns the hold through
+## methods and releases it in finish().
+var _captioned_hold := false
 var large_ui := false
 ## True once the child uses the controller, false again on any key or mouse
 ## input. Drives which control legend the HUD draws.
@@ -181,13 +183,25 @@ func _ready() -> void:
 	caption_card.hide()
 
 
+func hold_captions() -> void:
+	_captioned_hold = true
+
+
+func release_captions() -> void:
+	_captioned_hold = false
+
+
+func captions_held() -> bool:
+	return _captioned_hold
+
+
 func _process(delta: float) -> void:
 	var playing := is_instance_valid(explorer) and explorer.active
 	aim_pulse = fmod(aim_pulse + delta * 2.4, 1.0) if aiming else 0.0
 	hit_flash = maxf(0.0, hit_flash - delta * 4.5)
-	if playing or force_captions:
+	if playing or _captioned_hold:
 		caption_time = maxf(0, caption_time - delta)
-	caption_card.visible = caption_time > 0 and (playing or force_captions) and captions_enabled
+	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled
 	caption.add_theme_font_size_override("font_size", 26 if large_ui else 22)
 	if caption_card.visible:
 		var width := minf(670, size.x - 36)

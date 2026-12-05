@@ -10,6 +10,7 @@ signal sparkle_found(id: String)
 signal bundle_gathered(kind: String)
 signal shard_found(line: Array)
 signal lantern_lit(id: String)
+signal hour_hinted(line: Array)
 signal quest_completed(quest: IslandQuest)
 
 const WishingLights = preload("res://world/adventure/wishing_lights.gd")
@@ -60,6 +61,7 @@ var grove_story: GroveStory
 var wishing_lights: WishingLights
 var sluice: FallsSluice
 var regional_ending: RegionalEnding
+var hour: IslandHour
 var beacon_light: OmniLight3D
 var beacon_lens: MeshInstance3D
 var beacon_cold := Scenery.material(Color("#858ea0"))
@@ -140,6 +142,7 @@ func _ready() -> void:
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
 	_add_landmark()
+	_add_island_hour()
 	_add_watchers()
 	_add_inventor()
 	_add_oddities()
@@ -227,10 +230,26 @@ func _ready() -> void:
 	update_berry()
 
 
+func _add_island_hour() -> void:
+	hour = IslandHour.new()
+	hour.name = "IslandHour"
+	add_child(hour)
+	hour.setup(catalog, self, id)
+	hour.build(definition)
+	hour.changed.connect(func(_key: String, line: Array) -> void:
+		if is_instance_valid(honey):
+			honey.cheer(1.1)
+		narrated.emit(line)
+	)
+	hour.hinted.connect(func(line: Array) -> void: hour_hinted.emit(line))
+
+
 func _scenery_exclusions() -> Array[Vector4]:
 	# Keep a clear bubble around every place the camera can appear: props inside it
 	# fill the whole arrival view.
 	var out: Array[Vector4] = [Vector4(0, 0, 7, 0)]
+	var hour_at := IslandHour.stand_position(definition)
+	out.append(Vector4(hour_at.x, hour_at.z, 4.2, 0))
 	if definition.has("spawn"):
 		var spawn_at: Array = definition.spawn
 		out.append(Vector4(float(spawn_at[0]), float(spawn_at[2]), 6.5, 0))
@@ -319,6 +338,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
 	_tick_landmark(delta, explorer.reduced_motion)
+	if is_instance_valid(hour):
+		hour.tick(delta, explorer)
 	if is_instance_valid(wishing_lights):
 		wishing_lights.tick(delta, explorer)
 	if is_instance_valid(regional_ending):

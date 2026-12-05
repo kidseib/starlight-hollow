@@ -18,6 +18,11 @@ func _run() -> void:
 	await _frames(5)
 	var cine: IntroCinematic = game.cinematic
 	_check(is_instance_valid(cine), "Opening cinematic exists with a display")
+	_check(cine.timeline != null and cine.timeline.cinematic_lines.size() == 3, "The opening has one timeline owner for its three cinematic lines")
+	if cine.timeline != null and cine.timeline.cinematic_lines.size() == 3:
+		_check(float(cine.timeline.cinematic_lines[0]["at"]) == 0.35 and float(cine.timeline.cinematic_lines[2]["at"]) == 9.2, "Cinematic line times come from content, not a second hardcoded table")
+	_check(is_equal_approx(cine.finish_at, cine.cold_open.end_at() + 0.4), "The finish is derived from the cold-open end")
+	_check(is_equal_approx(cine.cold_open_start, cine.cold_open.start_at), "The cold-open start has one owner")
 
 	game._enter()
 	await _frames(2)
@@ -34,7 +39,7 @@ func _run() -> void:
 	game.entered = false
 	game.explorer.set_active(false)
 	_check(cine.play(), "Cinematic can start again for the completion check")
-	_check(game.hud.force_captions, "Cinematic captions stay visible while the explorer is inactive")
+	_check(game.hud.captions_held(), "Cinematic captions stay visible while the explorer is inactive")
 	cine.elapsed = cine.cold_open_start + 0.1
 	cine._process(0.1)
 	_check(cine.cold_open != null and cine.cold_open.fired, "The cinematic starts the cold-open beat")
@@ -43,7 +48,7 @@ func _run() -> void:
 	await _frames(2)
 	_check(cine.finished_once and not cine.playing, "Cinematic completes on its own timer")
 	_check(cine.cold_open.line_ids.size() == 2, "The cinematic delivers both cold-open lines")
-	_check(not game.hud.force_captions, "Cinematic caption override ends with the beat")
+	_check(not game.hud.captions_held(), "Cinematic caption override ends with the beat")
 	_check(game.explorer.active, "Player is active after automatic completion")
 
 	cine.lines = []

@@ -41,6 +41,8 @@ func _run() -> void:
 	_collect_pairs(catalog.garden, referenced)
 	_collect_pairs(catalog.sun_clock, referenced)
 	_collect_pairs(catalog.sky_writer, referenced)
+	_collect_pairs(catalog.hours, referenced)
+	_collect_pairs(catalog.hour_hint, referenced)
 	var missing := 0
 	for id: String in referenced:
 		if not FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % id):

@@ -26,6 +26,9 @@ var story := {}
 var return_lights := {}
 var quests := {}
 var quest_items := {}
+## Per-island authored hour selected by the child. Values are keys from
+## content.hours; absent zones fall back to the zone's authored start.
+var hours := {}
 const SUBJECTS := ["letters", "words", "numbers", "patterns", "memory", "time"]
 var learning := {}
 var difficulty := "auto"
@@ -138,6 +141,12 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		zone = latest.zone
 	if zone != "meadow" and not island_unlocked(zone) and not _zone_has_progress(zone):
 		zone = "meadow"
+	var saved_hours: Variant = latest.get("hours")
+	if saved_hours is Dictionary:
+		for zone_id: String in content.zones:
+			var chosen: Variant = saved_hours.get(zone_id)
+			if chosen is String and content.hours.has(chosen):
+				hours[zone_id] = chosen
 
 
 func write() -> void:
@@ -152,6 +161,7 @@ func write() -> void:
 		"version": 1, "revision": revision, "profile": profile, "zone": zone, "ended": ended,
 		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
 		"story": story.keys(), "return_lights": return_lights.keys(),
+		"hours": hours,
 		"quests": quests.keys(), "quest_items": quest_items.keys(),
 		"bundles": bundles, "gifts": gifts, "gates": gates.keys(), "arbor": arbor, "wishes": wishes, "legacy_bonus": legacy_bonus,
 		"upgrades": upgrades.keys(), "shards": shards.keys(), "placed": placed.keys(), "grotto": grotto,
@@ -164,6 +174,20 @@ func write() -> void:
 		push_warning("Could not save the adventure checkpoint.")
 		return
 	checkpoint = revision
+
+
+func hour_for(zone_id: String) -> String:
+	var chosen: Variant = hours.get(zone_id, "")
+	if chosen is String and content.hours.has(chosen) and HourRules.is_valid(chosen):
+		return chosen
+	return HourRules.default_for(content, zone_id)
+
+
+func set_hour(zone_id: String, hour_key: String) -> bool:
+	if not content.zones.has(zone_id) or not content.hours.has(hour_key) or not HourRules.is_valid(hour_key):
+		return false
+	hours[zone_id] = hour_key
+	return true
 
 
 func island_unlocked(id: String) -> bool:

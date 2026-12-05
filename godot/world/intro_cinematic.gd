@@ -22,11 +22,12 @@ var next_line := 0
 var lines: Array = []
 var tree_glow: OmniLight3D
 var cold_open: ColdOpen
+var timeline: OpeningTimeline
 var effects
-var cold_open_start := 13.4
+var cold_open_start := 0.0
 var cold_open_started := false
 var cold_open_done := false
-var finish_at := 13.4
+var finish_at := 0.0
 var snore_time := 0.0
 var honey_recoil := 0.0
 
@@ -39,10 +40,12 @@ func setup(content: AdventureContent, meadow_world: MeadowWorld, explorer: Explo
 	voice = speech
 	honey = guide
 	effects = sound_effects
-	cold_open = beat
+	timeline = OpeningTimeline.new()
+	timeline.setup(content, beat)
+	cold_open = timeline.cold_open
+	cold_open_start = timeline.cold_open_start
+	finish_at = timeline.finish_at
 	if is_instance_valid(cold_open):
-		cold_open_start = cold_open.start_at
-		finish_at = maxf(13.4, cold_open.end_at() + 0.4)
 		cold_open.line_ready.connect(_speak_cold_open)
 		cold_open.cue_fired.connect(_cold_open_cue)
 		cold_open.finished.connect(func() -> void: cold_open_done = true)
@@ -53,7 +56,7 @@ func setup(content: AdventureContent, meadow_world: MeadowWorld, explorer: Explo
 	add_child(camera)
 	camera.position = TITLE_POS
 	camera.look_at(TITLE_LOOK, Vector3.UP)
-	lines = content.cinematic
+	lines = timeline.cinematic_lines
 	tree_glow = OmniLight3D.new()
 	tree_glow.light_color = Color("#ffd18a")
 	tree_glow.light_energy = 0.0
@@ -93,7 +96,7 @@ func play() -> bool:
 		player.set_active(false)
 	if is_instance_valid(hud):
 		hud.hide_menu()
-		hud.force_captions = true
+		hud.hold_captions()
 		hud.say("", 0.1)
 	camera.make_current()
 	if is_instance_valid(honey):
@@ -114,7 +117,7 @@ func finish() -> void:
 	if is_instance_valid(voice):
 		voice.stop()
 	if is_instance_valid(hud):
-		hud.force_captions = false
+		hud.release_captions()
 	if is_instance_valid(camera):
 		camera.current = false
 	if is_instance_valid(honey) and is_instance_valid(player):
@@ -143,7 +146,7 @@ func _process(delta: float) -> void:
 		if honey_recoil > 0.0:
 			honey_recoil = maxf(0.0, honey_recoil - delta)
 			honey.position.x = 4.0 + sin((0.55 - honey_recoil) * 24.0) * 0.18
-	if next_line < lines.size() and elapsed >= [0.35, 4.8, 9.2][next_line]:
+	if next_line < lines.size() and elapsed >= float(lines[next_line]["at"]):
 		_speak_next()
 	if is_instance_valid(cold_open) and not cold_open_started and elapsed >= cold_open_start:
 		cold_open.start()
@@ -161,7 +164,8 @@ func _process(delta: float) -> void:
 func _speak_next() -> void:
 	if next_line >= lines.size():
 		return
-	var line: Array = lines[next_line]
+	var row: Dictionary = lines[next_line]
+	var line: Array = row["line"]
 	next_line += 1
 	_speak_cold_open(line)
 

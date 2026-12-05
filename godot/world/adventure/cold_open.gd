@@ -11,7 +11,7 @@ signal finished
 
 var lines: Array = []
 var cues: Array = []
-var start_at := 13.4
+var start_at := 0.0
 var duration := 0.0
 var elapsed := 0.0
 var next_line := 0
@@ -38,7 +38,7 @@ func setup(spec: Dictionary) -> void:
 	next_line = 0
 	next_cue = 0
 	dropped = 0
-	start_at = _time(spec.get("at", 13.4), 13.4)
+	start_at = _time(spec.get("at", 0.0), 0.0)
 	var raw_lines: Array = spec.get("lines", []) if spec.get("lines", []) is Array else []
 	var raw_times: Array = spec.get("line_at", []) if spec.get("line_at", []) is Array else []
 	var line_rows: Array = []

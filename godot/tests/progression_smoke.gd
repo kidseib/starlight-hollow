@@ -74,7 +74,17 @@ func _run() -> void:
 	var lights_reload := AdventureSave.new(content, base + "-hostile-lights")
 	_check(lights_reload.return_lights.is_empty(), "Return lights cannot exist before the ending")
 
-	for suffix in ["", "-late", "-legacy", "-hostile", "-story", "-hostile-lights"]:
+	var hostile_hours := AdventureSave.new(content, base + "-hours")
+	hostile_hours.hours["meadow"] = "teatime"
+	hostile_hours.hours["invented-island"] = "night"
+	hostile_hours.write()
+	var hours_reload := AdventureSave.new(content, base + "-hours")
+	_check(hours_reload.hours.is_empty(), "Unknown hour keys are discarded on load")
+	_check(hours_reload.hour_for("meadow") == "dawn", "An old save defaults to the island's authored hour")
+	_check(not hostile_hours.set_hour("meadow", "teatime"), "An unknown hour cannot be selected")
+	_check(hostile_hours.set_hour("meadow", "night") and hostile_hours.hour_for("meadow") == "night", "A known hour saves on its island")
+
+	for suffix in ["", "-late", "-legacy", "-hostile", "-story", "-hostile-lights", "-hours"]:
 		for slot in 2:
 			DirAccess.remove_absolute("%s%s-%d.json" % [base, suffix, slot])
 	print("Progression smoke: %d failure(s)" % errors)

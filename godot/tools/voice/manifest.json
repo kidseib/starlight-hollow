@@ -1385,7 +1385,79 @@
       "pool": "opening",
       "ms": 3075,
       "bytes": 25601
+    },
+    "hour-hint": {
+      "hash": "783944dd804b",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A little hourglass! Zap it and the whole island tries a different time of day.",
+      "pool": "hour",
+      "ms": 4900,
+      "bytes": 38896
+    },
+    "hour-dawn": {
+      "hash": "25856f8ed043",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Dawn! Everything is stretching. Even the grass is yawning.",
+      "pool": "hour",
+      "ms": 4000,
+      "bytes": 31731
+    },
+    "hour-green-noon": {
+      "hash": "5a78364093d3",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Green noon. The leaves are showing off. I respect it.",
+      "pool": "hour",
+      "ms": 3550,
+      "bytes": 28536
+    },
+    "hour-mist": {
+      "hash": "34d899b42df2",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Mist! The whole island is wearing a cloud as a hat. Very mysterious.",
+      "pool": "hour",
+      "ms": 4600,
+      "bytes": 36065
+    },
+    "hour-golden": {
+      "hash": "165e2f78b650",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Golden hour. Everything looks expensive. Even the mud.",
+      "pool": "hour",
+      "ms": 3950,
+      "bytes": 31855
+    },
+    "hour-dusk": {
+      "hash": "6f7aba8f20ad",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Dusk. The fireflies are clocking in. Union rules.",
+      "pool": "hour",
+      "ms": 3825,
+      "bytes": 29711
+    },
+    "hour-low-tide": {
+      "hash": "797bfe7fa9e7",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Low tide! The sea has left its pockets on the sand. Check them.",
+      "pool": "hour",
+      "ms": 4350,
+      "bytes": 34399
+    },
+    "hour-night": {
+      "hash": "1892f1c154cf",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Night. The stars are out, and the moon is showing off again.",
+      "pool": "hour",
+      "ms": 3725,
+      "bytes": 29492
     }
   },
-  "updated": "2026-12-05T07:00:54.983Z"
+  "updated": "2026-12-05T09:04:00.356Z"
 }

@@ -41,6 +41,11 @@ func _run() -> void:
 			_check(float(line_row["at"]) >= previous_end, "The cold-open lines do not overlap")
 		if line_clip != null:
 			previous_end = float(line_row["at"]) + line_clip.get_length()
+	var timeline := OpeningTimeline.new()
+	timeline.setup(game.catalog, game.cold_open)
+	_check(is_equal_approx(timeline.cold_open_start, game.cold_open.start_at), "The opening timeline owns the cold-open start")
+	_check(is_equal_approx(timeline.finish_at, game.cold_open.end_at() + 0.4), "The opening timeline derives the finish from the cold-open end")
+	_check(timeline.cinematic_lines.size() == 3 and float(timeline.cinematic_lines[0]["at"]) == 0.35 and float(timeline.cinematic_lines[2]["at"]) == 9.2, "The opening timeline reads cinematic times from content")
 	var no_duration := ColdOpen.new()
 	no_duration.setup({
 		"line_at": [0.8, 4.8],
