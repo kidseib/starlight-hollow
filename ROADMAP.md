@@ -10,7 +10,7 @@ The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
 the operating contract. Alpha 8 and Alpha 9 are closed history; Alpha 11.0 (tag
 `godot-alpha.11.0` at `c4a263e`, released 5 December 2026) is the current
-published build.
+published build. Alpha 11.1 is **in progress** on the branch and is not tagged.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
@@ -31,8 +31,20 @@ packaged smoke both report `godot-alpha.11.0`; the smoke passes at 116.4 FPS
 mean / 8.33 ms p95. The tag points at release code `c4a263e`; the records
 checkpoints follow. Tags are immutable and were not moved, so a tag
 checkout shows the earlier pre-release records; HEAD is authoritative.
-Human/child listening, child-paced play, controller and touch remain open
-evidence.
+
+**Alpha 11.1 in progress** on code `9f23a3e` (following `3f0c65a`). Every island
+owns one authored hour and a findable hourglass; zapping it cycles all seven
+hours and saves the child's choice. The seven moods are captured in
+`godot/build/qa/hours-111-final3/`. The final suite is **32/0** with `opening`
+53/53 and `island_hours` 68/68; native hours are **30/0 in 68 s**. The versioned
+package is **192,915,784 bytes** and two packaged smoke runs report
+**`godot-alpha.11.1`** at **116.2–117.6 FPS mean / 8.33 ms median /
+8.33–9.09 ms p95 / 739–741 mean draw calls / 129.6 MB video memory** (the +10%
+draw-call envelope is 814). The native full campaign is **not green**: two
+measured route failures (the second exposed and fixed the solid hourglass
+pointer at the Words `hat` page) and one aborted run; that evidence is open.
+Human/child listening, child-paced play, controller, touch and a human visual
+review remain open evidence. No 11.1 tag or release exists.
 
 ### Milestones
 
@@ -40,7 +52,7 @@ evidence.
 |---|---|---|---|
 | **10.9** | Learning by Doing | Replace the first quiz-shaped lessons with physical verbs; make the lesson-verb budget measurable | Meadow and Grove converted; pick count down; suite, campaign QA, native capture and Windows export green |
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
-| **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | Five distinct moods captured; draw calls within +10% of baseline; no framerate regression |
+| **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **In progress on `9f23a3e`**: seven moods captured; final suite 32/0, native hours 30/0, packaged smoke 116.2–117.6 FPS / 8.33–9.09 ms p95 / 739–741 mean draw calls (814 envelope); native campaign open. Not tagged or released |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | Ten new finds; three return reasons; collection ledger; no dead ends |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | Ten most visible placeholders replaced; sources, hashes and credits recorded; captures |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
@@ -61,7 +73,7 @@ evidence.
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
 | W2 | First 15 minutes | 2 — 11.0 | Released as `godot-alpha.11.0` at `c4a263e`: First Spark, cold-open beat, post-Cove path fix, 25/0 full capture, 103/0 release campaign and versioned export; next 11.1 |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
-| W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
+| W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **In progress:** seven island hours, hourglasses, stars/fireflies/fog/lamps, seven captures and saved choices; see `9f23a3e` |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |
 | W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | Give Honey a running scheme and the others opinions; stage two hauntings |
 | W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |

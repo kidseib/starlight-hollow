@@ -12,7 +12,13 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased
+## Unreleased — Alpha 11.1 (in progress)
+
+Code checkpoint: `9f23a3e` (following `3f0c65a`); not tagged or released.
+
+- Every island now has a little hourglass. Zap it and the whole island tries a different time of day: dawn, green noon, mist, golden hour, dusk, low tide or night. The sky, sun, fog, stars, fireflies and lamps all change together, and the island remembers the hour you chose.
+- The hourglass gives one gentle hint when you first walk near it, and waits its turn if Honey or the story is already talking.
+- The opening's timing now has one owner and the cinematic captions are held privately, so the story cannot fall out of step with its own clock.
 
 
 ## Godot Alpha 11.0 — 5 December 2026

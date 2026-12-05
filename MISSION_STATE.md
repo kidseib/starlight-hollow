@@ -1,10 +1,10 @@
 # Starlight Hollow — Mission State
 
-**Status: RELEASED — Alpha 11.0 is tagged and pushed as `godot-alpha.11.0` at `c4a263e` (`c4a263efb71cd1369c7499efb595e16f55e03285`). The records checkpoints follow the tag; because tags are immutable, a checkout of the tag shows the earlier pre-release records, and HEAD is authoritative. The tag was not moved. The cold open, the post-Cove QA fix, the 50-check opening, the 31-script suite, the 13-check cinematic, the 25-check full native opening capture (19 **scripted** route checks, 33 s) and the release campaign are green. The 11.0 Windows export reports version `godot-alpha.11.0` and its packaged smoke passes.**
-Updated: 5 December 2026 · Branch `godot-development` · Release code `c4a263e` (tagged; records checkpoints on top)
+**Status: IN PROGRESS — Alpha 11.1 “Every Island Has an Hour” is playable on `godot-development` at code `9f23a3e` (following `3f0c65a`). It is **not released and not tagged**; `godot-alpha.11.0` remains the published tag at `c4a263e`, and no tag was moved. The final headless suite is **32 scripts / 0 failures** with `opening` **53/53** and `island_hours` **68/68**; the 17-check cinematic and 23-check progression tests are green. Native `qa_hours` is **30/0 in 68 s** across all seven islands, and the versioned Windows package is **192,915,784 bytes** at `godot-alpha.11.1` with packaged smoke **116.2–117.6 FPS mean / 8.33 ms median / 8.33–9.09 ms p95 / 739–741 mean draw calls / 129.6 MB video memory**. The native full campaign did not finish green (two measured route failures, one aborted run) and human/child/controller/touch evidence remain open (see below).**
+Updated: 5 December 2026 · Branch `godot-development` · Code `9f23a3e` (records checkpoint follows)
 Last published: `godot-alpha.11.0` at `c4a263e`
-Version: `godot-alpha.11.0` (released)
-Current milestone: **11.1 — Every Island Has an Hour (11.0 released)**
+Version: `godot-alpha.11.1` (in progress; not tagged)
+Current milestone: **11.1 — Every Island Has an Hour (in progress)**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -105,7 +105,7 @@ used as a reason to idle.
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
 | Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` present; not launched this turn |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
-| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 154 current clips in the manifest, 759 `.ogg` files on disk (superseded bakes included) |
+| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); **162 current clips** in the manifest, 767 `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
 | Disk | 245 GB free on C: |
 | Python | No system Python; Blender bundles its own. Do not rely on `python` in Bash |
@@ -167,6 +167,19 @@ assuming success.
 | 5 Dec 2026 | Native `qa_complete_campaign` after the post-Cove route fix (`build/qa/post-cove-final/`) | **PASS — 103 checks, 0 failures, 358 s**; clean arrival, both optional discoveries, all five stars, and the real “walks from the meadow arch to the Star Tree” PASS |
 | 5 Dec 2026 | Native `qa_complete_campaign` on the Alpha 11.0 release code (`build/qa/post-cove-alpha11.0/`) | **PASS — 103 checks, 0 failures, 357 s** on `c4a263e`; clean arrival, both optional discoveries, all five stars after reload, and the real walk PASS |
 | 5 Dec 2026 | Native `qa_first_fifteen` standalone (`build/qa/first-fifteen-final/`) | **PASS — 19 checks, 0 failures, scripted 32 s route** (53 s total); real keys and mouse aim; First Spark true, 3/3 sunbeams, open gate; not a child's pace |
+| 5 Dec 2026 | `island_hours_smoke` (`3f0c65a`/`9f23a3e`) | **PASS — 68 checks, 0 failures**; seven distinct moods, all seven hourglasses, zapping, save/reload, invalid-hour rejection and shipped lines |
+| 5 Dec 2026 | `opening_smoke` after the single-owner timeline | **PASS — 53 checks, 0 failures**, including the timeline start/finish/line-time assertions |
+| 5 Dec 2026 | `cinematic_smoke` with a display | **PASS — 17 checks, 0 failures**, including the private caption hold |
+| 5 Dec 2026 | `progression_smoke` after hour sanitisation | **PASS — 23 checks, 0 failures**, including hostile hour keys and the old-save default |
+| 5 Dec 2026 | Final headless suite (`build/qa/alpha11.1-suite-final2`, code `9f23a3e`) | **PASS — 32 scripts, 0 failures**; `opening` 53/53, `island_hours` 68/68, `progression` 23/23; `voice_library` 767 files / 578 referenced ids |
+| 5 Dec 2026 | Native `qa_hours` before the passable-target fix (`build/qa/hours-111-final2/`) | **PASS — 30 checks, 0 failures, 89 s**; seven islands, authored hours and all seven cycle zaps |
+| 5 Dec 2026 | Inspected seven-hour captures | **INSPECTED** at 700×368: Meadow dawn, Grove green noon, Falls mist, Peaks golden, Words dusk, Cove low tide, Hollow night; hourglass, lamps, stars, fireflies and captions checked; not a human visual review |
+| 5 Dec 2026 | Alpha 11.1 Windows export (`godot/build/qa/windows-alpha11.1-final2`) | **PASS — 192,915,784 bytes**, version `godot-alpha.11.1`; BUILD.txt 09:47 UTC |
+| 5 Dec 2026 | Alpha 11.1 packaged smoke, two runs | **PASS — exit 0 both**, version `godot-alpha.11.1`; run A **116.2 FPS mean / 8.61 ms mean / 9.09 ms p95 / 739 mean draw calls**; run B **117.6 FPS mean / 8.51 ms mean / 8.33 ms p95 / 741 mean draw calls**; both **958 max**, 129.6 MB video memory at 1920×1010 |
+| 5 Dec 2026 | Native `qa_complete_campaign` first attempt (`build/qa/alpha11.1-campaign/`) | **FAIL — 70 checks, 1 failure, 331 s**; stopped at the Words→Meadow arch walk (3.9 m short, 89 dodges). Recorded as a failure, not a pass |
+| 5 Dec 2026 | Native `qa_complete_campaign` second attempt (`build/qa/alpha11.1-campaign2/`) | **FAIL — 64 checks, 1 failure, 329 s**; stopped at the Words `hat` page approach (1.2 m short, 55 dodges). This exposed the real defect: the hourglass target was solid to the player and sat between the Words pages. Fixed by moving only that target to `ZapTarget.PASSABLE_LAYER` (walk-through, still ray-zappable) in `9f23a3e` |
+| 5 Dec 2026 | Native `qa_complete_campaign` third attempt (`build/qa/alpha11.1-campaign3/`) | **ABORTED after the passable-target fix** — reached the Grove Star Seed approach at `walk_to (0, 0.87, 10.6)` and stopped 5.1 m short after 50 dodges; the scenario did not finish within the observation window, so it is not a pass or a measured failure count. Native full-campaign evidence remains open |
+| 5 Dec 2026 | Native `qa_hours` after the passable-target fix (`build/qa/hours-111-final3/`) | **PASS — 30 checks, 0 failures, 68 s**; real-zap cycle still reaches all seven hours |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps |
 
 Prior-turn evidence that may be trusted but not re-verified today:
@@ -185,17 +198,22 @@ release candidate (the preparation log has 206 passing assertions).
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 154 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s).
+- **Voice:** 162 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s); the seven hour lines and the hourglass hint are new in 11.1.
 - **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the 8.6 s cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-release/`.
-- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (50 checks: the cold open, every line's clip and fit, non-overlap, the omitted-duration fallback, First Spark, malformed/out-of-order guards and the stale-line purge), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `qa_complete_campaign` is a separate native 103/0 gate, not one of the 31; `cinematic_smoke` is 13/13; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace.
-- **Open design follow-ups from audit 3 (non-blocking):** `ColdOpen` owns beat duration/line times while `IntroCinematic` also hardcodes the 13.4 s end and `[0.35, 4.8, 9.2]`, so a future timing change has two owners; `HUD.force_captions` is a public mutable flag set and cleared by the cinematic. The earlier claim that the member default alone fixed omitted duration was false; the `setup()` fallback is now `+6.0 s`, with a regression.
+- **11.1 hour ring (in progress):** every island has one authored hour and a findable, zappable hourglass just off the arrival path. The seven hours (`dawn`, `green-noon`, `mist`, `golden`, `dusk`, `low-tide`, `night`) change sky, sun, fog, stars, fireflies and lamps together; the choice is saved per island and old saves use their authored hour. The hourglass hint queues behind story speech instead of interrupting it. `OpeningTimeline` is now the one owner of the opening schedule and `HUD` exposes only a private caption hold.
+- **Tests:** 32 headless scripts in the final suite (`build/qa/alpha11.1-suite-final2`), including `opening_smoke` (53 checks: the cold open, every line's clip and fit, non-overlap, the omitted-duration fallback, First Spark, malformed/out-of-order guards, the stale-line purge and the single-owner timeline), `island_hours_smoke` (68 checks), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `qa_complete_campaign` is a separate native gate, not one of the 32; `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace.
+- **11.0 design follow-ups are resolved in 11.1:** `OpeningTimeline` owns the line table, cold-open start and derived finish; `IntroCinematic` reads it and contains no `13.4` or `[0.35, 4.8, 9.2]`. `ColdOpen`'s member fallback is neutral. `HUD.force_captions` is gone; the private `hold_captions()`/`release_captions()` methods own the cinematic hold and `cinematic_smoke` covers it.
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
   ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
   packaged smoke reports **118.0 FPS mean / 8.36 ms p95, 784 mean draw calls,
   124 MB video memory** at 1920×1010 on this machine. The 11.0 release packaged
   smoke reports **116.4 FPS mean / 8.33 ms p95, 628 mean draw calls, 129.5 MB
-  video memory** at the same window. Main memory is still unmeasured
-  (`MEMORY_STATIC` reports 0).
+  video memory**. The **11.1 final package** (192,915,784 bytes) reports across
+  two runs **116.2–117.6 FPS mean, 8.61/8.51 ms mean, 8.33 ms median,
+  8.33–9.09 ms p95, 739–741 mean and 958 max draw calls, 129.6 MB video
+  memory**. The +10% draw-call envelope from the 10.8 baseline (740) is 814;
+  739–741 is inside it. Main memory is still unmeasured (`MEMORY_STATIC` reports
+  0)."
 - **Physical lessons:** the opening path now teaches by doing. **7 of 29
   station lessons are physical** (`carry`/`step`): both Meadow stops and all
   five Grove stops. No answer row remains in Meadow or Grove. The carry stones
@@ -209,21 +227,28 @@ release candidate (the preparation log has 206 passing assertions).
   answer rows. `docs/education-inventory.md` names every one and its proposed
   verb; `lesson_budget_smoke.gd` holds the count and only allows it to fall.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
-  controller or touch pass; no child session; no packaged-EXE full campaign
-  replay. The Windows build is exported and smoke-tested, not played through.
+  controller or touch pass; no child session; no human visual review of the
+  seven moods. The 11.1 Windows build is exported and smoke-tested, not played
+  through. The first native full-campaign attempt failed its Words→Meadow arch
+  walk (**70 checks / 1 failure / 331 s**); a rerun on the final code is pending
+  and is not being claimed as a pass.
 
 ---
 
 ## 7. Roadmap position
 
-**Now:** 11.0 is **released** as tag `godot-alpha.11.0` at `c4a263e`. The cold
-open, post-Cove route fix, full native opening capture, 50-check opening,
-31-script suite and 13-check cinematic are green, and the release campaign is
-**103/0 in 357 s** on that code. The 11.0 Windows export and packaged smoke both
-report `godot-alpha.11.0`; the smoke passes at 116.4 FPS mean / 8.33 ms p95. The
-unproven items are human/child evidence (listening, child-paced play,
-controller/touch). **Next milestone:** 11.1 Every Island Has an Hour, then 11.2
-Secrets Worth Telling.
+**Now:** **11.1 Every Island Has an Hour is in progress** on `godot-development`
+at code `9f23a3e`; it is not tagged or released. The seven-hour ring is playable
+on all seven islands, the final suite is **32/0** with `opening` 53/53 and
+`island_hours` 68/68, and the native hour capture is **30/0 in 68 s**. The 11.1
+Windows export is **192,915,784 bytes** and its two packaged smoke runs report
+**`godot-alpha.11.1`** at **116.2–117.6 FPS mean / 8.33 ms median / 8.33–9.09
+ms p95 / 739–741 mean draw calls / 129.6 MB video memory**. The native full
+campaign did not finish green; two measured runs failed and one was aborted, as
+recorded in the ledger. Human/child listening, child-paced play, controller/touch
+and a human visual review remain unproven. **Next
+milestone:** finish the 11.1 evidence and audit, then 11.2 Secrets Worth
+Telling; W-04 (Falls/Peaks physical lessons) stays queued.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -255,9 +280,13 @@ Take the first item that is not done. Keep this list short and concrete.
    opening capture 25/0 with the **scripted** 19/19 route in 33 s, release campaign 103/0
    in 357 s. The 11.0 Windows export and packaged smoke both report 11.0. The
    open evidence is human/child listening, pacing, controller and touch.
-3. **Next milestone — 11.1 Every Island Has an Hour (W-06), on top of the 11.0 release.** Give every island
-   an authored hour, palette, fog cards and emissive accents; capture five moods
-   and keep draw calls within +10% of the 10.8 baseline.
+3. **11.1 Every Island Has an Hour (W-06) — implemented, evidence in progress.** The seven-hour ring,
+   per-island hourglass, saved choice, visual moods, private caption hold and
+   single-owner opening timeline are in `3f0c65a` + `9f23a3e`. Final suite 32/0,
+   opening 53/53, island_hours 68/68, native hours 30/0, package 11.1. Remaining:
+   finish the native full-campaign evidence or fix its route, run the independent
+   audit and fix findings, then commit the records. Five moods are exceeded;
+   draw calls are 739–741 mean against the 814 envelope.
 4. **Later lesson slice — Falls and Peaks (W-04).** Convert `falls-count`,
    `falls-order`, `falls-sub` with the wheel and sluice, then `peaks-ab`,
    `peaks-aab`, `peaks-memory3` with the song-stones. Lower the budget in the
