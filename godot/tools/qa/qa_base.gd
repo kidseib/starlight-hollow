@@ -306,6 +306,8 @@ func _yaw_to(target: Vector3) -> float:
 
 
 func _turn_to(target: Vector3, tolerance := 0.06) -> void:
+	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1" and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var want := _yaw_to(target)
 	for i in 16:
 		var diff := wrapf(want - explorer.rotation.y, -PI, PI)
