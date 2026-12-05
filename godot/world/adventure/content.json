@@ -3428,6 +3428,27 @@
               "Ding! The frost veil melted away."
             ]
           }
+        },
+        {
+          "id": "peaks-cloudbutton",
+          "at": [
+            3.2,
+            -0.3507194519042969,
+            10.6
+          ],
+          "color": 14263361,
+          "trophy": "button",
+          "name": "Cloud Button",
+          "reward": 12,
+          "hours": [
+            "dusk",
+            "night"
+          ],
+          "found": [
+            "secret-peaks-cloudbutton",
+            "A Cloud Button! The mountain sneezed and lost it. I am not going to press it. ... I pressed it."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

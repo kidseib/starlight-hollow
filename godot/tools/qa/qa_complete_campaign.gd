@@ -195,6 +195,22 @@ func _peaks(quest: IslandQuest) -> bool:
 	_check(quest.complete and quest.pattern_trail.visible, "All three stones light the trail")
 	if not quest.complete:
 		return false
+	# The campaign route must also see the authored landmark, not only the
+	# puzzle pads: its wind vane is the one moving part and must obey calm mode.
+	var spire := game.island.landmark.find_child("PeaksSpire", true, false) as Node3D
+	var vane := game.island.landmark.find_child("SpireVane", true, false) as Node3D
+	var spire_meshes := spire.find_children("*", "MeshInstance3D", true, false).size() if spire else 0
+	_check(spire != null and vane != null and spire_meshes == 17, "The campaign arrives at the authored Peaks spire")
+	var vane_was := vane.rotation.y if vane else 0.0
+	var calm_was: bool = explorer.reduced_motion
+	explorer.reduced_motion = false
+	await _frames(14)
+	_check(vane != null and not is_equal_approx(vane.rotation.y, vane_was), "The spire vane turns on the campaign route")
+	explorer.reduced_motion = true
+	await _frames(16)
+	var vane_still := vane.rotation.y if vane else 1.0
+	_check(absf(vane_still) < 0.001, "Calm mode holds the campaign spire vane at rest")
+	explorer.reduced_motion = calm_was
 	var board := quest.target_node.global_position
 	await _walk_to(board + Vector3(3.6, 0, 1.4), 0.8, 32.0)
 	await _walk_to(board + Vector3(3.4, 0, -5.4), 0.9, 32.0)

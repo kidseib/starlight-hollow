@@ -246,11 +246,18 @@ func _run() -> void:
 				main_post = main_post or absf(local_z + 1.48) < 0.05
 				rear_post = rear_post or absf(local_z - 0.64) < 0.05
 			_check(main_post and rear_post, "The wheel collides with both authored post rows")
+			var wheel_owned := true
+			for body_name in ["WheelPlinth", "WheelDisc", "WheelPierL", "WheelPierR", "WheelGantryL", "WheelGantryR"]:
+				var owned := game.island.landmark.get_node_or_null(body_name) as StaticBody3D
+				wheel_owned = wheel_owned and owned != null and owned.get_parent() == game.island.landmark
+			_check(wheel_owned, "Every wheel collision body belongs to the landmark")
 			_check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "The wheel keeps its spoken wonder")
 			if rotor != null and is_instance_valid(game.island.quest):
 				# The mill is still while broken and turns only after the repair.
 				explorer.reduced_motion = false
 				var axle := rotor.global_position
+				var rest := float(rotor.get_meta("rest_z", -1.0))
+				_check(absf(rest - 0.18) < 0.001 and is_equal_approx(rotor.rotation.z, rest), "The wheel uses its authored rest angle")
 				var wheel_was = rotor.rotation.z
 				await _frames(10)
 				_check(is_equal_approx(rotor.rotation.z, wheel_was), "The broken mill wheel stays still")
@@ -289,6 +296,75 @@ func _run() -> void:
 			_check(drop_reload.discoveries.has("falls-lastdrop"), "A reload keeps the Last Drop discovery")
 			_check(int(game.progress.treasure_totals().found) == drops_before + 1, "The Last Drop increments the treasure ledger")
 			hour.apply_hour(falls_saved_hour, false)
+			await _frames(2)
+		if zone == "peaks":
+			var peaks_saved_hour: String = game.progress.hour_for(zone)
+			# Alpha 11.3 third slice: the authored pattern tower and the
+			# dusk/night Cloud Button at its foot.
+			var spire_model := game.island.landmark.find_child("PeaksSpire", true, false) as Node3D
+			var vane := game.island.landmark.find_child("SpireVane", true, false) as Node3D
+			var spire_meshes := spire_model.find_children("*", "MeshInstance3D", true, false).size() if spire_model else 0
+			_check(spire_model != null and vane != null, "The Peaks landmark uses the authored spire and its wind vane")
+			_check(spire_meshes == 17, "The authored spire is merged to 17 meshes (got %d)" % spire_meshes)
+			var spire_bodies: Array = game.island.landmark.find_children("*", "StaticBody3D", true, false)
+			var base_solid := false
+			var shaft_solid := false
+			var head_solid := false
+			for body in spire_bodies:
+				var body3d := body as StaticBody3D
+				if body3d == null:
+					continue
+				var collider := body3d.get_child(0) as CollisionShape3D
+				if collider == null:
+					continue
+				var shape := collider.shape as CylinderShape3D
+				if shape == null:
+					continue
+				base_solid = base_solid or (absf(shape.radius - 1.55) < 0.01 and absf(collider.position.y - 0.31) < 0.01)
+				shaft_solid = shaft_solid or (absf(shape.radius - 0.98) < 0.01 and absf(collider.position.y - 2.45) < 0.01)
+				head_solid = head_solid or (absf(shape.radius - 0.72) < 0.01 and absf(collider.position.y - 5.18) < 0.01)
+			_check(spire_bodies.size() >= 3 and base_solid and shaft_solid and head_solid, "The spire collides at plinth, shaft and lantern head")
+			var spire_owned := true
+			for body_name in ["SpirePlinth", "SpireShaft", "SpireHead"]:
+				var owned := game.island.landmark.get_node_or_null(body_name) as StaticBody3D
+				spire_owned = spire_owned and owned != null and owned.get_parent() == game.island.landmark
+			_check(spire_owned, "Every spire collision body belongs to the landmark")
+			_check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "The spire keeps its spoken wonder")
+			if vane != null:
+				# The vane is a generic wind part. It turns in play and returns to
+				# its authored rest angle when reduced motion is on.
+				explorer.reduced_motion = false
+				var vane_was := vane.rotation.y
+				await _frames(14)
+				_check(not is_equal_approx(vane.rotation.y, vane_was), "The spire vane turns in the wind")
+				explorer.reduced_motion = true
+				await _frames(3)
+				var vane_still := vane.rotation.y
+				await _frames(16)
+				_check(is_equal_approx(vane.rotation.y, vane_still) and absf(vane_still) < 0.001, "Reduced motion stills the spire vane at its rest angle")
+			var button := game.island.secrets.get("peaks-cloudbutton") as Node3D
+			var button_spec: Dictionary = game.island.secret_specs.get("peaks-cloudbutton", {})
+			var button_hours := HourRules.window(button_spec)
+			var button_line: Array = button_spec.get("found", [])
+			_check(button_hours.size() == 2 and button_hours.has("dusk") and button_hours.has("night"), "The Cloud Button is authored for dusk and night")
+			_check(button_line.size() >= 2 and game.catalog.clip(str(button_line[0])) != null, "The Cloud Button line has a shipped recording")
+			_check(button != null, "The Cloud Button exists before it is found")
+			hour.apply_hour("green-noon", false)
+			await _frames(2)
+			_check(button != null and not button.visible, "The Cloud Button hides at green noon")
+			hour.apply_hour("dusk", false)
+			await _frames(2)
+			_check(button != null and button.visible, "The Cloud Button appears at dusk")
+			var buttons_before := int(game.progress.treasure_totals().found)
+			if button != null:
+				explorer.global_position = button.global_position
+				await _frames(3)
+			_check(game.progress.discoveries.has("peaks-cloudbutton"), "Reaching the Cloud Button records the discovery")
+			_check(not game.island.secrets.has("peaks-cloudbutton"), "The found Cloud Button leaves the world")
+			var button_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(button_reload.discoveries.has("peaks-cloudbutton"), "A reload keeps the Cloud Button discovery")
+			_check(int(game.progress.treasure_totals().found) == buttons_before + 1, "The Cloud Button increments the treasure ledger")
+			hour.apply_hour(peaks_saved_hour, false)
 			await _frames(2)
 		var before := hour.hour_key
 		var line: Array = game.catalog.hours[before].get("line", [])

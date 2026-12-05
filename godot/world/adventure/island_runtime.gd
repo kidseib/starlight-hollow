@@ -55,6 +55,7 @@ var landmark_beam: MeshInstance3D
 var landmark_water: Node3D
 var landmark_target: ZapTarget
 var landmark_rotor: Node3D
+var landmark_wind: Array[Node3D] = []
 var storybook_leaves: Array[Node3D] = []
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -535,16 +536,14 @@ func _add_landmark() -> void:
 	var kind := String(spec.kind)
 	# The art itself lives in LandmarkArt; the runtime keeps the target, the
 	# wonder cooldown and the lighthouse's warm/cold state.
-	var built := LandmarkArtBuilder.build(landmark, kind, accent, beacon_cold)
-	landmark_water = built.get("water") as Node3D
-	landmark_rotor = built.get("rotor") as Node3D
-	beacon_lens = built.get("lens") as MeshInstance3D
-	landmark_beam = built.get("beam") as MeshInstance3D
-	beacon_light = built.get("light") as OmniLight3D
-	storybook_leaves.clear()
-	for leaf in built.get("leaves", []):
-		if leaf is Node3D:
-			storybook_leaves.append(leaf)
+	var built: LandmarkArtBuilder.Parts = LandmarkArtBuilder.build(landmark, kind, accent, beacon_cold)
+	landmark_water = built.water
+	landmark_rotor = built.rotor
+	landmark_wind = built.wind
+	beacon_lens = built.lens
+	landmark_beam = built.beam
+	beacon_light = built.light
+	storybook_leaves = built.leaves
 	if not wonder_line.is_empty():
 		var target := LandmarkArtBuilder.target(kind)
 		landmark_target = ZapTarget.new(target.size)
@@ -582,6 +581,13 @@ func _tick_landmark(delta: float, reduced_motion: bool) -> void:
 		var leaf := storybook_leaves[i]
 		if is_instance_valid(leaf):
 			leaf.rotation.z = float(leaf.get_meta("rest_z", 0.0)) + (0.0 if reduced_motion else sin(time * 1.15 + i * 1.7) * 0.035)
+	# Wind parts are generic: a spire vane, and any later flag or weathercock.
+	# Reduced motion returns them to their authored rest angle.
+	for i in landmark_wind.size():
+		var wind_part := landmark_wind[i]
+		if is_instance_valid(wind_part):
+			var rest_y := float(wind_part.get_meta("rest_y", 0.0))
+			wind_part.rotation.y = rest_y if reduced_motion else rest_y + sin(time * 0.72 + i * 1.3) * 0.38
 	if beacon_active:
 		var angle := 1.25 if reduced_motion else 1.25 + time * 0.29
 		landmark_beam.rotation = Vector3(0, angle, 0)
@@ -896,6 +902,31 @@ func _add_discovery(spec: Dictionary) -> void:
 			splash.rotation.x = PI * 0.5
 			Scenery.orb(treasure, 0.055, Vector3(0.31, -0.10, 0.04), shiny)
 			Scenery.orb(treasure, 0.040, Vector3(-0.26, -0.05, 0.12), shiny)
+		"button":
+			# A brass coat button with four thread holes and a loose loop: the
+			# joke is that a cloud lost it, so it must look ordinary and specific.
+			var disc := CylinderMesh.new()
+			disc.top_radius = 0.30
+			disc.bottom_radius = 0.30
+			disc.height = 0.075
+			disc.radial_segments = 20
+			var plate := Scenery.place(treasure, disc, Vector3.ZERO, shiny)
+			# Stand the disc on its edge so the child sees the four holes, not a
+			# flying saucer. The face points along +Z, toward the approach path.
+			plate.rotation.x = PI * 0.5
+			var hole_mat := Scenery.material(Color("#2d241b"), 0.9)
+			for hx in [-0.10, 0.10]:
+				for hy in [-0.10, 0.10]:
+					Scenery.orb(treasure, 0.040, Vector3(hx, hy, 0.058), hole_mat)
+			# A cream cross-stitch through the holes. The first rim ring read as a
+			# smiley face from the path; the stitch is the detail that says button.
+			var cotton := Scenery.material(Color("#f5e6c7"), 0.75)
+			var stitch_a := Scenery.box(treasure, Vector3(0.42, 0.055, 0.022), Vector3(0, 0, 0.070), cotton)
+			stitch_a.rotation.z = PI * 0.25
+			var stitch_b := Scenery.box(treasure, Vector3(0.42, 0.055, 0.022), Vector3(0, 0, 0.070), cotton)
+			stitch_b.rotation.z = -PI * 0.25
+			var shank := Scenery.column(treasure, 0.055, 0.16, Vector3(0, 0.36, 0), shiny, 8)
+			shank.rotation.z = 0.2
 		"kettle":
 			var body := Scenery.orb(treasure, 0.35, Vector3.ZERO, shiny)
 			body.scale = Vector3(1.0, 0.78, 1.0)
