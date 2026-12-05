@@ -542,6 +542,12 @@
             "A little starling was hiding behind the Star Tree. It wants to live in the branches!"
           ]
         },
+        "spark": {
+          "id": "meadow-first-spark",
+          "at": [-6.5, 0.0, 24.5],
+          "found": ["opening-spark-found", "A tiny star sneezed itself loose! It zipped up to the Star Tree. I think it likes you."],
+          "hint": ["opening-spark-hint", "Ooh! Something is sparkling in that little tree. Look up!"]
+        },
         "intro": [
           "opening-intro-751e932a",
           "Hi! I'm Honey! The Star Tree lost its glow, but I found three tickly sunbeams. Follow me!"

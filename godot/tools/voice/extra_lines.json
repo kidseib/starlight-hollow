@@ -1,4 +1,6 @@
 [
+  { "id": "opening-spark-hint", "voice": "af_sky", "speed": 1.05, "pool": "opening", "text": "Ooh! Something is sparkling in that little tree. Look up!" },
+  { "id": "opening-spark-found", "voice": "af_sky", "speed": 1.05, "pool": "opening", "text": "A tiny star sneezed itself loose! It zipped up to the Star Tree. I think it likes you." },
   { "id": "event-whisper-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Psst. The little bee knows more than she says." },
   { "id": "event-whisper-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "We counted the stars last night. One of them was in a pocket." },
   { "id": "event-whisper-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Don't tell the tree. The tree worries." },

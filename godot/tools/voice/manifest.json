@@ -1349,7 +1349,25 @@
       "pool": "station",
       "ms": 3450,
       "bytes": 27375
+    },
+    "opening-spark-hint": {
+      "hash": "54d839a8f081",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Ooh! Something is sparkling in that little tree. Look up!",
+      "pool": "opening",
+      "ms": 3475,
+      "bytes": 28413
+    },
+    "opening-spark-found": {
+      "hash": "f38bc2e4374c",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A tiny star sneezed itself loose! It zipped up to the Star Tree. I think it likes you.",
+      "pool": "opening",
+      "ms": 5625,
+      "bytes": 45831
     }
   },
-  "updated": "2026-12-05T04:24:22.067Z"
+  "updated": "2026-12-05T05:49:17.856Z"
 }

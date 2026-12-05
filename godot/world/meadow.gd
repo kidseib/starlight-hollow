@@ -235,6 +235,15 @@ func _ready() -> void:
 	opening.starling_found.connect(_opening_starling)
 	opening.rescue_hint.connect(func() -> void: _record(catalog.lines.whisk))
 	opening.rescue_cleared.connect(_on_rescue_cleared)
+	opening.spark_hint.connect(func() -> void:
+		var line: Array = catalog.zones["meadow"].opening.spark.get("hint", [])
+		if line.is_empty():
+			return
+		if voice.playing:
+			queued_recording = line
+		else:
+			_record(line)
+	)
 	add_child(opening)
 	meadow_extras.append(opening)
 	if DisplayServer.get_name() != "headless":

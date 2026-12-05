@@ -83,6 +83,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 			discovery_ids[beam.id] = true
 		if opening.get("starling") is Dictionary:
 			discovery_ids[opening.starling.id] = true
+		if opening.get("spark") is Dictionary:
+			discovery_ids[opening.spark.id] = true
 		var story_data: Dictionary = world.get("story", {})
 		for key in ["intro", "outro"]:
 			var line: Variant = story_data.get(key)

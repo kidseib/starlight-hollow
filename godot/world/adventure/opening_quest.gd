@@ -6,6 +6,7 @@ signal completed
 signal starling_found
 signal rescue_cleared
 signal rescue_hint
+signal spark_hint
 
 var catalog: AdventureContent
 var save: AdventureSave
@@ -18,6 +19,11 @@ var marker: Node3D
 var marker_light: OmniLight3D
 var starling: Node3D
 var starling_taken := false
+var spark_sapling: Node3D
+var spark: Node3D
+var spark_target: ZapTarget
+var spark_data: Dictionary = {}
+var spark_hinted := false
 var tangles: Array[Node3D] = []
 var rescue_ready := false
 var rescue_warned := false
@@ -41,6 +47,7 @@ func _ready() -> void:
 		_build_sunbeam(spec)
 	_build_rescue()
 	_build_starling()
+	_build_spark()
 	marker = Node3D.new()
 	add_child(marker)
 	var star := PrismMesh.new()
@@ -241,6 +248,122 @@ func _build_starling() -> void:
 	starling.add_child(sparkle)
 
 
+func _build_spark() -> void:
+	var data: Dictionary = catalog.zones["meadow"].get("opening", {}).get("spark", {})
+	if data.is_empty():
+		return
+	spark_data = data
+	var at := AdventureContent.vec(data.at)
+	at.y = _ground(at.x, at.z)
+	spark_sapling = Node3D.new()
+	spark_sapling.name = "FirstSparkSapling"
+	add_child(spark_sapling)
+	spark_sapling.position = at
+	var bark := Scenery.material(Color("#7f6042"))
+	var leaf := Scenery.material(Color("#86ad63"), 0.02)
+	var young := Scenery.material(Color("#a9cd7c"), 0.04)
+	var trunk := Scenery.column(spark_sapling, 0.10, 3.2, Vector3(0, 1.6, 0), bark, 7)
+	trunk.rotation_degrees.z = 5.0
+	var branch := Scenery.column(spark_sapling, 0.055, 1.2, Vector3(0.32, 2.72, 0.08), bark, 6)
+	branch.rotation_degrees.z = -48.0
+	branch.rotation_degrees.y = 24.0
+	var twig := Scenery.column(spark_sapling, 0.04, 0.72, Vector3(-0.10, 3.48, 0.0), bark, 5)
+	twig.rotation_degrees.z = 16.0
+	Scenery.orb(spark_sapling, 0.58, Vector3(-0.16, 3.08, 0.0), leaf).scale = Vector3(1.2, 0.72, 1.0)
+	Scenery.orb(spark_sapling, 0.44, Vector3(0.52, 2.96, 0.12), young).scale = Vector3(1.05, 0.66, 0.9)
+	Scenery.orb(spark_sapling, 0.34, Vector3(0.12, 3.42, -0.16), young)
+	Scenery.orb(spark_sapling, 0.36, Vector3(-0.48, 3.24, 0.02), young).scale = Vector3(0.9, 0.6, 0.9)
+	Scenery.orb(spark_sapling, 0.30, Vector3(0.46, 3.34, -0.02), leaf)
+	var base := Scenery.ring(spark_sapling, 0.62, 0.03, Vector3(0, 0.04, 0), leaf)
+	base.rotation_degrees.x = 90.0
+	if save.discoveries.has(String(data.id)):
+		return
+	spark = Node3D.new()
+	spark.name = "FirstSpark"
+	add_child(spark)
+	spark.position = at + Vector3(0.0, 3.55, 0.42)
+	spark.set_meta("base", spark.position)
+	var gold := Scenery.material(Color("#ffd66e"), 1.35)
+	var cream := Scenery.material(Color("#fff0bf"), 0.95)
+	var core := Scenery.orb(spark, 0.32, Vector3.ZERO, gold)
+	core.scale.y = 1.2
+	for i in 2:
+		var star := PrismMesh.new()
+		star.size = Vector3(0.88, 1.02, 0.12)
+		var face := Scenery.place(spark, star, Vector3.ZERO, cream)
+		face.rotation_degrees.z = 18.0
+		face.rotation_degrees.y = 90.0 * i
+	var halo := Scenery.ring(spark, 0.62, 0.03, Vector3.ZERO, cream)
+	halo.rotation_degrees.x = 90.0
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffd98a")
+	light.light_energy = 1.05
+	light.omni_range = 4.6
+	spark.add_child(light)
+	var motes := CPUParticles3D.new()
+	motes.amount = 18
+	motes.lifetime = 1.3
+	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	motes.emission_sphere_radius = 0.26
+	motes.direction = Vector3.UP
+	motes.spread = 70.0
+	motes.initial_velocity_min = 0.10
+	motes.initial_velocity_max = 0.38
+	motes.gravity = Vector3(0, 0.10, 0)
+	motes.scale_amount_min = 0.3
+	motes.scale_amount_max = 0.8
+	motes.color = Color("#ffe9a8")
+	var mote := SphereMesh.new()
+	mote.radius = 0.032
+	mote.height = 0.064
+	mote.material = Scenery.material(Color("#fff2b4"), 1.8)
+	motes.mesh = mote
+	spark.add_child(motes)
+	spark_target = ZapTarget.new(Vector3(1.5, 1.7, 1.5))
+	add_child(spark_target)
+	spark_target.global_position = spark.global_position
+	spark_target.zapped.connect(_collect_spark)
+
+
+func _tick_spark(delta: float) -> void:
+	if is_instance_valid(spark):
+		spark.rotation.y += delta * 1.2
+		var base: Vector3 = spark.get_meta("base", spark.position)
+		spark.position.y = base.y + sin(time * 2.0) * 0.12
+	if spark_hinted or not is_instance_valid(spark_sapling) or not is_instance_valid(player):
+		return
+	if save.discoveries.has(String(spark_data.get("id", ""))):
+		return
+	if player.global_position.distance_to(spark_sapling.global_position) < 6.5:
+		spark_hinted = true
+		spark_hint.emit()
+
+
+func spark_hint_line() -> Array:
+	return spark_data.get("hint", [])
+
+
+func _collect_spark() -> void:
+	var id := String(spark_data.get("id", ""))
+	if id.is_empty() or save.discoveries.has(id):
+		return
+	save.discoveries[id] = true
+	save.write()
+	if is_instance_valid(sound):
+		sound.effect("coin")
+	var at := spark.global_position if is_instance_valid(spark) else spark_sapling.global_position + Vector3.UP * 4.2
+	_burst(at)
+	if is_instance_valid(spark_target):
+		spark_target.queue_free()
+	if is_instance_valid(spark):
+		var tween := create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(spark, "global_position", Vector3(0, 7.2, 0), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(spark, "scale", Vector3(0.35, 0.35, 0.35), 1.5)
+		tween.chain().tween_callback(spark.queue_free)
+	found.emit(id, spark_data.get("found", []))
+
+
 func collect(id: String) -> void:
 	if save.discoveries.has(id):
 		return
@@ -380,6 +503,7 @@ func tick(delta: float) -> void:
 			if child is CPUParticles3D:
 				child.emitting = true
 	_rescue_tick(delta)
+	_tick_spark(delta)
 	if is_instance_valid(player):
 		for spec: Dictionary in specs:
 			if save.discoveries.has(spec.id) or spec.get("kind", "") != "wisp":
