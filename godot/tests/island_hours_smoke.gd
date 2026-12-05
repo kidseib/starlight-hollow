@@ -32,13 +32,14 @@ func _run() -> void:
 	_check(game.progress.hour_for("meadow") == "dawn", "Meadow starts at its authored dawn")
 
 	# A future rotor that forgets its registry entry must not become a working
-	# zero-angle rotor. Drive the builder guard with a dummy rotor: a missing
-	# entry leaves its pose untouched and exposes no rotor.
-	var missing_rest := LandmarkArtBuilder.rotor_rest("book", false)
-	_check(missing_rest == LandmarkArtBuilder.ROTOR_REST_MISSING and not is_zero_approx(missing_rest), "A missing rotor_rest is refused, not silently zeroed")
+	# zero-angle rotor. Drive the production loud path with a dummy rotor: the
+	# two ERROR lines below are the expected report, not a test failure; a
+	# missing entry leaves its pose untouched and exposes no rotor.
+	var missing_rest := LandmarkArtBuilder.rotor_rest("book")
+	_check(missing_rest == LandmarkArtBuilder.ROTOR_REST_MISSING and not is_zero_approx(missing_rest), "A missing rotor_rest reports loudly and is refused, not silently zeroed")
 	var probe := Node3D.new()
 	probe.rotation.z = 0.7
-	var refused := LandmarkArtBuilder.expose_rotor(probe, {}, false)
+	var refused := LandmarkArtBuilder.expose_rotor(probe, {})
 	_check(refused == null and is_equal_approx(probe.rotation.z, 0.7) and not probe.has_meta("rest_z"), "A missing rotor declaration exposes no rotor and cannot become a working zero-angle wheel")
 	var accepted := LandmarkArtBuilder.expose_rotor(probe, LandmarkArtBuilder.KINDS["wheel"], false)
 	_check(accepted == probe and is_equal_approx(probe.rotation.z, 0.18) and probe.has_meta("rest_z"), "The wheel keeps its authored 0.18 rest angle")

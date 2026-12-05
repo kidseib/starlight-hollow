@@ -136,12 +136,24 @@ Started **2026-12-05 14:42:36 -0800** on the first inspection.
 - `ac8e64f` — source cleanup in the Blender builder.
 - `27dc6f2` — first records checkpoint, committed at **15:24:52**; **42 min
   16 s** after the first action.
-- `22cb51e` — audit repair: collect before camera staging, exact queued-line
-  wait, `expose_rotor()` builder regression.
-- The final evidence correction is the commit containing this file; its
-  timestamp and hash are the authoritative final HEAD on `godot-development`.
+- `a60ce37` — final evidence reconciliation, **15:44:45**; **62 min 9 s**
+  from 14:42:36.
+- A test-only addendum then drives the two rotor checks through the production
+  `report=true` path, so the green `island_hours` log contains the expected
+  ERROR report rather than proving only the silent branch. This addendum is
+  the final HEAD; its own commit hash and the final elapsed time are in the
+  final handoff.
 
-From 14:42:36 to the first records checkpoint was **42 min 16 s**. The final
-records correction includes the second audit repair and the gate3 rerun; its
-commit metadata is the authoritative end timestamp, and the final handoff
-reports the exact final HEAD hash and elapsed time.
+From 14:42:36 to the first records checkpoint was **42 min 16 s**; through the
+final evidence commit `a60ce37` was **62 min 9 s**. The test-only addendum is
+the last commit, and the final handoff states its exact hash and elapsed time.
+
+### Post-audit test edit verification
+
+After changing the two rotor checks to the production `report=true` path, the
+focused run (`alpha11.3-cove-focus4`) passed **176/0** and its log contains the
+two expected `LandmarkArt` ERROR reports. The full suite was rerun in
+`alpha11.3-cove-suite5`: **32/0 in 225 s**. A fresh native capture,
+`alpha11.3-cove-capture8`, passed **33/0 in 61 s**, measuring **692.0 / 685.0
+calls**, **6.12 ms mean / 7.24 ms p95**, delta **7.0**. No game code changed in
+this addendum.

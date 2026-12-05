@@ -23,10 +23,13 @@ session left.
 > **581 s**. Native `qa_cove_lighthouse_capture` in
 > `godot/build/qa/alpha11.3-cove-capture7/`: **33/0 in 58 s** (second run
 > `capture6` 33/0 in 56 s), bottle collected on the continuous arrival-path
-> walk before beauty staging; five stills inspected. `island_hours` **176/0**;
-> voice **169**. Records checkpoint `27dc6f2` at **15:24:52** was **42 min 16 s**
-> from 14:42:36; audit repair `22cb51e`, and this final correction is the last
-> commit. The lighthouse delta is **7.0 calls** at 1920×1010, latest **5.82 /
+> walk before beauty staging; five stills inspected. `island_hours` **176/0**
+> (post-addendum run includes the expected loud ERROR lines); post-addendum
+> suite **32/0 in 225 s** and capture **33/0 in 61 s**; voice **169**. Records checkpoint `27dc6f2` at **15:24:52** was **42 min 16 s**
+> from 14:42:36; audit repair `22cb51e`; final evidence `a60ce37` at 15:44:45,
+> **62 min 9 s**. A test-only addendum drives the rotor report path and is the
+> final HEAD; the final handoff gives its hash and elapsed time. The lighthouse
+> delta is **7.0 calls** at 1920×1010, latest **5.82 /
 > 7.37 ms** (other run **696.0 / 5.55 / 6.71**), but the absolute Cove scene is
 > **688.0** against a **681.0** baseline, so the 450-call target is an open W-13
 > scene-density item. `godot-alpha.11.3` remains at `00a640e`;
