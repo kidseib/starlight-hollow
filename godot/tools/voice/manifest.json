@@ -1493,7 +1493,16 @@
       "pool": "secret",
       "ms": 6275,
       "bytes": 49707
+    },
+    "secret-falls-lastdrop": {
+      "hash": "cd3c6707162a",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A Last Drop! It got tired of falling and decided to stay. Very sensible.",
+      "pool": "secret",
+      "ms": 5100,
+      "bytes": 41023
     }
   },
-  "updated": "2026-12-05T17:47:06.897Z"
+  "updated": "2026-12-05T18:59:40.948Z"
 }

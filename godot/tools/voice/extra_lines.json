@@ -46,5 +46,6 @@
   { "id": "secret-meadow-kettle", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Moon Kettle! It was whistling a lullaby to the grass. I will keep it warm." },
   { "id": "secret-meadow-teacup", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm." },
   { "id": "secret-grove-between-bell", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Between Bell! It only rings at dawn and dusk, when the day is changing its mind." },
-  { "id": "secret-grove-moonribbon", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book." }
+  { "id": "secret-grove-moonribbon", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book." },
+  { "id": "secret-falls-lastdrop", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Last Drop! It got tired of falling and decided to stay. Very sensible." }
 ]

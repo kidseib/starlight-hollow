@@ -17,7 +17,7 @@ const WishingLights = preload("res://world/adventure/wishing_lights.gd")
 const RegionalEnding = preload("res://world/adventure/regional_ending.gd")
 const FallsSluice = preload("res://world/adventure/falls_sluice.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
-const STORYBOOK_MODEL := "res://assets/models/grove-storybook.glb"
+const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 ## Collision layer reserved for walkable terrain, used by the trail builder.
 const TERRAIN_LAYER := 4
 
@@ -54,6 +54,7 @@ var landmark: Node3D
 var landmark_beam: MeshInstance3D
 var landmark_water: Node3D
 var landmark_target: ZapTarget
+var landmark_rotor: Node3D
 var storybook_leaves: Array[Node3D] = []
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -531,145 +532,28 @@ func _add_landmark() -> void:
 	landmark.rotation.y = float(spec.get("yaw", 0.0))
 	add_child(landmark)
 	wonder_line = spec.get("wonder", [])
+	var kind := String(spec.kind)
+	# The art itself lives in LandmarkArt; the runtime keeps the target, the
+	# wonder cooldown and the lighthouse's warm/cold state.
+	var built := LandmarkArtBuilder.build(landmark, kind, accent, beacon_cold)
+	landmark_water = built.get("water") as Node3D
+	landmark_rotor = built.get("rotor") as Node3D
+	beacon_lens = built.get("lens") as MeshInstance3D
+	landmark_beam = built.get("beam") as MeshInstance3D
+	beacon_light = built.get("light") as OmniLight3D
+	storybook_leaves.clear()
+	for leaf in built.get("leaves", []):
+		if leaf is Node3D:
+			storybook_leaves.append(leaf)
 	if not wonder_line.is_empty():
-		var target_size := Vector3(4.6, 4.6, 4.6)
-		var target_at := Vector3(0, 2.4, 0.8)
-		match String(spec.kind):
-			"wheel":
-				target_size = Vector3(3.8, 0.7, 0.65)
-				target_at = Vector3(0, 2.72, 0.03)
-			"spire":
-				target_size = Vector3(2.1, 2.6, 0.85)
-				target_at = Vector3(0, 2.70, 0.18)
-			"stage":
-				target_size = Vector3(3.8, 1.0, 0.65)
-				target_at = Vector3(0, 3.20, -0.68)
-			"lighthouse":
-				target_size = Vector3(1.8, 1.9, 0.75)
-				target_at = Vector3(0, 3.30, 0.92)
-		landmark_target = ZapTarget.new(target_size)
-		landmark_target.position = target_at
+		var target := LandmarkArtBuilder.target(kind)
+		landmark_target = ZapTarget.new(target.size)
+		landmark_target.position = target.at
 		landmark.add_child(landmark_target)
 		landmark_target.zapped.connect(_landmark_wonder)
 		RenderStyle.blob_shadow(landmark, 2.45, 0.20)
-	var glow := Scenery.material(accent, 0.55)
-	var gold := Scenery.material(Color("#ffd36e"), 0.55)
-	var stone := Scenery.material(Color("#b9aa92"))
-	var wood := Scenery.material(Color("#7a5236"))
-	var paper := Scenery.material(Color("#f7e6c4"))
-	var dark := Scenery.material(Color("#4a3b35"))
-	match String(spec.kind):
-		"book":
-			# The book itself is a hand-authored GLB (Alpha 11.3): beveled
-			# leather boards, a rounded spine with raised gold bands and a
-			# fanned page block. The plinth, collision and floating motes stay
-			# procedural so the existing footprint and ZapTarget still fit.
-			_solid(landmark, _cylinder(2.2, 0.35), Vector3(0, 0.18, 0))
-			Scenery.box(landmark, Vector3(4.6, 0.30, 2.1), Vector3(0, 0.43, 0), dark)
-			Scenery.box(landmark, Vector3(4.3, 0.14, 1.9), Vector3(0, 0.61, 0), stone)
-			var book := _storybook_model()
-			if book:
-				book.name = "GroveStorybook"
-				landmark.add_child(book)
-				for leaf_name in ["PageLeft", "PageRight"]:
-					var leaf := book.find_child(leaf_name, true, false) as Node3D
-					if leaf:
-						leaf.set_meta("rest_z", leaf.rotation.z)
-						storybook_leaves.append(leaf)
-			else:
-				Scenery.box(landmark, Vector3(4.2, 2.7, 1.7), Vector3(0, 1.9, 0), dark)
-			_solid(landmark, _box(Vector3(4.3, 2.9, 1.9)), Vector3(0, 1.5, 0))
-			# A warm reading light in front of the pages. At night the book was
-			# a violet silhouette; the authored boards and page lines need one
-			# soft source to read from the path, not a brighter global night.
-			var reading := OmniLight3D.new()
-			reading.light_color = Color("#ffd9a6")
-			reading.light_energy = 1.15
-			reading.omni_range = 7.5
-			reading.position = Vector3(0, 2.3, 2.4)
-			landmark.add_child(reading)
-			for i in 5:
-				var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.72), glow)
-				mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		"wheel":
-			# The wheel is the repair quest in front of this landmark.
-			# Its flume carries water downstream only after the repair.
-			Scenery.box(landmark, Vector3(4.7, 0.20, 1.5), Vector3(0, 0.10, 0.16), stone)
-			for side in [-1.0, 1.0]:
-				var x: float = side * 1.80
-				Scenery.box(landmark, Vector3(0.62, 0.30, 0.79), Vector3(x, 0.20, 0.0), stone)
-				Scenery.column(landmark, 0.19, 2.34, Vector3(x, 1.38, 0.0), wood, 8)
-				var brace := Scenery.box(landmark, Vector3(0.14, 1.16, 0.18), Vector3(x - side * 0.34, 1.99, 0.02), wood)
-				brace.rotation.z = side * -0.53
-				Scenery.orb(landmark, 0.14, Vector3(x, 2.84, 0.0), gold)
-			Scenery.box(landmark, Vector3(4.2, 0.16, 0.65), Vector3(0, 2.58, 0.05), dark)
-			for z in [-0.24, 0.34]:
-				Scenery.box(landmark, Vector3(4.26, 0.22, 0.11), Vector3(0, 2.66, z), wood)
-			Scenery.box(landmark, Vector3(0.72, 0.14, 1.34), Vector3(0, 0.37, 0.26), dark)
-			landmark_water = Node3D.new()
-			landmark.add_child(landmark_water)
-			var water := Scenery.material(Color("#5dbdd0"), 0.15)
-			Scenery.box(landmark_water, Vector3(4.16, 0.05, 0.45), Vector3(0, 2.69, 0.05), water)
-			var stream := Scenery.box(landmark_water, Vector3(0.43, 2.28, 0.12), Vector3(0, 1.53, 0.40), water)
-			stream.rotation.x = 0.08
-			Scenery.box(landmark_water, Vector3(0.61, 0.05, 1.25), Vector3(0, 0.47, 0.26), water)
-			landmark_water.hide()
-		"spire":
-			var slate := Scenery.material(Color("#676784"))
-			_solid(landmark, _cylinder(1.55, 0.50), Vector3(0, 0.25, 0))
-			Scenery.column(landmark, 1.53, 0.39, Vector3(0, 0.19, 0), slate, 9)
-			Scenery.column(landmark, 1.13, 0.19, Vector3(0, 0.46, 0), stone, 9)
-			for x in [-0.93, 0.93]:
-				Scenery.column(landmark, 0.14, 3.07, Vector3(x, 1.97, 0), slate, 8)
-				Scenery.orb(landmark, 0.16, Vector3(x, 3.52, 0), gold)
-			var roof := CylinderMesh.new()
-			roof.top_radius = 0.26
-			roof.bottom_radius = 1.48
-			roof.height = 0.74
-			roof.radial_segments = 7
-			Scenery.place(landmark, roof, Vector3(0, 3.86, 0), slate)
-			Scenery.column(landmark, 1.21, 0.16, Vector3(0, 3.43, 0), stone, 7)
-			Scenery.orb(landmark, 0.18, Vector3(0, 4.29, 0), gold)
-			var chime_colors := [Color("#f9cb72"), Color("#b4a6f0"), Color("#8ed2ad")]
-			for i in chime_colors.size():
-				var x := (i - 1) * 0.49
-				var y := 2.55 - i * 0.15
-				Scenery.column(landmark, 0.023, 3.42 - y, Vector3(x, (3.42 + y) * 0.5, 0), dark, 5)
-				var surface := Scenery.material(chime_colors[i], 0.17)
-				Scenery.column(landmark, 0.16, 0.64 + i * 0.12, Vector3(x, y - 0.21, 0), surface, 9)
-				Scenery.orb(landmark, 0.10, Vector3(x, y - 0.63 - i * 0.06, 0), gold)
-		"stage":
-			_solid(landmark, _box(Vector3(4.8, 0.5, 3.2)), Vector3(0, 0.25, 0))
-			Scenery.box(landmark, Vector3(4.8, 0.35, 3.2), Vector3(0, 0.36, 0), stone)
-			for side in [-1.0, 1.0]:
-				Scenery.column(landmark, 0.16, 3.6, Vector3(side * 2.25, 2.0, -0.9), dark, 8)
-			Scenery.box(landmark, Vector3(4.8, 0.28, 0.3), Vector3(0, 3.75, -0.9), dark)
-			for side in [-1.0, 1.0]:
-				var curtain := Scenery.box(landmark, Vector3(1.1, 2.7, 0.16), Vector3(side * 1.75, 2.25, -0.72), glow)
-				curtain.rotation.z = 0.08 * side
-			for i in 5:
-				Scenery.orb(landmark, 0.12, Vector3(-1.8 + i * 0.9, 0.58, 1.15), glow)
-		"lighthouse":
-			_solid(landmark, _cylinder(1.55, 0.7), Vector3(0, 0.35, 0))
-			var tower := CylinderMesh.new()
-			tower.top_radius = 0.85
-			tower.bottom_radius = 1.35
-			tower.height = 4.4
-			tower.radial_segments = 12
-			Scenery.place(landmark, tower, Vector3(0, 2.3, 0), stone)
-			Scenery.ring(landmark, 1.35, 0.16, Vector3(0, 0.55, 0), dark)
-			Scenery.box(landmark, Vector3(0.72, 1.15, 0.18), Vector3(0, 0.95, 1.12), dark)
-			for window_y in [1.85, 2.85]:
-				Scenery.box(landmark, Vector3(0.32, 0.42, 0.12), Vector3(0, window_y, 1.16), glow)
-			Scenery.column(landmark, 1.05, 0.28, Vector3(0, 4.6, 0), dark, 12)
-			_build_beacon(dark, gold)
-		"moon":
-			_solid(landmark, _cylinder(1.55, 0.5), Vector3(0, 0.25, 0))
-			Scenery.orb(landmark, 1.35, Vector3(0, 2.2, 0), glow)
-			Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), stone)
-			for i in 7:
-				var angle := TAU * i / 7.0
-				Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.2, 2.2 + sin(angle) * 2.2, 0), glow)
+	if is_instance_valid(beacon_lens):
+		_refresh_beacon()
 
 
 func _landmark_wonder() -> void:
@@ -677,36 +561,6 @@ func _landmark_wonder() -> void:
 		return
 	wonder_cooldown = 8.0
 	narrated.emit(wonder_line)
-
-
-func _build_beacon(dark: Material, brass: Material) -> void:
-	beacon_lens = Scenery.orb(landmark, 0.54, Vector3(0, 5.08, 0), beacon_cold)
-	for i in 6:
-		var angle := float(i) * TAU / 6.0
-		Scenery.column(landmark, 0.063, 1.04, Vector3(sin(angle) * 0.72, 5.13, cos(angle) * 0.72), brass, 6)
-	var roof := CylinderMesh.new()
-	roof.top_radius = 0.14
-	roof.bottom_radius = 0.99
-	roof.height = 0.62
-	roof.radial_segments = 9
-	Scenery.place(landmark, roof, Vector3(0, 5.82, 0), dark)
-	var beam_mat := Scenery.material(Color("#ffe5ad"), 0.29)
-	beam_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	beam_mat.albedo_color.a = 0.25
-	var beam := CylinderMesh.new()
-	beam.top_radius = 1.44
-	beam.bottom_radius = 0.18
-	beam.height = 9.2
-	beam.radial_segments = 12
-	landmark_beam = Scenery.place(landmark, beam, Vector3(0, 5.08, 0), beam_mat)
-	landmark_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	beacon_light = OmniLight3D.new()
-	beacon_light.light_color = Color("#ffdd91")
-	beacon_light.light_energy = 0.95
-	beacon_light.omni_range = 8.0
-	beacon_light.position = Vector3(0, 5.08, 0)
-	landmark.add_child(beacon_light)
-	_refresh_beacon()
 
 
 func _refresh_beacon() -> void:
@@ -733,6 +587,14 @@ func _tick_landmark(delta: float, reduced_motion: bool) -> void:
 		landmark_beam.rotation = Vector3(0, angle, 0)
 		landmark_beam.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 		landmark_beam.position = Vector3(0, 5.08, 0) + Vector3(sin(angle), 0, cos(angle)) * 4.9
+	if is_instance_valid(landmark_rotor):
+		# The mill only turns once its counting wheel is repaired; reduced motion
+		# holds the current angle instead of snapping it back.
+		if is_instance_valid(quest) and quest.complete:
+			if not reduced_motion:
+				landmark_rotor.rotation.z = fposmod(landmark_rotor.rotation.z + delta * 0.55, TAU)
+		else:
+			landmark_rotor.rotation.z = float(landmark_rotor.get_meta("rest_z", 0.0))
 	if is_instance_valid(landmark_water):
 		landmark_water.visible = is_instance_valid(quest) and quest.complete
 
@@ -1019,6 +881,21 @@ func _add_discovery(spec: Dictionary) -> void:
 			var crown_loop := Scenery.place(treasure, crown, Vector3(0, 0.29, 0), shiny)
 			crown_loop.rotation.x = PI / 2
 			Scenery.orb(treasure, 0.045, Vector3(0, -0.22, 0), Scenery.material(Color("#6b452c"), 0.65))
+		"droplet":
+			# A teardrop with one gold splash ring: at collectible size the point
+			# and the ripple say "drop" before the colour does.
+			var drop := Scenery.orb(treasure, 0.30, Vector3(0, 0.02, 0), shiny)
+			drop.scale = Vector3(0.84, 1.28, 0.84)
+			var point := CylinderMesh.new()
+			point.top_radius = 0.015
+			point.bottom_radius = 0.155
+			point.height = 0.27
+			point.radial_segments = 12
+			Scenery.place(treasure, point, Vector3(0, 0.38, 0), shiny)
+			var splash := Scenery.ring(treasure, 0.34, 0.035, Vector3(0, -0.30, 0), Scenery.material(Color("#ffd36e"), 0.6))
+			splash.rotation.x = PI * 0.5
+			Scenery.orb(treasure, 0.055, Vector3(0.31, -0.10, 0.04), shiny)
+			Scenery.orb(treasure, 0.040, Vector3(-0.26, -0.05, 0.12), shiny)
 		"kettle":
 			var body := Scenery.orb(treasure, 0.35, Vector3.ZERO, shiny)
 			body.scale = Vector3(1.0, 0.78, 1.0)
@@ -1036,13 +913,6 @@ func _add_discovery(spec: Dictionary) -> void:
 			Scenery.orb(treasure, 0.31, Vector3.ZERO, shiny).scale = Vector3(1.0, 1.28, 0.91)
 	secrets[spec.id] = treasure
 	secret_specs[spec.id] = spec
-
-
-func _storybook_model() -> Node3D:
-	if not ResourceLoader.exists(STORYBOOK_MODEL):
-		return null
-	var packed := load(STORYBOOK_MODEL) as PackedScene
-	return packed.instantiate() as Node3D if packed else null
 
 
 func _attach_stage(spec: Dictionary) -> void:

@@ -222,6 +222,58 @@ func _run() -> void:
 			_check(int(game.progress.treasure_totals().found) == treasures_before + 1, "The Moonribbon increments the treasure ledger")
 			hour.apply_hour(saved_hour, false)
 			await _frames(2)
+		if zone == "falls":
+			var falls_saved_hour: String = game.progress.hour_for(zone)
+			# Alpha 11.3 second slice: the authored mill wheel behind the
+			# counting-wheel stand, and the dusk/night Last Drop at its foot.
+			var wheel_model := game.island.landmark.find_child("FallsWheel", true, false) as Node3D
+			var rotor := game.island.landmark.find_child("WheelRotor", true, false) as Node3D
+			var wheel_meshes := wheel_model.find_children("*", "MeshInstance3D", true, false).size() if wheel_model else 0
+			_check(wheel_model != null and rotor != null, "The Falls landmark uses the authored mill wheel")
+			_check(wheel_meshes == 11, "The authored wheel is merged to 11 meshes (got %d)" % wheel_meshes)
+			_check(game.island.landmark.find_children("*", "StaticBody3D", true, false).size() >= 4, "The authored wheel has plinth, pier and disc collision")
+			_check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "The wheel keeps its spoken wonder")
+			if rotor != null and is_instance_valid(game.island.quest):
+				# The mill is still while broken and turns only after the repair.
+				explorer.reduced_motion = false
+				var wheel_was = rotor.rotation.z
+				await _frames(10)
+				_check(is_equal_approx(rotor.rotation.z, wheel_was), "The broken mill wheel stays still")
+				var quest_was: bool = game.island.quest.complete
+				game.island.quest.complete = true
+				await _frames(12)
+				_check(not is_equal_approx(rotor.rotation.z, wheel_was), "The repaired mill wheel turns")
+				explorer.reduced_motion = true
+				await _frames(2)
+				var still := rotor.rotation.z
+				await _frames(16)
+				_check(is_equal_approx(rotor.rotation.z, still), "Reduced motion stills the mill wheel")
+				game.island.quest.complete = quest_was
+				await _frames(2)
+			var drop := game.island.secrets.get("falls-lastdrop") as Node3D
+			var drop_spec: Dictionary = game.island.secret_specs.get("falls-lastdrop", {})
+			var drop_hours := HourRules.window(drop_spec)
+			var drop_line: Array = drop_spec.get("found", [])
+			_check(drop_hours.size() == 2 and drop_hours.has("dusk") and drop_hours.has("night"), "The Last Drop is authored for dusk and night")
+			_check(drop_line.size() >= 2 and game.catalog.clip(str(drop_line[0])) != null, "The Last Drop line has a shipped recording")
+			_check(drop != null, "The Last Drop exists before it is found")
+			hour.apply_hour("green-noon", false)
+			await _frames(2)
+			_check(drop != null and not drop.visible, "The Last Drop is hidden at green noon")
+			hour.apply_hour("dusk", false)
+			await _frames(2)
+			_check(drop != null and drop.visible, "The Last Drop appears at dusk")
+			var drops_before := int(game.progress.treasure_totals().found)
+			if drop != null:
+				explorer.global_position = drop.global_position
+				await _frames(3)
+			_check(game.progress.discoveries.has("falls-lastdrop"), "Reaching the Last Drop records the discovery")
+			_check(not game.island.secrets.has("falls-lastdrop"), "The found Last Drop leaves the world")
+			var drop_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(drop_reload.discoveries.has("falls-lastdrop"), "A reload keeps the Last Drop discovery")
+			_check(int(game.progress.treasure_totals().found) == drops_before + 1, "The Last Drop increments the treasure ledger")
+			hour.apply_hour(falls_saved_hour, false)
+			await _frames(2)
 		var before := hour.hour_key
 		var line: Array = game.catalog.hours[before].get("line", [])
 		_check(line.size() >= 2 and game.catalog.clip(str(line[0])) != null, zone + " hour line has a shipped recording")

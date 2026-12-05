@@ -2720,6 +2720,27 @@
             "A Bubble Jar! The bubbles inside never stop climbing."
           ],
           "gate": null
+        },
+        {
+          "id": "falls-lastdrop",
+          "at": [
+            3.0,
+            0.212,
+            13.2
+          ],
+          "hours": [
+            "dusk",
+            "night"
+          ],
+          "color": 8381664,
+          "trophy": "droplet",
+          "name": "Last Drop",
+          "reward": 12,
+          "found": [
+            "secret-falls-lastdrop",
+            "A Last Drop! It got tired of falling and decided to stay. Very sensible."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

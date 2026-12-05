@@ -90,6 +90,10 @@ build without opening the source tree.
   storybook landmark for Letterleaf Grove, built with Blender 4.5.3 from
   `tools/build_grove_storybook.py`. SHA-256
   `0ba31532c188714b010c9e3eefd50e232b88d902751c6cbae71da0b4a21a26d1`.
+- Alpha 11.3's second slice adds `assets/models/falls-wheel.glb`, the authored
+  mill wheel for Tallybrook Falls, built with Blender 4.5.3 from
+  `tools/build_falls_wheel.py`. It merges to 11 meshes and is 1,624,508 bytes;
+  SHA-256 `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
   captured from the project itself and may be redistributed with the release.
 

@@ -1,0 +1,283 @@
+"""Build the Alpha 11.3 Falls mill wheel as a hand-authored GLB.
+
+The Falls landmark was an open timber frame with a dry flume and no wheel. This
+model gives it a real overshot mill wheel behind the counting-wheel repair
+stand: a stone plinth, braced oak frame, iron-banded twin rims, twelve paddles,
+a brass hub and a small mill lantern. Static parts merge by material. The
+turning parts live under one WheelRotor empty, so the runtime rotates a single
+node once the counting wheel is repaired and holds it under reduced motion.
+
+The local footprint matches the old frame (about 4.7 x 1.5 m, 3.3 m tall before
+the landmark's 1.35 scale).
+
+Run with:
+  .toolchain/blender-4.5.3-windows-x64/blender.exe -b \\
+    --python godot/tools/build_falls_wheel.py
+"""
+import math
+import os
+
+import bpy
+
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets", "models", "falls-wheel.glb"))
+
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.delete(use_global=False)
+for block in (bpy.data.meshes, bpy.data.materials):
+    for item in list(block):
+        if item.users == 0:
+            block.remove(item)
+
+
+def material(name, color, roughness=0.82, metallic=0.0, emission=None, strength=0.0):
+    surface = bpy.data.materials.new(name)
+    surface.use_nodes = True
+    shader = surface.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Base Color"].default_value = (*color, 1.0)
+    shader.inputs["Roughness"].default_value = roughness
+    shader.inputs["Metallic"].default_value = metallic
+    if emission:
+        shader.inputs["Emission Color"].default_value = (*emission, 1.0)
+        shader.inputs["Emission Strength"].default_value = strength
+    return surface
+
+
+def finish(obj, surface, smooth=False):
+    obj.data.materials.append(surface)
+    if smooth:
+        for polygon in obj.data.polygons:
+            polygon.use_smooth = True
+
+
+def box(name, size, at, surface, bevel=0.0, rotation=(0, 0, 0), bucket=None, smooth=False):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=at, rotation=rotation)
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel > 0:
+        modifier = obj.modifiers.new("Bevel", "BEVEL")
+        modifier.width = bevel
+        modifier.segments = 3
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+    finish(obj, surface, smooth)
+    if bucket is not None:
+        bucket.append(obj)
+    return obj
+
+
+def cylinder(name, at, radius, depth, surface, vertices=20, rotation=(0, 0, 0), bucket=None, smooth=True):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=at, rotation=rotation)
+    obj = bpy.context.object
+    obj.name = name
+    finish(obj, surface, smooth)
+    if bucket is not None:
+        bucket.append(obj)
+    return obj
+
+
+def torus(name, at, major, minor, surface, rotation=(math.pi * 0.5, 0, 0), bucket=None):
+    bpy.ops.mesh.primitive_torus_add(
+        major_radius=major,
+        minor_radius=minor,
+        major_segments=48,
+        minor_segments=8,
+        location=at,
+        rotation=rotation,
+    )
+    obj = bpy.context.object
+    obj.name = name
+    finish(obj, surface, True)
+    if bucket is not None:
+        bucket.append(obj)
+    return obj
+
+
+def sphere(name, at, scale, surface, bucket=None, segments=16, rings=10):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, location=at)
+    obj = bpy.context.object
+    obj.name = name
+    obj.scale = scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    finish(obj, surface, True)
+    if bucket is not None:
+        bucket.append(obj)
+    return obj
+
+
+oak = material("Mill oak", (0.22, 0.105, 0.055), 0.78)
+oak_light = material("Sawn paddle", (0.34, 0.20, 0.105), 0.86)
+stone = material("Mill stone", (0.34, 0.31, 0.27), 0.94)
+iron = material("Wet iron", (0.11, 0.13, 0.14), 0.48, 0.72)
+brass = material("Brass fittings", (0.62, 0.38, 0.10), 0.34, 0.68)
+moss = material("River moss", (0.16, 0.27, 0.13), 0.96)
+lantern = material("Lamp glass", (0.95, 0.62, 0.22), 0.32, emission=(1.0, 0.53, 0.16), strength=2.2)
+
+static = []
+rotor_parts = []
+
+# --- Stone plinth and footings -------------------------------------------------
+box("Plinth", (4.70, 1.50, 0.20), (0, 0.16, 0.10), stone, 0.035, bucket=static)
+box("PlinthLip", (4.30, 1.24, 0.10), (0, 0.16, 0.24), stone, 0.025, bucket=static)
+for side in (-1, 1):
+    box("Foot%d" % side, (0.70, 0.82, 0.34), (1.70 * side, 0.02, 0.20), stone, 0.04, bucket=static)
+    # A low back pad keeps the A-frame from reading as floating on the soil.
+    box("BackPad%d" % side, (0.50, 0.42, 0.22), (1.70 * side, -0.46, 0.18), stone, 0.03, bucket=static)
+
+# --- Braced oak frame ----------------------------------------------------------
+for side in (-1, 1):
+    x = 1.70 * side
+    # Square oak posts keep the wheel's silhouette open; the first round posts
+    # read as cart shafts from the landing path.
+    box("Post%d" % side, (0.30, 0.30, 2.96), (x, 0.0, 1.48), oak, 0.025, bucket=static)
+    # Knee brace: a real diagonal from the plinth to the post, not a floating
+    # stick. The rotation is about Blender Y, which becomes the visible X-Y
+    # diagonal in Godot.
+    box("Brace%d" % side, (0.15, 0.20, 1.26), (x - side * 0.32, -0.06, 2.05), oak, 0.02,
+        (0, -side * 0.54, 0), bucket=static)
+    box("PostCap%d" % side, (0.38, 0.38, 0.12), (x, 0.0, 2.98), brass, 0.02, bucket=static)
+    sphere("PostKnob%d" % side, (x, 0.0, 3.09), (0.15, 0.15, 0.15), brass, bucket=static)
+
+box("HeadBeam", (4.22, 0.66, 0.16), (0, 0.05, 2.62), oak, 0.02, bucket=static)
+box("HeadBeamUpper", (4.28, 0.22, 0.11), (0, -0.24, 2.71), oak, 0.015, bucket=static)
+box("HeadBeamLower", (4.28, 0.22, 0.11), (0, 0.34, 2.71), oak, 0.015, bucket=static)
+# Flume floor and lips. The water plane sits just above this floor.
+box("FlumeFloor", (4.02, 0.52, 0.07), (0, 0.05, 2.70), oak_light, 0.012, bucket=static)
+for side in (-1, 1):
+    box("FlumeLip%d" % side, (4.10, 0.10, 0.22), (0, 0.05 + side * 0.30, 2.78), oak, 0.015, bucket=static)
+# A short side chute carries the water past the near cheek.
+box("Chute", (0.34, 0.96, 0.36), (0.0, 0.67, 2.63), oak, 0.02, bucket=static)
+
+# --- Back gantry and roof ------------------------------------------------------
+for side in (-1, 1):
+    cylinder("BackPost%d" % side, (1.34 * side, -0.64, 1.30), 0.13, 2.58, oak, 8, bucket=static)
+    box("BackBrace%d" % side, (0.12, 0.15, 1.10), (1.34 * side, -0.48, 2.17), oak, 0.015,
+        (0, side * 0.40, 0), bucket=static)
+box("BackBeam", (3.10, 0.18, 0.16), (0, -0.64, 2.58), oak, 0.015, bucket=static)
+# No hood: the open trough and the top of the wheel are the read. A short
+# feeder chute comes in from the bank behind the mill.
+for side in (-1, 1):
+    box("FeederLip%d" % side, (0.10, 1.90, 0.24), (side * 0.26, -1.08, 2.72), oak, 0.015,
+        (-0.10, 0, 0), bucket=static)
+box("FeederFloor", (0.62, 1.90, 0.08), (0, -1.08, 2.64), oak_light, 0.012,
+    (-0.10, 0, 0), bucket=static)
+
+# --- Lantern -------------------------------------------------------------------
+# The lamp sits proud of the near post. Burying it inside the timber made the
+# night render a white sliver instead of a mill lantern.
+box("LanternBracket", (0.46, 0.10, 0.10), (1.93, 0.30, 2.08), iron, 0.012, bucket=static)
+for side in (-1, 1):
+    box("LanternCage%d" % side, (0.05, 0.05, 0.42), (2.12, 0.30 + side * 0.15, 1.92), brass, 0.006,
+        bucket=static)
+box("LanternGlass", (0.25, 0.25, 0.34), (2.12, 0.30, 1.92), lantern, 0.02, bucket=static)
+cylinder("LanternCap", (2.12, 0.30, 2.14), 0.18, 0.08, iron, 8, bucket=static)
+box("LanternBase", (0.22, 0.22, 0.06), (2.12, 0.30, 1.73), brass, 0.01, bucket=static)
+
+# --- Moss and river wear -------------------------------------------------------
+for patch in range(8):
+    angle = patch * 2.1
+    x = math.cos(angle) * (1.1 + (patch % 3) * 0.52)
+    z = 0.10 + (patch % 2) * 0.10
+    sphere("Moss%d" % patch, (x, 0.44 + math.sin(angle) * 0.35, z), (0.26, 0.18, 0.06), moss,
+           bucket=static, segments=10, rings=6)
+for side in (-1, 1):
+    sphere("PostMoss%d" % side, (1.70 * side + 0.12, 0.06, 0.62), (0.13, 0.10, 0.24), moss,
+           bucket=static, segments=10, rings=6)
+
+# --- Rotor ---------------------------------------------------------------------
+# Blender +Y becomes Godot -Z, so the axle runs along Godot Z and the child
+# approaches the wheel face-on. +Z is up.
+wheel_z = 1.38
+wheel_y = 0.05
+for side in (-1, 1):
+    y = wheel_y + side * 0.21
+    # The near shroud is deliberately smaller than the far one: the bucket
+    # ends then show around it from the landing path instead of the wheel
+    # reading as a spoked ship's wheel.
+    shroud = 0.86 if side < 0 else 1.04
+    tire = 0.935 if side < 0 else 1.115
+    torus("Rim%d" % side, (0, y, wheel_z), shroud, 0.072, oak, bucket=rotor_parts)
+    torus("Tire%d" % side, (0, y, wheel_z), tire, 0.036, iron, bucket=rotor_parts)
+    torus("InnerBand%d" % side, (0, y + side * 0.015, wheel_z), 0.64, 0.030, brass, bucket=rotor_parts)
+
+for i in range(12):
+    angle = math.tau * i / 12.0
+    box("Spoke%d" % i, (0.13, 0.14, 1.96), (0, wheel_y, wheel_z), oak, 0.015,
+        (0, angle, 0), bucket=rotor_parts)
+    box("SpokePin%d" % i, (0.10, 0.25, 0.10), (math.sin(angle) * 1.02, wheel_y, wheel_z + math.cos(angle) * 1.02),
+        iron, 0.008, (0, angle, 0), bucket=rotor_parts)
+
+for i in range(12):
+    angle = math.tau * i / 12.0
+    x = math.sin(angle) * 1.12
+    z = wheel_z + math.cos(angle) * 1.12
+    # Tangential bucket board plus a radial divider: the pair gives the wheel
+    # its mill-bucket read from the front, where one angle alone is edge-on.
+    box("Paddle%d" % i, (0.50, 0.58, 0.12), (x, wheel_y, z), oak_light, 0.014,
+        (0, angle, 0), bucket=rotor_parts)
+    box("PaddleDivider%d" % i, (0.10, 0.58, 0.52),
+        (math.sin(angle) * 0.98, wheel_y, wheel_z + math.cos(angle) * 0.98), oak, 0.010,
+        (0, angle, 0), bucket=rotor_parts)
+    # Two brackets tie each paddle to the rims instead of letting it float.
+    for side in (-1, 1):
+        box("PaddleBracket%d_%d" % (i, side), (0.12, 0.08, 0.36),
+            (math.sin(angle) * 0.93, wheel_y + side * 0.21, wheel_z + math.cos(angle) * 0.93),
+            iron, 0.006, (0, angle, 0), bucket=rotor_parts)
+    for side in (-1, 1):
+        sphere("PaddleBolt%d_%d" % (i, side), (x + math.sin(angle + 1.2) * 0.18,
+               wheel_y + side * 0.30, z + math.cos(angle + 1.2) * 0.18), (0.035, 0.035, 0.035), brass,
+               bucket=rotor_parts, segments=8, rings=6)
+
+cylinder("Hub", (0, wheel_y, wheel_z), 0.27, 0.74, iron, 20, (math.pi * 0.5, 0, 0), bucket=rotor_parts)
+for side in (-1, 1):
+    cylinder("HubCap%d" % side, (0, wheel_y + side * 0.39, wheel_z), 0.33, 0.08, brass, 20,
+             (math.pi * 0.5, 0, 0), bucket=rotor_parts)
+    sphere("HubBolt%d" % side, (0, wheel_y + side * 0.44, wheel_z), (0.11, 0.055, 0.11), brass,
+           bucket=rotor_parts)
+
+# --- Merge by material ---------------------------------------------------------
+def join_groups(objects, prefix):
+    groups = {}
+    for obj in list(objects):
+        key = obj.data.materials[0].name if obj.data.materials else "unmaterialed"
+        groups.setdefault(key, []).append(obj)
+    merged = []
+    for key, objs in groups.items():
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in objs:
+            obj.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        if len(objs) > 1:
+            bpy.ops.object.join()
+        joined = objs[0]
+        joined.name = prefix + key.replace(" ", "_")
+        merged.append(joined)
+    return merged
+
+
+static_meshes = join_groups(static, "Frame_")
+rotor_meshes = join_groups(rotor_parts, "Rotor_")
+
+rotor = bpy.data.objects.new("WheelRotor", None)
+bpy.context.scene.collection.objects.link(rotor)
+rotor.location = (0, wheel_y, wheel_z)
+bpy.context.view_layer.update()
+for mesh in rotor_meshes:
+    mesh.parent = rotor
+    mesh.matrix_parent_inverse = rotor.matrix_world.inverted()
+
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+bpy.ops.export_scene.gltf(
+    filepath=OUT,
+    export_format="GLB",
+    use_selection=True,
+    export_apply=True,
+    export_draco_mesh_compression_enable=False,
+)
+print("EXPORTED", OUT)
+print("STATIC_MESHES", len(static_meshes))
+print("ROTOR_MESHES", len(rotor_meshes))
+print("MESHES", len(static_meshes) + len(rotor_meshes))
+print("BYTES", os.path.getsize(OUT))
