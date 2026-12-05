@@ -310,7 +310,10 @@ func _flee_letter() -> void:
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(letter, "position", letter.position + away + Vector3.UP * 0.6, 0.55)
-	tween.tween_property(letter, "scale", Vector3.ZERO, 0.55)
+	# Never drive a live 3D basis to exactly zero: children that solve a
+	# transform inverse (billboards, aim helpers) log a singular-basis error at
+	# the instant it passes through zero.
+	tween.tween_property(letter, "scale", Vector3.ONE * 0.01, 0.55)
 	tween.chain().tween_callback(func() -> void:
 		if is_instance_valid(letter):
 			letter.visible = false
