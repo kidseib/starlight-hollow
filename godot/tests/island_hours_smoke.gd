@@ -117,6 +117,9 @@ func _run() -> void:
 			if not HourRules.window_is_valid(spec):
 				bad_hours.append("%s:%s" % [zone, spec.id])
 	_check(bad_hours.is_empty(), "Every authored secret hour window names real hours")
+	_check(HourRules.window_is_valid({"hours": ["dawn", "dusk"]}), "A well-formed multi-hour window is valid")
+	_check(not HourRules.window_is_valid({"hours": "night"}), "A bare string is not a valid hour window")
+	_check(not HourRules.window_is_valid({"hours": [""]}), "A blank hour window entry is rejected")
 	# The Codex ledger used to divide found secrets by the thirteen shelf slots,
 	# so the Moon Kettle could push it past "13 / 13". It now counts every
 	# authored secret and keeps the shelf total separate.
@@ -151,8 +154,11 @@ func _run() -> void:
 		_check(hour.hour_key == game.progress.hour_for(zone), zone + " starts at its saved or authored hour")
 		if zone == "grove":
 			var bell := game.island.secrets.get("grove-between-bell") as Node3D
-			var bell_hours := HourRules.window(game.island.secret_specs.get("grove-between-bell", {}))
+			var bell_spec: Dictionary = game.island.secret_specs.get("grove-between-bell", {})
+			var bell_hours := HourRules.window(bell_spec)
+			var bell_line: Array = bell_spec.get("found", [])
 			_check(bell_hours.size() == 2 and bell_hours.has("dawn") and bell_hours.has("dusk"), "The Between Bell is authored for dawn and dusk")
+			_check(bell_line.size() >= 2 and game.catalog.clip(str(bell_line[0])) != null, "The Between Bell line has a shipped recording")
 			_check(bell != null, "The Between Bell exists before it is found")
 			var saved_hour: String = game.progress.hour_for(zone)
 			hour.apply_hour("green-noon", false)
@@ -164,6 +170,13 @@ func _run() -> void:
 			hour.apply_hour("dusk", false)
 			await _frames(2)
 			_check(bell != null and bell.visible, "The Between Bell rings again at dusk")
+			if bell != null:
+				explorer.global_position = bell.global_position
+				await _frames(3)
+			_check(game.progress.discoveries.has("grove-between-bell"), "Reaching the Between Bell records the discovery")
+			_check(not game.island.secrets.has("grove-between-bell"), "The found Between Bell leaves the world")
+			var bell_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(bell_reload.discoveries.has("grove-between-bell"), "A reload keeps the Between Bell discovery")
 			hour.apply_hour(saved_hour, false)
 			await _frames(2)
 		var before := hour.hour_key

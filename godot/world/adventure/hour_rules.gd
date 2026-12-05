@@ -50,6 +50,20 @@ static func visible_at(spec: Dictionary, current: String) -> bool:
 
 
 static func window_is_valid(spec: Dictionary) -> bool:
+	# `window()` is forgiving for the runtime, but authoring is not: a bare
+	# string instead of an array, or a blank entry, would silently become an
+	# always-visible secret. Reject the shape before checking the keys.
+	if spec.has("hour"):
+		var single: Variant = spec["hour"]
+		if not (single is String) or str(single).is_empty():
+			return false
+	if spec.has("hours"):
+		var many: Variant = spec["hours"]
+		if not (many is Array) or many.is_empty():
+			return false
+		for entry: Variant in many:
+			if not (entry is String) or str(entry).is_empty():
+				return false
 	for key: String in window(spec):
 		if not is_valid(key):
 			return false
