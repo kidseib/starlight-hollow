@@ -16,7 +16,7 @@ const PEAKS_SPIRE_MODEL := "res://assets/models/peaks-spire.glb"
 ## The one rotor currently authored among the landmark kinds. The angle is
 ## declared here and written onto the imported node, so a changed GLB rest pose
 ## cannot silently move the broken wheel.
-const ROTOR_REST := {"wheel": 0.18}
+
 
 
 ## The explicit return contract between the art builders and IslandRuntime.
@@ -61,6 +61,7 @@ const KINDS := {
 		"builder": "_wheel",
 		"target_size": [3.8, 0.7, 0.65],
 		"target_at": [0.0, 2.72, 0.03],
+		"rotor_rest": 0.18,
 	},
 	"spire": {
 		"builder": "_spire",
@@ -83,6 +84,16 @@ const KINDS := {
 		"target_at": [0.0, 2.4, 0.8],
 	},
 }
+
+
+## A rotor kind must declare its authored rest angle in KINDS. No silent
+## zero-angle default: a missing entry is loud and visible in QA output.
+static func rotor_rest(kind: String) -> float:
+	var entry: Dictionary = KINDS.get(kind, {})
+	if not entry.has("rotor_rest"):
+		push_error("LandmarkArt: KINDS.%s must declare rotor_rest" % kind)
+		return 0.0
+	return float(entry.rotor_rest)
 
 
 static func target(kind: String) -> Target:
@@ -168,7 +179,7 @@ static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Parts
 		if rotor != null:
 			# Set the authored rest angle explicitly. Reading rotation.z here
 			# would inherit whatever pose the importer happened to choose.
-			var rest_z: float = float(ROTOR_REST.get("wheel", 0.0))
+			var rest_z := rotor_rest("wheel")
 			rotor.rotation.z = rest_z
 			rotor.set_meta("rest_z", rest_z)
 	else:

@@ -45,11 +45,9 @@ func _scenario() -> void:
 	var wonder: Array = game.island.wonder_line
 	_check(wonder.size() >= 2 and game.catalog.clip(str(wonder[0])) != null, "The spire wonder has a shipped recording")
 	await _wait_for_caption_clear()
-	# Ordinary interaction: stand on the landing path and zap the tower's ray
-	# target. No state is written to make the wonder happen.
-	# Approach from the west so the tower's own plinth and the central lesson
-	# sign cannot stand in front of its ray target. This is the same ordinary
-	# E-key ray a child uses; nothing writes the narration state.
+	# Ordinary interaction: stand on the central arrival path and zap the
+	# tower's ray target. No state is written to make the wonder happen; this is
+	# the same E-key ray a child uses walking in from the meadow.
 	var at := landmark.global_position + Vector3(0, 0, 8.4)
 	explorer.global_position = Vector3(at.x, game.island._ground_at(at.x, at.z) + 0.08, at.z)
 	explorer.camera.make_current()
@@ -71,7 +69,7 @@ func _scenario() -> void:
 	await _wait_for_caption_clear()
 
 	# The vane is a generic wind part: ordinary play moves it, reduced motion
-	# returns it to the authored rest angle rather than freezing a random pose.
+	# holds the current angle rather than snapping the pose.
 	explorer.reduced_motion = false
 	var vane_was := vane.rotation.y
 	await _frames(16)
