@@ -4,7 +4,9 @@
 **Milestone:** 11.3 Faces and Places — first slice, released
 **Code checkpoint:** `00a640e`
 **Version:** `godot-alpha.11.3`, annotated tag object `df94d11` → `00a640e`
-**Cycle:** started 09:31:45; duration 1 h 18 min
+**Records:** `958348b`
+**Cycle:** started 09:31:45; 1 h 14 min 19 s to the records commit, with the tag
+commit at 1 h 13 min 49 s
 
 ## What is playable
 

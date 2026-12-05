@@ -5,7 +5,7 @@ Updated: 5 December 2026 · Branch `godot-development` · Code/tag `00a640e` / `
 Records: this release-records commit; the delivery message names it because a commit cannot contain its own hash. Tag and gate code is `00a640e`
 Last published tag: `godot-alpha.11.3` at `00a640e`; `godot-alpha.11.2` at `fea35f6` untouched
 Version: `godot-alpha.11.3` (released)
-Current milestone: **11.4 — Character Relationships (next); 11.3 is closed**
+Current milestone: **11.3 — Faces and Places (in progress; first slice released); 11.4 follows**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -221,7 +221,7 @@ assuming success.
 | 5 Dec 2026 | Native `qa_moonribbon_capture` (`build/qa/alpha11.3-moonribbon6/`) | **PASS — 16 checks, 0 failures, 35 s**; three-quarter player-camera still of the book, ribbon walked into through the proximity path, caption checked, Codex opened, save reloaded; stills inspected, not a human review |
 | 5 Dec 2026 | First full 11.3 gate (`build/qa/alpha11.3-gate/`) | **SUITE PASSED (32/0), CAMPAIGN FAILED (1)** — the QA walk stuck 5.0 m short of the Falls wheel after 54 dodges and could not place `falls-paddle-one`; a campaign-only rerun passed that same step, so the route is timing-flaky, not a Grove regression. Reran the gate; not recorded as a pass |
 | 5 Dec 2026 | Full 11.3 release gate on `00a640e` (`build/qa/alpha11.3-gate3/`) | **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 103/0 campaign**, campaign 355 s, gate 579 s, 504 turn / 49 pitch injections; exit 0; `island_hours` 122/0 |
-| 5 Dec 2026 | Alpha 11.3 cycle duration | **1 h 18 min** from 09:31:45; one failed campaign gate was diagnosed, the harness was fixed, and the gate reran, not hidden |
+| 5 Dec 2026 | Alpha 11.3 cycle duration | **1 h 14 min 19 s** from 09:31:45 to records commit `958348b` (tag commit `00a640e` at 1 h 13 min 49 s); one failed campaign gate was diagnosed, the harness was fixed, and the gate reran, not hidden |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 
 Prior-turn evidence that may be trusted but not re-verified today:
