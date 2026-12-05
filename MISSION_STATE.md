@@ -1,7 +1,7 @@
 # Starlight Hollow — Mission State
 
-**Status: IN PROGRESS — Alpha 11.1 “Every Island Has an Hour” is playable on `godot-development` at code `b1986dd` (following `3f0c65a`). It is **not released and not tagged**; `godot-alpha.11.0` remains the published tag at `c4a263e`, and no tag was moved. The final headless suite is **32 scripts / 0 failures** with `opening` **53/53** and `island_hours` **73/73**; the 17-check cinematic and 23-check progression tests are green. Native `qa_hours` is **30/0 in 67 s** across all seven islands, and the versioned Windows package is **192,915,656 bytes** at `godot-alpha.11.1` with two packaged smoke runs at **116.9–117.3 FPS mean / 8.33 ms median / 8.33–8.96 ms p95 / 740–741 mean draw calls / 129.6 MB video memory**. The native full campaign did not finish green (four measured route failures, one aborted run); the fourth attempt passed all of Words including `hat` and stopped at Cove `shell-three`, and a fifth stopped early at Grove `letter-u`. Human/child/controller/touch evidence remain open (see below).**
-Updated: 5 December 2026 · Branch `godot-development` · Code `b1986dd` · Records: this checkpoint
+**Status: IN PROGRESS — Alpha 11.1 “Every Island Has an Hour” is playable on `godot-development` at code `dc7e3ee` (following `3f0c65a`). It is **not released and not tagged**; `godot-alpha.11.0` remains the published tag at `c4a263e`, and no tag was moved. The final headless suite is **32 scripts / 0 failures** with `opening` **53/53**, `island_hours` **74/74** (including the new hint-queue assertion) and progression **23/23**. Native `qa_hours` is **30/0 in 67 s** across all seven islands. The final versioned Windows package is **192,915,800 bytes** at `godot-alpha.11.1`; two packaged smoke runs report **117.4/117.6 FPS mean, 8.52/8.50 ms mean, 8.33 ms median and p95, 741/742 mean / 958 max draw calls, 129.6 MB video memory**. The native full campaign is **green on the final code: 103 checks, 0 failures, 472 s** (`build/qa/alpha11.1-campaign13/`). Human/child/controller/touch and human visual evidence remain open (see below).**
+Updated: 5 December 2026 · Branch `godot-development` · Code `dc7e3ee` · Records: the final records commit in this delivery
 Last published: `godot-alpha.11.0` at `c4a263e`
 Version: `godot-alpha.11.1` (in progress; not tagged)
 Current milestone: **11.1 — Every Island Has an Hour (in progress)**
@@ -181,6 +181,14 @@ assuming success.
 | 5 Dec 2026 | Native `qa_complete_campaign` third attempt (`build/qa/alpha11.1-campaign3/`) | **ABORTED** — reached the Grove Star Seed approach at `walk_to (0, 0.87, 10.6)` and stopped 5.1 m short after 50 dodges; the scenario did not finish within the observation window, so it is not a pass or a measured failure count. Native full-campaign evidence remains open |
 | 5 Dec 2026 | Native `qa_complete_campaign` fourth attempt (`build/qa/alpha11.1-campaign4/`) | **FAIL — 80 checks, 1 failure, 338 s**; passed the entire Words chapter including `hat` with the standard layer-2 target, then stopped at `cove-shell-three`. The Words pass confirms the hourglass was not the Words blocker; the Cove stop is a separate route failure. Not a pass |
 | 5 Dec 2026 | Native `qa_complete_campaign` fifth attempt (`build/qa/alpha11.1-campaign5/`) | **FAIL — 16 checks, 2 failures, 122 s**; stopped early at Grove `grove-letter-u` and the planted seed. Another route failure, not a pass |
+| 5 Dec 2026 | Diagnostic campaign before the harness fix (`build/qa/alpha11.1-campaign6/`) | **STOPPED, not a pass.** `WALK_DIAG` showed `mouse=2`, `active=true`, `yaw=0.000`, `want_yaw=0.559`, target 56.6 m away; injected look was visible to Godot but ignored by the explorer, so turns did not happen. Added the QA yaw/pitch fallbacks |
+| 5 Dec 2026 | Native campaigns after the yaw fallback (`campaign7`, `campaign9`) | **PASS both — 103 checks, 0 failures, 388 s and 373 s**; fallback counters were 0 because those runs kept the mouse captured. That is why the forced-unfocused diagnostic below was added rather than claiming the fallback caused the green runs |
+| 5 Dec 2026 | Forced-unfocused campaign before the pitch fallback (`campaign11`) | **FAIL — 12 checks, 3 failures, 59 s**; `TURN_FALLBACKS=12`; every golden-bud attempt logged `pitch=-0.02`, proving that vertical look was the next missing input when the window was unfocused |
+| 5 Dec 2026 | Forced-unfocused campaign after the pitch fallback (`campaign12`) | **100/103, 3 failures, 393 s**; `TURN_FALLBACKS=123 PITCH_FALLBACKS=32`. The opening and every route target passed; only the optional Ferny nook chain (nook gate, music box, reload survival) still missed in forced-unfocused mode. This is a harness limitation, not a normal-run failure |
+| 5 Dec 2026 | Final native `qa_complete_campaign` on `dc7e3ee` (`build/qa/alpha11.1-campaign13/`) | **PASS — 103 checks, 0 failures, 472 s**; normal window capture, both optional discoveries, all five stars, reload and postgame lantern |
+| 5 Dec 2026 | Final headless suite (`build/qa/alpha11.1-suite-final5`, code `dc7e3ee`) | **PASS — 32 scripts, 0 failures**; `opening` 53/53, `island_hours` 74/74, `progression` 23/23 |
+| 5 Dec 2026 | Final Alpha 11.1 Windows export (`godot/build/qa/windows-alpha11.1-final5`) | **PASS — 192,915,800 bytes**, version `godot-alpha.11.1`, BUILD.txt 11:27 UTC |
+| 5 Dec 2026 | Final packaged smoke, two runs | **PASS — exit 0 both**, version `godot-alpha.11.1`; **117.4 / 117.6 FPS mean**, **8.52 / 8.50 ms mean**, **8.33 ms median / p95** both, **741 / 742 mean / 958 max draw calls**, 129.6 MB video memory at 1920×1010 |
 | 5 Dec 2026 | Final native `qa_hours` after removing the no-op passable layer (`build/qa/hours-111-final4/`) | **PASS — 30 checks, 0 failures, 67 s**; the real-zap cycle still reaches all seven hours with the standard layer-2 target |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps |
 
@@ -203,19 +211,18 @@ release candidate (the preparation log has 206 passing assertions).
 - **Voice:** 162 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s); the seven hour lines and the hourglass hint are new in 11.1.
 - **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the 8.6 s cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-release/`.
 - **11.1 hour ring (in progress):** every island has one authored hour and a findable, zappable hourglass just off the arrival path. The seven hours (`dawn`, `green-noon`, `mist`, `golden`, `dusk`, `low-tide`, `night`) change sky, sun, fog, stars, fireflies and lamps together; the choice is saved per island and old saves use their authored hour. The hourglass hint queues behind story speech instead of interrupting it. `OpeningTimeline` is now the one owner of the opening schedule and `HUD` exposes only a private caption hold.
-- **Tests:** 32 headless scripts in the final suite (`build/qa/alpha11.1-suite-final4`), including `opening_smoke` (53 checks: the cold open, every line's clip and fit, non-overlap, the omitted-duration fallback, First Spark, malformed/out-of-order guards, the stale-line purge and the single-owner timeline), `island_hours_smoke` (73 checks), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `qa_complete_campaign` is a separate native gate, not one of the 32; `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace.
+- **Tests:** 32 headless scripts in the final suite (`build/qa/alpha11.1-suite-final5`), including `opening_smoke` (53 checks), `island_hours_smoke` (**74 checks**, including the hint-queue assertion), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. **`qa_complete_campaign` is a separate native gate, not one of the 32.** It needs a window, real mouse/keyboard and captures, which the headless suite cannot provide; a green suite is not campaign evidence. The proving command is `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/alpha11.1-campaign13 -Scenario tools/qa/qa_complete_campaign.gd`. The final run is **103/0 in 472 s**. `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace.
 - **11.0 design follow-ups are resolved in 11.1:** `OpeningTimeline` owns the line table, cold-open start and derived finish; `IntroCinematic` reads it and contains no `13.4` or `[0.35, 4.8, 9.2]`. `ColdOpen`'s member fallback is neutral. `HUD.force_captions` is gone; the private `hold_captions()`/`release_captions()` methods own the cinematic hold and `cinematic_smoke` covers it.
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
   ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
   packaged smoke reports **118.0 FPS mean / 8.36 ms p95, 784 mean draw calls,
   124 MB video memory** at 1920×1010 on this machine. The 11.0 release packaged
   smoke reports **116.4 FPS mean / 8.33 ms p95, 628 mean draw calls, 129.5 MB
-  video memory**. The **11.1 final package** (192,915,656 bytes) reports across
-  two runs **117.3/116.9 FPS mean, 8.53/8.55 ms mean, 8.33 ms median,
-  8.33–8.96 ms p95, 740–741 mean and 958 max draw calls, 129.6 MB video
-  memory**. The +10% draw-call envelope from the 10.8 baseline (740) is 814;
-  740–741 is inside it. Main memory is still unmeasured (`MEMORY_STATIC` reports
-  0).
+  video memory**. The **11.1 final package** (192,915,800 bytes) reports across
+  two runs **117.4/117.6 FPS mean, 8.52/8.50 ms mean, 8.33 ms median and p95,
+  741/742 mean and 958 max draw calls, 129.6 MB video memory**. The +10%
+  draw-call envelope from the 10.8 baseline (740) is 814; 741–742 is inside it.
+  Main memory is still unmeasured (`MEMORY_STATIC` reports 0).
 - **Physical lessons:** the opening path now teaches by doing. **7 of 29
   station lessons are physical** (`carry`/`step`): both Meadow stops and all
   five Grove stops. No answer row remains in Meadow or Grove. The carry stones
@@ -228,36 +235,43 @@ release candidate (the preparation log has 206 passing assertions).
   `pick`/`sequence`, but five of those are already physical crossings; nine are
   answer rows. `docs/education-inventory.md` names every one and its proposed
   verb; `lesson_budget_smoke.gd` holds the count and only allows it to fall.
+- **Campaign history:** the five pre-fix runs failed at the Words arch
+  (**70/1, 331 s**), the Words `hat` approach (**64/1, 329 s**), an aborted Grove
+  Star Seed walk, Cove `shell-three` (**80/1, 338 s**) and Grove `letter-u`
+  (**16/2, 122 s**). The variation was a harness look-state failure, not a fixed
+  collider: the native window can run unfocused, leaving the mouse visible;
+  injected yaw and pitch are then ignored. The diagnostic `WALK_DIAG` recorded
+  `mouse=2`, `active=true`, fixed yaw and a 56.6 m gap. The QA harness now sets
+  deterministic yaw and pitch only when the mouse is not captured, counting both.
+  A forced-unfocused run reproduced the state (`TURN_FALLBACKS=123`,
+  `PITCH_FALLBACKS=32`) and passed 100/103; its only misses were the optional
+  Ferny nook chain. The final normal campaign passed **103/0 in 472 s**.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no human visual review of the
   seven moods. The 11.1 Windows build is exported and smoke-tested, not played
-  through. The native full campaign is not green: **70/1** at the Words→Meadow
-  arch, **64/1** at the Words `hat` approach, an aborted Grove Star Seed run, and
-  **80/1** at Cove `shell-three`, and **16/2** at Grove `letter-u`; a fourth run
-  passed Words including `hat` with the standard target. Those runs are not
-  being claimed as a pass. The quest smoke logs two engine `det == 0` invert
-  errors at teardown, and `island_hours_smoke` leaks 10 Objects/2 resources at
-  exit; both scripts exit 0 and no check fails, but those teardown warnings are
-  recorded as unresolved engine-cleanliness gaps.
+  through. `quest` and `quest_campaign` still log two `det == 0` invert warnings
+  each at teardown; `sun_clock.gd:111` and `sky_writer.gd:92` call
+  `global_basis.inverse()` while nodes are being freed, so this is a real
+  teardown-order guard gap rather than a campaign failure. The suite exits 0 and
+  no check fails; it is recorded as unresolved engine-cleanliness work. The
+  final `island_hours` log did not show the earlier 10-Object leak.
 
 ---
 
 ## 7. Roadmap position
 
-**Now:** **11.1 Every Island Has an Hour is in progress** on `godot-development`
-at code `b1986dd`; it is not tagged or released. The seven-hour ring is playable
-on all seven islands, the final suite is **32/0** with `opening` 53/53 and
-`island_hours` 73/73, and the native hour capture is **30/0 in 67 s**. The 11.1
-Windows export is **192,915,656 bytes** and its two packaged smoke runs report
-**`godot-alpha.11.1`** at **116.9–117.3 FPS mean / 8.33 ms median / 8.33–8.96
-ms p95 / 740–741 mean draw calls / 129.6 MB video memory**. The native full campaign did not finish green; four
-measured runs failed and one was aborted, as recorded in the ledger; the fourth
-passed Words and stopped at Cove `shell-three`, and a fifth stopped at Grove
-`letter-u`. Human/child listening,
+**Now:** **11.1 Every Island Has an Hour is campaign-green but not released** on
+`godot-development` at code `dc7e3ee`; it is not tagged. The seven-hour ring is
+playable on all seven islands, the final suite is **32/0** with `opening` 53/53
+and `island_hours` 74/74, the native hour capture is **30/0 in 67 s**, and the
+native full campaign is **103/0 in 472 s**. The final Windows export is
+**192,915,800 bytes** and its two packaged smoke runs report
+**`godot-alpha.11.1`** at **117.4/117.6 FPS mean / 8.33 ms median and p95 /
+741/742 mean draw calls / 129.6 MB video memory**. Human/child listening,
 child-paced play, controller/touch and a human visual review remain unproven.
-**Next
-milestone:** finish the 11.1 evidence and audit, then 11.2 Secrets Worth
-Telling; W-04 (Falls/Peaks physical lessons) stays queued.
+**Next milestone:** 11.2 Secrets Worth Telling; W-04 (Falls/Peaks physical
+lessons) stays queued. A release can now be considered because the campaign
+gate is green, but this delivery did not create a tag.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -289,13 +303,14 @@ Take the first item that is not done. Keep this list short and concrete.
    opening capture 25/0 with the **scripted** 19/19 route in 33 s, release campaign 103/0
    in 357 s. The 11.0 Windows export and packaged smoke both report 11.0. The
    open evidence is human/child listening, pacing, controller and touch.
-3. **11.1 Every Island Has an Hour (W-06) — implemented, evidence in progress.** The seven-hour ring,
+3. **11.1 Every Island Has an Hour (W-06) — campaign gate green, not tagged.** The seven-hour ring,
    per-island hourglass, saved choice, visual moods, private caption hold and
-   single-owner opening timeline are in `3f0c65a` + `b1986dd`. Final suite 32/0,
-   opening 53/53, island_hours 73/73, native hours 30/0, package 11.1. Remaining:
-   finish the native full-campaign evidence or fix its route. Records are at
-   `241d4ca`; the independent audit has reported and its fixes are being folded
-   in. Draw calls are 740–741 mean against the 814 envelope.
+   single-owner opening timeline are in `3f0c65a` + `dc7e3ee`. Final suite 32/0,
+   opening 53/53, island_hours 74/74, native hours 30/0, campaign **103/0 in
+   472 s**, package 192,915,800 bytes. The campaign is a separate native gate
+   (command above); a green suite is not evidence for it. Draw calls are 741–742
+   mean against the 814 envelope. Remaining before release: human/child
+   listening, pacing, controller/touch and a human visual review. No 11.1 tag.
 4. **Later lesson slice — Falls and Peaks (W-04).** Convert `falls-count`,
    `falls-order`, `falls-sub` with the wheel and sluice, then `peaks-ab`,
    `peaks-aab`, `peaks-memory3` with the song-stones. Lower the budget in the
