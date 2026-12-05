@@ -1,10 +1,10 @@
 # Starlight Hollow — Mission State
 
-**Status: READY for unattended Mission mode.**
+**Status: ACTIVE — 10.9 feature work is in; release gate and audit in progress.**
 Updated: 5 December 2026 · Branch `godot-development`
-Prepared from: `624967d` · Audited through: `7b92d91` · HEAD: the commit containing this file
-Version: `godot-alpha.10.8` · Last published: `godot-alpha.10.8` at `1b15127`
-Next milestone: **`godot-alpha.10.9` — Learning by Doing**
+Prepared from: `624967d` · Last published: `godot-alpha.10.8` at `1b15127`
+Version: `godot-alpha.10.8` on disk until the 10.9 gate closes
+Current milestone: **`godot-alpha.10.9` — Learning by Doing**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -129,7 +129,9 @@ assuming success.
 | 5 Dec 2026 | Blender 4.5.3, Windows export templates, portable Node, voice bake deps present | PASS |
 | 5 Dec 2026 | Remote `godot-alpha.10.8` tag = `1b15127` | PASS |
 | 5 Dec 2026 | Full headless suite (`-Out build/qa/mission-prep`) on `0706e60` | **PASS — 29 scripts, 0 failures**; later commits are docs-only; logs under `godot/build/qa/mission-prep/` |
-| 5 Dec 2026 | Windows export / packaged EXE launch | **NOT RUN this turn**; last local export and packaged benchmark were on the 10.8 build |
+| 5 Dec 2026 | Full headless suite (`-Out build/qa/alpha10.9-a`) on `6bd7a2b` | **PASS — 31 scripts, 0 failures**, including `lesson_budget` and `physical_lessons`; logs under `godot/build/qa/alpha10.9-a/` |
+| 5 Dec 2026 | `qa_complete_campaign` native scenario | **IN PROGRESS** — first attempt reached the Cove with every assertion passing before the harness hit a tool timeout; rerun in `build/qa/alpha10.9-campaign3/` |
+| 5 Dec 2026 | Windows export / packaged EXE launch | **NOT RUN this milestone yet**; last local export and packaged benchmark were on the 10.8 build |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps |
 
 Prior-turn evidence that may be trusted but not re-verified today:
@@ -148,33 +150,36 @@ release candidate (the preparation log has 206 passing assertions).
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 136 current Kokoro clips (the manifest) as shipped assets; the 741
+- **Voice:** 150 current Kokoro clips (the manifest) as shipped assets; the
   `.ogg` files on disk include superseded content-addressed bakes. A changed
   line is a new clip; a missing clip falls back to a chirp, never to TTS.
-- **Tests:** 29 headless scripts in the suite, including `adventure_smoke`,
-  `qa_complete_campaign` (206 passing assertions in the preparation log),
-  `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`,
-  `story_flags`, save and lifecycle gates.
+- **Tests:** 31 headless scripts in the suite, including `adventure_smoke`,
+  `lesson_budget`, `physical_lessons`, `qa_complete_campaign` (206 passing
+  assertions in the preparation log), `finale_smoke` (63 checks),
+  `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates.
 - **Performance:** packaged EXE measured at 75.6 FPS mean / 13.2 ms median /
   15.2 ms p95 at 1920×1080, **740 mean draw calls**, 120 MB video memory, on
   this machine. Main-memory usage is still unmeasured (`MEMORY_STATIC` reports 0).
-- **The largest content gap:** all **29 station lessons** are answer-row shaped
-  — **19 `pick`, 4 `sequence`, 2 `pattern`, 4 `memory`** in
-  `godot/world/adventure/content.json` (each zone's `stations`). **14 of the 18
-  staged puzzles** also carry `pick`/`sequence` (5 `pick`, 9 `sequence`); 3 are
-  `pages` and 1 is `rhythm`. Most staged puzzles are physical already (crossings,
-  spouts, bridges, the story tree); audit them individually. The 29 station
-  lessons are the 10.9 target.
+- **Physical lessons:** the opening path now teaches by doing. **7 of 29
+  station lessons are physical** (`carry`/`step`): both Meadow stops and all
+  five Grove stops. No answer row remains in Meadow or Grove. **22 stations
+  remain quiz-shaped** in Falls, Peaks, Words and Cove. **14 of 18 staged
+  puzzles** still carry `pick`/`sequence`, but five of those are already
+  physical crossings; nine are answer rows. `docs/education-inventory.md` names
+  every one and its proposed verb; `lesson_budget_smoke.gd` holds the count and
+  only allows it to fall.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no packaged-EXE full campaign
-  replay this turn; Windows build was not re-exported this turn.
+  replay this milestone yet; Windows build not re-exported yet.
 
 ---
 
 ## 7. Roadmap position
 
-**Now:** 10.9 not started. **Next three:** 10.9 Learning by Doing → 11.0 The
-First Fifteen Minutes → 11.1 Every Island Has an Hour.
+**Now:** 10.9 implementation complete; release gate, audit and publication in
+progress. **Next three:** close 10.9 (campaign QA, native capture, Windows
+export, audit, version/release) → 11.0 The First Fifteen Minutes → 11.1 Every
+Island Has an Hour.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -196,33 +201,23 @@ idle because a milestone finished.
 
 Take the first item that is not done. Keep this list short and concrete.
 
-1. **10.9 / W1 — inventory and convert the first lessons.**
-   Read `godot/world/adventure/content.json` and `lesson_station.gd`. For each
-   of the 29 station lessons — and any staged puzzle that is only an answer row —
-   decide its physical replacement (carry, sort, stack, pour, weigh, tune,
-   trace, lure, light, climb, build), and write the classification to
-   `docs/education-inventory.md` (id, kind, zone, proposed verb, existing reward).
-   Convert Meadow (`meadow-shape`, `meadow-color`) and Grove
-   (`grove-b`, `grove-f`, `grove-sun`, `grove-m`, `grove-cat`) first. Keep solved
-   saves solved; keep every existing reward; keep the approach corridor and aim
-   ray clear. Acceptance: each converted lesson is solved by a physical action,
-   not by zapping an answer row; `qa_complete_campaign` and `adventure_smoke`
-   still pass; a native capture shows the new interaction.
-2. **10.9 / W1 — make the budget measurable.**
-   Add a headless check that counts quiz-shaped station lessons and fails above
-   the agreed budget (start at 29 stations, 19 of them `pick`; require a decrease
-   each milestone). It must read the shipped content, not a hand-maintained list.
-3. **10.9 / W1 — second slice.** Convert the next 4–6 lessons in Tallybrook
-   Falls, preferring the ones that already have a physical prop (wheel, sluice,
-   spouts, bridge) so the quiz row disappears without new art.
-4. **10.9 gate.** Full suite, native capture of every converted lesson, Windows
-   export, audit, fixes, then `godot/VERSION` → `godot-alpha.10.9`, release note
-   `godot/releases/godot-alpha.10.9.md`, commit with `[release]`, verify the tag
-   and assets, then start 11.0.
-5. **11.0 / W2 — the first fifteen minutes.** A cold open that establishes the
-   tree, Honey's scheme and one mystery; a discovery before the first gate; no
-   reading required. Measure the route and capture it.
-6. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
+1. **10.9 gate — finish it now.** `qa_complete_campaign` on the native
+   renderer, a fresh capture of the flat rune stones, Windows export through
+   `build.ps1`, packaged smoke, three audit passes with fixes, then
+   `godot/VERSION` → `godot-alpha.10.9`, release note
+   `godot/releases/godot-alpha.10.9.md`, commit with `[release]`, push, verify
+   the tag and assets. Do not start 11.0 until this is published or the tag is
+   confirmed free after a failed job.
+2. **11.0 / W2 — the first fifteen minutes.** A cold open that establishes the
+   tree, Honey's scheme and one discovery before the first gate; no reading
+   required. Measure a fresh-save route, capture it, and keep every existing
+   progression order. Start with the smallest version that makes the first two
+   minutes different: one find, one spoken hint, one reason to look up.
+3. **Next lesson slice — Falls and Peaks.** Convert `falls-count`,
+   `falls-order`, `falls-sub` with the wheel and sluice, then `peaks-ab`,
+   `peaks-aab`, `peaks-memory3` with the song-stones. Lower the budget in the
+   same commit as each conversion.
+4. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
    festival or the Falls) on the packaged EXE and record the top draw-call
    owners. Do not wait for CI.
 

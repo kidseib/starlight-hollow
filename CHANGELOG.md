@@ -16,6 +16,8 @@ Release notes for every build are generated from this file by
 
 ### Godot Alpha 10 (in progress)
 
+- Sunbeam Meadow and Letterleaf Grove now teach by doing. Pick up a rune stone and carry it to the hollow, or step the stones in the right order; the answer cards are gone from the opening path. A wrong stone comes back with a hint instead of costing anything.
+- The shape lesson's three stones sit on the ground with their shapes drawn on them, so you can walk to the triangle instead of zapping a card.
 - The Star Tree's last scene has Honey in it: she brings the key of starlight to a lock on the trunk, says why she kept it (and admits the boot), and you turn the key yourself. The tree wakes when the sentence finishes.
 - Admiral Pinch gets the other boot back after the tree wakes, with a note that says sorry, it was shiny, and reviews the pair at nine out of ten.
 - Honey is different after the ending: new things to say about empty nests, temporary collecting, and shiny objects she is not going to keep.

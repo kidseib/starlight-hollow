@@ -11,6 +11,7 @@ var misses := 0
 var pads: Array[MeshInstance3D] = []
 var pad_nodes: Array[ZapTarget] = []
 var pad_materials: Array[Material] = []
+var pad_markers: Array[FaceCamera] = []
 var narrowed: Array[int] = []
 var step_latch := -1
 var signpost: ZapTarget
@@ -66,6 +67,7 @@ func _ready() -> void:
 		var card := FaceCamera.new()
 		add_child(card)
 		card.position = at + Vector3(0, 1.05, 0)
+		pad_markers.append(card)
 		Scenery.orb(card, 0.40, Vector3.ZERO, stone).scale.z = 0.18
 		# The marker has to carry the shape itself; a plain coloured dot made
 		# the stones indistinguishable from the market's ornaments.
@@ -169,6 +171,7 @@ func _narrow(index: int) -> void:
 		if i != index and lesson.choices[i] != lesson.answer and not narrowed.has(i):
 			narrowed.append(i)
 			pads[i].material_override = Scenery.material(Color("#6f6a8c"), 0.02)
+			pad_markers[i].visible = false
 			pad_nodes[i].set_deferred("collision_layer", 0)
 			return
 
@@ -177,6 +180,7 @@ func _restore() -> void:
 	narrowed.clear()
 	for i in pads.size():
 		pads[i].material_override = pad_materials[i]
+		pad_markers[i].visible = true
 		pad_nodes[i].set_deferred("collision_layer", 2)
 
 

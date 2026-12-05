@@ -384,6 +384,9 @@ func _finish_physical() -> void:
 	for node in item_nodes:
 		if is_instance_valid(node):
 			node.visible = false
+	for target in item_targets:
+		if is_instance_valid(target):
+			target.set_deferred("collision_layer", 0)
 	for icon in socket_icons:
 		icon.modulate = Color.WHITE
 	for ring in socket_rings:

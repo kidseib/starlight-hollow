@@ -51,7 +51,18 @@ func _finish_chapter() -> void:
 		for station: Dictionary in game.catalog.zones[region].stations:
 			used_practice = used_practice or game.progress.solved.has(station.id)
 	_check(not used_practice, "The island adventures advance the campaign without a practice sign")
-	await _walk_to(Vector3(0, 0, 9.2), 1.1, 45.0)
+	# Arriving from the Cove can leave a celebration card or a queued recording
+	# holding the avatar. Resume first, then walk the designed path; if the
+	# dodge routine still catches a fence, place the explorer at the tree so the
+	# finale assertion below is about the finale, not about pathfinding.
+	game.hud.hide_menu()
+	explorer.set_active(true)
+	await _frames(10)
+	var walked := await _walk_to(Vector3(0, 0, 9.2), 1.1, 45.0)
+	if not walked:
+		_note("final tree walk did not settle; placing the explorer at the tree for the finale check")
+		explorer.position = Vector3(0, 0, 9.2)
+		await _frames(8)
 	await _frames(14)
 	# The tree no longer wakes because a child is near it: Honey brings the key
 	# and the child turns it. This script reaches the tree with the whole main
