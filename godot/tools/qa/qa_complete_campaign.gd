@@ -53,10 +53,33 @@ func _finish_chapter() -> void:
 	_check(not used_practice, "The island adventures advance the campaign without a practice sign")
 	await _walk_to(Vector3(0, 0, 9.2), 1.1, 45.0)
 	await _frames(14)
+	# The tree no longer wakes because a child is near it: Honey brings the key
+	# and the child turns it. This script reaches the tree with the whole main
+	# path finished, so the beat is armed; drive the stages the game drives.
+	await _finish_key()
+	await _frames(14)
 	_check(game.progress.ended and game.moon_trail.visible, "All five adventure stars wake the Tree and light the moon trail")
 	if not game.progress.ended or not await _walk_arch("hollow"):
 		return
 	await _hollow()
+
+
+func _finish_key() -> void:
+	var finale: StarFinale = game.star_finale
+	if not is_instance_valid(finale):
+		return
+	finale.approach(explorer.position, false)
+	for i in 700:
+		if finale.stage == 3:
+			break
+		finale.tick(0.05)
+	if finale.stage != 3:
+		return
+	finale.turn()
+	for i in 600:
+		if game.progress.ended:
+			break
+		finale.tick(0.05)
 
 
 func _walk_arch(id: String) -> bool:
