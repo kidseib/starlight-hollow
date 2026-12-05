@@ -32,6 +32,9 @@ func _run() -> void:
 	_check(game.cold_open.cues_seen == ["snore", "leaf"], "The cold-open tree snore and leaf cue fire")
 	for cold_id: String in game.cold_open.line_ids:
 		_check(game.catalog.clip(cold_id) != null, "The cold-open line %s has a shipped recording" % cold_id)
+	var last_line: Dictionary = game.cold_open.lines[game.cold_open.lines.size() - 1]
+	var last_clip: AudioStream = game.catalog.clip(str(last_line["line"][0]))
+	_check(last_clip != null and game.cold_open.start_at + float(last_line["at"]) + last_clip.get_length() <= game.cold_open.end_at(), "The last cold-open clip fits inside the beat")
 	var malformed := ColdOpen.new()
 	malformed.setup({
 		"duration": 4.0,
