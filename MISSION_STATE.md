@@ -2,7 +2,7 @@
 
 **Status: IN PROGRESS — Alpha 11.3's first slice is tagged `godot-alpha.11.3` (tag object `df94d11`) at `00a640e`; its second slice ships on `godot-development` at `fcecd25`; its third slice, the Peaks pattern tower, ships at `df37f31`.** Pattern Peaks now has an authored 12-node stone/copper tower with a copper needle, banners, medallions, a glass belfry, a wind vane and named plinth/shaft/head collision, plus a dusk/night **Cloud Button** at `[3.2, -0.3507, 10.6]`. The full gate on the final code passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 108 campaign checks / 0 failures**, exit 0; suite **195 s**, campaign **451 s**, **505 turn / 49 pitch injections and 0/0 look/move fallbacks**, gate **649 s** from first suite log to campaign exit (`godot/build/qa/alpha11.3-spire-gate5/`). The native capture walks in from the Peaks spawn, proves the central path and ray target, zaps the wonder, checks the exact caption and voice, exercises the vane and reduced-motion hold, then discovers the Cloud Button at dusk, removes it, shows the Codex at `1 / 21`, rebuilds and reloads — **37 checks / 0 failures in 54 s** (`godot/build/qa/alpha11.3-spire13/`). Measured at 1920×1010 with VSync off: day **412.0 draw calls / 5.61 ms mean / 6.64 ms p95**, hidden-spire baseline **398.0**, delta **14.0**; night **421.8 / 6.01 / 7.24**, baseline **408.0**, delta **13.8**. `island_hours` is **158/158** and the voice set is **168** clips. No new tag; `godot-alpha.11.3` still points at the first slice. Human listening, child-paced play, controller, touch and human visual review remain open.**
 Updated: 5 December 2026 · Branch `godot-development` · Code `df37f31`
-Records: `6d3412f` (the cycle-pin correction follows it).
+Records: `6d3412f`; final measured record `7268e4e` at 14:38:08 (112 min 16 s). Later docs-only corrections do not alter the measured build.
 Last published tag: `godot-alpha.11.3` at `00a640e` (first slice); no tag moved
 Version: `godot-alpha.11.3` (first slice tagged; branch has the second and third slices)
 Current milestone: **11.3 — Faces and Places (in progress; three slices shipped); 11.4 follows**
@@ -235,7 +235,7 @@ assuming success.
 | 5 Dec 2026 | Native performance sample (`alpha11.3-spire13/qa_peaks_spire_capture.log`) | **MEASURED** at actual 1920×1010, VSync off: day **412.0** mean / **412** max calls, **5.61 ms** mean / **6.64 ms** p95, hidden-spire baseline **398.0**, delta **14.0**; night **421.8 / 422**, **6.01 / 7.24 ms**, baseline **408.0**, delta **13.8**; checks enforce ≤450 calls and ≤16.6 ms p95 |
 | 5 Dec 2026 | Independent spire audits | **THREE PASSES** — audit 1 found the side-approach capture, total-scene-only perf claim, runtime vane loop, untyped target and 17-node art; all fixed and rechecked (`352d429`); audit 2 found the missing final gate, wheel-only rest fallback and stale comments; fixed (`39e7c0b`); audit 3 found stale historical numbers and two stale comments; fixed, the capture now walks in from the spawn, and gate5 is above |
 | 5 Dec 2026 | Campaign focus-loss guard (`74504e6`, completed at `df37f31`) | **FIXED** — gate3's campaign began with the native window unfocused, dropped injected motion/keys, and stalled the first walk at yaw 0 for 18.6 s (16 checks, 3 failures). `_turn_to`/`_pitch_to` now fall back through Explorer's normal `_look` path when injected motion produced no rotation, and `_walk_to` re-asserts the ordinary `forward` action; both counters are reported. Gate5 passed with 0/0 fallbacks; the simulated-drop capture exercised 1 look / 4 move fallbacks and still passed 37/0 |
-| 5 Dec 2026 | Alpha 11.3 third-slice cycle duration | **109 min 47 s** from 12:45:52 to records commit `6d3412f`; no new tag |
+| 5 Dec 2026 | Alpha 11.3 third-slice cycle duration | **109 min 47 s** from 12:45:52 to records commit `6d3412f`; **112 min 16 s** to final measured record `7268e4e`; later docs-only corrections follow; no new tag |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 
 Prior-turn evidence that may be trusted but not re-verified today:
@@ -273,9 +273,9 @@ release candidate (the preparation log has 206 passing assertions).
   8.34/8.33 ms p95, 634 mean and 958 max draw calls, 129.7 MB video memory**.
   The +10% draw-call envelope from the 10.8 baseline (740) is 814; 634 is well
   inside it. The 11.3 spire capture measured at actual **1920×1010** with VSync
-  off: day **412.0 mean / 412 max draw calls, 5.61 ms mean, 6.38 ms p95**,
-  hidden-spire baseline **398.0**, delta **14.0**; night **421.8 / 422, 5.99 ms
-  mean, 6.76 ms p95**, baseline **408.0**, delta **13.8**. These are native
+  off: day **412.0 mean / 412 max draw calls, 5.61 ms mean, 6.64 ms p95**,
+  hidden-spire baseline **398.0**, delta **14.0**; night **421.8 / 422, 6.01 ms
+  mean, 7.24 ms p95**, baseline **408.0**, delta **13.8**. These are native
   editor-runtime counters, not packaged-EXE numbers; the hidden-spire baseline
   is the landmark attribution.
   Main memory is still unmeasured (`MEMORY_STATIC` reports 0).

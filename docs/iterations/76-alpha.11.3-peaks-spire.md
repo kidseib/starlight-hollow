@@ -3,8 +3,8 @@
 **Date:** 5 December 2026
 **Milestone:** 11.3 Faces and Places — third slice, shipped on `godot-development`
 **Code checkpoint:** `df37f31` (the first implementation was `30f497e`; the seam repair was `39e7c0b`)
-**Records:** `6d3412f` (the cycle-pin correction follows it)
-**Cycle:** started 12:45:52; **109 min 47 s** to records commit `6d3412f`
+**Records:** `6d3412f`; final measured record `7268e4e` at 14:38:08
+**Cycle:** started 12:45:52; **109 min 47 s** to records commit `6d3412f`, **112 min 16 s** to final measured record `7268e4e`; later docs-only corrections follow
 **Tags:** no new tag. `godot-alpha.11.3` remains the first-slice tag at `00a640e`
 (tag object `df94d11`); 11.0, 11.1 and 11.2 are unchanged.
 
@@ -147,7 +147,7 @@ numbers (`139/0`, `38/0`, `56 s`, and seven remaining after the second slice),
 two stale comments, and that the spire interaction still began from a direct
 placement. All were fixed: the records now say **140/0**, **39/0 in 55 s** and
 **eight** remaining after the second slice, the comments match the hold-current
-behaviour, and the capture now walks in from the Peaks spawn (`37/0 in 55 s`).
+behaviour, and the capture now walks in from the Peaks spawn (`37/0 in 54 s`).
 The gate was rerun on the final code after that change. That rerun (gate3)
 exposed a separate harness defect: when the native window began unfocused,
 the injected mouse motion was dropped and the first walk sat at yaw 0 for

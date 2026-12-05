@@ -23,7 +23,7 @@ session left.
 > **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 108/0 campaign**, exit 0,
 > suite **195 s**, campaign **451 s**, 505 turn / 49 pitch injections and 0/0
 > look/move fallbacks, **649 s** from first suite log to campaign exit
-> (`godot/build/qa/alpha11.3-spire-gate5/`). Native capture **37/0 in 55 s**
+> (`godot/build/qa/alpha11.3-spire-gate5/`). Native capture **37/0 in 54 s**
 > (`godot/build/qa/alpha11.3-spire13/`): a real walk from the Peaks spawn to the
 > central approach, arrival ray, wonder, caption, vane/reduced motion, Cloud
 > Button at dusk, Codex `1 / 21`, rebuild and reload; the five stills and saved
