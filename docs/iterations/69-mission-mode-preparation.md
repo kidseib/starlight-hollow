@@ -48,6 +48,20 @@ changes no gameplay.
 - Full headless suite at preparation: **`SUITE PASSED`, 29 scripts, 0 failures**,
   exit 0 (`godot/build/qa/mission-prep/`).
 
+## Audit corrections
+
+Three sequential audits ran before this checkpoint was called ready. They found
+and fixed: the web-era half of `ROADMAP.md` still presented as current (moved to
+`docs/archive/ROADMAP-web.md`); duplicated milestone tables (now ROADMAP owns the
+order, BACKLOG owns the W-01…W-17 tasks, MISSION_STATE owns state); a stack of
+factual drift (136 manifest clips versus 741 `.ogg` files, the portable-Node bake
+command, 206 campaign assertions, the real commit); an estimated lesson count
+(now the measured 29 station lessons — 19 `pick`, 4 `sequence`, 2 `pattern`, 4
+`memory` — plus 18 staged puzzles, 14 of which carry `pick`/`sequence` and most
+of which are already physical); a missing 12.x horizon (12.1 save matrix, 12.2 RC
+validation); and archived-web banners in `AGENTS.md` and `PLAN.md`, including the
+web release rule.
+
 ## Not verified
 
 - No Windows export or packaged-EXE launch was run this turn; the last local

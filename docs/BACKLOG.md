@@ -6,12 +6,12 @@ iteration notes. Sizes: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week, XL > 1 week.
 ## Mission mode — the road to Beta 1
 
 `MISSION_STATE.md` holds the live phase and next action; `ROADMAP.md` holds the
-milestone order. These are the workstream items behind that order. Sizes are
-rough: S ≤ 1 session, M ≤ 1 milestone, L ≥ 2 milestones.
+milestone order. These are the workstream items behind that order. Sizes use the
+same scale as the table above: S ≤ 1 day, M ≤ 3 days, L ≤ 1 week.
 
 | ID | Item | Milestone | Size | Done when |
 |---|---|---|---|---|
-| W-01 | Lesson-verb inventory: classify the 29 station lessons and 18 staged puzzles by the action each asks for | 10.9 | S | A generated report names every answer-row station and its proposed physical replacement, and marks the staged puzzles that are already physical |
+| W-01 | Lesson-verb inventory: classify the 29 station lessons and 18 staged puzzles by the action each asks for | 10.9 | S | `docs/education-inventory.md` names every answer-row station, its proposed physical replacement and its existing reward, and marks the staged puzzles that are already physical |
 | W-02 | Convert Meadow and Grove lessons to physical verbs (carry, sort, tune, build) | 10.9 | M | No answer row on the opening path; solved saves stay solved; campaign QA walks the new actions |
 | W-03 | Lesson-verb budget check in the suite | 10.9 | S | The suite counts the 29 station lessons (19 `pick`) and fails if quiz-shaped lessons rise above the agreed budget; the count only falls |
 | W-04 | Convert the Falls and Peaks lessons that already own a prop | 10.9/11.0 | M | The wheel, sluice, spouts and bridge replace their quiz rows without new art debt |

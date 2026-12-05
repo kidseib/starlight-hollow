@@ -88,6 +88,10 @@ dependencies.
 
 ## 5. Acceptance criteria
 
+> **Archived web acceptance and release rules.** The quality bars below still
+> apply where relevant, but the release mechanics describe the archived web
+> pipeline. The native release rule is `AGENTS.md` §13.
+
 A milestone is not done because code merged. These are the numbers.
 
 ### Voice and sound
@@ -114,11 +118,14 @@ A milestone is not done because code merged. These are the numbers.
 - Kill-during-write recovery works 100% of the time.
 
 ### Release
-- Every green push to `main` publishes a prerelease with Windows ZIP, Android APK, SHA-256SUMS and notes.
-- Published tags are immutable; stable promotion is explicit.
+- Prereleases publish from `godot-development` through the Godot workflow when the commit carries `[release]`, with Windows ZIP, screenshots and SHA-256SUMS.
+- Published tags are immutable; stable promotion is explicit and owner-gated.
 - The pipeline re-downloads and verifies what it published.
 
 ## 6. Release-readiness checklist
+
+> **Archived web checklist.** The native milestone gates are in `AGENTS.md` §13;
+> this list remains the eventual 1.0 standard where it applies.
 
 Only M9 may tick these. Anything unticked is stated plainly in the release notes.
 

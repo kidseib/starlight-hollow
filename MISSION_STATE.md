@@ -2,7 +2,7 @@
 
 **Status: READY for unattended Mission mode.**
 Updated: 5 December 2026 · Branch `godot-development`
-Prepared from: `624967d` · Audited through: `19f64fa` · HEAD: `git log -1`
+Prepared from: `624967d` · Audited through: `7b92d91` · HEAD: the commit containing this file
 Version: `godot-alpha.10.8` · Last published: `godot-alpha.10.8` at `1b15127`
 Next milestone: **`godot-alpha.10.9` — Learning by Doing**
 
@@ -19,7 +19,7 @@ commit.
 cd /c/Users/error/Documents/StarlightHollow
 git status --short && git log --oneline -5
 cat godot/VERSION
-sed -n '1,120p' MISSION_STATE.md
+sed -n '1,40p' MISSION_STATE.md && sed -n '/## 8/,/## 9/p' MISSION_STATE.md
 ```
 
 Then take the first item in §8 that is not done and not blocked. Do not ask for
@@ -103,7 +103,7 @@ used as a reason to idle.
 | Shell | Git Bash; POSIX syntax; PowerShell scripts via `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` |
 | Engine | `.toolchain/Godot_v4.7.2-stable_win64_console.exe` → `4.7.2.stable.official.ed1daf0bf` |
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
-| Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` |
+| Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` present; not launched this turn |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
 | Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 136 current clips in the manifest, 741 `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
@@ -123,7 +123,7 @@ assuming success.
 
 | Date | Check | Result |
 |---|---|---|
-| 5 Dec 2026 | Prepared from `624967d`; commits `0706e60` and `19f64fa` pushed, remote branch identical | PASS |
+| 5 Dec 2026 | Prepared from `624967d`; commits `0706e60`, `19f64fa` and `7b92d91` pushed, remote branch identical | PASS |
 | 5 Dec 2026 | GitHub write access (`git push --dry-run`) | PASS |
 | 5 Dec 2026 | Godot 4.7.2 launches and reports its version | PASS |
 | 5 Dec 2026 | Blender 4.5.3, Windows export templates, portable Node, voice bake deps present | PASS |
@@ -160,10 +160,11 @@ release candidate (the preparation log has 206 passing assertions).
   this machine. Main-memory usage is still unmeasured (`MEMORY_STATIC` reports 0).
 - **The largest content gap:** all **29 station lessons** are answer-row shaped
   — **19 `pick`, 4 `sequence`, 2 `pattern`, 4 `memory`** in
-  `godot/world/adventure/content.json` (each zone's `stations`). The **18 staged
-  puzzles** also carry `pick`/`sequence` kinds but are mostly physical already
-  (crossings, spouts, bridges, the story tree); audit those individually. The 29
-  station lessons are the 10.9 target.
+  `godot/world/adventure/content.json` (each zone's `stations`). **14 of the 18
+  staged puzzles** also carry `pick`/`sequence` (5 `pick`, 9 `sequence`); 3 are
+  `pages` and 1 is `rhythm`. Most staged puzzles are physical already (crossings,
+  spouts, bridges, the story tree); audit them individually. The 29 station
+  lessons are the 10.9 target.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no packaged-EXE full campaign
   replay this turn; Windows build was not re-exported this turn.
@@ -177,10 +178,12 @@ First Fifteen Minutes → 11.1 Every Island Has an Hour.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
-priorities map to those items in order: physical education, the first fifteen
-minutes, exploration and replay, lighting and atmosphere, original Blender art,
-Honey and the other characters, sound, controls and accessibility, ROG Ally
-performance, and the whole campaign.
+priorities all stay in scope: physical education, the first fifteen minutes,
+exploration and replay, lighting and atmosphere, original Blender art, Honey and
+the other characters, sound, controls and accessibility, ROG Ally performance,
+and the whole campaign. The milestone order interleaves them deliberately —
+lighting lands before the second exploration pass because it changes how every
+later asset is judged.
 
 After Beta 1 RC the mission continues: 1.0 hardening (fix-only, owner-gated
 stable publication) and post-launch content. When the queue in §8 empties,
@@ -197,7 +200,8 @@ Take the first item that is not done. Keep this list short and concrete.
    Read `godot/world/adventure/content.json` and `lesson_station.gd`. For each
    of the 29 station lessons — and any staged puzzle that is only an answer row —
    decide its physical replacement (carry, sort, stack, pour, weigh, tune,
-   trace, lure, light, climb, build).
+   trace, lure, light, climb, build), and write the classification to
+   `docs/education-inventory.md` (id, kind, zone, proposed verb, existing reward).
    Convert Meadow (`meadow-shape`, `meadow-color`) and Grove
    (`grove-b`, `grove-f`, `grove-sun`, `grove-m`, `grove-cat`) first. Keep solved
    saves solved; keep every existing reward; keep the approach corridor and aim
