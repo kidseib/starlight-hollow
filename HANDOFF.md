@@ -5,7 +5,9 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 session left.
 
 > **Alpha 11.1 released (5 December 2026, annotated tag
-> `godot-alpha.11.1` at code `f7dbaf1`).** Every island has an authored hour
+> `godot-alpha.11.1` at code `f7dbaf1`; release records commit `138eaf8`).**
+> The follow-up pointer commit `ea18357` is docs-only and was not regated; the
+> tag and its measured package remain at `f7dbaf1`. Every island has an authored hour
 > and a findable hourglass that cycles `dawn -> green-noon -> mist -> golden ->
 > dusk -> low-tide -> night` on a real zap and saves the child's choice. Each
 > hour moves the sky, sun, fog, stars, fireflies and lamps together. The release
@@ -49,6 +51,19 @@ session left.
 > scripted/native automated checkpoint, not a human playtest. The next milestone
 > is **11.2 Secrets Worth Telling**; continue with more curiosity finds and the
 > collection ledger.
+>
+> **Post-tag hardening (`a69fc3a`) and the 11.2 hour-window slice (`d42baf7`)
+> are on `godot-development`, outside the immutable tag.** `a69fc3a` turns the
+> Moon Kettle into end-to-end native evidence (10/0 in 27 s) and greens the
+> post-tag gate with **32/0 suite and 103/0 campaign in 381 s**. `d42baf7` adds
+> the **Sun Teacup** (dawn and green noon) as the kettle's daytime counterpart,
+> the **Between Bell** in the Grove (dawn and dusk), shared `HourRules` windows
+> for one or many hours, and a Codex ledger that counts all **18** treasures
+> with the **13** shelf keepsakes separate. Evidence is `island_hours` **103/0**,
+> suite **32/0**, native capture **20/0 in 27 s** with both finds walked into,
+> captioned, removed and reloaded (`godot/build/qa/kettle-1122b/`); the stills
+> were inspected. The tree now has **165** voice lines. Neither commit is
+> packaged, and `godot-alpha.11.1` was not moved.
 
 > **Alpha 11.0 released (5 December 2026, code `c4a263e`; tag
 > `godot-alpha.11.0`; records checkpoint on top).** The cold open now plays before

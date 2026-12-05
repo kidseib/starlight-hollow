@@ -10,7 +10,12 @@ The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
 the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.1 is
 released** as annotated tag `godot-alpha.11.1` at `f7dbaf1` (5 December 2026).
-`godot-alpha.11.0` remains at `c4a263e` and was not moved.
+The release records commit is `138eaf8`; the final pointer `ea18357` is docs-only
+and was not regated. `godot-alpha.11.0` remains at `c4a263e` and was not moved.
+The post-tag tree is **`a69fc3a`** (hardening; suite 32/0, campaign 103/0 in
+381 s) and **`d42baf7`** (11.2 hour-window finds and the corrected Codex
+ledger; suite 32/0, `island_hours` 103/103, native two-find capture 20/0 in
+27 s). Both are on the branch and **not in the tag or package**.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every

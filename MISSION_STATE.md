@@ -203,6 +203,13 @@ assuming success.
 | 5 Dec 2026 | **Alpha 11.1 release tag** | **PUSHED — `godot-alpha.11.1` (annotated `4664f41`) → code `f7dbaf1`**, verified by `git ls-remote`; `godot-alpha.11.0` still `c4a263e` |
 | 5 Dec 2026 | Tagged Windows export (`godot/build/qa/windows-alpha11.1-tagged/`) | **PASS — 192,954,392 bytes**, version `godot-alpha.11.1`; BUILD.txt written; first export attempt reported a missing exe then the rerun completed cleanly |
 | 5 Dec 2026 | Tagged packaged smoke, two runs | **PASS — exit 0 both**, version `godot-alpha.11.1`; **116.4 / 116.7 FPS mean**, **8.59 / 8.57 ms mean**, **8.33 ms median**, **8.34 / 8.33 ms p95**, **634 mean / 958 max draw calls**, 129.7 MB video memory at 1920×1010 |
+| 5 Dec 2026 | Post-tag hardening code (`a69fc3a`, **not in the tag**) | **COMMITTED** — end-to-end kettle scenario, found-state hiding before deferred free, non-zero bolt shrink, authored-hour guards, unconditional QA look arming |
+| 5 Dec 2026 | Post-tag suite + campaign (`build/qa/alpha11.1-posttag-gate2/`) | **PASS — 32/0 suite and 103/0 campaign in 381 s**, **504 turn / 49 pitch injections**; `island_hours` 85/85; exit 0 |
+| 5 Dec 2026 | Native `qa_kettle_capture` on `a69fc3a` (`build/qa/kettle-final/`) | **PASS — 10 checks, 0 failures, 27 s**; walk-in discovery, authored line, shipped clip, caption, save/reload and found-state removal |
+| 5 Dec 2026 | 11.2 hour-window slice (`d42baf7`) | **IMPLEMENTED** — Sun Teacup (dawn/green-noon) beside the Moon Kettle, Between Bell in the Grove (dawn/dusk), `HourRules.window()/visible_at()/window_is_valid()`, corrected Codex ledger; 2 new baked clips (165 total) |
+| 5 Dec 2026 | `island_hours_smoke` on `d42baf7` | **PASS — 103 checks, 0 failures**; adds both finds' windows, discovery, the real-total ledger and the window validation |
+| 5 Dec 2026 | Full headless suite on `d42baf7` (`build/qa/alpha11.2-slice/`) | **PASS — 32 scripts, 0 failures**; exit 0 |
+| 5 Dec 2026 | Native `qa_kettle_capture` on `d42baf7` (`build/qa/kettle-1122b/`) | **PASS — 20 checks, 0 failures, 27 s**; both finds walked into, captioned, removed, reloaded; the three stills were inspected, not a human review |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 
 Prior-turn evidence that may be trusted but not re-verified today:
@@ -221,11 +228,11 @@ release candidate (the preparation log has 206 passing assertions).
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 162 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s); the seven hour lines and the hourglass hint are new in 11.1.
+- **Voice:** 165 current Kokoro clips (the manifest) as shipped assets; the two 11.2 hour-window finds add `secret-meadow-teacup` and `secret-grove-between-bell`; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s); the seven hour lines and the hourglass hint are new in 11.1.
 - **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the 8.6 s cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-release/`.
-- **11.1 hour ring — released:** every island has one authored hour and a findable, zappable hourglass just off the arrival path. The seven hours (`dawn`, `green-noon`, `mist`, `golden`, `dusk`, `low-tide`, `night`) change sky, sun, fog, stars, fireflies and lamps together; the choice is saved per island and old saves use their authored hour. The hourglass hint queues behind story speech instead of interrupting it. `OpeningTimeline` is the one owner of the opening schedule and `HUD` exposes only a private caption hold. Tag `godot-alpha.11.1` at `f7dbaf1`.
-- **11.2 first slice — Moon Kettle:** the Meadow now hides a night-only secret at `(-6.0, -1.27, 18.0)`. It is a purpose-built amber kettle with a spout, loop handle and three steam puffs, with the baked line `secret-meadow-kettle`. Its `hour: "night"` visibility and proximity discovery are covered by six `island_hours` checks (night authoring, existence, hidden at dawn, visible at night, recorded discovery, removal on find). The native evidence is `build/qa/kettle-112m/meadow-moon-kettle.png`. Fault injection removing the hour key fails two checks and exits 1, so the guard is not vacuous.
-- **Tests:** 32 headless scripts in the release gate (`build/qa/alpha11.1-release-gate/`), including `opening_smoke` (53 checks), `island_hours_smoke` (**80 checks**, including the six Moon Kettle checks and the hint-queue assertion), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. **`qa_complete_campaign` is a separate native gate, not one of the 32.** It needs a window, real mouse/keyboard and captures, which the headless suite cannot provide; a green suite is not campaign evidence. The proving command is `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/alpha11.1-release-gate -Campaign`; it runs the suite and the native campaign together and exits non-zero if either fails. The tagged gate run is **SUITE PASSED + CAMPAIGN PASSED, 103/0 in 382 s**. The forced-unfocused gate is **103/0 in 374 s with 504 turn / 49 pitch injections**. `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace.
+- **11.1 hour ring — released:** every island has one authored hour and a findable, zappable hourglass just off the arrival path. The seven hours (`dawn`, `green-noon`, `mist`, `golden`, `dusk`, `low-tide`, `night`) change sky, sun, fog, stars, fireflies and lamps together; the choice is saved per island and old saves use their authored hour. The hourglass hint queues behind story speech instead of interrupting it. `OpeningTimeline` is the one owner of the opening schedule and `HUD` exposes only a private caption hold. Tag `godot-alpha.11.1` at `f7dbaf1`; release records commit `138eaf8`; final pointer `ea18357` is docs-only and was not regated.
+- **11.2 Secrets Worth Telling — two playable slices:** the Meadow hides the night-only **Moon Kettle** at `(-6.0, -1.27, 18.0)` and its daylight counterpart, the **Sun Teacup**, at `(-3.0, -1.24, 18.6)` (`hours: dawn, green-noon`); Letterleaf Grove adds the **Between Bell** (`hours: dawn, dusk`). `HourRules.window()/visible_at()/window_is_valid()` own one-hour and multi-hour windows, so runtime visibility, authoring validation and tests agree. The Codex ledger now counts every authored secret (18) and shows the thirteen shelf keepsakes separately; before `d42baf7` it divided secret discoveries by 13 and could read past its own maximum. Evidence: `island_hours` **103/0**, full suite **32/0**, native `qa_kettle_capture` **20/0 in 27 s** (`build/qa/kettle-1122b/`) with both finds walked into, captioned, removed and reloaded; stills inspected, not a human review. The 11.1 tag predates the window slice; `a69fc3a` and `d42baf7` are post-tag and not packaged.
+- **Tests:** 32 headless scripts in the release gate (`build/qa/alpha11.1-release-gate/`), including `opening_smoke` (53 checks), `island_hours_smoke` (**103 checks**, including both hour-window finds and the corrected treasure ledger), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. **`qa_complete_campaign` is a separate native gate, not one of the 32.** It needs a window, real mouse/keyboard and captures, which the headless suite cannot provide; a green suite is not campaign evidence. The proving command is `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/alpha11.1-release-gate -Campaign`; it runs the suite and the native campaign together and exits non-zero if either fails. The tagged gate run is **SUITE PASSED + CAMPAIGN PASSED, 103/0 in 382 s**. The forced-unfocused gate is **103/0 in 374 s with 504 turn / 49 pitch injections**. `cinematic_smoke` is 17/17; the native first-fifteen route is 19/19 in a **scripted** 32 s standalone (33 s inside the full opening capture). The 33 s is a **scripted route with perfect input and three capture waits**, not a child's pace. The post-tag tree (`d42baf7`) is **32/0 suite** with `island_hours` **103/103**; it is not in the tag or the tagged package.
 - **11.0 design follow-ups are resolved in 11.1:** `OpeningTimeline` owns the line table, cold-open start and derived finish; `IntroCinematic` reads it and contains no `13.4` or `[0.35, 4.8, 9.2]`. `ColdOpen`'s member fallback is neutral. `HUD.force_captions` is gone; the private `hold_captions()`/`release_captions()` methods own the cinematic hold and `cinematic_smoke` covers it.
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
   ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
@@ -273,15 +280,17 @@ release candidate (the preparation log has 206 passing assertions).
 (annotated tag at `f7dbaf1`). The seven-hour ring is playable on all seven
 islands. The release gate on `f7dbaf1` is **32/0 suite plus 103/0 campaign in
 382 s**; a forced-unfocused campaign is **103/0 in 374 s** with **504 turn / 49
-pitch injections**. `island_hours` is **80/80** (six new Moon Kettle checks)
-and the gate logs contain **0 `det == 0` lines**. The tagged Windows export is
-**192,954,392 bytes**; two smoke runs report **116.4/116.7 FPS mean / 8.33 ms
-median / 8.34/8.33 ms p95 / 634 mean draw calls / 129.7 MB video memory**.
-Human/child listening, child-paced play, controller/touch and a human visual
-review remain unproven.
-**Next milestone:** **11.2 Secrets Worth Telling** is open with its first
-playable slice (Moon Kettle); W-04 (Falls/Peaks physical lessons) stays queued.
-Continue with more hour-gated or curiosity finds and the collection ledger.
+pitch injections**. The tagged Windows export is **192,954,392 bytes**; two
+smoke runs report **116.4/116.7 FPS mean / 8.33 ms median / 8.34/8.33 ms p95 /
+634 mean draw calls / 129.7 MB video memory**.
+The post-tag tree (`a69fc3a`, then the 11.2 slice `d42baf7`) is **32/0 suite**
+with `island_hours` **103/103**, a post-tag campaign of **103/0 in 381 s** and a
+native two-find capture of **20/0 in 27 s**. It is **not in the tag or the
+tagged package**.
+**Next milestone:** **11.2 Secrets Worth Telling** is open with two playable
+slices (Moon Kettle plus hour-window counterparts); W-04 (Falls/Peaks physical
+lessons) stays queued. Continue with one return reason per island, then the
+physical-lesson slice.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -314,7 +323,8 @@ Take the first item that is not done. Keep this list short and concrete.
    in 357 s. The 11.0 Windows export and packaged smoke both report 11.0. The
    open evidence is human/child listening, pacing, controller and touch.
 3. ~~11.1 Every Island Has an Hour (W-06).~~ **DONE AND RELEASED** as
-   annotated tag `godot-alpha.11.1` at `f7dbaf1`. Seven hours, hourglasses,
+   annotated tag `godot-alpha.11.1` at `f7dbaf1`; release records commit
+   `138eaf8` (the docs-only pointer `ea18357` was not regated). Seven hours, hourglasses,
    saved choices, visual moods, private caption hold and the single-owner
    opening timeline ship. Release gate **32/0 suite + 103/0 campaign in 382 s**;
    forced-unfocused **103/0 in 374 s** with 504/49 injected look steps;
@@ -322,10 +332,11 @@ Take the first item that is not done. Keep this list short and concrete.
    **116.4/116.7 FPS mean / 8.33 ms median / 634 mean draw calls / 129.7 MB**.
    `det == 0` is fixed at its zero-scale tween source. Human/child listening,
    pacing, controller/touch and human visual review remain open.
-4. **11.2 Secrets Worth Telling — first slice done in the 11.1 tag.** The
-   night-only Moon Kettle is playable and guarded. Next: add more curiosity finds
-   (a day-only counterpart, a two-hour overlap, one return reason per island)
-   and the collection ledger; then the Falls/Peaks physical-lesson slice (W-04).
+4. **11.2 Secrets Worth Telling — two slices done.** The night-only Moon Kettle
+   ships in the 11.1 tag; `d42baf7` (post-tag) adds the Sun Teacup, the Between
+   Bell, multi-hour windows and the corrected Codex ledger. Next: a return reason
+   on each of the five adventure islands, then the Falls/Peaks physical-lesson
+   slice (W-04). The post-tag tree is not packaged.
 5. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
    festival or the Falls) on the tagged packaged EXE and record the top
    draw-call owners. Do not wait for CI.
