@@ -31,7 +31,9 @@ func _run() -> void:
 	_check(game.progress.hour_for("meadow") == "dawn", "Meadow starts at its authored dawn")
 
 	var meadow_hour: IslandHour = game.island.hour
-	_check(meadow_hour.target != null and meadow_hour.target.collision_layer == ZapTarget.PASSABLE_LAYER, "The hourglass is zappable without blocking a walk")
+	_check(meadow_hour.target != null and meadow_hour.target.collision_layer == 2, "The hourglass is a standard layer-2 zap target")
+	_check(explorer.collision_mask & meadow_hour.target.collision_layer == 0, "The walking body does not collide with the hourglass target")
+	_check(explorer.aim.collision_mask & meadow_hour.target.collision_layer != 0, "The aim ray still sees the hourglass target")
 	_check(meadow_hour.stand != null, "The hourglass has a physical stand")
 	var moods := {}
 	for key: String in HourRules.ORDER:
@@ -73,6 +75,24 @@ func _run() -> void:
 	_check(reload.hour_for("cove") == game.progress.hour_for("cove"), "A reload restores the chosen hour")
 	_check(not game.progress.set_hour("meadow", "invented-hour"), "An invented hour is rejected")
 	_check(game.catalog.hour_hint.size() >= 2 and game.catalog.clip(str(game.catalog.hour_hint[0])) != null, "The hourglass hint has a shipped recording")
+	# Walk into the hint radius and prove both the source signal and the island
+	# relay fire with the shipped line; the meadow then queues it behind speech.
+	if game.island.id != "meadow":
+		game._travel("meadow")
+		await _frames(8)
+	var meadow_hint_hour: IslandHour = game.island.hour
+	var direct: Array = [null]
+	var relayed: Array = [null]
+	meadow_hint_hour.hinted.connect(func(line: Array) -> void: direct[0] = line)
+	game.island.hour_hinted.connect(func(line: Array) -> void: relayed[0] = line)
+	meadow_hint_hour.hinted_once = false
+	meadow_hint_hour.hint_cooldown = 0.0
+	explorer.global_position = meadow_hint_hour.stand.global_position + Vector3(0, 0, 2.5)
+	meadow_hint_hour.tick(0.1, explorer)
+	_check(direct[0] is Array and not direct[0].is_empty() and direct[0][0] == "hour-hint", "Walking near the hourglass fires the hint line")
+	_check(relayed[0] is Array and relayed[0] == direct[0], "The island relays the hint to the meadow's speech queue")
+	meadow_hint_hour.hinted_once = true
+	meadow_hint_hour.hint_cooldown = IslandHour.HINT_COOLDOWN
 
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
