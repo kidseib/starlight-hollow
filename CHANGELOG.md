@@ -20,7 +20,7 @@ Release notes for every build are generated from this file by
 - At dusk and night a **Last Drop** waits at the mill's foot. Walk into it, hear Honey's line, and the Codex treasure count goes to 20; it stays found after a reload.
 - All six landmark kinds now share one art builder, so the next eight placeholder props can be authored without growing the runtime.
 - One new spoken line brings the voice set to 167.
-- Verified at code `ba5ef61` plus the repair pass: full suite 32/0 and native campaign 103/0 in 351 s (545 s including the suite); `island_hours` 139/0; native wheel/Last Drop capture 38/0 in 56 s, including the real paddle repair, the repaired turning wheel and a real island rebuild.
+- Verified at code `fcecd25` plus the repair pass: full suite 32/0 and native campaign 105/0 in 351 s (547 s including the suite); `island_hours` 140/0; native wheel/Last Drop capture 39/0 in 55 s, including the real paddle repair, the repaired turning wheel and a real island rebuild.
 
 ## Godot Alpha 11.3 — 5 December 2026
 

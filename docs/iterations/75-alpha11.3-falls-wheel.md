@@ -2,9 +2,9 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.3 Faces and Places — second slice, shipped on `godot-development`
-**Code checkpoint:** `ba5ef61`
-**Records:** `9dd6f79` (the cycle-pin correction follows it)
-**Cycle:** started 10:50:36; **96 min 33 s** to the records commit
+**Code checkpoint:** `fcecd25`
+**Records:** the new records commit after `fcecd25`
+**Cycle:** started 10:50:36; 115 min to the records commit
 **Tags:** no new tag. `godot-alpha.11.3` remains the first-slice tag at `00a640e`
 (tag object `df94d11`); 11.0, 11.1 and 11.2 are unchanged.
 
@@ -62,16 +62,16 @@ a thin wheel disc; the route around both sides stays open.
 
 ## Verification
 
-- Full gate `godot/build/qa/alpha11.3-wheel-gate4/`: **suite 32/0; campaign
-  103/0 in 351 s** (suite portion 173 s; 545 s from the first suite log to
+- Full gate `godot/build/qa/alpha11.3-wheel-gate5/`: **suite 32/0; campaign
+  105/0 in 351 s** (suite portion 173 s; 547 s from the first suite log to
   the campaign exit),
   **504 turn / 49 pitch injections**; exit 0.
-- `island_hours_smoke`: **139 PASS / 0 FAIL**, including the authored wheel,
+- `island_hours_smoke`: **140 PASS / 0 FAIL**, including the authored wheel,
   measured 11 meshes, six collision bodies, a turning wheel that stays on its
   axle, still-broken/turning/reduced-motion behaviour, the dusk/night window,
   shipped clip, walk-in, removal, reload and ledger increment.
-- Native `qa_falls_wheel_capture`: **38 checks / 0 failures in 56 s**
-  (`godot/build/qa/alpha11.3-wheel8/`), broken and repaired turning-wheel
+- Native `qa_falls_wheel_capture`: **39 checks / 0 failures in 55 s**
+  (`godot/build/qa/alpha11.3-wheel9/`), broken and repaired turning-wheel
   stills, day and night wheel stills, all three paddles collected and fitted
   through the ordinary interaction ray, the Last Drop walked into through
   proximity, the voice channel checked, the caption checked, a real island
