@@ -26,6 +26,36 @@ static func next(key: String) -> String:
 	return ORDER[(index + 1) % ORDER.size()]
 
 
+## A secret may name one hour (`hour`) or a set of hours (`hours`). Both are
+## windows on the same ring; a secret with neither is always visible. The
+## runtime, the authoring validation and the tests read the same rule, so a
+## two-hour find cannot be visible in one place and hidden in another.
+static func window(spec: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var single := str(spec.get("hour", ""))
+	if not single.is_empty():
+		out.append(single)
+	var many: Variant = spec.get("hours", [])
+	if many is Array:
+		for entry: Variant in many:
+			var key := str(entry)
+			if not key.is_empty() and not out.has(key):
+				out.append(key)
+	return out
+
+
+static func visible_at(spec: Dictionary, current: String) -> bool:
+	var keys := window(spec)
+	return keys.is_empty() or keys.has(current)
+
+
+static func window_is_valid(spec: Dictionary) -> bool:
+	for key: String in window(spec):
+		if not is_valid(key):
+			return false
+	return true
+
+
 static func default_for(content: AdventureContent, zone_id: String) -> String:
 	if not content.zones.has(zone_id):
 		return ORDER[0]

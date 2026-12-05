@@ -370,9 +370,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 	for key: String in secrets.keys():
 		var treasure: Node3D = secrets[key]
 		var spec: Dictionary = secret_specs.get(key, {})
-		var wanted_hour := String(spec.get("hour", ""))
-		var hour_here := is_instance_valid(hour) and hour.hour_key == wanted_hour
-		treasure.visible = wanted_hour.is_empty() or hour_here
+		var hour_now := hour.hour_key if is_instance_valid(hour) else ""
+		treasure.visible = HourRules.visible_at(spec, hour_now)
 		if not treasure.visible:
 			continue
 		treasure.rotation.y += delta * 0.48
@@ -962,6 +961,14 @@ func _add_discovery(spec: Dictionary) -> void:
 			Scenery.box(treasure, Vector3(0.63, 0.16, 0.48), Vector3.ZERO, shiny)
 		"lantern", "chime":
 			Scenery.column(treasure, 0.24, 0.49, Vector3.ZERO, shiny, 7)
+		"cup":
+			Scenery.column(treasure, 0.21, 0.30, Vector3(0, -0.05, 0), shiny, 12)
+			var cup_handle := TorusMesh.new()
+			cup_handle.inner_radius = 0.10
+			cup_handle.outer_radius = 0.145
+			var cup_loop := Scenery.place(treasure, cup_handle, Vector3(0.22, 0.02, 0), shiny)
+			cup_loop.rotation.y = PI / 2
+			Scenery.orb(treasure, 0.035, Vector3(0.05, 0.30, 0), Scenery.material(Color("#f6ffe9"), 0.5))
 		"kettle":
 			var body := Scenery.orb(treasure, 0.35, Vector3.ZERO, shiny)
 			body.scale = Vector3(1.0, 0.78, 1.0)

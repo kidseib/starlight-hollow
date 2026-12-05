@@ -74,6 +74,17 @@ func _run() -> void:
 	meadow_hour.apply_hour("night", false)
 	await _frames(2)
 	_check(kettle != null and kettle.visible, "The Moon Kettle appears at night")
+	var teacup_spec: Dictionary = {}
+	for candidate: Dictionary in game.catalog.zones["meadow"].secrets:
+		if candidate.id == "meadow-teacup":
+			teacup_spec = candidate
+	var teacup_hours := HourRules.window(teacup_spec)
+	_check(teacup_hours.size() == 2 and teacup_hours.has("dawn") and teacup_hours.has("green-noon"), "The Sun Teacup is authored for two daytime hours")
+	var teacup_line: Array = teacup_spec.get("found", [])
+	_check(teacup_line.size() >= 2 and game.catalog.clip(str(teacup_line[0])) != null, "The Sun Teacup line has a shipped recording")
+	var teacup := game.island.secrets.get("meadow-teacup") as Node3D
+	_check(teacup != null, "The Sun Teacup exists before it is found")
+	_check(teacup != null and not teacup.visible, "The Sun Teacup sleeps at night")
 	if kettle != null:
 		explorer.global_position = kettle.global_position
 		await _frames(3)
@@ -82,12 +93,51 @@ func _run() -> void:
 	var kettle_reload := AdventureSave.new(game.catalog, game.save_base)
 	_check(kettle_reload.discoveries.has("meadow-kettle"), "A reload keeps the Moon Kettle discovery")
 	_check(not is_instance_valid(kettle) or not kettle.is_visible_in_tree(), "The found Moon Kettle leaves the camera")
+	# The daytime counterpart shares the same patch: one is asleep whenever the
+	# other is awake, and both are findable by walking into them.
+	meadow_hour.apply_hour("dawn", false)
+	await _frames(2)
+	_check(teacup != null and teacup.visible, "The Sun Teacup appears at dawn")
+	meadow_hour.apply_hour("green-noon", false)
+	await _frames(2)
+	_check(teacup != null and teacup.visible, "The Sun Teacup stays through green noon")
+	meadow_hour.apply_hour("mist", false)
+	await _frames(2)
+	_check(teacup != null and not teacup.visible, "The Sun Teacup hides outside its two hours")
+	meadow_hour.apply_hour("dawn", false)
+	await _frames(2)
+	if teacup != null:
+		explorer.global_position = teacup.global_position
+		await _frames(3)
+	_check(game.progress.discoveries.has("meadow-teacup"), "Reaching the Sun Teacup records the discovery")
+	_check(not game.island.secrets.has("meadow-teacup"), "The found Sun Teacup leaves the world")
 	var bad_hours := []
 	for zone: String in game.catalog.zones:
 		for spec: Dictionary in game.catalog.zones[zone].get("secrets", []):
-			if spec.has("hour") and not HourRules.is_valid(str(spec.hour)):
+			if not HourRules.window_is_valid(spec):
 				bad_hours.append("%s:%s" % [zone, spec.id])
-	_check(bad_hours.is_empty(), "Every authored secret hour names a real hour")
+	_check(bad_hours.is_empty(), "Every authored secret hour window names real hours")
+	# The Codex ledger used to divide found secrets by the thirteen shelf slots,
+	# so the Moon Kettle could push it past "13 / 13". It now counts every
+	# authored secret and keeps the shelf total separate.
+	var ledger_total := 0
+	var ledger_found := 0
+	for zone: Dictionary in game.catalog.zones.values():
+		for secret: Dictionary in zone.secrets:
+			ledger_total += 1
+			if game.progress.discoveries.has(secret.id):
+				ledger_found += 1
+	var ledger: Dictionary = game.progress.treasure_totals()
+	_check(int(ledger.get("total", 0)) == ledger_total, "The treasure ledger counts every authored secret")
+	_check(int(ledger.get("shelf_total", 0)) < int(ledger.get("total", 0)), "The shelf keepsakes are a separate, smaller set")
+	game.hud.toggle_codex()
+	game.hud.codex_page = 1
+	game.hud._render_codex()
+	var ledger_label := game.hud.codex_content.get_child(0) as Label
+	_check(ledger_label != null and ledger_label.text == "Treasures   %d / %d" % [ledger_found, ledger_total], "The Codex renders every treasure against the real total")
+	var shelf_label := game.hud.codex_content.get_child(1) as Label
+	_check(shelf_label != null and shelf_label.text.begins_with("Shelf keepsakes"), "The Codex keeps the thirteen shelf keepsakes separate")
+	game.hud._close_codex()
 	meadow_hour.apply_hour(game.progress.hour_for("meadow"), false)
 
 	var zones := ["meadow", "grove", "falls", "peaks", "words", "cove", "hollow"]
@@ -99,6 +149,23 @@ func _run() -> void:
 		_check(game.island.hour != null, zone + " has an hourglass")
 		var hour: IslandHour = game.island.hour
 		_check(hour.hour_key == game.progress.hour_for(zone), zone + " starts at its saved or authored hour")
+		if zone == "grove":
+			var bell := game.island.secrets.get("grove-between-bell") as Node3D
+			var bell_hours := HourRules.window(game.island.secret_specs.get("grove-between-bell", {}))
+			_check(bell_hours.size() == 2 and bell_hours.has("dawn") and bell_hours.has("dusk"), "The Between Bell is authored for dawn and dusk")
+			_check(bell != null, "The Between Bell exists before it is found")
+			var saved_hour: String = game.progress.hour_for(zone)
+			hour.apply_hour("green-noon", false)
+			await _frames(2)
+			_check(bell != null and not bell.visible, "The Between Bell is hidden at green noon")
+			hour.apply_hour("dawn", false)
+			await _frames(2)
+			_check(bell != null and bell.visible, "The Between Bell appears at dawn")
+			hour.apply_hour("dusk", false)
+			await _frames(2)
+			_check(bell != null and bell.visible, "The Between Bell rings again at dusk")
+			hour.apply_hour(saved_hour, false)
+			await _frames(2)
 		var before := hour.hour_key
 		var line: Array = game.catalog.hours[before].get("line", [])
 		_check(line.size() >= 2 and game.catalog.clip(str(line[0])) != null, zone + " hour line has a shipped recording")

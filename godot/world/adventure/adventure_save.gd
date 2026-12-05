@@ -465,6 +465,25 @@ func grotto_unlocked() -> bool:
 	return true
 
 
+## Every authored secret is a treasure, including hour-window finds that do not
+## fit on the thirteen-slot Star Tree shelf. The Codex shows both totals; before
+## this existed it divided secret discoveries by the shelf size, so the Moon
+## Kettle could make the ledger read past its own maximum.
+func treasure_totals() -> Dictionary:
+	var found := 0
+	var total := 0
+	for world: Dictionary in content.zones.values():
+		for secret: Dictionary in world.secrets:
+			total += 1
+			if discoveries.has(secret.id):
+				found += 1
+	var shelf := 0
+	for keepsake: Dictionary in content.hub.keepsakes:
+		if discoveries.has(keepsake.id):
+			shelf += 1
+	return {"found": found, "total": total, "shelf": shelf, "shelf_total": content.hub.keepsakes.size()}
+
+
 func purchase(item: Dictionary) -> bool:
 	if upgrades.has(item.id) or sparkles() < int(item.price):
 		return false

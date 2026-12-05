@@ -1466,7 +1466,25 @@
       "pool": "secret",
       "ms": 4875,
       "bytes": 37964
+    },
+    "secret-meadow-teacup": {
+      "hash": "d4daab9bf2d9",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm.",
+      "pool": "secret",
+      "ms": 5600,
+      "bytes": 44048
+    },
+    "secret-grove-between-bell": {
+      "hash": "9cacd23f36ed",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A Between Bell! It only rings at dawn and dusk, when the day is changing its mind.",
+      "pool": "secret",
+      "ms": 5200,
+      "bytes": 41026
     }
   },
-  "updated": "2026-12-05T12:11:13.641Z"
+  "updated": "2026-12-05T16:42:40.249Z"
 }

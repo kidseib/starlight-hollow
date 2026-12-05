@@ -697,17 +697,20 @@ func _render_islands() -> void:
 
 
 func _render_treasures() -> void:
-	var keepsakes := 0
-	for zone: Dictionary in save.content.zones.values():
-		for secret: Dictionary in zone.secrets:
-			if save.discoveries.has(secret.id):
-				keepsakes += 1
-	codex_content.add_child(_label("Keepsakes   %d / %d" % [keepsakes, save.content.hub.keepsakes.size()], 22, Color("#ffd27a")))
+	# One owner for the two totals: every authored secret is a treasure, while
+	# the thirteen shelf keepsakes are only the ones the Moonwell unlocks.
+	var ledger: Dictionary = save.treasure_totals()
+	var found := int(ledger.get("found", 0))
+	var total := int(ledger.get("total", 0))
+	codex_content.add_child(_label("Treasures   %d / %d" % [found, total], 22, Color("#ffd27a")))
+	codex_content.add_child(_label("Shelf keepsakes   %d / %d" % [int(ledger.get("shelf", 0)), int(ledger.get("shelf_total", 0))], 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Story pages   %d" % save.pages.size(), 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Sparkles   %d" % save.sparkles(), 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Wishes   %d" % save.wishes, 19, Color("#fff8ea")))
-	if keepsakes == 0:
-		codex_content.add_child(_label("Look closely in quiet corners. Keepsakes shine when you are near.", 16, Color("#f5d59f")))
+	if total > found:
+		codex_content.add_child(_label("%d still hidden. Some treasures only appear at a certain hour." % (total - found), 16, Color("#f5d59f")))
+	elif total > 0:
+		codex_content.add_child(_label("Every treasure found. The shelf is very proud of you.", 16, Color("#f5d59f")))
 
 
 func _render_how_to() -> void:
