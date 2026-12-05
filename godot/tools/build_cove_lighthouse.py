@@ -126,7 +126,7 @@ cylinder("TowerCornice", (0, 0, 4.48), 0.91, 0.14, stone, 12, bucket=static)
 # --- Door and windows face local +Z (Blender -Y) ------------------------------
 # Recessed dark frame behind the blue door gives it depth at the base.
 box("DoorRecess", (0.70, 0.14, 1.30), (0, -1.24, 0.98), slate, 0.025, bucket=static)
-door = box("Door", (0.56, 0.20, 1.08), (0, -1.29, 0.91), blue, 0.045, bucket=static)
+box("Door", (0.56, 0.20, 1.08), (0, -1.29, 0.91), blue, 0.045, bucket=static)
 box("DoorLintel", (0.70, 0.22, 0.11), (0, -1.29, 1.51), stone, 0.012, bucket=static)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, location=(0, -1.385, 0.91))
 knob = bpy.context.object
