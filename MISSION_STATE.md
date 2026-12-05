@@ -2,7 +2,7 @@
 
 **Status: READY for unattended Mission mode.**
 Updated: 5 December 2026 · Branch `godot-development`
-Prepared from: `624967d` ("Let a scene keep its own voice") · Preparation commit: `0706e60`
+Prepared from: `624967d` · Audited through: `19f64fa` · HEAD: `git log -1`
 Version: `godot-alpha.10.8` · Last published: `godot-alpha.10.8` at `1b15127`
 Next milestone: **`godot-alpha.10.9` — Learning by Doing**
 
@@ -123,12 +123,12 @@ assuming success.
 
 | Date | Check | Result |
 |---|---|---|
-| 5 Dec 2026 | Prepared from `624967d`; commit `0706e60` pushed, remote branch identical | PASS |
+| 5 Dec 2026 | Prepared from `624967d`; commits `0706e60` and `19f64fa` pushed, remote branch identical | PASS |
 | 5 Dec 2026 | GitHub write access (`git push --dry-run`) | PASS |
 | 5 Dec 2026 | Godot 4.7.2 launches and reports its version | PASS |
 | 5 Dec 2026 | Blender 4.5.3, Windows export templates, portable Node, voice bake deps present | PASS |
 | 5 Dec 2026 | Remote `godot-alpha.10.8` tag = `1b15127` | PASS |
-| 5 Dec 2026 | Full headless suite (`-Out build/qa/mission-prep`) | **PASS — 29 scripts, 0 failures**; logs under `godot/build/qa/mission-prep/` |
+| 5 Dec 2026 | Full headless suite (`-Out build/qa/mission-prep`) on `0706e60` | **PASS — 29 scripts, 0 failures**; later commits are docs-only; logs under `godot/build/qa/mission-prep/` |
 | 5 Dec 2026 | Windows export / packaged EXE launch | **NOT RUN this turn**; last local export and packaged benchmark were on the 10.8 build |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps |
 
@@ -158,10 +158,12 @@ release candidate (the preparation log has 206 passing assertions).
 - **Performance:** packaged EXE measured at 75.6 FPS mean / 13.2 ms median /
   15.2 ms p95 at 1920×1080, **740 mean draw calls**, 120 MB video memory, on
   this machine. Main-memory usage is still unmeasured (`MEMORY_STATIC` reports 0).
-- **The largest content gap:** 37 of the authored lesson definitions are
-  answer-row shaped — **24 `pick` + 13 `sequence`** in
-  `godot/world/adventure/content.json`. They are furniture with a quiz beside
-  the authored story beats. This is the 10.9 target.
+- **The largest content gap:** all **29 station lessons** are answer-row shaped
+  — **19 `pick`, 4 `sequence`, 2 `pattern`, 4 `memory`** in
+  `godot/world/adventure/content.json` (each zone's `stations`). The **18 staged
+  puzzles** also carry `pick`/`sequence` kinds but are mostly physical already
+  (crossings, spouts, bridges, the story tree); audit those individually. The 29
+  station lessons are the 10.9 target.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no packaged-EXE full campaign
   replay this turn; Windows build was not re-exported this turn.
@@ -174,7 +176,7 @@ release candidate (the preparation log has 206 passing assertions).
 First Fifteen Minutes → 11.1 Every Island Has an Hour.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
-owns the W-01…W-15 workstream items; `AGENTS.md` owns the rules. The ten owner
+owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
 priorities map to those items in order: physical education, the first fifteen
 minutes, exploration and replay, lighting and atmosphere, original Blender art,
 Honey and the other characters, sound, controls and accessibility, ROG Ally
@@ -193,8 +195,9 @@ Take the first item that is not done. Keep this list short and concrete.
 
 1. **10.9 / W1 — inventory and convert the first lessons.**
    Read `godot/world/adventure/content.json` and `lesson_station.gd`. For each
-   `pick`/`sequence` lesson on the main path, decide its physical replacement
-   (carry, sort, stack, pour, weigh, tune, trace, lure, light, climb, build).
+   of the 29 station lessons — and any staged puzzle that is only an answer row —
+   decide its physical replacement (carry, sort, stack, pour, weigh, tune,
+   trace, lure, light, climb, build).
    Convert Meadow (`meadow-shape`, `meadow-color`) and Grove
    (`grove-b`, `grove-f`, `grove-sun`, `grove-m`, `grove-cat`) first. Keep solved
    saves solved; keep every existing reward; keep the approach corridor and aim
@@ -202,9 +205,9 @@ Take the first item that is not done. Keep this list short and concrete.
    not by zapping an answer row; `qa_complete_campaign` and `adventure_smoke`
    still pass; a native capture shows the new interaction.
 2. **10.9 / W1 — make the budget measurable.**
-   Add a headless check that counts quiz-shaped lessons and fails above the
-   agreed budget (start at 37, require a decrease each milestone). It must read
-   the shipped content, not a hand-maintained list.
+   Add a headless check that counts quiz-shaped station lessons and fails above
+   the agreed budget (start at 29 stations, 19 of them `pick`; require a decrease
+   each milestone). It must read the shipped content, not a hand-maintained list.
 3. **10.9 / W1 — second slice.** Convert the next 4–6 lessons in Tallybrook
    Falls, preferring the ones that already have a physical prop (wheel, sluice,
    spouts, bridge) so the quiz row disappears without new art.

@@ -30,7 +30,9 @@ when its feature and gates are done, not on a date.
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
 | **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | ≤450 mean draw calls; p95 ≤16.6 ms at 1080p; memory measured and bounded |
-| **12.0** | The Whole Story | Campaign, mystery, finale and postgame refinement | Three fresh packaged saves (both endings and an unusual order); save matrix; pacing |
+| **12.0** | The Whole Story | Campaign, mystery, finale and postgame refinement | Three fresh packaged saves (both endings and an unusual order); pacing |
+| **12.1** | The Save Matrix | Every published save, both endings, unusual orders, hostile saves, accessibility settings | Matrix green on packaged builds; no lost progress |
+| **12.2** | Release Candidate Validation | Offline, controller, touch, installer, hardware matrix, docs | RC checklist green; fix-only from here |
 | **Beta 1 RC** | Content complete, fix-only | No P0/P1; hardware matrix; offline verification; accessibility; release checklist |
 | **1.0** | Stable promotion, owner-gated | Fix-only hardening; zero known P0/P1; hardware and accessibility matrix signed; owner decides |
 | **After 1.0** | Post-launch seasons | New places, secrets and activities from player evidence; roadmap expanded before the queue empties |
@@ -39,7 +41,7 @@ when its feature and gates are done, not on a date.
 
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
-| W1 | Education as physical play | 1 — 10.9 | Inventory the 37 pick/sequence lessons; convert Meadow and Grove; add the budget test |
+| W1 | Education as physical play | 1 — 10.9 | Inventory the 29 station lessons and 18 staged puzzles; convert Meadow and Grove; add the budget test |
 | W2 | First 15 minutes | 2 — 11.0 | Storyboard the cold open; one discovery before the first gate |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
@@ -49,6 +51,10 @@ when its feature and gates are done, not on a date.
 | W8 | Movement, camera, targeting, controller, UI, accessibility | 8 — 11.6 | Controller glyphs and remap; camera collision; caption scale |
 | W9 | Performance for the Ally | 9 — 11.7 | Profile the busiest scene; cut draw calls; measure memory |
 | W10 | Campaign, mystery, finale, postgame | 10 — 12.0 | Full-campaign save matrix and pacing; refine both endings and the postgame loop |
+
+These ten rows are the owner's priority index; `docs/BACKLOG.md` breaks them
+into W-01…W-17 tasks, which own the scope. A milestone ships when its tasks and
+gates are done.
 
 Standing rules: Windows-first delivery, portable storage beside the EXE,
 offline play, no failure or loss, all four inputs, every objective spoken and

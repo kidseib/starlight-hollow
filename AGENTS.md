@@ -60,6 +60,11 @@ Three tests decide whether a change belongs:
 - **Respect the frame budget** (§5.1).
 - **Say what was not tested.** A successful build is not a playtest.
 
+> **Archived web-track rules (sections 3–9).** The paths, npm commands, browser
+> tests, Electron/Android packaging and release steps below describe the archived
+> 0.1.5-beta.48 web build. They remain accurate for that code but are not the
+> active product; the native Godot rules are §13–§14.
+
 ## 3. Repository map
 
 | Path | What lives there |

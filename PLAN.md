@@ -32,6 +32,9 @@ Three tests decide whether a feature belongs:
 
 ## 2. Where the game stands (measured, 1 Dec 2026)
 
+> **Archived web measurement.** The numbers below describe the 0.1.5-beta.48
+> Electron build, not the Godot build. The active state is `MISSION_STATE.md`.
+
 | Measure | Value | How it was measured |
 |---|---|---|
 | Source | 45+ modules, vanilla JS + Three.js | repository |
@@ -60,6 +63,9 @@ in the backlog descends from them.
 
 ## 4. Order of work
 
+> **Archived web order.** M0–M9 below are the web build's milestones. The active
+> milestone order is `ROADMAP.md`.
+
 The sequence is deliberate: **stability → usability → gameplay → voice and
 sound → art**. Art polish comes last because a beautiful game that crashes or
 cannot be understood is worth less than a plain one that can.
@@ -69,7 +75,7 @@ cannot be understood is worth less than a plain one that can.
 | M0 | **Truth and tooling** (this iteration) | done | Pipeline publishes a verified prerelease from a green main; docs match reality; baselines recorded |
 | M1 | **Stability and device truth** | 2–3 wk | 20 device-hours on target Android hardware with no crash and no flicker; audio survives background/resume; save survives kill-during-write |
 | M2 | **Voice foundation** | 3 wk | 100% of child-facing lines play from bundled audio, including on a device with no TTS voice at all; phonics spot-check passes |
-| M3 | **Non-reading usability** | 2 wk | 9/10 children aged 5–7 solve the first sign unaided within 90 s in a moderated test |
+| M3 | **Non-reading usability** | 2 wk | 9/10 children aged 5–10 solve the first sign unaided within 90 s in a moderated test |
 | M4 | **Mechanic depth** | 4–5 wk | Four new activity families shipped and playable on keyboard, mouse, touch and gamepad; ≥40% of signs no longer `pick` |
 | M5 | **Curriculum breadth** | 3–4 wk | Time, money, measurement, place value, letter formation and decodable texts each have at least one world activity — all six now exist, with time in the Sun Clock |
 | M6 | **World and characters** | 4–6 wk | Every island has one landmark set piece and one vertical route; creatures react to the child |
@@ -92,7 +98,7 @@ A milestone is not done because code merged. These are the numbers.
 - 60-word pronunciation spot-check passes a listening panel (phonics first).
 
 ### Child usability
-- 9/10 children aged 5–7 solve the first sign with no adult help in ≤ 90 s.
+- 9/10 children aged 5–10 solve the first sign with no adult help in ≤ 90 s.
 - 8/10 can say what they are trying to do when asked mid-play.
 - No child idles > 60 s without a hint (instrumented).
 - No child-facing text is required to progress.

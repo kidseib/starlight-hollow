@@ -11,9 +11,9 @@ rough: S ≤ 1 session, M ≤ 1 milestone, L ≥ 2 milestones.
 
 | ID | Item | Milestone | Size | Done when |
 |---|---|---|---|---|
-| W-01 | Lesson-verb inventory: classify every lesson in `content.json` by the action it asks for | 10.9 | S | A generated report names every `pick`/`sequence` definition and its proposed physical replacement |
+| W-01 | Lesson-verb inventory: classify the 29 station lessons and 18 staged puzzles by the action each asks for | 10.9 | S | A generated report names every answer-row station and its proposed physical replacement, and marks the staged puzzles that are already physical |
 | W-02 | Convert Meadow and Grove lessons to physical verbs (carry, sort, tune, build) | 10.9 | M | No answer row on the opening path; solved saves stay solved; campaign QA walks the new actions |
-| W-03 | Lesson-verb budget check in the suite | 10.9 | S | The suite fails if quiz-shaped lessons rise above the agreed count; the count only falls |
+| W-03 | Lesson-verb budget check in the suite | 10.9 | S | The suite counts the 29 station lessons (19 `pick`) and fails if quiz-shaped lessons rise above the agreed budget; the count only falls |
 | W-04 | Convert the Falls and Peaks lessons that already own a prop | 10.9/11.0 | M | The wheel, sluice, spouts and bridge replace their quiz rows without new art debt |
 | W-05 | The first fifteen minutes: cold open, Honey's scheme, one discovery before the gate | 11.0 | L | A timed fresh-save route reaches the first gate with three discoveries and no reading |
 | W-06 | Per-island hour: ambient palette, fog cards, emissive accents, street-lamp logic | 11.1 | L | Five moods captured; draw calls within +10% of the 10.8 baseline |
@@ -24,8 +24,10 @@ rough: S ≤ 1 session, M ≤ 1 milestone, L ≥ 2 milestones.
 | W-11 | Loudness and ambience pass | 11.5 | M | Per-clip loudness map; ambience beds; no overlapping lines in a capture audit |
 | W-12 | Input, camera, UI and accessibility pass | 11.6 | L | Four inputs on every core action; remap; caption scale; camera collision; one-switch feasibility |
 | W-13 | Draw-call and memory reduction on the packaged EXE | 11.7 | L | ≤450 mean draw calls; p95 ≤16.6 ms at 1080p; memory measured and bounded |
-| W-14 | Campaign, finale and postgame refinement | 12.0 | L | Three fresh packaged saves, including both endings and an unusual order; save matrix green |
-| W-15 | Beta 1 RC checklist | RC | M | No P0/P1; hardware matrix; offline verification; accessibility; release checklist |
+| W-14 | Campaign, finale and postgame refinement | 12.0 | L | Three fresh packaged saves, including both endings and an unusual order; pacing reviewed |
+| W-15 | Save matrix and accessibility validation | 12.1 | M | Every published save shape, hostile saves, both endings and unusual orders load; settings verified |
+| W-16 | Release candidate validation | 12.2 | M | Offline, controller, touch, installer and hardware matrix checked on the packaged build |
+| W-17 | Beta 1 RC checklist | RC | M | No P0/P1; hardware matrix; offline verification; accessibility; release checklist |
 
 **Every milestone also runs:** the full suite, a native capture of the changed
 area, a Windows export, and one independent audit before publication.

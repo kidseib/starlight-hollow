@@ -57,6 +57,7 @@ changes no gameplay.
 
 ## Next
 
-`godot-alpha.10.9 — Learning by Doing`: inventory the 37 `pick`/`sequence`
-lesson definitions, convert Meadow and Grove to physical verbs, add the
-lesson-verb budget check, then run the full milestone gate and publish.
+`godot-alpha.10.9 — Learning by Doing`: inventory the 29 station lessons
+(19 `pick`) and 18 staged puzzles, convert the seven Meadow and Grove stations
+to physical verbs, add the lesson-verb budget check, then run the full milestone
+gate and publish.
