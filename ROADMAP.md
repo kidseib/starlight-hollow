@@ -11,7 +11,7 @@ Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
 the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open with four slices
 shipped.** The first is annotated tag `godot-alpha.11.3` (object `df94d11`) at
 `00a640e` (5 December 2026); the second is on `godot-development` at `fcecd25`,
-the third at `df37f31` and the fourth at `c7cf985` (source `ac8e64f`), with no
+the third at `df37f31` and the fourth at `22cb51e` (source `ac8e64f`), with no
 new tag. The Grove storybook, Tallybrook Falls mill wheel, Pattern Peaks pattern
 tower and Pebblecount Cove lighthouse are all hand-authored Blender landmarks,
 with the night-only **Moonribbon**, the dusk/night **Last Drop**, the dusk/night
@@ -72,7 +72,7 @@ evidence.
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Released** as `godot-alpha.11.2` at `fea35f6`: Moon Kettle, Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger; gate 32/0 suite + 103/0 campaign in 449 s, native three-find capture 34/0 in 46 s, `island_hours` 110/110. Human evidence open |
-| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (4/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop at `fcecd25`; Peaks pattern tower and Cloud Button at `df37f31`; Cove lighthouse and Tide Mail at `c7cf985` (no new tag). Final gate 32/0 + 108/0 in 359 s, `island_hours` 176/176, capture 34/0 in 56 s with measured 3.6-call delta; the absolute Cove scene is 693.6 calls, so the 450-call pass remains W-13. Six targets, sources/hashes/credits and character idles remain |
+| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (4/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop at `fcecd25`; Peaks pattern tower and Cloud Button at `df37f31`; Cove lighthouse and Tide Mail at `22cb51e` (no new tag). Final gate 32/0 + 108/0 in 372 s, `island_hours` 176/176, capture 33/0 in 58 s with measured 7.0-call delta; the absolute Cove scene is 688.0 calls, so the 450-call pass remains W-13. Six targets, sources/hashes/credits and character idles remain |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |

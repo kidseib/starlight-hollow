@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Branch:** `godot-development`
-**Code:** `c7cf985` (initial slice `0b87c89`; source cleanup `ac8e64f`)
+**Code:** `22cb51e` (initial slice `0b87c89`; hardening `c7cf985`; source cleanup `ac8e64f`); records checkpoint `27dc6f2`
 **Tag:** none new; `godot-alpha.11.3` remains at `00a640e`
 
 ## What shipped
@@ -35,13 +35,13 @@ checks that the real wheel still uses its authored **0.18**.
 
 ### Full gate
 
-`godot/build/qa/alpha11.3-cove-gate2/`:
+`godot/build/qa/alpha11.3-cove-gate3/`:
 
-- **SUITE PASSED: 32 scripts, 0 failures**, suite **189 s** from the first
-  suite log (`15:11:27`) to the last (`15:14:36`).
-- **CAMPAIGN PASSED: 108 checks, 0 failures, 359 s**, native route, exit 0.
-- **504 turn / 49 pitch injections, 0 look / 0 move fallbacks**.
-- Gate total **552 s** from first suite log to campaign exit.
+- **SUITE PASSED: 32 scripts, 0 failures**, suite **207 s** from the first
+  suite log (`15:33:15`) to the last (`15:36:42`).
+- **CAMPAIGN PASSED: 108 checks, 0 failures, 372 s**, native route, exit 0.
+- **505 turn / 49 pitch injections, 0 look / 0 move fallbacks**.
+- Gate total **581 s** from first suite log to campaign exit.
 
 The campaign drove the real Meadow → Grove → Falls → Peaks → Words → Cove →
 Hollow route, including the Cove beacon, both optional discoveries, all five
@@ -50,26 +50,28 @@ forced into the campaign; the capture owns that proof.
 
 ### Focused evidence
 
-- `godot/build/qa/alpha11.3-cove-focus2/island_hours.log`: **176 checks,
+- `godot/build/qa/alpha11.3-cove-focus3/island_hours.log`: **176 checks,
   0 failures, exit 0**. Adds the authored lighthouse, seven meshes, three
   named collision bodies, a capsule sweep that cannot cross the tower, the
   forward ray target, the low-tide window, hiding outside low tide, walk-in
   discovery, reload and ledger, as well as the rotor guard regression.
-- `godot/build/qa/alpha11.3-cove-capture5/`: **34 checks, 0 failures in
-  56 s**, native, one world. Walked in from the Cove arrival path to the
-  lighthouse, zapped the wonder through the normal ray, walked continuously
-  from that path to the Tide Mail (no staging teleport), took the still from
-  the reached approach, discovered it, checked the voice and exact caption,
-  the Codex `1 / 22`, a real rebuild with no respawn/double pay, and reload.
-  The five PNGs were opened and inspected: low-tide tower, night tower, the
-  bottle on the path, the found caption, and the `1 / 22` ledger.
+- `godot/build/qa/alpha11.3-cove-capture7/`: **33 checks, 0 failures in
+  58 s**, native, one world. Walked in from the Cove arrival path to the
+  lighthouse, zapped the wonder through the normal ray, collected the Tide
+  Mail on the continuous path from that lighthouse approach **before** any
+  beauty-frame staging, waited for the exact queued clip and caption, then
+  checked removal, Codex `1 / 22`, a real rebuild with no respawn/double pay,
+  and reload. The five PNGs were opened and inspected: low-tide tower, night
+  tower, the bottle on the path, the found caption, and the `1 / 22` ledger.
+  A second consecutive run, `capture6`, also passed **33/0 in 56 s**.
 - `qa_cove_lighthouse_capture` measured at actual **1920×1010**, VSync off:
-  day **693.6 mean / 697 max draw calls**, **5.58 ms mean / 6.84 ms p95**,
-  hidden-lighthouse baseline **690.0**, authored delta **3.6 calls**. The
-  absolute count is above the 11.7 **450-call** target because Pebblecount
-  Cove's existing market already draws about 690 calls at this angle. That
-  budget miss is recorded as an open scene-wide performance item; this slice
-  gates its own bounded delta and the 60 fps frame time.
+  `capture7` day **688.0 mean / 688 max draw calls**, **5.82 ms mean /
+  7.37 ms p95**, hidden-lighthouse baseline **681.0**, authored delta **7.0
+  calls**; `capture6` was **696.0 / 5.55 / 6.71 ms**, baseline 689.0, delta
+  **7.0**. The absolute count is above the 11.7 **450-call** target because
+  Pebblecount Cove's existing market already draws about 690 calls at this
+  angle. That budget miss is recorded as an open scene-wide performance item;
+  this slice gates its own bounded delta and the 60 fps frame time.
 
 ### Artifact
 
@@ -89,7 +91,13 @@ The first independent audit of the actual diff and evidence found three
 material gaps: the bottle was staged by a teleport rather than reached from
 the arrival path; the lower collision cylinder (1.0 m) was narrower than the
 authored 1.34 m tower; and the rotor regression probed the helper but not the
-builder guard. All three were fixed:
+builder guard. All three were fixed; the second audit then found that the
+beauty stills still teleported the player before the bottle and that the
+fixed-frame caption checks could race the find queue. The collection was moved
+before all camera staging, and the capture now waits for the exact clip and
+caption rather than two frames. Two consecutive reruns are green. The second
+audit also found 168-clip records stale; they are now 169. The rotor exposure
+point is tested through `expose_rotor()`, not only `configure_rotor()`:
 
 - the capture now walks from the lighthouse path to the bottle and takes the
   still at the reached approach;
@@ -107,8 +115,8 @@ miss is explicit above rather than hidden.
 
 - Human listening/loudness, child-paced play, controller, touch and a human
   visual review remain unproven.
-- The scene-wide **450-call** target is not met in Pebblecount Cove (693.6
-  measured, 690.0 baseline). The authored lighthouse's own delta is 3.6
+- The scene-wide **450-call** target is not met in Pebblecount Cove (688.0
+  measured, 681.0 baseline). The authored lighthouse's own delta is 7.0
   calls, so this is existing scene density, not the new landmark; it belongs
   to W-13 / 11.7.
 - The night still shows the lighthouse as a blue-white silhouette with lit
@@ -126,10 +134,14 @@ Started **2026-12-05 14:42:36 -0800** on the first inspection.
 - `c7cf985` — widened collision, continuous bottle route, builder-guard
   regression, attributable frame sample.
 - `ac8e64f` — source cleanup in the Blender builder.
-- The records commit is the commit that adds this file; its hash and timestamp
-  are the authoritative final HEAD on `godot-development`.
+- `27dc6f2` — first records checkpoint, committed at **15:24:52**; **42 min
+  16 s** after the first action.
+- `22cb51e` — audit repair: collect before camera staging, exact queued-line
+  wait, `expose_rotor()` builder regression.
+- The final evidence correction is the commit containing this file; its
+  timestamp and hash are the authoritative final HEAD on `godot-development`.
 
-The cycle started **14:42:36**. The records commit is the commit containing
-this file; `git show -s --format=%cI HEAD` is the authoritative end timestamp,
-and the final handoff reports the exact elapsed time and HEAD hash. No
-post-record commit is needed.
+From 14:42:36 to the first records checkpoint was **42 min 16 s**. The final
+records correction includes the second audit repair and the gate3 rerun; its
+commit metadata is the authoritative end timestamp, and the final handoff
+reports the exact final HEAD hash and elapsed time.

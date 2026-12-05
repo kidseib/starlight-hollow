@@ -21,7 +21,7 @@ Release notes for every build are generated from this file by
 - The lighthouse is 7 material-merged meshes (8,112 triangles), built through the same landmark registry as the Grove book, Falls wheel and Peaks tower. It adds 3.6 measured draw calls.
 - The rotor seam now refuses a missing rest-angle declaration instead of silently using zero; a focused test drives the builder guard and checks the real wheel's 0.18.
 - One new spoken line brings the voice set to 169.
-- Verified at code `c7cf985`: suite 32/0, native campaign 108/0 in 359 s, `island_hours` 176/0, continuous lighthouse/Tide Mail capture 34/0 in 56 s. The absolute Cove scene is 693.6 draw calls against a 690.0 baseline, so the 450-call budget remains a W-13 item.
+- Verified at code `22cb51e`: suite 32/0, native campaign 108/0 in 372 s, `island_hours` 176/0, continuous lighthouse/Tide Mail capture 33/0 in 58 s (second run 56 s). The absolute Cove scene is 688.0 draw calls against a 681.0 baseline, so the 450-call budget remains a W-13 item.
 
 ## Alpha 11.3 third slice — 5 December 2026 (godot-development)
 
