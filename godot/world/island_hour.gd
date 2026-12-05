@@ -54,9 +54,7 @@ func setup(data: AdventureContent, runtime: Node, id: String) -> void:
 	catalog = data
 	host = runtime
 	zone_id = id
-	hour_key = catalog.zones[zone_id].get("hour_start", HourRules.ORDER[0]) if catalog.zones.has(zone_id) else HourRules.ORDER[0]
-	if not catalog.hours.has(hour_key):
-		hour_key = HourRules.ORDER[0]
+	hour_key = HourRules.default_for(catalog, zone_id)
 	rng.seed = hash(zone_id + "-hourglass")
 
 
