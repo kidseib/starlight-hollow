@@ -37,7 +37,11 @@ if (-not (Test-Path $reportPath)) {
     throw "No benchmark report at $reportPath (exit $($process.ExitCode)). The build may have failed to boot."
 }
 $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+$expectedVersion = (Get-Content (Join-Path $root "VERSION") -Raw).Trim()
+if (-not $report.version) { throw "The packaged benchmark did not report a game version." }
+if ($report.version -ne $expectedVersion) { throw "Packaged version '$($report.version)' does not match VERSION '$expectedVersion'." }
 Write-Output ""
+Write-Output ("version      : {0}" -f $report.version)
 Write-Output ("adapter      : {0} ({1})" -f $report.adapter, $report.vendor)
 Write-Output ("window       : {0}x{1} {2}" -f $report.window_width, $report.window_height, $report.mode)
 Write-Output ("frames       : {0} over {1:N0} s" -f $report.frames, $report.seconds)

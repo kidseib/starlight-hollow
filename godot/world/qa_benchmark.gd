@@ -60,6 +60,7 @@ func _finish() -> void:
 		total += value
 	var mean := total / float(frames.size())
 	var report := {
+		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"engine": Engine.get_version_info().string,
 		"renderer": RenderingServer.get_current_rendering_method(),
 		"adapter": RenderingServer.get_video_adapter_name(),
