@@ -1,11 +1,11 @@
 # Starlight Hollow — Mission State
 
-**Status: RELEASED — Alpha 11.1 “Every Island Has an Hour” is tagged `godot-alpha.11.1` (annotated tag object `4664f41`) at code `f7dbaf1` on `godot-development`. The release gate on that exact commit passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 103 campaign checks / 0 failures in 382 s** (`build/qa/alpha11.1-release-gate/`). `godot-alpha.11.0` remains at `c4a263e` and was not moved. The headless suite has `opening` **53/53**, `island_hours` **80/80**, progression **23/23**, and **zero `det == 0` lines in every gate log**. The first Alpha 11.2 slice is playable and ships in this tag: the night-only **Moon Kettle** in the Meadow, with a custom prop, baked line and a six-check hour/discovery guard. A forced-unfocused campaign with the mouse reported captured passed **103/0 in 374 s** with **504 injected turns and 49 injected pitch steps** (`build/qa/alpha11.1-forced-campaign-final5/`). The tagged Windows package is **192,954,392 bytes**; two packaged smoke runs report **116.4/116.7 FPS mean, 8.59/8.57 ms mean, 8.33 ms median, 8.34/8.33 ms p95, 634 mean / 958 max draw calls, 129.7 MB video memory**. Human/child/controller/touch and human visual evidence remain open.**
-Updated: 5 December 2026 · Branch `godot-development` · Code/tag `f7dbaf1` / `godot-alpha.11.1`
-Records: `138eaf8` (release records commit); this follow-up commit carries the pointer and the delivery message names it because a commit cannot contain its own hash
+**Status: RELEASED — Alpha 11.1 “Every Island Has an Hour” is tagged `godot-alpha.11.1` (annotated tag object `4664f41`) at code `f7dbaf1` on `godot-development`. The release gate on that exact commit passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 103 campaign checks / 0 failures in 382 s** (`build/qa/alpha11.1-release-gate/`). `godot-alpha.11.0` remains at `c4a263e` and was not moved. The release gate's `island_hours` is **80/80** and the gate logs have **zero `det == 0` lines**. A forced-unfocused campaign with the mouse reported captured passed **103/0 in 374 s** with **504 injected turns and 49 injected pitch steps** (`build/qa/alpha11.1-forced-campaign-final5/`). The tagged Windows package is **192,954,392 bytes**; two packaged smoke runs report **116.4/116.7 FPS mean, 8.59/8.57 ms mean, 8.33 ms median, 8.34/8.33 ms p95, 634 mean / 958 max draw calls, 129.7 MB video memory**. Post-tag work is **not in the tag or package**: `a69fc3a` (hardening), `d42baf7` (Sun Teacup, Between Bell, hour windows, Codex ledger) and `5c9faa3` (malformed-window rejection, Bell walk-in). The post-tag tree is **32/0 suite** with `island_hours` **110/110**, a post-tag campaign of **103/0 in 381 s**, and a native two-find capture of **20/0 in 27 s**. Human/child/controller/touch and human visual evidence remain open.**
+Updated: 5 December 2026 · Branch `godot-development` · Code/tag `f7dbaf1` / `godot-alpha.11.1`; post-tag tree after `921476b`
+Records: `138eaf8` (release), `7682273` (first 11.2 slice), `bb0e302` (audit fixes); each is named by a docs-only pointer commit, because a commit cannot contain its own hash
 Last published tag: `godot-alpha.11.0` at `c4a263e` (unchanged)
-Version: `godot-alpha.11.1` (released)
-Current milestone: **11.2 — Secrets Worth Telling (first playable slice in `f7dbaf1`)**
+Version: `godot-alpha.11.1` (released); 11.2 is post-tag
+Current milestone: **11.2 — Secrets Worth Telling (two playable slices; post-tag `d42baf7`)**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -106,7 +106,7 @@ used as a reason to idle.
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
 | Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` present; not launched this turn |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
-| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); **162 current clips** in the manifest, 767 `.ogg` files on disk (superseded bakes included) |
+| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); **165 current clips** in the manifest, 767+ `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
 | Disk | 245 GB free on C: |
 | Python | No system Python; Blender bundles its own. Do not rely on `python` in Bash |
@@ -208,7 +208,8 @@ assuming success.
 | 5 Dec 2026 | Native `qa_kettle_capture` on `a69fc3a` (`build/qa/kettle-final/`) | **PASS — 10 checks, 0 failures, 27 s**; walk-in discovery, authored line, shipped clip, caption, save/reload and found-state removal |
 | 5 Dec 2026 | 11.2 hour-window slice (`d42baf7`) | **IMPLEMENTED** — Sun Teacup (dawn/green-noon) beside the Moon Kettle, Between Bell in the Grove (dawn/dusk), `HourRules.window()/visible_at()/window_is_valid()`, corrected Codex ledger; 2 new baked clips (165 total) |
 | 5 Dec 2026 | `island_hours_smoke` on the post-tag tree | **PASS — 110 checks, 0 failures**; adds all three finds' windows and walk-in discovery (kettle, teacup, bell), the real-total ledger, malformed-window rejection and the reload checks |
-| 5 Dec 2026 | Full headless suite on `d42baf7` (`build/qa/alpha11.2-slice/`) | **PASS — 32 scripts, 0 failures**; exit 0 |
+| 5 Dec 2026 | Full headless suite on `d42baf7` (`build/qa/alpha11.2-slice/`) | **PASS — 32 scripts, 0 failures**, `island_hours` 103/103 there; exit 0. Superseded by the audit run below |
+| 5 Dec 2026 | Full headless suite after the audit fixes (`build/qa/alpha11.2-audit/`) | **PASS — 32 scripts, 0 failures**, `island_hours` **110/110**; exit 0 |
 | 5 Dec 2026 | Native `qa_kettle_capture` on `d42baf7` (`build/qa/kettle-1122b/`) | **PASS — 20 checks, 0 failures, 27 s**; both finds walked into, captioned, removed, reloaded; the three stills were inspected, not a human review |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 

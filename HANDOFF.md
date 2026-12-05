@@ -49,8 +49,8 @@ session left.
 > pass, no child-paced play session, no physical controller or touch pass, and
 > no human visual review of the seven moods or the Moon Kettle. The release is a
 > scripted/native automated checkpoint, not a human playtest. The next milestone
-> is **11.2 Secrets Worth Telling**; continue with more curiosity finds and the
-> collection ledger.
+> is **11.2 Secrets Worth Telling**; the collection ledger shipped in `d42baf7`,
+> so continue with one return reason per island.
 >
 > **Post-tag hardening (`a69fc3a`) and the 11.2 hour-window slice (`d42baf7`)
 > are on `godot-development`, outside the immutable tag.** `a69fc3a` turns the

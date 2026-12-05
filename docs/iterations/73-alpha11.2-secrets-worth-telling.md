@@ -60,7 +60,7 @@ and the two Hollow secrets were not on that shelf, so the page could read
 | Check | Result |
 |---|---|
 | `island_hours_smoke` on the post-tag tree | **110 checks, 0 failures** |
-| Full headless suite (`godot/build/qa/alpha11.2-slice/`) | **32 scripts, 0 failures**, exit 0 |
+| Full headless suite after the audit fix (`godot/build/qa/alpha11.2-audit/`) | **32 scripts, 0 failures**, `island_hours` 110/110 |
 | Native `qa_kettle_capture` (`godot/build/qa/kettle-1122b/`) | **20 checks, 0 failures, 27 s** |
 | Voice bake | **165/165 lines available**; 2 new clips |
 
@@ -69,8 +69,10 @@ lets its caption finish, turns to dawn, walks into the teacup, and checks that
 each piece is captioned, removed from the world and camera, and kept after a
 reload. Captures `meadow-moon-kettle.png`, `meadow-sun-teacup.png` and
 `meadow-sun-teacup-found.png` were inspected; the found still shows the Sun
-Teacup's own line with the cup gone. This is automated native evidence, not a
-human visual review or a child playtest.
+Teacup's own line with the cup gone. The pre-discovery stills still carry a
+queued tutorial/opening caption, so they prove the props and their hour, not the
+finds' dialogue; the found still and the checks carry that proof. This is
+automated native evidence, not a human visual review or a child playtest.
 
 ## Honest limits
 
