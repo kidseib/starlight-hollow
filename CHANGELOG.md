@@ -14,6 +14,11 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+
+## Godot Alpha 11.0 — 5 December 2026
+
+**The First Fifteen Minutes.** Tag `godot-alpha.11.0` at `c4a263e`.
+
 - Before you take control, Honey tries to wake the Star Tree. It snores at her, a leaf drifts down, and she decides: sunbeams first, manners later.
 - The opening film now shows its captions while it plays, so a reader can follow the story before the first control.
 - A little spark is caught in a little sapling on the way to the first sunbeam. Honey points it out, you zap it free, and it sneezes up to the Star Tree. It is saved as a discovery and never blocks the sunbeam path.
