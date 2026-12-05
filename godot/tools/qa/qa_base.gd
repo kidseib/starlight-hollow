@@ -26,6 +26,7 @@ var started_msec := 0
 var turn_injections := 0
 var pitch_injections := 0
 var look_fallbacks := 0
+var move_fallbacks := 0
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -124,7 +125,7 @@ func _skip_cinematic() -> void:
 
 
 func _shutdown() -> void:
-	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d LOOK_FALLBACKS=%d" % [turn_injections, pitch_injections, look_fallbacks])
+	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d LOOK_FALLBACKS=%d MOVE_FALLBACKS=%d" % [turn_injections, pitch_injections, look_fallbacks, move_fallbacks])
 	if is_instance_valid(game):
 		game.explorer.set_active(false)
 		if is_instance_valid(game.voice):
@@ -162,6 +163,23 @@ func _seconds(amount: float) -> void:
 
 
 func _key(code: Key, pressed: bool) -> void:
+	# Simulated focus loss: deliver the same movement through the action state
+	# so the ordinary input path still runs, while the raw key event is dropped.
+	if OS.get_environment("STARLIGHT_QA_DROP_MOVE") == "1":
+		var fallback_action := ""
+		match code:
+			KEY_W: fallback_action = "forward"
+			KEY_S: fallback_action = "back"
+			KEY_A: fallback_action = "left"
+			KEY_D: fallback_action = "right"
+			KEY_SPACE: fallback_action = "jump"
+		if not fallback_action.is_empty():
+			if pressed:
+				Input.action_press(fallback_action)
+			else:
+				Input.action_release(fallback_action)
+			move_fallbacks += 1
+			return
 	var event := InputEventKey.new()
 	event.physical_keycode = code
 	event.pressed = pressed
@@ -183,6 +201,8 @@ func _hold(code: Key, seconds: float) -> void:
 
 
 func _mouse_move(dx: float, dy: float) -> void:
+	if OS.get_environment("STARLIGHT_QA_DROP_LOOK") == "1":
+		return
 	var event := InputEventMouseMotion.new()
 	event.relative = Vector2(dx, dy)
 	event.position = Vector2(root.size) * 0.5
@@ -389,6 +409,11 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 	var same_side := 0
 	_key(KEY_W, true)
 	while t < limit:
+		# A lost window can drop the injected W press while leaving the route
+		# running. Re-assert the ordinary forward action, not a velocity.
+		if not Input.is_action_pressed("forward"):
+			Input.action_press("forward")
+			move_fallbacks += 1
 		# A native window can lose focus during a long route; the game pauses
 		# itself and every injected movement key becomes a no-op. Resume play
 		# through the same public path the pause card uses, unless a real modal
@@ -415,6 +440,7 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 			stuck = 0
 			dodges += 1
 			_key(KEY_W, false)
+			Input.action_release("forward")
 			# Every fourth stuck, retreat before strafing. A pocket between two
 			# props cannot be escaped by sidestepping alone; the Falls wheel is
 			# exactly that shape, and the first 11.3 gate stopped there for 54
@@ -437,6 +463,7 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 			_key(KEY_W, true)
 			await physics_frame
 	_key(KEY_W, false)
+	Input.action_release("forward")
 	await _frames(6)
 	var end := target - explorer.global_position
 	end.y = 0.0
