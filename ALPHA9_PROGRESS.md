@@ -508,3 +508,18 @@ a claim about a running build.
 2. Lighting: dusk is one global exposure; islands have no hour of their own.
 3. Draw calls (740 mean on hardware).
 4. Human listening, loudness balance, controller, touch and child passes: none.
+
+### Audit round for 10.8
+
+- The first audit caught the shipping defect: `StarFinale.setup()` ran once at
+  boot with no stars, so the finale never armed for a child who earned the fifth
+  star in the session. `refresh()` now runs from `_refresh_status`, and
+  `adventure_smoke` proves the key turns with a real E-key zap.
+- The key and its lock travel with the meadow (`set_active`) and no longer stand
+  in every island's grass or answer aim assist from elsewhere.
+- The second audit's four fixes: a cut final argument line is no longer saved as
+  heard (`IslandOddities.note_line`), each of the five oddities answers the
+  ending once per visit, Honey's closer is queued immediately instead of after a
+  1.4 s window, and the release note no longer claims the hollow's celebration
+  book wakes at the tree.
+- 136 baked lines. `finale_smoke` is 63 checks.

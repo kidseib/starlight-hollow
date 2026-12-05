@@ -1187,7 +1187,43 @@
       "pool": "npc:pinch",
       "ms": 5825,
       "bytes": 43815
+    },
+    "event-grove-awake": {
+      "hash": "6e1b11978a2d",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The whisper trees have stopped whispering. They are humming.",
+      "pool": "narrator",
+      "ms": 3325,
+      "bytes": 27339
+    },
+    "event-falls-awake": {
+      "hash": "713f87eaa6ce",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The boiler pops twice without being asked. It is showing off.",
+      "pool": "narrator",
+      "ms": 4050,
+      "bytes": 33935
+    },
+    "event-peaks-awake": {
+      "hash": "3f4439288615",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The fourth note is back. This time it is in tune.",
+      "pool": "narrator",
+      "ms": 3400,
+      "bytes": 28341
+    },
+    "event-cove-awake": {
+      "hash": "443e5ac488b7",
+      "voice": "af_heart",
+      "speed": 1.02,
+      "text": "The tide is returning things now. The sea looks embarrassed.",
+      "pool": "narrator",
+      "ms": 3975,
+      "bytes": 33102
     }
   },
-  "updated": "2026-12-05T01:16:11.764Z"
+  "updated": "2026-12-05T01:56:04.122Z"
 }

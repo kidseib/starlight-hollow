@@ -72,3 +72,32 @@ same defect the island commentary was fixed for in 10.7.
   voices, no controller, touch or child playtest.
 - The capture runs with `--audio-driver Dummy`; it proves what is drawn, not
   what is heard.
+
+## What the two audits changed
+
+The first audit found the defect that mattered: the finale was built once at
+boot with an empty save, so the child who earned the fifth star in one sitting
+walked up to a dormant key and the game dead-ended before `progress.ended`.
+`StarFinale.refresh()` is now called from `Meadow._refresh_status`, and
+`adventure_smoke` turns the key with a real E-key zap rather than a method call.
+It also found the lock plate standing in every island's grass; the beat now
+travels with the meadow through `set_active()`, which owns visibility and the
+key's collision layer together.
+
+The second audit found four things worth fixing, all in this build:
+
+- **The final line of the Falls argument still counted as heard when it was cut
+  by a zap.** `IslandOddities.note_line` is called from the meadow's single
+  speaking channel, so a line that interrupts the payoff cancels the save write.
+  `finale_smoke` now interrupts line five and proves the flag stays absent.
+- **Island oddities did not answer the ending.** Each of the five now has one
+  postgame reaction, once per visit: humming trees, a showing-off boiler, the
+  fourth note in tune, a sign that rewrites itself, and a tide that returns
+  things. Four new narrator clips, one written sign.
+- **Honey's closer could be deferred to the next visit** by travelling inside a
+  1.4 s window. It is now queued immediately behind the ending and invitation.
+- **The release note claimed the celebration book wakes at the tree.** It does
+  not; the book belongs to Lantern Hollow. The sentence is gone.
+
+The first release job for this milestone failed before creating a tag. Nothing
+was published, and the tag was free for this audited commit.

@@ -257,6 +257,13 @@ func _scenery_exclusions() -> Array[Vector4]:
 	return out
 
 
+## Relayed from the meadow's one speaking channel: a line that is not part of a
+## conversation just cut whatever was playing.
+func note_line(id: String) -> void:
+	if is_instance_valid(oddities):
+		oddities.note_line(id)
+
+
 func tick(delta: float, explorer: Explorer) -> void:
 	if not enabled:
 		return

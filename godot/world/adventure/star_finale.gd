@@ -54,7 +54,6 @@ var script_at := 0.0
 var script_index := 0
 var spin := 0.0
 var turn_at := -1.0
-var after_at := -1.0
 var after_spoken := false
 var base_y := 0.0
 var calm := false
@@ -147,10 +146,7 @@ func tick(delta: float) -> void:
 		turn_at -= delta
 		if turn_at <= 0.0:
 			_wake()
-	if after_at >= 0.0 and not after_spoken:
-		after_at -= delta
-		if after_at <= 0.0:
-			_speak_after()
+
 
 
 func prompt(at: Vector3) -> String:
@@ -191,10 +187,13 @@ func turn() -> void:
 		flight.tween_property(key, "scale", Vector3.ONE * 0.32, 0.55)
 
 
-## The meadow calls this the moment the tree wakes, so Honey's last word lands
-## behind the celebration rather than over it.
+## The meadow calls this the moment the tree wakes. Her last word is queued
+## immediately behind the ending and invitation, so it cannot be deferred to
+## another visit by a child who travels during the ceremony.
 func after() -> void:
-	after_at = 1.4
+	if after_spoken:
+		return
+	_speak_after()
 
 
 func _next_line() -> void:
@@ -241,7 +240,6 @@ func _wake() -> void:
 
 func _speak_after() -> void:
 	after_spoken = true
-	after_at = -1.0
 	if is_instance_valid(honey):
 		honey.hold_at = Vector3.INF
 	var pool: Array = lines.script(AFTER_POOL)

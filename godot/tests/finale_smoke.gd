@@ -28,6 +28,7 @@ func _run() -> void:
 	_staging(content)
 	_admiral()
 	_duet(content)
+	_postgame(content)
 	_voice()
 	_cleanup()
 	print("QA finale: %d check(s), %d failure(s)" % [checks, failures])
@@ -159,6 +160,60 @@ func _duet(content: AdventureContent) -> void:
 		oddities._tick_duet(0.5)
 	_check("the payoff is remembered once it has played", save.story.has("wick-honey"))
 
+	# A line that cuts the last one short is not a line the child heard. The
+	# meadow tells the oddity whenever the single channel starts something else.
+	var cut := AdventureSave.new(content, base + "-cut")
+	var again := IslandOddities.new()
+	root.add_child(again)
+	again.save = cut
+	var listener := Node3D.new()
+	root.add_child(listener)
+	again.player = listener
+	again.duet_spot = Vector3.ZERO
+	again.pop_count = 1
+	var heard_again := [0]
+	again.narrated.connect(func(_line: Array) -> void: heard_again[0] += 1)
+	for i in 400:
+		again._tick_duet(0.5)
+		if heard_again[0] >= 5:
+			break
+	again.note_line("event-whisper-1")
+	for i in 40:
+		again._tick_duet(0.5)
+	_check("a cut payoff is not remembered", not cut.story.has("wick-honey"))
+	_check("the argument itself replays next visit", not cut.story.has("wick-honey"))
+
+
+## The people who answer the ending. These are wiring checks: the flag has to
+## reach the NPCs, or the postgame lines exist in the bank and never speak.
+func _postgame(content: AdventureContent) -> void:
+	var ended := AdventureSave.new(content, base + "-ended")
+	ended.ended = true
+	var oddities := IslandOddities.new()
+	root.add_child(oddities)
+	oddities.save = ended
+	var lines := [0]
+	oddities.narrated.connect(func(_line: Array) -> void: lines[0] += 1)
+	_check("a finished save gets an island's answer", oddities._after_awake("grove", "event-grove-awake", "x"))
+	_check("the answer is once per visit", not oddities._after_awake("grove", "event-grove-awake", "x"))
+	_check("the answer is spoken", lines[0] == 1)
+	var running := AdventureSave.new(content, base + "-running")
+	var quiet := IslandOddities.new()
+	root.add_child(quiet)
+	quiet.save = running
+	_check("an unfinished save gets the ordinary event", not quiet._after_awake("grove", "event-grove-awake", "x"))
+
+	var pinch := Beachcomber.new()
+	pinch.postgame = true
+	root.add_child(pinch)
+	_check("the Admiral greets with the returned boot", pinch.greeting.size() > 0 and String(pinch.greeting[1]).contains("boot"))
+	_check("the Admiral has the tree review too", pinch.general.size() > 0)
+
+	var wick := FallsInventor.new()
+	wick.postgame = true
+	root.add_child(wick)
+	_check("Wick's first postgame line is about the tree", wick.lines.size() > 0 and String(wick.lines[0][0]) == "wick-tree")
+
 
 func _voice() -> void:
 	var honey := HoneyLines.new()
@@ -172,7 +227,7 @@ func _voice() -> void:
 		for entry: Array in honey.script(pool):
 			var id := honey.clip_id(String(entry[0]))
 			_check("baked: %s" % id, ResourceLoader.exists("res://assets/adventure_voice/%s.ogg" % id))
-	for id in ["pinch-boot-pair", "pinch-tree", "wick-tree"]:
+	for id in ["pinch-boot-pair", "pinch-tree", "wick-tree", "event-grove-awake", "event-falls-awake", "event-peaks-awake", "event-cove-awake"]:
 		_check("baked: %s" % id, ResourceLoader.exists("res://assets/adventure_voice/%s.ogg" % id))
 
 

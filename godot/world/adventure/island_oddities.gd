@@ -82,6 +82,9 @@ var duet_at := 0.0
 ## The last line's own playing time, counted after it is released. The save flag
 ## is written when this runs out, not when the line is handed to the narrator.
 var duet_hold := 0.0
+## Postgame reactions, once per visit per island. Each oddity answers the Star
+## Tree waking in its own vocabulary instead of all five sharing a narrator line.
+var awake_played := {}
 
 # Peaks
 var chime_stones: Array[Dictionary] = []
@@ -254,6 +257,8 @@ func _tick_whisper_trees(delta: float) -> void:
 			continue
 		whisper_cool = 16.0
 		item.open = 1.4
+		if _after_awake("grove", "event-grove-awake", "The whisper trees have stopped whispering. They are humming."):
+			return
 		var pool: Array = WHISPERS[int(item.line) % WHISPERS.size()]
 		narrated.emit([String(pool[0]), String(pool[1])])
 		return
@@ -431,6 +436,26 @@ func _tick_duet(delta: float) -> void:
 	duet_played.emit()
 
 
+## A line that is not part of the argument has started playing, which means the
+## argument's last line was cut before the child heard it. The flag must not be
+## written: the next visit replays the whole thing instead of remembering a
+## punchline nobody heard.
+func note_line(id: String) -> void:
+	if duet_hold <= 0.0 or id.begins_with("event-duo-"):
+		return
+	duet_hold = 0.0
+
+
+## One answer per island, once per visit, for a save that has woken the tree.
+## Returns true when it emitted a line, so the caller skips its ordinary one.
+func _after_awake(key: String, id: String, text: String) -> bool:
+	if save == null or not save.ended or awake_played.has(key):
+		return false
+	awake_played[key] = true
+	narrated.emit([id, text])
+	return true
+
+
 func _line_length(id: String) -> float:
 	var clip: AudioStream = save.content.clip(id) if save != null else null
 	return clip.get_length() if clip != null else 3.4
@@ -442,7 +467,8 @@ func _pop_boiler() -> void:
 	pop_cool = 4.5
 	pop_count += 1
 	var pool: Array = POPS[(pop_count - 1) % POPS.size()]
-	narrated.emit([String(pool[0]), String(pool[1])])
+	if not _after_awake("falls", "event-falls-awake", "The boiler pops twice without being asked. It is showing off."):
+		narrated.emit([String(pool[0]), String(pool[1])])
 	contraption_popped.emit()
 	boiler_light.light_energy = 1.6
 	if is_instance_valid(spring):
@@ -543,7 +569,8 @@ func _ping(index: int) -> void:
 		return
 	chime_cool = 5.0
 	# Three notes and then something answers with a fourth, from further away.
-	narrated.emit(["event-peaks-signal", "Three notes. Something far off answers with a fourth, and it is not an echo."])
+	if not _after_awake("peaks", "event-peaks-awake", "The fourth note is back. This time it is in tune."):
+		narrated.emit(["event-peaks-signal", "Three notes. Something far off answers with a fourth, and it is not an echo."])
 	var timer := get_tree().create_timer(0.7)
 	timer.timeout.connect(func() -> void:
 		if not is_instance_valid(self):
@@ -630,6 +657,12 @@ func _tick_sign(delta: float) -> void:
 
 
 func _sign_zapped() -> void:
+	# The sign has no voice, so its answer to the ending is written on it. Once
+	# per visit; after that it goes back to arguing with itself.
+	if save != null and save.ended and not awake_played.has("words") and is_instance_valid(sign_label):
+		awake_played["words"] = true
+		sign_label.text = "THE TREE IS AWAKE.\nMIND THE STARS."
+		return
 	sign_index = (sign_index + 1) % SIGN_LINES.size()
 	if is_instance_valid(sign_label):
 		sign_label.text = SIGN_LINES[sign_index]
@@ -699,7 +732,8 @@ func _spawn_tide() -> void:
 	target.position = Vector3(0, 0.3, 0)
 	var pool: Array = TIDES[kind]
 	target.zapped.connect(func() -> void:
-		narrated.emit([String(pool[0]), String(pool[1])])
+		if not _after_awake("cove", "event-cove-awake", "The tide is returning things now. The sea looks embarrassed."):
+			narrated.emit([String(pool[0]), String(pool[1])])
 		_drift_out(node)
 	)
 	# Slide in from the water rather than appearing.

@@ -403,6 +403,10 @@ func _record(line: Array) -> void:
 		line_queue.append([str(line[0]), str(line[1])])
 		return
 	NarrationLog.add("queued", str(line[0]), island.id if is_instance_valid(island) else "boot", "signal", str(line[1]).left(56))
+	# Speaking now interrupts anything on the channel. The Falls argument uses
+	# this to tell a cut final line from one the child actually heard.
+	if is_instance_valid(island):
+		island.note_line(str(line[0]))
 	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]))
 
 

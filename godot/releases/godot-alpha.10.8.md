@@ -17,10 +17,11 @@ places to keep the light.
   it was shiny. Then the deal: you put the stars back, I put the key back. The
   lines are baked with her own voice and read in authoring order, not shuffled
   like her ambient jokes.
-- **You turn it.** The key drops to the lock and becomes the one thing in the
-  scene you can zap. Turning it opens the tree, and the tree's own ceremony
-  follows: the crown blooms, the five island stars orbit, the celebration book
-  wakes. There is no menu and no cutscene button.
+- **You turn it.** The key settles in front of the lock and becomes the one
+  thing in the scene you can zap. Turning it opens the tree, and the tree's own
+  ceremony follows: the crown blooms and the five island stars orbit. There is
+  no menu and no cutscene button. The tree wakes when the narrator finishes the
+  sentence about the key, not on a timer that cuts it.
 - **She gets the last word.** After the narrator's ending and invitation, Honey
   says the quiet part: *"It's warm. It was always warm. I just wanted to be the
   one holding it."* She then flies back to your shoulder.
@@ -43,6 +44,12 @@ ceremony never repeats.
   to be told about anything shiny. For science.
 - **Wick has an opinion**, which is that he invented a machine that predicted
   the tree waking. It says yes.
+- **Every island's oddity answers in its own vocabulary.** The whisper trees
+  stop whispering and hum; the boiler pops twice without being asked, to show
+  off; the fourth note comes back in tune; the Glade's sign rewrites itself as
+  THE TREE IS AWAKE. MIND THE STARS; and the Cove tide starts returning things
+  instead of collecting them. Once per visit, so a second walk round is normal
+  again.
 
 ## Carried fixes from 10.7
 
@@ -60,10 +67,20 @@ Both post-release fixes are in this build:
   `tests/finale_smoke.gd` (50 checks): the rule arms in any order and never in
   postgame, the staging runs its five states once, the Admiral's earshot rule,
   the argument's flag timing, and every new clip exists on disk.
-- Native Windows capture at 1920x1080: the key on the lock, and the tree awake.
+- Native Windows capture at 1920x1080 (15 checks): the key floating in front
+  of the lock, and the tree awake.
 - The release job runs the same suite on Linux and exports the Windows build. A
   local Windows export was not re-run for this note; the job is the authority
   for the artifact.
+
+## Note on the first release attempt
+
+The first push of this milestone (`a745510`) was marked `[release]` before the
+second audit. Its Windows job failed before any tag was created, so nothing was
+published and `godot-alpha.10.8` stayed free. This build is the audited fix
+commit: the failed job's cause was not visible without repository admin rights,
+and the local Windows export and the local full suite both pass on this tree,
+so the tag is published from here by a manual dispatch and CI remains the gate.
 
 ## What this build does not contain
 

@@ -16,5 +16,4 @@
   { "id": "event-duo-2", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "It is for me. Rivets stay where you put them." },
   { "id": "event-duo-3", "voice": "am_puck", "speed": 1.0, "pool": "falls-duet", "text": "Everything stays where you bolt it. Stars do not bolt." },
   { "id": "event-duo-4", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "No. They do not." },
-  { "id": "event-duo-5", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "Do not tell the tree I noticed." }
-]
+  {"id":"event-duo-5","voice":"af_sky","speed":1.05,"pool":"falls-duet","text":"Do not tell the tree I noticed."},{"id":"event-grove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The whisper trees have stopped whispering. They are humming."},{"id":"event-falls-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The boiler pops twice without being asked. It is showing off."},{"id":"event-peaks-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The fourth note is back. This time it is in tune."},{"id":"event-cove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The tide is returning things now. The sea looks embarrassed."}]
