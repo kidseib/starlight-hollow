@@ -1,10 +1,10 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 10.9 PUBLISHED (tag `godot-alpha.10.9`, `24a808c`); tree clean at `15ccd71`; 11.0 The First Fifteen Minutes is ready to begin.**
-Updated: 5 December 2026 · Branch `godot-development` · HEAD `15ccd71`
+**Status: ACTIVE — 10.9 PUBLISHED (tag `godot-alpha.10.9`, `24a808c`); 11.0 first slice (the First Spark) is in and green; next is the timed fresh-save route.**
+Updated: 5 December 2026 · Branch `godot-development` · HEAD `e203db5`
 Last published: `godot-alpha.10.9` at `24a808c`
 Version: `godot-alpha.10.9` (published; 11.0 bumps on its first release)
-Current milestone: **11.0 — The First Fifteen Minutes (ready to begin)**
+Current milestone: **11.0 — The First Fifteen Minutes (in progress)**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -141,6 +141,10 @@ assuming success.
 | 5 Dec 2026 | Corrected release run `47482547824` | **SUCCESS**; tag `godot-alpha.10.9` at `24a808c`; 62 assets verified, Windows zip 116.4 MB, checksums present |
 | 5 Dec 2026 | Follow-up CI run `47484288073` on `15ccd71` | **SUCCESS**; windows-preview ran all 31 suite gates plus the cinematic and campaign checks; no publish (no `[release]`) |
 | 5 Dec 2026 | Final release audit | **FOUND** the Windows job was missing `arrival_view`/`storage_recovery` and the record said 49 captures (actual 54); both fixed and the follow-up CI run is green |
+| 5 Dec 2026 | 11.0 First Spark slice (`e203db5`) | **IMPLEMENTED** — sapling at `(-6.5, 24.5)`, star at 3.55 m, hint radius 6.5 m; saved discovery + sanitizer whitelist; 152 baked clips |
+| 5 Dec 2026 | `opening_smoke` after the First Spark | **PASS — 31 checks, 0 failures**, including look-up height, pre-gate position, hint, collect, unchanged sunbeam path and reload |
+| 5 Dec 2026 | Full suite after the First Spark (`build/qa/alpha11.0-a`) | **PASS — 31 scripts, 0 failures** |
+| 5 Dec 2026 | Native First Spark capture (`build/qa/first-spark3/`) | **CAPTURED** — star reads inside the sapling, payoff caption inspected; no human playtest |
 | 5 Dec 2026 | Independent audit #1 | **FOUND** the carry overlap, the step-back reset and the *blaster* wording; all three fixed and covered by assertions |
 | 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
 | 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
@@ -162,11 +166,12 @@ release candidate (the preparation log has 206 passing assertions).
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 150 current Kokoro clips (the manifest) as shipped assets; the
+- **Voice:** 152 current Kokoro clips (the manifest) as shipped assets; the
   `.ogg` files on disk include superseded content-addressed bakes. A changed
   line is a new clip; a missing clip falls back to a chirp, never to TTS.
-- **Tests:** 31 headless scripts in the suite, including `adventure_smoke`,
-  `lesson_budget`, `physical_lessons`, `qa_complete_campaign` (103 checks in
+- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (31
+  checks, including the First Spark), `adventure_smoke`, `lesson_budget`,
+  `physical_lessons`, `qa_complete_campaign` (103 checks in
   `build/qa/alpha10.9-campaign7/`), `finale_smoke` (63 checks),
   `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates.
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
@@ -194,10 +199,10 @@ release candidate (the preparation log has 206 passing assertions).
 
 ## 7. Roadmap position
 
-**Now:** 11.0 is ready to begin; the first slice is one pre-gate discovery near
-the Meadow spawn, one spoken hint and one reason to look up. **Next three:**
-11.0 The First Fifteen Minutes → 11.1 Every Island Has an Hour → 11.2 Secrets
-Worth Telling.
+**Now:** 11.0 is in progress; the First Spark pre-gate discovery is shipped and
+green. **Next:** the timed fresh-save route to the Grove gate, then the post-Cove
+QA state cleanup. **Next milestones:** 11.1 Every Island Has an Hour → 11.2
+Secrets Worth Telling.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -221,7 +226,7 @@ Take the first item that is not done. Keep this list short and concrete.
 
 1. ~~Publish 10.9.~~ **DONE** — tag `godot-alpha.10.9` at `24a808c`, release
    run `47482547824`, 62 assets verified. Start at item 2.
-2. **11.0 / W2 — the first fifteen minutes. START HERE; the milestone is ready.** A cold open that establishes the
+2. **11.0 / W2 — the first fifteen minutes. START HERE; the First Spark slice is done.** A cold open that establishes the
    tree, Honey's scheme and one discovery before the first gate; no reading
    required. Measure a fresh-save route, capture it, and keep every existing
    progression order. Start with the smallest version that makes the first two

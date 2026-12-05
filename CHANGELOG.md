@@ -14,7 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
-_No unreleased changes yet._
+- A tiny star is caught in a little sapling on the way to the first sunbeam. Honey points it out, you zap it free, and it sneezes up to the Star Tree. It is saved as a discovery and never blocks the sunbeam path.
+
 
 ## Godot Alpha 10.9 — 5 December 2026
 
