@@ -215,7 +215,7 @@ assuming success.
 | 5 Dec 2026 | Full release gate on `fea35f6` (`build/qa/alpha11.2-release-final/`) | **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 103/0 campaign in 449 s**, 502 turn / 49 pitch injections; exit 0 |
 | 5 Dec 2026 | Native three-find capture on `fea35f6` (`build/qa/alpha11.2-secrets-capture2/`) | **PASS — 34 checks, 0 failures, 46 s**; Sun Teacup, Moon Kettle and Between Bell each walked into, captioned, removed from world and camera, and kept across a reload; five stills inspected |
 | 5 Dec 2026 | `island_hours_smoke` after the bell art change | **PASS — 110 checks, 0 failures** |
-| 5 Dec 2026 | Alpha 11.2 cycle duration | **31 min** from 09:05:04 to the release-records commit; the 85-minute checkpoint was not reached and no audit pass ran |
+| 5 Dec 2026 | Alpha 11.2 cycle duration | **25 min 33 s** from 09:05:04 to the 09:30:37 release-records commit; the 85-minute checkpoint was not reached and no audit pass ran |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 
 Prior-turn evidence that may be trusted but not re-verified today:

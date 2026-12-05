@@ -80,7 +80,7 @@ evidence, not a human visual review or a child playtest.
 
 ## Cycle and limits
 
-- This release cycle ran **31 minutes** (09:05:04 start through the
+- This release cycle ran **25 min 33 s** (09:05:04 start through the 09:30:37
   release-records commit), well inside the 120-minute cap and before the
   85-minute checkpoint. No multi-agent audit ran; the gate was re-run on the
   final tree.
