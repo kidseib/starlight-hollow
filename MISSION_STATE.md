@@ -2,7 +2,7 @@
 
 **Status: IN PROGRESS — Alpha 11.3's first slice is tagged `godot-alpha.11.3` (tag object `df94d11`) at `00a640e`; its second slice ships on `godot-development` at code `d6a7fa9`.** Tallybrook Falls now has an authored 11-mesh mill wheel behind the counting-wheel stand and a dusk/night **Last Drop** at its foot. The full gate passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 103 campaign checks / 0 failures in 562 s**, with the campaign itself at **354 s** and **504 turn / 49 pitch injections** (`godot/build/qa/alpha11.3-wheel-gate2/`). A native capture framed the wheel broken, repaired and turning by day and night, proved the rotor turns about its axle and stills under reduced motion, then walked into the Last Drop — **27 checks / 0 failures in 52 s** (`godot/build/qa/alpha11.3-wheel7/`), captioned and removed; a real island rebuild proved it does not respawn or pay twice, and the ledger stayed at 20. `island_hours` is **139/139** and the voice set is **167** clips. No new tag; `godot-alpha.11.3` still points at the first slice. Human listening, child-paced play, controller, touch and human visual review remain open.**
 Updated: 5 December 2026 · Branch `godot-development` · Code `d6a7fa9`
-Records: the new records commit after `d6a7fa9` (the delivery message names it).
+Records: `6a5429` (records commit; the cycle-pin correction follows it).
 Last published tag: `godot-alpha.11.3` at `00a640e` (first slice); no tag moved
 Version: `godot-alpha.11.3` (first slice tagged; branch has the second slice)
 Current milestone: **11.3 — Faces and Places (in progress; two slices shipped); 11.4 follows**
@@ -226,7 +226,7 @@ assuming success.
 | 5 Dec 2026 | `island_hours_smoke` on the second-slice tree (`alpha11.3-wheel-gate2/island_hours.log`) | **PASS — 139 checks, 0 failures** (122 + authored-model, 11-mesh measure, six collision bodies, axle-centred turning, reduced-motion hold, dusk/night window, clip, hiding, walk-in, removal, reload, ledger) |
 | 5 Dec 2026 | Native `qa_falls_wheel_capture` (`godot/build/qa/alpha11.3-wheel7/`) | **PASS — 27 checks, 0 failures, 52 s**; broken/repaired/turning, clean day/night wheel stills, discoverable Last Drop walked into through proximity, caption, real island rebuild with no respawn/double pay, Codex at `1 / 20`, save reload; stills inspected, not a human review |
 | 5 Dec 2026 | Full gate on the second-slice tree (`godot/build/qa/alpha11.3-wheel-gate2/`) | **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 103/0 campaign**, suite portion 187 s, campaign 354 s, 562 s from first suite log to campaign exit, 504 turn / 49 pitch injections; exit 0. Code is `d6a7fa9` (only records/docs changed after the run) |
-| 5 Dec 2026 | Alpha 11.3 second-slice cycle duration | **65 min** from 10:50:36 to the new records commit; no new tag was created |
+| 5 Dec 2026 | Alpha 11.3 second-slice cycle duration | **61 min 13 s** from 10:50:36 to records commit `6a54290`; no new tag was created |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps; not claimed as verified |
 
 Prior-turn evidence that may be trusted but not re-verified today:
