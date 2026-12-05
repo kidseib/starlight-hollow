@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.0 The First Fifteen Minutes — implementation complete in the tree; **not released**
-**Code checkpoints:** `e203db5` (First Spark), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge), `1d31013` (cold open, cinematic captions, post-Cove route fix, full capture scenario), `9dcbf93` (cold-open timing and clip-fit assertion)
+**Code checkpoints:** `e203db5` (First Spark), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge), `1d31013` (cold open, cinematic captions, post-Cove route fix, full capture scenario), `9dcbf93` (cold-open timing and first clip-fit assertion), `2d3748a` (per-line fit/non-overlap assertion and the 8.6 s model default)
 **Published:** `godot-alpha.10.9` at `24a808c` remains the only published tag. 11.0 has no tag, no release notes and no publication.
 
 ## Why this slice
@@ -52,9 +52,11 @@ production and the headless `meadow._enter()` calls the same model before
 - Both lines are Kokoro clips (`af_sky`, speed 1.05) in the manifest, now
   **154 current clips**. The bake was incremental: 2 baked, 152 cached.
 - The beat is 8.6 s long. The second line starts at 4.8 s and its clip is
-  3.075 s, so the old 7.0 s duration cut “Manners later.” The new headless
-  assertion checks the last line's absolute start plus clip length against the
-  beat end; it fails on 7.0 s (46 pass / 1 failure) and passes at 47/47.
+  3.075 s, so the old 7.0 s duration cut “Manners later.” The headless
+  assertion now checks every line's absolute start plus clip length against the
+  beat end and checks that consecutive lines do not overlap; it fails on 7.0 s
+  (48 pass / 1 failure) and passes at 49/49. `ColdOpen`'s own default duration is
+  8.6 s too, so omitted content cannot silently restore the 7.2 s cut.
 - The HUD previously hid captions whenever the explorer was inactive, so the
   three cinematic lines and the cold-open lines were spoken but invisible. A
   `force_captions` flag keeps the caption card readable while the cinematic owns
@@ -122,19 +124,19 @@ reason. The final native rerun is recorded below.
 
 ## Verification
 
-- `opening_smoke`: **47 checks, 0 failures**. Includes the cold-open fired state,
-  exact line ids, snore/leaf cues, both shipped recordings, the clip-fit
-  assertion, the malformed and out-of-order guards, the First Spark, the
+- `opening_smoke`: **49 checks, 0 failures**. Includes the cold-open fired state,
+  exact line ids, snore/leaf cues, every shipped recording, every line fitting
+  and non-overlap, the malformed and out-of-order guards, the First Spark, the
   stale-line purge and reload.
 - Vacuity proof: with `_play_cold_open_headless()` temporarily disabled, the
-  three cold-open state assertions fail (41 pass / 3 failures at that point);
-  with the old 7.0 s duration, the clip-fit assertion fails **46/1, exit 1**.
+  three cold-open state assertions fail (**46 pass / 3 failures, exit 1**); with
+  the old 7.0 s duration, the all-line fit assertion fails **48/1, exit 1**.
   The independent malformed/out-of-order guards pass in both runs. Restored,
-  the test is 47/0.
+  the test is 49/0.
 - `cinematic_smoke`: **13 checks, 0 failures**, including the cold-open beat,
   both lines and the caption override.
-- Full headless suite (`build/qa/alpha11.0-final2`): **31 scripts, 0 failures**,
-  including `opening` at 47/47. `quest_campaign` 207/0 is the separate quest
+- Full headless suite (`build/qa/alpha11.0-final3`): **31 scripts, 0 failures**,
+  including `opening` at 49/49. `quest_campaign` 207/0 is the separate quest
   campaign smoke.
 - Continuous native opening capture
   (`build/qa/first-fifteen-full-final4/`): **25 checks, 0 failures, 76 s**.
@@ -155,8 +157,11 @@ reason. The final native rerun is recorded below.
   3/3 sunbeams, open gate.
 - Voice: **154/154** available; `--check` clean. The two cold-open clips are
   2.975 s and 3.075 s.
-- No 11.0 Windows export or packaged smoke has been run. The existing packaged
-  build is still `godot-alpha.10.9` from the previous milestone.
+- Current-tree Windows export `build/windows-alpha11.0-current`: **PASS —
+  192,614,392 bytes**, version `godot-alpha.10.9`; packaged smoke exit 0, 116.3
+  FPS mean / 8.33 ms p95, 628 mean draw calls. This proves the current tree
+  boots and runs on the packaged surface, but it is not an 11.0 release
+  artifact and created no tag.
 - Visual inspection: the final opening frames were inspected at 900×473 on the
   development GPU. This is not a child, controller, touch, listening or
   hardware playtest.
@@ -165,7 +170,8 @@ reason. The final native rerun is recorded below.
 
 11.0 is implementation-complete and **not released**. The open evidence is
 human/child (listening to the two cold-open lines, a child-paced first fifteen,
-and controller/touch play of the spark and cold open) plus the absent 11.0
-Windows export and packaged smoke. The next milestone is 11.1 Every Island Has
-an Hour, followed by 11.2 Secrets Worth Telling. Any 11.0 release decision is a
-separate owner-facing step; no tag was created here.
+and controller/touch play of the spark and cold open). A current-tree Windows
+export and packaged smoke pass, but the artifact remains versioned 10.9; no 11.0
+release artifact or tag was created. The next milestone is 11.1 Every Island
+Has an Hour, followed by 11.2 Secrets Worth Telling. Any 11.0 release decision
+is a separate owner-facing step; no tag was created here.

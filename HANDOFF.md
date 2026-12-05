@@ -4,18 +4,18 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.0 implementation complete (5 December 2026, code `9dcbf93`;
+> **Alpha 11.0 implementation complete (5 December 2026, code `2d3748a`;
 > records checkpoint on top; NOT RELEASED).** The cold open now plays before
 > the first control: Honey says “Ahem… Tree? Did you just snore at me?”, the
 > Star Tree shows `z z z`, a bright leaf falls, and she finishes “Right.
 > Sunbeams first. Manners later.” The cinematic and the cold open are captioned
 > while the explorer is inactive. Two new Kokoro clips bring the manifest to
-> **154**. `opening_smoke` is **47/0**; with the headless hook temporarily
-> disabled the three cold-open state assertions fail (41 pass / 3 failures at
-> that point), and with the old 7.0 s duration the new clip-fit assertion fails
-> **46/1**, so the test is not vacuous. The `cinematic_smoke` is **13/13** and
+> **154**. `opening_smoke` is **49/0**; with the headless hook temporarily
+> disabled the three cold-open state assertions fail (**46 pass / 3 failures**,
+> exit 1), and with the old 7.0 s duration the all-line fit assertion fails
+> **48/1**, so the test is not vacuous. The `cinematic_smoke` is **13/13** and
 > asserts the caption override. The full headless suite in
-> `build/qa/alpha11.0-final2/` is **31 scripts, 0 failures**.
+> `build/qa/alpha11.0-final3/` is **31 scripts, 0 failures**.
 >
 > The post-Cove workaround was masking a **route**, not a Cove state leak. With
 > the old workaround removed, the arrival is clean (`active=true`, no modal/
@@ -31,12 +31,15 @@ session left.
 > `godot/build/qa/first-fifteen-full-final4/`: **25 checks, 0 failures, 76 s**,
 > with the 19-check route at **33 s**, the cold-open captions and snore, the First
 > Spark and the open gate. `godot-alpha.10.9` at `24a808c` is still the only
-> published tag; **11.0 is not released**. No 11.0 Windows export or packaged
-> smoke has been run. Next: 11.1's per-island hour, after the release decision.
+> published tag; **11.0 is not released**. A current-tree Windows export and
+> packaged smoke pass (`build/windows-alpha11.0-current`, 192,614,392 bytes,
+> 116.3 FPS mean / 8.33 ms p95), but the artifact is still versioned 10.9; it is
+> not an 11.0 release. Next: 11.1's per-island hour, after the release decision.
 > Human listening, child pacing, controller and touch remain open evidence gaps.
 >
-> **Recovery checkpoint (5 December 2026).** HEAD `15ccd71`, tree clean. The
-> follow-up Windows CI run `47484288073` is green across all 31 suite gates plus
+> **Historical recovery checkpoint (5 December 2026).** HEAD `15ccd71` at that
+> time; it is superseded by the checkpoint above. The follow-up Windows CI run
+> `47484288073` is green across all 31 suite gates plus
 > the cinematic and campaign checks. `godot-alpha.10.9` remains the published
 > tag at `24a808c`.
 >
