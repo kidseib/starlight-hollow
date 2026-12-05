@@ -23,7 +23,7 @@ first control (snoring tree, falling leaf, “sunbeams first, manners later”),
 the post-Cove QA route follows the real Meadow path instead of reloading the
 island. A continuous native capture is `godot/build/qa/first-fifteen-full-final4/`:
 **25 checks, 0 failures, 76 s**, with the 19-check route at **33 s**, real aim,
-First Spark and the open gate. Full suite 31/0; `opening_smoke` 49/49;
+First Spark and the open gate. Full suite 31/0; `opening_smoke` 50/50;
 `cinematic_smoke` 13/13. The published build remains `godot-alpha.10.9` at
 `24a808c`. Human/child listening and pacing evidence is still open. The current
 tree has a Windows export and packaged smoke (versioned 10.9) that passes; no
@@ -34,7 +34,7 @@ tree has a Windows export and packaged smoke (versioned 10.9) that passes; no
 | # | Milestone | Defining work | Done when |
 |---|---|---|---|
 | **10.9** | Learning by Doing | Replace the first quiz-shaped lessons with physical verbs; make the lesson-verb budget measurable | Meadow and Grove converted; pick count down; suite, campaign QA, native capture and Windows export green |
-| **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | Complete in tree: cold open, 19/33 s route, 25/0 full capture, 49/0 opening, 31/0 suite; **not published**; human/child evidence open; current-tree export passes under 10.9 |
+| **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | Complete in tree: cold open, 19/33 s route, 25/0 full capture, 50/0 opening, 31/0 suite; **not published**; human/child evidence open; current-tree export passes under 10.9 |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | Five distinct moods captured; draw calls within +10% of baseline; no framerate regression |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | Ten new finds; three return reasons; collection ledger; no dead ends |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | Ten most visible placeholders replaced; sources, hashes and credits recorded; captures |

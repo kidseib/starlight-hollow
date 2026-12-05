@@ -1,7 +1,7 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 11.0 IS COMPLETE IN THE TREE AND VERIFIED BY ITS SCRIPTED GATES; IT IS NOT RELEASED. `godot-alpha.10.9` remains the published tag at `24a808c`. The cold open, the post-Cove QA fix, the 49-check opening, the 31-script suite, the 13-check cinematic and the 25-check full native opening capture (19 route checks, 33 s) are green. A current-tree Windows export and packaged smoke pass; the artifact is still versioned `godot-alpha.10.9`, so it is not an 11.0 release.**
-Updated: 5 December 2026 · Branch `godot-development` · Code HEAD `2d3748a` (records checkpoint on top)
+**Status: ACTIVE — 11.0 IS COMPLETE IN THE TREE AND VERIFIED BY ITS SCRIPTED GATES; IT IS NOT RELEASED. `godot-alpha.10.9` remains the published tag at `24a808c`. The cold open, the post-Cove QA fix, the 50-check opening, the 31-script suite, the 13-check cinematic and the 25-check full native opening capture (19 route checks, 33 s) are green. A current-tree Windows export and packaged smoke pass; the artifact is still versioned `godot-alpha.10.9`, so it is not an 11.0 release.**
+Updated: 5 December 2026 · Branch `godot-development` · Code HEAD `9147692` (records checkpoint on top)
 Last published: `godot-alpha.10.9` at `24a808c`
 Version: `godot-alpha.10.9` (published; 11.0 has no tag and is not released)
 Current milestone: **11.0 — implementation complete, not published; next 11.1**
@@ -156,11 +156,11 @@ assuming success.
 | 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
 | 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
 | 5 Dec 2026 | Cold-open voice bake | **PASS — 154/154 clips available**; 2 new clips (`opening-cold-open-ahem`, `opening-cold-open-sunbeams`), 152 cached |
-| 5 Dec 2026 | `opening_smoke` cold-open proof | **PASS — 49 checks, 0 failures** with the beat; disabled hook **46 pass / 3 failures, exit 1**; with the old 7.0 s duration the all-line fit assertion fails **48 pass / 1 failure, exit 1**; every line is checked for a shipped clip, fitting before the beat end, and non-overlap |
+| 5 Dec 2026 | `opening_smoke` cold-open proof | **PASS — 50 checks, 0 failures** with the beat; disabled hook **47 pass / 3 failures, exit 1**; with the old 7.0 s duration the all-line fit assertion fails **49 pass / 1 failure, exit 1**; with the old omitted-duration fallback the omitted-duration check fails **49/1**; every line is checked for a shipped clip, fitting before the beat end, and non-overlap |
 | 5 Dec 2026 | `cinematic_smoke` with the cold open and forced captions | **PASS — 13 checks, 0 failures**, including both cold-open lines and captions visible while the explorer is inactive |
-| 5 Dec 2026 | Full headless suite (`build/qa/alpha11.0-final3`) | **PASS — 31 scripts, 0 failures**, including `opening` at 49/49; logs under `godot/build/qa/alpha11.0-final3/` |
+| 5 Dec 2026 | Full headless suite (`build/qa/alpha11.0-final4`) | **PASS — 31 scripts, 0 failures**, including `opening` at 50/50; logs under `godot/build/qa/alpha11.0-final4/` |
 | 5 Dec 2026 | Continuous native opening capture (`build/qa/first-fifteen-full-final4/`) | **PASS — 25 checks, 0 failures, 76 s**; cold-open captions, the “z z z” snore and the complete second line, First Spark and open gate visible; route **19/19, 33 s** with real aim |
-| 5 Dec 2026 | Current-tree Windows export (`build/windows-alpha11.0-current`) | **PASS — 192,614,392 bytes**, version `godot-alpha.10.9`; packaged smoke exit 0, 116.3 FPS mean / 8.33 ms p95, 628 mean draw calls, 129.5 MB video memory. Current-tree build, not an 11.0 release artifact |
+| 5 Dec 2026 | Current-tree Windows export (`build/windows-alpha11.0-current2`) | **PASS — 192,614,408 bytes**, version `godot-alpha.10.9`; packaged smoke exit 0, 116.4 FPS mean / 8.33 ms p95, 629 mean draw calls, 129.5 MB video memory. Current-tree build, not an 11.0 release artifact |
 | 5 Dec 2026 | Post-Cove probe with the old workaround removed | **OBSERVED — active=true, modal=false, book=false, start=false, queue=0, voice=true, travel=false, yaw=-1.23**. The old second Meadow load was a central-spawn teleport; the straight walk from the south-west Cove return crossed the garden and stopped 9.4 m short after 47 dodges. Replaced with path waypoints. |
 | 5 Dec 2026 | Native `qa_complete_campaign` after the post-Cove route fix (`build/qa/post-cove-final/`) | **PASS — 103 checks, 0 failures, 358 s**; clean arrival, both optional discoveries, all five stars, and the real “walks from the meadow arch to the Star Tree” PASS |
 | 5 Dec 2026 | Native `qa_first_fifteen` standalone (`build/qa/first-fifteen-final/`) | **PASS — 19 checks, 0 failures, 32 s route** (53 s total); real keys and mouse aim; First Spark true, 3/3 sunbeams, open gate |
@@ -184,7 +184,7 @@ release candidate (the preparation log has 206 passing assertions).
   dormant. Admiral Pinch, Wick and Honey answer the ending.
 - **Voice:** 154 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s).
 - **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the 8.6 s cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-final4/`.
-- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (49 checks: the cold open, every line's clip and fit, non-overlap, First Spark, malformed/out-of-order guards and the stale-line purge), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `qa_complete_campaign` is a separate native 103/0 gate, not one of the 31; `cinematic_smoke` is 13/13; the native first-fifteen route is 19/19 in 32 s standalone (33 s inside the full opening capture).
+- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (50 checks: the cold open, every line's clip and fit, non-overlap, the omitted-duration fallback, First Spark, malformed/out-of-order guards and the stale-line purge), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `qa_complete_campaign` is a separate native 103/0 gate, not one of the 31; `cinematic_smoke` is 13/13; the native first-fifteen route is 19/19 in 32 s standalone (33 s inside the full opening capture).
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
   ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
   packaged smoke reports **118.0 FPS mean / 8.36 ms p95, 784 mean draw calls,
@@ -244,8 +244,8 @@ Take the first item that is not done. Keep this list short and concrete.
    run `47482547824`, 62 assets verified. Start at item 2.
 2. ~~11.0 / W2 — the first fifteen minutes.~~ **DONE IN TREE, NOT RELEASED.**
    The cold-open beat, post-Cove route fix and full native opening capture are
-   in `1d31013` with the timing/assertion fixes in `9dcbf93` and `2d3748a`;
-   `opening_smoke` 49/0, full suite 31/0, cinematic 13/0, native
+   in `1d31013` with the timing/assertion/fallback fixes in `9dcbf93`,
+   `2d3748a` and `9147692`; `opening_smoke` 50/0, full suite 31/0, cinematic 13/0, native
    opening capture 25/0 with the 19/19 route in 33 s. Published tag remains
    `godot-alpha.10.9` at `24a808c`; no 11.0 release exists. The current-tree
    Windows export and packaged smoke pass, but the artifact is versioned 10.9.
