@@ -28,20 +28,30 @@ func _run() -> void:
 	var intro: Array = game.opening.intro_line()
 	_check(not intro.is_empty() and game.catalog.clip(intro[0]) != null, "The opening line has a shipped recording")
 
-	_check(is_instance_valid(game.opening.spark), "A tiny star waits in the sapling before the first gate")
+	_check(is_instance_valid(game.opening.spark), "A little spark waits in the sapling before the first gate")
 	if is_instance_valid(game.opening.spark):
 		_check(game.opening.spark.global_position.y > game.explorer.global_position.y + 2.0, "The first find sits above eye level")
 		_check(not game.progress.opening_ready() and not game.progress.island_unlocked("grove"), "The spark is before the first gate")
 		var spark_found: Array = game.catalog.zones["meadow"].opening.spark.found
 		var spark_hint: Array = game.opening.spark_hint_line()
+		var spark: Node3D = game.opening.spark
 		_check(not spark_found.is_empty() and game.catalog.clip(spark_found[0]) != null, "The spark's payoff has a shipped recording")
 		_check(not spark_hint.is_empty() and game.catalog.clip(spark_hint[0]) != null, "The spark's hint has a shipped recording")
+		_check(game.opening.spark_sapling.get_node_or_null("TrunkBody") != null, "The sapling is solid")
+		NarrationLog.events.clear()
 		explorer.position = game.opening.spark_sapling.global_position + Vector3(0, 0.2, 2.2)
 		game.opening.tick(0.1)
 		_check(game.opening.spark_hinted, "Walking near the sapling earns a spoken hint")
+		var hint_reached: bool = game.line_queue.has(spark_hint)
+		for event in NarrationLog.events:
+			if str(event.get("id", "")) == str(spark_hint[0]):
+				hint_reached = true
+		_check(hint_reached, "The hint is queued or spoken, not dropped")
+		var base_y := spark.global_position.y
 		game.opening.spark_target.zap()
-		await _frames(4)
-		_check(game.progress.discoveries.has("meadow-first-spark"), "Zapping the stuck star frees it")
+		await _frames(20)
+		_check(is_instance_valid(spark) and spark.global_position.y > base_y + 0.15, "The freed spark flies upward")
+		_check(game.progress.discoveries.has("meadow-first-spark"), "Zapping the stuck spark frees it")
 		_check(game.progress.sunbeam_count() == 0, "The first find leaves the sunbeam path intact")
 
 	_check(game.opening.tangles.size() == 3, "Mossy Puff is held by three sleepy vines")
@@ -90,7 +100,7 @@ func _run() -> void:
 
 	var saved := AdventureSave.new(game.catalog, base)
 	_check(saved.sunbeam_count() == 3 and saved.opening_ready(), "Sunbeam progress survives a reload")
-	_check(saved.discoveries.has("meadow-first-spark"), "The first star survives a reload")
+	_check(saved.discoveries.has("meadow-first-spark"), "The first spark survives a reload")
 
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])

@@ -236,13 +236,7 @@ func _ready() -> void:
 	opening.rescue_hint.connect(func() -> void: _record(catalog.lines.whisk))
 	opening.rescue_cleared.connect(_on_rescue_cleared)
 	opening.spark_hint.connect(func() -> void:
-		var line: Array = catalog.zones["meadow"].opening.spark.get("hint", [])
-		if line.is_empty():
-			return
-		if voice.playing:
-			queued_recording = line
-		else:
-			_record(line)
+		_queue_or_record(catalog.zones["meadow"].opening.spark.get("hint", []))
 	)
 	add_child(opening)
 	meadow_extras.append(opening)
@@ -453,10 +447,7 @@ func _opening_found(_id: String, line: Array) -> void:
 	if is_instance_valid(opening):
 		navigation = opening.current_position()
 		guide_time = 7.0
-	if voice.playing and not line.is_empty():
-		queued_recording = line
-	else:
-		_record(line)
+	_queue_or_record(line)
 	_refresh_status()
 
 
@@ -1671,6 +1662,17 @@ func _story_intro() -> bool:
 func _queue_line(line: Array) -> void:
 	if not line.is_empty():
 		line_queue.append(line)
+
+
+## Fifo for opening clues: a sunbeam or spark line must wait its turn, not
+## overwrite another line that is already waiting.
+func _queue_or_record(line: Array) -> void:
+	if line.is_empty():
+		return
+	if voice.playing:
+		line_queue.append(line)
+	else:
+		_record(line)
 
 
 func _on_lantern_lit(_id: String) -> void:

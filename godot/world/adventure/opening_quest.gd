@@ -24,6 +24,7 @@ var spark: Node3D
 var spark_target: ZapTarget
 var spark_data: Dictionary = {}
 var spark_hinted := false
+var spark_released := false
 var tangles: Array[Node3D] = []
 var rescue_ready := false
 var rescue_warned := false
@@ -264,6 +265,18 @@ func _build_spark() -> void:
 	var young := Scenery.material(Color("#a9cd7c"), 0.04)
 	var trunk := Scenery.column(spark_sapling, 0.10, 3.2, Vector3(0, 1.6, 0), bark, 7)
 	trunk.rotation_degrees.z = 5.0
+	var body := StaticBody3D.new()
+	body.name = "TrunkBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var collider := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.20
+	shape.height = 3.2
+	collider.shape = shape
+	collider.position.y = 1.6
+	body.add_child(collider)
+	spark_sapling.add_child(body)
 	var branch := Scenery.column(spark_sapling, 0.055, 1.2, Vector3(0.32, 2.72, 0.08), bark, 6)
 	branch.rotation_degrees.z = -48.0
 	branch.rotation_degrees.y = 24.0
@@ -326,6 +339,8 @@ func _build_spark() -> void:
 
 
 func _tick_spark(delta: float) -> void:
+	if spark_released:
+		return
 	if is_instance_valid(spark):
 		spark.rotation.y += delta * 1.2
 		var base: Vector3 = spark.get_meta("base", spark.position)
@@ -352,6 +367,7 @@ func _collect_spark() -> void:
 	if is_instance_valid(sound):
 		sound.effect("coin")
 	var at := spark.global_position if is_instance_valid(spark) else spark_sapling.global_position + Vector3.UP * 4.2
+	spark_released = true
 	_burst(at)
 	if is_instance_valid(spark_target):
 		spark_target.queue_free()
