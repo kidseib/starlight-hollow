@@ -12,7 +12,9 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased
+## Godot Alpha 11.2 — 5 December 2026
+
+**Secrets Worth Telling.** Tag `godot-alpha.11.2`.
 
 - The Meadow's night-only **Moon Kettle** now has a daylight neighbour: the **Sun Teacup** appears at dawn and green noon. They take turns being warm.
 - Letterleaf Grove has a **Between Bell** that only rings at dawn and dusk, when the day is changing its mind.

@@ -969,6 +969,22 @@ func _add_discovery(spec: Dictionary) -> void:
 			var cup_loop := Scenery.place(treasure, cup_handle, Vector3(0.22, 0.02, 0), shiny)
 			cup_loop.rotation.y = PI / 2
 			Scenery.orb(treasure, 0.035, Vector3(0.05, 0.30, 0), Scenery.material(Color("#f6ffe9"), 0.5))
+		"bell":
+			# A flared skirt, a crown loop and a clapper. The shared "chime"
+			# column read as a painted post at this size, which is wrong for a
+			# find whose whole joke is that it rings.
+			var bell_mesh := CylinderMesh.new()
+			bell_mesh.top_radius = 0.13
+			bell_mesh.bottom_radius = 0.31
+			bell_mesh.height = 0.46
+			bell_mesh.radial_segments = 18
+			Scenery.place(treasure, bell_mesh, Vector3(0, 0.02, 0), shiny)
+			var crown := TorusMesh.new()
+			crown.inner_radius = 0.055
+			crown.outer_radius = 0.092
+			var crown_loop := Scenery.place(treasure, crown, Vector3(0, 0.29, 0), shiny)
+			crown_loop.rotation.x = PI / 2
+			Scenery.orb(treasure, 0.045, Vector3(0, -0.22, 0), Scenery.material(Color("#6b452c"), 0.65))
 		"kettle":
 			var body := Scenery.orb(treasure, 0.35, Vector3.ZERO, shiny)
 			body.scale = Vector3(1.0, 0.78, 1.0)
