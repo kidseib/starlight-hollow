@@ -4,12 +4,12 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.1 campaign-green, not released (5 December 2026, code `0da9c25`,
+> **Alpha 11.1 campaign-green, not released (5 December 2026, code `4d9a4e5`,
 > following `3f0c65a`).** Every island has an authored hour and a findable
 > hourglass that cycles `dawn → green-noon → mist → golden → dusk → low-tide →
 > night` on a real zap and saves the child's choice. Each hour moves the sky,
 > sun, fog, stars, fireflies and lamps together; native `qa_hours` is **30
-> checks, 0 failures, 67 s**. The final headless suite is **32 scripts, 0
+> checks, 0 failures, 74 s**. The final headless suite is **32 scripts, 0
 > failures**, with `opening` **53/53**, `island_hours` **74/74** (the new
 > hint-queue assertion passes) and progression **23/23**; `cinematic_smoke` is
 > 17/17. `OpeningTimeline` owns the cinematic/cold-open schedule, and
@@ -18,8 +18,8 @@ session left.
 > **`godot-alpha.11.1`**, **117.2/117.5 FPS mean / 8.53/8.51 ms mean / 8.33 ms
 > median and p95**, **741/742 mean, 958 max draw calls** (814 is +10% over the
 > 10.8 baseline), and 129.6 MB video memory. The native full campaign on the
-> final code is **PASS — 103 checks, 0 failures, 400 s**
-> (`godot/build/qa/alpha11.1-campaign14/`). The measured mechanism behind the
+> final code is **PASS — 103 checks, 0 failures, 392 s**
+> (`godot/build/qa/alpha11.1-gate-final/`). The measured mechanism behind the
 > variable stops is the native-window look state (visible mouse, ignored
 > yaw/pitch), not a fixed collider; the QA harness now falls back
 > deterministically when the mouse is not captured. The five historical points

@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.1 Every Island Has an Hour — **in progress**
-**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (removes the no-op passable layer; explicit body/ray split and a hint-signal test), `0da9c25` (final campaign-green code: deterministic QA yaw/pitch fallback, hint-queue assertion, and one-owner hour validity across save, island and tests)
+**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (removes the no-op passable layer; explicit body/ray split and a hint-signal test), `4d9a4e5` (final campaign-green code: deterministic QA yaw/pitch fallback, hint-queue assertion, and one-owner hour validity across save, island and tests)
 **Version:** `godot-alpha.11.1`
 **Published:** **not released and not tagged.** Existing tags were not moved; `godot-alpha.11.0` remains at `c4a263e`.
 
@@ -115,15 +115,16 @@ were rewritten to read correctly on every island, and the bake was incremental:
 - `progression_smoke`: **23 checks, 0 failures**, including unknown hour keys
   discarded on load, an old save's authored default, and `set_hour()` rejecting
   an invented hour.
-- Final headless suite (`build/qa/alpha11.1-suite-final6`, code `0da9c25`):
+- Final headless suite (`build/qa/alpha11.1-suite-final6`, code `4d9a4e5`):
   **32 scripts, 0 failures**, including `opening` 53/53, `island_hours`
   **74/74** (the new hint-queue assertion passes) and `progression` 23/23;
   `voice_library` reports **767 files, 578 referenced ids, shortest 1.15 s**.
 - Native `qa_hours` (`build/qa/hours-111-final2`): **30 checks, 0 failures,
   89 s**; final rerun after removing the no-op passable layer
-  (`build/qa/hours-111-final4`): **30 checks, 0 failures, 67 s**. It travels
-  every island, checks its authored hour and cycles all seven hours on Meadow
-  with real zaps.
+  (`build/qa/hours-111-final4`): **30 checks, 0 failures, 67 s**. A current-code
+  rerun on `4d9a4e5` is **30 checks, 0 failures, 74 s**. It travels every
+  island, checks its authored hour and cycles all seven hours on Meadow with
+  real zaps.
 - Native captures inspected at 700×368: Meadow dawn, Grove green noon, Falls
   mist, Peaks golden, Words dusk, Cove low tide, Hollow/cycle night. The
   hourglass reads as a glass with amber sand, the three lamps are visible, and
@@ -139,7 +140,7 @@ were rewritten to read correctly on every island, and the bake was incremental:
   740 mean draw calls; +10% is 814, so 741–742 is inside the envelope. Median
   frame time is 8.33 ms in both runs.
 - Native `qa_complete_campaign` on the final code: **PASS — 103 checks, 0
-  failures, 400 s** (`build/qa/alpha11.1-campaign14/`). It opens the campaign,
+  failures, 392 s** (`build/qa/alpha11.1-gate-final/`). It opens the campaign,
   walks all arches, solves every chapter, finds both optional discoveries,
   reloads every completion and finishes through the postgame lantern.
 - Campaign history: the five pre-fix runs failed at the Words arch (**70/1,
@@ -179,7 +180,7 @@ player's look would produce only while the mouse is not captured, and the same
 for pitch, counting both fallbacks. A forced-unfocused run exercised them
 (`TURN_FALLBACKS=123`, `PITCH_FALLBACKS=32`); its opening passed, and only the
 optional Ferny nook chain still missed. The normal final campaign passed
-**103/0 in 400 s**. The direct measurement establishes the mechanism; the five
+**103/0 in 392 s**. The direct measurement establishes the mechanism; the five
 historical points were not separately re-instrumented. The forced mode is a
 diagnostic, not a replacement gate.
 
