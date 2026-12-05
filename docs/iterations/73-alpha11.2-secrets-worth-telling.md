@@ -59,7 +59,7 @@ and the two Hollow secrets were not on that shelf, so the page could read
 
 | Check | Result |
 |---|---|
-| `island_hours_smoke` on `d42baf7` | **103 checks, 0 failures** |
+| `island_hours_smoke` on the post-tag tree | **110 checks, 0 failures** |
 | Full headless suite (`godot/build/qa/alpha11.2-slice/`) | **32 scripts, 0 failures**, exit 0 |
 | Native `qa_kettle_capture` (`godot/build/qa/kettle-1122b/`) | **20 checks, 0 failures, 27 s** |
 | Voice bake | **165/165 lines available**; 2 new clips |

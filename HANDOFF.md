@@ -59,7 +59,7 @@ session left.
 > the **Sun Teacup** (dawn and green noon) as the kettle's daytime counterpart,
 > the **Between Bell** in the Grove (dawn and dusk), shared `HourRules` windows
 > for one or many hours, and a Codex ledger that counts all **18** treasures
-> with the **13** shelf keepsakes separate. Evidence is `island_hours` **103/0**,
+> with the **13** shelf keepsakes separate. Evidence is `island_hours` **110/0**,
 > suite **32/0**, native capture **20/0 in 27 s** with both finds walked into,
 > captioned, removed and reloaded (`godot/build/qa/kettle-1122b/`); the stills
 > were inspected. The tree now has **165** voice lines. Neither commit is

@@ -14,7 +14,7 @@ The release records commit is `138eaf8`; the final pointer `ea18357` is docs-onl
 and was not regated. `godot-alpha.11.0` remains at `c4a263e` and was not moved.
 The post-tag tree is **`a69fc3a`** (hardening; suite 32/0, campaign 103/0 in
 381 s) and **`d42baf7`** (11.2 hour-window finds and the corrected Codex
-ledger; suite 32/0, `island_hours` 103/103, native two-find capture 20/0 in
+ledger; suite 32/0, `island_hours` 110/110, native two-find capture 20/0 in
 27 s). Both are on the branch and **not in the tag or package**.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
@@ -48,9 +48,10 @@ is gone. The tagged package is **192,954,392 bytes**; two smoke runs report
 **`godot-alpha.11.1` at 116.4/116.7 FPS mean / 8.33 ms median / 8.34/8.33 ms
 p95 / 634 mean draw calls / 129.7 MB video memory**. `det == 0` is fixed at its
 real source: a Grove letter tween now ends at `0.01`, not zero, and the raycast
-and creature inverses are guarded. **Alpha 11.2 is open with its first playable
-slice in the same tag:** the night-only **Moon Kettle** in the Meadow, with a
-custom prop, baked line and six automated checks. Human/child listening,
+and creature inverses are guarded. **Alpha 11.2 is open with two playable
+slices:** the night-only **Moon Kettle** and its daylight **Sun Teacup** in the
+Meadow, plus the Grove's **Between Bell**, shared hour windows and the corrected
+Codex ledger (post-tag `d42baf7`; `island_hours` **110/110**). Human/child listening,
 child-paced play, controller, touch and a human visual review remain open
 evidence.
 
@@ -61,7 +62,7 @@ evidence.
 | **10.9** | Learning by Doing | Replace the first quiz-shaped lessons with physical verbs; make the lesson-verb budget measurable | Meadow and Grove converted; pick count down; suite, campaign QA, native capture and Windows export green |
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
-| **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **First playable slice done in `f7dbaf1`:** night-only Moon Kettle with custom art, baked line and six checks. Remaining: more finds, three return reasons, collection ledger; no dead ends |
+| **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Two slices done:** Moon Kettle (in `f7dbaf1`) plus the Sun Teacup, Between Bell, hour windows and the Codex ledger (`d42baf7`, post-tag). `island_hours` 110/110. Remaining: three return reasons per island, more finds; no dead ends |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | Ten most visible placeholders replaced; sources, hashes and credits recorded; captures |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
@@ -80,7 +81,7 @@ evidence.
 |---|---|---|---|
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
 | W2 | First 15 minutes | 2 — 11.0 | Released as `godot-alpha.11.0` at `c4a263e`: First Spark, cold-open beat, post-Cove path fix, 25/0 full capture, 103/0 release campaign and versioned export |
-| W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | First slice done: night-only Moon Kettle in `f7dbaf1`; next a second layer of curiosity finds, then three postgame returns and the ledger |
+| W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | Two slices done: Moon Kettle in `f7dbaf1`, then Sun Teacup/Between Bell with hour windows and the Codex ledger in post-tag `d42baf7`; next three postgame return reasons per island |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Released in `godot-alpha.11.1` at `f7dbaf1`:** seven island hours, hourglasses, stars/fireflies/fog/lamps, saved choices, 32/0 suite and 103/0 release campaign |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |
 | W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | Give Honey a running scheme and the others opinions; stage two hauntings |
