@@ -1,10 +1,33 @@
 # Iteration 72 — Alpha 11.1: every island has an hour
 
 **Date:** 5 December 2026
-**Milestone:** 11.1 Every Island Has an Hour — **in progress**
-**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (removes the no-op passable layer; explicit body/ray split and a hint-signal test), `4d9a4e5` (final campaign-green code: deterministic QA yaw/pitch fallback, hint-queue assertion, and one-owner hour validity across save, island and tests)
+**Milestone:** 11.1 Every Island Has an Hour — **released**; 11.2 Secrets Worth Telling — first slice
+**Code checkpoints:** `3f0c65a` (seven-hour island ring, opening timeline, private caption hold), `0220650` (one owner for the island default hour), `b1986dd` (explicit body/ray split and a hint-signal test), `4d9a4e5` (pre-tag campaign-green code), `73b3276` (Moon Kettle, guarded look chain, raycast guards), `245eb8d` (zero-scale tween and singular-basis fix), `f7dbaf1` (**tagged release code**: forced-unfocused look through the real input chain)
 **Version:** `godot-alpha.11.1`
-**Published:** **not released and not tagged.** Existing tags were not moved; `godot-alpha.11.0` remains at `c4a263e`.
+**Published:** **released as annotated tag `godot-alpha.11.1` (tag object `4664f41`) at `f7dbaf1`.** The release gate passed SUITE PASSED + CAMPAIGN PASSED, **32/0 suite and 103/0 campaign in 382 s** (`godot/build/qa/alpha11.1-release-gate/`). `godot-alpha.11.0` remains at `c4a263e`; no existing tag was moved.
+
+## Release evidence (tagged `f7dbaf1`)
+
+- Full headless suite: **32 scripts, 0 failures**; `opening` 53/53, `island_hours` **80/80**, progression 23/23.
+- Native full campaign: **103 checks, 0 failures, 382 s**; gate command `qa.ps1 -Campaign`.
+- Forced-unfocused campaign: **103/0 in 374 s** with **504 turn and 49 pitch injections**; the engine still reported the mouse captured, so the run proves Explorer's injected `_look` chain independently of the window manager.
+- `det == 0`: **zero lines across the release-gate logs.** The real source was a Grove letter flee tween ending at exactly zero scale; it now ends at `0.01`, and the creature look and both raycast inverses are guarded before `to_local`. Focused `quest`/`quest_campaign` both finish 0 failures with no det lines. Pre-existing ObjectDB leak warnings remain separate cleanup noise.
+- Packaged Windows export: **192,954,392 bytes**; two smoke runs report **116.4/116.7 FPS mean**, **8.59/8.57 ms mean**, **8.33 ms median**, **8.34/8.33 ms p95**, **634 mean / 958 max draw calls**, **129.7 MB** video memory.
+- Moon Kettle fault injection: removing `hour: "night"` fails two `island_hours` checks and exits 1; the content was restored before commit.
+- Human/child listening, child-paced play, controller, touch and human visual review remain **unproven**.
+
+## Alpha 11.2 first slice (ships in the 11.1 tag)
+
+The first 11.2 find is the **Moon Kettle**, a night-only secret in the Meadow at
+`(-6.0, -1.27, 18.0)`. It uses a purpose-built amber kettle (body, spout, loop
+handle, lid knob and three steam puffs), the baked line
+`secret-meadow-kettle`, and the existing proximity discovery path. The new
+`hour` field is checked at runtime: the kettle is hidden and skipped outside
+night, then reappears and can be found at night. Six `island_hours` checks cover
+night authoring, existence, daytime hiding, night visibility, discovery and
+removal. Removing the authoring fails two checks and exits 1; the native frame
+is `godot/build/qa/kettle-112m/meadow-moon-kettle.png` (3/0 in 29 s, player
+camera). This is a real playable slice, not scaffolding.
 
 ## Why this slice
 
@@ -104,10 +127,11 @@ were rewritten to read correctly on every island, and the bake was incremental:
 
 ## Verification
 
-- `island_hours_smoke`: **74 checks, 0 failures**. It verifies all seven
+- `island_hours_smoke`: **80 checks, 0 failures**. It verifies all seven
   distinct moods (sky colour, fog, stars, sun, lamp visibility), an hourglass on
   every island, zapping, the saved choice, a reload, invalid-hour rejection and
-  every shipped hour line, plus the hint clip and the hint-queue assertion.
+  every shipped hour line, plus the hint clip, the hint-queue assertion and the
+  six Moon Kettle checks.
 - `opening_smoke`: **53 checks, 0 failures**, including the new single-owner
   `OpeningTimeline` checks.
 - `cinematic_smoke` with a display: **17 checks, 0 failures**, including the
@@ -115,10 +139,11 @@ were rewritten to read correctly on every island, and the bake was incremental:
 - `progression_smoke`: **23 checks, 0 failures**, including unknown hour keys
   discarded on load, an old save's authored default, and `set_hour()` rejecting
   an invented hour.
-- Final headless suite (`build/qa/alpha11.1-suite-final6`, code `4d9a4e5`):
+- Release headless suite (`build/qa/alpha11.1-release-gate/`, code `f7dbaf1`):
   **32 scripts, 0 failures**, including `opening` 53/53, `island_hours`
-  **74/74** (the new hint-queue assertion passes) and `progression` 23/23;
-  `voice_library` reports **767 files, 578 referenced ids, shortest 1.15 s**.
+  **80/80** and `progression` 23/23; `voice_library` reports **767 files,
+  578 referenced ids, shortest 1.15 s**. No `det == 0` lines appear in any gate
+  log.
 - Native `qa_hours` (`build/qa/hours-111-final2`): **30 checks, 0 failures,
   89 s**; final rerun after removing the no-op passable layer
   (`build/qa/hours-111-final4`): **30 checks, 0 failures, 67 s**. A current-code
@@ -130,31 +155,31 @@ were rewritten to read correctly on every island, and the bake was incremental:
   hourglass reads as a glass with amber sand, the three lamps are visible, and
   the night has a fuller star field, moon and fireflies. These are visual
   inspections only, not a child or human playtest.
-- Windows export `build/qa/windows-alpha11.1-final6/StarlightHollow.exe`:
-  **192,915,720 bytes**, version `godot-alpha.11.1`, BUILD.txt 11:49 UTC.
-- Packaged smoke (two runs): **exit 0 both**, version `godot-alpha.11.1`.
-  Run A: **117.2 FPS mean / 8.53 ms mean / 8.33 ms median / 8.33 ms p95**,
-  741 mean / 958 max draw calls. Run B: **117.5 FPS mean / 8.51 ms mean /
-  8.33 ms median / 8.33 ms p95**, 742 mean / 958 max draw calls. Both 129.6 MB
-  video memory at 1920×1010 on the development Radeon. The 10.8 baseline was
-  740 mean draw calls; +10% is 814, so 741–742 is inside the envelope. Median
-  frame time is 8.33 ms in both runs.
-- Native `qa_complete_campaign` on the final code: **PASS — 103 checks, 0
-  failures, 392 s** (`build/qa/alpha11.1-gate-final/`). It opens the campaign,
-  walks all arches, solves every chapter, finds both optional discoveries,
-  reloads every completion and finishes through the postgame lantern.
+- Tagged Windows export `build/qa/windows-alpha11.1-tagged/StarlightHollow.exe`:
+  **192,954,392 bytes**, version `godot-alpha.11.1`, BUILD.txt written.
+- Tagged packaged smoke (two runs): **exit 0 both**, version
+  `godot-alpha.11.1`. Run A: **116.4 FPS mean / 8.59 ms mean / 8.33 ms median /
+  8.34 ms p95**, 634 mean / 958 max draw calls. Run B: **116.7 FPS mean /
+  8.57 ms mean / 8.33 ms median / 8.33 ms p95**, 634 mean / 958 max draw calls.
+  Both 129.7 MB video memory at 1920×1010 on the development Radeon. The 10.8
+  baseline was 740 mean draw calls; +10% is 814, so 634 is inside the envelope.
+- Native `qa_complete_campaign` on tagged code: **PASS — 103 checks, 0
+  failures, 382 s** (`build/qa/alpha11.1-release-gate/campaign/`). It opens the
+  campaign, walks all arches, solves every chapter, finds both optional
+  discoveries, reloads every completion and finishes through the postgame
+  lantern.
+- Forced-unfocused campaign: **PASS — 103 checks, 0 failures, 374 s**, with
+  **504 turn and 49 pitch injections** and `mouse=0` (the engine still reported
+  it captured). Every turn went through Explorer's real `_look` chain; no direct
+  rotation write remains (`build/qa/alpha11.1-forced-campaign-final5/`).
 - Campaign history: the five pre-fix runs failed at the Words arch (**70/1,
   331 s**), Words `hat` (**64/1, 329 s**), an aborted Grove Star Seed walk, Cove
   `shell-three` (**80/1, 338 s**) and Grove `letter-u` (**16/2, 122 s**). The
-  measured mechanism behind the variation is a harness look-state failure: an
-  unfocused native window leaves the mouse visible, so injected yaw and pitch
-  are ignored and whichever turn-dependent target comes next fails. `WALK_DIAG`
-  measured `mouse=2`, `active=true`, fixed yaw and a 56.6 m gap; the five
-  historical points were not each separately re-instrumented. Runs after the yaw fallback passed
-  **103/0 in 388 s** and **373 s** with the mouse captured; the forced-unfocused
-  diagnostic reached **100/103 in 393 s** with `TURN_FALLBACKS=123` and
-  `PITCH_FALLBACKS=32`, missing only the optional Ferny nook chain. The normal
-  final run is the green 103/0 above.
+  measured mechanism behind the variation was the native-window look state: an
+  unfocused window left the mouse visible, so injected yaw and pitch were
+  ignored. `WALK_DIAG` measured `mouse=2`, `active=true`, fixed yaw and a 56.6 m
+  gap. The final harness routes every turn and pitch through the same `_look`
+  chain, and the tagged normal and forced campaigns both pass 103/0.
 
 ## What the probe showed
 
@@ -175,14 +200,14 @@ The five failures were not one collider. When the native QA window runs
 unfocused, Godot leaves `Input.mouse_mode` visible and `Explorer` ignores
 injected look motion. `_walk_to` then keeps its old yaw and `_pitch_to` keeps
 its old pitch. A diagnostic logged `mouse=2`, `active=true`, `yaw=0.000` versus
-`want_yaw=0.559`, and a 56.6 m gap. The harness now sets the same yaw a focused
-player's look would produce only while the mouse is not captured, and the same
-for pitch, counting both fallbacks. A forced-unfocused run exercised them
-(`TURN_FALLBACKS=123`, `PITCH_FALLBACKS=32`); its opening passed, and only the
-optional Ferny nook chain still missed. The normal final campaign passed
-**103/0 in 392 s**. The direct measurement establishes the mechanism; the five
-historical points were not separately re-instrumented. The forced mode is a
-diagnostic, not a replacement gate.
+`want_yaw=0.559`, and a 56.6 m gap. The harness now sends every turn and pitch
+through the same injected `_mouse_move` path and `Explorer._look`; the old
+direct yaw/pitch write is gone. A forced-unfocused run exercises this even when
+the window still reports `CAPTURED` (`mouse=0`), and passed **103/0 in 374 s**
+with **504 turn / 49 pitch injections**. The tagged normal campaign passed
+**103/0 in 382 s**. The direct measurement establishes the mechanism; the five
+historical points were not separately re-instrumented. Both runs are recorded,
+and the forced mode is a diagnostic rather than a replacement gate.
 
 ## What is still open
 
@@ -190,23 +215,24 @@ diagnostic, not a replacement gate.
 - No child-paced play session, no controller pass and no touch pass.
 - No human visual review of the seven moods; the captures above were inspected
   by the agent, not a child.
-- Forced-unfocused mode still misses the optional Ferny nook chain (3 checks),
-  even though the normal final campaign passes it. That mode is diagnostic, not
-  a gate; the limitation is recorded rather than hidden.
-- `quest` and `quest_campaign` each log two `det == 0` invert warnings at
-  teardown from `sun_clock.gd:111` and `sky_writer.gd:92`; the nodes are being
-  freed while their basis is singular. No check fails and the suite exits 0, but
-  the teardown order remains unresolved engine-cleanliness work. The earlier
-  `island_hours` 10-Object leak did not appear in the final log.
-- The final package's two smoke runs are 117.2 and 117.5 FPS mean, with a
-  8.33 ms median and p95; median frame time stayed flat.
-- No 11.1 tag, GitHub Release, or stable publication has been created. Version
-  `godot-alpha.11.1` is a working prerelease string in the tree, even though the
-  campaign gate is now green.
+- Forced-unfocused mode now reaches **103/0**; the earlier 100/103 Ferny nook
+  miss is historical and no longer a limitation.
+- `det == 0` is fixed at its real source: `island_oddities.gd` tweened the
+  fleeing Grove letter through an exact zero scale. The tween now ends at
+  `0.01`; the creature look inverse and both raycast transforms guard singular
+  bases before `to_local`. The release gate has **zero det lines**, and focused
+  `quest`/`quest_campaign` are clean. Pre-existing `ObjectDB instances leaked at
+  exit` warnings remain separate cleanup noise.
+- The tagged package's two smoke runs are 116.4 and 116.7 FPS mean, both with
+  an 8.33 ms median; draw calls fell from the pre-tag 741–742 to 634 mean.
+- The release is public as annotated tag `godot-alpha.11.1` at `f7dbaf1`. No
+  GitHub Release page or stable publication was generated by this pass.
 
 ## Next
 
-The campaign gate is green, so the next gameplay milestone is 11.2 Secrets Worth Telling:
-second-layer finds, a collection ledger and three reasons to revisit each
-island without repeating the ending ceremony. The physical-education queue
-(Falls and Peaks, W-04) stays next in line behind the milestone.
+The campaign gate is green and 11.1 is tagged, so 11.2 Secrets Worth Telling is
+open. Its first playable slice, the night-only Moon Kettle, ships in the same
+tag. Continue with more curiosity finds, a collection ledger and three reasons
+to revisit each island without repeating the ending ceremony. The
+physical-education queue (Falls and Peaks, W-04) stays next in line behind the
+milestone.

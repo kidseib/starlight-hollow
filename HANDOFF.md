@@ -4,31 +4,52 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.1 campaign-green, not released (5 December 2026, code `4d9a4e5`,
-> following `3f0c65a`).** Every island has an authored hour and a findable
-> hourglass that cycles `dawn → green-noon → mist → golden → dusk → low-tide →
-> night` on a real zap and saves the child's choice. Each hour moves the sky,
-> sun, fog, stars, fireflies and lamps together; native `qa_hours` is **30
-> checks, 0 failures, 74 s**. The final headless suite is **32 scripts, 0
-> failures**, with `opening` **53/53**, `island_hours` **74/74** (the new
-> hint-queue assertion passes) and progression **23/23**; `cinematic_smoke` is
-> 17/17. `OpeningTimeline` owns the cinematic/cold-open schedule, and
-> `HUD.force_captions` is replaced by a private caption hold. The final versioned
-> package is **192,915,720 bytes**; two packaged smoke runs report
-> **`godot-alpha.11.1`**, **117.2/117.5 FPS mean / 8.53/8.51 ms mean / 8.33 ms
-> median and p95**, **741/742 mean, 958 max draw calls** (814 is +10% over the
-> 10.8 baseline), and 129.6 MB video memory. The native full campaign on the
-> final code is **PASS — 103 checks, 0 failures, 392 s**
-> (`godot/build/qa/alpha11.1-gate-final/`). The measured mechanism behind the
-> variable stops is the native-window look state (visible mouse, ignored
-> yaw/pitch), not a fixed collider; the QA harness now falls back
-> deterministically when the mouse is not captured. The five historical points
-> were not each separately re-instrumented. A forced-unfocused diagnostic
-> passed 100/103 and missed only the optional Ferny nook chain; the normal run is
-> green.
-> Human/child listening, child-paced play, controller, touch and a human visual
-> review remain unproven. No 11.1 tag or release has been created.
+> **Alpha 11.1 released (5 December 2026, annotated tag
+> `godot-alpha.11.1` at code `f7dbaf1`).** Every island has an authored hour
+> and a findable hourglass that cycles `dawn -> green-noon -> mist -> golden ->
+> dusk -> low-tide -> night` on a real zap and saves the child's choice. Each
+> hour moves the sky, sun, fog, stars, fireflies and lamps together. The release
+> gate on `f7dbaf1` passed **SUITE PASSED then CAMPAIGN PASSED**:
+> **32 scripts / 0 failures** and **103 campaign checks / 0 failures in 382 s**
+> (`godot/build/qa/alpha11.1-release-gate/`). The suite has `opening` **53/53**,
+> `island_hours` **80/80**, progression **23/23**, and the gate logs contain
+> **zero `det == 0` lines**. A forced-unfocused campaign with the engine still
+> reporting the mouse captured passed **103/0 in 374 s** with **504 injected
+> turns and 49 injected pitch steps**, all through Explorer's normal `_look`
+> chain (`godot/build/qa/alpha11.1-forced-campaign-final5/`). `godot-alpha.11.0`
+> remains at `c4a263e` and was not moved.
 >
+> **Alpha 11.2 first slice ships in the 11.1 tag: the Moon Kettle.** The Meadow
+> hides a night-only secret at `(-6.0, -1.27, 18.0)`: a purpose-built amber
+> kettle with a spout, loop handle and steam. It has the baked line
+> `secret-meadow-kettle`; its night visibility and proximity discovery are
+> guarded by six `island_hours` checks. Removing the `hour: "night"` authoring
+> makes the test fail two checks and exit 1, so the guard is not vacuous. Native
+> evidence is `godot/build/qa/kettle-112m/meadow-moon-kettle.png` (player camera,
+> 3 checks / 0 failures / 29 s); it was inspected, not reviewed by a human.
+>
+> The **tagged Windows export** is
+> `godot/build/qa/windows-alpha11.1-tagged/StarlightHollow.exe`
+> (**192,954,392 bytes**). Two packaged smoke runs report
+> **`godot-alpha.11.1`**, **116.4/116.7 FPS mean**, **8.59/8.57 ms mean**,
+> **8.33 ms median**, **8.34/8.33 ms p95**, **634 mean / 958 max draw calls**,
+> **129.7 MB** video memory at 1920x1010.
+>
+> **The `det == 0` warnings are fixed at their real source.** A Grove letter's
+> flee tween drove a live node's scale to exactly zero; it now ends at `0.01`.
+> The creature's look basis and both raycast transforms are guarded before
+> `to_local`. Focused `quest` and `quest_campaign` finish 0 failures with no
+> det lines; the release gate has no det lines. Some tests still print
+> pre-existing `ObjectDB instances leaked at exit` warnings; those are separate
+> cleanup warnings, not singular-basis errors.
+>
+> **Human/child evidence remains unproven:** no human listening or loudness
+> pass, no child-paced play session, no physical controller or touch pass, and
+> no human visual review of the seven moods or the Moon Kettle. The release is a
+> scripted/native automated checkpoint, not a human playtest. The next milestone
+> is **11.2 Secrets Worth Telling**; continue with more curiosity finds and the
+> collection ledger.
+
 > **Alpha 11.0 released (5 December 2026, code `c4a263e`; tag
 > `godot-alpha.11.0`; records checkpoint on top).** The cold open now plays before
 > the first control: Honey says “Ahem… Tree? Did you just snore at me?”, the

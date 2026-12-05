@@ -12,16 +12,19 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
-## Unreleased — Alpha 11.1 (in progress)
+## Godot Alpha 11.1 — 5 December 2026
 
-Code checkpoint: `4d9a4e5` (following `3f0c65a`); campaign gate green, not tagged or released.
+**Every Island Has an Hour.** Tag `godot-alpha.11.1` at `f7dbaf1`.
 
 - Every island now has a little hourglass. Zap it and the whole island tries a different time of day: dawn, green noon, mist, golden hour, dusk, low tide or night. The sky, sun, fog, stars, fireflies and lamps all change together, and the island remembers the hour you chose.
 - The hourglass gives one gentle hint when you first walk near it, and waits its turn if Honey or the story is already talking.
 - The opening's timing now has one owner and the cinematic captions are held privately, so the story cannot fall out of step with its own clock.
-- The full native campaign now passes end to end: **103 checks, 0 failures, 392 s**, including the hint queue, every optional discovery, all five stars and the postgame lantern.
-- The native QA harness no longer depends on the window being focused: if the mouse is visible, walking turns and look-up pitch use the deterministic yaw/pitch the input would have produced, and count those fallbacks. The measured mechanism behind the five different stops is this look state, not a fixed collider; the five historical points were not each separately re-instrumented.
-- `island_hours_smoke` now proves that Meadow's spoken hour hint is queued behind existing speech instead of interrupting it, and hour validity has one owner in `HourRules`.
+- The full native campaign now passes end to end: **103 checks, 0 failures, 382 s**, including the hint queue, every optional discovery, all five stars and the postgame lantern. A forced-unfocused run also passes 103/0 with 504 injected turns and 49 pitch steps.
+- A new night-only find is hiding in Sunbeam Meadow: the **Moon Kettle**. It only appears after the island's hourglass reaches night, and it whistles a lullaby when you walk up to it.
+- Walking turns now use the same look input even when the native window does not keep the mouse captured; the old direct rotation fallback is gone.
+- The `det == 0` warnings are fixed at their cause: a Grove letter no longer shrinks through an exact zero scale, and the look/raycast transforms guard singular bases.
+- `island_hours_smoke` proves the Moon Kettle's night gate, its discovery and its removal, and still proves that Meadow's spoken hour hint queues behind existing speech instead of interrupting it. Hour validity has one owner in `HourRules`.
+- Release gate: 32/0 suite and 103/0 campaign in 382 s on `f7dbaf1`; forced-unfocused 103/0 with 504/49 injected look steps; tagged package 192,954,392 bytes.
 
 
 ## Godot Alpha 11.0 — 5 December 2026

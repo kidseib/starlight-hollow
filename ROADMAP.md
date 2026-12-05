@@ -8,9 +8,9 @@ and their acceptance criteria live in this file; item detail is in
 
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
-the operating contract. Alpha 8 and Alpha 9 are closed history; Alpha 11.0 (tag
-`godot-alpha.11.0` at `c4a263e`, released 5 December 2026) is the current
-published build. Alpha 11.1 is **in progress** on the branch and is not tagged.
+the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.1 is
+released** as annotated tag `godot-alpha.11.1` at `f7dbaf1` (5 December 2026).
+`godot-alpha.11.0` remains at `c4a263e` and was not moved.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
@@ -32,23 +32,22 @@ mean / 8.33 ms p95. The tag points at release code `c4a263e`; the records
 checkpoints follow. Tags are immutable and were not moved, so a tag
 checkout shows the earlier pre-release records; HEAD is authoritative.
 
-**Alpha 11.1 campaign-green, not released** on code `4d9a4e5` (following
-`3f0c65a`). Every island owns one authored hour and a findable hourglass;
-zapping it cycles all seven hours and saves the child's choice. The seven moods
-are captured in `godot/build/qa/hours-111-final4/`. The final suite is **32/0**
-with `opening` 53/53, `island_hours` **74/74** and progression 23/23; native
-hours are **30/0 in 74 s**. The final versioned package is **192,915,720 bytes**
-and two packaged smoke runs report **`godot-alpha.11.1`** at **117.2/117.5 FPS
-mean / 8.33 ms median and p95 / 741/742 mean draw calls / 129.6 MB video
-memory** (the +10% draw-call envelope is 814). The native full campaign is
-**green: 103/0 in 392 s**. The measured mechanism behind the variable pre-fix
-stops is the native window's look state (visible mouse, ignored injected
-yaw/pitch), not a fixed collider; the five historical points were not each
-separately re-instrumented. The harness now falls back deterministically when
-the mouse is not captured. A forced-unfocused diagnostic passed 100/103 and
-missed only the optional Ferny nook chain. Human/child listening, child-paced play, controller,
-touch and a human visual review remain open evidence. No 11.1 tag or release
-exists.
+**Alpha 11.1 released** as annotated tag `godot-alpha.11.1` at code `f7dbaf1`.
+Every island owns one authored hour and a findable hourglass; zapping it cycles
+all seven hours and saves the child's choice. The release gate on `f7dbaf1`
+passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 103
+campaign checks / 0 failures in 382 s**; `opening` 53/53, `island_hours`
+**80/80**, progression 23/23. A forced-unfocused campaign passed **103/0 in
+374 s with 504 turn / 49 pitch injections**; the old direct yaw/pitch fallback
+is gone. The tagged package is **192,954,392 bytes**; two smoke runs report
+**`godot-alpha.11.1` at 116.4/116.7 FPS mean / 8.33 ms median / 8.34/8.33 ms
+p95 / 634 mean draw calls / 129.7 MB video memory**. `det == 0` is fixed at its
+real source: a Grove letter tween now ends at `0.01`, not zero, and the raycast
+and creature inverses are guarded. **Alpha 11.2 is open with its first playable
+slice in the same tag:** the night-only **Moon Kettle** in the Meadow, with a
+custom prop, baked line and six automated checks. Human/child listening,
+child-paced play, controller, touch and a human visual review remain open
+evidence.
 
 ### Milestones
 
@@ -56,8 +55,8 @@ exists.
 |---|---|---|---|
 | **10.9** | Learning by Doing | Replace the first quiz-shaped lessons with physical verbs; make the lesson-verb budget measurable | Meadow and Grove converted; pick count down; suite, campaign QA, native capture and Windows export green |
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
-| **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Campaign gate green on `4d9a4e5`, not tagged**: seven moods captured; final suite 32/0 (`island_hours` 74/74), native hours 30/0, native campaign **103/0 in 392 s**, packaged smoke 117.2/117.5 FPS / 8.33 ms median and p95 / 741/742 mean draw calls (814 envelope). Human evidence remains open |
-| **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | Ten new finds; three return reasons; collection ledger; no dead ends |
+| **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
+| **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **First playable slice done in `f7dbaf1`:** night-only Moon Kettle with custom art, baked line and six checks. Remaining: more finds, three return reasons, collection ledger; no dead ends |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | Ten most visible placeholders replaced; sources, hashes and credits recorded; captures |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
@@ -75,9 +74,9 @@ exists.
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
-| W2 | First 15 minutes | 2 — 11.0 | Released as `godot-alpha.11.0` at `c4a263e`: First Spark, cold-open beat, post-Cove path fix, 25/0 full capture, 103/0 release campaign and versioned export; next 11.1 |
-| W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
-| W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Campaign-green:** seven island hours, hourglasses, stars/fireflies/fog/lamps, seven captures and saved choices; final campaign 103/0; see `4d9a4e5` |
+| W2 | First 15 minutes | 2 — 11.0 | Released as `godot-alpha.11.0` at `c4a263e`: First Spark, cold-open beat, post-Cove path fix, 25/0 full capture, 103/0 release campaign and versioned export |
+| W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | First slice done: night-only Moon Kettle in `f7dbaf1`; next a second layer of curiosity finds, then three postgame returns and the ledger |
+| W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Released in `godot-alpha.11.1` at `f7dbaf1`:** seven island hours, hourglasses, stars/fireflies/fog/lamps, saved choices, 32/0 suite and 103/0 release campaign |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |
 | W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | Give Honey a running scheme and the others opinions; stage two hauntings |
 | W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |
@@ -97,6 +96,12 @@ playtesting is welcome but is not a dependency.
 
 ## Done
 
+- **Godot Alpha 11.1 — Every Island Has an Hour** (5 December 2026,
+  `godot-alpha.11.1` at `f7dbaf1`): seven hour moods, saved hourglass choices,
+  release gate 32/0 suite + 103/0 campaign in 382 s, forced-unfocused 103/0 in
+  374 s with 504/49 injected look steps, tagged package 192,954,392 bytes and
+  116.4/116.7 FPS mean smoke. The first 11.2 slice, the night-only Moon Kettle,
+  ships in the same tag. Human/child/controller/touch evidence stays open.
 - **Godot Alpha 10.9 — Learning by Doing** (5 December 2026,
   `godot-alpha.10.9`): both Meadow and all five Grove stations teach by carrying
   a rune stone to a hollow or stepping the stones in order; no answer row is
