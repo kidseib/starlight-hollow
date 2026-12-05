@@ -308,6 +308,7 @@ After each meaningful pass:
 | File | What to update |
 |---|---|
 | `docs/iterations/NN-*.md` | What changed, what was verified, what was not |
+| `MISSION_STATE.md` | Phase, HEAD, verification ledger and exact next action at every checkpoint |
 | `HANDOFF.md` | Current release, current state, next concrete action |
 | `CHANGELOG.md` | Child-visible changes, under `Unreleased` |
 | `ROADMAP.md` | When priorities move |
@@ -429,9 +430,10 @@ plus an X grabber remain the equivalent path; engine-side captures go stale
 under llvmpipe there, which is why the Windows machine is preferred for visual
 review.
 
-`QA_REPORT.md` and `qa-defects.json` at the repository root hold the current
-findings. Fix P0 and P1 first, then P2, and retest through the failing path
-before marking anything fixed.
+`QA_REPORT.md` and `qa-defects.json` at the repository root are the historical
+defect ledger: all 41 recorded findings are marked fixed as of 10.8. Use them for
+defect history, not as an open list; new findings go in the milestone's iteration
+note and `MISSION_STATE.md`.
 
 **Milestone gates.** Before calling any milestone done, run the full headless
 suite (it includes `qa_complete_campaign.gd`, `finale_smoke`,
@@ -507,7 +509,9 @@ idle.
 in this order: the current milestone's defining feature, then fixes that make it
 coherent, then the next milestone's first slice. Prefer finishing an experience
 the child can feel over starting a second one. If an item needs a human to
-judge it, implement what can be verified and mark the rest.
+judge it, implement what can be verified and mark the rest. When the queue is
+empty, expand it from the workstream table and observed play problems; never
+idle because a milestone finished.
 
 **Authority.** Independent creative and technical decisions are authorised.
 Prereleases through `.github/workflows/godot-playtest.yml` are pre-authorised

@@ -2,9 +2,9 @@
 
 _Established 29 November 2026 from the 0.1.5-beta.3 source and published builds._
 
-This is the ordered source of truth for the project. It says what the game is,
-where it stands, what is being fixed in what order, and how each step is judged
-finished. `AGENTS.md` holds the permanent rules for working on the code;
+This file is the long-form design and release standard: what the game is, the
+acceptance criteria and the release checklist. The **active order of work** is
+owned by `MISSION_STATE.md` and `ROADMAP.md`. `AGENTS.md` holds the permanent rules for working on the code;
 `docs/BACKLOG.md` holds the itemised work; `docs/QUALITY_AUDIT.md` holds the
 evidence behind every claim here.
 

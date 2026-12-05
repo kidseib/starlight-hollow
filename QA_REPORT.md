@@ -1,4 +1,8 @@
-# Starlight Hollow — Autonomous QA Report (Alpha 9.1 in production)
+# Starlight Hollow — Autonomous QA Report (historical ledger)
+
+> **Historical.** All 41 findings below are marked fixed as of `godot-alpha.10.8`.
+> This is the defect history, not an open list. Current state and next actions
+> are in `MISSION_STATE.md`.
 
 Date: 2026-12-03
 Branch: `godot-development`

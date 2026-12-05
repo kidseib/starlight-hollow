@@ -37,8 +37,8 @@ changes no gameplay.
 
 ## Verified
 
-- Working tree clean on `godot-development`; HEAD `624967d`; remote branch at the
-  same commit.
+- Prepared from `624967d`; the preparation commit `0706e60` is pushed and the
+  remote branch matches it.
 - `git push --dry-run origin godot-development` reports everything up to date
   (write credentials work).
 - Godot `4.7.2.stable.official.ed1daf0bf` launches; Windows export templates are

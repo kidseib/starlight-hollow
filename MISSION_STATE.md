@@ -2,7 +2,7 @@
 
 **Status: READY for unattended Mission mode.**
 Updated: 5 December 2026 · Branch `godot-development`
-Prepared from: `624967d` ("Let a scene keep its own voice")
+Prepared from: `624967d` ("Let a scene keep its own voice") · Preparation commit: `0706e60`
 Version: `godot-alpha.10.8` · Last published: `godot-alpha.10.8` at `1b15127`
 Next milestone: **`godot-alpha.10.9` — Learning by Doing**
 
@@ -37,6 +37,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps
 
 ## 2. Standing order
 
+`AGENTS.md` §13–§14 owns the rules; this section is the short form for resuming.
 Starlight Hollow is in continuous, self-directed development. The mission is an
 outstanding first-person adventure that a child aged roughly 5–10 chooses to play
 again, where learning is a physical verb in the world and never a quiz between
@@ -60,6 +61,8 @@ A milestone, release, green CI run, finished audit or context reset is a
 ---
 
 ## 3. Authority and limits
+
+Full authority list: `AGENTS.md` §14. Short version:
 
 **Authorised without further approval**
 
@@ -102,7 +105,7 @@ used as a reason to idle.
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
 | Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
-| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 741 clips in `godot/assets/adventure_voice` |
+| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 136 current clips in the manifest, 741 `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
 | Disk | 245 GB free on C: |
 | Python | No system Python; Blender bundles its own. Do not rely on `python` in Bash |
@@ -120,19 +123,19 @@ assuming success.
 
 | Date | Check | Result |
 |---|---|---|
-| 5 Dec 2026 | Workspace clean on `godot-development`, HEAD `624967d`, remote branch identical | PASS |
+| 5 Dec 2026 | Prepared from `624967d`; commit `0706e60` pushed, remote branch identical | PASS |
 | 5 Dec 2026 | GitHub write access (`git push --dry-run`) | PASS |
 | 5 Dec 2026 | Godot 4.7.2 launches and reports its version | PASS |
 | 5 Dec 2026 | Blender 4.5.3, Windows export templates, portable Node, voice bake deps present | PASS |
 | 5 Dec 2026 | Remote `godot-alpha.10.8` tag = `1b15127` | PASS |
-| 5 Dec 2026 | Full headless suite at preparation (`build/qa/mission-prep`) | **PASS — 29 scripts, 0 failures** (see `godot/build/qa/mission-prep/`) |
+| 5 Dec 2026 | Full headless suite (`-Out build/qa/mission-prep`) | **PASS — 29 scripts, 0 failures**; logs under `godot/build/qa/mission-prep/` |
 | 5 Dec 2026 | Windows export / packaged EXE launch | **NOT RUN this turn**; last local export and packaged benchmark were on the 10.8 build |
 | 5 Dec 2026 | Human listening, loudness, controller, touch, child | **NONE** — open evidence gaps |
 
 Prior-turn evidence that may be trusted but not re-verified today:
 `godot-alpha.10.8` assets, checksums and clip counts were verified after
-publication; `finale_smoke` 63 checks and the campaign harness 102 checks passed
-on the release candidate.
+publication; `finale_smoke` 63 checks and the campaign harness passed on the
+release candidate (the preparation log has 206 passing assertions).
 
 ---
 
@@ -145,11 +148,13 @@ on the release candidate.
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 741 baked Kokoro clips as shipped assets. A changed line is a new
-  content-addressed clip; missing clips fall back to a chirp, never to TTS.
+- **Voice:** 136 current Kokoro clips (the manifest) as shipped assets; the 741
+  `.ogg` files on disk include superseded content-addressed bakes. A changed
+  line is a new clip; a missing clip falls back to a chirp, never to TTS.
 - **Tests:** 29 headless scripts in the suite, including `adventure_smoke`,
-  `qa_complete_campaign` (102 checks), `finale_smoke` (63), `honey_personality`,
-  `mystery_trail`, `story_flags`, save and lifecycle gates.
+  `qa_complete_campaign` (206 passing assertions in the preparation log),
+  `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`,
+  `story_flags`, save and lifecycle gates.
 - **Performance:** packaged EXE measured at 75.6 FPS mean / 13.2 ms median /
   15.2 ms p95 at 1920×1080, **740 mean draw calls**, 120 MB video memory, on
   this machine. Main-memory usage is still unmeasured (`MEMORY_STATIC` reports 0).
@@ -163,47 +168,22 @@ on the release candidate.
 
 ---
 
-## 7. Roadmap to Beta 1 and beyond
+## 7. Roadmap position
 
-`ROADMAP.md` holds the same order in short form; `docs/BACKLOG.md` holds the
-workstream detail. Milestones are flexible: a version ships when its defining
-feature and gates are done, not on a date. Every release bundles one defining
-feature, the coherence fixes it exposes, and one quality slice so lighting,
-audio and performance do not starve.
+**Now:** 10.9 not started. **Next three:** 10.9 Learning by Doing → 11.0 The
+First Fifteen Minutes → 11.1 Every Island Has an Hour.
 
-| Milestone | Defining feature | Gate evidence |
-|---|---|---|
-| **10.9 Learning by Doing** | Replace the first quiz-shaped lessons with physical verbs; add a lesson-verb budget | Meadow + Grove converted, pick count down, campaign QA + suite green, native capture, Windows export |
-| **11.0 The First Fifteen Minutes** | Cold open with humour, mystery and a discovery before the first gate | Timed fresh-save route; 3 discoveries before first gate; spoken-only objectives; capture |
-| **11.1 Every Island Has an Hour** | Per-island lighting, atmosphere and environmental storytelling | Five distinct moods captured; draw calls within +10% of baseline; no framerate regression |
-| **11.2 Secrets Worth Telling** | Exploration, collectibles, replayability and postgame reasons to return | 10 new finds, 3 return reasons, collection ledger, no dead ends |
-| **11.3 Faces and Places** | Original Blender landmarks, props and expressive animation replace placeholders | Top 10 placeholders replaced; sources/hashes/credits recorded; captures |
-| **11.4 Honey and the Others** | Relationships, visual comedy and supernatural encounters | Every island has a character beat; 2 hauntings; postgame relationships evolve |
-| **11.5 Sound That Carries** | Music, ambience, SFX and voice balance | Loudness map, ambience beds, no overlapping lines in a capture audit |
-| **11.6 Hands and Eyes** | Movement, camera, targeting, controller, UI and accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
-| **11.7 Forty Frames of Headroom** | Draw calls, memory and frame pacing for the ROG Ally Z1 | ≤450 mean draw calls, p95 ≤16.6 ms at 1080p, memory measured and bounded |
-| **12.0 The Whole Story** | Campaign, mystery, finale and postgame refinement | Three fresh packaged saves (both endings + unusual order), save matrix, pacing |
-| **Beta 1 RC** | Content complete, fix-only | No P0/P1, hardware matrix, offline verification, accessibility, release checklist |
-| **Beyond** | 1.0 candidate and post-launch content | Owner decision |
+`ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
+owns the W-01…W-15 workstream items; `AGENTS.md` owns the rules. The ten owner
+priorities map to those items in order: physical education, the first fifteen
+minutes, exploration and replay, lighting and atmosphere, original Blender art,
+Honey and the other characters, sound, controls and accessibility, ROG Ally
+performance, and the whole campaign.
 
-### The ten workstreams
-
-| ID | Workstream | First concrete action |
-|---|---|---|
-| W1 | Education as physical play | Inventory the 37 pick/sequence lessons; convert Meadow and Grove first; add the budget test |
-| W2 | First 15 minutes | Storyboard the cold open; one discovery before the first gate; remove the first quiz prompt |
-| W3 | Exploration, secrets, collectibles, replay | Add a second layer of finds that reward curiosity, not checklists; give the postgame three returns |
-| W4 | Lighting, scenery, atmosphere, storytelling | Give each island an hour and a mood; capture day/dusk; keep the frame budget |
-| W5 | Original Blender assets and animation | Replace the ten most visible placeholders; add expressive idles and reactions |
-| W6 | Honey, NPCs, comedy, supernatural | Give Honey a running scheme and the others opinions; stage two hauntings |
-| W7 | Music, ambience, SFX, voice balance | Measure loudness across the four voices; add ambience beds; verify ducking |
-| W8 | Movement, camera, targeting, controller, UI, accessibility | Controller glyphs and remap; camera collision; caption scale; one-switch feasibility |
-| W9 | Performance for the Ally | Profile the busiest scene; cut draw calls; measure memory |
-| W10 | Campaign, mystery, finale, postgame | Full-campaign save matrix and pacing; refine the two endings and the postgame loop |
-
-Cross-cutting rules: W9 checks every milestone's budget; W7 checks every new
-line for overlap and loudness; W8 checks every new interaction on all four
-inputs.
+After Beta 1 RC the mission continues: 1.0 hardening (fix-only, owner-gated
+stable publication) and post-launch content. When the queue in §8 empties,
+expand it from the workstream table and freshly observed player problems; never
+idle because a milestone finished.
 
 ---
 
@@ -248,8 +228,9 @@ Take the first item that is not done. Keep this list short and concrete.
 - Focused headless test that would fail without the change.
 - Existing saves load; new keys sanitise; no second source of truth.
 - Every objective spoken and pictured; all four inputs reach the action.
-- New speech baked (`node scripts/bake-godot-voice.mjs`) and imported
-  (`--headless --path godot --import`) before any test that plays it.
+- New speech baked
+  (`./.toolchain/node/node-v22.14.0-win-x64/node.exe scripts/bake-godot-voice.mjs`)
+  and imported (`--headless --path godot --import`) before any test that plays it.
 - No failure, timer, loss, account or network dependency.
 
 **Every 5–10 minutes**
