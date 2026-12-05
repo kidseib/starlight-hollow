@@ -2,8 +2,8 @@
 # Falls mill wheel behind the counting-wheel stand and the dusk/night Last Drop
 # at its foot. The wheel is framed in daylight and at night, the rotor is proved
 # to turn only after the repair, and the find is collected by walking the
-# ordinary proximity path. The Codex proves the ledger moved; a reload must keep
-# the find.
+# ordinary proximity path. The Codex proves the ledger moved; a real island
+# rebuild must keep the find absent and the ledger at one.
 extends "res://tools/qa/qa_base.gd"
 
 
@@ -29,24 +29,26 @@ func _scenario() -> void:
 	var drop := game.island.secrets.get("falls-lastdrop") as Node3D
 	_check(drop != null, "The Last Drop exists before it is found")
 
-	# The mill is still while broken; the campaign repairs it, but this capture
-	# proves the animated rotor responds without touching the save.
+	# The mill is still while broken; then the quest's own finish path repairs it.
+	# The axle check catches a rotor whose parent origin is not the wheel centre.
 	if rotor != null and is_instance_valid(game.island.quest):
 		explorer.reduced_motion = false
+		var axle := rotor.global_position
 		var angle_before := rotor.rotation.z
 		await _frames(10)
 		_check(is_equal_approx(rotor.rotation.z, angle_before), "The broken mill wheel stays still")
-		game.island.quest.complete = true
+		game.island.quest._finish(false)
 		await _frames(12)
 		_check(not is_equal_approx(rotor.rotation.z, angle_before), "The repaired mill wheel turns")
+		_check(rotor.global_position.distance_to(axle) < 0.001, "The wheel turns about its axle")
 		explorer.reduced_motion = true
 		await _frames(2)
 		var still := rotor.rotation.z
 		await _frames(16)
 		_check(is_equal_approx(rotor.rotation.z, still), "Reduced motion stills the mill wheel")
-		game.island.quest.complete = false
 		explorer.reduced_motion = false
 		await _frames(2)
+		await _frame_wheel(landmark, "falls-wheel-turning")
 
 	game.island.hour.apply_hour("green-noon", false)
 	await _frames(6)
@@ -71,6 +73,18 @@ func _scenario() -> void:
 	_check(drop_line.size() >= 2 and game.hud.caption_card.visible and game.hud.caption.text == str(drop_line[1]), "The Last Drop found line is captioned")
 	await _capture("falls-lastdrop-found")
 	_check(int(game.progress.treasure_totals().found) == treasures_before + 1, "The Last Drop increments the treasure ledger")
+	await _wait_for_caption_clear()
+	# A real rebuild, not only a save parse: leave and return, then prove the
+	# drop does not respawn and the ledger cannot pay twice.
+	game._travel("meadow")
+	await _frames(8)
+	game._travel("falls")
+	await _frames(12)
+	_check(game.island.id == "falls", "The rebuilt world returns to the Falls")
+	_check(not game.island.secrets.has("falls-lastdrop"), "A rebuilt Falls does not respawn the Last Drop")
+	var respawn := game.island.secrets.get("falls-lastdrop") as Node3D
+	_check(respawn == null or not respawn.is_visible_in_tree(), "The found Last Drop stays gone after the rebuild")
+	_check(int(game.progress.treasure_totals().found) == treasures_before + 1, "The rebuilt Falls does not pay the treasure twice")
 	game.hud.toggle_codex()
 	game.hud.codex_page = 1
 	game.hud._render_codex()
@@ -82,7 +96,6 @@ func _scenario() -> void:
 	game.hud._close_codex()
 	var reload := AdventureSave.new(game.catalog, game.save_base)
 	_check(reload.discoveries.has("falls-lastdrop"), "A reload keeps the Last Drop discovery")
-	await _wait_for_caption_clear()
 
 
 func _frame_wheel(landmark: Node3D, name: String) -> void:

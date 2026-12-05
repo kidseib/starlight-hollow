@@ -150,6 +150,9 @@ static func _wheel(landmark: Node3D, out: Dictionary) -> void:
 	_solid(landmark, _box(Vector3(4.7, 0.34, 1.5)), Vector3(0, 0.17, 0.16))
 	for side in [-1.0, 1.0]:
 		_solid(landmark, _box(Vector3(0.72, 3.0, 0.92)), Vector3(side * 1.70, 1.5, 0.0))
+		# The rear gantry legs sit just past the plinth; without these the
+		# visible feeder frame is walk-through from the bank side.
+		_solid(landmark, _box(Vector3(0.30, 2.58, 0.30)), Vector3(side * 1.34, 1.29, 1.08))
 	_solid(landmark, _box(Vector3(2.36, 2.74, 0.56)), Vector3(0, 1.44, 0.05))
 	# The flume carries water downstream only after the repair. These stay
 	# procedural because the runtime toggles the whole group with the quest.

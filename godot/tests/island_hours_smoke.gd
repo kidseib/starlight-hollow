@@ -236,6 +236,7 @@ func _run() -> void:
 			if rotor != null and is_instance_valid(game.island.quest):
 				# The mill is still while broken and turns only after the repair.
 				explorer.reduced_motion = false
+				var axle := rotor.global_position
 				var wheel_was = rotor.rotation.z
 				await _frames(10)
 				_check(is_equal_approx(rotor.rotation.z, wheel_was), "The broken mill wheel stays still")
@@ -243,6 +244,7 @@ func _run() -> void:
 				game.island.quest.complete = true
 				await _frames(12)
 				_check(not is_equal_approx(rotor.rotation.z, wheel_was), "The repaired mill wheel turns")
+				_check(rotor.global_position.distance_to(axle) < 0.001, "The repaired mill wheel turns about its axle")
 				explorer.reduced_motion = true
 				await _frames(2)
 				var still := rotor.rotation.z
