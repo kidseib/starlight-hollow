@@ -89,7 +89,8 @@ func _run() -> void:
 	# rather than passing on an empty queue.
 	game.line_queue = [
 		["opening-two-test", "Two sunbeams!", 1.0, ""],
-		["opening-spark-found-test", "Spark!", 1.0, ""],
+		["opening-spark-hint", "Hint!", 1.0, ""],
+		["opening-spark-found", "Spark!", 1.0, ""],
 		["honey-test", "Honey!", 1.0, ""],
 	]
 	bud_target.zap()
@@ -101,19 +102,23 @@ func _run() -> void:
 	for queued in game.line_queue:
 		if queued is Array and not queued.is_empty():
 			var queued_id := str(queued[0])
-			if queued_id.begins_with("opening-") and not queued_id.begins_with("opening-spark"):
+			if queued_id.begins_with("opening-") and queued_id != "opening-spark-found":
 				stale_opening = true
-	_check(not stale_opening, "The open gate drops stale sunbeam progress lines")
+	_check(not stale_opening, "The open gate drops stale sunbeam and hint lines")
 	var kept_spark := false
+	var kept_hint := false
 	var kept_honey := false
 	for queued in game.line_queue:
 		if queued is Array and not queued.is_empty():
 			var queued_id := str(queued[0])
-			if queued_id == "opening-spark-found-test":
+			if queued_id == "opening-spark-found":
 				kept_spark = true
+			elif queued_id == "opening-spark-hint":
+				kept_hint = true
 			elif queued_id == "honey-test":
 				kept_honey = true
 	_check(kept_spark, "The optional spark payoff survives the gate purge")
+	_check(not kept_hint, "The stale spark hint is dropped at the gate")
 	_check(kept_honey, "Non-opening queued lines survive the gate purge")
 	_check(game.tree_light.visible, "The Star Tree lights up")
 	_check(game.hud.opening_total == 3 and game.hud.opening_count == 3, "The HUD mirrors the full count")

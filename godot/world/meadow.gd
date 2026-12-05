@@ -459,8 +459,9 @@ func _opening_complete() -> void:
 	_celebrate(sockets)
 	if is_instance_valid(opening):
 		# The route can run faster than the speech queue: a queued “one/two
-		# sunbeams” line must not answer the open gate. Keep the spark payoff,
-		# which belongs to the optional find, and drop the superseded progress.
+		# sunbeams” line must not answer the open gate. Keep only the spark
+		# payoff; the spark hint is stale once the gate is open, and non-opening
+		# lines such as a friend's quip are not ours to drop.
 		_drop_stale_opening_lines()
 		_record(opening.guide_line())
 	_set_opening_visibility()
@@ -1686,7 +1687,7 @@ func _drop_stale_opening_lines() -> void:
 	for queued in line_queue:
 		if queued is Array and not queued.is_empty():
 			var id := str(queued[0])
-			if id.begins_with("opening-") and not id.begins_with("opening-spark"):
+			if id.begins_with("opening-") and id != "opening-spark-found":
 				continue
 		keep.append(queued)
 	line_queue = keep

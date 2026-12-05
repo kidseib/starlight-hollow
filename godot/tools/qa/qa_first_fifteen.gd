@@ -10,6 +10,24 @@ func _ground_at(x: float, z: float) -> Vector3:
 	return Vector3(x, game.world.height_at(x, z), z)
 
 
+## Aim with injected mouse motion, not a direct rotation setter, so the route
+## proves the child's look-then-zap path rather than a bot snap.
+func _real_zap_at(point: Vector3) -> void:
+	for attempt in 3:
+		await _turn_to(point, 0.02)
+		await _pitch_to(point)
+		var forward := -explorer.camera.global_transform.basis.z
+		var want := (point - explorer.camera.global_position).normalized()
+		if forward.dot(want) > 0.995:
+			break
+		await _frames(2)
+	await _frames(2)
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(16)
+
+
 func _scenario() -> void:
 	await _tap(KEY_ENTER)
 	await _frames(10)
@@ -29,7 +47,7 @@ func _scenario() -> void:
 		await _frames(10)
 		await _capture("first-fifteen-spark")
 		for attempt in 5:
-			await _zap_at(spark.global_position)
+			await _real_zap_at(spark.global_position)
 			if game.progress.discoveries.has("meadow-first-spark"):
 				break
 	_check(game.progress.discoveries.has("meadow-first-spark"), "The fresh route frees the First Spark with a real zap")
@@ -56,9 +74,9 @@ func _scenario() -> void:
 	_key(KEY_Q, false)
 	await _frames(150)
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
-	await _walk_to(mossy, 3.4, 30.0)
+	_check(await _walk_to(mossy, 3.4, 30.0), "The route walks to Mossy Puff")
 	for attempt in 6:
-		await _zap_at(mossy)
+		await _real_zap_at(mossy)
 		if game.progress.discoveries.has("meadow-sunbeam-mossy"):
 			break
 		mossy = game.mossy_creature.global_position + Vector3.UP * 0.68
@@ -84,7 +102,7 @@ func _scenario() -> void:
 	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
 	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
 	for attempt in 6:
-		await _zap_at(bud_point)
+		await _real_zap_at(bud_point)
 		if game.progress.discoveries.has("meadow-sunbeam-root"):
 			break
 	_check(game.progress.discoveries.has("meadow-sunbeam-root"), "The route looks up and wakes the third sunbeam")
