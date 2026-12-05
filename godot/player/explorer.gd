@@ -304,7 +304,7 @@ func _assist_target() -> ZapTarget:
 		for offset in [Vector3.ZERO, axes.x, -axes.x, axes.y, -axes.y,
 				(axes.x + axes.y).normalized(), (axes.x - axes.y).normalized(),
 				(-axes.x + axes.y).normalized(), (-axes.x - axes.y).normalized()]:
-			var query := PhysicsRayQueryParameters3D.create(start, endpoint + offset * amount, 3, [get_rid()])
+			var query := PhysicsRayQueryParameters3D.create(start, endpoint + offset * amount, 11, [get_rid()])
 			var hit := space.intersect_ray(query)
 			if hit.get("collider") is ZapTarget:
 				return hit.collider

@@ -3,6 +3,11 @@ extends StaticBody3D
 
 signal zapped
 
+## A target on this layer is still seen by the explorer's aim ray, but the
+## explorer's body does not collide with it. Use it for scenery-scale toys
+## such as the island hourglass so walking never catches on a decorative prop.
+const PASSABLE_LAYER := 8
+
 
 func _init(size := Vector3.ONE) -> void:
 	collision_layer = 2
@@ -12,6 +17,10 @@ func _init(size := Vector3.ONE) -> void:
 	box.size = size
 	collider.shape = box
 	add_child(collider)
+
+
+func make_passable() -> void:
+	collision_layer = PASSABLE_LAYER
 
 
 func zap() -> void:

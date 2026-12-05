@@ -24,7 +24,7 @@ far = 310.0
 
 [node name="Aim" type="RayCast3D" parent="Camera"]
 target_position = Vector3(0, 0, -12)
-collision_mask = 3
+collision_mask = 11
 
 [node name="Blaster" parent="Camera" instance=ExtResource("2")]
 position = Vector3(0.42, -0.36, -0.92)

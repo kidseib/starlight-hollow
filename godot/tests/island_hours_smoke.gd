@@ -31,7 +31,7 @@ func _run() -> void:
 	_check(game.progress.hour_for("meadow") == "dawn", "Meadow starts at its authored dawn")
 
 	var meadow_hour: IslandHour = game.island.hour
-	_check(meadow_hour.target != null and meadow_hour.target.collision_layer == 2, "The hourglass is zappable")
+	_check(meadow_hour.target != null and meadow_hour.target.collision_layer == ZapTarget.PASSABLE_LAYER, "The hourglass is zappable without blocking a walk")
 	_check(meadow_hour.stand != null, "The hourglass has a physical stand")
 	var moods := {}
 	for key: String in HourRules.ORDER:

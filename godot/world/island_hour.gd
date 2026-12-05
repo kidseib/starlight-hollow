@@ -224,6 +224,7 @@ func _build_stand(at: Vector3) -> void:
 	lamp_light.position = Vector3(0, 1.5, 0)
 	stand.add_child(lamp_light)
 	target = ZapTarget.new(Vector3(1.16, 1.9, 1.16))
+	target.make_passable()
 	stand.add_child(target)
 	target.position = Vector3(0, 1.22, 0)
 	target.zapped.connect(_cycle)
