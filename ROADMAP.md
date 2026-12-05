@@ -19,8 +19,8 @@ when its feature and gates are done, not on a date.
 
 Alpha 11.0 has begun. The First Spark is in: a little spark caught in a sapling
 before the Meadow gate, with a spoken hint and a reason to look up. A timed
-fresh-save route now reaches the open Grove arch in 31 s with the spark and all
-three sunbeams, using normal input and no teleporting. It reuses the saved
+fresh-save route now reaches the open Grove arch in 32 s with the spark and all
+three sunbeams, using real keys and mouse aim and no teleporting. It reuses the saved
 `discoveries` path and keeps every existing progression order. The post-Cove QA
 state cleanup and the cold-open humour beat follow in the same milestone.
 
@@ -49,7 +49,7 @@ state cleanup and the cold-open humour beat follow in the same milestone.
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
-| W2 | First 15 minutes | 2 — 11.0 | First Spark and the 31 s timed route shipped; next the post-Cove state cleanup and the cold-open beat |
+| W2 | First 15 minutes | 2 — 11.0 | First Spark and the 32 s timed route shipped; next the post-Cove state cleanup and the cold-open beat |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |

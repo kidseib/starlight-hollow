@@ -15,7 +15,7 @@ Release notes for every build are generated from this file by
 ## Unreleased
 
 - A little spark is caught in a little sapling on the way to the first sunbeam. Honey points it out, you zap it free, and it sneezes up to the Star Tree. It is saved as a discovery and never blocks the sunbeam path.
-- The open gate is the last thing you hear: queued “one sunbeam / two sunbeams” lines are dropped once all three are found, instead of playing late behind the Grove celebration.
+- The open gate no longer gets answered by stale “one sunbeam / two sunbeams” progress: queued progress is dropped, while the optional spark payoff can still follow.
 
 
 ## Godot Alpha 10.9 — 5 December 2026

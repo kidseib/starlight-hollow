@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.0 The First Fifteen Minutes (first slice; not the whole milestone)
-**Code checkpoints:** `e203db5` (slice), `a86ae75` (audit fixes), `5289cae` (timed route and stale-line purge)
+**Code checkpoints:** `e203db5` (slice), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge)
 
 ## Why this slice
 
@@ -60,33 +60,43 @@ be mistaken for a sixth Starberry; the clip was rebaked at the new hash.
 
 The timed route then exposed the other edge of that FIFO: a queued “Two
 sunbeams!” line could still play after the gate was already open.
-`_drop_stale_opening_lines` now drops superseded `opening-*` progress when the
-opening completes, while keeping the optional `opening-spark-*` payoff;
-`opening_smoke` seeds a stale line, the optional spark payoff and a normal
-quip, then asserts only the stale line is dropped.
+`_drop_stale_opening_lines` now drops superseded `opening-*` progress and the
+spark hint when the opening completes, keeping only `opening-spark-found`;
+`opening_smoke` seeds a stale line, the hint, the payoff and a normal quip, then
+asserts that only the payoff and quip survive.
+
+The third audit found that the route's aim was still a direct rotation setter,
+not the child's look path, and that the purge kept the spark hint. `_real_zap_at`
+now turns and pitches with injected mouse motion; the route asserts the walk to
+Mossy as well; the purge keeps only the payoff. The route is native because it
+needs a window for mouse aim; `opening_smoke` is the headless CI gate. The
+opening section still duplicates `qa_playthrough_a`; a shared opener is a
+follow-up.
 
 ## Verification
 
-- `opening_smoke`: **37 checks, 0 failures**. It asserts the spark exists before
+- `opening_smoke`: **38 checks, 0 failures**. It asserts the spark exists before
   the gate, sits above eye level, has both shipped recordings, triggers the hint
   on approach, queues or speaks the hint rather than dropping it, saves the
   discovery on zap, checks the sapling's collider, verifies the freed spark's Y
   actually rises, leaves `sunbeam_count()` at zero, survives a reload, and drops
-  stale sunbeam progress when the gate opens.
-- `qa_first_fifteen`: **18 checks, 0 failures** in `build/qa/first-fifteen5/`.
-  A fresh save, normal input and no teleporting: 31 s from the first control to
-  the open Grove arch, with the First Spark (`spark=true`) and all three
-  sunbeams. The route's spawn, spark, first-beam and gate captures were
-  inspected at 800×450.
-- Full headless suite (`build/qa/alpha11.0-d`): **31 scripts, 0 failures**.
-- Native captures (`build/qa/first-spark4/` and `build/qa/first-fifteen5/`):
+  stale sunbeam progress and the spark hint when the gate opens while keeping
+  the spark payoff.
+- `qa_first_fifteen`: **19 checks, 0 failures** in `build/qa/first-fifteen6/`.
+  A fresh save, real keys and real mouse aim, no teleporting: 32 s from the
+  first control to the open Grove arch, with the First Spark (`spark=true`) and
+  all three sunbeams; the timer includes three capture waits. The route's spawn,
+  spark, first-beam and gate captures were inspected at 800×450.
+- Full headless suite (`build/qa/alpha11.0-e`): **31 scripts, 0 failures**.
+- Native captures (`build/qa/first-spark4/` and `build/qa/first-fifteen6/`):
   `first-spark.png` and `first-spark-freed.png` show the spark inside the sapling
-  and the freed spark off its old aim point; the gate frame shows the open arch,
-  Honey and 3/3 sunbeams with no stale caption. This is a visual inspection on
-  the development GPU, not a child playtest.
+  and the freed spark off its old aim point; the real-aim spark frame has the
+  reticle on the spark, and the gate frame shows the open arch, Honey, 3/3
+  sunbeams and the kept spark payoff, not stale sunbeam or hint progress. This is
+  a visual inspection on the development GPU, not a child playtest.
 - Not verified: a human listener for the two clips, a controller/touch zap of
   the small target, a child's discovery of the sapling without the hint, and a
-  child-paced first fifteen (31 s is a scripted route with perfect input). Those
+  child-paced first fifteen (32 s is a scripted route with perfect input). Those
   remain open for the milestone's completion.
 
 ## What is next in 11.0
@@ -95,6 +105,9 @@ quip, then asserts only the stale line is dropped.
    remove that QA workaround.
 2. Add the cold-open humour beat, then capture the full first fifteen minutes
    with a child's pacing in mind.
+3. Share the opening-route helper with `qa_playthrough_a` and add a headless
+   progression variant; the native route is the capture gate and
+   `opening_smoke` is the CI gate.
 
 The milestone is not complete: the full-opening capture and the child-paced check
 are still owed.

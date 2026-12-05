@@ -10,18 +10,19 @@ session left.
 > tag at `24a808c`.
 >
 > **Alpha 11.0 First Spark and timed route (5 December 2026, `e203db5`,
-> `a86ae75`, `5289cae`).** The First Spark is a little spark caught in a sapling
+> `a86ae75`, `4e5d415`).** The First Spark is a little spark caught in a sapling
 > at `(-6.5, 24.5)`, visible above eye level on the way to the first sunbeam.
 > Honey points it out, the child zaps it free, and it sneezes up to the Star
 > Tree. The save uses the existing discovery path with a sanitizer whitelist;
 > the first audit's release/queue/collision findings are fixed in `a86ae75`.
-> `qa_first_fifteen.gd` then walks a fresh save with normal input from the first
-> control to the open Grove arch: **18/18, 31 s**, spark found, 3/3 sunbeams, no
-> teleporting; captures are in `godot/build/qa/first-fifteen5/` (spawn, spark,
-> first beam, gate) and were inspected. The route caught a queued “Two
-> sunbeams!” line playing after the gate; the opening now drops stale progress
-> while keeping the spark payoff. `opening_smoke` is 37/37 and the full suite is
-> 31/0 in `alpha11.0-d`; 152 baked clips. Next: the post-Cove QA state cleanup,
+> `qa_first_fifteen.gd` then walks a fresh save with real keys and mouse aim from
+> the first control to the open Grove arch: **19/19, 32 s**, spark found, 3/3
+> sunbeams, no teleporting; the timer includes three capture waits. Captures are
+> in `godot/build/qa/first-fifteen6/` (spawn, spark, first beam, gate) and were
+> inspected. The route caught a queued “Two sunbeams!” line playing after the
+> gate; the opening now drops stale progress and the spark hint while keeping
+> only the payoff. `opening_smoke` is 38/38 and the full suite is
+> 31/0 in `alpha11.0-e`; 152 baked clips. Next: the post-Cove QA state cleanup,
 > then the cold-open humour beat and the full-opening capture.
 
 `ALPHA9_PROGRESS.md` is the Alpha 9/10 checkpoint history and
@@ -306,7 +307,7 @@ twenty (10+10, 12+8, 9+11, 15+5) and three place-value pages (14, 12, 17). The L
   repaired bare-letter successes replace old files. The first listening checks
   are **ck, ss, ff, ch, th, ng**, the six new sight words and the number
   phrasing; the full list is in `docs/iterations/57-curriculum-breadth.md`. Still unheard:
-  beta.46's 31 story lines (**/ks/** for **x**, **ll**, **sh**), the B-14 14
+  beta.46's 32 story lines (**/ks/** for **x**, **ll**, **sh**), the B-14 14
   lines, the four title lines, the B-13 lines, the B-17 lines, the B-16 payment
   lines, the B-10 price lines, the Counting Cairn, the tide pool lines and
   *fish*, the Twin Spouts lines, the cat gate, and the phoneme clips.
@@ -354,7 +355,7 @@ pass starts with the 18 new Sun Clock lines — the three **sunrise / midday /
 sunset** asks, their hints and successes, the final success, replay invitation,
 practice success and Sunstone discovery — then beta.47's 63 Library clips
 (**ck, ss, ff, ch, th, ng**, the six sight words and the number phrasing), then
-beta.46's 31 story lines, the B-14 lines and the four title lines.
+beta.46's 32 story lines, the B-14 lines and the four title lines.
 
 The physical playtest still comes before device-only tuning (B-06). Controller
 and touchscreen paths were driven through real browser events but still have no

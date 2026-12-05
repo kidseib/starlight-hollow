@@ -1,7 +1,7 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 10.9 PUBLISHED (tag `godot-alpha.10.9`, `24a808c`); 11.0's First Spark and its 31 s timed fresh-save route are in, audit-fixed and green; next is the post-Cove state cleanup and the cold-open humour beat.**
-Updated: 5 December 2026 · Branch `godot-development` · HEAD `5289cae` (code; docs checkpoint on top)
+**Status: ACTIVE — 10.9 PUBLISHED (tag `godot-alpha.10.9`, `24a808c`); 11.0's First Spark and its 32 s timed fresh-save route are in, audit-fixed and green; next is the post-Cove state cleanup and the cold-open humour beat.**
+Updated: 5 December 2026 · Branch `godot-development` · HEAD `4e5d415` (code; docs checkpoint on top)
 Last published: `godot-alpha.10.9` at `24a808c`
 Version: `godot-alpha.10.9` (published; 11.0 bumps on its first release)
 Current milestone: **11.0 — The First Fifteen Minutes (in progress)**
@@ -146,10 +146,12 @@ assuming success.
 | 5 Dec 2026 | `opening_smoke` after the fix | **PASS — 34 checks, 0 failures**, including solid trunk, hint queued/served, spark Y actually rising, unchanged sunbeam path and reload |
 | 5 Dec 2026 | Full suite after the fix (`build/qa/alpha11.0-b`) | **PASS — 31 scripts, 0 failures** |
 | 5 Dec 2026 | Native First Spark capture (`build/qa/first-spark4/`) | **CAPTURED** — spark reads inside the sapling and the payoff caption/flight inspected; no human playtest |
-| 5 Dec 2026 | `qa_first_fifteen` native scenario (`build/qa/first-fifteen5/`) | **PASS — 18 checks, 0 failures** in 31 s from the first control to the open Grove arch; First Spark true, three sunbeams, gate open; normal input, no teleporting |
-| 5 Dec 2026 | Four timed-route captures (`build/qa/first-fifteen5/`) | **INSPECTED** — spawn, spark, first beam and gate at 800×450; the old run caught a queued “Two sunbeams!” at the gate and the fix was rechecked |
-| 5 Dec 2026 | `opening_smoke` after the stale-line purge | **PASS — 37 checks, 0 failures**, including the seeded stale-line, spark-payoff and non-opening-line queue checks |
-| 5 Dec 2026 | Full suite after the route and purge (`build/qa/alpha11.0-d`) | **PASS — 31 scripts, 0 failures** |
+| 5 Dec 2026 | `qa_first_fifteen` native scenario (`build/qa/first-fifteen6/`) | **PASS — 19 checks, 0 failures** in 32 s from the first control to the open Grove arch; First Spark true, three sunbeams, gate open; real mouse aim and keys, no teleporting; the timer includes three capture waits |
+| 5 Dec 2026 | Four timed-route captures (`build/qa/first-fifteen6/`) | **INSPECTED** — spawn, spark, first beam and gate at 800×450; the real-aim spark frame and the gate (kept payoff, no stale progress) were checked |
+| 5 Dec 2026 | `opening_smoke` after the stale-line purge | **PASS — 38 checks, 0 failures**, including the seeded stale-line, spark-payoff and non-opening-line queue checks |
+| 5 Dec 2026 | Full suite after the route and purge (`build/qa/alpha11.0-e`) | **PASS — 31 scripts, 0 failures** |
+| 5 Dec 2026 | Independent audit #2 | **FOUND** the missing timed route and stale facts; route built and facts fixed |
+| 5 Dec 2026 | Independent audit #3 | **FOUND** the route's direct-setter aim and the kept spark hint; real mouse aim and exact payoff retention fixed; 19/19, 38/38 and 31/0 rechecked |
 | 5 Dec 2026 | Independent audit #1 | **FOUND** the carry overlap, the step-back reset and the *blaster* wording; all three fixed and covered by assertions |
 | 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
 | 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
@@ -204,7 +206,7 @@ release candidate (the preparation log has 206 passing assertions).
 
 ## 7. Roadmap position
 
-**Now:** 11.0 is in progress; the First Spark and the 31 s timed fresh-save
+**Now:** 11.0 is in progress; the First Spark and the 32 s timed fresh-save
 route to the Grove gate are shipped and green. **Next:** reproduce and remove the
 post-Cove QA state workaround, then add the cold-open humour beat and capture the
 full opening. **Next milestones:** 11.1 Every Island Has an Hour → 11.2
@@ -233,7 +235,7 @@ Take the first item that is not done. Keep this list short and concrete.
 1. ~~Publish 10.9.~~ **DONE** — tag `godot-alpha.10.9` at `24a808c`, release
    run `47482547824`, 62 assets verified. Start at item 2.
 2. **11.0 / W2 — the first fifteen minutes. START HERE; the First Spark and the
-   31 s timed fresh-save route are done and audited.** The route proves the
+   32 s timed fresh-save route are done and audited.** The route proves the
    mechanics with perfect input, not a child's pace; it is not a substitute for
    the first-fifteen capture. Remaining: reproduce the post-Cove state that
    forced campaign6's clean re-entry and remove that QA workaround; add the
