@@ -1,6 +1,6 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 10.9 release candidate; publish, verify, then start 11.0.**
+**Status: ACTIVE — 10.9 release candidate; the first CI run failed on an accidental Grove B solve, now fixed; final gate then publish.**
 Updated: 5 December 2026 · Branch `godot-development`
 Prepared from: `624967d` · Last published: `godot-alpha.10.8` at `1b15127`
 Version: `godot-alpha.10.9` (release commit) · Last published: `godot-alpha.10.8` at `1b15127`
@@ -133,6 +133,11 @@ assuming success.
 | 5 Dec 2026 | `qa_complete_campaign` native scenario | **PASS — 102 checks, 0 failures** in `build/qa/alpha10.9-campaign4/`; its final walk used the temporary placement fallback |
 | 5 Dec 2026 | `qa_complete_campaign` after the heading, clean re-entry and walk assertion | **PASS — 103 checks, 0 failures** in `build/qa/alpha10.9-campaign6/`; the walk PASS is real |
 | 5 Dec 2026 | Full suite on the fixed tree (`-Out build/qa/alpha10.9-b`) | **PASS — 31 scripts, 0 failures**, including carry geometry, step-back and shape-content parity |
+| 5 Dec 2026 | First `[release]` push `68850bf` | **CI FAILED** at `windows-preview`: the headless campaign solved `grove-b` by accident; no tag created |
+| 5 Dec 2026 | Grove B nook moved west, off the S-letterling route | **FIXED**; exact CI headless campaign now **103 checks, 0 failures** with the walk PASS |
+| 5 Dec 2026 | Full suite after the move (`-Out build/qa/alpha10.9-c`) | **PASS — 31 scripts, 0 failures** |
+| 5 Dec 2026 | Windows export after the move | **PASS — 192,464,704 bytes**, 05:04 UTC; packaged smoke exit 0, 118.0 FPS mean / 8.36 ms p95 |
+| 5 Dec 2026 | Windowed campaign after the move | **RUNNING** in `build/qa/alpha10.9-campaign7/` |
 | 5 Dec 2026 | Independent audit #1 | **FOUND** the carry overlap, the step-back reset and the *blaster* wording; all three fixed and covered by assertions |
 | 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
 | 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
@@ -171,7 +176,9 @@ release candidate (the preparation log has 206 passing assertions).
   five Grove stops. No answer row remains in Meadow or Grove. The carry stones
   ring the clearing at 4.8 m and the hollow sits at 2.55 m, so no stone can be
   picked up and delivered in one walk; the step lessons treat an already-placed
-  letter as checking your work, not a miss. **22 stations remain quiz-shaped**
+  letter as checking your work, not a miss. The Grove B nook moved west of the
+  S-letterling route after the first release job showed the campaign could solve
+  it in passing. **22 stations remain quiz-shaped**
   in Falls, Peaks, Words and Cove. **14 of 18 staged puzzles** still carry
   `pick`/`sequence`, but five of those are already physical crossings; nine are
   answer rows. `docs/education-inventory.md` names every one and its proposed
@@ -184,9 +191,9 @@ release candidate (the preparation log has 206 passing assertions).
 
 ## 7. Roadmap position
 
-**Now:** 10.9 release candidate; the record is reconciled and publication is the
-last step. **Next three:** publish `godot-alpha.10.9` and verify the tag → 11.0
-The First Fifteen Minutes → 11.1 Every Island Has an Hour.
+**Now:** 10.9 release candidate; the first CI failure is fixed and the final
+windowed campaign is running. **Next three:** publish `godot-alpha.10.9` and
+verify the tag → 11.0 The First Fifteen Minutes → 11.1 Every Island Has an Hour.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner

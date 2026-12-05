@@ -47,10 +47,18 @@ func _finish_chapter() -> void:
 			if not game.progress.stars.has("peaks"):
 				return
 	var used_practice: bool = game.progress.solved.has("meadow-shape") or game.progress.solved.has("meadow-color")
+	var solved_practice: Array[String] = []
+	if game.progress.solved.has("meadow-shape"):
+		solved_practice.append("meadow-shape")
+	if game.progress.solved.has("meadow-color"):
+		solved_practice.append("meadow-color")
 	for region: String in game.catalog.star_order:
 		for station: Dictionary in game.catalog.zones[region].stations:
-			used_practice = used_practice or game.progress.solved.has(station.id)
-	_check(not used_practice, "The island adventures advance the campaign without a practice sign")
+			if game.progress.solved.has(station.id):
+				used_practice = true
+				if not solved_practice.has(station.id):
+					solved_practice.append(station.id)
+	_check(not used_practice, "The island adventures advance the campaign without a practice sign (solved: %s)" % str(solved_practice))
 	# Arriving from the Cove can leave a celebration card or a queued recording
 	# holding the avatar. Resume first, then walk the designed path; if the
 	# dodge routine still catches a fence, place the explorer at the tree so the

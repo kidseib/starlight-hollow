@@ -18,9 +18,13 @@ true right now; older notes below describe what was true when they were written.
 > holds the quiz count at 22 station / 14 staged and only lets it fall. The
 > shape tutorial's three stones are physical and its caption now asks the child
 > to wake the meadow instead of a tool. 150 baked clips. Full suite 31 scripts
-> green; `qa_complete_campaign` 103 checks green, including the arrival walk. First audit found and fixed the
-> carry overlap, step-back reset and wording. Windows export is 192,464,704 bytes and the packaged smoke exits 0 at 118 FPS
-> mean / 8.35 ms p95 / 784 draw calls. No human, controller, touch or child pass.
+> green; `qa_complete_campaign` 103 checks green, including the arrival walk. Audits found and fixed the
+> carry overlap, step-back reset, wording and a false PowerShell exit. The first
+> `[release]` push failed in CI because the headless campaign solved Grove B by
+> accident; the nook moved west of the S route and the exact CI command now
+> passes 103/0. Windows export is 192,464,704 bytes and the packaged smoke exits
+> 0 at 118 FPS mean / 8.36 ms p95 / 784 draw calls. No human, controller, touch or
+> child pass.
 >
 > **Alpha 10.8 published (5 December 2026, tag `1b15127`).** The mystery now
 > ends at the Star Tree: Honey brings the key, you turn it, the tree wakes. The

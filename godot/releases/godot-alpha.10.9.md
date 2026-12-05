@@ -62,10 +62,31 @@ inventory and queued behind the remaining Falls and Peaks station lessons.
 - 14 new Kokoro clips (prompts and hints) are baked and shipped; the voice
   manifest is 150 current clips.
 
+## The Grove B nook moved
+
+The first release job of this milestone failed its own campaign gate. The B practice
+nook's carry ring reached the path to the S letterling, so the headless
+campaign picked up the B stone in passing and delivered it to the hollow: the
+run solved a practice lesson without meaning to. The nook moved west, away from
+the Sun Arch path, and the headless campaign is now 103 checks / 0 failures. The
+B, D and P stones still read from the path, but the route no longer touches
+them.
+
+## Note on the first release attempt
+
+The first `[release]` push (`68850bf`) failed in the Windows preview job before
+any tag was created. The cause was the accidental Grove B solve above, which
+only appeared under the CI's fixed-fps headless route. No version was published
+and `godot-alpha.10.9` stayed free. This build is the fix: the nook moved, the
+CI test list now runs `lesson_budget` and `physical_lessons` too, the full suite
+is re-run, the Windows artifact is rebuilt and the packaged smoke is repeated.
+
 ## Verified
 
-- Full headless suite, fresh output directory: **31 scripts, 0 failures**,
-  including the new `lesson_budget` and `physical_lessons` gates.
+- Full headless suite, fresh output directory (`build/qa/alpha10.9-c`): **31
+  scripts, 0 failures**, including `lesson_budget` and `physical_lessons`.
+- The exact CI headless campaign (`--fixed-fps 60`): **103 checks, 0 failures**,
+  including the arrival walk.
 - `adventure_smoke` (full campaign and finale), `quest_smoke` and
   `quest_campaign_smoke`: 0 failures.
 - `qa_complete_campaign`: **103 checks, 0 failures**, including the arrival walk
@@ -76,10 +97,10 @@ inventory and queued behind the remaining Falls and Peaks station lessons.
 - Native capture of the shape stones, colour stones, carrying, the colour solve
   and the Grove spelling and B lessons.
 - Windows export: `StarlightHollow.exe`, **192,464,704 bytes**, version
-  `godot-alpha.10.9`, built 5 December 2026. The packaged smoke exits 0 and
-  reports **118.0 FPS mean / 8.35 ms p95**, **784 mean draw calls** and 124 MB
-  video memory on the development Radeon. This is one machine, not a hardware
-  matrix.
+  `godot-alpha.10.9`, rebuilt at 05:04 UTC after the Grove B move. The packaged
+  smoke exits 0 and reports **118.0 FPS mean / 8.36 ms p95**, **784 mean draw
+  calls** and 124 MB video memory on the development Radeon. This is one machine,
+  not a hardware matrix.
 
 ## What this build does not contain
 

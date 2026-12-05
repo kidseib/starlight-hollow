@@ -93,6 +93,23 @@ stone that walks itself home. No timer, no score, no failure state.
   the explorer. The placement remains only as a labelled fallback if a future
   fence dodge fails.
 
+## The first release job and the Grove B move
+
+The first `[release]` push (`68850bf`) failed in the Windows preview job. The
+headless campaign's `used_practice` assertion found `grove-b` solved even though
+the script never visits a practice sign. The B nook at `(-18, 16)` had its carry
+ring across the path to the S letterling at `(-19, 9)`, so the walk picked up the
+centre B stone and delivered it to the hollow in passing. The windowed run had
+not hit it; the CI's fixed-fps route did.
+
+The nook moved to `(-24, 22)`, west of the S route, and the exact CI command
+(`--fixed-fps 60`, headless) now passes 103/0 with the walk assertion. The B, D
+and P stones still read from the path, but the route no longer touches the ring.
+This is a content-layout fix, not a test exemption: the campaign assertion is
+unchanged and still fails on any solved practice station. The Windows artifact
+was rebuilt after the move and the packaged smoke repeated; the workstation
+suite was rerun as `alpha10.9-c` (31/0).
+
 ## Budget and the next slice
 
 `lesson_budget_smoke.gd` is the honest count: 22 of 29 stations are still

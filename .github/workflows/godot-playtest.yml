@@ -119,6 +119,8 @@ jobs:
           "$engine" --headless --path godot --script res://tests/facing_smoke.gd
           "$engine" --headless --path godot --script res://tests/art_style_smoke.gd
           "$engine" --headless --path godot --script res://tests/lesson_retry_smoke.gd
+          "$engine" --headless --path godot --script res://tests/lesson_budget_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/physical_lessons_smoke.gd
           "$engine" --headless --path godot --script res://tests/moving_targets_smoke.gd
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/music_smoke.gd
           "$engine" --headless --path godot --audio-driver Dummy --script res://tests/voice_library_smoke.gd
