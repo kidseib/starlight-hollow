@@ -326,6 +326,9 @@ func _exercise_library() -> void:
 
 
 func _solve(lesson: LessonStation) -> void:
+	if not lesson.physical.is_empty():
+		await _solve_physical(lesson)
+		return
 	explorer.position = lesson.to_global(Vector3(0, 0.35, 5.5))
 	await _frames(4)
 	var limit := 3000
@@ -337,6 +340,27 @@ func _solve(lesson: LessonStation) -> void:
 			if lesson.choices[i].key == answer:
 				await _zap(lesson.targets[i].global_position)
 				break
+
+
+func _solve_physical(lesson: LessonStation) -> void:
+	lesson.approach()
+	await _frames(4)
+	for answer: String in lesson.definition.answers:
+		var index := -1
+		for i in lesson.choices.size():
+			if lesson.choices[i].key == answer:
+				index = i
+				break
+		if index < 0:
+			continue
+		if lesson.physical == "step":
+			explorer.position = lesson.step_pads[index].global_position + Vector3.UP * 0.12
+			await _frames(9)
+			continue
+		explorer.position = lesson.item_nodes[index].global_position + Vector3.UP * 0.15
+		await _frames(7)
+		explorer.position = lesson.fixture.global_position + Vector3(0, 0.15, 1.1)
+		await _frames(10)
 
 
 func _solve_bonus(lesson: LessonStation) -> void:
@@ -397,9 +421,10 @@ func _solve_shape() -> void:
 	await _frames(4)
 	for i in game.station.lesson.choices.size():
 		if game.station.lesson.choices[i] == game.station.lesson.answer:
-			await _zap(game.station.pads[i].global_position)
+			explorer.position = game.station.pad_nodes[i].global_position + Vector3.DOWN * 0.62
 			break
-	_check(game.station.solved and game.progress.solved.has("meadow-shape"), "Solved the meadow shape sign")
+	await _frames(12)
+	_check(game.station.solved and game.progress.solved.has("meadow-shape"), "Stepping on the triangle stone solves the meadow shape sign")
 
 
 func _unlock_all_for_tour() -> void:

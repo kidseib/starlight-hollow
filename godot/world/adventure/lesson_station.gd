@@ -42,6 +42,26 @@ var beat_player: AudioStreamPlayer3D
 var beat_audio := {}
 var focused := true
 var focus_layers := {}
+## Non-empty when this stop teaches by doing instead of by zapping an answer
+## row. "carry" lessons put loose stones in the world and ask the child to bring
+## the right one to the hollow; "step" lessons put letter stones on the ground
+## and ask for them in order. Both keep the same save id, reward and signals.
+var physical := ""
+var fixture: Node3D
+var item_nodes: Array[Node3D] = []
+var item_icons: Array[Sprite3D] = []
+var item_targets: Array[ZapTarget] = []
+var item_homes: Array[Vector3] = []
+var item_keys: Array[String] = []
+var item_placed: Array[bool] = []
+var carrying := -1
+var sockets: Array[Node3D] = []
+var socket_icons: Array[Sprite3D] = []
+var socket_rings: Array[MeshInstance3D] = []
+var step_pads: Array[MeshInstance3D] = []
+var step_materials: Array[Material] = []
+var step_latch := -1
+var chime: AudioStreamPlayer3D
 
 
 func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0) -> void:
@@ -52,6 +72,7 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 	page = saved_page
 	choices = definition.choices
 	answers = definition.answers
+	physical = str(data.get("physical", ""))
 	moving = bool(data.get("moving", false))
 	if definition.kind == "pages":
 		choices = definition.rounds[page].choices
@@ -103,6 +124,11 @@ func _ready() -> void:
 	for i in 2:
 		var step := Scenery.column(self, 0.42, 0.06, Vector3((i - 0.5) * 0.62, 0.03, 1.52 + i * 0.42), stone, 7)
 		step.scale.z = 0.62
+	if not physical.is_empty():
+		_build_physical()
+		if solved:
+			_finish_physical()
+		return
 	var count: int = choices.size()
 	if definition.kind == "pages":
 		for item: Dictionary in definition.rounds:
@@ -144,6 +170,253 @@ func _ready() -> void:
 			"tap": _beat_tone(710.0, 0.12, 0.45)}
 	if solved:
 		_finish_visuals()
+
+
+func _build_physical() -> void:
+	if solved:
+		progress = answers.size()
+	chime = AudioStreamPlayer3D.new()
+	chime.unit_size = 7
+	add_child(chime)
+	if physical == "step":
+		_build_step_stones()
+	else:
+		_build_carry_stones()
+
+
+func _build_carry_stones() -> void:
+	var stone := Scenery.material(Color("#b9aa92"))
+	var wood := Scenery.material(Color("#8a5b3c"))
+	var moss := Scenery.material(Color("#6f9b58"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.5)
+	var dim := Scenery.material(Color("#cfc6b6"))
+	fixture = Node3D.new()
+	fixture.name = "SortingHollow"
+	add_child(fixture)
+	fixture.position = Vector3(0, 0, 2.55)
+	Scenery.column(fixture, 0.76, 0.26, Vector3(0, 0.13, 0), stone, 14)
+	Scenery.column(fixture, 0.64, 0.09, Vector3(0, 0.30, 0), wood, 14)
+	var lip := Scenery.ring(fixture, 0.67, 0.05, Vector3(0, 0.35, 0), moss)
+	lip.rotation.x = PI * 0.5
+	var count: int = answers.size()
+	for i in count:
+		var x: float = (float(i) - (count - 1) * 0.5) * 0.74
+		var ring := Scenery.ring(fixture, 0.23, 0.045, Vector3(x, 0.40, 0), gold)
+		ring.rotation.x = PI * 0.5
+		socket_rings.append(ring)
+		var card := FaceCamera.new()
+		fixture.add_child(card)
+		card.position = Vector3(x, 0.96, -0.05)
+		Scenery.orb(card, 0.37, Vector3.ZERO, dim).scale.z = 0.20
+		socket_icons.append(Scenery.picture(card, catalog.glyph(_answer_glyph(i)), 0.62, Vector3(0, 0, 0.07), false))
+	# The loose stones sit on plinths in a fan so the walk to each one is part of
+	# the lesson. Nothing is placed on the approach line to the hollow.
+	var spread := 56.0 if choices.size() > 1 else 0.0
+	for i in choices.size():
+		var angle := deg_to_rad((float(i) - (choices.size() - 1) * 0.5) * spread)
+		var home := Vector3(sin(angle) * 3.55, 0.62, cos(angle) * 3.55 + 0.55)
+		Scenery.column(self, 0.27, 0.18, Vector3(home.x, 0.09, home.z), stone, 9)
+		Scenery.ring(self, 0.30, 0.035, Vector3(home.x, 0.20, home.z), moss)
+		var node := Node3D.new()
+		node.name = "LooseStone%d" % i
+		add_child(node)
+		node.position = home
+		# A flat rune stone with a camera-facing glyph. The old sphere read as an
+		# egg and its letter turned away whenever the idle spin came round.
+		Scenery.column(node, 0.34, 0.10, Vector3.ZERO, Scenery.material(Color("#efe0c4"), 0.12), 18)
+		item_icons.append(Scenery.picture(node, catalog.glyph(int(choices[i].glyph)), 0.56, Vector3(0, 0.18, 0), true))
+		var target := ZapTarget.new(Vector3(1.2, 1.3, 1.2))
+		node.add_child(target)
+		target.zapped.connect(_pick_up.bind(i))
+		item_nodes.append(node)
+		item_targets.append(target)
+		item_homes.append(home)
+		item_keys.append(str(choices[i].key))
+		item_placed.append(false)
+
+
+func _build_step_stones() -> void:
+	var stone := Scenery.material(Color("#b9aa92"))
+	var wood := Scenery.material(Color("#8a5b3c"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.5)
+	# A fan sweeping to the right of the booth. Nothing lands on the walk-up
+	# line, so a child arriving at the sign cannot answer by accident.
+	for i in choices.size():
+		var angle := deg_to_rad(50.0 + i * 40.0)
+		var at := Vector3(sin(angle) * 3.3, 0.0, cos(angle) * 3.3 + 0.15)
+		var surface := Scenery.material(accent.lerp(Color("#fff1c9"), 0.35 + 0.15 * (i % 2)), 0.18)
+		var pad := Scenery.column(self, 0.62, 0.10, at + Vector3(0, 0.05, 0), surface, 24)
+		step_pads.append(pad)
+		step_materials.append(surface)
+		var halo := Scenery.ring(self, 0.66, 0.038, at + Vector3(0, 0.10, 0), gold)
+		halo.rotation.x = PI * 0.5
+		Scenery.column(self, 0.05, 0.66, at + Vector3(0, 0.40, 0), wood, 6)
+		var card := FaceCamera.new()
+		add_child(card)
+		card.position = at + Vector3(0, 1.10, 0)
+		Scenery.orb(card, 0.42, Vector3.ZERO, stone).scale.z = 0.18
+		Scenery.picture(card, catalog.glyph(int(choices[i].glyph)), 0.68, Vector3(0, 0, 0.07), false)
+
+
+func _answer_glyph(index: int) -> int:
+	for choice: Dictionary in choices:
+		if str(choice.key) == str(answers[mini(index, answers.size() - 1)]):
+			return int(choice.glyph)
+	return int(choices[0].glyph)
+
+
+func _animate_physical() -> void:
+	var player := get_tree().get_first_node_in_group("explorer") as Explorer
+	for i in item_nodes.size():
+		var node := item_nodes[i]
+		if not is_instance_valid(node) or not node.visible:
+			continue
+		if i == carrying:
+			if player != null:
+				node.global_position = player.global_position + Vector3.UP * 0.96 + player.basis.x * 0.40 - player.basis.z * 0.74
+				node.rotation.y = player.rotation.y
+				node.scale = Vector3.ONE * 0.52
+			continue
+		node.position = item_homes[i] + Vector3(0, sin(time * 2.1 + i * 1.4) * 0.055, 0)
+
+
+func _tick_physical(delta: float) -> void:
+	if solved:
+		return
+	var player := get_tree().get_first_node_in_group("explorer") as Explorer
+	if player == null or not player.active or not visible:
+		return
+	if physical == "step":
+		_tick_step(player)
+	else:
+		_tick_carry(player)
+
+
+func _tick_carry(player: Explorer) -> void:
+	if carrying < 0:
+		for i in item_nodes.size():
+			if not item_nodes[i].visible or item_placed[i]:
+				continue
+			var gap := player.global_position - item_nodes[i].global_position
+			if Vector2(gap.x, gap.z).length() < 0.95 and absf(gap.y) < 1.7:
+				_pick_up(i)
+				break
+	if carrying < 0:
+		return
+	var reach := player.global_position - fixture.global_position
+	if Vector2(reach.x, reach.z).length() < 1.35 and absf(reach.y) < 2.2:
+		_deposit(carrying)
+
+
+func _pick_up(index: int) -> void:
+	if solved or carrying >= 0 or index < 0 or index >= item_nodes.size():
+		return
+	if not item_nodes[index].visible or item_placed[index]:
+		return
+	carrying = index
+	item_targets[index].set_deferred("collision_layer", 0)
+	_play_tone(640.0, 0.16, 0.10)
+
+
+func _deposit(index: int) -> void:
+	var node := item_nodes[index]
+	var wanted := str(answers[mini(progress, answers.size() - 1)])
+	if str(item_keys[index]) == wanted:
+		item_placed[index] = true
+		node.visible = false
+		progress += 1
+		advanced.emit(self, progress)
+		if progress - 1 < socket_icons.size():
+			socket_icons[progress - 1].modulate = Color.WHITE
+		if progress - 1 < socket_rings.size():
+			socket_rings[progress - 1].material_override = Scenery.material(Color("#b7ff9c"), 0.8)
+		_play_tone(720.0 + progress * 90.0, 0.18, 0.06)
+		carrying = -1
+		if progress >= answers.size():
+			_complete()
+		return
+	misses += 1
+	total_misses += 1
+	narrated.emit(definition.get("hint", catalog.lines.retry))
+	var home := to_global(item_homes[index])
+	var tween := create_tween()
+	tween.tween_property(node, "global_position", home, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(node, "scale", Vector3.ONE, 0.42)
+	carrying = -1
+	item_targets[index].set_deferred("collision_layer", 2)
+	var wobble := create_tween()
+	wobble.tween_property(fixture, "rotation_degrees:z", 3.0, 0.07)
+	wobble.tween_property(fixture, "rotation_degrees:z", -3.0, 0.10)
+	wobble.tween_property(fixture, "rotation_degrees:z", 0.0, 0.08)
+	_play_tone(150.0, 0.18, 0.45)
+
+
+func _tick_step(player: Explorer) -> void:
+	var on := -1
+	for i in step_pads.size():
+		var gap := player.global_position - step_pads[i].global_position
+		if Vector2(gap.x, gap.z).length() < 0.78 and absf(gap.y) < 1.1:
+			on = i
+	if on == step_latch:
+		return
+	step_latch = on
+	if on < 0:
+		return
+	if str(choices[on].key) == str(answers[mini(progress, answers.size() - 1)]):
+		progress += 1
+		advanced.emit(self, progress)
+		step_pads[on].material_override = Scenery.material(Color("#b7ff9c"), 0.55)
+		_play_tone(700.0 + progress * 100.0, 0.16, 0.05)
+		if progress >= answers.size():
+			_complete()
+		return
+	misses += 1
+	total_misses += 1
+	narrated.emit(definition.get("hint", catalog.lines.retry))
+	progress = 0
+	for i in step_pads.size():
+		step_pads[i].material_override = step_materials[i]
+
+
+func _finish_physical() -> void:
+	if is_instance_valid(beacon):
+		beacon.visible = false
+	for node in item_nodes:
+		if is_instance_valid(node):
+			node.visible = false
+	for icon in socket_icons:
+		icon.modulate = Color.WHITE
+	for ring in socket_rings:
+		ring.material_override = Scenery.material(Color("#c0ff97"), 0.8)
+	for pad in step_pads:
+		pad.material_override = Scenery.material(Color("#c0ff97"), 0.6)
+
+
+func _play_tone(frequency: float, length_seconds: float, noise_mix: float) -> void:
+	if not is_instance_valid(chime):
+		return
+	chime.stream = _tone(frequency, length_seconds, noise_mix)
+	chime.play()
+
+
+func _tone(frequency: float, length_seconds: float, noise_mix: float) -> AudioStreamWAV:
+	const RATE := 16000
+	var frames := roundi(length_seconds * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = frames * 7 + roundi(frequency)
+	for frame in frames:
+		var t := float(frame) / RATE
+		var envelope := exp(-t * 30.0) * minf(1.0, t * 950.0)
+		var tone := sin(TAU * frequency * t)
+		var sound := lerpf(tone, random.randf_range(-1.0, 1.0), noise_mix) * envelope
+		bytes.encode_s16(frame * 2, roundi(sound * 19000.0))
+	var clip := AudioStreamWAV.new()
+	clip.format = AudioStreamWAV.FORMAT_16_BITS
+	clip.mix_rate = RATE
+	clip.data = bytes
+	return clip
 
 
 func _settle_on_ground() -> void:
@@ -221,6 +494,8 @@ func replay() -> void:
 
 
 func select(index: int) -> void:
+	if not physical.is_empty():
+		return
 	if solved or watching or feedback > 0.0 or not round_ask.is_empty() or index >= choices.size():
 		return
 	if definition.kind in ["memory", "pages", "rhythm"] and not prompted:
@@ -315,6 +590,10 @@ func face_player(_player: Node3D, _delta: float) -> void:
 func _process(delta: float) -> void:
 	time += delta
 	beacon.position.y = 4.68 + sin(time * 2.6) * 0.17
+	if not physical.is_empty():
+		_animate_physical()
+		_tick_physical(delta)
+		return
 	if moving and not solved:
 		for i in mini(targets.size(), choice_home.size()):
 			targets[i].position = choice_home[i] + Vector3(sin(time * 0.95 + i * 1.7) * 0.16, sin(time * 1.35 + i * 0.8) * 0.055, 0.0)
@@ -390,8 +669,11 @@ func _finish_visuals() -> void:
 
 func _complete() -> void:
 	solved = true
-	_restore_choices()
-	_finish_visuals()
+	if physical.is_empty():
+		_restore_choices()
+		_finish_visuals()
+	else:
+		_finish_physical()
 	narrated.emit(definition.get("success", catalog.lines.praise))
 	completed.emit(self)
 

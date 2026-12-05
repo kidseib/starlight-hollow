@@ -12,6 +12,7 @@ var pads: Array[MeshInstance3D] = []
 var pad_nodes: Array[ZapTarget] = []
 var pad_materials: Array[Material] = []
 var narrowed: Array[int] = []
+var step_latch := -1
 var signpost: ZapTarget
 var beacon: MeshInstance3D
 var clock := 0.0
@@ -27,38 +28,57 @@ func _ready() -> void:
 	Scenery.column(self, 2.45, 0.11, Vector3(0, 0.24, 0), lavender)
 	Scenery.column(self, 2.2, 0.035, Vector3(0, 0.31, 0), gold)
 	Scenery.column(self, 2.09, 0.045, Vector3(0, 0.32, 0), stone)
+	# The shapes live on the ground as stepping stones. The old row of cards at
+	# head height taught the shape but asked a child to stand still and zap; a
+	# stone on the path is the verb the lesson is actually about (10.9).
 	for i in lesson.choices.size():
-		var x := (i - (lesson.choices.size() - 1) * 0.5) * 1.44
-		Scenery.column(self, 0.17, 1.88, Vector3(x, 1.08, 0), wood, 8)
-		var pad := ZapTarget.new(Vector3(1.31, 1.38, 0.7))
-		add_child(pad)
-		pad.position = Vector3(x, 2.36, 0)
-		pad.zapped.connect(select.bind(i))
-		pad_nodes.append(pad)
-		var card := FaceCamera.new()
-		pad.add_child(card)
-		var backing := Scenery.column(card, 0.65, 0.22, Vector3.ZERO, gold)
-		backing.rotation_degrees.x = 90
-		var face := Scenery.column(card, 0.59, 0.22, Vector3(0, 0, 0.055), stone)
-		face.rotation_degrees.x = 90
+		var angle := deg_to_rad(50.0 + i * 40.0)
+		var at := Vector3(sin(angle) * 3.65, 0.0, cos(angle) * 3.65 + 0.18)
 		var surface := Scenery.material(lesson.colors[i], 0.25)
-		var offset := Vector3(0, 0, 0.19)
+		var step := Scenery.column(self, 0.72, 0.12, at + Vector3(0, 0.06, 0), stone, 22)
+		step.scale.z = 0.86
+		var halo := Scenery.ring(self, 0.76, 0.04, at + Vector3(0, 0.12, 0), gold)
+		halo.rotation.x = PI * 0.5
 		var glyph: MeshInstance3D
 		match lesson.choices[i]:
 			"triangle":
 				var triangle := PrismMesh.new()
-				triangle.size = Vector3(0.88, 0.78, 0.14)
-				glyph = Scenery.place(card, triangle, offset, surface)
+				triangle.size = Vector3(0.70, 0.62, 0.10)
+				glyph = Scenery.place(self, triangle, at + Vector3(0, 0.16, 0), surface)
+				glyph.rotation_degrees.x = -90
 			"square":
-				glyph = Scenery.box(card, Vector3(0.72, 0.72, 0.14), offset, surface)
+				glyph = Scenery.box(self, Vector3(0.56, 0.07, 0.56), at + Vector3(0, 0.15, 0), surface)
 			"circle":
-				glyph = Scenery.column(card, 0.43, 0.14, offset, surface, 32)
-				glyph.rotation_degrees.x = 90
+				glyph = Scenery.column(self, 0.34, 0.07, at + Vector3(0, 0.15, 0), surface, 24)
 			_:
 				push_error("Unknown shape in lesson: " + lesson.choices[i])
 				continue
 		pads.append(glyph)
 		pad_materials.append(surface)
+		var pad := ZapTarget.new(Vector3(1.20, 1.30, 1.20))
+		add_child(pad)
+		pad.position = at + Vector3(0, 0.72, 0)
+		pad.zapped.connect(select.bind(i))
+		pad_nodes.append(pad)
+		# A small standing marker carries the same shape at eye height so the
+		# stone is legible from the path, not only when the child is on top of it.
+		Scenery.column(self, 0.045, 0.60, at + Vector3(0, 0.38, 0), wood, 6)
+		var card := FaceCamera.new()
+		add_child(card)
+		card.position = at + Vector3(0, 1.05, 0)
+		Scenery.orb(card, 0.40, Vector3.ZERO, stone).scale.z = 0.18
+		# The marker has to carry the shape itself; a plain coloured dot made
+		# the stones indistinguishable from the market's ornaments.
+		match lesson.choices[i]:
+			"triangle":
+				var mark := PrismMesh.new()
+				mark.size = Vector3(0.50, 0.44, 0.08)
+				Scenery.place(card, mark, Vector3(0, 0, 0.07), surface)
+			"square":
+				Scenery.box(card, Vector3(0.40, 0.40, 0.08), Vector3(0, 0, 0.07), surface)
+			"circle":
+				var disc := Scenery.column(card, 0.23, 0.08, Vector3(0, 0, 0.07), surface, 24)
+				disc.rotation_degrees.x = 90
 	signpost = ZapTarget.new(Vector3(1.4, 1.25, 0.7))
 	add_child(signpost)
 	signpost.position = Vector3(0, 2.95, -0.32)
@@ -89,6 +109,21 @@ func _process(delta: float) -> void:
 	clock += delta
 	beacon.position.y = 4.08 + sin(clock * 3.0) * 0.16
 	beacon.rotation.y = sin(clock * 1.5) * 0.3
+	if solved or not visible:
+		return
+	var player := get_tree().get_first_node_in_group("explorer") as Explorer
+	if player == null or not player.active:
+		return
+	var on := -1
+	for i in pad_nodes.size():
+		var gap := player.global_position - pad_nodes[i].global_position
+		if Vector2(gap.x, gap.z).length() < 0.82 and absf(gap.y) < 1.25:
+			on = i
+	if on == step_latch:
+		return
+	step_latch = on
+	if on >= 0 and not narrowed.has(on):
+		select(on)
 
 
 func approach() -> void:

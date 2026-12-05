@@ -419,7 +419,8 @@
           "id": "meadow-shape",
           "subject": "Shapes",
           "study": "patterns",
-          "kind": "pick",
+          "kind": "step",
+          "physical": "step",
           "at": [
             -13,
             -0.7465301973459179,
@@ -446,19 +447,20 @@
             "triangle"
           ],
           "prompt": [
-            "station-prompt-51cf70b5",
-            "Welcome, explorer! Zap the triangle to wake up your blaster!"
+            "physical-prompt-meadow-shape",
+            "Welcome, explorer! Step on the triangle stone to wake up your blaster!"
           ],
           "hint": [
-            "station-hint-44194190",
-            "A triangle has three pointy corners. Zap that one!"
+            "physical-hint-meadow-shape",
+            "A triangle has three pointy corners. Stand on the triangle stone!"
           ]
         },
         {
           "id": "meadow-color",
           "subject": "Colors",
           "study": "patterns",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             13,
             -0.7362529894186942,
@@ -485,12 +487,12 @@
             "blue"
           ],
           "prompt": [
-            "station-prompt-358387f9",
-            "Now zap the blue star!"
+            "physical-prompt-meadow-color",
+            "Now carry the blue star to the star hollow!"
           ],
           "hint": [
-            "station-hint-d34d2f44",
-            "Blue is the color of the sky. Find the blue star!"
+            "physical-hint-meadow-color",
+            "Blue is the color of the sky. Find the blue star and carry it here!"
           ]
         }
       ],
@@ -934,7 +936,8 @@
           "id": "grove-b",
           "subject": "Letter sounds",
           "study": "letters",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -18,
             -0.14228120412961262,
@@ -961,19 +964,20 @@
             "B"
           ],
           "prompt": [
-            "station-prompt-857b31da",
-            "Which letter starts the word... ball?"
+            "physical-prompt-grove-b",
+            "Which letter starts the word... ball? Carry the B stone to the hollow!"
           ],
           "hint": [
-            "station-hint-276b4016",
-            "Ball starts with buh. Buh, buh, ball. Zap the letter B!"
+            "physical-hint-grove-b",
+            "Ball starts with buh. Buh, buh, ball. Carry the B stone."
           ]
         },
         {
           "id": "grove-f",
           "subject": "Letter sounds",
           "study": "letters",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             17,
             0.0379276522487666,
@@ -1000,19 +1004,20 @@
             "F"
           ],
           "prompt": [
-            "station-prompt-c3c22944",
-            "Which letter starts the word... fish?"
+            "physical-prompt-grove-f",
+            "Which letter starts the word... fish? Carry the F stone to the hollow!"
           ],
           "hint": [
-            "station-hint-961ea6ec",
-            "Fish starts with fff. Listen: fff, fish. Zap the letter F!"
+            "physical-hint-grove-f",
+            "Fish starts with fff. Listen: fff, fish. Carry the F stone."
           ]
         },
         {
           "id": "grove-sun",
           "subject": "Spelling",
           "study": "words",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "at": [
             -4,
             -0.18529068226632064,
@@ -1041,11 +1046,11 @@
             "N"
           ],
           "prompt": [
-            "station-prompt-3d8c31d3",
-            "Let us spell the word sun! Zap S, then U, then N."
+            "physical-prompt-grove-sun",
+            "Let us spell the word sun! Step on S, then U, then N."
           ],
           "hint": [
-            "station-hint-f6695102",
+            "physical-hint-grove-sun",
             "Start with S. Then U. Then N. Sss, uhh, nn. Sun!"
           ]
         },
@@ -1053,7 +1058,8 @@
           "id": "grove-m",
           "subject": "Letter sounds",
           "study": "letters",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             24,
             -0.1771031568053866,
@@ -1080,19 +1086,20 @@
             "M"
           ],
           "prompt": [
-            "station-prompt-91d57fe9",
-            "Which letter starts the word... moon?"
+            "physical-prompt-grove-m",
+            "Which letter starts the word... moon? Carry the M stone to the hollow!"
           ],
           "hint": [
-            "station-hint-7459e389",
-            "Moon starts with mmm. Mmm, moon. Zap the letter M!"
+            "physical-hint-grove-m",
+            "Moon starts with mmm. Mmm, moon. Carry the M stone."
           ]
         },
         {
           "id": "grove-cat",
           "subject": "Listening",
           "study": "letters",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -24,
             -0.3021322381020105,
@@ -1119,12 +1126,12 @@
             "T"
           ],
           "prompt": [
-            "station-prompt-c239701f",
-            "One more! Which letter ends the word... cat?"
+            "physical-prompt-grove-cat",
+            "One more! Which letter ends the word... cat? Carry the T stone to the hollow!"
           ],
           "hint": [
-            "station-hint-3fd42411",
-            "Cat ends with tuh. Cat! Zap the letter T."
+            "physical-hint-grove-cat",
+            "Cat ends with tuh. Cat! Carry the T stone."
           ]
         }
       ],

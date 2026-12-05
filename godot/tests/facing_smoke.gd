@@ -40,6 +40,11 @@ func _run() -> void:
 
 func _check_station(station: Node3D, label: String) -> void:
 	var pads: Array = station.pad_nodes if station is ShapeStation else station.targets
+	# Physical lessons have no answer targets. Probe their fixed replay target,
+	# so this gate still proves the station itself is aimable while the loose
+	# stones are free to bob and turn.
+	if station is LessonStation and station.targets.is_empty():
+		pads = [station.center_target]
 	var fixed: Array[Vector3] = []
 	for pad: Node3D in pads:
 		fixed.append(pad.global_position)

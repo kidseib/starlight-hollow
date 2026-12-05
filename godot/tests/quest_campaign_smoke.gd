@@ -351,6 +351,25 @@ func _solve_shape() -> void:
 func _solve(lesson: LessonStation) -> void:
     explorer.position = lesson.to_global(Vector3(0, 0.35, 5.5))
     await _frames(4)
+    if not lesson.physical.is_empty():
+        for answer: String in lesson.definition.answers:
+            var index := -1
+            for i in lesson.choices.size():
+                if lesson.choices[i].key == answer:
+                    index = i
+                    break
+            if index < 0:
+                continue
+            if lesson.physical == "step":
+                explorer.position = lesson.step_pads[index].global_position + Vector3.UP * 0.12
+                await _frames(9)
+                continue
+            explorer.position = lesson.item_nodes[index].global_position + Vector3.UP * 0.15
+            await _frames(7)
+            explorer.position = lesson.fixture.global_position + Vector3(0, 0.15, 1.1)
+            await _frames(10)
+        _check(lesson.solved, "Physical practice %s is solved on foot" % lesson.definition.id)
+        return
     var limit := 3000
     while lesson.watching and limit > 0:
         limit -= 1

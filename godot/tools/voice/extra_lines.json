@@ -16,4 +16,19 @@
   { "id": "event-duo-2", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "It is for me. Rivets stay where you put them." },
   { "id": "event-duo-3", "voice": "am_puck", "speed": 1.0, "pool": "falls-duet", "text": "Everything stays where you bolt it. Stars do not bolt." },
   { "id": "event-duo-4", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "No. They do not." },
-  {"id":"event-duo-5","voice":"af_sky","speed":1.05,"pool":"falls-duet","text":"Do not tell the tree I noticed."},{"id":"event-grove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The whisper trees have stopped whispering. They are humming."},{"id":"event-falls-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The boiler pops twice without being asked. It is showing off."},{"id":"event-peaks-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The fourth note is back. This time it is in tune."},{"id":"event-cove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The tide is returning things now. The sea looks embarrassed."}]
+  {"id":"event-duo-5","voice":"af_sky","speed":1.05,"pool":"falls-duet","text":"Do not tell the tree I noticed."},{"id":"event-grove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The whisper trees have stopped whispering. They are humming."},{"id":"event-falls-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The boiler pops twice without being asked. It is showing off."},{"id":"event-peaks-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The fourth note is back. This time it is in tune."},{"id":"event-cove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The tide is returning things now. The sea looks embarrassed."},
+  { "id": "physical-prompt-meadow-shape", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Welcome, explorer! Step on the triangle stone to wake up your blaster!" },
+  { "id": "physical-hint-meadow-shape", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "A triangle has three pointy corners. Stand on the triangle stone!" },
+  { "id": "physical-prompt-meadow-color", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Now carry the blue star to the star hollow!" },
+  { "id": "physical-hint-meadow-color", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Blue is the color of the sky. Find the blue star and carry it here!" },
+  { "id": "physical-prompt-grove-b", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... ball? Carry the B stone to the hollow!" },
+  { "id": "physical-hint-grove-b", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Ball starts with buh. Buh, buh, ball. Carry the B stone." },
+  { "id": "physical-prompt-grove-f", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... fish? Carry the F stone to the hollow!" },
+  { "id": "physical-hint-grove-f", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Fish starts with fff. Listen: fff, fish. Carry the F stone." },
+  { "id": "physical-prompt-grove-sun", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Let us spell the word sun! Step on S, then U, then N." },
+  { "id": "physical-hint-grove-sun", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Start with S. Then U. Then N. Sss, uhh, nn. Sun!" },
+  { "id": "physical-prompt-grove-m", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... moon? Carry the M stone to the hollow!" },
+  { "id": "physical-hint-grove-m", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Moon starts with mmm. Mmm, moon. Carry the M stone." },
+  { "id": "physical-prompt-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "One more! Which letter ends the word... cat? Carry the T stone to the hollow!" },
+  { "id": "physical-hint-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Cat ends with tuh. Cat! Carry the T stone." }
+]
