@@ -65,6 +65,7 @@ func _run() -> void:
     _check(game.progress.stars.size() == 5, "Normal campaign reaches all five Starberries")
     explorer.position = Vector3(0, 0, 9.5)
     await _frames(6)
+    _finish_finale()
     _check(game.progress.ended and game.ending_bloom.visible, "The adventure-earned Starberries wake the final Star Tree")
     await _exercise_wishing_lights()
 
@@ -416,6 +417,28 @@ func _key(code: Key, pressed: bool) -> void:
 func _frames(count: int) -> void:
     for i in count:
         await physics_frame
+
+
+## The key at the Star Tree is the last action of the campaign. The gate takes
+## it rather than asserting that proximity alone finishes the game.
+func _finish_finale() -> void:
+    var finale: StarFinale = game.star_finale
+    _check(is_instance_valid(finale), "The Star Tree finale exists")
+    if not is_instance_valid(finale):
+        return
+    finale.approach(explorer.position, false)
+    for i in 700:
+        if finale.stage == 3:
+            break
+        finale.tick(0.05)
+    _check(finale.stage == 3, "Honey puts the key on the lock")
+    if finale.stage != 3:
+        return
+    finale.turn()
+    for i in 400:
+        if game.progress.ended:
+            break
+        finale.tick(0.05)
 
 
 func _check(result: bool, message: String) -> void:

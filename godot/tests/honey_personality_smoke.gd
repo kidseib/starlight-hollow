@@ -7,6 +7,12 @@ extends SceneTree
 
 const GAME := preload("res://world/meadow.tscn")
 
+## Two of her pools are scenes, not banks: the confession at the Star Tree is
+## three beats in a fixed order and its closer is a single line. Every other
+## pool is ambient and needs enough lines that a child never hears the same one
+## twice in a row.
+const SCENE_POOLS := {"key": 3, "key_after": 1}
+
 var errors := 0
 var base := "user://honey-personality-%d" % Time.get_ticks_usec()
 
@@ -20,7 +26,10 @@ func _run() -> void:
 	var bank: Dictionary = writer.pools
 	for event: String in bank:
 		var pool: Array = bank[event]
-		_check(pool.size() >= 3, "%s has at least three lines (%d)" % [event, pool.size()])
+		if SCENE_POOLS.has(event):
+			_check(pool.size() == int(SCENE_POOLS[event]), "%s is a scene with %d beat(s) (%d)" % [event, SCENE_POOLS[event], pool.size()])
+		else:
+			_check(pool.size() >= 3, "%s has at least three lines (%d)" % [event, pool.size()])
 		for entry: Array in pool:
 			_check(entry.size() == 2, "%s entry is [text, face]" % event)
 			_check(String(entry[0]).length() > 12, "%s line is a full sentence: %s" % [event, entry[0]])

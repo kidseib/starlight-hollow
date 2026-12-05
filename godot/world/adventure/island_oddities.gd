@@ -79,6 +79,9 @@ var duet_spot := Vector3.ZERO
 var duet_done := false
 var duet_queue: Array = []
 var duet_at := 0.0
+## The last line's own playing time, counted after it is released. The save flag
+## is written when this runs out, not when the line is handed to the narrator.
+var duet_hold := 0.0
 
 # Peaks
 var chime_stones: Array[Dictionary] = []
@@ -405,9 +408,18 @@ func _tick_duet(delta: float) -> void:
 			# The save only records an argument the child actually heard out. A
 			# travel in the middle clears the narrator's queue, so writing the
 			# flag at the first line would lock away the payoff line for good.
-			if duet_queue.is_empty() and save != null and not save.story.has("wick-honey"):
-				save.story["wick-honey"] = true
-				save.write()
+			# The same is true of the last line: releasing it is not the same as
+			# playing it, so the flag waits out the line's own length below. A
+			# travel during the payoff replays the whole argument next visit
+			# instead of silently remembering what was never heard.
+			if duet_queue.is_empty():
+				duet_hold = _line_length(String(line[0])) + 0.35
+		return
+	if duet_hold > 0.0:
+		duet_hold -= delta
+		if duet_hold <= 0.0 and save != null and not save.story.has("wick-honey"):
+			save.story["wick-honey"] = true
+			save.write()
 		return
 	if duet_done or pop_count == 0 or not is_instance_valid(player):
 		return

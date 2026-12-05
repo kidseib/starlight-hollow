@@ -7,8 +7,8 @@
 #
 # Shots: meadow-honey, grove-watcher, grove-watcher-close, grove-whispers,
 # falls-inventor, falls-contraption, falls-duet, <island>-event, cove-admiral,
-# hollow-key. The "close" shot is the one that matters for the watcher: the eyes
-# must be gone by then.
+# tree-key, tree-woke. The "close" shot is the one that matters for the watcher:
+# the eyes must be gone by then.
 extends "res://tools/qa/qa_base.gd"
 
 
@@ -131,13 +131,12 @@ func _scenario() -> void:
 		if not is_instance_valid(game.island.oddities):
 			_check(false, "%s has an event" % zone)
 			continue
-		var event_spots: Array[Vector3] = game.island.oddities.debug_spots()
-		if event_spots.is_empty():
-			_check(false, "%s has an event to see" % zone)
-			continue
 		# The cove's tide needs a moment to slide ashore before it can be shot.
+		# Asking for its spots before that wait reported the cove as having no
+		# event at all, which was the harness being early rather than the island
+		# being empty.
 		await _frames(150 if zone == "cove" else 10)
-		event_spots = game.island.oddities.debug_spots()
+		var event_spots: Array[Vector3] = game.island.oddities.debug_spots()
 		if event_spots.is_empty():
 			_check(false, "%s has an event to see" % zone)
 			continue
@@ -152,21 +151,33 @@ func _scenario() -> void:
 				await _frames(8)
 				await _capture("cove-admiral")
 
-	# The key needs the main-path stars that earn it. The harness is allowed to
-	# write them because it is testing the payoff, not the route.
-	for zone in ["meadow", "grove", "falls", "peaks", "words"]:
+	# The key belongs to the Star Tree now. The harness is allowed to write the
+	# main-path stars because it is testing the payoff, not the route.
+	for zone in ["grove", "falls", "peaks", "words", "cove"]:
 		game.progress.stars[zone] = true
-	game._travel("hollow")
-	await _frames(26)
-	game.island.reveal_star_key()
+	game._travel("meadow")
+	await _frames(30)
+	game.star_finale.refresh()
+	_check(game.star_finale.stage == 1, "the key waits at the Star Tree")
+	game.star_finale.honey = game.island.honey
+	game.star_finale.approach(Vector3(0, 0, 8), false)
+	await _frames(30)
+	# The scene is pinned at the moment she has said her piece and the key is on
+	# the lock, because that is the frame a child acts in.
+	game.star_finale._offer_key()
 	await _frames(20)
-	if is_instance_valid(game.island.star_key):
-		_frame(game.island.star_key.global_position, 6.5)
-		await _frames(6)
-		await _capture("hollow-key")
-		_check(true, "the star key appears in the hollow")
-	else:
-		_check(false, "the star key appears in the hollow")
+	_frame(game.star_finale.key.global_position + Vector3(0, 0.1, 0), 5.4)
+	await _frames(6)
+	await _capture("tree-key")
+	_check(true, "the key appears at the Star Tree")
+	game.star_finale.turn()
+	await _frames(30)
+	game.star_finale._wake()
+	await _frames(50)
+	_frame(Vector3(0, 3.2, 4.0), 12.0, Vector3(0.3, 0.0, 1.0))
+	await _frames(6)
+	await _capture("tree-woke")
+	_check(game.progress.ended, "the tree wakes and the save records it")
 
 
 ## Puts a camera at a child's eye height, `distance` metres from the target, on

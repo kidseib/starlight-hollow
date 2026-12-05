@@ -140,6 +140,20 @@
       { "text": "Okay. I have been gathering starlight. For a nest. It seemed like a good idea at night.", "face": "wobble" },
       { "text": "I didn't mean to make the Star Tree dim. I just wanted somewhere warm to sleep.", "face": "wobble" },
       { "text": "Put them back with me? Then the tree wakes up and we can all pretend I planned it.", "face": "warm" }
+    ],
+    "key": [
+      { "text": "This is the Star Tree. I have been walking past it very quickly for weeks.", "face": "wobble" },
+      { "text": "I kept one key's worth of light for my nest. I also kept a boot. It was shiny.", "face": "wobble" },
+      { "text": "You put the stars back. I'll put the key back. That is the deal.", "face": "warm" }
+    ],
+    "key_after": [
+      { "text": "It's warm. It was always warm. I just wanted to be the one holding it.", "face": "warm" }
+    ],
+    "after": [
+      { "text": "I gave a thing back today. It felt like sneezing, but nicer.", "face": "warm" },
+      { "text": "The nest is empty. I sleep in it anyway. It is a very good nest.", "face": "smug" },
+      { "text": "I am not a thief. I am a temporary collector. It is different.", "face": "deadpan" },
+      { "text": "If you find anything shiny, tell me. For science. Not for keeping.", "face": "mischief" }
     ]
   },
 
@@ -153,7 +167,8 @@
         { "id": "wick-mill", "text": "I built the mill to grind clouds. It grinds water instead. Close enough." },
         { "id": "wick-mistake", "text": "That was not an explosion. That was a very fast puff of enthusiasm." },
         { "id": "wick-hint", "text": "If a thing does not work, hit it gently. Then honestly. Then not gently." },
-        { "id": "wick-bye", "text": "Off you go! I'll stay here and invent a reason to be proud." }
+        { "id": "wick-bye", "text": "Off you go! I'll stay here and invent a reason to be proud." },
+        { "id": "wick-tree", "text": "The Star Tree is awake! I have invented a machine that predicts this. It says yes.", "after": true }
       ]
     },
     "pinch": {
@@ -167,7 +182,9 @@
         { "id": "pinch-starfish", "text": "That starfish has a hat and no permit. I have written to the harbour about it.", "tide": 2 },
         { "id": "pinch-weather", "text": "I have reviewed the whole ocean. It is mostly wet. Two points out of five. I am being generous." },
         { "id": "pinch-bucket", "text": "Do not tap the bucket. The bucket is my house. Tap the sea instead." },
-        { "id": "pinch-late", "text": "The tide is late. I have written that down. So is the book." }
+        { "id": "pinch-late", "text": "The tide is late. I have written that down. So is the book." },
+        { "id": "pinch-boot-pair", "text": "A second boot arrived with a note. It says, sorry, it was shiny. The pair is complete. Nine out of ten.", "after": true },
+        { "id": "pinch-tree", "text": "The Star Tree is awake. I have reviewed it. It is a tree. Ten out of ten.", "after": true }
       ]
     }
   }

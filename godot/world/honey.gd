@@ -8,6 +8,10 @@ signal petted
 
 var target: Node3D
 var guide_point := Vector3.INF
+## A stage position she stays on instead of following. Set by a beat that needs
+## her in frame (the Star Tree confession), cleared to Vector3.INF to release
+## her back to the child's shoulder.
+var hold_at := Vector3.INF
 var demonstrate_jump := false
 var time := 0.0
 var mood := 0.0
@@ -356,7 +360,9 @@ func _process(delta: float) -> void:
 		calm = calm_value
 	var desired := target.global_position + target.global_basis * Vector3(1.85, 1.74, -5.1)
 	var bob := sin(time * 2.6) * (0.04 if calm else 0.12)
-	if guide_point != Vector3.INF:
+	if hold_at != Vector3.INF:
+		desired = hold_at
+	elif guide_point != Vector3.INF:
 		var to_guide := guide_point - target.global_position
 		to_guide.y = 0.0
 		var distance := to_guide.length()

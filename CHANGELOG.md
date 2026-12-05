@@ -16,6 +16,10 @@ Release notes for every build are generated from this file by
 
 ### Godot Alpha 10 (in progress)
 
+- The Star Tree's last scene has Honey in it: she brings the key of starlight to a lock on the trunk, says why she kept it (and admits the boot), and you turn the key yourself. The tree wakes when the sentence finishes.
+- Admiral Pinch gets the other boot back after the tree wakes, with a note that says sorry, it was shiny, and reviews the pair at nine out of ten.
+- Honey is different after the ending: new things to say about empty nests, temporary collecting, and shiny objects she is not going to keep.
+- Wick's first word after the ending is about the ending. He invented a machine that predicted it.
 - Pebblecount Cove has a harbourmaster: a hermit crab in a brass bucket who reviews whatever the tide leaves behind, out loud, in a voice of his own.
 - Wick and Honey have an argument beside the boiler once you have made it pop. It ends with her asking you not to tell the tree she noticed.
 - Wick no longer talks over the narrator mid-sentence.

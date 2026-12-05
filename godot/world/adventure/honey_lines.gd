@@ -55,6 +55,13 @@ static func slug(text: String) -> String:
 	return cleaned if not cleaned.is_empty() else "line"
 
 
+## The whole pool in authoring order. Ambient lines are picked at random; a
+## scene is not. The confession at the Star Tree is three beats that must arrive
+## in the order they were written, so it reads this instead of `pick`.
+func script(event: String) -> Array:
+	return pools.get(event, [])
+
+
 ## Returns the next unused [text, face] for an event, falling back to idle.
 ## Unseen lines are served before any repeat, so a child hears the whole pool
 ## before the first joke comes back around.

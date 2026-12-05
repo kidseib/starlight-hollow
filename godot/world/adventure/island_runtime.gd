@@ -144,10 +144,6 @@ func _ready() -> void:
 	_add_inventor()
 	_add_oddities()
 	_add_beachcomber()
-	# A save that already earned the key must still see the payoff: it is rebuilt
-	# from the save on every visit, not only on the frame the last star lands.
-	if id == "hollow" and MysteryTrail.key_earned(checkpoint.stars, catalog.star_order):
-		call_deferred("reveal_star_key")
 	_add_friends()
 	_add_curios()
 	for spec: Dictionary in definition.secrets:
@@ -160,7 +156,9 @@ func _ready() -> void:
 	_add_sparkles()
 	_add_shard()
 	honey = Honey.new()
-	honey.region = id
+	# After the tree wakes she stops introducing herself by island and starts
+	# being the bee who gave something back. Same voice, new subject.
+	honey.region = "after" if checkpoint.ended else id
 	add_child(honey)
 	honey.spoke.connect(func(line: Array) -> void: narrated.emit(line))
 	honey.petted.connect(func() -> void: narrated.emit(catalog.lines.praise))
@@ -276,10 +274,6 @@ func tick(delta: float, explorer: Explorer) -> void:
 		if beachcomber.player == null:
 			beachcomber.watch(explorer)
 		beachcomber.tick(delta)
-	if is_instance_valid(star_key):
-		key_spin += delta * (2.4 if key_turned else 1.0)
-		star_key.rotation.y = key_spin * 0.9
-		star_key.position.y = key_base_y + sin(key_spin * 1.7) * 0.12
 	if is_instance_valid(honey):
 		if honey.target == null:
 			honey.follow(explorer)
@@ -365,11 +359,6 @@ var watchers: Array[Watcher] = []
 var inventor: FallsInventor
 var oddities: IslandOddities
 var beachcomber: Beachcomber
-var star_key: Node3D
-var key_spin := 0.0
-var key_base_y := 0.0
-var key_turned := false
-var key_light: OmniLight3D
 
 
 ## The island's own weirdness: whispering trees, a boiler that pops, chime
@@ -410,6 +399,8 @@ func _add_beachcomber() -> void:
 		at.y = _ground_at(at.x, at.z)
 	beachcomber.position = at
 	beachcomber.rotation.y = atan2(middle.x - at.x, middle.z - at.z)
+	# The Cove hears about the tree too, including a certain returned boot.
+	beachcomber.postgame = checkpoint.ended
 	add_child(beachcomber)
 	# His reviews are ambient commentary, not answers to a zap, so they queue
 	# behind whatever the narrator is saying instead of ending its sentence.
@@ -457,60 +448,9 @@ func _add_inventor() -> void:
 	at.y = _ground_at(at.x, at.z)
 	inventor.position = at
 	inventor.rotation.y = 2.4
+	inventor.postgame = checkpoint.ended
 	add_child(inventor)
 	inventor.spoke.connect(func(line: Array) -> void: narrated.emit(line))
-
-
-## The payoff object: a key of starlight appears over the landmark when the
-## seventh clue is found. Purely visual, rebuilt from the save's discoveries on
-## every visit, so it needs no state of its own.
-func reveal_star_key() -> void:
-	if is_instance_valid(star_key):
-		return
-	if not MysteryTrail.key_earned(checkpoint.stars, catalog.star_order):
-		return
-	star_key = Node3D.new()
-	var at := landmark.position if is_instance_valid(landmark) else global_position
-	# Beside and above the landmark, never inside it: the hollow's moon is a
-	# solid sphere and a key placed at its centre is invisible.
-	key_base_y = at.y + 2.2
-	star_key.position = Vector3(at.x + 2.8, key_base_y, at.z + 1.4)
-	add_child(star_key)
-	var gold := Scenery.material(Color("#ffe08a"), 0.75)
-	Scenery.column(star_key, 0.055, 0.62, Vector3(0, 0.18, 0), gold, 8)
-	var ring := Scenery.orb(star_key, 0.17, Vector3(0, -0.20, 0), gold)
-	ring.scale = Vector3(1.0, 0.26, 1.0)
-	Scenery.box(star_key, Vector3(0.15, 0.055, 0.055), Vector3(0.10, 0.44, 0), gold)
-	Scenery.box(star_key, Vector3(0.10, 0.055, 0.055), Vector3(0.075, 0.33, 0), gold)
-	var light := OmniLight3D.new()
-	light.light_color = Color("#ffe2a0")
-	light.light_energy = 1.5
-	light.omni_range = 5.0
-	star_key.add_child(light)
-	key_light = light
-	# The key is the one thing in the mystery a child can touch. Zapping it does
-	# not open a menu: it turns, brightens and tells them what it is for.
-	var target := ZapTarget.new(Vector3(1.5, 1.4, 1.5))
-	target.position = Vector3(0, 0.1, 0)
-	star_key.add_child(target)
-	target.zapped.connect(_turn_star_key)
-	var halo := Scenery.material(Color("#ffe6b0"), 0.5)
-	halo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	halo.albedo_color.a = 0.22
-	Scenery.ring(star_key, 0.42, 0.03, Vector3(0, 0.1, 0), halo).rotation.x = PI * 0.5
-
-
-func _turn_star_key() -> void:
-	if key_turned or not is_instance_valid(star_key):
-		return
-	key_turned = true
-	narrated.emit(["event-key-turn", "The key turns in the air. It has been waiting for someone small enough to notice it."])
-	if is_instance_valid(key_light):
-		key_light.light_energy = 3.2
-		key_light.omni_range = 9.0
-	if is_instance_valid(honey):
-		honey.react("celebrate", 2.2)
-		honey.quip_later("clue_all", 1.4)
 
 
 func _ground_at(x: float, z: float) -> float:

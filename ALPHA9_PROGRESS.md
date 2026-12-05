@@ -475,3 +475,36 @@ Detail: `docs/iterations/66-alpha10.6-islands-get-weird.md`,
 4. **Draw calls** (740 mean, measured on hardware): the next performance item.
 5. Human listening, loudness balance across four Kokoro voices, controller and
    child passes: still none.
+
+## Alpha 10.8 — the key comes home
+
+Built on `e11b362` (which carries the two 10.7 post-release fixes). Published
+only once the release job on its exact SHA is green; nothing in this section is
+a claim about a running build.
+
+- **The finale is at the tree.** `world/adventure/star_finale.gd` owns five
+  stages: key waiting, Honey's three-beat confession, the key on the lock, one
+  turn, awake. `FinaleRules` owns whether the scene is owed (five islands, any
+  order, never postgame, never with a star missing).
+- **The hollow's key is gone.** It was only ever reachable after the ending;
+  the key now waits where it is used. `island_runtime.reveal_star_key` and its
+  state were deleted rather than left as a second key.
+- **The tree wakes when the narrator finishes the sentence about the key**
+  (clip length + 0.15 s). A fixed 1.05 s timer cut the line, the same defect
+  class as 10.7's commentary fix.
+- **The world answers.** Admiral Pinch's postgame greeting is the returned boot
+  (with a matching boot beside his bucket); Wick's first postgame line is about
+  the tree; Honey's ambient pool becomes `after`.
+- **Conversation flag timing.** `IslandOddities` writes `wick-honey` after the
+  last line's playing time, so a travel during the payoff replays the argument
+  instead of recording it unheard.
+- **New gate.** `tests/finale_smoke.gd`, 50 checks, wired into `run_suite.sh`.
+  11 new clips (132/132 available).
+
+### Still open
+
+1. Education rework: the remaining stations still read as furniture with a quiz
+   beside the authored beats.
+2. Lighting: dusk is one global exposure; islands have no hour of their own.
+3. Draw calls (740 mean on hardware).
+4. Human listening, loudness balance, controller, touch and child passes: none.

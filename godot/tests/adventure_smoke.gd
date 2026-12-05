@@ -63,6 +63,9 @@ func _run() -> void:
 	_check(total == 27, "All 27 island signs were exercised")
 	explorer.position = Vector3(0, 0, 9.5)
 	await _frames(5)
+	# A real zap, not a method call: the key's aim, range and collision are part of
+	# the feature, and the campaign gate is where that has to be provable.
+	await _finish_finale(true)
 	_check(game.progress.ended, "Returning five Starberries wakes the Star Tree")
 	_check(game.ending_bloom.visible and game.ending_stars.size() == 5, "The Star Tree ending blooms with five island lights")
 	await _capture("star-tree")
@@ -447,6 +450,32 @@ func _capture(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var result := root.get_texture().get_image().save_png(directory.path_join(name + ".png"))
 	_check(result == OK, "Captured " + name)
+
+
+## The tree no longer wakes because the child is near it. The key has to be
+## turned, so this gate does what a child does: hears the confession, waits for
+## the key to reach the lock, and turns it.
+func _finish_finale(use_zap := false) -> void:
+	var finale: StarFinale = game.star_finale
+	_check(is_instance_valid(finale), "The Star Tree finale exists")
+	if not is_instance_valid(finale):
+		return
+	finale.approach(explorer.position, false)
+	for i in 700:
+		if finale.stage == 3:
+			break
+		finale.tick(0.05)
+	_check(finale.stage == 3, "Honey puts the key on the lock")
+	if finale.stage != 3:
+		return
+	if use_zap:
+		await _zap(finale.key.global_position)
+	else:
+		finale.turn()
+	for i in 400:
+		if game.progress.ended:
+			break
+		finale.tick(0.05)
 
 
 func _check(result: bool, message: String) -> void:

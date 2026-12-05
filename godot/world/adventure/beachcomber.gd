@@ -20,6 +20,10 @@ const REVIEW_RANGE := 14.0
 var general: Array = []
 ## tide kind (0 bottle, 1 boot, 2 starfish) -> [[id, text], ...]
 var by_tide := {}
+## Replies that only exist after the Star Tree wakes. The first is his greeting,
+## so the returned boot is the first thing he has to say about it.
+var after: Array = []
+var postgame := false
 var greeting := []
 var seen := {}
 var cooldown := 0.0
@@ -135,6 +139,12 @@ func _ready() -> void:
 	add_child(target)
 	target.zapped.connect(speak)
 	_load_lines()
+	if postgame:
+		_build_returned_boot()
+		if not after.is_empty():
+			greeting = after[0]
+			for entry: Array in after.slice(1):
+				general.append(entry)
 
 
 func _load_lines() -> void:
@@ -149,7 +159,9 @@ func _load_lines() -> void:
 		if id.is_empty():
 			continue
 		var entry := [id, String(item.get("text", ""))]
-		if bool(item.get("greet", false)):
+		if bool(item.get("after", false)):
+			after.append(entry)
+		elif bool(item.get("greet", false)):
 			greeting = entry
 		elif item.has("tide"):
 			var kind := int(item.tide)
@@ -174,14 +186,19 @@ func witness(kind: int, at: Vector3) -> void:
 	# says nothing into their ears from thirty metres away.
 	if not is_instance_valid(player):
 		return
-	if player.global_position.distance_to(at) > REVIEW_RANGE:
-		return
-	if player.global_position.distance_to(global_position) > REVIEW_RANGE:
+	if not review_allowed(player.global_position, at, global_position):
 		return
 	witness_kind = kind
 	witness_at = 2.3
 	look = at
 	has_look = true
+
+
+## Both the review and the thing reviewed have to be within earshot. Extracted
+## from `witness` so the rule is testable without building a cove: this is the
+## difference between a character reacting and a voice arriving from nowhere.
+static func review_allowed(player_at: Vector3, object_at: Vector3, crab_at: Vector3) -> bool:
+	return player_at.distance_to(object_at) <= REVIEW_RANGE and player_at.distance_to(crab_at) <= REVIEW_RANGE
 
 
 func speak() -> void:
@@ -194,6 +211,24 @@ func speak() -> void:
 	var pool: Array = by_tide.get(last_tide, general)
 	if not _say_from(pool, false):
 		_say_from(general, true)
+
+
+## The other boot. Honey admits it at the tree and the tide returns it here, so
+## the callback has something to stand next to instead of only being a line.
+func _build_returned_boot() -> void:
+	var leather := Scenery.material(Color("#8b5a3c"))
+	var sole := Scenery.material(Color("#3a2c2a"))
+	var boot := Node3D.new()
+	add_child(boot)
+	boot.position = Vector3(0.86, 0.02, 0.22)
+	boot.rotation.y = -0.55
+	var shaft := Scenery.column(boot, 0.115, 0.36, Vector3(0, 0.18, 0), leather, 9)
+	shaft.scale.z = 0.82
+	var toe := Scenery.orb(boot, 0.135, Vector3(0, 0.075, 0.13), leather)
+	toe.scale = Vector3(1.0, 0.62, 1.35)
+	Scenery.box(boot, Vector3(0.30, 0.04, 0.40), Vector3(0, 0.015, 0.09), sole)
+	for i in 2:
+		Scenery.box(boot, Vector3(0.012, 0.28, 0.012), Vector3(-0.06 + i * 0.12, 0.36, 0.02), sole)
 
 
 func tick(delta: float) -> void:

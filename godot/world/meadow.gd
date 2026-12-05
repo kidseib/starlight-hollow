@@ -74,6 +74,7 @@ var mossy_creature: StorybookCreature
 var mossy_home := Vector3.ZERO
 var mossy_at_home := false
 var mossy_greet_cd := 0.0
+var star_finale: StarFinale
 var star_reward: Node3D
 var star_target: ZapTarget
 var star_planted := false
@@ -180,6 +181,7 @@ func _ready() -> void:
 	_add_tree_sockets()
 	_add_festival_lights()
 	_add_ending_bloom()
+	_add_star_finale()
 	_add_moon_trail()
 	for exit: Dictionary in catalog.zones["meadow"].portals:
 		if exit.to == "grove":
@@ -581,16 +583,15 @@ func _physics_process(delta: float) -> void:
 			opening_step = -1
 			hud.practice_step = -1
 			station.approach()
-		if not progress.ended and progress.stars.size() == catalog.star_order.size() and explorer.position.distance_to(Vector3(0, 0, 4)) < 8.0:
-			progress.ended = true
-			progress.write()
-			_update_tree()
-			_refresh_status()
-			_celebrate(sockets)
-			if is_instance_valid(mossy_creature) and not explorer.reduced_motion:
-				mossy_creature.react("celebrate", 2.8)
-			_record(catalog.lines.ending)
-			queued_recording = catalog.finale.lines.invite
+		# The tree's last scene belongs to Honey and the key, not to walking into
+		# a trigger. The fallback keeps an old save (or a beat that failed to
+		# build) from ever stranding a child at the finish.
+		if island.id == "meadow" and FinaleRules.armed(progress.stars, catalog.star_order, progress.ended):
+			if is_instance_valid(star_finale):
+				star_finale.honey = island.honey if is_instance_valid(island) else null
+				star_finale.approach(explorer.global_position, explorer.reduced_motion)
+			elif explorer.position.distance_to(Vector3(0, 0, 4)) < 8.0:
+				_wake_star_tree()
 
 
 func _process(delta: float) -> void:
@@ -643,6 +644,8 @@ func _process(delta: float) -> void:
 		pip.scale = Vector3.ONE * 0.70
 	_update_prompt()
 	_update_star_reward()
+	if is_instance_valid(star_finale):
+		star_finale.tick(delta)
 	_animate_restoration(delta)
 	_mossy_tick(delta)
 
@@ -753,6 +756,10 @@ func _load_island(id: String, previous := "") -> void:
 	if is_instance_valid(world):
 		world.set_active(home)
 	_set_hub_active(home)
+	# The key of starlight belongs to the meadow. Left visible, its lock plate
+	# stood in every island's grass and its prompt could fire from anywhere.
+	if is_instance_valid(star_finale):
+		star_finale.set_active(home)
 	island = IslandRuntime.new()
 	island.setup(id, catalog, progress)
 	island.narrated.connect(_record)
@@ -1130,10 +1137,8 @@ func _mystery_clue() -> void:
 			island.honey.quip_later("clue_half", 4.0)
 		elif stage == 2:
 			island.honey.quip_later("clue_all", 4.6)
-			# The confession happens wherever the fifth star was earned; the key
-			# itself belongs to the hollow, which rebuilds it from the save.
-			if island.id == "hollow":
-				island.reveal_star_key()
+			# The confession happens wherever the fifth star was earned. The key
+			# itself waits at the Star Tree, where it is used.
 
 
 func _update_prompt() -> void:
@@ -1156,6 +1161,8 @@ func _update_prompt() -> void:
 			message = island.wishing_lights.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.sluice):
 			message = island.sluice.prompt(explorer.position)
+		if message.is_empty() and is_instance_valid(star_finale):
+			message = star_finale.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.regional_ending):
 			message = island.regional_ending.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.quest):
@@ -1231,6 +1238,11 @@ func _carrying_seed() -> bool:
 
 
 func _refresh_status() -> void:
+	# The fifth star is earned mid-session. The finale is built once at boot, so
+	# without this the one scene the whole mystery exists for never arms for the
+	# child who just finished the path.
+	if is_instance_valid(star_finale):
+		star_finale.refresh()
 	var chapter: Dictionary = island.definition.get("chapter", {})
 	var title: String = "%s  •  %s" % [chapter.get("title", island.definition.name), island.definition.name]
 	var count := progress.stars.size()
@@ -1252,7 +1264,7 @@ func _refresh_status() -> void:
 	elif progress.ended:
 		goal = "Find and light the return lantern" if is_instance_valid(island.return_lantern) else "Explore or return through the meadow arch"
 	elif island.id == "meadow" and count == catalog.star_order.size():
-		goal = "Visit the Star Tree"
+		goal = "Turn the key at the Star Tree"
 	elif island.id == "meadow":
 		if _carrying_seed():
 			goal = "Plant the golden Seed at the Star Tree"
@@ -1522,6 +1534,40 @@ func _begin_ending() -> void:
 		ending_light.light_energy = 2.2
 	_record(catalog.lines.get("finale", catalog.lines.ending))
 	queued_recording = catalog.lines.thanks
+
+
+## The key of starlight and Honey's restitution, built on every visit whether
+## or not this save has earned them. `FinaleRules` decides whether it arms, so a
+## postgame save rebuilds the same scene dormant rather than a tree with a hole
+## in it.
+func _add_star_finale() -> void:
+	star_finale = StarFinale.new()
+	star_finale.narrated.connect(_record)
+	star_finale.woke.connect(_wake_star_tree)
+	star_finale.setup(progress, _ground_at)
+	add_child(star_finale)
+	meadow_extras.append(star_finale)
+
+
+## The tree wakes exactly once per save. The finale and the fallback both land
+## here, and the guard makes the second caller a no-op rather than a second
+## ceremony.
+func _wake_star_tree() -> void:
+	if progress.ended:
+		return
+	progress.ended = true
+	progress.write()
+	_update_tree()
+	_refresh_status()
+	_celebrate(sockets)
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.region = "after"
+	if is_instance_valid(mossy_creature) and not explorer.reduced_motion:
+		mossy_creature.react("celebrate", 2.8)
+	_record(catalog.lines.ending)
+	queued_recording = catalog.finale.lines.invite
+	if is_instance_valid(star_finale):
+		star_finale.after()
 
 
 func _add_ending_bloom() -> void:

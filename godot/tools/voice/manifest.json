@@ -1088,7 +1088,106 @@
       "pool": "falls-duet",
       "ms": 2550,
       "bytes": 21201
+    },
+    "honey-this-is-the-star-tree-i-have-bee-71b9ed46fbf3": {
+      "hash": "71b9ed46fbf3",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "This is the Star Tree. I have been walking past it very quickly for weeks.",
+      "pool": "key",
+      "ms": 4925,
+      "bytes": 38547
+    },
+    "honey-i-kept-one-key-s-worth-of-light-d5b6864f93a6": {
+      "hash": "d5b6864f93a6",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "I kept one key's worth of light for my nest. I also kept a boot. It was shiny.",
+      "pool": "key",
+      "ms": 5325,
+      "bytes": 41161
+    },
+    "honey-you-put-the-stars-back-i-ll-put-8dfd80ee7b65": {
+      "hash": "8dfd80ee7b65",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "You put the stars back. I'll put the key back. That is the deal.",
+      "pool": "key",
+      "ms": 3950,
+      "bytes": 32023
+    },
+    "honey-it-s-warm-it-was-always-warm-i-j-25c5358a5bae": {
+      "hash": "25c5358a5bae",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "It's warm. It was always warm. I just wanted to be the one holding it.",
+      "pool": "key_after",
+      "ms": 4500,
+      "bytes": 35893
+    },
+    "honey-i-gave-a-thing-back-today-it-fel-43ec1a39270c": {
+      "hash": "43ec1a39270c",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "I gave a thing back today. It felt like sneezing, but nicer.",
+      "pool": "after",
+      "ms": 4125,
+      "bytes": 32813
+    },
+    "honey-the-nest-is-empty-i-sleep-in-it-c12b41ca651b": {
+      "hash": "c12b41ca651b",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The nest is empty. I sleep in it anyway. It is a very good nest.",
+      "pool": "after",
+      "ms": 4575,
+      "bytes": 37009
+    },
+    "honey-i-am-not-a-thief-i-am-a-temporar-2d35c09f942c": {
+      "hash": "2d35c09f942c",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "I am not a thief. I am a temporary collector. It is different.",
+      "pool": "after",
+      "ms": 4350,
+      "bytes": 34475
+    },
+    "honey-if-you-find-anything-shiny-tell-7c6a47adda07": {
+      "hash": "7c6a47adda07",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "If you find anything shiny, tell me. For science. Not for keeping.",
+      "pool": "after",
+      "ms": 4575,
+      "bytes": 36227
+    },
+    "wick-tree": {
+      "hash": "414271a0ffbf",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "The Star Tree is awake! I have invented a machine that predicts this. It says yes.",
+      "pool": "npc:wick",
+      "ms": 5575,
+      "bytes": 48216
+    },
+    "pinch-boot-pair": {
+      "hash": "90d5bc3a2bf5",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "A second boot arrived with a note. It says, sorry, it was shiny. The pair is complete. Nine out of ten.",
+      "pool": "npc:pinch",
+      "ms": 7700,
+      "bytes": 56101
+    },
+    "pinch-tree": {
+      "hash": "8073f3e8d20d",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "The Star Tree is awake. I have reviewed it. It is a tree. Ten out of ten.",
+      "pool": "npc:pinch",
+      "ms": 5825,
+      "bytes": 43815
     }
   },
-  "updated": "2026-12-05T00:09:17.897Z"
+  "updated": "2026-12-05T01:16:11.764Z"
 }

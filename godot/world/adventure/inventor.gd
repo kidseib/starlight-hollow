@@ -15,6 +15,10 @@ signal spoke(line: Array)
 const DATA := "res://world/adventure/honey_lines.json"
 
 var lines: Array = []
+## Lines that only exist after the Star Tree wakes. Preloaded ahead of the rest
+## so his first word after the ending is about the ending.
+var after: Array = []
+var postgame := false
 var body: Node3D
 var arm: Node3D
 var spark_at := 2.5
@@ -84,7 +88,13 @@ func _load_lines() -> void:
 		return
 	var npc: Dictionary = (parsed as Dictionary).get("npcs", {}).get("wick", {})
 	for item: Dictionary in npc.get("lines", []):
-		lines.append([String(item.get("id", "")), String(item.get("text", ""))])
+		var entry := [String(item.get("id", "")), String(item.get("text", ""))]
+		if bool(item.get("after", false)):
+			after.append(entry)
+		else:
+			lines.append(entry)
+	if postgame and not after.is_empty():
+		lines = after + lines
 
 
 func watch(target: Node3D) -> void:
