@@ -4,7 +4,7 @@
 **Milestone:** 11.2 Secrets Worth Telling — second playable slice
 **Code checkpoint:** `d42baf7` (Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger)
 **Version:** post-tag tree; `godot-alpha.11.1` remains the released version at `f7dbaf1`
-**Records:** `7682273`; audit fix-forward records `bb0e302`; the pointer commit that names them is docs-only and was not regated.
+**Records:** `7682273`, audit fix-forward `bb0e302`, reconciliation `76c3904`; each is named by a docs-only pointer commit and was not regated.
 
 ## What is playable
 
