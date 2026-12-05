@@ -28,8 +28,11 @@ continuous native capture is `godot/build/qa/first-fifteen-full-final4/`:
 pace. Full suite 31/0; `opening_smoke` 50/50; `cinematic_smoke` 13/13. The
 release campaign on `c4a263e` is **103/0 in 357 s**. The Windows export and
 packaged smoke both report `godot-alpha.11.0`; the smoke passes at 116.4 FPS
-mean / 8.33 ms p95. Human/child listening, child-paced play, controller and
-touch remain open evidence.
+mean / 8.33 ms p95. The tag points at release code `c4a263e`; the records
+checkpoint `ec9c4ee` follows. Tags are immutable and were not moved, so a tag
+checkout shows the earlier pre-release records; HEAD is authoritative.
+Human/child listening, child-paced play, controller and touch remain open
+evidence.
 
 ### Milestones
 
