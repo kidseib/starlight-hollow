@@ -235,7 +235,10 @@ release candidate (the preparation log has 206 passing assertions).
   arch, **64/1** at the Words `hat` approach, an aborted Grove Star Seed run, and
   **80/1** at Cove `shell-three`, and **16/2** at Grove `letter-u`; a fourth run
   passed Words including `hat` with the standard target. Those runs are not
-  being claimed as a pass.
+  being claimed as a pass. The quest smoke logs two engine `det == 0` invert
+  errors at teardown, and `island_hours_smoke` leaks 10 Objects/2 resources at
+  exit; both scripts exit 0 and no check fails, but those teardown warnings are
+  recorded as unresolved engine-cleanliness gaps.
 
 ---
 
