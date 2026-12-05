@@ -95,6 +95,21 @@ func _run() -> void:
 	meadow_hint_hour.tick(0.1, explorer)
 	_check(direct[0] is Array and not direct[0].is_empty() and direct[0][0] == "hour-hint", "Walking near the hourglass fires the hint line")
 	_check(relayed[0] is Array and relayed[0] == direct[0], "The island relays the hint to the meadow's speech queue")
+	# With speech already on the one channel, the same relay must append to the
+	# queue rather than cutting the line that is playing.
+	var hint_line: Array = game.catalog.hour_hint
+	var hint_clip := game.catalog.clip(str(hint_line[0])) as AudioStream
+	game.line_queue.clear()
+	if hint_clip:
+		game.voice.stream = hint_clip
+		game.voice.play()
+		await process_frame
+		game.island.hour_hinted.emit(hint_line)
+		_check(game.line_queue.has(hint_line), "The hint queues behind speech already playing")
+		game.voice.stop()
+		game.line_queue.erase(hint_line)
+	else:
+		_check(false, "The hint queue test has a playable clip")
 	meadow_hint_hour.hinted_once = true
 	meadow_hint_hour.hint_cooldown = IslandHour.HINT_COOLDOWN
 

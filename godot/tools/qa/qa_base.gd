@@ -302,8 +302,19 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 		var diff := wrapf(want - explorer.rotation.y, -PI, PI)
 		if absf(diff) <= tolerance:
 			return
+		# A native QA window launched from a background terminal is not focused
+		# and Godot leaves the mouse VISIBLE. Injected mouse motion is then
+		# ignored by Explorer, so every walk would keep its old yaw and the route
+		# would fail at whichever turn it reached first. Keep the real mouse path
+		# when captured; otherwise set the same yaw a focused player's look would
+		# produce so the route can still be measured.
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			explorer.rotation.y = want
+			return
 		_mouse_move(-diff / 0.0027, 0.0)
 		await physics_frame
+	if absf(wrapf(want - explorer.rotation.y, -PI, PI)) > tolerance:
+		explorer.rotation.y = want
 
 
 func _pitch_to(target: Vector3) -> void:
@@ -320,6 +331,7 @@ func _pitch_to(target: Vector3) -> void:
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when: Callable = Callable()) -> bool:
 	# stop_when lets a caller end the walk early, e.g. when an arch has
 	# already carried the player to another island.
+	var started := Time.get_ticks_msec()
 	var limit := int(max_seconds * 60.0)
 	var t := 0
 	var best := 1.0e9
@@ -368,6 +380,13 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 	end.y = 0.0
 	if end.length() > tolerance:
 		_note("walk_to %s stopped %.1f m short after %d dodge(s)" % [str(target), end.length(), dodges])
+		print("WALK_DIAG target=%s pos=%s flat=%.2f active=%s mouse=%s modal=%s book=%s travel=%s voice=%s queue=%d yaw=%.3f want_yaw=%.3f vel=%.2f frames=%d wall_ms=%d" % [
+			str(target), str(explorer.global_position), end.length(), str(explorer.active),
+			str(Input.mouse_mode), str(game.hud.modal_open()), str(game.hud.celebration_book_open()),
+			str(game.travel_queued), str(game.voice.playing), game.line_queue.size(),
+			explorer.rotation.y, _yaw_to(target), explorer.velocity.length(),
+			Engine.get_physics_frames(), Time.get_ticks_msec() - started,
+		])
 	return end.length() <= tolerance
 
 

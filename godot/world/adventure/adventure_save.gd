@@ -178,13 +178,13 @@ func write() -> void:
 
 func hour_for(zone_id: String) -> String:
 	var chosen: Variant = hours.get(zone_id, "")
-	if chosen is String and content.hours.has(chosen) and HourRules.is_valid(chosen):
+	if chosen is String and HourRules.is_known(content, chosen):
 		return chosen
 	return HourRules.default_for(content, zone_id)
 
 
 func set_hour(zone_id: String, hour_key: String) -> bool:
-	if not content.zones.has(zone_id) or not content.hours.has(hour_key) or not HourRules.is_valid(hour_key):
+	if not content.zones.has(zone_id) or not HourRules.is_known(content, hour_key):
 		return false
 	hours[zone_id] = hour_key
 	return true
