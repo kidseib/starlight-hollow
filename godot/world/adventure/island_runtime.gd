@@ -377,6 +377,9 @@ func tick(delta: float, explorer: Explorer) -> void:
 			continue
 		treasure.rotation.y += delta * 0.48
 		if explorer.position.distance_to(treasure.position) < 1.85:
+			# Hide before the deferred free: a found treasure must not remain on
+			# screen for a frame after its save entry has already gone.
+			treasure.visible = false
 			treasure.queue_free()
 			secrets.erase(key)
 			secret_specs.erase(key)

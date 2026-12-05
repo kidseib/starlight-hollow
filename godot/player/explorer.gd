@@ -284,7 +284,9 @@ func _zap_flash() -> void:
 	var endpoint := aim.get_collision_point() if aim.is_colliding() else aim.to_global(aim.target_position)
 	var flash := bolt.create_tween()
 	flash.tween_property(bolt, "global_position", endpoint, 0.11)
-	flash.tween_property(bolt, "scale", Vector3.ZERO, 0.07)
+	# End at a tiny non-zero scale: an exact zero basis is singular and can
+	# produce engine `det == 0` warnings during tween teardown.
+	flash.tween_property(bolt, "scale", Vector3.ONE * 0.01, 0.07)
 	flash.tween_callback(bolt.queue_free)
 
 

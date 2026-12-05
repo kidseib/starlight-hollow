@@ -312,11 +312,10 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 	if force_visible:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# Route injected motion through Explorer's normal _look() path instead of
-	# assigning rotation here. A forced run sets the flag even if this native
-	# window still reports CAPTURED, so the measurement does not depend on the
-	# window manager honouring the visible-mouse request.
-	if force_visible or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		explorer.qa_look_input = true
+	# assigning rotation here. Arm the chain unconditionally: a native window
+	# can lose focus mid-route while still reporting CAPTURED, and that must not
+	# turn a valid injected walk into a silent no-op.
+	explorer.qa_look_input = true
 	var want := _yaw_to(target)
 	for i in 16:
 		var diff := wrapf(want - explorer.rotation.y, -PI, PI)
@@ -335,9 +334,9 @@ func _pitch_to(target: Vector3) -> void:
 	var want := atan2(to.y, Vector2(to.x, to.z).length())
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		explorer.qa_look_input = true
-	elif Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		explorer.qa_look_input = true
+	# Same unconditional arming as _turn_to(): injected motion always uses the
+	# Explorer input path, even if the engine's mouse-mode report goes stale.
+	explorer.qa_look_input = true
 	for i in 16:
 		var diff := want - explorer.camera.rotation.x
 		if absf(diff) <= 0.03:

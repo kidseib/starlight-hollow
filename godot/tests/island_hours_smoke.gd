@@ -63,6 +63,9 @@ func _run() -> void:
 		if candidate.id == "meadow-kettle":
 			kettle_spec = candidate
 	_check(kettle_spec.get("hour", "") == "night", "The Moon Kettle is authored as a night-only secret")
+	var found_line: Array = kettle_spec.get("found", [])
+	_check(found_line.size() >= 2 and str(found_line[0]) == "secret-meadow-kettle", "The Moon Kettle names its authored baked line")
+	_check(found_line.size() >= 2 and game.catalog.clip(str(found_line[0])) != null, "The Moon Kettle line has a shipped recording")
 	var kettle := game.island.secrets.get("meadow-kettle") as Node3D
 	_check(kettle != null, "The Moon Kettle exists before it is found")
 	meadow_hour.apply_hour("dawn", false)
@@ -74,8 +77,17 @@ func _run() -> void:
 	if kettle != null:
 		explorer.global_position = kettle.global_position
 		await _frames(3)
-	_check(game.progress.discoveries.has("meadow-kettle"), "Walking to the Moon Kettle records the discovery")
+	_check(game.progress.discoveries.has("meadow-kettle"), "Reaching the Moon Kettle records the discovery")
 	_check(not game.island.secrets.has("meadow-kettle"), "The found Moon Kettle leaves the world")
+	var kettle_reload := AdventureSave.new(game.catalog, game.save_base)
+	_check(kettle_reload.discoveries.has("meadow-kettle"), "A reload keeps the Moon Kettle discovery")
+	_check(not is_instance_valid(kettle) or not kettle.is_visible_in_tree(), "The found Moon Kettle leaves the camera")
+	var bad_hours := []
+	for zone: String in game.catalog.zones:
+		for spec: Dictionary in game.catalog.zones[zone].get("secrets", []):
+			if spec.has("hour") and not HourRules.is_valid(str(spec.hour)):
+				bad_hours.append("%s:%s" % [zone, spec.id])
+	_check(bad_hours.is_empty(), "Every authored secret hour names a real hour")
 	meadow_hour.apply_hour(game.progress.hour_for("meadow"), false)
 
 	var zones := ["meadow", "grove", "falls", "peaks", "words", "cove", "hollow"]
