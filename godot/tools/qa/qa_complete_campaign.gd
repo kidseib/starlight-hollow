@@ -200,16 +200,17 @@ func _peaks(quest: IslandQuest) -> bool:
 	var spire := game.island.landmark.find_child("PeaksSpire", true, false) as Node3D
 	var vane := game.island.landmark.find_child("SpireVane", true, false) as Node3D
 	var spire_meshes := spire.find_children("*", "MeshInstance3D", true, false).size() if spire else 0
-	_check(spire != null and vane != null and spire_meshes == 17, "The campaign arrives at the authored Peaks spire")
+	_check(spire != null and vane != null and spire_meshes == 12, "The campaign arrives at the authored Peaks spire")
 	var vane_was := vane.rotation.y if vane else 0.0
 	var calm_was: bool = explorer.reduced_motion
 	explorer.reduced_motion = false
 	await _frames(14)
 	_check(vane != null and not is_equal_approx(vane.rotation.y, vane_was), "The spire vane turns on the campaign route")
+	var vane_turning := vane.rotation.y if vane else 0.0
 	explorer.reduced_motion = true
 	await _frames(16)
 	var vane_still := vane.rotation.y if vane else 1.0
-	_check(absf(vane_still) < 0.001, "Calm mode holds the campaign spire vane at rest")
+	_check(is_equal_approx(vane_still, vane_turning), "Calm mode holds the campaign spire vane at its current angle")
 	explorer.reduced_motion = calm_was
 	var board := quest.target_node.global_position
 	await _walk_to(board + Vector3(3.6, 0, 1.4), 0.8, 32.0)

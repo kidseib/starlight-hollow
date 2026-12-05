@@ -99,9 +99,11 @@ build without opening the source tree.
   the release. No third-party mesh, texture or reference image is included.
 - Alpha 11.3's third slice adds `assets/models/peaks-spire.glb`, the authored
   pattern tower for Pattern Peaks, built with Blender 4.5.3 from
-  `tools/build_peaks_spire.py`. It merges to 17 meshes (20,376 triangles /
-  10,396 vertices) and is 1,058,552 bytes; SHA-256
-  `6a170c4881af88ed350f85c5b545f7bf12b5c3099555d7443357df25cf0dfbea`.
+  `tools/build_peaks_spire.py`. It merges to 12 MeshInstance3D nodes (11
+  material-merged static surfaces plus one three-material vane pivot), 20,376
+  triangles, 10,396 Blender source vertices / 28,789 GLB position vertices, and
+  is 1,058,440 bytes; SHA-256
+  `e755216a93d18d21181b3f2c8159c5dfab5d1d704dfffd0e54eab3ec4da3cd43`.
   This is original project-generated artwork; it may be redistributed with the
   release. No third-party mesh, texture or reference image is included.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were

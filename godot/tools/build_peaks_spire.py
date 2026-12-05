@@ -109,9 +109,9 @@ def sphere(name, at, scale, surface, bucket=None, segments=16, rings=10):
 
 
 stone = material("Peaks stone", (0.30, 0.29, 0.31), 0.94)
-stone_warm = material("Sunlit stone", (0.48, 0.41, 0.31), 0.90)
+stone_warm = stone
 slate = material("Spire slate", (0.20, 0.22, 0.28), 0.84)
-slate_light = material("Wind-worn slate", (0.31, 0.33, 0.39), 0.88)
+slate_light = slate
 dark = material("Window shadow", (0.045, 0.05, 0.065), 0.98)
 copper = material("Aged copper", (0.24, 0.43, 0.37), 0.62, 0.42)
 brass = material("Pattern brass", (0.72, 0.49, 0.15), 0.34, 0.72)
@@ -119,7 +119,7 @@ gold = material("Sun gold", (0.96, 0.65, 0.18), 0.38, 0.55, emission=(0.55, 0.30
 silver = material("Star silver", (0.68, 0.76, 0.88), 0.42, 0.50)
 leaf_blue = material("Leaf blue", (0.24, 0.52, 0.66), 0.48, 0.25)
 banner = material("Wind banner", (0.55, 0.19, 0.15), 0.90)
-banner_alt = material("Sun banner", (0.78, 0.48, 0.16), 0.86)
+banner_alt = banner
 lamp = material("Beacon glass", (0.95, 0.78, 0.36), 0.24, emission=(1.0, 0.58, 0.18), strength=1.4)
 moss = material("Mountain moss", (0.20, 0.30, 0.16), 0.97)
 
@@ -284,13 +284,21 @@ def merge_groups(objects, prefix):
 
 
 merged = merge_groups(static, "Spire_")
-vane_meshes = merge_groups(vane_parts, "Vane_")
+# The vane is one multi-material mesh under one pivot, so it stays a single
+# moving node while its brass, copper and gold surfaces keep their materials.
+bpy.ops.object.select_all(action="DESELECT")
+for part in vane_parts:
+    part.select_set(True)
+bpy.context.view_layer.objects.active = vane_parts[0]
+if len(vane_parts) > 1:
+    bpy.ops.object.join()
+vane_mesh = vane_parts[0]
+vane_mesh.name = "Vane_Spire"
 vane = bpy.data.objects.new("SpireVane", None)
 bpy.context.scene.collection.objects.link(vane)
-for mesh in vane_meshes:
-    mesh.parent = vane
-    mesh.matrix_parent_inverse = vane.matrix_world.inverted()
-merged.extend(vane_meshes)
+vane_mesh.parent = vane
+vane_mesh.matrix_parent_inverse = vane.matrix_world.inverted()
+merged.append(vane_mesh)
 
 for obj in merged:
     obj.data.calc_loop_triangles()
@@ -309,6 +317,6 @@ bpy.ops.export_scene.gltf(
     export_draco_mesh_compression_enable=False,
 )
 print("EXPORTED", OUT)
-print("STATIC_MESHES", len(merged))
+print("MESH_INSTANCES", len(merged))
 print("MESHES", len(merged))
 print("BYTES", os.path.getsize(OUT))

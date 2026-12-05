@@ -32,6 +32,25 @@ class Parts:
 	var light: OmniLight3D
 
 
+## The ray target is a value, not another untyped dictionary.
+class Target:
+	var size: Vector3
+	var at: Vector3
+
+
+## The one place landmark wind parts move. IslandRuntime calls this; it does
+## not own a spire/vane branch. Reduced motion leaves the current angle alone
+## rather than snapping the part back to its rest pose.
+static func tick_wind(parts: Parts, time: float, reduced_motion: bool) -> void:
+	if parts == null or reduced_motion:
+		return
+	for i in parts.wind.size():
+		var wind_part := parts.wind[i]
+		if is_instance_valid(wind_part):
+			var rest_y := float(wind_part.get_meta("rest_y", 0.0))
+			wind_part.rotation.y = rest_y + sin(time * 0.72 + i * 1.3) * 0.38
+
+
 const KINDS := {
 	"book": {
 		"builder": "_book",
@@ -66,14 +85,14 @@ const KINDS := {
 }
 
 
-static func target(kind: String) -> Dictionary:
+static func target(kind: String) -> Target:
 	var entry: Dictionary = KINDS.get(kind, KINDS.book)
 	var size: Array = entry.target_size
 	var at: Array = entry.target_at
-	return {
-		"size": Vector3(float(size[0]), float(size[1]), float(size[2])),
-		"at": Vector3(float(at[0]), float(at[1]), float(at[2])),
-	}
+	var out := Target.new()
+	out.size = Vector3(float(size[0]), float(size[1]), float(size[2]))
+	out.at = Vector3(float(at[0]), float(at[1]), float(at[2]))
+	return out
 
 
 ## Builds the visible landmark under `landmark` and returns the parts the

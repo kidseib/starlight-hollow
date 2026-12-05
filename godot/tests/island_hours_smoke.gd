@@ -305,7 +305,7 @@ func _run() -> void:
 			var vane := game.island.landmark.find_child("SpireVane", true, false) as Node3D
 			var spire_meshes := spire_model.find_children("*", "MeshInstance3D", true, false).size() if spire_model else 0
 			_check(spire_model != null and vane != null, "The Peaks landmark uses the authored spire and its wind vane")
-			_check(spire_meshes == 17, "The authored spire is merged to 17 meshes (got %d)" % spire_meshes)
+			_check(spire_meshes == 12, "The authored spire is merged to 12 meshes (got %d)" % spire_meshes)
 			var spire_bodies: Array = game.island.landmark.find_children("*", "StaticBody3D", true, false)
 			var base_solid := false
 			var shaft_solid := false
@@ -341,7 +341,7 @@ func _run() -> void:
 				await _frames(3)
 				var vane_still := vane.rotation.y
 				await _frames(16)
-				_check(is_equal_approx(vane.rotation.y, vane_still) and absf(vane_still) < 0.001, "Reduced motion stills the spire vane at its rest angle")
+				_check(is_equal_approx(vane.rotation.y, vane_still), "Reduced motion holds the spire vane at its current angle")
 			var button := game.island.secrets.get("peaks-cloudbutton") as Node3D
 			var button_spec: Dictionary = game.island.secret_specs.get("peaks-cloudbutton", {})
 			var button_hours := HourRules.window(button_spec)

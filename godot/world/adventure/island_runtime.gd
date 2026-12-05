@@ -55,7 +55,7 @@ var landmark_beam: MeshInstance3D
 var landmark_water: Node3D
 var landmark_target: ZapTarget
 var landmark_rotor: Node3D
-var landmark_wind: Array[Node3D] = []
+var landmark_parts: LandmarkArtBuilder.Parts
 var storybook_leaves: Array[Node3D] = []
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -539,7 +539,7 @@ func _add_landmark() -> void:
 	var built: LandmarkArtBuilder.Parts = LandmarkArtBuilder.build(landmark, kind, accent, beacon_cold)
 	landmark_water = built.water
 	landmark_rotor = built.rotor
-	landmark_wind = built.wind
+	landmark_parts = built
 	beacon_lens = built.lens
 	landmark_beam = built.beam
 	beacon_light = built.light
@@ -581,13 +581,8 @@ func _tick_landmark(delta: float, reduced_motion: bool) -> void:
 		var leaf := storybook_leaves[i]
 		if is_instance_valid(leaf):
 			leaf.rotation.z = float(leaf.get_meta("rest_z", 0.0)) + (0.0 if reduced_motion else sin(time * 1.15 + i * 1.7) * 0.035)
-	# Wind parts are generic: a spire vane, and any later flag or weathercock.
-	# Reduced motion returns them to their authored rest angle.
-	for i in landmark_wind.size():
-		var wind_part := landmark_wind[i]
-		if is_instance_valid(wind_part):
-			var rest_y := float(wind_part.get_meta("rest_y", 0.0))
-			wind_part.rotation.y = rest_y if reduced_motion else rest_y + sin(time * 0.72 + i * 1.3) * 0.38
+	# The art module owns wind-part motion so the runtime has no spire branch.
+	LandmarkArtBuilder.tick_wind(landmark_parts, time, reduced_motion)
 	if beacon_active:
 		var angle := 1.25 if reduced_motion else 1.25 + time * 0.29
 		landmark_beam.rotation = Vector3(0, angle, 0)

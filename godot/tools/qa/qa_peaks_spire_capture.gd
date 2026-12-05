@@ -16,7 +16,7 @@ func _scenario() -> void:
 	var vane := landmark.find_child("SpireVane", true, false) as Node3D
 	var spire_meshes := spire.find_children("*", "MeshInstance3D", true, false).size() if spire else 0
 	_check(spire != null and vane != null, "The Peaks landmark is the authored spire")
-	_check(spire_meshes == 17, "The authored spire is merged to 17 meshes (got %d)" % spire_meshes)
+	_check(spire_meshes == 12, "The authored spire is merged to 12 meshes (got %d)" % spire_meshes)
 	var bodies := landmark.find_children("*", "StaticBody3D", true, false)
 	var base_solid := false
 	var shaft_solid := false
@@ -50,10 +50,13 @@ func _scenario() -> void:
 	# Approach from the west so the tower's own plinth and the central lesson
 	# sign cannot stand in front of its ray target. This is the same ordinary
 	# E-key ray a child uses; nothing writes the narration state.
-	var at := landmark.global_position + Vector3(-6.2, 0, 6.2)
+	var at := landmark.global_position + Vector3(0, 0, 8.4)
 	explorer.global_position = Vector3(at.x, game.island._ground_at(at.x, at.z) + 0.08, at.z)
+	explorer.camera.make_current()
 	_aim_at(game.island.landmark_target.global_position)
 	await _frames(3)
+	explorer.aim.force_raycast_update()
+	_check(explorer.aim.get_collider() == game.island.landmark_target, "The spire target is visible from the arrival path")
 	await _zap_at(game.island.landmark_target.global_position)
 	var wonder_clip := game.catalog.clip(str(wonder[0])) as AudioStream
 	var wonder_played: bool = game.voice.stream == wonder_clip and game.voice.playing
@@ -77,7 +80,7 @@ func _scenario() -> void:
 	await _frames(4)
 	var still := vane.rotation.y
 	await _frames(18)
-	_check(is_equal_approx(vane.rotation.y, still) and absf(still) < 0.001, "Reduced motion stills the vane at rest")
+	_check(is_equal_approx(vane.rotation.y, still), "Reduced motion holds the vane at its current angle")
 	explorer.reduced_motion = false
 	await _frames(2)
 
@@ -180,16 +183,37 @@ func _frame_button(button: Node3D) -> void:
 
 func _measure_perf(label: String) -> void:
 	# Real engine counters on the native renderer. VSync is disabled for the
-	# sample so the frame time is the renderer's, not the monitor's cadence.
+	# sample so the frame time is the renderer's, not the monitor's cadence. The
+	# baseline hides the spire meshes from the same camera and lights, so the
+	# delta is attributable to the new landmark rather than asserted.
 	var old_vsync := DisplayServer.window_get_vsync_mode()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	for i in 24:
+	var hot := await _sample_perf(90)
+	var spire := game.island.landmark.find_child("PeaksSpire", true, false) as Node3D
+	if spire:
+		spire.visible = false
+	var cold := await _sample_perf(60)
+	if spire:
+		spire.visible = true
+	var draw_mean: float = hot.draw_mean
+	var p95: float = hot.p95
+	var delta: float = draw_mean - float(cold.draw_mean)
+	print("PERF_%s resolution=%dx%d draw_mean=%.1f draw_max=%.0f frame_mean_ms=%.2f frame_p95_ms=%.2f frames=%d baseline_draw=%.1f spire_draw_delta=%.1f" % [
+		label, root.size.x, root.size.y, draw_mean, float(hot.draw_max), float(hot.mean_ms), p95,
+		int(hot.frames), float(cold.draw_mean), delta])
+	_check(draw_mean <= 450.0, "The spire view draws within the 450-call budget (%.1f)" % draw_mean)
+	_check(p95 <= 16.6, "The spire view keeps p95 within the 60 fps budget (%.2f ms)" % p95)
+	DisplayServer.window_set_vsync_mode(old_vsync)
+
+
+func _sample_perf(count: int) -> Dictionary:
+	for i in 12:
 		await process_frame
 	var draw_total := 0.0
 	var draw_max := 0.0
 	var times: Array[float] = []
 	var last := Time.get_ticks_usec()
-	for i in 120:
+	for i in count:
 		await process_frame
 		var now := Time.get_ticks_usec()
 		times.append((now - last) / 1000.0)
@@ -198,16 +222,17 @@ func _measure_perf(label: String) -> void:
 		draw_total += calls
 		draw_max = maxf(draw_max, calls)
 	times.sort()
-	var mean_draw := draw_total / times.size()
-	var p95 := times[mini(times.size() - 1, int(times.size() * 0.95))]
 	var mean_ms := 0.0
 	for value in times:
 		mean_ms += value
 	mean_ms /= times.size()
-	print("PERF_%s draw_mean=%.1f draw_max=%.0f frame_mean_ms=%.2f frame_p95_ms=%.2f frames=%d" % [label, mean_draw, draw_max, mean_ms, p95, times.size()])
-	_check(mean_draw <= 900.0, "The spire view draws at most 900 calls (%.1f)" % mean_draw)
-	_check(p95 <= 33.4, "The spire view keeps p95 under 33.4 ms (%.2f)" % p95)
-	DisplayServer.window_set_vsync_mode(old_vsync)
+	return {
+		"draw_mean": draw_total / times.size(),
+		"draw_max": draw_max,
+		"mean_ms": mean_ms,
+		"p95": times[mini(times.size() - 1, int((times.size() - 1) * 0.95))],
+		"frames": times.size(),
+	}
 
 
 func _capture_fast(name: String) -> void:
