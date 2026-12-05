@@ -1367,7 +1367,25 @@
       "pool": "opening",
       "ms": 5475,
       "bytes": 44800
+    },
+    "opening-cold-open-ahem": {
+      "hash": "831a86eb2a8d",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Ahem. ... Tree? Did you just snore at me?",
+      "pool": "opening",
+      "ms": 2975,
+      "bytes": 23638
+    },
+    "opening-cold-open-sunbeams": {
+      "hash": "6cf6ba80b4d8",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Right. Sunbeams first. Manners later.",
+      "pool": "opening",
+      "ms": 3075,
+      "bytes": 25601
     }
   },
-  "updated": "2026-12-05T06:02:55.083Z"
+  "updated": "2026-12-05T07:00:54.983Z"
 }

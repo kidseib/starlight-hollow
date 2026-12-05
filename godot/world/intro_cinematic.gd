@@ -21,15 +21,31 @@ var elapsed := 0.0
 var next_line := 0
 var lines: Array = []
 var tree_glow: OmniLight3D
+var cold_open: ColdOpen
+var effects
+var cold_open_start := 13.4
+var cold_open_started := false
+var cold_open_done := false
+var finish_at := 13.4
+var snore_time := 0.0
+var honey_recoil := 0.0
 
 
-func setup(content: AdventureContent, meadow_world: MeadowWorld, explorer: Explorer, game_hud: Control, speech: AudioStreamPlayer, guide: Honey) -> void:
+func setup(content: AdventureContent, meadow_world: MeadowWorld, explorer: Explorer, game_hud: Control, speech: AudioStreamPlayer, guide: Honey, sound_effects = null, beat: ColdOpen = null) -> void:
 	catalog = content
 	world = meadow_world
 	player = explorer
 	hud = game_hud
 	voice = speech
 	honey = guide
+	effects = sound_effects
+	cold_open = beat
+	if is_instance_valid(cold_open):
+		cold_open_start = cold_open.start_at
+		finish_at = maxf(13.4, cold_open.end_at() + 0.4)
+		cold_open.line_ready.connect(_speak_cold_open)
+		cold_open.cue_fired.connect(_cold_open_cue)
+		cold_open.finished.connect(func() -> void: cold_open_done = true)
 	camera = Camera3D.new()
 	camera.fov = 62.0
 	camera.near = 0.08
@@ -69,10 +85,15 @@ func play() -> bool:
 	playing = true
 	elapsed = 0.0
 	next_line = 0
+	cold_open_started = false
+	cold_open_done = false
+	snore_time = 0.0
+	honey_recoil = 0.0
 	if is_instance_valid(player):
 		player.set_active(false)
 	if is_instance_valid(hud):
 		hud.hide_menu()
+		hud.force_captions = true
 		hud.say("", 0.1)
 	camera.make_current()
 	if is_instance_valid(honey):
@@ -92,6 +113,8 @@ func finish() -> void:
 	finished_once = true
 	if is_instance_valid(voice):
 		voice.stop()
+	if is_instance_valid(hud):
+		hud.force_captions = false
 	if is_instance_valid(camera):
 		camera.current = false
 	if is_instance_valid(honey) and is_instance_valid(player):
@@ -111,12 +134,27 @@ func _process(delta: float) -> void:
 	look.y += sin(elapsed * 0.55) * 0.10
 	camera.look_at(look, Vector3.UP)
 	tree_glow.light_energy = 0.35 + eased * 1.0
+	if snore_time > 0.0:
+		snore_time = maxf(0.0, snore_time - delta)
+		tree_glow.light_energy += sin((0.55 - snore_time) * 28.0) * 0.9
 	if is_instance_valid(honey):
 		honey.visible = true
 		honey.position.y = 2.6 + sin(elapsed * 2.2) * 0.08
+		if honey_recoil > 0.0:
+			honey_recoil = maxf(0.0, honey_recoil - delta)
+			honey.position.x = 4.0 + sin((0.55 - honey_recoil) * 24.0) * 0.18
 	if next_line < lines.size() and elapsed >= [0.35, 4.8, 9.2][next_line]:
 		_speak_next()
-	if elapsed > 13.4:
+	if is_instance_valid(cold_open) and not cold_open_started and elapsed >= cold_open_start:
+		cold_open.start()
+		cold_open_started = true
+	if cold_open_started and not cold_open_done:
+		cold_open.tick(delta)
+	if cold_open_done:
+		finish()
+	elif elapsed > finish_at:
+		if cold_open_started and is_instance_valid(cold_open):
+			cold_open.complete()
 		finish()
 
 
@@ -125,7 +163,11 @@ func _speak_next() -> void:
 		return
 	var line: Array = lines[next_line]
 	next_line += 1
-	if line.is_empty():
+	_speak_cold_open(line)
+
+
+func _speak_cold_open(line: Array) -> void:
+	if line.size() < 2:
 		return
 	var clip := catalog.clip(line[0])
 	if clip and is_instance_valid(voice):
@@ -135,6 +177,53 @@ func _speak_next() -> void:
 			hud.say(line[1], clip.get_length())
 	elif is_instance_valid(hud):
 		hud.say(line[1], 4.5)
+
+
+func _cold_open_cue(kind: String) -> void:
+	match kind:
+		"snore":
+			snore_time = 0.55
+			honey_recoil = 0.55
+			if is_instance_valid(effects):
+				effects.effect("sneeze")
+			_show_snore()
+		"leaf":
+			if is_instance_valid(effects):
+				effects.effect("rustle")
+			_drop_leaf()
+
+
+func _show_snore() -> void:
+	var label := Label3D.new()
+	label.text = "z z z"
+	label.font_size = 120
+	label.modulate = Color("#f2fbff")
+	label.outline_size = 14
+	label.outline_modulate = Color("#2b3347")
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.position = Vector3(0.8, 7.4, 6.0)
+	add_child(label)
+	var lift := create_tween()
+	lift.set_parallel(true)
+	lift.tween_property(label, "position", label.position + Vector3(0, 0.8, 0), 0.9)
+	lift.tween_property(label, "modulate:a", 0.0, 0.9)
+	lift.chain().tween_callback(label.queue_free)
+
+
+func _drop_leaf() -> void:
+	var leaf := MeshInstance3D.new()
+	var prism := PrismMesh.new()
+	prism.size = Vector3(0.48, 0.06, 0.28)
+	leaf.mesh = prism
+	leaf.material_override = Scenery.material(Color("#d8f28a"))
+	add_child(leaf)
+	leaf.position = Vector3(1.1, 4.5, 10.8)
+	var fall := create_tween()
+	fall.set_parallel(true)
+	fall.tween_property(leaf, "position", Vector3(3.7, 2.15, 15.1), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fall.tween_property(leaf, "rotation", Vector3(2.4, 2.1, 1.2), 1.5)
+	fall.chain().tween_callback(leaf.queue_free)
 
 
 func _unhandled_input(event: InputEvent) -> void:

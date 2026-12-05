@@ -232,6 +232,10 @@ func _unlock_all() -> void:
 func _ensure_playing() -> void:
 	if not is_instance_valid(game):
 		return
+	# The opening cinematic is deliberate pre-control content; a capture during
+	# it must not force the avatar active and end the shot.
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		return
 	if not is_instance_valid(explorer) or explorer.active:
 		return
 	# A modal screenshot must photograph the modal: hide_menu() would dismiss

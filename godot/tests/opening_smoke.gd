@@ -27,6 +27,27 @@ func _run() -> void:
 	_check(Vector2(game.opening.current_position().x - -7.8, game.opening.current_position().z - 15.2).length() < 1.0, "Honey points at tangled Mossy Puff first")
 	var intro: Array = game.opening.intro_line()
 	_check(not intro.is_empty() and game.catalog.clip(intro[0]) != null, "The opening line has a shipped recording")
+	_check(game.cold_open.fired, "The cold-open beat fires before the first control")
+	_check(game.cold_open.line_ids == ["opening-cold-open-ahem", "opening-cold-open-sunbeams"], "The cold-open lines fire in authored order")
+	_check(game.cold_open.cues_seen == ["snore", "leaf"], "The cold-open tree snore and leaf cue fire")
+	for cold_id: String in game.cold_open.line_ids:
+		_check(game.catalog.clip(cold_id) != null, "The cold-open line %s has a shipped recording" % cold_id)
+	var malformed := ColdOpen.new()
+	malformed.setup({
+		"duration": 4.0,
+		"line_at": [2.0, 0.5, 1.0],
+		"lines": [
+			["opening-cold-open-ahem", "Ahem"],
+			["only-an-id"],
+			["opening-cold-open-sunbeams", "Sunbeams"],
+		],
+		"cues": [["leaf", "soon"], ["snore", 0.5]],
+	})
+	malformed.start()
+	malformed.complete()
+	_check(malformed.dropped == 2, "Malformed cold-open lines and cues are dropped")
+	_check(malformed.line_ids == ["opening-cold-open-sunbeams", "opening-cold-open-ahem"], "Out-of-order cold-open lines are sorted by time")
+	_check(malformed.cues_seen == ["snore"], "Malformed cold-open cues do not fire")
 
 	_check(is_instance_valid(game.opening.spark), "A little spark waits in the sapling before the first gate")
 	if is_instance_valid(game.opening.spark):

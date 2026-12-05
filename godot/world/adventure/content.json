@@ -601,7 +601,26 @@
             "opening-cinematic-three",
             "Honey has been looking for a brave explorer. That explorer is you."
           ]
-        ]
+        ],
+        "cold_open": {
+          "at": 13.4,
+          "duration": 7.0,
+          "line_at": [1.0, 4.8],
+          "lines": [
+            [
+              "opening-cold-open-ahem",
+              "Ahem. ... Tree? Did you just snore at me?"
+            ],
+            [
+              "opening-cold-open-sunbeams",
+              "Right. Sunbeams first. Manners later."
+            ]
+          ],
+          "cues": [
+            ["snore", 0.25],
+            ["leaf", 3.4]
+          ]
+        }
       },
       "secrets": [
         {

@@ -38,6 +38,7 @@ var idle_guide := 0.0
 var sky_writer: SkyWriter
 var world: MeadowWorld
 var cinematic: IntroCinematic
+var cold_open: ColdOpen
 var sockets: Node3D
 var tree_light: OmniLight3D
 var tree_crown: Node3D
@@ -240,10 +241,12 @@ func _ready() -> void:
 	)
 	add_child(opening)
 	meadow_extras.append(opening)
+	cold_open = ColdOpen.new()
+	cold_open.setup(catalog.zones["meadow"].opening.get("cold_open", {}))
 	if DisplayServer.get_name() != "headless":
 		cinematic = IntroCinematic.new()
 		add_child(cinematic)
-		cinematic.setup(catalog, world, explorer, hud, voice, island.honey)
+		cinematic.setup(catalog, world, explorer, hud, voice, island.honey, sound, cold_open)
 		cinematic.finished.connect(_begin_play)
 	_refresh_status()
 	if profile == "dev":
@@ -288,7 +291,20 @@ func _enter() -> void:
 	if is_instance_valid(cinematic) and not cinematic.finished_once and not entered and not progress.opening_ready():
 		if cinematic.play():
 			return
+	if not is_instance_valid(cinematic):
+		# The headless opening has no display cinematic, but it still owns the
+		# pre-control beat so a test can prove the same content fired.
+		_play_cold_open_headless()
 	_begin_play()
+
+
+func _play_cold_open_headless() -> void:
+	if not is_instance_valid(cold_open) or cold_open.fired or not cold_open.has_content():
+		return
+	if progress.opening_ready():
+		return
+	cold_open.start()
+	cold_open.complete()
 
 
 func _begin_play() -> void:

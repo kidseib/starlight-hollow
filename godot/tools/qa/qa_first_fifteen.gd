@@ -3,7 +3,7 @@ extends "res://tools/qa/qa_base.gd"
 ## Alpha 11.0 gate: a fresh save, normal input, the First Spark, the three
 ## sunbeams and the walk to the open Grove arch. The measured route starts at
 ## the first control (after the opening cinematic) and ends at the arch; the
-## cinematic is a separate opening beat, not part of this route.
+## cinematic is a separate opening beat, not part of the 32 s route.
 
 
 func _ground_at(x: float, z: float) -> Vector3:
@@ -29,9 +29,17 @@ func _real_zap_at(point: Vector3) -> void:
 
 
 func _scenario() -> void:
+	await _begin_route()
+	await _route_from_control()
+
+
+func _begin_route() -> void:
 	await _tap(KEY_ENTER)
 	await _frames(10)
 	_check(explorer.active, "The opening cinematic leaves the explorer in control")
+
+
+func _route_from_control() -> void:
 	var route_start := Time.get_ticks_msec()
 	await _capture("first-fifteen-spawn")
 
