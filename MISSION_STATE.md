@@ -1,7 +1,7 @@
 # Starlight Hollow — Mission State
 
 **Status: IN PROGRESS — Alpha 11.1 “Every Island Has an Hour” is playable on `godot-development` at code `dc7e3ee` (following `3f0c65a`). It is **not released and not tagged**; `godot-alpha.11.0` remains the published tag at `c4a263e`, and no tag was moved. The final headless suite is **32 scripts / 0 failures** with `opening` **53/53**, `island_hours` **74/74** (including the new hint-queue assertion) and progression **23/23**. Native `qa_hours` is **30/0 in 67 s** across all seven islands. The final versioned Windows package is **192,915,800 bytes** at `godot-alpha.11.1`; two packaged smoke runs report **117.4/117.6 FPS mean, 8.52/8.50 ms mean, 8.33 ms median and p95, 741/742 mean / 958 max draw calls, 129.6 MB video memory**. The native full campaign is **green on the final code: 103 checks, 0 failures, 472 s** (`build/qa/alpha11.1-campaign13/`). Human/child/controller/touch and human visual evidence remain open (see below).**
-Updated: 5 December 2026 · Branch `godot-development` · Code `dc7e3ee` · Records: the final records commit in this delivery
+Updated: 5 December 2026 · Branch `godot-development` · Code `dc7e3ee` · Records: `be00797` (campaign records commit; its pointer commit is the final delivery)
 Last published: `godot-alpha.11.0` at `c4a263e`
 Version: `godot-alpha.11.1` (in progress; not tagged)
 Current milestone: **11.1 — Every Island Has an Hour (in progress)**
@@ -238,14 +238,15 @@ release candidate (the preparation log has 206 passing assertions).
 - **Campaign history:** the five pre-fix runs failed at the Words arch
   (**70/1, 331 s**), the Words `hat` approach (**64/1, 329 s**), an aborted Grove
   Star Seed walk, Cove `shell-three` (**80/1, 338 s**) and Grove `letter-u`
-  (**16/2, 122 s**). The variation was a harness look-state failure, not a fixed
-  collider: the native window can run unfocused, leaving the mouse visible;
-  injected yaw and pitch are then ignored. The diagnostic `WALK_DIAG` recorded
-  `mouse=2`, `active=true`, fixed yaw and a 56.6 m gap. The QA harness now sets
-  deterministic yaw and pitch only when the mouse is not captured, counting both.
-  A forced-unfocused run reproduced the state (`TURN_FALLBACKS=123`,
-  `PITCH_FALLBACKS=32`) and passed 100/103; its only misses were the optional
-  Ferny nook chain. The final normal campaign passed **103/0 in 472 s**.
+  (**16/2, 122 s**). The direct measurement establishes the look-state failure
+  mechanism: an unfocused native window leaves the mouse visible, so injected
+  yaw and pitch are ignored. `WALK_DIAG` recorded `mouse=2`, `active=true`, fixed
+  yaw and a 56.6 m gap. The QA harness now sets deterministic yaw and pitch only
+  when the mouse is not captured, counting both. A forced-unfocused run exercised
+  that state (`TURN_FALLBACKS=123`, `PITCH_FALLBACKS=32`) and passed 100/103; its
+  only misses were the optional Ferny nook chain. The five historical points
+  were not each re-instrumented, so the mechanism explains the variation but is
+  not a per-point proof. The final normal campaign passed **103/0 in 472 s**.
 - **Open evidence gaps:** no human listening or loudness pass; no physical
   controller or touch pass; no child session; no human visual review of the
   seven moods. The 11.1 Windows build is exported and smoke-tested, not played
@@ -307,10 +308,15 @@ Take the first item that is not done. Keep this list short and concrete.
    per-island hourglass, saved choice, visual moods, private caption hold and
    single-owner opening timeline are in `3f0c65a` + `dc7e3ee`. Final suite 32/0,
    opening 53/53, island_hours 74/74, native hours 30/0, campaign **103/0 in
-   472 s**, package 192,915,800 bytes. The campaign is a separate native gate
-   (command above); a green suite is not evidence for it. Draw calls are 741–742
-   mean against the 814 envelope. Remaining before release: human/child
-   listening, pacing, controller/touch and a human visual review. No 11.1 tag.
+   472 s**, package 192,915,800 bytes. **Campaign attempt history:** 70/1 at the
+   Words arch, 64/1 at Words `hat`, an aborted Grove Star Seed walk, 80/1 at Cove
+   `shell-three`, 16/2 at Grove `letter-u`, then **103/0 in 472 s** on the final
+   code. The earlier variation is a native-window look-state defect, measured
+   with `WALK_DIAG` and reproduced in forced-unfocused mode; it was not a fixed
+   collider. The campaign is a separate native gate (command above); a green
+   suite is not evidence for it. Draw calls are 741–742 mean against the 814
+   envelope. Remaining before release: human/child listening, pacing,
+   controller/touch and a human visual review. No 11.1 tag.
 4. **Later lesson slice — Falls and Peaks (W-04).** Convert `falls-count`,
    `falls-order`, `falls-sub` with the wheel and sluice, then `peaks-ab`,
    `peaks-aab`, `peaks-memory3` with the song-stones. Lower the budget in the

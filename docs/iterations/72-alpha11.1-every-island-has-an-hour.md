@@ -178,7 +178,9 @@ player's look would produce only while the mouse is not captured, and the same
 for pitch, counting both fallbacks. A forced-unfocused run exercised them
 (`TURN_FALLBACKS=123`, `PITCH_FALLBACKS=32`); its opening passed, and only the
 optional Ferny nook chain still missed. The normal final campaign passed
-**103/0 in 472 s**. The forced mode is a diagnostic, not a replacement gate.
+**103/0 in 472 s**. The direct measurement establishes the mechanism; the five
+historical points were not separately re-instrumented. The forced mode is a
+diagnostic, not a replacement gate.
 
 ## What is still open
 
