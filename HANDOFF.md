@@ -4,8 +4,33 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.3 third slice shipped (5 December 2026, code `df37f31`, no new
-> tag).** Pattern Peaks now has an authored **12-node pattern tower**: a pointed
+> **Alpha 11.3 fourth slice shipped (5 December 2026, code `c7cf985`, source
+> cleanup `ac8e64f`, no new tag).** Pebblecount Cove now has an authored
+> whitewashed **lighthouse**: 7 material-merged meshes, 8,112 triangles, 516,320
+> bytes, SHA-256 `af579ff7b416a7ec617a5a2cfae7dc5b0b14be4f053279db54d49327a367b9b5`,
+> from `godot/tools/build_cove_lighthouse.py`. It is built only through
+> `landmark_art.gd`'s `KINDS`; the lower shaft collides at 1.30 m and the ray
+> target sits forward at `z=1.80`. At low tide the **Tide Mail** bottle at
+> `[-3.4, 0.35, 10.9]` is walked into through the ordinary proximity path,
+> plays `secret-cove-bottle`, captions the exact joke, removes itself, raises
+> the Codex to **22**, and survives a real rebuild and reload. The rotor seam
+> now returns a sentinel when `rotor_rest` is missing, refuses to configure the
+> rotor, and is covered by a dummy-rotor builder regression. Final gate
+> `alpha11.3-cove-gate2`:
+> **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 108/0 campaign**, suite
+> **189 s**, campaign **359 s**, **504 turn / 49 pitch**, 0/0 fallbacks, gate
+> **552 s**. Native `qa_cove_lighthouse_capture` in
+> `godot/build/qa/alpha11.3-cove-capture5/`: **34/0 in 56 s**, continuous walks
+> from the Cove arrival path to the lighthouse and on to the bottle; five
+> stills inspected. `island_hours` **176/0**; voice **169**. The cycle started
+> **14:42:36**; this records commit is the final HEAD and its metadata carries
+> the exact end time. The lighthouse
+> delta is **3.6 calls** at 1920×1010, **5.58 / 6.84 ms**, but the absolute Cove
+> scene is **693.6** against a **690.0** baseline, so the 450-call target is an
+> open W-13 scene-density item. `godot-alpha.11.3` remains at `00a640e`;
+> 11.0–11.2 remain at `c4a263e` / `f7dbaf1` / `fea35f6`.
+
+> **Previous checkpoint — Alpha 11.3 third slice (code `df37f31`, no new tag).** Pattern Peaks now has an authored **12-node pattern tower**: a pointed
 > slate shaft on a stone plinth, copper needle and bands, red banners,
 > Sun/Star/Leaf medallions, a glass belfry with a warm lamp, and a weather vane
 > that turns in ordinary play and holds its angle under reduced motion. The

@@ -12,6 +12,17 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Alpha 11.3 fourth slice — 5 December 2026 (godot-development)
+
+**The Lighthouse Keeper's Mail.** No new tag; `godot-alpha.11.3` stays the first-slice release.
+
+- Pebblecount Cove's lighthouse is now a hand-authored whitewashed tower with coral tide-bands, a blue door, two lit windows, a brass-railed gallery and a copper vent. It keeps the same path, beacon and wonder.
+- At low tide, a **Tide Mail** bottle waits by the path. Walk into it to hear Honey read the note: “Wish you were here. Bring chips.” The Codex treasure count goes to 22 and stays found after a reload.
+- The lighthouse is 7 material-merged meshes (8,112 triangles), built through the same landmark registry as the Grove book, Falls wheel and Peaks tower. It adds 3.6 measured draw calls.
+- The rotor seam now refuses a missing rest-angle declaration instead of silently using zero; a focused test drives the builder guard and checks the real wheel's 0.18.
+- One new spoken line brings the voice set to 169.
+- Verified at code `c7cf985`: suite 32/0, native campaign 108/0 in 359 s, `island_hours` 176/0, continuous lighthouse/Tide Mail capture 34/0 in 56 s. The absolute Cove scene is 693.6 draw calls against a 690.0 baseline, so the 450-call budget remains a W-13 item.
+
 ## Alpha 11.3 third slice — 5 December 2026 (godot-development)
 
 **The Pattern Tower.** No new tag; `godot-alpha.11.3` stays the first-slice release.
