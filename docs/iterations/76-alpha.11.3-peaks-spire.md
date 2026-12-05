@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.3 Faces and Places — third slice, shipped on `godot-development`
-**Code checkpoint:** `74504e6` (the first implementation was `30f497e`; the seam repair was `39e7c0b`)
+**Code checkpoint:** `df37f31` (the first implementation was `30f497e`; the seam repair was `39e7c0b`)
 **Records:** `0a3169a` (the cycle-pin correction follows it)
 **Cycle:** started 12:45:52; **87 min 57 s** to records commit `0a3169a`
 **Tags:** no new tag. `godot-alpha.11.3` remains the first-slice tag at `00a640e`
@@ -75,14 +75,14 @@ layer-2 `ZapTarget`, not a proxy that writes narration state.
 
 ## Verification
 
-All final-code numbers are from `74504e6`:
+All final-code numbers are from `df37f31`:
 
-- Full gate `godot/build/qa/alpha11.3-spire-gate4/`: **SUITE PASSED then
+- Full gate `godot/build/qa/alpha11.3-spire-gate5/`: **SUITE PASSED then
   CAMPAIGN PASSED — 32 scripts / 0 failures and 108 campaign checks / 0
-  failures**, exit 0. The suite portion was **196 s**
-  (13:59:48.50 → 14:03:04.38); the campaign itself reports **456 s**
-  (14:03:04.38 → 14:10:44.67), with **504 turn / 49 pitch injections and 0
-  look fallbacks**. The first suite log to campaign exit is **656 s**.
+  failures**, exit 0. The suite portion was **195 s**
+  (14:21:28.81 → 14:24:43.90); the campaign itself reports **451 s**
+  (14:24:43.90 → 14:32:17.73), with **505 turn / 49 pitch injections and 0/0
+  look/move fallbacks**. The first suite log to campaign exit is **649 s**.
 - The campaign's route-level Peaks assertions pass:
   `The campaign arrives at the authored Peaks spire`,
   `The spire vane turns on the campaign route`, and
@@ -118,6 +118,10 @@ All final-code numbers are from `74504e6`:
   checked; this is an automated visual inspection, not a human review.
 - Voice: **168** current clips in the manifest; `secret-peaks-cloudbutton` is
   5,725 ms / 45,657 bytes.
+- Simulated dropped-input capture (`godot/build/qa/alpha11.3-spire12/`):
+  **37 checks / 0 failures in 57 s**, with the raw look and W events dropped;
+  `LOOK_FALLBACKS=1`, `MOVE_FALLBACKS=4`; the whole spire/Cloud Button/ledger/
+  reload path still runs through the normal action and `_look` chains.
 
 ## Audits and repairs
 
@@ -147,10 +151,14 @@ behaviour, and the capture now walks in from the Peaks spawn (`37/0 in 55 s`).
 The gate was rerun on the final code after that change. That rerun (gate3)
 exposed a separate harness defect: when the native window began unfocused,
 the injected mouse motion was dropped and the first walk sat at yaw 0 for
-18.6 s (16 checks, 3 failures). The fix is a counted fallback through
-Explorer's normal `_look` path only when injected motion produced no rotation;
-gate4 then passed with **0 look fallbacks**, so the focused path stayed
-authoritative.
+18.6 s (16 checks, 3 failures). The first fix re-asserted look, but a final
+audit showed movement keys could be dropped too, leaving `vel=0`. The completed
+fix re-asserts both look (through `_look`) and movement (through the ordinary
+`forward` action), counts each recovery, and leaves the raw events as the
+primary path. A simulated-drop capture (`alpha11.3-spire12`, raw look and W
+events deliberately dropped) passed **37/0 in 57 s** with `LOOK_FALLBACKS=1`
+and `MOVE_FALLBACKS=4`; normal gate5 passed with **0/0** fallbacks, so the
+focused path stayed authoritative.
 
 ## What this cycle did not do
 

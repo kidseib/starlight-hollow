@@ -21,7 +21,7 @@ Release notes for every build are generated from this file by
 - At dusk and night a **Cloud Button** waits near the tower. Walk into it, hear Honey's line, and the Codex treasure count goes to 21; it stays found after a reload.
 - The tower is 12 material-merged nodes, down from 17, and its measured share of the frame is about 14 draw calls. A new capture measures both day and night against a hidden-tower baseline.
 - One new spoken line brings the voice set to 168.
-- Verified at code `74504e6`: full suite 32/0 and native campaign 108/0 in 456 s (656 s including the suite); `island_hours` 158/0; native tower/Cloud Button capture 37/0 in 55 s.
+- Verified at code `df37f31`: full suite 32/0 and native campaign 108/0 in 451 s (649 s including the suite); `island_hours` 158/0; native tower/Cloud Button capture 37/0 in 55 s; a simulated dropped-input capture is 37/0 in 57 s with 1 look / 4 move recoveries.
 
 ## Alpha 11.3 second slice — 5 December 2026 (godot-development)
 

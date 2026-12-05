@@ -11,15 +11,15 @@ Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
 the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open with three slices
 shipped.** The first is annotated tag `godot-alpha.11.3` (object `df94d11`) at
 `00a640e` (5 December 2026); the second is on `godot-development` at `fcecd25`
-and the third at `74504e6`, with no new tag. The Grove storybook, Tallybrook
+and the third at `df37f31`, with no new tag. The Grove storybook, Tallybrook
 Falls mill wheel and Pattern Peaks pattern tower are all hand-authored Blender
 landmarks, with the night-only **Moonribbon**, the dusk/night **Last Drop** and
 the dusk/night **Cloud Button** as return reasons. The first slice's gate is
 **32/0 suite + 103/0 campaign in 579 s** (campaign 355 s), capture **16/0 in 35 s**,
 `island_hours` **122/122**. The second slice's gate is **32/0 suite + 105/0
 campaign in 547 s** (campaign 351 s), capture **39/0 in 55 s**, `island_hours`
-**140/140**. The third slice's gate on `74504e6` is **32/0 suite + 108/0 campaign
-in 656 s** (suite 196 s, campaign 456 s), capture **37/0 in 55 s** with a
+**140/140**. The third slice's gate on `df37f31` is **32/0 suite + 108/0 campaign
+in 649 s** (suite 195 s, campaign 451 s), capture **37/0 in 55 s** with a
 measured **14-call** spire delta and **6.47/7.06 ms** p95 at 1920×1010,
 `island_hours` **158/158**. `godot-alpha.11.2` remains at `fea35f6`,
 `godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`; none moved.
@@ -71,7 +71,7 @@ evidence.
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Released** as `godot-alpha.11.2` at `fea35f6`: Moon Kettle, Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger; gate 32/0 suite + 103/0 campaign in 449 s, native three-find capture 34/0 in 46 s, `island_hours` 110/110. Human evidence open |
-| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (3/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop shipped at `fcecd25`; Peaks pattern tower and Cloud Button shipped at `74504e6` (no new tag). Final gate 32/0 + 108/0 in 656 s, `island_hours` 158/158, capture 37/0 in 55 s with measured 14-call delta. Seven targets, sources/hashes/credits and character idles remain |
+| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (3/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop shipped at `fcecd25`; Peaks pattern tower and Cloud Button shipped at `df37f31` (no new tag). Final gate 32/0 + 108/0 in 649 s, `island_hours` 158/158, capture 37/0 in 55 s with measured 14-call delta. Seven targets, sources/hashes/credits and character idles remain |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
