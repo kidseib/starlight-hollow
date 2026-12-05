@@ -25,6 +25,7 @@ var capture_enabled := true
 var started_msec := 0
 var turn_injections := 0
 var pitch_injections := 0
+var look_fallbacks := 0
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -123,7 +124,7 @@ func _skip_cinematic() -> void:
 
 
 func _shutdown() -> void:
-	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d" % [turn_injections, pitch_injections])
+	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d LOOK_FALLBACKS=%d" % [turn_injections, pitch_injections, look_fallbacks])
 	if is_instance_valid(game):
 		game.explorer.set_active(false)
 		if is_instance_valid(game.voice):
@@ -338,8 +339,16 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 			turn_injections += 1
 			if turn_injections <= 3:
 				print("TURN_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
+		var before_yaw := explorer.rotation.y
 		_mouse_move(-diff / 0.0027, 0.0)
 		await physics_frame
+		# A window that loses focus mid-route can still report the mouse as
+		# captured while Godot drops injected OS motion. Fall back through
+		# Explorer._look, the same input path, instead of writing rotation.
+		if is_equal_approx(explorer.rotation.y, before_yaw):
+			look_fallbacks += 1
+			explorer._look(Vector2(-diff, 0.0))
+			await physics_frame
 
 
 func _pitch_to(target: Vector3) -> void:
@@ -358,8 +367,13 @@ func _pitch_to(target: Vector3) -> void:
 			pitch_injections += 1
 			if pitch_injections <= 3:
 				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
+		var before_pitch := explorer.camera.rotation.x
 		_mouse_move(0.0, -diff / 0.0027)
 		await physics_frame
+		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
+			look_fallbacks += 1
+			explorer._look(Vector2(0.0, -diff))
+			await physics_frame
 
 
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when: Callable = Callable()) -> bool:
