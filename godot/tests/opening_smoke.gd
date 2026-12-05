@@ -30,11 +30,17 @@ func _run() -> void:
 	_check(game.cold_open.fired, "The cold-open beat fires before the first control")
 	_check(game.cold_open.line_ids == ["opening-cold-open-ahem", "opening-cold-open-sunbeams"], "The cold-open lines fire in authored order")
 	_check(game.cold_open.cues_seen == ["snore", "leaf"], "The cold-open tree snore and leaf cue fire")
-	for cold_id: String in game.cold_open.line_ids:
-		_check(game.catalog.clip(cold_id) != null, "The cold-open line %s has a shipped recording" % cold_id)
-	var last_line: Dictionary = game.cold_open.lines[game.cold_open.lines.size() - 1]
-	var last_clip: AudioStream = game.catalog.clip(str(last_line["line"][0]))
-	_check(last_clip != null and game.cold_open.start_at + float(last_line["at"]) + last_clip.get_length() <= game.cold_open.end_at(), "The last cold-open clip fits inside the beat")
+	var previous_end := 0.0
+	for index in game.cold_open.lines.size():
+		var line_row: Dictionary = game.cold_open.lines[index]
+		var line_id := str(line_row["line"][0])
+		var line_clip: AudioStream = game.catalog.clip(line_id)
+		_check(line_clip != null, "The cold-open line %s has a shipped recording" % line_id)
+		_check(line_clip != null and game.cold_open.start_at + float(line_row["at"]) + line_clip.get_length() <= game.cold_open.end_at(), "The cold-open line %s fits inside the beat" % line_id)
+		if index > 0:
+			_check(float(line_row["at"]) >= previous_end, "The cold-open lines do not overlap")
+		if line_clip != null:
+			previous_end = float(line_row["at"]) + line_clip.get_length()
 	var malformed := ColdOpen.new()
 	malformed.setup({
 		"duration": 4.0,

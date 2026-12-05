@@ -12,7 +12,7 @@ signal finished
 var lines: Array = []
 var cues: Array = []
 var start_at := 13.4
-var duration := 7.2
+var duration := 8.6
 var elapsed := 0.0
 var next_line := 0
 var next_cue := 0
