@@ -9,6 +9,7 @@
 # with the engine's own screenshot grab.
 param(
     [switch]$Fast,
+    [switch]$Campaign,
     [string]$Godot = "",
     [string]$Out = "build/qa/windows",
     [string[]]$Scenario = @()
@@ -124,6 +125,32 @@ try {
     $summary | ForEach-Object { Write-Output $_ }
     if ($fail -ne 0) { Write-Output "SUITE FAILED: $fail script(s)"; exit 1 }
     Write-Output "SUITE PASSED"
+
+    if ($Campaign) {
+        # A green headless suite is not campaign evidence. This explicit gate
+        # runs the native full route and fails the whole QA command on a red
+        # campaign, so a green suite cannot hide one when -Campaign is used.
+        $campaignOut = Join-Path $outPath "campaign"
+        New-Item -ItemType Directory -Force $campaignOut | Out-Null
+        $campaignLog = Join-Path $campaignOut "qa_complete_campaign.log"
+        $campaignArgs = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720",
+            "--script", "res://tools/qa/qa_complete_campaign.gd", "--", $campaignOut)
+        $campaignErr = "$campaignLog.err"
+        $campaignProcess = Start-Process -FilePath $Godot -ArgumentList $campaignArgs -NoNewWindow -Wait -PassThru `
+            -RedirectStandardOutput $campaignLog -RedirectStandardError $campaignErr
+        if (Test-Path $campaignErr) {
+            Get-Content $campaignErr | Add-Content -Path $campaignLog
+            Remove-Item $campaignErr -ErrorAction SilentlyContinue
+        }
+        $campaignCode = $campaignProcess.ExitCode
+        $campaignMatch = (Select-String -Path $campaignLog -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1)
+        $campaignFailures = if ($campaignMatch) { [int]$campaignMatch.Matches[0].Groups[1].Value } else { 0 }
+        if ($campaignCode -ne 0 -or $campaignFailures -ne 0) {
+            Write-Output "CAMPAIGN FAILED (exit=$campaignCode failures=$campaignFailures) -> $campaignLog"
+            exit 1
+        }
+        Write-Output "CAMPAIGN PASSED -> $campaignLog"
+    }
 }
 finally {
     Pop-Location
