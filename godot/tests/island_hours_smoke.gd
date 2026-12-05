@@ -35,6 +35,10 @@ func _run() -> void:
 	_check(explorer.collision_mask & meadow_hour.target.collision_layer == 0, "The walking body does not collide with the hourglass target")
 	_check(explorer.aim.collision_mask & meadow_hour.target.collision_layer != 0, "The aim ray still sees the hourglass target")
 	_check(meadow_hour.stand != null, "The hourglass has a physical stand")
+	# Sweep the actual capsule through the glass; mask algebra alone would miss a
+	# world collider that happens to share the target's footprint.
+	var sweep_from := Transform3D(Basis(), meadow_hour.stand.global_position + Vector3(0, 0.08, 3.2))
+	_check(not explorer.test_move(sweep_from, Vector3(0, 0, -3.2)), "The explorer capsule sweeps through the hourglass")
 	var moods := {}
 	for key: String in HourRules.ORDER:
 		meadow_hour.apply_hour(key, false)
