@@ -111,10 +111,12 @@ was rebuilt after the move and the packaged smoke repeated; the workstation
 suite was rerun as `alpha10.9-c` (31/0).
 
 The corrected `[release]` commit published as `godot-alpha.10.9` at `24a808c`
-(run `47482547824`): windows-preview green with all 31 gates, 62 release assets,
-Windows zip 116,426,454 bytes, screenshots and `SHA256SUMS.txt` verified through
-the GitHub API. The tag was created only after the fixed commit passed; no tag
-was moved.
+(run `47482547824`): windows-preview green with the 29 suite gates it ran plus
+the cinematic and campaign checks; `arrival_view` and `storage_recovery` passed
+locally and were added to CI in the follow-up commit. 62 release assets, Windows
+zip 116,426,454 bytes, 54 captures and `SHA256SUMS.txt` verified through the
+GitHub API. The tag was created only after the fixed commit passed; no tag was
+moved.
 
 ## Budget and the next slice
 

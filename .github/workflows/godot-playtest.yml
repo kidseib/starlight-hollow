@@ -118,6 +118,7 @@ jobs:
           "$engine" --headless --path godot --script res://tests/collision_audit.gd
           "$engine" --headless --path godot --script res://tests/facing_smoke.gd
           "$engine" --headless --path godot --script res://tests/art_style_smoke.gd
+          "$engine" --headless --path godot --script res://tests/arrival_view_smoke.gd
           "$engine" --headless --path godot --script res://tests/lesson_retry_smoke.gd
           "$engine" --headless --path godot --script res://tests/lesson_budget_smoke.gd
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/physical_lessons_smoke.gd
@@ -141,6 +142,7 @@ jobs:
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/narration_lifecycle_smoke.gd
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/developer_console_smoke.gd
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/storage_paths_smoke.gd
+          "$engine" --headless --audio-driver Dummy --path godot --script res://tests/storage_recovery_smoke.gd
           "$engine" --headless --audio-driver Dummy --path godot --script res://tests/parent_gate_smoke.gd
           mkdir -p godot/build/windows
           "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe

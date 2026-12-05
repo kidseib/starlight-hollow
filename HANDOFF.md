@@ -24,7 +24,7 @@ true right now; older notes below describe what was true when they were written.
 > accident; the nook moved west of the S route, the exact CI command passed
 > 103/0, and the corrected run published 62 assets from
 > [run 47482547824](https://github.com/kidseib/starlight-hollow/actions/runs/47482547824):
-> Windows zip 116.4 MB, 49 captures, checksums and the portable-save guide.
+> Windows zip 116.4 MB, 54 captures, checksums and the portable-save guide.
 > Windows export is 192,464,704 bytes and the packaged smoke exits 0 at 118 FPS
 > mean / 8.36 ms p95 / 784 draw calls. No human, controller, touch or child pass.
 >

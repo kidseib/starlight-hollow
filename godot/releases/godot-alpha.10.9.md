@@ -85,7 +85,7 @@ is re-run, the Windows artifact is rebuilt and the packaged smoke is repeated.
 
 Published as a pre-release on 5 December 2026 from tag `godot-alpha.10.9`
 (`24a808c`), run `47482547824`. The release has 62 assets: the 116.4 MB Windows
-zip, 49 captures, `SHA256SUMS.txt`, `ASSET_CREDITS.md`, `START-HERE.txt` and the
+zip, 54 captures, `SHA256SUMS.txt`, `ASSET_CREDITS.md`, `START-HERE.txt` and the
 portable-save and developer-console guides. The first attempt failed before any
 tag existed; the corrected run passed and published.
 
