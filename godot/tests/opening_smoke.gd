@@ -41,6 +41,17 @@ func _run() -> void:
 			_check(float(line_row["at"]) >= previous_end, "The cold-open lines do not overlap")
 		if line_clip != null:
 			previous_end = float(line_row["at"]) + line_clip.get_length()
+	var no_duration := ColdOpen.new()
+	no_duration.setup({
+		"line_at": [0.8, 4.8],
+		"lines": [
+			["opening-cold-open-ahem", "Ahem"],
+			["opening-cold-open-sunbeams", "Sunbeams"],
+		],
+	})
+	var omitted_last: Dictionary = no_duration.lines[no_duration.lines.size() - 1]
+	var omitted_clip: AudioStream = game.catalog.clip(str(omitted_last["line"][0]))
+	_check(omitted_clip != null and no_duration.start_at + float(omitted_last["at"]) + omitted_clip.get_length() <= no_duration.end_at(), "An omitted cold-open duration still clears the last clip")
 	var malformed := ColdOpen.new()
 	malformed.setup({
 		"duration": 4.0,

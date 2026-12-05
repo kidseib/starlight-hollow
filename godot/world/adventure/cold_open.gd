@@ -12,7 +12,7 @@ signal finished
 var lines: Array = []
 var cues: Array = []
 var start_at := 13.4
-var duration := 8.6
+var duration := 0.0
 var elapsed := 0.0
 var next_line := 0
 var next_cue := 0
@@ -89,7 +89,11 @@ func setup(spec: Dictionary) -> void:
 		last_at = maxf(last_at, float(row["at"]))
 	for row: Dictionary in cues:
 		last_at = maxf(last_at, float(row["at"]))
-	duration = maxf(1.0, _time(spec.get("duration", last_at + 2.0), last_at + 2.0))
+	# Content normally supplies an explicit duration. If it does not, leave
+	# enough room for the last line's recording plus a settling beat; the old
+	# +2.0 fallback cut a 3.075 s line that started at 4.8 s.
+	var fallback_duration := last_at + 6.0
+	duration = maxf(1.0, _time(spec.get("duration", fallback_duration), fallback_duration))
 	duration = maxf(duration, last_at + 0.8)
 
 
