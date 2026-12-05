@@ -71,7 +71,7 @@ const KINDS := {
 	"lighthouse": {
 		"builder": "_lighthouse",
 		"target_size": [1.8, 1.9, 0.75],
-		"target_at": [0.0, 3.30, 1.30],
+		"target_at": [0.0, 3.30, 1.80],
 	},
 	"moon": {
 		"builder": "_moon",
@@ -87,12 +87,29 @@ const KINDS := {
 const ROTOR_REST_MISSING := -1.0e20
 
 
-static func rotor_rest(kind: String) -> float:
+static func rotor_rest(kind: String, report := true) -> float:
 	var entry: Dictionary = KINDS.get(kind, {})
 	if not entry.has("rotor_rest"):
-		push_error("LandmarkArt: KINDS.%s must declare rotor_rest" % kind)
+		if report:
+			push_error("LandmarkArt: KINDS.%s must declare rotor_rest" % kind)
 		return ROTOR_REST_MISSING
 	return float(entry.rotor_rest)
+
+
+## Apply an authored rotor rest angle, or refuse to configure the rotor at all.
+## This is the builder guard the focused regression test drives directly; the
+## default path reports loudly through rotor_rest().
+static func configure_rotor(rotor: Node3D, kind: String, entry: Dictionary, report := true) -> bool:
+	if rotor == null:
+		return false
+	var rest_z := float(entry.get("rotor_rest", ROTOR_REST_MISSING))
+	if rest_z == ROTOR_REST_MISSING:
+		if report:
+			push_error("LandmarkArt: refusing to expose a wheel with no authored rest angle")
+		return false
+	rotor.rotation.z = rest_z
+	rotor.set_meta("rest_z", rest_z)
+	return true
 
 
 static func target(kind: String) -> Target:
@@ -178,13 +195,8 @@ static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Parts
 		if rotor != null:
 			# Set the authored rest angle explicitly. Reading rotation.z here
 			# would inherit whatever pose the importer happened to choose.
-			var rest_z := rotor_rest("wheel")
-			if rest_z == ROTOR_REST_MISSING:
-				push_error("LandmarkArt: refusing to expose a wheel with no authored rest angle")
+			if not configure_rotor(rotor, "wheel", KINDS.get("wheel", {})):
 				out.rotor = null
-			else:
-				rotor.rotation.z = rest_z
-				rotor.set_meta("rest_z", rest_z)
 	else:
 		# A missing import must not leave an invisible quest backdrop. The
 		# fallback posts follow the same two rows as the authored frame.
@@ -321,9 +333,9 @@ static func _lighthouse(landmark: Node3D, _accent: Color, cold: Material, out: P
 		tower.radial_segments = 12
 		Scenery.place(landmark, tower, Vector3(0, 2.3, 0), stone)
 		Scenery.box(landmark, Vector3(0.72, 1.15, 0.18), Vector3(0, 0.95, 1.12), dark)
-	# Collision follows the visible shaft and gallery, not the empty air in
-	# front of the door. The ray target sits forward of the shaft at z=1.30.
-	_solid(landmark, _cylinder(1.0, 4.1), Vector3(0, 2.45, 0), "LighthouseShaft")
+	# Collision follows the visible lower tower (1.34 m authored radius), not
+	# the empty air in front of the door. The ray target sits forward at z=1.80.
+	_solid(landmark, _cylinder(1.30, 4.1), Vector3(0, 2.45, 0), "LighthouseShaft")
 	_solid(landmark, _cylinder(0.9, 0.46), Vector3(0, 4.62, 0), "LighthouseGallery")
 	Scenery.column(landmark, 1.08, 0.12, Vector3(0, 4.52, 0), stone, 12)
 	_beacon(landmark, dark, brass, cold, out)

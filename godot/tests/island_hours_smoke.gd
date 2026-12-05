@@ -32,11 +32,17 @@ func _run() -> void:
 	_check(game.progress.hour_for("meadow") == "dawn", "Meadow starts at its authored dawn")
 
 	# A future rotor that forgets its registry entry must not become a working
-	# zero-angle rotor. The miss returns a distinct sentinel; the real wheel's
-	# authored 0.18 is checked with its live parts below.
-	var missing_rest := LandmarkArtBuilder.rotor_rest("book")
+	# zero-angle rotor. Drive the builder guard with a dummy rotor: a missing
+	# entry leaves its pose untouched and exposes no rotor.
+	var missing_rest := LandmarkArtBuilder.rotor_rest("book", false)
 	_check(missing_rest == LandmarkArtBuilder.ROTOR_REST_MISSING and not is_zero_approx(missing_rest), "A missing rotor_rest is refused, not silently zeroed")
-	_check(is_equal_approx(LandmarkArtBuilder.rotor_rest("wheel"), 0.18), "The wheel keeps its authored 0.18 rest angle")
+	var probe := Node3D.new()
+	probe.rotation.z = 0.7
+	var refused := LandmarkArtBuilder.configure_rotor(probe, "book", {}, false)
+	_check(not refused and is_equal_approx(probe.rotation.z, 0.7) and not probe.has_meta("rest_z"), "A missing rotor declaration cannot configure a working zero-angle rotor")
+	var accepted := LandmarkArtBuilder.configure_rotor(probe, "wheel", LandmarkArtBuilder.KINDS["wheel"], false)
+	_check(accepted and is_equal_approx(probe.rotation.z, 0.18) and probe.has_meta("rest_z"), "The wheel keeps its authored 0.18 rest angle")
+	probe.free()
 
 	var meadow_hour: IslandHour = game.island.hour
 	_check(meadow_hour.target != null and meadow_hour.target.collision_layer == 2, "The hourglass is a standard layer-2 zap target")
@@ -387,7 +393,9 @@ func _run() -> void:
 				var owned := game.island.landmark.get_node_or_null(body_name) as StaticBody3D
 				lighthouse_owned = lighthouse_owned and owned != null and owned.get_parent() == game.island.landmark
 			_check(lighthouse_owned, "Every lighthouse collision body belongs to the landmark")
-			_check(game.island.landmark_target is ZapTarget and game.island.landmark_target.position.z > 1.0, "The lighthouse ray target sits forward of its solid shaft")
+			_check(game.island.landmark_target is ZapTarget and game.island.landmark_target.position.z > 1.5, "The lighthouse ray target sits forward of its solid shaft")
+			var lighthouse_sweep := Transform3D(Basis(), game.island.landmark.global_position + Vector3(0, 0.08, 2.4))
+			_check(explorer.test_move(lighthouse_sweep, Vector3(0, 0, -4.8)), "The explorer capsule cannot sweep through the lighthouse tower")
 			_check(not game.island.wonder_line.is_empty() and game.catalog.clip(str(game.island.wonder_line[0])) != null, "The lighthouse keeps its spoken wonder")
 			var bottle := game.island.secrets.get("cove-bottle") as Node3D
 			var bottle_spec: Dictionary = game.island.secret_specs.get("cove-bottle", {})

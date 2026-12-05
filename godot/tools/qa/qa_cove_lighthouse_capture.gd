@@ -22,7 +22,7 @@ func _scenario() -> void:
 		owned = owned and body != null and body.get_parent() == landmark
 	_check(owned, "Every lighthouse collision body belongs to the landmark")
 	_check(landmark.has_node("CoveLighthouse") and game.island.landmark_target is ZapTarget, "The lighthouse keeps its ray target")
-	_check(game.island.landmark_target.position.z > 1.0, "The ray target sits forward of the solid shaft")
+	_check(game.island.landmark_target.position.z > 1.5, "The ray target sits forward of the solid shaft")
 
 	var wonder: Array = game.island.wonder_line
 	_check(wonder.size() >= 2 and game.catalog.clip(str(wonder[0])) != null, "The lighthouse wonder has a shipped recording")
@@ -65,7 +65,15 @@ func _scenario() -> void:
 	game.island.hour.apply_hour("low-tide", false)
 	await _frames(6)
 	_check(bottle != null and bottle.visible, "The Tide Mail appears at low tide")
-	await _frame_and_capture(bottle, "cove-tide-mail", 2.8)
+	# Continue the same walk from the lighthouse path to the bottle; no staging
+	# teleport. The still is taken from the approach the player actually reached.
+	var approach := Vector3(bottle.global_position.x, 0.0, bottle.global_position.z + 2.9)
+	var reached := await _walk_to(approach, 0.8, 12.0)
+	_check(reached, "The player walks from the lighthouse path to the Tide Mail")
+	explorer.camera.make_current()
+	_aim_at(bottle.global_position + Vector3(0, 0.18, 0))
+	await _frames(3)
+	await _capture("cove-tide-mail")
 
 	var treasures_before := int(game.progress.treasure_totals().found)
 	var found: bool = await _walk_into("cove-bottle", line)
@@ -74,10 +82,10 @@ func _scenario() -> void:
 	var bottle_clip := game.catalog.clip(str(line[0])) as AudioStream
 	_check(bottle_clip != null and game.voice.stream == bottle_clip and game.voice.playing, "The Tide Mail line is playing on the voice channel")
 	_check(not game.island.secrets.has("cove-bottle"), "The found Tide Mail leaves the world")
-	await _frames(8)
-	_check(not is_instance_valid(bottle) or not bottle.is_visible_in_tree(), "The found Tide Mail leaves the camera")
 	_check(line.size() >= 2 and game.hud.caption_card.visible and game.hud.caption.text == str(line[1]), "The Tide Mail found line is captioned")
 	await _capture_fast("cove-tide-mail-found")
+	await _frames(8)
+	_check(not is_instance_valid(bottle) or not bottle.is_visible_in_tree(), "The found Tide Mail leaves the camera")
 	_check(int(game.progress.treasure_totals().found) == treasures_before + 1, "The Tide Mail increments the treasure ledger")
 	await _wait_for_caption_clear()
 
@@ -114,8 +122,76 @@ func _frame_lighthouse(name: String) -> void:
 	var hud_was: bool = game.hud.visible
 	game.hud.visible = false
 	await _capture(name)
+	if name.ends_with("lowtide"):
+		await _measure_perf(name)
 	game.hud.visible = hud_was
 	game.hud.queue_redraw()
+
+
+func _measure_perf(label: String) -> void:
+	# Attributable frame cost: the same camera and lights with the authored
+	# lighthouse mesh hidden. VSync is off so the sample is the renderer's.
+	var old_vsync := DisplayServer.window_get_vsync_mode()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	# The wide beauty frame sees every Cove stall; use a close three-quarter
+	# view for the attributable renderer sample so the lighthouse, not the
+	# whole market, is the subject.
+	var close: Vector3 = game.island.landmark.global_position + Vector3(-5.0, 0, 5.4)
+	explorer.global_position = Vector3(close.x, game.island._ground_at(close.x, close.z) + 0.08, close.z)
+	explorer.camera.make_current()
+	_aim_at(game.island.landmark.global_position + Vector3(0, 3.5, 0))
+	await _frames(4)
+	var hot := await _sample_perf(90)
+	var lighthouse := game.island.landmark.find_child("CoveLighthouse", true, false) as Node3D
+	if lighthouse:
+		lighthouse.visible = false
+	var cold := await _sample_perf(60)
+	if lighthouse:
+		lighthouse.visible = true
+	var draw_mean: float = hot.draw_mean
+	var p95: float = hot.p95
+	var delta: float = draw_mean - float(cold.draw_mean)
+	print("PERF_%s resolution=%dx%d draw_mean=%.1f draw_max=%.0f frame_mean_ms=%.2f frame_p95_ms=%.2f frames=%d baseline_draw=%.1f lighthouse_draw_delta=%.1f" % [
+		label, root.size.x, root.size.y, draw_mean, float(hot.draw_max), float(hot.mean_ms), p95,
+		int(hot.frames), float(cold.draw_mean), delta])
+	# Cove's existing market is already far above the 11.7 scene budget at this
+	# angle (baseline 688 calls); that is a separate workstream, not this
+	# landmark's share. Gate the attributable delta and the frame time, while
+	# printing the absolute count so the gap stays visible.
+	_check(delta <= 20.0, "The authored lighthouse adds a bounded draw-call delta (%.1f)" % delta)
+	_check(p95 <= 16.6, "The lighthouse view keeps p95 within the 60 fps budget (%.2f ms)" % p95)
+	if draw_mean > 450.0:
+		print("PERF_BUDGET cove-lighthouse draw_mean=%.1f baseline=%.1f delta=%.1f over_450=true" % [draw_mean, float(cold.draw_mean), delta])
+	DisplayServer.window_set_vsync_mode(old_vsync)
+
+
+func _sample_perf(count: int) -> Dictionary:
+	for i in 12:
+		await process_frame
+	var draw_total := 0.0
+	var draw_max := 0.0
+	var times: Array[float] = []
+	var last := Time.get_ticks_usec()
+	for i in count:
+		await process_frame
+		var now := Time.get_ticks_usec()
+		times.append((now - last) / 1000.0)
+		last = now
+		var calls := float(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		draw_total += calls
+		draw_max = maxf(draw_max, calls)
+	times.sort()
+	var mean_ms := 0.0
+	for value in times:
+		mean_ms += value
+	mean_ms /= times.size()
+	return {
+		"draw_mean": draw_total / times.size(),
+		"draw_max": draw_max,
+		"mean_ms": mean_ms,
+		"p95": times[mini(times.size() - 1, int((times.size() - 1) * 0.95))],
+		"frames": times.size(),
+	}
 
 
 func _capture_fast(name: String) -> void:
