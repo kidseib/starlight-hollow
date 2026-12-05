@@ -10,12 +10,14 @@ session left.
 > tag at `24a808c`.
 >
 > **Alpha 11.0 first slice (5 December 2026, `e203db5`).** The First Spark: a
-> tiny star caught in a sapling at `(-6.5, 24.5)`, visible above eye level on
+> little spark caught in a sapling at `(-6.5, 24.5)`, visible above eye level on
 > the way to the first sunbeam. Honey points it out, the child zaps it free, and
 > it sneezes up to the Star Tree. The save uses the existing discovery path with
-> a sanitizer whitelist; `opening_smoke` is 31/31 and the full suite is 31/0.
-> Native captures are in `godot/build/qa/first-spark3/`; 152 baked clips. Next:
-> the timed fresh-save route to the Grove gate and the post-Cove QA state.
+> a sanitizer whitelist; the first audit's release/queue/collision findings are
+> fixed in `a86ae75`. `opening_smoke` is 34/34 and the full suite is 31/0 in
+> `alpha11.0-b`. Native captures are in `godot/build/qa/first-spark4/`; 152 baked
+> clips. Next: the timed fresh-save route to the Grove gate and the post-Cove QA
+> state.
 
 `ALPHA9_PROGRESS.md` is the Alpha 9/10 checkpoint history and
 `docs/ALPHA9.1-REFERENCE.md` is the original 9.1 brief. This file records what is
