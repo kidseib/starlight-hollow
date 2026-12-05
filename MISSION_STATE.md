@@ -1,7 +1,7 @@
 # Starlight Hollow — Mission State
 
-**Status: ACTIVE — 11.0 IS COMPLETE IN THE TREE AND VERIFIED BY ITS SCRIPTED GATES; IT IS NOT RELEASED. `godot-alpha.10.9` remains the published tag at `24a808c`. The cold open, the post-Cove QA fix, the 46-check opening, the 31-script suite, the 13-check cinematic and the 25-check full native opening capture (19 route checks, 33 s) are green.**
-Updated: 5 December 2026 · Branch `godot-development` · HEAD `1d31013` (code commit; records checkpoint on top)
+**Status: ACTIVE — 11.0 IS COMPLETE IN THE TREE AND VERIFIED BY ITS SCRIPTED GATES; IT IS NOT RELEASED. `godot-alpha.10.9` remains the published tag at `24a808c`. The cold open, the post-Cove QA fix, the 47-check opening, the 31-script suite, the 13-check cinematic and the 25-check full native opening capture (19 route checks, 33 s) are green. No 11.0 Windows export or packaged smoke has been run.**
+Updated: 5 December 2026 · Branch `godot-development` · Code HEAD `9dcbf93` (records checkpoint on top)
 Last published: `godot-alpha.10.9` at `24a808c`
 Version: `godot-alpha.10.9` (published; 11.0 has no tag and is not released)
 Current milestone: **11.0 — implementation complete, not published; next 11.1**
@@ -105,7 +105,7 @@ used as a reason to idle.
 | Export templates | `%APPDATA%/Godot/export_templates/4.7.2.stable` present |
 | Blender | `.toolchain/blender-4.5.3-windows-x64/blender.exe` present; not launched this turn |
 | Node | `.toolchain/node/node-v22.14.0-win-x64/node.exe` (portable, not on PATH) |
-| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 154 current clips in the manifest, 743 `.ogg` files on disk (superseded bakes included) |
+| Voice bake | `scripts/bake-godot-voice.mjs`; deps in `.toolchain/voice` (kokoro-js 1.2.1, ffmpeg); 154 current clips in the manifest, 759 `.ogg` files on disk (superseded bakes included) |
 | GitHub | `origin` = `kidseib/starlight-hollow`; `git push --dry-run` clean; **no `gh` CLI**; Actions logs may need admin |
 | Disk | 245 GB free on C: |
 | Python | No system Python; Blender bundles its own. Do not rely on `python` in Bash |
@@ -156,10 +156,10 @@ assuming success.
 | 5 Dec 2026 | Windows export (`build/windows-alpha10.9`) | **PASS — 192,464,704 bytes**, version `godot-alpha.10.9`, `BUILD.txt` recorded |
 | 5 Dec 2026 | Packaged EXE boot and benchmark | **PASS — exit 0**, 118.0 FPS mean, 8.35 ms p95, 784 mean draw calls, 124 MB video memory at 1920×1010 on the dev Radeon |
 | 5 Dec 2026 | Cold-open voice bake | **PASS — 154/154 clips available**; 2 new clips (`opening-cold-open-ahem`, `opening-cold-open-sunbeams`), 152 cached |
-| 5 Dec 2026 | `opening_smoke` cold-open proof | **PASS — 46 checks, 0 failures** with the beat; disabled hook **41 pass / 3 failures, exit 1**; the malformed/out-of-order guards still pass in both runs |
+| 5 Dec 2026 | `opening_smoke` cold-open proof | **PASS — 47 checks, 0 failures** with the beat; disabled hook **41 pass / 3 failures, exit 1** (before the clip-fit assertion was added); with the old 7.0 s duration the new clip-fit assertion fails **46 pass / 1 failure, exit 1**; the malformed/out-of-order guards still pass |
 | 5 Dec 2026 | `cinematic_smoke` with the cold open and forced captions | **PASS — 13 checks, 0 failures**, including both cold-open lines and captions visible while the explorer is inactive |
-| 5 Dec 2026 | Full headless suite (`build/qa/alpha11.0-final`) | **PASS — 31 scripts, 0 failures**, including `opening` at 46/46; logs under `godot/build/qa/alpha11.0-final/` |
-| 5 Dec 2026 | Continuous native opening capture (`build/qa/first-fifteen-full-final3/`) | **PASS — 25 checks, 0 failures, 75 s**; cold-open captions and the “z z z” snore, First Spark and open gate visible; route **19/19, 33 s** with real aim |
+| 5 Dec 2026 | Full headless suite (`build/qa/alpha11.0-final2`) | **PASS — 31 scripts, 0 failures**, including `opening` at 47/47; logs under `godot/build/qa/alpha11.0-final2/` |
+| 5 Dec 2026 | Continuous native opening capture (`build/qa/first-fifteen-full-final4/`) | **PASS — 25 checks, 0 failures, 76 s**; cold-open captions, the “z z z” snore and the complete second line, First Spark and open gate visible; route **19/19, 33 s** with real aim |
 | 5 Dec 2026 | Post-Cove probe with the old workaround removed | **OBSERVED — active=true, modal=false, book=false, start=false, queue=0, voice=true, travel=false, yaw=-1.23**. The old second Meadow load was a central-spawn teleport; the straight walk from the south-west Cove return crossed the garden and stopped 9.4 m short after 47 dodges. Replaced with path waypoints. |
 | 5 Dec 2026 | Native `qa_complete_campaign` after the post-Cove route fix (`build/qa/post-cove-final/`) | **PASS — 103 checks, 0 failures, 358 s**; clean arrival, both optional discoveries, all five stars, and the real “walks from the meadow arch to the Star Tree” PASS |
 | 5 Dec 2026 | Native `qa_first_fifteen` standalone (`build/qa/first-fifteen-final/`) | **PASS — 19 checks, 0 failures, 32 s route** (53 s total); real keys and mouse aim; First Spark true, 3/3 sunbeams, open gate |
@@ -181,9 +181,9 @@ release candidate (the preparation log has 206 passing assertions).
 - **The mystery pays off.** `star_finale.gd` owns key → confession → turn →
   wake; `MysteryTrail` arms it in any island order; postgame saves rebuild it
   dormant. Admiral Pinch, Wick and Honey answer the ending.
-- **Voice:** 154 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (3.88 s) and `opening-cold-open-sunbeams` (3.22 s).
-- **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-final3/`.
-- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (46 checks, including the cold open, First Spark, malformed/out-of-order guards and the stale-line purge), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `qa_complete_campaign` (103/0 native in `build/qa/post-cove-final/`), `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `cinematic_smoke` is 13/13; the native first-fifteen route is 19/19 in 32 s standalone (33 s inside the full opening capture).
+- **Voice:** 154 current Kokoro clips (the manifest) as shipped assets; the `.ogg` files on disk include superseded content-addressed bakes. A changed line is a new clip; a missing clip falls back to a chirp, never to TTS. The two cold-open clips are `opening-cold-open-ahem` (2.975 s) and `opening-cold-open-sunbeams` (3.075 s).
+- **11.0 opening:** Honey now meets a snoring Star Tree before the first control; the tree shows “z z z”, a leaf falls, and she decides “sunbeams first, manners later.” The three-line cinematic and the 8.6 s cold open are captioned while the explorer is inactive. The full native capture is `build/qa/first-fifteen-full-final4/`.
+- **Tests:** 31 headless scripts in the suite, including `opening_smoke` (47 checks, including the cold open, its clip-fit assertion, First Spark, malformed/out-of-order guards and the stale-line purge), `adventure_smoke`, `lesson_budget`, `physical_lessons`, `finale_smoke` (63 checks), `honey_personality`, `mystery_trail`, `story_flags`, save and lifecycle gates. `qa_complete_campaign` is a separate native 103/0 gate, not one of the 31; `cinematic_smoke` is 13/13; the native first-fifteen route is 19/19 in 32 s standalone (33 s inside the full opening capture).
 - **Performance:** the 10.8 baseline was 75.6 FPS mean / 13.2 ms median / 15.2
   ms p95, 740 mean draw calls, 120 MB video memory at 1920×1080. The 10.9
   packaged smoke reports **118.0 FPS mean / 8.36 ms p95, 784 mean draw calls,
@@ -211,10 +211,11 @@ release candidate (the preparation log has 206 passing assertions).
 
 **Now:** 11.0 is implementation-complete in the tree and verified by its
 scripted gates; it is **not released** and has no tag. The cold open, post-Cove
-route fix, full native opening capture, 46-check opening, 31-script suite and
-13-check cinematic are green. The only unproven items are human/child evidence
-(listening, child-paced play, controller/touch). **Next milestone:** 11.1 Every
-Island Has an Hour, then 11.2 Secrets Worth Telling.
+route fix, full native opening capture, 47-check opening, 31-script suite and
+13-check cinematic are green. The unproven items are human/child evidence
+(listening, child-paced play, controller/touch) and the 11.0 Windows export /
+packaged smoke, which has not been run. **Next milestone:** 11.1 Every Island
+Has an Hour, then 11.2 Secrets Worth Telling. No 11.0 Windows export or packaged smoke has been run, so 11.0 must not be described as release-ready or played-through.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -240,15 +241,19 @@ Take the first item that is not done. Keep this list short and concrete.
    run `47482547824`, 62 assets verified. Start at item 2.
 2. ~~11.0 / W2 — the first fifteen minutes.~~ **DONE IN TREE, NOT RELEASED.**
    The cold-open beat, post-Cove route fix and full native opening capture are
-   in `1d31013`; `opening_smoke` 46/0, full suite 31/0, cinematic 13/0, native
+   in `1d31013` with the timing fix in `9dcbf93`; `opening_smoke` 47/0, full suite 31/0, cinematic 13/0, native
    opening capture 25/0 with the 19/19 route in 33 s. Published tag remains
-   `godot-alpha.10.9` at `24a808c`; no 11.0 release exists. The only open
-   evidence is human/child listening, pacing, controller and touch.
-3. **Next milestone — 11.1 Every Island Has an Hour.** Convert `falls-count`,
+   `godot-alpha.10.9` at `24a808c`; no 11.0 release exists. The open evidence is
+   human/child listening, pacing, controller and touch, plus the absent 11.0
+   Windows export and packaged smoke.
+3. **Next milestone — 11.1 Every Island Has an Hour (W-06).** Give every island
+   an authored hour, palette, fog cards and emissive accents; capture five moods
+   and keep draw calls within +10% of the 10.8 baseline.
+4. **Later lesson slice — Falls and Peaks (W-04).** Convert `falls-count`,
    `falls-order`, `falls-sub` with the wheel and sluice, then `peaks-ab`,
    `peaks-aab`, `peaks-memory3` with the song-stones. Lower the budget in the
    same commit as each conversion.
-4. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
+5. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
    festival or the Falls) on the packaged EXE and record the top draw-call
    owners. Do not wait for CI.
 

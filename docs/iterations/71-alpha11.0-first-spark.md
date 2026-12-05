@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Milestone:** 11.0 The First Fifteen Minutes — implementation complete in the tree; **not released**
-**Code checkpoints:** `e203db5` (First Spark), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge), `1d31013` (cold open, cinematic captions, post-Cove route fix, full capture scenario)
+**Code checkpoints:** `e203db5` (First Spark), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge), `1d31013` (cold open, cinematic captions, post-Cove route fix, full capture scenario), `9dcbf93` (cold-open timing and clip-fit assertion)
 **Published:** `godot-alpha.10.9` at `24a808c` remains the only published tag. 11.0 has no tag, no release notes and no publication.
 
 ## Why this slice
@@ -51,6 +51,10 @@ production and the headless `meadow._enter()` calls the same model before
 - At +3.4 s a bright leaf falls from the crown and the existing rustle plays.
 - Both lines are Kokoro clips (`af_sky`, speed 1.05) in the manifest, now
   **154 current clips**. The bake was incremental: 2 baked, 152 cached.
+- The beat is 8.6 s long. The second line starts at 4.8 s and its clip is
+  3.075 s, so the old 7.0 s duration cut “Manners later.” The new headless
+  assertion checks the last line's absolute start plus clip length against the
+  beat end; it fails on 7.0 s (46 pass / 1 failure) and passes at 47/47.
 - The HUD previously hid captions whenever the explorer was inactive, so the
   three cinematic lines and the cold-open lines were spoken but invisible. A
   `force_captions` flag keeps the caption card readable while the cinematic owns
@@ -118,20 +122,22 @@ reason. The final native rerun is recorded below.
 
 ## Verification
 
-- `opening_smoke`: **46 checks, 0 failures**. Includes the cold-open fired state,
-  exact line ids, snore/leaf cues, both shipped recordings, the malformed and
-  out-of-order guards, the First Spark, the stale-line purge and reload.
+- `opening_smoke`: **47 checks, 0 failures**. Includes the cold-open fired state,
+  exact line ids, snore/leaf cues, both shipped recordings, the clip-fit
+  assertion, the malformed and out-of-order guards, the First Spark, the
+  stale-line purge and reload.
 - Vacuity proof: with `_play_cold_open_headless()` temporarily disabled, the
-  same test is **41 pass / 3 failures, exit 1**; the three cold-open state
-  assertions fail while the independent malformed/out-of-order guards still
-  pass. Restored, it is 46/0.
+  three cold-open state assertions fail (41 pass / 3 failures at that point);
+  with the old 7.0 s duration, the clip-fit assertion fails **46/1, exit 1**.
+  The independent malformed/out-of-order guards pass in both runs. Restored,
+  the test is 47/0.
 - `cinematic_smoke`: **13 checks, 0 failures**, including the cold-open beat,
   both lines and the caption override.
-- Full headless suite (`build/qa/alpha11.0-final`): **31 scripts, 0 failures**,
-  including `opening` at 46/46. `quest_campaign` 207/0 is the separate quest
+- Full headless suite (`build/qa/alpha11.0-final2`): **31 scripts, 0 failures**,
+  including `opening` at 47/47. `quest_campaign` 207/0 is the separate quest
   campaign smoke.
 - Continuous native opening capture
-  (`build/qa/first-fifteen-full-final3/`): **25 checks, 0 failures, 75 s**.
+  (`build/qa/first-fifteen-full-final4/`): **25 checks, 0 failures, 76 s**.
   `full-opening-start` shows the cinematic caption; `full-cold-open-snore`
   shows the `z z z`; `full-cold-open-line` shows the “Ahem” line and Honey's
   recoil; `full-cold-open-sunbeams` shows “Right. Sunbeams first. Manners
@@ -148,15 +154,18 @@ reason. The final native rerun is recorded below.
   (53 s including boot and capture); real keys and mouse aim, First Spark true,
   3/3 sunbeams, open gate.
 - Voice: **154/154** available; `--check` clean. The two cold-open clips are
-  3.88 s and 3.22 s.
+  2.975 s and 3.075 s.
+- No 11.0 Windows export or packaged smoke has been run. The existing packaged
+  build is still `godot-alpha.10.9` from the previous milestone.
 - Visual inspection: the final opening frames were inspected at 900×473 on the
   development GPU. This is not a child, controller, touch, listening or
   hardware playtest.
 
 ## What is next
 
-11.0 is implementation-complete and **not released**. The only open evidence is
-human/child: listening to the two cold-open lines, a child-paced first fifteen,
-and controller/touch play of the spark and cold open. The next milestone is
-11.1 Every Island Has an Hour, followed by 11.2 Secrets Worth Telling. Any 11.0
-release decision is a separate owner-facing step; no tag was created here.
+11.0 is implementation-complete and **not released**. The open evidence is
+human/child (listening to the two cold-open lines, a child-paced first fifteen,
+and controller/touch play of the spark and cold open) plus the absent 11.0
+Windows export and packaged smoke. The next milestone is 11.1 Every Island Has
+an Hour, followed by 11.2 Secrets Worth Telling. Any 11.0 release decision is a
+separate owner-facing step; no tag was created here.
