@@ -20,6 +20,7 @@ Release notes for every build are generated from this file by
 - Letterleaf Grove has a **Between Bell** that only rings at dawn and dusk, when the day is changing its mind.
 - Honey's Codex now counts every treasure you have found, keeps the thirteen shelf keepsakes separate, and gives a gentle hint when something is still hidden.
 - Two new spoken lines bring the voice set to 165.
+- Verified on the tagged tree: the full suite is 32/0 and the complete native campaign is 103/0 in 449 s; a native capture walks into the Sun Teacup, Moon Kettle and Between Bell and passes 34/0 in 46 s, with every find captioned, removed and kept after a reload.
 
 
 ## Godot Alpha 11.1 — 5 December 2026

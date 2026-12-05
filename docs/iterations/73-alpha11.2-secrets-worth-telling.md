@@ -1,10 +1,10 @@
 # Iteration 73 — Alpha 11.2: hour-window secrets
 
 **Date:** 5 December 2026
-**Milestone:** 11.2 Secrets Worth Telling — second playable slice
-**Code checkpoint:** `d42baf7` (Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger)
-**Version:** post-tag tree; `godot-alpha.11.1` remains the released version at `f7dbaf1`
-**Records:** `7682273`, audit fix-forward `bb0e302`, reconciliation `76c3904`; each is named by a docs-only pointer commit and was not regated.
+**Milestone:** 11.2 Secrets Worth Telling — **released**
+**Code checkpoint:** `fea35f6` (release; `d42baf7` is the slice and `5c9faa3` the audit fixes)
+**Version:** `godot-alpha.11.2`, annotated tag object `c0bb6c7` → `fea35f6`
+**Records:** `7682273`, `bb0e302`, `76c3904` and the release-records commit named in the delivery message.
 
 ## What is playable
 
@@ -59,26 +59,33 @@ and the two Hollow secrets were not on that shelf, so the page could read
 
 | Check | Result |
 |---|---|
-| `island_hours_smoke` on the post-tag tree | **110 checks, 0 failures** |
-| Full headless suite after the audit fix (`godot/build/qa/alpha11.2-audit/`) | **32 scripts, 0 failures**, `island_hours` 110/110 |
-| Native `qa_kettle_capture` (`godot/build/qa/kettle-1122b/`) | **20 checks, 0 failures, 27 s** |
-| Voice bake | **165/165 lines available**; 2 new clips |
+| Full release gate on `fea35f6` (`godot/build/qa/alpha11.2-release-final/`) | **32/0 suite + 103/0 campaign in 449 s**, 502 turn / 49 pitch injections |
+| Native three-find capture on `fea35f6` (`godot/build/qa/alpha11.2-secrets-capture2/`) | **34 checks, 0 failures, 46 s** |
+| `island_hours_smoke` on the release tree | **110 checks, 0 failures** |
+| Voice bake | **165/165 lines available** |
 
 The native scenario boots one world, turns it to night, walks into the kettle,
-lets its caption finish, turns to dawn, walks into the teacup, and checks that
-each piece is captioned, removed from the world and camera, and kept after a
-reload. Captures `meadow-moon-kettle.png`, `meadow-sun-teacup.png` and
-`meadow-sun-teacup-found.png` were inspected; the found still shows the Sun
-Teacup's own line with the cup gone. The pre-discovery stills still carry a
-queued tutorial/opening caption, so they prove the props and their hour, not the
-finds' dialogue; the found still and the checks carry that proof. This is
-automated native evidence, not a human visual review or a child playtest.
+lets its caption finish, turns to dawn, walks into the teacup, reloads both,
+then travels to Letterleaf Grove. It proves the Bell hidden at green noon and
+visible at dusk, walks into it, and checks its caption, removal and reload.
+Every find is collected by walking through the ordinary proximity path — no
+discovery signal and no save write in the scenario. Captures
+`meadow-moon-kettle.png`, `meadow-sun-teacup.png`, `meadow-sun-teacup-found.png`,
+`grove-between-bell.png` and `grove-between-bell-found.png` were inspected. The
+Bell first read as a painted post, so it was given a flared brass body, crown
+loop and clapper before the release gate. Pre-discovery stills still carry a
+queued tutorial/opening caption, so they prove the props and their hour; the
+found stills and the checks carry the dialogue proof. This is automated native
+evidence, not a human visual review or a child playtest.
 
-## Honest limits
+## Cycle and limits
 
-- `a69fc3a` and `d42baf7` are **post-tag**. They are not in the immutable
-  `godot-alpha.11.1` tag or its 192,954,392-byte package.
-- The post-tag gate (`build/qa/alpha11.1-posttag-gate2/`) is **32/0 suite and
-  103/0 campaign in 381 s** with 504 turn / 49 pitch injections.
+- This release cycle ran **31 minutes** (09:05:04 start through the
+  release-records commit), well inside the 120-minute cap and before the
+  85-minute checkpoint. No multi-agent audit ran; the gate was re-run on the
+  final tree.
+- The campaign does **not** enter any hour-gated window at those spots, so the
+  full playthrough proves the new content does not disturb it; the capture is
+  the playthrough proof for the three finds.
 - Human listening, child-paced play, controller, touch and a human visual pass
-  remain unproven.
+  remain unproven. No Windows package was exported for this tag.

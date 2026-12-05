@@ -4,6 +4,21 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
+> **Alpha 11.2 released (5 December 2026, annotated tag `godot-alpha.11.2`,
+> tag object `c0bb6c7`, at code `fea35f6`).** The Meadow has the night-only
+> **Moon Kettle** and the daylight **Sun Teacup** at dawn/green noon; Letterleaf
+> Grove has the **Between Bell** at dawn/dusk. `HourRules` owns one-hour and
+> multi-hour windows, and Honey's Codex counts every treasure (18) separately
+> from the thirteen shelf keepsakes. The release gate on `fea35f6` passed
+> **SUITE PASSED then CAMPAIGN PASSED: 32/0 suite and 103/0 campaign in 449 s**
+> (`godot/build/qa/alpha11.2-release-final/`, 502 turn / 49 pitch injections).
+> A native capture on the same tree walked into all three finds and passed
+> **34/0 in 46 s** (`godot/build/qa/alpha11.2-secrets-capture2/`); `island_hours`
+> is **110/110** and the voice set is **165**. The campaign never triggers an
+> hour-gated find, so the capture is their playthrough proof. `godot-alpha.11.1`
+> remains at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`. No human listening,
+> child-paced, controller, touch or human visual pass was done. Next: 11.3.
+>
 > **Alpha 11.1 released (5 December 2026, annotated tag
 > `godot-alpha.11.1` at code `f7dbaf1`; release records commit `138eaf8`).**
 > The follow-up pointer commit `ea18357` is docs-only and was not regated; the
