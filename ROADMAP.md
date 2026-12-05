@@ -17,19 +17,22 @@ milestone ships one defining feature, the coherence fixes it exposes, and one
 quality slice so lighting, audio and performance do not starve. A version ships
 when its feature and gates are done, not on a date.
 
-Alpha 11.0 has begun. The First Spark is in: a little spark caught in a sapling
-before the Meadow gate, with a spoken hint and a reason to look up. A timed
-fresh-save route now reaches the open Grove arch in 32 s with the spark and all
-three sunbeams, using real keys and mouse aim and no teleporting. It reuses the saved
-`discoveries` path and keeps every existing progression order. The post-Cove QA
-state cleanup and the cold-open humour beat follow in the same milestone.
+Alpha 11.0 is **implementation-complete in the tree and has no tag or published
+release**. The First Spark is in, the cold-open humour beat now plays before the
+first control (snoring tree, falling leaf, “sunbeams first, manners later”), and
+the post-Cove QA route follows the real Meadow path instead of reloading the
+island. A continuous native capture is `godot/build/qa/first-fifteen-full-final3/`:
+**25 checks, 0 failures, 75 s**, with the 19-check route at **33 s**, real aim,
+First Spark and the open gate. Full suite 31/0; `opening_smoke` 46/46;
+`cinematic_smoke` 13/13. The published build remains `godot-alpha.10.9` at
+`24a808c`. Human/child listening and pacing evidence is still open.
 
 ### Milestones
 
 | # | Milestone | Defining work | Done when |
 |---|---|---|---|
 | **10.9** | Learning by Doing | Replace the first quiz-shaped lessons with physical verbs; make the lesson-verb budget measurable | Meadow and Grove converted; pick count down; suite, campaign QA, native capture and Windows export green |
-| **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | Timed fresh-save route; three discoveries before the gate; spoken-only objectives; capture |
+| **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | Complete in tree: cold open, 19/33 s route, 25/0 full capture, 46/0 opening, 31/0 suite; **not published**; human/child evidence open |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | Five distinct moods captured; draw calls within +10% of baseline; no framerate regression |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | Ten new finds; three return reasons; collection ledger; no dead ends |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | Ten most visible placeholders replaced; sources, hashes and credits recorded; captures |
@@ -49,7 +52,7 @@ state cleanup and the cold-open humour beat follow in the same milestone.
 | ID | Workstream | Priority | First action |
 |---|---|---|---|
 | W1 | Education as physical play | 1 — 10.9 | Done: inventory, seven conversions and the budget gate. Next: convert Falls and Peaks with the wheel, sluice and song-stones; lower the budget |
-| W2 | First 15 minutes | 2 — 11.0 | First Spark and the 32 s timed route shipped; next the post-Cove state cleanup and the cold-open beat |
+| W2 | First 15 minutes | 2 — 11.0 | Done in tree, not released: First Spark, cold-open beat, post-Cove path fix and 25/0 full capture; next release decision, then 11.1 |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | A second layer of finds that rewards curiosity, then three postgame returns |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | Give each island an hour and a mood; capture day and dusk |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Replace the ten most visible placeholders; add expressive idles |

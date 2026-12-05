@@ -1,113 +1,162 @@
-# Iteration 71 — Alpha 11.0: the First Spark
+# Iteration 71 — Alpha 11.0: the First Spark, the cold open and the full opening
 
 **Date:** 5 December 2026
-**Milestone:** 11.0 The First Fifteen Minutes (first slice; not the whole milestone)
-**Code checkpoints:** `e203db5` (slice), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge)
+**Milestone:** 11.0 The First Fifteen Minutes — implementation complete in the tree; **not released**
+**Code checkpoints:** `e203db5` (First Spark), `a86ae75` (audit fixes), `4e5d415` (timed route and stale-line purge), `1d31013` (cold open, cinematic captions, post-Cove route fix, full capture scenario)
+**Published:** `godot-alpha.10.9` at `24a808c` remains the only published tag. 11.0 has no tag, no release notes and no publication.
 
 ## Why this slice
 
 The opening already had three mandatory discoveries before the Grove gate: the
 tangled Mossy Puff, the floating sunbeam and the golden bud, plus the optional
 starling behind the tree. What it did not have was a guided, on-path optional
-find in the first two minutes that rewards looking up and makes the Star Tree
-feel like a place with a secret. The First Spark is that find. It does not change
-the sunbeam count, the gate, or the island order.
+find that rewards looking up, a piece of character comedy before the first
+control, and an honest end-to-end capture of the first fifteen minutes. This
+iteration adds all three without changing the sunbeam count, the gate or the
+island order.
 
-## What changed
+## What changed — the First Spark
 
 - A young sapling stands at `(-6.5, 24.5)`, beside the path from the spawn to
   the first sunbeam. A little spark is caught in its top branches at 3.55 m,
   above the child's eye line, with a gold glow, a halo and drifting motes. The
   trunk is solid; the spark is the only part that moves.
 - Walking within 6.5 m makes Honey say: *"Ooh! Something is sparkling in that
-  little tree. Look up!"* The line is spoken and captioned, and it is queued
-  behind any line already playing rather than cutting it off.
+  little tree. Look up!"* The line is spoken and captioned, and goes through the
+  existing FIFO queue.
 - Zapping the spark frees it. It sneezes loose and zips toward the Star Tree
   while Honey says: *"A little spark sneezed itself loose! It zipped up to the
-  Star Tree. I think it likes you."* The sapling remains.
+  Star Tree. I think it likes you."*
 - The discovery id is `meadow-first-spark`, stored in the existing
-  `discoveries` dictionary. `AdventureSave` now whitelists it beside the
-  opening sunbeams and the starling, so old saves load and a hostile save
-  cannot invent it. Reload rebuilds the sapling without the star.
-- The first spark is optional and never gates the Grove arch; the three sunbeam
-  discoveries, the HUD count and the gate order are unchanged. The spark is a
-  piece of the Star Tree's glow, not a sixth Starberry; the found line says so
-  and the HUD star count stays at five.
+  `discoveries` dictionary. `AdventureSave` whitelists it, old saves load, and a
+  hostile save cannot invent it. The spark is optional and never gates the arch.
 
-## Voice
+The stale-opening purge keeps `opening-spark-found` when the gate opens and
+drops superseded sunbeam progress and the spark hint. The route's aim uses
+injected mouse motion, not a direct rotation setter.
 
-Two new Kokoro clips (`opening-spark-hint`, `opening-spark-found`) bring the
-manifest to **152 current clips**. The bake is incremental and `--check` reports
-0 missing; the hint is 3.475 s and the payoff 5.475 s. Both are imported `.ogg`
-assets referenced by stable ids in `content.json`.
+## What changed — the cold open
 
-## Audit fixes
+The cold open is actual pre-first-control content. `world/adventure/cold_open.gd`
+is a pure timeline model with stable line ids, authored times, cues and a
+`complete()` path for headless runs. The Meadow creates it from
+`content.json` → `meadow.opening.cold_open`; `IntroCinematic` owns the display
+production and the headless `meadow._enter()` calls the same model before
+`_begin_play()`.
 
-The first independent audit found three real issues, all fixed in `a86ae75`:
+- `opening-cold-open-ahem` — *"Ahem. ... Tree? Did you just snore at me?"*
+- `opening-cold-open-sunbeams` — *"Right. Sunbeams first. Manners later."*
+- At +0.25 s the tree snores: the glow pulses, a large `z z z` appears over the
+  crown, Honey recoils, and the existing sneeze effect plays.
+- At +3.4 s a bright leaf falls from the crown and the existing rustle plays.
+- Both lines are Kokoro clips (`af_sky`, speed 1.05) in the manifest, now
+  **154 current clips**. The bake was incremental: 2 baked, 152 cached.
+- The HUD previously hid captions whenever the explorer was inactive, so the
+  three cinematic lines and the cold-open lines were spoken but invisible. A
+  `force_captions` flag keeps the caption card readable while the cinematic owns
+  the screen and is cleared in `finish()`. This is asserted by
+  `cinematic_smoke`.
+- `ColdOpen.setup` rejects malformed line/cue shapes, rejects non-numeric times,
+  drops empty text, and sorts valid lines and cues by time with stable source
+  order for ties. The headless regression seeds a one-element line and a
+  string-time cue, then asserts both are dropped and the remaining lines are
+  sorted.
 
-- The per-frame bob reset `spark.position.y`, so the release tween's vertical
-  path was overwritten. `spark_released` now stops the bob before the tween;
-  `opening_smoke` asserts the spark's global Y rises.
-- The hint and payoff shared `queued_recording`, so a hint queued behind the
-  intro could be overwritten by the payoff. Both now go through the existing
-  FIFO `line_queue` via `_queue_or_record`; the test accepts a queued or spoken
-  hint and rejects a dropped one.
-- The sapling was walk-through. A slim `StaticBody3D` cylinder now makes the
-  trunk solid; the test checks `TrunkBody` exists.
+The cold-open state is session-only; it does not add a save key or change the
+sunbeam progression. The headless hook is deliberately the same content model,
+not a test-only copy.
 
-The payoff line was also changed from “tiny star” to “little spark” so it cannot
-be mistaken for a sixth Starberry; the clip was rebaked at the new hash.
+## Post-Cove: what the workaround masked
 
-The timed route then exposed the other edge of that FIFO: a queued “Two
-sunbeams!” line could still play after the gate was already open.
-`_drop_stale_opening_lines` now drops superseded `opening-*` progress and the
-spark hint when the opening completes, keeping only `opening-spark-found`;
-`opening_smoke` seeds a stale line, the hint, the payoff and a normal quip, then
-asserts that only the payoff and quip survive.
+The old `qa_complete_campaign` post-Cove block did three things after the return
+arch: a second `game._travel("meadow")`, `hud.hide_menu()` plus
+`explorer.set_active(true)`, and a rotation reset. The last two duplicated the
+normal HUD/avatar state; the second travel was the load-bearing part.
 
-The third audit found that the route's aim was still a direct rotation setter,
-not the child's look path, and that the purge kept the spark hint. `_real_zap_at`
-now turns and pitches with injected mouse motion; the route asserts the walk to
-Mossy as well; the purge keeps only the payoff. The route is native because it
-needs a window for mouse aim; `opening_smoke` is the headless CI gate. The
-opening section still duplicates `qa_playthrough_a`; a shared opener is a
-follow-up.
+With the workaround removed, the probe printed the real arrival state:
+
+```text
+post-Cove arrival: island=meadow active=true modal=false book=false
+start=false queue=0 voice=true travel=false yaw=-1.23
+```
+
+There was no leaked modal, celebration book, start card, queued line or travel.
+The only non-idle state was the expected chapter voice line, which does not
+block walking. The first run then failed at:
+
+```text
+walk_to (0, 0, 9.2) stopped 9.4 m short after 47 dodge(s)
+```
+
+The Cove return arch lands at Meadow's **south-west** portal (`(-40, 14)` plus a
+4.8 m inward offset), not at the central spawn. The harness walked a straight
+line to the Star Tree and crossed the garden. The old second travel did not fix
+a Cove state: it reloaded Meadow and put the explorer back at the central spawn,
+which is why the old walk passed.
+
+The fix is a path-aware walk through the existing junctions: `(-30, 14)` →
+`(-18, 18.5)` → `(-8, 21.5)` → the tree at `(0, 9.2)`. There is no second
+island load, no manual HUD/avatar reset and no rotation reset. The native
+scenario is the path that broke without the workaround; any headless variant of
+the same scenario would break at the same `walk_to` for the same geometry
+reason. The final native rerun is recorded below.
+
+## Audit history
+
+- The first audit found the spark bob overwriting the release tween, the hint
+  and payoff sharing `queued_recording`, and the walk-through sapling. All three
+  were fixed: `spark_released` stops the bob, both lines use the FIFO queue, and
+  a slim `StaticBody3D` makes the trunk solid. The payoff now says “spark”, not
+  “star”, so it cannot be mistaken for a sixth Starberry.
+- The second audit found the missing timed route and stale facts; the route was
+  built and the records corrected.
+- The third audit found that the route used a direct rotation setter and that
+  the purge kept the spark hint. `_real_zap_at` now turns and pitches with
+  injected mouse motion; the purge keeps only the payoff.
+- The full-opening work found a fourth real issue: cinematic captions were
+  hidden while the explorer was inactive. `HUD.force_captions` fixes it.
 
 ## Verification
 
-- `opening_smoke`: **38 checks, 0 failures**. It asserts the spark exists before
-  the gate, sits above eye level, has both shipped recordings, triggers the hint
-  on approach, queues or speaks the hint rather than dropping it, saves the
-  discovery on zap, checks the sapling's collider, verifies the freed spark's Y
-  actually rises, leaves `sunbeam_count()` at zero, survives a reload, and drops
-  stale sunbeam progress and the spark hint when the gate opens while keeping
-  the spark payoff.
-- `qa_first_fifteen`: **19 checks, 0 failures** in `build/qa/first-fifteen6/`.
-  A fresh save, real keys and real mouse aim, no teleporting: 32 s from the
-  first control to the open Grove arch, with the First Spark (`spark=true`) and
-  all three sunbeams; the timer includes three capture waits. The route's spawn,
-  spark, first-beam and gate captures were inspected at 800×450.
-- Full headless suite (`build/qa/alpha11.0-e`): **31 scripts, 0 failures**.
-- Native captures (`build/qa/first-spark4/` and `build/qa/first-fifteen6/`):
-  `first-spark.png` and `first-spark-freed.png` show the spark inside the sapling
-  and the freed spark off its old aim point; the real-aim spark frame has the
-  reticle on the spark, and the gate frame shows the open arch, Honey, 3/3
-  sunbeams and the kept spark payoff, not stale sunbeam or hint progress. This is
-  a visual inspection on the development GPU, not a child playtest.
-- Not verified: a human listener for the two clips, a controller/touch zap of
-  the small target, a child's discovery of the sapling without the hint, and a
-  child-paced first fifteen (32 s is a scripted route with perfect input). Those
-  remain open for the milestone's completion.
+- `opening_smoke`: **46 checks, 0 failures**. Includes the cold-open fired state,
+  exact line ids, snore/leaf cues, both shipped recordings, the malformed and
+  out-of-order guards, the First Spark, the stale-line purge and reload.
+- Vacuity proof: with `_play_cold_open_headless()` temporarily disabled, the
+  same test is **41 pass / 3 failures, exit 1**; the three cold-open state
+  assertions fail while the independent malformed/out-of-order guards still
+  pass. Restored, it is 46/0.
+- `cinematic_smoke`: **13 checks, 0 failures**, including the cold-open beat,
+  both lines and the caption override.
+- Full headless suite (`build/qa/alpha11.0-final`): **31 scripts, 0 failures**,
+  including `opening` at 46/46. `quest_campaign` 207/0 is the separate quest
+  campaign smoke.
+- Continuous native opening capture
+  (`build/qa/first-fifteen-full-final3/`): **25 checks, 0 failures, 75 s**.
+  `full-opening-start` shows the cinematic caption; `full-cold-open-snore`
+  shows the `z z z`; `full-cold-open-line` shows the “Ahem” line and Honey's
+  recoil; `full-cold-open-sunbeams` shows “Right. Sunbeams first. Manners
+  later.”; the First Spark and the open gate are captured after the same run's
+  **19/19 route at 33 s**, with real keys and real mouse aim. The 33 s is a
+  scripted route with perfect input and three capture waits, not a child's pace.
+- Native `qa_complete_campaign` after the waypoint fix:
+  **103 checks, 0 failures, 358 s** in `build/qa/post-cove-final/`; clean
+  arrival, both optional discoveries and all five stars, with a real “walks
+  from the meadow arch to the Star Tree” PASS. The pre-fix probe was 103 checks
+  with 1 failure at that tree walk.
+- Native `qa_first_fifteen` standalone:
+  **19 checks, 0 failures, 32 s route** in `build/qa/first-fifteen-final/`
+  (53 s including boot and capture); real keys and mouse aim, First Spark true,
+  3/3 sunbeams, open gate.
+- Voice: **154/154** available; `--check` clean. The two cold-open clips are
+  3.88 s and 3.22 s.
+- Visual inspection: the final opening frames were inspected at 900×473 on the
+  development GPU. This is not a child, controller, touch, listening or
+  hardware playtest.
 
-## What is next in 11.0
+## What is next
 
-1. Reproduce the post-Cove state that forced the campaign6 clean re-entry and
-   remove that QA workaround.
-2. Add the cold-open humour beat, then capture the full first fifteen minutes
-   with a child's pacing in mind.
-3. Share the opening-route helper with `qa_playthrough_a` and add a headless
-   progression variant; the native route is the capture gate and
-   `opening_smoke` is the CI gate.
-
-The milestone is not complete: the full-opening capture and the child-paced check
-are still owed.
+11.0 is implementation-complete and **not released**. The only open evidence is
+human/child: listening to the two cold-open lines, a child-paced first fifteen,
+and controller/touch play of the spark and cold open. The next milestone is
+11.1 Every Island Has an Hour, followed by 11.2 Secrets Worth Telling. Any 11.0
+release decision is a separate owner-facing step; no tag was created here.

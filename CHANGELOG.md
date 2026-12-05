@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- Before you take control, Honey tries to wake the Star Tree. It snores at her, a leaf drifts down, and she decides: sunbeams first, manners later.
+- The opening film now shows its captions while it plays, so a reader can follow the story before the first control.
 - A little spark is caught in a little sapling on the way to the first sunbeam. Honey points it out, you zap it free, and it sneezes up to the Star Tree. It is saved as a discovery and never blocks the sunbeam path.
 - The open gate no longer gets answered by stale “one sunbeam / two sunbeams” progress: queued progress is dropped, while the optional spark payoff can still follow.
 
