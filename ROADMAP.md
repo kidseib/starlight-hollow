@@ -8,12 +8,14 @@ and their acceptance criteria live in this file; item detail is in
 
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
-the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.2 is
-released** as annotated tag `godot-alpha.11.2` (object `c0bb6c7`) at `fea35f6`
-(5 December 2026). Its release gate is **32/0 suite + 103/0 campaign in 449 s**,
-the native three-find capture is **34/0 in 46 s**, and `island_hours` is
-**110/110**. `godot-alpha.11.1` remains at `f7dbaf1` and `godot-alpha.11.0` at
-`c4a263e`; neither moved.
+the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open and its first
+slice is released** as annotated tag `godot-alpha.11.3` (object `df94d11`) at
+`00a640e` (5 December 2026). The Grove storybook is a hand-authored Blender
+landmark with a night-only **Moonribbon** find. Its release gate is **32/0 suite
++ 103/0 campaign in 579 s** (campaign 355 s), the native capture is **16/0 in
+35 s**, and `island_hours` is **122/122**. `godot-alpha.11.2` remains at
+`fea35f6`, `godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`;
+none moved. One of W-09's ten placeholder targets is replaced; nine remain.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every

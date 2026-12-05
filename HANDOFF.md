@@ -4,6 +4,29 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
+> **Alpha 11.3 released (5 December 2026, annotated tag `godot-alpha.11.3`,
+> tag object `df94d11`, at code `00a640e`).** Letterleaf Grove's
+> storybook is now a hand-authored Blender landmark: leather boards, gold
+> corner caps, a rounded banded spine, a fanned page block, a ribbon and two
+> loose leaves that breathe in the wind. At night a **Moonribbon** slips out of
+> the book at the foot of the plinth; walking into it speaks and captions
+> Honey's line, removes it, takes the Codex treasure ledger to 19 and survives a
+> reload. The release gate on `00a640e` passed **SUITE PASSED then CAMPAIGN
+> PASSED: 32/0 suite and 103/0 campaign in 579 s** (campaign 355 s, 504 turn /
+> 49 pitch injections; `godot/build/qa/alpha11.3-gate3/`). Native
+> `qa_moonribbon_capture` passed **16/0 in 35 s**
+> (`godot/build/qa/alpha11.3-moonribbon6/`); `island_hours` is **122/122** and
+> the voice set is **166**. The model source is
+> `godot/tools/build_grove_storybook.py`, the GLB is 9 material-merged meshes,
+> 535,800 bytes, SHA-256
+> `0ba31532c188714b010c9e3eefd50e232b88d902751c6cbae71da0b4a21a26d1`. Nine of
+> W-09's ten placeholder targets remain. The first gate run's campaign flaked at
+> the Falls wheel (walk stuck 5.0 m short after 54 dodges); the harness was then
+> hardened with a retreat step and alternate approaches, and the hardened
+> campaign passed **103/0 in 373 s** before the final gate. Next: replace the
+> next visible landmark and add character idles. No human listening,
+> child-paced, controller, touch or human visual pass was done.
+>
 > **Alpha 11.2 released (5 December 2026, annotated tag `godot-alpha.11.2`,
 > tag object `c0bb6c7`, at code `fea35f6`).** The Meadow has the night-only
 > **Moon Kettle** and the daylight **Sun Teacup** at dawn/green noon; Letterleaf
@@ -11,7 +34,7 @@ session left.
 > multi-hour windows, and Honey's Codex counts every treasure (18) separately
 > from the thirteen shelf keepsakes. The release gate on `fea35f6` passed
 > **SUITE PASSED then CAMPAIGN PASSED: 32/0 suite and 103/0 campaign in 449 s**
-> (`godot/build/qa/alpha11.2-release-final/`, 502 turn / 49 pitch injections).
+> (`godot/build/qa/alpha11.2-release-final/`, 504 turn / 49 pitch injections).
 > A native capture on the same tree walked into all three finds and passed
 > **34/0 in 46 s** (`godot/build/qa/alpha11.2-secrets-capture2/`); `island_hours`
 > is **110/110** and the voice set is **165**. The campaign never triggers an
