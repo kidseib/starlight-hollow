@@ -110,3 +110,34 @@ No save schema version changed. No new file was added to the save. A save from
 
 Still open: human listening, the loudness relationship between `bm_george` and
 the other three voices, controller play, packaged build, child reaction.
+
+## Second audit and what it changed
+
+An independent audit of the milestone found two user-facing defects in the new
+work, both fixed in `0e4b571`:
+
+1. **The Admiral spoke from nowhere.** `witness()` had no distance check, so a
+   tide landing while the child was at the far side of the cove produced a
+   review in their ears with a caption and nothing in sight. He now reviews only
+   when the child is within 14 m of both him and the object; `last_tide` is
+   still recorded, so a zap later retrieves the same opinion. Roughly three
+   quarters of the tide ring is inside that range, so he is not silenced in
+   normal play.
+2. **An interrupted argument was marked as heard.** The save flag was written at
+   trigger, so travelling mid-scene cleared the narrator's queue and left the
+   save claiming a conversation whose last line never played. The flag is now
+   written when the final line is released; the capture waits for it and asserts
+   it. Residual window: leaving inside the last line's ~2.5 s still records it.
+
+### Carried forward (not done here)
+
+- The Falls two-hander lives in `island_oddities.gd`, whose charter is "things
+  that are a little wrong". It should be its own beat node, with the oddities
+  keeping only `contraption_popped`.
+- `inventor.gd` and `beachcomber.gd` each parse `honey_lines.json` and hand-roll
+  unseen-pool selection. One `NpcLines` helper should own both.
+- No test drives the Admiral's in-range review, and no test replays an
+  interrupted duet across travel. The capture only covers the far case and the
+  completed case.
+- `10.7` ships from `6903af3`; these fixes are on the branch after it and must be
+  carried by the next cut (stated in the release note).

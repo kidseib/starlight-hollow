@@ -55,14 +55,26 @@ flag survives a reload and that a damaged save file still cannot invent flags.
 - `adventure_smoke`: 0 failures.
 - `mystery_trail_smoke`: 25 checks, 0 failures.
 - `story_flags_smoke`: save round-trip and hostile-file checks.
-- Full headless suite via `tools/qa/windows/qa.ps1`: recorded in the iteration
-  note for this tree.
+- Full headless suite via `tools/qa/windows/qa.ps1` on the release commit
+  (`6903af3`): SUITE PASSED, exit 0.
 - Native Windows capture at 1920x1080, 13 checks: the E key press pops the
-  boiler for real, the harness then steps the explorer beside the pair and
-  asserts the argument started and the save flag was written, and the Admiral is
-  shot at the Cove. The aim had to stand beyond the boiler: from the mill side
-  the sluice is in the line of sight and takes the zap, which a child would hit
-  too.
+  boiler for real, the harness steps the explorer beside the pair, asserts the
+  argument started, and the Admiral is shot at the Cove. The aim had to stand
+  beyond the boiler: from the mill side the sluice is in the line of sight and
+  takes the zap, which a child would hit too.
+
+## What this build does not contain
+
+Two fixes from the audit of this milestone landed *after* the release commit and
+are on `godot-development` at `0e4b571`, not in this build:
+
+- the Admiral only reviews a tide when the child is near both of them, instead
+  of speaking from across the cove;
+- the Falls argument writes its save flag when the last line is released, so an
+  interrupted conversation replays next visit instead of being marked heard.
+
+They are carried by the next cut. This note exists so nobody has to guess which
+build has them.
 
 Not verified: human listening, loudness balance between three character voices,
 controller play, packaged Windows build, child reaction.
