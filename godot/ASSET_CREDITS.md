@@ -106,6 +106,14 @@ build without opening the source tree.
   `e755216a93d18d21181b3f2c8159c5dfab5d1d704dfffd0e54eab3ec4da3cd43`.
   This is original project-generated artwork; it may be redistributed with the
   release. No third-party mesh, texture or reference image is included.
+- Alpha 11.3's fourth slice adds `assets/models/cove-lighthouse.glb`, the
+  authored whitewashed lighthouse for Pebblecount Cove, built with Blender
+  4.5.3 from `tools/build_cove_lighthouse.py`. It merges to 7 MeshInstance3D
+  nodes (7 material surfaces), 8,112 triangles, 4,150 Blender source vertices,
+  and is 516,320 bytes; SHA-256
+  `af579ff7b416a7ec617a5a2cfae7dc5b0b14be4f053279db54d49327a367b9b5`.
+  This is original project-generated artwork; it may be redistributed with the
+  release. No third-party mesh, texture or reference image is included.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
   captured from the project itself and may be redistributed with the release.
 

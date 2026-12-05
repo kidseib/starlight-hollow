@@ -1,6 +1,7 @@
 extends SceneTree
 
 const GAME := preload("res://world/meadow.tscn")
+const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 
 var game
 var explorer
@@ -29,6 +30,13 @@ func _run() -> void:
 	_check(HourRules.next("night") == "dawn", "The hour ring wraps from night to dawn")
 	_check(game.island.hour != null, "Meadow has its hourglass")
 	_check(game.progress.hour_for("meadow") == "dawn", "Meadow starts at its authored dawn")
+
+	# A future rotor that forgets its registry entry must not become a working
+	# zero-angle rotor. The miss returns a distinct sentinel; the real wheel's
+	# authored 0.18 is checked with its live parts below.
+	var missing_rest := LandmarkArtBuilder.rotor_rest("book")
+	_check(missing_rest == LandmarkArtBuilder.ROTOR_REST_MISSING and not is_zero_approx(missing_rest), "A missing rotor_rest is refused, not silently zeroed")
+	_check(is_equal_approx(LandmarkArtBuilder.rotor_rest("wheel"), 0.18), "The wheel keeps its authored 0.18 rest angle")
 
 	var meadow_hour: IslandHour = game.island.hour
 	_check(meadow_hour.target != null and meadow_hour.target.collision_layer == 2, "The hourglass is a standard layer-2 zap target")
@@ -365,6 +373,45 @@ func _run() -> void:
 			_check(button_reload.discoveries.has("peaks-cloudbutton"), "A reload keeps the Cloud Button discovery")
 			_check(int(game.progress.treasure_totals().found) == buttons_before + 1, "The Cloud Button increments the treasure ledger")
 			hour.apply_hour(peaks_saved_hour, false)
+			await _frames(2)
+		if zone == "cove":
+			var cove_saved_hour: String = game.progress.hour_for(zone)
+			# Alpha 11.3 fourth slice: the authored whitewashed lighthouse and
+			# the low-tide message in a bottle at its foot.
+			var lighthouse := game.island.landmark.find_child("CoveLighthouse", true, false) as Node3D
+			var lighthouse_meshes := lighthouse.find_children("*", "MeshInstance3D", true, false).size() if lighthouse else 0
+			_check(lighthouse != null, "The Cove landmark uses the authored lighthouse")
+			_check(lighthouse_meshes == 7, "The authored lighthouse is merged to 7 meshes (got %d)" % lighthouse_meshes)
+			var lighthouse_owned := true
+			for body_name in ["LighthouseBase", "LighthouseShaft", "LighthouseGallery"]:
+				var owned := game.island.landmark.get_node_or_null(body_name) as StaticBody3D
+				lighthouse_owned = lighthouse_owned and owned != null and owned.get_parent() == game.island.landmark
+			_check(lighthouse_owned, "Every lighthouse collision body belongs to the landmark")
+			_check(game.island.landmark_target is ZapTarget and game.island.landmark_target.position.z > 1.0, "The lighthouse ray target sits forward of its solid shaft")
+			_check(not game.island.wonder_line.is_empty() and game.catalog.clip(str(game.island.wonder_line[0])) != null, "The lighthouse keeps its spoken wonder")
+			var bottle := game.island.secrets.get("cove-bottle") as Node3D
+			var bottle_spec: Dictionary = game.island.secret_specs.get("cove-bottle", {})
+			var bottle_hours := HourRules.window(bottle_spec)
+			var bottle_line: Array = bottle_spec.get("found", [])
+			_check(bottle_hours.size() == 1 and bottle_hours.has("low-tide"), "The Tide Mail is authored for low tide")
+			_check(bottle_line.size() >= 2 and game.catalog.clip(str(bottle_line[0])) != null, "The Tide Mail line has a shipped recording")
+			_check(bottle != null, "The Tide Mail exists before it is found")
+			hour.apply_hour("green-noon", false)
+			await _frames(2)
+			_check(bottle != null and not bottle.visible, "The Tide Mail hides outside low tide")
+			hour.apply_hour("low-tide", false)
+			await _frames(2)
+			_check(bottle != null and bottle.visible, "The Tide Mail appears at low tide")
+			var bottles_before := int(game.progress.treasure_totals().found)
+			if bottle != null:
+				explorer.global_position = bottle.global_position
+				await _frames(3)
+			_check(game.progress.discoveries.has("cove-bottle"), "Reaching the Tide Mail records the discovery")
+			_check(not game.island.secrets.has("cove-bottle"), "The found Tide Mail leaves the world")
+			var bottle_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(bottle_reload.discoveries.has("cove-bottle"), "A reload keeps the Tide Mail discovery")
+			_check(int(game.progress.treasure_totals().found) == bottles_before + 1, "The Tide Mail increments the treasure ledger")
+			hour.apply_hour(cove_saved_hour, false)
 			await _frames(2)
 		var before := hour.hour_key
 		var line: Array = game.catalog.hours[before].get("line", [])

@@ -136,7 +136,7 @@ func _scenario() -> void:
 	await _capture("peaks-cloudbutton-ledger")
 	var ledger_label := game.hud.codex_content.get_child(0) as Label
 	_check(ledger_label != null and ledger_label.text.contains("Treasures"), "The Codex shows the updated treasure total")
-	_check(ledger_label != null and ledger_label.text.ends_with("/ 21"), "The Codex counts all twenty-one authored secrets")
+	_check(ledger_label != null and ledger_label.text.ends_with("/ 22"), "The Codex counts all twenty-two authored secrets")
 	game.hud._close_codex()
 	var reload := AdventureSave.new(game.catalog, game.save_base)
 	_check(reload.discoveries.has("peaks-cloudbutton"), "A reload keeps the Cloud Button discovery")

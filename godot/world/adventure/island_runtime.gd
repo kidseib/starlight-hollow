@@ -897,6 +897,26 @@ func _add_discovery(spec: Dictionary) -> void:
 			splash.rotation.x = PI * 0.5
 			Scenery.orb(treasure, 0.055, Vector3(0.31, -0.10, 0.04), shiny)
 			Scenery.orb(treasure, 0.040, Vector3(-0.26, -0.05, 0.12), shiny)
+		"bottle":
+			# A green glass bottle with a cork and a cream scroll inside. The
+			# low-tide find has to read as mail, not a spare lantern.
+			var bottle_mesh := CylinderMesh.new()
+			bottle_mesh.top_radius = 0.14
+			bottle_mesh.bottom_radius = 0.22
+			bottle_mesh.height = 0.52
+			bottle_mesh.radial_segments = 14
+			Scenery.place(treasure, bottle_mesh, Vector3(0, -0.10, 0), shiny)
+			var neck := CylinderMesh.new()
+			neck.top_radius = 0.075
+			neck.bottom_radius = 0.11
+			neck.height = 0.19
+			neck.radial_segments = 12
+			Scenery.place(treasure, neck, Vector3(0, 0.25, 0), shiny)
+			var cork := Scenery.column(treasure, 0.065, 0.09, Vector3(0, 0.38, 0), Scenery.material(Color("#c09a61"), 0.9), 10)
+			cork.rotation.z = 0.04
+			var scroll := Scenery.box(treasure, Vector3(0.24, 0.25, 0.035), Vector3(0, -0.08, 0.20), Scenery.material(Color("#f4e6c8"), 0.8))
+			scroll.rotation.z = -0.18
+			Scenery.box(treasure, Vector3(0.12, 0.018, 0.012), Vector3(0, 0.01, 0.222), Scenery.material(Color("#8b3f2f"), 0.9))
 		"button":
 			# A brass coat button with four thread holes and a loose loop: the
 			# joke is that a cloud lost it, so it must look ordinary and specific.

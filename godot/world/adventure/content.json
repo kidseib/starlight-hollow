@@ -6730,6 +6730,26 @@
             "A Little Spyglass! Now I can see the whole Hollow."
           ],
           "gate": null
+        },
+        {
+          "id": "cove-bottle",
+          "at": [
+            -3.4,
+            0.35,
+            10.9
+          ],
+          "hours": [
+            "low-tide"
+          ],
+          "color": 8436847,
+          "trophy": "bottle",
+          "name": "Tide Mail",
+          "reward": 12,
+          "found": [
+            "secret-cove-bottle",
+            "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

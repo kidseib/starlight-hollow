@@ -1511,7 +1511,16 @@
       "pool": "secret",
       "ms": 5725,
       "bytes": 45657
+    },
+    "secret-cove-bottle": {
+      "hash": "e6354146fdba",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more.",
+      "pool": "secret",
+      "ms": 6050,
+      "bytes": 47936
     }
   },
-  "updated": "2026-12-05T20:49:56.828Z"
+  "updated": "2026-12-05T22:45:12.431Z"
 }

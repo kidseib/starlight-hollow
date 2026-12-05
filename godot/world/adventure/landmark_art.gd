@@ -12,6 +12,7 @@ extends RefCounted
 const STORYBOOK_MODEL := "res://assets/models/grove-storybook.glb"
 const FALLS_WHEEL_MODEL := "res://assets/models/falls-wheel.glb"
 const PEAKS_SPIRE_MODEL := "res://assets/models/peaks-spire.glb"
+const COVE_LIGHTHOUSE_MODEL := "res://assets/models/cove-lighthouse.glb"
 
 ## The explicit return contract between the art builders and IslandRuntime.
 ## Builders may leave a field null when a kind has no such part. Runtime code
@@ -70,7 +71,7 @@ const KINDS := {
 	"lighthouse": {
 		"builder": "_lighthouse",
 		"target_size": [1.8, 1.9, 0.75],
-		"target_at": [0.0, 3.30, 0.92],
+		"target_at": [0.0, 3.30, 1.30],
 	},
 	"moon": {
 		"builder": "_moon",
@@ -80,13 +81,17 @@ const KINDS := {
 }
 
 
-## A rotor kind must declare its authored rest angle in KINDS. No silent
-## zero-angle default: a missing entry is loud and visible in QA output.
+## A rotor kind must declare its authored rest angle in KINDS. A missing
+## entry cannot become a working zero-angle rotor: it returns a sentinel and
+## the wheel builder refuses to expose its rotor at all.
+const ROTOR_REST_MISSING := -1.0e20
+
+
 static func rotor_rest(kind: String) -> float:
 	var entry: Dictionary = KINDS.get(kind, {})
 	if not entry.has("rotor_rest"):
 		push_error("LandmarkArt: KINDS.%s must declare rotor_rest" % kind)
-		return 0.0
+		return ROTOR_REST_MISSING
 	return float(entry.rotor_rest)
 
 
@@ -174,8 +179,12 @@ static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Parts
 			# Set the authored rest angle explicitly. Reading rotation.z here
 			# would inherit whatever pose the importer happened to choose.
 			var rest_z := rotor_rest("wheel")
-			rotor.rotation.z = rest_z
-			rotor.set_meta("rest_z", rest_z)
+			if rest_z == ROTOR_REST_MISSING:
+				push_error("LandmarkArt: refusing to expose a wheel with no authored rest angle")
+				out.rotor = null
+			else:
+				rotor.rotation.z = rest_z
+				rotor.set_meta("rest_z", rest_z)
 	else:
 		# A missing import must not leave an invisible quest backdrop. The
 		# fallback posts follow the same two rows as the authored frame.
@@ -292,24 +301,32 @@ static func _stage(landmark: Node3D, accent: Color, _cold: Material, _out: Parts
 		Scenery.orb(landmark, 0.12, Vector3(-1.8 + i * 0.9, 0.58, 1.15), glow)
 
 
-static func _lighthouse(landmark: Node3D, accent: Color, cold: Material, out: Parts) -> void:
-	var glow := Scenery.material(accent, 0.55)
-	var gold := Scenery.material(Color("#ffd36e"), 0.55)
+static func _lighthouse(landmark: Node3D, _accent: Color, cold: Material, out: Parts) -> void:
 	var stone := Scenery.material(Color("#b9aa92"))
 	var dark := Scenery.material(Color("#4a3b35"))
-	_solid(landmark, _cylinder(1.55, 0.7), Vector3(0, 0.35, 0))
-	var tower := CylinderMesh.new()
-	tower.top_radius = 0.85
-	tower.bottom_radius = 1.35
-	tower.height = 4.4
-	tower.radial_segments = 12
-	Scenery.place(landmark, tower, Vector3(0, 2.3, 0), stone)
-	Scenery.ring(landmark, 1.35, 0.16, Vector3(0, 0.55, 0), dark)
-	Scenery.box(landmark, Vector3(0.72, 1.15, 0.18), Vector3(0, 0.95, 1.12), dark)
-	for window_y in [1.85, 2.85]:
-		Scenery.box(landmark, Vector3(0.32, 0.42, 0.12), Vector3(0, window_y, 1.16), glow)
-	Scenery.column(landmark, 1.05, 0.28, Vector3(0, 4.6, 0), dark, 12)
-	_beacon(landmark, dark, gold, cold, out)
+	var brass := Scenery.material(Color("#a88a4e"), 0.55)
+	# The plinth and collision stay procedural so the path footprint and ray
+	# target do not depend on the importer. The whitewashed tower, coral tide
+	# bands, door, windows and railed gallery are one material-merged GLB.
+	_solid(landmark, _cylinder(1.62, 0.52), Vector3(0, 0.26, 0), "LighthouseBase")
+	var model := _model(COVE_LIGHTHOUSE_MODEL)
+	if model:
+		model.name = "CoveLighthouse"
+		landmark.add_child(model)
+	else:
+		var tower := CylinderMesh.new()
+		tower.top_radius = 0.85
+		tower.bottom_radius = 1.35
+		tower.height = 4.4
+		tower.radial_segments = 12
+		Scenery.place(landmark, tower, Vector3(0, 2.3, 0), stone)
+		Scenery.box(landmark, Vector3(0.72, 1.15, 0.18), Vector3(0, 0.95, 1.12), dark)
+	# Collision follows the visible shaft and gallery, not the empty air in
+	# front of the door. The ray target sits forward of the shaft at z=1.30.
+	_solid(landmark, _cylinder(1.0, 4.1), Vector3(0, 2.45, 0), "LighthouseShaft")
+	_solid(landmark, _cylinder(0.9, 0.46), Vector3(0, 4.62, 0), "LighthouseGallery")
+	Scenery.column(landmark, 1.08, 0.12, Vector3(0, 4.52, 0), stone, 12)
+	_beacon(landmark, dark, brass, cold, out)
 
 
 static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Material, out: Parts) -> void:
