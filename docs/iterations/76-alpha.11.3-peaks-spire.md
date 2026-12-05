@@ -93,8 +93,8 @@ All final-code numbers are from `df37f31`:
   the spoken wonder, the turning vane, reduced-motion hold, the Cloud Button's
   dusk/night window and shipped clip, walk-in discovery, removal, reload and
   the ledger increment.
-- Native `qa_peaks_spire_capture` (`godot/build/qa/alpha11.3-spire10/`):
-  **37 checks / 0 failures in 55 s**. It walks in from the Peaks spawn to the
+- Native `qa_peaks_spire_capture` (`godot/build/qa/alpha11.3-spire13/`):
+  **37 checks / 0 failures in 54 s**. It walks in from the Peaks spawn to the
   central approach, proves the ray collider is the landmark target, zaps the
   wonder, checks the voice channel and the exact caption, exercises the vane and reduced-motion hold,
   checks the Cloud Button is absent by day and present at dusk, walks into it,
@@ -103,10 +103,10 @@ All final-code numbers are from `df37f31`:
 - Measured performance in the same capture, VSync disabled, at the actual
   output size **1920×1010** (the requested 1280×720 is not what the native
   window produced):
-  - day: `draw_mean=412.0`, `draw_max=412`, `frame_mean_ms=5.60`,
-    `frame_p95_ms=6.47`; hidden-spire baseline `398.0`; delta **14.0 calls**.
+  - day: `draw_mean=412.0`, `draw_max=412`, `frame_mean_ms=5.61`,
+    `frame_p95_ms=6.64`; hidden-spire baseline `398.0`; delta **14.0 calls**.
   - night: `draw_mean=421.8`, `draw_max=422`, `frame_mean_ms=6.01`,
-    `frame_p95_ms=7.06`; hidden-spire baseline `408.0`; delta **13.8 calls**.
+    `frame_p95_ms=7.24`; hidden-spire baseline `408.0`; delta **13.8 calls**.
   The gate checks now fail above **450 mean calls** or **16.6 ms p95**, and the
   baseline hides the spire from the same camera and lights so the delta is
   attributable. The raw capture log is saved beside the stills as
