@@ -133,6 +133,11 @@ func _run_cove_batch() -> void:
 	game.island.hour.apply_hour("low-tide", false)
 	game.hud.visible = true
 	game.hud.hide_menu()
+	# Match the native capture's attributable renderer sample: VSync off.
+	# Otherwise the frame time is just the display's 120 Hz cap and is not a
+	# renderer number.
+	var old_vsync := DisplayServer.window_get_vsync_mode()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var landmark: Node3D = game.island.landmark
 	var at: Vector3 = landmark.global_position + Vector3(-5.0, 0, 5.4)
 	game.explorer.global_position = Vector3(at.x, game.island._ground_at(at.x, at.z) + 0.08, at.z)
@@ -141,8 +146,11 @@ func _run_cove_batch() -> void:
 	var offset: Vector3 = target - game.explorer.camera.global_position
 	game.explorer.rotation.y = atan2(-offset.x, -offset.z)
 	game.explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
-	# Freeze only moving actors/particles so authored and merged stills differ by
-	# batching, not by animation. The HUD stays visible in both.
+	# Match the native still staging: hide Honey and every particle in both
+	# states, and stop the remaining actors/lessons, so authored and merged
+	# stills differ by batching rather than animation. The HUD stays visible in
+	# both; the packaged HUD-visible count is therefore a separate condition from
+	# the hidden-HUD native 690 -> 408 sample.
 	if is_instance_valid(game.island.honey):
 		game.island.honey.visible = false
 		game.island.honey.set_process(false)
@@ -154,6 +162,17 @@ func _run_cove_batch() -> void:
 		for node in game.island.find_children("*", group, true, false):
 			(node as Node3D).visible = false
 	game.island.enabled = false
+	# The HUD stays visible, but its transient caption/prompt are dynamic state,
+	# not batching state. Freeze the HUD owner and clear those two overlays so
+	# the task card, hearts and control legend remain while both stills are
+	# photographed at the same HUD moment.
+	if is_instance_valid(game.hud):
+		game.hud.set_process(false)
+		game.hud.caption_time = 0.0
+		game.hud.caption_card.visible = false
+		game.hud.prompt_text = ""
+		game.hud.queue_redraw()
+	game.set_process(false)
 	await get_tree().create_timer(0.4).timeout
 	StaticBatch.set_tree_enabled(game.island, false)
 	await get_tree().create_timer(0.2).timeout
@@ -171,6 +190,8 @@ func _run_cove_batch() -> void:
 		"window_width": DisplayServer.window_get_size().x,
 		"window_height": DisplayServer.window_get_size().y,
 		"hud_visible": game.hud.visible,
+		"vsync_mode": DisplayServer.window_get_vsync_mode(),
+		"vsync_disabled": DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED,
 		"authored_draw_mean": authored.draw_mean,
 		"authored_draw_max": authored.draw_max,
 		"authored_ms_mean": authored.mean_ms,
@@ -194,6 +215,7 @@ func _run_cove_batch() -> void:
 		file.close()
 	print("PACKAGED_COVE: %s" % JSON.stringify(report))
 	print("PACKAGED_COVE: report written to %s" % path)
+	DisplayServer.window_set_vsync_mode(old_vsync)
 	get_tree().quit(0)
 
 

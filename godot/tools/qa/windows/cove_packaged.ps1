@@ -63,38 +63,73 @@ $b = Join-Path $outDir "packaged-cove-merged.png"
 if (-not (Test-Path $a) -or -not (Test-Path $b)) { throw "Missing packaged Cove stills in $outDir" }
 
 Add-Type -AssemblyName System.Drawing
-$ia = [Drawing.Bitmap]::FromFile($a)
-$ib = [Drawing.Bitmap]::FromFile($b)
-$diff12 = 0
-$diff30 = 0
-$maxDiff = 0
-for ($y = 0; $y -lt $ia.Height; $y++) {
-    for ($x = 0; $x -lt $ia.Width; $x++) {
-        $pa = $ia.GetPixel($x, $y)
-        $pb = $ib.GetPixel($x, $y)
-        $d = [Math]::Abs($pa.R - $pb.R) + [Math]::Abs($pa.G - $pb.G) + [Math]::Abs($pa.B - $pb.B)
-        if ($d -gt 12) { $diff12++ }
-        if ($d -gt 30) { $diff30++ }
-        if ($d -gt $maxDiff) { $maxDiff = $d }
+$ia = $null
+$ib = $null
+try {
+    $ia = [Drawing.Bitmap]::FromFile($a)
+    $ib = [Drawing.Bitmap]::FromFile($b)
+    if ($ia.Width -ne $ib.Width -or $ia.Height -ne $ib.Height) {
+        throw "Packaged Cove stills have different sizes."
     }
+    $width = $ia.Width
+    $height = $ia.Height
+    $pixels = $width * $height
+    $diff12 = 0
+    $diff30 = 0
+    $maxDiff = 0
+    $minX = $width
+    $minY = $height
+    $maxX = -1
+    $maxY = -1
+    for ($y = 0; $y -lt $height; $y++) {
+        for ($x = 0; $x -lt $width; $x++) {
+            $pa = $ia.GetPixel($x, $y)
+            $pb = $ib.GetPixel($x, $y)
+            $d = [Math]::Abs($pa.R - $pb.R) + [Math]::Abs($pa.G - $pb.G) + [Math]::Abs($pa.B - $pb.B)
+            if ($d -gt 12) {
+                $diff12++
+                if ($x -lt $minX) { $minX = $x }
+                if ($x -gt $maxX) { $maxX = $x }
+                if ($y -lt $minY) { $minY = $y }
+                if ($y -gt $maxY) { $maxY = $y }
+            }
+            if ($d -gt 30) { $diff30++ }
+            if ($d -gt $maxDiff) { $maxDiff = $d }
+        }
+    }
+    if ($diff12 -eq 0) { $minX = 0; $minY = 0; $maxX = 0; $maxY = 0 }
+} finally {
+    if ($null -ne $ia) { $ia.Dispose() }
+    if ($null -ne $ib) { $ib.Dispose() }
 }
-$pixels = $ia.Width * $ia.Height
-$ia.Dispose()
-$ib.Dispose()
 
+$diff12Pct = 100.0 * $diff12 / $pixels
+$bbox = [pscustomobject]@{ min_x = $minX; min_y = $minY; max_x = $maxX; max_y = $maxY }
 $report | Add-Member -NotePropertyName process_peak_working_set_bytes -NotePropertyValue $peak -Force
 $report | Add-Member -NotePropertyName still_pixels -NotePropertyValue $pixels -Force
 $report | Add-Member -NotePropertyName still_diff_gt12 -NotePropertyValue $diff12 -Force
+$report | Add-Member -NotePropertyName still_diff_gt12_pct -NotePropertyValue ([Math]::Round($diff12Pct, 4)) -Force
 $report | Add-Member -NotePropertyName still_diff_gt30 -NotePropertyValue $diff30 -Force
 $report | Add-Member -NotePropertyName still_max_diff -NotePropertyValue $maxDiff -Force
+$report | Add-Member -NotePropertyName still_bbox -NotePropertyValue $bbox -Force
 $report | ConvertTo-Json -Depth 5 | Set-Content -Path $reportPath -Encoding utf8
 
 if (-not $report.hud_visible) { throw "Packaged Cove capture did not keep the HUD visible." }
+if (-not $report.vsync_disabled) { throw "Packaged Cove capture did not disable VSync." }
 if ([int]$report.window_width -ne 1920 -or [int]$report.window_height -ne 1010) {
     throw "Packaged capture resolution was $($report.window_width)x$($report.window_height), expected 1920x1010."
 }
-if ([double]$report.merged_draw_mean -ge [double]$report.authored_draw_mean) {
-    throw "Packaged batching did not reduce draw calls ($($report.authored_draw_mean) -> $($report.merged_draw_mean))."
+if ([double]$report.merged_draw_mean -gt 450.0) {
+    throw "Packaged batched Cove is over the 450-call budget ($($report.merged_draw_mean))."
+}
+if ([double]$report.saved_draws -lt 200.0) {
+    throw "Packaged batching saved only $($report.saved_draws) draw calls; expected at least 200."
+}
+if ($diff12Pct -gt 0.5) {
+    throw "Packaged stills differ on $($diff12Pct.ToString('0.000'))% of pixels (>12/765); expected at most 0.5%."
+}
+if ($diff12 -gt 0 -and $minY -lt [int]($height * 0.5)) {
+    throw "Packaged still difference reaches the upper half of the frame (y=$minY)."
 }
 
 Write-Output ""
@@ -107,5 +142,5 @@ Write-Output ("saved        : {0:N1} draw calls ({1:N1}%)" -f $report.saved_draw
 Write-Output ("peak working : {0:N1} MB" -f ($peak / 1MB))
 Write-Output ("static peak  : {0:N1} MB" -f ([double]$report.memory_static_peak_bytes / 1MB))
 Write-Output ("video memory : {0:N1} MB" -f ([double]$report.video_memory_bytes / 1MB))
-Write-Output ("pixels       : {0} differ >12={1} >30={2} max={3}" -f $pixels, $diff12, $diff30, $maxDiff)
+Write-Output ("pixels       : {0} differ >12={1} ({2:N3}%) >30={3} max={4} bbox=({5},{6})-({7},{8})" -f $pixels, $diff12, $diff12Pct, $diff30, $maxDiff, $minX, $minY, $maxX, $maxY)
 Write-Output "report: $reportPath"
