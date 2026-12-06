@@ -64,7 +64,26 @@ This is a polish slice, not a claim of AAA completion; the remaining model,
 environment, loudness, controller/touch and draw-call work stays on W-09,
 W-11, W-12, W-13 and W-18.
 
-**Packaged handoff checkpoint (6 Dec 2026, `0fdad48`; test follow-up
+**Packaged first-five checkpoint (6 Dec 2026, `245679d`; no new tag).** The
+stamped Windows build is `builds/2026-12-06_2010_245679d/StarlightHollow.exe`
+(212,179,416 bytes, SHA-256 `b205b2b7…38c8d`, `godot-alpha.11.3`, built 20:08
+UTC). The EXE itself drove the complete route from title/Play through the cold
+open, control, walking, zapping, the Meadow physical lesson, its replay ring and
+a disk save/reload: **43 checks, 0 failures, 0 soft locks**, with the expected
+cold-open lines/cues, first/practice/replay lesson states, unchanged reward
+counts, loaded save and reloaded solved state. The interaction slice is **5,450
+frames / 37.855 s, 143.9 fps mean, 6.95 ms mean, 10.61 ms p95, 11.15 ms p99,
+15.85 ms worst (63.1 fps)**, 173 mean / 940 max draws, 8.90 / 3.83 ms
+process/physics; the explicit save/reload transition is 43 ms and excluded.
+The 130–150 ms success-frame stalls are fixed at product causes (first-use GPU
+particle pipeline, per-solve chime generation, per-line narration file reopen),
+and VSync/input are warmed before sampling. This is **automated evidence with a
+QA warmup**, not human, child, controller, touch or broad-hardware proof;
+`--qa-first-five-no-prewarm` still exposes product first-view hitches of about
+127–143 ms. Full suite 34/0. Next: product-safe warmup, Falls/Hollow draw calls
+and human review.
+
+**Previous packaged handoff checkpoint (6 Dec 2026, `0fdad48`; test follow-up
 `eb8bd63`).** The Windows build is
 `builds/2026-12-06_1848_0fdad48/StarlightHollow.exe` (212,152,320 bytes,
 SHA-256 `ea331111…d3e9cd`). It boots into gameplay at **76.0 fps mean /
@@ -126,7 +145,7 @@ evidence.
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | **In progress (3/7 character beats).** Honey's Nest ships at `ed5695d`: a hidden Star Tree discovery, one baked line, one Codex Story page, a persistent warm world change, and 212/0 focused checks, 29/0 capture in 79 s, 32/0 suite in 193 s and a final 108/0 campaign in 360 s. Wick's Almost-Works Bench ships at `447a330` (feature `ac4898a`): an ordinary-ray crank bench beside the Falls mill, a real ALMOST → WORKS* sign, a baked `story-wick-bench` line, one Codex Story page, persistent gear/bird/lamp state, reduced-motion hold, 250/0 focused checks, native capture 53/0 in 85 s with a real arrival walk, rebuild and fresh boot, suite 32/0, campaign 108/0 in 366 s and a green Windows export/smoke. Page Puff's Choose the Next Page ships at `fe43a46` (feature `d66a331`): a two-card sleepy/daring choice beside Page Puff in Letterleaf Grove, two baked `af_sky` lines with exact captions, one allow-listed Codex Story page, a persistent framed page/tableau/lamp, an inert unchosen card, reduced-motion hold, a hostile two-ending repair, a named Codex ending, and a stand placed outside the nearby lesson's 10.5 m prompt, 287/0 focused checks (37 new), native capture 45/0 in 94 s with a real arrival walk, rebuild, reload and fresh boot, a separate Godot process 9/0, suite 32/0, and a measured 40.0-call stand delta. Character beats on Grove, Peaks, Cove and Hollow, two hauntings and postgame relationship evolution remain. **Seam exception:** all three beats deliberately use the existing Scenery/ZapTarget/save/voice/Codex seams, not a sixth `landmark_art.gd` landmark; the registry and rotor seam are untouched |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
-| **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | **In progress (packaged Cove slice).** `d8cfd7e` + `f8b13a1` + `73aee29` + `f87b0a1` merges Cove static art by exact material and measures **690.0 → 408.0** calls in the hidden-HUD native world at 1920×1010 VSync off (**282.0 saved, 40.9%**). The packaged EXE is now built and launched; its **persistent-HUD-visible** 1920×1010 Cove sample measures **620 → 350** calls (**270 saved, 43.5%**) with **728.5 MiB** peak process working set. An agreed memory ceiling and next-busiest-scene samples remain |
+| **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | **In progress (packaged Cove slice).** `d8cfd7e` + `f8b13a1` + `73aee29` + `f87b0a1` merges Cove static art by exact material and measures **690.0 → 408.0** calls in the hidden-HUD native world at 1920×1010 VSync off (**282.0 saved, 40.9%**). The packaged EXE is now built and launched; its **persistent-HUD-visible** 1920×1010 Cove sample measures **620 → 350** calls (**270 saved, 43.5%**) with **728.5 MiB** peak process working set. The packaged first-five route at `245679d` then measured **143.9 fps mean / 6.95 ms mean / 15.85 ms worst (63.1 fps)** with 173 mean / 940 max draws, clearing the 45 fps floor in this automated run; a disclosed QA warmup is used, so a product-safe first-view warmup remains. An agreed memory ceiling, product warmup and next-busiest-scene samples remain |
 | **12.0** | The Whole Story | Campaign, mystery, finale and postgame refinement | Three fresh packaged saves (both endings and an unusual order); pacing |
 | **12.1** | The Save Matrix | Every published save, both endings, unusual orders, hostile saves, accessibility settings | Matrix green on packaged builds; no lost progress |
 | **12.2** | Release Candidate Validation | Offline, controller, touch, installer, hardware matrix, docs | RC checklist green; fix-only from here |
