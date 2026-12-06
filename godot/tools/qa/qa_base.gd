@@ -34,6 +34,11 @@ var move_fallbacks := 0
 func _initialize() -> void:
 	started_msec = Time.get_ticks_msec()
 	base = "user://qa-%d-%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec() % 100000]
+	# A parent capture can hand a written save to a *separate* OS process for
+	# the fresh-boot check instead of only rebuilding the Game node in-process.
+	var inherited_base := OS.get_environment("STARLIGHT_QA_SAVE_BASE")
+	if not inherited_base.is_empty():
+		base = inherited_base
 	for arg in OS.get_cmdline_user_args():
 		if not arg.begins_with("--"):
 			out_dir = arg
@@ -46,11 +51,12 @@ func _initialize() -> void:
 func _run() -> void:
 	await _boot(boot_with_play())
 	await _scenario()
-	_cleanup_saves()
 	await _shutdown()
 	print("QA %s: %d check(s), %d failure(s), %d s" % [
 		scenario_name(), checks, errors,
 		roundi((Time.get_ticks_msec() - started_msec) / 1000.0)])
+	if OS.get_environment("STARLIGHT_QA_KEEP_SAVE") != "1":
+		_cleanup_saves()
 	quit(1 if errors else 0)
 
 

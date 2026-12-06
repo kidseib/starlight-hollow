@@ -126,7 +126,33 @@ func _scenario() -> void:
 	_check(boot_story != null and boot_story.starry_tableau.visible and boot_story.page.visible and boot_story.page_frame.visible and boot_story.page_starry.visible and boot_story.lamp.light_energy > 0.0, "A fresh boot restores the shelf, page, frame, page art and lamp")
 	_check(boot_story != null and boot_story.targets[PagePuffStory.MOSSY].collision_layer == 0, "A fresh boot keeps the unchosen card inert")
 	_check(game.progress.story_pages.size() == chosen_pages, "A fresh boot does not duplicate the ending page")
+	await _check_separate_process()
 	await _measure_story(boot_story)
+
+
+## A separate Godot process loads the same save. This is stronger than the
+## in-process `_shutdown/_boot` above: it proves the page is on disk, not only
+## in the rebuilt Game node's checkpoint. The parent keeps the save until the
+## child exits, then cleans it up in `_run`.
+func _check_separate_process() -> void:
+	var project := ProjectSettings.globalize_path("res://")
+	OS.set_environment("STARLIGHT_QA_SAVE_BASE", base)
+	OS.set_environment("STARLIGHT_QA_KEEP_SAVE", "1")
+	var output: Array = []
+	var code := OS.execute(OS.get_executable_path(), [
+		"--headless", "--path", project, "--audio-driver", "Dummy",
+		"--script", "res://tools/qa/qa_words_story_boot.gd",
+	], output, true, false)
+	OS.set_environment("STARLIGHT_QA_SAVE_BASE", "")
+	OS.set_environment("STARLIGHT_QA_KEEP_SAVE", "")
+	var text := ""
+	for line: Variant in output:
+		var rendered := str(line).strip_edges()
+		if not rendered.is_empty():
+			print("OS_BOOT: ", rendered)
+			text += rendered + "\n"
+	_check(code == 0, "A separate OS process boots the remembered ending (exit %d)" % code)
+	_check(text.contains("QA qa_words_story_boot: 8 check(s), 0 failure(s)"), "A separate OS process reports all eight ending checks green")
 
 
 ## Measure the stand in its earned state: hiding only the whole prop keeps Page
