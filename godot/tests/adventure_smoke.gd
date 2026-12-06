@@ -113,6 +113,17 @@ func _run() -> void:
 	var both := AdventureSave.new(game.catalog, both_base)
 	_check(both.story_pages.size() == 1 and both.story_pages.has("grove-story-mossy") and both.story.has("grove-story-mossy"), "A save with both Grove endings normalises to exactly one page")
 	DirAccess.remove_absolute("%s-0.json" % both_base)
+	var starry_base := "%s-starry" % base
+	var starry_file := FileAccess.open("%s-0.json" % starry_base, FileAccess.WRITE)
+	starry_file.store_string(JSON.stringify({
+		"version": 1, "revision": 1,
+		"story": ["grove-story-starry"],
+		"story_pages": ["grove-story-mossy", "grove-story-starry"],
+	}))
+	starry_file.close()
+	var starry := AdventureSave.new(game.catalog, starry_base)
+	_check(starry.story_pages.size() == 1 and starry.story_pages.has("grove-story-starry") and starry.story.has("grove-story-starry"), "A both-pages save keeps the narrative daring ending")
+	DirAccess.remove_absolute("%s-0.json" % starry_base)
 	var legacy_base := "%s-legacy" % base
 	var legacy_file := FileAccess.open("%s-0.json" % legacy_base, FileAccess.WRITE)
 	legacy_file.store_string(JSON.stringify({"version": 1, "revision": 1, "story": ["honey-nest"]}))

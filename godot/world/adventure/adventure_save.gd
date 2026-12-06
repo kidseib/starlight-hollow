@@ -126,6 +126,10 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	story = _known_ids(latest.get("story"), story_ids)
+	# Repair the mutually exclusive Grove endings before deriving the narrative
+	# flag from story_pages; deriving first would turn two stale page ids into
+	# two stale narrative flags and lose the ending the save actually names.
+	_normalize_grove_ending()
 	# Story pages are the single owner of character-page discovery. Older or
 	# interrupted saves may carry only the narrative flag; migrate every known
 	# page now that story has loaded so the world, HUD and ledger cannot disagree
@@ -135,7 +139,6 @@ func _init(catalog: AdventureContent, path: String) -> void:
 			story_pages[page_id] = true
 		if story_pages.has(page_id):
 			story[page_id] = true
-	_normalize_grove_ending()
 	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
 	for id: String in saved_stars:
 		if berry_requirements_met(id):

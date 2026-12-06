@@ -63,6 +63,7 @@ func _scenario() -> void:
 	_check(story.starry_tableau.visible and not story.mossy_tableau.visible and story.page.visible and story.page_frame.visible and story.page_starry.visible and not story.page_mossy.visible and story.lamp.light_energy > 0.0, "The daring ending changes the shelf, page, frame, page art and lamp")
 	_check(story.sign.text == PagePuffStory.TITLES[PagePuffStory.STARRY], "The stand names the chosen ending")
 	_check(not story.cards[PagePuffStory.STARRY].visible and not story.cards[PagePuffStory.MOSSY].visible, "Both choice cards leave after the decision")
+	_check(not story.header.visible, "The choice header clears after the decision")
 	_check(starry_target.collision_layer == 0 and mossy_target.collision_layer == 0, "The unchosen card is inert after the decision")
 	_check(story.replay_target.collision_layer == 2, "The chosen ending has a retell target")
 	_check(game.voice.stream == starry_clip and game.voice.playing, "Page Puff's daring line plays on the voice channel")
@@ -152,7 +153,7 @@ func _check_separate_process() -> void:
 			print("OS_BOOT: ", rendered)
 			text += rendered + "\n"
 	_check(code == 0, "A separate OS process boots the remembered ending (exit %d)" % code)
-	_check(text.contains("QA qa_words_story_boot: 9 check(s), 0 failure(s)"), "A separate OS process reports all nine ending checks green")
+	_check(text.contains("QA qa_words_story_boot: 12 check(s), 0 failure(s)"), "A separate OS process reports all twelve ending checks green")
 
 
 ## Measure the stand in its earned state: hiding only the whole prop keeps Page

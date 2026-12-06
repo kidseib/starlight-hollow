@@ -27,6 +27,7 @@ var targets: Dictionary = {}
 var replay_target: ZapTarget
 var mossy_tableau: Node3D
 var starry_tableau: Node3D
+var header: Label3D
 var sign: Label3D
 var page: MeshInstance3D
 var page_frame: Node3D
@@ -113,7 +114,7 @@ func _build_stand() -> void:
 		target.zapped.connect(_choose.bind(id))
 		targets[id] = target
 
-	var header := Label3D.new()
+	header = Label3D.new()
 	header.name = "StoryChoiceHeader"
 	header.text = "PAGE PUFF PRESENTS"
 	header.font_size = 22
@@ -296,6 +297,8 @@ func _refresh() -> void:
 	if is_instance_valid(glow):
 		glow.visible = picked
 		(glow.material_override as StandardMaterial3D).albedo_color = Color("#b7ef8b") if chosen_id == MOSSY else Color("#ffe39a")
+	if is_instance_valid(header):
+		header.visible = not picked
 	if is_instance_valid(sign):
 		sign.visible = picked
 		sign.text = TITLES.get(chosen_id, "")

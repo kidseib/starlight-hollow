@@ -17,7 +17,10 @@ func _scenario() -> void:
 	_check(story != null and story.page.visible and story.page_frame.visible and story.page_starry.visible, "A separate OS process restores the framed daring page")
 	_check(story != null and story.starry_tableau.visible and story.lamp.light_energy > 0.0, "A separate OS process restores the shelf and warm lamp")
 	_check(story != null and story.targets[PagePuffStory.MOSSY].collision_layer == 0, "A separate OS process keeps the unchosen card inert")
-	_check(game.progress.story_pages.size() == 1 and game.progress.story_pages.has(PagePuffStory.STARRY), "A separate OS process does not duplicate the ending page")
+	_check(story != null and story.targets[PagePuffStory.STARRY].collision_layer == 0, "A separate OS process keeps the chosen card inert too")
+	_check(story != null and not story.cards[PagePuffStory.MOSSY].visible and not story.cards[PagePuffStory.STARRY].visible, "A separate OS process clears both choice cards")
+	_check(story != null and not story.header.visible, "A separate OS process clears the choice header")
+	_check(game.progress.story_pages.size() == 1 and game.progress.story_pages.has(PagePuffStory.STARRY) and game.progress.story.has(PagePuffStory.STARRY), "A separate OS process keeps the page and narrative flag in agreement")
 	game.hud.toggle_codex()
 	game.hud.codex_page = 1
 	game.hud._render_codex()

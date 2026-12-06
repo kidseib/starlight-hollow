@@ -557,6 +557,7 @@ func _run() -> void:
 			_check(story.chosen_id == PagePuffStory.MOSSY, "Picking the sleepy card remembers the sleepy ending")
 			_check(game.voice.stream == mossy_clip and game.hud.caption.text == str(mossy_line[1]), "The sleepy line stays on the channel after the nearby lesson tick")
 			_check(game.island.nearest_lesson(story.global_position) == null, "The stand sits outside every lesson prompt radius")
+			_check(not story.header.visible, "The choice header clears for the framed page")
 			_check(game.progress.story_pages.has(PagePuffStory.MOSSY) and game.progress.story_pages.size() == story_pages_before + 1, "The choice earns exactly one Story page")
 			_check(game.progress.story.has(PagePuffStory.MOSSY), "The choice records its character story flag")
 			_check(not game.progress.story_pages.has(PagePuffStory.STARRY), "The unpicked ending is not recorded as a page")
