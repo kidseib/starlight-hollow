@@ -133,7 +133,7 @@ func _run() -> void:
 	_check(game._hub_objects().has(game.honey_nest), "The Meadow hub owns the nest's visibility on other islands")
 	var nest_twigs := game.honey_nest.find_child("NestTwigs", true, false) as MultiMeshInstance3D
 	_check(nest_twigs != null and nest_twigs.multimesh != null and nest_twigs.multimesh.instance_count == 16, "The nest's sixteen twigs share one draw batch")
-	_check(game.honey_nest_target is ZapTarget and game.honey_nest_target.collision_layer == 2, "Honey's nest is an ordinary layer-2 zap target")
+	_check(game.honey_nest_target is ZapTarget and game.honey_nest_target.name == "HoneyNestTarget" and game.honey_nest_target.collision_layer == 2, "Honey's nest is a named ordinary layer-2 zap target")
 	_check(explorer.collision_mask & game.honey_nest_target.collision_layer == 0, "Honey's nest is not a walking obstacle")
 	_check(explorer.aim.collision_mask & game.honey_nest_target.collision_layer != 0, "The aim ray sees Honey's nest")
 	var nest_line: Array = game.HONEY_NEST_LINE

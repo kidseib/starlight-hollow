@@ -1511,6 +1511,7 @@ func _add_honey_nest() -> void:
 	mote_mesh.material = Scenery.material(Color("#fff0b1"), 1.5)
 	honey_nest_motes.mesh = mote_mesh
 	honey_nest_target = ZapTarget.new(Vector3(1.35, 1.25, 1.35))
+	honey_nest_target.name = "HoneyNestTarget"
 	honey_nest_target.position = Vector3(0, 0.06, 0)
 	honey_nest.add_child(honey_nest_target)
 	honey_nest_target.zapped.connect(_zap_honey_nest)

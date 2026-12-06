@@ -136,8 +136,12 @@ func _run() -> void:
 	legacy_game.honey_nest_target.zap()
 	await _frames(3)
 	_check(legacy_game.progress.story_pages.size() == 1, "Zapping a migrated legacy nest cannot strand Story pages at zero")
-	legacy_game.queue_free()
+	legacy_game.explorer.set_active(false)
+	legacy_game.voice.stop()
+	legacy_game.sound.stop()
 	await _frames(2)
+	legacy_game.queue_free()
+	await _frames(3)
 	DirAccess.remove_absolute("%s-0.json" % legacy_world_base)
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
