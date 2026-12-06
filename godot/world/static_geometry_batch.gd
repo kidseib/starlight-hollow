@@ -81,7 +81,7 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 			if material is ShaderMaterial:
 				can_merge = false
 				break
-			if material is StandardMaterial3D and (material as StandardMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			if material is BaseMaterial3D and (material as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 				can_merge = false
 				break
 		for child in item.get_children():

@@ -509,10 +509,10 @@ func _run() -> void:
 				if child.has_meta("static_batch_sources"):
 					stage_sources += (child.get_meta("static_batch_sources") as Array).size()
 			_check(not stage_batches.is_empty() and stage_batches.size() <= 60, "The Cove stage art is merged to at most 60 draws (got %d)" % stage_batches.size())
-			_check(stage_sources >= 449, "The Cove stage batches at least 449 authored source meshes (got %d)" % stage_sources)
+			_check(stage_sources == 449, "The Cove stage batches exactly 449 authored source meshes (got %d)" % stage_sources)
 			var stage_meshes: int = game.island.stage_art.find_children("*", "MeshInstance3D", true, false).size()
 			var authored_stage_meshes := stage_meshes - stage_batches.size()
-			_check(authored_stage_meshes >= 573, "All 573 authored stage meshes remain after batching (got %d)" % authored_stage_meshes)
+			_check(authored_stage_meshes == 573, "All 573 authored stage meshes remain after batching (got %d)" % authored_stage_meshes)
 			var sources_alive := true
 			for child in game.island.stage_art.get_children():
 				if not child.has_meta("static_batch_sources"):
@@ -589,6 +589,33 @@ func _run() -> void:
 						sources_hidden = false
 			_check(batches_visible, "Turning batching on restores every merged island draw")
 			_check(sources_hidden, "Turning batching on hides every merged island source")
+			# Tiny fixture: a parent mesh with a visible child must stay authored,
+			# and shader/transparent siblings must not be folded into a batch.
+			var fixture := Node3D.new()
+			var parent_mesh := MeshInstance3D.new()
+			parent_mesh.mesh = BoxMesh.new()
+			var child_mesh := MeshInstance3D.new()
+			child_mesh.mesh = BoxMesh.new()
+			parent_mesh.add_child(child_mesh)
+			var sibling_mesh := MeshInstance3D.new()
+			sibling_mesh.mesh = BoxMesh.new()
+			var shader_mesh := MeshInstance3D.new()
+			shader_mesh.mesh = BoxMesh.new()
+			shader_mesh.material_override = ShaderMaterial.new()
+			var transparent_mesh := MeshInstance3D.new()
+			transparent_mesh.mesh = BoxMesh.new()
+			var transparent := StandardMaterial3D.new()
+			transparent.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			transparent_mesh.material_override = transparent
+			fixture.add_child(parent_mesh)
+			fixture.add_child(sibling_mesh)
+			fixture.add_child(shader_mesh)
+			fixture.add_child(transparent_mesh)
+			game.island.add_child(fixture)
+			var guarded := StaticBatch.merge_group(fixture)
+			_check(guarded.sources == 2, "A parent with a visible child is not merged (got %d sources)" % int(guarded.sources))
+			_check(parent_mesh.visible and shader_mesh.visible and transparent_mesh.visible, "Shader, transparent and parent-with-child props stay authored")
+			fixture.queue_free()
 			var lesson_batches := 0
 			for lesson in game.island.lessons:
 				if lesson.has_meta("static_batch_nodes"):
