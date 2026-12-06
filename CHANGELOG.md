@@ -17,7 +17,7 @@ Release notes for every build are generated from this file by
 **There is a Windows build to hand over today.** No new tag.
 
 - Run `builds/2026-12-06_1848_0fdad48/StarlightHollow.exe` (212,152,320 bytes, SHA-256 `ea331111…d3e9cd`). It boots into the cold open and the first meadow, with no installer or account.
-- The first-use voice hitch is gone: the exported PCK now carries an explicit 118-clip opening/Honey manifest, proven cached at boot. The opening cinematic and Honey's first guidance no longer load a clip mid-scene.
+- The first-use file-load hitch is fixed: the exported PCK now carries an explicit 118-clip opening/Honey manifest, proven cached at boot, so the opening and Honey's first guidance no longer load a voice resource mid-scene. The former 146.85 ms sample was a cinematic cue; the cinematic playback path was not re-measured and is not claimed smooth.
 - Packaged gameplay at 1920×1010 measures **76.0 fps mean, 13.16 ms mean, 14.29 ms p95, 23.99 ms worst (41.7 fps)** with 976 draws and 124.5 MB video. The 45 fps worst-frame floor is not fully met; the remaining 22–24 ms spike also appears with Dummy audio and is open work.
 - The first five minutes are the classroom slice: snoring Star Tree, Honey's sunbeam scheme, Mossy Puff, the Leafwhisk, three sunbeams and the Grove gate. Every solved station replays without paying twice.
 
