@@ -6032,6 +6032,27 @@
             "A Story Feather! It tickles when you write with it."
           ],
           "gate": null
+        },
+        {
+          "id": "words-mask",
+          "at": [
+            3.3,
+            0.35,
+            16.6
+          ],
+          "hours": [
+            "dusk",
+            "night"
+          ],
+          "color": 16769162,
+          "trophy": "mask",
+          "name": "Curtain Call",
+          "reward": 12,
+          "found": [
+            "secret-words-curtaincall",
+            "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

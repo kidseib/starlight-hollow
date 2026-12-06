@@ -897,6 +897,24 @@ func _add_discovery(spec: Dictionary) -> void:
 			splash.rotation.x = PI * 0.5
 			Scenery.orb(treasure, 0.055, Vector3(0.31, -0.10, 0.04), shiny)
 			Scenery.orb(treasure, 0.040, Vector3(-0.26, -0.05, 0.12), shiny)
+		"mask":
+			# A porcelain theatre mask with a gold rim, two dark almond eyes and
+			# a pair of red side ribbons. The pale face is deliberately not the
+			# same orange as Honey, so the find cannot read as a creature.
+			var face := Scenery.orb(treasure, 0.34, Vector3.ZERO, Scenery.material(Color("#f2dfbd"), 0.58))
+			face.scale = Vector3(0.92, 1.20, 0.38)
+			var rim := TorusMesh.new()
+			rim.inner_radius = 0.29
+			rim.outer_radius = 0.34
+			Scenery.place(treasure, rim, Vector3(0, 0.0, 0.035), Scenery.material(Color("#ffd36e"), 0.55))
+			var eye := Scenery.material(Color("#241d22"), 0.92)
+			for side in [-1.0, 1.0]:
+				var socket := Scenery.orb(treasure, 0.095, Vector3(side * 0.13, 0.09, 0.13), eye)
+				socket.scale = Vector3(0.72, 1.10, 0.42)
+				var ribbon := Scenery.box(treasure, Vector3(0.34, 0.09, 0.035), Vector3(side * 0.35, -0.12, 0.03), Scenery.material(Color("#b9384a"), 0.85))
+				ribbon.rotation.z = side * 0.20
+			var brow := Scenery.box(treasure, Vector3(0.46, 0.055, 0.04), Vector3(0, 0.23, 0.14), Scenery.material(Color("#ffd36e"), 0.55))
+			brow.rotation.z = 0.04
 		"bottle":
 			# A green glass bottle with a cork and a cream scroll inside. The
 			# low-tide find has to read as mail, not a spare lantern.

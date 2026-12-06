@@ -1520,7 +1520,16 @@
       "pool": "secret",
       "ms": 6050,
       "bytes": 47936
+    },
+    "secret-words-curtaincall": {
+      "hash": "30b31cbf257a",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it.",
+      "pool": "secret",
+      "ms": 5250,
+      "bytes": 42306
     }
   },
-  "updated": "2026-12-05T22:45:12.431Z"
+  "updated": "2026-12-05T23:59:25.692Z"
 }

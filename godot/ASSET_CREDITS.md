@@ -114,6 +114,14 @@ build without opening the source tree.
   `af579ff7b416a7ec617a5a2cfae7dc5b0b14be4f053279db54d49327a367b9b5`.
   This is original project-generated artwork; it may be redistributed with the
   release. No third-party mesh, texture or reference image is included.
+- Alpha 11.3's fifth slice adds `assets/models/storysong-stage.glb`, the
+  authored puppet theatre for Storysong Glade, built with Blender 4.5.3 from
+  `tools/build_storysong_stage.py`. It merges to 11 MeshInstance3D nodes (10
+  material-merged static surfaces plus one wind pennant), 14,804 triangles,
+  7,550 Blender source vertices, and is 701,284 bytes; SHA-256
+  `93158af024adb68fcc499c17639e4bfcb4378d8fbfadcdde7c708b926a0eaeb5`.
+  This is original project-generated artwork; it may be redistributed with the
+  release. No third-party mesh, texture or reference image is included.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
   captured from the project itself and may be redistributed with the release.
 

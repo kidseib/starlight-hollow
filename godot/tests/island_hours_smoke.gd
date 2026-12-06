@@ -381,6 +381,55 @@ func _run() -> void:
 			_check(int(game.progress.treasure_totals().found) == buttons_before + 1, "The Cloud Button increments the treasure ledger")
 			hour.apply_hour(peaks_saved_hour, false)
 			await _frames(2)
+		if zone == "words":
+			var words_saved_hour: String = game.progress.hour_for(zone)
+			# Alpha 11.3 fifth slice: the authored puppet stage and the
+			# dusk/night Curtain Call mask beside its footlights.
+			var stage_model := game.island.landmark.find_child("StorysongStage", true, false) as Node3D
+			var pennant := game.island.landmark.find_child("StagePennant", true, false) as Node3D
+			var stage_meshes := stage_model.find_children("*", "MeshInstance3D", true, false).size() if stage_model else 0
+			_check(stage_model != null and pennant != null, "The Words landmark uses the authored stage and its wind pennant")
+			_check(stage_meshes == 11, "The authored stage is merged to 11 meshes (got %d)" % stage_meshes)
+			var stage_owned := true
+			for body_name in ["StagePlinth", "StagePostL", "StagePostR", "StageBackdrop"]:
+				var owned := game.island.landmark.get_node_or_null(body_name) as StaticBody3D
+				stage_owned = stage_owned and owned != null and owned.get_parent() == game.island.landmark
+			_check(stage_owned, "Every stage collision body belongs to the landmark")
+			_check(game.island.landmark_target is ZapTarget and not game.island.wonder_line.is_empty(), "The stage keeps its spoken wonder and ray target")
+			if pennant != null:
+				explorer.reduced_motion = false
+				var pennant_was := pennant.rotation.y
+				await _frames(14)
+				_check(not is_equal_approx(pennant.rotation.y, pennant_was), "The stage pennant turns in the wind")
+				explorer.reduced_motion = true
+				await _frames(3)
+				var pennant_still := pennant.rotation.y
+				await _frames(16)
+				_check(is_equal_approx(pennant.rotation.y, pennant_still), "Reduced motion holds the stage pennant at its current angle")
+			var mask := game.island.secrets.get("words-mask") as Node3D
+			var mask_spec: Dictionary = game.island.secret_specs.get("words-mask", {})
+			var mask_hours := HourRules.window(mask_spec)
+			var mask_line: Array = mask_spec.get("found", [])
+			_check(mask_hours.size() == 2 and mask_hours.has("dusk") and mask_hours.has("night"), "The Curtain Call is authored for dusk and night")
+			_check(mask_line.size() >= 2 and game.catalog.clip(str(mask_line[0])) != null, "The Curtain Call line has a shipped recording")
+			_check(mask != null, "The Curtain Call exists before it is found")
+			hour.apply_hour("green-noon", false)
+			await _frames(2)
+			_check(mask != null and not mask.visible, "The Curtain Call hides at green noon")
+			hour.apply_hour("dusk", false)
+			await _frames(2)
+			_check(mask != null and mask.visible, "The Curtain Call appears at dusk")
+			var masks_before := int(game.progress.treasure_totals().found)
+			if mask != null:
+				explorer.global_position = mask.global_position
+				await _frames(3)
+			_check(game.progress.discoveries.has("words-mask"), "Reaching the Curtain Call records the discovery")
+			_check(not game.island.secrets.has("words-mask"), "The found Curtain Call leaves the world")
+			var mask_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(mask_reload.discoveries.has("words-mask"), "A reload keeps the Curtain Call discovery")
+			_check(int(game.progress.treasure_totals().found) == masks_before + 1, "The Curtain Call increments the treasure ledger")
+			hour.apply_hour(words_saved_hour, false)
+			await _frames(2)
 		if zone == "cove":
 			var cove_saved_hour: String = game.progress.hour_for(zone)
 			# Alpha 11.3 fourth slice: the authored whitewashed lighthouse and

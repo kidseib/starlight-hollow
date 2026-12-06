@@ -13,6 +13,7 @@ const STORYBOOK_MODEL := "res://assets/models/grove-storybook.glb"
 const FALLS_WHEEL_MODEL := "res://assets/models/falls-wheel.glb"
 const PEAKS_SPIRE_MODEL := "res://assets/models/peaks-spire.glb"
 const COVE_LIGHTHOUSE_MODEL := "res://assets/models/cove-lighthouse.glb"
+const STORYSONG_STAGE_MODEL := "res://assets/models/storysong-stage.glb"
 
 ## The explicit return contract between the art builders and IslandRuntime.
 ## Builders may leave a field null when a kind has no such part. Runtime code
@@ -302,20 +303,49 @@ static func _spire(landmark: Node3D, _accent: Color, _cold: Material, _out: Part
 	landmark.add_child(spill)
 
 
-static func _stage(landmark: Node3D, accent: Color, _cold: Material, _out: Parts) -> void:
-	var glow := Scenery.material(accent, 0.55)
+static func _stage(landmark: Node3D, accent: Color, _cold: Material, out: Parts) -> void:
 	var stone := Scenery.material(Color("#b9aa92"))
 	var dark := Scenery.material(Color("#4a3b35"))
-	_solid(landmark, _box(Vector3(4.8, 0.5, 3.2)), Vector3(0, 0.25, 0))
-	Scenery.box(landmark, Vector3(4.8, 0.35, 3.2), Vector3(0, 0.36, 0), stone)
+	var glow := Scenery.material(accent, 0.55)
+	# The deck, proscenium, velvet curtains, painted triptych and footlights
+	# are one hand-authored GLB. The plinth footprint and ray target stay
+	# procedural so the Words path and station approaches do not depend on
+	# the importer.
+	_solid(landmark, _box(Vector3(4.8, 0.5, 3.2)), Vector3(0, 0.25, 0), "StagePlinth")
+	var model := _model(STORYSONG_STAGE_MODEL)
+	if model:
+		model.name = "StorysongStage"
+		landmark.add_child(model)
+		var pennant := model.find_child("StagePennant", true, false) as Node3D
+		if pennant:
+			pennant.rotation.y = 0.0
+			pennant.set_meta("rest_y", 0.0)
+			out.wind.append(pennant)
+	else:
+		# Missing art is loud, but leaves a readable stage silhouette so a
+		# content run never loses the landmark target entirely.
+		push_error("LandmarkArt: missing Storysong stage model; using procedural fallback")
+		Scenery.box(landmark, Vector3(4.8, 0.35, 3.2), Vector3(0, 0.36, 0), stone)
+		for side in [-1.0, 1.0]:
+			Scenery.column(landmark, 0.16, 3.6, Vector3(side * 2.25, 2.0, -0.9), dark, 8)
+		Scenery.box(landmark, Vector3(4.8, 0.28, 0.3), Vector3(0, 3.75, -0.9), dark)
+		for side in [-1.0, 1.0]:
+			var curtain := Scenery.box(landmark, Vector3(1.1, 2.7, 0.16), Vector3(side * 1.75, 2.25, -0.72), glow)
+			curtain.rotation.z = 0.08 * side
+	# Named collision follows the visible structure. The posts are narrow
+	# enough to leave the central approach and the ray target clear.
 	for side in [-1.0, 1.0]:
-		Scenery.column(landmark, 0.16, 3.6, Vector3(side * 2.25, 2.0, -0.9), dark, 8)
-	Scenery.box(landmark, Vector3(4.8, 0.28, 0.3), Vector3(0, 3.75, -0.9), dark)
-	for side in [-1.0, 1.0]:
-		var curtain := Scenery.box(landmark, Vector3(1.1, 2.7, 0.16), Vector3(side * 1.75, 2.25, -0.72), glow)
-		curtain.rotation.z = 0.08 * side
-	for i in 5:
-		Scenery.orb(landmark, 0.12, Vector3(-1.8 + i * 0.9, 0.58, 1.15), glow)
+		_solid(landmark, _box(Vector3(0.34, 3.5, 0.34)), Vector3(side * 2.15, 1.95, -0.95),
+			"StagePost%s" % ("L" if side < 0.0 else "R"))
+	_solid(landmark, _box(Vector3(4.2, 2.9, 0.28)), Vector3(0, 2.0, -1.35), "StageBackdrop")
+	# A warm stage wash keeps the velvet and painted triptych readable at dusk
+	# without brightening the whole island.
+	var wash := OmniLight3D.new()
+	wash.light_color = Color("#ffd7a1")
+	wash.light_energy = 0.95
+	wash.omni_range = 7.8
+	wash.position = Vector3(0, 2.55, 1.45)
+	landmark.add_child(wash)
 
 
 static func _lighthouse(landmark: Node3D, _accent: Color, cold: Material, out: Parts) -> void:
