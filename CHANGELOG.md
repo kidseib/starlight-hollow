@@ -17,10 +17,10 @@ Release notes for every build are generated from this file by
 **The Windows build exists, runs, and proves the Cove win with the HUD visible.** No new tag.
 
 - Fixed the Windows export race: the build now exports to a staging file, waits for a stable artifact, then moves it into place. The old script reported success before the `.exe` was renamed and left a large `.tmp`.
-- The packaged EXE is 212,008,032 bytes, reports `godot-alpha.11.3`, and runs at 1920×1010. In the same packaged Cove world and camera, with the HUD visible, draw calls fall from **624 to 354**, saving **270 (43.3%)**.
-- Peak packaged process working set is **932.3 MiB**; video memory is 157.4 MiB. The release build's static-memory monitor reports zero, so the process peak is the recorded memory evidence.
+- The packaged EXE is 212,008,304 bytes, reports `godot-alpha.11.3`, and runs at 1920×1010. In the same packaged Cove world and camera, with the HUD visible, draw calls fall from **626 to 356**, saving **270 (43.1%)**.
+- Peak packaged process working set is **725.0 MiB**; video memory is 161.5 MiB. The release build's static-memory monitor reports zero, so the process peak is the recorded memory evidence.
 - Opened authored/merged stills keep the lighthouse, stalls/signs 4/5/6, foliage, shore/water, HUD card, caption and legend. 1,930 of 1,939,200 pixels differ above the 12/765 threshold, all in the bottom grass/shore band.
-- Verified: packaged benchmark 960 frames / 119.8 fps mean; suite 32/0; `island_hours` 232/0; real-route campaign 207/0. A memory ceiling and next-busiest-scene samples remain open.
+- Verified: packaged benchmark 957 frames / 119.5 fps mean; suite 32/0; `island_hours` 232/0; headless quest campaign 207/0; native campaign 108/0 in 365 s. A memory ceiling and next-busiest-scene samples remain open.
 
 ## W-13 first slice — 5 December 2026 (godot-development)
 
@@ -29,7 +29,7 @@ Release notes for every build are generated from this file by
 - The Cove's authored puzzle stalls, lesson wood, friends, Admiral Pinch's bucket parts and curios now draw as a handful of merged meshes sharing exact authored materials. Every original prop is still there; its source is hidden, not deleted.
 - At 1920×1010 with VSync off, the same close-lighthouse scene and camera measured **690.0 draw calls authored and 408.0 batched**, saving **282.0 (40.9%)**. Against the previous **688.0** baseline the saving is **280.0 (40.7%)**; the 450 target now has **42 calls of headroom** for this scene sample. HUD was hidden in both states, matching the 688.0 baseline condition.
 - Opened before/after stills and the right-stall crop keep the lighthouse, all stalls and signs (including 4 / 5 / 6), posts, foliage, shoreline, water, clouds, colours and silhouettes. Only bottom grass/shore pixels differ at the 12/765 threshold; no visible content is hidden, dropped or repainted.
-- Verified at code `d8cfd7e` + audit fixes `f8b13a1`, `73aee29` and `f87b0a1`: suite 32/0, real-route campaign 207/0, `island_hours` 232/0 with new batching/no-content-lost/reduced-motion/material assertions, native Cove capture 36/0 in 62 s. Windows export is not yet verified.
+- Verified at code `d8cfd7e` + audit fixes `f8b13a1`, `73aee29` and `f87b0a1`: suite 32/0, headless quest campaign 207/0, `island_hours` 232/0 with new batching/no-content-lost/reduced-motion/material assertions, native Cove capture 36/0 in 62 s. Windows export was not yet verified at that checkpoint; it is verified in the 6 December packaged entry above.
 
 ## Alpha 11.4 first slice — 5 December 2026 (godot-development)
 

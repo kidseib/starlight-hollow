@@ -2,7 +2,7 @@
 
 **Date:** 6 December 2026
 **Branch:** `godot-development`
-**Code:** `f87b0a1` plus this packaging commit (no new tag)
+**Code:** `5e86424` (on top of the W-13 slice `f87b0a1`; no new tag)
 **Start:** 20:56:56 local (session resumed from `e8b3399`)
 
 ## What shipped
@@ -12,7 +12,8 @@
 The old `build.ps1` exported directly to `StarlightHollow.exe`, then checked for
 that path immediately. Reproduced on this machine: the script reported
 `Export reported success but ...StarlightHollow.exe is missing`, left
-`StarlightHollow.tmp` at 109 MB and no target. Five seconds later the final
+`StarlightHollow.tmp` at 109 MB and no target (the earlier hidden-HUD attempt
+left 195 MB). Five seconds later the final
 212 MB executable existed. Godot's Windows export returns before its deferred
 rename lands; the immediate `Test-Path` was racing the exporter, not detecting a
 missing template or a bad preset.
@@ -32,9 +33,12 @@ is now `godot-alpha.11.3`, matching the version the packaged benchmark reports.
 `QaBenchmark` gained `--qa-cove-batch`. It starts the real meadow scene, enters
 play, travels to Pebblecount Cove, applies low tide, stages the same
 `landmark + (-5.0, 0, 5.4)` camera aimed at `landmark + (0, 3.5, 0)` used by
-`qa_cove_lighthouse_capture`, freezes moving actors/particles, and samples
-authored and merged batching in the same packaged world. It writes
-`cove_packaged.json` and two viewport stills with the HUD left visible.
+`qa_cove_lighthouse_capture`, disables VSync, hides Honey and every particle and
+stops the remaining actors/lessons in both states (matching the native still
+staging), then samples authored and merged batching in the same packaged world.
+It writes `cove_packaged.json` and two viewport stills with the HUD left
+visible. The HUD-visible packaged condition is therefore separate from the
+hidden-HUD native 690 → 408 sample; 626 is its own authored baseline.
 
 `cove_packaged.ps1` launches the exported EXE with a throwaway `--data-root`,
 records the process peak working set while it runs, and pixel-compares the two
@@ -43,18 +47,21 @@ version.
 
 ## Packaged evidence — 1920×1010, HUD visible
 
-Build: `godot/build/windows/StarlightHollow.exe`, **212,008,032 bytes**,
+Build: `godot/build/windows/StarlightHollow.exe`, **212,008,304 bytes**,
 `BUILD.txt` says `godot-alpha.11.3`; the same EXE passed the ordinary packaged
-smoke benchmark at **960 frames / 119.8 fps mean / 657 draw calls mean**.
+smoke benchmark at **957 frames / 119.5 fps mean / 657 draw calls mean**.
+
+VSync is disabled for the sample, matching the native capture's attributable
+renderer condition.
 
 | State | Draw calls (mean) | Draw max | Frame mean |
 |---|---:|---:|---:|
-| Authored, HUD visible | **624.0** | **624** | 8.35 ms |
-| Merged, HUD visible | **354.0** | **354** | 8.34 ms |
-| **Saved** | **270.0 (43.3%)** | | |
+| Authored, HUD visible | **626.0** | **626** | 5.89 ms |
+| Merged, HUD visible | **356.0** | **356** | 5.71 ms |
+| **Saved** | **270.0 (43.1%)** | | |
 
-Peak process working set: **932.3 MiB** (977,588,224 bytes). Video memory:
-157.4 MiB. The `PERFORMANCE.MEMORY_STATIC_MAX` monitor reads 0 in the release
+Peak process working set: **725.0 MiB** (760,233,984 bytes). Video memory:
+161.5 MiB. The `PERFORMANCE.MEMORY_STATIC_MAX` monitor reads 0 in the release
 build, so the process peak working set is the memory evidence; it is recorded in
 `cove_packaged.json` as `process_peak_working_set_bytes`.
 
@@ -66,31 +73,35 @@ Artifacts:
 - `godot/build/qa/w13-packaged-final/packaged-cove-authored.png`
 - `godot/build/qa/w13-packaged-final/packaged-cove-merged.png`
 - `build/qa/w13-packaged-final-run.log`
-- `build/qa/w13-final-export.log`
-- `build/qa/w13-final-smoke.log`
-- `godot/build/qa/w13-packaged-suite2/` (suite, island and campaign logs)
+- `build/qa/w13-final-export3.log`
+- `build/qa/w13-final-smoke2.log`
+- `godot/build/qa/w13-final-gate/` (suite, island, headless campaign and native campaign)
 
 The authored/merged stills were opened and inspected. The lighthouse, all
-stalls/signs (4/5/6), posts, foliage, shoreline, water, clouds, HUD card,
-caption and control legend are present in both. The pixel comparison found
-**1,930 of 1,939,200 pixels (0.10%)** differing by more than 12/765 and **1,484**
-by more than 30/765, maximum 291; every differing pixel is in the bottom
-grass/shore band (`y 603–775`), not on a prop, sign, silhouette, HUD element or
-material. This is a packaged, HUD-visible result; it does not replace the
-hidden-HUD editor sample (690.0 → 408.0) as the same-condition historical
-comparison, because the HUD-visible package has its own scene baseline.
+stalls/signs (4/5/6), posts, foliage, shoreline, water, clouds, HUD task card
+and control legend are present in both; the transient caption/prompt are hidden
+in both, matching the native still staging. The gated pixel comparison found
+**646 of 1,939,200 pixels (0.0333%)** differing by more than 12/765 and **566**
+by more than 30/765, maximum 431; the thresholded bounding box is
+`x 0–1524, y 602–719` in the bottom grass/shore band, not on a prop, sign,
+silhouette, HUD element or material. The wrapper fails above 0.5% differing
+pixels or if any difference reaches the upper half of the frame. This is a
+packaged, HUD-visible result; it does not replace the hidden-HUD editor sample
+(690.0 → 408.0) as the same-condition historical comparison, because the
+HUD-visible package has its own scene baseline.
 
 ## Verification
 
 | Check | Result | Artifact |
 |---|---|---|
-| Windows export | **PASS — 212,008,032-byte EXE, staging/wait fix** | `godot/build/windows/`, `build/qa/w13-final-export.log` |
-| Packaged benchmark smoke | **PASS — 960 frames, 119.8 fps mean, version matched** | `build/qa/w13-final-smoke.log` |
-| Packaged HUD-visible Cove comparison | **PASS — 624 → 354, saved 270 (43.3%), 1920×1010, HUD visible** | `godot/build/qa/w13-packaged-final/` |
-| Peak memory | **932.3 MiB process peak working set** | `cove_packaged.json` |
-| Full headless suite | **PASS — 32 scripts, 0 failures** | `godot/build/qa/w13-packaged-suite2/`, `build/qa/w13-packaged-suite2-console.log` |
-| Island hours | **PASS — 232 checks, 0 failures** | `godot/build/qa/w13-packaged-suite2/island_hours.log` |
-| Real-route campaign | **PASS — 207 checks, 0 failures** | `godot/build/qa/w13-packaged-suite2/quest_campaign.log` |
+| Windows export | **PASS — 212,008,304-byte EXE, staging/wait fix** | `godot/build/windows/`, `build/qa/w13-final-export3.log` |
+| Packaged benchmark smoke | **PASS — 957 frames, 119.5 fps mean, version matched** | `build/qa/w13-final-smoke2.log` |
+| Packaged HUD-visible Cove comparison | **PASS — 626 → 356, saved 270 (43.1%), 1920×1010, HUD visible** | `godot/build/qa/w13-packaged-final/` |
+| Peak memory | **725.0 MiB process peak working set** | `cove_packaged.json` |
+| Full headless suite | **PASS — 32 scripts, 0 failures** | `godot/build/qa/w13-final-gate/`, `build/qa/w13-final-gate.log` |
+| Island hours | **PASS — 232 checks, 0 failures** | `godot/build/qa/w13-final-gate/island_hours.log` |
+| Headless quest campaign | **PASS — 207 checks, 0 failures** | `godot/build/qa/w13-final-gate/quest_campaign.log` |
+| Native `qa_complete_campaign` | **PASS — 108 checks, 0 failures, 365 s**, 505 turn / 49 pitch, 0/0 fallbacks, exit 0 | `godot/build/qa/w13-final-gate/campaign/qa_complete_campaign.log` |
 
 ## What remains
 
@@ -106,5 +117,7 @@ comparison, because the HUD-visible package has its own scene baseline.
 ## Commits
 
 - `f87b0a1` — final batcher guards and fixture.
-- This packaging commit — export staging/wait, version sync, packaged Cove
-  harness and this record.
+- `60fb5da` — export staging/wait, version sync, packaged Cove harness and the
+  first record.
+- `5e86424` — VSync-off sample, HUD-stable stills, 450/saving/still gates and
+  recorded bbox; final records follow.

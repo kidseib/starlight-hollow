@@ -31,8 +31,8 @@ authored stage/lesson/friend/beachcomber/curio groups merge by exact material an
 the same native scene measures **690.0 authored → 408.0 batched calls** at
 1920×1010 VSync off, saving **282.0 (40.9%)** and clearing the 450 target by
 **42 calls** for that scene sample. The packaged Windows EXE now exists and
-runs; its HUD-visible 1920×1010 Cove sample measures **624 → 354 calls**
-(**270 saved, 43.3%**) with **932.3 MiB** peak process working set. An agreed
+runs; its HUD-visible 1920×1010 Cove sample measures **626 → 356 calls**
+(**270 saved, 43.1%**) with **725.0 MiB** peak process working set. An agreed
 memory ceiling and next-busiest-scene samples remain. `godot-alpha.11.2` remains at `fea35f6`,
 `godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`; none moved.
 Five of W-09's ten placeholder targets are replaced; five remain.
@@ -87,7 +87,7 @@ evidence.
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | **In progress (1/3).** Honey's Nest ships at `ed5695d`: a hidden Star Tree discovery, one baked line, one Codex Story page, a persistent warm world change, and 212/0 focused checks, 29/0 capture in 79 s, 32/0 suite in 193 s and a final 108/0 campaign in 360 s. A character beat on every island, two hauntings and postgame relationship evolution remain. **Seam exception:** this character beat deliberately uses the existing Scenery/ZapTarget/save/voice/Codex seams, not a sixth `landmark_art.gd` landmark; the registry and rotor seam are untouched |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
-| **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | **In progress (packaged Cove slice).** `d8cfd7e` + `f8b13a1` + `73aee29` + `f87b0a1` merges Cove static art by exact material and measures **690.0 → 408.0** calls in the hidden-HUD native world at 1920×1010 VSync off (**282.0 saved, 40.9%**). The packaged EXE is now built and launched; its **HUD-visible** 1920×1010 Cove sample measures **624 → 354** calls (**270 saved, 43.3%**) with **932.3 MiB** peak process working set. An agreed memory ceiling and next-busiest-scene samples remain |
+| **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | **In progress (packaged Cove slice).** `d8cfd7e` + `f8b13a1` + `73aee29` + `f87b0a1` merges Cove static art by exact material and measures **690.0 → 408.0** calls in the hidden-HUD native world at 1920×1010 VSync off (**282.0 saved, 40.9%**). The packaged EXE is now built and launched; its **HUD-visible** 1920×1010 Cove sample measures **626 → 356** calls (**270 saved, 43.1%**) with **725.0 MiB** peak process working set. An agreed memory ceiling and next-busiest-scene samples remain |
 | **12.0** | The Whole Story | Campaign, mystery, finale and postgame refinement | Three fresh packaged saves (both endings and an unusual order); pacing |
 | **12.1** | The Save Matrix | Every published save, both endings, unusual orders, hostile saves, accessibility settings | Matrix green on packaged builds; no lost progress |
 | **12.2** | Release Candidate Validation | Offline, controller, touch, installer, hardware matrix, docs | RC checklist green; fix-only from here |
