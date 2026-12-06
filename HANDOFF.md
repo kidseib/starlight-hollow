@@ -4,7 +4,7 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.4 first slice shipped (5 December 2026, code `35bb0da`; no new
+> **Alpha 11.4 first slice shipped (5 December 2026, code `4e8c0d4`; no new
 > tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow
 > at `[2.8, 2.52, 5.6]`. Walk the ordinary path and zap it with the ordinary
 > ray: the baked `story-honey-nest` line plays and is captioned exactly, and
@@ -15,13 +15,13 @@ session left.
 > never pays twice. `AdventureSave.story_pages` is allow-listed and separate
 > from lesson `pages`; edited saves cannot invent a page and old saves without
 > the field still load. The 16 twigs are one MultiMesh; the prop adds **13.0
-> draw calls** at 1920×1010 (287.0 / 5.51 ms / 6.81 ms p95, baseline 274.0).
+> draw calls** at 1920×1010 (287.0 / 6.11 ms / 7.69 ms p95, baseline 274.0).
 > It is a character prop, not a landmark: no new `island_runtime.gd` branch and
 > the rotor seam is unchanged. `island_hours` **212/0**; native capture
-> **24/0 in 45 s** in `godot/build/qa/alpha11.4-honeynest-capture5/` with exact
-> voice/caption, Story pages 1, hidden-on-Grove, rebuild and reload; suite
-> **32/0 in 199 s**; native campaign **108/0 in 362 s** (505/49, 0 look / 1
-> move fallback; gate 576 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
+> **29/0 in 79 s** in `godot/build/qa/alpha11.4-honeynest-capture8/` with exact
+> voice/caption, Story pages 1, hidden-on-Grove, rebuild and a fresh-process boot; suite
+> **32/0 in 184 s**; native campaign **108/0 in 365 s** (504/51, 0 look / 0
+> move fallback; gate 563 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
 > W-13 gap is unchanged. Tags `godot-alpha.11.0`–`11.3` remain at `c4a263e` /
 > `f7dbaf1` / `fea35f6` / `00a640e`.
 

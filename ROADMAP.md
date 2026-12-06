@@ -15,7 +15,7 @@ character slice.** The 11.3 first slice is annotated tag `godot-alpha.11.3`
 `godot-development` at `fcecd25`, the third at `df37f31`, the fourth at
 `22cb51e` (source `ac8e64f`) and the fifth at `a5c9320` (initial `04074be`,
 hardening `dbf5d21`), with no new tag. **Honey's Nest** is the first 11.4
-character beat at `35bb0da`: an ordinary-ray discovery at the Star Tree, one
+character beat at `4e8c0d4`: an ordinary-ray discovery at the Star Tree, one
 baked line, one Codex Story page rather than a treasure, a persistent warm
 light and page, and a measured **13.0-call** prop delta. The Grove
 storybook, Tallybrook Falls mill wheel, Pattern Peaks pattern tower, Pebblecount
@@ -78,7 +78,7 @@ evidence.
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Released** as `godot-alpha.11.2` at `fea35f6`: Moon Kettle, Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger; gate 32/0 suite + 103/0 campaign in 449 s, native three-find capture 34/0 in 46 s, `island_hours` 110/110. Human evidence open |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (5/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop at `fcecd25`; Peaks pattern tower and Cloud Button at `df37f31`; Cove lighthouse and Tide Mail at `22cb51e`; Words puppet stage and Curtain Call at `a5c9320` (no new tag). Final gate 32/0 + 108/0 in 614 s, `island_hours` 193/193, capture 32/0 in 58 s with measured 11.0-call delta and 373.0-call Words scene; the separate Cove scene is 688.0 calls, so the absolute 450-call pass remains W-13. Five targets, sources/hashes/credits and character idles remain |
-| **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | **In progress (1/3).** Honey's Nest ships at `35bb0da`: a hidden Star Tree discovery, one baked line, one Codex Story page, a persistent warm world change, and 212/0 focused checks, 24/0 capture in 45 s, 32/0 suite in 199 s and a final 108/0 campaign in 362 s. A character beat on every island, two hauntings and postgame relationship evolution remain |
+| **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | **In progress (1/3).** Honey's Nest ships at `4e8c0d4`: a hidden Star Tree discovery, one baked line, one Codex Story page, a persistent warm world change, and 212/0 focused checks, 29/0 capture in 79 s, 32/0 suite in 184 s and a final 108/0 campaign in 365 s. A character beat on every island, two hauntings and postgame relationship evolution remain |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
 | **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | ≤450 mean draw calls; p95 ≤16.6 ms at 1080p; memory measured and bounded |
@@ -98,7 +98,7 @@ evidence.
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | **Released in `godot-alpha.11.2` at `fea35f6`:** Moon Kettle, Sun Teacup, Between Bell, hour windows, Codex ledger and a three-find native capture; next three postgame return reasons per island |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Released in `godot-alpha.11.1` at `f7dbaf1`:** seven island hours, hourglasses, stars/fireflies/fog/lamps, saved choices, 32/0 suite and 103/0 release campaign |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Five of ten replaced (Grove book, Falls wheel, Peaks tower, Cove lighthouse, Words stage); five and the expressive-idle pass remain |
-| W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | **First slice:** Honey's private Star Tree nest, an optional ordinary-ray discovery and a Codex Story page (`35bb0da`). Next: give the other characters opinions and stage two hauntings |
+| W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | **First slice:** Honey's private Star Tree nest, an optional ordinary-ray discovery and a Codex Story page (`4e8c0d4`). Next: give the other characters opinions and stage two hauntings |
 | W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |
 | W8 | Movement, camera, targeting, controller, UI, accessibility | 8 — 11.6 | Controller glyphs and remap; camera collision; caption scale |
 | W9 | Performance for the Ally | 9 — 11.7 | Profile the busiest scene; cut draw calls; measure memory |
