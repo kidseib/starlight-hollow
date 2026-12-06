@@ -30,9 +30,11 @@ session left.
 > 1920×1010 VSync off: **373.0 draw calls / 5.89 ms mean / 7.31 ms p95**,
 > hidden-stage baseline **362.0**, delta **11.0 calls**; the Words scene is
 > below 450 calls. The separate Cove scene remains **688.0 vs 681.0**, so the
-> absolute Cove 450-call pass stays open W-13. Voice set **170**. Records
-> checkpoint at **60 min 38 s** from 15:56:22; a docs-only
-> evidence commit follows. `godot-alpha.11.3` remains at `00a640e`;
+> absolute Cove 450-call pass stays open W-13. Voice set **170**. A test-only
+> capsule-height repair after the third audit reran `island_hours` **193/0**
+> and the suite **32/0 in 241 s**. Records checkpoint `53bd926` at **61 min
+> 7 s** from 15:56:22; a docs-only evidence commit is the final HEAD at **72
+> min** (rounded), with its exact hash and real elapsed time in the final report. `godot-alpha.11.3` remains at `00a640e`;
 > 11.0–11.2 remain at `c4a263e` / `f7dbaf1` / `fea35f6`.
 
 > **Previous checkpoint — Alpha 11.3 fourth slice shipped (5 December 2026, final code `22cb51e`;

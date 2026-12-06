@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Branch:** `godot-development`
-**Code:** `a5c9320` (initial `04074be`; hardening and measurement `dbf5d21`); records checkpoint at **60 min 38 s**
+**Code:** `a5c9320` (initial `04074be`; hardening and measurement `dbf5d21`); records checkpoint `53bd926` at **61 min 7 s**; final evidence commit is HEAD at **72 min** (rounded)
 **Tag:** none new; `godot-alpha.11.3` remains at `00a640e`
 
 ## What shipped
@@ -70,6 +70,10 @@ capture owns that proof.
   no respawn/double pay, and reload. The five PNGs were opened and inspected:
   the dusk proscenium, the clean night stage, the mask at dusk, the exact
   Curtain Call caption and the `1 / 23` ledger with **22 still hidden**.
+- Post-audit, after the test-only collision-height repair: `focus8` **193/0**;
+  full suite **32/0 in 241 s** (`godot/build/qa/alpha11.3-stage-suite4/`).
+  The campaign was not rerun because the product code did not change; gate3
+  remains the native campaign evidence.
 - Performance at actual **1920×1010**, VSync off: **373.0 mean / 373 max draw
   calls**, **5.89 ms mean / 7.31 ms p95**; hidden-stage baseline **362.0
   calls**; authored delta **11.0 calls / +0.2 ms mean**. The Words scene is
@@ -86,7 +90,7 @@ capture owns that proof.
 - Source: `godot/tools/build_storysong_stage.py` (Blender 4.5.3, asserted by
   the build).
 - Voice: **170 current clips**; `secret-words-curtaincall.ogg` is 42,306 bytes
-  and 4,801 ms. Baked, not runtime TTS.
+  and 5,250 ms. Baked, not runtime TTS.
 - Credits: `godot/ASSET_CREDITS.md` records the source, hash, size and original
   licence position.
 
@@ -102,8 +106,11 @@ regression-tested; `island_hours` sweeps the explorer capsule into the backdrop;
 and the mask rim moved in front of the face. The second audit found the records
 still absent and the mask still reading as a side handle at some spins. The mask
 now uses a flat gold plate behind a front-held face (`a5c9320`), and the records
-are this file plus the five checkpoint files. The third audit closes on the
-finished tree and records.
+are this file plus the five checkpoint files. The third audit found stale §6
+counts, the wrong 4,801 ms clip duration, an overclaiming collision probe and
+unclosed lineage; all were corrected here, the capsule now starts above the
+plinth at backdrop height, and the focused check plus the suite were rerun. The
+final evidence commit is HEAD.
 
 The composition note is real and left visible rather than staged away: the
 existing Words lesson boards sit in front of the new proscenium because that is
