@@ -30,6 +30,7 @@ var definition: Dictionary
 var lessons: Array[LessonStation] = []
 var portals: Array[Node3D] = []
 var friends: Array[Node3D] = []
+var friends_by_id: Dictionary = {}
 var friend_hops: Array[float] = []
 var secrets: Dictionary = {}
 var secret_specs: Dictionary = {}
@@ -865,19 +866,20 @@ func _add_portal(spec: Dictionary) -> void:
 func _add_page_story() -> void:
 	if id != "words":
 		return
-	for i in friends.size():
-		if str(definition.friends[i].get("id", "")) == "Friend1":
-			page_puff_friend = friends[i]
-			break
+	page_puff_friend = friends_by_id.get("Friend1") as Node3D
 	if not is_instance_valid(page_puff_friend):
 		return
 	page_story = PagePuffStory.new()
 	page_story.name = "PagePuffStory"
-	var stand_at: Vector3 = page_puff_friend.position + Vector3(0, 0, 2.8)
+	# Keep the stand outside the nearby Storykeeper lesson's 10.5 m prompt
+	# radius; otherwise its instruction can take the voice channel back while
+	# Page Puff is still speaking. Page Puff remains on the stand's right shoulder.
+	var stand_at: Vector3 = page_puff_friend.position + Vector3(-4.5, 0, 2.8)
 	stand_at.y = _ground_at(stand_at.x, stand_at.z)
 	page_story.position = stand_at
-	var spawn := AdventureContent.vec(definition.get("spawn", [0.0, 0.0, 0.0]))
-	page_story.rotation.y = atan2(spawn.x - stand_at.x, spawn.z - stand_at.z)
+	# Face due south, down the broad approach from the Words arrival. Facing the
+	# far spawn point would turn Page Puff behind the card board from the walk-up.
+	page_story.rotation.y = 0.0
 	add_child(page_story)
 	var found := ""
 	for page_id: String in [PagePuffStory.MOSSY, PagePuffStory.STARRY]:
@@ -891,17 +893,18 @@ func _add_page_story() -> void:
 
 ## Page Puff's choice is remembered as exactly one Story page. The unchosen
 ## ending has no target any more, so a later retell cannot rewrite the choice.
-func _on_page_story_chosen(page_id: String, first_time: bool) -> void:
+func _on_page_story_chosen(page_id: String) -> void:
 	if page_id != PagePuffStory.MOSSY and page_id != PagePuffStory.STARRY:
 		return
-	if first_time:
-		checkpoint.story_pages[page_id] = true
-		checkpoint.story[page_id] = true
-		checkpoint.write()
-		if is_instance_valid(page_puff_friend) and page_puff_friend.has_method("react"):
-			page_puff_friend.react("excited", 4.0)
-		if is_instance_valid(honey):
-			honey.perform("curious", 3.2)
+	# `_choose` emits once and then makes both targets inert, so this is the
+	# only writer. The save and the narrative flag move together.
+	checkpoint.story_pages[page_id] = true
+	checkpoint.story[page_id] = true
+	checkpoint.write()
+	if is_instance_valid(page_puff_friend) and page_puff_friend.has_method("react"):
+		page_puff_friend.react("excited", 4.0)
+	if is_instance_valid(honey):
+		honey.perform("curious", 3.2)
 	narrated.emit(PagePuffStory.LINES[page_id])
 
 
@@ -919,6 +922,7 @@ func _add_friends() -> void:
 		RenderStyle.blob_shadow(friend, 0.72, 0.24)
 		_keep_out(friend)
 		friends.append(friend)
+		friends_by_id[str(spec.get("id", ""))] = friend
 		friend_hops.append(0.0)
 
 

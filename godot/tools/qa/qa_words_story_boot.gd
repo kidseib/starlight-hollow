@@ -23,4 +23,6 @@ func _scenario() -> void:
 	game.hud._render_codex()
 	var pages_label := game.hud.codex_content.get_child(2) as Label
 	_check(pages_label != null and pages_label.text == "Story pages   1", "A separate OS process shows one Story page in the Codex")
+	var ending_label := game.hud.codex_content.get_child(3) as Label
+	_check(ending_label != null and ending_label.text == "Page Puff's ending   The Daring Ending", "A separate OS process names the daring ending in the Codex")
 	game.hud._close_codex()

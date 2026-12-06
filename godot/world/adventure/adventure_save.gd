@@ -135,6 +135,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 			story_pages[page_id] = true
 		if story_pages.has(page_id):
 			story[page_id] = true
+	_normalize_grove_ending()
 	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
 	for id: String in saved_stars:
 		if berry_requirements_met(id):
@@ -340,6 +341,26 @@ static func _known_ids(items: Variant, allowed: Variant) -> Dictionary:
 			if id is String and allowed.has(id):
 				result[id] = true
 	return result
+
+
+## Page Puff's two endings are mutually exclusive. A hand-edited or interrupted
+## save could contain both known ids; keep the narrative flag's ending when it
+## names one, otherwise MOSSY, and remove the other from both ledgers. Normal
+## play already writes only one, so this is a repair path, not a second owner.
+func _normalize_grove_ending() -> void:
+	var has_mossy := story_pages.has(STORY_PAGE_GROVE_MOSSY)
+	var has_starry := story_pages.has(STORY_PAGE_GROVE_STARRY)
+	if not has_mossy and not has_starry:
+		return
+	var keep := STORY_PAGE_GROVE_MOSSY
+	if story.has(STORY_PAGE_GROVE_STARRY) and not story.has(STORY_PAGE_GROVE_MOSSY):
+		keep = STORY_PAGE_GROVE_STARRY
+	story_pages.erase(STORY_PAGE_GROVE_MOSSY)
+	story_pages.erase(STORY_PAGE_GROVE_STARRY)
+	story.erase(STORY_PAGE_GROVE_MOSSY)
+	story.erase(STORY_PAGE_GROVE_STARRY)
+	story_pages[keep] = true
+	story[keep] = true
 
 
 func garden_full() -> bool:

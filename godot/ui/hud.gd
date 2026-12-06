@@ -705,6 +705,9 @@ func _render_treasures() -> void:
 	codex_content.add_child(_label("Treasures   %d / %d" % [found, total], 22, Color("#ffd27a")))
 	codex_content.add_child(_label("Shelf keepsakes   %d / %d" % [int(ledger.get("shelf", 0)), int(ledger.get("shelf_total", 0))], 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Story pages   %d" % (save.pages.size() + save.story_pages.size()), 19, Color("#fff8ea")))
+	if save.story_pages.has(AdventureSave.STORY_PAGE_GROVE_MOSSY) or save.story_pages.has(AdventureSave.STORY_PAGE_GROVE_STARRY):
+		var ending := "The Sleepy Ending" if save.story_pages.has(AdventureSave.STORY_PAGE_GROVE_MOSSY) else "The Daring Ending"
+		codex_content.add_child(_label("Page Puff's ending   " + ending, 17, Color("#ffd9a1")))
 	codex_content.add_child(_label("Sparkles   %d" % save.sparkles(), 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Wishes   %d" % save.wishes, 19, Color("#fff8ea")))
 	if total > found:

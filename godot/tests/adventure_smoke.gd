@@ -100,6 +100,19 @@ func _run() -> void:
 	hostile_file.close()
 	var hostile := AdventureSave.new(game.catalog, hostile_base)
 	_check(hostile.story.has("honey-nest") and hostile.story_pages.has("honey-nest") and hostile.story_pages.has("wick-bench") and hostile.story_pages.has("grove-story-mossy") and hostile.story_pages.size() == 3, "An edited save keeps the known pages but cannot invent a story page")
+	# The two Grove endings are mutually exclusive. A hand-edited save with both
+	# known ids must normalise to one page, not make the Codex count two endings.
+	var both_base := "%s-both" % base
+	var both_file := FileAccess.open("%s-0.json" % both_base, FileAccess.WRITE)
+	both_file.store_string(JSON.stringify({
+		"version": 1, "revision": 1,
+		"story": ["grove-story-mossy", "grove-story-starry"],
+		"story_pages": ["grove-story-mossy", "grove-story-starry"],
+	}))
+	both_file.close()
+	var both := AdventureSave.new(game.catalog, both_base)
+	_check(both.story_pages.size() == 1 and both.story_pages.has("grove-story-mossy") and both.story.has("grove-story-mossy"), "A save with both Grove endings normalises to exactly one page")
+	DirAccess.remove_absolute("%s-0.json" % both_base)
 	var legacy_base := "%s-legacy" % base
 	var legacy_file := FileAccess.open("%s-0.json" % legacy_base, FileAccess.WRITE)
 	legacy_file.store_string(JSON.stringify({"version": 1, "revision": 1, "story": ["honey-nest"]}))

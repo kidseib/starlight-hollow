@@ -530,6 +530,7 @@ func _run() -> void:
 			_check(story != null and story.cards.size() == 2 and story.targets.size() == 2, "Two picture endings are offered")
 			var mossy_line: Array = PagePuffStory.LINES[PagePuffStory.MOSSY]
 			var starry_line: Array = PagePuffStory.LINES[PagePuffStory.STARRY]
+			var mossy_clip := game.catalog.clip(str(mossy_line[0])) as AudioStream
 			_check(mossy_line.size() == 2 and game.catalog.clip(str(mossy_line[0])) != null, "The sleepy ending has a shipped recording")
 			_check(starry_line.size() == 2 and game.catalog.clip(str(starry_line[0])) != null, "The daring ending has a shipped recording")
 			_check(str(mossy_line[1]) == "Ooh, a sleepy ending! The moth gets the pillow. Obviously.", "The sleepy caption is exact")
@@ -548,9 +549,14 @@ func _run() -> void:
 			explorer.aim.look_at(mossy_target.global_position, Vector3.UP)
 			explorer.aim.force_raycast_update()
 			_check(explorer.aim.get_collider() == mossy_target, "The sleepy ending is visible from the ordinary approach")
+			var stand_sweep := Transform3D(Basis(), story.global_position + Vector3(0, 0.5, 1.25))
+			_check(explorer.test_move(stand_sweep, Vector3(0, 0, -2.5)), "The story stand is solid furniture at the approach")
 			mossy_target.zap()
+			_check(game.voice.stream == mossy_clip and game.hud.caption.text == str(mossy_line[1]), "Picking the sleepy ending plays the exact sleepy line and caption")
 			await _frames(4)
 			_check(story.chosen_id == PagePuffStory.MOSSY, "Picking the sleepy card remembers the sleepy ending")
+			_check(game.voice.stream == mossy_clip and game.hud.caption.text == str(mossy_line[1]), "The sleepy line stays on the channel after the nearby lesson tick")
+			_check(game.island.nearest_lesson(story.global_position) == null, "The stand sits outside every lesson prompt radius")
 			_check(game.progress.story_pages.has(PagePuffStory.MOSSY) and game.progress.story_pages.size() == story_pages_before + 1, "The choice earns exactly one Story page")
 			_check(game.progress.story.has(PagePuffStory.MOSSY), "The choice records its character story flag")
 			_check(not game.progress.story_pages.has(PagePuffStory.STARRY), "The unpicked ending is not recorded as a page")
@@ -584,6 +590,8 @@ func _run() -> void:
 			var pages_label := game.hud.codex_content.get_child(2) as Label
 			var pages_total: int = game.progress.pages.size() + game.progress.story_pages.size()
 			_check(pages_label != null and pages_label.text == "Story pages   %d" % pages_total, "The Codex shows the new Story page in its existing total")
+			var ending_label := game.hud.codex_content.get_child(3) as Label
+			_check(ending_label != null and ending_label.text == "Page Puff's ending   The Sleepy Ending", "The Codex names Page Puff's chosen ending")
 			game.hud._close_codex()
 			game._travel("meadow")
 			await _frames(8)

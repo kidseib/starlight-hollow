@@ -75,10 +75,10 @@ func _scenario() -> void:
 	await _frames(2)
 	_check(story.chosen_id == PagePuffStory.STARRY and game.progress.story_pages.size() == chosen_pages, "The unpicked ending cannot rewrite the remembered choice")
 	await _wait_for_caption_clear()
-	var chosen_spot: Vector3 = story.global_position + story.global_transform.basis.z * 3.6
+	var chosen_spot: Vector3 = story.global_position + story.global_transform.basis.z * 2.9
 	explorer.global_position = Vector3(chosen_spot.x, game.island._ground_at(chosen_spot.x, chosen_spot.z) + 0.08, chosen_spot.z)
 	explorer.camera.make_current()
-	_aim_at(story.global_position + Vector3(0, 1.25, 0))
+	_aim_at(story.global_position + Vector3(0, 0.9, 0))
 	await _frames(4)
 	var chosen_hud_was: bool = game.hud.visible
 	game.hud.visible = false
@@ -152,7 +152,7 @@ func _check_separate_process() -> void:
 			print("OS_BOOT: ", rendered)
 			text += rendered + "\n"
 	_check(code == 0, "A separate OS process boots the remembered ending (exit %d)" % code)
-	_check(text.contains("QA qa_words_story_boot: 8 check(s), 0 failure(s)"), "A separate OS process reports all eight ending checks green")
+	_check(text.contains("QA qa_words_story_boot: 9 check(s), 0 failure(s)"), "A separate OS process reports all nine ending checks green")
 
 
 ## Measure the stand in its earned state: hiding only the whole prop keeps Page

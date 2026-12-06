@@ -7,11 +7,11 @@ extends Node3D
 ## good, and can be retold but never re-chosen. It is scenery and a character
 ## beat, not a landmark, lesson or treasure.
 
-signal chosen(page_id: String, first_time: bool)
+signal chosen(page_id: String)
 signal retold(line: Array)
 
-const MOSSY := "grove-story-mossy"
-const STARRY := "grove-story-starry"
+const MOSSY := AdventureSave.STORY_PAGE_GROVE_MOSSY
+const STARRY := AdventureSave.STORY_PAGE_GROVE_STARRY
 const LINES := {
 	MOSSY: ["story-page-mossy", "Ooh, a sleepy ending! The moth gets the pillow. Obviously."],
 	STARRY: ["story-page-starry", "A daring ending! The kite gets the moon. Obviously."],
@@ -258,7 +258,7 @@ func _choose(id: String) -> void:
 		return
 	chosen_id = id
 	_refresh()
-	chosen.emit(id, true)
+	chosen.emit(id)
 
 
 func _retell() -> void:
