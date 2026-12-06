@@ -152,8 +152,8 @@ func _ready() -> void:
 	# material sharing (rather than repainting) keeps authored rim lighting and
 	# foliage colour identical; only the Cove is gated while this is proven.
 	if id == "cove" and stage_art != null:
-		var batch: Dictionary = StaticBatch.merge_children(stage_art, false)
-		if int(batch.groups) > 0:
+		var batch: Dictionary = StaticBatch.merge_children(stage_art)
+		if OS.is_debug_build() and int(batch.groups) > 0:
 			print("CoveStaticBatch: %d group(s), %d source mesh(es) -> %d draw(s)" % [int(batch.groups), int(batch.sources), int(batch.nodes)])
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
@@ -169,13 +169,13 @@ func _ready() -> void:
 	# root keeps the hop and expression while collapsing its authored pieces.
 	if id == "cove":
 		for friend in friends:
-			StaticBatch.merge_group(friend, false, [], false)
+			StaticBatch.merge_group(friend)
 	_add_curios()
 	if id == "cove":
 		# Curios are collected as a whole prop with a scale tween; none of their
 		# child pieces is animated separately.
 		for item in curios:
-			StaticBatch.merge_group(item.model, false, [], false)
+			StaticBatch.merge_group(item.model)
 	for spec: Dictionary in definition.secrets:
 		if checkpoint.discoveries.has(spec.id):
 			continue
@@ -269,7 +269,7 @@ func _batch_cove_actor_static() -> void:
 	# whole node, but the pieces inside each one never move relative to it.
 	if is_instance_valid(beachcomber):
 		for part: Node3D in [beachcomber.body, beachcomber.crab, beachcomber.head, beachcomber.hat, beachcomber.claw]:
-			StaticBatch.merge_group(part, true, [], false)
+			StaticBatch.merge_group(part, true)
 	# Booth bases are static wood and stone. Answer cards, the pulsing beacon,
 	# marker pips and loose lesson stones stay separate because the lesson
 	# animates each of those individually.
@@ -277,7 +277,7 @@ func _batch_cove_actor_static() -> void:
 		var moving: Array = [lesson.beacon]
 		moving.append_array(lesson.markers)
 		moving.append_array(lesson.step_pads)
-		StaticBatch.merge_group(lesson, true, moving, false)
+		StaticBatch.merge_group(lesson, true, moving)
 
 
 func _add_island_hour() -> void:

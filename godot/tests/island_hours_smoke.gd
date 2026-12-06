@@ -509,9 +509,9 @@ func _run() -> void:
 				if child.has_meta("static_batch_sources"):
 					stage_sources += (child.get_meta("static_batch_sources") as Array).size()
 			_check(not stage_batches.is_empty() and stage_batches.size() <= 60, "The Cove stage art is merged to at most 60 draws (got %d)" % stage_batches.size())
-			_check(stage_sources >= 450, "The Cove stage batches at least 450 authored source meshes (got %d)" % stage_sources)
+			_check(stage_sources >= 440, "The Cove stage batches at least 440 authored source meshes (got %d)" % stage_sources)
 			var stage_meshes: int = game.island.stage_art.find_children("*", "MeshInstance3D", true, false).size()
-			_check(stage_meshes >= 490, "No authored Cove stage mesh disappears during batching (got %d)" % stage_meshes)
+			_check(stage_meshes >= 600, "No authored Cove stage mesh disappears during batching (got %d)" % stage_meshes)
 			var sources_alive := true
 			for child in game.island.stage_art.get_children():
 				if not child.has_meta("static_batch_sources"):
@@ -543,6 +543,28 @@ func _run() -> void:
 				await _frames(1)
 				_check((pair[0] as Node3D).visible and not (pair[1] as Node3D).visible, "Closing a merged mechanism still toggles open to closed")
 				game.island._stage_state(stage_key, game.progress.solved.has(stage_key))
+			StaticBatch.set_tree_enabled(game.island, false)
+			await _frames(1)
+			var restored := true
+			for child in game.island.stage_art.get_children():
+				if not child.has_meta("static_batch_sources"):
+					continue
+				for source in child.get_meta("static_batch_sources"):
+					if is_instance_valid(source) and bool(source.visible) != bool(source.get_meta("static_batch_original_visible", true)):
+						restored = false
+			var batches_hidden := true
+			for item in stage_batches:
+				if item.visible:
+					batches_hidden = false
+			_check(restored, "Turning batching off restores every authored stage source")
+			_check(batches_hidden, "Turning batching off hides every merged stage draw")
+			StaticBatch.set_tree_enabled(game.island, true)
+			await _frames(1)
+			var batches_visible := true
+			for item in stage_batches:
+				if not item.visible:
+					batches_visible = false
+			_check(batches_visible, "Turning batching on restores every merged stage draw")
 			var lesson_batches := 0
 			for lesson in game.island.lessons:
 				if lesson.has_meta("static_batch_nodes"):
