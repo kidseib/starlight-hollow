@@ -1,4 +1,4 @@
-# Iteration 81 — the packaged build runs, and the HUD-visible Cove win is measured
+# Iteration 81 — the packaged build runs, and the persistent-HUD-visible Cove win is measured
 
 **Date:** 6 December 2026
 **Branch:** `godot-development`
@@ -39,7 +39,7 @@ play, travels to Pebblecount Cove, applies low tide, stages the same
 stops the remaining actors/lessons in both states (matching the native still
 staging), then samples authored and merged batching in the same packaged world.
 It writes `cove_packaged.json` and two viewport stills with the HUD left
-visible. The HUD-visible packaged condition is therefore separate from the
+visible. The persistent-HUD-visible packaged condition is therefore separate from the
 hidden-HUD native 690 → 408 sample; 620 is its own authored baseline.
 
 `cove_packaged.ps1` launches the exported EXE with a throwaway `--data-root`,
@@ -47,7 +47,7 @@ records the process peak working set while it runs, and pixel-compares the two
 stills. `smoke.ps1` continues to verify the ordinary packaged benchmark and
 version.
 
-## Packaged evidence — 1920×1010, HUD visible
+## Packaged evidence — 1920×1010, persistent HUD visible
 
 Build: `godot/build/windows/StarlightHollow.exe`, **212,008,448 bytes**,
 `BUILD.txt` says `godot-alpha.11.3`; the same EXE passed the ordinary packaged
@@ -58,8 +58,8 @@ renderer condition.
 
 | State | Draw calls (mean) | Draw max | Frame mean |
 |---|---:|---:|---:|
-| Authored, HUD visible | **620.0** | **620** | 6.20 ms |
-| Merged, HUD visible | **350.0** | **350** | 5.83 ms |
+| Authored, persistent HUD | **620.0** | **620** | 6.20 ms |
+| Merged, persistent HUD | **350.0** | **350** | 5.83 ms |
 | **Saved** | **270.0 (43.5%)** | | |
 
 Peak process working set: **728.5 MiB** (763,867,136 bytes). Video memory:
@@ -89,9 +89,9 @@ by more than 30/765, maximum 291; the thresholded bounding box is
 silhouette, HUD element or material. The wrapper fails above 0.5% differing
 pixels, a localized difference above 500/765, or a thresholded bbox outside the
 bottom 55–80% band. This is a
-packaged, HUD-visible result; it does not replace the hidden-HUD editor sample
+packaged, persistent-HUD-visible result; it does not replace the hidden-HUD editor sample
 (690.0 → 408.0) as the same-condition historical comparison, because the
-HUD-visible package has its own scene baseline.
+persistent-HUD-visible package has its own scene baseline.
 
 ## Verification
 
@@ -99,7 +99,7 @@ HUD-visible package has its own scene baseline.
 |---|---|---|
 | Windows export | **PASS — 212,008,448-byte EXE, staging/wait fix** | `godot/build/windows/`, `build/qa/w13-final-export4.log` |
 | Packaged benchmark smoke | **PASS — 959 frames, 119.8 fps mean, version matched** | `build/qa/w13-final-smoke2.log` |
-| Packaged HUD-visible Cove comparison | **PASS — 620 → 350, saved 270 (43.5%), 1920×1010, HUD visible** | `godot/build/qa/w13-packaged-final/` |
+| Packaged persistent-HUD Cove comparison | **PASS — 620 → 350, saved 270 (43.5%), 1920×1010, persistent HUD visible** | `godot/build/qa/w13-packaged-final/` |
 | Peak memory | **728.5 MiB process peak working set** | `cove_packaged.json` |
 | Full headless suite | **PASS — 32 scripts, 0 failures** | `godot/build/qa/w13-final-gate2/`, `build/qa/w13-final-gate2.log` |
 | Island hours | **PASS — 232 checks, 0 failures** | `godot/build/qa/w13-final-gate2/island_hours.log` |
@@ -108,11 +108,11 @@ HUD-visible package has its own scene baseline.
 
 ## What remains
 
-- W-13 is still **partial**: this proves a packaged HUD-visible Cove sample and
+- W-13 is still **partial**: this proves a packaged persistent-HUD-visible Cove sample and
   records its memory, but there is no agreed memory ceiling and no next-busiest
   scene (Lantern Hollow/Falls) sample yet.
 - The hidden-HUD editor sample remains the historical same-condition
-  comparison; the packaged HUD-visible sample is a separate condition.
+  comparison; the packaged persistent-HUD-visible sample is a separate condition.
 - Human visual review, controller/touch, child play and real hardware playtest
   remain open evidence gaps.
 - No new alpha tag was created.
