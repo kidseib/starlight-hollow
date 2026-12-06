@@ -324,6 +324,11 @@ func _capture(name: String) -> void:
 			if FileAccess.file_exists(png):
 				return
 	await create_timer(0.5).timeout
+	# The grab wait gives a background window time to lose focus, and focus-out
+	# pauses the game and stows the held tool. Put the same child back in control
+	# before the pixels are read, otherwise every still photographs a paused
+	# world with no first-person model.
+	_ensure_playing()
 	for i in 3:
 		await RenderingServer.frame_post_draw
 	var result := root.get_texture().get_image().save_png(png)

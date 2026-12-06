@@ -139,10 +139,15 @@ func _ready() -> void:
 	hud.effects_changed = func(volume: float) -> void: sound.bus_volume = volume
 	explorer.zap_fired.connect(func() -> void:
 		sound.effect("zap")
+		if is_instance_valid(explorer.current_target):
+			sound.effect("zap_hit")
 		hud.hit_flash = 1.0
 	)
 	explorer.jumped.connect(func() -> void: sound.effect("jump"))
-	explorer.landed.connect(func() -> void: sound.effect("land"))
+	explorer.landed.connect(func() -> void:
+		sound.effect("land")
+		_landing_dust()
+	)
 	explorer.pause_requested.connect(_pause)
 	explorer.narration_requested.connect(_replay)
 	explorer.codex_requested.connect(func() -> void: hud.toggle_codex())
@@ -552,6 +557,38 @@ func _complete_lesson(lesson: LessonStation) -> void:
 	_refresh_status()
 
 
+## A short puff at the feet gives a jump weight without a visible body. Calm
+## mode skips it entirely; the landing dip and the sound still carry the beat.
+func _landing_dust() -> void:
+	if explorer.reduced_motion or not explorer.is_on_floor():
+		return
+	var puff := CPUParticles3D.new()
+	puff.name = "LandingDust"
+	puff.amount = 9
+	puff.lifetime = 0.5
+	puff.one_shot = true
+	puff.explosiveness = 0.9
+	puff.local_coords = false
+	puff.direction = Vector3.UP
+	puff.spread = 72.0
+	puff.initial_velocity_min = 0.35
+	puff.initial_velocity_max = 1.05
+	puff.gravity = Vector3(0, -2.4, 0)
+	puff.scale_amount_min = 0.35
+	puff.scale_amount_max = 0.75
+	var mote := SphereMesh.new()
+	mote.radius = 0.035
+	mote.height = 0.07
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#d9c9a3"), 0.0)
+	puff.mesh = mote
+	add_child(puff)
+	puff.global_position = explorer.global_position + Vector3.UP * 0.06
+	puff.emitting = true
+	puff.finished.connect(puff.queue_free)
+
+
 func _celebrate(at: Node3D, play_win := true) -> void:
 	cheer = 1.65
 	if play_win:
@@ -590,7 +627,7 @@ func _physics_process(delta: float) -> void:
 	island.tick(delta, explorer)
 	if island.id == "meadow" and is_instance_valid(opening):
 		opening.tick(delta)
-	sound.tick(delta, voice.playing and not voice.stream_paused, explorer.velocity.length() > 2 and explorer.is_on_floor())
+	sound.tick(delta, voice.playing and not voice.stream_paused, explorer.velocity.length() > 2 and explorer.is_on_floor(), explorer.velocity.length())
 	_update_opening()
 	if explorer.velocity.length() > 1.2 or voice.playing:
 		idle_guide = 0
@@ -1217,9 +1254,14 @@ func _update_prompt() -> void:
 			message = island.regional_ending.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
+		if message.is_empty() and island.id == "meadow" and is_instance_valid(station):
+			if station.solved and explorer.position.distance_to(station.position) < 7.0:
+				message = "↻  Zap the sign to play again"
 		if message.is_empty():
 			var nearest := island.nearest_lesson(explorer.position)
-			if nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
+			if nearest and nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
+				message = "↻  Zap the sign to play again"
+			elif nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
 				message = "✦  Zap a sign"
 	hud.set_prompt(message)
 

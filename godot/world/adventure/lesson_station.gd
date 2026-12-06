@@ -32,9 +32,17 @@ var wait := 0.0
 var watching := false
 var feedback := 0.0
 var sign_icon: Sprite3D
+var practice_ring: MeshInstance3D
+var solve_player: AudioStreamPlayer3D
 var center_target: ZapTarget
 var page := 0
 var round_ask: Array = []
+## The authored row, kept so a solved station can be replayed with a fresh
+## layout without changing the question or ever paying a second reward.
+var base_choices: Array = []
+var visit_seed := 0
+var practice := false
+var practice_rounds := 0
 var choices: Array
 var answers: Array
 var section := 0
@@ -64,18 +72,20 @@ var step_latch := -1
 var chime: AudioStreamPlayer3D
 
 
-func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0) -> void:
+func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0, seed_override := 0) -> void:
 	definition = data
 	catalog = content
 	accent = color
 	solved = finished
 	page = saved_page
-	choices = definition.choices
-	answers = definition.answers
+	base_choices = definition.choices.duplicate(true)
+	visit_seed = seed_override if seed_override != 0 else (Time.get_ticks_usec() ^ hash(definition.id))
+	choices = PuzzleVariety.remix(definition, base_choices, visit_seed)
+	answers = definition.answers.duplicate()
 	physical = str(data.get("physical", ""))
 	moving = bool(data.get("moving", false))
 	if definition.kind == "pages":
-		choices = definition.rounds[page].choices
+		choices = PuzzleVariety.remix(definition, definition.rounds[page].choices, visit_seed + page * 131, page)
 		answers = [definition.rounds[page].answer]
 	position = AdventureContent.vec(data.at)
 	rotation.y = data.yaw
@@ -91,17 +101,29 @@ func _ready() -> void:
 	idle_surface = cream
 	bright_surface = Scenery.material(Color("#ffd36e"), 0.8)
 	dim_surface = Scenery.material(Color("#c9bda8"))
+	solve_player = AudioStreamPlayer3D.new()
+	solve_player.name = "SolveChime"
+	solve_player.unit_size = 8.0
+	add_child(solve_player)
 	Scenery.column(self, 2.48, 0.22, Vector3(0, 0.09, 0), ink)
 	Scenery.column(self, 2.31, 0.1, Vector3(0, 0.23, 0), stone)
 	Scenery.ring(self, 2.25, 0.08, Vector3(0, 0.28, 0), wood)
-	center_target = ZapTarget.new(Vector3(1.65, 1.6, 0.8))
+	# The board sits above the answer row and has its own compact hitbox. The
+	# old 1.6 m-tall box overlapped the middle card, so a child aiming at the
+	# board could hit the card instead and never start the replay.
+	center_target = ZapTarget.new(Vector3(1.45, 0.92, 0.58))
 	add_child(center_target)
-	center_target.position = Vector3(0, 3.24, 0)
-	center_target.zapped.connect(replay)
+	center_target.position = Vector3(0, 3.30, 0)
+	center_target.zapped.connect(_on_sign)
 	var center_card := FaceCamera.new()
 	center_target.add_child(center_card)
 	Scenery.orb(center_card, 0.79, Vector3.ZERO, ink).scale.z = 0.33
 	sign_icon = Scenery.picture(center_card, catalog.glyph(definition.sign), 1.63, Vector3(0, 0, 0.36), false)
+	# A solved board wears a gold "again" ring. The prompt names the sign; the
+	# ring makes the replay affordance visible before a child can read.
+	practice_ring = Scenery.ring(center_card, 1.02, 0.05, Vector3(0, 0, 0.08), Scenery.material(Color("#ffe6a1"), 0.9))
+	practice_ring.rotation.x = PI * 0.5
+	practice_ring.visible = false
 
 	# The old floating triangle above every station read as litter on the
 	# horizon. A little timber frame with a hanging lantern marks the same
@@ -135,7 +157,7 @@ func _ready() -> void:
 			count = maxi(count, item.choices.size())
 	for i in count:
 		var at := Vector3((i - (count - 1) * 0.5) * 1.62, 2.32, 0.77)
-		var target := ZapTarget.new(Vector3(1.38, 1.36, 1.10))
+		var target := ZapTarget.new(Vector3(1.38, 1.04, 1.10))
 		add_child(target)
 		target.position = at
 		choice_home.append(at)
@@ -391,6 +413,8 @@ func _tick_step(player: Explorer) -> void:
 func _finish_physical() -> void:
 	if is_instance_valid(beacon):
 		beacon.visible = false
+	if is_instance_valid(practice_ring):
+		practice_ring.visible = true
 	for node in item_nodes:
 		if is_instance_valid(node):
 			node.visible = false
@@ -526,7 +550,11 @@ func select(index: int) -> void:
 		wobble.tween_property(tiles[index], "rotation_degrees:z", 5.0, 0.05)
 		wobble.tween_property(tiles[index], "rotation_degrees:z", -5.0, 0.08)
 		wobble.tween_property(tiles[index], "rotation_degrees:z", 0.0, 0.06)
-		feedback = 0.45
+		# A retry is a beat to think, not a race to tap every card. The longer
+		# lock also stops rapid-fire zapping from brute-forcing a row, and the
+		# pictures swap places so the next tap cannot just repeat the last slot.
+		feedback = 0.9
+		_reshuffle_choices()
 		if misses >= help_after and definition.kind != "memory":
 			_narrow()
 			for i in choices.size():
@@ -536,7 +564,8 @@ func select(index: int) -> void:
 	misses = 0
 	_restore_choices()
 	if definition.kind == "pages":
-		var last: bool = page >= definition.rounds.size() - 1
+		# A practice page is one taste of the story, not a second 27-page run.
+		var last: bool = practice or page >= definition.rounds.size() - 1
 		if last:
 			_complete()
 		else:
@@ -566,6 +595,22 @@ func select(index: int) -> void:
 	if not spoken.is_empty():
 		narrated.emit(spoken)
 	feedback = 0.22
+
+
+## A wrong tap remixes the row in place: the cards stay put, but their pictures
+## swap, which breaks positional memorisation without moving a single collider.
+## Memory and rhythm keep their demonstrated order; physical lessons have
+## their own loose-stone layout.
+func _reshuffle_choices() -> void:
+	if physical != "" or definition.kind in ["memory", "rhythm", "pages"]:
+		return
+	if choices.size() < 2:
+		return
+	# Old hint dims belong to the old card order. Clear them before the pictures
+	# move so a dimmed slot can never land on the new correct answer.
+	narrowed.clear()
+	choices = PuzzleVariety.remix(definition, choices, visit_seed + misses * 733 + practice_rounds * 3571)
+	_apply_choices()
 
 
 func _answer_sparkle(at: Node3D) -> void:
@@ -672,6 +717,8 @@ func _restore_choices() -> void:
 func _finish_visuals() -> void:
 	var finished := Scenery.material(Color("#c0ff97"), 0.7)
 	beacon.visible = false
+	if is_instance_valid(practice_ring):
+		practice_ring.visible = true
 	for tile in tiles:
 		tile.material_override = finished
 	for marker in markers:
@@ -681,20 +728,149 @@ func _finish_visuals() -> void:
 
 
 func _complete() -> void:
+	var replay_round := practice
+	practice = false
 	solved = true
+	_solve_chime()
 	if physical.is_empty():
 		_restore_choices()
 		_finish_visuals()
 	else:
 		_finish_physical()
 	narrated.emit(definition.get("success", catalog.lines.praise))
-	completed.emit(self)
+	# Practice is a real round with no purse. The save already records the
+	# first solve, so the runtime must not award a second page, star or berry.
+	if not replay_round:
+		completed.emit(self)
+
+
+## The sign is the replay button. A solved station re-arms with a new answer
+## order and fresh distractors; the question, reward and learned progress stay
+## exactly as they were.
+func _on_sign() -> void:
+	if solved:
+		start_practice()
+	else:
+		replay()
+
+
+func start_practice() -> bool:
+	if not solved or practice:
+		return false
+	practice = true
+	if is_instance_valid(practice_ring):
+		practice_ring.visible = false
+	if is_instance_valid(beacon):
+		beacon.visible = true
+	practice_rounds += 1
+	solved = false
+	prompted = false
+	progress = 0
+	misses = 0
+	feedback = 0.0
+	watching = false
+	round_ask = []
+	page = 0
+	section = 0
+	step_latch = -1
+	if physical.is_empty():
+		_reset_choice_visuals()
+		if definition.kind == "pages":
+			_set_page()
+		else:
+			choices = PuzzleVariety.remix(definition, base_choices, visit_seed + practice_rounds * 3571)
+			answers = definition.answers.duplicate()
+			_apply_choices()
+		_restore_choices()
+	else:
+		_reset_physical()
+	replay()
+	return true
+
+
+func _solve_chime() -> void:
+	if not is_instance_valid(solve_player):
+		return
+	solve_player.stream = _chime_stream()
+	solve_player.play()
+
+
+## A short rising three-note bell. It is generated, so it costs no asset and
+## lands cleanly under the spoken praise on every island.
+func _chime_stream() -> AudioStreamWAV:
+	const RATE := 16000
+	var frames := roundi(0.78 * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	var notes := [523.25, 659.25, 783.99]
+	for frame in frames:
+		var t := float(frame) / RATE
+		var sample := 0.0
+		for n in notes.size():
+			var start := n * 0.15
+			if t < start:
+				continue
+			var local := t - start
+			var envelope := exp(-local * 7.5) * minf(1.0, local * 260.0)
+			sample += (sin(TAU * notes[n] * local) * 0.30 + sin(TAU * notes[n] * 2.0 * local) * 0.10) * envelope
+		bytes.encode_s16(frame * 2, roundi(clampf(sample, -1.0, 1.0) * 19000.0))
+	var clip := AudioStreamWAV.new()
+	clip.format = AudioStreamWAV.FORMAT_16_BITS
+	clip.mix_rate = RATE
+	clip.data = bytes
+	return clip
+
+
+func _apply_choices() -> void:
+	for i in icons.size():
+		var enabled := i < choices.size()
+		icons[i].visible = enabled
+		targets[i].set_deferred("collision_layer", 2 if enabled else 0)
+		if enabled:
+			icons[i].texture = catalog.glyph(int(choices[i].glyph))
+			icons[i].modulate = Color.WHITE
+	_light(-1)
+
+
+func _reset_choice_visuals() -> void:
+	narrowed.clear()
+	for tile in tiles:
+		tile.material_override = idle_surface
+	for icon in icons:
+		icon.modulate = Color.WHITE
+	for marker in markers:
+		marker.material_override = null
+	if is_instance_valid(beacon):
+		beacon.visible = true
+
+
+## Physical lessons hide their loose stones and sockets when solved. Re-show
+## the same authored props rather than rebuilding the station, so practice has
+## no duplicate meshes, targets or collision bodies.
+func _reset_physical() -> void:
+	carrying = -1
+	progress = 0
+	if is_instance_valid(beacon):
+		beacon.visible = true
+	for i in item_nodes.size():
+		var node := item_nodes[i]
+		node.visible = true
+		node.position = item_homes[i]
+		node.scale = Vector3.ONE
+		item_placed[i] = false
+		item_targets[i].set_deferred("collision_layer", 2)
+	for icon in socket_icons:
+		icon.modulate = Color.WHITE
+	for ring in socket_rings:
+		ring.material_override = null
+	for i in step_pads.size():
+		step_pads[i].material_override = step_materials[i]
 
 
 func _set_page() -> void:
 	narrowed.clear()
 	var current: Dictionary = definition.rounds[page]
-	choices = current.choices
+	choices = PuzzleVariety.remix(definition, current.choices, visit_seed + page * 131, page)
 	answers = [current.answer]
 	sign_icon.texture = catalog.glyph(current.sign)
 	for i in icons.size():

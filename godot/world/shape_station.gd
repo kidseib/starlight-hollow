@@ -7,6 +7,8 @@ signal completed
 @export var lesson: ShapeLesson
 var solved := false
 var prompted := false
+## Practice re-arms a solved pad without paying a second page, star or berry.
+var practice := false
 var misses := 0
 var pads: Array[MeshInstance3D] = []
 var pad_nodes: Array[ZapTarget] = []
@@ -15,6 +17,8 @@ var pad_markers: Array[FaceCamera] = []
 var narrowed: Array[int] = []
 var step_latch := -1
 var signpost: ZapTarget
+var practice_ring: MeshInstance3D
+var solve_player: AudioStreamPlayer3D
 var beacon: MeshInstance3D
 var clock := 0.0
 
@@ -84,7 +88,7 @@ func _ready() -> void:
 	signpost = ZapTarget.new(Vector3(1.4, 1.25, 0.7))
 	add_child(signpost)
 	signpost.position = Vector3(0, 2.95, -0.32)
-	signpost.zapped.connect(replay)
+	signpost.zapped.connect(_on_sign)
 	Scenery.box(self, Vector3(0.18, 2.75, 0.19), Vector3(0, 1.65, -0.34), wood)
 	var sign_card := FaceCamera.new()
 	signpost.add_child(sign_card)
@@ -94,6 +98,13 @@ func _ready() -> void:
 	inset.rotation_degrees.x = 90
 	for angle in [-45, 45]:
 		Scenery.box(sign_card, Vector3(0.13, 0.67, 0.07), Vector3(0, 0, 0.27), gold).rotation_degrees.z = angle
+	practice_ring = Scenery.ring(sign_card, 0.80, 0.045, Vector3(0, 0, 0.05), Scenery.material(Color("#ffe6a1"), 0.9))
+	practice_ring.rotation.x = PI * 0.5
+	practice_ring.visible = false
+	solve_player = AudioStreamPlayer3D.new()
+	solve_player.name = "SolveChime"
+	solve_player.unit_size = 8.0
+	add_child(solve_player)
 	var marker := PrismMesh.new()
 	marker.size = Vector3(0.55, 0.45, 0.12)
 	beacon = Scenery.place(self, marker, Vector3(0, 4.05, 0), gold)
@@ -141,6 +152,36 @@ func replay() -> void:
 		narrated.emit(lesson.prompt, lesson.prompt_caption)
 
 
+## The hub's first lesson is the one stop a child meets before any island.
+## It can be replayed from its sign too; the save already holds the solve.
+func _on_sign() -> void:
+	if solved:
+		start_practice()
+	else:
+		replay()
+
+
+func start_practice() -> bool:
+	if not solved:
+		return false
+	practice = true
+	if is_instance_valid(practice_ring):
+		practice_ring.visible = false
+	solved = false
+	prompted = false
+	misses = 0
+	step_latch = -1
+	narrowed.clear()
+	_restore()
+	if is_instance_valid(beacon):
+		beacon.visible = true
+		beacon.material_override = null
+	for marker in pad_markers:
+		marker.visible = true
+	replay()
+	return true
+
+
 func select(index: int) -> void:
 	if solved or index < 0 or index >= lesson.choices.size():
 		return
@@ -155,8 +196,14 @@ func select(index: int) -> void:
 		solved = true
 		beacon.material_override = Scenery.material(Color("#afff9e"), 0.8)
 		glyph.material_override = Scenery.material(lesson.colors[index], 0.85)
+		if is_instance_valid(practice_ring):
+			practice_ring.visible = true
+		if is_instance_valid(solve_player):
+			solve_player.stream = _tone(880.0, 0.45, 0.04)
+			solve_player.play()
 		narrated.emit(lesson.praise, "You did it!")
-		completed.emit()
+		if not practice:
+			completed.emit()
 	else:
 		misses += 1
 		if misses == 1:
@@ -164,6 +211,28 @@ func select(index: int) -> void:
 		else:
 			_narrow(index)
 			narrated.emit(lesson.hint, lesson.hint_caption)
+
+
+## Generated solve bell, so the hub lesson gets the same audio finish as the
+## island rows without shipping another clip.
+func _tone(frequency: float, length_seconds: float, noise_mix: float) -> AudioStreamWAV:
+	const RATE := 16000
+	var frames := roundi(length_seconds * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = frames * 7 + roundi(frequency)
+	for frame in frames:
+		var t := float(frame) / RATE
+		var envelope := exp(-t * 30.0) * minf(1.0, t * 950.0)
+		var tone := sin(TAU * frequency * t)
+		var sound := lerpf(tone, random.randf_range(-1.0, 1.0), noise_mix) * envelope
+		bytes.encode_s16(frame * 2, roundi(sound * 19000.0))
+	var clip := AudioStreamWAV.new()
+	clip.format = AudioStreamWAV.FORMAT_16_BITS
+	clip.mix_rate = RATE
+	clip.data = bytes
+	return clip
 
 
 func _narrow(index: int) -> void:
@@ -185,7 +254,10 @@ func _restore() -> void:
 
 
 func restore_solved(value: bool) -> void:
+	practice = false
 	solved = value
+	if is_instance_valid(practice_ring):
+		practice_ring.visible = solved
 	if solved:
 		beacon.material_override = Scenery.material(Color("#afff9e"), 0.8)
 		var index := lesson.choices.find(lesson.answer)

@@ -6,10 +6,13 @@ const THEME_LENGTH := 19.2
 var music: AudioStreamPlayer
 var ambient: AudioStreamPlayer
 var effects: AudioStreamPlayer
+var steps: AudioStreamPlayer
 var trail_chimes: AudioStreamPlayer
 var clips := {}
 var themes := {}
 var step_time := 0.0
+var step_alt := false
+var step_zone := "grass"
 var bus_volume := 1.0
 var zone := ""
 var ducked := false
@@ -19,14 +22,18 @@ func _ready() -> void:
 	music = AudioStreamPlayer.new()
 	ambient = AudioStreamPlayer.new()
 	effects = AudioStreamPlayer.new()
+	steps = AudioStreamPlayer.new()
 	trail_chimes = AudioStreamPlayer.new()
 	add_child(music)
 	add_child(ambient)
 	add_child(effects)
+	add_child(steps)
 	add_child(trail_chimes)
 	effects.max_polyphony = 4
+	steps.max_polyphony = 3
 	clips = {
-		"zap": _tone([540.0, 890.0], 0.16, 0.15),
+		"zap": _tone([680.0, 1240.0], 0.15, 0.16, 0.12),
+		"zap_hit": _tone([1046.5, 1568.0], 0.14, 0.11, 0.08),
 		"coin": _tone([784.0, 1174.7, 1568.0], 0.34, 0.15),
 		"place": _tone([392.0, 523.25, 659.25], 0.46, 0.16),
 		"rescue": _tone([523.25, 659.25, 880.0], 0.52, 0.15),
@@ -38,6 +45,14 @@ func _ready() -> void:
 		"trail-motif": _tone([523.25, 783.99, 659.25], 1.14, 0.20),
 		"sluice": _tone([293.66, 392.0, 523.25, 587.33], 0.76, 0.19, 0.13),
 		"step": _tone([82.0], 0.12, 0.10, 0.55),
+		"step-grass": _tone([92.0, 74.0], 0.13, 0.12, 0.60),
+		"step-stone": _tone([148.0, 108.0], 0.11, 0.10, 0.46),
+		"step-sand": _tone([66.0], 0.17, 0.09, 0.82),
+		"step-wood": _tone([186.0, 128.0], 0.12, 0.12, 0.55),
+		"step-cave": _tone([58.0, 42.0], 0.18, 0.10, 0.72),
+		"jump": _tone([300.0, 420.0, 610.0], 0.21, 0.16, 0.08),
+		"land": _tone([130.0, 84.0], 0.16, 0.30, 0.62),
+		"tool": _tone([660.0, 940.0], 0.10, 0.18, 0.10),
 		"rustle": _noise(0.32, 0.13),
 		"sneeze": _noise(0.16, 0.22),
 	}
@@ -136,6 +151,7 @@ func _theme_stream(id: String) -> AudioStreamWAV:
 
 func _set_theme(id: String) -> void:
 	zone = id
+	step_zone = "stone" if id in ["peaks", "falls"] else ("sand" if id == "cove" else ("cave" if id == "hollow" else "grass"))
 	music.stream = _theme_stream(id)
 	music.volume_db = -18.0
 	music.play()
@@ -151,7 +167,7 @@ func set_zone(id: String) -> void:
 	_set_theme(id)
 
 
-func tick(delta: float, speech: bool, walking: bool) -> void:
+func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 	ducked = speech
 	if not music.playing:
 		music.play()
@@ -163,12 +179,22 @@ func tick(delta: float, speech: bool, walking: bool) -> void:
 		ambient.play()
 	step_time = maxf(0, step_time - delta)
 	if walking and step_time < 0.01:
-		effect("step")
-		step_time = 0.38
+		step_alt = not step_alt
+		effect("step-" + step_zone)
+		# A longer stride at a run, a shorter shuffle at a walk. The old fixed
+		# 0.38 s cadence sounded identical at every speed.
+		var pace := clampf(2.45 / maxf(speed, 0.8), 0.28, 0.52) if speed > 0.05 else 0.38
+		step_time = pace
 
 
 func effect(key: String) -> void:
 	if not clips.has(key):
+		return
+	if key.begins_with("step"):
+		steps.stream = clips[key]
+		steps.volume_db = linear_to_db(maxf(bus_volume, 0.0001)) - 2.0
+		steps.pitch_scale = 1.06 if step_alt else 0.94
+		steps.play()
 		return
 	var player := trail_chimes if key.begins_with("trail-") else effects
 	player.stream = clips[key]
@@ -193,8 +219,23 @@ func _ambient_stream(id: String) -> AudioStreamWAV:
 		var sample := smooth * (0.32 if cave else 0.22) + low * 0.38
 		if water:
 			sample += sin(TAU * (74.0 + sin(time * 0.7) * 6.0) * time) * 0.08
+			sample += sin(TAU * 41.0 * time + sin(time * 0.9)) * 0.035
 		else:
 			sample += sin(TAU * 196.0 * time) * 0.012
+		if not water and not cave:
+			# Two soft birds far off, never on the beat, so the loop does not
+			# announce itself as a loop.
+			for chirp_at in [1.15, 1.32, 4.42, 4.58]:
+				var dt := time - float(chirp_at)
+				if dt > 0.0 and dt < 0.16:
+					var env := sin(PI * dt / 0.16) * exp(-dt * 8.0)
+					sample += sin(TAU * (1750.0 + dt * 900.0) * dt) * env * 0.045
+		elif cave:
+			# A slow drip answers the cave's low bed without a second emitter.
+			for drip_at in [2.4, 5.8]:
+				var dt := time - float(drip_at)
+				if dt > 0.0 and dt < 0.22:
+					sample += sin(TAU * 1450.0 * dt) * exp(-dt * 24.0) * 0.05
 		var fade := minf(1.0, minf(time / 0.8, (7.0 - time) / 0.8))
 		bytes.encode_s16(i * 2, roundi(clampf(sample * fade, -1.0, 1.0) * 32767.0))
 	var stream := AudioStreamWAV.new()
@@ -254,4 +295,5 @@ func stop() -> void:
 	music.stop()
 	ambient.stop()
 	effects.stop()
+	steps.stop()
 	trail_chimes.stop()

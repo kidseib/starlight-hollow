@@ -389,9 +389,10 @@ func _exercise_library() -> void:
 	while (not lesson.round_ask.is_empty() or lesson.feedback > 0.0) and limit > 0:
 		limit -= 1
 		await physics_frame
-	var first: Dictionary = lesson.definition.rounds[0]
-	for i in first.choices.size():
-		if first.choices[i].key == first.answer:
+	# The station remixes page order on every visit, so the live row (not the
+	# authored dictionary order) is what the child sees and what the ray hits.
+	for i in lesson.choices.size():
+		if lesson.choices[i].key == lesson.answers[0]:
 			await _zap(lesson.targets[i].global_position)
 			break
 	_check(lesson.definition.rounds.size() == 27 and lesson.page == 1, "Library changes art, answers and narration between pages")

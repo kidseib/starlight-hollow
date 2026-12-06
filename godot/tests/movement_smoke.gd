@@ -24,6 +24,8 @@ func _run() -> void:
         explorer.velocity = Vector3.ZERO
         await _frames(45)
         _check(explorer.is_on_floor(), "Explorer starts on the meadow floor")
+        _check(explorer.blaster.visible and explorer.blaster.is_visible_in_tree(), "The Starbolt model is visible on boot")
+        _check(explorer.blaster.find_children("*", "MeshInstance3D", true, false).size() >= 8, "The Starbolt ships its full model")
 
         Input.action_press("forward")
         await _frames(40)
@@ -76,6 +78,11 @@ func _run() -> void:
         _check(explorer.using_whisk and explorer.whisk.visible, "Tool switch shows the Leafwhisk")
         explorer._switch_tool()
         _check(not explorer.using_whisk and not explorer.whisk.visible, "Tool switch returns to the Starbolt")
+        _check(explorer.blaster.visible and explorer.blaster.is_visible_in_tree(), "Tool switch restores the Starbolt model")
+        explorer.set_active(false)
+        _check(not explorer.blaster.visible, "Pausing stows the Starbolt")
+        explorer.set_active(true)
+        _check(explorer.blaster.visible, "Resuming shows the Starbolt again")
 
         explorer._switch_tool()
         explorer.reduced_motion = true

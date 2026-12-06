@@ -4,6 +4,7 @@ const MEADOW := preload("res://world/meadow.tscn")
 
 var errors := 0
 var game: Node3D
+var completions := 0
 var base := "user://lesson-retry-smoke-%d" % Time.get_ticks_usec()
 
 
@@ -45,6 +46,24 @@ func _run() -> void:
 	for target in station.pad_nodes:
 		_check(target.collision_layer == 2, "Every choice is solid after the round")
 
+	# The solved sign is a replay button. Practice re-arms the stones, speaks a
+	# fresh round, and must not emit a second completion (no duplicate page,
+	# star or berry).
+	station.completed.connect(_count_completion)
+	var rearmed := station.start_practice()
+	await _frames(2)
+	_check(rearmed and station.practice and not station.solved, "The solved sign starts a practice round")
+	_check(station.practice_ring.visible == false, "Practice hides the gold replay ring")
+	_check(station.narrowed.is_empty(), "Practice clears every old hint")
+	_check(station.beacon.visible and station.practice_ring != null, "Practice shows the beacon again")
+	for target in station.pad_nodes:
+		_check(target.collision_layer == 2, "Every stone is zappable again in practice")
+	station.select(right)
+	await _frames(2)
+	_check(station.solved, "Practice reaches its own solved state")
+	_check(completions == 0, "Practice pays no second completion")
+	_check(station.practice_ring.visible, "The replay ring returns after practice")
+
 	game.voice.stop()
 	game.sound.stop()
 	for slot in 2:
@@ -53,6 +72,10 @@ func _run() -> void:
 	await process_frame
 	print("Lesson retry smoke: %d failure(s)" % errors)
 	quit(1 if errors else 0)
+
+
+func _count_completion() -> void:
+	completions += 1
 
 
 func _frames(count: int) -> void:

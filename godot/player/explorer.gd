@@ -45,6 +45,12 @@ var jump_hold := false
 var jump_finger := -1
 var whisk_swing := 0.0
 var whisk_particles: CPUParticles3D
+var muzzle: Node3D
+var muzzle_glow: MeshInstance3D
+var blaster_home := Vector3(0.42, -0.36, -0.92)
+var blaster_rest_yaw := -0.279
+var look_sway := Vector2.ZERO
+var fov_kick := 0.0
 const WALK_SPEED := 5.4
 const GROUND_ACCEL := 52.0
 const AIR_ACCEL := 28.0
@@ -87,11 +93,36 @@ func _ready() -> void:
 	whisk_particles.emitting = false
 	whisk.add_child(whisk_particles)
 	whisk_particles.position = Vector3(0, 0, -0.55)
+	# The Starbolt model used to be hidden at boot and never shown, so every zap
+	# came out of empty air. Keep the authored model on screen for the whole run
+	# and dress its muzzle with an unshaded spark that reads on every island.
+	blaster_home = blaster.position
+	blaster_rest_yaw = blaster.rotation.y
+	for part: Node in blaster.find_children("*", "MeshInstance3D", true, false):
+		var mesh := part as MeshInstance3D
+		if mesh != null:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	muzzle = Node3D.new()
+	muzzle.name = "Muzzle"
+	blaster.add_child(muzzle)
+	# Sit the spark just past the muzzle ring (z -0.60) so it reads as a live
+	# emitter instead of hiding inside the model's mouth.
+	muzzle.position = Vector3(0, 0.005, -0.71)
+	muzzle_glow = Scenery.orb(muzzle, 0.072, Vector3.ZERO, Scenery.material(Color("#ffe6a1"), 2.4))
+	muzzle_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	muzzle_glow.scale = Vector3.ONE * 0.72
+	# The authored body is cream, which can disappear against sunlit grass. A
+	# thin aqua emitter ring at the muzzle gives the held tool a readable
+	# silhouette without repainting the model.
+	var muzzle_ring := Scenery.ring(blaster, 0.118, 0.026, Vector3(0, 0.005, -0.655), Scenery.material(Color("#7dfff0"), 1.8))
+	muzzle_ring.name = "MuzzleRing"
+	muzzle_ring.rotation.x = PI * 0.5
+	muzzle_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func set_active(value: bool) -> void:
 	active = value
-	blaster.visible = false
+	blaster.visible = value and not using_whisk
 	whisk.visible = value and using_whisk
 	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode and not force_visible else Input.MOUSE_MODE_VISIBLE
@@ -240,11 +271,25 @@ func _physics_process(delta: float) -> void:
 		current_target = target
 		target_changed.emit(target)
 	recoil = move_toward(recoil, 0.0, delta * 5.4)
-	blaster.position.z = -0.89 + recoil * (0.0 if reduced_motion else 0.13)
+	look_sway = look_sway.lerp(Vector2.ZERO, 1.0 - exp(-delta * 13.0))
+	var stride := clampf(velocity.length() / WALK_SPEED, 0.0, 1.0)
+	var breathe := 0.0 if reduced_motion else sin(Time.get_ticks_msec() * 0.0016) * 0.0022
+	var step_bob := 0.0 if reduced_motion else sin(head_bob) * 0.006 * stride
+	blaster.position = blaster_home + Vector3(-look_sway.x * 0.09, -look_sway.y * 0.07 + breathe + step_bob, recoil * (0.0 if reduced_motion else 0.13))
+	blaster.rotation = Vector3(-look_sway.y * 0.26, blaster_rest_yaw + look_sway.x * 0.34, look_sway.x * 0.46)
+	fov_kick = move_toward(fov_kick, 0.0, delta * 6.0)
+	camera.fov = 70.0 + fov_kick
+	var strafe := velocity.dot(basis.x)
+	camera.rotation.z = lerp_angle(camera.rotation.z, -strafe * 0.0045, 1.0 - exp(-delta * 7.0))
+	if is_instance_valid(muzzle_glow):
+		var charge := 1.0 if current_target != null and not using_whisk else 0.0
+		var alive := 1.0 + (0.0 if reduced_motion else sin(Time.get_ticks_msec() * 0.006) * 0.14)
+		muzzle_glow.scale = Vector3.ONE * (0.62 + charge * 0.42 + recoil * 0.85) * alive
 	if pending_zap:
 		pending_zap = false
 		if not using_whisk:
 			recoil = 1.0
+			fov_kick = -1.6
 			_zap_flash()
 			zap_fired.emit()
 			if current_target:
@@ -275,19 +320,31 @@ func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
 func _look(amount: Vector2) -> void:
 	rotate_y(-amount.x * sensitivity)
 	camera.rotation.x = clampf(camera.rotation.x - amount.y * sensitivity, -1.32, 1.32)
+	# The held tool lags the view by a few centimetres. It is the cheapest
+	# first-person weight cue and it never fights the real aim ray.
+	look_sway.x = clampf(look_sway.x + amount.x, -0.10, 0.10)
+	look_sway.y = clampf(look_sway.y + amount.y, -0.10, 0.10)
 
 
 func _zap_flash() -> void:
-	var bolt := Scenery.orb(get_parent(), 0.08, Vector3.ZERO, Scenery.material(Color.from_hsv(fmod(Time.get_ticks_msec() * 0.001, 1.0), 0.72, 1.0) if rainbow else Color("#ffeb9d"), 1.0))
-	bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	bolt.global_position = blaster.global_transform * Vector3(0, 0.005, -0.63)
 	var endpoint := aim.get_collision_point() if aim.is_colliding() else aim.to_global(aim.target_position)
-	var flash := bolt.create_tween()
-	flash.tween_property(bolt, "global_position", endpoint, 0.11)
-	# End at a tiny non-zero scale: an exact zero basis is singular and can
-	# produce engine `det == 0` warnings during tween teardown.
-	flash.tween_property(bolt, "scale", Vector3.ONE * 0.01, 0.07)
-	flash.tween_callback(bolt.queue_free)
+	var hue := fmod(Time.get_ticks_msec() * 0.001, 1.0) if rainbow else 0.13
+	var tint := Color.from_hsv(hue, 0.62 if rainbow else 0.55, 1.0)
+	# The head plus two shrinking tails read as a friendly comet. All three
+	# share the same short life and never survive the shot.
+	for i in 3:
+		var radius := 0.085 if i == 0 else 0.052 - i * 0.011
+		var bolt := Scenery.orb(get_parent(), radius, Vector3.ZERO, Scenery.material(tint, 1.0))
+		bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		bolt.global_position = muzzle.global_position
+		var flash := bolt.create_tween()
+		if i > 0:
+			flash.tween_interval(0.012 * i)
+		flash.tween_property(bolt, "global_position", endpoint, 0.11)
+		# End at a tiny non-zero scale: an exact zero basis is singular and can
+		# produce engine `det == 0` warnings during tween teardown.
+		flash.tween_property(bolt, "scale", Vector3.ONE * 0.01, 0.07)
+		flash.tween_callback(bolt.queue_free)
 
 
 func zap_held() -> bool:
@@ -296,8 +353,8 @@ func zap_held() -> bool:
 
 func _switch_tool() -> void:
 	using_whisk = not using_whisk
-	whisk.visible = using_whisk
-	blaster.visible = false
+	whisk.visible = active and using_whisk
+	blaster.visible = active and not using_whisk
 	pending_zap = false
 	tool_changed.emit(using_whisk)
 

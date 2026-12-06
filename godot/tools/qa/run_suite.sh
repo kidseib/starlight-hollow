@@ -31,6 +31,7 @@ TESTS=(
   "quest_pad_body||tests/quest_pad_body_smoke.gd"
   "progression||tests/progression_smoke.gd"
   "lesson_retry||tests/lesson_retry_smoke.gd"
+  "puzzle_variety||tests/puzzle_variety_smoke.gd"
   "lesson_budget||tests/lesson_budget_smoke.gd"
   "physical_lessons||tests/physical_lessons_smoke.gd"
   "moving_targets||tests/moving_targets_smoke.gd"
