@@ -5,7 +5,7 @@ const DATA := "res://world/adventure/content.json"
 const QUESTS := "res://world/adventure/quests.json"
 const TILE := 192
 const PAGE_SIZE := 64
-const VOICE_PRELOAD := preload("res://assets/adventure_voice/preload.tres")
+const VOICE_PRELOAD_PATH := "res://assets/adventure_voice/preload.txt"
 
 var zones: Dictionary
 var lines: Dictionary
@@ -67,12 +67,14 @@ func clip(id: String) -> AudioStream:
 ## The cold open and Honey's guide lines are the first clips a child hears.
 ## Loading them at boot removes a first-use Ogg hitch from the opening and the
 ## idle guidance that follows it. Exported PCKs do not expose the imported
-## audio folder as a directory, so the list is a resource, not a scan.
+## audio folder as a directory and can strip custom resource properties, so
+## the list is a text manifest included explicitly by the export preset.
 func _preload_voice() -> void:
-	if VOICE_PRELOAD == null:
-		return
-	for id in VOICE_PRELOAD.ids:
-		clip(id)
+	var text := FileAccess.get_file_as_string(VOICE_PRELOAD_PATH)
+	for line in text.split("\n", false):
+		var id := line.strip_edges()
+		if not id.is_empty():
+			clip(id)
 	voice_preloaded = recordings.size()
 
 

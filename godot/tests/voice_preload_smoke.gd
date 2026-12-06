@@ -1,7 +1,7 @@
 extends SceneTree
 
 const CONTENT := preload("res://world/adventure/adventure_content.gd")
-const PRELOAD := preload("res://assets/adventure_voice/preload.tres")
+const PRELOAD_PATH := "res://assets/adventure_voice/preload.txt"
 
 var errors := 0
 
@@ -12,7 +12,9 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var ids: Dictionary = {}
-	for id in PRELOAD.ids:
+	var manifest := FileAccess.get_file_as_string(PRELOAD_PATH)
+	_check(not manifest.is_empty(), "The startup manifest is readable")
+	for id in manifest.split("\n", false):
 		var clean := str(id).strip_edges()
 		_check(not clean.is_empty(), "The startup manifest has no empty clip ids")
 		_check(not ids.has(clean), "The startup manifest lists %s once" % clean)

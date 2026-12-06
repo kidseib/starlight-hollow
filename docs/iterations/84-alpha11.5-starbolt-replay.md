@@ -80,11 +80,12 @@ measured in the editor at 1920×1010.
 
 The first stamped export found the catch: exported PCKs do not expose their
 imported audio folder to `DirAccess`, so the scan cached only **3** clips in
-the packaged build. The preload list is now the explicit resource
-`assets/adventure_voice/preload.tres` (118 ids), and `voice_preload_smoke`
-fails if a shipped `opening-*` or `honey-*` clip is missing from it. The
-packaged smoke below reports `voice_cached: 118`, proving the manifest is in
-the PCK and applied at boot.
+the packaged build. A custom `.tres` manifest was packed but arrived with an
+empty id array, so the list is now the plain text manifest
+`assets/adventure_voice/preload.txt` (118 ids), included explicitly by both
+export presets. `voice_preload_smoke` fails if a shipped `opening-*` or
+`honey-*` clip is missing from it. The packaged smoke below reports
+`voice_cached: 118`, proving the manifest is in the PCK and applied at boot.
 
 ### 5. Sound and landing polish
 
