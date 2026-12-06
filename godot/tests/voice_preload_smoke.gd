@@ -1,0 +1,50 @@
+extends SceneTree
+
+const CONTENT := preload("res://world/adventure/adventure_content.gd")
+const PRELOAD := preload("res://assets/adventure_voice/preload.tres")
+
+var errors := 0
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var ids: Dictionary = {}
+	for id in PRELOAD.ids:
+		var clean := str(id).strip_edges()
+		_check(not clean.is_empty(), "The startup manifest has no empty clip ids")
+		_check(not ids.has(clean), "The startup manifest lists %s once" % clean)
+		ids[clean] = true
+		_check(FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % clean), "The startup manifest's %s has a shipped recording" % clean)
+
+	var folder := DirAccess.open("res://assets/adventure_voice")
+	_check(folder != null, "The voice folder is readable in the editor")
+	var expected: Dictionary = {}
+	if folder != null:
+		for file in folder.get_files():
+			if not file.ends_with(".ogg"):
+				continue
+			var id := file.get_basename()
+			if id.begins_with("opening-") or id.begins_with("honey-"):
+				expected[id] = true
+	_check(ids.size() == expected.size(), "The startup manifest covers every opening and Honey clip (%d / %d)" % [ids.size(), expected.size()])
+	for id in expected:
+		_check(ids.has(id), "The startup manifest includes %s" % id)
+
+	var content = CONTENT.new()
+	_check(content.voice_preloaded == ids.size(), "Every manifest clip is cached at boot (%d / %d)" % [content.voice_preloaded, ids.size()])
+	_check(content.recordings.size() >= ids.size(), "The boot cache retains every manifest clip")
+	_check(content.clip("opening-cinematic-one") != null, "The first cinematic line is already cached")
+
+	print("Voice preload smoke: %d failure(s)" % errors)
+	quit(1 if errors else 0)
+
+
+func _check(result: bool, message: String) -> void:
+	if result:
+		print("PASS: ", message)
+	else:
+		errors += 1
+		push_error(message)

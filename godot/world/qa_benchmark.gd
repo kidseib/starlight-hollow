@@ -119,6 +119,7 @@ func _finish() -> void:
 		"node_count": Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		"data_root": StoragePaths.root(),
 		"voice_cached": game.catalog.recordings.size() if is_instance_valid(game) and game.catalog != null else 0,
+		"voice_preloaded": game.catalog.voice_preloaded if is_instance_valid(game) and game.catalog != null else 0,
 	}
 	DirAccess.make_dir_recursive_absolute(StoragePaths.log_dir())
 	var path := StoragePaths.log_dir().path_join("benchmark.json")

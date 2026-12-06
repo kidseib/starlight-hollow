@@ -76,7 +76,15 @@ cold open and Honey are the first voice a child hears, so `AdventureContent`
 now preloads the 118 `opening-*` and `honey-*` clips at boot (about 4 MB). The
 same probe now reports **81.47 fps mean, 13.33 ms p95, 14.19 ms p99 and
 14.91 ms worst (67 fps instantaneous)** with 118 clips cached. This is
-measured in the editor at 1920×1010; the packaged re-measure is recorded below.
+measured in the editor at 1920×1010.
+
+The first stamped export found the catch: exported PCKs do not expose their
+imported audio folder to `DirAccess`, so the scan cached only **3** clips in
+the packaged build. The preload list is now the explicit resource
+`assets/adventure_voice/preload.tres` (118 ids), and `voice_preload_smoke`
+fails if a shipped `opening-*` or `honey-*` clip is missing from it. The
+packaged smoke below reports `voice_cached: 118`, proving the manifest is in
+the PCK and applied at boot.
 
 ### 5. Sound and landing polish
 

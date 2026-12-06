@@ -5,6 +5,7 @@ const DATA := "res://world/adventure/content.json"
 const QUESTS := "res://world/adventure/quests.json"
 const TILE := 192
 const PAGE_SIZE := 64
+const VOICE_PRELOAD := preload("res://assets/adventure_voice/preload.tres")
 
 var zones: Dictionary
 var lines: Dictionary
@@ -21,6 +22,7 @@ var cinematic: Array = []
 var cinematic_at: Array = []
 var pages: Dictionary = {}
 var recordings: Dictionary = {}
+var voice_preloaded := 0
 
 
 func _init() -> void:
@@ -39,10 +41,7 @@ func _init() -> void:
 	var opening: Dictionary = zones.get("meadow", {}).get("opening", {})
 	cinematic = opening.get("cinematic", [])
 	cinematic_at = opening.get("cinematic_at", [])
-	# The cold open and Honey's guide lines are the first clips a child hears.
-	# Loading them at boot removes a first-use Ogg hitch from the opening and
-	# from the idle guidance that follows it.
-	_preload_prefixes(["opening-", "honey-"])
+	_preload_voice()
 
 
 func glyph(index: int) -> AtlasTexture:
@@ -65,18 +64,16 @@ func clip(id: String) -> AudioStream:
 	return recordings[id]
 
 
-func _preload_prefixes(prefixes: Array[String]) -> void:
-	var folder := DirAccess.open("res://assets/adventure_voice")
-	if folder == null:
+## The cold open and Honey's guide lines are the first clips a child hears.
+## Loading them at boot removes a first-use Ogg hitch from the opening and the
+## idle guidance that follows it. Exported PCKs do not expose the imported
+## audio folder as a directory, so the list is a resource, not a scan.
+func _preload_voice() -> void:
+	if VOICE_PRELOAD == null:
 		return
-	for file in folder.get_files():
-		if not file.ends_with(".ogg"):
-			continue
-		var id := file.get_basename()
-		for prefix in prefixes:
-			if id.begins_with(prefix):
-				clip(id)
-				break
+	for id in VOICE_PRELOAD.ids:
+		clip(id)
+	voice_preloaded = recordings.size()
 
 
 static func vec(items: Array) -> Vector3:
