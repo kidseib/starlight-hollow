@@ -1,13 +1,15 @@
 # Starlight Hollow — Mission State
 
-> **Latest checkpoint — Alpha 11.3 fourth slice, The Lighthouse Keeper's Mail (5 Dec 2026, code `22cb51e`; initial `0b87c89`, hardening `c7cf985`, source `ac8e64f`; records `27dc6f2`, final evidence `a60ce37` at 62 min 9 s, test-only addendum at final HEAD).** Pebblecount Cove now has a hand-authored whitewashed lighthouse and a low-tide **Tide Mail** bottle. The final gate passed **32/0 suite + 108/0 campaign in 372 s** (suite 207 s, gate 581 s, 505 turn / 49 pitch, 0/0 fallbacks) in `godot/build/qa/alpha11.3-cove-gate3/`; `island_hours` is **176/176** (post-addendum 176/0 with the expected loud ERROR lines); the post-addendum suite rerun is **32/0 in 225 s**; native `qa_cove_lighthouse_capture` is **33/0 in 58 s** (second run 56 s; post-addendum rerun 61 s), with the bottle collected on a continuous walk from the Cove arrival path before any beauty staging, exact voice/caption, Codex `1 / 22`, rebuild and reload. The lighthouse is 7 material-merged meshes / 8,112 triangles / 516,320 bytes, SHA-256 `af579ff7…7b9b5`; the voice set is 169. The rotor missing-entry path returns a sentinel, exposes no rotor and is regression-tested through `expose_rotor()`. The latest Cove frame measures 688.0 draw calls / 5.82 ms / 7.37 ms p95 against a 681.0 hidden-lighthouse baseline (delta 7.0; the other run was 696.0 / 5.55 / 6.71, baseline 689.0, delta 7.0); the absolute 450-call target is not met because the existing market is already over it — recorded as W-13 work, not hidden. `godot-alpha.11.3` remains at `00a640e`. Human evidence and a 450-call Cove pass remain open.
+> **Latest checkpoint — Alpha 11.3 fifth slice, The Storysong Stage and Curtain Call (5 Dec 2026, code `a5c9320`; initial `04074be`, hardening and measurement `dbf5d21`; records checkpoint at 60 min 38 s; no new tag).** Letterleaf Grove's Words landmark is now a hand-authored puppet theatre, and a new dusk/night **Curtain Call** mask waits beside its right footlight at `[3.3, 0.35, 16.6]`. Walk into the mask through the ordinary proximity path to hear `secret-words-curtaincall`, caption the exact line, remove it, raise the Codex to **23** and survive a real rebuild and reload. The stage is **11 meshes / 14,804 triangles / 7,550 source vertices / 701,284 bytes**, SHA-256 `93158af0…a0eaeb5`, built through `landmark_art.gd`'s `KINDS`; `island_runtime.gd` gained no landmark branch. The rotor seam still fails loudly, and a missing `StagePennant` now does too. Final gate `alpha11.3-stage-gate3`: **32/0 suite + 108/0 campaign in 614 s** (suite 215 s, campaign 396 s, 505 turn / 51 pitch, 0/0 fallbacks); `island_hours` **193/193**; native `qa_storysong_stage_capture` **32/0 in 58 s**, with the mask collected on the continuous path before beauty staging, exact voice/caption, Codex `1 / 23`, rebuild and reload. Measured at 1920×1010 with VSync off: **373.0 draw calls / 5.89 ms mean / 7.31 ms p95**, hidden-stage baseline **362.0**, delta **11.0 calls**. The Words scene is below 450 calls; the separate Cove scene is still **688.0 vs 681.0**, so the absolute Cove 450-call pass remains open W-13 work. Independent audits closed their actionable findings; a final audit runs on this records tree. `godot-alpha.11.3` remains at `00a640e`.
+
+> **Earlier checkpoint — Alpha 11.3 fourth slice, The Lighthouse Keeper's Mail (5 Dec 2026, code `22cb51e`; initial `0b87c89`, hardening `c7cf985`, source `ac8e64f`; records `27dc6f2`, final evidence `a60ce37` at 62 min 9 s, test-only addendum at final HEAD).** Pebblecount Cove now has a hand-authored whitewashed lighthouse and a low-tide **Tide Mail** bottle. The final gate passed **32/0 suite + 108/0 campaign in 372 s** (suite 207 s, gate 581 s, 505 turn / 49 pitch, 0/0 fallbacks) in `godot/build/qa/alpha11.3-cove-gate3/`; `island_hours` is **176/176** (post-addendum 176/0 with the expected loud ERROR lines); the post-addendum suite rerun is **32/0 in 225 s**; native `qa_cove_lighthouse_capture` is **33/0 in 58 s** (second run 56 s; post-addendum rerun 61 s), with the bottle collected on a continuous walk from the Cove arrival path before any beauty staging, exact voice/caption, Codex `1 / 22`, rebuild and reload. The lighthouse is 7 material-merged meshes / 8,112 triangles / 516,320 bytes, SHA-256 `af579ff7…7b9b5`; the voice set is 169. The rotor missing-entry path returns a sentinel, exposes no rotor and is regression-tested through `expose_rotor()`. The latest Cove frame measures 688.0 draw calls / 5.82 ms / 7.37 ms p95 against a 681.0 hidden-lighthouse baseline (delta 7.0; the other run was 696.0 / 5.55 / 6.71, baseline 689.0, delta 7.0); the absolute 450-call target is not met because the existing market is already over it — recorded as W-13 work, not hidden. `godot-alpha.11.3` remains at `00a640e`. Human evidence and a 450-call Cove pass remain open.
 
 **Earlier checkpoint (third slice, superseded): Status: IN PROGRESS — Alpha 11.3's first slice is tagged `godot-alpha.11.3` (tag object `df94d11`) at `00a640e`; its second slice ships on `godot-development` at `fcecd25`; its third slice, the Peaks pattern tower, ships at `df37f31`.** Pattern Peaks now has an authored 12-node stone/copper tower with a copper needle, banners, medallions, a glass belfry, a wind vane and named plinth/shaft/head collision, plus a dusk/night **Cloud Button** at `[3.2, -0.3507, 10.6]`. The full gate on the final code passed **SUITE PASSED then CAMPAIGN PASSED: 32 scripts / 0 failures and 108 campaign checks / 0 failures**, exit 0; suite **195 s**, campaign **451 s**, **505 turn / 49 pitch injections and 0/0 look/move fallbacks**, gate **649 s** from first suite log to campaign exit (`godot/build/qa/alpha11.3-spire-gate5/`). The native capture walks in from the Peaks spawn, proves the central path and ray target, zaps the wonder, checks the exact caption and voice, exercises the vane and reduced-motion hold, then discovers the Cloud Button at dusk, removes it, shows the Codex at `1 / 21`, rebuilds and reloads — **37 checks / 0 failures in 54 s** (`godot/build/qa/alpha11.3-spire13/`). Measured at 1920×1010 with VSync off: day **412.0 draw calls / 5.61 ms mean / 6.64 ms p95**, hidden-spire baseline **398.0**, delta **14.0**; night **421.8 / 6.01 / 7.24**, baseline **408.0**, delta **13.8**. `island_hours` is **158/158** and the voice set is **168** clips. No new tag; `godot-alpha.11.3` still points at the first slice. Human listening, child-paced play, controller, touch and human visual review remain open.**
-Updated: 5 December 2026 · Branch `godot-development` · Code `22cb51e` · Source cleanup `ac8e64f`
-Records: `27dc6f2` at 15:24:52 (42 min 16 s from 14:42:36); final evidence `a60ce37` at 15:44:45 (62 min 9 s); first checkpoint `0b87c89`, hardening `c7cf985`, source `ac8e64f`, audit repair `22cb51e`. A test-only addendum closes the final HEAD; its exact hash and elapsed time are in the final handoff.
+Updated: 5 December 2026 · Branch `godot-development` · Code `a5c9320`
+Records: this commit; cycle started 15:56:22 and measured **60 min 38 s** through this records commit. Initial slice `04074be`; hardening and measurement `dbf5d21`; mask presentation repair `a5c9320`. A docs-only evidence commit follows this checkpoint; its exact hash and final elapsed time are in the final handoff.
 Last published tag: `godot-alpha.11.3` at `00a640e` (first slice); no tag moved
-Version: `godot-alpha.11.3` (first slice tagged; branch has the second, third and fourth slices)
-Current milestone: **11.3 — Faces and Places (in progress; four slices shipped); 11.4 follows**
+Version: `godot-alpha.11.3` (first slice tagged; branch has the second, third, fourth and fifth slices)
+Current milestone: **11.3 — Faces and Places (in progress; five slices shipped); 11.4 follows**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -318,25 +320,26 @@ release candidate (the preparation log has 206 passing assertions).
 
 ## 7. Roadmap position
 
-**Now:** **11.3 Faces and Places is open and four slices are shipped.** The
+**Now:** **11.3 Faces and Places is open and five slices are shipped.** The
 first is tagged **`godot-alpha.11.3`** (annotated tag object `df94d11` at
-`00a640e`); the second is **`fcecd25`**, the third **`df37f31`** and the fourth
-**`c7cf985`** (source cleanup `ac8e64f`), all on `godot-development` with no new
-tag. The Grove storybook, Falls mill wheel, Peaks pattern tower and Cove
-lighthouse are authored Blender landmarks; their return reasons are the
-night-only Moonribbon, the dusk/night Last Drop, the dusk/night Cloud Button and
-the low-tide Tide Mail. The fourth slice's gate is **32/0 suite + 108/0 campaign
-in 372 s** (suite 207 s, gate 581 s), its native capture is **33/0 in 58 s**
-with a measured 7.0-call lighthouse delta, and `island_hours` is **176/176**.
-The Cove frame is 688.0 draw calls against a 681.0 baseline, so the absolute
-450-call target remains open for W-13. `godot-alpha.11.2` remains at `fea35f6`,
-`godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`.
-**Next milestone:** continue **11.3 Faces and Places** — replace the Words stage
-and the remaining visible island props, then give the characters expressive
-idles. Six of W-09's ten placeholder targets remain. The 11.2 follow-up (one
-return reason per island) and W-04 (Falls/Peaks physical lessons) stay queued.
-The Peaks and Cove routes are clear: the campaign passed 108/0 in 372 s with
-both new landmark collision sets.
+`00a640e`); the second is **`fcecd25`**, the third **`df37f31`**, the fourth
+**`c7cf985`** and the fifth **`a5c9320`** (initial `04074be`, hardening
+`dbf5d21`), all on `godot-development` with no new tag. The Grove storybook,
+Falls mill wheel, Peaks pattern tower, Cove lighthouse and Words puppet stage
+are authored Blender landmarks; their return reasons are the night-only
+Moonribbon, the dusk/night Last Drop, the dusk/night Cloud Button, the low-tide
+Tide Mail and the dusk/night Curtain Call. The fifth slice's gate is **32/0
+suite + 108/0 campaign in 614 s** (suite 215 s, campaign 396 s, 505 turn / 51
+pitch), its native capture is **32/0 in 58 s** with a measured **11.0-call**
+stage delta, and `island_hours` is **193/193**. The Words frame is 373.0 calls
+below the 450-call target; the separate Cove frame is still 688.0 against 681.0,
+so the absolute Cove pass remains open for W-13. `godot-alpha.11.2` remains at
+`fea35f6`, `godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`.
+**Next milestone:** continue **11.3 Faces and Places** — replace the remaining
+visible island props, then give the characters expressive idles. Five of W-09's
+ten placeholder targets remain. The 11.2 follow-up (one return reason per
+island) and W-04 (Falls/Peaks physical lessons) stay queued. The campaign passed
+108/0 in 396 s with all five landmark collision sets.
 
 `ROADMAP.md` owns the full milestone order and acceptance; `docs/BACKLOG.md`
 owns the W-01…W-17 task items; `AGENTS.md` owns the rules. The ten owner
@@ -403,8 +406,15 @@ Take the first item that is not done. Keep this list short and concrete.
    at `c7cf985` (source `ac8e64f`; no new tag): authored Cove lighthouse and
    low-tide Tide Mail, Codex 22, rotor guard regression, continuous bottle
    route and 33/0 capture. `island_hours` 176/0; gate 32/0 + 108/0 in 372 s.
-   **Next:** replace the Words stage or the remaining W-09 props.
-9. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
+9. ~~11.3 fifth slice — The Storysong Stage and Curtain Call.~~ **DONE AND
+   SHIPPED** at `a5c9320` (initial `04074be`, hardening `dbf5d21`; no new tag):
+   authored 11-mesh Words puppet stage, required-pennant loud failure, typed
+   wind/target and named collision, dusk/night mask at `[3.3, 0.35, 16.6]`,
+   Codex 23, baked line `secret-words-curtaincall`, 193/0 focused checks, 32/0
+   continuous capture in 58 s and measured +11.0 calls / 7.31 ms p95. Gate
+   32/0 + 108/0 in 614 s (campaign 396 s, 505/51). **Next:** the remaining
+   W-09 props and the character-idle pass.
+10. **If blocked, pivot to W9:** profile the busiest scene (Lantern Hollow
    festival or the Falls) on the packaged EXE and record the top
    draw-call owners. Do not wait for CI.
 

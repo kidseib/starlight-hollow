@@ -8,23 +8,23 @@ and their acceptance criteria live in this file; item detail is in
 
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
-the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open with four slices
+the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is open with five slices
 shipped.** The first is annotated tag `godot-alpha.11.3` (object `df94d11`) at
 `00a640e` (5 December 2026); the second is on `godot-development` at `fcecd25`,
-the third at `df37f31` and the fourth at `22cb51e` (source `ac8e64f`), with no
-new tag. The Grove storybook, Tallybrook Falls mill wheel, Pattern Peaks pattern
-tower and Pebblecount Cove lighthouse are all hand-authored Blender landmarks,
+the third at `df37f31`, the fourth at `22cb51e` (source `ac8e64f`) and the fifth
+at `a5c9320` (initial `04074be`, hardening `dbf5d21`), with no new tag. The Grove
+storybook, Tallybrook Falls mill wheel, Pattern Peaks pattern tower, Pebblecount
+Cove lighthouse and Words puppet stage are all hand-authored Blender landmarks,
 with the night-only **Moonribbon**, the dusk/night **Last Drop**, the dusk/night
-**Cloud Button** and the low-tide **Tide Mail** as return reasons. The first slice's gate is
-**32/0 suite + 103/0 campaign in 579 s** (campaign 355 s), capture **16/0 in 35 s**,
-`island_hours` **122/122**. The second slice's gate is **32/0 suite + 105/0
-campaign in 547 s** (campaign 351 s), capture **39/0 in 55 s**, `island_hours`
-**140/140**. The third slice's gate on `df37f31` is **32/0 suite + 108/0 campaign
-in 649 s** (suite 195 s, campaign 451 s), capture **37/0 in 54 s** with a
-measured **14-call** spire delta and **6.64/7.24 ms** p95 at 1920×1010,
-`island_hours` **158/158**. `godot-alpha.11.2` remains at `fea35f6`,
+**Cloud Button**, the low-tide **Tide Mail** and the dusk/night **Curtain Call**
+as return reasons. The fifth slice's gate is **32/0 suite + 108/0 campaign in
+614 s** (suite 215 s, campaign 396 s, 505 turn / 51 pitch, 0/0 fallbacks),
+capture **32/0 in 58 s** with a measured **11.0-call** stage delta and
+**5.89/7.31 ms** p95 at 1920×1010, `island_hours` **193/193**. The Words scene
+is 373.0 calls; the separate Cove scene remains 688.0 against 681.0, so the
+absolute 450-call pass stays W-13 work. `godot-alpha.11.2` remains at `fea35f6`,
 `godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`; none moved.
-Four of W-09's ten placeholder targets are replaced; six remain.
+Five of W-09's ten placeholder targets are replaced; five remain.
 
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
@@ -72,7 +72,7 @@ evidence.
 | **11.0** | The First Fifteen Minutes | Cold open with humour, mystery and a discovery before the first gate | **Released** as `godot-alpha.11.0` at `c4a263e`: cold open, 19/33 s scripted route, 25/0 full capture, 50/0 opening, 31/0 suite, 103/0 release campaign, versioned Windows export + packaged smoke. Human/child evidence open |
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Released** as `godot-alpha.11.2` at `fea35f6`: Moon Kettle, Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger; gate 32/0 suite + 103/0 campaign in 449 s, native three-find capture 34/0 in 46 s, `island_hours` 110/110. Human evidence open |
-| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (4/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop at `fcecd25`; Peaks pattern tower and Cloud Button at `df37f31`; Cove lighthouse and Tide Mail at `22cb51e` (no new tag). Final gate 32/0 + 108/0 in 372 s, `island_hours` 176/176, capture 33/0 in 58 s with measured 7.0-call delta; the absolute Cove scene is 688.0 calls, so the 450-call pass remains W-13. Six targets, sources/hashes/credits and character idles remain |
+| **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (5/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop at `fcecd25`; Peaks pattern tower and Cloud Button at `df37f31`; Cove lighthouse and Tide Mail at `22cb51e`; Words puppet stage and Curtain Call at `a5c9320` (no new tag). Final gate 32/0 + 108/0 in 614 s, `island_hours` 193/193, capture 32/0 in 58 s with measured 11.0-call delta and 373.0-call Words scene; the separate Cove scene is 688.0 calls, so the absolute 450-call pass remains W-13. Five targets, sources/hashes/credits and character idles remain |
 | **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | A character beat on every island; two hauntings; postgame relationships evolve |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
@@ -92,7 +92,7 @@ evidence.
 | W2 | First 15 minutes | 2 — 11.0 | Released as `godot-alpha.11.0` at `c4a263e`: First Spark, cold-open beat, post-Cove path fix, 25/0 full capture, 103/0 release campaign and versioned export |
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | **Released in `godot-alpha.11.2` at `fea35f6`:** Moon Kettle, Sun Teacup, Between Bell, hour windows, Codex ledger and a three-find native capture; next three postgame return reasons per island |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Released in `godot-alpha.11.1` at `f7dbaf1`:** seven island hours, hourglasses, stars/fireflies/fog/lamps, saved choices, 32/0 suite and 103/0 release campaign |
-| W5 | Original Blender assets and animation | 5 — 11.3 | Three of ten replaced (Grove book, Falls wheel, Peaks tower); seven and the expressive-idle pass remain |
+| W5 | Original Blender assets and animation | 5 — 11.3 | Five of ten replaced (Grove book, Falls wheel, Peaks tower, Cove lighthouse, Words stage); five and the expressive-idle pass remain |
 | W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | Give Honey a running scheme and the others opinions; stage two hauntings |
 | W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |
 | W8 | Movement, camera, targeting, controller, UI, accessibility | 8 — 11.6 | Controller glyphs and remap; camera collision; caption scale |

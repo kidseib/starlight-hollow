@@ -4,7 +4,38 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.3 fourth slice shipped (5 December 2026, final code `22cb51e`;
+> **Alpha 11.3 fifth slice shipped (5 December 2026, final code `a5c9320`;
+> initial `04074be`, hardening and measurement `dbf5d21`; no new tag).**
+> Letterleaf Grove's Words landmark is now an authored puppet stage:
+> **11 MeshInstance3D nodes / 14,804 triangles / 7,550 source vertices /
+> 701,284 bytes**, SHA-256
+> `93158af024adb68fcc499c17639e4bfcb4378d8fbfadcdde7c708b926a0eaeb5`,
+> from `godot/tools/build_storysong_stage.py`. It is built only through
+> `landmark_art.gd`'s `KINDS`; `island_runtime.gd` gained no landmark branch.
+> The stage has a red proscenium, gold arch, curtains, dark backdrop, a
+> sun/moon/leaf triptych, four footlights, apron/step, `StagePlinth` /
+> `StagePostL` / `StagePostR` / `StageBackdrop` collision and an art-owned
+> `StagePennant` wind tick. A missing required pennant now reports loudly.
+> The dusk/night **Curtain Call** mask at `[3.3, 0.35, 16.6]` is walked into
+> through the ordinary proximity path; it plays `secret-words-curtaincall`,
+> captions the exact line, removes itself, raises the Codex to **23**, and
+> survives a real rebuild and reload. It is a porcelain face with a gold plate
+> rim, dark eyes, brow and red ribbons, held front-on. Final gate
+> `alpha11.3-stage-gate3`: **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and
+> 108/0 campaign**, suite **215 s**, campaign **396 s**, **505 turn / 51
+> pitch**, 0/0 fallbacks, gate **614 s**. `island_hours` **193/0**; native
+> `qa_storysong_stage_capture` in `godot/build/qa/alpha11.3-stage-capture8/` is
+> **32/0 in 58 s**, mask collected on the continuous path before beauty staging,
+> Codex `1 / 23`, rebuild and reload, five stills inspected. Measured at
+> 1920×1010 VSync off: **373.0 draw calls / 5.89 ms mean / 7.31 ms p95**,
+> hidden-stage baseline **362.0**, delta **11.0 calls**; the Words scene is
+> below 450 calls. The separate Cove scene remains **688.0 vs 681.0**, so the
+> absolute Cove 450-call pass stays open W-13. Voice set **170**. Records
+> checkpoint at **60 min 38 s** from 15:56:22; a docs-only
+> evidence commit follows. `godot-alpha.11.3` remains at `00a640e`;
+> 11.0–11.2 remain at `c4a263e` / `f7dbaf1` / `fea35f6`.
+
+> **Previous checkpoint — Alpha 11.3 fourth slice shipped (5 December 2026, final code `22cb51e`;
 > initial `0b87c89`, hardening `c7cf985`, source cleanup `ac8e64f`; no new
 > tag).** Pebblecount Cove now has an authored
 > whitewashed **lighthouse**: 7 material-merged meshes, 8,112 triangles, 516,320

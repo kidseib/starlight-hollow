@@ -12,6 +12,17 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Alpha 11.3 fifth slice — 5 December 2026 (godot-development)
+
+**The Storysong Stage and Curtain Call.** No new tag; `godot-alpha.11.3` stays the first-slice release.
+
+- The Words landmark's procedural curtain box is now a hand-authored puppet theatre: a red proscenium and gold arch, two curtains, a dark backdrop, a painted sun/moon/leaf triptych, four footlights, an apron and a wind-turning pennant. The station signs still sit in front, where the lesson puts them.
+- At dusk and night a **Curtain Call** mask waits beside the right footlight. Walk into it, hear Honey's line, and the Codex treasure count goes to **23**; it stays found after a reload. The porcelain face has a gold rim, dark eyes, a brow and red ribbons, and holds front-on instead of spinning edge-on.
+- The stage is 11 material-merged meshes (14,804 triangles, 701,284 bytes), built through the same landmark registry as the previous four. It adds 11.0 measured draw calls; the Words view is 373.0 calls, inside the 450-call target.
+- A missing authored `StagePennant` now reports loudly instead of silently losing the wind animation; the rotor refusal remains tested.
+- One new spoken line brings the voice set to 170.
+- Verified at code `a5c9320`: suite 32/0 (215 s), native campaign 108/0 in 396 s, `island_hours` 193/0, continuous stage/mask capture 32/0 in 58 s with codex 1/23 and save-reload. The separate Cove scene remains 688.0 calls, so the 450-call Cove pass stays a W-13 item.
+
 ## Alpha 11.3 fourth slice — 5 December 2026 (godot-development)
 
 **The Lighthouse Keeper's Mail.** No new tag; `godot-alpha.11.3` stays the first-slice release.
