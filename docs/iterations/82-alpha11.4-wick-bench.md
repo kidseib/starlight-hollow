@@ -2,8 +2,9 @@
 
 **Date:** 6 December 2026
 **Branch:** `godot-development`
-**Code:** `ac4898a` (feature, tests, voice asset and native capture); docs
-checkpoint follows.
+**Code:** `ac4898a` (feature, tests, voice asset and native capture); audit
+hardening `304bad8` (arrival walk, rebuild and fresh boot) and `447a330`
+(shared bench predicate, final still); docs checkpoint follows.
 **Tag:** none new; `godot-alpha.11.0`–`11.3` stay at `c4a263e` / `f7dbaf1` /
 `fea35f6` / `00a640e`.
 
@@ -57,7 +58,7 @@ kind, rotor entry or runtime landmark branch was added.
 | Native `qa_complete_campaign` | **PASS — 108 checks, 0 failures, 366 s**, exit 0; 505 turn / 49 pitch injections, 0 look / 0 move fallbacks | `godot/build/qa/alpha11.4-wick-campaign-final/qa_complete_campaign.log` |
 | Windows export | **PASS — 212,044,880 bytes**, `BUILD.txt` `godot-alpha.11.3`, export staging/wait path unchanged | `godot/build/windows/`, `build/qa/wick-export-final.out` |
 | Packaged boot smoke | **PASS — exit 0**, 2,331 frames over 20 s, **116.5 FPS mean / 8.59 ms mean / 8.33 ms p95**, 645 mean / 971 max draw calls, 129.8 MB video memory, version matched | `build/qa/wick-smoke-final.out` |
-| Still inspection | Bench, readable **WORKS*** sign, gear, page, lamp, Wick and Honey all present; Wick now faces the path instead of the mill wall; no HUD or caption in the art still | `godot/build/qa/alpha11.4-wick-walk-final/falls-wick-bench.png` |
+| Still inspection | Bench, readable **WORKS*** sign, gear, page, lamp, Wick and Honey all present; Wick is angled toward the mill yard, with his face readable in profile; no HUD or caption in the art still | `godot/build/qa/alpha11.4-wick-walk-final/falls-wick-bench.png` |
 
 The native capture first exposed the gear covering the sign and Wick falling
 outside the frame. Both were corrected before the first evidence was recorded.
@@ -75,6 +76,7 @@ rebuild and fresh-boot checks.
 - Human listening, child-paced play, controller, touch and human visual review
   remain open evidence.
 - No new tag, no publication and no performance comparison beyond the packaged
-  boot smoke.
+  boot smoke. The packaged EXE is boot-smoked but has no route that visits the
+  Falls bench; its feature proof is the native editor capture.
 - The dialogue remains Wick's five existing ambient lines plus this one new
   bench line; the bench does not add a new conversation tree.
