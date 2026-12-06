@@ -18,11 +18,7 @@ const LINE := [
 	"story-wick-bench",
 	"It works! ... For a given value of works.",
 ]
-const VOICE := "am_puck"
-
 var earned := false
-var running := false
-var calm := false
 var time := 0.0
 var joy := 0.0
 var target: ZapTarget
@@ -45,7 +41,6 @@ func _ready() -> void:
 
 func setup(found: bool) -> void:
 	earned = found
-	running = found
 	_refresh()
 
 
@@ -206,12 +201,10 @@ func zap() -> void:
 	var first := not earned
 	if first:
 		earned = true
-		running = true
 		joy = 2.4
 		_refresh()
 	else:
 		joy = 1.2
-		running = true
 	activated.emit(first)
 
 
@@ -237,11 +230,10 @@ func _refresh() -> void:
 ## The island calls this once per frame while the child is on the Falls.
 func tick(delta: float, reduced_motion: bool) -> void:
 	time += delta
-	calm = reduced_motion
 	joy = maxf(0.0, joy - delta)
-	if not running:
+	if not earned:
 		return
-	if calm:
+	if reduced_motion:
 		# A child who asked for calm still gets the earned light and the sign.
 		# The gear and bird hold exactly where they are.
 		return

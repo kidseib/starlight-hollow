@@ -540,7 +540,10 @@ func _add_inventor() -> void:
 	var at := landmark.position + Vector3(-3.4, 0, 2.6) if is_instance_valid(landmark) else Vector3(-3.4, 0, 2.6)
 	at.y = _ground_at(at.x, at.z)
 	inventor.position = at
-	inventor.rotation.y = 2.4
+	# Face the ordinary arrival path, not the mill wall: Wick is a character to
+	# meet, and the child should see the inventor rather than his back.
+	var middle := AdventureContent.vec(definition.center)
+	inventor.rotation.y = atan2(middle.x - at.x, middle.z - at.z)
 	inventor.postgame = checkpoint.ended
 	add_child(inventor)
 	inventor.spoke.connect(func(line: Array) -> void: narrated.emit(line))
@@ -553,7 +556,6 @@ func _add_inventor() -> void:
 	var bench_at := landmark.position + Vector3(-5.65, 0, 3.35) if is_instance_valid(landmark) else Vector3(-5.65, 0, 3.35)
 	bench_at.y = _ground_at(bench_at.x, bench_at.z)
 	wick_bench.position = bench_at
-	var middle := AdventureContent.vec(definition.center)
 	wick_bench.rotation.y = atan2(middle.x - bench_at.x, middle.z - bench_at.z)
 	add_child(wick_bench)
 	wick_bench_target = wick_bench.target

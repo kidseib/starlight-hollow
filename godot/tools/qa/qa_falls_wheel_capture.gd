@@ -45,8 +45,14 @@ func _scenario() -> void:
 	_check(not game.progress.story_pages.has("wick-bench"), "Wick's bench page starts unearned")
 	var bench_treasures := int(game.progress.treasure_totals().found)
 	var bench_front: Vector3 = bench.global_position + bench.global_transform.basis.z * 2.0
-	explorer.global_position = Vector3(bench_front.x, game.island._ground_at(bench_front.x, bench_front.z) + 0.08, bench_front.z)
+	# Walk the ordinary route from the Falls arrival, not a teleport into place:
+	# the bench must be reachable around the real mill collision.
+	var spawn: Array = game.island.definition.get("spawn", [0.0, 0.0, 0.0])
+	explorer.global_position = Vector3(float(spawn[0]), game.island._ground_at(float(spawn[0]), float(spawn[2])) + 0.08, float(spawn[2]))
 	explorer.camera.make_current()
+	var landing: Vector3 = landmark.global_position + Vector3(0.0, 0.0, 7.9)
+	_check(await _walk_to(landing, 1.25, 20.0), "The player can walk from the Falls arrival to the mill landing")
+	_check(await _walk_to(bench_front, 1.25, 20.0), "The player can walk from the mill landing to Wick's bench")
 	_aim_at(bench.target.global_position)
 	await _frames(3)
 	explorer.aim.force_raycast_update()
@@ -171,6 +177,18 @@ func _scenario() -> void:
 	var reload := AdventureSave.new(game.catalog, game.save_base)
 	_check(reload.discoveries.has("falls-lastdrop"), "A reload keeps the Last Drop discovery")
 	_check(reload.story_pages.has("wick-bench"), "A reload keeps Wick's bench page")
+	var rebuilt_bench := game.island.wick_bench as WickBench
+	_check(rebuilt_bench != null and rebuilt_bench.earned and rebuilt_bench.sign.text == "WORKS*" and rebuilt_bench.page.visible and rebuilt_bench.lamp.light_energy > 0.0, "A rebuilt Falls keeps the bench working, signed, paged and lit")
+
+	# Fresh boot is a separate load path from the in-session rebuild: the page
+	# and the physical machine must come back from disk, not only from memory.
+	await _shutdown()
+	await _boot()
+	await _skip_cinematic()
+	game._travel("falls")
+	await _frames(12)
+	var boot_bench := game.island.wick_bench as WickBench
+	_check(boot_bench != null and boot_bench.earned and boot_bench.sign.text == "WORKS*" and boot_bench.page.visible and boot_bench.lamp.light_energy > 0.0, "A fresh boot keeps Wick's bench working, signed, paged and lit")
 
 
 func _frame_wheel(landmark: Node3D, name: String) -> void:

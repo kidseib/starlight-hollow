@@ -51,16 +51,20 @@ kind, rotor entry or runtime landmark branch was added.
 
 | Check | Result | Artifact |
 |---|---|---|
-| Focused `island_hours_smoke` | **PASS — 250 checks, 0 failures** (18 new bench checks) | `build/qa/wick-island.log` |
-| Full headless suite | **PASS — 32 scripts, 0 failures**, including `island_hours` 250/0, `adventure` 0 failures and headless `quest_campaign` 0 failures | `godot/build/qa/alpha11.4-wick-suite/` |
-| Native `qa_falls_wheel_capture` | **PASS — 48 checks, 0 failures, 58 s**, 1920×1080 native GPU; real approach ray, exact voice/caption, sign/page/lamp, page ledger, treasure unchanged, rebuild and disk reload | `godot/build/qa/alpha11.4-wick-bench-final/`, `build/qa/wick-capture-final.log` |
-| Native `qa_complete_campaign` | **PASS — 108 checks, 0 failures, 403 s**, exit 0; 505 turn / 48 pitch injections, 0 look / 1 move fallback | `godot/build/qa/alpha11.4-wick-campaign/qa_complete_campaign.log` |
-| Windows export | **PASS — 212,045,024 bytes**, `BUILD.txt` `godot-alpha.11.3`, export staging/wait path unchanged | `godot/build/windows/`, `build/qa/wick-export.out` |
-| Packaged boot smoke | **PASS — exit 0**, 2,331 frames over 20 s, **116.5 FPS mean / 8.58 ms mean / 8.33 ms p95**, 645 mean / 971 max draw calls, 129.8 MB video memory, version matched | `build/qa/wick-smoke2.out` |
-| Still inspection | Bench, readable **WORKS*** sign, gear, page, lamp, Wick and Honey all present; no HUD or caption in the art still | `godot/build/qa/alpha11.4-wick-bench-final/falls-wick-bench.png` |
+| Focused `island_hours_smoke` | **PASS — 250 checks, 0 failures** (18 new bench checks) | `godot/build/qa/wick-island-hours-audit/island_hours.log` |
+| Full headless suite | **PASS — 32 scripts, 0 failures**, including `island_hours` 250/0, `adventure` 0 failures and headless `quest_campaign` 0 failures | `godot/build/qa/wick-final-suite/`, `build/qa/wick-final-suite.out` |
+| Native `qa_falls_wheel_capture` | **PASS — 53 checks, 0 failures, 97 s**, 1920×1080 native GPU; a real walk from the Falls arrival to the landing and bench, the ordinary approach ray, exact voice/caption, sign/page/lamp, page ledger, treasure unchanged, in-session rebuild, disk reload and fresh boot | `godot/build/qa/alpha11.4-wick-walk-final/`, `build/qa/wick-walk-capture.log` |
+| Native `qa_complete_campaign` | **PASS — 108 checks, 0 failures, 366 s**, exit 0; 505 turn / 49 pitch injections, 0 look / 0 move fallbacks | `godot/build/qa/alpha11.4-wick-campaign-final/qa_complete_campaign.log` |
+| Windows export | **PASS — 212,044,880 bytes**, `BUILD.txt` `godot-alpha.11.3`, export staging/wait path unchanged | `godot/build/windows/`, `build/qa/wick-export-final.out` |
+| Packaged boot smoke | **PASS — exit 0**, 2,331 frames over 20 s, **116.5 FPS mean / 8.59 ms mean / 8.33 ms p95**, 645 mean / 971 max draw calls, 129.8 MB video memory, version matched | `build/qa/wick-smoke-final.out` |
+| Still inspection | Bench, readable **WORKS*** sign, gear, page, lamp, Wick and Honey all present; Wick now faces the path instead of the mill wall; no HUD or caption in the art still | `godot/build/qa/alpha11.4-wick-walk-final/falls-wick-bench.png` |
 
 The native capture first exposed the gear covering the sign and Wick falling
-outside the frame. Both were corrected before this evidence was recorded.
+outside the frame. Both were corrected before the first evidence was recorded.
+An audit pass then added the continuous arrival walk, a rebuild assertion and a
+fresh-process boot assertion, and turned Wick toward the path instead of the
+mill wall. It also removed the unused `VOICE`/`calm`/`running` state so `earned`
+is the single working flag.
 
 ## What is still open
 
