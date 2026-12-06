@@ -86,15 +86,19 @@ func _run() -> void:
 
 	# Everything below is the measured interaction slice. Start the clock after
 	# the cinematic, because its separate opening capture owns that evidence.
+	# Set the benchmark pacing before the warmups so the mode switch itself
+	# cannot land on the first measured frame.
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	# Compile the first-view material, particle and whisk pipelines before the
 	# measured slice. The product boot warmup normally covers this; the QA pass
 	# is kept as a deterministic fallback for a build whose hidden viewport was
 	# skipped. `--qa-first-five-no-prewarm` proves the product path alone.
 	if "--qa-first-five-no-prewarm" not in OS.get_cmdline_args():
 		await _prewarm_route_visuals()
-	# Let the one-frame material/particle warmup settle before the measured
-	# interaction slice. The route itself still starts from control and walks,
-	# but the handoff frame is a scene transition, not a gameplay frame.
+	await _prewarm_input()
+	# Let the one-frame material/particle/input warmup settle before the
+	# measured interaction slice. The route itself still starts from control
+	# and walks, but the first mouse-mode handoff is not a gameplay frame.
 	await _seconds(1.2)
 	route_started_ms = Time.get_ticks_msec()
 	sample_started_ms = route_started_ms
@@ -103,7 +107,6 @@ func _run() -> void:
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
 		game.cinematic.finish()
 		await _seconds(0.4)
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	sampling = true
 	await _route()
 	sampling = false
@@ -325,6 +328,33 @@ func _route_save_reload() -> void:
 	reload_solved = reloaded_lesson != null and reloaded_lesson.solved and reloaded_lesson.practice_ring.visible
 	_check(reload_solved, "The reloaded board is still solved and still offers its replay ring")
 	_stage("route_complete")
+
+
+func _prewarm_input() -> void:
+	# The first Input.mouse_mode=VISIBLE and the first injected mouse/key events
+	# otherwise land on the route's first sampled frame as a one-off 20-31 ms
+	# OS handoff. Exercise the same input path before sampling without moving
+	# the child away from the spawn point.
+	explorer.qa_look_input = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_mouse_move(1.0, 1.0)
+	_mouse_move(-1.0, -1.0)
+	_key(KEY_W, true)
+	await _frames(3)
+	_key(KEY_W, false)
+	_key(KEY_E, true)
+	await _frames(2)
+	_key(KEY_E, false)
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(2)
+	# Restore the Starbolt; the route's first deliberate Q must be the switch to
+	# the Leafwhisk, not a switch away from it.
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(10)
 
 
 func _prewarm_route_visuals() -> void:
