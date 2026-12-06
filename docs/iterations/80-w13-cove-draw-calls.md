@@ -143,7 +143,7 @@ not a product requirement and not a gameplay limitation.
   independent audit.
 - `73aee29` — shader/parent-child guards, exact source-material and
   source/authored-mesh conservation checks after the second independent audit.
-- `20cf26f`, `93d378d` — records checkpoints.
+- `20cf26f`, `93d378d`, `00c046e` — records checkpoints; `00c046e` is the final records commit.
 - `f87b0a1` — BaseMaterial3D transparency guard and focused parent/shader/
   transparent fixture; exact 449/573 conservation.
 - This records commit (final HEAD) — `MISSION_STATE.md`, `ROADMAP.md`,
