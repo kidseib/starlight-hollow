@@ -1,6 +1,8 @@
 class_name IslandRuntime
 extends Node3D
 
+const StaticBatch = preload("res://world/static_geometry_batch.gd")
+
 signal narrated(line: Array)
 signal lesson_completed(lesson: LessonStation)
 signal portal_reached(destination: String)
@@ -144,6 +146,15 @@ func _ready() -> void:
 	# Leftovers outside the attached mechanism groups (curios, decorations baked
 	# into the island art) get the same treatment, but only what is on screen.
 	StageDressing.sweep(stage_art, definition.palette, hash(id))
+	# W-13: the Cove puzzle art ships hundreds of per-prop flat meshes. Merge
+	# each static stage group after dressing so every authored plate, sign and
+	# prop stays visible but the renderer sees a handful of shared draws. Exact
+	# material sharing (rather than repainting) keeps authored rim lighting and
+	# foliage colour identical; only the Cove is gated while this is proven.
+	if id == "cove" and stage_art != null:
+		var batch: Dictionary = StaticBatch.merge_children(stage_art, false)
+		if int(batch.groups) > 0:
+			print("CoveStaticBatch: %d group(s), %d source mesh(es) -> %d draw(s)" % [int(batch.groups), int(batch.sources), int(batch.nodes)])
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
 	_add_landmark()
@@ -153,7 +164,18 @@ func _ready() -> void:
 	_add_oddities()
 	_add_beachcomber()
 	_add_friends()
+	# Each Cove friend is one animated root: it hops and turns as a whole, but its
+	# eyes, cheeks, shoes and tuft never move relative to it. Batching inside that
+	# root keeps the hop and expression while collapsing its authored pieces.
+	if id == "cove":
+		for friend in friends:
+			StaticBatch.merge_group(friend, false, [], false)
 	_add_curios()
+	if id == "cove":
+		# Curios are collected as a whole prop with a scale tween; none of their
+		# child pieces is animated separately.
+		for item in curios:
+			StaticBatch.merge_group(item.model, false, [], false)
 	for spec: Dictionary in definition.secrets:
 		if checkpoint.discoveries.has(spec.id):
 			continue
@@ -233,6 +255,29 @@ func _ready() -> void:
 		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 	_add_return_lantern()
 	update_berry()
+	# Procedural characters build their meshes in their own _ready, which Godot
+	# calls after this parent's _ready returns. Merge their static innards on the
+	# next idle turn, when every authored piece exists but before play.
+	if id == "cove":
+		call_deferred("_batch_cove_actor_static")
+
+
+func _batch_cove_actor_static() -> void:
+	if not is_inside_tree() or id != "cove":
+		return
+	# Admiral Pinch's bucket, crab shell and eyestalk hat are each animated as a
+	# whole node, but the pieces inside each one never move relative to it.
+	if is_instance_valid(beachcomber):
+		for part: Node3D in [beachcomber.body, beachcomber.crab, beachcomber.head, beachcomber.hat, beachcomber.claw]:
+			StaticBatch.merge_group(part, true, [], false)
+	# Booth bases are static wood and stone. Answer cards, the pulsing beacon,
+	# marker pips and loose lesson stones stay separate because the lesson
+	# animates each of those individually.
+	for lesson in lessons:
+		var moving: Array = [lesson.beacon]
+		moving.append_array(lesson.markers)
+		moving.append_array(lesson.step_pads)
+		StaticBatch.merge_group(lesson, true, moving, false)
 
 
 func _add_island_hour() -> void:

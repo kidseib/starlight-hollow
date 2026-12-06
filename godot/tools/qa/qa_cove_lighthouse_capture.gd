@@ -5,6 +5,8 @@
 # rebuild and reload prove the ledger and save.
 extends "res://tools/qa/qa_base.gd"
 
+const StaticBatch := preload("res://world/static_geometry_batch.gd")
+
 
 func _scenario() -> void:
 	await _skip_cinematic()
@@ -108,7 +110,9 @@ func _scenario() -> void:
 	await _capture("cove-tide-mail-ledger")
 	var ledger_label := game.hud.codex_content.get_child(0) as Label
 	_check(ledger_label != null and ledger_label.text.contains("Treasures"), "The Codex shows the updated treasure total")
-	_check(ledger_label != null and ledger_label.text.ends_with("/ 22"), "The Codex counts all twenty-two authored secrets")
+	var ledger: Dictionary = game.progress.treasure_totals()
+	var expected_ledger := "Treasures   %d / %d" % [int(ledger.found), int(ledger.total)]
+	_check(ledger_label != null and ledger_label.text == expected_ledger, "The Codex counts all %d authored secrets" % int(ledger.total))
 	game.hud._close_codex()
 	var reload := AdventureSave.new(game.catalog, game.save_base)
 	_check(reload.discoveries.has("cove-bottle"), "A reload keeps the Tide Mail discovery")
@@ -165,6 +169,58 @@ func _measure_perf(label: String) -> void:
 	_check(p95 <= 16.6, "The lighthouse view keeps p95 within the 60 fps budget (%.2f ms)" % p95)
 	if draw_mean > 450.0:
 		print("PERF_BUDGET cove-lighthouse draw_mean=%.1f baseline=%.1f delta=%.1f over_450=true" % [draw_mean, float(cold.draw_mean), delta])
+	# W-13: prove the batching win in this same world and at the same camera.
+	# The authored tree is still present under the merged nodes, so it can be
+	# restored for one sample and then re-batched without a rebuild.
+	StaticBatch.set_tree_enabled(game.island, false)
+	await _frames(4)
+	var authored := await _sample_perf(60)
+	StaticBatch.set_tree_enabled(game.island, true)
+	await _frames(4)
+	var merged := await _sample_perf(60)
+	var saved: float = authored.draw_mean - merged.draw_mean
+	print("PERF_BATCH resolution=%dx%d authored=%.1f merged=%.1f saved=%.1f pct=%.1f authored_ms=%.2f merged_ms=%.2f" % [
+		root.size.x, root.size.y, authored.draw_mean, merged.draw_mean, saved,
+		100.0 * saved / authored.draw_mean, authored.mean_ms, merged.mean_ms])
+	_check(merged.draw_mean < authored.draw_mean, "Batching lowers the Cove draw calls in one world (%.1f -> %.1f)" % [authored.draw_mean, merged.draw_mean])
+	_check(merged.draw_mean <= 450.0, "The batched Cove meets the 450-call budget (%.1f)" % merged.draw_mean)
+	_check(saved >= 200.0, "Batching saves at least 200 Cove draw calls (%.1f)" % saved)
+	# Visible-equivalence stills: freeze moving actors and particles, then toggle
+	# every batch off and on at the same camera. Static stage art, lesson wood,
+	# signs, curios, the lighthouse, shore and water remain in both photographs.
+	var honey_was: bool = game.island.honey.visible if is_instance_valid(game.island.honey) else false
+	var island_was: bool = game.island.enabled
+	if is_instance_valid(game.island.honey):
+		game.island.honey.visible = false
+		game.island.honey.set_process(false)
+	if is_instance_valid(game.island.beachcomber):
+		game.island.beachcomber.set_process(false)
+	for lesson in game.island.lessons:
+		lesson.set_process(false)
+	var particles_was: Array[Node3D] = []
+	for group in ["CPUParticles3D", "GPUParticles3D"]:
+		for node in game.island.find_children("*", group, true, false):
+			var particle := node as Node3D
+			if particle and particle.visible:
+				particles_was.append(particle)
+				particle.visible = false
+	game.island.enabled = false
+	StaticBatch.set_tree_enabled(game.island, false)
+	await _frames(4)
+	await _capture("cove-batch-authored")
+	StaticBatch.set_tree_enabled(game.island, true)
+	await _frames(4)
+	await _capture("cove-batch-merged")
+	for particle in particles_was:
+		particle.visible = true
+	if is_instance_valid(game.island.honey):
+		game.island.honey.visible = honey_was
+		game.island.honey.set_process(true)
+	if is_instance_valid(game.island.beachcomber):
+		game.island.beachcomber.set_process(true)
+	for lesson in game.island.lessons:
+		lesson.set_process(true)
+	game.island.enabled = island_was
 	DisplayServer.window_set_vsync_mode(old_vsync)
 
 

@@ -2,6 +2,7 @@ extends SceneTree
 
 const GAME := preload("res://world/meadow.tscn")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
+const StaticBatch := preload("res://world/static_geometry_batch.gd")
 
 var game
 var explorer
@@ -495,6 +496,75 @@ func _run() -> void:
 			_check(game.island.landmark_target is ZapTarget and game.island.landmark_target.position.z > 1.5, "The lighthouse ray target sits forward of its solid shaft")
 			var lighthouse_sweep := Transform3D(Basis(), game.island.landmark.global_position + Vector3(0, 0.08, 2.4))
 			_check(explorer.test_move(lighthouse_sweep, Vector3(0, 0, -4.8)), "The explorer capsule cannot sweep through the lighthouse tower")
+			# W-13: the authored puzzle art is merged per toggle group, with every
+			# source node kept (hidden) and every merged surface material accounted
+			# for. These checks guard against a future silent hide or prop drop.
+			var stage_batches: Array[MeshInstance3D] = []
+			var stage_sources := 0
+			for node in game.island.stage_art.find_children("*", "MeshInstance3D", true, false):
+				var item := node as MeshInstance3D
+				if item.is_in_group(StaticBatch.GROUP_NAME):
+					stage_batches.append(item)
+			for child in game.island.stage_art.get_children():
+				if child.has_meta("static_batch_sources"):
+					stage_sources += (child.get_meta("static_batch_sources") as Array).size()
+			_check(not stage_batches.is_empty() and stage_batches.size() <= 60, "The Cove stage art is merged to at most 60 draws (got %d)" % stage_batches.size())
+			_check(stage_sources >= 450, "The Cove stage batches at least 450 authored source meshes (got %d)" % stage_sources)
+			var stage_meshes: int = game.island.stage_art.find_children("*", "MeshInstance3D", true, false).size()
+			_check(stage_meshes >= 490, "No authored Cove stage mesh disappears during batching (got %d)" % stage_meshes)
+			var sources_alive := true
+			for child in game.island.stage_art.get_children():
+				if not child.has_meta("static_batch_sources"):
+					continue
+				for source in child.get_meta("static_batch_sources"):
+					if not is_instance_valid(source) or source.is_queued_for_deletion():
+						sources_alive = false
+			_check(sources_alive, "No authored stage prop is freed by batching")
+			var material_batches := 0
+			var shadowed_batches := 0
+			for item in stage_batches:
+				if item.mesh == null or item.mesh.get_surface_count() == 0:
+					continue
+				if item.mesh.surface_get_material(0) is StandardMaterial3D:
+					material_batches += 1
+				if item.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+					shadowed_batches += 1
+			_check(material_batches == stage_batches.size(), "Every merged stage surface keeps its authored material (got %d of %d)" % [material_batches, stage_batches.size()])
+			_check(shadowed_batches >= 10, "Merged stage surfaces preserve cast shadows (got %d)" % shadowed_batches)
+			var stage_ids: Array = game.island.stage_parts.keys()
+			_check(not stage_ids.is_empty(), "The Cove still attaches its authored mechanisms")
+			if not stage_ids.is_empty():
+				var stage_key := String(stage_ids[0])
+				var pair: Array = game.island.stage_parts[stage_key]
+				game.island._stage_state(stage_key, true)
+				await _frames(1)
+				_check((pair[1] as Node3D).visible and not (pair[0] as Node3D).visible, "Opening a merged mechanism still toggles closed to open")
+				game.island._stage_state(stage_key, false)
+				await _frames(1)
+				_check((pair[0] as Node3D).visible and not (pair[1] as Node3D).visible, "Closing a merged mechanism still toggles open to closed")
+				game.island._stage_state(stage_key, game.progress.solved.has(stage_key))
+			var lesson_batches := 0
+			for lesson in game.island.lessons:
+				if lesson.has_meta("static_batch_nodes"):
+					lesson_batches += 1
+			_check(lesson_batches == game.island.lessons.size(), "Every Cove lesson base is batched (got %d of %d)" % [lesson_batches, game.island.lessons.size()])
+			var friend_batches := 0
+			for friend in game.island.friends:
+				if friend.has_meta("static_batch_nodes"):
+					friend_batches += 1
+			_check(friend_batches == game.island.friends.size(), "Every Cove friend keeps its animated root and batches its pieces (got %d of %d)" % [friend_batches, game.island.friends.size()])
+			_check(is_instance_valid(game.island.beachcomber) and game.island.beachcomber.body.has_meta("static_batch_nodes"), "Admiral Pinch's animated bucket parts are batched")
+			var still := stage_batches[0].global_transform if not stage_batches.is_empty() else Transform3D()
+			var reduced_was: bool = explorer.reduced_motion
+			explorer.reduced_motion = true
+			game.island.tick(0.2, explorer)
+			await _frames(1)
+			_check(stage_batches.is_empty() or still.is_equal_approx(stage_batches[0].global_transform), "Reduced motion leaves merged stage geometry where it was")
+			explorer.reduced_motion = false
+			game.island.tick(0.2, explorer)
+			await _frames(1)
+			_check(stage_batches.is_empty() or still.is_equal_approx(stage_batches[0].global_transform), "Normal motion leaves merged static stage geometry where it was")
+			explorer.reduced_motion = reduced_was
 			_check(not game.island.wonder_line.is_empty() and game.catalog.clip(str(game.island.wonder_line[0])) != null, "The lighthouse keeps its spoken wonder")
 			var bottle := game.island.secrets.get("cove-bottle") as Node3D
 			var bottle_spec: Dictionary = game.island.secret_specs.get("cove-bottle", {})

@@ -287,6 +287,9 @@ func _ensure_playing() -> void:
 	if game.hud.modal_open() or game.hud.celebration_book_open():
 		return
 	game.hud.hide_menu()
+	# A focus-out pause can leave the tree paused even after the menu closes;
+	# captures and walks must resume the ordinary play loop, not a frozen frame.
+	paused = false
 	explorer.set_active(true)
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -502,14 +505,23 @@ func _frame_and_capture(treasure: Node3D, name: String, distance := 3.1) -> void
 ## Walk forward until the save records the discovery; returns whether it did.
 func _walk_into(id: String, line: Array) -> bool:
 	var start: Vector3 = explorer.global_position
+	_ensure_playing()
 	_key(KEY_W, true)
 	var found := false
 	for i in 180:
+		# A console window can steal focus between the still and this walk; the
+		# same ordinary forward action has to be re-asserted, not a velocity.
+		if not Input.is_action_pressed("forward"):
+			Input.action_press("forward")
+			move_fallbacks += 1
+		if not explorer.active:
+			_ensure_playing()
 		await physics_frame
 		if game.progress.discoveries.has(id):
 			found = true
 			break
 	_key(KEY_W, false)
+	Input.action_release("forward")
 	await _frames(3)
 	if not found:
 		var treasure := game.island.secrets.get(id) as Node3D
