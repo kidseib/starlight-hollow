@@ -17,9 +17,9 @@ Release notes for every build are generated from this file by
 **The Cove draws less; every prop stays.** No new tag; `godot-alpha.11.3` stays the first-slice release.
 
 - The Cove's authored puzzle stalls, lesson wood, friends, Admiral Pinch's bucket parts and curios now draw as a handful of merged meshes sharing exact authored materials. Every original prop is still there; its source is hidden, not deleted.
-- At 1920×1010 with VSync off, the same close-lighthouse scene and camera measured **692.0 draw calls authored and 410.0 batched**, saving **282.0 (40.8%)**. Against the previous **688.0** baseline the saving is **278.0 (40.4%)**; the 450 target now has **40 calls of headroom** for this scene sample. HUD was hidden in both states, matching the 688.0 baseline condition.
+- At 1920×1010 with VSync off, the same close-lighthouse scene and camera measured **687.0 draw calls authored and 405.0 batched**, saving **282.0 (41.0%)**. Against the previous **688.0** baseline the saving is **283.0 (41.1%)**; the 450 target now has **45 calls of headroom** for this scene sample. HUD was hidden in both states, matching the 688.0 baseline condition.
 - Opened before/after stills and the right-stall crop keep the lighthouse, all stalls and signs (including 4 / 5 / 6), posts, foliage, shoreline, water, clouds, colours and silhouettes. Only bottom grass/shore pixels differ at the 12/765 threshold; no visible content is hidden, dropped or repainted.
-- Verified at code `d8cfd7e`: suite 32/0, real-route campaign 207/0, `island_hours` 226/0 with new batching/no-content-lost/reduced-motion/material assertions, native Cove capture 36/0 in 65 s. Windows export is not yet verified.
+- Verified at code `d8cfd7e` + audit fix `f8b13a1`: suite 32/0, real-route campaign 207/0, `island_hours` 229/0 with new batching/no-content-lost/reduced-motion/material assertions, native Cove capture 36/0 in 61 s. Windows export is not yet verified.
 
 ## Alpha 11.4 first slice — 5 December 2026 (godot-development)
 
