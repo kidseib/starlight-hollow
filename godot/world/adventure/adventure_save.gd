@@ -14,6 +14,8 @@ var pages: Dictionary = {}
 ## Character moments that earn a Codex story page but are not lesson puzzles.
 ## The page ids are content-owned here so an edited save cannot invent a page.
 var story_pages: Dictionary = {}
+const STORY_PAGE_HONEY_NEST := "honey-nest"
+const STORY_PAGE_IDS := {STORY_PAGE_HONEY_NEST: true}
 var zone := "meadow"
 var bundles := {"petal": 0, "dust": 0, "mote": 0}
 var gifts := {"petal": 0, "dust": 0, "mote": 0}
@@ -66,7 +68,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
-	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "honey-nest": true}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true}
+	story_ids[STORY_PAGE_HONEY_NEST] = true
 	for quest: Dictionary in content.quests.values():
 		quest_ids[quest.id] = true
 		if quest.has("sluice"):
@@ -100,7 +103,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		for i in content.zones[id].sparkles.size():
 			sparkle_ids["%s:%d" % [id, i]] = true
 	collected = _known_ids(latest.get("collected"), sparkle_ids)
-	story_pages = _known_ids(latest.get("story_pages"), {"honey-nest": true})
+	story_pages = _known_ids(latest.get("story_pages"), STORY_PAGE_IDS)
 	var saved_pages: Variant = latest.get("pages")
 	if saved_pages is Dictionary:
 		for world: Dictionary in content.zones.values():
@@ -114,6 +117,14 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	story = _known_ids(latest.get("story"), story_ids)
+	# Story pages are the single owner of character-page discovery. Older or
+	# interrupted saves may carry only the narrative flag; migrate it now that
+	# story has loaded so the world, HUD and ledger cannot disagree and leave a
+	# lit nest with 0 pages. Keep the narrative flag derived from the page.
+	if story.has(STORY_PAGE_HONEY_NEST):
+		story_pages[STORY_PAGE_HONEY_NEST] = true
+	if story_pages.has(STORY_PAGE_HONEY_NEST):
+		story[STORY_PAGE_HONEY_NEST] = true
 	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
 	for id: String in saved_stars:
 		if berry_requirements_met(id):

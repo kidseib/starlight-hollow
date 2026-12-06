@@ -12,6 +12,15 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Alpha 11.4 first slice — 5 December 2026 (godot-development)
+
+**Honey's Nest.** No new tag; `godot-alpha.11.3` stays the first-slice release.
+
+- Honey has a private twig nest tucked under a Star Tree bough in Sunbeam Meadow. Walk up and zap it with the ordinary ray to hear her line: “That's my nest. I built it out of warm things. Do not make it weird.”
+- The first look earns one **Story page** in the Codex, not a treasure. The nest stays warm and lit, a cream page rises out of the bowl, and warm motes drift from it; reduced motion holds the light and page still. Re-zapping replays the line without paying twice, and the page survives a rebuild and reload.
+- The nest is one MultiMesh twig batch plus a few small props: it adds **13 measured draw calls** and stays in the Meadow hub's visibility contract. It is a character prop, not a landmark: no sixth landmark branch, and the rotor seam is unchanged.
+- Verified at code `35bb0da`: suite 32/0 (199 s), native campaign 108/0 in 362 s (505 turn / 49 pitch, 0 look / 1 move fallback), `island_hours` 212/0, native nest capture 24/0 in 45 s with exact voice/caption, Codex Story pages 1, hidden-on-other-islands, rebuild and reload. The separate Cove scene remains 688.0 calls against 681.0, so the 450-call Cove pass stays W-13.
+
 ## Alpha 11.3 fifth slice — 5 December 2026 (godot-development)
 
 **The Storysong Stage and Curtain Call.** No new tag; `godot-alpha.11.3` stays the first-slice release.

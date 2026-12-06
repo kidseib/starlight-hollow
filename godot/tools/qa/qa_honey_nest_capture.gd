@@ -23,7 +23,8 @@ func _scenario() -> void:
 	_check(walked, "The player walks the Meadow path to Honey's nest")
 	explorer.camera.make_current()
 	_aim_at(game.honey_nest.global_position + Vector3(0, 0.1, 0))
-	await _frames(4)
+	await _wait_for_caption_clear()
+	await _frames(2)
 	await _capture("honey-nest-before")
 	explorer.aim.force_raycast_update()
 	_check(explorer.aim.get_collider() == game.honey_nest_target, "The nest target is visible from the Star Tree path")
@@ -66,13 +67,14 @@ func _scenario() -> void:
 	_check(game.progress.story_pages.size() == 1, "The rebuilt world keeps exactly one story page")
 	_check(game.honey_nest != null and game.honey_nest_halo.visible, "The rebuilt nest stays warm")
 	var reload := AdventureSave.new(game.catalog, game.save_base)
-	_check(reload.story.has("honey-nest") and reload.story_pages.has("honey-nest"), "A disk reload keeps Honey's nest page")
+	_check(reload.story.has("honey-nest") and reload.story_pages.has("honey-nest"), "A disk save keeps Honey's nest page")
 	var walked_back := await _walk_to(Vector3(3.2, 0, 9.3), 1.0, 18.0)
 	_check(walked_back, "The player walks back to the rebuilt nest")
 	explorer.camera.make_current()
 	_aim_at(game.honey_nest.global_position + Vector3(-0.55, 1.05, 0.15))
-	await _frames(4)
-	await _capture("honey-nest-reload")
+	await _wait_for_caption_clear()
+	await _frames(2)
+	await _capture("honey-nest-rebuilt")
 
 	game.hud.toggle_codex()
 	game.hud.codex_page = 1
@@ -82,6 +84,30 @@ func _scenario() -> void:
 	_check(rebuilt_label != null and rebuilt_label.text == "Story pages   1", "The rebuilt Codex still shows one story page")
 	game.hud._close_codex()
 	await _measure_nest()
+
+	# Close the loop with a new game process, not another in-memory rebuild.
+	# The save file now owns the page and the next boot must read it back.
+	await _shutdown()
+	await _boot()
+	await _skip_cinematic()
+	await _wait_for_caption_clear()
+	_check(game.progress.story_pages.has("honey-nest") and game.progress.story_pages.size() == 1, "A fresh boot reads back exactly one Story page")
+	_check(game.honey_nest != null and game.honey_nest_halo.visible and game.honey_nest_page.visible, "A fresh boot rebuilds the warm nest and its page")
+	var walked_from_boot := await _walk_to(Vector3(3.2, 0, 9.3), 1.0, 18.0)
+	_check(walked_from_boot, "The player walks to the nest after a fresh boot")
+	explorer.camera.make_current()
+	_aim_at(game.honey_nest.global_position + Vector3(-0.55, 1.05, 0.15))
+	await _wait_for_caption_clear()
+	await _frames(2)
+	await _capture("honey-nest-reload")
+
+	game.hud.toggle_codex()
+	game.hud.codex_page = 1
+	game.hud._render_codex()
+	await _frames(3)
+	var boot_label := game.hud.codex_content.get_child(2) as Label
+	_check(boot_label != null and boot_label.text == "Story pages   1", "A fresh boot still shows one Story page")
+	game.hud._close_codex()
 
 
 func _measure_nest() -> void:

@@ -89,6 +89,7 @@ var honey_nest_page: MeshInstance3D
 var honey_nest_light: OmniLight3D
 var honey_nest_motes: CPUParticles3D
 var honey_nest_page_ready := false
+var honey_nest_hold_target := Vector3.INF
 var star_planted := false
 var tree_unfold := 0.0
 var restore_canopy: Node3D
@@ -1430,7 +1431,6 @@ func _add_honey_nest() -> void:
 	honey_nest.name = "HoneyNest"
 	honey_nest.position = Vector3(2.8, 2.52, 5.6)
 	add_child(honey_nest)
-	meadow_extras.append(honey_nest)
 	var twig := Scenery.material(Color("#6b4933"), 0.0)
 	var bark := Scenery.material(Color("#76543a"), 0.0)
 	# A short bough carries the nest out of the trunk so its silhouette reads
@@ -1553,7 +1553,7 @@ func _add_twig_bundle(twigs: Array[Transform3D], surface: Material) -> void:
 
 
 func _refresh_honey_nest() -> void:
-	var found: bool = progress.story.get("honey-nest", false)
+	var found: bool = progress.story_pages.has(AdventureSave.STORY_PAGE_HONEY_NEST)
 	honey_nest_page_ready = found
 	if is_instance_valid(honey_nest_glow):
 		var glow_mat := honey_nest_glow.material_override as StandardMaterial3D
@@ -1572,23 +1572,27 @@ func _refresh_honey_nest() -> void:
 
 func _zap_honey_nest() -> void:
 	if not honey_nest_page_ready:
-		progress.story["honey-nest"] = true
-		progress.story_pages["honey-nest"] = true
+		progress.story_pages[AdventureSave.STORY_PAGE_HONEY_NEST] = true
+		progress.story[AdventureSave.STORY_PAGE_HONEY_NEST] = true
 		progress.write()
 		_refresh_honey_nest()
 		if is_instance_valid(sound):
 			sound.effect("coin")
 		if is_instance_valid(island) and is_instance_valid(island.honey):
 			island.honey.perform("warm", 4.0)
-			island.honey.hold_at = honey_nest.global_position + Vector3(-0.95, 0.48, 1.15)
-			get_tree().create_timer(4.2).timeout.connect(_release_honey_nest)
+			honey_nest_hold_target = honey_nest.global_position + Vector3(-0.95, 0.48, 1.15)
+			island.honey.hold_at = honey_nest_hold_target
+			get_tree().create_timer(4.2).timeout.connect(_release_honey_nest.bind(honey_nest_hold_target))
 	# Re-zapping replays the caption but never pays a second page.
 	_record(HONEY_NEST_LINE)
 
 
-func _release_honey_nest() -> void:
-	if is_instance_valid(island) and is_instance_valid(island.honey):
+func _release_honey_nest(target: Vector3) -> void:
+	# A later festival or finale hold may own Honey's attention now; only release
+	# the exact nest hold this timer created.
+	if is_instance_valid(island) and is_instance_valid(island.honey) and island.honey.hold_at.is_equal_approx(target):
 		island.honey.hold_at = Vector3.INF
+		honey_nest_hold_target = Vector3.INF
 
 
 func _honey_nest_tick(_delta: float) -> void:

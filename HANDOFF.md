@@ -4,7 +4,28 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.3 fifth slice shipped (5 December 2026, final code `a5c9320`;
+> **Alpha 11.4 first slice shipped (5 December 2026, code `35bb0da`; no new
+> tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow
+> at `[2.8, 2.52, 5.6]`. Walk the ordinary path and zap it with the ordinary
+> ray: the baked `story-honey-nest` line plays and is captioned exactly, and
+> the first **Codex Story page** is earned instead of a treasure. The nest
+> stays warm and lit; a cream page rises from the woven bowl and warm motes
+> drift from it. Reduced motion holds the light and page and stops the motes.
+> The page and `honey-nest` story flag survive a rebuild and reload; re-zapping
+> never pays twice. `AdventureSave.story_pages` is allow-listed and separate
+> from lesson `pages`; edited saves cannot invent a page and old saves without
+> the field still load. The 16 twigs are one MultiMesh; the prop adds **13.0
+> draw calls** at 1920×1010 (287.0 / 5.51 ms / 6.81 ms p95, baseline 274.0).
+> It is a character prop, not a landmark: no new `island_runtime.gd` branch and
+> the rotor seam is unchanged. `island_hours` **212/0**; native capture
+> **24/0 in 45 s** in `godot/build/qa/alpha11.4-honeynest-capture5/` with exact
+> voice/caption, Story pages 1, hidden-on-Grove, rebuild and reload; suite
+> **32/0 in 199 s**; native campaign **108/0 in 362 s** (505/49, 0 look / 1
+> move fallback; gate 576 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
+> W-13 gap is unchanged. Tags `godot-alpha.11.0`–`11.3` remain at `c4a263e` /
+> `f7dbaf1` / `fea35f6` / `00a640e`.
+
+> **Previous checkpoint — Alpha 11.3 fifth slice shipped (5 December 2026, final code `a5c9320`;
 > initial `04074be`, hardening and measurement `dbf5d21`; no new tag).**
 > Letterleaf Grove's Words landmark is now an authored puppet stage:
 > **11 MeshInstance3D nodes / 14,804 triangles / 7,550 source vertices /

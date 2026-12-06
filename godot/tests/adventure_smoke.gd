@@ -105,7 +105,7 @@ func _run() -> void:
 	legacy_file.store_string(JSON.stringify({"version": 1, "revision": 1, "story": ["honey-nest"]}))
 	legacy_file.close()
 	var legacy := AdventureSave.new(game.catalog, legacy_base)
-	_check(legacy.story.has("honey-nest") and legacy.story_pages.is_empty(), "An older save without story_pages loads without inventing a page")
+	_check(legacy.story.has("honey-nest") and legacy.story_pages.has("honey-nest"), "An older story-only save migrates one story page")
 	DirAccess.remove_absolute("%s-0.json" % hostile_base)
 	DirAccess.remove_absolute("%s-0.json" % legacy_base)
 	await _exercise_legacy()
@@ -115,6 +115,30 @@ func _run() -> void:
 			break
 	await _exercise_return_lantern()
 	await _stop_game()
+	# Boot the real Meadow from a story-only legacy checkpoint. This proves the
+	# migration reaches the world, not just the save object: the nest is lit and
+	# zapping cannot strand the child at Story pages 0.
+	var legacy_world_base := "%s-legacy-world" % base
+	var legacy_world_file := FileAccess.open("%s-0.json" % legacy_world_base, FileAccess.WRITE)
+	legacy_world_file.store_string(JSON.stringify({"version": 1, "revision": 1, "zone": "meadow", "story": ["honey-nest"]}))
+	legacy_world_file.close()
+	var legacy_game = GAME.instantiate()
+	legacy_game.save_base = legacy_world_base
+	root.add_child(legacy_game)
+	await _frames(5)
+	legacy_game._enter()
+	if is_instance_valid(legacy_game.cinematic) and legacy_game.cinematic.playing:
+		legacy_game.cinematic.finish()
+	await _frames(4)
+	legacy_game.explorer.reduced_motion = true
+	_check(legacy_game.progress.story_pages.has("honey-nest") and legacy_game.honey_nest_page_ready, "A legacy story-only world boots with its migrated page")
+	_check(legacy_game.honey_nest_halo.visible and legacy_game.honey_nest_light.light_energy > 0.0, "The migrated legacy nest is warm before any zap")
+	legacy_game.honey_nest_target.zap()
+	await _frames(3)
+	_check(legacy_game.progress.story_pages.size() == 1, "Zapping a migrated legacy nest cannot strand Story pages at zero")
+	legacy_game.queue_free()
+	await _frames(2)
+	DirAccess.remove_absolute("%s-0.json" % legacy_world_base)
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
 	print("Adventure smoke: %d failure(s)" % errors)
