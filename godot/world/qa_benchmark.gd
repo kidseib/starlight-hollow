@@ -17,7 +17,9 @@ var target_seconds := 20.0
 var warmup_seconds := 4.0
 var elapsed := 0.0
 var sampling := false
+var started_ms := 0
 var frames: Array[float] = []
+var frame_at: Array[float] = []
 var draws: Array[float] = []
 var primitives: Array[float] = []
 var cove_mode := false
@@ -40,7 +42,15 @@ func _ready() -> void:
 		return
 	if is_instance_valid(game) and game.has_method("_enter"):
 		game._enter()
-	await get_tree().create_timer(0.4).timeout
+	# The cinematic is measured by qa_first_fifteen and the opening capture.
+	# This probe is the gameplay floor: put the child in control first, then
+	# warm up, so a cinematic line cue cannot masquerade as a gameplay hitch.
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		game.cinematic.finish()
+	if game.has_method("_begin_play"):
+		game._begin_play()
+	await get_tree().create_timer(0.8).timeout
+	started_ms = Time.get_ticks_msec()
 	sampling = true
 
 
@@ -51,6 +61,7 @@ func _process(delta: float) -> void:
 	if elapsed < warmup_seconds:
 		return
 	frames.append(delta)
+	frame_at.append(elapsed)
 	draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 	primitives.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 	memory_peak = maxf(memory_peak, Performance.get_monitor(Performance.MEMORY_STATIC_MAX))
@@ -70,6 +81,13 @@ func _finish() -> void:
 	for value: float in frames:
 		total += value
 	var mean := total / float(frames.size())
+	# Keep the worst moments with their clock position. A single cold shader or
+	# level transition is very different from a repeated gameplay hitch, and the
+	# aggregate max alone cannot tell them apart.
+	var worst: Array[Dictionary] = []
+	for i in frames.size():
+		worst.append({"at": frame_at[i], "ms": frames[i] * 1000.0})
+	worst.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.ms) > float(b.ms))
 	var report := {
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"engine": Engine.get_version_info().string,
@@ -80,12 +98,17 @@ func _finish() -> void:
 		"window_height": DisplayServer.window_get_size().y,
 		"mode": "windowed" if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED else str(DisplayServer.window_get_mode()),
 		"seconds": target_seconds,
+		"phase": "gameplay",
+		"started_ms": started_ms,
 		"frames": frames.size(),
 		"fps_mean": 1.0 / mean,
 		"frame_ms_mean": mean * 1000.0,
 		"frame_ms_median": _pick(sorted, 0.50) * 1000.0,
 		"frame_ms_p95": _pick(sorted, 0.95) * 1000.0,
+		"frame_ms_p99": _pick(sorted, 0.99) * 1000.0,
 		"frame_ms_max": sorted[sorted.size() - 1] * 1000.0,
+		"warmup_seconds": warmup_seconds,
+		"frame_ms_worst": worst.slice(0, mini(8, worst.size())),
 		"frame_ms_min": sorted[0] * 1000.0,
 		"draw_calls_mean": _mean(draws),
 		"draw_calls_max": _max(draws),
@@ -95,6 +118,7 @@ func _finish() -> void:
 		"video_memory_bytes": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),
 		"node_count": Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		"data_root": StoragePaths.root(),
+		"voice_cached": game.catalog.recordings.size() if is_instance_valid(game) and game.catalog != null else 0,
 	}
 	DirAccess.make_dir_recursive_absolute(StoragePaths.log_dir())
 	var path := StoragePaths.log_dir().path_join("benchmark.json")

@@ -39,6 +39,10 @@ func _init() -> void:
 	var opening: Dictionary = zones.get("meadow", {}).get("opening", {})
 	cinematic = opening.get("cinematic", [])
 	cinematic_at = opening.get("cinematic_at", [])
+	# The cold open and Honey's guide lines are the first clips a child hears.
+	# Loading them at boot removes a first-use Ogg hitch from the opening and
+	# from the idle guidance that follows it.
+	_preload_prefixes(["opening-", "honey-"])
 
 
 func glyph(index: int) -> AtlasTexture:
@@ -59,6 +63,20 @@ func clip(id: String) -> AudioStream:
 	if not recordings.has(id):
 		recordings[id] = load("res://assets/adventure_voice/%s.ogg" % id)
 	return recordings[id]
+
+
+func _preload_prefixes(prefixes: Array[String]) -> void:
+	var folder := DirAccess.open("res://assets/adventure_voice")
+	if folder == null:
+		return
+	for file in folder.get_files():
+		if not file.ends_with(".ogg"):
+			continue
+		var id := file.get_basename()
+		for prefix in prefixes:
+			if id.begins_with(prefix):
+				clip(id)
+				break
 
 
 static func vec(items: Array) -> Vector3:

@@ -62,7 +62,23 @@ answer cards use 1.04 m targets, leaving a clean gap. A gold ring around the
 board marks the replay affordance; it hides during practice and returns on the
 next solve.
 
-### 4. Sound and landing polish
+### 4. Startup and first-use voice hitch
+
+The first packaged 30 s smoke measured **112.3 fps mean, 9.09 ms p95** but a
+**146.85 ms** maximum. A new worst-frame timeline in `qa_benchmark.gd` showed
+the 118–142 ms spikes landing on opening-cinematic line cues, not on the open
+play view. The benchmark now finishes the cinematic, begins play, warms for 4 s
+and samples actual gameplay; `qa_first_fifteen` remains the cinematic evidence.
+
+The gameplay probe then exposed a smaller but real floor break: a **23.07 ms**
+frame (43.3 fps) when Honey's first idle guide line was loaded on demand. The
+cold open and Honey are the first voice a child hears, so `AdventureContent`
+now preloads the 118 `opening-*` and `honey-*` clips at boot (about 4 MB). The
+same probe now reports **81.47 fps mean, 13.33 ms p95, 14.19 ms p99 and
+14.91 ms worst (67 fps instantaneous)** with 118 clips cached. This is
+measured in the editor at 1920×1010; the packaged re-measure is recorded below.
+
+### 5. Sound and landing polish
 
 - `jump`, `land`, `tool`, `zap_hit` and `step-grass` / `step-stone` /
   `step-sand` / `step-wood` / `step-cave` are generated and shipped.
@@ -84,6 +100,8 @@ next solve.
 | `island_hours_smoke` (`build/qa/island-hours-11.5.log`) | **PASS — 288 checks, 0 failures** |
 | Native `qa_alpha11_5_capture` (`godot/build/qa/alpha11.5-capture-5/`) | **PASS — 38 checks, 0 failures, 38 s**; includes the relit practice lantern |
 | Native held-tool sample, 1920×1010, HUD hidden, VSync off | **447.0 mean draws / 8.38 ms mean / 9.70 ms p95**, baseline 437.0, **10.0-call delta** |
+| Gameplay QA benchmark, editor, 1920×1010, before voice preload | 80.05 fps mean, p95 13.64 ms, p99 13.89 ms, **max 23.07 ms** (43.3 fps) on a first-use Honey clip |
+| Gameplay QA benchmark, editor, 1920×1010, after voice preload | **81.47 fps mean / 12.27 ms mean / 13.33 ms p95 / 14.19 ms p99 / 14.91 ms max** (67.1 fps instantaneous), 118 clips cached |
 | `falls-count` row remix note | authored `4:43,6:44,5:45` → current `5:45,3:55,2:53` |
 | Practice replay | solved row → sign → practice re-armed → practice solved; solved/page/star counts unchanged |
 | Full suite (`build/qa/alpha11.5-suite.log`) | **PASS — 33 scripts, 0 failures, 1,872 PASS lines** |
