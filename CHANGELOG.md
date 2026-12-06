@@ -12,6 +12,17 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Alpha 11.4 third slice — 6 December 2026 (godot-development)
+
+**Page Puff has two endings. You only get to pick one. Obviously.** No new tag.
+
+- Letterleaf Grove now has Page Puff's little story stand. Two pictures hang on it: **MOSSY**, the sleepy ending, and **STARRY**, the daring one. Zap either with the ordinary ray and Page Puff acts out that ending.
+- The chosen ending opens a big framed page with its own picture, changes the shelf tableau and warms the lamp. The other card disappears for good, so the story you chose stays your story.
+- Each ending has Page Puff's exact baked line: “Ooh, a sleepy ending! The moth gets the pillow. Obviously.” or “A daring ending! The kite gets the moon. Obviously.” It earns one Codex Story page, never a treasure, and retelling never pays twice.
+- The chosen page survives island rebuilds, saves and fresh boots. Reduced motion holds the mobile, kite and moth still while keeping the earned page and light. The page is a real front-facing illustrated page, not a tiny card on a shelf.
+- The stand sits clear of the nearby Storykeeper lesson, so its instruction cannot cut Page Puff's line, and the Codex names the ending you chose. A damaged save that somehow holds both endings is repaired to one.
+- Verified: `island_hours` 287/0 (37 new checks), suite 32/0 with 1,390 PASS lines, native story capture 45/0 in 94 s with a real Words-arrival walk, exact line/caption, Codex total and ending, rebuild, disk reload and fresh boot, a separate Godot OS process 9/0 in 3 s, and a measured 40.0-call stand delta. Native campaign 108/0 in 431 s (550 turn / 49 pitch, 0 look / 1 move fallback); Windows EXE 212,131,144 bytes; packaged smoke 116.3 fps / 8.60 ms mean / 644 mean draws / 129.8 MB.
+
 ## Alpha 11.4 second slice — 6 December 2026 (godot-development)
 
 **Wick's Almost-Works Bench finally works. Mostly.** No new tag.

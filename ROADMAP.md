@@ -9,7 +9,7 @@ and their acceptance criteria live in this file; item detail is in
 The product is the native Godot 4.7.2 adventure on `godot-development`,
 Windows-first. `MISSION_STATE.md` is the live checkpoint and `AGENTS.md` §14 is
 the operating contract. Alpha 8 and Alpha 9 are closed history; **Alpha 11.3 is
-open with five of ten slices shipped, and Alpha 11.4 is open with its first two
+open with five of ten slices shipped, and Alpha 11.4 is open with its first three
 character slices.** The 11.3 first slice is annotated tag `godot-alpha.11.3`
 (object `df94d11`) at `00a640e` (5 December 2026); the second is on
 `godot-development` at `fcecd25`, the third at `df37f31`, the fourth at
@@ -22,7 +22,16 @@ Bench** is the second at `447a330` (feature `ac4898a`): a crank bench beside the
 **ALMOST → WORKS*** sign, a baked line in Wick's voice, a persistent working
 state, 18 new focused checks, native capture 53/0 in 85 s with a real
 arrival walk, rebuild and fresh boot, and native campaign
-108/0 in 366 s. The Grove
+108/0 in 366 s. **Page Puff's Choose the Next Page** is the third at
+`fe43a46` (feature `d66a331`): a two-card sleepy/daring ending choice beside
+Page Puff in Letterleaf Grove, each ending a baked `af_sky` line and a
+persistent framed page/tableau, exactly one Codex Story page, an inert unchosen
+card, reduced-motion hold, and a stand placed outside the nearby lesson's
+10.5 m prompt so Page Puff's line cannot be cut. Audit hardening also adds one
+`chosen` signal/writer, a hostile two-ending repair and a named Codex ending.
+37 new focused checks, a 45/0 native capture in 94 s with a real arrival walk,
+rebuild, reload and fresh boot, a separate Godot process 9/0 in 3 s, and a
+measured **40.0-call** stand delta. The Grove
 storybook, Tallybrook Falls mill wheel, Pattern Peaks pattern tower, Pebblecount
 Cove lighthouse and Words puppet stage are all hand-authored Blender landmarks,
 with the night-only **Moonribbon**, the dusk/night **Last Drop**, the dusk/night
@@ -89,7 +98,7 @@ evidence.
 | **11.1** | Every Island Has an Hour | Per-island lighting, atmosphere and environmental storytelling | **Released** as `godot-alpha.11.1` at `f7dbaf1`: release gate 32/0 suite + 103/0 campaign in 382 s; `island_hours` 80/80; forced-unfocused 103/0 with 504/49 injected steps; packaged smoke 116.4/116.7 FPS / 634 mean draw calls; det warnings fixed. Human evidence open |
 | **11.2** | Secrets Worth Telling | Exploration, collectibles, replayability, postgame returns | **Released** as `godot-alpha.11.2` at `fea35f6`: Moon Kettle, Sun Teacup, Between Bell, shared hour windows, corrected Codex ledger; gate 32/0 suite + 103/0 campaign in 449 s, native three-find capture 34/0 in 46 s, `island_hours` 110/110. Human evidence open |
 | **11.3** | Faces and Places | Original Blender landmarks, props and expressive animation | **In progress (5/10).** Grove storybook and Moonribbon tagged at `00a640e`; Falls mill wheel and Last Drop at `fcecd25`; Peaks pattern tower and Cloud Button at `df37f31`; Cove lighthouse and Tide Mail at `22cb51e`; Words puppet stage and Curtain Call at `a5c9320` (no new tag). Final gate 32/0 + 108/0 in 614 s, `island_hours` 193/193, capture 32/0 in 58 s with measured 11.0-call delta and 373.0-call Words scene; the separate Cove scene is 688.0 calls, so the absolute 450-call pass remains W-13. Five targets, sources/hashes/credits and character idles remain |
-| **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | **In progress (2/3).** Honey's Nest ships at `ed5695d`: a hidden Star Tree discovery, one baked line, one Codex Story page, a persistent warm world change, and 212/0 focused checks, 29/0 capture in 79 s, 32/0 suite in 193 s and a final 108/0 campaign in 360 s. Wick's Almost-Works Bench ships at `447a330` (feature `ac4898a`): an ordinary-ray crank bench beside the Falls mill, a real ALMOST → WORKS* sign, a baked `story-wick-bench` line, one Codex Story page, persistent gear/bird/lamp state, reduced-motion hold, 250/0 focused checks, native capture 53/0 in 85 s with a real arrival walk, rebuild and fresh boot, suite 32/0, campaign 108/0 in 366 s and a green Windows export/smoke. A character beat on every remaining island, two hauntings and postgame relationship evolution remain. **Seam exception:** both beats deliberately use the existing Scenery/ZapTarget/save/voice/Codex seams, not a sixth `landmark_art.gd` landmark; the registry and rotor seam are untouched |
+| **11.4** | Honey and the Others | Relationships, visual comedy, supernatural encounters | **In progress (3/7 character beats).** Honey's Nest ships at `ed5695d`: a hidden Star Tree discovery, one baked line, one Codex Story page, a persistent warm world change, and 212/0 focused checks, 29/0 capture in 79 s, 32/0 suite in 193 s and a final 108/0 campaign in 360 s. Wick's Almost-Works Bench ships at `447a330` (feature `ac4898a`): an ordinary-ray crank bench beside the Falls mill, a real ALMOST → WORKS* sign, a baked `story-wick-bench` line, one Codex Story page, persistent gear/bird/lamp state, reduced-motion hold, 250/0 focused checks, native capture 53/0 in 85 s with a real arrival walk, rebuild and fresh boot, suite 32/0, campaign 108/0 in 366 s and a green Windows export/smoke. Page Puff's Choose the Next Page ships at `fe43a46` (feature `d66a331`): a two-card sleepy/daring choice beside Page Puff in Letterleaf Grove, two baked `af_sky` lines with exact captions, one allow-listed Codex Story page, a persistent framed page/tableau/lamp, an inert unchosen card, reduced-motion hold, a hostile two-ending repair, a named Codex ending, and a stand placed outside the nearby lesson's 10.5 m prompt, 287/0 focused checks (37 new), native capture 45/0 in 94 s with a real arrival walk, rebuild, reload and fresh boot, a separate Godot process 9/0, suite 32/0, and a measured 40.0-call stand delta. Character beats on Grove, Peaks, Cove and Hollow, two hauntings and postgame relationship evolution remain. **Seam exception:** all three beats deliberately use the existing Scenery/ZapTarget/save/voice/Codex seams, not a sixth `landmark_art.gd` landmark; the registry and rotor seam are untouched |
 | **11.5** | Sound That Carries | Music, ambience, SFX and voice balance | Loudness map across four voices; ambience beds; no overlapping lines in a capture audit |
 | **11.6** | Hands and Eyes | Movement, camera, targeting, controller, UI, accessibility | All four inputs on every core action; remap; caption scale; camera never traps |
 | **11.7** | Forty Frames of Headroom | Draw calls, memory and frame pacing on the ROG Ally Z1 | **In progress (packaged Cove slice).** `d8cfd7e` + `f8b13a1` + `73aee29` + `f87b0a1` merges Cove static art by exact material and measures **690.0 → 408.0** calls in the hidden-HUD native world at 1920×1010 VSync off (**282.0 saved, 40.9%**). The packaged EXE is now built and launched; its **persistent-HUD-visible** 1920×1010 Cove sample measures **620 → 350** calls (**270 saved, 43.5%**) with **728.5 MiB** peak process working set. An agreed memory ceiling and next-busiest-scene samples remain |
@@ -109,7 +118,7 @@ evidence.
 | W3 | Exploration, secrets, collectibles, replay | 3 — 11.2 | **Released in `godot-alpha.11.2` at `fea35f6`:** Moon Kettle, Sun Teacup, Between Bell, hour windows, Codex ledger and a three-find native capture; next three postgame return reasons per island |
 | W4 | Lighting, scenery, atmosphere, storytelling | 4 — 11.1 | **Released in `godot-alpha.11.1` at `f7dbaf1`:** seven island hours, hourglasses, stars/fireflies/fog/lamps, saved choices, 32/0 suite and 103/0 release campaign |
 | W5 | Original Blender assets and animation | 5 — 11.3 | Five of ten replaced (Grove book, Falls wheel, Peaks tower, Cove lighthouse, Words stage); five and the expressive-idle pass remain |
-| W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | **Two slices:** Honey's private Star Tree nest (`ed5695d`) and Wick's Almost-Works Bench beside the Falls mill (`447a330`, feature `ac4898a`), each an optional ordinary-ray character page. Next: one beat on every remaining island, then two hauntings and postgame relationships |
+| W6 | Honey, NPCs, comedy, supernatural | 6 — 11.4 | **Three slices:** Honey's private Star Tree nest (`ed5695d`), Wick's Almost-Works Bench beside the Falls mill (`447a330`, feature `ac4898a`) and Page Puff's picture-ending choice in Letterleaf Grove (`fe43a46`, feature `d66a331`), each an optional ordinary-ray character page. Next: Grove, Peaks, Cove and Hollow beats, then two hauntings and postgame relationships |
 | W7 | Music, ambience, SFX, voice balance | 7 — 11.5 | Measure loudness; add ambience beds; verify ducking |
 | W8 | Movement, camera, targeting, controller, UI, accessibility | 8 — 11.6 | Controller glyphs and remap; camera collision; caption scale |
 | W9 | Performance for the Ally | 9 — 11.7 | Profile the busiest scene; cut draw calls; measure memory |
