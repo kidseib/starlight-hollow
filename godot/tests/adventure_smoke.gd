@@ -88,6 +88,26 @@ func _run() -> void:
 	broken.close()
 	var recovered := AdventureSave.new(game.catalog, base)
 	_check(recovered.checkpoint == saved_revision - 1 and recovered.stars.size() == 5, "Corrupted latest save recovers the previous checkpoint")
+	# The new story-page ledger is allow-listed and must neither disappear on an
+	# old save nor accept an invented id (or a non-string) from an edited save.
+	var hostile_base := "%s-hostile" % base
+	var hostile_file := FileAccess.open("%s-0.json" % hostile_base, FileAccess.WRITE)
+	hostile_file.store_string(JSON.stringify({
+		"version": 1, "revision": 1,
+		"story": ["honey-nest", "invented-page"],
+		"story_pages": ["honey-nest", "invented-page", 7],
+	}))
+	hostile_file.close()
+	var hostile := AdventureSave.new(game.catalog, hostile_base)
+	_check(hostile.story.has("honey-nest") and hostile.story_pages.size() == 1 and hostile.story_pages.has("honey-nest"), "An edited save cannot invent a story page")
+	var legacy_base := "%s-legacy" % base
+	var legacy_file := FileAccess.open("%s-0.json" % legacy_base, FileAccess.WRITE)
+	legacy_file.store_string(JSON.stringify({"version": 1, "revision": 1, "story": ["honey-nest"]}))
+	legacy_file.close()
+	var legacy := AdventureSave.new(game.catalog, legacy_base)
+	_check(legacy.story.has("honey-nest") and legacy.story_pages.is_empty(), "An older save without story_pages loads without inventing a page")
+	DirAccess.remove_absolute("%s-0.json" % hostile_base)
+	DirAccess.remove_absolute("%s-0.json" % legacy_base)
 	await _exercise_legacy()
 	for lesson: LessonStation in game.island.lessons:
 		if lesson.definition.id == "words-library":

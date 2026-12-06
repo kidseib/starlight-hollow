@@ -50,5 +50,6 @@
   { "id": "secret-falls-lastdrop", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Last Drop! It got tired of falling and decided to stay. Very sensible." },
   { "id": "secret-peaks-cloudbutton", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Cloud Button! The mountain sneezed and lost it. I am not going to press it. ... I pressed it." },
   { "id": "secret-cove-bottle", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more." },
-  { "id": "secret-words-curtaincall", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it." }
+  { "id": "secret-words-curtaincall", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it." },
+  { "id": "story-honey-nest", "voice": "af_sky", "speed": 1.05, "pool": "meadow-nest", "text": "That's my nest. I built it out of warm things. Do not make it weird." }
 ]

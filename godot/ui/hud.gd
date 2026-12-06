@@ -704,7 +704,7 @@ func _render_treasures() -> void:
 	var total := int(ledger.get("total", 0))
 	codex_content.add_child(_label("Treasures   %d / %d" % [found, total], 22, Color("#ffd27a")))
 	codex_content.add_child(_label("Shelf keepsakes   %d / %d" % [int(ledger.get("shelf", 0)), int(ledger.get("shelf_total", 0))], 19, Color("#fff8ea")))
-	codex_content.add_child(_label("Story pages   %d" % save.pages.size(), 19, Color("#fff8ea")))
+	codex_content.add_child(_label("Story pages   %d" % (save.pages.size() + save.story_pages.size()), 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Sparkles   %d" % save.sparkles(), 19, Color("#fff8ea")))
 	codex_content.add_child(_label("Wishes   %d" % save.wishes, 19, Color("#fff8ea")))
 	if total > found:

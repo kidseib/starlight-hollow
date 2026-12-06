@@ -126,6 +126,47 @@ func _run() -> void:
 		await _frames(3)
 	_check(game.progress.discoveries.has("meadow-teacup"), "Reaching the Sun Teacup records the discovery")
 	_check(not game.island.secrets.has("meadow-teacup"), "The found Sun Teacup leaves the world")
+	# Alpha 11.4 first slice: Honey's nest is a character discovery, not a
+	# landmark. It is already in the Meadow, reached with the same aim ray as
+	# any prop, and its page is a separate Codex ledger from treasures.
+	_check(game.honey_nest != null and game.honey_nest.name == "HoneyNest", "Honey's nest is built under the Star Tree")
+	_check(game._hub_objects().has(game.honey_nest), "The Meadow hub owns the nest's visibility on other islands")
+	var nest_twigs := game.honey_nest.find_child("NestTwigs", true, false) as MultiMeshInstance3D
+	_check(nest_twigs != null and nest_twigs.multimesh != null and nest_twigs.multimesh.instance_count == 16, "The nest's sixteen twigs share one draw batch")
+	_check(game.honey_nest_target is ZapTarget and game.honey_nest_target.collision_layer == 2, "Honey's nest is an ordinary layer-2 zap target")
+	_check(explorer.collision_mask & game.honey_nest_target.collision_layer == 0, "Honey's nest is not a walking obstacle")
+	_check(explorer.aim.collision_mask & game.honey_nest_target.collision_layer != 0, "The aim ray sees Honey's nest")
+	var nest_line: Array = game.HONEY_NEST_LINE
+	_check(nest_line.size() == 2 and game.catalog.clip(str(nest_line[0])) != null, "Honey's nest line has a shipped recording")
+	_check(str(nest_line[1]) == "That's my nest. I built it out of warm things. Do not make it weird.", "Honey's nest caption is exact")
+	_check(not game.progress.story.has("honey-nest") and game.progress.story_pages.is_empty(), "Honey's nest starts unread")
+	_check(is_instance_valid(game.honey_nest_light) and game.honey_nest_light.light_energy == 0.0, "Honey's nest is dark before the page is earned")
+	_check(is_instance_valid(game.honey_nest_page) and not game.honey_nest_page.visible, "The nest page only appears after the discovery")
+	# Stand on the Star Tree path and use the same target signal the E-key ray
+	# fires; the native capture exercises the actual ray below.
+	explorer.global_position = Vector3(2.8, game._ground_at(2.8, 8.6) + 0.08, 8.6)
+	await _frames(2)
+	explorer.camera.make_current()
+	explorer.aim.look_at(game.honey_nest_target.global_position, Vector3.UP)
+	explorer.aim.force_raycast_update()
+	var treasures_before_nest := int(game.progress.treasure_totals().found)
+	game.honey_nest_target.zap()
+	await _frames(3)
+	_check(game.progress.story.has("honey-nest"), "Zapping the nest records the character story flag")
+	_check(game.progress.story_pages.has("honey-nest") and game.progress.story_pages.size() == 1, "Zapping the nest earns exactly one story page")
+	_check(int(game.progress.treasure_totals().found) == treasures_before_nest, "The story page does not pay a treasure")
+	_check(game.honey_nest_halo.visible and game.honey_nest_page.visible and game.honey_nest_light.light_energy >= 1.0, "The earned page leaves the nest warm, lit and holding its page")
+	explorer.reduced_motion = true
+	var still_light: float = game.honey_nest_light.light_energy
+	var still_page: float = game.honey_nest_page.rotation.y
+	await _frames(8)
+	_check(is_equal_approx(game.honey_nest_light.light_energy, still_light) and not game.honey_nest_motes.emitting, "Reduced motion holds the nest light steady without motes")
+	_check(is_equal_approx(game.honey_nest_page.rotation.y, still_page), "Reduced motion holds the story page still")
+	var nest_reload := AdventureSave.new(game.catalog, game.save_base)
+	_check(nest_reload.story.has("honey-nest") and nest_reload.story_pages.has("honey-nest"), "A reload keeps Honey's nest page")
+	game.honey_nest_target.zap()
+	await _frames(2)
+	_check(game.progress.story_pages.size() == 1, "Re-reading the nest never pays a second page")
 	var bad_hours := []
 	for zone: String in game.catalog.zones:
 		for spec: Dictionary in game.catalog.zones[zone].get("secrets", []):

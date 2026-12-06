@@ -11,6 +11,9 @@ var discoveries: Dictionary = {}
 var collected: Dictionary = {}
 var ended := false
 var pages: Dictionary = {}
+## Character moments that earn a Codex story page but are not lesson puzzles.
+## The page ids are content-owned here so an edited save cannot invent a page.
+var story_pages: Dictionary = {}
 var zone := "meadow"
 var bundles := {"petal": 0, "dust": 0, "mote": 0}
 var gifts := {"petal": 0, "dust": 0, "mote": 0}
@@ -63,7 +66,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
-	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "honey-nest": true}
 	for quest: Dictionary in content.quests.values():
 		quest_ids[quest.id] = true
 		if quest.has("sluice"):
@@ -97,6 +100,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		for i in content.zones[id].sparkles.size():
 			sparkle_ids["%s:%d" % [id, i]] = true
 	collected = _known_ids(latest.get("collected"), sparkle_ids)
+	story_pages = _known_ids(latest.get("story_pages"), {"honey-nest": true})
 	var saved_pages: Variant = latest.get("pages")
 	if saved_pages is Dictionary:
 		for world: Dictionary in content.zones.values():
@@ -159,7 +163,7 @@ func write() -> void:
 		return
 	file.store_string(JSON.stringify({
 		"version": 1, "revision": revision, "profile": profile, "zone": zone, "ended": ended,
-		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "collected": collected.keys(),
+		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "story_pages": story_pages.keys(), "collected": collected.keys(),
 		"story": story.keys(), "return_lights": return_lights.keys(),
 		"hours": hours,
 		"quests": quests.keys(), "quest_items": quest_items.keys(),

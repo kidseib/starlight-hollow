@@ -1529,7 +1529,16 @@
       "pool": "secret",
       "ms": 5250,
       "bytes": 42306
+    },
+    "story-honey-nest": {
+      "hash": "19b52ecafa67",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "That's my nest. I built it out of warm things. Do not make it weird.",
+      "pool": "meadow-nest",
+      "ms": 4325,
+      "bytes": 34131
     }
   },
-  "updated": "2026-12-05T23:59:25.692Z"
+  "updated": "2026-12-06T01:16:47.986Z"
 }

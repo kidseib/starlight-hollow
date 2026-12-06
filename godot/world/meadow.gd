@@ -4,6 +4,9 @@ const GUIDE: AudioStream = preload("res://assets/adventure_voice/opening-guide-4
 const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
 const GUIDE_CAPTION := "Follow Honey to the three sparkling sunbeams. Listen to each one, then zap or jump to gather it."
 const MOSSY_CAPTION := "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!"
+## Alpha 11.4's first character page. Honey's nest is a discovery, not a
+## quest step: the prompt is the ordinary zap ray, and the page is earned once.
+const HONEY_NEST_LINE := ["story-honey-nest", "That's my nest. I built it out of warm things. Do not make it weird."]
 
 @onready var explorer: Explorer = $Explorer
 @onready var station: ShapeStation = $ShapeStation
@@ -78,6 +81,14 @@ var mossy_greet_cd := 0.0
 var star_finale: StarFinale
 var star_reward: Node3D
 var star_target: ZapTarget
+var honey_nest: Node3D
+var honey_nest_target: ZapTarget
+var honey_nest_glow: MeshInstance3D
+var honey_nest_halo: MeshInstance3D
+var honey_nest_page: MeshInstance3D
+var honey_nest_light: OmniLight3D
+var honey_nest_motes: CPUParticles3D
+var honey_nest_page_ready := false
 var star_planted := false
 var tree_unfold := 0.0
 var restore_canopy: Node3D
@@ -180,6 +191,7 @@ func _ready() -> void:
 	)
 	pip.position = Vector3(-2.8, 1.0, 26)
 	_add_tree_sockets()
+	_add_honey_nest()
 	_add_festival_lights()
 	_add_ending_bloom()
 	_add_star_finale()
@@ -679,6 +691,7 @@ func _process(delta: float) -> void:
 		star_finale.tick(delta)
 	_animate_restoration(delta)
 	_mossy_tick(delta)
+	_honey_nest_tick(delta)
 
 
 func _animate_restoration(delta: float) -> void:
@@ -877,7 +890,7 @@ func _load_island(id: String, previous := "") -> void:
 
 
 func _hub_objects() -> Array:
-	return [station, mossy, mossy_creature, sockets, market, workshop, garden, sun_clock, opening, grove_trail]
+	return [station, mossy, mossy_creature, sockets, market, workshop, garden, sun_clock, opening, grove_trail, honey_nest]
 
 
 func _mossy_tick(delta: float) -> void:
@@ -1406,6 +1419,187 @@ func _limb(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface: M
 	node.position = (from + to) * 0.5
 	node.look_at_from_position(node.position, to, Vector3.UP if absf(span.normalized().y) < 0.98 else Vector3.FORWARD)
 	node.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+
+
+## Honey's private corner: a twig nest tucked under a Star Tree bough. It is
+## present from the first visit so exploration can find it before the finale,
+## and the warm light stays on after the page is earned. Nothing here adds a
+## landmark branch; it is a character prop with one ZapTarget and a story page.
+func _add_honey_nest() -> void:
+	honey_nest = Node3D.new()
+	honey_nest.name = "HoneyNest"
+	honey_nest.position = Vector3(2.8, 2.52, 5.6)
+	add_child(honey_nest)
+	meadow_extras.append(honey_nest)
+	var twig := Scenery.material(Color("#6b4933"), 0.0)
+	var bark := Scenery.material(Color("#76543a"), 0.0)
+	# A short bough carries the nest out of the trunk so its silhouette reads
+	# against the sky instead of disappearing into the crown.
+	# Local to the nest so the hub activation owner hides the bough with it.
+	_limb(honey_nest, Vector3(-2.1, -0.57, -0.9), Vector3(0, -0.10, 0), 0.18, bark)
+	# Three shrinking rings make a woven bowl instead of a single hoop. The
+	# radial twigs are the basket; the rings are only its courses.
+	Scenery.ring(honey_nest, 0.48, 0.085, Vector3(0, 0, 0), twig)
+	Scenery.ring(honey_nest, 0.37, 0.060, Vector3(0, -0.13, 0), twig)
+	Scenery.ring(honey_nest, 0.22, 0.045, Vector3(0, -0.25, 0), twig)
+	var twigs: Array[Transform3D] = []
+	for i in 9:
+		var angle := TAU * float(i) / 9.0
+		var lip := Vector3(cos(angle) * 0.43, -0.02, sin(angle) * 0.43)
+		var heart := Vector3(cos(angle + 0.4) * 0.07, -0.31, sin(angle + 0.4) * 0.07)
+		twigs.append(_twig_transform(lip, heart, 0.045))
+	# A few ends stick out of the bowl and break the machine-made silhouette.
+	for i in 7:
+		var angle := TAU * float(i) / 7.0 + 0.19
+		var from := Vector3(cos(angle) * 0.44, -0.01, sin(angle) * 0.44)
+		var to := Vector3(cos(angle) * 0.58, 0.075 + float(i % 3) * 0.035, sin(angle) * 0.58)
+		twigs.append(_twig_transform(from, to, 0.033))
+	_add_twig_bundle(twigs, twig)
+	# Moss gathered around the bough makes the nest sit in the tree rather than
+	# hover on a bare stick.
+	for i in 2:
+		var moss := Scenery.orb(honey_nest, 0.20 + i * 0.04, Vector3(-1.08 + i * 0.42, -0.19 - i * 0.02, -0.30 + i * 0.10), Scenery.material(Color("#6f8a4d"), 0.0))
+		moss.scale = Vector3(1.5, 0.45, 1.15)
+		moss.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cushion := Scenery.orb(honey_nest, 0.19, Vector3(0, -0.26, 0), Scenery.material(Color("#7a4c31"), 0.12))
+	cushion.scale = Vector3(1.0, 0.34, 1.0)
+	var keepsake := Scenery.orb(honey_nest, 0.075, Vector3(-0.12, -0.10, 0.04), Scenery.material(Color("#8bc7c2"), 0.65))
+	keepsake.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var spark := Scenery.material(Color("#ffe6a1"), 1.35)
+	honey_nest_glow = Scenery.orb(honey_nest, 0.105, Vector3(0, -0.04, 0), spark)
+	honey_nest_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var halo := Scenery.material(Color(1.0, 0.84, 0.50, 0.15))
+	halo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	halo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	halo.emission_enabled = true
+	halo.emission = Color("#ffd889")
+	halo.emission_energy_multiplier = 0.8
+	honey_nest_halo = Scenery.orb(honey_nest, 0.62, Vector3(0, 0.02, 0), halo)
+	honey_nest_halo.scale = Vector3(1.0, 0.55, 1.0)
+	honey_nest_halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var page_mesh := BoxMesh.new()
+	page_mesh.size = Vector3(0.34, 0.018, 0.25)
+	honey_nest_page = Scenery.place(honey_nest, page_mesh, Vector3(0.04, 0.35, -0.01), Scenery.material(Color("#fff1c9"), 0.42))
+	honey_nest_page.rotation = Vector3(-1.12, 0.35, 0.04)
+	honey_nest_page.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	honey_nest_light = OmniLight3D.new()
+	honey_nest.add_child(honey_nest_light)
+	honey_nest_light.position = Vector3(0, 0.18, 0)
+	honey_nest_light.light_color = Color("#ffd58a")
+	honey_nest_light.omni_range = 3.4
+	honey_nest_motes = CPUParticles3D.new()
+	honey_nest.add_child(honey_nest_motes)
+	honey_nest_motes.position = Vector3(0, 0.05, 0)
+	honey_nest_motes.amount = 10
+	honey_nest_motes.lifetime = 2.2
+	honey_nest_motes.local_coords = false
+	honey_nest_motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	honey_nest_motes.emission_sphere_radius = 0.28
+	honey_nest_motes.direction = Vector3.UP
+	honey_nest_motes.spread = 42.0
+	honey_nest_motes.gravity = Vector3(0, -0.10, 0)
+	honey_nest_motes.initial_velocity_min = 0.10
+	honey_nest_motes.initial_velocity_max = 0.35
+	honey_nest_motes.scale_amount_min = 0.25
+	honey_nest_motes.scale_amount_max = 0.55
+	honey_nest_motes.color = Color("#ffe1a0")
+	var mote_mesh := SphereMesh.new()
+	mote_mesh.radius = 0.035
+	mote_mesh.height = 0.07
+	mote_mesh.radial_segments = 5
+	mote_mesh.rings = 3
+	mote_mesh.material = Scenery.material(Color("#fff0b1"), 1.5)
+	honey_nest_motes.mesh = mote_mesh
+	honey_nest_target = ZapTarget.new(Vector3(1.35, 1.25, 1.35))
+	honey_nest_target.position = Vector3(0, 0.06, 0)
+	honey_nest.add_child(honey_nest_target)
+	honey_nest_target.zapped.connect(_zap_honey_nest)
+	_refresh_honey_nest()
+
+
+## All sixteen twig rods share one MultiMesh, so the character prop costs one
+## draw call for the basket instead of sixteen separate MeshInstance3D nodes.
+func _twig_transform(from: Vector3, to: Vector3, radius: float) -> Transform3D:
+	var span := to - from
+	var length := span.length()
+	if length < 0.001:
+		return Transform3D(Basis(), from)
+	var axis_y := span / length
+	var reference := Vector3.UP if absf(axis_y.dot(Vector3.UP)) < 0.99 else Vector3.RIGHT
+	var axis_x := reference.cross(axis_y).normalized()
+	var axis_z := axis_x.cross(axis_y).normalized()
+	var thickness := radius / 0.04
+	return Transform3D(Basis(axis_x * thickness, axis_y * length, axis_z * thickness), (from + to) * 0.5)
+
+
+func _add_twig_bundle(twigs: Array[Transform3D], surface: Material) -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.04
+	mesh.bottom_radius = 0.04
+	mesh.height = 1.0
+	mesh.radial_segments = 5
+	mesh.material = surface
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = mesh
+	batch.instance_count = twigs.size()
+	for i in twigs.size():
+		batch.set_instance_transform(i, twigs[i])
+	batch.custom_aabb = AABB(Vector3(-0.70, -0.42, -0.70), Vector3(1.40, 0.82, 1.40))
+	var bundle := MultiMeshInstance3D.new()
+	bundle.name = "NestTwigs"
+	bundle.multimesh = batch
+	honey_nest.add_child(bundle)
+
+
+func _refresh_honey_nest() -> void:
+	var found: bool = progress.story.get("honey-nest", false)
+	honey_nest_page_ready = found
+	if is_instance_valid(honey_nest_glow):
+		var glow_mat := honey_nest_glow.material_override as StandardMaterial3D
+		if glow_mat != null:
+			glow_mat.emission_energy_multiplier = 1.75 if found else 0.55
+	if is_instance_valid(honey_nest_halo):
+		honey_nest_halo.visible = found
+	if is_instance_valid(honey_nest_page):
+		honey_nest_page.visible = found
+	if is_instance_valid(honey_nest_light):
+		honey_nest_light.light_energy = 1.05 if found else 0.0
+	if is_instance_valid(honey_nest_motes):
+		honey_nest_motes.visible = found
+		honey_nest_motes.emitting = found and not explorer.reduced_motion
+
+
+func _zap_honey_nest() -> void:
+	if not honey_nest_page_ready:
+		progress.story["honey-nest"] = true
+		progress.story_pages["honey-nest"] = true
+		progress.write()
+		_refresh_honey_nest()
+		if is_instance_valid(sound):
+			sound.effect("coin")
+		if is_instance_valid(island) and is_instance_valid(island.honey):
+			island.honey.perform("warm", 4.0)
+			island.honey.hold_at = honey_nest.global_position + Vector3(-0.95, 0.48, 1.15)
+			get_tree().create_timer(4.2).timeout.connect(_release_honey_nest)
+	# Re-zapping replays the caption but never pays a second page.
+	_record(HONEY_NEST_LINE)
+
+
+func _release_honey_nest() -> void:
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.hold_at = Vector3.INF
+
+
+func _honey_nest_tick(_delta: float) -> void:
+	if not is_instance_valid(honey_nest_light) or not honey_nest_page_ready:
+		return
+	var calm := explorer.reduced_motion
+	if is_instance_valid(honey_nest_motes):
+		honey_nest_motes.emitting = not calm
+	if is_instance_valid(honey_nest_page):
+		honey_nest_page.rotation.y = 0.35 if calm else 0.35 + sin(clock * 0.85) * 0.20
+	honey_nest_light.light_energy = 1.05 if calm else 1.10 + sin(clock * 2.1) * 0.08
 
 
 func _add_tree_sockets() -> void:
