@@ -509,9 +509,10 @@ func _run() -> void:
 				if child.has_meta("static_batch_sources"):
 					stage_sources += (child.get_meta("static_batch_sources") as Array).size()
 			_check(not stage_batches.is_empty() and stage_batches.size() <= 60, "The Cove stage art is merged to at most 60 draws (got %d)" % stage_batches.size())
-			_check(stage_sources >= 440, "The Cove stage batches at least 440 authored source meshes (got %d)" % stage_sources)
+			_check(stage_sources >= 449, "The Cove stage batches at least 449 authored source meshes (got %d)" % stage_sources)
 			var stage_meshes: int = game.island.stage_art.find_children("*", "MeshInstance3D", true, false).size()
-			_check(stage_meshes >= 600, "No authored Cove stage mesh disappears during batching (got %d)" % stage_meshes)
+			var authored_stage_meshes := stage_meshes - stage_batches.size()
+			_check(authored_stage_meshes >= 573, "All 573 authored stage meshes remain after batching (got %d)" % authored_stage_meshes)
 			var sources_alive := true
 			for child in game.island.stage_art.get_children():
 				if not child.has_meta("static_batch_sources"):
@@ -520,16 +521,28 @@ func _run() -> void:
 					if not is_instance_valid(source) or source.is_queued_for_deletion():
 						sources_alive = false
 			_check(sources_alive, "No authored stage prop is freed by batching")
+			var source_material_ids := {}
+			for child in game.island.stage_art.get_children():
+				if not child.has_meta("static_batch_sources"):
+					continue
+				for source in child.get_meta("static_batch_sources"):
+					if not is_instance_valid(source) or source.mesh == null:
+						continue
+					for index in source.mesh.get_surface_count():
+						var source_material: Material = source.get_active_material(index)
+						if source_material != null:
+							source_material_ids[source_material.get_instance_id()] = true
 			var material_batches := 0
 			var shadowed_batches := 0
 			for item in stage_batches:
 				if item.mesh == null or item.mesh.get_surface_count() == 0:
 					continue
-				if item.mesh.surface_get_material(0) is StandardMaterial3D:
+				var batch_material: Material = item.mesh.surface_get_material(0)
+				if batch_material != null and source_material_ids.has(batch_material.get_instance_id()):
 					material_batches += 1
 				if item.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 					shadowed_batches += 1
-			_check(material_batches == stage_batches.size(), "Every merged stage surface keeps its authored material (got %d of %d)" % [material_batches, stage_batches.size()])
+			_check(material_batches == stage_batches.size(), "Every merged stage surface uses one of its source materials (got %d of %d)" % [material_batches, stage_batches.size()])
 			_check(shadowed_batches >= 10, "Merged stage surfaces preserve cast shadows (got %d)" % shadowed_batches)
 			var stage_ids: Array = game.island.stage_parts.keys()
 			_check(not stage_ids.is_empty(), "The Cove still attaches its authored mechanisms")
@@ -543,28 +556,39 @@ func _run() -> void:
 				await _frames(1)
 				_check((pair[0] as Node3D).visible and not (pair[1] as Node3D).visible, "Closing a merged mechanism still toggles open to closed")
 				game.island._stage_state(stage_key, game.progress.solved.has(stage_key))
+			var all_batches: Array[MeshInstance3D] = []
+			var all_batch_roots: Array[Node3D] = []
+			for node in game.island.find_children("*", "Node3D", true, false):
+				if node.has_meta("static_batch_sources"):
+					all_batch_roots.append(node as Node3D)
+				if node is MeshInstance3D and node.is_in_group(StaticBatch.GROUP_NAME):
+					all_batches.append(node as MeshInstance3D)
 			StaticBatch.set_tree_enabled(game.island, false)
 			await _frames(1)
 			var restored := true
-			for child in game.island.stage_art.get_children():
-				if not child.has_meta("static_batch_sources"):
-					continue
+			for child in all_batch_roots:
 				for source in child.get_meta("static_batch_sources"):
 					if is_instance_valid(source) and bool(source.visible) != bool(source.get_meta("static_batch_original_visible", true)):
 						restored = false
 			var batches_hidden := true
-			for item in stage_batches:
+			for item in all_batches:
 				if item.visible:
 					batches_hidden = false
-			_check(restored, "Turning batching off restores every authored stage source")
-			_check(batches_hidden, "Turning batching off hides every merged stage draw")
+			_check(restored, "Turning batching off restores every authored island source")
+			_check(batches_hidden, "Turning batching off hides every merged island draw")
 			StaticBatch.set_tree_enabled(game.island, true)
 			await _frames(1)
 			var batches_visible := true
-			for item in stage_batches:
+			for item in all_batches:
 				if not item.visible:
 					batches_visible = false
-			_check(batches_visible, "Turning batching on restores every merged stage draw")
+			var sources_hidden := true
+			for child in all_batch_roots:
+				for source in child.get_meta("static_batch_sources"):
+					if is_instance_valid(source) and source.visible:
+						sources_hidden = false
+			_check(batches_visible, "Turning batching on restores every merged island draw")
+			_check(sources_hidden, "Turning batching on hides every merged island source")
 			var lesson_batches := 0
 			for lesson in game.island.lessons:
 				if lesson.has_meta("static_batch_nodes"):

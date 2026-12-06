@@ -78,11 +78,14 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 				can_merge = false
 				break
 			var material: Material = item.get_active_material(index)
+			if material is ShaderMaterial:
+				can_merge = false
+				break
 			if material is StandardMaterial3D and (material as StandardMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 				can_merge = false
 				break
 		for child in item.get_children():
-			if child is Node3D and (child as Node3D).is_visible_in_tree() and not sources.has(child):
+			if child is Node3D and (child as Node3D).is_visible_in_tree():
 				can_merge = false
 				break
 		if not can_merge:
@@ -113,7 +116,6 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 				batches[key] = batch
 			var tool: SurfaceTool = batch.tool
 			tool.append_from(source_mesh, index, local)
-			# surface_arrays is only a preflight guard; SurfaceTool reads the mesh.
 			batch.count += 1
 			if not used_sources.has(item):
 				used_sources.append(item)
@@ -219,14 +221,6 @@ static func _register(root: Node3D, nodes: Array, sources: Array) -> void:
 	root.set_meta("static_batch_sources", old_sources)
 
 
-static func _combine(a: Dictionary, b: Dictionary) -> Dictionary:
-	return {
-		"groups": int(a.get("groups", 0)) + int(b.get("groups", 0)),
-		"sources": int(a.get("sources", 0)) + int(b.get("sources", 0)),
-		"nodes": int(a.get("nodes", 0)) + int(b.get("nodes", 0)),
-	}
-
-
 static func _has_animated_descendant(root: Node3D) -> bool:
 	if root.find_children("*", "AnimationPlayer", true, false).size() > 0:
 		return true
@@ -288,9 +282,6 @@ static func _is_skinned(arrays: Array) -> bool:
 static func _batch_spec(item: GeometryInstance3D, material: Material) -> Dictionary:
 	if material == null:
 		material = StandardMaterial3D.new()
-	var sm := material as StandardMaterial3D
-	if sm != null and sm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
-		return {"key": "transparent:" + str(material.get_instance_id()), "material": material}
 	var key := material.get_class()
 	for prop in material.get_property_list():
 		if int(prop.usage) & PROPERTY_USAGE_STORAGE == 0:
