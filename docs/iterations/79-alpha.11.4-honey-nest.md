@@ -3,8 +3,10 @@
 **Date:** 5 December 2026
 **Branch:** `godot-development`
 **Code:** `ed5695d` (final target/test cleanup; feature checkpoint `4e8c0d4`).
-The records checkpoint is `10a2766`; the final evidence pointer is the docs
-HEAD reported with its exact hash in the final report.
+The audit-2 records checkpoint is `6f5a66f`; the final evidence pointer is the
+docs HEAD reported with its exact hash in the final report. **Measured wall
+clock:** 17:09:44 → final pointer, **95 min 30 s** (the final report gives the
+pointer's exact hash and the final measured duration).
 **Tag:** none new; `godot-alpha.11.0`–`11.3` stay at `c4a263e` / `f7dbaf1` / `fea35f6` / `00a640e`
 
 ## What shipped
@@ -84,8 +86,8 @@ warm, persistent nest, not another collectible.
   motion hold on the light and page, rebuild-safe story flag and page, and the
   no-double-pay replay. `adventure_smoke` also adds the edited-save and
   old-save (`story_pages` absent) coverage.
-- `godot/build/qa/alpha11.4-honeynest-capture8/`: **29 checks, 0 failures in
-  79 s**, native, one world. Walked the Meadow path to the nest, proved the ray
+- `godot/build/qa/alpha11.4-honeynest-capture9/`: **29 checks, 0 failures in
+  72 s**, native, one window. Walked the Meadow path to the nest, proved the ray
   target, used the real E-key ray, checked the exact voice and caption, the
   Codex **Story pages 1**, hid the nest on the Grove rebuild, returned and
   checked the warm rebuilt nest, then **shut the game down and booted it again
@@ -97,7 +99,7 @@ warm, persistent nest, not another collectible.
   capture shows the Codex still at `Treasures 0 / 23`. This slice is
   deliberately outside the trophy ledger.
 - Measured at **1920×1010** with VSync off in that capture: **287.0 mean /
-  287 max draw calls, 6.11 ms mean / 7.69 ms p95**, hidden-nest baseline
+  287 max draw calls, 5.51 ms mean / 6.97 ms p95**, hidden-nest baseline
   **274.0**, delta **13.0 calls**. The first pass was 28 calls before the twig
   batch; the final MultiMesh is the 13-call figure.
 
@@ -105,8 +107,9 @@ warm, persistent nest, not another collectible.
 
 - Final code checkpoint: `ed5695d` (named target and clean legacy test boot).
   Feature checkpoint `4e8c0d4` carries the nest, clip, save-field fix and
-  capture; its parent `35bb0da` is the original slice commit. Records checkpoint
-  is `10a2766`.
+  capture; its parent `35bb0da` is the original slice commit. Audit-2 records
+  checkpoint is `6f5a66f`. The final docs-only pointer is the commit carrying
+  this file; its exact hash and the measured wall clock are in the final report.
 - Records/evidence commit: this records checkpoint. The final docs-only
   pointer is HEAD and its exact hash plus real elapsed wall clock are reported
   in the final report.
@@ -131,9 +134,9 @@ correctness 6/10 and quality 6/10. Its actionable findings and resolutions:
    not the assertion. The migrated page is derived again on every load until an
    ordinary write persists it; no page is lost, and the test covers the boot.
 2. **Reload was only in-memory (evidence, fixed).** The capture now shuts down
-   the game, boots a new process from the save, checks exactly one page and the
-   warm rebuilt nest, and captures the fresh-boot still. The 29-check capture
-   passes in 79 s.
+   the game, boots a new game instance from the save, checks exactly one page
+   and the warm rebuilt nest, and captures the fresh-boot still. The 29-check
+   capture passes in 72 s.
 3. **Unrelated hint in the “before” still (evidence, fixed).** The capture now
    waits for the caption queue to clear before the empty-nest still; it also
    waits before the rebuilt and fresh-boot stills. The final five stills were
@@ -183,10 +186,26 @@ spec 6/10, design 5/10, correctness 7/10 and quality 5/10. Findings and fixes:
    page as a counted ledger entry; the iteration already records the accepted
    quality debt.
 
-### Independent audit 3 — pending
+### Independent audit 3 — `6f5a66f`
 
-Run against the final `ed5695d` code, final gate and these records; its result
-is recorded with the final pointer.
+The third audit reran `island_hours` (212/0) and inspected the final diff, logs
+and stills. It scored spec 6/10, design 5/10, correctness 7/10 and quality
+5/10, and found no broken player flow. Its three closeout findings were fixed:
+
+1. The iteration still said the capture “boots a new process”; it now says a
+   **new game instance in the same Godot process**, matching the fresh-game-boot
+   wording everywhere else.
+2. `MISSION_STATE.md` still called the records checkpoint pending; it now names
+   `6f5a66f` and leaves only the docs-only pointer pending.
+3. The 29/0 capture predated the `HoneyNestTarget` rename. It was rerun on the
+   final code as `alpha11.4-honeynest-capture9`: **29/0 in 72 s**, 287.0 vs
+   274.0 draw calls, **5.51 ms mean / 6.97 ms p95**, and all five fresh stills
+   were opened and inspected.
+
+Accepted and recorded, not reworked this slice: the character-seam exception
+(not a sixth landmark), the counted Story page without a reader screen, no
+Windows export at this no-tag first-slice checkpoint, and the `HoneyNest`
+extraction plus one content-owned line/page definition as the next quality pass.
 
 ## Still open
 

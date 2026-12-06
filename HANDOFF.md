@@ -18,7 +18,7 @@ session left.
 > draw calls** at 1920×1010 (287.0 / 6.11 ms / 7.69 ms p95, baseline 274.0).
 > It is a character prop, not a landmark: no new `island_runtime.gd` branch and
 > the rotor seam is unchanged. `island_hours` **212/0**; native capture
-> **29/0 in 79 s** in `godot/build/qa/alpha11.4-honeynest-capture8/` with exact
+> **29/0 in 72 s** in `godot/build/qa/alpha11.4-honeynest-capture9/` with exact
 > voice/caption, Story pages 1, hidden-on-Grove, rebuild and a fresh game boot; suite
 > **32/0 in 193 s**; native campaign **108/0 in 360 s** (505/49, 0 look / 0
 > move fallback; gate 557 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
@@ -45,7 +45,7 @@ session left.
 > `alpha11.3-stage-gate3`: **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and
 > 108/0 campaign**, suite **215 s**, campaign **396 s**, **505 turn / 51
 > pitch**, 0/0 fallbacks, gate **614 s**. `island_hours` **193/0**; native
-> `qa_storysong_stage_capture` in `godot/build/qa/alpha11.3-stage-capture8/` is
+> `qa_storysong_stage_capture` in `godot/build/qa/alpha11.3-stage-capture9/` is
 > **32/0 in 58 s**, mask collected on the continuous path before beauty staging,
 > Codex `1 / 23`, rebuild and reload, five stills inspected. Measured at
 > 1920×1010 VSync off: **373.0 draw calls / 5.89 ms mean / 7.31 ms p95**,
