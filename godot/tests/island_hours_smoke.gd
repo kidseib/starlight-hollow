@@ -390,6 +390,13 @@ func _run() -> void:
 			var stage_meshes := stage_model.find_children("*", "MeshInstance3D", true, false).size() if stage_model else 0
 			_check(stage_model != null and pennant != null, "The Words landmark uses the authored stage and its wind pennant")
 			_check(stage_meshes == 11, "The authored stage is merged to 11 meshes (got %d)" % stage_meshes)
+			# A missing named wind part must be loud, not a silent still model.
+			var missing_part := LandmarkArtBuilder.find_required_part(stage_model, "StagePennantMissing")
+			_check(missing_part == null, "A missing authored wind part reports loudly and returns no part")
+			var stage_floor: float = game.island._ground_at(game.island.landmark.global_position.x, game.island.landmark.global_position.z + 2.4)
+			var stage_sweep := Transform3D(Basis(), game.island.landmark.global_position + Vector3(0, stage_floor + 0.4, 2.4))
+			_check(explorer.test_move(stage_sweep, Vector3(0, 0, -4.0)), "The explorer capsule cannot sweep through the stage backdrop")
+
 			var stage_owned := true
 			for body_name in ["StagePlinth", "StagePostL", "StagePostR", "StageBackdrop"]:
 				var owned := game.island.landmark.get_node_or_null(body_name) as StaticBody3D

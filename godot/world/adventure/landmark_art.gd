@@ -119,6 +119,20 @@ static func expose_rotor(rotor: Node3D, entry: Dictionary, report := true) -> No
 	return rotor if configure_rotor(rotor, entry, report) else null
 
 
+## A required authored part is a contract, not an optional flourish. A model
+## that ships without its named wind part reports loudly instead of silently
+## losing animation.
+static func find_required_part(parent: Node3D, part_name: String, report := true) -> Node3D:
+	if parent == null:
+		if report:
+			push_error("LandmarkArt: %s has no authored model" % part_name)
+		return null
+	var part := parent.find_child(part_name, true, false) as Node3D
+	if part == null and report:
+		push_error("LandmarkArt: authored model is missing required part %s" % part_name)
+	return part
+
+
 static func target(kind: String) -> Target:
 	var entry: Dictionary = KINDS.get(kind, KINDS.book)
 	var size: Array = entry.target_size
@@ -316,7 +330,7 @@ static func _stage(landmark: Node3D, accent: Color, _cold: Material, out: Parts)
 	if model:
 		model.name = "StorysongStage"
 		landmark.add_child(model)
-		var pennant := model.find_child("StagePennant", true, false) as Node3D
+		var pennant := find_required_part(model, "StagePennant")
 		if pennant:
 			pennant.rotation.y = 0.0
 			pennant.set_meta("rest_y", 0.0)

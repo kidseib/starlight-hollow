@@ -906,7 +906,7 @@ func _add_discovery(spec: Dictionary) -> void:
 			var rim := TorusMesh.new()
 			rim.inner_radius = 0.29
 			rim.outer_radius = 0.34
-			Scenery.place(treasure, rim, Vector3(0, 0.0, 0.035), Scenery.material(Color("#ffd36e"), 0.55))
+			Scenery.place(treasure, rim, Vector3(0, 0.0, 0.16), Scenery.material(Color("#ffd36e"), 0.55))
 			var eye := Scenery.material(Color("#241d22"), 0.92)
 			for side in [-1.0, 1.0]:
 				var socket := Scenery.orb(treasure, 0.095, Vector3(side * 0.13, 0.09, 0.13), eye)

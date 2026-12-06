@@ -88,6 +88,8 @@ func _scenario() -> void:
 	game.island.hour.apply_hour("night", false)
 	await _frames(6)
 	await _frame_stage("storysong-stage-night")
+	await _frame_stage_side("storysong-stage-side")
+	await _measure_perf("storysong-stage")
 	game.island.hour.apply_hour("dusk", false)
 	await _frames(3)
 
@@ -114,9 +116,17 @@ func _scenario() -> void:
 
 
 func _frame_stage(name: String) -> void:
+	await _frame_from(name, Vector3(-7.2, 0, 8.0))
+
+
+func _frame_stage_side(name: String) -> void:
+	await _frame_from(name, Vector3(7.2, 0, 8.0))
+
+
+func _frame_from(name: String, offset: Vector3) -> void:
 	game.island.honey_idle = 0.0
 	await _quiet_hud()
-	var at: Vector3 = game.island.landmark.global_position + Vector3(-7.2, 0, 8.0)
+	var at: Vector3 = game.island.landmark.global_position + offset
 	explorer.global_position = Vector3(at.x, game.island._ground_at(at.x, at.z) + 0.08, at.z)
 	explorer.camera.make_current()
 	_aim_at(game.island.landmark.global_position + Vector3(0, 2.5, 0))
@@ -126,6 +136,60 @@ func _frame_stage(name: String) -> void:
 	await _capture(name)
 	game.hud.visible = hud_was
 	game.hud.queue_redraw()
+
+
+func _measure_perf(label: String) -> void:
+	var old_vsync := DisplayServer.window_get_vsync_mode()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var stage := game.island.landmark.find_child("StorysongStage", true, false) as Node3D
+	var at: Vector3 = game.island.landmark.global_position + Vector3(-6.0, 0, 5.4)
+	explorer.global_position = Vector3(at.x, game.island._ground_at(at.x, at.z) + 0.08, at.z)
+	explorer.camera.make_current()
+	_aim_at(game.island.landmark.global_position + Vector3(0, 2.5, 0))
+	await _frames(4)
+	var hot := await _sample_perf(90)
+	if stage:
+		stage.visible = false
+	var cold := await _sample_perf(60)
+	if stage:
+		stage.visible = true
+	var draw_mean: float = hot.draw_mean
+	var p95: float = hot.p95
+	var delta: float = draw_mean - float(cold.draw_mean)
+	print("PERF_%s resolution=%dx%d draw_mean=%.1f draw_max=%.0f frame_mean_ms=%.2f frame_p95_ms=%.2f frames=%d baseline_draw=%.1f stage_draw_delta=%.1f" % [
+		label, root.size.x, root.size.y, draw_mean, float(hot.draw_max), float(hot.mean_ms), p95,
+		int(hot.frames), float(cold.draw_mean), delta])
+	_check(delta <= 20.0, "The authored stage adds a bounded draw-call delta (%.1f)" % delta)
+	_check(p95 <= 16.6, "The stage view keeps p95 within the 60 fps budget (%.2f ms)" % p95)
+	DisplayServer.window_set_vsync_mode(old_vsync)
+
+
+func _sample_perf(count: int) -> Dictionary:
+	for i in 12:
+		await process_frame
+	var draw_total := 0.0
+	var draw_max := 0.0
+	var times: Array[float] = []
+	var last := Time.get_ticks_usec()
+	for i in count:
+		await process_frame
+		var now := Time.get_ticks_usec()
+		times.append((now - last) / 1000.0)
+		last = now
+		draw_total += float(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		draw_max = maxf(draw_max, float(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	times.sort()
+	var mean_ms := 0.0
+	for value in times:
+		mean_ms += value
+	mean_ms /= times.size()
+	return {
+		"draw_mean": draw_total / times.size(),
+		"draw_max": draw_max,
+		"mean_ms": mean_ms,
+		"p95": times[mini(times.size() - 1, int((times.size() - 1) * 0.95))],
+		"frames": times.size(),
+	}
 
 
 ## Wait for the exact shipped clip and caption instead of racing the first
