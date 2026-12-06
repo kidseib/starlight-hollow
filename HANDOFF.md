@@ -4,7 +4,27 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.4 first slice shipped (5 December 2026, code `ed5695d`; no new
+> **W-13 first Cove slice shipped (5 December 2026, code `d8cfd7e`; no new
+> tag).** `StaticGeometryBatch` merges the Cove's authored stage groups, lesson
+> bases, friends, Admiral Pinch's bucket parts and curios into one mesh per
+> exact shared material; every source is hidden, never freed, and the native
+> capture can toggle the authored tree back on in the same world. Same camera,
+> same 1920×1010 VSync-off scene: **692.0 authored → 410.0 batched draw calls**,
+> saving **282.0 (40.8%)**; the historical baseline was **688.0**, so the saving
+> against it is **278.0 (40.4%)**. The 450 target is met with **40 calls of
+> headroom** for this hidden-HUD sample. HUD and dynamic actors were hidden in
+> both states, matching the 688.0 baseline. Opened full stills and the right-stall
+> crop keep the lighthouse, all stalls/signs (4/5/6), posts, foliage, shoreline,
+> water and colours; 314/1,939,200 pixels differ >12/765, confined to the bottom
+> grass/shore band. The native `qa_cove_lighthouse_capture` is **36/0 in 65 s**
+> (`godot/build/qa/w13-capture6/`, `--audio-driver Dummy` required on this
+> machine), `island_hours` **226/0**, suite **32/0**, real-route campaign
+> **207/0**. Windows export is **not verified** (195 MB `.tmp`, no `.exe`), and
+> HUD-visible/packaged-EXE/memory gates plus human review remain open. Cycle wall
+> clock to code commit **50 min 25 s**. Tags unchanged: `godot-alpha.11.0`
+> `c4a263e`, `11.1` `f7dbaf1`, `11.2` `fea35f6`, `11.3` `00a640e`.
+>
+> **Previous checkpoint — Alpha 11.4 first slice shipped (5 December 2026, code `ed5695d`; no new
 > tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow
 > at `[2.8, 2.52, 5.6]`. Walk the ordinary path and zap it with the ordinary
 > ray: the baked `story-honey-nest` line plays and is captioned exactly, and
