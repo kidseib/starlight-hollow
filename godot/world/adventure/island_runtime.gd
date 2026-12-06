@@ -164,6 +164,7 @@ func _ready() -> void:
 	_add_oddities()
 	_add_beachcomber()
 	_add_friends()
+	_add_page_story()
 	# Each Cove friend is one animated root: it hops and turns as a whole, but its
 	# eyes, cheeks, shoes and tuft never move relative to it. Batching inside that
 	# root keeps the hop and expression while collapsing its authored pieces.
@@ -344,6 +345,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		inventor.watch(explorer)
 	if is_instance_valid(wick_bench):
 		wick_bench.tick(delta, explorer.reduced_motion)
+	if is_instance_valid(page_story):
+		page_story.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(oddities):
 		if oddities.player == null:
 			oddities.watch(explorer)
@@ -450,6 +453,8 @@ var watchers: Array[Watcher] = []
 var inventor: FallsInventor
 var wick_bench: WickBench
 var wick_bench_target: ZapTarget
+var page_story: PagePuffStory
+var page_puff_friend: Node3D
 var oddities: IslandOddities
 var beachcomber: Beachcomber
 
@@ -855,6 +860,49 @@ func _add_portal(spec: Dictionary) -> void:
 	if checkpoint.stars.has(spec.to):
 		Scenery.orb(arch, 0.26, Vector3(0, 5.94, 0), glow)
 	portals.append(arch)
+
+
+func _add_page_story() -> void:
+	if id != "words":
+		return
+	for i in friends.size():
+		if str(definition.friends[i].get("id", "")) == "Friend1":
+			page_puff_friend = friends[i]
+			break
+	if not is_instance_valid(page_puff_friend):
+		return
+	page_story = PagePuffStory.new()
+	page_story.name = "PagePuffStory"
+	var stand_at: Vector3 = page_puff_friend.position + Vector3(0, 0, 2.8)
+	stand_at.y = _ground_at(stand_at.x, stand_at.z)
+	page_story.position = stand_at
+	var spawn := AdventureContent.vec(definition.get("spawn", [0.0, 0.0, 0.0]))
+	page_story.rotation.y = atan2(spawn.x - stand_at.x, spawn.z - stand_at.z)
+	add_child(page_story)
+	var found := ""
+	for page_id: String in [PagePuffStory.MOSSY, PagePuffStory.STARRY]:
+		if checkpoint.story_pages.has(page_id):
+			found = page_id
+			break
+	page_story.setup(found)
+	page_story.chosen.connect(_on_page_story_chosen)
+	page_story.retold.connect(func(line: Array) -> void: narrated.emit(line))
+
+
+## Page Puff's choice is remembered as exactly one Story page. The unchosen
+## ending has no target any more, so a later retell cannot rewrite the choice.
+func _on_page_story_chosen(page_id: String, first_time: bool) -> void:
+	if page_id != PagePuffStory.MOSSY and page_id != PagePuffStory.STARRY:
+		return
+	if first_time:
+		checkpoint.story_pages[page_id] = true
+		checkpoint.story[page_id] = true
+		checkpoint.write()
+		if is_instance_valid(page_puff_friend) and page_puff_friend.has_method("react"):
+			page_puff_friend.react("excited", 4.0)
+		if is_instance_valid(honey):
+			honey.perform("curious", 3.2)
+	narrated.emit(PagePuffStory.LINES[page_id])
 
 
 func _add_friends() -> void:

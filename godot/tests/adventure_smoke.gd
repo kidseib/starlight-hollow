@@ -94,12 +94,12 @@ func _run() -> void:
 	var hostile_file := FileAccess.open("%s-0.json" % hostile_base, FileAccess.WRITE)
 	hostile_file.store_string(JSON.stringify({
 		"version": 1, "revision": 1,
-		"story": ["honey-nest", "wick-bench", "invented-page"],
-		"story_pages": ["honey-nest", "wick-bench", "invented-page", 7],
+		"story": ["honey-nest", "wick-bench", "grove-story-mossy", "invented-page"],
+		"story_pages": ["honey-nest", "wick-bench", "grove-story-mossy", "invented-page", 7],
 	}))
 	hostile_file.close()
 	var hostile := AdventureSave.new(game.catalog, hostile_base)
-	_check(hostile.story.has("honey-nest") and hostile.story_pages.has("honey-nest") and hostile.story_pages.has("wick-bench") and hostile.story_pages.size() == 2, "An edited save keeps both known pages but cannot invent a story page")
+	_check(hostile.story.has("honey-nest") and hostile.story_pages.has("honey-nest") and hostile.story_pages.has("wick-bench") and hostile.story_pages.has("grove-story-mossy") and hostile.story_pages.size() == 3, "An edited save keeps the known pages but cannot invent a story page")
 	var legacy_base := "%s-legacy" % base
 	var legacy_file := FileAccess.open("%s-0.json" % legacy_base, FileAccess.WRITE)
 	legacy_file.store_string(JSON.stringify({"version": 1, "revision": 1, "story": ["honey-nest"]}))

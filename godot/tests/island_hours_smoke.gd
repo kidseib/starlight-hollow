@@ -520,6 +520,82 @@ func _run() -> void:
 			_check(int(game.progress.treasure_totals().found) == masks_before + 1, "The Curtain Call increments the treasure ledger")
 			hour.apply_hour(words_saved_hour, false)
 			await _frames(2)
+			# Alpha 11.4 third character beat: Page Puff asks the child to pick
+			# one of two picture endings. The choice is a single Story page, a
+			# persistent tableau and Page Puff's reaction; the other card is gone.
+			var story := game.island.page_story as PagePuffStory
+			_check(story != null and story.name == "PagePuffStory", "Page Puff's story stand is built beside her in the Grove")
+			_check(is_instance_valid(game.island.page_puff_friend), "The Grove keeps its authored Page Puff")
+			_check(story != null and story.chosen_id == "", "The story choice starts unmade")
+			_check(story != null and story.cards.size() == 2 and story.targets.size() == 2, "Two picture endings are offered")
+			var mossy_line: Array = PagePuffStory.LINES[PagePuffStory.MOSSY]
+			var starry_line: Array = PagePuffStory.LINES[PagePuffStory.STARRY]
+			_check(mossy_line.size() == 2 and game.catalog.clip(str(mossy_line[0])) != null, "The sleepy ending has a shipped recording")
+			_check(starry_line.size() == 2 and game.catalog.clip(str(starry_line[0])) != null, "The daring ending has a shipped recording")
+			_check(str(mossy_line[1]) == "Ooh, a sleepy ending! The moth gets the pillow. Obviously.", "The sleepy caption is exact")
+			_check(str(starry_line[1]) == "A daring ending! The kite gets the moon. Obviously.", "The daring caption is exact")
+			var mossy_target := story.targets[PagePuffStory.MOSSY] as ZapTarget
+			var starry_target := story.targets[PagePuffStory.STARRY] as ZapTarget
+			_check(mossy_target != null and mossy_target.collision_layer == 2 and starry_target != null and starry_target.collision_layer == 2, "Both ending cards are ordinary layer-2 targets")
+			_check(explorer.collision_mask & mossy_target.collision_layer == 0, "The ending cards are not walking obstacles")
+			_check(explorer.aim.collision_mask & mossy_target.collision_layer != 0, "The aim ray sees the ending cards")
+			_check(not story.page.visible and not story.page_frame.visible and not story.page_mossy.visible and not story.page_starry.visible and story.lamp.light_energy == 0.0 and not story.mossy_tableau.visible and not story.starry_tableau.visible, "The ending shelf, page, frame, page art and lamp start dark")
+			var story_treasures := int(game.progress.treasure_totals().found)
+			var story_pages_before: int = game.progress.story_pages.size()
+			explorer.reduced_motion = false
+			explorer.global_position = story.global_position + story.global_transform.basis.z * 2.4 + Vector3(0, 0.08, 0)
+			explorer.camera.make_current()
+			explorer.aim.look_at(mossy_target.global_position, Vector3.UP)
+			explorer.aim.force_raycast_update()
+			_check(explorer.aim.get_collider() == mossy_target, "The sleepy ending is visible from the ordinary approach")
+			mossy_target.zap()
+			await _frames(4)
+			_check(story.chosen_id == PagePuffStory.MOSSY, "Picking the sleepy card remembers the sleepy ending")
+			_check(game.progress.story_pages.has(PagePuffStory.MOSSY) and game.progress.story_pages.size() == story_pages_before + 1, "The choice earns exactly one Story page")
+			_check(game.progress.story.has(PagePuffStory.MOSSY), "The choice records its character story flag")
+			_check(not game.progress.story_pages.has(PagePuffStory.STARRY), "The unpicked ending is not recorded as a page")
+			_check(int(game.progress.treasure_totals().found) == story_treasures, "The story choice does not pay a treasure")
+			_check(story.mossy_tableau.visible and not story.starry_tableau.visible and story.page.visible and story.page_frame.visible and story.page_mossy.visible and not story.page_starry.visible and story.lamp.light_energy > 0.0, "The sleepy ending changes the shelf, page, frame, page art and lamp")
+			_check(story.sign.text == PagePuffStory.TITLES[PagePuffStory.MOSSY], "The stand names the chosen ending")
+			_check(not story.cards[PagePuffStory.MOSSY].visible and not story.cards[PagePuffStory.STARRY].visible, "Both choice cards leave the stand after the decision")
+			_check(mossy_target.collision_layer == 0 and starry_target.collision_layer == 0, "The unpicked card can never be chosen by accident")
+			_check(story.replay_target.collision_layer == 2, "The chosen ending can be retold through an ordinary target")
+			# The alt card cannot rewrite the choice even if a save or a stale ray
+			# tries to call it: the page ledger stays one page and mossy stays chosen.
+			starry_target.zap()
+			await _frames(2)
+			_check(story.chosen_id == PagePuffStory.MOSSY and game.progress.story_pages.size() == story_pages_before + 1, "The unpicked ending cannot rewrite the remembered choice")
+			var wing_before: float = story.moth_wings[0].rotation.z
+			explorer.reduced_motion = true
+			await _frames(12)
+			_check(is_equal_approx(story.moth_wings[0].rotation.z, wing_before), "Reduced motion holds the sleepy moth still")
+			_check(story.page.visible and story.lamp.light_energy > 0.0, "Reduced motion keeps the earned page and light")
+			explorer.reduced_motion = false
+			story.replay_target.zap()
+			await _frames(2)
+			_check(game.progress.story_pages.size() == story_pages_before + 1, "Retelling the ending never pays a second page")
+			var story_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(story_reload.story_pages.has(PagePuffStory.MOSSY) and not story_reload.story_pages.has(PagePuffStory.STARRY), "A reload keeps the chosen ending")
+			# The Codex already owns the Story page total; the child sees the new
+			# page there without a second, parallel count.
+			game.hud.toggle_codex()
+			game.hud.codex_page = 1
+			game.hud._render_codex()
+			var pages_label := game.hud.codex_content.get_child(2) as Label
+			var pages_total: int = game.progress.pages.size() + game.progress.story_pages.size()
+			_check(pages_label != null and pages_label.text == "Story pages   %d" % pages_total, "The Codex shows the new Story page in its existing total")
+			game.hud._close_codex()
+			game._travel("meadow")
+			await _frames(8)
+			game._travel("words")
+			await _frames(12)
+			var rebuilt_story := game.island.page_story as PagePuffStory
+			_check(rebuilt_story != null and rebuilt_story.chosen_id == PagePuffStory.MOSSY, "A rebuilt Grove restores the chosen ending")
+			_check(rebuilt_story != null and rebuilt_story.mossy_tableau.visible and rebuilt_story.page.visible and rebuilt_story.page_frame.visible and rebuilt_story.page_mossy.visible and rebuilt_story.lamp.light_energy > 0.0, "A rebuilt Grove restores the shelf, page, frame, page art and lamp")
+			_check(rebuilt_story != null and not rebuilt_story.cards[PagePuffStory.MOSSY].visible and rebuilt_story.targets[PagePuffStory.STARRY].collision_layer == 0, "A rebuilt Grove keeps the unchosen card gone")
+			# The Grove was rebuilt inside this block; the loop's hour reference
+			# belonged to the previous island and must follow the new world.
+			hour = game.island.hour
 		if zone == "cove":
 			var cove_saved_hour: String = game.progress.hour_for(zone)
 			# Alpha 11.3 fourth slice: the authored whitewashed lighthouse and

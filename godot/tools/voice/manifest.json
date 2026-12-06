@@ -1547,7 +1547,25 @@
       "pool": "falls-wick",
       "ms": 2750,
       "bytes": 24416
+    },
+    "story-page-mossy": {
+      "hash": "1d924a399e10",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "Ooh, a sleepy ending! The moth gets the pillow. Obviously.",
+      "pool": "words-story",
+      "ms": 4225,
+      "bytes": 35269
+    },
+    "story-page-starry": {
+      "hash": "ac9431ecc2fb",
+      "voice": "af_sky",
+      "speed": 1.04,
+      "text": "A daring ending! The kite gets the moon. Obviously.",
+      "pool": "words-story",
+      "ms": 3975,
+      "bytes": 30970
     }
   },
-  "updated": "2026-12-06T06:16:40.200Z"
+  "updated": "2026-12-06T07:32:56.424Z"
 }
