@@ -349,9 +349,17 @@ func _solve_shape() -> void:
 
 
 func _solve(lesson: LessonStation) -> void:
-    explorer.position = lesson.to_global(Vector3(0, 0.35, 5.5))
+    # Stand clear of the loose-stone ring: the old 5.5 m approach was on top of
+    # the centre stone, so the test could auto-pick a wrong rune before choosing.
+    explorer.position = lesson.to_global(Vector3(2.4, 0.35, 3.6))
     await _frames(4)
+    # A station plays its demo before accepting a carry or step. Waiting here
+    # keeps a slower boot from turning the campaign into a timing test.
+    while lesson.watching:
+        await physics_frame
     if not lesson.physical.is_empty():
+        if lesson.carrying >= 0:
+            lesson._reset_physical()
         for answer: String in lesson.definition.answers:
             var index := -1
             for i in lesson.choices.size():
