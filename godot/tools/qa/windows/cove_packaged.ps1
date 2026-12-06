@@ -128,8 +128,11 @@ if ([double]$report.saved_draws -lt 200.0) {
 if ($diff12Pct -gt 0.5) {
     throw "Packaged stills differ on $($diff12Pct.ToString('0.000'))% of pixels (>12/765); expected at most 0.5%."
 }
-if ($diff12 -gt 0 -and $minY -lt [int]($height * 0.5)) {
-    throw "Packaged still difference reaches the upper half of the frame (y=$minY)."
+if ($maxDiff -gt 500) {
+    throw "Packaged still difference reaches $maxDiff/765; expected no localized prop change above 500."
+}
+if ($diff12 -gt 0 -and ($minY -lt [int]($height * 0.55) -or $maxY -gt [int]($height * 0.80))) {
+    throw "Packaged still difference leaves the bottom band (y=$minY..$maxY, expected $([int]($height * 0.55))..$([int]($height * 0.80)))."
 }
 
 Write-Output ""

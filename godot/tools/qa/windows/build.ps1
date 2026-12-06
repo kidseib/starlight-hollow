@@ -40,7 +40,7 @@ try {
     # Godot can return from --export-release before the final rename lands on
     # disk (observed on Windows: the .exe appears seconds after the process
     # exits). Export to a unique staging name, wait for a stable file, then
-    # swap it into place. This also keeps a previous good build untouched if
+    # move it into place. This also keeps a previous good build untouched if
     # the exporter fails.
     $staging = Join-Path $outDir ("StarlightHollow.export-{0}.exe" -f $PID)
     Remove-Item -Force -ErrorAction SilentlyContinue $staging
@@ -48,8 +48,10 @@ try {
     Write-Output "Exporting $staging"
 
     # Import first: a fresh checkout has no .godot/imported and every script call
-    # fails until the resources exist.
+    # fails until the resources exist. Do not let a failed import fall through
+    # to an export that happens to reuse stale imported resources.
     & $Godot --headless --path $root --import | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Import failed with exit code $LASTEXITCODE" }
     & $Godot --headless --path $root --export-release "Windows Desktop" $staging
     if ($LASTEXITCODE -ne 0) { throw "Export failed with exit code $LASTEXITCODE" }
     # Wait for the exporter's deferred rename. Require the same size twice so a

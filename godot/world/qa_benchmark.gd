@@ -20,7 +20,6 @@ var sampling := false
 var frames: Array[float] = []
 var draws: Array[float] = []
 var primitives: Array[float] = []
-var started_msec := 0
 var cove_mode := false
 var out_dir := ""
 var memory_peak := 0.0
@@ -35,7 +34,6 @@ func _ready() -> void:
 			cove_mode = true
 		elif arg.begins_with("--qa-out="):
 			out_dir = arg.get_slice("=", 1)
-	started_msec = Time.get_ticks_msec()
 	await get_tree().create_timer(0.8).timeout
 	if cove_mode:
 		await _run_cove_batch()
