@@ -51,6 +51,19 @@ memory ceiling and next-busiest-scene samples remain. `godot-alpha.11.2` remains
 `godot-alpha.11.1` at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`; none moved.
 Five of W-09's ten placeholder targets are replaced; five remain.
 
+**Alpha 11.5 is open as a cross-cutting gameplay and presentation slice at
+`ca33d8a`, without closing 11.4.** The held Starbolt visibility bug is fixed
+(it was forced invisible in the scene and both activation paths); repeated
+rows remix safe numeric/shape pictures and swap in place after a wrong tap;
+every solved board is a replay button with a gold ring that pays no second
+reward; the Star Tree hub shape lesson replays too. The same pass adds a
+teal muzzle emitter, landing dust, surface footsteps, bird/cave-drip/water
+ambience and a solve bell. Native capture 37/0 in 40 s; held-tool sample
+447.0 mean draws and 9.72 ms p95 against a 437.0 baseline (10.0-call delta).
+This is a polish slice, not a claim of AAA completion; the remaining model,
+environment, loudness, controller/touch and draw-call work stays on W-09,
+W-11, W-12, W-13 and W-18.
+
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
 milestone ships one defining feature, the coherence fixes it exposes, and one

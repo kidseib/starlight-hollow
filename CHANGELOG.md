@@ -12,6 +12,18 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Alpha 11.5 gameplay and polish slice — 6 December 2026 (godot-development)
+
+**The Starbolt is back in your hand, and solved lessons want another go.** No new tag.
+
+- The blaster was actually invisible: the scene and both activation paths forced it hidden. It now stays on screen with a teal muzzle glow, recoil, sway and a warm charge spark, so every zap has a source.
+- Repeated lessons no longer show the same row forever. Wrong pictures and card order remix around the same spoken question and the same correct picture; the safe countable and shape cards can change, while custom scenes and the word-sound trap keep their authored art.
+- A wrong tap now swaps the pictures after a short thinking beat, so rapid-fire tapping cannot clear a row by position.
+- Every solved board is a replay button. Zap the gold-ringed sign to play a fresh practice round; it asks the question again but never pays a second page, star or berry. The Meadow shape lesson replays too.
+- The replay board was also physically blocked by the middle card's oversized hitbox; the board and cards now have clean separate hitboxes.
+- Added jump, landing, tool, hit and five surface footstep clips, speed-aware step cadence, bird/cave-drip/water ambience, a landing puff and a rising bell when a lesson is solved.
+- Verified: movement 17/0, lesson retry 18/0, puzzle variety 465/0, physical lessons 23/0, adventure 149/0, island hours 288/0, native Alpha 11.5 capture 38/0 in 38 s. The held Starbolt costs 10.0 draw calls with a 9.70 ms p95 at 1920×1010. Full suite 33/0 with 1,872 PASS lines; native campaign 108/0 in 489 s (505 turn / 49 pitch, 0/0 fallbacks); Windows export 212,145,688 bytes at `godot-alpha.11.3`. Packaged boot smoke and the stamped handoff folder are recorded in `docs/iterations/84-alpha11.5-starbolt-replay.md`.
+
 ## Alpha 11.4 third slice — 6 December 2026 (godot-development)
 
 **Page Puff has two endings. You only get to pick one. Obviously.** No new tag.

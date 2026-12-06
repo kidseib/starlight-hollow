@@ -51,6 +51,22 @@ build without opening the source tree.
 
 - **Godot Engine 4.7.2** — MIT License. <https://godotengine.org/license>
 
+## Alpha 11.5 — held Starbolt
+
+- `assets/models/blaster.glb` is the first-person Starbolt held by the child.
+  It is the project's original in-repo prop, introduced with the first voiced
+  Godot slice in commit `cc283d8` and carried forward from the project's own
+  Three.js Starbolt art. Author: Starlight Hollow project. Licence: project
+  work, redistributed with the game; no third-party mesh, texture or reference
+  image is included.
+- Source: `godot/assets/models/blaster.glb` (no external download). SHA-256
+  `fd2dc6b7bc53a71bb7a376f8038f34d83a0c57ea055dca405fcc839230435e47`.
+- Changes in Alpha 11.5: no mesh rewrite. The model is now shown by default
+  instead of forced hidden; the runtime adds a generated aqua muzzle emitter
+  ring and a generated warm charge spark, and disables shadow casting for the
+  held prop. The added rings and sparks are procedural project geometry, not
+  imported assets.
+
 ## Project-generated work
 
 - `assets/models/wishing_lantern.glb` is original project artwork, made with
