@@ -36,6 +36,7 @@ TESTS=(
   "physical_lessons||tests/physical_lessons_smoke.gd"
   "moving_targets||tests/moving_targets_smoke.gd"
   "voice_library||tests/voice_library_smoke.gd"
+  "voice_preload||tests/voice_preload_smoke.gd"
   "hub_lifecycle||tests/hub_lifecycle_smoke.gd"
   "developer_console||tests/developer_console_smoke.gd"
   "storage_paths||tests/storage_paths_smoke.gd"

@@ -38,6 +38,8 @@ func _run() -> void:
 	var content = CONTENT.new()
 	_check(content.voice_preloaded == ids.size(), "Every manifest clip is cached at boot (%d / %d)" % [content.voice_preloaded, ids.size()])
 	_check(content.recordings.size() >= ids.size(), "The boot cache retains every manifest clip")
+	for id in ids:
+		_check(content.clip(id) != null, "The cached clip %s has a non-null stream" % id)
 	_check(content.clip("opening-cinematic-one") != null, "The first cinematic line is already cached")
 
 	print("Voice preload smoke: %d failure(s)" % errors)

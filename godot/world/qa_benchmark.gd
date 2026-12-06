@@ -5,9 +5,11 @@ const StaticBatch := preload("res://world/static_geometry_batch.gd")
 
 ## Hardware runtime probe for packaged builds. An exported player is launched as
 ##   StarlightHollow.exe --qa-benchmark --qa-benchmark-seconds=20 --data-root=<temp>
-## It leaves the title screen, renders the opening view on the real GPU, then
-## writes frame pacing, draw calls, primitives and memory to a JSON report and
-## quits. It writes no progress: the caller points it at a throwaway data root.
+## It leaves the title screen, finishes the opening cinematic, begins play and
+## samples the gameplay view on the real GPU, then writes frame pacing, draw
+## calls, primitives and memory to a JSON report and quits. The cinematic path
+## is measured separately by the opening capture. It writes no progress: the
+## caller points it at a throwaway data root.
 ##
 ## This is the only honest way to measure a Windows build's frame pacing; headless
 ## tests and software rendering cannot answer it.
@@ -46,9 +48,9 @@ func _ready() -> void:
 	# This probe is the gameplay floor: put the child in control first, then
 	# warm up, so a cinematic line cue cannot masquerade as a gameplay hitch.
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		# finish() emits finished, which calls _begin_play once. Calling it
+		# again here was redundant and hid that intended path.
 		game.cinematic.finish()
-	if game.has_method("_begin_play"):
-		game._begin_play()
 	await get_tree().create_timer(0.8).timeout
 	started_ms = Time.get_ticks_msec()
 	sampling = true

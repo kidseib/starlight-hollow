@@ -39,7 +39,8 @@ build without opening the source tree.
 
 ### Voice synthesis
 
-- **Kokoro-82M v1.0** — Apache License 2.0. Used to bake the authored voice
+- **Kokoro-82M v1.0** — Apache License 2.0. Author: Hexgrad. Source:
+  <https://huggingface.co/hexgrad/Kokoro-82M>. Used to bake the authored voice
   clips in `godot/assets/adventure_voice/` and `godot/assets/voice/`.
 - The clips are project dialogue; the model is not shipped as a runtime
   dependency and the game makes no network calls.

@@ -60,7 +60,11 @@ func glyph(index: int) -> AtlasTexture:
 
 func clip(id: String) -> AudioStream:
 	if not recordings.has(id):
-		recordings[id] = load("res://assets/adventure_voice/%s.ogg" % id)
+		var stream: AudioStream = load("res://assets/adventure_voice/%s.ogg" % id)
+		if stream == null:
+			push_error("Missing adventure voice clip: %s" % id)
+			return null
+		recordings[id] = stream
 	return recordings[id]
 
 
@@ -71,11 +75,12 @@ func clip(id: String) -> AudioStream:
 ## the list is a text manifest included explicitly by the export preset.
 func _preload_voice() -> void:
 	var text := FileAccess.get_file_as_string(VOICE_PRELOAD_PATH)
+	var loaded := 0
 	for line in text.split("\n", false):
 		var id := line.strip_edges()
-		if not id.is_empty():
-			clip(id)
-	voice_preloaded = recordings.size()
+		if not id.is_empty() and clip(id) != null:
+			loaded += 1
+	voice_preloaded = loaded
 
 
 static func vec(items: Array) -> Vector3:
