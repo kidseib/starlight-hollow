@@ -12,7 +12,8 @@ param(
     [string]$Exe,
     [string]$Resolution = "1920x1080",
     [int]$TimeoutSeconds = 300,
-    [switch]$AllowPerformanceFailure
+    [switch]$AllowPerformanceFailure,
+    [switch]$NoPrewarm
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,6 +32,7 @@ $arguments = @(
     "--data-root=$dataRoot",
     "--resolution", $Resolution
 )
+if ($NoPrewarm) { $arguments += "--qa-first-five-no-prewarm" }
 $process = Start-Process -FilePath $exePath -ArgumentList $arguments -PassThru -WindowStyle Normal
 Write-Output "launched pid $($process.Id)"
 
@@ -39,12 +41,16 @@ if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
     throw "The packaged first-five route did not finish within $TimeoutSeconds s"
 }
 Write-Output "exit code: $($process.ExitCode)"
+if ($process.ExitCode -ne 0) {
+    throw "The packaged route process exited with code $($process.ExitCode); the report is not a pass."
+}
 
 $reportPath = Join-Path $dataRoot "first_five.json"
 if (-not (Test-Path $reportPath)) {
     throw "No first-five report at $reportPath (exit $($process.ExitCode)). The build may have failed to boot."
 }
 $report = Get-Content $reportPath -Raw | ConvertFrom-Json
+$expectedChecks = 46
 
 $expectedVersion = (Get-Content (Join-Path $root "VERSION") -Raw).Trim()
 if (-not $report.version) { throw "The packaged route did not report a game version." }
@@ -53,6 +59,23 @@ if ($report.failures -ne 0) {
     throw "The packaged first-five route recorded $($report.failures) failure(s); see $reportPath"
 }
 if (-not $report.route_complete) { throw "The packaged first-five route did not complete." }
+if ($report.checks -ne $expectedChecks) {
+    throw "The packaged route ran $($report.checks) checks, expected $expectedChecks; the report is incomplete."
+}
+if (-not $report.check_results -or @($report.check_results).Count -ne $expectedChecks) {
+    throw "The packaged route did not write one result for every check."
+}
+$failedChecks = @($report.check_results | Where-Object { $_.result -ne $true })
+if ($failedChecks.Count -ne 0) {
+    throw "The packaged route has $($failedChecks.Count) unnamed failed check result(s)."
+}
+if ($report.soft_locks -ne 0) { throw "The packaged route recovered from $($report.soft_locks) soft lock(s)." }
+if ($report.look_fallbacks -ne 0 -or $report.move_fallbacks -ne 0) {
+    throw "The packaged route used input fallbacks (look $($report.look_fallbacks), move $($report.move_fallbacks)); real input was not proven."
+}
+if (-not $report.save_loaded -or -not $report.reload_solved) {
+    throw "The packaged route did not prove a loaded save and a reloaded solved board."
+}
 if (-not $report.performance_pass -and -not $AllowPerformanceFailure) {
     throw ("The packaged route missed its frame goal: mean {0:N1} fps, worst {1:N2} ms ({2:N1} fps)." -f $report.fps_mean, $report.frame_ms_max, $report.worst_fps)
 }
@@ -72,6 +95,12 @@ Write-Output ("process/physics  : {0:N2} / {1:N2} ms mean" -f $report.process_ms
 Write-Output ("draw calls       : mean {0:N0} max {1:N0}" -f $report.draw_calls_mean, $report.draw_calls_max)
 Write-Output ("performance      : pass={0}" -f $report.performance_pass)
 Write-Output ""
+Write-Output "checks:"
+foreach ($check in $report.check_results) {
+    $state = if ($check.result -eq $true) { "PASS" } else { "FAIL" }
+    Write-Output ("  {0}  {1}" -f $state, $check.name)
+}
+Write-Output ""
 Write-Output "worst frames:"
 foreach ($row in $report.frame_ms_worst) {
     $near = ($row.near | ForEach-Object { "$($_.kind):$($_.id)$($_.text)" }) -join " | "
@@ -90,6 +119,7 @@ $summary = Join-Path $keep ("first-five-{0}.txt" -f $Resolution)
     "adapter: $($report.adapter) ($($report.vendor))",
     "route_complete: $($report.route_complete)",
     "checks: $($report.checks) failures: $($report.failures) soft_locks: $($report.soft_locks)",
+    "input: turns=$($report.turn_injections) pitch=$($report.pitch_injections) look_fallbacks=$($report.look_fallbacks) move_fallbacks=$($report.move_fallbacks)",
     "cold_open_lines: $($report.cold_open_lines -join ',')",
     "cold_open_cues: $($report.cold_open_cues -join ',')",
     "lesson: $($report.lesson_id) first=$($report.lesson_first_solved) practice=$($report.practice_started) replay=$($report.practice_solved) reward_unchanged=$($report.practice_reward_unchanged)",

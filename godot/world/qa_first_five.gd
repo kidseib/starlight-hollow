@@ -29,6 +29,7 @@ var events: Array[Dictionary] = []
 var checks := 0
 var failures := 0
 var soft_locks := 0
+var check_results: Array[Dictionary] = []
 var narration_seen := 0
 var last_checkpoint := 0
 var last_caption := ""
@@ -110,7 +111,9 @@ func _run() -> void:
 	sampling = true
 	await _route()
 	sampling = false
-	route_complete = failures == 0
+	_check(look_fallbacks == 0 and move_fallbacks == 0,
+		"The route reached the lesson with injected mouse and W input, with no fallback path")
+	route_complete = failures == 0 and soft_locks == 0
 	_finish()
 
 
@@ -238,6 +241,10 @@ func _route_lesson() -> void:
 	_stage("physical_carry")
 	explorer.global_position = lesson.item_nodes[index].global_position + Vector3.UP * 0.15
 	await _frames(4)
+	var stone := lesson.item_nodes[index].global_position
+	if not await _walk_checked(stone + Vector3(0, 0, 0.2), 0.72, 20.0, "walk to the answer stone"):
+		return
+	await _frames(4)
 	_check(lesson.carrying == index, "Walking to the answer stone picks up the spoken answer")
 	if not await _walk_checked(lesson.fixture.global_position + Vector3(0, 0.15, 1.1), 0.45, 15.0, "carry the answer to the hollow"):
 		return
@@ -269,7 +276,9 @@ func _route_lesson() -> void:
 		return
 	if lesson.carrying >= 0:
 		lesson._reset_physical()
-	explorer.global_position = lesson.item_nodes[practice_index].global_position + Vector3.UP * 0.15
+	var practice_stone := lesson.item_nodes[practice_index].global_position
+	if not await _walk_checked(practice_stone + Vector3(0, 0, 0.2), 0.72, 20.0, "walk to the practice answer stone"):
+		return
 	await _frames(4)
 	_check(lesson.carrying == practice_index, "Practice accepts the answer on foot")
 	if not await _walk_checked(lesson.fixture.global_position + Vector3(0, 0.15, 1.1), 0.45, 15.0, "carry the practice answer to the hollow"):
@@ -309,6 +318,13 @@ func _route_save_reload() -> void:
 	save_loaded = loaded.solved.has(lesson_id) and loaded.checkpoint > before_checkpoint
 	_check(save_loaded, "The physical lesson survives a disk reload")
 	_check(loaded.discoveries.has("meadow-first-spark"), "The First Spark survives the same disk reload")
+	# Prove this is a real load, not the live state already being solved. Remove
+	# the lesson from the live object without writing, then re-own the game with
+	# the save that came back from disk and rebuild the island from that object.
+	game.progress.solved.erase(lesson_id)
+	game.progress = loaded
+	if is_instance_valid(game.hud):
+		game.hud.save = loaded
 	# The explicit reload is a load transition, not an interaction frame. Stop
 	# sampling so its world rebuild is reported separately instead of hiding a
 	# real gameplay stall inside a known loading cost.
@@ -333,8 +349,11 @@ func _route_save_reload() -> void:
 func _prewarm_input() -> void:
 	# The first Input.mouse_mode=VISIBLE and the first injected mouse/key events
 	# otherwise land on the route's first sampled frame as a one-off 20-31 ms
-	# OS handoff. Exercise the same input path before sampling without moving
-	# the child away from the spawn point.
+	# OS handoff. Exercise the same input path before sampling and restore the
+	# exact camera/player pose afterward.
+	var original_position := explorer.global_position
+	var original_yaw := explorer.rotation.y
+	var original_pitch := explorer.camera.rotation.x
 	explorer.qa_look_input = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_mouse_move(1.0, 1.0)
@@ -355,6 +374,10 @@ func _prewarm_input() -> void:
 	await _frames(2)
 	_key(KEY_Q, false)
 	await _frames(10)
+	explorer.global_position = original_position
+	explorer.rotation.y = original_yaw
+	explorer.camera.rotation.x = original_pitch
+	await _frames(3)
 
 
 func _prewarm_route_visuals() -> void:
@@ -445,40 +468,29 @@ func _answer_index(lesson: LessonStation) -> int:
 
 
 func _press_play() -> bool:
-	if not is_instance_valid(game):
+	# Click the real Play button. No signal or _enter() fallback: a dead button
+	# must fail the packaged proof rather than silently starting the game.
+	if not is_instance_valid(game) or not is_instance_valid(game.hud):
 		return false
-	var button: Button = game.hud.enter_button if is_instance_valid(game.hud) else null
-	if is_instance_valid(button):
-		await _frames(3)
-		var center := button.get_global_rect().get_center()
-		await _click(center)
-		for i in 90:
+	var button: Button = game.hud.enter_button
+	if not is_instance_valid(button):
+		return false
+	await _frames(3)
+	for attempt in 5:
+		await _click(button.get_global_rect().get_center())
+		for i in 60:
 			if game.entered or (is_instance_valid(game.cinematic) and game.cinematic.playing):
-				break
+				return true
 			if not game.hud.start_card.visible:
-				break
+				return true
 			await _frames(1)
-		if not game.entered and not (is_instance_valid(game.cinematic) and game.cinematic.playing) and game.hud.start_card.visible:
-			button.pressed.emit()
-			for i in 60:
-				if game.entered or (is_instance_valid(game.cinematic) and game.cinematic.playing):
-					break
-				await _frames(1)
-	if is_instance_valid(game.cinematic) and game.cinematic.playing:
-		return true
-	if not is_instance_valid(game.cinematic):
-		game._enter()
-		return game.entered or (is_instance_valid(explorer) and explorer.active)
-	if game.cinematic.playing:
-		return true
-	game._enter()
-	return game.cinematic.playing or game.entered
+		await _frames(2)
+	return false
 
 
 func _wait_for_control(timeout: float) -> bool:
 	var deadline := Time.get_ticks_msec() + int(timeout * 1000.0)
 	while Time.get_ticks_msec() < deadline:
-		_ensure_playing()
 		if game.entered and is_instance_valid(explorer) and explorer.active:
 			return true
 		await _frames(1)
@@ -498,21 +510,6 @@ func _click(position: Vector2) -> void:
 		event.position = point
 		get_tree().root.push_input(event)
 		await get_tree().process_frame
-
-
-func _ensure_playing() -> void:
-	if not is_instance_valid(game) or not is_instance_valid(explorer):
-		return
-	if is_instance_valid(game.cinematic) and game.cinematic.playing:
-		return
-	if game.hud.modal_open() or game.hud.celebration_book_open():
-		return
-	if not explorer.active:
-		game.hud.hide_menu()
-		get_tree().paused = false
-		explorer.set_active(true)
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		explorer.qa_look_input = true
 
 
 func _stage(name: String) -> void:
@@ -594,8 +591,13 @@ func _finish() -> void:
 		"mode": "windowed" if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED else str(DisplayServer.window_get_mode()),
 		"route_complete": route_complete,
 		"checks": checks,
+		"check_results": check_results,
 		"failures": failures,
 		"soft_locks": soft_locks,
+		"turn_injections": turn_injections,
+		"pitch_injections": pitch_injections,
+		"look_fallbacks": look_fallbacks,
+		"move_fallbacks": move_fallbacks,
 		"cold_open_lines": cold_open_lines,
 		"cold_open_cues": cold_open_cues,
 		"lesson_id": lesson_id,
@@ -639,7 +641,7 @@ func _finish() -> void:
 		file.close()
 	print("FIRST_FIVE: %s" % JSON.stringify(report))
 	print("FIRST_FIVE: report written to %s" % path)
-	get_tree().quit(1 if failures > 0 else 0)
+	get_tree().quit(0 if route_complete and failures == 0 and soft_locks == 0 else 1)
 
 
 func _stage_at(at: float) -> String:
@@ -736,8 +738,7 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 		await get_tree().physics_frame
 		if is_equal_approx(explorer.rotation.y, before_yaw):
 			look_fallbacks += 1
-			explorer._look(Vector2(-diff, 0.0))
-			await get_tree().physics_frame
+			break
 
 
 func _pitch_to(target: Vector3) -> void:
@@ -755,8 +756,7 @@ func _pitch_to(target: Vector3) -> void:
 		await get_tree().physics_frame
 		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
 			look_fallbacks += 1
-			explorer._look(Vector2(0.0, -diff))
-			await get_tree().physics_frame
+			break
 
 
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
@@ -771,9 +771,7 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
 	_key(KEY_W, true)
 	while t < limit:
 		if not Input.is_action_pressed("forward"):
-			Input.action_press("forward")
 			move_fallbacks += 1
-		_ensure_playing()
 		var flat := target - explorer.global_position
 		flat.y = 0.0
 		if flat.length() <= tolerance:
@@ -860,6 +858,7 @@ func _ground_at(x: float, z: float) -> Vector3:
 
 func _check(result: bool, message: String) -> void:
 	checks += 1
+	check_results.append({"name": message, "result": result})
 	if result:
 		print("PASS: ", message)
 	else:

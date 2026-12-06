@@ -70,6 +70,8 @@ var ending_light: OmniLight3D
 var ending_stars: Array[MeshInstance3D] = []
 var ending_time := 0.0
 var entered := false
+var warmup_done := false
+var warmup_running := false
 var clock := 0.0
 var cheer := 0.0
 var puff_hop := 0.0
@@ -324,6 +326,110 @@ func _enter() -> void:
 	_begin_play()
 
 
+func _warm_hidden_views() -> void:
+	if not is_instance_valid(explorer) or not is_instance_valid(hud):
+		return
+	var previous_camera := get_viewport().get_camera_3d()
+	var veil := ColorRect.new()
+	veil.name = "FirstViewWarmupVeil"
+	veil.color = Color("#111321")
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.z_index = 1000
+	hud.add_child(veil)
+	var warm_camera := Camera3D.new()
+	warm_camera.name = "FirstViewWarmupCamera"
+	warm_camera.fov = 70.0
+	warm_camera.near = explorer.camera.near
+	warm_camera.far = explorer.camera.far
+	add_child(warm_camera)
+
+	# Make the authored but still-hidden props render once. Record the exact
+	# owner visibility before touching it so the cold-open state is restored
+	# byte-for-byte; the veil means this is never a visible flash.
+	var hidden: Array[Dictionary] = []
+	for node: Node in find_children("*", "Node3D", true, false):
+		var spatial := node as Node3D
+		if spatial == null or spatial == warm_camera or spatial.is_visible_in_tree():
+			continue
+		hidden.append({"node": spatial, "visible": spatial.visible})
+		spatial.visible = true
+	var targets: Array[Vector3] = [Vector3(0, 2.8, 8.0), Vector3(0, 3.0, 3.0), explorer.global_position + Vector3(0, 1.4, 0)]
+	for point: Vector3 in _warmup_points():
+		targets.append(point)
+	for target: Vector3 in targets:
+		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+			var eye := target + Vector3(sin(angle) * 5.2, 2.4, cos(angle) * 5.2)
+			warm_camera.global_position = eye
+			warm_camera.look_at(target + Vector3.UP * 1.0, Vector3.UP)
+			warm_camera.current = true
+			await get_tree().process_frame
+	# The first solve also draws the celebration mesh and the first zap draws
+	# the bolt; the opening can finish before either has ever been on screen.
+	for i in 2:
+		explorer._zap_flash()
+		await get_tree().process_frame
+	_celebrate(explorer, false)
+	await get_tree().physics_frame
+	if is_instance_valid(celebration):
+		celebration.emitting = false
+		celebration.visible = false
+	# Warm both caption font sizes with punctuation the route has not reached.
+	var caption_was: bool = hud.caption_card.visible
+	var caption_text: String = hud.caption.text
+	var caption_time_was: float = hud.caption_time
+	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… "
+	hud.say(warm_text.repeat(2), 1.0)
+	for size in [22, 26]:
+		hud.caption.add_theme_font_size_override("font_size", size)
+		hud.caption_card.visible = true
+		hud.caption.visible = true
+		await get_tree().process_frame
+	hud.caption.text = caption_text
+	hud.caption_time = caption_time_was
+	hud.caption_card.visible = caption_was
+	if not caption_was:
+		hud.caption_card.hide()
+	await get_tree().physics_frame
+	warm_camera.current = false
+	warm_camera.queue_free()
+	if veil.is_inside_tree():
+		veil.queue_free()
+	for row: Dictionary in hidden:
+		var spatial: Node3D = row.node
+		if is_instance_valid(spatial):
+			spatial.visible = bool(row.visible)
+	# Restore the real player camera and exact pose after rendering the warmup.
+	if previous_camera != null and is_instance_valid(previous_camera):
+		previous_camera.current = true
+	else:
+		explorer.camera.current = true
+	await get_tree().process_frame
+
+
+func _warmup_points() -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	if is_instance_valid(opening):
+		if is_instance_valid(opening.spark_sapling):
+			points.append(opening.spark_sapling.global_position)
+		for tangle: Node3D in opening.tangles:
+			points.append(tangle.global_position)
+		for beam: Node3D in opening.beams.values():
+			points.append(beam.global_position)
+	if is_instance_valid(island):
+		for lesson: LessonStation in island.lessons:
+			points.append(lesson.global_position)
+		for portal: Node3D in island.portals:
+			points.append(portal.global_position)
+		if is_instance_valid(island.honey):
+			points.append(island.honey.global_position)
+	if is_instance_valid(sun_clock):
+		points.append(sun_clock.global_position)
+	if is_instance_valid(mossy_creature):
+		points.append(mossy_creature.global_position)
+	return points
+
+
 func _play_cold_open_headless() -> void:
 	if not is_instance_valid(cold_open) or cold_open.fired or not cold_open.has_content():
 		return
@@ -334,6 +440,16 @@ func _play_cold_open_headless() -> void:
 
 
 func _begin_play() -> void:
+	# Warm the props that are still hidden behind the opening (the arch, stones,
+	# lessons and return reasons) after the cold open and before control. A real
+	# first visit otherwise compiles those first view pipelines mid-walk, which
+	# is the 130-150 ms hitch the packaged route caught. The black veil covers
+	# the one-frame sweep, and the cold-open timeline has already finished.
+	if not entered and not warmup_done and not warmup_running and DisplayServer.get_name() != "headless":
+		warmup_running = true
+		await _warm_hidden_views()
+		warmup_done = true
+		warmup_running = false
 	explorer.set_active(true)
 	hud.hide_menu()
 	voice.stream_paused = false
