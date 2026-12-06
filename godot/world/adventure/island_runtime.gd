@@ -540,8 +540,8 @@ func _add_inventor() -> void:
 	var at := landmark.position + Vector3(-3.4, 0, 2.6) if is_instance_valid(landmark) else Vector3(-3.4, 0, 2.6)
 	at.y = _ground_at(at.x, at.z)
 	inventor.position = at
-	# Face the ordinary arrival path, not the mill wall: Wick is a character to
-	# meet, and the child should see the inventor rather than his back.
+	# Angle Wick toward the mill yard rather than the wall, so the child sees
+	# his face in profile instead of his back when they reach the bench.
 	var middle := AdventureContent.vec(definition.center)
 	inventor.rotation.y = atan2(middle.x - at.x, middle.z - at.z)
 	inventor.postgame = checkpoint.ended

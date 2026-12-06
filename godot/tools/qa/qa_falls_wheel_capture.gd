@@ -58,7 +58,7 @@ func _scenario() -> void:
 	explorer.aim.force_raycast_update()
 	_check(explorer.aim.get_collider() == bench.target, "The bench crank is visible from its ordinary approach")
 	await _zap_at(bench.target.global_position)
-	_check(bench.earned and bench.sign.text == "WORKS*" and bench.page.visible and bench.lamp.light_energy > 0.0, "The bench flips to WORKS*, shows its page and lights its lamp")
+	_check(_bench_works(bench), "The bench flips to WORKS*, shows its page and lights its lamp")
 	var bench_clip := game.catalog.clip(str(bench_line[0])) as AudioStream
 	_check(bench_clip != null and game.voice.stream == bench_clip and game.voice.playing and game.hud.caption_card.visible and game.hud.caption.text == str(bench_line[1]), "Wick's bench line plays on the voice channel with its exact caption")
 	_check(game.progress.story_pages.has("wick-bench"), "The bench earns its Codex Story page")
@@ -178,7 +178,7 @@ func _scenario() -> void:
 	_check(reload.discoveries.has("falls-lastdrop"), "A reload keeps the Last Drop discovery")
 	_check(reload.story_pages.has("wick-bench"), "A reload keeps Wick's bench page")
 	var rebuilt_bench := game.island.wick_bench as WickBench
-	_check(rebuilt_bench != null and rebuilt_bench.earned and rebuilt_bench.sign.text == "WORKS*" and rebuilt_bench.page.visible and rebuilt_bench.lamp.light_energy > 0.0, "A rebuilt Falls keeps the bench working, signed, paged and lit")
+	_check(_bench_works(rebuilt_bench), "A rebuilt Falls keeps the bench working, signed, paged and lit")
 
 	# Fresh boot is a separate load path from the in-session rebuild: the page
 	# and the physical machine must come back from disk, not only from memory.
@@ -188,7 +188,13 @@ func _scenario() -> void:
 	game._travel("falls")
 	await _frames(12)
 	var boot_bench := game.island.wick_bench as WickBench
-	_check(boot_bench != null and boot_bench.earned and boot_bench.sign.text == "WORKS*" and boot_bench.page.visible and boot_bench.lamp.light_energy > 0.0, "A fresh boot keeps Wick's bench working, signed, paged and lit")
+	_check(_bench_works(boot_bench), "A fresh boot keeps Wick's bench working, signed, paged and lit")
+
+
+## One working-bench contract, shared by the first zap, the rebuilt world and
+## the fresh boot. Keeps the three evidence stages from drifting apart.
+func _bench_works(bench: WickBench) -> bool:
+	return bench != null and bench.earned and bench.sign.text == "WORKS*" and bench.page.visible and bench.lamp.light_energy > 0.0
 
 
 func _frame_wheel(landmark: Node3D, name: String) -> void:

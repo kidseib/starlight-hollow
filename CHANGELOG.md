@@ -19,7 +19,7 @@ Release notes for every build are generated from this file by
 - Tallybrook Falls now has a crank bench beside Wick's mill. Zap the brass crank with the ordinary ray and the gear turns, the tin bird springs up, the lamp warms, a Story page appears, and the sign flips from **ALMOST** to **WORKS***.
 - Wick's baked line (2,750 ms, 24,416 bytes) plays with the exact caption “It works! ... For a given value of works.” It earns one Codex Story page, not a treasure, and re-zapping never pays twice.
 - The bench stays working across island rebuilds, saves and fresh boots. Reduced motion holds the gear and bird still while keeping the earned light, sign and page.
-- The first still exposed the gear covering the sign and Wick outside the frame; both were corrected. Verified: `island_hours` 250/0 (18 new checks), suite 32/0, native Falls capture 53/0 in 97 s with a real arrival walk, rebuild and fresh boot, native campaign 108/0 in 366 s, Windows export 212,044,880 bytes and packaged smoke 116.5 fps / 8.59 ms mean / 645 mean draw calls / 129.8 MB.
+- The first still exposed the gear covering the sign and Wick outside the frame; both were corrected. Verified: `island_hours` 250/0 (18 new checks), suite 32/0, native Falls capture 53/0 in 85 s with a real arrival walk, rebuild and fresh boot, native campaign 108/0 in 366 s, Windows export 212,044,880 bytes and packaged smoke 116.5 fps / 8.59 ms mean / 645 mean draw calls / 129.8 MB.
 
 ## Packaged W-13 verification — 6 December 2026 (godot-development)
 
