@@ -3,12 +3,20 @@ extends RefCounted
 
 ## Small, bounded record of narration lifecycle events for the developer
 ## console. It never affects playback; it only makes stale-cue bugs visible.
+##
+## The log used to reopen, seek and close a file on every line. That put disk
+## I/O on the main thread at exactly the moments a guide line or a lesson solve
+## was landing, which is the worst possible time to spend a frame. Keep one
+## append-only handle for the run and let the OS buffer the writes; the in-memory
+## ring remains authoritative for the developer console.
 
 const LIMIT := 160
 
 static var events: Array[Dictionary] = []
 static var last_played := ""
 static var _log_path := ""
+static var _log_root := ""
+static var _log_file: FileAccess
 
 
 static func add(status: String, id: String, zone: String, source: String, reason := "") -> void:
@@ -33,15 +41,30 @@ static func cancel_zone(zone: String, reason: String) -> void:
 
 
 static func _append(event: Dictionary) -> void:
-    if _log_path.is_empty():
-        _log_path = StoragePaths.log_dir().path_join("narration-%d.log" % Time.get_unix_time_from_system())
-    DirAccess.make_dir_recursive_absolute(_log_path.get_base_dir())
-    var file := FileAccess.open(_log_path, FileAccess.READ_WRITE)
-    if file == null:
+    if _log_file == null or _log_root != StoragePaths.root():
+        _close_file()
+        _log_root = StoragePaths.root()
+        var log_dir := StoragePaths.log_dir()
+        DirAccess.make_dir_recursive_absolute(log_dir)
+        _log_path = log_dir.path_join("narration-%d.log" % Time.get_unix_time_from_system())
+        _log_file = FileAccess.open(_log_path, FileAccess.WRITE)
+    if _log_file == null:
         return
-    file.seek_end()
-    file.store_line(JSON.stringify(event))
-    file.close()
+    _log_file.store_line(JSON.stringify(event))
+    if _log_file.get_error() != OK:
+        _close_file()
+
+
+static func flush() -> void:
+    if _log_file != null:
+        _log_file.flush()
+
+
+static func _close_file() -> void:
+    if _log_file != null:
+        _log_file.flush()
+        _log_file.close()
+        _log_file = null
 
 
 static func describe(limit := 24) -> String:

@@ -88,6 +88,7 @@ var honey_nest_halo: MeshInstance3D
 var honey_nest_page: MeshInstance3D
 var honey_nest_light: OmniLight3D
 var honey_nest_motes: CPUParticles3D
+var celebration: CPUParticles3D
 var honey_nest_page_ready := false
 var honey_nest_hold_target := Vector3.INF
 var star_planted := false
@@ -123,6 +124,7 @@ func _ready() -> void:
 	world.setup(catalog, progress)
 	add_child(world)
 	meadow_extras.append(world)
+	_build_celebration()
 	if is_instance_valid(mossy):
 		mossy.scale = Vector3(1.65, 1.65, 1.65)
 		mossy.position.y = world.height_at(mossy.position.x, mossy.position.z) + 0.86
@@ -276,6 +278,12 @@ func _ready() -> void:
 		benchmark.name = "QaBenchmark"
 		benchmark.game = self
 		add_child(benchmark)
+	if "--qa-first-five" in OS.get_cmdline_args():
+		# The packaged route lives under world/ because export presets exclude
+		# tools/* and tests/*. It drives the real title and play loop.
+		var first_five := QaFirstFive.new()
+		first_five.name = "QaFirstFive"
+		add_child(first_five)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -595,27 +603,41 @@ func _celebrate(at: Node3D, play_win := true) -> void:
 		sound.effect("win")
 	if is_instance_valid(island) and is_instance_valid(island.honey):
 		island.honey.cheer(1.5)
-	var confetti := GPUParticles3D.new()
-	confetti.amount = 28
-	confetti.lifetime = 1.2
-	confetti.one_shot = true
-	confetti.explosiveness = 1.0
-	confetti.emitting = false
-	var motion := ParticleProcessMaterial.new()
-	motion.direction = Vector3.UP
-	motion.spread = 52
-	motion.initial_velocity_min = 2.0
-	motion.initial_velocity_max = 4.3
-	motion.gravity = Vector3(0, -4, 0)
-	confetti.process_material = motion
+	# One persistent CPU emitter replaces a fresh GPUParticles3D per solve.
+	# The GPU particle pipeline compiled on the first celebration and landed as
+	# a 130-150 ms stall exactly when the child solved something.
+	if not is_instance_valid(celebration):
+		_build_celebration()
+	if not is_instance_valid(celebration):
+		return
+	celebration.global_position = at.global_position + Vector3.UP * 2.2
+	celebration.visible = true
+	celebration.restart()
+	celebration.emitting = true
+
+
+func _build_celebration() -> void:
+	celebration = CPUParticles3D.new()
+	celebration.name = "Celebration"
+	celebration.amount = 28
+	celebration.lifetime = 1.2
+	celebration.one_shot = true
+	celebration.explosiveness = 1.0
+	celebration.local_coords = false
+	celebration.direction = Vector3.UP
+	celebration.spread = 52.0
+	celebration.initial_velocity_min = 2.0
+	celebration.initial_velocity_max = 4.3
+	celebration.gravity = Vector3(0, -4, 0)
+	celebration.scale_amount_min = 0.8
+	celebration.scale_amount_max = 1.2
 	var sparkle := PrismMesh.new()
 	sparkle.size = Vector3(0.11, 0.18, 0.08)
 	sparkle.material = Scenery.material(Color("#ffe18d"), 0.8)
-	confetti.draw_pass_1 = sparkle
-	at.add_child(confetti)
-	confetti.position.y = 2.2
-	confetti.finished.connect(confetti.queue_free)
-	confetti.emitting = true
+	celebration.mesh = sparkle
+	add_child(celebration)
+	celebration.visible = false
+	celebration.emitting = false
 
 func _physics_process(delta: float) -> void:
 	if not explorer.active:

@@ -70,6 +70,10 @@ var step_pads: Array[MeshInstance3D] = []
 var step_materials: Array[Material] = []
 var step_latch := -1
 var chime: AudioStreamPlayer3D
+## The rising solve bell is generated from constants, not content. Rebuilding
+## 12,480 samples of three-note audio on every solve put a 47 ms CPU spike on
+## the lesson's success frame. Build it once per process and share it.
+static var _chime_cache: AudioStreamWAV
 
 
 func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0, seed_override := 0) -> void:
@@ -92,6 +96,7 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 
 
 func _ready() -> void:
+	_chime_stream()
 	_settle_on_ground()
 	_add_base_collision()
 	var wood := Scenery.material(Color("#8a5b3c"))
@@ -798,6 +803,8 @@ func _solve_chime() -> void:
 ## A short rising three-note bell. It is generated, so it costs no asset and
 ## lands cleanly under the spoken praise on every island.
 func _chime_stream() -> AudioStreamWAV:
+	if _chime_cache != null:
+		return _chime_cache
 	const RATE := 16000
 	var frames := roundi(0.78 * RATE)
 	var bytes := PackedByteArray()
@@ -818,6 +825,7 @@ func _chime_stream() -> AudioStreamWAV:
 	clip.format = AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate = RATE
 	clip.data = bytes
+	_chime_cache = clip
 	return clip
 
 
