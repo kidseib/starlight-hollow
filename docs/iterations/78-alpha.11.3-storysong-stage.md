@@ -2,7 +2,7 @@
 
 **Date:** 5 December 2026
 **Branch:** `godot-development`
-**Code:** `a5c9320` (initial `04074be`; hardening and measurement `dbf5d21`); records checkpoint `53bd926` at **61 min 7 s**; final evidence commit is HEAD at **72 min** (rounded)
+**Code:** `a5c9320` (initial `04074be`; hardening and measurement `dbf5d21`); records checkpoint `53bd926` at **61 min 7 s**; final evidence `6cd9185` at **71 min 1 s**; docs-only pointer is HEAD at **72 min** (rounded)
 **Tag:** none new; `godot-alpha.11.3` remains at `00a640e`
 
 ## What shipped
@@ -107,7 +107,7 @@ and the mask rim moved in front of the face. The second audit found the records
 still absent and the mask still reading as a side handle at some spins. The mask
 now uses a flat gold plate behind a front-held face (`a5c9320`), and the records
 are this file plus the five checkpoint files. The third audit found stale §6
-counts, the wrong 4,801 ms clip duration, an overclaiming collision probe and
+counts, the pre-fix 4,801 ms clip duration, an overclaiming collision probe and
 unclosed lineage; all were corrected here, the capsule now starts above the
 plinth at backdrop height, and the focused check plus the suite were rerun. The
 final evidence commit is HEAD.

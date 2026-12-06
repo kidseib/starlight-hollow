@@ -33,8 +33,9 @@ session left.
 > absolute Cove 450-call pass stays open W-13. Voice set **170**. A test-only
 > capsule-height repair after the third audit reran `island_hours` **193/0**
 > and the suite **32/0 in 241 s**. Records checkpoint `53bd926` at **61 min
-> 7 s** from 15:56:22; a docs-only evidence commit is the final HEAD at **72
-> min** (rounded), with its exact hash and real elapsed time in the final report. `godot-alpha.11.3` remains at `00a640e`;
+> 7 s** from 15:56:22; final evidence `6cd9185` at **71 min 1 s**; this docs-only
+> pointer is the final HEAD at **72 min** (rounded), with its exact hash and real
+> elapsed time in the final report. `godot-alpha.11.3` remains at `00a640e`;
 > 11.0–11.2 remain at `c4a263e` / `f7dbaf1` / `fea35f6`.
 
 > **Previous checkpoint — Alpha 11.3 fourth slice shipped (5 December 2026, final code `22cb51e`;
