@@ -35,6 +35,43 @@ func _scenario() -> void:
 		rear_post = rear_post or absf(local_z - 0.64) < 0.05
 	_check(main_post and rear_post, "The wheel collides with both authored post rows")
 
+	# Alpha 11.4 second character beat: Wick's bench is reached from the mill
+	# landing with the ordinary E-ray. The sign, the page and the warm lamp are
+	# one persisted world change; the page is not a treasure.
+	var bench: WickBench = game.island.wick_bench
+	_check(bench != null and bench.target is ZapTarget and bench.target.collision_layer == 2, "Wick's bench crank is a standard layer-2 zap target")
+	var bench_line: Array = WickBench.LINE
+	_check(bench_line.size() == 2 and game.catalog.clip(str(bench_line[0])) != null, "Wick's bench line has a shipped recording")
+	_check(not game.progress.story_pages.has("wick-bench"), "Wick's bench page starts unearned")
+	var bench_treasures := int(game.progress.treasure_totals().found)
+	var bench_front: Vector3 = bench.global_position + bench.global_transform.basis.z * 2.0
+	explorer.global_position = Vector3(bench_front.x, game.island._ground_at(bench_front.x, bench_front.z) + 0.08, bench_front.z)
+	explorer.camera.make_current()
+	_aim_at(bench.target.global_position)
+	await _frames(3)
+	explorer.aim.force_raycast_update()
+	_check(explorer.aim.get_collider() == bench.target, "The bench crank is visible from its ordinary approach")
+	await _zap_at(bench.target.global_position)
+	_check(bench.earned and bench.sign.text == "WORKS*" and bench.page.visible and bench.lamp.light_energy > 0.0, "The bench flips to WORKS*, shows its page and lights its lamp")
+	var bench_clip := game.catalog.clip(str(bench_line[0])) as AudioStream
+	_check(bench_clip != null and game.voice.stream == bench_clip and game.voice.playing and game.hud.caption_card.visible and game.hud.caption.text == str(bench_line[1]), "Wick's bench line plays on the voice channel with its exact caption")
+	_check(game.progress.story_pages.has("wick-bench"), "The bench earns its Codex Story page")
+	_check(int(game.progress.treasure_totals().found) == bench_treasures, "The bench page does not pay a treasure")
+	await _quiet_hud()
+	# Step back toward the mill so the bench is on the left and Wick, who stands
+	# beside it, is on the right in the same still as the machine he is proud of.
+	var bench_frame_at: Vector3 = bench.global_position + Vector3(0, 0, -4.2)
+	var bench_frame_center: Vector3 = (bench.global_position + game.island.inventor.global_position) * 0.5 + Vector3(0, 1.10, 0)
+	explorer.global_position = Vector3(bench_frame_at.x, game.island._ground_at(bench_frame_at.x, bench_frame_at.z) + 0.08, bench_frame_at.z)
+	explorer.camera.make_current()
+	_aim_at(bench_frame_center)
+	await _frames(4)
+	var bench_hud_was: bool = game.hud.visible
+	game.hud.visible = false
+	await _capture("falls-wick-bench")
+	game.hud.visible = bench_hud_was
+	game.hud.queue_redraw()
+
 	var wheel_spec := _secret("falls", "falls-lastdrop")
 	var drop_line: Array = wheel_spec.get("found", [])
 	var drop_hours := HourRules.window(wheel_spec)
@@ -127,11 +164,13 @@ func _scenario() -> void:
 	await _frames(3)
 	await _capture("falls-lastdrop-ledger")
 	var ledger_label := game.hud.codex_content.get_child(0) as Label
+	var ledger_total: int = int(game.progress.treasure_totals().total)
 	_check(ledger_label != null and ledger_label.text.contains("Treasures"), "The Codex shows the updated treasure total")
-	_check(ledger_label != null and ledger_label.text.ends_with("/ 20"), "The Codex counts all twenty authored secrets")
+	_check(ledger_label != null and ledger_label.text.ends_with("/ %d" % ledger_total), "The Codex counts every authored secret (%d)" % ledger_total)
 	game.hud._close_codex()
 	var reload := AdventureSave.new(game.catalog, game.save_base)
 	_check(reload.discoveries.has("falls-lastdrop"), "A reload keeps the Last Drop discovery")
+	_check(reload.story_pages.has("wick-bench"), "A reload keeps Wick's bench page")
 
 
 func _frame_wheel(landmark: Node3D, name: String) -> void:

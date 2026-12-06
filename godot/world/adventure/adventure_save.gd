@@ -15,7 +15,8 @@ var pages: Dictionary = {}
 ## The page ids are content-owned here so an edited save cannot invent a page.
 var story_pages: Dictionary = {}
 const STORY_PAGE_HONEY_NEST := "honey-nest"
-const STORY_PAGE_IDS := {STORY_PAGE_HONEY_NEST: true}
+const STORY_PAGE_WICK_BENCH := "wick-bench"
+const STORY_PAGE_IDS := {STORY_PAGE_HONEY_NEST: true, STORY_PAGE_WICK_BENCH: true}
 var zone := "meadow"
 var bundles := {"petal": 0, "dust": 0, "mote": 0}
 var gifts := {"petal": 0, "dust": 0, "mote": 0}
@@ -69,7 +70,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var quest_ids := {}
 	var quest_item_ids := {}
 	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true}
-	story_ids[STORY_PAGE_HONEY_NEST] = true
+	for page_id: String in STORY_PAGE_IDS:
+		story_ids[page_id] = true
 	for quest: Dictionary in content.quests.values():
 		quest_ids[quest.id] = true
 		if quest.has("sluice"):
@@ -118,13 +120,14 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	story = _known_ids(latest.get("story"), story_ids)
 	# Story pages are the single owner of character-page discovery. Older or
-	# interrupted saves may carry only the narrative flag; migrate it now that
-	# story has loaded so the world, HUD and ledger cannot disagree and leave a
-	# lit nest with 0 pages. Keep the narrative flag derived from the page.
-	if story.has(STORY_PAGE_HONEY_NEST):
-		story_pages[STORY_PAGE_HONEY_NEST] = true
-	if story_pages.has(STORY_PAGE_HONEY_NEST):
-		story[STORY_PAGE_HONEY_NEST] = true
+	# interrupted saves may carry only the narrative flag; migrate every known
+	# page now that story has loaded so the world, HUD and ledger cannot disagree
+	# and leave a lit prop with 0 pages. Keep the narrative flag derived too.
+	for page_id: String in STORY_PAGE_IDS:
+		if story.has(page_id):
+			story_pages[page_id] = true
+		if story_pages.has(page_id):
+			story[page_id] = true
 	var saved_stars := _known_ids(latest.get("stars"), content.star_order)
 	for id: String in saved_stars:
 		if berry_requirements_met(id):

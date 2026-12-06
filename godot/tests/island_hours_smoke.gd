@@ -281,6 +281,46 @@ func _run() -> void:
 			await _frames(2)
 		if zone == "falls":
 			var falls_saved_hour: String = game.progress.hour_for(zone)
+			# Alpha 11.4 second character beat: Wick's Almost-Works Bench is a
+			# real crank prop beside the mill, with one story page and a persistent
+			# working state. The child reaches it with the ordinary layer-2 ray.
+			var bench: WickBench = game.island.wick_bench
+			_check(bench != null and bench.name == "WickBench", "Wick's Almost-Works Bench is built beside the Falls mill")
+			_check(bench != null and bench.target is ZapTarget and bench.target.name == "WickBenchTarget" and bench.target.collision_layer == 2, "The bench crank is a named ordinary layer-2 zap target")
+			_check(bench != null and game.island.wick_bench_target == bench.target, "The island exposes the bench target for real-ray checks")
+			_check(bench != null and explorer.collision_mask & bench.target.collision_layer == 0, "The bench target is not a walking obstacle")
+			_check(bench != null and explorer.aim.collision_mask & bench.target.collision_layer != 0, "The aim ray sees the bench crank")
+			_check(bench != null and not bench.earned and not bench.page.visible and bench.lamp.light_energy == 0.0, "The bench starts unearned, dark and holding no page")
+			var bench_line: Array = WickBench.LINE
+			_check(bench_line.size() == 2 and game.catalog.clip(str(bench_line[0])) != null, "Wick's bench line has a shipped recording")
+			_check(str(bench_line[1]) == "It works! ... For a given value of works.", "Wick's bench caption is exact")
+			_check(not game.progress.story.has("wick-bench") and not game.progress.story_pages.has("wick-bench"), "Wick's bench starts unread")
+			var bench_treasures := int(game.progress.treasure_totals().found)
+			explorer.reduced_motion = true
+			explorer.global_position = bench.global_position + bench.global_transform.basis.z * 2.0 + Vector3(0, 0.08, 0)
+			explorer.camera.make_current()
+			explorer.aim.look_at(bench.target.global_position, Vector3.UP)
+			explorer.aim.force_raycast_update()
+			_check(explorer.aim.get_collider() == bench.target, "The bench crank is visible from its ordinary approach")
+			bench.target.zap()
+			await _frames(3)
+			_check(game.progress.story.has("wick-bench"), "The bench records its character story flag")
+			_check(game.progress.story_pages.has("wick-bench") and game.progress.story_pages.size() == 2, "The bench earns one additional story page")
+			_check(int(game.progress.treasure_totals().found) == bench_treasures, "The bench story page does not pay a treasure")
+			_check(bench.earned and bench.sign.text == "WORKS*" and bench.page.visible and bench.lamp.light_energy > 0.0, "The earned bench flips its sign, shows its page and lights its lamp")
+			var still_gear: float = bench.gear.rotation.z
+			var still_bird: float = bench.bird.position.y
+			await _frames(10)
+			_check(is_equal_approx(bench.gear.rotation.z, still_gear) and is_equal_approx(bench.bird.position.y, still_bird), "Reduced motion holds the bench gear and bird")
+			explorer.reduced_motion = false
+			await _frames(12)
+			_check(not is_equal_approx(bench.gear.rotation.z, still_gear), "The earned bench gear turns")
+			explorer.reduced_motion = true
+			bench.target.zap()
+			await _frames(2)
+			_check(game.progress.story_pages.size() == 2, "Re-zapping the bench never pays a second page")
+			var bench_reload := AdventureSave.new(game.catalog, game.save_base)
+			_check(bench_reload.story.has("wick-bench") and bench_reload.story_pages.has("wick-bench"), "A reload keeps Wick's bench page")
 			# Alpha 11.3 second slice: the authored mill wheel behind the
 			# counting-wheel stand, and the dusk/night Last Drop at its foot.
 			var wheel_model := game.island.landmark.find_child("FallsWheel", true, false) as Node3D

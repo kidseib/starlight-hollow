@@ -51,5 +51,6 @@
   { "id": "secret-peaks-cloudbutton", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Cloud Button! The mountain sneezed and lost it. I am not going to press it. ... I pressed it." },
   { "id": "secret-cove-bottle", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more." },
   { "id": "secret-words-curtaincall", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it." },
-  { "id": "story-honey-nest", "voice": "af_sky", "speed": 1.05, "pool": "meadow-nest", "text": "That's my nest. I built it out of warm things. Do not make it weird." }
+  { "id": "story-honey-nest", "voice": "af_sky", "speed": 1.05, "pool": "meadow-nest", "text": "That's my nest. I built it out of warm things. Do not make it weird." },
+  { "id": "story-wick-bench", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "It works! ... For a given value of works." }
 ]

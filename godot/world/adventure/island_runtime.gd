@@ -342,6 +342,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 			watcher.watch(explorer)
 	if is_instance_valid(inventor) and inventor.player == null:
 		inventor.watch(explorer)
+	if is_instance_valid(wick_bench):
+		wick_bench.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(oddities):
 		if oddities.player == null:
 			oddities.watch(explorer)
@@ -446,6 +448,8 @@ const WATCHERS := {
 }
 var watchers: Array[Watcher] = []
 var inventor: FallsInventor
+var wick_bench: WickBench
+var wick_bench_target: ZapTarget
 var oddities: IslandOddities
 var beachcomber: Beachcomber
 
@@ -540,6 +544,36 @@ func _add_inventor() -> void:
 	inventor.postgame = checkpoint.ended
 	add_child(inventor)
 	inventor.spoke.connect(func(line: Array) -> void: narrated.emit(line))
+
+	# Wick's bench is his character beat, not a landmark. It sits just off the
+	# mill path so the child finds it while circling the wheel, and its crank is
+	# the same ordinary layer-2 target as every other zap prop.
+	wick_bench = WickBench.new()
+	wick_bench.name = "WickBench"
+	var bench_at := landmark.position + Vector3(-5.65, 0, 3.35) if is_instance_valid(landmark) else Vector3(-5.65, 0, 3.35)
+	bench_at.y = _ground_at(bench_at.x, bench_at.z)
+	wick_bench.position = bench_at
+	var middle := AdventureContent.vec(definition.center)
+	wick_bench.rotation.y = atan2(middle.x - bench_at.x, middle.z - bench_at.z)
+	add_child(wick_bench)
+	wick_bench_target = wick_bench.target
+	wick_bench.activated.connect(_on_wick_bench_activated)
+	wick_bench.setup(checkpoint.story_pages.has(WickBench.STORY_PAGE))
+
+
+## Wick's bench earns one character Story page. The page ledger is the single
+## owner of the reward; the bench can replay its line and its little machine
+## forever without paying twice.
+func _on_wick_bench_activated(first_time: bool) -> void:
+	if first_time:
+		checkpoint.story_pages[WickBench.STORY_PAGE] = true
+		checkpoint.story[WickBench.STORY_PAGE] = true
+		checkpoint.write()
+		if is_instance_valid(inventor):
+			inventor.react(4.5)
+		if is_instance_valid(honey):
+			honey.perform("curious", 3.2)
+	narrated.emit(WickBench.LINE)
 
 
 func _ground_at(x: float, z: float) -> float:

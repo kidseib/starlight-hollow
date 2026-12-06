@@ -1538,7 +1538,16 @@
       "pool": "meadow-nest",
       "ms": 4325,
       "bytes": 34131
+    },
+    "story-wick-bench": {
+      "hash": "2c664b02bb5b",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "It works! ... For a given value of works.",
+      "pool": "falls-wick",
+      "ms": 2750,
+      "bytes": 24416
     }
   },
-  "updated": "2026-12-06T01:16:47.986Z"
+  "updated": "2026-12-06T06:16:40.200Z"
 }
