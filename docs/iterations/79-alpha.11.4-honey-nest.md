@@ -2,8 +2,9 @@
 
 **Date:** 5 December 2026
 **Branch:** `godot-development`
-**Code:** `4e8c0d4` (code plus the first records checkpoint; the final evidence
-pointer is the docs HEAD reported with its exact hash in the final report)
+**Code:** `ed5695d` (final target/test cleanup; feature checkpoint `4e8c0d4`).
+The records checkpoint is `10a2766`; the final evidence pointer is the docs
+HEAD reported with its exact hash in the final report.
 **Tag:** none new; `godot-alpha.11.0`–`11.3` stay at `c4a263e` / `f7dbaf1` / `fea35f6` / `00a640e`
 
 ## What shipped
@@ -62,21 +63,21 @@ warm, persistent nest, not another collectible.
 ### Full gate
 
 - `godot/build/qa/alpha11.4-honeynest-final/suite/`: **SUITE PASSED — 32
-  scripts, 0 failures**, measured **184 s** between the first (18:10:09) and
-  last (18:13:13) test log on the corrected code.
+  scripts, 0 failures**, measured **193 s** between the first (18:27:42) and
+  last (18:30:55) test log on the corrected code.
 - Native `qa_complete_campaign` in
   `godot/build/qa/alpha11.4-honeynest-final/campaign/`: **CAMPAIGN PASSED —
-  108 checks, 0 failures, 365 s**, exit 0, real Meadow → Grove → Falls → Peaks →
+  108 checks, 0 failures, 360 s**, exit 0, real Meadow → Grove → Falls → Peaks →
   Words → Cove → Hollow route with both optional discoveries, all five stars,
-  the postgame lantern and reload. **504 turn / 51 pitch injections, 0 look /
+  the postgame lantern and reload. **505 turn / 49 pitch injections, 0 look /
   0 move fallback**.
-- Gate total **563 s** from the first suite log (18:10:09) to campaign exit
-  (18:19:32), measured by the shell's start/end markers.
+- Gate total **557 s** from the first suite log (18:27:42) to campaign exit
+  (18:36:59), measured by the shell's start/end markers.
 
 ### Focused evidence
 
-- `godot/build/qa/honeynest-island-hours5.log`: **212 checks, 0 failures,
-  exit 0**. Adds the nest's existence, the Meadow hub visibility owner, the
+- `godot/build/qa/alpha11.4-honeynest-final/suite/island_hours.log`: **212
+  checks, 0 failures, exit 0** on the corrected code. Adds the nest's existence, the Meadow hub visibility owner, the
   16-twig one-batch MultiMesh, layer-2 target, non-colliding body, aim ray,
   baked clip and exact caption, initial dark/unread/page-hidden state, the
   one-page story ledger without a treasure, warm lit world change, reduced
@@ -92,8 +93,9 @@ warm, persistent nest, not another collectible.
   walk back. The five PNGs were opened and inspected: the clean empty nest
   before discovery, the exact line with Honey at the tree, the Codex ledger,
   the rebuilt nest, and the fresh-boot reload with no unrelated caption.
-- `godot/build/qa/honeynest-island-hours5.log` and the capture both keep
-  `Treasures 0 / 23`: this slice is deliberately outside the trophy ledger.
+- The focused test asserts the story page does not pay a treasure; the native
+  capture shows the Codex still at `Treasures 0 / 23`. This slice is
+  deliberately outside the trophy ledger.
 - Measured at **1920×1010** with VSync off in that capture: **287.0 mean /
   287 max draw calls, 6.11 ms mean / 7.69 ms p95**, hidden-nest baseline
   **274.0**, delta **13.0 calls**. The first pass was 28 calls before the twig
@@ -101,8 +103,10 @@ warm, persistent nest, not another collectible.
 
 ### Lineage
 
-- Final code checkpoint: `4e8c0d4` (Honey's nest, the baked clip, the save-field
-  fix and the capture). Its parent `35bb0da` is the original slice commit.
+- Final code checkpoint: `ed5695d` (named target and clean legacy test boot).
+  Feature checkpoint `4e8c0d4` carries the nest, clip, save-field fix and
+  capture; its parent `35bb0da` is the original slice commit. Records checkpoint
+  is `10a2766`.
 - Records/evidence commit: this records checkpoint. The final docs-only
   pointer is HEAD and its exact hash plus real elapsed wall clock are reported
   in the final report.
@@ -124,7 +128,8 @@ correctness 6/10 and quality 6/10. Its actionable findings and resolutions:
    boots the real Meadow, checks the lit nest and migrated page, and zaps it;
    `adventure_smoke` passes with 0 failures. The first version of that test
    exposed that the migration ran before `story` loaded; the order was fixed,
-   not the assertion.
+   not the assertion. The migrated page is derived again on every load until an
+   ordinary write persists it; no page is lost, and the test covers the boot.
 2. **Reload was only in-memory (evidence, fixed).** The capture now shuts down
    the game, boots a new process from the save, checks exactly one page and the
    warm rebuilt nest, and captures the fresh-boot still. The 29-check capture
@@ -152,9 +157,36 @@ a runtime copy in `meadow.gd`; and the prop remains in `meadow.gd` rather than a
 new class. Those are recorded quality debt, not hidden claims. No Windows export
 was attempted because this is a first slice with no new tag, not a release gate.
 
-### Independent audit 2 — pending
+### Independent audit 2 — `10a2766`
 
-Run after the final gate and fixes; result recorded with the final pointer.
+The second audit reran `island_hours` (212/0) and `adventure_smoke` (0), opened
+all five stills and confirmed the final suite, campaign and capture. It scored
+spec 6/10, design 5/10, correctness 7/10 and quality 5/10. Findings and fixes:
+
+1. **“Fresh-process” overclaim (correctness, fixed).** `_shutdown()`/`_boot()`
+   create a new game instance in the same Godot process. Every record now says
+   **fresh game boot** and the iteration says explicitly that it proves a
+   disk-backed reload, not a new OS process.
+2. **Stale focused path and unsupported ledger line (evidence, fixed).** The
+   iteration now cites `docs/.../alpha11.4-honeynest-final/suite/island_hours.log`
+   (18:27, final code), and says only that the test asserts no treasure while
+   the capture shows `Treasures 0 / 23`.
+3. **Migration derived on every load (record, fixed).** The record now states
+   that a migrated legacy page is derived again on each load until an ordinary
+   write persists it; no page is lost and the world test covers the boot.
+4. **Unnamed target and test leak (quality, fixed).** The target is now
+   `HoneyNestTarget`, the focused assertion checks that name, the legacy world
+   test stops the explorer/audio before freeing its game, and the final exact
+   suite/campaign were rerun on `ed5695d`.
+5. **Contract exception and page depth (record, fixed).** `ROADMAP.md` and
+   `MISSION_STATE.md` now name the deliberate character-seam exception and the
+   page as a counted ledger entry; the iteration already records the accepted
+   quality debt.
+
+### Independent audit 3 — pending
+
+Run against the final `ed5695d` code, final gate and these records; its result
+is recorded with the final pointer.
 
 ## Still open
 

@@ -4,7 +4,7 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **Alpha 11.4 first slice shipped (5 December 2026, code `4e8c0d4`; no new
+> **Alpha 11.4 first slice shipped (5 December 2026, code `ed5695d`; no new
 > tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow
 > at `[2.8, 2.52, 5.6]`. Walk the ordinary path and zap it with the ordinary
 > ray: the baked `story-honey-nest` line plays and is captioned exactly, and
@@ -19,9 +19,9 @@ session left.
 > It is a character prop, not a landmark: no new `island_runtime.gd` branch and
 > the rotor seam is unchanged. `island_hours` **212/0**; native capture
 > **29/0 in 79 s** in `godot/build/qa/alpha11.4-honeynest-capture8/` with exact
-> voice/caption, Story pages 1, hidden-on-Grove, rebuild and a fresh-process boot; suite
-> **32/0 in 184 s**; native campaign **108/0 in 365 s** (504/51, 0 look / 0
-> move fallback; gate 563 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
+> voice/caption, Story pages 1, hidden-on-Grove, rebuild and a fresh game boot; suite
+> **32/0 in 193 s**; native campaign **108/0 in 360 s** (505/49, 0 look / 0
+> move fallback; gate 557 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
 > W-13 gap is unchanged. Tags `godot-alpha.11.0`–`11.3` remain at `c4a263e` /
 > `f7dbaf1` / `fea35f6` / `00a640e`.
 
