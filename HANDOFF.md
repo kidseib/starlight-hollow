@@ -4,26 +4,35 @@ Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **W-13 first Cove slice shipped (5 December 2026, code `d8cfd7e` + audit fix
-> `f8b13a1`; no new tag).** `StaticGeometryBatch` merges the Cove's authored stage groups, lesson
+> **W-13 first Cove slice shipped (5 December 2026, code `d8cfd7e` + audit fixes
+> `f8b13a1`, `73aee29` and `f87b0a1`; no new tag).** `StaticGeometryBatch` merges the Cove's authored stage groups, lesson
 > bases, friends, Admiral Pinch's bucket parts and curios into one mesh per
 > exact shared material; every source is hidden, never freed, and the native
 > capture can toggle the authored tree back on in the same world. Same camera,
-> same 1920×1010 VSync-off scene: **687.0 authored → 405.0 batched draw calls**,
-> saving **282.0 (41.0%)**; the historical baseline was **688.0**, so the saving
-> against it is **283.0 (41.1%)**. The 450 target is met with **45 calls of
+> same 1920×1010 VSync-off scene: **690.0 authored → 408.0 batched draw calls**,
+> saving **282.0 (40.9%)**; the historical baseline was **688.0**, so the saving
+> against it is **280.0 (40.7%)**. The 450 target is met with **42 calls of
 > headroom** for this hidden-HUD sample. HUD and dynamic actors were hidden in
 > both states, matching the 688.0 baseline. Opened full stills and the right-stall
 > crop keep the lighthouse, all stalls/signs (4/5/6), posts, foliage, shoreline,
 > water and colours; 318/1,939,200 pixels differ >12/765, confined to the bottom
-> grass/shore band. The native `qa_cove_lighthouse_capture` is **36/0 in 61 s**
-> (`godot/build/qa/w13-capture7/`; `--audio-driver Dummy` was used after an
+> grass/shore band. The native `qa_cove_lighthouse_capture` is **36/0 in 62 s**
+> (`godot/build/qa/w13-capture9/`; `--audio-driver Dummy` was used after an
 > intermittent native audio-device stall, and an independent default-audio run
-> also passed 36/0), `island_hours` **229/0**, suite **32/0**, real-route campaign
+> also passed 36/0), `island_hours` **232/0**, suite **32/0**, real-route campaign
 > **207/0**. Windows export is **not verified** (195 MB `.tmp`, no `.exe`), and
 > HUD-visible/packaged-EXE/memory gates plus human review remain open. Cycle wall
-> clock to code commit **50 min 25 s**. Tags unchanged: `godot-alpha.11.0`
+> clock **50 min 25 s** to the code commit and **100 min 22 s** through the final
+> capture and record close. Tags unchanged: `godot-alpha.11.0`
 > `c4a263e`, `11.1` `f7dbaf1`, `11.2` `fea35f6`, `11.3` `00a640e`.
+>
+> **Session handoff / next action:** read `MISSION_STATE.md` first; the tree is
+> clean at the records commit. Next W-13 work is the packaged-EXE and
+> HUD-visible sample, then Lantern Hollow/Falls scene samples and a memory
+> bound. Re-run the gates with
+> `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/<fresh>`
+> and the native Cove capture command in the iteration note. The Windows export
+> gate is still red (195 MB `.tmp`, no `.exe`).
 >
 > **Previous checkpoint — Alpha 11.4 first slice shipped (5 December 2026, code `ed5695d`; no new
 > tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow
