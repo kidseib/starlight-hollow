@@ -109,9 +109,8 @@ letter formation now all have shipped world activities.
 - **No accounts, no ads, no microtransactions, no loot boxes, no energy timers, no
   push notifications.**
 - **Local saves only**, with a previous-checkpoint fallback.
-- **Speech** uses the device's installed English voice today; recorded audio ships
-  in the next milestone (`docs/ADR-002-voice.md`), which makes the game fully
-  voiced even with no system voice installed.
+- **Recorded voice clips** ship with the game and play offline; every line is
+  also captioned. No system voice is required.
 - **No personal data is collected.** Please leave children's personal information
   out of GitHub issues.
 
@@ -140,7 +139,7 @@ cd android && ./gradlew assembleDebug                   # debug APK (JDK 21 + SD
 | Android app | Capacitor 7 WebView shell, Android SDK 35, landscape immersive activity |
 | Renderer budget | Static mesh batching, far-island detachment, adaptive resolution (`src/world/staticMerge.js`, `src/engine/renderQuality.js`) |
 | Art and sound | Original procedural geometry, canvas-drawn signs, synthesised music and effects |
-| Font and speech | Bundled Fredoka font; native offline Android TTS or the OS Web Speech API |
+| Font and speech | Bundled Fredoka font; recorded offline voice clips with captions |
 | Save data | Local storage with a previous-checkpoint fallback |
 
 ## Quality, testing and releases

@@ -64,6 +64,18 @@ This is a polish slice, not a claim of AAA completion; the remaining model,
 environment, loudness, controller/touch and draw-call work stays on W-09,
 W-11, W-12, W-13 and W-18.
 
+**Packaged handoff checkpoint (6 Dec 2026, `0fdad48`; test follow-up
+`eb8bd63`).** The Windows build is
+`builds/2026-12-06_1848_0fdad48/StarlightHollow.exe` (212,152,320 bytes,
+SHA-256 `ea331111…d3e9cd`). It boots into gameplay at **76.0 fps mean /
+13.16 ms mean / 14.29 ms p95 / 23.99 ms worst (41.7 fps)** at 1920×1010 with
+976 draws and **118** startup voice clips proven cached in the PCK. The former 146.85 ms sample was a cinematic line cue and is not re-measured
+here; the first-use Honey clip load is fixed, and the remaining 22–24 ms spike
+also appears with Dummy audio (22.75 ms), so it is not one audio driver. **The 45 fps
+worst-frame floor is still open**, as are human listening, child pacing,
+controller/touch and the Falls/Hollow draw-call pass. Next: profile that rare
+frame, then those remaining W-13/W-18 items.
+
 Development is continuous. A milestone, release or audit is a checkpoint, not an
 ending: after verifying it, take the next highest-impact unblocked item. Every
 milestone ships one defining feature, the coherence fixes it exposes, and one

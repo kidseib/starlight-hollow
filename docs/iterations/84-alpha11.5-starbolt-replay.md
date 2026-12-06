@@ -113,10 +113,35 @@ export presets. `voice_preload_smoke` fails if a shipped `opening-*` or
 | Gameplay QA benchmark, editor, 1920×1010, after voice preload | **81.47 fps mean / 12.27 ms mean / 13.33 ms p95 / 14.19 ms p99 / 14.91 ms max** (67.1 fps instantaneous), 118 clips cached |
 | `falls-count` row remix note | authored `4:43,6:44,5:45` → current `5:45,3:55,2:53` |
 | Practice replay | solved row → sign → practice re-armed → practice solved; solved/page/star counts unchanged |
-| Full suite (`build/qa/alpha11.5-suite.log`) | **PASS — 33 scripts, 0 failures, 1,872 PASS lines** |
+| Full suite (`build/qa/alpha11.5-final-suite4.log`) | **PASS — 34 scripts, 0 failures** (includes the `voice_preload` guard) |
 | Native `qa_complete_campaign` (`build/qa/alpha11.5-campaign.log`, `godot/build/qa/alpha11.5-campaign/`) | **PASS — 108 checks, 0 failures, 489 s**, exit 0; 505 turn / 49 pitch, 0 look / 0 move fallbacks |
 | Windows export (`build/qa/alpha11.5-export.log`) | **PASS — 212,145,688 bytes**, `godot-alpha.11.3`, `BUILD.txt` 2026-12-06 10:34 UTC |
-| Packaged boot smoke | recorded after the stamped build in `builds/2026-12-06_ca33d8a/` |
+| Final packaged boot smoke (`builds/2026-12-06_1848_0fdad48/`) | **PASS — 76.0 fps mean / 13.16 ms mean / 14.29 ms p95 / 23.99 ms worst (41.7 fps)**, 976 mean draws, 124.5 MB video, `voice_cached: 118`; 45 fps worst floor open |
+| Packaged Dummy-audio diagnostic | 80.6 fps mean / 12.41 ms mean / 13.33 ms p95 / **22.75 ms worst (44.0 fps)**, 118 cached |
+
+## Final packaged handoff
+
+The final build is `builds/2026-12-06_1848_0fdad48/StarlightHollow.exe`
+(**212,152,320 bytes**, SHA-256
+`ea3311119176183bfec1dc44827deca997da957e7a6a13c318b8efbf13d3e9cd`), built
+18:48 UTC from `0fdad48` (test follow-up `eb8bd63`) with `godot-alpha.11.3`.
+The packaged gameplay run at 1920×1010 measures **76.0 fps mean / 13.16 ms
+mean / 12.96 ms median / 14.29 ms p95 / 15.28 ms p99 / 23.99 ms worst
+(41.7 fps instantaneous)** with 976 mean / 979 max draws, 1,115,633 primitives
+and 124.5 MB video. It reports `voice_cached: 118`, so the startup manifest is
+in the PCK and applied. A Dummy-audio diagnostic is 80.6 fps mean and 22.75 ms
+worst, confirming the remaining spike is not file I/O or one audio driver.
+**The 45 fps worst-frame floor is not fully met**; one frame at 41.7 fps
+remains open, not hidden.
+
+Focused `voice_preload_smoke`, `opening_smoke`, `music_smoke`,
+`movement_smoke` and `lesson_retry_smoke` are 0-failure on this tree. The full
+suite for the handoff tree is **34 scripts, 0 failures** in
+`build/qa/alpha11.5-final-suite4.log`; it includes the `voice_preload` guard
+(596 assertions, every cached stream non-null) and the stabilized physical
+campaign route. The native campaign **108/0 in 489 s** was measured on gameplay
+feature `ca33d8a`; the later diff is the startup cache, its guard, test
+robustness and QA instrumentation.
 
 The full suite grew from 32 to 33 scripts by adding `puzzle_variety`. The
 native capture is the visual proof: the solved row shows its gold replay ring,
