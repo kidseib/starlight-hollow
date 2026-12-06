@@ -266,7 +266,7 @@ func _ready() -> void:
 		developer_console = DeveloperConsole.new()
 		add_child(developer_console)
 		developer_console.setup(self)
-	if "--qa-benchmark" in OS.get_cmdline_args():
+	if "--qa-benchmark" in OS.get_cmdline_args() or "--qa-cove-batch" in OS.get_cmdline_args():
 		var benchmark := QaBenchmark.new()
 		benchmark.name = "QaBenchmark"
 		benchmark.game = self

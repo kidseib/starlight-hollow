@@ -12,6 +12,16 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Packaged W-13 verification — 6 December 2026 (godot-development)
+
+**The Windows build exists, runs, and proves the Cove win with the HUD visible.** No new tag.
+
+- Fixed the Windows export race: the build now exports to a staging file, waits for a stable artifact, then moves it into place. The old script reported success before the `.exe` was renamed and left a large `.tmp`.
+- The packaged EXE is 212,008,032 bytes, reports `godot-alpha.11.3`, and runs at 1920×1010. In the same packaged Cove world and camera, with the HUD visible, draw calls fall from **624 to 354**, saving **270 (43.3%)**.
+- Peak packaged process working set is **932.3 MiB**; video memory is 157.4 MiB. The release build's static-memory monitor reports zero, so the process peak is the recorded memory evidence.
+- Opened authored/merged stills keep the lighthouse, stalls/signs 4/5/6, foliage, shore/water, HUD card, caption and legend. 1,930 of 1,939,200 pixels differ above the 12/765 threshold, all in the bottom grass/shore band.
+- Verified: packaged benchmark 960 frames / 119.8 fps mean; suite 32/0; `island_hours` 232/0; real-route campaign 207/0. A memory ceiling and next-busiest-scene samples remain open.
+
 ## W-13 first slice — 5 December 2026 (godot-development)
 
 **The Cove draws less; every prop stays.** No new tag; `godot-alpha.11.3` stays the first-slice release.

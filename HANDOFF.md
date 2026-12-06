@@ -1,38 +1,12 @@
 # Starlight Hollow — agent handoff
 
-Updated: 5 December 2026. Read `AGENTS.md` for the permanent rules, then
+Updated: 6 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left.
 
-> **W-13 first Cove slice shipped (5 December 2026, code `d8cfd7e` + audit fixes
-> `f8b13a1`, `73aee29` and `f87b0a1`; no new tag).** `StaticGeometryBatch` merges the Cove's authored stage groups, lesson
-> bases, friends, Admiral Pinch's bucket parts and curios into one mesh per
-> exact shared material; every source is hidden, never freed, and the native
-> capture can toggle the authored tree back on in the same world. Same camera,
-> same 1920×1010 VSync-off scene: **690.0 authored → 408.0 batched draw calls**,
-> saving **282.0 (40.9%)**; the historical baseline was **688.0**, so the saving
-> against it is **280.0 (40.7%)**. The 450 target is met with **42 calls of
-> headroom** for this hidden-HUD sample. HUD and dynamic actors were hidden in
-> both states, matching the 688.0 baseline. Opened full stills and the right-stall
-> crop keep the lighthouse, all stalls/signs (4/5/6), posts, foliage, shoreline,
-> water and colours; 318/1,939,200 pixels differ >12/765, confined to the bottom
-> grass/shore band. The native `qa_cove_lighthouse_capture` is **36/0 in 62 s**
-> (`godot/build/qa/w13-capture9/`; `--audio-driver Dummy` was used after an
-> intermittent native audio-device stall, and an independent default-audio run
-> also passed 36/0), `island_hours` **232/0**, suite **32/0**, real-route campaign
-> **207/0**. Windows export is **not verified** (195 MB `.tmp`, no `.exe`), and
-> HUD-visible/packaged-EXE/memory gates plus human review remain open. Cycle wall
-> clock **50 min 25 s** to the code commit and **100 min 22 s** through the final
-> capture and record close. Tags unchanged: `godot-alpha.11.0`
-> `c4a263e`, `11.1` `f7dbaf1`, `11.2` `fea35f6`, `11.3` `00a640e`.
+> **Packaged W-13 verified (6 December 2026, code `f87b0a1` + packaging commit; no new tag).** `build.ps1` no longer races Godot's deferred Windows rename: it exports to a unique staging file, waits for a stable ≥1 MB artifact, then atomically moves it to `StarlightHollow.exe`. The reproduced failure left a 109 MB `.tmp`; the fixed build produced **212,008,032 bytes**, passed the ordinary packaged benchmark (960 frames, 119.8 fps mean) and the new HUD-visible Cove run. In the same packaged world, camera and 1920×1010 window: **624.0 authored → 354.0 merged draw calls**, saving **270.0 (43.3%)**; peak process working set **932.3 MiB** (977,588,224 bytes), video memory 157.4 MiB. Opened stills keep the lighthouse, stalls/signs 4/5/6, posts, foliage, shore/water, HUD card, caption and legend; **1,930/1,939,200** pixels differ >12/765 and **1,484** >30 (max 291), all in the bottom grass/shore band. Suite **32/0**, `island_hours` **232/0**, campaign **207/0**. Evidence: `godot/build/qa/w13-packaged-final/`, `godot/build/qa/w13-packaged-suite2/`, `build/qa/w13-final-export.log`, `build/qa/w13-final-smoke.log`; iteration `docs/iterations/81-packaged-cove-and-export.md`.
 >
-> **Session handoff / next action:** read `MISSION_STATE.md` first; the tree is
-> clean at the records commit. Next W-13 work is the packaged-EXE and
-> HUD-visible sample, then Lantern Hollow/Falls scene samples and a memory
-> bound. Re-run the gates with
-> `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/<fresh>`
-> and the native Cove capture command in the iteration note. The Windows export
-> gate is still red (195 MB `.tmp`, no `.exe`).
+> **Session handoff / next action:** read `MISSION_STATE.md` first; the tree is clean at the packaging records commit. W-13 still needs an agreed memory ceiling and next-busiest-scene samples (Lantern Hollow/Falls); the packaged HUD-visible result is a separate condition from the hidden-HUD 690 → 408 editor sample. Rebuild with `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1`, then run `cove_packaged.ps1` and `qa.ps1 -Out build/qa/<fresh>`. Human visual/controller/touch/child review remains open. Tags unchanged: `godot-alpha.11.0` `c4a263e`, `11.1` `f7dbaf1`, `11.2` `fea35f6`, `11.3` `00a640e`.
 >
 > **Previous checkpoint — Alpha 11.4 first slice shipped (5 December 2026, code `ed5695d`; no new
 > tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow

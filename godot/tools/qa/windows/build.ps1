@@ -35,15 +35,46 @@ try {
     }
 
     New-Item -ItemType Directory -Force $Out | Out-Null
-    $target = Join-Path (Resolve-Path $Out).Path "StarlightHollow.exe"
-    Write-Output "Exporting $target"
+    $outDir = (Resolve-Path $Out).Path
+    $target = Join-Path $outDir "StarlightHollow.exe"
+    # Godot can return from --export-release before the final rename lands on
+    # disk (observed on Windows: the .exe appears seconds after the process
+    # exits). Export to a unique staging name, wait for a stable file, then
+    # swap it into place. This also keeps a previous good build untouched if
+    # the exporter fails.
+    $staging = Join-Path $outDir ("StarlightHollow.export-{0}.exe" -f $PID)
+    Remove-Item -Force -ErrorAction SilentlyContinue $staging
+    Remove-Item -Force -ErrorAction SilentlyContinue "$staging.tmp"
+    Write-Output "Exporting $staging"
 
     # Import first: a fresh checkout has no .godot/imported and every script call
     # fails until the resources exist.
     & $Godot --headless --path $root --import | Out-Null
-    & $Godot --headless --path $root --export-release "Windows Desktop" $target
+    & $Godot --headless --path $root --export-release "Windows Desktop" $staging
     if ($LASTEXITCODE -ne 0) { throw "Export failed with exit code $LASTEXITCODE" }
-    if (-not (Test-Path $target)) { throw "Export reported success but $target is missing" }
+    # Wait for the exporter's deferred rename. Require the same size twice so a
+    # partially written file is never accepted as the build.
+    $deadline = (Get-Date).AddSeconds(120)
+    $lastSize = -1
+    $stable = 0
+    while ((Get-Date) -lt $deadline) {
+        if (Test-Path $staging) {
+            $size = (Get-Item $staging).Length
+            if ($size -gt 1MB -and $size -eq $lastSize) {
+                $stable++
+                if ($stable -ge 2) { break }
+            } else {
+                $stable = 0
+            }
+            $lastSize = $size
+        }
+        Start-Sleep -Milliseconds 500
+    }
+    if (-not (Test-Path $staging) -or (Get-Item $staging).Length -lt 1MB) {
+        throw "Export did not produce a stable staged executable: $staging"
+    }
+    Move-Item -Force $staging $target
+    if (-not (Test-Path $target)) { throw "Export finished but $target is missing" }
 
     $size = (Get-Item $target).Length
     $version = (Get-Content (Join-Path $root "VERSION") -Raw).Trim()
