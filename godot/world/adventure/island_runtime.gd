@@ -378,7 +378,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		treasure.visible = HourRules.visible_at(spec, hour_now)
 		if not treasure.visible:
 			continue
-		treasure.rotation.y += delta * 0.48
+		if not treasure.has_meta("fixed_front"):
+			treasure.rotation.y += delta * 0.48
 		if explorer.position.distance_to(treasure.position) < 1.85:
 			# Hide before the deferred free: a found treasure must not remain on
 			# screen for a frame after its save entry has already gone.
@@ -903,10 +904,19 @@ func _add_discovery(spec: Dictionary) -> void:
 			# same orange as Honey, so the find cannot read as a creature.
 			var face := Scenery.orb(treasure, 0.34, Vector3.ZERO, Scenery.material(Color("#f2dfbd"), 0.58))
 			face.scale = Vector3(0.92, 1.20, 0.38)
-			var rim := TorusMesh.new()
-			rim.inner_radius = 0.29
-			rim.outer_radius = 0.34
-			Scenery.place(treasure, rim, Vector3(0, 0.0, 0.16), Scenery.material(Color("#ffd36e"), 0.55))
+			# A flat gold plate behind the face gives the mask a real rim from
+			# every angle; a torus read as a side handle when the treasure spun.
+			var rim := CylinderMesh.new()
+			rim.top_radius = 0.36
+			rim.bottom_radius = 0.36
+			rim.height = 0.024
+			rim.radial_segments = 32
+			var rim_node := Scenery.place(treasure, rim, Vector3(0, 0.0, -0.004), Scenery.material(Color("#ffd36e"), 0.55))
+			rim_node.rotation = Vector3(PI / 2, 0, 0)
+			rim_node.scale = Vector3(1.0, 1.0, 1.28)
+			# The mask is a face: hold it toward the path instead of spinning it
+			# edge-on like a coin.
+			treasure.set_meta("fixed_front", true)
 			var eye := Scenery.material(Color("#241d22"), 0.92)
 			for side in [-1.0, 1.0]:
 				var socket := Scenery.orb(treasure, 0.095, Vector3(side * 0.13, 0.09, 0.13), eye)

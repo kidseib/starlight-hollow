@@ -88,7 +88,6 @@ func _scenario() -> void:
 	game.island.hour.apply_hour("night", false)
 	await _frames(6)
 	await _frame_stage("storysong-stage-night")
-	await _frame_stage_side("storysong-stage-side")
 	await _measure_perf("storysong-stage")
 	game.island.hour.apply_hour("dusk", false)
 	await _frames(3)
@@ -117,10 +116,6 @@ func _scenario() -> void:
 
 func _frame_stage(name: String) -> void:
 	await _frame_from(name, Vector3(-7.2, 0, 8.0))
-
-
-func _frame_stage_side(name: String) -> void:
-	await _frame_from(name, Vector3(7.2, 0, 8.0))
 
 
 func _frame_from(name: String, offset: Vector3) -> void:
