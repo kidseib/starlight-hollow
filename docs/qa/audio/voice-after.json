@@ -1,5 +1,5 @@
 {
-  "target": -18,
+  "target": -20,
   "ceiling": -1.5,
   "summary": {
     "count": 806,
@@ -8078,5 +8078,6 @@
       "id": "wick-tree",
       "zone": "npc"
     }
-  ]
+  ],
+  "target_note": "Normalisation target; rows are measured after the -20 pass. The earlier -18 value was the measuring tool default, not the audio target."
 }

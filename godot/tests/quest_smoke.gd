@@ -57,6 +57,11 @@ func _run() -> void:
         await _zap()
         _check(grove.carrying == "grove-letter-s", "The Leafwhisk frees the first letterling")
         await _whisk(false)
+        var story: GroveStory = game.island.grove_story
+        var early_treadle: Node3D = story.entries["grove-letter-u"].treadle
+        explorer.position = early_treadle.global_position + Vector3.UP * 0.12
+        await _frames(24)
+        _check(grove.carrying == "grove-letter-s" and not grove.placed.has("grove-letter-u"), "Carrying S keeps the later U asleep")
         var arch := grove.target_node
         explorer.position = arch.global_position + Vector3(0, 0.4, 5.5)
         await _frames(3)
@@ -64,7 +69,6 @@ func _run() -> void:
         await _frames(2)
         await _zap()
         _check(grove.placed.has("grove-letter-s"), "A real zap ray places the letter at the arch")
-        var story: GroveStory = game.island.grove_story
         var treadle: Node3D = story.entries["grove-letter-u"].treadle
         explorer.position = treadle.global_position + Vector3.UP * 0.12
         await _frames(30)

@@ -1,10 +1,10 @@
 {
-  "method": "Every row here was re-transcribed with Xenova/whisper-small.en and compared by hand with the shipped caption. The note records the exact difference; none is a different sentence.",
+  "method": "Every row here was re-transcribed with Xenova/whisper-small.en and compared with the shipped caption. A note records the exact difference; this is ASR evidence, not a human listening review.",
   "rows": {
-    "chapter94-wish": "small ASR: 'You made the bells sing...' — exact.",
-    "chapter94-ending": "small ASR: 'Your wish is shining. You helped...' — exact.",
+    "chapter94-wish": "small ASR hears singular 'bell'; caption has plural 'bells'. Word-level difference, not proved exact by listening.",
+    "chapter94-ending": "small ASR hears 'you help'; caption has 'You helped'. Word-level difference, not proved exact by listening.",
     "opening-mossy-7e6e3a7f": "small ASR writes 'Mossypuff' as one word; caption splits the character name.",
-    "opening-one-21bd69ea": "small ASR: 'One sunbeam, mossy puff sneezed it out, two more to find.' — same words, punctuation only.",
+    "opening-one-21bd69ea": "small ASR hears 'mossy puffs'; caption has 'Mossy Puff'. Word-level difference, not proved exact by listening.",
     "opening-rescue-7a2c914e": "small ASR: 'Mossy puff ... leaf whisk ...' — character and tool names are spelled as two words.",
     "story-grove-arrive": "small ASR: 'Letterleaf Grove has lost its letters...' — exact.",
     "story-falls-arrive": "small ASR writes 'Talibruk' for 'Tallybrook'; the proper noun is the only difference.",

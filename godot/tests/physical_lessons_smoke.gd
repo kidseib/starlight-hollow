@@ -96,12 +96,23 @@ func _run() -> void:
 				explorer.position = sun.step_pads[index].global_position + Vector3.UP * 0.12
 				await _frames(9)
 				_check(sun.progress == 1 and sun.misses == 1, "Stepping back on S keeps the word and is not a miss")
+				# The fan puts the wrong N stone between S and U. Walk onto it and
+				# keep walking; a child crossing it must not lose the word.
+				var wrong: Vector3 = sun.step_pads[n].global_position
+				var away := Vector3(wrong.x, 0, wrong.z).normalized()
+				explorer.global_position = wrong + away * 2.6 + Vector3.UP * 0.12
+				explorer.look_at(Vector3(wrong.x, explorer.global_position.y, wrong.z), Vector3.UP)
 				sun.step_latch = -1
-				explorer.position = sun.step_pads[n].global_position + Vector3.UP * 0.12
-				explorer.velocity = Vector3(4, 0, 0)
-				sun._tick_step(explorer)
-				_check(sun.progress == 1 and sun.misses == 1, "Crossing a wrong stone at walking speed keeps the word")
+				Input.action_press("forward")
+				for walked in 50:
+					await physics_frame
+					if explorer.global_position.distance_to(wrong) < 0.55:
+						break
+				_check(sun.progress == 1 and sun.misses == 1, "Walking across a wrong stone keeps the word")
+				Input.action_release("forward")
+				explorer.global_position = sun.to_global(Vector3(0, 0.3, 5.5))
 				explorer.velocity = Vector3.ZERO
+				await _frames(4)
 		_check(sun.solved and game.progress.solved.has("grove-sun"), "S, U and N complete the word on foot")
 
 	# The shape tutorial uses the same body verb and still reports through the

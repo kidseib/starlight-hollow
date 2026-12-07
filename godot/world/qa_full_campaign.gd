@@ -36,6 +36,7 @@ var page_choice := "mossy"
 var ending_choice := 0
 var zone_seen: Array[String] = []
 var stops_seen: Array[String] = []
+var stops_unique: Dictionary = {}
 var stops_expected := 0
 var story_expected := 0
 var secrets_seen: Array[String] = []
@@ -183,6 +184,7 @@ func _meadow_stops() -> void:
 	stops_expected += 2
 	if shape.solved:
 		stops_seen.append("meadow-shape")
+		stops_unique["meadow-shape"] = true
 	await _solve_zone_learning_stops("meadow")
 	await _frames(8)
 
@@ -391,15 +393,18 @@ func _hollow() -> void:
 
 func _final_assertions() -> void:
 	_check(zone_seen.size() == ZONES.size(), "The campaign visits all seven zones (%d/%d)" % [zone_seen.size(), ZONES.size()])
-	_check(game.progress.solved.size() >= final_solved, "The live save still holds the solved lessons")
+	_check(game.progress.solved.size() == final_solved, "The live save still holds the solved lessons")
+	_check(stops_unique.size() == final_solved, "Every unique learning id is in the solved ledger (%d/%d)" % [stops_unique.size(), final_solved])
 	_check(game.progress.ended, "The final save is marked ended")
 	_check(final_stars == 5, "The final star count is five")
-	_check(not game.progress.wishing_lights_complete() or game.progress.wishing_lights_complete(), "The Hollow wish is complete")
+	_check(game.progress.wishing_lights_complete(), "The Hollow wish is complete")
 	route_details = {
 		"branch": "%s/%s" % [page_choice, "hat" if ending_choice == 0 else "shade"],
 		"zones": zone_seen,
 		"learning_stops": stops_seen.size(),
 		"learning_stops_expected": stops_expected,
+		"learning_stops_unique": stops_unique.size(),
+		"known_id_collision": stops_unique.size() < stops_seen.size(),
 		"story_pages": final_pages,
 		"story_pages_expected": story_expected,
 		"secrets": final_secrets,
@@ -431,16 +436,19 @@ func _solve_zone_learning_stops(zone: String) -> void:
 		expected = 1
 	_check(game.island.lessons.size() == expected, "%s exposes all %d child learning stops" % [zone, expected])
 	for lesson: LessonStation in game.island.lessons:
-		if lesson.solved or game.progress.solved.has(lesson.definition.id):
-			stops_seen.append(lesson.definition.id)
-			continue
+		var node_key := str(lesson.get_path())
 		_stage("%s_%s" % [zone, lesson.definition.id])
+		if lesson.solved or game.progress.solved.has(lesson.definition.id):
+			stops_seen.append(node_key)
+			stops_unique[lesson.definition.id] = true
+			continue
 		if not await _approach_lesson(lesson):
 			_check(false, "The player reaches %s" % lesson.definition.id)
 			continue
 		await _solve_lesson(lesson)
 		if lesson.solved:
-			stops_seen.append(lesson.definition.id)
+			stops_seen.append(node_key)
+			stops_unique[lesson.definition.id] = true
 		_check(lesson.solved, "%s is solved through its real surface" % lesson.definition.id)
 	_check(game.progress.solved.has("meadow-shape") or zone != "meadow", "Meadow shape is in the solved ledger")
 	stops_expected = 33 + 20
@@ -677,7 +685,8 @@ func _page_puff_choice() -> void:
 		target.zap()
 		await _frames(6)
 	_check(game.progress.story_pages.has(page_id), "The player chooses Page Puff's %s ending" % page_choice)
-	_check(not game.progress.story_pages.has("grove-story-mossy") and not game.progress.story_pages.has("grove-story-starry") or game.progress.story_pages.has(page_id), "Page Puff remembers exactly the chosen ending")
+	var other_page := "grove-story-starry" if page_id == "grove-story-mossy" else "grove-story-mossy"
+	_check(game.progress.story_pages.has(page_id) and not game.progress.story_pages.has(other_page), "Page Puff remembers exactly the chosen ending")
 	story_expected = 7
 
 
