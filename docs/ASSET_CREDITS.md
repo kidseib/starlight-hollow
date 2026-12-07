@@ -1,0 +1,31 @@
+# Starlight Hollow — asset and tool credits
+
+This file records third-party material used to develop the game. Runtime asset
+credits remain in `godot/ASSET_CREDITS.md`; the entries below are development
+skills and are not included in the Godot export (the export path is `godot/`).
+
+## Development skills (vendored under `.claude/skills/`)
+
+Installed 7 December 2026 from the upstream repositories below. Each skill keeps
+its upstream `LICENSE` file. The installed copies are pinned to the recorded
+commit; upstream changes are not pulled automatically.
+
+| Installed skill | Source repository | Author / copyright | Licence | Source commit | Upstream link |
+|---|---|---|---|---|---|
+| `godot-performance` | `glitchless-gg/game-dev-skills` | The Glitchless authors | MIT | `bca28f5b52ed65bce6473ec4105dd783b8a53ffc` | <https://github.com/glitchless-gg/game-dev-skills> |
+| `godot-run` | `hibi/godot-claude-kit` | Jakub Hübner | MIT | `a323b0b3c6802d7badef6311ec11e6cd79bdca01` | <https://github.com/hibi/godot-claude-kit> |
+| `godot-headless-harness` | `hibi/godot-claude-kit` | Jakub Hübner | MIT | `a323b0b3c6802d7badef6311ec11e6cd79bdca01` | <https://github.com/hibi/godot-claude-kit> |
+| `export-pipeline` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
+| `assets-pipeline` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
+| `godot-optimization` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
+
+Licence texts are copied verbatim into each installed skill directory as
+`LICENSE`. The source repositories' plugin/marketplace installers target a
+user-level Claude Code installation; these copies are vendored into the project
+so the skill text, scripts and references travel with the repository. The
+upstream install commands are recorded in `.claude/skills/README.md`.
+
+## Runtime assets
+
+See `godot/ASSET_CREDITS.md` for the Quaternius packs, fonts, Kokoro voice
+model, Godot engine and the project-generated models, textures and audio.
