@@ -394,15 +394,19 @@ func _warm_hidden_views() -> void:
 				warm_camera.current = true
 				for held in 2:
 					await get_tree().process_frame
-			# The route turns from Mossy's side and pitches up in one motion; warm
-			# that same arc of up-look frames from the approach spot as well.
+			# The route turns from Mossy's side and pitches up in one motion. Warm a
+			# full yaw turn at three pitches from the exact player spot, because the
+			# surviving audit stall was a 408-draw look that the cardinal orbit did
+			# not reproduce.
 			var approach := bud.global_position + Vector3(0, -4.55, 5.4)
-			for pitch_step in 5:
-				warm_camera.global_position = approach
-				var look := bud.global_position + Vector3(0, -pitch_step * 0.55, 0)
-				warm_camera.look_at(look, Vector3.UP)
-				warm_camera.current = true
-				await get_tree().process_frame
+			for yaw_step in 8:
+				var yaw := TAU * yaw_step / 8.0
+				for pitch_level in [0.18, 0.5, 0.85]:
+					warm_camera.global_position = approach
+					var look := approach + Vector3(sin(yaw) * 6.0, tan(pitch_level) * 6.0, cos(yaw) * 6.0)
+					warm_camera.look_at(look, Vector3.UP)
+					warm_camera.current = true
+					await get_tree().process_frame
 	# The first solve also draws the celebration mesh and the first zap draws
 	# the bolt; the opening can finish before either has ever been on screen.
 	# Point the warm camera at the explorer first; a hidden mesh only compiles
@@ -421,7 +425,7 @@ func _warm_hidden_views() -> void:
 	var caption_label_was: bool = hud.caption.visible
 	var caption_text: String = hud.caption.text
 	var caption_time_was: float = hud.caption_time
-	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡ "
+	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
 	hud.say(warm_text.repeat(2), 1.0)
 	# The task card, goal and prompt are drawn with draw_string at sizes 16, 17,
 	# 19 and 20, not with the 22/26 caption labels. A new glyph there (the `•`

@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="Starlight Hollow"
-config/version="godot-alpha.11.6"
+config/version="godot-alpha.11.7"
 config/icon="res://assets/starlight-icon.png"
 run/main_scene="res://world/meadow.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")

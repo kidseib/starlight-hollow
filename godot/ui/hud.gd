@@ -303,6 +303,13 @@ func say(line: String, duration: float) -> void:
 
 
 func _draw() -> void:
+	# The warmup runs before the explorer becomes active, so this must sit above
+	# the gameplay guard: the whole point is to rasterize HUD glyphs on the
+	# covered frame, not on the first story beat.
+	if not glyph_warm_text.is_empty():
+		var warm_font := get_theme_default_font()
+		for warm_size in [16, 17, 19, 20, 26]:
+			draw_string(warm_font, Vector2(24, 140 + warm_size), glyph_warm_text, HORIZONTAL_ALIGNMENT_LEFT, -1, warm_size, Color.WHITE)
 	if not is_instance_valid(explorer) or not explorer.active:
 		return
 	if is_instance_valid(start_card) and start_card.visible:
@@ -339,11 +346,6 @@ func _draw() -> void:
 		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
 	elif complete:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
-	if not glyph_warm_text.is_empty():
-		# Drawn under the warmup veil at the sizes the HUD really uses.
-		var warm_font := get_theme_default_font()
-		for warm_size in [16, 17, 19, 20, 26]:
-			draw_string(warm_font, Vector2(24, 140 + warm_size), glyph_warm_text, HORIZONTAL_ALIGNMENT_LEFT, -1, warm_size, Color.WHITE)
 	if not prompt_text.is_empty() and caption_time <= 0.0:
 		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, Color("#ffe0a3"))
 	if explorer.touch_mode:
