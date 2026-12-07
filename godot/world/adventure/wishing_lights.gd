@@ -259,7 +259,9 @@ func _ring_bell(body: Node3D, spec: Dictionary) -> void:
 		else:
 			# The wish is not ready yet. Do not play "touch the moon lantern"
 			# while the target is still dark; name the last key instead.
-			narrated.emit(["hollow-prompt-lanterns", "The bells are singing. One last key: wake the lantern pattern, then touch the moon lantern."])
+			# Use the clip's own words exactly. The caption must mirror the audio;
+			# this is the authored pattern instruction, not a rewritten sentence.
+			narrated.emit(["hollow-prompt-lanterns", "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order."])
 	changed.emit()
 
 

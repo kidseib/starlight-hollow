@@ -100,11 +100,11 @@ broken**, the packaged Hollow finale is **39/39 checks, 0 failures, 0 soft
 locks, 0 fallbacks**, the packaged Grove/Peaks route is **32/32 checks, 0
 failures, 0 soft locks, 0 fallbacks**, and the packaged first-five gate is
 **46/46 checks, 0 failures, 0 soft locks, 0 input fallbacks, 0 frames over 22.2
-ms**: **145.1 fps mean, 6.89 ms mean, 10.00 ms p95, 12.81 ms max**. The content
-routes report 114.5 fps (Hollow) and 115.7 fps (Grove/Peaks) with 9 and 21 load
+ms**: **145.0 fps mean, 6.90 ms mean, 10.00 ms p95, 12.61 ms max**. The content
+routes report 114.1 fps (Hollow) and 119.2 fps (Grove/Peaks) with 15 and 20 load
 frames over 22.2 ms; both are content evidence, not the frame gate. The stamped
-Windows build is `builds/2026-12-07_0549_11.17-final/` (197,395,248 bytes,
-SHA-256 `2cffd8d1…ed21ff`, `godot-alpha.11.17`). Evidence is
+Windows build is `builds/2026-12-07_0549_11.17-final/` (197,395,184 bytes,
+SHA-256 `4b4e3112…4998eb`, `godot-alpha.11.17`). Evidence is
 in `docs/qa/11.17/`.
 **Automated evidence only; no human, child, controller or touch review.**
 

@@ -1,5 +1,5 @@
 ﻿Starlight Hollow packaged Lantern Hollow final-chapter route
-exe: C:\Users\error\Documents\StarlightHollow\godot\build\windows-11.17-final4\StarlightHollow.exe
+exe: C:\Users\error\Documents\StarlightHollow\godot\build\windows-11.17-final5\StarlightHollow.exe
 version: godot-alpha.11.17
 adapter: AMD Radeon Graphics (ATI Technologies Inc.)
 route_complete: True
@@ -7,9 +7,9 @@ checks: 39 failures: 0 soft_locks: 0
 welcome: True bells: 3 pattern: True wish: True
 reloaded: True no_second_wish: True book: True/True
 input: turns=98 pitch=6 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
-frames: 5021 seconds=54.385
-fps_mean: 114.545574405149
-frame_ms: mean=8.73014959498116 median=8.33333333333333 p95=11.1111111111111 p99=11.6666666666667 max=150.0
+frames: 5003 seconds=56.888
+fps_mean: 114.086970370788
+frame_ms: mean=8.76524283842364 median=8.33333333333333 p95=10.7193333333333 p99=12.465 max=145.670995670996
 
 checks:
   PASS  The packaged EXE leaves the title through the real Play button

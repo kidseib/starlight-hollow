@@ -94,9 +94,85 @@ func _run() -> void:
 	_check(reloaded.learning.words.firstTry == 2, "The reload keeps the same learning record")
 	_check(reloaded.zone == "words", "The old zone is kept because its progress is still present")
 
+	# A second literal fixture is a completed 11.16 campaign: every pre-Hollow
+	# station and puzzle solved, all five stars, the ending, every quest and its
+	# items. Loading it proves the endgame save still opens; the six new Hollow
+	# ids must not be invented by the loader.
+	var completed := _completed_save(content)
+	var completed_base := base + "-completed"
+	var completed_file := FileAccess.open(completed_base + "-0.json", FileAccess.WRITE)
+	_check(completed_file != null, "The test can write an old completed save")
+	if completed_file != null:
+		completed_file.store_string(JSON.stringify(completed))
+		completed_file.close()
+		var old_completed := AdventureSave.new(content, completed_base)
+		_check(old_completed.ended and old_completed.stars.size() == content.star_order.size(),
+			"The old completed campaign keeps its five stars and ending")
+		_check(old_completed.solved.size() == completed.solved.size(),
+			"The old completed campaign keeps every solved lesson")
+		_check(old_completed.return_lights.size() == content.star_order.size(),
+			"The old completed campaign keeps its five return lights")
+		_check(old_completed.quests.size() == completed.quests.size(),
+			"The old completed campaign keeps every quest")
+		_check(not old_completed.wishing_lights_complete(),
+			"The pre-11.17 completed save does not invent a finished Hollow festival")
+		for id: String in HOLLOW_IDS:
+			_check(not old_completed.solved.has(id), "The completed save does not invent %s" % id)
+		var completed_sparkles := old_completed.sparkles()
+		old_completed.write()
+		var completed_reload := AdventureSave.new(content, completed_base)
+		_check(completed_reload.ended and completed_reload.stars.size() == content.star_order.size(),
+			"The completed save still ends after a disk reload")
+		_check(completed_reload.sparkles() == completed_sparkles,
+			"The completed save pays no additional reward on reload")
+		for slot in 2:
+			DirAccess.remove_absolute("%s-%d.json" % [completed_base, slot])
+
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
 	_finish()
+
+
+func _completed_save(content: AdventureContent) -> Dictionary:
+	var solved: Array = []
+	var discoveries: Array = []
+	var gates: Array = []
+	for zone_id: String in content.zones:
+		if zone_id == "hollow":
+			continue
+		var zone: Dictionary = content.zones[zone_id]
+		for lesson: Dictionary in zone.stations + zone.puzzles:
+			if not solved.has(lesson.id):
+				solved.append(lesson.id)
+		for secret: Dictionary in zone.secrets:
+			if not discoveries.has(secret.id):
+				discoveries.append(secret.id)
+			if secret.gate is Dictionary and not gates.has(secret.gate.id):
+				gates.append(secret.gate.id)
+	var quests: Array = []
+	var quest_items: Array = []
+	for quest: Dictionary in content.quests.values():
+		quests.append(quest.id)
+		for item: Dictionary in quest.get("items", []):
+			quest_items.append(item.id)
+		if quest.has("sluice"):
+			gates.append(quest.sluice.id)
+		for choice: Dictionary in quest.get("finale", {}).get("choices", []):
+			gates.append(choice.id)
+	return {
+		"version": 1, "revision": 20, "profile": "normal", "zone": "meadow",
+		"ended": true, "solved": solved, "stars": content.star_order.duplicate(),
+		"discoveries": discoveries, "pages": {}, "story_pages": [],
+		"collected": [], "story": ["star-shard", "star-planted"],
+		"return_lights": content.star_order.duplicate(), "hours": {},
+		"quests": quests, "quest_items": quest_items,
+		"bundles": {"petal": 3, "dust": 3, "mote": 3},
+		"gifts": {"petal": 3, "dust": 3, "mote": 3},
+		"gates": gates, "arbor": 6, "wishes": 2, "legacy_bonus": 0,
+		"upgrades": [], "shards": [], "placed": [], "grotto": false,
+		"learning": {},
+		"difficulty": "auto",
+	}
 
 
 func _check(result: bool, message: String) -> void:

@@ -1,5 +1,5 @@
-data root: C:\Users\error\AppData\Local\Temp\starlight-first-five-2694d013
-launched pid 1748
+data root: C:\Users\error\AppData\Local\Temp\starlight-first-five-f5db62b6
+launched pid 19268
 exit code: 0
 
 version          : godot-alpha.11.17
@@ -10,9 +10,9 @@ cold open        : lines=opening-cold-open-ahem,opening-cold-open-sunbeams cues=
 lesson           : meadow-color solved=True practice=True replaySolved=True rewardUnchanged=True
 save/reload      : loaded=True reloadSolved=True
 frames           : 6622 over 46.9 s
-fps mean         : 145.1
-frame ms         : mean 6.89  median 6.67  p95 10.00  p99 11.67  max 12.81
-process/physics  : 11.04 / 3.85 ms mean
+fps mean         : 145.0
+frame ms         : mean 6.90  median 6.67  p95 10.00  p99 11.67  max 12.61
+process/physics  : 9.18 / 3.48 ms mean
 draw calls       : mean 222 max 1,147
 performance      : pass=True
 
@@ -65,18 +65,18 @@ checks:
   PASS  The route reached the lesson with injected mouse and W input, with no fallback path
 
 worst frames:
-   12.803 s    12.81 ms  process   8.69  physics   2.51  draws 255.0  mossy_vines  voice:creature-intro-44a7651a.ogg | save: | caption:This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch 
-   39.960 s    12.01 ms  process 386.87  physics  56.01  draws 1044.0  second_pass_bud  
-   40.009 s    12.00 ms  process 386.87  physics  56.01  draws 1032.0  second_pass_bud  
-   40.057 s    11.98 ms  process  12.20  physics   1.91  draws 1021.0  second_pass_bud  
-   40.021 s    11.95 ms  process 386.87  physics  56.01  draws 1025.0  second_pass_bud  
-   39.996 s    11.92 ms  process 386.87  physics  56.01  draws 1032.0  second_pass_bud  
-   40.231 s    11.90 ms  process  12.20  physics   1.91  draws 986.0  second_pass_bud  save:
-   40.220 s    11.90 ms  process  12.20  physics   1.91  draws 988.0  second_pass_bud  save:
-   40.207 s    11.90 ms  process  12.20  physics   1.91  draws 988.0  second_pass_bud  save:
-   40.197 s    11.90 ms  process  12.20  physics   1.91  draws 990.0  second_pass_bud  save:
-   40.185 s    11.90 ms  process  12.20  physics   1.91  draws 993.0  second_pass_bud  save:
-   40.173 s    11.90 ms  process  12.20  physics   1.91  draws 999.0  second_pass_bud  save:
+   12.813 s    12.61 ms  process   9.43  physics   2.41  draws 255.0  mossy_vines  voice:creature-intro-44a7651a.ogg | save: | caption:This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch 
+   40.051 s    11.67 ms  process  80.84  physics   1.05  draws 1015.0  second_pass_bud  
+   40.040 s    11.67 ms  process  80.84  physics   1.05  draws 1021.0  second_pass_bud  
+   40.029 s    11.67 ms  process  80.84  physics   1.05  draws 1023.0  second_pass_bud  
+   40.016 s    11.67 ms  process  80.84  physics   1.05  draws 1023.0  second_pass_bud  
+   40.005 s    11.67 ms  process  80.84  physics   1.05  draws 1025.0  second_pass_bud  
+   41.058 s    11.67 ms  process  12.04  physics   2.17  draws 836.0  second_pass_bud  
+   39.994 s    11.67 ms  process  80.84  physics   1.05  draws 1032.0  second_pass_bud  
+   39.983 s    11.67 ms  process  80.84  physics   1.05  draws 1038.0  second_pass_bud  
+   39.969 s    11.67 ms  process  80.84  physics   1.05  draws 1038.0  second_pass_bud  
+   39.959 s    11.67 ms  process  80.84  physics   1.05  draws 1044.0  second_pass_bud  
+   39.947 s    11.67 ms  process  80.84  physics   1.05  draws 1047.0  second_pass_bud  
 
 report copied to build/qa/windows/first-five-1920x1080.json
 summary copied to build/qa/windows/first-five-1920x1080.txt

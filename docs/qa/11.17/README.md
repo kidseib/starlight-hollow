@@ -2,8 +2,8 @@
 
 Date: 7 December 2026
 Build: `godot-alpha.11.17`, final EXE
-`197,395,248` bytes, SHA-256
-`2cffd8d1091c1fb9e9356b013992105e78db7b5f479f917c8cda5276afed21ff`
+`197,395,184` bytes, SHA-256
+`4b4e3112d6540733005be7a96616cec1838a8c0d7b5c5e71d710795f264998eb`
 
 All three packaged routes ran on that same EXE with fresh data roots at
 1920×1010 on AMD Radeon Graphics.
@@ -27,9 +27,9 @@ All three packaged routes ran on that same EXE with fresh data roots at
 - opens the celebration book and closes it back to player control
 - input: **98 turn / 6 pitch injections, 0 look / 0 move fallbacks, 0
   teleports**
-- **114.5 fps mean, 8.73 ms mean, 8.33 ms median, 11.11 ms p95, 11.67 ms
-  p99, 150.00 ms max**, 5,021 frames / 54.4 s, **9 frames over 22.2 ms**,
-  draws mean **429**, max **1,051**. Content evidence, not the frame gate.
+- **114.1 fps mean, 8.77 ms mean, 8.33 ms median, 10.72 ms p95, 12.47 ms
+  p99, 145.67 ms max**, 5,003 frames / 56.9 s, **15 frames over 22.2 ms**,
+  draws mean **428**, max **1,050**. Content evidence, not the frame gate.
 - `hollow-finale-route.log` is the wrapper output.
 
 ## Packaged Grove/Peaks route
@@ -44,9 +44,9 @@ All three packaged routes ran on that same EXE with fresh data roots at
   again with no second page
 - walks Grove → Meadow → Peaks, earns `peaks-warm-inside`, proves the same save,
   reload and no-second-payout path
-- **115.7 fps mean, 8.64 ms mean, 8.33 ms median, 11.11 ms p95, 12.28 ms p99,
-  150.00 ms max**, 5,294 frames / 70.0 s, **21 frames over 22.2 ms**, draws
-  mean **218**, max **1,086**. Content evidence, not the frame gate.
+- **119.2 fps mean, 8.39 ms mean, 7.58 ms median, 10.97 ms p95, 13.33 ms p99,
+  150.00 ms max**, 5,454 frames / 68.9 s, **20 frames over 22.2 ms**, draws
+  mean **214**, max **1,086**. Content evidence, not the frame gate.
 - `new-beats-route.log` is the wrapper output.
 
 ## First-five frame gate (same final EXE)
@@ -55,9 +55,9 @@ All three packaged routes ran on that same EXE with fresh data roots at
 `godot/tools/qa/windows/first_five.ps1`.
 
 - **46/46 checks, 0 failures, 0 soft locks, 0 input fallbacks**
-- **145.1 fps mean, 6.89 ms mean, 6.67 ms median, p95 10.00 ms,
-  p99 11.67 ms, max 12.81 ms**
-- **0 frames over 22.2 ms**, process/physics mean **11.04 / 3.85 ms**,
+- **145.0 fps mean, 6.90 ms mean, 6.67 ms median, p95 10.00 ms,
+  p99 11.67 ms, max 12.61 ms**
+- **0 frames over 22.2 ms**, process/physics mean **9.18 / 3.48 ms**,
   draws mean **222**, max **1,147**
 - real Play button, cold open and both authored lines, walking and zapping,
   the Meadow color lesson, its gold replay ring, practice round, no second
@@ -102,14 +102,16 @@ No migration shipped. `docs/qa/11.17-words-cat-risk.md` records why the old
 key cannot identify whether the saved row was the C-A-T station or the Word
 Tree, and why every mapping loses or invents progress.
 
-The new `godot/tests/old_save_smoke.gd` writes a literal 11.16-era save, loads
-it, writes and reloads it:
+The new `godot/tests/old_save_smoke.gd` writes two literal 11.16-era saves: a
+small Words save and a completed campaign. It loads, writes and reloads both:
 
-- the old `words-cat` and Meadow solves, discovery, story flag, basket, learning
-  record and zone all survive;
-- none of the six new Hollow lesson ids appears;
-- the second load advances the checkpoint once, keeps the same ledgers, and pays
-  no additional reward.
+- the small save keeps its `words-cat` and Meadow solves, discovery, story flag,
+  basket, learning record and zone;
+- the completed save keeps all five stars, the ending, every pre-Hollow lesson,
+  its five return lights and every quest;
+- neither save invents any of the six new Hollow lesson ids or a finished Hollow
+  festival;
+- both second loads keep the same ledgers and pay no additional reward.
 
 **Known limit:** that save's one `words-cat` key still matches both the station
 and the Word Tree (6 + 8); with the old Meadow solve it reads 20 sparkles. The
