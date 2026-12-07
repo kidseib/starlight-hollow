@@ -269,6 +269,28 @@ func _hollow() -> void:
 		await _walk_to(entry.node.global_position, 0.53, 36.0)
 		await _frames(5)
 		_check(game.progress.gates.has(entry.spec.id), "The player walks onto %s" % entry.spec.id)
+	var pattern: LessonStation = null
+	for lesson: LessonStation in game.island.lessons:
+		if str(lesson.definition.get("id", "")) == "hollow-lantern-pattern":
+			pattern = lesson
+			break
+	_check(pattern != null, "The Hollow chapter builds its lantern-pattern gate")
+	if pattern == null:
+		return
+	for answer: String in pattern.definition.answers:
+		var pad := -1
+		for i in pattern.choices.size():
+			if str(pattern.choices[i].key) == answer:
+				pad = i
+				break
+		if pad < 0:
+			_check(false, "The lantern pattern has a %s pad" % answer)
+			return
+		if not await _walk_to(pattern.step_pads[pad].global_position, 0.52, 40.0):
+			_check(false, "The player walks onto the %s lantern stone" % answer)
+			return
+		await _frames(5)
+	_check(game.progress.solved.has("hollow-lantern-pattern"), "The player wakes the lantern pattern on foot")
 	var wish: ZapTarget = festival.lanterns[1].target
 	await _use_from(wish.global_position)
 	_check(game.progress.wishing_lights_complete(), "The player sends a wish and completes the story")

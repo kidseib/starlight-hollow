@@ -14,7 +14,12 @@ extends Node
 var game
 var explorer: Explorer
 var out_dir := ""
+var phase := "first-five"
+var report_file := "first_five.json"
 var route_budget := 240.0
+var control_timeout := 45.0
+var focus_window := false
+var performance_gate := true
 var sampling := false
 var sample_started_ms := 0
 var route_started_ms := 0
@@ -35,6 +40,7 @@ var last_checkpoint := 0
 var last_caption := ""
 var finished := false
 var route_complete := false
+var input_evidence_check := "The route reached the lesson with injected mouse and W input, with no fallback path"
 var cold_open_lines: Array = []
 var cold_open_cues: Array = []
 var lesson_id := ""
@@ -48,6 +54,7 @@ var second_bud_visited := false
 var second_ring_visited := false
 var second_practice_started := false
 var report_reward_counts: Dictionary = {}
+var route_details: Dictionary = {}
 var reload_transition_ms := 0
 var turn_injections := 0
 var pitch_injections := 0
@@ -56,6 +63,7 @@ var move_fallbacks := 0
 var teleports := 0
 var play_pressed := false
 var spike_captured := false
+var capture_spikes := true
 
 
 func _ready() -> void:
@@ -67,6 +75,8 @@ func _ready() -> void:
 			out_dir = arg.get_slice("=", 1)
 		elif arg.begins_with("--qa-first-five-budget="):
 			route_budget = clampf(float(arg.get_slice("=", 1)), 60.0, 600.0)
+		elif arg.begins_with("--qa-new-beats-budget="):
+			route_budget = clampf(float(arg.get_slice("=", 1)), 60.0, 900.0)
 	if out_dir.is_empty():
 		out_dir = StoragePaths.log_dir()
 	call_deferred("_run")
@@ -77,7 +87,13 @@ func _run() -> void:
 	_stage("title")
 	var played := await _press_play()
 	_check(played, "The packaged EXE leaves the title through the real Play button")
-	var control := await _wait_for_control(45.0)
+	if focus_window:
+		# A windowed route that is left behind another window can be throttled by
+		# the desktop compositor; its frame report then measures focus loss, not
+		# the game. Bring this QA run's own window forward for the measured slice.
+		DisplayServer.window_move_to_foreground()
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
+	var control := await _wait_for_control(control_timeout)
 	_check(control, "The cold open hands control to the explorer")
 	if is_instance_valid(game.cold_open):
 		cold_open_lines = game.cold_open.line_ids.duplicate()
@@ -123,8 +139,7 @@ func _run() -> void:
 		return
 	await _route()
 	sampling = false
-	_check(look_fallbacks == 0 and move_fallbacks == 0,
-		"The route reached the lesson with injected mouse and W input, with no fallback path")
+	_check(look_fallbacks == 0 and move_fallbacks == 0, input_evidence_check)
 	route_complete = failures == 0 and soft_locks == 0
 	_finish()
 
@@ -666,7 +681,7 @@ func _process(delta: float) -> void:
 	frame_process.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 	frame_physics.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	frame_draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
-	if not spike_captured and delta * 1000.0 > 22.2:
+	if capture_spikes and not spike_captured and delta * 1000.0 > 22.2:
 		spike_captured = true
 		_capture_spike(elapsed)
 	# Narration playback is logged by the same NarrationLog the developer console
@@ -734,6 +749,8 @@ func _finish() -> void:
 		return
 	finished = true
 	sampling = false
+	if focus_window:
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, false)
 	var sorted := frames.duplicate()
 	sorted.sort()
 	var total := 0.0
@@ -785,7 +802,7 @@ func _finish() -> void:
 		"engine": Engine.get_version_info().string,
 		"adapter": RenderingServer.get_video_adapter_name(),
 		"vendor": RenderingServer.get_video_adapter_vendor(),
-		"phase": "first-five",
+		"phase": phase,
 		"window_width": DisplayServer.window_get_size().x,
 		"window_height": DisplayServer.window_get_size().y,
 		"mode": "windowed" if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED else str(DisplayServer.window_get_mode()),
@@ -816,6 +833,7 @@ func _finish() -> void:
 		},
 		"reload_transition_ms": reload_transition_ms,
 		"reward_counts": report_reward_counts,
+		"route_details": route_details,
 		"stages": stages,
 		"voice_events": events.filter(func(event: Dictionary) -> bool: return event.kind == "voice"),
 		"save_events": events.filter(func(event: Dictionary) -> bool: return event.kind == "save"),
@@ -847,14 +865,14 @@ func _finish() -> void:
 		"data_root": StoragePaths.root(),
 	}
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var path := out_dir.path_join("first_five.json")
+	var path := out_dir.path_join(report_file)
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(report, "  "))
 		file.close()
-	print("FIRST_FIVE: %s" % JSON.stringify(report))
-	print("FIRST_FIVE: report written to %s" % path)
-	get_tree().quit(0 if route_complete and failures == 0 and soft_locks == 0 and performance_pass else 1)
+	print("ROUTE_REPORT: %s" % JSON.stringify(report))
+	print("ROUTE_REPORT: report written to %s" % path)
+	get_tree().quit(0 if route_complete and failures == 0 and soft_locks == 0 and (performance_pass or not performance_gate) else 1)
 
 
 func _stage_at(at: float) -> String:

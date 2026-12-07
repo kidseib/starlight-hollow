@@ -25,6 +25,21 @@ func _scenario() -> void:
 		await _frames(21)
 		_key(KEY_W, false)
 		_check(game.progress.gates.has(entry.spec.id), "The explorer plays the bell by stepping onto it")
+	var pattern: LessonStation = null
+	for lesson: LessonStation in game.island.lessons:
+		if str(lesson.definition.get("id", "")) == "hollow-lantern-pattern":
+			pattern = lesson
+			break
+	_check(pattern != null, "The lantern-pattern gate is built")
+	if pattern != null:
+		for answer: String in pattern.definition.answers:
+			for i in pattern.choices.size():
+				if str(pattern.choices[i].key) != answer:
+					continue
+				explorer.position = pattern.step_pads[i].global_position + Vector3.UP * 0.14
+				await _frames(9)
+				break
+	_check(game.progress.solved.has("hollow-lantern-pattern"), "The explorer wakes the pattern on its step stones")
 	explorer.position = festival.wish.global_position + Vector3(4.6, 0.23, 4.9)
 	_aim_at(festival.wish.global_position + Vector3.UP * 1.3)
 	await _frames(12)

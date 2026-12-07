@@ -16,6 +16,21 @@ build without opening the source tree.
   `12346803b4e1fc1e6f9aa11fcd02d4b9f6625e4cd65f4e51a2ec02e9fc6446c1`.
 - No third-party mesh, texture or reference image is included.
 
+## Project-generated Hollow chapter lessons
+
+- Lantern Hollow's four station lessons (`hollow-lantern-pattern`,
+  `hollow-wish-count`, `hollow-moon-word`, `hollow-lantern-count`) and two
+  staged puzzles (`hollow-bell-sequence`, `hollow-moth-word`) are built from
+  the project's own `LessonStation` scenery primitives (columns, rings, orbs,
+  glyph pictures and step stones). No third-party mesh, texture or reference
+  image is included. The two new finds (`hollow-starwell`, `hollow-paper-boat`)
+  use authored code shapes (a stone well and a folded paper boat), not the
+existing treasure vocabulary. The moon landmark's new wonder
+  line is code-owned, not a new model.
+- Voice: nineteen new Hollow station/puzzle/find/wonder lines are baked
+  locally with Kokoro-82M; see `docs/VOICE.md` and the
+  Kokoro credit below. They ship as audio assets, not as a linked engine.
+
 ## Third-party assets
 
 ### Quaternius Nature Pack

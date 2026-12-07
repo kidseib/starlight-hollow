@@ -9,13 +9,13 @@ extends SceneTree
 
 const QUIZ_KINDS := ["pick", "sequence", "pattern", "memory", "pages", "rhythm"]
 const PHYSICAL_KINDS := ["carry", "step"]
-## 11.16: Peaks and Storysong Glade converted eight station rows. Four station
-## lessons remain quiz-shaped and all four are deliberate memory demonstrations.
+## 11.17: Hollow adds four physical station rows. Four station lessons remain
+## quiz-shaped and all four are deliberate memory demonstrations.
 ## Lower this number when a later milestone converts more; never raise it.
 const STATION_QUIZ_BUDGET := 4
-## 11.16 converts the word/pattern/sound stage rows whose choices survive a
-## body verb. Five rows remain: the four Falls bridge mechanisms and the bridge
-## length choice, whose rising surfaces are the physical crossing itself.
+## 11.17 adds two Hollow body-verb stage rows. Five staged rows remain: the
+## four Falls bridge mechanisms and the bridge length choice, whose rising
+## surfaces are the physical crossing itself.
 const PUZZLE_ROW_KINDS := ["pick", "sequence"]
 const PUZZLE_QUIZ_BUDGET := 5
 
@@ -64,7 +64,7 @@ func _run() -> void:
 			puzzles += 1
 			if str(spec.get("kind", "")) in PUZZLE_ROW_KINDS:
 				puzzle_quiz += 1
-	_check(stations == 29, "All 29 station lessons are still present (%d)" % stations)
+	_check(stations == 33, "All 33 station lessons are still present (%d)" % stations)
 	_check(station_quiz <= STATION_QUIZ_BUDGET,
 		"Station quiz lessons are at or below the 10.9 budget (%d <= %d)" % [station_quiz, STATION_QUIZ_BUDGET])
 	_check(puzzle_quiz <= PUZZLE_QUIZ_BUDGET,
@@ -74,7 +74,7 @@ func _run() -> void:
 		for spec: Dictionary in zones[zone_id].get("stations", []):
 			if spec.has("physical"):
 				physical += 1
-	_check(physical == 25, "Twenty-five station lessons teach a physical verb (%d)" % physical)
+	_check(physical == 29, "Twenty-nine station lessons teach a physical verb (%d)" % physical)
 	# The shape tutorial is a separate .tres scene, while the budget reads the
 	# JSON. They must not drift: the lesson's choices, answer and spoken caption
 	# have to be the same object the content describes.

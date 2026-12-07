@@ -23,6 +23,7 @@ TESTS=(
   "zone_lift||tests/zone_lift_smoke.gd"
   "character_beats||tests/character_beats_smoke.gd"
   "lesson_conversion||tests/lesson_conversion_smoke.gd"
+  "hollow_chapter||tests/hollow_chapter_smoke.gd"
   "w09_setpieces||tests/w09_setpieces_smoke.gd"
   "facing||tests/facing_smoke.gd"
   "art_style||tests/art_style_smoke.gd"

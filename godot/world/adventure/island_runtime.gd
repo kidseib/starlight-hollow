@@ -1118,6 +1118,35 @@ func _add_discovery(spec: Dictionary) -> void:
 			Scenery.place(treasure, ring, Vector3(0, 0.50, 0), Scenery.material(Color("#ffd36e"), 0.6))
 		"lantern", "chime":
 			Scenery.column(treasure, 0.24, 0.49, Vector3.ZERO, shiny, 7)
+		"starwell":
+			# A low stone well with a bright water ring. The old "chime" column
+			# read as a painted post, which is wrong for a place wishes fall into.
+			var well := CylinderMesh.new()
+			well.top_radius = 0.34
+			well.bottom_radius = 0.43
+			well.height = 0.28
+			well.radial_segments = 16
+			Scenery.place(treasure, well, Vector3(0, -0.08, 0), Scenery.material(Color("#8d8078")))
+			var rim := TorusMesh.new()
+			rim.inner_radius = 0.23
+			rim.outer_radius = 0.36
+			Scenery.place(treasure, rim, Vector3(0, 0.09, 0), shiny)
+			Scenery.orb(treasure, 0.21, Vector3(0, 0.06, 0), Scenery.material(Color("#bff4ff"), 0.62)).scale.y = 0.18
+			for spark in 3:
+				Scenery.orb(treasure, 0.035, Vector3(-0.11 + spark * 0.11, 0.13, 0.04), Scenery.material(Color("#fff3b0"), 0.8))
+		"boat":
+			# A folded paper boat: shallow hull, a triangular sail and a mast.
+			var hull := Scenery.box(treasure, Vector3(0.72, 0.12, 0.30), Vector3(0, -0.08, 0), shiny)
+			hull.rotation.z = 0.04
+			var port := Scenery.box(treasure, Vector3(0.64, 0.11, 0.06), Vector3(0, 0.01, 0.14), shiny)
+			port.rotation.x = -0.24
+			var starboard := Scenery.box(treasure, Vector3(0.64, 0.11, 0.06), Vector3(0, 0.01, -0.14), shiny)
+			starboard.rotation.x = 0.24
+			Scenery.column(treasure, 0.026, 0.54, Vector3(0.02, 0.28, 0), Scenery.material(Color("#b3855a")))
+			var sail_mesh := PrismMesh.new()
+			sail_mesh.size = Vector3(0.38, 0.46, 0.035)
+			var sail := Scenery.place(treasure, sail_mesh, Vector3(0.20, 0.34, 0), Scenery.material(Color("#fff4de"), 0.24))
+			sail.rotation.z = -0.12
 		"cup":
 			Scenery.column(treasure, 0.21, 0.30, Vector3(0, -0.05, 0), shiny, 12)
 			var cup_handle := TorusMesh.new()

@@ -2,6 +2,17 @@ extends SceneTree
 
 const CONTENT := preload("res://world/adventure/adventure_content.gd")
 const PRELOAD_PATH := "res://assets/adventure_voice/preload.txt"
+const HOLLOW_PRELOAD := [
+	"hollow-prompt-lanterns", "hollow-hint-lanterns",
+	"hollow-prompt-count", "hollow-hint-count",
+	"hollow-prompt-moon-word", "hollow-hint-moon-word",
+	"hollow-prompt-lantern-count", "hollow-hint-lantern-count",
+	"hollow-prompt-bells", "hollow-hint-bells",
+	"hollow-success-bells", "hollow-wrong-bells",
+	"hollow-prompt-moth", "hollow-hint-moth",
+	"hollow-success-moth", "hollow-wrong-moth",
+	"hollow-found-starwell", "hollow-found-boat", "hollow-wonder-moon",
+]
 
 var errors := 0
 
@@ -31,9 +42,22 @@ func _run() -> void:
 			var id := file.get_basename()
 			if id.begins_with("opening-") or id.begins_with("honey-"):
 				expected[id] = true
-	_check(ids.size() == expected.size(), "The startup manifest covers every opening and Honey clip (%d / %d)" % [ids.size(), expected.size()])
+	# The manifest used to contain only opening/Honey clips. It now also preloads
+	# the authored Hollow chapter, so the contract is coverage, not equality: every
+	# opening and Honey clip must be present, and the manifest may legitimately
+	# contain more (the boot cache is larger still).
+	var missing_opening_honey := 0
 	for id in expected:
-		_check(ids.has(id), "The startup manifest includes %s" % id)
+		if not ids.has(id):
+			missing_opening_honey += 1
+			push_error("The startup manifest is missing %s" % id)
+	_check(missing_opening_honey == 0, "The startup manifest covers every opening and Honey clip (%d missing of %d)" % [missing_opening_honey, expected.size()])
+	var missing_hollow := 0
+	for id: String in HOLLOW_PRELOAD:
+		if not ids.has(id):
+			missing_hollow += 1
+			push_error("The startup manifest is missing Hollow clip %s" % id)
+	_check(missing_hollow == 0, "The startup manifest carries every authored Hollow clip (%d missing of %d)" % [missing_hollow, HOLLOW_PRELOAD.size()])
 
 	var content = CONTENT.new()
 	# The boot cache now also holds every Meadow line, so the total is larger

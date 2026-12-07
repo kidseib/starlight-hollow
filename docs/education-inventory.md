@@ -42,20 +42,25 @@ budget (**4 station quiz lessons, 5 staged `pick`/`sequence` puzzles**).
 | Cove | `cove-match` | carry | numbers | **Carry the five-fish stone** matching the numeral on the sign | 6 |
 | Cove | `cove-more` | carry | numbers | **Carry the seven-crab stone**, the larger group | 6 |
 | Cove | `cove-memory` | memory | memory | **Kept as a row:** the sea friends must light up in a demonstrated order; the demonstrated memory objective is the lesson | 6 |
+| Hollow | `hollow-lantern-pattern` | step | patterns | **Step moon, star, moth** on the three lantern stones | 6 |
+| Hollow | `hollow-wish-count` | carry | numbers | **Carry the four-wish stone** to the wish hollow | 6 |
+| Hollow | `hollow-moon-word` | step | words | **Step on moon** after hearing mmm-ooo-nnn | 6 |
+| Hollow | `hollow-lantern-count` | carry | numbers | **Carry the three-lantern stone** after two lanterns and one more | 6 |
 
-**Counts after 11.16:** 29 stations, **4 quiz-shaped, 25 physical**. The four
+**Counts after 11.17:** 33 stations, **4 quiz-shaped, 29 physical**. The four
 survivors are all memory demonstrations: `peaks-memory3`, `peaks-memory4`,
 `words-animals` and `cove-memory`. Every one keeps its prompt, hint, reward,
 save id and demonstrated sequence. Before 10.9 all 29 were quiz-shaped; 10.9
 converted seven, 11.15 converted ten, and 11.16 converts the last eight station
-rows plus nine staged rows.
+rows plus nine staged rows. 11.17 adds four Hollow station rows, all physical.
 
-## Staged puzzles (18)
+## Staged puzzles (20)
 
-`pick`/`sequence` is the shipped kind. Nine rows now use a body verb; the five
-remaining Falls rows are the authored rising-bridge mechanisms, where the
-answer row is what makes each bridge piece rise in turn. `pages` and `rhythm`
-are staged performances, not answer rows.
+`pick`/`sequence` is the shipped kind. **Eleven rows now use a body verb;**
+**fifteen are not answer rows** (those eleven, plus three `pages` and one
+`rhythm` performance). The five remaining Falls rows are the authored
+rising-bridge mechanisms, where the answer row is what makes each bridge piece
+rise in turn.
 
 | Zone | Puzzle | Kind | Mechanism | Row? | Verb now / why kept |
 |---|---|---|---|---|---|
@@ -77,6 +82,8 @@ are staged performances, not answer rows.
 | Cove | `cove-pebbles` | carry | add | **no** | Carry the **five** pebble stone between the tide pools |
 | Cove | `cove-tide` | step | tide-pool | **no** | Step **f, i, sh**; the pool opens on completion |
 | Hollow | `hollow-moon` | carry | word | **no** | Carry the **moon** word-stone to the lantern socket |
+| Hollow | `hollow-bell-sequence` | step | sequence | **no** | Step **low, middle, high** on the three bell stones |
+| Hollow | `hollow-moth-word` | carry | word | **no** | Carry the **moth** word-stone to the glowing hollow |
 
 `cove-tide` deliberately becomes a fixed fan of f/i/sh step pads. Its learning
 objective is the letter sequence; the old drifting answer target was the
@@ -85,14 +92,15 @@ the station as zone dressing, and `moving_targets_smoke` now pins the deliberate
 static-pad conversion by id instead of silently accepting any targetless lesson.
 
 **Known id collision.** The Words `words-cat` station at `(-3, 0, -8)` and the
-Hollow Word Tree puzzle at `(-11.97, -25.65)` share the same solved key,
+Words Word Tree puzzle at `(-11.97, -25.65)` share the same solved key,
 `checkpoint.solved["words-cat"]`. Solving either can make the other look solved
 on a later load. This is pre-existing and was deliberately not renamed in 11.16
 because a safe fix needs a save migration; the capture filters by subject and
 the tests name the station explicitly. It remains an open identity issue, not a
-conversion count.
+conversion count. The 11.17 analysis in `docs/qa/11.17-words-cat-risk.md` shows
+why a migration cannot recover which row an old key meant; the code is unchanged.
 
-**Counts:** 18 puzzles, **5 `pick`/`sequence` rows remain**, all five in the
-Falls crossing family. The other 13 are already physical verbs, pages or rhythm.
-The total honest quiz count across both ledgers is **9 of 47 learning stops**
+**Counts:** 20 puzzles, **5 `pick`/`sequence` rows remain**, all five in the
+Falls crossing family. The other 15 are already physical verbs, pages or rhythm.
+The total honest quiz count across both ledgers is **9 of 53 learning stops**
 (4 station memories + 5 staged Falls bridges), down from 26 before 11.16.

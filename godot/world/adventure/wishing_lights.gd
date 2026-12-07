@@ -24,6 +24,7 @@ var constellations: Node3D
 var lanterns: Array[Dictionary] = []
 var celebration := -1.0
 var page_post: ZapTarget
+var pattern_seen := false
 
 
 func build(progress: AdventureSave, height_at: Callable) -> void:
@@ -38,6 +39,7 @@ func build(progress: AdventureSave, height_at: Callable) -> void:
 	_build_court()
 	_build_book()
 	_refresh()
+	pattern_seen = _pattern_ready()
 
 
 func _point(at: Array) -> Vector3:
@@ -67,6 +69,8 @@ func objective() -> String:
 		return data.welcome.prompt
 	if _bell_count() < bells.size():
 		return "Make the bells sing   %d / %d" % [_bell_count(), bells.size()]
+	if not _pattern_ready():
+		return "Wake the lantern pattern in the west clearing"
 	return data.wish.prompt
 
 
@@ -77,7 +81,9 @@ func prompt(at: Vector3) -> String:
 		return "✦  Read the celebration book" if at.distance_to(book.global_position) < 3.7 else ""
 	if not _lit(data.welcome.id) and at.distance_to(welcome.global_position) < 4.5:
 		return "✦  " + data.welcome.prompt
-	if _bell_count() == bells.size() and at.distance_to(wish.global_position) < 5.0:
+	if _bell_count() == bells.size() and not _pattern_ready() and at.distance_to(wish.global_position) < 5.0:
+		return "✦  The wish is waiting for the lantern pattern"
+	if _bell_count() == bells.size() and _pattern_ready() and at.distance_to(wish.global_position) < 5.0:
 		return "✦  " + data.wish.prompt
 	for entry: Dictionary in bells:
 		if _lit(data.welcome.id) and not _lit(entry.spec.id) and at.distance_to(entry.node.global_position) < 2.5:
@@ -100,6 +106,8 @@ func guide(from: Vector3) -> Dictionary:
 				best = gap
 				next = at
 		return {"at": next, "line": data.lines.music}
+	if not _pattern_ready():
+		return {"at": _pattern_point(), "line": ["hollow-prompt-lanterns", "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order."]}
 	if not save.wishing_lights_complete():
 		return {"at": wish.global_position, "line": data.lines.wish}
 	return {"at": book.global_position, "line": data.lines.home}
@@ -246,12 +254,17 @@ func _ring_bell(body: Node3D, spec: Dictionary) -> void:
 	save.write()
 	_refresh()
 	if _bell_count() == bells.size() and not save.wishing_lights_complete():
-		narrated.emit(data.lines.wish)
+		if _pattern_ready():
+			narrated.emit(data.lines.wish)
+		else:
+			# The wish is not ready yet. Do not play "touch the moon lantern"
+			# while the target is still dark; name the last key instead.
+			narrated.emit(["hollow-prompt-lanterns", "The bells are singing. One last key: wake the lantern pattern, then touch the moon lantern."])
 	changed.emit()
 
 
 func _send_wish() -> void:
-	if not _lit(data.welcome.id) or _bell_count() != bells.size() or save.wishing_lights_complete():
+	if not _lit(data.welcome.id) or _bell_count() != bells.size() or not _pattern_ready() or save.wishing_lights_complete():
 		return
 	save.gates[data.wish.id] = true
 	save.write()
@@ -263,10 +276,23 @@ func _send_wish() -> void:
 	changed.emit()
 
 
+func _pattern_ready() -> bool:
+	if save.wishing_lights_complete():
+		return true
+	return save.solved.has("hollow-lantern-pattern")
+
+
+func _pattern_point() -> Vector3:
+	for spec: Dictionary in save.content.zones.hollow.stations:
+		if str(spec.get("id", "")) == "hollow-lantern-pattern":
+			return _point(spec.at)
+	return wish.global_position
+
+
 func _refresh() -> void:
 	var finished := save.wishing_lights_complete()
 	var welcome_lit := _lit(data.welcome.id)
-	var wish_ready := welcome_lit and _bell_count() == bells.size()
+	var wish_ready := welcome_lit and _bell_count() == bells.size() and _pattern_ready()
 	for i in lanterns.size():
 		var entry: Dictionary = lanterns[i]
 		var active := welcome_lit if i == 0 else finished
@@ -292,6 +318,12 @@ func _refresh() -> void:
 func tick(delta: float, explorer: Explorer) -> void:
 	if not save.ended:
 		return
+	# A lesson solved elsewhere on the island can open the wish. Re-run the
+	# target/material state on that edge, not every frame.
+	var ready_now := _pattern_ready()
+	if ready_now != pattern_seen:
+		pattern_seen = ready_now
+		_refresh()
 	for creature in cast:
 		if creature.visible:
 			creature.set_process(not explorer.reduced_motion)

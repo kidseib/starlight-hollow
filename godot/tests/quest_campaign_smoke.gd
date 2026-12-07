@@ -139,6 +139,15 @@ func _exercise_wishing_lights() -> void:
         if i == 1:
             var partial := AdventureSave.new(game.catalog, base)
             _check(partial.gates.has(bell.spec.id) and not partial.wishing_lights_complete(), "One bell is saved immediately")
+    var pattern: LessonStation = null
+    for lesson: LessonStation in game.island.lessons:
+        if str(lesson.definition.get("id", "")) == "hollow-lantern-pattern":
+            pattern = lesson
+            break
+    _check(pattern != null, "The Hollow chapter builds its lantern-pattern gate")
+    if pattern != null:
+        await _solve(pattern)
+    _check(game.progress.solved.has("hollow-lantern-pattern"), "The lantern pattern is solved on foot before the wish")
     await _world_action(finale.lanterns[1].target)
     _check(game.progress.wishing_lights_complete() and finale.constellations.visible and finale.garland.visible, "The wish finishes the celebration and transforms the Hollow")
     _check(game.sound.zone == "wishing-lights", "The finale starts the celebration reprise")

@@ -1637,7 +1637,178 @@
       "pool": "peaks-snow",
       "ms": 4125,
       "bytes": 32544
+    },
+    "hollow-prompt-lanterns": {
+      "hash": "7acfba258ea9",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order.",
+      "pool": "hollow",
+      "ms": 6100,
+      "bytes": 49328
+    },
+    "hollow-hint-lanterns": {
+      "hash": "0e59c97fe2f1",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Moon first, then star, then moth. Watch the lanterns with me.",
+      "pool": "hollow",
+      "ms": 4525,
+      "bytes": 36406
+    },
+    "hollow-prompt-count": {
+      "hash": "ed39ee2b6a38",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Four little wishes are glowing in the dark. Carry the four stone to the wish hollow.",
+      "pool": "hollow",
+      "ms": 5325,
+      "bytes": 43278
+    },
+    "hollow-hint-count": {
+      "hash": "33fa416431ff",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Count them with me: one, two, three, four. Find the four stone.",
+      "pool": "hollow",
+      "ms": 4200,
+      "bytes": 33904
+    },
+    "hollow-prompt-moon-word": {
+      "hash": "d27ca427ba02",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "One word belongs to the moon. Step on the moon word.",
+      "pool": "hollow",
+      "ms": 3725,
+      "bytes": 30395
+    },
+    "hollow-hint-moon-word": {
+      "hash": "c72e6a9b0aba",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Listen: mmm... ooo... nnn... moon. Step on moon.",
+      "pool": "hollow",
+      "ms": 4625,
+      "bytes": 38911
+    },
+    "hollow-prompt-bells": {
+      "hash": "071394eee0ef",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Three bell stones are waiting in the dark. Step low, then middle, then high. The choir will answer.",
+      "pool": "hollow",
+      "ms": 6575,
+      "bytes": 53437
+    },
+    "hollow-hint-bells": {
+      "hash": "2c2edbcb5bcf",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Listen for the lowest bell first. Low, middle, high.",
+      "pool": "hollow",
+      "ms": 3725,
+      "bytes": 29753
+    },
+    "hollow-success-bells": {
+      "hash": "c4e888a46c10",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Low, middle, high! The three bell stones ring together, and the quiet hollow rings back.",
+      "pool": "hollow",
+      "ms": 5700,
+      "bytes": 46446
+    },
+    "hollow-wrong-bells": {
+      "hash": "b3971de449a7",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "That bell was not next. Start low, then middle, then high.",
+      "pool": "hollow",
+      "ms": 4000,
+      "bytes": 32368
+    },
+    "hollow-prompt-moth": {
+      "hash": "fe5eb199728c",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "A little moth has hidden a word in the dark. Carry the moth stone to the glowing hollow.",
+      "pool": "hollow",
+      "ms": 5450,
+      "bytes": 44379
+    },
+    "hollow-hint-moth": {
+      "hash": "4b7d83657b1c",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Mmm... oth. Moth! Find the moth stone and carry it here.",
+      "pool": "hollow",
+      "ms": 4550,
+      "bytes": 36364
+    },
+    "hollow-success-moth": {
+      "hash": "09e3fc7292e4",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Moth! The word glows in the little hollow, and the dark feels a little softer.",
+      "pool": "hollow",
+      "ms": 5025,
+      "bytes": 40767
+    },
+    "hollow-wrong-moth": {
+      "hash": "04a5aab74226",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "That word is not moth. Listen again: mmm... oth... moth.",
+      "pool": "hollow",
+      "ms": 4650,
+      "bytes": 37286
+    },
+    "hollow-found-starwell": {
+      "hash": "8d04753c37a9",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "A Wishing Starwell! Every wish you dropped into the dark is still glowing down there.",
+      "pool": "hollow",
+      "ms": 5300,
+      "bytes": 42917
+    },
+    "hollow-found-boat": {
+      "hash": "def1bd46c635",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "A Moon Paper Boat! Someone folded it from a page of moonlight and set it sailing on the grass.",
+      "pool": "hollow",
+      "ms": 6250,
+      "bytes": 50159
+    },
+    "hollow-wonder-moon": {
+      "hash": "de3ff7bd9800",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "The Moon Observatory has been waiting for someone who could see the quiet. It hums a little thank-you.",
+      "pool": "hollow",
+      "ms": 6300,
+      "bytes": 50966
+    },
+    "hollow-prompt-lantern-count": {
+      "hash": "439a6495679d",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Two lanterns are shining. One more wakes up. How many lanterns now? Carry the three stone.",
+      "pool": "hollow",
+      "ms": 5950,
+      "bytes": 47877
+    },
+    "hollow-hint-lantern-count": {
+      "hash": "67884b46a58c",
+      "voice": "af_heart",
+      "speed": 0.98,
+      "text": "Count with me: one, two... and one more makes three.",
+      "pool": "hollow",
+      "ms": 3600,
+      "bytes": 29545
     }
   },
-  "updated": "2026-12-07T09:54:51.995Z"
+  "updated": "2026-12-07T12:31:31.621Z"
 }

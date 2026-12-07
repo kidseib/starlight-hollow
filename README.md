@@ -49,54 +49,60 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pattern Peaks** | Picture patterns and watch-then-copy memory |
 | **Storysong Glade** | Beginning sounds, rhymes, syllables and word building |
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
-| **Lantern Hollow** | A dusk island behind a sleeping arch: a moonpetal pond, a lantern walk, moths, two hidden prizes and a moonword gate |
+| **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
-## Build 11.16 — Seven character beats, nine quiz rows left
+## Build 11.17 — Lantern Hollow becomes a final chapter
 
-This build finishes the two remaining resident beats and the station-conversion
-pass. **Bramble Puff's Quiet Dell** in Letterleaf Grove and **Snow Puff's Warm
-Spot** on Pattern Peaks are ordinary walk-up-and-zap stories in each resident's
-own corner. Both have a real authored prop, a baked line, one Story page, a
-persistent world change, reduced-motion behaviour and one payout only.
+The last island was the thinnest: no lessons, one puzzle and two secrets. It now
+has **four station lessons and three staged puzzles**, all physical: a three-
+lantern pattern, a four-wish count, a moon word, a two-plus-one lantern count,
+a low/middle/high bell choir and a moth word-stone. Two new finds — the Wishing
+Starwell and the Moon Paper Boat — join the existing pair, and the Moon
+Observatory has a spoken wonder line. Every new line is a baked Kokoro clip and
+preloaded; the body verbs reuse `LessonStation` (carry stones, step pads,
+sequence circuits), and the lantern rows, bell posts, moth, Starwell and Paper
+Boat are authored code props rather than generic trophy icons. The three
+festival bells now send the player to the lantern pattern as the last key: the
+wish stays dark until that pattern is solved, so the new lesson is part of the
+final chapter rather than a side stop.
 
-**25 of 29 station lessons are now physical and 4 remain.** The four survivors
-are the demonstrated memory rows (`peaks-memory3`, `peaks-memory4`,
-`words-animals`, `cove-memory`); carrying or stepping labelled stones would
-replace a heard sequence with a choice, so those rows keep their answer cards,
-prompts, hints, rewards and saves. Nine staged rows also became body verbs:
-Grove's word pick and sound sequence, Peaks' bridge and pattern lift, Words'
-letter sequence and sound path, Cove's pebbles and tide sequence, and Hollow's
-moon word. **Five staged rows remain, all the Falls rising-bridge family**, where
-the answer row is what raises each authored bridge piece; replacing it with
-free pads would remove the crossing. The honest total is **9 quiz-shaped
-learning stops of 47** (4 station memories + 5 staged Falls bridges).
+**29 of 33 station lessons are physical and 4 remain**, all demonstrated memory
+rows. **11 of 20 staged puzzles use a body verb; 15 are not answer rows**
+(11 body verbs, 3 page performances, 1 rhythm performance); the five Falls rising-bridge
+rows stay because their answer row raises the authored crossing. The honest
+total is **9 quiz-shaped learning stops of 53** (4 station memories + 5 staged
+Falls bridges).
+
+The packaged EXE now has a second route that leaves the Meadow, walks through
+the Grove and Peaks arches, earns both resident pages with real walking, mouse
+aim and E, saves, reloads from disk and proves neither page pays twice. It keeps
+the same JSON/TXT report convention as the first-five route.
 
 ### What you'll notice in this build
 
-- **Bramble Puff's corner:** a low bramble bed, moss mattress, tiny pillow,
-  three fireflies and a “SHHH… INSPECTING EYELIDS” board. Zap it to hear the
-  baked line, flip the board to “THE THOROUGH NAP” and leave a warm page.
-- **Snow Puff's corner:** a six-stone hearth, copper bowl, cups, scarf and a
-  “COLD OUTSIDE / WARM INSIDE” board. Zap it to light the brazier, start the
-  steam and confirm the diagnosis.
-- **Pattern Peaks:** the AB/AAB pattern rows now ask the child to carry the
-  next shape stone to the hollow; the pattern card stays above the question.
-- **Storysong Glade:** sound and rhyme rows are carry stones; C-A-T and D-O-G
-  are step circuits. The peaks shape pick and the remaining sound rows use the
-  same shared body verbs as the earlier zones.
-- **A clean line of nine:** every survivor is named and justified in
-  `docs/education-inventory.md`; there is no hidden quiz row.
+- **Lantern patterns:** three lantern stones wake in order; step moon, star,
+  moth and the lanterns answer.
+- **Wish counting:** four little wishes glow in the dark; carry the four stone
+  to the wish hollow.
+- **Moon words:** hear mmm-ooo-nnn, then step on the moon word.
+- **Lantern counting:** two lanterns and one more; carry the three stone.
+- **The Bell Choir:** step low, middle, high and a little door of moths opens.
+- **The Moth Word:** carry the moth stone to the glowing hollow.
+- **Two new finds:** a Wishing Starwell and a Moon Paper Boat, placed off the
+  main lantern walk; proximity only, as before.
+- **A new moon wonder:** the existing Moon Observatory now has one spoken line
+  for a child who reaches it.
 
-**Verification:** **39/39 suite scripts pass** (`character_beats` and
-`lesson_conversion` are new; `lesson_budget`, `moving_targets` are green), the
-parse gate is **148 scripts, 3 shaders, 0 broken**, a windowed loading-veil
-pass reports **both beat previews built once and 153 clips decoded**, and both packaged
-1920×1080 first-five routes on the stamped binary are **46/46 checks, 0
-failures, 0 soft locks, 0 input fallbacks**, at **0 frames over 22.2 ms**:
-132.67 / 134.40 fps mean, 7.54 / 7.44 ms mean, 14.58 / 14.38 ms worst. The
-stamped Windows build is `builds/2026-12-07_0256_11.16/` (196,516,848 bytes,
-SHA-256 `a212541d…5e1040cf`, `godot-alpha.11.16`). Evidence is in
-`docs/qa/11.16/`; stills are in `docs/screenshots/11.16-character/`.
+**Verification:** **40/40 suite scripts pass** (`hollow_chapter`, `character_beats`
+and `lesson_conversion` are new; `lesson_budget`, `moving_targets` are green),
+the parse gate is **150 scripts, 3 shaders, 0 broken**, the packaged 1920×1080
+Grove/Peaks route is **32/32 checks, 0 failures, 0 soft locks, 0 fallbacks**,
+and the packaged first-five gate is **46/46 checks, 0 failures, 0 soft locks, 0
+input fallbacks, 0 frames over 22.2 ms**: **144.8 fps mean, 6.91 ms mean, 10.00
+ms p95, 12.51 ms max**. The content route reports 119.1 fps mean with 20 load frames over 22.2 ms; it is content evidence, not the frame gate. The stamped
+Windows build is `builds/2026-12-07_0549_11.17-final/` (197,387,176 bytes,
+SHA-256 `8994a16c…e33d5bd`, `godot-alpha.11.17`). Evidence is
+in `docs/qa/11.17/`.
 **Automated evidence only; no human, child, controller or touch review.**
 
 #### Grove — Bramble Puff's quiet dell

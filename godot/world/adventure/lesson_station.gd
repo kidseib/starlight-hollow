@@ -1,6 +1,8 @@
 class_name LessonStation
 extends Node3D
 
+const HOLLOW_LANTERN := preload("res://assets/models/wishing_lantern.glb")
+
 signal narrated(line: Array)
 signal completed(lesson: LessonStation)
 signal page_turned(id: String, page: int)
@@ -225,6 +227,72 @@ func _build_physical() -> void:
 		_build_step_stones()
 	else:
 		_build_carry_stones()
+	_build_hollow_props()
+
+
+## The Hollow lessons promise lanterns, bells and a moth in their spoken lines.
+## The shared carry/step body built only generic stones, so the promise was not
+## visible. These are authored code props with no hitboxes: the body verb still
+## owns the interaction, while the thing the line names is in the world.
+func _build_hollow_props() -> void:
+	match str(definition.get("id", "")):
+		"hollow-lantern-pattern":
+			_hollow_lantern_row(3, Vector3(0, 1.28, -1.62), Color("#a9d8ff"))
+		"hollow-wish-count":
+			_hollow_lantern_row(4, Vector3(0, 1.10, 4.55), Color("#ffd98d"))
+		"hollow-lantern-count":
+			_hollow_lantern_row(3, Vector3(0, 1.16, 4.25), Color("#ffcf9d"))
+		"hollow-bell-sequence":
+			_hollow_bell_row()
+		"hollow-moth-word":
+			_hollow_moth()
+
+
+func _hollow_lantern_row(count: int, base: Vector3, color: Color) -> void:
+	var metal := Scenery.material(Color("#6c5a55"))
+	var glow := Scenery.material(color, 0.60)
+	for i in count:
+		var x := (float(i) - (count - 1) * 0.5) * 1.34
+		Scenery.column(self, 0.055, 1.06, base + Vector3(x, -0.62, 0), metal, 6)
+		var lantern := HOLLOW_LANTERN.instantiate() as Node3D
+		add_child(lantern)
+		lantern.position = base + Vector3(x, 0.10, 0)
+		lantern.scale = Vector3.ONE * 0.34
+		var paper := lantern.find_child("Paper", true, false) as MeshInstance3D
+		if paper != null:
+			paper.material_override = glow
+		Scenery.orb(self, 0.055, base + Vector3(x, -0.43, 0), glow)
+
+
+func _hollow_bell_row() -> void:
+	var metal := Scenery.material(Color("#d8b56a"), 0.32)
+	var dark := Scenery.material(Color("#4c3b32"))
+	for i in step_pads.size():
+		var pad := step_pads[i]
+		var at := pad.position + Vector3(0, 0.0, 0.62)
+		Scenery.column(self, 0.045, 0.94, at + Vector3(0, 0.47, 0), dark, 6)
+		var bell_mesh := CylinderMesh.new()
+		bell_mesh.top_radius = 0.10
+		bell_mesh.bottom_radius = 0.23
+		bell_mesh.height = 0.34
+		bell_mesh.radial_segments = 14
+		Scenery.place(self, bell_mesh, at + Vector3(0, 1.12, 0), metal)
+		var lip := TorusMesh.new()
+		lip.inner_radius = 0.19
+		lip.outer_radius = 0.235
+		Scenery.place(self, lip, at + Vector3(0, 0.955, 0), metal)
+
+
+func _hollow_moth() -> void:
+	var wing := Scenery.material(Color("#f6e6b8"), 0.42)
+	var body := Scenery.material(Color("#745862"))
+	var at := Vector3(0, 1.72, 1.55)
+	Scenery.orb(self, 0.055, at, body).scale = Vector3(0.7, 1.0, 1.6)
+	for side in [-1.0, 1.0]:
+		var panel := Scenery.orb(self, 0.20, at + Vector3(side * 0.17, 0.02, 0), wing)
+		panel.scale = Vector3(1.0, 0.08, 0.72)
+		panel.rotation.z = side * 0.28
+	Scenery.orb(self, 0.045, at + Vector3(0, 0.15, -0.45), Scenery.material(Color("#fff8cf"), 0.85))
 
 
 func _build_carry_stones() -> void:

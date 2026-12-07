@@ -292,6 +292,12 @@ func _ready() -> void:
 		var first_five := QaFirstFive.new()
 		first_five.name = "QaFirstFive"
 		add_child(first_five)
+	if "--qa-new-beats" in OS.get_cmdline_args():
+		# A second packaged route so the exported binary visits the Grove and
+		# Peaks character beats, not only the Meadow first five.
+		var new_beats = preload("res://world/qa_new_beats.gd").new()
+		new_beats.name = "QaNewBeats"
+		add_child(new_beats)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -7059,8 +7059,289 @@
           "needs": ""
         }
       ],
-      "stations": [],
+      "stations": [
+        {
+          "id": "hollow-lantern-pattern",
+          "subject": "Lantern patterns",
+          "study": "patterns",
+          "kind": "step",
+          "physical": "step",
+          "at": [
+            -28,
+            -1.009,
+            8
+          ],
+          "yaw": 1.848,
+          "sign": 10,
+          "pattern": [
+            168,
+            169,
+            35
+          ],
+          "choices": [
+            {
+              "key": "moon",
+              "glyph": 168
+            },
+            {
+              "key": "star",
+              "glyph": 169
+            },
+            {
+              "key": "moth",
+              "glyph": 35
+            }
+          ],
+          "answers": [
+            "moon",
+            "star",
+            "moth"
+          ],
+          "prompt": [
+            "hollow-prompt-lanterns",
+            "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order."
+          ],
+          "hint": [
+            "hollow-hint-lanterns",
+            "Moon first, then star, then moth. Watch the lanterns with me."
+          ]
+        },
+        {
+          "id": "hollow-wish-count",
+          "subject": "Wish counting",
+          "study": "numbers",
+          "kind": "carry",
+          "physical": "carry",
+          "at": [
+            28,
+            -1.158,
+            -8
+          ],
+          "yaw": -1.292,
+          "sign": 53,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "2",
+              "glyph": 53
+            },
+            {
+              "key": "3",
+              "glyph": 55
+            },
+            {
+              "key": "4",
+              "glyph": 56
+            }
+          ],
+          "answers": [
+            "4"
+          ],
+          "prompt": [
+            "hollow-prompt-count",
+            "Four little wishes are glowing in the dark. Carry the four stone to the wish hollow."
+          ],
+          "hint": [
+            "hollow-hint-count",
+            "Count them with me: one, two, three, four. Find the four stone."
+          ]
+        },
+        {
+          "id": "hollow-moon-word",
+          "subject": "Moon words",
+          "study": "words",
+          "kind": "step",
+          "physical": "step",
+          "at": [
+            -18,
+            -1.362,
+            28
+          ],
+          "yaw": 2.571,
+          "sign": 34,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "moon",
+              "glyph": 168
+            },
+            {
+              "key": "moth",
+              "glyph": 169
+            },
+            {
+              "key": "moss",
+              "glyph": 35
+            }
+          ],
+          "answers": [
+            "moon"
+          ],
+          "prompt": [
+            "hollow-prompt-moon-word",
+            "One word belongs to the moon. Step on the moon word."
+          ],
+          "hint": [
+            "hollow-hint-moon-word",
+            "Listen: mmm... ooo... nnn... moon. Step on moon."
+          ]
+        },
+        {
+          "id": "hollow-lantern-count",
+          "subject": "Lantern counting",
+          "study": "numbers",
+          "kind": "carry",
+          "physical": "carry",
+          "at": [
+            22,
+            0,
+            30
+          ],
+          "yaw": -2.508,
+          "sign": 53,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "2",
+              "glyph": 53
+            },
+            {
+              "key": "3",
+              "glyph": 55
+            },
+            {
+              "key": "4",
+              "glyph": 56
+            }
+          ],
+          "answers": [
+            "3"
+          ],
+          "prompt": [
+            "hollow-prompt-lantern-count",
+            "Two lanterns are shining. One more wakes up. How many lanterns now? Carry the three stone."
+          ],
+          "hint": [
+            "hollow-hint-lantern-count",
+            "Count with me: one, two... and one more makes three."
+          ]
+        }
+      ],
       "puzzles": [
+        {
+          "id": "hollow-bell-sequence",
+          "subject": "The Bell Choir",
+          "study": "patterns",
+          "kind": "step",
+          "physical": "step",
+          "mechanism": "sequence",
+          "at": [
+            4,
+            -1.308,
+            -25
+          ],
+          "yaw": 0,
+          "sign": 10,
+          "pattern": [
+            10,
+            11,
+            12
+          ],
+          "choices": [
+            {
+              "key": "low",
+              "glyph": 10,
+              "say": []
+            },
+            {
+              "key": "middle",
+              "glyph": 11,
+              "say": []
+            },
+            {
+              "key": "high",
+              "glyph": 12,
+              "say": []
+            }
+          ],
+          "answers": [
+            "low",
+            "middle",
+            "high"
+          ],
+          "prompt": [
+            "hollow-prompt-bells",
+            "Three bell stones are waiting in the dark. Step low, then middle, then high. The choir will answer."
+          ],
+          "hint": [
+            "hollow-hint-bells",
+            "Listen for the lowest bell first. Low, middle, high."
+          ],
+          "success": [
+            "hollow-success-bells",
+            "Low, middle, high! The three bell stones ring together, and the quiet hollow rings back."
+          ],
+          "wrong": [
+            "hollow-wrong-bells",
+            "That bell was not next. Start low, then middle, then high."
+          ],
+          "reward": 8,
+          "physical_steps": 1
+        },
+        {
+          "id": "hollow-moth-word",
+          "subject": "The Moth Word",
+          "study": "words",
+          "kind": "carry",
+          "physical": "carry",
+          "mechanism": "word",
+          "at": [
+            -10,
+            -0.44,
+            -10
+          ],
+          "yaw": 0,
+          "sign": 34,
+          "pattern": [],
+          "choices": [
+            {
+              "key": "moth",
+              "glyph": 169,
+              "say": []
+            },
+            {
+              "key": "moon",
+              "glyph": 168,
+              "say": []
+            },
+            {
+              "key": "moss",
+              "glyph": 35,
+              "say": []
+            }
+          ],
+          "answers": [
+            "moth"
+          ],
+          "prompt": [
+            "hollow-prompt-moth",
+            "A little moth has hidden a word in the dark. Carry the moth stone to the glowing hollow."
+          ],
+          "hint": [
+            "hollow-hint-moth",
+            "Mmm... oth. Moth! Find the moth stone and carry it here."
+          ],
+          "success": [
+            "hollow-success-moth",
+            "Moth! The word glows in the little hollow, and the dark feels a little softer."
+          ],
+          "wrong": [
+            "hollow-wrong-moth",
+            "That word is not moth. Listen again: mmm... oth... moth."
+          ],
+          "reward": 8,
+          "physical_steps": 1
+        },
         {
           "id": "hollow-moon",
           "subject": "The Moonword",
@@ -7118,6 +7399,40 @@
         }
       ],
       "secrets": [
+        {
+          "id": "hollow-starwell",
+          "at": [
+            -30,
+            -2.089,
+            24
+          ],
+          "color": 16765066,
+          "trophy": "starwell",
+          "name": "Wishing Starwell",
+          "reward": 12,
+          "found": [
+            "hollow-found-starwell",
+            "A Wishing Starwell! Every wish you dropped into the dark is still glowing down there."
+          ],
+          "gate": null
+        },
+        {
+          "id": "hollow-paper-boat",
+          "at": [
+            30,
+            -1.344,
+            22
+          ],
+          "color": 11071712,
+          "trophy": "boat",
+          "name": "Moon Paper Boat",
+          "reward": 12,
+          "found": [
+            "hollow-found-boat",
+            "A Moon Paper Boat! Someone folded it from a page of moonlight and set it sailing on the grass."
+          ],
+          "gate": null
+        },
         {
           "id": "hollow-lantern",
           "at": [
@@ -7181,7 +7496,11 @@
           0,
           22
         ],
-        "yaw": 0.0
+        "yaw": 0.0,
+        "wonder": [
+          "hollow-wonder-moon",
+          "The Moon Observatory has been waiting for someone who could see the quiet. It hums a little thank-you."
+        ]
       }
     }
   },

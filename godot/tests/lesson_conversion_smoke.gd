@@ -1,10 +1,11 @@
 extends SceneTree
 
-## 11.16 conversion proof. The 25 physical station rows and the nine converted
-## stage rows must really build body verbs, not just carry a label. The test
+## 11.17 conversion proof. The 29 physical station rows and the eleven stage
+## rows with a body verb must really build it, not just carry a label. The test
 ## walks a converted letter sequence, carries a converted shape to its hollow,
 ## and checks that the four memory rows and five Falls bridge rows deliberately
-## keep their answer rows.
+## keep their answer rows. Three page rows and one rhythm row are staged
+## performances, not answer rows, but they are not body verbs either.
 
 const GAME := preload("res://world/meadow.tscn")
 
@@ -34,6 +35,9 @@ func _run() -> void:
 	var physical_stations := 0
 	var quiz_puzzles := 0
 	var physical_puzzles := 0
+	var non_quiz_puzzles := 0
+	var page_puzzles := 0
+	var rhythm_puzzles := 0
 	var quiz_station_ids := []
 	var quiz_puzzle_ids := []
 	for zone: Dictionary in game.catalog.zones.values():
@@ -48,10 +52,18 @@ func _run() -> void:
 				quiz_puzzles += 1
 				quiz_puzzle_ids.append(str(spec.get("id", "")))
 			else:
+				non_quiz_puzzles += 1
+			if spec.has("physical"):
 				physical_puzzles += 1
-	_check(physical_stations == 25, "25 of 29 station lessons are physical (%d)" % physical_stations)
+			if str(spec.get("kind", "")) == "pages":
+				page_puzzles += 1
+			if str(spec.get("kind", "")) == "rhythm":
+				rhythm_puzzles += 1
+	_check(physical_stations == 29, "29 of 33 station lessons are physical (%d)" % physical_stations)
 	_check(quiz_stations == 4, "Only four station rows remain quiz-shaped (%d)" % quiz_stations)
-	_check(physical_puzzles == 13, "Thirteen staged mechanisms are physical (%d)" % physical_puzzles)
+	_check(physical_puzzles == 11, "Eleven staged mechanisms attach a body verb (%d)" % physical_puzzles)
+	_check(non_quiz_puzzles == 15, "Fifteen staged mechanisms are not answer rows (%d)" % non_quiz_puzzles)
+	_check(page_puzzles == 3 and rhythm_puzzles == 1, "The other four staged rows are three page and one rhythm performance (%d / %d)" % [page_puzzles, rhythm_puzzles])
 	_check(quiz_puzzles == 5, "Only five staged rows remain quiz-shaped (%d)" % quiz_puzzles)
 
 	# The four survivors are memory rows, not accidental pick rows.

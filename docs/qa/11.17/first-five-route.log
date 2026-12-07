@@ -1,0 +1,82 @@
+data root: C:\Users\error\AppData\Local\Temp\starlight-first-five-c7bb7d25
+launched pid 8568
+exit code: 0
+
+version          : godot-alpha.11.17
+adapter          : AMD Radeon Graphics (ATI Technologies Inc.)
+window           : 1920x1010 2
+route            : complete=True checks=46 failures=0 soft_locks=0
+cold open        : lines=opening-cold-open-ahem,opening-cold-open-sunbeams cues=snore,leaf
+lesson           : meadow-color solved=True practice=True replaySolved=True rewardUnchanged=True
+save/reload      : loaded=True reloadSolved=True
+frames           : 6484 over 46.0 s
+fps mean         : 144.8
+frame ms         : mean 6.91  median 6.94  p95 10.00  p99 11.67  max 12.51
+process/physics  : 9.20 / 3.52 ms mean
+draw calls       : mean 219 max 1,147
+performance      : pass=True
+
+checks:
+  PASS  The packaged EXE leaves the title through the real Play button
+  PASS  The cold open hands control to the explorer
+  PASS  The packaged cold open fires before control
+  PASS  The packaged cold open plays its two authored lines
+  PASS  The packaged tree snore and leaf cue fire
+  PASS  The explorer is active after the cold open
+  PASS  walk to the First Spark sapling
+  PASS  The sapling hint is earned by walking, not teleporting
+  PASS  The route frees the First Spark with a real zap
+  PASS  walk to Mossy's vines
+  PASS  Q switches to the Leafwhisk on the route
+  PASS  Holding the Leafwhisk frees Mossy Puff on the route
+  PASS  walk to Mossy Puff
+  PASS  The route wakes the first sunbeam
+  PASS  walk to the floating trail sunbeam
+  PASS  The route catches the floating sunbeam
+  PASS  walk under the golden bud
+  PASS  The route looks up and wakes the third sunbeam
+  PASS  Three sunbeams complete the opening on the route
+  PASS  The route carries all three sunbeams
+  PASS  walk to the first gate
+  PASS  The Grove arch is open at the end of the route
+  PASS  The Meadow color physical lesson is in the world
+  PASS  walk to the physical lesson
+  PASS  The physical lesson shows its spoken answer
+  PASS  walk to the answer stone
+  PASS  Walking to the answer stone picks up the spoken answer
+  PASS  carry the answer to the hollow
+  PASS  The physical lesson is solved on foot
+  PASS  The physical lesson writes its save flag
+  PASS  The solved board wears its gold replay ring
+  PASS  Zapping the gold-ringed sign starts practice
+  PASS  Practice re-arms the board and hides its ring
+  PASS  walk to the practice answer stone
+  PASS  Practice accepts the answer on foot
+  PASS  carry the practice answer to the hollow
+  PASS  The replay round is solved on foot
+  PASS  The replay ring returns after practice
+  PASS  Practice pays no second page or star
+  PASS  The replay round is counted as practice, not a first solve
+  PASS  The physical lesson survives a disk reload
+  PASS  The First Spark survives the same disk reload
+  PASS  The save reload rebuilds Sunbeam Meadow
+  PASS  The explorer still has control after the reload
+  PASS  The reloaded board is still solved and still offers its replay ring
+  PASS  The route reached the lesson with injected mouse and W input, with no fallback path
+
+worst frames:
+   12.801 s    12.51 ms  process   9.41  physics   2.58  draws 255.0  mossy_vines  voice:creature-intro-44a7651a.ogg | save: | caption:This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch 
+   40.130 s    11.67 ms  process  11.96  physics   1.68  draws 849.0  second_pass_bud  save:
+   40.143 s    11.67 ms  process  11.96  physics   1.68  draws 849.0  second_pass_bud  save:
+   40.155 s    11.67 ms  process  11.96  physics   1.68  draws 843.0  second_pass_bud  
+   40.166 s    11.67 ms  process  11.96  physics   1.68  draws 840.0  second_pass_bud  
+   40.177 s    11.67 ms  process  11.96  physics   1.68  draws 836.0  second_pass_bud  
+   40.190 s    11.67 ms  process  11.96  physics   1.68  draws 836.0  second_pass_bud  
+   40.202 s    11.67 ms  process  11.96  physics   1.68  draws 829.0  second_pass_bud  
+   40.213 s    11.67 ms  process  11.96  physics   1.68  draws 824.0  second_pass_bud  
+   40.225 s    11.67 ms  process  11.96  physics   1.68  draws 824.0  second_pass_bud  
+   40.237 s    11.67 ms  process  11.96  physics   1.68  draws 818.0  second_pass_bud  
+   40.248 s    11.67 ms  process  11.96  physics   1.68  draws 811.0  second_pass_bud  
+
+report copied to build/qa/windows/first-five-1920x1080.json
+summary copied to build/qa/windows/first-five-1920x1080.txt
