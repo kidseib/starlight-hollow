@@ -1,4 +1,4 @@
-# Education inventory — 10.9 Learning by Doing
+# Education inventory — 11.15 Learning by Doing
 
 Every learning stop is classified by the action it asks for. **Kind** is the
 shipped `kind` field; **verb** is what the child actually does in the world.
@@ -6,8 +6,8 @@ A stop is only "physical" when the answer is an action, not a row of cards.
 
 The gate for this file is `godot/tests/lesson_budget_smoke.gd`: it reads the
 shipped content, counts the quiz-shaped stations and staged puzzles, and fails
-if Meadow or Grove keeps a quiz row or if the counts rise above the 10.9 budget
-(22 station quiz lessons, 14 staged `pick`/`sequence` puzzles).
+if Meadow or Grove keeps a quiz row or if the counts rise above the current
+budget (12 station quiz lessons, 14 staged `pick`/`sequence` puzzles).
 
 ## Station lessons (29)
 
@@ -20,11 +20,11 @@ if Meadow or Grove keeps a quiz row or if the counts rise above the 10.9 budget
 | Grove | `grove-sun` | step | spelling | **Step S, then U, then N** on three letter stones | 6 |
 | Grove | `grove-m` | carry | letter sounds | **Carry the M stone** to the hollow | 6 |
 | Grove | `grove-cat` | carry | listening | **Carry the T stone** to the hollow | 6 |
-| Falls | `falls-count` | pick | numbers | Proposed: crank the counting wheel to the spoken number | 6 |
-| Falls | `falls-add` | pick | numbers | Proposed: pour two spout streams into one bucket and count | 6 |
-| Falls | `falls-more` | pick | numbers | Proposed: stack crates until the spoken number is higher | 6 |
-| Falls | `falls-order` | sequence | numbers | Proposed: fit four numbered paddles into the wheel in order | 6 |
-| Falls | `falls-sub` | pick | numbers | Proposed: let the sluice carry N logs away | 6 |
+| Falls | `falls-count` | carry | numbers | **Carry the five-berry stone** to the counting hollow (4, 6, 5 loose stones) | 6 |
+| Falls | `falls-add` | carry | numbers | **Carry the five-berry stone** after counting two and three | 6 |
+| Falls | `falls-more` | carry | numbers | **Carry the seven-berry stone**, the larger of two groups | 6 |
+| Falls | `falls-order` | step | numbers | **Step 1, 2, 3, 4** on four numbered pads | 6 |
+| Falls | `falls-sub` | carry | numbers | **Carry the three-berry stone** left after five take away two | 6 |
 | Peaks | `peaks-ab` | pattern | patterns | Proposed: step the song-stones in the AB pattern | 6 |
 | Peaks | `peaks-aab` | pattern | patterns | Proposed: step the song-stones in the AAB pattern | 6 |
 | Peaks | `peaks-memory3` | memory | memory | Proposed: follow the three-stone song after it plays | 6 |
@@ -36,15 +36,17 @@ if Meadow or Grove keeps a quiz row or if the counts rise above the 10.9 budget
 | Words | `words-clap` | pick | words | Proposed: clap or stomp the syllable count | 6 |
 | Words | `words-animals` | memory | memory | Proposed: lure the animal puppets in the heard order | 6 |
 | Words | `words-dog` | sequence | words | Proposed: build D-O-G with tiles on the stage | 6 |
-| Cove | `cove-count` | pick | numbers | Proposed: fill a bucket with five shells | 6 |
-| Cove | `cove-add` | pick | numbers | Proposed: pour two rock pools together and count | 6 |
-| Cove | `cove-take` | pick | numbers | Proposed: release N shells back to the tide | 6 |
-| Cove | `cove-match` | pick | numbers | Proposed: sort the matching shell pairs | 6 |
-| Cove | `cove-more` | pick | numbers | Proposed: weigh two shell sacks on the tide scale | 6 |
-| Cove | `cove-memory` | memory | memory | Proposed: step the shell trail in the tide's order | 6 |
+| Cove | `cove-count` | carry | numbers | **Carry the five-shell stone** to the tide hollow (4, 5, 6 loose stones) | 6 |
+| Cove | `cove-add` | carry | numbers | **Carry the five-shell stone** after counting two and three | 6 |
+| Cove | `cove-take` | carry | numbers | **Carry the three-apple stone** left after five take away two | 6 |
+| Cove | `cove-match` | carry | numbers | **Carry the five-fish stone** matching the numeral on the sign | 6 |
+| Cove | `cove-more` | carry | numbers | **Carry the seven-crab stone**, the larger group | 6 |
+| Cove | `cove-memory` | memory | memory | **Kept as a row:** the sea friends must light up in a demonstrated order; the existing carry/step verbs would turn recall into an undemonstrated sequence. This is the one justified row in the two lifted zones | 6 |
 
-**Counts after 10.9:** 29 stations, 22 quiz-shaped, 7 physical. Before 10.9 all
-29 were quiz-shaped (19 `pick`, 4 `sequence`, 2 `pattern`, 4 `memory`).
+**Counts after 11.15:** 29 stations, 12 quiz-shaped, 17 physical. The 10.9
+slice left 22 quiz / 7 physical; the 11.15 Falls and Cove slice converted ten.
+Before 10.9 all 29 were quiz-shaped (19 `pick`, 4 `sequence`, 2 `pattern`,
+4 `memory`).
 
 ## Staged puzzles (18)
 
@@ -87,10 +89,31 @@ physical and are not counted against the row budget.
 - A wrong move never loses progress: the stone returns, the hint is spoken, and
   the lesson waits.
 
+## 11.15 slice (done)
+
+- Falls: all five stations converted — four carry-and-place, one ordered step
+  circuit. The wheel/sluice vocabulary is present in the surrounding zone; the
+  lesson itself reuses the shared carry/step bodies rather than adding a fourth
+  lesson implementation.
+- Cove: five of six converted — four carry-and-place and one ordered step
+  circuit. `cove-memory` stays a row because its objective is remembering a
+  demonstrated sequence, not decoding a static question.
+- Every converted station keeps its original id, sign, choices, answer, spoken
+  prompt and hint, reward, and completion signal.
+- The budget gate now enforces 12 quiz stations and 17 physical stations.
+- Each lifted zone has one post-star return reason, not a new system: the Falls
+test flight (`falls-test-flight`) and the Cove review stand
+(`cove-review-stand`). Each is built only when the zone's star was already in
+the save at island load, moves Wick or Admiral Pinch to the new prop, and pays
+exactly one Story page on the first zap; a repeat zap retells without paying.
+- The hero mill wheel and lighthouse were already authored in 11.3. These are
+the second authored landmark/character anchors in each zone, so the landmark
+count is not inflated by replacing the same hero prop twice.
+
 ## Next slice
 
-1. Falls: `falls-count`, `falls-order`, `falls-sub` with the counting wheel and
-   sluice that already exist.
-2. Peaks: `peaks-ab`, `peaks-aab`, `peaks-memory3` with the existing song-stones.
+1. Peaks: `peaks-ab`, `peaks-aab`, `peaks-memory3` with the existing song-stones.
+2. Words: `words-sound`, `words-rhyme`, `words-clap` with the existing story
+   stage and sound props.
 3. Lower `STATION_QUIZ_BUDGET` and `PUZZLE_QUIZ_BUDGET` in
    `lesson_budget_smoke.gd` in the same commit as the conversion, never before.

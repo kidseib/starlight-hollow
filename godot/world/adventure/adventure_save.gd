@@ -18,11 +18,15 @@ const STORY_PAGE_HONEY_NEST := "honey-nest"
 const STORY_PAGE_WICK_BENCH := "wick-bench"
 const STORY_PAGE_GROVE_MOSSY := "grove-story-mossy"
 const STORY_PAGE_GROVE_STARRY := "grove-story-starry"
+const STORY_PAGE_FALLS_FLIGHT := "falls-test-flight"
+const STORY_PAGE_COVE_REVIEW := "cove-review-stand"
 const STORY_PAGE_IDS := {
 	STORY_PAGE_HONEY_NEST: true,
 	STORY_PAGE_WICK_BENCH: true,
 	STORY_PAGE_GROVE_MOSSY: true,
 	STORY_PAGE_GROVE_STARRY: true,
+	STORY_PAGE_FALLS_FLIGHT: true,
+	STORY_PAGE_COVE_REVIEW: true,
 }
 var zone := "meadow"
 var bundles := {"petal": 0, "dust": 0, "mote": 0}

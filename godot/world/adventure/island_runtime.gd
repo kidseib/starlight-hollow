@@ -59,6 +59,7 @@ var landmark_water: Node3D
 var landmark_target: ZapTarget
 var landmark_rotor: Node3D
 var landmark_parts: LandmarkArtBuilder.Parts
+var keepsake: IslandKeepsake
 var storybook_leaves: Array[Node3D] = []
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -164,6 +165,7 @@ func _ready() -> void:
 	_add_inventor()
 	_add_oddities()
 	_add_beachcomber()
+	_add_keepsake()
 	_add_friends()
 	_add_page_story()
 	# Each Cove friend is one animated root: it hops and turns as a whole, but its
@@ -509,6 +511,64 @@ func _add_beachcomber() -> void:
 			if is_instance_valid(beachcomber):
 				beachcomber.witness(kind, where)
 		)
+
+
+## One post-star return reason per lifted zone. The prop is built only when the
+## star was already in the save at island load, so earning the star during this
+## visit does not immediately pay the return beat. Zapping the authored prop
+## earns one Story page; that page is the concrete reason to come back.
+func _add_keepsake() -> void:
+	if id != "falls" and id != "cove":
+		return
+	if not checkpoint.stars.has(id):
+		return
+	var spec: Dictionary = IslandKeepsake.PAGES
+	if not spec.has(id):
+		return
+	# Falls puts the test flight on the quiet bench side, not in front of the
+	# boiler and its busy glass gauge. Cove keeps the stand beside the lighthouse.
+	var offset := Vector3(-9.4, 0, 8.2) if id == "falls" else Vector3(-7.2, 0, 4.6)
+	var at := (landmark.position if is_instance_valid(landmark) else AdventureContent.vec(definition.center)) + offset
+	at.y = _ground_at(at.x, at.z)
+	keepsake = IslandKeepsake.new()
+	keepsake.name = "PostStarKeepsake"
+	keepsake.position = at
+	var middle := AdventureContent.vec(definition.center)
+	# The authored models face local -Z; the path is on the centre side, so add
+	# a half turn rather than presenting the back of the booth to the child.
+	keepsake.rotation.y = atan2(middle.x - at.x, middle.z - at.z) + PI
+	keepsake.setup(id, checkpoint.story_pages.has(str(spec[id])))
+	add_child(keepsake)
+	# On a return visit the resident has moved to the new post-star prop. That
+	# makes the character beat spatial and discoverable rather than a line that
+	# plays from an old bench on the far side of the island.
+	if is_instance_valid(inventor):
+		_place_resident_at_keepsake(inventor, keepsake, Vector3(-3.0, 0, 0.6))
+	if is_instance_valid(beachcomber):
+		_place_resident_at_keepsake(beachcomber, keepsake, Vector3(3.0, 0, 0.8))
+	keepsake.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+	keepsake.earned.connect(_on_keepsake_earned)
+
+
+func _place_resident_at_keepsake(resident: Node3D, stand: Node3D, local_offset: Vector3) -> void:
+	var at := stand.to_global(local_offset)
+	at.y = _ground_at(at.x, at.z)
+	resident.position = at
+	resident.rotation.y = atan2(stand.global_position.x - at.x, stand.global_position.z - at.z)
+
+
+func _on_keepsake_earned(page_id: String) -> void:
+	if page_id.is_empty():
+		return
+	checkpoint.story_pages[page_id] = true
+	checkpoint.story[page_id] = true
+	checkpoint.write()
+	if is_instance_valid(inventor):
+		inventor.react(4.2)
+	if is_instance_valid(beachcomber):
+		beachcomber.speak()
+	if is_instance_valid(honey):
+		honey.perform("curious", 2.8)
 
 
 func _add_watchers() -> void:

@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **Tallybrook Falls and Pebblecount Cove now teach by carrying and stepping, not tapping a row of cards.** Ten existing stations were converted to the shared physical bodies: Falls counting, addition, more and subtraction are carry-and-place; Falls number order is four step pads; Cove counting, addition, take-away, matching and more are carry-and-place. The teaching content, spoken prompts, signs, rewards, ids and saves are unchanged, and the total is now 12 quiz-shaped / 17 physical stations. `cove-memory` stays a row because its objective is remembering a demonstrated sequence. Each zone also has a post-star return beat: Wick's test flight and Admiral Pinch's review stand appear only on a later visit, move the resident there, and pay one Story page. Before/after stills and the QA logs are in `docs/screenshots/11.15-zone-lift/` and `docs/qa/11.15-zone-lift/`. Automated evidence only.
+
 - **The first cold launch no longer hitches on the opening marker or the Grove trail.** A true cold launch (Godot shader cache and AMD OpenGL driver cache cleared) used to compile the opening marker on its first close view and the Grove trail on the frame it appeared, producing 129–150 ms frames. Those views, plus Honey's nest and the shape signpost, are now drawn under the existing loading veil. Three stored cold runs on the final build report 46/46 checks, 0 failures, **0 frames over 22.2 ms**, max 13.12–15.14 ms; the 17 s beat measured 13.12 ms. Gameplay and visuals are unchanged. Automated evidence only; no human or controller review.
 
 - **The four first-use story beats no longer hitch.** The golden bud's burst,

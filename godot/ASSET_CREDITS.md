@@ -142,6 +142,23 @@ build without opening the source tree.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
   captured from the project itself and may be redistributed with the release.
 
+### Alpha 11.15 — Falls test flight and Cove review stand
+
+- `assets/models/falls-test-flight.glb` is the authored post-star test-flight
+gantry for Tallybrook Falls, built with Blender 4.5.3 from
+`tools/blender/build_zone_keepsakes.py`. It contains 24 MeshInstance3D nodes
+(554 triangles) and is **78,680 bytes**; SHA-256
+`f9e6af339f46616fc7f21e974c29e1f2ebb97075ad376c2fc0e6aa3ab32fce5c`.
+- `assets/models/cove-review-stand.glb` is the authored post-star review booth
+for Pebblecount Cove, built with the same Blender 4.5.3 source script. It
+contains 35 MeshInstance3D nodes (1,346 triangles) and is **170,268 bytes**;
+SHA-256 `751a61b3f32d2fe6e1cb56ebd5a8d7284edc22a4e93c938c7874b0a8471e7a09`.
+- Both are original project-generated low-poly artwork, using the existing flat
+pastel palette. They may be redistributed with the release. No third-party
+mesh, texture or reference image is included. The reproducible source is
+`tools/blender/build_zone_keepsakes.py` (10,263 bytes; SHA-256
+`ca1b5ade0582b863158dbad8a3fd2ab3add4c2829993b053cebb990ece6e588b`).
+
 ## Reporting a credit problem
 
 Open an issue at <https://github.com/kidseib/starlight-hollow/issues> with the

@@ -20,6 +20,7 @@ TESTS=(
   "collision||tests/collision_smoke.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
+  "zone_lift||tests/zone_lift_smoke.gd"
   "facing||tests/facing_smoke.gd"
   "art_style||tests/art_style_smoke.gd"
   "island_hours||tests/island_hours_smoke.gd"

@@ -1874,7 +1874,8 @@
           "id": "falls-count",
           "subject": "Counting",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -17,
             0.41152329769578294,
@@ -1913,7 +1914,8 @@
           "id": "falls-add",
           "subject": "Adding",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             16,
             0.1986241105723807,
@@ -1952,7 +1954,8 @@
           "id": "falls-more",
           "subject": "Comparing",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -2,
             0.17912943561529127,
@@ -1987,7 +1990,8 @@
           "id": "falls-order",
           "subject": "Number order",
           "study": "numbers",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "at": [
             22,
             0.5130120397636773,
@@ -2033,7 +2037,8 @@
           "id": "falls-sub",
           "subject": "Taking away",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -22,
             -0.1510949043558644,
@@ -6366,7 +6371,8 @@
           "id": "cove-count",
           "subject": "Counting",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -17,
             0.8609584753472657,
@@ -6405,7 +6411,8 @@
           "id": "cove-add",
           "subject": "Adding",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             16,
             0.9210829687480903,
@@ -6444,7 +6451,8 @@
           "id": "cove-take",
           "subject": "Taking away",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -2,
             0.47507697211743616,
@@ -6483,7 +6491,8 @@
           "id": "cove-match",
           "subject": "Numbers and groups",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             22,
             0.7495368379493222,
@@ -6522,7 +6531,8 @@
           "id": "cove-more",
           "subject": "Comparing",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -22,
             0.8520536335206631,

@@ -25,6 +25,17 @@ user-level Claude Code installation; these copies are vendored into the project
 so the skill text, scripts and references travel with the repository. The
 upstream install commands are recorded in `.claude/skills/README.md`.
 
+## 11.15 authored return props
+
+The Falls test flight (`godot/assets/models/falls-test-flight.glb`, 24 meshes /
+554 triangles / 78,680 bytes, SHA-256 `f9e6af33…b32fce5c`) and the Cove review
+stand (`godot/assets/models/cove-review-stand.glb`, 35 meshes / 1,346 triangles /
+170,268 bytes, SHA-256 `751a61b3…471e7a09`) are original project work made in
+Blender 4.5.3 from `tools/blender/build_zone_keepsakes.py` (SHA-256
+`ca1b5ade…ece6e588b`). They are released with the game; no third-party mesh,
+texture or reference image is included. Full runtime credit entries are in
+`godot/ASSET_CREDITS.md`.
+
 ## Runtime assets
 
 See `godot/ASSET_CREDITS.md` for the Quaternius packs, fonts, Kokoro voice

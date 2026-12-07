@@ -51,6 +51,80 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | A dusk island behind a sleeping arch: a moonpetal pond, a lantern walk, moths, two hidden prizes and a moonword gate |
 
+## Build 11.15 — Learning by doing in Tallybrook Falls and Pebblecount Cove
+
+This build lifts the two weakest whole areas instead of adding another island.
+Ten answer-row stations in Tallybrook Falls and Pebblecount Cove now use the
+same physical verbs as the Meadow and Grove: carry a loose stone to its hollow
+or step the numbered pads in order. The teaching content, spoken prompt, sign,
+reward and save id are unchanged. **The total is now 12 quiz-shaped stations
+and 17 physical stations**; the one remaining row in these zones is
+`cove-memory`, because its objective is remembering a demonstrated sequence,
+and carrying stones would remove the demonstration.
+
+Each zone also earns a reason to return after its star. A test-flight gantry
+appears in the Falls and a review booth in the Cove; Wick and Admiral Pinch move
+there for the return visit, and one zap plays their staged character moment and
+earns one Story page. The hero mill wheel and lighthouse were already authored
+in 11.3, so these are the second authored landmark/character anchors, not a
+second replacement of the same landmark.
+
+### What you'll notice in this build
+
+- **Tallybrook Falls:** the three-card counting, addition, more and subtraction
+  rows are now loose berry stones around a hollow; number order is four step
+  pads. Wick has moved from the bench to his test flight on a return visit.
+- **Pebblecount Cove:** counting, addition, take-away, matching and more are
+  now shell, apple and fish stones at a tide hollow. The Admiral reviews the new
+  stand on a return visit.
+- **A visible post-star change:** the new prop is gated on the star already
+  being in the save when the island loads, so it cannot pop in during the visit
+  that earned the star. Leaving and returning is the point.
+- **Nothing new to learn:** the same objectives, voice lines, rewards, ids and
+  accessibility alternatives remain.
+
+#### Falls — row to loose stones
+
+| Before | After |
+| --- | --- |
+| <img src="docs/screenshots/11.15-zone-lift/falls-row-before.png" width="470" alt="Three answer cards at the Falls counting station"> | <img src="docs/screenshots/11.15-zone-lift/falls-row-after.png" width="470" alt="Three loose stones around the Falls counting hollow"> |
+
+#### Cove — row to loose stones
+
+| Before | After |
+| --- | --- |
+| <img src="docs/screenshots/11.15-zone-lift/cove-row-before.png" width="470" alt="Three answer cards at the Cove counting station"> | <img src="docs/screenshots/11.15-zone-lift/cove-row-after.png" width="470" alt="Three loose stones around the Cove counting hollow"> |
+
+#### Falls — bench to return character beat
+
+| Before: empty bench | After: Wick at the test flight |
+| --- | --- |
+| <img src="docs/screenshots/11.15-zone-lift/falls-character-before.png" width="470" alt="Wick's empty bench before the return beat"> | <img src="docs/screenshots/11.15-zone-lift/falls-keepsake-after.png" width="470" alt="Wick beside the authored test-flight gantry"> |
+
+#### Cove — bucket to return character beat
+
+| Before: Admiral by the bucket | After: the review stand |
+| --- | --- |
+| <img src="docs/screenshots/11.15-zone-lift/cove-character-before.png" width="470" alt="Admiral Pinch by his bucket before the return beat"> | <img src="docs/screenshots/11.15-zone-lift/cove-keepsake-after.png" width="470" alt="Admiral Pinch beside the authored review stand"> |
+
+#### Hero landmarks, unchanged
+
+| Falls before | Falls after | Cove before | Cove after |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/11.15-zone-lift/falls-landmark-before.png" width="230" alt="Falls mill wheel before"> | <img src="docs/screenshots/11.15-zone-lift/falls-landmark-after.png" width="230" alt="Falls mill wheel after"> | <img src="docs/screenshots/11.15-zone-lift/cove-landmark-before.png" width="230" alt="Cove lighthouse before"> | <img src="docs/screenshots/11.15-zone-lift/cove-landmark-after.png" width="230" alt="Cove lighthouse after"> |
+
+**Verification for this pass:** the full headless suite is **36 scripts / 36
+PASS / exit 0**; the parse gate is **142 scripts, 3 shaders, 0 broken**. The
+stamped Windows build is `builds/2026-12-07_0700_11.15/` (195,943,000 bytes,
+SHA-256 `7e8572ed…8408e32`, `godot-alpha.11.15`). The packaged 1920×1080
+46-check route passed three times. Runs 2 and 3 are clean across the frame
+budget: **0 frames over 22.2 ms**, mean **116.5 / 126.1 fps**, p95 **13.33 /
+12.12 ms**, worst **17.26 / 15.34 ms**. The first run also passed 46/46 but
+contains one **non-repeating 139.6 ms first-control outlier** (two frames over
+budget); all three runs are stored, not hidden. This
+is automated evidence only: no human, child, controller or touch review. Logs
+and both route JSONs are in `docs/qa/11.15-zone-lift/`.
+
 ## Learning without a quiz show
 
 | Subject | How it appears |
