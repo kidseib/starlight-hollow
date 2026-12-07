@@ -428,22 +428,10 @@ func _warm_hidden_views() -> void:
 	# in "Look up • zap the golden bud", the `✓` solve badge) rasterized its
 	# first atlas entry on the beat and stalled the packaged frame. Draw every
 	# authored character at those sizes now, under the veil.
-	var title_was: String = hud.adventure_title
-	var goal_was: String = hud.adventure_goal
-	var prompt_was: String = hud.prompt_text
-	var complete_was: bool = hud.complete
-	hud.adventure_title = warm_text
-	hud.adventure_goal = warm_text
-	hud.prompt_text = warm_text
-	hud.complete = true
-	hud.queue_redraw()
+	hud.warm_glyphs(warm_text)
 	for glyph_pass in 2:
 		await get_tree().process_frame
-	hud.adventure_title = title_was
-	hud.adventure_goal = goal_was
-	hud.prompt_text = prompt_was
-	hud.complete = complete_was
-	hud.queue_redraw()
+	hud.warm_glyphs("")
 	for size in [22, 26]:
 		hud.caption.add_theme_font_size_override("font_size", size)
 		hud.caption_card.visible = true
@@ -699,6 +687,7 @@ func _opening_complete() -> void:
 			island.honey.cheer(1.8)
 	if not is_instance_valid(gate_bloom):
 		_build_gate_bloom()
+	gate_bloom.visible = true
 	gate_bloom.global_position = Vector3(0, 5.5, 4)
 	gate_bloom.restart()
 	gate_bloom.emitting = true
@@ -817,6 +806,7 @@ func warm_effects(at: Node3D) -> void:
 		await get_tree().process_frame
 	if is_instance_valid(gate_bloom):
 		gate_bloom.emitting = false
+		gate_bloom.visible = false
 	if is_instance_valid(opening):
 		opening.warm_stop()
 	if is_instance_valid(island):

@@ -30,6 +30,9 @@ var practice_step := -1
 var opening_count := 0
 var opening_total := 0
 var prompt_text := ""
+## Preview text drawn for one covered warmup frame so every glyph the task
+## card, goal, prompt and solve badge need is rasterized at the real sizes.
+var glyph_warm_text := ""
 var options_button: Button
 var grownups_button: Button
 var options: PanelContainer
@@ -336,6 +339,11 @@ func _draw() -> void:
 		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
 	elif complete:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
+	if not glyph_warm_text.is_empty():
+		# Drawn under the warmup veil at the sizes the HUD really uses.
+		var warm_font := get_theme_default_font()
+		for warm_size in [16, 17, 19, 20, 26]:
+			draw_string(warm_font, Vector2(24, 140 + warm_size), glyph_warm_text, HORIZONTAL_ALIGNMENT_LEFT, -1, warm_size, Color.WHITE)
 	if not prompt_text.is_empty() and caption_time <= 0.0:
 		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, Color("#ffe0a3"))
 	if explorer.touch_mode:
@@ -396,6 +404,11 @@ func _label(value: String, font_size: int, color: Color) -> Label:
 	result.add_theme_color_override("font_color", color)
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return result
+
+
+func warm_glyphs(text: String) -> void:
+	glyph_warm_text = text
+	queue_redraw()
 
 
 func set_adventure(area: String, goal: String, starberries: int, collected_sparkles: int) -> void:

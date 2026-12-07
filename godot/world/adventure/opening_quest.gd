@@ -441,6 +441,7 @@ func _build_burst() -> void:
 func warm_visuals(at: Vector3) -> void:
 	if not is_instance_valid(burst):
 		return
+	burst.visible = true
 	burst.global_position = at
 	burst.restart()
 	burst.emitting = true
@@ -449,11 +450,13 @@ func warm_visuals(at: Vector3) -> void:
 func warm_stop() -> void:
 	if is_instance_valid(burst):
 		burst.emitting = false
+		burst.visible = false
 
 
 func _burst(at: Vector3) -> void:
 	if not is_instance_valid(burst):
 		_build_burst()
+	burst.visible = true
 	burst.global_position = at
 	burst.restart()
 	burst.emitting = true

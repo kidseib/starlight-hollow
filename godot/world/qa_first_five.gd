@@ -678,7 +678,7 @@ func _finish() -> void:
 		var ms := frames[i] * 1000.0
 		stage_max[key] = maxf(float(stage_max.get(key, 0.0)), ms)
 	var beat_max := 0.0
-	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring"]:
+	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring"]:
 		beat_max = maxf(beat_max, float(stage_max.get(beat, 0.0)))
 	var beat_gate_pass := beat_max <= 22.2
 	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= 3 and beat_gate_pass
@@ -756,7 +756,7 @@ func _finish() -> void:
 		file.close()
 	print("FIRST_FIVE: %s" % JSON.stringify(report))
 	print("FIRST_FIVE: report written to %s" % path)
-	get_tree().quit(0 if route_complete and failures == 0 and soft_locks == 0 else 1)
+	get_tree().quit(0 if route_complete and failures == 0 and soft_locks == 0 and performance_pass else 1)
 
 
 func _stage_at(at: float) -> String:

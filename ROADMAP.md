@@ -76,14 +76,13 @@ mean, p95 10.88–10.96 ms, worst 13.33 / 15.34 / 14.69 ms**; **7 / 44 / 21 fram
 over 12 ms (0.1–0.8%), 0 / 1 / 0 over 15 ms, none over the 22.2 ms budget**.
 No spike ships. The slowest frames repeat in the first-sunbeam window
 (12.8–15.5 s) and at the sampling boundary but stay 7–9 ms under budget; the
-gate now fails above three over-budget frames. **Closed at `godot-alpha.11.5`:** the audit's 136.69 ms golden-bud repro on
-11.4 forced two more fixes (stop warmup one-shots before the veil; warm the HUD
-glyphs at their real 16/17/19/20 px draw sizes) and a **per-stage beat gate**.
-Four clean packaged runs put every beat under budget: golden bud **14.93 ms**
-worst, arch **11.43**, lesson arrival **11.55**, lesson solve **9.72**, replay
-ring **11.48**; a loaded-host run that hit 79.66 ms with 80 ms of process time
-was **rejected by the gate**, not excused. Remaining: the 14–17 ms second-pass
-and startup draw cost. The worst-frame gate is now mean ≥75 fps, p95 ≤22.2 ms and at most three over-budget frames.
+gate now fails above three over-budget frames. **Closed at `godot-alpha.11.6`:** the audit's 136.69 ms golden-bud repro on
+11.4 forced the warmup one-shot stop, a HUD-owned glyph warm at real draw
+sizes, and a **seven-stage beat gate**. Four clean packaged runs put every beat
+under budget: golden bud **14.67 ms** worst, second-pass ring **13.90**, arch
+**12.05**, lesson arrival **10.10**, lesson solve **12.01**, practice carry
+**12.51**; a loaded-host 79.66 ms run was **rejected by the gate**, not excused.
+Remaining: the 14–17 ms second-pass and startup draw cost. The worst-frame gate is now mean ≥75 fps, p95 ≤22.2 ms and at most three over-budget frames.
 
 **Packaged first-five checkpoint (6 Dec 2026, `e010c53`; no new tag).** The
 stamped Windows build is `builds/2026-12-06_2025_e010c53/StarlightHollow.exe`

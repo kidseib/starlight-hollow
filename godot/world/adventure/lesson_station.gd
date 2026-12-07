@@ -512,6 +512,7 @@ func _build_answer_sparkle() -> void:
 func warm_visuals(at: Vector3) -> void:
 	if not is_instance_valid(answer_sparkle):
 		return
+	answer_sparkle.visible = true
 	answer_sparkle.global_position = at
 	answer_sparkle.restart()
 	answer_sparkle.emitting = true
@@ -520,6 +521,7 @@ func warm_visuals(at: Vector3) -> void:
 func warm_stop() -> void:
 	if is_instance_valid(answer_sparkle):
 		answer_sparkle.emitting = false
+		answer_sparkle.visible = false
 
 
 func _settle_on_ground() -> void:
@@ -682,6 +684,7 @@ func _reshuffle_choices() -> void:
 func _answer_sparkle(at: Node3D) -> void:
 	if not is_instance_valid(answer_sparkle):
 		_build_answer_sparkle()
+	answer_sparkle.visible = true
 	answer_sparkle.global_position = at.global_position + Vector3.UP * 0.35
 	answer_sparkle.restart()
 	answer_sparkle.emitting = true

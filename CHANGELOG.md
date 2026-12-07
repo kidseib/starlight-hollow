@@ -21,12 +21,13 @@ warmup now stops every one-shot before the veil lifts and draws every HUD
 glyph at its real size, and it warms the up-look at the bud from eye height.
 Gameplay, copy and visuals are unchanged. Four packaged runs of the first-five
 route (each also walking back over the bud and replaying the ring) report
-46/46 checks, 0 failures, 0 teleports, 0 fallbacks, 130–132 fps mean, p95
-11.4–12.1 ms and **0 frames over 22.2 ms**; the worst beat-stage frame at the
-golden bud is 14.9 ms, arch 11.4 ms, lesson arrival 11.6 ms and lesson solve
-9.7 ms. A new per-beat gate fails any run where one of those stages crosses
-22.2 ms, and it rejected one loaded-host run that stalled for 80 ms of process
-time on a 131-draw view. Full headless suite: 34 scripts, no failing script.
+46/46 checks, 0 failures, 0 teleports, 0 fallbacks, 130.4–131.9 fps mean, p95
+11.67 ms in all four and **0 frames over 22.2 ms**; the worst gated beat frame
+is the golden bud at 14.67 ms, the second-pass ring at 13.90 ms, the arch at
+12.05 ms, lesson arrival at 10.10 ms and lesson solve at 12.01 ms. A seven-stage
+beat gate fails any run where one of those crosses 22.2 ms, and it rejected one
+loaded-host run that stalled for 80 ms of process time on a 131-draw view. Full
+headless suite: 34 scripts, no failing script.
 
 ## The Starbolt matches the Leafwhisk — 7 December 2026 (godot-development)
 
