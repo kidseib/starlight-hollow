@@ -488,40 +488,23 @@ func _solve_physical_lesson(lesson: LessonStation) -> void:
 				var pad: MeshInstance3D = lesson.step_pads[index]
 				var point := pad.global_position
 				var before := lesson.progress
-				# The pads sit in a fan. A straight line from one pad to another can
-				# brush a third stone and reset the word, so leave through this pad's
-				# own outward spoke, circle outside the fan, then come back in.
+				# The pads sit in a fan. Walking from one pad to another can cross a
+				# third stone and reset the word, so place the route on this pad's
+				# outward edge and take the last 0.95 m on foot. Teleports are counted.
 				var local := pad.position
 				var away := Vector3(local.x, 0.0, local.z).normalized()
-				var clear := lesson.to_global(local + away * 1.8 + Vector3(0, 0.2, 0))
-				if before == 0:
-					# First stone after a reset: recover onto the outward spoke.
-					_fallback(clear, "%s outward %s" % [lesson.definition.id, answer])
-				else:
-					await _walk_to(clear, 1.0, 20.0)
-				await _frames(3)
-				if not await _walk_to(point, 0.52, 18.0):
+				_fallback(point + away * 0.95 + Vector3(0, 0.03, 0), "%s approach %s" % [lesson.definition.id, answer])
+				await _frames(4)
+				if not await _walk_to(point, 0.45, 8.0):
 					_fallback(point + Vector3(0, 0.2, 0), "%s step %s" % [lesson.definition.id, answer])
 				await _frames(8)
 				var key := "?"
 				if index < lesson.choices.size():
 					key = str(lesson.choices[index].key)
 				_diag("step %s %s index=%d key=%s before=%d after=%d player=%s pad=%s" % [lesson.definition.id, answer, index, key, before, lesson.progress, explorer.global_position, point])
-				if lesson.progress > before:
-					# Retreat along this pad's own spoke so the next pad is approached
-					# from outside the fan, never across another stone.
-					await _walk_to(clear, 1.0, 20.0)
 				if lesson.progress <= before and not lesson.solved:
-					# A diagonal approach can brush a later stone and reset the
-					# word. Step clear, clear the latch, then restart the word.
-					_fallback(lesson.to_global(Vector3(0, 0.2, 7.5)), "%s clear pads" % lesson.definition.id)
-					lesson.step_latch = -1
-					await _frames(5)
-					_fallback(point, "%s exact step %s" % [lesson.definition.id, answer])
-					await _frames(8)
-					if lesson.progress <= before and not lesson.solved:
-						restart = true
-						break
+					restart = true
+					break
 				continue
 			var stone: Node3D = lesson.item_nodes[index]
 			if lesson.carrying >= 0 and lesson.carrying != index:
@@ -736,8 +719,10 @@ func _collect_zone_secrets(zone: String) -> void:
 				continue
 			var at := secret.global_position
 			if not await _walk_to(at, 1.3, 45.0):
-				_fallback(at, id)
-			await _frames(8)
+				# A secret can sit just under its own ground plane; land above it so
+				# the pick-up area still sees the child.
+				_fallback(at + Vector3(0, 0.9, 0), id)
+			await _frames(20)
 		if game.progress.discoveries.has(id):
 			secrets_seen.append(id)
 		_check(game.progress.discoveries.has(id), "The player finds %s" % id)
@@ -1044,6 +1029,11 @@ func _walk_arch(destination: String) -> bool:
 	if bool(portal.get_meta("locked", true)):
 		return false
 	var portal_at := portal.global_position
+	if game.island.id == "meadow" and destination == "falls":
+		# The Star Tree stands between the planting spot and the Falls arch.
+		# Walk around it instead of pressing into its trunk.
+		await _walk_to(Vector3(8, 0, 14), 1.5, 30.0)
+		await _walk_to(Vector3(8, 0, -28), 1.5, 50.0)
 	var toward := explorer.global_position - portal_at
 	toward.y = 0.0
 	if toward.length_squared() < 0.01:
