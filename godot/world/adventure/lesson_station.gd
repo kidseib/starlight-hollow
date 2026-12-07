@@ -408,13 +408,18 @@ func _tick_physical(delta: float) -> void:
 
 func _tick_carry(player: Explorer) -> void:
 	if carrying < 0:
+		var nearest := -1
+		var nearest_gap := 0.95
 		for i in item_nodes.size():
 			if not item_nodes[i].visible or item_placed[i]:
 				continue
 			var gap := player.global_position - item_nodes[i].global_position
-			if Vector2(gap.x, gap.z).length() < 0.95 and absf(gap.y) < 1.7:
-				_pick_up(i)
-				break
+			var flat := Vector2(gap.x, gap.z).length()
+			if flat < nearest_gap and absf(gap.y) < 1.7:
+				nearest = i
+				nearest_gap = flat
+		if nearest >= 0:
+			_pick_up(nearest)
 	if carrying < 0:
 		return
 	var reach := player.global_position - fixture.global_position

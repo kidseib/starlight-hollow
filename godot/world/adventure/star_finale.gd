@@ -34,7 +34,7 @@ const KEY_REST := Vector3(0.55, 1.45, 7.45)
 const LOCK_AT := Vector3(0.55, 1.34, 6.45)
 const POOL := "key"
 const AFTER_POOL := "key_after"
-const TURN_LINE := ["event-key-turn", "The key turns. It has been waiting for someone small enough to notice it."]
+const TURN_LINE := ["event-key-turn", "The key turns in the air. It has been waiting for someone small enough to notice it."]
 
 var save: AdventureSave
 var honey: Honey

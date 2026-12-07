@@ -112,7 +112,9 @@ func _ready() -> void:
 	catalog = AdventureContent.new()
 	# A QA run can point the game at a throwaway data folder so a packaged build
 	# is exercised without ever touching a player's real saves.
-	for arg in OS.get_cmdline_args():
+	var launched_args: Array = OS.get_cmdline_args()
+	launched_args.append_array(OS.get_cmdline_user_args())
+	for arg in launched_args:
 		if arg.begins_with("--data-root="):
 			StoragePaths.configure_test_root(arg.get_slice("=", 1))
 	profile = StoragePaths.profile_for_run()
@@ -286,24 +288,30 @@ func _ready() -> void:
 		benchmark.name = "QaBenchmark"
 		benchmark.game = self
 		add_child(benchmark)
-	if "--qa-first-five" in OS.get_cmdline_args():
+	if "--qa-first-five" in launched_args:
 		# The packaged route lives under world/ because export presets exclude
 		# tools/* and tests/*. It drives the real title and play loop.
 		var first_five := QaFirstFive.new()
 		first_five.name = "QaFirstFive"
 		add_child(first_five)
-	if "--qa-new-beats" in OS.get_cmdline_args():
+	if "--qa-new-beats" in launched_args:
 		# A second packaged route so the exported binary visits the Grove and
 		# Peaks character beats, not only the Meadow first five.
 		var new_beats = preload("res://world/qa_new_beats.gd").new()
 		new_beats.name = "QaNewBeats"
 		add_child(new_beats)
-	if "--qa-hollow-finale" in OS.get_cmdline_args():
+	if "--qa-hollow-finale" in launched_args:
 		# A third packaged route so the exported binary proves the finished
 		# Hollow chapter, not only its construction in a headless test.
 		var hollow = preload("res://world/qa_hollow_finale.gd").new()
 		hollow.name = "QaHollowFinale"
 		add_child(hollow)
+	if "--qa-full-campaign" in launched_args:
+		# One fresh-save run across every zone, stop, resident, secret and both
+		# authored story choices, all the way through the Hollow wish.
+		var campaign = preload("res://world/qa_full_campaign.gd").new()
+		campaign.name = "QaFullCampaign"
+		add_child(campaign)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1441,7 +1449,10 @@ func _plant_star() -> void:
 	if is_instance_valid(mossy_creature) and mossy_at_home:
 		mossy_creature.react("celebrate", 2.4)
 	_record(["shard-place-c4c84a54", "The Golden Star! It shines like a little sun."])
-	_queue_line(["call-site-cdcb319a", "Water always finds its way downhill. The path to Tallybrook Falls is awake!"])
+	# This clip was baked for the short sentence. The path itself opens in the
+	# same beat; the caption must not invent a second clause the child did not
+	# hear.
+	_queue_line(["call-site-cdcb319a", "Water always finds its way downhill."])
 	if is_instance_valid(island):
 		island.refresh_portals()
 		if is_instance_valid(island.honey):

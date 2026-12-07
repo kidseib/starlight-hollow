@@ -797,7 +797,10 @@ func _light_return_lantern() -> void:
 		return
 	checkpoint.return_lights[id] = true
 	checkpoint.write()
-	narrated.emit(["story-lantern", "The hollow remembers your kindness. This lantern will glow forever."])
+	# The lighting beat has its own clip. Reusing the before-you-light line here
+	# made the caption and the audio disagree on the one line the child hears
+	# after the lantern wakes.
+	narrated.emit(["story-lantern-progress", "Another lantern is shining! The hollow is getting brighter."])
 	return_lantern.queue_free()
 	return_lantern = null
 	if is_instance_valid(honey):

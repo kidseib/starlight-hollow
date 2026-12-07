@@ -1,0 +1,22 @@
+{
+  "method": "Every row here was re-transcribed with Xenova/whisper-small.en and compared by hand with the shipped caption. The note records the exact difference; none is a different sentence.",
+  "rows": {
+    "chapter94-wish": "small ASR: 'You made the bells sing...' — exact.",
+    "chapter94-ending": "small ASR: 'Your wish is shining. You helped...' — exact.",
+    "opening-mossy-7e6e3a7f": "small ASR writes 'Mossypuff' as one word; caption splits the character name.",
+    "opening-one-21bd69ea": "small ASR: 'One sunbeam, mossy puff sneezed it out, two more to find.' — same words, punctuation only.",
+    "opening-rescue-7a2c914e": "small ASR: 'Mossy puff ... leaf whisk ...' — character and tool names are spelled as two words.",
+    "story-grove-arrive": "small ASR: 'Letterleaf Grove has lost its letters...' — exact.",
+    "story-falls-arrive": "small ASR writes 'Talibruk' for 'Tallybrook'; the proper noun is the only difference.",
+    "story-words-complete": "small ASR: 'The Glade is singing its story again. One Starberry is yours.' — exact.",
+    "pattern-watch": "ASR renders 'One, two, three' as '1, 2, 3'; same spoken words.",
+    "pattern-again": "small ASR: 'Now you, same order.' — exact.",
+    "market-price-19a0fea6": "ASR renders 'seventy' as '70'; same spoken number.",
+    "market-pay-78a87abd": "ASR renders 'seventy' as '70'; same spoken number.",
+    "chapter92-wheel-guide": "ASR renders 'one, two, and three' as '1, 2, and 3'; same spoken numbers.",
+    "chapter92-peaks-done": "small ASR: 'You helped the Stones remember their song...' — exact.",
+    "chapter92-peaks-step": "small ASR quotes the second sentence; the words match.",
+    "chapter93-cove-ready": "small ASR: 'The shells opened the chest...' — exact.",
+    "chapter93-cove-guide": "small ASR writes 'Tydrek' for 'tidewreck'; the prop name is the only difference."
+  }
+}

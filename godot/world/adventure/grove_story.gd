@@ -455,6 +455,13 @@ func _rescue(id: String) -> void:
 	var entry: Dictionary = entries.get(id, {})
 	if entry.is_empty() or entry.done:
 		return
+	if quest.definition.get("ordered", false) and id != _next_letter():
+		return
+	# A child can zap a later letterling while carrying an earlier letter.
+	# Marking it rescued would hide it while the carrying slot refuses it, so
+	# leave it available until the carried letter is placed.
+	if not quest.carrying.is_empty() and quest.carrying != id:
+		return
 	entry.done = true
 	save.story["rescue-" + id] = true
 	save.write()
@@ -698,6 +705,8 @@ func _lever(at: Vector3, spring := false) -> Node3D:
 func _work_rescue(id: String, entry: Dictionary) -> void:
 	if not player.active or not quest.carrying.is_empty():
 		return
+	if quest.definition.get("ordered", false) and id != _next_letter():
+		return
 	var trigger: Node3D = entry.get("treadle", entry.get("spring"))
 	if not is_instance_valid(trigger):
 		return
@@ -706,6 +715,14 @@ func _work_rescue(id: String, entry: Dictionary) -> void:
 	var activation := player.is_on_floor() if entry.has("treadle") else player.velocity.y < -0.5 and gap.y > 0.12
 	if close and absf(gap.y) < 0.83 and activation and is_instance_valid(entry.get("target")):
 		quest.take_letter_after_rescue(id)
+
+
+func _next_letter() -> String:
+	for spec in quest.definition.get("items", []):
+		var item_id := str(spec.get("id", ""))
+		if not quest.placed.has(item_id):
+			return item_id
+	return ""
 
 
 func _dress_seed_glade(centre: Vector3) -> void:

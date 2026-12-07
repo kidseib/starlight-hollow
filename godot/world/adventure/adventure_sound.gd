@@ -171,10 +171,22 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 	ducked = speech
 	if not music.playing:
 		music.play()
-	var target := (-24.0 if speech else -15.0) + linear_to_db(maxf(bus_volume, 0.0001))
+	var bus_db := linear_to_db(maxf(bus_volume, 0.0001))
+	var target := (-24.0 if speech else -15.0) + bus_db
 	music.volume_db = move_toward(music.volume_db, target, delta * 5.0)
-	var ambient_target := (-34.0 if speech else -29.0) + linear_to_db(maxf(bus_volume, 0.0001))
+	var ambient_target := (-34.0 if speech else -29.0) + bus_db
 	ambient.volume_db = move_toward(ambient.volume_db, ambient_target, delta * 2.5)
+	# One-shot effects used to play at unity under narration, so a zap or a
+	# chime could sit on top of the line the child is listening to. Fade the
+	# three effect players with the same speech flag that ducks music, and give
+	# a freshly started effect the already-ducked level rather than a jump back
+	# to unity.
+	var effect_target := bus_db + (-10.0 if speech else 0.0)
+	var step_target := bus_db + (-8.0 if speech else -2.0)
+	var chime_target := bus_db + (-8.0 if speech else 0.0)
+	effects.volume_db = move_toward(effects.volume_db, effect_target, delta * 40.0)
+	steps.volume_db = move_toward(steps.volume_db, step_target, delta * 40.0)
+	trail_chimes.volume_db = move_toward(trail_chimes.volume_db, chime_target, delta * 40.0)
 	if not ambient.playing:
 		ambient.play()
 	step_time = maxf(0, step_time - delta)
@@ -190,15 +202,17 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 func effect(key: String) -> void:
 	if not clips.has(key):
 		return
+	var bus_db := linear_to_db(maxf(bus_volume, 0.0001))
 	if key.begins_with("step"):
 		steps.stream = clips[key]
-		steps.volume_db = linear_to_db(maxf(bus_volume, 0.0001)) - 2.0
+		steps.volume_db = bus_db + (-8.0 if ducked else -2.0)
 		steps.pitch_scale = 1.06 if step_alt else 0.94
 		steps.play()
 		return
-	var player := trail_chimes if key.begins_with("trail-") else effects
+	var is_chime := key.begins_with("trail-")
+	var player := trail_chimes if is_chime else effects
 	player.stream = clips[key]
-	player.volume_db = linear_to_db(maxf(bus_volume, 0.0001))
+	player.volume_db = bus_db + (-8.0 if is_chime and ducked else (-10.0 if ducked else 0.0))
 	player.play()
 
 

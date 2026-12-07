@@ -31,6 +31,7 @@ TESTS=(
   "island_hours||tests/island_hours_smoke.gd"
   "arrival_view||tests/arrival_view_smoke.gd"
   "music||tests/music_smoke.gd"
+  "audio_mix||tests/audio_mix_smoke.gd"
   "narration||tests/narration_smoke.gd"
   "narration_lifecycle||tests/narration_lifecycle_smoke.gd"
   "opening||tests/opening_smoke.gd"
