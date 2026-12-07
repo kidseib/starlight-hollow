@@ -65,6 +65,28 @@ var captions_enabled := true
 ## methods and releases it in finish().
 var _captioned_hold := false
 var large_ui := false
+## Caption size is a separate accessibility axis from the large control HUD:
+## a child may need the words bigger without changing every prompt and button.
+var caption_size := 1
+var caption_size_button: Button
+var key_window: PanelContainer
+var key_buttons: Dictionary = {}
+var default_keys: Dictionary = {}
+var _capture_action := ""
+var _capture_button: Button
+const KEY_ACTIONS := [
+	{"action": "forward", "label": "Walk forward"},
+	{"action": "back", "label": "Walk back"},
+	{"action": "left", "label": "Walk left"},
+	{"action": "right", "label": "Walk right"},
+	{"action": "jump", "label": "Hop"},
+	{"action": "zap", "label": "Use / zap"},
+	{"action": "tool", "label": "Switch tool"},
+	{"action": "replay", "label": "Listen again"},
+	{"action": "codex", "label": "Codex"},
+	{"action": "pause", "label": "Pause"},
+]
+const CAPTION_FONT_SIZES := [22, 27, 33]
 ## True once the child uses the controller, false again on any key or mouse
 ## input. Drives which control legend the HUD draws.
 var pad_active := false
@@ -205,10 +227,15 @@ func _process(delta: float) -> void:
 	if playing or _captioned_hold:
 		caption_time = maxf(0, caption_time - delta)
 	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled
-	caption.add_theme_font_size_override("font_size", 26 if large_ui else 22)
+	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
-		var width := minf(670, size.x - 36)
-		caption_card.size = Vector2(width, 108 if large_ui else 90)
+		# Grow the card with the words, not past the viewport. The prompt badge is
+		# hidden while a caption is up, so the bottom margin only has to clear the
+		# control hint and the safe area.
+		var width := minf([670.0, 720.0, 760.0][clampi(caption_size, 1, 3) - 1], maxf(240.0, size.x - 36.0))
+		var tall: float = float([90.0, 112.0, 136.0][clampi(caption_size, 1, 3) - 1])
+		tall = minf(tall, maxf(60.0, size.y - 150.0))
+		caption_card.size = Vector2(width, tall)
 		var bottom := 172.0 if explorer.touch_mode else 60.0
 		caption_card.position = Vector2((size.x - width) * 0.5, size.y - bottom - caption_card.size.y)
 	queue_redraw()
@@ -218,6 +245,18 @@ func _process(delta: float) -> void:
 ## "is a pad connected" is the wrong question: prompts must follow the device
 ## the child actually just used, and switch the instant they switch.
 func _input(event: InputEvent) -> void:
+	# A player-facing remap capture owns the next key press. Escape cancels,
+	# every other key is written to InputMap and to the profile settings.
+	if not _capture_action.is_empty() and event is InputEventKey and event.pressed and not event.echo:
+		var pressed: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if pressed == KEY_ESCAPE:
+			_cancel_key_capture()
+		else:
+			remap_key(_capture_action, pressed, true)
+		_capture_action = ""
+		_capture_button = null
+		get_viewport().set_input_as_handled()
+		return
 	# The celebration book pauses the explorer, and the explorer is what normally
 	# forwards Escape, so the credits could not be closed with a controller or
 	# keyboard at all. Catch cancel here, where it is always heard.
@@ -457,11 +496,22 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 	settings.load(settings_path)
 	captions_enabled = settings.get_value("comfort", "captions", true)
 	large_ui = settings.get_value("comfort", "large", false)
+	caption_size = clampi(int(settings.get_value("comfort", "caption_size", 2 if large_ui else 1)), 1, 3)
 	explorer.aim_assist = settings.get_value("comfort", "aim", true)
 	explorer.reduced_motion = settings.get_value("comfort", "motion", false)
 	explorer.sensitivity = settings.get_value("comfort", "sensitivity", 1.0)
 	voice_player.volume_db = linear_to_db(maxf(settings.get_value("comfort", "voice", 1.0), 0.0001))
 	effects_volume = settings.get_value("comfort", "effects", 0.7)
+	# Capture the project defaults once, before any saved remap. A later
+	# profile/bind reload must not treat an already-remapped key as the default,
+	# otherwise Reset to defaults would preserve the remap it is meant to undo.
+	if default_keys.is_empty():
+		for spec: Dictionary in KEY_ACTIONS:
+			default_keys[str(spec.action)] = key_for_action(str(spec.action))
+	for spec: Dictionary in KEY_ACTIONS:
+		var action := str(spec.action)
+		if settings.has_section_key("keys", action):
+			remap_key(action, int(settings.get_value("keys", action)), false)
 
 
 func _grownups_pressed() -> void:
@@ -585,6 +635,11 @@ func _show_comfort() -> void:
 		list.add_child(_label("Comfort settings", 27, Color("#fff2d2")))
 		_toggle(list, "Captions", captions_enabled, func(value: bool) -> void: captions_enabled = value, "captions")
 		_toggle(list, "Large captions and controls", large_ui, func(value: bool) -> void: large_ui = value, "large")
+		caption_size_button = Button.new()
+		caption_size_button.custom_minimum_size = Vector2(0, 40)
+		caption_size_button.text = _caption_size_label()
+		caption_size_button.pressed.connect(_cycle_caption_size)
+		list.add_child(caption_size_button)
 		_toggle(list, "Reduced camera motion", explorer.reduced_motion, func(value: bool) -> void: explorer.reduced_motion = value, "motion")
 		_toggle(list, "Gentle aim assistance", explorer.aim_assist, func(value: bool) -> void: explorer.aim_assist = value, "aim")
 		_slider(list, "Look sensitivity", 0.25, 2.0, explorer.sensitivity, func(v: float) -> void: explorer.sensitivity = v, "sensitivity")
@@ -594,9 +649,154 @@ func _show_comfort() -> void:
 			if effects_changed.is_valid():
 				effects_changed.call(v)
 		, "effects")
+		_button(list, "Change keyboard keys", _show_keys)
 		_button(list, "Back", func() -> void: _close_modal(comfort))
 	_open_modal(comfort)
 	_focus_first(comfort)
+
+
+
+func _caption_size_label() -> String:
+	return "Caption size: %s" % ["Normal", "Large", "Largest"][clampi(caption_size, 1, 3) - 1]
+
+
+func set_caption_size(value: int, store := true) -> void:
+	caption_size = clampi(value, 1, 3)
+	if is_instance_valid(caption_size_button):
+		caption_size_button.text = _caption_size_label()
+	if store:
+		_store_setting("caption_size", caption_size)
+
+
+func _cycle_caption_size() -> void:
+	set_caption_size(caption_size + 1 if caption_size < 3 else 1)
+
+
+func _show_keys() -> void:
+	if is_instance_valid(comfort):
+		comfort.hide()
+	if not is_instance_valid(key_window):
+		key_window = _modal()
+		var list := VBoxContainer.new()
+		list.add_theme_constant_override("separation", 8)
+		key_window.add_child(list)
+		list.add_child(_label("Keyboard keys", 27, Color("#fff2d2")))
+		var note := _label("Choose a key, then press a new one. Escape cancels.", 16, Color("#f5d59f"))
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		list.add_child(note)
+		var scroll := ScrollContainer.new()
+		scroll.custom_minimum_size = Vector2(520, 330)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		list.add_child(scroll)
+		var rows := VBoxContainer.new()
+		rows.add_theme_constant_override("separation", 5)
+		rows.custom_minimum_size.x = 490
+		scroll.add_child(rows)
+		for spec: Dictionary in KEY_ACTIONS:
+			var action := str(spec.action)
+			var row := HBoxContainer.new()
+			rows.add_child(row)
+			var name := _label(str(spec.label), 17, Color.WHITE)
+			name.custom_minimum_size.x = 245
+			row.add_child(name)
+			var button := Button.new()
+			button.custom_minimum_size = Vector2(160, 32)
+			button.pressed.connect(_begin_key_capture.bind(action, button))
+			row.add_child(button)
+			key_buttons[action] = button
+		_refresh_key_buttons()
+		_button(list, "Reset to defaults", _reset_keys)
+		_button(list, "Back", _close_keys)
+	_open_modal(key_window)
+	var panel_size := Vector2(minf(600.0, maxf(380.0, size.x - 60.0)), minf(620.0, maxf(420.0, size.y - 60.0)))
+	_focus_first(key_window)
+	# Focus-scrolling inside the key list can ask the panel to grow; set the
+	# final size after focus and let the deferred center use it.
+	key_window.set_deferred("size", panel_size)
+	_center_modal.call_deferred(key_window)
+
+
+func _close_keys() -> void:
+	_close_modal(key_window)
+	if is_instance_valid(comfort):
+		_open_modal(comfort)
+	else:
+		start_card.hide()
+
+
+func _begin_key_capture(action: String, button: Button) -> void:
+	_capture_action = action
+	_capture_button = button
+	button.text = "Press a key…"
+
+
+func _cancel_key_capture() -> void:
+	if is_instance_valid(_capture_button):
+		_capture_button.text = _key_label(key_for_action(_capture_action))
+	_capture_action = ""
+	_capture_button = null
+
+
+func key_for_action(action: String) -> int:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			var code := (event as InputEventKey).physical_keycode
+			if code == 0:
+				code = (event as InputEventKey).keycode
+			if code != 0:
+				return code
+	return 0
+
+
+func _key_label(code: int) -> String:
+	if code == 0:
+		return "Unset"
+	return OS.get_keycode_string(code)
+
+
+func remap_key(action: String, keycode: int, store := true) -> void:
+	if not InputMap.has_action(action) or keycode == 0:
+		return
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			InputMap.action_erase_event(action, event)
+	var key := InputEventKey.new()
+	key.physical_keycode = keycode
+	InputMap.action_add_event(action, key)
+	if store and is_instance_valid(save):
+		settings.set_value("keys", action, keycode)
+		_save_settings()
+	_refresh_key_buttons()
+
+
+func _refresh_key_buttons() -> void:
+	for spec: Dictionary in KEY_ACTIONS:
+		var action := str(spec.action)
+		var button: Button = key_buttons.get(action)
+		if is_instance_valid(button):
+			button.text = _key_label(key_for_action(action))
+
+
+func _reset_keys() -> void:
+	for spec: Dictionary in KEY_ACTIONS:
+		var action := str(spec.action)
+		if default_keys.has(action):
+			remap_key(action, int(default_keys[action]), false)
+			settings.set_value("keys", action, int(default_keys[action]))
+	_save_settings()
+	_refresh_key_buttons()
+
+
+func reset_keys() -> void:
+	_reset_keys()
+
+
+func _save_settings() -> void:
+	if not is_instance_valid(save):
+		return
+	var settings_path := StoragePaths.settings_path(save.profile)
+	StoragePaths.ensure_parent(settings_path)
+	settings.save(settings_path)
 
 
 func _show_settings() -> void:

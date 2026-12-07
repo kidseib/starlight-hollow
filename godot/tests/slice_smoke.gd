@@ -9,6 +9,9 @@ var station: ShapeStation
 
 
 func _initialize() -> void:
+	# This test reads the live HUD settings; isolate them so a previous Comfort
+	# choice (caption size, remap) cannot fail an unrelated narration check.
+	StoragePaths.configure_test_root("user://slice-smoke-settings-%d" % Time.get_ticks_usec())
 	call_deferred("_run")
 
 
@@ -102,6 +105,7 @@ func _run() -> void:
 	meadow.sound.stop()
 	OS.delay_msec(75)
 	meadow.queue_free()
+	StoragePaths.clear_test_root()
 	await process_frame
 	print("Slice smoke: %d failure(s)" % errors)
 	quit(1 if errors else 0)

@@ -52,16 +52,21 @@ var blaster_home := Vector3(0.42, -0.36, -0.92)
 var blaster_rest_yaw := -0.279
 var look_sway := Vector2.ZERO
 var fov_kick := 0.0
+var camera_push := Vector3.ZERO
+var _camera_probe: SphereShape3D
 const WALK_SPEED := 5.4
 const GROUND_ACCEL := 52.0
 const AIR_ACCEL := 28.0
 const GROUND_FRICTION := 58.0
 const GRAVITY := 18.0
 const JUMP_SPEED := 6.2
+const CAMERA_CLEARANCE := 0.17
 
 
 func _ready() -> void:
 	add_to_group("explorer")
+	_camera_probe = SphereShape3D.new()
+	_camera_probe.radius = CAMERA_CLEARANCE
 	floor_snap_length = 0.45
 	floor_max_angle = deg_to_rad(52.0)
 	floor_constant_speed = true
@@ -264,7 +269,9 @@ func _physics_process(delta: float) -> void:
 	landing_dip = move_toward(landing_dip, 0.0, delta * 4.0)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
-	camera.position.y = 1.42 + bob + landing_dip
+	var eye_height := 1.42 + bob + landing_dip
+	camera.position = Vector3(0, eye_height, 0) + camera_push
+	_resolve_camera_collision(delta, eye_height)
 	aim.force_raycast_update()
 	var target := aim.get_collider() as ZapTarget
 	if not target and aim_assist and not using_whisk and pending_zap:
@@ -311,6 +318,54 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(whisk_particles):
 			whisk_particles.emitting = false
 		whisk.rotation.z = 0.0
+
+
+## Keep the eye out of terrain and props. The camera is first-person, so a
+## spring arm has nothing to pull back; instead a tiny sphere at the eye is
+## pushed out of any solid it overlaps, then eased back to the authored eye
+## height when the space clears. This is the tight Hollow observatory and
+## doorway case, not a replacement for the body capsule.
+func _resolve_camera_collision(delta: float, eye_height: float) -> void:
+	if not is_inside_tree() or get_world_3d() == null:
+		return
+	var safe := camera.global_position
+	var hit_any := false
+	for _iteration in 3:
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = _camera_probe
+		query.collision_mask = 1
+		query.collide_with_areas = false
+		query.collide_with_bodies = true
+		query.transform = Transform3D(Basis.IDENTITY, safe)
+		query.exclude = [get_rid()]
+		var space := get_world_3d().direct_space_state
+		var hits := space.intersect_shape(query, 8)
+		if hits.is_empty():
+			break
+		hit_any = true
+		var push := Vector3.ZERO
+		var rest := space.get_rest_info(query)
+		var rest_normal: Vector3 = rest.get("normal", Vector3.ZERO)
+		for hit: Dictionary in hits:
+			var normal := rest_normal
+			if normal.length_squared() < 0.0001 and hit.get("collider") is Node3D:
+				var solid := hit.collider as Node3D
+				normal = safe - solid.global_position
+			if normal.length_squared() < 0.0001:
+				normal = (safe - global_position).normalized()
+			if normal.length_squared() < 0.0001:
+				normal = Vector3.UP
+			push += normal.normalized() * CAMERA_CLEARANCE
+		if push.length_squared() < 0.0001:
+			break
+		safe += push
+	if hit_any:
+		camera.global_position = safe
+		camera_push = camera.position - Vector3(0, eye_height, 0)
+	else:
+		var ease := 1.0 if reduced_motion else 1.0 - exp(-delta * 12.0)
+		camera_push = camera_push.lerp(Vector3.ZERO, ease)
+		camera.position = Vector3(0, eye_height, 0) + camera_push
 
 
 func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
