@@ -84,6 +84,14 @@ presentation of that row, not a separate mechanic. The `moving` flag remains on
 the station as zone dressing, and `moving_targets_smoke` now pins the deliberate
 static-pad conversion by id instead of silently accepting any targetless lesson.
 
+**Known id collision.** The Words `words-cat` station at `(-3, 0, -8)` and the
+Hollow Word Tree puzzle at `(-11.97, -25.65)` share the same solved key,
+`checkpoint.solved["words-cat"]`. Solving either can make the other look solved
+on a later load. This is pre-existing and was deliberately not renamed in 11.16
+because a safe fix needs a save migration; the capture filters by subject and
+the tests name the station explicitly. It remains an open identity issue, not a
+conversion count.
+
 **Counts:** 18 puzzles, **5 `pick`/`sequence` rows remain**, all five in the
 Falls crossing family. The other 13 are already physical verbs, pages or rhythm.
 The total honest quiz count across both ledgers is **9 of 47 learning stops**

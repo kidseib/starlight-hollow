@@ -20,6 +20,8 @@ const PAGE_IDS := [
 var game
 var errors := 0
 var base := "user://character-beats-%d" % Time.get_ticks_usec()
+var mouse_look_moves := 0
+var mouse_look_fallbacks := 0
 
 
 func _initialize() -> void:
@@ -157,7 +159,8 @@ func _run() -> void:
 	await _frames(1)
 
 	await _stop()
-	print("Character beats smoke: %d failure(s)" % errors)
+	_check(mouse_look_moves > 0, "The injected mouse-motion path moved the view")
+	print("Character beats smoke: %d failure(s), mouse look moves=%d fallbacks=%d" % [errors, mouse_look_moves, mouse_look_fallbacks])
 	quit(1 if errors else 0)
 
 
@@ -215,8 +218,11 @@ func _aim_at(point: Vector3) -> void:
 		await physics_frame
 		if is_equal_approx(player.rotation.y, before_yaw):
 			if absf(wrapf(want_yaw - player.rotation.y, -PI, PI)) > 0.04:
+				mouse_look_fallbacks += 1
 				player._look(Vector2(-diff, 0.0))
 				await physics_frame
+		else:
+			mouse_look_moves += 1
 	var yaw_left := wrapf(want_yaw - player.rotation.y, -PI, PI)
 	if absf(yaw_left) > 0.04:
 		player._look(Vector2(-yaw_left, 0.0))
@@ -235,8 +241,11 @@ func _aim_at(point: Vector3) -> void:
 		await physics_frame
 		if is_equal_approx(player.camera.rotation.x, before_pitch):
 			if absf(want_pitch - player.camera.rotation.x) > 0.03:
+				mouse_look_fallbacks += 1
 				player._look(Vector2(0.0, -diff))
 				await physics_frame
+		else:
+			mouse_look_moves += 1
 	var pitch_left := want_pitch - player.camera.rotation.x
 	if absf(pitch_left) > 0.03:
 		player._look(Vector2(0.0, -pitch_left))

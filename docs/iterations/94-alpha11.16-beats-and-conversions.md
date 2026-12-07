@@ -33,8 +33,10 @@ Pinch's review stand, Bramble Puff's nap and Snow Puff's warm spot.
 
 `godot/tests/character_beats_smoke.gd` exercises all seven in one save. Every
 page is counted before and after a second trigger; the two new beats are solved
-by walking into range, aiming and pressing E, and a rebuilt Grove/Snow visit
-restores the earned state without paying twice.
+by walking into range, moving the view through injected mouse-look events and
+pressing E, and a rebuilt Grove/Snow visit restores the earned state without
+paying twice. The final run logged **247 mouse-look moves, 0 direct-look
+fallbacks**.
 
 ## Learning conversion
 
