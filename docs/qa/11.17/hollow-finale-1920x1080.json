@@ -1,0 +1,737 @@
+{
+  "adapter": "AMD Radeon Graphics",
+  "beat_gate_pass": true,
+  "beat_stage_max_ms": 0.0,
+  "caption_events": [
+    {
+      "at": 2.302,
+      "kind": "caption",
+      "text": "Ooh! Something is sparkling in that little tree. Look up!"
+    },
+    {
+      "at": 5.784,
+      "kind": "caption",
+      "text": "A little hourglass! Zap it and the whole island tries a different time"
+    },
+    {
+      "at": 8.275,
+      "kind": "caption",
+      "text": "Sunrise. The sun is low and the world is waking up. Turn the shadow to"
+    },
+    {
+      "at": 9.799,
+      "kind": "caption",
+      "text": "I once counted all the grass. Then I got bored and counted it again."
+    },
+    {
+      "at": 13.308,
+      "kind": "caption",
+      "text": "Welcome to our little festival. Follow the warm path and light the fir"
+    },
+    {
+      "at": 19.22,
+      "kind": "caption",
+      "text": "A light for the friends you helped. Can you make the three bell stones"
+    },
+    {
+      "at": 24.812,
+      "kind": "caption",
+      "text": "The bells are singing. One last key: wake the lantern pattern, then to"
+    },
+    {
+      "at": 29.392,
+      "kind": "caption",
+      "text": "The lanterns wake in a pattern: moon, star, moth. Step the three stone"
+    },
+    {
+      "at": 31.456,
+      "kind": "caption",
+      "text": "Moon first, then star, then moth. Watch the lanterns with me."
+    },
+    {
+      "at": 35.628,
+      "kind": "caption",
+      "text": "I am not a thief. I am a temporary collector. It is different."
+    },
+    {
+      "at": 39.978,
+      "kind": "caption",
+      "text": "A little hourglass! Zap it and the whole island tries a different time"
+    },
+    {
+      "at": 43.559,
+      "kind": "caption",
+      "text": "Your wish is shining! You helped the whole Hollow find its light. Come"
+    },
+    {
+      "at": 44.163,
+      "kind": "caption",
+      "text": "The wishing lights are yours to visit anytime. Play the bells, look fo"
+    },
+    {
+      "at": 48.396,
+      "kind": "caption",
+      "text": "The Moon Observatory has been waiting for someone who could see the qu"
+    }
+  ],
+  "check_results": [
+    {
+      "name": "The packaged EXE leaves the title through the real Play button",
+      "result": true
+    },
+    {
+      "name": "The cold open hands control to the explorer",
+      "result": true
+    },
+    {
+      "name": "The packaged cold open fires before control",
+      "result": true
+    },
+    {
+      "name": "The packaged cold open plays its two authored lines",
+      "result": true
+    },
+    {
+      "name": "The packaged tree snore and leaf cue fire",
+      "result": true
+    },
+    {
+      "name": "The explorer is active after the cold open",
+      "result": true
+    },
+    {
+      "name": "The packaged island has an arch to hollow",
+      "result": true
+    },
+    {
+      "name": "The packaged arch to hollow is open",
+      "result": true
+    },
+    {
+      "name": "The packaged route walks through the arch to hollow",
+      "result": true
+    },
+    {
+      "name": "The packaged Hollow builds its wishing-lights chapter",
+      "result": true
+    },
+    {
+      "name": "The packaged Hollow starts with the wish unlit",
+      "result": true
+    },
+    {
+      "name": "walk to the Hollow welcome lantern",
+      "result": true
+    },
+    {
+      "name": "The packaged route lights the welcome lantern with a real zap",
+      "result": true
+    },
+    {
+      "name": "walk onto bell stone 1",
+      "result": true
+    },
+    {
+      "name": "Bell stone 1 rings on foot",
+      "result": true
+    },
+    {
+      "name": "walk onto bell stone 2",
+      "result": true
+    },
+    {
+      "name": "Bell stone 2 rings on foot",
+      "result": true
+    },
+    {
+      "name": "walk onto bell stone 3",
+      "result": true
+    },
+    {
+      "name": "Bell stone 3 rings on foot",
+      "result": true
+    },
+    {
+      "name": "All three bell stones are singing",
+      "result": true
+    },
+    {
+      "name": "The packaged Hollow builds the lantern-pattern gate",
+      "result": true
+    },
+    {
+      "name": "walk to the lantern-pattern clearing",
+      "result": true
+    },
+    {
+      "name": "step the moon lantern pad",
+      "result": true
+    },
+    {
+      "name": "step the star lantern pad",
+      "result": true
+    },
+    {
+      "name": "step the moth lantern pad",
+      "result": true
+    },
+    {
+      "name": "The lantern pattern is solved by walking moon, star, moth",
+      "result": true
+    },
+    {
+      "name": "Solving the pattern wakes the moon-lantern wish target",
+      "result": true
+    },
+    {
+      "name": "walk to the moon lantern",
+      "result": true
+    },
+    {
+      "name": "The packaged route completes the Hollow wish",
+      "result": true
+    },
+    {
+      "name": "The wish writes its save flag",
+      "result": true
+    },
+    {
+      "name": "The disk save keeps the lantern pattern",
+      "result": true
+    },
+    {
+      "name": "The disk save keeps every Hollow gate",
+      "result": true
+    },
+    {
+      "name": "The disk save still completes the festival",
+      "result": true
+    },
+    {
+      "name": "The reloaded Hollow shows the finished celebration book",
+      "result": true
+    },
+    {
+      "name": "The reloaded wish pays no second chime, star or sparkle",
+      "result": true
+    },
+    {
+      "name": "walk to the celebration book",
+      "result": true
+    },
+    {
+      "name": "The celebration book opens the credits",
+      "result": true
+    },
+    {
+      "name": "Closing the book restores player control",
+      "result": true
+    },
+    {
+      "name": "The packaged route walked the Hollow and finished the chapter with injected mouse and W input, with no fallback path",
+      "result": true
+    }
+  ],
+  "checks": 39,
+  "cold_open_cues": [
+    "snore",
+    "leaf"
+  ],
+  "cold_open_lines": [
+    "opening-cold-open-ahem",
+    "opening-cold-open-sunbeams"
+  ],
+  "data_root": "C:/Users/error/AppData/Local/Temp/starlight-hollow-finale-83bd8291/data",
+  "draw_calls_max": 1051.0,
+  "draw_calls_mean": 428.993825931089,
+  "engine": "4.7.2-stable (official)",
+  "failures": 0,
+  "fps_mean": 114.545574405149,
+  "frame_ms_max": 150.0,
+  "frame_ms_mean": 8.73014959498116,
+  "frame_ms_median": 8.33333333333333,
+  "frame_ms_p95": 11.1111111111111,
+  "frame_ms_p99": 11.6666666666667,
+  "frame_ms_worst": [
+    {
+      "at": 36.682,
+      "draws": 996.0,
+      "ms": 150.0,
+      "near": [],
+      "physics_ms": 1.817,
+      "process_ms": 769.282,
+      "stage": "lantern_pattern"
+    },
+    {
+      "at": 18.038,
+      "draws": 700.0,
+      "ms": 147.184,
+      "near": [],
+      "physics_ms": 0.744,
+      "process_ms": 3.671,
+      "stage": "welcome_lantern"
+    },
+    {
+      "at": 48.637,
+      "draws": 988.0,
+      "ms": 146.827666666667,
+      "near": [
+        {
+          "at": 48.395,
+          "id": "hollow-wonder-moon.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 48.396,
+          "kind": "caption",
+          "text": "The Moon Observatory has been waiting for someone who could see the qu"
+        }
+      ],
+      "physics_ms": 1.809,
+      "process_ms": 7.749,
+      "stage": "save_reload"
+    },
+    {
+      "at": 14.994,
+      "draws": 1051.0,
+      "ms": 143.75,
+      "near": [],
+      "physics_ms": 2.598,
+      "process_ms": 6.836,
+      "stage": "hollow_arch"
+    },
+    {
+      "at": 45.505,
+      "draws": 1035.0,
+      "ms": 143.028545454545,
+      "near": [],
+      "physics_ms": 5.192,
+      "process_ms": 15.019,
+      "stage": "save_reload"
+    },
+    {
+      "at": 48.396,
+      "draws": 1043.0,
+      "ms": 137.651333333329,
+      "near": [
+        {
+          "at": 48.395,
+          "id": "hollow-wonder-moon.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 48.396,
+          "kind": "caption",
+          "text": "The Moon Observatory has been waiting for someone who could see the qu"
+        }
+      ],
+      "physics_ms": 149.937,
+      "process_ms": 2886.939,
+      "stage": "save_reload"
+    },
+    {
+      "at": 43.569,
+      "draws": 663.0,
+      "ms": 130.37633333333,
+      "near": [
+        {
+          "at": 43.558,
+          "id": "chapter94-ending.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 43.559,
+          "checkpoint": 12,
+          "kind": "save"
+        },
+        {
+          "at": 43.559,
+          "kind": "caption",
+          "text": "Your wish is shining! You helped the whole Hollow find its light. Come"
+        },
+        {
+          "at": 43.952,
+          "checkpoint": 13,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 2.531,
+      "process_ms": 11.354,
+      "stage": "wish"
+    },
+    {
+      "at": 17.784,
+      "draws": 871.0,
+      "ms": 127.581333333337,
+      "near": [],
+      "physics_ms": 782.493,
+      "process_ms": 2787.329,
+      "stage": "hollow_arch"
+    },
+    {
+      "at": 36.409,
+      "draws": 1010.0,
+      "ms": 124.837190476187,
+      "near": [],
+      "physics_ms": 1.542,
+      "process_ms": 8.458,
+      "stage": "lantern_pattern"
+    },
+    {
+      "at": 36.694,
+      "draws": 978.0,
+      "ms": 21.8216666666705,
+      "near": [],
+      "physics_ms": 1.817,
+      "process_ms": 769.282,
+      "stage": "lantern_pattern"
+    },
+    {
+      "at": 43.577,
+      "draws": 656.0,
+      "ms": 21.7983333333372,
+      "near": [
+        {
+          "at": 43.558,
+          "id": "chapter94-ending.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 43.559,
+          "checkpoint": 12,
+          "kind": "save"
+        },
+        {
+          "at": 43.559,
+          "kind": "caption",
+          "text": "Your wish is shining! You helped the whole Hollow find its light. Come"
+        },
+        {
+          "at": 43.952,
+          "checkpoint": 13,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 668.457,
+      "process_ms": 11.097,
+      "stage": "wish"
+    },
+    {
+      "at": 36.736,
+      "draws": 972.0,
+      "ms": 20.8333333333333,
+      "near": [],
+      "physics_ms": 1.817,
+      "process_ms": 769.282,
+      "stage": "lantern_pattern"
+    }
+  ],
+  "frames": 5021,
+  "frames_over_12ms": 35,
+  "frames_over_15ms": 26,
+  "frames_over_budget": 9,
+  "lesson_first_solved": false,
+  "lesson_id": "",
+  "look_fallbacks": 0,
+  "memory_static_bytes": 0,
+  "mode": "2",
+  "move_fallbacks": 0,
+  "node_count": 4227.0,
+  "performance_pass": false,
+  "phase": "hollow-finale",
+  "physics_ms_mean": 8.29044692292358,
+  "pitch_injections": 6,
+  "play_pressed": true,
+  "practice_reward_unchanged": false,
+  "practice_solved": false,
+  "practice_started": false,
+  "process_ms_mean": 31.8457876916946,
+  "reload_solved": false,
+  "reload_transition_ms": 0,
+  "reward_counts": {},
+  "route_complete": true,
+  "route_details": {
+    "bells_checkpoint": 9,
+    "bells_lit": 3,
+    "bells_solved": 0,
+    "bells_sparkles": 33,
+    "book_closed": true,
+    "book_opened": true,
+    "chapter_reloaded": true,
+    "grove_no_replay": false,
+    "grove_page": "",
+    "grove_reloaded": false,
+    "hollow-arrival_checkpoint": 5,
+    "hollow-arrival_solved": 0,
+    "hollow-arrival_sparkles": 33,
+    "no_second_wish": true,
+    "pattern_checkpoint": 11,
+    "pattern_solved": true,
+    "pattern_sparkles": 40,
+    "peaks_no_replay": false,
+    "peaks_page": "",
+    "peaks_reloaded": false,
+    "welcome_lit": true,
+    "wish_checkpoint": 12,
+    "wish_complete": true,
+    "wish_solved": 1,
+    "wish_sparkles": 40
+  },
+  "save_events": [
+    {
+      "at": 0.012,
+      "checkpoint": 3,
+      "kind": "save"
+    },
+    {
+      "at": 1.244,
+      "checkpoint": 4,
+      "kind": "save"
+    },
+    {
+      "at": 13.308,
+      "checkpoint": 5,
+      "kind": "save"
+    },
+    {
+      "at": 19.22,
+      "checkpoint": 6,
+      "kind": "save"
+    },
+    {
+      "at": 23.174,
+      "checkpoint": 7,
+      "kind": "save"
+    },
+    {
+      "at": 24.047,
+      "checkpoint": 8,
+      "kind": "save"
+    },
+    {
+      "at": 24.812,
+      "checkpoint": 9,
+      "kind": "save"
+    },
+    {
+      "at": 29.952,
+      "checkpoint": 10,
+      "kind": "save"
+    },
+    {
+      "at": 35.628,
+      "checkpoint": 11,
+      "kind": "save"
+    },
+    {
+      "at": 43.559,
+      "checkpoint": 12,
+      "kind": "save"
+    },
+    {
+      "at": 43.952,
+      "checkpoint": 13,
+      "kind": "save"
+    },
+    {
+      "at": 44.163,
+      "checkpoint": 14,
+      "kind": "save"
+    }
+  ],
+  "save_loaded": false,
+  "second_pass": {
+    "bud_visited": false,
+    "practice_started": false,
+    "ring_visited": false
+  },
+  "seconds": 54.385,
+  "soft_locks": 0,
+  "stage_max_ms": {
+    "bell_stones": 12.924,
+    "celebration_book": 12.2146060606023,
+    "hollow_arch": 143.75,
+    "lantern_pattern": 150.0,
+    "save_reload": 146.827666666667,
+    "title": 12.086999999997,
+    "welcome_lantern": 147.184,
+    "wish": 130.37633333333
+  },
+  "stages": [
+    {
+      "at": 0.0,
+      "checkpoint": 0,
+      "stage": "title"
+    },
+    {
+      "at": 0.208,
+      "checkpoint": 3,
+      "stage": "hollow_arch"
+    },
+    {
+      "at": 17.788,
+      "checkpoint": 5,
+      "stage": "welcome_lantern"
+    },
+    {
+      "at": 19.668,
+      "checkpoint": 6,
+      "stage": "bell_stones"
+    },
+    {
+      "at": 25.047,
+      "checkpoint": 9,
+      "stage": "lantern_pattern"
+    },
+    {
+      "at": 37.743,
+      "checkpoint": 11,
+      "stage": "wish"
+    },
+    {
+      "at": 43.947,
+      "checkpoint": 12,
+      "stage": "save_reload"
+    },
+    {
+      "at": 48.922,
+      "checkpoint": 14,
+      "stage": "celebration_book"
+    },
+    {
+      "at": 54.395,
+      "checkpoint": 14,
+      "stage": "route_complete"
+    }
+  ],
+  "teleports": 0,
+  "turn_injections": 98,
+  "vendor": "ATI Technologies Inc.",
+  "version": "godot-alpha.11.17",
+  "video_memory_bytes": 180393085.0,
+  "voice_events": [
+    {
+      "at": -3.223,
+      "id": "opening-intro-751e932a.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -3.133,
+      "id": "call-site-648cb2db.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -2.858,
+      "id": "physical-prompt-meadow-color.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -2.657,
+      "id": "puzzle-instruction-5feddfa0.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -2.511,
+      "id": "call-site-73fe2768.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -1.511,
+      "id": "call-site-648cb2db.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -1.453,
+      "id": "call-site-73fe2768.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 2.301,
+      "id": "opening-spark-hint.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 5.783,
+      "id": "hour-hint.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 8.273,
+      "id": "puzzle-round-5a24fd2e.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 9.798,
+      "id": "honey-i-once-counted-all-the-grass-the-05fa4330736d.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 13.295,
+      "id": "chapter94-arrival.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 19.219,
+      "id": "chapter94-welcome.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 24.809,
+      "id": "hollow-prompt-lanterns.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 29.391,
+      "id": "hollow-prompt-lanterns.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 31.451,
+      "id": "hollow-hint-lanterns.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 32.483,
+      "id": "hollow-hint-lanterns.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 33.853,
+      "id": "hollow-hint-lanterns.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 35.612,
+      "id": "praise-47aa2927.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 35.618,
+      "id": "honey-i-am-not-a-thief-i-am-a-temporar-2d35c09f942c.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 39.977,
+      "id": "hour-hint.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 43.558,
+      "id": "chapter94-ending.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 44.137,
+      "id": "chapter94-home.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 48.395,
+      "id": "hollow-wonder-moon.ogg",
+      "kind": "voice"
+    }
+  ],
+  "window_height": 1010,
+  "window_width": 1920,
+  "worst_fps": 6.66666666666667
+}

@@ -298,6 +298,12 @@ func _ready() -> void:
 		var new_beats = preload("res://world/qa_new_beats.gd").new()
 		new_beats.name = "QaNewBeats"
 		add_child(new_beats)
+	if "--qa-hollow-finale" in OS.get_cmdline_args():
+		# A third packaged route so the exported binary proves the finished
+		# Hollow chapter, not only its construction in a headless test.
+		var hollow = preload("res://world/qa_hollow_finale.gd").new()
+		hollow.name = "QaHollowFinale"
+		add_child(hollow)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -1,0 +1,58 @@
+data root: C:\Users\error\AppData\Local\Temp\starlight-hollow-finale-83bd8291
+launched pid 4156
+exit code: 0
+
+version          : godot-alpha.11.17
+adapter          : AMD Radeon Graphics (ATI Technologies Inc.)
+window           : 1920x1010 2
+route            : complete=True checks=39 failures=0 soft_locks=0
+chapter          : welcome=True bells=3 pattern=True wish=True reloaded=True noSecondWish=True
+book             : opened=True closed=True
+input            : turns=98 pitch=6 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
+frames           : 5021 over 54.4 s
+fps mean         : 114.5
+frame ms         : mean 8.73  median 8.33  p95 11.11  p99 11.67  max 150.00
+
+checks:
+  PASS  The packaged EXE leaves the title through the real Play button
+  PASS  The cold open hands control to the explorer
+  PASS  The packaged cold open fires before control
+  PASS  The packaged cold open plays its two authored lines
+  PASS  The packaged tree snore and leaf cue fire
+  PASS  The explorer is active after the cold open
+  PASS  The packaged island has an arch to hollow
+  PASS  The packaged arch to hollow is open
+  PASS  The packaged route walks through the arch to hollow
+  PASS  The packaged Hollow builds its wishing-lights chapter
+  PASS  The packaged Hollow starts with the wish unlit
+  PASS  walk to the Hollow welcome lantern
+  PASS  The packaged route lights the welcome lantern with a real zap
+  PASS  walk onto bell stone 1
+  PASS  Bell stone 1 rings on foot
+  PASS  walk onto bell stone 2
+  PASS  Bell stone 2 rings on foot
+  PASS  walk onto bell stone 3
+  PASS  Bell stone 3 rings on foot
+  PASS  All three bell stones are singing
+  PASS  The packaged Hollow builds the lantern-pattern gate
+  PASS  walk to the lantern-pattern clearing
+  PASS  step the moon lantern pad
+  PASS  step the star lantern pad
+  PASS  step the moth lantern pad
+  PASS  The lantern pattern is solved by walking moon, star, moth
+  PASS  Solving the pattern wakes the moon-lantern wish target
+  PASS  walk to the moon lantern
+  PASS  The packaged route completes the Hollow wish
+  PASS  The wish writes its save flag
+  PASS  The disk save keeps the lantern pattern
+  PASS  The disk save keeps every Hollow gate
+  PASS  The disk save still completes the festival
+  PASS  The reloaded Hollow shows the finished celebration book
+  PASS  The reloaded wish pays no second chime, star or sparkle
+  PASS  walk to the celebration book
+  PASS  The celebration book opens the credits
+  PASS  Closing the book restores player control
+  PASS  The packaged route walked the Hollow and finished the chapter with injected mouse and W input, with no fallback path
+
+report: C:\Users\error\Documents\StarlightHollow\godot\build\qa\windows\hollow-finale-1920x1080.json
+summary: C:\Users\error\Documents\StarlightHollow\godot\build\qa\windows\hollow-finale-1920x1080.txt
