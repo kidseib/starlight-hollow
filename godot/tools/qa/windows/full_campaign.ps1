@@ -78,7 +78,7 @@ foreach ($zone in @("meadow", "grove", "falls", "peaks", "words", "cove", "hollo
     if ($details.zones -notcontains $zone) { throw "The route never visited $zone." }
 }
 if ($details.learning_stops -ne $details.learning_stops_expected -or $details.learning_stops -ne 53) {
-    throw "The route solved $($details.learning_stops) learning stops, expected 53."
+    throw "The route visited $($details.learning_stops) physical learning stops, expected 53."
 }
 if ($details.story_pages -ne 7) { throw "The route found $($details.story_pages) story pages, expected 7." }
 if ($details.secrets -ne 25) { throw "The route found $($details.secrets) secrets, expected 25." }
@@ -108,7 +108,7 @@ $summary = Join-Path $keep ("$tag-$Resolution.txt")
     "checks: $($report.checks) failures: $($report.failures) soft_locks: $($report.soft_locks)",
     "branch: $($details.branch)",
     "zones: $($details.zones -join ', ')",
-    "learning: $($details.learning_stops)/$($details.learning_stops_expected) story: $($details.story_pages) secrets: $($details.secrets) quests: $($details.quests) stars: $($details.stars)",
+    "learning nodes: $($details.learning_stops)/$($details.learning_stops_expected) unique ids: $($details.learning_stops_unique) collision: $($details.known_id_collision) story: $($details.story_pages) secrets: $($details.secrets) quests: $($details.quests) stars: $($details.stars)",
     "checkpoint: $($details.checkpoint_certified) clean_quit: $($details.clean_quit)",
     "input: turns=$($report.turn_injections) pitch=$($report.pitch_injections) look_fallbacks=$($report.look_fallbacks) move_fallbacks=$($report.move_fallbacks) teleports=$($report.teleports) play_pressed=$($report.play_pressed)",
     "frames: $($report.frames) seconds=$($report.seconds)",
