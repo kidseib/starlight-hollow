@@ -24,7 +24,7 @@ height is `h / (2 * distance * tan(35°))`):
 | Tool | Authored height | Held transform | Projected screen height |
 | --- | ---: | --- | ---: |
 | Starbolt (before) | 0.230 m held | scale 0.48 → 0.230 m, 0.92 m from the eye | **≈18%** |
-| Leafwhisk head | ≈0.35 m | scale 1.0, 0.79 m | **≈32%** |
+| Leafwhisk drawn body | 0.386 m held | scale 1.0, 0.79 m | **≈35%** |
 | Starbolt (after) | 0.440 m | scale 0.64 → 0.306 m, 0.84 m | **≈26%** |
 
 The Blaster node is scaled `0.48 → 0.64` and moved from `-0.92` to `-0.84` on the
@@ -40,8 +40,10 @@ noted for anyone measuring this model again.
 
 Evidence: `godot/tools/qa/qa_tool_proportions.gd` prints the held and authored bounds and
 captures both tools from the same camera and spot;
-`builds/2026-12-06_1714_e3e5f40/proportions-starbolt.png` and
-`…/proportions-leafwhisk.png` are the stills. Neither is a human visual review, and no
+`builds/2026-12-06_1714_e3e5f40/proportions-starbolt.png`,
+`…/proportions-leafwhisk.png` and the both-tools frame `…/proportions-together.png` are the
+stills; the tool measures only meshes that draw, so the invisible 2.2 m mesh cannot
+inflate the number. Neither is a human visual review, and no
 other aspect ratio was checked.
 
 ## The spike audit
@@ -66,6 +68,12 @@ frames repeat in the same window — the first Leafwhisk and sunbeam beats at 12
 plus the first sampled frame at the handoff — at 13.33–15.34 ms, 7–9 ms under the budget.
 That is a small repeatable cost, not a hitch; p95 is 10.88–10.96 ms and p99 is
 11.43–11.90 ms.
+
+**One later run of the same stamped EXE, on a loaded host, produced a single 141.78 ms
+frame at `golden_bud` (17.15 s) with 391 frames over 12 ms; a second run on that host was
+clean.** The three-run sample therefore under-samples a rare first-use stall at that beat.
+The gate allows up to three over-budget frames, so it passes that run, but the beat is
+recorded as open work rather than as a proven-clean build.
 
 For completeness, the same route run from the editor on this machine does show three
 32–55 ms frames at fixed beats: Grove arch opening (≈18.47 s), lesson arrival (≈25.64 s)
