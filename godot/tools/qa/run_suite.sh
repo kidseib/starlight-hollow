@@ -21,6 +21,8 @@ TESTS=(
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
   "zone_lift||tests/zone_lift_smoke.gd"
+  "character_beats||tests/character_beats_smoke.gd"
+  "lesson_conversion||tests/lesson_conversion_smoke.gd"
   "w09_setpieces||tests/w09_setpieces_smoke.gd"
   "facing||tests/facing_smoke.gd"
   "art_style||tests/art_style_smoke.gd"

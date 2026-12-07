@@ -51,7 +51,81 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | A dusk island behind a sleeping arch: a moonpetal pond, a lantern walk, moths, two hidden prizes and a moonword gate |
 
+## Build 11.16 — Seven character beats, nine quiz rows left
+
+This build finishes the two remaining resident beats and the station-conversion
+pass. **Bramble Puff's Quiet Dell** in Letterleaf Grove and **Snow Puff's Warm
+Spot** on Pattern Peaks are ordinary walk-up-and-zap stories in each resident's
+own corner. Both have a real authored prop, a baked line, one Story page, a
+persistent world change, reduced-motion behaviour and one payout only.
+
+**25 of 29 station lessons are now physical and 4 remain.** The four survivors
+are the demonstrated memory rows (`peaks-memory3`, `peaks-memory4`,
+`words-animals`, `cove-memory`); carrying or stepping labelled stones would
+replace a heard sequence with a choice, so those rows keep their answer cards,
+prompts, hints, rewards and saves. Nine staged rows also became body verbs:
+Grove's word pick and sound sequence, Peaks' bridge and pattern lift, Words'
+letter sequence and sound path, Cove's pebbles and tide sequence, and Hollow's
+moon word. **Five staged rows remain, all the Falls rising-bridge family**, where
+the answer row is what raises each authored bridge piece; replacing it with
+free pads would remove the crossing. The honest total is **9 quiz-shaped
+learning stops of 47** (4 station memories + 5 staged Falls bridges).
+
+### What you'll notice in this build
+
+- **Bramble Puff's corner:** a low bramble bed, moss mattress, tiny pillow,
+  three fireflies and a “SHHH… INSPECTING EYELIDS” board. Zap it to hear the
+  baked line, flip the board to “THE THOROUGH NAP” and leave a warm page.
+- **Snow Puff's corner:** a six-stone hearth, copper bowl, cups, scarf and a
+  “COLD OUTSIDE / WARM INSIDE” board. Zap it to light the brazier, start the
+  steam and confirm the diagnosis.
+- **Pattern Peaks:** the AB/AAB pattern rows now ask the child to carry the
+  next shape stone to the hollow; the pattern card stays above the question.
+- **Storysong Glade:** sound and rhyme rows are carry stones; C-A-T and D-O-G
+  are step circuits. The peaks shape pick and the remaining sound rows use the
+  same shared body verbs as the earlier zones.
+- **A clean line of nine:** every survivor is named and justified in
+  `docs/education-inventory.md`; there is no hidden quiz row.
+
+**Verification:** **39/39 suite scripts pass** (`character_beats` and
+`lesson_conversion` are new; `lesson_budget`, `moving_targets` are green), the
+parse gate is **148 scripts, 3 shaders, 0 broken**, and both packaged
+1920×1080 first-five routes on the stamped binary are **46/46 checks, 0
+failures, 0 soft locks, 0 input fallbacks**, at **0 frames over 22.2 ms**:
+132.67 / 134.40 fps mean, 7.54 / 7.44 ms mean, 14.58 / 14.38 ms worst. The
+stamped Windows build is `builds/2026-12-07_0256_11.16/` (196,516,848 bytes,
+SHA-256 `a212541d…5e1040cf`, `godot-alpha.11.16`). Evidence is in
+`docs/qa/11.16/`; stills are in `docs/screenshots/11.16-character/`.
+**Automated evidence only; no human, child, controller or touch review.**
+
+#### Grove — Bramble Puff's quiet dell
+
+| Before: the resident's corner | After: the authored nap beat |
+| --- | --- |
+| <img src="docs/screenshots/11.16-character/grove-resident.png" width="470" alt="Bramble Puff's quiet corner before the beat"> | <img src="docs/screenshots/11.16-character/grove-beat.png" width="470" alt="Bramble Puff's authored nap beat with its board and page"> |
+
+#### Peaks — Snow Puff's warm spot
+
+| Before: the resident's corner | After: the authored warm spot |
+| --- | --- |
+| <img src="docs/screenshots/11.16-character/peaks-resident.png" width="470" alt="Snow Puff's corner before the beat"> | <img src="docs/screenshots/11.16-character/peaks-beat.png" width="470" alt="Snow Puff's authored hearth beat with steam"> |
+
+#### Peaks — pattern row to carry
+
+| Before: answer cards | After: loose shape stones and the same pattern card |
+| --- | --- |
+| <img src="docs/screenshots/11.16-character/peaks-pattern-before.png" width="470" alt="The old Peaks pattern answer cards"> | <img src="docs/screenshots/11.16-character/peaks-pattern-after.png" width="470" alt="The Peaks pattern carry lesson with loose stones"> |
+
+#### Storysong Glade — letter row to step circuit
+
+| Before: answer cards | After: letter step pads |
+| --- | --- |
+| <img src="docs/screenshots/11.16-character/words-letter-before.png" width="470" alt="The old Storysong letter answer cards"> | <img src="docs/screenshots/11.16-character/words-letter-after.png" width="470" alt="The Storysong letter step pads"> |
+
 ## Build 11.15 — Learning by doing in Tallybrook Falls and Pebblecount Cove
+
+The sections below are retained as the previous checkpoint's before/after record.
+
 
 This build lifts the two weakest whole areas instead of adding another island.
 Ten answer-row stations in Tallybrook Falls and Pebblecount Cove now use the

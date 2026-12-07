@@ -1601,7 +1601,43 @@
       "pool": "cove-pinch",
       "ms": 5175,
       "bytes": 38075
+    },
+    "story-grove-bramble-nap": {
+      "hash": "1c3e1d7c2147",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "I was not asleep. I was inspecting the inside of my eyelids. Very thorough.",
+      "pool": "grove-bramble",
+      "ms": 5250,
+      "bytes": 42767
+    },
+    "story-grove-bramble-nap-repeat": {
+      "hash": "171ed46cb178",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The inspection continues. The eyelids have passed.",
+      "pool": "grove-bramble",
+      "ms": 3525,
+      "bytes": 28867
+    },
+    "story-peaks-warm-inside": {
+      "hash": "47e33614899e",
+      "voice": "af_sky",
+      "speed": 1.03,
+      "text": "Cold outside, warm inside. That is me. Also the tea. Mostly me.",
+      "pool": "peaks-snow",
+      "ms": 4775,
+      "bytes": 37852
+    },
+    "story-peaks-warm-inside-repeat": {
+      "hash": "62a41b1ee22e",
+      "voice": "af_sky",
+      "speed": 1.03,
+      "text": "The tea is still warm. The Snow Puff is still smug about it.",
+      "pool": "peaks-snow",
+      "ms": 4125,
+      "bytes": 32544
     }
   },
-  "updated": "2026-12-07T07:25:18.878Z"
+  "updated": "2026-12-07T09:54:51.995Z"
 }

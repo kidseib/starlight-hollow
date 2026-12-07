@@ -29,6 +29,17 @@ func _run() -> void:
                 _check(lesson != null, zone + " has a moving-target puzzle")
                 if lesson == null:
                         continue
+                # 11.16 converted Cove's tide-pool answer row to stepped pads. The
+                # obstacle is still the moving-tide station, but its physical
+                # mechanism is a fixed fan of pads, not a drifting answer target.
+                if lesson.targets.is_empty():
+                        _check(lesson.physical == "step" and lesson.step_pads.size() >= 2,
+                                zone + " moving station keeps its step pads")
+                        var start: Vector3 = lesson.step_pads[0].position
+                        await _frames(18)
+                        _check(start.distance_to(lesson.step_pads[0].position) < 0.001,
+                                zone + " step pads hold their landing spots")
+                        continue
                 var start := lesson.targets[0].position
                 await _frames(18)
                 var moved := start.distance_to(lesson.targets[0].position)

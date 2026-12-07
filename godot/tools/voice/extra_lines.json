@@ -58,5 +58,9 @@
   { "id": "story-falls-test-flight", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "Wick's fifth test flight clears the mill roof. He calls that mostly down." },
   { "id": "story-falls-test-flight-repeat", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "The rocket is still mostly down. Wick is calling it a landing." },
   { "id": "story-cove-review-stand", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "Admiral Pinch reviews the new stand. Good height. Excellent opinions. Nine out of ten." },
-  { "id": "story-cove-review-stand-repeat", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "The Admiral has reviewed the stand again. The score has not changed." }
+  { "id": "story-cove-review-stand-repeat", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "The Admiral has reviewed the stand again. The score has not changed." },
+  { "id": "story-grove-bramble-nap", "voice": "af_heart", "speed": 1.0, "pool": "grove-bramble", "text": "I was not asleep. I was inspecting the inside of my eyelids. Very thorough." },
+  { "id": "story-grove-bramble-nap-repeat", "voice": "af_heart", "speed": 1.0, "pool": "grove-bramble", "text": "The inspection continues. The eyelids have passed." },
+  { "id": "story-peaks-warm-inside", "voice": "af_sky", "speed": 1.03, "pool": "peaks-snow", "text": "Cold outside, warm inside. That is me. Also the tea. Mostly me." },
+  { "id": "story-peaks-warm-inside-repeat", "voice": "af_sky", "speed": 1.03, "pool": "peaks-snow", "text": "The tea is still warm. The Snow Puff is still smug about it." }
 ]

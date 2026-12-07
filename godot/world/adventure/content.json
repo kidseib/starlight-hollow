@@ -1367,7 +1367,8 @@
           "id": "grove-bramble",
           "subject": "The Sleepy Bramble",
           "study": "words",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "mechanism": "word",
           "at": [
             31.613704566622765,
@@ -1421,7 +1422,8 @@
           "id": "grove-sounds",
           "subject": "The Sound Arch",
           "study": "letters",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "mechanism": "blend",
           "at": [
             -7.058642551336717,
@@ -3047,7 +3049,8 @@
           "id": "peaks-ab",
           "subject": "Patterns",
           "study": "patterns",
-          "kind": "pattern",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -15,
             -0.5691402651662323,
@@ -3092,7 +3095,8 @@
           "id": "peaks-aab",
           "subject": "Patterns",
           "study": "patterns",
-          "kind": "pattern",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             16,
             -0.4762703572352334,
@@ -3183,7 +3187,8 @@
           "id": "peaks-shape",
           "subject": "Shapes",
           "study": "patterns",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             22,
             -0.6706557580914004,
@@ -3270,7 +3275,8 @@
           "id": "peaks-bridge",
           "subject": "The Broken Span",
           "study": "numbers",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "mechanism": "measure-bridge",
           "at": [
             -40,
@@ -3325,7 +3331,8 @@
           "id": "peaks-lift",
           "subject": "The Humming Lift",
           "study": "patterns",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "mechanism": "pattern",
           "at": [
             30.078554256329145,
@@ -3758,7 +3765,8 @@
           "id": "words-sound",
           "subject": "Beginning sounds",
           "study": "letters",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             -18,
             -0.14105717304160897,
@@ -3797,7 +3805,8 @@
           "id": "words-rhyme",
           "subject": "Rhyming",
           "study": "words",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             17,
             0.024096579220482403,
@@ -3836,7 +3845,8 @@
           "id": "words-cat",
           "subject": "Word building",
           "study": "words",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "at": [
             -3,
             0.05500349849803144,
@@ -3877,7 +3887,8 @@
           "id": "words-clap",
           "subject": "Syllables",
           "study": "words",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "at": [
             21,
             0.3618533423099005,
@@ -3961,7 +3972,8 @@
           "id": "words-dog",
           "subject": "Word building",
           "study": "words",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "at": [
             2,
             0.45327318208325923,
@@ -4004,7 +4016,8 @@
           "id": "words-cat",
           "subject": "The Hollow Word Tree",
           "study": "letters",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "mechanism": "hollow-tree",
           "at": [
             -11.970149766410605,
@@ -4065,7 +4078,8 @@
           "id": "words-path",
           "subject": "The Listening Path",
           "study": "letters",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "mechanism": "sound",
           "at": [
             -30.18708240170946,
@@ -6614,7 +6628,8 @@
           "id": "cove-pebbles",
           "subject": "The Great Shell",
           "study": "numbers",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "mechanism": "add",
           "at": [
             27.282213502715255,
@@ -6669,7 +6684,8 @@
           "moving": true,
           "subject": "The Whispering Tide Pool",
           "study": "letters",
-          "kind": "sequence",
+          "kind": "step",
+          "physical": "step",
           "mechanism": "tide-pool",
           "at": [
             -10.40246343487134,
@@ -7049,7 +7065,8 @@
           "id": "hollow-moon",
           "subject": "The Moonword",
           "study": "words",
-          "kind": "pick",
+          "kind": "carry",
+          "physical": "carry",
           "mechanism": "word",
           "at": [
             -14.960458606765139,

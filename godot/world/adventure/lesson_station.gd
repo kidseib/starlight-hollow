@@ -158,6 +158,10 @@ func _ready() -> void:
 	for i in 2:
 		var step := Scenery.column(self, 0.42, 0.06, Vector3((i - 0.5) * 0.62, 0.03, 1.52 + i * 0.42), stone, 7)
 		step.scale.z = 0.62
+	# The pattern is the question, so it must exist for a body verb too. The old
+	# physical early return dropped it, which would have turned "what comes
+	# next?" into an unanswerable guess.
+	_build_pattern_card()
 	if not physical.is_empty():
 		_build_physical()
 		if solved:
@@ -183,13 +187,6 @@ func _ready() -> void:
 		tiles.back().scale.z = 0.52
 		Scenery.orb(card, 0.64, Vector3(0, 0, 0.045), ink).scale.z = 0.52
 		icons.append(Scenery.picture(card, catalog.glyph(choices[mini(i, choices.size() - 1)].glyph), 1.18, Vector3(0, 0, 0.39), false))
-	if not definition.pattern.is_empty():
-		var pattern_card := FaceCamera.new()
-		add_child(pattern_card)
-		pattern_card.position = Vector3(0, 2.58, 0)
-		for i in definition.pattern.size():
-			Scenery.picture(pattern_card, catalog.glyph(definition.pattern[i]), 0.86,
-				Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.96, 0, 0.73), false)
 	if definition.kind in ["sequence", "memory", "rhythm"]:
 		for i in definition.answers.size():
 			var x: float = (i - (definition.answers.size() - 1) * 0.5) * 0.42
@@ -204,6 +201,18 @@ func _ready() -> void:
 			"tap": _beat_tone(710.0, 0.12, 0.45)}
 	if solved:
 		_finish_visuals()
+
+
+func _build_pattern_card() -> void:
+	if definition.pattern.is_empty():
+		return
+	var pattern_card := FaceCamera.new()
+	pattern_card.name = "PatternCard"
+	add_child(pattern_card)
+	pattern_card.position = Vector3(0, 2.58, 0.20)
+	for i in definition.pattern.size():
+		Scenery.picture(pattern_card, catalog.glyph(definition.pattern[i]), 0.86,
+			Vector3((i - (definition.pattern.size() - 1) * 0.5) * 0.96, 0, 0.73), false)
 
 
 func _build_physical() -> void:

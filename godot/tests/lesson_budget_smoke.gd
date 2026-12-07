@@ -9,15 +9,15 @@ extends SceneTree
 
 const QUIZ_KINDS := ["pick", "sequence", "pattern", "memory", "pages", "rhythm"]
 const PHYSICAL_KINDS := ["carry", "step"]
-## 11.15: Falls and Cove converted ten more rows. Twelve of 29 station lessons
-## are still quiz-shaped (including Cove's deliberate memory demonstration).
+## 11.16: Peaks and Storysong Glade converted eight station rows. Four station
+## lessons remain quiz-shaped and all four are deliberate memory demonstrations.
 ## Lower this number when a later milestone converts more; never raise it.
-const STATION_QUIZ_BUDGET := 12
-## 11.15 leaves the staged puzzles at the 10.9 budget: this slice is the two
-## weak station zones, not the crossing mechanisms. Pages and rhythm are staged
-## performances, not answer rows.
+const STATION_QUIZ_BUDGET := 4
+## 11.16 converts the word/pattern/sound stage rows whose choices survive a
+## body verb. Five rows remain: the four Falls bridge mechanisms and the bridge
+## length choice, whose rising surfaces are the physical crossing itself.
 const PUZZLE_ROW_KINDS := ["pick", "sequence"]
-const PUZZLE_QUIZ_BUDGET := 14
+const PUZZLE_QUIZ_BUDGET := 5
 
 var errors := 0
 var stations := 0
@@ -74,7 +74,7 @@ func _run() -> void:
 		for spec: Dictionary in zones[zone_id].get("stations", []):
 			if spec.has("physical"):
 				physical += 1
-	_check(physical == 17, "Seventeen station lessons teach a physical verb (%d)" % physical)
+	_check(physical == 25, "Twenty-five station lessons teach a physical verb (%d)" % physical)
 	# The shape tutorial is a separate .tres scene, while the budget reads the
 	# JSON. They must not drift: the lesson's choices, answer and spoken caption
 	# have to be the same object the content describes.

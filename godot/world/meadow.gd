@@ -1,6 +1,7 @@
 extends Node3D
 
 const IslandKeepsakeArt := preload("res://world/adventure/island_keepsake.gd")
+const CharacterBeatArt := preload("res://world/adventure/character_beat.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 const GUIDE: AudioStream = preload("res://assets/adventure_voice/opening-guide-4f1d8a2c.ogg")
 const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
@@ -75,6 +76,7 @@ var entered := false
 var warmup_done := false
 var warmup_running := false
 var keepsake_previews_built := 0
+var character_beat_previews_built := 0
 var clock := 0.0
 var cheer := 0.0
 var puff_hop := 0.0
@@ -530,6 +532,20 @@ func _warm_hidden_views() -> void:
 				await get_tree().process_frame
 		preview.queue_free()
 		await get_tree().process_frame
+	# Bramble Puff's dell and Snow Puff's warm spot are island props too. Warm
+	# both on every boot, including saves that start in another island, and
+	# decode both baked lines while the veil still covers the screen.
+	var beat_preview := CharacterBeatArt.warm_preview(self, catalog)
+	var beat_at := beat_preview.global_position + Vector3.UP * 1.5
+	for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+		warm_camera.global_position = beat_at + Vector3(sin(angle) * 5.0, 0.9, cos(angle) * 5.0)
+		warm_camera.look_at(beat_at, Vector3.UP)
+		warm_camera.current = true
+		for held in 2:
+			await get_tree().process_frame
+	character_beat_previews_built += 1
+	beat_preview.queue_free()
+	await get_tree().process_frame
 	# The moon observatory is not part of the Meadow. Warm its authored
 	# materials on every boot, not only when the keepsake preview is absent:
 	# a save loaded in Falls/Cove has a keepsake and can still travel to Hollow.

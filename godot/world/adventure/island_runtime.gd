@@ -167,6 +167,7 @@ func _ready() -> void:
 	_add_beachcomber()
 	_add_keepsake()
 	_add_friends()
+	_add_character_beat()
 	_add_page_story()
 	# Each Cove friend is one animated root: it hops and turns as a whole, but its
 	# eyes, cheeks, shoes and tuft never move relative to it. Batching inside that
@@ -350,6 +351,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		wick_bench.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(page_story):
 		page_story.tick(delta, explorer.reduced_motion)
+	if is_instance_valid(character_beat):
+		character_beat.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(oddities):
 		if oddities.player == null:
 			oddities.watch(explorer)
@@ -458,6 +461,8 @@ var wick_bench: WickBench
 var wick_bench_target: ZapTarget
 var page_story: PagePuffStory
 var page_puff_friend: Node3D
+var character_beat: CharacterBeat
+var character_beat_friend: Node3D
 var oddities: IslandOddities
 var beachcomber: Beachcomber
 
@@ -979,6 +984,54 @@ func _on_page_story_chosen(page_id: String) -> void:
 	if is_instance_valid(honey):
 		honey.perform("curious", 3.2)
 	narrated.emit(PagePuffStory.LINES[page_id])
+
+
+## Two resident beats live in their own corners: Bramble Puff's quiet dell and
+## Snow Puff's warm spot. They are built after the friends so the resident is
+## already standing in its authored place. The prop is scenery, not a landmark
+## or a lesson, and the page is paid by the island's single save writer.
+func _add_character_beat() -> void:
+	if id != "grove" and id != "peaks":
+		return
+	var data := CharacterBeat.spec(id)
+	if data.is_empty():
+		return
+	character_beat_friend = friends_by_id.get(str(data.get("friend", ""))) as Node3D
+	if not is_instance_valid(character_beat_friend):
+		return
+	character_beat = CharacterBeat.new()
+	character_beat.name = "CharacterBeat"
+	var at := character_beat_friend.position + Vector3(-3.2, 0, -6.4)
+	# Use the terrain layer, not every collider: a tree canopy under this corner
+	# would otherwise place the whole prop in the air. This inward shelf is flat
+	# enough that the bed's base stays on the ground from a child's eye height.
+	var ground := _terrain_height(at.x, at.z)
+	at.y = ground if ground != INF else _ground_at(at.x, at.z)
+	character_beat.position = at
+	var middle := AdventureContent.vec(definition.center)
+	# Bramble's dell sits beside the Grove puzzle. Face the resident instead of
+	# the island centre so the board is read from the open dell, not from under
+	# the puzzle frame that fills the inward view.
+	var face := character_beat_friend.position if id == "grove" else middle
+	character_beat.rotation.y = atan2(face.x - at.x, face.z - at.z)
+	character_beat.setup(id, checkpoint.story_pages.has(str(data.get("page", ""))))
+	add_child(character_beat)
+	character_beat.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+	character_beat.page_earned.connect(_on_character_beat_earned)
+
+
+func _on_character_beat_earned(page_id: String) -> void:
+	if page_id.is_empty():
+		return
+	checkpoint.story_pages[page_id] = true
+	checkpoint.story[page_id] = true
+	checkpoint.write()
+	if is_instance_valid(character_beat_friend):
+		var index := friends.find(character_beat_friend)
+		if index >= 0 and index < friend_hops.size():
+			friend_hops[index] = 1.35
+	if is_instance_valid(honey):
+		honey.perform("curious", 3.0)
 
 
 func _add_friends() -> void:

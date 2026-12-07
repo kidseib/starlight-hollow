@@ -1,0 +1,185 @@
+extends SceneTree
+
+## 11.16 conversion proof. The 25 physical station rows and the nine converted
+## stage rows must really build body verbs, not just carry a label. The test
+## walks a converted letter sequence, carries a converted shape to its hollow,
+## and checks that the four memory rows and five Falls bridge rows deliberately
+## keep their answer rows.
+
+const GAME := preload("res://world/meadow.tscn")
+
+var errors := 0
+var game
+var explorer: Explorer
+var base := "user://lesson-conversion-%d" % Time.get_ticks_usec()
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	game = GAME.instantiate()
+	game.save_base = base
+	root.add_child(game)
+	explorer = game.explorer
+	await _frames(6)
+	game._enter()
+	await _frames(5)
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		game.cinematic.finish()
+	await _wake_meadow()
+
+	var quiz_stations := 0
+	var physical_stations := 0
+	var quiz_puzzles := 0
+	var physical_puzzles := 0
+	var quiz_station_ids := []
+	var quiz_puzzle_ids := []
+	for zone: Dictionary in game.catalog.zones.values():
+		for spec: Dictionary in zone.stations:
+			if str(spec.get("kind", "")) in ["pick", "sequence", "pattern", "memory", "pages", "rhythm"]:
+				quiz_stations += 1
+				quiz_station_ids.append(str(spec.get("id", "")))
+			else:
+				physical_stations += 1
+		for spec: Dictionary in zone.puzzles:
+			if str(spec.get("kind", "")) in ["pick", "sequence"]:
+				quiz_puzzles += 1
+				quiz_puzzle_ids.append(str(spec.get("id", "")))
+			else:
+				physical_puzzles += 1
+	_check(physical_stations == 25, "25 of 29 station lessons are physical (%d)" % physical_stations)
+	_check(quiz_stations == 4, "Only four station rows remain quiz-shaped (%d)" % quiz_stations)
+	_check(physical_puzzles == 13, "Thirteen staged mechanisms are physical (%d)" % physical_puzzles)
+	_check(quiz_puzzles == 5, "Only five staged rows remain quiz-shaped (%d)" % quiz_puzzles)
+
+	# The four survivors are memory rows, not accidental pick rows.
+	for id in ["peaks-memory3", "peaks-memory4", "words-animals", "cove-memory"]:
+		var spec := _spec(id)
+		_check(not spec.is_empty() and str(spec.get("kind", "")) == "memory" and not spec.has("physical"),
+			"%s deliberately keeps its demonstrated memory row" % id)
+	# The five staged survivors are the Falls rising-bridge mechanisms. Their
+	# answer rows are what make the authored bridge pieces rise one at a time.
+	for id in ["falls-steps", "falls-twenty", "falls-spouts", "falls-fives", "falls-bridge"]:
+		var spec := _spec(id)
+		_check(not spec.is_empty() and str(spec.get("kind", "")) in ["pick", "sequence"] and not spec.has("physical"),
+			"%s deliberately keeps its staged bridge row" % id)
+
+	# A converted pattern keeps the visible pattern card; without it the body
+	# verb would turn "what comes next?" into a blind guess.
+	game._travel("peaks")
+	await _frames(12)
+	var pattern: LessonStation = _lesson("peaks-ab")
+	_check(pattern != null and pattern.physical == "carry" and pattern.item_nodes.size() == 3,
+		"The pattern lesson is a carry lesson")
+	if pattern != null:
+		_check(pattern.targets.is_empty(), "The pattern lesson has no answer row")
+		_check(pattern.find_child("PatternCard", true, false) != null, "The pattern lesson still shows its pattern card")
+		_check(pattern.definition.pattern.size() == 5, "The pattern itself is unchanged")
+
+	# Carry the circle to the hollow with the ordinary body. No select() call.
+	var shape: LessonStation = _lesson("peaks-shape")
+	_check(shape != null and shape.physical == "carry" and shape.targets.is_empty(),
+		"The shape pick is a carry lesson with no answer row")
+	if shape != null:
+		var index := _choice_index(shape, "circle")
+		_check(index >= 0, "The circle stone exists")
+		explorer.position = shape.item_nodes[index].global_position + Vector3.UP * 0.2
+		await _frames(9)
+		_check(shape.carrying == index, "Walking onto the circle picks it up")
+		explorer.position = shape.fixture.global_position + Vector3(0, 0.2, 1.05)
+		await _frames(12)
+		_check(shape.solved and game.progress.solved.has("peaks-shape"),
+			"Carrying the circle solves the shape pick")
+
+	# Storysong Glade's letter sequence is a real step circuit.
+	game._travel("words")
+	await _frames(12)
+	var word: LessonStation = _lesson("words-cat")
+	_check(word != null and word.physical == "step" and word.targets.is_empty(),
+		"The word-building sequence is a step lesson with no answer row")
+	if word != null:
+		for letter: String in ["C", "A", "T"]:
+			var index := _choice_index(word, letter)
+			explorer.position = word.step_pads[index].global_position + Vector3.UP * 0.12
+			await _frames(10)
+		_check(word.solved and game.progress.solved.has("words-cat"), "Walking C, A, T solves the word")
+
+	# The Grove sound sequence and two-word stage preserve their answer data and
+	# build a body verb; the stage itself opens from the same completed signal.
+	game._travel("grove")
+	await _frames(12)
+	var sounds: LessonStation = _puzzle_lesson("grove-sounds")
+	_check(sounds != null and sounds.physical == "step" and sounds.targets.is_empty(),
+		"The Grove sound sequence is a step lesson with no answer row")
+	if sounds != null:
+		_check(sounds.definition.answers == ["s", "u", "n"], "The Grove sound answer did not change")
+		_check(game.island.stage_parts.has("grove-sounds"), "The converted Grove sound row is still a staged mechanism")
+	var bramble: LessonStation = _puzzle_lesson("grove-bramble")
+	_check(bramble != null and bramble.physical == "carry" and bramble.targets.is_empty(),
+		"The Grove word pick is a carry lesson with no answer row")
+	if bramble != null:
+		_check(bramble.definition.answers == ["moss"], "The Grove word answer did not change")
+
+	await _stop()
+	print("Lesson conversion smoke: %d failure(s)" % errors)
+	quit(1 if errors else 0)
+
+
+func _spec(id: String) -> Dictionary:
+	for zone: Dictionary in game.catalog.zones.values():
+		for spec: Dictionary in zone.stations + zone.puzzles:
+			if str(spec.get("id", "")) == id:
+				return spec
+	return {}
+
+
+func _lesson(id: String) -> LessonStation:
+	for item: LessonStation in game.island.lessons:
+		if str(item.definition.get("id", "")) == id:
+			return item
+	return null
+
+
+func _puzzle_lesson(id: String) -> LessonStation:
+	for item: LessonStation in game.island.lessons:
+		if str(item.definition.get("id", "")) == id and game.island.stage_parts.has(id):
+			return item
+	return null
+
+
+func _choice_index(lesson: LessonStation, key: String) -> int:
+	for i in lesson.choices.size():
+		if str(lesson.choices[i].get("key", "")) == key:
+			return i
+	return -1
+
+
+func _wake_meadow() -> void:
+	game.opening.rescue_ready = true
+	for beam: String in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
+		game.opening.collect(beam)
+	game._set_opening_visibility()
+	await _frames(6)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(ok: bool, message: String) -> void:
+	if ok:
+		print("PASS: ", message)
+		return
+	errors += 1
+	printerr("FAIL: " + message)
+
+
+func _stop() -> void:
+	if is_instance_valid(game):
+		game.queue_free()
+	await process_frame
+	for slot in 2:
+		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
