@@ -65,17 +65,18 @@ environment, loudness, controller/touch and draw-call work stays on W-09,
 W-11, W-12, W-13 and W-18.
 
 **Playtest proportions and spike audit (7 Dec 2026, `2318b11`; no new tag).** The
-stamped build is `builds/2026-12-06_1700_715e3ee/StarlightHollow.exe`
-(212,182,856 bytes, SHA-256 `56b2b855…f34d3c`, `godot-alpha.11.3`). The
+stamped build is `builds/2026-12-06_1714_e3e5f40/StarlightHollow.exe`
+(212,183,128 bytes, SHA-256 `4e151e6d…b261a6`, `godot-alpha.11.3`). The
 playtest report that the blaster's scale against the Leafwhisk was wrong was
 correct and the direction was **too small**: camera projection put the held
 Starbolt at ≈18% of screen height against the Leafwhisk head's ≈32%, so the
 scene scale moved 0.48 → 0.64 and the hold 0.92 → 0.84 m, now ≈26%. Three
-packaged `-NoPrewarm` route runs passed 46/0/0 with **139.1 / 140.2 / 139.8 fps
-mean, p95 10.61–10.78 ms, worst 13.93 / 12.99 / 15.12 ms**, and **0 frames over
-the 22.2 ms budget in any run** — no spike ships. The slowest frames repeat in
-the first-sunbeam window (12.8–15.5 s) and at the sampling boundary but stay
-7–9 ms under budget; the gate now fails above three over-budget frames. Editor-only runs still show 32–55 ms frames at three fixed beats (Grove
+packaged `-NoPrewarm` route runs passed 46/0/0 with **139.3 / 139.5 / 138.9 fps
+mean, p95 10.88–10.96 ms, worst 13.33 / 15.34 / 14.69 ms**; **7 / 44 / 21 frames
+over 12 ms (0.1–0.8%), 0 / 1 / 0 over 15 ms, none over the 22.2 ms budget**.
+No spike ships. The slowest frames repeat in the first-sunbeam window
+(12.8–15.5 s) and at the sampling boundary but stay 7–9 ms under budget; the
+gate now fails above three over-budget frames. Editor-only runs still show 32–55 ms frames at three fixed beats (Grove
 arch, lesson arrival, lesson solve); that is tooling overhead to profile, not a
 shipping cadence. The worst-frame gate is now mean ≥75 fps, p95 ≤22.2 ms and at most three over-budget frames.
 

@@ -1,9 +1,9 @@
 # Iteration 86 — playtest proportions, spike audit and a re-stamped first five
 
-**Date:** 7 December 2026 (00:51 UTC build)
-**Code:** `715e3ee` on `godot-development`
-**Build:** `builds/2026-12-06_1700_715e3ee/` — `godot-alpha.11.3`, 212,182,856 bytes,
-SHA-256 `56b2b85563a00bfd6bcadd191431f62eaac3d11767044b58486a5a713ef34d3c`
+**Date:** 7 December 2026 (01:03 UTC build)
+**Code:** `e3e5f40` on `godot-development`
+**Build:** `builds/2026-12-06_1714_e3e5f40/` — `godot-alpha.11.3`, 212,183,128 bytes,
+SHA-256 `4e151e6d2ff9f484d4f9dbf81a82ec608cef66ea5017f8825cf3157200b261a6`
 **Tag:** none moved
 
 ## What the playtest said
@@ -40,7 +40,7 @@ noted for anyone measuring this model again.
 
 Evidence: `godot/tools/qa/qa_tool_proportions.gd` prints the held and authored bounds and
 captures both tools from the same camera and spot;
-`builds/2026-12-06_1700_715e3ee/proportions-starbolt.png` and
+`builds/2026-12-06_1714_e3e5f40/proportions-starbolt.png` and
 `…/proportions-leafwhisk.png` are the stills. Neither is a human visual review, and no
 other aspect ratio was checked.
 
@@ -51,19 +51,21 @@ The packaged EXE was driven through the whole first-five route three times with
 counts frames over the 22.2 ms (45 fps) budget and fails above three of them, so a cadence
 fails the gate instead of being argued about.
 
-| Run | Frames | Mean fps | Mean ms | p95 | p99 | Worst | Over 22.2 ms |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 5,327 | 139.1 | 7.19 | 10.61 | 11.67 | 13.93 ms | **0** |
-| 2 | 5,482 | 140.2 | 7.13 | 10.61 | 11.11 | 12.99 ms | **0** |
-| 3 | 5,470 | 139.8 | 7.15 | 10.78 | 11.67 | 15.12 ms | **0** |
+| Run | Frames | Mean fps | Mean ms | p95 | p99 | Worst | >12 ms | >15 ms | >22.2 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5,607 | 139.3 | 7.18 | 10.89 | 11.53 | 13.33 ms | 7 | 0 | **0** |
+| 2 | 5,613 | 139.5 | 7.17 | 10.96 | 11.90 | 15.34 ms | 44 | 1 | **0** |
+| 3 | 5,433 | 138.9 | 7.20 | 10.88 | 11.43 | 14.69 ms | 21 | 0 | **0** |
 
 Every run: 46 checks, 0 failures, 0 soft locks, 0 teleports, 0 look/move fallbacks, real
 Play press, lesson first/practice/replay and the disk reload all true.
 
-**Verdict: no frame over budget, so no spike.** The slowest frames repeat in the same
-window — the first Leafwhisk and sunbeam beats at 12.8–15.5 s, plus the first sampled frame
-at the handoff — at 12.99–15.12 ms, which is 7–9 ms under the 22.2 ms budget. That is a
-small repeatable cost, not a hitch; p95 is 10.6–10.8 ms and p99 stays at 11.7 ms.
+**Verdict: no frame over budget, so no spike.** Frequency: **0.1%, 0.8% and 0.4% of
+frames crossed 12 ms; 0, 1 and 0 crossed 15 ms; none crossed 22.2 ms.** The slowest
+frames repeat in the same window — the first Leafwhisk and sunbeam beats at 12.8–15.5 s,
+plus the first sampled frame at the handoff — at 13.33–15.34 ms, 7–9 ms under the budget.
+That is a small repeatable cost, not a hitch; p95 is 10.88–10.96 ms and p99 is
+11.43–11.90 ms.
 
 For completeness, the same route run from the editor on this machine does show three
 32–55 ms frames at fixed beats: Grove arch opening (≈18.47 s), lesson arrival (≈25.64 s)
@@ -74,7 +76,7 @@ shipping defect.
 ## Verification run
 
 - Three packaged first-five runs, 46 checks / 0 failures / 0 soft locks each
-  (`builds/2026-12-06_1700_715e3ee/SMOKE.txt`, `first_five.json`, `first_five_run1.json`,
+  (`builds/2026-12-06_1714_e3e5f40/SMOKE.txt`, `first_five.json`, `first_five_run1.json`,
   `first_five_run2.json`, `SPREAD.txt`).
 - The Windows driver's stricter manifest: exact 46 names, no duplicates, positive
   turn/pitch injections, `teleports == 0`, `play_pressed == true`, cold-open lines and

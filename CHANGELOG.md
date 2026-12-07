@@ -16,9 +16,9 @@ Release notes for every build are generated from this file by
 
 **The first tool you hold no longer looks like a toy next to the second one.** No new tag.
 
-- Run `builds/2026-12-06_1700_715e3ee/StarlightHollow.exe` (212,182,856 bytes, SHA-256 `56b2b855…f34d3c`, `godot-alpha.11.3`). No installer or account.
+- Run `builds/2026-12-06_1714_e3e5f40/StarlightHollow.exe` (212,183,128 bytes, SHA-256 `4e151e6d…b261a6`, `godot-alpha.11.3`). No installer or account.
 - The Starbolt was **too small**. Camera projection put it at roughly 18% of screen height while the Leafwhisk head covered about 32%; it is now scaled from 0.48 to 0.64 and held slightly closer (about 26%), so both tools read at the same visual weight and the Leafwhisk is still the larger, two-handed one.
-- The packaged first-five route was driven three times end to end: **46 checks, 0 failures, 0 soft locks, 0 teleports** each, **139–140 fps mean, p95 10.61–10.78 ms, worst frame 12.99–15.12 ms**. No frame went over the 22.2 ms budget in any run, and the slowest ones repeat in the first-sunbeam window while staying 7–9 ms under budget, so there is no hitch at a story beat or on a cadence. The route now counts over-budget frames and fails above three, so a future cadence cannot pass.
+- The packaged first-five route was driven three times end to end: **46 checks, 0 failures, 0 soft locks, 0 teleports** each, **139–140 fps mean, p95 10.88–10.96 ms, worst frame 13.33–15.34 ms**. Only 7–44 frames out of ~5,500 (0.1–0.8%) cross 12 ms, at most one crosses 15 ms, and **none crosses the 22.2 ms budget**, so there is no hitch at a story beat or on a cadence. The route now counts the over-12, over-15 and over-budget frames and fails above three over budget, so a future cadence cannot pass.
 - Automated evidence only: no human, child, controller or touch review.
 
 ## Packaged first-five route and frame floor — 6 December 2026 (godot-development)
