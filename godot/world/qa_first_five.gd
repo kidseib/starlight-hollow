@@ -70,7 +70,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	game = get_parent()
 	explorer = game.explorer if is_instance_valid(game) else null
-	for arg in OS.get_cmdline_args():
+	var all_args: Array = OS.get_cmdline_args()
+	all_args.append_array(OS.get_cmdline_user_args())
+	for arg in all_args:
 		if arg.begins_with("--qa-out="):
 			out_dir = arg.get_slice("=", 1)
 		elif arg.begins_with("--qa-first-five-budget="):
@@ -116,7 +118,9 @@ func _run() -> void:
 	# measured slice. The product boot warmup normally covers this; the QA pass
 	# is kept as a deterministic fallback for a build whose hidden viewport was
 	# skipped. `--qa-first-five-no-prewarm` proves the product path alone.
-	if "--qa-first-five-no-prewarm" not in OS.get_cmdline_args():
+	var run_args: Array = OS.get_cmdline_args()
+	run_args.append_array(OS.get_cmdline_user_args())
+	if "--qa-first-five-no-prewarm" not in run_args:
 		await _prewarm_route_visuals()
 	await _prewarm_input()
 	# Let the one-frame material/particle/input warmup settle before the
