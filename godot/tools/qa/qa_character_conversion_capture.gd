@@ -37,6 +37,16 @@ func _run() -> void:
 		if not game.warmup_running and game.warmup_done:
 			break
 		await physics_frame
+	if game.character_beat_previews_built != 1:
+		errors += 1
+		push_error("The loading veil did not warm both character beats once")
+	for clip_id in ["story-grove-bramble-nap", "story-grove-bramble-nap-repeat",
+			"story-peaks-warm-inside", "story-peaks-warm-inside-repeat"]:
+		if not game.catalog.recordings.has(clip_id):
+			errors += 1
+			push_error("The loading veil did not decode " + clip_id)
+	print("PREWARM: character beats=%d, decoded clips=%d" % [
+		game.character_beat_previews_built, game.catalog.recordings.size()])
 	game.explorer.set_active(true)
 	# A free camera avoids the player collider being pushed out of a hillside
 	# (and the first-person body sitting under every wide station shot).
@@ -138,7 +148,9 @@ func _shot_station(id: String, label: String) -> void:
 				friend.visible = false
 	explorer.global_position = station.to_global(Vector3(0, 0, 5.0))
 	var gap := 7.4 if after else 6.8
-	_frame_at(station.to_global(Vector3(0, 2.2, gap)), station.global_position + Vector3.UP * 1.6, label)
+	var side := -3.8 if label == "words-letter" else 0.0
+	var eye := 4.8 if label == "words-letter" else 2.2
+	_frame_at(station.to_global(Vector3(side, eye, gap)), station.global_position + Vector3.UP * (0.7 if label == "words-letter" else 1.6), label)
 	await _frames(7)
 
 	await _capture(label)

@@ -7,6 +7,7 @@ Binary: 196,516,848 bytes, SHA-256 `a212541d284fd6ca62795121d1bf7d22197d2ef52b8a
 |---|---|
 | `suite.log` | **39/39 scripts PASS, exit 0**; `character_beats`, `lesson_conversion`, `lesson_budget`, `moving_targets` all 0 failures |
 | `parse_gate.log` | **PASS — 148 scripts, 3 shaders, 0 broken** |
+| `warmup_capture.log` | Windowed loading-veil pass: **character beat previews built = 1**, **153 clips decoded**, capture **0 failures** |
 | `route-1.txt` / `.json` / `.log` | Packaged 1920×1080 first-five, **46/46 checks, 0 failures, 0 soft locks, 0 fallbacks**, 132.67 fps mean / 7.54 ms mean / 14.58 ms worst, **0 frames over 22.2 ms** |
 | `route-2.txt` / `.json` / `.log` | Packaged 1920×1080 first-five, **46/46 checks, 0 failures, 0 soft locks, 0 fallbacks**, 134.40 fps mean / 7.44 ms mean / 14.38 ms worst, **0 frames over 22.2 ms** |
 

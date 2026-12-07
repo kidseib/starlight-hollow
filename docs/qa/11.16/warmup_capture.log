@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+PREWARM: character beats=1, decoded clips=153
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+CAPTURE: build/qa/character-conversion/grove-beat.png
+CAPTURE: build/qa/character-conversion/grove-resident.png
+StageDressing: Puzzle0Closed replaced 8 plate(s)
+StageDressing: Puzzle0Open replaced 6 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StageDressing: peaks-puzzles replaced 34 plate(s)
+CAPTURE: build/qa/character-conversion/peaks-beat.png
+CAPTURE: build/qa/character-conversion/peaks-resident.png
+CAPTURE: build/qa/character-conversion/peaks-pattern.png
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+CAPTURE: build/qa/character-conversion/words-letter.png
+Character/conversion capture: 0 failure(s)

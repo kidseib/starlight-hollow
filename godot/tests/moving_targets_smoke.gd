@@ -32,13 +32,16 @@ func _run() -> void:
                 # 11.16 converted Cove's tide-pool answer row to stepped pads. The
                 # obstacle is still the moving-tide station, but its physical
                 # mechanism is a fixed fan of pads, not a drifting answer target.
-                if lesson.targets.is_empty():
+                if str(lesson.definition.get("id", "")) == "cove-tide":
                         _check(lesson.physical == "step" and lesson.step_pads.size() >= 2,
-                                zone + " moving station keeps its step pads")
+                                zone + " deliberate tide-pool conversion keeps its step pads")
                         var start: Vector3 = lesson.step_pads[0].position
                         await _frames(18)
                         _check(start.distance_to(lesson.step_pads[0].position) < 0.001,
                                 zone + " step pads hold their landing spots")
+                        continue
+                if lesson.targets.is_empty():
+                        _check(false, zone + " moving lesson has an answer target or is cove-tide")
                         continue
                 var start := lesson.targets[0].position
                 await _frames(18)

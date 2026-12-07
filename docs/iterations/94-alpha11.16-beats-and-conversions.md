@@ -89,6 +89,8 @@ survivors are exactly the intended set.
 - `lesson_conversion`, `character_beats` and `moving_targets` are 0 failures.
 - **Full suite: 39/39 PASS, exit 0** (`docs/qa/11.16/suite.log`).
 - **Parse gate: 148 scripts, 3 shaders, 0 broken.**
+- Windowed loading-veil pass: **character beat previews built = 1**, **153
+  clips decoded**, capture 0 failures (`docs/qa/11.16/warmup_capture.log`).
 - **Two packaged 1920×1080 first-five routes: 46/46, 0 failures, 0 soft
   locks, 0 input fallbacks, 0 frames over 22.2 ms**; 132.67 / 134.40 fps mean,
   7.54 / 7.44 ms mean, 14.58 / 14.38 ms worst.

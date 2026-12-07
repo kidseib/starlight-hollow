@@ -100,10 +100,12 @@ func _run() -> void:
 	_check(word != null and word.physical == "step" and word.targets.is_empty(),
 		"The word-building sequence is a step lesson with no answer row")
 	if word != null:
-		for letter: String in ["C", "A", "T"]:
+		for i in 3:
+			var letter: String = ["C", "A", "T"][i]
 			var index := _choice_index(word, letter)
 			explorer.position = word.step_pads[index].global_position + Vector3.UP * 0.12
 			await _frames(10)
+			_check(word.progress == i + 1, "Walking %s advances the word to %d/3" % [letter, i + 1])
 		_check(word.solved and game.progress.solved.has("words-cat"), "Walking C, A, T solves the word")
 
 	# The Grove sound sequence and two-word stage preserve their answer data and

@@ -89,7 +89,8 @@ learning stops of 47** (4 station memories + 5 staged Falls bridges).
 
 **Verification:** **39/39 suite scripts pass** (`character_beats` and
 `lesson_conversion` are new; `lesson_budget`, `moving_targets` are green), the
-parse gate is **148 scripts, 3 shaders, 0 broken**, and both packaged
+parse gate is **148 scripts, 3 shaders, 0 broken**, a windowed loading-veil
+pass reports **both beat previews built once and 153 clips decoded**, and both packaged
 1920×1080 first-five routes on the stamped binary are **46/46 checks, 0
 failures, 0 soft locks, 0 input fallbacks**, at **0 frames over 22.2 ms**:
 132.67 / 134.40 fps mean, 7.54 / 7.44 ms mean, 14.58 / 14.38 ms worst. The
@@ -121,6 +122,10 @@ SHA-256 `a212541d…5e1040cf`, `godot-alpha.11.16`). Evidence is in
 | Before: answer cards | After: letter step pads |
 | --- | --- |
 | <img src="docs/screenshots/11.16-character/words-letter-before.png" width="470" alt="The old Storysong letter answer cards"> | <img src="docs/screenshots/11.16-character/words-letter-after.png" width="470" alt="The Storysong letter step pads"> |
+
+The Words still is a composition record from the approach; the C→A→T circuit
+itself is walked and asserted in `lesson_conversion`, not inferred from the
+framing.
 
 ## Build 11.15 — Learning by doing in Tallybrook Falls and Pebblecount Cove
 

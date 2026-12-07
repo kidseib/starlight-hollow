@@ -36,7 +36,6 @@ func _run() -> void:
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
 		game.cinematic.finish()
 	await _wake_meadow()
-
 	for page_id: String in PAGE_IDS:
 		_check(AdventureSave.STORY_PAGE_IDS.has(page_id), "%s is an allow-listed Story page" % page_id)
 	_check(AdventureSave.STORY_PAGE_IDS.has(AdventureSave.STORY_PAGE_GROVE_STARRY),
@@ -162,26 +161,59 @@ func _run() -> void:
 	quit(1 if errors else 0)
 
 
-## The same player surface as the keepsake test: stand on the approach, aim the
-## camera at the ordinary target, and press E. No direct target.zap().
+## The new beats are reached by walking, not by writing the final camera spot.
+## Start outside range on the ordinary approach, hold forward through the real
+## Explorer physics, then aim and press E. The keepsake targets keep the older
+## direct-approach helper because their star-gated props are tested separately.
 func _use_beat(beat: CharacterBeat) -> void:
-	await _use_target(beat.target)
-
-
-func _use_target(target: ZapTarget) -> void:
-	var explorer: Explorer = game.explorer
-	explorer.set_active(true)
+	var target := beat.target
+	var player: Explorer = game.explorer
+	player.set_active(true)
 	var forward := -target.global_transform.basis.z
 	forward.y = 0
 	if forward.length() < 0.01:
 		forward = Vector3.FORWARD
 	forward = forward.normalized()
-	explorer.position = target.global_position + forward * 5.2
+	player.position = target.global_position + forward * 8.0
+	await _frames(8)
+	_aim_at(target.global_position)
+	var before := player.global_position
+	Input.action_press("forward")
+	for i in 180:
+		await physics_frame
+		if player.global_position.distance_to(target.global_position) < 5.2:
+			break
+	Input.action_release("forward")
+	await _frames(5)
+	_check(before.distance_to(player.global_position) > 1.0,
+		"%s is reached by real walking, not a camera write" % beat.zone)
+	_check(player.global_position.distance_to(target.global_position) < 6.0,
+		"%s is inside the ordinary interaction range after the walk" % beat.zone)
+	_aim_at(target.global_position)
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(17)
+
+
+func _aim_at(point: Vector3) -> void:
+	var player: Explorer = game.explorer
+	var offset := point - player.camera.global_position
+	player.rotation.y = atan2(-offset.x, -offset.z)
+	player.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+
+
+func _use_target(target: ZapTarget) -> void:
+	var player: Explorer = game.explorer
+	player.set_active(true)
+	var forward := -target.global_transform.basis.z
+	forward.y = 0
+	if forward.length() < 0.01:
+		forward = Vector3.FORWARD
+	forward = forward.normalized()
+	player.position = target.global_position + forward * 5.2
 	await _frames(7)
-	var point := target.global_position
-	var offset := point - explorer.camera.global_position
-	explorer.rotation.y = atan2(-offset.x, -offset.z)
-	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+	_aim_at(target.global_position)
 	_key(KEY_E, true)
 	await _frames(3)
 	_key(KEY_E, false)

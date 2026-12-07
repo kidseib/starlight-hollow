@@ -78,6 +78,12 @@ are staged performances, not answer rows.
 | Cove | `cove-tide` | step | tide-pool | **no** | Step **f, i, sh**; the pool opens on completion |
 | Hollow | `hollow-moon` | carry | word | **no** | Carry the **moon** word-stone to the lantern socket |
 
+`cove-tide` deliberately becomes a fixed fan of f/i/sh step pads. Its learning
+objective is the letter sequence; the old drifting answer target was the
+presentation of that row, not a separate mechanic. The `moving` flag remains on
+the station as zone dressing, and `moving_targets_smoke` now pins the deliberate
+static-pad conversion by id instead of silently accepting any targetless lesson.
+
 **Counts:** 18 puzzles, **5 `pick`/`sequence` rows remain**, all five in the
 Falls crossing family. The other 13 are already physical verbs, pages or rhythm.
 The total honest quiz count across both ledgers is **9 of 47 learning stops**
