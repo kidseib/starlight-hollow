@@ -14,6 +14,7 @@ const FALLS_WHEEL_MODEL := "res://assets/models/falls-wheel.glb"
 const PEAKS_SPIRE_MODEL := "res://assets/models/peaks-spire.glb"
 const COVE_LIGHTHOUSE_MODEL := "res://assets/models/cove-lighthouse.glb"
 const STORYSONG_STAGE_MODEL := "res://assets/models/storysong-stage.glb"
+const MOON_OBSERVATORY_MODEL := "res://assets/models/lantern-moon-observatory.glb"
 
 ## The explicit return contract between the art builders and IslandRuntime.
 ## Builders may leave a field null when a kind has no such part. Runtime code
@@ -428,13 +429,15 @@ static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts)
 	# warm light stay code-owned so the existing wonder and hour palette keep
 	# working. The authored model is joined to six material surfaces, not one
 	# node per block.
-	var model := _model("res://assets/models/lantern-moon-observatory.glb")
+	var model := _model(MOON_OBSERVATORY_MODEL)
 	if model != null:
 		landmark.add_child(model)
 	else:
 		push_error("LandmarkArt: lantern-moon-observatory.glb is missing")
-		_solid(landmark, _cylinder(1.9, 0.5), Vector3(0, 0.25, 0))
 		Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), Scenery.material(Color("#b9aa92")))
+	# Collision is code-owned on both paths so the authored base stays solid and
+	# the missing-model fallback keeps the old footprint.
+	_solid(landmark, _cylinder(1.9, 0.5), Vector3(0, 0.25, 0), "MoonBase")
 	Scenery.orb(landmark, 1.26, Vector3(0, 2.30, 0), glow)
 	for i in 7:
 		var angle := TAU * i / 7.0
@@ -456,7 +459,7 @@ static func warm_preview(host: Node3D) -> Node3D:
 	holder.name = "LandmarkWarmupPreview"
 	holder.position = Vector3(0, -84, 0)
 	host.add_child(holder)
-	var model := _model("res://assets/models/lantern-moon-observatory.glb")
+	var model := _model(MOON_OBSERVATORY_MODEL)
 	if model != null:
 		holder.add_child(model)
 	return holder

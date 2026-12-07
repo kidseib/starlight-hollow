@@ -2,9 +2,10 @@
 
 **Targets**
 
-- `KINDS.moon` — the last procedural landmark kind, at Lantern Hollow.
 - `IslandRuntime._add_portal` — the repeated procedural vault used by every
-  island portal.
+  island portal. This is the **counted** W-09 replacement, moving 5/10 to 6/10.
+- `KINDS.moon` — the last procedural landmark kind, at Lantern Hollow. It is an
+authored bonus outside W-09's recorded ten and is **not counted**.
 
 **Models**
 
@@ -22,9 +23,10 @@ texture or reference image is included. Full credits are in
 **Tests**
 
 - `godot/tests/w09_setpieces_smoke.gd` — **0 failures** (`w09-setpieces.log`).
-  It covers both model scenes, six material surfaces per model, moon ring and
-  node count, the missing-model fallback, every portal arch, and the warmup
-  point.
+  It covers both model scenes, exact six material surfaces per model, the moon
+  base collision, every portal arch on every island, the warmup point, the
+  authored preview helper and the missing-model helper's null return. It does
+  not force a live missing-import fallback.
 - `godot/tools/qa/qa_w09_capture.gd` — **3 checks, 0 failures, 52 s**
   (`capture-after.log`).
 - Before capture uses the `a8e7f8c` worktree and the same capture script:
@@ -33,7 +35,7 @@ texture or reference image is included. Full credits are in
 
 **Full suite**
 
-`11.15-w09-suite` — **37 scripts, 37/37 PASS, exit 0** (`suite.log`).
+`11.15-w09-suite-6` — **37 scripts, 37/37 PASS, exit 0** (`suite.log`).
 
 **Stills**
 

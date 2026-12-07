@@ -69,10 +69,12 @@ appears in the Falls and a review booth in the Cove; Wick and Admiral Pinch move
 there for the return visit, and one zap plays their staged character moment and
 earns one Story page. The hero mill wheel and lighthouse were already authored
 in 11.3, so these are second authored landmark/character anchors, not a second
-replacement of the same hero prop. W-09 moves to **7/10** for two separate
-Blender set-piece replacements: the Lantern Hollow moon landmark (the last
-procedural landmark kind) and the repeated island portal arch used on every
-island. Both are pre-warmed; their stills are in `docs/screenshots/11.15-w09/`.
+replacement of the same hero prop. W-09 moves from 5/10 to **6/10** for the
+repeated island portal arch, one of the recorded repeated-prop targets. The
+Lantern Hollow moon observatory is a sixth authored landmark kind outside the
+recorded ten, so it is a bonus improvement and is **not** counted. Four recorded
+targets remain. Both props are pre-warmed; stills are in
+`docs/screenshots/11.15-w09/`.
 
 ### What you'll notice in this build
 
@@ -124,7 +126,7 @@ island. Both are pre-warmed; their stills are in `docs/screenshots/11.15-w09/`.
 | --- | --- | --- | --- |
 | <img src="docs/screenshots/11.15-zone-lift/falls-landmark-before.png" width="230" alt="Falls mill wheel before"> | <img src="docs/screenshots/11.15-zone-lift/falls-landmark-after.png" width="230" alt="Falls mill wheel after"> | <img src="docs/screenshots/11.15-zone-lift/cove-landmark-before.png" width="230" alt="Cove lighthouse before"> | <img src="docs/screenshots/11.15-zone-lift/cove-landmark-after.png" width="230" alt="Cove lighthouse after"> |
 
-#### W-09 — moon landmark, before and after
+#### W-09 bonus — moon landmark, before and after (not counted)
 
 | Before: procedural ring and disc | After: authored observatory |
 | --- | --- |
@@ -138,12 +140,12 @@ island. Both are pre-warmed; their stills are in `docs/screenshots/11.15-w09/`.
 
 **Verification for this pass:** the full headless suite is **37 scripts / 37
 PASS / exit 0**; the parse gate is **144 scripts, 3 shaders, 0 broken**. The
-stamped Windows build is `builds/2026-12-07_0845_11.15/` (196,296,344 bytes,
-SHA-256 `149580fc…403377a4`, `godot-alpha.11.15`). The W-09 smoke test is
+stamped Windows build is `builds/2026-12-07_0915_11.15/` (196,296,376 bytes,
+SHA-256 `7f287173…3e5283e1`, `godot-alpha.11.15`). The W-09 smoke test is
 **0 failures** and the W-09 capture is **3 checks, 0 failures**. The packaged
 1920×1080 46-check route passed twice on this exact binary, both clean across
-the frame budget: **0 frames over 22.2 ms**, mean **131.9 / 129.2 fps**, p95
-**11.33 / 11.72 ms**, worst **14.81 / 16.67 ms**. This is automated evidence
+the frame budget: **0 frames over 22.2 ms**, mean **131.5 / 133.1 fps**, p95
+**11.67 / 11.46 ms**, worst **14.67 / 13.67 ms**. This is automated evidence
 only: no human, child, controller or touch review. Logs and all route JSONs
 are in `docs/qa/11.15-w09/` and `docs/qa/11.15-zone-lift/`.
 

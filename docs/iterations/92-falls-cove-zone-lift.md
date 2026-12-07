@@ -52,8 +52,8 @@ builder chooses from those fields).
   props are the second authored landmark/character anchor in each zone, not a
   second replacement of the same hero landmark. They occupy reserved empty
   patches; they are additions and are not counted in W-09. The later 11.15
-  W-09 slice replaces the moon landmark and repeated portal arch, moving the
-  count to **7/10**.
+  W-09 slice replaces the repeated portal arch, moving the count to **6/10**.
+  The moon observatory is a bonus sixth landmark kind and is not counted.
 
 Both props are gated on the star already existing at island load. That is the
 same test that the focused smoke uses: star in this load does not build the

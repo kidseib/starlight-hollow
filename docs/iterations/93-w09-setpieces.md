@@ -3,12 +3,12 @@
 **Built**
 
 - Replaced the last procedural `LandmarkArtBuilder` kind, `KINDS.moon`, with
-  `lantern-moon-observatory.glb`: a carved stone base and stair, eight orbit
+  `lantern-moon-observatory.glb` (**bonus**, outside W-09's recorded ten): a carved stone base and stair, eight orbit
   piers, an eighteen-block ring with highlighted stones, paired lanterns and a
   finial. The code still owns the glow disc, seven orbiters, beam and OmniLight,
   so wonder-targeting, reduced motion and beacon state are unchanged.
 - Replaced every procedural portal vault in `IslandRuntime._add_portal` with
-  `island-arch.glb`: a timber arch and leaf brackets, sun-medallion keystone,
+  `island-arch.glb` (**counted W-09 target**): a timber arch and leaf brackets, sun-medallion keystone,
   hanging lanterns, planters and a star finial. The portal swirl, veil, lock
   thicket, destination title, travel logic and star gate stay code-owned.
 - Both models are original Blender 4.5.3 work from
@@ -24,17 +24,19 @@
 **Why these two**
 
 - `KINDS.moon` was the only landmark kind still built entirely by code, and the
-  moon is the centre of Lantern Hollow's frame.
-- The portal arch is the most repeated authored slot in the game. It is seen at
-  every island departure and arrival, so replacing the vault upgrades all seven
-  frames at once without adding a new system.
+  moon is the centre of Lantern Hollow's frame. It is a sixth landmark kind, not
+  one of W-09's recorded ten, so it is a visual bonus and is not counted.
+- The portal arch is the most repeated authored slot in the game and one of the
+  recorded repeated props. It is seen at every island departure and arrival, so
+  replacing the vault upgrades all seven frames at once without a new system.
 
 **Verification**
 
-- `w09_setpieces_smoke.gd` loads every island, checks the moon model's scene,
-  six material surfaces, ring/node count and fallback path, checks every portal
-  arch and a missing-model fallback, and verifies `island.landmark` is a warmup
-  point. **0 failures.**
+- `w09_setpieces_smoke.gd` loads every island, checks the moon model's scene and
+  exact six material surfaces, checks the base collision and the warmup point,
+  checks every portal arch and its six material surfaces, and verifies the
+  missing-model helper returns null and the authored moon preview builds.
+  **0 failures.** It does not force a live missing-import path.
 - `qa_w09_capture.gd` captured Meadow arch, Hollow moon, Hollow moon close and
   Hollow arch. Before stills come from the `a8e7f8c` worktree: **3 checks, 0
   failures, 52 s** after the base cleanup (50 s on the before tree).
@@ -45,8 +47,8 @@
 
 **Open**
 
-- Three W-09 placeholder targets remain (the same count as before this slice
-  minus the moon and the repeated arch). Character idles and broad human,
+- Four recorded W-09 placeholder targets remain (the same count as before this slice
+  minus the repeated arch); the moon is not counted. Character idles and broad human,
   controller and touch review also remain.
 - No real player view of the new models is claimed from these automated
   captures.

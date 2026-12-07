@@ -410,7 +410,7 @@ func _warm_hidden_views() -> void:
 			warm_camera.look_at(portal.global_position + Vector3.UP * 2.1, Vector3.UP)
 			warm_camera.current = true
 			await get_tree().process_frame
-			# The title sits at 5.18 m, above the first view's frame.
+			# The title sits at 5.88 m, above the first view's frame.
 			var title: Label3D = portal.get_meta("title_label") if portal.has_meta("title_label") else null
 			if is_instance_valid(title):
 				warm_camera.global_position = title.global_position + Vector3(0, -0.4, 4.0)

@@ -109,8 +109,9 @@ exactly one Story page on the first zap; a repeat zap retells without paying.
 - The hero mill wheel and lighthouse were already authored in 11.3. These are
 second authored landmark/character anchors in each zone. They occupy reserved
 empty patches; they are additions and are not counted in W-09. The separate
-W-09 slice replaces the moon landmark and the repeated portal arch, moving the
-count to **7/10**.
+W-09 slice replaces the repeated portal arch, moving the count to **6/10**. The
+moon observatory is a bonus sixth landmark kind outside the recorded ten and is
+not counted.
 
 ## Next slice
 
