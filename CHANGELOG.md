@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The first cold launch no longer hitches on the opening marker or the Grove trail.** A true cold launch (Godot shader cache and AMD OpenGL driver cache cleared) used to compile the opening marker on its first close view and the Grove trail on the frame it appeared, producing 129–150 ms frames. Those views, plus Honey's nest and the shape signpost, are now drawn under the existing loading veil. Three stored cold runs on the final build report 46/46 checks, 0 failures, **0 frames over 22.2 ms**, max 13.12–15.14 ms; the 17 s beat measured 13.12 ms. Gameplay and visuals are unchanged. Automated evidence only; no human or controller review.
+
 - **The four first-use story beats no longer hitch.** The golden bud's burst,
 the gate bloom, the lesson's answer sparkle and its feedback tones are built
 once at load and reused; the Meadow's voice lines are decoded at boot; the
