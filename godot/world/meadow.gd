@@ -534,10 +534,21 @@ func _warmup_points() -> Array[Vector3]:
 	if is_instance_valid(opening):
 		if is_instance_valid(opening.spark_sapling):
 			points.append(opening.spark_sapling.global_position)
+		if is_instance_valid(opening.marker):
+			points.append(opening.marker.global_position)
 		for tangle: Node3D in opening.tangles:
 			points.append(tangle.global_position)
 		for beam: Node3D in opening.beams.values():
 			points.append(beam.global_position)
+	if is_instance_valid(honey_nest):
+		points.append(honey_nest.global_position)
+	if is_instance_valid(station):
+		points.append(station.global_position)
+	if is_instance_valid(grove_trail):
+		for trail_piece: Node in grove_trail.get_children():
+			var trail_node := trail_piece as Node3D
+			if trail_node != null:
+				points.append(trail_node.global_position)
 	if is_instance_valid(island):
 		for lesson: LessonStation in island.lessons:
 			points.append(lesson.global_position)
