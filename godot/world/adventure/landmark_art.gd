@@ -425,10 +425,10 @@ static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Mat
 
 static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts) -> void:
 	var glow := Scenery.material(accent, 0.55)
-	# The stone observatory is authored; the moon disc, seven wanderers and the
-	# warm light stay code-owned so the existing wonder and hour palette keep
-	# working. The authored model is joined to six material surfaces, not one
-	# node per block.
+	# The stone observatory and low-poly moon face are authored; the seven
+	# wanderers, warm light and base collision stay code-owned so wonder and hour
+	# behaviour keep working. The authored model has seven material surfaces,
+	# not one node per block.
 	var model := _model(MOON_OBSERVATORY_MODEL)
 	if model != null:
 		landmark.add_child(model)
@@ -450,10 +450,10 @@ static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts)
 	landmark.add_child(light)
 
 
-## Draw the authored landmark that is not in the Meadow at boot once under the
-## loading veil. The portal arch is already in the Meadow; the moon observatory
-## is not, so a first visit to Lantern Hollow would otherwise compile its six
-## material surfaces on the arrival frame.
+	## Draw the authored landmark that is not in the Meadow at boot once under the
+	## loading veil. The portal arch is already in the Meadow; the moon observatory
+	## is not, so a first visit to Lantern Hollow would otherwise compile its seven
+	## material surfaces on the arrival frame.
 static func warm_preview(host: Node3D) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "LandmarkWarmupPreview"

@@ -2,7 +2,7 @@ extends SceneTree
 
 ## W-09 guard: the Lantern Hollow moon landmark and every repeated portal arch
 ## use the authored set pieces, not the old procedural fallback. The authored
-## model is required, its six material joins are exact, the moon base is solid,
+## model is required, its seven moon / six arch material joins are exact, the moon base is solid,
 ## and the moon is a registered warmup target. The missing-model helper itself
 ## returns null; the builders' loud fallbacks are the owner of that path.
 
@@ -40,8 +40,9 @@ func _run() -> void:
 			var arch: Node3D = portal.find_child("IslandArch", true, false) as Node3D
 			_check(arch != null, "Portal %s uses the authored arch" % str(portal.get_meta("destination")))
 			if arch != null:
-				_check(_material_surfaces(arch) == 6,
-					"Portal %s keeps its six material joins (%d)" % [str(portal.get_meta("destination")), _material_surfaces(arch)])
+				var arch_surfaces := _material_surfaces(arch)
+				_check(arch_surfaces == 6,
+					"Portal %s keeps its six material joins (%d)" % [str(portal.get_meta("destination")), arch_surfaces])
 		if id == "hollow":
 			_check_moon()
 
@@ -51,7 +52,8 @@ func _run() -> void:
 	_check(preview != null and preview.get_child_count() > 0,
 		"The authored moon preview builds for the loading-veil warmup")
 	if preview != null:
-		preview.queue_free()
+		preview.free()
+		await process_frame
 
 	await _stop()
 	print("W-09 set pieces smoke: %d failure(s)" % errors)

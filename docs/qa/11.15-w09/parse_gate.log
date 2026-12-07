@@ -1,5 +1,5 @@
 gate:    parse_gate_script.gd from the skill (the project has no gate scene at res://tools/ci/parse_gate.tscn)
 engine:  4.7.2.stable.official.ed1daf0bf
-run:     exit 0, 2 non-empty lines, log C:/Users/error/AppData/Local/Temp/godot_run.K1qbGv/run.log
+run:     exit 0, 2 non-empty lines, log C:/Users/error/AppData/Local/Temp/godot_run.XQcH9q/run.log
   | 3:PARSE-GATE: PASS - 144 scripts, 3 shaders, 0 broken
 GODOT-RUN: PASS

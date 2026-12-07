@@ -63,7 +63,3 @@ StageDressing: Puzzle0Closed replaced 7 plate(s)
 StageDressing: Puzzle0Open replaced 7 plate(s)
 StageDressing: hollow-puzzles replaced 14 plate(s)
 W-09 set pieces smoke: 0 failure(s)
-WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 2 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

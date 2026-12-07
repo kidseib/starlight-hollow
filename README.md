@@ -84,10 +84,10 @@ targets remain. Both props are pre-warmed; stills are in
 - **Pebblecount Cove:** counting, addition, take-away, matching and more are
   now shell, apple and fish stones at a tide hollow. The Admiral reviews the new
   stand on a return visit.
-- **Lantern Hollow's moon:** the flat orange disc is now an authored glowing
-  moon face with shallow craters, inside an authored stone observatory ring with
-  a carved base, eight orbit piers and paired lanterns, while the code still
-  owns the seven orbiters and light.
+- **Lantern Hollow's moon:** the flat orange disc is now an authored low-poly
+  glowing moon face, inside an authored stone observatory ring with a carved
+  base, eight orbit piers and paired lanterns, while the code still owns the
+  seven orbiters and light.
 - **Every island arch:** the repeated portal is now a timber arch with a sun
   medallion keystone, leaf brackets, hanging lanterns and planters instead of
   the old procedural vault.

@@ -2,8 +2,8 @@
 
 Updated: 7 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
-session left. The current checkpoint is **11.15 — Falls/Cove zone lift**
-(committed and pushed at `e2bc427`; no new tag).
+session left. The current checkpoint is **11.15 — Falls/Cove zone lift and the
+W-09 portal arch** (committed and pushed at `b33920b`; no new tag).
 
 > **11.15 lifts the two weakest whole zones and replaces the repeated W-09 portal prop (7 December 2026, `godot-alpha.11.15`, stamp `builds/2026-12-07_0938_11.15/`; no new tag).** Tallybrook Falls and Pebblecount Cove now use physical verbs for ten former answer rows: Falls has four carry stations and one ordered step circuit; Cove has five carry stations. `cove-memory` is deliberately kept as a demonstrated row. The total is **12 quiz-shaped / 17 physical stations**; every id, sign, prompt, hint, reward and save is unchanged. Each zone has a star-gated return prop (Falls test flight, Cove review stand), a resident who moves there (Wick, Admiral Pinch) and one Story page per first zap. **Suite 37/37 PASS, exit 0; parse gate 144 scripts/3 shaders/0 broken; two packaged 46/46 routes on the W-09 binary with 0 failures/0 soft locks/0 fallbacks.** Both runs: 0 frames over 22.2 ms, mean 132.1 / 134.0 fps, p95 11.25 / 11.67 ms, worst 16.59 / 14.10 ms. W-09 moves to **6/10** with the repeated island arch; the Lantern Hollow moon observatory is a bonus sixth landmark kind outside the recorded ten and is not counted: W-09 smoke 0 failures, capture 3/0 in 51 s, before/after stills in `docs/screenshots/11.15-w09/`. Evidence in `docs/qa/11.15-w09/`, `docs/qa/11.15-zone-lift/` and `docs/screenshots/`; README has the before/after stills and “what you’ll notice”. **Automated evidence only.** Next: staged puzzle rows, remaining 4/10 recorded placeholder targets, human/controller/touch review.
 >

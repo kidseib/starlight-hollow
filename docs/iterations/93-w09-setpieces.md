@@ -4,10 +4,10 @@
 
 - Replaced the last procedural `LandmarkArtBuilder` kind, `KINDS.moon`, with
   `lantern-moon-observatory.glb` (**bonus**, outside W-09's recorded ten): an
-  authored glowing moon face with shallow craters, a carved stone base and stair,
-  eight orbit piers, an eighteen-block ring with highlighted stones, paired
-  lanterns and a finial. The code still owns the glow disc, seven orbiters, beam and OmniLight,
-  so wonder-targeting, reduced motion and beacon state are unchanged.
+  authored low-poly glowing moon face, a carved stone base and stair, eight
+  orbit piers, an eighteen-block ring with highlighted stones, paired lanterns
+  and a finial. The code still owns the seven orbiters, warm light and base
+  collision, so wonder-targeting, reduced motion and beacon state are unchanged.
 - Replaced every procedural portal vault in `IslandRuntime._add_portal` with
   `island-arch.glb` (**counted W-09 target**): a timber arch and leaf brackets, sun-medallion keystone,
   hanging lanterns, planters and a star finial. The portal swirl, veil, lock
