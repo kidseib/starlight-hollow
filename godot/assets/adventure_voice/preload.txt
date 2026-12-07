@@ -136,3 +136,7 @@ hollow-found-starwell
 hollow-found-boat
 hollow-wonder-moon
 fun-bonk-giggle
+physical-prompt-peaks-echo
+physical-hint-peaks-echo
+physical-prompt-words-echo
+physical-hint-words-echo
