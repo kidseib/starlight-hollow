@@ -28,8 +28,8 @@ target_position = Vector3(0, 0, -12)
 collision_mask = 3
 
 [node name="Blaster" parent="Camera" instance=ExtResource("2")]
-position = Vector3(0.42, -0.36, -0.92)
+position = Vector3(0.4, -0.34, -0.84)
 rotation_degrees = Vector3(0, -16, 0)
-scale = Vector3(0.48, 0.48, 0.48)
+scale = Vector3(0.64, 0.64, 0.64)
 
 [node name="Voice" type="AudioStreamPlayer" parent="."]
