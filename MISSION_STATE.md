@@ -35,7 +35,7 @@ Updated: 7 December 2026 · Branch `godot-development` · Code `fe9687d` (11.14 
 Records: The current cold-first-use proof is `fe9687d` / `builds/2026-12-07_0550_11.14/` with `StarlightHollow.exe`, `BUILD.txt`, `SHA256.txt`, `README.md`, `ASSET_CREDITS.md`, `cold-1.json`, `cold-2.json`, `cold-3.json` and their summaries; the three cold reports are also stored under `godot/build/qa/windows/cold-runs/`, with the pre-fix 128.96 ms diagnostic at `diagnostic-prefix-driver-cache.json`. The full suite log is `godot/build/qa/11.14-stallfix-suite/`. Previous first-use proof remains `e3e5f40` / `builds/2026-12-06_1714_e3e5f40/`, superseded by the 11.7 glyph fix and then by this build; 11.7's `builds/2026-12-06_2100_11.7/` is retained as history. Skills are vendored at `4ae4a5f` under `.claude/skills/`, credited in `docs/ASSET_CREDITS.md`. The last published tag is `godot-alpha.11.3` at `00a640e`; no tag moved.
 Last published tag: `godot-alpha.11.3` at `00a640e` (first slice); no tag moved
 Version: `godot-alpha.11.14` (WIP; no new tag. Last published tag remains `godot-alpha.11.3` at `00a640e`; branch has all five 11.3 slices, the first three 11.4 slices, the W-13 Cove performance slice, the 11.5 Starbolt/replay polish slice and the 11.14 cold first-use fix)
-Current milestone: **11.14 — cold first-use stall closed with three stored cold runs (max 15.14 ms, 0 frames over budget) and the full 34-script suite green; the 11.5 polish slice remains shipped on the branch; 11.4 remains 3/7 and 11.3 remains 5/10**
+Current milestone: **11.14 — cold first-use result: three stored cold runs are clean (max 15.14 ms, 0 frames over budget) and the full 34-script suite is green; the exact historical 17.0 s signature was not reproduced (11.7 control max 14.51 ms), so only the reproduced 128.96/150.00 ms class is proven fixed. The 11.5 polish slice remains shipped on the branch; 11.4 remains 3/7 and 11.3 remains 5/10**
 
 This is the durable checkpoint for a fresh agent, a new context or a resumed
 session. Read `AGENTS.md` first, then this file, then `ROADMAP.md`. If this file
@@ -525,14 +525,14 @@ Take the first item that is not done. Keep this list short and concrete.
    → 350** calls (**270 saved, 43.5%**) and **728.5 MiB** peak process working
    set. Windows export and packaged measurement are closed; human review remains
    open.
-14. **Cold first-use proof — DONE at `fe9687d` / 11.14.** Three true-cold
-   packaged runs are 46/0/0 with **0 frames over 22.2 ms**, max **15.14 /
-   14.37 / 13.12 ms**, and the 17 s beat at **13.12 ms**; stamp
-   `builds/2026-12-07_0550_11.14/`. The warmup now frames the opening marker,
-   Honey's nest, the shape signpost and the Grove trail. The exact historical
-   17.0 s signature did not reproduce on the 11.7 control either (max 14.51 ms).
-   Next performance work: broad-hardware review, Falls/Hollow draw calls and an
-   agreed memory ceiling.
+14. **Cold first-use proof — observable conditions DONE at `fe9687d` / 11.14;
+   exact 17.0 s signature unproven.** Three true-cold packaged runs are 46/0/0
+   with **0 frames over 22.2 ms**, max **15.14 / 14.37 / 13.12 ms**, and the
+   17 s beat at **13.12 ms**; stamp `builds/2026-12-07_0550_11.14/`. The warmup
+   now frames the opening marker, Honey's nest, the shape signpost and the Grove
+   trail. The exact historical 17.0 s signature did not reproduce on the 11.7
+   control either (max 14.51 ms). Next performance work: broad-hardware review,
+   Falls/Hollow draw calls and an agreed memory ceiling.
 15. **Human evidence remains open:** classroom/child pacing and humour review,
    human listening, controller and touch. Do not infer these from the automated
    first-five route. Continue 11.4's remaining character beats and two hauntings
