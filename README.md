@@ -123,9 +123,9 @@ SHA-256 `a212541d…5e1040cf`, `godot-alpha.11.16`). Evidence is in
 | --- | --- |
 | <img src="docs/screenshots/11.16-character/words-letter-before.png" width="470" alt="The old Storysong letter answer cards"> | <img src="docs/screenshots/11.16-character/words-letter-after.png" width="470" alt="The Storysong letter step pads"> |
 
-The Words still is a composition record from the approach; the C→A→T circuit
-itself is walked and asserted in `lesson_conversion`, not inferred from the
-framing.
+The Words still is a composition record from the station's right side; it
+records the converted C pad and the fan, while `lesson_conversion` walks and
+asserts all three C→A→T pads rather than inferring the circuit from the frame.
 
 ## Build 11.15 — Learning by doing in Tallybrook Falls and Pebblecount Cove
 

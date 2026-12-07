@@ -97,8 +97,8 @@ func _shot_beat(zone: String) -> void:
 		# authored result, not the unread "NAPPING/STOKING" sign.
 		beat.target.zap()
 		await _frames(8)
-		var camera_at: Vector3 = beat.global_position + beat.global_transform.basis.z * 7.2 + beat.global_transform.basis.x * 1.0 + Vector3.UP * 2.3
-		_frame_at(camera_at, beat.global_position + Vector3.UP * 0.95, zone + "-beat")
+		var camera_at: Vector3 = beat.global_position + beat.global_transform.basis.z * 6.2 + beat.global_transform.basis.x * 0.6 + Vector3.UP * 2.0
+		_frame_at(camera_at, beat.global_position + Vector3.UP * 0.95, zone + "-beat", 52.0)
 		await _frames(7)
 		await _capture(zone + "-beat")
 
@@ -148,17 +148,22 @@ func _shot_station(id: String, label: String) -> void:
 				friend.visible = false
 	explorer.global_position = station.to_global(Vector3(0, 0, 5.0))
 	var gap := 7.4 if after else 6.8
-	var side := -3.8 if label == "words-letter" else 0.0
-	var eye := 4.8 if label == "words-letter" else 2.2
-	_frame_at(station.to_global(Vector3(side, eye, gap)), station.global_position + Vector3.UP * (0.7 if label == "words-letter" else 1.6), label)
+	var side := 6.0 if label == "words-letter" else 0.0
+	var eye := 3.2 if label == "words-letter" else 2.2
+	var target := station.global_position + Vector3.UP * (0.7 if label == "words-letter" else 1.6)
+	if label == "words-letter":
+		target += Vector3(1.2, 0.1, 0.2)
+		gap = 5.0
+	_frame_at(station.to_global(Vector3(side, eye, gap)), target, label, 78.0 if label == "words-letter" else 70.0)
 	await _frames(7)
 
 	await _capture(label)
 
 
-func _frame_at(at: Vector3, look: Vector3, _label: String) -> void:
+func _frame_at(at: Vector3, look: Vector3, _label: String, fov := 70.0) -> void:
 	shot_camera.global_position = at
 	shot_camera.look_at(look, Vector3.UP)
+	shot_camera.fov = fov
 	shot_camera.make_current()
 
 

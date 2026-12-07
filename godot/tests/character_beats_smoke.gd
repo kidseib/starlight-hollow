@@ -176,7 +176,7 @@ func _use_beat(beat: CharacterBeat) -> void:
 	forward = forward.normalized()
 	player.position = target.global_position + forward * 8.0
 	await _frames(8)
-	_aim_at(target.global_position)
+	await _aim_at(target.global_position)
 	var before := player.global_position
 	Input.action_press("forward")
 	for i in 180:
@@ -189,7 +189,7 @@ func _use_beat(beat: CharacterBeat) -> void:
 		"%s is reached by real walking, not a camera write" % beat.zone)
 	_check(player.global_position.distance_to(target.global_position) < 6.0,
 		"%s is inside the ordinary interaction range after the walk" % beat.zone)
-	_aim_at(target.global_position)
+	await _aim_at(target.global_position)
 	_key(KEY_E, true)
 	await _frames(3)
 	_key(KEY_E, false)
@@ -197,10 +197,50 @@ func _use_beat(beat: CharacterBeat) -> void:
 
 
 func _aim_at(point: Vector3) -> void:
+	# Move the view through the same mouse-motion path a player uses; qa_look_input
+	# keeps that path live even when a headless window has no captured mouse.
 	var player: Explorer = game.explorer
-	var offset := point - player.camera.global_position
-	player.rotation.y = atan2(-offset.x, -offset.z)
-	player.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+	player.qa_look_input = true
+	var offset := point - player.global_position
+	var want_yaw := atan2(-offset.x, -offset.z)
+	for i in 16:
+		var diff := wrapf(want_yaw - player.rotation.y, -PI, PI)
+		if absf(diff) <= 0.04:
+			break
+		var motion := InputEventMouseMotion.new()
+		motion.relative = Vector2(-diff / 0.0027, 0.0)
+		motion.position = Vector2(root.size) * 0.5
+		var before_yaw := player.rotation.y
+		root.push_input(motion)
+		await physics_frame
+		if is_equal_approx(player.rotation.y, before_yaw):
+			if absf(wrapf(want_yaw - player.rotation.y, -PI, PI)) > 0.04:
+				player._look(Vector2(-diff, 0.0))
+				await physics_frame
+	var yaw_left := wrapf(want_yaw - player.rotation.y, -PI, PI)
+	if absf(yaw_left) > 0.04:
+		player._look(Vector2(-yaw_left, 0.0))
+		await physics_frame
+	var camera_offset := point - player.camera.global_position
+	var want_pitch := atan2(camera_offset.y, Vector2(camera_offset.x, camera_offset.z).length())
+	for i in 16:
+		var diff := want_pitch - player.camera.rotation.x
+		if absf(diff) <= 0.03:
+			break
+		var motion := InputEventMouseMotion.new()
+		motion.relative = Vector2(0.0, -diff / 0.0027)
+		motion.position = Vector2(root.size) * 0.5
+		var before_pitch := player.camera.rotation.x
+		root.push_input(motion)
+		await physics_frame
+		if is_equal_approx(player.camera.rotation.x, before_pitch):
+			if absf(want_pitch - player.camera.rotation.x) > 0.03:
+				player._look(Vector2(0.0, -diff))
+				await physics_frame
+	var pitch_left := want_pitch - player.camera.rotation.x
+	if absf(pitch_left) > 0.03:
+		player._look(Vector2(0.0, -pitch_left))
+		await physics_frame
 
 
 func _use_target(target: ZapTarget) -> void:
@@ -213,7 +253,7 @@ func _use_target(target: ZapTarget) -> void:
 	forward = forward.normalized()
 	player.position = target.global_position + forward * 5.2
 	await _frames(7)
-	_aim_at(target.global_position)
+	await _aim_at(target.global_position)
 	_key(KEY_E, true)
 	await _frames(3)
 	_key(KEY_E, false)
