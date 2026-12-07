@@ -496,6 +496,10 @@ func _tick_step(player: Explorer) -> void:
 	for i in mini(progress, answers.size()):
 		if str(answers[i]) == key:
 			return
+	# Walking across a wrong stone on the way to the next one must not wipe the
+	# word. Only a child who stops on it is making a wrong answer.
+	if Vector2(player.velocity.x, player.velocity.z).length() > 1.2:
+		return
 	misses += 1
 	total_misses += 1
 	narrated.emit(definition.get("hint", catalog.lines.retry))

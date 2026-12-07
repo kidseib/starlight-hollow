@@ -96,6 +96,12 @@ func _run() -> void:
 				explorer.position = sun.step_pads[index].global_position + Vector3.UP * 0.12
 				await _frames(9)
 				_check(sun.progress == 1 and sun.misses == 1, "Stepping back on S keeps the word and is not a miss")
+				sun.step_latch = -1
+				explorer.position = sun.step_pads[n].global_position + Vector3.UP * 0.12
+				explorer.velocity = Vector3(4, 0, 0)
+				sun._tick_step(explorer)
+				_check(sun.progress == 1 and sun.misses == 1, "Crossing a wrong stone at walking speed keeps the word")
+				explorer.velocity = Vector3.ZERO
 		_check(sun.solved and game.progress.solved.has("grove-sun"), "S, U and N complete the word on foot")
 
 	# The shape tutorial uses the same body verb and still reports through the
