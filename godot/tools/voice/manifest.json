@@ -1808,7 +1808,52 @@
       "pool": "hollow",
       "ms": 3600,
       "bytes": 29545
+    },
+    "physical-prompt-peaks-echo": {
+      "hash": "f47ca1c01fdc",
+      "voice": "af_sky",
+      "speed": 1,
+      "text": "Watch the lights, then walk the same three stones in order.",
+      "pool": "station",
+      "ms": 3825,
+      "bytes": 30767
+    },
+    "physical-hint-peaks-echo": {
+      "hash": "b8cc0b0493d4",
+      "voice": "af_sky",
+      "speed": 1,
+      "text": "Watch again, then step the stones in the same order.",
+      "pool": "station",
+      "ms": 3675,
+      "bytes": 28752
+    },
+    "physical-prompt-words-echo": {
+      "hash": "b85f683f25b1",
+      "voice": "af_sky",
+      "speed": 1,
+      "text": "Watch the animals light up, then walk the same animals in order!",
+      "pool": "station",
+      "ms": 4400,
+      "bytes": 35826
+    },
+    "physical-hint-words-echo": {
+      "hash": "6bbab436c1ec",
+      "voice": "af_sky",
+      "speed": 1,
+      "text": "Watch again! Then step on the same animals, in order.",
+      "pool": "station",
+      "ms": 3800,
+      "bytes": 29878
+    },
+    "fun-bonk-giggle": {
+      "hash": "61b14c1e6552",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Bonk! The little moss puff wobbles, then giggles.",
+      "pool": "fun",
+      "ms": 3425,
+      "bytes": 27483
     }
   },
-  "updated": "2026-12-07T12:31:31.621Z"
+  "updated": "2026-12-07T22:23:59.953Z"
 }

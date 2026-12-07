@@ -20,8 +20,8 @@ spoken aloud, so reading is never a requirement to play.
 
 > **Status:** the latest prerelease ships a Windows x64 ZIP and an Android test
 > APK built by `.github/workflows/release.yml` from one commit, with SHA-256
-> checksums. **Neither has been played on physical hardware yet**, and no child
-> has been observed playing. See `docs/PLAYTEST.md` for what that pass involves.
+> checksums. The current build has been played by one child; the next pass is
+> watching more children play without prompting. See `docs/PLAYTEST.md`.
 
 The current plan is in **[PLAN.md](PLAN.md)**: stability first, then a shipped
 voice (recorded, not text-to-speech), then new activity types, then art.
@@ -50,6 +50,30 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Storysong Glade** | Beginning sounds, rhymes, syllables and word building |
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
+
+## Build 11.18 — the fun pass
+
+The opening stops behaving like a worksheet. The run is faster and reaches its
+top speed in a seventh of a second, the jump has a real hang and a readable
+apex, holding jump at the top glides you across a gap, and a quick turn makes
+the camera lead and settle. Sparkles, pop pads, breakable pots, squeaky puffs,
+clatter and a bonkable little moss puff sit along the walk through Meadow, Grove
+and Words, with a sound, a particle pop and a small camera answer on every
+touch. Two memory lessons now play as watch-then-walk, not watch-then-answer.
+The scripted first minute finds **31 interactions per minute** (31 encounters
+in 60.0 s, slowest gap 4.6 s); the packaged first-five route is **46 checks, 0
+failures** on `godot-alpha.11.18`.
+
+### What you'll notice in this build
+
+- **The run feels like running:** quick steering, a jump with hang time, and a
+  glide that carries you over the meadow instead of dropping you.
+- **Something is always nearby:** sparkle trails, squashy landing pads and pots
+  that burst, spaced every few seconds along the path, not saved for stations.
+- **It makes noise and answers back:** pickups chime, puffs squeak, the stone
+  stack clatters over, and the little moss puff wobbles when you bonk it.
+- **Watch, then walk:** the Peaks lights and the Words animals now ask you to
+  copy the order with your feet.
 
 ## Build 11.17 — Lantern Hollow becomes a final chapter
 

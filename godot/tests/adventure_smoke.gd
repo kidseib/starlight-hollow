@@ -418,6 +418,26 @@ func _solve(lesson: LessonStation) -> void:
 func _solve_physical(lesson: LessonStation) -> void:
 	lesson.approach()
 	await _frames(4)
+	if lesson.physical == "echo":
+		# Watch the demonstration, then walk the same stones in order. This is
+		# the 11.18 conversion of the two memory rows; there are no answer cards
+		# to zap, so the old target walk would index an empty array.
+		lesson._start_echo_demo()
+		var watch := 600
+		while lesson.watching and watch > 0:
+			watch -= 1
+			await physics_frame
+		for answer: String in lesson.definition.answers:
+			var echo_index := -1
+			for i in lesson.choices.size():
+				if lesson.choices[i].key == answer:
+					echo_index = i
+					break
+			if echo_index < 0:
+				continue
+			explorer.position = lesson.step_pads[echo_index].global_position + Vector3.UP * 0.12
+			await _frames(12)
+		return
 	for answer: String in lesson.definition.answers:
 		var index := -1
 		for i in lesson.choices.size():
@@ -437,6 +457,13 @@ func _solve_physical(lesson: LessonStation) -> void:
 
 
 func _solve_bonus(lesson: LessonStation) -> void:
+	if lesson.solved:
+		_check(lesson.solved and lesson.definition.id in game.progress.solved, "Completed " + lesson.definition.id)
+		return
+	if not lesson.physical.is_empty():
+		await _solve_physical(lesson)
+		_check(lesson.solved and lesson.definition.id in game.progress.solved, "Completed " + lesson.definition.id)
+		return
 	explorer.position = lesson.to_global(Vector3(0, 0.35, 5.5))
 	await _frames(6)
 	lesson.approach()

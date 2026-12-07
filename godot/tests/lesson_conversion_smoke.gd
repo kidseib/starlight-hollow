@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 11.17 conversion proof. The 29 physical station rows and the eleven stage
+## 11.18 conversion proof. The 31 physical station rows and the eleven stage
 ## rows with a body verb must really build it, not just carry a label. The test
 ## walks a converted letter sequence, carries a converted shape to its hollow,
 ## and checks that the four memory rows and five Falls bridge rows deliberately
@@ -42,10 +42,11 @@ func _run() -> void:
 	var quiz_puzzle_ids := []
 	for zone: Dictionary in game.catalog.zones.values():
 		for spec: Dictionary in zone.stations:
-			if str(spec.get("kind", "")) in ["pick", "sequence", "pattern", "memory", "pages", "rhythm"]:
+			var station_quiz := str(spec.get("kind", "")) in ["pick", "sequence", "pattern", "memory", "pages", "rhythm"] and not spec.has("physical")
+			if station_quiz:
 				quiz_stations += 1
 				quiz_station_ids.append(str(spec.get("id", "")))
-			else:
+			if spec.has("physical"):
 				physical_stations += 1
 		for spec: Dictionary in zone.puzzles:
 			if str(spec.get("kind", "")) in ["pick", "sequence"]:
@@ -59,18 +60,25 @@ func _run() -> void:
 				page_puzzles += 1
 			if str(spec.get("kind", "")) == "rhythm":
 				rhythm_puzzles += 1
-	_check(physical_stations == 29, "29 of 33 station lessons are physical (%d)" % physical_stations)
-	_check(quiz_stations == 4, "Only four station rows remain quiz-shaped (%d)" % quiz_stations)
+	_check(physical_stations == 31, "31 of 33 station lessons are physical (%d)" % physical_stations)
+	_check(quiz_stations == 2, "Only two station rows remain quiz-shaped (%d)" % quiz_stations)
 	_check(physical_puzzles == 11, "Eleven staged mechanisms attach a body verb (%d)" % physical_puzzles)
 	_check(non_quiz_puzzles == 15, "Fifteen staged mechanisms are not answer rows (%d)" % non_quiz_puzzles)
 	_check(page_puzzles == 3 and rhythm_puzzles == 1, "The other four staged rows are three page and one rhythm performance (%d / %d)" % [page_puzzles, rhythm_puzzles])
 	_check(quiz_puzzles == 5, "Only five staged rows remain quiz-shaped (%d)" % quiz_puzzles)
 
-	# The four survivors are memory rows, not accidental pick rows.
-	for id in ["peaks-memory3", "peaks-memory4", "words-animals", "cove-memory"]:
+	# Two survivors remain demonstrated memory rows.
+	for id in ["peaks-memory4", "cove-memory"]:
 		var spec := _spec(id)
 		_check(not spec.is_empty() and str(spec.get("kind", "")) == "memory" and not spec.has("physical"),
 			"%s deliberately keeps its demonstrated memory row" % id)
+	for id in ["peaks-memory3", "words-animals"]:
+		var echoed := _spec(id)
+		_check(not echoed.is_empty() and str(echoed.get("physical", "")) == "echo",
+			"%s now teaches memory by walking an echo" % id)
+		var prompt_clip := str(echoed.get("prompt", ["", ""])[0])
+		_check(prompt_clip.begins_with("physical-") and FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % prompt_clip),
+			"%s speaks the walking prompt, not the old copy-and-zap clip" % id)
 	# The five staged survivors are the Falls rising-bridge mechanisms. Their
 	# answer rows are what make the authored bridge pieces rise one at a time.
 	for id in ["falls-steps", "falls-twenty", "falls-spouts", "falls-fives", "falls-bridge"]:
@@ -89,6 +97,26 @@ func _run() -> void:
 		_check(pattern.targets.is_empty(), "The pattern lesson has no answer row")
 		_check(pattern.find_child("PatternCard", true, false) != null, "The pattern lesson still shows its pattern card")
 		_check(pattern.definition.pattern.size() == 5, "The pattern itself is unchanged")
+
+	# The Peaks three-light memory is a body verb: watch the stones, then walk them.
+	var echo: LessonStation = _lesson("peaks-memory3")
+	_check(echo != null and echo.physical == "echo" and echo.targets.is_empty(),
+		"The Peaks memory row is an echo lesson with no answer targets")
+	if echo != null:
+		explorer.position = echo.global_position + Vector3(0, 0.3, 4.4)
+		explorer.velocity = Vector3.ZERO
+		await _frames(10)
+		echo._start_echo_demo()
+		for i in 180:
+			echo._tick_echo(0.02)
+			await process_frame
+		for key in ["star", "flower", "moon"]:
+			var echo_index := _choice_index(echo, key)
+			explorer.position = echo.step_pads[echo_index].global_position + Vector3.UP * 0.12
+			explorer.velocity = Vector3.ZERO
+			await _frames(12)
+		_check(echo.solved and game.progress.solved.has("peaks-memory3"),
+			"Walking the demonstrated Peaks order solves the memory lesson")
 
 	# Carry the circle to the hollow with the ordinary body. No select() call.
 	var shape: LessonStation = _lesson("peaks-shape")

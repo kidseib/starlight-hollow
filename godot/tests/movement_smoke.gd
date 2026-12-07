@@ -50,10 +50,11 @@ func _run() -> void:
         for i in 120:
                 await physics_frame
                 peak_y = maxf(peak_y, explorer.position.y)
+                if i == 30:
+                        Input.action_release("jump")
                 if i > 20 and explorer.is_on_floor():
                         landed = true
                         break
-        Input.action_release("jump")
         _check(peak_y - start_y > 0.55, "Jump has a child-readable arc (%.2f m)" % (peak_y - start_y))
         _check(landed, "Jump lands back on the floor")
 
@@ -64,9 +65,10 @@ func _run() -> void:
         for i in 100:
                 await physics_frame
                 touch_peak = maxf(touch_peak, explorer.position.y)
+                if i == 20:
+                        explorer.jump_hold = false
                 if i > 20 and explorer.is_on_floor():
                         break
-        explorer.jump_hold = false
         _check(touch_peak - touch_start > 0.55, "Touch jump hold works without a keyboard action")
 
         explorer._look(Vector2(0.0, -10000.0))

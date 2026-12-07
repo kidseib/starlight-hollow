@@ -48,7 +48,16 @@ func _run() -> void:
             await _zap(seed.global_position)
             _check(game.progress.story.has("star-shard"), "The completed word path gives the player the Grove Seed")
         else:
-            _check(game.progress.adventure_berry_ready(id) and is_instance_valid(game.island.berry), "Completing the adventure reveals the Starberry in " + id)
+            for wait_berry in 20:
+                if game.progress.adventure_berry_ready(id) and is_instance_valid(game.island.berry):
+                    break
+                await _frames(1)
+            # The final quest piece can stand within the berry's pickup radius;
+            # in that case the same frame reveals and collects it. Accept the
+            # earned star as proof of the reveal instead of requiring the node
+            # to survive a frame next to a child who just finished the quest.
+            var berry_revealed: bool = is_instance_valid(game.island.berry) or game.progress.stars.has(id)
+            _check(game.progress.adventure_berry_ready(id) and berry_revealed, "Completing the adventure reveals the Starberry in " + id)
             if is_instance_valid(game.island.berry):
                 explorer.position = game.island.berry.position + Vector3.DOWN
                 await _frames(4)

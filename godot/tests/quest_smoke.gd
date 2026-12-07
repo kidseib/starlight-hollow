@@ -83,7 +83,7 @@ func _run() -> void:
         _key(KEY_SPACE, true)
         await _frames(7)
         _key(KEY_SPACE, false)
-        await _frames(64)
+        await _frames(100)
         _check(grove.carrying == "grove-letter-n", "Landing on the spring cap frees N")
         var before: int = game.progress.sparkles()
         grove.call("_on_target_zapped")

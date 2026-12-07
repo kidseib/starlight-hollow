@@ -71,6 +71,10 @@ var socket_rings: Array[MeshInstance3D] = []
 var step_pads: Array[MeshInstance3D] = []
 var step_materials: Array[Material] = []
 var step_latch := -1
+var echo_started := false
+var echo_wait := 0.0
+var echo_show := -1
+var echo_index := 0
 var chime: AudioStreamPlayer3D
 var answer_sparkle: CPUParticles3D
 ## The rising solve bell is generated from constants, not content. Rebuilding
@@ -225,6 +229,8 @@ func _build_physical() -> void:
 	add_child(chime)
 	if physical == "step":
 		_build_step_stones()
+	elif physical == "echo":
+		_build_echo_pads()
 	else:
 		_build_carry_stones()
 	_build_hollow_props()
@@ -372,6 +378,30 @@ func _build_step_stones() -> void:
 		Scenery.picture(card, catalog.glyph(int(choices[i].glyph)), 0.68, Vector3(0, 0, 0.07), false)
 
 
+## A memory demonstration survives without answer cards: the station lights a
+## ring of stones, then the child walks the same order. The demonstration is the
+## lesson; the verb is moving the body instead of zapping four targets.
+func _build_echo_pads() -> void:
+	var stone := Scenery.material(Color("#b9aa92"))
+	var wood := Scenery.material(Color("#8a5b3c"))
+	var gold := Scenery.material(Color("#ffd36e"), 0.5)
+	for i in choices.size():
+		var angle := TAU * float(i) / float(choices.size()) + 0.25
+		var at := Vector3(sin(angle) * 2.6, 0.0, cos(angle) * 2.6 + 0.15)
+		var surface := Scenery.material(accent.lerp(Color("#fff1c9"), 0.35 + 0.14 * (i % 2)), 0.16)
+		var pad := Scenery.column(self, 0.60, 0.10, at + Vector3(0, 0.05, 0), surface, 20)
+		step_pads.append(pad)
+		step_materials.append(surface)
+		var halo := Scenery.ring(self, 0.65, 0.04, at + Vector3(0, 0.11, 0), gold)
+		halo.rotation.x = PI * 0.5
+		Scenery.column(self, 0.05, 0.78, at + Vector3(0, 0.42, 0), wood, 6)
+		var card := FaceCamera.new()
+		add_child(card)
+		card.position = at + Vector3(0, 1.18, 0)
+		Scenery.orb(card, 0.43, Vector3.ZERO, stone).scale.z = 0.18
+		Scenery.picture(card, catalog.glyph(int(choices[i].glyph)), 0.70, Vector3(0, 0, 0.07), false)
+
+
 func _answer_glyph(index: int) -> int:
 	for choice: Dictionary in choices:
 		if str(choice.key) == str(answers[mini(index, answers.size() - 1)]):
@@ -400,10 +430,104 @@ func _tick_physical(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("explorer") as Explorer
 	if player == null or not player.active or not visible:
 		return
-	if physical == "step":
+	if physical == "echo":
+		_tick_echo(delta)
+	elif physical == "step":
 		_tick_step(player)
 	else:
 		_tick_carry(player)
+
+
+func _start_echo_demo() -> void:
+	if solved:
+		return
+	prompted = true
+	echo_started = true
+	echo_wait = 0.35
+	echo_show = -1
+	echo_index = 0
+	watching = true
+	progress = 0
+	step_latch = -1
+	for i in step_pads.size():
+		step_pads[i].material_override = step_materials[i]
+	narrated.emit(definition.prompt)
+
+
+func _tick_echo(delta: float) -> void:
+	if solved:
+		return
+	var player := get_tree().get_first_node_in_group("explorer") as Explorer
+	if player == null or not player.active or not visible:
+		return
+	if not echo_started:
+		if player.global_position.distance_to(global_position) < 7.5:
+			_start_echo_demo()
+		return
+	if watching:
+		echo_wait -= delta
+		if echo_wait > 0.0:
+			return
+		if echo_show >= 0 and echo_show < step_pads.size():
+			step_pads[echo_show].material_override = step_materials[echo_show]
+			echo_show = -1
+		if echo_index >= answers.size():
+			watching = false
+			# Arm the pads from the one the child is already standing on. Without
+			# this, watching the demo from beside a pad could be read as a wrong
+			# first step and restart the demo before the child moved.
+			step_latch = -1
+			for i in step_pads.size():
+				var gap := player.global_position - step_pads[i].global_position
+				if Vector2(gap.x, gap.z).length() < 0.78 and absf(gap.y) < 1.1:
+					step_latch = i
+					break
+			narrated.emit(catalog.lines.copy)
+			return
+		var wanted := str(answers[echo_index])
+		for i in choices.size():
+			if str(choices[i].key) == wanted:
+				echo_show = i
+				step_pads[i].material_override = bright_surface
+				_play_tone(500.0 + i * 115.0, 0.15, 0.04)
+				break
+		echo_index += 1
+		echo_wait = 0.58
+		return
+	var on := -1
+	for i in step_pads.size():
+		var gap := player.global_position - step_pads[i].global_position
+		if Vector2(gap.x, gap.z).length() < 0.78 and absf(gap.y) < 1.1:
+			on = i
+	if on == step_latch:
+		return
+	step_latch = on
+	if on < 0:
+		return
+	var key := str(choices[on].key)
+	if key == str(answers[mini(progress, answers.size() - 1)]):
+		progress += 1
+		advanced.emit(self, progress)
+		step_pads[on].material_override = Scenery.material(Color("#b7ff9c"), 0.55)
+		_play_tone(700.0 + progress * 100.0, 0.16, 0.05)
+		if progress >= answers.size():
+			_complete()
+		return
+	for i in mini(progress, answers.size()):
+		if str(answers[i]) == key:
+			return
+	if Vector2(player.velocity.x, player.velocity.z).length() > 1.2:
+		return
+	misses += 1
+	total_misses += 1
+	narrated.emit(definition.get("hint", catalog.lines.retry))
+	progress = 0
+	echo_started = false
+	echo_index = 0
+	echo_show = -1
+	watching = false
+	for i in step_pads.size():
+		step_pads[i].material_override = step_materials[i]
 
 
 func _tick_carry(player: Explorer) -> void:
@@ -657,6 +781,9 @@ func approach() -> void:
 func replay() -> void:
 	if solved:
 		narrated.emit(definition.get("success", catalog.lines.praise))
+		return
+	if physical == "echo":
+		_start_echo_demo()
 		return
 	var first := not prompted
 	prompted = true
@@ -989,6 +1116,10 @@ func _reset_choice_visuals() -> void:
 func _reset_physical() -> void:
 	carrying = -1
 	progress = 0
+	echo_started = false
+	echo_wait = 0.0
+	echo_show = -1
+	echo_index = 0
 	if is_instance_valid(beacon):
 		beacon.visible = true
 	for i in item_nodes.size():

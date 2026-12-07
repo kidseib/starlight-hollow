@@ -2,17 +2,18 @@ extends SceneTree
 
 ## The lesson budget is read from the shipped content, never a hand list.
 ##
-## 10.9 converted Meadow and Grove to physical verbs. This gate keeps the rest
+## 10.9 converted Meadow and Grove to physical verbs; 11.18 converted two more.
+## This gate keeps the rest
 ## of the campaign honest: the quiz-shaped count may only fall between
 ## milestones, and a lesson that claims to be physical must carry a baked
 ## prompt and a real kind.
 
 const QUIZ_KINDS := ["pick", "sequence", "pattern", "memory", "pages", "rhythm"]
-const PHYSICAL_KINDS := ["carry", "step"]
-## 11.17: Hollow adds four physical station rows. Four station lessons remain
-## quiz-shaped and all four are deliberate memory demonstrations.
+const PHYSICAL_KINDS := ["carry", "step", "echo"]
+## 11.18: two demonstrated memory rows become echo walks. Two station lessons
+## remain quiz-shaped and both are deliberate memory demonstrations.
 ## Lower this number when a later milestone converts more; never raise it.
-const STATION_QUIZ_BUDGET := 4
+const STATION_QUIZ_BUDGET := 2
 ## 11.17 adds two Hollow body-verb stage rows. Five staged rows remain: the
 ## four Falls bridge mechanisms and the bridge length choice, whose rising
 ## surfaces are the physical crossing itself.
@@ -44,13 +45,13 @@ func _run() -> void:
 		for spec: Dictionary in zone.get("stations", []):
 			stations += 1
 			var kind := str(spec.get("kind", ""))
-			var quiz := kind in QUIZ_KINDS
+			var quiz := kind in QUIZ_KINDS and not spec.has("physical")
 			if quiz:
 				station_quiz += 1
 			if spec.has("physical"):
 				_check(str(spec.physical) in PHYSICAL_KINDS, "%s declares a real physical verb" % spec.get("id", "?"))
-				_check(kind in PHYSICAL_KINDS, "%s uses a physical kind, not %s" % [spec.get("id", "?"), kind])
-				_check(not (kind in QUIZ_KINDS), "%s moved out of the quiz kinds" % spec.get("id", "?"))
+				_check(kind in PHYSICAL_KINDS or (kind == "memory" and str(spec.physical) == "echo"), "%s uses a physical kind, not %s" % [spec.get("id", "?"), kind])
+				_check(not quiz, "%s moved out of the quiz kinds" % spec.get("id", "?"))
 			if zone_id in ["meadow", "grove"]:
 				_check(not quiz, "%s / %s teaches by doing" % [zone_id, spec.get("id", "?")])
 				_check(spec.has("physical"), "%s / %s carries a physical definition" % [zone_id, spec.get("id", "?")])
@@ -74,7 +75,7 @@ func _run() -> void:
 		for spec: Dictionary in zones[zone_id].get("stations", []):
 			if spec.has("physical"):
 				physical += 1
-	_check(physical == 29, "Twenty-nine station lessons teach a physical verb (%d)" % physical)
+	_check(physical == 31, "Thirty-one station lessons teach a physical verb (%d)" % physical)
 	# The shape tutorial is a separate .tres scene, while the budget reads the
 	# JSON. They must not drift: the lesson's choices, answer and spoken caption
 	# have to be the same object the content describes.

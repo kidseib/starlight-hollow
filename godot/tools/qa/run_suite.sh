@@ -17,6 +17,8 @@ FAST=0
 TESTS=(
   "slice||tests/slice_smoke.gd"
   "movement||tests/movement_smoke.gd"
+  "movement_feel||tests/movement_feel_smoke.gd"
+  "first_sixty||tests/first_sixty_smoke.gd"
   "collision||tests/collision_smoke.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"

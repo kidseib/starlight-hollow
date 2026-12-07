@@ -1,0 +1,589 @@
+class_name FunPass
+extends Node3D
+
+## The 11.18 fun layer. It is deliberately not another lesson: every prop is
+## something a child can run into, jump on, zap or knock over on the way to the
+## next authored beat. The route samples the same world-space anchors the story
+## already uses, so density follows the walk instead of clustering at stations.
+
+signal narrated(line: Array)
+
+const PICKUP_GAP := 12.0
+const MAX_INTERACTIONS_PER_ZONE := 40
+const MAX_PICKUPS_PER_ZONE := 40
+const BASE_RATE := 22050
+
+var zone_id := ""
+var definition: Dictionary
+var save: AdventureSave
+var player: Explorer
+var ground: Callable
+var route_points: Array[Vector3] = []
+var pickups: Array[Dictionary] = []
+var pads: Array[Dictionary] = []
+var pots: Array[Dictionary] = []
+var puffs: Array[Dictionary] = []
+var interactions := 0
+var pickup_count := 0
+var pad_count := 0
+var pot_count := 0
+var puff_count := 0
+var clatter_count := 0
+var bonk_count := 0
+var interaction_times: Array[float] = []
+var feedback_count := 0
+
+var burst: CPUParticles3D
+var audio: AudioStreamPlayer3D
+var _tones := {}
+var _rng := RandomNumberGenerator.new()
+var _time := 0.0
+var _clatter: Node3D
+var _clatter_done := false
+var _bonk: StorybookCreature
+var _bonk_target: ZapTarget
+var _landing_cooldown := 0.0
+var _route_driven := false
+
+
+func setup(id: String, data: Dictionary, checkpoint: AdventureSave, explorer: Explorer, ground_fn: Callable) -> void:
+	zone_id = id
+	definition = data
+	save = checkpoint
+	player = explorer
+	ground = ground_fn
+
+
+func _ready() -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("explorer") as Explorer
+	_rng.seed = hash(zone_id) ^ 0x11_18
+	_build_audio()
+	_build_burst()
+	_build_route()
+	_build_pickups()
+	_build_pads()
+	_build_pots()
+	_build_puffs()
+	_build_clatter()
+	_build_bonk_buddy()
+	if is_instance_valid(player):
+		player.landed.connect(_on_landed)
+		player.wall_touched.connect(_on_wall)
+		player.zap_fired.connect(_on_zap)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_landing_cooldown = maxf(0.0, _landing_cooldown - delta)
+	for i in pickups.size():
+		var item: Dictionary = pickups[i]
+		var node: Node3D = item.node
+		if item.taken or not is_instance_valid(node):
+			continue
+		var base: Vector3 = item.base
+		node.position.y = base.y + sin(_time * 2.7 + i * 1.13) * 0.11
+		node.rotation.y += delta * (1.2 if i % 3 == 0 else 0.75)
+		if is_instance_valid(player) and player.global_position.distance_to(node.global_position) < 1.45:
+			_take_pickup(i)
+	for i in pads.size():
+		var pad: Dictionary = pads[i]
+		var node: Node3D = pad.node
+		if not pad.used and is_instance_valid(node) and is_instance_valid(player):
+			if player.global_position.distance_to(node.global_position) < 1.15 and player.is_on_floor():
+				_pop_pad(i)
+	if not _clatter_done and is_instance_valid(_clatter) and is_instance_valid(player):
+		if player.global_position.distance_to(_clatter.global_position) < 1.7:
+			_topple_clatter()
+	if is_instance_valid(_bonk) and is_instance_valid(player):
+		_bonk.look_at_node(player)
+		if _bonk_target != null and _bonk_target.collision_layer == 0 and _bonk_target.get_meta("cool", 0.0) <= 0.0:
+			_bonk_target.set_deferred("collision_layer", 2)
+
+
+func _build_audio() -> void:
+	audio = AudioStreamPlayer3D.new()
+	audio.name = "FunAudio"
+	audio.unit_size = 9.0
+	audio.max_distance = 34.0
+	audio.max_polyphony = 3
+	add_child(audio)
+
+
+func _build_burst() -> void:
+	burst = CPUParticles3D.new()
+	burst.name = "FunBurst"
+	burst.amount = 18
+	burst.lifetime = 0.62
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.local_coords = false
+	burst.direction = Vector3.UP
+	burst.spread = 68.0
+	burst.initial_velocity_min = 0.8
+	burst.initial_velocity_max = 2.4
+	burst.gravity = Vector3(0, -3.0, 0)
+	burst.scale_amount_min = 0.3
+	burst.scale_amount_max = 0.85
+	var spark := SphereMesh.new()
+	spark.radius = 0.045
+	spark.height = 0.09
+	spark.radial_segments = 5
+	spark.rings = 3
+	spark.material = Scenery.material(Color("#fff1ad"), 1.5)
+	burst.mesh = spark
+	add_child(burst)
+	burst.emitting = false
+
+
+func _build_route() -> void:
+	var anchors: Array[Vector3] = []
+	_add_anchor(anchors, AdventureContent.vec(definition.get("spawn", [0, 0, 0])))
+	var opening: Dictionary = definition.get("opening", {})
+	for beam: Dictionary in opening.get("sunbeams", []):
+		_add_anchor(anchors, AdventureContent.vec(beam.get("at", [0, 0, 0])))
+	if not opening.get("spark", {}).is_empty():
+		_add_anchor(anchors, AdventureContent.vec(opening.spark.at))
+	if not opening.get("starling", {}).is_empty():
+		_add_anchor(anchors, AdventureContent.vec(opening.starling.at))
+	for station: Dictionary in definition.get("stations", []):
+		_add_anchor(anchors, AdventureContent.vec(station.get("at", [0, 0, 0])))
+	for portal: Dictionary in definition.get("portals", []):
+		_add_anchor(anchors, AdventureContent.vec(portal.get("at", [0, 0, 0])))
+	# The zone's authored sparkle field is already placed on traversable ground;
+	# append it last so its points never pull the route through a wall.
+	for point: Array in definition.get("sparkles", []):
+		_add_anchor(anchors, AdventureContent.vec(point))
+	if anchors.size() < 2:
+		return
+	# Walk the authored anchors as one continuous path and place a pickup every
+	# PICKUP_GAP metres. Per-segment placement used to put a sparkle in every
+	# short anchor segment, which made the trail dense at corners and sparse on
+	# the long walk; a global arc length keeps the three-to-five-second rhythm.
+	var travelled := 0.0
+	var next_at := PICKUP_GAP
+	for i in range(1, anchors.size()):
+		var from := anchors[i - 1]
+		var to := anchors[i]
+		var distance := Vector2(to.x - from.x, to.z - from.z).length()
+		if distance < 0.4:
+			continue
+		while travelled + distance >= next_at:
+			var t := (next_at - travelled) / distance
+			var point := from.lerp(to, t)
+			# Make the chain breathe: alternating shoulders keep pickups off the
+			# exact centre line while staying inside one body-width of the path.
+			var side := 1.0 if route_points.size() % 2 == 0 else -1.0
+			point.x += sin(route_points.size() * 1.7) * 0.28
+			point.z += side * 0.16
+			point.y = _ground_at(point.x, point.z)
+			if point.distance_to(Vector3.ZERO) >= 0.2:
+				route_points.append(point)
+			if route_points.size() >= MAX_INTERACTIONS_PER_ZONE:
+				break
+			next_at += PICKUP_GAP
+		if route_points.size() >= MAX_INTERACTIONS_PER_ZONE:
+			break
+		travelled += distance
+	if route_points.is_empty() and not anchors.is_empty():
+		route_points.append(anchors[0])
+
+
+func _add_anchor(anchors: Array[Vector3], point: Vector3) -> void:
+	if point.distance_to(Vector3.ZERO) < 0.1:
+		return
+	for existing in anchors:
+		if existing.distance_to(point) < 2.5:
+			return
+	point.y = _ground_at(point.x, point.z)
+	anchors.append(point)
+
+
+func _build_pickups() -> void:
+	# Route points are already arc-spaced, so take every one. A coarser stride
+	# left visible 6-8 second walking holes on the long Meadow legs.
+	var stride := 1
+	for i in range(0, route_points.size(), stride):
+		if pickups.size() >= MAX_PICKUPS_PER_ZONE:
+			break
+		# Keep the authored station footprint readable; a pickup should reward
+		# motion, not hide behind the sign a child is already looking at. Nudge it
+		# to the shoulder instead of deleting that link in the chain, or two
+		# skipped points become one six-second hole in the opening walk.
+		var point := route_points[i]
+		if _near_station(route_points[i], 2.6):
+			for station: Dictionary in definition.get("stations", []):
+				var at := AdventureContent.vec(station.get("at", [0, 0, 0]))
+				var away := point - at
+				away.y = 0.0
+				if away.length() < 0.1:
+					away = Vector3.RIGHT
+				if Vector2(point.x - at.x, point.z - at.z).length() < 2.6:
+					point += away.normalized() * 3.4
+					break
+		var elevated := pickups.size() % 5 == 2
+		point.y += 0.18 if elevated else 0.0
+		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
+		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
+		_create_pickup(point, pickups.size() % 6 == 0)
+	pickup_count = pickups.size()
+
+
+func _create_pickup(at: Vector3, big: bool) -> void:
+	var node := Node3D.new()
+	node.name = "FunPickup%d" % pickups.size()
+	add_child(node)
+	node.position = at + Vector3.UP * 0.88
+	var gold := Color("#ffe58c") if not big else Color("#ffc857")
+	var orb := Scenery.orb(node, 0.34 if big else 0.20, Vector3.ZERO, Scenery.material(gold, 1.05))
+	orb.scale.y = 1.35
+	var ring := Scenery.ring(node, 0.44 if big else 0.28, 0.027, Vector3.ZERO, Scenery.material(Color("#fff4c2"), 0.9))
+	ring.rotation.x = PI * 0.5
+	var target := ZapTarget.new(Vector3(1.25, 1.25, 1.25) if big else Vector3(1.0, 1.0, 1.0))
+	node.add_child(target)
+	target.zapped.connect(_take_pickup.bind(pickups.size()))
+	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target})
+
+
+func _build_pads() -> void:
+	var candidates: Array[Vector3] = []
+	for fraction in [0.18, 0.46, 0.74]:
+		var i := _index_at(fraction)
+		if i >= 0:
+			candidates.append(route_points[i])
+	for point in candidates:
+		var at := point + Vector3(1.9 if pads.size() % 2 == 0 else -1.9, 0, 0)
+		at.y = _ground_at(at.x, at.z)
+		var node := Node3D.new()
+		node.name = "PopPad%d" % pads.size()
+		add_child(node)
+		node.position = at
+		Scenery.column(node, 0.66, 0.10, Vector3(0, 0.05, 0), Scenery.material(Color("#c9a881")), 18)
+		Scenery.ring(node, 0.60, 0.045, Vector3(0, 0.12, 0), Scenery.material(Color("#fff0a6"), 1.1)).rotation.x = PI * 0.5
+		Scenery.orb(node, 0.14, Vector3(0, 0.22, 0), Scenery.material(Color("#fff8cf"), 1.3))
+		pads.append({"node": node, "used": false})
+	pad_count = pads.size()
+
+
+func _build_pots() -> void:
+	for fraction in [0.28, 0.56, 0.84]:
+		var i := _index_at(fraction)
+		if i < 0 or pots.size() >= 3:
+			continue
+		var at := route_points[i] + Vector3(1.6, 0, 1.2)
+		at.y = _ground_at(at.x, at.z)
+		var node := Node3D.new()
+		node.name = "BreakPot%d" % pots.size()
+		add_child(node)
+		node.position = at
+		var clay := Scenery.material(Color("#b06e4e"))
+		Scenery.column(node, 0.28, 0.48, Vector3(0, 0.24, 0), clay, 12)
+		Scenery.ring(node, 0.27, 0.045, Vector3(0, 0.48, 0), Scenery.material(Color("#f2c18b"))).rotation.x = PI * 0.5
+		var target := ZapTarget.new(Vector3(1.35, 1.1, 1.35))
+		node.add_child(target)
+		target.position.y = 0.42
+		target.zapped.connect(_break_pot.bind(pots.size()))
+		pots.append({"node": node, "broken": false, "target": target})
+	pot_count = pots.size()
+
+
+func _build_puffs() -> void:
+	for fraction in [0.38, 0.66]:
+		var i := _index_at(fraction)
+		if i < 0 or puffs.size() >= 2:
+			continue
+		var at := route_points[i] + Vector3(-1.7, 0, 0)
+		at.y = _ground_at(at.x, at.z)
+		var node := Node3D.new()
+		node.name = "SqueakPuff%d" % puffs.size()
+		add_child(node)
+		node.position = at
+		Scenery.orb(node, 0.40, Vector3(0, 0.38, 0), Scenery.material(Color("#b9dd91"))).scale = Vector3(1.0, 0.92, 1.0)
+		Scenery.orb(node, 0.16, Vector3(0, 0.43, 0.31), Scenery.material(Color("#f7f0d2"))).scale = Vector3(1.0, 0.7, 0.45)
+		for side in [-1.0, 1.0]:
+			Scenery.orb(node, 0.045, Vector3(side * 0.12, 0.52, 0.34), Scenery.material(Color("#31353d")))
+		var target := ZapTarget.new(Vector3(1.15, 1.25, 1.15))
+		node.add_child(target)
+		target.position.y = 0.4
+		target.zapped.connect(_squeak_puff.bind(puffs.size()))
+		puffs.append({"node": node, "squeaks": 0, "target": target, "base": node.position})
+	puff_count = puffs.size()
+
+
+func _build_clatter() -> void:
+	if route_points.size() < 5:
+		return
+	var at := route_points[3] + Vector3(-1.8, 0, 1.1)
+	at.y = _ground_at(at.x, at.z)
+	_clatter = Node3D.new()
+	_clatter.name = "ClatterStack"
+	add_child(_clatter)
+	_clatter.position = at
+	var stone := Scenery.material(Color("#c7b18d"))
+	for i in 3:
+		var piece := Scenery.column(_clatter, 0.25 - i * 0.025, 0.22, Vector3(0.02 * i, 0.12 + i * 0.24, 0), stone, 7)
+		piece.name = "ClatterStone%d" % i
+		piece.set_meta("home", piece.position)
+		piece.rotation.z = 0.25 * (i - 1)
+
+
+func _build_bonk_buddy() -> void:
+	var index := _index_at(0.58)
+	if index < 0:
+		return
+	var at := route_points[index] + Vector3(2.0, 0, 0.7)
+	at.y = _ground_at(at.x, at.z)
+	_bonk = StorybookCreature.new()
+	_bonk.name = "BonkBuddy"
+	add_child(_bonk)
+	_bonk.setup("mossy")
+	_bonk.place(at)
+	_bonk.scale = Vector3.ONE * 0.72
+	_bonk.rotation.y = -0.6
+	_bonk_target = ZapTarget.new(Vector3(1.25, 1.2, 1.25))
+	_bonk.add_child(_bonk_target)
+	_bonk_target.position.y = 0.68
+	_bonk_target.set_meta("cool", 0.0)
+	_bonk_target.zapped.connect(_bonk_buddy)
+
+
+func _take_pickup(index: int) -> void:
+	if index < 0 or index >= pickups.size():
+		return
+	var item: Dictionary = pickups[index]
+	if item.taken:
+		return
+	item.taken = true
+	interactions += 1
+	interaction_times.append(_time)
+	var node: Node3D = item.node
+	_play(420.0 if item.big else 840.0, node.global_position, 0.22, -3.0)
+	_burst(node.global_position, Color("#ffe58c"))
+	if is_instance_valid(player):
+		player.fun_feedback(0.45 if item.big else 0.25, "pickup")
+	_tween_pop(node)
+	if is_instance_valid(item.target):
+		item.target.set_deferred("collision_layer", 0)
+	feedback_count += 1
+
+
+func _pop_pad(index: int) -> void:
+	if index < 0 or index >= pads.size():
+		return
+	var pad: Dictionary = pads[index]
+	if pad.used:
+		return
+	pad.used = true
+	interactions += 1
+	interaction_times.append(_time)
+	var node: Node3D = pad.node
+	_play(180.0, node.global_position, 0.20, 0.0)
+	_burst(node.global_position + Vector3.UP * 0.25, Color("#c9f0a0"))
+	node.scale = Vector3(1.12, 0.72, 1.12)
+	var tween := node.create_tween()
+	tween.tween_property(node, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if is_instance_valid(player):
+		player.fun_feedback(0.42, "land")
+	feedback_count += 1
+
+
+func _break_pot(index: int) -> void:
+	if index < 0 or index >= pots.size():
+		return
+	var pot: Dictionary = pots[index]
+	if pot.broken:
+		return
+	pot.broken = true
+	interactions += 1
+	interaction_times.append(_time)
+	var node: Node3D = pot.node
+	_play(130.0, node.global_position, 0.24, 0.35)
+	_burst(node.global_position + Vector3.UP * 0.38, Color("#d9a06f"))
+	var tween := node.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(node, "scale", Vector3(0.2, 0.2, 0.2), 0.18)
+	tween.tween_property(node, "position", node.position + Vector3(1.0, 0.1, 0.4), 0.22)
+	tween.chain().tween_callback(node.hide)
+	if is_instance_valid(pot.target):
+		pot.target.set_deferred("collision_layer", 0)
+	if is_instance_valid(player):
+		player.fun_feedback(0.40, "hit")
+	feedback_count += 1
+
+
+func _squeak_puff(index: int) -> void:
+	if index < 0 or index >= puffs.size():
+		return
+	var puff: Dictionary = puffs[index]
+	puff.squeaks += 1
+	interactions += 1
+	interaction_times.append(_time)
+	var node: Node3D = puff.node
+	_play(980.0 + float(puff.squeaks % 3) * 120.0, node.global_position, 0.13, -2.0)
+	_burst(node.global_position + Vector3.UP * 0.35, Color("#d7f0b0"))
+	var tween := node.create_tween()
+	tween.tween_property(node, "scale", Vector3(1.22, 0.68, 1.22), 0.07)
+	tween.tween_property(node, "scale", Vector3.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if is_instance_valid(player):
+		player.fun_feedback(0.34, "hit")
+	feedback_count += 1
+
+
+func _topple_clatter() -> void:
+	if _clatter_done or not is_instance_valid(_clatter):
+		return
+	_clatter_done = true
+	clatter_count += 1
+	interactions += 1
+	interaction_times.append(_time)
+	_play(95.0, _clatter.global_position, 0.24, 0.55)
+	_burst(_clatter.global_position + Vector3.UP * 0.35, Color("#d7c4a3"))
+	var pieces := _clatter.get_children()
+	for i in pieces.size():
+		var piece := pieces[i] as Node3D
+		if piece == null:
+			continue
+		var tween := piece.create_tween()
+		tween.set_parallel(true)
+		tween.tween_property(piece, "position", piece.position + Vector3(0.55 * (i - 1), -0.22 + i * 0.04, 0.34), 0.38).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(piece, "rotation:z", 1.25 * (i - 1), 0.36)
+	if is_instance_valid(player):
+		player.fun_feedback(0.5, "clatter")
+	feedback_count += 1
+
+
+func _bonk_buddy() -> void:
+	if not is_instance_valid(_bonk) or _bonk_target == null:
+		return
+	bonk_count += 1
+	interactions += 1
+	interaction_times.append(_time)
+	_bonk.react("scared", 0.9)
+	_play(170.0, _bonk.global_position + Vector3.UP * 0.8, 0.22, 0.18)
+	_burst(_bonk.global_position + Vector3.UP * 0.85, Color("#ffe6a1"))
+	var tween := _bonk.create_tween()
+	tween.tween_property(_bonk, "scale", Vector3(1.08, 0.78, 1.08), 0.08)
+	tween.tween_property(_bonk, "scale", Vector3.ONE * 0.72, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	narrated.emit(["fun-bonk-giggle", "Bonk! The little moss puff wobbles, then giggles."])
+	if is_instance_valid(player):
+		player.fun_feedback(0.58, "bonk")
+	feedback_count += 1
+	_bonk_target.set_meta("cool", 1.1)
+	_bonk_target.set_deferred("collision_layer", 0)
+	get_tree().create_timer(1.1).timeout.connect(func() -> void:
+		if is_instance_valid(_bonk):
+			_bonk.react("happy", 1.4)
+		if is_instance_valid(_bonk_target):
+			_bonk_target.set_meta("cool", 0.0)
+			_bonk_target.set_deferred("collision_layer", 2)
+	)
+
+
+func _on_landed() -> void:
+	if not is_instance_valid(player) or _landing_cooldown > 0.0:
+		return
+	_landing_cooldown = 0.18
+	if not player.reduced_motion:
+		_burst(player.global_position + Vector3.UP * 0.08, Color("#d9c9a3"), 8)
+	_play(120.0, player.global_position, 0.12, 0.25)
+
+
+func _on_wall(_normal: Vector3) -> void:
+	if not is_instance_valid(player):
+		return
+	_play(105.0, player.global_position, 0.16, 0.35)
+	_burst(player.global_position + Vector3.UP * 0.55, Color("#e4d6bb"), 7)
+
+
+func _on_zap() -> void:
+	if not is_instance_valid(player):
+		return
+	if is_instance_valid(player.current_target) or player.aim.is_colliding():
+		var at := player.aim.get_collision_point() if player.aim.is_colliding() else player.camera.global_position
+		_play(760.0, at, 0.10, -4.0)
+		player.fun_feedback(0.18, "zap")
+		feedback_count += 1
+
+
+func _tween_pop(node: Node3D) -> void:
+	var tween := node.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(node, "scale", Vector3(1.4, 1.4, 1.4), 0.12)
+	tween.tween_property(node, "position", node.position + Vector3.UP * 0.9, 0.18)
+	tween.chain().tween_property(node, "scale", Vector3(0.01, 0.01, 0.01), 0.12)
+	tween.chain().tween_callback(node.hide)
+
+
+func _play(frequency: float, at: Vector3, length: float, noise: float) -> void:
+	if not is_instance_valid(audio):
+		return
+	var key := "%.1f|%.3f|%.3f" % [frequency, length, noise]
+	if not _tones.has(key):
+		_tones[key] = _tone(frequency, length, noise)
+	audio.stream = _tones[key]
+	audio.global_position = at
+	audio.play()
+
+
+func _tone(frequency: float, length: float, noise: float) -> AudioStreamWAV:
+	var frames := maxi(1, roundi(length * BASE_RATE))
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	var random := RandomNumberGenerator.new()
+	random.seed = int(frequency * 13.0 + length * 1000.0)
+	for frame in frames:
+		var t := float(frame) / BASE_RATE
+		var envelope := sin(PI * t / length) * exp(-t * 6.0)
+		var wave := sin(TAU * frequency * t) * 0.7 + sin(TAU * frequency * 1.5 * t) * 0.2
+		var sample := lerpf(wave, random.randf_range(-1.0, 1.0), noise) * envelope * 0.42
+		bytes.encode_s16(frame * 2, roundi(clampf(sample, -1.0, 1.0) * 19000.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = BASE_RATE
+	stream.data = bytes
+	return stream
+
+
+func _ground_at(x: float, z: float) -> float:
+	if ground.is_valid():
+		return float(ground.call(x, z))
+	return 0.0
+
+
+func _near_station(point: Vector3, radius: float) -> bool:
+	for station: Dictionary in definition.get("stations", []):
+		var at := AdventureContent.vec(station.get("at", [0, 0, 0]))
+		if Vector2(point.x - at.x, point.z - at.z).length() < radius:
+			return true
+	return false
+
+
+func _index_at(fraction: float) -> int:
+	if route_points.is_empty():
+		return -1
+	return clampi(roundi((route_points.size() - 1) * fraction), 0, route_points.size() - 1)
+
+
+func _burst(at: Vector3, color: Color, amount := 18) -> void:
+	if not is_instance_valid(burst):
+		return
+	burst.color = color
+	burst.amount = amount
+	burst.global_position = at
+	burst.visible = true
+	burst.restart()
+	burst.emitting = true
+
+
+func density() -> Dictionary:
+	return {
+		"zone": zone_id,
+		"route_points": route_points.size(),
+		"pickups": pickup_count,
+		"pads": pad_count,
+		"pots": pot_count,
+		"puffs": puff_count,
+		"clatter": 1 if is_instance_valid(_clatter) else 0,
+		"bonk": 1 if is_instance_valid(_bonk) else 0,
+		"interactions": interactions,
+	}

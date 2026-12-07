@@ -3143,6 +3143,7 @@
           "subject": "Memory",
           "study": "memory",
           "kind": "memory",
+          "physical": "echo",
           "at": [
             0,
             -0.3448778561012055,
@@ -3175,12 +3176,12 @@
             "moon"
           ],
           "prompt": [
-            "station-prompt-116f8d3f",
-            "Watch the lights, then copy them. Ready?"
+            "physical-prompt-peaks-echo",
+            "Watch the lights, then walk the same three stones in order."
           ],
           "hint": [
-            "station-hint-2b995ddd",
-            "Watch again. Then zap them in the same order!"
+            "physical-hint-peaks-echo",
+            "Watch again, then step the stones in the same order."
           ]
         },
         {
@@ -3928,6 +3929,7 @@
           "subject": "Picture memory",
           "study": "memory",
           "kind": "memory",
+          "physical": "echo",
           "at": [
             -22,
             -0.07563558355460001,
@@ -3960,12 +3962,12 @@
             "frog"
           ],
           "prompt": [
-            "station-prompt-324d0109",
-            "Watch the animals light up, then copy them in the same order!"
+            "physical-prompt-words-echo",
+            "Watch the animals light up, then walk the same animals in order!"
           ],
           "hint": [
-            "station-hint-8dfe1157",
-            "Watch again! Then zap the same animals, in order."
+            "physical-hint-words-echo",
+            "Watch again! Then step on the same animals, in order."
           ]
         },
         {

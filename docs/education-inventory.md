@@ -1,4 +1,4 @@
-# Education inventory — 11.16 Learning by Doing
+# Education inventory — 11.18 Fun Pass
 
 Every learning stop is classified by the action it asks for. **Kind** is the
 shipped `kind` field; **verb** is what the child actually does in the world.
@@ -7,9 +7,9 @@ A stop is only "physical" when the answer is an action, not a row of cards.
 The gate for this file is `godot/tests/lesson_budget_smoke.gd`: it reads the
 shipped content, counts the quiz-shaped stations and staged puzzles, and fails
 if Meadow or Grove keeps a quiz row or if the counts rise above the current
-budget (**4 station quiz lessons, 5 staged `pick`/`sequence` puzzles**).
+budget (**2 station quiz lessons, 5 staged `pick`/`sequence` puzzles**).
 
-## Station lessons (29)
+## Station lessons (33)
 
 | Zone | Lesson | Kind | Teaches | Verb now | Reward |
 |---|---|---|---|---|---|
@@ -27,14 +27,14 @@ budget (**4 station quiz lessons, 5 staged `pick`/`sequence` puzzles**).
 | Falls | `falls-sub` | carry | numbers | **Carry the three-berry stone** left after five take away two | 6 |
 | Peaks | `peaks-ab` | carry | patterns | **Carry the triangle stone** to the hollow; the AB pattern card stays above the question | 6 |
 | Peaks | `peaks-aab` | carry | patterns | **Carry the star stone** to the hollow; the AAB pattern card stays visible | 6 |
-| Peaks | `peaks-memory3` | memory | memory | **Kept as a row:** the three lights must play in a demonstrated order; carrying or stepping labelled stones would remove the demonstration | 6 |
+| Peaks | `peaks-memory3` | memory / echo | memory | **Watch three lights, then walk the same three stones** in order; the demonstration still plays, but the answer is a body path | 6 |
 | Peaks | `peaks-shape` | carry | patterns | **Carry the circle rune** to the spire socket | 6 |
 | Peaks | `peaks-memory4` | memory | memory | **Kept as a row:** the four-light demonstration is the objective | 6 |
 | Words | `words-sound` | carry | letters | **Carry the sock stone** to the sound hollow (moon, sock, dog) | 6 |
 | Words | `words-rhyme` | carry | words | **Carry the hat stone** to the rhyme hollow (hat, sun, dog) | 6 |
 | Words | `words-cat` | step | words | **Step C, then A, then T** on three letter pads | 6 |
 | Words | `words-clap` | carry | words | **Carry the three-clap stone** to the syllable hollow | 6 |
-| Words | `words-animals` | memory | memory | **Kept as a row:** the animal lights are a heard sequence, not a labelled choice | 6 |
+| Words | `words-animals` | memory / echo | memory | **Watch the animals light up, then walk the same animal stones** in order | 6 |
 | Words | `words-dog` | step | words | **Step D, then O, then G** on three letter pads | 6 |
 | Cove | `cove-count` | carry | numbers | **Carry the five-shell stone** to the tide hollow | 6 |
 | Cove | `cove-add` | carry | numbers | **Carry the five-shell stone** after counting two and three | 6 |
@@ -47,12 +47,14 @@ budget (**4 station quiz lessons, 5 staged `pick`/`sequence` puzzles**).
 | Hollow | `hollow-moon-word` | step | words | **Step on moon** after hearing mmm-ooo-nnn | 6 |
 | Hollow | `hollow-lantern-count` | carry | numbers | **Carry the three-lantern stone** after two lanterns and one more | 6 |
 
-**Counts after 11.17:** 33 stations, **4 quiz-shaped, 29 physical**. The four
-survivors are all memory demonstrations: `peaks-memory3`, `peaks-memory4`,
-`words-animals` and `cove-memory`. Every one keeps its prompt, hint, reward,
-save id and demonstrated sequence. Before 10.9 all 29 were quiz-shaped; 10.9
-converted seven, 11.15 converted ten, and 11.16 converts the last eight station
-rows plus nine staged rows. 11.17 adds four Hollow station rows, all physical.
+**Counts after 11.18:** 33 stations, **2 quiz-shaped, 31 physical**. The two
+survivors are the authored memory demonstrations `peaks-memory4` and
+`cove-memory`. 11.18 converts `peaks-memory3` and `words-animals` to the shared
+echo verb: the lights still demonstrate, then the child walks the same stones
+in order. Every one keeps its prompt, hint, reward, save id and demonstrated
+sequence. Before 10.9 all 29 original station rows were quiz-shaped; 10.9
+converted seven, 11.15 converted ten, 11.16 converted eight, 11.17 added four
+physical Hollow rows, and 11.18 converts two memory rows.
 
 ## Staged puzzles (20)
 
@@ -102,5 +104,5 @@ why a migration cannot recover which row an old key meant; the code is unchanged
 
 **Counts:** 20 puzzles, **5 `pick`/`sequence` rows remain**, all five in the
 Falls crossing family. The other 15 are already physical verbs, pages or rhythm.
-The total honest quiz count across both ledgers is **9 of 53 learning stops**
-(4 station memories + 5 staged Falls bridges), down from 26 before 11.16.
+The total honest quiz count across both ledgers is **7 of 53 learning stops**
+(2 station memories + 5 staged Falls bridges), down from 26 before 11.16.

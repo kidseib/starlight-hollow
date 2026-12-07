@@ -45,6 +45,7 @@ var stage_colliders: Dictionary = {}
 var partial_stages := {}
 var sparkles: MultiMeshInstance3D
 var active_sparkles: Dictionary = {}
+var fun_pass: FunPass
 var curios: Array[Dictionary] = []
 var gate_items: Dictionary = {}
 var gather_target: Node3D
@@ -189,6 +190,7 @@ func _ready() -> void:
 		else:
 			_add_discovery(spec)
 	_add_sparkles()
+	_add_fun_pass()
 	_add_shard()
 	honey = Honey.new()
 	# After the tree wakes she stops introducing herself by island and starts
@@ -407,6 +409,12 @@ func tick(delta: float, explorer: Explorer) -> void:
 		regional_ending.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(quest):
 		quest.tick(delta, explorer)
+	# A completed quest can cross its last berry gate on the same frame that
+	# emits `completed`, before the completion callback has seen every item.
+	# Retry the reveal while the island is live so a finished Falls wheel cannot
+	# leave its Starberry invisible until a reload.
+	if not is_instance_valid(berry) and checkpoint.adventure_berry_ready(id):
+		update_berry()
 	_tick_return_lantern(delta, explorer)
 	_tick_curios(delta, explorer)
 	if is_instance_valid(berry):
@@ -1367,6 +1375,20 @@ func _add_sparkles() -> void:
 		if not checkpoint.collected.has("%s:%d" % [id, i]):
 			active_sparkles[i] = AdventureContent.vec(definition.sparkles[i])
 		multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.ZERO))
+
+
+## The opening arc gets a layer that is not a lesson: pickups, landing pads,
+## breakables, a clatter stack and a bonkable resident along the walking line.
+## It is added to the same three zones the child sees first, so density is a
+## property of travel rather than a single decorated hub.
+func _add_fun_pass() -> void:
+	if id not in ["meadow", "grove", "words"]:
+		return
+	fun_pass = FunPass.new()
+	fun_pass.name = "FunPass"
+	fun_pass.setup(id, definition, checkpoint, get_tree().get_first_node_in_group("explorer") as Explorer, Callable(self, "_ground_at"))
+	fun_pass.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+	add_child(fun_pass)
 
 
 func _tick_sparkles(player: Vector3, delta: float) -> void:

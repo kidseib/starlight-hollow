@@ -9,6 +9,7 @@ signal codex_requested
 signal zap_fired
 signal jumped
 signal landed
+signal wall_touched(normal: Vector3)
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -52,14 +53,31 @@ var blaster_home := Vector3(0.42, -0.36, -0.92)
 var blaster_rest_yaw := -0.279
 var look_sway := Vector2.ZERO
 var fov_kick := 0.0
+var fun_kick := 0.0
+var camera_lead_yaw := 0.0
+var wall_cooldown := 0.0
+var gliding := false
+var glide_time := 0.0
+var feedback_events := 0
 var camera_push := Vector3.ZERO
 var _camera_probe: SphereShape3D
-const WALK_SPEED := 5.4
-const GROUND_ACCEL := 52.0
-const AIR_ACCEL := 28.0
-const GROUND_FRICTION := 58.0
-const GRAVITY := 18.0
-const JUMP_SPEED := 6.2
+## Movement targets, kept here so the feel harness and the game cannot drift.
+## 6.8 m/s is a run a child can steer, not a walk; 58 m/s^2 reaches it in 0.12 s.
+const WALK_SPEED := 6.8
+const GROUND_ACCEL := 58.0
+const AIR_ACCEL := 34.0
+const GROUND_FRICTION := 62.0
+const GRAVITY := 16.5
+const JUMP_SPEED := 7.4
+const JUMP_CUT := 0.55
+const APEX_GRAVITY := 0.58
+const APEX_WINDOW := 1.25
+const COYOTE_TIME := 0.18
+const JUMP_BUFFER_TIME := 0.18
+const GLIDE_FALL := -1.35
+const GLIDE_GRAVITY := 5.2
+const GLIDE_CARRY := 7.8
+const GLIDE_MIN_AIR := 0.18
 const CAMERA_CLEARANCE := 0.17
 
 
@@ -239,23 +257,39 @@ func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
 	var accel := GROUND_ACCEL if grounded else AIR_ACCEL
 	if direction.length_squared() > 0.001:
-		velocity.x = move_toward(velocity.x, direction.x * WALK_SPEED, accel * delta)
-		velocity.z = move_toward(velocity.z, direction.z * WALK_SPEED, accel * delta)
+		var target_speed := WALK_SPEED * (1.12 if gliding else 1.0)
+		velocity.x = move_toward(velocity.x, direction.x * target_speed, accel * delta)
+		velocity.z = move_toward(velocity.z, direction.z * target_speed, accel * delta)
 	else:
 		var drag := GROUND_FRICTION if grounded else AIR_ACCEL * 0.35
 		velocity.x = move_toward(velocity.x, 0.0, drag * delta)
 		velocity.z = move_toward(velocity.z, 0.0, drag * delta)
-	coyote = 0.16 if grounded else maxf(0.0, coyote - delta)
-	jump_buffer = 0.18 if pending_jump else maxf(0.0, jump_buffer - delta)
+	coyote = COYOTE_TIME if grounded else maxf(0.0, coyote - delta)
+	jump_buffer = JUMP_BUFFER_TIME if pending_jump else maxf(0.0, jump_buffer - delta)
 	if not grounded:
-		velocity.y -= GRAVITY * delta
+		glide_time += delta
 		var holding_jump := jump_hold or Input.is_action_pressed("jump")
 		if velocity.y > 0.0 and not holding_jump:
-			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * 0.8 * delta)
+			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * JUMP_CUT * delta)
+		elif velocity.y <= 0.0 and holding_jump and glide_time >= GLIDE_MIN_AIR:
+			gliding = true
+			velocity.y = move_toward(velocity.y, GLIDE_FALL, GLIDE_GRAVITY * delta)
+			# Holding forward carries the launch speed instead of dropping onto
+			# the same spot. With no stick input, preserve the forward momentum.
+			if direction.length_squared() < 0.001:
+				direction = -basis.z
+			var carry := direction.normalized() * GLIDE_CARRY
+			velocity.x = move_toward(velocity.x, carry.x, AIR_ACCEL * 0.55 * delta)
+			velocity.z = move_toward(velocity.z, carry.z, AIR_ACCEL * 0.55 * delta)
+		else:
+			var apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
+			velocity.y -= GRAVITY * apex * delta
 	if jump_buffer > 0.0 and (grounded or coyote > 0.0):
 		velocity.y = JUMP_SPEED
 		jump_buffer = 0.0
 		coyote = 0.0
+		gliding = false
+		glide_time = 0.0
 		landing_dip = -0.045
 		jumped.emit()
 	pending_jump = false
@@ -266,6 +300,17 @@ func _physics_process(delta: float) -> void:
 	if was_grounded and not was_floor and fall_speed < -2.0:
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
 		landed.emit()
+		fun_feedback(0.55 if fall_speed < -7.0 else 0.35, "land")
+		gliding = false
+		glide_time = 0.0
+	wall_cooldown = maxf(0.0, wall_cooldown - delta)
+	if wall_cooldown <= 0.0 and get_slide_collision_count() > 0 and velocity.length() > 1.0:
+		var wall := get_slide_collision(0)
+		var normal := wall.get_normal()
+		if absf(normal.y) < 0.55 and velocity.dot(normal) < -0.8:
+			wall_cooldown = 0.42
+			wall_touched.emit(normal)
+			fun_feedback(0.28, "wall")
 	landing_dip = move_toward(landing_dip, 0.0, delta * 4.0)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
@@ -287,7 +332,10 @@ func _physics_process(delta: float) -> void:
 	blaster.position = blaster_home + Vector3(-look_sway.x * 0.09, -look_sway.y * 0.07 + breathe + step_bob, recoil * (0.0 if reduced_motion else 0.13))
 	blaster.rotation = Vector3(-look_sway.y * 0.26, blaster_rest_yaw + look_sway.x * 0.34, look_sway.x * 0.46)
 	fov_kick = move_toward(fov_kick, 0.0, delta * 6.0)
-	camera.fov = 70.0 + fov_kick
+	fun_kick = move_toward(fun_kick, 0.0, delta * 7.0)
+	camera_lead_yaw = move_toward(camera_lead_yaw, 0.0, delta * 2.8)
+	camera.rotation.y = camera_lead_yaw
+	camera.fov = 70.0 + fov_kick - fun_kick * 1.6
 	var strafe := velocity.dot(basis.x)
 	camera.rotation.z = lerp_angle(camera.rotation.z, -strafe * 0.0045, 1.0 - exp(-delta * 7.0))
 	if is_instance_valid(muzzle_glow):
@@ -368,6 +416,13 @@ func _resolve_camera_collision(delta: float, eye_height: float) -> void:
 		camera.position = Vector3(0, eye_height, 0) + camera_push
 
 
+## One tiny camera/tool answer shared by pickups, landings, puffs and wall
+## touches. It never changes position, so it cannot make a child miss a jump.
+func fun_feedback(strength: float, _kind := "") -> void:
+	fun_kick = maxf(fun_kick, clampf(strength, 0.0, 1.2))
+	feedback_events += 1
+
+
 func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
 	var axes := Vector2(Input.get_joy_axis(device, x), Input.get_joy_axis(device, y))
 	var strength := clampf((axes.length() - 0.19) / 0.81, 0.0, 1.0)
@@ -377,6 +432,12 @@ func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
 func _look(amount: Vector2) -> void:
 	rotate_y(-amount.x * sensitivity)
 	camera.rotation.x = clampf(camera.rotation.x - amount.y * sensitivity, -1.32, 1.32)
+	# The body turns immediately; the eye overshoots a few degrees and settles.
+	# That tiny lead makes a quick turn read as a head turn instead of a snap.
+	camera_lead_yaw = clampf(camera_lead_yaw - amount.x * 0.045 * sensitivity, -0.12, 0.12)
+	camera.rotation.y = camera_lead_yaw
+	if reduced_motion:
+		camera_lead_yaw = 0.0
 	# The held tool lags the view by a few centimetres. It is the cheapest
 	# first-person weight cue and it never fights the real aim ray.
 	look_sway.x = clampf(look_sway.x + amount.x, -0.10, 0.10)

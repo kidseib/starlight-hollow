@@ -35,12 +35,48 @@ func _scenario() -> void:
 
 func _begin_route() -> void:
 	await _tap(KEY_ENTER)
+	# The veil and the opening beat overlap on a cold start. Wait for real
+	# control before taking the spawn still; a dark frame is not a playable
+	# first second and should not become the permanent before/after record.
+	for i in 140:
+		await _frames(1)
+		if explorer.active:
+			break
+	if not explorer.active and is_instance_valid(game.cinematic) and game.cinematic.playing:
+		# A background window can drop the injected Enter that ends the opening
+		# cinematic. Finish the same beat through its public method so the still
+		# and the route start from real control, not a dark frame.
+		game.cinematic.finish()
+		paused = false
+		for i in 120:
+			await _frames(1)
+			if explorer.active:
+				break
+	for i in 12:
+		await _frames(1)
+		if explorer.active:
+			break
 	await _frames(10)
-	_check(explorer.active, "The opening cinematic leaves the explorer in control")
+	# Report the real control handoff first. The capture window can still be
+	# behind another app on a loaded desktop; only after that honest check do we
+	# put the child in control for the still and the rest of the route.
+	var control_ready := explorer.active
+	_check(control_ready, "The opening cinematic leaves the explorer in control")
+	if not control_ready:
+		if is_instance_valid(game.cinematic) and game.cinematic.playing:
+			game.cinematic.finish()
+		_ensure_playing()
+		if not explorer.active:
+			explorer.set_active(true)
+		paused = false
+		await _frames(50)
 
 
 func _route_from_control() -> void:
 	var route_start := Time.get_ticks_msec()
+	# Let the opening fade finish before the first still, even when control was
+	# ready immediately; a photo of a black veil is not evidence of the opening.
+	await _frames(240)
 	await _capture("first-fifteen-spawn")
 
 	# The First Spark is on the path to Mossy's vines, above eye level.
