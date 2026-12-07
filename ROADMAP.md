@@ -65,7 +65,7 @@ environment, loudness, controller/touch and draw-call work stays on W-09,
 W-11, W-12, W-13 and W-18.
 
 **Playtest proportions and spike audit (7 Dec 2026, `2318b11`; no new tag).** The
-stamped build is `builds/2026-12-06_1646_2318b11/StarlightHollow.exe`
+stamped build is `builds/2026-12-06_1700_715e3ee/StarlightHollow.exe`
 (212,182,856 bytes, SHA-256 `56b2b855…f34d3c`, `godot-alpha.11.3`). The
 playtest report that the blaster's scale against the Leafwhisk was wrong was
 correct and the direction was **too small**: camera projection put the held
