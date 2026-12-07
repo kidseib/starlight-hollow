@@ -76,10 +76,12 @@ mean, p95 10.88–10.96 ms, worst 13.33 / 15.34 / 14.69 ms**; **7 / 44 / 21 fram
 over 12 ms (0.1–0.8%), 0 / 1 / 0 over 15 ms, none over the 22.2 ms budget**.
 No spike ships. The slowest frames repeat in the first-sunbeam window
 (12.8–15.5 s) and at the sampling boundary but stay 7–9 ms under budget; the
-gate now fails above three over-budget frames. A later loaded-host run of the same
-exe hit one 141.78 ms frame at `golden_bud`, so that beat is open. Editor-only runs still show 32–55 ms frames at three fixed beats (Grove
-arch, lesson arrival, lesson solve); that is tooling overhead to profile, not a
-shipping cadence. The worst-frame gate is now mean ≥75 fps, p95 ≤22.2 ms and at most three over-budget frames.
+gate now fails above three over-budget frames. **Closed at `cc72e14`:** the first-use cost behind that 141.78 ms golden-bud
+outlier and the editor's 32–55 ms beats was removed (persistent emitters,
+cached tones, boot voice decode, close-up warm views). Four packaged runs have
+**no frame over 22.2 ms at the golden bud (16.04 ms worst), Grove arch, lesson
+arrival (18.42 ms worst) or lesson solve**; the slowest frames moved to the
+second-pass walk (14.8–18.4 ms, ~1,150 draws). That draw cost is the next pass. The worst-frame gate is now mean ≥75 fps, p95 ≤22.2 ms and at most three over-budget frames.
 
 **Packaged first-five checkpoint (6 Dec 2026, `e010c53`; no new tag).** The
 stamped Windows build is `builds/2026-12-06_2025_e010c53/StarlightHollow.exe`

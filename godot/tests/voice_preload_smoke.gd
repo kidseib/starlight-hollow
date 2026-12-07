@@ -36,7 +36,15 @@ func _run() -> void:
 		_check(ids.has(id), "The startup manifest includes %s" % id)
 
 	var content = CONTENT.new()
-	_check(content.voice_preloaded == ids.size(), "Every manifest clip is cached at boot (%d / %d)" % [content.voice_preloaded, ids.size()])
+	# The boot cache now also holds every Meadow line, so the total is larger
+	# than the manifest by design. The contract is that every manifest clip is
+	# already in the cache, not that the manifest is the whole cache.
+	_check(content.voice_preloaded >= ids.size(), "The boot cache holds at least every manifest clip (%d / %d)" % [content.voice_preloaded, ids.size()])
+	var manifest_cached := 0
+	for id in ids:
+		if content.recordings.has(id):
+			manifest_cached += 1
+	_check(manifest_cached == ids.size(), "Every manifest clip is cached at boot (%d / %d)" % [manifest_cached, ids.size()])
 	_check(content.recordings.size() >= ids.size(), "The boot cache retains every manifest clip")
 	for id in ids:
 		_check(content.clip(id) != null, "The cached clip %s has a non-null stream" % id)

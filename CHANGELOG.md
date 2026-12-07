@@ -12,6 +12,19 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## Unreleased
+
+- **The four first-use story beats no longer hitch.** The golden bud's burst,
+the gate bloom, the lesson's answer sparkle and its feedback tones are built
+once at load and reused; the Meadow's voice lines are decoded at boot, and the
+covered warmup now renders the exact close-up views of the bud, arch and lesson
+board. Gameplay, copy and visuals are unchanged. Four packaged runs of the
+first-five route (each also walking back over the bud and replaying the ring)
+report 46/46 checks, 0 failures, 0 teleports, 0 fallbacks, 111–133 fps mean,
+p95 11.7–13.7 ms and **0 frames over 22.2 ms**; the golden bud's worst frame is
+16.0 ms and lesson arrival's is 18.4 ms. Full headless suite: 34 scripts,
+no failing script.
+
 ## The Starbolt matches the Leafwhisk — 7 December 2026 (godot-development)
 
 **The first tool you hold no longer looks like a toy next to the second one.** No new tag.
