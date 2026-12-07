@@ -1,9 +1,9 @@
 # Iteration 86 — playtest proportions, spike audit and a re-stamped first five
 
-**Date:** 7 December 2026 (00:46 UTC build)
-**Code:** `2318b11` on `godot-development`
-**Build:** `builds/2026-12-06_1646_2318b11/` — `godot-alpha.11.3`, 212,182,728 bytes,
-SHA-256 `62e970e937eafdc05d7e38a049aca1cb414acb0c27780b799a6509ce6eceeb9d`
+**Date:** 7 December 2026 (00:51 UTC build)
+**Code:** `715e3ee` on `godot-development`
+**Build:** `builds/2026-12-06_1700_715e3ee/` — `godot-alpha.11.3`, 212,182,856 bytes,
+SHA-256 `56b2b85563a00bfd6bcadd191431f62eaac3d11767044b58486a5a713ef34d3c`
 **Tag:** none moved
 
 ## What the playtest said
@@ -18,62 +18,64 @@ Two decisions from the person testing the build:
 
 The complaint was correct, and the direction was **the Starbolt was too small**.
 
-Measured from the authored GLB bounds and the scene transform in the real camera:
+Measured from the authored GLB bounds and the camera transform at 70° FOV (projected
+height is `h / (2 * distance * tan(35°))`):
 
-| Tool | Authored bounds | Held transform | On-screen height at 70° FOV |
-| --- | --- | --- | --- |
-| Starbolt (before) | 0.300 × 0.440 × 0.292 m | scale 0.48, 0.92 m from the eye | 0.216 m → **≈21%** |
-| Leafwhisk | head ≈0.35 m | scale 1.0, 0.79 m | ≈0.35 m → **≈36%** |
+| Tool | Authored height | Held transform | Projected screen height |
+| --- | ---: | --- | ---: |
+| Starbolt (before) | 0.440 m | scale 0.48 → 0.216 m, 0.92 m from the eye | **≈17%** |
+| Leafwhisk head | ≈0.35 m | scale 1.0, 0.79 m | **≈32%** |
+| Starbolt (after) | 0.440 m | scale 0.64 → 0.306 m, 0.84 m | **≈26%** |
 
 The Blaster node is scaled `0.48 → 0.64` and moved from `-0.92` to `-0.84` on the
-camera's z axis. It now measures 0.288 × 0.306 × 0.564 m and reads ≈36% of screen
-height, the same visual weight as the Leafwhisk; the Leafwhisk remains the larger
-two-handed tool. The muzzle spark, emitter ring and recoil pose are children, so they
-moved with it and no other code changed.
+camera's z axis. It now measures 0.288 × 0.306 × 0.564 m and projects to ≈26% of screen
+height, so the pair read as the same family of tools while the Leafwhisk remains the
+larger, two-handed one. The muzzle spark, emitter ring and recoil pose are children, so
+they moved with it and no other code changed.
 
 The Leafwhisk GLB also carries a stray `Mesh12` of 2.2 m with `albedo.a = 0` and
 alpha-depth-pre-pass transparency. It never draws but inflates the model bounds; that is
-why a bounds-only comparison can look worse than the picture. It was left untouched and
-is noted for anyone measuring this model again.
+why a bounds-only comparison looks worse than the picture. It was left untouched and is
+noted for anyone measuring this model again.
 
 Evidence: `godot/tools/qa/qa_tool_proportions.gd` prints the held and authored bounds and
 captures both tools from the same camera and spot;
-`builds/2026-12-06_1646_2318b11/proportions-starbolt.png` and
+`builds/2026-12-06_1700_715e3ee/proportions-starbolt.png` and
 `…/proportions-leafwhisk.png` are the stills. Neither is a human visual review, and no
 other aspect ratio was checked.
 
 ## The spike audit
 
 The packaged EXE was driven through the whole first-five route three times with
-`-NoPrewarm` (the product's own covered warmup, not the QA benchmark warmup).
+`-NoPrewarm` (the product's own covered warmup, not the QA benchmark warmup). The route now
+counts frames over the 22.2 ms (45 fps) budget and fails above three of them, so a cadence
+fails the gate instead of being argued about.
 
-| Run | Frames | Mean fps | Mean ms | p95 | p99 | Worst | Checks |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 5,247 | 137.0 | 7.30 | 10.61 | 11.17 | 12.96 ms | 46/0 |
-| 2 | 5,345 | 139.6 | 7.17 | 10.61 | 11.11 | 13.89 ms | 46/0 |
-| 3 | 5,505 | 140.7 | 7.11 | 10.61 | 11.11 | 12.96 ms | 46/0 |
+| Run | Frames | Mean fps | Mean ms | p95 | p99 | Worst | Over 22.2 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5,327 | 139.1 | 7.19 | 10.61 | 11.67 | 13.93 ms | **0** |
+| 2 | 5,482 | 140.2 | 7.13 | 10.61 | 11.11 | 12.99 ms | **0** |
+| 3 | 5,470 | 139.8 | 7.15 | 10.78 | 11.67 | 15.12 ms | **0** |
 
-Every run: 0 soft locks, 0 teleports, 0 look/move fallbacks, real Play press, lesson
-first/practice/replay and the disk reload all true.
+Every run: 46 checks, 0 failures, 0 soft locks, 0 teleports, 0 look/move fallbacks, real
+Play press, lesson first/practice/replay and the disk reload all true.
 
-**Verdict: no repeatable spike ships.** The worst frame stays within 12.96–13.89 ms
-(72–77 fps), and it lands at a different moment in each run, so it is not attached to a
-story beat, an interaction or a cadence. p95 is identical to the hundredth of a
-millisecond across all three runs.
+**Verdict: no frame over budget, so no spike.** The slowest frames repeat in the same
+window — the first Leafwhisk and sunbeam beats at 12.8–15.5 s, plus the first sampled frame
+at the handoff — at 12.99–15.12 ms, which is 7–9 ms under the 22.2 ms budget. That is a
+small repeatable cost, not a hitch; p95 is 10.6–10.8 ms and p99 stays at 11.7 ms.
 
 For completeness, the same route run from the editor on this machine does show three
-recurring 32–55 ms frames at fixed beats: Grove arch opening (≈18.47 s), lesson arrival
-(≈25.64 s) and lesson solve (≈36.8 s). They do not reproduce in the exported build, so
-they are recorded as an editor/tooling observation and a future profiling item rather
-than a shipping defect. The route's own `performance_pass` now uses mean ≥75 fps and
-p95 ≤22.2 ms, and the report still carries every worst frame with its stage and nearby
-events so a cadence can be spotted across runs.
+32–55 ms frames at fixed beats: Grove arch opening (≈18.47 s), lesson arrival (≈25.64 s)
+and lesson solve (≈36.8 s). They do not reproduce in the exported build, so they are
+recorded as an editor/tooling observation and a future profiling item rather than a
+shipping defect.
 
 ## Verification run
 
 - Three packaged first-five runs, 46 checks / 0 failures / 0 soft locks each
-  (`builds/2026-12-06_1646_2318b11/SMOKE.txt`, `first_five.json`, `first_five_run2.json`,
-  `SPREAD.txt`).
+  (`builds/2026-12-06_1700_715e3ee/SMOKE.txt`, `first_five.json`, `first_five_run1.json`,
+  `first_five_run2.json`, `SPREAD.txt`).
 - The Windows driver's stricter manifest: exact 46 names, no duplicates, positive
   turn/pitch injections, `teleports == 0`, `play_pressed == true`, cold-open lines and
   cues, lesson first/practice/replay/reward and the save reload.
