@@ -16,11 +16,12 @@ Release notes for every build are generated from this file by
 
 **The first five minutes now have a packaged proof, and the success-frame stalls are gone.** No new tag.
 
-- Run `builds/2026-12-06_2010_245679d/StarlightHollow.exe` (212,179,416 bytes, SHA-256 `b205b2b7…38c8d`, `godot-alpha.11.3`, built 20:08 UTC). It needs no installer or account.
-- The EXE itself drove the real route from title/Play through the cold open, control, walking, zapping, the Meadow physical colour lesson, its replay ring and a disk save/reload: **43 checks, 0 failures, 0 soft locks**. Cold-open lines and cues, first/practice/replay lesson states, unchanged reward counts, save load and reloaded solved state all passed.
-- The interaction slice measures **143.9 fps mean, 6.95 ms mean, 6.94 ms median, 10.61 ms p95, 11.15 ms p99, 15.85 ms worst (63.1 fps)** over 5,450 frames / 37.9 s, with 173 mean / 940 max draws. The explicit save/reload transition is 43 ms and reported separately.
+- Run `builds/2026-12-06_2025_e010c53/StarlightHollow.exe` (212,182,264 bytes, SHA-256 `5ad422c6…18a30`, `godot-alpha.11.3`, built 20:46 UTC). It needs no installer or account.
+- The EXE itself drove the real route with a real Play click from title through the cold open, control, walking, zapping, the Meadow physical colour lesson, its replay ring and a disk save/reload: **46 checks, 0 failures, 0 soft locks**, **0 look / 0 move fallbacks**. Cold-open lines and cues, walking onto both answer stones, first/practice/replay lesson states, unchanged reward counts, the applied save and reloaded solved state all passed.
+- The no-QA-prewarm interaction slice measures **140.1 fps mean, 7.14 ms mean, 6.94 ms median, 10.61 ms p95, 11.23 ms p99, 14.15 ms worst (70.7 fps)** over 5,461 frames / 38.974 s, with 195 mean / 1,044 max draws. The explicit save/reload transition is 47 ms and reported separately.
 - Fixed the real stalls: the first celebration was compiling a fresh GPU particle pipeline (130–150 ms), the solve bell was regenerating 12,480 samples in GDScript (47 ms), and the narration diagnostic log reopened its file for every line. The celebration is now one persistent CPU emitter, the bell is generated once per process, and the log keeps one append-only handle.
-- This is automated evidence. The route uses a disclosed QA visual/input prewarm; with `--qa-first-five-no-prewarm`, the product’s first view of hidden props can still hitch by roughly 127–143 ms. No human, child, controller, touch or broad-hardware validation was done, and the 45 fps floor is not claimed for every machine.
+- A covered **product** first-view warmup now runs after the cold open and before control, then restores hidden/visible state and the player camera. The final proof disables the QA visual warmup, so it no longer depends on a benchmark-only path.
+- This is automated evidence. No human, child, controller, touch or broad-hardware validation was done, and the 45 fps floor is not claimed for every machine.
 
 ## Packaged Windows handoff — 6 December 2026 (godot-development)
 

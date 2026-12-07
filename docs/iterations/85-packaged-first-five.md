@@ -1,50 +1,71 @@
-# Iteration 85 — packaged first-five proof and the success-frame stalls
+# Iteration 85 — fail-closed packaged first-five proof and the product first-view warmup
 
-**Date:** 6 December 2026
-**Branch:** `godot-development`
-**Code:** `fa21831` (route and product fixes), `245679d` (benchmark pacing and input warmup)
-**Build stamp:** `builds/2026-12-06_2010_245679d/`
-**Tag:** none new; `godot-alpha.11.0`–`11.3` remain at `c4a263e` / `f7dbaf1` /
-`fea35f6` / `00a640e`.
+**Date:** 6 December 2026  
+**Branch:** `godot-development`  
+**Code:** `fa21831` (route and product fixes), `245679d` (benchmark pacing and input warmup), `e010c53` (fail-closed route, real walking, save application, product warmup)  
+**Build stamp:** `builds/2026-12-06_2025_e010c53/`  
+**Tag:** none new; `godot-alpha.11.0`–`11.3` remain at `c4a263e` / `f7dbaf1` / `fea35f6` / `00a640e`.
 
 ## What this proves
 
 The exported Windows executable was driven through the complete first-five route,
 not a direct lesson call and not a headless shortcut. The route starts at the title
-screen, presses Play, waits for control, then uses the ordinary movement and zap
-inputs to walk the real Meadow path:
+screen, clicks the real Play button, waits for the cold open to hand over control,
+then uses the ordinary movement and zap inputs to walk the real Meadow path:
 
-1. title → Play → control;
+1. title → real Play click → cold open → control;
 2. cold open (two lines and two cues);
 3. Mossy vines and the Leafwhisk;
-4. floating sunbeam and the hourglass;
+4. walking to the floating trail sunbeam;
 5. golden bud and the Grove arch;
-6. the Meadow physical colour lesson, including carrying and placing;
-7. the solved lesson's replay ring and practice round;
-8. a real disk save and reload, checking that the solved state survived.
+6. **walking onto the Meadow physical lesson's answer stones**, carrying and placing;
+7. the solved lesson's replay ring and a practice round solved the same way;
+8. a real disk save, applied to the live game, then rebuilt and checked.
 
 The stamped EXE reports:
 
 ```text
-route_complete=True checks=43 failures=0 soft_locks=0
+route_complete=True checks=46 failures=0 soft_locks=0
 cold_open_lines=opening-cold-open-ahem,opening-cold-open-sunbeams
 cold_open_cues=snore,leaf
 lesson: meadow-color first=True practice=True replay=True reward_unchanged=True
 save_loaded=True reload_solved=True
-frames=5450 seconds=37.855
-fps_mean=143.9 frame_ms_mean=6.95 median=6.94 p95=10.61 p99=11.15 max=15.85
+input: turns=70 pitch=16 look_fallbacks=0 move_fallbacks=0
+frames=5461 seconds=38.974
+fps_mean=140.1 frame_ms_mean=7.14 median=6.94 p95=10.61 p99=11.23 max=14.15
 performance_pass=True
 ```
 
-The measured interaction slice has **173 mean / 940 max draw calls**, **8.90 ms
-mean process** and **3.83 ms mean physics**. The explicit save/reload transition is
-**43 ms** (`reload_transition_ms`) and is excluded from the interaction frames.
+The measured interaction slice has **195 mean / 1,044 max draw calls**, **9.16 ms
+mean process** and **4.02 ms mean physics**. The explicit save/reload transition is
+**47 ms** (`reload_transition_ms`) and is excluded from the interaction frames.
+
+## Fail-closed route changes
+
+The earlier route could still pass while a signal was doing work that looked like a
+real input, and it did not apply the on-disk save to the live game before rebuilding.
+Those gaps were real and are now fixed in the product/tooling:
+
+- Play is a **real mouse click** on the title button. If the button is not present,
+  the route fails instead of waking play through a signal.
+- Walking is real injected input; there are no movement fallback calls. The route
+  rejects any **look or move fallback** and reports both counters.
+- Both answer stones are reached by **walking**, not by setting an answer state.
+- The reload path loads the save file, assigns the restored progress to the live
+  game (`game.progress = loaded`) and to the HUD (`game.hud.save = loaded`) before
+  `_travel` rebuilds the island. The old code could rebuild without applying it.
+- Every check has its own named result in `check_results`; the Windows driver
+  rejects fewer than **46** results, any failed check, any soft lock, any fallback,
+  a missing loaded save, or a missed frame goal. A process crash cannot be read as a
+  pass because the driver requires the report and the process exit code is checked.
+- The report path is read from the actual `$dataRoot/first_five.json`; the old
+  `data/logs/` lookup could report a false missing report.
 
 ## Root causes and fixes
 
 The earlier 130–150 ms stalls were not measurement noise or a generic “first frame”
-problem. Three product paths were doing expensive work at the exact moment the child
-succeeded:
+problem. Product paths were doing expensive work at the exact moment the child
+succeeded, and the first view of hidden props had never been drawn:
 
 1. **First-use GPU confetti pipeline.** `_celebrate()` created a fresh
    `GPUParticles3D` for each solve. The first one compiled its rendering pipeline
@@ -59,35 +80,42 @@ succeeded:
    closed a file for every event, putting disk I/O on the main thread during guide
    lines and solves. It now keeps one append-only handle for the run, keyed to the
    storage root, and flushes on close/error.
-
-Two benchmark-only handoffs were also moved out of the measured slice. VSync is
-set before the warmups, and the first mouse/key input path is exercised before
-sampling. This removed a remaining 20–31 ms first-control outlier; it does not
-skip any gameplay step.
+4. **First view of hidden props.** The Grove arch, celebration and first caption
+   had never been rendered before the child reached them. `meadow.gd` now performs
+   a covered warmup after the cold open and before control: it shows hidden Node3D
+   props, warms the celebration and zap flash, measures the caption, restores the
+   exact hidden/visible state and player camera, and removes the plain dark veil.
+   The cold open has already finished, so its camera handoff is not disturbed. This
+   is a **product** path, not a QA-only warmup.
+5. **First sampled input/VSync handoff.** VSync and the real input path are warmed
+   before sampling; this cannot land on the first measured gameplay frame.
 
 ## Verification
 
 | Check | Result |
 |---|---|
-| Full headless suite (`build/qa/alpha11.6-first-five-final.out`) | **PASS — 34 scripts, 0 failures** on the final first-five tree, exit 0 |
-| Packaged route (`builds/2026-12-06_2010_245679d/SMOKE.txt`) | **PASS — 43 checks, 0 failures, 0 soft locks**, exit 0 |
-| Packaged frame slice (`first_five_summary.txt`, `benchmark.json`) | **PASS — 5,450 frames / 37.855 s, 143.9 fps mean, 6.95 ms mean, 10.61 ms p95, 11.15 ms p99, 15.85 ms worst (63.1 fps)**; 173 mean / 940 max draws |
-| Save/reload | **PASS — save loaded=True, reload solved=True**; transition 43 ms reported separately |
+| Full headless suite (`build/qa/alpha11.6-first-five-audit1.out`) | **PASS — 34 scripts, 0 failures** on the final tree, exit 0 |
+| Packaged route (`builds/2026-12-06_2025_e010c53/SMOKE.txt`) | **PASS — 46 checks, 0 failures, 0 soft locks**, exit 0 |
+| Packaged frame slice, `-NoPrewarm` (`first_five_summary.txt`, `benchmark.json`) | **PASS — 5,461 frames / 38.974 s, 140.1 fps mean, 7.14 ms mean, 10.61 ms p95, 11.23 ms p99, 14.15 ms worst (70.7 fps)**; 195 mean / 1,044 max draws |
+| Save/reload | **PASS — save loaded=True, reload solved=True**; the loaded progress is applied to the live game; transition 47 ms reported separately |
 | Cold open | **PASS — 2 lines, 2 cues** |
-| Physical lesson and replay | **PASS — first solve, practice and replay; reward counts unchanged** |
-| Earlier local route after the timing fix | **PASS — 43/0/0, 143.96 fps mean, 13.23 ms worst** |
-| First-five script path | Report is read from `$dataRoot/first_five.json`; the old `data/logs/` lookup could report a false missing report |
+| Physical lesson and replay | **PASS — both answer stones reached on foot; first solve, practice and replay; reward counts unchanged** |
+| Input | **PASS — 70 turns / 16 pitch, 0 look / 0 move fallbacks** |
 
-The suite was rerun on the final tree after the QA-only pacing/input/VSync edit and
-is green. No native campaign was rerun for this slice, so the campaign result
-remains the previous `108/0` checkpoint rather than new evidence.
+The no-prewarm packaged run is the final proof: it disables the QA route's extra
+visual warmup, so the first-view result depends on the product warmup. The route
+still uses a benchmark-only **input** warmup before sampling; it does not skip
+gameplay, and the counter reports every injected turn and pitch.
+
+No native campaign was rerun for this slice, so the campaign result remains the
+previous `108/0` checkpoint rather than new evidence.
 
 ## Build identity
 
-- `builds/2026-12-06_2010_245679d/StarlightHollow.exe`
-- **212,179,416 bytes**
-- SHA-256 `b205b2b7921827003d970d3e56d15c3e5ade5b27ac85b037a1bf40a6c6b38c8d`
-- `godot-alpha.11.3`, BUILD timestamp 2026-12-06 20:08 UTC
+- `builds/2026-12-06_2025_e010c53/StarlightHollow.exe`
+- **212,182,264 bytes**
+- SHA-256 `5ad422c61661b38a658ecad6b5ad9de96fb567bafe38ce55e3c6864c79418a30`
+- `godot-alpha.11.3`, BUILD timestamp 2026-12-06 20:46 UTC
 - The folder contains `README.md`, `BUILD.txt`, `SHA256.txt`, `SMOKE.txt`,
   `benchmark.json`, `first_five.json` and `first_five_summary.txt`. It is stamped
   and must not be overwritten.
@@ -97,24 +125,26 @@ remains the previous `108/0` checkpoint rather than new evidence.
 - This is automated software evidence. No human, child, controller, touch,
   classroom or broad-hardware validation was done, and no person listened to the
   audio.
-- The route runs a QA visual/input warmup before the measured slice. A real first
-  visit still needs a **product-safe** warmup for hidden props: with
-  `--qa-first-five-no-prewarm`, the product first-view hitches are roughly
-  127–143 ms. The 15.85 ms result describes the warmed interaction frames after
-  control, not every first view of every hidden prop.
+- The product warmup is a real first-run cost hidden behind a plain dark veil. It
+  has not had a human visual review for how the pause feels; the route proves that
+  the cold open, control, cues and frame budget survive it, not that a person finds
+  it pleasant.
 - The numbers are from one Windows machine with the AMD Radeon Graphics adapter
-  named in the report. They are not a claim about integrated GPUs, older drivers
-  or 4K.
+  named in the report. They are not a claim about integrated GPUs, older drivers,
+  4K, or every first view in the later game.
 - The client area is 1920×1010 for a 1920×1080 request because of the Windows title
   bar.
 - The full suite does not itself drive the packaged first-five route; that route is
   the packaged driver and its JSON is the evidence.
+- The `builds/` tree is not committed (the repository's existing policy); the
+  stamped folder is a local artifact even though its source commit is on the
+  branch.
 
 ## Files
 
 - `godot/world/qa_first_five.gd`, `godot/world/qa_first_five.gd.uid`
 - `godot/tools/qa/windows/first_five.ps1`
-- `godot/world/meadow.gd` — packaged trigger and persistent celebration emitter
+- `godot/world/meadow.gd` — packaged trigger, product warmup, persistent celebration
 - `godot/world/adventure/lesson_station.gd` — static chime cache
 - `godot/world/adventure/narration_log.gd` — one append-only log handle
-- `builds/2026-12-06_2010_245679d/` — stamped EXE and evidence
+- `builds/2026-12-06_2025_e010c53/` — stamped EXE and evidence

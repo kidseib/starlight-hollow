@@ -50,6 +50,8 @@ var turn_injections := 0
 var pitch_injections := 0
 var look_fallbacks := 0
 var move_fallbacks := 0
+var teleports := 0
+var play_pressed := false
 
 
 func _ready() -> void:
@@ -239,8 +241,6 @@ func _route_lesson() -> void:
 	var practice_solved_before: int = solved_before
 	var practice_stars_before: int = stars_before
 	_stage("physical_carry")
-	explorer.global_position = lesson.item_nodes[index].global_position + Vector3.UP * 0.15
-	await _frames(4)
 	var stone := lesson.item_nodes[index].global_position
 	if not await _walk_checked(stone + Vector3(0, 0, 0.2), 0.72, 20.0, "walk to the answer stone"):
 		return
@@ -397,6 +397,7 @@ func _prewarm_route_visuals() -> void:
 	# Warm the caption label at both sizes the HUD uses, including punctuation
 	# that only appears in a line the route has not reached yet.
 	var caption_was: bool = game.hud.caption_card.visible
+	var caption_label_was: bool = game.hud.caption.visible
 	var caption_text: String = game.hud.caption.text
 	var caption_time_was: float = game.hud.caption_time
 	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… "
@@ -412,7 +413,7 @@ func _prewarm_route_visuals() -> void:
 	game.hud.caption.text = caption_text
 	game.hud.caption_time = caption_time_was
 	game.hud.caption_card.visible = caption_was
-	game.hud.caption.visible = true
+	game.hud.caption.visible = caption_label_was
 	if not caption_was:
 		game.hud.caption_card.hide()
 	var points: Array[Vector3] = [original_position]
@@ -446,10 +447,7 @@ func _prewarm_route_visuals() -> void:
 		explorer._switch_tool()
 	# Build the bolt, celebration and effect meshes once without touching the
 	# route state. The celebration emitter is reused by every solve.
-	for i in 2:
-		explorer._zap_flash()
-		await get_tree().process_frame
-	game._celebrate(explorer, false)
+	await game.warm_effects(explorer)
 	await _frames(30)
 	if is_instance_valid(game.celebration):
 		game.celebration.emitting = false
@@ -473,19 +471,30 @@ func _press_play() -> bool:
 	if not is_instance_valid(game) or not is_instance_valid(game.hud):
 		return false
 	var button: Button = game.hud.enter_button
-	if not is_instance_valid(button):
+	if not is_instance_valid(button) or not button.is_visible_in_tree():
 		return false
+	if game.entered or not game.hud.start_card.visible:
+		return false
+	play_pressed = false
+	if not button.pressed.is_connected(_on_play_button):
+		button.pressed.connect(_on_play_button)
 	await _frames(3)
 	for attempt in 5:
 		await _click(button.get_global_rect().get_center())
 		for i in 60:
-			if game.entered or (is_instance_valid(game.cinematic) and game.cinematic.playing):
-				return true
-			if not game.hud.start_card.visible:
+			if play_pressed and (
+				game.entered
+				or (is_instance_valid(game.cinematic) and game.cinematic.playing)
+				or not game.hud.start_card.visible
+			):
 				return true
 			await _frames(1)
 		await _frames(2)
 	return false
+
+
+func _on_play_button() -> void:
+	play_pressed = true
 
 
 func _wait_for_control(timeout: float) -> bool:
@@ -598,6 +607,8 @@ func _finish() -> void:
 		"pitch_injections": pitch_injections,
 		"look_fallbacks": look_fallbacks,
 		"move_fallbacks": move_fallbacks,
+		"teleports": teleports,
+		"play_pressed": play_pressed,
 		"cold_open_lines": cold_open_lines,
 		"cold_open_cues": cold_open_cues,
 		"lesson_id": lesson_id,
@@ -827,16 +838,9 @@ func _jump() -> void:
 	await _frames(2)
 
 
-func _aim_at(point: Vector3) -> void:
-	var offset := point - explorer.camera.global_position
-	explorer.rotation.y = atan2(-offset.x, -offset.z)
-	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
-
-
 func _zap_at(point: Vector3) -> void:
 	# Prove the ordinary look-then-zap path: injected mouse motion through
-	# Explorer._look, then the E action. The direct _aim_at helper is kept only
-	# for the camera setup below; a zap never uses it.
+	# Explorer._look, then the E action.
 	for attempt in 3:
 		await _turn_to(point, 0.02)
 		await _pitch_to(point)

@@ -366,16 +366,20 @@ func _warm_hidden_views() -> void:
 			await get_tree().process_frame
 	# The first solve also draws the celebration mesh and the first zap draws
 	# the bolt; the opening can finish before either has ever been on screen.
-	for i in 2:
-		explorer._zap_flash()
-		await get_tree().process_frame
-	_celebrate(explorer, false)
+	# Point the warm camera at the explorer first; a hidden mesh only compiles
+	# its pipeline when it is actually drawn.
+	warm_camera.global_position = explorer.global_position + Vector3(0, 2.4, 6.0)
+	warm_camera.look_at(explorer.global_position + Vector3.UP * 1.2, Vector3.UP)
+	warm_camera.current = true
+	await get_tree().process_frame
+	await warm_effects(explorer)
 	await get_tree().physics_frame
 	if is_instance_valid(celebration):
 		celebration.emitting = false
 		celebration.visible = false
 	# Warm both caption font sizes with punctuation the route has not reached.
 	var caption_was: bool = hud.caption_card.visible
+	var caption_label_was: bool = hud.caption.visible
 	var caption_text: String = hud.caption.text
 	var caption_time_was: float = hud.caption_time
 	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… "
@@ -388,6 +392,7 @@ func _warm_hidden_views() -> void:
 	hud.caption.text = caption_text
 	hud.caption_time = caption_time_was
 	hud.caption_card.visible = caption_was
+	hud.caption.visible = caption_label_was
 	if not caption_was:
 		hud.caption_card.hide()
 	await get_tree().physics_frame
@@ -445,7 +450,12 @@ func _begin_play() -> void:
 	# first visit otherwise compiles those first view pipelines mid-walk, which
 	# is the 130-150 ms hitch the packaged route caught. The black veil covers
 	# the one-frame sweep, and the cold-open timeline has already finished.
-	if not entered and not warmup_done and not warmup_running and DisplayServer.get_name() != "headless":
+	# A second start request while the covered warmup is still running must not
+	# activate the explorer or mark the game entered; the first request owns the
+	# handoff and will finish it.
+	if warmup_running:
+		return
+	if not entered and not warmup_done and DisplayServer.get_name() != "headless":
 		warmup_running = true
 		await _warm_hidden_views()
 		warmup_done = true
@@ -730,6 +740,25 @@ func _celebrate(at: Node3D, play_win := true) -> void:
 	celebration.visible = true
 	celebration.restart()
 	celebration.emitting = true
+
+
+func warm_effects(at: Node3D) -> void:
+	# Render the reusable celebration and the zap bolt without awarding a
+	# celebration or making Honey cheer. First-view warmup must not change what
+	# the child sees when control is handed over.
+	if not is_instance_valid(at):
+		return
+	if not is_instance_valid(celebration):
+		_build_celebration()
+	if is_instance_valid(celebration):
+		celebration.global_position = at.global_position + Vector3.UP * 2.2
+		celebration.visible = true
+		celebration.restart()
+		celebration.emitting = true
+	for i in 2:
+		if is_instance_valid(explorer):
+			explorer._zap_flash()
+		await get_tree().process_frame
 
 
 func _build_celebration() -> void:

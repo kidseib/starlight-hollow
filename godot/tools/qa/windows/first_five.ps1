@@ -51,6 +51,57 @@ if (-not (Test-Path $reportPath)) {
 }
 $report = Get-Content $reportPath -Raw | ConvertFrom-Json
 $expectedChecks = 46
+$requiredChecks = @(
+    "The packaged EXE leaves the title through the real Play button",
+    "The cold open hands control to the explorer",
+    "The packaged cold open fires before control",
+    "The packaged cold open plays its two authored lines",
+    "The packaged tree snore and leaf cue fire",
+    "The explorer is active after the cold open",
+    "walk to the First Spark sapling",
+    "The sapling hint is earned by walking, not teleporting",
+    "The route frees the First Spark with a real zap",
+    "walk to Mossy's vines",
+    "Q switches to the Leafwhisk on the route",
+    "Holding the Leafwhisk frees Mossy Puff on the route",
+    "walk to Mossy Puff",
+    "The route wakes the first sunbeam",
+    "walk to the floating trail sunbeam",
+    "The route catches the floating sunbeam",
+    "walk under the golden bud",
+    "The route looks up and wakes the third sunbeam",
+    "Three sunbeams complete the opening on the route",
+    "The route carries all three sunbeams",
+    "walk to the first gate",
+    "The Grove arch is open at the end of the route",
+    "The Meadow color physical lesson is in the world",
+    "walk to the physical lesson",
+    "The physical lesson shows its spoken answer",
+    "walk to the answer stone",
+    "Walking to the answer stone picks up the spoken answer",
+    "carry the answer to the hollow",
+    "The physical lesson is solved on foot",
+    "The physical lesson writes its save flag",
+    "The solved board wears its gold replay ring",
+    "Zapping the gold-ringed sign starts practice",
+    "Practice re-arms the board and hides its ring",
+    "walk to the practice answer stone",
+    "Practice accepts the answer on foot",
+    "carry the practice answer to the hollow",
+    "The replay round is solved on foot",
+    "The replay ring returns after practice",
+    "Practice pays no second page or star",
+    "The replay round is counted as practice, not a first solve",
+    "The physical lesson survives a disk reload",
+    "The First Spark survives the same disk reload",
+    "The save reload rebuilds Sunbeam Meadow",
+    "The explorer still has control after the reload",
+    "The reloaded board is still solved and still offers its replay ring",
+    "The route reached the lesson with injected mouse and W input, with no fallback path"
+)
+if ($requiredChecks.Count -ne $expectedChecks) {
+    throw "The required-check manifest has $($requiredChecks.Count) entries, expected $expectedChecks."
+}
 
 $expectedVersion = (Get-Content (Join-Path $root "VERSION") -Raw).Trim()
 if (-not $report.version) { throw "The packaged route did not report a game version." }
@@ -65,13 +116,41 @@ if ($report.checks -ne $expectedChecks) {
 if (-not $report.check_results -or @($report.check_results).Count -ne $expectedChecks) {
     throw "The packaged route did not write one result for every check."
 }
+$checkNames = @($report.check_results | ForEach-Object { [string]$_.name })
+$uniqueNames = @($checkNames | Sort-Object -Unique)
+if ($checkNames.Count -ne $uniqueNames.Count) {
+    throw "The packaged route has duplicate check names; its all-true list is not the required manifest."
+}
+$missingChecks = @($requiredChecks | Where-Object { $checkNames -notcontains $_ })
+$extraChecks = @($checkNames | Where-Object { $requiredChecks -notcontains $_ })
+if ($missingChecks.Count -ne 0 -or $extraChecks.Count -ne 0) {
+    throw "The packaged route did not run the exact required check manifest (missing $($missingChecks.Count), extra $($extraChecks.Count))."
+}
+if (-not $report.play_pressed) {
+    throw "The packaged route did not report a real Play-button press; a state-only start is not a pass."
+}
+if ($report.turn_injections -le 0 -or $report.pitch_injections -le 0) {
+    throw "The packaged route reported non-positive input injections (turn $($report.turn_injections), pitch $($report.pitch_injections))."
+}
+if ($report.teleports -ne 0) {
+    throw "The packaged route used $($report.teleports) player teleport(s); the route must walk."
+}
 $failedChecks = @($report.check_results | Where-Object { $_.result -ne $true })
 if ($failedChecks.Count -ne 0) {
-    throw "The packaged route has $($failedChecks.Count) unnamed failed check result(s)."
+    throw "The packaged route has $($failedChecks.Count) failed check result(s)."
 }
 if ($report.soft_locks -ne 0) { throw "The packaged route recovered from $($report.soft_locks) soft lock(s)." }
 if ($report.look_fallbacks -ne 0 -or $report.move_fallbacks -ne 0) {
     throw "The packaged route used input fallbacks (look $($report.look_fallbacks), move $($report.move_fallbacks)); real input was not proven."
+}
+foreach ($line in @("opening-cold-open-ahem", "opening-cold-open-sunbeams")) {
+    if ($report.cold_open_lines -notcontains $line) { throw "The packaged cold open is missing line '$line'." }
+}
+foreach ($cue in @("snore", "leaf")) {
+    if ($report.cold_open_cues -notcontains $cue) { throw "The packaged cold open is missing cue '$cue'." }
+}
+if (-not $report.lesson_first_solved -or -not $report.practice_started -or -not $report.practice_solved -or -not $report.practice_reward_unchanged) {
+    throw "The packaged physical lesson did not prove first solve, practice, replay and unchanged rewards."
 }
 if (-not $report.save_loaded -or -not $report.reload_solved) {
     throw "The packaged route did not prove a loaded save and a reloaded solved board."
@@ -119,7 +198,7 @@ $summary = Join-Path $keep ("first-five-{0}.txt" -f $Resolution)
     "adapter: $($report.adapter) ($($report.vendor))",
     "route_complete: $($report.route_complete)",
     "checks: $($report.checks) failures: $($report.failures) soft_locks: $($report.soft_locks)",
-    "input: turns=$($report.turn_injections) pitch=$($report.pitch_injections) look_fallbacks=$($report.look_fallbacks) move_fallbacks=$($report.move_fallbacks)",
+    "input: turns=$($report.turn_injections) pitch=$($report.pitch_injections) look_fallbacks=$($report.look_fallbacks) move_fallbacks=$($report.move_fallbacks) teleports=$($report.teleports) play_pressed=$($report.play_pressed)",
     "cold_open_lines: $($report.cold_open_lines -join ',')",
     "cold_open_cues: $($report.cold_open_cues -join ',')",
     "lesson: $($report.lesson_id) first=$($report.lesson_first_solved) practice=$($report.practice_started) replay=$($report.practice_solved) reward_unchanged=$($report.practice_reward_unchanged)",
