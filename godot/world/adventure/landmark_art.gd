@@ -435,10 +435,10 @@ static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts)
 	else:
 		push_error("LandmarkArt: lantern-moon-observatory.glb is missing")
 		Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), Scenery.material(Color("#b9aa92")))
+		Scenery.orb(landmark, 1.26, Vector3(0, 2.30, 0), glow)
 	# Collision is code-owned on both paths so the authored base stays solid and
 	# the missing-model fallback keeps the old footprint.
 	_solid(landmark, _cylinder(1.9, 0.5), Vector3(0, 0.25, 0), "MoonBase")
-	Scenery.orb(landmark, 1.26, Vector3(0, 2.30, 0), glow)
 	for i in 7:
 		var angle := TAU * i / 7.0
 		Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.52, 2.30 + sin(angle) * 2.52, 0), glow)

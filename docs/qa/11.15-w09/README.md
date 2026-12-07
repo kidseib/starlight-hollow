@@ -11,11 +11,11 @@ authored bonus outside W-09's recorded ten and is **not counted**.
 
 | Model | Bytes | Tris | Material surfaces | SHA-256 |
 | --- | ---: | ---: | ---: | --- |
-| `godot/assets/models/lantern-moon-observatory.glb` | 281,920 | 3,932 | 6 | `1f172fcc90291bb46911092b6dc3e7e033104bc3d3d2c8825413628466a34cf6` |
-| `godot/assets/models/island-arch.glb` | 224,768 | 3,040 | 6 | `dc8c6923b348d95b435081a44f83bf7c30b18296c33f2c8e62c524481ebb587c` |
+| `godot/assets/models/lantern-moon-observatory.glb` | 399,872 | 5,500 | 7 | `0784b606e85bc7aa9d6fb78a7c141115c42854cc0c45cf0e93b72d93f297a454` |
+| `godot/assets/models/island-arch.glb` | 224,768 | 3,040 | 6 | `b1956a390ff41dac55c8bd2187d88db7b09dbfaef5df1a800a36d890ef19bdc9` |
 
 Source: `tools/blender/build_w09_setpieces.py`, SHA-256
-`25ce1b58cea32134b6ee54e090dab2ea791b04f41cb91afc17a5ef4305992884`.
+`12346803b4e1fc1e6f9aa11fcd02d4b9f6625e4cd65f4e51a2ec02e9fc6446c1`.
 Both are original project work made in Blender 4.5.3; no third-party mesh,
 texture or reference image is included. Full credits are in
 `docs/ASSET_CREDITS.md` and `godot/ASSET_CREDITS.md`.
@@ -23,11 +23,11 @@ texture or reference image is included. Full credits are in
 **Tests**
 
 - `godot/tests/w09_setpieces_smoke.gd` — **0 failures** (`w09-setpieces.log`).
-  It covers both model scenes, exact six material surfaces per model, the moon
-  base collision, every portal arch on every island, the warmup point, the
+  It covers both model scenes, exact seven moon / six arch material surfaces,
+  the moon base collision, every portal arch on every island, the warmup point, the
   authored preview helper and the missing-model helper's null return. It does
   not force a live missing-import fallback.
-- `godot/tools/qa/qa_w09_capture.gd` — **3 checks, 0 failures, 52 s**
+- `godot/tools/qa/qa_w09_capture.gd` — **3 checks, 0 failures, 51 s**
   (`capture-after.log`).
 - Before capture uses the `a8e7f8c` worktree and the same capture script:
   **3 checks, 0 failures, 50 s** (`capture-before.log`). The pre-fix hidden-node
@@ -35,7 +35,7 @@ texture or reference image is included. Full credits are in
 
 **Full suite**
 
-`11.15-w09-suite-6` — **37 scripts, 37/37 PASS, exit 0** (`suite.log`).
+`11.15-w09-suite-final3` — **37 scripts, 37/37 PASS, exit 0** (`suite.log`).
 
 **Stills**
 

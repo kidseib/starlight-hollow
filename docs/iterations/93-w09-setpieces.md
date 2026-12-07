@@ -3,18 +3,20 @@
 **Built**
 
 - Replaced the last procedural `LandmarkArtBuilder` kind, `KINDS.moon`, with
-  `lantern-moon-observatory.glb` (**bonus**, outside W-09's recorded ten): a carved stone base and stair, eight orbit
-  piers, an eighteen-block ring with highlighted stones, paired lanterns and a
-  finial. The code still owns the glow disc, seven orbiters, beam and OmniLight,
+  `lantern-moon-observatory.glb` (**bonus**, outside W-09's recorded ten): an
+  authored glowing moon face with shallow craters, a carved stone base and stair,
+  eight orbit piers, an eighteen-block ring with highlighted stones, paired
+  lanterns and a finial. The code still owns the glow disc, seven orbiters, beam and OmniLight,
   so wonder-targeting, reduced motion and beacon state are unchanged.
 - Replaced every procedural portal vault in `IslandRuntime._add_portal` with
   `island-arch.glb` (**counted W-09 target**): a timber arch and leaf brackets, sun-medallion keystone,
   hanging lanterns, planters and a star finial. The portal swirl, veil, lock
   thicket, destination title, travel logic and star gate stay code-owned.
 - Both models are original Blender 4.5.3 work from
-  `tools/blender/build_w09_setpieces.py`, joined to **six material surfaces
-  each** so one model costs six draws, not one per block. Every model node and
-  material join is required at runtime with an explicit fallback; a broken
+  `tools/blender/build_w09_setpieces.py`, joined to **seven material surfaces
+  for the moon face and six for the arch** so one model costs a
+  handful of draws, not one per block. Every model node and material join is
+  required at runtime with an explicit fallback; a broken
   import logs and still leaves a playable landmark.
 - The moon model is instantiated once far below the Meadow under the loading
   veil, and `island.landmark` is a warmup point, so the first view of Lantern
@@ -33,13 +35,13 @@
 **Verification**
 
 - `w09_setpieces_smoke.gd` loads every island, checks the moon model's scene and
-  exact six material surfaces, checks the base collision and the warmup point,
+  exact seven material surfaces, checks the base collision and the warmup point,
   checks every portal arch and its six material surfaces, and verifies the
   missing-model helper returns null and the authored moon preview builds.
   **0 failures.** It does not force a live missing-import path.
 - `qa_w09_capture.gd` captured Meadow arch, Hollow moon, Hollow moon close and
   Hollow arch. Before stills come from the `a8e7f8c` worktree: **3 checks, 0
-  failures, 52 s** after the base cleanup (50 s on the before tree).
+  failures, 51 s** after the authored moon face (50 s on the before tree).
 - Stills: `docs/screenshots/11.15-w09/`; logs and hashes:
   `docs/qa/11.15-w09/README.md`.
 - Full suite after the W-09 integration: **37 scripts, 37/37 PASS, exit 0**;

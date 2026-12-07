@@ -84,9 +84,10 @@ targets remain. Both props are pre-warmed; stills are in
 - **Pebblecount Cove:** counting, addition, take-away, matching and more are
   now shell, apple and fish stones at a tide hollow. The Admiral reviews the new
   stand on a return visit.
-- **Lantern Hollow's moon:** the flat orange disc now sits inside an authored
-  stone observatory ring with a carved base, eight orbit piers and paired
-  lanterns, while the code still owns the glow, seven orbiters and light.
+- **Lantern Hollow's moon:** the flat orange disc is now an authored glowing
+  moon face with shallow craters, inside an authored stone observatory ring with
+  a carved base, eight orbit piers and paired lanterns, while the code still
+  owns the seven orbiters and light.
 - **Every island arch:** the repeated portal is now a timber arch with a sun
   medallion keystone, leaf brackets, hanging lanterns and planters instead of
   the old procedural vault.
@@ -140,12 +141,12 @@ targets remain. Both props are pre-warmed; stills are in
 
 **Verification for this pass:** the full headless suite is **37 scripts / 37
 PASS / exit 0**; the parse gate is **144 scripts, 3 shaders, 0 broken**. The
-stamped Windows build is `builds/2026-12-07_0915_11.15/` (196,296,376 bytes,
-SHA-256 `7f287173…3e5283e1`, `godot-alpha.11.15`). The W-09 smoke test is
+stamped Windows build is `builds/2026-12-07_0938_11.15/` (196,345,400 bytes,
+SHA-256 `ac8f8a60…7d355826`, `godot-alpha.11.15`). The W-09 smoke test is
 **0 failures** and the W-09 capture is **3 checks, 0 failures**. The packaged
 1920×1080 46-check route passed twice on this exact binary, both clean across
-the frame budget: **0 frames over 22.2 ms**, mean **131.5 / 133.1 fps**, p95
-**11.67 / 11.46 ms**, worst **14.67 / 13.67 ms**. This is automated evidence
+the frame budget: **0 frames over 22.2 ms**, mean **132.1 / 134.0 fps**, p95
+**11.25 / 11.67 ms**, worst **16.59 / 14.10 ms**. This is automated evidence
 only: no human, child, controller or touch review. Logs and all route JSONs
 are in `docs/qa/11.15-w09/` and `docs/qa/11.15-zone-lift/`.
 

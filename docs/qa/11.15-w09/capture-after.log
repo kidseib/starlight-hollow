@@ -8,4 +8,6 @@ StageDressing: Puzzle0Open replaced 7 plate(s)
 StageDressing: hollow-puzzles replaced 14 plate(s)
 PASS: Reached Lantern Hollow
 QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
-QA qa_w09_capture: 3 check(s), 0 failure(s), 52 s
+QA qa_w09_capture: 3 check(s), 0 failure(s), 51 s
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -39,14 +39,14 @@ texture or reference image is included. Full runtime credit entries are in
 ## 11.15 W-09 authored set pieces
 
 The Lantern Hollow moon observatory (`godot/assets/models/lantern-moon-observatory.glb`,
-1 joined mesh / 6 material surfaces / 3,932 triangles / 281,920 bytes, SHA-256
-`1f172fcc…66a34cf6`) and the repeated island arch
+1 joined mesh / 7 material surfaces / 5,500 triangles / 399,872 bytes, SHA-256
+`0784b606…f297a454`) and the repeated island arch
 (`godot/assets/models/island-arch.glb`, 1 joined mesh / 6 material surfaces /
-3,040 triangles / 224,768 bytes, SHA-256 `dc8c6923…1ebb587c`) are original
+3,040 triangles / 224,768 bytes, SHA-256 `b1956a39…ef19bdc9`) are original
 project work made in Blender 4.5.3 from `tools/blender/build_w09_setpieces.py`
-(SHA-256 `25ce1b58…5992884`). They are released with the game; no third-party
-mesh, texture or reference image is included. The six material surfaces per
-model are deliberate joins so each instance costs six draws, not one per block.
+(SHA-256 `12346803…fc6446c1`). They are released with the game; no third-party
+mesh, texture or reference image is included. The material joins are deliberate
+so each instance costs seven or six draws, not one per block.
 
 ## Runtime assets
 

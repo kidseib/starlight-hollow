@@ -7,13 +7,13 @@ build without opening the source tree.
 ## Project-generated W-09 set pieces
 
 - `assets/models/lantern-moon-observatory.glb` — original project work, Blender
-  4.5.3, 6 joined material surfaces, 3,932 triangles, 281,920 bytes, SHA-256
-  `1f172fcc90291bb46911092b6dc3e7e033104bc3d3d2c8825413628466a34cf6`.
+  4.5.3, 7 joined material surfaces, 5,500 triangles, 399,872 bytes, SHA-256
+  `0784b606e85bc7aa9d6fb78a7c141115c42854cc0c45cf0e93b72d93f297a454`.
 - `assets/models/island-arch.glb` — original project work, Blender 4.5.3, 6
   joined material surfaces, 3,040 triangles, 224,768 bytes, SHA-256
-  `dc8c6923b348d95b435081a44f83bf7c30b18296c33f2c8e62c524481ebb587c`.
+  `b1956a390ff41dac55c8bd2187d88db7b09dbfaef5df1a800a36d890ef19bdc9`.
 - Source: `tools/blender/build_w09_setpieces.py`, SHA-256
-  `25ce1b58cea32134b6ee54e090dab2ea791b04f41cb91afc17a5ef4305992884`.
+  `12346803b4e1fc1e6f9aa11fcd02d4b9f6625e4cd65f4e51a2ec02e9fc6446c1`.
 - No third-party mesh, texture or reference image is included.
 
 ## Third-party assets

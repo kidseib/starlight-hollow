@@ -6,8 +6,9 @@ Run with:
 
 Both are project-generated, flat-colour low-poly set pieces. Each is joined to
 one multi-material mesh so the runtime pays a handful of draw calls, not one per
-post and block. The moon disc, orbit lights and portal swirl remain code-owned
-so the existing wonder and travel seams keep working.
+post and block. The moon face is authored here; its seven orbiters, light and
+the portal swirl remain code-owned so the existing wonder and travel seams keep
+working.
 """
 
 import bpy
@@ -140,6 +141,7 @@ def moon():
     copper = material("MoonCopper", (0.67, 0.44, 0.24), 0.5, 0.4)
     night = material("MoonNight", (0.16, 0.23, 0.35))
     lantern = glow_material("MoonLantern", (1.0, 0.76, 0.38), 1.2)
+    moon_face = glow_material("MoonFace", (1.0, 0.67, 0.32), 0.35)
 
     # A stepped plinth and a low seat ring; the child can read the scale from
     # the trail without a floating disc.
@@ -152,9 +154,9 @@ def moon():
             (math.cos(angle) * 1.55, 0.38, math.sin(angle) * 1.55), copper,
             rot=(0, 0, angle))
 
-    # A full stone ring is the observatory frame. The glowing moon disc and its
-    # seven wanderers stay code-owned, so the existing wonder and warmup keep
-    # working while the frame becomes authored.
+    # A full stone ring is the observatory frame. The face is authored here too;
+    # the seven wanderers and warm light stay code-owned so wonder and hour
+    # behaviour keep working.
     for i in range(18):
         angle = math.tau * i / 18.0
         block = box("MoonRing%d" % i, (0.62, 0.34, 0.46),
@@ -175,6 +177,17 @@ def moon():
         cylinder("MoonLampChain%+d" % side, 0.025, 0.78, (side * 2.48, 3.06, 0.12), copper, 6)
         cone("MoonLamp%+d" % side, 0.18, 0.12, 0.30, (side * 2.48, 2.55, 0.12), lantern, 8)
         sphere("MoonLampGlow%+d" % side, 0.10, (side * 2.48, 2.43, 0.12), lantern)
+
+    # The face itself is a real authored sphere, not the old code-owned disc.
+    sphere("MoonFace", 1.24, (0, 2.30, 0), moon_face)
+    # Shallow craters make the face read as a moon rather than a flat orange
+    # placeholder at the distance the child first sees it.
+    for i, (cx, cy, cr) in enumerate([
+        (-0.52, 0.46, 0.22), (0.40, 0.58, 0.14), (0.58, -0.22, 0.19),
+        (-0.34, -0.52, 0.13), (-0.08, 0.04, 0.09), (0.16, -0.60, 0.08),
+    ]):
+        sphere("MoonCrater%d" % i, cr, (cx, 2.30 + cy, 1.245), stone_dark,
+               scale=(1, 1, 0.06))
 
     # Armillary rings give the set piece a second silhouette from the side.
     torus("MoonArmillaryA", 1.82, 0.055, (0, 2.30, -0.10), copper, rot=(math.radians(64), 0, 0))

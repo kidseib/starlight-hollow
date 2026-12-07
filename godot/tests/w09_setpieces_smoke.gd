@@ -67,8 +67,8 @@ func _check_moon() -> void:
 		if moon is MeshInstance3D:
 			meshes.push_front(moon)
 		_check(meshes.size() > 0, "The moon observatory has visible geometry (%s)" % moon.get_class())
-		_check(_material_surfaces(moon) == 6,
-			"The moon observatory keeps its six material joins (%d)" % _material_surfaces(moon))
+		_check(_material_surfaces(moon) == 7,
+			"The moon observatory keeps its seven material joins (%d)" % _material_surfaces(moon))
 	_check(landmark.find_child("MoonBase", true, false) is StaticBody3D,
 		"The moon observatory base is solid on the authored path")
 	var point := landmark.global_position

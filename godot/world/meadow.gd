@@ -530,18 +530,19 @@ func _warm_hidden_views() -> void:
 				await get_tree().process_frame
 		preview.queue_free()
 		await get_tree().process_frame
-		# The moon observatory is not part of the Meadow. Warm its authored
-		# materials here; the portal arch already appears in _warmup_points().
-		var landmark_preview := LandmarkArtBuilder.warm_preview(self)
-		var landmark_at := landmark_preview.global_position + Vector3.UP * 1.8
-		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
-			warm_camera.global_position = landmark_at + Vector3(sin(angle) * 5.8, 1.2, cos(angle) * 5.8)
-			warm_camera.look_at(landmark_at, Vector3.UP)
-			warm_camera.current = true
-			for held in 2:
-				await get_tree().process_frame
-		landmark_preview.queue_free()
-		await get_tree().process_frame
+	# The moon observatory is not part of the Meadow. Warm its authored
+	# materials on every boot, not only when the keepsake preview is absent:
+	# a save loaded in Falls/Cove has a keepsake and can still travel to Hollow.
+	var landmark_preview := LandmarkArtBuilder.warm_preview(self)
+	var landmark_at := landmark_preview.global_position + Vector3.UP * 1.8
+	for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+		warm_camera.global_position = landmark_at + Vector3(sin(angle) * 5.8, 1.2, cos(angle) * 5.8)
+		warm_camera.look_at(landmark_at, Vector3.UP)
+		warm_camera.current = true
+		for held in 2:
+			await get_tree().process_frame
+	landmark_preview.queue_free()
+	await get_tree().process_frame
 	await get_tree().physics_frame
 	warm_camera.current = false
 	warm_camera.queue_free()
