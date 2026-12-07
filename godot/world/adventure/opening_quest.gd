@@ -446,6 +446,11 @@ func warm_visuals(at: Vector3) -> void:
 	burst.emitting = true
 
 
+func warm_stop() -> void:
+	if is_instance_valid(burst):
+		burst.emitting = false
+
+
 func _burst(at: Vector3) -> void:
 	if not is_instance_valid(burst):
 		_build_burst()

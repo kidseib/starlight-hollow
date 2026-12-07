@@ -140,6 +140,13 @@ if ($failedChecks.Count -ne 0) {
     throw "The packaged route has $($failedChecks.Count) failed check result(s)."
 }
 if ($report.soft_locks -ne 0) { throw "The packaged route recovered from $($report.soft_locks) soft lock(s)." }
+$second = $report.second_pass
+if ($null -eq $second -or -not $second.bud_visited -or -not $second.ring_visited -or -not $second.practice_started) {
+    throw "The packaged route did not complete its second pass over the bud and replay ring."
+}
+if (-not $report.beat_gate_pass) {
+    throw "A measured story-beat stage crossed 22.2 ms (worst beat $([math]::Round([double]$report.beat_stage_max_ms, 2)) ms)."
+}
 if ($report.look_fallbacks -ne 0 -or $report.move_fallbacks -ne 0) {
     throw "The packaged route used input fallbacks (look $($report.look_fallbacks), move $($report.move_fallbacks)); real input was not proven."
 }

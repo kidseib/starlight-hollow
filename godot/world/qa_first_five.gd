@@ -114,6 +114,9 @@ func _run() -> void:
 		game.cinematic.finish()
 		await _seconds(0.4)
 	sampling = true
+	if "--qa-bud-look" in OS.get_cmdline_args():
+		await _bud_look_probe()
+		return
 	await _route()
 	sampling = false
 	_check(look_fallbacks == 0 and move_fallbacks == 0,
@@ -480,6 +483,48 @@ func _prewarm_route_visuals() -> void:
 	await _frames(24)
 
 
+## A focused first-look probe: stand where the route stands under the golden
+## bud and look up, sampling only that view. It exists because a rare packaged
+## stall at this exact camera pose was missed by the full route's sample.
+func _bud_look_probe() -> void:
+	var bud: Node3D = game.opening.beams.get("meadow-sunbeam-root")
+	if not is_instance_valid(bud):
+		print("BUD_LOOK: missing bud")
+		get_tree().quit(1)
+		return
+	explorer.global_position = _ground_at(0.0, 4.0) + Vector3(0, 0.05, 5.4)
+	await _turn_to(bud.global_position, 0.05)
+	await _pitch_to(bud.global_position)
+	await _frames(2)
+	frames.clear()
+	frame_at.clear()
+	frame_process.clear()
+	frame_physics.clear()
+	frame_draws.clear()
+	sample_started_ms = Time.get_ticks_msec()
+	sampling = true
+	await _seconds(4.0)
+	sampling = false
+	var sorted := frames.duplicate()
+	sorted.sort()
+	var max_ms: float = sorted[sorted.size() - 1] * 1000.0 if not sorted.is_empty() else 0.0
+	var worst: Array[Dictionary] = []
+	for i in frames.size():
+		worst.append({"at": frame_at[i], "ms": frames[i] * 1000.0, "draws": frame_draws[i], "process_ms": frame_process[i], "physics_ms": frame_physics[i]})
+	worst.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.ms) > float(b.ms))
+	var over := 0
+	for value in frames:
+		if value * 1000.0 > 22.2:
+			over += 1
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var file := FileAccess.open(out_dir.path_join("bud_look.json"), FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify({"frames": frames.size(), "max_ms": max_ms, "over_budget": over, "worst": worst.slice(0, 10)}))
+		file.close()
+	print("BUD_LOOK: frames=%d max=%.2f over=%d draws=%.0f" % [frames.size(), max_ms, over, frame_draws.max() if not frame_draws.is_empty() else 0.0])
+	get_tree().quit(0)
+
+
 func _answer_index(lesson: LessonStation) -> int:
 	for answer: String in lesson.definition.answers:
 		for i in lesson.choices.size():
@@ -627,7 +672,16 @@ func _finish() -> void:
 			over_15 += 1
 		if ms > 12.0:
 			over_12 += 1
-	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= 3
+	var stage_max := {}
+	for i in frames.size():
+		var key := _stage_at(frame_at[i])
+		var ms := frames[i] * 1000.0
+		stage_max[key] = maxf(float(stage_max.get(key, 0.0)), ms)
+	var beat_max := 0.0
+	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring"]:
+		beat_max = maxf(beat_max, float(stage_max.get(beat, 0.0)))
+	var beat_gate_pass := beat_max <= 22.2
+	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= 3 and beat_gate_pass
 	var report := {
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"engine": Engine.get_version_info().string,
@@ -679,6 +733,9 @@ func _finish() -> void:
 		"frames_over_budget": over_budget,
 		"frames_over_15ms": over_15,
 		"frames_over_12ms": over_12,
+		"stage_max_ms": stage_max,
+		"beat_stage_max_ms": beat_max,
+		"beat_gate_pass": beat_gate_pass,
 		"worst_fps": 1000.0 / max_ms if max_ms > 0.0 else 0.0,
 		"performance_pass": performance_pass,
 		"frame_ms_worst": worst.slice(0, mini(12, worst.size())),

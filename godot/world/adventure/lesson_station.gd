@@ -517,6 +517,11 @@ func warm_visuals(at: Vector3) -> void:
 	answer_sparkle.emitting = true
 
 
+func warm_stop() -> void:
+	if is_instance_valid(answer_sparkle):
+		answer_sparkle.emitting = false
+
+
 func _settle_on_ground() -> void:
 	var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 30.0, global_position - Vector3.UP * 30.0, 1)
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)

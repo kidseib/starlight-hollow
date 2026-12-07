@@ -16,14 +16,17 @@ Release notes for every build are generated from this file by
 
 - **The four first-use story beats no longer hitch.** The golden bud's burst,
 the gate bloom, the lesson's answer sparkle and its feedback tones are built
-once at load and reused; the Meadow's voice lines are decoded at boot, and the
-covered warmup now renders the exact close-up views of the bud, arch and lesson
-board. Gameplay, copy and visuals are unchanged. Four packaged runs of the
-first-five route (each also walking back over the bud and replaying the ring)
-report 46/46 checks, 0 failures, 0 teleports, 0 fallbacks, 111–133 fps mean,
-p95 11.7–13.7 ms and **0 frames over 22.2 ms**; the golden bud's worst frame is
-16.0 ms and lesson arrival's is 18.4 ms. Full headless suite: 34 scripts,
-no failing script.
+once at load and reused; the Meadow's voice lines are decoded at boot; the
+warmup now stops every one-shot before the veil lifts and draws every HUD
+glyph at its real size, and it warms the up-look at the bud from eye height.
+Gameplay, copy and visuals are unchanged. Four packaged runs of the first-five
+route (each also walking back over the bud and replaying the ring) report
+46/46 checks, 0 failures, 0 teleports, 0 fallbacks, 130–132 fps mean, p95
+11.4–12.1 ms and **0 frames over 22.2 ms**; the worst beat-stage frame at the
+golden bud is 14.9 ms, arch 11.4 ms, lesson arrival 11.6 ms and lesson solve
+9.7 ms. A new per-beat gate fails any run where one of those stages crosses
+22.2 ms, and it rejected one loaded-host run that stalled for 80 ms of process
+time on a 131-draw view. Full headless suite: 34 scripts, no failing script.
 
 ## The Starbolt matches the Leafwhisk — 7 December 2026 (godot-development)
 

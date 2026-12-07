@@ -383,10 +383,26 @@ func _warm_hidden_views() -> void:
 	if is_instance_valid(opening):
 		var bud: Node3D = opening.beams.get("meadow-sunbeam-root")
 		if is_instance_valid(bud):
-			warm_camera.global_position = bud.global_position + Vector3(0, -5.2, 4.2)
-			warm_camera.look_at(bud.global_position, Vector3.UP)
-			warm_camera.current = true
-			await get_tree().process_frame
+			# Hold the real first-look pose for several frames. One frame at a
+			# distance was not enough to settle every pipeline the up-look
+			# compiles; a packaged run still caught a 136 ms first close view.
+			var eye_height := bud.global_position.y - 4.55
+			for step in 8:
+				var angle := TAU * step / 8.0
+				warm_camera.global_position = Vector3(bud.global_position.x + sin(angle) * 5.0, eye_height, bud.global_position.z + cos(angle) * 5.0)
+				warm_camera.look_at(bud.global_position, Vector3.UP)
+				warm_camera.current = true
+				for held in 2:
+					await get_tree().process_frame
+			# The route turns from Mossy's side and pitches up in one motion; warm
+			# that same arc of up-look frames from the approach spot as well.
+			var approach := bud.global_position + Vector3(0, -4.55, 5.4)
+			for pitch_step in 5:
+				warm_camera.global_position = approach
+				var look := bud.global_position + Vector3(0, -pitch_step * 0.55, 0)
+				warm_camera.look_at(look, Vector3.UP)
+				warm_camera.current = true
+				await get_tree().process_frame
 	# The first solve also draws the celebration mesh and the first zap draws
 	# the bolt; the opening can finish before either has ever been on screen.
 	# Point the warm camera at the explorer first; a hidden mesh only compiles
@@ -405,8 +421,29 @@ func _warm_hidden_views() -> void:
 	var caption_label_was: bool = hud.caption.visible
 	var caption_text: String = hud.caption.text
 	var caption_time_was: float = hud.caption_time
-	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… "
+	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡ "
 	hud.say(warm_text.repeat(2), 1.0)
+	# The task card, goal and prompt are drawn with draw_string at sizes 16, 17,
+	# 19 and 20, not with the 22/26 caption labels. A new glyph there (the `•`
+	# in "Look up • zap the golden bud", the `✓` solve badge) rasterized its
+	# first atlas entry on the beat and stalled the packaged frame. Draw every
+	# authored character at those sizes now, under the veil.
+	var title_was: String = hud.adventure_title
+	var goal_was: String = hud.adventure_goal
+	var prompt_was: String = hud.prompt_text
+	var complete_was: bool = hud.complete
+	hud.adventure_title = warm_text
+	hud.adventure_goal = warm_text
+	hud.prompt_text = warm_text
+	hud.complete = true
+	hud.queue_redraw()
+	for glyph_pass in 2:
+		await get_tree().process_frame
+	hud.adventure_title = title_was
+	hud.adventure_goal = goal_was
+	hud.prompt_text = prompt_was
+	hud.complete = complete_was
+	hud.queue_redraw()
 	for size in [22, 26]:
 		hud.caption.add_theme_font_size_override("font_size", size)
 		hud.caption_card.visible = true
@@ -478,7 +515,7 @@ func _begin_play() -> void:
 	# handoff and will finish it.
 	if warmup_running:
 		return
-	if not entered and not warmup_done and DisplayServer.get_name() != "headless":
+	if not entered and not warmup_done and DisplayServer.get_name() != "headless" and "--qa-no-warmup" not in OS.get_cmdline_args():
 		warmup_running = true
 		await _warm_hidden_views()
 		warmup_done = true
@@ -780,6 +817,11 @@ func warm_effects(at: Node3D) -> void:
 		await get_tree().process_frame
 	if is_instance_valid(gate_bloom):
 		gate_bloom.emitting = false
+	if is_instance_valid(opening):
+		opening.warm_stop()
+	if is_instance_valid(island):
+		for lesson: LessonStation in island.lessons:
+			lesson.warm_stop()
 
 
 func _build_gate_bloom() -> void:
