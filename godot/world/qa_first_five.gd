@@ -594,9 +594,16 @@ func _finish() -> void:
 	# cadence by definition rather than a one-off, so it fails instead of being
 	# argued away. The worst frames are still reported per stage.
 	var over_budget := 0
+	var over_15 := 0
+	var over_12 := 0
 	for value in frames:
-		if value * 1000.0 > 22.2:
+		var ms := value * 1000.0
+		if ms > 22.2:
 			over_budget += 1
+		if ms > 15.0:
+			over_15 += 1
+		if ms > 12.0:
+			over_12 += 1
 	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= 3
 	var report := {
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
@@ -642,6 +649,8 @@ func _finish() -> void:
 		"frame_ms_p99": _pick(sorted, 0.99) * 1000.0,
 		"frame_ms_max": max_ms,
 		"frames_over_budget": over_budget,
+		"frames_over_15ms": over_15,
+		"frames_over_12ms": over_12,
 		"worst_fps": 1000.0 / max_ms if max_ms > 0.0 else 0.0,
 		"performance_pass": performance_pass,
 		"frame_ms_worst": worst.slice(0, mini(12, worst.size())),

@@ -23,7 +23,7 @@ height is `h / (2 * distance * tan(35°))`):
 
 | Tool | Authored height | Held transform | Projected screen height |
 | --- | ---: | --- | ---: |
-| Starbolt (before) | 0.440 m | scale 0.48 → 0.216 m, 0.92 m from the eye | **≈17%** |
+| Starbolt (before) | 0.230 m held | scale 0.48 → 0.230 m, 0.92 m from the eye | **≈18%** |
 | Leafwhisk head | ≈0.35 m | scale 1.0, 0.79 m | **≈32%** |
 | Starbolt (after) | 0.440 m | scale 0.64 → 0.306 m, 0.84 m | **≈26%** |
 

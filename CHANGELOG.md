@@ -17,7 +17,7 @@ Release notes for every build are generated from this file by
 **The first tool you hold no longer looks like a toy next to the second one.** No new tag.
 
 - Run `builds/2026-12-06_1700_715e3ee/StarlightHollow.exe` (212,182,856 bytes, SHA-256 `56b2b855…f34d3c`, `godot-alpha.11.3`). No installer or account.
-- The Starbolt was **too small**. Camera projection put it at roughly 17% of screen height while the Leafwhisk head covered about 32%; it is now scaled from 0.48 to 0.64 and held slightly closer (about 26%), so both tools read at the same visual weight and the Leafwhisk is still the larger, two-handed one.
+- The Starbolt was **too small**. Camera projection put it at roughly 18% of screen height while the Leafwhisk head covered about 32%; it is now scaled from 0.48 to 0.64 and held slightly closer (about 26%), so both tools read at the same visual weight and the Leafwhisk is still the larger, two-handed one.
 - The packaged first-five route was driven three times end to end: **46 checks, 0 failures, 0 soft locks, 0 teleports** each, **139–140 fps mean, p95 10.61–10.78 ms, worst frame 12.99–15.12 ms**. No frame went over the 22.2 ms budget in any run, and the slowest ones repeat in the first-sunbeam window while staying 7–9 ms under budget, so there is no hitch at a story beat or on a cadence. The route now counts over-budget frames and fails above three, so a future cadence cannot pass.
 - Automated evidence only: no human, child, controller or touch review.
 
