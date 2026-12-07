@@ -61,6 +61,16 @@ func _run() -> void:
             if is_instance_valid(game.island.berry):
                 explorer.position = game.island.berry.position + Vector3.DOWN
                 await _frames(4)
+        if id != "grove" and not is_instance_valid(game.island.berry):
+            # Test-only proof of the node path: with the reward star removed, the
+            # finished quest must be able to rebuild its own Starberry node.
+            game.progress.stars.erase(id)
+            var rebuilt: bool = game.island.update_berry()
+            _check(rebuilt and is_instance_valid(game.island.berry), "A finished adventure rebuilds its missing Starberry node in " + id)
+            game.progress.stars[id] = true
+            if is_instance_valid(game.island.berry):
+                game.island.berry.queue_free()
+                game.island.berry = null
         _cross_arch("meadow")
         await _frames(6)
         if id == "grove":

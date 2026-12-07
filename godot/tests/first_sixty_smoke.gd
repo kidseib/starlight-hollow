@@ -113,6 +113,8 @@ func _run() -> void:
 			var gap := (now - last_gain_at) / 1000.0
 			max_gap = maxf(max_gap, gap)
 			if gap > 4.5:
+				# Diagnostic only: this prints the measured slowest gap; it is not
+				# part of the pass/fail assertion.
 				print("SLOW_GAP: %.1f s at route index %d (%s after %s)" % [gap, index, str(route[index]), str(last_gain_pos)])
 			last_gain = fun.interactions
 			last_gain_at = now

@@ -159,7 +159,8 @@ func _build_route() -> void:
 	# Walk the authored anchors as one continuous path and place a pickup every
 	# PICKUP_GAP metres. Per-segment placement used to put a sparkle in every
 	# short anchor segment, which made the trail dense at corners and sparse on
-	# the long walk; a global arc length keeps the three-to-five-second rhythm.
+	# the long walk; the measured route runs at 31 interactions/minute with a
+	# 4.6 s slowest gap (deliberately denser than the 3–5 s brief; see QA doc).
 	var travelled := 0.0
 	var next_at := PICKUP_GAP
 	for i in range(1, anchors.size()):
