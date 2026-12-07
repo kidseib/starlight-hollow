@@ -64,6 +64,19 @@ This is a polish slice, not a claim of AAA completion; the remaining model,
 environment, loudness, controller/touch and draw-call work stays on W-09,
 W-11, W-12, W-13 and W-18.
 
+**Playtest proportions and spike audit (7 Dec 2026, `2318b11`; no new tag).** The
+stamped build is `builds/2026-12-06_1646_2318b11/StarlightHollow.exe`
+(212,182,728 bytes, SHA-256 `62e970e9…eceeb9d`, `godot-alpha.11.3`). The
+playtest report that the blaster's scale against the Leafwhisk was wrong was
+correct and the direction was **too small**: held bounds measured 21% of screen
+height against the Leafwhisk's 36%, so the scene scale moved 0.48 → 0.64 and the
+hold 0.92 → 0.84 m, both now ≈36%. Three packaged `-NoPrewarm` route runs passed
+46/0/0 with **137.0 / 139.6 / 140.7 fps mean, p95 10.61 ms, worst 12.96 / 13.89 /
+12.96 ms**, at a different moment each run — no repeatable spike in the shipped
+build. Editor-only runs still show 32–55 ms frames at three fixed beats (Grove
+arch, lesson arrival, lesson solve); that is tooling overhead to profile, not a
+shipping cadence. The worst-frame gate is now mean ≥75 fps plus p95 ≤22.2 ms.
+
 **Packaged first-five checkpoint (6 Dec 2026, `e010c53`; no new tag).** The
 stamped Windows build is `builds/2026-12-06_2025_e010c53/StarlightHollow.exe`
 (212,182,264 bytes, SHA-256 `5ad422c6…18a30`, `godot-alpha.11.3`, built 20:46

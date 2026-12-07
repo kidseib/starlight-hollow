@@ -12,6 +12,15 @@ Release notes for every build are generated from this file by
 > entries remain verbatim on each release page and in git history at tag
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
+## The Starbolt matches the Leafwhisk — 7 December 2026 (godot-development)
+
+**The first tool you hold no longer looks like a toy next to the second one.** No new tag.
+
+- Run `builds/2026-12-06_1646_2318b11/StarlightHollow.exe` (212,182,728 bytes, SHA-256 `62e970e9…eceeb9d`, `godot-alpha.11.3`). No installer or account.
+- The Starbolt was **too small**. Measured on the real camera it covered about 21% of the screen height while the Leafwhisk covered 36%; it is now scaled from 0.48 to 0.64 and held slightly closer, so both tools read at the same visual weight and the Leafwhisk is still the larger, two-handed one.
+- The packaged first-five route was driven three times end to end: **46 checks, 0 failures, 0 soft locks, 0 teleports** each, **137–141 fps mean, p95 10.61 ms, worst frame 12.96–13.89 ms**. The slowest frame lands at a different moment every run, so there is no repeatable hitch at a story beat or on a cadence.
+- Automated evidence only: no human, child, controller or touch review.
+
 ## Packaged first-five route and frame floor — 6 December 2026 (godot-development)
 
 **The first five minutes now have a packaged proof, and the success-frame stalls are gone.** No new tag.
