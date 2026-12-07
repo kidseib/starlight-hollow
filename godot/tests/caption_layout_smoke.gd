@@ -41,6 +41,9 @@ func _run() -> void:
 	_check(card.size.x >= 500.0, "The largest caption keeps a readable line length (%.0f px)" % card.size.x)
 	_check(card.size.y >= 120.0, "The largest caption has room for several lines (%.0f px)" % card.size.y)
 	_check(hud.caption.get_line_count() >= 2, "The long caption uses more than one line")
+	var font: Font = hud.caption.get_theme_font("font")
+	var line_height: float = font.get_height(hud.caption.get_theme_font_size("font_size"))
+	_check(line_height * hud.caption.get_line_count() <= hud.caption.size.y + 2.0, "Every wrapped line fits inside the caption label")
 	# The shipped desktop baseline is 1280x720. Layout against that exact size,
 	# not only the headless default, so the tallest card is proven to fit.
 	hud.size = Vector2(1280, 720)

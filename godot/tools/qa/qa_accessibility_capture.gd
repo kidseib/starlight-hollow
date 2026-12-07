@@ -15,13 +15,11 @@ func _scenario() -> void:
 	while waited < 180 and (not is_instance_valid(game.cinematic) or not game.cinematic.playing):
 		await process_frame
 		waited += 1
-	print("CAPTURE_STATE after_play cinematic=", is_instance_valid(game.cinematic) and game.cinematic.playing, " waited_frames=", waited, " active=", explorer.active, " paused=", paused)
 	await _skip_cinematic()
 	for i in 600:
 		await process_frame
 		if explorer.active and game.get_node_or_null("Screen/HUD/FirstViewWarmupVeil") == null:
 			break
-	print("CAPTURE_STATE ready active=", explorer.active, " veil=", game.get_node_or_null("Screen/HUD/FirstViewWarmupVeil") != null, " paused=", paused)
 	_ensure_playing()
 	await _frames(30)
 	var hud = game.hud

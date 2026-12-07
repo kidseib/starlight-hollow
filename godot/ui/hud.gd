@@ -87,6 +87,14 @@ const KEY_ACTIONS := [
 	{"action": "pause", "label": "Pause"},
 ]
 const CAPTION_FONT_SIZES := [22, 27, 33]
+const CAPTION_WIDTHS := [670.0, 720.0, 760.0]
+const CAPTION_HEIGHTS := [90.0, 112.0, 136.0]
+## Shared visual palette for the prompt badge. The contrast test reads these
+## constants instead of restating them, so a colour change cannot silently
+## leave the audit measuring yesterday's look.
+const PROMPT_TEXT := Color("#ffe0a3")
+const HINT_TEXT := Color("#fff2d2")
+const BADGE_FILL := Color("#25273edf")
 ## True once the child uses the controller, false again on any key or mouse
 ## input. Drives which control legend the HUD draws.
 var pad_active := false
@@ -232,8 +240,8 @@ func _process(delta: float) -> void:
 		# Grow the card with the words, not past the viewport. The prompt badge is
 		# hidden while a caption is up, so the bottom margin only has to clear the
 		# control hint and the safe area.
-		var width := minf([670.0, 720.0, 760.0][clampi(caption_size, 1, 3) - 1], maxf(240.0, size.x - 36.0))
-		var tall: float = float([90.0, 112.0, 136.0][clampi(caption_size, 1, 3) - 1])
+		var width := minf(CAPTION_WIDTHS[clampi(caption_size, 1, 3) - 1], maxf(240.0, size.x - 36.0))
+		var tall: float = CAPTION_HEIGHTS[clampi(caption_size, 1, 3) - 1]
 		tall = minf(tall, maxf(60.0, size.y - 150.0))
 		caption_card.size = Vector2(width, tall)
 		var bottom := 172.0 if explorer.touch_mode else 60.0
@@ -355,7 +363,7 @@ func _draw() -> void:
 		return
 	var center := size * 0.5
 	var ink := Color("#25273e")
-	var cream := Color("#fff2d2")
+	var cream := HINT_TEXT
 	var reticle := Color("#9df4de") if using_whisk else (Color("#ffd18a") if aiming else cream)
 	if using_whisk:
 		_badge(Vector2(size.x * 0.5, 36), "Leafwhisk  •  Basket %d" % basket_count, 17, Color("#9df4de"))
@@ -378,7 +386,7 @@ func _draw() -> void:
 		var width := maxf(font.get_string_size(adventure_title, 0, -1, 20).x,
 				maxf(font.get_string_size(adventure_goal, 0, -1, 16).x,
 				font.get_string_size(status_line, 0, -1, 17).x)) + 38.0
-		draw_style_box(_panel(Color("#25273edf"), Color("#726582"), 14), Rect2(Vector2(18, 18), Vector2(width, 96)))
+		draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), Rect2(Vector2(18, 18), Vector2(width, 96)))
 		var middle := 18 + width * 0.5
 		_text(Vector2(middle, 38), adventure_title, 20, cream)
 		_text(Vector2(middle, 64), adventure_goal, 16, cream)
@@ -386,7 +394,7 @@ func _draw() -> void:
 	elif complete:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
 	if not prompt_text.is_empty() and caption_time <= 0.0:
-		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, Color("#ffe0a3"))
+		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, PROMPT_TEXT)
 	if explorer.touch_mode:
 		var spots := explorer.controls()
 		draw_circle(spots.move, 66, Color("#24263d99"), true, -1, true)
@@ -408,14 +416,14 @@ func _draw() -> void:
 
 
 func _touch_button(at: Vector2, radius: float, icon: String, font_size: int, color: Color) -> void:
-	draw_circle(at, radius, Color("#25273edf"), true, -1, true)
+	draw_circle(at, radius, BADGE_FILL, true, -1, true)
 	draw_circle(at, radius, color, false, 2.4, true)
 	_text(at, icon, font_size, color)
 
 
 func _badge(at: Vector2, label: String, font_size: int, color: Color) -> void:
 	var width := get_theme_default_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 32
-	draw_style_box(_panel(Color("#25273edf"), Color("#726582"), 14), Rect2(at - Vector2(width * 0.5, 19), Vector2(width, 38)))
+	draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), Rect2(at - Vector2(width * 0.5, 19), Vector2(width, 38)))
 	_text(at, label, font_size, color)
 
 

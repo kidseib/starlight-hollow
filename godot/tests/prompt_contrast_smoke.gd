@@ -10,11 +10,12 @@ extends SceneTree
 ## pure white and pure black, and applies the WCAG 2.x relative-luminance
 ## formula without a "large text" discount.
 
-const BADGE_FILL := Color("#25273e")
-const BADGE_ALPHA := 0xdf / 255.0
-const PROMPT := Color("#ffe0a3")
-const CREAM := Color("#fff2d2")
-const MIN_CONTRAST := 4.5
+const Hud := preload("res://ui/hud.gd")
+const BADGE_FILL := Hud.BADGE_FILL
+const BADGE_ALPHA := Hud.BADGE_FILL.a
+const PROMPT := Hud.PROMPT_TEXT
+const CREAM := Hud.HINT_TEXT
+const MIN_CONTRAST := 7.0
 const ZONES := ["meadow", "grove", "falls", "peaks", "words", "cove", "hollow"]
 
 var errors := 0
@@ -50,8 +51,8 @@ func _run() -> void:
 	_sample("white", Color.WHITE)
 	_sample("black", Color.BLACK)
 	print("Contrast samples: %d" % samples)
-	print("Prompt #ffe0a3 worst %.2f:1 at %s (required %.1f:1)" % [worst_prompt, worst_prompt_at, MIN_CONTRAST])
-	print("Cream  #fff2d2 worst %.2f:1 at %s (required %.1f:1)" % [worst_cream, worst_cream_at, MIN_CONTRAST])
+	print("Prompt %s worst %.2f:1 at %s (required %.1f:1)" % [PROMPT.to_html(false), worst_prompt, worst_prompt_at, MIN_CONTRAST])
+	print("Cream  %s worst %.2f:1 at %s (required %.1f:1)" % [CREAM.to_html(false), worst_cream, worst_cream_at, MIN_CONTRAST])
 	_check(samples >= 7 * 10 + 2, "Every zone palette contributed samples")
 	_finish()
 
