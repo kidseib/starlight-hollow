@@ -44,6 +44,9 @@ var lesson_practice_solved := false
 var lesson_reward_unchanged := false
 var save_loaded := false
 var reload_solved := false
+var second_bud_visited := false
+var second_ring_visited := false
+var second_practice_started := false
 var report_reward_counts: Dictionary = {}
 var reload_transition_ms := 0
 var turn_injections := 0
@@ -343,6 +346,26 @@ func _route_save_reload() -> void:
 			break
 	reload_solved = reloaded_lesson != null and reloaded_lesson.solved and reloaded_lesson.practice_ring.visible
 	_check(reload_solved, "The reloaded board is still solved and still offers its replay ring")
+	# The first five minutes only pass the golden bud and the replay ring once.
+	# Walk back over both with sampling on, and take the ring into a second
+	# practice round, so a first-use cost that merely moved to the second visit
+	# shows up in the stored buckets instead of being assumed gone.
+	sampling = true
+	_stage("second_pass_bud")
+	second_bud_visited = await _walk_to(_ground_at(0.0, 4.0) + Vector3(0, 0, 5.4), 2.2, 45.0)
+	_stage("second_pass_ring")
+	second_ring_visited = reloaded_lesson != null and await _walk_to(
+		reloaded_lesson.to_global(Vector3(2.4, 0.35, 3.6)), 1.6, 35.0)
+	if second_ring_visited:
+		await _turn_to(reloaded_lesson.center_target.global_position, 0.06)
+		await _pitch_to(reloaded_lesson.center_target.global_position)
+		await _frames(3)
+		for attempt in 3:
+			await _zap_at(reloaded_lesson.center_target.global_position)
+			if reloaded_lesson.practice:
+				break
+		second_practice_started = reloaded_lesson.practice
+	sampling = false
 	_stage("route_complete")
 
 
@@ -634,6 +657,11 @@ func _finish() -> void:
 		"practice_reward_unchanged": lesson_reward_unchanged,
 		"save_loaded": save_loaded,
 		"reload_solved": reload_solved,
+		"second_pass": {
+			"bud_visited": second_bud_visited,
+			"ring_visited": second_ring_visited,
+			"practice_started": second_practice_started,
+		},
 		"reload_transition_ms": reload_transition_ms,
 		"reward_counts": report_reward_counts,
 		"stages": stages,

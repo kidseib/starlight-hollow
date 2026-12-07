@@ -70,10 +70,15 @@ var step_pads: Array[MeshInstance3D] = []
 var step_materials: Array[Material] = []
 var step_latch := -1
 var chime: AudioStreamPlayer3D
+var answer_sparkle: CPUParticles3D
 ## The rising solve bell is generated from constants, not content. Rebuilding
 ## 12,480 samples of three-note audio on every solve put a 47 ms CPU spike on
 ## the lesson's success frame. Build it once per process and share it.
 static var _chime_cache: AudioStreamWAV
+## Feedback tones are generated per (frequency, length, noise). The carry
+## lessons ask for the same handful every round, so synthesize each variant
+## once at load instead of on the frame the child picks up or deposits a stone.
+static var _tone_cache := {}
 
 
 func setup(data: Dictionary, content: AdventureContent, color: Color, finished: bool, saved_page := 0, seed_override := 0) -> void:
@@ -97,6 +102,8 @@ func setup(data: Dictionary, content: AdventureContent, color: Color, finished: 
 
 func _ready() -> void:
 	_chime_stream()
+	_warm_tones()
+	_build_answer_sparkle()
 	_settle_on_ground()
 	_add_base_collision()
 	var wood := Scenery.material(Color("#8a5b3c"))
@@ -441,7 +448,18 @@ func _play_tone(frequency: float, length_seconds: float, noise_mix: float) -> vo
 	chime.play()
 
 
+func _warm_tones() -> void:
+	_tone(640.0, 0.16, 0.10)
+	_tone(150.0, 0.18, 0.45)
+	for step in 9:
+		_tone(720.0 + step * 90.0, 0.18, 0.06)
+		_tone(700.0 + step * 100.0, 0.16, 0.05)
+
+
 func _tone(frequency: float, length_seconds: float, noise_mix: float) -> AudioStreamWAV:
+	var key := "%.2f|%.3f|%.3f" % [frequency, length_seconds, noise_mix]
+	if _tone_cache.has(key):
+		return _tone_cache[key]
 	const RATE := 16000
 	var frames := roundi(length_seconds * RATE)
 	var bytes := PackedByteArray()
@@ -458,7 +476,45 @@ func _tone(frequency: float, length_seconds: float, noise_mix: float) -> AudioSt
 	clip.format = AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate = RATE
 	clip.data = bytes
+	_tone_cache[key] = clip
 	return clip
+
+
+## Draw the feedback sparkle once during the covered load warmup. It is the
+## only per-answer effect that used to allocate a particle system, mesh and
+## material on the frame of a correct deposit.
+func _build_answer_sparkle() -> void:
+	answer_sparkle = CPUParticles3D.new()
+	answer_sparkle.name = "AnswerSparkle"
+	answer_sparkle.amount = 12
+	answer_sparkle.lifetime = 0.65
+	answer_sparkle.one_shot = true
+	answer_sparkle.explosiveness = 1.0
+	answer_sparkle.local_coords = false
+	answer_sparkle.direction = Vector3.UP
+	answer_sparkle.spread = 55.0
+	answer_sparkle.initial_velocity_min = 0.7
+	answer_sparkle.initial_velocity_max = 1.7
+	answer_sparkle.gravity = Vector3(0, -2.0, 0)
+	answer_sparkle.scale_amount_min = 0.35
+	answer_sparkle.scale_amount_max = 0.8
+	var spark := SphereMesh.new()
+	spark.radius = 0.04
+	spark.height = 0.08
+	spark.radial_segments = 5
+	spark.rings = 3
+	spark.material = Scenery.material(Color("#ffe7a0"), 1.4)
+	answer_sparkle.mesh = spark
+	add_child(answer_sparkle)
+	answer_sparkle.emitting = false
+
+
+func warm_visuals(at: Vector3) -> void:
+	if not is_instance_valid(answer_sparkle):
+		return
+	answer_sparkle.global_position = at
+	answer_sparkle.restart()
+	answer_sparkle.emitting = true
 
 
 func _settle_on_ground() -> void:
@@ -619,30 +675,11 @@ func _reshuffle_choices() -> void:
 
 
 func _answer_sparkle(at: Node3D) -> void:
-	var burst := CPUParticles3D.new()
-	burst.amount = 12
-	burst.lifetime = 0.65
-	burst.one_shot = true
-	burst.explosiveness = 1.0
-	burst.local_coords = false
-	burst.direction = Vector3.UP
-	burst.spread = 55.0
-	burst.initial_velocity_min = 0.7
-	burst.initial_velocity_max = 1.7
-	burst.gravity = Vector3(0, -2.0, 0)
-	burst.scale_amount_min = 0.35
-	burst.scale_amount_max = 0.8
-	var spark := SphereMesh.new()
-	spark.radius = 0.04
-	spark.height = 0.08
-	spark.radial_segments = 5
-	spark.rings = 3
-	spark.material = Scenery.material(Color("#ffe7a0"), 1.4)
-	burst.mesh = spark
-	add_child(burst)
-	burst.global_position = at.global_position + Vector3.UP * 0.35
-	burst.emitting = true
-	burst.finished.connect(burst.queue_free)
+	if not is_instance_valid(answer_sparkle):
+		_build_answer_sparkle()
+	answer_sparkle.global_position = at.global_position + Vector3.UP * 0.35
+	answer_sparkle.restart()
+	answer_sparkle.emitting = true
 
 
 func face_player(_player: Node3D, _delta: float) -> void:

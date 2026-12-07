@@ -91,6 +91,7 @@ var honey_nest_page: MeshInstance3D
 var honey_nest_light: OmniLight3D
 var honey_nest_motes: CPUParticles3D
 var celebration: CPUParticles3D
+var gate_bloom: CPUParticles3D
 var honey_nest_page_ready := false
 var honey_nest_hold_target := Vector3.INF
 var star_planted := false
@@ -362,6 +363,28 @@ func _warm_hidden_views() -> void:
 			var eye := target + Vector3(sin(angle) * 5.2, 2.4, cos(angle) * 5.2)
 			warm_camera.global_position = eye
 			warm_camera.look_at(target + Vector3.UP * 1.0, Vector3.UP)
+			warm_camera.current = true
+			await get_tree().process_frame
+	# The four story beats are seen from close up and at angles the wide ring
+	# does not cover: under the golden bud looking up, in front of the Grove
+	# arch and the lesson board. Render those exact close views while the veil
+	# is still up, so the beat itself only has to draw an already-warm frame.
+	if is_instance_valid(island):
+		for lesson: LessonStation in island.lessons:
+			warm_camera.global_position = lesson.global_position + Vector3(0, 1.35, 3.1)
+			warm_camera.look_at(lesson.global_position + Vector3.UP * 1.75, Vector3.UP)
+			warm_camera.current = true
+			await get_tree().process_frame
+		for portal: Node3D in island.portals:
+			warm_camera.global_position = portal.global_position + Vector3(0, 1.6, 3.4)
+			warm_camera.look_at(portal.global_position + Vector3.UP * 2.1, Vector3.UP)
+			warm_camera.current = true
+			await get_tree().process_frame
+	if is_instance_valid(opening):
+		var bud: Node3D = opening.beams.get("meadow-sunbeam-root")
+		if is_instance_valid(bud):
+			warm_camera.global_position = bud.global_position + Vector3(0, -5.2, 4.2)
+			warm_camera.look_at(bud.global_position, Vector3.UP)
 			warm_camera.current = true
 			await get_tree().process_frame
 	# The first solve also draws the celebration mesh and the first zap draws
@@ -637,29 +660,11 @@ func _opening_complete() -> void:
 		island.refresh_portals()
 		if is_instance_valid(island.honey):
 			island.honey.cheer(1.8)
-	var bloom := CPUParticles3D.new()
-	bloom.amount = 42
-	bloom.lifetime = 2.6
-	bloom.one_shot = true
-	bloom.explosiveness = 0.72
-	bloom.local_coords = false
-	bloom.direction = Vector3.UP
-	bloom.spread = 80.0
-	bloom.initial_velocity_min = 1.4
-	bloom.initial_velocity_max = 3.8
-	bloom.gravity = Vector3(0, -1.2, 0)
-	bloom.scale_amount_min = 0.3
-	bloom.scale_amount_max = 0.8
-	bloom.color = Color("#ffd884")
-	var spark := SphereMesh.new()
-	spark.radius = 0.055
-	spark.height = 0.11
-	spark.material = Scenery.material(Color("#fff0b4"), 1.7)
-	bloom.mesh = spark
-	add_child(bloom)
-	bloom.global_position = Vector3(0, 5.5, 4)
-	bloom.emitting = true
-	bloom.finished.connect(bloom.queue_free)
+	if not is_instance_valid(gate_bloom):
+		_build_gate_bloom()
+	gate_bloom.global_position = Vector3(0, 5.5, 4)
+	gate_bloom.restart()
+	gate_bloom.emitting = true
 
 
 func _opening_starling() -> void:
@@ -755,10 +760,51 @@ func warm_effects(at: Node3D) -> void:
 		celebration.visible = true
 		celebration.restart()
 		celebration.emitting = true
+	# Every one-shot effect the story beats use is reused rather than allocated
+	# on the beat: the opening's sunbeam burst, the gate bloom and the lesson's
+	# answer sparkle. Draw each once here, under the warmup veil, so its mesh,
+	# material and first emission pipeline are already compiled.
+	if is_instance_valid(opening):
+		opening.warm_visuals(at.global_position + Vector3.UP * 1.4)
+	if is_instance_valid(island):
+		for lesson: LessonStation in island.lessons:
+			lesson.warm_visuals(at.global_position + Vector3.UP * 0.9)
+	if not is_instance_valid(gate_bloom):
+		_build_gate_bloom()
+	gate_bloom.global_position = at.global_position + Vector3.UP * 1.1
+	gate_bloom.restart()
+	gate_bloom.emitting = true
 	for i in 2:
 		if is_instance_valid(explorer):
 			explorer._zap_flash()
 		await get_tree().process_frame
+	if is_instance_valid(gate_bloom):
+		gate_bloom.emitting = false
+
+
+func _build_gate_bloom() -> void:
+	gate_bloom = CPUParticles3D.new()
+	gate_bloom.name = "GateBloom"
+	gate_bloom.amount = 42
+	gate_bloom.lifetime = 2.6
+	gate_bloom.one_shot = true
+	gate_bloom.explosiveness = 0.72
+	gate_bloom.local_coords = false
+	gate_bloom.direction = Vector3.UP
+	gate_bloom.spread = 80.0
+	gate_bloom.initial_velocity_min = 1.4
+	gate_bloom.initial_velocity_max = 3.8
+	gate_bloom.gravity = Vector3(0, -1.2, 0)
+	gate_bloom.scale_amount_min = 0.3
+	gate_bloom.scale_amount_max = 0.8
+	gate_bloom.color = Color("#ffd884")
+	var spark := SphereMesh.new()
+	spark.radius = 0.055
+	spark.height = 0.11
+	spark.material = Scenery.material(Color("#fff0b4"), 1.7)
+	gate_bloom.mesh = spark
+	add_child(gate_bloom)
+	gate_bloom.emitting = false
 
 
 func _build_celebration() -> void:

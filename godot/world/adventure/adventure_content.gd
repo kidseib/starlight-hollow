@@ -80,7 +80,30 @@ func _preload_voice() -> void:
 		var id := line.strip_edges()
 		if not id.is_empty() and clip(id) != null:
 			loaded += 1
+	# The manifest covers the cold open and Honey. The first-five-minutes route
+	# also speaks the opening's found lines, the Grove-arch line and the lesson
+	# prompts/praise, and each one used to decode on the frame the beat fired.
+	# Every clip the Meadow can speak is decoded here, at boot, instead.
+	var referenced := {}
+	_collect_voice_ids(zones.get("meadow", {}), referenced)
+	_collect_voice_ids(lines, referenced)
+	for id: String in referenced:
+		if not recordings.has(id) and clip(id) != null:
+			loaded += 1
 	voice_preloaded = loaded
+
+
+func _collect_voice_ids(value: Variant, out: Dictionary) -> void:
+	if value is String:
+		var id := str(value)
+		if not id.is_empty() and not out.has(id) and ResourceLoader.exists("res://assets/adventure_voice/%s.ogg" % id):
+			out[id] = true
+	elif value is Dictionary:
+		for key: Variant in value:
+			_collect_voice_ids(value[key], out)
+	elif value is Array:
+		for item: Variant in value:
+			_collect_voice_ids(item, out)
 
 
 static func vec(items: Array) -> Vector3:

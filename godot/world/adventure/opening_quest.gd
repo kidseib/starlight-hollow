@@ -13,6 +13,7 @@ var save: AdventureSave
 var player: Explorer
 var sound: AdventureSound
 var beams: Dictionary = {}
+var burst: CPUParticles3D
 var specs: Array = []
 var total := 3
 var marker: Node3D
@@ -49,6 +50,7 @@ func _ready() -> void:
 	_build_rescue()
 	_build_starling()
 	_build_spark()
+	_build_burst()
 	marker = Node3D.new()
 	add_child(marker)
 	var star := PrismMesh.new()
@@ -409,8 +411,9 @@ func collect(id: String) -> void:
 	_update_marker()
 
 
-func _burst(at: Vector3) -> void:
-	var burst := CPUParticles3D.new()
+func _build_burst() -> void:
+	burst = CPUParticles3D.new()
+	burst.name = "SunbeamBurst"
 	burst.amount = 34
 	burst.lifetime = 1.2
 	burst.one_shot = true
@@ -432,9 +435,23 @@ func _burst(at: Vector3) -> void:
 	spark.material = Scenery.material(Color("#fff1b8"), 1.9)
 	burst.mesh = spark
 	add_child(burst)
+	burst.emitting = false
+
+
+func warm_visuals(at: Vector3) -> void:
+	if not is_instance_valid(burst):
+		return
 	burst.global_position = at
+	burst.restart()
 	burst.emitting = true
-	burst.finished.connect(burst.queue_free)
+
+
+func _burst(at: Vector3) -> void:
+	if not is_instance_valid(burst):
+		_build_burst()
+	burst.global_position = at
+	burst.restart()
+	burst.emitting = true
 
 
 func line_for(id: String) -> Array:
