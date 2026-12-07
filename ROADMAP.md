@@ -68,12 +68,13 @@ W-11, W-12, W-13 and W-18.
 stamped build is `builds/2026-12-06_1646_2318b11/StarlightHollow.exe`
 (212,182,728 bytes, SHA-256 `62e970e9…eceeb9d`, `godot-alpha.11.3`). The
 playtest report that the blaster's scale against the Leafwhisk was wrong was
-correct and the direction was **too small**: held bounds measured 21% of screen
-height against the Leafwhisk's 36%, so the scene scale moved 0.48 → 0.64 and the
-hold 0.92 → 0.84 m, both now ≈36%. Three packaged `-NoPrewarm` route runs passed
-46/0/0 with **137.0 / 139.6 / 140.7 fps mean, p95 10.61 ms, worst 12.96 / 13.89 /
-12.96 ms**, at a different moment each run — no repeatable spike in the shipped
-build. Editor-only runs still show 32–55 ms frames at three fixed beats (Grove
+correct and the direction was **too small**: camera projection put the held
+Starbolt at ≈17% of screen height against the Leafwhisk head's ≈32%, so the
+scene scale moved 0.48 → 0.64 and the hold 0.92 → 0.84 m, now ≈26%. Three
+packaged `-NoPrewarm` route runs passed 46/0/0 with **137.0 / 139.6 / 140.7 fps
+mean, p95 10.61 ms, worst 12.96 / 13.89 / 12.96 ms**, and **no frame over the
+22.2 ms budget in any run** — no spike ships. The slowest frames repeat at the
+sampling boundary and the first Leafwhisk use but stay 8 ms under budget. Editor-only runs still show 32–55 ms frames at three fixed beats (Grove
 arch, lesson arrival, lesson solve); that is tooling overhead to profile, not a
 shipping cadence. The worst-frame gate is now mean ≥75 fps plus p95 ≤22.2 ms.
 

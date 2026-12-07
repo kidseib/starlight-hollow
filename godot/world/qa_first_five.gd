@@ -590,9 +590,14 @@ func _finish() -> void:
 	var mean_fps: float = 1.0 / mean if mean > 0.0 else 0.0
 	# The playtest gate accepts a rare one-off spike; what it forbids is a
 	# repeatable one. Mean 75 fps and a p95 inside the 45 fps budget are the
-	# pass/fail line, and the worst frames are still reported per stage so a
-	# cadence can be compared across runs.
-	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2
+	# pass/fail line, and a route with more than three over-budget frames is a
+	# cadence by definition rather than a one-off, so it fails instead of being
+	# argued away. The worst frames are still reported per stage.
+	var over_budget := 0
+	for value in frames:
+		if value * 1000.0 > 22.2:
+			over_budget += 1
+	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= 3
 	var report := {
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"engine": Engine.get_version_info().string,
@@ -636,6 +641,7 @@ func _finish() -> void:
 		"frame_ms_p95": _pick(sorted, 0.95) * 1000.0,
 		"frame_ms_p99": _pick(sorted, 0.99) * 1000.0,
 		"frame_ms_max": max_ms,
+		"frames_over_budget": over_budget,
 		"worst_fps": 1000.0 / max_ms if max_ms > 0.0 else 0.0,
 		"performance_pass": performance_pass,
 		"frame_ms_worst": worst.slice(0, mini(12, worst.size())),

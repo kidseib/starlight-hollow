@@ -32,14 +32,12 @@ func _scenario() -> void:
 	await _frames(10)
 	_check(explorer.blaster.visible and not explorer.whisk.visible, "The Starbolt is held")
 	var blaster_box := _model_bounds(explorer.blaster)
-	_diag(explorer.blaster)
 	await _capture("proportions-01-starbolt-held")
 
 	await _tap(KEY_Q)
 	await _frames(6)
 	_check(explorer.using_whisk and explorer.whisk.visible and not explorer.blaster.visible, "The Leafwhisk is held")
 	var whisk_box := _model_bounds(explorer.whisk)
-	_diag(explorer.whisk)
 	await _capture("proportions-02-leafwhisk-held")
 	await _tap(KEY_Q)
 	await _frames(4)
@@ -68,14 +66,6 @@ func _scenario() -> void:
 	await _capture("proportions-03-both-at-world-scale")
 	game.hud.visible = hud_was
 	game.hud.queue_redraw()
-
-
-func _diag(root: Node3D) -> void:
-	var camera: Camera3D = root.get_viewport().get_camera_3d()
-	_note("DIAG %s in_tree=%s visible=%s camera=%s warmup_running=%s done=%s entered=%s" % [root.name, root.is_visible_in_tree(), root.visible, camera.name if camera else "none", str(game.warmup_running), str(game.warmup_done), str(game.entered)])
-	for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-		var screen: Vector2 = camera.unproject_position(mesh.global_position) if camera else Vector2.ZERO
-		_note("DIAG   %s visible=%s in_tree=%s at=%s screen=%s size=%s" % [mesh.name, mesh.visible, mesh.is_visible_in_tree(), str(mesh.global_position), str(screen), str(mesh.get_aabb().size)])
 
 
 func _model_bounds(root: Node3D) -> AABB:
