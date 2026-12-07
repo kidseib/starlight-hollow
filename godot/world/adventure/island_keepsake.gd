@@ -11,8 +11,8 @@ signal narrated(line: Array)
 signal earned(page_id: String)
 
 const PAGES := {
-	"falls": "falls-test-flight",
-	"cove": "cove-review-stand",
+	"falls": AdventureSave.STORY_PAGE_FALLS_FLIGHT,
+	"cove": AdventureSave.STORY_PAGE_COVE_REVIEW,
 }
 const TITLES := {
 	"falls": "TEST FLIGHT No. 5",
@@ -21,11 +21,11 @@ const TITLES := {
 const LINES := {
 	"falls": [
 		"story-falls-test-flight",
-		"Wick's fifth test flight clears the mill roof. He calls that 'mostly down'.",
+		"Wick's fifth test flight clears the mill roof. He calls that mostly down.",
 	],
 	"cove": [
 		"story-cove-review-stand",
-		"Admiral Pinch reviews the new stand. 'Good height. Excellent opinions. Nine out of ten.'",
+		"Admiral Pinch reviews the new stand. Good height. Excellent opinions. Nine out of ten.",
 	],
 }
 const REPEATS := {

@@ -73,6 +73,7 @@ var ending_time := 0.0
 var entered := false
 var warmup_done := false
 var warmup_running := false
+var keepsake_previews_built := 0
 var clock := 0.0
 var cheer := 0.0
 var puff_hop := 0.0
@@ -518,6 +519,7 @@ func _warm_hidden_views() -> void:
 	# on the frame the child first sees the new prop.
 	if is_instance_valid(island) and not is_instance_valid(island.keepsake):
 		var preview := IslandKeepsakeArt.warm_preview(self)
+		keepsake_previews_built += 1
 		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
 			var at := preview.global_position + Vector3.UP * 1.6
 			warm_camera.global_position = at + Vector3(sin(angle) * 5.4, 1.0, cos(angle) * 5.4)

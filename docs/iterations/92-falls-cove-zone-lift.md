@@ -56,7 +56,10 @@ builder chooses from those fields).
 
 Both props are gated on the star already existing at island load. That is the
 same test that the focused smoke uses: star in this load does not build the
-keepsake; leaving and returning does.
+keepsake; leaving and returning does. A separate windowed run (`zone_lift_windowed.log`)
+lets the real loading veil finish, asserts both previews were built, and solves
+both beats through the player surface: walk into range, aim the camera, press E.
+The direct target call is no longer the only evidence.
 
 ## Authored assets
 

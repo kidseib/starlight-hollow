@@ -23,6 +23,17 @@ func _run() -> void:
 	await _frames(5)
 	game._enter()
 	await _frames(5)
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		game.cinematic.finish()
+	if DisplayServer.get_name() != "headless":
+		# Run the real loading-veil warmup in the windowed pass, including the
+		# two keepsake previews. The headless suite has no renderer to warm.
+		var waited := 0
+		while (game.warmup_running or not game.warmup_done) and waited < 1200:
+			await physics_frame
+			waited += 1
+		_check(game.warmup_done, "The real first-view warmup reaches its handoff")
+		_check(game.keepsake_previews_built == 1, "The real warmup draws both keepsake previews")
 
 	game._travel("falls")
 	await _frames(12)
@@ -63,8 +74,7 @@ func _run() -> void:
 			var mesh := child as MeshInstance3D
 			low = minf(low, (mesh.global_transform * mesh.get_aabb()).position.y)
 		_check(low > -0.25, "The Falls keepsake settles on the ground")
-		keepsake.target.zap()
-		await _frames(4)
+		await _use_keepsake(keepsake)
 		_check(game.progress.story_pages.has(IslandKeepsake.PAGES["falls"]),
 			"The Falls keepsake earns its Story page")
 		_check(keepsake.sign.text == "STORY KEPT", "The Falls keepsake records the story in the world")
@@ -99,10 +109,16 @@ func _run() -> void:
 		_check(prompt.size() == 2 and FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % str(prompt[0])),
 			"The memory row still has its spoken prompt clip")
 	for zone in ["falls", "cove"]:
+		_check(AdventureSave.STORY_PAGE_IDS.has(IslandKeepsake.PAGES[zone]),
+			"The %s keepsake page is in the save allowlist" % zone)
 		for table in [IslandKeepsake.LINES, IslandKeepsake.REPEATS]:
 			var line: Array = table[zone]
-			_check(str(line[0]) != "" and FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % str(line[0])),
+			var clip := str(line[0])
+			_check(clip != "" and FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % clip),
 				"The %s return beat has a baked voice clip" % zone)
+			var manifest_text: String = str(_manifest_clip(clip).get("text", ""))
+			_check(manifest_text == str(line[1]),
+				"The %s return caption mirrors its baked clip exactly" % zone)
 	var warm_preview := IslandKeepsake.warm_preview(game)
 	_check(warm_preview.get_child_count() == 2, "Both return props render in the covered first-view warmup")
 	warm_preview.queue_free()
@@ -112,8 +128,7 @@ func _run() -> void:
 		var cove_keepsake: IslandKeepsake = game.island.keepsake
 		_check(game.island.beachcomber.global_position.distance_to(cove_keepsake.global_position) < 6.0,
 			"The Admiral has moved to the Cove review stand on the return visit")
-		cove_keepsake.target.zap()
-		await _frames(4)
+		await _use_keepsake(cove_keepsake)
 		_check(game.progress.story_pages.has(IslandKeepsake.PAGES["cove"]),
 			"The Cove keepsake earns its Story page")
 		var cove_pages: int = game.progress.story_pages.size()
@@ -128,6 +143,39 @@ func _run() -> void:
 	await _stop()
 	print("Zone lift smoke: %d failure(s)" % errors)
 	quit(1 if errors else 0)
+
+
+func _use_keepsake(keepsake: IslandKeepsake) -> void:
+	# Use the real player surface: stand on the approach, aim the camera at the
+	# target and press E. A direct target.zap() can hide a bad approach or a
+	# blocking collider.
+	var explorer: Explorer = game.explorer
+	explorer.set_active(true)
+	explorer.position = keepsake.to_global(Vector3(0, 0, 5.4))
+	await _frames(6)
+	var point: Vector3 = keepsake.target.global_position
+	var offset: Vector3 = point - explorer.camera.global_position
+	explorer.rotation.y = atan2(-offset.x, -offset.z)
+	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(17)
+
+
+func _manifest_clip(id: String) -> Dictionary:
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://tools/voice/manifest.json"))
+	if parsed is Dictionary:
+		return (parsed.get("clips", {}) as Dictionary).get(id, {}) as Dictionary
+	return {}
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _lesson(id: String) -> LessonStation:

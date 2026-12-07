@@ -3,7 +3,7 @@
 Updated: 7 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
 session left. The current checkpoint is **11.15 — Falls/Cove zone lift**
-(working tree; no new tag).
+(committed and pushed at `e2bc427`; no new tag).
 
 > **11.15 lifts the two weakest whole zones (7 December 2026, `godot-alpha.11.15`, stamp `builds/2026-12-07_0737_11.15/`; no new tag).** Tallybrook Falls and Pebblecount Cove now use physical verbs for ten former answer rows: Falls has four carry stations and one ordered step circuit; Cove has five carry stations. `cove-memory` is deliberately kept as a demonstrated row. The total is **12 quiz-shaped / 17 physical stations**; every id, sign, prompt, hint, reward and save is unchanged. Each zone has a star-gated return prop (Falls test flight, Cove review stand), a resident who moves there (Wick, Admiral Pinch) and one Story page per first zap. **Suite 36/36 PASS, exit 0; parse gate 142 scripts/3 shaders/0 broken; two packaged 46/46 routes on the final binary with 0 failures/0 soft locks/0 fallbacks.** Both runs: 0 frames over 22.2 ms, mean 132.0 / 131.7 fps, p95 11.67 / 11.67 ms, worst 13.89 / 14.68 ms. The pre-audit binary's one non-repeating 139.6 ms first-control outlier is kept as `route-preaudit-1.*`. Evidence in `docs/qa/11.15-zone-lift/` and `docs/screenshots/11.15-zone-lift/`; README has the before/after stills and “what you’ll notice”. **Automated evidence only.** Next: staged puzzle rows, remaining placeholder landmarks, human/controller/touch review.
 >

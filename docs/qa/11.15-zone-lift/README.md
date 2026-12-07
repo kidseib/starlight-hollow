@@ -8,7 +8,8 @@ Windows with the portable 4.7.2 build.
 |---|---|
 | `warmup_targets.log` | The marker, trail, Honey nest and signpost stay in `_warmup_points()`; **0 failure(s)** |
 | `zone_lift.log` | Physical station bodies, the kept `cove-memory` row, both baked character clips, both pre-warmed models, star-gated keepsakes, resident relocation, one Story page per zap, reload persistence; **0 failure(s)** |
-| `voice_library.log` | 178 clips decode; every referenced line, including both return beats, has a shipped clip; **0 missing** |
+| `voice_library.log` | **783 shipped files / 586 referenced ids** decode; every referenced line, including both return beats, has a shipped clip; **0 missing** |
+| `zone_lift_windowed.log` | Real renderer, real loading-veil handoff, **both keepsake previews actually built**, and both beats solved by walking into range, aiming the camera and pressing E; **0 failure(s)** |
 | `lesson_budget.log` | 29 stations (12 quiz, 17 physical), 18 staged puzzles (14 quiz); **0 failure(s)** |
 | `capture-before.log` | The old answer-row build (`f29f765`) produced the before stills in `docs/screenshots/11.15-zone-lift/` |
 | `capture-after.log` | The current tree produced the after stills, with both stars and both shards present |
