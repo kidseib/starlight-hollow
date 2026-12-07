@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+PASS: Play button leaves the title screen
+PASS: Play button leaves the title screen
+StageDressing: Puzzle0Closed replaced 7 plate(s)
+StageDressing: Puzzle0Open replaced 7 plate(s)
+StageDressing: hollow-puzzles replaced 14 plate(s)
+PASS: Reached Lantern Hollow
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_w09_capture: 3 check(s), 0 failure(s), 52 s

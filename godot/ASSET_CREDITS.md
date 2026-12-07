@@ -4,6 +4,18 @@ Alpha 7 ships the following third-party assets and tools. Project-generated
 work is listed separately so a parent, teacher or distributor can audit the
 build without opening the source tree.
 
+## Project-generated W-09 set pieces
+
+- `assets/models/lantern-moon-observatory.glb` — original project work, Blender
+  4.5.3, 6 joined material surfaces, 3,932 triangles, 281,920 bytes, SHA-256
+  `1f172fcc90291bb46911092b6dc3e7e033104bc3d3d2c8825413628466a34cf6`.
+- `assets/models/island-arch.glb` — original project work, Blender 4.5.3, 6
+  joined material surfaces, 3,040 triangles, 224,768 bytes, SHA-256
+  `dc8c6923b348d95b435081a44f83bf7c30b18296c33f2c8e62c524481ebb587c`.
+- Source: `tools/blender/build_w09_setpieces.py`, SHA-256
+  `25ce1b58cea32134b6ee54e090dab2ea791b04f41cb91afc17a5ef4305992884`.
+- No third-party mesh, texture or reference image is included.
+
 ## Third-party assets
 
 ### Quaternius Nature Pack

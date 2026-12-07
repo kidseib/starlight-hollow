@@ -36,6 +36,18 @@ Blender 4.5.3 from `tools/blender/build_zone_keepsakes.py` (SHA-256
 texture or reference image is included. Full runtime credit entries are in
 `godot/ASSET_CREDITS.md`.
 
+## 11.15 W-09 authored set pieces
+
+The Lantern Hollow moon observatory (`godot/assets/models/lantern-moon-observatory.glb`,
+1 joined mesh / 6 material surfaces / 3,932 triangles / 281,920 bytes, SHA-256
+`1f172fcc…66a34cf6`) and the repeated island arch
+(`godot/assets/models/island-arch.glb`, 1 joined mesh / 6 material surfaces /
+3,040 triangles / 224,768 bytes, SHA-256 `dc8c6923…1ebb587c`) are original
+project work made in Blender 4.5.3 from `tools/blender/build_w09_setpieces.py`
+(SHA-256 `25ce1b58…5992884`). They are released with the game; no third-party
+mesh, texture or reference image is included. The six material surfaces per
+model are deliberate joins so each instance costs six draws, not one per block.
+
 ## Runtime assets
 
 See `godot/ASSET_CREDITS.md` for the Quaternius packs, fonts, Kokoro voice

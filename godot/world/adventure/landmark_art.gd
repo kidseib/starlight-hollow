@@ -424,13 +424,42 @@ static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Mat
 
 static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts) -> void:
 	var glow := Scenery.material(accent, 0.55)
-	var stone := Scenery.material(Color("#b9aa92"))
-	_solid(landmark, _cylinder(1.55, 0.5), Vector3(0, 0.25, 0))
-	Scenery.orb(landmark, 1.35, Vector3(0, 2.2, 0), glow)
-	Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), stone)
+	# The stone observatory is authored; the moon disc, seven wanderers and the
+	# warm light stay code-owned so the existing wonder and hour palette keep
+	# working. The authored model is joined to six material surfaces, not one
+	# node per block.
+	var model := _model("res://assets/models/lantern-moon-observatory.glb")
+	if model != null:
+		landmark.add_child(model)
+	else:
+		push_error("LandmarkArt: lantern-moon-observatory.glb is missing")
+		_solid(landmark, _cylinder(1.9, 0.5), Vector3(0, 0.25, 0))
+		Scenery.ring(landmark, 2.0, 0.10, Vector3(0, 2.2, 0), Scenery.material(Color("#b9aa92")))
+	Scenery.orb(landmark, 1.26, Vector3(0, 2.30, 0), glow)
 	for i in 7:
 		var angle := TAU * i / 7.0
-		Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.2, 2.2 + sin(angle) * 2.2, 0), glow)
+		Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.52, 2.30 + sin(angle) * 2.52, 0), glow)
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffdda0")
+	light.light_energy = 0.85
+	light.omni_range = 7.5
+	light.position = Vector3(0, 2.3, 0.4)
+	landmark.add_child(light)
+
+
+## Draw the authored landmark that is not in the Meadow at boot once under the
+## loading veil. The portal arch is already in the Meadow; the moon observatory
+## is not, so a first visit to Lantern Hollow would otherwise compile its six
+## material surfaces on the arrival frame.
+static func warm_preview(host: Node3D) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "LandmarkWarmupPreview"
+	holder.position = Vector3(0, -84, 0)
+	host.add_child(holder)
+	var model := _model("res://assets/models/lantern-moon-observatory.glb")
+	if model != null:
+		holder.add_child(model)
+	return holder
 
 
 static func _model(path: String) -> Node3D:

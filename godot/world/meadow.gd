@@ -1,6 +1,7 @@
 extends Node3D
 
 const IslandKeepsakeArt := preload("res://world/adventure/island_keepsake.gd")
+const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 const GUIDE: AudioStream = preload("res://assets/adventure_voice/opening-guide-4f1d8a2c.ogg")
 const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
 const GUIDE_CAPTION := "Follow Honey to the three sparkling sunbeams. Listen to each one, then zap or jump to gather it."
@@ -529,15 +530,29 @@ func _warm_hidden_views() -> void:
 				await get_tree().process_frame
 		preview.queue_free()
 		await get_tree().process_frame
+		# The moon observatory is not part of the Meadow. Warm its authored
+		# materials here; the portal arch already appears in _warmup_points().
+		var landmark_preview := LandmarkArtBuilder.warm_preview(self)
+		var landmark_at := landmark_preview.global_position + Vector3.UP * 1.8
+		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+			warm_camera.global_position = landmark_at + Vector3(sin(angle) * 5.8, 1.2, cos(angle) * 5.8)
+			warm_camera.look_at(landmark_at, Vector3.UP)
+			warm_camera.current = true
+			for held in 2:
+				await get_tree().process_frame
+		landmark_preview.queue_free()
+		await get_tree().process_frame
 	await get_tree().physics_frame
 	warm_camera.current = false
 	warm_camera.queue_free()
 	if veil.is_inside_tree():
 		veil.queue_free()
 	for row: Dictionary in hidden:
-		var spatial: Node3D = row.node
+		# A hidden child can be freed by a scene rebuild during the sweep; never
+		# bind it to a typed local before the validity check.
+		var spatial = row.get("node")
 		if is_instance_valid(spatial):
-			spatial.visible = bool(row.visible)
+			(spatial as Node3D).visible = bool(row.visible)
 	# Restore the real player camera and exact pose after rendering the warmup.
 	if previous_camera != null and is_instance_valid(previous_camera):
 		previous_camera.current = true
@@ -567,6 +582,8 @@ func _warmup_points() -> Array[Vector3]:
 			if trail_node != null:
 				points.append(trail_node.global_position)
 	if is_instance_valid(island):
+		if is_instance_valid(island.landmark):
+			points.append(island.landmark.global_position)
 		for lesson: LessonStation in island.lessons:
 			points.append(lesson.global_position)
 		for portal: Node3D in island.portals:

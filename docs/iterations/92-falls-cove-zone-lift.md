@@ -51,8 +51,9 @@ builder chooses from those fields).
 - The hero mill wheel and lighthouse were already authored in 11.3. The new
   props are the second authored landmark/character anchor in each zone, not a
   second replacement of the same hero landmark. They occupy reserved empty
-  patches; they are additions, not replacements of the five remaining W-09
-  placeholders, so W-09 stays **5/10**.
+  patches; they are additions and are not counted in W-09. The later 11.15
+  W-09 slice replaces the moon landmark and repeated portal arch, moving the
+  count to **7/10**.
 
 Both props are gated on the star already existing at island load. That is the
 same test that the focused smoke uses: star in this load does not build the

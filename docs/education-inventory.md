@@ -108,8 +108,9 @@ the save at island load, moves Wick or Admiral Pinch to the new prop, and pays
 exactly one Story page on the first zap; a repeat zap retells without paying.
 - The hero mill wheel and lighthouse were already authored in 11.3. These are
 second authored landmark/character anchors in each zone. They occupy reserved
-empty patches; they do not replace a sixth or seventh W-09 placeholder, so that
-count stays **5/10**.
+empty patches; they are additions and are not counted in W-09. The separate
+W-09 slice replaces the moon landmark and the repeated portal arch, moving the
+count to **7/10**.
 
 ## Next slice
 

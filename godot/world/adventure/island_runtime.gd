@@ -885,17 +885,26 @@ func _add_portal(spec: Dictionary) -> void:
 	arch.set_meta("told", false)
 	var locked: bool = not checkpoint.island_unlocked(spec.to)
 	arch.set_meta("locked", locked)
-	var stone := Scenery.material(Color("#b9aa92"))
 	var glow := Scenery.material(AdventureContent.color(int(spec.color)), 0.42)
-	var plinth := Scenery.material(Color("#68658a"))
+	# The repeated island arch is one authored, material-joined set piece. The
+	# swirl, veil, lock thicket and title stay code-owned so travel and occlusion
+	# behave exactly as before.
+	var packed := load("res://assets/models/island-arch.glb") as PackedScene
+	if packed != null:
+		arch.add_child(packed.instantiate())
+	else:
+		push_error("IslandRuntime: island-arch.glb is missing")
+		var stone := Scenery.material(Color("#b9aa92"))
+		var plinth := Scenery.material(Color("#68658a"))
+		for side in [-1.0, 1.0]:
+			Scenery.column(arch, 0.40, 2.52, Vector3(side * 2.05, 1.30, 0), stone, 8)
+			Scenery.column(arch, 0.65, 0.24, Vector3(side * 2.05, 0.12, 0), plinth, 8)
+		for i in 13:
+			var angle := PI * i / 12
+			var block := Scenery.box(arch, Vector3(0.53, 0.46, 0.73), Vector3(cos(angle) * 2.05, 2.62 + sin(angle) * 2.05, 0), stone)
+			block.rotation.z = angle
 	for side in [-1.0, 1.0]:
-		Scenery.column(arch, 0.40, 2.52, Vector3(side * 2.05, 1.30, 0), stone, 8)
-		Scenery.column(arch, 0.65, 0.24, Vector3(side * 2.05, 0.12, 0), plinth, 8)
-		Scenery.orb(arch, 0.19, Vector3(side * 2.05, 2.42, 0), glow)
-	for i in 13:
-		var angle := PI * i / 12
-		var block := Scenery.box(arch, Vector3(0.53, 0.46, 0.73), Vector3(cos(angle) * 2.05, 2.62 + sin(angle) * 2.05, 0), stone)
-		block.rotation.z = angle
+		Scenery.orb(arch, 0.19, Vector3(side * 2.05, 2.82, 0), glow)
 	var swirl := Scenery.ring(arch, 1.54, 0.075, Vector3(0, 1.91, 0), glow)
 	swirl.rotation.x = PI / 2
 	swirl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -920,10 +929,10 @@ func _add_portal(spec: Dictionary) -> void:
 	title.modulate = Color("#fff3d9") if not locked else Color("#b9b2c8")
 	title.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	arch.add_child(title)
-	title.position = Vector3(0, 5.18, 0)
+	title.position = Vector3(0, 5.88, 0)
 	arch.set_meta("title_label", title)
 	if checkpoint.stars.has(spec.to):
-		Scenery.orb(arch, 0.26, Vector3(0, 5.94, 0), glow)
+		Scenery.orb(arch, 0.26, Vector3(0, 6.55, 0), glow)
 	portals.append(arch)
 
 
