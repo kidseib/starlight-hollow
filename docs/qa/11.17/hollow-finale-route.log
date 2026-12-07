@@ -1,5 +1,5 @@
-data root: C:\Users\error\AppData\Local\Temp\starlight-hollow-finale-a98da2a0
-launched pid 1368
+data root: C:\Users\error\AppData\Local\Temp\starlight-hollow-finale-1f9e7472
+launched pid 404
 exit code: 0
 
 version          : godot-alpha.11.17
@@ -8,10 +8,10 @@ window           : 1920x1010 2
 route            : complete=True checks=39 failures=0 soft_locks=0
 chapter          : welcome=True bells=3 pattern=True wish=True reloaded=True noSecondWish=True
 book             : opened=True closed=True
-input            : turns=98 pitch=6 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
-frames           : 5003 over 56.9 s
-fps mean         : 114.1
-frame ms         : mean 8.77  median 8.33  p95 10.72  p99 12.47  max 145.67
+input            : turns=97 pitch=6 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
+frames           : 4865 over 56.6 s
+fps mean         : 111.9
+frame ms         : mean 8.93  median 8.33  p95 11.50  p99 13.30  max 150.00
 
 checks:
   PASS  The packaged EXE leaves the title through the real Play button

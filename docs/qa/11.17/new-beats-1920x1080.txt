@@ -1,5 +1,5 @@
 ﻿Starlight Hollow packaged Grove/Peaks character-beat route
-exe: C:\Users\error\Documents\StarlightHollow\godot\build\windows-11.17-final5\StarlightHollow.exe
+exe: C:\Users\error\Documents\StarlightHollow\godot\build\windows-11.17-final6\StarlightHollow.exe
 version: godot-alpha.11.17
 adapter: AMD Radeon Graphics (ATI Technologies Inc.)
 route_complete: True
@@ -7,9 +7,9 @@ checks: 32 failures: 0 soft_locks: 0
 grove_page: grove-bramble-nap reloaded=True noReplay=True
 peaks_page: peaks-warm-inside reloaded=True noReplay=True
 input: turns=79 pitch=3 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
-frames: 5454 seconds=68.89
-fps_mean: 119.199047963717
-frame_ms: mean=8.38932874954164 median=7.57575757575758 p95=10.972 p99=13.3333333333333 max=150.0
+frames: 5445 seconds=68.811
+fps_mean: 118.656321511857
+frame_ms: mean=8.42770100453579 median=7.62406060606061 p95=10.6060606060606 p99=12.2659999999964 max=150.0
 performance_pass: False
 
 checks:

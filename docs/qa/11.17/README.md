@@ -2,8 +2,8 @@
 
 Date: 7 December 2026
 Build: `godot-alpha.11.17`, final EXE
-`197,395,184` bytes, SHA-256
-`4b4e3112d6540733005be7a96616cec1838a8c0d7b5c5e71d710795f264998eb`
+`197,395,312` bytes, SHA-256
+`e2d397e72b7f64e6806ba3c3383e991c749eb6da1004e494c57cf303d58283f7`
 
 All three packaged routes ran on that same EXE with fresh data roots at
 1920×1010 on AMD Radeon Graphics.
@@ -27,9 +27,9 @@ All three packaged routes ran on that same EXE with fresh data roots at
 - opens the celebration book and closes it back to player control
 - input: **98 turn / 6 pitch injections, 0 look / 0 move fallbacks, 0
   teleports**
-- **114.1 fps mean, 8.77 ms mean, 8.33 ms median, 10.72 ms p95, 12.47 ms
-  p99, 145.67 ms max**, 5,003 frames / 56.9 s, **15 frames over 22.2 ms**,
-  draws mean **428**, max **1,050**. Content evidence, not the frame gate.
+- **111.9 fps mean, 8.93 ms mean, 8.33 ms median, 11.50 ms p95, 13.30 ms
+  p99, 150.00 ms max**, 4,865 frames / 56.6 s, **14 frames over 22.2 ms**,
+  draws mean **431**, max **1,051**. Content evidence, not the frame gate.
 - `hollow-finale-route.log` is the wrapper output.
 
 ## Packaged Grove/Peaks route
@@ -44,9 +44,9 @@ All three packaged routes ran on that same EXE with fresh data roots at
   again with no second page
 - walks Grove → Meadow → Peaks, earns `peaks-warm-inside`, proves the same save,
   reload and no-second-payout path
-- **119.2 fps mean, 8.39 ms mean, 7.58 ms median, 10.97 ms p95, 13.33 ms p99,
-  150.00 ms max**, 5,454 frames / 68.9 s, **20 frames over 22.2 ms**, draws
-  mean **214**, max **1,086**. Content evidence, not the frame gate.
+- **118.7 fps mean, 8.43 ms mean, 7.62 ms median, 10.61 ms p95, 12.27 ms p99,
+  150.00 ms max**, 5,445 frames / 68.8 s, **20 frames over 22.2 ms**, draws
+  mean **215**, max **1,086**. Content evidence, not the frame gate.
 - `new-beats-route.log` is the wrapper output.
 
 ## First-five frame gate (same final EXE)
@@ -55,10 +55,10 @@ All three packaged routes ran on that same EXE with fresh data roots at
 `godot/tools/qa/windows/first_five.ps1`.
 
 - **46/46 checks, 0 failures, 0 soft locks, 0 input fallbacks**
-- **145.0 fps mean, 6.90 ms mean, 6.67 ms median, p95 10.00 ms,
-  p99 11.67 ms, max 12.61 ms**
-- **0 frames over 22.2 ms**, process/physics mean **9.18 / 3.48 ms**,
-  draws mean **222**, max **1,147**
+- **146.0 fps mean, 6.85 ms mean, 6.67 ms median, p95 10.00 ms,
+  p99 11.67 ms, max 13.03 ms**
+- **0 frames over 22.2 ms**, process/physics mean **9.44 / 3.65 ms**,
+  draws mean **218**, max **1,147**
 - real Play button, cold open and both authored lines, walking and zapping,
   the Meadow color lesson, its gold replay ring, practice round, no second
   page/star, disk reload and a reloaded replay ring

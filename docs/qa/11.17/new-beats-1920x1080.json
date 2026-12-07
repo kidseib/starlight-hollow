@@ -1,7 +1,7 @@
 {
   "adapter": "AMD Radeon Graphics",
   "beat_gate_pass": true,
-  "beat_stage_max_ms": 11.6666666666667,
+  "beat_stage_max_ms": 12.4716666666645,
   "caption_events": [
     {
       "at": 0.018,
@@ -9,87 +9,87 @@
       "text": "The Leafwhisk! Hold zap near leaves and they will swirl right up."
     },
     {
-      "at": 6.08,
+      "at": 6.079,
       "kind": "caption",
       "text": "Ooh! Something is sparkling in that little tree. Look up!"
     },
     {
-      "at": 8.278,
+      "at": 8.263,
       "kind": "caption",
       "text": "Sunrise. The sun is low and the world is waking up. Turn the shadow to"
     },
     {
-      "at": 9.587,
+      "at": 9.749,
       "kind": "caption",
-      "text": "Something just whispered my name. It got it slightly wrong, so I'm off"
+      "text": "Something under the ground just said my name. Politely, at least."
     },
     {
-      "at": 14.245,
+      "at": 13.716,
       "kind": "caption",
       "text": "A little hourglass! Zap it and the whole island tries a different time"
     },
     {
-      "at": 18.599,
+      "at": 18.524,
       "kind": "caption",
       "text": "You found this island’s Starberry. Walk back through the glowing arch "
     },
     {
-      "at": 30.385,
+      "at": 30.24,
       "kind": "caption",
       "text": "This sleepy bramble only opens for a word. Listen: mmm... oss... moss."
     },
     {
-      "at": 33.818,
+      "at": 33.687,
       "kind": "caption",
       "text": "I was not asleep. I was inspecting the inside of my eyelids. Very thor"
     },
     {
-      "at": 34.346,
+      "at": 34.22,
       "kind": "caption",
       "text": "The inspection continues. The eyelids have passed."
     },
     {
-      "at": 35.102,
+      "at": 34.974,
       "kind": "caption",
       "text": "You found this island’s Starberry. Walk back through the glowing arch "
     },
     {
-      "at": 43.283,
+      "at": 43.169,
       "kind": "caption",
       "text": "Choose a glowing arch. Each one leads somewhere new."
     },
     {
-      "at": 54.516,
+      "at": 54.397,
       "kind": "caption",
       "text": "Pattern Peaks remembers every step. Watch, then copy the pattern."
     },
     {
-      "at": 60.565,
+      "at": 60.479,
       "kind": "caption",
       "text": "You did it!"
     },
     {
-      "at": 60.998,
+      "at": 60.919,
       "kind": "caption",
       "text": "Look at the row of shapes above me. Triangle, circle, triangle, circle"
     },
     {
-      "at": 62.039,
+      "at": 61.955,
       "kind": "caption",
       "text": "Cold outside, warm inside. That is me. Also the tea. Mostly me."
     },
     {
-      "at": 63.421,
+      "at": 63.336,
       "kind": "caption",
       "text": "The tea is still warm. The Snow Puff is still smug about it."
     },
     {
-      "at": 64.155,
+      "at": 64.07,
       "kind": "caption",
       "text": "Tap the board to hear the song. Then walk to the stones in the same or"
     },
     {
-      "at": 65.583,
+      "at": 68.262,
       "kind": "caption",
       "text": "The tea is still warm. The Snow Puff is still smug about it."
     }
@@ -233,151 +233,151 @@
     "opening-cold-open-ahem",
     "opening-cold-open-sunbeams"
   ],
-  "data_root": "C:/Users/error/AppData/Local/Temp/starlight-new-beats-d8f2f2f6/data",
+  "data_root": "C:/Users/error/AppData/Local/Temp/starlight-new-beats-0697b029/data",
   "draw_calls_max": 1086.0,
-  "draw_calls_mean": 214.040154015402,
+  "draw_calls_mean": 215.301928374656,
   "engine": "4.7.2-stable (official)",
   "failures": 0,
-  "fps_mean": 119.199047963717,
+  "fps_mean": 118.656321511857,
   "frame_ms_max": 150.0,
-  "frame_ms_mean": 8.38932874954164,
-  "frame_ms_median": 7.57575757575758,
-  "frame_ms_p95": 10.972,
-  "frame_ms_p99": 13.3333333333333,
+  "frame_ms_mean": 8.42770100453579,
+  "frame_ms_median": 7.62406060606061,
+  "frame_ms_p95": 10.6060606060606,
+  "frame_ms_p99": 12.2659999999964,
   "frame_ms_worst": [
     {
-      "at": 25.258,
+      "at": 25.294,
       "draws": 432.0,
       "ms": 150.0,
       "near": [],
-      "physics_ms": 0.767,
-      "process_ms": 4.334,
+      "physics_ms": 0.906,
+      "process_ms": 6.674,
       "stage": "grove_beat"
     },
     {
-      "at": 59.173,
+      "at": 59.087,
       "draws": 474.0,
       "ms": 150.0,
       "near": [],
-      "physics_ms": 0.615,
-      "process_ms": 6.927,
+      "physics_ms": 0.696,
+      "process_ms": 2.78,
       "stage": "peaks_beat"
     },
     {
-      "at": 40.493,
-      "draws": 461.0,
-      "ms": 148.709333333333,
+      "at": 63.091,
+      "draws": 189.0,
+      "ms": 150.0,
+      "near": [
+        {
+          "at": 63.335,
+          "id": "story-peaks-warm-inside-repeat.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 63.336,
+          "kind": "caption",
+          "text": "The tea is still warm. The Snow Puff is still smug about it."
+        }
+      ],
+      "physics_ms": 5.91,
+      "process_ms": 11.303,
+      "stage": "peaks_beat"
+    },
+    {
+      "at": 68.533,
+      "draws": 345.0,
+      "ms": 147.317333333333,
+      "near": [
+        {
+          "at": 68.261,
+          "id": "story-peaks-warm-inside-repeat.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 68.262,
+          "kind": "caption",
+          "text": "The tea is still warm. The Snow Puff is still smug about it."
+        }
+      ],
+      "physics_ms": 1.942,
+      "process_ms": 4.225,
+      "stage": "peaks_beat"
+    },
+    {
+      "at": 29.203,
+      "draws": 326.0,
+      "ms": 146.596424242424,
       "near": [],
-      "physics_ms": 1.18,
-      "process_ms": 5.452,
+      "physics_ms": 2.356,
+      "process_ms": 12.017,
       "stage": "grove_beat"
     },
     {
-      "at": 63.168,
-      "draws": 189.0,
-      "ms": 148.552333333333,
-      "near": [
-        {
-          "at": 63.42,
-          "id": "story-peaks-warm-inside-repeat.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 63.421,
-          "kind": "caption",
-          "text": "The tea is still warm. The Snow Puff is still smug about it."
-        }
-      ],
-      "physics_ms": 9.781,
-      "process_ms": 764.874,
-      "stage": "peaks_beat"
-    },
-    {
-      "at": 65.583,
+      "at": 65.397,
       "draws": 503.0,
-      "ms": 145.405727272727,
-      "near": [
-        {
-          "at": 65.582,
-          "id": "story-peaks-warm-inside-repeat.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 65.583,
-          "kind": "caption",
-          "text": "The tea is still warm. The Snow Puff is still smug about it."
-        }
-      ],
-      "physics_ms": 3.931,
-      "process_ms": 353.856,
+      "ms": 145.6313030303,
+      "near": [],
+      "physics_ms": 3.819,
+      "process_ms": 11.786,
       "stage": "peaks_beat"
     },
     {
-      "at": 43.8,
-      "draws": 1030.0,
-      "ms": 145.291333333333,
+      "at": 20.868,
+      "draws": 1086.0,
+      "ms": 145.418999999998,
       "near": [],
-      "physics_ms": 1.834,
-      "process_ms": 7.573,
+      "physics_ms": 3.259,
+      "process_ms": 7.264,
+      "stage": "grove_beat"
+    },
+    {
+      "at": 55.998,
+      "draws": 655.0,
+      "ms": 144.991222222222,
+      "near": [],
+      "physics_ms": 2.302,
+      "process_ms": 7.2,
+      "stage": "peaks_beat"
+    },
+    {
+      "at": 40.359,
+      "draws": 461.0,
+      "ms": 143.973999999996,
+      "near": [],
+      "physics_ms": 0.992,
+      "process_ms": 5.989,
+      "stage": "grove_beat"
+    },
+    {
+      "at": 43.669,
+      "draws": 1030.0,
+      "ms": 143.444,
+      "near": [],
+      "physics_ms": 2.049,
+      "process_ms": 14.341,
       "stage": "peaks_arch"
     },
     {
-      "at": 36.446,
+      "at": 36.326,
       "draws": 896.0,
-      "ms": 144.488333333333,
+      "ms": 138.145666666667,
       "near": [],
-      "physics_ms": 8.725,
-      "process_ms": 10.827,
+      "physics_ms": 8.265,
+      "process_ms": 8.251,
       "stage": "grove_beat"
     },
     {
-      "at": 56.114,
-      "draws": 655.0,
-      "ms": 144.399393939394,
+      "at": 40.083,
+      "draws": 884.0,
+      "ms": 136.702,
       "near": [],
-      "physics_ms": 2.465,
-      "process_ms": 7.09,
-      "stage": "peaks_beat"
-    },
-    {
-      "at": 20.961,
-      "draws": 1086.0,
-      "ms": 144.192333333333,
-      "near": [],
-      "physics_ms": 2.617,
-      "process_ms": 7.421,
-      "stage": "grove_beat"
-    },
-    {
-      "at": 68.741,
-      "draws": 342.0,
-      "ms": 143.265666666666,
-      "near": [],
-      "physics_ms": 0.762,
-      "process_ms": 3.768,
-      "stage": "peaks_beat"
-    },
-    {
-      "at": 40.129,
-      "draws": 858.0,
-      "ms": 138.795,
-      "near": [],
-      "physics_ms": 168.843,
-      "process_ms": 3677.701,
-      "stage": "grove_beat"
-    },
-    {
-      "at": 24.821,
-      "draws": 468.0,
-      "ms": 137.752,
-      "near": [],
-      "physics_ms": 830.191,
-      "process_ms": 3856.831,
+      "physics_ms": 177.378,
+      "process_ms": 3752.315,
       "stage": "grove_beat"
     }
   ],
-  "frames": 5454,
-  "frames_over_12ms": 66,
+  "frames": 5445,
+  "frames_over_12ms": 59,
   "frames_over_15ms": 46,
   "frames_over_budget": 20,
   "lesson_first_solved": false,
@@ -389,13 +389,13 @@
   "node_count": 3687.0,
   "performance_pass": false,
   "phase": "new-beats",
-  "physics_ms_mean": 6.15232636596986,
+  "physics_ms_mean": 7.17949256198375,
   "pitch_injections": 3,
   "play_pressed": true,
   "practice_reward_unchanged": false,
   "practice_solved": false,
   "practice_started": false,
-  "process_ms_mean": 64.3237579757976,
+  "process_ms_mean": 57.2196273645557,
   "reload_solved": false,
   "reload_transition_ms": 0,
   "reward_counts": {},
@@ -417,72 +417,72 @@
       "kind": "save"
     },
     {
-      "at": 10.801,
+      "at": 10.802,
       "checkpoint": 5,
       "kind": "save"
     },
     {
-      "at": 18.599,
+      "at": 18.524,
       "checkpoint": 6,
       "kind": "save"
     },
     {
-      "at": 31.565,
+      "at": 31.432,
       "checkpoint": 7,
       "kind": "save"
     },
     {
-      "at": 32.137,
+      "at": 32.009,
       "checkpoint": 8,
       "kind": "save"
     },
     {
-      "at": 33.818,
+      "at": 33.687,
       "checkpoint": 9,
       "kind": "save"
     },
     {
-      "at": 34.873,
+      "at": 34.736,
       "checkpoint": 10,
       "kind": "save"
     },
     {
-      "at": 35.102,
+      "at": 34.974,
       "checkpoint": 11,
       "kind": "save"
     },
     {
-      "at": 41.272,
+      "at": 41.15,
       "checkpoint": 12,
       "kind": "save"
     },
     {
-      "at": 43.283,
+      "at": 43.169,
       "checkpoint": 13,
       "kind": "save"
     },
     {
-      "at": 54.516,
+      "at": 54.397,
       "checkpoint": 15,
       "kind": "save"
     },
     {
-      "at": 60.565,
+      "at": 60.479,
       "checkpoint": 16,
       "kind": "save"
     },
     {
-      "at": 62.039,
+      "at": 61.955,
       "checkpoint": 17,
       "kind": "save"
     },
     {
-      "at": 63.94,
+      "at": 63.856,
       "checkpoint": 18,
       "kind": "save"
     },
     {
-      "at": 64.155,
+      "at": 64.07,
       "checkpoint": 19,
       "kind": "save"
     }
@@ -493,14 +493,14 @@
     "practice_started": false,
     "ring_visited": false
   },
-  "seconds": 68.89,
+  "seconds": 68.811,
   "soft_locks": 0,
   "stage_max_ms": {
-    "grove_arch": 11.6666666666667,
+    "grove_arch": 12.4716666666645,
     "grove_beat": 150.0,
-    "peaks_arch": 145.291333333333,
+    "peaks_arch": 143.444,
     "peaks_beat": 150.0,
-    "title": 13.4066666666666
+    "title": 15.1106666666667
   },
   "stages": [
     {
@@ -509,27 +509,27 @@
       "stage": "title"
     },
     {
-      "at": 0.195,
+      "at": 0.205,
       "checkpoint": 4,
       "stage": "grove_arch"
     },
     {
-      "at": 20.96,
+      "at": 20.867,
       "checkpoint": 6,
       "stage": "grove_beat"
     },
     {
-      "at": 43.798,
+      "at": 43.667,
       "checkpoint": 13,
       "stage": "peaks_arch"
     },
     {
-      "at": 56.113,
+      "at": 55.997,
       "checkpoint": 15,
       "stage": "peaks_beat"
     },
     {
-      "at": 68.898,
+      "at": 68.82,
       "checkpoint": 19,
       "stage": "route_complete"
     }
@@ -541,37 +541,37 @@
   "video_memory_bytes": 181350051.0,
   "voice_events": [
     {
-      "at": -3.237,
+      "at": -3.244,
       "id": "opening-intro-751e932a.ogg",
       "kind": "voice"
     },
     {
-      "at": -3.146,
+      "at": -3.154,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": -2.854,
+      "at": -2.877,
       "id": "physical-prompt-meadow-color.ogg",
       "kind": "voice"
     },
     {
-      "at": -2.653,
+      "at": -2.673,
       "id": "puzzle-instruction-5feddfa0.ogg",
       "kind": "voice"
     },
     {
-      "at": -2.522,
+      "at": -2.518,
       "id": "call-site-73fe2768.ogg",
       "kind": "voice"
     },
     {
-      "at": -1.524,
+      "at": -1.514,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": -1.453,
+      "at": -1.456,
       "id": "call-site-73fe2768.ogg",
       "kind": "voice"
     },
@@ -581,97 +581,97 @@
       "kind": "voice"
     },
     {
-      "at": 1.976,
+      "at": 1.963,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": 6.079,
+      "at": 6.078,
       "id": "opening-spark-hint.ogg",
       "kind": "voice"
     },
     {
-      "at": 8.275,
+      "at": 8.261,
       "id": "puzzle-round-5a24fd2e.ogg",
       "kind": "voice"
     },
     {
-      "at": 9.587,
-      "id": "honey-something-just-whispered-my-name-18974dec607a.ogg",
+      "at": 9.749,
+      "id": "honey-something-under-the-ground-just-dd9e1a82db51.ogg",
       "kind": "voice"
     },
     {
-      "at": 14.245,
+      "at": 13.715,
       "id": "hour-hint.ogg",
       "kind": "voice"
     },
     {
-      "at": 18.586,
+      "at": 18.511,
       "id": "call-site-05b38371.ogg",
       "kind": "voice"
     },
     {
-      "at": 30.383,
+      "at": 30.238,
       "id": "puzzle-instruction-03b6eae3.ogg",
       "kind": "voice"
     },
     {
-      "at": 33.815,
+      "at": 33.684,
       "id": "story-grove-bramble-nap.ogg",
       "kind": "voice"
     },
     {
-      "at": 34.345,
+      "at": 34.219,
       "id": "story-grove-bramble-nap-repeat.ogg",
       "kind": "voice"
     },
     {
-      "at": 35.073,
+      "at": 34.944,
       "id": "call-site-05b38371.ogg",
       "kind": "voice"
     },
     {
-      "at": 43.244,
+      "at": 43.13,
       "id": "meadow-arch.ogg",
       "kind": "voice"
     },
     {
-      "at": 54.503,
+      "at": 54.383,
       "id": "story-peaks-arrive.ogg",
       "kind": "voice"
     },
     {
-      "at": 60.561,
+      "at": 60.474,
       "id": "chapter92-peaks-step.ogg",
       "kind": "voice"
     },
     {
-      "at": 60.563,
+      "at": 60.476,
       "id": "praise-47aa2927.ogg",
       "kind": "voice"
     },
     {
-      "at": 60.996,
+      "at": 60.917,
       "id": "station-prompt-d8287fa6.ogg",
       "kind": "voice"
     },
     {
-      "at": 62.035,
+      "at": 61.951,
       "id": "story-peaks-warm-inside.ogg",
       "kind": "voice"
     },
     {
-      "at": 63.42,
+      "at": 63.335,
       "id": "story-peaks-warm-inside-repeat.ogg",
       "kind": "voice"
     },
     {
-      "at": 64.135,
+      "at": 64.049,
       "id": "chapter92-peaks-guide.ogg",
       "kind": "voice"
     },
     {
-      "at": 65.582,
+      "at": 68.261,
       "id": "story-peaks-warm-inside-repeat.ogg",
       "kind": "voice"
     }

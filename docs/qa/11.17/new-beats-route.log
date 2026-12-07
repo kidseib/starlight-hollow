@@ -1,5 +1,5 @@
-data root: C:\Users\error\AppData\Local\Temp\starlight-new-beats-d8f2f2f6
-launched pid 5716
+data root: C:\Users\error\AppData\Local\Temp\starlight-new-beats-0697b029
+launched pid 7116
 exit code: 0
 
 version          : godot-alpha.11.17
@@ -8,9 +8,9 @@ window           : 1920x1010 2
 route            : complete=True checks=32 failures=0 soft_locks=0
 pages            : grove=grove-bramble-nap reloaded=True noReplay=True; peaks=peaks-warm-inside reloaded=True noReplay=True
 input            : turns=79 pitch=3 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
-frames           : 5454 over 68.9 s
-fps mean         : 119.2
-frame ms         : mean 8.39  median 7.58  p95 10.97  p99 13.33  max 150.00
+frames           : 5445 over 68.8 s
+fps mean         : 118.7
+frame ms         : mean 8.43  median 7.62  p95 10.61  p99 12.27  max 150.00
 performance      : pass=False
 
 checks:

@@ -1,15 +1,15 @@
 Starlight Hollow packaged first-five route
-exe: C:\Users\error\Documents\StarlightHollow\godot\build\windows-11.17-final5\StarlightHollow.exe
+exe: C:\Users\error\Documents\StarlightHollow\godot\build\windows-11.17-final6\StarlightHollow.exe
 version: godot-alpha.11.17
 adapter: AMD Radeon Graphics (ATI Technologies Inc.)
 route_complete: True
 checks: 46 failures: 0 soft_locks: 0
-input: turns=81 pitch=19 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
+input: turns=87 pitch=18 look_fallbacks=0 move_fallbacks=0 teleports=0 play_pressed=True
 cold_open_lines: opening-cold-open-ahem,opening-cold-open-sunbeams
 cold_open_cues: snore,leaf
 lesson: meadow-color first=True practice=True replay=True reward_unchanged=True
 save_loaded: True reload_solved: True
-frames: 6622 seconds: 46.895
-fps_mean: 145.028666826985
-frame_ms_mean: 6.89518852981648 median: 6.66666666666667 p95: 10.0 p99: 11.6666666666667 max: 12.606
+frames: 6836 seconds: 48.068
+fps_mean: 145.984508862871
+frame_ms_mean: 6.850041883138 median: 6.66666666666667 p95: 10.0 p99: 11.6666666666667 max: 13.033
 performance_pass: True

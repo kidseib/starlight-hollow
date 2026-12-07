@@ -141,12 +141,8 @@ func _route() -> void:
 	_check(loaded.solved.has(PATTERN_ID), "The disk save keeps the lantern pattern")
 	_check(loaded.gates.has(WELCOME_ID) and loaded.gates.has(WISH_ID) and loaded.gates.has("hollow-bell-amber") and loaded.gates.has("hollow-bell-violet") and loaded.gates.has("hollow-bell-jade"),
 		"The disk save keeps every Hollow gate")
-	# The ending fixture's stars are validated against the full campaign on load;
-	# this route owns the Hollow chapter, so restore those already-earned stars
-	# after the real disk read (the QaNewBeats route does the same for its gates).
-	for id: String in game.catalog.star_order:
-		loaded.stars[id] = true
-	loaded.ended = true
+	# The fully solved campaign fixture lets AdventureSave re-validate all five
+	# stars on its own; the festival must come back from those disk fields alone.
 	_check(loaded.wishing_lights_complete(), "The disk save still completes the festival")
 	game.progress = loaded
 	if is_instance_valid(game.hud):
@@ -199,6 +195,15 @@ func _prepare_route() -> void:
 			game.progress.gates[str(quest.sluice.id)] = true
 		for choice: Dictionary in quest.get("finale", {}).get("choices", []):
 			game.progress.gates[str(choice.id)] = true
+	# A real completed campaign has every pre-Hollow lesson solved. Seed that
+	# before the disk load so AdventureSave's star re-validation keeps the
+	# ending; the Hollow lessons themselves stay unplayed and are earned below.
+	for zone_id: String in game.catalog.zones:
+		if zone_id == "hollow":
+			continue
+		var zone: Dictionary = game.catalog.zones[zone_id]
+		for lesson: Dictionary in zone.stations + zone.puzzles:
+			game.progress.solved[str(lesson.id)] = true
 	game.progress.ended = true
 	game.progress.write()
 	game._refresh_status()
