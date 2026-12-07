@@ -60,9 +60,10 @@ descheduling, not a first-use draw, and the gate is now honest about it.
 
 ## Suite
 
-Pending final run on this tree (`godot/build/qa/alpha11.5-suite3/`). The
-voice-preload smoke remains the version that asserts every manifest id is in
-the boot cache (149 total), not that the cache equals the 118-entry manifest.
+34 scripts, **2,470 PASS lines, no failing script, exit 0**
+(`godot/build/qa/alpha11.5-suite3/`). The voice-preload smoke remains the
+version that asserts every manifest id is in the boot cache (149 total), not
+that the cache equals the 118-entry manifest.
 
 ## Open
 
