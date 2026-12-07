@@ -50,8 +50,9 @@ builder chooses from those fields).
   one Story page.
 - The hero mill wheel and lighthouse were already authored in 11.3. The new
   props are the second authored landmark/character anchor in each zone, not a
-  second replacement of the same hero landmark. They replace the empty
-  bench-side and lighthouse-side placeholder patches.
+  second replacement of the same hero landmark. They occupy reserved empty
+  patches; they are additions, not replacements of the five remaining W-09
+  placeholders, so W-09 stays **5/10**.
 
 Both props are gated on the star already existing at island load. That is the
 same test that the focused smoke uses: star in this load does not build the
@@ -93,12 +94,13 @@ Focused checks:
 
 Full suite: `suite.log` in the evidence folder is **36 scripts, 36 `ok`, `SUITE
 PASSED`, exit 0**; the parse gate is **142 scripts, 3 shaders, 0 broken**. The
-stamped Windows build is `builds/2026-12-07_0700_11.15/`, **195,943,000 bytes**,
+stamped Windows build is `builds/2026-12-07_0737_11.15/`, **196,123,160 bytes**,
 SHA-256
-`7e8572ed66c9c0fdf2f5569f9efc2cadc75c9fb4ab564bd313228f7bc8408e32`,
-version `godot-alpha.11.15`, built 2026-12-07 07:03 UTC. The packaged 1920×1080
-46-check route passed three times. Runs 2 and 3 are clean: **0 frames over 22.2
-ms**, mean **116.5 / 126.1 fps**, p95 **13.33 / 12.12 ms**, worst **17.26 /
-15.34 ms**. Run 1 also passed 46/46 but contains one non-repeating **139.6 ms
-first-control outlier** (2 frames over budget), stored in `route-1.json`. All
-three reports and logs are in `docs/qa/11.15-zone-lift/`.
+`f248b625259acfe0faa64c8b1ddcc2b495ae7fe35cddf1a364840093d17895d9`,
+version `godot-alpha.11.15`, built 2026-12-07 07:37 UTC. The packaged 1920×1080
+46-check route passed twice on this binary, both clean: **0 frames over 22.2
+ms**, mean **132.0 / 131.7 fps**, p95 **11.67 / 11.67 ms**, worst **13.89 /
+14.68 ms**. The earlier pre-audit binary also passed 46/46 three times, but one
+of those runs contains a non-repeating **139.6 ms first-control outlier** (2
+frames over budget), kept as `route-preaudit-1.*`. The final binary did not
+repeat it. All reports and logs are in `docs/qa/11.15-zone-lift/`.

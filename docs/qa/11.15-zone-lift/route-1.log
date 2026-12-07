@@ -1,5 +1,5 @@
-data root: C:\Users\error\AppData\Local\Temp\starlight-first-five-3668170e
-launched pid 22224
+data root: C:\Users\error\AppData\Local\Temp\starlight-first-five-50d63919
+launched pid 10392
 exit code: 0
 
 version          : godot-alpha.11.15
@@ -9,11 +9,11 @@ route            : complete=True checks=46 failures=0 soft_locks=0
 cold open        : lines=opening-cold-open-ahem,opening-cold-open-sunbeams cues=snore,leaf
 lesson           : meadow-color solved=True practice=True replaySolved=True rewardUnchanged=True
 save/reload      : loaded=True reloadSolved=True
-frames           : 6128 over 48.4 s
-fps mean         : 130.8
-frame ms         : mean 7.64  median 7.41  p95 12.12  p99 13.33  max 139.57
-process/physics  : 16.85 / 5.97 ms mean
-draw calls       : mean 217 max 1,191
+frames           : 5910 over 46.0 s
+fps mean         : 132.0
+frame ms         : mean 7.58  median 7.41  p95 11.67  p99 13.33  max 13.89
+process/physics  : 10.01 / 3.44 ms mean
+draw calls       : mean 223 max 1,191
 performance      : pass=True
 
 checks:
@@ -65,19 +65,18 @@ checks:
   PASS  The route reached the lesson with injected mouse and W input, with no fallback path
 
 worst frames:
-    2.158 s   139.57 ms  process 421.64  physics 194.31  draws 346.0  first_control  save: | voice:opening-spark-hint.ogg | caption:Ooh! Something is sparkling in that little tree. Look up!
-    1.732 s   139.50 ms  process  16.56  physics   2.67  draws 360.0  first_control  save:
-    2.162 s    16.67 ms  process 421.64  physics 194.31  draws 360.0  first_control  save: | voice:opening-spark-hint.ogg | caption:Ooh! Something is sparkling in that little tree. Look up!
-   41.457 s    14.88 ms  process 351.79  physics  52.32  draws 1091.0  second_pass_bud  
-   41.472 s    14.87 ms  process 351.79  physics  52.32  draws 1087.0  second_pass_bud  
-   41.500 s    14.77 ms  process 351.79  physics  52.32  draws 1076.0  second_pass_bud  
-   41.515 s    14.64 ms  process 351.79  physics  52.32  draws 1069.0  second_pass_bud  
-   41.639 s    14.58 ms  process 351.79  physics  52.32  draws 1047.0  second_pass_bud  save:
-   41.625 s    14.58 ms  process 351.79  physics  52.32  draws 1048.0  second_pass_bud  save:
-   41.612 s    14.58 ms  process 351.79  physics  52.32  draws 1052.0  second_pass_bud  save:
-   41.598 s    14.58 ms  process 351.79  physics  52.32  draws 1053.0  second_pass_bud  
-   41.585 s    14.58 ms  process 351.79  physics  52.32  draws 1057.0  second_pass_bud  
+   38.676 s    13.89 ms  process  89.30  physics   1.39  draws 1185.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.662 s    13.89 ms  process  89.30  physics   1.39  draws 1188.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.649 s    13.89 ms  process  89.30  physics   1.39  draws 1189.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.636 s    13.89 ms  process  89.30  physics   1.39  draws 1190.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.623 s    13.89 ms  process  89.30  physics   1.39  draws 1191.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   12.803 s    13.88 ms  process  10.72  physics   1.93  draws 255.0  mossy_vines  voice:hour-hint.ogg | caption:A little hourglass! Zap it and the whole island tries a different time | voice:creature-intro-44a7651a.ogg | save:
+   41.484 s    13.77 ms  process  13.81  physics   4.70  draws 531.0  second_pass_bud  
+   41.952 s    13.68 ms  process  15.80  physics   2.20  draws 445.0  second_pass_bud  
+   38.831 s    13.64 ms  process  89.30  physics   1.39  draws 1160.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.845 s    13.64 ms  process  89.30  physics   1.39  draws 1160.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.858 s    13.64 ms  process  89.30  physics   1.39  draws 1156.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
+   38.885 s    13.64 ms  process  89.30  physics   1.39  draws 1152.0  second_pass_bud  save: | caption:Choose a glowing arch. Each one leads somewhere new.
 
 report copied to build/qa/windows/first-five-1920x1080.json
 summary copied to build/qa/windows/first-five-1920x1080.txt
-EXIT=0

@@ -90,6 +90,23 @@ func _run() -> void:
 	var memory := _lesson("cove-memory")
 	_check(memory != null and memory.physical == "" and memory.targets.size() == 4,
 		"The memory station keeps its demonstrated four-picture row")
+	_check(memory != null and str(memory.definition.get("kind", "")) == "memory" and str(memory.definition.get("study", "")) == "memory",
+		"The kept row is still the memory lesson, not a renamed pick")
+	_check(memory != null and memory.definition.get("answers", []) == ["turtle", "fish", "crab"],
+		"The memory row still demonstrates and asks for the same three pictures")
+	if memory != null:
+		var prompt: Array = memory.definition.get("prompt", [])
+		_check(prompt.size() == 2 and FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % str(prompt[0])),
+			"The memory row still has its spoken prompt clip")
+	for zone in ["falls", "cove"]:
+		for table in [IslandKeepsake.LINES, IslandKeepsake.REPEATS]:
+			var line: Array = table[zone]
+			_check(str(line[0]) != "" and FileAccess.file_exists("res://assets/adventure_voice/%s.ogg" % str(line[0])),
+				"The %s return beat has a baked voice clip" % zone)
+	var warm_preview := IslandKeepsake.warm_preview(game)
+	_check(warm_preview.get_child_count() == 2, "Both return props render in the covered first-view warmup")
+	warm_preview.queue_free()
+	await _frames(1)
 	_check(game.island.keepsake != null, "The Cove keepsake appears on the return visit")
 	if game.island.keepsake != null:
 		var cove_keepsake: IslandKeepsake = game.island.keepsake

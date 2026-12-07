@@ -543,7 +543,11 @@ func _add_keepsake() -> void:
 	# makes the character beat spatial and discoverable rather than a line that
 	# plays from an old bench on the far side of the island.
 	if is_instance_valid(inventor):
-		_place_resident_at_keepsake(inventor, keepsake, Vector3(-3.0, 0, 0.6))
+		# Keep Wick behind the right-hand post, clear of the mature tree on the
+		# left and in front of the gantry from the path camera. The old left-hand
+		# spot read as a blue shape behind the trunk; the near-right spot hid the
+		# rocket. From here he faces the prop and the arriving child.
+		_place_resident_at_keepsake(inventor, keepsake, Vector3(3.6, 0, -2.2))
 	if is_instance_valid(beachcomber):
 		_place_resident_at_keepsake(beachcomber, keepsake, Vector3(3.0, 0, 0.8))
 	keepsake.narrated.connect(func(line: Array) -> void: narrated.emit(line))

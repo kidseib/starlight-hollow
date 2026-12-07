@@ -1565,7 +1565,43 @@
       "pool": "words-story",
       "ms": 3975,
       "bytes": 30970
+    },
+    "story-falls-test-flight": {
+      "hash": "fb2bb4dc4a37",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "Wick's fifth test flight clears the mill roof. He calls that mostly down.",
+      "pool": "falls-wick",
+      "ms": 4750,
+      "bytes": 41950
+    },
+    "story-falls-test-flight-repeat": {
+      "hash": "5262255302d5",
+      "voice": "am_puck",
+      "speed": 1,
+      "text": "The rocket is still mostly down. Wick is calling it a landing.",
+      "pool": "falls-wick",
+      "ms": 4100,
+      "bytes": 32920
+    },
+    "story-cove-review-stand": {
+      "hash": "eb92257113bb",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "Admiral Pinch reviews the new stand. Good height. Excellent opinions. Nine out of ten.",
+      "pool": "cove-pinch",
+      "ms": 6850,
+      "bytes": 49386
+    },
+    "story-cove-review-stand-repeat": {
+      "hash": "18a9680f2666",
+      "voice": "bm_george",
+      "speed": 0.98,
+      "text": "The Admiral has reviewed the stand again. The score has not changed.",
+      "pool": "cove-pinch",
+      "ms": 5175,
+      "bytes": 38075
     }
   },
-  "updated": "2026-12-06T07:32:56.424Z"
+  "updated": "2026-12-07T07:25:18.878Z"
 }

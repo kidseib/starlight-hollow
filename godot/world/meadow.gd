@@ -1,5 +1,6 @@
 extends Node3D
 
+const IslandKeepsakeArt := preload("res://world/adventure/island_keepsake.gd")
 const GUIDE: AudioStream = preload("res://assets/adventure_voice/opening-guide-4f1d8a2c.ogg")
 const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
 const GUIDE_CAPTION := "Follow Honey to the three sparkling sunbeams. Listen to each one, then zap or jump to gather it."
@@ -512,6 +513,20 @@ func _warm_hidden_views() -> void:
 	hud.caption.visible = caption_label_was
 	if not caption_was:
 		hud.caption_card.hide()
+	# The two post-star props are not in the Meadow scene. Draw them once here,
+	# far below the island, so a starred return cannot compile 24 or 35 meshes
+	# on the frame the child first sees the new prop.
+	if is_instance_valid(island) and not is_instance_valid(island.keepsake):
+		var preview := IslandKeepsakeArt.warm_preview(self)
+		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+			var at := preview.global_position + Vector3.UP * 1.6
+			warm_camera.global_position = at + Vector3(sin(angle) * 5.4, 1.0, cos(angle) * 5.4)
+			warm_camera.look_at(at, Vector3.UP)
+			warm_camera.current = true
+			for held in 2:
+				await get_tree().process_frame
+		preview.queue_free()
+		await get_tree().process_frame
 	await get_tree().physics_frame
 	warm_camera.current = false
 	warm_camera.queue_free()

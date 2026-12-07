@@ -20,21 +20,21 @@ const TITLES := {
 }
 const LINES := {
 	"falls": [
-		"",
+		"story-falls-test-flight",
 		"Wick's fifth test flight clears the mill roof. He calls that 'mostly down'.",
 	],
 	"cove": [
-		"",
+		"story-cove-review-stand",
 		"Admiral Pinch reviews the new stand. 'Good height. Excellent opinions. Nine out of ten.'",
 	],
 }
 const REPEATS := {
 	"falls": [
-		"",
+		"story-falls-test-flight-repeat",
 		"The rocket is still mostly down. Wick is calling it a landing.",
 	],
 	"cove": [
-		"",
+		"story-cove-review-stand-repeat",
 		"The Admiral has reviewed the stand again. The score has not changed.",
 	],
 }
@@ -42,6 +42,25 @@ const MODELS := {
 	"falls": "res://assets/models/falls-test-flight.glb",
 	"cove": "res://assets/models/cove-review-stand.glb",
 }
+
+
+## Render both return props once under the loading veil. A starred return is the
+## first time either GLB is drawn; without this, its materials and pipelines
+## compile on the first frame the child sees the new prop. The holder sits far
+## below the island, so it is never in a normal camera.
+static func warm_preview(host: Node3D) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "KeepsakeWarmupPreview"
+	holder.position = Vector3(0, -80, 0)
+	host.add_child(holder)
+	for key: String in MODELS:
+		var packed := load(MODELS[key]) as PackedScene
+		if packed == null:
+			continue
+		var model := packed.instantiate() as Node3D
+		if model != null:
+			holder.add_child(model)
+	return holder
 
 var zone := ""
 var page_id := ""

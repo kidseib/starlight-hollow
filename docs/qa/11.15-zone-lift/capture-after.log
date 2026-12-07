@@ -14,10 +14,10 @@ StageDressing: Puzzle4Open replaced 4 plate(s)
 StageDressing: Puzzle5Closed replaced 15 plate(s)
 StageDressing: Puzzle5Open replaced 15 plate(s)
 StageDressing: falls-puzzles replaced 73 plate(s)
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/falls-row.png
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/falls-landmark.png
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/falls-character.png
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/falls-keepsake.png
+CAPTURE: docs/screenshots/11.15-zone-lift/falls-row.png
+CAPTURE: docs/screenshots/11.15-zone-lift/falls-landmark.png
+CAPTURE: docs/screenshots/11.15-zone-lift/falls-character.png
+CAPTURE: docs/screenshots/11.15-zone-lift/falls-keepsake.png
 StageDressing: Puzzle0Closed replaced 18 plate(s)
 StageDressing: Puzzle0Open replaced 18 plate(s)
 StageDressing: Puzzle1Closed replaced 1 plate(s)
@@ -45,8 +45,8 @@ StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
 StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
 StaticGeometryBatch: cove-pebbles 15 meshes -> 3 draw(s)
 StaticGeometryBatch: cove-tide 16 meshes -> 3 draw(s)
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/cove-row.png
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/cove-landmark.png
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/cove-character.png
-CAPTURE: C:/Users/error/Documents/StarlightHollow/godot/build/qa/zone-lift/cove-keepsake.png
+CAPTURE: docs/screenshots/11.15-zone-lift/cove-row.png
+CAPTURE: docs/screenshots/11.15-zone-lift/cove-landmark.png
+CAPTURE: docs/screenshots/11.15-zone-lift/cove-character.png
+CAPTURE: docs/screenshots/11.15-zone-lift/cove-keepsake.png
 Zone lift capture: 0 failure(s)

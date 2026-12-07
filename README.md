@@ -58,16 +58,20 @@ Ten answer-row stations in Tallybrook Falls and Pebblecount Cove now use the
 same physical verbs as the Meadow and Grove: carry a loose stone to its hollow
 or step the numbered pads in order. The teaching content, spoken prompt, sign,
 reward and save id are unchanged. **The total is now 12 quiz-shaped stations
-and 17 physical stations**; the one remaining row in these zones is
-`cove-memory`, because its objective is remembering a demonstrated sequence,
-and carrying stones would remove the demonstration.
+and 17 physical stations**; the one remaining answer-row station in these
+zones is `cove-memory`, because its objective is remembering a demonstrated
+sequence, and carrying stones would remove the demonstration. The three staged
+puzzle rows (`falls-bridge`, `cove-pebbles`, `cove-tide`) are separate puzzle
+apparatus and were not part of this station conversion; they remain open.
 
 Each zone also earns a reason to return after its star. A test-flight gantry
 appears in the Falls and a review booth in the Cove; Wick and Admiral Pinch move
 there for the return visit, and one zap plays their staged character moment and
 earns one Story page. The hero mill wheel and lighthouse were already authored
-in 11.3, so these are the second authored landmark/character anchors, not a
-second replacement of the same landmark.
+in 11.3, so these are second authored landmark/character anchors, not a second
+replacement of the same hero prop. They occupy two reserved empty patches but
+do not count as replacing W-09's five remaining placeholder props; W-09 stays
+at **5/10**.
 
 ### What you'll notice in this build
 
@@ -115,15 +119,16 @@ second replacement of the same landmark.
 
 **Verification for this pass:** the full headless suite is **36 scripts / 36
 PASS / exit 0**; the parse gate is **142 scripts, 3 shaders, 0 broken**. The
-stamped Windows build is `builds/2026-12-07_0700_11.15/` (195,943,000 bytes,
-SHA-256 `7e8572ed…8408e32`, `godot-alpha.11.15`). The packaged 1920×1080
-46-check route passed three times. Runs 2 and 3 are clean across the frame
-budget: **0 frames over 22.2 ms**, mean **116.5 / 126.1 fps**, p95 **13.33 /
-12.12 ms**, worst **17.26 / 15.34 ms**. The first run also passed 46/46 but
-contains one **non-repeating 139.6 ms first-control outlier** (two frames over
-budget); all three runs are stored, not hidden. This
+stamped Windows build is `builds/2026-12-07_0737_11.15/` (196,123,160 bytes,
+SHA-256 `f248b625…7895d9`, `godot-alpha.11.15`). The packaged 1920×1080
+46-check route passed twice on this final binary, both clean across the frame
+budget: **0 frames over 22.2 ms**, mean **132.0 / 131.7 fps**, p95 **11.67 /
+11.67 ms**, worst **13.89 / 14.68 ms**. The pre-audit binary also passed 46/46
+three times, but one of those runs has a non-repeating **139.6 ms first-control
+outlier** (two frames over budget); it is kept as `route-preaudit-1.*`, not
+hidden. The final binary did not repeat it. This
 is automated evidence only: no human, child, controller or touch review. Logs
-and both route JSONs are in `docs/qa/11.15-zone-lift/`.
+and all route JSONs are in `docs/qa/11.15-zone-lift/`.
 
 ## Learning without a quiz show
 

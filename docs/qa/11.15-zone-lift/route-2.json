@@ -1,90 +1,90 @@
 {
   "adapter": "AMD Radeon Graphics",
   "beat_gate_pass": true,
-  "beat_stage_max_ms": 15.9060000000003,
+  "beat_stage_max_ms": 12.2009393939394,
   "caption_events": [
     {
-      "at": 2.29,
+      "at": 2.304,
       "kind": "caption",
       "text": "Ooh! Something is sparkling in that little tree. Look up!"
     },
     {
-      "at": 2.894,
+      "at": 2.9,
       "kind": "caption",
       "text": "The Leafwhisk! Hold zap near leaves and they will swirl right up."
     },
     {
-      "at": 6.069,
+      "at": 6.079,
       "kind": "caption",
       "text": "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch "
     },
     {
-      "at": 8.262,
+      "at": 8.272,
       "kind": "caption",
       "text": "Sunrise. The sun is low and the world is waking up. Turn the shadow to"
     },
     {
-      "at": 9.003,
+      "at": 9.006,
       "kind": "caption",
       "text": "The Starbolt. Zap a sign, a friend or a crystal."
     },
     {
-      "at": 9.64,
+      "at": 9.623,
       "kind": "caption",
-      "text": "The Star Tree is asleep. I checked twice. It snored."
+      "text": "This meadow is suspiciously well organised. Who mowed it?"
     },
     {
-      "at": 12.792,
+      "at": 12.802,
       "kind": "caption",
       "text": "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch "
     },
     {
-      "at": 17.212,
+      "at": 17.232,
       "kind": "caption",
       "text": "The Grove arch is awake! Race you there, explorer!"
     },
     {
-      "at": 20.74,
+      "at": 20.761,
       "kind": "caption",
       "text": "A little hourglass! Zap it and the whole island tries a different time"
     },
     {
-      "at": 25.652,
+      "at": 25.672,
       "kind": "caption",
       "text": "A little spark sneezed itself loose! It zipped up to the Star Tree. I "
     },
     {
-      "at": 30.209,
+      "at": 30.21,
       "kind": "caption",
       "text": "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch "
     },
     {
-      "at": 36.149,
+      "at": 35.66,
       "kind": "caption",
       "text": "You did it!"
     },
     {
-      "at": 36.542,
+      "at": 36.069,
       "kind": "caption",
       "text": "Now carry the blue star to the star hollow!"
     },
     {
-      "at": 38.033,
+      "at": 37.126,
       "kind": "caption",
       "text": "You did it!"
     },
     {
-      "at": 39.49,
+      "at": 38.62,
       "kind": "caption",
       "text": "Choose a glowing arch. Each one leads somewhere new."
     },
     {
-      "at": 41.746,
+      "at": 40.891,
       "kind": "caption",
       "text": "A little hourglass! Zap it and the whole island tries a different time"
     },
     {
-      "at": 46.593,
+      "at": 45.722,
       "kind": "caption",
       "text": "Now carry the blue star to the star hollow!"
     }
@@ -284,229 +284,202 @@
     "opening-cold-open-ahem",
     "opening-cold-open-sunbeams"
   ],
-  "data_root": "C:/Users/error/AppData/Local/Temp/starlight-first-five-9cecfed2/data",
+  "data_root": "C:/Users/error/AppData/Local/Temp/starlight-first-five-579b2eea/data",
   "draw_calls_max": 1191.0,
-  "draw_calls_mean": 228.658770445572,
+  "draw_calls_mean": 218.665536531616,
   "engine": "4.7.2-stable (official)",
   "failures": 0,
-  "fps_mean": 116.513825439595,
-  "frame_ms_max": 17.255,
-  "frame_ms_mean": 8.58267245305095,
-  "frame_ms_median": 7.792,
-  "frame_ms_p95": 13.3333333333333,
-  "frame_ms_p99": 15.2777777777778,
+  "fps_mean": 131.707868331043,
+  "frame_ms_max": 14.68121212121,
+  "frame_ms_mean": 7.59256081410818,
+  "frame_ms_median": 7.552,
+  "frame_ms_p95": 11.6666666666667,
+  "frame_ms_p99": 13.3333333333333,
   "frame_ms_worst": [
     {
-      "at": 41.505,
-      "draws": 757.0,
-      "ms": 17.255,
+      "at": 39.501,
+      "draws": 1011.0,
+      "ms": 14.68121212121,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 41.488,
-      "draws": 763.0,
-      "ms": 17.077,
+      "at": 1.546,
+      "draws": 360.0,
+      "ms": 13.725333333332,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 1.538,
+          "checkpoint": 3,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
-      "stage": "second_pass_bud"
+      "physics_ms": 3.132,
+      "process_ms": 15.159,
+      "stage": "first_control"
     },
     {
-      "at": 41.421,
-      "draws": 767.0,
-      "ms": 16.899,
+      "at": 39.445,
+      "draws": 1013.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 41.404,
-      "draws": 768.0,
-      "ms": 16.743,
+      "at": 39.459,
+      "draws": 1012.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 41.471,
-      "draws": 763.0,
-      "ms": 16.7383333333333,
+      "at": 39.473,
+      "draws": 1012.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 41.522,
-      "draws": 754.0,
-      "ms": 16.712,
+      "at": 39.487,
+      "draws": 1012.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 41.603,
-      "draws": 737.0,
-      "ms": 16.6666666666667,
+      "at": 39.514,
+      "draws": 1008.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 41.619,
-      "draws": 727.0,
-      "ms": 16.6666666666667,
+      "at": 39.529,
+      "draws": 1008.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     },
     {
-      "at": 39.979,
-      "draws": 1076.0,
-      "ms": 16.6666666666667,
-      "near": [],
-      "physics_ms": 1.349,
-      "process_ms": 98.921,
-      "stage": "second_pass_bud"
-    },
-    {
-      "at": 39.964,
-      "draws": 1082.0,
-      "ms": 16.6666666666667,
-      "near": [],
-      "physics_ms": 1.349,
-      "process_ms": 98.921,
-      "stage": "second_pass_bud"
-    },
-    {
-      "at": 39.948,
-      "draws": 1088.0,
-      "ms": 16.6666666666667,
-      "near": [],
-      "physics_ms": 1.349,
-      "process_ms": 98.921,
-      "stage": "second_pass_bud"
-    },
-    {
-      "at": 41.635,
-      "draws": 718.0,
-      "ms": 16.6666666666667,
+      "at": 39.542,
+      "draws": 1006.0,
+      "ms": 13.6363636363636,
       "near": [
         {
-          "at": 41.745,
-          "id": "hour-hint.ogg",
-          "kind": "voice"
-        },
-        {
-          "at": 41.746,
-          "kind": "caption",
-          "text": "A little hourglass! Zap it and the whole island tries a different time"
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
         }
       ],
-      "physics_ms": 4.923,
-      "process_ms": 16.205,
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
+      "stage": "second_pass_bud"
+    },
+    {
+      "at": 39.557,
+      "draws": 1003.0,
+      "ms": 13.6363636363636,
+      "near": [
+        {
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
+      "stage": "second_pass_bud"
+    },
+    {
+      "at": 39.57,
+      "draws": 1003.0,
+      "ms": 13.6363636363636,
+      "near": [
+        {
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
+      "stage": "second_pass_bud"
+    },
+    {
+      "at": 39.583,
+      "draws": 996.0,
+      "ms": 13.6363636363636,
+      "near": [
+        {
+          "at": 39.695,
+          "checkpoint": 12,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 2.25,
+      "process_ms": 13.494,
       "stage": "second_pass_bud"
     }
   ],
-  "frames": 5319,
-  "frames_over_12ms": 389,
-  "frames_over_15ms": 140,
+  "frames": 5899,
+  "frames_over_12ms": 204,
+  "frames_over_15ms": 0,
   "frames_over_budget": 0,
   "lesson_first_solved": true,
   "lesson_id": "meadow-color",
@@ -517,15 +490,15 @@
   "node_count": 2509.0,
   "performance_pass": true,
   "phase": "first-five",
-  "physics_ms_mean": 3.63876687347238,
+  "physics_ms_mean": 3.93837192744528,
   "pitch_injections": 19,
   "play_pressed": true,
   "practice_reward_unchanged": true,
   "practice_solved": true,
   "practice_started": true,
-  "process_ms_mean": 11.1804429404024,
+  "process_ms_mean": 11.0983887099512,
   "reload_solved": true,
-  "reload_transition_ms": 50,
+  "reload_transition_ms": 47,
   "reward_counts": {
     "discoveries_after": 4,
     "discoveries_before": 4,
@@ -539,52 +512,52 @@
   "route_complete": true,
   "save_events": [
     {
-      "at": 1.528,
+      "at": 1.538,
       "checkpoint": 3,
       "kind": "save"
     },
     {
-      "at": 6.069,
+      "at": 6.079,
       "checkpoint": 4,
       "kind": "save"
     },
     {
-      "at": 12.792,
+      "at": 12.802,
       "checkpoint": 5,
       "kind": "save"
     },
     {
-      "at": 15.613,
+      "at": 15.627,
       "checkpoint": 6,
       "kind": "save"
     },
     {
-      "at": 17.212,
+      "at": 17.232,
       "checkpoint": 7,
       "kind": "save"
     },
     {
-      "at": 26.425,
+      "at": 26.432,
       "checkpoint": 8,
       "kind": "save"
     },
     {
-      "at": 36.149,
+      "at": 35.66,
       "checkpoint": 9,
       "kind": "save"
     },
     {
-      "at": 38.187,
+      "at": 37.324,
       "checkpoint": 10,
       "kind": "save"
     },
     {
-      "at": 39.49,
+      "at": 38.62,
       "checkpoint": 11,
       "kind": "save"
     },
     {
-      "at": 40.542,
+      "at": 39.695,
       "checkpoint": 12,
       "kind": "save"
     }
@@ -595,21 +568,21 @@
     "practice_started": true,
     "ring_visited": true
   },
-  "seconds": 46.891,
+  "seconds": 46.028,
   "soft_locks": 0,
   "stage_max_ms": {
-    "first_control": 14.8148148148148,
-    "floating_sunbeam": 12.1310000000003,
-    "golden_bud": 15.9060000000003,
-    "grove_arch": 11.1111111111111,
-    "mossy_vines": 11.774,
-    "physical_carry": 7.983,
-    "physical_lesson": 11.683,
-    "practice_carry": 11.149,
-    "replay_ring": 11.4166666666667,
-    "save_reload": 11.1111111111111,
-    "second_pass_bud": 17.255,
-    "second_pass_ring": 13.884
+    "first_control": 13.725333333332,
+    "floating_sunbeam": 12.325,
+    "golden_bud": 12.2009393939394,
+    "grove_arch": 10.4166666666667,
+    "mossy_vines": 12.71,
+    "physical_carry": 8.09672727272519,
+    "physical_lesson": 10.0321904761905,
+    "practice_carry": 9.45636363636153,
+    "replay_ring": 9.41,
+    "save_reload": 8.33333333333333,
+    "second_pass_bud": 14.68121212121,
+    "second_pass_ring": 10.6060606060606
   },
   "stages": [
     {
@@ -623,7 +596,7 @@
       "stage": "first_control"
     },
     {
-      "at": 1.836,
+      "at": 1.85,
       "checkpoint": 3,
       "stage": "mossy_vines"
     },
@@ -633,84 +606,84 @@
       "stage": "floating_sunbeam"
     },
     {
-      "at": 16.09,
+      "at": 16.097,
       "checkpoint": 6,
       "stage": "golden_bud"
     },
     {
-      "at": 17.538,
+      "at": 17.532,
       "checkpoint": 7,
       "stage": "grove_arch"
     },
     {
-      "at": 24.707,
+      "at": 24.722,
       "checkpoint": 7,
       "stage": "physical_lesson"
     },
     {
-      "at": 34.92,
+      "at": 34.934,
       "checkpoint": 8,
       "stage": "physical_carry"
     },
     {
-      "at": 36.295,
+      "at": 35.833,
       "checkpoint": 9,
       "stage": "replay_ring"
     },
     {
-      "at": 36.858,
+      "at": 36.373,
       "checkpoint": 9,
       "stage": "practice_carry"
     },
     {
-      "at": 38.182,
+      "at": 37.318,
       "checkpoint": 9,
       "stage": "save_reload"
     },
     {
-      "at": 38.278,
+      "at": 37.417,
       "checkpoint": 11,
       "stage": "reload_transition"
     },
     {
-      "at": 39.488,
+      "at": 38.618,
       "checkpoint": 11,
       "stage": "second_pass_bud"
     },
     {
-      "at": 43.407,
+      "at": 42.542,
       "checkpoint": 12,
       "stage": "second_pass_ring"
     },
     {
-      "at": 46.9,
+      "at": 46.036,
       "checkpoint": 12,
       "stage": "route_complete"
     }
   ],
   "teleports": 0,
-  "turn_injections": 81,
+  "turn_injections": 83,
   "vendor": "ATI Technologies Inc.",
   "version": "godot-alpha.11.15",
   "video_memory_bytes": 154345781.0,
   "voice_events": [
     {
-      "at": -3.238,
+      "at": -3.231,
       "id": "opening-intro-751e932a.ogg",
       "kind": "voice"
     },
     {
-      "at": -3.196,
+      "at": -3.153,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": -2.858,
+      "at": -2.852,
       "id": "physical-prompt-meadow-color.ogg",
       "kind": "voice"
     },
     {
-      "at": -2.671,
+      "at": -2.67,
       "id": "puzzle-instruction-5feddfa0.ogg",
       "kind": "voice"
     },
@@ -720,107 +693,107 @@
       "kind": "voice"
     },
     {
-      "at": -1.529,
+      "at": -1.515,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": -1.462,
+      "at": -1.448,
       "id": "call-site-73fe2768.ogg",
       "kind": "voice"
     },
     {
-      "at": 2.289,
+      "at": 2.303,
       "id": "opening-spark-hint.ogg",
       "kind": "voice"
     },
     {
-      "at": 2.892,
+      "at": 2.898,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": 3.749,
+      "at": 3.755,
       "id": "call-site-648cb2db.ogg",
       "kind": "voice"
     },
     {
-      "at": 6.068,
+      "at": 6.078,
       "id": "creature-intro-44a7651a.ogg",
       "kind": "voice"
     },
     {
-      "at": 8.259,
+      "at": 8.269,
       "id": "puzzle-round-5a24fd2e.ogg",
       "kind": "voice"
     },
     {
-      "at": 8.998,
+      "at": 9.002,
       "id": "call-site-73fe2768.ogg",
       "kind": "voice"
     },
     {
-      "at": 9.64,
-      "id": "honey-the-star-tree-is-asleep-i-checke-285e43187dcd.ogg",
+      "at": 9.623,
+      "id": "honey-this-meadow-is-suspiciously-well-6ae6e8411951.ogg",
       "kind": "voice"
     },
     {
-      "at": 12.786,
+      "at": 12.796,
       "id": "creature-intro-44a7651a.ogg",
       "kind": "voice"
     },
     {
-      "at": 17.207,
+      "at": 17.227,
       "id": "opening-grove-c5a4a514.ogg",
       "kind": "voice"
     },
     {
-      "at": 20.739,
+      "at": 20.761,
       "id": "hour-hint.ogg",
       "kind": "voice"
     },
     {
-      "at": 25.651,
+      "at": 25.671,
       "id": "opening-spark-found.ogg",
       "kind": "voice"
     },
     {
-      "at": 30.208,
+      "at": 30.21,
       "id": "creature-intro-44a7651a.ogg",
       "kind": "voice"
     },
     {
-      "at": 36.143,
+      "at": 35.655,
       "id": "praise-47aa2927.ogg",
       "kind": "voice"
     },
     {
-      "at": 36.541,
+      "at": 36.068,
       "id": "physical-prompt-meadow-color.ogg",
       "kind": "voice"
     },
     {
-      "at": 38.033,
+      "at": 37.125,
       "id": "praise-47aa2927.ogg",
       "kind": "voice"
     },
     {
-      "at": 38.278,
+      "at": 37.417,
       "id": "meadow-arch.ogg",
       "kind": "voice"
     },
     {
-      "at": 41.745,
+      "at": 40.891,
       "id": "hour-hint.ogg",
       "kind": "voice"
     },
     {
-      "at": 46.592,
+      "at": 45.721,
       "id": "physical-prompt-meadow-color.ogg",
       "kind": "voice"
     }
   ],
   "window_height": 1010,
   "window_width": 1920,
-  "worst_fps": 57.9542161692263
+  "worst_fps": 68.1142668428106
 }

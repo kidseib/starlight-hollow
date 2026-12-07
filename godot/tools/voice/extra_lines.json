@@ -54,5 +54,9 @@
   { "id": "story-honey-nest", "voice": "af_sky", "speed": 1.05, "pool": "meadow-nest", "text": "That's my nest. I built it out of warm things. Do not make it weird." },
   { "id": "story-wick-bench", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "It works! ... For a given value of works." },
   { "id": "story-page-mossy", "voice": "af_sky", "speed": 1.04, "pool": "words-story", "text": "Ooh, a sleepy ending! The moth gets the pillow. Obviously." },
-  { "id": "story-page-starry", "voice": "af_sky", "speed": 1.04, "pool": "words-story", "text": "A daring ending! The kite gets the moon. Obviously." }
+  { "id": "story-page-starry", "voice": "af_sky", "speed": 1.04, "pool": "words-story", "text": "A daring ending! The kite gets the moon. Obviously." },
+  { "id": "story-falls-test-flight", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "Wick's fifth test flight clears the mill roof. He calls that mostly down." },
+  { "id": "story-falls-test-flight-repeat", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "The rocket is still mostly down. Wick is calling it a landing." },
+  { "id": "story-cove-review-stand", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "Admiral Pinch reviews the new stand. Good height. Excellent opinions. Nine out of ten." },
+  { "id": "story-cove-review-stand-repeat", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "The Admiral has reviewed the stand again. The score has not changed." }
 ]

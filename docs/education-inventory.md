@@ -95,9 +95,9 @@ physical and are not counted against the row budget.
   circuit. The wheel/sluice vocabulary is present in the surrounding zone; the
   lesson itself reuses the shared carry/step bodies rather than adding a fourth
   lesson implementation.
-- Cove: five of six converted — four carry-and-place and one ordered step
-  circuit. `cove-memory` stays a row because its objective is remembering a
-  demonstrated sequence, not decoding a static question.
+- Cove: five of six converted — five carry-and-place. `cove-memory` stays a row
+  because its objective is remembering a demonstrated sequence, not decoding a
+  static question.
 - Every converted station keeps its original id, sign, choices, answer, spoken
   prompt and hint, reward, and completion signal.
 - The budget gate now enforces 12 quiz stations and 17 physical stations.
@@ -107,8 +107,9 @@ test flight (`falls-test-flight`) and the Cove review stand
 the save at island load, moves Wick or Admiral Pinch to the new prop, and pays
 exactly one Story page on the first zap; a repeat zap retells without paying.
 - The hero mill wheel and lighthouse were already authored in 11.3. These are
-the second authored landmark/character anchors in each zone, so the landmark
-count is not inflated by replacing the same hero prop twice.
+second authored landmark/character anchors in each zone. They occupy reserved
+empty patches; they do not replace a sixth or seventh W-09 placeholder, so that
+count stays **5/10**.
 
 ## Next slice
 
