@@ -45,6 +45,7 @@ var jump_hold := false
 var jump_finger := -1
 var whisk_swing := 0.0
 var whisk_particles: CPUParticles3D
+var hit_burst: CPUParticles3D
 var muzzle: Node3D
 var muzzle_glow: MeshInstance3D
 var blaster_home := Vector3(0.42, -0.36, -0.92)
@@ -90,6 +91,7 @@ func _ready() -> void:
 	mote.rings = 3
 	mote.material = Scenery.material(Color("#e9fff6"), 1.5)
 	whisk_particles.mesh = mote
+	_build_hit_burst()
 	whisk_particles.emitting = false
 	whisk.add_child(whisk_particles)
 	whisk_particles.position = Vector3(0, 0, -0.55)
@@ -324,6 +326,49 @@ func _look(amount: Vector2) -> void:
 	# first-person weight cue and it never fights the real aim ray.
 	look_sway.x = clampf(look_sway.x + amount.x, -0.10, 0.10)
 	look_sway.y = clampf(look_sway.y + amount.y, -0.10, 0.10)
+
+
+## One reusable hit sparkle for every ZapTarget. The old per-hit emitter
+## allocated a fresh CPUParticles3D, SphereMesh and StandardMaterial3D on the
+## first successful zap, which compiled a new pipeline on that beat.
+func _build_hit_burst() -> void:
+	hit_burst = CPUParticles3D.new()
+	hit_burst.name = "HitBurst"
+	hit_burst.amount = 14
+	hit_burst.lifetime = 0.55
+	hit_burst.one_shot = true
+	hit_burst.explosiveness = 1.0
+	hit_burst.local_coords = false
+	hit_burst.direction = Vector3.UP
+	hit_burst.spread = 75.0
+	hit_burst.initial_velocity_min = 0.8
+	hit_burst.initial_velocity_max = 2.2
+	hit_burst.gravity = Vector3(0, -2.4, 0)
+	hit_burst.scale_amount_min = 0.3
+	hit_burst.scale_amount_max = 0.75
+	hit_burst.color = Color("#ffe9a8")
+	var spark := SphereMesh.new()
+	spark.radius = 0.045
+	spark.height = 0.09
+	spark.radial_segments = 5
+	spark.rings = 3
+	spark.material = Scenery.material(Color("#fff2b4"), 1.4)
+	hit_burst.mesh = spark
+	add_child(hit_burst)
+	hit_burst.visible = false
+	hit_burst.emitting = false
+	hit_burst.finished.connect(func() -> void: hit_burst.visible = false)
+
+
+func spawn_hit_burst(at: Vector3) -> void:
+	if not is_instance_valid(hit_burst):
+		_build_hit_burst()
+	if not is_instance_valid(hit_burst):
+		return
+	hit_burst.global_position = at
+	hit_burst.visible = true
+	hit_burst.restart()
+	hit_burst.emitting = true
 
 
 func _zap_flash() -> void:

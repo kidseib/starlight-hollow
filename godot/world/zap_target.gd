@@ -24,6 +24,12 @@ func zap() -> void:
 	var explorer := get_tree().get_first_node_in_group("explorer")
 	if explorer != null and explorer.get("reduced_motion") == true:
 		return
+	# Reuse the explorer's prewarmed sparkle. Building a fresh emitter,
+	# mesh and material here made the first successful zap compile a new
+	# pipeline on the beat; the reusable one is warmed under the boot veil.
+	if explorer != null and explorer.has_method("spawn_hit_burst"):
+		explorer.spawn_hit_burst(global_position)
+		return
 	var burst := CPUParticles3D.new()
 	burst.amount = 14
 	burst.lifetime = 0.55

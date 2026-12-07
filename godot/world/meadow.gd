@@ -365,21 +365,55 @@ func _warm_hidden_views() -> void:
 			warm_camera.look_at(target + Vector3.UP * 1.0, Vector3.UP)
 			warm_camera.current = true
 			await get_tree().process_frame
+	# Every Label3D gets its own close view. A 52 px sign or portal title is a
+	# different font-atlas entry from the 16-26 px HUD text, and the cold run
+	# still stalled 123 ms on the first frame that included an arch title (42
+	# draws) even though the arch itself had been drawn from a distance.
+	var label_atlas := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
+	for node: Node in find_children("*", "Label3D", true, false):
+		var label := node as Label3D
+		if label == null or label.text.is_empty():
+			continue
+		# A sign's text changes with the story (and a 64 px atlas is separate
+		# from the 16-26 px HUD one), so rasterize the whole authored alphabet at
+		# this label's own size, not just whichever line is visible at boot.
+		var text_was := label.text
+		label.text = label_atlas
+		var at := label.global_position
+		warm_camera.global_position = at + Vector3(0, -0.35, 3.2)
+		warm_camera.look_at(at, Vector3.UP)
+		warm_camera.current = true
+		await get_tree().process_frame
+		label.text = text_was
 	# The four story beats are seen from close up and at angles the wide ring
 	# does not cover: under the golden bud looking up, in front of the Grove
 	# arch and the lesson board. Render those exact close views while the veil
 	# is still up, so the beat itself only has to draw an already-warm frame.
+	# Lessons also get focused first: their answer tiles and board labels only
+	# appear once focus is enabled at the opening, so a pre-focus view warms
+	# neither their textures nor their layouts.
 	if is_instance_valid(island):
 		for lesson: LessonStation in island.lessons:
+			var was_focused := lesson.focused
+			lesson.set_focus(true)
 			warm_camera.global_position = lesson.global_position + Vector3(0, 1.35, 3.1)
 			warm_camera.look_at(lesson.global_position + Vector3.UP * 1.75, Vector3.UP)
 			warm_camera.current = true
-			await get_tree().process_frame
+			for held in 2:
+				await get_tree().process_frame
+			lesson.set_focus(was_focused)
 		for portal: Node3D in island.portals:
 			warm_camera.global_position = portal.global_position + Vector3(0, 1.6, 3.4)
 			warm_camera.look_at(portal.global_position + Vector3.UP * 2.1, Vector3.UP)
 			warm_camera.current = true
 			await get_tree().process_frame
+			# The title sits at 5.18 m, above the first view's frame.
+			var title: Label3D = portal.get_meta("title_label") if portal.has_meta("title_label") else null
+			if is_instance_valid(title):
+				warm_camera.global_position = title.global_position + Vector3(0, -0.4, 4.0)
+				warm_camera.look_at(title.global_position, Vector3.UP)
+				warm_camera.current = true
+				await get_tree().process_frame
 	if is_instance_valid(opening):
 		var bud: Node3D = opening.beams.get("meadow-sunbeam-root")
 		if is_instance_valid(bud):
@@ -407,6 +441,23 @@ func _warm_hidden_views() -> void:
 					warm_camera.look_at(look, Vector3.UP)
 					warm_camera.current = true
 					await get_tree().process_frame
+	# The route turns while walking, so the exact pose is not the only view that
+	# matters: sweep eye height from the walk-in points the first five minutes
+	# actually use. A cold packaged run still stalled on a 408-draw frame during
+	# the turn toward the golden bud even though the final pose was warm.
+	var path_from := Vector2(5.6, 13.2)
+	var path_to := Vector2(0.0, 8.4)
+	for step in 6:
+		var spot := path_from.lerp(path_to, float(step) / 5.0)
+		var stand := Vector3(spot.x, _ground_at(spot.x, spot.y) + 1.65, spot.y)
+		for yaw_step in 8:
+			var yaw := TAU * yaw_step / 8.0
+			for pitch_level in [-0.15, 0.0, 0.22]:
+				warm_camera.global_position = stand
+				var look := stand + Vector3(sin(yaw) * 6.0, pitch_level * 6.0, cos(yaw) * 6.0)
+				warm_camera.look_at(look, Vector3.UP)
+				warm_camera.current = true
+				await get_tree().process_frame
 	# The first solve also draws the celebration mesh and the first zap draws
 	# the bolt; the opening can finish before either has ever been on screen.
 	# Point the warm camera at the explorer first; a hidden mesh only compiles
@@ -416,6 +467,12 @@ func _warm_hidden_views() -> void:
 	warm_camera.current = true
 	await get_tree().process_frame
 	await warm_effects(explorer)
+	if is_instance_valid(explorer):
+		explorer.spawn_hit_burst(explorer.global_position + Vector3.UP * 1.2)
+		await get_tree().physics_frame
+		if is_instance_valid(explorer.hit_burst):
+			explorer.hit_burst.emitting = false
+			explorer.hit_burst.visible = false
 	await get_tree().physics_frame
 	if is_instance_valid(celebration):
 		celebration.emitting = false
@@ -427,6 +484,14 @@ func _warm_hidden_views() -> void:
 	var caption_time_was: float = hud.caption_time
 	var warm_text := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
 	hud.say(warm_text.repeat(2), 1.0)
+	# Also draw the exact beat strings: the first in-game caption and the first
+	# contextual prompt are laid out at full width, not as a repeated sample.
+	var prompt_was: String = hud.prompt_text
+	hud.set_prompt("Look up • zap the golden bud")
+	hud.say("One sunbeam! Mossy Puff sneezed it out. Two more to find!", 2.0)
+	hud.queue_redraw()
+	await get_tree().process_frame
+	hud.set_prompt(prompt_was)
 	# The task card, goal and prompt are drawn with draw_string at sizes 16, 17,
 	# 19 and 20, not with the 22/26 caption labels. A new glyph there (the `•`
 	# in "Look up • zap the golden bud", the `✓` solve badge) rasterized its
@@ -512,6 +577,8 @@ func _begin_play() -> void:
 		await _warm_hidden_views()
 		warmup_done = true
 		warmup_running = false
+	if "--qa-hide-hud" in OS.get_cmdline_args():
+		hud.visible = false
 	explorer.set_active(true)
 	hud.hide_menu()
 	voice.stream_paused = false

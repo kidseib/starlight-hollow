@@ -55,6 +55,7 @@ var look_fallbacks := 0
 var move_fallbacks := 0
 var teleports := 0
 var play_pressed := false
+var spike_captured := false
 
 
 func _ready() -> void:
@@ -116,6 +117,9 @@ func _run() -> void:
 	sampling = true
 	if "--qa-bud-look" in OS.get_cmdline_args():
 		await _bud_look_probe()
+		return
+	if "--qa-bud-approach" in OS.get_cmdline_args():
+		await _bud_approach_probe()
 		return
 	await _route()
 	sampling = false
@@ -355,7 +359,19 @@ func _route_save_reload() -> void:
 	# shows up in the stored buckets instead of being assumed gone.
 	sampling = true
 	_stage("second_pass_bud")
-	second_bud_visited = await _walk_to(_ground_at(0.0, 4.0) + Vector3(0, 0, 5.4), 2.2, 45.0)
+	# Return to the bud from a second approach angle: the first look is from the
+	# south, this one from the southeast diagonal, and it deliberately takes the
+	# up-look again so a view-dependent first-draw cost cannot hide behind the
+	# first angle's warm. If the diagonal is blocked, fall back to the south point
+	# rather than turning a route convenience into a false failure.
+	second_bud_visited = await _walk_to(_ground_at(3.8, 7.8), 2.2, 45.0)
+	if not second_bud_visited:
+		second_bud_visited = await _walk_to(_ground_at(0.0, 4.0) + Vector3(0, 0, 5.4), 2.2, 45.0)
+	var second_bud: Node3D = game.opening.beams.get("meadow-sunbeam-root")
+	if second_bud_visited and is_instance_valid(second_bud):
+		await _turn_to(second_bud.global_position, 0.08)
+		await _pitch_to(second_bud.global_position)
+		await _frames(3)
 	_stage("second_pass_ring")
 	second_ring_visited = reloaded_lesson != null and await _walk_to(
 		reloaded_lesson.to_global(Vector3(2.4, 0.35, 3.6)), 1.6, 35.0)
@@ -525,6 +541,50 @@ func _bud_look_probe() -> void:
 	get_tree().quit(0)
 
 
+## Walk the real route segment from the floating trail to the golden bud with
+## sampling on, then take the up-look. This reproduces the approach/turn view
+## that the static pose probe missed and costs roughly twenty seconds.
+func _bud_approach_probe() -> void:
+	var bud: Node3D = game.opening.beams.get("meadow-sunbeam-root")
+	if not is_instance_valid(bud):
+		print("BUD_APPROACH: missing bud")
+		get_tree().quit(1)
+		return
+	explorer.global_position = _ground_at(5.6, 13.2) + Vector3(0, 0.05, 0)
+	await _frames(3)
+	frames.clear()
+	frame_at.clear()
+	frame_process.clear()
+	frame_physics.clear()
+	frame_draws.clear()
+	sample_started_ms = Time.get_ticks_msec()
+	sampling = true
+	await _turn_to(bud.global_position, 0.08)
+	var arrived: bool = await _walk_to(_ground_at(0.0, 4.0) + Vector3(0, 0, 5.0), 1.6, 40.0)
+	await _turn_to(bud.global_position, 0.05)
+	await _pitch_to(bud.global_position)
+	await _seconds(1.5)
+	sampling = false
+	var sorted := frames.duplicate()
+	sorted.sort()
+	var max_ms: float = sorted[sorted.size() - 1] * 1000.0 if not sorted.is_empty() else 0.0
+	var worst: Array[Dictionary] = []
+	for i in frames.size():
+		worst.append({"at": frame_at[i], "ms": frames[i] * 1000.0, "draws": frame_draws[i], "process_ms": frame_process[i], "physics_ms": frame_physics[i]})
+	worst.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.ms) > float(b.ms))
+	var over := 0
+	for value in frames:
+		if value * 1000.0 > 22.2:
+			over += 1
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var file := FileAccess.open(out_dir.path_join("bud_approach.json"), FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify({"arrived": arrived, "frames": frames.size(), "max_ms": max_ms, "over_budget": over, "worst": worst.slice(0, 12)}))
+		file.close()
+	print("BUD_APPROACH: frames=%d max=%.2f over=%d draws=%.0f arrived=%s" % [frames.size(), max_ms, over, frame_draws.max() if not frame_draws.is_empty() else 0.0, str(arrived)])
+	get_tree().quit(0)
+
+
 func _answer_index(lesson: LessonStation) -> int:
 	for answer: String in lesson.definition.answers:
 		for i in lesson.choices.size():
@@ -606,6 +666,9 @@ func _process(delta: float) -> void:
 	frame_process.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 	frame_physics.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	frame_draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	if not spike_captured and delta * 1000.0 > 22.2:
+		spike_captured = true
+		_capture_spike(elapsed)
 	# Narration playback is logged by the same NarrationLog the developer console
 	# reads, so a slow frame can be tied to a line without adding a new signal.
 	while narration_seen < NarrationLog.events.size():
@@ -629,6 +692,41 @@ func _process(delta: float) -> void:
 		_check(false, "The packaged route exceeded its %.0f s budget" % route_budget)
 		sampling = false
 		_finish()
+
+
+## Save the first over-budget frame's view so the owning content can be named
+## rather than guessed. The readback happens after the frame is drawn.
+func _capture_spike(elapsed: float) -> void:
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image == null:
+		return
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	image.save_png(out_dir.path_join("spike_frame.png"))
+	var center_hit := ""
+	var origin := explorer.camera.global_position
+	var endpoint := origin - explorer.camera.global_transform.basis.z * 80.0
+	var query := PhysicsRayQueryParameters3D.create(origin, endpoint, 1)
+	var hit := explorer.get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		var collider: Node = hit.get("collider")
+		if collider != null:
+			center_hit = str(collider.get_path())
+	var details := {
+		"at": elapsed,
+		"stage": _stage_at(elapsed),
+		"player": [explorer.global_position.x, explorer.global_position.y, explorer.global_position.z],
+		"camera_rotation": [explorer.camera.rotation.x, explorer.camera.rotation.y, explorer.camera.rotation.z],
+		"prompt": game.hud.prompt_text,
+		"goal": game.hud.adventure_goal,
+		"center_hit": center_hit,
+		"draws": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+	}
+	var file := FileAccess.open(out_dir.path_join("spike_frame.json"), FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(details, "  "))
+		file.close()
+	print("SPIKE_FRAME: %s" % JSON.stringify(details))
 
 
 func _finish() -> void:
