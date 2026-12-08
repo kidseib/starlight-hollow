@@ -51,6 +51,26 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.22 — the draw-attribution hunt is retired with numbers
+
+The 12.6 s veil has now been attacked twice by scheduling and once by resource
+count. This pass spent its boxed hour trying to attribute it to a draw group and
+found the measurement floor is higher than the signal: five clean cold runs on
+effectively identical configuration measured **5,439 / 12,594 / 12,597 / 12,731 /
+13,432 ms**, and hiding the two largest groups made runs *slower* (16,550 and
+17,418 ms). A factor-of-3.2 spread cannot resolve any group effect.
+
+One of those runs also had **zero frames over budget** and a 14.68 ms worst
+frame, with no `golden_bud` spike. That stall is real and still red — it appears
+in most runs at 137–148 ms — but it is not deterministic per launch, and a green
+run must not be read as a fix.
+
+**What you'll notice in this build:** nothing in play. It answers a measurement
+question and retires a line of work: the cold start still puts a child behind a
+near-black screen (`screenshots/veil.png`) for several seconds to seventeen
+seconds, and the next attempt has to change how much the frame draws, not what
+is drawn.
+
 ## Build 11.23 — the Meadow's props are shared; the wait is still long and now says so
 
 A headless inventory found the Meadow owning **1,722 mesh instances and 1,589

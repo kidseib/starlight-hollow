@@ -45,6 +45,7 @@ var sky_writer: SkyWriter
 var world: MeadowWorld
 var cinematic: IntroCinematic
 ## Child-facing handoff costs, read by the first-five probe and gated there.
+var qa_hide := ""
 var play_started_ms := 0
 var time_to_control_ms := 0
 ## -1 means the warm never ran. A zero here would let a skipped warm pass the
@@ -127,6 +128,8 @@ func _ready() -> void:
 	for arg in launched_args:
 		if arg.begins_with("--data-root="):
 			StoragePaths.configure_test_root(arg.get_slice("=", 1))
+		elif arg.begins_with("--qa-hide="):
+			qa_hide = arg.get_slice("=", 1)
 	profile = StoragePaths.profile_for_run()
 	if save_base.is_empty():
 		save_base = StoragePaths.save_base(profile)
@@ -330,6 +333,40 @@ func _ready() -> void:
 		var campaign = preload("res://world/qa_full_campaign.gd").new()
 		campaign.name = "QaFullCampaign"
 		add_child(campaign)
+	_apply_qa_hide()
+
+
+## `--qa-hide=primitives,props,labels,emitters,sprites,hud` hides a draw group
+## before the warm, so one group's cost can be measured by comparing cold runs
+## with and without it. It is a measurement switch only: nothing in play sets it.
+func _apply_qa_hide() -> void:
+	if qa_hide.is_empty():
+		return
+	var groups := qa_hide.split(",")
+	var hidden := 0
+	for node: Node in find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or item.mesh == null:
+			continue
+		var is_primitive := item.mesh is BoxMesh or item.mesh is SphereMesh or item.mesh is CylinderMesh or item.mesh is TorusMesh or item.mesh is PrismMesh or item.mesh is PlaneMesh or item.mesh is QuadMesh
+		if (is_primitive and "primitives" in groups) or (not is_primitive and "props" in groups):
+			item.visible = false
+			hidden += 1
+	if "labels" in groups:
+		for node: Node in find_children("*", "Label3D", true, false):
+			(node as Label3D).visible = false
+			hidden += 1
+	if "emitters" in groups:
+		for node: Node in find_children("*", "CPUParticles3D", true, false):
+			(node as CPUParticles3D).visible = false
+			hidden += 1
+	if "sprites" in groups:
+		for node: Node in find_children("*", "Sprite3D", true, false):
+			(node as Sprite3D).visible = false
+			hidden += 1
+	if "hud" in groups and is_instance_valid(hud):
+		hud.visible = false
+		print("QA_HIDE groups=%s nodes=%d" % [qa_hide, hidden])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -372,6 +409,18 @@ func _enter() -> void:
 		# pre-control beat so a test can prove the same content fired.
 		_play_cold_open_headless()
 	_begin_play()
+
+
+## Captures the frame the child is looking at, for the evidence folder. Only
+## runs when QA_SHOT_DIR is set; never in a player's game.
+func _qa_shot(name: String) -> void:
+	var dir := OS.get_environment("QA_SHOT_DIR")
+	if dir.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image != null:
+		image.save_png(dir.path_join(name))
 
 
 ## Section stopwatch. Until 11.22b the whole warmup was one opaque 14-16 s
@@ -419,6 +468,7 @@ func _warm_hidden_views() -> void:
 	# synthesis below, so the warmup held the cinematic's last frame on screen for
 	# its whole duration: the exact freeze the veil exists to prevent.
 	await get_tree().process_frame
+	_qa_shot("veil.png")
 
 	# `wishing-lights` is the zone the reveal switches to: a 19.2 s procedural
 	# theme and a 7 s ambience, both synthesized sample by sample on first use
@@ -729,6 +779,7 @@ func _begin_play() -> void:
 	if "--qa-hide-hud" in OS.get_cmdline_args():
 		hud.visible = false
 	explorer.set_active(true)
+	_qa_shot("control.png")
 	if play_started_ms > 0:
 		time_to_control_ms = Time.get_ticks_msec() - play_started_ms
 	print("PERF control total=%d veil=%d started=%d" % [time_to_control_ms, warmup_ms, play_started_ms])
