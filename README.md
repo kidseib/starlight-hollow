@@ -632,6 +632,24 @@ re-measured cleanly (86.5 s, 13 interactions, 9.0/min, 14.22 ms payoff frame),
 but the probe's walk back failed, so chapter 2 is built and voiced and **not yet
 measured end to end**.
 
+## Build 11.41 (the Meadow's way out) — a light you can walk toward
+
+Walking out of the Meadow now has a destination you can see. A nine-and-a-half
+metre brass beacon with a breathing amber orb stands on the Letterleaf Grove
+arch, on screen from the spawn gate at `(313, 236)` in 1280×720. Eighteen worn
+path discs and one-sided edge stones run the 54.9 m from the gate to that arch,
+readable from the camera a child actually has. The highest ground in the middle
+of the walk is the crest: crossing it opens the lens from 70° to 76° for a
+moment, once per visit, and does nothing under reduced motion.
+
+The route probe measures **18/18 path samples with a clear sightline** to the
+beacon at eye height, the vista firing at **76.0°**, and a real-input walk from
+spawn to arch in **16.9 s**: **10 checks, 0 failures**
+(`godot/build/qa/12.17-route/`). Stills at spawn, mid-route and crest. The only
+shared code is `player/explorer.gd`, whose new lens offset stays at zero unless
+a vista asks for it, so chapter 1's 86.5 s / 13 / 9.0 / 14.22 ms and chapter 2's
+recorded numbers are untouched. **Automated evidence only.**
+
 ## Build 11.22 (chapter 2 measured) — a second ask, on the record
 
 Chapter 2 has its own numbers instead of a failed route. From a cold boot on the

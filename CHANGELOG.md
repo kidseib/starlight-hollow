@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The Meadow now tells you where to go.** A tall brass beacon with a breathing amber light stands on the Grove arch and is visible from the spawn gate, a worn path of flat stones runs from the gate straight to it, and the ground rises in the middle of the walk so the view opens up as you crest it. The path reads from a child's eye height; you can see the light the whole way. Chapter 1 and chapter 2 are unchanged.
+
 - **Chapter 2 is no longer a second zap.** The little return lantern now breathes as you approach, wants a *held* hand rather than a tap, brightens while you hold it, and then sends its flame across eighty metres to wake the first sleeper where it lands. Chapter 1 is untouched.
 
 - **11.22 retires the draw-attribution hunt.** Cold runs span a 12,594–17,418 ms veil (1.38×), and the two runs with a group hidden printed no confirmation the switch applied, so no group was attributed; the line of attack is retired rather than given another cut. A run with a warm AMD driver cache measured 5,439 ms and a 14.68 ms, zero-over-budget frame with no `golden_bud` spike — not a cold start, but the first lever to move both numbers, so the next pass controls that cache deliberately. Added `--qa-hide=<group>` and `QA_SHOT_DIR` for re-runnable measurement, plus the missing veil/control stills (`screenshots/veil.png`, `control.png`). The chapter 2 want-chain was not attempted: a spoken ask needs baked clips this machine cannot record; its scope is in the note. Gate unchanged and red (2,500 / 22,000). Automated evidence only.

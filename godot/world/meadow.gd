@@ -256,6 +256,7 @@ func _ready() -> void:
 	for exit: Dictionary in catalog.zones["meadow"].portals:
 		if exit.to == "grove":
 			_add_grove_trail(AdventureContent.vec(exit.at))
+			_add_route_lure(AdventureContent.vec(exit.at))
 			break
 	market = MoonMarket.new()
 	market.setup(catalog, progress)
@@ -2065,6 +2066,19 @@ func _style_star_tree() -> void:
 		var piece := find_child(name, true, false) as MeshInstance3D
 		if piece:
 			piece.visible = false
+
+
+## The Meadow's one "go somewhere" prop: a worn path, edge stones, a tall
+## breathing beacon at the Grove arch, and a crest that opens the camera once.
+## Built for every child, not only after the gate: the walk out of the Meadow is
+## the first place the game asks them to choose a direction.
+func _add_route_lure(portal: Vector3) -> void:
+	var here := AdventureContent.vec(catalog.zones["meadow"].spawn)
+	var lure := MeadowRouteLure.new()
+	lure.name = "MeadowRouteLure"
+	lure.setup(self, portal + Vector3.UP * 0.1, Vector3(here.x, _ground_at(here.x, here.z), here.z))
+	add_child(lure)
+	meadow_extras.append(lure)
 
 
 func _add_grove_trail(portal: Vector3) -> void:

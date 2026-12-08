@@ -54,6 +54,13 @@ var blaster_rest_yaw := -0.279
 var look_sway := Vector2.ZERO
 var fov_kick := 0.0
 var fun_kick := 0.0
+## A slow widening the world can ask for at a vista, on top of the walk and fun
+## kicks. It lives here because this is the only place that writes `camera.fov`;
+## anything else that tweened the camera directly would be overwritten each frame.
+var vista_kick := 0.0
+var vista_target := 0.0
+var vista_hold := 0.0
+var vista_rate := 5.0
 var camera_lead_yaw := 0.0
 var wall_cooldown := 0.0
 var gliding := false
@@ -331,11 +338,19 @@ func _physics_process(delta: float) -> void:
 	var step_bob := 0.0 if reduced_motion else sin(head_bob) * 0.006 * stride
 	blaster.position = blaster_home + Vector3(-look_sway.x * 0.09, -look_sway.y * 0.07 + breathe + step_bob, recoil * (0.0 if reduced_motion else 0.13))
 	blaster.rotation = Vector3(-look_sway.y * 0.26, blaster_rest_yaw + look_sway.x * 0.34, look_sway.x * 0.46)
+	# The vista lens is driven here, not by a tween: this loop writes camera.fov
+	# every frame, so anything else animating it would be overwritten.
+	if vista_target != 0.0 or vista_kick != 0.0:
+		vista_kick = move_toward(vista_kick, vista_target, delta * vista_rate)
+		if is_equal_approx(vista_kick, vista_target) and vista_target != 0.0:
+			vista_hold = maxf(0.0, vista_hold - delta)
+			if vista_hold <= 0.0:
+				vista_target = 0.0
 	fov_kick = move_toward(fov_kick, 0.0, delta * 6.0)
 	fun_kick = move_toward(fun_kick, 0.0, delta * 7.0)
 	camera_lead_yaw = move_toward(camera_lead_yaw, 0.0, delta * 2.8)
 	camera.rotation.y = camera_lead_yaw
-	camera.fov = 70.0 + fov_kick - fun_kick * 1.6
+	camera.fov = 70.0 + fov_kick + vista_kick - fun_kick * 1.6
 	var strafe := velocity.dot(basis.x)
 	camera.rotation.z = lerp_angle(camera.rotation.z, -strafe * 0.0045, 1.0 - exp(-delta * 7.0))
 	if is_instance_valid(muzzle_glow):
@@ -510,6 +525,16 @@ func _zap_flash() -> void:
 
 func zap_held() -> bool:
 	return active and (zap_finger >= 0 or (not touch_mode and Input.is_action_pressed("zap")))
+
+
+## Opens the view for a moment (the Meadow crest). Reduced motion skips it. The
+## offset eases back to zero, so a child who looks around keeps a normal lens.
+func open_vista(amount := 6.0, seconds := 1.2, hold := 12.0) -> void:
+	if reduced_motion:
+		return
+	vista_target = amount
+	vista_hold = hold
+	vista_rate = amount / maxf(seconds, 0.05)
 
 
 func _switch_tool() -> void:
