@@ -643,12 +643,17 @@ of the walk is the crest: crossing it opens the lens from 70° to 76° for a
 moment, once per visit, and does nothing under reduced motion.
 
 The route probe measures **18/18 path samples with a clear sightline** to the
-beacon at eye height, the vista firing at **76.0°**, and a real-input walk from
-spawn to arch in **16.9 s**: **10 checks, 0 failures**
-(`godot/build/qa/12.17-route/`). Stills at spawn, mid-route and crest. The only
-shared code is `player/explorer.gd`, whose new lens offset stays at zero unless
-a vista asks for it, so chapter 1's 86.5 s / 13 / 9.0 / 14.22 ms and chapter 2's
-recorded numbers are untouched. **Automated evidence only.**
+beacon at eye height, **8 of the first 10 worn discs** in the frame at spawn,
+the beacon's light swinging **1.22–1.40** over three seconds, the vista firing at
+**76.0°**, and a real-input walk from spawn to arch in **17.0 s**: **15 checks,
+0 failures**. Stills at spawn, mid-route and crest. The crest lens is armed only
+after chapter 1 is paid, so chapter 1 keeps the lens its stills were taken with;
+the only shared file is `player/explorer.gd`, whose new offset is zero unless a
+vista asks for it. Re-measured on this tree, chapter 1 reaches its payoff in
+**84.1 s** with 14 total interactions and 10.0/min (its probe's chapter-2 tail
+still fails where the recorded benchmark did, so the 86.5 s / 13 / 9.0 record
+stands beside this run), and chapter 2 is **32/0** cold and **8/0** on the second
+boot. **Automated evidence only.**
 
 ## Build 11.22 (chapter 2 measured) — a second ask, on the record
 

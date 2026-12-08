@@ -22,7 +22,13 @@ Meadow gate, and the walk from there to Letterleaf Grove.
 - **One beat on the rise.** The highest ground in the middle of the walk (35–78 %
   of the line) is the crest. Crossing it opens the lens from 70° to 76° over
   1.2 s, holds it for 12 s and eases back at the same rate. It fires once per
-  visit. Under reduced motion the lens never moves.
+  visit, and only after chapter 1 is paid: chapter 1's own walk can pass near
+  this rise, and its lens has to stay the lens its stills were taken with. Under
+  reduced motion the lens never moves.
+- **The walk is 54.9 m, about 17 s at the game's speed.** The request's 60–90 s
+  window is not a walk length here: the Meadow's first minute is the arrival,
+  chapter 2's ask at 11.9 s, the hold and flame, and then this walk. The route
+  was not padded with a switchback to reach a stopwatch figure.
 
 ## Why the lens lives in the Explorer now
 
@@ -44,11 +50,13 @@ Probe `godot/tools/qa/qa_meadow_route.gd`, run on the Windows runner:
 | Sightline from the path at eye height | **18 / 18** samples clear to the beacon orb |
 | Crest | highest ground between 35 % and 78 % of the line, `(-12,-2,7)` |
 | Crest lens | **76.0°** measured (70° base + 6°), vista fired |
-| Walk on real input | spawn → arch in **16.9 s** (the run moves at the game's own speed) |
-| Checks | **10 checks, 0 failures**, 57 s |
+| Walk on real input | spawn → arch in **17.0 s** (the run moves at the game's own speed) |
+| Worn discs in the frame at spawn | **8 of the first 10**, at eye height |
+| Beacon breathing | light energy swings **1.22–1.40**, sampled over three seconds |
+| Checks | **15 checks, 0 failures**, 58 s (the run seeds `star-lantern-lit`, the state the crest beat is for) |
 | Stills | `meadow-route-01-spawn.png`, `-02-mid.png`, `-03-crest.png` |
 
-Evidence directory: `godot/build/qa/12.17-route/`.
+Evidence directory: `godot/build/qa/12.27-route/`.
 
 The stills are the argument. At spawn the gate frames the meadow and the beacon
 stands above the treeline at the far edge, with the worn discs leading out of
@@ -64,8 +72,19 @@ ground does.
 - The Meadow's canopy still overhangs the first two strides of the path; the
   sightline check says the beacon is visible from every sample at eye height,
   but the spawn still shows a green canopy edge at the top of frame.
-- Chapter 1's and chapter 2's recorded numbers are unchanged: the only shared
-  file is `player/explorer.gd`, and the new offset is zero unless a vista asks
-  for it.
+- Chapter 1 was not edited and no chapter-1 file is in the diff. Re-measured on
+  this tree, `qa_opening_loop.gd` reaches the payoff in **84.1 s** with **14**
+  total interactions and **10.0/min**, 0 forced control. That is not a
+  like-for-like count: the 14th interaction is collected in the probe's
+  chapter-2 tail, and that tail fails in this run exactly as it failed in the
+  recorded benchmark (`103`), so the earlier 86.5 s / 13 / 9.0 record is kept
+  and this run is reported beside it. The probe is red in that tail, not green.
+- Chapter 2's outcome is unchanged: cold **32/0**, ask 11.9 s, hint 19.5 s,
+  payoff 22.4 s, 4 interactions, 10.7/min, payoff frame 18.60 ms with 0 over of
+  272, and the second boot **8/0** with `paid=true asked=false target=true
+  sky_awake=true`. Its returning-child line measured **0.0 / 7.1 / 14.7 /
+  17.7 s** this time against the recorded 0.0 / 7.1 / 16.5 / 19.5 s; the ask,
+  the order and the flags are unchanged, and the earlier figure stays in the
+  record rather than being overwritten.
 - This is automated evidence from stills and probe numbers. No child, no human
   playtest, no controller or touch pass.

@@ -2076,7 +2076,7 @@ func _add_route_lure(portal: Vector3) -> void:
 	var here := AdventureContent.vec(catalog.zones["meadow"].spawn)
 	var lure := MeadowRouteLure.new()
 	lure.name = "MeadowRouteLure"
-	lure.setup(self, portal + Vector3.UP * 0.1, Vector3(here.x, _ground_at(here.x, here.z), here.z))
+	lure.setup(self, portal, Vector3(here.x, _ground_at(here.x, here.z), here.z))
 	add_child(lure)
 	meadow_extras.append(lure)
 

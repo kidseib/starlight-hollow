@@ -3,9 +3,9 @@ extends Node3D
 
 ## The Meadow's "go somewhere" prop.
 ##
-## A child standing at spawn had no reason to walk: the Grove arch was thirty
-## metres away, behind grass, at the same brightness as everything else. This
-## node builds three cheap, readable things along the real route:
+## A child standing at spawn had no reason to walk: the Grove arch was a field
+## away, behind grass, at the same brightness as everything else. This node
+## builds three cheap, readable things along the real route:
 ##
 ##   1. a worn path — flat pale discs where feet would wear the grass, spaced so
 ##      each one is in view before the next one is reached, at child eye height;
@@ -14,14 +14,13 @@ extends Node3D
 ##   3. a tall beacon at the arch itself, a warm light on a pole that breathes
 ##      slowly, high enough to be seen over the treeline from spawn.
 ##
-## And one beat: crossing the crest widens the camera a little for a second, so
-## the meadow opens as the arch comes clear. It fires once per visit, is skipped
-## under reduced motion, and never moves the camera's direction.
+## And one beat: crossing the crest widens the camera a little for twelve
+## seconds, so the meadow opens as the arch comes clear. It fires once per visit,
+## only after chapter 1 is paid, is skipped under reduced motion, and never moves
+## the camera's direction.
 ##
 ## Everything is built at boot, so the first draw of the beacon and the path is
 ## inside the veil. No save keys, no new input, no new systems.
-
-signal vista
 
 const PATH_RADIUS := 0.95
 const PATH_STEP := 3.2
@@ -29,6 +28,7 @@ const BEACON_HEIGHT := 9.5
 const VISTA_RADIUS := 7.0
 const VISTA_FOV := 76.0
 const VISTA_TIME := 1.2
+const VISTA_HOLD := 12.0
 
 var game
 var arch := Vector3.ZERO
@@ -159,14 +159,31 @@ func _process(delta: float) -> void:
 	var gap := Vector2(game.explorer.global_position.x - crest.x, game.explorer.global_position.z - crest.z).length()
 	if gap > VISTA_RADIUS:
 		return
+	# Chapter 1's own walk can pass near this rise. Until the Star Lantern is lit
+	# the lens is left exactly as chapter 1 left it, so its stills and timings
+	# stay comparable.
+	if not bool(game.progress.story.get("star-lantern-lit", false)):
+		return
 	vista_done = true
 	if game.explorer.get("reduced_motion") != true and game.explorer.has_method("open_vista"):
-		game.explorer.open_vista(VISTA_FOV - 70.0, VISTA_TIME, 12.0)
-	vista.emit()
+		game.explorer.open_vista(VISTA_FOV - 70.0, VISTA_TIME, VISTA_HOLD)
 
 
 func vista_loaded() -> bool:
 	return vista_done
+
+
+## Public surface the probe measures; the internals stay free to change.
+func path() -> Array[Vector3]:
+	return path_points
+
+
+func crest_point() -> Vector3:
+	return crest
+
+
+func beacon_energy() -> float:
+	return beacon_light.light_energy if is_instance_valid(beacon_light) else 0.0
 
 
 func beacon_point() -> Vector3:
