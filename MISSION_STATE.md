@@ -635,3 +635,13 @@ At every checkpoint, rewrite the status block at the top and the verification
 ledger, then adjust §6 and §8. Keep it honest and short enough to read in a
 minute. Do not turn it into a duplicate of `HANDOFF.md`: this file says where the
 mission is and what happens next; `HANDOFF.md` says what the last session left.
+
+## Correction — 11.22, later the same day
+
+The previous paragraph's "chapter 2 not attempted because clips cannot be
+recorded" is wrong: the Kokoro bake pipeline runs on this machine, and chapter
+2's three lines (`meadow-return-ask`, `meadow-return-hint`, `meadow-return-lit`)
+are baked and committed. The chain is built; its end-to-end route still fails on
+the walk back. Cache matrix for the same pass: cold 10,426/11,589 ms with a
+137–141 ms spike, warm 5,200/5,214 ms without it; the lever is Godot's
+`shader_cache`, not the AMD driver cache.

@@ -614,3 +614,20 @@ published and verifies the hashes.
 
 Three.js (MIT) and Fredoka (SIL Open Font License) are used under their
 licenses; their texts ship with the Windows app.
+
+## Build 11.22 (later same day) — the wait is the shader cache; the Meadow gets a second ask
+
+Cold/warm matrix on the packaged EXE: **cold 10,426 and 11,589 ms with a
+137–141 ms spike; warm 5,200 and 5,214 ms with none.** The AMD pipeline cache
+could not be cleared at all (the driver holds its files), so the lever is Godot's
+own `shader_cache`: the 10–12 s is the price of building it, and a second launch
+only looks fast because the first one paid. A first double-click cannot inherit
+that cache — it is per GPU and driver and lives outside the app — so the next
+attempt has to cut the number of distinct shader variants built during the veil.
+
+Chapter 2 is in the Meadow: a small dark lantern by the spawn path, Honey's baked
+ask, a hint at eleven seconds that names the button instead of repeating the ask,
+and a payoff that lights the first sleeping return lantern in the sky. Chapter 1
+re-measured cleanly (86.5 s, 13 interactions, 9.0/min, 14.22 ms payoff frame),
+but the probe's walk back failed, so chapter 2 is built and voiced and **not yet
+measured end to end**.
