@@ -51,6 +51,30 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.22b — the wait before play is shorter, and now it is gated
+
+11.22 measured the cost nobody had measured: after the storybook cinematic the
+child sat behind a near-black veil for **14.6 s**, and pressing Play reached
+control at **36.7 s**. This pass cuts that to a **12.6 s** veil and **34.8 s** to
+control, and makes both a failing check in the packaged probe.
+
+What went: the 56-frame golden-bud orbit and pitch sweep (11.22 proved warming
+that view does not move the stall it was written for), the crown and Star-Tree
+warm frames, the particle-burst warm, and half the pose ring and path sweep.
+Vsync is off for the covered warm and restored before control.
+
+What was tried and rejected with numbers: warming into a 160×90 offscreen
+viewport that shares the world measured **22.4 s**, worse than 14.6, because the
+extra pass re-renders the whole scene and particle pipelines doubled. Cutting 206
+awaited frames bought about 1 s: the cost is **per first draw**, not per frame.
+The remaining 12.6 s is the Meadow's own GPU first-draw work; the lever is fewer,
+merged meshes rather than scheduling. A warm shader cache already gives 9.6 s on
+the second launch.
+
+The probe now measures `warmup_ms` and `time_to_control_ms`, prints
+`PERF control`, and gates them at **13,000 ms** and **35,000 ms** ceilings, with
+the check folded into `performance_pass`.
+
 ## Build 11.22 — the lantern's payoff is fixed; the golden-bud frame is still red
 
 11.22 closes the two source gaps from the opening audit and fixes the lit

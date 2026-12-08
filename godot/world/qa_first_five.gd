@@ -1,5 +1,11 @@
 class_name QaFirstFive
 extends Node
+
+## Ceilings, not targets. The veil should be 2.5 s and press-to-control 20 s;
+## these are the numbers a run is allowed to reach before it fails. 11.22
+## measured 14,563 ms of veil and 36,675 ms to control with no gate at all.
+const WARMUP_BUDGET_MS := 13000
+const CONTROL_BUDGET_MS := 35000
 ## Packaged first-five-minutes route. Unlike the editor captures under
 ## `tools/qa/`, this file is inside the export filter, so an exported EXE can
 ## run the real title, cold open, walking, zapping, the Meadow color lesson,
@@ -884,9 +890,15 @@ func _finish() -> void:
 			beat_frames.append(frames[i])
 			if ms > 22.2:
 				beat_over_budget += 1
+	# Per-beat maxima as a map, which is what the field name has always promised.
+	# It shipped as a single float, so a reader looking up `mossy_vines` in it
+	# found nothing and could not see where a spike landed.
+	var beat_stage_max := {}
 	var beat_max := 0.0
 	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring", "second_pass_bud", "mossy_vines"]:
-		beat_max = maxf(beat_max, float(stage_max.get(beat, 0.0)))
+		var beat_ms := float(stage_max.get(beat, 0.0))
+		beat_stage_max[beat] = beat_ms
+		beat_max = maxf(beat_max, beat_ms)
 	beat_frames.sort()
 	var beat_p95 := _pick(beat_frames, 0.95) * 1000.0 if not beat_frames.is_empty() else 0.0
 	# Owner rule: a single one-off hitch is tolerable, a repeatable one is not.
@@ -895,7 +907,15 @@ func _finish() -> void:
 	# beats as well: two or more at the same beats is a cadence, not a one-off.
 	var beat_gate_pass := beat_p95 <= 22.2 and beat_over_budget <= 1
 	var over_budget_limit := maxi(3, int(ceil(frames.size() * 0.001)))
-	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= over_budget_limit and beat_gate_pass
+	# The handoff used to be gated by nobody: a 14.6 s near-black veil measured
+	# in 11.22 never failed a run. These are ceilings, not targets: the veil
+	# should be 2.5 s and the whole press-to-control handoff 20 s, but a run that
+	# grows past the ceiling fails instead of passing silently.
+	var warmup_ms: int = int(game.warmup_ms) if is_instance_valid(game) else -1
+	var control_ms: int = int(game.time_to_control_ms) if is_instance_valid(game) else -1
+	var handoff_pass := warmup_ms >= 0 and warmup_ms <= WARMUP_BUDGET_MS and control_ms >= 0 and control_ms <= CONTROL_BUDGET_MS
+	_check(handoff_pass, "Handoff: veil %d ms (ceiling %d), press to control %d ms (ceiling %d)" % [warmup_ms, WARMUP_BUDGET_MS, control_ms, CONTROL_BUDGET_MS])
+	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= over_budget_limit and beat_gate_pass and handoff_pass
 	var report := {
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"engine": Engine.get_version_info().string,
@@ -949,7 +969,13 @@ func _finish() -> void:
 		"frames_over_15ms": over_15,
 		"frames_over_12ms": over_12,
 		"stage_max_ms": stage_max,
-		"beat_stage_max_ms": beat_max,
+		"beat_stage_max_ms": beat_stage_max,
+		"beat_max_ms": beat_max,
+		"warmup_ms": warmup_ms,
+		"time_to_control_ms": control_ms,
+		"warmup_budget_ms": WARMUP_BUDGET_MS,
+		"control_budget_ms": CONTROL_BUDGET_MS,
+		"handoff_pass": handoff_pass,
 		"beat_p95_ms": beat_p95,
 		"beat_frames_over_budget": beat_over_budget,
 		"beat_repeat_spikes": beat_over_budget > 1,

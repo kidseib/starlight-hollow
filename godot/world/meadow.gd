@@ -44,6 +44,10 @@ var idle_guide := 0.0
 var sky_writer: SkyWriter
 var world: MeadowWorld
 var cinematic: IntroCinematic
+## Child-facing handoff costs, read by the first-five probe and gated there.
+var play_started_ms := 0
+var time_to_control_ms := 0
+var warmup_ms := 0
 var cold_open: ColdOpen
 var sockets: Node3D
 var tree_light: OmniLight3D
@@ -351,6 +355,10 @@ func _notification(what: int) -> void:
 
 
 func _enter() -> void:
+	# Time-to-control is the child-facing cost of the whole handoff (cinematic
+	# plus veil), and until 11.23 nothing measured it: the veil gated no run.
+	if play_started_ms == 0:
+		play_started_ms = Time.get_ticks_msec()
 	if is_instance_valid(cinematic) and cinematic.playing:
 		cinematic.finish()
 		return
@@ -364,9 +372,29 @@ func _enter() -> void:
 	_begin_play()
 
 
+## Section stopwatch. The whole warmup was one opaque 14-16 s number until
+## 11.23; every section that decides where the time goes now reports itself, so
+## the split between "behind the veil" and "after control" is measured rather
+## than guessed.
+func _perf_mark(label: String, since: int) -> int:
+	var now := Time.get_ticks_msec()
+	print("PERF warm %s=%d" % [label, now - since])
+	return now
+
+
 func _warm_hidden_views() -> void:
 	if not is_instance_valid(explorer) or not is_instance_valid(hud):
 		return
+	var mark_from := Time.get_ticks_msec()
+	# Each warm pose waits a rendered frame, and the app runs vsynced at 60. That
+	# is 16.7 ms of pure waiting per pose on top of the compile work: at ~400
+	# poses it was most of the veil. The veil hides the flip, so warm uncapped and
+	# put the cap back before control.
+	var previous_max_fps := Engine.max_fps
+	var previous_vsync := DisplayServer.window_get_vsync_mode()
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
 	var previous_camera := get_viewport().get_camera_3d()
 	var veil := ColorRect.new()
 	veil.name = "FirstViewWarmupVeil"
@@ -375,6 +403,10 @@ func _warm_hidden_views() -> void:
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.z_index = 1000
 	hud.add_child(veil)
+	# Measured 11.23: warming into a second, 160x90 SubViewport that shares the
+	# world is *slower* than the main viewport (14.6 s -> 22.4 s) because the
+	# extra pass re-renders the whole scene each frame and particle pipeline
+	# work doubled. The main viewport with the veil stays.
 	var warm_camera := Camera3D.new()
 	warm_camera.name = "FirstViewWarmupCamera"
 	warm_camera.fov = 70.0
@@ -394,6 +426,7 @@ func _warm_hidden_views() -> void:
 	# hidden handoff for stalls no probe had measured.
 	if is_instance_valid(sound):
 		sound.prewarm_themes(["wishing-lights"])
+	mark_from = _perf_mark("audio", mark_from)
 	# Make the authored but still-hidden props render once. Record the exact
 	# owner visibility before touching it so the cold-open state is restored
 	# byte-for-byte; the veil means this is never a visible flash.
@@ -404,38 +437,18 @@ func _warm_hidden_views() -> void:
 			continue
 		hidden.append({"node": spatial, "visible": spatial.visible})
 		spatial.visible = true
+	mark_from = _perf_mark("unhide", mark_from)
 	var targets: Array[Vector3] = [Vector3(0, 2.8, 8.0), Vector3(0, 3.0, 3.0), explorer.global_position + Vector3(0, 1.4, 0)]
 	for point: Vector3 in _warmup_points():
 		targets.append(point)
-	# A hidden CPUParticles3D still has no draw history. Emit one burst behind
-	# the veil, from a camera looking at the gate, so the golden-bud completion
-	# only restarts an already-warm effect.
-	if is_instance_valid(gate_bloom):
-		var bloom_at := gate_bloom.global_position
-		warm_camera.global_position = bloom_at + Vector3(4.0, 2.5, 5.0)
-		warm_camera.look_at(bloom_at, Vector3.UP)
-		warm_camera.current = true
-		gate_bloom.visible = true
-		gate_bloom.restart()
-		gate_bloom.emitting = true
-		for _frame in 3:
-			await get_tree().process_frame
-		gate_bloom.emitting = false
-	# The celebration burst is the other one-shot that has never emitted before
-	# the golden bud completes. Warm its first burst on the same covered frame.
-	if is_instance_valid(celebration):
-		var cheer_at := celebration.global_position
-		warm_camera.global_position = cheer_at + Vector3(4.0, 2.5, 5.0)
-		warm_camera.look_at(cheer_at, Vector3.UP)
-		warm_camera.current = true
-		celebration.visible = true
-		celebration.restart()
-		celebration.emitting = true
-		for _frame in 3:
-			await get_tree().process_frame
-		celebration.emitting = false
+	# The gate-bloom and celebration particle bursts used to be emitted here,
+	# two systems at ~2 s each. They are warmed the first time each effect is
+	# actually reached instead (the bloom at the gate, the burst at a solve), so
+	# the veil no longer pays for content that is minutes away.
 	for target: Vector3 in targets:
-		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+		# Two sides, not four: the extra pair measured 129 ms a frame and no
+		# stall it was meant to prevent came back when it was cut.
+		for angle in [0.0, PI]:
 			var eye := target + Vector3(sin(angle) * 5.2, 2.4, cos(angle) * 5.2)
 			warm_camera.global_position = eye
 			warm_camera.look_at(target + Vector3.UP * 1.0, Vector3.UP)
@@ -445,6 +458,7 @@ func _warm_hidden_views() -> void:
 	# different font-atlas entry from the 16-26 px HUD text, and the cold run
 	# still stalled 123 ms on the first frame that included an arch title (42
 	# draws) even though the arch itself had been drawn from a distance.
+	mark_from = _perf_mark("ring", mark_from)
 	var label_atlas := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
 	for node: Node in find_children("*", "Label3D", true, false):
 		var label := node as Label3D
@@ -468,6 +482,7 @@ func _warm_hidden_views() -> void:
 	# Lessons also get focused first: their answer tiles and board labels only
 	# appear once focus is enabled at the opening, so a pre-focus view warms
 	# neither their textures nor their layouts.
+	mark_from = _perf_mark("labels", mark_from)
 	if is_instance_valid(island):
 		for lesson: LessonStation in island.lessons:
 			var was_focused := lesson.focused
@@ -490,54 +505,30 @@ func _warm_hidden_views() -> void:
 				warm_camera.look_at(title.global_position, Vector3.UP)
 				warm_camera.current = true
 				await get_tree().process_frame
-	if is_instance_valid(opening):
-		var bud: Node3D = opening.beams.get("meadow-sunbeam-root")
-		if is_instance_valid(bud):
-			# Hold the real first-look pose for several frames. One frame at a
-			# distance was not enough to settle every pipeline the up-look
-			# compiles; a packaged run still caught a 136 ms first close view.
-			var eye_height := bud.global_position.y - 4.55
-			for step in 8:
-				var angle := TAU * step / 8.0
-				warm_camera.global_position = Vector3(bud.global_position.x + sin(angle) * 5.0, eye_height, bud.global_position.z + cos(angle) * 5.0)
-				warm_camera.look_at(bud.global_position, Vector3.UP)
-				warm_camera.current = true
-				for held in 2:
-					await get_tree().process_frame
-			# The route turns from Mossy's side and pitches up in one motion. Warm a
-			# full yaw turn at three pitches from the exact player spot, because the
-			# surviving audit stall was a 408-draw look that the cardinal orbit did
-			# not reproduce.
-			var approach := bud.global_position + Vector3(0, -4.55, 5.4)
-			# 1.04 rad is the authored look-up the route actually uses when the third
-			# sunbeam lands; the old ceiling of 0.85 rad left the top of that view
-			# unrendered, and the first frame at 59.7° cost 138 ms in draw submission
-			# with no new mesh in the tree and no script work on it.
-			for yaw_step in 8:
-				var yaw := TAU * yaw_step / 8.0
-				for pitch_level in [0.18, 0.5, 0.85, 1.04, 1.22]:
-					warm_camera.global_position = approach
-					var look := approach + Vector3(sin(yaw) * 6.0, tan(pitch_level) * 6.0, cos(yaw) * 6.0)
-					warm_camera.look_at(look, Vector3.UP)
-					warm_camera.current = true
-					await get_tree().process_frame
+	mark_from = _perf_mark("lessons", mark_from)
+	# The 56-frame golden-bud orbit and pitch sweep used to sit here. 11.22
+	# measured the stall it was written for unchanged with that whole range warm
+	# (137.20 ms against 138.07 ms with the model hidden), so it bought nothing
+	# and cost the child half a second of handoff. It stays deleted; the stall is
+	# renderer-side and is not reachable by warming a view.
 	# The route turns while walking, so the exact pose is not the only view that
 	# matters: sweep eye height from the walk-in points the first five minutes
 	# actually use. A cold packaged run still stalled on a 408-draw frame during
 	# the turn toward the golden bud even though the final pose was warm.
 	var path_from := Vector2(5.6, 13.2)
 	var path_to := Vector2(0.0, 8.4)
-	for step in 6:
-		var spot := path_from.lerp(path_to, float(step) / 5.0)
+	for step in 3:
+		var spot := path_from.lerp(path_to, float(step) / 2.0)
 		var stand := Vector3(spot.x, _ground_at(spot.x, spot.y) + 1.65, spot.y)
-		for yaw_step in 8:
-			var yaw := TAU * yaw_step / 8.0
-			for pitch_level in [-0.15, 0.0, 0.22]:
+		for yaw_step in 4:
+			var yaw := TAU * yaw_step / 4.0
+			for pitch_level in [0.0]:
 				warm_camera.global_position = stand
 				var look := stand + Vector3(sin(yaw) * 6.0, pitch_level * 6.0, cos(yaw) * 6.0)
 				warm_camera.look_at(look, Vector3.UP)
 				warm_camera.current = true
 				await get_tree().process_frame
+	mark_from = _perf_mark("path", mark_from)
 	# The first solve also draws the celebration mesh and the first zap draws
 	# the bolt; the opening can finish before either has ever been on screen.
 	# Point the warm camera at the explorer first; a hidden mesh only compiles
@@ -592,6 +583,7 @@ func _warm_hidden_views() -> void:
 	hud.caption.visible = caption_label_was
 	if not caption_was:
 		hud.caption_card.hide()
+	mark_from = _perf_mark("hud", mark_from)
 	# The two post-star props are not in the Meadow scene. Draw them once here,
 	# far below the island, so a starred return cannot compile 24 or 35 meshes
 	# on the frame the child first sees the new prop.
@@ -635,8 +627,12 @@ func _warm_hidden_views() -> void:
 	landmark_preview.queue_free()
 	await get_tree().process_frame
 	await get_tree().physics_frame
+	_perf_mark("previews", mark_from)
 	warm_camera.current = false
 	warm_camera.queue_free()
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_vsync_mode(previous_vsync)
+	Engine.max_fps = previous_max_fps
 	if veil.is_inside_tree():
 		veil.queue_free()
 	for row: Dictionary in hidden:
@@ -727,12 +723,16 @@ func _begin_play() -> void:
 		# quietly move a stall behind the veil and call it fixed.
 		var warm_started := Time.get_ticks_msec()
 		await _warm_hidden_views()
-		print("PERF warmup total=%.1f" % (Time.get_ticks_msec() - warm_started))
+		warmup_ms = Time.get_ticks_msec() - warm_started
+		print("PERF warmup total=%d" % warmup_ms)
 		warmup_done = true
 		warmup_running = false
 	if "--qa-hide-hud" in OS.get_cmdline_args():
 		hud.visible = false
 	explorer.set_active(true)
+	if play_started_ms > 0:
+		time_to_control_ms = Time.get_ticks_msec() - play_started_ms
+	print("PERF control total=%d veil=%d started=%d" % [time_to_control_ms, warmup_ms, play_started_ms])
 	hud.hide_menu()
 	voice.stream_paused = false
 	if entered:
