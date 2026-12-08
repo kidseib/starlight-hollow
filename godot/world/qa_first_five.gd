@@ -29,6 +29,7 @@ var frame_at: Array[float] = []
 var frame_process: Array[float] = []
 var frame_physics: Array[float] = []
 var frame_draws: Array[float] = []
+var frame_setup: Array[float] = []
 var stages: Array[Dictionary] = []
 var events: Array[Dictionary] = []
 var checks := 0
@@ -64,6 +65,12 @@ var teleports := 0
 var play_pressed := false
 var spike_captured := false
 var capture_spikes := true
+## The visible-mesh set as it stood when the current stage began. A spike is
+## always a first draw, so the honest question at the stall is "what was not on
+## screen a second ago", not "what does the frame contain".
+var stage_meshes := {}
+var stage_materials := {}
+var png_task := -1
 
 
 func _ready() -> void:
@@ -674,6 +681,32 @@ func _stage(name: String) -> void:
 	if route_started_ms > 0:
 		at = (Time.get_ticks_msec() - sample_started_ms) / 1000.0 if sampling else (Time.get_ticks_msec() - route_started_ms) / 1000.0
 	stages.append({"stage": name, "at": at, "checkpoint": int(game.progress.checkpoint) if is_instance_valid(game) else 0})
+	if sampling:
+		_seed_stage_meshes()
+
+
+func _seed_stage_meshes() -> void:
+	stage_meshes.clear()
+	stage_materials.clear()
+	if not is_instance_valid(game):
+		return
+	# Frustum-aware on purpose: a stall is almost always the first frame that
+	# *rasterizes* a mesh, and the tallest props sit above the frame while
+	# `is_visible_in_tree()` is already true. Comparing in-tree visibility alone
+	# reported zero new geometry on a 135 ms first-look frame.
+	var seed_camera: Camera3D = explorer.camera if is_instance_valid(explorer) else null
+	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh == null or not mesh.is_visible_in_tree():
+			continue
+		if seed_camera != null and not seed_camera.is_position_in_frustum(mesh.global_position):
+			continue
+		stage_meshes[mesh.get_instance_id()] = true
+		var material: Material = mesh.material_override
+		if material == null and mesh.mesh != null and mesh.mesh.get_surface_count() > 0:
+			material = mesh.get_active_material(0)
+		if material != null:
+			stage_materials[material.get_instance_id()] = true
 
 
 func _process(delta: float) -> void:
@@ -685,6 +718,7 @@ func _process(delta: float) -> void:
 	frame_process.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 	frame_physics.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	frame_draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	frame_setup.append(RenderingServer.get_frame_setup_time_cpu())
 	if capture_spikes and not spike_captured and delta * 1000.0 > 22.2:
 		spike_captured = true
 		_capture_spike(elapsed)
@@ -721,7 +755,14 @@ func _capture_spike(elapsed: float) -> void:
 	if image == null:
 		return
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	image.save_png(out_dir.path_join("spike_frame.png"))
+	# Saving a 1280x720 PNG on the main thread cost a 365 ms process sample on
+	# the frame after the spike, which made the report look like a second stall.
+	# The image is RefCounted; save it on a worker and keep the measured frame
+	# counters untouched.
+	var png_path := out_dir.path_join("spike_frame.png")
+	# Keep the task id so `_finish` can join it. A worker still writing the PNG
+	# when the process quits crashed the packaged run on exit (exit 139).
+	png_task = WorkerThreadPool.add_task(func() -> void: image.save_png(png_path))
 	var center_hit := ""
 	var origin := explorer.camera.global_position
 	var endpoint := origin - explorer.camera.global_transform.basis.z * 80.0
@@ -734,7 +775,10 @@ func _capture_spike(elapsed: float) -> void:
 	var details := {
 		"at": elapsed,
 		"stage": _stage_at(elapsed),
-		"setup_cpu_ms": RenderingServer.get_frame_setup_time_cpu() * 1000.0,
+		"frame_ms": frames[-1] * 1000.0 if not frames.is_empty() else 0.0,
+		"process_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+		"physics_ms": Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+		"setup_cpu_ms": RenderingServer.get_frame_setup_time_cpu(),
 		"player": [explorer.global_position.x, explorer.global_position.y, explorer.global_position.z],
 		"camera_rotation": [explorer.camera.rotation.x, explorer.camera.rotation.y, explorer.camera.rotation.z],
 		"prompt": game.hud.prompt_text,
@@ -747,6 +791,31 @@ func _capture_spike(elapsed: float) -> void:
 		file.store_string(JSON.stringify(details, "  "))
 		file.close()
 	print("SPIKE_FRAME: %s" % JSON.stringify(details))
+	_report_fresh_geometry()
+
+
+## Name the meshes and materials that were not on screen when this stage began.
+## Without this the spike can only be attributed by guessing, which is how 11.22
+## spent two passes on the wrong object.
+func _report_fresh_geometry() -> void:
+	var fresh_meshes: Array[String] = []
+	var fresh_materials: Array[String] = []
+	var probe_camera: Camera3D = explorer.camera if is_instance_valid(explorer) else null
+	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh == null or not mesh.is_visible_in_tree():
+			continue
+		if probe_camera != null and not probe_camera.is_position_in_frustum(mesh.global_position):
+			continue
+		if not stage_meshes.has(mesh.get_instance_id()):
+			fresh_meshes.append(str(mesh.get_path()))
+		var material: Material = mesh.material_override
+		if material == null and mesh.mesh != null and mesh.mesh.get_surface_count() > 0:
+			material = mesh.get_active_material(0)
+		if material != null and not stage_materials.has(material.get_instance_id()):
+			fresh_materials.append(str(mesh.get_path()))
+	print("SPIKE_NEW_MESHES count=%d %s" % [fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 14))])
+	print("SPIKE_NEW_MATERIALS count=%d %s" % [fresh_materials.size(), ", ".join(fresh_materials.slice(0, 14))])
 
 
 func _finish() -> void:
@@ -754,6 +823,9 @@ func _finish() -> void:
 		return
 	finished = true
 	sampling = false
+	if png_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(png_task)
+		png_task = -1
 	if focus_window:
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, false)
 	var sorted := frames.duplicate()
@@ -769,6 +841,7 @@ func _finish() -> void:
 			"ms": frames[i] * 1000.0,
 			"process_ms": frame_process[i],
 			"physics_ms": frame_physics[i],
+			"setup_cpu_ms": frame_setup[i],
 			"draws": frame_draws[i],
 			"stage": _stage_at(frame_at[i]),
 			"near": _events_near(frame_at[i]),

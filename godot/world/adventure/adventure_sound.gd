@@ -10,6 +10,9 @@ var steps: AudioStreamPlayer
 var trail_chimes: AudioStreamPlayer
 var clips := {}
 var themes := {}
+## Zone ambience is a 7 s procedural loop too. It was rebuilt on every zone
+## change, which put 87 ms of synthesis on the lantern's reveal frame.
+var ambients := {}
 var step_time := 0.0
 var step_alt := false
 var step_zone := "grass"
@@ -149,6 +152,21 @@ func _theme_stream(id: String) -> AudioStreamWAV:
 	return stream
 
 
+## A zone theme is 19.2 s of 22 kHz audio synthesized sample by sample in
+## GDScript. Building it inside `set_zone` put 584 ms of work on the exact frame
+## the Starlight Lantern lit (measured 11.22: `PERF payoff audio=583.8`). The
+## opening's own zones are synthesized while the first-view veil still covers
+## the screen; later zones still synthesize on the travel that reaches them.
+func prewarm_themes(ids: Array) -> void:
+	for id: String in ids:
+		if not themes.has(id):
+			_theme_stream(id)
+		# The zone change also swaps its ambience; warming only the music left
+		# 87 ms of the payoff on the reveal frame (`PERF payoff audio=87.3`).
+		if not ambients.has(id):
+			_ambient_stream(id)
+
+
 func _set_theme(id: String) -> void:
 	zone = id
 	step_zone = "stone" if id in ["peaks", "falls"] else ("sand" if id == "cove" else ("cave" if id == "hollow" else "grass"))
@@ -217,6 +235,8 @@ func effect(key: String) -> void:
 
 
 func _ambient_stream(id: String) -> AudioStreamWAV:
+	if ambients.has(id):
+		return ambients[id]
 	var count := roundi(7.0 * RATE)
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
@@ -258,6 +278,7 @@ func _ambient_stream(id: String) -> AudioStreamWAV:
 	stream.data = bytes
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	stream.loop_end = count
+	ambients[id] = stream
 	return stream
 
 

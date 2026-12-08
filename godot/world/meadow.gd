@@ -139,6 +139,10 @@ func _ready() -> void:
 	add_child(world)
 	meadow_extras.append(world)
 	_build_celebration()
+	# The gate bloom is a first-use particle burst. Building it on opening
+	# completion put its mesh/material/pipeline setup on the golden-bud frame;
+	# build it at boot so the covered warmup owns that first draw instead.
+	_build_gate_bloom()
 	if is_instance_valid(mossy):
 		mossy.scale = Vector3(1.65, 1.65, 1.65)
 		mossy.position.y = world.height_at(mossy.position.x, mossy.position.z) + 0.86
@@ -378,6 +382,12 @@ func _warm_hidden_views() -> void:
 	warm_camera.far = explorer.camera.far
 	add_child(warm_camera)
 
+	# The three zone themes the opening path hears are 19.2 s procedural loops,
+	# each synthesized in GDScript on first use, and each zone ambience is a 7 s
+	# loop built the same way. Synthesizing them here keeps 584 ms of music and
+	# 87 ms of ambience off the lantern's reveal frame.
+	if is_instance_valid(sound):
+		sound.prewarm_themes(["grove", "words", "wishing-lights"])
 	# Make the authored but still-hidden props render once. Record the exact
 	# owner visibility before touching it so the cold-open state is restored
 	# byte-for-byte; the veil means this is never a visible flash.
@@ -391,6 +401,33 @@ func _warm_hidden_views() -> void:
 	var targets: Array[Vector3] = [Vector3(0, 2.8, 8.0), Vector3(0, 3.0, 3.0), explorer.global_position + Vector3(0, 1.4, 0)]
 	for point: Vector3 in _warmup_points():
 		targets.append(point)
+	# A hidden CPUParticles3D still has no draw history. Emit one burst behind
+	# the veil, from a camera looking at the gate, so the golden-bud completion
+	# only restarts an already-warm effect.
+	if is_instance_valid(gate_bloom):
+		var bloom_at := gate_bloom.global_position
+		warm_camera.global_position = bloom_at + Vector3(4.0, 2.5, 5.0)
+		warm_camera.look_at(bloom_at, Vector3.UP)
+		warm_camera.current = true
+		gate_bloom.visible = true
+		gate_bloom.restart()
+		gate_bloom.emitting = true
+		for _frame in 3:
+			await get_tree().process_frame
+		gate_bloom.emitting = false
+	# The celebration burst is the other one-shot that has never emitted before
+	# the golden bud completes. Warm its first burst on the same covered frame.
+	if is_instance_valid(celebration):
+		var cheer_at := celebration.global_position
+		warm_camera.global_position = cheer_at + Vector3(4.0, 2.5, 5.0)
+		warm_camera.look_at(cheer_at, Vector3.UP)
+		warm_camera.current = true
+		celebration.visible = true
+		celebration.restart()
+		celebration.emitting = true
+		for _frame in 3:
+			await get_tree().process_frame
+		celebration.emitting = false
 	for target: Vector3 in targets:
 		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
 			var eye := target + Vector3(sin(angle) * 5.2, 2.4, cos(angle) * 5.2)
@@ -466,14 +503,76 @@ func _warm_hidden_views() -> void:
 			# surviving audit stall was a 408-draw look that the cardinal orbit did
 			# not reproduce.
 			var approach := bud.global_position + Vector3(0, -4.55, 5.4)
+			# 1.04 rad is the authored look-up the route actually uses when the third
+			# sunbeam lands; the old ceiling of 0.85 rad left the top of that view
+			# unrendered, and the first frame at 59.7° cost 138 ms in draw submission
+			# with no new mesh in the tree and no script work on it.
 			for yaw_step in 8:
 				var yaw := TAU * yaw_step / 8.0
-				for pitch_level in [0.18, 0.5, 0.85]:
+				for pitch_level in [0.18, 0.5, 0.85, 1.04, 1.22]:
 					warm_camera.global_position = approach
 					var look := approach + Vector3(sin(yaw) * 6.0, tan(pitch_level) * 6.0, cos(yaw) * 6.0)
 					warm_camera.look_at(look, Vector3.UP)
 					warm_camera.current = true
 					await get_tree().process_frame
+			# The crown orb (`tree_top_star` + `StarHalo`) sits above every view above
+			# and uses Meadow's only no-depth-test materials. Warming it did not move
+			# the 137–145 ms frame on its own (hiding it left the stall in place), but
+			# it is a first-use material pair the beat does draw, so it is framed here
+			# rather than left to the reveal.
+			var crown_at := Vector3.ZERO
+			var crown_known := false
+			if is_instance_valid(tree_top_star):
+				crown_at = tree_top_star.global_position
+				crown_known = true
+			elif is_instance_valid(tree_crown):
+				crown_at = tree_crown.global_position + Vector3(0, 6.6, 3.2)
+				crown_known = true
+			if crown_known:
+				for crown_step in 4:
+					var crown_angle := TAU * crown_step / 4.0
+					warm_camera.global_position = crown_at + Vector3(sin(crown_angle) * 9.0, -1.5, cos(crown_angle) * 9.0)
+					warm_camera.look_at(crown_at, Vector3.UP)
+					warm_camera.current = true
+					for held in 2:
+						await get_tree().process_frame
+				# And the exact steep pitch the child's own look-up uses, from the
+				# spot the route stands on when the third sunbeam lands.
+				warm_camera.global_position = approach
+				warm_camera.look_at(crown_at, Vector3.UP)
+				warm_camera.current = true
+				for held in 3:
+					await get_tree().process_frame
+			# `star_tree_alpha8` is an imported model of 250 meshes (trunk, three
+			# canopies, 245 lobes) that sits entirely above every level view. It first
+			# rasterizes on the authored steep look-up at the golden bud. Frame the
+			# whole model from the beat's standing spot, then from four sides, so no
+			# part of its silhouette is left for the child to compile.
+			var tree_model := find_child("star_tree_alpha8", true, false) as Node3D
+			if is_instance_valid(tree_model):
+				var tree_box := AABB()
+				var have_box := false
+				for piece_node: Node in tree_model.find_children("*", "MeshInstance3D", true, false):
+					var piece := piece_node as MeshInstance3D
+					if piece == null:
+						continue
+					var piece_box: AABB = piece.global_transform * piece.get_aabb()
+					tree_box = piece_box if not have_box else tree_box.merge(piece_box)
+					have_box = true
+				if have_box:
+					var tree_at := tree_box.get_center()
+					warm_camera.global_position = approach
+					warm_camera.look_at(tree_at, Vector3.UP)
+					warm_camera.current = true
+					for held in 3:
+						await get_tree().process_frame
+					for tree_step in 4:
+						var tree_angle := TAU * tree_step / 4.0
+						warm_camera.global_position = tree_at + Vector3(sin(tree_angle) * 14.0, 2.5, cos(tree_angle) * 14.0)
+						warm_camera.look_at(tree_at, Vector3.UP)
+						warm_camera.current = true
+						for held in 2:
+							await get_tree().process_frame
 	# The route turns while walking, so the exact pose is not the only view that
 	# matters: sweep eye height from the walk-in points the first five minutes
 	# actually use. A cold packaged run still stalled on a 408-draw frame during
@@ -645,6 +744,8 @@ func _warmup_points() -> Array[Vector3]:
 		points.append(star_lantern.destination_world_position())
 		for next_lantern: Vector3 in star_lantern.next_want_points():
 			points.append(next_lantern)
+	if is_instance_valid(gate_bloom):
+		points.append(gate_bloom.global_position)
 	if is_instance_valid(sun_clock):
 		points.append(sun_clock.global_position)
 	if is_instance_valid(mossy_creature):
@@ -839,20 +940,35 @@ func _complete() -> void:
 
 
 func _opening_found(_id: String, line: Array) -> void:
+	var perf := Time.get_ticks_usec()
 	_update_tree()
+	var perf_tree := Time.get_ticks_usec()
 	if is_instance_valid(opening):
 		navigation = opening.current_position()
 		guide_time = 7.0
+	var perf_nav := Time.get_ticks_usec()
 	_queue_or_record(line)
+	var perf_line := Time.get_ticks_usec()
 	_refresh_status()
+	var perf_done := Time.get_ticks_usec()
+	print("PERF opening_found total=%.1f tree=%.1f nav=%.1f line=%.1f status=%.1f" % [
+		float(perf_done - perf) / 1000.0, float(perf_tree - perf) / 1000.0, float(perf_nav - perf_tree) / 1000.0,
+		float(perf_line - perf_nav) / 1000.0, float(perf_done - perf_line) / 1000.0,
+	])
 
 
 func _opening_complete() -> void:
+	# One honest cost line for the frame the opening resolves on. 11.22 spent two
+	# passes guessing which step owned this stall; the breakdown is cheaper than
+	# another wrong attribution.
+	var perf := Time.get_ticks_usec()
 	_update_tree()
+	var perf_tree := Time.get_ticks_usec()
 	if is_instance_valid(grove_trail):
 		grove_trail.visible = true
 	_refresh_status()
 	_celebrate(sockets)
+	var perf_cheer := Time.get_ticks_usec()
 	if is_instance_valid(opening):
 		# The route can run faster than the speech queue: a queued “one/two
 		# sunbeams” line must not answer the open gate. Keep only the spark
@@ -860,17 +976,24 @@ func _opening_complete() -> void:
 		# lines such as a friend's quip are not ours to drop.
 		_drop_stale_opening_lines()
 		_record(opening.guide_line())
+	var perf_line := Time.get_ticks_usec()
 	_set_opening_visibility()
 	if is_instance_valid(island):
 		island.refresh_portals()
 		if is_instance_valid(island.honey):
 			island.honey.cheer(1.8)
+	var perf_portals := Time.get_ticks_usec()
 	if not is_instance_valid(gate_bloom):
 		_build_gate_bloom()
 	gate_bloom.visible = true
 	gate_bloom.global_position = Vector3(0, 5.5, 4)
 	gate_bloom.restart()
 	gate_bloom.emitting = true
+	var perf_done := Time.get_ticks_usec()
+	print("PERF opening_complete total=%.1f tree=%.1f cheer=%.1f line=%.1f visibility=%.1f bloom=%.1f" % [
+		float(perf_done - perf) / 1000.0, float(perf_tree - perf) / 1000.0, float(perf_cheer - perf_tree) / 1000.0,
+		float(perf_line - perf_cheer) / 1000.0, float(perf_portals - perf_line) / 1000.0, float(perf_done - perf_portals) / 1000.0,
+	])
 
 
 func _opening_starling() -> void:
@@ -1017,6 +1140,7 @@ func _build_gate_bloom() -> void:
 	spark.material = Scenery.material(Color("#fff0b4"), 1.7)
 	gate_bloom.mesh = spark
 	add_child(gate_bloom)
+	gate_bloom.visible = false
 	gate_bloom.emitting = false
 
 

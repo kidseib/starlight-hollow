@@ -32,9 +32,16 @@ class FrameProbe:
 		last_usec = now
 
 	func _seed_seen() -> void:
+		# Frustum-aware: a stall is the first frame that rasterizes a mesh, and a
+		# mesh that is visible in the tree but off screen has not drawn yet. The
+		# in-tree-only seed reported "new" geometry that had been warm for
+		# minutes and hid the real 250-mesh first draw on a 137 ms frame.
+		var seed_camera: Camera3D = game.explorer.camera if is_instance_valid(game) and is_instance_valid(game.explorer) else null
 		for node: Node in game.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
 			if mesh == null or not mesh.is_visible_in_tree():
+				continue
+			if seed_camera != null and not seed_camera.is_position_in_frustum(mesh.global_position):
 				continue
 			seen_meshes[mesh.get_instance_id()] = true
 			var material: Material = mesh.material_override
@@ -45,7 +52,7 @@ class FrameProbe:
 
 	func _report_slow(frame_ms: float, star_lit: bool, star_payoff: bool) -> void:
 		report_pending = false
-		print("FRAME_SLOW ms=%.2f process=%.2f draws=%d setup_cpu=%.2f game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_frame_setup_time_cpu() * 1000.0, game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
+		print("FRAME_SLOW ms=%.2f process=%.2f draws=%d setup_cpu=%.2f game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_frame_setup_time_cpu(), game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
 		var fresh_meshes: Array[String] = []
 		var fresh_materials: Array[String] = []
 		var camera: Camera3D = game.explorer.camera

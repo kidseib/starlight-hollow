@@ -51,6 +51,40 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.22 — the lantern's payoff is fixed; the golden-bud frame is still red
+
+11.22 closes the two source gaps from the opening audit and fixes the lit
+payoff. The lantern’s lit materials are created when the Words area loads, not
+on the frame the lantern wakes, and the Words plinth exists at boot, hidden in
+Meadow, so the covered warmup draws the real object before arrival.
+
+The payoff stall itself was measured rather than guessed: **583.8 ms of the
+600 ms frame** was the zone change synthesizing a 19.2 s music loop (and a 7 s
+ambience loop) in GDScript. Both are now built behind the first-view veil and
+cached, so the reveal frames land in **19.0 ms** and **17.4 ms**.
+
+The golden-bud frame is narrowed but not fixed. Hiding the 250-mesh Star Tree
+model, the crown orb and the HUD all leave it at ~138 ms, script work on that
+frame is under 2 ms, and the wait stays in draw submission at the first steep
+look-up.
+
+**11.22 dev stamp — the opening performance gate still fails:**
+`builds/2026-12-08_0645_11.22-dev/` (**197,089,944** bytes, SHA-256
+`dfeaa818dc66bdd10fe9560a9f708b7dd22cfb7bf5737bd7f3907a6ddaa141bc`).
+Cold first-five: **135.33 ms** and **136.25 ms**, two and three over-budget
+`golden_bud` frames, 46/46 checks. Lit payoff: **19.01 ms** and **17.41 ms**,
+23/23 checks, 0 failures. Full suite: **48/48 PASS, exit 0**.
+
+### What you'll notice in this build
+
+- **The lantern wakes without a freeze.** Its reveal used to hang for about
+  two-thirds of a second on a cold start; it now lands in one frame.
+- **Nothing else changes in play:** the opening, lantern, captions and hand-off
+  look the same.
+- **One hitch is still there.** The look-up at the golden bud can still drop a
+  single frame on a cold start. That is the remaining red gate item, and this
+  stamp is labelled a dev stamp because of it.
+
 ## Build 11.21 — both opening stalls are measured, and still red
 
 11.21 is an evidence build, not a performance pass. Both repeatable stalls were

@@ -55,6 +55,15 @@ var warm_body: StandardMaterial3D
 var dark_body: StandardMaterial3D
 var beam_dark: StandardMaterial3D
 var beam_warm: StandardMaterial3D
+## Both states are built at setup. Allocating a StandardMaterial3D inside
+## `_apply_lit()` put a shader compile on the exact lit-payoff frame.
+var cap_mat: StandardMaterial3D
+var halo_dark_mat: StandardMaterial3D
+var halo_lit_mat: StandardMaterial3D
+var beacon_dark_mat: StandardMaterial3D
+var beacon_lit_mat: StandardMaterial3D
+var socket_dark_mat: StandardMaterial3D
+var socket_lit_mat: StandardMaterial3D
 
 
 func setup(host: Node) -> void:
@@ -62,9 +71,14 @@ func setup(host: Node) -> void:
 	explorer = game.explorer
 	progress = game.progress
 	zone = game.island.id
+	island = game.island
 	lit = progress.story.get("star-lantern-lit", false)
 	carrying = progress.story.get("star-wick", false) and not lit
 	_build_sky()
+	# Build the Words plinth now, while the covered first-view warmup can draw
+	# it. It stays hidden until the child actually reaches Words, but its mesh
+	# and both socket materials must exist before the reveal.
+	_build_plinth()
 	refresh_island(game.island)
 
 
@@ -78,9 +92,15 @@ func refresh_island(value: IslandRuntime) -> void:
 	if is_instance_valid(wick_root):
 		wick_root.queue_free()
 	wick_root = null
+	if not is_instance_valid(plinth):
+		_build_plinth()
 	if is_instance_valid(plinth):
-		plinth.queue_free()
-		plinth = null
+		# The plinth is built once at boot and only shown in Words. The terrain
+		# height is the same world function on every island, so the Words reveal
+		# uses the same position without rebuilding (or first-drawing) it.
+		if is_instance_valid(game.world):
+			plinth.global_position = Vector3(DEST.x, game.world.height_at(DEST.x, DEST.y), DEST.y)
+		plinth.visible = zone == "words"
 	if carrying:
 		_build_carried()
 	else:
@@ -88,8 +108,6 @@ func refresh_island(value: IslandRuntime) -> void:
 	sky.visible = zone in OPENING_ZONES or lit
 	if zone == "grove" and not lit and not carrying:
 		_build_wick()
-	if zone == "words":
-		_build_plinth()
 	_apply_lit()
 	if zone == "grove" and not spoke_grove_arrival and game.entered:
 		spoke_grove_arrival = true
@@ -143,6 +161,13 @@ func _build_sky() -> void:
 	warm_body = Scenery.material(Color("#ffd487"), 1.55)
 	beam_dark = _beam_surface(0.24)
 	beam_warm = _beam_surface(0.60)
+	cap_mat = Scenery.material(Color("#9a7449"), 0.10)
+	halo_dark_mat = Scenery.material(Color("#ffc36f"), 0.55)
+	halo_lit_mat = Scenery.material(Color("#ffe7aa"), 1.8)
+	beacon_dark_mat = Scenery.material(Color("#ffd58e"), 0.72)
+	beacon_lit_mat = Scenery.material(Color("#ffe5a0"), 1.1)
+	socket_dark_mat = Scenery.material(Color("#6d5b3e"), 0.05)
+	socket_lit_mat = Scenery.material(Color("#ffe9a3"), 2.0)
 
 	var metal := Scenery.material(Color("#57443e"), 0.0)
 	var bronze := Scenery.material(Color("#9a7449"), 0.10)
@@ -232,6 +257,11 @@ func _build_sky() -> void:
 	# its mesh and material on the lit frame moved a first-use compile onto the
 	# exact beat the hand-off has to measure.
 	payoff_ring = Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
+	# A GeometryInstance3D with transparency < 1 draws in the transparent pass,
+	# which is its own pipeline. The ring is built in that state so the covered
+	# warmup compiles the pass the reveal actually uses, instead of compiling the
+	# opaque one and paying for the second at the payoff.
+	payoff_ring.transparency = 0.0
 	payoff_ring.visible = false
 	payoff_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -291,9 +321,11 @@ func _build_wick() -> void:
 
 
 func _build_plinth() -> void:
-	if not is_instance_valid(island):
+	if not is_instance_valid(island) or is_instance_valid(plinth):
 		return
 	var y := island._ground_at(DEST.x, DEST.y)
+	if is_instance_valid(game.world):
+		y = game.world.height_at(DEST.x, DEST.y)
 	plinth = Node3D.new()
 	plinth.name = "StarlightLanternPlinth"
 	add_child(plinth)
@@ -318,11 +350,11 @@ func _apply_lit() -> void:
 	if not is_instance_valid(sky):
 		return
 	body.material_override = warm_body if lit else dark_body
-	cap.material_override = Scenery.material(Color("#9a7449"), 0.10)
+	cap.material_override = cap_mat
 	if is_instance_valid(halo):
-		halo.material_override = Scenery.material(Color("#ffe7aa"), 1.8) if lit else Scenery.material(Color("#ffc36f"), 0.55)
+		halo.material_override = halo_lit_mat if lit else halo_dark_mat
 	if is_instance_valid(beacon):
-		beacon.material_override = Scenery.material(Color("#ffe5a0"), 1.1) if lit else Scenery.material(Color("#ffd58e"), 0.72)
+		beacon.material_override = beacon_lit_mat if lit else beacon_dark_mat
 	if is_instance_valid(halo_sprite):
 		halo_sprite.modulate = Color(1.0, 0.92, 0.72, 0.86) if lit else Color(1.0, 0.86, 0.62, 0.48)
 	if is_instance_valid(shaft_sprite):
@@ -334,7 +366,7 @@ func _apply_lit() -> void:
 	if lit:
 		_free_carried()
 	if is_instance_valid(plinth_socket):
-		plinth_socket.material_override = Scenery.material(Color("#ffe9a3"), 2.0) if lit else Scenery.material(Color("#6d5b3e"), 0.05)
+		plinth_socket.material_override = socket_lit_mat if lit else socket_dark_mat
 	if is_instance_valid(plinth_ring):
 		plinth_ring.visible = lit
 
@@ -459,12 +491,18 @@ func _free_carried() -> void:
 func _light_lantern() -> void:
 	if lit:
 		return
+	# One honest cost line for the payoff frame. The 11.22 probe could only see
+	# that the frame was long; this names the step, so the next fix is measured
+	# instead of argued.
+	var perf := Time.get_ticks_usec()
 	lit = true
 	carrying = false
 	_free_carried()
 	progress.story["star-lantern-lit"] = true
 	progress.write()
+	var perf_write := Time.get_ticks_usec()
 	_apply_lit()
+	var perf_lit := Time.get_ticks_usec()
 	if is_instance_valid(plinth):
 		game._celebrate(plinth, false)
 	if is_instance_valid(game.sound):
@@ -472,12 +510,14 @@ func _light_lantern() -> void:
 		game.sound.set_zone("wishing-lights")
 	if is_instance_valid(island) and is_instance_valid(island.honey):
 		island.honey.cheer(2.8)
+	var perf_audio := Time.get_ticks_usec()
 	# The beam and the little orbit stay: a permanent, visible change in the
 	# Words skyline. The next want arrives behind the payoff line, queued so the
 	# child hears the chapter close before the next chapter opens.
 	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
 	game._record(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them.", true])
 	game._protect_handoff(12.0)
+	var perf_line := Time.get_ticks_usec()
 	# Honey does not only say the next want; she turns toward the way out and
 	# flies there. The two sleeping lanterns remain the visible horizon want.
 	if zone == "words":
@@ -485,6 +525,7 @@ func _light_lantern() -> void:
 		if way_out.distance_to(explorer.global_position) > 0.5:
 			game.navigation = way_out
 			game.guide_time = 12.0
+	var perf_guide := Time.get_ticks_usec()
 	var ring := payoff_ring
 	if not is_instance_valid(ring):
 		ring = Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
@@ -499,6 +540,12 @@ func _light_lantern() -> void:
 		if is_instance_valid(ring):
 			ring.queue_free()
 	)
+	var perf_done := Time.get_ticks_usec()
+	print("PERF payoff total=%.1f write=%.1f lit=%.1f audio=%.1f line=%.1f guide=%.1f ring=%.1f" % [
+		float(perf_done - perf) / 1000.0, float(perf_write - perf) / 1000.0, float(perf_lit - perf_write) / 1000.0,
+		float(perf_audio - perf_lit) / 1000.0, float(perf_line - perf_audio) / 1000.0,
+		float(perf_guide - perf_line) / 1000.0, float(perf_done - perf_guide) / 1000.0,
+	])
 
 
 func destination_world_position() -> Vector3:
