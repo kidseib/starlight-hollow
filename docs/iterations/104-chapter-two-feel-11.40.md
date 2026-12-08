@@ -32,17 +32,17 @@ The ask, hint and payoff lines were re-written for the new verb and re-baked
 
 ## Re-measured, same harness, same save base
 
-`build/qa/11.70-ch2a` (cold boot) and `11.70-ch2b` (second process): 32 checks and
+`build/qa/11.74-ch2a` (cold boot) and `11.74-ch2b` (second process): 32 checks and
 8 checks, 0 failures each.
 
 | | before (11.33) | now |
 |---|---|---|
 | ask shown | 11.9 s | **11.8–11.9 s** |
 | hint | 20.1–20.6 s | **19.7–21.4 s** |
-| payoff | 21.3–21.8 s | **21.6–23.6 s** |
-| interactions / rate | 4, 11.0/min | **4, 10.2–11.3/min** |
-| payoff frame | 19.4–20.8 ms, 0 over | **19.63–21.75 ms, 0 over** (after the clip warm) |
-| wide look | 17.6–20.7 ms | **16.6–20.1 ms, 0 over** |
+| payoff | 21.3–21.8 s | **21.6–24.3 s** |
+| interactions / rate | 4, 11.0/min | **4, 9.9–11.3/min** |
+| payoff frame | 19.4–20.8 ms, 0 over | **19.63–20.01 ms, 0 over** (after the clip warm) |
+| wide look | 17.6–20.7 ms | **16.6–19.6 ms, 0 over** |
 
 The extra second between ask and hint is the child stopping to look at a lantern
 that is now visibly breathing; it is not a stall.
@@ -53,10 +53,9 @@ other ~250 frames of the window stayed 19–21 ms. It was not the mote (hiding i
 changed nothing), not its size (halving it changed nothing) and not the still
 capture (the window is paused for that). It was the **payoff voice clip decoding
 on its first play**: the new `meadow-return-lit` Ogg was decoded inside the frame
-the child was watching. `AdventureSound.warm_clip` plus decoding the three
-`meadow-return-*` streams behind the veil moved that work to boot, and the stamped run now measures **19.63 ms**, 0 over budget, in a **32-check,
-0-failure** pass (`build/qa/11.70-ch2a`), with the earlier 19.85 / 20.00 ms pair
-confirming it across runs. This is worth
+the child was watching. Decoding the three `meadow-return-*` streams at boot (the same
+`get_length()` warm the engine path uses) moved that work to boot, and the stamped runs measure **20.01 ms** (and 19.63 / 19.85 / 20.00 in the runs
+before it), 0 over budget, in **32-check, 0-failure** passes. This is worth
 carrying to any line that first plays a new clip on a story beat.
 
 ## What was tried and dropped

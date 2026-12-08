@@ -104,7 +104,7 @@ func _scenario() -> void:
 	await _seconds(3.0)
 	_check(not bool(lantern.asked_once), "Before chapter 1 the lantern does not ask, even standing at it")
 	_check(lantern.target == null, "Before chapter 1 the little lantern has no live zap target")
-	_check(not bool(game.progress.story.get("star-lantern-lit", false)), "The run really starts before chapter 1 is done")
+	_check(not bool(game.progress.story.get("star-lantern-lit", false)), "A cold run must start on a fresh save base: this one already has chapter 1 done (set STARLIGHT_QA_SAVE_BASE to a new value, or unset STARLIGHT_QA_KEEP_SAVE)")
 	await _capture("chapter2-gated")
 
 	# 2. A returning child: chapter 1 is done on the save, so the arc opens.
@@ -340,7 +340,7 @@ func _resume_check() -> void:
 	await _turn_to(paper, 0.06)
 	await _pitch_to(paper)
 	await _seconds(0.3)
-	await _capture("11.31-chapter2-resumed")
+	await _capture("chapter2-resumed")
 	print("CHAPTER2_RESUME paid=%s asked=%s target=%s sky_awake=%s" % [str(lantern.paid), str(lantern.asked_once), str(lantern.target == null), str(sky_awake)])
 
 
@@ -367,22 +367,6 @@ func _aim_at(point: Vector3) -> void:
 		if forward.dot(want) > 0.995:
 			break
 	await _frames(2)
-
-
-func _real_zap_at(point: Vector3) -> void:
-	for attempt in 3:
-		await _turn_to(point, 0.02)
-		await _pitch_to(point)
-		var forward := -explorer.camera.global_transform.basis.z
-		var want := (point - explorer.camera.global_position).normalized()
-		if forward.dot(want) > 0.995:
-			break
-		await _frames(2)
-	await _frames(2)
-	_key(KEY_E, true)
-	await _frames(3)
-	_key(KEY_E, false)
-	await _frames(18)
 
 
 func _latest_disk_story() -> Array:

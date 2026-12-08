@@ -372,9 +372,6 @@ func _apply_lit() -> void:
 
 
 
-## Wakes one of the sleeping return lanterns. `with_light` adds the warm spill a
-## payoff has; a reload calls it false so a returning child sees the same awake
-## lantern without a second celebration.
 ## Builds the awake halo and its spill for a sleeping lantern ahead of time, kept
 ## dark. The awakening frame then only reveals what boot already compiled: a new
 ## ring material and a fresh light on the payoff frame cost one 24 ms frame, and
@@ -401,6 +398,9 @@ func prepare_next_want(index: int) -> void:
 	hanging.set_meta("awn_spill", spill)
 
 
+## Wakes one of the sleeping return lanterns. `with_light` adds the warm spill a
+## payoff has; a reload calls it false so a returning child sees the same awake
+## lantern without a second celebration.
 func light_next_want(index: int, with_light := true) -> bool:
 	if not is_instance_valid(next_wants):
 		return false

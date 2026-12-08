@@ -217,17 +217,6 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 		step_time = pace
 
 
-## Forces an Ogg clip's decode now instead of on the frame it is first played.
-## The first play of a stream costs 10-25 ms; a payoff frame is the worst place
-## in the game to pay for it.
-func warm_clip(key: String) -> void:
-	if not clips.has(key):
-		return
-	var stream = clips[key]
-	if stream is AudioStreamOggVorbis:
-		(stream as AudioStreamOggVorbis).get_length()
-
-
 func effect(key: String) -> void:
 	if not clips.has(key):
 		return

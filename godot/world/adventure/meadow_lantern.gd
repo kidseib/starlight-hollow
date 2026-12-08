@@ -212,6 +212,12 @@ func _hold_step(delta: float) -> void:
 	var pressing := Input.is_action_pressed("zap")
 	if explorer.has_method("zap_held"):
 		pressing = bool(explorer.zap_held())
+	# Same rules as every other target: the blaster pays, the gather whisk does
+	# not, and nothing can be paid before the question has been asked.
+	if explorer.get("using_whisk") == true:
+		pressing = false
+	if not asked_once:
+		pressing = false
 	if aiming and pressing:
 		hold = minf(1.0, hold + delta / HOLD_TIME)
 	else:
