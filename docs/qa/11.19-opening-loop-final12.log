@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+PASS: Play button leaves the title screen
+CONTROL_WAIT: active=false cinematic=true playing=true
+CONTROL_WAIT: frame=180 active=false cinematic=false entered=false
+PASS: A cold boot hands real control to the explorer without a forced-active fallback
+PASS: Solving a lesson does not end the opening's quiet rule
+PASS: A saved star wick reloads as carried and still unlit
+PASS: No worksheet instruction is visible at spawn (caption='See the dark lantern over the Words glade? Its little wick is hiding in the Grove storybook. First the sunbeams, then the Grove—let's wake it!' prompt='')
+DESTINATION_SPAWN: visible=true screen=(354,86) rect=true frustum=true behind=false occluded=false
+TURN_INJECTION current=0.000 want=0.485 mouse=2
+TURN_INJECTION current=0.311 want=0.485 mouse=2
+TURN_INJECTION current=0.423 want=0.523 mouse=2
+PITCH_INJECTION current=-0.020 want=-0.206 mouse=2
+PITCH_INJECTION current=-0.139 want=-0.206 mouse=2
+PITCH_INJECTION current=-0.182 want=1.218 mouse=2
+PASS: Three sunbeams open the first gate on the measure
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+DESTINATION_ONE-THIRD_GROVE: visible=true screen=(362,97) rect=true frustum=true behind=false occluded=false
+PASS: A carried wick stays visible when the island refreshes
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+DESTINATION_TWO-THIRDS_WORDS: visible=true screen=(362,98) rect=true frustum=true behind=false occluded=false
+LANTERN_AT_DEST: zone=words carrying=false lit=true payoff=true player=(-37.85896, -3.288118, -33.86211) dest=(-38.0, 34.0, -38.0) active=true
+PASS: The disk checkpoint, not only memory, contains the lit lantern
+PASS: The disk checkpoint keeps the collected star wick
+PASS: The cold-start route reaches the payoff inside twelve minutes (89.4 s)
+PASS: The destination is projected on screen at spawn
+PASS: The destination is projected on screen at the first third
+PASS: The destination is projected on screen at the second third
+PASS: The permanent payoff is saved on the star-lantern-lit flag
+PASS: The route contains real interactions (12)
+OPENING_LOOP: seconds=89.4 fun=7 story=5 interactions=12 per_minute=8.1 destination={"one-third Grove":true,"spawn":true,"two-thirds Words":true}
+PASS: The route makes no teleport-sized movement (max step 0.13 m)
+PASS: The route never forces the explorer active (inactive frames 0)
+OPENING_LOOP_ROUTE: spawn=0% grove=33% words=66% payoff=100% teleports=0 forced_control=0 max_step=0.13
+QA_TURN_INJECTIONS=133 PITCH_INJECTIONS=22 LOOK_FALLBACKS=13 MOVE_FALLBACKS=0
+QA qa_opening_loop: 19 check(s), 0 failure(s), 129 s

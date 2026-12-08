@@ -51,16 +51,16 @@ arrive, change the world permanently, then want the next thing.
 
 ## Measured
 
-`qa_opening_loop`, run `godot/build/qa/11.19-opening-loop-final10/` at
-1280×720, 16 checks / 0 failures:
+`qa_opening_loop`, run `godot/build/qa/11.19-opening-loop-final12/` at
+1280×720, 19 checks / 0 failures:
 
-- **87.1 s** from control to the lit lantern (bar: under ~12 minutes).
-- **12 interactions** across the run, **8.3 interactions/min**; 7 fun pickups
+- **89.4 s** from control to the lit lantern (bar: under ~12 minutes).
+- **12 interactions** across the run, **8.1 interactions/min**; 7 fun pickups
   and 5 story beats.
 - Destination body **visible=true** at spawn `(354, 86)`, at the Grove third
   `(362, 97)` and at the Words two-thirds `(362, 98)`, each with
   `rect=true frustum=true behind=false occluded=false`.
-- `teleports=0`, `forced_control=0`.
+- `teleport_frames=0`, `forced_control_frames=0`, measured live; the largest horizontal step was **0.13 m**, so the route cannot hide a teleport.
 - Payoff: `carrying=false`, `lit=true`, `payoff=true` at
   `(-37.86, -3.29, -33.86)`; the persisted `star-lantern-lit` flag survives the
   disk reload.
@@ -73,8 +73,8 @@ walk to the destination, not a pickup farm.
 ## Verification
 
 - Full suite **48/48 PASS, exit 0**, in one uninterrupted `qa.ps1` run;
-  runner log `godot/build/qa/11.19-suite-final3/runner.log`, copied to
-  `docs/qa/11.19-suite-final3.log`. `ok=48 fail=0`; no script failure.
+  runner output copied to
+  `docs/qa/11.19-suite-final6.log`. `ok=48 fail=0`; no script failure.
 - The opening harness's extra checks prove a saved star wick reloads as carried
   and unlit, the carried wick survives an island refresh, and the spawn, Grove
   and Words captions contain no worksheet instruction and the HUD prompt is
@@ -85,14 +85,14 @@ walk to the destination, not a pickup farm.
   and `docs/screenshots/11.19-after/payoff-starlit-lantern.png`; the payoff
   caption still is `payoff-honey-line.png`, and the carried wick is
   `wick-carried.png`.
-- The final Windows export is stamped at `builds/2026-12-08_0134_11.19/`:
-  `StarlightHollow.exe` 197,081,160 bytes, SHA-256
-  `c8667625fe5aa797f8457f912ad16ecb88e83f8d2752ecddca089754e0ca41d0`,
+- The final Windows export is stamped at `builds/2026-12-08_0221_11.19/`:
+  `StarlightHollow.exe` 197,081,448 bytes, SHA-256
+  `b97c244c4bc26bb1bac3e2e8f3d2dff6eadd70e3a753f243dc95432931a61c32`,
   version `godot-alpha.11.19`, `BUILD.txt`, `SHA256.txt`, `README.md` and the
-  stills. The packaged smoke on the real GPU is exit 0, version match, 76.1 fps
-  mean, p95 13.33 ms, max 136.15 ms, 1,083 mean / 1,730 max draws. The packaged
+  stills. The packaged smoke on the real GPU is exit 0, version match, 73.8 fps
+  mean, p95 13.89 ms, max 130.26 ms, 1,083 mean / 1,730 max draws. The packaged
   first-five route is **46/46, 0 failures, 0 soft locks, performance_pass=True**:
-  134.5 fps mean, p95 11.11 ms, max 144.96 ms at `golden_bud` with an adjacent
+  133.3 fps mean, p95 11.67 ms, max 142.71 ms at `golden_bud` with an adjacent
   127.21 ms frame. The spike is retained as a repeatable first-use observation,
   not hidden.
 
@@ -101,7 +101,7 @@ walk to the destination, not a pickup farm.
 - Whether the lantern is genuinely **unmistakable to a child** at 1280×720 and
   at normal play distance, not merely visible in the harness projection. The
   capture was reviewed by the agent; no child or adult playtester has seen it.
-- Whether the 87.1 s cold route feels like a first chapter or still too quick.
+- Whether the 89.4 s cold route feels like a first chapter or still too quick.
 - Whether the diegetic cues (warm pad, gold trail, Honey's lines) are enough for
   a child who cannot read; no human listening or child session was run.
 - Controller, touch, audio balance, and the full Windows build boot.

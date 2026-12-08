@@ -31,6 +31,34 @@ var fun_seen := {}
 var fun_total := 0
 var destination_samples := []
 var initial_sunbeams := 0
+var route_live := false
+var route_island := ""
+var last_route_position := Vector3.INF
+var max_horizontal_step := 0.0
+var teleport_frames := 0
+var forced_control_frames := 0
+
+
+func _physics_process(_delta: float) -> bool:
+	# The route's own counter, not a printed constant: a real teleport is a
+	# horizontal jump no walking speed can make, and forcing control shows up as
+	# a frame where the explorer is inactive after play has begun.
+	if not route_live or not is_instance_valid(game) or not is_instance_valid(explorer) or not is_instance_valid(game.island):
+		return false
+	var position := explorer.global_position
+	if game.island.id != route_island:
+		route_island = game.island.id
+		last_route_position = position
+		return false
+	if last_route_position != Vector3.INF:
+		var step := Vector2(position.x - last_route_position.x, position.z - last_route_position.z).length()
+		max_horizontal_step = maxf(max_horizontal_step, step)
+		if step > 1.0:
+			teleport_frames += 1
+	last_route_position = position
+	if not explorer.active:
+		forced_control_frames += 1
+	return false
 
 
 func _ensure_playing() -> void:
@@ -44,12 +72,21 @@ func _scenario() -> void:
 		return
 	await _seconds(1.5)
 	initial_sunbeams = game.progress.sunbeam_count()
+	# A child may solve an optional lesson before the lantern. That must not
+	# switch the opening's quiet rule off halfway through the first ten minutes.
+	var solved_backup: Dictionary = game.progress.solved.duplicate()
+	game.progress.solved["qa-opening-solve"] = true
+	_check(game._opening_arc(), "Solving a lesson does not end the opening's quiet rule")
+	game.progress.solved = solved_backup
 	_check_wick_reload()
 	_assert_opening_quiet("spawn")
 	await _sample_destination("spawn")
 	await _capture("11.19-opening-spawn")
 	_harvest_fun()
 	route_start = Time.get_ticks_msec()
+	route_live = true
+	route_island = game.island.id
+	last_route_position = explorer.global_position
 
 	# --- Meadow: the existing opening route, walked for real -----------------
 	var tangle := Vector3(-7.8, game.world.height_at(-7.8, 15.2), 15.2)
@@ -247,7 +284,9 @@ func _scenario() -> void:
 	print("OPENING_LOOP: seconds=%.1f fun=%d story=%d interactions=%d per_minute=%.1f destination=%s" % [
 		route_seconds, fun_total, story_events, interactions, per_minute, JSON.stringify(on_screen),
 	])
-	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=0 forced_control=0")
+	_check(teleport_frames == 0, "The route makes no teleport-sized movement (max step %.2f m)" % max_horizontal_step)
+	_check(forced_control_frames == 0, "The route never forces the explorer active (inactive frames %d)" % forced_control_frames)
+	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=%d forced_control=%d max_step=%.2f" % [teleport_frames, forced_control_frames, max_horizontal_step])
 
 
 func _check_wick_reload() -> void:

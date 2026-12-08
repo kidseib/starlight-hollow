@@ -61,13 +61,13 @@ plinth and the lantern wakes with a chime, a burst of warm light and a permanent
 change in the sky; Honey then points at the other sleeping lanterns. The trip is
 measured by a cold-start harness, not a checklist.
 
-**Verified 11.19 build:** `builds/2026-12-08_0134_11.19/` (197,081,160 bytes,
-SHA-256 `c8667625fe5aa797f8457f912ad16ecb88e83f8d2752ecddca089754e0ca41d0`).
-The 1280×720 opening harness is **16/16 checks, 0 failures**: **87.1 s** to
-the payoff, **12 interactions**, **8.3/min**, destination visible at spawn
+**Verified 11.19 build:** `builds/2026-12-08_0221_11.19/` (197,081,448 bytes,
+SHA-256 `b97c244c4bc26bb1bac3e2e8f3d2dff6eadd70e3a753f243dc95432931a61c32`).
+The 1280×720 opening harness is **19/19 checks, 0 failures**: **89.4 s** to
+the payoff, **12 interactions**, **8.1/min**, destination visible at spawn
 `(354,86)`, Grove `(362,97)` and Words `(362,98)`, **0 teleports / 0 forced
 control**. The full suite is **48/48 PASS, exit 0** in one uninterrupted run.
-The packaged smoke exits 0 at 76.1 fps mean / p95 13.33 ms; the packaged
+The packaged smoke exits 0 at 73.8 fps mean / p95 13.89 ms; the packaged
 first-five route is **46/46** with `performance_pass=True`.
 
 ### What you'll notice in this build

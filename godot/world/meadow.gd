@@ -671,6 +671,7 @@ func _begin_play() -> void:
 	if entered:
 		return
 	entered = true
+	_migrate_opening_ask()
 	if is_instance_valid(island.honey):
 		island.honey.cheer(0.6)
 	if island.id != "meadow":
@@ -683,6 +684,8 @@ func _begin_play() -> void:
 		if is_instance_valid(opening):
 			navigation = opening.current_position()
 			guide_time = 7.0
+			progress.story["opening-lantern-ask"] = true
+			progress.write()
 			_record(opening.intro_line())
 	elif _opening_arc():
 		# Honey's lantern ask is the only opening line. The old onboarding
@@ -1689,11 +1692,27 @@ func _update_prompt() -> void:
 
 
 func _opening_arc() -> bool:
-	# The normal campaign can visit these same three zones without ever starting
-	# the lantern loop. Solving the Meadow shape lesson is the existing signal
-	# that the child has moved on to the regular campaign, so its zone guide and
-	# HUD prompt must play normally from then on.
-	return island.id in ["meadow", "grove", "words"] and not progress.story.get("star-lantern-lit", false) and progress.solved.is_empty()
+	# One explicit opening-session owner: Honey's ask arms it, and only the lit
+	# lantern ends it. Solving a lesson on the way does not re-enable teacher
+	# text, and a normal campaign save that never heard the ask stays normal.
+	return island.id in ["meadow", "grove", "words"] \
+		and not progress.story.get("star-lantern-lit", false) \
+		and progress.story.get("opening-lantern-ask", false)
+
+
+func _migrate_opening_ask() -> void:
+	# Builds before the explicit flag could save a child mid-opening. If that
+	# save has already reached the beams (or the storybook wick) and has not
+	# solved a lesson, infer the same opening state once and persist it. Normal
+	# campaign saves have moved past the shape lesson, so they stay normal.
+	if progress.story.get("opening-lantern-ask", false) or progress.story.get("star-lantern-lit", false):
+		return
+	if not progress.solved.is_empty():
+		return
+	if not progress.opening_ready() and not progress.story.get("star-wick", false):
+		return
+	progress.story["opening-lantern-ask"] = true
+	progress.write()
 
 
 func _guide() -> void:

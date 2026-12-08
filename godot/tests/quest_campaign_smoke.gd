@@ -359,6 +359,9 @@ func _whisk_off() -> void:
 
 
 func _wake_meadow() -> void:
+    # This fixture deliberately starts the normal campaign, not the lantern
+    # opening; the campaign arrival assertions are about the normal guides.
+    game.progress.story.erase("opening-lantern-ask")
     game.opening.rescue_ready = true
     for beam: String in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
         game.opening.collect(beam)
