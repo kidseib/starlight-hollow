@@ -636,7 +636,7 @@ measured end to end**.
 
 Chapter 2 has its own numbers instead of a failed route. From a cold boot on the
 Meadow spawn the ask shows at **11.9 s**, a hint that names the button at
-**20.1 s**, and the payoff at **21.8 s** — 4 interactions at **11.0 per minute**,
+**20.1 s**, and the payoff at **21.3–21.8 s** — 4 interactions at **11.0 per minute**,
 payoff frame **19.4–20.8 ms across three runs, none over budget**. A returning child who already
 finished chapter 1 gets the ask on arrival and the payoff at **16.5 s**. Chapter 1
 stays at 86.5 s, 13 interactions, 9.0 per minute and 14.22 ms.

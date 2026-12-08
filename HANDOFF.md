@@ -783,9 +783,9 @@ prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
   SHA-256 `158e248d…`), with `qa/chapter-two` (both runs), `qa/variants`,
   `qa/suite` + `suite.log`, and six stills.
 - **Chapter 2 is measured.** Cold boot on the Meadow spawn: ask shown 11.9 s,
-  hint 20.6 s, payoff 21.8 s, 4 interactions, 11.0/min, payoff frame 19.4–20.8 ms
+  hint 20.1–20.6 s, payoff 21.3–21.8 s, 4 interactions, 11.0/min, payoff frame 19.4–20.8 ms
   with none over budget. Returning child (chapter 1 done): ask queued 0.0 s,
-  shown 7.1 s, hint 15.3 s, payoff 16.5 s.
+  shown 7.1 s, hint 15.3–15.8 s, payoff 16.5–17.0 s.
 - **Second boot proved:** `STARLIGHT_QA_RESUME=1` against the same save base —
   paid, silent, no zap target, sleeper awake (8 checks). This found and fixed a
   real bug: `add_child` before `setup` meant a reloaded lantern never read its

@@ -23,7 +23,7 @@ Runs `build/qa/11.33-ch2a` (26 checks, 0 failures) and `build/qa/11.33-ch2b`
 | Cold boot → payoff | **86.5 s** | **21.8 s** |
 | Interactions | 13 | 4 |
 | Interactions per minute | 9.0 | **11.3** |
-| Payoff frame | 14.22 ms, 0 over | **19.4–20.8 ms across three runs, 0 over** (147 paid frames) |
+| Payoff frame | 14.22 ms, 0 over | **19.4–20.8 ms across three runs, 0 over** (148 paid frames) |
 | Wide look after | — | 17.58 ms, 0 over (reported apart) |
 
 Two clocks, both printed by the probe so neither can be quoted as the other:
@@ -33,8 +33,7 @@ Two clocks, both printed by the probe so neither can be quoted as the other:
   undone to prove nothing fires). Cold boot to payoff: **21.8 s**.
 - `CHAPTER2_RETURNING` measures from the moment chapter 1 is already done — what
   a returning child at that spot gets: ask queued **0.0 s**, ask shown **7.1 s**
-  (the cold-open line is still holding the caption), hint **15.3 s**, payoff
-  **16.5 s**.
+  (the cold-open line is still holding the caption), hint **15.3 s**, payoff **16.5 s**.
 
 The 7.1 s between "ask queued" and "ask shown" is real and is the cold-open line
 finishing; the hint's 11 s dwell starts at the fire, which is why the ask→hint
@@ -70,7 +69,7 @@ So the veil is not paying for variant sprawl: 22 variants is an ordinary scene.
 Since a cached run still takes 5.2 s and a cold one 10–12 s, the cost is building
 those 22 pipelines plus driver work and first-use texture upload, not the number
 of shapes. **No safe variant cut fell out of the count, so none was attempted.**
-Six keys print `fmt<null>` (meshes that expose no surface format through this
+Five of the twelve printed keys show `fmt<null>` (meshes that expose no surface format through this
 path), so 22 is a close upper bound rather than an exact pipeline count.
 
 ## Gate
