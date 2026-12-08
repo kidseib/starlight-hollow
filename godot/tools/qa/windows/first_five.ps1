@@ -13,7 +13,8 @@ param(
     [string]$Resolution = "1920x1080",
     [int]$TimeoutSeconds = 300,
     [switch]$AllowPerformanceFailure,
-    [switch]$NoPrewarm
+    [switch]$NoPrewarm,
+    [switch]$GpuProfile
 )
 
 $ErrorActionPreference = "Stop"
@@ -39,6 +40,7 @@ $arguments = @(
     "--resolution", $Resolution
 )
 if ($NoPrewarm) { $arguments += "--qa-first-five-no-prewarm" }
+if ($GpuProfile) { $arguments += "--gpu-profile" }
 $process = Start-Process -FilePath $exePath -ArgumentList $arguments -PassThru -WindowStyle Normal
 Write-Output "launched pid $($process.Id)"
 

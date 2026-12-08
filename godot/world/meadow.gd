@@ -635,13 +635,6 @@ func _warmup_points() -> Array[Vector3]:
 			points.append(portal.global_position)
 		if is_instance_valid(island.honey):
 			points.append(island.honey.global_position)
-	# The Starlight Lantern's sky is outside every ground orbit. Its first
-	# close view (including the next-want lanterns that share the sky) must be
-	# warmed under the veil, or the payoff pays their first draw instead.
-	if is_instance_valid(star_lantern):
-		points.append(star_lantern.destination_world_position())
-		for next_lantern: Vector3 in star_lantern.next_want_points():
-			points.append(next_lantern)
 	if is_instance_valid(sun_clock):
 		points.append(sun_clock.global_position)
 	if is_instance_valid(mossy_creature):
@@ -956,6 +949,7 @@ func warm_effects(at: Node3D) -> void:
 	# the child sees when control is handed over.
 	if not is_instance_valid(at):
 		return
+
 	if not is_instance_valid(celebration):
 		_build_celebration()
 	if is_instance_valid(celebration):

@@ -12,7 +12,8 @@ param(
     [switch]$Campaign,
     [string]$Godot = "",
     [string]$Out = "build/qa/windows",
-    [string[]]$Scenario = @()
+    [string[]]$Scenario = @(),
+    [switch]$GpuProfile
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,8 +47,9 @@ try {
             Write-Output "run  $name"
             # Same native-stream rule as the suite loop: a benign Godot warning
             # on stderr must not become a terminating NativeCommandError.
-            $arguments = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720",
-                "--script", "res://$script", "--", $outPath)
+            $arguments = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720")
+            if ($GpuProfile) { $arguments += "--gpu-profile" }
+            $arguments += @("--script", "res://$script", "--", $outPath)
             $errLog = "$log.err"
             $process = Start-Process -FilePath $Godot -ArgumentList $arguments -NoNewWindow -Wait -PassThru `
                 -RedirectStandardOutput $log -RedirectStandardError $errLog

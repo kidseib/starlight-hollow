@@ -5,6 +5,8 @@ class FrameProbe:
 	var watching := false
 	var last_usec := 0
 	var samples: Array[Dictionary] = []
+	var seen_meshes := {}
+	var seen_materials := {}
 	var game: Node
 
 	func _process(_delta: float) -> void:
@@ -21,7 +23,30 @@ class FrameProbe:
 				star_payoff = game.star_lantern.payoff_started
 			samples.append({"ms": frame_ms, "lit": star_lit, "payoff": star_payoff})
 			if frame_ms > 100.0:
-				print("FRAME_SLOW ms=%.2f process=%.2f draws=%d game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
+				var fresh_meshes: Array[String] = []
+				var fresh_materials: Array[String] = []
+				var camera: Camera3D = game.explorer.camera
+				for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+					var mesh := node as MeshInstance3D
+					if mesh == null or not mesh.is_visible_in_tree() or not camera.is_position_in_frustum(mesh.global_position):
+						continue
+					var id := mesh.get_instance_id()
+					if not seen_meshes.has(id):
+						fresh_meshes.append(str(mesh.get_path()))
+					var material: Material = mesh.material_override
+					if material == null and mesh.mesh != null and mesh.mesh.get_surface_count() > 0:
+						material = mesh.get_active_material(0)
+					if material != null:
+						var mat_id := material.get_instance_id()
+						if not seen_materials.has(mat_id):
+							fresh_materials.append("%s mat=%s" % [str(mesh.get_path()), material.resource_name])
+						seen_materials[mat_id] = true
+					seen_meshes[id] = true
+				print("FRAME_SLOW ms=%.2f process=%.2f draws=%d setup_cpu=%.2f game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_frame_setup_time_cpu() * 1000.0, game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
+				if not fresh_materials.is_empty():
+					print("FRAME_NEW_MATERIALS count=%d %s" % [fresh_materials.size(), ", ".join(fresh_materials.slice(0, 12))])
+				if not fresh_meshes.is_empty():
+					print("FRAME_NEW_MESHES count=%d %s" % [fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 12))])
 		last_usec = now
 
 	func mark() -> void:
@@ -318,7 +343,7 @@ func _scenario() -> void:
 	var payoff_over_budget: int = frame_probe.lit_over_budget()
 	print("PAYOFF_FRAME max=%.2f over_budget=%d samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.samples.size()])
 	_check(payoff_over_budget == 0, "The lit payoff has no frame over budget (max %.1f ms)" % payoff_frame_max)
-	await _capture("11.20-opening-payoff")
+	await _capture("11.21-opening-payoff")
 	# The brief's missing hand-off check: five seconds after the lit payoff, the
 	# same friend must name the next want and both next-want points must project
 	# inside the player's actual camera. This is projection, not a ray occlusion
@@ -336,7 +361,7 @@ func _scenario() -> void:
 			visible_points += 1
 	_check(next_spoken, "At payoff +5 s Honey names the next want in words")
 	_check(next_points.size() > 0 and visible_points == next_points.size(), "At payoff +5 s both next-want points are on the player camera (%d/%d)" % [visible_points, next_points.size()])
-	await _capture("11.20-opening-handoff")
+	await _capture("11.21-opening-handoff")
 	# The close payoff frame is the controlled after image. An earlier walk-back
 	# attempt stopped 13.5 m short after dodging scenery and captured anyway;
 	# that was not a wide shot, so it is deliberately gone rather than relabelled.

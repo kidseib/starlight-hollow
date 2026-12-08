@@ -51,6 +51,44 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.21 — both opening stalls are measured, and still red
+
+11.21 is an evidence build, not a performance pass. Both repeatable stalls were
+traced cold from fresh processes, the causes were narrowed to renderer-side
+work, and the two harnesses now fail honestly instead of hiding a p95. No
+gameplay, content, caption or opening-arc change ships in this build.
+
+**11.21 build and evidence (known blocker, not a green release):**
+`builds/2026-12-08_0625_11.21/` (**197,084,264** bytes, SHA-256
+`076cb52fd5ab65717af144babb2c1f7b047a312e648ed8819d787cd5e4ae732c`).
+- Packaged first-five, two cold runs: **140.50 ms** and **141.29 ms**, two
+  `golden_bud` frames over budget in each. The spike frame reports
+  `setup_cpu_ms=566`, process 14.7 ms and ~10 ms of GPU work; a geometry probe
+  found no new visible geometry on that frame. The cost is deferred renderer
+  setup after the opening-completion activation, not a draw burst or a new mesh
+  draw.
+- Opening payoff probe, two cold runs: **602.29 ms** and **604.25 ms**, 22
+  checks with the payoff-frame check failing. It is not process time and only
+  121 ms is setup; the remaining wait is still not isolated.
+- The full suite passed **48/48, exit 0** in one uninterrupted run.
+- The +5 s hand-off still now exists (`11.21-opening-handoff.png`), and both
+  hand-off assertions pass.
+
+The unproven Starlight Lantern sky warmup was removed. Hub, star, GateBloom and
+voice-playback warmup experiments did not remove either stall and are not in the
+shipped tree. The full investigation is in
+[`docs/iterations/97-renderer-stall-instrumentation-11.21.md`](docs/iterations/97-renderer-stall-instrumentation-11.21.md).
+
+### What you'll notice in this build
+
+- **Nothing changes in play.** The opening, its captions and the hand-off are
+  the same as 11.20.
+- **The hand-off now has a still:** the +5 s view after the lantern wakes is in
+  the stamp for review.
+- **The performance gate stays red:** reaching the Grove arch still costs two
+  short stalls on a cold start, and the lit lantern still has one long stall.
+  This build measures them; it does not claim to have fixed them.
+
 ## Build 11.20 — the lantern reads first, and the next want is visible
 
 The opening composition now starts on the destination. The Starlight Lantern is

@@ -14,6 +14,16 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The two cold-start opening stalls are now measured, and both remain red.**
+  The packaged first-five spike records **566 ms of renderer setup CPU** (only
+  ~10 ms of GPU work and no new visible geometry) on the frame after the Grove
+  arch opens; two cold runs measured **140.50 ms** and **141.29 ms**. The lit
+  payoff measured **602.29 ms** and **604.25 ms** cold, with only 121 ms of
+  setup and 9 ms of process time. Neither stall is fixed; the gate was not
+  relaxed. The unproven sky warmup was removed, a cold +5 s hand-off still was
+  added, and the full suite passed 48/48. Automated evidence only; no human or
+  child playtest.
+
 - **The opening lantern is centred at spawn, and the next want survives the
   payoff.** The first view now aims at the Starlight Lantern body instead of the
   clipped sky corner; its destination reads at **(616,323)** in 1280×720, with

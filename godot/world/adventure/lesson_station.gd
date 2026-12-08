@@ -52,6 +52,7 @@ var beat_player: AudioStreamPlayer3D
 var beat_audio := {}
 var focused := true
 var focus_layers := {}
+var focus_bodies: Array[StaticBody3D] = []
 ## Non-empty when this stop teaches by doing instead of by zapping an answer
 ## row. "carry" lessons put loose stones in the world and ask the child to bring
 ## the right one to the hollow; "step" lessons put letter stones on the ground
@@ -758,7 +759,10 @@ func set_focus(active: bool) -> void:
 	var leaving := not active and focused
 	focused = active
 	visible = active
-	for body: StaticBody3D in find_children("*", "StaticBody3D", true, false):
+	if focus_bodies.is_empty():
+		for body: Node in find_children("*", "StaticBody3D", true, false):
+			focus_bodies.append(body as StaticBody3D)
+	for body: StaticBody3D in focus_bodies:
 		if body is ZapTarget:
 			if leaving:
 				focus_layers[body] = body.collision_layer

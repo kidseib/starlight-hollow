@@ -734,6 +734,7 @@ func _capture_spike(elapsed: float) -> void:
 	var details := {
 		"at": elapsed,
 		"stage": _stage_at(elapsed),
+		"setup_cpu_ms": RenderingServer.get_frame_setup_time_cpu() * 1000.0,
 		"player": [explorer.global_position.x, explorer.global_position.y, explorer.global_position.z],
 		"camera_rotation": [explorer.camera.rotation.x, explorer.camera.rotation.y, explorer.camera.rotation.z],
 		"prompt": game.hud.prompt_text,
