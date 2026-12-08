@@ -18,6 +18,20 @@ static func material(color: Color, glow: float = 0.0) -> StandardMaterial3D:
 	return result
 
 
+## Primitives are shared by parameter, not minted per prop. The 11.23 inventory
+## found 1,722 mesh instances owning 1,589 separate mesh resources (530 spheres,
+## 285 cylinders, 167 boxes) — every one a vertex/index upload on its first draw.
+## Nothing in the project mutates a primitive's parameters after creation, so the
+## look is unchanged; only the resource count is.
+static var _primitive_cache := {}
+
+
+static func _primitive(key: String, build: Callable) -> Mesh:
+	if not _primitive_cache.has(key):
+		_primitive_cache[key] = build.call()
+	return _primitive_cache[key]
+
+
 static func place(parent: Node3D, mesh: Mesh, at: Vector3, surface: Material) -> MeshInstance3D:
 	var item := MeshInstance3D.new()
 	item.mesh = mesh
@@ -28,35 +42,43 @@ static func place(parent: Node3D, mesh: Mesh, at: Vector3, surface: Material) ->
 
 
 static func box(parent: Node3D, size: Vector3, at: Vector3, surface: Material) -> MeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
+	var mesh := _primitive("box:%.3f,%.3f,%.3f" % [size.x, size.y, size.z], func() -> Mesh:
+		var built := BoxMesh.new()
+		built.size = size
+		return built) as BoxMesh
 	return place(parent, mesh, at, surface)
 
 
 static func orb(parent: Node3D, radius: float, at: Vector3, surface: Material) -> MeshInstance3D:
-	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	mesh.radial_segments = 16
-	mesh.rings = 8
+	var mesh := _primitive("orb:%.3f" % radius, func() -> Mesh:
+		var built := SphereMesh.new()
+		built.radius = radius
+		built.height = radius * 2.0
+		built.radial_segments = 16
+		built.rings = 8
+		return built) as SphereMesh
 	return place(parent, mesh, at, surface)
 
 
 static func column(parent: Node3D, radius: float, height: float, at: Vector3, surface: Material, sides := 12) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = height
-	mesh.radial_segments = sides
+	var mesh := _primitive("col:%.3f:%.3f:%d" % [radius, height, sides], func() -> Mesh:
+		var built := CylinderMesh.new()
+		built.top_radius = radius
+		built.bottom_radius = radius
+		built.height = height
+		built.radial_segments = sides
+		return built) as CylinderMesh
 	return place(parent, mesh, at, surface)
 
 
 static func ring(parent: Node3D, radius: float, thickness: float, at: Vector3, surface: Material) -> MeshInstance3D:
-	var mesh := TorusMesh.new()
-	mesh.inner_radius = radius - thickness
-	mesh.outer_radius = radius
-	mesh.rings = 24
-	mesh.ring_segments = 8
+	var mesh := _primitive("ring:%.3f:%.3f" % [radius, thickness], func() -> Mesh:
+		var built := TorusMesh.new()
+		built.inner_radius = radius - thickness
+		built.outer_radius = radius
+		built.rings = 24
+		built.ring_segments = 8
+		return built) as TorusMesh
 	return place(parent, mesh, at, surface)
 
 

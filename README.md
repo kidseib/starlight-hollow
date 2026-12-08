@@ -51,6 +51,28 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.23 — the Meadow's props are shared; the wait is still long and now says so
+
+A headless inventory found the Meadow owning **1,722 mesh instances and 1,589
+separate mesh resources** — 530 spheres and 285 cylinders minted one at a time.
+`Scenery` now shares primitives by parameter, so the count is **867**. Nothing
+visibly changes; the spawn still before and after is identical apart from
+particle phase.
+
+It did **not** shorten the veil: 12,597 / 13,432 ms against 12,595 / 12,744 ms,
+and press-to-control 34,751 / 35,572 ms against 34,765 / 34,927 ms — inside the
+run-to-run spread. The measurement says the cost is per-frame draw work (1,722
+draws per warm frame), not the number of mesh resources; draw-call merging is the
+next lever, and it needs its own pass.
+
+The gate now states what a child would accept — **2.5 s** of veil and **22 s** to
+control — and therefore **fails both cold runs**. It is not to be raised to make
+a run pass.
+
+**What you'll notice in this build:** nothing in the look; the world is built
+from shared props and uses less memory. The long wait before you can move is
+unchanged, and this build says so instead of hiding it.
+
 ## Build 11.22b — the wait before play is shorter, and now it is gated
 
 11.22 measured the cost nobody had measured: after the storybook cinematic the

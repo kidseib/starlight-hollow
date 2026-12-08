@@ -1,11 +1,12 @@
 class_name QaFirstFive
 extends Node
 
-## Ceilings, not targets. The veil should be 2.5 s and press-to-control 20 s;
-## these are the numbers a run is allowed to reach before it fails. 11.22
-## measured 14,563 ms of veil and 36,675 ms to control with no gate at all.
-const WARMUP_BUDGET_MS := 13000
-const CONTROL_BUDGET_MS := 35000
+## Ceilings a child would accept, not today's numbers. The veil must be under
+## 2.5 s and press-to-control under 22 s; the measured 11.22b state (12.6 s and
+## 34.8 s) fails both, on purpose, until the first-view set is actually cheap.
+## Never raise these to make a run pass.
+const WARMUP_BUDGET_MS := 2500
+const CONTROL_BUDGET_MS := 22000
 ## Packaged first-five-minutes route. Unlike the editor captures under
 ## `tools/qa/`, this file is inside the export filter, so an exported EXE can
 ## run the real title, cold open, walking, zapping, the Meadow color lesson,
