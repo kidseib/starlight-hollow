@@ -483,12 +483,17 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when:
 	end.y = 0.0
 	if end.length() > tolerance:
 		_note("walk_to %s stopped %.1f m short after %d dodge(s)" % [str(target), end.length(), dodges])
-		print("WALK_DIAG target=%s pos=%s flat=%.2f active=%s mouse=%s modal=%s book=%s travel=%s voice=%s queue=%d yaw=%.3f want_yaw=%.3f vel=%.2f frames=%d wall_ms=%d" % [
+		var panels := []
+		for panel_name in ["import_window", "options", "comfort", "gate", "codex", "celebration_book"]:
+			var panel: Variant = game.hud.get(panel_name)
+			if is_instance_valid(panel) and panel.visible:
+				panels.append(panel_name)
+		print("WALK_DIAG target=%s pos=%s flat=%.2f active=%s mouse=%s modal=%s book=%s travel=%s voice=%s queue=%d yaw=%.3f want_yaw=%.3f vel=%.2f frames=%d wall_ms=%d panels=%s" % [
 			str(target), str(explorer.global_position), end.length(), str(explorer.active),
 			str(Input.mouse_mode), str(game.hud.modal_open()), str(game.hud.celebration_book_open()),
 			str(game.travel_queued), str(game.voice.playing), game.line_queue.size(),
 			explorer.rotation.y, _yaw_to(target), explorer.velocity.length(),
-			Engine.get_physics_frames(), Time.get_ticks_msec() - started,
+			Engine.get_physics_frames(), Time.get_ticks_msec() - started, str(panels),
 		])
 	return end.length() <= tolerance
 

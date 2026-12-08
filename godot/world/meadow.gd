@@ -684,6 +684,11 @@ func _begin_play() -> void:
 			navigation = opening.current_position()
 			guide_time = 7.0
 			_record(opening.intro_line())
+	elif _opening_arc():
+		# Honey's lantern ask is the only opening line. The old onboarding
+		# caption was a worksheet instruction and must not return after the
+		# first sunbeam.
+		pass
 	elif progress.solved.is_empty():
 		opening_step = 0
 		opening_origin = explorer.position
@@ -1038,7 +1043,8 @@ func _physics_process(delta: float) -> void:
 		var wait := 11.0 if progress.upgrades.has("bell") else 24.0
 		if idle_guide >= wait:
 			idle_guide = 0
-			_guide()
+			if not _opening_arc():
+				_guide()
 	if travel_queued:
 		return
 	if is_instance_valid(sky_writer):
@@ -1554,7 +1560,7 @@ func _travel(id: String) -> void:
 	opening_step = -1
 	hud.practice_step = -1
 	_refresh_status()
-	if not _story_intro():
+	if not _opening_arc() and not _story_intro():
 		_guide()
 
 
@@ -1636,6 +1642,12 @@ func _mystery_clue() -> void:
 
 
 func _update_prompt() -> void:
+	# The first three zones demonstrate with a warm stone or prop, never with a
+	# line of teacher text in the HUD. The dedicated opening cues live in
+	# StarlightLantern and LessonStation; this layer stays quiet.
+	if _opening_arc():
+		hud.set_prompt("")
+		return
 	var message := ""
 	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
 		message = "✦  Plant the golden star at the Star Tree"
@@ -1676,7 +1688,17 @@ func _update_prompt() -> void:
 	hud.set_prompt(message)
 
 
+func _opening_arc() -> bool:
+	# The normal campaign can visit these same three zones without ever starting
+	# the lantern loop. Solving the Meadow shape lesson is the existing signal
+	# that the child has moved on to the regular campaign, so its zone guide and
+	# HUD prompt must play normally from then on.
+	return island.id in ["meadow", "grove", "words"] and not progress.story.get("star-lantern-lit", false) and progress.solved.is_empty()
+
+
 func _guide() -> void:
+	if _opening_arc():
+		return
 	var line: Array
 	var at := explorer.position
 	if island.id == "hollow":
@@ -2322,6 +2344,8 @@ func _next_chapter_line() -> Array:
 
 
 func _story_intro() -> bool:
+	if _opening_arc():
+		return false
 	if island.id == "meadow":
 		return false
 	# The Grove Guardian owns its own greeting, spoken in person beside the Sun

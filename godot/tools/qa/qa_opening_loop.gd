@@ -14,6 +14,14 @@ extends "res://tools/qa/qa_base.gd"
 ## writes a still so the visibility claim has a frame behind it.
 
 const DESTINATION := Vector3(-38.0, 34.0, -38.0)
+const FORBIDDEN_OPENING_TEXT := [
+	"Explore this island",
+	"Find a glowing sign",
+	"Zap a sign",
+	"Find the three missing pages",
+	"Put the sun first",
+	"Step on the",
+]
 
 var route_start := 0
 var route_seconds := 0.0
@@ -36,6 +44,8 @@ func _scenario() -> void:
 		return
 	await _seconds(1.5)
 	initial_sunbeams = game.progress.sunbeam_count()
+	_check_wick_reload()
+	_assert_opening_quiet("spawn")
 	await _sample_destination("spawn")
 	await _capture("11.19-opening-spawn")
 	_harvest_fun()
@@ -122,6 +132,7 @@ func _scenario() -> void:
 		_check(false, "Walking the arch carries the measure into Grove")
 		return
 	await _seconds(1.0)
+	_assert_opening_quiet("Grove arrival")
 	await _sample_destination("one-third Grove")
 	await _capture("11.19-opening-grove-arrival")
 	_harvest_fun()
@@ -143,6 +154,14 @@ func _scenario() -> void:
 	if not game.progress.story.get("star-wick", false):
 		_check(false, "Walking within reach of the storybook takes the star wick")
 		return
+	game.star_lantern.refresh_island(game.island)
+	_check(is_instance_valid(game.star_lantern.carried_root), "A carried wick stays visible when the island refreshes")
+	# Step back out of the open book so the still actually shows the carried
+	# gold wick above the child, rather than the inside of a page.
+	var wick_back := wick_ground + Vector3(0, 0, 5.0)
+	wick_back.y = game.island._ground_at(wick_back.x, wick_back.z)
+	await _walk_to(wick_back, 1.4, 14.0)
+	await _seconds(0.35)
 	await _capture("11.19-opening-wick")
 	_harvest_fun()
 
@@ -176,6 +195,7 @@ func _scenario() -> void:
 		_check(false, "Walking the arch carries the measure into Words")
 		return
 	await _seconds(1.0)
+	_assert_opening_quiet("Words arrival")
 	await _sample_destination("two-thirds Words")
 	await _capture("11.19-opening-words-arrival")
 	_harvest_fun()
@@ -205,14 +225,12 @@ func _scenario() -> void:
 	await _pitch_to(DESTINATION)
 	await _seconds(0.25)
 	await _capture("11.19-opening-payoff")
-	# Then step back down the open path so the after frame also shows the changed
-	# skyline (lantern, column and permanent glow).
-	var back := Vector3(-38.0, game.island._ground_at(-38.0, -20.0), -20.0)
-	await _walk_to(back, 1.6, 30.0)
-	await _turn_to(DESTINATION, 0.08)
-	await _pitch_to(DESTINATION)
-	await _seconds(0.8)
-	await _capture("11.19-opening-payoff-wide")
+	# The close payoff frame is the controlled after image. An earlier walk-back
+	# attempt stopped 13.5 m short after dodging scenery and captured anyway;
+	# that was not a wide shot, so it is deliberately gone rather than relabelled.
+	var disk_story := _latest_disk_story()
+	_check(disk_story.has("star-lantern-lit"), "The disk checkpoint, not only memory, contains the lit lantern")
+	_check(disk_story.has("star-wick"), "The disk checkpoint keeps the collected star wick")
 
 	# --- The honest ledger ----------------------------------------------------
 	var sunbeams: int = int(game.progress.sunbeam_count()) - initial_sunbeams
@@ -230,6 +248,61 @@ func _scenario() -> void:
 		route_seconds, fun_total, story_events, interactions, per_minute, JSON.stringify(on_screen),
 	])
 	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=0 forced_control=0")
+
+
+func _check_wick_reload() -> void:
+	# A focused save/reload of the wick state, on a throwaway base, so a child
+	# who quits after the storybook and comes back still carries the wick and has
+	# not accidentally been given the finished lantern.
+	var base: String = str(game.save_base) + "-qa-wick-reload"
+	for slot in 2:
+		var old := "%s-%d.json" % [base, slot]
+		if FileAccess.file_exists(old):
+			DirAccess.remove_absolute(old)
+	var first := AdventureSave.new(game.catalog, base)
+	first.story["star-wick"] = true
+	first.write()
+	var second := AdventureSave.new(game.catalog, base)
+	var kept: bool = second.story.get("star-wick", false) and not second.story.get("star-lantern-lit", false)
+	for slot in 2:
+		var path := "%s-%d.json" % [base, slot]
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	_check(kept, "A saved star wick reloads as carried and still unlit")
+
+
+func _latest_disk_story() -> Array:
+	var best_revision := -1
+	var best_story: Array = []
+	for slot in 2:
+		var path := "%s-%d.json" % [str(game.progress.base), slot]
+		var raw := FileAccess.get_file_as_string(path)
+		if raw.is_empty():
+			continue
+		var parser := JSON.new()
+		if parser.parse(raw) != OK or not parser.data is Dictionary:
+			continue
+		var data: Dictionary = parser.data
+		var revision := int(data.get("revision", -1))
+		var story: Variant = data.get("story", [])
+		if revision > best_revision and story is Array:
+			best_revision = revision
+			best_story = story
+	return best_story
+
+
+func _assert_opening_quiet(label: String) -> void:
+	var caption := ""
+	var prompt := ""
+	if is_instance_valid(game.hud):
+		prompt = str(game.hud.prompt_text)
+		if is_instance_valid(game.hud.caption):
+			caption = str(game.hud.caption.text)
+	var found: Array[String] = []
+	for phrase: String in FORBIDDEN_OPENING_TEXT:
+		if caption.contains(phrase) or prompt.contains(phrase):
+			found.append(phrase)
+	_check(found.is_empty(), "No worksheet instruction is visible at %s (caption='%s' prompt='%s')" % [label, caption, prompt])
 
 
 func _wait_for_control() -> bool:

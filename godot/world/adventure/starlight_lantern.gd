@@ -15,7 +15,6 @@ const OPENING_ZONES := ["meadow", "grove", "words"]
 var game: Node
 var explorer: Explorer
 var progress: AdventureSave
-var catalog: AdventureContent
 var island: IslandRuntime
 
 var sky: Node3D
@@ -27,13 +26,13 @@ var shaft_sprite: Sprite3D
 var beam: MeshInstance3D
 var upper_beam: MeshInstance3D
 var beacon: MeshInstance3D
-var beam_material: StandardMaterial3D
 var light: OmniLight3D
 var motes: Node3D
 
 var wick_root: Node3D
 var wick_glow: MeshInstance3D
 var wick_light: OmniLight3D
+var carried_root: Node3D
 
 var plinth: Node3D
 var plinth_socket: MeshInstance3D
@@ -60,7 +59,6 @@ func setup(host: Node) -> void:
 	game = host
 	explorer = game.explorer
 	progress = game.progress
-	catalog = game.catalog
 	zone = game.island.id
 	lit = progress.story.get("star-lantern-lit", false)
 	carrying = progress.story.get("star-wick", false) and not lit
@@ -80,7 +78,11 @@ func refresh_island(value: IslandRuntime) -> void:
 	wick_root = null
 	if is_instance_valid(plinth):
 		plinth.queue_free()
-	plinth = null
+		plinth = null
+	if carrying:
+		_build_carried()
+	else:
+		_free_carried()
 	sky.visible = zone in OPENING_ZONES or lit
 	if zone == "grove" and not lit and not carrying:
 		_build_wick()
@@ -174,7 +176,6 @@ func _build_sky() -> void:
 	# across the meadow. It is the lantern's own spill, not a waypoint arrow.
 	upper_beam = Scenery.column(sky, 1.10, 15.0, Vector3(0, 11.0, 0), beam_dark, 18)
 	upper_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	beam_material = beam_dark
 
 	light = OmniLight3D.new()
 	light.position = Vector3.ZERO
@@ -286,9 +287,10 @@ func _apply_lit() -> void:
 		shaft_sprite.modulate = Color(1.0, 0.90, 0.68, 0.72) if lit else Color(1.0, 0.84, 0.58, 0.38)
 	beam.material_override = beam_warm if lit else beam_dark
 	upper_beam.material_override = beam_warm if lit else beam_dark
-	beam_material = beam.material_override
 	light.light_energy = 2.4 if lit else 0.18
 	motes.visible = lit
+	if lit:
+		_free_carried()
 	if is_instance_valid(plinth_socket):
 		plinth_socket.material_override = Scenery.material(Color("#ffe9a3"), 2.0) if lit else Scenery.material(Color("#6d5b3e"), 0.05)
 	if is_instance_valid(plinth_ring):
@@ -317,6 +319,16 @@ func _process(delta: float) -> void:
 	if is_instance_valid(wick_root) and not lit:
 		wick_root.rotation.y += delta * 0.65
 		wick_glow.scale = Vector3(0.82, 1.35 + sin(pulse * 2.6) * 0.08, 0.82)
+	if carrying and is_instance_valid(explorer):
+		if not is_instance_valid(carried_root):
+			_build_carried()
+		if is_instance_valid(carried_root):
+			# Explorer is first-person: a wick above the feet is above the camera.
+			# Hold it just in front of the eye, low enough not to cover the path.
+			var camera := explorer.camera
+			var forward := -camera.global_transform.basis.z
+			carried_root.global_position = camera.global_position + forward * 1.55 - camera.global_transform.basis.y * 0.40 + camera.global_transform.basis.x * 0.16
+			carried_root.rotation.y += delta * 1.3
 	_check_route()
 
 
@@ -353,6 +365,7 @@ func _collect_wick() -> void:
 	carrying = true
 	progress.story["star-wick"] = true
 	progress.write()
+	_build_carried()
 	if is_instance_valid(wick_root):
 		wick_root.queue_free()
 	wick_root = null
@@ -363,11 +376,39 @@ func _collect_wick() -> void:
 		island.honey.cheer(1.0)
 
 
+func _build_carried() -> void:
+	if is_instance_valid(carried_root) or not is_instance_valid(explorer):
+		return
+	carried_root = Node3D.new()
+	carried_root.name = "CarriedStarlightWick"
+	add_child(carried_root)
+	var gold := Scenery.material(Color("#e39a2d"), 0.35)
+	var orb := Scenery.orb(carried_root, 0.09, Vector3.ZERO, gold)
+	orb.scale = Vector3(0.85, 1.35, 0.85)
+	orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var curl := Scenery.ring(carried_root, 0.13, 0.024, Vector3(0, 0.01, 0), Scenery.material(Color("#ffe6a0"), 0.5))
+	curl.rotation.x = PI * 0.5
+	curl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ffd58b")
+	light.light_energy = 0.35
+	light.omni_range = 2.4
+	light.shadow_enabled = false
+	carried_root.add_child(light)
+
+
+func _free_carried() -> void:
+	if is_instance_valid(carried_root):
+		carried_root.queue_free()
+	carried_root = null
+
+
 func _light_lantern() -> void:
 	if lit:
 		return
 	lit = true
 	carrying = false
+	_free_carried()
 	progress.story["star-lantern-lit"] = true
 	progress.write()
 	_apply_lit()
