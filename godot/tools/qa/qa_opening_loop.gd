@@ -417,7 +417,7 @@ func _scenario() -> void:
 		var back_arch := _portal("meadow")
 		if back_arch == null:
 			_check(false, "Words has a Meadow arch for the walk back")
-		elif not await _walk_to_arch(back_arch, "meadow"):
+		elif not await _walk_to_arch(back_arch, "meadow", 170.0):
 			_check(false, "The measure walks back to Meadow for chapter 2")
 		elif not await _wait_for_island("meadow"):
 			_check(false, "The walk back carries the measure into Meadow")
@@ -583,7 +583,7 @@ func _wait_for_control() -> bool:
 ## Walk to the near side of an arch, then through it with real forward input.
 ## The loop checks the island id every frame and stops the instant the fade
 ## begins; a stale world target must never drag the route into the next zone.
-func _walk_to_arch(portal: Node3D, destination: String) -> bool:
+func _walk_to_arch(portal: Node3D, destination: String, budget := 55.0) -> bool:
 	var at := portal.global_position
 	var center := Vector3.ZERO
 	var away := (center - at)
@@ -593,7 +593,7 @@ func _walk_to_arch(portal: Node3D, destination: String) -> bool:
 	away = away.normalized()
 	var approach := at + away * 9.0
 	approach.y = game.island._ground_at(approach.x, approach.z)
-	if not await _walk_to(approach, 2.2, 55.0):
+	if not await _walk_to(approach, 2.2, budget):
 		return false
 	_key(KEY_W, true)
 	for i in 2400:

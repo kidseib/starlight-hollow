@@ -19,8 +19,8 @@ signal hinted
 signal payoff
 
 const AT := Vector3(-6.5, 0.0, 24.0)
-const ASK_RADIUS := 10.5
-const HINT_RADIUS := 6.5
+const ASK_RADIUS := 7.5
+const HINT_RADIUS := 6.0
 const HINT_AFTER := 11.0
 
 const ASK_LINE := ["meadow-return-ask", "This little lantern is dark too. Zap it, and its light will climb up to the sleeping one."]

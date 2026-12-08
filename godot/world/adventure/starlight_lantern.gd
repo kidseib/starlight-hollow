@@ -394,13 +394,19 @@ func light_next_want(index: int, with_light := true) -> bool:
 		warm.albedo_color = Color("#ffe0a3")
 		warm.emission_enabled = true
 		warm.emission = Color("#ffdf9d")
-		warm.emission_energy_multiplier = 1.35
+		warm.emission_energy_multiplier = 2.4
 		mesh.material_override = warm
 	if with_light:
+		# At ninety metres a recoloured paper ball still reads as "pale lantern".
+		# An awake sleeper gets a halo the same size as the big lantern's, so the
+		# child can see from the Meadow that their zap changed the sky.
+		var halo := Scenery.ring(hanging, 1.62, 0.11, Vector3.ZERO, Scenery.material(Color("#ffe7aa"), 2.2))
+		halo.rotation.x = PI * 0.5
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var spill := OmniLight3D.new()
 		spill.light_color = Color("#ffdf9d")
-		spill.light_energy = 1.1
-		spill.omni_range = 5.0
+		spill.light_energy = 2.2
+		spill.omni_range = 9.0
 		spill.shadow_enabled = false
 		hanging.add_child(spill)
 	return true
