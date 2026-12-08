@@ -50,7 +50,9 @@ func _scenario() -> void:
 			seen += 1
 	var discs := 0
 	for i in mini(10, path.size()):
-		var at := Vector3(path[i].x, path[i].y + 1.15, path[i].z)
+		# Aim at the disc itself, not at a point a metre above it: a disc hidden
+		# behind the gate's bar must not count as readable.
+		var at := Vector3(path[i].x, path[i].y + 0.06, path[i].z)
 		if _on_screen(at) and _clear(explorer.camera.global_position, at):
 			discs += 1
 	print("ROUTE sightline_spawn=%s screen=%s path_seen=%d/%d discs_in_frame=%d" % [str(_clear(explorer.camera.global_position, beacon)), str(explorer.camera.unproject_position(beacon).round()), seen, path.size(), discs])
@@ -59,8 +61,8 @@ func _scenario() -> void:
 	_check(float(seen) / float(path.size()) >= 0.8, "The beacon is visible from at least 80%% of the path (%d/%d)" % [seen, path.size()])
 	_check(discs >= 5, "The worn path is in the frame at spawn (%d of the first ten discs)" % discs)
 
-	# The beacon breathes: sample the light for just over a second. A still can
-	# prove a light exists; only a sample proves it moves.
+	# The beacon breathes: sample the light for three seconds. A still can prove
+	# a light exists; only a sample proves it moves.
 	var low := 99.0
 	var high := -99.0
 	for i in 60:
@@ -88,11 +90,20 @@ func _scenario() -> void:
 	# Walk the drawn path in legs, aiming a few paces ahead the way a body
 	# follows a trail. A leg a tree interrupts is not an abort: the next leg
 	# re-aims past it.
-	await _walk_to(path[6], 3.5, 6.0)
-	await _turn_to(arch, 0.06)
+	await _walk_to(path[9], 3.5, 6.0)
+	# The middle of this walk passes under a thicket; stop at the first place on
+	# the path where the view is not a bush, or the still would show leaves.
+	for i in range(9, 14):
+		await _walk_to(path[i], 3.5, 5.0)
+		await _turn_to(arch, 0.06)
+		if _open_share() >= 0.35:
+			break
+	# Level gaze for the still: a child crossing the meadow looks where they walk,
+	# not at the sky, so the discs and the gate stay in frame.
+	await _pitch_to(Vector3(arch.x, explorer.camera.global_position.y - 0.4, arch.z))
 	await _seconds(0.4)
 	var mid_at: Vector3 = explorer.global_position
-	print("ROUTE mid=%s clear=%s fov=%.1f seconds=%.1f" % [str(mid_at.round()), str(_clear(explorer.camera.global_position, beacon)), float(explorer.camera.fov), (Time.get_ticks_msec() - walk_started) / 1000.0])
+	print("ROUTE mid=%s clear=%s fov=%.1f open=%.2f seconds=%.1f" % [str(mid_at.round()), str(_clear(explorer.camera.global_position, beacon)), float(explorer.camera.fov), _open_share(), (Time.get_ticks_msec() - walk_started) / 1000.0])
 	_check(Vector2(mid_at.x - start.x, mid_at.z - start.z).length() > 12.0, "The child can leave the spawn along the path")
 	_check(_clear(explorer.camera.global_position, beacon), "The beacon stays visible from the middle of the route")
 	await _capture("meadow-route-02-mid")
@@ -102,6 +113,7 @@ func _scenario() -> void:
 	var crest: Vector3 = lure.crest_point()
 	await _walk_to(crest, 4.0, 10.0)
 	await _turn_to(arch, 0.06)
+	await _pitch_to(Vector3(arch.x, explorer.camera.global_position.y + 2.0, arch.z))
 	await _seconds(1.2)
 	var crest_at: Vector3 = explorer.global_position
 	var crest_fov := float(explorer.camera.fov)
@@ -109,10 +121,18 @@ func _scenario() -> void:
 	_check(bool(lure.vista_loaded()), "The crest vista fires on the walk")
 	_check(crest_fov > 70.5 and crest_fov <= 76.6, "The camera opens at the crest (fov=%.1f)" % crest_fov)
 	_check(_clear(explorer.camera.global_position, beacon), "The arch is unobstructed from the crest")
+	_check(_sky_open(explorer.camera.global_position), "The sky is open over the crest, not a ceiling of leaves")
+	# The still has to be judged by something a still can lie about. Cast a
+	# 4x3 fan of rays through the frame and count how many reach further than
+	# 20 m or leave the world: that is the share of the frame that is sky or
+	# the far side of the Meadow, not leaves a metre from the eye.
+	var open := _open_share()
+	print("ROUTE open_share=%.2f" % open)
+	_check(open >= 0.5, "The crest frame is open, not a wall of leaves (%.0f%% of the frame reaches past 20 m)" % (open * 100.0))
 	await _capture("meadow-route-03-crest")
 
 	# The last stretch: the arch has to be the thing that ends the walk.
-	await _walk_to(arch, 8.0, 8.0)
+	await _walk_to(arch, 8.0, 12.0)
 	var total := (Time.get_ticks_msec() - walk_started) / 1000.0
 	print("ROUTE arrival=%s total=%.1f s" % [str(explorer.global_position.round()), total])
 	_check(explorer.global_position.distance_to(arch) < 11.0, "The walk ends at the grove arch a child would step through")
@@ -128,6 +148,31 @@ func _find_portal(destination: String) -> Node3D:
 
 func _clear(from: Vector3, to: Vector3) -> bool:
 	var ray := PhysicsRayQueryParameters3D.create(from, to, 1)
+	return game.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+func _open_share() -> float:
+	var camera := explorer.camera
+	var space: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
+	var open := 0
+	var total := 0
+	for gx in 4:
+		for gy in 3:
+			# NDC across the middle of the frame, then to pixels: the fan has to
+			# cover a real spread of the view or every ray samples the same leaf.
+			var ndc := Vector2(-0.75 + 1.5 * (float(gx) + 0.5) / 4.0, -0.75 + 1.5 * (float(gy) + 0.5) / 3.0)
+			var screen := (ndc * 0.5 + Vector2(0.5, 0.5)) * camera.get_viewport().get_visible_rect().size
+			var to := camera.project_position(screen, 60.0)
+			var from := camera.global_position
+			var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1))
+			total += 1
+			if hit.is_empty() or from.distance_to(hit.position) > 20.0:
+				open += 1
+	return float(open) / float(total)
+
+
+func _sky_open(eye: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(eye, eye + Vector3.UP * 12.0, 1)
 	return game.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 

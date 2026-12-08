@@ -639,8 +639,9 @@ metre brass beacon with a breathing amber orb stands on the Letterleaf Grove
 arch, on screen from the spawn gate at `(313, 236)` in 1280×720. Eighteen worn
 path discs and one-sided edge stones run the 54.9 m from the gate to that arch,
 readable from the camera a child actually has. The highest ground in the middle
-of the walk is the crest: crossing it opens the lens from 70° to 76° for a
-moment, once per visit, and does nothing under reduced motion.
+of the walk is the crest: the highest late point where half the forward view is open, and
+crossing it opens the lens from 70° to 76° for a moment, once per visit, and
+does nothing under reduced motion.
 
 The route probe measures **18/18 path samples with a clear sightline** to the
 beacon at eye height, **8 of the first 10 worn discs** in the frame at spawn,

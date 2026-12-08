@@ -52,9 +52,9 @@ func _ready() -> void:
 	# The crest is a fact about the terrain: the highest ground on the line the
 	# child actually walks, not a number chosen to make a beat land.
 	_choose_route()
-	crest = _highest_on_path()
-	_build_path()
 	_build_beacon()
+	_choose_crest()
+	_build_path()
 
 
 ## The path a child can see: one continuous line of worn discs from the spawn
@@ -70,9 +70,67 @@ func _choose_route() -> void:
 	print("ROUTE_LURE points=%d span=%.1f" % [path_points.size(), span.length()])
 
 
+## The crest is where the walk actually opens. A vertical sky check is not
+## enough: the canopy can be open overhead and still wall the view forward. So
+## the test is the view itself: a fan of rays through the upper half of where a
+## child looks, at the beacon's bearing, and the share that reaches past 20 m.
+## The highest late point that clears half the fan wins. If none does, the walk
+## keeps its highest ground and the beat is only the lens, which is reported.
+func _choose_crest() -> void:
+	var orb := Vector3(arch.x, _ground(arch.x, arch.z) + BEACON_HEIGHT, arch.z)
+	var from := int(path_points.size() * 0.55)
+	var to := int(path_points.size() * 0.92)
+	var best := Vector3.ZERO
+	var best_y := -1000.0
+	var best_share := 0.0
+	for i in range(from, to):
+		var eye: Vector3 = path_points[i] + Vector3.UP * 1.6
+		if not _clear(eye, orb):
+			continue
+		var share := _view_share(eye, orb)
+		if share < 0.5:
+			continue
+		if path_points[i].y > best_y:
+			best_y = path_points[i].y
+			best = path_points[i]
+			best_share = share
+	if best != Vector3.ZERO:
+		crest = best
+		print("ROUTE_LURE crest=%s view=%.2f" % [str(crest.round()), best_share])
+		return
+	crest = _highest_on_path()
+	print("ROUTE_LURE crest=%s fallback (no open rise)" % str(crest.round()))
+
+
+## Share of seven rays across the upper half of the child's forward view that
+## reach past 20 m or leave the world. Mirrors the probe's frame measurement.
+func _view_share(eye: Vector3, orb: Vector3) -> float:
+	var flat := Vector2(orb.x - eye.x, orb.z - eye.z).normalized()
+	var space := get_world_3d().direct_space_state
+	var open := 0
+	var total := 0
+	for side in [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0]:
+		var dir := Vector3(flat.x, 0.0, flat.y).rotated(Vector3.UP, side * 0.55)
+		for lift in [0.0, 0.28, 0.5]:
+			var to: Vector3 = eye + (dir + Vector3.UP * float(lift)).normalized() * 22.0
+			var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, to, 1))
+			total += 1
+			if hit.is_empty() or eye.distance_to(hit.position) > 20.0:
+				open += 1
+	return float(open) / float(total)
+
+
+func _clear(from: Vector3, to: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(from, to, 1)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+func _sky_open(eye: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(eye, eye + Vector3.UP * 12.0, 1)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
 func _highest_on_path() -> Vector3:
-	# The rise in the middle of the walk, not the arch itself: a crest a child
-	# crosses before the gate, so the view opens on the way there.
 	var best := path_points[int(path_points.size() * 0.5)]
 	var best_y := -1000.0
 	var from := int(path_points.size() * 0.35)

@@ -10,7 +10,7 @@ Meadow gate, and the walk from there to Letterleaf Grove.
 - **A light on the horizon that is clearly a place.** A nine-and-a-half metre
   beacon stands on the Grove arch: a tapered brass post, a ring cage, a breathing
   amber orb in the cage, a halo that swells with it and one small light at its
-  foot. It is visible from the spawn gate, on the right-hand side of the view,
+  foot. It is visible from the spawn gate, left of the frame's centre,
   and it is the brightest vertical thing in the Meadow. The arch it stands on is
   also the thing you step through, so the light and the destination are the same
   object, not two.
@@ -19,9 +19,13 @@ Meadow gate, and the walk from there to Letterleaf Grove.
   every third disc mark the border a child would follow with their eyes. Nothing
   floats, nothing glows, nothing is above the grass. The path is judged from the
   camera a child actually has, not from above.
-- **One beat on the rise.** The highest ground in the middle of the walk (35–78 %
-  of the line) is the crest. Crossing it opens the lens from 70° to 76° over
-  1.2 s, holds it for 12 s and eases back at the same rate. It fires once per
+- **One beat on the rise.** The crest is chosen by the view, not the height: the
+  highest late point (55–92 % of the line) where at least half of a seven-ray fan
+  across the upper forward view reaches past 20 m. A vertical sky check was not
+  enough — the canopy can be open overhead and still wall the view forward — so
+  the first attempt put a 76° lens on a wall of leaves and was replaced. Crossing
+  the chosen point opens the lens from 70° to 76° over 1.2 s, holds it for 12 s
+  and eases back at the same rate. It fires once per
   visit, and only after chapter 1 is paid: chapter 1's own walk can pass near
   this rise, and its lens has to stay the lens its stills were taken with. Under
   reduced motion the lens never moves.
@@ -33,9 +37,9 @@ Meadow gate, and the walk from there to Letterleaf Grove.
 ## Why the lens lives in the Explorer now
 
 The first version tweened `camera.fov` directly, and the probe measured 70.0° at
-the crest: `Explorer._process` writes `camera.fov` every frame from its walk and
+the crest: `Explorer._physics_process` writes `camera.fov` every frame from its walk and
 fun kicks, so anything else animating the same property is overwritten. The
-offset is now `vista_kick` in `explorer.gd`, driven in the same `_process` that
+offset is now `vista_kick` in `explorer.gd`, driven in the same `_physics_process` that
 writes the lens, with `open_vista(amount, seconds, hold)`. Any other beat that
 wants to open the view uses that method.
 
@@ -48,12 +52,14 @@ Probe `godot/tools/qa/qa_meadow_route.gd`, run on the Windows runner:
 | Route | spawn `(0,-1,30)` → arch `(-30,-1,-16)`, **54.9 m**, 18 drawn samples |
 | Beacon on screen at spawn | **yes**, projects to `(313, 236)` in 1280×720 |
 | Sightline from the path at eye height | **18 / 18** samples clear to the beacon orb |
-| Crest | highest ground between 35 % and 78 % of the line, `(-12,-2,7)` |
+| Crest | highest **open-view** point in 55–92 % of the line: `(-25,-1,-8)`, view fan 0.67 |
 | Crest lens | **76.0°** measured (70° base + 6°), vista fired |
-| Walk on real input | spawn → arch in **17.0 s** (the run moves at the game's own speed) |
+| Crest frame | **58 %** of a 4×3 ray fan through the frame reaches past 20 m or leaves the world |
+| Walk on real input | spawn → arch in **18.1 s** (the run moves at the game's own speed) |
 | Worn discs in the frame at spawn | **8 of the first 10**, at eye height |
 | Beacon breathing | light energy swings **1.22–1.40**, sampled over three seconds |
-| Checks | **15 checks, 0 failures**, 58 s (the run seeds `star-lantern-lit`, the state the crest beat is for) |
+| Mid frame | **33 %** open: the middle of this walk passes under the thicket, and the still shows it |
+| Checks | **17 checks, 0 failures**, 60 s (the run seeds `star-lantern-lit`, the state the crest beat is for) |
 | Stills | `meadow-route-01-spawn.png`, `-02-mid.png`, `-03-crest.png` |
 
 Evidence directory: `godot/build/qa/12.27-route/`.
@@ -61,9 +67,11 @@ Evidence directory: `godot/build/qa/12.27-route/`.
 The stills are the argument. At spawn the gate frames the meadow and the beacon
 stands above the treeline at the far edge, with the worn discs leading out of
 the gate. At mid-route the beacon is still centred ahead, seen over the path
-between canopies. At the crest the near foliage drops away and the beacon sits
-against open sky with the path stones running to it: the frame opens where the
-ground does.
+between canopies. At the crest the near foliage drops away and the beacon stands against open
+sky with the path stones running to the arch, rocks framing it: the frame opens
+where the walk arrives. The mid-route still is the weaker one and is kept
+honest — the middle of the walk is under the canopy, so it shows path stones and
+a leaf close to the lens, not a vista.
 
 ## What this does not do
 
@@ -84,8 +92,8 @@ ground does.
   276, and the second boot **8/0** with `paid=true asked=false target=true
   sky_awake=true`. One earlier cold run on the same tree hit a single
   **81.89 ms** payoff frame, 1 over, and is kept in the stamp rather than
-  dropped; the repeat was clean. Its returning-child line measured **0.0 / 7.1 / 14.7 /
-  17.7 s** this time against the recorded 0.0 / 7.1 / 16.5 / 19.5 s; the ask,
+  dropped; the repeat was clean. Its returning-child line measured **0.0 / 7.1 / 14.8 /
+  17.8 s** this time against the recorded 0.0 / 7.1 / 16.5 / 19.5 s; the ask,
   the order and the flags are unchanged, and the earlier figure stays in the
   record rather than being overwritten.
 - This is automated evidence from stills and probe numbers. No child, no human
