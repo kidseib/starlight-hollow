@@ -405,6 +405,80 @@ func _scenario() -> void:
 	_check(disk_story.has("star-lantern-lit"), "The disk checkpoint, not only memory, contains the lit lantern")
 	_check(disk_story.has("star-wick"), "The disk checkpoint keeps the collected star wick")
 
+	# --- Chapter 2: the second ask, on the same clock ------------------------
+	# The child walks back to Meadow and meets the little dark lantern. This is
+	# measured on the same `route_start` clock as chapter 1, so the number is
+	# "cold start to the second payoff", not a second stopwatch.
+	var chapter2 := {"ask": false, "hint": false, "payoff": false, "seconds": -1.0, "ask_visible": false, "hint_visible": false}
+	var lantern: Node3D = game.meadow_return_lantern if is_instance_valid(game.meadow_return_lantern) else null
+	if lantern == null:
+		_check(false, "Meadow builds the chapter 2 ask lantern")
+	else:
+		var back_arch := _portal("meadow")
+		if back_arch == null:
+			_check(false, "Words has a Meadow arch for the walk back")
+		elif not await _walk_to_arch(back_arch, "meadow"):
+			_check(false, "The measure walks back to Meadow for chapter 2")
+		elif not await _wait_for_island("meadow"):
+			_check(false, "The walk back carries the measure into Meadow")
+		else:
+			var post := Vector3(lantern.global_position.x + 2.6, 0.0, lantern.global_position.z + 3.0)
+			post.y = game.island._ground_at(post.x, post.z)
+			var arrived := await _walk_to(post, 2.0, 70.0)
+			_check(arrived, "The measure walks to the little lantern")
+			for i in 240:
+				if bool(lantern.asked_once):
+					break
+				await _frames(1)
+			chapter2.ask = bool(lantern.asked_once)
+			var ask_caption := str(game.hud.caption.text)
+			chapter2.ask_visible = game.hud.caption_card.visible and ask_caption.to_lower().contains("little lantern")
+			_check(chapter2.ask, "Approaching the little lantern triggers the second ask")
+			_check(chapter2.ask_visible, "The second ask is visible in words on screen (caption='%s')" % ask_caption)
+			await _capture("11.26-return-ask")
+			# The hint must escalate: it is not the ask again, and it has to arrive
+			# on its own while the child stands there without zapping.
+			for i in 900:
+				if bool(lantern.hinted_once):
+					break
+				await _frames(1)
+			chapter2.hint = bool(lantern.hinted_once)
+			var hint_caption := str(game.hud.caption.text)
+			chapter2.hint_visible = hint_caption.to_lower().contains("press e")
+			_check(chapter2.hint, "Standing at the lantern escalates to a hint without a second action")
+			_check(chapter2.hint_visible and not hint_caption.to_lower().contains("climb up to the sleeping one"), "The hint escalates rather than repeating the ask (caption='%s')" % hint_caption)
+			await _capture("11.26-return-hint")
+			var payoff_point: Vector3 = lantern.global_position + Vector3(0.58, 1.78, 0)
+			for attempt in 6:
+				await _real_zap_at(payoff_point)
+				if bool(lantern.paid):
+					break
+			chapter2.payoff = bool(lantern.paid)
+			chapter2.seconds = (Time.get_ticks_msec() - route_start) / 1000.0
+			var sky_awake := false
+			if is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.next_wants) and game.star_lantern.next_wants.get_child_count() > 0:
+				sky_awake = game.star_lantern.next_wants.get_child(0).has_meta("awake")
+			_check(chapter2.payoff, "A real zap pays off the second ask")
+			_check(sky_awake, "The payoff lights the first sleeping return lantern in the sky")
+			await _turn_to(game.star_lantern.next_wants.get_child(0).global_position, 0.08)
+			await _pitch_to(game.star_lantern.next_wants.get_child(0).global_position)
+			await _seconds(0.3)
+			await _capture("11.26-return-payoff")
+			_check(game.progress.story.get("meadow-return-lit", false), "The second payoff is written to its own story flag")
+			_check(_latest_disk_story().has("meadow-return-lit"), "The second payoff reaches the disk checkpoint")
+			var reload := AdventureSave.new(game.catalog, str(game.save_base) + "-qa-return-reload")
+			reload.story["meadow-return-lit"] = true
+			reload.write()
+			var again := AdventureSave.new(game.catalog, str(game.save_base) + "-qa-return-reload")
+			var kept := bool(again.story.get("meadow-return-lit", false))
+			var repay := bool(lantern.paid) and lantern.target == null
+			_check(kept, "A reload keeps the second payoff instead of losing it")
+			_check(repay, "A lit chapter 2 lantern has no live zap target, so it cannot pay twice")
+			for slot in 2:
+				var path := "%s-%d.json" % [str(game.save_base) + "-qa-return-reload", slot]
+				if FileAccess.file_exists(path):
+					DirAccess.remove_absolute(path)
+
 	# --- The honest ledger ----------------------------------------------------
 	var sunbeams: int = int(game.progress.sunbeam_count()) - initial_sunbeams
 	var story_events: int = sunbeams + (1 if game.progress.story.get("star-wick", false) else 0) + (1 if game.progress.story.get("star-lantern-lit", false) else 0)
@@ -420,6 +494,7 @@ func _scenario() -> void:
 	print("OPENING_LOOP: seconds=%.1f fun=%d story=%d interactions=%d per_minute=%.1f destination=%s" % [
 		route_seconds, fun_total, story_events, interactions, per_minute, JSON.stringify(on_screen),
 	])
+	print("CHAPTER2: seconds=%.1f ask=%s ask_visible=%s hint=%s hint_visible=%s payoff=%s" % [chapter2.seconds, str(chapter2.ask), str(chapter2.ask_visible), str(chapter2.hint), str(chapter2.hint_visible), str(chapter2.payoff)])
 	_check(teleport_frames == 0, "The route makes no teleport-sized movement (max step %.2f m)" % max_horizontal_step)
 	_check(forced_control_frames == 0, "The route never forces the explorer active (inactive frames %d)" % forced_control_frames)
 	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=%d forced_control=%d max_step=%.2f" % [teleport_frames, forced_control_frames, max_horizontal_step])
