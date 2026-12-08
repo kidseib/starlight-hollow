@@ -112,6 +112,15 @@ captures the first over-budget frame, which is always the golden bud.
 - `MISSION_STATE.md`'s header (HEAD, version, milestone) and `HANDOFF.md`'s
   "current packaged proof" line now point at this pass.
 
+## Stamp drift (stated, not hidden)
+
+The EXE in `builds/2026-12-08_1120_11.22b-dev/` was built before the follow-up
+commit that starts `Meadow.warmup_ms` at `-1`, so inside that artifact a run with
+`--qa-no-warmup` would still report veil 0 and satisfy the handoff gate. Every
+number in this document comes from that EXE, and a run that does warm is
+identical either way. The fix is in source at HEAD; the artifact is not rebuilt
+for a one-line default.
+
 ## Not proven
 
 - No human, child, controller or touch review. The veil is shorter, not short.

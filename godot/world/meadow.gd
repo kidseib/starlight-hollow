@@ -358,7 +358,7 @@ func _notification(what: int) -> void:
 
 func _enter() -> void:
 	# Time-to-control is the child-facing cost of the whole handoff (cinematic
-	# plus veil), and until 11.23 nothing measured it: the veil gated no run.
+	# plus veil), and until 11.22b nothing measured it: the veil gated no run.
 	if play_started_ms == 0:
 		play_started_ms = Time.get_ticks_msec()
 	if is_instance_valid(cinematic) and cinematic.playing:
@@ -374,8 +374,8 @@ func _enter() -> void:
 	_begin_play()
 
 
-## Section stopwatch. The whole warmup was one opaque 14-16 s number until
-## 11.23; every section that decides where the time goes now reports itself, so
+## Section stopwatch. Until 11.22b the whole warmup was one opaque 14-16 s
+## number; now every section that decides where the time goes reports itself, so
 ## the split between "behind the veil" and "after control" is measured rather
 ## than guessed.
 func _perf_mark(label: String, since: int) -> int:
