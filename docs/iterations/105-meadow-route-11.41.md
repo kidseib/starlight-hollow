@@ -79,10 +79,12 @@ ground does.
   chapter-2 tail, and that tail fails in this run exactly as it failed in the
   recorded benchmark (`103`), so the earlier 86.5 s / 13 / 9.0 record is kept
   and this run is reported beside it. The probe is red in that tail, not green.
-- Chapter 2's outcome is unchanged: cold **32/0**, ask 11.9 s, hint 19.5 s,
-  payoff 22.4 s, 4 interactions, 10.7/min, payoff frame 18.60 ms with 0 over of
-  272, and the second boot **8/0** with `paid=true asked=false target=true
-  sky_awake=true`. Its returning-child line measured **0.0 / 7.1 / 14.7 /
+- Chapter 2 stays the same beat: cold **32/0**, ask 11.9 s, hint 19.6 s,
+  payoff 22.6 s, 4 interactions, 10.6/min, payoff frame 18.33 ms with 0 over of
+  276, and the second boot **8/0** with `paid=true asked=false target=true
+  sky_awake=true`. One earlier cold run on the same tree hit a single
+  **81.89 ms** payoff frame, 1 over, and is kept in the stamp rather than
+  dropped; the repeat was clean. Its returning-child line measured **0.0 / 7.1 / 14.7 /
   17.7 s** this time against the recorded 0.0 / 7.1 / 16.5 / 19.5 s; the ask,
   the order and the flags are unchanged, and the earlier figure stays in the
   record rather than being overwritten.
