@@ -86,3 +86,32 @@ stamped pair fails both.
 - No human, child, controller or touch review.
 - No group attribution; no MultiMesh attempt (there was nothing to justify one).
 - The 5.4 s run was not repeated — it is evidence of variance, not a new state.
+
+## Correction added after the audit (same day)
+
+The audit of this pass found three defects in the evidence above; all are
+accepted and the affected claims are withdrawn.
+
+1. **The 5,439 ms run was not cold.** `%LOCALAPPDATA%/AMD/OglCache` held a file
+   stamped 08:50 and the run was at 08:54: the command cleared the Godot shader
+   cache but not the AMD pipeline cache. It is a **warm-driver** run, not a
+   "clean baseline", and its 14.68 ms / zero-over-budget result belongs to that
+   state, not to a cold start.
+2. **The two "hidden" rows are unsupported.** `qa/11.24-hide-primitives-1` and
+   `qa/11.24-hide-props-1` contain no `QA_HIDE` line, so there is no evidence the
+   switch applied; they are discarded. (The hud run does print, and shows the
+   switch path runs, but hides zero counted nodes.)
+3. **"A factor of 3.2" is withdrawn.** It depended on the warm-driver run. The
+   cold spread in this pass is **12,594–17,418 ms (1.38×)**, which is still wide
+   enough that no group effect was resolved — but the larger figure was wrong.
+
+What survives: the switch and the stills exist and are committed; the gate is
+untouched and red; no group was attributed. The useful lead the audit found is
+different from the one this pass chased: **the warm AMD pipeline cache halved the
+veil and removed the `golden_bud` spike in the same run**, which is the first
+measurement in four passes to move both. The next pass should control that cache
+explicitly (`--qa-cold` / `--qa-warm`, log the cache state per run), measure two
+runs in each state, and if the warm state reproduces, ship it — pre-seed the
+pipeline cache behind the storybook or keep it across launches — then re-run the
+gate. The `--qa-hide` switch also needs to fail loudly on an unknown group and
+return the hidden count before it is used for evidence again.
