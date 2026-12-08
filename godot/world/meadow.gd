@@ -381,13 +381,19 @@ func _warm_hidden_views() -> void:
 	warm_camera.near = explorer.camera.near
 	warm_camera.far = explorer.camera.far
 	add_child(warm_camera)
+	# Let the veil paint before anything slow runs. The next `await` was after the
+	# synthesis below, so the warmup held the cinematic's last frame on screen for
+	# its whole duration: the exact freeze the veil exists to prevent.
+	await get_tree().process_frame
 
-	# The three zone themes the opening path hears are 19.2 s procedural loops,
-	# each synthesized in GDScript on first use, and each zone ambience is a 7 s
-	# loop built the same way. Synthesizing them here keeps 584 ms of music and
-	# 87 ms of ambience off the lantern's reveal frame.
+	# `wishing-lights` is the zone the reveal switches to: a 19.2 s procedural
+	# theme and a 7 s ambience, both synthesized sample by sample on first use
+	# (measured 583.8 ms + 87.3 ms on the reveal frame). Building them here costs
+	# ~0.7 s behind the veil. Every other zone still synthesizes on the travel
+	# that reaches it, as it did before 11.22; prewarming all three cost ~2 s of
+	# hidden handoff for stalls no probe had measured.
 	if is_instance_valid(sound):
-		sound.prewarm_themes(["grove", "words", "wishing-lights"])
+		sound.prewarm_themes(["wishing-lights"])
 	# Make the authored but still-hidden props render once. Record the exact
 	# owner visibility before touching it so the cold-open state is restored
 	# byte-for-byte; the veil means this is never a visible flash.
@@ -515,64 +521,6 @@ func _warm_hidden_views() -> void:
 					warm_camera.look_at(look, Vector3.UP)
 					warm_camera.current = true
 					await get_tree().process_frame
-			# The crown orb (`tree_top_star` + `StarHalo`) sits above every view above
-			# and uses Meadow's only no-depth-test materials. Warming it did not move
-			# the 137–145 ms frame on its own (hiding it left the stall in place), but
-			# it is a first-use material pair the beat does draw, so it is framed here
-			# rather than left to the reveal.
-			var crown_at := Vector3.ZERO
-			var crown_known := false
-			if is_instance_valid(tree_top_star):
-				crown_at = tree_top_star.global_position
-				crown_known = true
-			elif is_instance_valid(tree_crown):
-				crown_at = tree_crown.global_position + Vector3(0, 6.6, 3.2)
-				crown_known = true
-			if crown_known:
-				for crown_step in 4:
-					var crown_angle := TAU * crown_step / 4.0
-					warm_camera.global_position = crown_at + Vector3(sin(crown_angle) * 9.0, -1.5, cos(crown_angle) * 9.0)
-					warm_camera.look_at(crown_at, Vector3.UP)
-					warm_camera.current = true
-					for held in 2:
-						await get_tree().process_frame
-				# And the exact steep pitch the child's own look-up uses, from the
-				# spot the route stands on when the third sunbeam lands.
-				warm_camera.global_position = approach
-				warm_camera.look_at(crown_at, Vector3.UP)
-				warm_camera.current = true
-				for held in 3:
-					await get_tree().process_frame
-			# `star_tree_alpha8` is an imported model of 250 meshes (trunk, three
-			# canopies, 245 lobes) that sits entirely above every level view. It first
-			# rasterizes on the authored steep look-up at the golden bud. Frame the
-			# whole model from the beat's standing spot, then from four sides, so no
-			# part of its silhouette is left for the child to compile.
-			var tree_model := find_child("star_tree_alpha8", true, false) as Node3D
-			if is_instance_valid(tree_model):
-				var tree_box := AABB()
-				var have_box := false
-				for piece_node: Node in tree_model.find_children("*", "MeshInstance3D", true, false):
-					var piece := piece_node as MeshInstance3D
-					if piece == null:
-						continue
-					var piece_box: AABB = piece.global_transform * piece.get_aabb()
-					tree_box = piece_box if not have_box else tree_box.merge(piece_box)
-					have_box = true
-				if have_box:
-					var tree_at := tree_box.get_center()
-					warm_camera.global_position = approach
-					warm_camera.look_at(tree_at, Vector3.UP)
-					warm_camera.current = true
-					for held in 3:
-						await get_tree().process_frame
-					for tree_step in 4:
-						var tree_angle := TAU * tree_step / 4.0
-						warm_camera.global_position = tree_at + Vector3(sin(tree_angle) * 14.0, 2.5, cos(tree_angle) * 14.0)
-						warm_camera.look_at(tree_at, Vector3.UP)
-						warm_camera.current = true
-						for held in 2:
-							await get_tree().process_frame
 	# The route turns while walking, so the exact pose is not the only view that
 	# matters: sweep eye height from the walk-in points the first five minutes
 	# actually use. A cold packaged run still stalled on a 408-draw frame during
@@ -775,7 +723,11 @@ func _begin_play() -> void:
 		return
 	if not entered and not warmup_done and DisplayServer.get_name() != "headless" and "--qa-no-warmup" not in OS.get_cmdline_args():
 		warmup_running = true
+		# Hidden work still costs the child time. Print it so a future pass cannot
+		# quietly move a stall behind the veil and call it fixed.
+		var warm_started := Time.get_ticks_msec()
 		await _warm_hidden_views()
+		print("PERF warmup total=%.1f" % (Time.get_ticks_msec() - warm_started))
 		warmup_done = true
 		warmup_running = false
 	if "--qa-hide-hud" in OS.get_cmdline_args():

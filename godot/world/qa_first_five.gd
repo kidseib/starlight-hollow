@@ -70,6 +70,7 @@ var capture_spikes := true
 ## screen a second ago", not "what does the frame contain".
 var stage_meshes := {}
 var stage_materials := {}
+var seed_mesh_cache: Array[MeshInstance3D] = []
 var png_task := -1
 
 
@@ -695,9 +696,15 @@ func _seed_stage_meshes() -> void:
 	# `is_visible_in_tree()` is already true. Comparing in-tree visibility alone
 	# reported zero new geometry on a 135 ms first-look frame.
 	var seed_camera: Camera3D = explorer.camera if is_instance_valid(explorer) else null
-	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
-		var mesh := node as MeshInstance3D
-		if mesh == null or not mesh.is_visible_in_tree():
+	# The same walk over 2,760 nodes on every stage edge was adding its own cost
+	# to frames the probe then judges. Cache the mesh list once instead.
+	if seed_mesh_cache.is_empty():
+		for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+			var cached := node as MeshInstance3D
+			if cached != null:
+				seed_mesh_cache.append(cached)
+	for mesh: MeshInstance3D in seed_mesh_cache:
+		if not is_instance_valid(mesh) or not mesh.is_visible_in_tree():
 			continue
 		if seed_camera != null and not seed_camera.is_position_in_frustum(mesh.global_position):
 			continue
@@ -873,12 +880,12 @@ func _finish() -> void:
 		var key := _stage_at(frame_at[i])
 		var ms := frames[i] * 1000.0
 		stage_max[key] = maxf(float(stage_max.get(key, 0.0)), ms)
-		if key in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring"]:
+		if key in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring", "second_pass_bud", "mossy_vines"]:
 			beat_frames.append(frames[i])
 			if ms > 22.2:
 				beat_over_budget += 1
 	var beat_max := 0.0
-	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring"]:
+	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring", "second_pass_bud", "mossy_vines"]:
 		beat_max = maxf(beat_max, float(stage_max.get(beat, 0.0)))
 	beat_frames.sort()
 	var beat_p95 := _pick(beat_frames, 0.95) * 1000.0 if not beat_frames.is_empty() else 0.0

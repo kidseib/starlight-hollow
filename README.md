@@ -60,8 +60,10 @@ Meadow, so the covered warmup draws the real object before arrival.
 
 The payoff stall itself was measured rather than guessed: **583.8 ms of the
 600 ms frame** was the zone change synthesizing a 19.2 s music loop (and a 7 s
-ambience loop) in GDScript. Both are now built behind the first-view veil and
-cached, so the reveal frames land in **19.0 ms** and **17.4 ms**.
+ambience loop) in GDScript. Both are now built behind the first-view veil (after one frame, so the veil has
+painted) and cached, so the reveal frames land in **17.95 ms** and **17.08 ms**,
+with **4.5 ms** and **3.8 ms** of script. Only `wishing-lights` is prewarmed;
+prewarming every opening zone would have cost ~2 s of hidden handoff.
 
 The golden-bud frame is narrowed but not fixed. Hiding the 250-mesh Star Tree
 model, the crown orb and the HUD all leave it at ~138 ms, script work on that
@@ -69,11 +71,15 @@ frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
 **11.22 dev stamp — the opening performance gate still fails:**
-`builds/2026-12-08_0645_11.22-dev/` (**197,089,944** bytes, SHA-256
-`dfeaa818dc66bdd10fe9560a9f708b7dd22cfb7bf5737bd7f3907a6ddaa141bc`).
-Cold first-five: **135.33 ms** and **136.25 ms**, two and three over-budget
-`golden_bud` frames, 46/46 checks. Lit payoff: **19.01 ms** and **17.41 ms**,
-23/23 checks, 0 failures. Full suite: **48/48 PASS, exit 0**.
+`builds/2026-12-08_0645_11.22-dev/` (**197,089,096** bytes, SHA-256
+`a54dcabbaac091f31c55f5ddc42a1117ca5867ee05af9fef4b22295be0e1826b`).
+Cold first-five: **143.17 ms** and **127.11 ms**, two over-budget `golden_bud`
+frames each, 46/46 checks, 0 failures, 0 soft locks; both runs report
+`performance_pass: false`. Lit payoff: **17.95 ms** and **17.08 ms**, 23/23
+checks, 0 failures. Full suite: **48/48 PASS, exit 0**.
+
+The hidden warmup before control now prints its own cost: **13.9 s / 15.6 s** on
+a cold start. It is unmeasured by the gate and is the next performance item.
 
 ### What you'll notice in this build
 

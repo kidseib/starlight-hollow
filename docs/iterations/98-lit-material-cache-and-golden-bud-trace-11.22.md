@@ -4,19 +4,22 @@ Date: 8 December 2026
 Version: `godot-alpha.11.22`
 Branch: `godot-development`
 Stamp: `builds/2026-12-08_0645_11.22-dev/`
-EXE: **197,089,944 bytes**, SHA-256
-`dfeaa818dc66bdd10fe9560a9f708b7dd22cfb7bf5737bd7f3907a6ddaa141bc`
+EXE: **197,089,096 bytes**, SHA-256
+`a54dcabbaac091f31c55f5ddc42a1117ca5867ee05af9fef4b22295be0e1826b`
 
 ## Verdict
 
 This is a **dev stamp**: the lit payoff now passes, the cold first five does not.
 Gameplay, content, captions and the opening arc are unchanged.
 
-- Lit payoff, two cold runs: **19.01 ms** and **17.41 ms**, **23/23 checks, 0
-  failures** each (was 600.35 ms / 578.25 / 595.74 with 1 failure).
-- First five, two cold runs: **135.33 ms** and **136.25 ms**, two and three
-  over-budget `golden_bud` frames, **46/46 checks, 0 failures, 0 soft locks**.
-- Full suite: **48/48 PASS, exit 0** (`godot/build/qa/11.22-suite-final3/`).
+- Lit payoff, two cold runs: **17.95 ms** and **17.08 ms** frames, **4.5 ms** and
+  **3.8 ms** of script, **23/23 checks, 0 failures** each (was 600.35 ms / 578.25
+  / 595.74 with 1 failure).
+- First five, two cold runs: **143.17 ms** and **127.11 ms**, two over-budget
+  `golden_bud` frames each, **46/46 checks, 0 failures, 0 soft locks**, and both
+  runs now report `performance_pass: false`.
+- Hidden handoff warmup, measured for the first time: **13.9 s / 15.6 s**.
+- Full suite: see the stamp's `suite.log` (`SUITE PASSED`).
 
 No run is averaged, relaxed or discarded.
 
@@ -38,13 +41,15 @@ lantern's reveal frame paid for the whole song.
 The fix is placement, not a cheaper song:
 
 - `AdventureSound.prewarm_themes()` builds a zone's music **and** ambience.
-- `Meadow._warm_hidden_views()` prewarms `grove`, `words` and `wishing-lights`
-  while the first-view veil still covers the screen.
+- `Meadow._warm_hidden_views()` awaits one frame so the veil has actually
+  painted, then prewarms **`wishing-lights` only** — the zone the reveal
+  switches to. Prewarming all three opening zones cost ~2 s of handoff for
+  stalls no probe had measured.
 - `_ambient_stream()` now caches per zone instead of regenerating on every
   zone change.
 
-Result: `PERF payoff total=5.3 … audio=0.6` and `total=3.7 … audio=0.3`.
-The reveal frames are 19.01 ms and 17.41 ms, inside the 22.2 ms budget, with no
+Result: `PERF payoff total=4.5 … audio=0.4` and `total=3.8 … audio=0.3`.
+The reveal frames are 17.95 ms and 17.08 ms, inside the 22.2 ms budget, with no
 visual change.
 
 **Measurement note that cost 11.21 an entire wrong attribution:**
@@ -67,7 +72,7 @@ draws, 0.6 ms renderer setup. What the new instrumented probe (`SPIKE_NEW_MESHES
 | Crown orb `tree_top_star` + `StarHalo` | hidden: **139.49 ms** |
 | HUD | hidden: **138.06 ms**, 282 draws |
 | Warm the tree's full AABB from the beat pose + 4 sides | **137.48 ms** |
-| Warm the exact pitch range up to 1.22 rad | **137.48 ms** |
+| Warm the exact pitch range up to 1.22 rad | **137.20 ms** (pitch sweep); 137.48 ms was the AABB run |
 
 So the wait is not the Star Tree model, not the crown orb, not the HUD, not
 script, and warming the view does not move it. It stays in draw
@@ -82,6 +87,30 @@ Kept from the audit-2 work because they are correct on their own terms:
 - GateBloom built and warmed at boot; celebration burst warmed.
 - The vanished-lit-state experiment stays removed: it made the payoff worse.
 
+## What the independent audit caught
+
+Three findings were real and are fixed here:
+
+- **The warmup froze the last cinematic frame.** The veil was added and then
+  ~2 s of synthesis ran synchronously, with the first `await` after it, so the
+  child watched a still frame while the handoff was supposed to be covered.
+  There is now an `await get_tree().process_frame` immediately after the veil
+  and camera are added, before any synthesis.
+- **A second over-budget family was in the data and not in the record.** Run 2
+  of the first stamp had `mossy_vines` at **77.27 ms** (5.96 s) and **48.91 ms**
+  (6.01 s) — the Leafwhisk rescue — alongside the `golden_bud` frame, and the
+  stamp said every over-budget frame was `golden_bud`. The record is corrected;
+  the rescue stall is not yet diagnosed and is listed as open.
+- **The probe called that run a pass.** Its beat list omitted `mossy_vines` and
+  `second_pass_bud`, and its total limit is `max(3, 0.1%)`, so a 136 ms frame
+  plus a 77/49 ms pair reported `performance_pass: true`. Both stages are in the
+  beat list now and both runs report `false`.
+
+Two smaller corrections: the ~46 lines of crown-orb and Star-Tree-model warm
+frames are deleted (hiding both left the stall intact, so they were verified
+useless), and the probe's stage seed now walks a cached mesh list instead of
+re-walking 2,760 nodes on frames it then measures.
+
 ## Tooling and correctness fixes
 
 - **`project.godot` still said `godot-alpha.11.21`.** The packaged EXE reported
@@ -95,6 +124,11 @@ Kept from the audit-2 work because they are correct on their own terms:
 
 ## Remaining work
 
-`golden_bud` needs a trace below Godot’s counters — a renderer-level capture of
+- `mossy_vines` (Leafwhisk rescue, ~6 s): a 77/49 ms pair in one run, absent in
+  others. Not diagnosed.
+- The hidden handoff warmup is **13.9–15.6 s**, now printed as
+  `PERF warmup total=…` in every run. It is not covered by any gate; it is the
+  next thing to attack after the queue item.
+- `golden_bud` needs a trace below Godot’s counters — a renderer-level capture of
 the first 59.7° up-look (the frame is not CPU, not scene content, and not
 affected by any warm view). Until then this stamp stays labelled a dev stamp.
