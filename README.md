@@ -55,15 +55,16 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 
 The 12.6 s veil has now been attacked twice by scheduling and once by resource
 count. This pass spent its boxed hour trying to attribute it to a draw group and
-found the measurement floor is higher than the signal: five clean cold runs on
-effectively identical configuration measured **5,439 / 12,594 / 12,597 / 12,731 /
-13,432 ms**, and hiding the two largest groups made runs *slower* (16,550 and
-17,418 ms). A factor-of-3.2 spread cannot resolve any group effect.
+could not: the cold runs span **12,594–17,418 ms (1.38×)**, and the two runs with
+a group hidden printed no confirmation that the switch applied, so they prove
+nothing either way. No group was attributed, and that is the result.
 
-One of those runs also had **zero frames over budget** and a 14.68 ms worst
-frame, with no `golden_bud` spike. That stall is real and still red — it appears
-in most runs at 137–148 ms — but it is not deterministic per launch, and a green
-run must not be read as a fix.
+The one measurement that moved something was a run with a **warm AMD driver
+cache**: veil 5,439 ms and a 14.68 ms worst frame, **zero over budget**, with no
+`golden_bud` spike. That is not a cold start and is not a fix, but it is the
+first time one lever moved both numbers, so the next pass controls that cache
+deliberately instead of guessing at draws. The stall itself is still real and
+still red: it appears in most cold runs at 137–148 ms.
 
 **What you'll notice in this build:** nothing in play. It answers a measurement
 question and retires a line of work: the cold start still puts a child behind a
