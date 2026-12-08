@@ -64,6 +64,8 @@ class PayoffProbe:
 var lantern: Node3D
 var probe: PayoffProbe
 var route_start := 0
+var gate_done_seconds := -1.0
+var ask_queued_seconds := -1.0
 var ask_seconds := -1.0
 var hint_seconds := -1.0
 var payoff_seconds := -1.0
@@ -74,6 +76,9 @@ var fun_before := 0
 func _scenario() -> void:
 	if not await _wait_control():
 		return
+	# One clock from the moment the child can move: the gate proof below is part
+	# of the cold start, and is reported separately rather than hidden.
+	route_start = Time.get_ticks_msec()
 	lantern = game.meadow_return_lantern
 	if not is_instance_valid(lantern):
 		_check(false, "Meadow builds the chapter 2 lantern")
@@ -100,7 +105,7 @@ func _scenario() -> void:
 	game.progress.write()
 	game.star_lantern.refresh_island(game.island)
 	game.star_lantern._apply_lit()
-	route_start = Time.get_ticks_msec()
+	gate_done_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
 	probe = PayoffProbe.new()
 	probe.lantern = lantern
 	root.add_child(probe)
@@ -118,6 +123,10 @@ func _scenario() -> void:
 		_check(false, "With chapter 1 done the little lantern asks on approach")
 		return
 	interactions += 1
+	# `asked_once` flips when the ask fires and enters the queue; the caption can
+	# still be holding the opening's line, so the two times differ and both are
+	# recorded. The hint's own dwell starts at the fire, not at the caption.
+	ask_queued_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
 	# The opening's own line can still be on the caption when the ask is queued
 	# behind it. Wait for the ask to hold the caption, then time and shoot it.
 	var ask_caption := ""
@@ -255,7 +264,8 @@ func _scenario() -> void:
 	_check(payoff_seconds < 120.0, "The chapter 2 route reaches its payoff inside two minutes (%.1f s)" % payoff_seconds)
 	_check(probe.paid_over() == 0, "The chapter 2 payoff has no frame over budget (max %.1f ms over %d paid frames)" % [probe.paid_max(), probe.paid_samples()])
 	_check(total >= 3, "The chapter 2 route contains real interactions (%d)" % total)
-	print("CHAPTER2_STAGE gait=walk spawn_to_ask=%.1f s ask_to_hint=%.1f s hint_to_payoff=%.1f s" % [ask_seconds, hint_seconds - ask_seconds, payoff_seconds - hint_seconds])
+	print("CHAPTER2_CLOCK control_to_gate_end=%.1f s ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [gate_done_seconds, ask_queued_seconds, ask_seconds, hint_seconds, payoff_seconds])
+	print("CHAPTER2_RETURNING (chapter 1 already done, from that moment): ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [ask_queued_seconds - gate_done_seconds, ask_seconds - gate_done_seconds, hint_seconds - gate_done_seconds, payoff_seconds - gate_done_seconds])
 
 
 func _wait_control() -> bool:

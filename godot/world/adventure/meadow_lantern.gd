@@ -34,6 +34,7 @@ var paid := false
 var asked_once := false
 var hinted_once := false
 var dwell := 0.0
+var gate_open := false
 var paper: MeshInstance3D
 var ember: MeshInstance3D
 var glow: OmniLight3D
@@ -96,7 +97,10 @@ func _process(delta: float) -> void:
 	# its ask and its zap target wait for `star-lantern-lit`, or a child could wake
 	# the sleeper before the sky lantern that names it is awake.
 	var chapter_one_done := bool(game.progress.story.get("star-lantern-lit", false))
-	_set_target(chapter_one_done and not paid)
+	if chapter_one_done != gate_open:
+		# Only on the frame the gate changes: no per-frame node churn.
+		gate_open = chapter_one_done
+		_set_target(gate_open and not paid)
 	if not chapter_one_done or not is_instance_valid(explorer) or not explorer.active:
 		return
 	var gap := Vector2(explorer.global_position.x - global_position.x, explorer.global_position.z - global_position.z).length()

@@ -634,13 +634,12 @@ measured end to end**.
 
 ## Build 11.22 (chapter 2 measured) — a second ask, on the record
 
-Chapter 2 now has its own numbers instead of a failed route. From the Meadow
-spawn, with chapter 1 already done: the ask lands at **7.1 s**, a hint that names
-the button at **15.8 s**, the payoff at **17.0 s**. That is **4 interactions at
-14.1 per minute**, against chapter 1's 13 interactions at 9.0 — and the payoff
-frame is **19.50 ms, none over budget**. The stills show the ask, the hint, the
-payoff with the lit post and the first sky lantern, and a wide look at the
-sleeper with a clear line of sight.
+Chapter 2 has its own numbers instead of a failed route. From a cold boot on the
+Meadow spawn the ask shows at **11.9 s**, a hint that names the button at
+**20.1 s**, and the payoff at **21.3 s** — 4 interactions at **11.3 per minute**,
+payoff frame **19.48 ms, none over budget**. A returning child who already
+finished chapter 1 gets the ask on arrival and the payoff at **16.5 s**. Chapter 1
+stays at 86.5 s, 13 interactions, 9.0 per minute and 14.22 ms.
 
 Before chapter 1 is done the lantern is scenery: no ask, no zap. After a reload
 it is lit, silent and unzappable.

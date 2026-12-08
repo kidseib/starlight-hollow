@@ -4,75 +4,73 @@ Date: 8 December 2026
 Version: `godot-alpha.11.22` (what the build reports)
 Branch: `godot-development`
 
-## Part A — chapter 2 is now measured, from the Meadow spawn
+## Part A — chapter 2 is measured, on two clearly named clocks
 
-The old probe died walking back across the whole Words island. Rather than tune a
-90-metre trek that has nothing to do with chapter 2, the chapter-2 route got its
-own harness: `godot/tools/qa/qa_chapter_two.gd`. It boots the packaged build,
-presses Play, and writes the same story flags a returning child has
-(`star-lantern-lit`, `star-wick`), then walks to the little lantern and measures
-on one clock. Nothing in the shipped game changed for it.
+The old probe died walking back across the whole Words island. Chapter 2 got its
+own harness instead: `godot/tools/qa/qa_chapter_two.gd` boots the packaged EXE,
+presses Play, and writes the same story flags a returning child has. Nothing in
+the shipped game changed for it.
 
-**Numbers (cold boot of the packaged EXE, one run, exit 0, 22 checks, 0 failures):**
+Run `build/qa/11.30-ch2` — exit 0, 22 checks, 0 failures:
 
-| | Chapter 1 (sky lantern) | Chapter 2 (little lantern) |
+| | Chapter 1 | Chapter 2 |
 | --- | --- | --- |
-| Cold boot → ask | 86.5 s to payoff (whole route) | **7.1 s** (spawn → walk in → ask) |
-| Ask → hint | next-want line at payoff +5 s | **8.7 s** (it escalates at 11 s in place) |
+| Cold boot → ask **spoken** | 86.5 s to payoff (whole route) | 21.3 s to payoff, ask shown at **11.9 s** |
+| Ask queued (gate done at 4.8 s) | — | **4.8 s** |
+| Ask → hint | next-want line at payoff +5 s | **8.2 s** after the ask shows (11 s of standing still, measured from the fire) |
 | Hint → payoff | — | **1.2 s** |
-| Cold boot → payoff | 86.5 s | **17.0 s** |
+| Cold boot → payoff | **86.5 s** | **21.3 s** |
 | Interactions | 13 | 4 |
-| Interactions per minute | 9.0 | **14.1** |
-| Payoff frame | 14.22 ms, 0 over | **19.50 ms, 0 over** (150 paid frames) |
+| Interactions per minute | 9.0 | **11.3** |
+| Payoff frame | 14.22 ms, 0 over | **19.48 ms, 0 over** (147 paid frames) |
+| Wide look after | — | 17.58 ms, 0 over (reported apart) |
 
-The wide look at the sleeper afterwards costs 19.85 ms worst frame, 0 over — it
-is reported separately so a walk's first draws are never quoted as the payoff.
+Two clocks, both printed by the probe so neither can be quoted as the other:
 
-**What the harness proved, not asserted:**
+- `CHAPTER2_CLOCK` runs from the moment control is handed over and **includes**
+  the 4.8 s gate proof (the child is walked to the lantern while chapter 1 is
+  undone to prove nothing fires). Cold boot to payoff: **21.3 s**.
+- `CHAPTER2_RETURNING` measures from the moment chapter 1 is already done — what
+  a returning child at that spot gets: ask queued **0.0 s**, ask shown **7.1 s**
+  (the cold-open line is still holding the caption), hint **15.3 s**, payoff
+  **16.5 s**.
 
-- **The gate holds.** Standing *at* the lantern with chapter 1 undone produces
-  no ask and no zap target (`Before chapter 1 the lantern does not ask, even
-  standing at it`, `no live zap target`).
-- **The ask is visible in words** (`The ask is visible in words`, caption text
-  printed in the log) and the still `11.28-chapter2-ask.png` shows it.
-- **The hint escalates rather than repeats**: it names the button (`press E`)
-  and explicitly does *not* contain the ask's phrase.
-- **The payoff is visible twice**: the post paper and ember are recoloured, and
-  the first sleeping return lantern in the sky gets `awake`, a halo ring and an
-  omni spill. `11.28-chapter2-payoff.png` holds both (projection asserted);
-  `11.28-chapter2-payoff-sky.png` looks at the sleeper from the open path with a
-  clear ray (`The first sleeper is not hidden behind scenery`).
-- **Save/reload**: the flag reaches disk, a fresh `AdventureSave` reads it back,
-  and a **freshly built lantern node** arrives `paid`, does not ask, and has no
-  zap target.
+The 7.1 s between "ask queued" and "ask shown" is real and is the cold-open line
+finishing; the hint's 11 s dwell starts at the fire, which is why the ask→hint
+gap reads 8.2 s rather than 11 s.
 
-The 90 m sleeper is a small object even with its halo; the still shows it, the
-log proves its position and clear line of sight, and the next pass can add a beam
-if a child does not read it.
+**Proved, not asserted:**
+
+- **The gate holds.** Standing *at* the lantern with chapter 1 undone gives no
+  ask and no zap target.
+- **The ask is visible in words**, and the still shows it.
+- **The hint escalates**: it names the button and does not contain the ask.
+- **The payoff is visible twice**: post paper and ember recoloured; the first
+  sleeping return lantern gets `awake`, a halo ring and a 9 m spill. Two stills:
+  one with both projected, one from the open path with a clear ray to the
+  sleeper.
+- **Save/reload**: the flag reaches disk, a fresh `AdventureSave` reads it, and a
+  freshly built lantern node arrives `paid`, silent, with no zap target.
 
 ## Part B — the veil's variant count
 
 `--qa-variants` counts **distinct material keys** submitted by the warm frame:
 shader program + feature defines (shading mode, transparency, cull, depth,
 emission, textures, vertex colour, billboard, rim, clearcoat, anisotropy,
-backlight) + surface format. That is the in-game stand-in for "shader variants
-built during the veil"; there is no pipeline counter exposed to GDScript.
+backlight) + surface format. It is the in-game stand-in for "shader variants
+built during the veil"; GDScript has no pipeline counter.
 
-**Result: 22 keys for 1,018 mesh instances** in the warm camera frustum. One
-bucket alone is 260 instances; the top six buckets cover 937 of the 1,018.
+Artifact: `build/qa/11.30-variants/run.log`.
 
-What that means: the veil is not paying for thousands of variants. Twenty-two
-variants and 1,018 submissions is a small, ordinary scene. Since the cached run
-still takes 5.2 s and a cold one 10–12 s, the cost is dominated by *building
-those 22 pipelines plus driver work and texture upload on first use*, not by
-variant sprawl. **No safe variant cut falls out of the count**, so none was
-attempted, which is what the brief asked for. Four of the 22 keys report
-`fmt<null>` because some meshes expose no surface format through this path, so
-22 is a close upper bound rather than an exact pipeline count.
+**Result: 22 keys for 1,018 mesh instances** in the warm frustum. One bucket is
+260 instances; the top six cover 937 of 1,018.
 
-## Part C — two utility installs (outside the repo)
-
-See the final message; the repository was not touched by them.
+So the veil is not paying for variant sprawl: 22 variants is an ordinary scene.
+Since a cached run still takes 5.2 s and a cold one 10–12 s, the cost is building
+those 22 pipelines plus driver work and first-use texture upload, not the number
+of shapes. **No safe variant cut fell out of the count, so none was attempted.**
+Six keys print `fmt<null>` (meshes that expose no surface format through this
+path), so 22 is a close upper bound rather than an exact pipeline count.
 
 ## Gate
 
@@ -81,5 +79,7 @@ Unchanged and red: `WARMUP_BUDGET_MS = 2500`, `CONTROL_BUDGET_MS = 22000`.
 ## Not proven
 
 - No human, child, controller or touch review of chapter 2.
-- The 11 s hint delay and 7.5 m ask radius are design guesses, not child data.
-- The variant count is a material-key proxy, not a driver pipeline count.
+- The 11 s hint delay and 7.5 m ask radius are design guesses.
+- The variant count is a material-key proxy.
+- Payoff-frame timings vary run to run (19.48 ms here, 20.82 ms on the audit's
+  re-run); both are under budget, and neither is a fixed constant.

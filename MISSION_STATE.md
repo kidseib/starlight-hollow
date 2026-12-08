@@ -649,9 +649,10 @@ the walk back. Cache matrix for the same pass: cold 10,426/11,589 ms with a
 ## 11.22 — chapter 2 measured (latest)
 
 `tools/qa/qa_chapter_two.gd` boots the packaged EXE, seeds a returning child's
-save, and walks to the little lantern: ask 7.1 s, hint 15.8 s, payoff 17.0 s,
-4 interactions, 14.1/min, payoff frame 19.50 ms, 0 over (150 paid frames); a
-separate wide look 19.85 ms, 0 over. Gate proof and reload proof are in the same
-run (22 checks, exit 0). Variant count: 22 material keys / 1,018 meshes, so no
-variant cut was attempted. Gate unchanged and red (2,500 / 22,000). Stamp:
+save, and walks to the little lantern: cold boot to ask shown 11.9 s, hint
+20.1 s, payoff 21.3 s; from chapter 1 done: ask queued 0.0 s, shown 7.1 s, hint
+15.3 s, payoff 16.5 s. 4 interactions, 11.3/min, payoff frame 19.48 ms, 0 over
+(147 paid frames); wide look 17.58 ms, 0 over. Gate proof and reload proof are in
+the same run (22 checks, exit 0). Variant count: 22 material keys / 1,018 meshes
+in `build/qa/11.30-variants`. Gate unchanged and red (2,500 / 22,000). Stamp:
 `builds/2026-12-08_1500_11.22-ch2-measured-dev/`.
