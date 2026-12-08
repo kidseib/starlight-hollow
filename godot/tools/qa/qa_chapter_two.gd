@@ -105,7 +105,7 @@ func _scenario() -> void:
 	_check(not bool(lantern.asked_once), "Before chapter 1 the lantern does not ask, even standing at it")
 	_check(lantern.target == null, "Before chapter 1 the little lantern has no live zap target")
 	_check(not bool(game.progress.story.get("star-lantern-lit", false)), "The run really starts before chapter 1 is done")
-	await _capture("11.40-chapter2-gated")
+	await _capture("chapter2-gated")
 
 	# 2. A returning child: chapter 1 is done on the save, so the arc opens.
 	game.progress.story["star-lantern-lit"] = true
@@ -159,7 +159,7 @@ func _scenario() -> void:
 			break
 		await _frames(1)
 	_check(voice_was_playing, "The ask is actually spoken, not only captioned")
-	await _capture("11.40-chapter2-ask")
+	await _capture("chapter2-ask")
 
 	# 3. The hint has to arrive by itself and escalate, not repeat.
 	for i in 1200:
@@ -179,7 +179,7 @@ func _scenario() -> void:
 	interactions += 1
 	_check(hint_caption.to_lower().contains("hold e"), "The hint names the key and the verb (caption='%s')" % hint_caption)
 	_check(not hint_caption.to_lower().contains("climb up to the sleeping one"), "The hint is not the ask repeated")
-	await _capture("11.40-chapter2-hint")
+	await _capture("chapter2-hint")
 
 	# 4. The verb is hold, not a tap, and the payoff is the flame travelling.
 	var paper: Vector3 = lantern.global_position + Vector3(0.58, 1.78, 0)
@@ -194,6 +194,12 @@ func _scenario() -> void:
 	_key(KEY_E, true)
 	await _seconds(0.45)
 	_check(not bool(lantern.paid) and float(lantern.hold) > 0.25, "A tap does not pay it: holding is a different verb (hold=%.2f)" % float(lantern.hold))
+	# The same flag touch and pad set, not a keyboard-only read of the action.
+	_check(bool(explorer.zap_held()), "The hold reads the shared zap input (explorer.zap_held)")
+	_key(KEY_E, false)
+	await _seconds(0.5)
+	_check(not bool(lantern.paid) and float(lantern.hold) < 0.5, "Releasing early cools the hold instead of leaving it primed (hold=%.2f)" % float(lantern.hold))
+	_key(KEY_E, true)
 	for i in 300:
 		if bool(lantern.paid):
 			break
@@ -241,9 +247,7 @@ func _scenario() -> void:
 	var rect := camera.get_viewport().get_visible_rect()
 	var both_on_screen: bool = rect.has_point(post_screen) and rect.has_point(sky_screen) and not camera.is_position_behind(sky_point)
 	_check(both_on_screen, "The payoff still holds the lit post and the sky lantern (post %s, sky %s)" % [str(post_screen.round()), str(sky_screen.round())])
-	print("CHAPTER2_SHOT before=%d" % Time.get_ticks_msec())
-	await _capture("11.40-chapter2-payoff")
-	print("CHAPTER2_SHOT after=%d" % Time.get_ticks_msec())
+	await _capture("chapter2-payoff")
 	# The payoff window ends here, exactly like chapter 1's: the frames after the
 	# reveal, not the walk that follows it.
 	probe.watching = false
@@ -271,7 +275,7 @@ func _scenario() -> void:
 	_check(sky_on_screen, "The first sleeper is on the camera in the wide still") 
 	_check(sky_clear, "The first sleeper is not hidden behind scenery from the wide still")
 	_check(bool(lantern.paid), "The lit post stays lit for the wide still")
-	await _capture("11.40-chapter2-payoff-sky")
+	await _capture("chapter2-payoff-sky")
 	wide_probe.watching = false
 	print("CHAPTER2_WIDE max=%.2f over=%d samples=%d (walk to the wide view, reported apart from the payoff)" % [wide_probe.paid_max(), wide_probe.paid_over(), wide_probe.paid_samples()])
 
@@ -300,7 +304,7 @@ func _scenario() -> void:
 	# The moment after the payoff: stand back so the lit post is a thing in the
 	# world, not a detail at the edge of the frame.
 	await _seconds(0.4)
-	await _capture("11.40-chapter2-after")
+	await _capture("chapter2-after")
 
 	var fun: int = int(game.island.fun_pass.interactions) - fun_before if is_instance_valid(game.island) and is_instance_valid(game.island.fun_pass) else 0
 	var total := interactions + fun

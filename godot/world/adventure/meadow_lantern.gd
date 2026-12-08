@@ -53,9 +53,11 @@ var hold := 0.0
 var waking := false
 var flight := 0.0
 var time_alive := 0.0
-var ember_base := 0.55
-var glow_base := 0.0
+var ember_base := 0.35
+var breathe := 0.0
+var near := 0.0
 var paper: MeshInstance3D
+var paper_soft: StandardMaterial3D
 var ember: MeshInstance3D
 var glow: OmniLight3D
 var spark: MeshInstance3D
@@ -77,9 +79,6 @@ func _ready() -> void:
 	# arrival frame is a reveal and not a shader compile.
 	if is_instance_valid(star_lantern):
 		star_lantern.prepare_next_want(0)
-	if is_instance_valid(game) and is_instance_valid(game.sound):
-		game.sound.warm_clip("restore")
-		game.sound.warm_clip("coin")
 	# The payoff voice is a new Ogg stream; its first play decodes on the frame the
 	# child is watching. Decode all three behind the veil instead.
 	if is_instance_valid(game) and game.catalog != null:
@@ -111,6 +110,10 @@ func _build() -> void:
 	Scenery.ring(self, 0.34, 0.035, Vector3(0, 0.06, 0), brass)
 	paper = Scenery.orb(self, 0.42, Vector3(0.58, 1.78, 0), Scenery.material(Color("#6b5540"), 0.02))
 	paper.scale = Vector3(1.0, 1.18, 1.0)
+	paper_soft = Scenery.material(Color("#ffd08a"), 0.5)
+	paper_soft.emission_enabled = true
+	paper_soft.emission = Color("#ffb968")
+	paper_soft.emission_energy_multiplier = 0.5
 	ember = Scenery.orb(self, 0.13, Vector3(0.58, 1.78, 0), Scenery.material(Color("#ffca7a"), ember_base))
 	ember.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i in 4:
@@ -159,7 +162,7 @@ func _process(delta: float) -> void:
 		return
 	var gap := Vector2(explorer.global_position.x - global_position.x, explorer.global_position.z - global_position.z).length()
 	_anticipate(delta, gap)
-	_hold_step(delta, gap)
+	_hold_step(delta)
 	if not asked_once and gap < ASK_RADIUS:
 		asked_once = true
 		asked.emit()
@@ -181,14 +184,14 @@ func _anticipate(delta: float, gap: float) -> void:
 	if not is_instance_valid(ember):
 		return
 	if gap > ANTICIPATE_RADIUS:
+		near = 0.0
+		breathe = 0.0
 		if is_instance_valid(spark):
 			spark.scale = Vector3(0.001, 0.001, 0.001)
 		return
 	time_alive += delta
-	var breathe := 0.5 + 0.5 * sin(time_alive * 2.4)
-	var near := clampf(1.0 - (gap - HINT_RADIUS) / (ANTICIPATE_RADIUS - HINT_RADIUS), 0.0, 1.0)
-	if is_instance_valid(glow):
-		glow.light_energy = maxf(glow.light_energy, (0.16 + 0.12 * breathe) * near)
+	breathe = 0.5 + 0.5 * sin(time_alive * 2.4)
+	near = clampf(1.0 - (gap - HINT_RADIUS) / (ANTICIPATE_RADIUS - HINT_RADIUS), 0.0, 1.0)
 	if is_instance_valid(spark):
 		spark.scale = Vector3.ONE
 		var angle := time_alive * 1.5
@@ -197,25 +200,32 @@ func _anticipate(delta: float, gap: float) -> void:
 
 ## The hold itself: aim at the paper, keep the zap button down, and the ember
 ## climbs. Nothing is paid on the press; only a held hand lights it.
-func _hold_step(delta: float, gap: float) -> void:
+func _hold_step(delta: float) -> void:
 	if not is_instance_valid(target) or not is_instance_valid(explorer):
 		return
 	var aiming := false
 	if explorer.has_method("get") and explorer.get("aim") != null:
 		var ray: RayCast3D = explorer.get("aim")
 		aiming = ray.is_colliding() and ray.get_collider() == target
-	if aiming and Input.is_action_pressed("zap"):
+	# `zap_held()` is the one flag that knows about the touch button and the pad as
+	# well as the keyboard; reading the raw action would leave touch unable to hold.
+	var pressing := Input.is_action_pressed("zap")
+	if explorer.has_method("zap_held"):
+		pressing = bool(explorer.zap_held())
+	if aiming and pressing:
 		hold = minf(1.0, hold + delta / HOLD_TIME)
 	else:
 		hold = maxf(0.0, hold - delta * 1.6)
+	# One computed value each frame, never a running maximum: the lantern is dark
+	# before it is paid, warms as the hand holds, and cools when the hand leaves.
 	if is_instance_valid(ember):
 		var warm := ember.material_override as StandardMaterial3D
 		if warm != null:
 			warm.emission_enabled = true
 			warm.emission = Color("#ffe6a6")
-			warm.emission_energy_multiplier = 1.0 + hold * 2.6
+			warm.emission_energy_multiplier = ember_base + breathe * near * 0.25 + hold * 2.4
 	if is_instance_valid(glow):
-		glow.light_energy = maxf(glow.light_energy, 0.22 + hold * 1.1)
+		glow.light_energy = breathe * near * 0.12 + hold * 1.15
 	if hold >= 1.0:
 		_pay()
 
@@ -243,7 +253,6 @@ func _pay() -> void:
 	mote.global_position = global_position + Vector3(0.58, 1.78, 0)
 	waking = true
 	flight = 0.0
-	print("CHAPTER2_FLIGHT from=%s to=%s dist=%.1f" % [str(mote.global_position.round()), str(sleeper.global_position.round()), mote.global_position.distance_to(sleeper.global_position)])
 
 
 func _flight_step(delta: float) -> void:
@@ -263,7 +272,6 @@ func _flight_step(delta: float) -> void:
 
 
 func _arrive() -> void:
-	print("CHAPTER2_ARRIVE t=%d" % Time.get_ticks_msec())
 	waking = false
 	flight = 1.0
 	if is_instance_valid(mote):
@@ -274,11 +282,10 @@ func _arrive() -> void:
 		game.sound.effect("restore")
 	if is_instance_valid(game.island) and is_instance_valid(game.island.honey):
 		game.island.honey.cheer(1.6)
-	# The light moved: the post keeps a soft ember, not the full flame.
-	if is_instance_valid(paper):
-		var soft := paper.material_override.duplicate() as StandardMaterial3D
-		soft.emission_energy_multiplier = 0.5
-		paper.material_override = soft
+	# The light moved: the post keeps a soft ember, not the full flame. The soft
+	# material was built at setup; allocating it here put it on the arrival frame.
+	if is_instance_valid(paper) and is_instance_valid(paper_soft):
+		paper.material_override = paper_soft
 	if is_instance_valid(glow):
 		glow.light_energy = 0.45
 
