@@ -645,13 +645,13 @@ does nothing under reduced motion.
 
 The route probe measures **18/18 path samples with a clear sightline** to the
 beacon at eye height, **7 of the first 10 worn discs** in the frame at spawn,
-the beacon's light swinging **1.22–1.40** over three seconds, the vista firing at
-**76.0°**, the crest frame **58 % open** past 20 m, and a real-input walk from
-spawn to arch in **18.1 s**: **17 checks, 0 failures**. Stills at spawn, mid-route and crest. The crest lens is armed only
+the beacon's light swinging **0.90–1.40** over three seconds, the vista firing at
+**76.0°**, the crest frame **open past 20 m with the orb in shot**, and a real-input walk
+from spawn to arch in **14.6 s**: **18 checks, 0 failures**. Stills at spawn, mid-route and crest. The crest lens is armed only
 after chapter 1 is paid, so chapter 1 keeps the lens its stills were taken with;
 the only shared file is `player/explorer.gd`, whose new offset is zero unless a
 vista asks for it. Re-measured on this tree, chapter 1 reaches its payoff in
-**84.1 s** with 14 total interactions and 10.0/min (its probe's chapter-2 tail
+**84.2 s** with 14 total interactions and 10.0/min, payoff frame 16.84 ms (its probe's chapter-2 tail
 still fails where the recorded benchmark did, so the 86.5 s / 13 / 9.0 record
 stands beside this run), and chapter 2 is **32/0** cold and **8/0** on the second
 boot. **Automated evidence only.**

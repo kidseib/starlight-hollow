@@ -54,12 +54,12 @@ Probe `godot/tools/qa/qa_meadow_route.gd`, run on the Windows runner:
 | Sightline from the path at eye height | **18 / 18** samples clear to the beacon orb |
 | Crest | highest **open-view** point in 55–92 % of the line: `(-25,-1,-8)`, view fan 0.67 |
 | Crest lens | **76.0°** measured (70° base + 6°), vista fired |
-| Crest frame | **58 %** of a 4×3 ray fan through the frame reaches past 20 m or leaves the world |
-| Walk on real input | spawn → arch in **18.1 s** (the run moves at the game's own speed) |
+| Crest frame | **100 %** of a 4×3 ray fan through the frame reaches past 20 m or leaves the world, with the gaze on the orb |
+| Walk on real input | spawn → arch in **14.6 s** (the run moves at the game's own speed) |
 | Worn discs in the frame at spawn | **7 of the first 10**, at eye height |
 | Beacon breathing | light energy swings **1.22–1.40**, sampled over three seconds |
-| Mid frame | **33 %** open: the middle of this walk passes under the thicket, and the still shows it |
-| Checks | **17 checks, 0 failures**, 60 s (the run seeds `star-lantern-lit`, the state the crest beat is for) |
+| Mid frame | **58 %** open by the fan, but the still shows the thicket: leaves cross the view even though rays pass between them |
+| Checks | **18 checks, 0 failures**, 56 s (the run seeds `star-lantern-lit`, the state the crest beat is for) |
 | Stills | `meadow-route-01-spawn.png`, `-02-mid.png`, `-03-crest.png` |
 
 Evidence directory: `godot/build/qa/12.27-route/`.

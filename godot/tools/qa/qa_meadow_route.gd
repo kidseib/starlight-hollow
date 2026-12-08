@@ -93,13 +93,11 @@ func _scenario() -> void:
 	await _walk_to(path[9], 3.5, 6.0)
 	# The middle of this walk passes under a thicket; stop at the first place on
 	# the path where the view is not a bush, or the still would show leaves.
-	for i in range(9, 14):
-		await _walk_to(path[i], 3.5, 5.0)
-		await _turn_to(arch, 0.06)
-		if _open_share() >= 0.35:
-			break
-	# Level gaze for the still: a child crossing the meadow looks where they walk,
-	# not at the sky, so the discs and the gate stay in frame.
+	# Mid-route, before the crest: the middle of this walk is under the thicket,
+	# so the still records that honestly instead of hunting for a view that is not
+	# there. Level gaze, because a child walks looking where they go.
+	await _walk_to(path[6], 3.5, 6.0)
+	await _turn_to(arch, 0.06)
 	await _pitch_to(Vector3(arch.x, explorer.camera.global_position.y - 0.4, arch.z))
 	await _seconds(0.4)
 	var mid_at: Vector3 = explorer.global_position
@@ -108,12 +106,14 @@ func _scenario() -> void:
 	_check(_clear(explorer.camera.global_position, beacon), "The beacon stays visible from the middle of the route")
 	await _capture("meadow-route-02-mid")
 
-	# The crest is the highest ground on the drawn path. The camera opening has
+	# The crest is the open-view point chosen by the lure. The camera opening has
 	# to fire on the way up, before the arch, so the walk aims there first.
 	var crest: Vector3 = lure.crest_point()
 	await _walk_to(crest, 4.0, 10.0)
 	await _turn_to(arch, 0.06)
-	await _pitch_to(Vector3(arch.x, explorer.camera.global_position.y + 2.0, arch.z))
+	# Look at the beacon itself, so the orb the child is walking toward is in the
+	# frame rather than cropped above it.
+	await _pitch_to(beacon)
 	await _seconds(1.2)
 	var crest_at: Vector3 = explorer.global_position
 	var crest_fov := float(explorer.camera.fov)
@@ -121,6 +121,7 @@ func _scenario() -> void:
 	_check(bool(lure.vista_loaded()), "The crest vista fires on the walk")
 	_check(crest_fov > 70.5 and crest_fov <= 76.6, "The camera opens at the crest (fov=%.1f)" % crest_fov)
 	_check(_clear(explorer.camera.global_position, beacon), "The arch is unobstructed from the crest")
+	_check(_on_screen(beacon), "The beacon's light is in the crest frame, not above it")
 	_check(_sky_open(explorer.camera.global_position), "The sky is open over the crest, not a ceiling of leaves")
 	# The still has to be judged by something a still can lie about. Cast a
 	# 4x3 fan of rays through the frame and count how many reach further than

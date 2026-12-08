@@ -125,11 +125,6 @@ func _clear(from: Vector3, to: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
-func _sky_open(eye: Vector3) -> bool:
-	var ray := PhysicsRayQueryParameters3D.create(eye, eye + Vector3.UP * 12.0, 1)
-	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
-
-
 func _highest_on_path() -> Vector3:
 	var best := path_points[int(path_points.size() * 0.5)]
 	var best_y := -1000.0
