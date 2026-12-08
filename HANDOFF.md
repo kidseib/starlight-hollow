@@ -775,3 +775,23 @@ The pushed commit message contains `[release]`, so
 captures screenshots, writes checksums and publishes `godot-alpha.9.1` as a
 prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
 9.2 (Falls and Peaks).
+
+## 8 December 2026, 15:40 — chapter 2 measured (latest)
+
+- **HEAD** `156d83e`, branch `godot-development`, tree clean.
+- **Stamp** `builds/2026-12-08_1500_11.22-ch2-measured-dev/` (EXE 197,229,248 B,
+  SHA-256 `158e248d…`), with `qa/chapter-two` (both runs), `qa/variants`,
+  `qa/suite` + `suite.log`, and six stills.
+- **Chapter 2 is measured.** Cold boot on the Meadow spawn: ask shown 11.9 s,
+  hint 20.6 s, payoff 21.8 s, 4 interactions, 11.0/min, payoff frame 19.4–20.8 ms
+  with none over budget. Returning child (chapter 1 done): ask queued 0.0 s,
+  shown 7.1 s, hint 15.3 s, payoff 16.5 s.
+- **Second boot proved:** `STARLIGHT_QA_RESUME=1` against the same save base —
+  paid, silent, no zap target, sleeper awake (8 checks). This found and fixed a
+  real bug: `add_child` before `setup` meant a reloaded lantern never read its
+  own flag.
+- **Variant count:** 22 material keys for 1,018 meshes; no cut attempted.
+- **Next concrete action:** run `tools/qa/qa_chapter_two.gd` with
+  `STARLIGHT_QA_RESUME=1` after any change to `meadow_lantern.gd`, then the
+  packaged `qa_first_five` for the veil numbers. The gate is still red by design
+  (2,500 / 22,000).

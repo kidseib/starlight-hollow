@@ -79,6 +79,11 @@ func _scenario() -> void:
 	# One clock from the moment the child can move: the gate proof below is part
 	# of the cold start, and is reported separately rather than hidden.
 	route_start = Time.get_ticks_msec()
+	# A second process launching against the save the first one left: the only
+	# test that matches what a child does when they come back after quitting.
+	if OS.get_environment("STARLIGHT_QA_RESUME") == "1":
+		await _resume_check()
+		return
 	lantern = game.meadow_return_lantern
 	if not is_instance_valid(lantern):
 		_check(false, "Meadow builds the chapter 2 lantern")
@@ -115,6 +120,10 @@ func _scenario() -> void:
 	var near := lantern.global_position + Vector3(1.9, 0.0, 2.4)
 	near.y = game.island._ground_at(near.x, near.z)
 	await _walk_to(near, 1.6, 25.0)
+	# Every spoken line is a shipped clip. If one is missing the game is silent
+	# on the most important beat, so the harness asks for the file itself.
+	for clip_id: String in ["meadow-return-ask", "meadow-return-hint", "meadow-return-lit"]:
+		_check(ResourceLoader.exists("res://assets/adventure_voice/%s.ogg" % clip_id), "The baked clip %s ships with the build" % clip_id)
 	for i in 300:
 		if bool(lantern.asked_once):
 			break
@@ -138,6 +147,13 @@ func _scenario() -> void:
 	ask_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
 	var ask_visible: bool = game.hud.caption_card.visible and ask_caption.to_lower().contains("little lantern")
 	_check(ask_visible, "The ask is visible in words (caption='%s')" % ask_caption)
+	var voice_was_playing := false
+	for i in 90:
+		if game.voice.playing:
+			voice_was_playing = true
+			break
+		await _frames(1)
+	_check(voice_was_playing, "The ask is actually spoken, not only captioned")
 	await _capture("11.28-chapter2-ask")
 
 	# 3. The hint has to arrive by itself and escalate, not repeat.
@@ -266,6 +282,30 @@ func _scenario() -> void:
 	_check(total >= 3, "The chapter 2 route contains real interactions (%d)" % total)
 	print("CHAPTER2_CLOCK control_to_gate_end=%.1f s ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [gate_done_seconds, ask_queued_seconds, ask_seconds, hint_seconds, payoff_seconds])
 	print("CHAPTER2_RETURNING (chapter 1 already done, from that moment): ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [ask_queued_seconds - gate_done_seconds, ask_seconds - gate_done_seconds, hint_seconds - gate_done_seconds, payoff_seconds - gate_done_seconds])
+
+
+## Second boot on the save the first run left behind (STARLIGHT_QA_RESUME=1).
+func _resume_check() -> void:
+	lantern = game.meadow_return_lantern
+	if not is_instance_valid(lantern):
+		_check(false, "A resumed boot builds the chapter 2 lantern")
+		return
+	await _seconds(2.0)
+	_check(bool(game.progress.story.get("star-lantern-lit", false)), "A resumed save still has chapter 1 done")
+	_check(bool(game.progress.story.get("meadow-return-lit", false)), "A resumed save still has the second payoff")
+	_check(bool(lantern.paid), "A resumed boot arrives with the lantern already paid")
+	_check(not bool(lantern.asked_once), "A resumed boot does not ask the second question again")
+	_check(lantern.target == null, "A resumed boot exposes no second zap target")
+	var sky_awake := false
+	if is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.next_wants) and game.star_lantern.next_wants.get_child_count() > 0:
+		sky_awake = game.star_lantern.next_wants.get_child(0).has_meta("awake")
+	_check(sky_awake, "A resumed boot keeps the first sleeper awake")
+	var paper: Vector3 = lantern.global_position + Vector3(0.58, 1.78, 0)
+	await _turn_to(paper, 0.06)
+	await _pitch_to(paper)
+	await _seconds(0.3)
+	await _capture("11.31-chapter2-resumed")
+	print("CHAPTER2_RESUME paid=%s asked=%s target=%s sky_awake=%s" % [str(lantern.paid), str(lantern.asked_once), str(lantern.target == null), str(sky_awake)])
 
 
 func _wait_control() -> bool:

@@ -318,8 +318,10 @@ func _ready() -> void:
 	# same physical vocabulary and on the same story flag shape as chapter 1.
 	meadow_return_lantern = MeadowReturnLanternQuest.new()
 	meadow_return_lantern.name = "MeadowReturnLantern"
-	add_child(meadow_return_lantern)
+	# setup before add_child: `_ready` reads the save to decide whether the
+	# lantern is already paid, and it cannot read `game` before this call.
 	meadow_return_lantern.setup(self, explorer, star_lantern)
+	add_child(meadow_return_lantern)
 	cold_open = ColdOpen.new()
 	cold_open.setup(catalog.zones["meadow"].opening.get("cold_open", {}))
 	if DisplayServer.get_name() != "headless":

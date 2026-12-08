@@ -636,8 +636,8 @@ measured end to end**.
 
 Chapter 2 has its own numbers instead of a failed route. From a cold boot on the
 Meadow spawn the ask shows at **11.9 s**, a hint that names the button at
-**20.1 s**, and the payoff at **21.3 s** — 4 interactions at **11.3 per minute**,
-payoff frame **19.48 ms, none over budget**. A returning child who already
+**20.1 s**, and the payoff at **21.8 s** — 4 interactions at **11.0 per minute**,
+payoff frame **19.4–20.8 ms across three runs, none over budget**. A returning child who already
 finished chapter 1 gets the ask on arrival and the payoff at **16.5 s**. Chapter 1
 stays at 86.5 s, 13 interactions, 9.0 per minute and 14.22 ms.
 
@@ -647,3 +647,9 @@ it is lit, silent and unzappable.
 The veil's variant count is **22 distinct material keys for 1,018 mesh
 instances** — a small, ordinary scene, so the 10–12 s is pipeline build cost,
 not variant sprawl. No cut was attempted because none fell out of the count.
+
+A second process now proves the reload: quitting after the little lantern and
+coming back finds it lit, silent, with no second zap — `CHAPTER2_RESUME
+paid=true asked=false target=true sky_awake=true`. That check found a real bug on
+its first run: the lantern read its save before the scene had handed it a game,
+so a returning child would have been asked and paid again.
