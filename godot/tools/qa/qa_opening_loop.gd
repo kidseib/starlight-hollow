@@ -320,22 +320,22 @@ func _scenario() -> void:
 	_check(payoff_over_budget == 0, "The lit payoff has no frame over budget (max %.1f ms)" % payoff_frame_max)
 	await _capture("11.20-opening-payoff")
 	# The brief's missing hand-off check: five seconds after the lit payoff, the
-	# same friend must name the next want and the next sleeping lanterns must be
-	# visible from the player's actual camera, not just present in the scene.
+	# same friend must name the next want and both next-want points must project
+	# inside the player's actual camera. This is projection, not a ray occlusion
+	# proof; the stated line is the stronger half of the assertion.
 	await _seconds(5.0)
 	var next_caption := str(game.hud.caption.text) if is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else ""
 	print("HANDOFF caption='%s' voice=%s playing=%s queue=%d" % [next_caption, game.voice.stream.resource_path.get_file() if game.voice.stream != null and not game.voice.stream.resource_path.is_empty() else "?", game.voice.playing, game.line_queue.size()])
 	var next_spoken := next_caption.to_lower().contains("other return lanterns")
-	var next_visible := false
-	if is_instance_valid(game.star_lantern):
-		for point: Vector3 in game.star_lantern.next_want_points():
-			var behind := explorer.camera.is_position_behind(point)
-			var screen := explorer.camera.unproject_position(point)
-			if not behind and explorer.camera.get_viewport().get_visible_rect().has_point(screen):
-				next_visible = true
-				break
+	var next_points: Array[Vector3] = game.star_lantern.next_want_points() if is_instance_valid(game.star_lantern) else []
+	var visible_points := 0
+	for point: Vector3 in next_points:
+		var behind := explorer.camera.is_position_behind(point)
+		var screen := explorer.camera.unproject_position(point)
+		if not behind and explorer.camera.get_viewport().get_visible_rect().has_point(screen):
+			visible_points += 1
 	_check(next_spoken, "At payoff +5 s Honey names the next want in words")
-	_check(next_visible, "At payoff +5 s the next sleeping lanterns are visible from the player camera")
+	_check(next_points.size() > 0 and visible_points == next_points.size(), "At payoff +5 s both next-want points are on the player camera (%d/%d)" % [visible_points, next_points.size()])
 	await _capture("11.20-opening-handoff")
 	# The close payoff frame is the controlled after image. An earlier walk-back
 	# attempt stopped 13.5 m short after dodging scenery and captured anyway;

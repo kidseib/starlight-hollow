@@ -64,7 +64,8 @@ and two smaller sleeping return lanterns are visible in the same sky from the
 first view. At
 payoff +5 s the opening harness reads the exact caption *“I wonder who lit the
 other return lanterns. Let's go find them.”* and finds a next-want point inside
-the player's camera: the hand-off is both said and visible.
+the player's camera: the next want is both stated in words and placed on
+the camera.
 
 ![The lantern centred at spawn](docs/screenshots/11.20-after/spawn-lantern-centred.png)
 
@@ -84,8 +85,7 @@ two repeatable **`golden_bud`** frames measured **142.82 ms at 16.250 s** and
 ### Known issue in 11.20
 
 The repeatable cold-start `golden_bud` stall remains at the same beat, and the
-new cold payoff probe found a second one-off-at-the-check but repeatable
-render stall: **728.0 ms at the lit payoff** (9.0 ms process, 111 draws). It is
+new cold payoff probe found a second repeatable render stall: **728.0 ms at the lit payoff** (9.0 ms process, 111 draws). It is
 renderer-side and not fixed by prewarming the lit materials or the payoff ring;
 that prewarm was removed rather than left as dead code, and the harness now
 fails on it. The golden-bud stall was not moved or hidden: 11.19 measured **142.71 / 133.33 ms** on adjacent frames;
