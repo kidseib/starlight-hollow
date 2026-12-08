@@ -18,6 +18,7 @@ var progress: AdventureSave
 var island: IslandRuntime
 
 var sky: Node3D
+var next_wants: Node3D
 var body: MeshInstance3D
 var cap: MeshInstance3D
 var halo: MeshInstance3D
@@ -102,6 +103,28 @@ func _build_sky() -> void:
 	sky.name = "StarlightLanternSky"
 	add_child(sky)
 	sky.position = SKY
+	# The answer to "what next?" is visible in the same sky as the payoff:
+	# two smaller sleeping lanterns are already hanging there, dark until the
+	# big one wakes. They are built with the destination, so their first draw
+	# belongs to the covered load warmup rather than the payoff frame.
+	next_wants = Node3D.new()
+	next_wants.name = "NextReturnLanterns"
+	next_wants.visible = false
+	sky.add_child(next_wants)
+	var next_hanging := Scenery.material(Color("#5f4a3e"), 0.06)
+	var next_ember := Scenery.material(Color("#ffd58b"), 0.55)
+	for offset: Vector3 in [Vector3(-23.0, -9.0, 7.0), Vector3(25.0, -6.0, -3.0)]:
+		var hanging := Node3D.new()
+		hanging.position = offset
+		next_wants.add_child(hanging)
+		var paper := Scenery.orb(hanging, 1.35, Vector3.ZERO, next_hanging)
+		paper.scale = Vector3(1.0, 1.18, 1.0)
+		paper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var ember := Scenery.orb(hanging, 0.34, Vector3.ZERO, next_ember)
+		ember.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var rim := Scenery.ring(hanging, 1.58, 0.055, Vector3.ZERO, next_hanging)
+		rim.rotation.x = PI * 0.5
+		rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 	dark_body = Scenery.material(Color("#8a6338"), 0.42)
 	warm_body = Scenery.material(Color("#ffd487"), 1.55)
@@ -287,6 +310,8 @@ func _apply_lit() -> void:
 		shaft_sprite.modulate = Color(1.0, 0.90, 0.68, 0.72) if lit else Color(1.0, 0.84, 0.58, 0.38)
 	beam.material_override = beam_warm if lit else beam_dark
 	upper_beam.material_override = beam_warm if lit else beam_dark
+	if is_instance_valid(next_wants):
+		next_wants.visible = lit
 	light.light_energy = 2.4 if lit else 0.18
 	motes.visible = lit
 	if lit:
@@ -295,6 +320,16 @@ func _apply_lit() -> void:
 		plinth_socket.material_override = Scenery.material(Color("#ffe9a3"), 2.0) if lit else Scenery.material(Color("#6d5b3e"), 0.05)
 	if is_instance_valid(plinth_ring):
 		plinth_ring.visible = lit
+
+
+func next_want_points() -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	if not is_instance_valid(next_wants):
+		return points
+	for child: Node in next_wants.get_children():
+		if child is Node3D:
+			points.append((child as Node3D).global_position)
+	return points
 
 
 func _process(delta: float) -> void:
@@ -424,6 +459,14 @@ func _light_lantern() -> void:
 	# child hears the chapter close before the next chapter opens.
 	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
 	game._record(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them.", true])
+	game._protect_handoff(12.0)
+	# Honey does not only say the next want; she turns toward the way out and
+	# flies there. The two sleeping lanterns remain the visible horizon want.
+	if zone == "words":
+		var way_out: Vector3 = game._guide_to_arch("meadow")
+		if way_out.distance_to(explorer.global_position) > 0.5:
+			game.navigation = way_out
+			game.guide_time = 12.0
 	var ring := Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
 	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ring.scale = Vector3.ONE * 1.0

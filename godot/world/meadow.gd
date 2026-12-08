@@ -61,6 +61,10 @@ var guide_target: Node3D
 var travel_queued := false
 var queued_recording: Array = []
 var line_queue: Array = []
+## Set after the lantern payoff so an ambient Honey observation cannot cut the
+## one line that names the next want. Honey still speaks story lines; only her
+## idle quips are held.
+var handoff_quiet := 0.0
 ## Set while a voice clip is being stopped on purpose, so its `finished` signal
 ## does not advance the queue over the caption that replaces it.
 var suppress_finish := false
@@ -686,6 +690,7 @@ func _begin_play() -> void:
 			guide_time = 7.0
 			progress.story["opening-lantern-ask"] = true
 			progress.write()
+			_frame_opening_destination()
 			_record(opening.intro_line())
 	elif _opening_arc():
 		# Honey's lantern ask is the only opening line. The old onboarding
@@ -1084,6 +1089,7 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	clock += delta
+	handoff_quiet = maxf(0.0, handoff_quiet - delta)
 	# The one trusted modal flag in the game: the celebration book, settings and
 	# the parent gate all count, so Honey stays quiet while any of them is open.
 	if is_instance_valid(island) and is_instance_valid(island.honey):
@@ -1091,7 +1097,7 @@ func _process(delta: float) -> void:
 		# be able to cut the Falls argument's last line, which then (correctly)
 		# never counted as heard.
 		var beat := is_instance_valid(island.oddities) and island.oddities.performing()
-		island.honey.quip_enabled = not hud.modal_open() and not beat
+		island.honey.quip_enabled = not hud.modal_open() and not beat and handoff_quiet <= 0.0
 	if progress.ended:
 		_animate_ending(delta)
 	if not explorer.active:
@@ -1698,6 +1704,24 @@ func _opening_arc() -> bool:
 	return island.id in ["meadow", "grove", "words"] \
 		and not progress.story.get("star-lantern-lit", false) \
 		and progress.story.get("opening-lantern-ask", false)
+
+
+func _protect_handoff(seconds: float) -> void:
+	handoff_quiet = maxf(handoff_quiet, seconds)
+
+
+func _frame_opening_destination() -> void:
+	# Put the destination in the middle of the first frame: the lantern was
+	# visible but clipped at the upper-left edge, so the child had to hunt for
+	# the one thing the opening is about. This is only the initial gaze; input
+	# takes over immediately and movement is unchanged.
+	if not is_instance_valid(star_lantern) or not is_instance_valid(explorer):
+		return
+	var at: Vector3 = star_lantern.destination_world_position()
+	explorer.rotation.y = atan2(-(at.x - explorer.global_position.x), -(at.z - explorer.global_position.z))
+	var eye := explorer.camera.global_position
+	var flat := Vector2(at.x - eye.x, at.z - eye.z).length()
+	explorer.camera.rotation.x = clampf(atan2(at.y - eye.y, maxf(flat, 0.01)), -1.2, 1.2)
 
 
 func _migrate_opening_ask() -> void:

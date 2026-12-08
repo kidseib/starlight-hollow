@@ -51,6 +51,54 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.20 — the lantern reads first, and the next want is visible
+
+The opening composition now starts on the destination. The Starlight Lantern is
+centred in the first frame and fully inside it, instead of sitting clipped at the
+upper-left edge; the destination point is `(616,323)` in a 1280×720 frame whose
+centre is `(640,360)`. The Grove and Words thirds still project it at `(362,97)`
+and `(362,98)`. Only the initial gaze changes; movement is identical.
+
+After the lantern wakes, Honey's next line is protected from ambient chatter,
+and two smaller sleeping return lanterns are revealed in the same sky. At
+payoff +5 s the opening harness reads the exact caption *“I wonder who lit the
+other return lanterns. Let's go find them.”* and finds a next-want point inside
+the player's camera: the hand-off is both said and visible.
+
+![The lantern centred at spawn](docs/screenshots/11.20-after/spawn-lantern-centred.png)
+
+**Verified 11.20 build:** `builds/2026-12-08_1928_11.20/` (**197,083,304**
+bytes, SHA-256 `77b466e06820addeee8b7d314df41fdbc505144f106482f9a14af93785ae4c07`).
+The opening harness is **21/21 checks, 0 failures** in a 128 s cold-start route:
+**87.0 s** to the payoff, **14 interactions**, **9.7/min**, **0 teleports / 0
+forced control**. The full suite is **48/48 PASS, exit 0** in one uninterrupted
+run. The packaged smoke exits 0 at **87.7 fps mean / p95 12.96 ms**, max
+144.76 ms, 892 mean draws. The packaged first-five route is **46/46 checks, 0
+failures, 0 soft locks**, but **`performance_pass=False` / `beat_gate_pass=False`**:
+two repeatable **`golden_bud`** frames measured **132.16 ms at 16.629 s** and
+**131.01 ms at 16.260 s** (136.9 fps mean, p95 11.84 ms).
+
+### Known issue in 11.20
+
+The repeatable cold-start `golden_bud` stall remains at the same beat. It was
+not moved or hidden: 11.19 measured **142.71 / 133.33 ms** on adjacent frames;
+voice warm, script timing and high-pitch warm experiments did not remove it
+(**147.7 / 0–1 ms / 136.42 ms**), and a cold run still hit **139.34 ms** while
+warm-cache runs were 13.77–15.83 ms. The evidence points at cold first-view
+renderer work on the Star Tree rather than prop allocation; a proper fix is an
+engine-level change. The packaged gate now refuses the repeatable pair rather
+than letting a p95 hide it. The full investigation is in
+[`docs/iterations/96-opening-spawn-and-handoff-11.20.md`](docs/iterations/96-opening-spawn-and-handoff-11.20.md).
+
+### What you'll notice in this build
+
+- **The lantern is the first thing you see:** it is centred and whole at spawn,
+  with its body, cage and long gold shaft all inside the frame.
+- **The hand-off is visible:** two other sleeping lanterns hang in the same sky,
+  and Honey names them in one line after the big one wakes.
+- **Nothing else about the walk changed:** the 11.18 speed, jump, glide,
+  first-minute density and 1280×720 caption fit are unchanged.
+
 ## Build 11.19 — a reason to walk
 
 The first ten minutes now has a destination you can see from the moment you take

@@ -794,20 +794,25 @@ func _finish() -> void:
 			over_12 += 1
 	var stage_max := {}
 	var beat_frames: Array[float] = []
+	var beat_over_budget := 0
 	for i in frames.size():
 		var key := _stage_at(frame_at[i])
 		var ms := frames[i] * 1000.0
 		stage_max[key] = maxf(float(stage_max.get(key, 0.0)), ms)
 		if key in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring"]:
 			beat_frames.append(frames[i])
+			if ms > 22.2:
+				beat_over_budget += 1
 	var beat_max := 0.0
 	for beat in ["golden_bud", "grove_arch", "physical_lesson", "physical_carry", "replay_ring", "practice_carry", "second_pass_ring"]:
 		beat_max = maxf(beat_max, float(stage_max.get(beat, 0.0)))
 	beat_frames.sort()
 	var beat_p95 := _pick(beat_frames, 0.95) * 1000.0 if not beat_frames.is_empty() else 0.0
-	# A zone load can land inside a beat stage; one 140 ms load is not a
-	# cadence. The beat p95 still has to sit inside the 45 fps budget.
-	var beat_gate_pass := beat_p95 <= 22.2
+	# Owner rule: a single one-off hitch is tolerable, a repeatable one is not.
+	# p95 alone hid the repeatable golden-bud pair (137/134 ms) because two
+	# frames cannot move a p95. Count over-budget frames inside the measured
+	# beats as well: two or more at the same beats is a cadence, not a one-off.
+	var beat_gate_pass := beat_p95 <= 22.2 and beat_over_budget <= 1
 	var over_budget_limit := maxi(3, int(ceil(frames.size() * 0.001)))
 	var performance_pass: bool = mean_fps >= 75.0 and _pick(sorted, 0.95) * 1000.0 <= 22.2 and over_budget <= over_budget_limit and beat_gate_pass
 	var report := {
@@ -865,6 +870,8 @@ func _finish() -> void:
 		"stage_max_ms": stage_max,
 		"beat_stage_max_ms": beat_max,
 		"beat_p95_ms": beat_p95,
+		"beat_frames_over_budget": beat_over_budget,
+		"beat_repeat_spikes": beat_over_budget > 1,
 		"beat_gate_pass": beat_gate_pass,
 		"worst_fps": 1000.0 / max_ms if max_ms > 0.0 else 0.0,
 		"performance_pass": performance_pass,

@@ -81,7 +81,7 @@ func _scenario() -> void:
 	_check_wick_reload()
 	_assert_opening_quiet("spawn")
 	await _sample_destination("spawn")
-	await _capture("11.19-opening-spawn")
+	await _capture("11.20-opening-spawn")
 	_harvest_fun()
 	route_start = Time.get_ticks_msec()
 	route_live = true
@@ -171,7 +171,7 @@ func _scenario() -> void:
 	await _seconds(1.0)
 	_assert_opening_quiet("Grove arrival")
 	await _sample_destination("one-third Grove")
-	await _capture("11.19-opening-grove-arrival")
+	await _capture("11.20-opening-grove-arrival")
 	_harvest_fun()
 
 	# The storybook's wick, then the same arch home.
@@ -199,7 +199,7 @@ func _scenario() -> void:
 	wick_back.y = game.island._ground_at(wick_back.x, wick_back.z)
 	await _walk_to(wick_back, 1.4, 14.0)
 	await _seconds(0.35)
-	await _capture("11.19-opening-wick")
+	await _capture("11.20-opening-wick")
 	_harvest_fun()
 
 	var home_arch := _portal("meadow")
@@ -234,7 +234,7 @@ func _scenario() -> void:
 	await _seconds(1.0)
 	_assert_opening_quiet("Words arrival")
 	await _sample_destination("two-thirds Words")
-	await _capture("11.19-opening-words-arrival")
+	await _capture("11.20-opening-words-arrival")
 	_harvest_fun()
 
 	# --- Words destination and payoff ----------------------------------------
@@ -261,7 +261,25 @@ func _scenario() -> void:
 	await _turn_to(DESTINATION, 0.08)
 	await _pitch_to(DESTINATION)
 	await _seconds(0.25)
-	await _capture("11.19-opening-payoff")
+	await _capture("11.20-opening-payoff")
+	# The brief's missing hand-off check: five seconds after the lit payoff, the
+	# same friend must name the next want and the next sleeping lanterns must be
+	# visible from the player's actual camera, not just present in the scene.
+	await _seconds(5.0)
+	var next_caption := str(game.hud.caption.text) if is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else ""
+	print("HANDOFF caption='%s' voice=%s playing=%s queue=%d" % [next_caption, game.voice.stream.resource_path.get_file() if game.voice.stream != null and not game.voice.stream.resource_path.is_empty() else "?", game.voice.playing, game.line_queue.size()])
+	var next_spoken := next_caption.to_lower().contains("other return lanterns")
+	var next_visible := false
+	if is_instance_valid(game.star_lantern):
+		for point: Vector3 in game.star_lantern.next_want_points():
+			var behind := explorer.camera.is_position_behind(point)
+			var screen := explorer.camera.unproject_position(point)
+			if not behind and explorer.camera.get_viewport().get_visible_rect().has_point(screen):
+				next_visible = true
+				break
+	_check(next_spoken, "At payoff +5 s Honey names the next want in words")
+	_check(next_visible, "At payoff +5 s the next sleeping lanterns are visible from the player camera")
+	await _capture("11.20-opening-handoff")
 	# The close payoff frame is the controlled after image. An earlier walk-back
 	# attempt stopped 13.5 m short after dodging scenery and captured anyway;
 	# that was not a wide shot, so it is deliberately gone rather than relabelled.
