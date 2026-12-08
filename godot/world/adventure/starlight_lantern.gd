@@ -384,7 +384,9 @@ func light_next_want(index: int, with_light := true) -> bool:
 	hanging.set_meta("awake", true)
 	for child: Node in hanging.get_children():
 		var mesh := child as MeshInstance3D
-		if mesh == null or mesh.material_override == null:
+		# Paper and ember only: the ribs, cap, thread and ring keep the bronze
+		# silhouette that reads at seventy metres.
+		if mesh == null or mesh.material_override == null or not (mesh.mesh is SphereMesh):
 			continue
 		var warm := mesh.material_override.duplicate() as StandardMaterial3D
 		if warm == null:

@@ -1,8 +1,3 @@
-## QA-only measurement helpers. Kept under `world/` rather than `tools/qa/`
-## because the export preset excludes `tools/*`, and a switch the packaged build
-## cannot load is not a switch: this file must exist inside the shipped pack for
-## `--qa-hide` and `--qa-cold` to be re-runnable against the EXE.
-extends RefCounted
 
 ## Measurement-only helpers for the cold-start probes. Nothing in play touches
 ## this file; `Meadow` loads it only when a `--qa-*` switch asks for it.

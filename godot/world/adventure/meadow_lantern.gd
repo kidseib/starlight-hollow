@@ -86,14 +86,18 @@ func _build() -> void:
 	glow.shadow_enabled = false
 	glow.position = Vector3(0.58, 1.78, 0)
 	add_child(glow)
-	target = ZapTarget.new(Vector3(1.9, 2.2, 1.9))
-	add_child(target)
-	target.position = Vector3(0.58, 1.80, 0)
-	target.zapped.connect(_pay)
+	# The target is created on the frame chapter 1 pays, not at scene build.
 
 
 func _process(delta: float) -> void:
-	if paid or not is_instance_valid(explorer) or not explorer.active:
+	if not is_instance_valid(game) or paid:
+		return
+	# Chapter 2 starts when chapter 1 pays. The lantern is visible from spawn, but
+	# its ask and its zap target wait for `star-lantern-lit`, or a child could wake
+	# the sleeper before the sky lantern that names it is awake.
+	var chapter_one_done := bool(game.progress.story.get("star-lantern-lit", false))
+	_set_target(chapter_one_done and not paid)
+	if not chapter_one_done or not is_instance_valid(explorer) or not explorer.active:
 		return
 	var gap := Vector2(explorer.global_position.x - global_position.x, explorer.global_position.z - global_position.z).length()
 	if not asked_once and gap < ASK_RADIUS:
@@ -127,6 +131,17 @@ func _pay() -> void:
 		game.island.honey.cheer(1.6)
 	payoff.emit()
 	game._record(PAY_LINE)
+
+
+func _set_target(enabled: bool) -> void:
+	if enabled and not is_instance_valid(target):
+		target = ZapTarget.new(Vector3(1.9, 2.2, 1.9))
+		add_child(target)
+		target.position = Vector3(0.58, 1.80, 0)
+		target.zapped.connect(_pay)
+	elif not enabled and is_instance_valid(target):
+		target.queue_free()
+		target = null
 
 
 func _apply_lit() -> void:

@@ -9,12 +9,12 @@ Branch: `godot-development`
 Four cold/warm runs of the packaged EXE, `--qa-cold` / `--qa-warm` logging the
 state found and left (full JSON in the stamp's `qa/`):
 
-| Run | Godot shader cache at start | AMD pipeline cache at start | Veil | Worst frame | Over budget |
+| Run | Godot cache dir cleared before spawn? | AMD cache dir cleared before spawn? | Veil | Worst frame | Over budget |
 | --- | --- | --- | --- | --- | --- |
-| cold 1 | 4 files | 2 files | 10,426 ms | 141.33 ms | 2 |
-| cold 2 | 4 files | 2 files | 11,589 ms | 136.47 ms | 2 |
-| warm 1 | 4 files (kept) | 2 files | **5,200 ms** | **16.49 ms** | **0** |
-| warm 2 | 35 files (kept) | 2 files | **5,214 ms** | **13.46 ms** | **0** |
+| cold 1 | yes | yes (2 files stayed locked) | 10,426 ms | 141.33 ms | 2 |
+| cold 2 | yes | yes (locked again) | 11,589 ms | 136.47 ms | 2 |
+| warm 1 | no | no | **5,200 ms** | **16.49 ms** | **0** |
+| warm 2 | no | no | **5,214 ms** | **13.46 ms** | **0** |
 
 **The lever is Godot's own shader cache, not the AMD driver cache.** The AMD
 cache could not be cleared at all — the driver holds its two `.parc` files open,
@@ -120,3 +120,22 @@ Next pass, first thing: give the return walk its own larger budget (the Words
 arch approach is the longest leg in the game) or start a dedicated chapter 2
 route at the Meadow spawn, then capture the three asks/payoff stills and the
 save/reload pair.
+
+## Correction (after audit)
+
+Two claims above were wrong and are withdrawn.
+
+- The per-run `found` sample in `first_five.json` is taken inside `Meadow._ready`,
+  i.e. **after** the engine has already created its cache files, so every run
+  reports `godot files=4`. It is not provenance. Provenance in the table is the
+  harness: `tools/qa/cache_matrix.sh` deletes the directory before a cold spawn
+  and does not before a warm one.
+- The "35 files" figure was invented from the `left` sample and is not in any
+  artifact. Removed. `--qa-cold` also cannot make its own run cold (it clears
+  after the engine loaded the cache); the harness does the real clearing, which
+  is why the switch is a *labelling and cleanup* aid, not the experiment.
+
+The 5,200/5,214 vs 10,426/11,589 split stands, as does the AMD cache being
+un-clearable. Chapter 2 is now gated on `star-lantern-lit`, so its ask cannot
+pre-empt chapter 1 by firing at spawn, and `light_next_want` recolours only the
+paper and ember so the bronze silhouette survives.

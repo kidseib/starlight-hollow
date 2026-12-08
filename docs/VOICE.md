@@ -134,3 +134,15 @@ Rules learned the hard way:
   keep serving the invalid cache.
 - Clip ids are content-addressed by `sha256(text)`; the runtime derives the same
   id, so a rewritten line simply misses its clip and falls back to a chirp.
+
+## Authored lines added by the 11.22 chapter 2 pass
+
+Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, offline), written to
+`godot/assets/adventure_voice/<id>.ogg` and listed in
+`godot/tools/voice/manifest.json`. Voice and speed are the entry's bake fields.
+
+| id | voice | speed | clip bytes | text |
+| --- | --- | --- | --- | --- |
+| `meadow-return-ask` | af_sky | 1.05 | 43,091 | This little lantern is dark too. Zap it, and its light will climb up to the sleeping one. |
+| `meadow-return-hint` | af_sky | 1.05 | 35,631 | Point at the little lantern and press E. Its flame is waiting for you. |
+| `meadow-return-lit` | af_sky | 1.05 | 35,270 | You did it! The first sleeper is awake. Look how far its light reaches. |
