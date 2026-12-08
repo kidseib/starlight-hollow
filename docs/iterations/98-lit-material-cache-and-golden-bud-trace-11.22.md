@@ -19,7 +19,7 @@ Gameplay, content, captions and the opening arc are unchanged.
   `golden_bud` frames each, **46/46 checks, 0 failures, 0 soft locks**, and both
   runs now report `performance_pass: false`.
 - Hidden handoff warmup, measured for the first time: **13.9 s / 15.6 s**.
-- Full suite: see the stamp's `suite.log` (`SUITE PASSED`).
+- Full suite: see the stamp's `suite.log` (48 `ok` lines, 0 `FAIL`, exit 0).
 
 No run is averaged, relaxed or discarded.
 
@@ -60,7 +60,7 @@ draft of 11.22 was unsound; the stopwatch lines (`PERF …`) are authoritative.
 
 ## `golden_bud`: what it is not
 
-The spike is a **fixed ~135–145 ms** stall on the frame the third sunbeam is
+The spike is a **fixed 127–143 ms across four cold runs** stall on the frame the third sunbeam is
 collected, at the authored 59.7° look-up (`camera.rotation.x = 1.0417`), 300
 draws, 0.6 ms renderer setup. What the new instrumented probe (`SPIKE_NEW_MESHES`
 / `SPIKE_NEW_MATERIALS`, frustum-aware) and the hide experiments established:

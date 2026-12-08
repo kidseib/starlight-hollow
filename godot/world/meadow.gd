@@ -47,7 +47,9 @@ var cinematic: IntroCinematic
 ## Child-facing handoff costs, read by the first-five probe and gated there.
 var play_started_ms := 0
 var time_to_control_ms := 0
-var warmup_ms := 0
+## -1 means the warm never ran. A zero here would let a skipped warm pass the
+## handoff gate as an instant one.
+var warmup_ms := -1
 var cold_open: ColdOpen
 var sockets: Node3D
 var tree_light: OmniLight3D
@@ -403,7 +405,7 @@ func _warm_hidden_views() -> void:
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.z_index = 1000
 	hud.add_child(veil)
-	# Measured 11.23: warming into a second, 160x90 SubViewport that shares the
+	# Measured 11.22b: warming into a second, 160x90 SubViewport that shares the
 	# world is *slower* than the main viewport (14.6 s -> 22.4 s) because the
 	# extra pass re-renders the whole scene each frame and particle pipeline
 	# work doubled. The main viewport with the veil stays.
@@ -441,10 +443,9 @@ func _warm_hidden_views() -> void:
 	var targets: Array[Vector3] = [Vector3(0, 2.8, 8.0), Vector3(0, 3.0, 3.0), explorer.global_position + Vector3(0, 1.4, 0)]
 	for point: Vector3 in _warmup_points():
 		targets.append(point)
-	# The gate-bloom and celebration particle bursts used to be emitted here,
-	# two systems at ~2 s each. They are warmed the first time each effect is
-	# actually reached instead (the bloom at the gate, the burst at a solve), so
-	# the veil no longer pays for content that is minutes away.
+	# No particle-burst warm here: two systems at ~2 s each, for effects the
+	# opening reaches minutes after control. They warm on first use instead.
+	# Not yet measured at a star; see 99-veil-and-handoff-gate-11.22b.md.
 	for target: Vector3 in targets:
 		# Two sides, not four: the extra pair measured 129 ms a frame and no
 		# stall it was meant to prevent came back when it was cut.
@@ -506,11 +507,9 @@ func _warm_hidden_views() -> void:
 				warm_camera.current = true
 				await get_tree().process_frame
 	mark_from = _perf_mark("lessons", mark_from)
-	# The 56-frame golden-bud orbit and pitch sweep used to sit here. 11.22
-	# measured the stall it was written for unchanged with that whole range warm
-	# (137.20 ms against 138.07 ms with the model hidden), so it bought nothing
-	# and cost the child half a second of handoff. It stays deleted; the stall is
-	# renderer-side and is not reachable by warming a view.
+	# No golden-bud orbit or pitch sweep: 11.22 measured the stall it was written
+	# for unchanged with that whole range warm (137.20 ms against 138.07 ms with
+	# the model hidden). The stall is renderer-side and not reachable by warming.
 	# The route turns while walking, so the exact pose is not the only view that
 	# matters: sweep eye height from the walk-in points the first five minutes
 	# actually use. A cold packaged run still stalled on a 408-draw frame during

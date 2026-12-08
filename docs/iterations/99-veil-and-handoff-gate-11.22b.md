@@ -17,7 +17,7 @@ away.
 | Veil after the cinematic | 14,563 ms | **12,595 / 12,744 ms** |
 | Press → control (cinematic + veil) | 36,675 ms | **34,765 / 34,927 ms** |
 | Same, payoff probe (shorter cinematic) | — | **14,205 / 14,203 ms** |
-| First five worst frame | 143.17 / 127.11 ms | **137.98 / 140.02 ms** |
+| First five worst frame | 143.17 / 127.11 ms | **137.98 / 140.02 ms** (run 1 is 10.9 ms slower than 11.22's best; same two `golden_bud` frames, inside the 127–143 spread) |
 | First-five over budget | 2 `golden_bud` | **2 `golden_bud`** |
 | First-five checks | 46 | **47/47, 0 failures, 0 soft locks** |
 | Lit payoff | 17.95 / 17.08 ms | **17.50 / 16.46 ms**, 23/23, 0 over |
@@ -103,8 +103,11 @@ captures the first over-budget frame, which is always the golden bud.
 
 - `beat_stage_max_ms` map (above).
 - The stamp's build time now matches the EXE it contains.
-- Three `SUITE PASSED` quotes that no artifact contains are gone; the suite
-  evidence is stated as "48 `ok` lines, 0 `FAIL`, exit 0".
+- The three `SUITE PASSED` quotes (this pass's stamp, the 11.22 iteration doc
+  and the 11.22 stamp) are replaced with what the artifacts contain: "48 `ok`
+  lines, 0 `FAIL`, exit 0". The first audit of this pass caught that only one of
+  the three had actually been changed, and that the 11.22 stamp's build time
+  still contradicted its EXE; both are fixed and checked against the files.
 - The iteration doc's "~135–145 ms" is corrected to the measured 127–143 ms span.
 - `MISSION_STATE.md`'s header (HEAD, version, milestone) and `HANDOFF.md`'s
   "current packaged proof" line now point at this pass.
