@@ -635,6 +635,16 @@ func _warmup_points() -> Array[Vector3]:
 			points.append(portal.global_position)
 		if is_instance_valid(island.honey):
 			points.append(island.honey.global_position)
+	# 11.21's payoff probe measured four new meshes and three new materials on
+	# the lit frame, including `StarlightLanternPlinth` and its ring. These are
+	# the exact payoff objects: the Words plinth, the sky ring and the two
+	# sleeping return lanterns. They must be in a covered camera before the lit
+	# frame, not first drawn when the child sees the reveal.
+	if is_instance_valid(star_lantern):
+		points.append(star_lantern.destination_ground())
+		points.append(star_lantern.destination_world_position())
+		for next_lantern: Vector3 in star_lantern.next_want_points():
+			points.append(next_lantern)
 	if is_instance_valid(sun_clock):
 		points.append(sun_clock.global_position)
 	if is_instance_valid(mossy_creature):

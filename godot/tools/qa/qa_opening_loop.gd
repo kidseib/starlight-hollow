@@ -7,6 +7,7 @@ class FrameProbe:
 	var samples: Array[Dictionary] = []
 	var seen_meshes := {}
 	var seen_materials := {}
+	var report_pending := false
 	var game: Node
 
 	func _process(_delta: float) -> void:
@@ -22,35 +23,59 @@ class FrameProbe:
 				star_lit = game.star_lantern.lit
 				star_payoff = game.star_lantern.payoff_started
 			samples.append({"ms": frame_ms, "lit": star_lit, "payoff": star_payoff})
-			if frame_ms > 100.0:
-				var fresh_meshes: Array[String] = []
-				var fresh_materials: Array[String] = []
-				var camera: Camera3D = game.explorer.camera
-				for node: Node in game.find_children("*", "MeshInstance3D", true, false):
-					var mesh := node as MeshInstance3D
-					if mesh == null or not mesh.is_visible_in_tree() or not camera.is_position_in_frustum(mesh.global_position):
-						continue
-					var id := mesh.get_instance_id()
-					if not seen_meshes.has(id):
-						fresh_meshes.append(str(mesh.get_path()))
-					var material: Material = mesh.material_override
-					if material == null and mesh.mesh != null and mesh.mesh.get_surface_count() > 0:
-						material = mesh.get_active_material(0)
-					if material != null:
-						var mat_id := material.get_instance_id()
-						if not seen_materials.has(mat_id):
-							fresh_materials.append("%s mat=%s" % [str(mesh.get_path()), material.resource_name])
-						seen_materials[mat_id] = true
-					seen_meshes[id] = true
-				print("FRAME_SLOW ms=%.2f process=%.2f draws=%d setup_cpu=%.2f game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_frame_setup_time_cpu() * 1000.0, game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
-				if not fresh_materials.is_empty():
-					print("FRAME_NEW_MATERIALS count=%d %s" % [fresh_materials.size(), ", ".join(fresh_materials.slice(0, 12))])
-				if not fresh_meshes.is_empty():
-					print("FRAME_NEW_MESHES count=%d %s" % [fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 12))])
+			# Never walk the scene on the measured frame: that inflated the next
+			# frame's process time in 11.21. Record the frame now and name its new
+			# meshes after the frame has been submitted.
+			if frame_ms > 100.0 and not report_pending:
+				report_pending = true
+				_report_slow.call_deferred(frame_ms, star_lit, star_payoff)
 		last_usec = now
+
+	func _seed_seen() -> void:
+		for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+			var mesh := node as MeshInstance3D
+			if mesh == null or not mesh.is_visible_in_tree():
+				continue
+			seen_meshes[mesh.get_instance_id()] = true
+			var material: Material = mesh.material_override
+			if material == null and mesh.mesh != null and mesh.mesh.get_surface_count() > 0:
+				material = mesh.get_active_material(0)
+			if material != null:
+				seen_materials[material.get_instance_id()] = true
+
+	func _report_slow(frame_ms: float, star_lit: bool, star_payoff: bool) -> void:
+		report_pending = false
+		print("FRAME_SLOW ms=%.2f process=%.2f draws=%d setup_cpu=%.2f game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_frame_setup_time_cpu() * 1000.0, game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
+		var fresh_meshes: Array[String] = []
+		var fresh_materials: Array[String] = []
+		var camera: Camera3D = game.explorer.camera
+		for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+			var mesh := node as MeshInstance3D
+			if mesh == null or not mesh.is_visible_in_tree() or not camera.is_position_in_frustum(mesh.global_position):
+				continue
+			var id := mesh.get_instance_id()
+			if not seen_meshes.has(id):
+				fresh_meshes.append(str(mesh.get_path()))
+			var material: Material = mesh.material_override
+			if material == null and mesh.mesh != null and mesh.mesh.get_surface_count() > 0:
+				material = mesh.get_active_material(0)
+			if material != null:
+				var mat_id := material.get_instance_id()
+				if not seen_materials.has(mat_id):
+					fresh_materials.append("%s mat=%s" % [str(mesh.get_path()), material.resource_name])
+				seen_materials[mat_id] = true
+			seen_meshes[id] = true
+		if not fresh_materials.is_empty():
+			print("FRAME_NEW_MATERIALS count=%d %s" % [fresh_materials.size(), ", ".join(fresh_materials.slice(0, 12))])
+		if not fresh_meshes.is_empty():
+			print("FRAME_NEW_MESHES count=%d %s" % [fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 12))])
 
 	func mark() -> void:
 		samples.clear()
+		seen_meshes.clear()
+		seen_materials.clear()
+		if is_instance_valid(game):
+			_seed_seen()
 		last_usec = Time.get_ticks_usec()
 		watching = true
 
@@ -141,6 +166,9 @@ func _scenario() -> void:
 		return
 	await _seconds(1.5)
 	initial_sunbeams = game.progress.sunbeam_count()
+	# The product default. Keep the hand-off still honest if an earlier QA run
+	# happened to leave captions disabled in the shared settings file.
+	game.hud.captions_enabled = true
 	# A child may solve an optional lesson before the lantern. That must not
 	# switch the opening's quiet rule off halfway through the first ten minutes.
 	var solved_backup: Dictionary = game.progress.solved.duplicate()
@@ -360,6 +388,7 @@ func _scenario() -> void:
 		if not behind and explorer.camera.get_viewport().get_visible_rect().has_point(screen):
 			visible_points += 1
 	_check(next_spoken, "At payoff +5 s Honey names the next want in words")
+	_check(game.hud.caption_card.visible, "At payoff +5 s the next-want caption is on screen")
 	_check(next_points.size() > 0 and visible_points == next_points.size(), "At payoff +5 s both next-want points are on the player camera (%d/%d)" % [visible_points, next_points.size()])
 	await _capture("11.21-opening-handoff")
 	# The close payoff frame is the controlled after image. An earlier walk-back

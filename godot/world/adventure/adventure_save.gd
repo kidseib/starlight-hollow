@@ -213,11 +213,7 @@ func write() -> void:
 		return
 	var write_ms := float(Time.get_ticks_usec() - write_started) / 1000.0
 	if OS.get_cmdline_args().has("--qa-first-five") and write_ms > 2.0:
-		var written := FileAccess.open(dest, FileAccess.READ)
-		var written_bytes := written.get_length() if written != null else 0
-		if written != null:
-			written.close()
-		print("SAVE_WRITE_MS %.2f checkpoint=%d bytes=%d" % [write_ms, revision, written_bytes])
+		print("SAVE_WRITE_MS %.2f checkpoint=%d" % [write_ms, revision])
 	checkpoint = revision
 
 

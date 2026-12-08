@@ -59,20 +59,22 @@ work, and the two harnesses now fail honestly instead of hiding a p95. No
 gameplay, content, caption or opening-arc change ships in this build.
 
 **11.21 build and evidence (known blocker, not a green release):**
-`builds/2026-12-08_0625_11.21/` (**197,084,264** bytes, SHA-256
-`076cb52fd5ab65717af144babb2c1f7b047a312e648ed8819d787cd5e4ae732c`).
-- Packaged first-five, two cold runs: **140.50 ms** and **141.29 ms**, two
-  `golden_bud` frames over budget in each. The spike frame reports
-  `setup_cpu_ms=566`, process 14.7 ms and ~10 ms of GPU work; a geometry probe
-  found no new visible geometry on that frame. The cost is deferred renderer
-  setup after the opening-completion activation, not a draw burst or a new mesh
-  draw.
-- Opening payoff probe, two cold runs: **602.29 ms** and **604.25 ms**, 22
-  checks with the payoff-frame check failing. It is not process time and only
-  121 ms is setup; the remaining wait is still not isolated.
+`builds/2026-12-08_0625_11.21/` (**197,084,296** bytes, SHA-256
+`5fcdd342c7a33cc06e6ae2a446a35b4040d42cd0771f410d9aa6e64c5bd30cc0`).
+- Packaged first-five, two cold runs: **143.85 ms** and **136.70 ms**, two
+  `golden_bud` frames over budget in each. The 143.85 ms spike reports
+  **15.99 ms process**, **5.53 ms physics** and **329 draws**; the following
+  sample reports a **365.53 ms deferred process** time. A separate GPU profile
+  probe peaked at `mossy_vines`, not `golden_bud`, so the counters still do not
+  agree on the exact stage of the cost. The stall is not GPU draw work and is
+  not reproduced by script timings inside `_opening_complete`.
+- Opening payoff probe, two cold runs: **578.25 ms** and **595.74 ms**, 23
+  checks with the payoff-frame check failing. The targeted plinth/sky warmup
+  lowered the first run from 602.29 ms; it did not remove the stall. The wait is
+  not process time and only 121 ms is setup.
 - The full suite passed **48/48, exit 0** in one uninterrupted run.
-- The +5 s hand-off still now exists (`11.21-opening-handoff.png`), and both
-  hand-off assertions pass.
+- The +5 s hand-off still now exists (`11.21-opening-handoff.png`) with the
+  exact next-want caption visible, and all three hand-off assertions pass.
 
 The unproven Starlight Lantern sky warmup was removed. Hub, star, GateBloom and
 voice-playback warmup experiments did not remove either stall and are not in the
