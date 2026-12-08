@@ -711,20 +711,20 @@
     "voice": "af_sky",
     "speed": 1.05,
     "pool": "opening",
-    "text": "This little lantern is dark too. Zap it, and its light will climb up to the sleeping one."
+    "text": "This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one."
   },
   {
     "id": "meadow-return-hint",
     "voice": "af_sky",
     "speed": 1.05,
     "pool": "opening",
-    "text": "Point at the little lantern and press E. Its flame is waiting for you."
+    "text": "Point at the little lantern and hold E. Keep your hand there until it catches."
   },
   {
     "id": "meadow-return-lit",
     "voice": "af_sky",
     "speed": 1.05,
     "pool": "opening",
-    "text": "You did it! The first sleeper is awake. Look how far its light reaches."
+    "text": "You did it! The light is climbing. Look, the first sleeper is waking."
   }
 ]

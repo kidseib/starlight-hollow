@@ -653,3 +653,11 @@ coming back finds it lit, silent, with no second zap — `CHAPTER2_RESUME
 paid=true asked=false target=true sky_awake=true`. That check found a real bug on
 its first run: the lantern read its save before the scene had handed it a game,
 so a returning child would have been asked and paid again.
+
+**Chapter 2 does not use chapter 1's verb.** Chapter 1 is a tap: point, zap, done. Chapter 2
+is a hold — point at the little lantern and keep the button down for about a second.
+The ember climbs while you hold it, dull to white, and falls back if you let go. The
+post does not simply light: a small flame lifts off the paper and travels the 80 metres
+to the first sleeper, and the sleeper wakes where it lands. On the way in, the lantern
+breathes and a spark circles it, so there is something to walk toward before Honey
+says anything.

@@ -1,6 +1,6 @@
 # Voice system specification
 
-Status: design accepted (`docs/ADR-002-voice.md`), implementation planned for M2.
+Status: design accepted (`docs/ADR-002-voice.md`)34,240 You did it! The light is climbing. Look, the first sleeper is waking.Point at the little lantern and hold E. Keep your hand there until it catches.This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.implementation planned for M2.
 This file is the contract between content, the bake pipeline and the runtime.
 
 ## Principles
@@ -143,6 +143,6 @@ Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, offline), written to
 
 | id | voice | speed | clip bytes | text |
 | --- | --- | --- | --- | --- |
-| `meadow-return-ask` | af_sky | 1.05 | 43,091 | This little lantern is dark too. Zap it, and its light will climb up to the sleeping one. |
-| `meadow-return-hint` | af_sky | 1.05 | 35,631 | Point at the little lantern and press E. Its flame is waiting for you. |
-| `meadow-return-lit` | af_sky | 1.05 | 35,270 | You did it! The first sleeper is awake. Look how far its light reaches. |
+| `meadow-return-ask` | af_sky | 1.05 | 49,630 | This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one. |
+| `meadow-return-hint` | af_sky | 1.05 | 37,490 | Point at the little lantern and hold E. Keep your hand there until it catches. |
+| `meadow-return-lit` | af_sky | 1.05 | 34,240 | You did it! The light is climbing. Look, the first sleeper is waking. |

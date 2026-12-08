@@ -1936,32 +1936,32 @@
       "bytes": 34628
     },
     "meadow-return-ask": {
-      "hash": "7f74322cc8ef",
+      "hash": "6795ce56fe64",
       "voice": "af_sky",
       "speed": 1.05,
-      "text": "This little lantern is dark too. Zap it, and its light will climb up to the sleeping one.",
+      "text": "This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.",
       "pool": "opening",
-      "ms": 5500,
-      "bytes": 43091
+      "ms": 6225,
+      "bytes": 49630
     },
     "meadow-return-hint": {
-      "hash": "cd23d638fb24",
+      "hash": "06c81bff75e0",
       "voice": "af_sky",
       "speed": 1.05,
-      "text": "Point at the little lantern and press E. Its flame is waiting for you.",
+      "text": "Point at the little lantern and hold E. Keep your hand there until it catches.",
       "pool": "opening",
-      "ms": 4450,
-      "bytes": 35631
+      "ms": 4750,
+      "bytes": 37490
     },
     "meadow-return-lit": {
-      "hash": "f9157ed0db63",
+      "hash": "3bc216ff21df",
       "voice": "af_sky",
       "speed": 1.05,
-      "text": "You did it! The first sleeper is awake. Look how far its light reaches.",
+      "text": "You did it! The light is climbing. Look, the first sleeper is waking.",
       "pool": "opening",
-      "ms": 4550,
-      "bytes": 35270
+      "ms": 4400,
+      "bytes": 34240
     }
   },
-  "updated": "2026-12-08T17:22:30.119Z"
+  "updated": "2026-12-08T18:58:51.051Z"
 }

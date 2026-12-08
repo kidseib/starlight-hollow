@@ -10,9 +10,15 @@ extends Node3D
 ## child stands there without zapping, and the payoff is visible twice over —
 ## the post lantern lights, and the first sleeping lantern in the sky wakes.
 ##
-## Same vocabulary as everything else (look, zap), same save shape (one story
-## flag), no new systems. A child who never touches it loses nothing; the ask
-## is a line, not a wall.
+## The verb is deliberately not chapter 1's: this lantern is not zapped once,
+## it is *held* until it catches (press and keep holding on it, 1.1 s). While the
+## child holds, the ember climbs from dull to white-hot, so the hand and the
+## light move together. The payoff then sends the flame somewhere: it lifts off
+## the post, arcs up across the meadow and wakes the sleeper on arrival, so the
+## second question ends in a journey rather than a second tick.
+##
+## Same save shape (one story flag), no new systems, no new input. A child who
+## never touches it loses nothing; the ask is a line, not a wall.
 
 signal asked
 signal hinted
@@ -22,10 +28,17 @@ const AT := Vector3(-6.5, 0.0, 24.0)
 const ASK_RADIUS := 7.5
 const HINT_RADIUS := 6.0
 const HINT_AFTER := 11.0
+## Before Honey says anything, the lantern already wants to be noticed: inside
+## this radius the ember breathes and a slow spark circles the paper.
+const ANTICIPATE_RADIUS := 12.0
+## Chapter 1 is a tap. This one has to be held, and the hold has to be visible.
+const HOLD_TIME := 1.1
+## The flame takes this long to cross to the sleeper. Long enough to watch.
+const FLIGHT_TIME := 1.8
 
-const ASK_LINE := ["meadow-return-ask", "This little lantern is dark too. Zap it, and its light will climb up to the sleeping one."]
-const HINT_LINE := ["meadow-return-hint", "Point at the little lantern and press E. Its flame is waiting for you."]
-const PAY_LINE := ["meadow-return-lit", "You did it! The first sleeper is awake. Look how far its light reaches."]
+const ASK_LINE := ["meadow-return-ask", "This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one."]
+const HINT_LINE := ["meadow-return-hint", "Point at the little lantern and hold E. Keep your hand there until it catches."]
+const PAY_LINE := ["meadow-return-lit", "You did it! The light is climbing. Look, the first sleeper is waking."]
 
 var game
 var explorer: Explorer
@@ -35,9 +48,19 @@ var asked_once := false
 var hinted_once := false
 var dwell := 0.0
 var gate_open := false
+## 0..1 while the child holds the aim on the paper. Shown by the ember, not a bar.
+var hold := 0.0
+var waking := false
+var flight := 0.0
+var time_alive := 0.0
+var ember_base := 0.55
+var glow_base := 0.0
 var paper: MeshInstance3D
 var ember: MeshInstance3D
 var glow: OmniLight3D
+var spark: MeshInstance3D
+var mote: MeshInstance3D
+var sleeper: Node3D
 var target: ZapTarget
 
 
@@ -50,6 +73,20 @@ func setup(owner_game, who: Explorer, sky: StarlightLantern) -> void:
 func _ready() -> void:
 	paid = bool(game.progress.story.get("meadow-return-lit", false)) if is_instance_valid(game) else false
 	_build()
+	# Compile the sleeper's awake halo at boot, while the veil covers it, so the
+	# arrival frame is a reveal and not a shader compile.
+	if is_instance_valid(star_lantern):
+		star_lantern.prepare_next_want(0)
+	if is_instance_valid(game) and is_instance_valid(game.sound):
+		game.sound.warm_clip("restore")
+		game.sound.warm_clip("coin")
+	# The payoff voice is a new Ogg stream; its first play decodes on the frame the
+	# child is watching. Decode all three behind the veil instead.
+	if is_instance_valid(game) and game.catalog != null:
+		for clip_id: String in [ASK_LINE[0], HINT_LINE[0], PAY_LINE[0]]:
+			var stream = game.catalog.clip(clip_id)
+			if stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).get_length()
 	if paid:
 		# A returning child finds the lantern exactly as they left it: lit, and
 		# with the sleeper it woke still awake. No sound, no line, no second pay.
@@ -74,7 +111,7 @@ func _build() -> void:
 	Scenery.ring(self, 0.34, 0.035, Vector3(0, 0.06, 0), brass)
 	paper = Scenery.orb(self, 0.42, Vector3(0.58, 1.78, 0), Scenery.material(Color("#6b5540"), 0.02))
 	paper.scale = Vector3(1.0, 1.18, 1.0)
-	ember = Scenery.orb(self, 0.13, Vector3(0.58, 1.78, 0), Scenery.material(Color("#ffca7a"), 0.25))
+	ember = Scenery.orb(self, 0.13, Vector3(0.58, 1.78, 0), Scenery.material(Color("#ffca7a"), ember_base))
 	ember.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i in 4:
 		var angle := TAU * float(i) / 4.0
@@ -87,11 +124,28 @@ func _build() -> void:
 	glow.shadow_enabled = false
 	glow.position = Vector3(0.58, 1.78, 0)
 	add_child(glow)
+	# Anticipation, built at boot so its first draw belongs to the covered warmup:
+	# a slow spark circling the paper, and a body of light that will carry the
+	# flame to the sleeper. Neither is visible until it earns the attention.
+	spark = Scenery.orb(self, 0.055, Vector3(0.58, 1.78, 0), Scenery.material(Color("#ffe9b8"), 1.6))
+	spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	spark.scale = Vector3(0.001, 0.001, 0.001)
+	mote = Scenery.orb(self, 0.26, Vector3(0.58, 1.78, 0), Scenery.material(Color("#fff0c4"), 2.6))
+	mote.top_level = true
+	mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Drawn at a thousandth of its size from boot: its pipeline and mesh upload
+	# belong to the veil, not to the frame the child is looking at.
+	mote.scale = Vector3(0.001, 0.001, 0.001)
 	# The target is created on the frame chapter 1 pays, not at scene build.
 
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(game) or paid:
+	if not is_instance_valid(game):
+		return
+	if paid:
+		# The flame's own journey. Its arrival, not the button, wakes the sleeper.
+		if waking:
+			_flight_step(delta)
 		return
 	# Chapter 2 starts when chapter 1 pays. The lantern is visible from spawn, but
 	# its ask and its zap target wait for `star-lantern-lit`, or a child could wake
@@ -104,6 +158,8 @@ func _process(delta: float) -> void:
 	if not chapter_one_done or not is_instance_valid(explorer) or not explorer.active:
 		return
 	var gap := Vector2(explorer.global_position.x - global_position.x, explorer.global_position.z - global_position.z).length()
+	_anticipate(delta, gap)
+	_hold_step(delta, gap)
 	if not asked_once and gap < ASK_RADIUS:
 		asked_once = true
 		asked.emit()
@@ -119,22 +175,112 @@ func _process(delta: float) -> void:
 			dwell = maxf(0.0, dwell - delta * 0.5)
 
 
+## Walk-up cue: the ember breathes and a spark circles the paper before the ask.
+## It is deliberately quiet — something worth walking to, not a beacon.
+func _anticipate(delta: float, gap: float) -> void:
+	if not is_instance_valid(ember):
+		return
+	if gap > ANTICIPATE_RADIUS:
+		if is_instance_valid(spark):
+			spark.scale = Vector3(0.001, 0.001, 0.001)
+		return
+	time_alive += delta
+	var breathe := 0.5 + 0.5 * sin(time_alive * 2.4)
+	var near := clampf(1.0 - (gap - HINT_RADIUS) / (ANTICIPATE_RADIUS - HINT_RADIUS), 0.0, 1.0)
+	if is_instance_valid(glow):
+		glow.light_energy = maxf(glow.light_energy, (0.16 + 0.12 * breathe) * near)
+	if is_instance_valid(spark):
+		spark.scale = Vector3.ONE
+		var angle := time_alive * 1.5
+		spark.position = Vector3(0.58 + cos(angle) * 0.30, 1.78 + sin(angle * 1.7) * 0.13, sin(angle) * 0.30)
+
+
+## The hold itself: aim at the paper, keep the zap button down, and the ember
+## climbs. Nothing is paid on the press; only a held hand lights it.
+func _hold_step(delta: float, gap: float) -> void:
+	if not is_instance_valid(target) or not is_instance_valid(explorer):
+		return
+	var aiming := false
+	if explorer.has_method("get") and explorer.get("aim") != null:
+		var ray: RayCast3D = explorer.get("aim")
+		aiming = ray.is_colliding() and ray.get_collider() == target
+	if aiming and Input.is_action_pressed("zap"):
+		hold = minf(1.0, hold + delta / HOLD_TIME)
+	else:
+		hold = maxf(0.0, hold - delta * 1.6)
+	if is_instance_valid(ember):
+		var warm := ember.material_override as StandardMaterial3D
+		if warm != null:
+			warm.emission_enabled = true
+			warm.emission = Color("#ffe6a6")
+			warm.emission_energy_multiplier = 1.0 + hold * 2.6
+	if is_instance_valid(glow):
+		glow.light_energy = maxf(glow.light_energy, 0.22 + hold * 1.1)
+	if hold >= 1.0:
+		_pay()
+
+
 func _pay() -> void:
 	if paid:
 		return
 	paid = true
+	hold = 1.0
 	game.progress.story["meadow-return-lit"] = true
 	game.progress.write()
 	_apply_lit()
 	if is_instance_valid(game.sound):
 		game.sound.effect("coin")
-		game.sound.effect("restore")
-	if is_instance_valid(star_lantern):
-		star_lantern.light_next_want(0, true)
-	if is_instance_valid(game.island) and is_instance_valid(game.island.honey):
-		game.island.honey.cheer(1.6)
+	# The flame leaves the post and crosses to the sleeper. The child watches
+	# their light travel; the sleeper wakes where it lands.
+	if is_instance_valid(mote) and is_instance_valid(star_lantern) and star_lantern.next_wants.get_child_count() > 0:
+		sleeper = star_lantern.next_wants.get_child(0) as Node3D
 	payoff.emit()
 	game._record(PAY_LINE)
+	if not is_instance_valid(sleeper) or (is_instance_valid(explorer) and explorer.reduced_motion):
+		_arrive()
+		return
+	mote.scale = Vector3(2.2, 2.2, 2.2)
+	mote.global_position = global_position + Vector3(0.58, 1.78, 0)
+	waking = true
+	flight = 0.0
+	print("CHAPTER2_FLIGHT from=%s to=%s dist=%.1f" % [str(mote.global_position.round()), str(sleeper.global_position.round()), mote.global_position.distance_to(sleeper.global_position)])
+
+
+func _flight_step(delta: float) -> void:
+	if not is_instance_valid(mote) or not is_instance_valid(sleeper):
+		_arrive()
+		return
+	flight = minf(1.0, flight + delta / FLIGHT_TIME)
+	var start := global_position + Vector3(0.58, 1.78, 0)
+	var end := sleeper.global_position
+	var eased := flight * flight * (3.0 - 2.0 * flight)
+	mote.global_position = start.lerp(end, eased) + Vector3(0, sin(flight * PI) * 5.0, 0)
+	# One size for the whole flight, set when it leaves: rescaling every frame
+	# churns the instance data for 1.8 seconds and cost a 23 ms frame in one run.
+	mote.rotate_y(delta * 2.0)
+	if flight >= 1.0:
+		_arrive()
+
+
+func _arrive() -> void:
+	print("CHAPTER2_ARRIVE t=%d" % Time.get_ticks_msec())
+	waking = false
+	flight = 1.0
+	if is_instance_valid(mote):
+		mote.scale = Vector3(0.001, 0.001, 0.001)
+	if is_instance_valid(star_lantern):
+		star_lantern.light_next_want(0, true)
+	if is_instance_valid(game.sound):
+		game.sound.effect("restore")
+	if is_instance_valid(game.island) and is_instance_valid(game.island.honey):
+		game.island.honey.cheer(1.6)
+	# The light moved: the post keeps a soft ember, not the full flame.
+	if is_instance_valid(paper):
+		var soft := paper.material_override.duplicate() as StandardMaterial3D
+		soft.emission_energy_multiplier = 0.5
+		paper.material_override = soft
+	if is_instance_valid(glow):
+		glow.light_energy = 0.45
 
 
 func _set_target(enabled: bool) -> void:
@@ -142,7 +288,8 @@ func _set_target(enabled: bool) -> void:
 		target = ZapTarget.new(Vector3(1.9, 2.2, 1.9))
 		add_child(target)
 		target.position = Vector3(0.58, 1.80, 0)
-		target.zapped.connect(_pay)
+		# `zapped` is deliberately not connected: a tap sparkles and does
+		# nothing. _hold_step owns the payment.
 	elif not enabled and is_instance_valid(target):
 		target.queue_free()
 		target = null
@@ -151,20 +298,24 @@ func _set_target(enabled: bool) -> void:
 func _apply_lit() -> void:
 	if is_instance_valid(paper):
 		var warm := paper.material_override.duplicate() as StandardMaterial3D
-		warm.albedo_color = Color("#ffd88f")
+		warm.albedo_color = Color("#ffd08a")
 		warm.emission_enabled = true
-		warm.emission = Color("#ffcf85")
-		warm.emission_energy_multiplier = 1.3
+		warm.emission = Color("#ffb968")
+		# Warm paper, not a white ball: 1.3 clipped the whole globe to paper-white
+		# at four metres, which read as a lamp-shaped hole in the frame.
+		warm.emission_energy_multiplier = 0.55
 		paper.material_override = warm
 	if is_instance_valid(ember):
 		var heart := ember.material_override.duplicate() as StandardMaterial3D
 		heart.albedo_color = Color("#fff0bd")
 		heart.emission_enabled = true
 		heart.emission = Color("#ffe6a6")
-		heart.emission_energy_multiplier = 2.2
+		heart.emission_energy_multiplier = 1.6
 		ember.material_override = heart
 	if is_instance_valid(glow):
 		glow.light_energy = 0.85
+	if is_instance_valid(spark):
+		spark.scale = Vector3(0.001, 0.001, 0.001)
 	if is_instance_valid(target):
 		target.queue_free()
 		target = null

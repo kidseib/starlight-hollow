@@ -375,6 +375,32 @@ func _apply_lit() -> void:
 ## Wakes one of the sleeping return lanterns. `with_light` adds the warm spill a
 ## payoff has; a reload calls it false so a returning child sees the same awake
 ## lantern without a second celebration.
+## Builds the awake halo and its spill for a sleeping lantern ahead of time, kept
+## dark. The awakening frame then only reveals what boot already compiled: a new
+## ring material and a fresh light on the payoff frame cost one 24 ms frame, and
+## that frame belongs to the child's moment, not to a shader compile.
+func prepare_next_want(index: int) -> void:
+	if not is_instance_valid(next_wants):
+		return
+	var hanging := next_wants.get_child(index) as Node3D
+	if hanging == null or hanging.has_meta("awake") or hanging.has_meta("awn_halo"):
+		return
+	var halo := Scenery.ring(hanging, 1.62, 0.11, Vector3.ZERO, Scenery.material(Color("#ffe7aa"), 2.2))
+	halo.rotation.x = PI * 0.5
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Visible at a thousandth of its size keeps the draw and its pipeline warm in
+	# the veil; hiding it entirely would leave the first real draw for the payoff.
+	halo.scale = Vector3(0.001, 0.001, 0.001)
+	var spill := OmniLight3D.new()
+	spill.light_color = Color("#ffdf9d")
+	spill.light_energy = 0.0
+	spill.omni_range = 9.0
+	spill.shadow_enabled = false
+	hanging.add_child(spill)
+	hanging.set_meta("awn_halo", halo)
+	hanging.set_meta("awn_spill", spill)
+
+
 func light_next_want(index: int, with_light := true) -> bool:
 	if not is_instance_valid(next_wants):
 		return false
@@ -399,16 +425,22 @@ func light_next_want(index: int, with_light := true) -> bool:
 	if with_light:
 		# At ninety metres a recoloured paper ball still reads as "pale lantern".
 		# An awake sleeper gets a halo the same size as the big lantern's, so the
-		# child can see from the Meadow that their zap changed the sky.
-		var halo := Scenery.ring(hanging, 1.62, 0.11, Vector3.ZERO, Scenery.material(Color("#ffe7aa"), 2.2))
-		halo.rotation.x = PI * 0.5
-		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var spill := OmniLight3D.new()
-		spill.light_color = Color("#ffdf9d")
+		# child can see from the Meadow that their zap changed the sky. If boot
+		# prepared it, reveal the compiled one; otherwise build it here.
+		var halo: MeshInstance3D = hanging.get_meta("awn_halo", null) as MeshInstance3D
+		var spill: OmniLight3D = hanging.get_meta("awn_spill", null) as OmniLight3D
+		if halo == null:
+			halo = Scenery.ring(hanging, 1.62, 0.11, Vector3.ZERO, Scenery.material(Color("#ffe7aa"), 2.2))
+			halo.rotation.x = PI * 0.5
+			halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if spill == null:
+			spill = OmniLight3D.new()
+			spill.light_color = Color("#ffdf9d")
+			spill.omni_range = 9.0
+			spill.shadow_enabled = false
+			hanging.add_child(spill)
+		halo.scale = Vector3.ONE
 		spill.light_energy = 2.2
-		spill.omni_range = 9.0
-		spill.shadow_enabled = false
-		hanging.add_child(spill)
 	return true
 
 

@@ -31,7 +31,10 @@ class PayoffProbe:
 			# Same rule as chapter 1's probe: the sample remembers whether the
 			# lantern was already paid on that frame, and only paid frames are
 			# counted. The walk-up frames are a different cost.
-			samples.append({"ms": float(now - last_usec) / 1000.0, "paid": is_instance_valid(lantern) and bool(lantern.paid)})
+			var ms := float(now - last_usec) / 1000.0
+			samples.append({"ms": ms, "paid": is_instance_valid(lantern) and bool(lantern.paid)})
+			if ms > 22.2 and is_instance_valid(lantern) and bool(lantern.paid):
+				print("CHAPTER2_OVER ms=%.2f waking=%s t=%d" % [ms, str(lantern.get("waking")), Time.get_ticks_msec()])
 		last_usec = now
 
 	func mark() -> void:
@@ -102,7 +105,7 @@ func _scenario() -> void:
 	_check(not bool(lantern.asked_once), "Before chapter 1 the lantern does not ask, even standing at it")
 	_check(lantern.target == null, "Before chapter 1 the little lantern has no live zap target")
 	_check(not bool(game.progress.story.get("star-lantern-lit", false)), "The run really starts before chapter 1 is done")
-	await _capture("11.28-chapter2-gated")
+	await _capture("11.40-chapter2-gated")
 
 	# 2. A returning child: chapter 1 is done on the save, so the arc opens.
 	game.progress.story["star-lantern-lit"] = true
@@ -117,7 +120,9 @@ func _scenario() -> void:
 
 	# Walk in like a child: the post is 8.9 m from spawn, just outside the ask
 	# radius, so the ask has to be earned by approaching rather than handed over.
-	var near := lantern.global_position + Vector3(1.9, 0.0, 2.4)
+	# Stand back far enough that the post is a prop, not a wall of light: the
+	# first pass shot from 1.6 m and the lit paper filled a third of the frame.
+	var near := lantern.global_position + Vector3(2.8, 0.0, 3.4)
 	near.y = game.island._ground_at(near.x, near.z)
 	await _walk_to(near, 1.6, 25.0)
 	# Every spoken line is a shipped clip. If one is missing the game is silent
@@ -154,7 +159,7 @@ func _scenario() -> void:
 			break
 		await _frames(1)
 	_check(voice_was_playing, "The ask is actually spoken, not only captioned")
-	await _capture("11.28-chapter2-ask")
+	await _capture("11.40-chapter2-ask")
 
 	# 3. The hint has to arrive by itself and escalate, not repeat.
 	for i in 1200:
@@ -167,35 +172,60 @@ func _scenario() -> void:
 	var hint_caption := ""
 	for i in 1500:
 		hint_caption = str(game.hud.caption.text)
-		if hint_caption.to_lower().contains("press e"):
+		if hint_caption.to_lower().contains("hold e"):
 			break
 		await _frames(1)
 	hint_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
 	interactions += 1
-	_check(hint_caption.to_lower().contains("press e"), "The hint names the button (caption='%s')" % hint_caption)
+	_check(hint_caption.to_lower().contains("hold e"), "The hint names the key and the verb (caption='%s')" % hint_caption)
 	_check(not hint_caption.to_lower().contains("climb up to the sleeping one"), "The hint is not the ask repeated")
-	await _capture("11.28-chapter2-hint")
+	await _capture("11.40-chapter2-hint")
 
-	# 4. A real zap, on the real ray, then the payoff frame.
+	# 4. The verb is hold, not a tap, and the payoff is the flame travelling.
 	var paper: Vector3 = lantern.global_position + Vector3(0.58, 1.78, 0)
 	probe.mark()
-	for attempt in 6:
-		await _real_zap_at(paper)
+	var aimed := false
+	for attempt in 8:
+		await _aim_at(paper)
+		if lantern.target != null and explorer.aim.is_colliding() and explorer.aim.get_collider() == lantern.target:
+			aimed = true
+			break
+	_check(aimed, "The paper sits on the real aim ray")
+	_key(KEY_E, true)
+	await _seconds(0.45)
+	_check(not bool(lantern.paid) and float(lantern.hold) > 0.25, "A tap does not pay it: holding is a different verb (hold=%.2f)" % float(lantern.hold))
+	for i in 300:
 		if bool(lantern.paid):
 			break
+		await _frames(1)
+	_key(KEY_E, false)
 	if not bool(lantern.paid):
-		_check(false, "A real zap pays off the little lantern")
+		_check(false, "Holding on the little lantern pays it off")
 		return
 	payoff_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
 	interactions += 2
-	await _seconds(0.3)
+	_check(is_instance_valid(lantern.mote) and bool(lantern.mote.visible), "The flame leaves the post on the paid frame")
+	# No still of the flight: at four metres the departing spark is a dot, and a
+	# picture that does not show the thing would be worse evidence than none. The
+	# journey is asserted by position and by the wake on arrival instead.
+	await _seconds(0.9)
+	if is_instance_valid(lantern.mote) and is_instance_valid(game.star_lantern) and game.star_lantern.next_wants.get_child_count() > 0:
+		var target_pt: Vector3 = game.star_lantern.next_wants.get_child(0).global_position
+		var travelled: float = lantern.mote.global_position.distance_to(target_pt)
+		var started: float = (lantern.global_position + Vector3(0.58, 1.78, 0)).distance_to(target_pt)
+		_check(bool(lantern.mote.visible) and travelled < started - 15.0, "The flame is in the air, closing on the sleeper (%.1f m left)" % travelled)
 	var sky_awake := false
 	var sky_point := Vector3.ZERO
 	if is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.next_wants) and game.star_lantern.next_wants.get_child_count() > 0:
 		var first: Node3D = game.star_lantern.next_wants.get_child(0)
-		sky_awake = first.has_meta("awake")
 		sky_point = first.global_position
-	_check(sky_awake, "The payoff wakes the first sleeping return lantern")
+		# The wake is the flame arriving, not the button: wait for the flight.
+		for i in 300:
+			if first.has_meta("awake"):
+				break
+			await _frames(1)
+		sky_awake = first.has_meta("awake")
+	_check(sky_awake, "The flame lands and wakes the first sleeping return lantern")
 	_check(game.progress.story.get("meadow-return-lit", false), "The payoff writes its own story flag")
 	_check(_latest_disk_story().has("meadow-return-lit"), "The payoff reaches the disk checkpoint")
 
@@ -211,7 +241,9 @@ func _scenario() -> void:
 	var rect := camera.get_viewport().get_visible_rect()
 	var both_on_screen: bool = rect.has_point(post_screen) and rect.has_point(sky_screen) and not camera.is_position_behind(sky_point)
 	_check(both_on_screen, "The payoff still holds the lit post and the sky lantern (post %s, sky %s)" % [str(post_screen.round()), str(sky_screen.round())])
-	await _capture("11.28-chapter2-payoff")
+	print("CHAPTER2_SHOT before=%d" % Time.get_ticks_msec())
+	await _capture("11.40-chapter2-payoff")
+	print("CHAPTER2_SHOT after=%d" % Time.get_ticks_msec())
 	# The payoff window ends here, exactly like chapter 1's: the frames after the
 	# reveal, not the walk that follows it.
 	probe.watching = false
@@ -239,7 +271,7 @@ func _scenario() -> void:
 	_check(sky_on_screen, "The first sleeper is on the camera in the wide still") 
 	_check(sky_clear, "The first sleeper is not hidden behind scenery from the wide still")
 	_check(bool(lantern.paid), "The lit post stays lit for the wide still")
-	await _capture("11.28-chapter2-payoff-sky")
+	await _capture("11.40-chapter2-payoff-sky")
 	wide_probe.watching = false
 	print("CHAPTER2_WIDE max=%.2f over=%d samples=%d (walk to the wide view, reported apart from the payoff)" % [wide_probe.paid_max(), wide_probe.paid_over(), wide_probe.paid_samples()])
 
@@ -268,7 +300,7 @@ func _scenario() -> void:
 	# The moment after the payoff: stand back so the lit post is a thing in the
 	# world, not a detail at the edge of the frame.
 	await _seconds(0.4)
-	await _capture("11.28-chapter2-after")
+	await _capture("11.40-chapter2-after")
 
 	var fun: int = int(game.island.fun_pass.interactions) - fun_before if is_instance_valid(game.island) and is_instance_valid(game.island.fun_pass) else 0
 	var total := interactions + fun
@@ -320,6 +352,17 @@ func _wait_control() -> bool:
 	var ok: bool = explorer.active
 	_check(ok, "The cold open hands control to the explorer")
 	return ok
+
+
+func _aim_at(point: Vector3) -> void:
+	for attempt in 3:
+		await _turn_to(point, 0.02)
+		await _pitch_to(point)
+		var forward := -explorer.camera.global_transform.basis.z
+		var want := (point - explorer.camera.global_position).normalized()
+		if forward.dot(want) > 0.995:
+			break
+	await _frames(2)
 
 
 func _real_zap_at(point: Vector3) -> void:
