@@ -3,9 +3,8 @@ extends Node3D
 const IslandKeepsakeArt := preload("res://world/adventure/island_keepsake.gd")
 const CharacterBeatArt := preload("res://world/adventure/character_beat.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
-const GUIDE: AudioStream = preload("res://assets/adventure_voice/opening-guide-4f1d8a2c.ogg")
+const StarlightLanternQuest := preload("res://world/adventure/starlight_lantern.gd")
 const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
-const GUIDE_CAPTION := "Follow Honey to the three sparkling sunbeams. Listen to each one, then zap or jump to gather it."
 const MOSSY_CAPTION := "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!"
 ## Alpha 11.4's first character page. Honey's nest is a discovery, not a
 ## quest step: the prompt is the ordinary zap ray, and the page is earned once.
@@ -37,6 +36,7 @@ var market: MoonMarket
 var workshop: TreeWorkshop
 var sound: AdventureSound
 var opening: OpeningQuest
+var star_lantern: StarlightLantern
 var opening_step := -1
 var opening_origin := Vector3.ZERO
 var opening_yaw := 0.0
@@ -271,6 +271,10 @@ func _ready() -> void:
 	)
 	add_child(opening)
 	meadow_extras.append(opening)
+	star_lantern = StarlightLanternQuest.new()
+	star_lantern.name = "StarlightLantern"
+	add_child(star_lantern)
+	star_lantern.setup(self)
 	cold_open = ColdOpen.new()
 	cold_open.setup(catalog.zones["meadow"].opening.get("cold_open", {}))
 	if DisplayServer.get_name() != "headless":
@@ -1264,6 +1268,8 @@ func _load_island(id: String, previous := "") -> void:
 	)
 	island.enabled = true
 	add_child(island)
+	if is_instance_valid(star_lantern):
+		star_lantern.refresh_island(island)
 	if is_instance_valid(island.hour):
 		island.hour.turned.connect(func() -> void: sound.effect("coin"))
 	if is_instance_valid(island.quest):
@@ -1662,7 +1668,10 @@ func _update_prompt() -> void:
 			var nearest := island.nearest_lesson(explorer.position)
 			if nearest and nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
 				message = "↻  Zap the sign to play again"
-			elif nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
+			# The opening arc uses the warm prop cue instead of the old
+			# "Zap a sign" line. That sentence was the clearest surviving piece
+			# of worksheet UI in the first ten minutes.
+			elif island.id not in ["meadow", "grove", "words"] and nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
 				message = "✦  Zap a sign"
 	hud.set_prompt(message)
 
@@ -1787,6 +1796,9 @@ func _refresh_status() -> void:
 			goal = island.quest.objective_text()
 	hud.complete = station.solved and island.id == "meadow"
 	hud.set_adventure(title, goal, count, progress.sparkles())
+	# Opening-arc goal is diegetic: the lantern on the horizon, the wick in the
+	# storybook and Honey's changing lines. The card returns in the later zones.
+	hud.adventure_hidden = island.id in ["meadow", "grove", "words"]
 	if island.id == "meadow":
 		hud.set_opening(progress.sunbeam_count(), 3)
 	hud.set_tool(explorer.using_whisk, progress.bundles)
@@ -2414,6 +2426,8 @@ func _update_opening() -> void:
 		opening_step = 2
 		_record(catalog.hub.onboarding[2])
 	elif opening_step == 2 and absf(angle_difference(opening_yaw, explorer.rotation.y)) > 0.18:
+		# The old idle reminder was a line of teacher text on the first route.
+		# The sparkling sunbeams and Honey's practice hand already show the
+		# next step; nothing needs to be said twice.
 		opening_step = -1
-		_speak(GUIDE, GUIDE_CAPTION)
 	hud.practice_step = opening_step

@@ -1,0 +1,403 @@
+class_name StarlightLantern
+extends Node3D
+
+## The first-ten-minutes loop: a dark sky lantern is visible from every opening
+## spawn. Honey asks for its small wick, the wick waits in the Grove storybook,
+## and carrying it back to the lantern in Words lights the sky for good.
+##
+## Nothing here is a quest panel or a marker. The lantern and its shaft are the
+## destination; the storybook's gold curl is the object; Honey carries the ask.
+
+const SKY := Vector3(-38.0, 34.0, -38.0)
+const DEST := Vector2(-38.0, -38.0)
+const OPENING_ZONES := ["meadow", "grove", "words"]
+
+var game: Node
+var explorer: Explorer
+var progress: AdventureSave
+var catalog: AdventureContent
+var island: IslandRuntime
+
+var sky: Node3D
+var body: MeshInstance3D
+var cap: MeshInstance3D
+var halo: MeshInstance3D
+var halo_sprite: Sprite3D
+var shaft_sprite: Sprite3D
+var beam: MeshInstance3D
+var upper_beam: MeshInstance3D
+var beacon: MeshInstance3D
+var beam_material: StandardMaterial3D
+var light: OmniLight3D
+var motes: Node3D
+
+var wick_root: Node3D
+var wick_glow: MeshInstance3D
+var wick_light: OmniLight3D
+
+var plinth: Node3D
+var plinth_socket: MeshInstance3D
+var plinth_ring: MeshInstance3D
+
+var lit := false
+var carrying := false
+var zone := ""
+var pulse := 0.0
+var spoke_wick_near := false
+var spoke_words_near := false
+var spoke_no_wick := false
+var spoke_grove_arrival := false
+var spoke_words_arrival := false
+var payoff_started := false
+
+var warm_body: StandardMaterial3D
+var dark_body: StandardMaterial3D
+var beam_dark: StandardMaterial3D
+var beam_warm: StandardMaterial3D
+
+
+func setup(host: Node) -> void:
+	game = host
+	explorer = game.explorer
+	progress = game.progress
+	catalog = game.catalog
+	zone = game.island.id
+	lit = progress.story.get("star-lantern-lit", false)
+	carrying = progress.story.get("star-wick", false) and not lit
+	_build_sky()
+	refresh_island(game.island)
+
+
+func refresh_island(value: IslandRuntime) -> void:
+	if value == null:
+		return
+	island = value
+	zone = island.id
+	lit = progress.story.get("star-lantern-lit", false)
+	carrying = progress.story.get("star-wick", false) and not lit
+	if is_instance_valid(wick_root):
+		wick_root.queue_free()
+	wick_root = null
+	if is_instance_valid(plinth):
+		plinth.queue_free()
+	plinth = null
+	sky.visible = zone in OPENING_ZONES or lit
+	if zone == "grove" and not lit and not carrying:
+		_build_wick()
+	if zone == "words":
+		_build_plinth()
+	_apply_lit()
+	if zone == "grove" and not spoke_grove_arrival and game.entered:
+		spoke_grove_arrival = true
+		game._queue_or_record(["opening-lantern-grove", "The Grove storybook is just ahead. Its warm pages are keeping something safe."])
+	if zone == "words" and not spoke_words_arrival and game.entered:
+		spoke_words_arrival = true
+		game._queue_or_record(["opening-lantern-words", "The Words glade is full of songs. The dark lantern is waiting past the animals."])
+
+
+func _build_sky() -> void:
+	sky = Node3D.new()
+	sky.name = "StarlightLanternSky"
+	add_child(sky)
+	sky.position = SKY
+
+	dark_body = Scenery.material(Color("#8a6338"), 0.42)
+	warm_body = Scenery.material(Color("#ffd487"), 1.55)
+	beam_dark = _beam_surface(0.24)
+	beam_warm = _beam_surface(0.60)
+
+	var metal := Scenery.material(Color("#57443e"), 0.0)
+	var bronze := Scenery.material(Color("#9a7449"), 0.10)
+
+	# The body is a hanging paper lantern, not a new shrine: a dark amber
+	# volume with a warm heart, brass ribs and a little cap. Its scale is set by
+	# the silhouette at 70 m, where it is a readable dark bead with a gold rim.
+	body = Scenery.orb(sky, 4.40, Vector3.ZERO, dark_body)
+	body.scale = Vector3(1.0, 1.35, 1.0)
+	cap = Scenery.column(sky, 2.00, 0.66, Vector3(0, 6.20, 0), bronze, 14)
+	Scenery.column(sky, 0.12, 1.40, Vector3(0, 7.05, 0), metal, 6)
+	# Brass ribs sit just outside the paper volume, or the lantern reads as a
+	# plain orange egg at seventy metres. The open cage is the landmark's face.
+	for i in 8:
+		var angle := TAU * float(i) / 8.0
+		Scenery.box(sky, Vector3(0.18, 11.60, 0.18), Vector3(cos(angle) * 4.78, 0, sin(angle) * 4.78), bronze)
+	Scenery.ring(sky, 4.88, 0.18, Vector3(0, 5.88, 0), bronze)
+	Scenery.ring(sky, 4.88, 0.18, Vector3(0, -5.88, 0), bronze)
+	Scenery.ring(sky, 0.66, 0.10, Vector3(0, 6.68, 0), metal)
+	# A dim ember in the heart is visible from the first spawn without reading
+	# as a finished light. It is the "waiting" signal, not a quest marker.
+	var ember := Scenery.orb(sky, 1.45, Vector3.ZERO, Scenery.material(Color("#ffc36f"), 1.15))
+	ember.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halo = Scenery.ring(sky, 6.20, 0.20, Vector3.ZERO, Scenery.material(Color("#ffc36f"), 0.85))
+	halo.rotation.x = PI * 0.5
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var halo_cross := Scenery.ring(sky, 6.20, 0.20, Vector3.ZERO, Scenery.material(Color("#ffc36f"), 0.85))
+	halo_cross.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# A soft billboard glow and shaft carry the destination across the meadow
+	# on mornings when the fog mutes the 3D cage. They are the lantern's light,
+	# not a UI marker; both fade with the lit state.
+	halo_sprite = Sprite3D.new()
+	halo_sprite.texture = _glow_texture(true)
+	halo_sprite.pixel_size = 0.15
+	halo_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	halo_sprite.shaded = false
+	halo_sprite.modulate = Color(1.0, 0.86, 0.62, 0.48)
+	sky.add_child(halo_sprite)
+	shaft_sprite = Sprite3D.new()
+	shaft_sprite.texture = _glow_texture(false)
+	shaft_sprite.pixel_size = 0.19
+	shaft_sprite.position = Vector3(0, 19.0, 0)
+	shaft_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	shaft_sprite.shaded = false
+	shaft_sprite.modulate = Color(1.0, 0.84, 0.58, 0.38)
+	sky.add_child(shaft_sprite)
+	Scenery.ring(sky, 0.66, 0.10, Vector3(0, 4.35, 0), metal)
+
+	# A thread to the sky makes the lantern feel hung rather than pasted on the
+	# horizon. It is thin on purpose; at 70 m it is one quiet vertical.
+	Scenery.column(sky, 0.045, 9.0, Vector3(0, 10.0, 0), metal, 5)
+
+	# The waiting light is a low, visible shaft under the lantern. It never has
+	# a marker or an arrowhead; it is the lantern's own spill.
+	# A solid tapered light tower is the thing a child can point at from the
+	# first frame; the translucent cylinders and billboards are only its glow.
+	var cone := CylinderMesh.new()
+	cone.top_radius = 1.0
+	cone.bottom_radius = 2.7
+	cone.height = 42.0
+	cone.radial_segments = 24
+	beacon = Scenery.place(sky, cone, Vector3(0, -13.0, 0), Scenery.material(Color("#ffd58e"), 0.72))
+	beacon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam = Scenery.column(sky, 1.55, 36.0, Vector3(0, -18.0, 0), beam_dark, 20)
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The upper shaft is the silhouette a child can find through the arch and
+	# across the meadow. It is the lantern's own spill, not a waypoint arrow.
+	upper_beam = Scenery.column(sky, 1.10, 15.0, Vector3(0, 11.0, 0), beam_dark, 18)
+	upper_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam_material = beam_dark
+
+	light = OmniLight3D.new()
+	light.position = Vector3.ZERO
+	light.omni_range = 15.0
+	light.light_color = Color("#ffd08a")
+	light.light_energy = 0.18
+	light.shadow_enabled = false
+	sky.add_child(light)
+
+	motes = Node3D.new()
+	motes.visible = lit
+	sky.add_child(motes)
+	for i in 7:
+		var angle := TAU * float(i) / 7.0
+		var mote := Scenery.orb(motes, 0.10 + float(i % 2) * 0.05, Vector3(cos(angle) * 3.2, sin(angle * 2.0) * 1.4, sin(angle) * 3.2), Scenery.material(Color("#ffe7aa"), 1.5))
+		mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _glow_texture(radial: bool) -> GradientTexture2D:
+	var gradient := Gradient.new()
+	if radial:
+		gradient.set_color(0, Color(1.0, 0.86, 0.55, 0.72))
+		gradient.set_color(1, Color(1.0, 0.72, 0.34, 0.0))
+	else:
+		gradient.set_color(0, Color(1.0, 0.84, 0.52, 0.0))
+		gradient.set_color(1, Color(1.0, 0.84, 0.52, 0.28))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 96 if radial else 24
+	texture.height = 96 if radial else 320
+	texture.fill = GradientTexture2D.FILL_RADIAL if radial else GradientTexture2D.FILL_LINEAR
+	texture.fill_from = Vector2(0.5, 0.5) if radial else Vector2(0.5, 0.0)
+	texture.fill_to = Vector2(1.0, 0.5) if radial else Vector2(0.5, 1.0)
+	return texture
+
+
+func _beam_surface(alpha: float) -> StandardMaterial3D:
+	var surface := Scenery.material(Color(1.0, 0.80, 0.46, alpha), 0.55)
+	surface.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	surface.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return surface
+
+
+func _build_wick() -> void:
+	if not is_instance_valid(island) or not is_instance_valid(island.landmark):
+		return
+	wick_root = Node3D.new()
+	wick_root.name = "StarlightWick"
+	add_child(wick_root)
+	wick_root.global_position = island.landmark.to_global(Vector3(0, 2.45, 1.75))
+	var gold := Scenery.material(Color("#ffe08a"), 2.0)
+	var pale := Scenery.material(Color("#fff3c7"), 1.0)
+
+	# A small curled wick, close enough to the storybook's open pages to read as
+	# something the book is guarding. The curl is the object Honey means.
+	wick_glow = Scenery.orb(wick_root, 0.26, Vector3.ZERO, gold)
+	wick_glow.scale = Vector3(0.82, 1.35, 0.82)
+	wick_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var curl := Scenery.ring(wick_root, 0.34, 0.055, Vector3(0, 0.02, 0), pale)
+	curl.rotation.x = PI * 0.5
+	curl.rotation.z = 0.35
+	curl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	Scenery.orb(wick_root, 0.09, Vector3(0.18, 0.38, 0), pale)
+	wick_light = OmniLight3D.new()
+	wick_light.light_color = Color("#ffd58b")
+	wick_light.light_energy = 0.55
+	wick_light.omni_range = 4.0
+	wick_light.shadow_enabled = false
+	wick_root.add_child(wick_light)
+
+
+func _build_plinth() -> void:
+	if not is_instance_valid(island):
+		return
+	var y := island._ground_at(DEST.x, DEST.y)
+	plinth = Node3D.new()
+	plinth.name = "StarlightLanternPlinth"
+	add_child(plinth)
+	plinth.global_position = Vector3(DEST.x, y, DEST.y)
+	var stone := Scenery.material(Color("#8d806e"), 0.0)
+	var bronze := Scenery.material(Color("#9a7449"), 0.10)
+	var gold := Scenery.material(Color("#ffd36e"), 0.70)
+	Scenery.column(plinth, 2.65, 0.20, Vector3(0, 0.10, 0), stone, 20)
+	Scenery.ring(plinth, 2.05, 0.075, Vector3(0, 0.23, 0), bronze)
+	Scenery.column(plinth, 0.62, 0.34, Vector3(0, 0.35, 0), stone, 12)
+	plinth_socket = Scenery.orb(plinth, 0.34, Vector3(0, 0.60, 0), gold)
+	plinth_socket.scale = Vector3(1.0, 0.55, 1.0)
+	plinth_socket.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	plinth_ring = Scenery.ring(plinth, 0.78, 0.035, Vector3(0, 0.64, 0), gold)
+	plinth_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i in 6:
+		var angle := TAU * float(i) / 6.0
+		Scenery.column(plinth, 0.06, 0.55, Vector3(cos(angle) * 1.70, 0.38, sin(angle) * 1.70), bronze, 6)
+
+
+func _apply_lit() -> void:
+	if not is_instance_valid(sky):
+		return
+	body.material_override = warm_body if lit else dark_body
+	cap.material_override = Scenery.material(Color("#9a7449"), 0.10)
+	if is_instance_valid(halo):
+		halo.material_override = Scenery.material(Color("#ffe7aa"), 1.8) if lit else Scenery.material(Color("#ffc36f"), 0.55)
+	if is_instance_valid(beacon):
+		beacon.material_override = Scenery.material(Color("#ffe5a0"), 1.1) if lit else Scenery.material(Color("#ffd58e"), 0.72)
+	if is_instance_valid(halo_sprite):
+		halo_sprite.modulate = Color(1.0, 0.92, 0.72, 0.86) if lit else Color(1.0, 0.86, 0.62, 0.48)
+	if is_instance_valid(shaft_sprite):
+		shaft_sprite.modulate = Color(1.0, 0.90, 0.68, 0.72) if lit else Color(1.0, 0.84, 0.58, 0.38)
+	beam.material_override = beam_warm if lit else beam_dark
+	upper_beam.material_override = beam_warm if lit else beam_dark
+	beam_material = beam.material_override
+	light.light_energy = 2.4 if lit else 0.18
+	motes.visible = lit
+	if is_instance_valid(plinth_socket):
+		plinth_socket.material_override = Scenery.material(Color("#ffe9a3"), 2.0) if lit else Scenery.material(Color("#6d5b3e"), 0.05)
+	if is_instance_valid(plinth_ring):
+		plinth_ring.visible = lit
+
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(sky):
+		return
+	pulse += delta
+	# The waiting lantern breathes a little. This is the only motion the child
+	# needs to read "waiting" instead of "scenery"; it stops when the lantern is
+	# lit and stays still for reduced motion.
+	if lit:
+		beam.scale.x = 0.84
+		beam.scale.z = 0.84
+		upper_beam.scale.x = 0.84
+		upper_beam.scale.z = 0.84
+	else:
+		var breath := 1.0 + sin(pulse * 1.35) * 0.035
+		body.scale = Vector3(1.0, 1.35 * breath, 1.0)
+		beam.scale.x = breath
+		beam.scale.z = breath
+		upper_beam.scale.x = breath
+		upper_beam.scale.z = breath
+	if is_instance_valid(wick_root) and not lit:
+		wick_root.rotation.y += delta * 0.65
+		wick_glow.scale = Vector3(0.82, 1.35 + sin(pulse * 2.6) * 0.08, 0.82)
+	_check_route()
+
+
+func _check_route() -> void:
+	if not is_instance_valid(explorer) or not explorer.active:
+		return
+	if zone == "grove" and is_instance_valid(wick_root) and not lit:
+		var near := Vector2(explorer.global_position.x - wick_root.global_position.x, explorer.global_position.z - wick_root.global_position.z).length()
+		if near < 9.0 and not spoke_wick_near:
+			spoke_wick_near = true
+			game._queue_or_record(["opening-lantern-wick-near", "The storybook is keeping something warm. Look for the little gold curl."])
+		if near < 2.65:
+			_collect_wick()
+		return
+	if zone != "words" or lit:
+		return
+	var gap := Vector2(explorer.global_position.x - DEST.x, explorer.global_position.z - DEST.y).length()
+	if gap > 17.0:
+		return
+	if carrying and not spoke_words_near:
+		spoke_words_near = true
+		game._queue_or_record(["opening-lantern-near", "There it is, under the dark lantern. Carry the star wick to its heart."])
+	elif not carrying and not spoke_no_wick:
+		spoke_no_wick = true
+		game._queue_or_record(["opening-lantern-dark", "The lantern is still dark. Its wick is hiding in the Grove storybook."])
+	if carrying and gap < 5.0 and not payoff_started:
+		payoff_started = true
+		_light_lantern()
+
+
+func _collect_wick() -> void:
+	if lit or carrying:
+		return
+	carrying = true
+	progress.story["star-wick"] = true
+	progress.write()
+	if is_instance_valid(wick_root):
+		wick_root.queue_free()
+	wick_root = null
+	game._queue_or_record(["opening-lantern-wick-take", "The star wick! It was hiding in the storybook's warm pages. The sky lantern needs it."])
+	if is_instance_valid(game.sound):
+		game.sound.effect("coin")
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.cheer(1.0)
+
+
+func _light_lantern() -> void:
+	if lit:
+		return
+	lit = true
+	carrying = false
+	progress.story["star-lantern-lit"] = true
+	progress.write()
+	_apply_lit()
+	if is_instance_valid(plinth):
+		game._celebrate(plinth, false)
+	if is_instance_valid(game.sound):
+		game.sound.effect("restore")
+		game.sound.set_zone("wishing-lights")
+	if is_instance_valid(island) and is_instance_valid(island.honey):
+		island.honey.cheer(2.8)
+	# The beam and the little orbit stay: a permanent, visible change in the
+	# Words skyline. The next want arrives behind the payoff line, queued so the
+	# child hears the chapter close before the next chapter opens.
+	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
+	game._record(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them.", true])
+	var ring := Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.scale = Vector3.ONE * 1.0
+	var tween := create_tween()
+	tween.tween_property(ring, "scale", Vector3.ONE * 9.0, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(ring, "transparency", 1.0, 1.4)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(ring):
+			ring.queue_free()
+	)
+
+
+func destination_world_position() -> Vector3:
+	return SKY
+
+
+func destination_ground() -> Vector3:
+	return Vector3(DEST.x, island._ground_at(DEST.x, DEST.y) if is_instance_valid(island) else 0.0, DEST.y)

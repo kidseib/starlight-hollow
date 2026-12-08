@@ -18,6 +18,9 @@ var hit_flash := 0.0
 var caption_time := 0.0
 var adventure_title := ""
 var adventure_goal := ""
+## The opening arc has no objective card. Its goal is the lit lantern in the
+## world and Honey's ask, not a quest log in the top-left corner.
+var adventure_hidden := false
 var berries := 0
 var sparkles := 0
 var using_whisk := false
@@ -378,7 +381,7 @@ func _draw() -> void:
 		var hit_color := Color(reticle, hit_flash)
 		for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
 			draw_line(center + direction * 9.0, center + direction * reach, hit_color, 2.0, true)
-	if not adventure_title.is_empty():
+	if not adventure_title.is_empty() and not adventure_hidden:
 		var font := get_theme_default_font()
 		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]
 		if opening_total > 0:
@@ -391,7 +394,7 @@ func _draw() -> void:
 		_text(Vector2(middle, 38), adventure_title, 20, cream)
 		_text(Vector2(middle, 64), adventure_goal, 16, cream)
 		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
-	elif complete:
+	elif complete and not adventure_hidden:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
 	if not prompt_text.is_empty() and caption_time <= 0.0:
 		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, PROMPT_TEXT)

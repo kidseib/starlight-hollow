@@ -84,7 +84,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
-	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "star-wick": true, "star-lantern-lit": true}
 	for page_id: String in STORY_PAGE_IDS:
 		story_ids[page_id] = true
 	for quest: Dictionary in content.quests.values():
@@ -232,6 +232,12 @@ func island_unlocked(id: String) -> bool:
 		return true
 	if id == "hollow":
 		return ended or wishes > 0
+	# The Starlight Lantern is visible from the first spawn, so the Words arch
+	# opens with the three-sunbeam opening rather than waiting for three later
+	# Starberries. This is the one opening-arc access rule; the other later
+	# islands keep the authored Starberry order.
+	if id == "words" and sunbeam_count() >= 3:
+		return true
 	if stars.has(id):
 		return true
 	var index := content.star_order.find(id)

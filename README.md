@@ -51,6 +51,36 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.19 — a reason to walk
+
+The first ten minutes now has a destination you can see from the moment you take
+control: a dark sky lantern hanging over the Words glade, its long gold shaft
+crossing the horizon. Honey asks you to find its little star wick in the Grove
+storybook, and the ask changes as you get closer. Carry the wick to the Words
+plinth and the lantern wakes with a chime, a burst of warm light and a permanent
+change in the sky; Honey then points at the other sleeping lanterns. The trip is
+measured by a cold-start harness, not a checklist.
+
+### What you'll notice in this build
+
+- **Something worth reaching:** the lantern and its shaft are visible at spawn
+  and at both thirds of the opening walk, and they never stop being the thing
+  on the horizon.
+- **A friend asks, not a quest log:** Honey names one small thing to find, then
+  changes what she says when you are carrying it and when you reach the glade.
+- **The arrival changes the world:** the lantern lights for good, the music
+  lifts, and Honey immediately wants the next sleeping lantern woken.
+- **The learning has no worksheet voice:** opening stations demonstrate with a
+  warm stone or a prop trail; no lesson prompt, objective card or “zap a sign”
+  hint is shown in Grove, Meadow or Words.
+
+**For the grown-up to read aloud:** “Honey says there is a little star wick
+hiding in the Grove storybook. Let's find it, carry it to the Words glade, and
+wake the big dark lantern.” The first thing to try is walking through the
+Meadow arch toward the gold light; the thing he is trying to reach is the
+lantern hanging over Words, and the thing he gets to keep is its light in the
+sky.
+
 ## Build 11.18 — the fun pass
 
 The opening stops behaving like a worksheet. The run is faster and reaches its

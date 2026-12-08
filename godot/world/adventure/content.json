@@ -578,6 +578,7 @@
       "stations": [
         {
           "id": "meadow-shape",
+          "opening_arc": true,
           "subject": "Shapes",
           "study": "patterns",
           "kind": "step",
@@ -618,6 +619,7 @@
         },
         {
           "id": "meadow-color",
+          "opening_arc": true,
           "subject": "Colors",
           "study": "patterns",
           "kind": "carry",
@@ -710,8 +712,8 @@
           "hint": ["opening-spark-hint", "Ooh! Something is sparkling in that little tree. Look up!"]
         },
         "intro": [
-          "opening-intro-751e932a",
-          "Hi! I'm Honey! The Star Tree lost its glow, but I found three tickly sunbeams. Follow me!"
+          "opening-lantern-ask",
+          "See the dark lantern over the Words glade? Its little wick is hiding in the Grove storybook. First the sunbeams, then the Grove—let's wake it!"
         ],
         "mossy": [
           "opening-mossy-7e6e3a7f",
@@ -1161,6 +1163,7 @@
       "stations": [
         {
           "id": "grove-b",
+          "opening_arc": true,
           "subject": "Letter sounds",
           "study": "letters",
           "kind": "carry",
@@ -1201,6 +1204,7 @@
         },
         {
           "id": "grove-f",
+          "opening_arc": true,
           "subject": "Letter sounds",
           "study": "letters",
           "kind": "carry",
@@ -1241,6 +1245,7 @@
         },
         {
           "id": "grove-sun",
+          "opening_arc": true,
           "subject": "Spelling",
           "study": "words",
           "kind": "step",
@@ -1283,6 +1288,7 @@
         },
         {
           "id": "grove-m",
+          "opening_arc": true,
           "subject": "Letter sounds",
           "study": "letters",
           "kind": "carry",
@@ -1323,6 +1329,7 @@
         },
         {
           "id": "grove-cat",
+          "opening_arc": true,
           "subject": "Listening",
           "study": "letters",
           "kind": "carry",
@@ -3764,6 +3771,7 @@
       "stations": [
         {
           "id": "words-sound",
+          "opening_arc": true,
           "subject": "Beginning sounds",
           "study": "letters",
           "kind": "carry",
@@ -3804,6 +3812,7 @@
         },
         {
           "id": "words-rhyme",
+          "opening_arc": true,
           "subject": "Rhyming",
           "study": "words",
           "kind": "carry",
@@ -3844,6 +3853,7 @@
         },
         {
           "id": "words-cat",
+          "opening_arc": true,
           "subject": "Word building",
           "study": "words",
           "kind": "step",
@@ -3886,6 +3896,7 @@
         },
         {
           "id": "words-clap",
+          "opening_arc": true,
           "subject": "Syllables",
           "study": "words",
           "kind": "carry",
@@ -3926,6 +3937,7 @@
         },
         {
           "id": "words-animals",
+          "opening_arc": true,
           "subject": "Picture memory",
           "study": "memory",
           "kind": "memory",
@@ -3972,6 +3984,7 @@
         },
         {
           "id": "words-dog",
+          "opening_arc": true,
           "subject": "Word building",
           "study": "words",
           "kind": "step",
@@ -4705,6 +4718,7 @@
         },
         {
           "id": "words-library",
+          "opening_arc": true,
           "subject": "The Storykeeper's Library",
           "study": "words",
           "kind": "pages",

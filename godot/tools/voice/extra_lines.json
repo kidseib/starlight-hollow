@@ -1,90 +1,709 @@
 [
-  { "id": "opening-spark-hint", "voice": "af_sky", "speed": 1.05, "pool": "opening", "text": "Ooh! Something is sparkling in that little tree. Look up!" },
-  { "id": "opening-spark-found", "voice": "af_sky", "speed": 1.05, "pool": "opening", "text": "A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you." },
-  { "id": "opening-cold-open-ahem", "voice": "af_sky", "speed": 1.05, "pool": "opening", "text": "Ahem. ... Tree? Did you just snore at me?" },
-  { "id": "opening-cold-open-sunbeams", "voice": "af_sky", "speed": 1.05, "pool": "opening", "text": "Right. Sunbeams first. Manners later." },
-  { "id": "event-whisper-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Psst. The little bee knows more than she says." },
-  { "id": "event-whisper-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "We counted the stars last night. One of them was in a pocket." },
-  { "id": "event-whisper-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Don't tell the tree. The tree worries." },
-  { "id": "event-grove-letter", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The letter runs away. Letters are not supposed to have legs, or opinions." },
-  { "id": "event-falls-pop-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The boiler sneezes soot and apologises in brass." },
-  { "id": "event-falls-pop-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "A spring escapes. It was the only thing holding the lid on." },
-  { "id": "event-falls-pop-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The gauge spins to a number that does not exist, then hides." },
-  { "id": "event-peaks-signal", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "Three notes. Something far off answers with a fourth, and it is not an echo." },
-  { "id": "event-glade-sign", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The sign has changed its mind. It insists it has always said that." },
-  { "id": "event-cove-tide-1", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "A bottle with no message inside. Somebody drank the message." },
-  { "id": "event-cove-tide-2", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "One boot. Warm. Facing the sea." },
-  { "id": "event-cove-tide-3", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "A starfish wearing a tiny hat. It will not explain the hat." },
-  { "id": "event-key-turn", "voice": "af_heart", "speed": 1.02, "pool": "narrator", "text": "The key turns in the air. It has been waiting for someone small enough to notice it." },
-  { "id": "event-duo-1", "voice": "am_puck", "speed": 1.0, "pool": "falls-duet", "text": "Your bee keeps counting my rivets. She says it is for science." },
-  { "id": "event-duo-2", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "It is for me. Rivets stay where you put them." },
-  { "id": "event-duo-3", "voice": "am_puck", "speed": 1.0, "pool": "falls-duet", "text": "Everything stays where you bolt it. Stars do not bolt." },
-  { "id": "event-duo-4", "voice": "af_sky", "speed": 1.05, "pool": "falls-duet", "text": "No. They do not." },
-  {"id":"event-duo-5","voice":"af_sky","speed":1.05,"pool":"falls-duet","text":"Do not tell the tree I noticed."},{"id":"event-grove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The whisper trees have stopped whispering. They are humming."},{"id":"event-falls-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The boiler pops twice without being asked. It is showing off."},{"id":"event-peaks-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The fourth note is back. This time it is in tune."},{"id":"event-cove-awake","voice":"af_heart","speed":1.02,"pool":"narrator","text":"The tide is returning things now. The sea looks embarrassed."},
-  { "id": "physical-prompt-meadow-shape", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Welcome, explorer! Step on the triangle stone to wake the meadow!" },
-  { "id": "physical-hint-meadow-shape", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "A triangle has three pointy corners. Stand on the triangle stone!" },
-  { "id": "physical-prompt-meadow-color", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Now carry the blue star to the star hollow!" },
-  { "id": "physical-hint-meadow-color", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Blue is the color of the sky. Find the blue star and carry it here!" },
-  { "id": "physical-prompt-grove-b", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... ball? Carry the B stone to the hollow!" },
-  { "id": "physical-hint-grove-b", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Ball starts with buh. Buh, buh, ball. Carry the B stone." },
-  { "id": "physical-prompt-grove-f", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... fish? Carry the F stone to the hollow!" },
-  { "id": "physical-hint-grove-f", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Fish starts with fff. Listen: fff, fish. Carry the F stone." },
-  { "id": "physical-prompt-grove-sun", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Let us spell the word sun! Step on S, then U, then N." },
-  { "id": "physical-hint-grove-sun", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Start with S. Then U. Then N. Sss, uhh, nn. Sun!" },
-  { "id": "physical-prompt-grove-m", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Which letter starts the word... moon? Carry the M stone to the hollow!" },
-  { "id": "physical-hint-grove-m", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Moon starts with mmm. Mmm, moon. Carry the M stone." },
-  { "id": "physical-prompt-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "One more! Which letter ends the word... cat? Carry the T stone to the hollow!" },
-  { "id": "physical-hint-grove-cat", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Cat ends with tuh. Cat! Carry the T stone." },
-  { "id": "physical-prompt-peaks-echo", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Watch the lights, then walk the same three stones in order." },
-  { "id": "physical-hint-peaks-echo", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Watch again, then step the stones in the same order." },
-  { "id": "physical-prompt-words-echo", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Watch the animals light up, then walk the same animals in order!" },
-  { "id": "physical-hint-words-echo", "voice": "af_sky", "speed": 1.0, "pool": "station", "text": "Watch again! Then step on the same animals, in order." },
-  { "id": "fun-bonk-giggle", "voice": "af_sky", "speed": 1.05, "pool": "fun", "text": "Bonk! The little moss puff wobbles, then giggles." },
-  { "id": "hour-hint", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "A little hourglass! Zap it and the whole island tries a different time of day." },
-  { "id": "hour-dawn", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Dawn! Everything is stretching. Even the grass is yawning." },
-  { "id": "hour-green-noon", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Green noon. The leaves are showing off. I respect it." },
-  { "id": "hour-mist", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Mist! The whole island is wearing a cloud as a hat. Very mysterious." },
-  { "id": "hour-golden", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Golden hour. Everything looks expensive. Even the mud." },
-  { "id": "hour-dusk", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Dusk. The fireflies are clocking in. Union rules." },
-  { "id": "hour-low-tide", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Low tide! The sea has left its pockets on the sand. Check them." },
-  { "id": "hour-night", "voice": "af_sky", "speed": 1.05, "pool": "hour", "text": "Night. The stars are out, and the moon is showing off again." },
-  { "id": "secret-meadow-kettle", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Moon Kettle! It was whistling a lullaby to the grass. I will keep it warm." },
-  { "id": "secret-meadow-teacup", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm." },
-  { "id": "secret-grove-between-bell", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Between Bell! It only rings at dawn and dusk, when the day is changing its mind." },
-  { "id": "secret-grove-moonribbon", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book." },
-  { "id": "secret-falls-lastdrop", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Last Drop! It got tired of falling and decided to stay. Very sensible." },
-  { "id": "secret-peaks-cloudbutton", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Cloud Button! The mountain sneezed and lost it. I am not going to press it. ... I pressed it." },
-  { "id": "secret-cove-bottle", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more." },
-  { "id": "secret-words-curtaincall", "voice": "af_sky", "speed": 1.04, "pool": "secret", "text": "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it." },
-  { "id": "story-honey-nest", "voice": "af_sky", "speed": 1.05, "pool": "meadow-nest", "text": "That's my nest. I built it out of warm things. Do not make it weird." },
-  { "id": "story-wick-bench", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "It works! ... For a given value of works." },
-  { "id": "story-page-mossy", "voice": "af_sky", "speed": 1.04, "pool": "words-story", "text": "Ooh, a sleepy ending! The moth gets the pillow. Obviously." },
-  { "id": "story-page-starry", "voice": "af_sky", "speed": 1.04, "pool": "words-story", "text": "A daring ending! The kite gets the moon. Obviously." },
-  { "id": "story-falls-test-flight", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "Wick's fifth test flight clears the mill roof. He calls that mostly down." },
-  { "id": "story-falls-test-flight-repeat", "voice": "am_puck", "speed": 1.0, "pool": "falls-wick", "text": "The rocket is still mostly down. Wick is calling it a landing." },
-  { "id": "story-cove-review-stand", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "Admiral Pinch reviews the new stand. Good height. Excellent opinions. Nine out of ten." },
-  { "id": "story-cove-review-stand-repeat", "voice": "bm_george", "speed": 0.98, "pool": "cove-pinch", "text": "The Admiral has reviewed the stand again. The score has not changed." },
-  { "id": "story-grove-bramble-nap", "voice": "af_heart", "speed": 1.0, "pool": "grove-bramble", "text": "I was not asleep. I was inspecting the inside of my eyelids. Very thorough." },
-  { "id": "story-grove-bramble-nap-repeat", "voice": "af_heart", "speed": 1.0, "pool": "grove-bramble", "text": "The inspection continues. The eyelids have passed." },
-  { "id": "story-peaks-warm-inside", "voice": "af_sky", "speed": 1.03, "pool": "peaks-snow", "text": "Cold outside, warm inside. That is me. Also the tea. Mostly me." },
-  { "id": "story-peaks-warm-inside-repeat", "voice": "af_sky", "speed": 1.03, "pool": "peaks-snow", "text": "The tea is still warm. The Snow Puff is still smug about it." },
-  { "id": "hollow-prompt-lanterns", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order." },
-  { "id": "hollow-hint-lanterns", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Moon first, then star, then moth. Watch the lanterns with me." },
-  { "id": "hollow-prompt-count", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Four little wishes are glowing in the dark. Carry the four stone to the wish hollow." },
-  { "id": "hollow-hint-count", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Count them with me: one, two, three, four. Find the four stone." },
-  { "id": "hollow-prompt-moon-word", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "One word belongs to the moon. Step on the moon word." },
-  { "id": "hollow-hint-moon-word", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Listen: mmm... ooo... nnn... moon. Step on moon." },
-  { "id": "hollow-prompt-lantern-count", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Two lanterns are shining. One more wakes up. How many lanterns now? Carry the three stone." },
-  { "id": "hollow-hint-lantern-count", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Count with me: one, two... and one more makes three." },
-  { "id": "hollow-prompt-bells", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Three bell stones are waiting in the dark. Step low, then middle, then high. The choir will answer." },
-  { "id": "hollow-hint-bells", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Listen for the lowest bell first. Low, middle, high." },
-  { "id": "hollow-success-bells", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Low, middle, high! The three bell stones ring together, and the quiet hollow rings back." },
-  { "id": "hollow-wrong-bells", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "That bell was not next. Start low, then middle, then high." },
-  { "id": "hollow-prompt-moth", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "A little moth has hidden a word in the dark. Carry the moth stone to the glowing hollow." },
-  { "id": "hollow-hint-moth", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Mmm... oth. Moth! Find the moth stone and carry it here." },
-  { "id": "hollow-success-moth", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "Moth! The word glows in the little hollow, and the dark feels a little softer." },
-  { "id": "hollow-wrong-moth", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "That word is not moth. Listen again: mmm... oth... moth." },
-  { "id": "hollow-found-starwell", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "A Wishing Starwell! Every wish you dropped into the dark is still glowing down there." },
-  { "id": "hollow-found-boat", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "A Moon Paper Boat! Someone folded it from a page of moonlight and set it sailing on the grass." },
-  { "id": "hollow-wonder-moon", "voice": "af_heart", "speed": 0.98, "pool": "hollow", "text": "The Moon Observatory has been waiting for someone who could see the quiet. It hums a little thank-you." }
+  {
+    "id": "opening-spark-hint",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "Ooh! Something is sparkling in that little tree. Look up!"
+  },
+  {
+    "id": "opening-spark-found",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you."
+  },
+  {
+    "id": "opening-cold-open-ahem",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "Ahem. ... Tree? Did you just snore at me?"
+  },
+  {
+    "id": "opening-cold-open-sunbeams",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "Right. Sunbeams first. Manners later."
+  },
+  {
+    "id": "event-whisper-1",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "Psst. The little bee knows more than she says."
+  },
+  {
+    "id": "event-whisper-2",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "We counted the stars last night. One of them was in a pocket."
+  },
+  {
+    "id": "event-whisper-3",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "Don't tell the tree. The tree worries."
+  },
+  {
+    "id": "event-grove-letter",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The letter runs away. Letters are not supposed to have legs, or opinions."
+  },
+  {
+    "id": "event-falls-pop-1",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The boiler sneezes soot and apologises in brass."
+  },
+  {
+    "id": "event-falls-pop-2",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "A spring escapes. It was the only thing holding the lid on."
+  },
+  {
+    "id": "event-falls-pop-3",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The gauge spins to a number that does not exist, then hides."
+  },
+  {
+    "id": "event-peaks-signal",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "Three notes. Something far off answers with a fourth, and it is not an echo."
+  },
+  {
+    "id": "event-glade-sign",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The sign has changed its mind. It insists it has always said that."
+  },
+  {
+    "id": "event-cove-tide-1",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "A bottle with no message inside. Somebody drank the message."
+  },
+  {
+    "id": "event-cove-tide-2",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "One boot. Warm. Facing the sea."
+  },
+  {
+    "id": "event-cove-tide-3",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "A starfish wearing a tiny hat. It will not explain the hat."
+  },
+  {
+    "id": "event-key-turn",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The key turns in the air. It has been waiting for someone small enough to notice it."
+  },
+  {
+    "id": "event-duo-1",
+    "voice": "am_puck",
+    "speed": 1,
+    "pool": "falls-duet",
+    "text": "Your bee keeps counting my rivets. She says it is for science."
+  },
+  {
+    "id": "event-duo-2",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "falls-duet",
+    "text": "It is for me. Rivets stay where you put them."
+  },
+  {
+    "id": "event-duo-3",
+    "voice": "am_puck",
+    "speed": 1,
+    "pool": "falls-duet",
+    "text": "Everything stays where you bolt it. Stars do not bolt."
+  },
+  {
+    "id": "event-duo-4",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "falls-duet",
+    "text": "No. They do not."
+  },
+  {
+    "id": "event-duo-5",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "falls-duet",
+    "text": "Do not tell the tree I noticed."
+  },
+  {
+    "id": "event-grove-awake",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The whisper trees have stopped whispering. They are humming."
+  },
+  {
+    "id": "event-falls-awake",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The boiler pops twice without being asked. It is showing off."
+  },
+  {
+    "id": "event-peaks-awake",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The fourth note is back. This time it is in tune."
+  },
+  {
+    "id": "event-cove-awake",
+    "voice": "af_heart",
+    "speed": 1.02,
+    "pool": "narrator",
+    "text": "The tide is returning things now. The sea looks embarrassed."
+  },
+  {
+    "id": "physical-prompt-meadow-shape",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Welcome, explorer! Step on the triangle stone to wake the meadow!"
+  },
+  {
+    "id": "physical-hint-meadow-shape",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "A triangle has three pointy corners. Stand on the triangle stone!"
+  },
+  {
+    "id": "physical-prompt-meadow-color",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Now carry the blue star to the star hollow!"
+  },
+  {
+    "id": "physical-hint-meadow-color",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Blue is the color of the sky. Find the blue star and carry it here!"
+  },
+  {
+    "id": "physical-prompt-grove-b",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Which letter starts the word... ball? Carry the B stone to the hollow!"
+  },
+  {
+    "id": "physical-hint-grove-b",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Ball starts with buh. Buh, buh, ball. Carry the B stone."
+  },
+  {
+    "id": "physical-prompt-grove-f",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Which letter starts the word... fish? Carry the F stone to the hollow!"
+  },
+  {
+    "id": "physical-hint-grove-f",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Fish starts with fff. Listen: fff, fish. Carry the F stone."
+  },
+  {
+    "id": "physical-prompt-grove-sun",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Let us spell the word sun! Step on S, then U, then N."
+  },
+  {
+    "id": "physical-hint-grove-sun",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Start with S. Then U. Then N. Sss, uhh, nn. Sun!"
+  },
+  {
+    "id": "physical-prompt-grove-m",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Which letter starts the word... moon? Carry the M stone to the hollow!"
+  },
+  {
+    "id": "physical-hint-grove-m",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Moon starts with mmm. Mmm, moon. Carry the M stone."
+  },
+  {
+    "id": "physical-prompt-grove-cat",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "One more! Which letter ends the word... cat? Carry the T stone to the hollow!"
+  },
+  {
+    "id": "physical-hint-grove-cat",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Cat ends with tuh. Cat! Carry the T stone."
+  },
+  {
+    "id": "physical-prompt-peaks-echo",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Watch the lights, then walk the same three stones in order."
+  },
+  {
+    "id": "physical-hint-peaks-echo",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Watch again, then step the stones in the same order."
+  },
+  {
+    "id": "physical-prompt-words-echo",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Watch the animals light up, then walk the same animals in order!"
+  },
+  {
+    "id": "physical-hint-words-echo",
+    "voice": "af_sky",
+    "speed": 1,
+    "pool": "station",
+    "text": "Watch again! Then step on the same animals, in order."
+  },
+  {
+    "id": "fun-bonk-giggle",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "fun",
+    "text": "Bonk! The little moss puff wobbles, then giggles."
+  },
+  {
+    "id": "hour-hint",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "A little hourglass! Zap it and the whole island tries a different time of day."
+  },
+  {
+    "id": "hour-dawn",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Dawn! Everything is stretching. Even the grass is yawning."
+  },
+  {
+    "id": "hour-green-noon",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Green noon. The leaves are showing off. I respect it."
+  },
+  {
+    "id": "hour-mist",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Mist! The whole island is wearing a cloud as a hat. Very mysterious."
+  },
+  {
+    "id": "hour-golden",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Golden hour. Everything looks expensive. Even the mud."
+  },
+  {
+    "id": "hour-dusk",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Dusk. The fireflies are clocking in. Union rules."
+  },
+  {
+    "id": "hour-low-tide",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Low tide! The sea has left its pockets on the sand. Check them."
+  },
+  {
+    "id": "hour-night",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "hour",
+    "text": "Night. The stars are out, and the moon is showing off again."
+  },
+  {
+    "id": "secret-meadow-kettle",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Moon Kettle! It was whistling a lullaby to the grass. I will keep it warm."
+  },
+  {
+    "id": "secret-meadow-teacup",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm."
+  },
+  {
+    "id": "secret-grove-between-bell",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Between Bell! It only rings at dawn and dusk, when the day is changing its mind."
+  },
+  {
+    "id": "secret-grove-moonribbon",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book."
+  },
+  {
+    "id": "secret-falls-lastdrop",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Last Drop! It got tired of falling and decided to stay. Very sensible."
+  },
+  {
+    "id": "secret-peaks-cloudbutton",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Cloud Button! The mountain sneezed and lost it. I am not going to press it. ... I pressed it."
+  },
+  {
+    "id": "secret-cove-bottle",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more."
+  },
+  {
+    "id": "secret-words-curtaincall",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "secret",
+    "text": "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it."
+  },
+  {
+    "id": "story-honey-nest",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "meadow-nest",
+    "text": "That's my nest. I built it out of warm things. Do not make it weird."
+  },
+  {
+    "id": "story-wick-bench",
+    "voice": "am_puck",
+    "speed": 1,
+    "pool": "falls-wick",
+    "text": "It works! ... For a given value of works."
+  },
+  {
+    "id": "story-page-mossy",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "words-story",
+    "text": "Ooh, a sleepy ending! The moth gets the pillow. Obviously."
+  },
+  {
+    "id": "story-page-starry",
+    "voice": "af_sky",
+    "speed": 1.04,
+    "pool": "words-story",
+    "text": "A daring ending! The kite gets the moon. Obviously."
+  },
+  {
+    "id": "story-falls-test-flight",
+    "voice": "am_puck",
+    "speed": 1,
+    "pool": "falls-wick",
+    "text": "Wick's fifth test flight clears the mill roof. He calls that mostly down."
+  },
+  {
+    "id": "story-falls-test-flight-repeat",
+    "voice": "am_puck",
+    "speed": 1,
+    "pool": "falls-wick",
+    "text": "The rocket is still mostly down. Wick is calling it a landing."
+  },
+  {
+    "id": "story-cove-review-stand",
+    "voice": "bm_george",
+    "speed": 0.98,
+    "pool": "cove-pinch",
+    "text": "Admiral Pinch reviews the new stand. Good height. Excellent opinions. Nine out of ten."
+  },
+  {
+    "id": "story-cove-review-stand-repeat",
+    "voice": "bm_george",
+    "speed": 0.98,
+    "pool": "cove-pinch",
+    "text": "The Admiral has reviewed the stand again. The score has not changed."
+  },
+  {
+    "id": "story-grove-bramble-nap",
+    "voice": "af_heart",
+    "speed": 1,
+    "pool": "grove-bramble",
+    "text": "I was not asleep. I was inspecting the inside of my eyelids. Very thorough."
+  },
+  {
+    "id": "story-grove-bramble-nap-repeat",
+    "voice": "af_heart",
+    "speed": 1,
+    "pool": "grove-bramble",
+    "text": "The inspection continues. The eyelids have passed."
+  },
+  {
+    "id": "story-peaks-warm-inside",
+    "voice": "af_sky",
+    "speed": 1.03,
+    "pool": "peaks-snow",
+    "text": "Cold outside, warm inside. That is me. Also the tea. Mostly me."
+  },
+  {
+    "id": "story-peaks-warm-inside-repeat",
+    "voice": "af_sky",
+    "speed": 1.03,
+    "pool": "peaks-snow",
+    "text": "The tea is still warm. The Snow Puff is still smug about it."
+  },
+  {
+    "id": "hollow-prompt-lanterns",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order."
+  },
+  {
+    "id": "hollow-hint-lanterns",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Moon first, then star, then moth. Watch the lanterns with me."
+  },
+  {
+    "id": "hollow-prompt-count",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Four little wishes are glowing in the dark. Carry the four stone to the wish hollow."
+  },
+  {
+    "id": "hollow-hint-count",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Count them with me: one, two, three, four. Find the four stone."
+  },
+  {
+    "id": "hollow-prompt-moon-word",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "One word belongs to the moon. Step on the moon word."
+  },
+  {
+    "id": "hollow-hint-moon-word",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Listen: mmm... ooo... nnn... moon. Step on moon."
+  },
+  {
+    "id": "hollow-prompt-lantern-count",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Two lanterns are shining. One more wakes up. How many lanterns now? Carry the three stone."
+  },
+  {
+    "id": "hollow-hint-lantern-count",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Count with me: one, two... and one more makes three."
+  },
+  {
+    "id": "hollow-prompt-bells",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Three bell stones are waiting in the dark. Step low, then middle, then high. The choir will answer."
+  },
+  {
+    "id": "hollow-hint-bells",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Listen for the lowest bell first. Low, middle, high."
+  },
+  {
+    "id": "hollow-success-bells",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Low, middle, high! The three bell stones ring together, and the quiet hollow rings back."
+  },
+  {
+    "id": "hollow-wrong-bells",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "That bell was not next. Start low, then middle, then high."
+  },
+  {
+    "id": "hollow-prompt-moth",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "A little moth has hidden a word in the dark. Carry the moth stone to the glowing hollow."
+  },
+  {
+    "id": "hollow-hint-moth",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Mmm... oth. Moth! Find the moth stone and carry it here."
+  },
+  {
+    "id": "hollow-success-moth",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "Moth! The word glows in the little hollow, and the dark feels a little softer."
+  },
+  {
+    "id": "hollow-wrong-moth",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "That word is not moth. Listen again: mmm... oth... moth."
+  },
+  {
+    "id": "hollow-found-starwell",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "A Wishing Starwell! Every wish you dropped into the dark is still glowing down there."
+  },
+  {
+    "id": "hollow-found-boat",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "A Moon Paper Boat! Someone folded it from a page of moonlight and set it sailing on the grass."
+  },
+  {
+    "id": "hollow-wonder-moon",
+    "voice": "af_heart",
+    "speed": 0.98,
+    "pool": "hollow",
+    "text": "The Moon Observatory has been waiting for someone who could see the quiet. It hums a little thank-you."
+  },
+  {
+    "id": "opening-lantern-ask",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "See the dark lantern over the Words glade? Its little wick is hiding in the Grove storybook. First the sunbeams, then the Grove—let's wake it!"
+  },
+  {
+    "id": "opening-lantern-grove",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "The Grove storybook is just ahead. Its warm pages are keeping something safe."
+  },
+  {
+    "id": "opening-lantern-words",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "The Words glade is full of songs. The dark lantern is waiting past the animals."
+  },
+  {
+    "id": "opening-lantern-wick-near",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "The storybook is keeping something warm. Look for the little gold curl."
+  },
+  {
+    "id": "opening-lantern-wick-take",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "The star wick! It was hiding in the storybook's warm pages. The sky lantern needs it."
+  },
+  {
+    "id": "opening-lantern-dark",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "The lantern is still dark. Its wick is hiding in the Grove storybook."
+  },
+  {
+    "id": "opening-lantern-near",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "There it is, under the dark lantern. Carry the star wick to its heart."
+  },
+  {
+    "id": "opening-lantern-lit",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "The Starlight Lantern is awake! Its light can reach all the way home."
+  },
+  {
+    "id": "opening-lantern-next",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "I wonder who lit the other return lanterns. Let's go find them."
+  }
 ]

@@ -451,7 +451,8 @@ func _start_echo_demo() -> void:
 	step_latch = -1
 	for i in step_pads.size():
 		step_pads[i].material_override = step_materials[i]
-	narrated.emit(definition.prompt)
+	if not _opening_diegetic():
+		narrated.emit(definition.prompt)
 
 
 func _tick_echo(delta: float) -> void:
@@ -482,7 +483,8 @@ func _tick_echo(delta: float) -> void:
 				if Vector2(gap.x, gap.z).length() < 0.78 and absf(gap.y) < 1.1:
 					step_latch = i
 					break
-			narrated.emit(catalog.lines.copy)
+			if not _opening_diegetic():
+				narrated.emit(catalog.lines.copy)
 			return
 		var wanted := str(answers[echo_index])
 		for i in choices.size():
@@ -520,7 +522,10 @@ func _tick_echo(delta: float) -> void:
 		return
 	misses += 1
 	total_misses += 1
-	narrated.emit(definition.get("hint", catalog.lines.retry))
+	if _opening_diegetic():
+		_start_echo_demo()
+	else:
+		narrated.emit(definition.get("hint", catalog.lines.retry))
 	progress = 0
 	echo_started = false
 	echo_index = 0
@@ -580,7 +585,10 @@ func _deposit(index: int) -> void:
 		return
 	misses += 1
 	total_misses += 1
-	narrated.emit(definition.get("hint", catalog.lines.retry))
+	if _opening_diegetic():
+		_show_opening_cue()
+	else:
+		narrated.emit(definition.get("hint", catalog.lines.retry))
 	var home := to_global(item_homes[index])
 	var tween := create_tween()
 	tween.tween_property(node, "global_position", home, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -626,7 +634,10 @@ func _tick_step(player: Explorer) -> void:
 		return
 	misses += 1
 	total_misses += 1
-	narrated.emit(definition.get("hint", catalog.lines.retry))
+	if _opening_diegetic():
+		_show_opening_cue()
+	else:
+		narrated.emit(definition.get("hint", catalog.lines.retry))
 	progress = 0
 	for i in step_pads.size():
 		step_pads[i].material_override = step_materials[i]
@@ -785,6 +796,14 @@ func replay() -> void:
 	if physical == "echo":
 		_start_echo_demo()
 		return
+	if _opening_diegetic():
+		# The first three zones teach by pointing at the world, not by a line of
+		# teacher text. Honey's zone line sets the mood; the warm answer prop
+		# shows where to begin. The authored prompt stays on disk for the
+		# lesson budget and old saves, but it is never shown or spoken here.
+		prompted = true
+		_show_opening_cue()
+		return
 	var first := not prompted
 	prompted = true
 	if definition.kind == "pages":
@@ -809,6 +828,50 @@ func replay() -> void:
 		show_step = -1
 		wait = catalog.clip(definition.prompt[0]).get_length() + 0.15
 		_light(-1)
+
+
+func _opening_diegetic() -> bool:
+	return bool(definition.get("opening_arc", false))
+
+
+## The opening arc has no lesson-instruction line. A prop in the world answers
+## first: the correct stone warms, or the right loose stone gets a small gold
+## trail. The child can still infer the verb from the object and Honey's mood;
+## the game never reads the worksheet aloud.
+func _show_opening_cue() -> void:
+	if solved:
+		return
+	if physical == "step" and physical != "echo":
+		var wanted := str(answers[mini(progress, answers.size() - 1)]) if not answers.is_empty() else ""
+		for i in mini(choices.size(), step_pads.size()):
+			if str(choices[i].key) == wanted:
+				var pad := step_pads[i]
+				if is_instance_valid(pad):
+					pad.material_override = bright_surface
+					var settle := create_tween()
+					settle.tween_interval(1.15)
+					settle.tween_callback(func() -> void:
+						if is_instance_valid(pad) and not solved:
+							pad.material_override = step_materials[i]
+					)
+				return
+	elif physical == "carry":
+		var wanted := str(answers[mini(progress, answers.size() - 1)]) if not answers.is_empty() else ""
+		for i in mini(item_keys.size(), item_nodes.size()):
+			if str(item_keys[i]) == wanted and is_instance_valid(item_nodes[i]):
+				var glow := Scenery.orb(self, 0.30, item_nodes[i].position + Vector3.UP * 1.1, Scenery.material(Color("#ffe08a"), 1.8))
+				var rise := create_tween()
+				rise.tween_property(glow, "position", glow.position + Vector3.UP * 0.55, 1.15).set_trans(Tween.TRANS_SINE)
+				rise.parallel().tween_property(glow, "scale", Vector3.ONE * 0.25, 1.15)
+				rise.tween_callback(glow.queue_free)
+				return
+	else:
+		# The few non-physical survivors in the opening are demonstrated rows;
+		# a warm card is a prop cue, not an instruction caption.
+		for i in mini(choices.size(), targets.size()):
+			if str(choices[i].key) == str(answers[0]):
+				_light(i)
+				return
 
 
 func select(index: int) -> void:
@@ -837,7 +900,10 @@ func select(index: int) -> void:
 		feedback = 0.9
 		_reshuffle_choices()
 		if misses >= help_after and definition.kind != "memory":
-			_narrow()
+			if _opening_diegetic():
+				_show_opening_cue()
+			else:
+				_narrow()
 			for i in choices.size():
 				if choices[i].key == answers[progress]:
 					_light(i)

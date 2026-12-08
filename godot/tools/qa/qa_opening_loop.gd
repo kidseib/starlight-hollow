@@ -1,0 +1,351 @@
+extends "res://tools/qa/qa_base.gd"
+
+## Honest cold-start measure for the 11.19 opening loop.
+##
+## A fresh save is started with the real Play path. Every metre after that is
+## walked with injected W/A/S/D and look motion: the harness never writes the
+## explorer position, never calls _travel, and never sets active itself. If a
+## window loses focus and the game pauses, the route fails rather than forcing
+## control.
+##
+## The three checkpoints are the three opening spaces:
+##   spawn (0/3) -> Grove arrival (1/3) -> Words arrival (2/3) -> payoff.
+## The destination sample uses the live camera projection plus a ray test, then
+## writes a still so the visibility claim has a frame behind it.
+
+const DESTINATION := Vector3(-38.0, 34.0, -38.0)
+
+var route_start := 0
+var route_seconds := 0.0
+var payoff_seconds := -1.0
+var on_screen := {}
+var fun_seen := {}
+var fun_total := 0
+var destination_samples := []
+var initial_sunbeams := 0
+
+
+func _ensure_playing() -> void:
+	# Deliberately empty. The base harness uses this to force the child active
+	# after a focus-out; this measure must report that failure, not paper over it.
+	pass
+
+
+func _scenario() -> void:
+	if not await _wait_for_control():
+		return
+	await _seconds(1.5)
+	initial_sunbeams = game.progress.sunbeam_count()
+	await _sample_destination("spawn")
+	await _capture("11.19-opening-spawn")
+	_harvest_fun()
+	route_start = Time.get_ticks_msec()
+
+	# --- Meadow: the existing opening route, walked for real -----------------
+	var tangle := Vector3(-7.8, game.world.height_at(-7.8, 15.2), 15.2)
+	if not await _walk_to(tangle, 3.0, 45.0):
+		_check(false, "The measure walks from spawn to Mossy's tangled vines")
+		return
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(4)
+	if not explorer.using_whisk:
+		_check(false, "The measure switches to the Leafwhisk with Q")
+		return
+	await _turn_to(game.opening.tangles[0].global_position, 0.15)
+	_key(KEY_E, true)
+	await _frames(300)
+	_key(KEY_E, false)
+	await _frames(10)
+	if not game.opening.rescue_ready:
+		_check(false, "Holding the Leafwhisk frees Mossy Puff on the measure")
+		return
+	_key(KEY_Q, true)
+	await _frames(2)
+	_key(KEY_Q, false)
+	await _frames(100)
+
+	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
+	if not await _walk_to(mossy, 3.2, 35.0):
+		_check(false, "The measure walks to Mossy Puff")
+		return
+	for attempt in 6:
+		await _real_zap_at(mossy)
+		if game.progress.discoveries.has("meadow-sunbeam-mossy"):
+			break
+		mossy = game.mossy_creature.global_position + Vector3.UP * 0.68
+		await _walk_to(mossy, 2.5, 8.0)
+	if not game.progress.discoveries.has("meadow-sunbeam-mossy"):
+		_check(false, "A real zap wakes the first sunbeam")
+		return
+
+	var trail := Vector3(5.6, game.world.height_at(5.6, 13.2), 13.2)
+	if not await _walk_to(trail, 1.4, 45.0):
+		_check(false, "The measure walks to the floating sunbeam")
+		return
+	for attempt in 6:
+		await _jump()
+		await _frames(30)
+		if game.progress.discoveries.has("meadow-sunbeam-trail"):
+			break
+		await _walk_to(trail, 0.9, 6.0)
+	if not game.progress.discoveries.has("meadow-sunbeam-trail"):
+		_check(false, "A real jump catches the floating sunbeam")
+		return
+
+	var bud := Vector3(0.0, game.world.height_at(0.0, 4.0), 4.0)
+	if not await _walk_to(bud + Vector3(0, 0, 5.0), 1.6, 45.0):
+		_check(false, "The measure walks under the golden bud")
+		return
+	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
+	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
+	for attempt in 6:
+		await _real_zap_at(bud_point)
+		if game.progress.discoveries.has("meadow-sunbeam-root"):
+			break
+	if not game.progress.discoveries.has("meadow-sunbeam-root"):
+		_check(false, "A real look-and-zap wakes the golden bud")
+		return
+	_check(game.progress.opening_ready(), "Three sunbeams open the first gate on the measure")
+	_harvest_fun()
+
+	# --- Grove arrival: first third ------------------------------------------
+	var arch := _portal("grove")
+	if arch == null:
+		_check(false, "Meadow has a Grove arch")
+		return
+	if not await _walk_to_arch(arch, "grove"):
+		_check(false, "The measure walks through the Grove arch, not around it")
+		return
+	if not await _wait_for_island("grove"):
+		_check(false, "Walking the arch carries the measure into Grove")
+		return
+	await _seconds(1.0)
+	await _sample_destination("one-third Grove")
+	await _capture("11.19-opening-grove-arrival")
+	_harvest_fun()
+
+	# The storybook's wick, then the same arch home.
+	var wick: Node3D = game.star_lantern.wick_root if is_instance_valid(game.star_lantern) else null
+	if not is_instance_valid(wick):
+		_check(false, "The Grove builds a visible storybook wick")
+		return
+	var wick_at: Vector3 = wick.global_position
+	var wick_ground := Vector3(wick_at.x, game.island._ground_at(wick_at.x, wick_at.z), wick_at.z)
+	if not await _walk_to(wick_ground, 1.8, 40.0):
+		_check(false, "The measure walks to the storybook, not a teleport")
+		return
+	for i in 30:
+		if game.progress.story.get("star-wick", false):
+			break
+		await _frames(1)
+	if not game.progress.story.get("star-wick", false):
+		_check(false, "Walking within reach of the storybook takes the star wick")
+		return
+	await _capture("11.19-opening-wick")
+	_harvest_fun()
+
+	var home_arch := _portal("meadow")
+	if home_arch == null:
+		_check(false, "Grove has a Meadow arch")
+		return
+	if not await _walk_to_arch(home_arch, "meadow"):
+		_check(false, "The measure walks back through the Grove arch")
+		return
+	if not await _wait_for_island("meadow"):
+		_check(false, "The Grove arch carries the measure home")
+		return
+	_harvest_fun()
+
+	# --- Meadow to Words ------------------------------------------------------
+	for point: Vector3 in [Vector3(0, 0, 27), Vector3(13, 0, 20), Vector3(40, 0, 14)]:
+		var ground := Vector3(point.x, game.island._ground_at(point.x, point.z), point.z)
+		if not await _walk_to(ground, 2.2, 50.0):
+			_check(false, "The measure walks the meadow path toward the Words arch")
+			return
+	_harvest_fun()
+	var words_arch := _portal("words")
+	if words_arch == null:
+		_check(false, "Meadow has a Words arch")
+		return
+	if not await _walk_to_arch(words_arch, "words"):
+		_check(false, "The measure walks through the Words arch")
+		return
+	if not await _wait_for_island("words"):
+		_check(false, "Walking the arch carries the measure into Words")
+		return
+	await _seconds(1.0)
+	await _sample_destination("two-thirds Words")
+	await _capture("11.19-opening-words-arrival")
+	_harvest_fun()
+
+	# --- Words destination and payoff ----------------------------------------
+	for point: Vector3 in [Vector3(-12, 0, 12), Vector3(-34, 0, -16), Vector3(-38, 0, -35)]:
+		var ground := Vector3(point.x, game.island._ground_at(point.x, point.z), point.z)
+		if not await _walk_to(ground, 1.8, 55.0):
+			_check(false, "The measure walks the last open path to the sky lantern")
+			return
+	print("LANTERN_AT_DEST: zone=%s carrying=%s lit=%s payoff=%s player=%s dest=%s active=%s" % [
+		game.star_lantern.zone, str(game.star_lantern.carrying), str(game.star_lantern.lit), str(game.star_lantern.payoff_started),
+		str(explorer.global_position), str(DESTINATION), str(explorer.active),
+	])
+	for i in 150:
+		if game.progress.story.get("star-lantern-lit", false):
+			break
+		await _frames(1)
+	if not game.progress.story.get("star-lantern-lit", false):
+		_check(false, "Arriving with the wick lights the sky lantern without a button")
+		return
+	payoff_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
+	_harvest_fun()
+	# This first frame is the payoff beat itself, looking up at the lit lantern
+	# before another ambient quip can replace Honey's closing line.
+	await _turn_to(DESTINATION, 0.08)
+	await _pitch_to(DESTINATION)
+	await _seconds(0.25)
+	await _capture("11.19-opening-payoff")
+	# Then step back down the open path so the after frame also shows the changed
+	# skyline (lantern, column and permanent glow).
+	var back := Vector3(-38.0, game.island._ground_at(-38.0, -20.0), -20.0)
+	await _walk_to(back, 1.6, 30.0)
+	await _turn_to(DESTINATION, 0.08)
+	await _pitch_to(DESTINATION)
+	await _seconds(0.8)
+	await _capture("11.19-opening-payoff-wide")
+
+	# --- The honest ledger ----------------------------------------------------
+	var sunbeams: int = int(game.progress.sunbeam_count()) - initial_sunbeams
+	var story_events: int = sunbeams + (1 if game.progress.story.get("star-wick", false) else 0) + (1 if game.progress.story.get("star-lantern-lit", false) else 0)
+	var interactions: int = fun_total + story_events
+	route_seconds = payoff_seconds
+	var per_minute := 0.0 if route_seconds <= 0.0 else float(interactions) * 60.0 / route_seconds
+	_check(route_seconds > 0.0 and route_seconds < 720.0, "The cold-start route reaches the payoff inside twelve minutes (%.1f s)" % route_seconds)
+	_check(bool(on_screen.get("spawn", false)), "The destination is projected on screen at spawn")
+	_check(bool(on_screen.get("one-third Grove", false)), "The destination is projected on screen at the first third")
+	_check(bool(on_screen.get("two-thirds Words", false)), "The destination is projected on screen at the second third")
+	_check(game.progress.story.get("star-lantern-lit", false), "The permanent payoff is saved on the star-lantern-lit flag")
+	_check(interactions >= 5, "The route contains real interactions (%d)" % interactions)
+	print("OPENING_LOOP: seconds=%.1f fun=%d story=%d interactions=%d per_minute=%.1f destination=%s" % [
+		route_seconds, fun_total, story_events, interactions, per_minute, JSON.stringify(on_screen),
+	])
+	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=0 forced_control=0")
+
+
+func _wait_for_control() -> bool:
+	# The Play click has already happened in _boot(). A normal Enter skips the
+	# opening cinematic; no active flag is written here. Warmup can legitimately
+	# take several seconds on a cold shader cache, so give the real handoff time
+	# instead of mistaking it for a failure.
+	for i in 90:
+		await _frames(1)
+	print("CONTROL_WAIT: active=%s cinematic=%s playing=%s" % [
+		str(explorer.active), str(is_instance_valid(game.cinematic)), str(is_instance_valid(game.cinematic) and game.cinematic.playing),
+	])
+	if is_instance_valid(game.cinematic) and game.cinematic.playing:
+		await _tap(KEY_ENTER)
+	for i in 1200:
+		if explorer.active:
+			break
+		if i > 0 and i % 180 == 0:
+			print("CONTROL_WAIT: frame=%d active=%s cinematic=%s entered=%s" % [
+				i, str(explorer.active), str(is_instance_valid(game.cinematic) and game.cinematic.playing), str(game.entered),
+			])
+		await _frames(1)
+	var ok: bool = explorer.active
+	_check(ok, "A cold boot hands real control to the explorer without a forced-active fallback")
+	return ok
+
+
+## Walk to the near side of an arch, then through it with real forward input.
+## The loop checks the island id every frame and stops the instant the fade
+## begins; a stale world target must never drag the route into the next zone.
+func _walk_to_arch(portal: Node3D, destination: String) -> bool:
+	var at := portal.global_position
+	var center := Vector3.ZERO
+	var away := (center - at)
+	away.y = 0.0
+	if away.length() < 0.1:
+		away = Vector3.BACK
+	away = away.normalized()
+	var approach := at + away * 9.0
+	approach.y = game.island._ground_at(approach.x, approach.z)
+	if not await _walk_to(approach, 2.2, 55.0):
+		return false
+	_key(KEY_W, true)
+	for i in 2400:
+		if game.island.id == destination:
+			_key(KEY_W, false)
+			await _frames(4)
+			return true
+		if not explorer.active:
+			_key(KEY_W, false)
+			_check(false, "The measure keeps real control on the way through the arch")
+			return false
+		await _turn_to(at, 0.12)
+		await physics_frame
+	_key(KEY_W, false)
+	return false
+
+
+func _wait_for_island(id: String) -> bool:
+	for i in 300:
+		if game.island.id == id and game.explorer.active:
+			return true
+		await _frames(1)
+	return false
+
+
+func _portal(destination: String) -> Node3D:
+	for portal: Node3D in game.island.portals:
+		if String(portal.get_meta("destination", "")) == destination:
+			return portal
+	return null
+
+
+func _real_zap_at(point: Vector3) -> void:
+	for attempt in 3:
+		await _turn_to(point, 0.02)
+		await _pitch_to(point)
+		var forward := -explorer.camera.global_transform.basis.z
+		var want := (point - explorer.camera.global_position).normalized()
+		if forward.dot(want) > 0.995:
+			break
+		await _frames(2)
+	await _frames(2)
+	_key(KEY_E, true)
+	await _frames(3)
+	_key(KEY_E, false)
+	await _frames(18)
+
+
+func _sample_destination(label: String) -> void:
+	var camera := explorer.camera
+	var behind := camera.is_position_behind(DESTINATION)
+	var screen := camera.unproject_position(DESTINATION)
+	var viewport_rect := camera.get_viewport().get_visible_rect()
+	var in_rect := viewport_rect.has_point(screen)
+	var in_frustum := camera.is_position_in_frustum(DESTINATION)
+	var sky_visible: bool = is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.sky) and game.star_lantern.sky.visible
+	# A ray from the eye to the lantern catches a trunk or hill that would hide
+	# the geometry even when its centre still projects into the viewport.
+	var query := PhysicsRayQueryParameters3D.create(camera.global_position, DESTINATION, 1)
+	var hit: Dictionary = game.get_world_3d().direct_space_state.intersect_ray(query)
+	var occluded: bool = not hit.is_empty() and camera.global_position.distance_to(hit.position) < camera.global_position.distance_to(DESTINATION) - 0.8
+	var visible: bool = not behind and in_rect and in_frustum and sky_visible and not occluded
+	on_screen[label] = visible
+	destination_samples.append({"label": label, "screen": [screen.x, screen.y], "in_rect": in_rect, "frustum": in_frustum, "behind": behind, "occluded": occluded, "visible": visible})
+	print("DESTINATION_%s: visible=%s screen=(%.0f,%.0f) rect=%s frustum=%s behind=%s occluded=%s" % [
+		label.replace(" ", "_").to_upper(), str(visible), screen.x, screen.y, str(in_rect), str(in_frustum), str(behind), str(occluded),
+	])
+
+
+func _harvest_fun() -> void:
+	if not is_instance_valid(game.island) or not is_instance_valid(game.island.fun_pass):
+		return
+	var zone: String = game.island.id
+	var current: int = game.island.fun_pass.interactions
+	var previous: int = int(fun_seen.get(zone, 0))
+	if current > previous:
+		fun_total += current - previous
+		fun_seen[zone] = current

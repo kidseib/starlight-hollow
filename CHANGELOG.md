@@ -14,6 +14,21 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The opening now has a destination.** A huge dark sky lantern hangs over the
+  Words glade with a long gold shaft that is visible from the first second of
+  control and stays on the horizon through Meadow, Grove and Words. Honey asks
+  the child to find its little star wick in the Grove storybook; her line
+  changes while the wick is carried and again at the Words plinth. Lighting the
+  lantern is permanent: the sky lantern, halo and beam stay awake, a warm chime
+  and music lift mark the arrival, and Honey ends on the other sleeping
+  lanterns. The opening HUD objective card is hidden, all 14 opening stations
+  demonstrate with a warm prop instead of a lesson prompt, and the old “Zap a
+  sign” reminder is gone. A cold-start harness from a new save walks the real
+  route with injected input and no teleports: **88.9 s**, **12 interactions**,
+  **8.1 interactions/min**, destination on screen at spawn, one third and two
+  thirds, payoff saved and reloadable. Stills in `docs/screenshots/11.19-before/`
+  and `11.19-after/`. Automated evidence only; no human or child playtest.
+
 - **Lantern Hollow is now a full final chapter, and the festival has a last key.** Four new station lessons (lantern pattern, four-wish carry, moon word, two-plus-one lantern count), two new staged puzzles (the Bell Choir and the Moth Word), two new finds (the Wishing Starwell and the Moon Paper Boat) and a spoken Moon Observatory wonder; 19 baked Kokoro lines. The three festival bells now send the child to the lantern pattern, and the wish stays dark until it is solved, so the new lesson is part of the chapter rather than a side stop. The lantern rows, bell posts, moth and both finds are authored code props. Counts are **33 stations / 29 physical**, and **20 staged: 11 body-verb, 3 page, 1 rhythm, 5 Falls crossing**; nine quiz-shaped stops of 53. The packaged Hollow finale walks the real Meadow arch, lights the welcome lantern, rings all three bells, steps the lantern pattern, completes the wish, reloads with no second wish and opens the celebration book (**39/39**); the Grove/Peaks route earns both resident beats (**32/32**), the first-five gate is **46/46 at 146.0 fps**, the suite is **41/41** and the parse gate is **152 scripts**. Small and completed 11.16-era saves both load without inventing Hollow progress or paying again; the known one-key `words-cat` count is documented. Stamp `builds/2026-12-07_0549_11.17-final/`. Automated evidence only.
 
 - **Seven character beats are now in the world, and only nine quiz-shaped learning stops remain.** Bramble Puff's Quiet Dell in Letterleaf Grove and Snow Puff's Warm Spot on Pattern Peaks are authored walk-up-and-zap beats in each resident's own corner, with baked lines, one Story page each, a persistent warm/steam change and one payout only. That completes the shipped character-beat inventory at 7/7. Separately, 8 of the remaining 12 station rows became body verbs: the Peaks patterns and shape pick and Storysong Glade's sound, rhyme, syllable and word-building rows now carry or step; the four demonstrated memory rows keep their answer cards because a labelled choice would destroy the memory objective. Nine staged rows also converted, leaving **25 physical / 4 quiz stations** and **13 physical / 5 quiz staged rows** — nine quiz-shaped stops of 47 in total. The five survivors are the Falls rising-bridge family, where the answer row raises the authored crossing. All teaching content, prompts, hints, signs, rewards, ids and saves are unchanged. Before/after stills are in `docs/screenshots/11.16-character/`, and the inventory reasons are in `docs/education-inventory.md`. Automated evidence only.

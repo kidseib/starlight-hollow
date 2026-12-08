@@ -1853,7 +1853,88 @@
       "pool": "fun",
       "ms": 3425,
       "bytes": 27483
+    },
+    "opening-lantern-ask": {
+      "hash": "a26630fa4fc6",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "See the dark lantern over the Words glade? Its little wick is hiding in the Grove storybook. First the sunbeams, then the Grove—let's wake it!",
+      "pool": "opening",
+      "ms": 8300,
+      "bytes": 66502
+    },
+    "opening-lantern-grove": {
+      "hash": "d9b0d40ab1f7",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The Grove storybook is just ahead. Its warm pages are keeping something safe.",
+      "pool": "opening",
+      "ms": 5225,
+      "bytes": 41713
+    },
+    "opening-lantern-words": {
+      "hash": "d0c5dd5a0875",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The Words glade is full of songs. The dark lantern is waiting past the animals.",
+      "pool": "opening",
+      "ms": 5325,
+      "bytes": 42885
+    },
+    "opening-lantern-wick-near": {
+      "hash": "63d2704c2cdd",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The storybook is keeping something warm. Look for the little gold curl.",
+      "pool": "opening",
+      "ms": 4475,
+      "bytes": 36277
+    },
+    "opening-lantern-wick-take": {
+      "hash": "b113f6ba325d",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The star wick! It was hiding in the storybook's warm pages. The sky lantern needs it.",
+      "pool": "opening",
+      "ms": 5750,
+      "bytes": 46034
+    },
+    "opening-lantern-dark": {
+      "hash": "6fba0ac3e561",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The lantern is still dark. Its wick is hiding in the Grove storybook.",
+      "pool": "opening",
+      "ms": 4550,
+      "bytes": 36369
+    },
+    "opening-lantern-near": {
+      "hash": "109d4c3224b4",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "There it is, under the dark lantern. Carry the star wick to its heart.",
+      "pool": "opening",
+      "ms": 4675,
+      "bytes": 36933
+    },
+    "opening-lantern-lit": {
+      "hash": "db603e396c9f",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "The Starlight Lantern is awake! Its light can reach all the way home.",
+      "pool": "opening",
+      "ms": 4700,
+      "bytes": 36802
+    },
+    "opening-lantern-next": {
+      "hash": "d2f852f685a7",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "I wonder who lit the other return lanterns. Let's go find them.",
+      "pool": "opening",
+      "ms": 4350,
+      "bytes": 34628
     }
   },
-  "updated": "2026-12-07T22:23:59.953Z"
+  "updated": "2026-12-07T23:27:15.297Z"
 }

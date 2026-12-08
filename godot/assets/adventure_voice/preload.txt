@@ -140,3 +140,12 @@ physical-prompt-peaks-echo
 physical-hint-peaks-echo
 physical-prompt-words-echo
 physical-hint-words-echo
+opening-lantern-ask
+opening-lantern-grove
+opening-lantern-words
+opening-lantern-wick-near
+opening-lantern-wick-take
+opening-lantern-dark
+opening-lantern-near
+opening-lantern-lit
+opening-lantern-next
