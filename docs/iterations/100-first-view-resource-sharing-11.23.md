@@ -27,8 +27,8 @@ and therefore **fails both runs on purpose**.
 
 ## The inventory
 
-A headless count of the instantiated Meadow (`build/qa/inventory.gd`, not
-shipped) before any change:
+A headless count of the instantiated Meadow (`godot/tools/qa/inventory_audit.gd`,
+committed so this claim can be re-run) before any change:
 
 ```
 mesh_instances=1722 unique_meshes=1589 materials=575 unique_colors=264 labels=15 label_chars=40 emitters=15 sprites=20
@@ -98,6 +98,16 @@ first-view set actually gets cheap.
 - No human, child, controller or touch review.
 - The mesh sharing's memory saving is not measured (only resource counts).
 - Draw-call merging is identified, not attempted.
+- **No hidden-vs-shown pair was produced.** The brief asked for `hide X, measure`
+  pairs on the same run; this pass only has A/B totals, and the run-to-run spread
+  (±0.8 s) is wider than any effect a single group could show. That is exactly
+  why the result is "no measured change" rather than "a small win".
+- The pass is named 11.23 in these documents while `godot/VERSION` and the EXE
+  still say `godot-alpha.11.22`: this pass changes no content and the version is
+  not bumped. The mismatch is deliberate and stated, not drift.
+- The payoff figure (17.47 ms) was measured on the build immediately before the
+  stamped one; the only source difference is the two gate constants, which the
+  payoff probe does not read, and the stamp says so.
 
 ## Record fixes carried in this pass
 
