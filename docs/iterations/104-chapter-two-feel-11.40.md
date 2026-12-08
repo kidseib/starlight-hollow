@@ -38,7 +38,7 @@ The ask, hint and payoff lines were re-written for the new verb and re-baked
 | | before (11.33) | now |
 |---|---|---|
 | ask shown | 11.9 s | **11.8–11.9 s** |
-| hint | 20.1–20.6 s | **19.7–21.4 s** |
+| hint | 20.1–20.6 s | **19.2–21.4 s** |
 | payoff | 21.3–21.8 s | **21.6–24.3 s** |
 | interactions / rate | 4, 11.0/min | **4, 9.9–11.3/min** |
 | payoff frame | 19.4–20.8 ms, 0 over | **19.63–20.01 ms, 0 over** (after the clip warm) |
@@ -54,7 +54,7 @@ changed nothing), not its size (halving it changed nothing) and not the still
 capture (the window is paused for that). It was the **payoff voice clip decoding
 on its first play**: the new `meadow-return-lit` Ogg was decoded inside the frame
 the child was watching. Decoding the three `meadow-return-*` streams at boot (the same
-`get_length()` warm the engine path uses) moved that work to boot, and the stamped runs measure **20.01 ms** (and 19.63 / 19.85 / 20.00 in the runs
+`get_length()` warm the engine path uses) moved that work to boot, and the stamped runs measure **20.01 ms** (and 19.63 / 19.85 / 20.00 / 20.70 in the runs
 before it), 0 over budget, in **32-check, 0-failure** passes. This is worth
 carrying to any line that first plays a new clip on a story beat.
 
