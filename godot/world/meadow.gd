@@ -53,6 +53,7 @@ var cinematic: IntroCinematic
 var qa_hide := ""
 var qa_cache_mode := ""
 var qa_cache := {}
+var qa_variants := false
 var play_started_ms := 0
 var time_to_control_ms := 0
 ## -1 means the warm never ran. A zero here would let a skipped warm pass the
@@ -137,6 +138,8 @@ func _ready() -> void:
 			StoragePaths.configure_test_root(arg.get_slice("=", 1))
 		elif arg.begins_with("--qa-hide="):
 			qa_hide = arg.get_slice("=", 1)
+		elif arg == "--qa-variants":
+			qa_variants = true
 		elif arg == "--qa-cold" or arg == "--qa-warm":
 			qa_cache_mode = arg.trim_prefix("--qa-")
 	if not qa_cache_mode.is_empty():
@@ -793,6 +796,11 @@ func _begin_play() -> void:
 	if not qa_cache_mode.is_empty():
 		qa_cache["left"] = QaDrawGroups.cache_state()
 		print("QA_CACHE_LEFT godot_files=%d amd_files=%d" % [int(qa_cache.left.godot.files), int(qa_cache.left.amd.files)])
+	if qa_variants and is_instance_valid(explorer):
+		var report := QaDrawGroups.variant_report(self, explorer.camera)
+		print("QA_VARIANTS keys=%d meshes=%d" % [int(report.keys), int(report.meshes)])
+		for row: Array in report.ranked.slice(0, 12):
+			print("QA_VARIANT n=%d %s" % [int(row[0]), str(row[1])])
 	hud.hide_menu()
 	voice.stream_paused = false
 	if entered:

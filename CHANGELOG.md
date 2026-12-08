@@ -880,3 +880,5 @@ Full notes for each of these are on its release page.
 | [0.1.2-beta.1](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.2-beta.1) | 2026-11-27 | Gentler second chances; finished islands marked |
 | [0.1.1-beta.1](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.1-beta.1) | 2026-11-27 | Repeat controls; safer saves |
 | [0.1.0](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.0) | 2026-11-27 | First public Windows beta |
+
+- **11.22, later still: chapter 2 is measured.** From the Meadow spawn, a returning child hears the ask at **7.1 s**, the escalating hint at **15.8 s**, and the payoff at **17.0 s** — 4 interactions at **14.1 per minute**, payoff frame **19.50 ms with none over budget** (chapter 1: 86.5 s, 13 interactions, 9.0/min, 14.22 ms). The probe proves the gate too: standing at the lantern before chapter 1 is done gives no ask and no zap target, and a reloaded lantern arrives lit, quiet and unzappable. The veil's count: **22 distinct material keys for 1,018 mesh instances**, so no variant cut was justified.

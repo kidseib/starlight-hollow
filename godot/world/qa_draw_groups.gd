@@ -48,6 +48,69 @@ static func apply(root: Node, spec: String, hud: Node = null) -> int:
 	return hidden
 
 
+## Counts the distinct *material keys* the warm frame submits, not meshes and not
+## draw calls: two boxes sharing one material are one key. A key is what the
+## renderer turns into a shader variant (shader program + feature defines +
+## vertex format), so this is the closest count to "variants built during the
+## veil" that can be read from inside the game without a driver profiler.
+static func variant_report(root: Node, camera: Camera3D) -> Dictionary:
+	var keys := {}
+	var meshes := 0
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or not item.is_visible_in_tree() or item.mesh == null:
+			continue
+		if camera != null and not camera.is_position_in_frustum(item.global_position):
+			continue
+		meshes += 1
+		var key := _variant_key(item)
+		keys[key] = int(keys.get(key, 0)) + 1
+	var ranked: Array = []
+	for key: String in keys:
+		ranked.append([int(keys[key]), key])
+	ranked.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) > int(b[0]))
+	return {"keys": keys.size(), "meshes": meshes, "ranked": ranked}
+
+
+static func _variant_key(item: MeshInstance3D) -> String:
+	var material: Material = item.material_override
+	if material == null and item.mesh.get_surface_count() > 0:
+		material = item.mesh.surface_get_material(0)
+	var format: int = item.mesh.surface_get_format(0) if item.mesh.get_surface_count() > 0 else 0
+	if material is ShaderMaterial:
+		var shader: Shader = (material as ShaderMaterial).shader
+		return "shader:" + (shader.resource_path.get_file() if shader != null else "?") + ":fmt" + str(format)
+	if material is StandardMaterial3D:
+		var m := material as StandardMaterial3D
+		var flags: Array[String] = []
+		flags.append("shade%d" % m.shading_mode)
+		flags.append("trans%d" % m.transparency)
+		flags.append("cull%d" % m.cull_mode)
+		flags.append("depth%d" % m.depth_draw_mode)
+		if m.emission_enabled:
+			flags.append("emit")
+		if m.albedo_texture != null:
+			flags.append("albedo")
+		if m.normal_enabled:
+			flags.append("normal")
+		if m.orm_texture != null:
+			flags.append("orm")
+		if m.vertex_color_use_as_albedo:
+			flags.append("vcol")
+		if m.billboard_mode != BaseMaterial3D.BILLBOARD_DISABLED:
+			flags.append("billboard%d" % m.billboard_mode)
+		if m.rim_enabled:
+			flags.append("rim")
+		if m.clearcoat_enabled:
+			flags.append("coat")
+		if m.anisotropy_enabled:
+			flags.append("aniso")
+		if m.backlight_enabled:
+			flags.append("back")
+		return "std:" + ",".join(flags) + ":fmt" + str(format)
+	return "other:%s" % (material.get_class() if material != null else "none")
+
+
 static func cache_paths() -> Dictionary:
 	var godot := OS.get_user_data_dir().path_join("shader_cache")
 	var local := OS.get_environment("LOCALAPPDATA")

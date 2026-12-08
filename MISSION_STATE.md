@@ -645,3 +645,13 @@ are baked and committed. The chain is built; its end-to-end route still fails on
 the walk back. Cache matrix for the same pass: cold 10,426/11,589 ms with a
 137–141 ms spike, warm 5,200/5,214 ms without it; the lever is Godot's
 `shader_cache`, not the AMD driver cache.
+
+## 11.22 — chapter 2 measured (latest)
+
+`tools/qa/qa_chapter_two.gd` boots the packaged EXE, seeds a returning child's
+save, and walks to the little lantern: ask 7.1 s, hint 15.8 s, payoff 17.0 s,
+4 interactions, 14.1/min, payoff frame 19.50 ms, 0 over (150 paid frames); a
+separate wide look 19.85 ms, 0 over. Gate proof and reload proof are in the same
+run (22 checks, exit 0). Variant count: 22 material keys / 1,018 meshes, so no
+variant cut was attempted. Gate unchanged and red (2,500 / 22,000). Stamp:
+`builds/2026-12-08_1500_11.22-ch2-measured-dev/`.

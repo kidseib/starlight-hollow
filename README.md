@@ -631,3 +631,20 @@ and a payoff that lights the first sleeping return lantern in the sky. Chapter 1
 re-measured cleanly (86.5 s, 13 interactions, 9.0/min, 14.22 ms payoff frame),
 but the probe's walk back failed, so chapter 2 is built and voiced and **not yet
 measured end to end**.
+
+## Build 11.22 (chapter 2 measured) — a second ask, on the record
+
+Chapter 2 now has its own numbers instead of a failed route. From the Meadow
+spawn, with chapter 1 already done: the ask lands at **7.1 s**, a hint that names
+the button at **15.8 s**, the payoff at **17.0 s**. That is **4 interactions at
+14.1 per minute**, against chapter 1's 13 interactions at 9.0 — and the payoff
+frame is **19.50 ms, none over budget**. The stills show the ask, the hint, the
+payoff with the lit post and the first sky lantern, and a wide look at the
+sleeper with a clear line of sight.
+
+Before chapter 1 is done the lantern is scenery: no ask, no zap. After a reload
+it is lit, silent and unzappable.
+
+The veil's variant count is **22 distinct material keys for 1,018 mesh
+instances** — a small, ordinary scene, so the 10–12 s is pipeline build cost,
+not variant sprawl. No cut was attempted because none fell out of the count.
