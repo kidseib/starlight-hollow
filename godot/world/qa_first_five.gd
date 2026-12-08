@@ -972,6 +972,7 @@ func _finish() -> void:
 		"stage_max_ms": stage_max,
 		"beat_stage_max_ms": beat_stage_max,
 		"beat_max_ms": beat_max,
+		"cache": game.qa_cache if is_instance_valid(game) else {},
 		"warmup_ms": warmup_ms,
 		"time_to_control_ms": control_ms,
 		"warmup_budget_ms": WARMUP_BUDGET_MS,

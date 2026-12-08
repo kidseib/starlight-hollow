@@ -4,6 +4,10 @@ const IslandKeepsakeArt := preload("res://world/adventure/island_keepsake.gd")
 const CharacterBeatArt := preload("res://world/adventure/character_beat.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 const StarlightLanternQuest := preload("res://world/adventure/starlight_lantern.gd")
+## Measurement-only switches (`--qa-hide`, `--qa-cold`, `--qa-warm`). The file
+## lives under `tools/qa/` and is included in the export only for these probes.
+const QaDrawGroups := preload("res://world/qa_draw_groups.gd")
+const MeadowReturnLanternQuest := preload("res://world/adventure/meadow_lantern.gd")
 const MOSSY_FACT := preload("res://assets/adventure_voice/creature-intro-44a7651a.ogg")
 const MOSSY_CAPTION := "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!"
 ## Alpha 11.4's first character page. Honey's nest is a discovery, not a
@@ -37,6 +41,7 @@ var workshop: TreeWorkshop
 var sound: AdventureSound
 var opening: OpeningQuest
 var star_lantern: StarlightLantern
+var meadow_return_lantern: MeadowReturnLantern
 var opening_step := -1
 var opening_origin := Vector3.ZERO
 var opening_yaw := 0.0
@@ -46,6 +51,8 @@ var world: MeadowWorld
 var cinematic: IntroCinematic
 ## Child-facing handoff costs, read by the first-five probe and gated there.
 var qa_hide := ""
+var qa_cache_mode := ""
+var qa_cache := {}
 var play_started_ms := 0
 var time_to_control_ms := 0
 ## -1 means the warm never ran. A zero here would let a skipped warm pass the
@@ -130,6 +137,18 @@ func _ready() -> void:
 			StoragePaths.configure_test_root(arg.get_slice("=", 1))
 		elif arg.begins_with("--qa-hide="):
 			qa_hide = arg.get_slice("=", 1)
+		elif arg == "--qa-cold" or arg == "--qa-warm":
+			qa_cache_mode = arg.trim_prefix("--qa-")
+	if not qa_cache_mode.is_empty():
+		# The shader and driver caches are the two states a cold-start claim has
+		# to name, because a warm pipeline cache is a second-launch result, not a
+		# first-launch one. `cold` clears both for the next launch and records
+		# what this process actually found; the current process cannot unload a
+		# cache it already read, so the harness clears before it spawns too.
+		qa_cache = {"mode": qa_cache_mode, "found": QaDrawGroups.cache_state()}
+		if qa_cache_mode == "cold":
+			QaDrawGroups.clear_caches()
+		print("QA_CACHE mode=%s godot_found=%s files=%d amd_found=%s files=%d" % [qa_cache_mode, str(qa_cache.found.godot.exists), int(qa_cache.found.godot.files), str(qa_cache.found.amd.exists), int(qa_cache.found.amd.files)])
 	profile = StoragePaths.profile_for_run()
 	if save_base.is_empty():
 		save_base = StoragePaths.save_base(profile)
@@ -292,6 +311,12 @@ func _ready() -> void:
 	star_lantern.name = "StarlightLantern"
 	add_child(star_lantern)
 	star_lantern.setup(self)
+	# Chapter 2: the first sleeper becomes a thing the child can act on, at the
+	# same physical vocabulary and on the same story flag shape as chapter 1.
+	meadow_return_lantern = MeadowReturnLanternQuest.new()
+	meadow_return_lantern.name = "MeadowReturnLantern"
+	add_child(meadow_return_lantern)
+	meadow_return_lantern.setup(self, explorer, star_lantern)
 	cold_open = ColdOpen.new()
 	cold_open.setup(catalog.zones["meadow"].opening.get("cold_open", {}))
 	if DisplayServer.get_name() != "headless":
@@ -339,34 +364,16 @@ func _ready() -> void:
 ## `--qa-hide=primitives,props,labels,emitters,sprites,hud` hides a draw group
 ## before the warm, so one group's cost can be measured by comparing cold runs
 ## with and without it. It is a measurement switch only: nothing in play sets it.
+## An unknown group quits the run, so a typo can never be quoted as evidence.
 func _apply_qa_hide() -> void:
 	if qa_hide.is_empty():
 		return
-	var groups := qa_hide.split(",")
-	var hidden := 0
-	for node: Node in find_children("*", "MeshInstance3D", true, false):
-		var item := node as MeshInstance3D
-		if item == null or item.mesh == null:
-			continue
-		var is_primitive := item.mesh is BoxMesh or item.mesh is SphereMesh or item.mesh is CylinderMesh or item.mesh is TorusMesh or item.mesh is PrismMesh or item.mesh is PlaneMesh or item.mesh is QuadMesh
-		if (is_primitive and "primitives" in groups) or (not is_primitive and "props" in groups):
-			item.visible = false
-			hidden += 1
-	if "labels" in groups:
-		for node: Node in find_children("*", "Label3D", true, false):
-			(node as Label3D).visible = false
-			hidden += 1
-	if "emitters" in groups:
-		for node: Node in find_children("*", "CPUParticles3D", true, false):
-			(node as CPUParticles3D).visible = false
-			hidden += 1
-	if "sprites" in groups:
-		for node: Node in find_children("*", "Sprite3D", true, false):
-			(node as Sprite3D).visible = false
-			hidden += 1
-	if "hud" in groups and is_instance_valid(hud):
-		hud.visible = false
-		print("QA_HIDE groups=%s nodes=%d" % [qa_hide, hidden])
+	var hidden := QaDrawGroups.apply(self, qa_hide, hud if is_instance_valid(hud) else null)
+	if hidden < 0:
+		print("QA_HIDE ok=false groups=%s" % qa_hide)
+		get_tree().quit(3)
+		return
+	print("QA_HIDE ok=true groups=%s nodes=%d" % [qa_hide, hidden])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -783,6 +790,9 @@ func _begin_play() -> void:
 	if play_started_ms > 0:
 		time_to_control_ms = Time.get_ticks_msec() - play_started_ms
 	print("PERF control total=%d veil=%d started=%d" % [time_to_control_ms, warmup_ms, play_started_ms])
+	if not qa_cache_mode.is_empty():
+		qa_cache["left"] = QaDrawGroups.cache_state()
+		print("QA_CACHE_LEFT godot_files=%d amd_files=%d" % [int(qa_cache.left.godot.files), int(qa_cache.left.amd.files)])
 	hud.hide_menu()
 	voice.stream_paused = false
 	if entered:

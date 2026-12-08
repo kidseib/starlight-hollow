@@ -84,7 +84,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
-	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true, "meadow-return-lit": true}
 	for page_id: String in STORY_PAGE_IDS:
 		story_ids[page_id] = true
 	for quest: Dictionary in content.quests.values():

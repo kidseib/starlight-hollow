@@ -372,6 +372,38 @@ func _apply_lit() -> void:
 
 
 
+## Wakes one of the sleeping return lanterns. `with_light` adds the warm spill a
+## payoff has; a reload calls it false so a returning child sees the same awake
+## lantern without a second celebration.
+func light_next_want(index: int, with_light := true) -> bool:
+	if not is_instance_valid(next_wants):
+		return false
+	var hanging := next_wants.get_child(index) as Node3D
+	if hanging == null or hanging.has_meta("awake"):
+		return false
+	hanging.set_meta("awake", true)
+	for child: Node in hanging.get_children():
+		var mesh := child as MeshInstance3D
+		if mesh == null or mesh.material_override == null:
+			continue
+		var warm := mesh.material_override.duplicate() as StandardMaterial3D
+		if warm == null:
+			continue
+		warm.albedo_color = Color("#ffe0a3")
+		warm.emission_enabled = true
+		warm.emission = Color("#ffdf9d")
+		warm.emission_energy_multiplier = 1.35
+		mesh.material_override = warm
+	if with_light:
+		var spill := OmniLight3D.new()
+		spill.light_color = Color("#ffdf9d")
+		spill.light_energy = 1.1
+		spill.omni_range = 5.0
+		spill.shadow_enabled = false
+		hanging.add_child(spill)
+	return true
+
+
 func next_want_points() -> Array[Vector3]:
 	var points: Array[Vector3] = []
 	if not is_instance_valid(next_wants):
