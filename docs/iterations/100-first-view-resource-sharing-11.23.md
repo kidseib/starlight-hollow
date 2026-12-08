@@ -8,8 +8,8 @@ Stamp: `builds/2026-12-08_1205_11.23-dev/`
 ## Verdict, stated plainly
 
 The Meadow now owns **722 fewer mesh resources** and the look is unchanged, but
-the veil **did not get shorter**: 12,597 / 13,432 ms against 11.22b's 12,595 /
-12,744 ms. Press-to-control is 34,751 / 35,572 ms against 34,765 / 34,927 ms.
+the veil **did not get shorter**: 12,594 / 12,731 ms against 11.22b's 12,595 /
+12,744 ms. Press-to-control is 34,732 / 34,863 ms against 34,765 / 34,927 ms.
 That is inside the run-to-run spread, so the honest reading is **no measured
 change**, not a win. The gate is now lowered to a number a child would accept
 and therefore **fails both runs on purpose**.
@@ -17,11 +17,11 @@ and therefore **fails both runs on purpose**.
 | | 11.22b | 11.23 (two cold runs) |
 | --- | --- | --- |
 | Unique mesh resources | 1,589 | **867** |
-| Veil after the cinematic | 12,595 / 12,744 ms | **12,597 / 13,432 ms** |
-| Press → control | 34,765 / 34,927 ms | **34,751 / 35,572 ms** |
-| First five worst frame | 137.98 / 140.02 ms | **139.47 / 137.50 ms** |
+| Veil after the cinematic | 12,595 / 12,744 ms | **12,594 / 12,731 ms** |
+| Press → control | 34,765 / 34,927 ms | **34,732 / 34,863 ms** |
+| First five worst frame | 137.98 / 140.02 ms | **137.50 / 142.54 ms** |
 | Over-budget frames | 2 `golden_bud` | **2 `golden_bud`** |
-| First-five checks | 47/47 | **47/47 content + handoff check now fails** |
+| First-five checks | 47/47 | **46/46 content checks pass; the 47th, handoff, fails** |
 | Lit payoff | 17.50 / 16.46 ms | **17.47 ms**, 23/23 |
 | Handoff gate (2,500 / 22,000 ms) | — | **RED in both runs** |
 
@@ -80,7 +80,7 @@ measured pass.
 
 ## `golden_bud`
 
-Unchanged: **139.47 / 137.50 ms**, two frames over budget in each run, at 16.25
+Unchanged: **137.50 / 142.54 ms**, two frames over budget in each run, at 16.25
 and 16.29 s, both the first 59.7° look-up. The resource sharing did not touch
 it, which is consistent with 11.22's finding that it is not mesh content —
 hiding the entire Star Tree model left ~138 ms.

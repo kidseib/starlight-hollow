@@ -59,8 +59,8 @@ separate mesh resources** — 530 spheres and 285 cylinders minted one at a time
 visibly changes; the spawn still before and after is identical apart from
 particle phase.
 
-It did **not** shorten the veil: 12,597 / 13,432 ms against 12,595 / 12,744 ms,
-and press-to-control 34,751 / 35,572 ms against 34,765 / 34,927 ms — inside the
+It did **not** shorten the veil: 12,594 / 12,731 ms against 12,595 / 12,744 ms,
+and press-to-control 34,732 / 34,863 ms against 34,765 / 34,927 ms — inside the
 run-to-run spread. The measurement says the cost is per-frame draw work (1,722
 draws per warm frame), not the number of mesh resources; draw-call merging is the
 next lever, and it needs its own pass.
