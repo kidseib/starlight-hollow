@@ -56,7 +56,7 @@ Probe `godot/tools/qa/qa_meadow_route.gd`, run on the Windows runner:
 | Crest lens | **76.0°** measured (70° base + 6°), vista fired |
 | Crest frame | **58 %** of a 4×3 ray fan through the frame reaches past 20 m or leaves the world |
 | Walk on real input | spawn → arch in **18.1 s** (the run moves at the game's own speed) |
-| Worn discs in the frame at spawn | **8 of the first 10**, at eye height |
+| Worn discs in the frame at spawn | **7 of the first 10**, at eye height |
 | Beacon breathing | light energy swings **1.22–1.40**, sampled over three seconds |
 | Mid frame | **33 %** open: the middle of this walk passes under the thicket, and the still shows it |
 | Checks | **17 checks, 0 failures**, 60 s (the run seeds `star-lantern-lit`, the state the crest beat is for) |
