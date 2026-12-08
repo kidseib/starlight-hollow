@@ -24,6 +24,7 @@ var cap: MeshInstance3D
 var halo: MeshInstance3D
 var halo_sprite: Sprite3D
 var shaft_sprite: Sprite3D
+var payoff_ring: MeshInstance3D
 var beam: MeshInstance3D
 var upper_beam: MeshInstance3D
 var beacon: MeshInstance3D
@@ -109,7 +110,11 @@ func _build_sky() -> void:
 	# belongs to the covered load warmup rather than the payoff frame.
 	next_wants = Node3D.new()
 	next_wants.name = "NextReturnLanterns"
-	next_wants.visible = false
+	# They are sleeping from the first frame, not revealed on the payoff frame.
+	# Keeping them visible means their first draw belongs to boot (and the
+	# covered warmup), so the hand-off cannot move a compile hitch onto the
+	# beat it is meant to explain.
+	next_wants.visible = true
 	sky.add_child(next_wants)
 	var next_hanging := Scenery.material(Color("#5f4a3e"), 0.06)
 	var next_ember := Scenery.material(Color("#ffd58b"), 0.55)
@@ -125,6 +130,14 @@ func _build_sky() -> void:
 		var rim := Scenery.ring(hanging, 1.58, 0.055, Vector3.ZERO, next_hanging)
 		rim.rotation.x = PI * 0.5
 		rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# A cap, a hanging thread and four brass ribs give the small lanterns a
+		# readable silhouette at seventy metres; without them they read as pale
+		# blobs rather than the next things to find.
+		Scenery.column(hanging, 0.42, 0.20, Vector3(0, 1.55, 0), next_hanging, 10)
+		Scenery.column(hanging, 0.035, 2.6, Vector3(0, 2.95, 0), next_hanging, 4)
+		for rib in 4:
+			var angle := TAU * float(rib) / 4.0
+			Scenery.box(hanging, Vector3(0.045, 2.35, 0.045), Vector3(cos(angle) * 1.36, 0, sin(angle) * 1.36), next_hanging)
 
 	dark_body = Scenery.material(Color("#8a6338"), 0.42)
 	warm_body = Scenery.material(Color("#ffd487"), 1.55)
@@ -215,6 +228,12 @@ func _build_sky() -> void:
 		var angle := TAU * float(i) / 7.0
 		var mote := Scenery.orb(motes, 0.10 + float(i % 2) * 0.05, Vector3(cos(angle) * 3.2, sin(angle * 2.0) * 1.4, sin(angle) * 3.2), Scenery.material(Color("#ffe7aa"), 1.5))
 		mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The payoff ring is built now and drawn in the covered lit warmup. Making
+	# its mesh and material on the lit frame moved a first-use compile onto the
+	# exact beat the hand-off has to measure.
+	payoff_ring = Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
+	payoff_ring.visible = false
+	payoff_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _glow_texture(radial: bool) -> GradientTexture2D:
@@ -310,8 +329,6 @@ func _apply_lit() -> void:
 		shaft_sprite.modulate = Color(1.0, 0.90, 0.68, 0.72) if lit else Color(1.0, 0.84, 0.58, 0.38)
 	beam.material_override = beam_warm if lit else beam_dark
 	upper_beam.material_override = beam_warm if lit else beam_dark
-	if is_instance_valid(next_wants):
-		next_wants.visible = lit
 	light.light_energy = 2.4 if lit else 0.18
 	motes.visible = lit
 	if lit:
@@ -320,6 +337,7 @@ func _apply_lit() -> void:
 		plinth_socket.material_override = Scenery.material(Color("#ffe9a3"), 2.0) if lit else Scenery.material(Color("#6d5b3e"), 0.05)
 	if is_instance_valid(plinth_ring):
 		plinth_ring.visible = lit
+
 
 
 func next_want_points() -> Array[Vector3]:
@@ -467,9 +485,13 @@ func _light_lantern() -> void:
 		if way_out.distance_to(explorer.global_position) > 0.5:
 			game.navigation = way_out
 			game.guide_time = 12.0
-	var ring := Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
-	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ring.scale = Vector3.ONE * 1.0
+	var ring := payoff_ring
+	if not is_instance_valid(ring):
+		ring = Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.visible = true
+	ring.scale = Vector3.ONE
+	ring.transparency = 0.0
 	var tween := create_tween()
 	tween.tween_property(ring, "scale", Vector3.ONE * 9.0, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(ring, "transparency", 1.0, 1.4)

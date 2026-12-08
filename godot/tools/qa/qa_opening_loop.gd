@@ -1,5 +1,48 @@
 extends "res://tools/qa/qa_base.gd"
 
+class FrameProbe:
+	extends Node
+	var watching := false
+	var last_usec := 0
+	var samples: Array[Dictionary] = []
+	var game: Node
+
+	func _process(_delta: float) -> void:
+		if not is_instance_valid(game) or not is_instance_valid(game.explorer) or not game.explorer.active:
+			last_usec = 0
+			return
+		var now := Time.get_ticks_usec()
+		if watching and last_usec > 0:
+			var frame_ms := float(now - last_usec) / 1000.0
+			var star_lit := false
+			var star_payoff := false
+			if is_instance_valid(game) and is_instance_valid(game.star_lantern):
+				star_lit = game.star_lantern.lit
+				star_payoff = game.star_lantern.payoff_started
+			samples.append({"ms": frame_ms, "lit": star_lit, "payoff": star_payoff})
+			if frame_ms > 100.0:
+				print("FRAME_SLOW ms=%.2f process=%.2f draws=%d game_clock=%.2f samples=%d zone=%s lit=%s payoff=%s caption='%s'" % [frame_ms, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), game.clock, samples.size(), game.island.id if is_instance_valid(game) and is_instance_valid(game.island) else "?", star_lit, star_payoff, game.hud.caption.text if is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"])
+		last_usec = now
+
+	func mark() -> void:
+		samples.clear()
+		last_usec = Time.get_ticks_usec()
+		watching = true
+
+	func lit_max_ms() -> float:
+		var worst := 0.0
+		for sample in samples:
+			if bool(sample.lit):
+				worst = maxf(worst, float(sample.ms))
+		return worst
+
+	func lit_over_budget() -> int:
+		var count := 0
+		for sample in samples:
+			if bool(sample.lit) and float(sample.ms) > 22.2:
+				count += 1
+		return count
+
 ## Honest cold-start measure for the 11.19 opening loop.
 ##
 ## A fresh save is started with the real Play path. Every metre after that is
@@ -28,6 +71,7 @@ var route_seconds := 0.0
 var payoff_seconds := -1.0
 var on_screen := {}
 var fun_seen := {}
+var frame_probe: FrameProbe
 var fun_total := 0
 var destination_samples := []
 var initial_sunbeams := 0
@@ -238,6 +282,15 @@ func _scenario() -> void:
 	_harvest_fun()
 
 	# --- Words destination and payoff ----------------------------------------
+	# Measure the actual payoff window, including the first frame in which the
+	# two next-want lanterns become visible. Only frames after `lit` flips are
+	# counted: the walk to the plinth has its own first-view cost and is not the
+	# reveal. A relocated first-use stall must fail here rather than hide behind
+	# the golden_bud result.
+	frame_probe = FrameProbe.new()
+	frame_probe.game = game
+	root.add_child(frame_probe)
+	frame_probe.mark()
 	for point: Vector3 in [Vector3(-12, 0, 12), Vector3(-34, 0, -16), Vector3(-38, 0, -35)]:
 		var ground := Vector3(point.x, game.island._ground_at(point.x, point.z), point.z)
 		if not await _walk_to(ground, 1.8, 55.0):
@@ -261,6 +314,10 @@ func _scenario() -> void:
 	await _turn_to(DESTINATION, 0.08)
 	await _pitch_to(DESTINATION)
 	await _seconds(0.25)
+	var payoff_frame_max: float = frame_probe.lit_max_ms()
+	var payoff_over_budget: int = frame_probe.lit_over_budget()
+	print("PAYOFF_FRAME max=%.2f over_budget=%d samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.samples.size()])
+	_check(payoff_over_budget == 0, "The lit payoff has no frame over budget (max %.1f ms)" % payoff_frame_max)
 	await _capture("11.20-opening-payoff")
 	# The brief's missing hand-off check: five seconds after the lit payoff, the
 	# same friend must name the next want and the next sleeping lanterns must be

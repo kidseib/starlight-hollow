@@ -14,6 +14,17 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The opening lantern is centred at spawn, and the next want survives the
+  payoff.** The first view now aims at the Starlight Lantern body instead of the
+  clipped sky corner; its destination reads at **(616,323)** in 1280×720, with
+  Grove and Words still on **`(362,97)`** and **`(362,98)`**. At payoff +5 s the
+  existing next-want line is protected from ambient quips for **12 s**, two
+  sleeping return lanterns are visible in the same sky, and Honey turns toward
+  the Words arch. A cold harness confirms the exact caption and a next-want
+  point on camera; the new payoff frame probe currently fails at **728.0 ms**
+  (renderer-side), and the separate `golden_bud` stall remains. Automated
+  evidence only; no human or child playtest.
+
 - **The opening now has a destination.** A huge dark sky lantern hangs over the
   Words glade with a long gold shaft that is visible from the first second of
   control and stays on the horizon through Meadow, Grove and Words. Honey asks

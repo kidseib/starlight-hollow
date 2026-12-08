@@ -60,30 +60,37 @@ centre is `(640,360)`. The Grove and Words thirds still project it at `(362,97)`
 and `(362,98)`. Only the initial gaze changes; movement is identical.
 
 After the lantern wakes, Honey's next line is protected from ambient chatter,
-and two smaller sleeping return lanterns are revealed in the same sky. At
+and two smaller sleeping return lanterns are visible in the same sky from the
+first view. At
 payoff +5 s the opening harness reads the exact caption *“I wonder who lit the
 other return lanterns. Let's go find them.”* and finds a next-want point inside
 the player's camera: the hand-off is both said and visible.
 
 ![The lantern centred at spawn](docs/screenshots/11.20-after/spawn-lantern-centred.png)
 
-**Verified 11.20 build:** `builds/2026-12-08_1928_11.20/` (**197,083,304**
-bytes, SHA-256 `77b466e06820addeee8b7d314df41fdbc505144f106482f9a14af93785ae4c07`).
-The opening harness is **21/21 checks, 0 failures** in a 128 s cold-start route:
-**87.0 s** to the payoff, **14 interactions**, **9.7/min**, **0 teleports / 0
-forced control**. The full suite is **48/48 PASS, exit 0** in one uninterrupted
-run. The packaged smoke exits 0 at **87.7 fps mean / p95 12.96 ms**, max
-144.76 ms, 892 mean draws. The packaged first-five route is **46/46 checks, 0
+**11.20 build and evidence (known blocker, not a green release):**
+`builds/2026-12-08_2017_11.20/` (**197,083,992**
+bytes, SHA-256 `f650844660677715c4a1e41cd2d0e677be69a09d1be8facdf2391bf334960ce2`).
+The opening harness is **22 checks, with the payoff-frame check failing**: the
+measured payoff frame is **728.0 ms** (9.0 ms process, 111 draws), so the
+hand-off works but the reveal is not frame-clean. The route still reaches the
+payoff in **88.4 s**, **14 interactions**, **9.5/min**, **0 teleports / 0 forced
+control**; spawn and hand-off assertions pass. The full suite is **48/48 PASS, exit 0** in one uninterrupted
+run. The packaged smoke exits 0 at **87.6 fps mean / p95 12.96 ms**, max 139.43 ms, 908 mean draws. The packaged first-five route has **46/46 content checks, 0
 failures, 0 soft locks**, but **`performance_pass=False` / `beat_gate_pass=False`**:
-two repeatable **`golden_bud`** frames measured **132.16 ms at 16.629 s** and
-**131.01 ms at 16.260 s** (136.9 fps mean, p95 11.84 ms).
+two repeatable **`golden_bud`** frames measured **142.82 ms at 16.250 s** and
+**133.33 ms at 16.621 s** (135.5 fps mean, p95 11.11 ms).
 
 ### Known issue in 11.20
 
-The repeatable cold-start `golden_bud` stall remains at the same beat. It was
-not moved or hidden: 11.19 measured **142.71 / 133.33 ms** on adjacent frames;
+The repeatable cold-start `golden_bud` stall remains at the same beat, and the
+new cold payoff probe found a second one-off-at-the-check but repeatable
+render stall: **728.0 ms at the lit payoff** (9.0 ms process, 111 draws). It is
+renderer-side and not fixed by prewarming the lit materials or the payoff ring;
+that prewarm was removed rather than left as dead code, and the harness now
+fails on it. The golden-bud stall was not moved or hidden: 11.19 measured **142.71 / 133.33 ms** on adjacent frames;
 voice warm, script timing and high-pitch warm experiments did not remove it
-(**147.7 / 0–1 ms / 136.42 ms**), and a cold run still hit **139.34 ms** while
+(**147.7 / 0–1 ms / 135.52 ms**), and a cold run still hit **139.34 ms** while
 warm-cache runs were 13.77–15.83 ms. The evidence points at cold first-view
 renderer work on the Star Tree rather than prop allocation; a proper fix is an
 engine-level change. The packaged gate now refuses the repeatable pair rather
@@ -118,7 +125,7 @@ control**. The full suite is **48/48 PASS, exit 0** in one uninterrupted run.
 The packaged smoke exits 0 at 73.8 fps mean / p95 13.89 ms; the packaged
 first-five route is **46/46** with `performance_pass=True`.
 
-### What you'll notice in this build
+### What you will notice in this build
 
 - **Something worth reaching:** the lantern and its shaft are visible at spawn
   and at both thirds of the opening walk, and they never stop being the thing

@@ -20,6 +20,12 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "../../..")).Path
 $exePath = if ([System.IO.Path]::IsPathRooted($Exe)) { $Exe } else { Join-Path $root $Exe }
 if (-not (Test-Path $exePath)) { throw "Missing executable: $exePath" }
+$keep = Join-Path $root "build/qa/windows"
+$keepName = "first-five-$Resolution.json"
+$summaryPath = Join-Path $keep "first-five-$Resolution.txt"
+# A report or summary left by an earlier run must never survive into this one,
+# especially when this run fails and the conventional summary would look green.
+if (Test-Path $summaryPath) { Remove-Item $summaryPath -Force }
 
 $dataRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("starlight-first-five-" + [System.Guid]::NewGuid().ToString("N").Substring(0, 8))
 New-Item -ItemType Directory -Force $dataRoot | Out-Null
@@ -41,11 +47,15 @@ if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
     throw "The packaged first-five route did not finish within $TimeoutSeconds s"
 }
 Write-Output "exit code: $($process.ExitCode)"
-if ($process.ExitCode -ne 0) {
-    throw "The packaged route process exited with code $($process.ExitCode); the report is not a pass."
-}
-
 $reportPath = Join-Path $dataRoot "first_five.json"
+if (Test-Path $reportPath) {
+    New-Item -ItemType Directory -Force $keep | Out-Null
+    Copy-Item $reportPath (Join-Path $keep $keepName) -Force
+}
+if ($process.ExitCode -ne 0) {
+    if (Test-Path $summaryPath) { Remove-Item $summaryPath -Force }
+    throw "The packaged route process exited with code $($process.ExitCode); the failing report was kept at $(Join-Path $keep $keepName)."
+}
 if (-not (Test-Path $reportPath)) {
     throw "No first-five report at $reportPath (exit $($process.ExitCode)). The build may have failed to boot."
 }
