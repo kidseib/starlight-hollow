@@ -15,7 +15,7 @@ Release notes for every build are generated from this file by
 ## Unreleased
 
 - **The Meadow's path now answers you.** Dim gold embers float over the worn stones; run over one and it wakes with a rising note, and lighting the whole line makes the beacon flare and send a ring up its post. The line dims by itself after ten seconds, so you can run it again. The path also bends around the pond now instead of running into the water. Chapter 1 and chapter 2 are unchanged.
-- **The arch now ends the run on a want.** Finish the worn line and the beacon sends a gold hoop of light through the gate; it settles upright on the Grove side with a lamp on the grass and a low three-note call, visible from where you stand. Walk in and it is the island the arch was for. No prompt, no card, no new key. Chapter 1 and chapter 2 are unchanged.
+- **The arch now ends the run on a want, and the Grove answers it.** Finish the worn line and the beacon sends a gold hoop of light through the gate; it settles upright on the Grove side with a lamp on the grass and a low three-note call, visible from where you stand. Walk through the arch and the same hoop is waiting where you land; walk to it and it swells and chimes. No prompt, no card, no new key. Chapter 1 and chapter 2 are unchanged.
 
 - **The Meadow now tells you where to go.** A tall brass beacon with a breathing amber light stands on the Grove arch and is visible from the spawn gate, a worn path of flat stones runs from the gate straight to it, and the view opens up at a late crest on the walk. The path reads from a child's eye height; you can see the light the whole way. Chapter 1's route and chapter 2's beat are unchanged.
 
