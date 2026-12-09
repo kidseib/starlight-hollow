@@ -1,16 +1,14 @@
 class_name LedgeShelf
 extends Node3D
 
-## A stone shelf with one flat top, 2.1 m above the ground and one reachable
-## lip. The top is above a jump's feet height, so the child cannot stand on it
-## by jumping: they must jump into the lip and pull up. The grab is the only
-## way onto it; the sides are straight, so there is no ramp to walk.
-
-const LIP := 0.16
+## A stone shelf with one flat top 2.9 m over the ground and one reachable lip.
+## The top is above a jump's feet height plus the floor snap, so the child
+## cannot stand on it by jumping: they must run at the lip and pull up. The
+## grab is the only way onto it; the sides are straight, so there is no ramp
+## to walk.
 
 var top := 0.0
 var face := Vector3(0, 0, 1)
-var grab_reach := 1.05
 var stand := Vector3.ZERO
 
 
@@ -97,6 +95,3 @@ func hang_point() -> Vector3:
 func top_point() -> Vector3:
 	return stand
 
-
-func height_above_ground() -> float:
-	return top - position.y

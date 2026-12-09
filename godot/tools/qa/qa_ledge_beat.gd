@@ -2,8 +2,8 @@ extends "res://tools/qa/qa_base.gd"
 
 ## The Falls ledge beat, walked in and proved twice with the same real jump.
 ##
-## The shelf is a sheer stone stack: top 3.17 m over the ground, the jump's feet
-## peak at 2.31 m and the floor snap reaches 0.35 m. No jump and no ground walk
+## The shelf is a sheer stone stack: top 3.19 m over the ground, the jump's feet
+## peak at 2.11 m and the floor snap reaches 0.35 m. No jump and no ground walk
 ## puts the child on top. The child walks from the Falls landing along the worn
 ## stones with forward and turn input only. Phase 1 disables the grab
 ## (`STARLIGHT_QA_NO_LEDGE=1`): the jump comes back down and the stone stays
@@ -55,7 +55,7 @@ func _scenario() -> void:
 		if absf(game.island._ground_at(SEAT.x + d.x, SEAT.z + d.z) - seat_y) < 0.6:
 			flats += 1
 	_check(flats == 3, "The ground round the shelf is flat and no bank reaches the top")
-	print("LEDGE top=%.2f base=%.2f jump_reach=%.2f" % [top, seat_y, seat_y + 2.31])
+	print("LEDGE top=%.2f base=%.2f" % [top, seat_y])
 
 	# Phase 1: the verb off. A real jump, the same one as phase 2.
 	OS.set_environment("STARLIGHT_QA_NO_LEDGE", "1")

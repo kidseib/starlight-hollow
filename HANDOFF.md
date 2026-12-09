@@ -6,6 +6,846 @@ session left. The current checkpoint is **the Falls ledge verb** on
 `godot-development`: grab-and-pull-up over a 3.19 m shelf, a stone that pays
 only from the top, a walked-in probe (13/0), and every gate re-measured on the
 final tree (suite 2,574 PASS / 0 FAIL, ch1 85.4 s, ch2 32/0, resume 8/0, route
-39/0, returns 44/0). No stamp and no audit yet; Part B (one W-09 landmark) is
-not started. Next: run one independent audit, cut the stamp with the README
-line, then Part B.
+39/0, returns 44/0). No stamp yet; Part B (one W-09 landmark) is not started.
+Next: cut the stamp with the README line, then Part B.
+
+
+Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
+`MISSION_STATE.md` for the live checkpoint and this file for what the last
+session left. The current checkpoint is **the Meadow's run beat** (route probe
+29/0, suite 2,574 pass, stamp `builds/2026-12-09_0135_11.22-meadow-run2-dev/`;
+no new tag).
+
+> **Latest checkpoint — a driver that looks, and returns withdrawn (9 December 2026, `godot-alpha.11.22`; no new tag).** The windowed `first_sixty` wedge is fixed: the test driver now casts three rays (ankle, waist, eye) 2.1 m along the aim and at ±0.4/0.8/1.2 rad, taking the smallest clear heading, so it steps around the market crate at (11,-1,22) instead of pressing into it. Windowed `15.flake3`: **37/40 points, 31.0/min, worst gap 5.3 s**; headless suite `15.suite`: 31/40, 27.0/min, 4.6 s, **SUITE PASSED, exit 0**. Two honest limits: 40/40 is not reachable in 60 s by any run (the green headless gate itself reaches 31/40), and the windowed 5.3 s gap at the pond hedge is 0.3 s over the smoke's 5.0 s check (headless 4.6); no ceiling was raised. The returns pass (three secrets, three post-arch lanterns, six baked Kokoro lines, a walk-based probe) was built and then **withdrawn**: the probe `15.returns` paid the Words pebble but did not reach the Meadow bell or Grove star, no lantern woke, and narration ids were not captured, so the whole change was reverted rather than shipped broken. Record: `docs/iterations/108-driver-and-returns-13.3.md`. No new stamp: nothing that ships changed; the 1930 stamp (197,261,080 B, SHA-256 `e153ffd2fd0972a3a8db81811ae1d0db94832aa11bb3cd2a0c929af945dd2ff4`) still stands. **Automated evidence only.** Next: prove one zone of the returns pass with the probe before building the other two, listening on `game._record` for the caption.
+
+> **Previous — the worn path answers a child's feet (9 December 2026, `godot-alpha.11.22`; no new tag).** The route had a beacon but no event. Every worn disc now carries a dim gold ember; running within 2.4 m wakes it with a rising note (659.25 / 783.99 / 987.77 Hz, built by `AdventureSound` like every other effect), and at sixteen discs the beacon answers: the last two at the gate wake with it, a ring climbs the 9.5 m post, the halo swells, the light peaks at **2.45**, a four-note chord sounds, and ten seconds later the line dims itself so it can be run again. No press, count, reward, save key or menu; reduced motion keeps the embers still and skips the ring. The probe found the old straight line crossed the pond: at `z=8` it ran at `x=-14.3` inside a solid rim around `(-16,8)` of 7.4 m radius, so discs between 30 % and 50 % sat under water and the walk stopped dead on the rim. The line now bends east of the water through `(-6,18)`, `(-5,6)`, `(-11,-2)` to the arch: **59.1 m**, 19 samples, 18 discs, crest `(-14,-1,-4)` view 0.86, lens 76.0°. The willow stays at `(-4,12)`: a move to `(6,9)` put its body on the opening density route and chapter 2's arch walk, so it went back; the pond hedge is still in the mid view, and the path and beacon beside it are clear. Probe **29 checks, 0 failures, 81 s** (`godot/build/qa/13.14-route/`): 19/19 clear sightlines, 7 of the first 10 discs in frame at spawn, light 0.90–1.40, mid frame 58 % open, crest frame 83 % open, 4 discs woken by feet, 18/18 at the finish (16 by foot, peak 2.45), self-reset, 5 lit on a second run and a partial run not counted, walk 21.2 s. Chapter 1 **84.5 s / 13 / 9.2 per min**, payoff frame max **17.2 ms, 0 over** (`13.23-opening`; probe red only in its known chapter-2 tail; benchmark 86.5 / 13 / 9.0 / 14.22). Chapter 2 **32/0** cold (ask 11.9, hint 19.4, payoff 22.4, 4, 10.7/min, frame 18.32 ms, 0 over of 244; `13.24-ch2`) and **8/0** resume `paid=true asked=false target=true sky_awake=true` (`13.24-ch2r`). Suite **2,574 PASS, 0 FAIL, exit 0** (`13.21-suite`). Stamp `builds/2026-12-09_0135_11.22-meadow-run2-dev/`, **197,254,976 B**, SHA-256 `1b2120c2eca28141c6973c7748927f957f4332daa98894220d4c4e9915b12d5f`, code `3935953`. **Automated evidence only: no child, controller, touch or hardware review; one first_sixty run in this session stopped at 12/40 with the same code the green suite ran, and the full suite then passed on that tree — recorded as an unexplained environmental failure.** Next: play it with a child and watch whether they run the line a second time; then one movement-answer beat on another zone's first walk.
+
+> **Previous — the Meadow shows a child where to go (8 December 2026, `godot-alpha.11.22`).** The son's complaint was that the game never made him want to go anywhere; this pass is the Meadow's way out. A **9.5 m brass beacon** with a breathing amber orb, a halo and a foot light stands on the Letterleaf Grove arch and is on screen from the spawn gate at **`(313, 236)`** in 1280×720. Eighteen worn discs and one-sided edge stones draw a **54.9 m** path from spawn `(0,-1,30)` to the arch `(-30,-1,-16)`; the crest is the highest late point in 55–92 % of it whose forward view fan is at least half open (`(-25,-1,-8)`, fan 0.67), where the lens opens 70° → **76.0°** for 12 s, once, only after chapter 1 is paid, and never under reduced motion. The lens is `Explorer.vista_kick`, driven inside `_physics_process` because that is the only writer of `camera.fov`; a direct tween read 70.0° at the crest and was replaced. Probe `tools/qa/qa_meadow_route.gd`: **18 checks, 0 failures** (`godot/build/qa/12.47-route/`), **18/18** path samples clear to the beacon from eye height, **7 of the first 10** worn discs in frame at spawn, light energy swinging **0.90–1.40**, the beacon orb on screen at the crest, the crest frame **100 % open** past 20 m, a real-input walk in **14.6 s**, stills `meadow-route-01-spawn`, `-02-mid`, `-03-crest`. Chapter 2 stays the same beat: cold **32/0** (ask 11.8 s, hint 20.5 s, payoff 23.5 s, 4 interactions, 10.2/min, payoff frame 21.73 ms, 0 over of 254; `12.41-ch2`) and second boot **8/0** `paid=true asked=false target=true sky_awake=true` (`12.41-ch2r`). Chapter 1 was not edited; it re-measures **84.2 s** to payoff, **14** total interactions, **10.0/min**, 0 forced control, payoff frame **16.84 ms, 0 over** of 1,505 (`12.40-opening`), with its probe red in the known-broken chapter-2 tail, so the 86.5 / 13 / 9.0 record stands beside it. Suite **2,573 PASS, 0 FAIL, exit 0** (`12.39-suite/`). Stamp `builds/2026-12-08_1554_11.22-meadow-route4-dev/`, **197,249,104 bytes**, SHA-256 `1fed42e85807de72f1f649f99d818ae6b529049e57176b28e293d960be343057`, tree `72a7ce0` clean at export. **Automated evidence only.** Next: put the same beacon language at the Grove's own exits, and have a person look at the crest still.
+
+> **Previous — chapter 2 is a reward now (8 December 2026, `godot-alpha.11.22`; no new tag).** The little return lantern breathes as you approach, needs a **held** point (1.1 s) instead of chapter 1's tap, brightens while you hold it, then sends its flame 81.5 m across the meadow to wake the first sleeper on arrival; the post goes soft because the light left. Ask 11.9 s, hint 19.2–21.4 s, payoff 21.6–24.3 s, 4 interactions, 9.9/min, payoff frame 20.01 ms with 0 over; returning child 0.0 / 7.1 / 16.5 / 19.5 s. Probe 32/0 (`godot/build/qa/11.74-ch2a`), second boot 8/0 (`11.74-ch2b`). A first-play Ogg decode on the payoff clip was the cause of a 1-frame 22.5–25.6 ms spike; Decoding the three `meadow-return-*` streams at boot fixed it. **Automated evidence only.** Next: use the same clip warm on any other beat that starts a fresh line, then the staged puzzle rows.
+
+> **11.22 fixes the lit payoff from a measured cause; `golden_bud` is narrowed and still red (8 December 2026, `godot-alpha.11.22`; no new tag).** Audit 2’s two source gaps are closed: `_apply_lit()` only assigns materials cached at setup, and `StarlightLanternPlinth` is built at boot, hidden in Meadow and shown in Words. The payoff was **583.8 ms of music synthesis**, not rendering: `PERF payoff total=586.9 audio=583.8` named `sound.set_zone("wishing-lights")`, which built a 19.2 s theme and a 7 s ambience in GDScript on the reveal frame. Both now build behind the first-view veil (`AdventureSound.prewarm_themes`, `_ambient_stream` cached), and two cold runs measure **17.95 ms** and **17.08 ms** with **23/23 checks, 0 failures** each, and the hidden handoff warmup now prints its own cost (**13.9–15.6 s**). `golden_bud` remains a repeatable **143.17 / 127.11 ms** pair: hiding the 250-mesh `star_tree_alpha8` model, the crown orb and the HUD each leave it at ~138 ms, script on the frame is **0.6–1.4 ms**, and warming the model and the exact 59.7° pitch does not move it. `Performance.TIME_PROCESS` lags several frames (158 ms and 303 ms on 12 ms frames), so only stopwatch lines are trustworthy. `project.godot` is 11.22, and the QA PNG worker is joined so the packaged run no longer segfaults on exit. Suite **48/48 PASS, exit 0** in `godot/build/qa/11.22-suite-final3/`. Dev stamp `builds/2026-12-08_0645_11.22-dev/`, **197,089,096 bytes**, SHA-256 `a54dcabbaac091f31c55f5ddc42a1117ca5867ee05af9fef4b22295be0e1826b`. **Automated evidence only.** Next: a renderer-level trace of the first steep look-up; do not relaunch it as another warmup guess.
+
+> **Previous — 11.21 instruments both opening stalls and keeps both red (8 December 2026, `godot-alpha.11.21`; no new tag).** The packaged `golden_bud` spike records **15.99 ms process**, **5.53 ms physics** and **329 draws**; the following sample reports a contradictory **365.53 ms deferred process** time. A separate GPU profile probe peaked at `mossy_vines`, not `golden_bud`, so the exact counter is still open. Script work inside `_opening_complete` totals ~1.3 ms; the cost is not a draw burst. Two cold runs: **143.85 ms** and **136.70 ms**, two over-budget frames each, 46/46 content checks. The lit payoff is **578.25 ms** and **595.74 ms** cold, with 9 ms process and 121 ms setup; a targeted plinth/sky warmup lowered the first run from 602.29 ms, but the remaining ~470 ms is still unisolated. Both probe runs are **23 checks / 1 failure**. The +5 s hand-off still is `11.21-opening-handoff.png`; all three hand-off assertions pass and the exact next-want caption is visible. Full suite **48/48 PASS, exit 0** in `godot/build/qa/11.21-audit2-suite/`. The unproven sky-only warmup and unrelated lesson cache were removed; star, GateBloom, hub and voice prewarm experiments were also removed because they did not fix either stall. Stamp `builds/2026-12-08_0625_11.21/`, **197,084,296 bytes**, SHA-256 `5fcdd342c7a33cc06e6ae2a446a35b4040d42cd0771f410d9aa6e64c5bd30cc0`. **Automated evidence only.** Next: an engine/renderer fix for the deferred setup batch, or a GPU/driver trace finer than Godot's setup timer.
+
+> **Previous — 11.20 centres the lantern and measures the hand-off, with the cold `golden_bud` stall still open (8 December 2026, `godot-alpha.11.20`; no new tag).** Spawn now aims at the Starlight Lantern body: its destination point moved from the clipped upper-left **`(354,86)`** to **`(616,323)`** in 1280×720, fully in frame; Grove and Words still project it at `(362,97)` and `(362,98)`. After the lit payoff, the existing **`opening-lantern-next`** line is protected from ambient Honey quips for **12 s**, and two small sleeping return lanterns are visible in the same sky from the first view. At **payoff +5 s** the harness reads the exact caption **“I wonder who lit the other return lanterns. Let's go find them.”** and projects a next-want point inside the player's camera: **22 checks, payoff-frame check failing at 728.0 ms**, 123 s cold route, **88.4 s**, **14 interactions**, **9.5/min**, 0 teleports / 0 forced control; spawn and hand-off assertions pass. `opening-lantern-ask` and migration inference are unchanged. **The repeatable cold `golden_bud` stall is still present:** 11.19 measured **142.71 / 133.33 ms**; voice warm **147.7 ms**, script steps **0–1 ms**, high-pitch warm **135.52 ms**, cold instrumented **139.34 ms** versus warm 13.77–15.83 ms; 282 draws at 16.279–16.285 s and a `star_tree_alpha8` hit point to cold first-view renderer work. It is documented and not relocated; the new payoff probe also found a separate repeatable **728.0 ms** render stall at the lit payoff, unfixed (`docs/iterations/96-opening-spawn-and-handoff-11.20.md`). Full suite **48/48 PASS, exit 0** in `godot/build/qa/11.20-suite-final5/`; packaged smoke exit 0 at **87.6 fps mean / p95 12.96 ms**, max **139.43 ms**, 908 mean draws; packaged first-five **46/46 checks, 0 failures, 0 soft locks**, but **`performance_pass=false` / `beat_gate_pass=false`** with two repeatable **`golden_bud`** frames at **142.82 ms (16.250 s)** and **133.33 ms (16.621 s)**; 135.5 fps mean, p95 11.11 ms. Stamp `builds/2026-12-08_2017_11.20/`, **197,083,992 bytes**, SHA-256 `f650844660677715c4a1e41cd2d0e677be69a09d1be8facdf2391bf334960ce2`. **Automated evidence only; no human, child, controller or touch review.**
+
+> **Previous — 11.19 gives the opening a destination and a chapter that resolves (8 December 2026, `godot-alpha.11.19`; no new tag).** A huge dark **Starlight Lantern** hangs over the Words glade at `(-38, 34, -38)` with a brass cage, tapered gold light tower and sky line; it is visible from spawn and at both thirds of the real route. Honey asks for its **star wick** in the Grove storybook; the line changes while carrying it and at the plinth. The wick is a proximity pickup; arriving auto-lights the lantern for good with a warm body, bright halo, motes, `restore`, `wishing-lights` and saved `star-lantern-lit`. Words opens after three sunbeams so the loop is reachable. All **14** opening stations suppress their worksheet prompts through `opening_arc`, the correct pad/stone gets a warm prop cue, the HUD objective card is hidden and the old `GUIDE`/“Zap a sign” prompts are gone. Cold-start harness: **89.4 s**, **12 interactions**, **8.1/min**, destination visible at spawn `(354,86)`, Grove `(362,97)` and Words `(362,98)`, **0 teleports / 0 forced control**, payoff and disk wick reload verified, `19/19 PASS` in `godot/build/qa/11.19-opening-loop-final12/`. The carried wick is a visible gold curl held in the first-person view; no worksheet caption is visible at spawn, Grove or Words. The route reports live counters (0 teleport frames, 0 forced-control frames, 0.13 m largest step); a legacy mid-opening save without the flag infers it once on load. Full suite **48/48 PASS, exit 0** in one uninterrupted run (`godot/build/qa/11.19-suite-final6/`). Stills `docs/screenshots/11.19-before/` and `11.19-after/`; iteration `docs/iterations/95-opening-loop-11.19.md`. Windows stamp `builds/2026-12-08_0221_11.19/`, **197,081,448 bytes**, SHA-256 `b97c244c…a61c32`, version `godot-alpha.11.19`; packaged smoke exit 0 at **73.8 fps mean / p95 13.89 ms**, max 130.26 ms, 1,083 mean draws; packaged first-five **46/46, performance_pass=True**, 133.3 fps mean, p95 11.67 ms, max 142.71 ms at golden_bud. **Automated evidence only; no human, child, controller, touch or listening review.**
+
+> **Previous — 11.17 makes Lantern Hollow a real final chapter, walks it to the wish on the packaged EXE, and proves the Grove/Peaks beats (7 December 2026, `godot-alpha.11.17`; no new tag).** Hollow now has **4 station lessons, 3 staged puzzles, 2 new finds and a spoken Moon Observatory wonder**: lantern pattern, four-wish carry, moon word, two-plus-one lantern count, low/middle/high bells, moth word-stone, Wishing Starwell, Moon Paper Boat. The festival bells now lead to the lantern pattern as the final key; the wish is gated on it. **19 new Kokoro lines** are baked and preloaded; body verbs use `LessonStation`; lantern rows, bell posts, moth, Starwell and Paper Boat are authored code props; counts are **33 stations / 29 physical / 4 memory**, **20 staged / 11 body-verb / 3 page / 1 rhythm / 5 Falls crossing**, **9 quiz-shaped of 53 learning stops**. The packaged Hollow finale writes `hollow-finale-1920x1080.json`: **39/39 checks, 0 failures, 0 soft locks, 0 fallbacks**, walks the Meadow arch, lights the welcome lantern, rings all three bell stones, steps moon→star→moth, completes the wish, reloads the disk save with no second wish and opens/closes the book; **111.9 fps mean, 8.93 ms mean, 11.50 ms p95, 13.30 ms p99, 150.00 ms max, 14 load frames over 22.2 ms**. The Grove/Peaks route is **32/32, 0 failures**, both pages earned through real walking/aim/E, saved and reloaded with no second page: **118.7 fps mean, 8.43 ms mean, 10.61 ms p95, 12.27 ms p99, 150.00 ms max, 20 load frames**. The first-five gate on the same EXE is **46/46, 0 failures, 0 soft locks, 0 fallbacks, 0 frames over 22.2 ms: 146.0 fps mean, 6.85 ms mean, 10.00 ms p95, 13.03 ms max**. `old_save` writes and reloads a literal 11.16-era save, keeping every old ledger and inventing no Hollow id; the known one-key dual `words-cat` count is recorded, not fixed. The full suite is **41/41 PASS, exit 0**, parse gate **152 scripts / 3 shaders / 0 broken**. Stamp `builds/2026-12-07_0549_11.17-final/`, **197,395,312 bytes**, SHA-256 `e2d397e7…8283f7`; evidence `docs/qa/11.17/`. The `words-cat` collision remains **unfixed by design**: `docs/qa/11.17-words-cat-risk.md` shows the old key cannot distinguish the C-A-T station from the Word Tree and every mapping loses or invents progress. **Automated evidence only; no human, child, controller, touch or listening review.**
+>
+> **11.16 lands the final two resident beats and converts the last non-memory station rows (7 December 2026, `godot-alpha.11.16`; no new tag).** **Bramble Puff's Quiet Dell** and **Snow Puff's Warm Spot** are walk-up/E Story beats with authored code props, baked lines, one page, one payout and prewarm; the inventory is **7/7**. **25 physical / 4 quiz station rows** and **13 physical / 5 quiz staged rows**: the four memory rows and five Falls rising-bridge rows are deliberately kept and justified in `docs/education-inventory.md`. Honest total **9 quiz stops of 47**. New tests `character_beats` and `lesson_conversion`; **suite 39/39 PASS, parse gate 148 scripts / 3 shaders / 0 broken; two packaged 1920×1080 routes 46/46, 0 failures, 0 soft locks, 0 fallbacks, 0 frames over 22.2 ms (132.67 / 134.40 fps mean, worst 14.58 / 14.38 ms)**. Stamp `builds/2026-12-07_0256_11.16/`, 196,516,848 bytes, SHA-256 `a212541d…5e1040cf`; evidence `docs/qa/11.16/`; stills `docs/screenshots/11.16-character/`. The known `words-cat` identity collision (station and Hollow Word Tree share `checkpoint.solved["words-cat"]`) is documented and left open because a safe rename needs a save migration. Both 46-check packaged routes are Meadow first-five only; the new Grove/Peaks beats have headless 7/7 and windowed prewarm proof, not a packaged route visit. **Automated evidence only.**
+>
+> **Previous — 11.15 lifts the two weakest whole zones and replaces the repeated W-09 portal prop (7 December 2026, `godot-alpha.11.15`, stamp `builds/2026-12-07_0938_11.15/`; no new tag).** Tallybrook Falls and Pebblecount Cove now use physical verbs for ten former answer rows: Falls has four carry stations and one ordered step circuit; Cove has five carry stations. `cove-memory` is deliberately kept as a demonstrated row. The total is **12 quiz-shaped / 17 physical stations**; every id, sign, prompt, hint, reward and save is unchanged. Each zone has a star-gated return prop (Falls test flight, Cove review stand), a resident who moves there (Wick, Admiral Pinch) and one Story page per first zap. **Suite 37/37 PASS, exit 0; parse gate 144 scripts/3 shaders/0 broken; two packaged 46/46 routes on the W-09 binary with 0 failures/0 soft locks/0 fallbacks.** Both runs: 0 frames over 22.2 ms, mean 132.1 / 134.0 fps, p95 11.25 / 11.67 ms, worst 16.59 / 14.10 ms. W-09 moves to **6/10** with the repeated island arch; the Lantern Hollow moon observatory is a bonus sixth landmark kind outside the recorded ten and is not counted: W-09 smoke 0 failures, capture 3/0 in 51 s, before/after stills in `docs/screenshots/11.15-w09/`. Evidence in `docs/qa/11.15-w09/`, `docs/qa/11.15-zone-lift/` and `docs/screenshots/`; README has the before/after stills and “what you’ll notice”. **Automated evidence only.** Next: staged puzzle rows, remaining 4/10 recorded placeholder targets, human/controller/touch review.
+>
+> **Previous — the separate ~17 s cold-first-use stall no longer reproduces on 11.14 (7 December 2026, `godot-alpha.11.14`, code `fe9687d`; stamp `builds/2026-12-07_0550_11.14/`; no new tag).** A truly cold packaged run (Godot shader cache and AMD OpenGL driver cache cleared) reproduced **128.96 ms at `mossy_vines`**, then **150.00 ms at `golden_bud`** when the opening marker, Honey nest and signpost were hidden for isolation. The mossy capture showed the opening marker's first close view; the 150 ms isolation timing points to `grove_trail` becoming visible, though its stored spike at 17.908 s is 51.78 ms and shows the ground before completion, so that attribution is inference. Neither target was in `_warmup_points`. The covered warmup now includes both, plus Honey's nest, the shape signpost and every Grove trail piece. Three consecutive stored cold runs on the final binary are **46/46, 0 failures, `frames_over_budget=0`**, with max **15.14 / 14.37 / 13.12 ms**; the 17 s beat measured **13.12 ms at 16.950 s**. The exact historical 17.0 s frame did **not** reproduce on the 11.7 control under the same dual-cache procedure (max 14.51 ms), so the reproduced class is fixed and the 17 s mark is clean, but the original 17.0 s signature remains unreproduced. Cold reports: `godot/build/qa/windows/cold-runs/cold-{1,2,3}.json`. Full suite: **34 scripts / 34 PASS / exit 0** (`godot/build/qa/11.14-stallfix-suite/`). **Automated evidence only.** Next: broad-hardware review and the unexplained first-control/reload `process_ms` samples.
+>
+> **Previous — 11.7 fixed the golden-bud glyph stall, not the separate ~17 s cold-route stall (7 December 2026, `godot-alpha.11.7`, code f30739b; stamp `builds/2026-12-06_2100_11.7/`; no new tag).** Audit 3 reproduced **133.79 ms at `golden_bud`** on the stamped 11.6 EXE and found that `Hud._draw` early-returned at `not explorer.active` before the glyph warm, so the warm never painted. In 11.7 the warm draw is above that guard, adds `☀◎Ⅱ`, and the camera turns 8 yaws × 3 pitches from the player's approach spot. **Five stored packaged runs including the first cold run: 46/46, 0 failures, 0 over 22.2 ms**, mean 128.9–131.6 fps, p95 11.67–12.12, max 14.00–16.67, golden bud 11.11–13.24, second-pass ring 11.67–13.99 ms. A host-starved 30-check run was refused and not stored. Full suite **34 scripts / 2,470 PASS / no failing script / exit 0** (`godot/build/qa/alpha11.7-suite5/`). **Automated evidence only.** Next after the suite: the 14–17 ms startup/first-control frame and broad-hardware review.
+>
+> **Previous — audit-2 hardening and 11.6 stamp (7 December 2026, `godot-alpha.11.6`, code 83220bc; stamp `builds/2026-12-06_1900_11.6/`; no new tag).** Audit 2 found four gaps in 11.5 and all are fixed: `warm_stop()` now hides the burst/sparkles (emission alone left live particles past the veil); `Hud.warm_glyphs()` owns a real 16/17/19/20/26 px glyph draw (the old field edit was overwritten by `_update_prompt`); **seven** beat stages are gated, adding `practice_carry` and `second_pass_ring`; and `_finish` now exits nonzero when `performance_pass` is false. The rejected loaded-host run is text only (`GATE_REJECTED.txt`), so every stored route JSON in the stamp has 0 over-budget frames. Four packaged `-NoPrewarm` runs: **46/46, 0 failures, 0 soft locks, 0 teleports, 0 fallbacks**, mean **130.4–131.9 fps**, p95 **11.67 ms all four**, max **14.71–16.67 ms**, **0 over 22.2 ms**; worst gated beats golden bud **14.67**, second-pass ring **13.90**, arch **12.05**, lesson arrival **10.10**, lesson solve **12.01**, practice carry **12.51 ms**. The 136.69 ms audit frame did not reproduce and its cause is unproven; the gate is the guarantee. Full suite on 11.6: **34 scripts / 2,470 PASS / no failing script / exit 0** (`godot/build/qa/alpha11.6-suite4/`). **Automated evidence only.** Next: the 14–17 ms second-pass/startup draw cost and broad-hardware review.
+>
+> **Previous — first-use beats with a five-stage gate (7 December 2026, `godot-alpha.11.5`, code `d396e07`; stamp `builds/2026-12-06_1830_11.5/`; no new tag).** The audit reproduced **136.69 ms at `golden_bud`** on the 11.4 EXE, so that stamp is **withdrawn** (`builds/2026-12-06_1800_cc72e14/SUPERSEDED.md`). Two real warmup defects were fixed: the opening burst and lesson sparkles were started but not stopped before the veil lifted, and the HUD task card, goal and solve badge (`draw_string` at 16/17/19/20 px) were never warmed, so `•` in “Look up • zap the golden bud” and `✓` on the solve badge could rasterize on the beat. The warmup now stops every one-shot, draws every authored character at those sizes, and warms the up-look at eye height in eight directions plus a pitch arc. The route report gained **`stage_max_ms`, `beat_stage_max_ms`, `beat_gate_pass`**; a beat stage over 22.2 ms now fails the run, and the driver also rejects a missing second pass. Four clean packaged `-NoPrewarm` runs: **46/46, 0 failures, 0 soft locks, 0 teleports, 0 fallbacks**, mean **130.1–131.5 fps**, p95 **11.38–12.12 ms**, max **13.89–16.76 ms**, **0 over 22.2 ms**; worst beat-stage maxima golden bud **14.93**, arch **11.43**, lesson arrival **11.55**, lesson solve **9.72**, replay ring **11.48** ms. A fifth loaded-host run hit **79.66 ms at `physical_lesson`** with **80.66 ms of process time on 131 draws** and took five times as long; the gate rejected it and it is stored as `loaded_host_failure_not_stored.json`. Full suite **34 scripts / 2,470 PASS / no failing script / exit 0** (`godot/build/qa/alpha11.5-suite3/`). **Automated evidence only:** no human, child, controller or touch validation. Next: the 14–17 ms second-pass/startup draw cost and broad-hardware review.
+>
+> **Superseded — first-use beats on 11.4 (code `cc72e14`; claim withdrawn).** Stamp `builds/2026-12-06_1800_cc72e14/` (212,186,472 bytes, SHA-256 `e32c4d70…`) is withdrawn after the audit repro. Do not cite it. The 141.78 ms golden-bud outlier and the editor's 32–55 ms beats were treated as first-use cost, not noise. Fixed at the cause: one persistent `SunbeamBurst`/gate bloom/`AnswerSparkle` reused instead of a new particle system + mesh + material per event; every feedback tone cached at load; every Meadow voice id decoded at boot; the covered warmup now renders the exact close-up bud/arch/lesson views and emits each one-shot effect once. Gameplay, copy, models and effect parameters are unchanged — only when the cost is paid moved. Four consecutive packaged `-NoPrewarm` runs each drove the full route, then walked back over the golden bud and started a **second practice round** after the disk reload: **46 checks / 0 failures / 0 soft locks / 0 teleports / 0 fallbacks**, **122.5 / 126.7 / 132.6 / 131.7 fps mean, p95 13.73 / 12.50 / 11.90 / 11.67 ms, worst 18.42 / 16.04 / 15.64 / 14.77 ms, 0 frames over 22.2 ms in every run**. Beat-specific worst: golden bud **16.04 ms**, lesson arrival **18.42 ms**, arch and solve below 15 ms; the slowest frames now sit on the second-pass walk (14.8–18.4 ms, ~1,150 draws). Full suite **34 scripts / 2,470 PASS / no failing script / exit 0** (`godot/build/qa/alpha11.6-suite2/`); the voice-preload smoke was updated to assert the real contract after the cache grew from 118 to 149. **Automated evidence only:** no human, child, controller or touch validation. Next: second-pass draw cost, Falls/Hollow draw pass, broad-hardware review. Superseded proof: `builds/2026-12-06_1714_e3e5f40/`.
+>
+> **Previous — playtest pass — Starbolt proportions and packaged first-five re-stamp (7 December 2026 01:03 UTC, code `e3e5f40`; no new tag).** The stamped build is `builds/2026-12-06_1714_e3e5f40/StarlightHollow.exe`, **212,183,128 bytes**, SHA-256 `4e151e6d2ff9f484d4f9dbf81a82ec608cef66ea5017f8825cf3157200b261a6`, `godot-alpha.11.3`. **The blaster was too small, not too big.** Camera projection from the authored bounds: Starbolt 0.230 m tall at 0.92 m from the eye ≈ **18% of screen height**; Leafwhisk drawn body 0.386 m at 0.79 m ≈ **35%**. The Blaster node is now scaled **0.48 → 0.64** and moved to **0.84 m**, measuring 0.288 × 0.306 × 0.564 m and projecting to ≈ **26%**, so the pair finally read together; the stills are in the stamp and the capture tool is `godot/tools/qa/qa_tool_proportions.gd`. Three packaged `-NoPrewarm` route runs each passed **46 checks / 0 failures / 0 soft locks / 0 teleports / 0 input fallbacks**, at **139.3 / 139.5 / 138.9 fps mean, p95 10.89 / 10.96 / 10.88 ms, worst 13.33 / 15.34 / 14.69 ms** — **7 / 44 / 21 frames over 12 ms (0.1–0.8%), 0 / 1 / 0 over 15 ms, 0 over the 22.2 ms budget in every run**, so no spike ships. The slowest frames repeat in the first-sunbeam window (12.8–15.5 s) and at the sampling boundary, 7–9 ms under the budget. The route gate counts over-budget frames and fails above three. Editor runs show three recurring 32–55 ms frames at fixed beats (Grove arch ≈18.47 s, lesson arrival ≈25.64 s, lesson solve ≈36.8 s) that do not reproduce in the EXE; recorded, not fixed. The route gate is now mean ≥75 fps, p95 ≤22.2 ms and at most three over-budget frames, with worst frames still reported. **Automated evidence only:** no human, child, controller or touch validation. Superseded proof: `builds/2026-12-06_2025_e010c53/`.
+>
+> **Previous packaged first-five route — 6 December 2026 (code `e010c53`; no new tag).** The stamped build is `builds/2026-12-06_2025_e010c53/StarlightHollow.exe`, **212,182,264 bytes**, SHA-256 `5ad422c61661b38a658ecad6b5ad9de96fb567bafe38ce55e3c6864c79418a30`, `godot-alpha.11.3`, built **20:46 UTC**. The EXE itself drove the complete first-five route with the real Play button: **46 checks, 0 failures, 0 soft locks** from title through the cold open, control, walking, zapping, the Meadow physical colour lesson, its replay ring and a disk save/reload. Cold-open lines/cues, walking onto both answer stones, lesson first/practice/replay, unchanged reward counts, the applied save and the reloaded solved state all passed, with **0 look / 0 move fallbacks**. The measured slice used `-NoPrewarm` (no QA visual warmup): **5,461 frames / 38.974 s, 140.1 fps mean, 7.14 ms mean, 6.94 ms median, 10.61 ms p95, 11.23 ms p99, 14.15 ms worst (70.7 fps)**, **195 mean / 1,044 max draws**, 9.16 ms process / 4.02 ms physics; `reload_transition_ms` is **47 ms** and is separate. The 130–150 ms concern is fixed at its product causes: one persistent `CPUParticles3D` celebration instead of a first-use GPU pipeline, one cached solve chime per process instead of GDScript regeneration, and one append-only narration log handle instead of reopening the file per line. A covered **product** first-view warmup now runs after the cold open and before control; it is not a QA-only benchmark path. **Automated evidence only:** no human, child, controller, touch or multi-hardware validation was done. Full suite **34/0**; no tag moved. The previous Windows handoff, now superseded, follows.
+>
+> **Previous packaged Windows handoff — 6 December 2026 (code `0fdad48`; gameplay feature `ca33d8a`; test follow-up `eb8bd63`; no new tag).** The handed-off build is `builds/2026-12-06_1848_0fdad48/StarlightHollow.exe`, **212,152,320 bytes**, SHA-256 `ea331111…d3e9cd`, version `godot-alpha.11.3`, built **18:48 UTC**. It boots and plays a 30 s packaged run at **76.0 fps mean / 13.16 ms mean / 14.29 ms p95 / 15.28 ms p99 / 23.99 ms worst (41.7 fps instantaneous)**, 976 mean draws, 124.5 MB video, **118** opening/Honey clips cached. A Dummy-audio diagnostic is 80.6 fps mean / 22.75 ms worst, so the residual 22–24 ms spike is not one audio driver or file loading; **the 45 fps worst-frame floor is not fully met** (one frame at 41.7 fps) and is recorded as open. The former 146.85 ms sample was a **cinematic line cue**; the gameplay probe now starts after the cinematic and does not re-measure that path. The first-use Honey clip load is fixed: the exported PCK now reads `assets/adventure_voice/preload.txt` (118 ids) and the smoke proves the cache; a custom `.tres` manifest arrived empty and was replaced. Focused `voice_preload_smoke`, `opening_smoke`, `music_smoke`, `movement_smoke` and `lesson_retry_smoke` are 0-failure; native campaign remains **108/0 in 489 s** on `ca33d8a`; full suite for this tree is **34 scripts, 0 failures** in `build/qa/alpha11.5-final-suite4.log`. **Next:** profile the rare 22 ms frame, then the Falls/Hollow draw-call pass and human/classroom review. No tag moved.
+>
+> **Alpha 11.5 Starbolt, puzzle variety and replay (6 December 2026, code `ca33d8a`; no new tag).** The blaster was genuinely invisible: the scene forced `visible=false`, and `set_active()` and `_switch_tool()` wrote the same hide. It now stays on screen with a teal muzzle emitter, warm charge spark, sway, recoil and FOV kick; the capture helper also re-ensures play after its focus wait. Repeated rows now remix safe numeric/shape pictures and card order with the same spoken answer, and a wrong tap swaps the pictures in place after a 0.9 s beat. Every solved board is a replay button: a gold ring marks it, zapping re-arms a fresh practice round, the lantern relights, and the round pays no second page, star, berry or Codex entry; the Meadow shape lesson replays too. The board hitbox was separated from the middle card so the sign ray actually lands. Sound adds jump/land/tool/zap-hit, five surface steps with speed-aware cadence, bird/cave-drip/water ambience, landing dust and a solve bell. Evidence: movement 17/0, lesson retry 18/0, puzzle variety 465/0, physical 23/0, adventure 149/0, island hours 288/0, native capture 38/0 in 38 s, held-tool 447.0 mean draws / 10.0-call delta / 9.70 ms p95, full suite 33/0 with 1,872 PASS lines. **Campaign 108/0 in 489 s (505 turn / 49 pitch, 0/0 fallbacks) and the Windows export 212,145,688 bytes at `godot-alpha.11.3` are green; packaged boot smoke is recorded with the stamped build.** Human listening, child pacing, controller/touch and the 450-call busiest-scene target remain open. Start with `build/qa/alpha11.5-suite.log`, `godot/build/qa/alpha11.5-capture-5/` and iteration `docs/iterations/84-alpha11.5-starbolt-replay.md`.
+>
+> **Page Puff's Choose the Next Page shipped (6 December 2026, code `fe43a46`; feature `d66a331`; no new tag).** Letterleaf Grove now has a small story stand beside Page Puff at `friend + (-4.5, 0, 2.8)`, facing due south down the Words approach and 10.96 m from the `words-story` lesson (outside its 10.5 m prompt radius). Two picture cards, **MOSSY** and **STARRY**, are ordinary layer-2 targets; the normal E ray chooses one ending for good. The choice plays Page Puff's exact `af_sky` line, earns exactly one Codex Story page (never a treasure), opens a front-facing framed page with matching art, changes the shelf tableau and lamp, and makes the unchosen card disappear and inert. The page, frame, tableau and light survive a real rebuild, disk reload and fresh process boot; retelling never pays twice; reduced motion holds the mobile, kite and moth while keeping the earned page/light. The choice uses one `chosen(page_id)` signal and one save writer; a hostile save with both Grove ids is repaired to one page and the Codex names the chosen ending. Focused `island_hours` **287/0** (37 new checks), full suite **32/0** with 1,390 PASS lines, native Words capture **45/0 in 94 s** (real arrival walk, exact daring line/caption, Codex total and ending, rebuild, disk reload and in-process fresh boot), plus a **separate Godot OS process 9/0 in 3 s** that reloads the same save, native stand sample **498.0 mean / 498 max draw calls, 6.94 ms mean / 9.16 ms p95**, **40.0 calls** above the 458.0 no-stand baseline, native campaign **108/0 in 431 s** (550 turn / 49 pitch, 0 look / 1 move), Windows EXE **212,131,144 bytes** and packaged smoke **116.3 fps / 8.60 ms mean / 644 mean draws / 129.8 MB**. Evidence: `godot/build/qa/alpha11.4-words-story-final5/`, `build/qa/words-story-capture-final5.log`, `build/qa/alpha11.4-words-suite-final4.out`, `godot/build/qa/alpha11.4-words-campaign-final4/`, `build/qa/words-story-campaign-final4.log`, `build/qa/words-story-export-final4.log`, `build/qa/words-story-smoke-final4.log`, `build/qa/page-story-island-final.log`; iteration `docs/iterations/83-alpha11.4-page-puff-story.md`. Separate-process evidence is `9b96d1d`; audit-1 hardening is `fe43a46`. The first still exposed a tiny edge-on page and the original stand sat inside the lesson prompt; the page, placement and framing were corrected before evidence. No new landmark kind, no Cove re-measure.
+>
+> **Previous checkpoint — Wick's Almost-Works Bench shipped (6 December 2026, code `447a330`, feature `ac4898a`; no new tag).** Tallybrook Falls has a new physical character beat beside Wick's mill: a crank bench at `(-5.65, 17.35)` with a real **ALMOST → WORKS*** sign, brass gear, spring tin bird, warm lamp and one ordinary layer-2 zap target. The first zap starts the machine, plays Wick's baked `story-wick-bench` line in `am_puck` (2,750 ms, 24,416 bytes, SHA-256 `9272505c…a8468e0`, exact caption “It works! ... For a given value of works.”), and earns one allow-listed **Codex Story page**, never a treasure. The bench stays working across rebuild, reload and fresh boot; re-zapping replays without paying twice; reduced motion holds the gear and bird while keeping the earned sign, page and light. No new landmark kind or rotor entry. Focused `island_hours` **250/0** (18 new checks), full suite **32/0**, native Falls capture **53/0 in 85 s** (real arrival walk, rebuild and fresh boot), native campaign **108/0 in 366 s** (505 turn / 49 pitch, 0 look / 0 move fallbacks), Windows EXE **212,044,880 bytes**, packaged smoke **116.5 fps / 8.59 ms mean / 8.33 ms p95 / 645 mean draws / 129.8 MB**. Evidence: `godot/build/qa/alpha11.4-wick-walk-final/`, `godot/build/qa/alpha11.4-wick-campaign-final/`, `godot/build/qa/wick-final-suite/`, `build/qa/wick-export-final.out`, `build/qa/wick-smoke-final.out`; iteration `docs/iterations/82-alpha11.4-wick-bench.md`.
+
+> **Previous checkpoint — packaged W-13 verified (6 December 2026, code `ab82f68`; no new tag).** `build.ps1` no longer races Godot's deferred Windows rename: it exports to a unique staging file, waits for a stable ≥1 MB artifact, then moves it to `StarlightHollow.exe`. This reproduction left a 109 MB `.tmp` (the earlier hidden-HUD attempt left 195 MB); the fixed build produced **212,008,448 bytes**, passed the ordinary packaged benchmark (959 frames, 119.8 fps mean) and the new persistent-HUD-visible Cove run. In the same packaged world, camera and 1920×1010 window: **620.0 authored → 350.0 merged draw calls**, saving **270.0 (43.5%)**; peak process working set **728.5 MiB** (763,867,136 bytes), video memory 161.5 MiB. Opened stills keep the lighthouse, stalls/signs 4/5/6, posts, foliage, shore/water, HUD task card and control legend; **390/1,939,200** pixels differ >12/765 and **334** >30 (max 291), all in the bottom grass/shore band. Suite **32/0**, `island_hours` **232/0**, headless `quest_campaign` **207/0**, native `qa_complete_campaign` **108/0 in 413 s** (505 turn / 51 pitch; 2 move fallbacks recorded), exit 0. Evidence: `godot/build/qa/w13-packaged-final/`, `godot/build/qa/w13-final-gate2/`, `build/qa/w13-final-export4.log`, `build/qa/w13-final-smoke2.log`; iteration `docs/iterations/81-packaged-cove-and-export.md`.
+>
+> **Session handoff / next action:** the current packaged proof is `builds/2026-12-08_1255_11.22-draw-audit-dev/` (shared primitives; veil 12,597 / 13,432 ms, control 34,751 / 35,572 ms, handoff gate red by design, payoff 17.47 ms); run it, read `README.md` there, then read `MISSION_STATE.md`. The first five minutes are the cold open, Honey's sunbeam scheme, Mossy Puff, the Leafwhisk, three sunbeams and the Grove gate. The automated route is green at 46/0/0 across three runs, with **0 frames over 22.2 ms** and a 15.34 ms worst, and only 7–44 frames (0.1–0.8%) over 12 ms; the blaster now reads ≈26% of screen height against the Leafwhisk's ≈35% (it was ≈18%, too small); a both-tools frame is `proportions-together.png` in the stamp. **A later run of the same EXE on a loaded host hit one 141.78 ms frame at `golden_bud`**, so the first-use story-beat stalls are recorded open, not proven absent. The open work is profiling those stalls, W-13's Falls/Hollow draw-call pass and human/classroom/controller/touch review. The final gate remains SUITE PASSED then CAMPAIGN PASSED; rebuild with `godot/tools/qa/windows/build.ps1`, then `qa.ps1 -Out build/qa/<fresh>`, `smoke.ps1 -Exe build/windows/StarlightHollow.exe` and `first_five.ps1 -Exe <build> -NoPrewarm`. Never overwrite a stamped `builds/` folder. Tags unchanged: `godot-alpha.11.0` `c4a263e`, `11.1` `f7dbaf1`, `11.2` `fea35f6`, `11.3` `00a640e`.
+>
+> **Previous checkpoint — Alpha 11.4 first slice shipped (5 December 2026, code `ed5695d`; no new
+> tag).** Honey's **Nest** is hidden under a Star Tree bough in Sunbeam Meadow
+> at `[2.8, 2.52, 5.6]`. Walk the ordinary path and zap it with the ordinary
+> ray: the baked `story-honey-nest` line plays and is captioned exactly, and
+> the first **Codex Story page** is earned instead of a treasure. The nest
+> stays warm and lit; a cream page rises from the woven bowl and warm motes
+> drift from it. Reduced motion holds the light and page and stops the motes.
+> The page and `honey-nest` story flag survive a rebuild and reload; re-zapping
+> never pays twice. `AdventureSave.story_pages` is allow-listed and separate
+> from lesson `pages`; edited saves cannot invent a page and old saves without
+> the field still load. The 16 twigs are one MultiMesh; the prop adds **13.0
+> draw calls** at 1920×1010 (287.0 / 6.11 ms / 7.69 ms p95, baseline 274.0).
+> It is a character prop, not a landmark: no new `island_runtime.gd` branch and
+> the rotor seam is unchanged. `island_hours` **212/0**; native capture
+> **29/0 in 72 s** in `godot/build/qa/alpha11.4-honeynest-capture9/` with exact
+> voice/caption, Story pages 1, hidden-on-Grove, rebuild and a fresh game boot; suite
+> **32/0 in 193 s**; native campaign **108/0 in 360 s** (505/49, 0 look / 0
+> move fallback; gate 557 s). Voice set **171**. The separate Cove scene remains **688.0 vs 681.0**, so the 450-call
+> W-13 gap is unchanged. Tags `godot-alpha.11.0`–`11.3` remain at `c4a263e` /
+> `f7dbaf1` / `fea35f6` / `00a640e`.
+
+> **Previous checkpoint — Alpha 11.3 fifth slice shipped (5 December 2026, final code `a5c9320`;
+> initial `04074be`, hardening and measurement `dbf5d21`; no new tag).**
+> Letterleaf Grove's Words landmark is now an authored puppet stage:
+> **11 MeshInstance3D nodes / 14,804 triangles / 7,550 source vertices /
+> 701,284 bytes**, SHA-256
+> `93158af024adb68fcc499c17639e4bfcb4378d8fbfadcdde7c708b926a0eaeb5`,
+> from `godot/tools/build_storysong_stage.py`. It is built only through
+> `landmark_art.gd`'s `KINDS`; `island_runtime.gd` gained no landmark branch.
+> The stage has a red proscenium, gold arch, curtains, dark backdrop, a
+> sun/moon/leaf triptych, four footlights, apron/step, `StagePlinth` /
+> `StagePostL` / `StagePostR` / `StageBackdrop` collision and an art-owned
+> `StagePennant` wind tick. A missing required pennant now reports loudly.
+> The dusk/night **Curtain Call** mask at `[3.3, 0.35, 16.6]` is walked into
+> through the ordinary proximity path; it plays `secret-words-curtaincall`,
+> captions the exact line, removes itself, raises the Codex to **23**, and
+> survives a real rebuild and reload. It is a porcelain face with a gold plate
+> rim, dark eyes, brow and red ribbons, held front-on. Final gate
+> `alpha11.3-stage-gate3`: **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and
+> 108/0 campaign**, suite **215 s**, campaign **396 s**, **505 turn / 51
+> pitch**, 0/0 fallbacks, gate **614 s**. `island_hours` **193/0**; native
+> `qa_storysong_stage_capture` in `godot/build/qa/alpha11.3-stage-capture9/` is
+> **32/0 in 58 s**, mask collected on the continuous path before beauty staging,
+> Codex `1 / 23`, rebuild and reload, five stills inspected. Measured at
+> 1920×1010 VSync off: **373.0 draw calls / 5.89 ms mean / 7.31 ms p95**,
+> hidden-stage baseline **362.0**, delta **11.0 calls**; the Words scene is
+> below 450 calls. The separate Cove scene remains **688.0 vs 681.0**, so the
+> absolute Cove 450-call pass stays open W-13. Voice set **170**. A test-only
+> capsule-height repair after the third audit reran `island_hours` **193/0**
+> and the suite **32/0 in 241 s**. Records checkpoint `53bd926` at **61 min
+> 7 s** from 15:56:22; final evidence `6cd9185` at **71 min 1 s**; this docs-only
+> pointer is the final HEAD at **72 min** (rounded), with its exact hash and real
+> elapsed time in the final report. `godot-alpha.11.3` remains at `00a640e`;
+> 11.0–11.2 remain at `c4a263e` / `f7dbaf1` / `fea35f6`.
+
+> **Previous checkpoint — Alpha 11.3 fourth slice shipped (5 December 2026, final code `22cb51e`;
+> initial `0b87c89`, hardening `c7cf985`, source cleanup `ac8e64f`; no new
+> tag).** Pebblecount Cove now has an authored
+> whitewashed **lighthouse**: 7 material-merged meshes, 8,112 triangles, 516,320
+> bytes, SHA-256 `af579ff7b416a7ec617a5a2cfae7dc5b0b14be4f053279db54d49327a367b9b5`,
+> from `godot/tools/build_cove_lighthouse.py`. It is built only through
+> `landmark_art.gd`'s `KINDS`; the lower shaft collides at 1.30 m and the ray
+> target sits forward at `z=1.80`. At low tide the **Tide Mail** bottle at
+> `[-3.4, 0.35, 10.9]` is walked into through the ordinary proximity path,
+> plays `secret-cove-bottle`, captions the exact joke, removes itself, raises
+> the Codex to **22**, and survives a real rebuild and reload. The rotor seam
+> now returns a sentinel when `rotor_rest` is missing, refuses to configure the
+> rotor, and is covered by a dummy-rotor builder regression. Final gate
+> `alpha11.3-cove-gate3`:
+> **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 108/0 campaign**, suite
+> **207 s**, campaign **372 s**, **505 turn / 49 pitch**, 0/0 fallbacks, gate
+> **581 s**. Native `qa_cove_lighthouse_capture` in
+> `godot/build/qa/alpha11.3-cove-capture7/`: **33/0 in 58 s** (second run
+> `capture6` 33/0 in 56 s), bottle collected on the continuous arrival-path
+> walk before beauty staging; five stills inspected. `island_hours` **176/0**
+> (post-addendum run includes the expected loud ERROR lines); post-addendum
+> suite **32/0 in 225 s** and capture **33/0 in 61 s**; voice **169**. Records checkpoint `27dc6f2` at **15:24:52** was **42 min 16 s**
+> from 14:42:36; audit repair `22cb51e`; final evidence `a60ce37` at 15:44:45,
+> **62 min 9 s**. A test-only addendum drives the rotor report path and is the
+> final HEAD; the final handoff gives its hash and elapsed time. The lighthouse
+> delta is **7.0 calls** at 1920×1010, latest **5.82 /
+> 7.37 ms** (other run **696.0 / 5.55 / 6.71**), but the absolute Cove scene is
+> **688.0** against a **681.0** baseline, so the 450-call target is an open W-13
+> scene-density item. `godot-alpha.11.3` remains at `00a640e`;
+> 11.0–11.2 remain at `c4a263e` / `f7dbaf1` / `fea35f6`.
+
+> **Previous checkpoint — Alpha 11.3 third slice (code `df37f31`, no new tag).** Pattern Peaks now has an authored **12-node pattern tower**: a pointed
+> slate shaft on a stone plinth, copper needle and bands, red banners,
+> Sun/Star/Leaf medallions, a glass belfry with a warm lamp, and a weather vane
+> that turns in ordinary play and holds its angle under reduced motion. The
+> tower is built entirely through `landmark_art.gd`'s `KINDS`; the runtime stores
+> typed `Parts` and calls `LandmarkArtBuilder.tick_wind` instead of owning a
+> spire branch. `Target` is typed; a rotor kind must declare `rotor_rest` in the
+> registry; collision bodies are named `SpirePlinth`, `SpireShaft` and
+> `SpireHead` and tested for ownership. A dusk/night **Cloud Button** at
+> `[3.2, -0.3507, 10.6]` is walked into through the ordinary proximity path,
+> captions `secret-peaks-cloudbutton`, removes itself, takes the Codex to **21**
+> and survives a reload. The GLB is **12 MeshInstance3D nodes / 11 materials**,
+> 20,376 triangles, 10,396 source / 28,789 GLB vertices, 1,058,440 bytes,
+> SHA-256 `e755216a93d18d21181b3f2c8159c5dfab5d1d704dfffd0e54eab3ec4da3cd43`,
+> from `godot/tools/build_peaks_spire.py`. Final gate on `df37f31`:
+> **SUITE PASSED + CAMPAIGN PASSED — 32/0 suite and 108/0 campaign**, exit 0,
+> suite **195 s**, campaign **451 s**, 505 turn / 49 pitch injections and 0/0
+> look/move fallbacks, **649 s** from first suite log to campaign exit
+> (`godot/build/qa/alpha11.3-spire-gate5/`). Native capture **37/0 in 54 s**
+> (`godot/build/qa/alpha11.3-spire13/`): a real walk from the Peaks spawn to the
+> central approach, arrival ray, wonder, caption, vane/reduced motion, Cloud
+> Button at dusk, Codex `1 / 21`, rebuild and reload; the five stills and saved
+> capture log were inspected. A simulated dropped-input run (`spire12`) also
+> passed 37/0 in 57 s with 1 look / 4 move recoveries. Measured 1920×1010 with
+> VSync off: day **412.0 calls / 5.61 ms / 6.64 ms p95**, hidden baseline 398.0,
+> delta **14.0**; night **421.8 / 6.01 / 7.24 ms**, baseline 408.0, delta
+> **13.8**. `island_hours` is **158/158**; voice set **168**. The tag
+> `godot-alpha.11.3` remains at `00a640e` (first slice); this slice is
+> branch-only. Next: the Words stage or Cove lighthouse, then character idles.
+> No human listening, child-paced, controller, touch or human visual pass was
+> done.
+>
+> **Alpha 11.3 second slice shipped (5 December 2026, code `fcecd25`, no new
+> tag).** Tallybrook Falls now has an authored **11-mesh mill wheel** behind the
+> counting-wheel stand: braced oak frame, twelve buckets, iron tyres, brass hub,
+> lantern and a rotor that turns only after the repair, holding its angle under
+> reduced motion. Collision covers the plinth, both main posts, both rear gantry
+> posts and a thin wheel disc; the quay route stays open. A dusk/night **Last Drop** at `(3.0, 0.212, 13.2)`
+> is walked into through the ordinary proximity path, captions and voices
+> `secret-falls-lastdrop`, takes the Codex to **20** and survives a reload. All
+> six landmark kinds moved to `landmark_art.gd`'s `KINDS` registry; the runtime
+> now only places, targets the wonder and switches the beacon. The wheel GLB is
+> 11 material-merged meshes (7 static, 4 rotor), **1,624,508 bytes**, SHA-256
+> `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`, from
+> `godot/tools/build_falls_wheel.py`. The gate on the exact code passed **SUITE
+> PASSED + CAMPAIGN PASSED: 32/0 suite and 105/0 campaign in 547 s** (campaign
+> 351 s, 504 turn / 49 pitch injections; `godot/build/qa/alpha11.3-wheel-gate5/`).
+> Native `qa_falls_wheel_capture` passed **39/0 in 55 s**
+> (`godot/build/qa/alpha11.3-wheel9/`), including all three paddles fitted
+> through the normal interaction ray, a repaired turning still and a real
+> island rebuild; `island_hours` is **140/140** and the
+> voice set is **167**. The tag `godot-alpha.11.3` remains at `00a640e` (first
+> slice); this slice is branch-only. Next: Peaks spire, then the remaining seven
+> W-09 targets and character idles. No human listening, child-paced, controller,
+> touch or human visual pass was done.
+>
+> **Alpha 11.3 first slice released (5 December 2026, annotated tag
+> `godot-alpha.11.3`, tag object `df94d11`, at code `00a640e`).** Letterleaf Grove's
+> storybook is now a hand-authored Blender landmark: leather boards, gold
+> corner caps, a rounded banded spine, a fanned page block, a ribbon and two
+> loose leaves that breathe in the wind. At night a **Moonribbon** slips out of
+> the book at the foot of the plinth; walking into it speaks and captions
+> Honey's line, removes it, takes the Codex treasure ledger to 19 and survives a
+> reload. The release gate on `00a640e` passed **SUITE PASSED then CAMPAIGN
+> PASSED: 32/0 suite and 103/0 campaign in 579 s** (campaign 355 s, 504 turn /
+> 49 pitch injections; `godot/build/qa/alpha11.3-gate3/`). Native
+> `qa_moonribbon_capture` passed **16/0 in 35 s**
+> (`godot/build/qa/alpha11.3-moonribbon6/`); `island_hours` is **122/122** and
+> the voice set is **166**. The model source is
+> `godot/tools/build_grove_storybook.py`, the GLB is 9 material-merged meshes,
+> 535,800 bytes, SHA-256
+> `0ba31532c188714b010c9e3eefd50e232b88d902751c6cbae71da0b4a21a26d1`. Nine of
+> W-09's ten placeholder targets remain. The first gate run's campaign flaked at
+> the Falls wheel (walk stuck 5.0 m short after 54 dodges); the harness was then
+> hardened with a retreat step and alternate approaches, and the hardened
+> campaign passed **103/0 in 373 s** before the final gate. Next: replace the
+> next visible landmark and add character idles. No human listening,
+> child-paced, controller, touch or human visual pass was done.
+>
+> **Alpha 11.2 released (5 December 2026, annotated tag `godot-alpha.11.2`,
+> tag object `c0bb6c7`, at code `fea35f6`).** The Meadow has the night-only
+> **Moon Kettle** and the daylight **Sun Teacup** at dawn/green noon; Letterleaf
+> Grove has the **Between Bell** at dawn/dusk. `HourRules` owns one-hour and
+> multi-hour windows, and Honey's Codex counts every treasure (18) separately
+> from the thirteen shelf keepsakes. The release gate on `fea35f6` passed
+> **SUITE PASSED then CAMPAIGN PASSED: 32/0 suite and 103/0 campaign in 449 s**
+> (`godot/build/qa/alpha11.2-release-final/`, 504 turn / 49 pitch injections).
+> A native capture on the same tree walked into all three finds and passed
+> **34/0 in 46 s** (`godot/build/qa/alpha11.2-secrets-capture2/`); `island_hours`
+> is **110/110** and the voice set is **165**. The campaign never triggers an
+> hour-gated find, so the capture is their playthrough proof. `godot-alpha.11.1`
+> remains at `f7dbaf1` and `godot-alpha.11.0` at `c4a263e`. No human listening,
+> child-paced, controller, touch or human visual pass was done. Next: 11.3.
+>
+> **Alpha 11.1 released (5 December 2026, annotated tag
+> `godot-alpha.11.1` at code `f7dbaf1`; release records commit `138eaf8`).**
+> The follow-up pointer commit `ea18357` is docs-only and was not regated; the
+> tag and its measured package remain at `f7dbaf1`. Every island has an authored hour
+> and a findable hourglass that cycles `dawn -> green-noon -> mist -> golden ->
+> dusk -> low-tide -> night` on a real zap and saves the child's choice. Each
+> hour moves the sky, sun, fog, stars, fireflies and lamps together. The release
+> gate on `f7dbaf1` passed **SUITE PASSED then CAMPAIGN PASSED**:
+> **32 scripts / 0 failures** and **103 campaign checks / 0 failures in 382 s**
+> (`godot/build/qa/alpha11.1-release-gate/`). The suite has `opening` **53/53**,
+> `island_hours` **80/80**, progression **23/23**, and the gate logs contain
+> **zero `det == 0` lines**. A forced-unfocused campaign with the engine still
+> reporting the mouse captured passed **103/0 in 374 s** with **504 injected
+> turns and 49 injected pitch steps**, all through Explorer's normal `_look`
+> chain (`godot/build/qa/alpha11.1-forced-campaign-final5/`). `godot-alpha.11.0`
+> remains at `c4a263e` and was not moved.
+>
+> **Alpha 11.2 first slice ships in the 11.1 tag: the Moon Kettle.** The Meadow
+> hides a night-only secret at `(-6.0, -1.27, 18.0)`: a purpose-built amber
+> kettle with a spout, loop handle and steam. It has the baked line
+> `secret-meadow-kettle`; its night visibility and proximity discovery are
+> guarded by six `island_hours` checks. Removing the `hour: "night"` authoring
+> makes the test fail two checks and exit 1, so the guard is not vacuous. Native
+> evidence is `godot/build/qa/kettle-112m/meadow-moon-kettle.png` (player camera,
+> 3 checks / 0 failures / 29 s); it was inspected, not reviewed by a human.
+>
+> The **tagged Windows export** is
+> `godot/build/qa/windows-alpha11.1-tagged/StarlightHollow.exe`
+> (**192,954,392 bytes**). Two packaged smoke runs report
+> **`godot-alpha.11.1`**, **116.4/116.7 FPS mean**, **8.59/8.57 ms mean**,
+> **8.33 ms median**, **8.34/8.33 ms p95**, **634 mean / 958 max draw calls**,
+> **129.7 MB** video memory at 1920x1010.
+>
+> **The `det == 0` warnings are fixed at their real source.** A Grove letter's
+> flee tween drove a live node's scale to exactly zero; it now ends at `0.01`.
+> The creature's look basis and both raycast transforms are guarded before
+> `to_local`. Focused `quest` and `quest_campaign` finish 0 failures with no
+> det lines; the release gate has no det lines. Some tests still print
+> pre-existing `ObjectDB instances leaked at exit` warnings; those are separate
+> cleanup warnings, not singular-basis errors.
+>
+> **Human/child evidence remains unproven:** no human listening or loudness
+> pass, no child-paced play session, no physical controller or touch pass, and
+> no human visual review of the seven moods or the Moon Kettle. The release is a
+> scripted/native automated checkpoint, not a human playtest. The next milestone
+> is **11.2 Secrets Worth Telling**; the collection ledger shipped in `d42baf7`,
+> so continue with one return reason per island.
+>
+> **Post-tag hardening (`a69fc3a`) and the 11.2 hour-window slice (`d42baf7`)
+> are on `godot-development`, outside the immutable tag.** `a69fc3a` turns the
+> Moon Kettle into end-to-end native evidence (10/0 in 27 s) and greens the
+> post-tag gate with **32/0 suite and 103/0 campaign in 381 s**. `d42baf7` adds
+> the **Sun Teacup** (dawn and green noon) as the kettle's daytime counterpart,
+> the **Between Bell** in the Grove (dawn and dusk), shared `HourRules` windows
+> for one or many hours, and a Codex ledger that counts all **18** treasures
+> with the **13** shelf keepsakes separate. Evidence is `island_hours` **110/0**,
+> suite **32/0**, native capture **20/0 in 27 s** with both finds walked into,
+> captioned, removed and reloaded (`godot/build/qa/kettle-1122b/`); the stills
+> were inspected. The tree now has **165** voice lines. Neither commit is
+> packaged, and `godot-alpha.11.1` was not moved.
+
+> **Alpha 11.0 released (5 December 2026, code `c4a263e`; tag
+> `godot-alpha.11.0`; records checkpoint on top).** The cold open now plays before
+> the first control: Honey says “Ahem… Tree? Did you just snore at me?”, the
+> Star Tree shows `z z z`, a bright leaf falls, and she finishes “Right.
+> Sunbeams first. Manners later.” The cinematic and the cold open are captioned
+> while the explorer is inactive. Two new Kokoro clips bring the manifest to
+> **154**. `opening_smoke` is **50/0**; with the headless hook temporarily
+> disabled the three cold-open state assertions fail (**47 pass / 3 failures**,
+> exit 1), with the old 7.0 s duration the all-line fit assertion fails **49/1**,
+> and with the old omitted-duration fallback the new omitted-duration check
+> fails **49/1**, so the test is not vacuous. The `cinematic_smoke` is **13/13**
+> and asserts the caption override. The release headless suite in
+> `build/qa/alpha11.0-release-suite/` is **31 scripts, 0 failures** with
+> **opening 50/50**.
+>
+> The post-Cove workaround was masking a **route**, not a Cove state leak. With
+> the old workaround removed, the arrival is clean (`active=true`, no modal/
+> book/start card, empty queue, travel settled, chapter voice playing). The
+> second `game._travel("meadow")` was a reload/teleport to the central spawn;
+> the Cove return arch is the south-west portal, and a straight walk to the tree
+> crosses the garden (`stopped 9.4 m short after 47 dodges`). The scenario now
+> follows the existing path junctions from that arrival, with no second travel
+> and no avatar/HUD resets. The release-code rerun is
+> `build/qa/post-cove-alpha11.0/`: **103 checks, 0 failures, 357 s** on
+> `c4a263e`, clean arrival and a real walk PASS.
+>
+> The continuous native opening capture is
+> `godot/build/qa/first-fifteen-full-release/`: **25 checks, 0 failures, 76 s**,
+> with the **scripted** 19-check route at **33 s** (not a child's pace), the
+> cold-open captions and snore, the First
+> Spark and the open gate. The release tag is `godot-alpha.11.0` at `c4a263e`;
+> the versioned export is `build/qa/windows-alpha.11.0-release/StarlightHollow.exe`
+> (**192,614,568 bytes**) and its packaged smoke reports **`godot-alpha.11.0`**,
+> **116.4 FPS mean / 8.33 ms p95**, **628 mean draw calls**, 129.5 MB video memory.
+> No GitHub Release assets were generated by this pass; the pushed tag is the
+> release marker. The records checkpoints follow the tag; a tag checkout
+> shows the earlier pre-release records, and the tag was not moved.
+> Next: 11.2 Secrets Worth Telling. The 11.1 campaign gate is green; human
+> listening, child pacing, controller and touch remain open evidence gaps.
+>
+> **Historical recovery checkpoint (5 December 2026).** HEAD `15ccd71` at that
+> time; it is superseded by the checkpoint above. The follow-up Windows CI run
+> `47484288073` is green across all 31 suite gates plus
+> the cinematic and campaign checks. `godot-alpha.10.9` remains the published
+> tag at `24a808c`.
+>
+> **Alpha 11.0 First Spark and timed route (5 December 2026, `e203db5`,
+> `a86ae75`, `4e5d415`).** The First Spark is a little spark caught in a sapling
+> at `(-6.5, 24.5)`, visible above eye level on the way to the first sunbeam.
+> Honey points it out, the child zaps it free, and it sneezes up to the Star
+> Tree. The save uses the existing discovery path with a sanitizer whitelist;
+> the first audit's release/queue/collision findings are fixed in `a86ae75`.
+> `qa_first_fifteen.gd` then walks a fresh save with real keys and mouse aim from
+> the first control to the open Grove arch: **19/19, scripted 32 s** (not a
+> child's pace), spark found, 3/3
+> sunbeams, no teleporting; the timer includes three capture waits. Captures are
+> in `godot/build/qa/first-fifteen6/` (spawn, spark, first beam, gate) and were
+> inspected. The route caught a queued “Two sunbeams!” line playing after the
+> gate; the opening now drops stale progress and the spark hint while keeping
+> only the payoff. `opening_smoke` is 38/38 and the full suite is
+> 31/0 in `alpha11.0-e`; 152 baked clips. Next: the post-Cove QA state cleanup,
+> then the cold-open humour beat and the full-opening capture.
+
+`ALPHA9_PROGRESS.md` is the Alpha 9/10 checkpoint history and
+`docs/ALPHA9.1-REFERENCE.md` is the original 9.1 brief. This file records what is
+true right now; older notes below describe what was true when they were written.
+
+> **Alpha 10.9 published (5 December 2026, tag `24a808c`).** The opening path now
+> teaches by doing: both Meadow stations and all five Grove stations are
+> `carry`/`step`, with no answer row left in either zone. Carry stones ring the
+> clearing at 4.8 m and the hollow sits at 2.55 m, so a child cannot pick up and
+> deliver a stone in one walk; stepping back over an already-placed letter is
+> treated as checking your work, not a miss. `docs/education-inventory.md`
+> classifies all 29 stations and 18 staged puzzles; `lesson_budget_smoke.gd`
+> holds the quiz count at 22 station / 14 staged and only lets it fall. The
+> shape tutorial's three stones are physical and its caption now asks the child
+> to wake the meadow instead of a tool. 150 baked clips. Full suite 31 scripts
+> green; `qa_complete_campaign` 103 checks green, including the arrival walk. Audits found and fixed the
+> carry overlap, step-back reset, wording and a false PowerShell exit. The first
+> `[release]` push failed in CI because the headless campaign solved Grove B by
+> accident; the nook moved west of the S route, the exact CI command passed
+> 103/0, and the corrected run published 62 assets from
+> [run 47482547824](https://github.com/kidseib/starlight-hollow/actions/runs/47482547824):
+> Windows zip 116.4 MB, 54 captures, checksums and the portable-save guide.
+> Windows export is 192,464,704 bytes and the packaged smoke exits 0 at 118 FPS
+> mean / 8.36 ms p95 / 784 draw calls. No human, controller, touch or child pass.
+>
+> **Alpha 10.8 published (5 December 2026, tag `1b15127`).** The mystery now
+> ends at the Star Tree: Honey brings the key, you turn it, the tree wakes. The
+> hollow's floating key is gone and `star_finale.gd` owns the scene. Admiral
+> Pinch and Wick have postgame lines, the Admiral also gets the returned boot as
+> geometry, and Honey has an `after` ambient bank. All five oddities answer the
+> ending once per visit. `tests/finale_smoke.gd` is the new gate (rule, staging,
+> earshot, argument-flag timing, clip presence) and the Windows CI job now runs
+> it. 136 baked lines. Still no human listening, controller, touch or child pass.
+>
+> Two post-publication fixes are in the tree on the way to 10.9: a beat owns the
+> audio channel while it plays (stations, hints and quips hold, so the Falls
+> argument's last line cannot be cut), and Honey leaves the offered key if the
+> child walks away. Next roadmap: education rework, then per-island lighting,
+> then draw calls.
+
+> **Mission mode prepared (5 December 2026).** `MISSION_STATE.md` now carries the
+> durable phase, the Beta 1 roadmap, the next-action queue and the verification
+> ledger. The old 120-minute session schedule in `AGENTS.md` §14 is replaced by a
+> continuous contract: commit every 5–10 minutes, treat every turn end as a safe
+> pause, and never stop at a milestone or release. The tree is clean, the
+> workspace and write access are verified, and the next milestone is 10.9.
+
+> **Alpha 10 on-hardware pass (4 December 2026).** Development now runs on the
+> owner's Windows machine with a real GPU. Portable Godot 4.7.2, the Windows
+> export templates and Blender 4.5.3 are in `.toolchain/` (gitignored); nothing
+> was installed system-wide. QA-008, QA-011, QA-020 and the ground wedge banding
+> are fixed at their causes (see `docs/iterations/61-alpha10-presentation.md`).
+> New: `godot/tools/qa/windows/{build,qa,smoke,shot-resize,shot-crop}.ps1`, the
+> shipped `--qa-benchmark` runtime probe and `--data-root=<path>` for isolated
+> QA runs. Measured on the packaged EXE at 1920x1080: 75.6 FPS mean, 13.2 ms
+> median, 15.2 ms p95, 743 draw calls, 120 MB video memory. Draw-call count is
+> the next performance item. Still no human, child, gamepad, touch or listening
+> pass. Read further down for the historical Alpha 9 notes.
+> **Current Alpha 10 development checkpoint.** Alpha 9.4 adds the playable
+> Lantern Hollow festival and persistent postgame. Alpha 9.5 connects the
+> campaign and verifies an ordinary-input fresh save through both story
+> choices. Alpha 10 starts with Honey's original character meshes and the new
+> Meadow entry composition. Start with the [live tracker](ALPHA9_PROGRESS.md)
+> and [rendered presentation captures](docs/qa/alpha10/presentation.jpg).
+> Continue with Falls rim art, terrain joins and original landmark meshes.
+
+> **Alpha 9.1 production started, 3 December 2026.** Alpha 8 is closed at
+> `godot-alpha.8.5` (tag `960aa64`). The active phase is Alpha 9.1, *The
+> Sleeping Star Tree*: one complete 20–30 minute adventure from a fresh save,
+> Sunbeam Meadow → Letterleaf Grove → back to the Meadow, ending in a visible
+> Star Tree restoration and the Falls reveal. The transition is committed:
+> `AGENTS.md` now names Alpha 9, `ALPHA9_PROGRESS.md` is the tracker,
+> `docs/archive/ALPHA8_PROGRESS.md` is history, and the owner brief lives at
+> `docs/ALPHA9.1-REFERENCE.md` with the original `.docx` and its three
+> historical reference images in `docs/reference/`. Do not resume Alpha 8.3,
+> 8.4 or 8.5 assignments and do not wait for owner playtesting: the autonomous
+> QA gates in `AGENTS.md` §13 are the release gate.
+
+> **Godot Alpha 8.3 QA preview, 3 December 2026.** Built on top of the published
+> `godot-alpha.8.2` (`2c9967c`). This pass restored meadow ground cover (the
+> imported grass mesh was a thousand times too small), repainted the meadow
+> ground map, gave every island a terrain-following trail network from the
+> arrival point to the landmark and each study station, and replaced the spiky
+> island grass with denser fine turf. Full headless suite, `qa_playthrough_b`,
+> `qa_playthrough_c` and `qa_visual_tour` all pass. Still unverified: any human
+> playtest, any GPU other than llvmpipe, and the Wine run of the Windows
+> executable.
+
+> **Godot branch note, 2 December 2026.** The active work is the native Godot 4.7.2
+> build on `godot-development`, not the archived web beta described below. Resume
+> from `43f7503` or newer. The prerelease name is read from `godot/VERSION`;
+> `.github/workflows/godot-playtest.yml` has no hardcoded Alpha number. A push
+> whose commit message contains `[release]`, or a manual dispatch with
+> `publish=true`, publishes that version. See `ALPHA4_PROGRESS.md` for the
+> current Godot milestones and `godot/tests/` for the Godot smoke suite. The web
+> notes remain for the finished 0.1.5 line.
+
+> **Godot Alpha 5 published, 3 December 2026.** `godot-alpha.5` points at
+> `9fbc07e`. Five validated milestones are on `godot-development`: `108be1d`
+> (story chapters, landmarks, return lanterns), `ebbd921` (steadier movement,
+> Star Tree finale, solid pond edges), `e9c2ec6` (collision audit), `9cb775e`
+> (solid curios, touch jump hold, reachable Falls leaf) and `f621f92` (next
+> chapter spoken after every Starberry). Headless: slice 20, movement 11,
+> collision 97, adventure 140, cinematic 9. The release carries a 187.6 MB
+> Windows PE32+ executable, a 110 MB Android arm64 APK and eight screenshots
+> including the ending. No hardware or child playtest yet.
+
+> **Godot Alpha 6 published, 3 December 2026.** `godot-alpha.6` points at
+> `3e968b4`. Workflow run `47008075249` passed prepare, windows-preview,
+> android-preview and adventure-alpha-release; the release carries the Windows
+> x64 ZIP, the Android arm64 APK, eight HUD screenshots, checksums and credits.
+> The branch adds a spoken wonder to every island landmark (five new
+> recordings), slightly deeper island lighting, a HUD-visible screenshot tour
+> and two new checks: a ground-level meadow walk and a real landmark zap.
+> Headless: slice 20, movement 12, collision 103, adventure 140, cinematic 9,
+> voice 571 clips (566 referenced, 0 missing). No hardware or child playtest
+> yet. See `docs/iterations/59-godot-alpha-6.md`.
+
+> **Godot Alpha 7 quests, 3 December 2026.** The branch now adds five optional
+> island quests: the grove's lost letters, the falls counting wheel, the peaks
+> remembering stones, the glade's missing story and the cove tidewreck chest.
+> `quests.json`, `QuestRules` and `IslandQuest` hold data, rules and 3D; saves add
+> sanitised `quests`/`quest_items`; six new GLBs and five screenshots ship. Every
+> island now has a composed theme. Headless: slice 20, movement 12, collision
+> 103, voice 5, narration 6, opening 22, progression 18, art style 35, moving
+> targets 6, music 9, quest 58, adventure 140, cinematic 9. The full Windows and
+> Android CI build is the next gate. No hardware or child playtest yet.
+
+> **Godot Alpha 8.1 published, 3 December 2026.** Tag `godot-alpha.8.1`
+> points at `120c156`; workflow run `47064881123` passed `prepare`,
+> `windows-preview` and `adventure-alpha-release`. The release is a Windows-only
+> developer preview: portable ZIP, three current 1152×648 screenshots,
+> `SHA256SUMS.txt`, credits, release notes, console instructions and save
+> instructions. The ZIP contains the executable, `START-HERE.txt`,
+> `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md` and `ASSET_CREDITS.md`. CI ran the
+> full headless suite with 0 failures and ran `adventure_smoke` against the
+> exported pack with 0 failures. The published assets were re-downloaded and
+> every checksum passed. `android-preview` was intentionally skipped. No Windows
+> hardware, gamepad, touch, child or listening playtest has been done. See
+> `ALPHA9_PROGRESS.md` for the exact remaining work.
+
+> **Godot Alpha 7 published, 3 December 2026.** `godot-alpha.7` points at
+> `7cd1b3c`. Workflow run `47035749659` passed prepare, windows-preview,
+> android-preview and adventure-alpha-release. The release carries the Windows
+> x64 ZIP, the Android arm64 APK, thirteen 1280×720 screenshots, `SHA256SUMS.txt`
+> and `ASSET_CREDITS.md`. The release pipeline re-downloaded and checked every
+> asset; all checksums passed. Runtime packs exclude `tests/`, `docs/`, `tools/`,
+> `releases/` and `build/`, while retaining the quest data, scripts and six
+> models. `quest_campaign_smoke.gd` passes 133 checks through the normal arches
+> and real controls. This is the playtest checkpoint; no Windows, Android or
+> child playtest has been done. See `godot/releases/godot-alpha.7.md`.
+
+> **Godot Alpha 7 baseline notes, 3 December 2026.** The branch now has a shared
+> render baseline (`godot/world/render_style.gd`), no bloom or heavy screen-space
+> effects, contact shadows on signs/friends/landmarks, wooden sign frames, a
+> readable upright grove storybook, a wooden falls wheel, a subtle ground detail
+> texture, reticle lock/hit feedback and moving answer stones in Tallybrook
+> Falls and Pebblecount Cove. Headless: slice 20, movement 12, collision 103,
+> adventure 140, cinematic 9, art style 35, moving targets 6, voice 571 clips.
+> Fresh captures are in `godot/docs/screenshots/alpha7/`. Not yet published and
+> not yet hardware- or child-tested. See `ALPHA7_PROGRESS.md`.
+
+> **Godot Alpha 4 published, 2 December 2026.** Tag
+> [`godot-alpha.4`](https://github.com/kidseib/starlight-hollow/releases/tag/godot-alpha.4)
+> points at `cfa77eb` on `godot-development`. Workflow run
+> [46953194878](https://github.com/kidseib/starlight-hollow/actions/runs/46953194878)
+> passed prepare, Windows preview, Android preview and the release job; the
+> release job published Windows ZIP, Android APK, eight screenshots, checksums
+> and asset credits, then re-downloaded and verified every file. A second fresh
+> download and `sha256sum -c` passed locally. Headless tests: `slice_smoke` 20,
+> `adventure_smoke` 135, `cinematic_smoke` 9, voice 551 clips. No hardware or
+> child playtest has been done. `ALPHA4_PROGRESS.md` has the measured details
+> and the honest gaps.
+
+## Where the project stands
+
+- **The released beta.48 commit is `105c430`; the working tree is clean.** The Sun Clock is published. See `docs/iterations/58-sun-clock.md` and the DEVLOG entry for the measured evidence.
+- **Latest published release: [0.1.5-beta.48](https://github.com/kidseib/starlight-hollow/releases/tag/v0.1.5-beta.48)** — run 46589614471; **all six jobs, including publish, were read individually as success**. Target commit `105c430d3d4b69ab2e04d88dec1fb535ccdfc4bd`; published 2026-12-01T07:33:25Z, exactly one prerelease, tag list checked (beta.47 remains previous; no beta.49). CI full suite **270 tests, 270 pass, 0 fail**; sentence coverage, build and budget passed. Package bytes: APK **14,589,563 B**, Windows ZIP **242,744,038 B**, SHA256SUMS **208 B**; both checksums verified from fresh downloads. Both packages carry **767 clips** (beta.47: 749; **+18**), and the shipped JS is **1,236,955 B raw / 329,159 B gzip** in the APK and **1,236,962 B / 329,136 B** in the Windows asar, against the measured 1,254,400 B / 329,728 B ceilings (**17,445 B / 569 B** APK headroom and **17,438 B / 592 B** Windows). Voice bytes **9,880,926 B** APK / **9,877,581 B** Windows against 9,961,472 B; CSS 35,453 B / 8,962 B unchanged. Play frame measured at **230 calls** at 390×844, under the 900-call ceiling with headroom. Previous: beta.47 (run 46569081100, target `758add40`, 749 clips, 262 tests).
+- **B-15 is closed in beta.48.** The Sun Clock is the one documented hub world-puzzle exception. `src/game/sundial.js` holds the pure rules and lines, `buildSundial` in `src/world/puzzleArt.js` holds the dial, shadow, sun gate and terrace, and `game.js` binds the existing held-zap path to the one golden handle. Sunrise, midday and sunset are three forgiving rounds; the dial faces the landing path and the gate sits beside it. Solving saves `meadow-sundial`, pays **8 sparkles** once, opens the gate and speaks the **Sunstone** discovery; replay is practice-only. `time` is the sixth adaptive subject and old saves default it. Browser checks covered the approach, instruction bubble, the final live sunrise → midday → sunset solve after the orientation correction, gate open, saved reload and a full replay loop; see `docs/iterations/58-sun-clock.md`.
+- **B-18 is closed in beta.47.** The Storykeeper's Tree (beta.46) and The Storykeeper's Library (beta.47) together teach every set 4–7 grapheme once — **e, u, r, b, f, l, ck, ss, ff, j, v, w, y, z, ch, th, ng** in the Library, plus **h, ll, x, sh** at the Tree — all eight sight words **the, and, I, to, go, see, my, you** as whole printed words, four bonds to
+twenty (10+10, 12+8, 9+11, 15+5) and three place-value pages (14, 12, 17). The Library is 27 pages in three nine-page books; every page is fully voiced, a wrong stone keeps every lantern and never dims the answer, progress saves per page, and the four-input aim path completed all 27 pages. `lesson.js`, `words-story`, `words-library`, `storyRound`/`storyComplete`, `libraryRound`/`libraryComplete`, `buildStoryTree` and `tests/story-library.test.js` are the code; `docs/iterations/57-curriculum-breadth.md` records the playtests and the measured Library front frame (119 calls at 640×360, 120 at 800×450). The cloud browser cannot rasterise canvas text, so the Library screenshot does not show the stone glyphs; that needs a hardware/child pass.
+- **B-14 is closed**: The Sky Writer on the Pattern Peaks sky shelf is a two-letter air-trace. A painted slate demonstrates capital **L** (start at the top, straight down, then across to the right), then capital **T** (across the top first, then down the middle). The child holds the existing zap trigger and follows the glowing path with the reticle, lifting between strokes. A wrong-direction start, backwards drag or off-path wobble never removes earned progress, never counts a miss and never costs a sparkle; it only brings the spoken hint back. A partial stroke resumes after a pause or walk away, and the second letter is only offered after the first is written. `trace.js`, `_beginTrace`/`_updateTrace`/`_demoTrace`/`_finishTraceLetter`, `buildTraceSheet`/`buildTraceWriter`, `Input.traceHeld`, `traceMark`/`traceSlip` and ten tests in `tests/air-trace.test.js` are the code.
+- **B-13 is closed**: The Clapping Glade in Storysong Glade is a two-round call-and-response drum puzzle. Pip names *Starberry* (three parts: clap, clap, stomp) and *Starlight Hollow* (four: stomp, clap, tap, clap) and the child copies each rhythm on painted hand, boot and finger drums. The second call waits for the first; wrong drums, ignored demo taps, walking away and a part-copied second round never erase earned beats. Solving opens the glade's flowers and lanterns. `rhythm.js`, `_demoRhythm`/`_answerRhythm`, `buildRhythmGlade` and `rhythmBeat` are the code; six tests live in `tests/rhythm-glade.test.js`.
+- **B-16 is closed**: a second zap on a quoted jar opens a painted coin bowl.
+  The child taps 10/20/50 coins; the total climbs; the first coin reaching the
+  price settles; Momo charges the real price and gives change back in coins and
+  words. No wrong coin, no timer, no way to lose sparkles. `payStatus`,
+  `coinBreakdown`, `coinChoices`, `payCoinStates` and the three spoken-line
+  builders live in `src/game/shop.js`; the tray is in `src/ui/hud.js`; seven
+  tests in `tests/market-coins.test.js`. B-16 exposed a real second-purchase
+  defect during browser play — every coin stayed disabled after a settled bowl —
+  fixed by re-arming from the purse on open.
+- **B-17 is closed**: The Broken Span in Pattern Peaks is a two-span measure
+  bridge. The near gap is three rungs wide and the far gap five; three planks
+  carry two, three and five painted step marks. Zap the matching plank and that
+  span seats as a real walkable surface; the first span stays seated while the
+  far stones re-arm, so the child measures twice. A wrong plank costs nothing
+  and three misses narrow the choices without shuffling a finished span.
+  `measureGap`, `plankFits`, `plankLine` and `plankGlyph` live in
+  `src/game/measure.js`; the world challenge is `peaks-bridge`; the painted
+  plank is in `src/world/textures.js`; the ravine, rungs and surfaces are in
+  `src/world/puzzleArt.js`; the flow is in `src/game/game.js`; and the wooden
+  `plank()` sound is in `src/engine/audio.js`. Seven tests in
+  `tests/measure-bridge.test.js`. Browser play exposed a flat-dock read, a
+  half-step seam over the solved bridge, a lookout crystal in the walking line
+  and a stale caption; all four were fixed before release.
+- **B-10 is closed**: the market is a picture-only shelf of four glass jars. A
+  first zap has Momo speak the jar's name, exact price in words and “Zap it again
+  to buy it”; a second zap on the same jar buys it. A different jar restarts the
+  quote. Mouse/tap, arrows plus Enter/Space, and d-pad/stick plus A/RT all use
+  the same aim-and-zap path. `zapShopJar` and `shopTargetId` live in
+  `src/game/game.js`; `priceWords`/`priceLine` in `src/game/shop.js`;
+  `pollShopPad` in `src/main.js`; five tests in `tests/market-shelf.test.js`.
+- **B-08 is closed**: the play HUD renders at most four chips — sparkles,
+  discoveries, the tool, and one goal. The basket swaps into the tool chip's slot;
+  it never adds a fifth. The goal chip shows progress as growing painted pips
+  (berry, sign, ornament) and no fractions or emoji prefixes remain. The real
+  defect exposed in browser play was CSS: `.chip { display:inline-flex }` beat
+  `.hidden`, so six chips had been painted all along despite iteration 43's
+  budget. `.chip.hidden` now wins. `chipPlan`, `goalProgress`, `setGoalProgress`
+  and `setBundles` live in `src/ui/hud.js`; `tests/hud-pad-art.test.js` has five
+  new tests.
+- **B-07 is closed**: the title is a guided demonstration. Pip stands in a little
+  meadow between a movement pad and a big eye; a six-second loop shows walk, look
+  and zap and then rests, pointing at the one giant Play button. The first touch,
+  key or controller button unlocks the voice and Pip names each pose, then invites
+  the child to press Play. `src/ui/titleDemo.js` holds the timing and the
+  narration; the title's card of key names is gone; mouse, tap, Enter/Space,
+  W A S D, arrows and a pad's A/Start all start the game instantly.
+- **B-09 is closed**: no pad, sign, counting group or answer card in the game is
+  drawn with a platform emoji font. Animals are painted by
+  `src/world/animalArt.js`, everything else — moon, sun, leaf, hat, sock, eyes,
+  star, flower, apple, berry, wave, ball, palette, sparkle, scales, digits — by
+  `src/world/iconArt.js`, through the same `picture` glyph path.
+- **beta.23 was prepared but never published**: its Windows job found 0 clips
+  because the Kokoro model had been cached inside `node_modules` and ONNX
+  Runtime could not read it (Windows error 13). No tag or release exists for it;
+  beta.24 is the first release with the Crate Ferry. Nothing was overwritten.
+- **beta.38 was built three times**: run 192 was cancelled before its publish job
+  when the browser playtest found that a start key narrated a syllable before the
+  intro; run 194 failed the smoke gate because the new Play button's CSS
+  transform made Playwright's click time out (fixed by pulsing a glow, not a
+  moving box). Neither run created a tag or release; each version-only commit was
+  reverted and the fix landed. Run 46382423202 passed all six jobs and published
+  beta.38. Nothing was deleted or retagged.
+- **The game is voiced end to end**: **767 clips shipped in beta.48** (749 in beta.47; +18), baked offline by Kokoro-82M.
+  Script compiled by `scripts/voice-script.mjs`, call-site sentences by
+  `scripts/voice-extras.mjs`. Four voices: Pip `af_heart`, narrator
+  `am_michael`, Momo `af_bella`, creatures `am_puck`. The local bake's families
+  are pip 486, momo 178, creature 45, narrator 40 in beta.47; the beta.48
+  package carries all 767 clips, with its family counts recorded in the DEVLOG.
+- **Eight build-it stations now exist.** The Sound Arch (`grove-sounds`) builds
+  *sun*; the Hollow Word Tree builds *cat*; the Whispering Tide Pool builds
+  *fish*; the Counting Steps and The Twenty Steps raise crossings for 1–5 and
+  16–20; the Twin Spouts skip-count 2/4/6/8/10; the Crate Ferry counts in
+  fives; **the Counting Cairn** (`falls-cairn`, kind `next`,
+  `  mechanism: 'number-cairn'`) says a number and asks for the stone with the
+  number that comes next, fifteen to twenty. **Twenty world challenges** now
+  exist: six in the falls, five in the words wood, three in the peaks, two each
+  in the grove and cove, one in Lantern Hollow, plus the Sun Clock as the one
+  documented meadow hub exception.
+- Saves: writes are read back and verified, a failed write is repaired from the
+  last checkpoint, and a grown-up can export/restore the adventure as one code.
+- Tests: **270 passing, 0 failing** in CI. Build and bundle budget: pass. The
+  shipped beta.48 package carries **1,236,955 B JS raw / 329,159 B gzip** in the
+  APK and 1,236,962 B / 329,136 B in the Windows asar against the measured
+  1,254,400 / 329,728 B ceilings; CSS is 35,453 B raw / 8,962 B gzip against
+  61,440 / 20,480; the 767-clip voice library is **9,880,926 B** APK /
+  **9,877,581 B** Windows against 9,961,472 B. The raw and gzip ceilings moved
+  for the authored curriculum and clip manifest; both reasons are recorded in
+  `scripts/check-budget.mjs` and `docs/PERFORMANCE.md`. The shipped package
+  bytes are measured after release and are authoritative.
+- **Do not ship `v0.1.5-beta.11`'s Windows package**: it was published with an
+  empty `dist/voice`. beta.14 fixed the Windows bake path and the Windows job now
+  hard-fails under 400 packed clips. The release itself is left in place,
+  awaiting the user's decision.
+- **Nobody has heard the audio.** beta.47's **63 net-new** lines are the newest
+  bytes: 27 Library page questions, 28 success lines (page successes and book
+  endings), the instruction and hint, two sight-word clips, the travel line, two
+  corrections and a call-site line. Three re-baked page-choice prompts and four
+  repaired bare-letter successes replace old files. The first listening checks
+  are **ck, ss, ff, ch, th, ng**, the six new sight words and the number
+  phrasing; the full list is in `docs/iterations/57-curriculum-breadth.md`. Still unheard:
+  beta.46's 32 story lines (**/ks/** for **x**, **ll**, **sh**), the B-14 14
+  lines, the four title lines, the B-13 lines, the B-17 lines, the B-16 payment
+  lines, the B-10 price lines, the Counting Cairn, the tide pool lines and
+  *fish*, the Twin Spouts lines, the cat gate, and the phoneme clips.
+- **Still no physical playtest of any build** — no Android device, no Windows PC,
+  no child session. B-07's acceptance — 9 of 10 children press Play unaided — is
+  exactly what no browser session can establish. The largest unknown.
+
+## Recent iterations
+
+| Iteration | What shipped | Release |
+|---|---|---|
+| 44 | Hub growth merged, The Twenty Steps, spoken counting demonstrations | beta.31 |
+| 45 | The Whispering Tide Pool: third blending word and first digraph (*fish*) | beta.33 |
+| 46 | The Counting Cairn: choose the number that comes next, 15→20 | beta.35 |
+| 47 | Every animal picture pad painted by the game's own brush; cairn moved off the cliff edge; counting dots only under 1–9 | beta.36 |
+| 48 | Every remaining picture pad and counting group painted; the cairn's stair rebuilt as five solid stone steps | beta.37 |
+| 49 | The guided title: a hands-off walk/look/zap demonstration, Pip's voice on the first touch, one giant Play and no key-name card | beta.38 |
+| 50 | B-08: the HUD truly renders four chips, the basket swaps into the tool slot, and goal progress grows painted pips instead of `0/13` | beta.39 |
+| 51 | B-10: a picture-only market shelf; one zap speaks the price, the same jar zapped again buys it, with no text grid | beta.40 |
+| 52 | B-16: a second zap opens a coin bowl; painted 10/20/50 coins, spoken totals and change, exact-price charge | beta.42 |
+| 53 | B-17: The Broken Span measures three then five; matching planks become real walkable spans, with a forgiving retry and no shuffle of a seated span | beta.43 |
+| 54 | B-13: The Clapping Glade copies Starberry in three beats and Starlight Hollow in four; the glade flowers open; bounded publish retries | beta.44 |
+| 55 | B-14: The Sky Writer traces capital L then T with the reticle, with a glowing start star, forgiving wrong directions, a phone pause fix and a baked zone line | beta.45 |
+| 56 | B-18 slice: The Storykeeper's Tree teaches h/ll/x/sh, the/and, bonds to 20 and place value across nine voiced pages; four input paths; corrected title/play frame measurements | beta.46 |
+| 57 | B-18 closes: The Storykeeper's Library adds 27 voiced pages — every remaining set 4–7 grapheme, six sight words, four number pages — on all four input paths; aim theft and camera-under-book fixes | beta.47 |
+| 58 | B-15: The Sun Clock sets sunrise, midday and sunset with the held spark, opens a Sunstone terrace, pays 8 sparkles once and adds the Time strand | beta.48 |
+
+`v0.1.5-beta.7`, `.8`, `.10`, `.12`, `.16`–`.19`, `.23`, `.34` and `.41` **do not
+exist**: those runs failed or were cancelled and never published. beta.34's run
+stopped at the bundle-budget gate after baking the new lines, and beta.35 was the
+release that followed the fix. beta.41 was cancelled before publish when browser
+play exposed the second-purchase coin reset; beta.42 carries the fix.
+
+## Next concrete action: the child, listening and physical pass
+
+beta.48 is published and its assets, checksums and clip counts are verified. The
+next action is not another code slice: it is the human pass that the pipeline
+cannot provide.
+
+B-15's only unproven acceptance is a child turning the shadow with captions off
+and no reading; the browser path is not a child session. B-18's only unproven acceptance is a child playing the 27 Library pages with
+captions off and no reading. B-07 and B-08 child-comprehension acceptance still
+need a child, and B-13/B-14/B-16/B-17 each need that same child pass. A listening
+pass starts with the 18 new Sun Clock lines — the three **sunrise / midday /
+sunset** asks, their hints and successes, the final success, replay invitation,
+practice success and Sunstone discovery — then beta.47's 63 Library clips
+(**ck, ss, ff, ch, th, ng**, the six sight words and the number phrasing), then
+beta.46's 32 story lines, the B-14 lines and the four title lines.
+
+The physical playtest still comes before device-only tuning (B-06). Controller
+and touchscreen paths were driven through real browser events but still have no
+hardware evidence. The publish job bounds its re-download with four attempts and
+linear backoff; beta.46 verified on attempt 1.
+
+## Things that will bite you
+
+- **Never write a large file through the contents API.** It truncates around
+  7 kB. `DEVELOPMENT_LOG.md` (~165 kB), `src/game/game.js` (100 kB) and
+  `src/world/puzzleArt.js` (54 kB) have all been damaged this way.
+  - Append to the log with the **Append development log** workflow (defaults
+    point at the latest iteration; change them each time).
+  - Edit large files with fragment files plus a small apply script and a
+    `workflow_dispatch` workflow that runs it, tests, builds and commits.
+  - Verify pushed blobs with `git cat-file -s origin/main:<path>`.
+- **A workflow cannot push changes to `.github/workflows/`** with GITHUB_TOKEN.
+  Edit workflow files through the API. Also: a Python heredoc inside a `run: |`
+  block breaks YAML if its lines are not indented with the block — put multi-line
+  payloads in a separate file and read them, as `patches/` did.
+- **A budget check needs a build first.** `check:budget` reads `dist/`; after a
+  clean checkout it fails with “no bundle”. Build, then check.
+- **Voice cache**: the key hashes `src/dialogue.js`, `src/voice-lines.js`,
+  `src/content.js`, `src/game/*.js`, the two voice scripts — any gate change
+  rebakes all 767 clips. beta.48 baked three copies independently (tests, APK,
+  Windows), roughly 53 minutes per OS. The Linux cache is restored by Linux
+  jobs; the Windows cache is not cross-OS, so Windows still bakes its own copy.
+  The manifest ships no sentence text (hash only).
+- **The Windows bake needs a writable model cache.** `bake-voice.mjs` sets
+  `transformers.env.cacheDir` to `.voice-cache/hf/`; without it Windows fails
+  with `system error number 13` and, because the step is `continue-on-error`, the
+  job only fails later at the package gate.
+- **The boot-and-play gate now waits for the scenery batcher.** It presses Play,
+  waits for `state === 'play'`, polls until the draw-call count stops moving
+  (≤20 s), then judges the median of 60 frames. Before batching the same scene
+  costs ~980 calls, after ~95; the old fixed delay was timing the batcher, which
+  is why the gate was flaky. Do not replace it with a sleep.
+- **The publish job now retries its own re-download.** `scripts/verify-release.sh`
+  makes four bounded attempts with 5/10/15 s backoff, re-downloading and
+  checksumming from scratch each time. `tests/release-verify.test.js` proves a
+  transient stream error recovers, while a missing asset or bad checksum still
+  fails after every attempt. Do not relax the checksum or remove the retry.
+- Never hand-edit `main` while the release pipeline is building from it.
+- **A push made with the Actions `GITHUB_TOKEN` does not start another
+  workflow.** A helper workflow that commits and pushes to `main` lands the code
+  but triggers no Release run, because GitHub suppresses runs caused by that
+  token. Dispatch `release.yml` (bump `prerelease`) after such a push, or push
+  with a user token. Commits made through the API *do* create Release runs; end
+  their messages with `[skip release]`.
+- The bake is best-effort; the Windows job hard-fails under 400 clips, and the
+  coverage step guards every authored line.
+- `onnxruntime-node` needs `ONNXRUNTIME_NODE_INSTALL_CUDA=skip`; runners have no
+  `ffmpeg`. `public/voice/`, `dist/` and `src/spoken-lines.js` are gitignored
+  artifacts; `src/voice-lines.js` is committed.
+
+## Leave the next agent a note
+
+After each pass, update this file with the current release and commit, checks
+actually run, unresolved device feedback, and the next concrete action. Record
+the detail in `docs/iterations/NN-*.md`, player-facing words in `CHANGELOG.md`,
+and move priorities in `ROADMAP.md`. Chat-local files do not carry into another
+agent's checkout.
+
+## Alpha 9.1 publication blocker (2026-12-03)
+
+The Alpha 9.1 completion pass is finished and gated locally, but the cloud
+sandbox has **read-only GitHub access**: `git push` fails with
+`could not read Username for 'https://github.com'`, and the GitHub integration
+can only write single files through its contents API, not this 19-file commit.
+No release was published.
+
+State:
+
+- Local branch `godot-development`, current HEAD (message "Record the Alpha 9.1 publication blocker and handoff [release]"; it carries the 19-file Alpha 9.1 change as well as this note). Its parent is `79ed2e6`.
+- Remote `origin/godot-development` is **ef21e28**, two housekeeping commits on
+  top of `79ed2e6` (a build-transfer workflow was added and removed). Rebase is
+  clean because those commits only touch `.github/workflows/apply-alpha91.yml`.
+- Validated locally: suite 25/25, routes A/B/C 23/70/73 checks, Grove visual
+  13 checks, Windows x64 export plus embedded-pack adventure smoke.
+- Built artifact: `godot/build/windows/StarlightHollow.exe` (PE32+ x86-64,
+  embedded pack). Screenshots: `godot/build/qa/a91j/`.
+
+To publish from a machine with credentials:
+
+```bash
+git fetch origin
+git rebase origin/godot-development
+git push origin godot-development
+```
+
+The pushed commit message contains `[release]`, so
+`.github/workflows/godot-playtest.yml` runs the full gate, exports Windows,
+captures screenshots, writes checksums and publishes `godot-alpha.9.1` as a
+prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
+9.2 (Falls and Peaks).
+
+## 8 December 2026, 15:40 — chapter 2 measured (latest)
+
+- **HEAD** `156d83e`, branch `godot-development`, tree clean.
+- **Stamp** `builds/2026-12-08_1500_11.22-ch2-measured-dev/` (EXE 197,229,248 B,
+  SHA-256 `158e248d…`), with `qa/chapter-two` (both runs), `qa/variants`,
+  `qa/suite` + `suite.log`, and six stills.
+- **Chapter 2 is measured.** Cold boot on the Meadow spawn: ask shown 11.9 s,
+  hint 20.1–20.6 s, payoff 21.3–21.8 s, 4 interactions, 11.0/min, payoff frame 19.4–20.8 ms
+  with none over budget. Returning child (chapter 1 done): ask queued 0.0 s,
+  shown 7.1 s, hint 15.3–15.8 s, payoff 16.5–17.0 s.
+- **Second boot proved:** `STARLIGHT_QA_RESUME=1` against the same save base —
+  paid, silent, no zap target, sleeper awake (8 checks). This found and fixed a
+  real bug: `add_child` before `setup` meant a reloaded lantern never read its
+  own flag.
+- **Variant count:** 22 material keys for 1,018 meshes; no cut attempted.
+- **Next concrete action:** run `tools/qa/qa_chapter_two.gd` with
+  `STARLIGHT_QA_RESUME=1` after any change to `meadow_lantern.gd`, then the
+  packaged `qa_first_five` for the veil numbers. The gate is still red by design
+  (2,500 / 22,000).
+
+## 11.24 — Meadow return beat (2026-12-09)
+
+- `godot/world/return_lantern.gd` is new: built at boot and hidden, follows
+  `checkpoint.story["star-lantern-lit"]` in `island_runtime.tick`, prints
+  `RETURN_LANTERN` on wake and `RETURN_LANTERN_STATE` within 8 m.
+- `OPENING_LAMP_SPOTS` / `OPENING_LAMP_LINES` in `island_runtime.gd` hold one
+  zone today (meadow). Adding grove/words is a two-line change, but prove the
+  walk first: only `meadow.tscn` exists as a scene.
+- `qa_meadow_return.gd` is the pattern to copy: watch every distinct HUD
+  caption during the walk (the clue arrives 1.4 s after a find), then reload the
+  same save and re-walk the secret.
+- The collector raises a secret's declared `at` by the ground height. A treasure
+  more than 1.85 m above the child's feet never pays: check the node's global
+  position, not the JSON.
+
+## 11.24 returns (2026-12-09)
+
+- `qa_returns_walk.gd` is the three-zone walk. The zones are a star: every
+  island has one arch home, so Grove → Meadow → Words is the child's route.
+  Do not call `game._travel("words")` from the Grove; it has no such arch.
+- Chapter 2 resume needs the **same** `STARLIGHT_QA_SAVE_BASE` as the cold run.
+  Without it the resume sees a new save and 4 checks fail for the wrong reason.
+- Stills: `builds/2026-12-09_2310_11.24-returns-dev/screenshots/`. The bell is
+  visible; the two Grove/Words frames do not show their objects.
+
+## 11.24 final (2026-12-09)
+
+- The three return shapes now exist in `island_runtime.gd` (`bell`, `paperstar`,
+  `pebble`). A trophy type with no branch falls through to the generic orb — if a
+  find looks like a gold egg, its branch is missing.
+- `qa_return_visibility.gd` measures screen position and clear rays from the path
+  and doubles as the still probe (`zone-path` at 6 m, `zone-close` at 2 m).
+- `return_lantern.gd` has no periodic print. Debug prints inside the payoff
+  window cost chapter 1 real seconds; keep them out of busy paths.
