@@ -10,7 +10,7 @@ extends "res://tools/qa/qa_base.gd"
 ## prove the model node, its seven material surfaces, its span and that no
 ## plank-sized box mesh is left in the decreed bridge footprint.
 
-const BRIDGE := Vector3(-18.2, -1.36, 8.0)
+const BRIDGE := Vector3(-13.0, -1.36, 7.5)
 const EYE := 1.45
 
 

@@ -700,9 +700,11 @@ func _build_pond_bridge() -> void:
 	deck.collision_mask = 0
 	var deck_shape := CollisionShape3D.new()
 	var deck_box := BoxShape3D.new()
-	deck_box.size = Vector3(8.2, 0.18, 4.0)
+	# Narrowed to the authored deck: 3.36 m between the parapets, and its top
+	# sits at the deck ends so the crown is a small step, not a float.
+	deck_box.size = Vector3(8.2, 0.18, 3.36)
 	deck_shape.shape = deck_box
-	deck_shape.position = Vector3(-13.0, WATER_LEVEL + 0.36, 7.5)
+	deck_shape.position = Vector3(-13.0, WATER_LEVEL + 0.28, 7.5)
 	deck.rotation.y = atan2(5.0, -4.0)
 	deck.add_child(deck_shape)
 	add_child(deck)
