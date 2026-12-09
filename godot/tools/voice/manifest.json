@@ -1961,7 +1961,25 @@
       "pool": "opening",
       "ms": 4400,
       "bytes": 34240
+    },
+    "secret-crate-2f9a1c40": {
+      "hash": "d9ef52edaeda",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A tiny brass bell on top of the crate! It rings when the wind finds it.",
+      "pool": "opening",
+      "ms": 4600,
+      "bytes": 36873
+    },
+    "return-meadow-3d1f8a55": {
+      "hash": "c60b2b473320",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A small lantern by the path. It woke when the big light did.",
+      "pool": "opening",
+      "ms": 4075,
+      "bytes": 33127
     }
   },
-  "updated": "2026-12-08T18:58:51.051Z"
+  "updated": "2026-12-09T04:06:28.959Z"
 }

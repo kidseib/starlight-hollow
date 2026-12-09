@@ -114,7 +114,7 @@
         "at": [
           -2.7,
           0,
-          6.0
+          6
         ],
         "zone": "grove",
         "kind": "guardian",
@@ -124,7 +124,7 @@
         "at": [
           -1.25,
           0,
-          5.0
+          5
         ],
         "zone": "falls",
         "kind": "letterling",
@@ -142,7 +142,7 @@
       },
       {
         "at": [
-          2.0,
+          2,
           0,
           5.6
         ],
@@ -175,13 +175,16 @@
       "fog": 15915460,
       "ambient": 16767160,
       "sun": 16758126,
-      "sun_angle": [-18, -50],
+      "sun_angle": [
+        -18,
+        -50
+      ],
       "sun_energy": 0.78,
       "ambient_energy": 0.55,
       "background_energy": 0.86,
       "fog_density": 0.00035,
       "fog_sky_affect": 0.12,
-      "stars": 0.0,
+      "stars": 0,
       "lamp": 0.12,
       "sky_curve": 0.23,
       "line": [
@@ -197,14 +200,17 @@
       "fog": 14545891,
       "ambient": 15004376,
       "sun": 16774870,
-      "sun_angle": [-64, -22],
+      "sun_angle": [
+        -64,
+        -22
+      ],
       "sun_energy": 0.95,
       "ambient_energy": 0.54,
       "background_energy": 0.84,
       "fog_density": 0.00022,
       "fog_sky_affect": 0.08,
-      "stars": 0.0,
-      "lamp": 0.0,
+      "stars": 0,
+      "lamp": 0,
       "sky_curve": 0.18,
       "line": [
         "hour-green-noon",
@@ -219,15 +225,18 @@
       "fog": 14149864,
       "ambient": 14280932,
       "sun": 16773326,
-      "sun_angle": [-22, -100],
+      "sun_angle": [
+        -22,
+        -100
+      ],
       "sun_energy": 0.62,
       "ambient_energy": 0.58,
       "background_energy": 0.88,
       "fog_density": 0.00075,
-      "fog_sky_affect": 0.20,
-      "stars": 0.0,
+      "fog_sky_affect": 0.2,
+      "stars": 0,
       "lamp": 0.28,
-      "sky_curve": 0.20,
+      "sky_curve": 0.2,
       "line": [
         "hour-mist",
         "Mist! The whole island is wearing a cloud as a hat. Very mysterious."
@@ -241,9 +250,12 @@
       "fog": 16765851,
       "ambient": 16765600,
       "sun": 16754770,
-      "sun_angle": [-10, -35],
+      "sun_angle": [
+        -10,
+        -35
+      ],
       "sun_energy": 0.74,
-      "ambient_energy": 0.50,
+      "ambient_energy": 0.5,
       "background_energy": 0.86,
       "fog_density": 0.00045,
       "fog_sky_affect": 0.14,
@@ -263,11 +275,14 @@
       "fog": 13209502,
       "ambient": 11045816,
       "sun": 16747882,
-      "sun_angle": [-3, -28],
+      "sun_angle": [
+        -3,
+        -28
+      ],
       "sun_energy": 0.55,
-      "ambient_energy": 0.40,
+      "ambient_energy": 0.4,
       "background_energy": 0.88,
-      "fog_density": 0.00060,
+      "fog_density": 0.0006,
       "fog_sky_affect": 0.18,
       "stars": 0.55,
       "lamp": 0.82,
@@ -285,13 +300,16 @@
       "fog": 14217456,
       "ambient": 14741736,
       "sun": 16774344,
-      "sun_angle": [-58, -10],
+      "sun_angle": [
+        -58,
+        -10
+      ],
       "sun_energy": 0.92,
       "ambient_energy": 0.56,
       "background_energy": 0.84,
-      "fog_density": 0.00030,
-      "fog_sky_affect": 0.10,
-      "stars": 0.0,
+      "fog_density": 0.0003,
+      "fog_sky_affect": 0.1,
+      "stars": 0,
       "lamp": 0.05,
       "sky_curve": 0.18,
       "line": [
@@ -307,14 +325,17 @@
       "fog": 3095125,
       "ambient": 5592463,
       "sun": 12175359,
-      "sun_angle": [-24, 150],
+      "sun_angle": [
+        -24,
+        150
+      ],
       "sun_energy": 0.38,
       "ambient_energy": 0.34,
       "background_energy": 0.92,
       "fog_density": 0.00045,
-      "fog_sky_affect": 0.20,
-      "stars": 1.0,
-      "lamp": 1.0,
+      "fog_sky_affect": 0.2,
+      "stars": 1,
+      "lamp": 1,
       "sky_curve": 0.28,
       "line": [
         "hour-night",
@@ -667,7 +688,7 @@
             "kind": "mossy",
             "at": [
               -7.8,
-              0.0,
+              0,
               15.2
             ]
           },
@@ -678,7 +699,7 @@
             "rise": 2.85,
             "at": [
               5.6,
-              0.0,
+              0,
               13.2
             ]
           },
@@ -687,17 +708,17 @@
             "kind": "bud",
             "rise": 6.2,
             "at": [
-              0.0,
-              0.0,
-              4.0
+              0,
+              0,
+              4
             ]
           }
         ],
         "starling": {
           "id": "meadow-starling",
           "at": [
-            17.0,
-            0.0,
+            17,
+            0,
             2.2
           ],
           "found": [
@@ -707,9 +728,19 @@
         },
         "spark": {
           "id": "meadow-first-spark",
-          "at": [-6.5, 0.0, 24.5],
-          "found": ["opening-spark-found", "A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you."],
-          "hint": ["opening-spark-hint", "Ooh! Something is sparkling in that little tree. Look up!"]
+          "at": [
+            -6.5,
+            0,
+            24.5
+          ],
+          "found": [
+            "opening-spark-found",
+            "A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you."
+          ],
+          "hint": [
+            "opening-spark-hint",
+            "Ooh! Something is sparkling in that little tree. Look up!"
+          ]
         },
         "intro": [
           "opening-lantern-ask",
@@ -765,11 +796,18 @@
             "Honey has been looking for a brave explorer. That explorer is you."
           ]
         ],
-        "cinematic_at": [0.35, 4.8, 9.2],
+        "cinematic_at": [
+          0.35,
+          4.8,
+          9.2
+        ],
         "cold_open": {
           "at": 13.4,
           "duration": 8.6,
-          "line_at": [1.0, 4.8],
+          "line_at": [
+            1,
+            4.8
+          ],
           "lines": [
             [
               "opening-cold-open-ahem",
@@ -781,8 +819,14 @@
             ]
           ],
           "cues": [
-            ["snore", 0.25],
-            ["leaf", 3.4]
+            [
+              "snore",
+              0.25
+            ],
+            [
+              "leaf",
+              3.4
+            ]
           ]
         }
       },
@@ -841,9 +885,9 @@
         {
           "id": "meadow-kettle",
           "at": [
-            -6.0,
+            -6,
             -1.27,
-            18.0
+            18
           ],
           "color": 14259525,
           "trophy": "kettle",
@@ -859,7 +903,7 @@
         {
           "id": "meadow-teacup",
           "at": [
-            -3.0,
+            -3,
             -1.24,
             18.6
           ],
@@ -876,6 +920,23 @@
             "A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm."
           ],
           "gate": null
+        },
+        {
+          "id": "meadow-crate-bell",
+          "at": [
+            11,
+            -0.75,
+            22
+          ],
+          "color": 16765286,
+          "trophy": "bell",
+          "name": "Crate Bell",
+          "reward": 10,
+          "found": [
+            "secret-crate-2f9a1c40",
+            "A tiny brass bell on top of the crate! It rings when the wind finds it."
+          ],
+          "gate": null
         }
       ],
       "chapter": {
@@ -885,7 +946,20 @@
       }
     },
     "grove": {
-      "trails": [[-19, 9], [18, 12], [3, -9]],
+      "trails": [
+        [
+          -19,
+          9
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          3,
+          -9
+        ]
+      ],
       "shard": [
         -38.25473727159717,
         -0.28414799622158915,
@@ -1542,9 +1616,9 @@
         {
           "id": "grove-between-bell",
           "at": [
-            14.0,
+            14,
             -0.15,
-            23.0
+            23
           ],
           "color": 14263361,
           "trophy": "bell",
@@ -1823,9 +1897,9 @@
           "model": "Curio0",
           "kind": "leaf",
           "offset": [
-            7.0,
-            0.0,
-            -1.0
+            7,
+            0,
+            -1
           ],
           "gather": true,
           "regrow": 22,
@@ -2738,7 +2812,7 @@
         {
           "id": "falls-lastdrop",
           "at": [
-            3.0,
+            3,
             0.212,
             13.2
           ],
@@ -2769,7 +2843,7 @@
           0,
           14
         ],
-        "yaw": 0.0,
+        "yaw": 0,
         "wonder": [
           "landmark-falls",
           "This wheel once counted every drop of the falls. Listen to it turn."
@@ -3483,7 +3557,7 @@
           0,
           14
         ],
-        "yaw": 0.0,
+        "yaw": 0,
         "wonder": [
           "landmark-peaks",
           "This spire remembers every pattern the mountain ever made."
@@ -6102,7 +6176,7 @@
           0,
           14
         ],
-        "yaw": 0.0,
+        "yaw": 0,
         "wonder": [
           "landmark-words",
           "This little stage is waiting for a story. Yours is the best one."
@@ -6827,7 +6901,7 @@
           0,
           14
         ],
-        "yaw": 0.0,
+        "yaw": 0,
         "wonder": [
           "landmark-cove",
           "This lighthouse has kept every boat safe. Its light still remembers the way home."
@@ -7512,7 +7586,7 @@
           0,
           22
         ],
-        "yaw": 0.0,
+        "yaw": 0,
         "wonder": [
           "hollow-wonder-moon",
           "The Moon Observatory has been waiting for someone who could see the quiet. It hums a little thank-you."

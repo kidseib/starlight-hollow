@@ -726,5 +726,19 @@
     "speed": 1.05,
     "pool": "opening",
     "text": "You did it! The light is climbing. Look, the first sleeper is waking."
+  },
+  {
+    "id": "secret-crate-2f9a1c40",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "A tiny brass bell on top of the crate! It rings when the wind finds it."
+  },
+  {
+    "id": "return-meadow-3d1f8a55",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "A small lantern by the path. It woke when the big light did."
   }
 ]

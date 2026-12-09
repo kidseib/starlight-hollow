@@ -29,6 +29,16 @@ var checkpoint: AdventureSave
 var definition: Dictionary
 var lessons: Array[LessonStation] = []
 var portals: Array[Node3D] = []
+var opening_lamp
+
+## One small standing lantern per opening zone, just off the path, asleep
+## until the Star Lantern wakes. The point of it is the second visit.
+const OPENING_LAMP_SPOTS := {
+	"meadow": Vector3(-8.5, 0.0, 10.5),
+}
+const OPENING_LAMP_LINES := {
+	"meadow": ["return-meadow-3d1f8a55", "A small lantern by the path. It woke when the big light did."],
+}
 var meadow_answer
 var friends: Array[Node3D] = []
 var friends_by_id: Dictionary = {}
@@ -163,6 +173,8 @@ func _ready() -> void:
 		_add_portal(spec)
 	if id == "grove":
 		_add_meadow_answer()
+	if OPENING_LAMP_SPOTS.has(id):
+		_add_opening_lamp()
 	_add_landmark()
 	_add_island_hour()
 	_add_watchers()
@@ -346,6 +358,9 @@ func note_line(id: String) -> void:
 func tick(delta: float, explorer: Explorer) -> void:
 	if meadow_answer != null:
 		meadow_answer.tick(delta, explorer)
+	if opening_lamp != null:
+		opening_lamp.wake(bool(checkpoint.story.get("star-lantern-lit", false)))
+		opening_lamp.tick(delta, explorer)
 	if not enabled:
 		return
 	time += delta
@@ -899,6 +914,21 @@ func _place_berry(adventure_route: bool) -> void:
 
 ## The hoop the Meadow's beacon sends through its gate waits on the Grove side of
 ## the arch the child arrives through, so following it lands them where it is.
+## Built at boot and hidden, so the mesh and its material are warm before the
+## child can see them; the flag only turns the light on.
+func _add_opening_lamp() -> void:
+	var at: Vector3 = OPENING_LAMP_SPOTS[id]
+	at.y = _ground_at(at.x, at.z)
+	opening_lamp = load("res://world/return_lantern.gd").new()
+	print("OPENING_LAMP build id=%s made=%s at=%s" % [id, str(opening_lamp != null), str(at.round())])
+	if opening_lamp == null:
+		return
+	opening_lamp.name = "ReturnLantern"
+	add_child(opening_lamp)
+	opening_lamp.setup(at, OPENING_LAMP_LINES[id])
+	opening_lamp.spoke.connect(func(line: Array) -> void: narrated.emit(line))
+
+
 func _add_meadow_answer() -> void:
 	var arrival: Vector3 = AdventureContent.vec(definition.spawn)
 	meadow_answer = load("res://world/grove_answer.gd").new()
