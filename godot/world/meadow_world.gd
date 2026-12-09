@@ -435,6 +435,7 @@ func _build_star_tree() -> void:
 	_rebase_tree_parts(star_tree)
 	_add_tree_collision(star_tree, 1.45, 5.0)
 	_shape_star_tree(star_tree)
+	_dress_star_tree()
 	_fit_tree_face(star_tree)
 	var moss := StandardMaterial3D.new()
 	moss.albedo_color = Color("#5d8f45")
@@ -644,6 +645,43 @@ func _shape_star_tree(tree: Node3D) -> void:
 			if i % 2 == 0:
 				var twig_end := to + Vector3(cos(angle + 0.5) * reach * 0.45, height * 0.07, sin(angle + 0.5) * reach * 0.45)
 				_branch(self, to, twig_end, trunk_width * 0.8, bark)
+
+
+## The Star Tree is the landmark, and at 8 m its trunk read as a flat slab: one
+## bark value, a straight edge, no roots. This adds a flare at the foot, four
+## strips of different bark, and five roots that break the silhouette.
+func _dress_star_tree() -> void:
+	var foot := height_at(0.0, 4.0)
+	var dark := Scenery.material(Color("#5d3f2b"), 0.9)
+	var mid := Scenery.material(Color("#6f4d33"), 0.9)
+	var pale := Scenery.material(Color("#84603f"), 0.9)
+	# The flare: a wide, shallow taper so the trunk meets the ground instead of
+	# dropping into it.
+	var flare := CylinderMesh.new()
+	flare.top_radius = 1.15
+	flare.bottom_radius = 2.35
+	flare.height = 1.5
+	flare.radial_segments = 18
+	var skirt := Scenery.place(self, flare, Vector3(0, foot + 0.62, 4.0), dark)
+	skirt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	# Four vertical bark strips, each a different value, so the trunk turns.
+	var strips := [dark, mid, pale, mid]
+	for i in 4:
+		var angle := TAU * float(i) / 4.0 + 0.35
+		var strip := Scenery.column(self, 0.22, 3.4, Vector3(cos(angle) * 1.32, foot + 1.9, 4.0 + sin(angle) * 1.32), strips[i], 7)
+		strip.scale = Vector3(1.0, 1.0, 0.55)
+		strip.rotation.y = angle
+	# Five roots that leave the flare and break the straight edge at 8 m.
+	for i in 5:
+		var angle := TAU * float(i) / 5.0 + 0.2
+		var root := CylinderMesh.new()
+		root.top_radius = 0.16
+		root.bottom_radius = 0.42
+		root.height = 2.2
+		root.radial_segments = 8
+		var piece := Scenery.place(self, root, Vector3(cos(angle) * 2.3, foot + 0.28, 4.0 + sin(angle) * 2.3), mid)
+		piece.rotation = Vector3(0.0, -angle, PI * 0.5)
+		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 func _fit_tree_face(tree: Node3D) -> void:

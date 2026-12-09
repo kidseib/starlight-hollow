@@ -116,10 +116,14 @@ func _shot(name: String, stand: Vector3, look: Vector3) -> void:
 	# sky measured apart, plus their ratio.
 	var near_ground := _region(image, Rect2(0.20, 0.88, 0.60, 0.10))
 	var middle := _region(image, Rect2(0.20, 0.40, 0.60, 0.10))
-	var sky := _region(image, Rect2(0.20, 0.02, 0.60, 0.08))
+	# The sky band is found from the camera, not guessed: the horizon is the
+	# screen row of a far point at eye height, and the band sits just above it.
+	var horizon := _horizon_row(explorer.camera)
+	var sky_rect := Rect2(0.20, maxf(0.01, horizon - 0.13), 0.60, 0.10)
+	var sky := _region(image, sky_rect)
 	var ratio := near_ground / maxf(sky, 0.001)
-	print("LOOK name=%s at=%s look=%s range=%.3f colours=%d mean=%.3f ground=%.3f middle=%.3f sky=%.3f ground_sky=%.2f file=%s" % [
-		name, str(stand.round()), str(look.round()), stats[0], stats[1], stats[2], near_ground, middle, sky, ratio, png.get_file()])
+	print("LOOK name=%s at=%s look=%s range=%.3f colours=%d mean=%.3f ground=%.3f middle=%.3f sky=%.3f ground_sky=%.2f horizon=%.3f skyrect=(%.2f,%.2f,%.2f,%.2f) file=%s" % [
+		name, str(stand.round()), str(look.round()), stats[0], stats[1], stats[2], near_ground, middle, sky, ratio, horizon, sky_rect.position.x, sky_rect.position.y, sky_rect.size.x, sky_rect.size.y, png.get_file()])
 	# Name what fills five points of the frame, so a look note says what the eye
 	# meets and not what it was expected to meet.
 	var camera: Camera3D = explorer.camera
@@ -162,6 +166,14 @@ func _cast(from: Vector3, dir: Vector3) -> Array:
 					var mat := item.mesh.surface_get_material(s)
 					best_mat = "" if mat == null else String(mat.resource_name)
 	return [best_name, best_mat, best]
+
+
+## The screen row of the horizon: project a far point at the camera's height.
+func _horizon_row(camera: Camera3D) -> float:
+	var at := camera.global_position
+	var far := at + Vector3(-camera.global_transform.basis.z.x, 0.0, -camera.global_transform.basis.z.z).normalized() * 500.0
+	var row := camera.unproject_position(far).y / maxf(1.0, camera.get_viewport().get_visible_rect().size.y)
+	return clampf(row, 0.0, 1.0)
 
 
 ## Mean brightness inside a rectangle given in 0-1 frame coordinates.

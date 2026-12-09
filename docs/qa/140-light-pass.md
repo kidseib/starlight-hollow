@@ -96,3 +96,55 @@ What the numbers say:
 - The canopy lift: the ambient change is in, but the bridge frame's sky and
   canopy are unchanged to two decimals, so the step is not achieved yet.
 - The lantern's pale slab child: not found, so not fixed.
+
+## 5. The child table (docs/qa/141-lantern-children.md)
+
+Hiding each of the 28 `StarlightLanternSky` children in turn, at the spawn, and
+reading the near-ground region after each: **no single child clears the slab.**
+The largest fall is index 14 at 0.179; the child the bottom ray named,
+`@MeshInstance3D@1867` (index 23), moves the region by only 0.007. The baseline
+with every child visible is **0.230**, not the 0.850 the level-look frame shows.
+
+So the pale slab is not one child of the lantern: it appears only in the
+level-look frame (`meadow-01-spawn`, camera aimed at (-5, -1, 21)) and not at the
+default spawn view. It is view-dependent and is the ground/shader seen at that
+grazing angle, still unexplained. Defect 1 is **not resolved**; the evidence
+rules out all 28 children.
+
+## 6. The sky measurement, corrected
+
+The sky band is now placed from the camera, not guessed: the horizon row is the
+screen row of a far point at eye height, and the band is the 10% strip just above
+it. Every `LOOK` line prints `horizon=` and `skyrect=` so the rectangle can be
+checked by eye.
+
+| frame | horizon row | sky rect (x, y, w, h) | sky | ground | ratio |
+|---|---|---|---|---|---|
+| `meadow-01-spawn` | 0.296 | 0.20, 0.17, 0.60, 0.10 | 0.513 | 0.852 | 1.66 |
+| `meadow-02-market-8m` | 0.500 | 0.20, 0.37, 0.60, 0.10 | 0.425 | 0.352 | 0.83 |
+| `meadow-03-market-4m` | 0.479 | 0.20, 0.35, 0.60, 0.10 | 0.461 | 0.311 | 0.67 |
+| `meadow-04-market-counter` | 0.495 | 0.20, 0.36, 0.60, 0.10 | 0.576 | 0.451 | 0.78 |
+| `meadow-06-bridge-pond` | 0.568 | 0.20, 0.44, 0.60, 0.10 | 0.368 | 0.377 | 1.02 |
+| `meadow-05-ledge-below` | 0.566 | 0.20, 0.44, 0.60, 0.10 | 0.581 | 0.394 | 0.68 |
+
+At the **bridge the strip above the horizon is canopy, not sky**: the frame's top
+is leaves. That frame cannot prove a ground-to-sky ratio, so it does not. The
+market frames do: 0.83, 0.67 and 0.78, so the floor is darker than the sky there.
+
+## 7. The pond canopy and the Star Tree trunk
+
+- **Canopy: not achieved.** The bridge's middle (near foliage) is 0.386 and its
+  measured band above the horizon is 0.368 — but that band is leaves, so the
+  "three steps" cannot be shown in this frame. Lifting the shadow side more would
+  need the band to be real sky, which this stand does not have.
+- **Trunk: partly done.** The Star Tree gains a foot flare, four bark strips of
+  different values and five roots (`_dress_star_tree`). They sit below the eye in
+  the 8 m frame, and that frame's left half is the trunk at **2.2 m from the
+  camera** (the stand is beside the tree), so no dress can clear the frame there.
+  The trunk's silhouette is improved for views that see its foot.
+
+## 8. Stamp
+
+**No `11.33-look` stamp.** Defect 1 (the pale slab) is unresolved and defect 3
+(the canopy against a real sky) is not measurable at its stand. Per the brief, a
+look build is stamped only when all four land.
