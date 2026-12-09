@@ -205,10 +205,22 @@ func _scenario() -> void:
 		_check(false, "The measure switches to the Leafwhisk with Q")
 		return
 	await _turn_to(game.opening.tangles[0].global_position, 0.15)
+	# Diagnostic only, not a check: name the child's own distance to each vine at
+	# the moment the whisk is held, so a failed measure can be read as distance
+	# instead of guessed at.
+	var nearest := 99.0
+	var nearest_plan := 99.0
+	for vine: Node3D in game.opening.tangles:
+		var eye: Vector3 = explorer.camera.global_position
+		nearest = minf(nearest, eye.distance_to(vine.global_position))
+		nearest_plan = minf(nearest_plan, Vector2(eye.x - vine.global_position.x, eye.z - vine.global_position.z).length())
+	print("LEAFWHISK at=%s tangles=%d nearest=%.2f plan=%.2f range=5.80" % [
+		str(explorer.global_position.round()), game.opening.tangles.size(), nearest, nearest_plan])
 	_key(KEY_E, true)
 	await _frames(300)
 	_key(KEY_E, false)
 	await _frames(10)
+	print("LEAFWHISK after rescue=%s tangles=%d" % [str(game.opening.rescue_ready), game.opening.tangles.size()])
 	if not game.opening.rescue_ready:
 		_check(false, "Holding the Leafwhisk frees Mossy Puff on the measure")
 		return

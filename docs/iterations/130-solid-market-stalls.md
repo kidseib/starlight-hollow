@@ -89,6 +89,35 @@ with a sliver of mustard behind; the square reads as a group at 12 m. One honest
 sentence: **the square reads as a market at 12 m, one stall reads at 8 m.** The
 special reads straight on.
 
+## Counter face (this pass)
+
+The blank counter front got vertical plank seams, a darker base skirt, two
+cross-braces, wear along the front edge, and goods on the top line: a clay bowl,
+a folded cloth and a crate leaning on the end. The common stall is now 1,481
+triangles, 116,308 bytes, 11 surfaces. The 4 m still from the child's camera was
+re-shot (`build/qa/135.stalls`). **It still reads as a flat tan panel**: the new
+seams and braces are on the counter front, but the frame at 4 m is filled by the
+large upper face, and I could not see them in the still. The face fix is in the
+model and does not yet show. That remains the open look issue.
+
+## The chapter 1 gate on this tree
+
+`qa_opening_loop` measures the child's **route time from spawn to the lit sky
+lantern** (bar < 86 s), not touches. On this tree it reads **83.7 s**, 13
+interactions, 9.3/min, 8 fun touches. The same gate at the lanterns stamp read
+**82.5 s**, 13, 9.1/min, 9 fun. The 8 failures it reports are the known chapter-2
+tail and the route max-step check, the same 8 recorded at the green stamp.
+
+The Leafwhisk step passed twice on this tree with a wide margin: the child stood
+**1.43 m** from the nearest vine (plan 1.40 m) against a 5.8 m range, and all
+three vines cleared. One audit run failed that step. The failure did not repeat
+in two runs, the vines are 14 m from the market and no stall collider lies on the
+spawn-to-vine path, so the cause is the walk's stopping position, not the market.
+No threshold, range or check was changed.
+
+`first_sixty` measures something else: **touches on the opening pickup chain per
+minute** (31/min, bar 12). The two numbers are never interchangeable.
+
 ## Left alone
 
 The 5.3 s `first_sixty` gap predates the stalls and is a known open item. The

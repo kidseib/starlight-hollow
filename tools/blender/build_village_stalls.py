@@ -199,6 +199,23 @@ def build_stall():
     box("CounterRail", (2.30, 0.06, 0.06), (0, 0.26, 0.92), dark)
     for sx in (-1, 1):
         box("CounterLeg%d" % sx, (0.07, 0.92, 0.07), (sx * 1.00, 0.45, 0.90), dark)
+    # The counter face a child stands at: vertical plank seams over a darker
+    # skirt, two cross-braces and wear along the front edge. Cheap, same timber.
+    box("CounterSkirt", (2.36, 0.16, 0.06), (0.0, 0.10, 1.03), dark)
+    for i in range(5):
+        box("CounterSeam%d" % i, (0.035, 0.50, 0.035), (-1.04 + i * 0.52, 0.70, 1.035), dark)
+    for pair in ((1.0, 0.32), (-1.0, -0.32)):
+        brace = box("CounterBrace%d" % pair[0], (2.02, 0.07, 0.03), (0.0, 0.70, 1.04), worn)
+        brace.rotation_euler[2] = math.radians(pair[1] * 34.0)
+    for i in range(3):
+        box("CounterWear%d" % i, (0.30, 0.03, 0.06), (-0.78 + i * 0.72, 0.985, 1.005), dark)
+    # Goods that break the top line: a clay bowl, a folded cloth, a leaning crate.
+    cone("CounterBowl", 0.20, 0.16, 0.11, (0.96, 1.02, 0.54), p["clay"], 8)
+    cylinder("CounterBowlIn", 0.17, 0.02, (0.96, 1.06, 0.54), p["fruit_a"], 8)
+    box("CounterCloth", (0.44, 0.06, 0.34), (-0.22, 1.01, 0.60), cloth, rot=(0, math.radians(7), 0))
+    box("CounterClothFold", (0.30, 0.05, 0.22), (-0.24, 1.06, 0.62), p["cloth_alt"], rot=(0, math.radians(-5), 0))
+    lean = box("CounterCrate", (0.34, 0.34, 0.30), (1.14, 0.30, 0.72), worn, bev=0.01)
+    lean.rotation_euler[0] = math.radians(16.0)
 
     # Back shelves and a little hung sign.
     for y in (1.32, 1.78):
