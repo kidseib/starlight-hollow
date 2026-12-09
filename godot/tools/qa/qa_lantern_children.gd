@@ -16,8 +16,17 @@ func _scenario() -> void:
 		_check(false, "The lantern's sky group exists")
 		return
 	var spawn_at: Vector3 = explorer.global_position
+	# The defective frame is the level look at (-5, -1, 21), not the default
+	# view: aim the same way, or the table has nothing to do with the slab.
+	# Same camera as `qa_look`'s spawn frame: placed at eye height and looked at
+	# the same point, held current, so the slab is in the picture.
+	var ground: float = game.island._ground_at(spawn_at.x, spawn_at.z)
+	explorer.camera.global_position = Vector3(spawn_at.x, ground + 1.45, spawn_at.z)
+	explorer.camera.look_at(Vector3(-5.0, -1.0, 21.0), Vector3.UP)
+	explorer.camera.make_current()
+	await _frames(20)
 	var baseline := await _shot_ground("children-00-none", sky)
-	print("CHILD baseline ground=%.3f at=%s children=%d" % [baseline, str(spawn_at.round()), sky.get_child_count()])
+	print("CHILD baseline ground=%.3f at=%s children=%d rects=ground(0.20,0.88,0.60,0.10) middle(0.20,0.40,0.60,0.10)" % [baseline, str(spawn_at.round()), sky.get_child_count()])
 	var rows: Array[String] = []
 	rows.append("| index | name | class | AABB size (m) | near-ground mean | fall |")
 	rows.append("|---|---|---|---|---|---|")
@@ -61,6 +70,10 @@ func _order(sky: Node) -> Array[int]:
 func _aabb_text(node: Node3D) -> String:
 	var box := AABB()
 	var first := true
+	var own := node as MeshInstance3D
+	if own != null and own.mesh != null:
+		box = own.global_transform * own.get_aabb()
+		first = false
 	for item: Node in node.find_children("*", "MeshInstance3D", true, false):
 		var mesh_item := item as MeshInstance3D
 		if mesh_item == null or mesh_item.mesh == null:
