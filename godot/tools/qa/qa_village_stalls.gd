@@ -278,36 +278,54 @@ func _name_pixels(tag: String) -> void:
 	}
 	for label: String in points:
 		var screen: Vector2 = points[label] * view
-		var from := camera.project_ray_origin(screen)
-		var dir := camera.project_ray_normal(screen)
-		var best := INF
-		var best_name := "sky"
-		var best_mat := ""
-		for node: Node in world.find_children("*", "MeshInstance3D", true, false):
-			var item := node as MeshInstance3D
-			if item.mesh == null or not item.is_visible_in_tree():
-				continue
-			var inv := item.global_transform.affine_inverse()
-			var local_from := inv * from
-			var local_dir := ((inv * (from + dir)) - local_from).normalized()
-			for s in item.mesh.get_surface_count():
-				var arrays := item.mesh.surface_get_arrays(s)
-				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-				var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-				if indices.is_empty():
+		var hit := _cast(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
+		print("PIXEL %s %s -> %s [%s] %.2f m" % [tag, label, hit[0], hit[1], hit[2]])
+	# The goods have their own rays: each goods mesh's centre is projected and the
+	# camera ray that lands on it is cast, so the answer is "this jar is in the
+	# frame" or "a wall stands in front of it", by name.
+	for stall: Node in world.find_children("VillageStall*", "Node3D", true, false):
+		for goods: Node in stall.find_children("Goods", "Node3D", true, false):
+			for node: Node in goods.find_children("*", "MeshInstance3D", true, false):
+				var item := node as MeshInstance3D
+				var centre := item.global_position
+				if camera.is_position_behind(centre):
+					print("GOODS %s %s behind" % [tag, item.name])
 					continue
-				for i in range(0, indices.size(), 3):
-					var hit = Geometry3D.ray_intersects_triangle(local_from, local_dir,
-						verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]])
-					if hit == null:
-						continue
-					var d: float = from.distance_to(hit)
-					if d < best:
-						best = d
-						best_name = str(item.get_path())
-						var mat := item.mesh.surface_get_material(s)
-						best_mat = "" if mat == null else String(mat.resource_name)
-		print("PIXEL %s %s -> %s [%s] %.2f m" % [tag, label, best_name, best_mat, best])
+				var screen: Vector2 = camera.unproject_position(centre)
+				var aimed := _cast(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
+				print("GOODS %s %s -> %s [%s] %.2f m" % [tag, item.name, aimed[0], aimed[1], aimed[2]])
+
+
+## The first mesh surface a ray meets: name, surface material, distance.
+func _cast(from: Vector3, dir: Vector3) -> Array:
+	var best := INF
+	var best_name := "sky"
+	var best_mat := ""
+	for node: Node in world.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item.mesh == null or not item.is_visible_in_tree():
+			continue
+		var inv := item.global_transform.affine_inverse()
+		var local_from := inv * from
+		var local_dir := ((inv * (from + dir)) - local_from).normalized()
+		for s in item.mesh.get_surface_count():
+			var arrays := item.mesh.surface_get_arrays(s)
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			if indices.is_empty():
+				continue
+			for i in range(0, indices.size(), 3):
+				var hit = Geometry3D.ray_intersects_triangle(local_from, local_dir,
+					verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]])
+				if hit == null:
+					continue
+				var d: float = from.distance_to(hit)
+				if d < best:
+					best = d
+					best_name = str(item.get_path())
+					var mat := item.mesh.surface_get_material(s)
+					best_mat = "" if mat == null else String(mat.resource_name)
+	return [best_name, best_mat, best]
 
 
 ## The collider's plan rect in the stall's own frame.

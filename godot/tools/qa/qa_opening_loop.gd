@@ -137,6 +137,10 @@ var route_island := ""
 var last_route_position := Vector3.INF
 var max_horizontal_step := 0.0
 var teleport_frames := 0
+## The game's own fall rescue: a child who walks off the island rim drops below
+## the ground and is returned to the zone spawn. That is a real move, but it is
+## the game saving the child, not a route teleport. Count it on its own.
+var fall_rescues := 0
 var forced_control_frames := 0
 ## Simulation seconds since the route started: the sum of physics deltas, so a
 ## stalled machine shows up as a gap between this and the wall clock. Printed
@@ -160,7 +164,14 @@ func _physics_process(_delta: float) -> bool:
 		var step := Vector2(position.x - last_route_position.x, position.z - last_route_position.z).length()
 		max_horizontal_step = maxf(max_horizontal_step, step)
 		if step > 1.0:
-			teleport_frames += 1
+			# The islands sit near y 0; a sample ten metres down is under the world.
+			if last_route_position.y < -2.0:
+				# The previous sample was below the ground: this jump is the rescue.
+				fall_rescues += 1
+				print("OPENING_LOOP_FALL island=%s from=%s to=%s step=%.2f" % [route_island, str(last_route_position.round()), str(position.round()), step])
+			else:
+				teleport_frames += 1
+				print("OPENING_LOOP_JUMP island=%s from=%s to=%s step=%.2f frame=%d" % [route_island, str(last_route_position.round()), str(position.round()), step, Engine.get_physics_frames()])
 	last_route_position = position
 	if not explorer.active:
 		forced_control_frames += 1
@@ -513,7 +524,7 @@ func _scenario() -> void:
 		route_seconds, fun_total, story_events, interactions, per_minute, JSON.stringify(on_screen),
 	])
 	print("CHAPTER2: seconds=%.1f ask=%s ask_visible=%s hint=%s hint_visible=%s payoff=%s" % [chapter2.seconds, str(chapter2.ask), str(chapter2.ask_visible), str(chapter2.hint), str(chapter2.hint_visible), str(chapter2.payoff)])
-	_check(teleport_frames == 0, "The route makes no teleport-sized movement (max step %.2f m)" % max_horizontal_step)
+	_check(teleport_frames == 0, "The route makes no teleport-sized movement (max step %.2f m, %d fall rescues)" % [max_horizontal_step, fall_rescues])
 	_check(forced_control_frames == 0, "The route never forces the explorer active (inactive frames %d)" % forced_control_frames)
 	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=%d forced_control=%d max_step=%.2f" % [teleport_frames, forced_control_frames, max_horizontal_step])
 

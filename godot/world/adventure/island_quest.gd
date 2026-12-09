@@ -489,7 +489,10 @@ func _build_item(item: Dictionary) -> void:
 	var node := Node3D.new()
 	node.name = str(item.id)
 	add_child(node)
-	node.position = _ground_point(item.at)
+	# `lift` is a per-item placement correction in metres: the shell models are
+	# authored with their base below the origin, so a shell sits this much into
+	# the sand unless it is lifted. The sweep's ground rays measured the amount.
+	node.position = _ground_point(item.at) + Vector3.UP * float(item.get("lift", 0.0))
 	node.set_meta("base_y", node.position.y)
 	var model := _model(kind)
 	if kind == "treasure":

@@ -736,6 +736,7 @@ func _build_village_stalls() -> void:
 		# shape. The market ground was moved clear of every walked line first; the
 		# probe proves both the shapes and the clearance.
 		_add_stall_collider(stall, spec)
+		_build_stall_goods(stall, i)
 		if spec["lit"]:
 			var lamp := OmniLight3D.new()
 			lamp.name = "StallLamp"
@@ -757,6 +758,53 @@ func _build_village_stalls() -> void:
 		prop.set_meta("kind", kind)
 		add_child(prop)
 		_add_prop_collider(prop)
+
+
+## The goods on each counter: ten big shapes, one trade per stall, in colours
+## that are warmer or cooler than the timber and strong enough to survive the
+## awning's shade. The stall probe's rays name them by material, so a still can
+## say whether the goods read at 8 m. Shapes are 0.3-0.55 m, the size a child
+## sees from the path; no shape adds collision.
+func _build_stall_goods(stall: Node3D, index: int) -> void:
+	var root := Node3D.new()
+	root.name = "Goods"
+	stall.add_child(root)
+	match index:
+		0:
+			# A fruit pile: round, bright, six deep.
+			var fruit := [Color("#e2571f"), Color("#f0a11c"), Color("#cf3b2a")]
+			for i in 6:
+				var orb := Scenery.orb(root, 0.19 + 0.02 * (i % 3), Vector3(-0.72 + i * 0.28, 1.18, 0.60 + 0.06 * (i % 2)), _goods_material(fruit[i % 3], "goods_fruit"))
+				orb.scale = Vector3(1.0, 0.9, 1.0)
+		1:
+			# Folded cloth, then a bolt hanging over the front edge.
+			var cloth := [Color("#e8d9b8"), Color("#b8452f"), Color("#2f6f8f")]
+			for i in 3:
+				Scenery.box(root, Vector3(0.62, 0.17, 0.5), Vector3(-0.28 + i * 0.05, 1.03 + i * 0.17, 0.52), _goods_material(cloth[i], "goods_cloth"))
+			Scenery.box(root, Vector3(0.44, 1.10, 0.05), Vector3(0.62, 0.56, 0.99), _goods_material(Color("#b8452f"), "goods_cloth"))
+		2:
+			# Pottery for the special pavilion: three jars, one tall, pale and blue.
+			Scenery.column(root, 0.19, 0.44, Vector3(-0.50, 1.17, 0.62), _goods_material(Color("#f2e6cf"), "goods_pottery"), 10)
+			Scenery.column(root, 0.22, 0.56, Vector3(0.02, 1.23, 0.66), _goods_material(Color("#4d7ea8"), "goods_pottery"), 10)
+			Scenery.column(root, 0.15, 0.34, Vector3(0.52, 1.12, 0.60), _goods_material(Color("#d9a05b"), "goods_pottery"), 10)
+			Scenery.orb(root, 0.20, Vector3(0.52, 1.32, 0.60), _goods_material(Color("#f2e6cf"), "goods_pottery"))
+			# The pavilion's counter runs all the way round, and the 8 m still looks
+			# at its back, so the back gets its own jars.
+			Scenery.column(root, 0.20, 0.50, Vector3(-0.40, 1.20, -0.62), _goods_material(Color("#f2e6cf"), "goods_pottery"), 10)
+			Scenery.column(root, 0.16, 0.38, Vector3(0.10, 1.14, -0.60), _goods_material(Color("#4d7ea8"), "goods_pottery"), 10)
+			Scenery.column(root, 0.18, 0.44, Vector3(0.56, 1.17, -0.64), _goods_material(Color("#d9a05b"), "goods_pottery"), 10)
+		_:
+			# Roots and greens: squat, earthy, five in a row.
+			var roots := [Color("#c98a1e"), Color("#8f5a2a"), Color("#7c8f3a")]
+			for i in 5:
+				var orb := Scenery.orb(root, 0.21, Vector3(-0.66 + i * 0.33, 1.12, 0.58), _goods_material(roots[i % 3], "goods_roots"))
+				orb.scale = Vector3(1.0, 0.62, 1.0)
+
+
+func _goods_material(color: Color, name: String) -> Material:
+	var mat := Scenery.material(color, 0.35)
+	mat.resource_name = name
+	return mat
 
 
 ## Solid shapes that match the stall's real mesh footprint. Sizes are the
