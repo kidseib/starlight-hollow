@@ -68,6 +68,21 @@ Stills at 1600x900, same trail-side camera at 4 m and 8 m:
 top. The 8 m shot shows the shelf on the trail with the water wheel behind the
 left shoulder; the 4 m shot shows the cracked face and the warm lip.
 
+## Latency: the press is the catch
+
+The first version only caught on the airborne pass, so a run at the wall
+answered 219 ms after the press. The catch now starts on the press itself:
+within 1.45 m of the face the child rises into a 0.24 s catch, hangs 0.08 s,
+then pulls up for 0.42 s. `qa_ledge_beat` measures **17.5 ms** from the press
+to the catch (the engine reports 0.0: the same frame), and the child stands on
+the 3.19 m top for 12 physics frames. The far catch (0.45-2.35 m, hands at the
+lip) stays for running jumps. The verb-disabled run still peaks 2.09 m, never
+catches and never pays.
+
+`qa_ledge_beat.gd` is now entry `ledge_grip` in `tools/qa/run_suite.sh`; it
+sets `capture_enabled = false` under headless, so the suite runs the same 13
+checks without a window.
+
 ## Not done in this pass
 
 - Every gate ran on the final tree (`build/qa/20.*`): suite `SUITE PASSED`,
