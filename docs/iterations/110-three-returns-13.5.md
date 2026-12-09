@@ -26,7 +26,9 @@ first attempt were my own missing `STARLIGHT_QA_SAVE_BASE`: the cold run used
 - The zones are a star: each island has one arch home, so the probe walks
   Grove → Meadow → Words, as a child must.
 - `qa_returns_walk.gd` copies the Meadow shape: caption read from the HUD
-  label, lamp wake on the flag tick, walk under 20 s, one reload for all three.
+  label, walk under 20 s, one reload for all three. The Meadow proves the lamp
+  dark→lit on the flag tick; in the Grove and Words the flag is already set, so
+  those legs prove the lamp is lit and answers, not the wake itself.
 
 Run `build/qa/17.walk3`: **44 checks, 0 failures, exit 0**, 262 s. Reload:
 `landed=words paid=3 discoveries=3`; no secret rebuilt, every lamp lit, walking
@@ -37,7 +39,10 @@ each spot again pays nothing.
 The bell at `(11,-0.07,22)` sat inside the market crate: it paid because the
 child walks against the crate, but no still ever showed it. It now sits at
 `(11,-0.07,20.9)`, on the approach side, still on the row the trail crosses.
-Both Meadow probes re-ran green after the move (14/0 and the 44/0 walk).
+The Meadow-only probe re-ran green after the move (14/0). **The 44/0 walk was
+not re-run after the move**; its Grove and Words legs are unaffected, but its
+Meadow leg used the old constant. Re-running it on the final positions is the
+next step.
 
 ## Stills, and what they do not show
 
