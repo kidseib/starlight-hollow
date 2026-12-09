@@ -29,7 +29,14 @@ func _scenario() -> void:
 	var sz := BRIDGE.z + ALONG.y * start_along
 	game.explorer.global_position = Vector3(sx, world.height_at(sx, sz) + 0.05, sz)
 	game.explorer.velocity = Vector3.ZERO
-	game.explorer.look_at(BRIDGE + Vector3.UP * 1.2, Vector3.UP)
+	# Yaw only: tilting the body also tilts the head, which pitched the shots
+	# at the sky. The camera keeps its normal near-level pitch.
+	var here: Vector3 = game.explorer.global_position
+	var dx: float = BRIDGE.x - here.x
+	var dz: float = BRIDGE.z - here.z
+	game.explorer.rotation.y = atan2(-dx, -dz)
+	if game.explorer.camera:
+		game.explorer.camera.rotation.x = -0.06
 	await _frames(10)
 	# The child's own camera, no free camera anywhere in this probe.
 	if game.explorer.camera:

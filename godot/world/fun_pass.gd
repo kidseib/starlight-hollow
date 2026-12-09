@@ -222,20 +222,19 @@ func _build_pickups() -> void:
 				if Vector2(point.x - at.x, point.z - at.z).length() < 2.6:
 					point += away.normalized() * 3.4
 					break
-		# The pond bridge sits on this leg of path 4. A pickup at eye height in
-		# front of it hides the deck, so the ones on that corridor step to the
-		# side: same count, same rhythm, clear sightline.
+		# The pond bridge sits on this leg of path 4. One pickup sat at eye
+		# height in front of the deck and hid it, so that one crouches: same
+		# place on the route, same count, out of the sight line.
 		var rel := Vector2(point.x + 13.0, point.z - 7.5)
 		var along := rel.dot(Vector2(0.625, 0.781))
 		var across := rel.x * 0.781 - rel.y * 0.625
-		if absf(along) < 14.0 and absf(across) < 2.2:
-			var side := 2.4 * (1.0 if across >= 0.0 else -1.0)
-			point += Vector3(0.781, 0.0, -0.625) * side
-			point.x = clampf(point.x, -99.0, 99.0)
+		var crouches := along > 7.0 and along < 9.6 and absf(across) < 1.0
 		var elevated := pickups.size() % 5 == 2
 		point.y += 0.18 if elevated else 0.0
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
 		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
+		if crouches:
+			point.y -= 0.45
 		_create_pickup(point, pickups.size() % 6 == 0)
 	pickup_count = pickups.size()
 
