@@ -18,6 +18,14 @@ commit; upstream changes are not pulled automatically.
 | `export-pipeline` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
 | `assets-pipeline` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
 | `godot-optimization` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
+| `level-design` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `onboarding-and-teaching` | `rondorkerin/gamestack` | Arcos Labs | MIT | `0419358df31455e63820bdd89f3c5b446665f604` | <https://github.com/rondorkerin/gamestack> |
+
+`level-design` and `onboarding-and-teaching` were installed on 9 December 2026
+under the same rule: the upstream files are copied byte for byte with no local
+edits, and the only added files are the licence texts. Apache-2.0 requires the
+upstream `NOTICE` to travel with the work, so `level-design/` holds both
+`LICENSE` and `NOTICE`.
 
 Licence texts are copied verbatim into each installed skill directory as
 `LICENSE`. The source repositories' plugin/marketplace installers target a

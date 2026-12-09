@@ -12,12 +12,19 @@ part of the game export.
 | `export-pipeline/` | `jame581/GodotPrompter` | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | `claude plugins marketplace add jame581/skillsmith`, then `claude plugins install godot-prompter@skillsmith` |
 | `assets-pipeline/` | `jame581/GodotPrompter` | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | same `godot-prompter` plugin |
 | `godot-optimization/` | `jame581/GodotPrompter` | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | same `godot-prompter` plugin |
+| `level-design/` | `gamedev-skills/awesome-gamedev-agent-skills` | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | `npx skills add gamedev-skills/awesome-gamedev-agent-skills --skill level-design`, copied from `skills/disciplines/level-design/` |
+| `onboarding-and-teaching/` | `rondorkerin/gamestack` | `0419358df31455e63820bdd89f3c5b446665f604` | `/plugin marketplace add rondorkerin/gamestack`, then `/plugin install gamestack@gamestack`; copied from `plugins/gamestack/skills/onboarding-and-teaching/` |
 
 The upstream installers target a user-level Claude Code installation. Because
 this project needs the skills committed with the repository, the skill folders
 were copied intact (including `SKILL.md`, scripts, templates and references),
 with the upstream `LICENSE` beside each skill. Source and licence rows are in
 `docs/ASSET_CREDITS.md`.
+
+`level-design` is Apache-2.0, so its folder carries both the upstream `LICENSE`
+and `NOTICE`. `onboarding-and-teaching` is MIT. Both were installed on 9 December
+2026 with no local edits beyond adding the licence files, and both keep only the
+front matter fields `name` and `description`.
 
 `godot-headless-harness` expects its sibling `godot-run` folder; both are kept
 side by side here. The scripts use `${CLAUDE_SKILL_DIR}` and can also be run
