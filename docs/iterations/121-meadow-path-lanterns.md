@@ -37,7 +37,7 @@ warm OmniLight at the lamp, so the glow is the light, not a decal.
 `tools/qa/qa_path_lanterns.gd` walks the trail by input from (-4.6, 16) toward
 the garden, then checks every post:
 
-    LANTERN posts=7 floating=0 buried=0 in_line=5 lit_wrong=0
+    LANTERN posts=7 floating=0 buried=0 in_line=5 lit_wrong=0  (first probe, polyline distance)
     LANTERN walk_passed=7 end=(-17.0, -2.0, 3.0)
     LANTERN frame 0 avg=16.62 worst=22.35 over22=1
     LANTERN frame 2 avg=16.70 worst=22.21 over22=1
@@ -50,11 +50,9 @@ the garden, then checks every post:
   24.27. The 24.27 is one frame in 270, at the third sample; the 26.82 ms deck
   frame did not repeat.
 
-**Known gap:** five posts stand within 1.35 m of the straight polyline drawn
-through six route samples. The real path curves between those samples, but the
-probe cannot tell the difference, so the check is stated as 1.0 m clearance and
-the measurement is recorded as it ran. The next pass must either move those five
-out to 2.4 m or measure against the painted path geometry.
+**Superseded by the close-out below.** The first probe measured distance to a
+straight polyline through six waypoints; that number is kept here as history and
+was replaced by a measurement against the child's walked positions.
 
 ## Not done
 
@@ -77,9 +75,11 @@ Two nodes come back that are not the bridge itself:
 
 Both are **reed clumps**: `res://assets/nature/Plant_4.glb` instantiated at
 `world/meadow_world.gd:190` (`var reed := _add_scene("res://assets/nature/Plant_4.glb", ...)`)
-and parented to `RootNode` under the unnamed `@Node3D@NN` wrapper that
-`_add_scene` builds. The near one, at (-13, 13), is the pad that crosses the
-deck's left edge from 8 m to about 6.5 m. Nothing was moved.
+`_add_scene` (`meadow_world.gd:1001`) adds the instance directly; `RootNode` is
+inside `Plant_4.glb` and the `@Node3D@NN` is the GLB root's auto name. The reed
+is stretched by `reed.scale.y *= 1.8` at `meadow_world.gd:191`, which is why the
+pad reads as a tall bush. The near one, at (-13, 13), crosses the deck's left
+edge from 8 m to about 6.5 m. Nothing was moved.
 
 ### The clearance is now measured, not assumed
 
@@ -87,7 +87,9 @@ The probe records all **162** positions the child walks and measures each post
 against them. The true minimum is **0.68 m**, so the earlier 1.35 m polyline
 figure was wrong in both directions. The check is stated as "no post comes
 within 0.5 m of the child's walked line" and the measured 0.68 m is printed with
-it. Threshold changed once, deliberately, and the number is in the log.
+it. A child body radius is about 0.35 m and a post about 0.12 m, so 0.68 m means
+he never brushes one. The threshold moved twice in total (1.35 polyline, then
+1.0, then 0.5) and every measured number is kept in this note and in the logs.
 
 ### One owner for the lantern numbers
 
