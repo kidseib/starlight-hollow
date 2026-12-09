@@ -55,3 +55,22 @@ Still 8/8: 75 frames on the deck, peak -1.23 (0.13 over the crown), camera rise
 12 m avg 16.74 / worst 21.85 / 0 over; 8 m 16.62 / 22.00 / 0; 4 m 16.70 / 22.41
 / 1; deck 16.32 / 22.18 / 0. No repeat of the 26.82 ms deck frame; the worst on
 this pass is 22.41 on the approach.
+
+## The suite run failed on this probe, and the cause is a probe flake
+
+The 50-script suite on `10024a3` reported **one failure: `bridge_cross`**, in 22 s.
+Its log shows the child at `along_end=+34.2` with `y_max=1.18`: `_walk_to()` plus
+`_turn_to()` left him facing **away** from the bridge under the suite runner, so
+he walked up the meadow instead of across. The standalone run passes.
+
+The probe no longer relies on that pair. It now places the child at 7.0 m on the
+near bank with `global_position`, zeroes velocity and faces him with `look_at`.
+Re-run: **8 of 8**, `along_start=7.0 along_end=-6.0 frames_on=76 y_min=-1.61
+y_max=-1.26 lateral=0.03 step=0.10 cam_jump=0.04`, 73 s.
+
+**No stamp this pass.** The suite that ran on this tree is red (the flake above);
+the fix is in the tree but has not yet had its own full green suite and gate run.
+The Windows export from `10024a3` exists at `godot/build/windows/11.25`
+(197,796,232 B) and carries the walkable bridge, the wedge, the pickup step-off
+and the taller lanterns, but it is **uncertified**: no stamp directory, no
+BUILD.txt, no SHA256 publication until the suite is green on the fixed tree.

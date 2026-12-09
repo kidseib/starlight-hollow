@@ -57,11 +57,15 @@ func _scenario() -> void:
 		await _frames(3)
 
 	# 2. The crossing by input only.
-	var start := Vector3(BRIDGE.x + ALONG.x * 7.0, 0.0, BRIDGE.z + ALONG.y * 7.0)
-	await _walk_to(start, 1.2, 25.0)
+	# Place the child on the near bank and face him at the crown directly. The
+	# old walk-to-then-turn pair drifted under the suite runner and sometimes left
+	# him facing away, which produced a false failure on the far side.
+	var start := Vector3(BRIDGE.x + ALONG.x * 7.0, world.height_at(BRIDGE.x + ALONG.x * 7.0, BRIDGE.z + ALONG.y * 7.0) + 0.05, BRIDGE.z + ALONG.y * 7.0)
+	game.explorer.global_position = start
+	game.explorer.velocity = Vector3.ZERO
+	game.explorer.look_at(BRIDGE + Vector3.UP * 1.4, Vector3.UP)
+	await _frames(8)
 	await _until_grounded()
-	await _turn_to(BRIDGE + Vector3.UP * 1.4, 0.05)
-	await _frames(5)
 	var axis := Vector2(ALONG.x, ALONG.y)
 	var before: float = _along_of(game.explorer.global_position, axis)
 	var y_min := 99.0
