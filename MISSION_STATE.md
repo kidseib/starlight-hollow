@@ -6,7 +6,7 @@
 
 Every gate on this tree: suite **SUITE PASSED, 48 scripts, 2,574 PASS lines, 0 FAIL** (`build/qa/20.suite`); chapter 1 `qa_opening_loop` **85.4 s / 13 / 9.1 / 16.97 ms, 0 over of 1,482** — its 8 failures are the known-broken chapter-2 tail plus the route max-step check, the same 8 as `18.ch1`; chapter 2 **32/0**, ask 11.9, hint 19.5, payoff 22.4, 10.7/min, frame 16.22 ms, 0 over of 196; resume **8/0**, 30 s, `paid=true asked=false target=true sky_awake=true`; route **39/0**, 94 s; returns walk **44/0**, 186 s, reload `paid=3 discoveries=3`. Budgets 2,500 / 22,000 untouched, still red. Note 108 untouched.
 
-Record: `docs/iterations/112-ledge-grab.md`. **Not done: the stamped build; Part B not started.** **Automated evidence only: no human, child, controller or listening review.**
+Stamp `builds/2026-12-09_2320_11.24-ledge-dev/`, **197,531,680 B**, SHA-256 `70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb`, code `dd6e8bd`, 5 stills at 4 m and 8 m and all seven gate logs. Record: `docs/iterations/112-ledge-grab.md`. **Part B not started.** **Automated evidence only: no human, child, controller or listening review.**
 
 
 > **Latest checkpoint — three returns, proved by walking, every gate measured (9 December 2026, `godot-alpha.11.22`; no new tag).** Sunbeam Meadow, Letterleaf Grove and Words each have one findable secret and one small lantern that wakes with the Star Lantern. The Meadow bell sits on the market row at `(11,-0.07,20.9)`; the Grove paper star at `(3.2,26)`; the Words pebble at `(3.0,26.5)`; lanterns at `(-9,-2,11)`, `(-2.4,24)`, `(-2.2,24.5)`. Each pays ten sparks once, leaves the world, keeps its HUD caption, and stays paid after a reload.

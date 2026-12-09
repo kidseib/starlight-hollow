@@ -6,8 +6,10 @@ session left. The current checkpoint is **the Falls ledge verb** on
 `godot-development`: grab-and-pull-up over a 3.19 m shelf, a stone that pays
 only from the top, a walked-in probe (13/0), and every gate re-measured on the
 final tree (suite 2,574 PASS / 0 FAIL, ch1 85.4 s, ch2 32/0, resume 8/0, route
-39/0, returns 44/0). No stamp yet; Part B (one W-09 landmark) is not started.
-Next: cut the stamp with the README line, then Part B.
+39/0, returns 44/0). Stamp `builds/2026-12-09_2320_11.24-ledge-dev/`
+(197,531,680 B, SHA-256 70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb,
+code dd6e8bd). Part B (one W-09 landmark) is not started; that is the next
+work, and the audit's remaining notes are in the final turn report.
 
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then

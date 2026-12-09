@@ -137,6 +137,25 @@ model, the crown orb and the HUD all leave it at ~138 ms, script work on that
 frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
+**11.24 dev stamp — a movement verb past the Grove:**
+`builds/2026-12-09_2320_11.24-ledge-dev/` (**197,531,680** bytes, SHA-256
+`70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb`).
+Tallybrook Falls now has a stone shelf by the trail. Run at it and jump: the
+hands catch the lip and pull the child up, with no new button. A warm stone on
+top pays only from there. Probe **13/0** (walk in 3.2 s, catch **229 ms**),
+suite **2,574 PASS / 0 FAIL** (48 scripts), chapter 1 **85.4 s**, chapter 2
+**32/0**, resume **8/0**, route **39/0**, returns walk **44/0**.
+
+### What you'll notice in this build
+
+- **A place only your hands can reach.** On the Falls trail, a cracked stone
+  shelf stands taller than a jump. Run at it and jump: you catch the lip and
+  pull yourself onto the top, where a warm stone waits.
+- **You can see it from the path.** A pale warm lip, moss and flat stones
+  leading in from the trail show where to go.
+- **Nothing else changes in play.** Warm-up and control budgets are unchanged
+  and still red; the golden-bud look-up is untouched.
+
 **11.22 dev stamp — the opening performance gate still fails:**
 `builds/2026-12-08_0645_11.22-dev/` (**197,089,096** bytes, SHA-256
 `a54dcabbaac091f31c55f5ddc42a1117ca5867ee05af9fef4b22295be0e1826b`).

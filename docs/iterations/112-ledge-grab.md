@@ -77,7 +77,13 @@ left shoulder; the 4 m shot shows the cracked face and the warm lip.
   chapter 2 32/0 (ask 11.9, hint 19.5, payoff 22.4, 10.7/min, 16.22 ms, 0 over
   of 196); resume 8/0 in 30 s; route 39/0 in 94 s; returns walk 44/0 in 186 s,
   reload `paid=3 discoveries=3`.
-- No stamped build and no independent audit in this turn.
+- Stamp `builds/2026-12-09_2320_11.24-ledge-dev/` (197,531,680 B, SHA-256
+  `70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb`), code
+  `dd6e8bd`, five stills and seven logs. One independent audit ran; its
+  findings were fixed: the HANDOFF/MISSION_STATE history was restored, the new
+  clip is now in `preload.txt` (voice preload smoke passes), dead shelf fields
+  and the stale probe header are gone, and the probe re-ran 13/0 after those
+  edits.
 - Part B (one W-09 landmark) not started.
 - The walk in is driven by the QA harness's own turn-and-forward loop, which is
   the same input path a child uses but not a child's hands. The path from the
