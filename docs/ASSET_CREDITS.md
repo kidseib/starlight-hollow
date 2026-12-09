@@ -30,6 +30,17 @@ commit; upstream changes are not pulled automatically.
 | `fx-craft` | `twglhk/gamedev-agent-skills` | John Shin | MIT | `1a6de03b29c204bb4244d023800b48285cc8394d` | <https://github.com/twglhk/gamedev-agent-skills> |
 | `gamedev-game-testing` | `sekaikx/ForgeSkills` | sekaikx and the ForgeSkills contributors | Apache-2.0 | `cefbba0720b58b110a2e8ab36e71e46246ea1e29` | <https://github.com/sekaikx/ForgeSkills> |
 | `game-qa` | `fagemx/gstack-game` | fagemx | MIT | `7259ab9782fa9c17e45c16f1fb8347823ddb4379` | <https://github.com/fagemx/gstack-game> |
+| `save-systems` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `dialogue-systems` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `audio-design` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `game-ui-ux` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `input-systems` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `godot-audio` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `godot-shaders` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `godot-resources` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `godot-ui-control` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `particles-vfx` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
+| `playtest` | `fagemx/gstack-game` | fagemx | MIT | `7259ab9782fa9c17e45c16f1fb8347823ddb4379` | <https://github.com/fagemx/gstack-game> |
 
 `level-design` and `onboarding-and-teaching` were installed on 9 December 2026
 under the same rule: the upstream files are copied byte for byte with no local
@@ -48,6 +59,17 @@ upstream never filled in. `game-audio` and `playtesting`
 (`poorvith-mp/skills-gamedev`) and `game-accessibility`
 (`mane23-ai/game-dev-agent-skills`) were not installed: both repositories return
 404 on every endpoint, so no licence could be checked.
+
+The third batch was installed on 9 December 2026 from the rows at the end of the
+table above, on the same rule (byte-identical copies, all 32 files checked with
+`cmp`). Nine of the eleven come from `gamedev-skills/awesome-gamedev-agent-skills`
+(Apache-2.0, so each carries that repository's `LICENSE` and `NOTICE`), one from
+`jame581/GodotPrompter` (MIT, already credited for three skills) and one,
+`playtest`, from `fagemx/gstack-game` (MIT). `playtest` stands in for the
+`playtesting` skill whose repository, `poorvith-mp/skills-gamedev`, is no longer
+reachable. No repository here ships a standalone accessibility skill, so that
+need is covered by `game-ui-ux`, `godot-ui-control`, `input-systems` and the
+already-installed `juice-principles` and `game-feel`.
 
 Licence texts are copied verbatim into each installed skill directory as
 `LICENSE`. The source repositories' plugin/marketplace installers target a
