@@ -54,3 +54,12 @@ quality.
 The full suite was started on this change and did not finish inside this turn's
 budget; no stamp was cut, so the stamped build at
 `builds/2026-12-09_0050_11.24-ledge3-dev` remains the newest verified build.
+
+## Walking line and the fix (same pass, later)
+
+- Camera line: path 4 from (-4.6, 16.0) to (-14.6, 5.6), eye height = ground + 1.45 m, one still every 1.1 m (qa_bridge_walk.gd). This is the Explorer's eye height, not a free camera.
+- What the line showed: the old bridge sat at (-18.2, 8.0), off the path; the path crosses the pond corner from (-11, 10) toward (-15, 5). Reeds ringed the near bank at up to 3.8 m tall, and a willow at (-4, 12) closed the approach. From 12 m the pond was a wall of leaves.
+- The fix, cheapest first: moved the bridge onto the crossing at (-13.0, 7.5) with the deck and collider turned to the path (atan2(5, -4)); opened a reed corridor on the near bank (skip x > -15, 4 < z < 13); moved and thinned the willow. No marker, no sign, no cutscene camera.
+- Cost: draw calls 945 before the walk; 362 / 230 / 190 / 729 at 12 / 7.6 / 3.3 / 1 m. The reed corridor removes plants, so no draw calls are added; the bridge is one mesh with seven surfaces. Frame times were not re-measured on this line.
+- Answer: the bridge first reads as a bridge at 4 m from the deck end. At 8 m it is small and a foreground boulder plus one tree partly screen it. At 12 m it is a pale line with a lantern. The count therefore stays 6/10.
+- Gates on the final code 5a3b7ae: suite 2,593 PASS / 0 FAIL (49 scripts), chapter 1 84.9 s, chapter 2 32/0, resume 8/0, route 39/0, returns 44/0. Stamp builds/2026-12-09_0145_11.24-pondbridge-dev, 197,771,416 B, SHA-256 e5bd214b...07a9.

@@ -137,9 +137,9 @@ model, the crown orb and the HUD all leave it at ~138 ms, script work on that
 frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
-**11.24 dev stamp — the Falls ledge, catch on the press:**
-`builds/2026-12-09_0050_11.24-ledge3-dev/` (**197,532,928** bytes, SHA-256
-`b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`).
+**11.24 dev stamp — the Falls ledge and the pond bridge:**
+`builds/2026-12-09_0145_11.24-pondbridge-dev/` (**197,771,416** bytes, SHA-256
+`e5bd214b37b6cdfa87e91f3a6fde697d12b2dfc66707d8e91c7c7bd0e8bd07a9`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
@@ -148,6 +148,12 @@ Probe **15/0** (walk in 3.4 s, catch **10.4 ms**, engine 0.0), suite
 **85.5 s** (bar under 86), chapter 2 **32/0**, resume **8/0**, route **39/0**,
 returns walk **44/0** — all five re-run on the stamp's code (`4ada09a`).
 ### What you'll notice in this build
+
+- **A stone bridge over the pond.** Walk the Meadow path to the water and the
+  plank crossing is now an authored stone bridge: a humped deck, kerb stones,
+  curved parapets, a timber rail and two lantern posts with warm panes, set on
+  the path itself. It reads at four steps away; at eight it is still small.
+
 
 - **A place only your hands can reach.** On the Falls trail, a cracked stone
   shelf stands taller than a jump. Press jump at the wall and you catch the lip
