@@ -24,7 +24,7 @@ func _scenario() -> void:
 	await _seconds(1.0)
 	var found := root.find_children("*", "MeadowWorld", true, false)
 	world = found[0] as MeadowWorld if found.size() > 0 else null
-	var zones := ["meadow", "grove", "words", "falls"]
+	var zones := ["meadow", "grove", "words", "falls", "storysong", "pattern", "cove", "hollow"]
 	for zone: String in zones:
 		if game.island.id != zone:
 			if not await _travel(zone):
@@ -108,20 +108,42 @@ func _union(parent: Node3D) -> AABB:
 func _report(zone: String, parent: Node3D, box: AABB) -> void:
 	var box_size: Vector3 = box.size
 	var mid := box.get_center()
+	# The ground line is the base of the prop's MAIN part, not the lowest vertex
+	# of every part: a sign post, an arch leg and a paddle blade are meant to go
+	# into the ground, and their buried feet must not read as a sunk prop.
 	var base := box.position.y
+	var main_volume := 0.0
+	for node: Node in parent.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or item.mesh == null:
+			continue
+		var part: AABB = item.global_transform * item.get_aabb()
+		var volume: float = part.size.x * part.size.y * part.size.z
+		if volume > main_volume:
+			main_volume = volume
+			base = part.position.y
 	# The ground under the prop is the first thing a ray down from its base hits,
-	# not the analytic height: on a slope those differ.
-	var ground: float = game.island._ground_at(mid.x, mid.z)
-	var down := PhysicsRayQueryParameters3D.create(Vector3(mid.x, base + 1.0, mid.z), Vector3(mid.x, base - 6.0, mid.z), 1)
-	# Do not let the prop's own body answer the ground ray: a pot's top would
-	# read as the ground and make the pot look buried.
+	# not the analytic height: on a slope those differ. Sample the centre and the
+	# four footprint corners and take the LOWEST ground, so a prop on a slope is
+	# judged by its downhill side and cannot read sunk just because the hill
+	# rises under its middle.
 	var own: Array[RID] = []
 	for body: Node in parent.find_children("*", "StaticBody3D", true, false):
 		own.append((body as StaticBody3D).get_rid())
-	down.exclude = own
-	var floor_hit: Dictionary = game.get_world_3d().direct_space_state.intersect_ray(down)
-	if not floor_hit.is_empty():
-		ground = floor_hit.position.y
+	var ground := 99.0
+	var probes: Array[Vector2] = [Vector2(mid.x, mid.z)]
+	var hx := box_size.x * 0.5
+	var hz := box_size.z * 0.5
+	for corner: Vector2 in [Vector2(-hx, -hz), Vector2(hx, -hz), Vector2(-hx, hz), Vector2(hx, hz)]:
+		probes.append(Vector2(mid.x + corner.x, mid.z + corner.y))
+	for point: Vector2 in probes:
+		var down := PhysicsRayQueryParameters3D.create(Vector3(point.x, base + 1.0, point.y), Vector3(point.x, base - 6.0, point.y), 1)
+		down.exclude = own
+		var floor_hit: Dictionary = game.get_world_3d().direct_space_state.intersect_ray(down)
+		if not floor_hit.is_empty():
+			ground = minf(ground, floor_hit.position.y)
+	if ground > 90.0:
+		ground = game.island._ground_at(mid.x, mid.z)
 	var gap: float = base - ground
 	var verdict := "fine"
 	if gap > 0.06:
