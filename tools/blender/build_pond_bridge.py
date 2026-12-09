@@ -249,15 +249,15 @@ def bridge():
         base_y = deck_height(x)
         box("LanternBase%+d" % sx, (0.44, 0.34, 0.44), (x, base_y + 0.17, HALF_WIDTH + 0.42),
             stone_dark, bev=0.04)
-        cylinder("LanternShaft%+d" % sx, 0.085, 1.30,
-                 (x, base_y + 0.95, HALF_WIDTH + 0.42), stone, vertices=10)
+        cylinder("LanternShaft%+d" % sx, 0.085, 2.35,
+                 (x, base_y + 1.45, HALF_WIDTH + 0.42), stone, vertices=10)
         cylinder("LanternCollar%+d" % sx, 0.13, 0.09,
-                 (x, base_y + 1.58, HALF_WIDTH + 0.42), copper, vertices=10)
+                 (x, base_y + 2.60, HALF_WIDTH + 0.42), copper, vertices=10)
         box("LanternPane%+d" % sx, (0.26, 0.30, 0.26),
-            (x, base_y + 1.80, HALF_WIDTH + 0.42), glow)
+            (x, base_y + 2.82, HALF_WIDTH + 0.42), glow)
         cone("LanternHat%+d" % sx, 0.26, 0.05, 0.16,
-             (x, base_y + 2.02, HALF_WIDTH + 0.42), copper, vertices=8)
-        sphere("LanternOrb%+d" % sx, 0.05, (x, base_y + 2.14, HALF_WIDTH + 0.42), glow)
+             (x, base_y + 3.04, HALF_WIDTH + 0.42), copper, vertices=8)
+        sphere("LanternOrb%+d" % sx, 0.06, (x, base_y + 3.18, HALF_WIDTH + 0.42), glow)
 
     # 8. Moss on the haunches and the waterline: the bridge has been here a
     # while.

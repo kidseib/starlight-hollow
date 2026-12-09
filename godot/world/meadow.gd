@@ -214,6 +214,10 @@ func _ready() -> void:
 	voice.finished.connect(_finish_recording)
 	var first_beam: Dictionary = catalog.zones["meadow"].opening.sunbeams[0]
 	var first_at := AdventureContent.vec(first_beam.at)
+	# Mossy's resting spot sat on path 4 at (-8, 15): the creature body blocked
+	# the view of the pond bridge and the walking line to it. The opening beat is
+	# unchanged; the creature waits two steps off the path instead.
+	first_at.z += 2.8
 	mossy.global_position = Vector3(first_at.x, _ground_at(first_at.x, first_at.z) + 0.04, first_at.z)
 	RenderStyle.blob_shadow(mossy, 0.78, 0.24)
 	mossy_base_y = mossy.position.y
