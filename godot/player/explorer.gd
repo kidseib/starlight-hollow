@@ -67,6 +67,9 @@ var vista_rate := 5.0
 var camera_lead_yaw := 0.0
 var wall_cooldown := 0.0
 var grab_grace := 0.0
+## Read once. The loop stays free of environment lookups; QA may set it directly.
+var ledge_catch := OS.get_environment("STARLIGHT_QA_NO_LEDGE") != "1"
+var ledge_log := OS.get_environment("STARLIGHT_QA_LEDGE_LOG") == "1"
 var grab_state := 0
 var grab_t := 0.0
 var grab_from := Vector3.ZERO
@@ -274,7 +277,8 @@ func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
 	var f: Vector3 = shelf.face
 	rotation.y = atan2(-f.x, -f.z)
 	grab_latency_ms = (Time.get_ticks_usec() - last_jump_usec) / 1000.0 if last_jump_usec > 0 else -1.0
-	print("LEDGE_GRAB at=%s latency_ms=%.1f" % [str(global_position.round()), grab_latency_ms])
+	if ledge_log:
+		print("LEDGE_GRAB at=%s latency_ms=%.1f" % [str(global_position.round()), grab_latency_ms])
 
 
 ## Hang for a heartbeat so the catch is felt, then ease up onto the top.
@@ -302,7 +306,8 @@ func _grab(delta: float) -> void:
 		landing_dip = -0.03
 		fun_feedback(0.5, "land")
 		pulled_up.emit()
-		print("LEDGE_TOP at=%s" % str(global_position.round()))
+		if ledge_log:
+			print("LEDGE_TOP at=%s" % str(global_position.round()))
 
 func _physics_process(delta: float) -> void:
 	if not active:
@@ -321,7 +326,7 @@ func _physics_process(delta: float) -> void:
 	# A jump that meets a stone lip pulls the child up. No button of its own:
 	# the lip is caught while the child is in the air, which is the moment
 	# their hands are already there.
-	if not grounded and OS.get_environment("STARLIGHT_QA_NO_LEDGE") != "1":
+	if not grounded and ledge_catch:
 		for shelf in get_tree().get_nodes_in_group("ledge_shelves"):
 			if shelf.can_grab(global_position):
 				_begin_grab(shelf)
@@ -361,7 +366,7 @@ func _physics_process(delta: float) -> void:
 		# Pressing jump at a stone lip is a catch on that press, not a jump that
 		# happens to pass the lip later. The rise into the hang is part of the
 		# catch, so the answer to the child is the same frame.
-		if grab_state == 0 and OS.get_environment("STARLIGHT_QA_NO_LEDGE") != "1":
+		if grab_state == 0 and ledge_catch:
 			for shelf in get_tree().get_nodes_in_group("ledge_shelves"):
 				if shelf.can_reach(global_position):
 					_begin_grab(shelf, 0.24)

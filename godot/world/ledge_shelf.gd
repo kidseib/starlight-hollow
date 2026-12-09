@@ -7,6 +7,15 @@ extends Node3D
 ## grab is the only way onto it; the sides are straight, so there is no ramp
 ## to walk.
 
+## The catch and the reach share these numbers, so they cannot disagree.
+const HANDS := 1.35
+const HANDS_SLOP := 0.95
+const CATCH_OUT_MAX := 1.45
+const CATCH_SIDE_MAX := 1.55
+const GRAB_OUT_MIN := 0.05
+const GRAB_SIDE_MAX := 2.35
+const QA_LOG := "STARLIGHT_QA_LEDGE_LOG"
+
 var top := 0.0
 var face := Vector3(0, 0, 1)
 var stand := Vector3.ZERO
@@ -72,31 +81,36 @@ func setup(at: Vector3, ground: float, height: float) -> void:
 	body.add_child(shape)
 	add_child(body)
 	add_to_group("ledge_shelves")
-	print("LEDGE built at=%s ground=%.2f top=%.2f body=%s verts=%d" % [str(at.round()), ground, top, str(box.size), uprights.size()])
+	if OS.get_environment(QA_LOG) == "1":
+		print("LEDGE built at=%s ground=%.2f top=%.2f body=%s verts=%d" % [str(at.round()), ground, top, str(box.size), uprights.size()])
 
-## The hands (feet + 1.35 m) are at the lip, the child is outside the face and
+## Outward distance from the face and the sideways distance beside it, in one
+## place so the catch and the reach share the same face.
+func face_out(feet: Vector3) -> Vector2:
+	var flat := Vector2(feet.x - position.x, feet.z - position.z)
+	var out := flat.dot(Vector2(face.x, face.z))
+	return Vector2(out, absf(flat.x * face.z - flat.y * face.x))
+
+
+## The hands (feet + HANDS) are at the lip, the child is outside the face and
 ## close enough to put both hands on it.
 func can_grab(feet: Vector3) -> bool:
 	if feet.y > top - 0.05 or feet.y < top - 1.60:
 		return false
-	var flat := Vector2(feet.x - position.x, feet.z - position.z)
-	if flat.dot(Vector2(face.x, face.z)) < 0.45:
+	var f := face_out(feet)
+	if f.x < GRAB_OUT_MIN or f.y > GRAB_SIDE_MAX:
 		return false
-	if flat.length() > 2.35:
-		return false
-	var hands := feet.y + 1.35
-	return absf(hands - top) < 0.95
+	return absf(feet.y + HANDS - top) < HANDS_SLOP
 
 
 ## At the press: the child stands at the wall, close enough to put both hands
 ## up on the lip as the jump starts. Narrow on purpose: the far catch stays the
-## airborne one.
+## airborne one, and CATCH_OUT_MAX is under half of GRAB_SIDE_MAX.
 func can_reach(feet: Vector3) -> bool:
 	if feet.y > top - 1.55 or feet.y < position.y - 0.2:
 		return false
-	var flat := Vector2(feet.x - position.x, feet.z - position.z)
-	var out := flat.dot(Vector2(face.x, face.z))
-	return out > 0.05 and out < 1.45 and flat.length() < 1.55
+	var f := face_out(feet)
+	return f.x > GRAB_OUT_MIN and f.x < CATCH_OUT_MAX and f.y < CATCH_SIDE_MAX
 
 
 func hang_point() -> Vector3:

@@ -19,6 +19,7 @@ const SEAT := Vector3(4.2, 0.0, 25.4)
 
 func _scenario() -> void:
 	# The suite runs this probe headless; the stills need a window.
+	OS.set_environment("STARLIGHT_QA_LEDGE_LOG", "1")
 	if DisplayServer.get_name() == "headless":
 		capture_enabled = false
 	var waited := 0
@@ -61,7 +62,7 @@ func _scenario() -> void:
 	print("LEDGE top=%.2f base=%.2f" % [top, seat_y])
 
 	# Phase 1: the verb off. A real jump, the same one as phase 2.
-	OS.set_environment("STARLIGHT_QA_NO_LEDGE", "1")
+	game.explorer.ledge_catch = false
 	await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
 	await _until_grounded()
 	Input.action_press("forward")
@@ -79,7 +80,7 @@ func _scenario() -> void:
 	_check(not game.progress.discoveries.has(STONE), "Without the verb the ledge stone is not paid")
 
 	# Phase 2: the verb on. The identical jump, then the pull-up.
-	OS.set_environment("STARLIGHT_QA_NO_LEDGE", "0")
+	game.explorer.ledge_catch = true
 	await _walk_to(SEAT, 0.6, 6.0)
 	await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
 	await _until_grounded()

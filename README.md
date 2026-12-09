@@ -137,20 +137,22 @@ model, the crown orb and the HUD all leave it at ~138 ms, script work on that
 frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
-**11.24 dev stamp — a movement verb past the Grove:**
-`builds/2026-12-09_2320_11.24-ledge-dev/` (**197,531,680** bytes, SHA-256
-`70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb`).
-Tallybrook Falls now has a stone shelf by the trail. Run at it and jump: the
-hands catch the lip and pull the child up, with no new button. A warm stone on
-top pays only from there. Probe **13/0** (walk in 3.2 s, catch **229 ms**),
-suite **2,574 PASS / 0 FAIL** (48 scripts), chapter 1 **85.4 s**, chapter 2
-**32/0**, resume **8/0**, route **39/0**, returns walk **44/0**.
-
+**11.24 dev stamp — the Falls ledge, catch on the press:**
+`builds/2026-12-09_0008_11.24-ledge2-dev/` (**197,532,640** bytes, SHA-256
+`ab2e2fff7528b5b4e82dadda06449c218959fc38cc4d32a1c689a4a7e98944c4`).
+Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
+the hands catch on that frame; a running jump is caught on the way up. Then a
+short hang and a pull-up onto the top, where a warm stone pays only from there.
+Probe **14/0** (walk in 3.4 s, catch **10.0 ms**, engine 0.0), suite
+**2,592 PASS / 0 FAIL** (49 scripts, `ledge_grip` included), chapter 1
+**85.2 s**, chapter 2 **32/0**, resume **8/0**, route **39/0**, returns walk
+**44/0**.
 ### What you'll notice in this build
 
 - **A place only your hands can reach.** On the Falls trail, a cracked stone
-  shelf stands taller than a jump. Run at it and jump: you catch the lip and
-  pull yourself onto the top, where a warm stone waits.
+  shelf stands taller than a jump. Press jump at the wall and you catch the lip
+  at once; a run-up jump is caught on the way up. Then you pull yourself onto
+  the top, where a warm stone waits.
 - **You can see it from the path.** A pale warm lip, moss and flat stones
   leading in from the trail show where to go.
 - **Nothing else changes in play.** Warm-up and control budgets are unchanged
