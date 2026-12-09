@@ -926,7 +926,7 @@
           "at": [
             11,
             -0.75,
-            22
+            20.9
           ],
           "color": 16765286,
           "trophy": "bell",
@@ -1649,6 +1649,23 @@
           "found": [
             "secret-grove-moonribbon",
             "A Moonribbon! It slipped out of the storybook. It was saving the page with the silliest word in the whole book."
+          ],
+          "gate": null
+        },
+        {
+          "id": "grove-arch-star",
+          "at": [
+            3.2,
+            0,
+            26
+          ],
+          "color": 16769920,
+          "trophy": "paperstar",
+          "name": "Paper Star",
+          "reward": 10,
+          "found": [
+            "secret-arch-6b3d7e21",
+            "A paper star caught in the arch! Somebody wished on it."
           ],
           "gate": null
         }
@@ -6160,6 +6177,23 @@
           "found": [
             "secret-words-curtaincall",
             "A Curtain Call! The stage saved you a bow. Take it. You have absolutely earned it."
+          ],
+          "gate": null
+        },
+        {
+          "id": "words-gate-pebble",
+          "at": [
+            3,
+            0,
+            26.5
+          ],
+          "color": 12374779,
+          "trophy": "pebble",
+          "name": "Warm Pebble",
+          "reward": 10,
+          "found": [
+            "secret-post-9c4e5a12",
+            "A smooth pebble behind the gate post. It is still warm from the sun."
           ],
           "gate": null
         }

@@ -1979,7 +1979,43 @@
       "pool": "opening",
       "ms": 4075,
       "bytes": 33127
+    },
+    "secret-arch-6b3d7e21": {
+      "hash": "baaebca5d780",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A paper star caught in the arch! Somebody wished on it.",
+      "pool": "opening",
+      "ms": 3750,
+      "bytes": 29695
+    },
+    "secret-post-9c4e5a12": {
+      "hash": "cd0d26a8d4ff",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A smooth pebble behind the gate post. It is still warm from the sun.",
+      "pool": "opening",
+      "ms": 4600,
+      "bytes": 36593
+    },
+    "return-grove-7e2b4c11": {
+      "hash": "56ec8911f670",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A paper lantern in the grove. It is keeping the arch company.",
+      "pool": "opening",
+      "ms": 4225,
+      "bytes": 34614
+    },
+    "return-words-5a9f2d33": {
+      "hash": "2aafa1ae7cb7",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A little lantern by the gate. The words glow on its glass.",
+      "pool": "opening",
+      "ms": 3900,
+      "bytes": 31688
     }
   },
-  "updated": "2026-12-09T04:19:51.838Z"
+  "updated": "2026-12-09T04:46:50.128Z"
 }

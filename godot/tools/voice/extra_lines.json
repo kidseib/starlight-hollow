@@ -740,5 +740,33 @@
     "speed": 1.05,
     "pool": "opening",
     "text": "A small lantern by the path. It woke when the big light did."
+  },
+  {
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "id": "secret-arch-6b3d7e21",
+    "text": "A paper star caught in the arch! Somebody wished on it."
+  },
+  {
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "id": "secret-post-9c4e5a12",
+    "text": "A smooth pebble behind the gate post. It is still warm from the sun."
+  },
+  {
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "id": "return-grove-7e2b4c11",
+    "text": "A paper lantern in the grove. It is keeping the arch company."
+  },
+  {
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "id": "return-words-5a9f2d33",
+    "text": "A little lantern by the gate. The words glow on its glass."
   }
 ]

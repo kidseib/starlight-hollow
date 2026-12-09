@@ -8,7 +8,7 @@ extends "res://tools/qa/qa_base.gd"
 ## a missing caption fails the check. A rebuilt game with the same save pays
 ## nothing a second time and does not rebuild the treasure.
 
-const BELL := Vector3(11.0, -0.75, 22.0)
+const BELL := Vector3(11.0, -0.75, 20.9)
 const LAMP := Vector3(-8.5, 0.0, 10.5)
 const PATH := Vector3(-6.0, 0.0, 10.5)
 

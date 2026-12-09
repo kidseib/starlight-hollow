@@ -35,9 +35,13 @@ var opening_lamp
 ## until the Star Lantern wakes. The point of it is the second visit.
 const OPENING_LAMP_SPOTS := {
 	"meadow": Vector3(-8.5, 0.0, 10.5),
+	"grove": Vector3(-2.4, 0.0, 24.0),
+	"words": Vector3(-2.2, 0.0, 24.5),
 }
 const OPENING_LAMP_LINES := {
 	"meadow": ["return-meadow-3d1f8a55", "A small lantern by the path. It woke when the big light did."],
+	"grove": ["return-grove-7e2b4c11", "A paper lantern in the grove. It is keeping the arch company."],
+	"words": ["return-words-5a9f2d33", "A little lantern by the gate. The words glow on its glass."],
 }
 var meadow_answer
 var friends: Array[Node3D] = []
