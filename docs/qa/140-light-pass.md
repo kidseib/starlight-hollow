@@ -60,7 +60,7 @@ Regions: near ground = bottom 10% of the frame, middle = rows 40–50%, sky = to
 `docs/qa/frames/`; after = `look16`. Both measured with the same tool
 (`regions.ps1`, 120 samples per region).
 
-Range and colour counts (whole frame) are from `/tmp/look13.log` (before) and
+These are the **look16** numbers (one light step older than §6). Range and colour counts (whole frame) are from `/tmp/look13.log` (before) and
 `/tmp/look16.log` (after); the after frames are committed in
 `docs/qa/frames/after/`. The region tool is `godot/tools/qa/windows/regions.ps1`.
 
@@ -99,17 +99,13 @@ What the numbers say:
 
 ## 5. The child table (docs/qa/141-lantern-children.md)
 
-Hiding each of the 28 `StarlightLanternSky` children in turn, at the spawn, and
-reading the near-ground region after each: **no single child clears the slab.**
-The largest fall is index 14 at 0.179; the child the bottom ray named,
-`@MeshInstance3D@1867` (index 23), moves the region by only 0.007. The baseline
-with every child visible is **0.230**, not the 0.850 the level-look frame shows.
-
-So the pale slab is not one child of the lantern: it appears only in the
-level-look frame (`meadow-01-spawn`, camera aimed at (-5, -1, 21)) and not at the
-default spawn view. It is view-dependent and is the ground/shader seen at that
-grazing angle, still unexplained. Defect 1 is **not resolved**; the evidence
-rules out all 28 children.
+The child probe was aimed at the defective frame (camera at eye height, look
+point (-5, -1, 21)) and hides each of the 28 children in turn. **The experiment
+is inconclusive:** every child moves the near-ground region by 0.000 and the
+baseline is 0.228, while the look probe reads 0.852 at the same stand. The two
+probes do not produce the same picture (the look probe waits on the view veil and
+20 drawn frames), so the table cannot name the slab. Defect 1 is **not resolved**
+and nothing in the game was changed for it.
 
 ## 6. The sky measurement, corrected
 
@@ -118,7 +114,11 @@ screen row of a far point at eye height, and the band is the 10% strip just abov
 it. Every `LOOK` line prints `horizon=` and `skyrect=` so the rectangle can be
 checked by eye.
 
-| frame | horizon row | sky rect (x, y, w, h) | sky | ground | ratio |
+Computed by `_horizon_row` (a far point at eye height) and read with `_region`
+on the look18 frames, the current build. The values are **above-horizon bands**,
+not proven sky (§6 caveat).
+
+| frame | horizon row | band rect (x, y, w, h) | band | ground | ratio |
 |---|---|---|---|---|---|
 | `meadow-01-spawn` | 0.296 | 0.20, 0.17, 0.60, 0.10 | 0.513 | 0.852 | 1.66 |
 | `meadow-02-market-8m` | 0.500 | 0.20, 0.37, 0.60, 0.10 | 0.425 | 0.352 | 0.83 |
@@ -127,9 +127,16 @@ checked by eye.
 | `meadow-06-bridge-pond` | 0.568 | 0.20, 0.44, 0.60, 0.10 | 0.368 | 0.377 | 1.02 |
 | `meadow-05-ledge-below` | 0.566 | 0.20, 0.44, 0.60, 0.10 | 0.581 | 0.394 | 0.68 |
 
-At the **bridge the strip above the horizon is canopy, not sky**: the frame's top
-is leaves. That frame cannot prove a ground-to-sky ratio, so it does not. The
-market frames do: 0.83, 0.67 and 0.78, so the floor is darker than the sky there.
+**No frame in this set proves a ground-to-sky ratio.** At the bridge the strip
+above the horizon is canopy. At the market the strip at 8 m is the red awning and
+the brown roof, at 4 m the orange awning, and at the counter the canopy and the
+white card. The project point only says the band is above the horizon, not that
+nothing stands in front of it. A band must be proven by a ray that misses every
+object in it before it can carry the word sky; that is the next measurement, and
+no ratio above is claimed as sky.
+
+The near-ground and middle rectangles are fixed: ground (0.20, 0.88, 0.60, 0.10)
+and middle (0.20, 0.40, 0.60, 0.10); the probe prints them with the band.
 
 ## 7. The pond canopy and the Star Tree trunk
 
