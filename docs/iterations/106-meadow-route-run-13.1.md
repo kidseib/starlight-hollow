@@ -38,12 +38,21 @@ stopped dead on the rim (`stopped 19.2 m short after 6 dodge(s)`).
 
 The line now bends east of the pond through `(-6,18)`, `(-5,6)` and `(-11,-2)`,
 then to the arch: **59.1 m**, 19 samples, 18 discs. The willow that wept into
-the walking line at `(-7.2,11.5)` moved to `(6,9)`, off the mid view; the pond
-hedge is still there, but the path and the beacon are clear beside it.
+the walking line at `(-7.2,11.5)` moved to `(-4,12)`: the pond hedge is still
+in the mid view, but the path and the beacon beside it are clear. A later try at
+`(6,9)` put its body on the opening density route and chapter 2's arch walk, so
+it went back.
 
 ## Measured (route probe, `qa_meadow_route.gd`)
 
-Run `13.14-route`: **29 checks, 0 failures, 81 s**.
+Run `13.14-route`: **29 checks, 0 failures, 81 s**. Full suite on `3935953`:
+**2,574 PASS, 0 FAIL, exit 0** (`13.21-suite`). Chapter 1 **84.5 s**, **13**
+interactions, **9.2/min**, payoff frame max **17.2 ms, 0 over** (`13.23`).
+Chapter 2 cold **32/0** (ask 11.9, hint 19.4, payoff 22.4, 4, 10.7/min, frame
+18.32 ms, 0 over of 244; `13.24-ch2`) and resume **8/0**
+`paid=true asked=false target=true sky_awake=true` (`13.24-ch2r`). Stamp
+`builds/2026-12-09_0135_11.22-meadow-run2-dev/`, **197,254,976 B**, SHA-256
+`1b2120c2eca28141c6973c7748927f957f4332daa98894220d4c4e9915b12d5f`.
 
 | What | Value |
 |---|---|

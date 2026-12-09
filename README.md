@@ -656,13 +656,13 @@ the frame at spawn, the light swinging **0.90–1.40** over three seconds, the c
 frame **83 % open** past 20 m, a mid frame **58 % open**, four discs woken by feet
 alone, a finished run with the beacon peaking at **2.58**, a line that resets
 itself, a second run that wakes again, and a real-input walk from spawn to arch
-in **20.4 s**: **28 checks, 0 failures**. Stills at spawn, mid-route, mid-run,
+in **21.2 s**: **29 checks, 0 failures**. Stills at spawn, mid-route, mid-run,
 crest and the finished run.
 
 The crest lens is armed only after chapter 1 is paid, so chapter 1 keeps the lens
 its stills were taken with. Re-measured on this tree, chapter 1 reaches its
-payoff in **84.2 s** with 14 total interactions and 10.0/min, payoff frame
-16.84 ms (its probe's chapter-2 tail still fails where the recorded benchmark
+payoff in **84.5 s** with 13 interactions and 9.2/min, payoff frame
+17.2 ms (its probe's chapter-2 tail still fails where the recorded benchmark
 did, so the 86.5 s / 13 / 9.0 record stands beside this run), and chapter 2 is
 **32/0** cold and **8/0** on the second boot. **Automated evidence only.**
 
