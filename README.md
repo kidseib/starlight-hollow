@@ -145,8 +145,8 @@ the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
 Probe **15/0** (walk in 3.4 s, catch **10.4 ms**, engine 0.0), suite
 **2,593 PASS / 0 FAIL** (49 scripts, `ledge_grip` included), chapter 1
-**85.5 s** (bar under 86), chapter 2 **32/0**, resume **8/0**, route **39/0**,
-returns walk **44/0** — all five re-run on the stamp's code (`4ada09a`).
+**84.9 s** (bar under 86), chapter 2 **32/0**, resume **8/0**, route **39/0**,
+returns walk **44/0** — all five re-run on the stamp's code (`5a3b7ae`).
 ### What you'll notice in this build
 
 - **A stone bridge over the pond.** Walk the Meadow path to the water and the
