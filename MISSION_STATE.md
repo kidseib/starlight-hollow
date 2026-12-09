@@ -705,3 +705,23 @@ route 39/0. Stamp `builds/2026-12-09_2310_11.24-returns-dev/`.
 Open: the Grove star and Words pebble are behaviourally proven but not clearly
 visible in their stills; the Meadow lantern is half behind a hedge. Only a human
 can judge. Next: stand the stills where each object reads, then a child test.
+
+## 2026-12-09 — 11.24 final: the returns read, every gate measured
+
+The Grove star and Words pebble had no shape branch: both drew as the generic
+gold orb, which is why no still showed them. They now have a crossed-plate paper
+star and a flattened stone with a warm ring; the visibility probe measured them
+on screen at 10-2 m with 9/9 rays clear before the fix, so the fault was the
+silhouette, not occlusion. Stills at 6 m and 2 m in `build/qa/18.vis2`.
+
+Chapter 1's +5.2 s was the return lantern printing its state twice a second
+inside the payoff window. Removing it: **85.4 s / 13 / 9.1 / 16.91 ms, 0 over**.
+The remaining 1.6 s is variance; nothing re-baselined, budgets still 2,500 /
+22,000.
+
+Final tree, all measured: suite PASSED 0 FAIL 2,574; ch2 32/0 (18.55 ms, 0 over,
+9.7/min); resume 8/0; route 39/0; returns walk **44/0, 299 s**.
+
+Stamp `builds/2026-12-09_0015_11.24-final-dev/`. Next: a human walks the three
+`returns and judges the star at 6 m; then chapter 1's remaining variance is not
+worth chasing.

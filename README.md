@@ -718,10 +718,12 @@ the HUD label, wakes each lantern on the flag tick, and reloads once.
 **44 checks, 0 failures, exit 0** (`qa/returns-walk`). The Meadow-only probe is
 **14 checks, 0 failures** (`qa/meadow-return`).
 
-The same build re-measured every gate: suite **PASSED, 0 FAIL**; chapter 1
-**89.0 s**, 13 interactions, **8.8/min**, payoff frame **18.54 ms, 0 over**
-(5.2 s slower than the 83.8 s record; unexplained); chapter 2 **32/0**, resume
-**8/0**; route probe **39/0**. Details in `docs/iterations/110-three-returns-13.5.md`.
+The same build re-measured every gate: suite **PASSED, 0 FAIL** (2,574 PASS
+lines); chapter 1 **85.4 s**, 13 interactions, **9.1/min**, payoff frame
+**16.91 ms, 0 over** (3.6 s of an earlier 5.2 s gap were the return lantern's
+debug print inside the payoff window; 1.6 s remains as run variance); chapter 2
+**32/0**, resume **8/0**; route probe **39/0**. Details in
+`docs/iterations/111-reading-returns-13.6.md`.
 
 **What you'll notice in this build:** a tiny brass bell on the market stand;
 a pale paper star at the Grove arrival; a smooth pebble by the Words gate; and

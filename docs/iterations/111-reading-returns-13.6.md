@@ -68,7 +68,7 @@ re-baselined and the budgets are untouched: 2,500 / 22,000, still red.
 
 | Gate | Result |
 | --- | --- |
-| Suite | see the final report |
+| Suite | SUITE PASSED, exit 0, 0 FAIL, 2,574 PASS lines |
 | Chapter 1 | 85.4 s, 13, 9.1/min, 16.91 ms, 0 over |
 | Chapter 2 | 32 checks, 0 failures, 83 s; ask 12.2, hint 21.6, payoff 24.7; 9.7/min; frame max 18.55 ms, 0 over of 200 |
 | Chapter 2 resume | 8 checks, 0 failures, 54 s |

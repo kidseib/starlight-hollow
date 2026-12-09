@@ -829,3 +829,13 @@ prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
   Without it the resume sees a new save and 4 checks fail for the wrong reason.
 - Stills: `builds/2026-12-09_2310_11.24-returns-dev/screenshots/`. The bell is
   visible; the two Grove/Words frames do not show their objects.
+
+## 11.24 final (2026-12-09)
+
+- The three return shapes now exist in `island_runtime.gd` (`bell`, `paperstar`,
+  `pebble`). A trophy type with no branch falls through to the generic orb — if a
+  find looks like a gold egg, its branch is missing.
+- `qa_return_visibility.gd` measures screen position and clear rays from the path
+  and doubles as the still probe (`zone-path` at 6 m, `zone-close` at 2 m).
+- `return_lantern.gd` has no periodic print. Debug prints inside the payoff
+  window cost chapter 1 real seconds; keep them out of busy paths.
