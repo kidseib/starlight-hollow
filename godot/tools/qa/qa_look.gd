@@ -111,8 +111,15 @@ func _shot(name: String, stand: Vector3, look: Vector3) -> void:
 		print("LOOK_FLAT name=%s range=%.3f colours=%d mean=%.3f (NOT saved)" % [name, stats[0], stats[1], stats[2]])
 		return
 	image.save_png(png)
-	print("LOOK name=%s at=%s look=%s range=%.3f colours=%d mean=%.3f file=%s" % [
-		name, str(stand.round()), str(look.round()), stats[0], stats[1], stats[2], png.get_file()])
+	# Regions, not the whole frame: the claim is "the floor is no longer the
+	# brightest thing", and it needs the near ground, the middle distance and the
+	# sky measured apart, plus their ratio.
+	var near_ground := _region(image, Rect2(0.20, 0.88, 0.60, 0.10))
+	var middle := _region(image, Rect2(0.20, 0.40, 0.60, 0.10))
+	var sky := _region(image, Rect2(0.20, 0.02, 0.60, 0.08))
+	var ratio := near_ground / maxf(sky, 0.001)
+	print("LOOK name=%s at=%s look=%s range=%.3f colours=%d mean=%.3f ground=%.3f middle=%.3f sky=%.3f ground_sky=%.2f file=%s" % [
+		name, str(stand.round()), str(look.round()), stats[0], stats[1], stats[2], near_ground, middle, sky, ratio, png.get_file()])
 	# Name what fills five points of the frame, so a look note says what the eye
 	# meets and not what it was expected to meet.
 	var camera: Camera3D = explorer.camera
@@ -155,6 +162,22 @@ func _cast(from: Vector3, dir: Vector3) -> Array:
 					var mat := item.mesh.surface_get_material(s)
 					best_mat = "" if mat == null else String(mat.resource_name)
 	return [best_name, best_mat, best]
+
+
+## Mean brightness inside a rectangle given in 0-1 frame coordinates.
+func _region(image: Image, rect: Rect2) -> float:
+	var w := image.get_width()
+	var h := image.get_height()
+	var total := 0.0
+	var count := 0
+	for y in 10:
+		for x in 12:
+			var u := rect.position.x + rect.size.x * (float(x) + 0.5) / 12.0
+			var v := rect.position.y + rect.size.y * (float(y) + 0.5) / 10.0
+			var c := image.get_pixel(int(u * w) % w, int(v * h) % h)
+			total += 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+			count += 1
+	return total / maxf(count, 1)
 
 
 ## [brightness range, distinct quantised colours, mean brightness] over a 64x36 grid.

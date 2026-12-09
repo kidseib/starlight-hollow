@@ -10,8 +10,8 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyPaint"]
-sky_top_color = Color(0.26, 0.57, 0.8, 1)
-sky_horizon_color = Color(0.84, 0.88, 0.96, 1)
+sky_top_color = Color(0.19, 0.42, 0.68, 1)
+sky_horizon_color = Color(0.74, 0.80, 0.92, 1)
 sky_curve = 0.18
 ground_bottom_color = Color(0.38, 0.57, 0.79, 1)
 ground_horizon_color = Color(0.84, 0.88, 0.96, 1)
@@ -24,12 +24,12 @@ sky_material = SubResource("SkyPaint")
 background_mode = 2
 sky = SubResource("Sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.94, 0.82, 0.68, 1)
-ambient_light_energy = 0.52
-ambient_light_sky_contribution = 0.42
+ambient_light_color = Color(0.78, 0.86, 0.92, 1)
+ambient_light_energy = 0.62
+ambient_light_sky_contribution = 0.55
 reflected_light_source = 2
 tonemap_mode = 3
-tonemap_exposure = 0.94
+tonemap_exposure = 0.88
 adjustment_enabled = true
 adjustment_brightness = 1.015
 adjustment_contrast = 1.03
@@ -47,8 +47,8 @@ environment = SubResource("Air")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-40, -30, 0)
-light_color = Color(1, 0.89, 0.74, 1)
-light_energy = 0.78
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 0.66
 shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_max_distance = 68.0

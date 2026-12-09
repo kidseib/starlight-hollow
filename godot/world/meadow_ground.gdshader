@@ -9,7 +9,7 @@ uniform float macro_scale = 6.0;
 // The floor must not be the brightest surface in the frame (look pass 138).
 // ground_tint holds it below the sky and the trees, and the macro patch gives
 // a value that changes over a few metres, so the sheet has a pattern.
-uniform float ground_tint = 0.84;
+uniform float ground_tint = 0.52;
 
 varying vec3 world_position;
 
