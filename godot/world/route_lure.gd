@@ -34,8 +34,8 @@ const BEAT_RADIUS := 2.4
 const BEAT_IDLE := 12.0
 const BEAT_HOLD := 10.0
 
-const EMBER_DIM := Color(0.72, 0.58, 0.30)
-const EMBER_LIT := Color(1.0, 0.86, 0.50)
+const EMBER_DIM := Color(0.55, 0.40, 0.18)
+const EMBER_LIT := Color(1.0, 0.95, 0.66)
 
 var game
 var arch := Vector3.ZERO
@@ -60,11 +60,11 @@ var lit_count := 0
 var beat_idle := 0.0
 var beat_hold := 0.0
 var runs_done := 0
-var wear := 0.0
 var worn: StandardMaterial3D
 var worn_lit: StandardMaterial3D
 var flare := 0.0
 var peak_wake := 0.0
+var bob_clock := 0.0
 var wake_ring: MeshInstance3D
 var wake_t := -1.0
 var wake_from := Vector3.ZERO
@@ -193,7 +193,7 @@ func _build_path() -> void:
 	path_root.name = "WornPath"
 	add_child(path_root)
 	worn = Scenery.material(Color("#cdbb84"), 0.0)
-	worn_lit = Scenery.material(Color("#ffd98b"), 1.25)
+	worn_lit = Scenery.material(Color("#ffb648"), 2.0)
 	var stone := Scenery.material(Color("#9a9484"), 0.0)
 	var count := maxi(1, path_points.size() - 1)
 	lit.resize(count)
@@ -236,8 +236,8 @@ func _build_embers() -> void:
 	ember_multi.transform_format = MultiMesh.TRANSFORM_3D
 	ember_multi.use_colors = true
 	var mesh := SphereMesh.new()
-	mesh.radius = 0.20
-	mesh.height = 0.40
+	mesh.radius = 0.22
+	mesh.height = 0.44
 	mesh.radial_segments = 8
 	mesh.rings = 4
 	ember_multi.mesh = mesh
@@ -352,8 +352,18 @@ func _mind_the_run(delta: float) -> void:
 	# The swell of a just-woken ember, and a slow bob so the train reads as alive
 	# from across the meadow. Reduced motion keeps every ember still.
 	var still: bool = game.explorer.get("reduced_motion") == true
+	# The bob only needs to be smooth, not per-frame: ten writes a second keeps
+	# the train alive and keeps eighteen transforms off every Meadow frame.
+	bob_clock += delta
+	var tick := bob_clock >= 0.1
+	if tick:
+		bob_clock = 0.0
 	for i in pops.size():
-		pops[i] = maxf(0.0, pops[i] - delta * 2.6)
+		if pops[i] > 0.0:
+			pops[i] = maxf(0.0, pops[i] - delta * 2.6)
+			tick = true
+		if not tick:
+			continue
 		var lift := 0.0 if still else sin(breathe * 1.6 + float(i) * 0.7) * 0.06
 		var spot: Vector3 = ember_at[i] + Vector3.UP * lift
 		ember_multi.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * (1.0 + pops[i] * 0.9)), spot))
@@ -368,9 +378,9 @@ func _light_disc(i: int) -> void:
 	if is_instance_valid(game) and is_instance_valid(game.sound):
 		game.sound.effect("route-note-%d" % (lit_count % 3 + 1))
 	# The arch's standing stones have bodies a child walks between, so the run
-	# ends where the stones begin; the last three discs wake with the beacon, and
-	# the drawn line still reaches the arch.
-	if lit_count >= lit.size() - 3:
+	# ends where the stones begin; the last two discs at the gate wake with the
+	# beacon, and the drawn line still reaches the arch.
+	if lit_count >= lit.size() - 2:
 		_complete_run()
 
 
@@ -469,14 +479,17 @@ func beat_runs() -> int:
 	return runs_done
 
 
+## How many discs the run has in total, so the probe can prove a half-walk is
+## short of the whole line without hard-coding 18.
+func beat_total() -> int:
+	return lit.size()
+
+
 ## The highest the beacon light reached on the last finished run. A child sees
 ## the flare for a moment, so the probe has to read its peak, not a later frame.
 func last_wake_energy() -> float:
 	return peak_wake
 
-
-func disc_point(i: int) -> Vector3:
-	return path_points[clampi(i, 0, path_points.size() - 1)]
 
 
 func ember_point(i: int) -> Vector3:

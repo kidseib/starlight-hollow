@@ -83,6 +83,13 @@ func _scenario() -> void:
 	print("ROUTE pulse low=%.2f high=%.2f" % [low, high])
 	_check(high - low > 0.25, "The beacon light breathes (energy %.2f-%.2f)" % [low, high])
 	await _capture("meadow-route-01-spawn")
+	# Before: the same spawn view turned down the line, so the ember train and the
+	# path are judged as a child sees them when they choose to walk.
+	await _turn_to(path[6], 0.06)
+	await _pitch_to(path[6] + Vector3.UP * 0.8)
+	await _seconds(0.3)
+	await _capture("meadow-route-01b-line")
+	await _turn_to(arch, 0.06)
 
 	# The crest beat belongs to a child who has paid chapter 1; a first boot
 	# keeps the lens chapter 1 left it. Seed the one flag and say so.
@@ -103,7 +110,7 @@ func _scenario() -> void:
 	await _seconds(0.4)
 	print("ROUTE_RUN walked lit=%d" % int(lure.lit_total()))
 	_check(int(lure.lit_total()) >= 3, "Running over the discs wakes them without a press (%d lit)" % int(lure.lit_total()))
-	_check(int(lure.lit_total()) < path.size(), "A half-walk leaves the line half lit, not complete")
+	_check(int(lure.lit_total()) < int(lure.beat_total()), "A half-walk leaves the line half lit, not complete")
 	# During: look back down the line the child's own feet just woke.
 	await _turn_to(path[0], 0.06)
 	await _pitch_to(path[0] + Vector3.UP * 0.8)
@@ -158,18 +165,23 @@ func _scenario() -> void:
 	var last: int = path.size() - 4
 	for i in range(8, last, 2):
 		await _walk_to(path[i], 4.5, 6.0)
-	await _walk_to(path[last], 4.5, 6.0)
-	await _seconds(0.3)
+	await _walk_to(arch, 8.0, 12.0)
+	await _seconds(0.2)
 	var wake_energy := float(lure.last_wake_energy())
 	print("ROUTE_RUN finish lit=%d complete=%s runs=%d energy=%.2f" % [int(lure.lit_total()), str(lure.beat_complete()), int(lure.beat_runs()), wake_energy])
 	_check(bool(lure.beat_complete()), "One walk lights the whole worn line")
 	_check(wake_energy > 1.8, "The beacon answers the finished run (energy %.2f)" % wake_energy)
-	# After: the line behind the child is awake, and the beacon has answered.
+	_check(int(lure.beat_runs()) == 1, "One finished run is counted, once")
+	# After: the beacon answering, in the frame the child sees it in.
+	await _turn_to(beacon, 0.06)
+	await _pitch_to(beacon)
+	await _seconds(0.15)
+	await _capture("meadow-route-04-wake")
+	# And the line behind them, awake.
 	await _turn_to(path[last - 5], 0.06)
 	await _pitch_to(path[last - 5] + Vector3.UP * 0.8)
-	await _seconds(0.2)
-	await _capture("meadow-route-04-wake")
-	await _walk_to(arch, 8.0, 12.0)
+	await _seconds(0.15)
+	await _capture("meadow-route-05-line")
 	var total := (Time.get_ticks_msec() - walk_started) / 1000.0
 	print("ROUTE arrival=%s total=%.1f s" % [str(explorer.global_position.round()), total])
 	_check(explorer.global_position.distance_to(arch) < 11.0, "The walk ends at the grove arch a child would step through")
@@ -187,7 +199,7 @@ func _scenario() -> void:
 	await _seconds(0.3)
 	print("ROUTE_RUN second lit=%d runs=%d" % [int(lure.lit_total()), int(lure.beat_runs())])
 	_check(int(lure.lit_total()) >= 3, "A second run wakes the line again (%d lit)" % int(lure.lit_total()))
-	_check(int(lure.beat_runs()) >= 1, "The finished run is counted for the probe, not saved")
+	_check(int(lure.beat_runs()) == 1, "A partial second run does not count as a finish")
 	print("ROUTE_LEDGER spawn=%s mid=%s crest=%s fov=%.1f total=%.1f seen=%d/%d discs=%d pulse=%.2f lit=%d runs=%d" % [str(start.round()), str(mid_at.round()), str(crest_at.round()), crest_fov, total, seen, path.size(), discs, high - low, int(lure.lit_total()), int(lure.beat_runs())])
 
 
