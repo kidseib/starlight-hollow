@@ -115,7 +115,24 @@ func _run() -> void:
 		if flat < 1.15:
 			index += 1
 			continue
-		explorer.rotation.y = atan2(-offset.x, -offset.z)
+		# Aim at the next pickup, then look before turning: a crate, a hedge or the
+		# pond rim in the way gets a lateral heading, smallest deviation first. A
+		# child steps around a crate; the old forward-only driver pressed into one
+		# at (11,-1,22) and stopped dead for the rest of the minute.
+		var want := atan2(-offset.x, -offset.z)
+		var chosen := want
+		var probes := 0
+		for step in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]:
+			var heading := want + float(step)
+			if _way_clear(explorer.global_position, heading):
+				chosen = heading
+				break
+			probes += 1
+		if probes >= 7:
+			# Nothing is clear within reach: hold the aim and let the wall stop us
+			# for a frame rather than steering into the same wall faster.
+			chosen = want
+		explorer.rotation.y = chosen
 		await physics_frame
 		frames_driven += 1
 		if fun.interactions > last_gain:
@@ -163,6 +180,20 @@ func _finish() -> void:
 		await process_frame
 	print("First sixty density smoke: %d failure(s)" % errors)
 	quit(1 if errors else 0)
+
+
+## True when a child's body could move 2.1 m along this heading without meeting
+## anything solid: three rays at ankle, waist and eye height, from just outside
+## the body. Cheap enough to run once per physics frame in a test only.
+func _way_clear(at: Vector3, heading: float) -> bool:
+	var dir := Vector3(-sin(heading), 0.0, -cos(heading))
+	var space: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
+	for lift in [0.35, 1.0, 1.55]:
+		var from: Vector3 = at + Vector3.UP * lift + dir * 0.55
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + dir * 2.1, 1))
+		if not hit.is_empty():
+			return false
+	return true
 
 
 func _frames(count: int) -> void:
