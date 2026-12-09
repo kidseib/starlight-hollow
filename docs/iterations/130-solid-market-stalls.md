@@ -81,12 +81,13 @@ open wobble, not fixed with code.
 
 ## Look verdict
 
-The 4 m front still shows the deep-red stall and the indigo pavilion with its
-gold ridge together: a market corner. At 8 m one stall reads clearly (pitched
-red awning, scalloped valance, counter, crate) with a sliver of mustard behind;
-the square reads as a group at 12 m, where the red and mustard awnings and the
-indigo roof are all in frame. One honest sentence: **the square reads as a
-market at 12 m, one stall reads at 8 m.** The special reads straight on.
+The 4 m still stands on the path at the square west side: a deep-red awning
+over a pale, flat counter face. It reads as a counter, not as a whole stall; the
+counter front is still a blank panel and that is the next thing to fix. At 8 m
+one stall reads clearly (pitched red awning, scalloped valance, counter, crate)
+with a sliver of mustard behind; the square reads as a group at 12 m. One honest
+sentence: **the square reads as a market at 12 m, one stall reads at 8 m.** The
+special reads straight on.
 
 ## Left alone
 
