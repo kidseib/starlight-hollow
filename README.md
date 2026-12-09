@@ -139,7 +139,7 @@ look-up.
 
 **11.24 dev stamp — the Falls ledge and the pond bridge:**
 `builds/2026-12-09_0650_11.26-walkable-dev/` (**197795864** bytes, SHA-256
-`10facf9bfbfe5a5fad1798dbbffbf6d665a058f6c6130150fd0a792f80f71bf6`).
+`8a44fa85b9636379f222c130f08dc5ac38ad203b6806bf321ed6d2b6114953bf`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
@@ -770,3 +770,5 @@ it: trail points 37–39 at `(1.6, 0.4, -18.6)`, `(12.1, -0.4, -25.7)` and
 The seven trail lanterns, the bridge frame owner and the honest lantern clearance (0.68 m measured against the child's walked positions).
 
 **What you'll notice in this build:** seven wooden lantern posts along the Meadow trail toward the garden, with iron straps, warm glass on three of them, one leaning and one half buried — and no marker pointing at any of it.
+
+**What you'll notice in this build:** the seven Meadow trail lanterns, three of them lit, one leaning, one half buried — and a gate harness that gives every chapter 2 run a fresh save.
