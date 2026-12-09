@@ -298,6 +298,7 @@ func _grab(delta: float) -> void:
 		grab_shelf = null
 		grab_grace = 0.15
 		jump_buffer = 0.0
+		pending_jump = false
 		landing_dip = -0.03
 		fun_feedback(0.5, "land")
 		pulled_up.emit()
@@ -365,6 +366,7 @@ func _physics_process(delta: float) -> void:
 				if shelf.can_reach(global_position):
 					_begin_grab(shelf, 0.24)
 					jump_buffer = 0.0
+					pending_jump = false
 					return
 		velocity.y = JUMP_SPEED
 		jump_buffer = 0.0

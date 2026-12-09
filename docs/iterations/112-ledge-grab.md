@@ -73,15 +73,25 @@ left shoulder; the 4 m shot shows the cracked face and the warm lip.
 The first version only caught on the airborne pass, so a run at the wall
 answered 219 ms after the press. The catch now starts on the press itself:
 within 1.45 m of the face the child rises into a 0.24 s catch, hangs 0.08 s,
-then pulls up for 0.42 s. `qa_ledge_beat` measures **17.5 ms** from the press
+then pulls up for 0.42 s. `qa_ledge_beat` measures **10.0 ms** from the press
 to the catch (the engine reports 0.0: the same frame), and the child stands on
-the 3.19 m top for 12 physics frames. The far catch (0.45-2.35 m, hands at the
+the 3.19 m top for 98 physics frames and is still there after 0.8 s. The far catch (0.45-2.35 m, hands at the
 lip) stays for running jumps. The verb-disabled run still peaks 2.09 m, never
 catches and never pays.
 
 `qa_ledge_beat.gd` is now entry `ledge_grip` in `tools/qa/run_suite.sh`; it
 sets `capture_enabled = false` under headless, so the suite runs the same 13
 checks without a window.
+
+## The hop after the pull-up
+
+The press that started the catch stayed `pending_jump` for the whole grab,
+because the grab path returns before the input flag is cleared. When the pull
+ended, the flag re-armed the jump buffer and the child hopped off the top about
+12 frames later. The catch and the end of the pull now clear `pending_jump` as
+well as `jump_buffer`, and a 0.15 s grace covers the landing. The probe now
+checks both the frames on top and the settled feet after 0.8 s: 14 checks, 0
+failures, 98 frames on top, settled 3.21 m on a 3.19 m top.
 
 ## Not done in this pass
 

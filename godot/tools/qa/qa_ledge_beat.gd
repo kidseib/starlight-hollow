@@ -112,8 +112,11 @@ func _scenario() -> void:
 			on_top = y
 		if game.progress.discoveries.has(STONE) and caption.is_empty():
 			caption = str(game.hud.caption.text)
-	print("LEDGE top=%.2f feet=%.2f frames_on_top=%d caption=%s" % [top, on_top, on_top_frames, caption])
+	await _seconds(0.8)
+	var settled: float = game.explorer.global_position.y
+	print("LEDGE top=%.2f feet=%.2f settled=%.2f frames_on_top=%d caption=%s" % [top, on_top, settled, on_top_frames, caption])
 	_check(on_top_frames >= 3, "The pull-up leaves the child standing on the top (%d frames, last %.2f vs %.2f)" % [on_top_frames, on_top, top])
+	_check(absf(settled - top) < 0.35 and game.explorer.grab_state == 0, "The child stays on the top after the pull-up (%.2f vs %.2f)" % [settled, top])
 	_check(game.progress.discoveries.has(STONE), "The ledge stone pays once the child is up")
 	_check(caption.contains(CAPTION), "The ledge stone's caption reaches the HUD")
 	await _turn_to(Vector3(4.2, top + 1.2, 34.0), 0.03)
