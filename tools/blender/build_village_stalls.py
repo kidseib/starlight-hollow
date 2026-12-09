@@ -131,9 +131,9 @@ def tri(name, corners, mat):
 
 def palette():
     mats = {
-        "wood": material("StallWood", (0.31, 0.20, 0.12), 0.93),
-        "worn": material("StallWoodWorn", (0.46, 0.33, 0.21), 0.84),
-        "dark": material("StallWoodDark", (0.19, 0.13, 0.09), 0.94),
+        "wood": material("StallWood", (0.20, 0.12, 0.07), 0.93),
+        "worn": material("StallWoodWorn", (0.34, 0.22, 0.13), 0.84),
+        "dark": material("StallWoodDark", (0.13, 0.08, 0.05), 0.94),
         "cloth": material("StallCloth", (0.93, 0.84, 0.66), 0.97),
         "cloth_under": material("StallClothUnder", (0.55, 0.47, 0.36), 0.99),
         "cloth_alt": material("StallClothAlt", (0.96, 0.90, 0.76), 0.97),
@@ -153,11 +153,6 @@ def palette():
     return mats
 
 
-def tri_count(objs):
-    total = 0
-    for obj in objs:
-        total += sum(max(1, len(p.vertices) - 2) for p in obj.data.polygons)
-    return total
 
 
 def join(name):
@@ -187,8 +182,10 @@ def build_stall():
     wood, worn, dark, cloth = p["wood"], p["worn"], p["dark"], p["cloth"]
 
     # Corner posts: back pair taller, front pair cut to the awning's front edge.
+    # A stall is read by its roofline: ridge 2.62 m, front edge 1.98 m. The old
+    # 3.40 m near-flat sheet read as a timber frame from 8 m, not a stall.
     for sx in (-1, 1):
-        for sz, h in ((-0.98, 3.40), (0.95, 2.86)):
+        for sz, h in ((-0.98, 2.70), (0.98, 1.94)):
             post = cone("Post%d%d" % (sx, int(sz * 10)), 0.075, 0.062, h,
                         (sx * 1.06, h * 0.5, sz), wood, 8)
             post.rotation_euler[1] = math.radians(sx * sz * 1.1)
@@ -208,14 +205,23 @@ def build_stall():
         box("Shelf%d" % int(y * 10), (2.10, 0.05, 0.46), (0, y, -0.78), worn)
     for sx in (-1, 1):
         box("ShelfArm%d" % sx, (0.05, 0.05, 0.44), (sx * 1.02, 1.74, -0.56), dark)
-    box("Sign", (0.66, 0.34, 0.035), (0.55, 1.52, 1.00), worn, rot=(math.radians(4), 0, math.radians(-3)))
-    cylinder("SignHook", 0.012, 0.30, (0.55, 1.72, 1.00), p["iron"], 6)
+    # A sign on an arm above the counter line: one thing in silhouette that is
+    # not a post, readable at 8 m.
+    box("SignArm", (0.06, 0.06, 0.52), (0.55, 2.22, 1.02), dark)
+    box("Sign", (0.62, 0.30, 0.035), (0.55, 1.92, 1.26), worn, rot=(math.radians(5), 0, math.radians(-4)))
+    cylinder("SignHook", 0.012, 0.28, (0.55, 2.20, 1.26), p["iron"], 6)
+    # Stacked crate: a second box on the counter, so the counter line is broken
+    # by goods, not a flat row of boards.
+    box("CrateTop", (0.40, 0.30, 0.38), (0.72, 1.48, 0.50), p["wicker"], bev=0.01)
+    for i in range(2):
+        box("TopSlat%d" % i, (0.38, 0.03, 0.05), (0.72, 1.38 + i * 0.18, 0.69), worn)
 
-    # Awning: a drooping cloth sheet from the tall back edge to the low front,
-    # scalloped valance, two side triangles. Four columns, two rows, plus sag.
-    back_y, front_y = 3.44, 2.90
-    cols = [-1.34, -0.45, 0.45, 1.34]
-    rows = [(-0.96, back_y), (0.0, (back_y + front_y) * 0.5 - 0.08), (0.86, front_y)]
+    # Awning: a steep cloth roof from the tall back edge to the low front, with
+    # a sag between rafters, a scalloped valance and side curtains. The tilt is
+    # the shape a child names at 8 m, so the sheet drops 0.72 m over 2.28 m.
+    back_y, front_y = 2.72, 2.00
+    cols = [-1.40, -0.47, 0.47, 1.40]
+    rows = [(-0.96, back_y), (0.0, (back_y + front_y) * 0.5 - 0.10), (1.32, front_y)]
     for r in range(2):
         for c in range(3):
             z0, y0 = rows[r]
@@ -233,22 +239,33 @@ def build_stall():
                   (cols[c + 1], y1 - 0.04, z1), (cols[c], y1 - 0.04, z1)], p["cloth_under"])
     # Fascia board under the front edge, then six hanging cloth tabs: the board
     # gives the stall a hard silhouette a child can read at 12 m.
-    box("Fascia", (2.76, 0.12, 0.06), (0.0, front_y - 0.08, 0.86), worn, bev=0.01)
+    box("Fascia", (2.86, 0.12, 0.06), (0.0, front_y - 0.08, 1.26), worn, bev=0.01)
     # Three rafters under the cloth: the underside reads as a built roof, not a
     # flat board, when a child stands under the front edge.
     for i in range(3):
-        var_x = -0.95 + i * 0.95
-        rafter = box("Rafter%d" % i, (0.05, 0.05, 1.94), (var_x, (back_y + front_y) * 0.5 - 0.10, -0.05), dark)
-        rafter.rotation_euler[0] = math.radians(15.0)
-    for i in range(6):
-        x0 = -1.34 + i * (2.68 / 6.0)
-        x1 = x0 + (2.68 / 6.0)
-        top = front_y - 0.10
-        bottom = front_y - 0.52
-        quad("Tab%d" % i, [(x0, top, 0.87), (x1, top, 0.87),
-                           (x1, bottom + 0.06, 0.87), (x0, bottom + 0.06, 0.87)], cloth)
-        tri("TabPoint%d" % i, [(x0, bottom + 0.07, 0.87), (x1, bottom + 0.07, 0.87),
-                               ((x0 + x1) * 0.5, bottom - 0.06, 0.87)], cloth)
+        var_x = -0.98 + i * 0.98
+        rafter = box("Rafter%d" % i, (0.05, 0.05, 2.32), (var_x, (back_y + front_y) * 0.5 - 0.12, 0.16), dark)
+        rafter.rotation_euler[0] = math.radians(17.5)
+    # Valance: seven hanging tabs in alternating cloth, cut to points, so the
+    # front edge is a scalloped colour band above the counter, not a rectangle.
+    for i in range(7):
+        x0 = -1.40 + i * (2.80 / 7.0)
+        x1 = x0 + (2.80 / 7.0)
+        top = front_y - 0.04
+        bottom = front_y - 0.34
+        panel = cloth if i % 2 == 0 else p["cloth_alt"]
+        quad("Tab%d" % i, [(x0, top, 1.27), (x1, top, 1.27),
+                           (x1, bottom + 0.04, 1.27), (x0, bottom + 0.04, 1.27)], panel)
+        tri("TabPoint%d" % i, [(x0, bottom + 0.05, 1.27), (x1, bottom + 0.05, 1.27),
+                               ((x0 + x1) * 0.5, bottom - 0.10, 1.27)], panel)
+    # Side curtains: a hanging cloth panel on each end closes the stall's shape
+    # from the side, so it is not a fence of posts when seen along the row.
+    for sx in (-1, 1):
+        x = sx * 1.40
+        # Only a short wrap at the front corner: a full side wall would read as
+        # a shed and would hide the counter from the path.
+        quad("SideCurtain%d" % sx, [(x, front_y - 0.02, 0.30), (x, front_y - 0.02, 1.30),
+                                    (x, 1.60, 1.30), (x, 1.66, 0.30)], cloth)
 
     # Two wicker baskets of produce on the counter, one tipped toward the child.
     for bx, bz, tilt in ((-0.62, 0.55, 0.0), (0.34, 0.62, 0.0)):

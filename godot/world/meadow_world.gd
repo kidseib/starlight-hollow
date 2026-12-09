@@ -731,9 +731,11 @@ func _build_village_stalls() -> void:
 		stall.set_meta("lit", bool(spec["lit"]))
 		stall.set_meta("cloth", spec["cloth"])
 		add_child(stall)
-		# No collider: every box tried here (whole stall, then counter only) sat on
-		# the opening sparkle trail near the village and took the route from 31
-		# interactions/minute to 6-11. The stalls are set dressing; the trail wins.
+		# Real colliders on the solid parts: the counter at chest height, the back
+		# shelves and every post. The roof is above the child's head, so it gets no
+		# shape. The market ground was moved clear of every walked line first; the
+		# probe proves both the shapes and the clearance.
+		_add_stall_collider(stall, spec)
 		if spec["lit"]:
 			var lamp := OmniLight3D.new()
 			lamp.name = "StallLamp"
@@ -754,6 +756,71 @@ func _build_village_stalls() -> void:
 		prop.add_to_group("village_prop")
 		prop.set_meta("kind", kind)
 		add_child(prop)
+		_add_prop_collider(prop)
+
+
+## Solid shapes that match the stall's real mesh footprint. Sizes are the
+## authored metres scaled by the owner's scale, so a bigger stall gets a bigger
+## counter. The counter is one box a child can put a hand on; the posts are thin
+## so the child can step between the counter and the back shelves.
+func _add_stall_collider(stall: Node3D, spec: Dictionary) -> void:
+	var body := StaticBody3D.new()
+	body.name = "StallCollider"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.add_to_group("village_stall_collider")
+	var s := float(spec["scale"])
+	if bool(spec["special"]):
+		# Hex counter ring: a cylinder is the honest plan shape here.
+		_add_box_shape(body, Vector3(2.10 * s, 0.95, 1.90 * s), Vector3(0.0, 0.475, 0.0))
+		for i in range(6):
+			var angle := TAU * i / 6.0 + PI / 6.0
+			_add_box_shape(body, Vector3(0.18, 2.42 * s, 0.18),
+				Vector3(cos(angle) * 1.42 * s, 1.21 * s, sin(angle) * 1.42 * s))
+	else:
+		_add_box_shape(body, Vector3(2.30 * s, 0.95, 0.82), Vector3(0.0, 0.475, 0.60))
+		_add_box_shape(body, Vector3(2.10 * s, 1.86 * s, 0.46),
+			Vector3(0.0, 0.93 * s, -0.78 * s))
+		for sx: float in [-1.0, 1.0]:
+			_add_box_shape(body, Vector3(0.16, 1.94 * s, 0.16),
+				Vector3(sx * 1.06 * s, 0.97 * s, 0.98 * s))
+			_add_box_shape(body, Vector3(0.16, 2.70 * s, 0.16),
+				Vector3(sx * 1.06 * s, 1.35 * s, -0.98 * s))
+	stall.add_child(body)
+
+
+func _add_box_shape(body: StaticBody3D, size: Vector3, at: Vector3) -> void:
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	shape.position = at
+	body.add_child(shape)
+
+
+## A prop's own mesh box, capped to its height: a crate is a knee-high block, a
+## pot a low cylinder. Nothing wider than the child's body stays walk-through.
+func _add_prop_collider(prop: Node3D) -> void:
+	var box := AABB()
+	var first := true
+	for node in prop.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item.mesh == null:
+			continue
+		var local := item.transform * item.get_aabb()
+		box = local if first else box.merge(local)
+		first = false
+	if first:
+		return
+	var body := StaticBody3D.new()
+	body.name = "PropCollider"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	body.add_to_group("village_prop_collider")
+	var height := minf(maxf(box.size.y, 0.25), 0.70)
+	_add_box_shape(body, Vector3(box.size.x, height, box.size.z),
+		Vector3(box.get_center().x, height * 0.5, box.get_center().z))
+	prop.add_child(body)
 
 
 func _tint_cloth(root: Node3D, colour: Color) -> void:
@@ -771,10 +838,15 @@ func _tint_cloth(root: Node3D, colour: Color) -> void:
 			var name := String(mat.resource_name)
 			var under := name.contains("Under")
 			var alt := name.contains("Alt")
-			cloth.albedo_color = colour.lightened(0.22) if alt else (colour.darkened(0.34) if under else colour)
+			# The alt stripe is a deeper shade of the same cloth, never a paler
+			# one: lightening it washed the awning out to cream at 8 m.
+			cloth.albedo_color = colour.darkened(0.12) if alt else (colour.darkened(0.46) if under else colour)
 			cloth.roughness = 0.99 if under else 0.97
 			cloth.metallic = 0.0
 			cloth.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+			# Cloth has no back face: from the path a single-sided awning panel
+			# vanished and the pale timber showed through instead.
+			cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
 			item.set_surface_override_material(s, cloth)
 
 

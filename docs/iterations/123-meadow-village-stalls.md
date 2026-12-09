@@ -1,5 +1,10 @@
 # 11.31 — the Meadow village stalls: authored, measured, not a market
 
+> **Superseded by note 130.** The stalls in this note had no colliders and read
+> as timber frames at 8 m. Note 130 moves the market off the walked lines, gives
+> every stall a collider and rebuilds the awning; its numbers are the current
+> ones.
+
 ## Step 0, first: the stamped EXE runs
 
 `builds/2026-12-09_1025_11.30-lanterns-dev/StarlightHollow.exe` was launched on

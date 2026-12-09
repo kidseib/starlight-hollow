@@ -12,7 +12,6 @@ extends "res://tools/qa/qa_base.gd"
 
 const LINE_START := Vector2(1.30, 20.6)
 const LINE_END_Z := 7.2
-const EYE := 1.45
 const BODY := 0.55
 const SUNK_MAX := 0.30
 
@@ -125,13 +124,75 @@ func _scenario() -> void:
 	_check(min_clear >= BODY,
 		"No stall footprint comes within the child's body radius of the walked line (min %.2f m)" % min_clear)
 
-	# Frame time while the row is in view, three samples of 90 frames.
+	# Colliders: every stall is solid on its real parts, not a picture. The
+	# counter, shelves and posts must sit inside the mesh footprint and cover a
+	# real share of it; the walked line must not enter any of them.
+	var with_body := 0
+	var outside_mesh := 0
+	var thin := 0
+	var collider_inside := 0
+	var collider_clear := 99.0
+	for node in stalls:
+		var stall := node as Node3D
+		var body := stall.get_node_or_null("StallCollider") as StaticBody3D
+		if body == null:
+			continue
+		with_body += 1
+		var rect := _shape_rect(body)
+		var foot := _footprint(stall)
+		if not foot.grow(0.30).encloses(rect):
+			outside_mesh += 1
+			print("COLLIDER %s reaches outside its mesh footprint: %s vs %s" % [stall.name, str(rect), str(foot)])
+		if rect.get_area() < foot.get_area() * 0.35:
+			thin += 1
+			print("COLLIDER %s covers %.1f m2 of a %.1f m2 footprint" % [stall.name, rect.get_area(), foot.get_area()])
+		for s in walked:
+			var d := _rect_distance(s, rect)
+			collider_clear = minf(collider_clear, d)
+			if d <= 0.0:
+				collider_inside += 1
+	print("STALLS colliders=%d/%d outside=%d thin=%d walked_inside=%d min_collider_clear=%.2f" % [
+		with_body, stalls.size(), outside_mesh, thin, collider_inside, collider_clear])
+	_check(with_body == stalls.size(), "Every stall has a collider (%d/%d)" % [with_body, stalls.size()])
+	_check(outside_mesh == 0, "Every stall collider sits inside its mesh footprint (%d outside)" % outside_mesh)
+	_check(thin == 0, "Every stall collider covers the solid parts, not a token box (%d thin)" % thin)
+	_check(collider_inside == 0,
+		"No walked position enters a stall collider (%d, min %.2f m)" % [collider_inside, collider_clear])
+
+	# A hand on the counter: walk at the first ordinary stall from 2.2 m in front
+	# and stop against it. The child must reach the counter face, not pass through.
+	var counter_stall: Node3D = null
+	for node in stalls:
+		if not bool((node as Node3D).get_meta("special", false)):
+			counter_stall = node as Node3D
+			break
+	if counter_stall != null:
+		var counter := _counter_rect(counter_stall)
+		# Which way is the counter's front? The owner's yaw turns local +z
+		# toward the walk; use the stall's own basis and step 2.2 m along it.
+		var out := counter_stall.global_transform.basis * Vector3(0.0, 0.0, 1.0)
+		var stand := Vector2(counter_stall.global_position.x + out.x * 2.2,
+			counter_stall.global_position.z + out.z * 2.2)
+		await _stand_at(stand, counter.get_center())
+		Input.action_press("forward")
+		await _frames(90)
+		Input.action_release("forward")
+		var at: Vector3 = game.explorer.global_position
+		var reach := _rect_distance(Vector2(at.x, at.z), counter)
+		print("STALLS counter_reach=%.2f at=%s face=%s" % [reach, str(at.round()), str(counter)])
+		_check(reach > 0.02 and reach < 0.75,
+			"The child walks up to the counter and stops at its face (%.2f m)" % reach)
+		_check(not counter.has_point(Vector2(at.x, at.z)),
+			"The child does not pass through the counter")
+
+	# Frame time while the market is in view, three samples of 90 frames.
+	var market := _cluster_centre(stalls)
 	var total := 0.0
 	var worst := 0.0
 	var over := 0
 	var frames := 0
-	for z: float in [15.5, 13.2, 10.8]:
-		await _stand_at(Vector2(2.1, z), Vector2(stalls[0].global_position.x, z - 2.0))
+	for z: float in [14.0, 9.5, 5.5]:
+		await _stand_at(Vector2(1.15, z), market)
 		await _frames(20)
 		var last := Time.get_ticks_usec()
 		var sample := 0.0
@@ -151,17 +212,15 @@ func _scenario() -> void:
 		print("STALLS frame z=%.1f avg=%.2f worst=%.2f" % [z, sample / 90.0, sample_worst])
 	print("STALLS frames=%d avg=%.2f worst=%.2f over22=%d" % [frames, total / maxf(frames, 1), worst, over])
 
-	# Stills from the child's own camera on the walked line, aimed from the
-	# owner's coordinates: the north stall, the row centre and the special.
-	var north: Vector2 = VillageStalls.STALLS[0]["at"]
-	var row := Vector2.ZERO
-	for spec: Dictionary in VillageStalls.STALLS:
-		row += spec["at"]
-	row /= float(VillageStalls.STALLS.size())
-	for pair in [[12.0, "stalls-12m"], [8.0, "stalls-8m"], [4.0, "stalls-4m"]]:
+	# Stills from the child's own camera. The 4 m shot stands on the path west of
+	# the square, so the fronts face the camera; the 8 m and 12 m shots look down
+	# the path from the north, the way a child approaches. Each prints its true
+	# distance to the square's centre.
+	for pair in [[4.0, "stalls-4m"], [8.0, "stalls-8m"], [12.0, "stalls-12m"]]:
 		var d: float = pair[0]
-		var z := north.y + d - 1.0
-		await _stand_at(Vector2(1.2 + 0.06 * d, z), row)
+		var stand := Vector2(1.15, market.y + d - 0.2) if d > 5.0 else Vector2(1.15, market.y + 2.0)
+		await _stand_at(stand, market)
+		print("STALLS still %s stand=%s distance=%.2f" % [pair[1], str(stand), stand.distance_to(market)])
 		await _capture(pair[1])
 	var special: Vector2 = VillageStalls.STALLS[VillageStalls.special_index()]["at"]
 	await _stand_at(Vector2(special.x - 6.4, special.y + 0.2), special)
@@ -188,6 +247,50 @@ func _rect_distance(p: Vector2, rect: Rect2) -> float:
 	var dx := maxf(maxf(rect.position.x - p.x, 0.0), p.x - (rect.position.x + rect.size.x))
 	var dz := maxf(maxf(rect.position.y - p.y, 0.0), p.y - (rect.position.y + rect.size.y))
 	return sqrt(dx * dx + dz * dz)
+
+
+## The plan view of every shape under a body, merged into one rect.
+func _shape_rect(body: StaticBody3D) -> Rect2:
+	var box := AABB()
+	var first := true
+	for node in body.find_children("*", "CollisionShape3D", true, false):
+		var shape := node as CollisionShape3D
+		var b: BoxShape3D = shape.shape as BoxShape3D
+		if b == null:
+			continue
+		var local := shape.transform * AABB(-b.size * 0.5, b.size)
+		var world_box: AABB = body.global_transform * local
+		box = world_box if first else box.merge(world_box)
+		first = false
+	return Rect2(Vector2(box.position.x, box.position.z), Vector2(box.size.x, box.size.z))
+
+
+## The counter: the first low box shape, which is the chest-height panel.
+func _counter_rect(stall: Node3D) -> Rect2:
+	var body := stall.get_node_or_null("StallCollider") as StaticBody3D
+	if body == null:
+		return Rect2()
+	for node in body.find_children("*", "CollisionShape3D", true, false):
+		var shape := node as CollisionShape3D
+		var b: BoxShape3D = shape.shape as BoxShape3D
+		if b == null or b.size.y > 1.2:
+			continue
+		var local := shape.transform * AABB(-b.size * 0.5, b.size)
+		var world_box: AABB = body.global_transform * local
+		return Rect2(Vector2(world_box.position.x, world_box.position.z),
+			Vector2(world_box.size.x, world_box.size.z))
+	return Rect2()
+
+
+## Centre of the three stalls that form the square (the special and two
+## neighbours); the straggler up the trail is not part of the still.
+func _cluster_centre(stalls: Array) -> Vector2:
+	var centre := Vector2.ZERO
+	var n := mini(3, stalls.size())
+	for i in n:
+		var p := (stalls[i] as Node3D).global_position
+		centre += Vector2(p.x, p.z)
+	return centre / float(maxi(n, 1))
 
 
 func _stand_at(at: Vector2, look: Vector2) -> void:
