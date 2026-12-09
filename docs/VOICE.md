@@ -157,3 +157,14 @@ they were used. Both are in `godot/assets/adventure_voice/` and in
 | --- | --- | --- | --- | --- |
 | `secret-crate-2f9a1c40` | af_sky | 1.05 | 36,873 | A tiny brass bell on top of the crate! It rings when the wind finds it. |
 | `return-meadow-3d1f8a55` | af_sky | 1.05 | 33,127 | A small lantern by the path. It woke when the big light did. |
+
+## Authored lines added by the 11.24 Grove and Words returns
+
+Baked with the same offline Kokoro pass, before use.
+
+| id | voice | speed | clip bytes | text |
+| --- | --- | --- | --- | --- |
+| `secret-arch-6b3d7e21` | af_sky | 1.05 | 29,695 | A paper star caught in the arch! Somebody wished on it. |
+| `secret-post-9c4e5a12` | af_sky | 1.05 | 36,593 | A smooth pebble behind the gate post. It is still warm from the sun. |
+| `return-grove-7e2b4c11` | af_sky | 1.05 | 34,614 | A paper lantern in the grove. It is keeping the arch company. |
+| `return-words-5a9f2d33` | af_sky | 1.05 | 31,688 | A little lantern by the gate. The words glow on its glass. |

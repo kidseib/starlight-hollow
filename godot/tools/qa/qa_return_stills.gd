@@ -5,7 +5,7 @@ extends "res://tools/qa/qa_base.gd"
 ## only puts the eye where a child stands, so a reviewer can see the objects.
 
 const BELL := Vector3(11.0, -0.07, 20.9)
-const BELL_VIEW := Vector3(6.2, 0.0, 22.0)
+const BELL_VIEW := Vector3(9.0, 0.0, 22.4)
 const LAMP := Vector3(-9.0, -2.0, 11.0)
 const LAMP_VIEW := Vector3(-6.0, 0.0, 10.5)
 
