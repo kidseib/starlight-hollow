@@ -6,31 +6,11 @@ Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
 `b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`). Press
 jump at the 3.19 m shelf and the hands catch that frame (10.4 ms harness, 0 ms
 engine); the stone on top pays only from there. Suite 49 scripts, 2,593 PASS /
-0 FAIL on the stamp tree; ch1 85.2 s, ch2 32/0, resume 8/0, route 39/0,
+0 FAIL on the stamp tree; ch1 85.5 s, ch2 32/0, resume 8/0, route 39/0,
 returns 44/0, all five re-measured on the stamp's code `4ada09a`
 (`docs/iterations/113-gates-on-the-stamp.md`). Part B (one W-09 landmark) is not
 shipped; landmarks stay 6/10, and the four remaining targets must be enumerated
 by name before the next art pass.
-
-Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
-`godot-development` at `e070220`: press jump at the 3.19 m shelf and the
-hands catch that frame (10.0 ms harness, 0 ms engine), then pull up; the
-stone on top pays only from there. `qa_ledge_beat.gd` is entry `ledge_grip`
-in `run_suite.sh` (14/0, 21 s headless). Gates: suite 49 scripts, 2,592 PASS
-/ 0 FAIL, ch1 85.2 s, ch2 32/0, resume 8/0, route 39/0, returns 44/0. No
-new stamp and no audit this turn; Part B (one W-09 landmark) not started.
-
-Updated: 9 December 2026. Read `AGENTS.md` for the permanent rules, then
-`MISSION_STATE.md` for the live checkpoint and this file for what the last
-session left. The current checkpoint is **the Falls ledge verb** on
-`godot-development`: grab-and-pull-up over a 3.19 m shelf, a stone that pays
-only from the top, a walked-in probe (13/0), and every gate re-measured on the
-final tree (suite 2,574 PASS / 0 FAIL, ch1 85.4 s, ch2 32/0, resume 8/0, route
-39/0, returns 44/0). Stamp `builds/2026-12-09_2320_11.24-ledge-dev/`
-(197,531,680 B, SHA-256 70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb,
-code dd6e8bd). Part B (one W-09 landmark) is not started; that is the next
-work, and the audit's remaining notes are in the final turn report.
-
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last

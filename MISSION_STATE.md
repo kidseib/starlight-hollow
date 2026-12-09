@@ -7,24 +7,6 @@ All five external gates were re-run on `4ada09a` on 9 December: chapter 1 **85.5
 Stamp `builds/2026-12-09_0050_11.24-ledge3-dev/`, **197,532,928 B**, SHA-256 `b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`, code `4ada09a`; its BUILD.txt now cites only gates run on that tree. **Part B (one authored W-09 landmark) not shipped; landmarks stay 6/10.** The four remaining W-09 targets are counted in every status file but not enumerated; naming them is the first step of the next Part B pass. **Automated evidence only.**
 
 
-> **Latest checkpoint — the Falls ledge verb, stamped (9 December 2026, `godot-alpha.11.22`; code `4ada09a`).** Tallybrook Falls has a stone shelf at `(4.2,24)`, top **3.19 m** over the ground. Within 1.45 m of the face, pressing jump is the catch on that frame; a running jump is caught on the airborne pass within 2.35 m. A 0.24 s rise, 0.08 s hang, 0.42 s pull-up. A warm stone on the back edge pays only from the top.
-
-`qa_ledge_beat.gd` is entry **`ledge_grip`** in `run_suite.sh` and runs headless: **15 checks, 0 failures, 21 s**. Walk in 9 m in 3.4 s with forward and turn input only. Verb off: peak **2.09 m**, no catch, no pay. Verb on: catch **10.4 ms** after the press (engine 0.0, the same frame), **98 frames** on the top, settled **3.21 m**, caption played, and a body 3 m out at lip height is not caught.
-
-Gates: suite **SUITE PASSED, 49 scripts, 2,593 PASS lines, 0 FAIL** on `4ada09a`; chapter 1 **85.2 s / 13 / 9.1 / 15.70 ms, 0 over of 1,423** (its 8 failures are the known chapter-2 tail plus the route max-step check); chapter 2 **32/0** (ask 11.8, hint 20.8, payoff 23.8, 10.1/min, 20.04 ms, 0 over of 255); resume **8/0**, 32 s; route **39/0**, 94 s; returns walk **44/0**, 188 s, reload `paid=3 discoveries=3`. Chapter 1, chapter 2, resume, route and the returns walk ran on `891200b`; the suite is on the stamp tree. Budgets 2,500 / 22,000 untouched and still red. Note 108 untouched.
-
-Stamp `builds/2026-12-09_0050_11.24-ledge3-dev/`, **197,532,928 B**, SHA-256 `b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`, code `4ada09a`, five stills and seven logs. Record: `docs/iterations/112-ledge-grab.md`. **Part B (one W-09 landmark) not started; landmarks stay 6/10.** **Automated evidence only.**
-
-
-> **Latest checkpoint — the Falls ledge verb, proved and in the suite (9 December 2026, `godot-alpha.11.22`; code `e070220`; no new stamp this turn).** Tallybrook Falls has a stone shelf at `(4.2,24)`, top **3.19 m** over the ground. Within 1.45 m of the face, pressing jump is the catch: a 0.24 s rise into the hang, 0.08 s hold, 0.42 s pull-up onto the top. A warm stone on the back edge pays only from the top.
-
-`tools/qa/qa_ledge_beat.gd` is now entry **`ledge_grip`** in `run_suite.sh` and runs headless (stills off): **14 checks, 0 failures, 21 s**. The walked run: 9 m in 3.3 s from the Falls landing with forward and turn input only. Verb off: peak **2.09 m**, no catch, no pay. Verb on: catch **10.0 ms** after the press (engine 0.0, the same frame); the child stands on the 3.19 m top for **98 physics frames** and is still there after 0.8 s.
-
-Every gate on `891200b`: suite **SUITE PASSED, 49 scripts, 2,592 PASS lines, 0 FAIL** (`build/qa/22.suite`); chapter 1 `qa_opening_loop` **85.2 s / 13 / 9.1 / 15.70 ms, 0 over of 1,423** — its 8 failures are the known chapter-2 tail plus the route max-step check; chapter 2 **32/0** (ask 11.8, hint 20.8, payoff 23.8, 10.1/min, 20.04 ms, 0 over of 255); resume **8/0**, 32 s; route **39/0**, 94 s; returns walk **44/0**, 188 s, reload `paid=3 discoveries=3`. Budgets 2,500 / 22,000 untouched and still red. Note 108 untouched.
-
-Record: `docs/iterations/112-ledge-grab.md`. **Not done this turn: the independent audit, a new stamp, Part B (one W-09 landmark).** **Automated evidence only.**
-
-
 > **Latest checkpoint — a movement verb past the Grove, measured on the final tree (9 December 2026, `godot-alpha.11.22`; no new tag, no stamp yet).** Tallybrook Falls now has a stone shelf at `(4.2,24)`, top **3.19 m** over the ground (base 0.34 m). A jump at the lip catches it and a 0.42 s pull-up lands the child on top; no new button. A warm stone on the back edge (`falls-ledge-stone`, `[4.2,3.69,22.85]`) pays only from the top. The face is four upright stone slabs, a warm lip band, moss, two fallen chunks and a worn stone line from the trail.
 
 `tools/qa/qa_ledge_beat.gd` **13 checks, 0 failures** (`godot/build/qa/20.ledge6`): the child walks in from the Falls landing with forward and turn input only, **9 m in 3,110 ms**, ending 0.45 m short of the seat; the verb-disabled run peaks **2.11 m**, never catches, never pays; the enabled run catches **222.5 ms** after the press (211.9 ms inside the engine), lands feet **3.21 m**, pays the stone and plays its caption.

@@ -12,7 +12,7 @@ No source file changed, so the EXE and its SHA-256 are the same file.
 
 | Gate | Result | Bar |
 | --- | --- | --- |
-| Chapter 1 `qa_opening_loop.gd` | **85.5 s**, 13 interactions, 9.1/min, payoff **17.19 ms**, **0 over of 1,465** samples; 34 checks, 8 failures — the six known chapter-2 tail checks and the route max-step check (25.02 m at the teleport) | under 86 s |
+| Chapter 1 `qa_opening_loop.gd` | **85.5 s**, 13 interactions, 9.1/min, payoff **17.19 ms**, **0 over of 1,465** samples; 34 checks, 8 failures — the seven known chapter-2 tail checks and the route max-step check (25.02 m at the teleport) | under 86 s |
 | Chapter 2 `qa_chapter_two.gd` | **32/0**, 60 s | 32/0 |
 | Resume, same save | **8/0**, 33 s | 8/0 |
 | Route `qa_meadow_route.gd` | **39/0**, 95 s | 39/0 |
