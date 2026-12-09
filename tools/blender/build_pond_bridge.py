@@ -274,6 +274,15 @@ def bridge():
             box("MossCap%+d%+d" % (sx, sz), (0.66, 0.04, 0.30),
                 (sx * (SPAN - 0.45), -0.10, sz * (HALF_WIDTH - 0.12)), moss)
 
+    # 9. Approach: a ramped abutment at both ends. The child cannot climb
+    # vertical treads, so the bank rises to the deck on a shallow stone slab.
+    for sx in (-1, 1):
+        ramp = box("Ramp%+d" % sx, (2.45, 0.18, 3.30),
+                   (sx * 5.30, -0.18, 0), stone, bev=0.02)
+        ramp.rotation_euler[1] = sx * math.atan2(0.42, 2.25)
+        box("RampLip%+d" % sx, (0.14, 0.16, 3.30),
+            (sx * 6.52, -0.38, 0), stone_dark, bev=0.015)
+
     joined = join_all("MeadowPondBridge")
     print("TRIANGLES", sum(len(p.vertices) - 2 for p in joined.data.polygons))
     print("SURFACES", len(joined.data.materials))

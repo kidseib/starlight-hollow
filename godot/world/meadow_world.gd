@@ -710,6 +710,17 @@ func _build_pond_bridge() -> void:
 	deck.position = Vector3(-13.0, WATER_LEVEL + 0.28, 7.5)
 	deck.rotation.y = atan2(5.0, -4.0)
 	deck.add_child(deck_shape)
+	# The child cannot climb vertical treads (CharacterBody3D has no step-up), so
+	# the approach is a ramped abutment a side: a slab from the bank up to the
+	# deck, in the deck body's frame so it turns with the bridge.
+	for sx in [-1.0, 1.0]:
+		var ramp := CollisionShape3D.new()
+		var ramp_box := BoxShape3D.new()
+		ramp_box.size = Vector3(2.45, 0.20, 3.30)
+		ramp.shape = ramp_box
+		ramp.position = Vector3(sx * 5.30, -0.18, 0)
+		ramp.rotation.z = -sx * atan2(0.42, 2.25)
+		deck.add_child(ramp)
 	add_child(deck)
 	for i in 18:
 		var angle := TAU * i / 18.0

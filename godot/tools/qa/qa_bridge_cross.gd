@@ -57,7 +57,7 @@ func _scenario() -> void:
 		await _frames(3)
 
 	# 2. The crossing by input only.
-	var start := Vector3(BRIDGE.x + ALONG.x * 4.9, 0.0, BRIDGE.z + ALONG.y * 4.9)
+	var start := Vector3(BRIDGE.x + ALONG.x * 7.0, 0.0, BRIDGE.z + ALONG.y * 7.0)
 	await _walk_to(start, 1.2, 25.0)
 	await _until_grounded()
 	await _turn_to(BRIDGE + Vector3.UP * 1.4, 0.05)
@@ -73,14 +73,16 @@ func _scenario() -> void:
 	var frames_on := 0
 	var fell := false
 	Input.action_press("forward")
-	for i in 300:
+	for i in 420:
 		if i == 5:
 			print("CROSS dbg pos=%s vel=%s active=%s" % [str(game.explorer.global_position.round()), str(game.explorer.velocity.round()), str(game.explorer.active)])
 		await physics_frame
 		var p: Vector3 = game.explorer.global_position
 		var along := _along_of(p, axis)
 		var lateral := absf((p.x - BRIDGE.x) * axis.y - (p.z - BRIDGE.z) * axis.x)
-		lateral_max = maxf(lateral_max, lateral)
+		# The rail only guards the deck span; after the far approach he is free.
+		if absf(along) < 4.4:
+			lateral_max = maxf(lateral_max, lateral)
 		var cam_y: float = game.explorer.camera.global_position.y
 		cam_jump = maxf(cam_jump, absf(cam_y - last_cam))
 		last_cam = cam_y
@@ -91,6 +93,9 @@ func _scenario() -> void:
 			step_max = maxf(step_max, absf(p.y - DECK_TOP))
 		if p.y < -2.6:
 			fell = true
+			break
+		# Stop at the far bank so the walk does not wander up the meadow.
+		if along < -6.0:
 			break
 	Input.action_release("forward")
 	var after: float = _along_of(game.explorer.global_position, axis)
