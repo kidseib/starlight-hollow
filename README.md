@@ -60,9 +60,9 @@ from the path they read as a shaded band and not as boards yet.
 
 **What you'll notice in this build:** you can walk up to a market counter and
 stop at it, and crates and sacks push back. The counter face itself still looks
-flat from four metres. Chapter 1's route meets its 86 s bar only when the child
-takes a 13-touch route; a 14-touch route reads about 97 s. This build is a
-candidate, not a certified release (see `godot/build/windows/11.31-market/BUILD.txt`).
+flat from four metres. Chapter 1's 86 s bar is met in 1 of 4 runs on this build
+(83.8 s); the others read 97.3, 97.2 and 96.7 s. This build is a candidate, not
+a certified release (see `godot/build/windows/11.31-market/BUILD.txt`).
 
 ## Build 11.22 — the draw-attribution hunt is retired with numbers
 

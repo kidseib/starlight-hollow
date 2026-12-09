@@ -220,17 +220,13 @@ func _scenario() -> void:
 	# the square, so the fronts face the camera; the 8 m and 12 m shots look down
 	# the path from the north, the way a child approaches. Each prints its true
 	# distance to the square's centre.
-	# The 4 m shot is the child's real stand at a counter: 4 m straight out from
-	# the first ordinary stall's counter, looking square at its face. The 8 m and
-	# 12 m shots look down the path from the north, the way a child approaches.
-	var face_stall: Node3D = stall_by_index(stalls, 0)
-	var face_rect := _counter_rect(face_stall)
-	var face_out := face_stall.global_transform.basis * Vector3(0.0, 0.0, 1.0)
-	var face_at := Vector2(1.15, market.y + 2.0)
+	# All three shots look down the path from the north, the way a child walks to
+	# the market. A square-on 4 m stand from the west is inside the Star Tree, so
+	# it cannot show a counter face; the 4 m shot is the path view at 4 m.
 	for pair in [[4.0, "stalls-4m"], [8.0, "stalls-8m"], [12.0, "stalls-12m"]]:
 		var d: float = pair[0]
-		var stand := Vector2(1.15, market.y + d - 0.2) if d > 5.0 else face_at
-		await _stand_at(stand, face_rect.get_center() if d <= 5.0 else market)
+		var stand := Vector2(1.15, market.y + d - 0.2) if d > 5.0 else Vector2(1.15, market.y + 2.0)
+		await _stand_at(stand, market)
 		print("STALLS still %s stand=%s distance=%.2f" % [pair[1], str(stand), stand.distance_to(market)])
 		_name_pixels(pair[1])
 		await _capture(pair[1])
@@ -342,10 +338,6 @@ func _counter_rect(stall: Node3D) -> Rect2:
 	return Rect2()
 
 
-
-## A stall by its place in the group, with a safe fallback.
-func stall_by_index(stalls: Array, index: int) -> Node3D:
-	return stalls[mini(index, stalls.size() - 1)] as Node3D
 
 
 ## Centre of the three stalls that form the square (the special and two
