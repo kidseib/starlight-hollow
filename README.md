@@ -137,9 +137,19 @@ model, the crown orb and the HUD all leave it at ~138 ms, script work on that
 frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
-**11.24 dev stamp — the Falls ledge and the pond bridge:**
-`builds/2026-12-09_0650_11.26-walkable-dev/` (**197795864** bytes, SHA-256
+**11.30 dev stamp — the Meadow path lanterns, certified:**
+`builds/2026-12-09_1025_11.30-lanterns-dev/` (**197,859,968** bytes, SHA-256
 `8a44fa85b9636379f222c130f08dc5ac38ad203b6806bf321ed6d2b6114953bf`).
+Seven wooden lantern posts line the Meadow trail toward the garden: three lit,
+one leaning, one half buried, no marker. Suite **51/51**, chapter 1 **82.5 s**
+(14 interactions, fun 9) idle, chapter 2 **32/0** on a fresh base twice, resume
+**8/0**, route **39/0**, returns **44/0**. The lantern probe is gated in
+`run_suite.sh`; it reports 7 posts, 3 lit, none floating or buried, 0.68 m
+clearance against the child's walked positions.
+
+**11.24 dev stamp — the Falls ledge and the pond bridge:**
+`builds/2026-12-09_0650_11.26-walkable-dev/` (**197,795,864** bytes, SHA-256
+`32c74e4ca57c733f22f9af6cf73d661042e4fae5d29239a9a4fbe9c22359a56d`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
