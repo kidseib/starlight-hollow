@@ -9,12 +9,12 @@ and `docs/qa/frames/`. Before set: `look6` (`/tmp/look6.log`); after set: `look1
 
 | frame | before range / colours / mean | after range / colours / mean | what the eye notices first |
 |---|---|---|---|
-| `meadow-01-spawn` | 0.857 / 136 / 0.727 | 0.857 / 141 / 0.723 | unchanged: the eye still lands on the pale floor |
-| `meadow-02-market-8m` | 0.896 / 108 / 0.384 | 0.896 / 113 / 0.372 | the orange fruit and the red awning; the Star Tree's trunk still cuts the left edge |
-| `meadow-03-market-4m` | 0.892 / 101 / 0.406 | 0.900 / 123 / 0.398 | the orange awning band and the fruit pile |
-| `meadow-04-market-counter` | 0.843 / 114 / 0.465 | 0.842 / 121 / 0.460 | **the three jars: tall blue, round cream, copper** |
-| `meadow-06-bridge-pond` | 0.839 / 115 / 0.330 | 0.839 / 117 / 0.330 | the bright water lights; the near canopy is still near-black |
-| `meadow-05-ledge-below` | — (no frame) | 0.814 / 118 / 0.505 | the grey stone mass from below-right |
+| `meadow-01-spawn` | 0.846 / 140 / 0.728 | 0.857 / 141 / 0.723 | unchanged: the eye still lands on the pale floor |
+| `meadow-02-market-8m` | 0.896 / 112 / 0.384 | 0.896 / 113 / 0.372 | the orange fruit and the red awning; the Star Tree's trunk still cuts the left edge |
+| `meadow-03-market-4m` | 0.900 / 122 / 0.421 | 0.900 / 123 / 0.398 | the orange awning band and the fruit pile |
+| `meadow-04-market-counter` | 0.843 / 111 / 0.465 | 0.842 / 121 / 0.460 | **the three jars: tall blue, round cream, copper** |
+| `meadow-06-bridge-pond` | 0.839 / 117 / 0.330 | 0.839 / 117 / 0.330 | the bright water lights; the near canopy is still near-black |
+| `meadow-05-ledge-below` | 0.862 / 130 / 0.481 | 0.814 / 118 / 0.505 | the grey stone mass from below-right. The before frame stood at a meadow point that never showed the shelf, so this row compares two different views |
 
 The range numbers moved very little: the value spread of a frame is dominated by
 the sky-to-shadow step, not by the floor. The colour count rose where shapes were
@@ -26,9 +26,11 @@ added (4 m 101→123, counter 114→121).
    patches, a nine-patch darker band at the tree line, ten clumps and four
    stones (`_build_ground_relief`), and a large-scale patch plus a tint in
    `meadow_ground.gdshader`. The floor did not change, because the pale mesh is
-   **`/root/SunbeamMeadow/@Node3D@74/Ground`** — five rays at the spawn all hit
-   it — and it does not use that shader. The world's own terrain and these
-   patches sit elsewhere. The defect stands, with the node named.
+   **`/root/SunbeamMeadow/@Node3D@74/Ground`** — four rays at the spawn hit it
+   (the fifth hits the sky lantern at 29 m) — and it does not use that shader.
+   A runtime pass over every `Ground` mesh was tried and found none at that
+   moment (`/tmp/look15.log`, no `GROUND_TONE` line), so it was removed. The
+   defect stands, with the node named.
 2. **Near canopy against the sky — not done.** No foliage or sky value was
    changed. The bridge frame is the same as before.
 3. **The dark slab at 8 m — named, not moved.** The left ray at 8 m hits

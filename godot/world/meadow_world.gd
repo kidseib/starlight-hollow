@@ -64,6 +64,11 @@ func _ready() -> void:
 	_build_welcome_gate()
 	_build_landmarks()
 	_build_village_dressing()
+	# NOTE: the mesh the camera sees at the spawn is a merged `Ground` under the
+	# meadow root, not this world's terrain, so neither the terrain shader nor the
+	# relief above tones it. `_tone_the_drawn_ground` tried and found no such mesh
+	# at this moment (no GROUND_TONE line in look15), so it was removed rather
+	# than left as dead code. Defect 1 stays open with the node named.
 	# Sky is kept clean; cloud cards read as smudges in this painterly palette.
 	_build_wildlife()
 	_build_lights()
