@@ -31,3 +31,26 @@ shape that survives a glance.
 Rows 2–4 are recorded for the next passes so nobody has to guess again. The
 count stays **6/10** until the bridge is actually gone from the scene and an
 authored model stands in its footprint.
+
+## What shipped this pass
+
+The authored model is in the tree and the placeholder planks are gone from the
+scene: `meadow-pond-bridge.glb` (7 material surfaces, 8,792 triangles, 564,240
+bytes, SHA-256 `febfae9313e53f01bb5d699555a6d33cb4627237532959ddf0f09d71ce907202`), built by `tools/blender/build_pond_bridge.py` on Blender
+4.5.3. `qa_bridge_capture.gd` proves the node, the seven surfaces, the 9.16 m
+span and that no plank-sized box mesh is left, and it shoots the before/after
+pair from the same two cameras: **5 checks, 0 failures, 56 s**
+(`build/qa/26.bridge`).
+
+**The count stays 6/10.** The stills do not prove the bar. From the pond bank at
+8 m and 4 m the camera sits inside bank foliage and the bridge is screened by
+trees; from the deck approach the deck is below the eye and the canopy closes
+over the frame. The model is real, the replacement is real, but "reads from the
+trail at a child's eye height while moving" is **not demonstrated**, so it is not
+counted. The next pass needs a clear trail sightline to the bridge (or a moved
+camera on the actual walking line) before this can be called a replacement at
+quality.
+
+The full suite was started on this change and did not finish inside this turn's
+budget; no stamp was cut, so the stamped build at
+`builds/2026-12-09_0050_11.24-ledge3-dev` remains the newest verified build.

@@ -19,6 +19,9 @@ const TREE_PATHS := {
 }
 
 const WELCOME_ARCH := preload("res://assets/models/meadow_welcome_arch.glb")
+## The authored pond bridge (W-09). Six stone metres of arch ring, parapet and
+## lanterns replace the flat plank deck; the deck collider stays code-owned.
+const POND_BRIDGE := preload("res://assets/models/meadow-pond-bridge.glb")
 
 const PATHS := [
 	[Vector2(0, 34), Vector2(1.2, 31), Vector2(0.2, 28), Vector2(-2.2, 25), Vector2(-3.2, 22), Vector2(-2.4, 19), Vector2(0.8, 17), Vector2(1.8, 14), Vector2(1.1, 11), Vector2(0, 8), Vector2(0, 5)],
@@ -678,23 +681,19 @@ func _branch(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface:
 
 
 func _build_pond_bridge() -> void:
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color("#8f5c3e")
-	wood.roughness = 0.9
-	for i in 13:
-		var plank := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(0.58, 0.14, 4.6)
-		plank.mesh = box
-		plank.material_override = wood
-		plank.position = Vector3(-22.0 + i * 0.62, WATER_LEVEL + 0.38, 8.0)
-		add_child(plank)
+	var bridge := POND_BRIDGE.instantiate() as Node3D
+	bridge.name = "PondBridge"
+	bridge.position = Vector3(-18.2, WATER_LEVEL + 0.36, 8.0)
+	add_child(bridge)
+	# The deck collider is the same footprint the planks used, narrowed to the
+	# authored deck so a child is not stopped by air beside the parapet.
 	var deck := StaticBody3D.new()
+	deck.name = "PondBridgeDeck"
 	deck.collision_layer = 1
 	deck.collision_mask = 0
 	var deck_shape := CollisionShape3D.new()
 	var deck_box := BoxShape3D.new()
-	deck_box.size = Vector3(8.2, 0.18, 4.8)
+	deck_box.size = Vector3(8.2, 0.18, 4.0)
 	deck_shape.shape = deck_box
 	deck_shape.position = Vector3(-18.2, WATER_LEVEL + 0.36, 8.0)
 	deck.add_child(deck_shape)
@@ -724,23 +723,6 @@ func _build_pond_bridge() -> void:
 		rim.add_child(rim_shape)
 		rim.position = at
 		add_child(rim)
-	for side in [-1.0, 1.0]:
-		var rail := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(8.0, 0.16, 0.16)
-		rail.mesh = box
-		rail.material_override = wood
-		rail.position = Vector3(-18.2, WATER_LEVEL + 1.1, 8.0 + side * 1.85)
-		add_child(rail)
-		for i in 5:
-			var post := MeshInstance3D.new()
-			var p := BoxMesh.new()
-			p.size = Vector3(0.18, 1.25, 0.18)
-			post.mesh = p
-			post.material_override = wood
-			post.position = Vector3(-22.0 + i * 1.9, WATER_LEVEL + 0.62, 8.0 + side * 1.85)
-			add_child(post)
-
 
 func _build_landmarks() -> void:
 	var stone := StandardMaterial3D.new()

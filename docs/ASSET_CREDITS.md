@@ -62,3 +62,24 @@ released with the game.
 
 See `godot/ASSET_CREDITS.md` for the Quaternius packs, fonts, Kokoro voice
 model, Godot engine and the project-generated models, textures and audio.
+
+## Meadow pond bridge (`meadow-pond-bridge.glb`)
+
+- Source: original project work, authored for Starlight Hollow. No third-party
+  mesh, texture or scan.
+- Author: the project (Blender generator `tools/blender/build_pond_bridge.py`,
+  written this pass), not an external artist.
+- Licence: project-owned; ships under the game's own terms.
+- Link: `tools/blender/build_pond_bridge.py` in this repository.
+- What we changed: built a humped stone deck (15 wedge blocks and kerbs), a
+  voussoir ring, corner plinths, curved parapets with capstones, a timber
+  handrail on six posts, two lantern posts with warm panes and moss on the
+  haunches; joined to one mesh with **seven material surfaces**, 8,792
+  triangles, 564,240 bytes, SHA-256 recorded below.
+- Blender 4.5.3 LTS, portable ZIP from blender.org, run headless with
+  `--background`. No installer, no PATH change.
+- Replacement: the 13 flat plank boxes, two straight rails and ten square posts
+  built by `MeadowWorld._build_pond_bridge()` are **gone from the scene**. The
+  deck collider, the pond rim colliders and the bank rocks stay code-owned.
+
+SHA-256: `febfae9313e53f01bb5d699555a6d33cb4627237532959ddf0f09d71ce907202`
