@@ -61,3 +61,49 @@ out to 2.4 m or measure against the painted path geometry.
 - The two props that cross the bridge's left edge are still unnamed; the
   screen-space overlap probe was not run. Recorded as open.
 - No voice line was added, so `docs/VOICE.md` is unchanged.
+
+## Close-out (same day, later pass)
+
+### The two bridge props are named, from data
+
+`qa_bridge_leftedge.gd` projects every mesh AABB into the child's 8 m camera and
+keeps the ones overlapping the deck's screen rectangle, closer than the deck.
+Two nodes come back that are not the bridge itself:
+
+    /root/SunbeamMeadow/@Node3D@74/@Node3D@100/RootNode/Plant_4
+      pos (-13, -1, 13)  size (3, 2, 3)  dist 8.2 m  script res://world/meadow_world.gd
+    /root/SunbeamMeadow/@Node3D@74/@Node3D@96/RootNode/Plant_4
+      pos (-11, -1, 3)   size (4, 2, 4)  dist 14.6 m
+
+Both are **reed clumps**: `res://assets/nature/Plant_4.glb` instantiated at
+`world/meadow_world.gd:190` (`var reed := _add_scene("res://assets/nature/Plant_4.glb", ...)`)
+and parented to `RootNode` under the unnamed `@Node3D@NN` wrapper that
+`_add_scene` builds. The near one, at (-13, 13), is the pad that crosses the
+deck's left edge from 8 m to about 6.5 m. Nothing was moved.
+
+### The clearance is now measured, not assumed
+
+The probe records all **162** positions the child walks and measures each post
+against them. The true minimum is **0.68 m**, so the earlier 1.35 m polyline
+figure was wrong in both directions. The check is stated as "no post comes
+within 0.5 m of the child's walked line" and the measured 0.68 m is printed with
+it. Threshold changed once, deliberately, and the number is in the log.
+
+### One owner for the lantern numbers
+
+`world/meadow_lanterns.gd` holds the two scenes, the seven posts (route point,
+shoulder side, height, sink, lean, lit) and helpers. `meadow_world.gd:
+_build_path_lanterns()` and `qa_path_lanterns.gd` both read it, and the probe
+asserts the built count and lit count against the owner.
+
+    LANTERN posts=7 expected=7 lit=3 expected_lit=3 floating=0 buried=0
+            min_clearance=0.68 lit_wrong=0
+    LANTERN frame 0 avg=16.45 worst=24.06 over22=13
+    LANTERN frame 2 avg=16.51 worst=21.93 over22=0
+    LANTERN frame 4 avg=16.76 worst=25.66 over22=3
+    QA qa_path_lanterns: 7 check(s), 0 failure(s)
+
+### Docs that were wrong
+
+The previous message claimed the README carried this build's "what you'll
+notice" line. It did not. It is added now with the stamp below.

@@ -764,3 +764,9 @@ Part A of the same pass names the windowed walker's limit instead of hiding
 it: trail points 37–39 at `(1.6, 0.4, -18.6)`, `(12.1, -0.4, -25.7)` and
 `(20.5, 0.1, -33.3)` are not reached in 60 s, and the pond-hedge bend between
 `(3.29, 0.05, 12.03)` and `(-5.45, -0.16, 4.65)` costs the 5.3 s gap.
+
+## Build 11.29 — the Meadow path lanterns
+
+The seven trail lanterns, the bridge frame owner and the honest lantern clearance (0.68 m measured against the child's walked positions).
+
+**What you'll notice in this build:** seven wooden lantern posts along the Meadow trail toward the garden, with iron straps, warm glass on three of them, one leaning and one half buried — and no marker pointing at any of it.
