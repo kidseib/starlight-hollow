@@ -146,7 +146,9 @@ short hang and a pull-up onto the top, where a warm stone pays only from there.
 Probe **15/0** (walk in 3.4 s, catch **10.4 ms**, engine 0.0), suite
 **2,593 PASS / 0 FAIL** (49 scripts, `ledge_grip` included), chapter 1
 **84.9 s** (bar under 86), chapter 2 **32/0**, resume **8/0**, route **39/0**,
-returns walk **44/0** — all five re-run on the stamp's code (`5a3b7ae`).
+returns walk **44/0**. The five gates were last run on `5a3b7ae`, one commit
+before this stamp (`d3098d9`); they were not re-run for the collider and rock
+corridor changes.
 ### What you'll notice in this build
 
 - **A stone bridge over the pond.** Walk the Meadow path to the water and the

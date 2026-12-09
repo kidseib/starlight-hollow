@@ -5,11 +5,16 @@
 `qa_bridge_sight.gd` casts rays from the 12 / 8 / 4 m eyes on path 4 to the
 bridge crown, near lantern and far lantern, and names every hit.
 
-- The 12 m and 8 m rays to the crown hit `FunPickup` bodies at `(-7, 15)`; the
-  4 m ray hits `FunPickup30` at `(-8, 14)`. Those are **fun-pass collectibles on
-  the path**, not a boulder and not a tree.
-- The white round object in the middle of the earlier 8 m still is the pickup's
-  own model. The "foreground boulder" I blamed was a collectible.
+- The 4 m ray to the crown hits `FunPickup30` at `(-8, 14)`.
+- The 12 m and 8 m rays hit an **unnamed static body at `(-7, 15)`**. The first
+  run printed it as a `FunPickup`; the audit re-run prints it as an unnamed
+  `Node3D` body, and the 8 m still shows a **tree trunk with round leaf pads** in
+  front of the bridge. The blocker at 8 m is therefore recorded as unnamed and
+  probably a tree, not as a pickup. Naming it by node path is the first step of
+  the next pass.
+- The white round object in the earlier 8 m stills is a collectible pickup
+  model, but it heals inside a tree trunk's silhouette; both sit on the same
+  line from that eye.
 - **I did not move the pickups.** They are the fun pass the child walks through;
   moving two of them changes a gameplay chain, not scenery, so the count does
   not move and the blocker is recorded instead of quietly deleted.
