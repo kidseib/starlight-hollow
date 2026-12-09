@@ -696,38 +696,37 @@ to the first sleeper, and the sleeper wakes where it lands. On the way in, the l
 breathes and a spark circles it, so there is something to walk toward before Honey
 says anything.
 
-## Build 11.24 — the Meadow answers when a child comes back
+## Build 11.24 — all three opening zones answer when a child comes back
 
-The first zone now has a reason for a second visit. Two small things wait in
-Sunbeam Meadow:
+Each of the three opening zones now has one findable secret and one small
+lantern that wakes with the Star Lantern:
 
-- **The crate bell.** A tiny brass bell sits on the market crate, in the path a
-  child already walks. Walk into it and Pip says "A tiny brass bell on top of
-  the crate! It rings when the wind finds it." It pays ten sparks, leaves the
-  world, and stays paid across a reload.
-- **The small lantern.** Once the Star Lantern is lit, a small lantern wakes
-  a few steps off the worn path at `(-9.0, 11.0)` (about 7 m from the nearest
-trail point). It is dark before that, so the
-  place itself remembers. Walk to it and it swells and says "A small lantern by
-  the path. It woke when the big light did." No reward, no save key: the reason
-  to walk back is that the Meadow changed while you were away.
+| Zone | Secret | Lantern | Why walk back |
+| --- | --- | --- | --- |
+| Sunbeam Meadow | brass crate bell on the market row at `(11,-0.07,20.9)` | at `(-9,-2,11)`, a few steps off the trail | the bell rings for you; the lantern wakes when the big light does |
+| Letterleaf Grove | paper star at `(3.2,26)` | at `(-2.4,24)` | somebody wished on the star; the lantern keeps the arch company |
+| Words | smooth warm pebble at `(3.0,26.5)` | at `(-2.2,24.5)` | the pebble is still warm; the words glow on the lantern glass |
 
-Both were proved by walking with real input, not by placing the child:
-`qa_meadow_return.gd` pays the bell, reads its caption from the HUD label the
-child sees, wakes the lantern on the tick the flag flips, walks from the path
-the last 2.5 m to it in **0.4 s** (a few seconds from the trail itself), and
-reloads the same save to prove no second payout.
-**14 checks, 0 failures.**
+Every destination pays ten sparks once, leaves the world, and stays paid
+after a reload. Each lantern is dark until the Star Lantern wakes, then lit
+for good. Walk to one and it answers once per visit. No new HUD, no quest.
 
-The Grove and Words versions were written and then withdrawn before this
-build: the zones live inside the island scene, so a walk from the Meadow
-through the arch was needed to prove them, and the turn ran out of time to run
-that walk. They are not in the tree. Shipping a secret no one has reached once
-more would repeat last pass's mistake.
+Proved by walking, not by placing the child: `qa_returns_walk.gd` starts at
+the Meadow spawn, pays the bell, walks the arch to the Grove, pays the star,
+walks home and on to the Words arch, pays the pebble, reads every caption off
+the HUD label, wakes each lantern on the flag tick, and reloads once.
+**44 checks, 0 failures, exit 0** (`qa/returns-walk`). The Meadow-only probe is
+**14 checks, 0 failures** (`qa/meadow-return`).
 
-**What you'll notice in this build:** one small bell on the market crate, and —
-after the Star Lantern wakes — one small lit lantern beside the worn path that
-answers when you step up to it. Nothing else changes.
+The same build re-measured every gate: suite **PASSED, 0 FAIL**; chapter 1
+**89.0 s**, 13 interactions, **8.8/min**, payoff frame **18.54 ms, 0 over**
+(5.2 s slower than the 83.8 s record; unexplained); chapter 2 **32/0**, resume
+**8/0**; route probe **39/0**. Details in `docs/iterations/110-three-returns-13.5.md`.
+
+**What you'll notice in this build:** a tiny brass bell on the market stand;
+a pale paper star at the Grove arrival; a smooth pebble by the Words gate; and
+after the Star Lantern wakes, a small lit lantern near the path in each of the
+three zones that answers when you step up to it.
 
 Part A of the same pass names the windowed walker's limit instead of hiding
 it: trail points 37–39 at `(1.6, 0.4, -18.6)`, `(12.1, -0.4, -25.7)` and

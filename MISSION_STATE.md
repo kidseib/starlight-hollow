@@ -688,3 +688,20 @@ bend between `(3.29, 0.05, 12.03)` and `(-5.45, -0.16, 4.65)` that costs 5.3 s.
 **Next:** extend `qa_meadow_route.gd` (it already travels to the Grove) and
 prove the Grove star and lantern, then the Words pebble and lantern, one zone
 per run.
+
+## 2026-12-09 — 11.24 returns: all three zones, measured (checkpoint 2)
+
+All three opening zones now have a secret and a lantern, proved in one walk
+(`qa_returns_walk.gd`, 44 checks, 0 failures): Meadow bell → Grove paper star →
+Words pebble, each with its HUD caption, each lantern waking on the flag tick,
+each reached on foot, one reload with `paid=3 discoveries=3` and no second
+payout. The Meadow bell moved 1.1 m to `(11,-0.07,20.9)`, outside the crate.
+
+Every gate was re-measured on this tree: suite PASSED 0 FAIL; chapter 1 89.0 s
+/ 13 / 8.8 / 18.54 ms 0 over (5.2 s off the 83.8 record, unexplained); chapter 2
+32/0; resume 8/0 (first resume failed only because the save base was not passed);
+route 39/0. Stamp `builds/2026-12-09_2310_11.24-returns-dev/`.
+
+Open: the Grove star and Words pebble are behaviourally proven but not clearly
+visible in their stills; the Meadow lantern is half behind a hedge. Only a human
+can judge. Next: stand the stills where each object reads, then a child test.

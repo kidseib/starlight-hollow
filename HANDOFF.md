@@ -819,3 +819,13 @@ prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
 - The collector raises a secret's declared `at` by the ground height. A treasure
   more than 1.85 m above the child's feet never pays: check the node's global
   position, not the JSON.
+
+## 11.24 returns (2026-12-09)
+
+- `qa_returns_walk.gd` is the three-zone walk. The zones are a star: every
+  island has one arch home, so Grove → Meadow → Words is the child's route.
+  Do not call `game._travel("words")` from the Grove; it has no such arch.
+- Chapter 2 resume needs the **same** `STARLIGHT_QA_SAVE_BASE` as the cold run.
+  Without it the resume sees a new save and 4 checks fail for the wrong reason.
+- Stills: `builds/2026-12-09_2310_11.24-returns-dev/screenshots/`. The bell is
+  visible; the two Grove/Words frames do not show their objects.
