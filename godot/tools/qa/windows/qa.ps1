@@ -47,7 +47,7 @@ try {
             Write-Output "run  $name"
             # Same native-stream rule as the suite loop: a benign Godot warning
             # on stderr must not become a terminating NativeCommandError.
-            $arguments = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720")
+            $arguments = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720", "--qa-no-focus-pause")
             if ($GpuProfile) { $arguments += "--gpu-profile" }
             $arguments += @("--script", "res://$script", "--", $outPath)
             $errLog = "$log.err"
@@ -98,7 +98,7 @@ try {
     foreach ($entry in $entries) {
         if ($Fast -and $entry.Slow) { continue }
         $log = Join-Path $outPath "$($entry.Name).log"
-        $arguments = @("--headless", "--audio-driver", "Dummy")
+        $arguments = @("--headless", "--audio-driver", "Dummy", "--qa-no-focus-pause")
         if ($entry.Flags) { $arguments += $entry.Flags.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries) }
         $arguments += @("--path", $root, "--script", "res://$($entry.Script)")
         # Never pipe a native command's stderr into Windows PowerShell with
@@ -135,7 +135,7 @@ try {
         $campaignOut = Join-Path $outPath "campaign"
         New-Item -ItemType Directory -Force $campaignOut | Out-Null
         $campaignLog = Join-Path $campaignOut "qa_complete_campaign.log"
-        $campaignArgs = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720",
+        $campaignArgs = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720", "--qa-no-focus-pause",
             "--script", "res://tools/qa/qa_complete_campaign.gd", "--", $campaignOut)
         $campaignErr = "$campaignLog.err"
         $campaignProcess = Start-Process -FilePath $Godot -ArgumentList $campaignArgs -NoNewWindow -Wait -PassThru `

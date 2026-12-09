@@ -50,6 +50,9 @@ func _ready() -> void:
 		"route-note-2": _tone([783.99], 0.18, 0.18),
 		"route-note-3": _tone([987.77], 0.18, 0.18),
 		"route-wake": _tone([523.25, 659.25, 783.99, 1046.5], 1.1, 0.20),
+		# A warm call from the far side of the gate, lower than the run's notes, so
+		# the light that lands there sounds like a place and not another disc.
+		"route-inside": _tone([349.23, 440.0, 523.25], 1.6, 0.15, 0.10),
 		"sluice": _tone([293.66, 392.0, 523.25, 587.33], 0.76, 0.19, 0.13),
 		"step": _tone([82.0], 0.12, 0.10, 0.55),
 		"step-grass": _tone([92.0, 74.0], 0.13, 0.12, 0.60),

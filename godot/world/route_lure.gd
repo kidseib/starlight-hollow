@@ -33,6 +33,9 @@ const VISTA_HOLD := 12.0
 const BEAT_RADIUS := 2.4
 const BEAT_IDLE := 12.0
 const BEAT_HOLD := 10.0
+const WANT_FLY := 2.6
+const WANT_RISE := 3.8
+const WANT_BEYOND := 5.5
 
 const EMBER_DIM := Color(0.55, 0.40, 0.18)
 const EMBER_LIT := Color(1.0, 0.95, 0.66)
@@ -69,17 +72,33 @@ var wake_ring: MeshInstance3D
 var wake_t := -1.0
 var wake_from := Vector3.ZERO
 
+# The want. When the line finishes, a light leaves the beacon and lands on the
+# Grove side of the gate: the next place to go, visible from where the child is.
+var want_mote: MeshInstance3D
+var want_halo: MeshInstance3D
+var want_beam: MeshInstance3D
+var want_light: OmniLight3D
+var want_on := false
+var want_t := 0.0
+var want_clock := 0.0
+var want_told := false
+var want_from := Vector3.ZERO
+var want_to := Vector3.ZERO
+var gate_yaw := 0.0
 
-func setup(owner_game, arch_point: Vector3, spawn_point: Vector3) -> void:
+
+func setup(owner_game, arch_point: Vector3, spawn_point: Vector3, gate_facing := 0.0) -> void:
 	game = owner_game
 	arch = arch_point
 	spawn = spawn_point
+	gate_yaw = gate_facing
 
 
 func _ready() -> void:
 	# The crest is where the walk actually opens; the run is the path itself.
 	_choose_route()
 	_build_beacon()
+	_build_want()
 	_choose_crest()
 	_build_path()
 	_build_embers()
@@ -308,6 +327,7 @@ func _process(delta: float) -> void:
 		flare = maxf(0.0, flare - delta * 0.55)
 	_animate_wake(delta)
 	_mind_the_run(delta)
+	_mind_the_want(delta)
 	_mind_the_vista()
 
 
@@ -404,7 +424,96 @@ func _complete_run() -> void:
 	wake_ring.position = wake_from
 	if is_instance_valid(game) and is_instance_valid(game.sound):
 		game.sound.effect("route-wake")
+	# The beacon is not the end of the line; it is the hand-off. The light it
+	# throws lands through the gate, on the island the child is already walking to.
+	_wake_want()
 	print("ROUTE_RUN complete runs=%d at=%s" % [runs_done, str(game.explorer.global_position.round())])
+
+
+## A light that leaves the beacon and settles past the gate. It is the only new
+## thing at the arch, and it is a real place in the world: the child can walk
+## through and be where it landed. No prompt, no menu, no cut.
+func _build_want() -> void:
+	# Through the gate's own opening, not along the spawn line: the light has to sit
+	# where the child would step out, which is what makes it a place and not a star.
+	var dir := Vector3(-sin(gate_yaw), 0.0, -cos(gate_yaw)).normalized()
+	want_to = arch + dir * WANT_BEYOND
+	want_to.y = _ground(want_to.x, want_to.z) + WANT_RISE
+	want_from = Vector3(arch.x, _ground(arch.x, arch.z) + BEACON_HEIGHT, arch.z)
+	want_mote = Scenery.orb(self, 0.55, want_to, Scenery.material(Color("#ffd27a"), 1.0))
+	want_mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The ring stands upright and faces the gate: a hoop of gold light on the far
+	# side, the shape of a door, not a dot over the grass.
+	want_halo = Scenery.ring(self, 1.60, 0.11, want_to, Scenery.material(Color("#ffce7e"), 0.9))
+	want_halo.rotation = Vector3(PI * 0.5, gate_yaw, 0.0)
+	want_halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	want_light = OmniLight3D.new()
+	want_light.light_color = Color("#ffd489")
+	want_light.light_energy = 2.2
+	want_light.omni_range = 10.0
+	want_light.shadow_enabled = false
+	want_light.position = want_to
+	add_child(want_light)
+	# A thin pillar under the mote: at thirteen metres a dot alone is a star; the
+	# pillar makes the light a place on the ground the child can walk to.
+	want_beam = Scenery.column(self, 0.26, 3.2, want_to - Vector3.UP * 1.5, Scenery.material(Color("#ffd98b"), 0.8), 7)
+	want_beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	want_mote.visible = false
+	want_halo.visible = false
+	want_beam.visible = false
+	want_light.visible = false
+
+
+func _wake_want() -> void:
+	if want_on:
+		return
+	want_on = true
+	want_mote.visible = true
+	want_halo.visible = true
+	want_beam.visible = true
+	want_light.visible = true
+	_place_want(want_from)
+	want_t = 0.0
+	print("ROUTE_WANT awake from=%s to=%s" % [str(want_from.round()), str(want_to.round())])
+	if is_instance_valid(game) and is_instance_valid(game.explorer) and game.explorer.get("reduced_motion") == true:
+		_land_want()
+
+
+func _place_want(at: Vector3) -> void:
+	want_mote.global_position = at
+	want_halo.global_position = at
+	want_light.global_position = at
+	want_beam.global_position = at - Vector3.UP * 1.5
+
+
+func _land_want() -> void:
+	want_t = WANT_FLY
+	_place_want(want_to)
+	if want_told:
+		return
+	want_told = true
+	if is_instance_valid(game) and is_instance_valid(game.sound):
+		game.sound.effect("route-inside")
+	print("ROUTE_WANT landed at=%s" % str(want_to.round()))
+
+
+func _mind_the_want(delta: float) -> void:
+	if not want_on:
+		return
+	if want_t < WANT_FLY:
+		want_t += delta
+		var t := clampf(want_t / WANT_FLY, 0.0, 1.0)
+		_place_want(want_from.lerp(want_to, t) + Vector3.UP * sin(t * PI) * 2.4)
+		if t >= 1.0:
+			_land_want()
+		return
+	want_clock += delta
+	if is_instance_valid(game) and is_instance_valid(game.explorer) and game.explorer.get("reduced_motion") == true:
+		return
+	_place_want(want_to + Vector3.UP * sin(want_clock * 1.7) * 0.12)
+	var warm := want_mote.material_override as StandardMaterial3D
+	if warm != null:
+		warm.emission_energy_multiplier = 2.0 + sin(want_clock * 2.3) * 0.6
 
 
 func _reset_run() -> void:
@@ -490,6 +599,19 @@ func beat_total() -> int:
 func last_wake_energy() -> float:
 	return peak_wake
 
+
+
+## The want's public surface: awake, settled on the far side, and where it is.
+func want_awake() -> bool:
+	return want_on
+
+
+func want_settled() -> bool:
+	return want_on and want_t >= WANT_FLY
+
+
+func want_point() -> Vector3:
+	return want_to
 
 
 func ember_point(i: int) -> Vector3:

@@ -186,6 +186,31 @@ func _scenario() -> void:
 	print("ROUTE arrival=%s total=%.1f s" % [str(explorer.global_position.round()), total])
 	_check(explorer.global_position.distance_to(arch) < 11.0, "The walk ends at the grove arch a child would step through")
 
+	# The arrival ends on a want: the beacon's answer leaves a light on the far
+	# side of the gate, where the child can walk to it. Judge it from the eye at
+	# the arch, not from a wide shot.
+	await _seconds(0.4)
+	var want: Vector3 = lure.want_point()
+	var into := Vector3(arch.x - start.x, 0.0, arch.z - start.z).normalized()
+	var beyond := Vector3(want.x - arch.x, 0.0, want.z - arch.z).dot(into)
+	# Step off the gate axis so the beacon pole does not split the light: a child
+	# stops where they like, and the still must show what that looks like.
+	var side := Vector3(-(want.z - explorer.global_position.z), 0.0, want.x - explorer.global_position.x).normalized()
+	await _walk_to(explorer.global_position + side * 2.6, 0.8, 5.0)
+	await _turn_to(want, 0.06)
+	# Frame the gate and the light together: the still has to show what the child
+	# sees, which is the arch with the light over its stones, not a light alone.
+	await _pitch_to(arch + Vector3.UP * 2.4)
+	await _seconds(0.2)
+	var want_eye: Vector3 = explorer.camera.global_position
+	print("ROUTE_WANT awake=%s settled=%s at=%s beyond=%.1f eye=%s pixel=%s beacon_pixel=%s screen=%s clear=%s" % [str(lure.want_awake()), str(lure.want_settled()), str(want.round()), beyond, str(explorer.global_position.round()), str(explorer.camera.unproject_position(want).round()), str(explorer.camera.unproject_position(beacon).round()), str(_on_screen(want)), str(_clear(want_eye, want))])
+	_check(bool(lure.want_awake()), "The beacon's answer sends a light to the arch")
+	_check(bool(lure.want_settled()), "The light lands and stays instead of passing by")
+	_check(beyond > 3.0, "The light waits beyond the gate (%.1f m)" % beyond)
+	_check(_on_screen(want), "The light is in the child's frame at the arch")
+	_check(_clear(want_eye, want), "Nothing hides the light from the arch")
+	await _capture("meadow-route-06-want")
+
 	# A second visit: step off the line, let it dim by itself, come back and wake
 	# it again. Standing on a disc would relight it the same frame, so the probe
 	# leaves the line the way a child wandering to the grass would.

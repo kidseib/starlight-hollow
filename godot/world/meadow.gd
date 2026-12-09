@@ -256,7 +256,7 @@ func _ready() -> void:
 	for exit: Dictionary in catalog.zones["meadow"].portals:
 		if exit.to == "grove":
 			_add_grove_trail(AdventureContent.vec(exit.at))
-			_add_route_lure(AdventureContent.vec(exit.at))
+			_add_route_lure(AdventureContent.vec(exit.at), float(exit.get("yaw", 0.0)))
 			break
 	market = MoonMarket.new()
 	market.setup(catalog, progress)
@@ -398,6 +398,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and explorer.active:
+		# An automated run must not stop when the console or the capture tool takes
+		# focus: a paused game looks exactly like a route that cannot be walked, and
+		# a green suite then depends on which window happened to be in front.
+		if "--qa-no-focus-pause" in OS.get_cmdline_args():
+			print("QA focus-out ignored (--qa-no-focus-pause)")
+			return
 		# A modal already holds the moment still, and losing focus mid-read must
 		# not dismiss the credits the child is reading (or the screenshot
 		# grabber's own window taking focus would close them).
@@ -2072,11 +2078,11 @@ func _style_star_tree() -> void:
 ## breathing beacon at the Grove arch, and a crest that opens the camera once.
 ## Built for every child, not only after the gate: the walk out of the Meadow is
 ## the first place the game asks them to choose a direction.
-func _add_route_lure(portal: Vector3) -> void:
+func _add_route_lure(portal: Vector3, gate_yaw := 0.0) -> void:
 	var here := AdventureContent.vec(catalog.zones["meadow"].spawn)
 	var lure := MeadowRouteLure.new()
 	lure.name = "MeadowRouteLure"
-	lure.setup(self, portal, Vector3(here.x, _ground_at(here.x, here.z), here.z))
+	lure.setup(self, portal, Vector3(here.x, _ground_at(here.x, here.z), here.z), gate_yaw)
 	add_child(lure)
 	meadow_extras.append(lure)
 
