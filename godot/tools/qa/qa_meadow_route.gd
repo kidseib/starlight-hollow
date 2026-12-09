@@ -227,6 +227,29 @@ func _scenario() -> void:
 	_check(int(lure.beat_runs()) == 1, "A partial second run does not count as a finish")
 	print("ROUTE_LEDGER spawn=%s mid=%s crest=%s fov=%.1f total=%.1f seen=%d/%d discs=%d pulse=%.2f lit=%d runs=%d" % [str(start.round()), str(mid_at.round()), str(crest_at.round()), crest_fov, total, seen, path.size(), discs, high - low, int(lure.lit_total()), int(lure.beat_runs())])
 
+	# Follow the light through the gate. A light the child cannot reach is a
+	# picture, not a want: the same hoop has to be waiting where they land, and
+	# walking to it has to answer.
+	game._travel("grove")
+	await _seconds(1.6)
+	explorer = game.explorer
+	var answer = game.island.meadow_answer
+	_check(answer != null, "The Grove has the light the Meadow promised")
+	if answer != null:
+		var spot: Vector3 = answer.point()
+		var arrive: Vector3 = explorer.global_position
+		await _turn_to(spot, 0.06)
+		await _pitch_to(spot)
+		await _seconds(0.2)
+		print("ROUTE_ANSWER arrive=%s spot=%s gap=%.1f screen=%s clear=%s" % [str(arrive.round()), str(spot.round()), arrive.distance_to(spot), str(_on_screen(spot)), str(_clear(explorer.camera.global_position, spot))])
+		_check(arrive.distance_to(spot) < 10.0, "The light waits where the child lands")
+		_check(_on_screen(spot), "The light is on screen when the child lands")
+		_check(_clear(explorer.camera.global_position, spot), "The light is not hidden in the Grove")
+		await _capture("meadow-route-07-grove")
+		await _walk_to(spot, 1.6, 8.0)
+		await _seconds(0.3)
+		_check(bool(answer.is_reached()), "Walking to the light answers it")
+
 
 func _find_portal(destination: String) -> Node3D:
 	for node in game.island.portals:

@@ -29,6 +29,7 @@ var checkpoint: AdventureSave
 var definition: Dictionary
 var lessons: Array[LessonStation] = []
 var portals: Array[Node3D] = []
+var meadow_answer
 var friends: Array[Node3D] = []
 var friends_by_id: Dictionary = {}
 var friend_hops: Array[float] = []
@@ -160,6 +161,8 @@ func _ready() -> void:
 			print("CoveStaticBatch: %d group(s), %d source mesh(es) -> %d draw(s)" % [int(batch.groups), int(batch.sources), int(batch.nodes)])
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
+	if id == "grove":
+		_add_meadow_answer()
 	_add_landmark()
 	_add_island_hour()
 	_add_watchers()
@@ -341,6 +344,8 @@ func note_line(id: String) -> void:
 
 
 func tick(delta: float, explorer: Explorer) -> void:
+	if meadow_answer != null:
+		meadow_answer.tick(delta, explorer)
 	if not enabled:
 		return
 	time += delta
@@ -890,6 +895,16 @@ func _place_berry(adventure_route: bool) -> void:
 	berry.position = at + Vector3.UP * 1.25
 	berry.set_meta("hover_y", berry.position.y)
 	berry.set_meta("adventure_route", adventure_route)
+
+
+## The hoop the Meadow's beacon sends through its gate waits on the Grove side of
+## the arch the child arrives through, so following it lands them where it is.
+func _add_meadow_answer() -> void:
+	var arrival: Vector3 = AdventureContent.vec(definition.spawn)
+	meadow_answer = load("res://world/grove_answer.gd").new()
+	meadow_answer.name = "MeadowAnswer"
+	add_child(meadow_answer)
+	meadow_answer.setup(arrival + Vector3(0.0, 0.0, -2.0), 0.0)
 
 
 func _add_portal(spec: Dictionary) -> void:

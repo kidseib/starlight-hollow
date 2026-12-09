@@ -24,9 +24,19 @@ func _run() -> void:
 	game.save_base = base
 	root.add_child(game)
 	await _frames(6)
-	game._begin_play()
-	await _frames(55)
 	explorer = game.explorer
+	game._begin_play()
+	# A windowed run warms hidden views inside _begin_play for 20-38 s; the
+	# headless suite has no warmup and hands control in under a second. A fixed
+	# 55-frame wait therefore spent two thirds of the density clock walking into
+	# an inactive explorer - the 12/40 flake. Wait for control and say how long.
+	var waited := 0
+	while not explorer.active and waited < 3600:
+		await physics_frame
+		waited += 1
+	print("FIRST_SIXTY_WAIT control_after=%.2f s frames=%d active=%s" % [waited / 60.0, waited, str(explorer.active)])
+	_check(explorer.active, "The opening hands control over before the clock starts")
+	await _frames(10)
 	var fun = game.island.fun_pass
 	_check(fun != null and fun is FunPass, "Meadow builds the fun layer")
 	if fun == null:
