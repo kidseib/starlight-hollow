@@ -59,7 +59,7 @@ Chapter 2 cold **32/0** (ask 11.9, hint 19.4, payoff 22.4, 4, 10.7/min, frame
 | Path | 19 samples, **59.1 m**, 18 worn discs |
 | Sightline from every sample to the beacon at eye height | **19/19** |
 | Beacon on screen at spawn (1280×720) | `(313, 236)` |
-| First ten discs in frame at spawn | **9** |
+| First ten discs in frame at spawn | **7** |
 | Beacon breathing over 3 s | **0.90–1.40** |
 | Mid-route | `(-5,-1,15)`, beacon clear, frame **58 %** open past 20 m |
 | Crest | chosen at `(-14,-1,-4)`, view fan **0.86**; frame **83 %** open past 20 m |
