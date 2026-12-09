@@ -2015,7 +2015,16 @@
       "pool": "opening",
       "ms": 3900,
       "bytes": 31688
+    },
+    "secret-ledge-4b7e2a19": {
+      "hash": "d7c033fbaee2",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "Up on the ledge! A warm stone was waiting there for you.",
+      "pool": "opening",
+      "ms": 3600,
+      "bytes": 29426
     }
   },
-  "updated": "2026-12-09T04:46:50.128Z"
+  "updated": "2026-12-09T06:01:28.955Z"
 }

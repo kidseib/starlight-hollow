@@ -768,5 +768,12 @@
     "pool": "opening",
     "id": "return-words-5a9f2d33",
     "text": "A little lantern by the gate. The words glow on its glass."
+  },
+  {
+    "id": "secret-ledge-4b7e2a19",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "opening",
+    "text": "Up on the ledge! A warm stone was waiting there for you."
   }
 ]

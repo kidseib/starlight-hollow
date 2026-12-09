@@ -78,6 +78,13 @@ caught by a test, not by a child hearing the old sentence.
   rather than skipping.
 - Captions always mirror the clip, with the same words, including punctuation.
 
+## The ledge line (note 112)
+
+`secret-ledge-4b7e2a19` (af_sky, 1.05): "Up on the ledge! A warm stone was
+waiting there for you." It is the found line for `falls-ledge-stone` in the
+Falls, baked and listed in `godot/ASSET_CREDITS.md`, preloaded at boot with the
+rest of the manifest. It is heard only from the top of the shelf.
+
 ## Assets
 
 - Format: Opus in Ogg for Windows/web, AAC/M4A for Android where Opus is

@@ -10,6 +10,9 @@ signal zap_fired
 signal jumped
 signal landed
 signal wall_touched(normal: Vector3)
+## One pull-up over a stone lip: the only way onto a ledge that is higher
+## than a jump's feet height.
+signal pulled_up
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -63,6 +66,12 @@ var vista_hold := 0.0
 var vista_rate := 5.0
 var camera_lead_yaw := 0.0
 var wall_cooldown := 0.0
+var grab_state := 0
+var grab_t := 0.0
+var grab_from := Vector3.ZERO
+var grab_shelf: Node3D = null
+var last_jump_usec := 0
+var grab_latency_ms := -1.0
 var gliding := false
 var glide_time := 0.0
 var feedback_events := 0
@@ -251,8 +260,43 @@ func _handle_touch(event: InputEvent) -> void:
 			_look(event.relative * 0.005)
 
 
+func _begin_grab(shelf: Node3D) -> void:
+	grab_shelf = shelf
+	grab_state = 1
+	grab_t = 0.0
+	velocity = Vector3.ZERO
+	global_position = shelf.hang_point()
+	var f: Vector3 = shelf.face
+	rotation.y = atan2(-f.x, -f.z)
+	grab_latency_ms = (Time.get_ticks_usec() - last_jump_usec) / 1000.0 if last_jump_usec > 0 else -1.0
+	print("LEDGE_GRAB at=%s latency_ms=%.1f" % [str(global_position.round()), grab_latency_ms])
+
+
+## Hang for a heartbeat so the catch is felt, then ease up onto the top.
+func _grab(delta: float) -> void:
+	grab_t += delta
+	if grab_state == 1:
+		if grab_t >= 0.14:
+			grab_state = 2
+			grab_t = 0.0
+			grab_from = global_position
+		return
+	var k := clampf(grab_t / 0.42, 0.0, 1.0)
+	global_position = grab_from.lerp(grab_shelf.top_point(), k * k * (3.0 - 2.0 * k))
+	if k >= 1.0:
+		grab_state = 0
+		velocity = Vector3.ZERO
+		grab_shelf = null
+		landing_dip = -0.03
+		fun_feedback(0.5, "land")
+		pulled_up.emit()
+		print("LEDGE_TOP at=%s" % str(global_position.round()))
+
 func _physics_process(delta: float) -> void:
 	if not active:
+		return
+	if grab_state > 0:
+		_grab(delta)
 		return
 	var move := Input.get_vector("left", "right", "forward", "back") + thumb
 	var joy := Input.get_connected_joypads()
@@ -262,6 +306,14 @@ func _physics_process(delta: float) -> void:
 	move = move.limit_length()
 	var direction := basis * Vector3(move.x, 0, move.y)
 	var grounded := is_on_floor()
+	# A jump that meets a stone lip pulls the child up. No button of its own:
+	# the lip is caught while the child is in the air, which is the moment
+	# their hands are already there.
+	if not grounded and OS.get_environment("STARLIGHT_QA_NO_LEDGE") != "1":
+		for shelf in get_tree().get_nodes_in_group("ledge_shelves"):
+			if shelf.can_grab(global_position):
+				_begin_grab(shelf)
+				return
 	var accel := GROUND_ACCEL if grounded else AIR_ACCEL
 	if direction.length_squared() > 0.001:
 		var target_speed := WALK_SPEED * (1.12 if gliding else 1.0)
@@ -292,6 +344,7 @@ func _physics_process(delta: float) -> void:
 			var apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
 			velocity.y -= GRAVITY * apex * delta
 	if jump_buffer > 0.0 and (grounded or coyote > 0.0):
+		last_jump_usec = Time.get_ticks_usec()
 		velocity.y = JUMP_SPEED
 		jump_buffer = 0.0
 		coyote = 0.0

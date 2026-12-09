@@ -2846,6 +2846,23 @@
             "A Last Drop! It got tired of falling and decided to stay. Very sensible."
           ],
           "gate": null
+        },
+        {
+          "id": "falls-ledge-stone",
+          "at": [
+            6.5,
+            3.69,
+            22.85
+          ],
+          "color": 15853944,
+          "trophy": "pebble",
+          "name": "Ledge Stone",
+          "reward": 10,
+          "found": [
+            "secret-ledge-4b7e2a19",
+            "Up on the ledge! A warm stone was waiting there for you."
+          ],
+          "gate": null
         }
       ],
       "chapter": {

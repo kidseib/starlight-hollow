@@ -30,6 +30,7 @@ var definition: Dictionary
 var lessons: Array[LessonStation] = []
 var portals: Array[Node3D] = []
 var opening_lamp
+var ledge: Node3D = null
 
 ## One small standing lantern per opening zone, just off the path, asleep
 ## until the Star Lantern wakes. The point of it is the second visit.
@@ -179,6 +180,8 @@ func _ready() -> void:
 		_add_meadow_answer()
 	if OPENING_LAMP_SPOTS.has(id):
 		_add_opening_lamp()
+	if id == "falls":
+		_add_ledge()
 	_add_landmark()
 	_add_island_hour()
 	_add_watchers()
@@ -920,6 +923,15 @@ func _place_berry(adventure_route: bool) -> void:
 ## the arch the child arrives through, so following it lands them where it is.
 ## Built at boot and hidden, so the mesh and its material are warm before the
 ## child can see them; the flag only turns the light on.
+func _add_ledge() -> void:
+	var at := Vector3(6.5, 0.0, 24.0)
+	var ground := _ground_at(at.x, at.z)
+	ledge = load("res://world/ledge_shelf.gd").new()
+	ledge.name = "LedgeShelf"
+	add_child(ledge)
+	ledge.setup(at, ground, 2.9)
+
+
 func _add_opening_lamp() -> void:
 	var at: Vector3 = OPENING_LAMP_SPOTS[id]
 	at.y = _ground_at(at.x, at.z)
