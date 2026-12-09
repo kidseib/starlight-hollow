@@ -804,3 +804,18 @@ prerelease. Afterwards verify the tag, the assets and `CAPTURE.txt`, then start
   `STARLIGHT_QA_RESUME=1` after any change to `meadow_lantern.gd`, then the
   packaged `qa_first_five` for the veil numbers. The gate is still red by design
   (2,500 / 22,000).
+
+## 11.24 — Meadow return beat (2026-12-09)
+
+- `godot/world/return_lantern.gd` is new: built at boot and hidden, follows
+  `checkpoint.story["star-lantern-lit"]` in `island_runtime.tick`, prints
+  `RETURN_LANTERN` on wake and `RETURN_LANTERN_STATE` within 8 m.
+- `OPENING_LAMP_SPOTS` / `OPENING_LAMP_LINES` in `island_runtime.gd` hold one
+  zone today (meadow). Adding grove/words is a two-line change, but prove the
+  walk first: only `meadow.tscn` exists as a scene.
+- `qa_meadow_return.gd` is the pattern to copy: watch every distinct HUD
+  caption during the walk (the clue arrives 1.4 s after a find), then reload the
+  same save and re-walk the secret.
+- The collector raises a secret's declared `at` by the ground height. A treasure
+  more than 1.85 m above the child's feet never pays: check the node's global
+  position, not the JSON.

@@ -664,3 +664,27 @@ save, and walks to the little lantern: cold boot to ask shown 11.9 s, hint
 the same run (26 checks, exit 0). Variant count: 22 material keys / 1,018 meshes
 in `build/qa/11.30-variants`. Gate unchanged and red (2,500 / 22,000). Stamp:
 `builds/2026-12-08_1500_11.22-ch2-measured-dev/`.
+
+## 2026-12-09 — 11.24: the Meadow return beat, proved (checkpoint)
+
+The Meadow now has a reason to come back. A brass **crate bell** sits on the
+market crate the trail touches at `(11.0, -0.75, 22.0)`; walking into it pays
+ten sparks, leaves the world and stays paid across a reload. A small **return
+lantern** at `(-9.0, -2.0, 11.0)` is built dark at boot and wakes on the tick
+`star-lantern-lit` flips; the walk from the path is 0.4 s and it answers once
+per visit. `qa_meadow_return.gd` proves all of it by walking with real input and
+reading the HUD caption: **14 checks, 0 failures**. Note 109 records the debug
+(collector height, the build call that had not applied, the caption sampled
+after the clue replaced it).
+
+**Grove and Words are not in this build.** They have no scene of their own, so
+proof needs a walk from the Meadow through the arch; that did not fit the turn.
+Their content, lines and assets were removed, not left in unreached.
+
+Part A's limit is named with coordinates in note 108: points 37–39 at
+`(1.6, 0.4, -18.6)`, `(12.1, -0.4, -25.7)`, `(20.5, 0.1, -33.3)`, and the pond
+bend between `(3.29, 0.05, 12.03)` and `(-5.45, -0.16, 4.65)` that costs 5.3 s.
+
+**Next:** extend `qa_meadow_route.gd` (it already travels to the Grove) and
+prove the Grove star and lantern, then the Words pebble and lantern, one zone
+per run.
