@@ -138,13 +138,13 @@ frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
 **11.24 dev stamp — the Falls ledge and the pond bridge:**
-`builds/2026-12-09_0650_11.26-walkable-dev/` (**197,796,232** bytes, SHA-256
-`1e88c5b099319cd0ee8a9b177961c984227af5d8235e0596e6507673b88e5863`).
+`builds/2026-12-09_0650_11.26-walkable-dev/` (**197795864** bytes, SHA-256
+`32c74e4ca57c733f22f9af6cf73d661042e4fae5d29239a9a4fbe9c22359a56d`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
 Probe **15/0** (walk in 3.4 s, catch **10.4 ms**, engine 0.0), suite
-**2,593 PASS / 0 FAIL** (49 scripts, `ledge_grip` included), chapter 1
+**0 failures / 0 FAIL** (50 scripts, `ledge_grip` included), chapter 1
 **84.9 s** (bar under 86), chapter 2 **32/0**, resume **8/0**, route **39/0**,
 returns walk **44/0**. The five gates were last run on `5a3b7ae`, one commit
 before this stamp (`d3098d9`); they were not re-run for the collider and rock
