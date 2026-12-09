@@ -12,18 +12,15 @@ extends Node3D
 signal spoke(line: Array)
 
 const REACH := 2.4
-const NEAR := 8.0
 
 var spot := Vector3.ZERO
 var glass: MeshInstance3D
 var halo: MeshInstance3D
 var lamp: OmniLight3D
 var lit := false
-var gate := false
 var reached := false
 var flare := 0.0
 var clock := 0.0
-var probe_clock := 0.0
 var line: Array = []
 
 
@@ -55,7 +52,6 @@ func setup(at: Vector3, caption: Array) -> void:
 ## The island owns the flag, because it owns the checkpoint. The lantern only
 ## follows it, including a flip in the middle of a visit.
 func wake(is_lit: bool) -> void:
-	gate = is_lit
 	if is_lit == lit:
 		return
 	lit = is_lit
@@ -69,11 +65,6 @@ func tick(delta: float, child: Node3D) -> void:
 	if not is_instance_valid(child):
 		return
 	var gap := child.global_position.distance_to(spot)
-	if OS.is_debug_build():
-		probe_clock += delta
-		if gap < NEAR and probe_clock >= 0.5:
-			probe_clock = 0.0
-			print("RETURN_LANTERN_STATE lit=%s gate=%s dist=%.2f reached=%s" % [str(lit), str(gate), gap, str(reached)])
 	if not lit:
 		return
 	clock += delta
