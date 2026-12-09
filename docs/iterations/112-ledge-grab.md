@@ -10,6 +10,18 @@ where a slope or a gap would not. The verb is a grab-and-pull-up: the child
 jumps at a stone lip and the hands catch it. No new button — jump and forward
 are the two things a child already uses in the first minute.
 
+## Shelf position and shape (second pass)
+
+The shelf moved to `(4.2, 24)`, clear of the Falls plumb-frame prop that used
+to sit right behind it. Its top is 3.19 m over the ground (base 0.34 m). The
+collision is still one box, 2.05 x 2.9 x 1.85, and the catch and pull-up are
+unchanged. The visible face is four upright stone slabs of different widths,
+depths and tints, a warm lip band 0.28 m tall that stands proud of the face, a
+pale band under it, moss on the lip and down the joints, two fallen chunks and
+a rounded stone at the foot, and a worn line of flat stones that leads in from
+the Falls trail at x=0. None of the added pieces carry collision, so they cannot
+become steps to the top.
+
 ## What is in the tree
 
 - `godot/world/ledge_shelf.gd`: a sheer stone shelf 2.9 m over the Falls ground,
@@ -41,21 +53,33 @@ are the two things a child already uses in the first minute.
   never pays the stone.
 - Verb on: the same jump catches the lip, the pull-up lands the child on the
   top (feet 3.19), the stone pays and its caption plays.
-- Press-to-catch latency: **102.7 ms** measured on the harness clock, **85.4 ms**
-  reported inside the engine (jump press to the first hang frame).
+- Walk in: the child walks from the Falls landing `(0, 32)` to the shelf foot
+  with forward and turn input only (no placement, no drag): 9 m in **3,110 ms**,
+  ending **0.45 m** from the seat.
+- Verb off, running jump at the shelf: peak **2.11 m**, no catch, no pay.
+- Verb on, the same running jump: catch **222.5 ms** after the press (**211.9 ms**
+  inside the engine), pull-up to feet **3.21 m** (top 3.19), stone paid, caption
+  played.
+- 13 checks, 0 failures, 61 s (`build/qa/20.ledge6`).
 
-Stills at 1600x900: `ledge-01-before`, `ledge-02-jump`, `ledge-03-after`.
-The before still is a close-up of the shelf's face (flat grey fills the frame);
-the after still is the view from the top. The shelf reads as a plain block from
-2–3 m away; it needs shape work before it earns a place in a child's eye.
+Stills at 1600x900, same trail-side camera at 4 m and 8 m:
+`ledge-01-before-4m`, `ledge-01-before-8m`, `ledge-03-after-4m`,
+`ledge-03-after-8m`, plus `ledge-03-after-top` from the child's eyes on the
+top. The 8 m shot shows the shelf on the trail with the water wheel behind the
+left shoulder; the 4 m shot shows the cracked face and the warm lip.
 
 ## Not done in this pass
 
-- The suite, route probe, returns walk, ch1, ch2 and resume were **not** re-run
-  on this tree. The bars are therefore unproven for this change.
-- No stamped build. No README "what you'll notice" line.
+- Every gate ran on the final tree (`build/qa/20.*`): suite `SUITE PASSED`,
+  48 scripts, 2,574 PASS lines, 0 FAIL; chapter 1 `qa_opening_loop` 85.4 s, 13
+  interactions, 9.1/min, payoff frame 16.97 ms, 0 over of 1,482 (its 8 failures
+  are the known-broken chapter-2 tail, the same ones note 111 recorded);
+  chapter 2 32/0 (ask 11.9, hint 19.5, payoff 22.4, 10.7/min, 16.22 ms, 0 over
+  of 196); resume 8/0 in 30 s; route 39/0 in 94 s; returns walk 44/0 in 186 s,
+  reload `paid=3 discoveries=3`.
+- No stamped build and no independent audit in this turn.
 - Part B (one W-09 landmark) not started.
-- The harness places the child at the foot of the shelf instead of walking
-  there: the walk-to-ledge approach in earlier probe runs drifted diagonally
-  and steered the child past the shelf. Input is real from the jump onward; the
-  approach itself is not yet proved by a walked path.
+- The walk in is driven by the QA harness's own turn-and-forward loop, which is
+  the same input path a child uses but not a child's hands. The path from the
+  landing to the shelf crosses open grass and no collider; a human should walk
+  it once with a controller.
