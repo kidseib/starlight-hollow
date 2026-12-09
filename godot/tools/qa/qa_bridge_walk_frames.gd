@@ -44,11 +44,17 @@ func _scenario() -> void:
 		var along := (p.x - BRIDGE.x) * axis.x + (p.z - BRIDGE.z) * axis.y
 		var metres := int(floor(along - 4.2))
 		if metres <= next_metre and next_metre >= 0:
+			# Stop for the shot so the label is the true distance, then walk on.
+			Input.action_release("forward")
+			await _frames(3)
+			var q: Vector3 = game.explorer.global_position
+			var qalong := (q.x - BRIDGE.x) * axis.x + (q.z - BRIDGE.z) * axis.y
 			print("WALKF at %dm along=%.1f y=%.2f lateral=%.2f" % [
-				next_metre, along, p.y,
-				absf((p.x - BRIDGE.x) * axis.y - (p.z - BRIDGE.z) * axis.x)])
+				next_metre, qalong, q.y,
+				absf((q.x - BRIDGE.x) * axis.y - (q.z - BRIDGE.z) * axis.x)])
 			await _capture("walkf-%02dm" % next_metre)
-			next_metre -= 1
+			next_metre = int(floor(qalong - 4.2)) - 1
+			Input.action_press("forward")
 		if along < 2.0:
 			break
 	Input.action_release("forward")
