@@ -59,6 +59,7 @@ func _ready() -> void:
 	_build_star_tree()
 	_build_pond_bridge()
 	_build_path_lanterns()
+	_build_village_stalls()
 	_build_welcome_gate()
 	_build_landmarks()
 	_build_village_dressing()
@@ -712,6 +713,69 @@ func _build_path_lanterns() -> void:
 			lamp.omni_range = 3.4
 			lamp.position = Vector3(0.0, 1.95 * stretch, 0.36 * stretch)
 			post.add_child(lamp)
+
+
+func _build_village_stalls() -> void:
+	for i in VillageStalls.STALLS.size():
+		var spec: Dictionary = VillageStalls.STALLS[i]
+		var scene: PackedScene = VillageStalls.SPECIAL_SCENE if spec["special"] else VillageStalls.STALL_SCENE
+		var stall := scene.instantiate() as Node3D
+		stall.name = "VillageStall%d" % i
+		var at: Vector2 = spec["at"]
+		stall.position = Vector3(at.x, height_at(at.x, at.y), at.y)
+		stall.rotation.y = float(spec["yaw"])
+		stall.scale = Vector3.ONE * float(spec["scale"])
+		_tint_cloth(stall, spec["cloth"])
+		stall.add_to_group("village_stall")
+		stall.set_meta("special", bool(spec["special"]))
+		stall.set_meta("lit", bool(spec["lit"]))
+		stall.set_meta("cloth", spec["cloth"])
+		add_child(stall)
+		# No collider: every box tried here (whole stall, then counter only) sat on
+		# the opening sparkle trail near the village and took the route from 31
+		# interactions/minute to 6-11. The stalls are set dressing; the trail wins.
+		if spec["lit"]:
+			var lamp := OmniLight3D.new()
+			lamp.name = "StallLamp"
+			lamp.light_color = Color("#ffcf8a")
+			lamp.light_energy = 0.7
+			lamp.omni_range = 4.6
+			lamp.position = Vector3(0.0, 2.70 * float(spec["scale"]), 0.0)
+			stall.add_child(lamp)
+	for spec: Dictionary in VillageStalls.PROPS:
+		var kind: String = spec["kind"]
+		var scene: PackedScene = VillageStalls.PROP_SCENES[kind]
+		var prop := scene.instantiate() as Node3D
+		var at: Vector2 = spec["at"]
+		prop.name = "VillageProp_%s_%d_%d" % [kind, int(at.x * 10), int(at.y * 10)]
+		prop.position = Vector3(at.x, height_at(at.x, at.y), at.y)
+		prop.rotation.y = float(spec["yaw"])
+		prop.scale = Vector3.ONE * float(spec["scale"])
+		prop.add_to_group("village_prop")
+		prop.set_meta("kind", kind)
+		add_child(prop)
+
+
+func _tint_cloth(root: Node3D, colour: Color) -> void:
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item.mesh == null:
+			continue
+		for s in item.mesh.get_surface_count():
+			var mat := item.mesh.surface_get_material(s)
+			if mat == null or not String(mat.resource_name).contains(VillageStalls.CLOTH_SURFACE):
+				continue
+			var cloth := StandardMaterial3D.new()
+			# The lining under the sheet is the same cloth in shadow: it gives the
+			# awning a dark underside instead of a flat board.
+			var name := String(mat.resource_name)
+			var under := name.contains("Under")
+			var alt := name.contains("Alt")
+			cloth.albedo_color = colour.lightened(0.22) if alt else (colour.darkened(0.34) if under else colour)
+			cloth.roughness = 0.99 if under else 0.97
+			cloth.metallic = 0.0
+			cloth.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+			item.set_surface_override_material(s, cloth)
 
 
 func _build_pond_bridge() -> void:
