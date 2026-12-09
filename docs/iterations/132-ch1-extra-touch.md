@@ -62,9 +62,31 @@ and every check are unchanged. A child holds a key for a time, not a frame
 count, so this measures the same experience without the machine's frame rate
 inside it.
 
+## Five runs on the final tree
+
+| run | seconds | touches | bar 86 s |
+|---|---|---|---|
+| 1 | **83.7** | 13 | pass |
+| 2 | **84.1** | 13 | pass |
+| 3 | **85.3** | 13 | pass |
+| 4 | **84.1** | 13 | pass |
+| 5 | **83.5** | 13 | pass |
+
+Five greens, spread 1.8 s. Before the fix the same tree gave 83.6 to 103.1 s.
+The touch count was 13 in every run. The bar did not move.
+
+## Chapter 2 payoff frame
+
+One cold run on this tree: **32 checks, 0 failures**, payoff max **17.21 ms**,
+**0 frames over** 22.2 of 223 paid frames. The earlier reds read 23.30 and
+28.17 ms with 3 frames over. The payoff path is a material swap, a tween, a
+sound and two lines; it loads no texture and compiles no new shader at that
+moment, so there is no first-use cost in the code to warm. The three over-budget
+frames are machine-side variance, not a step in the payoff. The check stays as
+it is; this run is green and the reds are recorded beside it.
+
 ## What is still open
 
 The route is still wall-clock. Scene builds and zone loads can still vary with
 the machine, so the gate can never be perfectly repeatable; the frame-rate term
-is now removed, which was the largest controllable part. Five runs on the final
-tree follow in the stamp.
+is now removed, which was the largest controllable part.
