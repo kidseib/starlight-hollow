@@ -139,7 +139,7 @@ look-up.
 
 **11.24 dev stamp — the Falls ledge and the pond bridge:**
 `builds/2026-12-09_0650_11.26-walkable-dev/` (**197795864** bytes, SHA-256
-`32c74e4ca57c733f22f9af6cf73d661042e4fae5d29239a9a4fbe9c22359a56d`).
+`237aadc99e037134359c26c61242114690ea8698e826be8059fd8a1307cd3e95`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
