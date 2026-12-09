@@ -713,6 +713,10 @@ func _build_pond_bridge() -> void:
 		if absf(sin(angle)) < 0.20:
 			continue
 		var at := Vector3(-16.0 + cos(angle) * 7.4, 0, 8.0 + sin(angle) * 5.9)
+		# Two bank rocks sat in the sight line from the path; the crossing keeps
+		# its own stones, so these two step aside with the corridor.
+		if at.x > -12.0 and at.z > 8.0 and at.z < 12.5:
+			continue
 		var stone := _add_scene("res://assets/nature/Rock_1.glb", at, 0.55 + (i % 3) * 0.12, angle)
 		if stone:
 			_add_rock_collision(stone, 0.42)
