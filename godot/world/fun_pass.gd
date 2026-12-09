@@ -356,6 +356,22 @@ func _build_bonk_buddy() -> void:
 	_bonk_target.zapped.connect(_bonk_buddy)
 
 
+## One line per counted interaction, so a route measure can diff a 13-touch run
+## against a 14-touch one and name the extra touch. Print only; no rule here.
+func _note_touch(kind: String, node: Node3D) -> void:
+	var at := Vector3.ZERO
+	if is_instance_valid(node):
+		at = node.global_position
+	var who := Vector3.ZERO
+	if is_instance_valid(player):
+		who = player.global_position
+	print("TOUCH seq=%d zone=%s kind=%s node=%s id=%s at=(%.2f,%.2f,%.2f) t=%.2f player=(%.2f,%.2f,%.2f)" % [
+		interactions, zone_id, kind, str(node.get_path()) if is_instance_valid(node) else "?",
+		str(node.get_meta("id", "")) if is_instance_valid(node) else "",
+		at.x, at.y, at.z, _time, who.x, who.y, who.z,
+	])
+
+
 func _take_pickup(index: int) -> void:
 	if index < 0 or index >= pickups.size():
 		return
@@ -366,6 +382,7 @@ func _take_pickup(index: int) -> void:
 	interactions += 1
 	interaction_times.append(_time)
 	var node: Node3D = item.node
+	_note_touch("pickup", node)
 	_play(420.0 if item.big else 840.0, node.global_position, 0.22, -3.0)
 	_burst(node.global_position, Color("#ffe58c"))
 	if is_instance_valid(player):
@@ -386,6 +403,7 @@ func _pop_pad(index: int) -> void:
 	interactions += 1
 	interaction_times.append(_time)
 	var node: Node3D = pad.node
+	_note_touch("pad", node)
 	_play(180.0, node.global_position, 0.20, 0.0)
 	_burst(node.global_position + Vector3.UP * 0.25, Color("#c9f0a0"))
 	node.scale = Vector3(1.12, 0.72, 1.12)
@@ -406,6 +424,7 @@ func _break_pot(index: int) -> void:
 	interactions += 1
 	interaction_times.append(_time)
 	var node: Node3D = pot.node
+	_note_touch("pot", node)
 	_play(130.0, node.global_position, 0.24, 0.35)
 	_burst(node.global_position + Vector3.UP * 0.38, Color("#d9a06f"))
 	var tween := node.create_tween()
@@ -428,6 +447,7 @@ func _squeak_puff(index: int) -> void:
 	interactions += 1
 	interaction_times.append(_time)
 	var node: Node3D = puff.node
+	_note_touch("puff", node)
 	_play(980.0 + float(puff.squeaks % 3) * 120.0, node.global_position, 0.13, -2.0)
 	_burst(node.global_position + Vector3.UP * 0.35, Color("#d7f0b0"))
 	var tween := node.create_tween()
@@ -445,6 +465,7 @@ func _topple_clatter() -> void:
 	clatter_count += 1
 	interactions += 1
 	interaction_times.append(_time)
+	_note_touch("clatter", _clatter)
 	_play(95.0, _clatter.global_position, 0.24, 0.55)
 	_burst(_clatter.global_position + Vector3.UP * 0.35, Color("#d7c4a3"))
 	var pieces := _clatter.get_children()
@@ -467,6 +488,7 @@ func _bonk_buddy() -> void:
 	bonk_count += 1
 	interactions += 1
 	interaction_times.append(_time)
+	_note_touch("bonk", _bonk)
 	_bonk.react("scared", 0.9)
 	_play(170.0, _bonk.global_position + Vector3.UP * 0.8, 0.22, 0.18)
 	_burst(_bonk.global_position + Vector3.UP * 0.85, Color("#ffe6a1"))

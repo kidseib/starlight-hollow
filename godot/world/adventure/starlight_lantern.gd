@@ -598,6 +598,10 @@ func _light_lantern() -> void:
 			game.navigation = way_out
 			game.guide_time = 12.0
 	var perf_guide := Time.get_ticks_usec()
+	print("PAYOFF_COST write=%.2f lit=%.2f audio=%.2f line=%.2f guide=%.2f ms" % [
+		(perf_write - perf) / 1000.0, (perf_lit - perf_write) / 1000.0,
+		(perf_audio - perf_lit) / 1000.0, (perf_line - perf_audio) / 1000.0,
+		(perf_guide - perf_line) / 1000.0])
 	var ring := payoff_ring
 	if not is_instance_valid(ring):
 		ring = Scenery.ring(sky, 0.4, 0.08, Vector3(0, -2.4, 0), Scenery.material(Color("#ffe9a3"), 1.8))

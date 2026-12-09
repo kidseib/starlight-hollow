@@ -217,7 +217,7 @@ func _scenario() -> void:
 	print("LEAFWHISK at=%s tangles=%d nearest=%.2f plan=%.2f range=5.80" % [
 		str(explorer.global_position.round()), game.opening.tangles.size(), nearest, nearest_plan])
 	_key(KEY_E, true)
-	await _frames(300)
+	await _seconds(5.0)
 	_key(KEY_E, false)
 	await _frames(10)
 	print("LEAFWHISK after rescue=%s tangles=%d" % [str(game.opening.rescue_ready), game.opening.tangles.size()])
@@ -227,7 +227,7 @@ func _scenario() -> void:
 	_key(KEY_Q, true)
 	await _frames(2)
 	_key(KEY_Q, false)
-	await _frames(100)
+	await _seconds(1.6)
 
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
 	if not await _walk_to(mossy, 3.2, 35.0):
@@ -249,7 +249,7 @@ func _scenario() -> void:
 		return
 	for attempt in 6:
 		await _jump()
-		await _frames(30)
+		await _seconds(0.5)
 		if game.progress.discoveries.has("meadow-sunbeam-trail"):
 			break
 		await _walk_to(trail, 0.9, 6.0)
@@ -676,11 +676,14 @@ func _sample_destination(label: String) -> void:
 
 
 func _harvest_fun() -> void:
+	var route_t: float = (Time.get_ticks_msec() - route_start) / 1000.0 if route_live else -1.0
 	if not is_instance_valid(game.island) or not is_instance_valid(game.island.fun_pass):
+		print("FUN_MARK route_t=%.1f no-pass" % route_t)
 		return
 	var zone: String = game.island.id
 	var current: int = game.island.fun_pass.interactions
 	var previous: int = int(fun_seen.get(zone, 0))
+	print("FUN_MARK route_t=%.1f zone=%s n=%d seen=%d total=%d" % [route_t, zone, current, previous, fun_total])
 	if current > previous:
 		fun_total += current - previous
 		fun_seen[zone] = current
