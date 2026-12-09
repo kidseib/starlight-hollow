@@ -82,3 +82,23 @@ No stamp was made: nothing that ships changed. The Windows build in
 `builds/2026-12-09_1930_11.22-meadow-answer-dev/` (197,261,080 B, SHA-256
 `e153ffd2…`) is still the build these tests ran beside. No child, controller or
 listening review.
+
+## Part A coda — the measured limit, named
+
+The windowed walker's 60-second run reaches 37 of 40 trail points. The three it
+never reaches, printed from the built fun pass (`tools/qa/trail_dump.gd`, removed
+after the run):
+
+| Point | Position |
+|---|---|
+| 37 | `(1.6, 0.4, -18.6)` |
+| 38 | `(12.1, -0.4, -25.7)` |
+| 39 | `(20.5, 0.1, -33.3)` |
+
+They lie 6–9 m past the 37th, across the market row, and the clock ends before
+the walk gets there. They are not deleted and the ceiling is not raised.
+
+The 5.3 s gap sits between trail point 13 `(3.29, 0.05, 12.03)` and point 14
+`(-5.45, -0.16, 4.65)`: 11.3 m through the pond-hedge bend, which a straight
+line cannot take. That is the measured limit of a forward walker on this route,
+not a game stall.
