@@ -924,7 +924,7 @@ func _place_berry(adventure_route: bool) -> void:
 ## Built at boot and hidden, so the mesh and its material are warm before the
 ## child can see them; the flag only turns the light on.
 func _add_ledge() -> void:
-	var at := Vector3(6.5, 0.0, 24.0)
+	var at := Vector3(4.2, 0.0, 24.0)
 	var ground := _ground_at(at.x, at.z)
 	ledge = load("res://world/ledge_shelf.gd").new()
 	ledge.name = "LedgeShelf"

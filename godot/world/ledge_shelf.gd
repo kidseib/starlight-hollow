@@ -19,19 +19,51 @@ func setup(at: Vector3, ground: float, height: float) -> void:
 	top = ground + height
 	stand = Vector3(at.x, top + 0.6, at.z)
 	face = Vector3(0, 0, 1)
+	# Four stone tints so the stack reads as rock, not a painted box.
+	var dark := Scenery.material(Color("#5f5849"), 0.06)
 	var stone := Scenery.material(Color("#8d8574"), 0.08)
+	var pale := Scenery.material(Color("#b4a88e"), 0.08)
 	var moss := Scenery.material(Color("#6f8f52"), 0.12)
-	var warm := Scenery.material(Color("#c8b58a"), 0.1)
-	# One block, slightly tapered, plus a mossy lip and a warm top face.
+	var warm := Scenery.material(Color("#e8cf95"), 0.22)
+	# The collision block never changes: 2.05 x height x 1.85, top = ground +
+	# height. Every piece below sits outside it and carries no collision.
 	var block := Scenery.box(self, Vector3(1.9, height, 1.7), Vector3(0, height * 0.5, 0.0), stone)
 	block.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	Scenery.box(self, Vector3(2.05, LIP, 1.85), Vector3(0, height - LIP * 0.5, 0.0), warm)
-	Scenery.box(self, Vector3(1.6, 0.06, 1.35), Vector3(0, height + 0.03, -0.1), moss)
-	Scenery.box(self, Vector3(0.5, 0.5, 0.28), Vector3(-0.6, 0.25, 0.86), stone)
-	Scenery.box(self, Vector3(0.62, 0.34, 0.3), Vector3(0.55, 0.17, 0.88), stone)
-	Scenery.column(self, 0.09, 0.5, Vector3(0.72, 0.9, 0.9), moss, 7)
-	for step in 3:
-		Scenery.orb(self, 0.11 - step * 0.02, Vector3(0.9 - step * 0.35, height - 0.12, 0.9), moss)
+	# A fractured trail-side face: four uprights of different widths and
+	# heights, each set a little further out than the last, with a dark gap
+	# between the second and third that reads at 8 m.
+	var uprights := [
+		[Vector3(0.62, 2.34, 0.10), Vector3(-0.63, 1.17, 0.90), pale],
+		[Vector3(0.74, 1.72, 0.09), Vector3(-0.02, 0.86, 0.94), dark],
+		[Vector3(0.58, 2.62, 0.10), Vector3(0.64, 1.31, 0.91), stone],
+		[Vector3(0.40, 0.96, 0.09), Vector3(0.34, 0.48, 0.97), pale],
+	]
+	for u in uprights:
+		Scenery.box(self, u[0], u[1], u[2])
+	# Two fallen chunks at the foot and a low rounded one, all below the reach
+	# of a jump and none of them a step to the top.
+	Scenery.box(self, Vector3(0.62, 0.46, 0.5), Vector3(-0.62, 0.23, 1.12), dark)
+	Scenery.box(self, Vector3(0.5, 0.32, 0.42), Vector3(0.58, 0.16, 1.18), stone)
+	Scenery.orb(self, 0.24, Vector3(0.06, 0.12, 1.28), stone)
+	# The warm lip: thicker than the face, a hand's width proud, with a second
+	# pale band under it so the eye finds the one line the hands can catch.
+	Scenery.box(self, Vector3(2.18, 0.28, 1.98), Vector3(0, height - 0.14, 0.0), warm)
+	Scenery.box(self, Vector3(2.24, 0.05, 2.04), Vector3(0, height - 0.24, 0.0), pale)
+	# Moss on the lip and running down the joints of the face.
+	Scenery.box(self, Vector3(1.72, 0.07, 1.5), Vector3(0, height - 0.02, -0.1), moss)
+	for spot in [Vector3(-0.42, height - 0.34, 0.93), Vector3(0.5, height - 0.62, 0.94), Vector3(-0.1, height - 1.1, 0.9), Vector3(0.72, height - 1.55, 0.92)]:
+		var patch := Scenery.box(self, Vector3(0.3, 0.08, 0.03), spot, moss)
+		patch.rotation.z = 0.18 if spot.x < 0.0 else -0.12
+	# A worn way in from the trail: flat stones on the ground, no collision.
+	for step in 5:
+		Scenery.column(self, 0.26 - step * 0.02, 0.03, Vector3(0.1 * sin(step * 1.3), 0.02, 1.55 + step * 0.62), pale, 7)
+	# The worn way continues back toward the Falls trail (the trail runs at x=0,
+	# this shelf at x=6.5), so the eye has a line to follow from the arch.
+	for step in 4:
+		Scenery.column(self, 0.24 - step * 0.02, 0.03, Vector3(-1.3 - step * 0.95, 0.02, 3.9 + step * 0.55), pale, 7)
+	# Moss tufts at the lip ends, so the warm line has two anchors.
+	Scenery.orb(self, 0.11, Vector3(-1.0, height - 0.16, 0.96), moss)
+	Scenery.orb(self, 0.08, Vector3(0.98, height - 0.18, 0.95), moss)
 	var body := StaticBody3D.new()
 	body.name = "LedgeBody"
 	var shape := CollisionShape3D.new()
@@ -42,8 +74,7 @@ func setup(at: Vector3, ground: float, height: float) -> void:
 	body.add_child(shape)
 	add_child(body)
 	add_to_group("ledge_shelves")
-	print("LEDGE built at=%s ground=%.2f top=%.2f body=%s" % [str(at.round()), ground, top, str(box.size)])
-
+	print("LEDGE built at=%s ground=%.2f top=%.2f body=%s verts=%d" % [str(at.round()), ground, top, str(box.size), uprights.size()])
 
 ## The hands (feet + 1.35 m) are at the lip, the child is outside the face and
 ## close enough to put both hands on it.
