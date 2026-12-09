@@ -21,6 +21,7 @@ TESTS=(
   "first_sixty||tests/first_sixty_smoke.gd"
   "collision||tests/collision_smoke.gd"
   "bridge_cross||tools/qa/qa_bridge_cross.gd"
+  "path_lanterns||tools/qa/qa_path_lanterns.gd"
   "ledge_grip||tools/qa/qa_ledge_beat.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
