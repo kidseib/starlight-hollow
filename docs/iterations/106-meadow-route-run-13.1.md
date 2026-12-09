@@ -16,9 +16,10 @@ while you move. This pass adds one of those, and nothing else.
 Every worn disc carries a dim gold ember, 0.78 m above the stone, bobbing
 slowly so the train of them reads from across the meadow. No prompt, no button.
 The child runs the path, and each disc their feet pass within 2.4 m of wakes
-with a rising note and a warm disc. When fifteen are lit, the beacon answers:
-the last three discs wake with it, a ring climbs the post, the halo swells and
-the light jumps from about 1.2 to **2.35–2.76** for a moment, with a chord.
+with a rising note and a warm disc. When sixteen are lit, the beacon answers:
+the last two discs at the gate wake with it, a ring climbs the post, the halo
+swells and the light jumps from about 1.2 to **2.44** for a moment, with a
+chord.
 
 Ten seconds later the line dims by itself, wherever the child is. Walk back and
 run it again. There is no reward, no count, no save key, no inventory: the
@@ -37,33 +38,34 @@ stopped dead on the rim (`stopped 19.2 m short after 6 dodge(s)`).
 
 The line now bends east of the pond through `(-6,18)`, `(-5,6)` and `(-11,-2)`,
 then to the arch: **59.1 m**, 19 samples, 18 discs. The willow that wept into
-the walking line at `(-7.2,11.5)` moved to `(-4,12)`, so the middle of the walk
-is grass and water rather than a face full of leaves.
+the walking line at `(-7.2,11.5)` moved to `(6,9)`, off the mid view; the pond
+hedge is still there, but the path and the beacon are clear beside it.
 
 ## Measured (route probe, `qa_meadow_route.gd`)
 
-Run `13.9-route`: **28 checks, 0 failures, 81 s**.
+Run `13.14-route`: **29 checks, 0 failures, 81 s**.
 
 | What | Value |
 |---|---|
 | Path | 19 samples, **59.1 m**, 18 worn discs |
 | Sightline from every sample to the beacon at eye height | **19/19** |
 | Beacon on screen at spawn (1280×720) | `(313, 236)` |
-| First ten discs in frame at spawn | **7** |
+| First ten discs in frame at spawn | **9** |
 | Beacon breathing over 3 s | **0.90–1.40** |
 | Mid-route | `(-5,-1,15)`, beacon clear, frame **58 %** open past 20 m |
-| Crest | `(-14,-1,-4)`, view fan **0.86**; frame **83 %** open past 20 m |
+| Crest | chosen at `(-14,-1,-4)`, view fan **0.86**; frame **83 %** open past 20 m |
 | Crest lens | **76.0°** from 70° |
 | Run, feet only | 4 discs lit after the first two legs, no press |
-| Finished run | 18/18 lit at `(-18,-1,-7)`, peak beacon **2.58** |
+| Finished run | 18/18 lit, 16 by foot at `(-20,-1,-9)`, peak beacon **2.45** |
 | Reset | line dim, `lit=0`, `ready=true` after the hold |
 | Second run | **5** discs lit again on a second walk |
-| Walk spawn → arch | **20.4 s** |
+| Walk spawn → arch | **21.2 s** |
 
-Stills in `13.9-route/`: `-01-spawn` (dim train ahead), `-02-mid` (path and
-beacon through the hedge), `-02b-run` (the line the feet just woke, seen from
-behind), `-03-crest` (open view, orb in frame), `-04-wake` (the finished line
-awake behind the child).
+Stills in `13.14-route/`: `-01-spawn` (arrival view), `-01b-line` (the same
+spawn turned down the line), `-02-mid` (path and beacon through the hedge),
+`-02b-run` (the line the feet just woke, seen from behind), `-03-crest` (open
+view, orb in frame), `-04-wake` (the beacon answering), `-05-line` (the finished
+line awake behind the child).
 
 ## Sound
 
@@ -77,8 +79,11 @@ effect in this project is built: `route-note-1` (659.25 Hz), `route-note-2`
 - Automated evidence only: the probe walks with injected keyboard input inside
   the engine. No child, controller, touch or hardware review. Whether the run is
   fun the second and third time is a child's judgement, not a measurement.
-- The `-02b-run` still is a look back from a moving probe, not a composed shot;
-  the line reads, but the framing is the walker's.
+- The `-02b-run` and `-05-line` stills are looks from a moving probe, not composed
+  shots; the line reads, but the framing is the walker's.
+- The run finishes at 16 of 18 discs by foot (9.9 m from the arch), because the
+  arch's standing stones have bodies; the last two discs at the gate wake with
+  the beacon. That is a design choice, not a child's finish.
 - The walk is about 20 s, still not the 60–90 s window in the brief. Nothing was
   padded to reach it.
 - Chapter 1 and chapter 2 re-measured on this commit; their numbers are in the
