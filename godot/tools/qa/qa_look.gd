@@ -47,10 +47,40 @@ func _scenario() -> void:
 	# inside the arch and photographed its inside.
 	var bridge := Vector3(PondBridgeFrame.CENTRE.x, 0.0, PondBridgeFrame.CENTRE.z)
 	await _shot("meadow-06-bridge-pond", bridge + Vector3(-9.0, 0.0, 5.0), bridge + Vector3(0.0, 0.9, 0.0))
-	# The ledge stands at (4.2, 24) in the Meadow (`qa_ledge_beat` presses at
-	# (4.0, 25.0) there). The trail runs at x 0, the shelf at x 4.2, and the
-	# answer sign stands north of it, so the clear line is straight east.
-	await _shot("meadow-05-ledge-below", Vector3(0.20, 0.0, 24.00), Vector3(4.20, 1.90, 24.00))
+	# The shelf is not in the Meadow; it is an island prop, so travel to the Falls
+	# and read its real place and facing from the node itself.
+	if await _travel("falls"):
+		await _shot_ledge()
+	else:
+		_check(false, "The capture probe reached the Falls for the ledge view")
+
+
+func _travel(zone: String) -> bool:
+	if game.island.id == zone:
+		return true
+	game.island.portal_reached.emit(zone)
+	for i in 600:
+		if game.island.id == zone:
+			await _frames(90)
+			return true
+		await physics_frame
+	return false
+
+
+## The shelf's own node says where it is and which way it faces; the stand is
+## 7 m out along that face, so the shot is its front, seen from below.
+func _shot_ledge() -> void:
+	var found := root.find_children("*", "LedgeShelf", true, false)
+	if found.is_empty():
+		_check(false, "The world has a LedgeShelf to photograph")
+		return
+	var ledge := found[0] as LedgeShelf
+	var at := ledge.global_position
+	var face: Vector3 = ledge.face if ledge.face.length() > 0.1 else Vector3(0, 0, 1)
+	# The answer sign stands south of the shelf, so the clear line is the north.
+	var stand := at + face * 6.5 + Vector3(5.5, 0.0, 0.0)
+	print("LOOK_LEDGE at=%s face=%s stand=%s top=%.2f" % [str(at.round()), str(face), str(stand.round()), ledge.top])
+	await _shot("meadow-05-ledge-below", stand, at + Vector3(0.0, 2.30, 0.0))
 
 
 func _shot(name: String, stand: Vector3, look: Vector3) -> void:
@@ -83,6 +113,48 @@ func _shot(name: String, stand: Vector3, look: Vector3) -> void:
 	image.save_png(png)
 	print("LOOK name=%s at=%s look=%s range=%.3f colours=%d mean=%.3f file=%s" % [
 		name, str(stand.round()), str(look.round()), stats[0], stats[1], stats[2], png.get_file()])
+	# Name what fills five points of the frame, so a look note says what the eye
+	# meets and not what it was expected to meet.
+	var camera: Camera3D = explorer.camera
+	var view := camera.get_viewport().get_visible_rect().size
+	for label: String in ["centre", "left", "right", "top", "bottom"]:
+		var uv := {"centre": Vector2(0.5, 0.5), "left": Vector2(0.12, 0.5), "right": Vector2(0.88, 0.5), "top": Vector2(0.5, 0.82), "bottom": Vector2(0.5, 0.18)}[label] as Vector2
+		var hit := _cast(camera.project_ray_origin(uv * view), camera.project_ray_normal(uv * view))
+		print("LOOK_PIXEL %s %s -> %s [%s] %.2f m" % [name, label, hit[0], hit[1], hit[2]])
+
+
+## The first mesh surface a ray meets: name, surface material, distance.
+func _cast(from: Vector3, dir: Vector3) -> Array:
+	var best := INF
+	var best_name := "sky"
+	var best_mat := ""
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item.mesh == null or not item.is_visible_in_tree():
+			continue
+		var inv := item.global_transform.affine_inverse()
+		var local_from := inv * from
+		var local_dir := ((inv * (from + dir)) - local_from).normalized()
+		for s in item.mesh.get_surface_count():
+			var arrays: Array = item.mesh.surface_get_arrays(s)
+			if arrays.size() <= Mesh.ARRAY_INDEX:
+				continue
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			if verts.is_empty() or indices.is_empty():
+				continue
+			for i in range(0, indices.size(), 3):
+				var hit = Geometry3D.ray_intersects_triangle(local_from, local_dir,
+					verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]])
+				if hit == null:
+					continue
+				var d: float = from.distance_to(hit)
+				if d < best:
+					best = d
+					best_name = str(item.get_path())
+					var mat := item.mesh.surface_get_material(s)
+					best_mat = "" if mat == null else String(mat.resource_name)
+	return [best_name, best_mat, best]
 
 
 ## [brightness range, distinct quantised colours, mean brightness] over a 64x36 grid.

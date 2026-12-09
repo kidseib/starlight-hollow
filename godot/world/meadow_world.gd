@@ -59,6 +59,7 @@ func _ready() -> void:
 	_build_star_tree()
 	_build_pond_bridge()
 	_build_path_lanterns()
+	_build_ground_relief()
 	_build_village_stalls()
 	_build_welcome_gate()
 	_build_landmarks()
@@ -765,6 +766,40 @@ func _build_village_stalls() -> void:
 ## awning's shade. The stall probe's rays name them by material, so a still can
 ## say whether the goods read at 8 m. Shapes are 0.3-0.55 m, the size a child
 ## sees from the path; no shape adds collision.
+func _build_ground_relief() -> void:
+	# The near ground read as one flat bright sheet (look pass 138): the eye
+	# landed on the floor, not on the Star Tree. Flat patches of a darker green,
+	# clumps and stones break the sheet, and a darker band closes the ground at
+	# the tree line, so the floor falls away instead of glowing.
+	var mid := Scenery.material(Color("#c2d47f"), 0.35)
+	var deep := Scenery.material(Color("#9dbb62"), 0.4)
+	var stone := Scenery.material(Color("#b0a894"), 0.6)
+	var tuft := Scenery.material(Color("#87b451"), 0.35)
+	var patches := [
+		Vector3(-6.5, 0.0, 26.0), Vector3(-3.0, 0.0, 24.0), Vector3(1.5, 0.0, 28.0),
+		Vector3(5.0, 0.0, 31.0), Vector3(-8.0, 0.0, 30.0), Vector3(3.0, 0.0, 22.0),
+		Vector3(-1.0, 0.0, 18.5), Vector3(-10.0, 0.0, 23.0),
+	]
+	for spot: Vector3 in patches:
+		var disc := Scenery.column(self, 0.9 + 0.25 * fmod(absf(spot.x), 3.0), 0.02, Vector3(spot.x, height_at(spot.x, spot.z) + 0.012, spot.z), mid if int(spot.x) % 2 == 0 else deep, 12)
+		disc.scale = Vector3(1.0, 1.0, 0.8)
+	# A darker band where the ground meets the trees north of the village.
+	for i in 9:
+		var x := -9.0 + i * 2.1
+		var z := 33.5 + 0.6 * sin(i * 1.7)
+		Scenery.column(self, 1.25, 0.02, Vector3(x, height_at(x, z) + 0.01, z), deep, 12)
+	for i in 10:
+		var x := -7.0 + i * 1.6
+		var z := 27.0 - 0.8 * fmod(i * 1.3, 2.0)
+		var clump := Scenery.column(self, 0.05, 0.26 + 0.05 * (i % 3), Vector3(x, height_at(x, z) + 0.12, z), tuft, 5)
+		clump.rotation.z = 0.12 * (i % 3 - 1)
+	for i in 4:
+		var x := -4.5 + i * 3.2
+		var z := 25.5 + 0.7 * i
+		var pebble := Scenery.orb(self, 0.13 + 0.04 * i, Vector3(x, height_at(x, z) + 0.05, z), stone)
+		pebble.scale = Vector3(1.2, 0.55, 1.0)
+
+
 func _build_stall_goods(stall: Node3D, index: int) -> void:
 	var root := Node3D.new()
 	root.name = "Goods"
@@ -783,11 +818,16 @@ func _build_stall_goods(stall: Node3D, index: int) -> void:
 				Scenery.box(root, Vector3(0.62, 0.17, 0.5), Vector3(-0.28 + i * 0.05, 1.03 + i * 0.17, 0.52), _goods_material(cloth[i], "goods_cloth"))
 			Scenery.box(root, Vector3(0.44, 1.10, 0.05), Vector3(0.62, 0.56, 0.99), _goods_material(Color("#b8452f"), "goods_cloth"))
 		2:
-			# Pottery for the special pavilion: three jars, one tall, pale and blue.
-			Scenery.column(root, 0.19, 0.44, Vector3(-0.50, 1.17, 0.62), _goods_material(Color("#f2e6cf"), "goods_pottery"), 10)
-			Scenery.column(root, 0.22, 0.56, Vector3(0.02, 1.23, 0.66), _goods_material(Color("#4d7ea8"), "goods_pottery"), 10)
-			Scenery.column(root, 0.15, 0.34, Vector3(0.52, 1.12, 0.60), _goods_material(Color("#d9a05b"), "goods_pottery"), 10)
-			Scenery.orb(root, 0.20, Vector3(0.52, 1.32, 0.60), _goods_material(Color("#f2e6cf"), "goods_pottery"))
+			# Pottery for the special pavilion. The counter's front lip hid the jars
+			# (look pass 138), so they stand on a raised board and three different
+			# heights carry the shapes above the lip: one tall blue, one round cream,
+			# one squat copper.
+			Scenery.box(root, Vector3(1.70, 0.10, 0.62), Vector3(0.0, 1.28, 0.62), _goods_material(Color("#8a6338"), "goods_board"))
+			Scenery.column(root, 0.21, 0.74, Vector3(-0.52, 1.70, 0.60), _goods_material(Color("#4d7ea8"), "goods_pottery"), 10)
+			var cream_jar := Scenery.orb(root, 0.26, Vector3(0.02, 1.62, 0.64), _goods_material(Color("#f2e6cf"), "goods_pottery"))
+			cream_jar.scale = Vector3(1.0, 1.15, 1.0)
+			Scenery.column(root, 0.17, 0.44, Vector3(0.55, 1.56, 0.60), _goods_material(Color("#c47a3a"), "goods_pottery"), 10)
+			Scenery.orb(root, 0.20, Vector3(0.55, 1.80, 0.60), _goods_material(Color("#f2e6cf"), "goods_pottery"))
 			# The pavilion's counter runs all the way round, and the 8 m still looks
 			# at its back, so the back gets its own jars.
 			Scenery.column(root, 0.20, 0.50, Vector3(-0.40, 1.20, -0.62), _goods_material(Color("#f2e6cf"), "goods_pottery"), 10)
