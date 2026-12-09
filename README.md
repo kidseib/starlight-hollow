@@ -632,29 +632,39 @@ re-measured cleanly (86.5 s, 13 interactions, 9.0/min, 14.22 ms payoff frame),
 but the probe's walk back failed, so chapter 2 is built and voiced and **not yet
 measured end to end**.
 
-## Build 11.41 (the Meadow's way out) — a light you can walk toward
+## Build 11.41 (the Meadow's way out) — a light you can walk toward, and a path that answers
 
-Walking out of the Meadow now has a destination you can see. A nine-and-a-half
-metre brass beacon with a breathing amber orb stands on the Letterleaf Grove
-arch, on screen from the spawn gate at `(313, 236)` in 1280×720. Eighteen worn
-path discs and one-sided edge stones run the 54.9 m from the gate to that arch,
-readable from the camera a child actually has. The highest ground in the middle
-of the walk is the crest: the highest late point where half the forward view is open, and
-crossing it opens the lens from 70° to 76° for a moment, once per visit, and
-does nothing under reduced motion.
+Walking out of the Meadow now has a destination you can see, and a way to run
+to it. A nine-and-a-half metre brass beacon with a breathing amber orb stands on
+the Letterleaf Grove arch, on screen from the spawn gate at `(313, 236)` in
+1280x720. Eighteen worn discs and one-sided edge stones draw a **59.1 m** path
+that bends east of the pond and then to the arch, readable from the camera a
+child actually has; the old straight line ran through the water and stopped on
+the pond rim.
 
-The route probe measures **18/18 path samples with a clear sightline** to the
-beacon at eye height, **7 of the first 10 worn discs** in the frame at spawn,
-the beacon's light swinging **0.90–1.40** over three seconds, the vista firing at
-**76.0°**, the crest frame **open past 20 m with the orb in shot**, and a real-input walk
-from spawn to arch in **14.6 s**: **18 checks, 0 failures**. Stills at spawn, mid-route and crest. The crest lens is armed only
-after chapter 1 is paid, so chapter 1 keeps the lens its stills were taken with;
-the only shared file is `player/explorer.gd`, whose new offset is zero unless a
-vista asks for it. Re-measured on this tree, chapter 1 reaches its payoff in
-**84.2 s** with 14 total interactions and 10.0/min, payoff frame 16.84 ms (its probe's chapter-2 tail
-still fails where the recorded benchmark did, so the 86.5 s / 13 / 9.0 record
-stands beside this run), and chapter 2 is **32/0** cold and **8/0** on the second
-boot. **Automated evidence only.**
+Every disc carries a dim gold ember. Nothing is pressed: running over a disc
+wakes it with a rising note and a warm stone, and when the line is lit the beacon
+answers with a ring up the post and a chord. Ten seconds later the line dims by
+itself and a child can run it again. There is no count, no reward and no save
+key. Reduced motion keeps the embers still and skips the ring.
+
+The crest is now at `(-14,-1,-4)`, where 86 % of the forward view fan is open;
+crossing it opens the lens from 70° to 76° for a moment, once per visit, and does
+nothing under reduced motion. The route probe measures **19/19 path samples with
+a clear sightline** to the beacon at eye height, **7 of the first 10 discs** in
+the frame at spawn, the light swinging **0.90–1.40** over three seconds, the crest
+frame **83 % open** past 20 m, a mid frame **58 % open**, four discs woken by feet
+alone, a finished run with the beacon peaking at **2.58**, a line that resets
+itself, a second run that wakes again, and a real-input walk from spawn to arch
+in **20.4 s**: **28 checks, 0 failures**. Stills at spawn, mid-route, mid-run,
+crest and the finished run.
+
+The crest lens is armed only after chapter 1 is paid, so chapter 1 keeps the lens
+its stills were taken with. Re-measured on this tree, chapter 1 reaches its
+payoff in **84.2 s** with 14 total interactions and 10.0/min, payoff frame
+16.84 ms (its probe's chapter-2 tail still fails where the recorded benchmark
+did, so the 86.5 s / 13 / 9.0 record stands beside this run), and chapter 2 is
+**32/0** cold and **8/0** on the second boot. **Automated evidence only.**
 
 ## Build 11.22 (chapter 2 measured) — a second ask, on the record
 

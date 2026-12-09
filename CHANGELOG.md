@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The Meadow's path now answers you.** Dim gold embers float over the worn stones; run over one and it wakes with a rising note, and lighting the whole line makes the beacon flare and send a ring up its post. The line dims by itself after ten seconds, so you can run it again. The path also bends around the pond now instead of running into the water. Chapter 1 and chapter 2 are unchanged.
+
 - **The Meadow now tells you where to go.** A tall brass beacon with a breathing amber light stands on the Grove arch and is visible from the spawn gate, a worn path of flat stones runs from the gate straight to it, and the view opens up at a late crest on the walk. The path reads from a child's eye height; you can see the light the whole way. Chapter 1's route and chapter 2's beat are unchanged.
 
 - **Chapter 2 is no longer a second zap.** The little return lantern now breathes as you approach, wants a *held* hand rather than a tap, brightens while you hold it, and then sends its flame across eighty metres to wake the first sleeper where it lands. Chapter 1 is untouched.
