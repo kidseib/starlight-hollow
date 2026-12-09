@@ -1,10 +1,10 @@
 # Starlight Hollow — agent handoff
 
 Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
-`godot-development` at `891200b`: press jump at the 3.19 m shelf and the
-hands catch that frame (17.5 ms harness, 0 ms engine), then pull up; the
+`godot-development` at `e070220`: press jump at the 3.19 m shelf and the
+hands catch that frame (10.0 ms harness, 0 ms engine), then pull up; the
 stone on top pays only from there. `qa_ledge_beat.gd` is entry `ledge_grip`
-in `run_suite.sh` (13/0, 21 s headless). Gates: suite 49 scripts, 2,591 PASS
+in `run_suite.sh` (14/0, 21 s headless). Gates: suite 49 scripts, 2,592 PASS
 / 0 FAIL, ch1 85.2 s, ch2 32/0, resume 8/0, route 39/0, returns 44/0. No
 new stamp and no audit this turn; Part B (one W-09 landmark) not started.
 
