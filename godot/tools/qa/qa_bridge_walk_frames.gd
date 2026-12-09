@@ -1,0 +1,55 @@
+extends "res://tools/qa/qa_base.gd"
+
+## The bridge as the child sees it: walk in from 12 m and shoot every metre.
+##
+## This does not park a free camera. It places the child on path 4 twelve metres
+## from the near deck end, faces him at the crown and holds forward. Each time
+## his distance to the crown crosses a whole metre it captures the frame through
+## his own camera, so every still is the first-person view he controls.
+
+const BRIDGE := Vector3(-13.0, -1.36, 7.5)
+const ALONG := Vector2(0.625, 0.781)
+
+
+func _scenario() -> void:
+	if DisplayServer.get_name() == "headless":
+		capture_enabled = false
+	var waited := 0
+	while not game.explorer.active and waited < 3600:
+		await physics_frame
+		waited += 1
+	await _seconds(1.5)
+	var found := root.find_children("*", "MeadowWorld", true, false)
+	var world: MeadowWorld = found[0] as MeadowWorld if found.size() > 0 else null
+	if world == null:
+		print("WALKF no world")
+		return
+	var start_along := 4.2 + 12.0
+	var sx := BRIDGE.x + ALONG.x * start_along
+	var sz := BRIDGE.z + ALONG.y * start_along
+	game.explorer.global_position = Vector3(sx, world.height_at(sx, sz) + 0.05, sz)
+	game.explorer.velocity = Vector3.ZERO
+	game.explorer.look_at(BRIDGE + Vector3.UP * 1.2, Vector3.UP)
+	await _frames(10)
+	# The child's own camera, no free camera anywhere in this probe.
+	if game.explorer.camera:
+		game.explorer.camera.make_current()
+	await _frames(2)
+	var axis := Vector2(ALONG.x, ALONG.y)
+	var next_metre := 12
+	Input.action_press("forward")
+	for i in 900:
+		await physics_frame
+		var p: Vector3 = game.explorer.global_position
+		var along := (p.x - BRIDGE.x) * axis.x + (p.z - BRIDGE.z) * axis.y
+		var metres := int(floor(along - 4.2))
+		if metres <= next_metre and next_metre >= 0:
+			print("WALKF at %dm along=%.1f y=%.2f lateral=%.2f" % [
+				next_metre, along, p.y,
+				absf((p.x - BRIDGE.x) * axis.y - (p.z - BRIDGE.z) * axis.x)])
+			await _capture("walkf-%02dm" % next_metre)
+			next_metre -= 1
+		if along < 2.0:
+			break
+	Input.action_release("forward")
+	print("WALKF done")
