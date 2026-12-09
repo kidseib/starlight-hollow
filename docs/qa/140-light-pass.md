@@ -18,9 +18,11 @@ The pale slab above it is **not the ground at all**. Proof: setting the shader's
 pass through it and hit the ground behind (four of five spawn rays hit `Ground`;
 the bottom ray hits `StarlightLanternSky` at 29 m).
 
-Which child of the lantern draws it is **not yet found**; the node is large and
-built in several parts. The defect is named and the next pass starts from the
-lantern, not the ground.
+The next narrowing: hiding the whole `StarlightLanternSky` group (28 children)
+clears the slab and shows the meadow with the Star Tree (`/tmp/sky1.log`, image
+`/tmp/s1.png`), so the pale slab is one of that group's meshes, and the bottom
+ray names `@MeshInstance3D@1867`. The exact child is not yet found, so nothing
+in the game was changed for it.
 
 The ground shader carries the intended fix anyway: `ground_tint` now 0.52 and a
 large-scale patch from the detail texture, so the world's own terrain is darker
@@ -58,26 +60,27 @@ Regions: near ground = bottom 10% of the frame, middle = rows 40–50%, sky = to
 `docs/qa/frames/`; after = `look16`. Both measured with the same tool
 (`regions.ps1`, 120 samples per region).
 
-| frame | ground | middle | sky | ground ÷ sky |
-|---|---|---|---|---|
-| `meadow-01-spawn` before | 0.850 | 0.752 | 0.560 | 1.52 |
-| `meadow-01-spawn` after | 0.850 | 0.738 | 0.556 | 1.53 |
-| `meadow-02-market-8m` before | 0.376 | 0.489 | 0.452 | 0.83 |
-| `meadow-02-market-8m` after | **0.327** | 0.488 | 0.452 | **0.72** |
-| `meadow-03-market-4m` before | 0.356 | 0.472 | 0.362 | 0.98 |
-| `meadow-03-market-4m` after | **0.259** | 0.465 | 0.362 | **0.72** |
-| `meadow-04-market-counter` before | 0.454 | 0.554 | 0.334 | 1.36 |
-| `meadow-04-market-counter` after | 0.449 | 0.554 | 0.334 | 1.34 |
-| `meadow-05-ledge-below` before | 0.393 | 0.600 | 0.480 | 0.82 |
-| `meadow-05-ledge-below` after | 0.392 | 0.600 | 0.480 | 0.82 |
-| `meadow-06-bridge-pond` before | 0.377 | 0.386 | 0.239 | 1.58 |
-| `meadow-06-bridge-pond` after | 0.372 | 0.386 | 0.236 | 1.58 |
+Range and colour counts (whole frame) are from `/tmp/look13.log` (before) and
+`/tmp/look16.log` (after); the after frames are committed in
+`docs/qa/frames/after/`. The region tool is `godot/tools/qa/windows/regions.ps1`.
+
+| frame | range before→after | colours before→after | ground | middle | sky | ground ÷ sky |
+|---|---|---|---|---|---|---|
+| `meadow-01-spawn` | 0.857→0.858 | 141→143 | before 0.850 / 0.752 / 0.560 | 1.52 | after **0.850 / 0.738 / 0.556** | 1.53 |
+| `meadow-02-market-8m` | 0.896→0.896 | 113→118 | before 0.376 / 0.489 / 0.452 | 0.83 | after **0.327 / 0.488 / 0.452** | **0.72** |
+| `meadow-03-market-4m` | 0.900→0.900 | 123→128 | before 0.356 / 0.472 / 0.362 | 0.98 | after **0.259 / 0.465 / 0.362** | **0.72** |
+| `meadow-04-market-counter` | 0.842→0.850 | 121→124 | before 0.454 / 0.554 / 0.334 | 1.36 | after **0.449 / 0.554 / 0.334** | 1.34 |
+| `meadow-05-ledge-below` | 0.814→0.832 | 118→118 | before 0.393 / 0.600 / 0.480 | 0.82 | after **0.392 / 0.600 / 0.480** | 0.82 |
+| `meadow-06-bridge-pond` | 0.839→0.851 | 117→119 | before 0.377 / 0.386 / 0.239 | 1.58 | after **0.372 / 0.386 / 0.236** | 1.58 |
 
 What the numbers say:
 
 - **Market: fixed.** The floor went from 0.376 to 0.327 at 8 m and from 0.356 to
-  0.259 at 4 m; the floor ÷ sky ratio is now 0.72 in both, so the floor is
-  clearly darker than the sky. Those are the frames where the ground is visible.
+  0.259 at 4 m; the floor ÷ sky ratio is now 0.72 in both, so the near floor is
+  clearly darker than the far region. Caveat: the probes' top ray at 0.82 of the
+  frame already hits `Ground` at 3.5 m in these frames, so the top 8% is more
+  likely the far hillside than open sky. The honest claim is therefore **the
+  near floor is darker than the far ground**, not "darker than the sky".
 - **Spawn: the region is not ground.** 0.850 is the lantern slab in front of the
   camera, unchanged because it is not lit by the plan at all (it is a pale
   object at the spawn). When the lantern is hidden the same view reads as the
