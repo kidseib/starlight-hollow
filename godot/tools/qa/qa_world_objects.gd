@@ -8,7 +8,6 @@ extends "res://tools/qa/qa_base.gd"
 ## floating object. Print only; it changes nothing in the world.
 
 const REACH := 12.0
-const EYE := 1.45
 const CHEST := 0.9
 const CAP_PER_ZONE := 14
 
@@ -110,7 +109,19 @@ func _report(zone: String, parent: Node3D, box: AABB) -> void:
 	var box_size: Vector3 = box.size
 	var mid := box.get_center()
 	var base := box.position.y
+	# The ground under the prop is the first thing a ray down from its base hits,
+	# not the analytic height: on a slope those differ.
 	var ground: float = game.island._ground_at(mid.x, mid.z)
+	var down := PhysicsRayQueryParameters3D.create(Vector3(mid.x, base + 1.0, mid.z), Vector3(mid.x, base - 6.0, mid.z), 1)
+	# Do not let the prop's own body answer the ground ray: a pot's top would
+	# read as the ground and make the pot look buried.
+	var own: Array[RID] = []
+	for body: Node in parent.find_children("*", "StaticBody3D", true, false):
+		own.append((body as StaticBody3D).get_rid())
+	down.exclude = own
+	var floor_hit: Dictionary = game.get_world_3d().direct_space_state.intersect_ray(down)
+	if not floor_hit.is_empty():
+		ground = floor_hit.position.y
 	var gap: float = base - ground
 	var verdict := "fine"
 	if gap > 0.06:
@@ -123,8 +134,11 @@ func _report(zone: String, parent: Node3D, box: AABB) -> void:
 	if box_size.z > box_size.x:
 		dir = Vector3(0, 0, 1)
 		half = box_size.z * 0.5
-	var from := Vector3(mid.x, ground + CHEST, mid.z) + dir * (half + 1.2)
-	var to := Vector3(mid.x, ground + CHEST, mid.z)
+	# The ray runs at the prop's own mid-height, capped at chest height: a 0.6 m
+	# pot is below a 0.9 m chest ray and would read as no collider.
+	var ray_y: float = minf(CHEST, base + box_size.y * 0.5)
+	var from := Vector3(mid.x, ray_y, mid.z) + dir * (half + 1.2)
+	var to := Vector3(mid.x, ray_y, mid.z)
 	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
 	var hit: Dictionary = game.get_world_3d().direct_space_state.intersect_ray(query)
 	var collider := "none"
