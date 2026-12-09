@@ -51,6 +51,19 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.31 — Momo's market stands up
+
+The market in Sunbeam Meadow now has four solid stalls in the clearing south-east
+of the path, each with counters, shelves and props that stop the child instead of
+letting him walk through them. The counter fronts carry seams, a skirt and wear;
+from the path they read as a shaded band and not as boards yet.
+
+**What you'll notice in this build:** you can walk up to a market counter and
+stop at it, and crates and sacks push back. The counter face itself still looks
+flat from four metres. Chapter 1's route meets its 86 s bar only when the child
+takes a 13-touch route; a 14-touch route reads about 97 s. This build is a
+candidate, not a certified release (see `godot/build/windows/11.31-market/BUILD.txt`).
+
 ## Build 11.22 — the draw-attribution hunt is retired with numbers
 
 The 12.6 s veil has now been attacked twice by scheduling and once by resource
