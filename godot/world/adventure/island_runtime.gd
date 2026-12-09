@@ -950,6 +950,9 @@ func _add_meadow_answer() -> void:
 	meadow_answer = load("res://world/grove_answer.gd").new()
 	meadow_answer.name = "MeadowAnswer"
 	add_child(meadow_answer)
+	# The sign is a panel on a buried post: the -0.70 m the sweep reads is the
+	# post's foot in the ground, and the panel sits high by design. Lifting the
+	# sign to flush that foot would only raise the panel higher.
 	meadow_answer.setup(arrival + Vector3(0.0, 0.0, -2.0), 0.0)
 
 

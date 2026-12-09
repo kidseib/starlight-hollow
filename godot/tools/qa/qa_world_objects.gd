@@ -24,7 +24,7 @@ func _scenario() -> void:
 	await _seconds(1.0)
 	var found := root.find_children("*", "MeadowWorld", true, false)
 	world = found[0] as MeadowWorld if found.size() > 0 else null
-	var zones := ["meadow", "grove", "words", "falls", "storysong", "pattern", "cove", "hollow"]
+	var zones := ["meadow", "grove", "words", "falls", "cove", "hollow", "peaks"]
 	for zone: String in zones:
 		if game.island.id != zone:
 			if not await _travel(zone):
