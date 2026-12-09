@@ -47,7 +47,6 @@ const PROPS := [
 ]
 
 const CLOTH_SURFACE := "Cloth"
-const SPECIAL_HEIGHT := 3.42
 
 
 static func count() -> int:
@@ -81,6 +80,3 @@ static func prop_count() -> int:
 	return PROPS.size()
 
 
-## The approximate ground footprint radius, used by the probe for clearance.
-static func reach(stall: Dictionary) -> float:
-	return 1.30 * float(stall["scale"])

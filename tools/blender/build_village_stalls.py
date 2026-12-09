@@ -222,7 +222,7 @@ def build_stall():
             z1, y1 = rows[r + 1]
             # Alternating panels: the awning reads as striped market canvas, not
             # one flat board, from 12 m down to 4 m.
-            panel := cloth if c % 2 == 0 else p["cloth_alt"]
+            panel = cloth if c % 2 == 0 else p["cloth_alt"]
             quad("Awning%d%d" % (r, c),
                  [(cols[c], y0, z0), (cols[c + 1], y0, z0),
                   (cols[c + 1], y1, z1), (cols[c], y1, z1)], panel)

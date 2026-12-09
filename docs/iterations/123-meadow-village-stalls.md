@@ -24,7 +24,7 @@ Blender first, like the bridge and the lanterns.
 
 | model | triangles | bytes | surfaces |
 |---|---|---|---|
-| `meadow-village-stall.glb` | 1,138 | 90,652 | 11 |
+| `meadow-village-stall.glb` | 1,138 | 91,660 | 11 |
 | `meadow-village-stall-special.glb` | 1,142 | 84,684 | 7 |
 | crate / basket / pot / sack / bucket / cloth | 140 / 200 / 84 / 76 / 120 / 24 | 12,448 / 18,416 / 7,456 / 8,220 / 10,380 / 3,048 | 1-3 each |
 
@@ -49,7 +49,7 @@ the stalls the clocked route fell from 31 interactions/minute to 6-11;
 `tests/first_sixty_smoke.gd` caught it. The colliders are gone and the trail
 runs 31/minute again. The stalls are set dressing a child can walk through.
 
-## What the probe says (`build/qa/119.stalls`)
+## What the probe says (`build/qa/124.stalls`)
 
 `qa_village_stalls.gd`, added to `run_suite.sh`:
 
@@ -57,39 +57,49 @@ runs 31/minute again. The stalls are set dressing a child can walk through.
 - 0 floating, 0 sunk deeper than 0.30 m.
 - Walked the row by input: 548 positions, longest slow run 0 frames, reached
   z 7.0 from z 20.6.
-- **Minimum walked clearance 3.69 m** (nearest `VillageStall0`), measured from
-  every walked position to each stall centre minus its footprint radius. Body
-  radius 0.55 m. No check widened.
-- Frame time, 270 frames over three spots through the row: avg **16.61 ms**,
-  worst **20.57 ms**, 0 frames over 22.2 ms. Four runs of the same probe read
-  0, 109, 9 and 0 frames over budget with the average flat at 16.6 ms: the
-  average is stable, the spikes are not.
+- **Minimum walked clearance 3.28 m** (nearest `VillageStall0`), measured from
+  every one of the 548 walked positions to each stall's real world AABB in plan
+  view: the nearest edge of the mesh box, not a guessed radius. Footprints run
+  2.5 x 2.8 m to 4.3 x 4.4 m. Body radius 0.55 m. No check widened.
+- Frame time, 270 frames over three spots through the row: avg **16.72 ms**,
+  worst **19.84 ms**, 0 frames over 22.2 ms. Five runs of the same probe read
+  0, 109, 9, 0 and 0 frames over budget with the average flat at 16.6 ms: the
+  average is stable, the spikes are not repeatable.
 
 ## What the stills say, honestly
 
 Stills from the child's own camera on the walked line at 12 m, 8 m and 4 m,
-the special straight on, and a plain Blender render of the stall alone.
+aimed from `village_stalls.gd`'s own coordinates, the special straight on at
+6.4 m, and a plain Blender render of the stall alone.
 
 **It does not read as a market at 12 m, and it does not read as one at 8 m.**
 At 12 m the row is timber frames with pale cloth panels. At 8 m the frames,
 awnings and a counter read as stalls only if you already know what they are. At
-4 m the awning sheet fills the top of the frame and reads as a board; the
-special's straight-on still is a jumble of posts, beams and a roof edge. The
-Blender render shows why: the awning is one broad flat sheet with a thin lining,
-the posts run past it, and the counter, shelves and sign stack instead of
-forming one counter line.
+4 m the counters, baskets and awning edges read as a stall, but the awning sheet
+fills the top of the frame and its underside reads as a board. The special's
+straight-on still does read: a peaked indigo roof on gold-tipped posts over a
+counter, with its lamp. The Blender render shows why the row is weak: the awning
+is one broad flat sheet with a thin lining, the posts run past it, and the
+counter, shelves and sign stack instead of forming one counter line.
 
 That is the bridge lesson again: the geometry is replaced, the read is not
 demonstrated.
 
 ## Result
 
-- Suite: **52 scripts, SUITE PASSED** on this tree (`build/qa/121.suite`),
-  `village_stalls` included for the first time. `first_sixty` failed its 5-second
-  gap bar at 5.3 s in two isolated runs on this tree, and at 5.3 s on the parent
-  tree with this change stashed; it passed inside the suite. Recorded as a
-  wobble that predates the stalls, not hidden.
-- Probe green on count, placement, prop count, clearance and walk.
+- Suite: **52 scripts, SUITE PASSED** on the final tree (`build/qa/127.suite`),
+  `village_stalls` included at 12 checks, 0 failures. `first_sixty` failed its
+  5-second gap bar at 5.3 s in two isolated runs on this tree, and at 5.3 s on
+  the parent tree with this change stashed; it passed inside the suite runs.
+  Recorded as a wobble that predates the stalls, not hidden.
+- Probe green on count, placement, prop count, clearance and walk, twice on the
+  final tree (`124.stalls`, `126.stalls`).
+- The audit pass on the first commit found three real faults, all fixed here:
+  the builder had a Python syntax error so the committed GLB had no `Alt` stripe
+  surface; the stills aimed at the old row coordinates; the clearance used a
+  guessed radius instead of the mesh footprint. The asset is rebuilt from the
+  builder (91,660 bytes, 11 surfaces), the stills and the footprint now come
+  from `village_stalls.gd` and the mesh AABB.
 - The opening route is unchanged at 31 interactions/minute with the colliders
   removed, and broke to 6-11 with them on.
 - **No stamp.** The look fails the bar.

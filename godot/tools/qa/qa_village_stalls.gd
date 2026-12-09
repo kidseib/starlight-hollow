@@ -3,14 +3,14 @@ extends "res://tools/qa/qa_base.gd"
 ## The Meadow village stalls, proved from the child's walked line.
 ##
 ## Every number comes from world/village_stalls.gd, the single owner of the set:
-## four stalls (one special, one lit), eight props, and the cloth colours the
-## world applies at build time. The probe walks the main path past the row by
-## input, records every position the child takes, and prints the true nearest
-## distance and clearance for each stall. Then it shoots the row from 12 m, 8 m
-## and 4 m on that walked line and the special stall straight on, and samples
-## frame time three times while the row is in view.
+## four stalls (position, yaw, scale, cloth colour, special, lit) and eight prop
+## placements. The probe walks the main path past the row by input, records every
+## position the child takes, and prints the true nearest distance from that line
+## to each stall's real mesh footprint (its world AABB in plan view, not a guessed
+## radius). Then it shoots the row from 12, 8 and 4 m on the walked line and the
+## special stall straight on, aimed from the owner's own coordinates.
 
-const LINE_START := Vector3(1.30, 0, 20.6)
+const LINE_START := Vector2(1.30, 20.6)
 const LINE_END_Z := 7.2
 const EYE := 1.45
 const BODY := 0.55
@@ -69,7 +69,7 @@ func _scenario() -> void:
 	_check(sunk == 0, "No stall is sunk deeper than %.2f m (%d)" % [SUNK_MAX, sunk])
 
 	# Walk the main path past the whole row, by input, and keep every position.
-	var start := Vector3(LINE_START.x, world.height_at(LINE_START.x, LINE_START.z) + 0.05, LINE_START.z)
+	var start := Vector3(LINE_START.x, world.height_at(LINE_START.x, LINE_START.y) + 0.05, LINE_START.y)
 	game.explorer.global_position = start
 	game.explorer.velocity = Vector3.ZERO
 	game.explorer.rotation.y = atan2(-(1.1 - start.x), -(start.z - 2.0))
@@ -98,36 +98,40 @@ func _scenario() -> void:
 	_check(walked.size() > 60, "The child walked the row (%d samples)" % walked.size())
 	_check(end.z < LINE_END_Z + 0.4, "The walk reached the south end of the row (z %.1f)" % end.z)
 	_check(worst_slow < 22,
-		"The child never stalled against the row (longest slow run %d frames)" % worst_slow)
+		"The child never stalled on the path beside the row (longest slow run %d frames)" % worst_slow)
 
-	# True nearest distance from the walked line to each stall's footing.
+	# True nearest distance from the walked line to each stall's real footprint:
+	# the world AABB of its meshes, flattened to plan view.
 	var min_clear := 99.0
 	var nearest_at := ""
+	var inside := 0
 	for node in stalls:
 		var stall := node as Node3D
-		var centre := Vector2(stall.global_position.x, stall.global_position.z)
-		var reach: float = VillageStalls.reach(VillageStalls.STALLS[stalls.find(node)])
+		var rect := _footprint(stall)
 		var nearest := 99.0
 		for s in walked:
-			nearest = minf(nearest, s.distance_to(centre))
-		var clear: float = nearest - reach
-		min_clear = minf(min_clear, clear)
-		if clear == min_clear:
+			var d := _rect_distance(s, rect)
+			nearest = minf(nearest, d)
+			if d <= 0.0:
+				inside += 1
+		print("STALL %s footprint=%.1fx%.1f m nearest=%.2f" % [
+			stall.name, rect.size.x, rect.size.y, nearest])
+		if nearest < min_clear:
+			min_clear = nearest
 			nearest_at = stall.name
-		print("STALL %s centre_dist=%.2f footprint_reach=%.2f clearance=%.2f" % [
-			stall.name, nearest, reach, clear])
-	print("STALLS min_clearance=%.2f nearest=%s body=%.2f" % [min_clear, nearest_at, BODY])
+	print("STALLS min_clearance=%.2f nearest=%s body=%.2f inside=%d" % [
+		min_clear, nearest_at, BODY, inside])
+	_check(inside == 0, "No walked position enters a stall footprint (%d)" % inside)
 	_check(min_clear >= BODY,
-		"No stall comes within the child's body radius of the walked line (min %.2f m)" % min_clear)
+		"No stall footprint comes within the child's body radius of the walked line (min %.2f m)" % min_clear)
 
 	# Frame time while the row is in view, three samples of 90 frames.
 	var total := 0.0
 	var worst := 0.0
 	var over := 0
 	var frames := 0
-	for spot: Vector3 in [Vector3(2.0, 0, 17.4), Vector3(2.0, 0, 14.6), Vector3(2.0, 0, 11.6)]:
-		var eye := Vector3(spot.x, world.height_at(spot.x, spot.z) + EYE, spot.z)
-		await _stand_at(Vector3(spot.x, 0, spot.z), Vector3(4.6, 0, spot.z - 2.0))
+	for z: float in [15.5, 13.2, 10.8]:
+		await _stand_at(Vector2(2.1, z), Vector2(stalls[0].global_position.x, z - 2.0))
 		await _frames(20)
 		var last := Time.get_ticks_usec()
 		var sample := 0.0
@@ -144,30 +148,53 @@ func _scenario() -> void:
 			worst = maxf(worst, ms)
 			if ms > 22.2:
 				over += 1
-		print("STALLS frame z=%.0f avg=%.2f worst=%.2f" % [spot.z, sample / 90.0, sample_worst])
+		print("STALLS frame z=%.1f avg=%.2f worst=%.2f" % [z, sample / 90.0, sample_worst])
 	print("STALLS frames=%d avg=%.2f worst=%.2f over22=%d" % [frames, total / maxf(frames, 1), worst, over])
 
-	# Stills from the walked line at 12, 8 and 4 m, and the special straight on.
-	# Stills from the child's own camera on the walked line. A free camera is not
-	# enough: _capture puts the child back in control, so the shot must be what he
-	# sees standing there.
-	var north := Vector3(1.1, 0, 17.35)
+	# Stills from the child's own camera on the walked line, aimed from the
+	# owner's coordinates: the north stall, the row centre and the special.
+	var north: Vector2 = VillageStalls.STALLS[0]["at"]
+	var row := Vector2.ZERO
+	for spec: Dictionary in VillageStalls.STALLS:
+		row += spec["at"]
+	row /= float(VillageStalls.STALLS.size())
 	for pair in [[12.0, "stalls-12m"], [8.0, "stalls-8m"], [4.0, "stalls-4m"]]:
 		var d: float = pair[0]
-		var z := north.z + d - 1.0
-		var x: float = 1.2 + 0.06 * d
-		await _stand_at(Vector3(x, 0, z), Vector3(4.6, 0, 13.6))
+		var z := north.y + d - 1.0
+		await _stand_at(Vector2(1.2 + 0.06 * d, z), row)
 		await _capture(pair[1])
-	var special := Vector3(4.45, 0, 9.35)
-	await _stand_at(Vector3(1.85, 0, 9.55), special)
+	var special: Vector2 = VillageStalls.STALLS[VillageStalls.special_index()]["at"]
+	await _stand_at(Vector2(special.x - 6.4, special.y + 0.2), special)
 	await _capture("stalls-special")
 
 
-func _stand_at(at: Vector3, look: Vector3) -> void:
-	var eye_y := world.height_at(at.x, at.z) + 0.05
-	game.explorer.global_position = Vector3(at.x, eye_y, at.z)
+func _footprint(stall: Node3D) -> Rect2:
+	var box := AABB()
+	var first := true
+	for node in stall.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item.mesh == null:
+			continue
+		var world_box: AABB = item.global_transform * item.get_aabb()
+		if first:
+			box = world_box
+			first = false
+		else:
+			box = box.merge(world_box)
+	return Rect2(Vector2(box.position.x, box.position.z), Vector2(box.size.x, box.size.z))
+
+
+func _rect_distance(p: Vector2, rect: Rect2) -> float:
+	var dx := maxf(maxf(rect.position.x - p.x, 0.0), p.x - (rect.position.x + rect.size.x))
+	var dz := maxf(maxf(rect.position.y - p.y, 0.0), p.y - (rect.position.y + rect.size.y))
+	return sqrt(dx * dx + dz * dz)
+
+
+func _stand_at(at: Vector2, look: Vector2) -> void:
+	var eye_y := world.height_at(at.x, at.y) + 0.05
+	game.explorer.global_position = Vector3(at.x, eye_y, at.y)
 	game.explorer.velocity = Vector3.ZERO
-	game.explorer.rotation.y = atan2(-(look.x - at.x), -(look.z - at.z))
+	game.explorer.rotation.y = atan2(-(look.x - at.x), -(look.y - at.y))
 	if game.explorer.camera:
 		game.explorer.camera.rotation.x = -0.06
 	await _frames(14)
