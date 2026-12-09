@@ -728,7 +728,8 @@ debug print inside the payoff window; 1.6 s remains as run variance); chapter 2
 **What you'll notice in this build:** a tiny brass bell on the market stand;
 a pale paper star at the Grove arrival; a smooth pebble by the Words gate; and
 after the Star Lantern wakes, a small lit lantern near the path in each of the
-three zones that answers when you step up to it.
+three zones that answers when you step up to it. The Meadow's lamp is proved
+dark-then-lit on the flag tick; the other two are proved lit and answering.
 
 Part A of the same pass names the windowed walker's limit instead of hiding
 it: trail points 37–39 at `(1.6, 0.4, -18.6)`, `(12.1, -0.4, -25.7)` and
