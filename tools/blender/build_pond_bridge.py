@@ -115,12 +115,12 @@ def cone(name, radius1, radius2, depth, at, mat, vertices=10, rot=(0, 0, 0)):
     return assign(obj, mat)
 
 
-def wedge(name, x_in, x_out, y_out, half_w, thick, mat):
+def wedge(name, x_in, x_out, y_out, half_w, thick, mat, rise=0.0):
     """A sloped slab from (x_in, 0) to (x_out, y_out), thick below the top."""
     verts = [
-        (x_in, 0.0, -half_w), (x_out, y_out, -half_w), (x_out, y_out, half_w), (x_in, 0.0, half_w),
-        (x_in, -thick, -half_w), (x_out, y_out - thick, -half_w),
-        (x_out, y_out - thick, half_w), (x_in, -thick, half_w),
+        (x_in, rise, -half_w), (x_out, y_out, -half_w), (x_out, y_out, half_w), (x_in, rise, half_w),
+        (x_in, rise - thick, -half_w), (x_out, y_out - thick, -half_w),
+        (x_out, y_out - thick, half_w), (x_in, rise - thick, half_w),
     ]
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata([place(v) for v in verts], [], [
@@ -304,13 +304,13 @@ def bridge():
     for sx in (-1, 1):
         # A true wedge: the top face runs from the deck edge down to the bank,
         # so the visible slope and the collider slope are the same plane.
-        wedge("Ramp%+d" % sx, sx * 4.05, sx * 6.45, -0.14, HALF_WIDTH - 0.05,
-              0.30, stone)
+        wedge("Ramp%+d" % sx, sx * 4.05, sx * 6.45, -0.395, HALF_WIDTH - 0.05,
+              0.30, stone, rise=0.075)
         box("RampLip%+d" % sx, (0.16, 0.14, 3.20),
             (sx * 6.48, -0.47, 0), stone_dark, bev=0.015)
         box("RampCurb%+d" % sx, (2.45, 0.16, 0.22),
-            (sx * 5.28, -0.06, HALF_WIDTH - 0.12), stone_dark,
-            rot=(0, sx * math.atan2(0.42, 2.40), 0))
+            (sx * 5.28, -0.11, HALF_WIDTH - 0.12), stone_dark,
+            rot=(0, sx * math.atan2(0.47, 2.40), 0))
 
     joined = join_all("MeadowPondBridge")
     print("TRIANGLES", sum(len(p.vertices) - 2 for p in joined.data.polygons))
