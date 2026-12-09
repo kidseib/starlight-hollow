@@ -13,15 +13,16 @@ table is `docs/qa/134-world-objects.md`.
 |---|---|---|---|
 | floating (gap > 0.06 m) | 31 | 0 | 14 bobbing `FunPickup`, 2 flying `honey_sculpt`, 2 Honey wings, 1 chest-height `LooseStone` pickup, 12 sub-parts of composite props |
 | sunk (gap < -0.06 m) | 9 | 4: `LedgeShelf` -0.18, `falls-paddle-three` -0.54, `island-arch` -0.32, `MeadowAnswer` -0.70 | 2 `Friend0` (creature mesh dips), 2 ground/arch duplicates, 1 terrain patch |
-| walk-through (no collider) | 10 | 7: `Hourglass` ×4 zones, `BreakPot` ×3 | 2 creatures (`guardian`, `mossy`), 1 sub-part |
+| walk-through (no collider) | 10 | 3: `BreakPot` ×3 | 4 `Hourglass` (a zap object: `island_hours` requires the capsule to sweep through it), 2 creatures (`guardian`, `mossy`), 1 sub-part |
 
 ## Fixed
 
-- **`Hourglass`** (the sun-clock stand, 4.6 m wide): the child walked through it.
-  It now has a `StaticBody3D` with a cylinder 0.95 m radius × 2.2 m at its base,
-  sized to the stone foot and the posts, not the wide arms above head height.
 - **`BreakPot`** (0.56 × 0.75 m): the child walked through it. It now has a
   0.5 × 0.6 × 0.5 m body, removed with the pot when it breaks.
+
+The `Hourglass` stand stays walk-through on purpose: `island_hours` checks that
+the explorer capsule sweeps through it, because it is a zap object, not a wall.
+A first attempt gave it a body; that test failed, and the body came out again.
 
 Recorded, not fixed (each needs more than a few minutes): `LedgeShelf` sits
 0.18 m into the ground and its collider is 2.05 m wide against a 1.90 m stone

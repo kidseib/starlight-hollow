@@ -143,9 +143,14 @@ func _scenario() -> void:
 		if not foot.grow(0.30).encloses(rect):
 			outside_mesh += 1
 			print("COLLIDER %s reaches outside its mesh footprint: %s vs %s" % [stall.name, str(rect), str(foot)])
-		if rect.get_area() < foot.get_area() * 0.35:
+		# Compare in the stall's own frame: a rotated stall's world AABB grows
+		# while its collider does not, which read as "thin" after the stalls
+		# turned to face the path. The local areas are rotation-invariant.
+		var local_rect := _local_shape_rect(body, stall)
+		var local_foot := _local_footprint(stall)
+		if local_rect.get_area() < local_foot.get_area() * 0.35:
 			thin += 1
-			print("COLLIDER %s covers %.1f m2 of a %.1f m2 footprint" % [stall.name, rect.get_area(), foot.get_area()])
+			print("COLLIDER %s covers %.1f m2 of a %.1f m2 local footprint" % [stall.name, local_rect.get_area(), local_foot.get_area()])
 		for s in walked:
 			var d := _rect_distance(s, rect)
 			collider_clear = minf(collider_clear, d)
@@ -303,6 +308,35 @@ func _name_pixels(tag: String) -> void:
 						var mat := item.mesh.surface_get_material(s)
 						best_mat = "" if mat == null else String(mat.resource_name)
 		print("PIXEL %s %s -> %s [%s] %.2f m" % [tag, label, best_name, best_mat, best])
+
+
+## The collider's plan rect in the stall's own frame.
+func _local_shape_rect(body: StaticBody3D, stall: Node3D) -> Rect2:
+	var box := AABB()
+	var first := true
+	for node in body.find_children("*", "CollisionShape3D", true, false):
+		var shape := node as CollisionShape3D
+		var b: BoxShape3D = shape.shape as BoxShape3D
+		if b == null:
+			continue
+		var local := shape.transform * AABB(-b.size * 0.5, b.size)
+		box = local if first else box.merge(local)
+		first = false
+	return Rect2(Vector2(box.position.x, box.position.z), Vector2(box.size.x, box.size.z))
+
+
+## The mesh's plan rect in the stall's own frame.
+func _local_footprint(stall: Node3D) -> Rect2:
+	var box := AABB()
+	var first := true
+	for node in stall.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or item.mesh == null:
+			continue
+		var local: AABB = (stall.global_transform.affine_inverse() * item.global_transform) * item.get_aabb()
+		box = local if first else box.merge(local)
+		first = false
+	return Rect2(Vector2(box.position.x, box.position.z), Vector2(box.size.x, box.size.z))
 
 
 ## The plan view of every shape under a body, merged into one rect.
