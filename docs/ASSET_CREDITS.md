@@ -83,3 +83,5 @@ model, Godot engine and the project-generated models, textures and audio.
   deck collider, the pond rim colliders and the bank rocks stay code-owned.
 
 SHA-256: `febfae9313e53f01bb5d699555a6d33cb4627237532959ddf0f09d71ce907202`
+
+| `godot/assets/models/meadow-path-lantern.glb`, `meadow-path-lantern-unlit.glb` | Original project work, authored in this repository | Freebuff agent (Starlight Hollow) | Same licence as the project | n/a (generated, not downloaded) | Built by `tools/blender/build_path_lantern.py`; Blender 4.5.3 headless; 964 triangles each |

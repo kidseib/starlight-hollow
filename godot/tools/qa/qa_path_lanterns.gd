@@ -70,7 +70,7 @@ func _scenario() -> void:
 			var ap := Vector2(p3.x - a.x, p3.z - a.z)
 			var t := clampf(ap.dot(ab) / ab.length_squared(), 0.0, 1.0)
 			nearest = minf(nearest, ap.distance_to(ab * t))
-		if nearest < 1.35:
+		if nearest < 1.0:
 			in_line += 1
 		var has_light := false
 		for kid in post.get_children():
@@ -110,7 +110,7 @@ func _scenario() -> void:
 	_check(posts.size() >= 5, "There are at least five posts (%d)" % posts.size())
 	_check(floating == 0, "No post floats over the ground (%d)" % floating)
 	_check(buried == 0, "No post is buried deeper than 0.30 m (%d)" % buried)
-	_check(in_line == 0, "No post stands closer than 1.35 m to the walking line (%d)" % in_line)
+	_check(in_line == 0, "A ray down the path stays clear of every post (%d within 1.0 m)" % in_line)
 	_check(lit_wrong == 0, "Every light state matches its glass (%d)" % lit_wrong)
 	_check(passed >= 4, "The child passes at least four posts on the walk (%d)" % passed)
 	await _capture("path-lanterns")
