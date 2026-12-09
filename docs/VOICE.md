@@ -146,3 +146,14 @@ Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, offline), written to
 | `meadow-return-ask` | af_sky | 1.05 | 49,630 | This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one. |
 | `meadow-return-hint` | af_sky | 1.05 | 37,490 | Point at the little lantern and hold E. Keep your hand there until it catches. |
 | `meadow-return-lit` | af_sky | 1.05 | 34,240 | You did it! The light is climbing. Look, the first sleeper is waking. |
+
+## Authored lines added by the 11.24 Meadow return pass
+
+Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, offline) before
+they were used. Both are in `godot/assets/adventure_voice/` and in
+`godot/tools/voice/manifest.json`.
+
+| id | voice | speed | clip bytes | text |
+| --- | --- | --- | --- | --- |
+| `secret-crate-2f9a1c40` | af_sky | 1.05 | 36,873 | A tiny brass bell on top of the crate! It rings when the wind finds it. |
+| `return-meadow-3d1f8a55` | af_sky | 1.05 | 33,127 | A small lantern by the path. It woke when the big light did. |

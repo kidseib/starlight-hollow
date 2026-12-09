@@ -695,3 +695,39 @@ post does not simply light: a small flame lifts off the paper and travels the 80
 to the first sleeper, and the sleeper wakes where it lands. On the way in, the lantern
 breathes and a spark circles it, so there is something to walk toward before Honey
 says anything.
+
+## Build 11.24 — the Meadow answers when a child comes back
+
+The first zone now has a reason for a second visit. Two small things wait in
+Sunbeam Meadow:
+
+- **The crate bell.** A tiny brass bell sits on the market crate, in the path a
+  child already walks. Walk into it and Pip says "A tiny brass bell on top of
+  the crate! It rings when the wind finds it." It pays ten sparks, leaves the
+  world, and stays paid across a reload.
+- **The small lantern.** Once the Star Lantern is lit, a small lantern wakes
+  just off the worn path at `(-9.0, 11.0)`. It is dark before that, so the
+  place itself remembers. Walk to it and it swells and says "A small lantern by
+  the path. It woke when the big light did." No reward, no save key: the reason
+  to walk back is that the Meadow changed while you were away.
+
+Both were proved by walking with real input, not by placing the child:
+`qa_meadow_return.gd` pays the bell, reads its caption from the HUD label the
+child sees, wakes the lantern on the tick the flag flips, walks from the path
+to it in **0.4 s**, and reloads the same save to prove no second payout.
+**14 checks, 0 failures.**
+
+The Grove and Words versions were written and then withdrawn before this
+build: the zones live inside the island scene, so a walk from the Meadow
+through the arch was needed to prove them, and the turn ran out of time to run
+that walk. They are not in the tree. Shipping a secret no one has reached once
+more would repeat last pass's mistake.
+
+**What you'll notice in this build:** one small bell on the market crate, and —
+after the Star Lantern wakes — one small lit lantern beside the worn path that
+answers when you step up to it. Nothing else changes.
+
+Part A of the same pass names the windowed walker's limit instead of hiding
+it: trail points 37–39 at `(1.6, 0.4, -18.6)`, `(12.1, -0.4, -25.7)` and
+`(20.5, 0.1, -33.3)` are not reached in 60 s, and the pond-hedge bend between
+`(3.29, 0.05, 12.03)` and `(-5.45, -0.16, 4.65)` costs the 5.3 s gap.
