@@ -1,7 +1,8 @@
 class_name LedgeShelf
 extends Node3D
 
-## A stone shelf with one flat top 2.9 m over the ground and one reachable lip.
+## A stone shelf with one flat top 3.19 m over the ground (a 2.9 m block on a
+## 0.29 m base) and one reachable lip.
 ## The top is above a jump's feet height plus the floor snap, so the child
 ## cannot stand on it by jumping: they must run at the lip and pull up. The
 ## grab is the only way onto it; the sides are straight, so there is no ramp
@@ -13,6 +14,7 @@ const HANDS_SLOP := 0.95
 const CATCH_OUT_MAX := 1.45
 const CATCH_SIDE_MAX := 1.55
 const GRAB_OUT_MIN := 0.05
+const GRAB_OUT_MAX := 2.35
 const GRAB_SIDE_MAX := 2.35
 const QA_LOG := "STARLIGHT_QA_LEDGE_LOG"
 
@@ -98,7 +100,7 @@ func can_grab(feet: Vector3) -> bool:
 	if feet.y > top - 0.05 or feet.y < top - 1.60:
 		return false
 	var f := face_out(feet)
-	if f.x < GRAB_OUT_MIN or f.y > GRAB_SIDE_MAX:
+	if f.x < GRAB_OUT_MIN or f.x > GRAB_OUT_MAX or f.y > GRAB_SIDE_MAX:
 		return false
 	return absf(feet.y + HANDS - top) < HANDS_SLOP
 

@@ -78,6 +78,9 @@ func _scenario() -> void:
 	_check(peak < top - 0.4, "Without the verb the jump peaks under the top (%.2f < %.2f)" % [peak, top - 0.4])
 	_check(game.explorer.grab_state == 0, "Without the verb the lip is never caught")
 	_check(not game.progress.discoveries.has(STONE), "Without the verb the ledge stone is not paid")
+	# The far lip height at 3 m out is out of reach; the catch has an outward limit.
+	var far: Vector3 = Vector3(shelf.position.x, top - 1.0, shelf.position.z + 3.0)
+	_check(not shelf.can_grab(far), "A body 3 m out at lip height is not caught")
 
 	# Phase 2: the verb on. The identical jump, then the pull-up.
 	game.explorer.ledge_catch = true
@@ -120,6 +123,7 @@ func _scenario() -> void:
 	_check(absf(settled - top) < 0.35 and game.explorer.grab_state == 0, "The child stays on the top after the pull-up (%.2f vs %.2f)" % [settled, top])
 	_check(game.progress.discoveries.has(STONE), "The ledge stone pays once the child is up")
 	_check(caption.contains(CAPTION), "The ledge stone's caption reaches the HUD")
+	game.explorer.ledge_catch = true
 	await _turn_to(Vector3(4.2, top + 1.2, 34.0), 0.03)
 	await _pitch_to(Vector3(4.2, top - 2.0, 30.0))
 	await _frames(4)
