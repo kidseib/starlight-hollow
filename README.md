@@ -706,7 +706,8 @@ Sunbeam Meadow:
   the crate! It rings when the wind finds it." It pays ten sparks, leaves the
   world, and stays paid across a reload.
 - **The small lantern.** Once the Star Lantern is lit, a small lantern wakes
-  just off the worn path at `(-9.0, 11.0)`. It is dark before that, so the
+  a few steps off the worn path at `(-9.0, 11.0)` (about 7 m from the nearest
+trail point). It is dark before that, so the
   place itself remembers. Walk to it and it swells and says "A small lantern by
   the path. It woke when the big light did." No reward, no save key: the reason
   to walk back is that the Meadow changed while you were away.
@@ -714,7 +715,8 @@ Sunbeam Meadow:
 Both were proved by walking with real input, not by placing the child:
 `qa_meadow_return.gd` pays the bell, reads its caption from the HUD label the
 child sees, wakes the lantern on the tick the flag flips, walks from the path
-to it in **0.4 s**, and reloads the same save to prove no second payout.
+the last 2.5 m to it in **0.4 s** (a few seconds from the trail itself), and
+reloads the same save to prove no second payout.
 **14 checks, 0 failures.**
 
 The Grove and Words versions were written and then withdrawn before this

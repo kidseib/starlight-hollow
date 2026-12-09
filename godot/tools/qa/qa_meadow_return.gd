@@ -31,7 +31,7 @@ func _scenario() -> void:
 	print("MEADOW_RETURN bell_walk gone=%s me=%s dist=%.2f" % [str(went), str(me.round()), me.distance_to(BELL)])
 	_check(_found("meadow-crate-bell"), "Walking the market row pays the crate bell")
 	_check(not game.island.secrets.has("meadow-crate-bell"), "The bell leaves the world when paid")
-	var bell_heard := await _await_caption("brass bell", 2.5)
+	var bell_heard := await _await_caption("brass bell")
 	_check(bell_heard, "The bell's caption reaches the HUD")
 	await _capture("return-01-bell")
 
@@ -57,7 +57,7 @@ func _scenario() -> void:
 	_check(seconds < 20.0, "The lantern is under twenty seconds from the path (%.1f s)" % seconds)
 	await _seconds(0.2)
 	_check(lamp.is_reached(), "Walking to the lantern answers it")
-	var lamp_heard := await _await_caption("small lantern", 2.5)
+	var lamp_heard := await _await_caption("small lantern")
 	_check(lamp_heard, "The lantern's caption reaches the HUD")
 	await _capture("return-02-lamp")
 
@@ -98,7 +98,7 @@ func _watch() -> void:
 		await physics_frame
 
 
-func _await_caption(text: String, _limit: float) -> bool:
+func _await_caption(text: String) -> bool:
 	for seen in captions:
 		if seen.contains(text):
 			print("MEADOW_RETURN caption_seen=%s" % seen.left(70))

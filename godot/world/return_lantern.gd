@@ -61,17 +61,19 @@ func wake(is_lit: bool) -> void:
 	lit = is_lit
 	visible = lit
 	lamp.light_energy = 0.55 if lit else 0.0
-	print("RETURN_LANTERN %s lit=%s at=%s" % [name, str(lit), str(spot.round())])
+	if OS.is_debug_build():
+		print("RETURN_LANTERN %s lit=%s at=%s" % [name, str(lit), str(spot.round())])
 
 
 func tick(delta: float, child: Node3D) -> void:
 	if not is_instance_valid(child):
 		return
 	var gap := child.global_position.distance_to(spot)
-	probe_clock += delta
-	if gap < NEAR and probe_clock >= 0.5:
-		probe_clock = 0.0
-		print("RETURN_LANTERN_STATE exists=true lit=%s gate=%s dist=%.2f reached=%s" % [str(lit), str(gate), gap, str(reached)])
+	if OS.is_debug_build():
+		probe_clock += delta
+		if gap < NEAR and probe_clock >= 0.5:
+			probe_clock = 0.0
+			print("RETURN_LANTERN_STATE lit=%s gate=%s dist=%.2f reached=%s" % [str(lit), str(gate), gap, str(reached)])
 	if not lit:
 		return
 	clock += delta
@@ -88,7 +90,8 @@ func tick(delta: float, child: Node3D) -> void:
 		reached = true
 		flare = 1.0
 		spoke.emit(line)
-		print("RETURN_LANTERN %s reached at=%s" % [name, str(child.global_position.round())])
+		if OS.is_debug_build():
+			print("RETURN_LANTERN %s reached at=%s" % [name, str(child.global_position.round())])
 
 
 func is_lit() -> bool:

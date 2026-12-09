@@ -66,6 +66,19 @@ already travels to the Grove, and prove one zone at a time.
 
 ## What was not verified
 
-Chapter 1, chapter 2, the route probe, the suite, the build and the stamp were
-re-run on this code; their numbers are in the final report. No human has played
-the beat: a child's eye for "is the bell visible from the path" is still open.
+The suite passed (SUITE PASSED, 0 FAIL) and the Windows build was made on this
+code. **Chapter 1, chapter 2 and the route probe were NOT re-run**: the turn hit
+its wrap after the suite. Their numbers must be measured next pass.
+
+Two corrections, from the audit:
+
+- The **0.4 s** in the proof is the probe's clock from a hand-picked path point
+  2.5 m away, not from the trail. The lamp at `(-9.0, 11.0)` is about 7 m from
+  the nearest trail point (the bend at `(-4.35, 5.58)`), so a child walks a few
+  seconds to it, not 0.4. The 20 s promise still holds with room to spare.
+- The two stills do not show the bell or the lamp: the bell shot came after the
+  payout, and the lamp shot faces away from it. Visibility from the path is
+  unproven, and only a human can settle it.
+
+No human has played the beat: a child's eye for "is the bell visible from the
+path" is still open.
