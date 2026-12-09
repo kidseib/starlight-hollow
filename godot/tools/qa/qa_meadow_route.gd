@@ -5,10 +5,12 @@ extends "res://tools/qa/qa_base.gd"
 ## measures the other half, the walk out of the Meadow to Letterleaf Grove.
 ##
 ## Judged the way a child meets it: from eye height, on the ground. A sightline
-## from spawn, a sightline from every step of the drawn path, the worn discs in
-## the frame at spawn, the beacon's breathing measured over a second, stills at
-## spawn, mid-route and the crest, the crest's camera widening, and the walk
-## ending at the arch.
+## from spawn, a sightline from every step of the drawn path, the worn discs and
+## the first ember in the frame at spawn, the beacon's breathing measured over
+## three seconds, stills at spawn, mid-route, the crest and the finished run,
+## the crest's camera widening, the walk ending at the arch, and the run beat:
+## the discs wake from feet alone, one walk lights the whole line, the beacon
+## answers, the line dims on its own and a second walk wakes it again.
 ##
 ## The crest lens is armed only after chapter 1 is paid, so this run seeds that
 ## one flag before it walks: it measures the child the beat is for, not a first
@@ -60,6 +62,14 @@ func _scenario() -> void:
 	_check(_on_screen(beacon), "The Grove beacon is on screen from the spawn")
 	_check(float(seen) / float(path.size()) >= 0.8, "The beacon is visible from at least 80%% of the path (%d/%d)" % [seen, path.size()])
 	_check(discs >= 5, "The worn path is in the frame at spawn (%d of the first ten discs)" % discs)
+	# The run is findable without a prompt only if the dim embers read from far
+	# away: the first one has to be on screen from the spawn, above its disc.
+	_check(_on_screen(lure.ember_point(4)), "The run's embers are on screen from the spawn")
+	_check(int(lure.lit_total()) == 0, "The worn line starts dim")
+	print("ROUTE_RUN start lit=%d ember_screen=%s" % [int(lure.lit_total()), str(_on_screen(lure.ember_point(4)))])
+	# The route must be runnable in the state a child meets it: chapter 1's gate
+	# themes the lens, not the run. Say so rather than assume it.
+	_check(is_instance_valid(game.find_child("RouteEmbers", true, false)), "The run's ember train is built")
 
 	# The beacon breathes: sample the light for three seconds. A still can prove
 	# a light exists; only a sample proves it moves.
@@ -87,15 +97,21 @@ func _scenario() -> void:
 	walk_started = Time.get_ticks_msec()
 	print("ROUTE control waited=%.1f active=%s" % [waited, str(explorer.active)])
 
-	# Walk the drawn path in legs, aiming a few paces ahead the way a body
-	# follows a trail. A leg a tree interrupts is not an abort: the next leg
-	# re-aims past it.
-	await _walk_to(path[9], 3.5, 6.0)
-	# The middle of this walk passes under a thicket; stop at the first place on
-	# the path where the view is not a bush, or the still would show leaves.
-	# Mid-route, before the crest: the middle of this walk is under the thicket,
-	# so the still records that honestly instead of hunting for a view that is not
-	# there. Level gaze, because a child walks looking where they go.
+	# The run is feet only. Walk the line and the first discs must already be
+	# warm when the probe stops: no action, no prompt, no zap.
+	await _walk_to(path[4], 3.5, 8.0)
+	await _seconds(0.4)
+	print("ROUTE_RUN walked lit=%d" % int(lure.lit_total()))
+	_check(int(lure.lit_total()) >= 3, "Running over the discs wakes them without a press (%d lit)" % int(lure.lit_total()))
+	_check(int(lure.lit_total()) < path.size(), "A half-walk leaves the line half lit, not complete")
+	# During: look back down the line the child's own feet just woke.
+	await _turn_to(path[0], 0.06)
+	await _pitch_to(path[0] + Vector3.UP * 0.8)
+	await _seconds(0.3)
+	await _capture("meadow-route-02b-run")
+	await _turn_to(arch, 0.06)
+	# Mid-route, with the path already warm behind the child: the still shows the
+	# run in progress, at the level gaze a child walks with.
 	await _walk_to(path[6], 3.5, 6.0)
 	await _turn_to(arch, 0.06)
 	await _pitch_to(Vector3(arch.x, explorer.camera.global_position.y - 0.4, arch.z))
@@ -109,7 +125,11 @@ func _scenario() -> void:
 	# The crest is the open-view point chosen by the lure. The camera opening has
 	# to fire on the way up, before the arch, so the walk aims there first.
 	var crest: Vector3 = lure.crest_point()
-	await _walk_to(crest, 4.0, 10.0)
+	# The line bends around the pond, so the probe follows it instead of cutting
+	# across water the way a straight leg would.
+	for f in [0.45, 0.6, 0.75]:
+		await _walk_to(path[int(path.size() * f)], 4.0, 7.0)
+	await _walk_to(crest, 4.0, 8.0)
 	await _turn_to(arch, 0.06)
 	# Look at the beacon itself, so the orb the child is walking toward is in the
 	# frame rather than cropped above it.
@@ -132,12 +152,43 @@ func _scenario() -> void:
 	_check(open >= 0.5, "The crest frame is open, not a wall of leaves (%.0f%% of the frame reaches past 20 m)" % (open * 100.0))
 	await _capture("meadow-route-03-crest")
 
-	# The last stretch: the arch has to be the thing that ends the walk.
+	# The last stretch follows the discs, the way a child running the line does.
+	# The arch has to be the thing that ends the walk, and the last disc has to
+	# finish the run before the child gets there.
+	var last: int = path.size() - 4
+	for i in range(8, last, 2):
+		await _walk_to(path[i], 4.5, 6.0)
+	await _walk_to(path[last], 4.5, 6.0)
+	await _seconds(0.3)
+	var wake_energy := float(lure.last_wake_energy())
+	print("ROUTE_RUN finish lit=%d complete=%s runs=%d energy=%.2f" % [int(lure.lit_total()), str(lure.beat_complete()), int(lure.beat_runs()), wake_energy])
+	_check(bool(lure.beat_complete()), "One walk lights the whole worn line")
+	_check(wake_energy > 1.8, "The beacon answers the finished run (energy %.2f)" % wake_energy)
+	# After: the line behind the child is awake, and the beacon has answered.
+	await _turn_to(path[last - 5], 0.06)
+	await _pitch_to(path[last - 5] + Vector3.UP * 0.8)
+	await _seconds(0.2)
+	await _capture("meadow-route-04-wake")
 	await _walk_to(arch, 8.0, 12.0)
 	var total := (Time.get_ticks_msec() - walk_started) / 1000.0
 	print("ROUTE arrival=%s total=%.1f s" % [str(explorer.global_position.round()), total])
 	_check(explorer.global_position.distance_to(arch) < 11.0, "The walk ends at the grove arch a child would step through")
-	print("ROUTE_LEDGER spawn=%s mid=%s crest=%s fov=%.1f total=%.1f seen=%d/%d discs=%d pulse=%.2f" % [str(start.round()), str(mid_at.round()), str(crest_at.round()), crest_fov, total, seen, path.size(), discs, high - low])
+
+	# A second visit: step off the line, let it dim by itself, come back and wake
+	# it again. Standing on a disc would relight it the same frame, so the probe
+	# leaves the line the way a child wandering to the grass would.
+	var aside: Vector3 = path[int(path.size() * 0.7)] + Vector3(10.0, 0.0, 0.0)
+	await _walk_to(aside, 6.0, 12.0)
+	await _seconds(13.5)
+	print("ROUTE_RUN idle lit=%d ready=%s" % [int(lure.lit_total()), str(lure.beat_ready())])
+	_check(bool(lure.beat_ready()), "The line dims on its own after a run")
+	for f in [0.55, 0.7, 0.85]:
+		await _walk_to(path[int(path.size() * f)], 5.0, 8.0)
+	await _seconds(0.3)
+	print("ROUTE_RUN second lit=%d runs=%d" % [int(lure.lit_total()), int(lure.beat_runs())])
+	_check(int(lure.lit_total()) >= 3, "A second run wakes the line again (%d lit)" % int(lure.lit_total()))
+	_check(int(lure.beat_runs()) >= 1, "The finished run is counted for the probe, not saved")
+	print("ROUTE_LEDGER spawn=%s mid=%s crest=%s fov=%.1f total=%.1f seen=%d/%d discs=%d pulse=%.2f lit=%d runs=%d" % [str(start.round()), str(mid_at.round()), str(crest_at.round()), crest_fov, total, seen, path.size(), discs, high - low, int(lure.lit_total()), int(lure.beat_runs())])
 
 
 func _find_portal(destination: String) -> Node3D:
