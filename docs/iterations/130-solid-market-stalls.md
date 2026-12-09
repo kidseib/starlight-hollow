@@ -95,25 +95,33 @@ The blank counter front got vertical plank seams, a darker base skirt, two
 cross-braces, wear along the front edge, and goods on the top line: a clay bowl,
 a folded cloth and a crate leaning on the end. The common stall is now 1,481
 triangles, 116,308 bytes, 11 surfaces. The 4 m still from the child's camera was
-re-shot (`build/qa/135.stalls`). **It still reads as a flat tan panel**: the new
-seams and braces are on the counter front, but the frame at 4 m is filled by the
-large upper face, and I could not see them in the still. The face fix is in the
-model and does not yet show. That remains the open look issue.
+re-shot (`build/qa/135.stalls`), and a second still was taken at the probe's own
+counter stop point (`build/qa/136.stalls`, `stalls-counter.png`).
+**Neither shows a face.** The 4 m frame is filled by a large flat tan panel
+above the counter; the at-counter still, taken from 0.31 m while the camera
+looks down at the counter centre, is a flat orange countertop. The seams and
+braces are in the mesh but no still has shown them yet, so the face fix is **not
+proven** and remains the open look issue.
 
 ## The chapter 1 gate on this tree
 
 `qa_opening_loop` measures the child's **route time from spawn to the lit sky
-lantern** (bar < 86 s), not touches. On this tree it reads **83.7 s**, 13
-interactions, 9.3/min, 8 fun touches. The same gate at the lanterns stamp read
-**82.5 s**, 13, 9.1/min, 9 fun. The 8 failures it reports are the known chapter-2
-tail and the route max-step check, the same 8 recorded at the green stamp.
+lantern** (bar < 86 s), not touches. The repo record for the lanterns stamp
+(`docs/iterations/122-gates-harness.md`) reads **82.5 s, 14 interactions, fun 9,
+10.2/min**, 34 checks with 8 known failures; a red run the same day read 95.2 s,
+13 interactions, fun 8. On this tree it reads **83.7 s, 13 interactions, 9.3/min,
+fun 8**, with the same 8 known failures. The +1.2 s against the green stamp sits
+inside the 86 s bar.
 
 The Leafwhisk step passed twice on this tree with a wide margin: the child stood
 **1.43 m** from the nearest vine (plan 1.40 m) against a 5.8 m range, and all
-three vines cleared. One audit run failed that step. The failure did not repeat
-in two runs, the vines are 14 m from the market and no stall collider lies on the
-spawn-to-vine path, so the cause is the walk's stopping position, not the market.
-No threshold, range or check was changed.
+three vines cleared. One audit run failed that step. The failure did not repeat,
+and the failing run has no distance print (the diagnostic was added after it), so
+**the cause is unknown**. A bisect at `18af825` was attempted and could not run:
+the older tree cannot parse because `creature-anim-intro-44a7651a.ogg` is not
+committed. What is known: two passes at 1.43 m, one failure, the vines 14 m from
+the market, and no stall collider on the spawn-to-vine path. No threshold, range
+or check was changed.
 
 `first_sixty` measures something else: **touches on the opening pickup chain per
 minute** (31/min, bar 12). The two numbers are never interchangeable.

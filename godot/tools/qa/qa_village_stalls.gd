@@ -184,6 +184,9 @@ func _scenario() -> void:
 			"The child walks up to the counter and stops at its face (%.2f m)" % reach)
 		_check(not counter.has_point(Vector2(at.x, at.z)),
 			"The child does not pass through the counter")
+		# The face at the distance a child actually stands: the probe's own stop
+		# point, straight at the counter, not the 4 m corner shot.
+		await _capture("stalls-counter")
 
 	# Frame time while the market is in view, three samples of 90 frames.
 	var market := _cluster_centre(stalls)
