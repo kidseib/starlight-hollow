@@ -77,9 +77,10 @@ from the path they read as a shaded band and not as boards yet.
 
 **What you'll notice in this build:** you can walk up to a market counter and
 stop at it, and crates and sacks push back. The counter face itself still looks
-flat from four metres. Chapter 1's 86 s bar is met in 1 of 4 runs on this build
-(83.8 s); the others read 97.3, 97.2 and 96.7 s. This build is a candidate, not
-a certified release (see `godot/build/windows/11.31-market/BUILD.txt`).
+flat from four metres. Chapter 1's 86 s bar is met in five runs of five
+(83.6, 83.4, 83.5, 83.6, 83.5 s, 15 touches each); the bar is a recorded project
+bar, and the probe's own check allows twelve minutes. This build is a candidate,
+not a certified release (see `godot/build/windows/11.32-market/BUILD.txt`).
 
 ## Build 11.22 — the draw-attribution hunt is retired with numbers
 
@@ -124,6 +125,7 @@ a run pass.
 from shared props and uses less memory. The long wait before you can move is
 unchanged, and this build says so instead of hiding it.
 
+
 ## Build 11.22b — the wait before play is shorter, and now it is gated
 
 11.22 measured the cost nobody had measured: after the storybook cinematic the
@@ -147,6 +149,7 @@ the second launch.
 The probe now measures `warmup_ms` and `time_to_control_ms`, prints
 `PERF control`, and gates them at **13,000 ms** and **35,000 ms** ceilings, with
 the check folded into `performance_pass`.
+
 
 ## Build 11.22 — the lantern's payoff is fixed; the golden-bud frame is still red
 
@@ -684,6 +687,7 @@ published and verifies the hashes.
 Three.js (MIT) and Fredoka (SIL Open Font License) are used under their
 licenses; their texts ship with the Windows app.
 
+
 ## Build 11.22 (later same day) — the wait is the shader cache; the Meadow gets a second ask
 
 Cold/warm matrix on the packaged EXE: **cold 10,426 and 11,589 ms with a
@@ -734,6 +738,7 @@ payoff in **84.5 s** with 13 interactions and 9.2/min, payoff frame
 17.2 ms (its probe's chapter-2 tail still fails where the recorded benchmark
 did, so the 86.5 s / 13 / 9.0 record stands beside this run), and chapter 2 is
 **32/0** cold and **8/0** on the second boot. **Automated evidence only.**
+
 
 ## Build 11.22 (chapter 2 measured) — a second ask, on the record
 

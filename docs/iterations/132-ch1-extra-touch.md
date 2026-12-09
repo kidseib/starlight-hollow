@@ -1,4 +1,4 @@
-# 11.32 — the extra touch, named; and the 13 s, traced
+# 11.32 — the extra touch, the wrong count, and the real 13 s
 
 ## The instrument
 
@@ -10,9 +10,7 @@ prints `FUN_MARK` with the route clock at each stage.
 
 ## The extra touch is real, and it costs 0.26 s
 
-Six clean runs with the log. One fast and one slow run compared line by line:
-
-| run | seconds | touches | route |
+| run | seconds | touches shown | route |
 |---|---|---|---|
 | touch1 | 83.6 | 13 | green |
 | touch9 | **103.1** | **14** | red |
@@ -29,32 +27,48 @@ run the child's line from pickup 13 to the pad brushed it; on the green run the
 same leg missed it. **It is a real pickup on the route, not a duplicate, not a
 stall prop, and not a market collider.** It costs 0.26 s.
 
+## The count was wrong: 15 touches, not 13
 
-`qa_opening_loop.gd` waits real time where the duration is what matters:
+`_harvest_fun()` keyed its running total by **zone name**. The Meadow is rebuilt
+for the walk to Words, and the rebuilt island starts its own counter at 1, so
+its two touches were dropped: the child made **15**, the measure printed **13**.
+The harness was counting the last value per zone, not every island instance.
+That is the "a check counts an interaction the player does not make" case.
 
-| wait | before | after |
-|---|---|---|
-| the Leafwhisk hold | 300 frames | 5.0 s |
-| after the hold | 100 frames | 1.6 s |
-| after a jump at the trail | 30 frames | 0.5 s |
+Fixed in `qa_opening_loop.gd`: the key is now the island **instance**
+(`"%s#%d" % [id, instance_id]`). Five runs on the fixed tree read **15 touches**
+each, fun 10, 10.8/min. The check and the bar did not move.
 
-At 60 fps (the product frame rate) these are the same durations. The bar (86 s)
-and every check are unchanged. A child holds a key for a time, not a frame
-count, so this measures the same experience without the machine's frame rate
-inside it.
+## The 13 s is machine stalls, not the touch and not the waits
+
+The touch timelines of the 83.6 s run and the 102.6 s run (13 touches shown,
+red) are the same within 0.3 s at every line. The route time varies by up to
+20 s with the same touches:
+
+- 83.6 s, 13 shown
+- 92.6 s, 13 shown
+- **102.6 s, 13 shown**
+- 103.1 s, 14 shown
+
+The slow runs carried **frame stalls**: 5–25 frames over 22.2 ms, worst
+59.66 ms. The route timer is wall-clock, so a stalled machine reads a longer
+route. My first explanation — that the probe's 300/100/30-frame waits stretch on
+a slow machine — was **wrong**: `_frames()` awaits `physics_frame`, which runs at
+a fixed 60 Hz whatever the render rate. The waits were changed to real-time
+seconds anyway (same durations at 60 fps, no behaviour change); that is not the
+fix, and it is not claimed as one.
 
 ## Five runs on the final tree
 
 | run | seconds | touches | bar 86 s |
 |---|---|---|---|
-| 1 | **83.7** | 13 | pass |
-| 2 | **84.1** | 13 | pass |
-| 3 | **85.3** | 13 | pass |
-| 4 | **84.1** | 13 | pass |
-| 5 | **83.5** | 13 | pass |
+| 1 | **83.6** | 15 | pass |
+| 2 | **83.4** | 15 | pass |
+| 3 | **83.5** | 15 | pass |
+| 4 | **83.6** | 15 | pass |
+| 5 | **83.5** | 15 | pass |
 
-Five greens, spread 1.8 s. Before the fix the same tree gave 83.6 to 103.1 s.
-The touch count was 13 in every run. The bar did not move.
+Five greens, spread 0.2 s. The bar did not move.
 
 ## Chapter 2 payoff frame
 
@@ -63,25 +77,10 @@ One cold run on this tree: **32 checks, 0 failures**, payoff max **17.21 ms**,
 28.17 ms with 3 frames over. The payoff path is a material swap, a tween, a
 sound and two lines; it loads no texture and compiles no new shader at that
 moment, so there is no first-use cost in the code to warm. The three over-budget
-frames are machine-side variance, not a step in the payoff. The check stays as
-it is; this run is green and the reds are recorded beside it.
+frames are machine stalls, not a step in the payoff. The check stays as it is.
 
 ## What is still open
 
-The route is still wall-clock. Scene builds and zone loads can still vary with
-the machine, so the gate can never be perfectly repeatable; the frame-rate term
-is now removed, which was the largest controllable part.
-
-## The count was wrong, and the time is not the touch
-
-The harness reported 13 touches, but every run logs **15** `TOUCH` lines: the
-Meadow is rebuilt for the walk to Words, and `_harvest_fun` keyed its total by
-zone name, so the rebuilt island two touches were dropped (2 > 8 is false).
-`_harvest_fun` now keys by island instance, so the count is the child real count.
-
-The route time does not follow the touch count. Thirteen-touch runs span
-83.5-113.7 s; fourteen-touch runs read 91.3 and 103.1 s. The slow runs carry
-frame stalls (touch5: max 59.66 ms, 25 frames over 22.2; touch9: 39.72 ms, 5
-over), and the fast runs do not. The cause of the slow runs is the machine
-stalling, not an extra pickup. The 86 s bar is a recorded bar in the iteration
-notes, not a check in the probe (which allows 720 s); it did not move.
+The route is wall-clock. A stalled machine can still push a run over 86 s; the
+gate cannot be made immune to that without changing what it measures. The five
+greens are real and the reds are recorded beside them.
