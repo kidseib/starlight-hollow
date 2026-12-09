@@ -115,6 +115,31 @@ def cone(name, radius1, radius2, depth, at, mat, vertices=10, rot=(0, 0, 0)):
     return assign(obj, mat)
 
 
+def wedge(name, x_in, x_out, y_out, half_w, thick, mat):
+    """A sloped slab from (x_in, 0) to (x_out, y_out), thick below the top."""
+    verts = [
+        (x_in, 0.0, -half_w), (x_out, y_out, -half_w), (x_out, y_out, half_w), (x_in, 0.0, half_w),
+        (x_in, -thick, -half_w), (x_out, y_out - thick, -half_w),
+        (x_out, y_out - thick, half_w), (x_in, -thick, half_w),
+    ]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([place(v) for v in verts], [], [
+        (0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1),
+        (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
+    mesh.validate()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.object.select_all(action="DESELECT")
+    return assign(obj, mat)
+
+
 def deck_height(x):
     return RISE * math.cos(max(-1.0, min(1.0, x / SPAN)) * math.pi * 0.5)
 
@@ -277,11 +302,15 @@ def bridge():
     # 9. Approach: a ramped abutment at both ends. The child cannot climb
     # vertical treads, so the bank rises to the deck on a shallow stone slab.
     for sx in (-1, 1):
-        ramp = box("Ramp%+d" % sx, (2.45, 0.18, 3.30),
-                   (sx * 5.30, -0.18, 0), stone, bev=0.02)
-        ramp.rotation_euler[1] = sx * math.atan2(0.42, 2.25)
-        box("RampLip%+d" % sx, (0.14, 0.16, 3.30),
-            (sx * 6.52, -0.38, 0), stone_dark, bev=0.015)
+        # A true wedge: the top face runs from the deck edge down to the bank,
+        # so the visible slope and the collider slope are the same plane.
+        wedge("Ramp%+d" % sx, sx * 4.05, sx * 6.45, -0.14, HALF_WIDTH - 0.05,
+              0.30, stone)
+        box("RampLip%+d" % sx, (0.16, 0.14, 3.20),
+            (sx * 6.48, -0.47, 0), stone_dark, bev=0.015)
+        box("RampCurb%+d" % sx, (2.45, 0.16, 0.22),
+            (sx * 5.28, -0.06, HALF_WIDTH - 0.12), stone_dark,
+            rot=(0, sx * math.atan2(0.42, 2.40), 0))
 
     joined = join_all("MeadowPondBridge")
     print("TRIANGLES", sum(len(p.vertices) - 2 for p in joined.data.polygons))
