@@ -58,6 +58,7 @@ func _ready() -> void:
 	_plant_trees()
 	_build_star_tree()
 	_build_pond_bridge()
+	_build_path_lanterns()
 	_build_welcome_gate()
 	_build_landmarks()
 	_build_village_dressing()
@@ -683,6 +684,49 @@ func _branch(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface:
 	node.look_at_from_position(node.position, to, Vector3.UP if absf(span.normalized().y) < 0.98 else Vector3.FORWARD)
 	node.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 
+
+
+
+## The path lanterns: wooden posts with iron lamps along the walk to the garden.
+## Two scenes (lit and unlit glass) so the count of lit posts can vary, one post
+## half buried, one leaning, all off the walking line.
+const PATH_LANTERN_LIT := preload("res://assets/models/meadow-path-lantern.glb")
+const PATH_LANTERN_UNLIT := preload("res://assets/models/meadow-path-lantern-unlit.glb")
+const PATH_LANTERNS := [
+	Vector2(-5.4, 14.9), Vector2(-7.4, 12.8), Vector2(-9.5, 11.0),
+	Vector2(-11.5, 9.1), Vector2(-14.9, 5.6), Vector2(-16.4, 4.0), Vector2(-17.8, 2.5),
+]
+
+
+func _build_path_lanterns() -> void:
+	for i in PATH_LANTERNS.size():
+		var point: Vector2 = PATH_LANTERNS[i]
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var lit := i % 3 == 1
+		var scene := PATH_LANTERN_LIT if lit else PATH_LANTERN_UNLIT
+		var post := scene.instantiate() as Node3D
+		post.name = "PathLantern%d" % i
+		var x := point.x + side * 1.9
+		var z := point.y + side * 0.6
+		var ground := height_at(x, z)
+		# One post half buried, one leaning: the child notices without a prompt.
+		var sink := 0.28 if i == 4 else 0.0
+		post.position = Vector3(x, ground - sink, z)
+		post.rotation.y = atan2(-(point.x - x), -(point.y - z))
+		if i == 2:
+			post.rotation.z = 0.16
+		var stretch: float = [1.03, 0.96, 1.0, 1.06, 0.93, 1.0, 0.98][i]
+		post.scale = Vector3.ONE * stretch
+		post.add_to_group("path_lantern")
+		post.set_meta("lit", lit)
+		add_child(post)
+		if lit:
+			var lamp := OmniLight3D.new()
+			lamp.light_color = Color("#ffcf8a")
+			lamp.light_energy = 0.42
+			lamp.omni_range = 3.4
+			lamp.position = Vector3(0.0, 1.95 * stretch, 0.36 * stretch)
+			post.add_child(lamp)
 
 func _build_pond_bridge() -> void:
 	var bridge := POND_BRIDGE.instantiate() as Node3D
