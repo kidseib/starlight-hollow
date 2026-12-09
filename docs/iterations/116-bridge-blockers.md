@@ -49,3 +49,19 @@ one-off so far, with two more runs needed before calling it settled.
 
 **Landmarks stay 6/10.** No upgrade: the bridge does not read at 8 m (tree trunk)
 and a child still cannot walk onto it (stop at 5.8 m, cause unexplained).
+
+## Audit fixes after the stamp (code after 9ad882c, NOT in the stamp)
+
+- The deck collider was built in world space and then the body was rotated, so
+  the yaw swung the shape round the world origin: the bridge had **no deck
+  collider under it**. The body now carries the transform and the shape sits at
+  local zero.
+- The 28 pond rim colliders formed an invisible post wall across both
+  approaches. The rim skip now works in the bridge's own frame (|along| < 6.5 m,
+  across < 3.0 m).
+- After both fixes the walk probe moves: the child walks from 5.8 m to **4.4 m**
+  and stops in the basin at **y = -1.76** (water is -1.72). No fall-through, no
+  parapet clip, camera jump 0.02 m. Still 0 frames on the deck.
+- What is left is the approach the request asked for: stone ramps from bank
+  height to deck at both ends. Without them the child walks into the water at
+  the foot, which is exactly what these numbers now show.

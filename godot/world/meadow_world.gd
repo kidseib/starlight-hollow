@@ -704,7 +704,10 @@ func _build_pond_bridge() -> void:
 	# sits at the deck ends so the crown is a small step, not a float.
 	deck_box.size = Vector3(8.2, 0.18, 3.36)
 	deck_shape.shape = deck_box
-	deck_shape.position = Vector3(-13.0, WATER_LEVEL + 0.28, 7.5)
+	# The body carries the transform and the shape sits at local zero: rotating
+	# the body must not swing a world-space shape offset round the origin.
+	deck_shape.position = Vector3.ZERO
+	deck.position = Vector3(-13.0, WATER_LEVEL + 0.28, 7.5)
 	deck.rotation.y = atan2(5.0, -4.0)
 	deck.add_child(deck_shape)
 	add_child(deck)
@@ -723,7 +726,12 @@ func _build_pond_bridge() -> void:
 	for i in 28:
 		var angle := TAU * i / 28.0
 		var at := Vector3(-16.0 + cos(angle) * 7.4, WATER_LEVEL + 0.45, 8.0 + sin(angle) * 5.9)
-		if at.x < -13.8 and absf(at.z - 8.0) < 2.6:
+		# Keep the rim clear along the bridge corridor in the bridge's own frame:
+		# the invisible rim posts were a wall across both approaches.
+		var rel := Vector2(at.x + 13.0, at.z - 7.5)
+		var along := rel.dot(Vector2(0.625, 0.781))
+		var across := absf(rel.x * 0.781 - rel.y * 0.625)
+		if absf(along) < 6.5 and across < 3.0:
 			continue
 		var rim := StaticBody3D.new()
 		rim.name = "PondRim%d" % i
