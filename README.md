@@ -51,6 +51,23 @@ voice (recorded, not text-to-speech), then new activity types, then art.
 | **Pebblecount Cove** | Pictured quantities and small number puzzles |
 | **Lantern Hollow** | The final chapter: a moonpetal pond, a lantern walk, four physical lessons, three staged puzzles, four hidden prizes and a moonword gate |
 
+## Build 11.32 — chapter 1's flake is fixed, and the count is honest
+
+The chapter 1 route now meets its 86 s bar in five runs out of five: **83.6,
+83.4, 83.5, 83.6 and 83.5 s**, each with **15 interactions**. The old count of
+13 was the harness: the rebuilt Meadow starts its own counter, and the total
+keyed by zone name dropped its two touches. The count is now the child's real
+count.
+
+The slow runs that read 91–114 s on the same code carried frame stalls (5–25
+frames over 22.2 ms); they were not an extra pickup. The chapter 2 payoff check
+is green on this tree: 32/0, worst frame 17.21 ms, none over budget.
+
+**What you'll notice in this build:** nothing new to see. The market still
+stands solid, and its counter face still looks flat from four metres. This
+build is a candidate, not a certified release (see
+`godot/build/windows/11.32-market/BUILD.txt`).
+
 ## Build 11.31 — Momo's market stands up
 
 The market in Sunbeam Meadow now has four solid stalls in the clearing south-east
