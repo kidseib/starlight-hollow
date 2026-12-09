@@ -66,9 +66,11 @@ var vista_hold := 0.0
 var vista_rate := 5.0
 var camera_lead_yaw := 0.0
 var wall_cooldown := 0.0
+var grab_grace := 0.0
 var grab_state := 0
 var grab_t := 0.0
 var grab_from := Vector3.ZERO
+var grab_rise := 0.0
 var grab_shelf: Node3D = null
 var last_jump_usec := 0
 var grab_latency_ms := -1.0
@@ -260,12 +262,15 @@ func _handle_touch(event: InputEvent) -> void:
 			_look(event.relative * 0.005)
 
 
-func _begin_grab(shelf: Node3D) -> void:
+func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
 	grab_shelf = shelf
 	grab_state = 1
 	grab_t = 0.0
+	grab_rise = rise
+	grab_from = global_position
 	velocity = Vector3.ZERO
-	global_position = shelf.hang_point()
+	if rise <= 0.0:
+		global_position = shelf.hang_point()
 	var f: Vector3 = shelf.face
 	rotation.y = atan2(-f.x, -f.z)
 	grab_latency_ms = (Time.get_ticks_usec() - last_jump_usec) / 1000.0 if last_jump_usec > 0 else -1.0
@@ -276,7 +281,11 @@ func _begin_grab(shelf: Node3D) -> void:
 func _grab(delta: float) -> void:
 	grab_t += delta
 	if grab_state == 1:
-		if grab_t >= 0.14:
+		var hang: Vector3 = grab_shelf.hang_point()
+		var span := grab_rise if grab_rise > 0.0 else 0.10
+		var catch := clampf(grab_t / span, 0.0, 1.0)
+		global_position = grab_from.lerp(hang, catch * catch * (3.0 - 2.0 * catch))
+		if catch >= 1.0 and grab_t >= span + 0.08:
 			grab_state = 2
 			grab_t = 0.0
 			grab_from = global_position
@@ -287,6 +296,8 @@ func _grab(delta: float) -> void:
 		grab_state = 0
 		velocity = Vector3.ZERO
 		grab_shelf = null
+		grab_grace = 0.15
+		jump_buffer = 0.0
 		landing_dip = -0.03
 		fun_feedback(0.5, "land")
 		pulled_up.emit()
@@ -343,8 +354,18 @@ func _physics_process(delta: float) -> void:
 		else:
 			var apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
 			velocity.y -= GRAVITY * apex * delta
-	if jump_buffer > 0.0 and (grounded or coyote > 0.0):
+	grab_grace = maxf(grab_grace - delta, 0.0)
+	if jump_buffer > 0.0 and grab_grace <= 0.0 and (grounded or coyote > 0.0):
 		last_jump_usec = Time.get_ticks_usec()
+		# Pressing jump at a stone lip is a catch on that press, not a jump that
+		# happens to pass the lip later. The rise into the hang is part of the
+		# catch, so the answer to the child is the same frame.
+		if grab_state == 0 and OS.get_environment("STARLIGHT_QA_NO_LEDGE") != "1":
+			for shelf in get_tree().get_nodes_in_group("ledge_shelves"):
+				if shelf.can_reach(global_position):
+					_begin_grab(shelf, 0.24)
+					jump_buffer = 0.0
+					return
 		velocity.y = JUMP_SPEED
 		jump_buffer = 0.0
 		coyote = 0.0

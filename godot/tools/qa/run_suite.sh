@@ -20,6 +20,7 @@ TESTS=(
   "movement_feel||tests/movement_feel_smoke.gd"
   "first_sixty||tests/first_sixty_smoke.gd"
   "collision||tests/collision_smoke.gd"
+  "ledge_grip||tools/qa/qa_ledge_beat.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
   "zone_lift||tests/zone_lift_smoke.gd"

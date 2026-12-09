@@ -88,6 +88,17 @@ func can_grab(feet: Vector3) -> bool:
 	return absf(hands - top) < 0.95
 
 
+## At the press: the child stands at the wall, close enough to put both hands
+## up on the lip as the jump starts. Narrow on purpose: the far catch stays the
+## airborne one.
+func can_reach(feet: Vector3) -> bool:
+	if feet.y > top - 1.55 or feet.y < position.y - 0.2:
+		return false
+	var flat := Vector2(feet.x - position.x, feet.z - position.z)
+	var out := flat.dot(Vector2(face.x, face.z))
+	return out > 0.05 and out < 1.45 and flat.length() < 1.55
+
+
 func hang_point() -> Vector3:
 	return Vector3(position.x, top - 1.32, position.z + 1.35)
 

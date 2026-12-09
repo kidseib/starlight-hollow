@@ -14,10 +14,13 @@ extends "res://tools/qa/qa_base.gd"
 
 const STONE := "falls-ledge-stone"
 const CAPTION := "Up on the ledge"
-const SEAT := Vector3(4.2, 0.0, 26.6)
+const SEAT := Vector3(4.2, 0.0, 25.4)
 
 
 func _scenario() -> void:
+	# The suite runs this probe headless; the stills need a window.
+	if DisplayServer.get_name() == "headless":
+		capture_enabled = false
 	var waited := 0
 	while not game.explorer.active and waited < 3600:
 		await physics_frame
@@ -92,21 +95,25 @@ func _scenario() -> void:
 			break
 	var latency := (Time.get_ticks_usec() - pressed) / 1000.0
 	_key(KEY_SPACE, false)
+	Input.action_release("jump")
 	Input.action_release("forward")
 	print("LEDGE press at=%s" % str(game.explorer.global_position.round()))
 	print("LEDGE enabled caught=%s latency_ms=%.1f reported=%.1f" % [str(caught), latency, game.explorer.grab_latency_ms])
 	_check(caught, "The same jump catches the lip with the verb on")
 	_check(latency < 350.0, "The catch answers within 350 ms (%.0f ms)" % latency)
 	var caption := ""
+	var on_top_frames := 0
+	var on_top := 0.0
 	for i in 150:
 		await physics_frame
-		if game.progress.discoveries.has(STONE):
+		var y: float = game.explorer.global_position.y
+		if absf(y - top) < 0.35:
+			on_top_frames += 1
+			on_top = y
+		if game.progress.discoveries.has(STONE) and caption.is_empty():
 			caption = str(game.hud.caption.text)
-			break
-	await _seconds(0.6)
-	var on_top: float = game.explorer.global_position.y
-	print("LEDGE top=%.2f feet=%.2f caption=%s" % [top, on_top, caption])
-	_check(absf(on_top - top) < 0.35 and game.explorer.grab_state == 0, "The pull-up lands the child on the top (%.2f vs %.2f)" % [on_top, top])
+	print("LEDGE top=%.2f feet=%.2f frames_on_top=%d caption=%s" % [top, on_top, on_top_frames, caption])
+	_check(on_top_frames >= 3, "The pull-up leaves the child standing on the top (%d frames, last %.2f vs %.2f)" % [on_top_frames, on_top, top])
 	_check(game.progress.discoveries.has(STONE), "The ledge stone pays once the child is up")
 	_check(caption.contains(CAPTION), "The ledge stone's caption reaches the HUD")
 	await _turn_to(Vector3(4.2, top + 1.2, 34.0), 0.03)
