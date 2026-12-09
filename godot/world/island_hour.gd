@@ -207,6 +207,19 @@ func _build_stand(at: Vector3) -> void:
 	Scenery.column(stand, 0.12, 0.34, Vector3(0, 1.20, 0), glass, 10)
 	var top_sand := Scenery.orb(stand, 0.30, Vector3(0, 1.47, 0), sand)
 	top_sand.scale = Vector3(1.0, 0.55, 1.0)
+	# The stand is a solid object: before this the child walked through it. The
+	# body is a cylinder at the base, sized to the stone foot and the posts, not
+	# to the wide arms above head height.
+	var body := StaticBody3D.new()
+	body.name = "HourglassBody"
+	var shape := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 0.95
+	cyl.height = 2.2
+	shape.shape = cyl
+	shape.position = Vector3(0, 1.1, 0)
+	body.add_child(shape)
+	stand.add_child(body)
 	var bottom_sand := Scenery.orb(stand, 0.32, Vector3(0, 0.96, 0), sand)
 	bottom_sand.scale = Vector3(1.10, 0.42, 1.10)
 	Scenery.column(stand, 0.035, 0.48, Vector3(0, 1.23, 0), sand, 8)

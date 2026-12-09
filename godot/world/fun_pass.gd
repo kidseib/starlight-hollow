@@ -292,7 +292,18 @@ func _build_pots() -> void:
 		node.add_child(target)
 		target.position.y = 0.42
 		target.zapped.connect(_break_pot.bind(pots.size()))
-		pots.append({"node": node, "broken": false, "target": target})
+		# A pot is solid until it breaks: the child stops at its rim instead of
+		# walking through it. The body is removed with the pot in _break_pot.
+		var body := StaticBody3D.new()
+		body.name = "PotBody"
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(0.5, 0.6, 0.5)
+		shape.shape = box
+		shape.position = Vector3(0, 0.3, 0)
+		body.add_child(shape)
+		node.add_child(body)
+		pots.append({"node": node, "broken": false, "target": target, "body": body})
 	pot_count = pots.size()
 
 
@@ -434,6 +445,8 @@ func _break_pot(index: int) -> void:
 	tween.chain().tween_callback(node.hide)
 	if is_instance_valid(pot.target):
 		pot.target.set_deferred("collision_layer", 0)
+	if is_instance_valid(pot.get("body")):
+		pot["body"].set_deferred("collision_layer", 0)
 	if is_instance_valid(player):
 		player.fun_feedback(0.40, "hit")
 	feedback_count += 1

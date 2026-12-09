@@ -33,9 +33,9 @@ const PROP_SCENES := {
 ## awning colour, applied to the model's "Cloth" surface at build time. special:
 ## the one a child should notice. lit: hangs a lamp and a light.
 const STALLS := [
-	{"at": Vector2(3.90, 3.80), "yaw": -1.55, "scale": 1.04, "cloth": Color("#a8322a"), "special": false, "lit": false},
-	{"at": Vector2(3.90, 6.20), "yaw": -1.50, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
-	{"at": Vector2(6.60, 0.20), "yaw": -1.58, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
+	{"at": Vector2(3.90, 3.80), "yaw": -0.47, "scale": 1.04, "cloth": Color("#a8322a"), "special": false, "lit": false},
+	{"at": Vector2(3.90, 6.20), "yaw": -0.50, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
+	{"at": Vector2(6.60, 0.20), "yaw": -0.60, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
 	{"at": Vector2(6.20, 17.40), "yaw": -1.55, "scale": 1.02, "cloth": Color("#1f6f6a"), "special": false, "lit": false},
 ]
 

@@ -138,6 +138,10 @@ var last_route_position := Vector3.INF
 var max_horizontal_step := 0.0
 var teleport_frames := 0
 var forced_control_frames := 0
+## Simulation seconds since the route started: the sum of physics deltas, so a
+## stalled machine shows up as a gap between this and the wall clock. Printed
+## beside the wall number; the bar and the check still read the wall clock.
+var sim_seconds := 0.0
 
 
 func _physics_process(_delta: float) -> bool:
@@ -146,6 +150,7 @@ func _physics_process(_delta: float) -> bool:
 	# a frame where the explorer is inactive after play has begun.
 	if not route_live or not is_instance_valid(game) or not is_instance_valid(explorer) or not is_instance_valid(game.island):
 		return false
+	sim_seconds += _delta
 	var position := explorer.global_position
 	if game.island.id != route_island:
 		route_island = game.island.id
@@ -380,6 +385,7 @@ func _scenario() -> void:
 		_check(false, "Arriving with the wick lights the sky lantern without a button")
 		return
 	payoff_seconds = (Time.get_ticks_msec() - route_start) / 1000.0
+	print("OPENING_LOOP_SIM seconds=%.1f wall=%.1f gap=%.1f" % [sim_seconds, payoff_seconds, payoff_seconds - sim_seconds])
 	_harvest_fun()
 	# This first frame is the payoff beat itself, looking up at the lit lantern
 	# before another ambient quip can replace Honey's closing line.
