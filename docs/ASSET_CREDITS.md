@@ -20,12 +20,34 @@ commit; upstream changes are not pulled automatically.
 | `godot-optimization` | `jame581/GodotPrompter` | GodotPrompter Contributors | MIT | `b24a33b742887c8001e9f7e35ce7db7c3f65a957` | <https://github.com/jame581/GodotPrompter> |
 | `level-design` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
 | `onboarding-and-teaching` | `rondorkerin/gamestack` | Arcos Labs | MIT | `0419358df31455e63820bdd89f3c5b446665f604` | <https://github.com/rondorkerin/gamestack> |
+| `game-feel` | `gamedev-skills/awesome-gamedev-agent-skills` | Abhishek Barali and the awesome-gamedev-agent-skills contributors | Apache-2.0 | `38c4a0267b7fc7e454a53186992ba30d209f04ac` | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `juice-principles` | `m4bwav/game-juice` | Mark Rogers | MIT | `e04b99fd97783dcfd628d387a7e8161d5ff09cfa` | <https://github.com/m4bwav/game-juice> |
+| `juice-scan` | `m4bwav/game-juice` | Mark Rogers | MIT | `e04b99fd97783dcfd628d387a7e8161d5ff09cfa` | <https://github.com/m4bwav/game-juice> |
+| `juice-apply` | `m4bwav/game-juice` | Mark Rogers | MIT | `e04b99fd97783dcfd628d387a7e8161d5ff09cfa` | <https://github.com/m4bwav/game-juice> |
+| `art-craft` | `twglhk/gamedev-agent-skills` | John Shin | MIT | `1a6de03b29c204bb4244d023800b48285cc8394d` | <https://github.com/twglhk/gamedev-agent-skills> |
+| `blender-anim` | `twglhk/gamedev-agent-skills` | John Shin | MIT | `1a6de03b29c204bb4244d023800b48285cc8394d` | <https://github.com/twglhk/gamedev-agent-skills> |
+| `ui-craft` | `twglhk/gamedev-agent-skills` | John Shin | MIT | `1a6de03b29c204bb4244d023800b48285cc8394d` | <https://github.com/twglhk/gamedev-agent-skills> |
+| `fx-craft` | `twglhk/gamedev-agent-skills` | John Shin | MIT | `1a6de03b29c204bb4244d023800b48285cc8394d` | <https://github.com/twglhk/gamedev-agent-skills> |
+| `gamedev-game-testing` | `sekaikx/ForgeSkills` | sekaikx and the ForgeSkills contributors | Apache-2.0 | `cefbba0720b58b110a2e8ab36e71e46246ea1e29` | <https://github.com/sekaikx/ForgeSkills> |
+| `game-qa` | `fagemx/gstack-game` | fagemx | MIT | `7259ab9782fa9c17e45c16f1fb8347823ddb4379` | <https://github.com/fagemx/gstack-game> |
 
 `level-design` and `onboarding-and-teaching` were installed on 9 December 2026
 under the same rule: the upstream files are copied byte for byte with no local
 edits, and the only added files are the licence texts. Apache-2.0 requires the
 upstream `NOTICE` to travel with the work, so `level-design/` holds both
 `LICENSE` and `NOTICE`.
+
+The second batch was installed on 9 December 2026 from the rows below it, with
+the same rule: upstream files copied byte for byte (all 71 files checked with
+`cmp`) and licence texts added as `LICENSE`. `game-feel` is Apache-2.0 and its
+repository ships a `NOTICE`, so `game-feel/NOTICE` travels with it.
+`gamedev-game-testing` is Apache-2.0, but `sekaikx/ForgeSkills` ships no NOTICE
+file, so none is carried and its `LICENSE` is the upstream Apache-2.0 text
+unmodified, including the `[yyyy] [name of copyright owner]` placeholder that
+upstream never filled in. `game-audio` and `playtesting`
+(`poorvith-mp/skills-gamedev`) and `game-accessibility`
+(`mane23-ai/game-dev-agent-skills`) were not installed: both repositories return
+404 on every endpoint, so no licence could be checked.
 
 Licence texts are copied verbatim into each installed skill directory as
 `LICENSE`. The source repositories' plugin/marketplace installers target a
