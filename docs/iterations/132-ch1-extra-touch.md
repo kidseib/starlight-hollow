@@ -29,25 +29,6 @@ run the child's line from pickup 13 to the pad brushed it; on the green run the
 same leg missed it. **It is a real pickup on the route, not a duplicate, not a
 stall prop, and not a market collider.** It costs 0.26 s.
 
-## The 13 s is not the touch
-
-The touch timelines of the 83.6 s run and the 102.6 s run (13 touches, red) are
-the same within 0.3 s at every line. So is the 103.1 s run except for that one
-extra pickup. The route time varies by up to 20 s with **the same 13 touches**:
-
-- 83.6 s, 13 touches (twice)
-- 92.6 s, 13 touches (earlier)
-- **102.6 s, 13 touches** (touch6)
-- 103.1 s, 14 touches (touch9)
-
-The whole run is slower, not the route: the same 34 checks take 191 s on the
-fast runs and 229 s on the slow ones. The probe's long waits were counted in
-**frames** (300 frames holding E, 100 frames after, 30 frames after a jump), so
-a machine that runs 20 per cent slower stretches those waits by 20 per cent —
-about 13 s over the route. That is the 13 s, and it is the harness, not the
-child and not the extra pickup.
-
-## The fix
 
 `qa_opening_loop.gd` waits real time where the duration is what matters:
 
@@ -90,3 +71,17 @@ it is; this run is green and the reds are recorded beside it.
 The route is still wall-clock. Scene builds and zone loads can still vary with
 the machine, so the gate can never be perfectly repeatable; the frame-rate term
 is now removed, which was the largest controllable part.
+
+## The count was wrong, and the time is not the touch
+
+The harness reported 13 touches, but every run logs **15** `TOUCH` lines: the
+Meadow is rebuilt for the walk to Words, and `_harvest_fun` keyed its total by
+zone name, so the rebuilt island two touches were dropped (2 > 8 is false).
+`_harvest_fun` now keys by island instance, so the count is the child real count.
+
+The route time does not follow the touch count. Thirteen-touch runs span
+83.5-113.7 s; fourteen-touch runs read 91.3 and 103.1 s. The slow runs carry
+frame stalls (touch5: max 59.66 ms, 25 frames over 22.2; touch9: 39.72 ms, 5
+over), and the fast runs do not. The cause of the slow runs is the machine
+stalling, not an extra pickup. The 86 s bar is a recorded bar in the iteration
+notes, not a check in the probe (which allows 720 s); it did not move.

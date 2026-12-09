@@ -680,7 +680,10 @@ func _harvest_fun() -> void:
 	if not is_instance_valid(game.island) or not is_instance_valid(game.island.fun_pass):
 		print("FUN_MARK route_t=%.1f no-pass" % route_t)
 		return
-	var zone: String = game.island.id
+	# Key by island instance, not zone name: a rebuilt island starts its own
+	# counter, and keying by name silently dropped its touches (15 real, 13
+	# counted on the 11.32 runs).
+	var zone: String = "%s#%d" % [game.island.id, game.island.get_instance_id()]
 	var current: int = game.island.fun_pass.interactions
 	var previous: int = int(fun_seen.get(zone, 0))
 	print("FUN_MARK route_t=%.1f zone=%s n=%d seen=%d total=%d" % [route_t, zone, current, previous, fun_total])

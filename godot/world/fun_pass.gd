@@ -365,9 +365,9 @@ func _note_touch(kind: String, node: Node3D) -> void:
 	var who := Vector3.ZERO
 	if is_instance_valid(player):
 		who = player.global_position
-	print("TOUCH seq=%d zone=%s kind=%s node=%s id=%s at=(%.2f,%.2f,%.2f) t=%.2f player=(%.2f,%.2f,%.2f)" % [
+	print("TOUCH seq=%d zone=%s kind=%s node=%s at=(%.2f,%.2f,%.2f) t=%.2f player=(%.2f,%.2f,%.2f)" % [
 		interactions, zone_id, kind, str(node.get_path()) if is_instance_valid(node) else "?",
-		str(node.get_meta("id", "")) if is_instance_valid(node) else "",
+		
 		at.x, at.y, at.z, _time, who.x, who.y, who.z,
 	])
 
