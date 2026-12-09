@@ -6,9 +6,9 @@ extends "res://tools/qa/qa_base.gd"
 ## AABB centre from the eye-to-crown segment, then every mesh taller than 2.5 m
 ## whose centre is within 5 m of the segment, nearest first.
 
-const BRIDGE := Vector3(-13.0, -1.36, 7.5)
+const BRIDGE := PondBridgeFrame.CENTRE
 const EYE := 1.45
-const ALONG := Vector2(0.625, 0.781)
+const ALONG := PondBridgeFrame.ALONG
 
 
 func _scenario() -> void:

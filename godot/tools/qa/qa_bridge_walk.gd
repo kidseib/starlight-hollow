@@ -11,7 +11,7 @@ extends "res://tools/qa/qa_base.gd"
 ## STARLIGHT_QA_BRIDGE_OLD=1 shoots the same cameras against the old plank deck
 ## and the unthinned bank, so the before/after pair shares its viewpoint.
 
-const BRIDGE := Vector3(-13.0, -1.36, 7.5)
+const BRIDGE := PondBridgeFrame.CENTRE
 const EYE := 1.45
 ## Path 4 samples, from the trail bend toward the water.
 const LINE := [

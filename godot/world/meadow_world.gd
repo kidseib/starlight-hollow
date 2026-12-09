@@ -689,8 +689,8 @@ func _build_pond_bridge() -> void:
 	bridge.name = "PondBridge"
 	# On the walking line: path 4 crosses the pond corner from (-11, 10) toward
 	# (-15, 5), so the bridge spans that crossing and a child walks over it.
-	bridge.position = Vector3(-13.0, WATER_LEVEL + 0.36, 7.5)
-	bridge.rotation.y = atan2(5.0, -4.0)
+	bridge.position = PondBridgeFrame.CENTRE
+	bridge.rotation.y = PondBridgeFrame.YAW
 	add_child(bridge)
 	# The deck collider is the same footprint the planks used, narrowed to the
 	# authored deck so a child is not stopped by air beside the parapet.
@@ -707,8 +707,8 @@ func _build_pond_bridge() -> void:
 	# The body carries the transform and the shape sits at local zero: rotating
 	# the body must not swing a world-space shape offset round the origin.
 	deck_shape.position = Vector3.ZERO
-	deck.position = Vector3(-13.0, WATER_LEVEL + 0.28, 7.5)
-	deck.rotation.y = atan2(5.0, -4.0)
+	deck.position = PondBridgeFrame.CENTRE + Vector3(0, -0.08, 0)
+	deck.rotation.y = PondBridgeFrame.YAW
 	deck.add_child(deck_shape)
 	# The child cannot climb vertical treads (CharacterBody3D has no step-up), so
 	# the approach is a ramped abutment a side: a slab from the bank up to the
@@ -739,9 +739,8 @@ func _build_pond_bridge() -> void:
 		var at := Vector3(-16.0 + cos(angle) * 7.4, WATER_LEVEL + 0.45, 8.0 + sin(angle) * 5.9)
 		# Keep the rim clear along the bridge corridor in the bridge's own frame:
 		# the invisible rim posts were a wall across both approaches.
-		var rel := Vector2(at.x + 13.0, at.z - 7.5)
-		var along := rel.dot(Vector2(0.625, 0.781))
-		var across := absf(rel.x * 0.781 - rel.y * 0.625)
+		var along := PondBridgeFrame.along_of(at)
+		var across := absf(PondBridgeFrame.across_of(at))
 		if absf(along) < 6.5 and across < 3.0:
 			continue
 		var rim := StaticBody3D.new()

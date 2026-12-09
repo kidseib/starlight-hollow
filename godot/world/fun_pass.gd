@@ -225,9 +225,8 @@ func _build_pickups() -> void:
 		# The pond bridge sits on this leg of path 4. One pickup sat at eye
 		# height in front of the deck and hid it, so that one crouches: same
 		# place on the route, same count, out of the sight line.
-		var rel := Vector2(point.x + 13.0, point.z - 7.5)
-		var along := rel.dot(Vector2(0.625, 0.781))
-		var across := rel.x * 0.781 - rel.y * 0.625
+		var along := PondBridgeFrame.along_of(point)
+		var across := PondBridgeFrame.across_of(point)
 		var crouches := along > 7.0 and along < 9.6 and absf(across) < 1.0
 		var elevated := pickups.size() % 5 == 2
 		point.y += 0.18 if elevated else 0.0

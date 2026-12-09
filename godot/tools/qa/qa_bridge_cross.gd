@@ -12,9 +12,9 @@ extends "res://tools/qa/qa_base.gd"
 ## and on the deck itself: average and worst. One-off spikes are reported, not
 ## hidden.
 
-const BRIDGE := Vector3(-13.0, -1.36, 7.5)
-const ALONG := Vector2(0.625, 0.781)
-const DECK_TOP := -1.36
+const BRIDGE := PondBridgeFrame.CENTRE
+const ALONG := PondBridgeFrame.ALONG
+const DECK_TOP := PondBridgeFrame.DECK_TOP
 
 
 func _scenario() -> void:

@@ -7,8 +7,8 @@ extends "res://tools/qa/qa_base.gd"
 ## his distance to the crown crosses a whole metre it captures the frame through
 ## his own camera, so every still is the first-person view he controls.
 
-const BRIDGE := Vector3(-13.0, -1.36, 7.5)
-const ALONG := Vector2(0.625, 0.781)
+const BRIDGE := PondBridgeFrame.CENTRE
+const ALONG := PondBridgeFrame.ALONG
 
 
 func _scenario() -> void:

@@ -8,9 +8,9 @@ extends "res://tools/qa/qa_base.gd"
 ## a smoke check that the line stays clear (every ray to the crown from 8 m and
 ## 4 m must reach the bridge itself).
 
-const BRIDGE := Vector3(-13.0, -1.36, 7.5)
+const BRIDGE := PondBridgeFrame.CENTRE
 const EYE := 1.45
-const ALONG := Vector2(0.625, 0.781)
+const ALONG := PondBridgeFrame.ALONG
 
 
 func _scenario() -> void:
