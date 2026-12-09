@@ -138,13 +138,13 @@ frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
 **11.24 dev stamp — the Falls ledge, catch on the press:**
-`builds/2026-12-09_0008_11.24-ledge2-dev/` (**197,532,640** bytes, SHA-256
-`ab2e2fff7528b5b4e82dadda06449c218959fc38cc4d32a1c689a4a7e98944c4`).
+`builds/2026-12-09_0050_11.24-ledge3-dev/` (**197,532,928** bytes, SHA-256
+`b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
-Probe **14/0** (walk in 3.4 s, catch **10.0 ms**, engine 0.0), suite
-**2,592 PASS / 0 FAIL** (49 scripts, `ledge_grip` included), chapter 1
+Probe **15/0** (walk in 3.4 s, catch **10.4 ms**, engine 0.0), suite
+**2,593 PASS / 0 FAIL** (49 scripts, `ledge_grip` included), chapter 1
 **85.2 s**, chapter 2 **32/0**, resume **8/0**, route **39/0**, returns walk
 **44/0**.
 ### What you'll notice in this build

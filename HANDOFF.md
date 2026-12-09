@@ -1,6 +1,15 @@
 # Starlight Hollow — agent handoff
 
 Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
+`godot-development` at `4ada09a`, stamped at
+`builds/2026-12-09_0050_11.24-ledge3-dev/` (197,532,928 B, SHA-256
+`b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`). Press
+jump at the 3.19 m shelf and the hands catch that frame (10.4 ms harness, 0 ms
+engine); the stone on top pays only from there. Suite 49 scripts, 2,593 PASS /
+0 FAIL on the stamp tree; ch1 85.2 s, ch2 32/0, resume 8/0, route 39/0,
+returns 44/0. Part B (one W-09 landmark) is not started; landmarks stay 6/10.
+
+Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
 `godot-development` at `e070220`: press jump at the 3.19 m shelf and the
 hands catch that frame (10.0 ms harness, 0 ms engine), then pull up; the
 stone on top pays only from there. `qa_ledge_beat.gd` is entry `ledge_grip`

@@ -75,7 +75,10 @@ answered 219 ms after the press. The catch now starts on the press itself:
 within 1.45 m of the face the child rises into a 0.24 s catch, hangs 0.08 s,
 then pulls up for 0.42 s. `qa_ledge_beat` measures **10.0 ms** from the press
 to the catch (the engine reports 0.0: the same frame), and the child stands on
-the 3.19 m top for 98 physics frames and is still there after 0.8 s. The far catch (0.45-2.35 m, hands at the
+the 3.19 m top for 98 physics frames and is still there after 0.8 s. The reach
+and the catch now share one face (`face_out`) and one set of constants; the
+catch keeps an outward bound of 2.35 m, and the probe checks that a body 3 m
+out at lip height is not caught. The far catch (0.45-2.35 m, hands at the
 lip) stays for running jumps. The verb-disabled run still peaks 2.09 m, never
 catches and never pays.
 
@@ -90,7 +93,7 @@ because the grab path returns before the input flag is cleared. When the pull
 ended, the flag re-armed the jump buffer and the child hopped off the top about
 12 frames later. The catch and the end of the pull now clear `pending_jump` as
 well as `jump_buffer`, and a 0.15 s grace covers the landing. The probe now
-checks both the frames on top and the settled feet after 0.8 s: 14 checks, 0
+checks both the frames on top and the settled feet after 0.8 s: 15 checks, 0
 failures, 98 frames on top, settled 3.21 m on a 3.19 m top.
 
 ## Not done in this pass
@@ -102,9 +105,9 @@ failures, 98 frames on top, settled 3.21 m on a 3.19 m top.
   chapter 2 32/0 (ask 11.9, hint 19.5, payoff 22.4, 10.7/min, 16.22 ms, 0 over
   of 196); resume 8/0 in 30 s; route 39/0 in 94 s; returns walk 44/0 in 186 s,
   reload `paid=3 discoveries=3`.
-- Stamp `builds/2026-12-09_2320_11.24-ledge-dev/` (197,531,680 B, SHA-256
-  `70ec7a7d9079825da511b31eba67f5667d968107b42f02c4ec54d0aeb07430fb`), code
-  `dd6e8bd`, five stills and seven logs. One independent audit ran; its
+- Stamp `builds/2026-12-09_0050_11.24-ledge3-dev/` (197,532,928 B, SHA-256
+  `b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`), code
+  `4ada09a`, five stills and seven logs. One independent audit ran; its
   findings were fixed: the HANDOFF/MISSION_STATE history was restored, the new
   clip is now in `preload.txt` (voice preload smoke passes), dead shelf fields
   and the stale probe header are gone, and the probe re-ran 13/0 after those
