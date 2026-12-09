@@ -186,6 +186,7 @@ func _scenario() -> void:
 			"The child does not pass through the counter")
 		# The face at the distance a child actually stands: the probe's own stop
 		# point, straight at the counter, not the 4 m corner shot.
+		_name_pixels("stalls-counter")
 		await _capture("stalls-counter")
 
 	# Frame time while the market is in view, three samples of 90 frames.
@@ -219,11 +220,19 @@ func _scenario() -> void:
 	# the square, so the fronts face the camera; the 8 m and 12 m shots look down
 	# the path from the north, the way a child approaches. Each prints its true
 	# distance to the square's centre.
+	# The 4 m shot is the child's real stand at a counter: 4 m straight out from
+	# the first ordinary stall's counter, looking square at its face. The 8 m and
+	# 12 m shots look down the path from the north, the way a child approaches.
+	var face_stall: Node3D = stall_by_index(stalls, 0)
+	var face_rect := _counter_rect(face_stall)
+	var face_out := face_stall.global_transform.basis * Vector3(0.0, 0.0, 1.0)
+	var face_at := Vector2(1.15, market.y + 2.0)
 	for pair in [[4.0, "stalls-4m"], [8.0, "stalls-8m"], [12.0, "stalls-12m"]]:
 		var d: float = pair[0]
-		var stand := Vector2(1.15, market.y + d - 0.2) if d > 5.0 else Vector2(1.15, market.y + 2.0)
-		await _stand_at(stand, market)
+		var stand := Vector2(1.15, market.y + d - 0.2) if d > 5.0 else face_at
+		await _stand_at(stand, face_rect.get_center() if d <= 5.0 else market)
 		print("STALLS still %s stand=%s distance=%.2f" % [pair[1], str(stand), stand.distance_to(market)])
+		_name_pixels(pair[1])
 		await _capture(pair[1])
 	var special: Vector2 = VillageStalls.STALLS[VillageStalls.special_index()]["at"]
 	await _stand_at(Vector2(special.x - 6.4, special.y + 0.2), special)
@@ -250,6 +259,54 @@ func _rect_distance(p: Vector2, rect: Rect2) -> float:
 	var dx := maxf(maxf(rect.position.x - p.x, 0.0), p.x - (rect.position.x + rect.size.x))
 	var dz := maxf(maxf(rect.position.y - p.y, 0.0), p.y - (rect.position.y + rect.size.y))
 	return sqrt(dx * dx + dz * dz)
+
+
+## Name what a player actually sees at five screen points. For each point, cast
+## the camera's own ray and intersect it with every mesh surface in the island,
+## in the surface's own space, so the answer is a material name, not a guess.
+## Prints: point, mesh path, surface material, distance.
+func _name_pixels(tag: String) -> void:
+	var camera: Camera3D = game.explorer.camera
+	var view := camera.get_viewport().get_visible_rect().size
+	var points := {
+		"centre": Vector2(0.5, 0.5),
+		"left": Vector2(0.25, 0.5),
+		"right": Vector2(0.75, 0.5),
+		"top": Vector2(0.5, 0.75),
+		"bottom": Vector2(0.5, 0.25),
+	}
+	for label: String in points:
+		var screen: Vector2 = points[label] * view
+		var from := camera.project_ray_origin(screen)
+		var dir := camera.project_ray_normal(screen)
+		var best := INF
+		var best_name := "sky"
+		var best_mat := ""
+		for node: Node in world.find_children("*", "MeshInstance3D", true, false):
+			var item := node as MeshInstance3D
+			if item.mesh == null or not item.is_visible_in_tree():
+				continue
+			var inv := item.global_transform.affine_inverse()
+			var local_from := inv * from
+			var local_dir := ((inv * (from + dir)) - local_from).normalized()
+			for s in item.mesh.get_surface_count():
+				var arrays := item.mesh.surface_get_arrays(s)
+				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+				if indices.is_empty():
+					continue
+				for i in range(0, indices.size(), 3):
+					var hit = Geometry3D.ray_intersects_triangle(local_from, local_dir,
+						verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]])
+					if hit == null:
+						continue
+					var d: float = from.distance_to(hit)
+					if d < best:
+						best = d
+						best_name = str(item.get_path())
+						var mat := item.mesh.surface_get_material(s)
+						best_mat = "" if mat == null else String(mat.resource_name)
+		print("PIXEL %s %s -> %s [%s] %.2f m" % [tag, label, best_name, best_mat, best])
 
 
 ## The plan view of every shape under a body, merged into one rect.
@@ -283,6 +340,12 @@ func _counter_rect(stall: Node3D) -> Rect2:
 		return Rect2(Vector2(world_box.position.x, world_box.position.z),
 			Vector2(world_box.size.x, world_box.size.z))
 	return Rect2()
+
+
+
+## A stall by its place in the group, with a safe fallback.
+func stall_by_index(stalls: Array, index: int) -> Node3D:
+	return stalls[mini(index, stalls.size() - 1)] as Node3D
 
 
 ## Centre of the three stalls that form the square (the special and two

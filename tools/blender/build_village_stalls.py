@@ -195,7 +195,7 @@ def build_stall():
     # Counter: plank top, a planked front panel and two braced legs.
     box("CounterTop", (2.36, 0.075, 0.78), (0, 0.94, 0.60), worn)
     for i in range(4):
-        box("CounterPlank%d" % i, (0.60, 0.46, 0.045), (-0.86 + i * 0.575, 0.70, 0.90), wood)
+        box("CounterPlank%d" % i, (0.60, 0.46, 0.045), (-0.86 + i * 0.575, 0.70, 0.90), p["clay"])
     box("CounterRail", (2.30, 0.06, 0.06), (0, 0.26, 0.92), dark)
     for sx in (-1, 1):
         box("CounterLeg%d" % sx, (0.07, 0.92, 0.07), (sx * 1.00, 0.45, 0.90), dark)
@@ -203,7 +203,7 @@ def build_stall():
     # skirt, two cross-braces and wear along the front edge. Cheap, same timber.
     box("CounterSkirt", (2.36, 0.16, 0.06), (0.0, 0.10, 1.03), dark)
     for i in range(5):
-        box("CounterSeam%d" % i, (0.035, 0.50, 0.035), (-1.04 + i * 0.52, 0.70, 1.035), dark)
+        box("CounterSeam%d" % i, (0.06, 0.52, 0.05), (-1.04 + i * 0.52, 0.70, 1.045), dark)
     for pair in ((1.0, 0.32), (-1.0, -0.32)):
         brace = box("CounterBrace%d" % pair[0], (2.02, 0.07, 0.03), (0.0, 0.70, 1.04), worn)
         brace.rotation_euler[2] = math.radians(pair[1] * 34.0)
