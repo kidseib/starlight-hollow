@@ -45,8 +45,10 @@ and sit in colours warmer or cooler than the timber.
   are behind it. The five rays name stall wood and the cloth under the counter.
   The goods' own rays stop at the same wall. So the goods do **not** read at
   8 m from that side. Frame named, left as it is.
-- `stalls-counter.png`: wood and cloth fill the frame; the goods are above the
-  centre ray and read by eye in the 4 m still, not by the five fixed points.
+- `stalls-counter.png`: the fruit orbs and the red hanging cloth fill the
+  frame; the goods read by eye at the counter too. The five fixed rays still
+  land on wood and cloth, because they sample the frame's centre and corners,
+  not the shapes.
 
 ## The cove shells
 
@@ -57,6 +59,10 @@ the sand.
 
 ## Not done
 
-No Meadow palette pass: I did not capture the Meadow opening view or the cove
-shell corner this turn, so I changed no colour or light. The look of the meadow
-is unchanged.
+No Meadow palette pass. I captured `meadow-spawn.png` (`art_meadow.gd`) but the
+frame came out black, so I have no opening view to judge and I changed no colour
+or light. The look of the meadow is unchanged. The cove shell corner was not
+captured either.
+
+The `cove_shell` prop the sweep reads at -0.45 is the treasure model shared by
+all treasure items; it is not one of the three named shells and is not lifted.

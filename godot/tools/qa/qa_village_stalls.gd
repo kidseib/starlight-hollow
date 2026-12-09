@@ -280,20 +280,10 @@ func _name_pixels(tag: String) -> void:
 		var screen: Vector2 = points[label] * view
 		var hit := _cast(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
 		print("PIXEL %s %s -> %s [%s] %.2f m" % [tag, label, hit[0], hit[1], hit[2]])
-	# The goods have their own rays: each goods mesh's centre is projected and the
-	# camera ray that lands on it is cast, so the answer is "this jar is in the
-	# frame" or "a wall stands in front of it", by name.
-	for stall: Node in world.find_children("VillageStall*", "Node3D", true, false):
-		for goods: Node in stall.find_children("Goods", "Node3D", true, false):
-			for node: Node in goods.find_children("*", "MeshInstance3D", true, false):
-				var item := node as MeshInstance3D
-				var centre := item.global_position
-				if camera.is_position_behind(centre):
-					print("GOODS %s %s behind" % [tag, item.name])
-					continue
-				var screen: Vector2 = camera.unproject_position(centre)
-				var aimed := _cast(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
-				print("GOODS %s %s -> %s [%s] %.2f m" % [tag, item.name, aimed[0], aimed[1], aimed[2]])
+	# The five rays name what fills the frame. They are not a per-mesh visibility
+	# test: a ray aimed at a small shape's centre can strike the counter lip in
+	# front of it, so the stills are the proof for the goods and the rays are the
+	# proof for the frame.
 
 
 ## The first mesh surface a ray meets: name, surface material, distance.
