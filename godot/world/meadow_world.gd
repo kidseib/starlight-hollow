@@ -182,6 +182,10 @@ func _build_water() -> void:
 		var angle := rng.randf() * TAU
 		var radius := 6.4 + rng.randf() * 2.0
 		var at := Vector3(-16.0 + cos(angle) * radius, 0, 8.0 + sin(angle) * radius * 0.75)
+		# The bridge stands on the path crossing at this bank; keep a sight
+		# corridor open from the trail to it instead of a wall of reeds.
+		if at.x > -15.0 and at.z > 4.0 and at.z < 13.0:
+			continue
 		var reed := _add_scene("res://assets/nature/Plant_4.glb", at, 1.0 + rng.randf() * 1.1, rng.randf() * TAU)
 		reed.scale.y *= 1.8
 
@@ -376,7 +380,7 @@ func _plant_trees() -> void:
 	var trees := [
 		[-10.5, 29.0, "birch", 1.6, 0.4], [10.8, 30.2, "common", 1.5, 1.1],
 		[-17.5, 26.0, "common2", 1.8, 2.2], [18.5, 25.5, "birch3", 1.7, 0.2],
-		[-4.0, 12.0, "willow", 1.6, 0.6], [8.5, 9.8, "common3", 1.35, 2.4],
+		[-2.2, 10.2, "willow", 1.0, 0.6], [8.5, 9.8, "common3", 1.35, 2.4],
 		[-22.0, 19.5, "common5", 1.8, 1.4], [24.0, 20.5, "birch", 1.5, 2.8],
 		[-27.0, 7.0, "pine", 1.7, 0.5], [28.5, 5.5, "pine4", 1.55, 1.8],
 		[-36.0, -4.0, "willow3", 1.7, 2.3], [36.0, -2.0, "common2", 1.8, 0.9],
@@ -683,7 +687,10 @@ func _branch(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface:
 func _build_pond_bridge() -> void:
 	var bridge := POND_BRIDGE.instantiate() as Node3D
 	bridge.name = "PondBridge"
-	bridge.position = Vector3(-18.2, WATER_LEVEL + 0.36, 8.0)
+	# On the walking line: path 4 crosses the pond corner from (-11, 10) toward
+	# (-15, 5), so the bridge spans that crossing and a child walks over it.
+	bridge.position = Vector3(-13.0, WATER_LEVEL + 0.36, 7.5)
+	bridge.rotation.y = atan2(5.0, -4.0)
 	add_child(bridge)
 	# The deck collider is the same footprint the planks used, narrowed to the
 	# authored deck so a child is not stopped by air beside the parapet.
@@ -695,7 +702,8 @@ func _build_pond_bridge() -> void:
 	var deck_box := BoxShape3D.new()
 	deck_box.size = Vector3(8.2, 0.18, 4.0)
 	deck_shape.shape = deck_box
-	deck_shape.position = Vector3(-18.2, WATER_LEVEL + 0.36, 8.0)
+	deck_shape.position = Vector3(-13.0, WATER_LEVEL + 0.36, 7.5)
+	deck.rotation.y = atan2(5.0, -4.0)
 	deck.add_child(deck_shape)
 	add_child(deck)
 	for i in 18:
