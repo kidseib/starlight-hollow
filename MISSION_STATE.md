@@ -1,5 +1,12 @@
 # Starlight Hollow — Mission State
 
+> **Latest checkpoint — the Falls ledge verb, stamped and fully gated (9 December 2026, `godot-alpha.11.22`; code `4ada09a`).** Tallybrook Falls has a stone shelf at `(4.2,24)`, top **3.19 m** over the ground. Within 1.45 m of the face, pressing jump is the catch on that frame; a running jump is caught on the airborne pass within 2.35 m, and a body 3 m out at lip height is not. A 0.24 s rise, 0.08 s hang, 0.42 s pull-up. A warm stone on the back edge pays only from the top.
+
+All five external gates were re-run on `4ada09a` on 9 December: chapter 1 **85.5 s** (bar < 86), 13 interactions, 9.1/min, payoff **17.19 ms**, 0 over of 1,465; chapter 2 **32/0**, 60 s; resume **8/0**, 33 s; route **39/0**, 95 s; returns walk **44/0**, 188 s, reload `paid=3 discoveries=3`. Suite **SUITE PASSED, 49 scripts, 2,593 PASS, 0 FAIL**, `ledge_grip` 15/0 (`build/qa/24.suite`). Probe `qa_ledge_beat.gd` **15/0**: catch **10.4 ms** (engine 0.0), 98 frames on top, settled 3.21 m. Budgets 2,500 / 22,000 untouched and red; note 108 untouched. Note: `docs/iterations/113-gates-on-the-stamp.md`.
+
+Stamp `builds/2026-12-09_0050_11.24-ledge3-dev/`, **197,532,928 B**, SHA-256 `b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`, code `4ada09a`; its BUILD.txt now cites only gates run on that tree. **Part B (one authored W-09 landmark) not shipped; landmarks stay 6/10.** The four remaining W-09 targets are counted in every status file but not enumerated; naming them is the first step of the next Part B pass. **Automated evidence only.**
+
+
 > **Latest checkpoint — the Falls ledge verb, stamped (9 December 2026, `godot-alpha.11.22`; code `4ada09a`).** Tallybrook Falls has a stone shelf at `(4.2,24)`, top **3.19 m** over the ground. Within 1.45 m of the face, pressing jump is the catch on that frame; a running jump is caught on the airborne pass within 2.35 m. A 0.24 s rise, 0.08 s hang, 0.42 s pull-up. A warm stone on the back edge pays only from the top.
 
 `qa_ledge_beat.gd` is entry **`ledge_grip`** in `run_suite.sh` and runs headless: **15 checks, 0 failures, 21 s**. Walk in 9 m in 3.4 s with forward and turn input only. Verb off: peak **2.09 m**, no catch, no pay. Verb on: catch **10.4 ms** after the press (engine 0.0, the same frame), **98 frames** on the top, settled **3.21 m**, caption played, and a body 3 m out at lip height is not caught.

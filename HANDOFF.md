@@ -7,7 +7,10 @@ Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
 jump at the 3.19 m shelf and the hands catch that frame (10.4 ms harness, 0 ms
 engine); the stone on top pays only from there. Suite 49 scripts, 2,593 PASS /
 0 FAIL on the stamp tree; ch1 85.2 s, ch2 32/0, resume 8/0, route 39/0,
-returns 44/0. Part B (one W-09 landmark) is not started; landmarks stay 6/10.
+returns 44/0, all five re-measured on the stamp's code `4ada09a`
+(`docs/iterations/113-gates-on-the-stamp.md`). Part B (one W-09 landmark) is not
+shipped; landmarks stay 6/10, and the four remaining targets must be enumerated
+by name before the next art pass.
 
 Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
 `godot-development` at `e070220`: press jump at the 3.19 m shelf and the
