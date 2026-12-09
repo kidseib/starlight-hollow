@@ -138,8 +138,8 @@ frame is under 2 ms, and the wait stays in draw submission at the first steep
 look-up.
 
 **11.24 dev stamp — the Falls ledge and the pond bridge:**
-`builds/2026-12-09_0145_11.24-pondbridge-dev/` (**197,771,416** bytes, SHA-256
-`e5bd214b37b6cdfa87e91f3a6fde697d12b2dfc66707d8e91c7c7bd0e8bd07a9`).
+`builds/2026-12-09_0230_11.24-crossing-dev/` (**197,771,560** bytes, SHA-256
+`21caaccb2be651d9c3c443d41ec4b972dc4239151e483f6256ed28bcd2c5e539`).
 Tallybrook Falls has a stone shelf by the trail. Press jump at the wall and
 the hands catch on that frame; a running jump is caught on the way up. Then a
 short hang and a pull-up onto the top, where a warm stone pays only from there.
