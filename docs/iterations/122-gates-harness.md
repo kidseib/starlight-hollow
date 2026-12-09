@@ -37,3 +37,22 @@ chapter 1 read 94-97 s against its 86 s bar: load, not the game.
 
 Started immediately after A while A's last probe still held the lock; it waited,
 then ran. Results are quoted beside A in the stamp's gate logs.
+
+## Run B, the same sequence again
+
+Started while A still held the lock; it waited, then ran its own fresh base:
+
+| gate | run A | run B | bar |
+|---|---|---|---|
+| chapter 1 | 82.5 s, 14/9 | **95.2 s, 13/8** | under 86 s |
+| chapter 2 | 32/0 | 32/0 | 32/0 |
+| resume | 8/0 | 8/0 | 8/0 |
+| route | 39/0 | 39/0 | 39/0 |
+| returns | 44/0 | 44/0 | 44/0 |
+
+**Chapter 2's harness fault is gone: both runs read 32/0 cold.** The chapter 1
+bar was met once (82.5 s) and missed once (95.2 s) with no game code change
+between them. The miss follows a long probe on the same machine; it is load, and
+the 13/8 interaction count is the known wobble on identical code. It is
+recorded as a red run, not explained away: the bar is load-sensitive on this
+machine and the honest evidence is one green and one red.
