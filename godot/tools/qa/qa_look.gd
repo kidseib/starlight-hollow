@@ -20,13 +20,14 @@ const MIN_COLOURS := 8
 func _scenario() -> void:
 	if DisplayServer.get_name() == "headless":
 		capture_enabled = false
-	# Readiness is not a frame count: wait for the child to be in control and
-	# for the title card to be gone, then let the first real seconds run so a
-	# fade or a curtain cannot be the picture.
+	# Readiness is not a frame count. The first-view warmup veil is a full-screen
+	# `ColorRect` (#111321) over the HUD for 14-16 s; a capture during it is a
+	# flat dark frame, and that is what the old `art_meadow.gd` took. Wait until
+	# the veil is gone and the child is in control, then let two real seconds run.
 	var waited := 0
 	while waited < 3600:
-		var card_up: bool = is_instance_valid(game) and is_instance_valid(game.hud) and is_instance_valid(game.hud.start_card) and game.hud.start_card.visible
-		if is_instance_valid(explorer) and explorer.active and not card_up:
+		var veil_up: bool = is_instance_valid(game) and is_instance_valid(game.hud) and game.hud.get_node_or_null("FirstViewWarmupVeil") != null
+		if is_instance_valid(explorer) and explorer.active and not veil_up:
 			break
 		await physics_frame
 		waited += 1
@@ -40,31 +41,22 @@ func _scenario() -> void:
 	# The market from the walked path, north-west of the pavilion, so a counter
 	# faces the camera.
 	await _shot("meadow-02-market-8m", Vector3(0.90, 0.0, 5.90), Vector3(6.60, 1.20, 0.20))
-	await _shot("meadow-03-market-4m", Vector3(1.15, 0.0, 7.00), Vector3(4.80, 1.10, 3.40))
+	await _shot("meadow-03-market-4m", Vector3(1.15, 0.0, 5.40), Vector3(4.80, 1.10, 3.40))
 	await _shot("meadow-04-market-counter", Vector3(5.00, 0.0, 1.80), Vector3(6.60, 1.00, 0.20))
 	# From the pond's edge, off the bridge's own parapet: the first stand was
 	# inside the arch and photographed its inside.
 	var bridge := Vector3(PondBridgeFrame.CENTRE.x, 0.0, PondBridgeFrame.CENTRE.z)
 	await _shot("meadow-06-bridge-pond", bridge + Vector3(-9.0, 0.0, 5.0), bridge + Vector3(0.0, 0.9, 0.0))
 	# The ledge stands at (4.2, 24) in the Meadow (`qa_ledge_beat` presses at
-	# (4.0, 25.0) there). Stand on the trail south-west of it and look up at its
-	# lip, from the child's own eye.
-	await _shot("meadow-05-ledge-below", Vector3(10.20, 0.0, 25.50), Vector3(4.20, 2.00, 24.00))
-
-
-func _travel(zone: String) -> bool:
-	if game.island.id == zone:
-		return true
-	game.island.portal_reached.emit(zone)
-	for i in 600:
-		if game.island.id == zone:
-			await _frames(90)
-			return true
-		await physics_frame
-	return false
+	# (4.0, 25.0) there). The trail runs at x 0, the shelf at x 4.2, and the
+	# answer sign stands north of it, so the clear line is straight east.
+	await _shot("meadow-05-ledge-below", Vector3(0.20, 0.0, 24.00), Vector3(4.20, 1.90, 24.00))
 
 
 func _shot(name: String, stand: Vector3, look: Vector3) -> void:
+	if not capture_enabled:
+		print("LOOK_SKIP name=%s (capture disabled, headless)" % name)
+		return
 	var ground: float = game.island._ground_at(stand.x, stand.z)
 	explorer.global_position = Vector3(stand.x, ground + 0.05, stand.z)
 	explorer.velocity = Vector3.ZERO
