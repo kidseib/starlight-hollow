@@ -17,18 +17,27 @@ Measured on this code:
 | windowed scenario (`15.flake3`) | **37/40** | **31.0** | **5.3 s** |
 | headless suite (`15.suite`) | 31/40 | 27.0 | 4.6 s |
 
-The crate wedge is gone and the windowed run now behaves like the suite. Two
-honest limits remain:
+The crate wedge is gone. Two honest limits remain, and the windowed scenario is
+still a red run of its own smoke (1 failure, the gap below), not a pass:
 
-1. **40/40 is not reachable in 60 s on this route.** The headless gate, which
-   passes, reaches 31/40; the windowed run reaches 37/40. The 60-second clock is
-   the density measure, not a route-completion measure. The remaining points
-   are simply further than the walk covers in a minute.
+1. **40/40 was not reached in any stored run.** Across the 59 `FIRST_SIXTY:`
+   lines in `godot/build/qa/`, the best is 37/40 (this run), then 31, 18 and 12.
+   The headless gate, which passes, reaches 31/40. The 60-second clock is the
+   density measure, not a route-completion measure, and the last three trail
+   points are further than the walk covers in a minute. Their coordinates were
+   not printed by the run, so they are not named here; naming them needs a run
+   that prints the unreached route points.
 2. The windowed worst gap is 5.3 s against the smoke's 5.0 s check, at the pond
    hedge between `(-0.38,-0.96,19.8)` and `(-5.45,-0.16,4.6)`: 15.9 m with a
    real hedge bend. The headless run is 4.6 s and green. I did not raise the
    ceiling. A tighter steering arc was tried and wedged at the market again
-   (18/40), so it was reverted.
+   (18/40), so it was reverted. The windowed scenario therefore still exits 1
+   on this one check.
+
+After the audit cleanup (the heading choice moved into `_choosing_heading`, the
+dead `probes` counter removed, the wait comment corrected), the same numbers
+re-measured: windowed `15.flake4` **37/40, 31.0/min, gap 5.3 s**, headless smoke
+**0 failures, 31/40, 27.0/min, 4.6 s**.
 
 Suite on this code: **SUITE PASSED, exit 0** (`15.suite`), with the new check
 "The opening hands control over before the clock starts" and the printed
@@ -39,11 +48,10 @@ Suite on this code: **SUITE PASSED, exit 0** (`15.suite`), with the new check
 Designed: three new secrets (a brass bell on the Meadow market crate, a paper
 star up in the Grove arch, a painted pebble behind the Words arch post) and
 three small lanterns that wake with the Star Lantern, one per opening zone.
-Six new lines were authored and baked with Kokoro
-(`secret-crate-2f9a1c40`, `secret-arch-6b3d7e21`, `secret-post-9c4e5a12`,
-`return-meadow-3d1f8a55`, `return-grove-7e2b4c11`, `return-words-5a9f2d33`),
-the trophy shapes (`bell`, `paperstar`, `pebble`) and a `ReturnLantern` prop
-were written, and a walk-based probe (`qa_opening_returns.gd`) was run.
+Six new lines were authored and baked with Kokoro (clip ids now removed from
+the tree with the rest of the change), the trophy shapes (`bell`, `paperstar`,
+`pebble`) and a `ReturnLantern` prop were written, and a walk-based probe
+(`qa_opening_returns.gd`, also removed) was run.
 
 What the probe found (`15.returns`, 17 checks, 13 failures):
 
@@ -51,8 +59,9 @@ What the probe found (`15.returns`, 17 checks, 13 failures):
 - the Meadow crate bell is not reached by the walk (placement or crates in the
   way);
 - the Grove arch star is not reached by the walk;
-- none of the three lanterns woke (`RETURN_LANTERN` never printed), so the
-  flag path from `checkpoint.story["star-lantern-lit"]` to the prop is wrong;
+- none of the three lanterns woke (`RETURN_LANTERN` never printed). Why is not
+  isolated: the prop may never have been built (null) or the flag read may be
+  wrong;
 - narration ids are not captured by listening on `island.narrated` in the
   probe, so the "speaks its own line" checks cannot pass as written.
 
@@ -64,6 +73,10 @@ before building the other two, and should listen for the caption on
 `game._record` rather than the island signal.
 
 ## What was not verified
+
+Chapter 1, chapter 2 and the route probe were **not re-run** on this code. Only
+`first_sixty_smoke.gd` and docs changed, so their numbers should not move, but
+that is reasoning, not measurement.
 
 No stamp was made: nothing that ships changed. The Windows build in
 `builds/2026-12-09_1930_11.22-meadow-answer-dev/` (197,261,080 B, SHA-256

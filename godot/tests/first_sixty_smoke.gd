@@ -26,10 +26,10 @@ func _run() -> void:
 	await _frames(6)
 	explorer = game.explorer
 	game._begin_play()
-	# A windowed run warms hidden views inside _begin_play for 20-38 s; the
-	# headless suite has no warmup and hands control in under a second. A fixed
-	# 55-frame wait therefore spent two thirds of the density clock walking into
-	# an inactive explorer - the 12/40 flake. Wait for control and say how long.
+	# This path handed control at 2.3-2.7 s windowed and at once headless (the Play
+	# button path can take 20-38 s, but this smoke calls _begin_play itself). The
+	# old fixed 55-frame wait started the clock while the explorer was inactive.
+	# Wait for real control and say how long it took.
 	var waited := 0
 	while not explorer.active and waited < 3600:
 		await physics_frame
@@ -120,19 +120,7 @@ func _run() -> void:
 		# child steps around a crate; the old forward-only driver pressed into one
 		# at (11,-1,22) and stopped dead for the rest of the minute.
 		var want := atan2(-offset.x, -offset.z)
-		var chosen := want
-		var probes := 0
-		for step in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]:
-			var heading := want + float(step)
-			if _way_clear(explorer.global_position, heading):
-				chosen = heading
-				break
-			probes += 1
-		if probes >= 7:
-			# Nothing is clear within reach: hold the aim and let the wall stop us
-			# for a frame rather than steering into the same wall faster.
-			chosen = want
-		explorer.rotation.y = chosen
+		explorer.rotation.y = _choosing_heading(want, explorer.global_position)
 		await physics_frame
 		frames_driven += 1
 		if fun.interactions > last_gain:
@@ -180,6 +168,17 @@ func _finish() -> void:
 		await process_frame
 	print("First sixty density smoke: %d failure(s)" % errors)
 	quit(1 if errors else 0)
+
+
+## The smallest turn from the aim whose way is clear for 2.1 m. If every heading
+## is blocked the aim is kept, so the wall stops the walker for a frame instead
+## of steering it into the same wall faster.
+func _choosing_heading(want: float, at: Vector3) -> float:
+	for step in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2]:
+		var heading := want + float(step)
+		if _way_clear(at, heading):
+			return heading
+	return want
 
 
 ## True when a child's body could move 2.1 m along this heading without meeting
