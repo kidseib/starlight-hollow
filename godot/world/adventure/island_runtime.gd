@@ -1129,35 +1129,60 @@ func _add_falls_edge() -> void:
 func _add_falls_middle() -> void:
 	var stone_color := AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.34)
 	var stone := Scenery.material(stone_color, 0.96)
-	# 1. The bank: two staggered rows of the pond rim's own rock, so the left of
-	#    the path has a shoulder instead of an edge of nothing.
+	# 1. The bank: a grass-topped low ridge, with the pond rim's rock kept only at
+	#    its base. Two rows of rock read as a second stone lip next to the 154
+	#    one; a green ridge reads as ground that rises, and the stone foot ties it
+	#    to the shore kit.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1561
+	var grass := Scenery.material(AdventureContent.color(int(definition.palette.get("grassA", 0x7FA96E))).darkened(0.06), 0.98)
+	var ridge_mesh := BoxMesh.new()
+	ridge_mesh.size = Vector3(2.6, 1.0, 2.0)
+	ridge_mesh.material = grass
+	var ridge := MultiMesh.new()
+	ridge.transform_format = MultiMesh.TRANSFORM_3D
+	ridge.mesh = ridge_mesh
+	var ridge_spots: Array[Transform3D] = []
+	var x := -3.2
+	while x > -13.8:
+		var z := 26.0 + rng.randf_range(-0.3, 0.3)
+		var ground := _ground_at(x, z)
+		var height := rng.randf_range(0.42, 0.62)
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.10, 0.10))
+		basis = basis.scaled(Vector3(1.0, height, rng.randf_range(0.85, 1.15)))
+		ridge_spots.append(Transform3D(basis, Vector3(x + rng.randf_range(-0.2, 0.2), ground + height * 0.5 - 0.10, z)))
+		x -= rng.randf_range(1.9, 2.4)
+	ridge.instance_count = ridge_spots.size()
+	for i in ridge_spots.size():
+		ridge.set_instance_transform(i, ridge_spots[i])
+	var ridge_node := MultiMeshInstance3D.new()
+	ridge_node.name = "FallsRidge"
+	ridge_node.multimesh = ridge
+	add_child(ridge_node)
+	# The stone foot: one row of the pond rim's rock along the near side.
 	var rock := _rock_mesh()
 	if rock != null:
-		var bank := MultiMesh.new()
-		bank.transform_format = MultiMesh.TRANSFORM_3D
-		bank.mesh = rock
-		var spots: Array[Transform3D] = []
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 0x1561
-		var x := -3.4
-		while x > -13.6:
-			for row in 2:
-				var z := 25.4 + float(row) * 1.6 + rng.randf_range(-0.25, 0.25)
-				var ground := _ground_at(x, z)
-				var size := (0.95 if row == 0 else 1.20) + rng.randf_range(-0.08, 0.10)
-				var basis := Basis(Vector3.UP, rng.randf_range(-0.4, 0.4))
-				basis = basis.rotated(Vector3.RIGHT, rng.randf_range(-0.08, 0.08))
-				basis = basis.scaled(Vector3(size, size * 0.62, size))
-				spots.append(Transform3D(basis, Vector3(x + rng.randf_range(-0.2, 0.2), ground + 0.12 + float(row) * 0.18, z)))
-			x -= rng.randf_range(0.85, 1.15)
-		bank.instance_count = spots.size()
-		for i in spots.size():
-			bank.set_instance_transform(i, spots[i])
-		var bank_node := MultiMeshInstance3D.new()
-		bank_node.name = "FallsBank"
-		bank_node.multimesh = bank
-		bank_node.material_override = stone
-		add_child(bank_node)
+		var foot := MultiMesh.new()
+		foot.transform_format = MultiMesh.TRANSFORM_3D
+		foot.mesh = rock
+		var foot_spots: Array[Transform3D] = []
+		x = -3.2
+		while x > -13.8:
+			var z := 27.2 + rng.randf_range(-0.2, 0.2)
+			var ground := _ground_at(x, z)
+			var size := rng.randf_range(0.46, 0.62)
+			var basis := Basis(Vector3.UP, rng.randf_range(-0.5, 0.5))
+			basis = basis.scaled(Vector3(size, size * 0.7, size))
+			foot_spots.append(Transform3D(basis, Vector3(x + rng.randf_range(-0.15, 0.15), ground + 0.10, z)))
+			x -= rng.randf_range(0.9, 1.3)
+		foot.instance_count = foot_spots.size()
+		for i in foot_spots.size():
+			foot.set_instance_transform(i, foot_spots[i])
+		var foot_node := MultiMeshInstance3D.new()
+		foot_node.name = "FallsRidgeFoot"
+		foot_node.multimesh = foot
+		foot_node.material_override = stone
+		add_child(foot_node)
 	# 2. The steps: six worn slabs climbing toward the mill door, each 0.11 m
 	#    higher than the last, with one collider box each so the child walks up.
 	var slab := BoxMesh.new()
@@ -1173,18 +1198,36 @@ func _add_falls_middle() -> void:
 	body.collision_layer = 1
 	body.collision_mask = 0
 	add_child(body)
+	var foot_z := 26.6 + 0.47
+	var head_z := 26.6 - float(count - 1) * 0.88 - 0.47
+	var foot_y := _ground_at(0.0, foot_z) + 0.02
+	var head_y := _ground_at(0.0, 26.6 - float(count - 1) * 0.88) + 0.12 + float(count - 1) * 0.20
 	for i in count:
 		var z := 26.6 - float(i) * 0.88
 		var ground := _ground_at(0.0, z)
 		var top := ground + 0.12 + float(i) * 0.20
 		var yaw := 0.03 * float(i % 3 - 1)
 		steps.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw), Vector3(0.0, top - 0.10, z)))
-		var shape := CollisionShape3D.new()
-		var box_shape := BoxShape3D.new()
-		box_shape.size = Vector3(2.2, 0.20, 0.94)
-		shape.shape = box_shape
-		shape.position = Vector3(0.0, top - 0.10, z)
-		body.add_child(shape)
+	# One ramp carries the child up the flight. Six separate boxes stopped the
+	# body dead at the first 0.20 m face: a walk probe stalled there for nine
+	# seconds. The ramp follows the step tops, so the feet ride the flight.
+	var run := foot_z - head_z
+	var rise := head_y - foot_y
+	var ramp := BoxShape3D.new()
+	ramp.size = Vector3(2.2, 0.18, sqrt(run * run + rise * rise))
+	var ramp_shape := CollisionShape3D.new()
+	ramp_shape.shape = ramp
+	ramp_shape.position = Vector3(0.0, (foot_y + head_y) * 0.5 - 0.09, (foot_z + head_z) * 0.5)
+	ramp_shape.rotation.x = atan2(rise, run)
+	body.add_child(ramp_shape)
+	# A flat landing at the head of the flight, so the child steps off the ramp
+	# onto level ground instead of walking off its end and dropping.
+	var landing := BoxShape3D.new()
+	landing.size = Vector3(2.2, 0.18, 2.2)
+	var landing_shape := CollisionShape3D.new()
+	landing_shape.shape = landing
+	landing_shape.position = Vector3(0.0, head_y - 0.09, head_z - 1.1)
+	body.add_child(landing_shape)
 	var step_node := MultiMeshInstance3D.new()
 	step_node.name = "FallsStepsMesh"
 	step_node.multimesh = steps
