@@ -15,8 +15,11 @@ extends "res://tools/qa/qa_base.gd"
 const EYE := 1.45
 const GRID := Vector2i(32, 18)
 const NEAR_M := 6.0
+const GROUND_RECT := Rect2(0.20, 0.88, 0.60, 0.10)
 
-var probe_space: PhysicsDirectSpaceState3D
+func _space() -> PhysicsDirectSpaceState3D:
+	# A cached space state goes stale after a frame; fetch it per ray.
+	return explorer.get_world_3d().direct_space_state
 
 
 func _scenario() -> void:
@@ -31,7 +34,6 @@ func _scenario() -> void:
 		waited += 1
 	await _seconds(2.0)
 	_check(explorer.active, "The world is playing (waited %d frames)" % waited)
-	probe_space = explorer.get_world_3d().direct_space_state
 
 	var spawn: Vector3 = explorer.global_position
 	var forward := -explorer.global_transform.basis.z
@@ -69,9 +71,13 @@ func _masked_shot(name: String, stand: Vector3, look: Vector3, sample: bool) -> 
 	var png := out_dir.path_join(name + ".png")
 	var image: Image = root.get_texture().get_image()
 	image.save_png(png)
+	print("MASK_HASH name=%s md5=%s" % [name, _checksum(image)])
 	if sample:
 		_pixel_rays(image)
 	_render_mask(name, image)
+	if sample:
+		await _sabotage()
+		await _near_nodes()
 
 
 ## The slab pixels were picked by eye from the real spawn frame: a flat pale card
@@ -110,6 +116,55 @@ func _ray_pixel(label: String, uv: Vector2, w: int, h: int) -> void:
 	print("PIXEL %s uv=(%.2f,%.2f) -> %s" % [label, uv.x, uv.y, hit])
 	print("PIXEL_MAT %s path=%s material=%s albedo=%s shading=%s distance=%.2f" % [
 		label, hit["path"], hit["material"], hit["albedo"], hit["shading"], hit["distance"]])
+
+
+## A measurement that cannot fail is not a measurement. Hide the terrain and the
+## near rays must fall to zero; if they do not, the probe is reading a stale
+## picture or a stale mask.
+func _sabotage() -> void:
+	var ground: MeshInstance3D = null
+	for node: Node in root.find_children("Ground", "MeshInstance3D", true, false):
+		ground = node as MeshInstance3D
+		break
+	if ground == null:
+		print("SABOTAGE no Ground mesh found")
+		return
+	ground.visible = false
+	await _frames(6)
+	for i in 10:
+		await RenderingServer.frame_post_draw
+	var image: Image = root.get_texture().get_image()
+	image.save_png(out_dir.path_join("sabotage-no-ground.png"))
+	print("SABOTAGE ground_hidden md5=%s" % _checksum(image))
+	_render_mask("sabotage-no-ground", image)
+	ground.visible = true
+	await _frames(6)
+
+
+## Every node within 3 m of the camera, hidden one at a time, with the image
+## checksum after each. The first hide that moves the near mean is the card.
+func _near_nodes() -> void:
+	var eye: Vector3 = explorer.camera.global_position
+	var pool: Array[Node3D] = []
+	for node: Node in root.find_children("*", "Node3D", true, false):
+		var item := node as Node3D
+		if item == null or not item.is_visible_in_tree():
+			continue
+		if item.global_position.distance_to(eye) > 3.0:
+			continue
+		pool.append(item)
+		print("NEAR path=%s class=%s distance=%.2f" % [str(item.get_path()), item.get_class(), item.global_position.distance_to(eye)])
+	print("NEAR count=%d" % pool.size())
+	for i in pool.size():
+		var was := pool[i].visible
+		pool[i].visible = false
+		await _frames(6)
+		for j in 10:
+			await RenderingServer.frame_post_draw
+		var image: Image = root.get_texture().get_image()
+		var value := _region(image, GROUND_RECT)
+		print("NEAR_HIDE %d %s %s near=%.3f md5=%s" % [i, pool[i].get_class(), pool[i].name, value, _checksum(image)])
+		pool[i].visible = was
 
 
 ## The first mesh surface a ray meets: node path, surface material, distance.
@@ -160,7 +215,7 @@ func _find_grass(image: Image) -> Vector2:
 			var dir := camera.project_ray_normal(uv * view)
 			var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 60.0, 1)
 			query.exclude = [explorer.get_rid()]
-			var hit := probe_space.intersect_ray(query)
+			var hit := _space().intersect_ray(query)
 			if hit.is_empty():
 				continue
 			var collider := hit["collider"] as Node
@@ -191,7 +246,7 @@ func _sibling_mesh(collider: Node) -> MeshInstance3D:
 func _physics(origin: Vector3, dir: Vector3) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 400.0, 1)
 	query.exclude = [explorer.get_rid()]
-	var hit := probe_space.intersect_ray(query)
+	var hit := _space().intersect_ray(query)
 	if hit.is_empty():
 		return {"path": "sky (no hit)", "material": "-", "albedo": "-", "shading": "-", "distance": -1.0}
 	var collider := hit["collider"] as Node
@@ -237,7 +292,7 @@ func _render_mask(name: String, image: Image) -> void:
 			var dir := camera.project_ray_normal(uv * view)
 			var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 400.0, 1)
 			query.exclude = [explorer.get_rid()]
-			var hit := probe_space.intersect_ray(query)
+			var hit := _space().intersect_ray(query)
 			var kind := "sky"
 			if not hit.is_empty():
 				var collider := hit["collider"] as Node
@@ -295,3 +350,28 @@ func _travel(zone: String) -> bool:
 			return true
 		await physics_frame
 	return false
+
+
+## A cheap, stable checksum of the pixels, so two captures can be shown to differ.
+func _checksum(image: Image) -> String:
+	var data := image.get_data()
+	var total := 0
+	for i in range(0, data.size(), 97):
+		total = (total * 31 + data[i]) % 2147483647
+	return "%d/%d" % [total, data.size()]
+
+
+## Mean brightness inside a rectangle given in 0-1 frame coordinates.
+func _region(image: Image, rect: Rect2) -> float:
+	var w := image.get_width()
+	var h := image.get_height()
+	var total := 0.0
+	var count := 0
+	for y in 10:
+		for x in 12:
+			var u := rect.position.x + rect.size.x * (float(x) + 0.5) / 12.0
+			var v := rect.position.y + rect.size.y * (float(y) + 0.5) / 10.0
+			var c := image.get_pixel(int(u * w) % w, int(v * h) % h)
+			total += 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+			count += 1
+	return total / maxf(count, 1)

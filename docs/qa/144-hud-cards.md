@@ -92,3 +92,31 @@ rect covers the lower middle. The Starbolt is the first to check.
 - The material column of the 3D sweep prints `-`; the probe's helper is typed for
   `CanvasItem`, so the one column the brief asked for is missing there.
 - The Starbolt was not printed or hidden. It is the next test, not a result.
+
+## 8. Resolution: the card was a worn-path disc
+
+The probe was made able to fail: it prints a pixel checksum per capture, and it
+hides every node within 3 m of the camera one at a time. The sabotage step (hide
+`Ground`) keeps its near count because the **collision body** `GroundCollision`
+stays, so the mask is honest; the sabotage frame has a different checksum
+(`600701065` against `481536441`), so the picture is fresh.
+
+The 3 m sweep found the owner:
+
+```
+NEAR path=/root/SunbeamMeadow/MeadowRouteLure/WornPath/@MeshInstance3D@949
+     class=MeshInstance3D distance=0.13
+NEAR_HIDE 24 MeshInstance3D @MeshInstance3D@949 near=0.234 md5=404926857
+```
+
+A worn-path disc sat **0.13 m from the eye**. `MeadowRouteLure._ground()` cast a
+ray from 60 m down and took the first hit; at the spawn that hit is the child's
+own body, so the disc was placed at eye height and its pale `#cdbb84` top filled
+the lower half of the frame.
+
+**Fix** (`godot/world/route_lure.gd`): `_ground()` now skips every collider whose
+name does not contain `Ground` and asks again, up to eight times, so the path
+always lies on the grass.
+
+**Result:** spawn near mean **0.946 → 0.275**, near ÷ sky **1.79 → 0.51**
+(`/tmp/rays7.log`). The other six frames are unchanged, as they should be.
