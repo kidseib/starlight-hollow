@@ -71,7 +71,11 @@ var body_base_scale := Vector3.ONE
 ## hand so the tool reads from behind. Empty in first person, where the view
 ## model takes over; the two are never both on screen.
 var held_blaster: Node3D
+var held_whisk: Node3D
 var held_blaster_bone: BoneAttachment3D
+## The hand bone's pose is not final until the first animation frame, so the
+## props are seated on the frame after the body starts playing.
+var held_placed := false
 var land_squash := 0.0
 var stride := 0.0
 var turn_rate := 0.0
@@ -240,16 +244,44 @@ func _build_held_blaster() -> void:
 	held_blaster = load("res://assets/models/blaster.glb").instantiate()
 	held_blaster.name = "HeldBlaster"
 	held_blaster_bone.add_child(held_blaster)
-	held_blaster.scale = Vector3.ONE * 0.50
-	held_blaster.position = Vector3(0.0, 0.04, -0.03)
-	# Muzzle forward along the hand and a little down, so the child aims the way
-	# the reticle points without the barrel crossing the cape or the thigh.
-	held_blaster.rotation = Vector3(deg_to_rad(-14.0), deg_to_rad(90.0), 0.0)
+	held_blaster.scale = Vector3.ONE * 0.62
 	for part: Node in held_blaster.find_children("*", "MeshInstance3D", true, false):
 		var mesh := part as MeshInstance3D
 		if mesh != null:
 			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	held_blaster.visible = false
+	# The Leafwhisk is the second tool the child can hold. It rides the same bone
+	# and the same seat, so switching tools swaps one prop for the other in place.
+	held_whisk = load("res://assets/models/leafwhisk.glb").instantiate()
+	held_whisk.name = "HeldWhisk"
+	held_blaster_bone.add_child(held_whisk)
+	held_whisk.scale = Vector3.ONE * 0.52
+	for part: Node in held_whisk.find_children("*", "MeshInstance3D", true, false):
+		var mesh := part as MeshInstance3D
+		if mesh != null:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	held_whisk.visible = false
+
+
+## Seat both props in the mitten: out past the hip so the barrel clears the body,
+## forward of the child, muzzle a little down. The offset is written once, in the
+## bone's own space, so every clip carries the tool without hand animation.
+func _seat_held_tools() -> void:
+	if held_blaster_bone == null or body_skeleton == null:
+		return
+	var hand := body_skeleton.find_bone("hand.R")
+	if hand < 0:
+		return
+	var bone_xf := body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand)
+	var want := body.global_transform * Vector3(0.30, 0.86, -0.34)
+	var aim := Basis(Vector3.UP, body.global_rotation.y) * Basis.from_euler(Vector3(deg_to_rad(-14.0), 0.0, 0.0))
+	var seat := bone_xf.affine_inverse() * Transform3D(aim, want)
+	for prop: Node3D in [held_blaster, held_whisk]:
+		if prop == null:
+			continue
+		var keep := prop.scale
+		prop.transform = Transform3D(seat.basis.orthonormalized() * keep.x, seat.origin)
+	held_placed = true
 
 
 func set_active(value: bool) -> void:
@@ -856,10 +888,12 @@ func _assist_target() -> ZapTarget:
 func _apply_view() -> void:
 	if is_instance_valid(body):
 		body.visible = active and third_person
+	# The held tools belong to the body, so they show exactly when the body does,
+	# and only the tool in hand shows. First person keeps its view model alone.
 	if is_instance_valid(held_blaster):
-		# The held tool belongs to the body, so it shows exactly when the body
-		# does. A whisk session hides it, the same way the view model swaps.
 		held_blaster.visible = active and third_person and not using_whisk
+	if is_instance_valid(held_whisk):
+		held_whisk.visible = active and third_person and using_whisk
 	if is_instance_valid(blaster):
 		blaster.visible = active and not using_whisk and not third_person
 	if is_instance_valid(whisk):
@@ -946,6 +980,8 @@ func _ground_below(at: Vector3) -> float:
 func _drive_body(delta: float) -> void:
 	if body_player == null:
 		return
+	if not held_placed:
+		_seat_held_tools()
 	var clip := "idle"
 	if grab_state == 1:
 		clip = "grab"

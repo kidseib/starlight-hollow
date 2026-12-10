@@ -33,6 +33,12 @@ func _scenario() -> void:
 		return
 	prop.visible = true
 	_note("SWEEP bone=%s prop_scale=%s" % [ex.held_blaster_bone.bone_name, str(prop.scale)])
+	_note("SWEEP prop visible=%s in_tree=%s parent=%s bone_visible=%s" % [str(prop.visible), str(prop.is_visible_in_tree()), prop.get_parent().name, str(ex.held_blaster_bone.visible)])
+	var meshes := prop.find_children("*", "MeshInstance3D", true, false)
+	_note("SWEEP meshes=%d" % meshes.size())
+	for node in meshes:
+		var mesh := node as MeshInstance3D
+		_note("SWEEP mesh %s visible=%s in_tree=%s layers=%d aabb=%s" % [mesh.name, str(mesh.visible), str(mesh.is_visible_in_tree()), mesh.layers, str(mesh.get_aabb().size)])
 	for index in VARIANTS.size():
 		var angles: Array = VARIANTS[index]
 		prop.rotation = Vector3(deg_to_rad(angles[0]), deg_to_rad(angles[1]), deg_to_rad(angles[2]))

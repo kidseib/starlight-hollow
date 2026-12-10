@@ -38,16 +38,16 @@ func _scenario() -> void:
 	await _frames(12)
 
 	# Jump, then hold for the glide.
-	Input.action_press("jump")
+	_key(KEY_SPACE, true)
 	await _frames(6)
-	Input.action_release("jump")
+	_key(KEY_SPACE, false)
 	for i in 20:
 		if ex.current_clip == "jump_up":
 			break
 		await _frames(1)
 	_check(ex.current_clip == "jump_up", "the jump clip plays (%s)" % ex.current_clip)
 	await _capture("held-jump")
-	Input.action_press("jump")
+	_key(KEY_SPACE, true)
 	for i in 90:
 		if ex.gliding:
 			break
@@ -55,7 +55,7 @@ func _scenario() -> void:
 	_check(ex.gliding, "the glide starts while the jump is held")
 	_check(ex.current_clip == "glide", "the glide clip plays (%s)" % ex.current_clip)
 	await _capture("held-glide")
-	Input.action_release("jump")
+	_key(KEY_SPACE, false)
 	for i in 240:
 		if ex.is_on_floor():
 			break
