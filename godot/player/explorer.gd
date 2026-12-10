@@ -65,6 +65,18 @@ var jump_finger := -1
 var whisk_swing := 0.0
 var whisk_particles: CPUParticles3D
 var hit_burst: CPUParticles3D
+var dust: CPUParticles3D
+var body_base_scale := Vector3.ONE
+var land_squash := 0.0
+var stride := 0.0
+var turn_rate := 0.0
+var turn_cooldown := 0.0
+var prev_yaw := 0.0
+# Counts rumble starts so the probes can prove the calls happened without a
+# pad attached; the pad itself is silent in the harness.
+var rumble_events := 0
+# Counts dust puffs for the same reason.
+var puff_events := 0
 var muzzle: Node3D
 var muzzle_glow: MeshInstance3D
 var blaster_home := Vector3(0.42, -0.36, -0.92)
@@ -130,6 +142,8 @@ func _ready() -> void:
 	_cam_sphere.radius = 0.22
 	body_player = body.find_child("AnimationPlayer", true, false)
 	body_skeleton = body.find_child("Skeleton3D", true, false)
+	body_base_scale = body.scale
+	prev_yaw = rotation.y
 	if body_player != null:
 		# A glb carries no loop flag; the four sustained states loop here.
 		for clip_name in ["idle", "run", "fall", "glide"]:
@@ -317,6 +331,7 @@ func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
 	var f: Vector3 = shelf.face
 	rotation.y = atan2(-f.x, -f.z)
 	grab_latency_ms = (Time.get_ticks_usec() - last_jump_usec) / 1000.0 if last_jump_usec > 0 else -1.0
+	_rumble(0.16, 0.24, 80)
 	if ledge_log:
 		print("LEDGE_GRAB at=%s latency_ms=%.1f" % [str(global_position.round()), grab_latency_ms])
 
@@ -431,6 +446,12 @@ func _physics_process(delta: float) -> void:
 		landed.emit()
 		land_timer = 0.37
 		fun_feedback(0.55 if fall_speed < -7.0 else 0.35, "land")
+		# The landing carries weight: a short body squash, a puff at the feet
+		# and a small pad answer. A hard fall gets the stronger set.
+		var hard := fall_speed < -7.0
+		land_squash = 1.0 if hard else 0.7
+		_puff(global_position + Vector3(0, 0.06, 0), 1.0 if hard else 0.6)
+		_rumble(0.30 if hard else 0.16, 0.45 if hard else 0.24, 130 if hard else 90)
 		gliding = false
 		glide_time = 0.0
 	wall_cooldown = maxf(0.0, wall_cooldown - delta)
@@ -441,8 +462,26 @@ func _physics_process(delta: float) -> void:
 			wall_cooldown = 0.42
 			wall_touched.emit(normal)
 			fun_feedback(0.28, "wall")
-	landing_dip = move_toward(landing_dip, 0.0, delta * 4.0)
+	# The dip settles over about a fifth of a second, so a land reads as
+	# weight and not as a flicker.
+	landing_dip = move_toward(landing_dip, 0.0, delta * 0.45)
 	land_timer = maxf(0.0, land_timer - delta)
+	land_squash = move_toward(land_squash, 0.0, delta * 4.5)
+	body.scale = body_base_scale * Vector3(1.0 + 0.05 * land_squash,
+		1.0 - 0.10 * land_squash, 1.0 + 0.05 * land_squash)
+	turn_cooldown = maxf(0.0, turn_cooldown - delta)
+	var yaw_delta := absf(angle_difference(prev_yaw, rotation.y))
+	prev_yaw = rotation.y
+	if yaw_delta > 0.25 and velocity.length() > 4.0 and turn_cooldown <= 0.0:
+		turn_cooldown = 0.4
+		_puff(global_position + Vector3(0, 0.06, 0), 0.7)
+	if was_grounded and velocity.length() > 4.5:
+		stride += velocity.length() * delta
+		if stride >= 1.55:
+			stride = 0.0
+			_puff(global_position + Vector3(0, 0.06, 0) - basis.z * 0.15, 0.4)
+	else:
+		stride = 0.0
 	interact_timer = maxf(0.0, interact_timer - delta)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
@@ -505,10 +544,12 @@ func _physics_process(delta: float) -> void:
 				play_interact()
 			if current_target:
 				current_target.zap()
+				_rumble(0.10, 0.18, 70)
 		else:
 			whisk_swing = 1.0
 			if current_target and current_target.has_meta("whisk"):
 				current_target.zap()
+				_rumble(0.08, 0.14, 60)
 	if using_whisk:
 		whisk_swing = move_toward(whisk_swing, 0.0, delta * 5.0)
 		if is_instance_valid(fan):
@@ -644,6 +685,61 @@ func spawn_hit_burst(at: Vector3) -> void:
 	hit_burst.emitting = true
 
 
+## The one dust puff shared by landings, hard turns and running footfalls. It
+## fits the look: a few soft spheres at the feet, never a heavy asset.
+func _build_dust() -> void:
+	dust = CPUParticles3D.new()
+	dust.name = "LandDust"
+	dust.amount = 7
+	dust.lifetime = 0.45
+	dust.one_shot = true
+	dust.explosiveness = 0.9
+	dust.local_coords = false
+	dust.direction = Vector3.UP
+	dust.spread = 80.0
+	dust.initial_velocity_min = 0.35
+	dust.initial_velocity_max = 1.0
+	dust.gravity = Vector3(0, -1.6, 0)
+	dust.damping_min = 0.4
+	dust.damping_max = 1.0
+	dust.scale_amount_min = 0.06
+	dust.scale_amount_max = 0.12
+	dust.color = Color("#ded8ca")
+	var mote := SphereMesh.new()
+	mote.radius = 0.06
+	mote.height = 0.12
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#e4dfd2"), 0.0)
+	dust.mesh = mote
+	add_child(dust)
+	dust.visible = false
+	dust.emitting = false
+	dust.finished.connect(func() -> void: dust.visible = false)
+
+
+func _puff(at: Vector3, size: float) -> void:
+	puff_events += 1
+	if not is_instance_valid(dust):
+		_build_dust()
+	if not is_instance_valid(dust):
+		return
+	dust.global_position = at
+	dust.scale_amount_min = 0.05 + 0.05 * size
+	dust.scale_amount_max = 0.09 + 0.11 * size
+	dust.visible = true
+	dust.restart()
+	dust.emitting = true
+
+
+## A short, small pad answer. Counted so the probes can prove the call ran;
+## the harness has no pad, so the vibration itself cannot be felt there.
+func _rumble(weak: float, strong: float, ms: int) -> void:
+	rumble_events += 1
+	for pad in Input.get_connected_joypads():
+		Input.start_joy_vibration(pad, weak, strong, ms / 1000.0)
+
+
 func _zap_flash() -> void:
 	var endpoint := aim.get_collision_point() if aim.is_colliding() else aim.to_global(aim.target_position)
 	var hue := fmod(Time.get_ticks_msec() * 0.001, 1.0) if rainbow else 0.13
@@ -741,7 +837,9 @@ func toggle_view() -> void:
 ## a wall or the rim; if the cast is fully blocked the camera sits at the head
 ## and the body hides, so the child never sees the inside of a collider.
 func _update_chase_camera(delta: float) -> void:
-	var head := global_position + Vector3(0, 1.45, 0)
+	# The landing dip rides on the chase camera too, so a land has weight in
+	# third person and not only under a first-person eye.
+	var head := global_position + Vector3(0, 1.45 + landing_dip, 0)
 	var offset := Vector3(CAM_SIDE, CAM_HEIGHT, CAM_DISTANCE)
 	offset = Basis(Vector3.RIGHT, clampf(look_pitch, -0.9, 0.9)) * offset
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
