@@ -1,0 +1,143 @@
+extends "res://tools/qa/qa_base.gd"
+
+## The opening arc, driven only by synthetic pad events through the real input
+## path: title -> A -> opening -> Start pause -> d-pad to Comfort settings ->
+## A to open -> d-pad to Video quality -> A changes the level -> d-pad to Back ->
+## A closes -> A resumes play.
+##
+## It cannot prove stick feel, deadzone or drift: those need a physical pad. It
+## does prove every button on this arc takes the real event route, and that the
+## world prompts and the legend speak pad words after pad input.
+
+const VideoQuality = preload("res://ui/video_quality.gd")
+
+
+func boot_with_play() -> bool:
+	return false
+
+
+func _scenario() -> void:
+	await _frames(12)
+	var hud = game.hud
+	_check(hud.start_card.visible, "The title card is up")
+	for i in 60:
+		if hud.enter_button.has_focus():
+			break
+		await _frames(1)
+	_check(hud.enter_button.has_focus(), "Play has focus before any input")
+
+	await _pad(JOY_BUTTON_A)
+	await _frames(6)
+	_check(not hud.start_card.visible, "A starts the game from the title")
+
+	# The opening cinematic gives control back on its own or on a press.
+	for i in 24:
+		if explorer.active:
+			break
+		await _pad(JOY_BUTTON_A)
+		await _seconds(0.5)
+	_check(explorer.active, "The child is in control after the opening")
+
+	_check("A  Hop" in hud.control_hint(), "The legend shows pad words: " + hud.control_hint())
+	hud.set_prompt("Q  Leafwhisk  •  hold ✦ near a vine")
+	_check("B  " in hud.prompt_text and not "Q  " in hud.prompt_text, "A world prompt shows pad buttons: " + hud.prompt_text)
+	hud.set_prompt("")
+
+	await _pad(JOY_BUTTON_START)
+	await _frames(6)
+	_check(hud.start_card.visible and "break" in hud.heading.text, "Start opens the pause card")
+
+	var reached := _focus_has("Comfort")
+	for i in 12:
+		if reached:
+			break
+		await _pad(JOY_BUTTON_DPAD_DOWN)
+		reached = _focus_has("Comfort")
+	_check(reached, "The d-pad reaches Comfort settings")
+	await _pad(JOY_BUTTON_A)
+	await _frames(4)
+	_check(is_instance_valid(hud.comfort) and hud.comfort.visible, "A opens Comfort settings")
+
+	reached = root.gui_get_focus_owner() == hud.quality_button
+	for i in 24:
+		if reached:
+			break
+		await _pad(JOY_BUTTON_DPAD_DOWN)
+		reached = root.gui_get_focus_owner() == hud.quality_button
+	_check(reached, "The d-pad reaches Video quality")
+	var before: String = hud.quality
+	await _pad(JOY_BUTTON_A)
+	await _frames(4)
+	_check(hud.quality != before, "A changes the video level (%s to %s)" % [before, hud.quality])
+	_check(is_equal_approx(explorer.camera.far, float(VideoQuality.FAR[hud.quality])), "The level reached the camera (far %.0f m)" % explorer.camera.far)
+
+	reached = _focus_has("Back")
+	for i in 40:
+		if reached:
+			break
+		await _pad(JOY_BUTTON_DPAD_DOWN if i < 20 else JOY_BUTTON_DPAD_UP)
+		reached = _focus_has("Back")
+	_check(reached, "The d-pad reaches Back")
+	await _pad(JOY_BUTTON_A)
+	await _frames(4)
+	_check(is_instance_valid(hud.comfort) and not hud.comfort.visible, "A closes Comfort settings")
+
+	await _pad(JOY_BUTTON_START)
+	await _frames(6)
+	_check(explorer.active and not hud.start_card.visible, "Start resumes play")
+
+	# The journal (codex) and the ending are the other two screens the child
+	# must reach without a mouse.
+	await _pad(JOY_BUTTON_LEFT_SHOULDER)
+	await _frames(6)
+	_check(hud.codex_open(), "LB opens the codex")
+	await _pad(JOY_BUTTON_LEFT_SHOULDER)
+	await _frames(6)
+	_check(not hud.codex_open() and explorer.active, "LB closes the codex")
+
+	hud.show_celebration_book()
+	await _frames(4)
+	_check(hud.celebration_book_open(), "The ending book opens over play")
+	_check(hud.celebration_return.has_focus(), "The ending book hands focus to its button")
+	await _pad(JOY_BUTTON_A)
+	await _frames(4)
+	_check(not hud.celebration_book_open() and explorer.active, "A closes the ending book")
+
+	hud._show_comfort()
+	await _frames(3)
+	await _pad(JOY_BUTTON_B)
+	await _frames(4)
+	_check(not hud.comfort.visible, "B cancels out of Comfort settings")
+
+	await _pad(JOY_BUTTON_START)
+	await _frames(4)
+	await _pad(JOY_BUTTON_B)
+	await _frames(4)
+	_check(explorer.active and not hud.start_card.visible, "B leaves the pause card")
+
+
+func _focus_text() -> String:
+	var owner := root.gui_get_focus_owner()
+	if owner is Button:
+		return (owner as Button).text
+	return str(owner)
+
+
+func _focus_has(word: String) -> bool:
+	var owner := root.gui_get_focus_owner()
+	if owner is Button:
+		return (owner as Button).text.begins_with(word)
+	return false
+
+
+func _pad(button: int) -> void:
+	var down := InputEventJoypadButton.new()
+	down.button_index = button
+	down.pressed = true
+	Input.parse_input_event(down)
+	await _frames(2)
+	var up := InputEventJoypadButton.new()
+	up.button_index = button
+	up.pressed = false
+	Input.parse_input_event(up)
+	await _frames(2)

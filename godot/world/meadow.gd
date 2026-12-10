@@ -202,6 +202,7 @@ func _ready() -> void:
 	explorer.pause_requested.connect(_pause)
 	explorer.narration_requested.connect(_replay)
 	explorer.codex_requested.connect(func() -> void: hud.toggle_codex())
+	explorer.advance_requested.connect(hud.advance_caption)
 	explorer.tool_changed.connect(func(whisk: bool) -> void:
 		sound.effect("tool")
 		_record(catalog.lines.whisk if whisk else catalog.lines.bolt)
@@ -395,7 +396,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.toggle_codex()
 		get_viewport().set_input_as_handled()
 		return
-	if not explorer.active and not hud.modal_open() and (event.is_action_pressed("start") or (entered and event.is_action_pressed("pause"))):
+	# The pad's A is bound to "start" as well as "jump". Before the first entry
+	# that is a shortcut into the game; after it, A belongs to the pause card's
+	# buttons, or no menu on the card can ever be pressed with the pad.
+	var cancel_press: bool = event.is_action_pressed("ui_cancel") \
+		or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B)
+	if not explorer.active and not hud.modal_open() and ((not entered and event.is_action_pressed("start")) or (entered and (event.is_action_pressed("pause") or cancel_press))):
 		_enter()
 		get_viewport().set_input_as_handled()
 

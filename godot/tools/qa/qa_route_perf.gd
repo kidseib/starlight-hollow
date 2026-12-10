@@ -16,7 +16,14 @@ const FPS_FLOOR := 45.0
 
 func _scenario() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	root.size = Vector2i(1280, 720)
+	# The preset under test comes from the environment so one probe can sample
+	# each level on the same route. Every level is sampled at 1920x1080, the
+	# handheld screen, so the numbers answer the 1080p question.
+	var want := OS.get_environment("QA_QUALITY").to_lower()
+	if want in ["low", "medium", "high"]:
+		game.hud.set_quality(want)
+	root.size = Vector2i(1920, 1080)
+	print("QA_SAMPLE quality=%s window=%dx%d" % [game.hud.quality, root.size.x, root.size.y])
 	Engine.max_fps = 0
 	var waited := 0
 	while waited < 3600:

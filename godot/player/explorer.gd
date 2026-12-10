@@ -6,6 +6,8 @@ signal pause_requested
 signal target_changed(target: ZapTarget)
 signal tool_changed(is_whisk: bool)
 signal codex_requested
+## A tap or press that is not on a control: advance the line that is up.
+signal advance_requested
 signal zap_fired
 signal jumped
 signal landed
@@ -258,6 +260,7 @@ func _handle_touch(event: InputEvent) -> void:
 			thumb = ((event.position - Vector2(spots.move)) / 56.0).limit_length()
 		elif look_finger == -1:
 			look_finger = event.index
+			advance_requested.emit()
 	elif event is InputEventScreenDrag:
 		if event.index == move_finger:
 			thumb = ((event.position - Vector2(spots.move)) / 56.0).limit_length()

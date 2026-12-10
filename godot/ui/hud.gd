@@ -1,5 +1,7 @@
 extends Control
 
+const VideoQuality = preload("res://ui/video_quality.gd")
+
 signal entered
 signal legacy_imported(code: String)
 
@@ -60,6 +62,9 @@ var codex_was_active := false
 var save: AdventureSave
 var voice_player: AudioStreamPlayer
 var settings := ConfigFile.new()
+var quality := "low"
+var quality_button: Button
+var fullscreen_button: Button
 var captions_enabled := true
 ## Held by the opening cinematic: captions must stay readable while the
 ## explorer is deliberately inactive, or every spoken cinematic line is silent
@@ -217,6 +222,9 @@ func _ready() -> void:
 	caption.offset_top = 6
 	caption.offset_bottom = -6
 	caption_card.hide()
+	# The title card is shown before any menu call runs, so it hands focus to
+	# Play here; otherwise the very first screen has no reachable button.
+	enter_button.call_deferred("grab_focus")
 
 
 func hold_captions() -> void:
@@ -275,6 +283,13 @@ func _input(event: InputEvent) -> void:
 		close_celebration_book()
 		get_viewport().set_input_as_handled()
 		return
+	# B is the pad's cancel. It closes the panel it is on, so a child never has
+	# to find a Back button to get out of settings.
+	var cancel: bool = event.is_action_pressed("ui_cancel") \
+		or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B)
+	if cancel and _close_top_modal():
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventJoypadButton:
 		pad_active = true
 	elif event is InputEventJoypadMotion:
@@ -282,6 +297,37 @@ func _input(event: InputEvent) -> void:
 			pad_active = true
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		pad_active = false
+	# This Godot build's GUI never forwards a joypad accept to the focused
+	# control, so A answered nothing in every menu. Press the focused button
+	# here, on the real event, and mark it handled so no second path repeats it.
+	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A:
+		if _press_focused():
+			get_viewport().set_input_as_handled()
+
+
+func _close_top_modal() -> bool:
+	for panel in [comfort, options, gate, import_window]:
+		if is_instance_valid(panel) and panel.visible:
+			_close_modal(panel)
+			return true
+	return false
+
+
+func _press_focused() -> bool:
+	var owner := get_viewport().gui_get_focus_owner()
+	if owner == null or not owner.is_visible_in_tree():
+		return false
+	if owner is CheckButton:
+		var check := owner as CheckButton
+		check.button_pressed = not check.button_pressed
+		return true
+	if owner is BaseButton:
+		var button := owner as BaseButton
+		if button.disabled or button is OptionButton:
+			return false
+		button.pressed.emit()
+		return true
+	return false
 
 
 ## The one-line control legend, in whichever device's words apply right now.
@@ -350,6 +396,12 @@ func hide_menu() -> void:
 func say(line: String, duration: float) -> void:
 	caption.text = line
 	caption_time = maxf(2.0, duration + 0.35)
+
+
+## A tap that misses every button advances the line that is up.
+func advance_caption() -> void:
+	if caption_time > 0.4:
+		caption_time = 0.05
 
 
 func _draw() -> void:
@@ -476,8 +528,41 @@ func set_opening(found: int, total: int) -> void:
 	opening_total = total
 
 
+## The world writes its prompts with keyboard words. A pad shows its own.
 func set_prompt(value: String) -> void:
-	prompt_text = value
+	prompt_text = _device_words(value)
+
+
+func _device_words(value: String) -> String:
+	if not pad_active:
+		return value
+	return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X")
+
+
+func set_quality(value: String) -> void:
+	quality = VideoQuality.normalize(value)
+	VideoQuality.apply(quality, get_tree(), explorer.camera)
+	if is_instance_valid(quality_button):
+		quality_button.text = "Video quality: " + VideoQuality.label(quality)
+	_store_video("quality", quality)
+
+
+func _cycle_quality() -> void:
+	var at := VideoQuality.LEVELS.find(quality)
+	set_quality(VideoQuality.LEVELS[(at + 1) % VideoQuality.LEVELS.size()])
+
+
+func _toggle_fullscreen() -> void:
+	var on := not VideoQuality.is_fullscreen()
+	VideoQuality.set_fullscreen(on)
+	if is_instance_valid(fullscreen_button):
+		fullscreen_button.text = "Fullscreen: " + ("On" if on else "Off")
+	_store_video("fullscreen", on)
+
+
+func _store_video(key: String, value: Variant) -> void:
+	settings.set_value("video", key, value)
+	_save_settings()
 
 
 
@@ -513,6 +598,9 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 	explorer.sensitivity = settings.get_value("comfort", "sensitivity", 1.0)
 	voice_player.volume_db = linear_to_db(maxf(settings.get_value("comfort", "voice", 1.0), 0.0001))
 	effects_volume = settings.get_value("comfort", "effects", 0.7)
+	quality = VideoQuality.normalize(settings.get_value("video", "quality", "low"))
+	VideoQuality.apply(quality, get_tree(), explorer.camera)
+	VideoQuality.set_fullscreen(bool(settings.get_value("video", "fullscreen", false)))
 	# Capture the project defaults once, before any saved remap. A later
 	# profile/bind reload must not treat an already-remapped key as the default,
 	# otherwise Reset to defaults would preserve the remap it is meant to undo.
@@ -660,6 +748,8 @@ func _show_comfort() -> void:
 			if effects_changed.is_valid():
 				effects_changed.call(v)
 		, "effects")
+		quality_button = _button(list, "Video quality: " + VideoQuality.label(quality), _cycle_quality)
+		fullscreen_button = _button(list, "Fullscreen: " + ("On" if VideoQuality.is_fullscreen() else "Off"), _toggle_fullscreen)
 		_button(list, "Change keyboard keys", _show_keys)
 		_button(list, "Back", func() -> void: _close_modal(comfort))
 	_open_modal(comfort)
@@ -1028,6 +1118,10 @@ func _close_modal(panel: PanelContainer) -> void:
 
 func _button(root: Control, text: String, action: Callable) -> Button:
 	var button := Button.new()
+	# A pad's A press never reaches a release-mode button through the GUI, so a
+	# child holding only a controller could not press anything. Press mode is
+	# also the quicker feel: the button answers the moment the thumb moves.
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	button.text = text
 	button.custom_minimum_size.y = 37
 	root.add_child(button)
