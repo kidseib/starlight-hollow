@@ -10,8 +10,9 @@ extends "res://tools/qa/qa_base.gd"
 ## the old 0.409 into real leaf pixels and holes without guessing.
 ##
 ## It then tries the material candidates on the live tree materials and prints
-## the same split for each. The shipped fix is the one that moves the near
-## leaves, not the sky.
+## the same split for each, to show which cause moves the near leaves. No world
+## change ships with this probe: the occluder attempts are recorded in
+## docs/qa/146-canopy-step.md.
 
 const EYE := 1.45
 const GRID := Vector2i(32, 18)
@@ -46,7 +47,7 @@ func _scenario() -> void:
 	_check(leaf_mats.size() > 0, "Leaf materials found (%d)" % leaf_mats.size())
 	_read_sun()
 	_check(sun_energy > 0.0, "The sun is on (energy %.2f)" % sun_energy)
-	_stand()
+	await _stand()
 
 	var shown := await _frame("canopy-shown")
 	_hide_trees(true)
@@ -159,11 +160,7 @@ func _frame(name: String) -> Image:
 func _hide_trees(shut: bool) -> void:
 	for node in tree_nodes:
 		node.visible = not shut
-	# The inner crowns are children of the tree root, not of the mesh nodes, so
-	# they must go too: a frame that hides the leaves but keeps the occluder
-	# reads the occluder as sky and reports a false hole.
-	for node: Node in root.find_children("InnerCrown", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).visible = not shut
+
 
 
 ## Split one band by the paired frame: changed pixels are leaves, unchanged
