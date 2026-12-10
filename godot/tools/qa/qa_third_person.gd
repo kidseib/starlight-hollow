@@ -51,7 +51,14 @@ func _scenario() -> void:
 	_check(run_hits == 0, "the camera stayed out of geometry while running (%d hits)" % run_hits)
 	await _frames(12)
 
-	# Jump, fall, land.
+	# Jump, fall, land. The measurements below are the first-person-tuned
+	# numbers read from the chase camera: apex, air time, framing and hits.
+	var jump_from: float = ex.global_position.y
+	var jump_apex: float = jump_from
+	var jump_frames := 0
+	var jump_near := 99.0
+	var jump_far := 0.0
+	var apex_screen := Vector2.ZERO
 	_key(KEY_SPACE, true)
 	await _frames(3)
 	_check(ex.current_clip == "jump_up", "the jump plays jump_up (%s)" % ex.current_clip)
@@ -59,10 +66,21 @@ func _scenario() -> void:
 	var saw_fall := false
 	for i in 140:
 		await physics_frame
+		jump_frames = i
+		jump_near = minf(jump_near, ex.camera_distance)
+		jump_far = maxf(jump_far, ex.camera_distance)
+		if ex.global_position.y > jump_apex:
+			jump_apex = ex.global_position.y
+			apex_screen = _body_screen()
 		if ex.current_clip == "fall":
 			saw_fall = true
 		if ex.is_on_floor() and i > 8:
 			break
+	var view := Vector2(root.size)
+	print("RETUNE jump apex=%.2f air=%.2fs camera=%.2f..%.2f body=%s" % [jump_apex - jump_from, jump_frames / 60.0, jump_near, jump_far, str(apex_screen.round())])
+	_check(apex_screen.x > view.x * 0.1 and apex_screen.x < view.x * 0.9 \
+		and apex_screen.y > view.y * 0.1 and apex_screen.y < view.y * 0.9,
+		"the jump keeps the body on screen (%s of %s)" % [str(apex_screen.round()), str(view)])
 	_check(saw_fall, "the descent plays fall")
 	for i in 60:
 		await physics_frame
@@ -82,6 +100,14 @@ func _scenario() -> void:
 			saw_glide = true
 			break
 	_check(saw_glide and ex.current_clip == "glide", "the held jump glides and plays glide (%s)" % ex.current_clip)
+	var glide_y: float = ex.global_position.y
+	var glide_screen := _body_screen()
+	await _seconds(0.5)
+	var glide_rate: float = (glide_y - ex.global_position.y) / 0.5
+	print("RETUNE glide rate=%.2f m/s camera=%.2f body=%s" % [glide_rate, ex.camera_distance, str(glide_screen.round())])
+	_check(glide_rate > 0.2 and glide_rate < 4.0, "the glide descends at %.2f m/s" % glide_rate)
+	_check(glide_screen.x > view.x * 0.1 and glide_screen.x < view.x * 0.9,
+		"the glide keeps the body on screen (%s)" % str(glide_screen.round()))
 	var glide_hits: int = await _watch(20)
 	_check(glide_hits == 0, "the camera stayed out of geometry while gliding (%d hits)" % glide_hits)
 	_key(KEY_SPACE, false)
@@ -98,6 +124,7 @@ func _scenario() -> void:
 	var shelf = game.island.ledge
 	_check(shelf != null, "the Falls carries its ledge shelf")
 	if shelf != null:
+		print("RETUNE ledge base=%.2f lip_above_base=%.2f" % [ex.global_position.y, shelf.top - ex.global_position.y])
 		print("LEDGE start=%s" % str(ex.global_position.round()))
 		var first: bool = await _walk_to(Vector3(4.2, 0.0, 32.2), 1.2, 18.0)
 		print("LEDGE walk1=%s at=%s" % [str(first), str(ex.global_position.round())])
@@ -121,6 +148,10 @@ func _scenario() -> void:
 			await physics_frame
 			if ex.is_on_floor():
 				break
+		var pre_grab: float = ex.global_position.y
+		print("RETUNE ledge lip=%.2f above_stand=%.2f at=%s" % [shelf.top, shelf.top - pre_grab, str(ex.global_position.round())])
+		_check(shelf.top - pre_grab > 2.5 and shelf.top - pre_grab < 5.0,
+			"the lip is %.2f m above the grab stand" % (shelf.top - pre_grab))
 		print("LEDGE at=%s reach=%s grab=%d yaw=%.2f" % [str(ex.global_position.round()), str(shelf.can_reach(ex.global_position)), ex.grab_state, ex.rotation.y])
 		Input.action_press("forward")
 		await _frames(5)
@@ -297,6 +328,12 @@ func _assist_band(target: ZapTarget, side: Vector3) -> float:
 		d += 0.02
 	explorer.aim_assist = true
 	return edge
+
+
+func _body_screen() -> Vector2:
+	if not is_instance_valid(explorer) or explorer.camera == null:
+		return Vector2.ZERO
+	return explorer.camera.unproject_position(explorer.global_position + Vector3(0, 1.0, 0))
 
 
 func _camera_inside() -> bool:
