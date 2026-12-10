@@ -10,7 +10,17 @@ const GROUND_RECT := Rect2(0.20, 0.88, 0.60, 0.10)
 
 
 func _scenario() -> void:
-	await _seconds(2.5)
+	# The 0.228 baseline of the first run was the FirstViewWarmupVeil, not the
+	# meadow. Wait exactly as `qa_look` does, or the table measures a dark card.
+	var waited := 0
+	while waited < 3600:
+		var veil_up: bool = is_instance_valid(game.hud) and game.hud.get_node_or_null("FirstViewWarmupVeil") != null
+		if is_instance_valid(explorer) and explorer.active and not veil_up:
+			break
+		await physics_frame
+		waited += 1
+	await _seconds(2.0)
+	print("CHILD ready waited=%d active=%s" % [waited, str(explorer.active)])
 	var sky := game.get_tree().root.find_child("StarlightLanternSky", true, false)
 	if sky == null:
 		_check(false, "The lantern's sky group exists")
@@ -44,6 +54,22 @@ func _scenario() -> void:
 		var fall := baseline - value
 		rows.append("| %d | %s | %s | %s | %.3f | %+.3f |" % [i, child.name, child.get_class(), size, value, fall])
 		print("CHILD index=%d name=%s class=%s size=%s ground=%.3f fall=%+.3f" % [i, child.name, child.get_class(), size, value, fall])
+	# `NextReturnLanterns` re-shows itself every frame, so hiding it proves nothing.
+	# Hide its own meshes one at a time: the slab must be one of them.
+	for i: Node in sky.get_children():
+		var inner := i as Node3D
+		if inner == null or inner.get_child_count() == 0:
+			continue
+		for j in inner.get_child_count():
+			var leaf := inner.get_child(j) as Node3D
+			if leaf == null:
+				continue
+			var was := leaf.visible
+			leaf.visible = false
+			var value := await _shot_ground("leaf-%s-%02d" % [inner.name, j], sky)
+			leaf.visible = was
+			print("CHILD_LEAF parent=%s index=%d name=%s class=%s size=%s in_tree=%s ground=%.3f fall=%+.3f" % [
+				inner.name, j, leaf.name, leaf.get_class(), _aabb_text(leaf), str(leaf.is_visible_in_tree()), value, baseline - value])
 	var abs_path := ProjectSettings.globalize_path("res://../docs/qa/141-lantern-children.md")
 	var file := FileAccess.open(abs_path, FileAccess.WRITE)
 	if file != null:

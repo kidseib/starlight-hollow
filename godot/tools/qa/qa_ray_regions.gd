@@ -1,0 +1,206 @@
+extends "res://tools/qa/qa_base.gd"
+
+## Measurement only. No look value is changed: this probe answers "where is the
+## pale slab" and "what is actually sky" with rays, and gives the trunk a stand
+## that can see its foot.
+##
+## 1. Slab and grass: unproject named screen points through the live camera, cast
+##    a physics ray, print the node path, material name, albedo, shading mode and
+##    distance.
+## 2. Regions from rays, not from a screen band: a 32x18 grid of rays from the
+##    camera; no hit = sky, a hit on the terrain body within 6 m = near ground,
+##    past 6 m = far ground, anything else = scenery. The image brightness behind
+##    each class is averaged with the pixel count.
+
+const EYE := 1.45
+const GRID := Vector2i(32, 18)
+const NEAR_M := 6.0
+
+const VIEWS := [
+	["meadow-01-spawn", 0.0, 0.0, 0.0, 0.0],  # real stand/look read below
+]
+
+var probe_space: PhysicsDirectSpaceState3D
+
+
+func _scenario() -> void:
+	if DisplayServer.get_name() == "headless":
+		capture_enabled = false
+	var waited := 0
+	while waited < 3600:
+		var veil_up: bool = is_instance_valid(game) and is_instance_valid(game.hud) and game.hud.get_node_or_null("FirstViewWarmupVeil") != null
+		if is_instance_valid(explorer) and explorer.active and not veil_up:
+			break
+		await physics_frame
+		waited += 1
+	await _seconds(2.0)
+	_check(explorer.active, "The world is playing (waited %d frames)" % waited)
+	probe_space = explorer.get_world_3d().direct_space_state
+
+	var spawn: Vector3 = explorer.global_position
+	var forward := -explorer.global_transform.basis.z
+	await _masked_shot("meadow-01-spawn", spawn, spawn + Vector3(forward.x, 0.0, forward.z) * 10.0 + Vector3(0, 0.1, 0), true)
+	await _masked_shot("meadow-02-market-8m", Vector3(0.90, 0.0, 5.90), Vector3(6.60, 1.20, 0.20), false)
+	await _masked_shot("meadow-03-market-4m", Vector3(1.15, 0.0, 5.40), Vector3(4.80, 1.10, 3.40), false)
+	await _masked_shot("meadow-04-market-counter", Vector3(5.00, 0.0, 1.80), Vector3(6.60, 1.00, 0.20), false)
+	var bridge := Vector3(PondBridgeFrame.CENTRE.x, 0.0, PondBridgeFrame.CENTRE.z)
+	await _masked_shot("meadow-06-bridge-pond", bridge + Vector3(-9.0, 0.0, 5.0), bridge + Vector3(0.0, 0.9, 0.0), false)
+	# The Star Tree stands at (0, 4). This stand is 8 m south of it and looks at
+	# the trunk's middle; the distance is proved by a ray, not by the grid.
+	await _masked_shot("meadow-07-trunk-8m", Vector3(0.0, 0.0, 12.0), Vector3(0.0, 3.2, 4.0), false)
+	if await _travel("falls"):
+		await _shot_ledge()
+
+
+## Frames the view exactly as `qa_look._shot` does, then measures it.
+func _masked_shot(name: String, stand: Vector3, look: Vector3, sample: bool) -> void:
+	if not capture_enabled:
+		print("MASK_SKIP name=%s (capture disabled)" % name)
+		return
+	var ground: float = game.island._ground_at(stand.x, stand.z)
+	explorer.global_position = Vector3(stand.x, ground + 0.05, stand.z)
+	explorer.velocity = Vector3.ZERO
+	_aim_at(look)
+	explorer.camera.global_position = Vector3(stand.x, ground + EYE, stand.z)
+	explorer.camera.look_at(look, Vector3.UP)
+	explorer.camera.make_current()
+	await _frames(20)
+	for i in 10:
+		await RenderingServer.frame_post_draw
+	_ensure_playing()
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	var png := out_dir.path_join(name + ".png")
+	var image: Image = root.get_texture().get_image()
+	image.save_png(png)
+	if sample:
+		_pixel_rays(image)
+	_render_mask(name, image)
+
+
+## The slab pixels were picked by eye from the real spawn frame: a flat pale card
+## fills the lower half. Grass is the green strip at the hedge line.
+func _pixel_rays(image: Image) -> void:
+	var w := image.get_width()
+	var h := image.get_height()
+	var point := Vector2(0.50, 0.70)
+	_ray_pixel("slab-1", point, w, h)
+	_ray_pixel("slab-2", Vector2(0.15, 0.80), w, h)
+	_ray_pixel("slab-3", Vector2(0.85, 0.75), w, h)
+	_ray_pixel("slab-4-top", Vector2(0.50, 0.45), w, h)
+	_ray_pixel("grass-1", Vector2(0.42, 0.33), w, h)
+	_ray_pixel("grass-2", Vector2(0.35, 0.30), w, h)
+
+
+func _ray_pixel(label: String, uv: Vector2, w: int, h: int) -> void:
+	var camera: Camera3D = explorer.camera
+	var view := camera.get_viewport().get_visible_rect().size
+	var origin := camera.project_ray_origin(uv * view)
+	var dir := camera.project_ray_normal(uv * view)
+	var hit := _physics(origin, dir)
+	var image_px := Vector2i(int(uv.x * w), int(uv.y * h))
+	print("PIXEL %s uv=(%.2f,%.2f) -> %s" % [label, uv.x, uv.y, hit])
+	print("PIXEL_MAT %s path=%s material=%s albedo=%s shading=%s distance=%.2f" % [
+		label, hit["path"], hit["material"], hit["albedo"], hit["shading"], hit["distance"]])
+
+
+## The nearest physics hit, with the material of the mesh the collider owns.
+func _physics(origin: Vector3, dir: Vector3) -> Dictionary:
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 400.0, 1)
+	query.exclude = [explorer.get_rid()]
+	var hit := probe_space.intersect_ray(query)
+	if hit.is_empty():
+		return {"path": "sky (no hit)", "material": "-", "albedo": "-", "shading": "-", "distance": -1.0}
+	var collider := hit["collider"] as Node
+	var path := str(collider.get_path()) if collider != null else "?"
+	var distance: float = origin.distance_to(hit["position"])
+	var material := "-"
+	var albedo := "-"
+	var shading := "-"
+	var owner_path := path
+	var node: Node = collider
+	while node != null and not (node is MeshInstance3D):
+		node = node.get_parent()
+	var mesh_item := node as MeshInstance3D
+	if mesh_item != null:
+		owner_path = str(mesh_item.get_path())
+		if mesh_item.mesh != null and mesh_item.mesh.get_surface_count() > 0:
+			var mat := mesh_item.mesh.surface_get_material(0)
+			if mesh_item.material_override != null:
+				mat = mesh_item.material_override
+			if mat != null:
+				material = String(mat.resource_name) if mat.resource_name != "" else mat.get_class()
+				if mat is StandardMaterial3D:
+					albedo = str((mat as StandardMaterial3D).albedo_color)
+					shading = str((mat as StandardMaterial3D).shading_mode)
+				elif mat is ShaderMaterial:
+					albedo = "shader"
+					shading = "shader"
+	return {"path": owner_path, "material": material, "albedo": albedo, "shading": shading, "distance": distance}
+
+
+func _render_mask(name: String, image: Image) -> void:
+	var camera: Camera3D = explorer.camera
+	var view := camera.get_viewport().get_visible_rect().size
+	var w := image.get_width()
+	var h := image.get_height()
+	var groups := {}
+	for y in GRID.y:
+		for x in GRID.x:
+			var uv := Vector2((float(x) + 0.5) / GRID.x, (float(y) + 0.5) / GRID.y)
+			var origin := camera.project_ray_origin(uv * view)
+			var dir := camera.project_ray_normal(uv * view)
+			var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 400.0, 1)
+			query.exclude = [explorer.get_rid()]
+			var hit := probe_space.intersect_ray(query)
+			var kind := "sky"
+			if not hit.is_empty():
+				var collider := hit["collider"] as Node
+				var path := str(collider.get_path()) if collider != null else ""
+				var distance: float = origin.distance_to(hit["position"])
+				if path.contains("Ground") or path.contains("terrain"):
+					kind = "near" if distance <= NEAR_M else "far"
+				else:
+					kind = "scenery"
+			var px := Vector2i(clampi(int(uv.x * w), 0, w - 1), clampi(int(uv.y * h), 0, h - 1))
+			var c := image.get_pixelv(px)
+			var lum := 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+			if not groups.has(kind):
+				groups[kind] = [0.0, 0]
+			groups[kind][0] += lum
+			groups[kind][1] += 1
+	var line := ""
+	for kind: String in ["near", "far", "sky", "scenery"]:
+		if groups.has(kind):
+			line += "%s=%.3f/%d " % [kind, groups[kind][0] / maxf(groups[kind][1], 1), groups[kind][1]]
+		else:
+			line += "%s=none/0 " % kind
+	var ratio: float = (groups["near"][0] / groups["near"][1]) / maxf((groups["sky"][0] / maxf(groups["sky"][1], 1)) if groups.has("sky") else 0.0, 0.001)
+	print("MASK name=%s grid=%dx%d %s near_sky=%.2f file=%s" % [name, GRID.x, GRID.y, line, ratio, png_free(name)])
+
+
+func png_free(name: String) -> String:
+	return name + ".png"
+
+
+func _shot_ledge() -> void:
+	var found := root.find_children("*", "LedgeShelf", true, false)
+	if found.is_empty():
+		return
+	var ledge := found[0] as LedgeShelf
+	var at := ledge.global_position
+	var face: Vector3 = ledge.face if ledge.face.length() > 0.1 else Vector3(0, 0, 1)
+	var stand := at + face * 6.5 + Vector3(5.5, 0.0, 0.0)
+	await _masked_shot("meadow-05-ledge-below", stand, at + Vector3(0.0, 2.30, 0.0), false)
+
+
+func _travel(zone: String) -> bool:
+	if game.island.id == zone:
+		return true
+	game.island.portal_reached.emit(zone)
+	for i in 600:
+		if game.island.id == zone:
+			await _frames(90)
+			return true
+		await physics_frame
+	return false
