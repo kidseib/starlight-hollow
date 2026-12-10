@@ -44,4 +44,18 @@ func _scenario() -> void:
 	close.queue_free()
 	ex.camera.current = true
 	await _frames(4)
-	_check(true, "three stills captured")
+
+	# Ground level at the foot of the ridge, so the stone base and the grass top
+	# are both in frame.
+	var base := Camera3D.new()
+	game.add_child(base)
+	base.fov = 52.0
+	base.global_position = Vector3(-6.2, game.island._ground_at(-6.2, 29.6) + 0.42, 29.6)
+	base.look_at(Vector3(-8.4, game.island._ground_at(-8.4, 26.0) + 0.45, 26.0), Vector3.UP)
+	base.current = true
+	await _frames(8)
+	await _capture("middle-ridge-base")
+	base.queue_free()
+	ex.camera.current = true
+	await _frames(4)
+	_check(true, "four stills captured")

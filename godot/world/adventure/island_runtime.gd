@@ -1135,7 +1135,7 @@ func _add_falls_middle() -> void:
 	#    to the shore kit.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 0x1561
-	var grass := Scenery.material(AdventureContent.color(int(definition.palette.get("grassA", 0x7FA96E))).darkened(0.06), 0.98)
+	var grass := Scenery.material(AdventureContent.color(int(definition.palette.get("grassA", 0x7FA96E))).darkened(0.16), 0.99)
 	var ridge_mesh := BoxMesh.new()
 	ridge_mesh.size = Vector3(2.6, 1.0, 2.0)
 	ridge_mesh.material = grass
@@ -1145,12 +1145,13 @@ func _add_falls_middle() -> void:
 	var ridge_spots: Array[Transform3D] = []
 	var x := -3.2
 	while x > -13.8:
-		var z := 26.0 + rng.randf_range(-0.3, 0.3)
-		var ground := _ground_at(x, z)
-		var height := rng.randf_range(0.42, 0.62)
-		var basis := Basis(Vector3.UP, rng.randf_range(-0.10, 0.10))
-		basis = basis.scaled(Vector3(1.0, height, rng.randf_range(0.85, 1.15)))
-		ridge_spots.append(Transform3D(basis, Vector3(x + rng.randf_range(-0.2, 0.2), ground + height * 0.5 - 0.10, z)))
+		for row in 2:
+			var z := 25.7 + float(row) * 1.1 + rng.randf_range(-0.2, 0.2)
+			var ground := _ground_at(x, z)
+			var height := (0.26 if row == 0 else 0.38) + rng.randf_range(-0.04, 0.05)
+			var basis := Basis(Vector3.UP, rng.randf_range(-0.10, 0.10))
+			basis = basis.scaled(Vector3(1.0, height, rng.randf_range(0.85, 1.15)))
+			ridge_spots.append(Transform3D(basis, Vector3(x + rng.randf_range(-0.2, 0.2), ground + height * 0.5 - 0.08, z)))
 		x -= rng.randf_range(1.9, 2.4)
 	ridge.instance_count = ridge_spots.size()
 	for i in ridge_spots.size():
