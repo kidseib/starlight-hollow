@@ -9,11 +9,17 @@ Colour lives in one 64x64 palette image sampled per face. That keeps the model
 at one material and one draw call without vertex colours, which this Godot's
 glTF importer leaves switched off on the material.
 
+The nine clips are authored in place at the game's own numbers: 6.8 m/s run, a
+0.50 s rise to the jump apex, a 0.42 s ledge pull and a 1.32 m hang under the
+lip. Legs are solved with two-bone IK, so a planted foot travels exactly
+6.8 m/s backwards under the body and does not skate.
+
 Run:
   blender -b -P tools/build_player.py -- --shots /tmp/player-149
 Writes godot/assets/models/player.glb and the requested stills.
 """
 import sys
+import math
 from math import cos, sin, pi, tau, sqrt
 from pathlib import Path
 
@@ -556,6 +562,367 @@ print("PLAYER_STATS tris=%d verts=%d polys=%d bones=%d materials=%d uv=%d" % (
     triangles, len(geometry.vertices), len(geometry.polygons), len(rig_data.bones),
     len(geometry.materials), len(geometry.uv_layers)))
 
+# --- animation -------------------------------------------------------------
+# Bone space notes: the up bones (spine, chest, head) lean forward on -X; the
+# down bones (thigh, upper arm) swing forward on +X; the shin flexes back on
+# -X. The hips bone's local Y is world +Z, so a vertical drop is location.y.
+FPS = 30
+bpy.context.scene.render.fps = FPS
+for _bone in rig.pose.bones:
+    _bone.rotation_mode = "XYZ"
+
+THIGH_LEN = 0.39
+SHIN_LEN = 0.32
+HIP_REST = 0.855
+ANKLE_REST = 0.145
+
+
+def _clamp(value, low, high):
+    return max(low, min(high, value))
+
+
+def _leg(forward, drop, toe):
+    """Sagittal two-bone solve: thigh forward, knee flex, foot counter (deg)."""
+    span = math.hypot(drop, forward)
+    # A leg at full stretch must solve to exactly zero, or every "neutral" pose
+    # would carry a few degrees of knee bend and no one-shot would blend clean.
+    if span >= THIGH_LEN + SHIN_LEN - 0.0004:
+        return math.degrees(math.atan2(forward, drop)), 0.0, 0.0
+    d = min(span, THIGH_LEN + SHIN_LEN - 0.0015)
+    psi = math.atan2(forward, drop)
+    alpha = math.acos(_clamp(
+        (THIGH_LEN * THIGH_LEN + d * d - SHIN_LEN * SHIN_LEN) / (2.0 * THIGH_LEN * d),
+        -1.0, 1.0))
+    inner = math.acos(_clamp(
+        (THIGH_LEN * THIGH_LEN + SHIN_LEN * SHIN_LEN - d * d) / (2.0 * THIGH_LEN * SHIN_LEN),
+        -1.0, 1.0))
+    thigh = math.degrees(psi + alpha)
+    knee = math.degrees(math.pi - inner)
+    return thigh, knee, knee - thigh + toe
+
+
+def _pose():
+    return {}
+
+
+def _bone(pose, name, x=0.0, y=0.0, z=0.0, lx=0.0, ly=0.0, lz=0.0):
+    pose[name] = (x, y, z, lx, ly, lz)
+
+
+def _hips(pose, drop=0.0):
+    # The hips bone points up: its local Y is world +Z.
+    pose["hips"] = (0.0, 0.0, 0.0, 0.0, drop, 0.0)
+
+
+def _leg_side(pose, side, forward, hip_drop, lift, toe):
+    drop = (HIP_REST + hip_drop) - (ANKLE_REST + lift)
+    thigh, knee, foot = _leg(forward, drop, toe)
+    suffix = ".L" if side < 0 else ".R"
+    _bone(pose, "thigh" + suffix, x=thigh)
+    _bone(pose, "shin" + suffix, x=-knee)
+    _bone(pose, "foot" + suffix, x=foot)
+
+
+def _arm_side(pose, side, swing=0.0, lift=0.0, elbow=0.0, shoulder=0.0):
+    suffix = ".L" if side < 0 else ".R"
+    _bone(pose, "shoulder" + suffix, x=shoulder)
+    _bone(pose, "upper_arm" + suffix, x=swing, z=-side * lift)
+    _bone(pose, "forearm" + suffix, x=elbow)
+
+
+def _apply(pose):
+    for pb in rig.pose.bones:
+        value = pose.get(pb.name)
+        if value is None:
+            pb.rotation_euler = (0.0, 0.0, 0.0)
+            pb.location = (0.0, 0.0, 0.0)
+        else:
+            pb.rotation_euler = (math.radians(value[0]), math.radians(value[1]), math.radians(value[2]))
+            pb.location = (value[3], value[4], value[5])
+
+
+def _smooth(k):
+    k = _clamp(k, 0.0, 1.0)
+    return k * k * (3.0 - 2.0 * k)
+
+
+def _row(rows, u, index):
+    """Smoothstep through a table of (phase, value...) rows."""
+    for i in range(len(rows) - 1):
+        first, second = rows[i], rows[i + 1]
+        if u <= second[0] or i == len(rows) - 2:
+            span = second[0] - first[0]
+            k = 0.0 if span <= 0.0 else _smooth((u - first[0]) / span)
+            return first[index] + (second[index] - first[index]) * k
+    return rows[-1][index]
+
+
+def idle(u):
+    p = _pose()
+    breath = sin(tau * u)
+    shift = sin(tau * u + 1.9)
+    drop = -0.004 + 0.004 * cos(tau * u)
+    _hips(p, drop)
+    _leg_side(p, -1, 0.0, drop, 0.0, 0.0)
+    _leg_side(p, 1, 0.0, drop, 0.0, 0.0)
+    _bone(p, "spine", x=-1.0 - 0.6 * breath, y=0.8 * sin(tau * u + 0.7), z=1.2 * shift)
+    _bone(p, "chest", x=-0.8 - 1.1 * breath, y=-0.6 * sin(tau * u + 0.7), z=0.8 * shift)
+    _bone(p, "neck", x=0.6 * breath, y=1.2 * sin(tau * u + 0.4))
+    _bone(p, "head", x=-0.8 + 0.7 * breath, y=2.4 * sin(tau * u + 1.1), z=-0.8 * shift)
+    _arm_side(p, -1, swing=1.6 * breath, lift=1.0 + 0.8 * shift, elbow=6.0 + 2.0 * breath)
+    _arm_side(p, 1, swing=-1.2 * breath, lift=1.0 - 0.8 * shift, elbow=6.0 - 1.6 * breath)
+    return p
+
+
+RUN_STANCE = 0.2315   # of the 0.4 s cycle: 0.0926 s at 6.8 m/s = 0.63 m of foot travel
+
+
+def _foot_cycle(u):
+    """Ankle forward, lift and toe roll for one leg over one run cycle.
+
+    In stance the ankle moves backwards at exactly 6.8 m/s relative to the
+    body, which is the speed the game slides the body forward, so the foot is
+    planted. Stance lasts 0.0926 s and covers 0.63 m, inside the leg's reach.
+    """
+    if u < RUN_STANCE:
+        s = u / RUN_STANCE
+        forward = 0.30 - 0.63 * s
+        lift = 0.0
+        toe = 6.0 - 38.0 * s
+    else:
+        s = (u - RUN_STANCE) / (1.0 - RUN_STANCE)
+        forward = -0.33 + 0.63 * _smooth(s)
+        lift = 0.28 * sin(pi * s) ** 0.9
+        toe = -32.0 + 38.0 * (s ** 1.2)
+    return forward, lift, toe
+
+
+def run(u):
+    p = _pose()
+    drop = -0.10 - 0.035 * cos(2.0 * tau * (u - 0.125))
+    _hips(p, drop)
+    left = _foot_cycle(u)
+    right = _foot_cycle((u + 0.5) % 1.0)
+    _leg_side(p, -1, left[0], drop, left[1], left[2])
+    _leg_side(p, 1, right[0], drop, right[1], right[2])
+    # A chase camera sees almost no sagittal motion: the lean, the elbows out
+    # and the heel lift are what make the sprint read from 4 m.
+    _bone(p, "spine", x=-10.0 - 2.0 * cos(2.0 * tau * u), y=5.0 * cos(tau * u), z=2.5 * sin(tau * u))
+    _bone(p, "chest", x=-8.0 - 2.0 * cos(2.0 * tau * u + 0.6), y=8.0 * cos(tau * u), z=-2.0 * sin(tau * u))
+    _bone(p, "neck", x=5.0)
+    _bone(p, "head", x=8.0 + 1.5 * cos(2.0 * tau * u), y=-6.0 * cos(tau * u), z=1.2 * sin(tau * u))
+    swing = 42.0 * cos(tau * u)
+    _arm_side(p, -1, swing=-swing, lift=14.0, elbow=78.0 + 12.0 * cos(tau * u + 0.5),
+        shoulder=-3.0 * cos(tau * u))
+    _arm_side(p, 1, swing=swing, lift=14.0, elbow=78.0 - 12.0 * cos(tau * u + 0.5),
+        shoulder=3.0 * cos(tau * u))
+    _bone(p, "hand.L", x=-6.0)
+    _bone(p, "hand.R", x=-6.0)
+    return p
+
+
+def jump_up(u):
+    """0.50 s to the apex: crouch, push, reach, then settle arms for the blend."""
+    p = _pose()
+    if u < 0.2:
+        e = _smooth(u / 0.2)
+        drop, lean, swing, elbow, toe = -0.10 * e, 10.0 * e, -30.0 * e, 20.0 * e, 0.0
+        lift = 6.0 * e
+    elif u < 0.5:
+        e = _smooth((u - 0.2) / 0.3)
+        drop = -0.10 + 0.10 * e
+        lean = 10.0 - 18.0 * e
+        swing = -30.0 + 150.0 * e
+        elbow = 20.0 - 10.0 * e
+        toe = -25.0 * e
+        lift = 6.0 * e
+    else:
+        e = _smooth((u - 0.5) / 0.5)
+        drop = 0.0
+        lean = -8.0 + 8.0 * e
+        swing = 120.0 - 120.0 * e
+        elbow = 10.0 - 10.0 * e
+        toe = -25.0 + 25.0 * e
+        lift = 6.0 * (1.0 - e)
+    _hips(p, drop)
+    _leg_side(p, -1, 0.0, drop, 0.0, toe)
+    _leg_side(p, 1, 0.0, drop, 0.0, toe)
+    _bone(p, "spine", x=-lean, z=0.0)
+    _bone(p, "chest", x=-lean * 0.7)
+    _bone(p, "neck", x=lean * 0.5)
+    _bone(p, "head", x=lean * 0.6)
+    _arm_side(p, -1, swing=swing, lift=lift, elbow=elbow)
+    _arm_side(p, 1, swing=swing, lift=lift, elbow=elbow)
+    return p
+
+
+def fall(u):
+    p = _pose()
+    drop = -0.02
+    _hips(p, drop)
+    _bone(p, "spine", x=-4.0 - 1.0 * sin(tau * u), z=1.5 * sin(tau * u + 0.6))
+    _bone(p, "chest", x=-3.0, y=2.0 * sin(tau * u + 0.3))
+    _bone(p, "neck", x=2.0)
+    _bone(p, "head", x=4.0 + 1.0 * sin(tau * u + 1.2), y=-3.0 * sin(tau * u + 0.4))
+    _arm_side(p, -1, swing=-8.0, lift=62.0 + 3.0 * sin(tau * u), elbow=18.0 + 4.0 * sin(tau * u + 1.0))
+    _arm_side(p, 1, swing=-8.0, lift=62.0 - 3.0 * sin(tau * u), elbow=18.0 - 4.0 * sin(tau * u + 1.0))
+    _leg_side(p, -1, 0.16, drop, 0.03, 16.0)
+    _leg_side(p, 1, -0.14, drop, 0.05, 20.0)
+    return p
+
+
+def land(u):
+    """0.10 s squash, then a settle that returns exactly to neutral."""
+    p = _pose()
+    if u <= 0.27:
+        e = (u / 0.27) ** 2
+        drop = -0.14 * e
+        lean = 16.0 * e
+        swing = 34.0 * e
+        elbow = 26.0 * e
+        lift = 10.0 * e
+    else:
+        k = (u - 0.27) / 0.73
+        e = cos(k * pi * 0.5)
+        drop = -0.14 * e + 0.012 * sin(k * pi)
+        lean = 16.0 * e
+        swing = 34.0 * e
+        elbow = 26.0 * e
+        lift = 10.0 * e
+    _hips(p, drop)
+    _leg_side(p, -1, 0.0, drop, 0.0, 0.0)
+    _leg_side(p, 1, 0.0, drop, 0.0, 0.0)
+    _bone(p, "spine", x=-lean)
+    _bone(p, "chest", x=-lean * 0.6)
+    _bone(p, "neck", x=lean * 0.4)
+    _bone(p, "head", x=lean * 0.5)
+    _arm_side(p, -1, swing=swing, lift=lift, elbow=elbow)
+    _arm_side(p, 1, swing=swing, lift=lift, elbow=elbow)
+    return p
+
+
+def glide(u):
+    p = _pose()
+    drop = -0.02
+    _hips(p, drop)
+    _bone(p, "spine", x=-12.0 + 1.5 * sin(tau * u), z=1.5 * sin(tau * u + 0.9))
+    _bone(p, "chest", x=-8.0 + 1.0 * sin(tau * u + 0.4), y=2.0 * sin(tau * u))
+    _bone(p, "neck", x=6.0)
+    _bone(p, "head", x=8.0 + 1.0 * sin(tau * u + 1.3), y=-2.0 * sin(tau * u))
+    _arm_side(p, -1, swing=-6.0, lift=78.0 + 3.0 * sin(tau * u), elbow=8.0)
+    _arm_side(p, 1, swing=-6.0, lift=78.0 - 3.0 * sin(tau * u), elbow=8.0)
+    _leg_side(p, -1, -0.10, drop, 0.04, 22.0)
+    _leg_side(p, 1, -0.26, drop, 0.10, 26.0)
+    return p
+
+
+def grab(u):
+    """Neutral to the hang under the lip: hands at 1.32 m above the feet."""
+    p = _pose()
+    e = _smooth(u)
+    drop = -0.12 * e
+    _hips(p, drop)
+    _leg_side(p, -1, 0.06 * e, drop, 0.02 * e, 20.0 * e)
+    _leg_side(p, 1, 0.06 * e, drop, 0.02 * e, 20.0 * e)
+    _bone(p, "spine", x=-4.0 * e)
+    _bone(p, "chest", x=-2.0 * e)
+    _bone(p, "neck", x=2.0 * e)
+    _bone(p, "head", x=4.0 * e)
+    _arm_side(p, -1, swing=150.0 * e, lift=10.0 * e, elbow=18.0 * e)
+    _arm_side(p, 1, swing=150.0 * e, lift=10.0 * e, elbow=18.0 * e)
+    return p
+
+
+# phase, hip drop, arm swing, elbow, foot forward, foot lift, toe, spine, chest, neck, head
+PULL_ROWS = [
+    (0.00, -0.12, 150.0, 18.0, 0.06, 0.02, 20.0, -4.0, -2.0, 2.0, 4.0),
+    (0.45, 0.18, 70.0, 80.0, 0.42, 0.44, 16.0, -22.0, -14.0, 8.0, 12.0),
+    (0.80, 0.10, 28.0, 34.0, 0.26, 0.30, 8.0, -12.0, -8.0, 4.0, 6.0),
+    (1.00, 0.00, 0.0, 0.0, 0.00, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0),
+]
+
+
+def pull_up(u):
+    """0.433 s: hang, pull to a knee tuck, then stand neutral for the blend."""
+    p = _pose()
+    drop = _row(PULL_ROWS, u, 1)
+    _hips(p, drop)
+    _leg_side(p, -1, _row(PULL_ROWS, u, 4), drop, _row(PULL_ROWS, u, 5), _row(PULL_ROWS, u, 6))
+    _leg_side(p, 1, _row(PULL_ROWS, u, 4), drop, _row(PULL_ROWS, u, 5), _row(PULL_ROWS, u, 6))
+    _bone(p, "spine", x=_row(PULL_ROWS, u, 7))
+    _bone(p, "chest", x=_row(PULL_ROWS, u, 8))
+    _bone(p, "neck", x=_row(PULL_ROWS, u, 9))
+    _bone(p, "head", x=_row(PULL_ROWS, u, 10))
+    lift = 10.0 * (1.0 - _smooth(u))
+    _arm_side(p, -1, swing=_row(PULL_ROWS, u, 2), lift=lift, elbow=_row(PULL_ROWS, u, 3))
+    _arm_side(p, 1, swing=_row(PULL_ROWS, u, 2), lift=lift, elbow=_row(PULL_ROWS, u, 3))
+    return p
+
+
+def interact(u):
+    """A small reach with the right hand, then back to neutral."""
+    p = _pose()
+    if u < 0.45:
+        e = _smooth(u / 0.45)
+    elif u < 0.62:
+        e = 1.0
+    else:
+        e = 1.0 - _smooth((u - 0.62) / 0.38)
+    drop = -0.03 * e
+    _hips(p, drop)
+    _leg_side(p, -1, 0.0, drop, 0.0, 0.0)
+    _leg_side(p, 1, 0.0, drop, 0.0, 0.0)
+    _bone(p, "spine", x=-9.0 * e, y=-4.0 * e)
+    _bone(p, "chest", x=-5.0 * e, y=-5.0 * e)
+    _bone(p, "neck", x=-4.0 * e)
+    _bone(p, "head", x=-8.0 * e)
+    _arm_side(p, 1, swing=62.0 * e, lift=6.0 * e, elbow=24.0 * e)
+    _arm_side(p, -1, swing=-10.0 * e, lift=4.0 * e, elbow=8.0 * e)
+    _bone(p, "hand.R", x=-20.0 * e)
+    return p
+
+
+CLIPS = [
+    ("idle", 90, idle),
+    ("run", 12, run),
+    ("jump_up", 15, jump_up),
+    ("fall", 18, fall),
+    ("land", 11, land),
+    ("glide", 24, glide),
+    ("grab", 8, grab),
+    ("pull_up", 13, pull_up),
+    ("interact", 14, interact),
+]
+CLIP_ACTIONS = {}
+
+rig.animation_data_create()
+actions = []
+for name, frames, clip in CLIPS:
+    action = bpy.data.actions.new(name)
+    action.use_fake_user = True
+    rig.animation_data.action = action
+    for frame in range(frames + 1):
+        _apply(clip(frame / frames))
+        for pb in rig.pose.bones:
+            pb.keyframe_insert("rotation_euler", frame=frame, group=pb.name)
+            pb.keyframe_insert("location", frame=frame, group=pb.name)
+    for curve in action.fcurves:
+        for point in curve.keyframe_points:
+            point.interpolation = "LINEAR"
+    try:
+        action.use_frame_range = True
+        action.frame_start = 0.0
+        action.frame_end = float(frames)
+    except AttributeError:
+        pass
+    actions.append(action)
+    CLIP_ACTIONS[name] = action
+    print("PLAYER_CLIP %-8s frames=%d length=%.3fs" % (name, frames, frames / FPS))
+
+rig.animation_data.action = None
+_apply({})
+print("PLAYER_CLIPS %s" % ",".join(action.name for action in actions))
+
 # --- export ----------------------------------------------------------------
 bpy.ops.object.select_all(action="DESELECT")
 rig.select_set(True)
@@ -565,7 +932,12 @@ bpy.ops.export_scene.gltf(
     filepath=str(OUT),
     export_format="GLB",
     use_selection=True,
-    export_animations=False,
+    export_animations=True,
+    export_animation_mode="ACTIONS",
+    export_frame_range=False,
+    export_force_sampling=True,
+    export_optimize_animation_size=False,
+    export_anim_slide_to_zero=True,
     export_skins=True,
     export_yup=True,
 )
@@ -631,3 +1003,44 @@ if "--shots" in sys.argv:
         scene.render.filepath = str(shots / (name + ".png"))
         bpy.ops.render.render(write_still=True)
         print("PLAYER_SHOT %s" % scene.render.filepath)
+
+# --- pose sheet (debug) ------------------------------------------------------
+# Workbench side renders of the key animation poses. Fast enough to iterate on
+# and enough to see whether a knee or elbow bends the wrong way.
+if "--poses" in sys.argv:
+    pose_dir = Path(sys.argv[sys.argv.index("--poses") + 1])
+    pose_dir.mkdir(parents=True, exist_ok=True)
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.light = "STUDIO"
+    scene.display.shading.color_type = "TEXTURE"
+    scene.display.shading.show_shadows = False
+    scene.display.shading.show_cavity = True
+    scene.render.resolution_x = 520
+    scene.render.resolution_y = 760
+    scene.render.film_transparent = False
+    pose_camera = bpy.data.objects.get("Sheet")
+    if pose_camera is None:
+        camera_data = bpy.data.cameras.new("Sheet")
+        camera_data.type = "ORTHO"
+        camera_data.ortho_scale = 1.95
+        pose_camera = bpy.data.objects.new("Sheet", camera_data)
+        bpy.context.collection.objects.link(pose_camera)
+    pose_camera.data.type = "ORTHO"
+    pose_camera.data.ortho_scale = 2.1
+    scene.camera = pose_camera
+    pose_camera.location = (4.6, 1.6, 1.0)
+    pose_camera.rotation_euler = (Vector((0, 0, 0.85)) - Vector(pose_camera.location)).to_track_quat("-Z", "Y").to_euler()
+    poses = [
+        ("run", 0), ("run", 2), ("run", 3), ("run", 5), ("run", 6), ("run", 9),
+        ("jump_up", 2), ("jump_up", 8), ("fall", 0), ("land", 3),
+        ("glide", 0), ("grab", 8), ("pull_up", 5), ("interact", 7),
+    ]
+    for name, frame in poses:
+        rig.animation_data.action = CLIP_ACTIONS[name]
+        scene.frame_set(frame)
+        scene.render.filepath = str(pose_dir / ("%s-%02d.png" % (name, frame)))
+        bpy.ops.render.render(write_still=True)
+        print("PLAYER_POSE %s" % scene.render.filepath)
+    rig.animation_data.action = None
+    _apply({})

@@ -97,10 +97,11 @@ existing treasure vocabulary. The moon landmark's new wonder
 
 ## Project-generated work
 
-- `assets/models/player.glb` (the third-person explorer body) is original
-  project artwork, made with Blender 4.5.3 from `tools/build_player.py`. The GLB
-  SHA-256 is
-  `b0443221ddf36a6e16894862b584857a4a592ec75c12dce4b5821dc43d0c5383`.
+- `assets/models/player.glb` (the third-person explorer body and its nine
+  clips: idle, run, jump_up, fall, land, glide, grab, pull_up, interact) is
+  original project artwork, made with Blender 4.5.3 from
+  `tools/build_player.py`. The GLB SHA-256 is
+  `90049ece2a32c547ed264bcd388b862b5289b2b07fa7a53231f702258ddfa9b5`.
 
 - `assets/models/wishing_lantern.glb` is original project artwork, made with
   Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
