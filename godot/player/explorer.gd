@@ -275,7 +275,7 @@ func _build_held_blaster() -> void:
 ## that should run out along the fingers, and a roll about that axis.
 const GRIP_TABLE := {
 	"blaster": [Vector3(0.0, -0.17, 0.0), Vector3(0.0, 0.0, -1.0), 0.0],
-	"whisk": [Vector3(0.0, -0.22, 0.0), Vector3(0.0, 1.0, 0.0), 0.0],
+	"whisk": [Vector3(0.0, -0.16, 0.0), Vector3(0.0, 1.0, 0.0), 0.0],
 }
 const HAND_GRIP_DEPTH := 0.04
 
