@@ -1,6 +1,14 @@
 # Starlight Hollow — agent handoff
 
-Updated: 10 December 2026 (153). The newest work is **the falls ground, the
+Updated: 10 December 2026 (154). The newest work is **an edge for the falls**.
+The tree was audited at 24e0f7f and its findings fixed (foam path deleted, a find
+no longer swallows a holding line, the speech marker tested by type). The falls
+now has one MultiMesh stone lip with three posts at 0.103 -> 0.113 structure,
+fourth of five zones. The terrain layers cost 3.6 fps as written and 0.0 fps now
+that they reuse the ground's own detail samples. `qa_base` owns the probe
+walkers; suite 59/59, pad 30/0. Next: the flat green middle of the falls.
+
+Updated: 10 December 2026 (153). The previous work is **the falls ground, the
 find voices and a find that always speaks**. The terrain shader has optional
 scree, run-off and foam layers, off by default; the falls asks for scree 0.44 and
 run-off 0.34, reading 0.101 -> 0.105 structure and 72 -> 77 colours. A foam band

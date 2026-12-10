@@ -89,11 +89,16 @@ Behaviour is unchanged, quoted after the move:
   same falls figure within noise.
 - `qa_find_line`: **22 checks, 0 failures** (`153-find-line7`).
 
-## 5. Gates
+## 5. Gates on this tree
 
-- Full suite on this tree: see the line below.
-- Pad probe: see the line below.
+- Full suite: **SUITE PASSED — 59 of 59 scripts, 0 failures** (`154-suite`).
+  The first run of this tree failed one script (`qa_third_person`, a parse error:
+  the shared caption watcher was named `_watch`, which that probe already uses
+  with a frame count). It is `_watch_captions` now, and the suite is green.
+- Pad probe: **30 checks, 0 failures** (`154-pad2`).
 - `qa_falls_cost`: 3 checks, 0 failures (`153-cost-4`).
+- Look probe: 7 checks, 0 failures (`153-look-7`). Find probe: 22/0
+  (`153-find-line7`). Third person 46/0, Meadow return 14/0 after the rename.
 
 ## 6. Not proven
 
