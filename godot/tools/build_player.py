@@ -919,6 +919,31 @@ def interact(u):
     return p
 
 
+# --- the hold pose -----------------------------------------------------------
+# The child carried the Starbolt on `hand.R` while the clips kept swinging that
+# arm, so the tool floated in front of a hand that was not holding it. Each
+# animated clip now gets a twin with the right arm locked in a hold: upper arm
+# down and a little in, forearm bent across the body, fist at hip height. The
+# left arm, the legs, the hips and the cape come from the same clip, so the body
+# still moves like the same child.
+HOLD = dict(shoulder=0.0, upper_x=-12.0, upper_z=9.0, elbow=64.0, hand_x=6.0)
+
+
+def _hold_arm(pose):
+    """Replace the right arm with the hold shape, whatever the clip did."""
+    _bone(pose, "shoulder.R", x=HOLD["shoulder"])
+    _bone(pose, "upper_arm.R", x=HOLD["upper_x"], z=HOLD["upper_z"])
+    _bone(pose, "forearm.R", x=HOLD["elbow"])
+    _bone(pose, "hand.R", x=HOLD["hand_x"])
+    return pose
+
+
+def _hold(base):
+    def clip(u):
+        return _hold_arm(base(u))
+    return clip
+
+
 CLIPS = [
     ("idle", 90, idle),
     ("run", 12, run),
@@ -929,6 +954,16 @@ CLIPS = [
     ("grab", 8, grab),
     ("pull_up", 13, pull_up),
     ("interact", 14, interact),
+    # The hold twins: same body, same timing, a still right arm.
+    ("idle_hold", 90, _hold(idle)),
+    ("run_hold", 12, _hold(run)),
+    ("jump_hold", 15, _hold(jump_up)),
+    ("fall_hold", 18, _hold(fall)),
+    ("land_hold", 11, _hold(land)),
+    ("glide_hold", 24, _hold(glide)),
+    ("grab_hold", 8, _hold(grab)),
+    ("pull_up_hold", 13, _hold(pull_up)),
+    ("interact_hold", 14, _hold(interact)),
 ]
 CLIP_ACTIONS = {}
 
@@ -1072,6 +1107,8 @@ if "--poses" in sys.argv:
         ("run", 0), ("run", 2), ("run", 3), ("run", 5), ("run", 6), ("run", 9),
         ("jump_up", 2), ("jump_up", 8), ("fall", 0), ("land", 3),
         ("glide", 0), ("grab", 8), ("pull_up", 5), ("interact", 7),
+        ("idle_hold", 0), ("run_hold", 3), ("run_hold", 9), ("jump_hold", 8),
+        ("glide_hold", 12), ("grab_hold", 4), ("interact_hold", 7),
     ]
     for name, frame in poses:
         rig.animation_data.action = CLIP_ACTIONS[name]
