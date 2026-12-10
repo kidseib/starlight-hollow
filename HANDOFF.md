@@ -1,6 +1,14 @@
 # Starlight Hollow — agent handoff
 
-Updated: 10 December 2026 (154). The newest work is **an edge for the falls**.
+Updated: 10 December 2026 (155). The newest work is **the child holds the tools**.
+The Starbolt and the Leafwhisk ride a BoneAttachment3D on hand.R in third person
+with one seat written in bone space, so every clip carries them; first person
+keeps its view model alone. qa_held_tool 24/0, cost -0.3 fps. The stamped build
+is godot/build/windows-11.38-tools (godot-alpha.11.22, 198,237,496 B) and the
+ally zip is refreshed from it. Next: the grip is placed by eye and the whisk
+needs its own run and grip stills.
+
+Updated: 10 December 2026 (154). The previous work is **an edge for the falls**.
 The tree was audited at 24e0f7f and its findings fixed (foam path deleted, a find
 no longer swallows a holding line, the speech marker tested by type). The falls
 now has one MultiMesh stone lip with three posts at 0.103 -> 0.113 structure,
