@@ -624,17 +624,4 @@ func ember_point(i: int) -> Vector3:
 ## top fills the lower half of the first frame. Skip every non-ground collider and
 ## ask again, so the path always lies on the grass.
 func _ground(x: float, z: float) -> float:
-	var exclude: Array[RID] = []
-	for attempt in 8:
-		var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
-		ray.exclude = exclude
-		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-		if hit.is_empty():
-			return 0.0
-		var collider := hit["collider"] as Node
-		if collider != null and str(collider.name).contains("Ground"):
-			return hit["position"].y
-		if collider == null:
-			return hit["position"].y
-		exclude.append(collider.get_rid())
-	return 0.0
+	return GroundProbe.height(self, x, z)

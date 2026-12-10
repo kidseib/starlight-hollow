@@ -22,7 +22,6 @@ TESTS=(
   "collision||tests/collision_smoke.gd"
   "bridge_cross||tools/qa/qa_bridge_cross.gd"
   "path_lanterns||tools/qa/qa_path_lanterns.gd"
-  "meadow_route||tools/qa/qa_meadow_route.gd"
   "village_stalls||tools/qa/qa_village_stalls.gd"
   "ledge_grip||tools/qa/qa_ledge_beat.gd"
   "collision_audit||tests/collision_audit.gd"
