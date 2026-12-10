@@ -79,6 +79,8 @@ and only the two MultiMesh rings were missing.
 | `rock-raw-5mm-nothing.png` | the raw `Rock_1` mesh in open ground: nothing on screen |
 | `rock-fixed-0-55m.png` | the same spot, same camera, the fixed mesh: a rock |
 | `falls-steps-and-foot.png` | the falls from the chase camera; the steps and ramp draw |
+| `pond-rim-chase.png` | **the view that matters**: the child on the south bank, the real chase camera looking down at the rim |
+| `pond-rim-chase-east.png` | the same from the east bank |
 | `pond-rim-wide.png` | straight down on the pond from 24 m, with the rim ring on |
 | `pond-rim-low.png` | the pond from 13 m, looking across the water |
 | `falls-foot-row-wide.png` | down on the ridge foot from 9 m |
@@ -116,13 +118,22 @@ above the ground, negative = sunk below it.
 | built piece | instances | worst float | worst sink |
 |---|---|---|---|
 | pond rim (`PondRimStones`) | 22 | **+0.213 m** at (-14.4, 13.8) | −0.060 m at (-21.8, 11.7) |
+| pond rim, after the drop to the ground | 22 | **−0.077 m** (nothing floats) | −0.156 m at (-21.8, 11.7) |
 | falls foot row (`FallsRidgeFoot`) | 10 | +0.056 m at (-7.8, 27.4) | −0.042 m at (-5.4, 27.0) |
 | grove stones (`GroveEdges`, box mesh) | 18 | +0.064 m at (-9.1, 23.9) | −0.086 m at (-4.6, 29.2) |
 
-**Worst case: a pond rim stone floats 0.21 m above the bank.** The rim stones sit
-at `WATER_LEVEL + 0.24` while the bank rises away from the water, so the stones on
-the high side hang in the air. The foot row and the grove stones are within
-6–9 cm, which reads as stones bedded in grass.
+**Worst case was a pond rim stone floating 0.21 m above the bank.** The rim stones
+sat at `WATER_LEVEL + 0.24` while the bank rises away from the water, so the
+stones on the high side hung in the air. The foot row and the grove stones are
+within 6–9 cm, which reads as stones bedded in grass.
+
+**Fixed:** each rim stone now sits on the ground under it, sunk 0.05 m
+(`height_at` per stone). After the drop the worst float is **−0.077 m** — that is,
+the highest stone's underside is 7.7 cm below the ground, so **no stone floats** —
+and the deepest is **−0.156 m** at (-21.8, 11.7). Eight of the 22 stones stand
+where the ground is below the waterline; those keep their foot at
+`WATER_LEVEL − 0.05` instead of going under the water (`POND_RIM_GROUND
+stones=22 clamped_to_water=8`).
 
 | run | mean fps | frames under 45 | comparable to the 67 fps morning range? |
 |---|---|---|---|

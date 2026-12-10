@@ -47,7 +47,7 @@ The seat is now written in the **hand bone's own space**, once:
 | tool | grip point (prop space) | outward axis | hand-to-handle | prop axis to forearm | fist to handle |
 |---|---|---|---|---|---|
 | Starbolt (`blaster.glb`, 0.62) | `(0, -0.17, 0)` | `-Z` (muzzle) | **0.040 m** | **0°** | touching |
-| Leafwhisk (`leafwhisk.glb`, 0.52) | `(0, -0.22, 0)` | `+Y` (brush end) | **0.040 m** | **0°** | touching |
+| Leafwhisk (`leafwhisk.glb`, 0.52) | `(0, -0.16, 0)` | `+Y` (brush end) | **0.040 m** | **0°** | on the handle, a third down |
 
 The angle between the prop axis and the forearm axis is zero by construction:
 the same rotation that seats the prop sends its axis down the forearm. The
@@ -89,7 +89,8 @@ arm. The body-root number is printed beside it so nothing is hidden.
 | `jump-behind.png`, `jump-three-quarter.png` | in the air, the arm still in the hold shape |
 | `glide-behind.png`, `glide-three-quarter.png` | gliding, tool still in the hand |
 | `grip-close-blaster.png` | the mitten on the Starbolt's grip, barrel out along the forearm |
-| `grip-close-whisk.png` | the mitten on the Leafwhisk's handle |
+| `grip-close-whisk.png` | the mitten on the Leafwhisk's handle, first try: the fist sat at the very top |
+| `grip-close-whisk-2.png` | the mitten on the Leafwhisk's handle after the grip moved 0.06 m down it |
 
 I looked at the idle, run, glide and both close stills. **The fist sits on the
 handle in both close shots.** The Starbolt's burst through the back of the mitten
@@ -138,7 +139,9 @@ this pass: ally zip `5c16aa8e…46e6`, 11.38 exe `5fff61e6…7976`, 11.37 exe
 ## Not proved
 
 - No human, controller or child review of the hold. The son is the real test.
-- The whisk's fist is at the top of its handle, not the middle; it would read
-  better slightly lower.
+- The whisk's grip point moved from `(0, -0.22, 0)` to `(0, -0.16, 0)`, which
+  puts the fist about a third down the handle with the rest of the handle below
+  it. I judged that by eye from `grip-close-whisk-2.png`; the handle was not
+  measured from the model's geometry.
 - The 3/4 stills were taken from a camera parented to the child, not the chase
   camera.
