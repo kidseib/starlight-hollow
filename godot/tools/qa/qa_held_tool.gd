@@ -99,6 +99,21 @@ func _scenario() -> void:
 	await _frames(6)
 	_check(ex.held_blaster.visible, "the held prop returns with third person")
 
+	# The Leafwhisk is the second tool: the same bone, the same seat, one prop at
+	# a time. The switch is the game's own flag, so this is the real swap.
+	_check(ex.held_whisk != null, "the child carries a held Leafwhisk too")
+	ex.using_whisk = true
+	ex._apply_view()
+	await _frames(6)
+	_check(ex.held_whisk.visible, "the held Leafwhisk shows when the whisk is out")
+	_check(not ex.held_blaster.visible, "the held Starbolt hides when the whisk is out")
+	_check(not ex.whisk.visible, "the first-person whisk stays hidden in third person")
+	await _capture("whisk-chase")
+	ex.using_whisk = false
+	ex._apply_view()
+	await _frames(6)
+	_check(ex.held_blaster.visible and not ex.held_whisk.visible, "the swap back leaves one tool in hand")
+
 
 func _hand_point(ex) -> Vector3:
 	var bone: int = ex.body_skeleton.find_bone("hand.R")
