@@ -23,6 +23,11 @@ func _run() -> void:
         explorer.position = game.spawn.origin + Vector3.UP * 0.05
         explorer.velocity = Vector3.ZERO
         await _frames(45)
+        # The tool models live in the first-person rig; the third-person view has
+        # its own probe. Ask for first person once the game is really playing.
+        if explorer.active and explorer.third_person:
+                explorer.toggle_view()
+                await _frames(3)
         _check(explorer.is_on_floor(), "Explorer starts on the meadow floor")
         _check(explorer.blaster.visible and explorer.blaster.is_visible_in_tree(), "The Starbolt model is visible on boot")
         _check(explorer.blaster.find_children("*", "MeshInstance3D", true, false).size() >= 8, "The Starbolt ships its full model")

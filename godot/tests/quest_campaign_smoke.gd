@@ -16,11 +16,7 @@ func _run() -> void:
     _boot()
     await _frames(5)
     await _wake_meadow()
-    # This guard teleports, zaps and checks quest/portal state; it is not a
-    # camera test. Use the first-person rig it was written on.
-    if explorer.third_person:
-        explorer.toggle_view()
-        await _frames(3)
+
     await _solve_shape()
     await _solve(game.island.lessons[0])
     _check(game.progress.island_unlocked("grove"), "Meadow signs open the normal campaign path")
@@ -464,9 +460,16 @@ func _zap(point: Vector3) -> void:
 
 
 func _aim(point: Vector3) -> void:
-    var offset := point - explorer.camera.global_position
+    # Aim with the state the look input sets. In first person the camera keeps a
+    # written child rotation, but the chase camera rewrites it every frame, so
+    # look_pitch is the only aim both views share.
+    var eye: Vector3 = explorer.camera.global_position
+    if explorer.third_person:
+        eye = explorer.global_position + Vector3(0, 1.45, 0)
+    var offset := point - eye
     explorer.rotation.y = atan2(-offset.x, -offset.z)
-    explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+    explorer.look_pitch = atan2(offset.y, Vector2(offset.x, offset.z).length())
+    explorer.camera.rotation.x = explorer.look_pitch
 
 
 func _key(code: Key, pressed: bool) -> void:

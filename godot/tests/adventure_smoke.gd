@@ -15,6 +15,10 @@ func _initialize() -> void:
 func _run() -> void:
 	_boot()
 	await _frames(5)
+	# The adventure chain is a first-person interaction test.
+	if game.explorer.active and game.explorer.third_person:
+		game.explorer.toggle_view()
+		await _frames(3)
 	if "--render-tour" in OS.get_cmdline_user_args():
 		await _render_tour()
 		await _stop_game()

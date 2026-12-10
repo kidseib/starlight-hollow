@@ -24,6 +24,10 @@ func _run() -> void:
 	await _frames(5)
 	game._begin_play()
 	await _frames(12)
+	# This gate is about the first-person eye against a doorway.
+	if game.explorer.active and game.explorer.third_person:
+		game.explorer.toggle_view()
+		await _frames(3)
 
 	var camera := explorer.camera
 	_check(explorer.camera_push.length() < 0.08, "The camera starts at the authored eye height")
