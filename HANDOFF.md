@@ -1,16 +1,15 @@
 # Starlight Hollow — agent handoff
 
-Updated: 9 December 2026. The current checkpoint is **the Falls ledge verb** on
-`godot-development` at `4ada09a`, stamped at
-`builds/2026-12-09_0050_11.24-ledge3-dev/` (197,532,928 B, SHA-256
-`b11a1712cdce0ce227d1eade3744a668cfe04ba33b84f74180bcaf90de90818a`). Press
-jump at the 3.19 m shelf and the hands catch that frame (10.4 ms harness, 0 ms
-engine); the stone on top pays only from there. Suite 49 scripts, 2,593 PASS /
-0 FAIL on the stamp tree; ch1 85.5 s, ch2 32/0, resume 8/0, route 39/0,
-returns 44/0, all five re-measured on the stamp's code `4ada09a`
-(`docs/iterations/113-gates-on-the-stamp.md`). Part B (one W-09 landmark) is not
-shipped; landmarks stay 6/10, and the four remaining targets must be enumerated
-by name before the next art pass.
+Updated: 10 December 2026. The current checkpoint is **the third-person
+merge** on `godot-development` at `4041268` (merge commit; the work branch is
+`third-person` at `1d1f6e7`). Third person is the default view: the animated
+22-bone body with a cape, a 4 m chase camera, and a toggle on V, pad RB, the
+Comfort View button and touch ◉; first person keeps the Starbolt. Retune on the
+merged tree: jump apex 2.88 m / 1.40 s, glide 1.17 m/s, ledge lip 3.19 m and
+3.79 m on top, camera 4.47 m with 0 hits through all three; no movement value
+changed. Next: the Ally build and the hardware pass; the reticle still sits on
+the child's back (raise the look-at point about 0.35 m or draw it at the aim
+ray's far point).
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last

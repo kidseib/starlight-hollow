@@ -14,6 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **You can see the explorer now.** The game starts behind a chase camera that shows the whole child — cape, arms and hair — and the body runs, jumps, glides, catches the Falls ledge and pulls up. Press **V**, the pad's **RB**, the Comfort screen's **View** button or the touch **◉** to switch between the wide view and the old first-person eye; first person keeps the Starbolt in hand. Jump, glide and ledge numbers did not change.
 - **The Meadow's path now answers you.** Dim gold embers float over the worn stones; run over one and it wakes with a rising note, and lighting the whole line makes the beacon flare and send a ring up its post. The line dims by itself after ten seconds, so you can run it again. The path also bends around the pond now instead of running into the water. Chapter 1 and chapter 2 are unchanged.
 - **The arch now ends the run on a want, and the Grove answers it.** Finish the worn line and the beacon sends a gold hoop of light through the gate; it settles upright on the Grove side with a lamp on the grass and a low three-note call, visible from where you stand. Walk through the arch and the same hoop is waiting where you land; walk to it and it swells and chimes. No prompt, no card, no new key. Chapter 1 and chapter 2 are unchanged.
 

@@ -37,6 +37,10 @@ func _scenario() -> void:
 		await _pad(JOY_BUTTON_A)
 		await _seconds(0.5)
 	_check(explorer.active, "The child is in control after the opening")
+	# The opening consumes the skip press, so the last pad event may have landed
+	# before play started. One live stick event in play is the child's own first
+	# move, and the legend must follow it.
+	await _pad_activity()
 
 	_check("A  Hop" in hud.control_hint(), "The legend shows pad words: " + hud.control_hint())
 	hud.set_prompt("Q  Leafwhisk  •  hold ✦ near a vine")
@@ -152,6 +156,15 @@ func _focus_has(word: String) -> bool:
 	if owner is Button:
 		return (owner as Button).text.begins_with(word)
 	return false
+
+
+func _pad_activity() -> void:
+	for value in [0.5, 0.0]:
+		var motion := InputEventJoypadMotion.new()
+		motion.axis = JOY_AXIS_TRIGGER_LEFT
+		motion.axis_value = value
+		Input.parse_input_event(motion)
+		await _frames(2)
 
 
 func _pad(button: int) -> void:

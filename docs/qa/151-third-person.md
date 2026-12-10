@@ -5,8 +5,8 @@ The animated body now drives the real player. The game moves the body; the
 sits about 4 m behind and 1.8 m up, a little to the side, and the child can
 switch back to the old first-person view at any moment.
 
-Branch `third-person`. `godot-development` stays at `024e006`; the Ally zip is
-untouched.
+Merged into `godot-development` at `4041268` (merge commit, no history rewrite);
+third person is the default view there and the Ally zip is untouched.
 
 ## The body in the game
 
@@ -74,8 +74,8 @@ person. In third person the zap flash starts at the right hand's bone.
 
 ## What the probes say
 
-`qa_third_person.gd` walks the opening in third person (branch only, in the
-suite): **34 checks, 0 failures**. The checks include:
+`qa_third_person.gd` walks the opening in third person (in the suite): **45
+checks, 0 failures**. The checks include:
 
 - third person is the default; the body shows; the blaster does not; the body
   idles at spawn.
@@ -92,6 +92,24 @@ suite): **34 checks, 0 failures**. The checks include:
 - `V` switches to first person (body hidden, blaster shown) and back; the toggle
   works mid-jump and returns to the same view.
 - the third-person aim finds the ledge stone and the use press fires.
+
+### The third-person retune
+
+The jump, ledge and glide were tuned for a first-person eye. On the merged tree,
+in third person (`qa_third_person.gd`, windowed):
+
+| move | number | camera |
+|---|---|---|
+| jump | apex 2.88 m, air 1.40 s, lands on `land` | 4.47 m, body at (576, 370) of 1152×648 |
+| glide | descends 1.13–1.17 m/s | 4.47 m, body at the same screen point, 0 hits |
+| ledge | lip 3.19 m, 2.81 m above the Falls base, ends at 3.79 m on top | 4.47 m, 0 hits across the grab and pull |
+
+The body sits at 50% × 57% of the frame during the jump and the glide, so the
+camera does not push it off screen. No movement value changed: no run speed,
+jump height, jump timing, ledge height or glide rate. No camera value changed
+either, because nothing measured wrong. The numbers cannot judge the mesh
+against the lip; the grab still `04-grab.png` shows the lip in front of the body
+and no cut.
 
 `qa_pad_arc.gd`: **28 checks, 0 failures**, including "The d-pad reaches the View
 button", "A switches the view", "The body follows the view", and "RB toggles the
