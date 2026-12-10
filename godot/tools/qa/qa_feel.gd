@@ -139,6 +139,17 @@ func _scenario() -> void:
 	await _seconds(0.5)
 	print("FEEL land rumble=%d" % _counter("rumble_events"))
 
+	# A still of the land puff, taken outside every timed loop.
+	var landed2 := [false]
+	ex.landed.connect(func() -> void: landed2[0] = true, CONNECT_ONE_SHOT)
+	ex.pending_jump = true
+	for i in 240:
+		await physics_frame
+		if landed2[0]:
+			break
+	await _frames(4)
+	await _capture("05-land-puff")
+
 	# A zap that hits: a clean target 3 m ahead, one use press.
 	var clean := ZapTarget.new(Vector3(0.4, 0.4, 0.4))
 	clean.name = "FeelTarget"

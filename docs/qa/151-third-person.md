@@ -111,6 +111,42 @@ either, because nothing measured wrong. The numbers cannot judge the mesh
 against the lip; the grab still `04-grab.png` shows the lip in front of the body
 and no cut.
 
+### The feel pass
+
+Measured on the windowed build at the Meadow spawn, before and after:
+
+| Item | Before | After |
+|---|---|---|
+| Camera settle after a 120 degree turn (within 5 cm) | 71 ms | 60–62 ms |
+| Camera settle after a jump land | 294 ms | 176–189 ms |
+| Camera dip on a land (third person) | 0 (the chase camera ignored `landing_dip`) | **0.053 m**, settled in 189 ms |
+| Land clip | `land` | `land` |
+| Body squash on a land | none (the rig carries none) | **0.915 scale** (8.5 %) for ~0.2 s |
+| Stop distance from full run | 0.24 m | 0.24 m (no constant changed) |
+| Start to full speed | 97 ms | 99–108 ms |
+| Jump apex / air | 3.08 m / 1.48 s | 3.08 m / 1.48 s |
+
+What changed in `godot/player/explorer.gd`: the chase camera head now adds
+`landing_dip`, so a land dips the third-person camera; the dip settles over
+0.19 s instead of 21 ms; the body squashes on a land (skipped under reduced
+motion); one shared particle emitter (`LandDust`) fires a puff on landings, on
+turns faster than 1.8 rad/s at run, and on every 1.55 m stride at run (skipped
+under reduced motion); short pad rumbles (70–130 ms) fire on a land, on a zap
+that hits and on a ledge grab, counted in `rumble_events` for the probes.
+
+Probe `qa_feel.gd` (windowed): **9 checks, 0 failures**, log
+`godot/build/qa/151-feel-final/qa_feel.log` (turn 60 ms, land 189 ms, cam dip
+0.053 m, squash 0.915, stop 0.24 m, turn puffs 2, run puffs 6, land rumble 2,
+zap rumble 3 to 4). The dust still is weak: a few small motes in some frames,
+not a cloud at the chase distance (`151-feel-after/05-land-puff.png` shows two
+of them by the feet). The turn puff is proven by a probe frame (`turn_puffs=2`);
+a pad-only turn still needs its own reading. The grab rumble is checked in
+`qa_third_person.gd` (one new check).
+
+Open: the puff should be bigger and brighter to read on the handheld; the
+first-person eye dip now settles in 0.19 s and has no FP still; dust and squash
+are skipped under reduced motion but the land dip is not.
+
 ### The reticle and the Comfort row
 
 The reticle belongs to the first-person eye: in third person the screen centre

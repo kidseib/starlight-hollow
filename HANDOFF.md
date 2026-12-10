@@ -13,8 +13,11 @@ first-person only (four stills, `godot/build/qa/151-reticle/`), and the Comfort
 View row follows every view change (pad 30/0). **Stamped build**
 `godot/build/windows-11.36-third`: exe 198,112,464 B, sha256 `bf4bd67f…83ca`,
 commit `5861c6d`, suite 59/59 exit 0; Ally zip 121,823,113 B, sha256
-`b7e3e7ee…ae8b`. Next: the handheld playtest on that zip, then the hardware
-pass.
+`b7e3e7ee…ae8b`. The feel pass (`60f8afc`) adds the land dip (0.053 m), a
+0.915 body squash, dust on lands/turns/footfalls and short rumbles on
+land/zap/grab; turn settle 60 ms, land settle 189 ms, stop 0.24 m unchanged.
+Next: the handheld playtest on that zip, the hardware pass, a bigger dust puff
+and a first-person still of the land dip.
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last

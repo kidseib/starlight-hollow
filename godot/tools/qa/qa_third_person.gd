@@ -158,6 +158,7 @@ func _scenario() -> void:
 		print("LEDGE at=%s reach=%s grab=%d yaw=%.2f" % [str(ex.global_position.round()), str(shelf.can_reach(ex.global_position)), ex.grab_state, ex.rotation.y])
 		Input.action_press("forward")
 		await _frames(5)
+		var rumble_before: int = ex.rumble_events
 		_key(KEY_SPACE, true)
 		var saw_grab := false
 		var saw_pull := false
@@ -176,6 +177,7 @@ func _scenario() -> void:
 		Input.action_release("forward")
 		_check(saw_grab, "the lip catch plays grab")
 		_check(saw_pull, "the pull plays pull_up")
+		_check(ex.rumble_events > rumble_before, "the lip catch rumbles (%d -> %d)" % [rumble_before, ex.rumble_events])
 		_check(ex.global_position.y > shelf.top - 0.2,
 			"the child ends on top (%.2f vs %.2f)" % [ex.global_position.y, shelf.top])
 		_check(ledge_hits == 0, "the camera stayed out of geometry at the ledge (%d hits)" % ledge_hits)

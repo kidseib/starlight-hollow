@@ -449,7 +449,7 @@ func _physics_process(delta: float) -> void:
 		# The landing carries weight: a short body squash, a puff at the feet
 		# and a small pad answer. A hard fall gets the stronger set.
 		var hard := fall_speed < -7.0
-		land_squash = 1.0 if hard else 0.7
+		land_squash = (1.0 if hard else 0.7) if not reduced_motion else 0.0
 		_puff(global_position + Vector3(0, 0.06, 0), 1.0 if hard else 0.6)
 		_rumble(0.30 if hard else 0.16, 0.45 if hard else 0.24, 130 if hard else 90)
 		gliding = false
@@ -470,10 +470,12 @@ func _physics_process(delta: float) -> void:
 	body.scale = body_base_scale * Vector3(1.0 + 0.05 * land_squash,
 		1.0 - 0.10 * land_squash, 1.0 + 0.05 * land_squash)
 	turn_cooldown = maxf(0.0, turn_cooldown - delta)
-	var yaw_delta := absf(angle_difference(prev_yaw, rotation.y))
+	# A turn in radians per second, not per frame: the pad's look caps at 2.1
+	# rad/s, so a per-frame delta would never see a real pad turn.
+	turn_rate = absf(angle_difference(prev_yaw, rotation.y)) / maxf(delta, 0.001)
 	prev_yaw = rotation.y
-	if yaw_delta > 0.25 and velocity.length() > 4.0 and turn_cooldown <= 0.0:
-		turn_cooldown = 0.4
+	if turn_rate > 1.8 and velocity.length() > 4.0 and turn_cooldown <= 0.0:
+		turn_cooldown = 0.5
 		_puff(global_position + Vector3(0, 0.06, 0), 0.7)
 	if was_grounded and velocity.length() > 4.5:
 		stride += velocity.length() * delta
@@ -690,27 +692,28 @@ func spawn_hit_burst(at: Vector3) -> void:
 func _build_dust() -> void:
 	dust = CPUParticles3D.new()
 	dust.name = "LandDust"
-	dust.amount = 7
-	dust.lifetime = 0.45
+	dust.amount = 10
+	dust.lifetime = 0.55
 	dust.one_shot = true
 	dust.explosiveness = 0.9
 	dust.local_coords = false
 	dust.direction = Vector3.UP
 	dust.spread = 80.0
-	dust.initial_velocity_min = 0.35
-	dust.initial_velocity_max = 1.0
+	dust.initial_velocity_min = 0.5
+	dust.initial_velocity_max = 1.2
 	dust.gravity = Vector3(0, -1.6, 0)
 	dust.damping_min = 0.4
 	dust.damping_max = 1.0
-	dust.scale_amount_min = 0.06
-	dust.scale_amount_max = 0.12
-	dust.color = Color("#ded8ca")
+	dust.scale_amount_min = 0.45
+	dust.scale_amount_max = 1.3
+	dust.color = Color("#cfc7a8")
 	var mote := SphereMesh.new()
-	mote.radius = 0.06
-	mote.height = 0.12
-	mote.radial_segments = 5
-	mote.rings = 3
-	mote.material = Scenery.material(Color("#e4dfd2"), 0.0)
+	mote.radius = 0.14
+	mote.height = 0.28
+	mote.radial_segments = 6
+	mote.rings = 4
+	# A little translucent, so the puff reads as dust and not as snow.
+	mote.material = Scenery.material(Color("#e2dbc4"), 0.0)
 	dust.mesh = mote
 	add_child(dust)
 	dust.visible = false
@@ -720,13 +723,15 @@ func _build_dust() -> void:
 
 func _puff(at: Vector3, size: float) -> void:
 	puff_events += 1
+	if reduced_motion:
+		return
 	if not is_instance_valid(dust):
 		_build_dust()
 	if not is_instance_valid(dust):
 		return
 	dust.global_position = at
-	dust.scale_amount_min = 0.05 + 0.05 * size
-	dust.scale_amount_max = 0.09 + 0.11 * size
+	dust.scale_amount_min = 0.45 + 0.3 * size
+	dust.scale_amount_max = 1.3 + 0.9 * size
 	dust.visible = true
 	dust.restart()
 	dust.emitting = true
