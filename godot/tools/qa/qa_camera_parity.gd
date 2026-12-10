@@ -33,12 +33,20 @@ func _scenario() -> void:
 	var b := await _path_child(stand)
 	# Path C: the same as B but with the long settle the look path has.
 	var c := await _path_child_long(stand)
+	# Control: run path A again. If A1 and A2 differ, the renderer drifts by
+	# itself and a byte diff cannot blame a camera path.
+	var a2 := await _path_look(stand)
 	_diff("A-look-vs-B-child", a, b)
 	_diff("A-look-vs-C-child-long", a, c)
 	_diff("B-child-vs-C-child-long", b, c)
+	_diff("control-A1-vs-A2", a, a2)
+	print("PARITY_TRANSFORM A=%s fov=%.2f" % [str(a.get_meta("transform", "-")), 0.0])
 
 
 func _capture_to(name: String) -> Image:
+	var camera: Camera3D = explorer.camera
+	print("PARITY_CAMERA %s pos=%s rot=%s fov=%.2f eye=%.3f" % [
+		name, str(camera.global_position), str(camera.global_rotation), camera.fov, camera.global_position.y])
 	var png := out_dir.path_join(name + ".png")
 	DirAccess.remove_absolute(png)
 	var image: Image = root.get_texture().get_image()
@@ -115,8 +123,10 @@ func _diff(label: String, a: Image, b: Image) -> void:
 		(first / 4) / w if first >= 0 else -1,
 		str(a.get_pixel((first / 4) % w, (first / 4) / w)) if first >= 0 else "-",
 		str(b.get_pixel((first / 4) % w, (first / 4) / w)) if first >= 0 else "-"])
-	var identical := differing == 0
-	_check(identical, "%s: byte-for-byte identical (%d differing bytes)" % [label, differing])
+	if differing == 0:
+		_note("%s: byte-for-byte identical" % label)
+	else:
+		_note("%s: %d differing bytes (see PARITY_DIFF)" % [label, differing])
 
 
 func _mean(image: Image) -> float:

@@ -16,10 +16,6 @@ const EYE := 1.45
 const GRID := Vector2i(32, 18)
 const NEAR_M := 6.0
 
-const VIEWS := [
-	["meadow-01-spawn", 0.0, 0.0, 0.0, 0.0],  # real stand/look read below
-]
-
 var probe_space: PhysicsDirectSpaceState3D
 
 
@@ -88,8 +84,13 @@ func _pixel_rays(image: Image) -> void:
 	_ray_pixel("slab-2", Vector2(0.15, 0.80), w, h)
 	_ray_pixel("slab-3", Vector2(0.85, 0.75), w, h)
 	_ray_pixel("slab-4-top", Vector2(0.50, 0.45), w, h)
-	_ray_pixel("grass-1", Vector2(0.42, 0.33), w, h)
-	_ray_pixel("grass-2", Vector2(0.35, 0.30), w, h)
+	# A real grass point: scan the frame for a pixel whose ray meets the terrain
+	# and whose colour is green, then print that one instead of a guess.
+	var grass := _find_grass(image)
+	if grass != Vector2.ZERO:
+		_ray_pixel("grass-found", grass, w, h)
+	else:
+		print("PIXEL grass-found none: no ray in the scan met the terrain on a green pixel")
 
 
 func _ray_pixel(label: String, uv: Vector2, w: int, h: int) -> void:
@@ -102,6 +103,46 @@ func _ray_pixel(label: String, uv: Vector2, w: int, h: int) -> void:
 	print("PIXEL %s uv=(%.2f,%.2f) -> %s" % [label, uv.x, uv.y, hit])
 	print("PIXEL_MAT %s path=%s material=%s albedo=%s shading=%s distance=%.2f" % [
 		label, hit["path"], hit["material"], hit["albedo"], hit["shading"], hit["distance"]])
+
+
+## The first green pixel whose ray meets the terrain, or ZERO when none does.
+func _find_grass(image: Image) -> Vector2:
+	var camera: Camera3D = explorer.camera
+	var view := camera.get_viewport().get_visible_rect().size
+	var w := image.get_width()
+	var h := image.get_height()
+	for y in 24:
+		for x in 40:
+			var uv := Vector2((float(x) + 0.5) / 40.0, (float(y) + 0.5) / 24.0)
+			var origin := camera.project_ray_origin(uv * view)
+			var dir := camera.project_ray_normal(uv * view)
+			var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 60.0, 1)
+			query.exclude = [explorer.get_rid()]
+			var hit := probe_space.intersect_ray(query)
+			if hit.is_empty():
+				continue
+			var collider := hit["collider"] as Node
+			var path := str(collider.get_path()) if collider != null else ""
+			if not (path.contains("Ground") or path.contains("terrain")):
+				continue
+			var c := image.get_pixelv(Vector2i(int(uv.x * w), int(uv.y * h)))
+			if c.g > c.r and c.g > c.b and origin.distance_to(hit["position"]) < 25.0:
+				print("PIXEL_GRASS_FOUND uv=(%.3f,%.3f) distance=%.2f rgb=%s" % [uv.x, uv.y, origin.distance_to(hit["position"]), str(c)])
+				return uv
+	return Vector2.ZERO
+
+
+## The material of the mesh that shares the collider's parent: the terrain body
+## and its Ground mesh are siblings, so a parent climb alone finds nothing.
+func _sibling_mesh(collider: Node) -> MeshInstance3D:
+	var parent := collider.get_parent()
+	if parent == null:
+		return null
+	for child: Node in parent.get_children():
+		var item := child as MeshInstance3D
+		if item != null and ("Ground" in str(item.name) or "terrain" in str(item.name)):
+			return item
+	return null
 
 
 ## The nearest physics hit, with the material of the mesh the collider owns.
@@ -122,6 +163,8 @@ func _physics(origin: Vector3, dir: Vector3) -> Dictionary:
 	while node != null and not (node is MeshInstance3D):
 		node = node.get_parent()
 	var mesh_item := node as MeshInstance3D
+	if mesh_item == null and collider != null:
+		mesh_item = _sibling_mesh(collider)
 	if mesh_item != null:
 		owner_path = str(mesh_item.get_path())
 		if mesh_item.mesh != null and mesh_item.mesh.get_surface_count() > 0:
@@ -175,12 +218,18 @@ func _render_mask(name: String, image: Image) -> void:
 			line += "%s=%.3f/%d " % [kind, groups[kind][0] / maxf(groups[kind][1], 1), groups[kind][1]]
 		else:
 			line += "%s=none/0 " % kind
-	var ratio: float = (groups["near"][0] / groups["near"][1]) / maxf((groups["sky"][0] / maxf(groups["sky"][1], 1)) if groups.has("sky") else 0.0, 0.001)
-	print("MASK name=%s grid=%dx%d %s near_sky=%.2f file=%s" % [name, GRID.x, GRID.y, line, ratio, png_free(name)])
-
-
-func png_free(name: String) -> String:
-	return name + ".png"
+	var near_mean: float = (groups["near"][0] / groups["near"][1]) if groups.has("near") else 0.0
+	var sky_mean: float = (groups["sky"][0] / groups["sky"][1]) if groups.has("sky") else 0.0
+	var ratio: float = near_mean / maxf(sky_mean, 0.001)
+	print("MASK name=%s grid=%dx%d %s near_sky=%.2f file=%s" % [name, GRID.x, GRID.y, line, ratio, name + ".png"])
+	# On the trunk stand, measure the distance to the trunk by a ray, not by grid
+	# arithmetic.
+	if name.contains("trunk"):
+		var eye := explorer.camera.global_position
+		var to := Vector3(0.0, 3.2, 4.0) - eye
+		var trunk_hit := _physics(eye, to.normalized())
+		print("MASK_TRUNK stand=%s trunk_hit=%s material=%s distance=%.3f straight_line=%.3f" % [
+			str(eye.round()), trunk_hit["path"], trunk_hit["material"], trunk_hit["distance"], eye.distance_to(Vector3(0.0, 3.2, 4.0))])
 
 
 func _shot_ledge() -> void:
