@@ -23,6 +23,8 @@ func _scenario() -> void:
 	# The authored look has sun shadows; Low is the handheld default and turns
 	# them off. Use Medium so the body is grounded on the path.
 	game.hud.set_quality("medium")
+	# Medium also resizes the window; shoot at the game's default 1280x720.
+	root.size = Vector2i(1280, 720)
 
 	var packed := load(MODEL) as PackedScene
 	_check(packed != null, "the player glb loads")
@@ -49,8 +51,11 @@ func _scenario() -> void:
 		var high := 0.0
 		for point in positions:
 			high = maxf(high, point.y)
-		_check(high > 1.55 and high < 1.72, "the body stands 1.6 m tall (%.2f m)" % high)
+		_check(high > 1.55 and high < 1.72, "the body stands about 1.65 m tall (%.2f m)" % high)
 		_check(indices.size() / 3 < 6000, "the body stays under 6k triangles (%d)" % (indices.size() / 3))
+		print("MESH positions=%d indices=%d" % [positions.size(), indices.size()])
+		var bounds: AABB = mesh.mesh.get_aabb()
+		_check(absf(bounds.position.y) < 0.005, "the soles sit on the origin (%.3f m)" % bounds.position.y)
 
 	# Stand at the spawn's route start and face the arch, so the camera sits in
 	# open meadow. Behind the spawn's own rotation is inside the arch/hillside.
@@ -77,4 +82,4 @@ func _scenario() -> void:
 	print("STAGE live_camera=%s mine=%s" % [str(live.global_position) if live else "none", str(camera.global_position)])
 	_check(live == camera, "the third-person camera owns the viewport")
 	await _capture("engine-back")
-	_check(true, "engine-back captured at 4 m behind and 1.8 m up")
+	_check(FileAccess.file_exists(out_dir.path_join("engine-back.png")) and root.size == Vector2i(1280, 720), "engine-back is written at 1280x720")

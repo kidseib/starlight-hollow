@@ -1,8 +1,9 @@
 """Build the third-person explorer body: one skinned mesh, one palette material.
 
 Style follows the Hollow: soft rounded masses, big simple shapes, flat colour.
-The body is 1.6 m tall with a large head, a short cape that carries the gold
-star on its back, and chunky boots, so the back view reads at 4 m.
+The body is about 1.65 m tall with a large head, a short cape that carries the
+gold star on its back, and chunky boots, so the back view reads at 4 m. The
+soles sit on y = 0: the origin is the ground, so every clip starts grounded.
 
 Colour lives in one 64x64 palette image sampled per face. That keeps the model
 at one material and one draw call without vertex colours, which this Godot's
@@ -43,6 +44,30 @@ PALETTE = [
 ]
 TEX = 64
 CELL = TEX // 8
+
+# The cape's profile, shared by the cloth and the badge that sits on it, so the
+# star can never float off the surface again.
+CAPE_ROWS = [
+    (1.200, 0.165, 70.0),
+    (1.100, 0.196, 104.0),
+    (0.980, 0.222, 120.0),
+    (0.860, 0.242, 126.0),
+    (0.790, 0.250, 126.0),
+    (0.735, 0.253, 126.0),
+]
+
+
+def cape_radius(z):
+    if z >= CAPE_ROWS[0][0]:
+        return CAPE_ROWS[0][1]
+    if z <= CAPE_ROWS[-1][0]:
+        return CAPE_ROWS[-1][1]
+    for index in range(len(CAPE_ROWS) - 1):
+        z0, r0, _ = CAPE_ROWS[index]
+        z1, r1, _ = CAPE_ROWS[index + 1]
+        if z1 <= z <= z0:
+            return r0 + (r1 - r0) * (z0 - z) / (z0 - z1)
+    return CAPE_ROWS[-1][1]
 
 
 def srgb(hexcode):
@@ -218,14 +243,7 @@ def cape(weight):
     # A cloth cape, not a sandwich board: the wrap widens as it falls, the top
     # edge sits under the scarf, the hem is cream and carries the gold star.
     columns = 16
-    rows = [
-        (1.200, 0.165, 70.0),
-        (1.100, 0.196, 104.0),
-        (0.980, 0.222, 120.0),
-        (0.860, 0.242, 126.0),
-        (0.790, 0.250, 126.0),
-        (0.735, 0.253, 126.0),
-    ]
+    rows = CAPE_ROWS
     outer = []
     inner = []
     for z, radius, span in rows:
@@ -272,19 +290,21 @@ def cape(weight):
 
 
 def star(weight):
+    # The badge follows the cape's curve at every point: a flat plate showed as
+    # an orange blade in profile.
     centre_z = 1.02
     radius = 0.095
     inner = 0.040
-    back_radius = 0.251
     points = []
     for i in range(10):
         angle = -pi / 2 + tau * i / 10
         r = radius if i % 2 == 0 else inner
         x = cos(angle) * r
         z = centre_z + sin(angle) * r
-        y = -sqrt(max(back_radius * back_radius - x * x, 0.0001))
-        points.append((x, y - 0.008, z))
-    points.append((0.0, -back_radius - 0.008, centre_z))
+        shell = cape_radius(z)
+        y = -sqrt(max(shell * shell - x * x, 0.0001))
+        points.append((x, y - 0.004, z))
+    points.append((0.0, -cape_radius(centre_z) - 0.004, centre_z))
     centre = 10
     part_faces = []
     for i in range(10):
@@ -449,7 +469,7 @@ for side in (-1, 1):
     tube([(0.150, side * 0.100, 0.012, 0.062, 0.060), (0.200, side * 0.100, 0.010, 0.058, 0.056)], 10, 2, w_leg(side))
     # A flat-soled boot: the old sphere plus a dark disc read as a plate.
     tube([
-        (0.020, side * 0.103, 0.040, 0.076, 0.105),
+        (0.000, side * 0.103, 0.040, 0.076, 0.105),
         (0.060, side * 0.103, 0.048, 0.084, 0.126),
         (0.115, side * 0.103, 0.042, 0.078, 0.112),
         (0.170, side * 0.103, 0.028, 0.068, 0.092),
@@ -465,6 +485,11 @@ bpy.context.collection.objects.link(body)
 image = palette_image()
 material = bpy.data.materials.new("Explorer palette")
 material.use_nodes = True
+# Keep the export double-sided. The hair cap and cape edges are open shells built
+# without a normal recalculation; culling them made the hair disappear and let
+# the star show through the cape. At 5k triangles the saved fill is not worth
+# face surgery on a body the animation turn will change again.
+material.use_backface_culling = False
 nodes = material.node_tree.nodes
 shader = nodes["Principled BSDF"]
 shader.inputs["Roughness"].default_value = 0.86
