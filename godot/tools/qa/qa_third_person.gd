@@ -274,7 +274,7 @@ func _scenario() -> void:
 ## and the aim assist still catches it. Scans 5 cm steps from the middle out.
 func _assist_band(target: ZapTarget, side: Vector3) -> float:
 	var edge := -1.0
-	var d := 0.05
+	var d := 0.02
 	while d <= 1.20:
 		# The direct ray with the assist off: no help, no zap.
 		explorer.aim_assist = false
@@ -294,7 +294,7 @@ func _assist_band(target: ZapTarget, side: Vector3) -> float:
 				edge = d
 			elif edge > 0.0:
 				break
-		d += 0.05
+		d += 0.02
 	explorer.aim_assist = true
 	return edge
 

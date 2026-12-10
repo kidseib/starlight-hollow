@@ -148,23 +148,28 @@ third person the camera looks at the head, so its old ray pointed at the child's
 back and the ground. The offsets, the 15 m reach and the cone are unchanged.
 
 `qa_third_person.gd` measures a near-miss band on a clean 0.4 m target 10 m out
-and up, clear of the ledge art: the aim steps sideways 5 cm at a time, and each
+and up, clear of the ledge art: the aim steps sideways 2 cm at a time, and each
 step records where the direct ray misses and the assist still catches, in each
 view.
 
 | view | assist band (outer edge) |
 |---|---|
-| third person | 1.05 m |
-| first person | 1.05 m |
+| third person | 1.04 m |
+| first person | 1.08 m |
 
-The two bands are equal to the centimetre: third person gets the same help at
-the same offset as first person. If they ever differ, the probe fails at 10 cm.
+Third person reaches 1.04 m and first person 1.08 m: a 4 cm difference at
+9.5 m, about a quarter of a degree. The cause is the start point, not the cone:
+third person casts from head + 0.45 m along the aim, first person from the eye,
+and an angular cone edge lands 3–4 cm further out from the nearer start. The
+cone, its offsets and its 15 m reach are identical; the probe's parity gate is
+10 cm.
 
 The blocked-camera case puts a slab 0.35 m along the camera line, freezes the
 player and calls the real chase update. The camera stops 0.02 m from the head,
 reports blocked, hides the body and keeps its last good rotation; the guarded
-`look_at` is not called and the basis stays orthonormal. Probe: **41 checks, 0
-failures**, 88 s.
+`look_at` is not called (the held rotation is that evidence) and the basis stays
+orthonormal, and the probe log carries no `look_at` error. Probe: **41 checks,
+0 failures**, 92 s.
 
 ## The perf cost
 
