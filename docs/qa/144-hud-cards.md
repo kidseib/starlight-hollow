@@ -42,11 +42,28 @@ card either.
 | HUD CanvasItem | this pass | the only item is the HUD, and hiding it raises the value |
 | MultiMesh, particles, decals | this pass | 0.000 on all 20 |
 
+## 3b. Hiding the terrain itself
+
+A third sweep hid every `MeshInstance3D` with `no_depth_test` or a positive
+`render_priority`, plus `Ground`. Only one node matched — `Ground` — and hiding it
+leaves the near mean at **0.852** (`/tmp/cards3.log`):
+
+```
+CARD_OVERDRAW count=1  path=.../@Node3D@74/Ground  no_depth=false priority=0
+CARD_OVERDRAW_HIDE 0 Ground near=0.852 fall=+0.000
+```
+
+**The near field is not the terrain.** Removing the ground changes nothing, so the
+pale card is drawn over it by something else. That is the strongest fact of this
+pass and it retires the whole terrain line of work (relief, UVs, albedo, sun) for
+this defect.
+
 ## 4. What is left
 
 The card is drawn only while the child is in control (0.232 → 0.852), it is
-unlit, and no node class the probes can enumerate owns it. The one object the
-codebase describes in exactly those terms is the **first-person Starbolt**:
+unlit, it survives hiding the ground, and neither the HUD nor any non-mesh 3D node
+owns it. The one object the codebase describes in exactly those terms is the
+**first-person Starbolt**:
 `ASSET_CREDITS.md` line 84 — "`assets/models/blaster.glb` is the first-person
 Starbolt held by the child" — and `qa_base.gd` says a paused capture photographs
 "a paused world with no first-person model". That is a hypothesis, not a result:
@@ -66,3 +83,12 @@ Ask the player rig which nodes are children of the camera while active:
 `explorer.camera.get_children()` and their `find_children("*", "MeshInstance3D")`,
 print each path and its AABB in camera space, and hide the one whose projected
 rect covers the lower middle. The Starbolt is the first to check.
+
+## 7. What this pass did not do
+
+- The seven frames were **not** re-shot: no look value changed, so the "after" set
+  in `docs/qa/frames/after/` still mixes three capture times (15:42, 16:22,
+  16:47). That is a defect in the record, not in the game.
+- The material column of the 3D sweep prints `-`; the probe's helper is typed for
+  `CanvasItem`, so the one column the brief asked for is missing there.
+- The Starbolt was not printed or hidden. It is the next test, not a result.

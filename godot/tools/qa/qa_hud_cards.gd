@@ -60,6 +60,36 @@ func _scenario() -> void:
 		print("CARD_3D path=%s class=%s aabb=%s distance=%.2f material=%s" % [
 			str(item.get_path()), item.get_class(), str(item.get_aabb()), at.distance_to(explorer.camera.global_position), "-"])
 	print("CARD_3D count=%d" % others.size())
+	# The class the sweep above skips: a mesh drawn with no depth test paints over
+	# the ground and is still a MeshInstance3D. List those, and Ground itself.
+	var overdraw: Array[MeshInstance3D] = []
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or not item.is_visible_in_tree():
+			continue
+		var mat := item.material_override
+		if mat == null and item.mesh != null and item.mesh.get_surface_count() > 0:
+			mat = item.mesh.surface_get_material(0)
+		var no_depth := false
+		var priority := 0
+		if mat is BaseMaterial3D:
+			no_depth = (mat as BaseMaterial3D).no_depth_test
+			priority = (mat as BaseMaterial3D).render_priority
+		if not no_depth and priority <= 0 and not str(item.name).contains("Ground"):
+			continue
+		overdraw.append(item)
+		print("CARD_OVERDRAW path=%s no_depth=%s priority=%d distance=%.2f material=%s" % [
+			str(item.get_path()), str(no_depth), priority,
+			item.global_position.distance_to(explorer.camera.global_position),
+			"-" if mat == null else (mat.resource_path if mat.resource_path != "" else mat.get_class())])
+	print("CARD_OVERDRAW count=%d" % overdraw.size())
+	for i in overdraw.size():
+		var was := overdraw[i].visible
+		overdraw[i].visible = false
+		await _frames(4)
+		var value := await _read("overdraw-%02d" % i)
+		overdraw[i].visible = was
+		print("CARD_OVERDRAW_HIDE %d %s near=%.3f fall=%+.3f" % [i, overdraw[i].name, value, baseline - value])
 	for i in others.size():
 		var was := others[i].visible
 		others[i].visible = false
