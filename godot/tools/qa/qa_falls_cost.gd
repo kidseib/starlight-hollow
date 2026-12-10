@@ -46,10 +46,10 @@ func _scenario() -> void:
 
 func _sample() -> float:
 	for i in 12:
-		await get_tree().process_frame
+		await process_frame
 	var start := Time.get_ticks_usec()
 	for i in SAMPLES:
-		await get_tree().process_frame
+		await process_frame
 	var elapsed := float(Time.get_ticks_usec() - start) / 1000.0
 	return elapsed / float(SAMPLES)
 
@@ -65,7 +65,8 @@ func _terrain() -> ShaderMaterial:
 		var mesh := node as MeshInstance3D
 		if mesh == null:
 			continue
-		var shader := mesh.material_override as ShaderMaterial
-		if shader != null and shader.get_shader_parameter("scree_strength") != null:
-			return shader
+		for index in mesh.get_surface_override_material_count():
+			var shader := mesh.get_surface_override_material(index) as ShaderMaterial
+			if shader != null and shader.get_shader_parameter("scree_strength") != null:
+				return shader
 	return null
