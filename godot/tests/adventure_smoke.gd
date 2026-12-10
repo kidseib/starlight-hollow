@@ -15,6 +15,10 @@ func _initialize() -> void:
 func _run() -> void:
 	_boot()
 	await _frames(5)
+	# The adventure chain is a first-person interaction test.
+	if game.explorer.active and game.explorer.third_person:
+		game.explorer.toggle_view()
+		await _frames(3)
 	if "--render-tour" in OS.get_cmdline_user_args():
 		await _render_tour()
 		await _stop_game()
@@ -494,9 +498,15 @@ func _zap(point: Vector3) -> void:
 
 
 func _aim(point: Vector3) -> void:
-	var offset := point - explorer.camera.global_position
+	# look_pitch is what the look input sets and what the zap ray reads; the
+	# chase camera rewrites the child rotation each frame.
+	var eye: Vector3 = explorer.camera.global_position
+	if explorer.third_person:
+		eye = explorer.global_position + Vector3(0, 1.45, 0)
+	var offset := point - eye
 	explorer.rotation.y = atan2(-offset.x, -offset.z)
-	explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+	explorer.look_pitch = atan2(offset.y, Vector2(offset.x, offset.z).length())
+	explorer.camera.rotation.x = explorer.look_pitch
 
 
 func _cross_arch(destination: String) -> void:

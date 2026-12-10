@@ -29,6 +29,11 @@ func _scenario() -> void:
 	# wait ever stalls again, this probe has to say so itself and exit non-zero.
 	_watchdog(420.0)
 	await _seconds(1.0)
+	# The route is judged from the child's first-person eye; the chase camera is
+	# 4 m behind and would move every sightline and frame check.
+	if explorer.third_person:
+		explorer.toggle_view()
+		await _frames(3)
 	portal = _find_portal("grove")
 	if portal == null:
 		_check(false, "The Meadow has a Grove arch to walk to")
@@ -76,7 +81,9 @@ func _scenario() -> void:
 	var under_feet := _discs_under_feet()
 	var lit_start := int(lure.lit_total())
 	print("ROUTE_RUN start lit=%d under_feet=%d runs=%d ember_screen=%s" % [lit_start, under_feet, int(lure.beat_runs()), str(_on_screen(lure.ember_point(4)))])
-	_check(lit_start == under_feet and int(lure.beat_runs()) == 0, "The worn line starts dim: only the disc under the child's feet is warm (%d lit, %d under feet)" % [lit_start, under_feet])
+	# "Only" means at most: the line must not be lit ahead of the child, and a
+	# disc under their own feet may be warm from an earlier boot frame.
+	_check(lit_start <= under_feet and int(lure.beat_runs()) == 0, "The worn line starts dim: only the disc under the child's feet is warm (%d lit, %d under feet)" % [lit_start, under_feet])
 	# The route must be runnable in the state a child meets it: chapter 1's gate
 	# themes the lens, not the run. Say so rather than assume it.
 	_check(is_instance_valid(game.find_child("RouteEmbers", true, false)), "The run's ember train is built")

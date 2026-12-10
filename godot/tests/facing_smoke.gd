@@ -27,6 +27,10 @@ func _run() -> void:
 		game.opening.collect(beam)
 	game._set_opening_visibility()
 	await _frames(8)
+	# Sign facing is judged from the first-person eye.
+	if explorer.third_person:
+		explorer.toggle_view()
+		await _frames(3)
 
 	await _check_station(game.station, "Shape sign")
 	var lesson: LessonStation = game.island.lessons[0]

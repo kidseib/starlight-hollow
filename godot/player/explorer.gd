@@ -15,10 +15,23 @@ signal wall_touched(normal: Vector3)
 ## One pull-up over a stone lip: the only way onto a ledge that is higher
 ## than a jump's feet height.
 signal pulled_up
+signal view_changed(third_person: bool)
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
 @onready var aim: RayCast3D = $Camera/Aim
+@onready var body: Node3D = $PlayerBody
+var body_player: AnimationPlayer
+var body_skeleton: Skeleton3D
+var third_person := true
+var look_pitch := 0.0
+var current_clip := ""
+var land_timer := 0.0
+var interact_timer := 0.0
+var camera_blocked := false
+var camera_distance := 4.0
+var _chase_started := false
+var _cam_sphere: SphereShape3D
 var active := false
 var touch_mode := false
 var move_finger := -1
@@ -102,10 +115,29 @@ const GLIDE_GRAVITY := 5.2
 const GLIDE_CARRY := 7.8
 const GLIDE_MIN_AIR := 0.18
 const CAMERA_CLEARANCE := 0.17
+## The chase camera: 4 m behind, 1.8 m up, 0.85 m to the side (about 12 deg).
+## The side offset is what lets the stride read past the cape and keeps the
+## reticle off the child's head.
+const CAM_DISTANCE := 4.0
+const CAM_HEIGHT := 1.8
+const CAM_SIDE := 0.85
+const CAM_MIN_BODY := 1.1
 
 
 func _ready() -> void:
 	add_to_group("explorer")
+	_cam_sphere = SphereShape3D.new()
+	_cam_sphere.radius = 0.22
+	body_player = body.find_child("AnimationPlayer", true, false)
+	body_skeleton = body.find_child("Skeleton3D", true, false)
+	if body_player != null:
+		# A glb carries no loop flag; the four sustained states loop here.
+		for clip_name in ["idle", "run", "fall", "glide"]:
+			var anim := body_player.get_animation(clip_name)
+			if anim != null:
+				anim.loop_mode = Animation.LOOP_LINEAR
+		body_player.play("idle")
+	_apply_view()
 	_camera_probe = SphereShape3D.new()
 	_camera_probe.radius = CAMERA_CLEARANCE
 	floor_snap_length = 0.45
@@ -170,8 +202,8 @@ func _ready() -> void:
 
 func set_active(value: bool) -> void:
 	active = value
-	blaster.visible = value and not using_whisk
-	whisk.visible = value and using_whisk
+	_apply_view()
+
 	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode and not force_visible else Input.MOUSE_MODE_VISIBLE
 	move_finger = -1
@@ -195,6 +227,7 @@ func controls() -> Dictionary:
 		"pause": Vector2(frame.x - 135, 51),
 		"codex": Vector2(frame.x - 52, 102),
 		"tool": frame - Vector2(77, 221),
+		"view": frame - Vector2(77, 300),
 	}
 
 
@@ -209,6 +242,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or qa_look_input):
 		_look(event.relative * 0.0027)
+	elif event.is_action_pressed("view"):
+		toggle_view()
 	elif event.is_action_pressed("pause"):
 		pause_requested.emit()
 		get_viewport().set_input_as_handled()
@@ -243,6 +278,8 @@ func _handle_touch(event: InputEvent) -> void:
 		if event.position.distance_to(spots.zap) < 54 and zap_finger == -1:
 			zap_finger = event.index
 			pending_zap = true
+		elif event.position.distance_to(spots.view) < 34:
+			toggle_view()
 		elif event.position.distance_to(spots.tool) < 39:
 			_switch_tool()
 		elif event.position.distance_to(spots.jump) < 42:
@@ -317,6 +354,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if grab_state > 0:
 		_grab(delta)
+		_drive_body(delta)
 		return
 	var move := Input.get_vector("left", "right", "forward", "back") + thumb
 	var joy := Input.get_connected_joypads()
@@ -391,6 +429,7 @@ func _physics_process(delta: float) -> void:
 	if was_grounded and not was_floor and fall_speed < -2.0:
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
 		landed.emit()
+		land_timer = 0.37
 		fun_feedback(0.55 if fall_speed < -7.0 else 0.35, "land")
 		gliding = false
 		glide_time = 0.0
@@ -403,11 +442,23 @@ func _physics_process(delta: float) -> void:
 			wall_touched.emit(normal)
 			fun_feedback(0.28, "wall")
 	landing_dip = move_toward(landing_dip, 0.0, delta * 4.0)
+	land_timer = maxf(0.0, land_timer - delta)
+	interact_timer = maxf(0.0, interact_timer - delta)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
 	var eye_height := 1.42 + bob + landing_dip
-	camera.position = Vector3(0, eye_height, 0) + camera_push
-	_resolve_camera_collision(delta, eye_height)
+	if not third_person:
+		camera.position = Vector3(0, eye_height, 0) + camera_push
+		_resolve_camera_collision(delta, eye_height)
+	else:
+		_update_chase_camera(delta)
+	if third_person:
+		# Aim where the child faces and looks, not along the camera's look-at
+		# pitch: the camera looks down at the head, so its own ray would point at
+		# the ground. The ray starts in front of the head, clear of the body.
+		var aim_dir := Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -0.9, 0.9)) * Vector3(0, 0, -1)
+		aim.global_position = global_position + Vector3(0, 1.45, 0) + aim_dir * 0.45
+		aim.global_basis = Basis.looking_at(aim_dir, Vector3.UP)
 	aim.force_raycast_update()
 	var target := aim.get_collider() as ZapTarget
 	if not target and aim_assist and not using_whisk and pending_zap:
@@ -433,10 +484,12 @@ func _physics_process(delta: float) -> void:
 	fov_kick = move_toward(fov_kick, 0.0, delta * 6.0)
 	fun_kick = move_toward(fun_kick, 0.0, delta * 7.0)
 	camera_lead_yaw = move_toward(camera_lead_yaw, 0.0, delta * 2.8)
-	camera.rotation.y = camera_lead_yaw
+	if not third_person:
+		camera.rotation.y = camera_lead_yaw
 	camera.fov = 70.0 + fov_kick + vista_kick - fun_kick * 1.6
 	var strafe := velocity.dot(basis.x)
-	camera.rotation.z = lerp_angle(camera.rotation.z, -strafe * 0.0045, 1.0 - exp(-delta * 7.0))
+	if not third_person:
+		camera.rotation.z = lerp_angle(camera.rotation.z, -strafe * 0.0045, 1.0 - exp(-delta * 7.0))
 	if is_instance_valid(muzzle_glow):
 		var charge := 1.0 if current_target != null and not using_whisk else 0.0
 		var alive := 1.0 + (0.0 if reduced_motion else sin(Time.get_ticks_msec() * 0.006) * 0.14)
@@ -448,6 +501,8 @@ func _physics_process(delta: float) -> void:
 			fov_kick = -1.6
 			_zap_flash()
 			zap_fired.emit()
+			if velocity.length() < 2.0:
+				play_interact()
 			if current_target:
 				current_target.zap()
 		else:
@@ -465,6 +520,7 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(whisk_particles):
 			whisk_particles.emitting = false
 		whisk.rotation.z = 0.0
+	_drive_body(delta)
 
 
 ## Keep the eye out of terrain and props. The camera is first-person, so a
@@ -530,7 +586,9 @@ func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
 
 func _look(amount: Vector2) -> void:
 	rotate_y(-amount.x * sensitivity)
-	camera.rotation.x = clampf(camera.rotation.x - amount.y * sensitivity, -1.32, 1.32)
+	look_pitch = clampf(look_pitch - amount.y * sensitivity, -1.32, 1.32)
+	if not third_person:
+		camera.rotation.x = look_pitch
 	# The body turns immediately; the eye overshoots a few degrees and settles.
 	# That tiny lead makes a quick turn read as a head turn instead of a snap.
 	camera_lead_yaw = clampf(camera_lead_yaw - amount.x * 0.045 * sensitivity, -0.12, 0.12)
@@ -596,7 +654,7 @@ func _zap_flash() -> void:
 		var radius := 0.085 if i == 0 else 0.052 - i * 0.011
 		var bolt := Scenery.orb(get_parent(), radius, Vector3.ZERO, Scenery.material(tint, 1.0))
 		bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		bolt.global_position = muzzle.global_position
+		bolt.global_position = _muzzle_point()
 		var flash := bolt.create_tween()
 		if i > 0:
 			flash.tween_interval(0.012 * i)
@@ -623,15 +681,19 @@ func open_vista(amount := 6.0, seconds := 1.2, hold := 12.0) -> void:
 
 func _switch_tool() -> void:
 	using_whisk = not using_whisk
-	whisk.visible = active and using_whisk
-	blaster.visible = active and not using_whisk
+
+	_apply_view()
 	pending_zap = false
 	tool_changed.emit(using_whisk)
 
 
 func _assist_target() -> ZapTarget:
-	var start := camera.global_position
-	var axes := camera.global_basis
+	# Cast the forgiving cone from the aim ray, not from the camera: in third
+	# person the chase camera looks at the head, so its own ray points at the
+	# child's back and the ground. The aim node already carries the ray the child
+	# sees in both views, so the offsets below give each view the same help.
+	var start := aim.global_position
+	var axes := aim.global_basis
 	var endpoint := start - axes.z * 15.0
 	var space := get_world_3d().direct_space_state
 	for amount in [0.0, 0.42, 0.86, 1.22]:
@@ -643,3 +705,131 @@ func _assist_target() -> ZapTarget:
 			if hit.get("collider") is ZapTarget:
 				return hit.collider
 	return null
+
+
+## Show the body in third person and the held tool in first person. The two
+## views never share a model: the blaster is a camera child and the body is a
+## world model, so one is always hidden.
+func _apply_view() -> void:
+	if is_instance_valid(body):
+		body.visible = active and third_person
+	if is_instance_valid(blaster):
+		blaster.visible = active and not using_whisk and not third_person
+	if is_instance_valid(whisk):
+		whisk.visible = active and using_whisk and not third_person
+
+
+## Safe at any moment: the view owns no movement state, so a jump or glide keeps
+## its velocity and the camera simply moves to the other rig next frame.
+func toggle_view() -> void:
+	third_person = not third_person
+	_chase_started = false
+	if third_person:
+		camera_push = Vector3.ZERO
+	else:
+		camera.rotation.x = look_pitch
+		camera.rotation.y = 0.0
+		camera.rotation.z = 0.0
+		aim.position = Vector3.ZERO
+		aim.rotation = Vector3.ZERO
+	_apply_view()
+	view_changed.emit(third_person)
+
+
+## 4 m behind, 1.8 m up, 0.85 m to the side, looking at the head. A sphere cast
+## from the head to the wanted spot pulls the camera in before it enters a tree,
+## a wall or the rim; if the cast is fully blocked the camera sits at the head
+## and the body hides, so the child never sees the inside of a collider.
+func _update_chase_camera(delta: float) -> void:
+	var head := global_position + Vector3(0, 1.45, 0)
+	var offset := Vector3(CAM_SIDE, CAM_HEIGHT, CAM_DISTANCE)
+	offset = Basis(Vector3.RIGHT, clampf(look_pitch, -0.9, 0.9)) * offset
+	var desired := head + Basis(Vector3.UP, rotation.y) * offset
+	var safe := 1.0
+	if is_inside_tree() and get_world_3d() != null:
+		var space := get_world_3d().direct_space_state
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = _cam_sphere
+		query.collision_mask = 1
+		query.exclude = [get_rid()]
+		query.transform = Transform3D(Basis(), head)
+		query.motion = desired - head
+		var cast := space.cast_motion(query)
+		if cast.size() > 0:
+			safe = clampf(cast[0], 0.0, 1.0)
+	var target := head + (desired - head) * safe
+	var ground := _ground_below(target)
+	if ground > -1.0e8:
+		target.y = maxf(target.y, ground + 0.35)
+	var pos := camera.global_position
+	if not _chase_started:
+		pos = target
+		_chase_started = true
+	else:
+		var k := 1.0 - exp(-delta * 18.0)
+		var ky := 1.0 - exp(-delta * 30.0)
+		pos.x = lerp(pos.x, target.x, k)
+		pos.z = lerp(pos.z, target.z, k)
+		pos.y = lerp(pos.y, target.y, ky)
+	camera.global_position = pos
+	# Fully blocked: the camera sits in the head and the look direction has no
+	# length. look_at would be degenerate, so hold the last good rotation for
+	# this frame; the body hides below and the child never sees a broken view.
+	if pos.distance_to(head + Vector3(0, 0.05, 0)) > 0.2:
+		camera.look_at(head + Vector3(0, 0.05, 0), Vector3.UP)
+	camera_distance = pos.distance_to(head)
+	camera_blocked = safe < 0.999
+	if is_instance_valid(body):
+		body.visible = active and third_person and camera_distance > CAM_MIN_BODY
+
+
+func _ground_below(at: Vector3) -> float:
+	if not is_inside_tree() or get_world_3d() == null:
+		return -1.0e9
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3(0, 3.0, 0), at - Vector3(0, 6.0, 0), 1, [get_rid()])
+	var hit := space.intersect_ray(query)
+	return hit.position.y if hit else -1.0e9
+
+
+## The clip follows the real state: grab, glide, air, land, use, run, idle. The
+## run's playback speed follows the actual speed so a slow start does not skate.
+func _drive_body(delta: float) -> void:
+	if body_player == null:
+		return
+	var clip := "idle"
+	if grab_state == 1:
+		clip = "grab"
+	elif grab_state == 2:
+		clip = "pull_up"
+	elif gliding:
+		clip = "glide"
+	elif not is_on_floor():
+		clip = "jump_up" if velocity.y > 0.0 else "fall"
+	elif land_timer > 0.0:
+		clip = "land"
+	elif interact_timer > 0.0:
+		clip = "interact"
+	elif velocity.length() > 0.6:
+		clip = "run"
+	if clip != current_clip:
+		current_clip = clip
+		body_player.play(clip, 0.12)
+	if clip == "run":
+		body_player.speed_scale = clampf(velocity.length() / WALK_SPEED, 0.55, 1.3)
+	else:
+		body_player.speed_scale = 1.0
+
+
+## The use press is the game's only interact verb; the reach answers it when the
+## child is not running.
+func play_interact() -> void:
+	interact_timer = 0.47
+
+
+func _muzzle_point() -> Vector3:
+	if third_person and body_skeleton != null:
+		var hand := body_skeleton.find_bone("hand.R")
+		if hand >= 0:
+			return body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand).origin
+	return muzzle.global_position

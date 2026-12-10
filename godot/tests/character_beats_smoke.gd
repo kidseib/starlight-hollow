@@ -37,6 +37,12 @@ func _run() -> void:
 	await _frames(5)
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
 		game.cinematic.finish()
+	# This guard tests page awards and precise zaps, not the camera; run it in
+	# the first-person rig it was written on. qa_third_person.gd covers the
+	# third-person aim and the toggle.
+	if game.explorer.third_person:
+		game.explorer.toggle_view()
+		await _frames(3)
 	await _wake_meadow()
 	for page_id: String in PAGE_IDS:
 		_check(AdventureSave.STORY_PAGE_IDS.has(page_id), "%s is an allow-listed Story page" % page_id)
@@ -227,26 +233,29 @@ func _aim_at(point: Vector3) -> void:
 	if absf(yaw_left) > 0.04:
 		player._look(Vector2(-yaw_left, 0.0))
 		await physics_frame
-	var camera_offset := point - player.camera.global_position
+	# Pitch is look_pitch, the state the look input sets. The chase camera
+	# rewrites camera.rotation.x every physics frame, so that child rotation is
+	# not a state either view can be aimed with.
+	var camera_offset := point - (player.global_position + Vector3(0, 1.45, 0))
 	var want_pitch := atan2(camera_offset.y, Vector2(camera_offset.x, camera_offset.z).length())
 	for i in 16:
-		var diff := want_pitch - player.camera.rotation.x
+		var diff := want_pitch - player.look_pitch
 		if absf(diff) <= 0.03:
 			break
 		var motion := InputEventMouseMotion.new()
 		motion.relative = Vector2(0.0, -diff / 0.0027)
 		motion.position = Vector2(root.size) * 0.5
-		var before_pitch := player.camera.rotation.x
+		var before_pitch := player.look_pitch
 		root.push_input(motion)
 		await physics_frame
-		if is_equal_approx(player.camera.rotation.x, before_pitch):
-			if absf(want_pitch - player.camera.rotation.x) > 0.03:
+		if is_equal_approx(player.look_pitch, before_pitch):
+			if absf(want_pitch - player.look_pitch) > 0.03:
 				mouse_look_fallbacks += 1
 				player._look(Vector2(0.0, -diff))
 				await physics_frame
 		else:
 			mouse_look_moves += 1
-	var pitch_left := want_pitch - player.camera.rotation.x
+	var pitch_left := want_pitch - player.look_pitch
 	if absf(pitch_left) > 0.03:
 		player._look(Vector2(0.0, -pitch_left))
 		await physics_frame

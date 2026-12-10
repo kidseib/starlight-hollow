@@ -83,6 +83,16 @@ func _scenario() -> void:
 	_check(absf(explorer.rotation.y - yaw) > 0.02, "A drag turns the camera")
 	_check(explorer.look_finger == -1 and explorer.move_finger == -1 and explorer.zap_finger == -1, "No touch finger is left down")
 
+	# The view button on the touch HUD.
+	var was_third: bool = explorer.third_person
+	await _touch(Vector2(explorer.controls().view))
+	await _frames(4)
+	_check(explorer.third_person != was_third, "The view button switches the view")
+	_check(explorer.body.visible == explorer.third_person, "The body follows the view")
+	await _touch(Vector2(explorer.controls().view))
+	await _frames(4)
+	_check(explorer.third_person == was_third, "The view button switches back")
+
 	# A tap that misses the controls advances the line that is up.
 	hud.say("Test line", 4.0)
 	await _frames(2)

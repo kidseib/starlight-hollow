@@ -110,8 +110,15 @@ try {
         $process = Start-Process -FilePath $Godot -ArgumentList $arguments -NoNewWindow -Wait -PassThru `
             -RedirectStandardOutput $log -RedirectStandardError $errLog
         if (Test-Path $errLog) {
-            Get-Content $errLog | Add-Content -Path $log
-            Remove-Item $errLog -ErrorAction SilentlyContinue
+            # Append through .NET in a try: a just-exited process can still hold
+            # the redirect handle for a moment, and a failed append must not end
+            # the suite with no summary.
+            try {
+                [System.IO.File]::AppendAllText($log, [System.IO.File]::ReadAllText($errLog))
+            } catch {
+                Write-Output "warn append $($entry.Name): $($_.Exception.Message)"
+            }
+            try { Remove-Item $errLog -ErrorAction Stop } catch { }
         }
         $code = $process.ExitCode
         $match = Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1

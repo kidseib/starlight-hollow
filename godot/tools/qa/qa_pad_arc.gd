@@ -71,6 +71,22 @@ func _scenario() -> void:
 	_check(hud.quality != before, "A changes the video level (%s to %s)" % [before, hud.quality])
 	_check(is_equal_approx(explorer.camera.far, float(VideoQuality.FAR[hud.quality])), "The level reached the camera (far %.0f m)" % explorer.camera.far)
 
+	reached = root.gui_get_focus_owner() == hud.view_button
+	for i in 24:
+		if reached:
+			break
+		await _pad(JOY_BUTTON_DPAD_DOWN)
+		reached = root.gui_get_focus_owner() == hud.view_button
+	_check(reached, "The d-pad reaches the View button")
+	var was_third: bool = explorer.third_person
+	await _pad(JOY_BUTTON_A)
+	await _frames(4)
+	_check(explorer.third_person != was_third, "A switches the view (%s)" % ("third" if explorer.third_person else "first"))
+	_check(explorer.body.visible == explorer.third_person, "The body follows the view")
+	await _pad(JOY_BUTTON_A)
+	await _frames(4)
+	_check(explorer.third_person == was_third, "A switches the view back")
+
 	reached = _focus_has("Back")
 	for i in 40:
 		if reached:
@@ -85,6 +101,14 @@ func _scenario() -> void:
 	await _pad(JOY_BUTTON_START)
 	await _frames(6)
 	_check(explorer.active and not hud.start_card.visible, "Start resumes play")
+
+	var before_rb: bool = explorer.third_person
+	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
+	await _frames(4)
+	_check(explorer.third_person != before_rb, "RB toggles the view in play")
+	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
+	await _frames(4)
+	_check(explorer.third_person == before_rb, "RB toggles it back")
 
 	# The journal (codex) and the ending are the other two screens the child
 	# must reach without a mouse.

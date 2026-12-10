@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://player/explorer.gd" id="1"]
 
 [ext_resource type="PackedScene" path="res://assets/models/blaster.glb" id="2"]
+
+[ext_resource type="PackedScene" path="res://assets/models/player.glb" id="3"]
 
 [sub_resource type="CapsuleShape3D" id="Body"]
 radius = 0.33
@@ -31,5 +33,7 @@ collision_mask = 3
 position = Vector3(0.4, -0.34, -0.84)
 rotation_degrees = Vector3(0, -16, 0)
 scale = Vector3(0.64, 0.64, 0.64)
+
+[node name="PlayerBody" parent="." instance=ExtResource("3")]
 
 [node name="Voice" type="AudioStreamPlayer" parent="."]

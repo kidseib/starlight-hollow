@@ -24,6 +24,10 @@ func _run() -> void:
 	await _frames(5)
 	game._begin_play()
 	await _frames(50)
+	# The camera lead is a first-person number.
+	if game.explorer.active and game.explorer.third_person:
+		game.explorer.toggle_view()
+		await _frames(3)
 	explorer = game.explorer
 	explorer.position = game.spawn.origin + Vector3.UP * 0.08
 	explorer.rotation.y = 0.0

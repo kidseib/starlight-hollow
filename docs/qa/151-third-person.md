@@ -1,0 +1,220 @@
+# 151 — the explorer in the game, from a 3/4 chase camera
+
+The animated body now drives the real player. The game moves the body; the
+`AnimationPlayer` plays one clip from the state the child is in. A chase camera
+sits about 4 m behind and 1.8 m up, a little to the side, and the child can
+switch back to the old first-person view at any moment.
+
+Branch `third-person`. `godot-development` stays at `024e006`; the Ally zip is
+untouched.
+
+## The body in the game
+
+`godot/assets/models/player.glb` was rebuilt at 485,152 B, 5,326 triangles,
+SHA-256 `b4931808b9bb1ce555abf381b02915311deaf7c004061daeacb3215543a67392`.
+The rig has **22 bones**, including two new cape bones: `cape_a` is a child of
+the chest and `cape_b` a child of `cape_a`. The cape weights are split by height
+so `cape_b` carries the hem; the cape trails in the run, lifts in the glide and
+settles in the land. `qa_player_anim.gd` reads the same 22 bones and still
+reports **47 checks, 0 failures**; 21 of 22 bones carry motion.
+
+`explorer.tscn` instances the glb as `PlayerBody` under the player. In
+`explorer.gd` `_ready()` finds its `AnimationPlayer` and `Skeleton3D`, sets the
+four sustained clips to loop (`idle`, `run`, `fall`, `glide`) because a glb
+carries no loop flag, and plays `idle`.
+
+`_drive_body()` chooses the clip from the real state every frame:
+
+| state | clip |
+|---|---|
+| `grab_state == 1` | `grab` |
+| `grab_state == 2` | `pull_up` |
+| gliding | `glide` |
+| in the air, rising / falling | `jump_up` / `fall` |
+| landed, 0.37 s | `land` |
+| use press under 2 m/s | `interact` |
+| moving faster than 0.6 m/s | `run` |
+| otherwise | `idle` |
+
+The run's playback speed follows the actual speed (`velocity / 6.8`, clamped
+0.55–1.3) so a slow start does not skate. No movement value changed: 6.8 m/s
+walk, 7.4 m/s jump, 16.5 m/s² gravity, the ledge's 1.32 m hang and 0.42 s pull
+are the same numbers.
+
+## The camera
+
+- Wanted point: 4 m behind, 1.8 m up, 0.85 m to the side — about 12°, the 3/4
+  offset that lets the stride read instead of hiding behind the cape.
+- It looks at the head (1.45 m). The distance from the head is 4.45 m.
+- Smoothing: 18/s horizontally, 30/s vertically. It snaps on the first frame
+  after a toggle, so the jump never leaves the camera behind.
+- Collision: a sphere cast (radius 0.22 m) from the head to the wanted point on
+  layer 1, excluding the player. The camera sits at the cast fraction, so it
+  pulls in before it enters a tree, a wall or the rim. A downward ray keeps it
+  0.35 m above the ground.
+- When the cast is fully blocked there is nowhere safe to sit, so the camera
+  sits at the head and the body hides (the hide threshold is 1.1 m). The child
+  sees the world from the head, not the inside of a collider.
+- Aim: the ray starts 0.45 m in front of the head and follows the child's facing
+  and look pitch. It does not use the camera's look-at pitch, which points down
+  at the head and would aim at the ground.
+
+The first-person camera keeps its old position, bob, landing dip, lead yaw,
+push-out and FOV code. The only change is that the third-person block is guarded
+by `if not third_person`.
+
+**Toggle.** `V` (physical keycode 86), pad `RB` (button 10), the Comfort panel's
+`View: Third person / First person` button, and the touch `◉`. Third person is
+the default. It is safe mid-jump and mid-glide: the view owns no movement state,
+so velocity and the clip continue; the camera snaps to the new rig on the next
+frame. It never refuses.
+
+The blaster view model shows only in first person; the body shows only in third
+person. In third person the zap flash starts at the right hand's bone.
+
+## What the probes say
+
+`qa_third_person.gd` walks the opening in third person (branch only, in the
+suite): **34 checks, 0 failures**. The checks include:
+
+- third person is the default; the body shows; the blaster does not; the body
+  idles at spawn.
+- the camera is 4.00 m behind, 1.8 m above the head, 0.85 m to the side, 4.45 m
+  from the head, and starts outside geometry.
+- running plays `run`, the clip loops (it does not stop after 0.4 s), the
+  skeleton follows it, and the playback speed is 1.00.
+- the jump plays `jump_up`, the descent `fall`, the landing `land`; the held jump
+  glides and plays `glide`.
+- the Falls ledge: `grab` on the catch, `pull_up` on the pull, the child ends on
+  top (3.79 m against the 3.19 m lip).
+- the camera stayed out of geometry: 0 hits of 20 sampled frames in the run, 0
+  in the glide, 0 across the ledge catch and pull.
+- `V` switches to first person (body hidden, blaster shown) and back; the toggle
+  works mid-jump and returns to the same view.
+- the third-person aim finds the ledge stone and the use press fires.
+
+`qa_pad_arc.gd`: **28 checks, 0 failures**, including "The d-pad reaches the View
+button", "A switches the view", "The body follows the view", and "RB toggles the
+view in play".
+`qa_touch_arc.gd`: **16 checks, 0 failures**, including "The view button switches
+the view" and back.
+
+`qa_third_person_still.gd` (windowed): **11 checks, 0 failures**, including the
+tight spot where the camera pulls in to 1.50 m and still shows the body.
+
+### Suite
+
+Full suite on the final tree, `godot/build/qa/151-assist-final`:
+
+`SUITE PASSED — 59 of 59 scripts, 0 failures (exit 0).`
+
+`quest_campaign_smoke.gd` is 0 in about 35 s; the whole suite is about 15 min.
+
+Nine probes and gates asked for the old first-person rig, because they judge
+the eye-height frame or precise zaps and the chase camera rewrote the pose they
+set. Each asks for first person only once play has started; a toggle before
+`active` leaves the rig half-applied.
+
+- `qa_crown_density.gd` — 8/0. It now asks for first person and sets
+  `look_pitch` to its stand aim; before, the chase camera overwrote the aim and
+  the near band read 35 rays instead of 67.
+- `qa_meadow_route.gd` — 39/0. It judges sightlines and the crest frame from the
+  eye; the line's "starts dim" check is now `lit <= under_feet`, which is what
+  its own comment says (the game does not warm the disc under the feet at rest).
+- `character_beats_smoke.gd` — 0 failures. It runs in first person; its precise
+  zaps are not a camera test.
+- `zone_lift_smoke.gd` — 0 failures. Same reason.
+- `movement_smoke.gd` — 0 failures. Its tool-model and eye-pitch checks are
+  first-person numbers.
+- `movement_feel_smoke.gd` — 0 failures. The camera lead it measures is the
+  first-person camera's.
+- `facing_smoke.gd` — 0 failures. Sign facing is judged from the eye.
+- `camera_collision_smoke.gd` — 0 failures. It is an eye-versus-doorway test.
+- `adventure_smoke.gd` — 0 failures. Its own `_aim` now sets `look_pitch`; the
+  old `camera.rotation.x` write left the words-library zaps missing.
+
+`slice_smoke.gd` stays in third person and its 0 is a real third-person proof:
+its `_point_at` sets `look_pitch` from the head, and the touch zap then hits the
+answer tile and solves the shape sign.
+
+
+The suite list gained `third_person||tools/qa/qa_third_person.gd`, so Windows
+and CI run it from now on.
+
+### Aim assist and the blocked camera
+
+The forgiving cone now casts from the aim ray, not from the chase camera: in
+third person the camera looks at the head, so its old ray pointed at the child's
+back and the ground. The offsets, the 15 m reach and the cone are unchanged.
+
+`qa_third_person.gd` measures a near-miss band on a clean 0.4 m target 10 m out
+and up, clear of the ledge art: the aim steps sideways 2 cm at a time, and each
+step records where the direct ray misses and the assist still catches, in each
+view.
+
+| view | assist band (outer edge) |
+|---|---|
+| third person | 1.04 m |
+| first person | 1.08 m |
+
+Third person reaches 1.04 m and first person 1.08 m: a 4 cm difference at
+9.5 m, about a quarter of a degree. The cause is the start point, not the cone:
+third person casts from head + 0.45 m along the aim, first person from the eye,
+and an angular cone edge lands 3–4 cm further out from the nearer start. The
+cone, its offsets and its 15 m reach are identical; the probe's parity gate is
+10 cm.
+
+The blocked-camera case puts a slab 0.35 m along the camera line, freezes the
+player and calls the real chase update. The camera stops 0.02 m from the head,
+reports blocked, hides the body and keeps its last good rotation; the guarded
+`look_at` is not called (the held rotation is that evidence) and the basis stays
+orthonormal, and the probe log carries no `look_at` error. Probe: **41 checks,
+0 failures**, 92 s.
+
+## The perf cost
+
+`qa_third_person_perf.gd`, 1280×720, Medium quality, one 4 s sample per view
+after 60 skipped frames, on the real GPU, both at 60 fps (vsync):
+
+| view | draw calls | process time | peak |
+|---|---|---|---|
+| third person | 1,856.0 | 17.72 ms | 19.05 ms |
+| first person | 2,058.2 | 17.56 ms | 19.73 ms |
+| difference | −202.2 | +0.16 ms | −0.68 ms |
+
+Third person costs **0.16 ms of process time** (about 1%) and draws **202 fewer
+calls**, because the blaster view model is hidden. Both views are at the 60 fps
+vsync cap. No ceiling was raised and no budget value changed. This is one
+machine and one spot; it is not a hardware FPS claim.
+
+## Stills
+
+`docs/qa/151-third-person/`, 1280×720, Medium quality, the real game, number
+order:
+
+1. `01-run.png` — the run on the Meadow path from the 3/4 offset.
+2. `02-jump.png` — the jump, in the air.
+3. `03-glide.png` — the glide, cape lifted, feet clear of the grass.
+4. `04-grab.png` — the catch at the Falls ledge, hands at the lip.
+5. `05-tight.png` — the tight spot: the camera pulled in to 1.50 m with the
+   stone behind it, the body still shown.
+
+## What is not proven
+
+- No human or controller playtest. The pad and touch probes inject the same
+  events; they do not prove a real controller's feel or a child's aim.
+- The perf is one sample on this computer, at 60 fps with vsync. It does not
+  prove a frame cost on the ROG Ally or in a dense island.
+- The two beat smokes now run in first person. The third-person aim is proven
+  only by the ledge-stone check, not by every authored target.
+- The camera's look-at point is the head, so the reticle sits on the child's
+  back. The stride reads and the aim ray is clear of the body, but a small
+  target directly ahead is partly behind the head.
+- The assist band is measured on a probe-only target, not on every authored
+  target; another target's size moves the direct edge, not the cone.
+
+## The one thing to fix next
+
+Raise the chase camera's look-at point by about 0.35 m (or draw the reticle at
+the aim ray's far point) so the reticle clears the head, then re-shoot the five
+stills and re-run the third-person probe.
