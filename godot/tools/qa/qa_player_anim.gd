@@ -119,7 +119,7 @@ func _run() -> void:
 		skeleton = node as Skeleton3D
 		break
 	_check(player != null, "the glb carries an AnimationPlayer")
-	_check(skeleton != null and skeleton.get_bone_count() == 20, "the glb carries the 20-bone rig")
+	_check(skeleton != null and skeleton.get_bone_count() == 22, "the glb carries the 22-bone rig")
 	if player == null or skeleton == null:
 		_finish()
 		return
@@ -224,8 +224,8 @@ func _run() -> void:
 	for i in skeleton.get_bone_count():
 		if not bones_hit.has(skeleton.get_bone_name(i)):
 			missing.append(skeleton.get_bone_name(i))
-	print("BONES animated=%d of 20 missing=%s" % [bones_hit.size(), str(missing)])
-	_check(bones_hit.size() >= 19, "at least 19 of 20 bones carry animation")
+	print("BONES animated=%d of 22 missing=%s" % [bones_hit.size(), str(missing)])
+	_check(bones_hit.size() >= 21, "at least 21 of 22 bones carry animation")
 	print("ANIM worst loop dq=%.4f deg dp=%.6f m | worst one-shot neutral dq=%.4f deg dp=%.6f m" % [
 		loop_worst.x, loop_worst.y, shot_worst.x, shot_worst.y])
 	_finish()

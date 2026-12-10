@@ -16,6 +16,11 @@ func _run() -> void:
     _boot()
     await _frames(5)
     await _wake_meadow()
+    # This guard teleports, zaps and checks quest/portal state; it is not a
+    # camera test. Use the first-person rig it was written on.
+    if explorer.third_person:
+        explorer.toggle_view()
+        await _frames(3)
     await _solve_shape()
     await _solve(game.island.lessons[0])
     _check(game.progress.island_unlocked("grove"), "Meadow signs open the normal campaign path")

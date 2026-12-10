@@ -44,7 +44,7 @@ func _scenario() -> void:
 		skeleton = child as Skeleton3D
 		break
 	_check(player != null, "the glb carries the AnimationPlayer")
-	_check(skeleton != null and skeleton.get_bone_count() == 20, "the glb carries the 20-bone rig")
+	_check(skeleton != null and skeleton.get_bone_count() == 22, "the glb carries the 22-bone rig")
 	if player == null or skeleton == null:
 		return
 	var clips := player.get_animation_list()

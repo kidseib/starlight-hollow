@@ -25,6 +25,10 @@ func _run() -> void:
 	await _frames(5)
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
 		game.cinematic.finish()
+	# Precise keepsake zaps, not camera framing: use the first-person rig.
+	if game.explorer.third_person:
+		game.explorer.toggle_view()
+		await _frames(3)
 	if DisplayServer.get_name() != "headless":
 		# Run the real loading-veil warmup in the windowed pass, including the
 		# two keepsake previews. The headless suite has no renderer to warm.

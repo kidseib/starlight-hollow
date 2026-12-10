@@ -65,6 +65,7 @@ var settings := ConfigFile.new()
 var quality := "low"
 var quality_button: Button
 var fullscreen_button: Button
+var view_button: Button
 var captions_enabled := true
 ## Held by the opening cinematic: captions must stay readable while the
 ## explorer is deliberately inactive, or every spoken cinematic line is silent
@@ -460,6 +461,7 @@ func _draw() -> void:
 		_touch_button(spots.jump, 36, "↑", 32, cream)
 		_touch_button(spots.replay, 31, "♪", 30, cream)
 		_touch_button(spots.pause, 31, "Ⅱ", 25, cream)
+		_touch_button(spots.view, 31, "◉", 25, cream)
 		_touch_button(spots.codex, 31, "▤", 25, cream)
 	else:
 		var hint := "✦  Click     ↻  Q     ♪  R     ▤  C     Ⅱ  Esc"
@@ -750,6 +752,9 @@ func _show_comfort() -> void:
 		, "effects")
 		quality_button = _button(list, "Video quality: " + VideoQuality.label(quality), _cycle_quality)
 		fullscreen_button = _button(list, "Fullscreen: " + ("On" if VideoQuality.is_fullscreen() else "Off"), _toggle_fullscreen)
+		view_button = _button(list, "View: " + ("Third person" if explorer.third_person else "First person"), func() -> void:
+			explorer.toggle_view()
+			view_button.text = "View: " + ("Third person" if explorer.third_person else "First person"))
 		_button(list, "Change keyboard keys", _show_keys)
 		_button(list, "Back", func() -> void: _close_modal(comfort))
 	_open_modal(comfort)

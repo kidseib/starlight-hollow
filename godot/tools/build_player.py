@@ -345,12 +345,15 @@ def w_body(v):
 
 def w_cape(v):
     z = v[2]
-    if z >= 1.10:
+    if z >= 1.12:
         return {"chest": 1.0}
-    if z <= 0.88:
-        return {"spine": 1.0}
-    t = clamp01((z - 0.88) / 0.22)
-    return {"spine": 1.0 - 0.7 * t, "chest": 0.7 * t}
+    if z >= 1.04:
+        t = clamp01((1.12 - z) / 0.08)
+        return {"chest": 1.0 - t, "cape_a": t}
+    if z >= 0.94:
+        t = clamp01((1.04 - z) / 0.10)
+        return {"cape_a": 1.0 - t, "cape_b": t}
+    return {"cape_b": 1.0}
 
 
 def w_arm(side):
@@ -525,6 +528,10 @@ BONES = [
     ("hips", (0, 0, 0.86), (0, 0, 0.96), "root"),
     ("spine", (0, 0, 0.96), (0, 0, 1.08), "hips"),
     ("chest", (0, 0, 1.08), (0, 0, 1.22), "spine"),
+    # Two cape bones so the cloth trails in the run and lifts in the glide. They
+    # sit inside the cape's back, not on its surface, so a swing never tears it.
+    ("cape_a", (0, -0.17, 1.10), (0, -0.19, 0.98), "chest"),
+    ("cape_b", (0, -0.19, 0.98), (0, -0.21, 0.86), "cape_a"),
     ("neck", (0, 0, 1.22), (0, 0, 1.32), "chest"),
     ("head", (0, 0, 1.32), (0, 0, 1.57), "neck"),
 ]
@@ -623,6 +630,11 @@ def _leg_side(pose, side, forward, hip_drop, lift, toe):
     _bone(pose, "foot" + suffix, x=foot)
 
 
+def _cape(pose, a=0.0, b=0.0, side=0.0):
+    _bone(pose, "cape_a", x=a, z=side)
+    _bone(pose, "cape_b", x=b, z=side * 0.6)
+
+
 def _arm_side(pose, side, swing=0.0, lift=0.0, elbow=0.0, shoulder=0.0):
     suffix = ".L" if side < 0 else ".R"
     _bone(pose, "shoulder" + suffix, x=shoulder)
@@ -671,6 +683,8 @@ def idle(u):
     _bone(p, "head", x=-0.8 + 0.7 * breath, y=2.4 * sin(tau * u + 1.1), z=-0.8 * shift)
     _arm_side(p, -1, swing=1.6 * breath, lift=1.0 + 0.8 * shift, elbow=6.0 + 2.0 * breath)
     _arm_side(p, 1, swing=-1.2 * breath, lift=1.0 - 0.8 * shift, elbow=6.0 - 1.6 * breath)
+    _cape(p, a=-2.0 + 1.2 * sin(tau * u + 0.5), b=-1.0 + 0.8 * sin(tau * u + 1.0),
+        side=1.5 * sin(tau * u + 1.9))
     return p
 
 
@@ -732,6 +746,8 @@ def run(u):
         shoulder=3.0 * cos(tau * u))
     _bone(p, "hand.L", x=-6.0)
     _bone(p, "hand.R", x=-6.0)
+    _cape(p, a=-16.0 - 4.0 * cos(2.0 * tau * u), b=-8.0 - 3.0 * cos(2.0 * tau * u + 0.5),
+        side=3.0 * sin(tau * u))
     return p
 
 
@@ -767,6 +783,7 @@ def jump_up(u):
     _bone(p, "head", x=lean * 0.6)
     _arm_side(p, -1, swing=swing, lift=lift, elbow=elbow)
     _arm_side(p, 1, swing=swing, lift=lift, elbow=elbow)
+    _cape(p, a=-22.0 * sin(pi * u), b=-12.0 * sin(pi * u))
     return p
 
 
@@ -782,6 +799,7 @@ def fall(u):
     _arm_side(p, 1, swing=-8.0, lift=62.0 - 3.0 * sin(tau * u), elbow=18.0 - 4.0 * sin(tau * u + 1.0))
     _leg_side(p, -1, 0.16, drop, 0.03, 16.0)
     _leg_side(p, 1, -0.14, drop, 0.05, 20.0)
+    _cape(p, a=-26.0 + 3.0 * sin(tau * u), b=-14.0 + 2.0 * sin(tau * u + 0.6))
     return p
 
 
@@ -812,6 +830,7 @@ def land(u):
     _bone(p, "head", x=lean * 0.5)
     _arm_side(p, -1, swing=swing, lift=lift, elbow=elbow)
     _arm_side(p, 1, swing=swing, lift=lift, elbow=elbow)
+    _cape(p, a=10.0 * e, b=5.0 * e)
     return p
 
 
@@ -827,6 +846,7 @@ def glide(u):
     _arm_side(p, 1, swing=-6.0, lift=78.0 - 3.0 * sin(tau * u), elbow=8.0)
     _leg_side(p, -1, -0.10, drop, 0.04, 22.0)
     _leg_side(p, 1, -0.26, drop, 0.10, 26.0)
+    _cape(p, a=-52.0 + 3.0 * sin(tau * u), b=-26.0 + 2.0 * sin(tau * u + 0.4))
     return p
 
 
@@ -844,6 +864,7 @@ def grab(u):
     _bone(p, "head", x=4.0 * e)
     _arm_side(p, -1, swing=150.0 * e, lift=10.0 * e, elbow=18.0 * e)
     _arm_side(p, 1, swing=150.0 * e, lift=10.0 * e, elbow=18.0 * e)
+    _cape(p, a=-6.0 * e, b=-4.0 * e)
     return p
 
 
@@ -870,6 +891,7 @@ def pull_up(u):
     lift = 10.0 * (1.0 - _smooth(u))
     _arm_side(p, -1, swing=_row(PULL_ROWS, u, 2), lift=lift, elbow=_row(PULL_ROWS, u, 3))
     _arm_side(p, 1, swing=_row(PULL_ROWS, u, 2), lift=lift, elbow=_row(PULL_ROWS, u, 3))
+    _cape(p, a=-6.0 * (1.0 - u), b=-4.0 * (1.0 - u))
     return p
 
 
@@ -893,6 +915,7 @@ def interact(u):
     _arm_side(p, 1, swing=62.0 * e, lift=6.0 * e, elbow=24.0 * e)
     _arm_side(p, -1, swing=-10.0 * e, lift=4.0 * e, elbow=8.0 * e)
     _bone(p, "hand.R", x=-20.0 * e)
+    _cape(p, a=-3.0 * e, b=-2.0 * e)
     return p
 
 

@@ -46,6 +46,11 @@ func _scenario() -> void:
 		waited += 1
 	await _seconds(2.0)
 	_check(explorer.active, "The world is playing")
+	# This probe judges first-person crown composition from a fixed eye pose; the
+	# chase camera would overwrite that pose, so it asks for the first-person rig.
+	if explorer.third_person:
+		explorer.toggle_view()
+		await _frames(3)
 	_collect()
 	_check(trees.size() > 0, "Trees found (%d)" % trees.size())
 	_check(leaf_tris > 0, "Leaf triangles counted (%d)" % leaf_tris)
@@ -122,6 +127,11 @@ func _stand() -> void:
 	_aim_at(LOOK)
 	await _frames(6)
 	explorer.camera.global_position = Vector3(STAND.x, ground + 1.45, STAND.z)
+	# The first-person rig rewrites the camera pitch from look_pitch each frame;
+	# set it here so the stand's aim survives the next physics step.
+	var to := LOOK - explorer.camera.global_position
+	explorer.look_pitch = atan2(to.y, Vector2(to.x, to.z).length())
+	explorer.camera_lead_yaw = 0.0
 	explorer.camera.look_at(LOOK, Vector3.UP)
 	explorer.camera.make_current()
 	await _frames(6)
