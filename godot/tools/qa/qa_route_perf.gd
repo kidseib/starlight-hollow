@@ -106,7 +106,8 @@ func _scenario() -> void:
 	for value: float in buckets:
 		if value < FPS_FLOOR:
 			slow_seconds += 1
-	print("ROUTE_PERF frames=%d seconds=%.1f fps_min=%.1f fps_mean=%.1f below45=%d slow_seconds=%d of=%d ms_p95=%.1f ms_p99=%.1f ms_max=%.1f moved=%.1f stalls=%d" % [
+	print("ROUTE_PERF window=%dx%d viewport=%dx%d frames=%d seconds=%.1f fps_min=%.1f fps_mean=%.1f below45=%d slow_seconds=%d of=%d ms_p95=%.1f ms_p99=%.1f ms_max=%.1f moved=%.1f creeps=%d" % [
+		root.size.x, root.size.y, root.get_visible_rect().size.x, root.get_visible_rect().size.y,
 		frames.size(), SECONDS, 1.0 / worst, 1.0 / mean, below, slow_seconds, buckets.size(),
 		_pick(sorted, 0.95) * 1000.0, _pick(sorted, 0.99) * 1000.0, worst * 1000.0, moved, int(stall)])
 	_check(frames.size() > 2000, "The sample holds enough frames (%d)" % frames.size())

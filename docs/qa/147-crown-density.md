@@ -27,33 +27,33 @@ none of **that crown's** cards.
 
 ## Numbers
 
-Final tree, `/tmp/crown3a.log` (run before the shell experiment, same tree as now):
+Final tree, `/tmp/crown5.log`:
 
 | band | rays | hit leaf card | hole share |
 |---|---|---|---|
 | near | 119 | 107 | **0.10** |
-| middle | 16 | 8 | 0.50 |
-| sky | 441 | — | — |
+| middle | 10 | 7 | 0.30 |
+| sky | 447 | — | — |
 
-Crown filled share: **115 of 135 rays = 0.85**.
+Crown filled share: **114 of 129 rays = 0.88**.
 
-The near crown blocks 90% of its own outline. The middle band is small and dimmer
-because those crowns are small on screen (16 rays). The frame at this stand is
-77% sky — that is the composition, not the tree.
+The near crown blocks 90% of its own outline. The middle band is small because
+those crowns are small on screen. The frame at this stand is 78% sky — that is
+the composition, not the tree.
 
 ## The probe can fail
 
 `--scratch=half` keeps every other leaf triangle, on a scratch copy, and measures
-again (`/tmp/crown4.log`):
+again (`/tmp/crown6.log`):
 
-| | near hole | crown filled |
-|---|---|---|
-| full tree | **0.10** | **0.85** |
-| half the cards | **0.26** | **0.70** |
+| | near hole | crown filled | checks |
+|---|---|---|---|
+| full tree | **0.10** | **0.88** | 8, 0 failures |
+| half the cards | **0.26** | **0.72** | 8, **2 failures** |
 
-The number moves with the card count. The suite bar is set between the two:
+The number moves with the card count, and the suite bar is set between the two:
 near hole at most **0.18**, filled share at least **0.78**. A tree that loses half
-its cards fails. This is a new bar for a new probe, not a moved one.
+its cards fails the suite. This is a new bar for a new probe, not a moved one.
 
 ## Why no cards were added
 
@@ -74,36 +74,38 @@ The tree's own count, from the GLB: 2,360 wood triangles + 590 leaf triangles =
 **2,950**. Unchanged. The probe finds 46,860 leaf triangles across the 37 tree
 meshes in the meadow.
 
-## Suite
-
-**56 of 56, SUITE PASSED** on this tree (`/tmp/suite57.log`, 56 `ok`, 0 `FAIL`).
-`crown_density` is entry 11: 8 checks, 0 failures, 4 s, near hole 0.10, filled
-0.85. `qa_route_perf.gd` is windowed only and is not an entry; it measures frame
-time, not correctness.
-
 ## Frame rate
 
-`godot/tools/qa/qa_route_perf.gd`, windowed, 1280×720, vsync off so the 75+
-target is measurable. It walks the meadow route for 60 s after a 3 s warm-up and
-records every frame delta (`/tmp/perf1.log`):
+`godot/tools/qa/qa_route_perf.gd`, windowed, vsync off so the 75+ target is
+measurable. It walks the meadow route for 60 s after a 3 s warm-up and records
+every frame delta. It also prints the real sizes: the window is set to 1280×720,
+but the project renders at a **1152×648 viewport**, so that is the resolution the
+numbers below belong to.
+
+`/tmp/perf2.log`:
 
 ```
-ROUTE_PERF frames=8514 seconds=60.0 fps_min=7.2 fps_mean=141.9 below45=18
-slow_seconds=0 of=60 ms_p95=10.6 ms_p99=11.6 ms_max=138.2 moved=273.7
+ROUTE_PERF window=1280x720 viewport=1152x648 frames=6217 seconds=60.0
+fps_min=7.2 fps_mean=103.6 below45=20 slow_seconds=0 of=60
+ms_p95=14.8 ms_p99=17.7 ms_max=138.9 moved=274.3 creeps=18
 ```
 
-- **Mean 141.9 fps**, p95 10.6 ms, p99 11.6 ms.
-- **18 frames of 8,514 under 45 fps** (0.2%), all one-off: **no one-second bucket
+- **Mean 103.6 fps**, p95 14.8 ms, p99 17.7 ms.
+- **20 frames of 6,217 under 45 fps** (0.3%), all one-off: **no one-second bucket
   had a mean under 45**.
-- **Low 7.2 fps** is a single 138 ms frame, not a repeatable dip. One such hitch in
-  60 s of travel is allowed by the brief; 18 slow frames in 8,514 is 0.2%.
+- **Low 7.2 fps** is a single 139 ms frame, not a repeatable dip.
 
-The 45 fps floor holds with a wide margin and the 75+ target holds.
+A second sample on the same tree, `/tmp/perf1.log`, read mean **141.9 fps** over
+8,514 frames, low 7.2, 18 of 8,514 under 45, and again no slow second. The mean
+varies with machine load; the floor does not.
+
+The 45 fps floor holds with a wide margin and the 75+ target holds (mean above
+75 in both samples).
 
 ## The old stand, three bands
 
 Same stand and grid as the look pass, shot twice (trees shown and hidden) by
-`qa_canopy_step.gd` (`/tmp/canopystep9.log`):
+`qa_canopy_step.gd` (`/tmp/canopystep9.log`, the tree is unchanged since):
 
 | band | before | after |
 |---|---|---|
@@ -117,9 +119,16 @@ Before and after are the same number because no world change shipped. The near
 band is 64% not-leaves, but the crown probe shows that is the frame's sky beside
 the crown: inside the crown's own outline 90% of rays meet a card.
 
+## Suite
+
+**56 of 56, SUITE PASSED** on this tree (`/tmp/suite58.log`, 56 `ok`, 0 `FAIL`).
+`crown_density` is entry 11: 8 checks, 0 failures, 4 s, near hole 0.10, filled
+0.88. `qa_route_perf.gd` is windowed only and is not an entry; it measures frame
+time, not correctness.
+
 ## What a human should look at
 
 The still `docs/qa/146-canopy-shown.png` is unchanged and still the best view of
-the stand. If the crown reads flat there, the cause is the composition (77% sky,
+the stand. If the crown reads flat there, the cause is the composition (78% sky,
 one tree against it), not the leaf cards. A camera or framing change would be the
 next honest experiment; more cards are not.

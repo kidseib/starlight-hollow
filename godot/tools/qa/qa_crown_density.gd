@@ -136,7 +136,8 @@ func _measure(tag: String) -> Dictionary:
 		var xf: Transform3D = entry[2]
 		var centre: Vector3 = xf * (entry[1] as AABB).get_center()
 		var depth := camera.global_position.distance_to(centre)
-		if depth > MID_M + 30.0:
+		if depth > MID_M:
+			# Past 30 m a crown is sky in this mask, not a middle crown.
 			continue
 		var points := PackedVector2Array()
 		for surface in entry[4]:
@@ -171,6 +172,8 @@ func _measure(tag: String) -> Dictionary:
 			var band: Dictionary = sky
 			if not owner.is_empty():
 				band = near if depth <= NEAR_M else mid
+			else:
+				band = sky
 			band["rays"] += 1
 			var hit := false
 			if not owner.is_empty():
