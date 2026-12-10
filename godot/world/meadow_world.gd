@@ -1075,6 +1075,7 @@ func _build_pond_rim_stones(spots: Array[Vector3]) -> void:
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = mesh
 	multimesh.instance_count = spots.size()
+	var clamped := 0
 	for i in spots.size():
 		var offset := spots[i] - Vector3(-16.0, 0.0, 8.0)
 		var yaw := atan2(offset.x, offset.z) + 0.21 * float(i % 3)
@@ -1084,7 +1085,16 @@ func _build_pond_rim_stones(spots: Array[Vector3]) -> void:
 		var basis := Basis(Vector3.UP, yaw)
 		basis = basis.rotated(Vector3.RIGHT, 0.06 * float((i + 1) % 3))
 		basis = basis.scaled(Vector3(scale, scale * 0.74, scale))
-		multimesh.set_instance_transform(i, Transform3D(basis, Vector3(spots[i].x, WATER_LEVEL + 0.24, spots[i].z)))
+		# Sit each stone on the ground under it, sunk 0.05 m, so none hangs in the
+		# air where the bank rises away from the water. A stone whose ground is
+		# below the waterline keeps its foot at the waterline instead of going
+		# under it.
+		var ground := height_at(spots[i].x, spots[i].z)
+		var y := ground - 0.05
+		if y < WATER_LEVEL - 0.05:
+			y = WATER_LEVEL - 0.05
+			clamped += 1
+		multimesh.set_instance_transform(i, Transform3D(basis, Vector3(spots[i].x, y, spots[i].z)))
 	var stone := StandardMaterial3D.new()
 	stone.albedo_color = Color("#9d978b")
 	stone.roughness = 0.95
@@ -1093,6 +1103,7 @@ func _build_pond_rim_stones(spots: Array[Vector3]) -> void:
 	node.multimesh = multimesh
 	node.material_override = stone
 	add_child(node)
+	print("POND_RIM_GROUND stones=%d clamped_to_water=%d" % [spots.size(), clamped])
 
 
 func _build_landmarks() -> void:
