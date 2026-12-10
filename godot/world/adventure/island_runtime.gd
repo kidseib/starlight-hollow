@@ -118,6 +118,13 @@ func _ready() -> void:
 			"grassB": AdventureContent.color(int(definition.palette.grassB)),
 			"grassC": AdventureContent.color(int(definition.palette.grassC)),
 			"edge": AdventureContent.color(int(definition.palette.get("edge", 0xe0c793))),
+			# Ground layers are data: a zone that names no strength keeps the
+			# flat surface it shipped with.
+			"scree": float(definition.palette.get("scree", 0.0)),
+			"runoff": float(definition.palette.get("runoff", 0.0)),
+			"foam": float(definition.palette.get("foam", 0.0)),
+			"waterLine": float(definition.palette.get("waterLine", -1000.0)),
+			"runoffDir": Vector2(float(definition.palette.get("runoffX", 0.55)), float(definition.palette.get("runoffZ", 0.83))),
 		}, footprint.get_center(), maxf(footprint.size.x, footprint.size.z) * 0.5)
 		walkable.create_trimesh_collision()
 		for child in walkable.get_children():

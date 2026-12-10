@@ -52,6 +52,13 @@ func _scenario() -> void:
 			zone, got.mean, got.structure, got.colours, got.near, gap, name,
 		])
 		_check(got.structure > 0.02, "%s is not a flat wash (structure %.3f)" % [zone, got.structure])
+		if zone == "falls":
+			# A second still close to the boots, so the new ground layers can be
+			# seen at the size a child sees them, not only as a whole frame.
+			_aim_at(explorer.global_position + Vector3(0, -1.0, 0) + (-explorer.global_transform.basis.z) * 2.6)
+			await _seconds(0.5)
+			await _frames(8)
+			await _capture("falls-ground-close")
 	await _pond_rim()
 	_report()
 
