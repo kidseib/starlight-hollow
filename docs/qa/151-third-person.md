@@ -111,7 +111,7 @@ either, because nothing measured wrong. The numbers cannot judge the mesh
 against the lip; the grab still `04-grab.png` shows the lip in front of the body
 and no cut.
 
-`qa_pad_arc.gd`: **28 checks, 0 failures**, including "The d-pad reaches the View
+`qa_pad_arc.gd` on the merged tree: **28 checks, 0 failures**, including "The d-pad reaches the View
 button", "A switches the view", "The body follows the view", and "RB toggles the
 view in play".
 `qa_touch_arc.gd`: **16 checks, 0 failures**, including "The view button switches
@@ -122,9 +122,12 @@ tight spot where the camera pulls in to 1.50 m and still shows the body.
 
 ### Suite
 
-Full suite on the final tree, `godot/build/qa/151-assist-final`:
+Full suite on the merged tree, `godot/build/qa/151-merge-suite2`:
 
 `SUITE PASSED — 59 of 59 scripts, 0 failures (exit 0).`
+
+`qa_third_person` runs headless in the suite (43/0, the two screen-framing
+checks need a drawn viewport) and windowed on its own (45/0, body at 50% × 57%).
 
 `quest_campaign_smoke.gd` is 0 in about 35 s; the whole suite is about 15 min.
 
