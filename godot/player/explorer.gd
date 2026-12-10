@@ -26,6 +26,10 @@ var body_skeleton: Skeleton3D
 var third_person := true
 var look_pitch := 0.0
 var current_clip := ""
+## The clip actually playing: the hold twin when a tool is in the hand.
+var current_playing := ""
+## QA only: the body is frozen on a test pose and the state machine stays off it.
+var qa_hold_pose := false
 var land_timer := 0.0
 var interact_timer := 0.0
 var camera_blocked := false
@@ -158,8 +162,9 @@ func _ready() -> void:
 	body_base_scale = body.scale
 	prev_yaw = rotation.y
 	if body_player != null:
-		# A glb carries no loop flag; the four sustained states loop here.
-		for clip_name in ["idle", "run", "fall", "glide"]:
+		# A glb carries no loop flag; the sustained states loop here, both the
+		# plain clips and their hold twins.
+		for clip_name in ["idle", "run", "fall", "glide", "idle_hold", "run_hold", "fall_hold", "glide_hold"]:
 			var anim := body_player.get_animation(clip_name)
 			if anim != null:
 				anim.loop_mode = Animation.LOOP_LINEAR
@@ -263,25 +268,50 @@ func _build_held_blaster() -> void:
 	held_whisk.visible = false
 
 
-## Seat both props in the mitten: out past the hip so the barrel clears the body,
-## forward of the child, muzzle a little down. The offset is written once, in the
-## bone's own space, so every clip carries the tool without hand animation.
+## Where the fist closes on each prop, in the prop's own space, and how far down
+## the fingers that point sits. The prop's -Z is its forward (the blaster's
+## muzzle, the whisk's brush).
+## Per tool: the grip point in the prop's own space, the prop-local direction
+## that should run out along the fingers, and a roll about that axis.
+const GRIP_TABLE := {
+	"blaster": [Vector3(0.0, -0.17, 0.0), Vector3(0.0, 0.0, -1.0), 0.0],
+	"whisk": [Vector3(0.0, -0.22, 0.0), Vector3(0.0, 1.0, 0.0), 0.0],
+}
+const HAND_GRIP_DEPTH := 0.04
+
+
+## Seat both props in the mitten. The old seat put them at a point in the body's
+## own frame, 0.31 m from the hand bone, so the tool hung in the air while the
+## arm swung. This seat is written once in the hand bone's own space: the grip
+## point lands 0.04 m from the bone origin, inside the fist, and the prop's own
+## outward axis is turned onto the hand's down-the-fingers axis, which is the
+## forearm axis.
 func _seat_held_tools() -> void:
 	if held_blaster_bone == null or body_skeleton == null:
 		return
-	var hand := body_skeleton.find_bone("hand.R")
-	if hand < 0:
+	if body_skeleton.find_bone("hand.R") < 0:
 		return
-	var bone_xf := body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand)
-	var want := body.global_transform * Vector3(0.30, 0.86, -0.34)
-	var aim := Basis(Vector3.UP, body.global_rotation.y) * Basis.from_euler(Vector3(deg_to_rad(-14.0), 0.0, 0.0))
-	var seat := bone_xf.affine_inverse() * Transform3D(aim, want)
-	for prop: Node3D in [held_blaster, held_whisk]:
-		if prop == null:
-			continue
-		var keep := prop.scale
-		prop.transform = Transform3D(seat.basis.orthonormalized() * keep.x, seat.origin)
+	# Bone space: X crosses the palm, Y runs from the wrist down the fingers,
+	# Z is the palm's back. Each prop's own outward axis is turned onto +Y, so
+	# the tool runs along the forearm, and its grip point is pinned a fist's
+	# depth down that axis.
+	_seat_one(held_blaster, "blaster")
+	_seat_one(held_whisk, "whisk")
 	held_placed = true
+
+
+func _seat_one(prop: Node3D, tool: String) -> void:
+	if prop == null or not GRIP_TABLE.has(tool):
+		return
+	var row: Array = GRIP_TABLE[tool]
+	var grip: Vector3 = row[0]
+	var axis: Vector3 = row[1]
+	var roll: float = row[2]
+	var keep: float = prop.scale.x
+	var basis := Basis(Quaternion(axis.normalized(), Vector3.UP))
+	if not is_zero_approx(roll):
+		basis = Basis(Vector3.UP, roll) * basis
+	prop.transform = Transform3D(basis * keep, Vector3(0.0, HAND_GRIP_DEPTH, 0.0) - basis * (grip * keep))
 
 
 func set_active(value: bool) -> void:
@@ -980,6 +1010,8 @@ func _ground_below(at: Vector3) -> float:
 func _drive_body(delta: float) -> void:
 	if body_player == null:
 		return
+	if qa_hold_pose:
+		return
 	if not held_placed:
 		_seat_held_tools()
 	var clip := "idle"
@@ -999,11 +1031,50 @@ func _drive_body(delta: float) -> void:
 		clip = "run"
 	if clip != current_clip:
 		current_clip = clip
-		body_player.play(clip, 0.12)
+	var playing := _clip_for_body(clip)
+	if playing != current_playing:
+		current_playing = playing
+		body_player.play(playing, 0.12)
 	if clip == "run":
 		body_player.speed_scale = clampf(velocity.length() / WALK_SPEED, 0.55, 1.3)
 	else:
 		body_player.speed_scale = 1.0
+
+
+## QA only: freeze the body on one clip at a given phase so a probe can measure
+## the hand and the tool. The state machine keeps its hands off until
+## `_back_to_state()`.
+func _play_clip_for_test(clip_name: String, phase: float) -> void:
+	if body_player == null:
+		return
+	qa_hold_pose = true
+	var anim := body_player.get_animation(clip_name)
+	if anim == null:
+		return
+	current_clip = clip_name
+	current_playing = clip_name
+	body_player.speed_scale = 1.0
+	body_player.play(clip_name)
+	body_player.seek(anim.length * clampf(phase, 0.0, 1.0), true)
+	body_player.pause()
+
+
+func _back_to_state() -> void:
+	qa_hold_pose = false
+	current_playing = ""
+	if body_player != null:
+		body_player.play()
+
+
+## The clip the body actually plays. In third person a tool is in the hand, so
+## the right arm takes the hold twin of the same clip; the swap happens in the
+## same frame the view model changes, and the left arm and legs are identical.
+func _clip_for_body(clip: String) -> String:
+	if not third_person:
+		return clip
+	var base := "jump" if clip == "jump_up" else clip
+	var hold := base + "_hold"
+	return hold if body_player.has_animation(hold) else clip
 
 
 ## The use press is the game's only interact verb; the reach answers it when the
