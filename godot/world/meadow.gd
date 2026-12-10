@@ -905,7 +905,10 @@ func _replay() -> void:
 
 
 func _speak(clip: AudioStream, caption: String, force := false) -> void:
-	queued_recording = []
+	# A find cuts in, but it must not swallow a story line that was holding for
+	# its turn: a forced line leaves `queued_recording` for its finish handler.
+	if not force:
+		queued_recording = []
 	if clip == null:
 		# Commentary must never cut a spoken objective: if the narrator is
 		# talking, the caption waits its turn in the same queue as story lines.
@@ -926,7 +929,7 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 		var hold := maxf(2.2, 0.058 * float(caption.length()))
 		NarrationLog.add("playing", "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
 		hud.say(caption, hold)
-		if not line_queue.is_empty():
+		if not line_queue.is_empty() or not queued_recording.is_empty():
 			get_tree().create_timer(hold).timeout.connect(_finish_recording)
 		return
 	voice.stream = clip
@@ -941,6 +944,10 @@ func _record(line: Array) -> void:
 	# Lines that belong to a conversation carry a third element and wait their
 	# turn instead of ending the sentence already in progress. Everything else
 	# still interrupts, because a deliberate zap should answer immediately.
+	# Three policies, written in the line itself: no third element means speak now
+	# and cut whatever is on the channel; `true` means wait for the current line
+	# (a conversation); "must" means this line is the reward of the touch that
+	# caused it and takes the channel now, even over a story line.
 	var marker = line[2] if line.size() > 2 else null
 	var must: bool = marker is String and String(marker) == "must"
 	if marker is bool and bool(marker) and voice.playing:

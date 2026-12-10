@@ -179,11 +179,8 @@ uniform float detail_strength = 0.085;
 // ask for them keeps exactly the surface it had before.
 uniform vec3 scree_color : source_color = vec3(0.58, 0.56, 0.52);
 uniform vec3 runoff_color : source_color = vec3(0.24, 0.31, 0.26);
-uniform vec3 foam_color : source_color = vec3(0.87, 0.91, 0.85);
 uniform float scree_strength = 0.0;
 uniform float runoff_strength = 0.0;
-uniform float foam_strength = 0.0;
-uniform float water_line = -1000.0;
 uniform vec2 runoff_dir = vec2(0.55, 0.83);
 varying vec3 color_at_vertex;
 varying vec3 color_at_world;
@@ -226,14 +223,6 @@ void fragment() {
 		streak *= 0.45 + 0.55 * texture(detail_tex, color_at_world.xz * 0.11).r;
 		base = mix(base, runoff_color, streak * runoff_strength);
 	}
-	// 3. Foam scoured band: the ground just above the water line is pale and
-	//    bleached where the water has washed it.
-	if (water_line > -900.0) {
-		float above = color_at_world.y - water_line;
-		float band = smoothstep(0.55, 0.05, above) * smoothstep(-0.60, -0.05, above);
-		float lace = texture(detail_tex, color_at_world.xz * 0.33).r;
-		base = mix(base, foam_color * (0.86 + lace * 0.28), band * foam_strength);
-	}
 	// The island rim used to read as a pale grey band across the horizon, because
 	// its baked edge colour is a very light tan. Give the outer ring a deliberate
 	// rocky edge that darkens into the sky instead of glowing against it (QA-011).
@@ -258,8 +247,6 @@ void fragment() {
 	terrain.set_shader_parameter("island_radius", island_radius)
 	terrain.set_shader_parameter("scree_strength", float(palette.get("scree", 0.0)))
 	terrain.set_shader_parameter("runoff_strength", float(palette.get("runoff", 0.0)))
-	terrain.set_shader_parameter("foam_strength", float(palette.get("foam", 0.0)))
-	terrain.set_shader_parameter("water_line", float(palette.get("waterLine", -1000.0)))
 	terrain.set_shader_parameter("runoff_dir", palette.get("runoffDir", Vector2(0.55, 0.83)))
 	var edge_tint: Color = palette.get("edge", Color(0.66, 0.59, 0.48))
 	terrain.set_shader_parameter("rim_color", edge_tint.lerp(Color(0.42, 0.40, 0.36), 0.45))
