@@ -117,9 +117,10 @@ Measured on the windowed build at the Meadow spawn, before and after:
 
 | Item | Before | After |
 |---|---|---|
-| Camera settle after a 120 degree turn (within 5 cm) | 71 ms | 60–62 ms |
-| Camera settle after a jump land | 294 ms | 176–189 ms |
-| Camera dip on a land (third person) | 0 (the chase camera ignored `landing_dip`) | **0.053 m**, settled in 189 ms |
+| Camera settle after a 120 degree turn (within 5 cm) | 71 ms | 58 ms |
+| Camera settle after a jump land | 294 ms | 176 ms |
+| Camera lag behind the head during a jump | not measured | 0.030 m max, 0.021 m at the apex |
+| Camera dip on a land (third person) | 0 (the chase camera ignored `landing_dip`) | **0.054 m**, settled in 176 ms |
 | Land clip | `land` | `land` |
 | Body squash on a land | none (the rig carries none) | **0.915 scale** (8.5 %) for ~0.2 s |
 | Stop distance from full run | 0.24 m | 0.24 m (no constant changed) |
@@ -134,18 +135,26 @@ turns faster than 1.8 rad/s at run, and on every 1.55 m stride at run (skipped
 under reduced motion); short pad rumbles (70–130 ms) fire on a land, on a zap
 that hits and on a ledge grab, counted in `rumble_events` for the probes.
 
-Probe `qa_feel.gd` (windowed): **9 checks, 0 failures**, log
-`godot/build/qa/151-feel-final/qa_feel.log` (turn 60 ms, land 189 ms, cam dip
-0.053 m, squash 0.915, stop 0.24 m, turn puffs 2, run puffs 6, land rumble 2,
-zap rumble 3 to 4). The dust still is weak: a few small motes in some frames,
-not a cloud at the chase distance (`151-feel-after/05-land-puff.png` shows two
-of them by the feet). The turn puff is proven by a probe frame (`turn_puffs=2`);
-a pad-only turn still needs its own reading. The grab rumble is checked in
-`qa_third_person.gd` (one new check).
+Probe `qa_feel.gd` (windowed): **13 checks, 0 failures**, 97 s, log
+`godot/build/qa/151-feel-final/qa_feel.log`: turn 58 ms, land 176 ms, cam dip
+0.054 m, squash 0.915, stop 0.24 m in 88 ms, start 90 ms, jump 3.08 m / 1.48 s
+with the camera 0.030 m behind the head at most and 0.021 m at the apex, land
+rumble 0 → 1 (one per land; the spawn settle gives none), zap rumble 3 → 4,
+first-person dip -0.078 m.
 
-Open: the puff should be bigger and brighter to read on the handheld; the
-first-person eye dip now settles in 0.19 s and has no FP still; dust and squash
-are skipped under reduced motion but the land dip is not.
+The dust is 14 puffs of 0.12 m spheres scaled 0.55–1.6 (0.13–0.26 m), 0.7 s,
+colour `#f1ead6`, fired at the feet. At the land peak the primitives rise by
+608 (14 × ~43 triangles) and the draw calls do not rise (71 → 67; the camera
+moves during the land, so read the primitive count, not the draw pair).
+
+Stills in `docs/qa/151-feel/`: `05-land-puff.png` (the real chase distance: a
+ring of cream puffs at the feet that does not hide the child), `06-pad-turn.png`
+(a turn driven through `_look` at the pad's 2.1 rad/s step — the same code path
+the stick uses, not a physical stick) and `07-land-dip-fp.png` (first person:
+reticle, no body). The grab rumble is checked in `qa_third_person.gd`.
+
+Open: the pad-turn still is not a physical stick; the dust and squash skip
+under reduced motion but the land dip does not.
 
 ### The reticle and the Comfort row
 

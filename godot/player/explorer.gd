@@ -77,7 +77,8 @@ var prev_yaw := 0.0
 var rumble_events := 0
 # Land rumbles only, so one land can be asked for exactly one.
 var land_rumbles := 0
-var active_ms := 0
+# A land rumbles only when a jump came before it; the spawn settle has none.
+var jumped_since_land := false
 # Counts dust puffs for the same reason.
 var puff_events := 0
 var muzzle: Node3D
@@ -218,8 +219,6 @@ func _ready() -> void:
 
 
 func set_active(value: bool) -> void:
-	if value and not active:
-		active_ms = Time.get_ticks_msec()
 	active = value
 	_apply_view()
 
@@ -440,6 +439,7 @@ func _physics_process(delta: float) -> void:
 		gliding = false
 		glide_time = 0.0
 		landing_dip = -0.045
+		jumped_since_land = true
 		jumped.emit()
 	pending_jump = false
 	var fall_speed := velocity.y
@@ -457,7 +457,8 @@ func _physics_process(delta: float) -> void:
 		land_squash = (1.0 if hard else 0.7) if not reduced_motion else 0.0
 		_puff(global_position + Vector3(0, 0.10, 0), 1.0 if hard else 0.6)
 		# The spawn settle is not a land the child made; it gets no rumble.
-		if Time.get_ticks_msec() - active_ms > 2000:
+		if jumped_since_land:
+			jumped_since_land = false
 			land_rumbles += 1
 			_rumble(0.30 if hard else 0.16, 0.45 if hard else 0.24, 130 if hard else 90)
 		gliding = false
@@ -720,7 +721,6 @@ func _build_dust() -> void:
 	mote.height = 0.24
 	mote.radial_segments = 6
 	mote.rings = 4
-	# A little translucent, so the puff reads as dust and not as snow.
 	mote.material = Scenery.material(Color("#f1ead6"), 0.0)
 	dust.mesh = mote
 	add_child(dust)
@@ -730,9 +730,9 @@ func _build_dust() -> void:
 
 
 func _puff(at: Vector3, size: float) -> void:
-	puff_events += 1
 	if reduced_motion:
 		return
+	puff_events += 1
 	if not is_instance_valid(dust):
 		_build_dust()
 	if not is_instance_valid(dust):
