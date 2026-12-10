@@ -111,6 +111,31 @@ either, because nothing measured wrong. The numbers cannot judge the mesh
 against the lip; the grab still `04-grab.png` shows the lip in front of the body
 and no cut.
 
+### The reticle and the Comfort row
+
+The reticle belongs to the first-person eye: in third person the screen centre
+is the child's own back, so the HUD draws no reticle there and the target glow
+on the prop shows what the aim found. Four stills in
+`godot/build/qa/151-reticle/` prove it: `01-open-tp` and `02-close-tp` (no
+reticle anywhere near the body), `03-open-fp` and `04-close-fp` (the centre
+ring, no body). Probe: **8 checks, 0 failures**.
+
+The Comfort **View** row now follows the explorer's `view_changed` signal, not
+only its own button. The pad probe reads the row after an RB toggle and after a
+V toggle: **30 checks, 0 failures**.
+
+### The handheld build
+
+`godot/build/windows-11.36-third` is the stamped build: `StarlightHollow.exe`
+**198,112,464 bytes**, SHA-256
+`bf4bd67fb75affe7ccc895315693ba954c4c2060568c8845274ca4d4742783ca`, commit
+`5861c6d`, suite 59/59 exit 0 (`godot/build/qa/151-build-suite`), preset
+`Windows Desktop`; `STAMP.md` in the folder holds the detail. The exe boots
+headless (exit 0, the Meadow built). The Ally zip
+`godot/build/StarlightHollow-ally-test.zip` is **121,823,113 bytes**, SHA-256
+`b7e3e7ee97634d9a15f1217f63f69f0b9c36ee7fefd5250133871270466aae8b`, built from
+that folder.
+
 `qa_pad_arc.gd` on the merged tree: **28 checks, 0 failures**, including "The d-pad reaches the View
 button", "A switches the view", "The body follows the view", and "RB toggles the
 view in play".
@@ -228,9 +253,8 @@ order:
   prove a frame cost on the ROG Ally or in a dense island.
 - The two beat smokes now run in first person. The third-person aim is proven
   only by the ledge-stone check, not by every authored target.
-- The camera's look-at point is the head, so the reticle sits on the child's
-  back. The stride reads and the aim ray is clear of the body, but a small
-  target directly ahead is partly behind the head.
+- The reticle is first-person only now; the aim cone and its offsets were not
+  touched, so the third-person assist is unchanged.
 - The assist band is measured on a probe-only target, not on every authored
   target; another target's size moves the direct edge, not the cone.
 

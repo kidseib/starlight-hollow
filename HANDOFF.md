@@ -8,10 +8,13 @@ Comfort View button and touch ◉; first person keeps the Starbolt. Retune on th
 merged tree: jump apex 2.88 m / 1.40 s, glide 1.08–1.17 m/s across runs, ledge lip 3.19 m and
 3.79 m on top, camera 4.47 m with 0 hits through all three; no movement value
 changed. Merged suite **59/59 SUITE PASSED**, exit 0
-(`godot/build/qa/151-merge-suite2`); pad 28/0; touch 16/0. Next: the Ally build
-and the hardware pass; the reticle still sits on the child's back (raise the
-look-at point about 0.35 m or draw it at the aim ray's far point), and the
-Comfort View label refreshes only when its own button is pressed (code-read).
+(`godot/build/qa/151-merge-suite2`); pad 28/0; touch 16/0. The reticle is now
+first-person only (four stills, `godot/build/qa/151-reticle/`), and the Comfort
+View row follows every view change (pad 30/0). **Stamped build**
+`godot/build/windows-11.36-third`: exe 198,112,464 B, sha256 `bf4bd67f…83ca`,
+commit `5861c6d`, suite 59/59 exit 0; Ally zip 121,823,113 B, sha256
+`b7e3e7ee…ae8b`. Next: the handheld playtest on that zip, then the hardware
+pass.
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
