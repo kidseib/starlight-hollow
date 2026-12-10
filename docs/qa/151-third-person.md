@@ -104,7 +104,7 @@ tight spot where the camera pulls in to 1.50 m and still shows the body.
 
 ### Suite
 
-Full suite on the final tree, `godot/build/qa/151-assist-suite`:
+Full suite on the final tree, `godot/build/qa/151-assist-final`:
 
 `SUITE PASSED — 59 of 59 scripts, 0 failures (exit 0).`
 
