@@ -5,12 +5,13 @@ merge** on `godot-development` at `4041268` (merge commit; the work branch is
 `third-person` at `1d1f6e7`). Third person is the default view: the animated
 22-bone body with a cape, a 4 m chase camera, and a toggle on V, pad RB, the
 Comfort View button and touch ◉; first person keeps the Starbolt. Retune on the
-merged tree: jump apex 2.88 m / 1.40 s, glide 1.17 m/s, ledge lip 3.19 m and
+merged tree: jump apex 2.88 m / 1.40 s, glide 1.08–1.17 m/s across runs, ledge lip 3.19 m and
 3.79 m on top, camera 4.47 m with 0 hits through all three; no movement value
 changed. Merged suite **59/59 SUITE PASSED**, exit 0
 (`godot/build/qa/151-merge-suite2`); pad 28/0; touch 16/0. Next: the Ally build
 and the hardware pass; the reticle still sits on the child's back (raise the
-look-at point about 0.35 m or draw it at the aim ray's far point).
+look-at point about 0.35 m or draw it at the aim ray's far point), and the
+Comfort View label refreshes only when its own button is pressed (code-read).
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last

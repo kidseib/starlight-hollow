@@ -101,7 +101,7 @@ in third person (`qa_third_person.gd`, windowed):
 | move | number | camera |
 |---|---|---|
 | jump | apex 2.88 m, air 1.40 s, lands on `land` | 4.47 m, body at (576, 370) of 1152×648 |
-| glide | descends 1.13–1.17 m/s | 4.47 m, body at the same screen point, 0 hits |
+| glide | descends 1.08–1.17 m/s across runs | 4.47 m, body at the same screen point, 0 hits |
 | ledge | lip 3.19 m, 2.81 m above the Falls base, ends at 3.79 m on top | 4.47 m, 0 hits across the grab and pull |
 
 The body sits at 50% × 57% of the frame during the jump and the glide, so the
@@ -189,8 +189,8 @@ The blocked-camera case puts a slab 0.35 m along the camera line, freezes the
 player and calls the real chase update. The camera stops 0.02 m from the head,
 reports blocked, hides the body and keeps its last good rotation; the guarded
 `look_at` is not called (the held rotation is that evidence) and the basis stays
-orthonormal, and the probe log carries no `look_at` error. Probe: **41 checks,
-0 failures**, 92 s.
+orthonormal, and the probe log carries no `look_at` error. Probe: **45 checks,
+0 failures**, 95 s.
 
 ## The perf cost
 
