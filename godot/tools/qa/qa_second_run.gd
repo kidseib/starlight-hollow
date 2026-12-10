@@ -35,7 +35,7 @@ const FINDS := {
 
 func _scenario() -> void:
 	await _wait_control()
-	_watch()
+	_watch_captions()
 	# 1. No star: the find must be absent, so a first walk is not crowded.
 	for zone: String in FINDS:
 		await _go(zone, true)

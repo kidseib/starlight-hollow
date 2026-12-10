@@ -23,7 +23,7 @@ const BUSY := {
 
 func _scenario() -> void:
 	await _wait_control()
-	_watch()
+	_watch_captions()
 	for zone: String in FINDS:
 		game.progress.stars[zone] = true
 	game.progress.write()

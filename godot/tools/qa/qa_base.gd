@@ -599,7 +599,7 @@ func _wait_control() -> void:
 
 ## Every distinct HUD caption the child could read, in order. Lines can arrive a
 ## second apart, so a probe watches instead of sampling once.
-func _watch() -> void:
+func _watch_captions() -> void:
 	watching = true
 	while watching:
 		if is_instance_valid(game) and is_instance_valid(game.hud):

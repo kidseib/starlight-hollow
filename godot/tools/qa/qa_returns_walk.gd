@@ -26,7 +26,7 @@ const IDS := {"meadow": "meadow-crate-bell", "grove": "grove-arch-star", "words"
 
 func _scenario() -> void:
 	await _wait_control()
-	_watch()
+	_watch_captions()
 	await _beat("meadow", IDS["meadow"], MEADOW_BELL, MEADOW_LAMP, MEADOW_VIEW, MEADOW_PATH, "brass bell", "small lantern", true)
 	await _travel_to("grove")
 	await _beat("grove", IDS["grove"], GROVE_STAR, GROVE_LAMP, GROVE_VIEW, GROVE_PATH, "paper star", "paper lantern", false)
@@ -156,16 +156,6 @@ func _wait_control() -> void:
 
 ## Every distinct HUD caption the child could read. The found line and the
 ## mystery clue arrive a second apart, so this watches instead of sampling once.
-func _watch() -> void:
-	watching = true
-	while watching:
-		if is_instance_valid(game) and is_instance_valid(game.hud):
-			var text: String = game.hud.caption.text
-			if text != "" and (captions.is_empty() or captions[-1] != text):
-				captions.append(text)
-		await physics_frame
-
-
 func _heard(text: String) -> bool:
 	for seen in captions:
 		if seen.contains(text):

@@ -14,7 +14,7 @@ const PATH := Vector3(-6.0, 0.0, 10.5)
 
 func _scenario() -> void:
 	await _wait_control()
-	_watch()
+	_watch_captions()
 	var lamp = game.island.opening_lamp
 	print("MEADOW_RETURN boot lamp=%s lit=%s" % [str(lamp != null), str(lamp != null and lamp.is_lit())])
 
@@ -84,16 +84,6 @@ func _wait_control() -> void:
 ## Every distinct HUD caption the child could read, in order. The bell line and
 ## the mystery clue can arrive close together, so a single end-of-walk read can
 ## miss a true caption; this watches instead of sampling once.
-func _watch() -> void:
-	watching = true
-	while watching:
-		if is_instance_valid(game) and is_instance_valid(game.hud):
-			var text: String = game.hud.caption.text
-			if text != "" and (captions.is_empty() or captions[-1] != text):
-				captions.append(text)
-		await physics_frame
-
-
 func _await_caption(text: String) -> bool:
 	for seen in captions:
 		if seen.contains(text):
