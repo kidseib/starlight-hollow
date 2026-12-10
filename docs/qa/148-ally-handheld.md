@@ -74,7 +74,8 @@ deadzone and drift need the physical pad.
 the opening, pause button, Comfort button, quality button, Back, Keep exploring,
 drag turns the camera, no finger left down, tap advances a caption.
 
-Full suite: 58 entries, 0 failures, SUITE PASSED (`/tmp/suite148`).
+Full suite on the committed code: 58 entries, 0 failures, SUITE PASSED
+(`/tmp/suite148b`).
 
 ## Package
 
