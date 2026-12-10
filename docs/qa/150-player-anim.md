@@ -27,21 +27,28 @@ against 16.5 m/s², with the soft apex (0.58×) under 1.25 m/s. The ledge hang i
 `explorer.gd`; the clip is 0.433 s, one frame longer at 30 fps. The glide loop
 matches the held glide, not a one-shot.
 
+The hang is a stylised pose, not an IK fit: the hands sit 1.35 m above the feet
+(3 cm above the 1.32 m lip) and 0.47 m forward of the chest. The game's hang
+point puts the body 1.35 m out from the shelf centre, further than 0.55 m arms
+can reach, so the clip reads the catch and the game owns the placement.
+
 ## The run and the 6.8 m/s
 
 The game moves the body at 6.8 m/s (`WALK_SPEED`). A planted foot must travel
 backwards at exactly that speed, or the child skates.
 
 - Cycle 0.400 s, so the body covers 2.72 m per cycle: two steps of 1.36 m.
-- Stance is 0.0926 s (2.78 frames of 12). At 6.8 m/s the ankle travels 0.63 m,
-  from 0.30 m in front of the hips to 0.33 m behind them. That is inside the
-  leg's reach: the hip drops to 0.72–0.755 m in stance and rises to 0.79 m in
-  flight, and a two-bone solve sets the thigh, knee and foot every frame.
-- The rest of each step (0.73 m) happens in flight, which is why the run reads
-  as a bound rather than a jog. The legs are 0.71 m long; a longer stance would
-  put the foot outside their reach.
-- Measured in the engine: the stance ankle moves at **6.831 and 6.835 m/s**
-  (0.5% above 6.8, from the hip bob). No skate.
+- Stance is 0.0926 s (2.78 frames of 12). At 6.8 m/s the **ball of the boot**
+  travels 0.63 m, from 0.30 m in front of the hips to 0.33 m behind them. The
+  ball is the contact point; the ankle travels 0.583 m because the heel rolls
+  up 38° over the ball. That is inside the leg's reach: the hip drops to
+  0.72–0.75 m in stance and rises to 0.79 m in flight, and a two-bone solve
+  sets the thigh, knee and foot every frame.
+- The rest of each step (0.73 m) happens in flight. The legs are 0.71 m long;
+  a longer stance would put the foot outside their reach.
+- Measured in the engine: the ball moves at **6.844 and 6.829 m/s** (0.6% above
+  6.8); the ankle moves at 6.45 and 6.30 m/s, as it must while the heel lifts.
+  No skate at the contact point.
 
 ## Loop and neutral checks
 
@@ -98,9 +105,14 @@ checks, 0 failures). `QA_ALL_CLIPS=1` also writes one still per clip for review.
 
 The run as seen from directly behind. The chase camera looks along the sagittal
 plane, so the stride shows mostly in the boots and the body bob, and the cape
-hides the thighs. The side renders show a clean stride; the 4 m strip shows a
+hides the thighs. The arms are now wide (48° swing, 18° out, 85° elbows), the
+lean is 18–22° and the bob is 8 cm, which is about as far as this rig goes
+without new joints. The side renders show a clean stride; the 4 m strip shows a
 small figure. The next levers are a slight camera offset (a 3/4 chase angle) or
-two cape bones, not more leg swing.
+two cape bones, not more leg swing. The cape is the largest shape on the back
+and it is rigid: the brief said not to rebuild the rig unless a clip is
+impossible, and the clips are possible without it, so it stays for the next
+turn.
 
 ## Rebuild
 

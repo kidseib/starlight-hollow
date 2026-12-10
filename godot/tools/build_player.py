@@ -675,31 +675,45 @@ def idle(u):
 
 
 RUN_STANCE = 0.2315   # of the 0.4 s cycle: 0.0926 s at 6.8 m/s = 0.63 m of foot travel
+# The ball of the boot, measured from the ankle along the foot bone: 0.0841 m
+# forward and 0.0541 m down. The ball is the contact point, not the ankle: the
+# heel lifts 38 degrees through stance, so the ankle travels slower than the
+# ground while the ball stays planted.
+BALL_FORWARD = 0.0841
+BALL_DOWN = 0.0541
+
+
+def _ball_offset(toe):
+    angle = math.radians(toe)
+    return BALL_FORWARD * cos(angle) + BALL_DOWN * sin(angle)
 
 
 def _foot_cycle(u):
     """Ankle forward, lift and toe roll for one leg over one run cycle.
 
-    In stance the ankle moves backwards at exactly 6.8 m/s relative to the
-    body, which is the speed the game slides the body forward, so the foot is
-    planted. Stance lasts 0.0926 s and covers 0.63 m, inside the leg's reach.
+    In stance the ball of the boot moves backwards at exactly 6.8 m/s relative
+    to the body, which is the speed the game slides the body forward, so the
+    contact point is planted while the heel rolls up. Stance lasts 0.0926 s and
+    covers 0.63 m, inside the leg's reach.
     """
     if u < RUN_STANCE:
         s = u / RUN_STANCE
-        forward = 0.30 - 0.63 * s
-        lift = 0.0
+        ball = 0.30 - 0.63 * s
         toe = 6.0 - 38.0 * s
+        forward = ball - _ball_offset(toe)
+        lift = 0.0
     else:
         s = (u - RUN_STANCE) / (1.0 - RUN_STANCE)
-        forward = -0.33 + 0.63 * _smooth(s)
-        lift = 0.28 * sin(pi * s) ** 0.9
         toe = -32.0 + 38.0 * (s ** 1.2)
+        # From the stance-end ankle (-0.3726) to the stance-start ankle (0.2107).
+        forward = -0.3726 + 0.5833 * _smooth(s)
+        lift = 0.28 * sin(pi * s) ** 0.9
     return forward, lift, toe
 
 
 def run(u):
     p = _pose()
-    drop = -0.10 - 0.035 * cos(2.0 * tau * (u - 0.125))
+    drop = -0.105 - 0.040 * cos(2.0 * tau * (u - 0.125))
     _hips(p, drop)
     left = _foot_cycle(u)
     right = _foot_cycle((u + 0.5) % 1.0)
@@ -707,14 +721,14 @@ def run(u):
     _leg_side(p, 1, right[0], drop, right[1], right[2])
     # A chase camera sees almost no sagittal motion: the lean, the elbows out
     # and the heel lift are what make the sprint read from 4 m.
-    _bone(p, "spine", x=-10.0 - 2.0 * cos(2.0 * tau * u), y=5.0 * cos(tau * u), z=2.5 * sin(tau * u))
-    _bone(p, "chest", x=-8.0 - 2.0 * cos(2.0 * tau * u + 0.6), y=8.0 * cos(tau * u), z=-2.0 * sin(tau * u))
+    _bone(p, "spine", x=-10.0 - 2.0 * cos(2.0 * tau * u), y=6.0 * cos(tau * u), z=2.5 * sin(tau * u))
+    _bone(p, "chest", x=-8.0 - 2.0 * cos(2.0 * tau * u + 0.6), y=10.0 * cos(tau * u), z=-2.0 * sin(tau * u))
     _bone(p, "neck", x=5.0)
-    _bone(p, "head", x=8.0 + 1.5 * cos(2.0 * tau * u), y=-6.0 * cos(tau * u), z=1.2 * sin(tau * u))
-    swing = 42.0 * cos(tau * u)
-    _arm_side(p, -1, swing=-swing, lift=14.0, elbow=78.0 + 12.0 * cos(tau * u + 0.5),
+    _bone(p, "head", x=8.0 + 1.5 * cos(2.0 * tau * u), y=-7.0 * cos(tau * u), z=1.2 * sin(tau * u))
+    swing = 48.0 * cos(tau * u)
+    _arm_side(p, -1, swing=-swing, lift=18.0, elbow=85.0 + 10.0 * cos(tau * u + 0.5),
         shoulder=-3.0 * cos(tau * u))
-    _arm_side(p, 1, swing=swing, lift=14.0, elbow=78.0 - 12.0 * cos(tau * u + 0.5),
+    _arm_side(p, 1, swing=swing, lift=18.0, elbow=85.0 - 10.0 * cos(tau * u + 0.5),
         shoulder=3.0 * cos(tau * u))
     _bone(p, "hand.L", x=-6.0)
     _bone(p, "hand.R", x=-6.0)

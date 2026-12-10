@@ -55,6 +55,16 @@ func _bone_point(player: AnimationPlayer, skeleton: Skeleton3D, clip: String, bo
 	return skeleton.get_bone_global_pose(bone).origin
 
 
+## The ball of the boot: 0.10 m along the foot bone from the ankle (the bone is
+## 0.166 m long, so this is the same point the build plants on the ground).
+func _ball_point(player: AnimationPlayer, skeleton: Skeleton3D, clip: String, bone: int, t: float) -> Vector3:
+	player.play(clip)
+	player.seek(clampf(t, 0.0, player.get_animation(clip).length), true)
+	player.advance(0.0)
+	var pose := skeleton.get_bone_global_pose(bone)
+	return pose.origin + pose.basis.y.normalized() * 0.10
+
+
 func _sample(player: AnimationPlayer, skeleton: Skeleton3D, clip: String, t: float) -> Array:
 	player.play(clip)
 	player.seek(clampf(t, 0.0, player.get_animation(clip).length), true)
@@ -180,20 +190,26 @@ func _run() -> void:
 			grab_start.x, pull_end.x])
 		_check(grab_start.x < 0.01 and pull_end.x < 0.01, "the grab/pull_up chain opens and closes at neutral")
 
-	# The stance foot must move backwards at the game's 6.8 m/s, or the run skates.
+	# The ball of the boot must move backwards at the game's 6.8 m/s, or the run
+	# skates. The ankle is slower than the ground because the heel rolls up.
 	var foot := skeleton.find_bone("foot.L")
 	_check(foot >= 0, "the foot.L bone exists")
 	if foot >= 0 and "run" in names:
-		var speeds := []
-		var before := _bone_point(player, skeleton, "run", foot, 0.0)
+		var ball_speeds := []
+		var ankle_speeds := []
+		var ball_before := _ball_point(player, skeleton, "run", foot, 0.0)
+		var ankle_before := _bone_point(player, skeleton, "run", foot, 0.0)
 		for step in [1, 2]:
-			var after := _bone_point(player, skeleton, "run", foot, step / FPS)
-			var flat := Vector2(after.x - before.x, after.z - before.z)
-			speeds.append(flat.length() * FPS)
-			before = after
-		print("SLIDE run stance ankle speed=%.3f, %.3f m/s (game 6.8)" % [speeds[0], speeds[1]])
-		for speed: float in speeds:
-			_check(absf(speed - 6.8) < 0.12, "stance ankle travels at 6.8 m/s (%.2f)" % speed)
+			var ball_after := _ball_point(player, skeleton, "run", foot, step / FPS)
+			var ankle_after := _bone_point(player, skeleton, "run", foot, step / FPS)
+			ball_speeds.append(Vector2(ball_after.x - ball_before.x, ball_after.z - ball_before.z).length() * FPS)
+			ankle_speeds.append(Vector2(ankle_after.x - ankle_before.x, ankle_after.z - ankle_before.z).length() * FPS)
+			ball_before = ball_after
+			ankle_before = ankle_after
+		print("SLIDE run stance ball=%.3f, %.3f m/s | ankle=%.3f, %.3f m/s (game 6.8)" % [
+			ball_speeds[0], ball_speeds[1], ankle_speeds[0], ankle_speeds[1]])
+		for speed: float in ball_speeds:
+			_check(absf(speed - 6.8) < 0.06, "the ball of the boot travels at 6.8 m/s (%.2f)" % speed)
 
 	# Bone coverage: every track should name one of the 20 bones.
 	var bones_hit := {}
