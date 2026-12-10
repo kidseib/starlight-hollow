@@ -87,3 +87,18 @@ passes alone, so it is not an entry. That is a defect in the probe, recorded her
 - The Grove's ground was first measured with a layer-1 mask and read nothing;
 the corrected table is above. Its floor hue and haze are still unjudged.
 - The five other first-hit ground probes are unchanged and unchecked.
+
+## The playable build
+
+`godot/build/windows-11.34-look/` — 203 MB, built from this tree on
+2026-12-10 03:13 UTC, `godot-alpha.11.22`.
+
+- `StarlightHollow.exe`, 197,963,952 bytes, sha256
+  `5d8cd50602b913455881d3bce87c402fec64d604190a5c3c2e285585420a4617`
+- `NOTES.md`, `CREDITS.md`, `frames-before/` (6), `frames-after/` (11) and a
+  `SHA256SUMS` that lists every file in the folder. `sha256sum -c` → **21 OK**.
+- The suite was run on this exact tree first: **52 of 52, SUITE PASSED**
+  (`/tmp/suite-151.log`).
+
+Run `StarlightHollow.exe` from inside that folder. Saves and settings appear in a
+`data` folder beside it.
