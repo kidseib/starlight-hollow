@@ -190,6 +190,7 @@ func _ready() -> void:
 	if id == "falls":
 		_add_ledge()
 		_add_falls_edge()
+		_add_falls_middle()
 	_add_landmark()
 	_add_island_hour()
 	_add_watchers()
@@ -1119,6 +1120,89 @@ func _add_falls_edge() -> void:
 	group.name = "FallsEdge"
 	group.multimesh = mesh
 	add_child(group)
+
+
+## The falls middle was one flat green sheet. A low stone bank on the left and a
+## short flight of worn steps on the path give it a route: the child lands, sees
+## the steps climb toward the mill door, and the bank frames the way. Two
+## MultiMeshes and one collider set, so the middle costs two draw calls.
+func _add_falls_middle() -> void:
+	var stone_color := AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.34)
+	var stone := Scenery.material(stone_color, 0.96)
+	# 1. The bank: two staggered rows of the pond rim's own rock, so the left of
+	#    the path has a shoulder instead of an edge of nothing.
+	var rock := _rock_mesh()
+	if rock != null:
+		var bank := MultiMesh.new()
+		bank.transform_format = MultiMesh.TRANSFORM_3D
+		bank.mesh = rock
+		var spots: Array[Transform3D] = []
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 0x1561
+		var x := -3.4
+		while x > -13.6:
+			for row in 2:
+				var z := 25.4 + float(row) * 1.6 + rng.randf_range(-0.25, 0.25)
+				var ground := _ground_at(x, z)
+				var size := (0.95 if row == 0 else 1.20) + rng.randf_range(-0.08, 0.10)
+				var basis := Basis(Vector3.UP, rng.randf_range(-0.4, 0.4))
+				basis = basis.rotated(Vector3.RIGHT, rng.randf_range(-0.08, 0.08))
+				basis = basis.scaled(Vector3(size, size * 0.62, size))
+				spots.append(Transform3D(basis, Vector3(x + rng.randf_range(-0.2, 0.2), ground + 0.12 + float(row) * 0.18, z)))
+			x -= rng.randf_range(0.85, 1.15)
+		bank.instance_count = spots.size()
+		for i in spots.size():
+			bank.set_instance_transform(i, spots[i])
+		var bank_node := MultiMeshInstance3D.new()
+		bank_node.name = "FallsBank"
+		bank_node.multimesh = bank
+		bank_node.material_override = stone
+		add_child(bank_node)
+	# 2. The steps: six worn slabs climbing toward the mill door, each 0.11 m
+	#    higher than the last, with one collider box each so the child walks up.
+	var slab := BoxMesh.new()
+	slab.size = Vector3(2.2, 0.20, 0.94)
+	slab.material = stone
+	var steps := MultiMesh.new()
+	steps.transform_format = MultiMesh.TRANSFORM_3D
+	steps.mesh = slab
+	var count := 6
+	steps.instance_count = count
+	var body := StaticBody3D.new()
+	body.name = "FallsSteps"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	add_child(body)
+	for i in count:
+		var z := 26.6 - float(i) * 0.88
+		var ground := _ground_at(0.0, z)
+		var top := ground + 0.12 + float(i) * 0.20
+		var yaw := 0.03 * float(i % 3 - 1)
+		steps.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw), Vector3(0.0, top - 0.10, z)))
+		var shape := CollisionShape3D.new()
+		var box_shape := BoxShape3D.new()
+		box_shape.size = Vector3(2.2, 0.20, 0.94)
+		shape.shape = box_shape
+		shape.position = Vector3(0.0, top - 0.10, z)
+		body.add_child(shape)
+	var step_node := MultiMeshInstance3D.new()
+	step_node.name = "FallsStepsMesh"
+	step_node.multimesh = steps
+	add_child(step_node)
+
+
+## The pond rim's own rock, so the falls bank is built from the same kit.
+func _rock_mesh() -> Mesh:
+	var scene := load("res://assets/nature/Rock_1.glb") as PackedScene
+	if scene == null:
+		return null
+	var probe := scene.instantiate()
+	var found: Mesh = null
+	for node in probe.find_children("*", "MeshInstance3D", true, false):
+		found = (node as MeshInstance3D).mesh
+		break
+	probe.free()
+	return found
 
 
 func _add_opening_lamp() -> void:
