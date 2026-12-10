@@ -67,6 +67,11 @@ var whisk_particles: CPUParticles3D
 var hit_burst: CPUParticles3D
 var dust: CPUParticles3D
 var body_base_scale := Vector3.ONE
+## The same Starbolt the first-person camera holds, carried by the child's right
+## hand so the tool reads from behind. Empty in first person, where the view
+## model takes over; the two are never both on screen.
+var held_blaster: Node3D
+var held_blaster_bone: BoneAttachment3D
 var land_squash := 0.0
 var stride := 0.0
 var turn_rate := 0.0
@@ -155,6 +160,7 @@ func _ready() -> void:
 			if anim != null:
 				anim.loop_mode = Animation.LOOP_LINEAR
 		body_player.play("idle")
+	_build_held_blaster()
 	_apply_view()
 	_camera_probe = SphereShape3D.new()
 	_camera_probe.radius = CAMERA_CLEARANCE
@@ -216,6 +222,34 @@ func _ready() -> void:
 	muzzle_ring.name = "MuzzleRing"
 	muzzle_ring.rotation.x = PI * 0.5
 	muzzle_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## A child-sized toy blaster carried by the right hand. It rides the `hand.R`
+## bone, so the run, jump, land, glide, grab and interact clips carry it with no
+## hand animation of its own. Authored for the first-person eye at 0.64 scale
+## (0.56 m long); at 0.50 in a 1.65 m child's mitten it is 0.44 m, a toy the
+## size of the child's forearm.
+func _build_held_blaster() -> void:
+	if body_skeleton == null or body_skeleton.find_bone("hand.R") < 0:
+		push_warning("Explorer: no hand.R bone, the child cannot hold the Starbolt")
+		return
+	held_blaster_bone = BoneAttachment3D.new()
+	held_blaster_bone.name = "HeldToolBone"
+	held_blaster_bone.bone_name = "hand.R"
+	body_skeleton.add_child(held_blaster_bone)
+	held_blaster = load("res://assets/models/blaster.glb").instantiate()
+	held_blaster.name = "HeldBlaster"
+	held_blaster_bone.add_child(held_blaster)
+	held_blaster.scale = Vector3.ONE * 0.50
+	held_blaster.position = Vector3(0.0, 0.04, -0.03)
+	# Muzzle forward along the hand and a little down, so the child aims the way
+	# the reticle points without the barrel crossing the cape or the thigh.
+	held_blaster.rotation = Vector3(deg_to_rad(-14.0), deg_to_rad(90.0), 0.0)
+	for part: Node in held_blaster.find_children("*", "MeshInstance3D", true, false):
+		var mesh := part as MeshInstance3D
+		if mesh != null:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	held_blaster.visible = false
 
 
 func set_active(value: bool) -> void:
@@ -822,6 +856,10 @@ func _assist_target() -> ZapTarget:
 func _apply_view() -> void:
 	if is_instance_valid(body):
 		body.visible = active and third_person
+	if is_instance_valid(held_blaster):
+		# The held tool belongs to the body, so it shows exactly when the body
+		# does. A whisk session hides it, the same way the view model swaps.
+		held_blaster.visible = active and third_person and not using_whisk
 	if is_instance_valid(blaster):
 		blaster.visible = active and not using_whisk and not third_person
 	if is_instance_valid(whisk):
