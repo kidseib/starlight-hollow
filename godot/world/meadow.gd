@@ -904,12 +904,15 @@ func _replay() -> void:
 	_guide()
 
 
-func _speak(clip: AudioStream, caption: String) -> void:
+func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	queued_recording = []
 	if clip == null:
 		# Commentary must never cut a spoken objective: if the narrator is
 		# talking, the caption waits its turn in the same queue as story lines.
-		if voice.playing:
+		# A find is not commentary. It is the whole reward of the object the child
+		# just touched, so it takes the channel (force) instead of waiting in a
+		# queue that travel or the next line can empty.
+		if voice.playing and not force:
 			line_queue.append(["", caption])
 			return
 		# Honey's commentary is a chirp with a caption and has no baked clip.
@@ -946,7 +949,7 @@ func _record(line: Array) -> void:
 	# this to tell a cut final line from one the child actually heard.
 	if is_instance_valid(island):
 		island.note_line(str(line[0]))
-	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]))
+	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]), str(line[0]).begins_with("secret-"))
 
 
 func _cancel_narration(reason: String) -> void:

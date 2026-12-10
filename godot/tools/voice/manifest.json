@@ -2024,7 +2024,34 @@
       "pool": "opening",
       "ms": 3600,
       "bytes": 29426
+    },
+    "secret-grove-tin-kettle": {
+      "hash": "a6e05fcd6dcf",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A little tin kettle behind the bell! It still smells of mint tea.",
+      "pool": "second-run",
+      "ms": 4400,
+      "bytes": 33255
+    },
+    "secret-words-paper-boat": {
+      "hash": "2ba780cba178",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A paper boat under the gate step. Somebody wrote a wish on the sail.",
+      "pool": "second-run",
+      "ms": 4450,
+      "bytes": 33600
+    },
+    "secret-cove-brass-button": {
+      "hash": "2c1aed612f04",
+      "voice": "af_sky",
+      "speed": 1.05,
+      "text": "A brass button in the sand. The sea polished it until it shone like a coin.",
+      "pool": "second-run",
+      "ms": 4800,
+      "bytes": 36507
     }
   },
-  "updated": "2026-12-09T06:01:28.955Z"
+  "updated": "2026-12-10T18:15:17.110Z"
 }

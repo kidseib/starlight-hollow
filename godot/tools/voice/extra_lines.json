@@ -775,5 +775,26 @@
     "speed": 1.05,
     "pool": "opening",
     "text": "Up on the ledge! A warm stone was waiting there for you."
+  },
+  {
+    "id": "secret-grove-tin-kettle",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "second-run",
+    "text": "A little tin kettle behind the bell! It still smells of mint tea."
+  },
+  {
+    "id": "secret-words-paper-boat",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "second-run",
+    "text": "A paper boat under the gate step. Somebody wrote a wish on the sail."
+  },
+  {
+    "id": "secret-cove-brass-button",
+    "voice": "af_sky",
+    "speed": 1.05,
+    "pool": "second-run",
+    "text": "A brass button in the sand. The sea polished it until it shone like a coin."
   }
 ]
