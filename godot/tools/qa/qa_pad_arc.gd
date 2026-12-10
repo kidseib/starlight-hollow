@@ -114,6 +114,32 @@ func _scenario() -> void:
 	await _frames(4)
 	_check(explorer.third_person == before_rb, "RB toggles it back")
 
+	# The Comfort row must follow a view change it did not make: switch with RB
+	# in play, then read the row without pressing it, and the same with V.
+	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
+	await _frames(4)
+	hud._show_comfort()
+	await _frames(3)
+	var row_rb := "View: " + ("Third person" if explorer.third_person else "First person")
+	_check(hud.view_button.text == row_rb, "The Comfort row follows RB (%s)" % hud.view_button.text)
+	await _pad(JOY_BUTTON_B)
+	await _frames(4)
+	_key(KEY_V, true)
+	await _frames(2)
+	_key(KEY_V, false)
+	await _frames(4)
+	hud._show_comfort()
+	await _frames(3)
+	var row_v := "View: " + ("Third person" if explorer.third_person else "First person")
+	_check(hud.view_button.text == row_v, "The Comfort row follows V (%s)" % hud.view_button.text)
+	await _pad(JOY_BUTTON_B)
+	await _frames(4)
+	if explorer.third_person != before_rb:
+		_key(KEY_V, true)
+		await _frames(2)
+		_key(KEY_V, false)
+		await _frames(3)
+
 	# The journal (codex) and the ending are the other two screens the child
 	# must reach without a mouse.
 	await _pad(JOY_BUTTON_LEFT_SHOULDER)

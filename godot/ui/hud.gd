@@ -331,6 +331,14 @@ func _press_focused() -> bool:
 	return false
 
 
+## The Comfort row follows every view change, not only its own button: the
+## child may switch with V, the pad's RB or the touch button while the card is
+## open, and the label must already be right when they look at it.
+func _on_view_changed(_third_person: bool) -> void:
+	if is_instance_valid(view_button):
+		view_button.text = "View: " + ("Third person" if explorer.third_person else "First person")
+
+
 ## The one-line control legend, in whichever device's words apply right now.
 func control_hint() -> String:
 	if practice_step >= 0:
@@ -423,17 +431,21 @@ func _draw() -> void:
 	var reticle := Color("#9df4de") if using_whisk else (Color("#ffd18a") if aiming else cream)
 	if using_whisk:
 		_badge(Vector2(size.x * 0.5, 36), "Leafwhisk  •  Basket %d" % basket_count, 17, Color("#9df4de"))
-	draw_circle(center, 8, ink, true, -1, true)
-	draw_circle(center, 5.5, reticle, false, 2.2, true)
-	if aiming:
-		var pulse := 0.5 + 0.5 * sin(aim_pulse * TAU)
-		draw_arc(center, 13.0 + pulse * 4.0, 0.0, TAU, 28, Color(reticle, 0.30 + 0.30 * pulse), 1.6, true)
-		draw_circle(center, 1.7, reticle, true, -1, true)
-	if hit_flash > 0.0:
-		var reach := 15.0 + (1.0 - hit_flash) * 6.0
-		var hit_color := Color(reticle, hit_flash)
-		for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
-			draw_line(center + direction * 9.0, center + direction * reach, hit_color, 2.0, true)
+	# The reticle belongs to the first-person eye. In third person the screen
+	# centre is the child's own back, so a centre draw would sit on the body;
+	# the target glow on the prop already shows what the aim found.
+	if not explorer.third_person:
+		draw_circle(center, 8, ink, true, -1, true)
+		draw_circle(center, 5.5, reticle, false, 2.2, true)
+		if aiming:
+			var pulse := 0.5 + 0.5 * sin(aim_pulse * TAU)
+			draw_arc(center, 13.0 + pulse * 4.0, 0.0, TAU, 28, Color(reticle, 0.30 + 0.30 * pulse), 1.6, true)
+			draw_circle(center, 1.7, reticle, true, -1, true)
+		if hit_flash > 0.0:
+			var reach := 15.0 + (1.0 - hit_flash) * 6.0
+			var hit_color := Color(reticle, hit_flash)
+			for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+				draw_line(center + direction * 9.0, center + direction * reach, hit_color, 2.0, true)
 	if not adventure_title.is_empty() and not adventure_hidden:
 		var font := get_theme_default_font()
 		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]
@@ -587,6 +599,8 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 
 
 	explorer = player
+	if not explorer.view_changed.is_connected(_on_view_changed):
+		explorer.view_changed.connect(_on_view_changed)
 	save = checkpoint
 	voice_player = voice
 	var settings_path := StoragePaths.settings_path(save.profile)
@@ -753,8 +767,7 @@ func _show_comfort() -> void:
 		quality_button = _button(list, "Video quality: " + VideoQuality.label(quality), _cycle_quality)
 		fullscreen_button = _button(list, "Fullscreen: " + ("On" if VideoQuality.is_fullscreen() else "Off"), _toggle_fullscreen)
 		view_button = _button(list, "View: " + ("Third person" if explorer.third_person else "First person"), func() -> void:
-			explorer.toggle_view()
-			view_button.text = "View: " + ("Third person" if explorer.third_person else "First person"))
+			explorer.toggle_view())
 		_button(list, "Change keyboard keys", _show_keys)
 		_button(list, "Back", func() -> void: _close_modal(comfort))
 	_open_modal(comfort)
