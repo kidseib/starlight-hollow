@@ -122,8 +122,6 @@ func _ready() -> void:
 			# flat surface it shipped with.
 			"scree": float(definition.palette.get("scree", 0.0)),
 			"runoff": float(definition.palette.get("runoff", 0.0)),
-			"foam": float(definition.palette.get("foam", 0.0)),
-			"waterLine": float(definition.palette.get("waterLine", -1000.0)),
 			"runoffDir": Vector2(float(definition.palette.get("runoffX", 0.55)), float(definition.palette.get("runoffZ", 0.83))),
 		}, footprint.get_center(), maxf(footprint.size.x, footprint.size.z) * 0.5)
 		walkable.create_trimesh_collision()
@@ -191,6 +189,7 @@ func _ready() -> void:
 		_add_opening_lamp()
 	if id == "falls":
 		_add_ledge()
+		_add_falls_edge()
 	_add_landmark()
 	_add_island_hour()
 	_add_watchers()
@@ -1082,6 +1081,44 @@ func _add_ledge() -> void:
 	ledge.name = "LedgeShelf"
 	add_child(ledge)
 	ledge.setup(at, ground, 2.9)
+
+
+## The Falls ranks last on structure because every surface in the frame is the
+## same flat field. Tone cannot fix that; an edge can. One broken stone lip runs
+## along the left of the arrival path with three mill-stone posts standing in it,
+## built as a single MultiMesh: one draw call, no collider, and coloured from the
+## zone's own `edge` palette entry so it belongs to the place.
+func _add_falls_edge() -> void:
+	var stone_color := AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.28)
+	var stone := Scenery.material(stone_color, 0.96)
+	var box := BoxMesh.new()
+	box.size = Vector3(1.0, 1.0, 0.62)
+	box.material = stone
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1531
+	var pieces: Array[Transform3D] = []
+	var x := -4.4
+	while x > -14.0:
+		var z := 24.0 + rng.randf_range(-0.7, 0.7)
+		var ground := _ground_at(x, z)
+		var tall := rng.randf_range(0.42, 0.78)
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.14, 0.14)).scaled(Vector3(rng.randf_range(1.6, 2.4), tall, rng.randf_range(0.9, 1.3)))
+		pieces.append(Transform3D(basis, Vector3(x, ground + tall * 0.5 - 0.14, z)))
+		x -= rng.randf_range(1.2, 1.9)
+	for post: float in [-4.7, -7.3, -10.4]:
+		var post_ground := _ground_at(post, 23.6)
+		var stand := Basis(Vector3.UP, rng.randf_range(-0.20, 0.20)).scaled(Vector3(0.42, 1.15, 0.42))
+		pieces.append(Transform3D(stand, Vector3(post, post_ground + 0.50, 23.6)))
+	var mesh := MultiMesh.new()
+	mesh.transform_format = MultiMesh.TRANSFORM_3D
+	mesh.mesh = box
+	mesh.instance_count = pieces.size()
+	for i in pieces.size():
+		mesh.set_instance_transform(i, pieces[i])
+	var group := MultiMeshInstance3D.new()
+	group.name = "FallsEdge"
+	group.multimesh = mesh
+	add_child(group)
 
 
 func _add_opening_lamp() -> void:
