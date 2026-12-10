@@ -50,12 +50,21 @@ Three frames from the Grove arrival point (`grove-1..3`), same guard, same mask:
 | grove-2 | none / 0 | none / 0 | 0.535 / 168 | 0.429 / 408 |
 | grove-3 | none / 0 | none / 0 | 0.579 / 184 | 0.457 / 392 |
 
-The rig carries the **sky and the general value** (0.54–0.61 sky, 0.43–0.46
-scenery, close to the Meadow's own range). It does **not** carry the ground
-classification: the mask finds no `Ground` collider in the Grove, so near and far
-ground read `none`. The per-zone work needed is one thing first — name the Grove's
-terrain body the same way, or classify by collision layer instead of name — and
-only then can its floor be judged against its sky.
+**The first Grove table was invalid** and is replaced here. The mask asked for
+collision layer 1 only, and every island terrain body sits on layer 4
+(`island_runtime.gd`), so the Grove's floor was invisible and read `none`. With
+the query on layers 1|4 and the terrain classified by its layer:
+
+| frame | near | far | sky | near ÷ sky |
+|---|---|---|---|---|
+| grove-1 | 0.429 / 240 | 0.482 / 99 | 0.610 / 190 | **0.70** |
+| grove-2 | 0.420 / 240 | 0.447 / 92 | 0.532 / 168 | **0.79** |
+| grove-3 | 0.451 / 240 | 0.462 / 92 | 0.580 / 184 | **0.78** |
+
+The rig carries: the Grove's floor is darker than its sky in all three frames
+(0.70–0.79), with the sky 0.53–0.61 and the floor 0.42–0.45, in the same band as
+the Meadow. What a per-zone value would still improve is the floor's own hue and
+the distance haze, not its value against the sky.
 
 ## Suite
 
@@ -75,5 +84,6 @@ passes alone, so it is not an entry. That is a defect in the probe, recorded her
 
 - No Windows export in this folder; it is still to be built.
 - No human playtest, no controller, no child.
-- The Grove's ground value is unmeasured.
+- The Grove's ground was first measured with a layer-1 mask and read nothing;
+the corrected table is above. Its floor hue and haze are still unjudged.
 - The five other first-hit ground probes are unchanged and unchecked.

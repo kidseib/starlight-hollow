@@ -68,15 +68,20 @@ func _mask(name: String, image: Image) -> void:
 			var uv := Vector2((float(x) + 0.5) / GRID.x, (float(y) + 0.5) / GRID.y)
 			var origin := camera.project_ray_origin(uv * view)
 			var dir := camera.project_ray_normal(uv * view)
-			var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 400.0, 1)
+			# Island terrain bodies sit on layer 4 (`island_runtime.gd`), so a
+			# layer-1-only query reports every island floor as scenery. Ask for
+			# both, and classify the terrain by its layer, not by its name.
+			var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * 400.0, 1 | 4)
 			query.exclude = [explorer.get_rid()]
 			var hit := explorer.get_world_3d().direct_space_state.intersect_ray(query)
 			var kind := "sky"
 			if not hit.is_empty():
 				var collider := hit["collider"] as Node
 				var path := str(collider.get_path()) if collider != null else ""
+				var body := collider as CollisionObject3D
+				var on_terrain := body != null and (body.collision_layer & 4) != 0
 				var distance: float = origin.distance_to(hit["position"])
-				if path.contains("Ground") or path.contains("terrain"):
+				if on_terrain or path.contains("Ground") or path.contains("terrain"):
 					kind = "near" if distance <= NEAR_M else "far"
 				else:
 					kind = "scenery"
