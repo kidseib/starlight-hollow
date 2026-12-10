@@ -124,6 +124,8 @@ func _ready() -> void:
 			var body := child as StaticBody3D
 			if body != null:
 				body.collision_layer |= TERRAIN_LAYER
+		if id == "words":
+			_build_rim_wall(walkable as Node3D)
 		var scenery := StorybookScenery.new()
 		scenery.setup(id, definition, landscape, _scenery_exclusions())
 		add_child(scenery)
@@ -699,6 +701,144 @@ func _terrain_height(x: float, z: float) -> float:
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), TERRAIN_LAYER)
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	return hit.position.y if not hit.is_empty() else INF
+
+
+## One invisible wall, just inside the Words walkable mesh's own outline.
+##
+## A child walked off the south rim, fell about 12 m and waited for the leash in
+## `meadow.gd` (radius * 0.982 = 56.96 m) to snap him back to the spawn. The leash
+## is a circle, and the terrain mesh ends inside it, so the fall happens first.
+## This is that rim: the convex hull of every walkable vertex, one box per hull
+## edge, so there is no gap to fall through. Each box sits 0.45 m inside the lip
+## and is 6 m tall, so a jump cannot clear it. No light, no mesh, no draw.
+##
+## The height comes from the hull points' own vertices, not a ray: the terrain
+## collider is created in this same frame and a ray would not see it yet.
+const RIM_INSET := 0.45
+const RIM_HEIGHT := 6.0
+const RIM_HEADINGS := 96
+const RIM_DROP := 1.2
+var rim_outline := PackedVector2Array()
+var rim_walls := 0
+
+
+func _build_rim_wall(walkable: Node3D) -> void:
+	var scan := _walkable_vertices(walkable)
+	var points: PackedVector2Array = scan[0]
+	var heights: Dictionary = scan[1]
+	if points.size() < 3:
+		push_warning("RimWall(%s): no walkable vertices" % id)
+		return
+	# The walkable mesh includes the 12 m cliff skirt, so the mesh's own outer
+	# edge is at the bottom of the cliff, not at the lip. A 2 m height grid from
+	# the vertices gives the top surface without a ray (the collider is created in
+	# this same frame). For each of 96 headings, march in from outside and stop at
+	# the last radius still within RIM_DROP of the plateau: that is the lip.
+	var grid := {}
+	for p in points:
+		var cell := Vector2i(floori(p.x * 0.5), floori(p.y * 0.5))
+		var h := float(heights.get(_rim_key(p), 0.0))
+		if not grid.has(cell) or float(grid[cell]) < h:
+			grid[cell] = h
+	var centre := Vector2.ZERO
+	for p in points:
+		centre += p
+	centre /= float(points.size())
+	var lip := PackedVector2Array()
+	var lip_h: Array[float] = []
+	for i in RIM_HEADINGS:
+		var dir := Vector2(cos(TAU * float(i) / float(RIM_HEADINGS)), sin(TAU * float(i) / float(RIM_HEADINGS)))
+		var ref := -1.0e9
+		for r in range(30, 43):
+			ref = maxf(ref, _rim_cell(grid, centre + dir * float(r)))
+		if ref < -100.0:
+			continue
+		for r in range(58, 28, -1):
+			var p := centre + dir * float(r)
+			var h := _rim_cell(grid, p)
+			if h >= ref - RIM_DROP:
+				lip.append(p)
+				lip_h.append(h)
+				break
+	if lip.size() < 24:
+		push_warning("RimWall(%s): no lip found (%d points)" % [id, lip.size()])
+		return
+	rim_outline = lip
+	# One closed vertical ribbon on the lip, not a ring of boxes: two boxes meet in
+	# a V at every inward notch, and a child walked 9.5 m through the 45 degree one.
+	# A ribbon has no corners to pass between. It is hidden; collision does not need
+	# the mesh drawn.
+	var verts := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for i in rim_outline.size():
+		var p := rim_outline[i]
+		var bottom := lip_h[i] - 1.0
+		verts.append(Vector3(p.x, bottom, p.y))
+		verts.append(Vector3(p.x, bottom + RIM_HEIGHT, p.y))
+	var count := rim_outline.size()
+	for i in count:
+		var a := i * 2
+		var b := ((i + 1) % count) * 2
+		indices.append_array([a, b, b + 1, a, b + 1, a + 1])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var item := MeshInstance3D.new()
+	item.name = "RimWall"
+	item.mesh = mesh
+	item.visible = false
+	item.create_trimesh_collision()
+	add_child(item)
+	for child in item.get_children():
+		var body := child as StaticBody3D
+		if body != null:
+			body.collision_layer = 1
+			body.collision_mask = 0
+			# A trimesh collides on one side only. The inward notch reverses the
+			# winding on part of the ribbon, so without this the wall is solid on
+			# some headings and absent on others: the first ribbon run fell on 8.
+			for piece in body.get_children():
+				var collider := piece as CollisionShape3D
+				if collider != null and collider.shape is ConcavePolygonShape3D:
+					(collider.shape as ConcavePolygonShape3D).backface_collision = true
+			rim_walls = body.get_shape_owners().size()
+	print("RIM_WALL island=%s vertices=%d lip=%d points=%d walls=%d" % [id, points.size(), lip.size(), rim_outline.size(), rim_walls])
+
+
+static func _rim_cell(grid: Dictionary, p: Vector2) -> float:
+	return float(grid.get(Vector2i(floori(p.x * 0.5), floori(p.y * 0.5)), -1000.0))
+
+
+## Every walkable vertex in island space, plus each XZ point's own height.
+func _walkable_vertices(walkable: Node3D) -> Array:
+	var points := PackedVector2Array()
+	var heights := {}
+	if walkable == null:
+		return [points, heights]
+	var items: Array[Node] = [walkable]
+	items.append_array(walkable.find_children("*", "MeshInstance3D", true, false))
+	for node: Node in items:
+		var item := node as MeshInstance3D
+		if item == null or item.mesh == null:
+			continue
+		for s in item.mesh.get_surface_count():
+			var arrays := item.mesh.surface_get_arrays(s)
+			if arrays.size() <= Mesh.ARRAY_VERTEX:
+				continue
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for v in verts:
+				var local := to_local(item.to_global(v))
+				var flat := Vector2(local.x, local.z)
+				points.append(flat)
+				heights[_rim_key(flat)] = local.y
+	return [points, heights]
+
+
+static func _rim_key(p: Vector2) -> Vector2i:
+	return Vector2i(roundi(p.x * 20.0), roundi(p.y * 20.0))
 
 
 func _solid(parent: Node3D, shape: Shape3D, at: Vector3) -> StaticBody3D:

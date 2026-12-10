@@ -1,0 +1,14 @@
+{
+  "name": "11.35-look",
+  "version": "godot-alpha.11.22",
+  "built_utc": "2026-12-10T05:36:57Z",
+  "folder": "godot/build/windows-11.35-look",
+  "folder_bytes": 198405868,
+  "exe": "StarlightHollow.exe",
+  "exe_bytes": 197966704,
+  "exe_sha256": "dc8ffba2aab9eb92c0138f2b103a8e974e5cd9c400792b6d10806eea9a0a097b",
+  "suite": "55 of 55, SUITE PASSED (/tmp/suite56.log)",
+  "files_verified": 6,
+  "windowed_run": "not run",
+  "headless_boot": "exit 0"
+}

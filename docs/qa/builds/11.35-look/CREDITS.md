@@ -1,0 +1,236 @@
+# Starlight Hollow — asset credits
+
+Alpha 7 ships the following third-party assets and tools. Project-generated
+work is listed separately so a parent, teacher or distributor can audit the
+build without opening the source tree.
+
+## Project-generated W-09 set pieces
+
+- `assets/models/lantern-moon-observatory.glb` — original project work, Blender
+  4.5.3, 7 joined material surfaces, 5,500 triangles, 399,872 bytes, SHA-256
+  `0784b606e85bc7aa9d6fb78a7c141115c42854cc0c45cf0e93b72d93f297a454`.
+- `assets/models/island-arch.glb` — original project work, Blender 4.5.3, 6
+  joined material surfaces, 3,040 triangles, 224,768 bytes, SHA-256
+  `b1956a390ff41dac55c8bd2187d88db7b09dbfaef5df1a800a36d890ef19bdc9`.
+- Source: `tools/blender/build_w09_setpieces.py`, SHA-256
+  `12346803b4e1fc1e6f9aa11fcd02d4b9f6625e4cd65f4e51a2ec02e9fc6446c1`.
+- No third-party mesh, texture or reference image is included.
+
+## Project-generated Hollow chapter lessons
+
+- Lantern Hollow's four station lessons (`hollow-lantern-pattern`,
+  `hollow-wish-count`, `hollow-moon-word`, `hollow-lantern-count`) and two
+  staged puzzles (`hollow-bell-sequence`, `hollow-moth-word`) are built from
+  the project's own `LessonStation` scenery primitives (columns, rings, orbs,
+  glyph pictures and step stones). No third-party mesh, texture or reference
+  image is included. The two new finds (`hollow-starwell`, `hollow-paper-boat`)
+  use authored code shapes (a stone well and a folded paper boat), not the
+existing treasure vocabulary. The moon landmark's new wonder
+  line is code-owned, not a new model.
+- Voice: nineteen new Hollow station/puzzle/find/wonder lines are baked
+  locally with Kokoro-82M; see `docs/VOICE.md` and the
+  Kokoro credit below. They ship as audio assets, not as a linked engine.
+
+## Third-party assets
+
+### Quaternius Nature Pack
+
+- Used for: trees, shrubs, plants, flowers, rocks and logs in the meadow and
+  island scenes.
+- Source: <https://github.com/trebeljahr/quaternius-showcase>
+- License: CC0 1.0 Universal (public domain dedication).
+- Files live in `godot/assets/nature/`; see that folder's `README.md`.
+
+### Quaternius Animals Pack — Honeybee
+
+- Used for: the reference/fallback honeybee model; Honey's playable character is
+  built procedurally in `godot/world/honey.gd`.
+- Source: <https://github.com/trebeljahr/quaternius-showcase>
+- License: CC0 1.0 Universal.
+- Files live in `godot/assets/characters/`; see that folder's `README.md`.
+
+### Fonts
+
+- **Fredoka** — SIL Open Font License 1.1. Google Fonts; the web project uses
+  `@fontsource-variable/fredoka` and the native build bundles
+  `godot/assets/fonts/Fredoka.ttf`.
+- **Nunito** — SIL Open Font License 1.1. Google Fonts; bundled as
+  `godot/assets/fonts/Nunito.ttf`.
+- **DejaVu Sans** — Bitstream Vera Fonts license (free to use, modify and
+  redistribute, with the reserved font name). Bundled as
+  `godot/assets/fonts/DejaVuSans.ttf` and used only as the HUD symbol fallback
+  for arrows, hearts and controller glyphs that Fredoka/Nunito do not contain.
+  Source: <https://dejavu-fonts.github.io/>.
+- The font files are distributed under the SIL Open Font License; they are not
+  relicensed by this project.
+
+### Voice synthesis
+
+- **Kokoro-82M v1.0** — Apache License 2.0. Author: Hexgrad. Source:
+  <https://huggingface.co/hexgrad/Kokoro-82M>. Used to bake the authored voice
+  clips in `godot/assets/adventure_voice/` and `godot/assets/voice/`.
+- The clips are project dialogue; the model is not shipped as a runtime
+  dependency and the game makes no network calls.
+- The `chapter92-*`, `chapter93-*`, `chapter94-*`, and `chapter95-*` clips use the `af_heart` voice, Kokoro-82M v1.0 ONNX
+  revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`, q8 CPU, encoded with
+  FFmpeg as Ogg Vorbis. Regional lines are in `world/adventure/quests.json` and finale lines are in `world/adventure/content.json`.
+
+### Engine
+
+- **Godot Engine 4.7.2** — MIT License. <https://godotengine.org/license>
+
+## Alpha 11.5 — held Starbolt
+
+- `assets/models/blaster.glb` is the first-person Starbolt held by the child.
+  It is the project's original in-repo prop, introduced with the first voiced
+  Godot slice in commit `cc283d8` and carried forward from the project's own
+  Three.js Starbolt art. Author: Starlight Hollow project. Licence: project
+  work, redistributed with the game; no third-party mesh, texture or reference
+  image is included.
+- Source: `godot/assets/models/blaster.glb` (no external download). SHA-256
+  `fd2dc6b7bc53a71bb7a376f8038f34d83a0c57ea055dca405fcc839230435e47`.
+- Changes in Alpha 11.5: no mesh rewrite. The model is now shown by default
+  instead of forced hidden; the runtime adds a generated aqua muzzle emitter
+  ring and a generated warm charge spark, and disables shadow casting for the
+  held prop. The added rings and sparks are procedural project geometry, not
+  imported assets.
+
+## Project-generated work
+
+- `assets/models/wishing_lantern.glb` is original project artwork, made with
+  Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
+  `23f5ea0a193a37551d49f1faaaba1188a2eaa089964000dbe3530ac340d9f73d`.
+
+- These original Alpha 10 GLBs were made in Blender 4.3.2 with the included
+  source scripts:
+  - `assets/models/honey_sculpt.glb` from `tools/build_honey.py`. SHA-256
+    `0482d6b320a4fa575290e16ae6b146bfb85902cc2cddef5879771b4412737712`.
+  - `assets/models/meadow_welcome_arch.glb` from `tools/build_meadow_arch.py`.
+    SHA-256 `3db6a0b23441244d3f2c4f73cad28c143fd289ae74d70c5541f6270de02864a6`.
+
+- The Sun, Star and Leaf symbols in `assets/glyphs/trail/` are original vector
+  artwork for the Pattern Peaks songboard and stones.
+- The Dog and Hat symbols in `assets/glyphs/story/` are original vector artwork
+  for the Storysong Glade pages and stage. The cast, lens stand and lantern
+  route are built from procedural meshes in `world/adventure/regional_ending.gd`.
+
+- The Sunbeam Meadow composition, path layout, lighting, lanterns, Star Tree
+  dressing, UI, title card, cinematic camera, procedural Honey model and
+  Mossy presentation are original Starlight Hollow work.
+- `meadow_ground.png`, `meadow_detail.png`, `cloud_soft.png` and
+  `bark.png` are generated project textures, not part of the Quaternius kit.
+- The island GLB exports in `godot/assets/models/`, the glyph sheets and the
+  adventure code are project work.
+- Alpha 7 adds six project-generated quest GLBs in
+  `godot/assets/models/quest/`: letterling, wheel paddle, rune stone, story page,
+  treasure chest and cove shell. They were modelled for this project in Blender
+  and may be redistributed with the release.
+- Alpha 7 adds composed per-island themes generated in `adventure_sound.gd` from
+  project-authored note data. No third-party music recording is shipped.
+- Alpha 8 adds `mossy_alpha8.glb` and `star_tree_alpha8.glb`, project-authored
+  models for the Mossy Puff character and the Star Tree landmark. Their
+  reproducible Blender source scripts are in `godot/tools/`.
+- Alpha 11.3 adds `assets/models/grove-storybook.glb`, the authored open
+  storybook landmark for Letterleaf Grove, built with Blender 4.5.3 from
+  `tools/build_grove_storybook.py`. SHA-256
+  `0ba31532c188714b010c9e3eefd50e232b88d902751c6cbae71da0b4a21a26d1`.
+- Alpha 11.3's second slice adds `assets/models/falls-wheel.glb`, the authored
+  mill wheel for Tallybrook Falls, built with Blender 4.5.3 from
+  `tools/build_falls_wheel.py`. It merges to 11 meshes (28,168 triangles /
+  45,116 vertices) and is 1,624,508 bytes; SHA-256
+  `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`.
+  This is an original project-generated asset; it may be redistributed with
+  the release. No third-party mesh, texture or reference image is included.
+- Alpha 11.3's third slice adds `assets/models/peaks-spire.glb`, the authored
+  pattern tower for Pattern Peaks, built with Blender 4.5.3 from
+  `tools/build_peaks_spire.py`. It merges to 12 MeshInstance3D nodes (11
+  material-merged static surfaces plus one three-material vane pivot), 20,376
+  triangles, 10,396 Blender source vertices / 28,789 GLB position vertices, and
+  is 1,058,440 bytes; SHA-256
+  `e755216a93d18d21181b3f2c8159c5dfab5d1d704dfffd0e54eab3ec4da3cd43`.
+  This is original project-generated artwork; it may be redistributed with the
+  release. No third-party mesh, texture or reference image is included.
+- Alpha 11.3's fourth slice adds `assets/models/cove-lighthouse.glb`, the
+  authored whitewashed lighthouse for Pebblecount Cove, built with Blender
+  4.5.3 from `tools/build_cove_lighthouse.py`. It merges to 7 MeshInstance3D
+  nodes (7 material surfaces), 8,112 triangles, 4,150 Blender source vertices,
+  and is 516,320 bytes; SHA-256
+  `af579ff7b416a7ec617a5a2cfae7dc5b0b14be4f053279db54d49327a367b9b5`.
+  This is original project-generated artwork; it may be redistributed with the
+  release. No third-party mesh, texture or reference image is included.
+- Alpha 11.3's fifth slice adds `assets/models/storysong-stage.glb`, the
+  authored puppet theatre for Storysong Glade, built with Blender 4.5.3 from
+  `tools/build_storysong_stage.py`. It merges to 11 MeshInstance3D nodes (10
+  material-merged static surfaces plus one wind pennant), 14,804 triangles,
+  7,550 Blender source vertices, and is 701,284 bytes; SHA-256
+  `93158af024adb68fcc499c17639e4bfcb4378d8fbfadcdde7c708b926a0eaeb5`.
+  This is original project-generated artwork; it may be redistributed with the
+  release. No third-party mesh, texture or reference image is included.
+- The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
+  captured from the project itself and may be redistributed with the release.
+
+### Alpha 11.15 — Falls test flight and Cove review stand
+
+- `assets/models/falls-test-flight.glb` is the authored post-star test-flight
+gantry for Tallybrook Falls, built with Blender 4.5.3 from
+`tools/blender/build_zone_keepsakes.py`. It contains 24 MeshInstance3D nodes
+(554 triangles) and is **78,680 bytes**; SHA-256
+`f9e6af339f46616fc7f21e974c29e1f2ebb97075ad376c2fc0e6aa3ab32fce5c`.
+- `assets/models/cove-review-stand.glb` is the authored post-star review booth
+for Pebblecount Cove, built with the same Blender 4.5.3 source script. It
+contains 35 MeshInstance3D nodes (1,346 triangles) and is **170,268 bytes**;
+SHA-256 `751a61b3f32d2fe6e1cb56ebd5a8d7284edc22a4e93c938c7874b0a8471e7a09`.
+- Both are original project-generated low-poly artwork, using the existing flat
+pastel palette. They may be redistributed with the release. No third-party
+mesh, texture or reference image is included. The reproducible source is
+`tools/blender/build_zone_keepsakes.py` (10,263 bytes; SHA-256
+`ca1b5ade0582b863158dbad8a3fd2ab3add4c2829993b053cebb990ece6e588b`).
+
+### Alpha 11.16 — Bramble Puff and Snow Puff character props
+
+- `world/adventure/character_beat.gd` is the original source for both new props.
+  Bramble Puff's Quiet Dell and Snow Puff's Warm Spot are built at runtime from
+  Godot primitive meshes, with no imported third-party mesh, texture or
+  reference image. The file is **13,437 bytes**; SHA-256
+  `d921492c2e0fc73e7d40e1ca71fc219de355c7dacdcc3f762360930c87ca8f86`.
+  Both props may be redistributed with the release.
+- Four new Kokoro-82M voice clips are shipped in `assets/adventure_voice/`:
+  `story-grove-bramble-nap.ogg` (42,767 bytes, SHA-256
+  `87e458e27127c15e25ac92a82751be636e195f37a37d52c03fbe4b3d479e59bc`),
+  `story-grove-bramble-nap-repeat.ogg` (28,867 bytes, SHA-256
+  `0e6e7a4d3f21c8f1bc1e0e168253d3edf5eb3b11bbd9ecc722c5f4ddef595bb7`),
+  `story-peaks-warm-inside.ogg` (37,852 bytes, SHA-256
+  `111f20945cdd9c66f0b04a9d97ea4c591b5d552557a67e5c54d8522d089b1f66`),
+  and `story-peaks-warm-inside-repeat.ogg` (32,544 bytes, SHA-256
+  `a4c5a4241ec7eaeb11cceef5a4fabe3418f1bc8dd276a026b79707f3b4b4bc03`).
+  They are generated by the project's Apache-2.0 Kokoro-82M pipeline and may be
+  redistributed with the release.
+
+
+- Six Kokoro-82M voice clips are shipped in `assets/adventure_voice/` for the
+  three opening returns (Meadow bell, Grove paper star, Words pebble, and the
+  three small lanterns):
+  `secret-crate-2f9a1c40.ogg` (36,873 bytes, SHA-256
+  `da0fa7140ee249ed1d07209fc6badf31b87c195110cd704fb928c2232aceb194`),
+  `return-meadow-3d1f8a55.ogg` (33,127 bytes, SHA-256
+  `cc8895155ed42b4630858682bb779a46d3df7655d0f42cd7bbeefecc7c1fa781`),
+  `secret-arch-6b3d7e21.ogg` (29,695 bytes, SHA-256
+  `42cf45682320be5b9f9aaea44022e3c7371361c71387d59afb36115e51182610`),
+  `secret-post-9c4e5a12.ogg` (36,593 bytes, SHA-256
+  `cd693e0142e9d6a9c5354f4df9cac1f83f06614adeed0bb59b21ae2dda6208c1`),
+  `return-grove-7e2b4c11.ogg` (34,614 bytes, SHA-256
+  `d154da9e0516de07d1fc4accc665a9d74bdc35738265e277b1b325c9a4d4402d`),
+  `return-words-5a9f2d33.ogg` (31,688 bytes, SHA-256
+  `a21c8d221ef08e4c4c3e3627747499c61ac7fd6e7f6eac0763f07a1e8700732f`),
+  `secret-ledge-4b7e2a19.ogg` (29,426 bytes, SHA-256
+  `b0f814f4e85f08dd2bb22f529e249ef1e3414f122da95cc38ec0ca35cf02fd69`).
+  They are generated by the project's Apache-2.0 Kokoro-82M pipeline and may be
+  redistributed with the release.
+## Reporting a credit problem
+
+Open an issue at <https://github.com/kidseib/starlight-hollow/issues> with the
+file name and the correction. Credit fixes are release-blocking.
+
+## Alpha 9.1 scene assembly
+
+The Grove approach reuses the existing credited nature meshes. Its authored tree placements use the island ground sampler. The treadle, spring cap, glade steps and path-facing tree face are original Godot scene geometry. These use metres, Y-up, and ground-centred origins for interactable props. Station approaches and the central aisle remain clear of the tree placements.
