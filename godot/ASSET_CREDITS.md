@@ -101,7 +101,7 @@ existing treasure vocabulary. The moon landmark's new wonder
   clips: idle, run, jump_up, fall, land, glide, grab, pull_up, interact) is
   original project artwork, made with Blender 4.5.3 from
   `tools/build_player.py`. The GLB SHA-256 is
-  `90049ece2a32c547ed264bcd388b862b5289b2b07fa7a53231f702258ddfa9b5`.
+  `33345b74e411f35bd2109e5a9925da69e9c66f1965f41d3f3f9253ef3c2edb04`.
 
 - `assets/models/wishing_lantern.glb` is original project artwork, made with
   Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
