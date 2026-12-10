@@ -687,6 +687,19 @@ published and verifies the hashes.
 Three.js (MIT) and Fredoka (SIL Open Font License) are used under their
 licenses; their texts ship with the Windows app.
 
+## Licence
+
+Starlight Hollow is released free, with no money made from it. The **code** is
+under the MIT License; the full text is in [LICENSE](LICENSE). Copyright 2026
+kidseib2.
+
+The art, fonts, voice clips and engine that ship with the game are third-party
+or project material. They are credited in
+[docs/ASSET_CREDITS.md](docs/ASSET_CREDITS.md), and the export's own credits are
+in [godot/ASSET_CREDITS.md](godot/ASSET_CREDITS.md). Some of those files carry
+their own terms, and those terms apply to those files instead of the MIT
+licence. Read the credits before you reuse an asset.
+
 
 ## Build 11.22 (later same day) — the wait is the shader cache; the Meadow gets a second ask
 

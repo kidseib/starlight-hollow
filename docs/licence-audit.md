@@ -1,0 +1,141 @@
+# Licence audit — free release
+
+Date: 10 December 2026. Checked on `godot-development` at the commit before this
+file. Scope: the code licence, asset redistribution and the voice/audio record.
+This is a paper audit: it reads the credits files and the tree. It is not legal
+advice.
+
+**Not clean.** The code now has a licence, and every credited asset has one, but
+three font rows ship without their licence text and one voice row cannot be
+confirmed from the published record. See sections 2 and 3.
+
+## 1. Code licence — fixed this pass
+
+- Before: no `LICENSE` file at the repository root, and `README.md` said nothing
+  about the terms the code is released under.
+- Added `LICENSE`: MIT, copyright 2026 kidseib2.
+- Added a short **Licence** section to `README.md`. It names MIT for the code,
+  points at `docs/ASSET_CREDITS.md` and `godot/ASSET_CREDITS.md`, and says some
+  assets carry their own terms.
+- Verdict: **done**.
+
+Two side effects worth knowing:
+
+- Rows in `docs/ASSET_CREDITS.md` that said "same licence as the project" (the
+  Meadow path lantern, the village stall and the stall props) had no defined
+  licence before this file existed. They now resolve to MIT.
+- `.claude/skills/` holds 29 vendored skills. All 29 have a `LICENSE` file on
+  disk (checked by listing each directory). Twelve are Apache-2.0 and carry 11
+  `NOTICE` files between them; MIT covers the other 17. These are development
+  material and are not in the Godot export, but they are committed to the
+  repository, so their licences matter to anyone who clones it.
+
+## 2. Asset redistribution
+
+Two files were read: `docs/ASSET_CREDITS.md` (development material and the
+project's own props) and `godot/ASSET_CREDITS.md` (what the export carries).
+Every row in both was checked against its stated licence. The link column is the
+source the credits file records; the vendored skills were checked on disk, the
+external assets were checked against the licence named in the credits, not
+re-downloaded this pass.
+
+### 2a. Vendored development skills (`docs/ASSET_CREDITS.md`)
+
+29 rows, one per installed skill. Each keeps its upstream licence file, checked
+on disk this pass.
+
+| Asset | Author | Licence | Verdict | Link checked |
+| --- | --- | --- | --- | --- |
+| `godot-performance` | The Glitchless authors | MIT | fine | <https://github.com/glitchless-gg/game-dev-skills> |
+| `godot-run`, `godot-headless-harness` | Jakub Hübner | MIT | fine | <https://github.com/hibi/godot-claude-kit> |
+| `export-pipeline`, `assets-pipeline`, `godot-optimization`, `particles-vfx` | GodotPrompter Contributors | MIT | fine | <https://github.com/jame581/GodotPrompter> |
+| `level-design`, `game-feel`, `save-systems`, `dialogue-systems`, `audio-design`, `game-ui-ux`, `input-systems`, `godot-audio`, `godot-shaders`, `godot-resources`, `godot-ui-control` | Abhishek Barali and contributors | Apache-2.0 | fine | <https://github.com/gamedev-skills/awesome-gamedev-agent-skills> |
+| `onboarding-and-teaching` | Arcos Labs | MIT | fine | <https://github.com/rondorkerin/gamestack> |
+| `juice-principles`, `juice-scan`, `juice-apply` | Mark Rogers | MIT | fine | <https://github.com/m4bwav/game-juice> |
+| `art-craft`, `blender-anim`, `ui-craft`, `fx-craft` | John Shin | MIT | fine | <https://github.com/twglhk/gamedev-agent-skills> |
+| `gamedev-game-testing` | sekaikx and contributors | Apache-2.0 | fine (note 1) | <https://github.com/sekaikx/ForgeSkills> |
+| `game-qa`, `playtest` | fagemx | MIT | fine | <https://github.com/fagemx/gstack-game> |
+
+Both licences allow redistribution inside an open-source release. Apache-2.0
+also requires its `NOTICE` to travel, and it does (11 files).
+
+Note 1: `gamedev-game-testing` ships the Apache-2.0 text with the `[yyyy] [name of
+copyright owner]` placeholder still unfilled. The licence is Apache-2.0 either
+way; only the attribution line is blank. The author is named in the credits row.
+
+### 2b. Asset rows that ship with the game
+
+| Asset | Author | Licence | Verdict | Link checked |
+| --- | --- | --- | --- | --- |
+| Quaternius Nature Pack (trees, plants, rocks) | Quaternius | CC0 1.0 | fine | <https://github.com/trebeljahr/quaternius-showcase> |
+| Quaternius Animals Pack — Honeybee | Quaternius | CC0 1.0 | fine | <https://github.com/trebeljahr/quaternius-showcase> |
+| Fredoka (`godot/assets/fonts/Fredoka.ttf`) | The Fredoka Project, Google Fonts | SIL OFL 1.1 | problem (note 2) | <https://fonts.google.com/specimen/Fredoka> |
+| Nunito (`godot/assets/fonts/Nunito.ttf`) | The Nunito Project, Google Fonts | SIL OFL 1.1 | problem (note 2) | <https://fonts.google.com/specimen/Nunito> |
+| DejaVu Sans (`godot/assets/fonts/DejaVuSans.ttf`) | DejaVu authors, Bitstream Vera derived | Bitstream Vera Fonts licence | problem (note 2) | <https://dejavu-fonts.github.io/> |
+| Kokoro-82M voice clips (`godot/assets/adventure_voice/`, `godot/assets/voice/`) | Hexgrad | Apache-2.0 | unclear (note 3) | <https://huggingface.co/hexgrad/Kokoro-82M> |
+| Godot Engine 4.7.2 | Godot contributors | MIT | fine | <https://godotengine.org/license> |
+| Project-generated models, textures, glyphs, code props and screenshots (the `11.15`, `11.16`, W-09, pond bridge, lantern, stall and quest rows in both credits files) | Starlight Hollow project | project-owned, now MIT | fine | `godot/ASSET_CREDITS.md`, `tools/blender/` |
+
+Note 2: all three font licences allow redistribution in a free game, so no asset
+has to be swapped. The problem is that none of the three licence texts travels
+with the font. OFL 1.1 requires the copyright notice and the licence to ship
+with the font, and Bitstream Vera requires its notice to travel too. There is no
+licence file in `godot/assets/fonts/`, and the export preset at `[preset.0]` uses
+`export_filter="all_resources"` with only `world/adventure/content.json` and
+`assets/adventure_voice/preload.txt` added, so no `.md` or `.txt` licence file
+is exported either. `godot/ASSET_CREDITS.md` is not in the export for the same
+reason. The HTML/Electron build is a different story: `README.md` says those
+texts ship there. Fix is one small file per font, plus one line in
+`include_filter`.
+
+Note 3: the model and its weights are Apache-2.0 and the game ships the clips,
+not the model, so the licence on the row is clear. What is not clear is
+provenance. The model card says the training set is "a few hundred hours" and
+includes CC BY audio (Koniwa, CC BY 3.0; SIWIS, CC BY 4.0) and synthetic audio
+from closed TTS systems, and it does not say which voice used which source. The
+game uses `af_sky` and `af_heart`. This was raised upstream without a
+voice-by-voice answer (<https://github.com/hexgrad/kokoro/issues/376>). This row
+is marked unclear because the published record cannot confirm it, not because
+the licence forbids the use.
+
+## 3. Voice and audio (`docs/VOICE.md`)
+
+Every spoken line in the specification is baked with Kokoro-82M by
+`scripts/bake-godot-voice.mjs` and listed in `godot/tools/voice/manifest.json`.
+No recording from a person, a sample pack or a music library is credited
+anywhere in the tree, and the music is generated in `adventure_sound.gd` from
+project note data, so it is project work.
+
+| Line or sound | Where | Licence on its own row | Verdict |
+| --- | --- | --- | --- |
+| `secret-ledge-4b7e2a19` (af_sky) | `docs/VOICE.md`, "The ledge line" | none; covered by the Kokoro row | fine, same caveat as note 3 |
+| `meadow-return-ask`, `meadow-return-hint`, `meadow-return-lit` (af_sky) | `docs/VOICE.md`, 11.22 pass | none; covered by the Kokoro row | fine, same caveat as note 3 |
+| `secret-crate-2f9a1c40`, `return-meadow-3d1f8a55` (af_sky) | `docs/VOICE.md`, 11.24 pass | none; covered by the Kokoro row | fine, same caveat as note 3 |
+| `secret-arch-6b3d7e21`, `secret-post-9c4e5a12`, `return-grove-7e2b4c11`, `return-words-5a9f2d33` (af_sky) | `docs/VOICE.md`, 11.24 pass | none; covered by the Kokoro row | fine, same caveat as note 3 |
+| Four character-beat clips (`story-grove-bramble-nap` and repeats) (Kokoro) | `godot/ASSET_CREDITS.md`, 11.16 | stated: Apache-2.0 pipeline, may be redistributed | fine, same caveat as note 3 |
+| `chapter92-*` to `chapter95-*` and the nineteen Hollow lines (af_heart) | `godot/ASSET_CREDITS.md` | stated: Apache-2.0, with model revision | fine, same caveat as note 3 |
+| Music and sound effects | `world/adventure/adventure_sound.gd` | project-authored note data | fine |
+| Runtime text-to-speech fallback | `src/engine/voice.js`, Android plugin | the device's own voice, nothing shipped | fine |
+
+No line or sound was found that comes from a source which forbids
+redistribution. The one open question is note 3, which applies to every Kokoro
+clip.
+
+Text fix to make while you are here: the `Status:` line at the top of
+`docs/VOICE.md` is corrupted. A clip byte count and three captions are spliced
+into the middle of the sentence, and the three return captions appear again
+further down the file. Nothing in that file is wrong about licences because of
+it, but the line should be repaired before release.
+
+## What kidseib2 has to decide
+
+1. Add the licence text for Fredoka, Nunito and DejaVu next to the fonts, and
+   export it. This is the only asset-side work that is release-blocking.
+2. Accept, or re-bake, the Kokoro voices. If the voice provenance has to be
+   certain, choose a voice the model card maps to a known source, or use a voice
+   whose training set is documented.
+3. Nothing needs to be swapped: no credited asset is non-commercial-only or
+   forbidden from redistribution.
+
+Re-check this file before the first public build. A new asset row, a new voice
+or a font change needs a new row here.
