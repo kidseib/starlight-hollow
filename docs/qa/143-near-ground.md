@@ -61,25 +61,35 @@ quad; it ignores light (`shaded=false`), has no triangles a mesh ray can see and
 no collider a physics ray can see. That is the only shape of object in the scene
 that matches all four facts.
 
-The probe written to test it (`qa_glow_test.gd`) measured the wrong camera
-(0.232, the same failure mode as the earlier veil run), so it is **not** evidence
-either way. It is committed as an unfinished probe, not as a result.
+The probe written to test it (`qa_glow_test.gd`) settles that candidate **no**:
+
+- run without `_ensure_playing()`, the same stand gives a **clean meadow at
+  0.232** (no veil, no pale card);
+- run with `_ensure_playing()` and a 20-frame settle, the same stand gives
+  **0.852**;
+- hiding **all 20 `Sprite3D` nodes** after the second capture changes the value by
+  **0.000** (`/tmp/glow2.log`).
+
+So the sprites are ruled out. The wash belongs to the **play state itself**: the
+same camera and aim show the meadow when the child is not in control, and the
+pale card when the child is. The next test is the play-state scene (a node owned
+by the player or attached to the camera), not the terrain, the UVs or the sun.
 
 ## Result against the target
 
 Target: spawn near ÷ sky at or below 0.85. Actual: **1.81**. Step 1 failed to move
-it, the surface is named, and the remaining suspect is a light billboard, not the
-terrain. **No `11.33-look` stamp.**
+it, the surface is named, and the billboard candidate is ruled out. The wash is
+now tied to the play state. **No `11.33-look` stamp.**
 
 ## What should happen next
 
-Hide the two lantern sprites only, at the spawn stand, and read the near mean with
-the same mask. If it falls, the fault is the halo's size and depth behaviour, and
-the fix is its `pixel_size`, its `no_depth_test` state or a distance limit — one
-line in `starlight_lantern.gd`, not a terrain change.
+Hold one camera and vary one play-state factor at a time — `explorer.set_active`,
+`hud.hide_menu`, `paused`, and the 20-frame settle — and capture after each. One
+of them flips the near mean between 0.23 and 0.85, and the flip names the owner.
+Terrain relief, UVs and sun should wait until that owner is known.
 
-No walking number, ledge geometry, bridge or path was edited; the relief is
-damped to zero on the path.
+No walking number, ledge geometry, bridge or path was edited; the relief was
+reverted.
 
 ## The relief was reverted
 

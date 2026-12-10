@@ -51,6 +51,10 @@ func _place() -> void:
 
 
 func _read(name: String) -> float:
+	# `qa_look._shot` calls this before its capture; without it the same stand
+	# reads 0.232 instead of 0.852, and that gap is the thing to settle.
+	_ensure_playing()
+	await _frames(20)
 	for i in 10:
 		await RenderingServer.frame_post_draw
 	var image: Image = root.get_texture().get_image()
