@@ -1312,22 +1312,18 @@ func _add_scene(path: String, at: Vector3, scale: float, yaw: float, grounded :=
 	if packed == null:
 		return null
 	var node := packed.instantiate() as Node3D
-	# The nature rock glbs are authored about 5 mm across, so scale 0.55 drew a
-	# 2.6 mm pebble that no camera could see. Lift anything that small to a real
-	# metre first, then apply the caller's scale on top.
-	var longest := 0.0
-	for child in node.find_children("*", "MeshInstance3D", true, false):
-		var item := child as MeshInstance3D
-		if item.mesh != null:
-			var size := item.mesh.get_aabb().size
-			longest = maxf(longest, maxf(size.x, maxf(size.y, size.z)))
-	if longest > 0.0001 and longest < 0.05:
-		node.scale = Vector3.ONE * (scale / longest)
-	else:
-		node.scale = Vector3.ONE * scale
+	node.scale = Vector3.ONE * scale
 	node.rotation.y = yaw
 	node.position = Vector3(at.x, 0, at.z)
 	add_child(node)
+	# These glbs are authored about 5 mm across in mesh space but carry a x100
+	# scale on their own root node, so the drawn size is what counts. Measure the
+	# node in the tree and lift only what still draws smaller than 5 cm: a
+	# mesh-space check would multiply an already-correct rock by 100.
+	var drawn := _bounds(node)
+	var longest := maxf(drawn.size.x, maxf(drawn.size.y, drawn.size.z))
+	if longest > 0.0001 and longest < 0.05:
+		node.scale *= 0.55 / longest
 	if grounded:
 		var box := _bounds(node)
 		node.position.y = height_at(at.x, at.z) - box.position.y + 0.02
