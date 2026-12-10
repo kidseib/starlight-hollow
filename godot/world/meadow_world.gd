@@ -1065,7 +1065,9 @@ func _build_pond_bridge() -> void:
 func _build_pond_rim_stones(spots: Array[Vector3]) -> void:
 	if spots.is_empty():
 		return
-	var mesh := _first_mesh("res://assets/nature/Rock_1.glb")
+	# The rock glb is authored about 5 mm across; Scenery.rock_mesh() returns it
+	# at a real 0.55 m, so the shore ring is actually on screen.
+	var mesh := Scenery.rock_mesh("res://assets/nature/Rock_1.glb")
 	print("POND_RIM_BUILD spots=%d mesh=%s" % [spots.size(), "yes" if mesh != null else "no"])
 	if mesh == null:
 		return
@@ -1310,7 +1312,19 @@ func _add_scene(path: String, at: Vector3, scale: float, yaw: float, grounded :=
 	if packed == null:
 		return null
 	var node := packed.instantiate() as Node3D
-	node.scale = Vector3.ONE * scale
+	# The nature rock glbs are authored about 5 mm across, so scale 0.55 drew a
+	# 2.6 mm pebble that no camera could see. Lift anything that small to a real
+	# metre first, then apply the caller's scale on top.
+	var longest := 0.0
+	for child in node.find_children("*", "MeshInstance3D", true, false):
+		var item := child as MeshInstance3D
+		if item.mesh != null:
+			var size := item.mesh.get_aabb().size
+			longest = maxf(longest, maxf(size.x, maxf(size.y, size.z)))
+	if longest > 0.0001 and longest < 0.05:
+		node.scale = Vector3.ONE * (scale / longest)
+	else:
+		node.scale = Vector3.ONE * scale
 	node.rotation.y = yaw
 	node.position = Vector3(at.x, 0, at.z)
 	add_child(node)

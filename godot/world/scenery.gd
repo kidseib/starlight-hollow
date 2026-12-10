@@ -49,6 +49,41 @@ static func box(parent: Node3D, size: Vector3, at: Vector3, surface: Material) -
 	return place(parent, mesh, at, surface)
 
 
+## The nature rock glbs are authored about 5 mm across (Rock_1 measures
+## 0.0049 x 0.0047 x 0.0088 m), so every MultiMesh built from them at a scale of
+## 0.5 drew a 2.6 mm pebble that no camera could see. That is why the pond rim
+## stones and the falls foot row never appeared. Return the mesh scaled to a real
+## size once, here, so every caller draws a rock.
+static func rock_mesh(path: String, target := 0.55) -> Mesh:
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return null
+	var probe := packed.instantiate()
+	var base: Mesh = null
+	for node in probe.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh != null:
+			base = mesh_node.mesh
+			break
+	probe.free()
+	if base == null:
+		return null
+	var box := base.get_aabb().size
+	var longest := maxf(box.x, maxf(box.y, box.z))
+	if longest <= 0.001:
+		return base
+	var factor := target / longest
+	var out := ArrayMesh.new()
+	for surface in base.get_surface_count():
+		var arrays := base.surface_get_arrays(surface)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i in verts.size():
+			verts[i] = verts[i] * factor
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return out
+
+
 static func orb(parent: Node3D, radius: float, at: Vector3, surface: Material) -> MeshInstance3D:
 	var mesh := _primitive("orb:%.3f" % radius, func() -> Mesh:
 		var built := SphereMesh.new()

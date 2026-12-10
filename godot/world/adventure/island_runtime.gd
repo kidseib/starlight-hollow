@@ -1293,18 +1293,11 @@ func _add_grove_edges() -> void:
 	print("GROVE_EDGES instances=%d spawn=%s ahead=%s first=%s" % [spots.size(), str(spawn), str(ahead), str(spots[0].origin) if not spots.is_empty() else "none"])
 
 
-## The pond rim's own rock, so the falls bank is built from the same kit.
+## The pond rim's own rock, so the falls bank is built from the same kit. The
+## glb is authored about 5 mm across, so the mesh comes back scaled to a real
+## 0.55 m by Scenery.rock_mesh().
 func _rock_mesh() -> Mesh:
-	var scene := load("res://assets/nature/Rock_1.glb") as PackedScene
-	if scene == null:
-		return null
-	var probe := scene.instantiate()
-	var found: Mesh = null
-	for node in probe.find_children("*", "MeshInstance3D", true, false):
-		found = (node as MeshInstance3D).mesh
-		break
-	probe.free()
-	return found
+	return Scenery.rock_mesh("res://assets/nature/Rock_1.glb")
 
 
 func _add_opening_lamp() -> void:
