@@ -1,6 +1,6 @@
 # Voice system specification
 
-Status: design accepted (`docs/ADR-002-voice.md`)34,240 You did it! The light is climbing. Look, the first sleeper is waking.Point at the little lantern and hold E. Keep your hand there until it catches.This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.implementation planned for M2.
+Status: design accepted (`docs/ADR-002-voice.md`); implementation planned for M2. The `34,240` that was spliced into this line is the byte size of the `meadow-return-lit` clip, and the three captions spliced here are that clip and its two neighbours in the 11.22 table below.
 This file is the contract between content, the bake pipeline and the runtime.
 
 ## Principles

@@ -1,13 +1,13 @@
 # Licence audit — free release
 
-Date: 10 December 2026. Checked on `godot-development` at the commit before this
-file. Scope: the code licence, asset redistribution and the voice/audio record.
-This is a paper audit: it reads the credits files and the tree. It is not legal
-advice.
+Date: 10 December 2026, updated the same day for the font licence files and the
+Kokoro decision. Checked on `godot-development`. Scope: the code licence, asset
+redistribution and the voice/audio record. This is a paper audit: it reads the
+credits files and the tree. It is not legal advice.
 
-**Not clean.** The code now has a licence, and every credited asset has one, but
-three font rows ship without their licence text and one voice row cannot be
-confirmed from the published record. See sections 2 and 3.
+**Clear to release, with one accepted risk.** The code has a licence, every
+credited asset has one, and the three font licences now ship with the game. The
+Kokoro voice provenance is an accepted risk, recorded in section 2 (note 3).
 
 ## 1. Code licence — fixed this pass
 
@@ -69,24 +69,34 @@ way; only the attribution line is blank. The author is named in the credits row.
 | --- | --- | --- | --- | --- |
 | Quaternius Nature Pack (trees, plants, rocks) | Quaternius | CC0 1.0 | fine | <https://github.com/trebeljahr/quaternius-showcase> |
 | Quaternius Animals Pack — Honeybee | Quaternius | CC0 1.0 | fine | <https://github.com/trebeljahr/quaternius-showcase> |
-| Fredoka (`godot/assets/fonts/Fredoka.ttf`) | The Fredoka Project, Google Fonts | SIL OFL 1.1 | problem (note 2) | <https://fonts.google.com/specimen/Fredoka> |
-| Nunito (`godot/assets/fonts/Nunito.ttf`) | The Nunito Project, Google Fonts | SIL OFL 1.1 | problem (note 2) | <https://fonts.google.com/specimen/Nunito> |
-| DejaVu Sans (`godot/assets/fonts/DejaVuSans.ttf`) | DejaVu authors, Bitstream Vera derived | Bitstream Vera Fonts licence | problem (note 2) | <https://dejavu-fonts.github.io/> |
-| Kokoro-82M voice clips (`godot/assets/adventure_voice/`, `godot/assets/voice/`) | Hexgrad | Apache-2.0 | unclear (note 3) | <https://huggingface.co/hexgrad/Kokoro-82M> |
+| Fredoka (`godot/assets/fonts/Fredoka.ttf`) | The Fredoka Project, Google Fonts | SIL OFL 1.1 | fine — fixed 10 Dec 2026 (note 2) | <https://fonts.google.com/specimen/Fredoka> |
+| Nunito (`godot/assets/fonts/Nunito.ttf`) | The Nunito Project, Google Fonts | SIL OFL 1.1 | fine — fixed 10 Dec 2026 (note 2) | <https://fonts.google.com/specimen/Nunito> |
+| DejaVu Sans (`godot/assets/fonts/DejaVuSans.ttf`) | DejaVu authors, Bitstream Vera derived | Bitstream Vera Fonts licence | fine — fixed 10 Dec 2026 (note 2) | <https://dejavu-fonts.github.io/> |
+| Kokoro-82M voice clips (`godot/assets/adventure_voice/`, `godot/assets/voice/`) | Hexgrad | Apache-2.0 | accepted 10 Dec 2026 (note 3) | <https://huggingface.co/hexgrad/Kokoro-82M> |
 | Godot Engine 4.7.2 | Godot contributors | MIT | fine | <https://godotengine.org/license> |
 | Project-generated models, textures, glyphs, code props and screenshots (the `11.15`, `11.16`, W-09, pond bridge, lantern, stall and quest rows in both credits files) | Starlight Hollow project | project-owned, now MIT | fine | `godot/ASSET_CREDITS.md`, `tools/blender/` |
 
 Note 2: all three font licences allow redistribution in a free game, so no asset
-has to be swapped. The problem is that none of the three licence texts travels
-with the font. OFL 1.1 requires the copyright notice and the licence to ship
-with the font, and Bitstream Vera requires its notice to travel too. There is no
-licence file in `godot/assets/fonts/`, and the export preset at `[preset.0]` uses
-`export_filter="all_resources"` with only `world/adventure/content.json` and
-`assets/adventure_voice/preload.txt` added, so no `.md` or `.txt` licence file
-is exported either. `godot/ASSET_CREDITS.md` is not in the export for the same
-reason. The HTML/Electron build is a different story: `README.md` says those
-texts ship there. Fix is one small file per font, plus one line in
-`include_filter`.
+needed to be swapped. What was wrong is that none of the three licence texts
+travelled with the font. OFL 1.1 requires the copyright notice and the licence
+to ship with the font, and Bitstream Vera requires its notice to travel too.
+Fixed on 10 December 2026:
+
+- `godot/assets/fonts/OFL-Fredoka.txt` — the full OFL 1.1 text with the Fredoka
+  copyright line, downloaded from the Google Fonts repository.
+- `godot/assets/fonts/OFL-Nunito.txt` — the same, with the Nunito copyright
+  line.
+- `godot/assets/fonts/LICENSE-DejaVu.txt` — the DejaVu licence, which carries the
+  Bitstream Vera text, the Arev notice and the DejaVu public-domain statement.
+- Both presets in `godot/export_presets.cfg` now name those three files in
+  `include_filter`, so the Windows and Android builds carry them. The filter
+  exports them inside the embedded pack, not as loose files beside the EXE.
+
+`godot/ASSET_CREDITS.md` is still not in the export, because the export writes
+only recognised resources plus the files listed in `include_filter`. One thing
+worth knowing: `DejaVuSans.ttf` is **5,252 bytes**, so it is a subset, not the
+stock font. The licence allows a modified copy, and the added name contains
+neither "Bitstream" nor "Vera", so the reserved-name rule is met.
 
 Note 3: the model and its weights are Apache-2.0 and the game ships the clips,
 not the model, so the licence on the row is clear. What is not clear is
@@ -94,9 +104,16 @@ provenance. The model card says the training set is "a few hundred hours" and
 includes CC BY audio (Koniwa, CC BY 3.0; SIWIS, CC BY 4.0) and synthetic audio
 from closed TTS systems, and it does not say which voice used which source. The
 game uses `af_sky` and `af_heart`. This was raised upstream without a
-voice-by-voice answer (<https://github.com/hexgrad/kokoro/issues/376>). This row
-is marked unclear because the published record cannot confirm it, not because
-the licence forbids the use.
+voice-by-voice answer (<https://github.com/hexgrad/kokoro/issues/376>).
+
+### Kokoro decision — accepted, 10 December 2026
+
+kidseib2 accepted the Kokoro clips on 10 December 2026. The weights are
+Apache-2.0, and the game ships the generated clips rather than the model, so the
+licence side is clear and no clip has to be re-baked. The per-voice training
+audio is not published upstream, so this is an accepted risk and not a proven
+clean chain from recording to clip. Nothing in the audit contradicts it, and no
+further check is planned.
 
 ## 3. Voice and audio (`docs/VOICE.md`)
 
@@ -108,18 +125,18 @@ project note data, so it is project work.
 
 | Line or sound | Where | Licence on its own row | Verdict |
 | --- | --- | --- | --- |
-| `secret-ledge-4b7e2a19` (af_sky) | `docs/VOICE.md`, "The ledge line" | none; covered by the Kokoro row | fine, same caveat as note 3 |
-| `meadow-return-ask`, `meadow-return-hint`, `meadow-return-lit` (af_sky) | `docs/VOICE.md`, 11.22 pass | none; covered by the Kokoro row | fine, same caveat as note 3 |
-| `secret-crate-2f9a1c40`, `return-meadow-3d1f8a55` (af_sky) | `docs/VOICE.md`, 11.24 pass | none; covered by the Kokoro row | fine, same caveat as note 3 |
-| `secret-arch-6b3d7e21`, `secret-post-9c4e5a12`, `return-grove-7e2b4c11`, `return-words-5a9f2d33` (af_sky) | `docs/VOICE.md`, 11.24 pass | none; covered by the Kokoro row | fine, same caveat as note 3 |
-| Four character-beat clips (`story-grove-bramble-nap` and repeats) (Kokoro) | `godot/ASSET_CREDITS.md`, 11.16 | stated: Apache-2.0 pipeline, may be redistributed | fine, same caveat as note 3 |
-| `chapter92-*` to `chapter95-*` and the nineteen Hollow lines (af_heart) | `godot/ASSET_CREDITS.md` | stated: Apache-2.0, with model revision | fine, same caveat as note 3 |
+| `secret-ledge-4b7e2a19` (af_sky) | `docs/VOICE.md`, "The ledge line" | none; covered by the Kokoro row | accepted (note 3) |
+| `meadow-return-ask`, `meadow-return-hint`, `meadow-return-lit` (af_sky) | `docs/VOICE.md`, 11.22 pass | none; covered by the Kokoro row | accepted (note 3) |
+| `secret-crate-2f9a1c40`, `return-meadow-3d1f8a55` (af_sky) | `docs/VOICE.md`, 11.24 pass | none; covered by the Kokoro row | accepted (note 3) |
+| `secret-arch-6b3d7e21`, `secret-post-9c4e5a12`, `return-grove-7e2b4c11`, `return-words-5a9f2d33` (af_sky) | `docs/VOICE.md`, 11.24 pass | none; covered by the Kokoro row | accepted (note 3) |
+| Four character-beat clips (`story-grove-bramble-nap` and repeats) (Kokoro) | `godot/ASSET_CREDITS.md`, 11.16 | stated: Apache-2.0 pipeline, may be redistributed | accepted (note 3) |
+| `chapter92-*` to `chapter95-*` and the nineteen Hollow lines (af_heart) | `godot/ASSET_CREDITS.md` | stated: Apache-2.0, with model revision | accepted (note 3) |
 | Music and sound effects | `world/adventure/adventure_sound.gd` | project-authored note data | fine |
 | Runtime text-to-speech fallback | `src/engine/voice.js`, Android plugin | the device's own voice, nothing shipped | fine |
 
 No line or sound was found that comes from a source which forbids
-redistribution. The one open question is note 3, which applies to every Kokoro
-clip.
+redistribution. The Kokoro provenance in note 3 is an accepted risk, and it
+applies to every Kokoro clip.
 
 Text fix to make while you are here: the `Status:` line at the top of
 `docs/VOICE.md` is corrupted. A clip byte count and three captions are spliced
@@ -127,15 +144,19 @@ into the middle of the sentence, and the three return captions appear again
 further down the file. Nothing in that file is wrong about licences because of
 it, but the line should be repaired before release.
 
-## What kidseib2 has to decide
+## Status of the three decisions
 
-1. Add the licence text for Fredoka, Nunito and DejaVu next to the fonts, and
-   export it. This is the only asset-side work that is release-blocking.
-2. Accept, or re-bake, the Kokoro voices. If the voice provenance has to be
-   certain, choose a voice the model card maps to a known source, or use a voice
-   whose training set is documented.
-3. Nothing needs to be swapped: no credited asset is non-commercial-only or
+1. Font licence text — **done** on 10 December 2026. Three files sit next to the
+   fonts and both export presets include them.
+2. Kokoro voices — **accepted** on 10 December 2026, as an accepted risk. See
+   note 3.
+3. Nothing needed to be swapped: no credited asset is non-commercial-only or
    forbidden from redistribution.
+
+Still open, and not blocking: the licence text travels inside the embedded pack,
+not as a loose file beside the EXE, and `godot/ASSET_CREDITS.md` still does not
+reach the player. A copy step in `godot/tools/qa/windows/build.ps1` would put
+both beside the EXE.
 
 Re-check this file before the first public build. A new asset row, a new voice
 or a font change needs a new row here.
