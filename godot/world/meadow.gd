@@ -941,7 +941,9 @@ func _record(line: Array) -> void:
 	# Lines that belong to a conversation carry a third element and wait their
 	# turn instead of ending the sentence already in progress. Everything else
 	# still interrupts, because a deliberate zap should answer immediately.
-	if line.size() > 2 and bool(line[2]) and voice.playing:
+	var marker = line[2] if line.size() > 2 else null
+	var must: bool = marker is String and String(marker) == "must"
+	if marker is bool and bool(marker) and voice.playing:
 		line_queue.append([str(line[0]), str(line[1])])
 		return
 	NarrationLog.add("queued", str(line[0]), island.id if is_instance_valid(island) else "boot", "signal", str(line[1]).left(56))
@@ -949,7 +951,7 @@ func _record(line: Array) -> void:
 	# this to tell a cut final line from one the child actually heard.
 	if is_instance_valid(island):
 		island.note_line(str(line[0]))
-	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]), str(line[0]).begins_with("secret-"))
+	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]), must)
 
 
 func _cancel_narration(reason: String) -> void:
@@ -1795,7 +1797,9 @@ func _discover(id: String) -> void:
 		island.honey.cheer(1.3)
 	for spec: Dictionary in island.definition.secrets:
 		if spec.id == id:
-			_record(spec.found)
+			# "must": a find is the whole reward of the object the child touched, so
+			# its line takes the channel instead of waiting in a queue.
+			_record(spec.found + ["must"])
 			break
 	_mystery_clue()
 	_refresh_status()

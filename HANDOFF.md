@@ -1,6 +1,15 @@
 # Starlight Hollow — agent handoff
 
-Updated: 10 December 2026 (152). The newest work is **the pond rim, the look
+Updated: 10 December 2026 (153). The newest work is **the falls ground, the
+find voices and a find that always speaks**. The terrain shader has optional
+scree, run-off and foam layers, off by default; the falls asks for scree 0.44 and
+run-off 0.34, reading 0.101 -> 0.105 structure and 72 -> 77 colours. A foam band
+looked good on the number (0.113) but washed the whole field, so it was removed.
+The three second-run finds are baked (-20.4 to -20.6 LUFS) and in the exported
+pack; a find now cuts in over a running line (`_speak` force + a `"must"` marker)
+and `qa_find_line.gd` proves it 22/0. Suite 59/59, pad 30/0.
+
+Updated: 10 December 2026 (152). The previous work is **the pond rim, the look
 measurement and three second-run finds**. The pond rim now carries a stone kerb
 (`PondRimStones`, one MultiMesh of `Rock_1`, one draw call, no new collider);
 from the chase camera 13.0 m out, 2.4 % of frame samples change when it is
