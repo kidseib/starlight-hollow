@@ -191,6 +191,8 @@ func _ready() -> void:
 		_add_ledge()
 		_add_falls_edge()
 		_add_falls_middle()
+	if id == "grove":
+		_add_grove_edges()
 	_add_landmark()
 	_add_island_hour()
 	_add_watchers()
@@ -1233,6 +1235,62 @@ func _add_falls_middle() -> void:
 	step_node.name = "FallsStepsMesh"
 	step_node.multimesh = steps
 	add_child(step_node)
+
+
+## The grove read flat because the path is one wide brown band with nothing on
+## its edges and the middle distance is bare grass. Two runs of the pond rim's
+## rock fix both: a low kerb along the path from the landing spot toward the
+## lamp, and three taller stones standing in the grass beside it. One MultiMesh,
+## one draw call, no collider, nothing on the walkable line.
+func _add_grove_edges() -> void:
+	# Box stones, not the rock glb: the glb instances rendered nothing under this
+	# island at these scales, and a stone the child cannot see is not a fix.
+	var block := BoxMesh.new()
+	block.size = Vector3(1.0, 0.82, 0.9)
+	var stone := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.42), 0.96)
+	block.material = stone
+	var spawn := AdventureContent.vec(definition.spawn)
+	var ahead := Vector3(0.0, 0.0, -1.0)
+	if is_instance_valid(opening_lamp):
+		var to_lamp: Vector3 = opening_lamp.point() - spawn
+		to_lamp.y = 0.0
+		if to_lamp.length() > 1.0:
+			ahead = to_lamp.normalized()
+	var across := Vector3(-ahead.z, 0.0, ahead.x)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1571
+	var spots: Array[Transform3D] = []
+	# The kerb: small stones along both edges of the path, from the landing spot
+	# to the lamp, so the brown band has a border the eye can follow.
+	for side: float in [-1.0, 1.0]:
+		var along := 1.2
+		while along < 10.0:
+			var at: Vector3 = spawn + ahead * along + across * (side * 3.3 + rng.randf_range(-0.3, 0.3))
+			var ground := _ground_at(at.x, at.z)
+			var size := rng.randf_range(0.40, 0.58)
+			var basis := Basis(Vector3.UP, rng.randf_range(-0.6, 0.6)).scaled(Vector3(size, size * 0.7, size))
+			spots.append(Transform3D(basis, Vector3(at.x, ground + 0.08, at.z)))
+			along += rng.randf_range(1.0, 1.5)
+	# Three taller stones in the grass beside the path, to give the bare middle
+	# distance something at eye level.
+	for i in 3:
+		var at: Vector3 = spawn + ahead * (6.0 + float(i) * 2.2) + across * (-4.6 - float(i) * 0.9)
+		var ground := _ground_at(at.x, at.z)
+		var size := 0.95 + float(i) * 0.16
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.5, 0.5)).scaled(Vector3(0.52, size, 0.52))
+		spots.append(Transform3D(basis, Vector3(at.x, ground + size * 0.46, at.z)))
+	var mesh := MultiMesh.new()
+	mesh.transform_format = MultiMesh.TRANSFORM_3D
+	mesh.mesh = block
+	mesh.instance_count = spots.size()
+	for i in spots.size():
+		mesh.set_instance_transform(i, spots[i])
+	var node := MultiMeshInstance3D.new()
+	node.name = "GroveEdges"
+	node.multimesh = mesh
+	node.material_override = stone
+	add_child(node)
+	print("GROVE_EDGES instances=%d spawn=%s ahead=%s first=%s" % [spots.size(), str(spawn), str(ahead), str(spots[0].origin) if not spots.is_empty() else "none"])
 
 
 ## The pond rim's own rock, so the falls bank is built from the same kit.
