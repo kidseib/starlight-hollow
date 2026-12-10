@@ -55,3 +55,7 @@ The market and light numbers were already in place from the earlier pass.
 
 Open `before/` and `after/` side by side, same names. `meadow-01-spawn.png` is the
 one that changed.
+
+## Suite
+
+`SUITE PASSED`, 52 of 52 scripts, on the final tree (`/tmp/suite-145.log`).
