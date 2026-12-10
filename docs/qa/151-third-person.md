@@ -110,7 +110,7 @@ Full suite on the final tree, `godot/build/qa/151-pass`:
 
 `quest_campaign_smoke.gd` is 0 in about 35 s; the whole suite is about 15 min.
 
-Eight probes and gates asked for the old first-person rig, because they judge
+Nine probes and gates asked for the old first-person rig, because they judge
 the eye-height frame or precise zaps and the chase camera rewrote the pose they
 set. Each asks for first person only once play has started; a toggle before
 `active` leaves the rig half-applied.
@@ -180,9 +180,15 @@ order:
 - The camera's look-at point is the head, so the reticle sits on the child's
   back. The stride reads and the aim ray is clear of the body, but a small
   target directly ahead is partly behind the head.
+- Aim assist in third person is a code-read gap: `_assist_target()` casts around
+  the camera, and the chase camera looks at the head, so a near miss gets less
+  help than in first person. The probe proves an exact aim only. A fully blocked
+  camera can also call `look_at` with a zero-length direction.
 
 ## The one thing to fix next
 
-Raise the chase camera's look-at point by about 0.35 m (or draw the reticle at
-the aim ray's far point) so the reticle clears the head, then re-shoot the five
-stills and re-run the third-person probe.
+Cast the third-person assist from the head along the aim ray, not around the
+chase camera, and add a near-miss check to `qa_third_person.gd`; then guard the
+zero-length `look_at`. After that, raise the chase camera's look-at point by
+about 0.35 m (or draw the reticle at the aim ray's far point) so the reticle
+clears the head.
