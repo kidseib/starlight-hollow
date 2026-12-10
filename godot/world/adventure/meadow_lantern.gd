@@ -94,10 +94,11 @@ func _ready() -> void:
 			star_lantern.light_next_want(0, false)
 
 
+## The terrain height under a point, and only the terrain. The first hit can be
+## the child standing on the post's spot, or a prop; that lifts the lantern to
+## eye height. `GroundProbe` skips all but ground.
 func _ground(x: float, z: float) -> float:
-	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	return hit.position.y if not hit.is_empty() else 0.0
+	return GroundProbe.height(self, x, z)
 
 
 func _build() -> void:

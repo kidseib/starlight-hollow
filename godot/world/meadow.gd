@@ -2044,10 +2044,12 @@ func _refresh_status() -> void:
 				island.honey.cheer(1.4)
 
 
+## The terrain height under a point, and only the terrain. A plain first hit can
+## be the child's own body at the spawn or the Star Tree's collider at (0, 4),
+## where it returned 9.9 m and lifted the golden bud 10 m above the tree. Skip
+## every collider that is not ground and ask again.
 func _ground_at(x: float, z: float) -> float:
-	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	return hit.position.y if not hit.is_empty() else 0.0
+	return GroundProbe.height(self, x, z)
 
 
 func _on_rescue_cleared() -> void:

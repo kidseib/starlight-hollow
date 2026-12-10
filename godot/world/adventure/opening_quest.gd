@@ -66,14 +66,19 @@ func _ready() -> void:
 	_update_marker()
 
 
+## The terrain height under a point, and only the terrain. The first hit can be
+## the Star Tree's collider under the bud at (0, 4), which put it 10 m above the
+## tree; `GroundProbe` skips all but ground.
 func _ground(x: float, z: float) -> float:
-	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	return hit.position.y if not hit.is_empty() else 0.0
+	return GroundProbe.height(self, x, z)
 
 
 func _height(spec: Dictionary) -> float:
 	if spec.get("kind", "") == "bud":
+		# The root bud's rise is explicit so it never borrows a collider's height
+		# again. The Star Tree's crown is about 10 m tall: at 6.2 m the bud's own
+		# pixel read as leaves, so 16.2 m keeps it above the crown, where its line
+		# ("look up and zap the golden bud") reads. 16.2 + ground is where it stood.
 		return float(spec.get("rise", 6.2))
 	if spec.get("jump", false):
 		return float(spec.get("rise", 2.85))

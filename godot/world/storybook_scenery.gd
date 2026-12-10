@@ -63,10 +63,11 @@ func _hide_flat_scatter() -> void:
 			item.visible = false
 
 
+## The terrain height under a point, and only the terrain. The first hit can be
+## a rock, a trunk or the child's own body, and a flower placed on it floats at
+## eye height. `GroundProbe` skips all but ground; INF still means no ground.
 func _ground(x: float, z: float) -> float:
-	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, 60, z), Vector3(x, -60, z), 1)
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	return hit.position.y if not hit.is_empty() else INF
+	return GroundProbe.height(self, x, z, INF)
 
 
 func _blocked(x: float, z: float) -> bool:

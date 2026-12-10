@@ -25,6 +25,9 @@ var walk_started := 0
 
 
 func _scenario() -> void:
+	# The suite kills an entry at 600 s and reports a timeout, not a cause. If a
+	# wait ever stalls again, this probe has to say so itself and exit non-zero.
+	_watchdog(420.0)
 	await _seconds(1.0)
 	portal = _find_portal("grove")
 	if portal == null:
@@ -65,8 +68,15 @@ func _scenario() -> void:
 	# The run is findable without a prompt only if the dim embers read from far
 	# away: the first one has to be on screen from the spawn, above its disc.
 	_check(_on_screen(lure.ember_point(4)), "The run's embers are on screen from the spawn")
-	_check(int(lure.lit_total()) == 0, "The worn line starts dim")
-	print("ROUTE_RUN start lit=%d ember_screen=%s" % [int(lure.lit_total()), str(_on_screen(lure.ember_point(4)))])
+	# "Starts dim" is a statement about the game, not about the boot order. The
+	# only disc that may be warm is one the child's own feet are on: a headless
+	# boot ends the cold open sooner, so the child already stands on the first
+	# disc by the time the probe reads the line, while a windowed boot still
+	# holds the cinematic. Measure the feet, then judge the rest of the line.
+	var under_feet := _discs_under_feet()
+	var lit_start := int(lure.lit_total())
+	print("ROUTE_RUN start lit=%d under_feet=%d runs=%d ember_screen=%s" % [lit_start, under_feet, int(lure.beat_runs()), str(_on_screen(lure.ember_point(4)))])
+	_check(lit_start == under_feet and int(lure.beat_runs()) == 0, "The worn line starts dim: only the disc under the child's feet is warm (%d lit, %d under feet)" % [lit_start, under_feet])
 	# The route must be runnable in the state a child meets it: chapter 1's gate
 	# themes the lens, not the run. Say so rather than assume it.
 	_check(is_instance_valid(game.find_child("RouteEmbers", true, false)), "The run's ember train is built")
@@ -202,6 +212,15 @@ func _scenario() -> void:
 	# sees, which is the arch with the light over its stones, not a light alone.
 	await _pitch_to(arch + Vector3.UP * 2.4)
 	await _seconds(0.2)
+	# The light flies for 2.6 s. A headless walk is quicker than a windowed one,
+	# so the arrival checks can land while it is still in the air, and a still of
+	# a light mid-flight is not the light that waits. Give it its flight time, on
+	# a deadline, instead of assuming the walk took long enough.
+	var settle_wait := 0.0
+	while not bool(lure.want_settled()) and settle_wait < 6.0:
+		await _seconds(0.2)
+		settle_wait += 0.2
+	print("ROUTE_WANT settle_wait=%.1f" % settle_wait)
 	var want_eye: Vector3 = explorer.camera.global_position
 	print("ROUTE_WANT awake=%s settled=%s at=%s beyond=%.1f eye=%s pixel=%s beacon_pixel=%s screen=%s clear=%s" % [str(lure.want_awake()), str(lure.want_settled()), str(want.round()), beyond, str(explorer.global_position.round()), str(explorer.camera.unproject_position(want).round()), str(explorer.camera.unproject_position(beacon).round()), str(_on_screen(want)), str(_clear(want_eye, want))])
 	_check(bool(lure.want_awake()), "The beacon's answer sends a light to the arch")
@@ -212,10 +231,24 @@ func _scenario() -> void:
 	await _capture("meadow-route-06-want")
 
 	# A second visit: step off the line, let it dim by itself, come back and wake
-	# it again. Standing on a disc would relight it the same frame, so the probe
-	# leaves the line the way a child wandering to the grass would.
-	var aside: Vector3 = path[int(path.size() * 0.7)] + Vector3(10.0, 0.0, 0.0)
-	await _walk_to(aside, 6.0, 12.0)
+	# it again. Standing on a disc relights it the same frame it dims, so the probe
+	# leaves the line and measures the gap before it waits. The stand is chosen
+	# from the line's own direction: a fixed offset can land in the pond and leave
+	# the child standing on a disc for the whole wait, which is a probe that can
+	# only prove its own feet.
+	var aside := _idle_stand()
+	print("ROUTE_RUN idle_stand=%s gap=%.1f" % [str(aside.round()), _disc_gap(aside)])
+	await _walk_to(aside, 4.0, 14.0)
+	var at_gap := _disc_gap(explorer.global_position)
+	print("ROUTE_RUN idle_reached=%s gap=%.1f" % [str(explorer.global_position.round()), at_gap])
+	if at_gap < 3.0:
+		# The walk stopped short of the stand. Step further out along the same
+		# side, so the wait cannot be spent standing on a disc.
+		var out: Vector3 = aside - path[int(path.size() * 0.7)]
+		out.y = 0.0
+		await _walk_to(explorer.global_position + out.normalized() * 4.0, 1.6, 6.0)
+		at_gap = _disc_gap(explorer.global_position)
+		print("ROUTE_RUN idle_step gap=%.1f" % at_gap)
 	await _seconds(13.5)
 	print("ROUTE_RUN idle lit=%d ready=%s" % [int(lure.lit_total()), str(lure.beat_ready())])
 	_check(bool(lure.beat_ready()), "The line dims on its own after a run")
@@ -249,6 +282,30 @@ func _scenario() -> void:
 		await _walk_to(spot, 1.6, 8.0)
 		await _seconds(0.3)
 		_check(bool(answer.is_reached()), "Walking to the light answers it")
+
+
+## The suite runs headless, and headless has no mouse pipeline. The shared
+## harness injects a motion event, then checks the same frame whether the view
+## moved. In a window that is immediate; headless delivers the event a frame
+## late, so the check misses, the fallback applies the step, and the queued event
+## lands again. The pitch walked into its 75 degree clamp and the beacon left the
+## frame. Windowed runs keep the real look chain; a headless run aims the same
+## camera directly, which is the aim these checks judge.
+func _turn_to(target: Vector3, tolerance := 0.06) -> void:
+	if DisplayServer.get_name() != "headless":
+		await super._turn_to(target, tolerance)
+		return
+	explorer.rotation.y = _yaw_to(target)
+	await physics_frame
+
+
+func _pitch_to(target: Vector3) -> void:
+	if DisplayServer.get_name() != "headless":
+		await super._pitch_to(target)
+		return
+	var to := target - explorer.camera.global_position
+	explorer.camera.rotation.x = clampf(atan2(to.y, Vector2(to.x, to.z).length()), -1.32, 1.32)
+	await physics_frame
 
 
 func _find_portal(destination: String) -> Node3D:
@@ -291,3 +348,63 @@ func _sky_open(eye: Vector3) -> bool:
 func _on_screen(point: Vector3) -> bool:
 	var camera := explorer.camera
 	return camera.get_viewport().get_visible_rect().has_point(camera.unproject_position(point)) and not camera.is_position_behind(point)
+
+
+## The suite runs headless, where there is no frame to photograph and the shared
+## harness waits on `RenderingServer.frame_post_draw`. That signal never fires
+## without a draw: the probe stalled there until the suite killed it at 600 s and
+## the log showed only the lure's own idle reset every 12 s. A still is a
+## windowed product; under the suite the measurement is the printout.
+func _capture(name: String) -> void:
+	if DisplayServer.get_name() == "headless" or not capture_enabled:
+		print("ROUTE_SHOT skip=%s (no window)" % name)
+		return
+	await super._capture(name)
+
+
+## Exit before the suite's 600 s kill, with a line that names the stall.
+func _watchdog(seconds: float) -> void:
+	await create_timer(seconds).timeout
+	push_error("ROUTE_WATCHDOG %.0f s elapsed and the probe did not finish" % seconds)
+	quit(2)
+
+
+## How many worn discs the child's feet are on, using the lure's own test.
+func _discs_under_feet() -> int:
+	var at: Vector3 = explorer.global_position
+	var count := 0
+	for p: Vector3 in path:
+		if Vector2(at.x - p.x, at.z - p.z).length() <= 2.4 and absf(at.y - p.y) < 2.6:
+			count += 1
+	return count
+
+
+## Flat distance from a point to the nearest worn disc.
+func _disc_gap(point: Vector3) -> float:
+	var best := 1.0e9
+	for p: Vector3 in path:
+		best = minf(best, Vector2(point.x - p.x, point.z - p.z).length())
+	return best
+
+
+## The clearest off-line stand: perpendicular to the path at three points, both
+## sides, and the one farthest from every disc on solid ground wins.
+func _idle_stand() -> Vector3:
+	var best: Vector3 = path[int(path.size() * 0.7)]
+	var best_gap := -1.0
+	for k in [0.55, 0.7, 0.85]:
+		var i := int(path.size() * float(k))
+		var along: Vector3 = path[mini(i + 1, path.size() - 1)] - path[maxi(i - 1, 0)]
+		var side := Vector3(-along.z, 0.0, along.x).normalized()
+		for reach in [9.0, 12.0, 15.0]:
+			for sign in [1.0, -1.0]:
+				var at: Vector3 = path[i] + side * float(reach) * float(sign)
+				var y: float = game.island._ground_at(at.x, at.z)
+				if y < -20.0 or y > 20.0:
+					continue
+				at.y = y + 0.05
+				var gap := _disc_gap(at)
+				if gap > best_gap:
+					best_gap = gap
+					best = at
+	return best
