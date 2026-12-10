@@ -688,8 +688,12 @@ func _switch_tool() -> void:
 
 
 func _assist_target() -> ZapTarget:
-	var start := camera.global_position
-	var axes := camera.global_basis
+	# Cast the forgiving cone from the aim ray, not from the camera: in third
+	# person the chase camera looks at the head, so its own ray points at the
+	# child's back and the ground. The aim node already carries the ray the child
+	# sees in both views, so the offsets below give each view the same help.
+	var start := aim.global_position
+	var axes := aim.global_basis
 	var endpoint := start - axes.z * 15.0
 	var space := get_world_3d().direct_space_state
 	for amount in [0.0, 0.42, 0.86, 1.22]:
@@ -768,7 +772,11 @@ func _update_chase_camera(delta: float) -> void:
 		pos.z = lerp(pos.z, target.z, k)
 		pos.y = lerp(pos.y, target.y, ky)
 	camera.global_position = pos
-	camera.look_at(head + Vector3(0, 0.05, 0), Vector3.UP)
+	# Fully blocked: the camera sits in the head and the look direction has no
+	# length. look_at would be degenerate, so hold the last good rotation for
+	# this frame; the body hides below and the child never sees a broken view.
+	if pos.distance_to(head + Vector3(0, 0.05, 0)) > 0.2:
+		camera.look_at(head + Vector3(0, 0.05, 0), Vector3.UP)
 	camera_distance = pos.distance_to(head)
 	camera_blocked = safe < 0.999
 	if is_instance_valid(body):

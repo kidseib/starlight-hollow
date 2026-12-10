@@ -158,6 +158,80 @@ func _scenario() -> void:
 			_aim_at(stone.global_position)
 			await _frames(3)
 			_check(ex.current_target == stone, "the third-person aim finds the ledge stone (%s)" % str(ex.current_target))
+			# The aim assist must cast along the aim ray in both views, not around the
+			# chase camera. A clean target floats 10 m out and up, clear of the ledge
+			# art, so the near-miss band can be measured by number.
+			var clean := ZapTarget.new(Vector3(0.4, 0.4, 0.4))
+			clean.name = "AssistProbe"
+			game.add_child(clean)
+			var eye: Vector3 = ex.global_position + Vector3(0, 1.45, 0)
+			var up_ahead: Vector3 = Basis(Vector3.UP, ex.rotation.y) * Basis(Vector3.RIGHT, 0.6) * Vector3(0, 0, -1)
+			clean.global_position = eye + up_ahead * 10.0
+			await _frames(2)
+			var side := Basis(Vector3.UP, ex.rotation.y) * Vector3.RIGHT
+			_aim_at(clean.global_position)
+			await _frames(2)
+			print("ASSIST clean=%s eye=%s aim_hit=%s target=%s" % [str(clean.global_position.round()), str(ex.global_position.round()), str(ex.aim.get_collider()), str(ex.current_target)])
+			var third_band: float = await _assist_band(clean, side)
+			_check(third_band > 0.25, "third person helps a near miss (%.2f m band)" % third_band)
+			_key(KEY_V, true)
+			await _frames(2)
+			_key(KEY_V, false)
+			await _frames(3)
+			var first_band: float = await _assist_band(clean, side)
+			_check(first_band > 0.25, "first person helps a near miss (%.2f m band)" % first_band)
+			print("ASSIST band third=%.2f first=%.2f" % [third_band, first_band])
+			_check(absf(third_band - first_band) <= 0.10,
+				"both views help to the same offset (%.2f vs %.2f m)" % [third_band, first_band])
+			_key(KEY_V, true)
+			await _frames(2)
+			_key(KEY_V, false)
+			await _frames(3)
+			clean.queue_free()
+			ex.pending_zap = false
+			ex.aim_assist = true
+			await _frames(2)
+
+			# Fully blocked chase camera: a slab 0.35 m along the camera line stops
+			# the sphere cast in the head. The camera must hold its last good
+			# rotation, not call look_at with a zero-length direction.
+			var head_now: Vector3 = ex.global_position + Vector3(0, 1.45, 0)
+			var line: Vector3 = (ex.camera.global_position - head_now).normalized()
+			var slab := StaticBody3D.new()
+			slab.collision_layer = 1
+			slab.collision_mask = 0
+			var slab_shape := CollisionShape3D.new()
+			var slab_box := BoxShape3D.new()
+			slab_box.size = Vector3(6, 6, 0.2)
+			slab_shape.shape = slab_box
+			slab.add_child(slab_shape)
+			game.add_child(slab)
+			slab.global_transform = Transform3D(Basis.looking_at(-line, Vector3.UP), head_now + line * 0.35)
+			ex.set_physics_process(false)
+			await _frames(2)
+			var before: Vector3 = ex.camera.global_rotation
+			ex._chase_started = false
+			ex._update_chase_camera(0.016)
+			var blocked: bool = ex.camera_blocked
+			var blocked_distance: float = ex.camera_distance
+			var held: bool = ex.camera.global_rotation.is_equal_approx(before)
+			var basis: Basis = ex.camera.global_basis
+			var sane: bool = basis.x.length() > 0.99 and basis.y.length() > 0.99 and basis.z.length() > 0.99 \
+				and not is_nan(basis.x.x) and not is_nan(basis.y.y) and not is_nan(basis.z.z)
+			var body_hidden: bool = not ex.body.visible
+			print("BLOCKED distance=%.2f blocked=%s held=%s" % [blocked_distance, str(blocked), str(held)])
+			_check(blocked and blocked_distance < 0.25,
+				"a fully blocked camera sits on the head (%.2f m, blocked %s)" % [blocked_distance, str(blocked)])
+			_check(held, "the blocked camera holds its last good rotation")
+			_check(sane, "the blocked camera keeps a sane basis")
+			_check(body_hidden, "the body hides while the camera is fully blocked")
+			slab.queue_free()
+			ex.set_physics_process(true)
+			ex._chase_started = false
+			await _frames(3)
+
+			_aim_at(stone.global_position)
+			await _frames(3)
 			_key(KEY_E, true)
 			await _frames(3)
 			_key(KEY_E, false)
@@ -194,6 +268,35 @@ func _scenario() -> void:
 	_check(ex.third_person, "and back mid-jump, with the jump still running")
 	_key(KEY_SPACE, false)
 	await _seconds(1.4)
+
+
+## The outer edge (metres at the target) of the band where the direct ray misses
+## and the aim assist still catches it. Scans 5 cm steps from the middle out.
+func _assist_band(target: ZapTarget, side: Vector3) -> float:
+	var edge := -1.0
+	var d := 0.05
+	while d <= 1.20:
+		# The direct ray with the assist off: no help, no zap.
+		explorer.aim_assist = false
+		explorer.pending_zap = false
+		_aim_at(target.global_position + side * d)
+		await _frames(2)
+		var direct: bool = explorer.current_target == target
+		# The assist runs only on the frame the zap flag is set, and that frame
+		# consumes the flag. Measure inside that one frame.
+		explorer.aim_assist = true
+		explorer.pending_zap = true
+		await _frames(1)
+		var assisted: bool = explorer.current_target == target
+		explorer.pending_zap = false
+		if not direct:
+			if assisted:
+				edge = d
+			elif edge > 0.0:
+				break
+		d += 0.05
+	explorer.aim_assist = true
+	return edge
 
 
 func _camera_inside() -> bool:

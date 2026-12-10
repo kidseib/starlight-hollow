@@ -104,7 +104,7 @@ tight spot where the camera pulls in to 1.50 m and still shows the body.
 
 ### Suite
 
-Full suite on the final tree, `godot/build/qa/151-pass`:
+Full suite on the final tree, `godot/build/qa/151-assist-suite`:
 
 `SUITE PASSED — 59 of 59 scripts, 0 failures (exit 0).`
 
@@ -140,6 +140,31 @@ answer tile and solves the shape sign.
 
 The suite list gained `third_person||tools/qa/qa_third_person.gd`, so Windows
 and CI run it from now on.
+
+### Aim assist and the blocked camera
+
+The forgiving cone now casts from the aim ray, not from the chase camera: in
+third person the camera looks at the head, so its old ray pointed at the child's
+back and the ground. The offsets, the 15 m reach and the cone are unchanged.
+
+`qa_third_person.gd` measures a near-miss band on a clean 0.4 m target 10 m out
+and up, clear of the ledge art: the aim steps sideways 5 cm at a time, and each
+step records where the direct ray misses and the assist still catches, in each
+view.
+
+| view | assist band (outer edge) |
+|---|---|
+| third person | 1.05 m |
+| first person | 1.05 m |
+
+The two bands are equal to the centimetre: third person gets the same help at
+the same offset as first person. If they ever differ, the probe fails at 10 cm.
+
+The blocked-camera case puts a slab 0.35 m along the camera line, freezes the
+player and calls the real chase update. The camera stops 0.02 m from the head,
+reports blocked, hides the body and keeps its last good rotation; the guarded
+`look_at` is not called and the basis stays orthonormal. Probe: **41 checks, 0
+failures**, 88 s.
 
 ## The perf cost
 
@@ -180,15 +205,11 @@ order:
 - The camera's look-at point is the head, so the reticle sits on the child's
   back. The stride reads and the aim ray is clear of the body, but a small
   target directly ahead is partly behind the head.
-- Aim assist in third person is a code-read gap: `_assist_target()` casts around
-  the camera, and the chase camera looks at the head, so a near miss gets less
-  help than in first person. The probe proves an exact aim only. A fully blocked
-  camera can also call `look_at` with a zero-length direction.
+- The assist band is measured on a probe-only target, not on every authored
+  target; another target's size moves the direct edge, not the cone.
 
 ## The one thing to fix next
 
-Cast the third-person assist from the head along the aim ray, not around the
-chase camera, and add a near-miss check to `qa_third_person.gd`; then guard the
-zero-length `look_at`. After that, raise the chase camera's look-at point by
-about 0.35 m (or draw the reticle at the aim ray's far point) so the reticle
-clears the head.
+Raise the chase camera's look-at point by about 0.35 m (or draw the reticle at
+the aim ray's far point) so the reticle clears the head, then re-shoot the five
+stills and re-run the third-person probe.
