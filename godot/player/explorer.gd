@@ -75,6 +75,9 @@ var prev_yaw := 0.0
 # Counts rumble starts so the probes can prove the calls happened without a
 # pad attached; the pad itself is silent in the harness.
 var rumble_events := 0
+# Land rumbles only, so one land can be asked for exactly one.
+var land_rumbles := 0
+var active_ms := 0
 # Counts dust puffs for the same reason.
 var puff_events := 0
 var muzzle: Node3D
@@ -215,6 +218,8 @@ func _ready() -> void:
 
 
 func set_active(value: bool) -> void:
+	if value and not active:
+		active_ms = Time.get_ticks_msec()
 	active = value
 	_apply_view()
 
@@ -450,8 +455,11 @@ func _physics_process(delta: float) -> void:
 		# and a small pad answer. A hard fall gets the stronger set.
 		var hard := fall_speed < -7.0
 		land_squash = (1.0 if hard else 0.7) if not reduced_motion else 0.0
-		_puff(global_position + Vector3(0, 0.06, 0), 1.0 if hard else 0.6)
-		_rumble(0.30 if hard else 0.16, 0.45 if hard else 0.24, 130 if hard else 90)
+		_puff(global_position + Vector3(0, 0.10, 0), 1.0 if hard else 0.6)
+		# The spawn settle is not a land the child made; it gets no rumble.
+		if Time.get_ticks_msec() - active_ms > 2000:
+			land_rumbles += 1
+			_rumble(0.30 if hard else 0.16, 0.45 if hard else 0.24, 130 if hard else 90)
 		gliding = false
 		glide_time = 0.0
 	wall_cooldown = maxf(0.0, wall_cooldown - delta)
@@ -692,8 +700,8 @@ func spawn_hit_burst(at: Vector3) -> void:
 func _build_dust() -> void:
 	dust = CPUParticles3D.new()
 	dust.name = "LandDust"
-	dust.amount = 10
-	dust.lifetime = 0.55
+	dust.amount = 14
+	dust.lifetime = 0.7
 	dust.one_shot = true
 	dust.explosiveness = 0.9
 	dust.local_coords = false
@@ -704,16 +712,16 @@ func _build_dust() -> void:
 	dust.gravity = Vector3(0, -1.6, 0)
 	dust.damping_min = 0.4
 	dust.damping_max = 1.0
-	dust.scale_amount_min = 0.45
-	dust.scale_amount_max = 1.3
+	dust.scale_amount_min = 0.55
+	dust.scale_amount_max = 1.1
 	dust.color = Color("#cfc7a8")
 	var mote := SphereMesh.new()
-	mote.radius = 0.14
-	mote.height = 0.28
+	mote.radius = 0.12
+	mote.height = 0.24
 	mote.radial_segments = 6
 	mote.rings = 4
 	# A little translucent, so the puff reads as dust and not as snow.
-	mote.material = Scenery.material(Color("#e2dbc4"), 0.0)
+	mote.material = Scenery.material(Color("#f1ead6"), 0.0)
 	dust.mesh = mote
 	add_child(dust)
 	dust.visible = false
@@ -730,8 +738,8 @@ func _puff(at: Vector3, size: float) -> void:
 	if not is_instance_valid(dust):
 		return
 	dust.global_position = at
-	dust.scale_amount_min = 0.45 + 0.3 * size
-	dust.scale_amount_max = 1.3 + 0.9 * size
+	dust.scale_amount_min = 0.55 + 0.25 * size
+	dust.scale_amount_max = 1.1 + 0.5 * size
 	dust.visible = true
 	dust.restart()
 	dust.emitting = true
