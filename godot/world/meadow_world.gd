@@ -1031,6 +1031,7 @@ func _build_pond_bridge() -> void:
 		var stone := _add_scene("res://assets/nature/Rock_1.glb", at, 0.55 + (i % 3) * 0.12, angle)
 		if stone:
 			_add_rock_collision(stone, 0.42)
+	var rim_spots: Array[Vector3] = []
 	for i in 28:
 		var angle := TAU * i / 28.0
 		var at := Vector3(-16.0 + cos(angle) * 7.4, WATER_LEVEL + 0.45, 8.0 + sin(angle) * 5.9)
@@ -1040,6 +1041,7 @@ func _build_pond_bridge() -> void:
 		var across := absf(PondBridgeFrame.across_of(at))
 		if absf(along) < 6.5 and across < 3.0:
 			continue
+		rim_spots.append(at)
 		var rim := StaticBody3D.new()
 		rim.name = "PondRim%d" % i
 		rim.collision_layer = 1
@@ -1052,6 +1054,44 @@ func _build_pond_bridge() -> void:
 		rim.add_child(rim_shape)
 		rim.position = at
 		add_child(rim)
+	_build_pond_rim_stones(rim_spots)
+
+
+## The rim colliders were invisible posts: a child saw a sharp water edge with
+## nothing on it. The shore now carries the stone kerb those posts describe, at
+## the same spots and with the same gap at the bridge. One MultiMesh, so the
+## whole ring costs one draw call, and no new collider: the water stops the child
+## already.
+func _build_pond_rim_stones(spots: Array[Vector3]) -> void:
+	if spots.is_empty():
+		return
+	var mesh := _first_mesh("res://assets/nature/Rock_1.glb")
+	print("POND_RIM_BUILD spots=%d mesh=%s" % [spots.size(), "yes" if mesh != null else "no"])
+	if mesh == null:
+		return
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = spots.size()
+	for i in spots.size():
+		var offset := spots[i] - Vector3(-16.0, 0.0, 8.0)
+		var yaw := atan2(offset.x, offset.z) + 0.21 * float(i % 3)
+		# Uneven sizes and a slight lean: a ring of identical rocks reads as
+		# fence posts, not as a shore.
+		var scale := 0.54 + float(i % 4) * 0.07
+		var basis := Basis(Vector3.UP, yaw)
+		basis = basis.rotated(Vector3.RIGHT, 0.06 * float((i + 1) % 3))
+		basis = basis.scaled(Vector3(scale, scale * 0.74, scale))
+		multimesh.set_instance_transform(i, Transform3D(basis, Vector3(spots[i].x, WATER_LEVEL + 0.24, spots[i].z)))
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color("#9d978b")
+	stone.roughness = 0.95
+	var node := MultiMeshInstance3D.new()
+	node.name = "PondRimStones"
+	node.multimesh = multimesh
+	node.material_override = stone
+	add_child(node)
+
 
 func _build_landmarks() -> void:
 	var stone := StandardMaterial3D.new()

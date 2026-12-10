@@ -701,9 +701,13 @@ func _all_secret_ids() -> Array[String]:
 
 
 func _collect_zone_secrets(zone: String) -> void:
-	secrets_expected += int(game.catalog.zones[zone].get("secrets", []).size())
 	for spec: Dictionary in game.catalog.zones[zone].get("secrets", []):
 		var id := str(spec.id)
+		# A second-run find only exists once the zone's star is saved, so the
+		# route cannot collect it before that and must not count it as expected.
+		if bool(spec.get("second_run", false)) and not game.progress.stars.has(zone):
+			continue
+		secrets_expected += 1
 		if game.progress.discoveries.has(id):
 			secrets_seen.append(id)
 			continue

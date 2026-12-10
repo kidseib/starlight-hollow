@@ -1,5 +1,17 @@
 # Starlight Hollow — agent handoff
 
+Updated: 10 December 2026 (152). The newest work is **the pond rim, the look
+measurement and three second-run finds**. The pond rim now carries a stone kerb
+(`PondRimStones`, one MultiMesh of `Rock_1`, one draw call, no new collider);
+from the chase camera 13.0 m out, 2.4 % of frame samples change when it is
+hidden. `qa_look_play.gd` measures every zone from the chase camera: cove 0.142
+leads and **falls 0.101 is weakest**; the falls look pass was tried three ways
+and did not move the number, so it was reverted and is open. Grove
+`grove-tin-kettle`, words `words-paper-boat` and cove `cove-brass-button` are
+finds that wait for the zone star; `qa_second_run.gd` 24/0 proves the walk, the
+payout, the caption and no return after a reload. **Open: those three lines have
+no baked voice clip.** The 11.37 build and the Ally zip are untouched.
+
 Updated: 10 December 2026. The current checkpoint is **the third-person
 merge** on `godot-development` at `4041268` (merge commit; the work branch is
 `third-person` at `1d1f6e7`). Third person is the default view: the animated

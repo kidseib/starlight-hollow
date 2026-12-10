@@ -1668,6 +1668,24 @@
             "A paper star caught in the arch! Somebody wished on it."
           ],
           "gate": null
+        },
+        {
+          "id": "grove-tin-kettle",
+          "at": [
+            16.4,
+            -0.15,
+            24.6
+          ],
+          "color": 12239814,
+          "trophy": "kettle",
+          "name": "Tin Kettle",
+          "reward": 10,
+          "second_run": true,
+          "found": [
+            "secret-grove-tin-kettle",
+            "A little tin kettle behind the bell! It still smells of mint tea."
+          ],
+          "gate": null
         }
       ],
       "chapter": {
@@ -6213,6 +6231,24 @@
             "A smooth pebble behind the gate post. It is still warm from the sun."
           ],
           "gate": null
+        },
+        {
+          "id": "words-paper-boat",
+          "at": [
+            5.6,
+            0.12,
+            28.9
+          ],
+          "color": 16434263,
+          "trophy": "boat",
+          "name": "Paper Boat",
+          "reward": 10,
+          "second_run": true,
+          "found": [
+            "secret-words-paper-boat",
+            "A paper boat under the gate step. Somebody wrote a wish on the sail."
+          ],
+          "gate": null
         }
       ],
       "chapter": {
@@ -6936,6 +6972,24 @@
           "found": [
             "secret-cove-bottle",
             "A message in a bottle! It says: 'Wish you were here. Bring chips.' I have never agreed with a bottle more."
+          ],
+          "gate": null
+        },
+        {
+          "id": "cove-brass-button",
+          "at": [
+            -6.2,
+            0.6,
+            12.4
+          ],
+          "color": 16763312,
+          "trophy": "button",
+          "name": "Brass Button",
+          "reward": 10,
+          "second_run": true,
+          "found": [
+            "secret-cove-brass-button",
+            "A brass button in the sand. The sea polished it until it shone like a coin."
           ],
           "gate": null
         }

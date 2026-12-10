@@ -209,6 +209,11 @@ func _ready() -> void:
 	for spec: Dictionary in definition.secrets:
 		if checkpoint.discoveries.has(spec.id):
 			continue
+		# A second-run find waits for the zone's star. It is in the world for the
+		# child who comes back, and it does not crowd the first walk or appear on
+		# a sign; nothing points at it either way.
+		if bool(spec.get("second_run", false)) and not checkpoint.stars.has(id):
+			continue
 		if spec.gate is Dictionary and not checkpoint.gates.has(spec.gate.id):
 			_add_secret_gate(spec)
 		else:

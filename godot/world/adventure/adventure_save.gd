@@ -539,8 +539,13 @@ func grotto_unlocked() -> bool:
 func treasure_totals() -> Dictionary:
 	var found := 0
 	var total := 0
-	for world: Dictionary in content.zones.values():
+	for zone_id: String in content.zones:
+		var world: Dictionary = content.zones[zone_id]
 		for secret: Dictionary in world.secrets:
+			# A second-run find is not a treasure the child can reach yet, so it
+			# must not sit in the Codex total as an impossible slot.
+			if bool(secret.get("second_run", false)) and not stars.has(zone_id):
+				continue
 			total += 1
 			if discoveries.has(secret.id):
 				found += 1

@@ -182,8 +182,13 @@ func _run() -> void:
 	# authored secret and keeps the shelf total separate.
 	var ledger_total := 0
 	var ledger_found := 0
-	for zone: Dictionary in game.catalog.zones.values():
+	for zone_id: String in game.catalog.zones:
+		var zone: Dictionary = game.catalog.zones[zone_id]
 		for secret: Dictionary in zone.secrets:
+			# A second-run find is not in the world until its zone's star is saved,
+			# so it is not a slot a first-run child can fill; the ledger agrees.
+			if bool(secret.get("second_run", false)) and not game.progress.stars.has(zone_id):
+				continue
 			ledger_total += 1
 			if game.progress.discoveries.has(secret.id):
 				ledger_found += 1
