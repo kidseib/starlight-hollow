@@ -86,6 +86,13 @@ func _pixel_rays(image: Image) -> void:
 	_ray_pixel("slab-4-top", Vector2(0.50, 0.45), w, h)
 	# A real grass point: scan the frame for a pixel whose ray meets the terrain
 	# and whose colour is green, then print that one instead of a guess.
+	# The physics ray hits the collider, which may not be the drawn surface. Cast
+	# the same points against the real triangles to name what the eye sees.
+	for slab: Vector2 in [Vector2(0.50, 0.70), Vector2(0.15, 0.80), Vector2(0.85, 0.75), Vector2(0.50, 0.45), Vector2(0.663, 0.354)]:
+		var camera: Camera3D = explorer.camera
+		var view := camera.get_viewport().get_visible_rect().size
+		var mesh_hit := _mesh_cast(camera.project_ray_origin(slab * view), camera.project_ray_normal(slab * view))
+		print("MESH_PIXEL uv=(%.3f,%.3f) -> node=%s material=%s distance=%.2f" % [slab.x, slab.y, mesh_hit[0], mesh_hit[1], mesh_hit[2]])
 	var grass := _find_grass(image)
 	if grass != Vector2.ZERO:
 		_ray_pixel("grass-found", grass, w, h)
@@ -103,6 +110,41 @@ func _ray_pixel(label: String, uv: Vector2, w: int, h: int) -> void:
 	print("PIXEL %s uv=(%.2f,%.2f) -> %s" % [label, uv.x, uv.y, hit])
 	print("PIXEL_MAT %s path=%s material=%s albedo=%s shading=%s distance=%.2f" % [
 		label, hit["path"], hit["material"], hit["albedo"], hit["shading"], hit["distance"]])
+
+
+## The first mesh surface a ray meets: node path, surface material, distance.
+func _mesh_cast(from: Vector3, dir: Vector3) -> Array:
+	var best := INF
+	var best_name := "sky"
+	var best_mat := ""
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item.mesh == null or not item.is_visible_in_tree():
+			continue
+		var inv := item.global_transform.affine_inverse()
+		var local_from := inv * from
+		var local_dir := ((inv * (from + dir)) - local_from).normalized()
+		for s in item.mesh.get_surface_count():
+			var arrays: Array = item.mesh.surface_get_arrays(s)
+			if arrays.size() <= Mesh.ARRAY_INDEX:
+				continue
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			if verts.is_empty() or indices.is_empty():
+				continue
+			for i in range(0, indices.size(), 3):
+				var hit = Geometry3D.ray_intersects_triangle(local_from, local_dir, verts[indices[i]], verts[indices[i + 1]], verts[indices[i + 2]])
+				if hit == null:
+					continue
+				var d: float = from.distance_to(hit)
+				if d < best:
+					best = d
+					best_name = str(item.get_path())
+					var mat := item.mesh.surface_get_material(s)
+					if item.material_override != null:
+						mat = item.material_override
+					best_mat = "" if mat == null else String(mat.resource_name) if mat.resource_name != "" else mat.get_class()
+	return [best_name, best_mat, best]
 
 
 ## The first green pixel whose ray meets the terrain, or ZERO when none does.
