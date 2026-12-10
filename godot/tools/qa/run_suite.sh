@@ -25,6 +25,7 @@ TESTS=(
   "meadow_route||tools/qa/qa_meadow_route.gd"
   "ground_sites||tools/qa/qa_ground_sites.gd"
   "rim_wall||tools/qa/qa_rim_wall.gd"
+  "crown_density||tools/qa/qa_crown_density.gd"
   "village_stalls||tools/qa/qa_village_stalls.gd"
   "ledge_grip||tools/qa/qa_ledge_beat.gd"
   "collision_audit||tests/collision_audit.gd"

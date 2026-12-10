@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+PASS: Play button leaves the title screen
+PERF warm audio=663
+PERF warm unhide=5
+PERF warm ring=6790
+PERF warm labels=201
+PERF warm lessons=78
+PERF warm path=81
+PERF warm hud=120
+PERF warm previews=620
+PERF warmup total=8563
+PERF control total=30732 veil=8563 started=20161
+PASS: The world is playing
+PASS: Vsync is off for the sample
+TOUCH seq=1 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup11 at=(0.77,-0.23,19.84) t=27.56 player=(0.00,-0.98,20.75)
+TOUCH seq=2 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup5 at=(0.23,-0.17,17.84) t=27.82 player=(0.00,-0.96,18.94)
+TOUCH seq=3 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup1 at=(-0.68,0.11,13.97) t=28.45 player=(0.14,-0.85,14.64)
+ROUTE_RUN reset
+TOUCH seq=4 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup14 at=(-5.45,0.04,4.65) t=43.37 player=(-4.42,-0.72,4.08)
+TOUCH seq=5 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup30 at=(-8.53,-0.90,14.16) t=44.79 player=(-8.17,-1.28,12.92)
+TOUCH seq=6 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup10 at=(-7.37,-0.08,20.45) t=51.52 player=(-7.97,-0.89,21.39)
+TOUCH seq=7 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1266/FunPass/FunPickup0 at=(-5.24,0.07,19.54) t=51.89 player=(-6.30,-0.90,19.53)
+ROUTE_RUN reset
+ROUTE_PERF frames=8514 seconds=60.0 fps_min=7.2 fps_mean=141.9 below45=18 slow_seconds=0 of=60 ms_p95=10.6 ms_p99=11.6 ms_max=138.2 moved=273.7 stalls=18
+PASS: The sample holds enough frames (8514)
+PASS: The child travelled the route (273.7 m)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_route_perf: 5 check(s), 0 failure(s), 113 s

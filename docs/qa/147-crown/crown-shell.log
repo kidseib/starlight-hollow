@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+PERF control total=0 veil=-1 started=3279
+PASS: Play button leaves the title screen
+PASS: The world is playing
+PASS: Trees found (40)
+PASS: Leaf triangles counted (48630)
+CROWN_STAND full eye=0.32 rays=576 hulls=15 hull_ms=5
+CROWN_BAND near rays=125 hit=113 hole=0.10
+CROWN_BAND mid  rays=16 hit=8 hole=0.50
+CROWN_BAND sky  rays=435
+CROWN_FILL filled=121 of=141 share=0.86
+CROWN_TRIANGLES trees=40 leaf_tris=48630 compile_ms=10
+PASS: The near crown has rays to judge (125)
+PASS: The middle band has rays to judge (16)
+PASS: Near crown hole share 0.10 is at most 0.35
+PASS: Crown filled share 0.86 is at least 0.60
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_crown_density: 8 check(s), 0 failure(s), 4 s
