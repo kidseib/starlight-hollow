@@ -104,12 +104,16 @@ tight spot where the camera pulls in to 1.50 m and still shows the body.
 
 ### Suite
 
-Full suite on the branch, `godot/build/qa/151-suite`:
-`SUITE_LINE_PLACEHOLDER`
+Full suite on the final tree, `godot/build/qa/151-pass`:
 
-Two art-composition probes and two interaction smokes asked for the old
-first-person rig explicitly, because they judge the eye-height frame or precise
-zaps and the chase camera overwrote the pose they set:
+`SUITE PASSED — 59 of 59 scripts, 0 failures (exit 0).`
+
+`quest_campaign_smoke.gd` is 0 in about 35 s; the whole suite is about 15 min.
+
+Eight probes and gates asked for the old first-person rig, because they judge
+the eye-height frame or precise zaps and the chase camera rewrote the pose they
+set. Each asks for first person only once play has started; a toggle before
+`active` leaves the rig half-applied.
 
 - `qa_crown_density.gd` — 8/0. It now asks for first person and sets
   `look_pitch` to its stand aim; before, the chase camera overwrote the aim and
@@ -120,6 +124,19 @@ zaps and the chase camera overwrote the pose they set:
 - `character_beats_smoke.gd` — 0 failures. It runs in first person; its precise
   zaps are not a camera test.
 - `zone_lift_smoke.gd` — 0 failures. Same reason.
+- `movement_smoke.gd` — 0 failures. Its tool-model and eye-pitch checks are
+  first-person numbers.
+- `movement_feel_smoke.gd` — 0 failures. The camera lead it measures is the
+  first-person camera's.
+- `facing_smoke.gd` — 0 failures. Sign facing is judged from the eye.
+- `camera_collision_smoke.gd` — 0 failures. It is an eye-versus-doorway test.
+- `adventure_smoke.gd` — 0 failures. Its own `_aim` now sets `look_pitch`; the
+  old `camera.rotation.x` write left the words-library zaps missing.
+
+`slice_smoke.gd` stays in third person and its 0 is a real third-person proof:
+its `_point_at` sets `look_pitch` from the head, and the touch zap then hits the
+answer tile and solves the shape sign.
+
 
 The suite list gained `third_person||tools/qa/qa_third_person.gd`, so Windows
 and CI run it from now on.
