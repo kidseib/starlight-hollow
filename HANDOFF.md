@@ -17,8 +17,11 @@ commit `5861c6d`, suite 59/59 exit 0; Ally zip 121,823,113 B, sha256
 0.915 body squash, 14 dust puffs on lands/turns/footfalls and one short rumble
 per land (jump-gated), per zap and per grab; turn settle 58 ms, land settle
 176 ms, camera lag 0.030 m in a jump, stop 0.24 m unchanged. Stills in
-`docs/qa/151-feel/`. Next: the handheld playtest on the 11.37 zip, the hardware
-pass, and a physical-pad turn still.
+`docs/qa/151-feel/`. **The 11.37 build is cut:** `godot/build/windows-11.37-feel`
+(exe 198,115,040 B, sha256 `bc1f61a1…24bb`, commit `b624bd7`, suite 59/59, pad
+30/0, feel 13/0) and `godot/build/StarlightHollow-ally-test.zip` (121,825,159 B,
+sha256 `56952b40…2af9`) is the file to play. Next: the handheld playtest on that
+zip, the hardware pass, and a physical-pad turn still.
 
 Updated: 8 December 2026. Read `AGENTS.md` for the permanent rules, then
 `MISSION_STATE.md` for the live checkpoint and this file for what the last
