@@ -21,10 +21,6 @@ const WORDS_LAMP := Vector3(-2.2, 0.12, 24.5)
 const WORDS_VIEW := Vector3(0.0, 0.12, 31.0)
 const WORDS_PATH := Vector3(-1.0, 0.12, 27.5)
 
-var captions: Array[String] = []
-var watching := false
-
-
 const IDS := {"meadow": "meadow-crate-bell", "grove": "grove-arch-star", "words": "words-gate-pebble"}
 
 

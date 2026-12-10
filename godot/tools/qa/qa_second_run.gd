@@ -31,8 +31,6 @@ const FINDS := {
 	},
 }
 
-var captions: Array[String] = []
-var watching := false
 
 
 func _scenario() -> void:
@@ -40,7 +38,7 @@ func _scenario() -> void:
 	_watch()
 	# 1. No star: the find must be absent, so a first walk is not crowded.
 	for zone: String in FINDS:
-		await _go(zone)
+		await _go(zone, true)
 		var spec: Dictionary = FINDS[zone]
 		_check(not game.island.secrets.has(spec.id), "%s find is absent before its star" % zone)
 	# 2. The stars land in the save, then each zone is entered again.
@@ -50,7 +48,7 @@ func _scenario() -> void:
 	await _frames(6)
 	for zone: String in FINDS:
 		var spec: Dictionary = FINDS[zone]
-		await _go(zone)
+		await _go(zone, true)
 		_check(game.island.secrets.has(spec.id), "%s find is in the world after its star" % zone)
 		var treasure := game.island.secrets.get(spec.id) as Node3D
 		if treasure == null:
@@ -72,7 +70,7 @@ func _scenario() -> void:
 		_check(walked, "%s find is reachable by walking (%.1f m, %.1f s)" % [zone, gap, walk_s])
 		_check(game.progress.discoveries.has(spec.id), "%s find collects" % zone)
 		_check(not game.island.secrets.has(spec.id), "%s find leaves the world" % zone)
-		_check(await _heard_soon(spec.caption, 5.0), "%s find caption on the HUD" % zone)
+		_check(await _heard_soon(spec.caption, 5.0, "SECOND_RUN"), "%s find caption on the HUD" % zone)
 		await _capture(zone + "-find-paid")
 	# 4. Reload: paid stays paid, and nothing returns.
 	var paid: int = game.progress.discoveries.size()
@@ -83,67 +81,8 @@ func _scenario() -> void:
 	await _frames(10)
 	for zone: String in FINDS:
 		var spec: Dictionary = FINDS[zone]
-		await _go(zone)
+		await _go(zone, true)
 		_check(not game.island.secrets.has(spec.id), "%s find does not return after a reload" % zone)
 	_check(game.progress.discoveries.size() == paid, "The reload keeps every paid find (%d)" % paid)
 
 
-func _go(zone: String) -> bool:
-	if game.island.id == zone:
-		return true
-	if game.island.id != "meadow":
-		game._travel("meadow")
-		await _seconds(1.4)
-		await _frames(8)
-	game._travel(zone)
-	await _seconds(1.6)
-	await _frames(10)
-	for i in 120:
-		if game.island.id == zone:
-			return true
-		await physics_frame
-	return false
-
-
-func _wait_control() -> void:
-	var waited := 0
-	while not game.explorer.active and waited < 3600:
-		await physics_frame
-		waited += 1
-
-
-func _watch() -> void:
-	watching = true
-	while watching:
-		if is_instance_valid(game) and is_instance_valid(game.hud):
-			var text: String = game.hud.caption.text
-			if text != "" and (captions.is_empty() or captions[-1] != text):
-				captions.append(text)
-		await physics_frame
-
-
-## A find can land while the zone's arrival line is still speaking, and one
-## channel means the find's line follows it. Give the queue its turn instead of
-## sampling the caption on the frame the child touches the find.
-func _heard_soon(text: String, seconds: float) -> bool:
-	var deadline := Time.get_ticks_msec() + int(seconds * 1000.0)
-	while Time.get_ticks_msec() < deadline:
-		if _heard_quiet(text):
-			return true
-		await physics_frame
-	return _heard(text)
-
-
-func _heard_quiet(text: String) -> bool:
-	for seen in captions:
-		if seen.to_lower().contains(text):
-			return true
-	return false
-
-
-func _heard(text: String) -> bool:
-	for seen in captions:
-		if seen.to_lower().contains(text):
-			return true
-	print("SECOND_RUN caption_missing=%s seen=%s" % [text, str(captions)])
-	return false

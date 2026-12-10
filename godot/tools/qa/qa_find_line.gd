@@ -19,8 +19,6 @@ const BUSY := {
 	"cove": ["landmark-cove", "This lighthouse has kept every boat safe. Its light still remembers the way home."],
 }
 
-var captions: Array[String] = []
-var watching := false
 
 
 func _scenario() -> void:
@@ -37,7 +35,7 @@ func _scenario() -> void:
 
 func _one(zone: String) -> void:
 	var spec: Dictionary = FINDS[zone]
-	await _go(zone)
+	await _go(zone, true)
 	_check(game.island.secrets.has(spec.id), "%s find is in the world" % zone)
 	var treasure := game.island.secrets.get(spec.id) as Node3D
 	if treasure == null:
@@ -60,7 +58,7 @@ func _one(zone: String) -> void:
 	_check(walked, "%s: the child walks into the find" % zone)
 	_check(paid, "%s: the find pays" % zone)
 	_check(await _played_within(spec.id, 4.0), "%s: the find's clip reaches the voice channel" % zone)
-	_check(await _heard_soon(spec.word, 4.0), "%s: the find's caption reaches the HUD" % zone)
+	_check(await _heard_soon(spec.word, 4.0, "FIND"), "%s: the find's caption reaches the HUD" % zone)
 
 
 ## A find with no baked clip must still be heard: the caption forces the channel
@@ -95,46 +93,3 @@ func _played_within(id: String, seconds: float) -> bool:
 	return false
 
 
-func _go(zone: String) -> bool:
-	if game.island.id == zone:
-		return true
-	if game.island.id != "meadow":
-		game._travel("meadow")
-		await _seconds(1.4)
-		await _frames(8)
-	game._travel(zone)
-	await _seconds(1.6)
-	await _frames(10)
-	for i in 120:
-		if game.island.id == zone:
-			return true
-		await physics_frame
-	return false
-
-
-func _wait_control() -> void:
-	var waited := 0
-	while not game.explorer.active and waited < 3600:
-		await physics_frame
-		waited += 1
-
-
-func _watch() -> void:
-	watching = true
-	while watching:
-		if is_instance_valid(game) and is_instance_valid(game.hud):
-			var text: String = game.hud.caption.text
-			if text != "" and (captions.is_empty() or captions[-1] != text):
-				captions.append(text)
-		await physics_frame
-
-
-func _heard_soon(text: String, seconds: float) -> bool:
-	var deadline := Time.get_ticks_msec() + int(seconds * 1000.0)
-	while Time.get_ticks_msec() < deadline:
-		for seen in captions:
-			if seen.to_lower().contains(text):
-				return true
-		await physics_frame
-	print("FIND caption_missing=%s seen=%s" % [text, str(captions)])
-	return false

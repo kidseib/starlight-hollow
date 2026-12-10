@@ -559,3 +559,64 @@ func _wait_for_caption_clear() -> void:
 		await process_frame
 		if not game.hud.caption_card.visible:
 			return
+
+
+# --- shared walk helpers ---------------------------------------------------
+# Travelling, waiting for control, watching the HUD caption and waiting for a
+# line to be heard were copied into five probes. One copy lives here.
+
+var captions: Array[String] = []
+var watching := false
+
+
+## The game's own travel, then a wait for the landing: the same call the portal
+## makes, not a probe-only teleport. `via_meadow` keeps the hop the find and
+## second-run probes need, because a find is only reachable on a visit whose
+## save already unlocked it.
+func _go(zone: String, via_meadow := false) -> bool:
+	if game.island.id == zone:
+		return true
+	if via_meadow and game.island.id != "meadow":
+		game._travel("meadow")
+		await _seconds(1.4)
+		await _frames(8)
+	game._travel(zone)
+	await _seconds(1.6)
+	await _frames(10)
+	for i in 120:
+		if game.island.id == zone:
+			return true
+		await physics_frame
+	return false
+
+
+func _wait_control() -> void:
+	var waited := 0
+	while not game.explorer.active and waited < 3600:
+		await physics_frame
+		waited += 1
+
+
+## Every distinct HUD caption the child could read, in order. Lines can arrive a
+## second apart, so a probe watches instead of sampling once.
+func _watch() -> void:
+	watching = true
+	while watching:
+		if is_instance_valid(game) and is_instance_valid(game.hud):
+			var text: String = game.hud.caption.text
+			if text != "" and (captions.is_empty() or captions[-1] != text):
+				captions.append(text)
+		await physics_frame
+
+
+## A line can land while another is still speaking, so give it its turn instead
+## of sampling the caption on the frame the child touches the thing.
+func _heard_soon(text: String, seconds: float, tag := "PROBE") -> bool:
+	var deadline := Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < deadline:
+		for seen in captions:
+			if seen.to_lower().contains(text):
+				return true
+		await physics_frame
+	print("%s caption_missing=%s seen=%s" % [tag, text, str(captions)])
+	return false

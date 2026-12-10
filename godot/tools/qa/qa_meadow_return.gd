@@ -12,10 +12,6 @@ const BELL := Vector3(11.0, -0.75, 20.9)
 const LAMP := Vector3(-8.5, 0.0, 10.5)
 const PATH := Vector3(-6.0, 0.0, 10.5)
 
-var captions: Array[String] = []
-var watching := false
-
-
 func _scenario() -> void:
 	await _wait_control()
 	_watch()

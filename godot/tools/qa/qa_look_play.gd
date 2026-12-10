@@ -39,6 +39,7 @@ func _scenario() -> void:
 		_ensure_playing()
 		await _seconds(0.8)
 		await _frames(10)
+		print("LOOK_STAND zone=%s at=%s yaw=%.3f pitch=%.3f" % [zone, str(explorer.global_position.round()), explorer.rotation.y, explorer.look_pitch])
 		var name := "zone-" + zone
 		await _capture(name)
 		var image := _image(name)
@@ -197,19 +198,6 @@ func _report() -> void:
 	print("LOOK weakest=%s structure=%.3f colours=%d" % [rows[0].zone, rows[0].structure, rows[0].colours])
 
 
-## The game's own travel, then a wait for the landing: the same call the portal
-## makes, not a probe-only teleport.
-func _go(zone: String) -> bool:
-	game._travel(zone)
-	await _seconds(1.6)
-	await _frames(10)
-	for i in 120:
-		if game.island.id == zone:
-			return true
-		await physics_frame
-	return false
-
-
 func _region(image: Image, rect: Rect2) -> float:
 	var w := image.get_width()
 	var h := image.get_height()
@@ -224,9 +212,3 @@ func _region(image: Image, rect: Rect2) -> float:
 			count += 1
 	return total / maxf(float(count), 1.0)
 
-
-func _wait_control() -> void:
-	var waited := 0
-	while not game.explorer.active and waited < 3600:
-		await physics_frame
-		waited += 1
