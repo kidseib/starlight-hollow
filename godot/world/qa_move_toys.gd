@@ -104,6 +104,17 @@ func _run() -> void:
 	if game.has_method("_begin_play"):
 		game._begin_play()
 	await _seconds(0.6)
+	# A windowed boot finishes the cold open behind its veil, so wait for real
+	# control before anything is measured or photographed: without this the pad
+	# still is the veil and nothing fires.
+	var deadline := Time.get_ticks_msec() + 60000
+	while is_instance_valid(game.explorer) and not game.explorer.active and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	var in_control: bool = is_instance_valid(game.explorer) and game.explorer.active
+	_check(in_control, "the exported build hands the child control (active=%s)" % str(in_control))
+	if is_instance_valid(game.explorer):
+		game.explorer.set_active(true)
+	await _frames(30)
 	_check(is_instance_valid(game.island) and game.island.id == "meadow", "the exported build reaches the Meadow")
 	# The Falls, timed: this is the world build of the island in the shipped pack.
 	var started := Time.get_ticks_msec()
