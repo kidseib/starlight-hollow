@@ -41,3 +41,9 @@ godot/docs/qa/**/*.import
 
 # Stamped packaged builds handed to playtesters. Never overwritten by later builds.
 /builds/
+
+# QA run output and scratch folders from past pieces. Never part of the game.
+godot/build/qa/
+tools/tmp/
+*.tmp
+*.bak
