@@ -2264,9 +2264,17 @@ func _add_words_dress() -> void:
 		band_material.vertex_color_use_as_albedo = true
 		band_material.roughness = 0.92
 		_dress_multimesh("WordsDressHueStones", Scenery.boulder_mesh(rng), band_spots, band_material, band_colors, true, words_dress)
+	# 188, lever 1 (hue patches in the big fields): built, measured and reverted.
+	#    Two 8-9 m grounded ring meshes at the same value (#a8c0a6 cool, #d9c68e
+	#    warm) gave the arrival stand +4 colours (77 -> 81) and cost the page-stone
+	#    stand one, and the cool one read as a grey disc lying on the field in the
+	#    still, not as a change in the straw. It did not earn its place, so the
+	#    patches are gone. Any future field-hue lever has to come from the terrain's
+	#    own vertex colours, not from a mesh laid over it.
 	print("WORDS_DRESS clumps=%d bushes=%d kerb=%d boulders=%d blooms=%d posts=%d hue=%d lanterns=%d" % [
 		clumps.size(), bushes.size(), kerb.size(), boulders.size(), blooms.size(), posts.size(), band_spots.size(), lantern_orbs.size(),
 	])
+
 
 
 ## The perch at (14, 24) is where the wind column pays the climb, and it is in
