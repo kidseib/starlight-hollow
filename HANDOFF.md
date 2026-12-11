@@ -1,7 +1,35 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (169). The newest work is **the Falls pad beds clear
-themselves**. The pad merge moved `pad-shelf-north` to (7.0, 20.2), but the Falls
+Updated: 11 December 2026 (170). The newest work is **the 11.42 build**.
+
+`godot/build/windows-11.42-pads/`, eight flat files: EXE **207,704,952 B**,
+SHA-256 `c1dbd12e61a09fe84890feaf98b2394bf9e2b681c1c62e4c505f77f4c3074a09`;
+ally zip `godot/build/StarlightHollow-ally-11.42.zip` **131,699,639 B**, SHA-256
+`d6dcaf55e8b5623bbaea23710488ff111424b9a68831a6476fe76ef66d14a5bd`;
+`sha256sum -c SHA256SUMS` 7/7 OK; `windows-11.41-toys/` and the 11.41 zip untouched. The preset
+and `project.godot` are byte-identical to the 11.41 commit. The EXE comes from a
+**clean tree at `f80a4d3`** and boots **headless exit 0** (35 checks) and
+**window exit 0** (36 checks), both 0 failures, from a new packaged route
+`--qa-build-170` (`godot/world/qa_170_build.gd` + one flag branch in
+`meadow.gd`; no gameplay, movement, colour or dress change). In the pack: both
+shelf pads at **(7.0, 24.0)** and **(7.0, 20.2)**, aimed at the top's centre;
+pads before the dress (21 vs 26); a no-input landing at **3.211 m** on the
+**3.191 m** top, **0.24 m** and **0.44 m** from the centre, one launch, no grab;
+the wind lifting **2.59 m in 1.6 s** under its **6.993 m** cap; **478** Falls
+dress instances in **7 draws** with **0 vertices inside 1.6 m** of any pad bed
+(closest 1.672 m); 656 Words instances. Four stills in `docs/qa/170-build/`.
+Suite on the build commit (`build/qa/170-suite3`): **63 entries, 63 ok, 0 fail,
+2,939 PASS lines, SUITE PASSED, exit 0**. One audit before the stamp found and
+this pass fixed: an EXE from a dirty tree, a false "no new draws" CHANGELOG line,
+a ride still that hid the pad with a caption band over every shot, a bed check
+that passed on bounding boxes and printed green in headless, and a 467 that is
+478. **Open: `north_walk` went red once in six runs under heavy CPU load (a
+dodge reached the south pad's trigger: 1 launch, 1.01 m), so the walk is proven
+on a quiet machine only and the probe was not retuned; 169/166/167 window probes
+still have no `run_suite.sh` entry; no frame timing on this build; `VERSION`
+stays `godot-alpha.11.22`, as 11.41 shipped it.** Detail `docs/qa/170-build.md`.
+
+Previous (169): **the Falls pad beds clear themselves**. The pad merge moved `pad-shelf-north` to (7.0, 20.2), but the Falls
 ground dressing still cleared the old spot, so a 1.25 m boulder at (6.6, 19.6)
 stood on the pad's landing bed. `_add_falls_dress()` in
 `godot/world/adventure/island_runtime.gd` now reads each pad's bed off the live
