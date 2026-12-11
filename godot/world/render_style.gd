@@ -15,6 +15,17 @@ const SHADOW_DISTANCE := 48.0
 const SHADOW_BLUR := 4.2
 const SUN_ANGULAR := 3.2
 
+## 189, the second colour in the light. The sun is the warm key every hour
+## authors; these two are the cool fill opposite it. A frame reads richer when
+## the lit faces are warm and the shaded faces are cool, and the warm look is
+## unchanged because neither of these touches the sun.
+const FILL_COLOR := Color("#9fc4e8")
+const FILL_ENERGY := 0.22
+const FILL_PITCH := -34.0
+const FILL_SWING := 148.0
+const AMBIENT_FILL := Color("#8fb6d8")
+const AMBIENT_FILL_MIX := 0.35
+
 static var _shadow_shader: Shader
 static var _shadow_material: ShaderMaterial
 
@@ -39,6 +50,37 @@ static func apply_environment(environment: Environment, meadow: bool, horizon: C
         environment.ssil_enabled = false
         environment.sdfgi_enabled = false
         environment.volumetric_fog_enabled = false
+
+
+## The ambient half of the cool fill: shaded faces take their colour from the
+## ambient, so a cool ambient is what turns them blue-green without touching a
+## single lit face.
+static func cool_ambient(ambient: Color) -> Color:
+        if AMBIENT_FILL_MIX <= 0.0:
+                return ambient
+        var mixed := ambient.lerp(AMBIENT_FILL, AMBIENT_FILL_MIX)
+        # Same luminance: the fill changes hue, never brightness.
+        var was := 0.2126 * ambient.r + 0.7152 * ambient.g + 0.0722 * ambient.b
+        var now := 0.2126 * mixed.r + 0.7152 * mixed.g + 0.0722 * mixed.b
+        if now > 0.001:
+                mixed = Color(mixed.r * was / now, mixed.g * was / now, mixed.b * was / now).clamp()
+        return mixed
+
+
+## The directional half: a weak light from above and opposite the sun, so a
+## face the sun cannot see is filled from the sky's side. It never casts.
+static func apply_fill(fill: DirectionalLight3D, sun: DirectionalLight3D) -> void:
+        if fill == null:
+                return
+        fill.light_color = FILL_COLOR
+        fill.light_energy = FILL_ENERGY
+        fill.light_specular = 0.0
+        fill.shadow_enabled = false
+        fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+        if sun != null:
+                fill.rotation_degrees = Vector3(FILL_PITCH, sun.rotation_degrees.y + FILL_SWING, 0.0)
+        else:
+                fill.rotation_degrees = Vector3(FILL_PITCH, FILL_SWING, 0.0)
 
 
 static func apply_sun(sun: DirectionalLight3D, meadow: bool, hollow: bool, color: Color) -> void:

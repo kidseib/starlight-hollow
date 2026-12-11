@@ -128,7 +128,7 @@ func apply_hour(key: String, announce := true) -> void:
 		lit = host.checkpoint.story_lantern_count()
 	var fog_far := maxf(0.55, 1.0 - 0.06 * float(lit))
 	var ambient_lift := 1.0 + 0.04 * float(lit)
-	environment.ambient_light_color = ambient
+	environment.ambient_light_color = RenderStyle.cool_ambient(ambient)
 	environment.ambient_light_energy = float(spec.get("ambient_energy", RenderStyle.AMBIENT_ENERGY)) * ambient_lift
 	environment.background_energy_multiplier = float(spec.get("background_energy", 0.82))
 	# Exposure stays on the shared baseline; the hour changes colour, sun and
@@ -147,6 +147,8 @@ func apply_hour(key: String, announce := true) -> void:
 		sun.light_color = sun_color
 		sun.light_energy = float(spec.get("sun_energy", 0.82))
 		sun.light_angular_distance = float(spec.get("sun_size", RenderStyle.SUN_ANGULAR))
+		# 189: the cool fill swings opposite whatever sun this hour puts up.
+		RenderStyle.apply_fill(sun.get_parent().get_node_or_null("SkyFill") as DirectionalLight3D, sun)
 	if is_instance_valid(star_material):
 		star_material.emission_energy_multiplier = 0.15 + star_strength * 2.1
 		star_material.albedo_color = Color("#fff3c4")

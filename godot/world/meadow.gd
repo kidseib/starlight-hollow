@@ -1967,6 +1967,7 @@ func _set_sky(palette: Dictionary) -> void:
 	environment.ambient_light_color = AdventureContent.color(int(palette.ambient)).lerp(Color("#d8e6ff"), 0.24)
 	RenderStyle.apply_environment(environment, meadow, horizon)
 	RenderStyle.apply_sun($Sun, meadow, island.id == "hollow", AdventureContent.color(int(palette.sun)).lerp(Color("#ffd2a0"), 0.28))
+	RenderStyle.apply_fill($SkyFill, $Sun)
 
 func _collect_berry() -> void:
 	progress.stars[island.id] = true

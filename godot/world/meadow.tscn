@@ -54,6 +54,14 @@ directional_shadow_mode = 1
 directional_shadow_max_distance = 68.0
 light_angular_distance = 1.2
 
+[node name="SkyFill" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-34, 105, 0)
+light_color = Color(0.62, 0.77, 0.91, 1)
+light_energy = 0.0
+light_specular = 0.0
+shadow_enabled = false
+sky_mode = 1
+
 [node name="Meadow" parent="." instance=ExtResource("2")]
 
 [node name="Pip" parent="." instance=ExtResource("3")]
