@@ -250,19 +250,25 @@ static func _wheel(landmark: Node3D, _accent: Color, _cold: Material, out: Parts
 	Scenery.box(flow, Vector3(0.61, 0.05, 1.25), Vector3(0, 0.47, 0.26), water)
 	flow.hide()
 	out.water = flow
-	# One warm mill lantern so the authored silhouette reads at night.
+	# One warm mill lantern so the authored silhouette reads at night. Piece 184
+	# raised it from 2.2 / 8.0 m to 3.2 / 11.0 m: from the child's stands the
+	# wheel was a warm shape on a field of the same value as the sky behind it,
+	# with no lit surface anywhere in the middle of the frame. The lamp now puts
+	# a clear warm pool on the wheel, the mill stones and the water below it,
+	# against the cool green and the teal pool. It is the same light, not a new
+	# one, so the frame pays one stronger lamp rather than a second one.
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color("#ffc98a")
-	lamp.light_energy = 2.2
-	lamp.omni_range = 8.0
+	lamp.light_energy = 3.2
+	lamp.omni_range = 11.0
 	lamp.position = Vector3(2.12, 1.92, 0.30)
 	landmark.add_child(lamp)
 	# Warm spill from the lantern across the wheel face. Without it the authored
 	# buckets read as a black cut-out against the night sky.
 	var spill := OmniLight3D.new()
 	spill.light_color = Color("#ffcf92")
-	spill.light_energy = 1.05
-	spill.omni_range = 7.0
+	spill.light_energy = 1.35
+	spill.omni_range = 9.0
 	spill.position = Vector3(0, 2.25, 1.35)
 	landmark.add_child(spill)
 

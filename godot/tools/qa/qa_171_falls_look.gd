@@ -33,7 +33,9 @@ func _scenario() -> void:
 		for item in island.falls_dress.find_children("*", "CollisionObject3D", true, false):
 			bodies += 1
 	print("DRESS_BODIES falls=%d" % bodies)
-	_check(bodies == 0, "the Falls dress adds no collider (%d bodies)" % bodies)
+	# 184 gave the path apron its own body, so the dress carries exactly one
+	# collider and it is the paving; the planting still adds none.
+	_check(bodies == 1, "the Falls dress carries only the apron body (%d bodies)" % bodies)
 
 	# 1. Where she arrives: the middle, the worn way and the new apron.
 	await _stand(Vector2(0.0, 31.2))

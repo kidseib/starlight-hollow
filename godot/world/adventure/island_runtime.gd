@@ -1670,13 +1670,93 @@ func _add_falls_dress() -> void:
 		apron_material.vertex_color_use_as_albedo = true
 		apron_material.roughness = 0.90
 		_dress_multimesh("FallsPathApron", apron_mesh, apron, apron_material, apron_colors, false)
+		# 5b. The apron's body. Until 184 the paving was drawn and nothing else,
+		#     so the child stood on the terrain under it or fell through the gap
+		#     at its edge. One StaticBody3D, one box per slab, sized and turned
+		#     from the same transform the mesh uses, so the feet meet the stone the
+		#     eye sees. Static, so it adds no frame work, and it is 5 cm above the
+		#     terrain, which is where the slab tops already were.
+		var slab_body := StaticBody3D.new()
+		slab_body.name = "FallsApronBody"
+		slab_body.collision_layer = 1
+		slab_body.collision_mask = 0
+		falls_dress.add_child(slab_body)
+		for spot: Transform3D in apron:
+			var slab_scale := spot.basis.get_scale()
+			var slab_shape := BoxShape3D.new()
+			slab_shape.size = Vector3(absf(slab_scale.x), absf(slab_scale.y), absf(slab_scale.z))
+			var slab_holder := CollisionShape3D.new()
+			slab_holder.shape = slab_shape
+			slab_holder.transform = Transform3D(Basis(Vector3.UP, spot.basis.get_euler().y), spot.origin)
+			slab_body.add_child(slab_holder)
 	# 6. The vertical. Measured and reverted: a belt of tall rushes on the west
 	#    shoulder read well to the eye and cost the measure instead of earning it
 	#    (0.134 -> 0.133 with 46 blades, 0.134 -> 0.134 with 23), so the Falls
 	#    keeps its knee-high silhouette. `docs/iterations/171-falls-look-2.md` has
 	#    both runs.
-	print("FALLS_DRESS grass=%d boulders=%d kerb=%d flowers=%d ring=%d posts=%d apron=%d" % [
-		clumps.size(), boulders.size(), kerb_stones.size(), flowers.size(), flags.size(), posts.size(), apron.size(),
+	#
+	# 7. The far band: built, measured and reverted in 184. A rock band and a fir
+	#    line behind the wheel (14 rocks, 40 firs, two draws) read well from the
+	#    middle stand and took 0.005 off that stand (0.149 -> 0.154 on the same
+	#    probe it read well on) — but from the arrival stand, the frame the game
+	#    ranks a zone on, they covered the pale horizon that is the only bright
+	#    end of the range and cost the number: falls 0.136 -> 0.134 on
+	#    qa_look_play. The brief's rule is that a lever which does not earn its
+	#    number goes, so the far band went. Keep the pale horizon open here.
+	# 8. The cool water under the wheel. The mill's flume is dry until the wheel
+	#    is repaired, so at the hour the child arrives the warm lamp had nothing
+	#    cool to stand against. A shallow mill pool west of the wheel plinth, on
+	#    ground no one walks, gives the middle its low cool band: the same
+	#    `#5dbdd0` the flume uses, one draw, no collider.
+	var pool := SphereMesh.new()
+	pool.radius = 0.5
+	pool.height = 1.0
+	pool.radial_segments = 16
+	pool.rings = 6
+	# Deeper and less saturated than the flume's bright cyan: at 15 m a bright
+	# sheet of #5dbdd0 read as painted plastic, not as water. This is the same
+	# hue taken down to a mill-pond value.
+	var pool_material := Scenery.material(Color("#3f8c93"), 0.22)
+	var pool_at := Vector3(-7.6, _dress_ground(-7.6, 16.6) + 0.02, 16.6)
+	var pool_basis := Basis(Vector3.UP, 0.4).scaled(Vector3(6.6, 0.20, 4.8))
+	var pool_node := MeshInstance3D.new()
+	pool_node.name = "FallsMillPool"
+	pool_node.mesh = pool
+	pool_node.material_override = pool_material
+	pool_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pool_node.transform = Transform3D(pool_basis, pool_at)
+	falls_dress.add_child(pool_node)
+	# 9. The near frame. The arrival frame is one broad green field between two
+	#    pale stone runs, so the bottom corners are the same value as the middle.
+	#    Six dark shrubs at 3-5 m either side of the worn way frame the near field
+	#    and put a dark value under a pale sky: near dark, middle green, far pale
+	#    with the warm wheel in it. The blob is the bush mesh already in the
+	#    dress, taken to 2-3 m; one batch, one draw, no collider, and every spot
+	#    goes through `free_spot`, so no pad, perch or path is touched.
+	var shrubs: Array[Transform3D] = []
+	var shrub_spots := [
+		[-4.4, 29.4, 1.30], [-6.2, 31.0, 1.05], [-3.8, 26.4, 1.15],
+		[4.6, 30.2, 1.20], [6.4, 28.6, 1.35], [3.9, 26.8, 0.95],
+	]
+	for shrub: Array in shrub_spots:
+		var sx: float = float(shrub[0])
+		var sz: float = float(shrub[1])
+		var shrub_size: float = float(shrub[2])
+		if not free_spot.call(sx, sz, shrub_size * 0.9):
+			continue
+		var shrub_basis := Basis(Vector3.UP, rng.randf() * TAU)
+		shrub_basis = shrub_basis.scaled(Vector3(shrub_size, shrub_size * rng.randf_range(0.62, 0.80), shrub_size))
+		shrubs.append(Transform3D(shrub_basis, Vector3(sx, _dress_ground(sx, sz) + shrub_size * 1.05, sz)))
+	if not shrubs.is_empty():
+		var shrub_mesh := SphereMesh.new()
+		shrub_mesh.radius = 0.5
+		shrub_mesh.height = 1.0
+		shrub_mesh.radial_segments = 7
+		shrub_mesh.rings = 4
+		var shrub_material := Scenery.material(AdventureContent.color(int(definition.palette.get("grassA", 0x7FA96E))).darkened(0.52).lerp(Color("#1f4a3c"), 0.35), 0.0)
+		_dress_multimesh("FallsFrameShrubs", shrub_mesh, shrubs, shrub_material, [], false)
+	print("FALLS_DRESS grass=%d boulders=%d kerb=%d flowers=%d ring=%d posts=%d apron=%d shrubs=%d pool=1" % [
+		clumps.size(), boulders.size(), kerb_stones.size(), flowers.size(), flags.size(), posts.size(), apron.size(), shrubs.size(),
 	])
 
 
