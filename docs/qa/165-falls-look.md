@@ -29,8 +29,9 @@ the perch and the worn steps, and of the walk line into the shelf.
 
 **Changed in 169:** the three pads' beds are now read from the live pads instead
 of typed in, so the counts moved to **374 grass, 11 bushes, 13 boulders, 23 kerb
-stones, 38 blooms, 13 flags, 6 posts — 467 pieces in the same 7 draws, 0
-colliders**. `docs/iterations/169-falls-pad-bed.md` has the numbers.
+stones, 38 blooms, 13 flags, 6 posts — 478 pieces in the same 7 draws, 0
+colliders**. (This line said 467 until the 11.42 build: the parts always summed
+to 478, and the exported Falls dress counts 478 instances in 7 draws.) `docs/iterations/169-falls-pad-bed.md` has the numbers.
 
 The wind column already carried a pale ring 1.55 m out; the new flags sit at
 2.05 m with standing stones outside them on the west arc, so the base reads as a

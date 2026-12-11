@@ -385,6 +385,14 @@ func _ready() -> void:
 		move_toys.name = "QaMoveToys"
 		move_toys.game = self
 		add_child(move_toys)
+	if "--qa-build-170" in launched_args:
+		# The exported-build proof for 11.42 (170): both shelf pads at their
+		# merged spots, a no-input landing on the shelf from each, the wind, the
+		# three dress passes, and four stills from the shipped pack.
+		var build170 = preload("res://world/qa_170_build.gd").new()
+		build170.name = "QaBuild170"
+		build170.game = self
+		add_child(build170)
 	_apply_qa_hide()
 
 
