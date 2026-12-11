@@ -146,7 +146,32 @@ func _scenario() -> void:
 		_key(KEY_W, false)
 		Input.action_release("forward")
 		print("LEDGE walk3 at=%s" % str(ex.global_position.round()))
-		await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
+		# A jump taken while she is still turning cannot catch the lip. `_turn_to`
+		# gives up silently once its 16 frames are spent, and on the busy suite run
+		# of 186 it left her 2.45 rad off the shelf, so the press went sideways and
+		# four checks came down with it (docs/qa/186-suite.md). This is 174's rule
+		# for the walk legs applied to the turn: no action while the heading is
+		# still wrong. The turn is retried in bounded attempts, the heading is
+		# printed per attempt, and the settled heading is asserted, so a failure
+		# here names the heading instead of hiding behind the catch.
+		# The turn is applied through `Explorer._look`, the game's own look path and
+		# the same fallback `_turn_to` uses, with the wanted angle divided by the
+		# live sensitivity. That makes the heading one deterministic step per frame
+		# instead of a mouse-injection loop that can oscillate: in 186 the injected
+		# route read 2.19, 2.02, 2.36, 0.57, 0.21, 0.03 rad over six attempts.
+		var lip_point: Vector3 = shelf.global_position + Vector3.UP * 1.2
+		var heading_error := 9.0
+		var turn_frames := 0
+		for attempt in 8:
+			var diff := wrapf(_yaw_to(lip_point) - ex.rotation.y, -PI, PI)
+			heading_error = absf(diff)
+			if heading_error <= 0.03:
+				break
+			turn_frames += 1
+			ex._look(Vector2(-diff / maxf(ex.sensitivity, 0.0001), 0.0))
+			await physics_frame
+		print("LEDGE face frames=%d error=%.3f yaw=%.2f at=%s" % [turn_frames, heading_error, ex.rotation.y, str(ex.global_position.round())])
+		_check(heading_error < 0.12, "the child faces the lip before the press (%.2f rad)" % heading_error)
 		for i in 120:
 			await physics_frame
 			if ex.is_on_floor():
