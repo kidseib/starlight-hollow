@@ -109,7 +109,6 @@ func _build() -> void:
 	pool_mat.albedo_color = Color(1.0, 0.82, 0.52, 0.0)
 	pool = Scenery.column(self, POOL_RADIUS, 0.012, Vector3(0, 0.04, 0), pool_mat, 24)
 	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	pool.visible = false
 	# A second, smaller and brighter disc makes the light fall away in one soft
 	# step instead of ending on a hard rim of grass.
 	pool_in_mat = StandardMaterial3D.new()
@@ -119,7 +118,9 @@ func _build() -> void:
 	pool_in_mat.albedo_color = Color(1.0, 0.86, 0.60, 0.0)
 	pool_in = Scenery.column(self, POOL_RADIUS * 0.52, 0.014, Vector3(0, 0.045, 0), pool_in_mat, 20)
 	pool_in.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	pool_in.visible = false
+	# Both discs stay visible with zero alpha instead of being switched on at the
+	# relight: piece 178 measured a 270-327 ms spike on the first frame after the
+	# zap in three runs of three, and that is a first draw, not the light itself.
 	glow = OmniLight3D.new()
 	glow.light_color = Color("#ffd489")
 	glow.light_energy = 0.0
@@ -142,10 +143,7 @@ func _apply_state(flash: bool) -> void:
 			# A save that loads this zone already lit shows the settled pool, not
 			# a second bloom.
 			pool_t = 0.0 if flash else 1.0
-			pool.visible = true
-			pool_in.visible = true
-			if not flash:
-				_apply_pool()
+			_apply_pool()
 	else:
 		paper.material_override = dark_paper
 		ember.material_override = dark_ember
@@ -153,8 +151,7 @@ func _apply_state(flash: bool) -> void:
 		halo.visible = false
 		if pool != null:
 			pool_t = 0.0
-			pool.visible = false
-			pool_in.visible = false
+			_apply_pool()
 
 
 func _apply_pool() -> void:
@@ -235,8 +232,6 @@ func _pay() -> void:
 	flare = 1.0
 	pool_t = 0.0
 	if pool != null:
-		pool.visible = true
-		pool_in.visible = true
 		_apply_pool()
 	host.checkpoint.story["lantern-" + zone] = true
 	if not next_zone.is_empty():
