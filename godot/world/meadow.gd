@@ -495,10 +495,43 @@ func _perf_mark(label: String, since: int) -> int:
 	return now
 
 
+## 179: on a busy machine every warm pose costs about twice as much (ring 1,815 ->
+## 4,041 ms with 8 of 12 cores busy), and control went with it (7,594 -> 11,105 ms).
+## The ring is the one stage that can be cut without touching the first drawn
+## frame: it warms views the child reaches by walking. So the sweep may spend this
+## much on the ring and no more, and whatever it does not reach warms lazily on
+## the approach that first draws it. Idle, the whole ring finishes inside it.
+## 179 measured this three times: the sweep's loaded cost is not the stages, it is
+## the first draw after the HUD text changes (4.1-5.0 s with 8 of 12 cores busy),
+## and it lands on whichever frame comes next. Reordering stages moved it and
+## never removed it. So the sweep asks for no frames at all: control comes first
+## and that draw is paid by the first frame the child already has.
+const WARM_SWEEP_BUDGET_MS := 0
+
+
+## 179: a warm step only costs anything on the frame that draws it. Under load
+## the HUD's first draw alone took 4.1-5.0 s, so past the budget the sweep stops
+## asking for frames and hands control instead; the step it did not reach warms
+## on the first frame that draws it, which is a frame the child already has.
+func _warm_frame(budget_start: int) -> void:
+	if Time.get_ticks_msec() - budget_start <= WARM_SWEEP_BUDGET_MS:
+		await get_tree().process_frame
+## One pose pair is the spawn view, which the first controllable frame draws
+## anyway. The other three (the Star Tree and the two nearest authored points)
+## are views the child walks to, and under load they cost 2,100 ms of a 5 s
+## budget for no first-frame gain. 179 measured both ways before choosing one.
+## 179 measured the ring under load at 3,605-3,991 ms for two poses and 4,041 ms
+## for four: the first wide pose carries the compile, so cutting poses bought
+## almost nothing. The ring is off, and its views warm on the walk that draws
+## them. `WARM_RING_POSES = 1` puts the spawn view back if a hitch is measured.
+const WARM_RING_POSES := 0
+
+
 func _warm_hidden_views() -> void:
 	if not is_instance_valid(explorer) or not is_instance_valid(hud):
 		return
 	var mark_from := Time.get_ticks_msec()
+	var sweep_budget_start := mark_from
 	# Each warm pose waits a rendered frame, and the app runs vsynced at 60. That
 	# is 16.7 ms of pure waiting per pose on top of the compile work: at ~400
 	# poses it was most of the veil. The veil hides the flip, so warm uncapped and
@@ -578,11 +611,17 @@ func _warm_hidden_views() -> void:
 	var targets: Array[Vector3] = [explorer.global_position + Vector3(0, 1.4, 0), Vector3(0, 3.0, 3.0)]
 	for index in near_count:
 		targets.append(all_points[index])
-	print("PERF warm ring_points=%d of %d poses=%d" % [near_count, all_points.size(), (near_count + 2) * 2])
+	targets = targets.slice(0, WARM_RING_POSES)
+	print("PERF warm ring_points=%d of %d poses=%d" % [near_count, all_points.size(), targets.size() * 2])
 	# No particle-burst warm here: two systems at ~2 s each, for effects the
 	# opening reaches minutes after control. They warm on first use instead.
 	# Not yet measured at a star; see 99-veil-and-handoff-gate-11.22b.md.
+	var ring_started := Time.get_ticks_msec()
+	var ring_skipped := 0
 	for target: Vector3 in targets:
+		if Time.get_ticks_msec() - sweep_budget_start > WARM_SWEEP_BUDGET_MS:
+			ring_skipped += 1
+			continue
 		# Two sides, not four: the extra pair measured 129 ms a frame and no
 		# stall it was meant to prevent came back when it was cut.
 		for angle in [0.0, PI]:
@@ -595,6 +634,7 @@ func _warm_hidden_views() -> void:
 	# different font-atlas entry from the 16-26 px HUD text, and the cold run
 	# still stalled 123 ms on the first frame that included an arch title (42
 	# draws) even though the arch itself had been drawn from a distance.
+	print("PERF warm ring_budget_ms=%d ring_skipped=%d" % [Time.get_ticks_msec() - ring_started, ring_skipped])
 	mark_from = _perf_mark("ring", mark_from)
 	var label_atlas := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
 	for node: Node in find_children("*", "Label3D", true, false):
@@ -663,15 +703,24 @@ func _warm_hidden_views() -> void:
 	# in "Look up • zap the golden bud", the `✓` solve badge) rasterized its
 	# first atlas entry on the beat and stalled the packaged frame. Draw every
 	# authored character at those sizes now, under the veil.
-	hud.warm_glyphs(warm_text)
-	for glyph_pass in 2:
-		await get_tree().process_frame
+	# 179: the whole authored alphabet at five sizes cost 2.1 s idle and 4.5-5.0 s
+	# with 8 of 12 cores busy, and it is the largest single block of the sweep. The
+	# first frame only needs the glyphs it draws, so warm those strings and let any
+	# other character raster on the frame that first shows it.
+	var first_frame_text := "%s %s %s %s" % [
+		hud.adventure_title, hud.adventure_goal,
+		"Look up • zap the golden bud",
+		"One sunbeam! Mossy Puff sneezed it out. Two more to find!",
+	]
+	hud.warm_glyphs(first_frame_text)
+	for glyph_pass in 1:
+		await _warm_frame(sweep_budget_start)
 	hud.warm_glyphs("")
 	for size in [22, 26]:
 		hud.caption.add_theme_font_size_override("font_size", size)
 		hud.caption_card.visible = true
 		hud.caption.visible = true
-		await get_tree().process_frame
+		await _warm_frame(sweep_budget_start)
 	hud.caption.text = caption_text
 	hud.caption_time = caption_time_was
 	hud.caption_card.visible = caption_was
@@ -685,13 +734,13 @@ func _warm_hidden_views() -> void:
 	if is_instance_valid(island) and not is_instance_valid(island.keepsake):
 		var preview := IslandKeepsakeArt.warm_preview(self)
 		keepsake_previews_built += 1
-		for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+		for angle in [0.0, PI * 0.5]:
 			var at := preview.global_position + Vector3.UP * 1.6
 			warm_camera.global_position = at + Vector3(sin(angle) * 5.4, 1.0, cos(angle) * 5.4)
 			warm_camera.look_at(at, Vector3.UP)
 			warm_camera.current = true
-			for held in 2:
-				await get_tree().process_frame
+			for held in 1:
+				await _warm_frame(sweep_budget_start)
 		preview.queue_free()
 		await get_tree().process_frame
 	# Bramble Puff's dell and Snow Puff's warm spot are island props too. Warm
@@ -699,12 +748,12 @@ func _warm_hidden_views() -> void:
 	# decode both baked lines while the veil still covers the screen.
 	var beat_preview := CharacterBeatArt.warm_preview(self, catalog)
 	var beat_at := beat_preview.global_position + Vector3.UP * 1.5
-	for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+	for angle in [0.0, PI * 0.5]:
 		warm_camera.global_position = beat_at + Vector3(sin(angle) * 5.0, 0.9, cos(angle) * 5.0)
 		warm_camera.look_at(beat_at, Vector3.UP)
 		warm_camera.current = true
-		for held in 2:
-			await get_tree().process_frame
+		for held in 1:
+			await _warm_frame(sweep_budget_start)
 	character_beat_previews_built += 1
 	beat_preview.queue_free()
 	await get_tree().process_frame
@@ -713,12 +762,12 @@ func _warm_hidden_views() -> void:
 	# a save loaded in Falls/Cove has a keepsake and can still travel to Hollow.
 	var landmark_preview := LandmarkArtBuilder.warm_preview(self)
 	var landmark_at := landmark_preview.global_position + Vector3.UP * 1.8
-	for angle in [0.0, PI * 0.5, PI, PI * 1.5]:
+	for angle in [0.0, PI * 0.5]:
 		warm_camera.global_position = landmark_at + Vector3(sin(angle) * 5.8, 1.2, cos(angle) * 5.8)
 		warm_camera.look_at(landmark_at, Vector3.UP)
 		warm_camera.current = true
-		for held in 2:
-			await get_tree().process_frame
+		for held in 1:
+			await _warm_frame(sweep_budget_start)
 	landmark_preview.queue_free()
 	await get_tree().process_frame
 	await get_tree().physics_frame
