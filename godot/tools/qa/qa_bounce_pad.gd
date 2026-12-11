@@ -94,21 +94,33 @@ func _measure_pad(pad: Node3D, view: String) -> void:
 	_check(extra_launches == 1, "%s: one flight fires one launch, never two (%d)" % [view, extra_launches])
 
 
-## Run onto the pad at the shelf's foot. The pull-up verb is held off, so the
-## only thing that can put her on the 3.19 m top is the pad's arc plus her own
-## steering: she lets go of forward at the lip, then steps forward over the top.
+## Run onto the pad from the far side, aimed at the shelf, which is what a child
+## does who wants the shortcut. The pull-up verb is held off, so the only thing
+## that can put her on the 3.19 m top is the pad's arc plus her own steering: she
+## lets go of forward at the lip, then steps forward over the top. The run-up
+## sits on the pad-to-shelf line 163 moved the pad onto.
 func _shortcut(pad: Node3D, shelf: Node3D) -> void:
 	var ex = game.explorer
 	var ground: float = pad.ground
 	var top := float(shelf.top)
+	var pad_spot := Vector3(pad.position.x, ground, pad.position.z)
+	var aim := Vector3(shelf.position.x, ground, shelf.position.z)
+	var run: Vector3 = (aim - pad_spot).normalized()
 	await _settle()
 	ex.ledge_catch = false
-	ex.global_position = Vector3(pad.position.x, ground + 0.10, pad.position.z + 2.6)
+	# She walks at the shelf from the pad's far side and the pad catches her feet
+	# on the way, which is what a child does who wants the shortcut. A walk
+	# corrects its own heading every frame, so the run is aimed at the shelf.
+	ex.global_position = pad_spot - run * 4.5 + Vector3(0, 0.10, 0)
 	ex.velocity = Vector3.ZERO
-	await _frames(3)
-	await _turn_to(pad.position, 0.04)
+	await _frames(4)
 	var before: int = int(pad.launches)
-	Input.action_press("forward")
+	await _walk_to(aim, 0.5, 9.0, func() -> bool: return int(pad.launches) > before)
+	Input.action_release("forward")
+	print("BOUNCE_PAD aim launched=%s at=%s residual=%.3f" % [
+		str(int(pad.launches) > before), str(ex.global_position.round()),
+		absf(wrapf(_yaw_to(aim) - ex.rotation.y, -PI, PI)),
+	])
 	var launched := false
 	var stepped := false
 	var top_hit := false
@@ -116,13 +128,20 @@ func _shortcut(pad: Node3D, shelf: Node3D) -> void:
 	var landed_y := 0.0
 	var peak := 0.0
 	var since := 0
+	var launch_at := Vector3.ZERO
+	var landed_at := Vector3.ZERO
+	var trace := OS.get_environment("STARLIGHT_QA_FLIGHT_TRACE") == "1"
 	for i in 420:
 		await physics_frame
 		peak = maxf(peak, ex.global_position.y)
 		if int(pad.launches) > before:
+			if not launched:
+				launch_at = ex.global_position
 			launched = true
 		if launched:
 			since += 1
+			if trace:
+				print("FLIGHT i=%d at=%s vel=%s floor=%s" % [since, str(ex.global_position), str(ex.velocity), str(ex.is_on_floor())])
 		if launched and not stepped:
 			# The wall stops her run; wait for the arc to clear the lip, then one
 			# short step forward, which is what a child does at the top.
@@ -134,6 +153,7 @@ func _shortcut(pad: Node3D, shelf: Node3D) -> void:
 				Input.action_release("forward")
 		if launched and since > 8 and ex.is_on_floor():
 			landed_y = ex.global_position.y
+			landed_at = ex.global_position
 			if absf(landed_y - top) < 0.35:
 				top_hit = true
 			break
@@ -143,8 +163,8 @@ func _shortcut(pad: Node3D, shelf: Node3D) -> void:
 			await physics_frame
 			if absf(ex.global_position.y - top) < 0.35:
 				frames_on_top += 1
-	print("BOUNCE_PAD shortcut launched=%s peak=%.2f shelf_top=%.2f landed_y=%.2f on_top=%s frames=%d grab=%d" % [
-		str(launched), peak, top, landed_y, str(top_hit), frames_on_top, ex.grab_state,
+	print("BOUNCE_PAD shortcut launched=%s launch=%s peak=%.2f shelf_top=%.2f landed=%s landed_y=%.2f on_top=%s frames=%d grab=%d" % [
+		str(launched), str(launch_at.round()), peak, top, str(landed_at.round()), landed_y, str(top_hit), frames_on_top, ex.grab_state,
 	])
 	_check(launched, "the shelf pad fires when she runs onto it")
 	_check(top_hit and frames_on_top >= 20, "the pad puts her on the 3.19 m shelf without a pull-up (%.2f) and she stays (%d frames)" % [landed_y, frames_on_top])

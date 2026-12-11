@@ -1112,11 +1112,16 @@ func _add_ledge() -> void:
 ##
 ## The leaf pads throw her 4.8 m up from a 2.88 m jump, and the two beside the
 ## stone shelf at (4.2, 24) make its 3.19 m top a shortcut instead of a climb.
+## Both stand off the worn way in: a pad inside the trail walk would throw the
+## child past the pull-up she comes there to learn (163). The south pad sits
+## 2.1 m east of the stones, so a child who walks up the trail reaches the grab
+## stand (4.2, 25.4) on foot, and a child who runs from the pad at the shelf
+## still lands on its top.
 ## The wind column lifts a glide, so she climbs to a stone perch that was not
 ## reachable before. Nothing here changes a movement constant.
 func _add_move_toys() -> void:
 	for spec in [
-		["pad-shelf-south", Vector3(4.2, 0.0, 26.35)],
+		["pad-shelf-south", Vector3(7.0, 0.0, 24.0)],
 		["pad-shelf-north", Vector3(4.2, 0.0, 21.65)],
 		["pad-trail", Vector3(9.2, 0.0, 28.4)],
 	]:

@@ -29,6 +29,22 @@ func _scenario() -> void:
 	await _frames(6)
 	await _capture_from(Vector3(pad.position.x + 3.4, ground + 1.5, pad.position.z + 2.6), Vector3(pad.position.x, ground + 0.4, pad.position.z), "162-01-pad-pop")
 	await _seconds(1.4)
+	# 1b. The moved pad where it stands now, from the child's own camera, with
+	# the stone shelf in the same frame: the shot 163 was judged on.
+	var shelf = island.ledge
+	var stand := Vector3(4.6, island._ground_at(4.6, 28.2) + 0.10, 28.2)
+	ex.global_position = stand
+	ex.velocity = Vector3.ZERO
+	await _frames(4)
+	var between := Vector3((pad.position.x + float(shelf.position.x)) * 0.5, ground + 0.35,
+		(pad.position.z + float(shelf.position.z)) * 0.5)
+	await _turn_to(between, 0.05)
+	await _frames(4)
+	await _shot_now("162-04-pad-and-shelf")
+	print("TOYS_PAD_VIEW pad=%s shelf=%s eye=%s cam=%s" % [
+		str(pad.position), str(shelf.position), str(ex.global_position.round()),
+		str(ex.camera.global_position.round()),
+	])
 	# 2. The wind column from the ground.
 	var column = island.wind
 	await _capture_from(Vector3(column.position.x - 5.6, float(column.base_y) + 1.6, column.position.z + 5.2), Vector3(column.position.x, float(column.base_y) + 3.0, column.position.z), "162-02-wind-column")
