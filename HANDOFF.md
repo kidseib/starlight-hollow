@@ -6,11 +6,17 @@ both in Tallybrook Falls. Three **leaf pads** launch at 12.6 m/s: 4.94 m of rise
 -0.176 m; the two beside the stone shelf put the child on its 3.19 m top without
 the pull-up. One **wind column** lifts a glide at 1.8 m/s (1.02 m/s measured),
 climbs 6.49 m, stops at its cap and lets go at -0.83 m/s, ending on a stone perch
-6.38 m over the floor. No movement constant changed. Probes `qa_bounce_pad` 31/0
-and `qa_wind_lift` 25/0, both in the suite; cost 0.12 ms a frame. Stills
-`docs/qa/162-move-toys/`, detail `docs/qa/162-move-toys.md`. **Open: the full
-suite did not finish in this piece**, and nobody has played the toys with a pad,
-a touch screen or a child. The 11.40 build and the ally zip are untouched.
+6.38 m over the floor. No movement constant changed. Probes `qa_bounce_pad` 31/0,
+`qa_wind_lift` 25/0 and `qa_touch_arc` 16/0; cost 0.12 ms a frame. Stills
+`docs/qa/162-move-toys/`, detail `docs/qa/162-move-toys.md`. **The suite ran on
+this tree: 62 entries, 60 pass, 2 fail.** `ledge_grip` (3 of 15) and
+`third_person` (6 of 36) are red for one cause: `pad-shelf-south` stands 0.95 m
+from the shelf's grab stand, inside its 1.02 m trigger, so the walk in is thrown
+onto the 3.19 m top and the pull-up is never reached. That is a placement call
+for the owner; no probe or pad was moved. `qa_wind_lift` was fixed to read the
+steady climb (1.80 m/s) instead of a window that held its ramp. **Open: nobody
+has played the toys with a pad, a touch screen or a child.** The 11.40 build and
+the ally zip are untouched.
 
 Updated: 11 December 2026 (161). The newest work is **one loudness for every
 spoken line**. All 833 Oggs were measured and given one fixed gain to -16 LUFS

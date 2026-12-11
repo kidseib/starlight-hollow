@@ -76,15 +76,24 @@ func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
 		Input.action_release("jump")
 		ex.jump_hold = false
 		return 0.0
-	# Climb: sample the body's own height over one second, then ride to the cap.
+	# Climb: the wind ramps the vertical speed from the glide's -1.35 m/s to its
+	# own 1.8 m/s over about 0.58 s, so an average that starts at entry is mostly
+	# ramp and sits under the lift speed (0.95-1.02 m/s measured). The rate is the
+	# steady climb instead: sample one second of physics time once the speed has
+	# reached the column's own lift speed. Physics frames, not wall clock, so a
+	# loaded machine cannot read low.
 	var y0: float = ex.global_position.y
-	var t0 := Time.get_ticks_usec()
+	var ramp_t := Time.get_ticks_usec()
 	var peak := y0
 	var speed_max := 0.0
 	var over_cap := 0
 	var rate := 0.0
+	var ramp_rate := 0.0
 	var releases_before: int = ex.wind_releases
 	var sampled := false
+	var steady := false
+	var steady_y := 0.0
+	var steady_frames := 0
 	for i in 420:
 		await physics_frame
 		peak = maxf(peak, ex.global_position.y)
@@ -92,13 +101,22 @@ func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
 		if ex.global_position.y > cap + 0.2:
 			over_cap += 1
 		if not sampled and i == 60:
-			var span := float(Time.get_ticks_usec() - t0) / 1000000.0
-			rate = (ex.global_position.y - y0) / maxf(span, 0.001)
+			var span := float(Time.get_ticks_usec() - ramp_t) / 1000000.0
+			ramp_rate = (ex.global_position.y - y0) / maxf(span, 0.001)
 			sampled = true
+		if not steady:
+			if ex.velocity.y >= float(column.LIFT_SPEED) - 0.02:
+				steady = true
+				steady_y = ex.global_position.y
+				steady_frames = 0
+		elif steady_frames < 60:
+			steady_frames += 1
+			if steady_frames == 60:
+				rate = (ex.global_position.y - steady_y) / (60.0 / float(Engine.physics_ticks_per_second))
 		if not ex.in_wind:
 			break
-	print("WIND %s entered=%s catches=%d peak=%.2f cap=%.2f rate=%.2f max_vy=%.2f over_cap_frames=%d" % [
-		view, str(entered), ex.wind_catches - catches_before, peak, cap, rate, speed_max, over_cap,
+	print("WIND %s entered=%s catches=%d peak=%.2f cap=%.2f rate=%.2f ramp=%.2f max_vy=%.2f over_cap_frames=%d" % [
+		view, str(entered), ex.wind_catches - catches_before, peak, cap, rate, ramp_rate, speed_max, over_cap,
 	])
 	_check(ex.wind_catches - catches_before == 1, "%s: one glide entry counts once (%d)" % [view, ex.wind_catches - catches_before])
 	_check(peak >= base + 4.0, "%s: the column carries her at least 4 m up her own glide could not (%.2f)" % [view, peak - base])
@@ -126,6 +144,6 @@ func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
 	])
 	_check(released, "%s: leaving the column lets go in the same frame" % view)
 	_check(ex.wind_releases - releases_before == 1, "%s: the release counts once (%d)" % [view, ex.wind_releases - releases_before])
-	_check(vy_on_release > -3.5, "%s: the exit has no downward burst (%.2f m/s)" % [vy_on_release])
+	_check(vy_on_release > -3.5, "%s: the exit has no downward burst (%.2f m/s)" % [view, vy_on_release])
 	_check(on_perch, "%s: the ride ends on the perch she could not reach before (%.2f vs %.2f)" % [view, ex.global_position.y, perch_top])
 	return rate

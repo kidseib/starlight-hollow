@@ -25,7 +25,7 @@ movement constant changed: `WALK_SPEED`, `JUMP_SPEED`, `GLIDE_FALL`,
 | Camera dip | **-0.176 m**, settles to 0.000 m | `qa_bounce_pad` |
 | Shortcut onto the shelf | peak 5.31 m, lands **3.21 m** on a 3.19 m top, 40 frames | `qa_bounce_pad` |
 | Wind lift speed | 1.8 m/s, accel 5.4 m/s² | `wind_column.gd` |
-| Wind climb rate | **1.02 m/s** over the first second (peak vertical speed 1.80) | `qa_wind_lift` |
+| Wind climb rate | **1.80 m/s** steady, after the 0.58 s ramp (the first second including the ramp reads 0.97-1.02) | `qa_wind_lift` |
 | Wind cap | 6.99 m over the floor; she never went above it (0 frames) | `qa_wind_lift` |
 | Ride height | 6.73 m from a 0.24 m base = **6.49 m up** | `qa_wind_lift` |
 | Exit | release counted once, vertical speed **-0.83 m/s**, no burst | `qa_wind_lift` |
@@ -46,7 +46,7 @@ ordinary sink resumes.
 | Probe | Result |
 |---|---|
 | `qa_bounce_pad` | **31 checks, 0 failures** (third and first person, height, flight, landing, camera, rumble, one launch per flight, the shelf shortcut with the pull-up verb off) |
-| `qa_wind_lift` | **25 checks, 0 failures** (third and first person, climb rate, cap, clean exit, perch landing, the wind sound) |
+| `qa_wind_lift` | **25 checks, 0 failures** (third and first person, steady climb rate, cap, clean exit, perch landing, the wind sound) |
 
 Both are in `tools/qa/run_suite.sh` as `bounce_pad` and `wind_lift`.
 
@@ -78,9 +78,13 @@ perch fills the right third of that frame.
 
 ## What is not proven
 
-- **The full suite did not finish in this piece.** Only the two new probes and
-  the stills and cost runs were completed; the 61-script suite was started and
-  its result is in the handoff.
+- **The full suite is red on this tree, and not because of the toys.** 62
+  scripts, 59 pass, 3 fail: `ledge_grip` 3, `third_person` 6, `wind_lift` 2. The
+  wind pair was a probe fault (a wall-clock window that still held the ramp) and
+  is fixed. The other 9 are one cause: `pad-shelf-south` stands 0.95 m from the
+  shelf's grab stand at (4.2, 25.4), inside the pad's 1.02 m trigger, so the walk
+  in is launched onto the 3.19 m top and the pull-up is never reached. Moving
+  the pad is a look change and was left for the owner.
 - **No human, child, pad or touch play.** The pad button, keyboard and touch all
   reach the same actions (the pad needs no button; the wind needs the jump hold
   that the pad's A and the touch button already set), but nobody has played it.
