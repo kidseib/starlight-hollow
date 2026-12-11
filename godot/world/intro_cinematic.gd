@@ -137,6 +137,11 @@ func _build_cover() -> void:
 	cover.add_child(shade)
 	star = Label.new()
 	star.text = "✦"
+	# The star needs the display font, exactly as the HUD title does: the default
+	# theme font has no `✦` glyph, so the first stills came out pure black.
+	var star_font := load("res://assets/fonts/Fredoka.ttf") as Font
+	if star_font != null:
+		star.add_theme_font_override("font", star_font)
 	star.add_theme_font_size_override("font_size", 58)
 	star.modulate = Color("#f7f2df")
 	star.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
