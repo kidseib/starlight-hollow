@@ -10,13 +10,14 @@ column's foot. `qa_look_play` on the same stand: falls structure **0.126 ->
 0.129** and colours **86 -> 94**; the ranking after is `peaks=0.112/73
 words=0.122/66 falls=0.129/94 grove=0.135/98 cove=0.139/81`, so **the Falls is
 still third of five and peaks is now the weakest** — the measure did not move
-far and was not changed to make it. Cost in the Falls on the chase camera:
-**16.91 ms / 59.1 fps at 1920x1050** (+0.24 ms with the dress hidden as the
-control) and **15.05 ms / 66.4 fps at 1280x720** (+0.07 ms); the 45 fps floor is
-22.22 ms. Probes `qa_165_falls_look` **6/0**, `qa_165_falls_cost` **3/0** at each
+far and was not changed to make it. Cost in the Falls on the chase camera, five
+runs: **15.02-16.91 ms at 1920x1050 (59.1-66.6 fps)** and 15.05 ms at 1280x720
+(66.4 fps) against a 22.22 ms floor. The added ground's own cost is **-0.01 to
++0.24 ms, and -0.18 ms in the audit: below the noise floor**, and **no
+weak-hardware number exists**. Probes `qa_165_falls_look` **6/0**, `qa_165_falls_cost` **3/0** at each
 resolution, `qa_look_play` **7/0**; full suite **62 entries, 62 ok, 0 fail,
 2,908 PASS lines, 0 FAIL, SUITE PASSED, exit 0** (`godot/build/qa/165-suite2/`).
-Five stills, 1920x1080 from the chase camera, `docs/qa/165-falls-look/`. Detail
+Five stills, 1920x1050 from the chase camera, `docs/qa/165-falls-look/`. Detail
 `docs/qa/165-falls-look.md` and `docs/iterations/165-falls-look.md`. No new build
 and no export. **Open: no child has looked at it; the measure barely moved; one
 desktop machine, not weak hardware, no frame pacing.** This tree also arrived

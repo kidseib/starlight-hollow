@@ -18,7 +18,12 @@ from the Falls branch of the build, plus a `falls_dress` handle and
 Seven `MultiMeshInstance3D` batches under one `FallsDress` node: grass clumps in
 drifts, low-poly leafy clumps, rounded boulders, a kerb of set stones on the worn
 way, cream/gold flower drifts, a flag-stone ring at the wind column's foot and
-four standing stones on its west arc. 495 pieces, 7 draws, no collider.
+four of a possible seven standing stones on its west arc (three sit inside the
+shelf pad's 2.2 m cleared bed and are skipped). 495 pieces, 7 draws, no collider.
+
+Known gap, not fixed: the cleared-spot list hard-codes the six node positions
+instead of reading `bounce_pads`, `ledge`, `wind` and `wind_perch`. The same
+coupling caused the 163 placement bug, so this belongs in a later pass.
 
 No movement constant, shelf height, wind value, pad, colour, light, fog or
 exposure was touched. No gameplay, no new mechanic.
@@ -43,10 +48,14 @@ exposure was touched. No gameplay, no new mechanic.
 - `qa_165_falls_look`: 6 checks, 0 failures. Seven batches, 493+ instances, 0
   bodies, and 0 of 16 ray samples blocked on the worn way in to the shelf at
   ankle and waist height.
-- `qa_165_falls_cost`: 16.91 ms (59.1 fps) at 1920x1050 with a +0.24 ms cost,
-  15.05 ms (66.4 fps) at 1280x720 with a +0.07 ms cost, 3 checks each, 0 failures.
-  The 45 fps floor is 22.22 ms.
-- Stills `docs/qa/165-falls-look/`, five, 1920x1080, from the chase camera.
+- `qa_165_falls_cost`, five runs: 15.02-16.91 ms at 1920x1050 (59.1-66.6 fps) and
+  15.05 ms at 1280x720 (66.4 fps), 3 checks each, 0 failures. The added ground's
+  cost is -0.01 to +0.24 ms across those runs and -0.18 ms in an independent
+  audit: **below the noise floor**, so seven draws are not separable here. The
+  45 fps floor is 22.22 ms and the frame held it with 5-7 ms to spare on this
+  machine; no weak-hardware number exists.
+- Stills `docs/qa/165-falls-look/`, five, 1920x1050 (the window's viewport), from
+  the chase camera.
 - Full suite: see `MISSION_STATE.md` for the run on this tree.
 
 ## Open

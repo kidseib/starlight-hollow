@@ -1341,8 +1341,8 @@ func _add_falls_middle() -> void:
 ## marked ring at the wind column's foot, so the column stands in a place and
 ## not in empty grass.
 ##
-## Shape at 4 m, not fine detail: every clump is 0.25-0.8 m tall, every stone
-## 0.3-1.0 m across, and the blooms are 0.26-0.38 m wide, so they hold a
+## Shape at 4 m, not fine detail: a clump is 0.3-0.7 m tall and about 1 m across,
+## a boulder 0.5-1.4 m, a bloom 0.4-0.6 m across, so they hold a
 ## silhouette from the chase camera. Seven MultiMeshes, one draw call each, and
 ## no collider at all: nothing here can stop the walk in to the shelf. Stones take
 ## the zone's own `edge` and `trunk` entries, blooms the Meadow's cream and gold,
@@ -1520,9 +1520,9 @@ func _add_falls_dress() -> void:
 	if not flags.is_empty():
 		_dress_multimesh("FallsWindRing", flag_mesh, flags, pale, [])
 	var posts: Array[Transform3D] = []
-	# Seven stones on the west arc only: that frames the ring on the far side and
-	# leaves the way in from the worn path open, and it keeps off the perch's own
-	# stone foot.
+	# Up to seven stones on the west arc only: that frames the ring on the far side
+	# and leaves the way in from the worn path open. The ones whose spot is inside
+	# a pad's cleared bed or the perch's foot are skipped, so four stand.
 	for step in 7:
 		var angle := PI * 0.55 + PI * 0.90 * float(step) / 6.0
 		var x: float = 11.0 + cos(angle) * 2.85
