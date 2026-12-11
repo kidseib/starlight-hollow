@@ -61,8 +61,12 @@ existing treasure vocabulary. The moon landmark's new wonder
   `godot/assets/fonts/DejaVuSans.ttf` and used only as the HUD symbol fallback
   for arrows, hearts and controller glyphs that Fredoka/Nunito do not contain.
   Source: <https://dejavu-fonts.github.io/>.
-- The font files are distributed under the SIL Open Font License; they are not
-  relicensed by this project.
+- Fredoka and Nunito ship under the SIL Open Font License 1.1 (`OFL-Fredoka.txt`,
+  `OFL-Nunito.txt`); DejaVu Sans ships under the Bitstream Vera licence
+  (`LICENSE-DejaVu.txt`). None of the three is relicensed by this project.
+  Checked against this pack in piece 180: each licence file's header names the
+  same family as its font, and the three families are the only fonts under
+  `godot/assets/fonts/`.
 
 ### Voice synthesis
 
