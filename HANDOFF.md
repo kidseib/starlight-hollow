@@ -1,7 +1,40 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (167). The newest work is **the Words glade gets a
-near and a far band**. The glade read last of the five zones on the look probe
+Updated: 11 December 2026 (168). The newest work is **the shelf pad branch merged
+into the game**. `165-pad-landing` came in as merge commit `c1fbc45` on
+`godot-development`: the pad's no-input landing (`LAUNCH_SPEED` 11.2,
+`SOLVE_GRAVITY`, an aim point per shelf pad, `push_from` and the flight carry),
+the north pad at **(7.0, 20.2)** — 2.80 m off the trail walk line and 5.91 m from
+the grab stand — plus `qa_165_pad_landing`, `qa_north_walk`, `qa_166_north_still`
+and the `north_walk` suite entry. No merge conflict: the Falls/Peaks/Words look
+code and the pad code sit in different parts of `island_runtime.gd` and both are
+present. The 4 uncommitted pad files the main tree held were an **earlier draft
+of the same 165 work**, missing only the flight carry (`pad_carry`) and the
+`hold_jump` case; the branch holds every line of it, so the working copy was
+discarded, not stashed.
+
+**Gates on the merged tree.** Suite run A (`build/qa/168-suiteA`): **63 entries,
+63 ok, 0 fail, 2,939 PASS lines, 0 FAIL, SUITE PASSED, exit 0**. Suite run B
+(`build/qa/168-suiteB`): **62 ok, 1 fail — `north_walk` 3 failures**, so the two
+runs do **not** agree. The cause is the probe's own approach, not the game: its
+long walk to the grab stand bumped the wall and the walk helper's dodge-jump
+pulled her up before the measured jump (`NORTH_SEAT at=(4.0, 3.0, 24.0)`). In run
+A the same probe read **16/0**. The probe commit `bfd12c1` shortened the last
+legs and repeats the turn; a further attempt (two short legs up the trail, verb
+held off for the walk) was still red at the wrap and was reverted, so the tree
+stands at `bfd12c1`. Probes inside run A: `ledge_grip` **15/0**, `third_person`
+**44/0**, `bounce_pad` **46/0**, `wind_lift` **25/0**, `north_walk` **16/0**;
+`qa_165_pad_landing` on the merged tree **4/0** (flight 4.20 m, touchdown 3.21 m).
+No build, no export; `godot/build/` and every zip untouched.
+
+**Open (168).** The north walk probe is flaky on its approach and needs a route
+that cannot dodge into a pad or a pull-up. The Falls dress `keep` list still
+clears the **old** pad spot `[4.2, 21.65, 2.0]`, so its 1.25 m boulder at
+(6.6, 19.6) now stands on the north pad's bed — a look defect for the next
+piece, not fixed here. Nobody has played the merged tree.
+
+Previous (167): the Words glade gets a
+near and a far band. The glade read last of the five zones on the look probe
 (dusk, one dark olive floor), so `godot/world/adventure/island_runtime.gd` now
 builds `_add_words_dress()`: **eight MultiMeshes, 656 pieces, 8 draws and no
 collider** — pale straw tussocks in twelve drifts, coral peach bushes with every
