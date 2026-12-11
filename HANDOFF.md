@@ -13,8 +13,9 @@ step is the verb: letting go alone drops her on the grass beside the rock. One
 line of product code; no movement constant, shelf height, wind value or other
 art. `qa_bounce_pad` 31/0 (same numbers three times), `ledge_grip` 15/0 (was 3),
 `third_person` 44/0 (was 6), `qa_wind_lift` 25/0, `qa_touch_arc` 16/0; full
-suite run 1 **62 entries, 62 ok, 0 fail, SUITE PASSED, exit 0**, run 2 in
-`godot/build/qa/163-suite2`. New still `docs/qa/162-move-toys/162-04-pad-and-shelf.png`
+full suite **twice, both clean**: run 1 and run 2 each **62 entries, 62 ok, 0 fail,
+SUITE PASSED, exit 0**, 2,908 PASS lines, 0 FAIL (`godot/build/qa/163-suite1`,
+`godot/build/qa/163-suite2`), with the same shortcut numbers in both. New still `docs/qa/162-move-toys/162-04-pad-and-shelf.png`
 from the child's own camera. Detail `docs/iterations/163-shelf-pad-move.md`. One
 audit pass; open: only the let-go-and-step pattern is measured, and **nobody has
 played it with a child, a pad or a touch screen.**
