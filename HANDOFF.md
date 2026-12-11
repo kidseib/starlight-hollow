@@ -1,7 +1,31 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (165). The newest work is **the Falls middle gets a
-shape**. The zone read as one flat green sheet from the 4 m chase camera, so
+Updated: 11 December 2026 (167). The newest work is **the Words glade gets a
+near and a far band**. The glade read last of the five zones on the look probe
+(dusk, one dark olive floor), so `godot/world/adventure/island_runtime.gd` now
+builds `_add_words_dress()`: **eight MultiMeshes, 656 pieces, 8 draws and no
+collider** — pale straw tussocks in twelve drifts, coral peach bushes with every
+third the zone's sage, a pale sand kerb on both sides of the worn way, trunk-brown
+boulders, gold and peach blooms with one lilac drift, five tall page stones and
+six short lantern posts with warm orbs. Every cleared spot is read from
+`definition` (stations, puzzles, friends, portals) plus the worn way itself.
+`qa_look_play` on the same stand: words structure **0.118 -> 0.139** and colours
+**70 -> 79**; the ranking after is `falls=0.130/106 words=0.139/79 cove=0.140/92
+peaks=0.141/88 grove=0.143/87`, so **the Falls is now the weakest zone and the
+Words is third of five**. Structure beats the 0.129 target; **colour is 11 short
+of the 90 target and that gap is recorded, not painted over**: the zone's palette
+is one warm family and every new colour is in it. Cost in the Words on the chase
+camera, two runs, 1920x1050: **18.20 ms / 55.0 fps and 18.45 ms / 54.2 fps**
+against a 22.22 ms floor, with the dress's own cost **+0.14 and +0.40 ms** and
+three clean pairs kept in each run. `qa_167_words_cost` now **throws away a pair
+whose control sample is spiked** — a 166 defect. Probes `qa_167_words_look`
+**12/0** (8 batches, 656 instances, 0 bodies, 16 walk-clear rays 0 blocked) and
+`qa_167_words_cost` **3/0** per run. Four stills, 1920x1050 from the chase camera,
+`docs/qa/167-words-look/`. Detail `docs/qa/167-words-look.md`. **Open: colour 79
+against 90; no child has looked at it; one desktop machine, not weak hardware,
+no weak-hardware number.**
+
+Previous (165): the Falls middle gets a shape. The zone read as one flat green sheet from the 4 m chase camera, so
 `godot/world/adventure/island_runtime.gd` now builds `_add_falls_dress()`: **seven
 MultiMeshes, 495 pieces, 7 draw calls and no collider** — grass clumps in ten
 drifts, leafy clumps, boulders, a kerb of set stones on the worn way and the bank

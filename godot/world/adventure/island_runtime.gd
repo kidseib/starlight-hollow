@@ -44,6 +44,7 @@ var falls_dress: Node3D = null
 ## under one node each, so a cost probe can hide either in one call.
 var peaks_dress: Node3D = null
 var perch_dress: Node3D = null
+var words_dress: Node3D = null
 
 ## One small standing lantern per opening zone, just off the path, asleep
 ## until the Star Lantern wakes. The point of it is the second visit.
@@ -209,6 +210,8 @@ func _ready() -> void:
 		_add_perch_dress()
 	if id == "peaks":
 		_add_peaks_dress()
+	if id == "words":
+		_add_words_dress()
 	if id == "grove":
 		_add_grove_edges()
 	_add_landmark()
@@ -1124,6 +1127,11 @@ func set_perch_dress_visible(on: bool) -> void:
 		perch_dress.visible = on
 
 
+func set_words_dress_visible(on: bool) -> void:
+	if is_instance_valid(words_dress):
+		words_dress.visible = on
+
+
 func _add_ledge() -> void:
 	var at := Vector3(4.2, 0.0, 24.0)
 	var ground := _ground_at(at.x, at.z)
@@ -1781,6 +1789,227 @@ func _add_peaks_dress() -> void:
 		_dress_multimesh("PeaksDressPosts", post_mesh, posts, stone, [], true, peaks_dress)
 	print("PEAKS_DRESS clumps=%d snow=%d shards=%d boulders=%d kerb=%d blooms=%d posts=%d" % [
 		clumps.size(), snow.size(), shards.size(), boulders.size(), kerb.size(), blooms.size(), posts.size(),
+	])
+
+
+## The Words glade read darkest and flattest of the five zones on the look probe
+## (0.118 structure, 70 colours against the Falls' 0.130/107): at dusk the whole
+## field is one dark olive with a low-contrast path through it, and the near band
+## measures the same as the middle. What it needs is not more light but bigger
+## light-and-dark shapes in the zone's own colours: straw, coral, sand and gold.
+##
+## Six batched draws, no collider, nothing on the path, the trail lines, a grab
+## stand, a pad trigger or the wind. The cleared spots are read from the island's
+## own data, the way the Peaks dress does.
+func _add_words_dress() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1671
+	words_dress = Node3D.new()
+	words_dress.name = "WordsDress"
+	add_child(words_dress)
+	var keep: Array = []
+	for spec: Dictionary in definition.stations + definition.puzzles:
+		var at := AdventureContent.vec(spec.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 3.2])
+	for friend: Dictionary in definition.get("friends", []):
+		var at := AdventureContent.vec(friend.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 3.0])
+	for portal: Dictionary in definition.get("portals", []):
+		var at := AdventureContent.vec(portal.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 3.4])
+	var free_spot := func(x: float, z: float) -> bool:
+		for spot: Array in keep:
+			if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
+				return false
+		# The worn way in: a child walks it at dusk and reads the boards from it.
+		if absf(x) < 3.0 and z > 8.0 and z < 35.0:
+			return false
+		return true
+	var grass_a := AdventureContent.color(int(definition.palette.get("grassA", 0x9BAE6A)))
+	var grass_c := AdventureContent.color(int(definition.palette.get("grassC", 0xC9C78C)))
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE9C08A)))
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0xA9744F)))
+	var leaf := AdventureContent.color(int(definition.palette.get("leaf", 0xFF9A76)))
+	var leaf_alt := AdventureContent.color(int(definition.palette.get("leafAlt", 0xFFC48F)))
+	var gold := AdventureContent.color(int(definition.palette.get("crystal", 0xFFE08A)))
+	var stone := Scenery.material(trunk.lerp(edge, 0.30), 0.40)
+	# 1. Straw clumps. At dusk the ground is one value; pale straw tussocks are the
+	#    cheapest thing that breaks it, and they belong to the zone's own grass.
+	var clump_material := StandardMaterial3D.new()
+	clump_material.albedo_color = Color.WHITE
+	clump_material.vertex_color_use_as_albedo = true
+	clump_material.roughness = 1.0
+	var clumps: Array[Transform3D] = []
+	var clump_colors: Array[Color] = []
+	for drift: Array in [
+		[-5.6, 28.6, 2.4, 52], [5.8, 29.2, 2.4, 52], [-9.0, 26.0, 2.2, 44],
+		[9.4, 25.6, 2.2, 44], [-6.4, 33.4, 2.6, 48], [6.8, 33.8, 2.6, 48],
+		[-12.0, 30.0, 2.6, 44], [12.4, 31.0, 2.4, 40], [-14.0, 18.0, 3.0, 48],
+		[15.0, 16.0, 3.0, 44], [-8.0, 12.0, 2.8, 44], [8.0, 10.0, 2.8, 40],
+	]:
+		var centre := Vector2(float(drift[0]), float(drift[1]))
+		var radius: float = float(drift[2])
+		for i in int(drift[3]):
+			var x: float = centre.x + rng.randf_range(-radius, radius)
+			var z: float = centre.y + rng.randf_range(-radius, radius)
+			if not free_spot.call(x, z):
+				continue
+			# Bigger than the Falls' clumps: at dusk a 1.5 m tuft is a smudge, and
+			# the measure samples 32x18 cells across the whole frame.
+			var size := rng.randf_range(1.9, 2.9)
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size * 1.15, size * rng.randf_range(0.95, 1.25), size * 1.15))
+			clumps.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.005, z)))
+			clump_colors.append(grass_c.lerp(Color("#ffffff"), rng.randf_range(0.34, 0.60)).lerp(edge, rng.randf_range(0.0, 0.18)))
+	if not clumps.is_empty():
+		_dress_multimesh("WordsDressGrass", Scenery.grass_clump_mesh(rng), clumps, clump_material, clump_colors, false, words_dress)
+	# 2. Coral bushes: the zone's leaf colour as one solid blob each, so the middle
+	#    band gets a warm shape instead of another shade of green.
+	var bushes: Array[Transform3D] = []
+	var bush_colors: Array[Color] = []
+	for bush: Array in [
+		[-6.2, 30.2, 1.05], [6.4, 31.0, 0.95], [-9.6, 23.4, 1.15], [10.2, 23.0, 1.0],
+		[-5.0, 35.0, 0.9], [5.4, 35.4, 0.95], [-13.6, 27.4, 1.2], [13.8, 27.8, 1.1],
+		[-16.0, 34.0, 1.3], [16.4, 33.0, 1.2], [-10.0, 9.0, 1.25], [10.4, 7.0, 1.2],
+	]:
+		var bx: float = float(bush[0])
+		var bz: float = float(bush[1])
+		if not free_spot.call(bx, bz):
+			continue
+		var size: float = float(bush[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.62, 0.80), size))
+		bushes.append(Transform3D(basis, Vector3(bx, _dress_ground(bx, bz) + size * 0.30, bz)))
+		# Every third bush is the zone's own light sage: coral and sage together
+		# give the middle band two hues instead of a warm wash, at no extra draw.
+		bush_colors.append(grass_a if bushes.size() % 3 == 0 else leaf.lerp(leaf_alt, rng.randf_range(0.0, 1.0)))
+	if not bushes.is_empty():
+		var bush_mesh := SphereMesh.new()
+		bush_mesh.radius = 0.5
+		bush_mesh.height = 1.0
+		bush_mesh.radial_segments = 7
+		bush_mesh.rings = 4
+		var bush_material := StandardMaterial3D.new()
+		bush_material.albedo_color = Color.WHITE
+		bush_material.vertex_color_use_as_albedo = true
+		bush_material.roughness = 0.85
+		_dress_multimesh("WordsDressBushes", bush_mesh, bushes, bush_material, bush_colors, false, words_dress)
+	# 3. The kerb: warm sand stones on both sides of the worn way, so the path has
+	#    an edge a child can follow at dusk.
+	var kerb: Array[Transform3D] = []
+	for side: float in [-1.0, 1.0]:
+		var kerb_z := 24.6
+		while kerb_z < 34.0:
+			var kerb_x: float = side * 3.35 + rng.randf_range(-0.12, 0.12)
+			if free_spot.call(kerb_x, kerb_z):
+				var size := rng.randf_range(0.30, 0.40)
+				var basis := Basis(Vector3.UP, rng.randf_range(-0.30, 0.30)).scaled(Vector3(size, size * rng.randf_range(0.8, 1.1), size * 0.9))
+				kerb.append(Transform3D(basis, Vector3(kerb_x, _dress_ground(kerb_x, kerb_z) + 0.04, kerb_z)))
+			kerb_z += rng.randf_range(0.58, 0.72)
+	if not kerb.is_empty():
+		var kerb_mesh := BoxMesh.new()
+		kerb_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("WordsDressKerb", kerb_mesh, kerb, Scenery.material(edge.lerp(Color("#ffffff"), 0.40), 0.30), [], true, words_dress)
+	# 4. Boulders in the trunk-brown stone: dark against the straw, so the field has
+	#    a third value and not only light and mid.
+	var boulders: Array[Transform3D] = []
+	for rock: Array in [
+		[-7.6, 28.0, 0.85], [7.8, 28.4, 0.80], [-10.8, 31.6, 1.0], [11.2, 30.6, 0.95],
+		[-8.4, 36.0, 1.1], [8.6, 36.2, 1.0], [-15.0, 24.0, 1.25], [15.4, 23.6, 1.2],
+		[-18.0, 31.0, 1.4], [18.2, 29.0, 1.3], [-12.0, 13.0, 1.2], [12.6, 11.0, 1.15],
+	]:
+		var cx: float = float(rock[0])
+		var cz: float = float(rock[1])
+		if not free_spot.call(cx, cz):
+			continue
+		var size: float = float(rock[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.8, 1.0), size))
+		boulders.append(Transform3D(basis, Vector3(cx, _dress_ground(cx, cz) - 0.10, cz)))
+	if not boulders.is_empty():
+		_dress_multimesh("WordsDressBoulders", Scenery.boulder_mesh(rng), boulders, stone, [], false, words_dress)
+	# 5. Blooms in the zone's gold and peach: small warm points in the dark field.
+	var blooms: Array[Transform3D] = []
+	var bloom_colors: Array[Color] = []
+	for bloom: Array in [
+		[-4.6, 30.4, 1.2, 10, gold], [4.8, 30.8, 1.2, 10, leaf_alt],
+		[-9.4, 28.0, 1.3, 9, gold], [9.6, 27.6, 1.3, 9, leaf_alt],
+		[-6.8, 35.0, 1.2, 8, leaf_alt], [7.0, 35.4, 1.2, 8, gold],
+	]:
+		var centre := Vector2(float(bloom[0]), float(bloom[1]))
+		var radius: float = float(bloom[2])
+		var tint: Color = bloom[4]
+		for i in int(bloom[3]):
+			var x: float = centre.x + rng.randf_range(-radius, radius)
+			var z: float = centre.y + rng.randf_range(-radius, radius)
+			if not free_spot.call(x, z):
+				continue
+			var size := rng.randf_range(2.1, 2.9)
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size, size))
+			blooms.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.01, z)))
+			bloom_colors.append(tint.lerp(Color("#ffffff"), rng.randf_range(0.12, 0.36)))
+	# One drift of pale lilac: the glade's dusk sky is rose and warm, so a cool
+	# bloom is the one hue the field does not already carry.
+	for i in 12:
+		var lx := -7.6 + rng.randf_range(-1.4, 1.4)
+		var lz := 23.4 + rng.randf_range(-1.4, 1.4)
+		if not free_spot.call(lx, lz):
+			continue
+		var size := rng.randf_range(2.0, 2.7)
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size, size))
+		blooms.append(Transform3D(basis, Vector3(lx, _dress_ground(lx, lz) + 0.01, lz)))
+		bloom_colors.append(Color("#b9a8ff").lerp(Color("#ffffff"), rng.randf_range(0.10, 0.30)))
+	if not blooms.is_empty():
+		_dress_multimesh("WordsDressBlooms", Scenery.flower_clump_mesh(), blooms, clump_material, bloom_colors, false, words_dress)
+	# 6. Page stones: five tall sand slabs standing off the path. The glade is a
+	#    place about words, so the tall stones read as its own furniture.
+	var posts: Array[Transform3D] = []
+	for post: Array in [
+		[-11.6, 34.0, 2.3], [11.8, 34.6, 2.1], [-16.4, 20.0, 2.6],
+		[-20.0, 28.0, 2.8], [20.0, 22.0, 2.5],
+	]:
+		var px: float = float(post[0])
+		var pz: float = float(post[1])
+		if not free_spot.call(px, pz):
+			continue
+		var tall: float = float(post[2])
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.35, 0.35)).scaled(Vector3(rng.randf_range(0.55, 0.75), tall, rng.randf_range(0.40, 0.55)))
+		posts.append(Transform3D(basis, Vector3(px, _dress_ground(px, pz) + tall * 0.46, pz)))
+	if not posts.is_empty():
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("WordsDressPosts", post_mesh, posts, Scenery.material(edge.lerp(gold, 0.18), 0.35), [], true, words_dress)
+	# 7. Story lanterns: six short posts with a warm orb, standing off the path at
+	#    the two edges of the glade. At dusk a lit orb is the only thing in the
+	#    frame as bright as the sky, and the zone already carries small lights, so
+	#    this reads as the glade being lit for company, not as a new mechanic.
+	var lantern_grounds: Array[Vector3] = []
+	for spot: Array in [[-4.4, 33.0], [4.6, 33.4], [-5.2, 26.6], [5.4, 26.2], [-8.4, 22.0], [8.8, 21.6]]:
+		var lx: float = float(spot[0])
+		var lz: float = float(spot[1])
+		if not free_spot.call(lx, lz):
+			continue
+		lantern_grounds.append(Vector3(lx, _dress_ground(lx, lz), lz))
+	var lantern_posts: Array[Transform3D] = []
+	var lantern_orbs: Array[Transform3D] = []
+	for at: Vector3 in lantern_grounds:
+		var tall := rng.randf_range(1.35, 1.55)
+		lantern_posts.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(0.17, tall, 0.17)), at + Vector3(0, tall * 0.5, 0)))
+		lantern_orbs.append(Transform3D(Basis().scaled(Vector3.ONE * rng.randf_range(0.9, 1.05)), at + Vector3(0, tall + 0.30, 0)))
+	if not lantern_posts.is_empty():
+		var post_box := BoxMesh.new()
+		post_box.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("WordsDressLanternPosts", post_box, lantern_posts, Scenery.material(trunk, 0.45), [], true, words_dress)
+		var orb := SphereMesh.new()
+		orb.radius = 0.38
+		orb.height = 0.76
+		orb.radial_segments = 10
+		orb.rings = 6
+		var glow := StandardMaterial3D.new()
+		glow.albedo_color = gold.lerp(Color("#ffffff"), 0.35)
+		glow.emission_enabled = true
+		glow.emission = gold
+		glow.emission_energy_multiplier = 1.4
+		_dress_multimesh("WordsDressLanternOrbs", orb, lantern_orbs, glow, [], false, words_dress)
+	print("WORDS_DRESS clumps=%d bushes=%d kerb=%d boulders=%d blooms=%d posts=%d lanterns=%d" % [
+		clumps.size(), bushes.size(), kerb.size(), boulders.size(), blooms.size(), posts.size(), lantern_orbs.size(),
 	])
 
 
