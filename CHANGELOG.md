@@ -13,6 +13,7 @@ Release notes for every build are generated from this file by
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
 ## Unreleased
+- **Two new ways to move, in the Falls.** A springy leaf pad throws you about 5 m up — higher than any jump — with a squash-and-pop, a boing and a ring of leaf bits; three of them stand by the stone shelf, and the two beside it put you on top without the climb. A column of swirling air and rising leaves lifts your glide, so you climb instead of sinking, up to a stone perch you cannot reach any other way. Run speed, jump height and the glide are unchanged.
 
 - **You can see the explorer now.** The game starts behind a chase camera that shows the whole child — cape, arms and hair — and the body runs, jumps, glides, catches the Falls ledge and pulls up. Press **V**, the pad's **RB**, the Comfort screen's **View** button or the touch **◉** to switch between the wide view and the old first-person eye; first person keeps the Starbolt in hand. Jump, glide and ledge numbers did not change.
 - **The Meadow's path now answers you.** Dim gold embers float over the worn stones; run over one and it wakes with a rising note, and lighting the whole line makes the beacon flare and send a ring up its post. The line dims by itself after ten seconds, so you can run it again. The path also bends around the pond now instead of running into the water. Chapter 1 and chapter 2 are unchanged.

@@ -1,5 +1,17 @@
 # Starlight Hollow — agent handoff
 
+Updated: 11 December 2026 (162). The newest work is **two new ways to move**,
+both in Tallybrook Falls. Three **leaf pads** launch at 12.6 m/s: 4.94 m of rise,
+1.65 s of flight, a squash-and-pop, a boing, leaf bits and a camera dip of
+-0.176 m; the two beside the stone shelf put the child on its 3.19 m top without
+the pull-up. One **wind column** lifts a glide at 1.8 m/s (1.02 m/s measured),
+climbs 6.49 m, stops at its cap and lets go at -0.83 m/s, ending on a stone perch
+6.38 m over the floor. No movement constant changed. Probes `qa_bounce_pad` 31/0
+and `qa_wind_lift` 25/0, both in the suite; cost 0.12 ms a frame. Stills
+`docs/qa/162-move-toys/`, detail `docs/qa/162-move-toys.md`. **Open: the full
+suite did not finish in this piece**, and nobody has played the toys with a pad,
+a touch screen or a child. The 11.40 build and the ally zip are untouched.
+
 Updated: 11 December 2026 (161). The newest work is **one loudness for every
 spoken line**. All 833 Oggs were measured and given one fixed gain to -16 LUFS
 (±1 dB band): 831 land in it, median -16.47, highest true peak -1.75 dBTP, nothing
