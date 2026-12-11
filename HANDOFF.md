@@ -1,6 +1,25 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (162). The newest work is **two new ways to move**,
+Updated: 11 December 2026 (163). The newest work is **one placement**: the shelf
+pad moved off the trail walk. `pad-shelf-south` stood at (4.2, 26.35), 0.95 m
+from the stone shelf's grab stand and inside its 1.02 m trigger, so a child who
+walked the worn way in was thrown onto the 3.19 m top and never reached the
+pull-up. It now stands **east of the shelf at (7.0, 24.0)**: 2.80 m from the
+trail walk line, 3.13 m from the grab stand, 1.78 m from the east face with its
+leaf bed 0.62 m short of the stone. The shortcut holds — the pad fires 1.02 m
+out, she crosses the east face ~1.4 m above the top, and one step lands her at
+3.21 m, 0.42 m from the top's centre, 40 frames, no pull-up; peak 5.21 m. The
+step is the verb: letting go alone drops her on the grass beside the rock. One
+line of product code; no movement constant, shelf height, wind value or other
+art. `qa_bounce_pad` 31/0 (same numbers three times), `ledge_grip` 15/0 (was 3),
+`third_person` 44/0 (was 6), `qa_wind_lift` 25/0, `qa_touch_arc` 16/0; full
+suite run 1 **62 entries, 62 ok, 0 fail, SUITE PASSED, exit 0**, run 2 in
+`godot/build/qa/163-suite2`. New still `docs/qa/162-move-toys/162-04-pad-and-shelf.png`
+from the child's own camera. Detail `docs/iterations/163-shelf-pad-move.md`. One
+audit pass; open: only the let-go-and-step pattern is measured, and **nobody has
+played it with a child, a pad or a touch screen.**
+
+Updated: 11 December 2026 (162). The previous work is **two new ways to move**,
 both in Tallybrook Falls. Three **leaf pads** launch at 12.6 m/s: 4.94 m of rise,
 1.65 s of flight, a squash-and-pop, a boing, leaf bits and a camera dip of
 -0.176 m; the two beside the stone shelf put the child on its 3.19 m top without
