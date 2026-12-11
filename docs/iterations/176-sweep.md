@@ -24,12 +24,18 @@ the frame the child first sees it. That is the piece's allowed option ("warm onl
 what the camera can see at the start"), but it is a real risk and no probe
 measured the first-sight cost.
 
-## Why the suite runs from 175 were dead
+## What the 175 suite runs actually did
 
-The two runs were started with `powershell -File` and the machine's execution
-policy refuses scripts; both logs read `scripts is disabled on this system`. They
-never ran a single entry. The runner needs `-ExecutionPolicy Bypass`, as the
-project's own instructions show.
+The two runs were not dead: each wrote **all 64 entries**, **3,012 PASS lines**
+and no `ERROR: FAIL` line. Each was red on one script, `opening_smoke`, with
+`4 failure(s)`, because that test still asserted the cold open that 175 replaced.
+The PowerShell summary line died with the killed turn, so the verdict is read
+from the logs. Piece 176 updated the four assertions to the new opening; the same
+test now reports `Opening smoke: 0 failure(s)`.
+
+A later pair of attempts in 176 did hit `scripts is disabled on this system`
+because they were launched with `-File` and no `-ExecutionPolicy Bypass`; those
+produced no logs.
 
 ## Build
 
