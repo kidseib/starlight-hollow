@@ -1,6 +1,30 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (164). The newest work is **a build a child can hold**:
+Updated: 11 December 2026 (165). The newest work is **the Falls middle gets a
+shape**. The zone read as one flat green sheet from the 4 m chase camera, so
+`godot/world/adventure/island_runtime.gd` now builds `_add_falls_dress()`: **seven
+MultiMeshes, 495 pieces, 7 draw calls and no collider** — grass clumps in ten
+drifts, leafy clumps, boulders, a kerb of set stones on the worn way and the bank
+foot, cream/gold blooms, and a marked flag ring with standing stones at the wind
+column's foot. `qa_look_play` on the same stand: falls structure **0.126 ->
+0.129** and colours **86 -> 94**; the ranking after is `peaks=0.112/73
+words=0.122/66 falls=0.129/94 grove=0.135/98 cove=0.139/81`, so **the Falls is
+still third of five and peaks is now the weakest** — the measure did not move
+far and was not changed to make it. Cost in the Falls on the chase camera:
+**16.91 ms / 59.1 fps at 1920x1050** (+0.24 ms with the dress hidden as the
+control) and **15.05 ms / 66.4 fps at 1280x720** (+0.07 ms); the 45 fps floor is
+22.22 ms. Probes `qa_165_falls_look` **6/0**, `qa_165_falls_cost` **3/0** at each
+resolution, `qa_look_play` **7/0**; full suite **62 entries, 62 ok, 0 fail,
+2,908 PASS lines, 0 FAIL, SUITE PASSED, exit 0** (`godot/build/qa/165-suite2/`).
+Five stills, 1920x1080 from the chase camera, `docs/qa/165-falls-look/`. Detail
+`docs/qa/165-falls-look.md` and `docs/iterations/165-falls-look.md`. No new build
+and no export. **Open: no child has looked at it; the measure barely moved; one
+desktop machine, not weak hardware, no frame pacing.** This tree also arrived
+with uncommitted pad work in `explorer.gd`, `bounce_pad.gd`, `qa_bounce_pad.gd`
+and `island_runtime.gd` that is not part of 165; it was stashed while this piece
+was committed and put back afterwards.
+
+Updated: 11 December 2026 (164). The previous work is **a build a child can hold**:
 the two new ways to move and the moved shelf pad are in a Windows build for the
 first time. `godot/build/windows-11.41-toys/` holds the same **eight flat files**
 as 11.40; the EXE is **207,655,024 B**, SHA-256 `2a4a94f4…f96b8`, and the ally zip

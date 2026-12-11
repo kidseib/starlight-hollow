@@ -1343,8 +1343,8 @@ func _add_falls_middle() -> void:
 ##
 ## Shape at 4 m, not fine detail: every clump is 0.25-0.8 m tall, every stone
 ## 0.3-1.0 m across, and the blooms are 0.26-0.38 m wide, so they hold a
-## silhouette from the chase camera. Six MultiMeshes, one draw call each, and no
-## collider at all: nothing here can stop the walk in to the shelf. Stones take
+## silhouette from the chase camera. Seven MultiMeshes, one draw call each, and
+## no collider at all: nothing here can stop the walk in to the shelf. Stones take
 ## the zone's own `edge` and `trunk` entries, blooms the Meadow's cream and gold,
 ## and the grass keeps the Meadow's tint, so the light and the palette of the
 ## island are unchanged.
