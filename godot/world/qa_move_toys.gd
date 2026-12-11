@@ -174,16 +174,16 @@ func _run() -> void:
 	var ride_start: float = ex.global_position.y
 	await _seconds(1.0)
 	var after_one: float = ex.global_position.y
-	await _seconds(2.2)
+	var held_one: bool = ex.in_wind
+	await _seconds(0.6)
 	var ride_y: float = ex.global_position.y
-	var in_wind: bool = ex.in_wind
-	print("TOYS_WIND_EXPORT column=%s base=%.2f cap=%.2f start=%.2f one_s=%.2f ride=%.2f climb=%.2f rate=%.2f caught=%d releases=%d lift=%.2f" % [
+	var held: bool = ex.in_wind
+	print("TOYS_WIND_EXPORT column=%s base=%.2f cap=%.2f start=%.2f one_s=%.2f ride=%.2f climb=%.2f caught=%d lift=%.2f" % [
 		str(column.position), base_y, float(column.cap_y), ride_start, after_one, ride_y,
-		ride_y - ride_start, (ride_y - ride_start) / 3.2, ex.wind_catches, ex.wind_releases,
-		float(column.LIFT_SPEED),
+		ride_y - ride_start, ex.wind_catches, float(column.LIFT_SPEED),
 	])
-	_check(ride_y - ride_start > 2.0, "the shipped wind lifts her (%.2f m in 3.2 s)" % (ride_y - ride_start))
-	_check(in_wind, "the shipped wind holds her at the still")
+	_check(held_one and held, "the shipped wind holds her inside the column")
+	_check(ride_y - ride_start > 2.0, "the shipped wind lifts her (%.2f m in 1.6 s)" % (ride_y - ride_start))
 	var cam := Camera3D.new()
 	cam.fov = 70.0
 	cam.far = 310.0
@@ -195,6 +195,13 @@ func _run() -> void:
 	await _still("164-02-wind-ride-exported")
 	cam.queue_free()
 	ex.camera.make_current()
+	# Above its cap the wind lets go by design, so the cap is what keeps her in
+	# the world: sample the whole rest of the hold and never go above it.
+	var peak_y: float = ride_y
+	for i in 90:
+		await get_tree().physics_frame
+		peak_y = maxf(peak_y, ex.global_position.y)
+	_check(peak_y <= float(column.cap_y) + 0.10, "the shipped wind stops at its cap (peak %.2f, cap %.2f)" % [peak_y, float(column.cap_y)])
 	Input.action_release("jump")
 	await _frames(4)
 	_check(ex.wind_releases >= 1, "the shipped wind lets go cleanly (%d releases)" % ex.wind_releases)
