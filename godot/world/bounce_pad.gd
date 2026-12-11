@@ -11,9 +11,16 @@ extends Node3D
 ## floor, and the pad stands itself down after a launch until she has stepped
 ## off it, so one bounce can never turn into a loop she cannot leave.
 
-## 12.6 m/s of upward speed peaks about 5 m up under the game's own gravity and
-## its softer apex window. A jump is 7.4 m/s and peaks 2.88 m.
-const LAUNCH_SPEED := 12.6
+## 11.2 m/s of upward speed peaks about 3.9 m up under the game's own gravity
+## and its softer apex window. A jump is 7.4 m/s and peaks 2.88 m, so the pad
+## still throws her a clear metre above any jump, and the flatter arc is what
+## lets a shelf pad put her down ON the 3.19 m top instead of sailing over it
+## (165).
+const LAUNCH_SPEED := 11.2
+## The body's own gravity, used only to solve a shelf pad's horizontal half so
+## the arc lands on the point it aims at. The gravity a child feels stays in the
+## explorer; this shapes the pad's own throw and nothing else.
+const SOLVE_GRAVITY := 16.07
 const RADIUS := 1.15
 const TRIGGER_RADIUS := 1.02
 
@@ -31,12 +38,17 @@ var spring_v := 0.0
 var time := 0.0
 ## False from a launch until the child has left the pad's footprint.
 var armed := true
+## The point a shelf pad's arc is solved to land on, or INF for a straight-up
+## bounce. `push_from` turns it into the horizontal speed for a given launch
+## point, so the pad is the shortcut and the child's steering is not.
+var aim := Vector3.INF
 
 
-func build(at: Vector3, floor_y: float, pad_name := "bounce-pad") -> void:
+func build(at: Vector3, floor_y: float, pad_name := "bounce-pad", aim_at := Vector3.INF) -> void:
 	id = pad_name
 	position = Vector3(at.x, floor_y, at.z)
 	ground = floor_y
+	aim = aim_at
 	var leaf := Scenery.material(Color("#8fc46a"), 0.05)
 	var leaf_dark := Scenery.material(Color("#5f8f45"), 0.0)
 	var pale := Scenery.material(Color("#cfe89a"), 0.10)
@@ -103,6 +115,34 @@ func _build_bits(pale: Material) -> void:
 	bits.visible = false
 	bits.emitting = false
 	bits.finished.connect(func() -> void: bits.visible = false)
+
+
+## How long the pad's arc is in the air when it comes down on `aim`: up to the
+## top of the throw, then down to the height it aims at. This depends only on
+## the pad's own upward speed, so it is the same from any launch point.
+func _flight_time() -> float:
+	var apex := LAUNCH_SPEED * LAUNCH_SPEED / (2.0 * SOLVE_GRAVITY)
+	var drop := apex - (aim.y - position.y)
+	if drop <= 0.05:
+		return 0.0
+	return LAUNCH_SPEED / SOLVE_GRAVITY + sqrt(2.0 * drop / SOLVE_GRAVITY)
+
+
+## The horizontal half of a shelf pad's throw, solved from wherever the pad
+## caught her feet. The flight time is fixed, so the speed is the distance that
+## has to be covered in it: she can be caught a metre off the pad's centre and
+## still come down on the aim, which is what makes the shortcut self-solving.
+## A pad with no aim keeps a straight-up bounce and comes back to its leaves.
+func push_from(feet: Vector3) -> Vector3:
+	if aim == Vector3.INF:
+		return Vector3.ZERO
+	var flight := _flight_time()
+	if flight <= 0.01:
+		return Vector3.ZERO
+	var step := Vector3(aim.x - feet.x, 0.0, aim.z - feet.z) / flight
+	if OS.get_environment("STARLIGHT_QA_BOUNCE_LOG") == "1":
+		print("BOUNCE_PAD solve id=%s aim=%s feet=%s flight=%.3f push=%.2f" % [id, str(aim.round()), str(feet.round()), flight, step.length()])
+	return step
 
 
 ## True while the child stands on a pad that is ready. Called from Explorer's
