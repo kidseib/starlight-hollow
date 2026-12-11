@@ -376,6 +376,15 @@ func _ready() -> void:
 		var campaign = preload("res://world/qa_full_campaign.gd").new()
 		campaign.name = "QaFullCampaign"
 		add_child(campaign)
+	if "--qa-move-toys" in launched_args:
+		# The exported-build proof for the two new ways to move (164): travels to
+		# the Falls in the shipped pack, prints the live input map the binary
+		# binds, measures one pad launch and one wind climb, and saves a still of
+		# each from the exported run.
+		var move_toys = preload("res://world/qa_move_toys.gd").new()
+		move_toys.name = "QaMoveToys"
+		move_toys.game = self
+		add_child(move_toys)
 	_apply_qa_hide()
 
 
