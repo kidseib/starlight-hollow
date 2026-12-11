@@ -23,6 +23,8 @@ const STANDS := [
 	["A-arrival", -1.0, -1.0, 0.0, 0.0, 0.0],
 	["B-play", 2.4, 28.8, 2.2, 1.0, 24.6],
 	["C-middle", 1.0, 20.6, -0.4, 2.0, 13.6],
+	["D-ledge", 1.4, 28.6, 4.2, 2.2, 24.0],
+	["E-shelf", 1.0, 26.4, 4.2, 3.6, 24.0],
 ]
 
 
@@ -77,7 +79,8 @@ func _scenario() -> void:
 	var rows := []
 	for stand: Array in STANDS:
 		var at := Vector2(float(stand[1]), float(stand[2]))
-		if at.x >= 0.0:
+		# -1, -1 is the arrival sentinel: she is left exactly where she landed.
+		if not (absf(at.x + 1.0) < 0.001 and absf(at.y + 1.0) < 0.001):
 			ex.global_position = Vector3(at.x, Island._ground_at(at.x, at.y) + 0.10, at.y)
 			ex.velocity = Vector3.ZERO
 		await _frames(8)

@@ -23,17 +23,19 @@ var face := Vector3(0, 0, 1)
 var stand := Vector3.ZERO
 
 
-func setup(at: Vector3, ground: float, height: float) -> void:
+## `rock` lets a zone pass its own stone (dark, stone, pale, moss, warm), so the
+## shelf belongs to the band it stands in. Empty keeps the grey defaults.
+func setup(at: Vector3, ground: float, height: float, rock: Array = []) -> void:
 	position = Vector3(at.x, ground, at.z)
 	top = ground + height
 	stand = Vector3(at.x, top + 0.6, at.z)
 	face = Vector3(0, 0, 1)
 	# Four stone tints so the stack reads as rock, not a painted box.
-	var dark := Scenery.material(Color("#5f5849"), 0.06)
-	var stone := Scenery.material(Color("#8d8574"), 0.08)
-	var pale := Scenery.material(Color("#b4a88e"), 0.08)
-	var moss := Scenery.material(Color("#6f8f52"), 0.12)
-	var warm := Scenery.material(Color("#e8cf95"), 0.22)
+	var dark := Scenery.material(Color("#5f5849") if rock.is_empty() else rock[0], 0.06)
+	var stone := Scenery.material(Color("#8d8574") if rock.is_empty() else rock[1], 0.08)
+	var pale := Scenery.material(Color("#b4a88e") if rock.is_empty() else rock[2], 0.08)
+	var moss := Scenery.material(Color("#6f8f52") if rock.is_empty() else rock[3], 0.12)
+	var warm := Scenery.material(Color("#e8cf95") if rock.is_empty() else rock[4], 0.22)
 	# The collision block never changes: 2.05 x height x 1.85, top = ground +
 	# height. Every piece below sits outside it and carries no collision.
 	var block := Scenery.box(self, Vector3(1.9, height, 1.7), Vector3(0, height * 0.5, 0.0), stone)
@@ -73,6 +75,36 @@ func setup(at: Vector3, ground: float, height: float) -> void:
 	# Moss tufts at the lip ends, so the warm line has two anchors.
 	Scenery.orb(self, 0.11, Vector3(-1.0, height - 0.16, 0.96), moss)
 	Scenery.orb(self, 0.08, Vector3(0.98, height - 0.18, 0.95), moss)
+	# A broken rock band around the shelf. From the worn way the 1.9 x 2.9 m face
+	# read as one flat grey slab; eight broken stones at its sides and back, one
+	# hip stone on the top rear edge and two fallen at the foot give it an
+	# irregular outline and a warm stone value against the green. Every piece is
+	# outside the 2.05 x 1.85 m collision box and carries no body of its own, so
+	# the top, the lip line and the reach onto it are exactly as they were.
+	var rock_ring := [
+		[-1.34, 0.34, 0.36, 0.62, 0.52], [-1.30, 1.10, 0.30, 0.46, 0.44],
+		[1.33, 0.26, 0.40, 0.58, 0.50], [1.31, 0.98, 0.28, 0.42, 0.40],
+		[-1.36, 1.80, 0.22, 0.34, 0.32], [1.35, 1.74, 0.20, 0.32, 0.30],
+		[-0.60, -1.24, 0.16, 0.54, 0.48], [0.62, -1.26, 0.14, 0.48, 0.42],
+		[-0.72, -0.72, height - 0.26, 0.40, 0.34], [0.68, -0.74, height - 0.22, 0.36, 0.30],
+	]
+	var rock_rng := RandomNumberGenerator.new()
+	rock_rng.seed = 0x1841
+	var band := MultiMesh.new()
+	band.transform_format = MultiMesh.TRANSFORM_3D
+	band.mesh = Scenery.boulder_mesh(rock_rng)
+	band.instance_count = rock_ring.size()
+	for i in rock_ring.size():
+		var p: Array = rock_ring[i]
+		var s: float = float(p[3])
+		var basis := Basis(Vector3.UP, rock_rng.randf() * TAU)
+		basis = basis.scaled(Vector3(s, s * float(p[4]), s))
+		band.set_instance_transform(i, Transform3D(basis, Vector3(float(p[0]), float(p[1]), float(p[2]))))
+	var band_node := MultiMeshInstance3D.new()
+	band_node.name = "LedgeRockBand"
+	band_node.multimesh = band
+	band_node.material_override = stone
+	add_child(band_node)
 	var body := StaticBody3D.new()
 	body.name = "LedgeBody"
 	var shape := CollisionShape3D.new()

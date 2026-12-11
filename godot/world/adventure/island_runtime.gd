@@ -1188,7 +1188,19 @@ func _add_ledge() -> void:
 	ledge = load("res://world/ledge_shelf.gd").new()
 	ledge.name = "LedgeShelf"
 	add_child(ledge)
-	ledge.setup(at, ground, 2.9)
+	# The shelf takes the Falls' own band stone (185), not the generic grey: warm
+	# sand-brown rock with a pale lip and the zone's moss. Nothing about the
+	# body changes, so the pull-up, the lip line and the walk on top stay as 163
+	# and 169 measured them.
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE4CF98)))
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0x7D6A58)))
+	ledge.setup(at, ground, 2.9, [
+		edge.lerp(trunk, 0.78).darkened(0.12),
+		edge.lerp(trunk, 0.42),
+		edge.lerp(trunk, 0.10).lightened(0.12),
+		AdventureContent.color(int(definition.palette.get("grassA", 0x7FA96E))).darkened(0.30),
+		edge.lightened(0.10),
+	])
 
 
 ## The Falls ledge beat, built beside the worn stones so the child walks into it.
@@ -2150,6 +2162,28 @@ func _add_words_dress() -> void:
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size, size))
 		blooms.append(Transform3D(basis, Vector3(lx, _dress_ground(lx, lz) + 0.01, lz)))
 		bloom_colors.append(Color("#b9a8ff").lerp(Color("#ffffff"), rng.randf_range(0.10, 0.30)))
+	# 185, lever 1: the cool quarter. The glade's hues were olive, straw, coral,
+	# sand and gold — all inside one warm sixth of the wheel — and the arrival
+	# frame held 73 distinct 4-bit colours where the Falls holds 111. Three
+	# drifts (mint #8fd9c8, sky #8fb8e8, violet #b49ae0) put the missing cool
+	# third into the bloom batch: same one draw, no new collider, no new light.
+	for cool: Array in [
+		[-9.2, 31.4, 1.5, 10, Color("#8fd9c8")],
+		[8.6, 32.2, 1.5, 10, Color("#8fb8e8")],
+		[-5.0, 23.0, 1.4, 10, Color("#b49ae0")],
+	]:
+		var cool_centre := Vector2(float(cool[0]), float(cool[1]))
+		var cool_radius: float = float(cool[2])
+		var cool_tint: Color = cool[4]
+		for i in int(cool[3]):
+			var cx: float = cool_centre.x + rng.randf_range(-cool_radius, cool_radius)
+			var cz: float = cool_centre.y + rng.randf_range(-cool_radius, cool_radius)
+			if not free_spot.call(cx, cz):
+				continue
+			var cool_size := rng.randf_range(2.0, 2.7)
+			var cool_basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(cool_size, cool_size, cool_size))
+			blooms.append(Transform3D(cool_basis, Vector3(cx, _dress_ground(cx, cz) + 0.01, cz)))
+			bloom_colors.append(cool_tint.lerp(Color("#ffffff"), rng.randf_range(0.08, 0.26)))
 	if not blooms.is_empty():
 		_dress_multimesh("WordsDressBlooms", Scenery.flower_clump_mesh(), blooms, clump_material, bloom_colors, false, words_dress)
 	# 6. Page stones: five tall sand slabs standing off the path. The glade is a
@@ -2202,8 +2236,36 @@ func _add_words_dress() -> void:
 		glow.emission = gold
 		glow.emission_energy_multiplier = 1.4
 		_dress_multimesh("WordsDressLanternOrbs", orb, lantern_orbs, glow, [], false, words_dress)
-	print("WORDS_DRESS clumps=%d bushes=%d kerb=%d boulders=%d blooms=%d posts=%d lanterns=%d" % [
-		clumps.size(), bushes.size(), kerb.size(), boulders.size(), blooms.size(), posts.size(), lantern_orbs.size(),
+	# 185, lever 2: the hue band. A bloom is 0.4 m across and the measure samples
+	# 576 points, so three cool drifts moved the arrival frame by one colour. Ten
+	# boulders 1.1-1.8 m across, 4-7 m off the worn way, carry four hues in one
+	# batch (sage #9BAE6A, coral #FF9A76, teal #6FB8A8, gold #FFE08A) so the eye
+	# and the sampler both get hues at a size the frame can hold.
+	var band_spots: Array[Transform3D] = []
+	var band_colors: Array[Color] = []
+	var band_hues: Array[Color] = [grass_a, leaf, Color("#6fb8a8"), gold]
+	for spot: Array in [
+		[-4.6, 32.4, 1.5], [4.8, 33.0, 1.4], [-6.4, 25.0, 1.7], [6.6, 24.6, 1.6],
+		[-9.8, 29.2, 1.3], [10.0, 28.8, 1.35], [-4.2, 21.6, 1.2], [4.4, 21.2, 1.25],
+		[-12.6, 33.0, 1.55], [12.8, 32.4, 1.5],
+	]:
+		var bx: float = float(spot[0])
+		var bz: float = float(spot[1])
+		if not free_spot.call(bx, bz):
+			continue
+		var size: float = float(spot[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU)
+		basis = basis.scaled(Vector3(size, size * rng.randf_range(0.72, 0.92), size))
+		band_spots.append(Transform3D(basis, Vector3(bx, _dress_ground(bx, bz) - 0.12, bz)))
+		band_colors.append(band_hues[band_spots.size() % band_hues.size()])
+	if not band_spots.is_empty():
+		var band_material := StandardMaterial3D.new()
+		band_material.albedo_color = Color.WHITE
+		band_material.vertex_color_use_as_albedo = true
+		band_material.roughness = 0.92
+		_dress_multimesh("WordsDressHueStones", Scenery.boulder_mesh(rng), band_spots, band_material, band_colors, true, words_dress)
+	print("WORDS_DRESS clumps=%d bushes=%d kerb=%d boulders=%d blooms=%d posts=%d hue=%d lanterns=%d" % [
+		clumps.size(), bushes.size(), kerb.size(), boulders.size(), blooms.size(), posts.size(), band_spots.size(), lantern_orbs.size(),
 	])
 
 
