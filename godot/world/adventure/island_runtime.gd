@@ -40,6 +40,10 @@ var wind_perch: Node3D = null
 ## The Falls ground dressing (165): every piece of it is decoration and every
 ## piece hangs under this one node, so a probe can hide the lot in one call.
 var falls_dress: Node3D = null
+## The Peaks field dressing (166) and the perch's own dressing, both decoration
+## under one node each, so a cost probe can hide either in one call.
+var peaks_dress: Node3D = null
+var perch_dress: Node3D = null
 
 ## One small standing lantern per opening zone, just off the path, asleep
 ## until the Star Lantern wakes. The point of it is the second visit.
@@ -202,6 +206,9 @@ func _ready() -> void:
 		_add_falls_middle()
 		_add_falls_dress()
 		_add_move_toys()
+		_add_perch_dress()
+	if id == "peaks":
+		_add_peaks_dress()
 	if id == "grove":
 		_add_grove_edges()
 	_add_landmark()
@@ -1107,6 +1114,16 @@ func set_falls_dress_visible(on: bool) -> void:
 		falls_dress.visible = on
 
 
+func set_peaks_dress_visible(on: bool) -> void:
+	if is_instance_valid(peaks_dress):
+		peaks_dress.visible = on
+
+
+func set_perch_dress_visible(on: bool) -> void:
+	if is_instance_valid(perch_dress):
+		perch_dress.visible = on
+
+
 func _add_ledge() -> void:
 	var at := Vector3(4.2, 0.0, 24.0)
 	var ground := _ground_at(at.x, at.z)
@@ -1541,6 +1558,326 @@ func _add_falls_dress() -> void:
 	])
 
 
+## The Peaks read weakest of the five measured zones (0.112 against the Falls'
+## 0.126 on the same probe and stand) and it is the field a child sees when the
+## story opens up, so it gets the Falls' treatment in the zone's own colours.
+##
+## What is wrong there is shape, not tone: a wide ochre floor with the trial
+## boards standing on it and nothing between the child and the horizon. Snow
+## patches, ice shards, dark boulders, mint clumps, a kerb on the arrival path and
+## a few standing stones give it a near, a middle and a far band. Seven batched
+## draws, no collider, and the trial field, the arrival path, the spire and every
+## station, portal and friend keep their own ground bare.
+##
+## The cleared spots are read from the island's own data, not typed in: the same
+## hard-coded list caused the 163 placement bug.
+func _add_peaks_dress() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1661
+	peaks_dress = Node3D.new()
+	peaks_dress.name = "PeaksDress"
+	add_child(peaks_dress)
+	var keep: Array = []
+	for spec: Dictionary in definition.stations + definition.puzzles:
+		var at := AdventureContent.vec(spec.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 3.0])
+	for friend: Dictionary in definition.get("friends", []):
+		var at := AdventureContent.vec(friend.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 2.8])
+	for portal: Dictionary in definition.get("portals", []):
+		var at := AdventureContent.vec(portal.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 3.4])
+	var free_spot := func(x: float, z: float) -> bool:
+		for spot: Array in keep:
+			if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
+				return false
+		# The arrival path, and the trial field the pattern boards stand in: a
+		# child has to read slabs and pads there, so a stone beside one of them
+		# would be a thing to walk round on purpose.
+		if absf(x) < 2.8 and z > 10.0 and z < 34.0:
+			return false
+		if absf(x) < 9.5 and z > 10.5 and z < 27.0:
+			return false
+		return true
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE8CFA0)))
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0x6F5F9C)))
+	var crystal := AdventureContent.color(int(definition.palette.get("crystal", 0xFFD0F4)))
+	var mint := AdventureContent.color(int(definition.palette.get("grassC", 0xB3BFA0)))
+	var stone := Scenery.material(edge.lerp(trunk, 0.62), 0.30)
+	# The kerb is a near-white stone, not an ochre one: against the sand floor an
+	# ochre cube read as a card lying on the ground. One value step up reads as
+	# stone at 4 m.
+	var pale := Scenery.material(edge.lerp(Color("#ffffff"), 0.46), 0.18)
+	# 1. Snow. A wide pale patch is the strongest shape at 4 m: it breaks the
+	#    ochre floor into bands and it is the colour the zone is named for.
+	var snow: Array[Transform3D] = []
+	for patch: Array in [
+		[-5.8, 29.4, 1.7], [5.4, 30.2, 1.5], [-8.6, 26.0, 1.9], [9.6, 27.6, 1.6],
+		[-11.6, 22.4, 2.1], [11.8, 21.0, 1.9], [-14.0, 29.6, 2.2], [13.6, 31.0, 1.8],
+		[-18.0, 18.0, 2.6], [18.6, 16.0, 2.4], [-6.0, 36.0, 2.4], [7.0, 36.4, 2.2],
+		[-26.0, 6.0, 3.2], [24.0, 2.0, 3.0], [-14.0, -14.0, 3.4], [15.0, -18.0, 3.2],
+	]:
+		var cx: float = float(patch[0])
+		var cz: float = float(patch[1])
+		if not free_spot.call(cx, cz):
+			continue
+		var size: float = float(patch[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.16, 0.22), size * rng.randf_range(0.8, 1.1)))
+		snow.append(Transform3D(basis, Vector3(cx, _dress_ground(cx, cz) - 0.04, cz)))
+	if not snow.is_empty():
+		var snow_mesh := SphereMesh.new()
+		snow_mesh.radius = 0.5
+		snow_mesh.height = 1.0
+		snow_mesh.radial_segments = 9
+		snow_mesh.rings = 4
+		# Cool white, not a paler sand: at golden hour a cream patch is one more
+		# value of the same hue and the still stays a one-colour field.
+		var snow_material := Scenery.material(Color("#eef3ff"), 0.62)
+		_dress_multimesh("PeaksDressSnow", snow_mesh, snow, snow_material, [], false, peaks_dress)
+	# 2. Ice shards. Five to eight spikes a cluster, the zone's own crystal pink,
+	#    leaning a little so a cluster reads as grown and not as a fence.
+	var shards: Array[Transform3D] = []
+	for cluster: Array in [
+		[-4.2, 28.0, 6], [4.6, 31.8, 6], [-7.4, 31.0, 5], [7.0, 23.4, 6], [10.8, 32.0, 5], [-12.4, 31.4, 5],
+		[14.6, 26.2, 6], [-16.0, 24.0, 5], [-20.0, 12.0, 6], [20.0, 8.0, 6],
+		[-10.0, -20.0, 6], [12.0, -26.0, 5],
+	]:
+		var cx: float = float(cluster[0])
+		var cz: float = float(cluster[1])
+		if not free_spot.call(cx, cz):
+			continue
+		for i in int(cluster[2]):
+			var sx := cx + rng.randf_range(-0.8, 0.8)
+			var sz := cz + rng.randf_range(-0.8, 0.8)
+			if not free_spot.call(sx, sz):
+				continue
+			var tall := rng.randf_range(0.9, 2.1)
+			var lean := Basis.from_euler(Vector3(rng.randf_range(-0.16, 0.16), rng.randf() * TAU, rng.randf_range(-0.16, 0.16)))
+			var basis := lean.scaled(Vector3(rng.randf_range(0.30, 0.46), tall, rng.randf_range(0.30, 0.46)))
+			shards.append(Transform3D(basis, Vector3(sx, _dress_ground(sx, sz) + tall * 0.42, sz)))
+	if not shards.is_empty():
+		var shard_mesh := CylinderMesh.new()
+		shard_mesh.top_radius = 0.04
+		shard_mesh.bottom_radius = 0.30
+		shard_mesh.height = 1.0
+		shard_mesh.radial_segments = 5
+		shard_mesh.rings = 1
+		# The zone's crystal pink, held back from white: pale pink ice beside cream
+		# sand is a value step, and the measure counts hues, not values.
+		var ice := Color("#ff9fd8").lerp(crystal, 0.30)
+		var shard_material := Scenery.material(ice, 0.22)
+		shard_material.emission_enabled = true
+		shard_material.emission = ice
+		shard_material.emission_energy_multiplier = 0.35
+		_dress_multimesh("PeaksDressShards", shard_mesh, shards, shard_material, [], false, peaks_dress)
+	# 3. Boulders, in the stone tone the zone's own edge and trunk make between
+	#    them. Dark against the sand and against the snow: the far band needs some.
+	var boulders: Array[Transform3D] = []
+	for rock: Array in [
+		[-4.4, 27.0, 0.85], [4.6, 28.8, 0.75], [8.6, 31.6, 0.95], [-9.2, 22.0, 1.05],
+		[-13.8, 27.2, 1.15], [12.4, 24.2, 0.90], [-11.0, 17.4, 1.30], [10.6, 18.6, 1.20],
+		[-17.0, 30.0, 1.00], [17.0, 29.0, 1.10], [-22.0, 20.0, 1.5], [22.0, 14.0, 1.4],
+		[-9.0, 34.0, 0.90], [9.0, 34.4, 0.85], [-28.0, 2.0, 1.8], [26.0, -6.0, 1.7],
+	]:
+		var cx: float = float(rock[0])
+		var cz: float = float(rock[1])
+		if not free_spot.call(cx, cz):
+			continue
+		var size: float = float(rock[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.8, 1.05), size))
+		boulders.append(Transform3D(basis, Vector3(cx, _dress_ground(cx, cz) - 0.12, cz)))
+	if not boulders.is_empty():
+		_dress_multimesh("PeaksDressBoulders", Scenery.boulder_mesh(rng), boulders, stone, [], false, peaks_dress)
+	# 4. Clumps, in the zone's pale mint: the same drifts the Falls uses so the two
+	#    fields read as one island at one hour.
+	var clump_material := StandardMaterial3D.new()
+	clump_material.albedo_color = Color.WHITE
+	clump_material.vertex_color_use_as_albedo = true
+	clump_material.roughness = 1.0
+	var clumps: Array[Transform3D] = []
+	var clump_colors: Array[Color] = []
+	for drift: Array in [
+		[-6.2, 28.4, 2.6, 56], [6.6, 29.2, 2.4, 52], [-11.4, 24.0, 2.4, 44],
+		[11.6, 29.6, 2.2, 40], [-14.6, 32.0, 2.6, 44], [14.2, 22.6, 2.2, 38],
+		[-13.0, 14.0, 2.6, 44], [14.0, 13.0, 2.6, 42], [-5.0, 37.0, 2.8, 46],
+		[5.0, 37.4, 2.6, 42], [-24.0, 10.0, 3.2, 48], [22.0, 4.0, 3.0, 44],
+	]:
+		var centre := Vector2(float(drift[0]), float(drift[1]))
+		var radius: float = float(drift[2])
+		for i in int(drift[3]):
+			var x: float = centre.x + rng.randf_range(-radius, radius)
+			var z: float = centre.y + rng.randf_range(-radius, radius)
+			if not free_spot.call(x, z):
+				continue
+			var size := rng.randf_range(1.25, 1.95)
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size * 1.12, size * rng.randf_range(0.8, 1.1), size * 1.12))
+			clumps.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.005, z)))
+			# Pale mint and a little blue: the Peaks' own grass entries, not the
+			# Meadow green, so the two fields stay different places.
+			clump_colors.append(mint.lerp(Color("#ffffff"), rng.randf_range(0.10, 0.34)).lerp(Color("#cfe6ff"), rng.randf_range(0.0, 0.30)))
+	if not clumps.is_empty():
+		_dress_multimesh("PeaksDressGrass", Scenery.grass_clump_mesh(rng), clumps, clump_material, clump_colors, false, peaks_dress)
+	# 5. The kerb: set stones on both flanks of the arrival path, so the way in has
+	#    an edge a child can follow, the way the Falls' worn way does.
+	var kerb: Array[Transform3D] = []
+	for side: float in [-1.0, 1.0]:
+		var kerb_z := 25.4
+		while kerb_z < 33.4:
+			var kerb_x: float = side * 2.95 + rng.randf_range(-0.10, 0.10)
+			var ground := _dress_ground(kerb_x, kerb_z)
+			# Small and half sunk: a 0.4 m cube read as a crate on the path and
+			# the line it made was a row of cards, not a kerb.
+			var size := rng.randf_range(0.20, 0.28)
+			var basis := Basis(Vector3.UP, rng.randf_range(-0.30, 0.30)).scaled(Vector3(size, size * rng.randf_range(0.7, 1.0), size * 0.92))
+			kerb.append(Transform3D(basis, Vector3(kerb_x, ground + 0.02, kerb_z)))
+			kerb_z += rng.randf_range(0.52, 0.68)
+	if not kerb.is_empty():
+		var kerb_mesh := BoxMesh.new()
+		kerb_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("PeaksDressKerb", kerb_mesh, kerb, pale, [], true, peaks_dress)
+	# 6. Blooms, in the zone's own pink and its sunrise cream: two drifts a side, so
+	#    the near band has colour a child can name.
+	var blooms: Array[Transform3D] = []
+	var bloom_colors: Array[Color] = []
+	var pink := AdventureContent.color(int(definition.palette.get("leafAlt", 0xFFB3D9)))
+	var cream := AdventureContent.color(int(definition.palette.get("sun", 0xFFE9F6)))
+	var gold := Color("#efd27a")
+	for bloom: Array in [
+		[-4.8, 31.2, 1.2, 10, pink], [4.2, 28.6, 1.1, 9, cream],
+		[-9.8, 31.4, 1.3, 10, cream], [8.8, 33.0, 1.1, 9, pink],
+		[-4.0, 26.8, 1.0, 8, gold], [4.8, 32.6, 1.0, 8, gold],
+	]:
+		var centre := Vector2(float(bloom[0]), float(bloom[1]))
+		var radius: float = float(bloom[2])
+		var tint: Color = bloom[4]
+		for i in int(bloom[3]):
+			var x: float = centre.x + rng.randf_range(-radius, radius)
+			var z: float = centre.y + rng.randf_range(-radius, radius)
+			if not free_spot.call(x, z):
+				continue
+			var size := rng.randf_range(2.1, 3.0)
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size, size))
+			blooms.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.01, z)))
+			bloom_colors.append(tint.lerp(Color.WHITE, rng.randf_range(0.10, 0.35)))
+	if not blooms.is_empty():
+		_dress_multimesh("PeaksDressBlooms", Scenery.flower_clump_mesh(), blooms, clump_material, bloom_colors, false, peaks_dress)
+	# 7. Standing stones. Three tall ones on the near flanks and two in the far
+	#    band give the field something at eye level between the boards and the sky.
+	var posts: Array[Transform3D] = []
+	for post: Array in [
+		[-13.2, 34.0, 2.4], [12.8, 35.2, 2.2], [-16.4, 26.8, 2.9],
+		[-20.0, -6.0, 3.2], [18.0, -12.0, 3.0],
+	]:
+		var px: float = float(post[0])
+		var pz: float = float(post[1])
+		if not free_spot.call(px, pz):
+			continue
+		var tall: float = float(post[2])
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.3, 0.3)).scaled(Vector3(rng.randf_range(0.55, 0.75), tall, rng.randf_range(0.55, 0.75)))
+		posts.append(Transform3D(basis, Vector3(px, _dress_ground(px, pz) + tall * 0.46, pz)))
+	if not posts.is_empty():
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("PeaksDressPosts", post_mesh, posts, stone, [], true, peaks_dress)
+	print("PEAKS_DRESS clumps=%d snow=%d shards=%d boulders=%d kerb=%d blooms=%d posts=%d" % [
+		clumps.size(), snow.size(), shards.size(), boulders.size(), kerb.size(), blooms.size(), posts.size(),
+	])
+
+
+## The perch at (14, 24) is where the wind column pays the climb, and it is in
+## the Falls, not the Peaks: a child on it looks out over the Falls' middle. It
+## read as a bare grey block with one pale lip. Three pieces make it a place:
+## a ring of pale corbels under the lip, which is an edge seen from the ground and
+## from the air; a pale landing disc on the moss, so the top reads as a spot and
+## not as a roof; and a beacon pole on the ground beside the tower, tall enough to
+## point the way from across the middle. All decoration: nothing here has a
+## collider, so landing on the cap and walking off it behave as they did.
+func _add_perch_dress() -> void:
+	if not is_instance_valid(wind_perch):
+		return
+	const HEIGHT := 6.4
+	var at: Vector3 = wind_perch.position
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE4CF98)))
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0x7D6A58)))
+	var pale := Scenery.material(edge.lerp(trunk, 0.10), 0.10)
+	var mint := Scenery.material(AdventureContent.color(int(definition.palette.get("grassC", 0xA9C08A))).lerp(Color("#ffffff"), 0.18), 0.30)
+	perch_dress = Node3D.new()
+	perch_dress.name = "PerchDress"
+	perch_dress.position = at
+	add_child(perch_dress)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1662
+	# The corbel ring: sixteen stones hanging just under the cap's overhang, on all
+	# four faces, so the lip reads as built from below and from the air.
+	var corbels: Array[Transform3D] = []
+	for i in 16:
+		var angle := TAU * float(i) / 16.0
+		var radius := 1.98
+		var basis := Basis(Vector3.UP, angle + PI * 0.5).scaled(Vector3(rng.randf_range(0.46, 0.54), 0.30, rng.randf_range(0.46, 0.58)))
+		corbels.append(Transform3D(basis, Vector3(cos(angle) * radius, HEIGHT - 0.42, sin(angle) * radius)))
+	var corbel_mesh := BoxMesh.new()
+	corbel_mesh.size = Vector3(1.0, 1.0, 1.0)
+	_dress_multimesh("PerchCorbels", corbel_mesh, corbels, pale, [], true, perch_dress)
+	# The landing disc, 4 cm over the moss so it cannot z-fight the cap, and 3.2 cm
+	# thick, so a child standing on the moss is standing on the disc.
+	var disc := CylinderMesh.new()
+	disc.top_radius = 1.15
+	disc.bottom_radius = 1.15
+	disc.height = 0.032
+	disc.radial_segments = 20
+	var disc_mesh := MultiMesh.new()
+	disc_mesh.transform_format = MultiMesh.TRANSFORM_3D
+	disc_mesh.mesh = disc
+	disc_mesh.instance_count = 1
+	disc_mesh.set_instance_transform(0, Transform3D(Basis(), Vector3(0, HEIGHT + 0.058, 0)))
+	var disc_node := MultiMeshInstance3D.new()
+	disc_node.name = "PerchLandingDisc"
+	disc_node.multimesh = disc_mesh
+	disc_node.material_override = mint
+	disc_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	perch_dress.add_child(disc_node)
+	# The beacon: a pole on the ground east of the tower, clear of the cap and of
+	# the wind column, with a warm head at 7.5 m. It is the thing a child sees from
+	# the middle of the zone, and it says "up there" without a word.
+	var beacon := Node3D.new()
+	beacon.name = "PerchBeacon"
+	perch_dress.add_child(beacon)
+	var pole_x := 2.55
+	var pole := BoxMesh.new()
+	pole.size = Vector3(0.26, 7.4, 0.26)
+	Scenery.place(beacon, pole, Vector3(pole_x, 3.7, 0.0), Scenery.material(edge.lerp(trunk, 0.55), 0.40))
+	var arm := BoxMesh.new()
+	arm.size = Vector3(0.96, 0.10, 0.12)
+	Scenery.place(beacon, arm, Vector3(pole_x, 7.24, 0.0), Scenery.material(edge.lerp(trunk, 0.45), 0.40))
+	var head := SphereMesh.new()
+	head.radius = 0.50
+	head.height = 1.0
+	head.radial_segments = 12
+	head.rings = 7
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color("#ffe6a6")
+	glow.emission_enabled = true
+	glow.emission = Color("#ffd27a")
+	glow.emission_energy_multiplier = 1.6
+	Scenery.place(beacon, head, Vector3(pole_x, 7.68, 0.0), glow)
+	# A small warm light at the head: at golden hour an emissive sphere on a pole
+	# is one more pale dot; a light makes it the brightest thing at the perch and
+	# the thing a child spots from across the middle.
+	var lamp := OmniLight3D.new()
+	lamp.light_color = Color("#ffd08a")
+	lamp.light_energy = 1.1
+	lamp.omni_range = 7.0
+	lamp.position = Vector3(pole_x, 7.68, 0.0)
+	beacon.add_child(lamp)
+	var cap := CylinderMesh.new()
+	cap.top_radius = 0.02
+	cap.bottom_radius = 0.40
+	cap.height = 0.36
+	cap.radial_segments = 8
+	Scenery.place(beacon, cap, Vector3(pole_x, 8.30, 0.0), Scenery.material(edge.lerp(trunk, 0.30), 0.35))
+	print("PERCH_DRESS corbels=%d disc=1 beacon=1 ground=%.2f" % [corbels.size(), at.y])
+
+
 ## Ground for decoration only: terrain first, so a tuft never sits on a step slab
 ## or a pad, and the ordinary ray only as the fallback for a spot off the mesh.
 func _dress_ground(x: float, z: float) -> float:
@@ -1550,13 +1887,15 @@ func _dress_ground(x: float, z: float) -> float:
 	return height
 
 
-func _dress_multimesh(name: String, mesh: Mesh, spots: Array, surface: Material, colors: Array, shadow := true) -> MultiMeshInstance3D:
+func _dress_multimesh(name: String, mesh: Mesh, spots: Array, surface: Material, colors: Array, shadow := true, into: Node3D = null) -> MultiMeshInstance3D:
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
 	batch.mesh = mesh
-	batch.instance_count = spots.size()
+	# `use_colors` has to be on before the instances exist: the engine refuses the
+	# toggle once the count is above zero, and every tint below is then dropped.
 	if not colors.is_empty():
 		batch.use_colors = true
+	batch.instance_count = spots.size()
 	for i in spots.size():
 		batch.set_instance_transform(i, spots[i])
 		if not colors.is_empty() and i < colors.size():
@@ -1570,7 +1909,8 @@ func _dress_multimesh(name: String, mesh: Mesh, spots: Array, surface: Material,
 		node.material_override = surface
 	if not shadow:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	falls_dress.add_child(node)
+	var holder: Node3D = into if into != null else falls_dress
+	holder.add_child(node)
 	return node
 
 
