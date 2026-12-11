@@ -125,8 +125,20 @@ them is a later cleanup.
 
 ## Suite
 
-- Run 1 `build/qa/175-suite1`:
-- Run 2 `build/qa/175-suite2`:
+Both runs were started from `godot/` with
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/qa.ps1
+-Out build/qa/175-suiteN`. **Neither finished inside the piece's 100-minute
+wrap**, and the result line (`SUITE PASSED` / `SUITE FAILED`) does not exist for
+either run. What the logs held when the piece was written up:
+
+- `build/qa/175-suite1`: **18 of 64 entries present, 12 finished summaries,
+  265 checks, 0 failures**, no `ERROR: FAIL` line in any log.
+- `build/qa/175-suite2`: **18 of 64 entries present, 11 finished summaries,
+  259 checks, 0 failures**, no `ERROR: FAIL` line in any log.
+
+So the first fifth of each run is green, and the suite is **not proven** for
+this piece. The runs keep going in the background; read
+`build/qa/175-suiteN/*.log` and the run's last line for the real verdict.
 
 ## Not proven
 
