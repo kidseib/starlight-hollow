@@ -154,6 +154,7 @@ the ones running at that moment, read with `Get-Process` between the two runs.
 - `qa_rock_kit`: 3 checks, 0 failures.
 - `qa_rock_scene_stills`: 3 checks, 0 failures (the stills, not their framing).
 - `qa_rock_sizes`: 3 checks, 0 failures (sizes, guard, ground levels).
+- `qa_pond_chase`: 6 checks, 0 failures (the two chase stills).
 - `qa_rock_wide_stills`: 7 checks, 0 failures (four stills, four toggles).
 - Smoke `qa_third_person`: 46 checks, 0 failures (71 s, after the corrected guard).
   `POND_RIM_BUILD spots=22 mesh=yes` in the same run.
@@ -162,6 +163,7 @@ the ones running at that moment, read with `Get-Process` between the two runs.
 
 - The perf numbers are only comparable inside this session. If the baseline is far
   under the morning's 67 fps, the machine is still loaded and no perf claim holds.
-- The pond rim and the falls foot row are not shown on screen in a still.
+- The falls foot row is not shown on screen in a still. The pond rim is, in
+  `pond-rim-chase.png` and `pond-rim-chase-east.png`.
 - No child or human review. No build: the zip and both build folders were left
   alone during the freeze.

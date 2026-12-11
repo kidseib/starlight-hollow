@@ -28,13 +28,16 @@ the legs, the hips, the spine, the head and the cape come from the plain clip, s
 the child still runs the way the child ran before.
 
 The checked-in glb carries all 18 clips, and `run_hold` has **zero variation** on
-`upper_arm.R` and `forearm.R` across its 12 baked frames (read from the glb's own
-rotation channels).
+`upper_arm.R` and `forearm.R` across its 13 baked keys (frames 0 to 12, read from
+the glb's own rotation channels).
 
 `explorer.gd` plays the hold twin whenever a tool is in the hand — that is, in
 third person, the same condition that shows the prop — and the plain clip in
-first person, where the body is hidden. `current_clip` still names the state
-(`run`, `jump_up`, …) so nothing else in the game had to change.
+first person, where the body is hidden. The swap happens on the next
+`_drive_body()` tick, not inside `_apply_view()`, so it is one frame after the
+view changes; the body is hidden in that frame in first person, so it is not
+visible. `current_clip` still names the state (`run`, `jump_up`, …) so nothing
+else in the game had to change.
 
 ## The grip
 
@@ -115,8 +118,12 @@ restructured; the only new nodes are the two QA probes' cameras.
 - `qa_hold_grip`: 22 checks, 0 failures.
 - `qa_hold_wrist`: 15 checks, 0 failures.
 - `qa_hold_stills`: 7 checks, 0 failures.
-- `qa_held_tool` (the old held-tool probe): inside the suite, 0 failures.
-- **Full suite: SUITE PASSED, exit 0** (`build/qa/159-suite`).
+- `qa_held_tool` (the old held-tool probe) was **not** in `run_suite.sh` when this
+  pass was written, so the first-person claim rested on reading the code. It is
+  in the suite now, with `qa_hold_grip`, `qa_hold_wrist`, `qa_hold_stills` and
+  `qa_pond_chase`, and the 11.40 suite run below covers all five.
+- **Full suite: SUITE PASSED, exit 0** (`build/qa/159-suite`, 58 scripts, before
+  the five hold probes were added to the list).
 - **Pad probe `qa_pad_arc`: 30 checks, 0 failures.**
 
 ## Build
@@ -128,8 +135,10 @@ restructured; the only new nodes are the two QA probes' cameras.
 
 The new exe was booted from its own folder with `--quit-after 240`: **exit 0**, and
 the log shows the world building (`POND_RIM_BUILD spots=22 mesh=yes`,
-`OPENING_LAMP build id=meadow made=true`). It opens and runs. The zip holds the
-exe and `BUILD.txt`.
+`OPENING_LAMP build id=meadow made=true`). It opens and runs. The zip held only
+the exe and `BUILD.txt` — that was wrong: the ally zip has eight entries. The
+11.40 build below fixes the layout. The 11.39 boot log was deleted with the
+folder's `data/`, so that boot cannot be re-checked from the tree.
 
 The frozen 11.38 folder, the 11.37 folder and
 `StarlightHollow-ally-test.zip` were not written to. Their hashes at the end of
