@@ -12,8 +12,24 @@ Started first, at the top of the turn, in `godot/` with
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/qa.ps1 -Out build/qa/177-suite1
 ```
 
-The PowerShell summary line is not the proof; the logs are. Verdict: see
-"Suite verdict" at the end of this file, read from `build/qa/177-suite1/*.log`.
+It ran start to finish in **19 minutes**, 64 entries, and the runner printed
+**`SUITE PASSED`** with exit code 0. The logs, read directly:
+
+- **64 log files**, one per entry.
+- **3,020 `PASS:` lines**, **0 `ERROR: FAIL`** lines.
+- **62 of 64 logs print a failure summary and all 62 say 0 failures**; no log
+  anywhere holds a non-zero failure count.
+- 18 of them are probe scripts that print `N check(s), 0 failure(s)`.
+
+This is the first green full suite on a tree that carries piece 175 and 176 work:
+the 175 runs were red on `opening_smoke` (4 failures) and the trunk before them
+had no suite run at all.
+
+Control was re-measured on the idle machine after the suite, three runs of
+`qa_175_story`: **7,206 / 7,430 / 7,644 ms**, 20 checks 0 failures each. A fourth
+run started while the suite was still using the CPU read **10,240 ms** and failed
+the 10-second check, so that number is contention, not the tree, and the three
+idle runs are the ones to trust.
 
 ## 2. Moss speaks in her own voice
 
@@ -81,7 +97,8 @@ it reads as light on the ground rather than a glow in the air.
 
 ## 4. What was not proven
 
-- The suite verdict is at the end of this file; anything red is named there.
+- The suite is green on this machine; a green suite is not a playtest.
+- Control arrival is measured by a scripted probe, not by a hand on a pad.
 - Nobody listened to the new Moss voice. The numbers are in band, but whether it
   sounds warm and worried is a human judgement.
 - The pool was judged from stills, not from a playing game, and its cost was not

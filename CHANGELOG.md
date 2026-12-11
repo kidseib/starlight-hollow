@@ -13,6 +13,8 @@ Release notes for every build are generated from this file by
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
 ## Unreleased
+- **Moss sounds like Moss.** The keeper now has her own voice, warm and a little worried, separate from the narrator. Nothing else about her lines changed.
+- **A lit lantern now shows you its light.** When a lantern catches, its glow swells and a warm pool of light spreads across the ground around it over about a second, then settles. The night behind it pulls back as before.
 - **The game hands you control in about seven seconds.** The black opening still shows wind and one star and Moss still tells you the lanterns are going out, but the world behind the cover now warms only the few hidden props near the spawn, so the picture is ready while the star is still up. The opening's lines also show as text over the black, the Hollow's keeper says one line as you leave, and every spoken line now has its text on screen.
 - **The game now says what is wrong, in three short lines.** The black opening plays wind and one star, Moss tells you the lanterns are going out and the way north is shut, and you have the controls while he finishes the job. No menu, no card to dismiss.
 - **One dark lantern in every zone, and its light opens the next way.** Walk out of a zone's path and a standing lantern waits, unlit. Aim at it and hold the zap until it catches: the night thins a little, the hum under the wind stops, the zone's keeper says one short line, and the next zone's arch in the Meadow opens. Leaving a lit zone for the first time earns one more line.
