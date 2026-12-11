@@ -1,5 +1,29 @@
 # Starlight Hollow — agent handoff
 
+Updated: 11 December 2026 (164). The newest work is **a build a child can hold**:
+the two new ways to move and the moved shelf pad are in a Windows build for the
+first time. `godot/build/windows-11.41-toys/` holds the same **eight flat files**
+as 11.40; the EXE is **207,655,024 B**, SHA-256 `2a4a94f4…f96b8`, and the ally zip
+is `godot/build/StarlightHollow-ally-11.41.zip`, **131,650,989 B**, SHA-256
+`22107831…3387c`. The preset and every rendering setting are byte-identical to
+11.40's. The exported EXE boots **headless exit 0** and **window exit 0**, 14
+checks and 0 failures each, from a new packaged route `--qa-move-toys`
+(`godot/world/qa_move_toys.gd` plus one flag branch in `meadow.gd`; no gameplay,
+look or movement value changed): the shipped Falls carries **3 pads** and the
+**wind column**, the pad throws her **4.84 m** (0.38 -> 5.22) with one launch, the
+wind climbs her **2.66 m in 1.6 s** to a **6.80 m** peak under its **6.99 m** cap
+with one catch and one release, and the Falls builds from the pack in **914 ms**.
+The input map, read inside the binary: jump Space+pad0, view V+pad10, zap
+E+mouse1+pad2, tool Q+mouse2+pad1, pause Esc+pad6. Two stills, 1920x1050, in
+`docs/qa/164-build/`. Full suite on this commit: **62 entries, 62 ok, 0 fail,
+2,908 PASS lines, SUITE PASSED, exit 0** (`godot/build/qa/164-suite/`). One audit
+pass fixed three packaged-proof bugs before stamping and recorded a dead
+`qa.ps1 -Fast` slow-entry match. 11.41 is +9.38 MB over 11.40 because it also
+carries 161's 833 re-encoded voice Oggs. Detail `docs/qa/164-build.md` and
+`docs/iterations/164-handheld-build.md`. **Open: nobody has played the toys with
+hands, a child, a pad or a touch screen; one window run on one AMD machine; no
+frame pacing on this build.**
+
 Updated: 11 December 2026 (163). The newest work is **one placement**: the shelf
 pad moved off the trail walk. `pad-shelf-south` stood at (4.2, 26.35), 0.95 m
 from the stone shelf's grab stand and inside its 1.02 m trigger, so a child who
