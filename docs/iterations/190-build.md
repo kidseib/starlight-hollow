@@ -42,7 +42,7 @@ claims that this piece did not re-measure. The notes and the stamp now say so.
 ## Numbers
 
 See `docs/qa/190-build.md`. In short: EXE **208,384,176 B**, sha256 `6004a55d…`,
-zip **137,164,561 B**, sha256 `35382979…`, headless **exit 0 / 36 checks / 0
+zip **137,164,467 B**, sha256 `fa4a5e1e…`, headless **exit 0 / 36 checks / 0
 failures**, window **exit 0 / 37 checks / 0 failures**, six stills in
 `docs/qa/190-build/`.
 

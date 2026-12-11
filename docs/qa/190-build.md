@@ -51,8 +51,8 @@ nothing else.
 
 | Thing | Value |
 | --- | --- |
-| `godot/build/StarlightHollow-ally-11.48.zip` | **137,164,561 B** |
-| SHA-256 | `35382979ab4d9c49afaae294b8906d7002196e8c90bc02a8f673a762ce589c33` |
+| `godot/build/StarlightHollow-ally-11.48.zip` | **137,164,467 B** |
+| SHA-256 | `fa4a5e1ea95e8116897f6bea29ad75879d1d3a1d4cc207fbb861241a2c43da90` |
 | Entries | the same folder: four top-level files, `logs/` and `stills/` (11.47: 132,287,946 B, flat) |
 | `sha256sum -c SHA256SUMS` inside the unzipped copy | **14 of 14 OK** |
 
