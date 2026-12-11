@@ -1,6 +1,8 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (171). The newest work is **the Falls look pass**.
+Updated: 11 December 2026 (173). The newest work is **the 11.43 build** — it is stamped and on disk for the son to play.
+
+**173 — the 11.43 build is cut, proven and stamped.** `godot/build/windows-11.43-falls/` (eight flat files) and `godot/build/StarlightHollow-ally-11.43.zip`: EXE **207,705,512 B** `6ef09806…824e43c`, zip **131,700,933 B** `b472ff9d…f9ad69d`, `sha256sum -c` 7/7 OK, 8 flat entries. The EXE is from clean `918625e`, reports `godot-alpha.11.43` (both live version copies are right; there is no third), and boots **headless exit 0 (35/0)** and **window exit 0 (36/0)**. In the pack: Falls dress **8 draws / 532 pieces** (the 171 apron), **0 dress vertices inside 1.6 m** of any pad bed (closest 1.672 m), landings 3.211 m, wind 2.595 m in 1.6 s. Stills `docs/qa/173-build/`. **Suite run 1 green** (64 entries, 2,945 PASS, SUITE PASSED); **run 2 red on `north_walk`** — the walk in came within **1.01 m** of the south pad's **1.02 m** trigger and the pad fired; alone the probe is **16/0 twice in 6 s**. Reported, not tuned; **what moves her nearer in the suite is not diagnosed**, and a test-route change is the owner's call. One audit before the stamp found a false draw count, a `tail` exit code, an under-diagnosed margin and an uncommitted probe; all four fixed. 11.43 is +560 bytes over 11.42. Open: nobody has played it with hands, a child, a pad or a touch screen; no frame timing on this EXE. Next: the `north_walk` corridor decision, then the next roadmap item.
 
 **171 — the Falls way in gets a paved landing.** The Falls was the weakest zone
 on the look measure. Structure was fixed, not colour. Baseline reproduced first

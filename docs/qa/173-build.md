@@ -18,8 +18,14 @@ OFL-Nunito.txt  SHA256SUMS  STAMP.md  StarlightHollow.exe
 | Thing | Size | SHA-256 |
 |---|---|---|
 | `StarlightHollow.exe` | 207,705,512 B | `6ef098069eb0eb1d3da07b23929f2177726ce67cd942ea33535d31ee1824e43c` |
-| `StarlightHollow-ally-11.43.zip` | made from the stamped folder | its size and hash are written in `STAMP.md` and in `SHA256SUMS`'s sibling line after the zip is cut |
+| `StarlightHollow-ally-11.43.zip` | 131,700,933 B | `b472ff9dcbca0de03aeef0432f5c26a80695acd445fdf614c0ae6ba1af9ad69d` |
 | `windows-11.42-pads/` (untouched) | 207,704,952 B | `c1dbd12e…c3074a09` |
+
+The ally zip holds the same **8 flat entries** and no folder: `ASSET_CREDITS.md`,
+`BUILD.txt`, `LICENSE-DejaVu.txt`, `OFL-Fredoka.txt`, `OFL-Nunito.txt`,
+`SHA256SUMS`, `STAMP.md`, `StarlightHollow.exe`. `windows-11.41-toys/` and the
+11.41 zip are also untouched (`22107831…`, 131,650,989 B), as is the 11.42 zip
+(`d6dcaf55…`).
 
 The EXE is **560 bytes larger** than 11.42: the 54-flag Falls apron is one more
 batched mesh, and nothing else in the pack changed size.
