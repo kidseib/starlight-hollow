@@ -98,8 +98,13 @@ try {
     foreach ($entry in $entries) {
         if ($Fast -and $entry.Slow) { continue }
         $log = Join-Path $outPath "$($entry.Name).log"
-        $arguments = @("--headless", "--audio-driver", "Dummy", "--qa-no-focus-pause")
-        if ($entry.Flags) { $arguments += $entry.Flags.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries) }
+        # A `window` token in the flags field marks a window-only entry (see
+        # run_suite.sh): run it without --headless, the same way a -Scenario run
+        # starts.
+        $windowed = [bool]($entry.Flags -match '(^|\s)window(\s|$)')
+        $flags = if ($entry.Flags) { ($entry.Flags -replace '(^|\s)window(\s|$)', ' ').Trim() } else { '' }
+        $arguments = if ($windowed) { @("--audio-driver", "Dummy", "--resolution", "1280x720", "--qa-no-focus-pause") } else { @("--headless", "--audio-driver", "Dummy", "--qa-no-focus-pause") }
+        if ($flags) { $arguments += $flags.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries) }
         $arguments += @("--path", $root, "--script", "res://$($entry.Script)")
         # Never pipe a native command's stderr into Windows PowerShell with
         # ErrorActionPreference=Stop: the first Godot warning becomes a

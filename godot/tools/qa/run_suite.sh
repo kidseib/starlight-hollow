@@ -31,6 +31,7 @@ TESTS=(
   "village_stalls||tools/qa/qa_village_stalls.gd"
   "ledge_grip||tools/qa/qa_ledge_beat.gd"
   "bounce_pad||tools/qa/qa_bounce_pad.gd"
+  "pad_bed|window|tools/qa/qa_169_pad_bed.gd"
   "north_walk||tools/qa/qa_north_walk.gd"
   "wind_lift||tools/qa/qa_wind_lift.gd"
   "third_person||tools/qa/qa_third_person.gd"
@@ -92,9 +93,25 @@ for entry in "${TESTS[@]}"; do
   flags="${rest%%|*}"
   script="${rest#*|}"
   out="$LOG_DIR/$name.log"
-  # shellcheck disable=SC2086
-  timeout 600 "$ENGINE" --headless --audio-driver Dummy $flags --path "$ROOT" \
-    --script "res://$script" >"$out" 2>&1
+  # A `window` token in the flags field marks a window-only entry: a probe that
+  # reads rendered pixels cannot run under the dummy renderer, so it is started
+  # the way qa.ps1 starts a graphical scenario, without --headless. The same
+  # token is honoured by godot/tools/qa/windows/qa.ps1.
+  windowed=0
+  if [[ " $flags " == *" window "* ]]; then
+    windowed=1
+    flags="${flags//window/}"
+  fi
+  if [ "$windowed" -eq 1 ]; then
+    # shellcheck disable=SC2086
+    timeout 900 "$ENGINE" --audio-driver Dummy --resolution 1280x720 \
+      --qa-no-focus-pause $flags --path "$ROOT" \
+      --script "res://$script" >"$out" 2>&1
+  else
+    # shellcheck disable=SC2086
+    timeout 600 "$ENGINE" --headless --audio-driver Dummy $flags --path "$ROOT" \
+      --script "res://$script" >"$out" 2>&1
+  fi
   code=$?
   failures="$(grep -oE '[0-9]+ failure\(s\)' "$out" | tail -1 | grep -oE '^[0-9]+' || true)"
   if [ "$code" -ne 0 ] || { [ -n "$failures" ] && [ "$failures" -ne 0 ]; }; then

@@ -74,7 +74,7 @@ func _scenario() -> void:
 	min_gap = 1.0e9
 	sampling = true
 	_run_watch(pads)
-	var walked_line := await _walk_to(Vector3(WALK_LINE_X, 0.0, 22.5), 0.5, 16.0)
+	var walked_line := await _leg(Vector3(WALK_LINE_X, 0.0, 22.5), 0.5)
 	var at_stones: float = game.explorer.global_position.z
 	# The gap read on the trail line itself, before the route leaves it.
 	trail_gap = min_gap
@@ -83,14 +83,14 @@ func _scenario() -> void:
 	# the shelf's west face (x = 3.175) and the bank (x = 1.1) is 2 m wide, so a
 	# line down its middle clears both. The face that grips is the south one, so
 	# the pull-up is the only way up from here.
-	var walked_round := await _walk_to(Vector3(2.15, 0.0, 22.6), 0.6, 10.0)
-	walked_round = await _walk_to(Vector3(2.15, 0.0, 26.6), 0.6, 14.0) and walked_round
+	var walked_round := await _leg(Vector3(2.15, 0.0, 22.6), 0.6)
+	walked_round = await _leg(Vector3(2.15, 0.0, 26.6), 0.6) and walked_round
 	# Two short legs, not one long one: a single 2.3 m leg from the west corner
 	# wandered on the heavier merged tree (168) and the walk's own dodge loop
 	# carried her into the trail pad. Each leg here is under 2.1 m and ends on
 	# open ground south of the stones.
-	walked_round = await _walk_to(Vector3(4.2, 0.0, 26.4), 0.6, 10.0) and walked_round
-	var walked_seat := await _walk_to(SEAT, 0.5, 8.0)
+	walked_round = await _leg(Vector3(4.2, 0.0, 26.4), 0.6) and walked_round
+	var walked_seat := await _leg(SEAT, 0.5)
 	var walk_launches := _launch_total(pads) - launches_before
 	var walk_gap := min_gap
 	sampling = false
@@ -109,7 +109,7 @@ func _scenario() -> void:
 	# The ledge beat's own sequence, with no extra wait: a short correction walk
 	# to the stand, then the turn, then the jump. Extra settling let her drift
 	# out of the reach window (168: one run caught, the next missed).
-	await _walk_to(Vector3(4.2, 0.0, 25.6), 0.25, 6.0)
+	await _leg(Vector3(4.2, 0.0, 25.6), 0.25, 120)
 	# The turn is asked up to three times: one `_turn_to` can stop short of the
 	# lip when she arrives facing away from it, and a jump taken at 150 degrees
 	# off never reaches the wall (168).
@@ -156,6 +156,73 @@ func _scenario() -> void:
 	_check(on_top_frames >= 3, "the pull-up leaves her standing on the %.2f m top (%d frames, %.2f)" % [top, on_top_frames, on_top])
 	_check(absf(settled - top) < 0.35, "she stays on the top (%.2f vs %.2f)" % [settled, top])
 	_check(all_launches == 0, "no pad fires at any point of the walk in or the pull-up (%d launches)" % all_launches)
+
+
+## Walk one leg of the approach to a waypoint, by input only.
+##
+## This is the shared `_walk_to` with the two things that made the route depend
+## on the machine taken out. The leg is measured in physics frames, not
+## wall-clock seconds, so a loaded machine cannot cut it short of the waypoint;
+## and the dodge sidesteps without jumping, so nothing lifts her off the floor
+## before the measured jump. The dodge itself is kept: a wall in the way is
+## still walked round the way a player would. `_walk_to` keeps its own
+## dodge-jump for every other probe. A leg that still ends short is walked again
+## from where she stands, so the route is the same set of waypoints on a quiet
+## and a loaded machine.
+func _leg(target: Vector3, tolerance: float, max_frames := 240) -> bool:
+	for attempt in 3:
+		if await _leg_once(target, tolerance, max_frames):
+			return true
+		_note("leg to %s ended short, walking it again" % str(target))
+	return false
+
+
+func _leg_once(target: Vector3, tolerance: float, max_frames: int) -> bool:
+	var best := 1.0e9
+	var stuck := 0
+	var dodges := 0
+	var dodge_side := KEY_D
+	var same_side := 0
+	var reached := false
+	_key(KEY_W, true)
+	for t in max_frames:
+		if not Input.is_action_pressed("forward"):
+			Input.action_press("forward")
+			move_fallbacks += 1
+		if not explorer.active:
+			_ensure_playing()
+		var flat := target - explorer.global_position
+		flat.y = 0.0
+		if flat.length() <= tolerance:
+			reached = true
+			break
+		await _turn_to(explorer.global_position + flat, 0.10)
+		await physics_frame
+		if flat.length() < best - 0.05:
+			best = flat.length()
+			stuck = 0
+		else:
+			stuck += 1
+		if stuck > 40:
+			stuck = 0
+			dodges += 1
+			_key(KEY_W, false)
+			# Hold one side for a few attempts before switching, as `_walk_to`
+			# does: alternating on every dodge just bounces off the same prop.
+			same_side += 1
+			if same_side > 3:
+				same_side = 0
+				dodge_side = KEY_A if dodge_side == KEY_D else KEY_D
+			_key(dodge_side, true)
+			await _frames(26)
+			_key(dodge_side, false)
+			_key(KEY_W, true)
+	_key(KEY_W, false)
+	Input.action_release("forward")
+	await _frames(6)
+	if dodges > 0:
+		_note("leg to %s dodged %d time(s)" % [str(target), dodges])
+	return reached
 
 
 func _until_grounded() -> void:
