@@ -571,8 +571,10 @@ func _warm_hidden_views() -> void:
 	# ~0.7 s behind the veil. Every other zone still synthesizes on the travel
 	# that reaches it, as it did before 11.22; prewarming all three cost ~2 s of
 	# hidden handoff for stalls no probe had measured.
-	if is_instance_valid(sound):
-		sound.prewarm_themes(["wishing-lights"])
+	# 180: this synthesis measured 597 ms idle and 1,351 ms with 8 of 12 cores busy,
+	# and it is for a zone the child reaches minutes later. It now synthesizes on
+	# the travel that reaches it, the same way every other zone theme does; that
+	# travel pays about 0.6 s when it happens. Control is what this piece buys.
 	mark_from = _perf_mark("audio", mark_from)
 	# Make the authored but still-hidden props render once. Record the exact
 	# owner visibility before touching it so the cold-open state is restored
@@ -595,6 +597,16 @@ func _warm_hidden_views() -> void:
 		spatial.visible = true
 	print("PERF warm unhidden=%d of %d radius=%.0f" % [hidden.size(), hidden_total, WARM_UNHIDE_RADIUS])
 	mark_from = _perf_mark("unhide", mark_from)
+	# 180: the first turn after control measured 540.9 / 543.9 / 545.7 ms in three
+	# runs of three, on the frame the child first looks sideways. The turned view
+	# compiles geometry the opening shot never drew, so two frames at plus and
+	# minus 35 degrees of yaw pay it here. These two frames are always spent.
+	for turn in [-0.61, 0.61]:
+		warm_camera.global_position = explorer.global_position + Vector3(0.0, 2.4, 6.0).rotated(Vector3.UP, turn)
+		warm_camera.look_at(explorer.global_position + Vector3.UP * 1.2, Vector3.UP)
+		warm_camera.current = true
+		await get_tree().process_frame
+	mark_from = _perf_mark("turn", mark_from)
 	# 176: this ring used to warm every authored point on the island, twice
 	# over, and measured 12,118 ms of a 14,620 ms sweep. Only the points the
 	# first controllable frame can see earn a blocking pose now; everything
