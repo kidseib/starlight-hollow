@@ -176,7 +176,7 @@ it is not in `run_suite.sh` because it needs a window.
 | `qa_169_pad_bed` (the 169 clearance bar) | **6/0** — 0 tall vertices inside 1.6 m at all three pads |
 | `qa_165_falls_cost` (frame cost) | **3/0** in each of three runs |
 | Full suite, run 1 (`godot/build/qa/171-suite1`) | **63 entries, 2,939 PASS lines, 0 FAIL, exit 0** |
-| Full suite, run 2 (`godot/build/qa/171-suite2`) | SUITE2 |
+| Full suite, run 2 (`godot/build/qa/171-suite2`) | **63 entries, 2,939 PASS lines, 0 FAIL, exit 0** — identical to run 1 |
 
 ## What is not proven
 

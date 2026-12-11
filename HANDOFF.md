@@ -18,7 +18,7 @@ colliders**; Peaks dress **7 draws / 634 pieces** (first time written down,
 `docs/qa/171-falls-look-2.md`). Cost 1920x1050 chase camera, three runs:
 **12.55-12.76 ms (78.4-79.7 fps)**, apron +0.02 to +0.23 ms, no spiked pair,
 **9.46 ms margin** to the 22.22 ms floor. `qa_169_pad_bed` **6/0**. Stills
-`docs/qa/171-falls-look-2/171-01..03`. Suite: **63 entries, 2,939 PASS lines, 0 FAIL, exit 0** (`godot/build/qa/171-suite1`); **running** (`godot/build/qa/171-suite2`).
+`docs/qa/171-falls-look-2/171-01..03`. Suite, twice: **63 entries, 2,939 PASS lines, 0 FAIL, exit 0** (`godot/build/qa/171-suite1`) and the same again (`godot/build/qa/171-suite2`); `north_walk` 16/0 in both.
 Detail `docs/iterations/171-falls-look-2.md`. **Open: nobody has played it, the
 mid-distance vertical is untried from a viewpoint that can see it, and no
 weak-hardware frame number exists.**
