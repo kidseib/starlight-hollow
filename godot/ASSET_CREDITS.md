@@ -245,3 +245,15 @@ file name and the correction. Credit fixes are release-blocking.
 ## Alpha 9.1 scene assembly
 
 The Grove approach reuses the existing credited nature meshes. Its authored tree placements use the island ground sampler. The treadle, spring cap, glade steps and path-facing tree face are original Godot scene geometry. These use metres, Y-up, and ground-centred origins for interactable props. Station approaches and the central aisle remain clear of the tree placements.
+
+## Project-generated place pass (191)
+
+- The Meadow market's rope, two posts, six cloth pennants, three hanging
+  lanterns and one warm light, and the far-bank post on the pond bridge, are all
+  built from the project's own `Scenery` primitives in
+  `godot/world/meadow_world.gd` (`_build_places_pass`). No third-party mesh,
+  texture, audio clip or reference image is added by this pass.
+- The pennant tints are the stall awnings' existing palette plus one cream and one
+  green, so the credits for the stalls' colours already cover them.
+- No new sound was added. The market voice remains open; it needs a baked bell
+  clip at -16 LUFS on the game's own bus.

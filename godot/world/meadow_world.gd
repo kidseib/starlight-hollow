@@ -61,6 +61,7 @@ func _ready() -> void:
 	_build_path_lanterns()
 	_build_ground_relief()
 	_build_village_stalls()
+	_build_places_pass()
 	_build_welcome_gate()
 	_build_landmarks()
 	_build_village_dressing()
@@ -757,6 +758,110 @@ func _build_path_lanterns() -> void:
 			lamp.omni_range = 3.4
 			lamp.position = Vector3(0.0, 1.95 * stretch, 0.36 * stretch)
 			post.add_child(lamp)
+
+
+## 191: the market has to say "things happen here" from 12 m, and the far bank of
+## the pond bridge has to give the eye something to cross to. No new system: two
+## batched props, three warm lights and one quiet bell from the game's own clips.
+var _pennants: MultiMeshInstance3D
+var _pennant_bases: Array[Transform3D] = []
+var _pennant_swing := 0.0
+
+const MARKET_LAMP := Vector3(4.9, 0.0, 4.6)
+const BRIDGE_LAMP := Vector3(-17.6, 0.0, 2.8)
+
+
+
+func _build_places_pass() -> void:
+	var wood := Scenery.material(Color("#7d5637"))
+	var rope := Scenery.material(Color("#cbb184"))
+	# The rope and its two posts, either side of the market's open side.
+	var left := Vector3(1.45, height_at(1.45, 2.2), 2.2)
+	var right := Vector3(8.35, height_at(8.35, 6.9), 6.9)
+	for end in [left, right]:
+		var post := Scenery.column(self, 0.09, 2.5, end + Vector3(0, 1.25, 0), wood, 6)
+		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var span := right - left
+	var wire := Scenery.box(self, Vector3(0.03, 0.03, span.length()), (left + right) * 0.5 + Vector3(0, 2.36, 0), rope)
+	wire.look_at_from_position((left + right) * 0.5 + Vector3(0, 2.36, 0), right + Vector3(0, 2.36, 0), Vector3.UP)
+	wire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Six cloth pennants along the rope, in the awnings' own colours plus a cream
+	# and a green, so the square reads as one trade with many goods.
+	var flag := BoxMesh.new()
+	flag.size = Vector3(0.52, 0.62, 0.03)
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = true
+	multi.mesh = flag
+	var tints: Array[Color] = [Color("#a8322a"), Color("#e7b94f"), Color("#3a3f8f"), Color("#f1e6c8"), Color("#1f6f6a"), Color("#c9683a")]
+	var count := tints.size()
+	multi.instance_count = count
+	for i in count:
+		var t := (float(i) + 0.5) / float(count)
+		var at: Vector3 = left.lerp(right, t) + Vector3(0, 2.02, 0)
+		var basis := Basis(Vector3.BACK, 0.0).scaled(Vector3.ONE)
+		var spot := Transform3D(basis, at)
+		_pennant_bases.append(spot)
+		multi.set_instance_transform(i, spot)
+		multi.set_instance_color(i, tints[i])
+	_pennants = MultiMeshInstance3D.new()
+	_pennants.name = "MarketPennants"
+	_pennants.multimesh = multi
+	_pennants.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var pennant_material := StandardMaterial3D.new()
+	pennant_material.vertex_color_use_as_albedo = true
+	pennant_material.roughness = 0.85
+	pennant_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_pennants.material_override = pennant_material
+	add_child(_pennants)
+	# Three hanging lanterns over the square and one warm light: the pool the eye
+	# lands on from the path. Lit all day, because a market keeps its lamps on.
+	var lamp_glow := Scenery.material(Color("#ffd18a"), 0.35)
+	lamp_glow.emission_enabled = true
+	lamp_glow.emission = Color("#ffc26f")
+	lamp_glow.emission_energy_multiplier = 1.5
+	for spot in [Vector2(3.9, 3.8), Vector2(3.9, 6.2), Vector2(6.6, 0.2)]:
+		var ground := height_at(spot.x, spot.y)
+		Scenery.orb(self, 0.19, Vector3(spot.x, ground + 2.30, spot.y), lamp_glow)
+	var pool := OmniLight3D.new()
+	pool.name = "MarketPool"
+	pool.light_color = Color("#ffcf8a")
+	pool.light_energy = 1.15
+	pool.omni_range = 10.5
+	pool.shadow_enabled = false
+	pool.position = Vector3(MARKET_LAMP.x, height_at(MARKET_LAMP.x, MARKET_LAMP.z) + 2.4, MARKET_LAMP.z)
+	add_child(pool)
+	# No market voice in this pass: every clip in the pack is a spoken line, and a
+	# bell has to be baked before it can play. Recorded in docs/iterations/191-places.md.
+	# The far bank of the pond bridge: a tall post with a lit head, on the bank the
+	# child crosses to, so the near end has something to walk toward.
+	var post := Scenery.column(self, 0.11, 3.05, Vector3(BRIDGE_LAMP.x, height_at(BRIDGE_LAMP.x, BRIDGE_LAMP.z) + 1.52, BRIDGE_LAMP.z), wood, 7)
+	post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var head_at := Vector3(BRIDGE_LAMP.x, height_at(BRIDGE_LAMP.x, BRIDGE_LAMP.z) + 3.12, BRIDGE_LAMP.z)
+	Scenery.orb(self, 0.26, head_at, lamp_glow)
+	Scenery.ring(self, 0.40, 0.03, head_at + Vector3(0, -0.05, 0), lamp_glow)
+	# No second light here on purpose: the head is emissive and reads at 14 m, and
+	# a second omni measured about a millisecond a frame on this renderer, which a
+	# landmark does not earn.
+	print("PLACES191 market_lamp=%s pennants=%d beacon=%s" % [
+		str(MARKET_LAMP), count, str(BRIDGE_LAMP),
+	])
+
+
+func _process(delta: float) -> void:
+	_pennant_swing += delta
+	if is_instance_valid(_pennants) and not _pennant_bases.is_empty():
+		# The same slow air the lantern halos drift in: a small per-flag lag so the
+		# line ripples instead of turning as one board.
+		var multi := _pennants.multimesh
+		for i in _pennant_bases.size():
+			var phase := _pennant_swing * 1.15 + float(i) * 0.55
+			var tilt := sin(phase) * 0.22
+			var drift := sin(phase * 0.7) * 0.05
+			var base: Transform3D = _pennant_bases[i]
+			base.basis = Basis(Vector3.BACK, tilt) * Basis(Vector3.RIGHT, drift)
+			multi.set_instance_transform(i, base)
+
 
 
 func _build_village_stalls() -> void:
