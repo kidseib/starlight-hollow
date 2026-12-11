@@ -120,8 +120,16 @@ func apply_hour(key: String, announce := true) -> void:
 		sky.sky_curve = float(spec.get("sky_curve", 0.20))
 		sky.sun_angle_max = 22.0
 	RenderStyle.apply_environment(environment, zone_id == "meadow", horizon)
+	# The story's light: every zone lantern the child relights thins the fog and
+	# lifts the ambient a little, everywhere, until the night visibly pulls back.
+	# The multiplier is computed from the save each time, never accumulated.
+	var lit := 0
+	if host != null and host.get("checkpoint") != null:
+		lit = host.checkpoint.story_lantern_count()
+	var fog_far := maxf(0.55, 1.0 - 0.06 * float(lit))
+	var ambient_lift := 1.0 + 0.04 * float(lit)
 	environment.ambient_light_color = ambient
-	environment.ambient_light_energy = float(spec.get("ambient_energy", RenderStyle.AMBIENT_ENERGY))
+	environment.ambient_light_energy = float(spec.get("ambient_energy", RenderStyle.AMBIENT_ENERGY)) * ambient_lift
 	environment.background_energy_multiplier = float(spec.get("background_energy", 0.82))
 	# Exposure stays on the shared baseline; the hour changes colour, sun and
 	# atmosphere rather than re-grading the whole game and breaking the style
@@ -129,7 +137,8 @@ func apply_hour(key: String, announce := true) -> void:
 	environment.tonemap_exposure = RenderStyle.EXPOSURE
 	environment.fog_enabled = fog_density > 0.0
 	environment.fog_light_color = fog_color
-	environment.fog_density = minf(fog_density, 0.0010)
+	environment.fog_density = minf(fog_density, 0.0010) * fog_far
+	print("STORY_NIGHT zone=%s hour=%s lit=%d fog=%.6f ambient=%.3f" % [zone_id, key, lit, environment.fog_density, environment.ambient_light_energy])
 	environment.fog_sky_affect = float(spec.get("fog_sky_affect", 0.10))
 	environment.fog_aerial_perspective = float(spec.get("fog_aerial", 0.0))
 	if is_instance_valid(sun):

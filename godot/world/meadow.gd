@@ -865,7 +865,17 @@ func _begin_play() -> void:
 			progress.story["opening-lantern-ask"] = true
 			progress.write()
 			_frame_opening_destination()
-			_record(opening.intro_line())
+			# Moss finishes the job in the child's ear while the child already
+			# has the controls: three short lines, no box to dismiss.
+			if not progress.story.get("story-open-told", false):
+				progress.story["story-open-told"] = true
+				progress.write()
+				_record(["story-open-three", "The way north is shut. The first lantern is past the market."])
+				line_queue.append(["story-open-four", "Light it and the path opens. That is all."])
+				line_queue.append(["story-open-five", "Take what the light leaves. You will need it."])
+				line_queue.append(opening.intro_line())
+			else:
+				_record(opening.intro_line())
 	elif _opening_arc():
 		# Honey's lantern ask is the only opening line. The old onboarding
 		# caption was a worksheet instruction and must not return after the
@@ -1480,6 +1490,10 @@ func _load_island(id: String, previous := "") -> void:
 	island.hour_hinted.connect(_queue_or_record)
 	island.bundle_gathered.connect(garden.gather)
 	island.lantern_lit.connect(_on_lantern_lit)
+	island.lantern_state.connect(func(dark: bool) -> void:
+		if is_instance_valid(sound):
+			sound.set_eater(dark)
+	)
 	island.shard_found.connect(func(line: Array) -> void:
 		_record(line)
 		_refresh_status()
@@ -1779,8 +1793,28 @@ func _travel(id: String) -> void:
 	opening_step = -1
 	hud.practice_step = -1
 	_refresh_status()
+	# The zone the child just left gets one line from its owner, once, and that
+	# line is the arrival's only narration: it is why the place is worth leaving.
+	var leave := _leaving_line(previous)
+	if not leave.is_empty():
+		_record(leave)
+		return
 	if not _opening_arc() and not _story_intro():
 		_guide()
+
+
+func _leaving_line(zone_id: String) -> Array:
+	if zone_id.is_empty() or not progress.zone_lantern_lit(zone_id):
+		return []
+	if progress.story.get("leave-" + zone_id, false):
+		return []
+	var spec: Dictionary = IslandRuntime.ZONE_LANTERNS.get(zone_id, {})
+	var line: Array = spec.get("leave", [])
+	if line.size() < 2:
+		return []
+	progress.story["leave-" + zone_id] = true
+	progress.write()
+	return line
 
 
 func _set_sky(palette: Dictionary) -> void:

@@ -2051,7 +2051,178 @@
       "pool": "second-run",
       "ms": 4800,
       "bytes": 36507
+    },
+    "story-open-one": {
+      "hash": "92cddc71855d",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "You came. Good. We did not think anyone would come.",
+      "pool": "story",
+      "ms": 3425,
+      "bytes": 28551
+    },
+    "story-open-two": {
+      "hash": "31c4648c4ab9",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The lanterns are going out. One by one.",
+      "pool": "story",
+      "ms": 3100,
+      "bytes": 25455
+    },
+    "story-open-three": {
+      "hash": "d3441acd8c2c",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The way north is shut. The first lantern is past the market.",
+      "pool": "story",
+      "ms": 4250,
+      "bytes": 34552
+    },
+    "story-open-four": {
+      "hash": "783bb8ff7d3a",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "Light it and the path opens. That is all.",
+      "pool": "story",
+      "ms": 2950,
+      "bytes": 24616
+    },
+    "story-open-five": {
+      "hash": "c7167f03b3a7",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "Take what the light leaves. You will need it.",
+      "pool": "story",
+      "ms": 2775,
+      "bytes": 23445
+    },
+    "story-first-wick": {
+      "hash": "57ec2b03fd7f",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The first lantern is dark. Its wick hides in the Grove storybook.",
+      "pool": "story",
+      "ms": 4450,
+      "bytes": 36888
+    },
+    "moss-light-meadow": {
+      "hash": "9c10d0a48023",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "One lantern back. The Grove way is open now.",
+      "pool": "story",
+      "ms": 3575,
+      "bytes": 28466
+    },
+    "moss-light-grove": {
+      "hash": "a45feb1979cf",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The Grove is brighter. Tally will pretend she did not notice.",
+      "pool": "story",
+      "ms": 4050,
+      "bytes": 32965
+    },
+    "tally-light-falls": {
+      "hash": "5c9ba9c2552d",
+      "voice": "af_bella",
+      "speed": 1,
+      "text": "You lit it. Hm. The mill can turn tonight.",
+      "pool": "story",
+      "ms": 3725,
+      "bytes": 30978
+    },
+    "tally-light-peaks": {
+      "hash": "85d65fa1459e",
+      "voice": "af_bella",
+      "speed": 1,
+      "text": "Up here too. Do not look down. I looked down.",
+      "pool": "story",
+      "ms": 3600,
+      "bytes": 30513
+    },
+    "boat-light-words": {
+      "hash": "e913e82054b2",
+      "voice": "bm_lewis",
+      "speed": 1,
+      "text": "You read the dark. The Cove door knows you now.",
+      "pool": "story",
+      "ms": 3950,
+      "bytes": 29769
+    },
+    "boat-light-cove": {
+      "hash": "02e71cc84079",
+      "voice": "bm_lewis",
+      "speed": 1,
+      "text": "The tide left a light. Take the last one too.",
+      "pool": "story",
+      "ms": 3850,
+      "bytes": 28155
+    },
+    "moss-light-hollow": {
+      "hash": "0c384fc4c05c",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The Hollow is lit. Listen. The wind has a hum in it.",
+      "pool": "story",
+      "ms": 3900,
+      "bytes": 31311
+    },
+    "moss-leave-meadow": {
+      "hash": "793aa0c12a68",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "Go on. The Grove is listening.",
+      "pool": "story",
+      "ms": 2500,
+      "bytes": 20945
+    },
+    "moss-leave-grove": {
+      "hash": "4773ac926f42",
+      "voice": "af_heart",
+      "speed": 1,
+      "text": "The trees will tell the next one you came.",
+      "pool": "story",
+      "ms": 2625,
+      "bytes": 22401
+    },
+    "tally-leave-falls": {
+      "hash": "0a53bbb5ddd3",
+      "voice": "af_bella",
+      "speed": 1,
+      "text": "The wheel is turning. That is thanks, from the mill.",
+      "pool": "story",
+      "ms": 3525,
+      "bytes": 29179
+    },
+    "tally-leave-peaks": {
+      "hash": "6c8e70bc4c07",
+      "voice": "af_bella",
+      "speed": 1,
+      "text": "Down you go. I will watch the sky.",
+      "pool": "story",
+      "ms": 3100,
+      "bytes": 24942
+    },
+    "boat-leave-words": {
+      "hash": "7c96bc0fabbf",
+      "voice": "bm_lewis",
+      "speed": 1,
+      "text": "Say the door's name on your way out.",
+      "pool": "story",
+      "ms": 3175,
+      "bytes": 24426
+    },
+    "boat-leave-cove": {
+      "hash": "ac7cf9e2af75",
+      "voice": "bm_lewis",
+      "speed": 1,
+      "text": "The tide keeps what you leave. Bring nothing.",
+      "pool": "story",
+      "ms": 3450,
+      "bytes": 26086
     }
   },
-  "updated": "2026-12-10T18:15:17.110Z"
+  "updated": "2026-12-11T16:49:16.665Z"
 }

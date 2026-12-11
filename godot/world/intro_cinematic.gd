@@ -30,6 +30,14 @@ var cold_open_done := false
 var finish_at := 0.0
 var snore_time := 0.0
 var honey_recoil := 0.0
+## The opening's first seconds: black, wind and one star, with Moss speaking
+## under it. The cover lifts on its own at `REVEAL_AT`, so the child is standing
+## at the Meadow edge with the controls in hand long before the beat is over.
+const COVER_OPENS := 4.9
+const COVER_FADE := 1.5
+var cover: CanvasLayer
+var shade: ColorRect
+var star: Label
 
 
 func setup(content: AdventureContent, meadow_world: MeadowWorld, explorer: Explorer, game_hud: Control, speech: AudioStreamPlayer, guide: Honey, sound_effects = null, beat: ColdOpen = null) -> void:
@@ -105,14 +113,47 @@ func play() -> bool:
 		honey.position = Vector3(4.0, 2.6, 15.5)
 		honey.rotation = Vector3.ZERO
 		honey.visible = true
+	_build_cover()
+	if is_instance_valid(effects):
+		effects.wind_on(true)
 	_speak_next()
 	return true
+
+
+## Black, one star. Built on the frame play begins, before the first line, and
+## freed when the cover has fully lifted; it never blocks input.
+func _build_cover() -> void:
+	if is_instance_valid(cover):
+		cover.queue_free()
+	cover = CanvasLayer.new()
+	cover.layer = 20
+	add_child(cover)
+	shade = ColorRect.new()
+	shade.color = Color(0.0, 0.0, 0.0, 1.0)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cover.add_child(shade)
+	star = Label.new()
+	star.text = "✦"
+	star.add_theme_font_size_override("font_size", 58)
+	star.modulate = Color("#f7f2df")
+	star.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	star.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	star.set_anchors_preset(Control.PRESET_FULL_RECT)
+	star.offset_top = -180.0
+	star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cover.add_child(star)
 
 
 func finish() -> void:
 	if not playing:
 		return
 	playing = false
+	if is_instance_valid(effects):
+		effects.wind_on(false)
+	if is_instance_valid(cover):
+		cover.queue_free()
+		cover = null
 	finished_once = true
 	if is_instance_valid(voice):
 		voice.stop()
@@ -137,6 +178,13 @@ func _process(delta: float) -> void:
 	look.y += sin(elapsed * 0.55) * 0.10
 	camera.look_at(look, Vector3.UP)
 	tree_glow.light_energy = 0.35 + eased * 1.0
+	# The cover lifts on the clock, not on the voice, so a slow line can never
+	# hold the child on the black screen.
+	if is_instance_valid(shade):
+		var lifted := clampf((elapsed - COVER_OPENS) / COVER_FADE, 0.0, 1.0)
+		shade.color.a = 1.0 - lifted
+		if is_instance_valid(star):
+			star.modulate.a = 1.0 - lifted
 	if snore_time > 0.0:
 		snore_time = maxf(0.0, snore_time - delta)
 		tree_glow.light_energy += sin((0.55 - snore_time) * 28.0) * 0.9

@@ -12,6 +12,9 @@ signal sparkle_found(id: String)
 signal bundle_gathered(kind: String)
 signal shard_found(line: Array)
 signal lantern_lit(id: String)
+## True while the zone's story lantern is dark: the Eater's hum runs under the
+## wind, and stops when the child lights it.
+signal lantern_state(dark: bool)
 signal hour_hinted(line: Array)
 signal quest_completed(quest: IslandQuest)
 
@@ -22,6 +25,7 @@ const BouncePadScript := preload("res://world/bounce_pad.gd")
 const WindColumnScript := preload("res://world/wind_column.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
+const ZoneLanternScript := preload("res://world/adventure/zone_lantern.gd")
 ## Collision layer reserved for walkable terrain, used by the trail builder.
 const TERRAIN_LAYER := 4
 
@@ -58,6 +62,47 @@ const OPENING_LAMP_LINES := {
 	"grove": ["return-grove-7e2b4c11", "A paper lantern in the grove. It is keeping the arch company."],
 	"words": ["return-words-5a9f2d33", "A little lantern by the gate. The words glow on its glass."],
 }
+## The story's one job per zone: one dark standing lantern beside the way out.
+## Its light opens the next zone's arch in the Meadow; `next` names that zone.
+## Every line is spoken through the same one channel as the rest of the game.
+const ZONE_LANTERNS := {
+	"meadow": {
+		"next": "grove",
+		"light": ["moss-light-meadow", "One lantern back. The Grove way is open now."],
+		"leave": ["moss-leave-meadow", "Go on. The Grove is listening."],
+	},
+	"grove": {
+		"next": "falls",
+		"light": ["moss-light-grove", "The Grove is brighter. Tally will pretend she did not notice."],
+		"leave": ["moss-leave-grove", "The trees will tell the next one you came."],
+	},
+	"falls": {
+		"next": "peaks",
+		"light": ["tally-light-falls", "You lit it. Hm. The mill can turn tonight."],
+		"leave": ["tally-leave-falls", "The wheel is turning. That is thanks, from the mill."],
+	},
+	"peaks": {
+		"next": "words",
+		"light": ["tally-light-peaks", "Up here too. Do not look down. I looked down."],
+		"leave": ["tally-leave-peaks", "Down you go. I will watch the sky."],
+	},
+	"words": {
+		"next": "cove",
+		"light": ["boat-light-words", "You read the dark. The Cove door knows you now."],
+		"leave": ["boat-leave-words", "Say the door's name on your way out."],
+	},
+	"cove": {
+		"next": "hollow",
+		"light": ["boat-light-cove", "The tide left a light. Take the last one too."],
+		"leave": ["boat-leave-cove", "The tide keeps what you leave. Bring nothing."],
+	},
+	"hollow": {
+		"next": "",
+		"light": ["moss-light-hollow", "The Hollow is lit. Listen. The wind has a hum in it."],
+		"leave": [],
+	},
+}
+var zone_lantern: ZoneLantern
 var meadow_answer
 var friends: Array[Node3D] = []
 var friends_by_id: Dictionary = {}
@@ -197,6 +242,7 @@ func _ready() -> void:
 			print("CoveStaticBatch: %d group(s), %d source mesh(es) -> %d draw(s)" % [int(batch.groups), int(batch.sources), int(batch.nodes)])
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
+	_add_zone_lantern()
 	if id == "grove":
 		_add_meadow_answer()
 	if OPENING_LAMP_SPOTS.has(id):
@@ -407,6 +453,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 	if opening_lamp != null:
 		opening_lamp.wake(bool(checkpoint.story.get("star-lantern-lit", false)))
 		opening_lamp.tick(delta, explorer)
+	if zone_lantern != null:
+		zone_lantern.tick(delta, explorer)
 	if not enabled:
 		return
 	time += delta
@@ -2283,6 +2331,30 @@ func _add_opening_lamp() -> void:
 	add_child(opening_lamp)
 	opening_lamp.setup(at, OPENING_LAMP_LINES[id])
 	opening_lamp.spoke.connect(func(line: Array) -> void: narrated.emit(line))
+
+
+## Built before the warmup finishes, so the dark lantern is one more thing the
+## child can see from the path and not a first draw on the frame it is touched.
+func _add_zone_lantern() -> void:
+	var spec: Dictionary = ZONE_LANTERNS.get(id, {})
+	if spec.is_empty():
+		return
+	var arch := AdventureContent.vec(definition.spawn)
+	if not definition.portals.is_empty():
+		arch = AdventureContent.vec(definition.portals[0].at)
+	var approach := AdventureContent.vec(definition.spawn) - arch
+	approach.y = 0.0
+	if approach.length_squared() < 0.01:
+		approach = Vector3(0, 0, -1)
+	# Ten metres in from the arch, on the arrival side: the child meets the
+	# lantern on the way out, not after walking past the door it opens.
+	var at := arch + approach.normalized() * 10.0
+	zone_lantern = ZoneLanternScript.new()
+	zone_lantern.name = "ZoneLantern"
+	zone_lantern.setup(self, id, at, String(spec.next), spec.light, spec.leave)
+	zone_lantern.lit.connect(func(_zone: String, line: Array) -> void: narrated.emit(line))
+	zone_lantern.eater_state.connect(func(dark: bool) -> void: lantern_state.emit(dark))
+	add_child(zone_lantern)
 
 
 func _add_meadow_answer() -> void:

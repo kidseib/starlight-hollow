@@ -175,3 +175,41 @@ Baked with the same offline Kokoro pass, before use.
 | `secret-post-9c4e5a12` | af_sky | 1.05 | 36,593 | A smooth pebble behind the gate post. It is still warm from the sun. |
 | `return-grove-7e2b4c11` | af_sky | 1.05 | 34,614 | A paper lantern in the grove. It is keeping the arch company. |
 | `return-words-5a9f2d33` | af_sky | 1.05 | 31,688 | A little lantern by the gate. The words glow on its glass. |
+
+## Authored lines added by the story pass (piece 175)
+
+Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, Vorbis 48 kHz mono)
+and levelled with `godot/tools/audio/normalise_voice.mjs` to -16 LUFS, band
+-17..-15, ceiling -2.0 dBTP. Measured: 19 of 19 in band, -16.86 to -15.99 LUFS,
+highest true peak -2.28 dBTP. Ids are listed in `preload.txt`.
+
+| id | voice | speed | clip bytes | text |
+| --- | --- | --- | --- | --- |
+| `story-open-one` | af_heart (Moss) | 1.0 | 36,661 | You came. Good. We did not think anyone would come. |
+| `story-open-two` | af_heart (Moss) | 1.0 | 31,530 | The lanterns are going out. One by one. |
+| `story-open-three` | af_heart (Moss) | 1.0 | 35,017 | The way north is shut. The first lantern is past the market. |
+| `story-open-four` | af_heart (Moss) | 1.0 | 30,480 | Light it and the path opens. That is all. |
+| `story-open-five` | af_heart (Moss) | 1.0 | 29,413 | Take what the light leaves. You will need it. |
+| `story-first-wick` | af_heart (Moss) | 1.0 | 46,507 | The first lantern is dark. Its wick hides in the Grove storybook. |
+| `moss-light-meadow` | af_heart (Moss) | 1.0 | 35,530 | One lantern back. The Grove way is open now. |
+| `moss-light-grove` | af_heart (Moss) | 1.0 | 42,319 | The Grove is brighter. Tally will pretend she did not notice. |
+| `tally-light-falls` | af_bella (Tally) | 1.0 | 38,639 | You lit it. Hm. The mill can turn tonight. |
+| `tally-light-peaks` | af_bella (Tally) | 1.0 | 38,568 | Up here too. Do not look down. I looked down. |
+| `boat-light-words` | bm_lewis (Paper Boat) | 1.0 | 37,223 | You read the dark. The Cove door knows you now. |
+| `boat-light-cove` | bm_lewis (Paper Boat) | 1.0 | 37,557 | The tide left a light. Take the last one too. |
+| `moss-light-hollow` | af_heart (Moss) | 1.0 | 39,167 | The Hollow is lit. Listen. The wind has a hum in it. |
+| `moss-leave-meadow` | af_heart (Moss) | 1.0 | 25,495 | Go on. The Grove is listening. |
+| `moss-leave-grove` | af_heart (Moss) | 1.0 | 28,571 | The trees will tell the next one you came. |
+| `tally-leave-falls` | af_bella (Tally) | 1.0 | 35,470 | The wheel is turning. That is thanks, from the mill. |
+| `tally-leave-peaks` | af_bella (Tally) | 1.0 | 30,726 | Down you go. I will watch the sky. |
+| `boat-leave-words` | bm_lewis (Paper Boat) | 1.0 | 29,779 | Say the door's name on your way out. |
+| `boat-leave-cove` | bm_lewis (Paper Boat) | 1.0 | 33,069 | The tide keeps what you leave. Bring nothing. |
+
+## Lines replaced by the story pass
+
+`opening-cold-open-ahem`, `opening-cold-open-sunbeams`, the three
+`opening-cinematic-*` history lines and `opening-lantern-ask` are no longer
+spoken: the first four contradicted the spine (a snoring tree, sunbeams first,
+Honey in the opening) and the last was 23 words. Their clips stay in the pack
+until a later cleanup; `opening.intro` now names `story-first-wick`, and
+`opening.cinematic` names `story-open-one`/`-two`.

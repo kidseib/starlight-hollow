@@ -14,7 +14,15 @@ const IDLE_MUSIC_DB := 1.8
 const IDLE_AMBIENCE_DB := -3.4
 const DUCKED_MUSIC_DB := -4.2
 const DUCKED_AMBIENCE_DB := -11.9
+## The Eater is never seen: it is a low hum under the wind, one layer deep,
+## and it stops when the zone's lantern is lit. `EATER_*` are its two states,
+## measured at the bus, not guessed.
+const EATER_DARK_DB := -26.0
+const EATER_LIT_DB := -80.0
 var music: AudioStreamPlayer
+var eater: AudioStreamPlayer
+var eater_dark := true
+var wind_bed: AudioStreamPlayer
 var ambient: AudioStreamPlayer
 var effects: AudioStreamPlayer
 var steps: AudioStreamPlayer
@@ -34,6 +42,11 @@ var ducked := false
 
 func _ready() -> void:
 	music = AudioStreamPlayer.new()
+	eater = AudioStreamPlayer.new()
+	eater.stream = _eater_stream()
+	eater.volume_db = EATER_DARK_DB
+	eater.autoplay = false
+	add_child(eater)
 	ambient = AudioStreamPlayer.new()
 	effects = AudioStreamPlayer.new()
 	steps = AudioStreamPlayer.new()
@@ -83,6 +96,54 @@ func _ready() -> void:
 		"sneeze": _noise(0.16, 0.22),
 	}
 	_set_theme("meadow")
+	eater.play()
+
+
+## 7 s of a very low two-tone bed with a slow beat between the two. It is not a
+## melody and it is never explained; it sits under the wind at -26 dB.
+func _eater_stream() -> AudioStreamWAV:
+	var count := roundi(7.0 * RATE)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	for i in count:
+		var time := float(i) / RATE
+		# The beat is 0.11 Hz, so the loop holds one slow swell and no click.
+		var swell := 0.65 + 0.35 * sin(TAU * time / 7.0)
+		var sample := sin(TAU * 47.0 * time) * 0.55 + sin(TAU * 63.0 * time) * 0.30
+		sample += sin(TAU * 94.0 * time) * 0.10 * swell
+		var fade := minf(1.0, minf(time / 0.6, (7.0 - time) / 0.6))
+		bytes.encode_s16(i * 2, roundi(clampf(sample * swell * fade, -1.0, 1.0) * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = count
+	return stream
+
+
+## The zone owns its lantern, not the mixer. The mixer only follows the flag.
+func set_eater(dark: bool) -> void:
+	eater_dark = dark
+	if not eater.playing:
+		eater.play()
+
+
+## The opening's wind is the same noise the world uses, held under a loop so
+## the black screen has a world behind it before anything is visible.
+func wind_on(on: bool) -> void:
+	if on:
+		if wind_bed == null:
+			wind_bed = AudioStreamPlayer.new()
+			var stream := _noise(1.2, 0.14)
+			stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			stream.loop_end = roundi(1.2 * RATE)
+			wind_bed.stream = stream
+			wind_bed.volume_db = -9.0
+			add_child(wind_bed)
+		wind_bed.play()
+	elif is_instance_valid(wind_bed):
+		wind_bed.stop()
 
 
 func _theme_stream(id: String) -> AudioStreamWAV:
@@ -233,6 +294,11 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 	effects.volume_db = move_toward(effects.volume_db, effect_target, delta * 40.0)
 	steps.volume_db = move_toward(steps.volume_db, step_target, delta * 40.0)
 	trail_chimes.volume_db = move_toward(trail_chimes.volume_db, chime_target, delta * 40.0)
+	# The hum follows the lane, not a timer: dark is -26 dB, lit fades to -80.
+	if is_instance_valid(eater):
+		if not eater.playing:
+			eater.play()
+		eater.volume_db = move_toward(eater.volume_db, EATER_DARK_DB if eater_dark else EATER_LIT_DB, delta * 18.0)
 	if not ambient.playing:
 		ambient.play()
 	step_time = maxf(0, step_time - delta)
@@ -356,6 +422,10 @@ func _noise(length: float, gain: float) -> AudioStreamWAV:
 
 func stop() -> void:
 	music.stop()
+	if is_instance_valid(eater):
+		eater.stop()
+	if is_instance_valid(wind_bed):
+		wind_bed.stop()
 	ambient.stop()
 	effects.stop()
 	steps.stop()

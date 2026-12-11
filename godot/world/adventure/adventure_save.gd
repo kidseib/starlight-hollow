@@ -44,6 +44,10 @@ var shards := {}
 var placed := {}
 var grotto := false
 var story := {}
+## Zones whose way was opened by a story lantern, not by the star order.
+## The story loop's own key: lighting a zone's lantern adds its next zone, and
+## `island_unlocked` honours it beside the stars. An older save loads it empty.
+var lantern_ways := {}
 var return_lights := {}
 var quests := {}
 var quest_items := {}
@@ -84,7 +88,13 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
-	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true, "meadow-return-lit": true}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true, "meadow-return-lit": true, "story-open-told": true}
+	# The story loop's own flags, one pair per zone: its lantern lit, its owner's
+	# line on leaving already heard. Content owns the zone list, so the whitelist
+	# cannot fall behind the world.
+	for zone_id: String in content.zones:
+		story_ids["lantern-" + zone_id] = true
+		story_ids["leave-" + zone_id] = true
 	for page_id: String in STORY_PAGE_IDS:
 		story_ids[page_id] = true
 	for quest: Dictionary in content.quests.values():
@@ -134,6 +144,10 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	story = _known_ids(latest.get("story"), story_ids)
+	var way_ids := {}
+	for zone_id: String in content.zones:
+		way_ids[zone_id] = true
+	lantern_ways = _known_ids(latest.get("lantern_ways"), way_ids)
 	# Repair the mutually exclusive Grove endings before deriving the narrative
 	# flag from story_pages; deriving first would turn two stale page ids into
 	# two stale narrative flags and lose the ending the save actually names.
@@ -198,7 +212,7 @@ func write() -> void:
 	file.store_string(JSON.stringify({
 		"version": 1, "revision": revision, "profile": profile, "zone": zone, "ended": ended,
 		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "story_pages": story_pages.keys(), "collected": collected.keys(),
-		"story": story.keys(), "return_lights": return_lights.keys(),
+		"story": story.keys(), "lantern_ways": lantern_ways.keys(), "return_lights": return_lights.keys(),
 		"hours": hours,
 		"quests": quests.keys(), "quest_items": quest_items.keys(),
 		"bundles": bundles, "gifts": gifts, "gates": gates.keys(), "arbor": arbor, "wishes": wishes, "legacy_bonus": legacy_bonus,
@@ -217,6 +231,20 @@ func write() -> void:
 	checkpoint = revision
 
 
+## How many zone lanterns are lit. The night pulls back with each one, and the
+## Eater's hum gets quieter: both read this number, so they cannot disagree.
+func story_lantern_count() -> int:
+	var count := 0
+	for zone_id: String in content.zones:
+		if story.get("lantern-" + zone_id, false):
+			count += 1
+	return count
+
+
+func zone_lantern_lit(zone_id: String) -> bool:
+	return bool(story.get("lantern-" + zone_id, false))
+
+
 func hour_for(zone_id: String) -> String:
 	var chosen: Variant = hours.get(zone_id, "")
 	if chosen is String and HourRules.is_known(content, chosen):
@@ -233,6 +261,10 @@ func set_hour(zone_id: String, hour_key: String) -> bool:
 
 func island_unlocked(id: String) -> bool:
 	if id == "meadow":
+		return true
+	# A story lantern opens its next zone directly. This is additive: every
+	# rule below still applies, so a save that never lights one behaves as it did.
+	if lantern_ways.has(id):
 		return true
 	if id == "hollow":
 		return ended or wishes > 0
