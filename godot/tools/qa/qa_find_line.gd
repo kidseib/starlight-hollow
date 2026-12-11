@@ -24,6 +24,10 @@ const BUSY := {
 func _scenario() -> void:
 	await _wait_control()
 	_watch_captions()
+	# The story-line case runs first, in the quiet Meadow: a later walk can set off
+	# a resident's line, and an interrupting line clearing the queue is its own
+	# policy, not the find's.
+	await _story_kept()
 	for zone: String in FINDS:
 		game.progress.stars[zone] = true
 	game.progress.write()
@@ -73,6 +77,38 @@ func _forced_caption() -> void:
 	_check(busy, "A line is speaking before the forced caption")
 	_check(not game.voice.playing, "The forced caption takes the channel")
 	_check(game.hud.caption.text.contains("no recording"), "The forced caption reaches the HUD")
+
+
+## A find takes the channel, but it must not throw away a story line that was
+## holding for its turn. The line waits in `queued_recording`; after the find
+## has spoken the line must still reach the voice channel.
+func _story_kept() -> void:
+	var story := ["landmark-cove", "This lighthouse has kept every boat safe. Its light still remembers the way home."]
+	await _go("meadow", true)
+	game._record(BUSY["grove"])
+	await _frames(8)
+	_check(game.voice.playing, "A line speaks before the find cuts in")
+	game.queued_recording = story
+	var clip: AudioStream = game.catalog.clip("secret-crate-2f9a1c40")
+	_check(clip != null, "The find's clip is baked")
+	game._speak(clip, "A tiny brass bell on top of the crate! It rings when the wind finds it.", true)
+	await _frames(6)
+	print("FIND story_kept playing=%s held=%s" % [_playing_path().get_file(), str(game.queued_recording == story)])
+	_check(_playing_path().contains("secret-crate"), "The find's clip takes the channel")
+	_check(game.queued_recording == story, "The find does not throw away the story line held for its turn")
+	var kept := await _waits_for("landmark-cove", 14.0)
+	_check(kept, "The story line held for its turn still speaks after the find")
+
+
+func _waits_for(fragment: String, seconds: float) -> bool:
+	var deadline := Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < deadline:
+		if _playing_path().contains(fragment):
+			print("FIND story_kept heard=%s" % fragment)
+			return true
+		await physics_frame
+	print("FIND story_kept missing=%s path=%s" % [fragment, _playing_path().get_file()])
+	return false
 
 
 func _playing_path() -> String:

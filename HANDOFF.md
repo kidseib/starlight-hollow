@@ -1,6 +1,15 @@
 # Starlight Hollow — agent handoff
 
-Updated: 10 December 2026 (155). The newest work is **the child holds the tools**.
+Updated: 11 December 2026 (161). The newest work is **one loudness for every
+spoken line**. All 833 Oggs were measured and given one fixed gain to -16 LUFS
+(±1 dB band): 831 land in it, median -16.47, highest true peak -1.75 dBTP, nothing
+clips. In the running game a line peaks 28.7 dB over the loudest effect when both
+play and sits 19.3 dB over the summed beds. Gates: suite 59/59 SUITE PASSED, pad
+30/0, voice_channel 8/0, find_line 27/0 (new held-story-line case), meadow_return
+14/0, mix_margin 5/0. Detail: `docs/qa/161-audio-mix.md`. Next: a person listens —
+nobody has heard this mix, and how the limited plosives sound is still open.
+
+Updated: 10 December 2026 (155). The previous work is **the child holds the tools**.
 The Starbolt and the Leafwhisk ride a BoneAttachment3D on hand.R in third person
 with one seat written in bone space, so every clip carries them; first person
 keeps its view model alone. qa_held_tool 24/0, cost -0.3 fps. The stamped build
