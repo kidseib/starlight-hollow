@@ -13,6 +13,8 @@ Release notes for every build are generated from this file by
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
 ## Unreleased
+
+- The half-second freeze on the first camera turn is gone. Nothing on screen moves differently: the game now draws the small glowing sprites it was going to show during the opening cover, so the turn no longer waits for them.
 - **The opening hands you the controls sooner.** The game used to wait until the world had finished drawing before it let you move; now you move first and the last pictures finish a moment later.
 - **The game starts at the same speed on a busy computer.** The opening no longer waits for the world to finish drawing before it hands you the controls: you get them first, and the last pictures finish a moment later. On a quiet machine you control the child about three quarters of a second sooner than before.
 - **The lantern no longer stutters when it catches.** The warm pool of light is ready before you light it, so the moment of the relight runs at the same speed as the rest of the game.

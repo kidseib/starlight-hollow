@@ -509,6 +509,12 @@ func _perf_mark(label: String, since: int) -> int:
 const WARM_SWEEP_BUDGET_MS := 0
 
 
+## 182: the sprite stage may spend this much of the sweep and no more. A fast
+## machine reaches it with ~2.8 s spent and the stage costs 976 ms; a busy one
+## reaches it with ~5.2 s spent, skips the stage, and keeps its control time.
+const SPRITE_WARM_BUDGET_MS := 4000
+
+
 ## 179: a warm step only costs anything on the frame that draws it. Under load
 ## the HUD's first draw alone took 4.1-5.0 s, so past the budget the sweep stops
 ## asking for frames and hands control instead; the step it did not reach warms
@@ -689,6 +695,63 @@ func _warm_hidden_views() -> void:
 	# appear once focus is enabled at the opening, so a pre-focus view warms
 	# neither their textures nor their layouts.
 	mark_from = _perf_mark("labels", mark_from)
+	# 182: the first turned view stalled 446-546 ms inside draw submission and the
+	# resource is the billboard sprite program. Hiding the twenty Sprite3D nodes
+	# removed the stall (worst 539 -> 12.6 ms, 0 frames over 22.2 ms); hiding the
+	# MultiMeshInstance3D (537 ms), the Label3D (530 ms) or the CPUParticles3D
+	# (537 ms) left it in place. The geometry warm already draws every turned
+	# view, so this is not a view the cover misses: it is the sprite program and
+	# its texture, built on the first sprite the turned view happens to draw. Each
+	# authored sprite is redrawn once, in front of the warm camera, as a copy that
+	# carries the same settings; the real nodes are never moved or shown.
+	var sprites_warmed := 0
+	var copies: Array[Sprite3D] = []
+	# A QA switch, so the cost this stage pays can be measured against a run that
+	# skips it; it never ships on in play.
+	# 182: this stage is worth 976 ms idle and about 2.2 s with 8 of 12 cores busy,
+	# and under load the first turn never stalled (worst 35 ms, not at the turn), so
+	# a busy machine pays nothing for it and the warm stays a fast-machine cost.
+	# Measured: idle reaches this stage with ~2.8 s of sweep spent, loaded ~5.2 s.
+	var skip_sprite_warm := OS.get_environment("STARLIGHT_QA_NO_SPRITE_WARM") == "1" \
+		or Time.get_ticks_msec() - sweep_budget_start > SPRITE_WARM_BUDGET_MS
+	for node: Node in find_children("*", "Sprite3D", true, false):
+		if skip_sprite_warm:
+			break
+		var source := node as Sprite3D
+		if source == null or source.texture == null:
+			continue
+		var copy := Sprite3D.new()
+		copy.texture = source.texture
+		copy.shaded = source.shaded
+		copy.billboard = source.billboard
+		copy.alpha_cut = source.alpha_cut
+		copy.transparent = source.transparent
+		copy.no_depth_test = source.no_depth_test
+		copy.double_sided = source.double_sided
+		copy.texture_filter = source.texture_filter
+		copy.render_priority = source.render_priority
+		copy.modulate = source.modulate
+		copy.pixel_size = source.pixel_size
+		copy.hframes = source.hframes
+		copy.vframes = source.vframes
+		copy.frame = source.frame
+		add_child(copy)
+		copies.append(copy)
+		sprites_warmed += 1
+	# One frame draws all of them: twenty frames cost 1,261 ms of control, one
+	# frame draws the same program and textures for a fraction of that. The warm
+	# camera keeps the pose the stage above left it in: moving it to a new place
+	# drew a view the cover had never drawn and cost 1,028 ms for the pose alone.
+	for index in copies.size():
+		var column := float(index % 5) - 2.0
+		var row := float(index / 5)
+		copies[index].global_position = warm_camera.global_position - warm_camera.global_basis.z * 2.4 \
+			+ warm_camera.global_basis.x * column * 0.35 + warm_camera.global_basis.y * (row * 0.22 - 0.2)
+	await get_tree().process_frame
+	for copy: Sprite3D in copies:
+		copy.queue_free()
+	print("PERF warm sprites=%d" % sprites_warmed)
+	mark_from = _perf_mark("sprites", mark_from)
 	# 176 removed two whole stages from this sweep, by measurement: the lesson
 	# board / portal close-ups (167 ms) and the twelve-pose walk-in sweep
 	# (170 ms). Neither is in the first controllable frame, and both are drawn

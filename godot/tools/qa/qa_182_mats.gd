@@ -1,0 +1,121 @@
+extends "res://tools/qa/qa_base.gd"
+
+## Piece 182: per-material first-draw cost. The turn the fill probe makes (22 px
+## of mouse motion, 0.0027 rad a pixel) is measured against a second camera at
+## the child's eye, so the set of meshes the turn newly draws can be worked out
+## without turning anything. Each of those materials is then drawn once, alone,
+## in front of the child, with a control frame either side, and the frame delta
+## is that material's first-draw cost.
+
+const TURN_PX := 22.0
+const RADS_PER_PX := 0.0027
+const MAX_CANDIDATES := 60
+
+
+func _mat_of(mesh_instance: MeshInstance3D) -> Material:
+	var material: Material = mesh_instance.material_override
+	if material == null and mesh_instance.mesh != null and mesh_instance.mesh.get_surface_count() > 0:
+		material = mesh_instance.mesh.surface_get_material(0)
+	return material
+
+
+func _in_view(camera: Camera3D, item: MeshInstance3D) -> bool:
+	return camera.is_position_in_frustum(item.get_aabb().get_center())
+
+
+func _candidates() -> Array[Dictionary]:
+	## Meshes the turned view draws that the control view does not.
+	var look_camera := Camera3D.new()
+	look_camera.fov = explorer.camera.fov
+	look_camera.near = explorer.camera.near
+	look_camera.far = explorer.camera.far
+	look_camera.cull_mask = explorer.camera.cull_mask
+	root.add_child(look_camera)
+	var eye: Vector3 = explorer.camera.global_position
+	look_camera.global_position = eye
+	look_camera.look_at(eye + Vector3(sin(-TURN_PX * RADS_PER_PX), 0.0, cos(-TURN_PX * RADS_PER_PX)), Vector3.UP)
+	var found: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or not item.is_visible_in_tree() or item.mesh == null:
+			continue
+		if _in_view(explorer.camera, item) or not _in_view(look_camera, item):
+			continue
+		var material := _mat_of(item)
+		if material == null:
+			continue
+		var rid := material.get_rid()
+		if seen.has(rid):
+			continue
+		seen[rid] = true
+		found.append({"material": material, "mesh": item.mesh, "node": item})
+	look_camera.queue_free()
+	return found
+
+
+func _time_frame() -> float:
+	var last := Time.get_ticks_usec()
+	await RenderingServer.frame_post_draw
+	return float(Time.get_ticks_usec() - last) / 1000.0
+
+
+func _scenario() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
+	var waited := 0
+	while waited < 1600 and not (is_instance_valid(explorer) and explorer.active):
+		await physics_frame
+		waited += 1
+	_check(is_instance_valid(explorer) and explorer.active, "Control arrives")
+	await _frames(4)
+	var list := _candidates()
+	print("MATS182 candidates=%d" % list.size())
+	_check(not list.is_empty(), "The turn brings new material into view")
+	# One probe prop in front of the child. A surface override with the same
+	# material object on a simple quad builds the same shader variant, so this is
+	# the same pipeline the real prop pays for.
+	var probe := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.55, 0.3)
+	probe.mesh = quad
+	probe.visible = false
+	explorer.camera.add_child(probe)
+	probe.position = Vector3(0, 0, -1.2)
+	var floor_ms := 0.0
+	var controls := 0
+	for i in 6:
+		probe.visible = false
+		await RenderingServer.frame_post_draw
+		var base := await _time_frame()
+		floor_ms += base
+		controls += 1
+	floor_ms /= float(maxi(controls, 1))
+	print("MATS182 floor_ms=%.2f" % floor_ms)
+	var total := 0.0
+	var counted := 0
+	for entry: Dictionary in list.slice(0, MAX_CANDIDATES):
+		var material: Material = entry.material
+		probe.visible = false
+		await RenderingServer.frame_post_draw
+		var before := await _time_frame()
+		probe.material_override = material
+		probe.visible = true
+		await RenderingServer.frame_post_draw
+		var with_material := await _time_frame()
+		probe.visible = false
+		probe.material_override = null
+		var rid := material.get_rid()
+		var label := material.get_class()
+		if material is ShaderMaterial:
+			var shader: Shader = (material as ShaderMaterial).shader
+			label = "shader:" + (shader.resource_path.get_file() if shader != null else "?")
+		print("MATS182_COST rid=%d cost=%.1f base=%.1f with=%.1f %s node=%s" % [
+			rid, with_material - before, before, with_material, label, str((entry.node as Node).name),
+		])
+		total += maxf(with_material - before, 0.0)
+		counted += 1
+	print("MATS182_TOTAL materials=%d sum_cost=%.1f mean=%.1f" % [
+		counted, total, total / float(maxi(counted, 1)),
+	])
+	_check(counted > 0, "At least one material was timed")
