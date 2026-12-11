@@ -30,6 +30,8 @@ TESTS=(
   "touch_arc||tools/qa/qa_touch_arc.gd"
   "village_stalls||tools/qa/qa_village_stalls.gd"
   "ledge_grip||tools/qa/qa_ledge_beat.gd"
+  "bounce_pad||tools/qa/qa_bounce_pad.gd"
+  "wind_lift||tools/qa/qa_wind_lift.gd"
   "third_person||tools/qa/qa_third_person.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"

@@ -1,0 +1,131 @@
+extends "res://tools/qa/qa_base.gd"
+
+## The rising wind (162), measured with the real body in the real Falls.
+##
+## What it proves: a glide into the column climbs instead of sinking, at a
+## measured rate; the lift stops at the column's cap so it cannot throw her out of
+## the world; leaving the column lets go in the same frame with no burst of speed;
+## and the ride ends on the stone perch she cannot reach any other way. It runs in
+## third person and in first person, and the glide is held with `jump_hold`, which
+## is the touch button's own state, then with the jump action a pad's A sets.
+
+
+func _scenario() -> void:
+	if not await _go("falls", true):
+		_check(false, "the probe reaches the Falls")
+		return
+	var island = game.island
+	var ex = game.explorer
+	var column = island.wind
+	_check(column != null, "the Falls carries one wind column")
+	_check(island.wind_perch != null, "the column has one high place to reach")
+	if column == null or island.wind_perch == null:
+		return
+	var perch_top := float(island.wind_perch.get_meta("top"))
+	var ground := float(column.base_y)
+	print("WIND column at=%s base=%.2f cap=%.2f r=%.2f lift=%.2f accel=%.2f perch_top=%.2f perch_above_ground=%.2f" % [
+		str(column.position), ground, float(column.cap_y), float(column.RADIUS),
+		float(column.LIFT_SPEED), float(column.LIFT_ACCEL), perch_top, perch_top - ground,
+	])
+	_check(perch_top - ground >= 5.0, "the perch is higher than any jump or glide reaches today (%.2f m over a 2.88 m jump)" % (perch_top - ground))
+	var grabbed := 0
+	for shelf in get_nodes_in_group("ledge_shelves"):
+		if shelf.global_position.distance_to(island.wind_perch.global_position) < 3.0:
+			grabbed += 1
+	_check(grabbed == 0, "the perch has no grab lip, so the wind is the only way up")
+
+	var sound: Node = game.sound
+	var climb := await _ride(column, "third", false)
+	_check(sound.clips.has("wind"), "the wind has its own sound")
+	_check(sound.effects.stream == sound.clips["wind"], "the wind sound played when the column caught the glide")
+	_check(climb >= 1.0 and climb <= 2.2, "a glide in the column climbs at 1.0-2.2 m/s (%.2f m/s)" % climb)
+	# Touch path: the same hold the touch jump button sets, in first person.
+	game.explorer.third_person = false
+	game.explorer._apply_view()
+	await _frames(4)
+	var climb_first := await _ride(column, "first", true)
+	_check(climb_first >= 1.0 and climb_first <= 2.2, "first person climbs at the same rate (%.2f m/s)" % climb_first)
+	game.explorer.third_person = true
+	game.explorer._apply_view()
+	await _frames(2)
+
+
+## Ride once: enter gliding, climb to the cap, read the rate, then glide east onto
+## the perch and stand there. Returns the measured climb rate in m/s.
+func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
+	var ex = game.explorer
+	var base: float = column.base_y
+	var cap: float = column.cap_y
+	ex.velocity = Vector3(0, -1.35, 0)
+	ex.global_position = Vector3(column.position.x, base + 1.5, column.position.z)
+	ex.gliding = true
+	ex.glide_time = 1.0
+	if touch_hold:
+		ex.jump_hold = true
+	else:
+		Input.action_press("jump")
+	var catches_before: int = ex.wind_catches
+	var entered := false
+	for i in 30:
+		await physics_frame
+		if ex.in_wind:
+			entered = true
+			break
+	_check(entered, "%s: the glide is caught by the column" % view)
+	if not entered:
+		Input.action_release("jump")
+		ex.jump_hold = false
+		return 0.0
+	# Climb: sample the body's own height over one second, then ride to the cap.
+	var y0: float = ex.global_position.y
+	var t0 := Time.get_ticks_usec()
+	var peak := y0
+	var speed_max := 0.0
+	var over_cap := 0
+	var rate := 0.0
+	var releases_before: int = ex.wind_releases
+	var sampled := false
+	for i in 420:
+		await physics_frame
+		peak = maxf(peak, ex.global_position.y)
+		speed_max = maxf(speed_max, ex.velocity.y)
+		if ex.global_position.y > cap + 0.2:
+			over_cap += 1
+		if not sampled and i == 60:
+			var span := float(Time.get_ticks_usec() - t0) / 1000000.0
+			rate = (ex.global_position.y - y0) / maxf(span, 0.001)
+			sampled = true
+		if not ex.in_wind:
+			break
+	print("WIND %s entered=%s catches=%d peak=%.2f cap=%.2f rate=%.2f max_vy=%.2f over_cap_frames=%d" % [
+		view, str(entered), ex.wind_catches - catches_before, peak, cap, rate, speed_max, over_cap,
+	])
+	_check(ex.wind_catches - catches_before == 1, "%s: one glide entry counts once (%d)" % [view, ex.wind_catches - catches_before])
+	_check(peak >= base + 4.0, "%s: the column carries her at least 4 m up her own glide could not (%.2f)" % [view, peak - base])
+	_check(over_cap == 0, "%s: the lift stops at its cap and never throws her above it (%d frames above)" % [view, over_cap])
+	# Glide east onto the perch: the lift has ended, and the ordinary sink resumes.
+	await _turn_to(game.island.wind_perch.global_position + Vector3(0, 0.2, 0), 0.05)
+	Input.action_press("forward")
+	var released := false
+	var vy_on_release := 0.0
+	for i in 300:
+		await physics_frame
+		if not released and not ex.in_wind:
+			released = true
+			vy_on_release = ex.velocity.y
+		if ex.is_on_floor() and ex.global_position.y > base + 3.0:
+			break
+	Input.action_release("forward")
+	Input.action_release("jump")
+	ex.jump_hold = false
+	var perch_top := float(game.island.wind_perch.get_meta("top"))
+	var on_perch := absf(ex.global_position.y - perch_top) < 0.35
+	print("WIND %s exit released=%s releases=%d vy=%.2f end_y=%.2f perch_top=%.2f on_perch=%s" % [
+		view, str(released), ex.wind_releases - releases_before, vy_on_release,
+		ex.global_position.y, perch_top, str(on_perch),
+	])
+	_check(released, "%s: leaving the column lets go in the same frame" % view)
+	_check(ex.wind_releases - releases_before == 1, "%s: the release counts once (%d)" % [view, ex.wind_releases - releases_before])
+	_check(vy_on_release > -3.5, "%s: the exit has no downward burst (%.2f m/s)" % [vy_on_release])
+	_check(on_perch, "%s: the ride ends on the perch she could not reach before (%.2f vs %.2f)" % [view, ex.global_position.y, perch_top])
+	return rate

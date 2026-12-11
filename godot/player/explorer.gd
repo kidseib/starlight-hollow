@@ -15,6 +15,11 @@ signal wall_touched(normal: Vector3)
 ## One pull-up over a stone lip: the only way onto a ledge that is higher
 ## than a jump's feet height.
 signal pulled_up
+## A leaf pad threw the child. The game answers with a boing.
+signal bounced(pad_name: String)
+## The wind column caught the glide, or let it go.
+signal wind_caught
+signal wind_released
 signal view_changed(third_person: bool)
 
 @onready var camera: Camera3D = $Camera
@@ -122,6 +127,23 @@ var grab_shelf: Node3D = null
 var last_jump_usec := 0
 var grab_latency_ms := -1.0
 var gliding := false
+## The wind: one force on top of the glide, never a retune of it.
+var in_wind := false
+var wind_catches := 0
+var wind_releases := 0
+## Leaf pads. `pad_launch_y` and `pad_peak_y` are what the probes read to quote
+## the launch height; `last_bounce_height` is the last full flight.
+var pad_launches := 0
+var pad_launch_y := 0.0
+var pad_peak_y := 0.0
+var last_bounce_height := 0.0
+## The launch camera: a dip then a rise, driven as a damped spring so it can
+## never snap. Metres, added to the eye and to the chase camera's head.
+var pad_bob := 0.0
+var pad_bob_v := 0.0
+## True from a pad launch until she touches the floor: the jump-cut looks at the
+## jump button, and a pad must not be cut short by a child who let go.
+var spring_air := false
 var glide_time := 0.0
 var feedback_events := 0
 var camera_push := Vector3.ZERO
@@ -501,21 +523,33 @@ func _physics_process(delta: float) -> void:
 	if not grounded:
 		glide_time += delta
 		var holding_jump := jump_hold or Input.is_action_pressed("jump")
-		if velocity.y > 0.0 and not holding_jump:
+		var column: Node3D = _wind_at(global_position)
+		if column != null and holding_jump and velocity.y < column.LIFT_SPEED:
+			# The wind outranks the sink while she holds the glide inside it: the
+			# same glide climbs at the column's own rate. It stops at the cap,
+			# because `contains` is false above it, and the sink resumes there.
+			gliding = true
+			if not in_wind:
+				column.caught()
+			velocity.y = move_toward(velocity.y, column.LIFT_SPEED, column.LIFT_ACCEL * delta)
+			# The air holds her over the column's own axis instead of carrying
+			# her forward out of it. It is gentle: a child who steers still
+			# leaves, and the moment she is outside `contains` the lift is gone.
+			var to_axis := Vector3(column.position.x - global_position.x, 0.0, column.position.z - global_position.z)
+			velocity.x = move_toward(velocity.x, to_axis.x * 1.2, AIR_ACCEL * 0.5 * delta)
+			velocity.z = move_toward(velocity.z, to_axis.z * 1.2, AIR_ACCEL * 0.5 * delta)
+		elif velocity.y > 0.0 and not holding_jump and not spring_air:
 			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * JUMP_CUT * delta)
 		elif velocity.y <= 0.0 and holding_jump and glide_time >= GLIDE_MIN_AIR:
 			gliding = true
 			velocity.y = move_toward(velocity.y, GLIDE_FALL, GLIDE_GRAVITY * delta)
-			# Holding forward carries the launch speed instead of dropping onto
-			# the same spot. With no stick input, preserve the forward momentum.
-			if direction.length_squared() < 0.001:
-				direction = -basis.z
-			var carry := direction.normalized() * GLIDE_CARRY
-			velocity.x = move_toward(velocity.x, carry.x, AIR_ACCEL * 0.55 * delta)
-			velocity.z = move_toward(velocity.z, carry.z, AIR_ACCEL * 0.55 * delta)
+			_glide_carry(direction, delta)
 		else:
 			var apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
 			velocity.y -= GRAVITY * apex * delta
+		_wind_state(column != null and gliding and not grounded)
+	if grounded:
+		_wind_state(false)
 	grab_grace = maxf(grab_grace - delta, 0.0)
 	if jump_buffer > 0.0 and grab_grace <= 0.0 and (grounded or coyote > 0.0):
 		last_jump_usec = Time.get_ticks_usec()
@@ -541,10 +575,14 @@ func _physics_process(delta: float) -> void:
 	var fall_speed := velocity.y
 	var was_floor := is_on_floor()
 	move_and_slide()
+	if not is_on_floor():
+		pad_peak_y = maxf(pad_peak_y, global_position.y)
 	was_grounded = is_on_floor()
 	if was_grounded and not was_floor and fall_speed < -2.0:
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
 		landed.emit()
+		last_bounce_height = pad_peak_y - pad_launch_y
+		spring_air = false
 		land_timer = 0.37
 		fun_feedback(0.55 if fall_speed < -7.0 else 0.35, "land")
 		# The landing carries weight: a short body squash, a puff at the feet
@@ -569,11 +607,23 @@ func _physics_process(delta: float) -> void:
 			fun_feedback(0.28, "wall")
 	# The dip settles over about a fifth of a second, so a land reads as
 	# weight and not as a flicker.
-	landing_dip = move_toward(landing_dip, 0.0, delta * 0.45)
+		landing_dip = move_toward(landing_dip, 0.0, delta * 0.45)
+	pad_bob_v += (-62.0 * pad_bob - 9.0 * pad_bob_v) * delta
+	pad_bob += pad_bob_v * delta
+	if absf(pad_bob) < 0.0004 and absf(pad_bob_v) < 0.01:
+		pad_bob = 0.0
+		pad_bob_v = 0.0
 	land_timer = maxf(0.0, land_timer - delta)
 	land_squash = move_toward(land_squash, 0.0, delta * 4.5)
 	body.scale = body_base_scale * Vector3(1.0 + 0.05 * land_squash,
 		1.0 - 0.10 * land_squash, 1.0 + 0.05 * land_squash)
+	# A leaf pad under her feet throws her far above a jump. Asked only on the
+	# floor, so one landing can only ever fire one pad.
+	if is_on_floor() and velocity.y <= 0.2 and grab_state == 0:
+		for pad in get_tree().get_nodes_in_group("bounce_pads"):
+			if pad.can_launch(global_position):
+				_bounce(pad)
+				break
 	turn_cooldown = maxf(0.0, turn_cooldown - delta)
 	# A turn in radians per second, not per frame: the pad's look caps at 2.1
 	# rad/s, so a per-frame delta would never see a real pad turn.
@@ -592,7 +642,7 @@ func _physics_process(delta: float) -> void:
 	interact_timer = maxf(0.0, interact_timer - delta)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
-	var eye_height := 1.42 + bob + landing_dip
+	var eye_height := 1.42 + bob + landing_dip + pad_bob
 	if not third_person:
 		camera.position = Vector3(0, eye_height, 0) + camera_push
 		_resolve_camera_collision(delta, eye_height)
@@ -721,6 +771,52 @@ func _resolve_camera_collision(delta: float, eye_height: float) -> void:
 
 ## One tiny camera/tool answer shared by pickups, landings, puffs and wall
 ## touches. It never changes position, so it cannot make a child miss a jump.
+## The pad's launch. The pad paints and sounds itself; this only sets the speed
+## and the camera, so the movement numbers stay in one file.
+func _bounce(pad: Node3D) -> void:
+	pad.launch()
+	velocity.y = float(pad.LAUNCH_SPEED)
+	gliding = false
+	glide_time = 0.0
+	jumped_since_land = true
+	jump_buffer = 0.0
+	pending_jump = false
+	pad_launches += 1
+	spring_air = true
+	pad_launch_y = global_position.y
+	pad_peak_y = global_position.y
+	pad_bob = -0.15
+	pad_bob_v = -1.1
+	landing_dip = -0.09
+	fov_kick = 2.2
+	fun_feedback(0.95, "bounce")
+	_rumble(0.26, 0.42, 120)
+	bounced.emit(String(pad.id))
+
+
+## The column the child's feet are inside, or null.
+func _wind_at(at: Vector3) -> Node3D:
+	for column in get_tree().get_nodes_in_group("wind_columns"):
+		if column.contains(at):
+			return column
+	return null
+
+
+## One enter and one leave per glide, so the sound and the pad kick fire once.
+func _wind_state(on: bool) -> void:
+	if on == in_wind:
+		return
+	in_wind = on
+	if on:
+		wind_catches += 1
+		wind_caught.emit()
+		fun_feedback(0.40, "wind")
+		_rumble(0.10, 0.16, 70)
+	else:
+		wind_releases += 1
+		wind_released.emit()
+
+
 func fun_feedback(strength: float, _kind := "") -> void:
 	fun_kick = maxf(fun_kick, clampf(strength, 0.0, 1.2))
 	feedback_events += 1
@@ -954,7 +1050,7 @@ func toggle_view() -> void:
 func _update_chase_camera(delta: float) -> void:
 	# The landing dip rides on the chase camera too, so a land has weight in
 	# third person and not only under a first-person eye.
-	var head := global_position + Vector3(0, 1.45 + landing_dip, 0)
+	var head := global_position + Vector3(0, 1.45 + landing_dip + pad_bob, 0)
 	var offset := Vector3(CAM_SIDE, CAM_HEIGHT, CAM_DISTANCE)
 	offset = Basis(Vector3.RIGHT, clampf(look_pitch, -0.9, 0.9)) * offset
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
@@ -1089,3 +1185,15 @@ func _muzzle_point() -> Vector3:
 		if hand >= 0:
 			return body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand).origin
 	return muzzle.global_position
+
+
+## Holding forward carries the launch speed instead of dropping onto the same
+## spot. With no stick input the forward momentum is kept. Shared by the glide
+## and by the wind, so a ride in the column steers exactly like a glide.
+func _glide_carry(direction: Vector3, delta: float) -> void:
+	var dir := direction
+	if dir.length_squared() < 0.001:
+		dir = -basis.z
+	var carry := dir.normalized() * GLIDE_CARRY
+	velocity.x = move_toward(velocity.x, carry.x, AIR_ACCEL * 0.55 * delta)
+	velocity.z = move_toward(velocity.z, carry.z, AIR_ACCEL * 0.55 * delta)

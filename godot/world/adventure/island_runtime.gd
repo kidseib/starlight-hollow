@@ -18,6 +18,8 @@ signal quest_completed(quest: IslandQuest)
 const WishingLights = preload("res://world/adventure/wishing_lights.gd")
 const RegionalEnding = preload("res://world/adventure/regional_ending.gd")
 const FallsSluice = preload("res://world/adventure/falls_sluice.gd")
+const BouncePadScript := preload("res://world/bounce_pad.gd")
+const WindColumnScript := preload("res://world/wind_column.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 ## Collision layer reserved for walkable terrain, used by the trail builder.
@@ -31,6 +33,10 @@ var lessons: Array[LessonStation] = []
 var portals: Array[Node3D] = []
 var opening_lamp
 var ledge: Node3D = null
+## The two new ways to move (162). Both live in the Falls.
+var bounce_pads: Array[Node3D] = []
+var wind: Node3D = null
+var wind_perch: Node3D = null
 
 ## One small standing lantern per opening zone, just off the path, asleep
 ## until the Star Lantern wakes. The point of it is the second visit.
@@ -191,6 +197,7 @@ func _ready() -> void:
 		_add_ledge()
 		_add_falls_edge()
 		_add_falls_middle()
+		_add_move_toys()
 	if id == "grove":
 		_add_grove_edges()
 	_add_landmark()
@@ -444,6 +451,10 @@ func tick(delta: float, explorer: Explorer) -> void:
 			portal_reached.emit(portal.get_meta("destination"))
 			return
 	_tick_landmark(delta, explorer.reduced_motion)
+	for pad in bounce_pads:
+		pad.tick(delta, explorer.reduced_motion)
+	if is_instance_valid(wind):
+		wind.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(hour):
 		hour.tick(delta, explorer)
 	if is_instance_valid(wishing_lights):
@@ -1077,6 +1088,16 @@ func _place_berry(adventure_route: bool) -> void:
 ## the arch the child arrives through, so following it lands them where it is.
 ## Built at boot and hidden, so the mesh and its material are warm before the
 ## child can see them; the flag only turns the light on.
+## Turns the two toys off for a control frame in the cost probe.
+func set_move_toys_visible(on: bool) -> void:
+	for pad in bounce_pads:
+		pad.visible = on
+	if is_instance_valid(wind):
+		wind.visible = on
+	if is_instance_valid(wind_perch):
+		wind_perch.visible = on
+
+
 func _add_ledge() -> void:
 	var at := Vector3(4.2, 0.0, 24.0)
 	var ground := _ground_at(at.x, at.z)
@@ -1084,6 +1105,65 @@ func _add_ledge() -> void:
 	ledge.name = "LedgeShelf"
 	add_child(ledge)
 	ledge.setup(at, ground, 2.9)
+
+
+## The Falls ledge beat, built beside the worn stones so the child walks into it.
+## Two new ways to move, both after the opening arc and both in the Falls.
+##
+## The leaf pads throw her 4.8 m up from a 2.88 m jump, and the two beside the
+## stone shelf at (4.2, 24) make its 3.19 m top a shortcut instead of a climb.
+## The wind column lifts a glide, so she climbs to a stone perch that was not
+## reachable before. Nothing here changes a movement constant.
+func _add_move_toys() -> void:
+	for spec in [
+		["pad-shelf-south", Vector3(4.2, 0.0, 26.35)],
+		["pad-shelf-north", Vector3(4.2, 0.0, 21.65)],
+		["pad-trail", Vector3(9.2, 0.0, 28.4)],
+	]:
+		var spot: Vector3 = spec[1]
+		var pad = BouncePadScript.new()
+		pad.name = "BouncePad_" + String(spec[0])
+		add_child(pad)
+		pad.build(spot, _ground_at(spot.x, spot.z), String(spec[0]))
+		bounce_pads.append(pad)
+	var perch_at := Vector3(14.0, 0.0, 24.0)
+	_add_wind_perch(perch_at)
+	wind = WindColumnScript.new()
+	wind.name = "WindColumn"
+	add_child(wind)
+	wind.build(Vector3(11.0, 0.0, 24.0), _ground_at(11.0, 24.0), 6.75)
+
+
+## The one high place the wind reaches. It stands 6.4 m over the Falls floor on
+## purpose: a jump peaks at 2.88 m, a glide sinks, and the shelf grabs are for a
+## lip you can put both hands on. The column is the only way up, and the child
+## sees the perch from the arrival path before she can stand on it.
+func _add_wind_perch(at: Vector3) -> void:
+	var ground := _ground_at(at.x, at.z)
+	const HEIGHT := 6.4
+	var stone := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.30), 0.96)
+	var pale := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))), 0.96)
+	var moss := Scenery.material(Color("#6f8f52"), 0.10)
+	wind_perch = Node3D.new()
+	wind_perch.name = "WindPerch"
+	add_child(wind_perch)
+	wind_perch.position = Vector3(at.x, ground, at.z)
+	Scenery.box(wind_perch, Vector3(3.6, HEIGHT, 3.6), Vector3(0, HEIGHT * 0.5, 0), stone)
+	Scenery.box(wind_perch, Vector3(3.9, 0.22, 3.9), Vector3(0, HEIGHT - 0.11, 0), pale)
+	Scenery.box(wind_perch, Vector3(3.2, 0.06, 3.2), Vector3(0, HEIGHT + 0.01, 0), moss)
+	Scenery.box(wind_perch, Vector3(0.9, 0.5, 0.7), Vector3(-0.7, HEIGHT - 0.6, 1.25), stone)
+	var body := StaticBody3D.new()
+	body.name = "WindPerchBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(3.6, HEIGHT, 3.6)
+	shape.shape = box
+	shape.position = Vector3(0, HEIGHT * 0.5, 0)
+	body.add_child(shape)
+	wind_perch.add_child(body)
+	wind_perch.set_meta("top", ground + HEIGHT)
 
 
 ## The Falls ranks last on structure because every surface in the frame is the

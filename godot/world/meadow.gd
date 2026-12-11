@@ -195,6 +195,13 @@ func _ready() -> void:
 		hud.hit_flash = 1.0
 	)
 	explorer.jumped.connect(func() -> void: sound.effect("jump"))
+	# A leaf pad and the wind each answer once, so a child hears which toy moved
+	# her. The pad also kicks the same dust the landing does.
+	explorer.bounced.connect(func(_pad_name: String) -> void:
+		sound.effect("boing")
+		_landing_dust()
+	)
+	explorer.wind_caught.connect(func() -> void: sound.effect("wind"))
 	explorer.landed.connect(func() -> void:
 		sound.effect("land")
 		_landing_dust()

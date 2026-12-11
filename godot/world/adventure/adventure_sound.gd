@@ -73,6 +73,11 @@ func _ready() -> void:
 		"step-cave": _tone([58.0, 42.0], 0.18, 0.10, 0.72),
 		"jump": _tone([300.0, 420.0, 610.0], 0.21, 0.16, 0.08),
 		"land": _tone([130.0, 84.0], 0.16, 0.30, 0.62),
+		# A leaf pad: a springy rise and fall, quiet enough to sit under the
+		# landing that already plays on the same frame (gain 0.18 against 0.30).
+		"boing": _tone([720.0, 540.0, 860.0, 600.0], 0.40, 0.18, 0.04),
+		# The wind column answers a glide with one soft gust, not a loop.
+		"wind": _noise(0.85, 0.12),
 		"tool": _tone([660.0, 940.0], 0.10, 0.18, 0.10),
 		"rustle": _noise(0.32, 0.13),
 		"sneeze": _noise(0.16, 0.22),
