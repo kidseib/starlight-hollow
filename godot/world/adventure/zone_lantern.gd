@@ -29,6 +29,10 @@ var paper: MeshInstance3D
 var ember: MeshInstance3D
 var glow: OmniLight3D
 var halo: MeshInstance3D
+var pool: MeshInstance3D
+var pool_mat: StandardMaterial3D
+var pool_in: MeshInstance3D
+var pool_in_mat: StandardMaterial3D
 var target: ZapTarget
 var dark_paper: StandardMaterial3D
 var warm_paper: StandardMaterial3D
@@ -36,6 +40,13 @@ var dark_ember: StandardMaterial3D
 var warm_ember: StandardMaterial3D
 
 var is_lit := false
+# The night's pull-back is small on the fog scale (0.000350 -> 0.000329), so the
+# lantern pays the child in light they can see: a warm pool on the ground that
+# grows out from the post over one second and then settles (piece 177).
+const POOL_SECONDS := 1.0
+const POOL_RADIUS := 2.4
+const POOL_ALPHA := 0.34
+var pool_t := 0.0
 var hold := 0.0
 var clock := 0.0
 var pulse := 0.0
@@ -89,6 +100,26 @@ func _build() -> void:
 	halo = Scenery.ring(self, 0.62, 0.03, Vector3(0, 1.72, 0), Scenery.material(Color("#ffe6a8"), 0.5))
 	halo.rotation.x = PI * 0.5
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# A flat, unshaded disc on the ground: it reads at any time of day because it
+	# adds its own warm colour, and it costs one draw.
+	pool_mat = StandardMaterial3D.new()
+	pool_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pool_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pool_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	pool_mat.albedo_color = Color(1.0, 0.82, 0.52, 0.0)
+	pool = Scenery.column(self, POOL_RADIUS, 0.012, Vector3(0, 0.04, 0), pool_mat, 24)
+	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pool.visible = false
+	# A second, smaller and brighter disc makes the light fall away in one soft
+	# step instead of ending on a hard rim of grass.
+	pool_in_mat = StandardMaterial3D.new()
+	pool_in_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pool_in_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pool_in_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	pool_in_mat.albedo_color = Color(1.0, 0.86, 0.60, 0.0)
+	pool_in = Scenery.column(self, POOL_RADIUS * 0.52, 0.014, Vector3(0, 0.045, 0), pool_in_mat, 20)
+	pool_in.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pool_in.visible = false
 	glow = OmniLight3D.new()
 	glow.light_color = Color("#ffd489")
 	glow.light_energy = 0.0
@@ -107,11 +138,39 @@ func _apply_state(flash: bool) -> void:
 		ember.material_override = warm_ember
 		glow.light_energy = 0.85 if flash else 0.62
 		halo.visible = true
+		if pool != null:
+			# A save that loads this zone already lit shows the settled pool, not
+			# a second bloom.
+			pool_t = 0.0 if flash else 1.0
+			pool.visible = true
+			pool_in.visible = true
+			if not flash:
+				_apply_pool()
 	else:
 		paper.material_override = dark_paper
 		ember.material_override = dark_ember
 		glow.light_energy = 0.0
 		halo.visible = false
+		if pool != null:
+			pool_t = 0.0
+			pool.visible = false
+			pool_in.visible = false
+
+
+func _apply_pool() -> void:
+	if pool == null or pool_mat == null:
+		return
+	var grown := smoothstep(0.0, 1.0, pool_t)
+	var width := 0.22 + 0.78 * grown
+	pool.scale = Vector3(width, 1.0, width)
+	if pool_in != null:
+		pool_in.scale = Vector3(width, 1.0, width)
+	# Brightest just as it spreads, then a little calmer, so the beat reads as an
+	# arrival of light rather than a lamp switching on.
+	var alpha := POOL_ALPHA * grown * (1.0 - 0.25 * grown)
+	pool_mat.albedo_color = Color(1.0, 0.82, 0.52, alpha * 0.62)
+	if pool_in_mat != null:
+		pool_in_mat.albedo_color = Color(1.0, 0.86, 0.60, alpha * 0.95)
 
 
 func tick(delta: float, child: Node3D) -> void:
@@ -122,7 +181,11 @@ func tick(delta: float, child: Node3D) -> void:
 	if is_lit:
 		pulse = 0.5 + 0.5 * sin(clock * 1.4)
 		glow.light_energy = 0.62 + pulse * 0.12 + flare * 1.1
+		glow.omni_range = 6.0 + flare * 3.0
 		halo.scale = Vector3.ONE * (1.0 + flare * 0.3)
+		if pool_t < 1.0:
+			pool_t = minf(1.0, pool_t + delta / POOL_SECONDS)
+			_apply_pool()
 		return
 	var gap := child.global_position.distance_to(global_position + Vector3(0, 1.72, 0))
 	# A dark lantern breathes a little so a child can see it is a thing to touch.
@@ -170,6 +233,11 @@ func _pay() -> void:
 	is_lit = true
 	hold = 1.0
 	flare = 1.0
+	pool_t = 0.0
+	if pool != null:
+		pool.visible = true
+		pool_in.visible = true
+		_apply_pool()
 	host.checkpoint.story["lantern-" + zone] = true
 	if not next_zone.is_empty():
 		host.checkpoint.lantern_ways[next_zone] = true

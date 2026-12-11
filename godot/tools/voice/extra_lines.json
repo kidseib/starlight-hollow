@@ -799,56 +799,56 @@
   },
   {
     "id": "story-open-one",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "You came. Good. We did not think anyone would come."
   },
   {
     "id": "story-open-two",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "The lanterns are going out. One by one."
   },
   {
     "id": "story-open-three",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "The way north is shut. The first lantern is past the market."
   },
   {
     "id": "story-open-four",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "Light it and the path opens. That is all."
   },
   {
     "id": "story-open-five",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "Take what the light leaves. You will need it."
   },
   {
     "id": "story-first-wick",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "The first lantern is dark. Its wick hides in the Grove storybook."
   },
   {
     "id": "moss-light-meadow",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "One lantern back. The Grove way is open now."
   },
   {
     "id": "moss-light-grove",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "The Grove is brighter. Tally will pretend she did not notice."
@@ -883,21 +883,21 @@
   },
   {
     "id": "moss-light-hollow",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "The Hollow is lit. Listen. The wind has a hum in it."
   },
   {
     "id": "moss-leave-meadow",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "Go on. The Grove is listening."
   },
   {
     "id": "moss-leave-grove",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "The trees will tell the next one you came."
@@ -932,7 +932,7 @@
   },
   {
     "id": "moss-leave-hollow",
-    "voice": "af_heart",
+    "voice": "am_fenrir",
     "speed": 1,
     "pool": "story",
     "text": "Go home the long way. The wind will walk with you."

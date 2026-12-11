@@ -2054,75 +2054,75 @@
     },
     "story-open-one": {
       "hash": "92cddc71855d",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "You came. Good. We did not think anyone would come.",
       "pool": "story",
-      "ms": 3425,
-      "bytes": 28551
+      "ms": 3025,
+      "bytes": 25114
     },
     "story-open-two": {
       "hash": "31c4648c4ab9",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "The lanterns are going out. One by one.",
       "pool": "story",
-      "ms": 3100,
-      "bytes": 25455
+      "ms": 2900,
+      "bytes": 23548
     },
     "story-open-three": {
       "hash": "d3441acd8c2c",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "The way north is shut. The first lantern is past the market.",
       "pool": "story",
-      "ms": 4250,
-      "bytes": 34552
+      "ms": 4150,
+      "bytes": 32669
     },
     "story-open-four": {
       "hash": "783bb8ff7d3a",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "Light it and the path opens. That is all.",
       "pool": "story",
-      "ms": 2950,
-      "bytes": 24616
+      "ms": 2850,
+      "bytes": 23901
     },
     "story-open-five": {
       "hash": "c7167f03b3a7",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "Take what the light leaves. You will need it.",
       "pool": "story",
-      "ms": 2775,
-      "bytes": 23445
+      "ms": 2650,
+      "bytes": 22068
     },
     "story-first-wick": {
       "hash": "57ec2b03fd7f",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "The first lantern is dark. Its wick hides in the Grove storybook.",
       "pool": "story",
-      "ms": 4450,
-      "bytes": 36888
+      "ms": 4525,
+      "bytes": 36429
     },
     "moss-light-meadow": {
       "hash": "9c10d0a48023",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "One lantern back. The Grove way is open now.",
       "pool": "story",
-      "ms": 3575,
-      "bytes": 28466
+      "ms": 3400,
+      "bytes": 26893
     },
     "moss-light-grove": {
       "hash": "a45feb1979cf",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "The Grove is brighter. Tally will pretend she did not notice.",
       "pool": "story",
-      "ms": 4050,
-      "bytes": 32965
+      "ms": 3950,
+      "bytes": 31988
     },
     "tally-light-falls": {
       "hash": "5c9ba9c2552d",
@@ -2162,30 +2162,30 @@
     },
     "moss-light-hollow": {
       "hash": "0c384fc4c05c",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "The Hollow is lit. Listen. The wind has a hum in it.",
       "pool": "story",
-      "ms": 3900,
-      "bytes": 31311
+      "ms": 3600,
+      "bytes": 29494
     },
     "moss-leave-meadow": {
       "hash": "793aa0c12a68",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "Go on. The Grove is listening.",
       "pool": "story",
-      "ms": 2500,
-      "bytes": 20945
+      "ms": 2250,
+      "bytes": 17717
     },
     "moss-leave-grove": {
       "hash": "4773ac926f42",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "The trees will tell the next one you came.",
       "pool": "story",
-      "ms": 2625,
-      "bytes": 22401
+      "ms": 2575,
+      "bytes": 20962
     },
     "tally-leave-falls": {
       "hash": "0a53bbb5ddd3",
@@ -2225,13 +2225,13 @@
     },
     "moss-leave-hollow": {
       "hash": "7242b2c863e8",
-      "voice": "af_heart",
+      "voice": "am_fenrir",
       "speed": 1,
       "text": "Go home the long way. The wind will walk with you.",
       "pool": "story",
-      "ms": 3425,
-      "bytes": 27484
+      "ms": 3250,
+      "bytes": 26002
     }
   },
-  "updated": "2026-12-11T17:28:22.321Z"
+  "updated": "2026-12-11T17:38:46.218Z"
 }

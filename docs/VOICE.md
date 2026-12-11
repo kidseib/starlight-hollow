@@ -179,31 +179,47 @@ Baked with the same offline Kokoro pass, before use.
 ## Authored lines added by the story pass (piece 175)
 
 Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, Vorbis 48 kHz mono)
-and levelled with `godot/tools/audio/normalise_voice.mjs` to -16 LUFS, band
--17..-15, ceiling -2.0 dBTP. Measured: 19 of 19 in band, -16.86 to -15.99 LUFS,
-highest true peak -2.28 dBTP. Ids are listed in `preload.txt`.
+and levelled to -16 LUFS, band -17..-15, ceiling -2.0 dBTP. Piece 177 re-baked every
+Moss line in **am_fenrir** because she shared `af_heart` with the narrator.
+Measured after re-baking: **12 of 12 in band, -16.94 to -16.19 LUFS**, highest
+true peak **-2.14 dBTP**. Ids are listed in `preload.txt`.
 
 | id | voice | speed | clip bytes | text |
 | --- | --- | --- | --- | --- |
-| `story-open-one` | af_heart (Moss) | 1.0 | 36,661 | You came. Good. We did not think anyone would come. |
-| `story-open-two` | af_heart (Moss) | 1.0 | 31,530 | The lanterns are going out. One by one. |
-| `story-open-three` | af_heart (Moss) | 1.0 | 35,017 | The way north is shut. The first lantern is past the market. |
-| `story-open-four` | af_heart (Moss) | 1.0 | 30,480 | Light it and the path opens. That is all. |
-| `story-open-five` | af_heart (Moss) | 1.0 | 29,413 | Take what the light leaves. You will need it. |
-| `story-first-wick` | af_heart (Moss) | 1.0 | 46,507 | The first lantern is dark. Its wick hides in the Grove storybook. |
-| `moss-light-meadow` | af_heart (Moss) | 1.0 | 35,530 | One lantern back. The Grove way is open now. |
-| `moss-light-grove` | af_heart (Moss) | 1.0 | 42,319 | The Grove is brighter. Tally will pretend she did not notice. |
+| `story-open-one` | am_fenrir (Moss) | 1.0 | 25,289 | You came. Good. We did not think anyone would come. |
+| `story-open-two` | am_fenrir (Moss) | 1.0 | 22,692 | The lanterns are going out. One by one. |
+| `story-open-three` | am_fenrir (Moss) | 1.0 | 33,188 | The way north is shut. The first lantern is past the market. |
+| `story-open-four` | am_fenrir (Moss) | 1.0 | 22,322 | Light it and the path opens. That is all. |
+| `story-open-five` | am_fenrir (Moss) | 1.0 | 21,448 | Take what the light leaves. You will need it. |
+| `story-first-wick` | am_fenrir (Moss) | 1.0 | 37,312 | The first lantern is dark. Its wick hides in the Grove storybook. |
+| `moss-light-meadow` | am_fenrir (Moss) | 1.0 | 26,598 | One lantern back. The Grove way is open now. |
+| `moss-light-grove` | am_fenrir (Moss) | 1.0 | 32,565 | The Grove is brighter. Tally will pretend she did not notice. |
 | `tally-light-falls` | af_bella (Tally) | 1.0 | 38,639 | You lit it. Hm. The mill can turn tonight. |
 | `tally-light-peaks` | af_bella (Tally) | 1.0 | 38,568 | Up here too. Do not look down. I looked down. |
 | `boat-light-words` | bm_lewis (Paper Boat) | 1.0 | 37,223 | You read the dark. The Cove door knows you now. |
 | `boat-light-cove` | bm_lewis (Paper Boat) | 1.0 | 37,557 | The tide left a light. Take the last one too. |
-| `moss-light-hollow` | af_heart (Moss) | 1.0 | 39,167 | The Hollow is lit. Listen. The wind has a hum in it. |
-| `moss-leave-meadow` | af_heart (Moss) | 1.0 | 25,495 | Go on. The Grove is listening. |
-| `moss-leave-grove` | af_heart (Moss) | 1.0 | 28,571 | The trees will tell the next one you came. |
+| `moss-light-hollow` | am_fenrir (Moss) | 1.0 | 28,148 | The Hollow is lit. Listen. The wind has a hum in it. |
+| `moss-leave-meadow` | am_fenrir (Moss) | 1.0 | 17,472 | Go on. The Grove is listening. |
+| `moss-leave-grove` | am_fenrir (Moss) | 1.0 | 20,644 | The trees will tell the next one you came. |
 | `tally-leave-falls` | af_bella (Tally) | 1.0 | 35,470 | The wheel is turning. That is thanks, from the mill. |
 | `tally-leave-peaks` | af_bella (Tally) | 1.0 | 30,726 | Down you go. I will watch the sky. |
 | `boat-leave-words` | bm_lewis (Paper Boat) | 1.0 | 29,779 | Say the door's name on your way out. |
 | `boat-leave-cove` | bm_lewis (Paper Boat) | 1.0 | 33,069 | The tide keeps what you leave. Bring nothing. |
+
+## Who speaks which lines
+
+| Character | Kokoro voice | Lines |
+| --- | --- | --- |
+| Narrator | `af_heart` | the event and discovery lines (`event-*`), the Hollow prompts, `story-whisper-*`, `story-page-mossy` |
+| Honey | `af_sky` | the station prompts, hints and successes that are Honey's, and the Meadow's chapter-2 lantern lines |
+| Moss | `am_fenrir` | `story-open-one` … `-five`, `story-first-wick`, `moss-light-*`, `moss-leave-*` |
+| Tally | `af_bella` | `tally-light-*`, `tally-leave-*` |
+| Paper Boat | `bm_lewis` | `boat-light-*`, `boat-leave-*` |
+| Grove's Bramble | `bm_george` | `story-grove-bramble-nap` and its repeat |
+
+Moss was `af_heart` until piece 177: the spine asks for four voices and the
+narrator had the same one, so Moss now speaks in `am_fenrir` (warm, low, a
+little worried). The narrator did not change.
 
 ## Lines replaced by the story pass
 
