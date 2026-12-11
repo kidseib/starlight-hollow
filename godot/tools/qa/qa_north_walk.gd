@@ -23,6 +23,16 @@ const NORTH_START := Vector3(4.2, 0.0, 18.5)
 var min_gap := 1.0e9
 var trail_gap := 0.0
 var sampling := false
+# Per-pad closest flat distance seen while the walk is sampled, keyed by pad id.
+var pad_min := {}
+# Per-leg record, printed for every leg (174): where she started and ended, how
+# many frames she walked and turned, her worst heading error, and how close each
+# pad came. The numbers, not the expectation.
+var leg_index := 0
+var leg_dodges := 0
+var leg_frames := 0
+var leg_turn_frames := 0
+var leg_off_max := 0.0
 
 
 func _scenario() -> void:
@@ -110,10 +120,13 @@ func _scenario() -> void:
 	# to the stand, then the turn, then the jump. Extra settling let her drift
 	# out of the reach window (168: one run caught, the next missed).
 	await _leg(Vector3(4.2, 0.0, 25.6), 0.25, 120)
-	# The turn is asked up to three times: one `_turn_to` can stop short of the
+	# The turn is asked up to twelve times: one `_turn_to` can stop short of the
 	# lip when she arrives facing away from it, and a jump taken at 150 degrees
-	# off never reaches the wall (168).
-	for i in 3:
+	# off never reaches the wall (168). 174: with the legs turning before they
+	# walk, the last leg can end while the turn is still converging, so the first
+	# call here may start 2.7 rad out instead of 0.2; each call is bounded, and
+	# the turn only ends early when the heading is inside 0.12 rad.
+	for i in 12:
 		await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
 		if absf(wrapf(_yaw_to(shelf.global_position + Vector3.UP * 1.2) - ex.rotation.y, -PI, PI)) < 0.12:
 			break
@@ -160,21 +173,48 @@ func _scenario() -> void:
 
 ## Walk one leg of the approach to a waypoint, by input only.
 ##
-## This is the shared `_walk_to` with the two things that made the route depend
-## on the machine taken out. The leg is measured in physics frames, not
-## wall-clock seconds, so a loaded machine cannot cut it short of the waypoint;
-## and the dodge sidesteps without jumping, so nothing lifts her off the floor
-## before the measured jump. The dodge itself is kept: a wall in the way is
-## still walked round the way a player would. `_walk_to` keeps its own
-## dodge-jump for every other probe. A leg that still ends short is walked again
-## from where she stands, so the route is the same set of waypoints on a quiet
-## and a loaded machine.
+## This is the shared `_walk_to` with the things that made the route depend on
+## the machine taken out. The leg is measured in physics frames, not wall-clock
+## seconds, so a loaded machine cannot cut it short of the waypoint; and the
+## dodge sidesteps without jumping, so nothing lifts her off the floor before
+## the measured jump. The dodge itself is kept: a wall in the way is still
+## walked round the way a player would. `_walk_to` keeps its own dodge-jump for
+## every other probe. A leg that still ends short is walked again from where she
+## stands, so the route is the same set of waypoints on a quiet and a loaded
+## machine.
+##
+## Piece 174: a leg now turns before it walks. The old loop held forward while
+## the injected turn was still converging, so every frame of heading error became
+## a step in the old direction and the path between waypoints was a curve. How
+## many frames a turn needed was not fixed, so the curve was not fixed either;
+## in one suite run it carried her into the south pad's bed. With forward
+## released until the heading is within 0.20 rad of the waypoint, each leg is a
+## straight line between its waypoints. A dodge still happens when a prop blocks
+## her, but it now steps to the side with more room from every pad and stops
+## early if a pad gets close, so no step of the walk can cut a pad's bed.
 func _leg(target: Vector3, tolerance: float, max_frames := 240) -> bool:
+	leg_index += 1
+	leg_dodges = 0
+	leg_frames = 0
+	leg_turn_frames = 0
+	leg_off_max = 0.0
+	var from: Vector3 = game.explorer.global_position
+	print("LEG start n=%d at=(%.2f, %.2f, %.2f) yaw=%.3f target=%s" % [
+		leg_index, from.x, from.y, from.z, game.explorer.rotation.y, str(target),
+	])
+	var ok := false
 	for attempt in 3:
+		leg_dodges = 0
 		if await _leg_once(target, tolerance, max_frames):
-			return true
+			ok = true
+			break
 		_note("leg to %s ended short, walking it again" % str(target))
-	return false
+	var at: Vector3 = game.explorer.global_position
+	print("LEG end n=%d at=(%.2f, %.2f, %.2f) yaw=%.3f reached=%s frames=%d turn_frames=%d worst_off=%.2f dodges=%d gaps=%s" % [
+		leg_index, at.x, at.y, at.z, game.explorer.rotation.y, str(ok), leg_frames,
+		leg_turn_frames, leg_off_max, leg_dodges, _gaps_text(),
+	])
+	return ok
 
 
 func _leg_once(target: Vector3, tolerance: float, max_frames: int) -> bool:
@@ -184,11 +224,9 @@ func _leg_once(target: Vector3, tolerance: float, max_frames: int) -> bool:
 	var dodge_side := KEY_D
 	var same_side := 0
 	var reached := false
-	_key(KEY_W, true)
+	var walking := false
+	var pads: Array = game.island.bounce_pads
 	for t in max_frames:
-		if not Input.is_action_pressed("forward"):
-			Input.action_press("forward")
-			move_fallbacks += 1
 		if not explorer.active:
 			_ensure_playing()
 		var flat := target - explorer.global_position
@@ -196,8 +234,29 @@ func _leg_once(target: Vector3, tolerance: float, max_frames: int) -> bool:
 		if flat.length() <= tolerance:
 			reached = true
 			break
+		var want := atan2(-flat.x, -flat.z)
+		var off := absf(wrapf(want - explorer.rotation.y, -PI, PI))
+		leg_off_max = maxf(leg_off_max, off)
+		if off > 0.20:
+			# Turn first, walk second (174). A step taken while the heading is
+			# still off the waypoint is a step off the route, and the number of
+			# frames a turn needs is not fixed, so the route was not fixed.
+			if walking:
+				_key(KEY_W, false)
+				Input.action_release("forward")
+				walking = false
+			leg_turn_frames += 1
+			await _turn_to(explorer.global_position + flat, 0.10)
+			continue
+		if not walking:
+			_key(KEY_W, true)
+			walking = true
+		if not Input.is_action_pressed("forward"):
+			Input.action_press("forward")
+			move_fallbacks += 1
 		await _turn_to(explorer.global_position + flat, 0.10)
 		await physics_frame
+		leg_frames += 1
 		if flat.length() < best - 0.05:
 			best = flat.length()
 			stuck = 0
@@ -206,23 +265,54 @@ func _leg_once(target: Vector3, tolerance: float, max_frames: int) -> bool:
 		if stuck > 40:
 			stuck = 0
 			dodges += 1
+			leg_dodges += 1
 			_key(KEY_W, false)
+			Input.action_release("forward")
+			walking = false
 			# Hold one side for a few attempts before switching, as `_walk_to`
 			# does: alternating on every dodge just bounces off the same prop.
 			same_side += 1
 			if same_side > 3:
 				same_side = 0
 				dodge_side = KEY_A if dodge_side == KEY_D else KEY_D
+			# 174: step to the side with more room from every pad, and stop the
+			# sidestep the moment a pad gets inside 1.45 m. A dodge is a player
+			# action, not a licence to walk into a bed.
+			dodge_side = _dodge_side(pads, dodge_side)
 			_key(dodge_side, true)
-			await _frames(26)
+			for i in 26:
+				if _pad_gap(explorer.global_position, pads) < 1.45:
+					break
+				await physics_frame
 			_key(dodge_side, false)
-			_key(KEY_W, true)
 	_key(KEY_W, false)
 	Input.action_release("forward")
 	await _frames(6)
 	if dodges > 0:
 		_note("leg to %s dodged %d time(s)" % [str(target), dodges])
 	return reached
+
+
+## The lateral side that keeps more room from the pads: D (right of the facing)
+## or A (left). A preference from the previous dodge wins a tie, so the walk does
+## not flip sides on the same prop.
+func _dodge_side(pads: Array, prefer: Key) -> Key:
+	var yaw := explorer.rotation.y
+	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
+	var here: Vector3 = explorer.global_position
+	var right_gap := _pad_gap(here + right * 1.2, pads)
+	var left_gap := _pad_gap(here - right * 1.2, pads)
+	if is_equal_approx(right_gap, left_gap):
+		return prefer
+	return KEY_D if right_gap > left_gap else KEY_A
+
+
+## Flat distance from a point to the nearest pad centre.
+func _pad_gap(point: Vector3, pads: Array) -> float:
+	var best := 1.0e9
+	for pad in pads:
+		best = minf(best, Vector2(point.x - pad.position.x, point.z - pad.position.z).length())
+	return best
 
 
 func _until_grounded() -> void:
@@ -248,4 +338,13 @@ func _run_watch(pads: Array) -> void:
 		for pad in pads:
 			var gap := Vector2(feet.x - pad.position.x, feet.z - pad.position.z).length()
 			min_gap = minf(min_gap, gap)
+			pad_min[pad.id] = minf(float(pad_min.get(pad.id, 1.0e9)), gap)
 		await physics_frame
+
+
+## The per-pad closest distances as one short string, for the leg log.
+func _gaps_text() -> String:
+	var parts: Array[String] = []
+	for id in pad_min.keys():
+		parts.append("%s=%.2f" % [id, float(pad_min[id])])
+	return ",".join(parts)
