@@ -1147,26 +1147,37 @@ func _add_ledge() -> void:
 ## The leaf pads throw her 4.8 m up from a 2.88 m jump, and the two beside the
 ## stone shelf at (4.2, 24) make its 3.19 m top a shortcut instead of a climb.
 ## Both stand off the worn way in: a pad inside the trail walk would throw the
-## child past the pull-up she comes there to learn (163). The trail-side pad now
-## stands east of the shelf at (7.0, 24.0), 2.8 m from the stones and 3.1 m from
-## the grab stand (4.2, 25.4), so the walk in reaches the grab stand on foot. A
+## child past the pull-up she comes there to learn (163, 166). Both stand east of
+## the shelf: the south pad at (7.0, 24.0) and the north pad at (7.0, 20.2). Each
+## is 2.8 m from the trail walk line (x = 4.2), so a child who walks the line in
+## from either end keeps 1.78 m outside the 1.02 m trigger, and 3.1 and 5.9 m
+## from the grab stand (4.2, 25.4), so she reaches it on foot. The west side is
+## not open: a 1.15 m bank rises there at x = 1.1, too close for a pad's bed. A
 ## child who runs at the shelf from that pad is thrown 1.02 m out, crosses the
 ## east face about 1.4 m above the 3.19 m top, and lets go at the lip; one short
 ## step then puts her down on the top. The under win at easiest is a step, not the
-## arc alone: a child who only lets go lands on the grass beside the rock.
+## arc: since 165 each shelf pad solves its own push and carries it for the whole
+## flight, so a child who only stands there comes down on the top. The grab stand
+## on the trail is still clear of every trigger, so the pull-up still runs.
 ## The wind column lifts a glide, so she climbs to a stone perch that was not
 ## reachable before. Nothing here changes a movement constant.
 func _add_move_toys() -> void:
+	# Both shelf pads aim their arc at the top's centre, so a child who simply
+	# stands on one comes down on the 3.19 m top. The trail pad keeps a
+	# straight-up bounce and says nothing about the shelf (165).
+	var shelf_top := Vector3(4.2, 0.0, 24.0)
+	if is_instance_valid(ledge):
+		shelf_top = Vector3(ledge.position.x, float(ledge.top), ledge.position.z)
 	for spec in [
-		["pad-shelf-south", Vector3(7.0, 0.0, 24.0)],
-		["pad-shelf-north", Vector3(4.2, 0.0, 21.65)],
-		["pad-trail", Vector3(9.2, 0.0, 28.4)],
+		["pad-shelf-south", Vector3(7.0, 0.0, 24.0), shelf_top],
+		["pad-shelf-north", Vector3(7.0, 0.0, 20.2), shelf_top],
+		["pad-trail", Vector3(9.2, 0.0, 28.4), Vector3.INF],
 	]:
 		var spot: Vector3 = spec[1]
 		var pad = BouncePadScript.new()
 		pad.name = "BouncePad_" + String(spec[0])
 		add_child(pad)
-		pad.build(spot, _ground_at(spot.x, spot.z), String(spec[0]))
+		pad.build(spot, _ground_at(spot.x, spot.z), String(spec[0]), spec[2])
 		bounce_pads.append(pad)
 	var perch_at := Vector3(14.0, 0.0, 24.0)
 	_add_wind_perch(perch_at)

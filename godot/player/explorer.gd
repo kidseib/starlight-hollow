@@ -144,6 +144,9 @@ var pad_bob_v := 0.0
 ## True from a pad launch until she touches the floor: the jump-cut looks at the
 ## jump button, and a pad must not be cut short by a child who let go.
 var spring_air := false
+## The horizontal speed a shelf pad's arc carries while she flies. Zero for a
+## straight-up pad, so only an aimed pad changes how the air treats her.
+var pad_carry := Vector3.ZERO
 var glide_time := 0.0
 var feedback_events := 0
 var camera_push := Vector3.ZERO
@@ -518,6 +521,13 @@ func _physics_process(delta: float) -> void:
 		var drag := GROUND_FRICTION if grounded else AIR_ACCEL * 0.35
 		velocity.x = move_toward(velocity.x, 0.0, drag * delta)
 		velocity.z = move_toward(velocity.z, 0.0, drag * delta)
+	# A shelf pad's arc carries its own horizontal speed for the whole flight,
+	# so the pad lands her where it aimed even with no hands on the controls. It
+	# is the pad's throw, not a movement change: it starts at the launch and ends
+	# on the landing, and a pad with no aim leaves it at zero.
+	if spring_air and pad_carry != Vector3.ZERO:
+		velocity.x = pad_carry.x
+		velocity.z = pad_carry.z
 	coyote = COYOTE_TIME if grounded else maxf(0.0, coyote - delta)
 	jump_buffer = JUMP_BUFFER_TIME if pending_jump else maxf(0.0, jump_buffer - delta)
 	if not grounded:
@@ -540,7 +550,7 @@ func _physics_process(delta: float) -> void:
 			velocity.z = move_toward(velocity.z, to_axis.z * 1.2, AIR_ACCEL * 0.5 * delta)
 		elif velocity.y > 0.0 and not holding_jump and not spring_air:
 			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * JUMP_CUT * delta)
-		elif velocity.y <= 0.0 and holding_jump and glide_time >= GLIDE_MIN_AIR:
+		elif velocity.y <= 0.0 and holding_jump and not spring_air and glide_time >= GLIDE_MIN_AIR:
 			gliding = true
 			velocity.y = move_toward(velocity.y, GLIDE_FALL, GLIDE_GRAVITY * delta)
 			_glide_carry(direction, delta)
@@ -583,6 +593,7 @@ func _physics_process(delta: float) -> void:
 		landed.emit()
 		last_bounce_height = pad_peak_y - pad_launch_y
 		spring_air = false
+		pad_carry = Vector3.ZERO
 		land_timer = 0.37
 		fun_feedback(0.55 if fall_speed < -7.0 else 0.35, "land")
 		# The landing carries weight: a short body squash, a puff at the feet
@@ -775,6 +786,13 @@ func _resolve_camera_collision(delta: float, eye_height: float) -> void:
 ## and the camera, so the movement numbers stay in one file.
 func _bounce(pad: Node3D) -> void:
 	pad.launch()
+	# A shelf pad solves its own horizontal half from where it caught her feet,
+	# so the arc lands on the point the pad aimed at even if she never touches a
+	# control. A pad with no aim gives no push and bounces straight up.
+	var push: Vector3 = pad.push_from(global_position)
+	pad_carry = push
+	velocity.x = push.x
+	velocity.z = push.z
 	velocity.y = float(pad.LAUNCH_SPEED)
 	gliding = false
 	glide_time = 0.0

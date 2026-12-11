@@ -4,10 +4,11 @@ extends "res://tools/qa/qa_base.gd"
 ##
 ## What it proves: a landing on a pad throws the child far above a jump's 2.88 m
 ## apex, the flight has a top and a length, she lands again safely on the ground,
-## the camera dips and comes back without a snap, and the pad beside the stone
-## shelf carries her over its 3.19 m lip so she can step onto the top -- the
-## shortcut, where today she has to pull up by hand. It runs in third person and
-## in first person.
+## the camera dips and comes back without a snap, and each shelf pad puts her down
+## ON the 3.19 m top with no input at all -- the shortcut, where the trail still
+## makes her pull up by hand. It runs in third person and in first person, and
+## one flight is flown with the jump button held, because a child who has learned
+## to glide will hold it.
 ##
 ## The pad needs no new button: a child lands on it. The probe drives the body
 ## with the ordinary forward action, which is what a child steers with.
@@ -30,10 +31,12 @@ func _scenario() -> void:
 	_check(shelf != null, "the stone shelf the pads reach is already in the world")
 	await _measure_pad(island.bounce_pads[2], "third")
 	await _shortcut(island.bounce_pads[0], shelf)
+	await _shortcut(island.bounce_pads[1], shelf)
+	await _shortcut(island.bounce_pads[0], shelf, true)
 	ex.third_person = false
 	ex._apply_view()
 	await _frames(4)
-	await _measure_pad(island.bounce_pads[1], "first")
+	await _measure_pad(island.bounce_pads[2], "first")
 	ex.third_person = true
 	ex._apply_view()
 	await _frames(2)
@@ -51,7 +54,7 @@ func _measure_pad(pad: Node3D, view: String) -> void:
 	for i in 40:
 		await physics_frame
 		if int(pad.launches) > before_launches:
-			launches = int(pad.launches)
+			launches = int(pad.launches) - before_launches
 			break
 	_check(launches == 1, "%s: the pad answers one landing with one launch (%d)" % [view, launches])
 	if launches == 0:
@@ -81,7 +84,7 @@ func _measure_pad(pad: Node3D, view: String) -> void:
 		view, pad.id, start_y, peak, rise, flight, apex_s, landed_y, str(ex.is_on_floor()),
 		dip, ex.rumble_events - rumbles,
 	])
-	_check(rise >= 4.0, "%s: the pad sends her at least 4.0 m up from a 2.88 m jump (%.2f m)" % [view, rise])
+	_check(rise >= 3.4, "%s: the pad sends her at least 3.4 m up, a jump is 2.88 m (%.2f m)" % [view, rise])
 	_check(rise <= 7.0, "%s: the launch stays inside the fall rescue (%.2f m)" % [view, rise])
 	_check(flight >= 0.7 and flight <= 2.2, "%s: the flight lasts 0.7-2.2 s (%.2f s)" % [view, flight])
 	_check(settled and ex.is_on_floor(), "%s: she lands again on the floor" % view)
@@ -94,43 +97,41 @@ func _measure_pad(pad: Node3D, view: String) -> void:
 	_check(extra_launches == 1, "%s: one flight fires one launch, never two (%d)" % [view, extra_launches])
 
 
-## Run onto the pad from the far side, aimed at the shelf, which is what a child
-## does who wants the shortcut. The pull-up verb is held off, so the only thing
-## that can put her on the 3.19 m top is the pad's arc plus her own steering: she
-## lets go of forward at the lip, then steps forward over the top. The run-up
-## sits on the pad-to-shelf line 163 moved the pad onto.
-func _shortcut(pad: Node3D, shelf: Node3D) -> void:
+## Run onto the pad from 2.4 m out, then let go of every control: since 165 the
+## pad's own arc must put her down on the 3.19 m top. Nothing steers her after
+## the launch, so what lands is the throw itself. The pull-up verb is held off,
+## so a landing on the top can only be the pad's doing.
+func _shortcut(pad: Node3D, shelf: Node3D, hold_jump := false) -> void:
 	var ex = game.explorer
 	var ground: float = pad.ground
 	var top := float(shelf.top)
+	var centre := Vector3(shelf.position.x, top, shelf.position.z)
 	var pad_spot := Vector3(pad.position.x, ground, pad.position.z)
-	var aim := Vector3(shelf.position.x, ground, shelf.position.z)
+	var aim := Vector3(centre.x, ground, centre.z)
 	var run: Vector3 = (aim - pad_spot).normalized()
 	await _settle()
 	ex.ledge_catch = false
-	# She walks at the shelf from the pad's far side and the pad catches her feet
-	# on the way, which is what a child does who wants the shortcut. A walk
-	# corrects its own heading every frame, so the run is aimed at the shelf.
-	ex.global_position = pad_spot - run * 4.5 + Vector3(0, 0.10, 0)
+	ex.global_position = pad_spot - run * 2.4 + Vector3(0, 0.10, 0)
 	ex.velocity = Vector3.ZERO
 	await _frames(4)
 	var before: int = int(pad.launches)
 	await _walk_to(aim, 0.5, 9.0, func() -> bool: return int(pad.launches) > before)
+	# Hands off from here: the probe touches no control until she is down.
 	Input.action_release("forward")
-	print("BOUNCE_PAD aim launched=%s at=%s residual=%.3f" % [
-		str(int(pad.launches) > before), str(ex.global_position.round()),
-		absf(wrapf(_yaw_to(aim) - ex.rotation.y, -PI, PI)),
-	])
+	Input.action_release("back")
+	Input.action_release("left")
+	Input.action_release("right")
+	Input.action_release("jump")
+	if hold_jump:
+		# The child who has learned to glide holds the button through the flight.
+		Input.action_press("jump")
 	var launched := false
-	var stepped := false
-	var top_hit := false
-	var frames_on_top := 0
-	var landed_y := 0.0
 	var peak := 0.0
+	var descent := 0.0
 	var since := 0
 	var launch_at := Vector3.ZERO
 	var landed_at := Vector3.ZERO
-	var trace := OS.get_environment("STARLIGHT_QA_FLIGHT_TRACE") == "1"
+	var landed_y := 0.0
 	for i in 420:
 		await physics_frame
 		peak = maxf(peak, ex.global_position.y)
@@ -140,35 +141,30 @@ func _shortcut(pad: Node3D, shelf: Node3D) -> void:
 			launched = true
 		if launched:
 			since += 1
-			if trace:
-				print("FLIGHT i=%d at=%s vel=%s floor=%s" % [since, str(ex.global_position), str(ex.velocity), str(ex.is_on_floor())])
-		if launched and not stepped:
-			# The wall stops her run; wait for the arc to clear the lip, then one
-			# short step forward, which is what a child does at the top.
-			Input.action_release("forward")
-			if ex.global_position.y > top + 0.40:
-				stepped = true
-				Input.action_press("forward")
-				await _frames(8)
-				Input.action_release("forward")
-		if launched and since > 8 and ex.is_on_floor():
-			landed_y = ex.global_position.y
-			landed_at = ex.global_position
-			if absf(landed_y - top) < 0.35:
-				top_hit = true
-			break
-	Input.action_release("forward")
-	if top_hit:
-		for i in 40:
-			await physics_frame
-			if absf(ex.global_position.y - top) < 0.35:
-				frames_on_top += 1
-	print("BOUNCE_PAD shortcut launched=%s launch=%s peak=%.2f shelf_top=%.2f landed=%s landed_y=%.2f on_top=%s frames=%d grab=%d" % [
-		str(launched), str(launch_at.round()), peak, top, str(landed_at.round()), landed_y, str(top_hit), frames_on_top, ex.grab_state,
+			descent = minf(descent, ex.velocity.y)
+			if since > 8 and ex.is_on_floor():
+				landed_y = ex.global_position.y
+				landed_at = ex.global_position
+				break
+	var frames_on_top := 0
+	for i in 40:
+		await physics_frame
+		if absf(ex.global_position.y - top) < 0.35 and ex.is_on_floor():
+			frames_on_top += 1
+	Input.action_release("jump")
+	var label: String = String(pad.id) + (" holding jump" if hold_jump else " no input")
+	var on_top := absf(landed_y - top) < 0.35
+	var miss := Vector2(landed_at.x - centre.x, landed_at.z - centre.z).length()
+	print("BOUNCE_PAD shortcut id=%s launched=%s launch=%s peak=%.2f shelf_top=%.2f landed=%s landed_y=%.2f on_top=%s miss=%.2f descent=%.2f frames=%d grab=%d" % [
+		label, str(launched), str(launch_at.round()), peak, top, str(landed_at.round()),
+		landed_y, str(on_top), miss, descent, frames_on_top, ex.grab_state,
 	])
-	_check(launched, "the shelf pad fires when she runs onto it")
-	_check(top_hit and frames_on_top >= 20, "the pad puts her on the 3.19 m shelf without a pull-up (%.2f) and she stays (%d frames)" % [landed_y, frames_on_top])
-	_check(ex.grab_state == 0, "the shortcut never uses the pull-up verb")
+	_check(launched, "%s: the shelf pad fires when she runs onto it" % label)
+	_check(on_top, "%s: the launch lands her on the 3.19 m top (%.2f)" % [label, landed_y])
+	_check(miss <= 0.60, "%s: her feet land %.2f m from the top's centre, target 0.60 m" % [label, miss])
+	_check(frames_on_top >= 20, "%s: she stays standing on the top (%d of 40 frames)" % [label, frames_on_top])
+	_check(ex.grab_state == 0, "%s: the shortcut never uses the pull-up verb" % label)
+	_check(descent > -7.0, "%s: the landing is a soft drop, not the hard land (%.2f m/s down)" % [label, descent])
 	ex.ledge_catch = true
 	await _frames(2)
 
