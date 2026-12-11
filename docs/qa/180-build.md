@@ -56,7 +56,8 @@ first-turn hitch was still being isolated. This is the piece's largest gap.
 | `sha256sum -c SHA256SUMS` | **7 of 7 OK** |
 | Headless boot | exit **0**, `checks=35 failures=0`, engine reads `godot-alpha.11.46` |
 | Windowed boot | exit **0**, `checks=36 failures=0`, four stills |
-| Ally zip | `godot/build/StarlightHollow-ally-11.46.zip` |
+| Ally zip | `godot/build/StarlightHollow-ally-11.46.zip`, 132286783 bytes |
+| Zip sha256 | `bd5cce9240bbde62fbbb1d85e1d709d1acda126f85cb208617887fca498efd95` |
 | Zip entries | 8, all flat |
 | `sha256sum -c` inside the unzipped copy | **7 of 7 OK** |
 
