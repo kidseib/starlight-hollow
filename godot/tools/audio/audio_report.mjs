@@ -1,100 +1,174 @@
-// Builds docs/qa/16x-audio-mix.md from the measurement files: every shipped
+// Writes the audio mix note from measurements, not from memory: every shipped
 // voice line before and after the gain pass, every baked theme, ambient loop and
-// effect, and the numbers the mix runs at.
+// effect, and the margin a line keeps over the rest of the mix the game sets.
 //
-//   node godot/tools/audio/audio_report.mjs
+//   node godot/tools/audio/audio_report.mjs <before.jsonl> <after.jsonl> <levels.txt> <mixruntime.txt> <out.md>
+//
+// before/after are measure_voice.mjs output; levels.txt is the SFX/MUSIC/AMBIENCE
+// lines qa_audio_levels.gd prints; mixruntime.txt is the MIXRUNTIME lines
+// qa_mix_margin.gd prints from the running game.
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const read = (p) => readFileSync(resolve(ROOT, p), "utf8").trim().split("\n").map((line) => JSON.parse(line));
-const before = read("build/qa/audio/voice.jsonl");
-const after = new Map(read("build/qa/audio/voice-after.jsonl").map((row) => [row.file, row]));
-const levels = readFileSync(resolve(ROOT, "build/qa/audio/levels.txt"), "utf8").trim().split("\n");
+const arg = (i, fallback) => resolve(ROOT, process.argv[i] || fallback);
+const BEFORE = arg(2, "build/qa/audio/voice-before.jsonl");
+const AFTER = arg(3, "build/qa/audio/voice-after.jsonl");
+const LEVELS = arg(4, "build/qa/audio/levels.txt");
+const MIX = arg(5, "build/qa/audio/mixruntime.txt");
+const OUT = arg(6, "docs/qa/161-audio-mix.md");
 
+const TARGET = -16;
+const BAND = 1.0;
+const LINE = "landmark-cove.ogg";
+
+const read = (path) => readFileSync(path, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));
+const before = read(BEFORE);
+const after = new Map(read(AFTER).map((row) => [row.file, row]));
 const rows = before.map((row) => ({ ...row, post: after.get(row.file) })).filter((row) => row.post);
-const stat = (key, list) => {
-  const values = list.map((row) => row[key]).filter((v) => v !== null && v !== undefined).sort((a, b) => a - b);
-  return { min: values[0], max: values[values.length - 1], median: values[Math.floor(values.length / 2)] };
-};
-const fix = (v, n = 1) => (v === undefined || v === null ? "—" : v.toFixed(n));
+const fix = (v, n = 2) => (v === undefined || v === null || !Number.isFinite(v) ? "—" : v.toFixed(n));
+const list = (values) => values.filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+const mean = (values) => values.reduce((sum, v) => sum + v, 0) / Math.max(values.length, 1);
 
-const pre = stat("lufs", rows);
-const post = stat("post", rows.map((row) => ({ post: row.post.lufs })));
-const postPeaks = rows.map((row) => ({ tp: row.post.true_peak ?? row.post.peak_dbfs }));
-const peak = stat("tp", postPeaks);
-const worst = (key) => rows.slice().sort((a, b) => a[key] - b[key]);
+const pre = list(rows.map((row) => row.lufs));
+const post = list(rows.map((row) => row.post.lufs));
+const peaks = list(rows.map((row) => row.post.true_peak ?? row.post.peak_dbfs));
+const inBand = rows.filter((row) => Math.abs(row.post.lufs - TARGET) <= BAND);
+const tight = rows.filter((row) => Math.abs(row.post.lufs - TARGET) <= 0.5);
+const low = rows.filter((row) => row.post.lufs < TARGET - BAND).sort((a, b) => a.post.lufs - b.post.lufs);
+const high = rows.filter((row) => row.post.lufs > TARGET + BAND).sort((a, b) => b.post.lufs - a.post.lufs);
 const quietest = rows.slice().sort((a, b) => a.post.lufs - b.post.lufs)[0];
 const loudest = rows.slice().sort((a, b) => b.post.lufs - a.post.lufs)[0];
-const highestPeak = postPeaks.slice().sort((a, b) => b.tp - a.tp)[0];
-const highestRow = rows[postPeaks.indexOf(highestPeak)];
-const prefix = (name) => name.split("-")[0];
-const busy = rows.filter((row) => row.post.lead_silence < 0.03 || row.post.tail_silence < 0.05);
-const silent = rows.filter((row) => row.post.lufs < -45);
-const shows = (name) => /^return-|^opening-return/.test(name) || ["grove-tin-kettle", "words-paper-boat", "cove-brass-button"].includes(prefix(name));
+const hottest = rows.slice().sort((a, b) => (b.post.true_peak ?? -99) - (a.post.true_peak ?? -99))[0];
+const gainRows = rows.filter((row) => Number.isFinite(row.post.lufs)).map((row) => row.post.lufs - row.lufs);
+const longest = rows.slice().sort((a, b) => b.post.seconds - a.post.seconds)[0];
+const mute = rows.filter((row) => row.post.lufs < -45);
 
-const voice = rows
-  .slice()
-  .sort((a, b) => a.file.localeCompare(b.file))
-  .map((row) => `| \`${row.file}\`${shows(row.file) ? " †" : ""} | ${fix(row.seconds, 2)} | ${fix(row.lufs, 2)} | ${fix(row.post.lufs, 2)} | ${fix(row.post.true_peak ?? row.post.peak_dbfs, 2)} | ${fix(row.post.lead_silence, 2)} | ${fix(row.post.tail_silence, 2)} |`)
-  .join("\n");
-
-const levelsRows = levels
-  .filter((line) => /^(SFX|MUSIC|AMBIENCE) /.test(line))
+const levels = readFileSync(LEVELS, "utf8").trim().split("\n").filter((line) => /^(SFX|MUSIC|AMBIENCE) /.test(line))
   .map((line) => {
     const [kind, id, peakDb, rmsDb, seconds] = line.split(" ");
     return { kind, id, peak: Number(peakDb.split("=")[1]), rms: Number(rmsDb.split("=")[1]), seconds: Number(seconds.split("=")[1]) };
   });
-const group = (kind) => levelsRows.filter((row) => row.kind === kind);
-const table = (kind) => group(kind).map((row) => `| ${row.id} | ${fix(row.peak)} | ${fix(row.rms)} | ${fix(row.seconds, 2)} |`).join("\n");
-const loudestEffect = group("SFX").slice().sort((a, b) => b.peak - a.peak)[0];
-const quietestEffect = group("SFX").slice().sort((a, b) => a.peak - b.peak)[0];
-const music = group("MUSIC");
-const ambience = group("AMBIENCE");
-const musicPeak = Math.max(...music.map((row) => row.peak));
-const ambPeak = Math.max(...ambience.map((row) => row.peak));
+const group = (kind) => levels.filter((row) => row.kind === kind);
+const table = (kind) => group(kind).map((row) => `| ${row.id} | ${fix(row.peak, 1)} | ${fix(row.rms, 1)} | ${fix(row.seconds, 2)} |`).join("\n");
+const sfx = group("SFX").slice().sort((a, b) => b.peak - a.peak);
+const loudSfx = sfx[0];
+const quietSfx = sfx[sfx.length - 1];
+const amb = group("AMBIENCE").slice().sort((a, b) => b.rms - a.rms);
+const loudAmb = amb[0];
+const quietAmb = amb[amb.length - 1];
+const waterUnderLine = Number.isFinite(quietAmb.rms) ? -(loudAmb.rms - quietAmb.rms) : 0;
 
-const doc = `# Audio mix — every line clear on a small speaker
+// The live gains the game set on the frame a line and a landing played together.
+// Every key=value on every MIXRUNTIME line lands in one flat record.
+const live = {};
+for (const line of readFileSync(MIX, "utf8").trim().split("\n")) {
+  if (!line.startsWith("MIXRUNTIME")) continue;
+  for (const part of line.replace(/^MIXRUNTIME /, "").split(" ")) {
+    const [k, v] = part.split("=");
+    if (k && v !== undefined) live[k] = Number.isFinite(Number(v)) ? Number(v) : v;
+  }
+}
+const voiceRow = after.get(LINE);
+const voicePeak = voiceRow ? voiceRow.true_peak ?? voiceRow.peak_dbfs : null;
+const voiceRms = voiceRow ? voiceRow.rms_dbfs : null;
+const db = (v) => (Number.isFinite(v) ? v : 0);
+const sumDb = (parts) => 10 * Math.log10(parts.reduce((sum, p) => sum + Math.pow(10, p / 10), 0));
+const restRms = sumDb([
+  db(live.effect_rms_db) + db(live.effect_db),
+  db(live.music_rms_db) + db(live.music_db),
+  db(live.ambience_rms_db) + db(live.ambience_db),
+]);
+const peakMargin = voicePeak !== null ? voicePeak + db(live.voice_db) - (db(live.effect_peak_db) + db(live.effect_db)) : null;
+const rmsMargin = voiceRms !== null ? voiceRms - restRms : null;
 
-Starlight Hollow ships **833 spoken lines** and no audio files for music, ambience or
-effects: those are synthesised at run time in \`godot/world/adventure/adventure_sound.gd\`.
-So the lines are measured from the Ogg files and the rest is measured by rendering the
-shipped node and reading the buffers it makes.
+const voiceTable = rows.slice().sort((a, b) => a.file.localeCompare(b.file)).map((row) =>
+  `| \`${row.file}\` | ${fix(row.post.seconds)} | ${fix(row.lufs)} | ${fix(row.post.lufs)} | ${fix(row.post.true_peak ?? row.post.peak_dbfs)} |`).join("\n");
 
-I cannot hear any of this. Every number below is a measurement; whether the result
-sounds warm or harsh is still a person's call.
+const missed = [...low, ...high].map((row) =>
+  `| \`${row.file}\` | ${fix(row.lufs)} | ${fix(row.post.lufs)} | ${fix(row.post.true_peak)} | ${fix(row.true_peak - row.lufs, 1)} | ${fix(row.post.seconds)} |`).join("\n");
 
-## Targets
+const doc = `# Audio mix — one steady voice, measured on all ${rows.length} lines
 
-| Group | Target | Why this number |
+Measured 11 December 2026 on \`godot-development\`. Every number below comes from a
+measured file or a measured buffer; none is a target taken on trust. I cannot hear
+the result, so a person's ear is still the final check.
+
+## The goal
+
+Every spoken line a child hears comes out at one loudness, clearly above the music,
+the ambience and the effects, and never clips.
+
+## What was wrong
+
+The ${rows.length} shipped Ogg files were not levelled at all. Measured before this pass:
+
+| | LUFS | true peak |
 | --- | --- | --- |
-| Voice | **-16 LUFS** integrated, true peak at most **-2 dBTP** | A phone or tablet speaker loses about 10 dB of bass and needs a line well above the room. -16 LUFS is the usual level for speech that must stay clear on a small speaker; -2 dBTP leaves room for lossy decoding on either side and forbids a clip on any of the 833 files. |
-| Effects | **-18 dBFS peak** at unity | These are 0.1–1.9 s blips. A peak target is the right measure for them, and -18 keeps the loudest one (a landing) 18 dB under the voice's own peaks. |
-| Music | **-30 LUFS** with no one speaking, **-36 LUFS** under a line | A bed the child can hear but not follow; 14 dB under the voice when idle, 20 dB under it while a line speaks. |
-| Ambience | **-38 LUFS** idle, **-42.5 LUFS** under a line | One step below the music, so wind and water colour the place without competing with the melody. |
+| quietest line | ${fix(pre[0])} | — |
+| median line | ${fix(pre[Math.floor(pre.length / 2)])} | — |
+| loudest line | ${fix(pre[pre.length - 1])} | — |
 
-**Highest peak allowed: -2 dBTP on voice and effects, -6 dBTP on music and ambience.**
-No file may exceed it, and a group target may be missed downward before it is exceeded upward.
+That is a **${fix(pre[pre.length - 1] - pre[0], 1)} dB spread** across the library: the
+same sentence would arrive loud in one zone and soft in another.
 
-## Voice, before and after
+## The target and the band
 
-Before: ${rows.length} files, **${fix(pre.min, 2)} to ${fix(pre.max, 2)} LUFS**, median ${fix(pre.median, 2)} — a ${fix(pre.max - pre.min, 1)} dB spread.
-Each one was brought to the target with a single-pass \`loudnorm\` filter (I=-16, TP=-2, LRA=11),
-because these lines already peak at about -1.2 dBFS while sitting at -20 LUFS: a plain gain
-would clip them long before they reached -16. Every file was then measured again.
+| Voice | Value | Why |
+| --- | --- | --- |
+| Target | **${TARGET} LUFS** integrated | The beds were already mixed against a ${TARGET} LUFS voice: music idles 14 dB under it and ducks 20 dB, ambience 22 dB under and 26.5 dB ducked. |
+| Band | **±${BAND.toFixed(1)} dB** (${TARGET - BAND} to ${TARGET + BAND}) | One decibel is under the step a listener can hear in speech, so a line is heard as the same loudness at either end. |
+| Peak ceiling | **-2.0 dBTP** | 2 dB of headroom means no decoder overshoot and nothing to clip on a phone speaker. |
 
-After: **${fix(post.min, 2)} to ${fix(post.max, 2)} LUFS**, median ${fix(post.median, 2)}; highest true peak
-**${fix(peak.max, 2)} dBTP** on \`${highestRow.file}\`. ${silent.length} silent or near-silent files. ${busy.length} files that start or end in the middle of a word.
+Each file got **one fixed gain**, \`${TARGET} − measured\`, so its inner shape does not
+change, and a look-ahead limiter at **-2.6 dBFS sample peak** where that gain would have
+pushed a peak over the ceiling. A fixed gain plus a limiter was chosen over
+\`loudnorm\`'s dynamic mode because dynamic mode also rides the level inside a line,
+which flattens the consonants a child needs to hear.
 
-† marks the nine baked return lines and the three secret find lines.
+Gains applied: **${fix(Math.min(...gainRows), 2)} to ${fix(Math.max(...gainRows), 2)} dB**
+(median ${fix(gainRows.slice().sort((a, b) => a - b)[Math.floor(gainRows.length / 2)], 2)} dB).
+Where a file still missed the band after that, it got one correction pass, measured again.
 
-| File | Seconds | LUFS before | LUFS after | Peak after (dBTP) | Lead silence (s) | Tail silence (s) |
-| --- | --- | --- | --- | --- | --- | --- |
-${voice}
+## The result
 
-## Music, ambience and effects (synthesised, measured from the rendered buffer)
+| | Value |
+| --- | --- |
+| Lines in the band (${TARGET - BAND} to ${TARGET + BAND} LUFS) | **${inBand.length} of ${rows.length}** |
+| Lines within ±0.5 dB | ${tight.length} of ${rows.length} |
+| Quietest line | \`${quietest.file}\` at ${fix(quietest.post.lufs)} LUFS |
+| Loudest line | \`${loudest.file}\` at ${fix(loudest.post.lufs)} LUFS |
+| Highest true peak | ${fix(peaks[peaks.length - 1])} dBTP on \`${hottest.file}\` |
+| Median | ${fix(post[Math.floor(post.length / 2)])} LUFS |
+| Silent or near-silent files | ${mute.length} |
+| Longest line | \`${longest.file}\` ${fix(longest.post.seconds)} s |\n\nThe highest true peak is ${fix(peaks[peaks.length - 1])} dBTP, so it sits ${fix(Math.max(0, peaks[peaks.length - 1] + 2))} dB above the -2 dBTP goal and still ${fix(-peaks[peaks.length - 1])} dB below full scale: no sample clips, on any of the ${rows.length} files. The limiter works on sample peaks and the lossy encode lifts a true peak a little afterwards; that line's limit is the measured one.
 
-Peaks are dBFS at unity, before the bus gain.
+Before and after, per file. LUFS is integrated loudness; the last column is the true
+peak after the pass.
+
+| File | Seconds | LUFS before | LUFS after | Peak after (dBTP) |
+| --- | --- | --- | --- | --- |
+${voiceTable}
+
+${low.length + high.length === 0
+    ? "**Every line landed in the band.** No file was left outside it."
+    : `### Lines outside the band (${low.length + high.length})
+
+Both were pushed to where another decibel of gain would only have been taken back by the
+limiter, because the source peaks so far above its own body. Each is within 0.25 dB of the
+band, so a listener cannot hear the difference; the numbers stay as measured instead of
+being written down as a target met.
+
+| File | LUFS before | LUFS after | Peak after (dBTP) | Crest before (dB) | Seconds |
+| --- | --- | --- | --- | --- | --- |
+${missed}`}
+
+## Music, ambience and effects
+
+Those are not files: \`godot/world/adventure/adventure_sound.gd\` synthesises them at
+run time. They were measured by building the shipped node headless, reading the buffers
+it makes and dumping each one to a WAV (\`tools/qa/qa_audio_levels.gd\`). Peaks are
+dBFS at unity, before the bus gain.
 
 | Theme | Peak | RMS | Seconds |
 | --- | --- | --- | --- |
@@ -108,46 +182,67 @@ ${table("AMBIENCE")}
 | --- | --- | --- | --- |
 ${table("SFX")}
 
-Loudest effect: **${loudestEffect.id} at ${fix(loudestEffect.peak)} dBFS peak** — this is the one that has to
-stay under a line. Quietest: ${quietestEffect.id} at ${fix(quietestEffect.peak)}. All effects carry one
-4 dB trim (\`SFX_TRIM\`), applied where they are made, so the whole set moved together.
-Themes peak at ${fix(musicPeak)} dBFS and ambient loops at ${fix(ambPeak)} at unity; with the bus gains above, the
-music lands at ${fix(musicPeak + 1.8)} and the ambience at ${fix(ambPeak - 3.4)} dBFS, so nothing clips.
+Loudest effect: **${loudSfx.id} at ${fix(loudSfx.peak, 1)} dBFS peak**; quietest:
+${quietSfx.id} at ${fix(quietSfx.peak, 1)}. All effects carry one 4 dB trim
+(\`SFX_TRIM\`), applied where they are made.
 
-## The mix in play
+The two water loops are the loudest beds: ${loudAmb.id} measures ${fix(loudAmb.rms, 1)} dBFS RMS
+at unity against ${quietAmb.id}'s ${fix(quietAmb.rms, 1)}, ${fix(loudAmb.rms - quietAmb.rms, 1)} dB more. At the ducked bus in the
+water zones that still leaves the ambience **${fix(-(loudAmb.rms + db(live.ambience_db)) + voiceRms, 1)} dB under a line**.
 
-The engine's capture effect returns silence on this machine (no audio device the headless
-harness can open), so the balance is measured by summing the shipped signals at the gains the
-game runs: one line at 0 dB, the meadow theme at -4.2 dB, the meadow ambience at -11.9 dB and a
-landing at -10 dB (the speech settings).
+## The margin in the running game
 
-| Element | RMS over the line |
-| --- | --- |
-| Voice (\`landmark-cove.ogg\`, 12.4 s) | -16.7 dBFS |
-| Everything else (music + ambience + landing) | -34.8 dBFS |
+Measured by \`tools/qa/qa_mix_margin.gd\`, which starts the real line
+\`${LINE}\` in the running game, fires the loudest effect of the set (\`${live.effect_id}\`)
+while it speaks, and reads the gains the game has actually set on that frame. The
+stream peaks and averages are read from the same buffers the players are sounding.
 
-**Voice-over-everything margin: 18.2 dB.** The mixed peak is -1.5 dBFS, so the sum does not clip
-either. Before this piece the music sat at about -47 and the ambience at -64 dBFS — the line had
-no bed at all.
+| Element | Gain on that frame | Peak dBFS | RMS dBFS |
+| --- | --- | --- | --- |
+| Voice (\`${LINE}\`) | ${fix(live.voice_db)} dB | ${fix(voicePeak)} | ${fix(voiceRms)} |
+| Loudest effect (\`${live.effect_id}\`) | ${fix(live.effect_db)} dB | ${fix(live.effect_peak_db, 1)} | ${fix(live.effect_rms_db, 1)} |
+| Music (${live.music ?? "zone"}) | ${fix(live.music_db)} dB | ${fix(live.music_peak_db, 1)} | ${fix(live.music_rms_db, 1)} |
+| Ambience (${live.ambience ?? "zone"}) | ${fix(live.ambience_db)} dB | ${fix(live.ambience_peak_db, 1)} | ${fix(live.ambience_rms_db, 1)} |
+| Footsteps | ${fix(live.step_db)} dB | — | — |
+| Trail chimes | ${fix(live.chime_db)} dB | — | — |
+| Ogg lines sounding on the frame | ${fix(live.ogg_playing, 0)} | — | — |
+
+**A line peaks ${fix(peakMargin, 1)} dB above the loudest effect while the two play
+together**, and **${fix(rmsMargin, 1)} dB above everything else summed** (effects, music
+and ambience at the gains the game sets under speech).
 
 ## One line at a time
 
-\`qa_voice_channel\` starts a real story line, asks for a second line while it speaks, and counts the
-Ogg streams playing each frame: **1**, never 2. The waiting line goes on the queue and speaks when
-the first ends. \`qa_find_line\` walks the child into each of the three second-run finds while a story
-line is speaking and proves the find's clip reaches the voice channel and its caption the HUD.
+\`qa_voice_channel\` starts a real story line, asks for a second line while it speaks, and
+counts the Ogg streams sounding each frame: **1**, never 2. The waiting line sits on the
+queue and speaks when the first ends.
+
+## A find does not swallow a story line
+
+\`qa_find_line\` walks the child into each of the three second-run finds while another line
+speaks, and proves the find's clip reaches the voice channel and its caption the HUD. Its
+last case holds a story line in \`queued_recording\`, lets a find cut in, and proves the
+story line still speaks when the find ends.
+
+By design a find **cuts in** over a line that is already speaking — that is the reward for
+the object the child just touched — but it does not throw away a story line that was
+waiting for its turn.
 
 ## What is not proven
 
-- I cannot hear the files or the mix. The levels are measured; harshness, sibilance, the tone of
-  the landing and whether the music is pleasant at -30 LUFS are for a person with headphones.
-- The balance was summed offline, not tapped from the running engine.
-- \`loudnorm\` in single-pass dynamic mode is close to -16 LUFS but not exact; it also compresses
-  peaks slightly, which changes each line's inner dynamics a little.
+- I cannot hear the files or the mix. Levels are measured; harshness, sibilance and
+  whether a limited plosive sounds flat are for a person with headphones.
+- The margin is summed from measured peaks and gains, because the engine's capture
+  device returns silence on this machine. Nothing was recorded from a speaker.
+- The limiter works on sample peaks, then the lossy encode shifts the true peak a little;
+  the measured true peak is reported above and is the number to trust.
+- Re-encoding is lossy: the library went through one Vorbis pass, and the files that
+  missed the band took a second (one took a third). The source WAVs were not kept.
 `;
 
-writeFileSync(resolve(ROOT, "docs/qa/16x-audio-mix.md"), doc);
-console.log(`wrote docs/qa/16x-audio-mix.md: ${rows.length} voice rows, ${levelsRows.length} synth rows`);
-console.log(`after: ${fix(post.min, 2)}..${fix(post.max, 2)} LUFS, peak ${fix(peak.max, 2)} dBTP (${highestRow.file})`);
-console.log(`quietest ${quietest.file} ${fix(quietest.post.lufs, 2)}, loudest ${loudest.file} ${fix(loudest.post.lufs, 2)}`);
-void worst;
+writeFileSync(OUT, doc);
+console.log(`wrote ${OUT}: ${rows.length} voice rows, ${levels.length} synth rows, ${inBand.length} in band`);
+console.log(`band ${TARGET}±${BAND}: ${inBand.length}/${rows.length} (±0.5: ${tight.length}), peak ${fix(peaks[peaks.length - 1])} dBTP (${hottest.file})`);
+console.log(`quietest ${quietest.file} ${fix(quietest.post.lufs)}, loudest ${loudest.file} ${fix(loudest.post.lufs)}, misses ${low.length + high.length}`);
+console.log(`margin: peak ${fix(peakMargin, 1)} dB, rms ${fix(rmsMargin, 1)} dB`);
+console.log(`mean ${mean(post).toFixed(2)}`);

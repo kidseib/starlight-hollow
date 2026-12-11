@@ -7,11 +7,18 @@ extends SceneTree
 ##   godot --headless --path godot --script res://tools/qa/qa_audio_levels.gd
 
 const THEMES := ["meadow", "grove", "falls", "peaks", "words", "cove", "wishing-lights", "hollow"]
-const OUT_DIR := "res://build/qa/audio/"
+## The WAVs default to the engine build folder; pass another directory after `--`
+## so a measurement run does not write inside a stamped build tree.
+var out_dir := "res://build/qa/audio/"
 
 
 func _initialize() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		out_dir = str(args[0])
+	if not out_dir.ends_with("/"):
+		out_dir += "/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var sound := AdventureSound.new()
 	root.add_child(sound)
 	await process_frame
@@ -20,7 +27,7 @@ func _initialize() -> void:
 	for key: String in sound.clips.keys():
 		var row := _measure(sound.clips[key])
 		print("SFX %s peak_db=%.1f rms_db=%.1f seconds=%.3f" % [key, row[0], row[1], row[2]])
-		_write(OUT_DIR + "sfx-" + key + ".wav", sound.clips[key])
+		_write(out_dir + "sfx-" + key + ".wav", sound.clips[key])
 		if row[0] > worst_peak:
 			worst_peak = row[0]
 			worst_key = key
@@ -28,12 +35,12 @@ func _initialize() -> void:
 		var stream: AudioStreamWAV = sound._theme_stream(id)
 		var row := _measure(stream)
 		print("MUSIC %s peak_db=%.1f rms_db=%.1f seconds=%.3f" % [id, row[0], row[1], row[2]])
-		_write(OUT_DIR + "music-" + id + ".wav", stream)
+		_write(out_dir + "music-" + id + ".wav", stream)
 	for id: String in ["meadow", "grove", "falls", "peaks", "words", "cove", "hollow"]:
 		var stream: AudioStreamWAV = sound._ambient_stream(id)
 		var row := _measure(stream)
 		print("AMBIENCE %s peak_db=%.1f rms_db=%.1f seconds=%.3f" % [id, row[0], row[1], row[2]])
-		_write(OUT_DIR + "amb-" + id + ".wav", stream)
+		_write(out_dir + "amb-" + id + ".wav", stream)
 	print("AUDIO_WORST_SFX %s peak_db=%.1f" % [worst_key, worst_peak])
 	print("AUDIO_DUMP done")
 	quit(0)
