@@ -33,8 +33,10 @@ var honey_recoil := 0.0
 ## The opening's first seconds: black, wind and one star, with Moss speaking
 ## under it. The cover lifts on its own at `REVEAL_AT`, so the child is standing
 ## at the Meadow edge with the controls in hand long before the beat is over.
-const COVER_OPENS := 4.9
-const COVER_FADE := 1.5
+## The cover lifts inside the beat, so the Meadow is visible before the child
+## can move; the pre-control beat itself ends at 4.8 s since 176.
+const COVER_OPENS := 2.8
+const COVER_FADE := 1.4
 var cover: CanvasLayer
 var shade: ColorRect
 var star: Label

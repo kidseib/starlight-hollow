@@ -793,12 +793,12 @@
           ]
         ],
         "cinematic_at": [
-          0.6,
-          4
+          0.4,
+          2
         ],
         "cold_open": {
-          "at": 6.2,
-          "duration": 0.8,
+          "at": 3.8,
+          "duration": 0.6,
           "line_at": [],
           "lines": [],
           "cues": []

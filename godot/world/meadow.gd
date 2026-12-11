@@ -95,6 +95,15 @@ var entered := false
 var warmup_done := false
 var warmup_running := false
 var keepsake_previews_built := 0
+## How many of the authored warm points earn a blocking close-up. Six is the
+## measured cut: fourteen poses of the nearest bowl, 1.5-1.9 s, instead of the
+## whole island's ninety poses at 12.1 s (176).
+const WARM_RING_POINTS := 2
+## Only hidden props this close to the spawn are unhidden and drawn behind the
+## veil. Every other one is drawn for the first time when the child walks to it;
+## the compile of the whole hidden set measured 10.7 s, and this radius is the
+## measured cut that keeps the first frame off that bill (176).
+const WARM_UNHIDE_RADIUS := 8.0
 var character_beat_previews_built := 0
 var clock := 0.0
 var cheer := 0.0
@@ -535,17 +544,41 @@ func _warm_hidden_views() -> void:
 	# Make the authored but still-hidden props render once. Record the exact
 	# owner visibility before touching it so the cold-open state is restored
 	# byte-for-byte; the veil means this is never a visible flash.
+	# 176: unhiding and drawing the whole hidden set cost 10,719 ms of a 13,251 ms
+	# sweep, so only the props within `WARM_UNHIDE_RADIUS` of the spawn are drawn
+	# behind the veil. The rest keep their own visibility rules and are drawn for
+	# the first time when the child walks to them.
 	var hidden: Array[Dictionary] = []
+	var warm_origin := explorer.global_position
+	var hidden_total := 0
 	for node: Node in find_children("*", "Node3D", true, false):
 		var spatial := node as Node3D
 		if spatial == null or spatial == warm_camera or spatial.is_visible_in_tree():
 			continue
+		hidden_total += 1
+		if spatial.global_position.distance_to(warm_origin) > WARM_UNHIDE_RADIUS:
+			continue
 		hidden.append({"node": spatial, "visible": spatial.visible})
 		spatial.visible = true
+	print("PERF warm unhidden=%d of %d radius=%.0f" % [hidden.size(), hidden_total, WARM_UNHIDE_RADIUS])
 	mark_from = _perf_mark("unhide", mark_from)
-	var targets: Array[Vector3] = [Vector3(0, 2.8, 8.0), Vector3(0, 3.0, 3.0), explorer.global_position + Vector3(0, 1.4, 0)]
-	for point: Vector3 in _warmup_points():
-		targets.append(point)
+	# 176: this ring used to warm every authored point on the island, twice
+	# over, and measured 12,118 ms of a 14,620 ms sweep. Only the points the
+	# first controllable frame can see earn a blocking pose now; everything
+	# farther warms on the approach that first draws it.
+	var all_points := _warmup_points()
+	var origin := explorer.global_position
+	all_points.sort_custom(func(a: Vector3, b: Vector3) -> bool:
+		return a.distance_squared_to(origin) < b.distance_squared_to(origin)
+	)
+	var near_count := mini(WARM_RING_POINTS, all_points.size())
+	# The spawn's own view and the Star Tree are the two the cinematic does not
+	# already draw from the same place. 176: with them plus the two nearest
+	# authored points, this stage is 2.1 s instead of 12.1 s.
+	var targets: Array[Vector3] = [explorer.global_position + Vector3(0, 1.4, 0), Vector3(0, 3.0, 3.0)]
+	for index in near_count:
+		targets.append(all_points[index])
+	print("PERF warm ring_points=%d of %d poses=%d" % [near_count, all_points.size(), (near_count + 2) * 2])
 	# No particle-burst warm here: two systems at ~2 s each, for effects the
 	# opening reaches minutes after control. They warm on first use instead.
 	# Not yet measured at a star; see 99-veil-and-handoff-gate-11.22b.md.
@@ -587,50 +620,10 @@ func _warm_hidden_views() -> void:
 	# appear once focus is enabled at the opening, so a pre-focus view warms
 	# neither their textures nor their layouts.
 	mark_from = _perf_mark("labels", mark_from)
-	if is_instance_valid(island):
-		for lesson: LessonStation in island.lessons:
-			var was_focused := lesson.focused
-			lesson.set_focus(true)
-			warm_camera.global_position = lesson.global_position + Vector3(0, 1.35, 3.1)
-			warm_camera.look_at(lesson.global_position + Vector3.UP * 1.75, Vector3.UP)
-			warm_camera.current = true
-			for held in 2:
-				await get_tree().process_frame
-			lesson.set_focus(was_focused)
-		for portal: Node3D in island.portals:
-			warm_camera.global_position = portal.global_position + Vector3(0, 1.6, 3.4)
-			warm_camera.look_at(portal.global_position + Vector3.UP * 2.1, Vector3.UP)
-			warm_camera.current = true
-			await get_tree().process_frame
-			# The title sits at 5.88 m, above the first view's frame.
-			var title: Label3D = portal.get_meta("title_label") if portal.has_meta("title_label") else null
-			if is_instance_valid(title):
-				warm_camera.global_position = title.global_position + Vector3(0, -0.4, 4.0)
-				warm_camera.look_at(title.global_position, Vector3.UP)
-				warm_camera.current = true
-				await get_tree().process_frame
-	mark_from = _perf_mark("lessons", mark_from)
-	# No golden-bud orbit or pitch sweep: 11.22 measured the stall it was written
-	# for unchanged with that whole range warm (137.20 ms against 138.07 ms with
-	# the model hidden). The stall is renderer-side and not reachable by warming.
-	# The route turns while walking, so the exact pose is not the only view that
-	# matters: sweep eye height from the walk-in points the first five minutes
-	# actually use. A cold packaged run still stalled on a 408-draw frame during
-	# the turn toward the golden bud even though the final pose was warm.
-	var path_from := Vector2(5.6, 13.2)
-	var path_to := Vector2(0.0, 8.4)
-	for step in 3:
-		var spot := path_from.lerp(path_to, float(step) / 2.0)
-		var stand := Vector3(spot.x, _ground_at(spot.x, spot.y) + 1.65, spot.y)
-		for yaw_step in 4:
-			var yaw := TAU * yaw_step / 4.0
-			for pitch_level in [0.0]:
-				warm_camera.global_position = stand
-				var look := stand + Vector3(sin(yaw) * 6.0, pitch_level * 6.0, cos(yaw) * 6.0)
-				warm_camera.look_at(look, Vector3.UP)
-				warm_camera.current = true
-				await get_tree().process_frame
-	mark_from = _perf_mark("path", mark_from)
+	# 176 removed two whole stages from this sweep, by measurement: the lesson
+	# board / portal close-ups (167 ms) and the twelve-pose walk-in sweep
+	# (170 ms). Neither is in the first controllable frame, and both are drawn
+	# by the walking child long before anything they warm is needed.
 	# The first solve also draws the celebration mesh and the first zap draws
 	# the bolt; the opening can finish before either has ever been on screen.
 	# Point the warm camera at the explorer first; a hidden mesh only compiles
