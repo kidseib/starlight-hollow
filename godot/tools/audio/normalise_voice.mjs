@@ -1,12 +1,22 @@
-// Bring every voice line to one target loudness, in place, with a two-pass
-// loudnorm: the first pass measures the file, the second applies the measured
-// values, so the result sits on the target instead of near it.
+// Bring every voice line to one loudness with a fixed gain and a peak limiter,
+// then let the caller re-measure and run again for whatever missed the band.
 //
-//   node godot/tools/audio/normalise_voice.mjs build/qa/audio/voice.jsonl [-16] [-2]
+//   node godot/tools/audio/normalise_voice.mjs <measured.jsonl> [target_lufs] [ceiling_dbfs]
 //
-// Sources must be the untouched files; run it once per generation of the Oggs.
+// The input JSONL is what measure_voice.mjs writes: one row per Ogg with its
+// integrated loudness. Each file gets `target - measured` dB of gain, so the
+// line moves as a whole and its inner shape is untouched. Where that gain would
+// push a peak over the ceiling, `alimiter` holds the peak and nothing else.
+//
+// Why not loudnorm: its dynamic mode also rides the level inside a line, which
+// flattens the consonants a child needs to hear. A fixed gain plus a limiter is
+// the same loudness target with the least change to how a line sounds.
+//
+// The gains it applied go to `<measured.jsonl>.gains.jsonl` so the run can be
+// repeated or checked. Sources are the current files; this tool is not
+// idempotent, so always measure before you run it.
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, renameSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync, existsSync, unlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -16,39 +26,52 @@ const DIR = resolve(ROOT, "godot/assets/adventure_voice");
 const SOURCE = resolve(ROOT, process.argv[2] || "build/qa/audio/voice.jsonl");
 const TARGET = Number(process.argv[3] || -16);
 const CEILING = Number(process.argv[4] || -2);
+// Nothing smaller than this is worth a re-encode of a lossy file.
+const DEADBAND = 0.05;
 
 const rows = readFileSync(SOURCE, "utf8").trim().split("\n").map((line) => JSON.parse(line));
-let changed = 0;
-let skipped = 0;
+const limit = Math.pow(10, CEILING / 20);
+const applied = [];
+const skipped = [];
 const failures = [];
 
-// ffmpeg writes the loudnorm report to stderr, so read it from there.
-function run(args) {
+function ffmpeg(args) {
   const result = spawnSync(FFMPEG, args, { encoding: "utf8", maxBuffer: 1 << 26 });
   if (result.status !== 0) throw new Error((result.stderr || "ffmpeg failed").slice(-400));
   return result.stderr || "";
 }
 
-function measure(path) {
-  const text = run(["-hide_banner", "-nostats", "-i", path,
-    "-af", `loudnorm=I=${TARGET}:TP=${CEILING}:LRA=11:print_format=json`, "-f", "null", "-"]);
-  return JSON.parse(text.slice(text.lastIndexOf("{")));
-}
-
 for (const row of rows) {
+  if (row.error || row.lufs === null || row.lufs === undefined) {
+    skipped.push(`${row.file}: no measurement`);
+    continue;
+  }
+  const gain = TARGET - row.lufs;
+  if (Math.abs(gain) < DEADBAND) {
+    skipped.push(`${row.file}: already at ${row.lufs.toFixed(2)}`);
+    continue;
+  }
   const path = join(DIR, row.file);
+  const temp = `${path}.norm.ogg`;
   try {
-    const first = measure(path);
-    if (!first.input_i || first.input_i === "-inf") { skipped += 1; continue; }
-    run(["-hide_banner", "-nostats", "-y", "-i", path,
-      "-af", `loudnorm=I=${TARGET}:TP=${CEILING}:LRA=11:measured_I=${first.input_i}:measured_TP=${first.input_tp}:measured_LRA=${first.input_lra}:measured_thresh=${first.input_thresh}:offset=${first.target_offset}:linear=true:print_format=json`,
-      "-c:a", "libvorbis", "-q:a", "6", path + ".norm.ogg"]);
-    renameSync(path + ".norm.ogg", path);
-    changed += 1;
+    // A fixed gain, then a true-peak-safe brickwall on the samples that need it.
+    // `level=0` keeps alimiter from re-normalising the whole file on its own.
+    const filter = `volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(4)}:attack=5:release=80:level=0`;
+    ffmpeg(["-hide_banner", "-nostats", "-y", "-i", path, "-af", filter,
+      "-c:a", "libvorbis", "-q:a", "6", "-ar", "48000", "-ac", "1", temp]);
+    if (!existsSync(temp)) throw new Error("no output file");
+    renameSync(temp, path);
+    applied.push({ file: row.file, before_lufs: row.lufs, gain_db: Number(gain.toFixed(2)) });
   } catch (error) {
-    failures.push(`${row.file}: ${String(error.message).slice(-120)}`);
+    if (existsSync(temp)) unlinkSync(temp);
+    failures.push(`${row.file}: ${String(error.message).slice(-160)}`);
   }
 }
-writeFileSync(SOURCE + ".gains.jsonl", rows.map((row) => JSON.stringify(row)).join("\n") + "\n");
-console.log(`two-pass normalised ${changed} files, ${skipped} skipped, ${failures.length} failed`);
+
+writeFileSync(SOURCE + ".gains.jsonl", applied.map((row) => JSON.stringify(row)).join("\n") + "\n");
+console.log(`gain pass: ${applied.length} changed, ${skipped.length} already in place, ${failures.length} failed`);
+if (applied.length) {
+  const gains = applied.map((row) => row.gain_db).sort((a, b) => a - b);
+  console.log(`gain range ${gains[0].toFixed(2)} .. ${gains[gains.length - 1].toFixed(2)} dB (target ${TARGET} LUFS, ceiling ${CEILING} dBFS)`);
+}
 if (failures.length) console.log(failures.slice(0, 10).join("\n"));
