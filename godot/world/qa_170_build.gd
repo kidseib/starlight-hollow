@@ -256,6 +256,36 @@ func _run() -> void:
 		print("BUILD170_WORDS_VIEW child=%s camera=%s middle=%s" % [
 			str(ex.global_position.round()), str(ex.camera.global_position.round()), str(middle.round()),
 		])
+		# 190: the same glade at night, so the cool fill is seen at the hour it was
+		# made for — shaded sides blue-green, the lantern pools still honey-warm.
+		game.progress.story["hour"] = "night"
+		words.hour.apply_hour("night", false)
+		await _seconds(0.9)
+		await _frames(8)
+		await _still("170-05-words-night")
+		print("BUILD170_WORDS_NIGHT hour=%s ambient=%s" % [
+			words.hour.current_hour(), str(game.get_node("Air").environment.ambient_light_color),
+		])
+	# 190: the arrival stand in the Meadow, the first frame a child sees the light in.
+	game.progress.story["hour"] = ""
+	game._travel("meadow")
+	await _seconds(1.0)
+	var hub = game.island
+	_check(is_instance_valid(hub) and hub.id == "meadow", "the exported build returns to the Meadow")
+	if is_instance_valid(hub) and hub.id == "meadow":
+		var hub_middle := AdventureContent.vec(hub.definition.center)
+		var hub_at: Vector3 = ex.global_position
+		ex.set_active(true)
+		ex.velocity = Vector3.ZERO
+		ex.rotation.y = atan2(-(hub_middle.x - hub_at.x), -(hub_middle.z - hub_at.z))
+		ex.third_person = true
+		await _seconds(0.8)
+		ex.camera.make_current()
+		await _frames(4)
+		await _still("170-06-meadow-arrival")
+		print("BUILD170_MEADOW_VIEW child=%s camera=%s centre=%s" % [
+			str(ex.global_position.round()), str(ex.camera.global_position.round()), str(hub_middle.round()),
+		])
 	print("BUILD170_EXPORT ok=%s checks=%d failures=%d stills=%s out=%s" % [
 		str(failures == 0), checks, failures, str(stills), out_dir,
 	])

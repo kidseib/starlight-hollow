@@ -14,6 +14,9 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **Evening light has a second colour.** The warm sun still lights everything it can see, and the sides it cannot see now take a soft cool blue-green instead of turning muddy brown. The greens read greener, the cream stone and the lantern glow stay warm, and the pink evening sky is unchanged. Every island is a little richer: the Words glade alone shows seven more distinct colours in the same frame.
+- **Build 11.48 is the first build with the new evening light**, and with the paved way into Tallybrook Falls, the flagstone walk in, the re-stoned shelf, the extra blooms in the Words glade and the soft cool fill.
+
 - The half-second freeze on the first camera turn is gone. Nothing on screen moves differently: the game now draws the small glowing sprites it was going to show during the opening cover, so the turn no longer waits for them.
 - Build 11.47 is the first build with that fix in it.
 - **The opening hands you the controls sooner.** The game used to wait until the world had finished drawing before it let you move; now you move first and the last pictures finish a moment later.
