@@ -1,6 +1,29 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (170). The newest work is **the 11.42 build**.
+Updated: 11 December 2026 (171). The newest work is **the Falls look pass**.
+
+**171 — the Falls way in gets a paved landing.** The Falls was the weakest zone
+on the look measure. Structure was fixed, not colour. Baseline reproduced first
+on this tree: falls **0.130 / 112 colours**. A probe that hid the whole dress
+proved the measure sees only **7 of 576 sample points** through 478 pieces of
+knee-high ground, so the levers had to have area in the frame at 3-8 m. Measured
+one at a time: reeds behind the terrace **0.130 -> 0.130 (reverted)**, a stone
+face on the 165 bank **0.130 -> 0.129 (reverted)**, a **flag apron either side
+of the way in 0.130 -> 0.134 (kept)**, rush stands on the west shoulder **0.134
+-> 0.134 and 0.134 -> 0.133 (reverted — visible, but they cost the number)**, the
+apron carried north and wider **0.134 -> 0.135 (kept)**. After: **0.135 / 112**,
+`falls=0.135/112 words=0.139/79 cove=0.141/91 peaks=0.141/86 grove=0.143/86`,
+so the Falls is still last and this is +0.005. Dress **8 draws / 532 pieces / 0
+colliders**; Peaks dress **7 draws / 634 pieces** (first time written down,
+`docs/qa/171-falls-look-2.md`). Cost 1920x1050 chase camera, three runs:
+**12.55-12.76 ms (78.4-79.7 fps)**, apron +0.02 to +0.23 ms, no spiked pair,
+**9.46 ms margin** to the 22.22 ms floor. `qa_169_pad_bed` **6/0**. Stills
+`docs/qa/171-falls-look-2/171-01..03`. Suite: **63 entries, 2,939 PASS lines, 0 FAIL, exit 0** (`godot/build/qa/171-suite1`); **running** (`godot/build/qa/171-suite2`).
+Detail `docs/iterations/171-falls-look-2.md`. **Open: nobody has played it, the
+mid-distance vertical is untried from a viewpoint that can see it, and no
+weak-hardware frame number exists.**
+
+Previous (170): **the 11.42 build**.
 
 `godot/build/windows-11.42-pads/`, eight flat files: EXE **207,704,952 B**,
 SHA-256 `c1dbd12e61a09fe84890feaf98b2394bf9e2b681c1c62e4c505f77f4c3074a09`;

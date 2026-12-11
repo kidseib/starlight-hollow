@@ -1590,8 +1590,45 @@ func _add_falls_dress() -> void:
 		var post_mesh := BoxMesh.new()
 		post_mesh.size = Vector3(1.0, 1.0, 1.0)
 		_dress_multimesh("FallsWindPosts", post_mesh, posts, stone, [])
-	print("FALLS_DRESS grass=%d boulders=%d kerb=%d flowers=%d ring=%d posts=%d" % [
-		clumps.size(), boulders.size(), kerb_stones.size(), flowers.size(), flags.size(), posts.size(),
+	# 5. The path mouth. The measure is a 32x18 grid of points over the whole
+	#    frame, and a whole dress of knee-high tufts covers 7 of its 576 points,
+	#    so small ground cannot move it. What the child and the grid both see in
+	#    the near field is one broad mid-green band with a brown line through it.
+	#    A worn flag apron where the worn way meets the open middle gives that
+	#    band a hard edge and the stone kit a place on the ground: pale stone on
+	#    green, 3-6 m from her, either side of the path. One batch, one draw, no
+	#    collider, and it stays out of the path line so the walk in is unchanged.
+	var apron: Array[Transform3D] = []
+	var apron_colors: Array[Color] = []
+	var pale_tone := edge.lerp(trunk, 0.12)
+	for side: float in [-1.0, 1.0]:
+		var row_z := 26.9
+		while row_z < 31.9:
+			var row_x := 1.62 + rng.randf_range(-0.08, 0.08)
+			while row_x < 3.00:
+				var ax: float = side * row_x
+				if free_spot.call(ax, row_z, 0.55):
+					var slab_basis := Basis(Vector3.UP, rng.randf_range(-0.16, 0.16))
+					slab_basis = slab_basis.scaled(Vector3(rng.randf_range(0.62, 0.86), 0.07, rng.randf_range(0.46, 0.62)))
+					apron.append(Transform3D(slab_basis, Vector3(ax, _dress_ground(ax, row_z) + 0.015, row_z)))
+					apron_colors.append(pale_tone.lerp(Color.WHITE, rng.randf_range(0.0, 0.22)))
+				row_x += 0.52
+			row_z += 0.62
+	if not apron.is_empty():
+		var apron_mesh := BoxMesh.new()
+		apron_mesh.size = Vector3(1.0, 1.0, 1.0)
+		var apron_material := StandardMaterial3D.new()
+		apron_material.albedo_color = Color.WHITE
+		apron_material.vertex_color_use_as_albedo = true
+		apron_material.roughness = 0.90
+		_dress_multimesh("FallsPathApron", apron_mesh, apron, apron_material, apron_colors, false)
+	# 6. The vertical. Measured and reverted: a belt of tall rushes on the west
+	#    shoulder read well to the eye and cost the measure instead of earning it
+	#    (0.134 -> 0.133 with 46 blades, 0.134 -> 0.134 with 23), so the Falls
+	#    keeps its knee-high silhouette. `docs/iterations/171-falls-look-2.md` has
+	#    both runs.
+	print("FALLS_DRESS grass=%d boulders=%d kerb=%d flowers=%d ring=%d posts=%d apron=%d" % [
+		clumps.size(), boulders.size(), kerb_stones.size(), flowers.size(), flags.size(), posts.size(), apron.size(),
 	])
 
 
