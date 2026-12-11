@@ -13,6 +13,7 @@ Release notes for every build are generated from this file by
 > `v0.1.5-beta.3`. New entries stay short and player-facing.
 
 ## Unreleased
+- **The lantern no longer stutters when it catches.** The warm pool of light is ready before you light it, so the moment of the relight runs at the same speed as the rest of the game.
 - **Moss sounds like Moss.** The keeper now has her own voice, warm and a little worried, separate from the narrator. Nothing else about her lines changed.
 - **A lit lantern now shows you its light.** When a lantern catches, its glow swells and a warm pool of light spreads across the ground around it over about a second, then settles. The night behind it pulls back as before.
 - **The game hands you control in about seven seconds.** The black opening still shows wind and one star and Moss still tells you the lanterns are going out, but the world behind the cover now warms only the few hidden props near the spawn, so the picture is ready while the star is still up. The opening's lines also show as text over the black, the Hollow's keeper says one line as you leave, and every spoken line now has its text on screen.
