@@ -3,6 +3,17 @@ extends Node
 
 const RATE := 22050
 const THEME_LENGTH := 19.2
+## Measured at unity, the loudest effect peaked at -14.0 dBFS (a landing) and the
+## rest sat between -18 and -30, which is close enough to a voice line to cover
+## it. One trim brings the whole effect set 4 dB down so the loudest peak is
+## -18 dBFS and a line stays about 16 dB above any effect.
+const SFX_TRIM := 0.631
+## A theme measures -31.8 LUFS and an ambient loop -34.6 at unity, so these
+## buses land them at -30 and -38 LUFS. Under a line they duck 6 and 8.5 dB.
+const IDLE_MUSIC_DB := 1.8
+const IDLE_AMBIENCE_DB := -3.4
+const DUCKED_MUSIC_DB := -4.2
+const DUCKED_AMBIENCE_DB := -11.9
 var music: AudioStreamPlayer
 var ambient: AudioStreamPlayer
 var effects: AudioStreamPlayer
@@ -178,10 +189,11 @@ func _set_theme(id: String) -> void:
 	zone = id
 	step_zone = "stone" if id in ["peaks", "falls"] else ("sand" if id == "cove" else ("cave" if id == "hollow" else "grass"))
 	music.stream = _theme_stream(id)
-	music.volume_db = -18.0
+	# A new zone starts already at the idle bed, not 30 dB low and fading up.
+	music.volume_db = IDLE_MUSIC_DB
 	music.play()
 	ambient.stream = _ambient_stream(id)
-	ambient.volume_db = -30.0
+	ambient.volume_db = IDLE_AMBIENCE_DB
 	ambient.play()
 
 
@@ -197,9 +209,13 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 	if not music.playing:
 		music.play()
 	var bus_db := linear_to_db(maxf(bus_volume, 0.0001))
-	var target := (-24.0 if speech else -15.0) + bus_db
+	# Measured at unity, a theme is -31.8 LUFS and an ambient loop -34.6. These
+	# buses land them at -30 and -38 LUFS, so the music is a bed 14 dB under the
+	# -16 LUFS voice and the ambience 8 dB under the music. Before this the music
+	# sat at about -47 and the ambience at -64: inaudible beside the voice.
+	var target := (DUCKED_MUSIC_DB if speech else IDLE_MUSIC_DB) + bus_db
 	music.volume_db = move_toward(music.volume_db, target, delta * 5.0)
-	var ambient_target := (-34.0 if speech else -29.0) + bus_db
+	var ambient_target := (DUCKED_AMBIENCE_DB if speech else IDLE_AMBIENCE_DB) + bus_db
 	ambient.volume_db = move_toward(ambient.volume_db, ambient_target, delta * 2.5)
 	# One-shot effects used to play at unity under narration, so a zap or a
 	# chime could sit on top of the line the child is listening to. Fade the
@@ -302,7 +318,7 @@ func _tone(notes: Array, length: float, gain: float, texture := 0.0, repeat_musi
 		var t := fmod(time, beat)
 		var env := sin(PI * t / beat) * exp(-t * (2.4 if repeat_music else 9.0))
 		var wave := sin(TAU * pitch * t) * 0.76 + sin(TAU * pitch * 2.0 * t) * 0.24
-		var sample := lerpf(wave, random.randf_range(-1, 1), texture) * env * gain
+		var sample := lerpf(wave, random.randf_range(-1, 1), texture) * env * gain * SFX_TRIM
 		bytes.encode_s16(i * 2, roundi(sample * 32767.0))
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
@@ -325,7 +341,7 @@ func _noise(length: float, gain: float) -> AudioStreamWAV:
 		var time := float(i) / RATE
 		var env := sin(PI * minf(1.0, time / length))
 		smooth = lerpf(smooth, random.randf_range(-1.0, 1.0), 0.18)
-		bytes.encode_s16(i * 2, roundi(clampf(smooth, -1.0, 1.0) * env * gain * 32767.0))
+		bytes.encode_s16(i * 2, roundi(clampf(smooth, -1.0, 1.0) * env * gain * SFX_TRIM * 32767.0))
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
 	stream.mix_rate = RATE

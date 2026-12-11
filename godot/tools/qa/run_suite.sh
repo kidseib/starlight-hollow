@@ -45,6 +45,7 @@ TESTS=(
   "arrival_view||tests/arrival_view_smoke.gd"
   "music||tests/music_smoke.gd"
   "audio_mix||tests/audio_mix_smoke.gd"
+  "voice_channel||tools/qa/qa_voice_channel.gd"
   "narration||tests/narration_smoke.gd"
   "narration_lifecycle||tests/narration_lifecycle_smoke.gd"
   "opening||tests/opening_smoke.gd"
