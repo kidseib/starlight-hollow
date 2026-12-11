@@ -27,6 +27,8 @@ func _scenario() -> void:
 
 	var frames: Array[float] = []
 	var over: Array[String] = []
+	var last_draws := 0.0
+	var last_objects := 0.0
 	var times: Array[int] = []
 	var last := Time.get_ticks_usec()
 	_key(KEY_W, true)
@@ -39,10 +41,14 @@ func _scenario() -> void:
 		times.append(i)
 		if i % 30 == 29:
 			_mouse_move(22.0, 0.0)
+		var draws := Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+		var objects := Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
+		var proc := Performance.get_monitor(Performance.TIME_PROCESS)
+		var phys := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
 		if ms > FPS_BUDGET_MS:
 			var cam: Vector3 = explorer.camera.global_position
-			over.append("FILL180_OVER frame=%d ms=%.1f cam=(%.1f,%.1f,%.1f) yaw=%.0f caption=%s" % [
-				i, ms, cam.x, cam.y, cam.z, rad_to_deg(explorer.camera.rotation.y), _caption_now(),
+			over.append("FILL180_OVER frame=%d ms=%.1f cam=(%.1f,%.1f,%.1f) yaw=%.0f draws=%d obj=%d proc=%.1f phys=%.1f caption=%s" % [
+				i, ms, cam.x, cam.y, cam.z, rad_to_deg(explorer.camera.rotation.y), int(draws), int(objects), proc * 1000.0, phys * 1000.0, _caption_now(),
 			])
 	_key(KEY_W, false)
 	var total := 0.0

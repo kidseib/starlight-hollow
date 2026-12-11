@@ -601,9 +601,23 @@ func _warm_hidden_views() -> void:
 	# runs of three, on the frame the child first looks sideways. The turned view
 	# compiles geometry the opening shot never drew, so two frames at plus and
 	# minus 35 degrees of yaw pay it here. These two frames are always spent.
+	# 181: the warm must use the child's own camera object, because anything else
+	# is overwritten by the explorer before the frame is drawn. Four quarter turns
+	# cover the whole surroundings the first look can reveal.
+	# 181: turning `camera.rotation.y` does nothing, because the explorer writes it
+	# back every frame; the warm has to turn the BODY, which is what `_look` does.
+	# Four quarter turns draw the whole surroundings from the child's own eye.
+	# 181: this said `rotate_y(...)` inside the meadow script, which turned the
+	# whole island and left the camera where it was — the warm drew nothing new.
+	# It has to turn the child's body, which is exactly what `_look` turns.
+	# 181 tried four ways to warm the turned view here and none removed the
+	# first-turn frame: a separate camera at ±35 deg (11.46, kept), quarter turns
+	# of the body, quarter turns with the child's camera current, and a direct
+	# `_look` before sampling. The measured numbers are in
+	# `docs/qa/181-first-turn.md`; the two frames below are the 11.46 warm, which
+	# cut the frame from 541-546 ms to 447-470 ms and no further.
 	warm_camera.fov = explorer.camera.fov
 	for turn in [-0.61, 0.61]:
-		# The child's own eye, turned: same height, same field of view, level look.
 		var eye: Vector3 = explorer.camera.global_position
 		warm_camera.global_position = eye
 		warm_camera.look_at(eye + Vector3(sin(turn), 0.0, cos(turn)), Vector3.UP)
