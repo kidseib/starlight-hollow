@@ -80,7 +80,12 @@ func _scenario() -> void:
 	# the pull-up is the only way up from here.
 	var walked_round := await _walk_to(Vector3(2.15, 0.0, 22.6), 0.6, 10.0)
 	walked_round = await _walk_to(Vector3(2.15, 0.0, 26.6), 0.6, 14.0) and walked_round
-	var walked_seat := await _walk_to(SEAT, 0.5, 14.0)
+	# Two short legs, not one long one: a single 2.3 m leg from the west corner
+	# wandered on the heavier merged tree (168) and the walk's own dodge loop
+	# carried her into the trail pad. Each leg here is under 2.1 m and ends on
+	# open ground south of the stones.
+	walked_round = await _walk_to(Vector3(4.2, 0.0, 26.4), 0.6, 10.0) and walked_round
+	var walked_seat := await _walk_to(SEAT, 0.5, 8.0)
 	var walk_launches := _launch_total(pads) - launches_before
 	var walk_gap := min_gap
 	sampling = false
@@ -96,15 +101,28 @@ func _scenario() -> void:
 	# Stand her at the grab stand exactly as the ledge beat does before its jump:
 	# stopped, facing the lip, on the floor. A jump taken while she still slides
 	# from the walk misses the reach.
-	await _seconds(0.5)
-	await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
+	# The ledge beat's own sequence, with no extra wait: a short correction walk
+	# to the stand, then the turn, then the jump. Extra settling let her drift
+	# out of the reach window (168: one run caught, the next missed).
+	await _walk_to(Vector3(4.2, 0.0, 25.6), 0.25, 6.0)
+	# The turn is asked up to three times: one `_turn_to` can stop short of the
+	# lip when she arrives facing away from it, and a jump taken at 150 degrees
+	# off never reaches the wall (168).
+	for i in 3:
+		await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
+		if absf(wrapf(_yaw_to(shelf.global_position + Vector3.UP * 1.2) - ex.rotation.y, -PI, PI)) < 0.12:
+			break
 	await _until_grounded()
-	await _seconds(0.3)
 	var at_seat := Vector2(ex.global_position.x - SEAT.x, ex.global_position.z - SEAT.z).length()
 	print("NORTH_SEAT at=%s off=%.2f floor=%s" % [str(ex.global_position.round()), at_seat, str(ex.is_on_floor())])
 	_check(at_seat <= 0.8, "she stands at the grab stand before the jump (%.2f m off)" % at_seat)
+	print("NORTH_REACH at=%s yaw=%.3f want=%.3f reach=%s out=%s" % [
+		str(ex.global_position.round()), ex.rotation.y, _yaw_to(shelf.global_position + Vector3.UP * 1.2),
+		str(shelf.can_reach(ex.global_position)), str(shelf.face_out(ex.global_position)),
+	])
 	Input.action_press("forward")
 	await _frames(5)
+	print("NORTH_REACH pressed at=%s reach=%s" % [str(ex.global_position.round()), str(shelf.can_reach(ex.global_position))])
 	_key(KEY_SPACE, true)
 	var caught := false
 	for i in 40:
