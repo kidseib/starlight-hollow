@@ -37,6 +37,9 @@ var ledge: Node3D = null
 var bounce_pads: Array[Node3D] = []
 var wind: Node3D = null
 var wind_perch: Node3D = null
+## The Falls ground dressing (165): every piece of it is decoration and every
+## piece hangs under this one node, so a probe can hide the lot in one call.
+var falls_dress: Node3D = null
 
 ## One small standing lantern per opening zone, just off the path, asleep
 ## until the Star Lantern wakes. The point of it is the second visit.
@@ -197,6 +200,7 @@ func _ready() -> void:
 		_add_ledge()
 		_add_falls_edge()
 		_add_falls_middle()
+		_add_falls_dress()
 		_add_move_toys()
 	if id == "grove":
 		_add_grove_edges()
@@ -1098,6 +1102,11 @@ func set_move_toys_visible(on: bool) -> void:
 		wind_perch.visible = on
 
 
+func set_falls_dress_visible(on: bool) -> void:
+	if is_instance_valid(falls_dress):
+		falls_dress.visible = on
+
+
 func _add_ledge() -> void:
 	var at := Vector3(4.2, 0.0, 24.0)
 	var ground := _ground_at(at.x, at.z)
@@ -1323,6 +1332,246 @@ func _add_falls_middle() -> void:
 	step_node.name = "FallsStepsMesh"
 	step_node.multimesh = steps
 	add_child(step_node)
+
+
+## The Falls middle was still one broad green sheet at 4 m, the distance the
+## default chase camera stands behind her. The ridge and the steps gave the zone
+## a route; this gives it ground a child can name: drifts of tall grass, three
+## sizes of stone, low flower drifts and a pebble kerb on the worn way, plus a
+## marked ring at the wind column's foot, so the column stands in a place and
+## not in empty grass.
+##
+## Shape at 4 m, not fine detail: every clump is 0.25-0.8 m tall, every stone
+## 0.3-1.0 m across, and the blooms are 0.26-0.38 m wide, so they hold a
+## silhouette from the chase camera. Six MultiMeshes, one draw call each, and no
+## collider at all: nothing here can stop the walk in to the shelf. Stones take
+## the zone's own `edge` and `trunk` entries, blooms the Meadow's cream and gold,
+## and the grass keeps the Meadow's tint, so the light and the palette of the
+## island are unchanged.
+func _add_falls_dress() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x1651
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE4CF98)))
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0x7D6A58)))
+	var stone := Scenery.material(edge.lerp(trunk, 0.46), 0.20)
+	var pale := Scenery.material(edge.lerp(trunk, 0.12), 0.10)
+	falls_dress = Node3D.new()
+	falls_dress.name = "FallsDress"
+	add_child(falls_dress)
+	# The cleared places: the three pads' beds, the shelf, the wind foot, the
+	# perch, and the worn steps. Nothing is planted in them.
+	var keep := [[7.0, 24.0, 2.2], [4.2, 21.65, 2.0], [9.2, 28.4, 2.0], [4.2, 24.0, 2.5], [14.0, 24.0, 2.8], [11.0, 24.0, 2.5]]
+	var free_spot := func(x: float, z: float) -> bool:
+		for spot: Array in keep:
+			if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
+				return false
+		if x > -1.3 and x < 1.3 and z > 21.4 and z < 27.8:
+			return false
+		return true
+	# 1. Grass in drifts, not a sprinkle: a child reads a pale tufted patch as a
+	#    place, and the same tufts spread thin read as noise.
+	var clump_material := StandardMaterial3D.new()
+	clump_material.albedo_color = Color.WHITE
+	clump_material.vertex_color_use_as_albedo = true
+	clump_material.roughness = 1.0
+	var clumps: Array[Transform3D] = []
+	var clump_colors: Array[Color] = []
+	for drift: Array in [
+		[-6.2, 29.6, 2.0, 44], [-6.8, 26.4, 2.2, 52], [-3.0, 23.2, 1.8, 34],
+		[-2.4, 19.4, 2.6, 58], [1.9, 19.0, 2.4, 44], [2.9, 29.8, 2.2, 50],
+		[7.6, 29.6, 2.0, 38], [8.4, 21.0, 2.2, 44], [12.6, 28.9, 2.4, 48],
+		[16.4, 25.8, 2.0, 34],
+	]:
+		var centre := Vector2(float(drift[0]), float(drift[1]))
+		var radius: float = float(drift[2])
+		for i in int(drift[3]):
+			var x: float = centre.x + rng.randf_range(-radius, radius)
+			var z: float = centre.y + rng.randf_range(-radius, radius)
+			if not free_spot.call(x, z):
+				continue
+			var height := _dress_ground(x, z)
+			var size := rng.randf_range(1.3, 2.0)
+			# Wide as well as tall: a blade is 2-4 cm across, so a narrow clump
+			# disappears at 4 m however tall it is. The fan keeps a silhouette.
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size * 1.15, size * rng.randf_range(0.85, 1.15), size * 1.15))
+			clumps.append(Transform3D(basis, Vector3(x, height + 0.005, z)))
+			# The clump mesh is authored green with pale tips. The instance tint is
+			# the Meadow's own: bright green with the blue pulled down, so a tuft
+			# shows its pale tips instead of turning into a dark weed.
+			clump_colors.append(Color(rng.randf_range(0.70, 0.88), rng.randf_range(0.84, 1.0), rng.randf_range(0.52, 0.70)))
+	_dress_multimesh("FallsDressGrass", Scenery.grass_clump_mesh(rng), clumps, clump_material, clump_colors, false)
+	# 1b. Leafy clumps: a low-poly blob in the zone's leaf colour, so a drift is a
+	#     solid shape from the chase camera and not only pale blades. Seven
+	#     segments a sphere, one draw, no collider.
+	var bush_spots: Array[Transform3D] = []
+	for bush: Array in [
+		[-4.6, 30.2, 1.05], [-6.0, 28.4, 0.92], [-3.2, 22.0, 1.10], [-1.8, 20.2, 0.86],
+		[2.8, 18.6, 1.00], [3.6, 30.4, 0.95], [7.0, 30.6, 0.88], [9.0, 20.6, 1.12],
+		[13.0, 19.2, 0.95], [16.6, 26.6, 1.02], [12.8, 26.2, 0.82], [-8.4, 25.4, 1.00],
+	]:
+		var bx: float = float(bush[0])
+		var bz: float = float(bush[1])
+		if not free_spot.call(bx, bz):
+			continue
+		var bush_size: float = float(bush[2])
+		var bush_basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(bush_size, bush_size * rng.randf_range(0.62, 0.78), bush_size))
+		bush_spots.append(Transform3D(bush_basis, Vector3(bx, _dress_ground(bx, bz) + bush_size * 0.34, bz)))
+	if not bush_spots.is_empty():
+		var bush_mesh := SphereMesh.new()
+		bush_mesh.radius = 0.5
+		bush_mesh.height = 1.0
+		bush_mesh.radial_segments = 7
+		bush_mesh.rings = 4
+		var bush_material := Scenery.material(AdventureContent.color(int(definition.palette.get("grassA", 0x7FA96E))).darkened(0.22).lerp(AdventureContent.color(int(definition.palette.get("leaf", 0x49C9AE))), 0.12), 0.0)
+		_dress_multimesh("FallsDressBushes", bush_mesh, bush_spots, bush_material, [], false)
+	# 2. Stone, two sizes: boulders with a rounded silhouette at the edges of the
+	#    middle, and the kerb of set stones along the worn way and the bank foot.
+	var boulders: Array[Transform3D] = []
+	for rock_spot: Array in [
+		[-6.4, 27.6, 0.85], [-8.2, 23.2, 0.95], [-2.9, 31.2, 0.62], [1.6, 18.6, 0.78],
+		[6.2, 18.7, 0.70], [-5.4, 20.2, 0.90], [13.4, 18.4, 0.80], [17.0, 27.9, 0.90],
+		[-9.8, 30.2, 1.00], [2.6, 31.4, 0.55], [-11.6, 21.0, 0.85],
+		[-3.9, 28.4, 1.35], [6.6, 19.6, 1.25], [13.8, 20.8, 1.30], [2.4, 17.9, 1.15],
+	]:
+		var x: float = float(rock_spot[0])
+		var z: float = float(rock_spot[1])
+		if not free_spot.call(x, z):
+			continue
+		var size: float = float(rock_spot[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.85, 1.1), size))
+		boulders.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) - 0.10, z)))
+	if not boulders.is_empty():
+		_dress_multimesh("FallsDressBoulders", Scenery.boulder_mesh(rng), boulders, stone, [], false)
+	# The kerb: set stones along both sides of the worn way, spaced like a line a
+	# hand would lay, so the path has an edge a child can follow. Boxes, not the
+	# pond rim's rock: the rock laid flat read as grey shards at this size.
+	var kerb_stones: Array[Transform3D] = []
+	for side: float in [-1.0, 1.0]:
+		var kerb_z := 26.2
+		while kerb_z < 31.2:
+			var kerb_x: float = 4.2 + side * 1.5 + rng.randf_range(-0.10, 0.10)
+			if free_spot.call(kerb_x, kerb_z):
+				var kerb_size := rng.randf_range(0.24, 0.36)
+				var kerb_basis := Basis(Vector3.UP, rng.randf_range(-0.25, 0.25))
+				kerb_basis = kerb_basis.scaled(Vector3(kerb_size, kerb_size * rng.randf_range(0.72, 1.0), kerb_size * 0.9))
+				kerb_stones.append(Transform3D(kerb_basis, Vector3(kerb_x, _dress_ground(kerb_x, kerb_z) + 0.06, kerb_z)))
+			kerb_z += rng.randf_range(0.60, 0.72)
+	var bank_x := -3.4
+	while bank_x > -10.0:
+		var bank_z := 27.4 + rng.randf_range(-0.18, 0.18)
+		if free_spot.call(bank_x, bank_z):
+			var bank_size := rng.randf_range(0.36, 0.56)
+			var bank_basis := Basis(Vector3.UP, rng.randf_range(-0.5, 0.5))
+			bank_basis = bank_basis.scaled(Vector3(bank_size, bank_size * rng.randf_range(0.65, 0.95), bank_size * 0.9))
+			kerb_stones.append(Transform3D(bank_basis, Vector3(bank_x, _dress_ground(bank_x, bank_z) + 0.05, bank_z)))
+		bank_x -= rng.randf_range(0.8, 1.1)
+	if not kerb_stones.is_empty():
+		var kerb_mesh := BoxMesh.new()
+		kerb_mesh.size = Vector3(1.0, 0.82, 0.9)
+		_dress_multimesh("FallsDressKerb", kerb_mesh, kerb_stones, pale, [])
+	# 3. Flowers in five drifts, from the zone's own sky and mint entries, so the
+	#    Falls blooms without borrowing another zone's colours.
+	var flowers: Array[Transform3D] = []
+	var flower_colors: Array[Color] = []
+	# Warm blooms, not the zone's sky blue: a pale blue star at ground level read
+	# as a thistle and made the field busy. Cream and gold are the same two
+	# colours the Meadow's own flowers carry, so the island still looks like one
+	# world, and four tight drifts read as four places rather than a sprinkle.
+	var cream := edge.lightened(0.24)
+	var gold := Color("#efd27a")
+	for drift: Array in [
+		[-6.0, 29.2, 1.2, 12, cream], [2.0, 19.8, 1.2, 11, gold],
+		[8.6, 21.2, 1.2, 11, cream], [-4.4, 22.0, 1.1, 9, gold],
+	]:
+		var bloom_centre := Vector2(float(drift[0]), float(drift[1]))
+		var bloom_radius: float = float(drift[2])
+		var tint: Color = drift[4]
+		for i in int(drift[3]):
+			var bx: float = bloom_centre.x + rng.randf_range(-bloom_radius, bloom_radius)
+			var bz: float = bloom_centre.y + rng.randf_range(-bloom_radius, bloom_radius)
+			if not free_spot.call(bx, bz):
+				continue
+			var bloom_size := rng.randf_range(1.9, 2.7)
+			var bloom_basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(bloom_size, bloom_size, bloom_size))
+			flowers.append(Transform3D(bloom_basis, Vector3(bx, _dress_ground(bx, bz) + 0.01, bz)))
+			flower_colors.append(tint.lerp(Color.WHITE, rng.randf_range(0.20, 0.45)))
+	if not flowers.is_empty():
+		_dress_multimesh("FallsDressFlowers", Scenery.flower_clump_mesh(), flowers, clump_material, flower_colors, false)
+	# 4. The wind column's foot. The column already carries a pale ring 1.55 m
+	#    out; this lays a kerb of flag stones at 2.05 m and seven small standing
+	#    stones outside it on the side the child walks in from, so the base reads
+	#    as a made place with a centre, not as a patch of grass that happens to
+	#    move air. The perch's own stone foot is left bare.
+	var flags: Array[Transform3D] = []
+	var flag_count := 18
+	for i in flag_count:
+		var angle := TAU * float(i) / float(flag_count)
+		var x: float = 11.0 + cos(angle) * 2.05
+		var z: float = 24.0 + sin(angle) * 2.05
+		if x > 12.15 and z > 22.1 and z < 25.9:
+			continue
+		var ground := _dress_ground(x, z)
+		var basis := Basis(Vector3.UP, angle + PI * 0.5 + rng.randf_range(-0.10, 0.10))
+		basis = basis.scaled(Vector3(rng.randf_range(0.9, 1.05), 1.0, rng.randf_range(0.85, 1.0)))
+		flags.append(Transform3D(basis, Vector3(x, ground + 0.02, z)))
+	var flag_mesh := BoxMesh.new()
+	flag_mesh.size = Vector3(0.62, 0.06, 0.46)
+	flag_mesh.material = pale
+	if not flags.is_empty():
+		_dress_multimesh("FallsWindRing", flag_mesh, flags, pale, [])
+	var posts: Array[Transform3D] = []
+	# Seven stones on the west arc only: that frames the ring on the far side and
+	# leaves the way in from the worn path open, and it keeps off the perch's own
+	# stone foot.
+	for step in 7:
+		var angle := PI * 0.55 + PI * 0.90 * float(step) / 6.0
+		var x: float = 11.0 + cos(angle) * 2.85
+		var z: float = 24.0 + sin(angle) * 2.85
+		if not free_spot.call(x, z):
+			continue
+		var tall := rng.randf_range(0.34, 0.62)
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(rng.randf_range(0.26, 0.34), tall, rng.randf_range(0.26, 0.34)))
+		posts.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + tall * 0.5 - 0.10, z)))
+	if not posts.is_empty():
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("FallsWindPosts", post_mesh, posts, stone, [])
+	print("FALLS_DRESS grass=%d boulders=%d kerb=%d flowers=%d ring=%d posts=%d" % [
+		clumps.size(), boulders.size(), kerb_stones.size(), flowers.size(), flags.size(), posts.size(),
+	])
+
+
+## Ground for decoration only: terrain first, so a tuft never sits on a step slab
+## or a pad, and the ordinary ray only as the fallback for a spot off the mesh.
+func _dress_ground(x: float, z: float) -> float:
+	var height := _terrain_height(x, z)
+	if height == INF:
+		height = _ground_at(x, z)
+	return height
+
+
+func _dress_multimesh(name: String, mesh: Mesh, spots: Array, surface: Material, colors: Array, shadow := true) -> MultiMeshInstance3D:
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = mesh
+	batch.instance_count = spots.size()
+	if not colors.is_empty():
+		batch.use_colors = true
+	for i in spots.size():
+		batch.set_instance_transform(i, spots[i])
+		if not colors.is_empty() and i < colors.size():
+			batch.set_instance_color(i, colors[i])
+	var node := MultiMeshInstance3D.new()
+	node.name = name
+	node.multimesh = batch
+	# The batch's own material: without it every piece renders in the engine's
+	# default grey and loses its palette and its vertex colours.
+	if surface != null:
+		node.material_override = surface
+	if not shadow:
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	falls_dress.add_child(node)
+	return node
 
 
 ## The grove read flat because the path is one wide brown band with nothing on
