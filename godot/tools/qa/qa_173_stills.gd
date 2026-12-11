@@ -49,18 +49,26 @@ func _scenario() -> void:
 	await _seconds(1.0)
 	await _shot("173-02-falls-play-distance")
 
-	# 3. The north pad from the floor, the shelf behind it.
+	# 3. The north pad close, with the stone shelf behind it: she stands 2.9 m
+	#    south-east of the leaf bed and looks down at the pad, so the pad fills the
+	#    middle of the frame instead of sitting under her boots.
 	var north: Node3D = game.island.bounce_pads[1]
-	var from := Vector3(north.position.x + 2.9, float(north.ground) + 0.12, north.position.z - 2.3)
-	from.y = float(game.island._ground_at(from.x, from.z)) + 0.12
-	ex.global_position = from
-	ex.velocity = Vector3.ZERO
+	var look := Vector3(north.position.x, float(north.ground) + 0.30, north.position.z)
+	var from := Vector3(north.position.x + 2.7, 0.0, north.position.z + 2.7)
+	from.y = float(game.island._ground_at(from.x, from.z)) + 1.45
+	var pad_cam := Camera3D.new()
+	pad_cam.fov = 62.0
+	game.add_child(pad_cam)
+	pad_cam.global_position = from
+	pad_cam.look_at(look, Vector3.UP)
+	pad_cam.make_current()
 	await _frames(6)
-	await _turn_to(Vector3(north.position.x, float(north.ground) + 0.6, north.position.z), 0.05)
-	await _seconds(1.0)
+	await _seconds(0.6)
 	await _shot("173-03-north-pad")
-	print("STILL173_NORTH pad=%s child=%s camera=%s" % [
-		str(north.position), str(ex.global_position.round()), str(ex.camera.global_position.round()),
+	pad_cam.queue_free()
+	ex.camera.make_current()
+	print("STILL173_NORTH pad=%s camera=%s look=%s fov=%.0f" % [
+		str(north.position.round()), str(from.round()), str(look.round()), pad_cam.fov,
 	])
 
 	# 4. The Words glade down the worn way.
@@ -114,6 +122,22 @@ func _shot(name: String) -> void:
 	print("STILL173 name=%s size=%dx%d bytes=%d" % [
 		name, image.get_width(), image.get_height(), FileAccess.get_file_as_bytes(png).size(),
 	])
+
+
+## Draws and pieces of one dress node: each `MultiMeshInstance3D` child is one
+## draw call, whatever its instance count.
+func _dress_count(dress: Node3D) -> Array:
+	if not is_instance_valid(dress):
+		return [0, 0]
+	var draws := 0
+	var pieces := 0
+	for child in dress.get_children():
+		var batch := child as MultiMeshInstance3D
+		if batch == null or batch.multimesh == null:
+			continue
+		draws += 1
+		pieces += batch.multimesh.instance_count
+	return [draws, pieces]
 
 
 func _stand(at: Vector2) -> void:
