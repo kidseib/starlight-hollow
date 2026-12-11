@@ -140,21 +140,24 @@ func _run() -> void:
 	var pad: Node3D = pads[0]
 	var shelf = island.ledge
 	var ground := float(pad.ground)
-	# 1. The shelf pad where it stands, from the child's own camera: the same
-	# stand the 163 still was judged on, but this run is the exported EXE.
-	ex.global_position = Vector3(4.6, float(island._ground_at(4.6, 28.2)) + 0.10, 28.2)
-	ex.velocity = Vector3.ZERO
+	# 1. The shelf pad where it stands, close enough to read: a fixed camera 3.8 m
+	# east and 3.2 m south of it, looking at the leaf bed with the stone shelf
+	# beside it. This is the framing the 162 still was judged on, but this run is
+	# the exported EXE.
+	var pad_cam := Camera3D.new()
+	pad_cam.fov = 70.0
+	pad_cam.far = 310.0
+	game.add_child(pad_cam)
+	pad_cam.global_position = Vector3(pad.position.x + 3.8, ground + 1.9, pad.position.z + 3.2)
+	pad_cam.look_at(Vector3(pad.position.x - 0.8, ground + 0.5, pad.position.z + 0.3), Vector3.UP)
+	pad_cam.make_current()
 	await _frames(8)
-	var between := Vector3((pad.position.x + float(shelf.position.x)) * 0.5, ground + 0.35,
-		(pad.position.z + float(shelf.position.z)) * 0.5)
-	var offset: Vector3 = between - ex.global_position
-	ex.rotation.y = atan2(-offset.x, -offset.z)
-	await _frames(6)
 	await _still("164-01-shelf-pad-exported")
-	print("TOYS_PAD_VIEW pad=%s shelf=%s eye=%s cam=%s" % [
-		str(pad.position), str(shelf.position), str(ex.global_position.round()),
-		str(ex.camera.global_position.round()),
+	print("TOYS_PAD_VIEW pad=%s shelf=%s cam=%s" % [
+		str(pad.position), str(shelf.position), str(pad_cam.global_position.round()),
 	])
+	pad_cam.queue_free()
+	ex.camera.make_current()
 	# 2. One pad launch, measured in the shipped build: stand on the pad and let
 	# it fire by itself, the way a child's landing does.
 	var launches_before: int = ex.pad_launches
