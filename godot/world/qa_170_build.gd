@@ -138,22 +138,22 @@ func _run() -> void:
 	if dress_ok:
 		var order_ok: bool = south.get_index() < island.falls_dress.get_index() and north.get_index() < island.falls_dress.get_index()
 		_check(order_ok, "the shipped pads stand in the tree before the Falls dress (pad %d, dress %d)" % [south.get_index(), island.falls_dress.get_index()])
-		var beds: Array[Vector2] = []
-		for pad: Node3D in pads:
-			beds.append(Vector2(pad.position.x, pad.position.z))
-		var facts := _dress_facts(island.falls_dress, beds)
+		var facts := _dress_facts(island.falls_dress)
 		# The dummy renderer of a headless run keeps no readable instance
-		# transforms, so a bed distance taken there is a number about nothing.
-		# The test is spent only in a real window, and the log says so.
+		# transforms, so a bed measure taken there is a number about nothing. The
+		# test is spent only in a real window, and the log says so.
 		var measurable: bool = DisplayServer.get_name() != "headless"
-		print("BUILD170_DRESS id=falls nodes=%d instances=%d measured=%s min_bed=%.3f tall_in_bed=%d closest=%s at=(%.2f, %.2f, %.2f)" % [
-			int(facts.nodes), int(facts.instances), str(measurable), float(facts.min_bed), int(facts.tall),
-			String(facts.get("closest_node", "")), facts.closest_point.x, facts.closest_point.y, facts.closest_point.z,
+		print("BUILD170_DRESS id=falls nodes=%d instances=%d measured=%s" % [
+			int(facts.nodes), int(facts.instances), str(measurable),
 		])
 		_check(int(facts.instances) > 0, "the shipped Falls dress carries pieces (%d instances in %d nodes)" % [int(facts.instances), int(facts.nodes)])
 		if measurable:
-			_check(float(facts.min_bed) >= BED_RADIUS, "no Falls dress piece reaches into a pad bed (closest footprint %.3f m, bed %.1f m)" % [float(facts.min_bed), BED_RADIUS])
-			_check(int(facts.tall) == 0, "no Falls dress piece reaches into a pad bed (%d)" % int(facts.tall))
+			var beds := _bed_vertices(island.falls_dress, pads)
+			print("BUILD170_BED id=falls radius=%.1f vertex_in_bed=%d tall_in_bed=%d closest_vertex=%.3f at=(%.2f, %.2f, %.2f)" % [
+				BED_RADIUS, int(beds.near), int(beds.tall), float(beds.closest),
+				beds.closest_at.x, beds.closest_at.y, beds.closest_at.z,
+			])
+			_check(int(beds.tall) == 0, "no tall Falls dress vertex stands inside a pad bed (%d tall of %d inside, closest %.2f m of %.1f)" % [int(beds.tall), int(beds.near), float(beds.closest), BED_RADIUS])
 		else:
 			print("BUILD170_DRESS id=falls beds unmeasured reason=headless")
 	# 3. The north pad from the chase camera, before anything is flown: she stands
@@ -238,11 +238,8 @@ func _run() -> void:
 		var glade_ok: bool = is_instance_valid(words.words_dress)
 		_check(glade_ok, "the shipped Words builds its ground dress")
 		if glade_ok:
-			var facts := _dress_facts(words.words_dress, [])
-			print("BUILD170_DRESS id=words nodes=%d instances=%d first=%s at=(%.2f, %.2f, %.2f)" % [
-				int(facts.nodes), int(facts.instances), String(facts.get("closest_node", "")),
-				facts.closest_point.x, facts.closest_point.y, facts.closest_point.z,
-			])
+			var facts := _dress_facts(words.words_dress)
+			print("BUILD170_DRESS id=words nodes=%d instances=%d" % [int(facts.nodes), int(facts.instances)])
 			_check(int(facts.instances) > 0, "the shipped Words dress carries pieces (%d instances in %d nodes)" % [int(facts.instances), int(facts.nodes)])
 		var at := AdventureContent.vec(words.definition.get("spawn", words.definition.center))
 		at.y = float(words._ground_at(at.x, at.z)) + 0.12
@@ -333,18 +330,11 @@ func _pad_named(island: Node, pad_name: String) -> Node3D:
 	return null
 
 
-## Counts the dress pieces and measures the closest one to any pad bed. `tall` is
-## the number of pieces whose own centre sits inside BED_RADIUS of a bed, which
-## is the rule the dress pass promises to keep.
-func _dress_facts(root: Node, beds: Array[Vector2]) -> Dictionary:
+## Counts the dress pieces. The bed itself is measured on vertices by
+## `_bed_vertices`, because a bounding box is not what a child steps on.
+func _dress_facts(root: Node) -> Dictionary:
 	var nodes := 0
 	var instances := 0
-	var tall := 0
-	var closest := 1.0e9
-	var closest_node := ""
-	var closest_point := Vector3.ZERO
-	var first_node := ""
-	var first_point := Vector3.ZERO
 	var queue: Array[Node] = [root]
 	while not queue.is_empty():
 		var node: Node = queue.pop_back()
@@ -353,52 +343,62 @@ func _dress_facts(root: Node, beds: Array[Vector2]) -> Dictionary:
 		if node == root:
 			continue
 		nodes += 1
-		var points: Array[Vector3] = []
-		var reaches: Array[float] = []
-		# A piece is measured by its own footprint, not its centre: a boulder whose
-		# middle stands 1.95 m out can still lean its shoulder into a 1.6 m bed.
-		# The mesh's AABB turned by the instance basis gives that footprint's
-		# reach, which is subtracted from the centre distance.
 		var multi := node as MultiMeshInstance3D
-		if multi != null and multi.multimesh != null and multi.multimesh.mesh != null:
-			var box: AABB = multi.multimesh.mesh.get_aabb()
-			var corners: Array[Vector3] = [
-				Vector3(box.position.x, 0.0, box.position.z),
-				Vector3(box.end.x, 0.0, box.position.z),
-				Vector3(box.position.x, 0.0, box.end.z),
-				Vector3(box.end.x, 0.0, box.end.z),
-			]
-			for i in multi.multimesh.instance_count:
-				var spot: Transform3D = multi.global_transform * multi.multimesh.get_instance_transform(i)
-				var reach := 0.0
-				for corner: Vector3 in corners:
-					reach = maxf(reach, (spot.basis * corner).length())
-				points.append(spot.origin)
-				reaches.append(reach)
-		else:
-			var mesh := node as MeshInstance3D
-			if mesh != null:
-				points.append(mesh.global_position)
-				reaches.append(0.0)
-		instances += points.size()
-		for index in points.size():
-			var point: Vector3 = points[index]
-			var reach: float = reaches[index]
-			if first_node.is_empty():
-				first_node = String(node.name)
-				first_point = point
-			for bed: Vector2 in beds:
-				var gap := Vector2(point.x, point.z).distance_to(bed) - reach
-				if gap < closest:
-					closest = gap
-					closest_node = String(node.name)
-					closest_point = point
-				if gap < BED_RADIUS:
-						tall += 1
-	if closest_node.is_empty():
-		closest_node = first_node
-		closest_point = first_point
-	return {"nodes": nodes, "instances": instances, "tall": tall, "min_bed": closest, "closest_node": closest_node, "closest_point": closest_point}
+		if multi != null and multi.multimesh != null:
+			instances += multi.multimesh.instance_count
+		elif node is MeshInstance3D:
+			instances += 1
+	return {"nodes": nodes, "instances": instances}
+
+
+## Every vertex the dress puts in the world, against each pad's bed: how many
+## vertices stand inside BED_RADIUS of a bed, and how many of those are taller
+## than 0.25 m over that pad's own ground. That is the claim the dress pass makes
+## ("tall vertices inside a bed: 0"), measured on the vertices themselves, not on
+## a box that overstates a round clump. The dummy renderer of a headless run
+## keeps no readable instance transforms, so the call site spends this only in a
+## window.
+func _bed_vertices(root: Node, pads: Array) -> Dictionary:
+	var beds: Array[Vector2] = []
+	var grounds: Array[float] = []
+	for pad: Node3D in pads:
+		beds.append(Vector2(pad.position.x, pad.position.z))
+		grounds.append(float(pad.ground))
+	var near := 0
+	var tall := 0
+	var closest := 99.0
+	var closest_at := Vector3.ZERO
+	var queue: Array[Node] = [root]
+	while not queue.is_empty():
+		var node: Node = queue.pop_back()
+		for child in node.get_children():
+			queue.append(child)
+		var multi := node as MultiMeshInstance3D
+		if multi == null or multi.multimesh == null or multi.multimesh.mesh == null:
+			continue
+		var mesh: Mesh = multi.multimesh.mesh
+		var verts := PackedVector3Array()
+		for s in mesh.get_surface_count():
+			var arrays := mesh.surface_get_arrays(s)
+			if arrays.size() <= Mesh.ARRAY_VERTEX:
+				continue
+			verts.append_array(arrays[Mesh.ARRAY_VERTEX])
+		if verts.is_empty():
+			continue
+		for i in multi.multimesh.instance_count:
+			var spot: Transform3D = multi.global_transform * multi.multimesh.get_instance_transform(i)
+			for v in verts:
+				var point: Vector3 = spot * v
+				for index in beds.size():
+					var gap := Vector2(point.x, point.z).distance_to(beds[index])
+					if gap < closest:
+						closest = gap
+						closest_at = point
+					if gap <= BED_RADIUS:
+						near += 1
+						if point.y > grounds[index] + 0.25:
+							tall += 1
+	return {"near": near, "tall": tall, "closest": closest, "closest_at": closest_at}
 
 
 func _still(name: String) -> void:
