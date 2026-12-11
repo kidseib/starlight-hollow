@@ -205,8 +205,10 @@ func _ready() -> void:
 		_add_ledge()
 		_add_falls_edge()
 		_add_falls_middle()
-		_add_falls_dress()
+		# The pads stand first: the ground dressing reads each pad's bed off the
+		# pad itself, so it cannot clear a spot the pad has left (169).
 		_add_move_toys()
+		_add_falls_dress()
 		_add_perch_dress()
 	if id == "peaks":
 		_add_peaks_dress()
@@ -1394,10 +1396,23 @@ func _add_falls_dress() -> void:
 	falls_dress = Node3D.new()
 	falls_dress.name = "FallsDress"
 	add_child(falls_dress)
-	# The cleared places: the three pads' beds, the shelf, the wind foot, the
-	# perch, and the worn steps. Nothing is planted in them.
-	var keep := [[7.0, 24.0, 2.2], [4.2, 21.65, 2.0], [9.2, 28.4, 2.0], [4.2, 24.0, 2.5], [14.0, 24.0, 2.8], [11.0, 24.0, 2.5]]
-	var free_spot := func(x: float, z: float) -> bool:
+	# The cleared places that are not pads: the shelf, the wind foot, the perch
+	# and the worn steps. Nothing is planted in them.
+	var keep := [[4.2, 24.0, 2.5], [14.0, 24.0, 2.8], [11.0, 24.0, 2.5]]
+	# Each pad's bed is read off the live pad, never typed in. The merge in 168
+	# moved `pad-shelf-north` from (4.2, 21.65) to (7.0, 20.2) and left a 1.25 m
+	# boulder standing on its bed, because this list still cleared the old spot.
+	# A bed belongs to its pad, so it moves when the pad moves (163, 166, 169).
+	# `reach` is the piece's own half width: a stone whose centre sits just outside
+	# the bed still leans its shoulder into it, and the child needs all of it clear.
+	const BED_RADIUS := 1.6
+	var beds: Array[Vector2] = []
+	for pad in bounce_pads:
+		beds.append(Vector2(pad.position.x, pad.position.z))
+	var free_spot := func(x: float, z: float, reach: float) -> bool:
+		for bed: Vector2 in beds:
+			if Vector2(x, z).distance_to(bed) - reach < BED_RADIUS:
+				return false
 		for spot: Array in keep:
 			if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
 				return false
@@ -1423,10 +1438,11 @@ func _add_falls_dress() -> void:
 		for i in int(drift[3]):
 			var x: float = centre.x + rng.randf_range(-radius, radius)
 			var z: float = centre.y + rng.randf_range(-radius, radius)
-			if not free_spot.call(x, z):
+			var size := rng.randf_range(1.3, 2.0)
+			# The furthest blade tip is 0.282 m out at scale 1, times the 1.15 across.
+			if not free_spot.call(x, z, size * 0.34):
 				continue
 			var height := _dress_ground(x, z)
-			var size := rng.randf_range(1.3, 2.0)
 			# Wide as well as tall: a blade is 2-4 cm across, so a narrow clump
 			# disappears at 4 m however tall it is. The fan keeps a silhouette.
 			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size * 1.15, size * rng.randf_range(0.85, 1.15), size * 1.15))
@@ -1442,14 +1458,15 @@ func _add_falls_dress() -> void:
 	var bush_spots: Array[Transform3D] = []
 	for bush: Array in [
 		[-4.6, 30.2, 1.05], [-6.0, 28.4, 0.92], [-3.2, 22.0, 1.10], [-1.8, 20.2, 0.86],
-		[2.8, 18.6, 1.00], [3.6, 30.4, 0.95], [7.0, 30.6, 0.88], [9.0, 20.6, 1.12],
+		[2.8, 18.6, 1.00], [3.6, 30.4, 0.95], [7.0, 30.6, 0.88], [9.9, 18.9, 1.12],
 		[13.0, 19.2, 0.95], [16.6, 26.6, 1.02], [12.8, 26.2, 0.82], [-8.4, 25.4, 1.00],
 	]:
 		var bx: float = float(bush[0])
 		var bz: float = float(bush[1])
-		if not free_spot.call(bx, bz):
-			continue
 		var bush_size: float = float(bush[2])
+		# The blob is a 0.5 m sphere at scale 1.
+		if not free_spot.call(bx, bz, bush_size * 0.5):
+			continue
 		var bush_basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(bush_size, bush_size * rng.randf_range(0.62, 0.78), bush_size))
 		bush_spots.append(Transform3D(bush_basis, Vector3(bx, _dress_ground(bx, bz) + bush_size * 0.34, bz)))
 	if not bush_spots.is_empty():
@@ -1471,9 +1488,10 @@ func _add_falls_dress() -> void:
 	]:
 		var x: float = float(rock_spot[0])
 		var z: float = float(rock_spot[1])
-		if not free_spot.call(x, z):
-			continue
 		var size: float = float(rock_spot[2])
+		# The boulder's own ring is about 1.05 m out at scale 1.
+		if not free_spot.call(x, z, size * 1.1):
+			continue
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.85, 1.1), size))
 		boulders.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) - 0.10, z)))
 	if not boulders.is_empty():
@@ -1486,7 +1504,7 @@ func _add_falls_dress() -> void:
 		var kerb_z := 26.2
 		while kerb_z < 31.2:
 			var kerb_x: float = 4.2 + side * 1.5 + rng.randf_range(-0.10, 0.10)
-			if free_spot.call(kerb_x, kerb_z):
+			if free_spot.call(kerb_x, kerb_z, 0.25):
 				var kerb_size := rng.randf_range(0.24, 0.36)
 				var kerb_basis := Basis(Vector3.UP, rng.randf_range(-0.25, 0.25))
 				kerb_basis = kerb_basis.scaled(Vector3(kerb_size, kerb_size * rng.randf_range(0.72, 1.0), kerb_size * 0.9))
@@ -1495,7 +1513,7 @@ func _add_falls_dress() -> void:
 	var bank_x := -3.4
 	while bank_x > -10.0:
 		var bank_z := 27.4 + rng.randf_range(-0.18, 0.18)
-		if free_spot.call(bank_x, bank_z):
+		if free_spot.call(bank_x, bank_z, 0.4):
 			var bank_size := rng.randf_range(0.36, 0.56)
 			var bank_basis := Basis(Vector3.UP, rng.randf_range(-0.5, 0.5))
 			bank_basis = bank_basis.scaled(Vector3(bank_size, bank_size * rng.randf_range(0.65, 0.95), bank_size * 0.9))
@@ -1525,9 +1543,9 @@ func _add_falls_dress() -> void:
 		for i in int(drift[3]):
 			var bx: float = bloom_centre.x + rng.randf_range(-bloom_radius, bloom_radius)
 			var bz: float = bloom_centre.y + rng.randf_range(-bloom_radius, bloom_radius)
-			if not free_spot.call(bx, bz):
-				continue
 			var bloom_size := rng.randf_range(1.9, 2.7)
+			if not free_spot.call(bx, bz, bloom_size * 0.15):
+				continue
 			var bloom_basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(bloom_size, bloom_size, bloom_size))
 			flowers.append(Transform3D(bloom_basis, Vector3(bx, _dress_ground(bx, bz) + 0.01, bz)))
 			flower_colors.append(tint.lerp(Color.WHITE, rng.randf_range(0.20, 0.45)))
@@ -1563,7 +1581,7 @@ func _add_falls_dress() -> void:
 		var angle := PI * 0.55 + PI * 0.90 * float(step) / 6.0
 		var x: float = 11.0 + cos(angle) * 2.85
 		var z: float = 24.0 + sin(angle) * 2.85
-		if not free_spot.call(x, z):
+		if not free_spot.call(x, z, 0.25):
 			continue
 		var tall := rng.randf_range(0.34, 0.62)
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(rng.randf_range(0.26, 0.34), tall, rng.randf_range(0.26, 0.34)))

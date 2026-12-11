@@ -1,7 +1,34 @@
 # Starlight Hollow — agent handoff
 
-Updated: 11 December 2026 (168). The newest work is **the shelf pad branch merged
-into the game**. `165-pad-landing` came in as merge commit `c1fbc45` on
+Updated: 11 December 2026 (169). The newest work is **the Falls pad beds clear
+themselves**. The pad merge moved `pad-shelf-north` to (7.0, 20.2), but the Falls
+ground dressing still cleared the old spot, so a 1.25 m boulder at (6.6, 19.6)
+stood on the pad's landing bed. `_add_falls_dress()` in
+`godot/world/adventure/island_runtime.gd` now reads each pad's bed off the live
+pad: the three typed-in pad entries are gone from `keep`, a `beds` array is built
+from `bounce_pads`, and every scatter passes its own half width as `reach`, so
+the whole 1.6 m circle is clear. `_add_move_toys()` now runs **before** the dress.
+Measured new vertices not boxes: the north bed went from **668 vertices over
+0.25 m, tallest 1.15 m at 0.09 m from the centre** to **0**; the trail pad from
+3 to **0**; the south pad stays **0/0**. Dress is now 467 pieces in the same 7
+draws and 0 colliders (165: 495). Same probe `qa_look_play`, same stand: falls
+structure **0.130 -> 0.130**, colours **106 -> 111** (colours move up to 11 on
+one commit, so that is noise), and the Falls is still the weakest zone of five.
+`qa_165_falls_cost` **+0.17 ms** on 12.67 ms, floor 22.22 ms. New probe
+`godot/tools/qa/qa_169_pad_bed.gd` (6 checks) measures the beds at each piece's
+vertices and takes the before/after stills in `docs/qa/169-falls-pad-bed/`.
+`qa_north_walk` never waited for control after `_go()`; its first leg walked 0 m
+of 4 m on the merged tree with the Falls change stashed as well as with it, so
+one `await _wait_control()` was added and the probe now reads **16/0**.
+`qa_bounce_pad` **46/0**, `qa_165_pad_landing` **4/0**. Full suite on the final
+tree (`build/qa/169-suite2`): **63 entries, 63 ok, 0 fail, 2,939 PASS lines,
+0 FAIL, SUITE PASSED, exit 0**; the run before the probe fix
+(`build/qa/169-suite`) was 62 ok, 1 fail, `north_walk`. Detail
+`docs/iterations/169-falls-pad-bed.md`. No build, no export; `godot/build/` and
+every zip untouched. Open: nobody has played it; the walk probe's route is still
+flaky; the bed bar is a vertex test, not a solid test.
+
+Previous (168): the shelf pad branch merged into the game. `165-pad-landing` came in as merge commit `c1fbc45` on
 `godot-development`: the pad's no-input landing (`LAUNCH_SPEED` 11.2,
 `SOLVE_GRAVITY`, an aim point per shelf pad, `push_from` and the flight carry),
 the north pad at **(7.0, 20.2)** — 2.80 m off the trail walk line and 5.91 m from
@@ -28,10 +55,10 @@ stands at `bfd12c1`. Probes inside run A: `ledge_grip` **15/0**, `third_person`
 No build, no export; `godot/build/` and every zip untouched.
 
 **Open (168).** The north walk probe is flaky on its approach and needs a route
-that cannot dodge into a pad or a pull-up. The Falls dress `keep` list still
+that cannot dodge into a pad or a pull-up. ~~The Falls dress `keep` list still
 clears the **old** pad spot `[4.2, 21.65, 2.0]`, so its 1.25 m boulder at
-(6.6, 19.6) now stands on the north pad's bed — a look defect for the next
-piece, not fixed here. Nobody has played the merged tree.
+(6.6, 19.6) now stands on the north pad's bed~~ — **fixed in 169**: the beds now
+come from the live pads. Nobody has played the merged tree.
 
 Previous (167): the Words glade gets a
 near and a far band. The glade read last of the five zones on the look probe

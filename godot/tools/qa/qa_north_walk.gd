@@ -30,6 +30,11 @@ func _scenario() -> void:
 	if not await _go("falls", true):
 		_check(false, "the probe reaches the Falls")
 		return
+	# A windowed boot finishes the cold open behind its veil. Without this the
+	# first walk presses forward while she is not yet in control, stands still for
+	# its whole window and reads as a route failure: 169 measured 0 m of a 4 m
+	# leg on the merged tree, with and without the Falls dress change.
+	await _wait_control()
 	var island = game.island
 	var ex = game.explorer
 	var pads: Array = island.bounce_pads
