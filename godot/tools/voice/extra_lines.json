@@ -929,5 +929,12 @@
     "speed": 1,
     "pool": "story",
     "text": "The tide keeps what you leave. Bring nothing."
+  },
+  {
+    "id": "moss-leave-hollow",
+    "voice": "af_heart",
+    "speed": 1,
+    "pool": "story",
+    "text": "Go home the long way. The wind will walk with you."
   }
 ]

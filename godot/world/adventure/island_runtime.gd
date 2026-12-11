@@ -99,7 +99,7 @@ const ZONE_LANTERNS := {
 	"hollow": {
 		"next": "",
 		"light": ["moss-light-hollow", "The Hollow is lit. Listen. The wind has a hum in it."],
-		"leave": [],
+		"leave": ["moss-leave-hollow", "Go home the long way. The wind will walk with you."],
 	},
 }
 var zone_lantern: ZoneLantern

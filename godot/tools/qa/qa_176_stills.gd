@@ -18,9 +18,18 @@ func _snap(name: String) -> void:
 
 
 func _scenario() -> void:
+	# A shared settings file from earlier QA runs can hold captions off; the
+	# stills are of the opening's text, so they are shot with captions on.
+	game.hud.captions_enabled = true
 	await _frames(24)
 	_check(is_instance_valid(game.cinematic) and game.cinematic.playing,
 		"The cover is up on the opening frames")
+	print("STORY stills cover caption=%s shown=%s layer=%d" % [
+		game.hud.caption.text.left(40), str(game.hud.caption_card.visible), int(game.cinematic.cover.layer) if is_instance_valid(game.cinematic.cover) else -1,
+	])
+	print("STORY stills held=%s enabled=%s time=%.2f" % [
+		str(game.hud.captions_held()), str(game.hud.captions_enabled), game.hud.caption_time,
+	])
 	await _snap("176-01-black-cover")
 	await _seconds(1.4)
 	await _snap("176-02-star-over-cover")

@@ -405,6 +405,12 @@ func hide_menu() -> void:
 func say(line: String, duration: float) -> void:
 	caption.text = line
 	caption_time = maxf(2.0, duration + 0.35)
+	# The pre-control opening speaks over a black cover with no active explorer.
+	# `_process` permits that through `_captioned_hold`; setting the card here as
+	# well means the very first spoken line has its text on the first frame it
+	# plays, not one frame later (176 audit).
+	if _captioned_hold and captions_enabled and not line.is_empty():
+		caption_card.visible = true
 
 
 ## A tap that misses every button advances the line that is up.

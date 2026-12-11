@@ -128,7 +128,9 @@ func _build_cover() -> void:
 	if is_instance_valid(cover):
 		cover.queue_free()
 	cover = CanvasLayer.new()
-	cover.layer = 20
+	# Under the HUD's own layer, not over it: the first two lines are spoken while
+	# this cover is up, and their captions are the text a child reads (176 audit).
+	cover.layer = 0
 	add_child(cover)
 	shade = ColorRect.new()
 	shade.color = Color(0.0, 0.0, 0.0, 1.0)

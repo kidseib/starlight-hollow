@@ -27,9 +27,16 @@ func _run() -> void:
 	_check(Vector2(game.opening.current_position().x - -7.8, game.opening.current_position().z - 15.2).length() < 1.0, "Honey points at tangled Mossy Puff first")
 	var intro: Array = game.opening.intro_line()
 	_check(not intro.is_empty() and game.catalog.clip(intro[0]) != null, "The opening line has a shipped recording")
-	_check(game.cold_open.fired, "The cold-open beat fires before the first control")
-	_check(game.cold_open.line_ids == ["opening-cold-open-ahem", "opening-cold-open-sunbeams"], "The cold-open lines fire in authored order")
-	_check(game.cold_open.cues_seen == ["snore", "leaf"], "The cold-open tree snore and leaf cue fire")
+	# 175 replaced the old cold open (a snoring tree, "sunbeams first") with the
+	# spine's opening, which is spoken by the cinematic before control. The beat
+	# is now a timing marker with no lines of its own, so these three checks
+	# assert the new shape rather than the removed jokes.
+	_check(game.cold_open.start_at > 0.0 and not game.cold_open.has_content(),
+		"The pre-control beat is a timing marker with no lines of its own")
+	_check(game.catalog.cinematic.size() == 2 and str(game.catalog.cinematic[0][0]) == "story-open-one",
+		"The opening speaks story-open-one first")
+	_check(game.catalog.cinematic.size() == 2 and str(game.catalog.cinematic[1][0]) == "story-open-two",
+		"The opening speaks story-open-two second")
 	var previous_end := 0.0
 	for index in game.cold_open.lines.size():
 		var line_row: Dictionary = game.cold_open.lines[index]
@@ -45,7 +52,7 @@ func _run() -> void:
 	timeline.setup(game.catalog, game.cold_open)
 	_check(is_equal_approx(timeline.cold_open_start, game.cold_open.start_at), "The opening timeline owns the cold-open start")
 	_check(is_equal_approx(timeline.finish_at, game.cold_open.end_at() + 0.4), "The opening timeline derives the finish from the cold-open end")
-	_check(timeline.cinematic_lines.size() == 3 and float(timeline.cinematic_lines[0]["at"]) == 0.35 and float(timeline.cinematic_lines[2]["at"]) == 9.2, "The opening timeline reads cinematic times from content")
+	_check(timeline.cinematic_lines.size() == 2 and is_equal_approx(float(timeline.cinematic_lines[0]["at"]), 0.4) and is_equal_approx(float(timeline.cinematic_lines[1]["at"]), 2.0), "The opening timeline reads cinematic times from content")
 	var no_duration := ColdOpen.new()
 	no_duration.setup({
 		"line_at": [0.8, 4.8],
