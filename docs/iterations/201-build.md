@@ -28,21 +28,26 @@ See `docs/qa/201-build.md` and `BUILD.txt` inside the stamped folder. In short:
 EXE **208,418,504 B**, sha256 `72189705…cce2ec8`; `SHA256SUMS` 1,540 B covering
 **17 files**, `sha256sum -c` **17 of 17 OK**; zip **142,414,686 B**, sha256
 `e6d51c7e…521835c3`, **18 entries**, **17 of 17 OK** in the unzipped copy;
-headless boot **exit 0 / 37 checks / 0 failures**; window at 1920x1050 **exit 0 /
-38 checks / 0 failures**, nine stills; suite `build/qa/201-suite2` **SUITE PASSED /
-68 entries / 3,093 pass-lines / 0 fail-lines / tree=clean / exit 0**.
+headless boot **`ok=true` / 37 checks / 0 failures**; window at 1920x1050
+**`ok=true` / 38 checks / 0 failures**, nine stills (neither run log writes an exit
+code, so none is quoted); suite `build/qa/201-suite2` **SUITE PASSED / 68 entries /
+3,093 pass-lines / 0 fail-lines / tree=clean / exit 0**.
 
 ## Two faults found and left
 
 1. **`ledge_grip` is not deterministic on this machine.** The first full suite run
    (`build/qa/201-suite`, commit `4d91df0`) was red on it: 15 checks, 3 failures.
-   Its log says the walk in ended **2 m up at `(4.0, 2.0, 25.0)` after 57.4 s**, so
-   the timed jump started 2 m high, peaked at **4.96 m** against a **3.19 m** top,
-   and the ledge stone paid without the pull-up. Run alone three more times on the
-   committed tree: **2 red** (the same 57 s walk, the same 4.96 m peak) and
-   **1 green** (8.8 s walk, 2.10 m peak, 0 failures — the same numbers as the green
-   `199-suite` and `200-suite` runs). Not diagnosed and not fixed here: this piece
-   changes no movement, and a fix would be a change to the probe or to the game.
+   Its log (`build/qa/201-suite/ledge_grip.log`) says the walk in ended **2 m up at
+   `(4.0, 2.0, 25.0)`**, and the walk-in time in that log is **10.5 s**
+   (`ms=10476`), so the timed jump started 2 m high, peaked at **4.96 m** against a
+   **3.19 m** top, and the ledge stone paid without the pull-up. Run alone again on
+   the committed tree: **two red** runs with the same walk end and the same peak,
+   and **one green** run with a 2.10 m peak and no failures. Those runs kept
+   no log, so this note quotes no time and no failure count for them; the green
+   numbers match the saved green suite logs
+   (`build/qa/200-suite/ledge_grip.log` `ms=8836`, `build/qa/201-suite2/ledge_grip.log`
+   `ms=8837`, both `peak=2.10`, `paid=false`). Not diagnosed and not fixed here: this
+   piece changes no movement, and a fix would be a change to the probe or to the game.
    The second full run, on the committed tree, was green.
 2. **The first full run also said `tree=dirty`.** The dirt was this piece's own new
    `.uid` sidecar, which Godot wrote at the start of that run. It is committed now,
@@ -52,5 +57,5 @@ headless boot **exit 0 / 37 checks / 0 failures**; window at 1920x1050 **exit 0 
 
 Nobody has played this build. No frame timing was measured on the EXE. The two new
 screens were not photographed from the EXE: their stills come from a windowed run of
-the same source tree at 1920x1050. `ledge_grip` was red in 3 of 5 attempts today, so
-a green suite does not mean that entry is stable.
+the same source tree at 1920x1050. `ledge_grip` was red more than once today and green
+once more, so a green suite does not mean that entry is stable.

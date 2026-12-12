@@ -36,8 +36,10 @@ throwaway folder, so no progress was written.
 
 | Run | Command tail | Result |
 |---|---|---|
-| Headless | `--headless --qa-build-170` | exit **0**, `ok=true checks=37 failures=0`, `falls_build_ms=773` |
-| Windowed 1920x1050 | `--audio-driver Dummy --qa-no-focus-pause --qa-build-170 --resolution 1920x1050` | exit **0**, `ok=true checks=38 failures=0`, nine stills, each **1920x1050**, `falls_build_ms=826` |
+| Headless | `--headless --qa-build-170` | `ok=true checks=37 failures=0`, `falls_build_ms=773` |
+| Windowed 1920x1050 | `--audio-driver Dummy --qa-no-focus-pause --qa-build-170 --resolution 1920x1050` | `ok=true checks=38 failures=0`, nine stills, each **1920x1050**, `falls_build_ms=826` |
+
+Neither run log writes an exit code, so no exit code is quoted for these two runs.
 
 The window run reports `version=godot-alpha.11.50`, `renderer=gl_compatibility`,
 `adapter=AMD Radeon Graphics`, `window=(1920, 1050)`. The windowed run has one more
@@ -69,30 +71,31 @@ added, deleted, skipped or marked tolerated.
 The dirty file was this piece's own new `qa_201_stills.gd.uid`, written by Godot at
 the start of the run and committed afterwards.
 
-The red entry was `ledge_grip` (15 checks, 3 failures), all three from one cause:
+The red entry was `ledge_grip` (15 checks, 3 failures), all three from one cause
+(`godot/build/qa/201-suite/ledge_grip.log`):
 
 ```
 LEDGE walked start=(0.0, 0.0, 32.0) end=(4.0, 2.0, 25.0) left=0.06 ms=10476
 LEDGE disabled peak=4.96 state=0 paid=true
 ```
 
-The walk in stopped 2 m above the ground, so the jump it times started 2 m high.
-Run alone on the committed tree, three times:
+Its walk-in time is **10.5 s** (`ms=10476`). The walk in stopped 2 m above the
+ground, so the jump it times started 2 m high.
 
-| Run | walk in | peak | checks | failures |
-|---|---|---|---|---|
-| 1 | 57,403 ms, ends `(4.0, 2.0, 25.0)` | 4.96 | 15 | **8** |
-| 2 | 57,497 ms, ends `(4.0, 2.0, 25.0)` | 4.96 | 15 | **8** |
-| 3 | 8,831 ms, ends `(4.0, 0.0, 26.0)` | 2.10 | 15 | **0** |
-
-The green run's numbers are the same as the green `199-suite` and `200-suite` runs
-(`2.10` peak, `paid=false`). So the entry is intermittent on this machine, not
-broken by this piece, and it is reported here rather than fixed.
+Run alone again on the committed tree: two red runs with the same walk end and the
+same peak, and one green run with a 2.10 m peak and no failures. No log was kept of
+those runs, so this page quotes no time and no failure count for them. The green
+run's numbers are the same as the saved green suite runs
+(`godot/build/qa/200-suite/ledge_grip.log` `ms=8836` and
+`godot/build/qa/201-suite2/ledge_grip.log` `ms=8837`, both `peak=2.10`,
+`paid=false`). So the entry is intermittent on this machine, not broken by this
+piece, and it is reported here rather than fixed.
 
 ## The stills in `docs/qa/201-build/`
 
 Six stills, all 1920x1050. `201-01` and `201-02` come from the windowed probe
-`godot/tools/qa/qa_201_stills.gd` on this tree (14 checks, 0 failures, exit 0).
+`godot/tools/qa/qa_201_stills.gd` on this tree. No log of that probe's own result was
+kept, so its check count, failure count and exit code are not quoted here.
 The four `170-*` frames are the shipped EXE's own window run, copied from the
 pack's `stills/`.
 
