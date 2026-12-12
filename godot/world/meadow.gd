@@ -1738,6 +1738,10 @@ func _build_island(id: String) -> void:
 			_celebrate(sky_writer)
 		)
 		island.add_child(sky_writer)
+	# The fingerprint of the day this zone was built. A return is only a hit when
+	# the save still reads exactly this, so a change made *inside* the zone (a
+	# keepsake earned, a quest done) frees it instead of returning it as it was.
+	island.set_meta("cache_print", _zone_fingerprint(id))
 	print("CACHE221 miss zone=%s mem_mb=%.1f" % [id, _mem_mb()])
 
 
@@ -1826,7 +1830,7 @@ func _retire_island(node: IslandRuntime) -> void:
 	if not safe or _cache_limit() <= 0 or not is_instance_valid(node):
 		node.queue_free()
 		return
-	island_cache.append({"id": node.id, "node": node, "print": _zone_fingerprint(node.id)})
+	island_cache.append({"id": node.id, "node": node, "print": int(node.get_meta("cache_print", 0))})
 	while island_cache.size() > _cache_limit():
 		var old: Dictionary = island_cache.pop_front()
 		var old_node: IslandRuntime = old.get("node")
