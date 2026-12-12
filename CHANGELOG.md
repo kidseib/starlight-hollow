@@ -14,6 +14,9 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **Build 11.51 plays exactly like 11.50.** Nothing a child sees, hears or presses is different: no screen, no line, no sound, no control and no save changed in this build. Only the test tools inside the project grew, and those do not ship to a player.
+- **Build 11.51 is the first build with no player-facing change in it.**
+
 - **The puzzle-help choice is four rows you can see at once.** The grown-up corner used to hide the values in a little list that opened on top of itself; now Auto, Gentle, Normal and Stretch stand as four rows. The d-pad walks them, A chooses, and a thumb taps one.
 - **The keys screen lets you out with B.** Choose a key and change your mind: B stops the wait, the old key stays, and nothing is bound. B again closes the screen and puts you back on the button that opened it, so a player with a pad and no keyboard is never stuck.
 - **Build 11.50 is the first build with both of these.**
