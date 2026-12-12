@@ -404,6 +404,12 @@ func _ready() -> void:
 		move_toys.name = "QaMoveToys"
 		move_toys.game = self
 		add_child(move_toys)
+	if "--qa-219-entry" in launched_args:
+		# 219: one Words entry, logged frame by frame, to price what a child
+		# actually waits through on the way in (`STARLIGHT_QA_ENTRY_LOG=1`).
+		var entry219 = preload("res://world/qa_219_entry.gd").new()
+		entry219.name = "QaEntry219"
+		add_child(entry219)
 	if "--qa-build-170" in launched_args:
 		# The exported-build proof for 11.42 (170): both shelf pads at their
 		# merged spots, a no-input landing on the shelf from each, the wind, the
@@ -1939,7 +1945,76 @@ func _request_travel(id: String) -> void:
 	if travel_queued:
 		return
 	travel_queued = true
-	_travel.call_deferred(id)
+	_travel_behind_veil.call_deferred(id)
+
+
+## 219: a player's travel stops the picture while the new zone's view is drawn
+## for the first time. Measured inside the shipped EXE with a per-frame log, the
+## stop is **1.8 s on every entry** and **4.1 s on the first entry of a session**,
+## and it is the same with `_warm_words_far_view()` on or off: the warm rides
+## inside the same frame and adds nothing a player can feel. What is left is the
+## zone's own build and its first draw, which no warm can split below a frame.
+##
+## So the stop is put behind the same dark veil the boot warm-up already uses.
+## The veil is painted on the frame before the build blocks, so what stays on
+## screen for those 1.8-4.1 s is a held dark beat, and the zone appears whole
+## instead of the child watching a frozen half-drawn glade. `_travel` itself is
+## still synchronous, so probes and tests that call it directly are unchanged.
+## `STARLIGHT_QA_NO_TRAVEL_VEIL=1` skips it, so the cost can be measured against
+## a body that does not pay it.
+const TRAVEL_VEIL_COLOR := Color("#111321")
+
+var travel_veil: ColorRect = null
+
+
+func _raise_travel_veil() -> void:
+	if travel_veil != null and is_instance_valid(travel_veil):
+		return
+	if DisplayServer.get_name() == "headless" or not is_instance_valid(hud):
+		return
+	if OS.get_environment("STARLIGHT_QA_NO_TRAVEL_VEIL") == "1":
+		return
+	travel_veil = ColorRect.new()
+	travel_veil.name = "TravelVeil"
+	travel_veil.color = TRAVEL_VEIL_COLOR
+	travel_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	travel_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	travel_veil.z_index = 1000
+	hud.add_child(travel_veil)
+
+
+func _lower_travel_veil() -> void:
+	if travel_veil != null and is_instance_valid(travel_veil):
+		travel_veil.queue_free()
+	travel_veil = null
+
+
+func _travel_behind_veil(id: String) -> void:
+	_raise_travel_veil()
+	if travel_veil != null:
+		print("TRAVEL_VEIL up zone=%s" % id)
+		# One rendered frame, so the veil is on screen before the build blocks.
+		await get_tree().process_frame
+	_travel(id)
+	# Hold it until the new picture is moving. The entry has **two** long blocks,
+	# measured at 1.87 s each in the shipped EXE: the build with the zone's first
+	# draw, and one more frame after it. Lifting the veil between them shows the
+	# glade for a single frame and then freezes it, which is worse than the beat.
+	var fast := 0
+	var frames := 0
+	var last := Time.get_ticks_usec()
+	while travel_veil != null and fast < 2 and frames < 180:
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		var ms := float(now - last) / 1000.0
+		last = now
+		frames += 1
+		if ms <= 45.0:
+			fast += 1
+		else:
+			fast = 0
+	_lower_travel_veil()
+	print("TRAVEL_VEIL down zone=%s frames=%d" % [id, frames])
 
 
 func _travel(id: String) -> void:
