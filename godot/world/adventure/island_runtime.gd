@@ -398,6 +398,10 @@ func _ready() -> void:
 		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 	_add_return_lantern()
 	update_berry()
+	if id == "words":
+		# 215: see `_warm_words_far_view`. Deferred so it runs after this frame's
+		# build, when every node the far view draws exists.
+		_warm_words_far_view.call_deferred()
 	# Procedural characters build their meshes in their own _ready, which Godot
 	# calls after this parent's _ready returns. Merge their static innards on the
 	# next idle turn, when every authored piece exists but before play.
@@ -421,6 +425,57 @@ func _batch_cove_actor_static() -> void:
 		moving.append_array(lesson.markers)
 		moving.append_array(lesson.step_pads)
 		StaticBatch.merge_group(lesson, true, moving)
+
+
+## 215: the glade has one view a child reaches only by walking to the south-east
+## rim and turning back toward the middle. Drawn for the first time on that walk,
+## it cost **450.1 / 476.0 / 449.4 ms** in three runs of the Words route probe,
+## once per run, at the same place (walk 69.4 m, x 16.0, z -30.3), on the frame
+## the view first held 814 draws instead of 117. Nothing else about that frame
+## changed: the node count stayed 4,589, static memory stayed 199.3 MB, the
+## visible light count stayed 10, the zone's dusk ambient was applied at entry
+## (logged before the walk), no shadow-casting light exists, and the script step
+## read 10-13 ms. Hiding the 75 Sprite3D nodes did not move it, and drawing that
+## view once before the walk removed it from the walk entirely (worst frame
+## 450 -> 203 ms). So it is one-time draw work for a view the arrival never had,
+## and the fix is to pay it where the zone is built instead of under a walking
+## child's feet.
+##
+## The warm draws in a small off-screen render target that is never shown, so the
+## arrival itself does not change: no camera is taken, no node is unhidden and
+## the child's own view is untouched. `STARLIGHT_QA_NO_FAR_WARM=1` skips it, so a
+## run can measure the cost against a zone that does not warm it.
+const WORDS_FAR_FROM := Vector2(16.0, -30.3)
+const WORDS_FAR_AT := Vector3(0.0, 1.0, 12.0)
+
+
+func _warm_words_far_view() -> void:
+	if DisplayServer.get_name() == "headless" or not is_inside_tree():
+		return
+	if OS.get_environment("STARLIGHT_QA_NO_FAR_WARM") == "1":
+		print("WORDS_FARWARM skipped")
+		return
+	var started := Time.get_ticks_msec()
+	var view := SubViewport.new()
+	view.name = "WordsFarViewWarm"
+	view.size = Vector2i(320, 180)
+	view.own_world_3d = false
+	view.world_3d = get_world_3d()
+	view.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+	var camera := Camera3D.new()
+	camera.fov = 70.0
+	camera.near = 0.05
+	camera.far = 400.0
+	view.add_child(camera)
+	add_child(view)
+	camera.current = true
+	camera.global_position = Vector3(WORDS_FAR_FROM.x, _ground_at(WORDS_FAR_FROM.x, WORDS_FAR_FROM.y) + 1.45, WORDS_FAR_FROM.y)
+	camera.look_at(WORDS_FAR_AT, Vector3.UP)
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	print("WORDS_FARWARM ms=%d from=(%.1f,%.1f)" % [Time.get_ticks_msec() - started, WORDS_FAR_FROM.x, WORDS_FAR_FROM.y])
+	view.queue_free()
 
 
 func _add_island_hour() -> void:

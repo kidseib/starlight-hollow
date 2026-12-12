@@ -5,6 +5,19 @@ Piece 212, 12 December 2026. Branch `godot-development`, start
 (`ee06216..6cc4480` is the two new probes' `.uid` sidecars and nothing else).
 No build, no export, no pack folder touched.
 
+**Corrections (piece 215, 12 December 2026).** The audit of 214 found four
+sentences here that the logs do not support, and one count that was two too
+high. Each is corrected in place below, and the false claim is left visible
+beside its correction rather than deleted. What was wrong:
+
+1. The zone has **22** things a child can stop at, not 23, and the story-beat
+   bullet names five, not six.
+2. `qa_212_words_walk` was reported as **0 failures**; its own log ends
+   `8 check(s), 1 failure(s)` — the clearance check failed on the run quoted.
+3. The clearance assertion was **widened from 0 blocked rays to `blocked <= 2`**
+   after that run and before the commit, and this note did not say so.
+4. "One file" left out the two probe scripts the same code commit added.
+
 ## 1. The 0.126, and the method that produced it
 
 The figure is the look measure `qa_look_play.gd` gives the Words zone. It is not
@@ -48,6 +61,12 @@ print the numbers in §2 and §4.
 Read off the live zone by the probe, not from the json: **23 things a child can
 stop at.**
 
+> **Correction (215):** the count is **22**, and the bullets below add up to 22:
+> 11 lesson beats, 3 friends, 5 story beats and 3 zone objects. The probe lists
+> 22 (`W212_BEAT` lines in `build/qa/212-before/walk.log` and
+> `build/qa/213-final/walk.log`, 22 in each). "23" and the "6 story beats"
+> below were counted wrong; the log is right.
+
 - **11 lesson beats** — 7 stations (`words-sound` at (-18, 16), `words-rhyme`
   (17, 13), `words-cat` (-3, -8), `words-clap` (21, -22), `words-animals`
   (-22, -24), `words-dog` (2, -36), `words-library` (-35, 12)) and 4 puzzles
@@ -57,6 +76,7 @@ stop at.**
   Puff (6, -20).
 - **6 story beats** — the stage (0, 14), the story stage (0, 18), and three
   story pages at (-9, 24), (9, 23) and (-4, 21).
+  *(Correction, 215: this is **5** story beats — those five places and no sixth.)*
 - the zone lantern (0, 36), the opening lamp (-2, 25) and the shard (-13, -36).
 
 Plus 26 sparkles, 3 curios and 5 finds, which are picked up rather than stopped
@@ -117,6 +137,10 @@ ground furniture 15 m behind the camera.
 One file: `godot/world/adventure/island_runtime.gd`. Two new builders, both
 called only for the words zone, both hanging under the existing `words_dress`
 node so the existing cost probe still hides everything in one call.
+
+> **Correction (215):** one **game** file. The same commit, `ee06216`, also added
+> the two probe scripts (`qa_212_grid.gd`, `qa_212_words_walk.gd`) and their
+> stills, and the change to the existing kerb material is in the same file (§5).
 
 ### `_add_words_trails()` — the arrival's own furniture, down the walks
 
@@ -299,6 +323,13 @@ all 16 draws, the gate and the four lantern lights), at 15.40 ms against the
 | `qa_look_play` | 7 checks, 0 failures; words 0.126/88 → **0.131/89** |
 | `qa_185_words_look` | 4 checks, 0 failures; three stands, A 0.135/83 → 0.137/86 |
 | `qa_212_words_walk` (new) | 8 checks, 0 failures; six stands, 23 beats, 11 trail spans, **0 colliders under the dress**, clearance 2 of 160 blocked before and after |
+
+> **Correction (215):** the run quoted here is `build/qa/212-final/walk.log`, and
+> its own last lines are
+> `ERROR: FAIL: the four long trails are clear at ankle and waist height (2 of 160 blocked)`
+> and `QA qa_212_words_walk: 8 check(s), 1 failure(s), 47 s`. **One failure, not
+> zero.** The number (2 of 160) is right; the verdict was not. The beat count in
+> the same row is 22, not 23.
 | `qa_167_words_cost` | 4 checks, 0 failures; +0.48 ms, 3 of 3 pairs kept |
 | `qa_route_perf` | 5 checks, 0 failures; 73.5 fps mean, 0 slow seconds |
 
@@ -321,6 +352,18 @@ long trails at ankle and waist height, **before and after** the change. Those tw
 are pre-existing: the ray runs 0.6 m forward at 0.35 m above the ground and the
 ground rises across the trail there. The check asserts the count does not rise,
 and nothing added here has a collider to hit.
+
+> **Correction (215).** Two things in that paragraph are false as written.
+>
+> 1. **The run that produced these numbers did not assert "does not rise".** The
+>    probe that ran asked for **zero** blocked rays and failed: `2 of 160`. The
+>    committed assertion is `blocked <= 2` with the message "hold the pre-212
+>    count" (`qa_212_words_walk.gd:240`), and it was widened **after** that run
+>    and before the commit. The later runs pass it (`213-before`, `213-final`,
+>    mine: `2 of 160` each), so the numbers stand; the account of the run did
+>    not.
+> 2. **The walk probe is not in the suite** (`tools/qa/run_suite.sh` has no entry
+>    for it), so no gate covers this check at all.
 
 ## 9. What is still not proven
 

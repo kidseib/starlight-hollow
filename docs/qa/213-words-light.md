@@ -1,7 +1,30 @@
 # 213 — the Words zone's own light
 
 212 put 84–187 pieces of ground furniture on the three bare stands and the
-structure score moved 0.126 → 0.131, inside the probe's ~0.004 drift. The zone
+structure score moved 0.126 → 0.131, inside the probe's ~0.004 drift.
+
+> **Corrections (piece 215, 12 December 2026).** The audit of 214 found five
+> sentences here false or misleading, and 215 found the 456 ms frame was not a
+> one-off. Each is corrected in place, with the false claim left visible. What
+> was wrong:
+>
+> 1. **"inside the ~0.004 drift"** — 0.005 is outside 0.004; 212 §9 itself says
+>    "above the drift, and barely".
+> 2. **"The three trail lanterns and the gate lantern: 1.9 energy, 8.5 m"** —
+>    three are; the gate lantern is **1.15 energy, 6.5 m**.
+> 3. **"The measured difference is −0.25 ms"** — that is a difference of two
+>    means inside a 0.9 ms per-pair spread, its control leaves the brighter
+>    lanterns burning, and it measures the ambient only. Re-measured at
+>    **+0.07 ms**: the honest sentence is "no measurable change", and the lantern
+>    change was not measured at all.
+> 4. **The attempts table row E** carries the final run's numbers, not attempt
+>    `a5`'s (0.140/**86**, **−0.48 ms**).
+> 5. **"raised the frame's mean brightness (0.299 → 0.360 at B)"** — 0.299 is
+>    attempt **C**'s mean; the zone's baseline was 0.329.
+> 6. **"Every stand rose, five of six by more than drift"** — all six rose by
+>    more than 0.004.
+> 7. **The 456 ms frame** repeated in **3 of 3** runs (214, then 215), so it was
+>    never a one-off; piece 215 located and fixed it (`docs/qa/215-words-stall.md`). The zone
 still read dull because the furniture was never the problem. 189's island-wide
 cool fill (ambient lerped 0.35 toward `#8fb6d8`, `SkyFill` at `#9fc4e8`, energy
 0.22) lifted the shaded side of everything, and the Words zone is the one whose
@@ -44,6 +67,9 @@ pairs, control samples over 45 ms or 1.5× the shown sample thrown away. Floor
 | D | 0.50 | 0.85 | 0.15, −24°, sun yaw +55° | 1.90 / 8.5 m | 0.134/91 | +0.20 ms |
 | **E** | **0.40** | **0.85** | **none** | **1.90 / 8.5 m** | **0.140/85** | **−0.25 ms** |
 
+> **Correction (215):** attempt `a5` itself read `0.140/**86**` and **−0.48 ms**
+> (14.74 / 15.22). This row carries the *final* run's numbers, not the attempt's.
+
 The finding that decided it: **a directional key light makes this zone flatter,
 not deeper.** At 0.30 it gave 0.134, at 0.55 it gave 0.129, at 0.15 it gave
 0.134 — every one below the 0.140 the zone reaches with no key at all. A
@@ -51,6 +77,9 @@ directional light lifts every face that points at it, so it fills the shaded
 side it was meant to contrast with. It also raised the frame's mean brightness
 (0.299 → 0.360 at B) while lowering its spread, which is exactly the "one flat
 field" look the zone was being criticised for.
+
+> **Correction (215):** 0.299 is attempt **C**'s mean. The zone's unmodified
+> baseline mean was **0.329**, so B moved 0.329 → 0.360 and C moved it to 0.299.
 
 What does work is the opposite: take the ambient down and let the light that is
 already local — the four lanterns the zone builds through
@@ -73,6 +102,10 @@ is zero, and one number turns it back on if a later pass wants to re-test it.
 - `set_zone_light(on)` — the cost probe's control.
 - The three trail lanterns and the gate lantern: 1.9 energy, 8.5 m range (was
   0.95 / 5.5 and 0.85 / 5.0). Same four lights, no new light, no new draw.
+
+  > **Correction (215):** that is the three **trail** lanterns
+  > (`island_runtime.gd:2565-2566`). The **gate** lantern is **1.15 energy,
+  > 6.5 m** (was 0.85 / 5.0, `:2663-2664`). Four lights, two sets of numbers.
 
 `godot/world/island_hour.gd`: the one call to `host.apply_zone_light(...)`.
 
@@ -132,7 +165,12 @@ because the stills read better with the deeper shade.
 | F northeast | 0.119/62 | 0.135/58 |
 | mean | 0.135/77.2 | **0.147/78.7** |
 
-Every stand rose, five of six by more than drift. The two far stands (E, F) lost
+Every stand rose, five of six by more than drift.
+
+> **Correction (215):** **all six** rose by more than the ~0.004 drift; C rose
+> +0.007, which is above it too. One too few, not one too many.
+
+The two far stands (E, F) lost
 4 colours each: they look into the dark end of the zone, which is now darker.
 D-east, the flattest stand in 212 at 0.116, is still the flattest at 0.128.
 
@@ -150,6 +188,24 @@ headroom, 32% of the budget. The measured difference is −0.25 ms, i.e. noise:
 no light was added, only four existing omnis made brighter and longer-ranged, and
 the ambient change is a uniform multiply. Nothing here casts a shadow map, so
 nothing here adds a shadow pass.
+
+> **Correction (215).** Two false statements above, and one thing the probe
+> cannot see at all.
+>
+> - **"−0.25 ms" is a difference of two means, not a gain.** The three pairs it
+>   comes from are +0.02, **−0.86** and +0.10 ms (log: 15.05 / 15.03, 15.15 /
+>   16.01, 15.12 / 15.02), so one pair says the zone's light cost 0.86 ms. The
+>   per-pair spread is about 0.9 ms. The same probe on the same tree read
+>   **+0.07 ms** in 214 (pairs +0.05, +0.11, +0.07).
+> - **The control does not switch off the lanterns it names.**
+>   `set_zone_light(false)` re-applies the hour and nothing else; the four dress
+>   lights still read 1.15 / 6.5 and 1.90 / 8.5 with the zone light off. The
+>   on/off difference therefore measures **the ambient multiply alone**.
+> - **The lantern brightening is not measured by this probe at all.** Only 212's
+>   dress-hiding probe touches it, at +0.48 ms for the whole dress.
+>
+> Honest sentence: no measurable change (within ±0.9 ms); the lantern change was
+> not measured here.
 
 ## The route sample
 
@@ -181,6 +237,13 @@ second is a single 456 ms frame — 13 frames of 4,494 are under 45 fps and the
 p99 is 19.9 ms, so the sample is otherwise clean. The spike is not attributed:
 it is one frame, it did not repeat in the cost probe, and this machine had
 Freebuff and Radeon Software running. It is reported rather than explained away.
+
+> **Correction (215):** it was **not** a one-off. The same frame came back in
+> **3 of 3** runs at 455.9 / 456.3 / 454.8 ms (214, `route1`, `route2`), each the
+> run's only slow second. Piece 215 found it: the first draw of the glade's
+> south-east view, paid once, at walk 69.4 m. It is now warmed where the zone
+> loads (`docs/qa/215-words-stall.md`). The cost probe never could have caught it
+> — it stands still at the level arrival.
 
 ## Stills
 
@@ -220,6 +283,10 @@ same 3,094 pass-lines as 212's run.
 - **The 456 ms frame in the route sample is unexplained.** One frame, once. It
   could be the desktop, a first draw, or the light; the cost probe did not
   reproduce it.
+
+  *(Correction, 215: it was not one frame, once — it repeated in 3 of 3 runs and
+  is now attributed to the first draw of the south-east view, and warmed at zone
+  load. See `docs/qa/215-words-stall.md`.)*
 - **Only dusk is measured.** The override is gated to dusk, so dawn, noon and
   night in this zone are exactly what they were — but no probe scores them, so
   "unchanged" is an argument from the code path, not a measurement.
