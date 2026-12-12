@@ -209,7 +209,25 @@ same script; this piece does not, and no bar was moved.
 `godot/tools/qa/windows/qa.ps1 -Out build/qa/228-suite`, on a clean tree at
 `1652d07`. `godot/build/qa/228-suite/suite-summary.txt`:
 
-SUITE_PLACEHOLDER
+```
+suite run 2026-12-12 23:43:40 UTC
+commit=26cc3bbc51f02a9efc1ebb2e9900b6231908c6e1
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Same 68 entries and the same 3,094 pass-lines as 212–227. No bar was moved and
+no ceiling raised.
+
+**The first run of this suite read `tree=dirty`.** It ran at `f181291` while this
+note was being written in the working tree, so the untracked note made the tree
+dirty; every entry still passed (`build/qa/228-suite`, 68 entries, 3,094
+pass-lines, 0 fail, `SUITE PASSED`). The note was committed and the suite was run
+again on the clean tree — the green run quoted above is the second.
 
 ## What is still not proven
 
