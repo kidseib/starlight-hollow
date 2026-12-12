@@ -212,9 +212,26 @@ verdict=SUITE PASSED
 
 `tree=dirty` is this note: it was written but not committed when the run started
 (the runner reads `git status`, and an untracked file counts). The run is a pass on
-the code, and it is not quoted as a clean-tree pass. The clean-tree run is in §7b.
+the code, and it is not quoted as a clean-tree pass.
 
-_§7b is filled from the re-run on the committed tree._
+**7b — the clean-tree run.** The note and the checkpoint files were committed, and
+the whole runner was run again in a fresh folder:
+
+```
+suite run 2026-12-12 21:57:44 UTC
+commit=8ed170f62324b93377a5939b269d5cdf898e65cf
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+That is the number quoted everywhere else. The file you are reading is a later
+commit that no test loads. Both runs include `zone_lift_smoke` and `quest_smoke`,
+the two entries that caught 221's departure-time fingerprint, and both pass — a
+cached Grove or Cove does not hide a keepsake or repeat a reward.
 
 ## 8. What is still not proven
 
