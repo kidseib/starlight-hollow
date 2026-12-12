@@ -278,3 +278,73 @@ were measured on.
 - **The 300-frame probes are editor-side scripts**, not the shipped EXE.
 - The `qa_210_variants` probe's per-view counts are wrong (§5) and only its
   whole-world histogram is used.
+
+## Route re-measure (piece 211)
+
+§7 leaves no tag, no log and no command line. The four samples above kept no
+output, and `godot/build/qa/` holds no `210` folder except `210-suite`. So there
+was nothing to reuse. This piece ran the same probe, the same window, the same
+vsync-off setting and the same command shape as §1 and §7 on the same code
+(`git diff a1d005f..HEAD -- godot/` is empty), under its own fresh tag:
+
+```
+QA_QUALITY=low Godot --path godot --audio-driver Dummy --resolution 1920x1080 \
+      --qa-no-focus-pause --script res://tools/qa/qa_route_perf.gd -- <out-dir>
+```
+
+Tag `godot/build/qa/211-route1` to `211-route4`; the driver launch and the runner
+are the ones §1 names, not the suite runner. Quality is spelled out because §7
+did not record it, and the probe's own default is `low`; every log opens with
+`QA_SAMPLE quality=low window=1920x1080`, so the four are Low samples like 208's.
+
+**Cache state, recorded before the first sample (`211-route.log`):**
+
+| Cache | Path | Exists | Files | Bytes |
+| --- | --- | --- | --- | --- |
+| AMD driver pipeline cache, the one `--qa-cold` clears | `%LOCALAPPDATA%\AMD\OglCache` | yes | **3** | **17,043,456** |
+| Godot shader cache, also cleared by `--qa-cold` | `%APPDATA%\Godot\app_userdata\Starlight Hollow\shader_cache` | yes | **39** | **12,209,176** |
+
+Processes on the desktop at that moment: 264. Both caches read the same counts
+and bytes after the fourth sample, so nothing here was cleared and the four
+samples did not need a rebuild.
+
+**Nothing else ran between or during the samples.** The four launches sat in one
+shell, each waited for the one before it, and this agent read no file until all
+four had finished. The shell was cut after the third sample by this session's own
+command limit, so **sample 4 was run again alone**, immediately, with the same
+command; samples 1–3 are the first shell's and sample 4 is the re-run.
+
+| Sample | Mean fps | Floor (worst frame) | p95 ms | p99 ms | Max ms | Frames under 45 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 72.7 | 7.0 | 16.4 | 20.1 | 142.7 | 36 of 4,361 |
+| 2 | 73.1 | 7.0 | 16.4 | 19.9 | 143.1 | 36 of 4,387 |
+| 3 | 73.1 | 7.0 | 16.3 | 20.0 | 142.4 | 36 of 4,388 |
+| 4 | 75.0 | 7.1 | 16.0 | 19.9 | 141.3 | 35 of 4,498 |
+
+Every sample: no second of the 60 had a mean under 45 (`slow_seconds=0 of=60`),
+191–193 m walked, 34 creeps, 5 checks and 0 failures. Logs
+`godot/build/qa/211-route1.log` to `211-route4.log`.
+
+**Does the floor of 45 hold in every sample?** No, and it never has on this
+tree. 35–36 frames of about 4,400 sit under 45 fps (0.8%) and every sample holds
+exactly one slow frame (141–143 ms, `fps_min` 7.0–7.1) — the same single spike
+208 read at 142–153 ms. No whole second falls under 45, which is the stronger
+form of the floor, and 208 accepted its own 34–36 frames of ~4,600 as the same
+shape (§9 there). So the floor fails on frames and holds on seconds, exactly as
+before this piece.
+
+**Back near 208, or still near 210?** Back, and not quite all the way. The mean
+is **72.7–75.0**, far above 210's 49.9–53.7 and 0.4–3.0 fps under 208's 75.4–78.7.
+The shape is 208's, not 210's: p99 is **19.9–20.1 ms** against 210's 119.8–124.3,
+the max is **141–143 ms** against 151–342, and the under-45 count is 35–36 against
+175–460. Those three move together, and only the cache state differs between the
+sets.
+
+**Verdict: cache artefact, not the game.** The four samples of §7 ran with the
+AMD cache cleared by this piece's own `--qa-cold` run and rebuilt it during the
+sample, which is the shape of a repeated compile (~120 ms p99); with the cache
+present (3 files) the same command on the same code reads 208's numbers again.
+The game is not shown to be worse: what is left is a mean 0.4–3.0 fps under
+208's range, on a different day and a different cache content, and that is a
+smaller difference than 208's own run-to-run spread and is not attributed here.
+Nothing was changed for this piece; no game file, bar or probe was touched.
