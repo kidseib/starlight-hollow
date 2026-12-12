@@ -257,3 +257,12 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
   green, so the credits for the stalls' colours already cover them.
 - No new sound was added. The market voice remains open; it needs a baked bell
   clip at -16 LUFS on the game's own bus.
+
+## Project-generated place pass (192)
+
+- The far-bank paper lantern (`meadow.gd::_build_bridge_lantern`) is built from
+  the project's own `Scenery` primitives: a wooden post, a brass cage, a paper
+  globe and one omni light. No third-party mesh, texture, audio clip or reference
+  image is added.
+- No sound was added by this pass. The market bell is an open slot and needs a
+  baked clip measured at -16 LUFS.

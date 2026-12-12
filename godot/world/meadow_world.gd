@@ -767,7 +767,7 @@ var _pennants: MultiMeshInstance3D
 var _pennant_bases: Array[Transform3D] = []
 var _pennant_swing := 0.0
 
-const MARKET_LAMP := Vector3(4.9, 0.0, 4.6)
+const MARKET_LAMP := Vector3(6.9, 0.0, 4.4)
 const BRIDGE_LAMP := Vector3(-17.6, 0.0, 2.8)
 
 
@@ -776,8 +776,8 @@ func _build_places_pass() -> void:
 	var wood := Scenery.material(Color("#7d5637"))
 	var rope := Scenery.material(Color("#cbb184"))
 	# The rope and its two posts, either side of the market's open side.
-	var left := Vector3(1.45, height_at(1.45, 2.2), 2.2)
-	var right := Vector3(8.35, height_at(8.35, 6.9), 6.9)
+	var left := Vector3(3.60, height_at(3.60, 9.20), 9.20)
+	var right := Vector3(3.60, height_at(3.60, 0.20), 0.20)
 	for end in [left, right]:
 		var post := Scenery.column(self, 0.09, 2.5, end + Vector3(0, 1.25, 0), wood, 6)
 		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -799,7 +799,8 @@ func _build_places_pass() -> void:
 	for i in count:
 		var t := (float(i) + 0.5) / float(count)
 		var at: Vector3 = left.lerp(right, t) + Vector3(0, 2.02, 0)
-		var basis := Basis(Vector3.BACK, 0.0).scaled(Vector3.ONE)
+		# The row runs north-south now, so every flag's face turns west to the path.
+		var basis := Basis(Vector3.UP, PI * 0.5)
 		var spot := Transform3D(basis, at)
 		_pennant_bases.append(spot)
 		multi.set_instance_transform(i, spot)
@@ -820,7 +821,7 @@ func _build_places_pass() -> void:
 	lamp_glow.emission_enabled = true
 	lamp_glow.emission = Color("#ffc26f")
 	lamp_glow.emission_energy_multiplier = 1.5
-	for spot in [Vector2(3.9, 3.8), Vector2(3.9, 6.2), Vector2(6.6, 0.2)]:
+	for spot in [Vector2(5.6, 3.4), Vector2(6.6, 6.0), Vector2(8.4, 0.6)]:
 		var ground := height_at(spot.x, spot.y)
 		Scenery.orb(self, 0.19, Vector3(spot.x, ground + 2.30, spot.y), lamp_glow)
 	var pool := OmniLight3D.new()
@@ -859,7 +860,7 @@ func _process(delta: float) -> void:
 			var tilt := sin(phase) * 0.22
 			var drift := sin(phase * 0.7) * 0.05
 			var base: Transform3D = _pennant_bases[i]
-			base.basis = Basis(Vector3.BACK, tilt) * Basis(Vector3.RIGHT, drift)
+			base.basis = Basis(Vector3.UP, PI * 0.5) * Basis(Vector3.BACK, tilt) * Basis(Vector3.RIGHT, drift)
 			multi.set_instance_transform(i, base)
 
 

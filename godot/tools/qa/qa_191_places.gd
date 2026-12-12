@@ -25,7 +25,8 @@ func _scenario() -> void:
 		_check(false, "The probe reached the Meadow")
 		return
 	await _seconds(1.2)
-	await _stand("market", Vector3(-1.6, 0.0, 13.0), Vector3(5.6, 1.6, 3.8))
+	await _stand("market", Vector3(1.2, 0.0, 12.0), Vector3(6.8, 1.6, 4.2))
+	await _stand("market-near", Vector3(3.4, 0.0, 8.6), Vector3(6.9, 1.6, 4.6))
 	var bridge_near := PondBridgeFrame.CENTRE + Vector3(PondBridgeFrame.ALONG.x, 0.0, PondBridgeFrame.ALONG.y) * 9.0
 	var far := PondBridgeFrame.CENTRE - Vector3(PondBridgeFrame.ALONG.x, 0.0, PondBridgeFrame.ALONG.y) * 9.0
 	await _stand("bridge-near", bridge_near, far + Vector3(0.0, 1.9, 0.0))

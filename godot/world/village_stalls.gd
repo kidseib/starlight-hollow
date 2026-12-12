@@ -33,23 +33,26 @@ const PROP_SCENES := {
 ## awning colour, applied to the model's "Cloth" surface at build time. special:
 ## the one a child should notice. lit: hangs a lamp and a light.
 const STALLS := [
-	{"at": Vector2(3.90, 3.80), "yaw": -0.47, "scale": 1.04, "cloth": Color("#a8322a"), "special": false, "lit": false},
-	{"at": Vector2(3.90, 6.20), "yaw": -0.50, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
-	{"at": Vector2(6.60, 0.20), "yaw": -0.60, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
+	# 192: the square moved 3.6 m east and 1.8 m north, out of the Star Tree's
+	# shadow. From the path at z 12 the tree now stands at the left edge of the
+	# square instead of across it, and the counters face the walking line.
+	{"at": Vector2(5.60, 3.40), "yaw": -1.15, "scale": 1.04, "cloth": Color("#a8322a"), "special": false, "lit": false},
+	{"at": Vector2(6.60, 6.00), "yaw": -1.15, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
+	{"at": Vector2(8.40, 0.60), "yaw": -1.15, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
 	{"at": Vector2(6.20, 17.40), "yaw": -1.55, "scale": 1.02, "cloth": Color("#1f6f6a"), "special": false, "lit": false},
 ]
 
 ## Props set down as if people had just left them. Kept out of every stall's
 ## counter line and off the path.
 const PROPS := [
-	{"kind": "crate", "at": Vector2(5.30, 2.20), "yaw": 0.42, "scale": 1.05},
-	{"kind": "basket", "at": Vector2(2.60, 1.60), "yaw": -0.30, "scale": 1.0},
-	{"kind": "pot", "at": Vector2(4.10, 1.10), "yaw": 0.10, "scale": 1.0},
-	{"kind": "sack", "at": Vector2(5.60, 4.40), "yaw": 0.9, "scale": 1.0},
-	{"kind": "bucket", "at": Vector2(2.50, 5.20), "yaw": 0.55, "scale": 0.95},
-	{"kind": "cloth", "at": Vector2(2.90, 7.00), "yaw": 0.68, "scale": 1.0},
-	{"kind": "crate", "at": Vector2(4.40, 5.30), "yaw": -0.25, "scale": 0.85},
-	{"kind": "basket", "at": Vector2(5.20, 0.90), "yaw": 0.5, "scale": 0.9},
+	{"kind": "crate", "at": Vector2(7.30, 3.80), "yaw": 0.42, "scale": 1.05},
+	{"kind": "basket", "at": Vector2(5.00, 3.00), "yaw": -0.30, "scale": 1.0},
+	{"kind": "pot", "at": Vector2(6.20, 2.60), "yaw": 0.10, "scale": 1.0},
+	{"kind": "sack", "at": Vector2(7.70, 6.30), "yaw": 0.9, "scale": 1.0},
+	{"kind": "bucket", "at": Vector2(5.00, 7.10), "yaw": 0.55, "scale": 0.95},
+	{"kind": "cloth", "at": Vector2(5.30, 8.70), "yaw": 0.68, "scale": 1.0},
+	{"kind": "crate", "at": Vector2(6.60, 7.10), "yaw": -0.25, "scale": 0.85},
+	{"kind": "basket", "at": Vector2(7.30, 2.50), "yaw": 0.5, "scale": 0.9},
 ]
 
 const CLOTH_SURFACE := "Cloth"

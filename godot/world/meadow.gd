@@ -1641,6 +1641,8 @@ func _load_island(id: String, previous := "") -> void:
 	)
 	island.enabled = true
 	add_child(island)
+	if home:
+		_build_bridge_lantern()
 	if is_instance_valid(star_lantern):
 		star_lantern.refresh_island(island)
 	if is_instance_valid(island.hour):
@@ -1705,7 +1707,7 @@ func _load_island(id: String, previous := "") -> void:
 
 
 func _hub_objects() -> Array:
-	return [station, mossy, mossy_creature, sockets, market, workshop, garden, sun_clock, opening, grove_trail, honey_nest]
+	return [station, mossy, mossy_creature, sockets, market, workshop, garden, sun_clock, opening, grove_trail, honey_nest, bridge_lantern]
 
 
 func _mossy_tick(delta: float) -> void:
@@ -1968,6 +1970,86 @@ func _set_sky(palette: Dictionary) -> void:
 	RenderStyle.apply_environment(environment, meadow, horizon)
 	RenderStyle.apply_sun($Sun, meadow, island.id == "hollow", AdventureContent.color(int(palette.sun)).lerp(Color("#ffd2a0"), 0.28))
 	RenderStyle.apply_fill($SkyFill, $Sun)
+
+## 192: the one thing on the far bank of the pond bridge that pays for the walk.
+## A small paper lantern a child zaps once. One story flag, whitelisted in
+## AdventureSave (unknown keys are dropped, so an old save loads with it off), no
+## new save shape, no new system: the same ZapTarget, the same effect bus and the
+## same Scenery primitives every other lantern in the Meadow uses.
+const BRIDGE_LANTERN_AT := Vector2(-18.6, 5.2)
+var bridge_lantern: Node3D
+var bridge_lantern_glow: OmniLight3D
+var bridge_lantern_paper: MeshInstance3D
+var bridge_lantern_target: ZapTarget
+
+
+func _build_bridge_lantern() -> void:
+	if is_instance_valid(bridge_lantern):
+		return
+	if not is_instance_valid(world):
+		return
+	var post := Node3D.new()
+	post.name = "BridgeLantern"
+	var ground: float = world.height_at(BRIDGE_LANTERN_AT.x, BRIDGE_LANTERN_AT.y)
+	post.position = Vector3(BRIDGE_LANTERN_AT.x, ground, BRIDGE_LANTERN_AT.y)
+	# Under the Meadow world, not the scene root: it is Meadow geometry and it must
+	# travel with the hub. Registered in `_hub_objects()` as well, so leaving the
+	# Meadow also zeroes its zap target's layer: the audit of 192 found that a
+	# lantern left at the root stayed zappable — and save-writing — on every island.
+	world.add_child(post)
+	bridge_lantern = post
+	var wood := Scenery.material(Color("#6b4a34"))
+	var brass := Scenery.material(Color("#a67c46"), 0.05)
+	Scenery.column(post, 0.09, 1.55, Vector3(0, 0.78, 0), wood, 7)
+	Scenery.ring(post, 0.28, 0.03, Vector3(0, 0.05, 0), brass)
+	bridge_lantern_paper = Scenery.orb(post, 0.34, Vector3(0, 1.62, 0), Scenery.material(Color("#6b5540"), 0.02))
+	bridge_lantern_paper.scale = Vector3(1.0, 1.16, 1.0)
+	for i in 4:
+		var angle := TAU * float(i) / 4.0
+		Scenery.box(post, Vector3(0.03, 0.72, 0.03), Vector3(cos(angle) * 0.35, 1.62, sin(angle) * 0.35), brass)
+	bridge_lantern_glow = OmniLight3D.new()
+	bridge_lantern_glow.light_color = Color("#ffd489")
+	bridge_lantern_glow.omni_range = 5.5
+	bridge_lantern_glow.shadow_enabled = false
+	bridge_lantern_glow.position = Vector3(0, 1.62, 0)
+	post.add_child(bridge_lantern_glow)
+	if bool(progress.story.get("meadow-bridge-lit", false)):
+		_apply_bridge_lantern(true, false)
+		return
+	bridge_lantern_glow.light_energy = 0.0
+	bridge_lantern_target = ZapTarget.new(Vector3(1.6, 1.9, 1.6))
+	bridge_lantern_target.position = Vector3(0, 1.62, 0)
+	post.add_child(bridge_lantern_target)
+	bridge_lantern_target.zapped.connect(_light_bridge_lantern)
+	_set_hub_object_active(post, true)
+
+
+func _light_bridge_lantern() -> void:
+	if not is_instance_valid(bridge_lantern) or bool(progress.story.get("meadow-bridge-lit", false)):
+		return
+	progress.story["meadow-bridge-lit"] = true
+	progress.write()
+	_apply_bridge_lantern(true, true)
+
+
+## `pay` is what the child hears and sees on the frame they do it; a returning
+## child finds the same lantern already lit, with no sound and no second pay.
+func _apply_bridge_lantern(lit: bool, pay: bool) -> void:
+	if is_instance_valid(bridge_lantern_glow):
+		bridge_lantern_glow.light_energy = 0.85 if lit else 0.0
+	if is_instance_valid(bridge_lantern_paper) and lit:
+		var warm := Scenery.material(Color("#ffd08a"), 0.5)
+		warm.emission_enabled = true
+		warm.emission = Color("#ffb968")
+		warm.emission_energy_multiplier = 0.55
+		bridge_lantern_paper.material_override = warm
+	if is_instance_valid(bridge_lantern_target):
+		bridge_lantern_target.queue_free()
+		bridge_lantern_target = null
+	if pay and is_instance_valid(sound):
+		sound.effect("coin")
+		sound.effect("restore")
+
 
 func _collect_berry() -> void:
 	progress.stars[island.id] = true
