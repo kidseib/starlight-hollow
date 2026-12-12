@@ -525,12 +525,6 @@ const WARM_SWEEP_BUDGET_MS := 0
 const SPRITE_WARM_BUDGET_MS := 4000
 
 
-## 208: how many billboard copies the stage draws. Four measured 484 ms of sweep
-## against 820-1,161 ms for all twenty, and the first turn stayed clean either
-## way, so sixteen copies were start cost for no gain this probe can see.
-const SPRITE_WARM_MAX := 4
-
-
 ## 179: a warm step only costs anything on the frame that draws it. Under load
 ## the HUD's first draw alone took 4.1-5.0 s, so past the budget the sweep stops
 ## asking for frames and hands control instead; the step it did not reach warms
@@ -736,13 +730,13 @@ func _warm_hidden_views() -> void:
 	# Measured: idle reaches this stage with ~2.8 s of sweep spent, loaded ~5.2 s.
 	var skip_sprite_warm := OS.get_environment("STARLIGHT_QA_NO_SPRITE_WARM") == "1" \
 		or Time.get_ticks_msec() - sweep_budget_start > SPRITE_WARM_BUDGET_MS
-	# 208: the stage used to draw all twenty copies in one frame, which measured
-	# 820-1,161 ms idle. Four copies measured 484 ms, and the first turn stayed
-	# clean in three runs of three (worst 16.9-20.7 ms over 300 frames, no frame over
-	# 22.2 ms), so the other sixteen bought nothing this probe can see.
-	var sprite_cap := 0 if skip_sprite_warm else SPRITE_WARM_MAX
+	# 208: this stage measured 820-1,161 ms of the sweep, from twenty copies drawn
+	# in one frame. Drawing four instead saved 484 ms of the start and kept the
+	# first turn clean, but the route sample then stalled 562-614 ms walking the
+	# meadow, once in each of three runs, where twenty copies never did. That is the
+	# cost moved, not removed, so all twenty stay.
 	for node: Node in find_children("*", "Sprite3D", true, false):
-		if copies.size() >= sprite_cap:
+		if skip_sprite_warm:
 			break
 		var source := node as Sprite3D
 		if source == null or source.texture == null:
