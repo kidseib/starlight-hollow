@@ -915,7 +915,9 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 			# own signal, and it is the same cloth the awning above is cut from.
 			for t in 6:
 				var local := Vector3(-0.85 + float(t) * 0.34, 0.46, side * 1.09)
-				_valance_bases.append(xf * Transform3D(Basis(), local))
+				# One mesh for the whole MultiMesh, so the stripe's size is a scale on
+				# its instance: 0.24 x 0.34 becomes 0.34 x 0.86, the height of the face.
+				_valance_bases.append(xf * Transform3D(Basis().scaled(Vector3(1.42, 2.53, 1.0)), local))
 				_valance_colors.append(cloth if t % 2 == 0 else Color("#f1e6c8"))
 			# The rail over it, in the awning's own colour: one strong line at the
 			# height a hand would rest on.

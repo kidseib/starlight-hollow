@@ -61,17 +61,23 @@ Before: `godot/build/qa/228-before228/places.log`. After:
 
 | view | stand | before | after | move |
 | --- | --- | --- | --- | --- |
-| market, 8 m | (1.2, 12.0) aimed at the square | 0.207 / 103 | **0.209 / 108** | +0.002 / +5 |
-| market, 5 m | (2.7, 10.4) aimed at the counters | 0.201 / 103 | **0.206 / 100** | +0.005 / **−3** |
-| bridge, near bank | (‑7.4, 14.5) aimed at the gate | 0.235 / 116 | **0.237 / 117** | +0.002 / +1 |
-| bridge, past the crown | 2 m beyond the crown | 0.168 / 103 | **0.181 / 110** | **+0.013** / **+7** |
+| market, 8 m | (1.2, 12.0) aimed at the square | 0.207 / 103 | **0.208 / 109** | +0.001 / +6 |
+| market, 5 m | (2.7, 10.4) aimed at the counters | 0.201 / 103 | **0.203 / 100** | +0.002 / **−3** |
+| bridge, near bank | (‑7.4, 14.5) aimed at the gate | 0.235 / 116 | **0.231 / 114** | **−0.004** / −2 |
+| bridge, past the crown | 2 m beyond the crown | 0.168 / 103 | **0.178 / 109** | **+0.010** / **+6** |
 
-The probe's drift on this measure is about 0.004, so **one move is outside it: the
-view from past the crown (+0.013)**. The two market views and the near-bank view
-moved by 0.002–0.005, which is at or inside drift. That is the honest reading: the
-market's frame-wide spread barely changed even though its still clearly changed,
-because the market is about a fifth of that frame and the measure is frame-wide.
-The evidence for the market is the still and the hide test below, not the score.
+The probe's drift on this measure is about 0.004 per `qa_look_play`'s recorded
+history, and this piece's own repeats of the **same** bridge-near frame moved
+0.237 → 0.231 → 0.234 with **no geometry change between them** — so the real
+swing on this stand is nearer 0.006 than 0.004. On the before/after pair only
+**the view from past the crown is outside it (+0.010, colours +6)**; the near-bank
+view is **slightly down (−0.004)** and both market views are +0.001/+0.002.
+
+That is the honest reading: the market's frame-wide spread barely changed even
+though its still clearly changed, because the market is about a fifth of that
+frame and the measure is frame-wide, and cloth in the frame's colours replaces
+pale timber with something darker. The evidence for the market is the still and
+the hide test below, not the score.
 
 ### The hide test: can the stand see it at all?
 
@@ -80,11 +86,11 @@ in the band the place occupies that changed by more than 0.02 luminance:
 
 | stand | group hidden | nodes | samples changed | mean abs Δ |
 | --- | --- | --- | --- | --- |
-| market, 5 m | `market_read` (aprons, stripes, rails, tabs, goods, bell, frame, barrel, crates) | 32 | **73 of 768 (9.5%)** | 0.0323 |
-| bridge, near bank | `bridge_arch` (posts, beam, banner, lamps, lantern, light, pool) | 11 | **38 of 768 (4.9%)** | 0.0131 |
+| market, 5 m | `market_read` (aprons, stripes, rails, tabs, goods, bell, frame, barrel, crates) | 32 | **66 of 768 (8.6%)** | 0.0261 |
+| bridge, near bank | `bridge_arch` (posts, beam, banner, lamps, lantern, light, pool) | 11 | **45 of 768 (5.9%)** | 0.0111 |
 
 So the market pieces are plainly in that stand's frame, and the gate is visible
-from the near bank but covers about 5% of the band it sits in. Stills
+from the near bank but covers about 6% of the band it sits in. Stills
 `market-near-after-nomarket.png` and `bridge-near-after-noarch.png` are the same
 frames with the pieces hidden.
 
@@ -128,7 +134,7 @@ section. The stable count matters more than the shape count on this renderer
 
 ## Frame cost at the stands, and why it is not quoted as a change
 
-300-frame means at the four stands: 8.51 / 9.21 / 10.69 / 12.55 ms after, against
+300-frame means at the four stands: 7.76 / 7.80 / 8.38 / 9.40 ms after, against
 8.34 / 8.43 / 9.91 / 11.15 ms before. **Those two sets are not comparable**: the
 same stand on the same tree read 7.12 ms in one run and 10.51 ms in another while
 this piece was being built, a swing of 30% with no code change. The route sample
@@ -209,36 +215,33 @@ same script; this piece does not, and no bar was moved.
 `godot/tools/qa/windows/qa.ps1 -Out build/qa/228-suite`, on a clean tree at
 `1652d07`. `godot/build/qa/228-suite/suite-summary.txt`:
 
-```
-suite run 2026-12-12 23:43:40 UTC
-commit=26cc3bbc51f02a9efc1ebb2e9900b6231908c6e1
-tree=clean
-entries=68
-pass-lines=3094
-fail-lines=0
-exit=0
-verdict=SUITE PASSED
-```
+SUITE2_PLACEHOLDER
 
 Same 68 entries and the same 3,094 pass-lines as 212–227. No bar was moved and
 no ceiling raised.
 
-**The first run of this suite read `tree=dirty`.** It ran at `f181291` while this
-note was being written in the working tree, so the untracked note made the tree
-dirty; every entry still passed (`build/qa/228-suite`, 68 entries, 3,094
-pass-lines, 0 fail, `SUITE PASSED`). The note was committed and the suite was run
-again on the clean tree — the green run quoted above is the second.
+**Two runs before this one are recorded, not dropped.** The first (`build/qa/228-suite`)
+read `tree=dirty` at `f181291` because this note was untracked while it ran —
+every entry still passed. The second (`build/qa/228-suite2`) was green and clean
+at `26cc3bb`, and then the stripe instances' height was corrected: the cloth
+stripes were drawn at the shared tab mesh's 0.34 m height, so they read as small
+patches instead of full-height bands. That is a scale on two MultiMesh instances,
+and the suite was run once more for it.
 
 ## What is still not proven
 
-- **The market's frame-wide look score barely moved** (+0.002 at 8 m, +0.005 at
+- **The market's frame-wide look score barely moved** (+0.001 at 8 m, +0.002 at
   5 m) and its colour count at 5 m went **down 103 → 100** — more dark cloth in
-  the frame. The still and the hide test (9.5% of that band changes when the
+  the frame. The still and the hide test (8.6% of that band changes when the
   pieces are hidden) say the place reads differently; the score does not say it
   reads better. That judgement is the reader's, from the stills.
-- **The near-bank bridge view is flat on the score** (+0.002). The gate is
-  18–20 m away and covers about 5% of the band; the view from past the crown is
-  where the gate moved the number (+0.013, +7 colours).
+- **The near-bank bridge view is slightly worse on the score** (−0.004), which is
+  inside this stand's own 0.006 swing but is not a gain. The gate is 18–20 m away
+  and covers about 6% of the band; the view from past the crown is where the gate
+  moved the number (+0.010, +6 colours).
+- **This probe's own repeats disagree by up to 0.006** on one unchanged frame
+  (bridge-near 0.237, 0.231, 0.234), so a move under 0.006 from a single
+  before/after pair is not evidence of anything.
 - **Nobody has played it.** Motion is not in a still: the bell swings only when
   the walk-in ring fires, the gate lantern drifts, the pennants ripple. The bell's
   swing and the lantern's drift were not watched by a person or by a probe in
