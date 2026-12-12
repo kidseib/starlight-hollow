@@ -2108,8 +2108,25 @@ func _request_travel(id: String) -> void:
 ## `STARLIGHT_QA_NO_TRAVEL_VEIL=1` skips it, so the cost can be measured against
 ## a body that does not pay it.
 const TRAVEL_VEIL_COLOR := Color("#111321")
+const ENTRY_BEAT := preload("res://world/entry_beat.gd")
+
+## Piece 226: the question changed from "is the stop shorter" to "does the stop
+## look like a freeze". Nothing can be painted while the main thread is inside
+## the build or its first draw, so the answer is to stop having one block: the
+## island's surfaces are held back and revealed in batches, one batch per frame,
+## and a mark on the veil turns between batches. Every frame that runs is a frame
+## the child sees move. `STARLIGHT_QA_NO_ENTRY_BATCH=1` leaves the entry as 219
+## left it (one block, a still veiled picture) so the two can be measured against
+## each other on one EXE.
+const ENTRY_BATCHES := 12
 
 var travel_veil: ColorRect = null
+var entry_beat: Control = null
+var veil_waiting: Array[Node] = []
+var veil_first_ms := 0.0
+var veil_worst_ms := 0.0
+var veil_frames := 0
+var veil_hidden := 0
 
 
 func _raise_travel_veil() -> void:
@@ -2126,12 +2143,76 @@ func _raise_travel_veil() -> void:
 	travel_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	travel_veil.z_index = 1000
 	hud.add_child(travel_veil)
+	entry_beat = ENTRY_BEAT.new()
+	entry_beat.name = "EntryBeat"
+	travel_veil.add_child(entry_beat)
+	veil_waiting.clear()
+	veil_frames = 0
+	veil_worst_ms = 0.0
+	veil_first_ms = 0.0
+	veil_hidden = 0
 
 
 func _lower_travel_veil() -> void:
 	if travel_veil != null and is_instance_valid(travel_veil):
 		travel_veil.queue_free()
 	travel_veil = null
+	entry_beat = null
+	veil_waiting.clear()
+
+
+## Hold every island surface back except the first batch, so the frame after the
+## build draws the ground and a twelfth of the props instead of all 1,318.
+func _veil_hold_back() -> void:
+	if not is_instance_valid(island) or not is_instance_valid(travel_veil):
+		return
+	# Measured, then switched off: revealing the island in 12 batches over 12 frames
+	# gave the veil real frames to move in, but it did not cut the cold stop (its worst
+	# gap was 5,005 ms against a one-block 3.9-4.2 s) and it cost the cold entry about
+	# 0.7 s to a moving picture against the ±350 ms bar. So it is opt-in, and the
+	# player's entry is the one block 219 shipped: `STARLIGHT_QA_ENTRY_BATCH=1` turns
+	# the batches back on for a photo or a re-measure.
+	if OS.get_environment("STARLIGHT_QA_ENTRY_BATCH") != "1":
+		return
+	var surfaces: Array[Node] = []
+	for node in island.find_children("*", "MeshInstance3D", true, false):
+		surfaces.append(node)
+	for node in island.find_children("*", "MultiMeshInstance3D", true, false):
+		surfaces.append(node)
+	if surfaces.size() < 40:
+		return
+	var per := int(ceil(float(surfaces.size()) / float(ENTRY_BATCHES)))
+	# The first `per` stay visible: the first drawn frame must show the zone's
+	# ground, not an empty sky, or the beat reads as a broken picture.
+	for index in range(per, surfaces.size()):
+		var item := surfaces[index] as Node3D
+		if item == null or not item.visible:
+			continue
+		item.visible = false
+		veil_waiting.append(item)
+	veil_hidden = veil_waiting.size()
+
+
+func _veil_reveal_batch() -> void:
+	if veil_waiting.is_empty():
+		return
+	var per := maxi(1, int(ceil(float(veil_hidden) / float(ENTRY_BATCHES))))
+	for index in mini(per, veil_waiting.size()):
+		var item := veil_waiting.pop_front() as Node3D
+		if item != null and is_instance_valid(item):
+			item.visible = true
+
+
+## 226: with the entry split into batches the veil is on screen for frames that
+## really run, so it can be photographed for the first time. Off unless asked.
+func _qa_veil_shot(label: String) -> void:
+	var dir := OS.get_environment("STARLIGHT_QA_VEIL_SHOT")
+	if dir.is_empty():
+		return
+	var image := get_viewport().get_texture().get_image()
+	if image == null:
+		return
+	image.save_png(dir.path_join("veil-%s.png" % label))
 
 
 func _travel_behind_veil(id: String) -> void:
@@ -2140,7 +2221,33 @@ func _travel_behind_veil(id: String) -> void:
 		print("TRAVEL_VEIL up zone=%s" % id)
 		# One rendered frame, so the veil is on screen before the build blocks.
 		await get_tree().process_frame
+	var beat_from := Time.get_ticks_usec()
 	_travel(id)
+	# 226: the island is in the tree but has not been drawn yet. Hold its surfaces
+	# back and reveal them a batch at a time, so the per-material draw-state work
+	# lands in ~12 frames instead of one, and the mark above turns in between.
+	_veil_hold_back()
+	var beat := 0
+	while veil_waiting.size() > 0:
+		await get_tree().process_frame
+		veil_frames += 1
+		var gap := float(Time.get_ticks_usec() - beat_from) / 1000.0
+		beat_from = Time.get_ticks_usec()
+		if gap > veil_worst_ms:
+			veil_worst_ms = gap
+		if beat == 1:
+			veil_first_ms = gap
+		_veil_reveal_batch()
+		beat += 1
+		if beat % 3 == 0 and is_instance_valid(entry_beat) and entry_beat.draws > 0:
+			print("VEIL226 frame=%d gap_ms=%.1f drawn=%d phase=%.2f" % [
+				beat, gap, entry_beat.draws, entry_beat.drawn_phases[entry_beat.drawn_phases.size() - 1]])
+		if beat <= 6:
+			_qa_veil_shot("beat-%d" % beat)
+	if is_instance_valid(entry_beat):
+		print("VEIL226 done zone=%s batches=%d hidden_surfaces=%d veil_frames=%d worst_ms=%.1f draws=%d phases=%.2f..%.2f" % [
+			id, beat, veil_hidden, veil_frames, veil_worst_ms, entry_beat.draws,
+			entry_beat.drawn_phases[0], entry_beat.drawn_phases[entry_beat.drawn_phases.size() - 1]])
 	# Hold it until the new picture is moving. The entry has **two** long blocks,
 	# measured at 1.87 s each in the shipped EXE: the build with the zone's first
 	# draw, and one more frame after it. Lifting the veil between them shows the
