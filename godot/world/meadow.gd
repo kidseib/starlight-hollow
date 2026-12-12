@@ -2457,6 +2457,9 @@ func _market_arrival(delta: float) -> void:
 		square_armed = false
 		square_bell_cd = SQUARE_GAP
 		sound.effect("bell_market")
+		# 228: the ring now has a bell to see. Same trigger, same clip.
+		if is_instance_valid(world):
+			world.ring_bell()
 
 
 func _collect_berry() -> void:

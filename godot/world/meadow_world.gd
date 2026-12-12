@@ -62,6 +62,7 @@ func _ready() -> void:
 	_build_ground_relief()
 	_build_village_stalls()
 	_build_places_pass()
+	_build_read_pass()
 	_build_welcome_gate()
 	_build_landmarks()
 	_build_village_dressing()
@@ -820,14 +821,18 @@ func _build_places_pass() -> void:
 	var lamp_glow := Scenery.material(Color("#ffd18a"), 0.35)
 	lamp_glow.emission_enabled = true
 	lamp_glow.emission = Color("#ffc26f")
-	lamp_glow.emission_energy_multiplier = 1.5
+	# 228: the lanterns over the counters carry the square from the path, so the
+	# globe is brighter than the paper lanterns elsewhere. Same material, no new
+	# light.
+	lamp_glow.emission_energy_multiplier = 2.2
 	for spot in [Vector2(5.6, 3.4), Vector2(7.0, 4.6), Vector2(10.3, 7.6)]:
 		var ground := height_at(spot.x, spot.y)
 		Scenery.orb(self, 0.19, Vector3(spot.x, ground + 2.30, spot.y), lamp_glow)
 	var pool := OmniLight3D.new()
 	pool.name = "MarketPool"
 	pool.light_color = Color("#ffcf8a")
-	pool.light_energy = 1.15
+	# 228: the square has to be the warmest spot in the frame from the path.
+	pool.light_energy = 1.35
 	pool.omni_range = 10.5
 	pool.shadow_enabled = false
 	pool.position = Vector3(MARKET_LAMP.x, height_at(MARKET_LAMP.x, MARKET_LAMP.z) + 2.4, MARKET_LAMP.z)
@@ -849,8 +854,319 @@ func _build_places_pass() -> void:
 	])
 
 
+## 228: the two places a child walks past without knowing they are for something.
+## Both are judged from the boots of a child, standing, 5-8 m away, so every
+## piece below is sized to carry at that distance and from that side: the face of
+## the counter the child arrives at, goods at eye height on it, a brass bell on
+## the rope the square already rings, crates and a barrel beside the counters, and
+## across the water a gate arch with a warm lantern over a pale stone way out.
+##
+## Materials are made once and shared, because a hub material is compile time at
+## boot (224). Eight new ones for the whole pass.
+var _bell: Node3D
+var _bell_swing := 0.0
+var _bridge_lantern: Node3D
+var _bridge_swing := 0.0
+var _valance: MultiMeshInstance3D
+var _valance_bases: Array[Transform3D] = []
+var _valance_colors: Array[Color] = []
+
+
+func _build_read_pass() -> void:
+	# Six materials for the whole pass, made once. Every one of them is a shader
+	# program the Meadow has to compile the first time it draws them (224), so the
+	# count is a frame cost, not a tidiness question.
+	var wood := Scenery.material(Color("#7d5637"))
+	var cloth_base := Scenery.material(Color("#b8805a"))
+	var brass := Scenery.material(Color("#e0b062"), 0.40)
+	var stone := Scenery.material(Color("#c9c0ae"), 0.30)
+	var cream := Scenery.material(Color("#f1e6c8"))
+	var warm := Scenery.material(Color("#ffcf8a"), 0.35)
+	warm.emission_enabled = true
+	warm.emission = Color("#ffc26f")
+	warm.emission_energy_multiplier = 2.3
+	_market_read(cloth_base, cream, warm, wood)
+	_bell_read(wood, brass, warm)
+	_bridge_read(wood, stone, cream, warm)
+
+
+## The stalls, made solid on the side the child arrives from and on the side the
+## counter faces, with cloth tabs under both counter edges so the timber frame
+## reads as a booth and not as scaffolding.
+func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: Material) -> void:
+	for i in 3:
+		var spec: Dictionary = VillageStalls.STALLS[i]
+		var at: Vector2 = spec["at"]
+		var scale := float(spec["scale"])
+		var basis := Basis(Vector3.UP, float(spec["yaw"])).scaled(Vector3.ONE * scale)
+		var xf := Transform3D(basis, Vector3(at.x, height_at(at.x, at.y), at.y))
+		var cloth: Color = spec["cloth"]
+		# 228: the counter face the child arrives at, in the stall's own cloth.
+		# The stall's own panel is pale timber and read as a fence; a cloth apron
+		# with cloth stripes over it is what makes it a stall at 8 m.
+		var apron := cloth_base
+		var trimmed := cream
+		for side in [1.0, -1.0]:
+			_local_box(xf, Vector3(2.24, 0.86, 0.05), Vector3(0.0, 0.46, side * 1.05), apron)
+			# The pale timber board above the counter is the stall's own back; from
+			# the path it read as a fence. Cloth over it makes the whole face cloth.
+			_local_box(xf, Vector3(2.22, 1.14, 0.05), Vector3(0.0, 1.57, side * 1.05), apron)
+			# Six vertical cloth stripes over the face: the stripe is the market's
+			# own signal, and it is the same cloth the awning above is cut from.
+			for t in 6:
+				var local := Vector3(-0.85 + float(t) * 0.34, 0.46, side * 1.09)
+				_valance_bases.append(xf * Transform3D(Basis(), local))
+				_valance_colors.append(cloth if t % 2 == 0 else Color("#f1e6c8"))
+			# The rail over it, in the awning's own colour: one strong line at the
+			# height a hand would rest on.
+			_local_box(xf, Vector3(2.30, 0.12, 0.12), Vector3(0.0, 0.93, side * 1.06), trimmed)
+			# Cloth tabs under the rail, so the edge is scalloped, not a board.
+			for t in 5:
+				var local := Vector3(-0.68 + float(t) * 0.34, 0.76, side * 1.10)
+				_valance_bases.append(xf * Transform3D(Basis(), local))
+				_valance_colors.append(Color("#f1e6c8") if t % 2 == 0 else cloth)
+		# Goods over the counter's lip, where a child coming up the path sees them
+		# against the pale back wall: three shapes of different heights.
+		for g in 3:
+			var height := 0.26 + 0.10 * float(g % 2)
+			var local := Vector3(-0.62 + float(g) * 0.62, 1.02 + height * 0.5, 1.02)
+			var dish := Scenery.column(self, 0.17 + 0.02 * float(g), height, xf * local, warm, 10)
+			dish.transform = xf * Transform3D(Basis(), local)
+			dish.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			dish.add_to_group("market_read")
+	# One draw for every cloth tab in the square.
+	_build_valance()
+	# A barrel against the first stall's outer corner and a crate stack against the
+	# second's: the goods a stall keeps beside it, at the height of a child's knee.
+	_barrel(Vector3(4.42, 0.0, 4.02), wood)
+	var crates := Vector3(8.44, 0.0, 5.24)
+	_crate_stack(crates, wood)
+	Scenery.box(self, Vector3(0.70, 0.34, 0.60), Vector3(crates.x, height_at(crates.x, crates.z) + 1.09, crates.z), wood)
+	for g in 2:
+		Scenery.orb(self, 0.17, Vector3(crates.x - 0.18 + float(g) * 0.36, height_at(crates.x, crates.z) + 1.39, crates.z), cream)
+
+
+func _local_box(xf: Transform3D, size: Vector3, at: Vector3, surface: Material) -> MeshInstance3D:
+	var node := Scenery.box(self, size, xf * at, surface)
+	node.transform = xf * Transform3D(Basis(), at)
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# One group for everything this pass adds to the square, so a probe can hide
+	# it and say whether the stand sees it at all.
+	node.add_to_group("market_read")
+	return node
+
+
+func _build_valance() -> void:
+	if _valance_bases.is_empty():
+		return
+	var tab := BoxMesh.new()
+	tab.size = Vector3(0.24, 0.34, 0.03)
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = true
+	multi.mesh = tab
+	multi.instance_count = _valance_bases.size()
+	for i in _valance_bases.size():
+		multi.set_instance_transform(i, _valance_bases[i])
+		multi.set_instance_color(i, _valance_colors[i])
+	_valance = MultiMeshInstance3D.new()
+	_valance.name = "MarketValance"
+	_valance.multimesh = multi
+	_valance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cloth := StandardMaterial3D.new()
+	cloth.vertex_color_use_as_albedo = true
+	cloth.roughness = 0.95
+	cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_valance.material_override = cloth
+	_valance.add_to_group("market_read")
+	add_child(_valance)
+	print("READE228 valance tabs=%d" % multi.instance_count)
+
+
+## A barrel is a wide column with two iron hoops: the same shapes the rest of the
+## Meadow is built from, at the size a child sees beside a counter.
+func _barrel(at: Vector3, wood: Material) -> void:
+	var iron := wood
+	var ground := height_at(at.x, at.z)
+	var body := Scenery.column(self, 0.34, 0.86, Vector3(at.x, ground + 0.43, at.z), wood, 12)
+	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for y in [0.20, 0.66]:
+		var hoop := Scenery.column(self, 0.355, 0.07, Vector3(at.x, ground + y, at.z), iron, 12)
+		hoop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _crate_stack(at: Vector3, wood: Material) -> void:
+	var ground := height_at(at.x, at.z)
+	var lower := Scenery.box(self, Vector3(0.62, 0.56, 0.58), Vector3(at.x, ground + 0.28, at.z), wood)
+	lower.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var upper := Scenery.box(self, Vector3(0.50, 0.44, 0.48), Vector3(at.x + 0.06, ground + 0.78, at.z - 0.04), wood)
+	upper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	upper.rotation.y = 0.34
+
+
+## A small solid foot for the props beside a counter. They sit off every walked
+## line, so this can only stop a child who walks into them, never the way in.
+func _add_knee_collider(at: Vector3, radius: float, height: float) -> void:
+	var body := StaticBody3D.new()
+	body.name = "ReadPropCollider"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	_add_box_shape(body, Vector3(radius * 2.0, height, radius * 2.0), Vector3(0.0, height * 0.5, 0.0))
+	body.position = at
+	add_child(body)
+
+
+## The bell the square already rings, now a thing the child can see: a brass bell
+## on the pennant rope, with a clapper. `ring_bell()` swings it when the existing
+## walk-in trigger plays the clip — no new trigger, no new sound.
+func _bell_read(wood: Material, brass: Material, cream: Material) -> void:
+	# Its own little frame at the square's open corner, so the bell is the thing
+	# the eye meets walking in — a bell hung on the pennant rope sat behind the
+	# rope's own post from every stand on the path.
+	var at := Vector3(5.30, 0.0, 6.20)
+	for dz in [-0.95, 0.95]:
+		var foot := Vector3(at.x, 0.0, at.z + dz)
+		foot.y = height_at(foot.x, foot.z)
+		var bell_post := Scenery.column(self, 0.09, 2.94, foot + Vector3(0.0, 1.47, 0.0), wood, 6)
+		bell_post.add_to_group("market_read")
+		# No collider: this pass adds no new solid anything. 212's rule and this
+		# piece's own route both say a prop that stops the walk is a worse fault
+		# than a prop a child can pass through.
+	var ground := height_at(at.x, at.z)
+	var beam := Scenery.box(self, Vector3(0.16, 0.14, 2.10), Vector3(at.x, ground + 2.94, at.z), wood)
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam.add_to_group("market_read")
+	var top := Vector3(at.x, ground + 2.90, at.z)
+	_bell = Node3D.new()
+	_bell.name = "MarketBell"
+	_bell.add_to_group("market_read")
+	_bell.position = top
+	add_child(_bell)
+	var cord := Scenery.column(_bell, 0.025, 0.24, Vector3(0.0, -0.12, 0.0), cream, 5)
+	cord.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var yoke := Scenery.box(_bell, Vector3(0.46, 0.07, 0.07), Vector3(0.0, -0.26, 0.0), brass)
+	yoke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var body := Scenery.column(_bell, 0.36, 0.54, Vector3(0.0, -0.58, 0.0), brass, 16)
+	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cap := Scenery.orb(_bell, 0.16, Vector3(0.0, -0.34, 0.0), brass)
+	cap.scale = Vector3(1.0, 0.58, 1.0)
+	cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var clapper := Scenery.orb(_bell, 0.09, Vector3(0.0, -0.86, 0.0), wood)
+	clapper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	print("READE228 bell=%s" % str(top.round()))
+
+
+func ring_bell() -> void:
+	_bell_swing = 1.0
+
+
+## The far bank, made the goal from the near bank: a pale stone way out of the
+## deck, a timber arch over the path through it, and a warm lantern hung under the
+## arch — the bright point the eye crosses to. Everything sits on the walked path
+## (path 4 runs (-15, 5) to (-20, 0)), and only the two posts collide, at 2.20 m
+## either side of the line, outside the 2.15 m path corridor.
+## Where the far-bank gate stands. One owner, so the probe that judges the far
+## bank and the world that builds it cannot drift apart.
+func arch_point() -> Vector3:
+	var along := Vector3(PondBridgeFrame.ALONG.x, 0.0, PondBridgeFrame.ALONG.y)
+	return PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4 + 3.0)
+
+
+func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Material) -> void:
+	var along := Vector3(PondBridgeFrame.ALONG.x, 0.0, PondBridgeFrame.ALONG.y)
+	var across := Vector3(along.z, 0.0, -along.x)
+	var far_end := PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4)
+	for i in 5:
+		var at := far_end - along * (0.80 + 0.74 * float(i))
+		var slab := Scenery.column(self, 0.48, 0.03, Vector3(at.x, height_at(at.x, at.z) + 0.02, at.z), stone, 10)
+		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		slab.rotation.y = 0.3 * float(i)
+	# As close to the deck as the ramp allows (the ramp ends 6.45 m out), because
+	# at 18 m a gate has to be big to be a gate.
+	var arch := far_end - along * 2.6
+	var ground := height_at(arch.x, arch.z)
+	var yaw := atan2(-across.z, across.x)
+	for side in [-1.0, 1.0]:
+		var foot: Vector3 = arch + across * (2.45 * side)
+		foot.y = height_at(foot.x, foot.z)
+		# Pale stone, not timber: dark posts vanished into the dark hedge behind
+		# them, and a gate the far bank does not show is not a gate.
+		var post := Scenery.column(self, 0.22, 3.70, foot + Vector3(0.0, 1.85, 0.0), stone, 9)
+		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		post.add_to_group("bridge_arch")
+		var base := Scenery.column(self, 0.36, 0.30, foot + Vector3(0.0, 0.15, 0.0), stone, 9)
+		base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		base.add_to_group("bridge_arch")
+		# A warm lamp on each post's head: two points of light make a gateway
+		# where one makes a lamp.
+		var head := Scenery.orb(self, 0.27, foot + Vector3(0.0, 3.70, 0.0), warm)
+		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		head.add_to_group("bridge_arch")
+
+	var beam_at := Vector3(arch.x, ground + 3.62, arch.z)
+	var beam := Scenery.box(self, Vector3(5.90, 0.30, 0.30), beam_at, stone)
+	beam.transform = Transform3D(Basis(Vector3.UP, yaw), beam_at)
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam.add_to_group("bridge_arch")
+	# A cloth banner on the lintel, in the market's ochre: the colour is what
+	# carries 20 m across the water when a shape alone does not.
+	var banner := Scenery.box(self, Vector3(3.40, 0.80, 0.06), Vector3(arch.x, ground + 3.05, arch.z), wood)
+	banner.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(arch.x, ground + 3.05, arch.z))
+	banner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	banner.add_to_group("bridge_arch")
+	# The lantern under the arch. Its own pivot so it can drift without the rope
+	# leaving the beam.
+	_bridge_lantern = Node3D.new()
+	_bridge_lantern.name = "BridgeArchLantern"
+	_bridge_lantern.position = Vector3(arch.x, ground + 3.45, arch.z)
+	add_child(_bridge_lantern)
+	var cord := Scenery.column(_bridge_lantern, 0.022, 0.30, Vector3(0.0, -0.15, 0.0), cream, 5)
+	cord.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cap := Scenery.orb(_bridge_lantern, 0.15, Vector3(0.0, -0.32, 0.0), warm)
+	cap.scale = Vector3(1.0, 0.6, 1.0)
+	cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var globe := Scenery.orb(_bridge_lantern, 0.36, Vector3(0.0, -0.62, 0.0), warm)
+	globe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	globe.add_to_group("bridge_arch")
+	# One warm light, so the ground under the arch is the bright end of the
+	# crossing. 191 measured a second omni on this bank at about a millisecond and
+	# removed it; this one is the piece's own cost and is measured at the stands.
+	var lamp := OmniLight3D.new()
+	lamp.name = "BridgeArchLight"
+	lamp.light_color = Color("#ffcf8a")
+	lamp.light_energy = 1.45
+	lamp.omni_range = 8.0
+	lamp.shadow_enabled = false
+	lamp.position = Vector3(arch.x, ground + 2.55, arch.z)
+	add_child(lamp)
+	lamp.add_to_group("bridge_arch")
+	# Warm ground under the gate. Emissive, not a second light: the far bank has to
+	# show as a lit place from 20 m across the water, and a flat patch of warm
+	# ground does that at no lighting cost.
+	var pool := Scenery.column(self, 2.70, 0.02, Vector3(arch.x, ground + 0.05, arch.z), warm, 14)
+	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pool.add_to_group("bridge_arch")
+	# The post's head on the far bank is the other warm point in that direction.
+	var head := Vector3(BRIDGE_LAMP.x, height_at(BRIDGE_LAMP.x, BRIDGE_LAMP.z) + 3.12, BRIDGE_LAMP.z)
+	var crown := Scenery.ring(self, 0.52, 0.04, head + Vector3(0.0, -0.02, 0.0), warm)
+	crown.rotation.x = PI * 0.5
+	crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	print("READE228 arch=%s far_end=%s ground=%.2f lantern=%s" % [
+		str(arch.round()), str(far_end.round()), ground, str(Vector3(arch.x, ground + 2.22, arch.z).round()),
+	])
+
+
 func _process(delta: float) -> void:
 	_pennant_swing += delta
+	# 228: the bell swings down from its ring instead of stopping dead, and the
+	# lantern over the bridge's far end drifts in the same air as the pennants.
+	_bell_swing = maxf(0.0, _bell_swing - delta * 0.42)
+	if is_instance_valid(_bell):
+		_bell.rotation.z = sin(_bell_swing * 11.0) * 0.34 * _bell_swing
+	_bridge_swing += delta
+	if is_instance_valid(_bridge_lantern):
+		_bridge_lantern.rotation.x = sin(_bridge_swing * 1.05) * 0.055
+		_bridge_lantern.rotation.z = sin(_bridge_swing * 0.77 + 1.1) * 0.035
 	if is_instance_valid(_pennants) and not _pennant_bases.is_empty():
 		# The same slow air the lantern halos drift in: a small per-flag lag so the
 		# line ripples instead of turning as one board.
@@ -891,8 +1207,8 @@ func _build_village_stalls() -> void:
 			var lamp := OmniLight3D.new()
 			lamp.name = "StallLamp"
 			lamp.light_color = Color("#ffcf8a")
-			lamp.light_energy = 0.7
-			lamp.omni_range = 4.6
+			lamp.light_energy = 1.0
+			lamp.omni_range = 5.0
 			lamp.position = Vector3(0.0, 2.70 * float(spec["scale"]), 0.0)
 			stall.add_child(lamp)
 	for spec: Dictionary in VillageStalls.PROPS:
