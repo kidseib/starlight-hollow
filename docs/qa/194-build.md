@@ -24,7 +24,7 @@ stills/170-01-north-pad.png … stills/170-09-bridge-lantern-lit.png   (nine)
 
 | Run | Command tail | Result |
 |---|---|---|
-| Headless | `--headless --qa-build-170` | exit **0**, `ok=true checks=37 failures=0`, `falls_build_ms=1057` |
+| Headless | `--headless --qa-build-170` | exit **0**, `ok=true checks=37 failures=0`, `falls_build_ms=775` (the headless figure; the window run logs 866) |
 | Windowed 1920x1050 | `--audio-driver Dummy --qa-no-focus-pause --qa-build-170 --resolution 1920x1050` | exit **0**, `ok=true checks=38 failures=0`, nine stills, each **1920x1050** |
 
 The windowed run has one more check than the headless run because the still

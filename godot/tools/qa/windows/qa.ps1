@@ -95,6 +95,11 @@ try {
 
     $fail = 0
     $summary = @()
+    # Every run writes its own proof beside its logs, so a later reader never
+    # has to trust a summary line that only ever went to a terminal.
+    $ran = 0
+    $passLines = 0
+    $failLines = 0
     foreach ($entry in $entries) {
         if ($Fast -and $entry.Slow) { continue }
         $log = Join-Path $outPath "$($entry.Name).log"
@@ -126,6 +131,9 @@ try {
             try { Remove-Item $errLog -ErrorAction Stop } catch { }
         }
         $code = $process.ExitCode
+        $ran++
+        $passLines += @(Select-String -Path $log -Pattern '^PASS' -List:$false).Count
+        $failLines += @(Select-String -Path $log -Pattern '^FAIL' -List:$false).Count
         $match = Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1
         $failures = if ($match) { [int]$match.Matches[0].Groups[1].Value } else { $null }
         if ($code -ne 0 -or ($null -ne $failures -and $failures -ne 0)) {
@@ -136,9 +144,31 @@ try {
             $summary += "ok   $($entry.Name)$(if ($null -ne $failures) { " ($failures failures)" })"
         }
     }
+    # suite-summary.txt: the exit code, the entry count, the PASS and FAIL line
+    # counts and the commit the suite ran on, saved in this run's own folder.
+    $commit = "unknown"
+    $tree = "unknown"
+    try {
+        $commit = (& git -C $root rev-parse HEAD 2>$null | Out-String).Trim()
+        $tree = if (& git -C $root status --porcelain 2>$null) { "dirty" } else { "clean" }
+    } catch { }
+    $verdict = if ($fail -ne 0) { "SUITE FAILED: $fail script(s)" } else { "SUITE PASSED" }
+    $status = if ($fail -ne 0) { 1 } else { 0 }
+    @(
+        "suite run $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')) UTC",
+        "commit=$commit",
+        "tree=$tree",
+        "entries=$ran",
+        "pass-lines=$passLines",
+        "fail-lines=$failLines",
+        "exit=$status",
+        "verdict=$verdict"
+    ) | Set-Content -Path (Join-Path $outPath "suite-summary.txt")
+
     $summary | ForEach-Object { Write-Output $_ }
-    if ($fail -ne 0) { Write-Output "SUITE FAILED: $fail script(s)"; exit 1 }
-    Write-Output "SUITE PASSED"
+    Write-Output $verdict
+    Write-Output "summary $outPath/suite-summary.txt"
+    if ($status -ne 0) { exit 1 }
 
     if ($Campaign) {
         # A green headless suite is not campaign evidence. This explicit gate

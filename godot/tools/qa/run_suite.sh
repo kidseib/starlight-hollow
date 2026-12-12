@@ -89,6 +89,11 @@ fi
 
 fail=0
 summary=()
+# Every run writes its own proof beside its logs, so a later reader never has to
+trust a summary line that only ever went to a terminal.
+ran=0
+pass_lines=0
+fail_lines=0
 for entry in "${TESTS[@]}"; do
   name="${entry%%|*}"
   rest="${entry#*|}"
@@ -115,6 +120,9 @@ for entry in "${TESTS[@]}"; do
       --script "res://$script" >"$out" 2>&1
   fi
   code=$?
+  ran=$((ran + 1))
+  pass_lines=$((pass_lines + $(grep -c '^PASS' "$out" || true)))
+  fail_lines=$((fail_lines + $(grep -c '^FAIL' "$out" || true)))
   failures="$(grep -oE '[0-9]+ failure\(s\)' "$out" | tail -1 | grep -oE '^[0-9]+' || true)"
   if [ "$code" -ne 0 ] || { [ -n "$failures" ] && [ "$failures" -ne 0 ]; }; then
     fail=$((fail + 1))
@@ -124,9 +132,33 @@ for entry in "${TESTS[@]}"; do
   fi
 done
 
-printf '%s\n' "${summary[@]}"
+verdict="SUITE PASSED"
+status=0
 if [ "$fail" -ne 0 ]; then
-  echo "SUITE FAILED: $fail script(s)"
-  exit 1
+  verdict="SUITE FAILED: $fail script(s)"
+  status=1
 fi
-echo "SUITE PASSED"
+
+# suite-summary.txt: the exit code, the entry count, the PASS and FAIL line
+# counts and the commit the suite ran on, saved in this run's own folder.
+commit="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
+if [ -n "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ]; then
+  tree=dirty
+else
+  tree=clean
+fi
+{
+  echo "suite run $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+  echo "commit=$commit"
+  echo "tree=$tree"
+  echo "entries=$ran"
+  echo "pass-lines=$pass_lines"
+  echo "fail-lines=$fail_lines"
+  echo "exit=$status"
+  echo "verdict=$verdict"
+} >"$LOG_DIR/suite-summary.txt"
+
+printf '%s\n' "${summary[@]}"
+echo "$verdict"
+echo "summary $LOG_DIR/suite-summary.txt"
+exit "$status"
