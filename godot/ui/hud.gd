@@ -658,6 +658,10 @@ func _open_gate() -> void:
 		gate_entry.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		gate_entry.placeholder_text = "Type the answer"
 		gate_entry.add_theme_font_size_override("font_size", 24)
+		# 197: a LineEdit keeps the d-pad for its own caret, so a grown-up holding
+		# only a pad could never leave it and reach the keypad. The keypad is the
+		# pad's way to type, so it takes the focus and the entry never holds it.
+		gate_entry.focus_mode = Control.FOCUS_NONE
 		gate_entry.text_submitted.connect(func(_text: String) -> void: _check_gate())
 		list.add_child(gate_entry)
 		var keypad := GridContainer.new()
@@ -678,7 +682,7 @@ func _open_gate() -> void:
 		_button(actions, "Cancel", func() -> void: _close_modal(gate))
 	_new_gate()
 	_open_modal(gate)
-	gate_entry.grab_focus()
+	_focus_first(gate)
 
 
 func _new_gate() -> void:
@@ -718,7 +722,7 @@ func _new_gate() -> void:
 	gate_expression.text = expression + " = ?"
 	gate_error.text = ""
 	gate_entry.text = ""
-	gate_entry.grab_focus()
+	_focus_first(gate)
 
 
 func _gate_key(value: String) -> void:
@@ -729,7 +733,7 @@ func _gate_key(value: String) -> void:
 	else:
 		gate_entry.text += value
 	gate_entry.caret_column = gate_entry.text.length()
-	gate_entry.grab_focus()
+	# 197: the keypad keeps the focus — the entry never takes it (see _open_gate).
 
 
 func _check_gate() -> void:
@@ -744,7 +748,7 @@ func _check_gate() -> void:
 	else:
 		gate_error.text = "Not quite. Try again, or choose a new problem."
 		gate_entry.text = ""
-		gate_entry.grab_focus()
+		_focus_first(gate)
 
 
 func _show_comfort() -> void:
@@ -924,6 +928,26 @@ func _save_settings() -> void:
 	settings.save(settings_path)
 
 
+## The four values the grown-up corner offers. The ids are the save's own
+## `difficulty` strings, so nothing about the value or its behaviour changes.
+const DIFFICULTY_MODES := ["auto", "gentle", "normal", "stretch"]
+var difficulty_buttons := {}
+
+
+func _choose_difficulty(mode: String) -> void:
+	save.difficulty = mode
+	save.write()
+	_refresh_difficulty_rows()
+
+
+func _refresh_difficulty_rows() -> void:
+	for mode: String in difficulty_buttons:
+		var row: Button = difficulty_buttons[mode]
+		if is_instance_valid(row):
+			var chosen: bool = save.difficulty == mode
+			row.text = ("✓  " if chosen else "     ") + mode.capitalize()
+
+
 func _show_settings() -> void:
 	if not is_instance_valid(options):
 		options = _modal()
@@ -932,19 +956,21 @@ func _show_settings() -> void:
 		options.add_child(list)
 		list.add_child(_label("Grown-up corner", 27, Color("#fff2d2")))
 		list.add_child(_label("Learning report and puzzle help", 17, Color("#f5d59f")))
-		var difficulty_row := HBoxContainer.new()
-		list.add_child(difficulty_row)
-		difficulty_row.add_child(_label("Puzzle help", 17, Color.WHITE))
-		var levels := OptionButton.new()
-		difficulty_row.add_child(levels)
-		var modes := ["auto", "gentle", "normal", "stretch"]
-		for mode in modes:
-			levels.add_item(mode.capitalize())
-		levels.selected = modes.find(save.difficulty)
-		levels.item_selected.connect(func(index: int) -> void:
-			save.difficulty = modes[index]
-			save.write()
-		)
+		list.add_child(_label("Puzzle help", 17, Color.WHITE))
+		# 197: an OptionButton opens a mouse popup that a pad cannot reach — the
+		# HUD's own A handler refuses it, and a controller cannot step a popup. The
+		# four values are rows now: the d-pad walks them, A chooses, a thumb taps,
+		# and all four are readable at once.
+		var choices := VBoxContainer.new()
+		choices.add_theme_constant_override("separation", 4)
+		list.add_child(choices)
+		for mode: String in DIFFICULTY_MODES:
+			var picked: String = mode
+			var row := _button(choices, "", func() -> void: _choose_difficulty(picked))
+			row.custom_minimum_size.y = 34
+			row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			difficulty_buttons[mode] = row
+		_refresh_difficulty_rows()
 		report = _label("", 16, Color("#f5d59f"))
 		list.add_child(report)
 		_button(list, "Import beta progress", func() -> void:
