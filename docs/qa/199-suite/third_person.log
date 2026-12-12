@@ -1,0 +1,123 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3833
+PASS: Play button leaves the title screen
+PASS: third person is the default view
+PASS: the body shows in third person
+PASS: the blaster view model is hidden in third person
+PASS: the body idles at spawn (idle)
+PASS: the camera starts outside geometry
+PASS: the camera sits about 4.45 m from the head (4.47 m)
+PASS: the camera is offset to the side (0.85 m)
+PASS: the camera is 4 m behind (4.00 m)
+PASS: the camera is 1.8 m above the head (3.25 m)
+BODY idle anim=idle_hold playing=true speed=1.00 arm=(-0.427194, 0.481802, -0.400246, 0.652055)
+PASS: running plays the run clip (run)
+PASS: the run clip loops instead of stopping (playing true)
+PASS: the skeleton follows the run clip ((-0.37627, 0.530549, -0.319751, 0.688983))
+PASS: the run plays at full speed (1.00)
+PASS: the camera stayed out of geometry while running (0 hits)
+PASS: the jump plays jump_up (jump_up)
+RETUNE jump apex=2.88 air=1.40s camera=4.47..4.48 body=(576.0, 650.0)
+PASS: the descent plays fall
+LAND clip=land floor=true vy=0.00 timer=0.30 y=-0.84
+PASS: the landing plays land (land)
+PASS: the held jump glides and plays glide (glide)
+RETUNE glide rate=1.13 m/s camera=4.47 body=(576.0, 650.0)
+PASS: the glide descends at 1.13 m/s
+PASS: the camera stayed out of geometry while gliding (0 hits)
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: the Falls carries its ledge shelf
+RETUNE ledge base=0.38 lip_above_base=2.81
+LEDGE start=(0.0, 0.0, 32.0)
+TURN_INJECTION current=0.000 want=-1.619 mouse=0
+TURN_INJECTION current=-2.098 want=-1.619 mouse=0
+TURN_INJECTION current=1.534 want=-1.619 mouse=0
+LEDGE walk1=true at=(3.0, 0.0, 32.0)
+ROUTE_RUN reset
+NOTE: walk_to (4.2, 0.0, 28.6) stopped 6.1 m short after 15 dodge(s)
+WALK_DIAG target=(4.2, 0.0, 28.6) pos=(3.463765, 0.761723, 22.54488) flat=6.10 active=true mouse=0 modal=false book=false travel=false voice=false queue=0 yaw=-2.484 want_yaw=-3.021 vel=7.43 frames=2482 wall_ms=31506 panels=[]
+LEDGE walk2=false at=(3.0, 1.0, 23.0)
+WALK3 i=0 at=(4.0, 2.0, 23.0) yaw=-2.80 vel=6.05
+LEDGE walk3 at=(4.0, 3.0, 25.0)
+LEDGE face frames=2 error=0.019 yaw=0.20 at=(4.0, 3.0, 25.0)
+PASS: the child faces the lip before the press (0.02 rad)
+RETUNE ledge lip=3.19 above_stand=-0.02 at=(4.0, 3.0, 25.0)
+LEDGE at=(4.0, 3.0, 25.0) reach=false grab=0 yaw=0.20
+ROUTE_RUN reset
+PASS: the camera stayed out of geometry at the ledge (0 hits)
+PASS: the ledge carries a zap target within reach
+ASSIST clean=(8.0, 9.0, 3.0) eye=(0.0, 2.0, 6.0) aim_hit=AssistProbe:<StaticBody3D#1202372756076> target=AssistProbe:<StaticBody3D#1202372756076>
+PASS: third person helps a near miss (1.12 m band)
+PASS: first person helps a near miss (1.12 m band)
+ASSIST band third=1.12 first=1.12
+PASS: both views help to the same offset (1.12 vs 1.12 m)
+BLOCKED distance=0.00 blocked=true held=true
+PASS: a fully blocked camera sits on the head (0.00 m, blocked true)
+PASS: the blocked camera holds its last good rotation
+PASS: the blocked camera keeps a sane basis
+PASS: the body hides while the camera is fully blocked
+PASS: V switches to first person
+PASS: first person hides the body and shows the blaster
+PASS: V returns to third person
+PASS: the body shows again when the camera has room
+PASS: the toggle returns to where it started
+PASS: the view toggles mid-jump
+PASS: and back mid-jump, with the jump still running
+QA_TURN_INJECTIONS=1087 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_third_person: 45 check(s), 6 failure(s), 57 s
+ERROR: FAIL: the lip is -0.02 m above the grab stand
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:181)
+ERROR: FAIL: the lip catch plays grab
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:203)
+ERROR: FAIL: the pull plays pull_up
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:204)
+ERROR: FAIL: the lip catch rumbles (14 -> 14)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:205)
+ERROR: FAIL: the child ends on top (2.43 vs 3.19)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:206)
+ERROR: FAIL: the third-person aim finds the ledge stone (<null>)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:221)
+       [2] _frames (res://tools/qa/qa_base.gd:159)
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

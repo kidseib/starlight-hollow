@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3957
+PASS: Play button leaves the title screen
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: the Falls carries one wind column
+PASS: the column has one high place to reach
+WIND column at=(11.0, 0.242756, 24.0) base=0.24 cap=6.99 r=1.55 lift=1.80 accel=5.40 perch_top=6.62 perch_above_ground=6.38
+PASS: the perch is higher than any jump or glide reaches today (6.38 m over a 2.88 m jump)
+PASS: the perch has no grab lip, so the wind is the only way up
+PASS: third: the glide is caught by the column
+WIND third entered=true catches=1 peak=6.73 cap=6.99 rate=1.80 ramp=0.98 max_vy=1.80 over_cap_frames=0
+PASS: third: one glide entry counts once (1)
+PASS: third: the column carries her at least 4 m up her own glide could not (6.49)
+PASS: third: the lift stops at its cap and never throws her above it (0 frames above)
+TURN_INJECTION current=0.000 want=-1.571 mouse=0
+TURN_INJECTION current=-1.100 want=-1.571 mouse=0
+TURN_INJECTION current=1.712 want=-1.571 mouse=0
+WIND third exit released=true releases=2 vy=-0.83 end_y=0.38 perch_top=6.62 on_perch=false
+PASS: third: leaving the column lets go in the same frame
+PASS: third: the exit has no downward burst (-0.83 m/s)
+PASS: the wind has its own sound
+PASS: a glide in the column climbs at 1.0-2.2 m/s (1.80 m/s)
+PASS: first: the glide is caught by the column
+ROUTE_RUN reset
+WIND first entered=true catches=1 peak=6.73 cap=6.99 rate=1.80 ramp=0.97 max_vy=1.80 over_cap_frames=0
+PASS: first: one glide entry counts once (1)
+PASS: first: the column carries her at least 4 m up her own glide could not (6.48)
+PASS: first: the lift stops at its cap and never throws her above it (0 frames above)
+WIND first exit released=true releases=1 vy=-0.83 end_y=6.59 perch_top=6.62 on_perch=true
+PASS: first: leaving the column lets go in the same frame
+PASS: first: the release counts once (1)
+PASS: first: the exit has no downward burst (-0.83 m/s)
+PASS: first: the ride ends on the perch she could not reach before (6.59 vs 6.62)
+PASS: first person climbs at the same rate (1.80 m/s)
+QA_TURN_INJECTIONS=32 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_wind_lift: 25 check(s), 3 failure(s), 17 s
+ERROR: FAIL: third: the release counts once (2)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _ride (res://tools/qa/qa_wind_lift.gd:146)
+ERROR: FAIL: third: the ride ends on the perch she could not reach before (0.38 vs 6.62)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _ride (res://tools/qa/qa_wind_lift.gd:148)
+ERROR: FAIL: the wind sound played when the column caught the glide
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:353)
+       [1] _scenario (res://tools/qa/qa_wind_lift.gd:40)
+       [2] _ride (res://tools/qa/qa_wind_lift.gd:149)
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

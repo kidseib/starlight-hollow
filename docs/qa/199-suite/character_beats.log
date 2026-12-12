@@ -1,0 +1,121 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=1 veil=-1 started=3992
+PERF opening_found total=0.2 tree=0.0 nav=0.0 line=0.0 status=0.2
+PERF opening_found total=0.3 tree=0.1 nav=0.0 line=0.0 status=0.2
+PERF opening_found total=0.4 tree=0.0 nav=0.0 line=0.0 status=0.3
+PERF opening_complete total=1.6 tree=0.0 cheer=0.3 line=0.6 visibility=0.7 bloom=0.0
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=519 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+GROVE_ANSWER spot=(0.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_EDGES instances=18 spawn=(0.0, -0.100153, 32.0) ahead=(-0.287348, 0.0, -0.957826) first=(-3.696327, -0.020292, 31.85606)
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+StageDressing: Puzzle0Closed replaced 8 plate(s)
+StageDressing: Puzzle0Open replaced 6 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StageDressing: peaks-puzzles replaced 34 plate(s)
+PEAKS_DRESS clumps=481 snow=15 shards=51 boulders=15 kerb=29 blooms=38 posts=5
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000450 ambient=0.500
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@10814 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@10823 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10831 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@10842 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+GROVE_ANSWER spot=(0.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_EDGES instances=18 spawn=(0.0, -0.100153, 32.0) ahead=(-0.287348, 0.0, -0.957826) first=(-3.696327, -0.020292, 31.85606)
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+Character beats smoke: 4 failure(s), mouse look moves=284 fallbacks=0
+FAIL: Snow Puff pays its page
+FAIL: Snow Puff pays no second page
+FAIL: The test flight pays its page
+FAIL: The test flight pays no second page
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

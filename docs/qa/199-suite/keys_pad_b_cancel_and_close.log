@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3986
+PASS: Play button leaves the title screen
+PASS: Start opens the pause card with the pad
+PASS: the d-pad reaches Comfort settings
+PASS: A opens the comfort screen
+PASS: the comfort screen lists Change keyboard keys
+PASS: the d-pad reaches Change keyboard keys
+PASS: A opens the key screen
+PASS: the key screen lists the walk-forward row
+PASS: the settings file holds the walk-forward key (87)
+KEYS199 before code=87 text=W file=87 events=[87]
+PASS: the d-pad reaches the walk-forward row
+PASS: A puts the row in a waiting state (capture forward)
+PASS: the row asks for a key (Press a key…)
+PASS: B stops the waiting row (capture empty)
+PASS: the cancel leaves the key screen open
+PASS: the row shows the old key again (W)
+PASS: B did not become a key binding (code 87)
+PASS: the walk-forward binding is unchanged
+PASS: the settings file is unchanged (file 87)
+PASS: B closes the key screen
+PASS: the comfort screen is back
+PASS: the focus is back on Change keyboard keys (Change keyboard keys)
+PASS: B closes the comfort screen
+PASS: the pause card is in front of the player
+KEYS199 done key_window=false comfort=false
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_199_keys: 23 check(s), 0 failure(s), 4 s
