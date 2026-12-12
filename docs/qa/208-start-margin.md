@@ -196,10 +196,26 @@ and are kept for the record, not as the proof.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `build/qa/208-suite` | `789a435` | `dirty` — this report was untracked | 68 | 3,094 | 0 | SUITE PASSED, exit 0 |
 | 2 | `build/qa/208-suite2` | `0b1500a` | `dirty` — this report was edited while the run was going | 68 | 3,094 | 0 | SUITE PASSED, exit 0 |
-| 3 | `build/qa/208-suite3` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
+| 3 | `build/qa/208-suite3` | `826fe8a` | **`clean`** | 68 | 3,094 | 0 | SUITE PASSED, exit 0 |
 
 **The proof kept is run 3**, which ran with the tree committed and untouched from
-start to end.
+end to end. Its `suite-summary.txt`:
+
+```
+suite run 2026-12-12 08:36:12 UTC
+commit=826fe8a744071b85e43d4d367882126488a959b8
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Runs 1 and 2 were red-flagged on the tree line for one reason only: this report
+was the single dirty file, untracked in run 1 and mid-edit in run 2. The code was
+committed in all three runs, and the entry count, `PASS:` lines and verdict are
+identical in all three.
 
 ## 9. What is still not proven
 
