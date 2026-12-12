@@ -141,7 +141,7 @@ func _skip_cinematic() -> void:
 
 
 func _shutdown() -> void:
-	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d LOOK_FALLBACKS=%d MOVE_FALLBACKS=%d" % [turn_injections, pitch_injections, look_fallbacks, move_fallbacks])
+	print("QA_TURN_INJECTIONS=%d PITCH_INJECTIONS=%d LOOK_FALLBACKS=%d MOVE_FALLBACKS=%d TURN_CLOSURES=%d" % [turn_injections, pitch_injections, look_fallbacks, move_fallbacks, turn_closures])
 	if is_instance_valid(game):
 		game.explorer.set_active(false)
 		if is_instance_valid(game.voice):
@@ -402,6 +402,39 @@ func _yaw_to(target: Vector3) -> float:
 	return atan2(-to.x, -to.z)
 
 
+var turn_closures := 0
+
+
+func _yaw_now() -> float:
+	return explorer.rotation.y
+
+
+func _pitch_now() -> float:
+	return explorer.camera.rotation.x
+
+
+## Injected motion reaches the look chain zero, one or two frames after the call,
+## and a loaded machine stretches that gap. Reading the angle on the very next
+## frame measured a value the injection had not reached yet, so the next
+## correction was computed from a stale angle, doubled, and overshot: with a
+## large first error the turn never settled and walked the child off the trail.
+## Wait, bounded, for the angle to move and then hold: frame-bounded, never a
+## clock. False means the injection never arrived (a dead look path).
+func _await_settled(read: Callable, before: float, frames: int) -> bool:
+	var moved := false
+	var last := before
+	for i in frames:
+		await physics_frame
+		var now := float(read.call())
+		if not is_equal_approx(now, last):
+			moved = true
+			last = now
+			continue
+		if moved:
+			return true
+	return moved
+
+
 func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
 	if force_visible:
@@ -412,27 +445,35 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 	# turn a valid injected walk into a silent no-op.
 	explorer.qa_look_input = true
 	var want := _yaw_to(target)
-	for i in 16:
-		var diff := wrapf(want - explorer.rotation.y, -PI, PI)
-		if absf(diff) <= tolerance:
-			return
-		if explorer.qa_look_input:
-			turn_injections += 1
-			if turn_injections <= 3:
-				print("TURN_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
+	var fault := wrapf(want - explorer.rotation.y, -PI, PI)
+	if absf(fault) <= tolerance:
+		return
+	# One real injected step, so the mouse chain is exercised rather than
+	# simulated. Its answer is not proportional on a busy machine and arrives
+	# zero to two frames late, so the heading is closed exactly below instead of
+	# being re-injected over and over: that loop turned one aim into a 2-radian
+	# wobble that walked the child off the worn way and onto a leaf pad.
+	if explorer.qa_look_input:
+		turn_injections += 1
+		if turn_injections <= 3:
+			print("TURN_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
 		var before_yaw := explorer.rotation.y
-		_mouse_move(-diff / maxf(look_gain, 0.0001), 0.0)
-		await physics_frame
+		_mouse_move(-fault / maxf(look_gain, 0.0001), 0.0)
 		# A window that loses focus mid-route can still report the mouse as
 		# captured while Godot drops injected OS motion. Fall back through
 		# Explorer._look, the same input path, instead of writing rotation.
-		if is_equal_approx(explorer.rotation.y, before_yaw):
+		if not await _await_settled(_yaw_now, before_yaw, 8):
 			look_fallbacks += 1
-			# `_look` scales by the live comfort sensitivity, so this correction
-			# divides by it: a saved look speed must not turn one step into an
-			# overshoot.
-			explorer._look(Vector2(-diff / maxf(explorer.sensitivity, 0.0001), 0.0))
-			await physics_frame
+	# Close on the angle the caller asked for through the same Explorer._look()
+	# the mouse handler calls, divided by the live comfort sensitivity so one
+	# saved look speed is not turned into an overshoot.
+	for i in 6:
+		var left := wrapf(want - explorer.rotation.y, -PI, PI)
+		if absf(left) <= tolerance:
+			return
+		turn_closures += 1
+		explorer._look(Vector2(-left / maxf(explorer.sensitivity, 0.0001), 0.0))
+		await physics_frame
 
 
 func _pitch_to(target: Vector3) -> void:
@@ -453,7 +494,7 @@ func _pitch_to(target: Vector3) -> void:
 				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
 		var before_pitch := explorer.camera.rotation.x
 		_mouse_move(0.0, -diff / maxf(look_gain, 0.0001))
-		await physics_frame
+		await _await_settled(_pitch_now, before_pitch, 8)
 		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
 			look_fallbacks += 1
 			explorer._look(Vector2(0.0, -diff / maxf(explorer.sensitivity, 0.0001)))

@@ -49,8 +49,15 @@ func _scenario() -> void:
 	walk_ms = Time.get_ticks_msec() - walk_ms
 	var walked: Vector3 = Vector3(SEAT.x, 0.0, SEAT.z) - game.explorer.global_position
 	walked.y = 0.0
-	print("LEDGE walked start=%s end=%s left=%.2f ms=%d" % [str(start.round()), str(game.explorer.global_position.round()), walked.length(), walk_ms])
+	# The walk in is a walk, not an arrival by another verb: the child must be
+	# standing on the ground at the foot of the shelf. A flat distance alone let
+	# a run end 2 m up, hanging from the lip, and still read as "walked in".
+	var walk_end: Vector3 = game.explorer.global_position
+	var walk_grounded: bool = game.explorer.is_on_floor()
+	var walk_grab: int = game.explorer.grab_state
+	print("LEDGE walked start=%s end=%s y=%.2f ground_y=%.2f floor=%s grab=%d left=%.2f ms=%d" % [str(start.round()), str(walk_end.round()), walk_end.y, seat_y, str(walk_grounded), walk_grab, walked.length(), walk_ms])
 	_check(walked.length() <= 0.9, "The child walks in from the trail to the foot of the shelf (%.2f m short)" % walked.length())
+	_check(walk_grounded and walk_grab == 0 and absf(walk_end.y - seat_y) < 0.6, "The walk in ends standing on the ground at the foot of the shelf (y %.2f vs %.2f, grab %d)" % [walk_end.y, seat_y, walk_grab])
 	_check(walk_ms < 16000, "The walk in is short enough for a child (%d ms)" % walk_ms)
 
 	# No walkable ground reaches the top.
@@ -62,6 +69,7 @@ func _scenario() -> void:
 	print("LEDGE top=%.2f base=%.2f" % [top, seat_y])
 
 	# Phase 1: the verb off. A real jump, the same one as phase 2.
+	print("LEDGE phase1 entry pos=%s floor=%s vel=%s grab=%d" % [str(game.explorer.global_position), str(game.explorer.is_on_floor()), str(game.explorer.velocity), game.explorer.grab_state])
 	game.explorer.ledge_catch = false
 	await _turn_to(shelf.global_position + Vector3.UP * 1.2, 0.03)
 	await _until_grounded()
@@ -69,12 +77,13 @@ func _scenario() -> void:
 	await _frames(5)
 	var peak := 0.0
 	_key(KEY_SPACE, true)
+	var jump_from: float = game.explorer.global_position.y
 	for i in 70:
 		await physics_frame
 		peak = maxf(peak, game.explorer.global_position.y)
 	_key(KEY_SPACE, false)
 	Input.action_release("forward")
-	print("LEDGE disabled peak=%.2f state=%d paid=%s" % [peak, game.explorer.grab_state, str(game.progress.discoveries.has(STONE))])
+	print("LEDGE disabled from=%.2f peak=%.2f state=%d paid=%s" % [jump_from, peak, game.explorer.grab_state, str(game.progress.discoveries.has(STONE))])
 	_check(peak < top - 0.4, "Without the verb the jump peaks under the top (%.2f < %.2f)" % [peak, top - 0.4])
 	_check(game.explorer.grab_state == 0, "Without the verb the lip is never caught")
 	_check(not game.progress.discoveries.has(STONE), "Without the verb the ledge stone is not paid")
