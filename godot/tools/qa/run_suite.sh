@@ -75,6 +75,7 @@ TESTS=(
   "storage_recovery||tests/storage_recovery_smoke.gd"
   "parent_gate||tests/parent_gate_smoke.gd"
   "settings_pad_touch||tools/qa/qa_197_settings.gd"
+  "keys_pad_b_cancel_and_close||tools/qa/qa_199_keys.gd"
   "honey_personality||tests/honey_personality_smoke.gd"
   "mystery_trail||tests/mystery_trail_smoke.gd"
   "story_flags||tests/story_flags_smoke.gd"

@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+PERF warm audio=7
+PERF warm unhidden=8 of 905 radius=8
+PERF warm unhide=15
+PERF warm turn=1798
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=447
+PERF warm sprites=20
+PERF warm sprites=846
+PERF warm hud=152
+PERF warm previews=44
+PERF warmup total=3317
+PERF control total=7098 veil=3317 started=29333
+SETTINGS197_PRE active=true hud=true
+SETTINGS197_FRAMES sample=after4-screen frames=300 mean=14.18 worst=16.5 over22=0
+PASS: after4-screen holds 0 frames over 22.2 ms (0 over)
+SETTINGS197 tag=after4 difficulty=auto
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0
+QA qa_197_settings: 2 check(s), 0 failure(s), 38 s

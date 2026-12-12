@@ -83,6 +83,9 @@ var key_buttons: Dictionary = {}
 var default_keys: Dictionary = {}
 var _capture_action := ""
 var _capture_button: Button
+## The control that opened the key screen, so B puts the focus back on the row
+## the player left from instead of dropping it on the first control in the list.
+var _key_return: Control
 const KEY_ACTIONS := [
 	{"action": "forward", "label": "Walk forward"},
 	{"action": "back", "label": "Walk back"},
@@ -306,7 +309,18 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+## B and the back button close the screen the player is on. The key screen comes
+## first and owns its own exit: a row waiting for a key is cancelled by the same
+## press (the old key stays, nothing is bound), and the next press closes the
+## screen. A pad press is never stored as a key, because a capture only accepts
+## InputEventKey.
 func _close_top_modal() -> bool:
+	if is_instance_valid(key_window) and key_window.visible:
+		if not _capture_action.is_empty():
+			_cancel_key_capture()
+		else:
+			_close_keys()
+		return true
 	for panel in [comfort, options, gate, import_window]:
 		if is_instance_valid(panel) and panel.visible:
 			_close_modal(panel)
@@ -371,9 +385,11 @@ func show_menu(is_pause: bool) -> void:
 	intro_shade.show()
 	start_card.show()
 	parent_unlocked = false
-	for panel in [import_window, options, comfort, gate, codex, celebration_book]:
+	for panel in [import_window, options, comfort, gate, codex, celebration_book, key_window]:
 		if is_instance_valid(panel):
 			panel.hide()
+	# A capture that outlives its screen would swallow the next key press.
+	_cancel_key_capture()
 	import_button.hide()
 	grownups_button.visible = true
 	options_button.visible = true
@@ -390,6 +406,7 @@ func modal_open() -> bool:
 	return import_window.visible or (is_instance_valid(options) and options.visible) \
 		or (is_instance_valid(comfort) and comfort.visible) \
 		or (is_instance_valid(gate) and gate.visible) \
+		or (is_instance_valid(key_window) and key_window.visible) \
 		or (is_instance_valid(codex) and codex.visible) or celebration_book_open()
 
 
@@ -397,9 +414,10 @@ func hide_menu() -> void:
 	start_card.hide()
 	intro_shade.hide()
 	parent_unlocked = false
-	for panel in [import_window, options, comfort, gate, codex, celebration_book]:
+	for panel in [import_window, options, comfort, gate, codex, celebration_book, key_window]:
 		if is_instance_valid(panel):
 			panel.hide()
+	_cancel_key_capture()
 
 
 func say(line: String, duration: float) -> void:
@@ -802,6 +820,7 @@ func _cycle_caption_size() -> void:
 
 
 func _show_keys() -> void:
+	_key_return = get_viewport().gui_get_focus_owner()
 	if is_instance_valid(comfort):
 		comfort.hide()
 	if not is_instance_valid(key_window):
@@ -810,7 +829,7 @@ func _show_keys() -> void:
 		list.add_theme_constant_override("separation", 8)
 		key_window.add_child(list)
 		list.add_child(_label("Keyboard keys", 27, Color("#fff2d2")))
-		var note := _label("Choose a key, then press a new one. Escape cancels.", 16, Color("#f5d59f"))
+		var note := _label("Choose a key, then press a new one. Escape or B cancels, B again goes back.", 16, Color("#f5d59f"))
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(note)
 		var scroll := ScrollContainer.new()
@@ -849,6 +868,13 @@ func _close_keys() -> void:
 	_close_modal(key_window)
 	if is_instance_valid(comfort):
 		_open_modal(comfort)
+		# Back where the player left from: the row that opened this screen.
+		var back := _key_return
+		_key_return = null
+		if is_instance_valid(back) and back.is_visible_in_tree() and back.focus_mode != Control.FOCUS_NONE:
+			back.grab_focus()
+		else:
+			_focus_first(comfort)
 	else:
 		start_card.hide()
 
