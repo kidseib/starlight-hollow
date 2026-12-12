@@ -1774,6 +1774,36 @@ func _enter_island(id: String, previous: String) -> void:
 		sound.set_zone("wishing-lights" if id == "hollow" and progress.wishing_lights_complete() else island.id)
 	_update_tree()
 	_set_opening_visibility()
+	_qa_flatten_materials()
+
+
+## Piece 224, measurement only: draw every island surface with one shared, plain,
+## opaque material. It is allowed to look wrong — the question is whether the
+## first draw's compile share falls when the island asks for a single material.
+## `--qa-one-mat` or `STARLIGHT_QA_ONE_MAT=1`.
+var qa_one_material: StandardMaterial3D
+
+
+func _qa_flatten_materials() -> void:
+	if not is_instance_valid(island):
+		return
+	if not (OS.get_cmdline_args().has("--qa-one-mat") or OS.get_environment("STARLIGHT_QA_ONE_MAT") == "1"):
+		return
+	if qa_one_material == null:
+		qa_one_material = StandardMaterial3D.new()
+		qa_one_material.albedo_color = Color(0.72, 0.72, 0.72)
+		qa_one_material.roughness = 0.90
+		qa_one_material.metallic = 0.0
+	var mesh_count := 0
+	var multi_count := 0
+	for node in island.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).material_override = qa_one_material
+		mesh_count += 1
+	for node in island.find_children("*", "MultiMeshInstance3D", true, false):
+		(node as MultiMeshInstance3D).material_override = qa_one_material
+		multi_count += 1
+	print("ONE_MAT zone=%s meshes=%d multimeshes=%d material=%d" % [
+		island.id, mesh_count, multi_count, qa_one_material.get_instance_id()])
 
 
 func _mem_mb() -> float:

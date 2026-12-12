@@ -276,6 +276,25 @@ func _split_run() -> void:
 		int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)),
 		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
 		Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0])
+	# Piece 224: what the renderer is actually asked to build — distinct material
+	# objects, material variants, shader resources, and the engine's own counters.
+	var kinds := {}
+	_survey_materials(island, kinds)
+	print("SPLIT224 standard=%d shader_mat=%d other_mat=%d shader_resources=%d meshes=%d multimeshes=%d canvas_items=%d" % [
+		int(kinds.get("standard", 0)), int(kinds.get("shader", 0)), int(kinds.get("other", 0)),
+		int(kinds.get("shader_resources", 0)), int(kinds.get("meshes", 0)),
+		int(kinds.get("multimeshes", 0)), int(kinds.get("canvas", 0))])
+	print("SPLIT224 info buffers=%d video=%d texture=%d scene=%d" % [
+		int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED)),
+		int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)),
+		int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED)),
+		int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME))])
+	var keys := PackedStringArray()
+	for entry in ProjectSettings.get_property_list():
+		var name := str(entry.get("name", ""))
+		if name.begins_with("rendering/shader_compiler") or name.begins_with("rendering/limits") or name == "rendering/renderer/rendering_method":
+			keys.append("%s=%s" % [name, str(ProjectSettings.get_setting(name))])
+	print("SPLIT224 settings %s" % " ".join(keys))
 	var window := get_window()
 	var was := window.size
 	var cold := split_times[0] if not split_times.is_empty() else -1.0
@@ -313,6 +332,40 @@ func _split_run() -> void:
 	print("SPLIT222 zone=%s cold=%.1f warm_upload_raster=%.1f small_320x180=%.1f compile=%.1f raster_share=%.1f full2=%.1f full3=%.1f worst_cold=%.1f worst_warm=%.1f" % [
 		str(game.island.id), cold, warm, small, cold - warm, warm - small, full2, full3,
 		split_worst[0] if not split_worst.is_empty() else -1.0, warm_worst])
+
+
+## Piece 224: count material objects of each kind under the island.
+func _survey_materials(node: Node, into: Dictionary) -> void:
+	if node is MeshInstance3D:
+		into["meshes"] = int(into.get("meshes", 0)) + 1
+		var item := node as MeshInstance3D
+		var seen := {}
+		var surfaces := item.mesh.get_surface_count() if item.mesh != null else 0
+		for s in surfaces:
+			var material: Material = item.get_active_material(s)
+			if material == null:
+				continue
+			seen[material.get_instance_id()] = material
+		for key: int in seen:
+			var material: Material = seen[key]
+			var material_key := "mat:%d" % key
+			if into.has(material_key):
+				continue
+			into[material_key] = true
+			if material is ShaderMaterial:
+				into["shader"] = int(into.get("shader", 0)) + 1
+				var shader: Shader = (material as ShaderMaterial).shader
+				if shader != null:
+					into["shader:%d" % shader.get_instance_id()] = true
+					into["shader_resources"] = int(into.get("shader_resources", 0)) + 1
+			elif material is StandardMaterial3D:
+				into["standard"] = int(into.get("standard", 0)) + 1
+			else:
+				into["other"] = int(into.get("other", 0)) + 1
+	if node is MultiMeshInstance3D:
+		into["multimeshes"] = int(into.get("multimeshes", 0)) + 1
+	for child in node.get_children():
+		_survey_materials(child, into)
 
 
 func _count_draw(node: Node, into: Dictionary) -> void:
