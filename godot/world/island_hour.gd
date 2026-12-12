@@ -149,6 +149,11 @@ func apply_hour(key: String, announce := true) -> void:
 		sun.light_angular_distance = float(spec.get("sun_size", RenderStyle.SUN_ANGULAR))
 		# 189: the cool fill swings opposite whatever sun this hour puts up.
 		RenderStyle.apply_fill(sun.get_parent().get_node_or_null("SkyFill") as DirectionalLight3D, sun)
+	# 213: a zone may take its own shadow side back after the shared hour is in.
+	# The zone owns the numbers; this only hands it the hour's own ambient colour,
+	# before the cool fill mixed it, so the zone can come back toward it.
+	if host != null and host.has_method("apply_zone_light"):
+		host.apply_zone_light(environment, sun, ambient)
 	if is_instance_valid(star_material):
 		star_material.emission_energy_multiplier = 0.15 + star_strength * 2.1
 		star_material.albedo_color = Color("#fff3c4")

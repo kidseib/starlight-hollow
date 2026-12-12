@@ -102,6 +102,33 @@ const ZONE_LANTERNS := {
 		"leave": ["moss-leave-hollow", "Go home the long way. The wind will walk with you."],
 	},
 }
+## 213: the zone's own light. 189's island-wide cool fill lifted every shadow on
+## the island, and this is the one zone whose hour is dusk, so it lost the most:
+## 0.137 -> 0.126 on the look measure, and it read as one flat olive field. The
+## fill is right for the other four zones and is not touched. Here the zone takes
+## its own shadow side back: an ambient darker and warmer than the shared fill
+## gives it, and one warm key light low in the sky on the sun's own side, so the
+## lit faces are warm and the faces turned away go dark. `ambient_energy` is a
+## multiplier on the hour's own value, `ambient_warmth` is how far the colour
+## comes back from the cool fill, and the key never casts: the project keeps
+## directional shadow maps off.
+const ZONE_LIGHT := {
+	"words": {
+		"ambient_energy": 0.40,
+		"ambient_warmth": 0.85,
+		"key_energy": 0.0,
+		"key_color": 0xffb877,
+		"key_pitch": -24.0,
+		"key_swing": 55.0,
+		# Only the zone's own authored hour. A child can turn the hourglass, and
+		# dawn or noon should keep the shared light every other zone gets; this
+		# override exists to give dusk back the shadow side the fill took from it.
+		"hours": ["dusk"],
+	},
+}
+var zone_key: DirectionalLight3D = null
+var zone_light_off := false
+var zone_hour_ambient := Color.WHITE
 var zone_lantern: ZoneLantern
 var meadow_answer
 var friends: Array[Node3D] = []
@@ -942,6 +969,61 @@ func _solid(parent: Node3D, shape: Shape3D, at: Vector3) -> StaticBody3D:
 	body.add_child(collider)
 	parent.add_child(body)
 	return body
+
+
+## Called by `IslandHour.apply_hour` after the shared hour has been applied, so it
+## runs on every entry and on every hourglass turn. `hour_ambient` is the hour's
+## own ambient colour before the cool fill mixed it, which is what this zone
+## comes back toward.
+func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_ambient: Color) -> void:
+	var spec: Dictionary = ZONE_LIGHT.get(id, {})
+	if spec.is_empty() or environment == null:
+		return
+	var hours: Array = spec.get("hours", [])
+	if not hours.is_empty() and is_instance_valid(hour) and not hours.has(hour.hour_key):
+		if is_instance_valid(zone_key):
+			zone_key.visible = false
+		return
+	zone_hour_ambient = hour_ambient
+	if zone_light_off:
+		if is_instance_valid(zone_key):
+			zone_key.visible = false
+		return
+	environment.ambient_light_color = environment.ambient_light_color.lerp(hour_ambient, float(spec.ambient_warmth))
+	environment.ambient_light_energy *= float(spec.ambient_energy)
+	if float(spec.key_energy) <= 0.0:
+		if is_instance_valid(zone_key):
+			zone_key.visible = false
+		print("ZONE_LIGHT zone=%s ambient=%.3f warmth=%.2f key=0" % [
+			id, environment.ambient_light_energy, float(spec.ambient_warmth),
+		])
+		return
+	if not is_instance_valid(zone_key):
+		zone_key = DirectionalLight3D.new()
+		zone_key.name = "ZoneKey"
+		zone_key.light_specular = 0.0
+		zone_key.shadow_enabled = false
+		zone_key.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+		add_child(zone_key)
+	zone_key.light_color = AdventureContent.color(int(spec.key_color))
+	zone_key.light_energy = float(spec.key_energy)
+	var yaw := float(spec.key_swing)
+	if is_instance_valid(sun):
+		yaw += sun.rotation_degrees.y
+	zone_key.rotation_degrees = Vector3(float(spec.key_pitch), yaw, 0.0)
+	zone_key.visible = true
+	print("ZONE_LIGHT zone=%s ambient=%.3f warmth=%.2f key=%.2f pitch=%.0f yaw=%.0f" % [
+		id, environment.ambient_light_energy, float(spec.ambient_warmth), zone_key.light_energy,
+		zone_key.rotation_degrees.x, zone_key.rotation_degrees.y,
+	])
+
+
+## The cost probe's control: the same hour with the zone's own light off. It
+## re-applies the shared hour, which is what the other four zones get.
+func set_zone_light(on: bool) -> void:
+	zone_light_off = not on
+	if is_instance_valid(hour):
+		hour.apply_hour(hour.hour_key, false)
 
 
 func _add_landmark() -> void:
@@ -2480,8 +2562,8 @@ func _add_words_trails() -> void:
 		PaperLantern.cage(holder, 0.42, 0.92, Vector3(0, 2.02, 0), brass, 0.033, 0.15)
 		var glow := OmniLight3D.new()
 		glow.light_color = Color("#ffd489")
-		glow.light_energy = 0.95
-		glow.omni_range = 5.5
+		glow.light_energy = 1.9
+		glow.omni_range = 8.5
 		glow.shadow_enabled = false
 		glow.position = Vector3(0, 2.02, 0)
 		holder.add_child(glow)
@@ -2578,8 +2660,8 @@ func _add_words_frame() -> void:
 	PaperLantern.cage(gate, 0.40, 0.78, Vector3(0.0, 2.32, 0.0), brass, 0.030, 0.13)
 	var gate_light := OmniLight3D.new()
 	gate_light.light_color = Color("#ffd489")
-	gate_light.light_energy = 0.85
-	gate_light.omni_range = 5.0
+	gate_light.light_energy = 1.15
+	gate_light.omni_range = 6.5
 	gate_light.shadow_enabled = false
 	gate_light.position = Vector3(0.0, 2.32, 0.0)
 	gate.add_child(gate_light)
