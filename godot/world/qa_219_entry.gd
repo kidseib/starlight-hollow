@@ -34,6 +34,7 @@ var log_on := false
 var rounds := 1
 var round := 0
 var via := "direct"
+var target := "words"
 
 var recording := false
 var frame := 0
@@ -59,6 +60,8 @@ func _ready() -> void:
 			rounds = int(arg.get_slice("=", 1))
 		if arg.begins_with("--qa-via="):
 			via = arg.get_slice("=", 1)
+		if arg.begins_with("--qa-zone="):
+			target = arg.get_slice("=", 1)
 	log_on = OS.get_environment("STARLIGHT_QA_ENTRY_LOG") == "1"
 	# A watchdog: a stuck run must not hold a window open forever.
 	get_tree().create_timer(240.0).timeout.connect(func() -> void:
@@ -117,16 +120,16 @@ func _measure(label: String) -> void:
 	# `direct` calls the island build the way a probe does; `portal` uses the
 	# call a child's walk into the arch makes, veil and all.
 	if via == "portal":
-		game._request_travel("words")
+		game._request_travel(target)
 	else:
-		game._travel("words")
+		game._travel(target)
 	var build_ms := (Time.get_ticks_usec() - t0_usec) / 1000.0
 	var wait_until := Time.get_ticks_msec() + 30000
 	while recording and Time.get_ticks_msec() < wait_until:
 		await get_tree().process_frame
 	var total_ms := (Time.get_ticks_usec() - t0_usec) / 1000.0
-	print("ENTRY219 round=%d label=%s zone=%s build_ms=%.1f first_frame_ms=%.1f worst_ms=%.1f over45=%d over100=%d frozen_ms=%.1f frames=%d total_ms=%.1f" % [
-		round, label, str(game.island.id), build_ms, first_frame_ms, worst_ms, over45, over100,
+	print("ENTRY219 round=%d label=%s zone=%s asked=%s build_ms=%.1f first_frame_ms=%.1f worst_ms=%.1f over45=%d over100=%d frozen_ms=%.1f frames=%d total_ms=%.1f" % [
+		round, label, str(game.island.id), target, build_ms, first_frame_ms, worst_ms, over45, over100,
 		longest_run_ms, frame, total_ms])
 	if log_on:
 		var path := out_dir.path_join("entry-%s-r%d.csv" % [tag, round])
