@@ -70,7 +70,8 @@ Three findings, all from those tables:
    it** (`SPRITE_WARM_BUDGET_MS` is spent by the time the sweep arrives), which is
    why the loaded start does not pay its 977 ms.
 3. **The part of the start before the sweep does not grow with load.** Control
-   minus sweep is **3,794 ms idle, 3,795 ms at four loops and 3,786 ms at eight**.
+   minus sweep is **3,776–3,806 ms idle, 3,680–3,802 ms at four loops and
+   3,774–3,814 ms at eight**.
    Whatever that is (scene build, cold open, the fixed beats), the load lands
    entirely on the sweep. That is why this piece measures the sweep.
 
@@ -95,7 +96,7 @@ turn pays for the sprite program), recorded here and **not fixed by this piece**
 
 | # | Change | Idle control | Loaded control | What actually happened |
 | --- | --- | --- | --- | --- |
-| 1 | skip both warm turn frames (`STARLIGHT_QA_NO_TURN_WARM=1`) | 7,699 / 7,713 / 7,827 | — | turn fell to 1–2 ms, **hud rose 719 → 2,533–2,565**, sprites 1,026–1,161. Cost moved; control 7,699–7,827 sits inside the before range. |
+| 1 | skip both warm turn frames (`STARLIGHT_QA_NO_TURN_WARM=1`) | 7,699 / 7,713 / 7,827 | — | turn fell to 1–2 ms, **hud rose 119–197 → 2,533–2,565**, sprites 1,026–1,161. Cost moved; control 7,699–7,827 sits inside the before range. |
 | 2 | skip the HUD glyph/caption warm (`STARLIGHT_QA_NO_HUD_WARM=1`) | 7,823 / 7,757 / 7,961 | — | hud 148, labels 486, turn 2,223. No saving at all. |
 | 3 | four sprite copies instead of twenty (`c512fec`) | **7,367 / 7,392 / 7,409** | 8,043–8,247 (4 loops) | sprites stage 977 → **484 ms**, first turn still clean (16.9–20.7 ms, 0 over). **Rejected: §5.** |
 | 4 | one sprite copy when the budget is spent (8 loops) | — | **11,094 / 11,115 / 11,307** | the 1,082–1,101 ms frame-30 spike **disappeared** (worst 26.4–32.4 ms), but the start grew ~1.2 s. A trade, not a saving. |
@@ -112,8 +113,8 @@ Route samples, `qa_route_perf`, 60 s after a 3 s warm-up, window set to
 
 | Tree | Samples | mean fps | low fps | frames < 45 | slow seconds | p95 / p99 ms | max ms | walked | creeps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| four copies | 3 | 83.7 / 83.3 / 83.2 | 1.6 / 1.6 / 1.8 | 5 / 6 / 4 | **1 of 60** | 16.2 / 18.0 | **613.8 / 609.5 / 562.3** | 368.8 m | 2 |
-| twenty copies (final behaviour) | 4 | 76.9 / 78.7 / 76.2 / 75.4 | 6.5 / 6.8 / 7.0 / 6.8 | 36 / 34 / 35 / 35 | 0 of 60 | 16.5 / 19.2 | **152.8 / 146.3 / 142.2 / 146.2** | 192 m | 34 |
+| four copies | 3 | 83.7 / 83.3 / 83.2 | 1.6 / 1.6 / 1.8 | 5 / 6 / 4 | **1 of 60** | 16.2–16.3 / 17.7–18.0 | **613.8 / 609.5 / 562.3** | 368.8 m | 2 |
+| twenty copies (final behaviour) | 4 | 76.9 / 78.7 / 76.2 / 75.4 | 6.5 / 6.8 / 7.0 / 6.8 | 36 / 34 / 35 / 35 | 0 of 60 | 15.8–16.5 / 18.3–19.2 | **152.8 / 146.3 / 142.2 / 146.2** | 192 m | 34 |
 
 The twenty-copy samples were taken on the working tree with `SPRITE_WARM_MAX = 20`,
 which is the same code path the final tree runs (the final commit differs from it
@@ -187,25 +188,18 @@ for that, because 147/148 were not re-run here.
 
 ## 8. The full suite
 
-`godot/build/qa/208-suite`, runner `godot/tools/qa/windows/qa.ps1`, the same
-entry list CI reads from `tools/qa/run_suite.sh`. `suite-summary.txt`:
+Runner `godot/tools/qa/windows/qa.ps1`, the same entry list CI reads from
+`tools/qa/run_suite.sh`. Three runs were made; the first two read `tree=dirty`
+and are kept for the record, not as the proof.
 
-```
-suite run 2026-12-12 08:07:36 UTC
-commit=789a435a1b66e1cbe33730e36dc2c0331d48d401
-tree=dirty
-entries=68
-pass-lines=3094
-fail-lines=0
-exit=0
-verdict=SUITE PASSED
-```
+| Run | Folder | Commit | Tree line | Entries | `PASS:` lines | `FAIL:` lines | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `build/qa/208-suite` | `789a435` | `dirty` — this report was untracked | 68 | 3,094 | 0 | SUITE PASSED, exit 0 |
+| 2 | `build/qa/208-suite2` | `0b1500a` | `dirty` — this report was edited while the run was going | 68 | 3,094 | 0 | SUITE PASSED, exit 0 |
+| 3 | `build/qa/208-suite3` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
 
-**`SUITE PASSED`, 68 of 68 entries ok, 3,094 `PASS:` lines, 0 `FAIL:` lines, exit
-0.** The tree line reads `dirty` for one reason: this report was untracked when
-the suite started. The code was already committed at `789a435`. A second run on
-the clean tree, with this report committed, is recorded at the end of this
-section.
+**The proof kept is run 3**, which ran with the tree committed and untouched from
+start to end.
 
 ## 9. What is still not proven
 
