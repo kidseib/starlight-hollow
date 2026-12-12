@@ -28,11 +28,12 @@ boot lines in `HANDOFF.md`, all from piece 204. No game file changed in 204, so
    in the 11.50 folder at 21:25 (an import scan wrote them; piece 206 measured
    this).
 3. Licences copied as 11.50 did: `assets/fonts/OFL-Fredoka.txt`, `OFL-Nunito.txt`,
-   `LICENSE-DejaVu.txt`. **The credits copy is wrong:** it is
-   `docs/ASSET_CREDITS.md` (the development-skills record, 13,315 B), which does
-   not carry the market bell row. It should be `godot/ASSET_CREDITS.md`
-   (16,246 B), the file 11.49 and 11.50 shipped. Piece 206 found this; the pack
-   still holds the wrong file.
+   `LICENSE-DejaVu.txt`; all three are byte-identical to the source, re-checked in
+   piece 207. **The credits copy was wrong in the first cut:** it was
+   `docs/ASSET_CREDITS.md` (the development-skills record, 13,315 B), which has no
+   market bell row, instead of `godot/ASSET_CREDITS.md` (16,246 B), the file 11.49
+   and 11.50 shipped. Piece 206 found it; piece 207 replaced it and re-sealed the
+   pack (see below).
 4. Headless boot of the shipped EXE: `ok=true checks=37 failures=0`,
    `falls_build_ms=733`.
 5. Window boot at 1920x1050 with the stills: `ok=true checks=38 failures=0`,
@@ -44,9 +45,13 @@ boot lines in `HANDOFF.md`, all from piece 204. No game file changed in 204, so
    runner's own `suite-summary.txt` copies unedited into `logs/`.
 7. `SHA256SUMS` over the same 17 files 11.50 covered; `sha256sum -c` 17 of 17 OK.
    `.import` sidecars were deleted before the sums so no imported copy is packed.
-8. Ally zip one level up, `godot/build/StarlightHollow-ally-11.51.zip`,
-   **142,412,590 B**, 18 entries. Unzipped into a temp folder: 18 files,
-   `sha256sum -c SHA256SUMS` 17 of 17 OK. Temp copy deleted.
+   Recomputed in piece 207 after the credits fix: 1,540 B, 17 of 17 OK, sha256
+   `c41c1d34…870051dd`.
+8. Ally zip one level up, `godot/build/StarlightHollow-ally-11.51.zip`. The first cut
+   was **142,412,590 B**, sha256 `d785be9f…56e7f5`; piece 207 deleted it and rebuilt it
+   from the corrected folder as **142,415,364 B**, 18 entries. Unzipped into a temp
+   folder: 18 files, all 18 byte-identical to the folder, `sha256sum -c SHA256SUMS`
+   17 of 17 OK. Temp copy deleted.
 9. `BUILD.txt` written last, because it records the `SHA256SUMS` hash, the zip
    size and hash, and the suite verdict.
 
@@ -60,14 +65,39 @@ evidence the checklist asks for. The script was moved out of the tree
 (`/tmp/shrink205.ps1`) and the suite was run again from scratch; that second run
 is `205-suite2` and it reads `tree=clean`.
 
+## The credits fault, and the re-cut (piece 207)
+
+Piece 206 failed 11.51 on one shipped file: the pack held `docs/ASSET_CREDITS.md`
+(13,315 B, the development-skills record) where `godot/ASSET_CREDITS.md` (16,246 B,
+the runtime credits with `## The market bell (193)`) belongs. `SHA256SUMS` covered
+whatever file was there, so the sums still read 17 of 17 OK and could not catch it.
+
+Piece 207 fixed it without moving anything else:
+
+1. Copied `godot/ASSET_CREDITS.md` over the pack's copy, whole. `cmp` against the
+   source: identical. Pack copy now 16,246 B, sha256 `821e95d1…bfa72`, bell row at
+   line 270.
+2. Re-checked the three font licence texts against `godot/assets/fonts/`: all three
+   byte-identical. Nothing to change.
+3. Recomputed `SHA256SUMS` over the same 17 files: 1,540 B, `sha256sum -c` 17 of 17
+   OK, sha256 `c41c1d343388d5bf3999183230d5ce5c4532501b1360dc9fe2ad04fc870051dd`.
+4. Deleted the zip and rebuilt it from the corrected folder: 18 entries,
+   142,415,364 B. Unzipped into a temp folder: 18 files, all 18 byte-identical to
+   the folder, `sha256sum -c` 17 of 17 OK, and the unzipped `ASSET_CREDITS.md` is the
+   16,246 B file with the bell row. Temp copy deleted.
+5. Rewrote the pack's `BUILD.txt` with these numbers.
+
+No game file, EXE, log, still, older pack or the 11.50 pack changed.
+
 ## Numbers, each one taken from a log or a hash
 
 | Item | Value |
 |---|---|
 | EXE | 208,418,504 B |
 | EXE sha256 | `5d6977a60a8c5c4f72d1b2a5edf419399933a352760980f2bdf303f3d44014af` |
-| `SHA256SUMS` | 1,540 B, 17 of 17 OK, sha256 `4af9c8a1…e95433f7` |
-| Zip | 142,412,590 B, sha256 `d785be9f4eb91bf9f7a472f4844c2b99ac333f1423396e884affdc477b56e7f5`, 18 entries, 17 of 17 OK inside |
+| Credits shipped | `godot/ASSET_CREDITS.md`, 16,246 B, sha256 `821e95d181a1729ffc10c272f7bed66842e63559b04ec56fef97736db20bfa72` |
+| `SHA256SUMS` | 1,540 B, 17 of 17 OK, sha256 `c41c1d34…870051dd` |
+| Zip | 142,415,364 B, sha256 `958998ed3f80a7a3fcb632409920990022411172b12416e723280fb81d6adda5`, 18 entries, 17 of 17 OK inside |
 | Headless | `ok=true checks=37 failures=0`, `falls_build_ms=733` |
 | Window | `ok=true checks=38 failures=0`, `falls_build_ms=772`, 9 stills |
 | Suite | `tree=clean`, 68 entries, 3,094 pass-lines, 0 fail-lines, `exit=0`, `SUITE PASSED` on `79b3273` |
@@ -81,6 +111,9 @@ is `205-suite2` and it reads `tree=clean`.
   by `settings_pad_touch` (21 PASS lines) and `keys_pad_b_cancel_and_close`
   (23 PASS lines) in the suite.
 - The zip does not hold `BUILD.txt`, since that file records the zip's hash.
+- The re-seal in piece 207 did not re-export the EXE, boot it again or re-run the
+  suite. The two boots and the suite numbers above come from the first cut, whose
+  files are unchanged and are covered by `SHA256SUMS`.
 - The checks do not say the game is *good*; they say it starts, builds its zones
   and passes 68 probes.
 

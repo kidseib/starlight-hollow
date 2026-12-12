@@ -14,24 +14,36 @@ pack are unchanged, and no older Ally zip changed. Nine `*.png.import` sidecars 
 appear in the 11.50 folder at 21:25; piece 206 measured them
 (`docs/qa/206-audit-build-11.51.md`).
 
-The pack's credits file is wrong and piece 206 failed it on that: the folder holds
-`docs/ASSET_CREDITS.md`, the development-skills record, instead of
-`godot/ASSET_CREDITS.md`, so the market bell row is not in the pack.
+The pack ships `godot/ASSET_CREDITS.md`, the runtime credits: 16,246 B, sha256
+`821e95d1…bfa72`, with `## The market bell (193)` at line 270. The first cut of
+this pack held the wrong file — a copy of `docs/ASSET_CREDITS.md`, the
+development-skills record, 13,315 B, with no bell row — and piece 206 failed build
+11.51 on it. Piece 207 copied the right file in whole (`cmp` against the source:
+identical), recomputed `SHA256SUMS` over the same 17 files and rebuilt the zip. The
+EXE, the run logs, the suite summary and the nine stills were not touched, and
+`SHA256SUMS` proves it.
 
 | Item | Value | Where the number comes from |
 |---|---|---|
 | EXE | 208,418,504 bytes | `Build ... (208,418,504 bytes)` in the export output |
 | EXE sha256 | `5d6977a60a8c5c4f72d1b2a5edf419399933a352760980f2bdf303f3d44014af` | `sha256sum StarlightHollow.exe` |
 | Version in the EXE | one `alpha.11.51`, zero `alpha.11.50` | `grep -a -o` over the binary |
+| Credits file shipped | `godot/ASSET_CREDITS.md`, 16,246 B, sha256 `821e95d181a1729ffc10c272f7bed66842e63559b04ec56fef97736db20bfa72` | `sha256sum`, `cmp` against the source |
 | `SHA256SUMS` | 1,540 B, 17 files, `sha256sum -c` 17 of 17 OK | the check output |
-| `SHA256SUMS` sha256 | `4af9c8a18dd88d9cfed8199d5caab03f959b9a809a3451c6ce299625e95433f7` | `sha256sum SHA256SUMS` |
-| Files in the folder | 19: 17 summed, `SHA256SUMS`, `BUILD.txt` | `ls` |
-| Ally zip | `godot/build/StarlightHollow-ally-11.51.zip`, 142,412,590 bytes | `stat -c%s` |
-| Ally zip sha256 | `d785be9f4eb91bf9f7a472f4844c2b99ac333f1423396e884affdc477b56e7f5` | `sha256sum` |
-| Inside the unzipped copy | 18 entries, `sha256sum -c SHA256SUMS` 17 of 17 OK | the check output in a temp folder |
+| `SHA256SUMS` sha256 | `c41c1d343388d5bf3999183230d5ce5c4532501b1360dc9fe2ad04fc870051dd` | `sha256sum SHA256SUMS` |
+| Files in the folder | 19: 17 summed, `SHA256SUMS`, `BUILD.txt` | `find -type f` |
+| Ally zip | `godot/build/StarlightHollow-ally-11.51.zip`, 142,415,364 bytes | `stat -c%s` |
+| Ally zip sha256 | `958998ed3f80a7a3fcb632409920990022411172b12416e723280fb81d6adda5` | `sha256sum` |
+| Inside the unzipped copy | 18 entries, 18 files, all 18 byte-identical to the folder, `sha256sum -c SHA256SUMS` 17 of 17 OK | the check output in a temp folder |
 
 `BUILD.txt` is not in `SHA256SUMS` and not in the zip, because it records the
-`SHA256SUMS` hash and the zip's own hash.
+`SHA256SUMS` hash and the zip's own hash. It was rewritten for the re-seal with the
+numbers above.
+
+The first cut, before piece 207, read: credits 13,315 B (`docs/ASSET_CREDITS.md`),
+`SHA256SUMS` 1,540 B with sha256 `4af9c8a1…e95433f7`, zip 142,412,590 B with sha256
+`d785be9f…56e7f5`. Those numbers belong to the failed pack. The zip was deleted and
+rebuilt from the corrected folder; the old one is gone.
 
 ## The two boots, from the shipped EXE
 
@@ -90,3 +102,7 @@ in either run.
   lines) on the same tree.
 - The pack's 38 checks do not open the grown-up corner, so a green boot says the
   game runs, not that every screen was walked.
+- The re-seal did not re-export the EXE, boot it again or re-run the suite. The two
+  boots above are read from the logs of the first cut, which are unchanged and are
+  covered by `SHA256SUMS`. I checked the credits file, the three font licences, the
+  sums and the zip myself; I did not boot anything.
