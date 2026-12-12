@@ -161,3 +161,18 @@ on top of a payload defect, which is why the verdict is FAIL and not PASS.
   the byte counts only.
 - I did not compare still pixels with 11.50's.
 - I did not verify that any human played this build. Nobody has.
+
+## Fixed
+
+**The one fault this audit found is fixed.** Commit `fd58742` records the fix; the
+pack itself is not in git (it is under `godot/build/`, which is ignored). The pack's
+`ASSET_CREDITS.md` is now `godot/ASSET_CREDITS.md` whole: 16,246 B, sha256
+`821e95d181a1729ffc10c272f7bed66842e63559b04ec56fef97736db20bfa72`, bell row at
+line 270, `cmp` against the source identical. `SHA256SUMS` was recomputed over the
+same 17 files (1,540 B, sha256 `c41c1d343388d5bf3999183230d5ce5c4532501b1360dc9fe2ad04fc870051dd`,
+`sha256sum -c` 17 of 17 OK). The zip was deleted and rebuilt: 142,415,364 B, sha256
+`958998ed3f80a7a3fcb632409920990022411172b12416e723280fb81d6adda5`, 18 entries,
+unzipped to a temp folder where all 18 files are byte-identical to the folder and
+`sha256sum -c` reads 17 of 17 OK. The three font licence texts were re-checked and
+are unchanged. No game file, EXE, log, still, older pack or the 11.50 pack changed;
+the EXE was not re-exported and not booted again, and the suite was not re-run.
