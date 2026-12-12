@@ -24,7 +24,11 @@ structure score moved 0.126 → 0.131, inside the probe's ~0.004 drift.
 > 6. **"Every stand rose, five of six by more than drift"** — all six rose by
 >    more than 0.004.
 > 7. **The 456 ms frame** repeated in **3 of 3** runs (214, then 215), so it was
->    never a one-off; piece 215 located and fixed it (`docs/qa/215-words-stall.md`). The zone
+>    never a one-off; piece 215 located and fixed it (`docs/qa/215-words-stall.md`).
+>    *(Correction, piece 217: that attribution is wrong. The three runs were
+>    **213's own** route run (455.9) and **214's** `route1` and `route2` (456.3,
+>    454.8); 215 then found it in **three more** runs of its own. See
+>    `docs/qa/216-audit-215.md` §5.1.)* The zone
 still read dull because the furniture was never the problem. 189's island-wide
 cool fill (ambient lerped 0.35 toward `#8fb6d8`, `SkyFill` at `#9fc4e8`, energy
 0.22) lifted the shaded side of everything, and the Words zone is the one whose
@@ -240,7 +244,11 @@ Freebuff and Radeon Software running. It is reported rather than explained away.
 
 > **Correction (215):** it was **not** a one-off. The same frame came back in
 > **3 of 3** runs at 455.9 / 456.3 / 454.8 ms (214, `route1`, `route2`), each the
-> run's only slow second. Piece 215 found it: the first draw of the glade's
+> run's only slow second.
+>
+> *(Correction, 217: the same misattribution as item 7 above. 455.9 is **213's own**
+> route run; 456.3 and 454.8 are **214's** `route1` and `route2`. 215's before set
+> then found it in three more runs.)* Piece 215 found it: the first draw of the glade's
 > south-east view, paid once, at walk 69.4 m. It is now warmed where the zone
 > loads (`docs/qa/215-words-stall.md`). The cost probe never could have caught it
 > — it stands still at the level arrival.

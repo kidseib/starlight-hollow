@@ -14,6 +14,9 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **Build 11.52 takes a half-second freeze out of the Words glade.** Walking south-east across the glade and turning back toward the middle used to stop the picture for about half a second, once, while the far view was drawn for the first time. That view is now drawn while the glade loads, where you cannot see it, so the walk runs without the freeze. Entering the glade for the first time takes about half a second longer.
+- **Build 11.52 is the first build with that fix in it.**
+
 - **Build 11.51 plays exactly like 11.50.** Nothing a child sees, hears or presses is different: no screen, no line, no sound, no control and no save changed in this build. Only the test tools inside the project grew, and those do not ship to a player.
 - **Build 11.51 is the first build with no player-facing change in it.**
 

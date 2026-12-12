@@ -8,6 +8,39 @@ real, it is the game's, and it was first-draw work for one view of the glade.
 It is paid once per zone load now, where the child cannot see it, and the walk
 has no frame over 204 ms in three runs.
 
+> **Corrections (piece 217, 12 December 2026).** The audit of this note
+> (`docs/qa/216-audit-215.md`) found six sentences here false or misleading, and
+> one in `docs/qa/213-words-light.md` that this piece also corrects. Each is
+> corrected in place, with the false sentence left visible. What was wrong:
+>
+> 1. **§2 "Two switches, both probe-side"** — the probe carries **five**:
+>    `QA_215_TRACE`, `QA_215_PREWARM`, `QA_215_NO_LANTERN`, `QA_215_HIDE` and
+>    `QA_215_VARIANTS`. §4 of this same note uses `QA_215_HIDE`.
+> 2. **§3 "the frames either side of it are 6–20 ms and the frame after it is
+>    8.6 ms"** — the frame immediately after the stall is 8.6 ms, but the one
+>    after that is **103.7 ms** in this note's own log (`W215_AROUND t=15.894`),
+>    and 133.2 ms in 216's re-run. "Either side" picked one of the two.
+> 3. **§7 "It did in 4 of the 6 other before runs"** — the logs read **6 of 6**.
+> 4. **§8 "the trip from the island swap to control takes 7,934 ms"** — that
+>    number is not a trip to control. It runs **1.8 s past control** and holds
+>    **3.4 s of the probe's own fixed waits** (1.6 s + 1.8 s inside `_go`). It
+>    cannot be used as a load time. The entry it was meant to price is
+>    **5,282 ms** without the warm and **5,860 ms** with it.
+> 5. **§8 "paid once"** — the warm runs on **every** build of the Words island,
+>    because `_load_island` frees the old one and builds a new one. A re-entry
+>    log holds **two** `WORDS_FARWARM` lines, and a second entry read 2,339 ms
+>    with the warm against 2,344 without. Only the wall-clock is a first-entry
+>    cost.
+> 6. **§10 "First-draw frames of 140–204 ms remain … (t 5.2, 8.2, 18.3 and
+>    38.5 s)"** — the frames at t 5.2 and 8.2 are the probe's own **`yield=1`**
+>    frames, which this note says are never read as the game's cost. The only
+>    non-yield frames near 200 ms are run 1's 204.1 (t 38.5) and run 2's 200.5
+>    (t 18.3).
+>
+> **The cost in one sentence:** the warm adds **0.46–0.66 s to the first Words
+> entry (5,282 → 5,860 ms over three runs)** and it runs again on **every**
+> Words rebuild, with wall-clock paid only on the first entry.
+
 ## 1. The claim this piece had to settle
 
 | source | what it said |
@@ -44,6 +77,12 @@ Two switches, both probe-side, both removed with the probe:
 `QA_215_TRACE=0` drops the extra columns; `QA_215_PREWARM=1` draws the far view
 once before the sample.
 
+> **Correction (217):** the probe carries **five** switches, not two —
+> `QA_215_TRACE`, `QA_215_PREWARM`, `QA_215_NO_LANTERN`, `QA_215_HIDE` and
+> `QA_215_VARIANTS`. The first two are the ones that change what is measured;
+> the other three switch their own ruled-out runs, and §4 of this note uses
+> `QA_215_HIDE=sprites`.
+
 ## 3. Where it happens, in every run
 
 Three runs, `godot/build/qa/215-trace1/`, trace on. The worst frame of each:
@@ -58,6 +97,11 @@ Three runs, `godot/build/qa/215-trace1/`, trace on. The worst frame of each:
 offset to 0.05 s, same 814 draws and the same 867,726 primitives.** The frames
 either side of it are 6–20 ms and the frame after it is 8.6 ms. This is not a
 desktop spike that landed somewhere: it is one view of the glade, drawn once.
+
+> **Correction (217):** the frame immediately after the stall is 8.6 ms, and the
+> frame after **that** is **103.7 ms** — `W215_AROUND t=15.894` in this note's own
+> run 1 log, and 133.2 ms in 216's re-run. The stall is one first draw followed
+> by a smaller one, not one frame between two clean ones.
 
 The place is where the probe's own steer fires: the child is at 34.0 m from the
 middle, the aim turns back toward (0, 1, 12), and the frame that follows is the
@@ -147,6 +191,11 @@ The before set needs one honest note: whether a single 450 ms frame produces a
 (no-trace, sprite-hide, variants, 213's and 214's three). In the run that shows
 `slow_seconds=0` the same 450 ms frame is still in `ms_max`.
 
+> **Correction (217):** it did in **6 of the 6 other before runs**, not 4 —
+> `215-notrace` 1, `215-hide-sprites` 1, `215-variants` 1, `213-route` 1, and
+> 214's `route1` and `route2` 1 each. With the three before runs of §7 that is
+> **9 of 9** before runs holding a whole slow second.
+
 ### State before measuring (211's method)
 
 Recorded by the runner before and after every run: AMD pipeline cache
@@ -181,10 +230,32 @@ at the same metre and the same 814 draws, so the warm is what removes it; and
 the trip from the island swap to control takes **7,934 ms** without the warm
 the walk against **8,429 / 8,500 ms** with it.
 
+> **Correction (217):** `W215_TRAVEL lost_island_to_control_ms` is **not** a trip
+> to control, and it cannot be used as a load time. The probe prints it after
+> `_seconds(1.8)`, so it runs **1.8 s past control**, and `_go` holds **3.4 s of
+> the probe's own fixed waits** (1.6 s + 1.8 s) inside it. The entry it was meant
+> to price, measured by 216's `qa_216_zone_entry` from the `game._travel("words")`
+> call to the new island being in control, is **5,282 ms without the warm** and
+> **5,860 ms with it** (three runs each: 5,312 / 5,235 / 5,299 against 5,927 /
+> 5,898 / 5,754). The **+0.5 s** delta survives; the label does not.
+
 Read plainly: the zone load is **about half a second longer**, paid once, behind
 the load the child already waits through — in exchange for a 450 ms freeze that
 otherwise lands under her feet at walk 69 m. That is the honest trade, and it is
 the one the brief asks for.
+
+> **Correction (217):** "paid once" is true of the wall-clock on the first entry
+> only, and the sentence does not say which. `_load_island` frees the old
+> `IslandRuntime` and builds a new one, so `_warm_words_far_view()` runs on
+> **every** Words build: 216's re-entry probe holds **two** `WORDS_FARWARM` lines
+> (4,173 ms and 1,440 ms). In wall-clock terms later entries do not pay it — the
+> second entry read **2,339 ms with the warm against 2,344 without**, because by
+> then the arrival's own first draw is the only thing moved and it lands inside
+> the same load.
+>
+> **The real cost, in one sentence: the warm adds 0.46–0.66 s to the first Words
+> entry (5,282 → 5,860 ms) and it runs again on each Words rebuild, with the
+> wall-clock paid only on the first.**
 
 ## 9. Suite
 
@@ -215,6 +286,14 @@ piece.
   141 ms of that is the probe's own yield). They are not whole slow seconds and
   they are not near 456 ms, so the bar holds — but a child walking this zone
   still gets a fifth of a second now and then, and this piece did not remove it.
+
+  > **Correction (217):** two of those four frames are not the game's. The
+  > **t 5.17** and **t 8.19** frames are marked **`yield=1`** in this note's own
+  > logs — the probe's eight-frame yield, which the section above says is never
+  > read as the game's cost. The only non-yield frames near 200 ms are run 1's
+  > **204.1 ms at t 38.5** and run 2's **200.5 ms at t 18.3**; run 3's next is
+  > 58.5. In 216's three runs on a slower machine the largest non-yield frame was
+  > **31.4 ms**.
 - **The exact resource is not named.** The measurements rule out script time, a
   spawn, a load, a light, a shadow map, a save, a GC pause and the sprite program
   for this frame. They do not say whether the cost is a pipeline being built or a
