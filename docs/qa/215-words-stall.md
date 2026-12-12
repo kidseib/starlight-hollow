@@ -78,7 +78,7 @@ the cause.
 | the zone's dusk ambient override engaging on entry | `ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0` in the log | printed at zone build, **before** the walk starts (`W215_START` follows it); no such line near 15.8 s |
 | a shadow map or a light pool first appearing | visible light census, once per second | `lights=10` at every second of the run, including 15.1 s and 16.1 s; 214 counted 0 shadow-casting lights in the zone and `key_energy` is 0.0, so `zone_key` is never built |
 | a garbage collection pause | — | Godot 4 has no tracing garbage collector, and `MEMORY_STATIC` is flat to 0.1 MB through the frame |
-| the save being written | progress events in the log, node and memory counts | no discovery, shard, sparkle — nothing was written; the counts do not move |
+| the save being written | the log, the node count and the frame's own reproducibility | no line was spoken and no discovery, shard or sparkle fired in the whole run; the node count and static memory do not move. A save is a small JSON write, and it cannot repeat to within 26 ms at the same metre in three runs |
 | script time | `TIME_PROCESS` on the stall frame | 11.2 ms (run 1), 9.9 (run 2), 13.0 (run 3) — an ordinary frame. (181 found this monitor unstable: readings of 445 ms appear on the *next* row and are not credible; it gives the same 445 twice in one run and 11 in another for the same frame.) |
 | a new material key | `QaDrawGroups.variant_report` at the arrival | **20 distinct keys** already drawn at the arrival, before the walk. The corner's own report was taken at 32 m, before the steer, and saw 7 keys / 69 meshes — it does not answer the question, and is not claimed to |
 
@@ -186,7 +186,29 @@ the load the child already waits through — in exchange for a 450 ms freeze tha
 otherwise lands under her feet at walk 69 m. That is the honest trade, and it is
 the one the brief asks for.
 
-## 9. What is still not proven
+## 9. Suite
+
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/qa.ps1
+-Out build/qa/215-suite`, on this tree, committed and clean at `7532081`.
+`godot/build/qa/215-suite/suite-summary.txt`, written by the runner itself:
+
+```
+suite run 2026-12-12 12:36:47 UTC
+commit=7532081824bb10157817c7b89006497e2edd0450
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+The same 68 entries and the same 3,094 pass-lines as 212's and 213's green runs:
+no entry was skipped and no check was weakened. The new probe is not in the suite
+(the same as 212's walk probe), so this is a regression gate, not a proof of this
+piece.
+
+## 10. What is still not proven
 
 - **First-draw frames of 140–204 ms remain** at other views on the walk (t 5.2,
   8.2, 18.3 and 38.5 s in the fixed runs, at different places each time, and
