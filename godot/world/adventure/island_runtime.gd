@@ -260,6 +260,8 @@ func _ready() -> void:
 		_add_peaks_dress()
 	if id == "words":
 		_add_words_dress()
+		_add_words_frame()
+		_add_words_trails()
 	if id == "grove":
 		_add_grove_edges()
 	_add_landmark()
@@ -2113,7 +2115,7 @@ func _add_words_dress() -> void:
 	if not kerb.is_empty():
 		var kerb_mesh := BoxMesh.new()
 		kerb_mesh.size = Vector3(1.0, 1.0, 1.0)
-		_dress_multimesh("WordsDressKerb", kerb_mesh, kerb, Scenery.material(edge.lerp(Color("#ffffff"), 0.40), 0.30), [], true, words_dress)
+		_dress_multimesh("WordsDressKerb", kerb_mesh, kerb, Scenery.material(edge.lerp(Color("#ffffff"), 0.62), 0.30), [], true, words_dress)
 	# 4. Boulders in the trunk-brown stone: dark against the straw, so the field has
 	#    a third value and not only light and mid.
 	var boulders: Array[Transform3D] = []
@@ -2275,6 +2277,313 @@ func _add_words_dress() -> void:
 		clumps.size(), bushes.size(), kerb.size(), boulders.size(), blooms.size(), posts.size(), band_spots.size(), lantern_orbs.size(),
 	])
 
+
+## 212: the glade is dressed only where the child arrives. 167 and 185 furnished
+## the bowl from z 7 to z 36 and stopped there, so the other 70 m of the zone —
+## the four long trails out of the stage and the far bands — is one green field
+## with a brown band through it. Walked, that reads as: 0 pieces of ground
+## furniture within 14 m at (1, -11) and at (0, -28), and a frame at (15, -1) of
+## 0.111 structure, 46 colours where the arrival holds 0.135/83.
+##
+## This carries the arrival's own furniture down those walks: the pale kerb, the
+## straw banks, the standing page stones and a lit paper lantern at the middle of
+## each long walk to head for. Everything is in the zone's palette, everything
+## hangs under `words_dress` so one hide covers it, and nothing here has a
+## collider: the walkable ground is exactly the ground it was.
+func _add_words_trails() -> void:
+	if not is_instance_valid(words_dress):
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x2129
+	var stage := Vector2.ZERO
+	var landmark: Dictionary = definition.get("landmark", {})
+	if landmark.has("at"):
+		stage = Vector2(float(landmark.at[0]), float(landmark.at[2]))
+	# Every other thing the child can stand on or zap, read from the island's own
+	# data, so a lantern is never built inside a station, a friend or a find.
+	var keep: Array = []
+	for spec: Dictionary in definition.stations + definition.puzzles:
+		var at := AdventureContent.vec(spec.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 4.2])
+	for friend: Dictionary in definition.get("friends", []):
+		var at := AdventureContent.vec(friend.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 3.4])
+	for portal: Dictionary in definition.get("portals", []):
+		var at := AdventureContent.vec(portal.get("at", [0, 0, 0]))
+		keep.append([at.x, at.z, 4.4])
+	for secret: Dictionary in definition.get("secrets", []):
+		if secret.has("at"):
+			var at := AdventureContent.vec(secret.at)
+			keep.append([at.x, at.z, 2.4])
+	var clear := func(x: float, z: float) -> bool:
+		for spot: Array in keep:
+			if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
+				return false
+		# The worn way: the same line 167 keeps open at dusk.
+		if absf(x) < 3.0 and z > 8.0 and z < 35.0:
+			return false
+		return true
+	# The bowl the earlier passes furnished. This pass leaves it alone apart from
+	# `_add_words_frame`, which is the one piece aimed at the arrival view.
+	var furnished := func(x: float, z: float) -> bool:
+		return z > 6.5 and absf(x) < 17.0
+	# The glade's own trails, as the path builder draws them: the stage to every
+	# station and puzzle. The near ones are inside the bowl and are skipped.
+	var routes: Array = []
+	var specs: Array = []
+	specs.append_array(definition.stations)
+	specs.append_array(definition.puzzles)
+	for spec: Dictionary in specs:
+		var at := AdventureContent.vec(spec.get("at", [0, 0, 0]))
+		var to := Vector2(at.x, at.z)
+		var span := stage.distance_to(to)
+		if span < 18.0:
+			continue
+		var direction := (to - stage) / span
+		routes.append({
+			"to": to, "span": span, "direction": direction,
+			"across": Vector2(-direction.y, direction.x),
+		})
+	var grass_c := AdventureContent.color(int(definition.palette.get("grassC", 0xC9C78C)))
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE9C08A)))
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0xA9744F)))
+	var gold := AdventureContent.color(int(definition.palette.get("crystal", 0xFFE08A)))
+	var clump_material := StandardMaterial3D.new()
+	clump_material.albedo_color = Color.WHITE
+	clump_material.vertex_color_use_as_albedo = true
+	clump_material.roughness = 1.0
+	var clump_mesh: ArrayMesh = Scenery.grass_clump_mesh(rng)
+	# 1. The kerb, continued. The arrival has its pale set stones on both sides of
+	#    the way; past the bowl the way had no edge at all, which is most of what
+	#    made the far frames read as a sheet.
+	var kerb: Array[Transform3D] = []
+	# The trails fan out from the stage, so four of them run within a few degrees
+	# of each other and their kerbs would draw parallel rows of stones across the
+	# open field. Longest first, and a route keeps only if it is a new arm: the
+	# walk then reads as paths, not as a gravel scatter.
+	var longest := routes.duplicate()
+	longest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.span) > float(b.span))
+	var arms: Array = []
+	for route: Dictionary in longest:
+		var direction: Vector2 = route.direction
+		var fresh := true
+		for arm: Vector2 in arms:
+			if direction.dot(arm) > 0.90:
+				fresh = false
+				break
+		if fresh:
+			arms.append(direction)
+			for side: float in [-1.0, 1.0]:
+				var along := 0.0
+				while along < float(route.span):
+					var centre := stage + direction * along
+					along += rng.randf_range(1.15, 1.45)
+					var point := centre + (route.across as Vector2) * side * rng.randf_range(2.45, 2.85)
+					if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
+						continue
+					var size := rng.randf_range(0.32, 0.44)
+					var basis := Basis(Vector3.UP, rng.randf_range(-0.35, 0.35)).scaled(Vector3(size, size * rng.randf_range(0.8, 1.1), size * 0.9))
+					kerb.append(Transform3D(basis, Vector3(point.x, _dress_ground(point.x, point.y) + 0.04, point.y)))
+	# 2. Straw banks on the same walks, and drifts out in the far bands away from
+	#    any trail, so the floor is not one value whichever way the child turns.
+	var straw: Array[Transform3D] = []
+	var straw_colors: Array[Color] = []
+	var add_straw := func(x: float, z: float) -> void:
+		var piece := rng.randf_range(1.5, 2.4)
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(piece * 1.1, piece * rng.randf_range(0.95, 1.25), piece * 1.1))
+		straw.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.005, z)))
+		straw_colors.append(grass_c.lerp(Color("#ffffff"), rng.randf_range(0.30, 0.55)).lerp(edge, rng.randf_range(0.0, 0.18)))
+	for route: Dictionary in routes:
+		var span: float = route.span
+		var across: Vector2 = route.across
+		for i in 52:
+			var centre := stage + (route.direction as Vector2) * rng.randf_range(0.0, span)
+			var point := centre + across * rng.randf_range(2.1, 6.8) * (1.0 if rng.randf() < 0.5 else -1.0)
+			if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
+				continue
+			add_straw.call(point.x, point.y)
+	for drift: Array in [
+		[-25.0, -6.0, 3.4, 34], [25.0, -5.0, 3.4, 34], [-11.0, -30.0, 3.0, 28],
+		[13.0, -31.0, 3.0, 28], [-32.0, 8.0, 3.2, 26], [33.0, 4.0, 3.2, 26],
+	]:
+		var centre := Vector2(float(drift[0]), float(drift[1]))
+		var radius: float = float(drift[2])
+		for i in int(drift[3]):
+			var x: float = centre.x + rng.randf_range(-radius, radius)
+			var z: float = centre.y + rng.randf_range(-radius, radius)
+			if furnished.call(x, z) or not clear.call(x, z):
+				continue
+			add_straw.call(x, z)
+	if not straw.is_empty():
+		_dress_multimesh("WordsTrailStraw", clump_mesh, straw, clump_material, straw_colors, false, words_dress)
+	if not kerb.is_empty():
+		var kerb_mesh := BoxMesh.new()
+		kerb_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("WordsTrailKerb", kerb_mesh, kerb, Scenery.material(edge.lerp(Color("#ffffff"), 0.62), 0.30), [], true, words_dress)
+	# 3. Boulders out in the far bands: a dark value at eye level, so the flat green
+	#    has something to sit against and the horizon is not a clean line.
+	var boulders: Array[Transform3D] = []
+	for rock: Array in [
+		[-18.0, 2.0, 1.5], [19.0, 1.0, 1.4], [-9.0, -32.0, 1.6], [11.0, -33.0, 1.5],
+		[-27.0, -12.0, 1.8], [27.0, -11.0, 1.7], [-31.0, 24.0, 1.3], [32.0, 18.0, 1.3],
+		[-16.0, 8.0, 1.2], [16.0, 6.0, 1.2], [4.0, -30.0, 1.1], [-5.0, -18.0, 1.0],
+	]:
+		var cx: float = float(rock[0])
+		var cz: float = float(rock[1])
+		if furnished.call(cx, cz) or not clear.call(cx, cz):
+			continue
+		var size: float = float(rock[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.8, 1.0), size))
+		boulders.append(Transform3D(basis, Vector3(cx, _dress_ground(cx, cz) - 0.10, cz)))
+	if not boulders.is_empty():
+		_dress_multimesh("WordsTrailBoulders", Scenery.boulder_mesh(rng), boulders, Scenery.material(trunk.lerp(edge, 0.30), 0.40), [], false, words_dress)
+	# 4. Page stones standing in the far half, two of them 3 m tall: the arrival has
+	#    its tall slabs, and far out they are the only verticals between the treeline
+	#    and the sky.
+	var posts: Array[Transform3D] = []
+	for post: Array in [
+		[-20.0, 11.0, 2.9], [21.0, 12.0, 2.7], [-14.0, -33.0, 2.4], [15.0, -34.0, 2.3],
+		[-30.0, -2.0, 2.6], [30.0, 6.0, 3.0], [-6.0, -24.0, 2.0],
+	]:
+		var px: float = float(post[0])
+		var pz: float = float(post[1])
+		if furnished.call(px, pz) or not clear.call(px, pz):
+			continue
+		var tall: float = float(post[2])
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.35, 0.35)).scaled(Vector3(rng.randf_range(0.55, 0.75), tall, rng.randf_range(0.40, 0.55)))
+		posts.append(Transform3D(basis, Vector3(px, _dress_ground(px, pz) + tall * 0.46, pz)))
+	if not posts.is_empty():
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("WordsTrailPosts", post_mesh, posts, Scenery.material(edge.lerp(gold, 0.18), 0.35), [], true, words_dress)
+	# 5. One lit paper lantern at the middle of each long walk. This is the arrival's
+	#    warm language at the size the far bank uses, built through the one lantern
+	#    builder so there is a single post, globe, cage and warm paper in the game.
+	#    It is the thing to walk toward on a stretch that had nothing.
+	var lanterns := 0
+	var lights := 0
+	var lantern_routes: Array = [[0.50, 1.0], [0.58, -1.0], [0.54, 1.0], [0.60, -1.0]]
+	for i in mini(lantern_routes.size(), routes.size()):
+		var route: Dictionary = routes[routes.size() - 1 - i]
+		var point: Vector2 = stage + (route.direction as Vector2) * float(route.span) * float(lantern_routes[i][0]) + (route.across as Vector2) * 3.4 * float(lantern_routes[i][1])
+		if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
+			continue
+		var holder := Node3D.new()
+		holder.name = "WordsTrailLantern%d" % lanterns
+		holder.position = Vector3(point.x, _dress_ground(point.x, point.y), point.y)
+		holder.rotation.y = rng.randf_range(-0.3, 0.3)
+		words_dress.add_child(holder)
+		var wood := PaperLantern.wood()
+		var brass := PaperLantern.brass()
+		PaperLantern.post(holder, 2.35, 0.10, Vector3.ZERO, wood, brass, 0.32)
+		PaperLantern.globe(holder, 0.40, Vector3(0, 2.02, 0), PaperLantern.warm_paper(0.62), 1.16)
+		PaperLantern.cage(holder, 0.42, 0.92, Vector3(0, 2.02, 0), brass, 0.033, 0.15)
+		var glow := OmniLight3D.new()
+		glow.light_color = Color("#ffd489")
+		glow.light_energy = 0.95
+		glow.omni_range = 5.5
+		glow.shadow_enabled = false
+		glow.position = Vector3(0, 2.02, 0)
+		holder.add_child(glow)
+		lights += 1
+		lanterns += 1
+	print("WORDS_TRAILS routes=%d kerb=%d straw=%d boulders=%d posts=%d lanterns=%d lights=%d" % [
+		routes.size(), kerb.size(), straw.size(), boulders.size(), posts.size(), lanterns, lights,
+	])
+
+
+## 212: the frame a child gets on arrival is the one the look measure scores, and
+## it was a field of mid-green with small bright lantern orbs in it: nothing dark
+## at eye level, nothing to read the lit glade against. Four dark boulders and two
+## tall dark stones stand a few metres either side of the way in, so the child
+## walks between two dark shapes into the warm glade. This is framing, not a new
+## prop language: the same boulder mesh and the zone's own trunk colour, darker
+## than the pale kerb it stands behind.
+func _add_words_frame() -> void:
+	if not is_instance_valid(words_dress):
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x212f
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0xA9744F)))
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE9C08A)))
+	var dark := Scenery.material(trunk.lerp(edge, 0.16), 0.55)
+	var rocks: Array[Transform3D] = []
+	for spot: Array in [
+		[-4.6, 28.4, 1.7], [4.8, 28.8, 1.6], [-5.6, 26.2, 1.5], [5.8, 25.8, 1.5],
+	]:
+		var x: float = float(spot[0])
+		var z: float = float(spot[1])
+		var size: float = float(spot[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.85, 1.05), size))
+		rocks.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) - 0.14, z)))
+	var stones: Array[Transform3D] = []
+	for spot: Array in [[-7.4, 30.6, 2.7], [7.6, 31.0, 2.5]]:
+		var x: float = float(spot[0])
+		var z: float = float(spot[1])
+		var tall: float = float(spot[2])
+		var basis := Basis(Vector3.UP, rng.randf_range(-0.28, 0.28)).scaled(Vector3(rng.randf_range(0.62, 0.78), tall, rng.randf_range(0.42, 0.55)))
+		stones.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + tall * 0.46, z)))
+	if not rocks.is_empty():
+		_dress_multimesh("WordsFrameBoulders", Scenery.boulder_mesh(rng), rocks, dark, [], false, words_dress)
+	if not stones.is_empty():
+		var block := BoxMesh.new()
+		block.size = Vector3(1.0, 1.0, 1.0)
+		_dress_multimesh("WordsFrameStones", block, stones, dark, [], true, words_dress)
+	# Two dark canopies behind those stones, one each side of the way: the frame
+	# the child arrives in had no value darker than the field itself, so the glade
+	# read as one flat green plane. Six blobs of the zone's trunk colour, darkened,
+	# give the near corners a silhouette and put the lit stage between them.
+	var leaves: Array[Transform3D] = []
+	for cluster: Array in [[-5.2, 27.2, 1.35], [5.6, 26.6, 1.25]]:
+		var cx: float = float(cluster[0])
+		var cz: float = float(cluster[1])
+		var scale0: float = float(cluster[2])
+		for i in 3:
+			var x := cx + rng.randf_range(-0.9, 0.9)
+			var z := cz + rng.randf_range(-0.7, 0.7)
+			var size := scale0 * rng.randf_range(0.72, 1.0)
+			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.9, 1.15), size))
+			# Low: the top of these is about the child's waist, so they frame the
+			# bottom corners and the pink sky above them stays open. A taller canopy
+			# was measured and it cost the arrival frame 0.007 structure, because it
+			# cut the sky band the frame's spread comes from.
+			leaves.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.42 + float(i) * 0.34, z)))
+	if not leaves.is_empty():
+		var bloom := SphereMesh.new()
+		bloom.radius = 0.5
+		bloom.height = 1.0
+		bloom.radial_segments = 8
+		bloom.rings = 5
+		var shade := Scenery.material(trunk.lerp(Color("#26331f"), 0.62), 0.30)
+		_dress_multimesh("WordsFrameCanopy", bloom, leaves, shade, [], false, words_dress)
+	# The gate. The glade's own line for its lamp says "a little lantern by the
+	# gate", and the zone had no gate: the way in ran between two banks and
+	# stopped. Two timber posts and a lintel make the arrival a doorway a child
+	# walks through, and the lantern hung under the lintel is the warm point in
+	# the middle of the arrival view. It is the same post, globe, cage and warm
+	# paper as the far bank, through the one builder.
+	var gate_ground := _dress_ground(0.0, 26.0)
+	var gate := Node3D.new()
+	gate.name = "WordsGate"
+	gate.position = Vector3(0.0, gate_ground, 26.0)
+	words_dress.add_child(gate)
+	var timber := PaperLantern.wood()
+	var brass := PaperLantern.brass()
+	for side: float in [-1.0, 1.0]:
+		Scenery.box(gate, Vector3(0.30, 3.05, 0.34), Vector3(side * 3.5, 1.52, 0.0), timber)
+		Scenery.box(gate, Vector3(0.44, 0.12, 0.46), Vector3(side * 3.5, 3.10, 0.0), brass)
+	Scenery.box(gate, Vector3(7.5, 0.30, 0.36), Vector3(0.0, 2.98, 0.0), timber)
+	Scenery.column(gate, 0.05, 0.26, Vector3(0.0, 2.70, 0.0), brass, 6)
+	PaperLantern.globe(gate, 0.38, Vector3(0.0, 2.32, 0.0), PaperLantern.warm_paper(0.62), 1.18)
+	PaperLantern.cage(gate, 0.40, 0.78, Vector3(0.0, 2.32, 0.0), brass, 0.030, 0.13)
+	var gate_light := OmniLight3D.new()
+	gate_light.light_color = Color("#ffd489")
+	gate_light.light_energy = 0.85
+	gate_light.omni_range = 5.0
+	gate_light.shadow_enabled = false
+	gate_light.position = Vector3(0.0, 2.32, 0.0)
+	gate.add_child(gate_light)
+	print("WORDS_FRAME boulders=%d stones=%d canopy=%d gate=1" % [rocks.size(), stones.size(), leaves.size()])
 
 
 ## The perch at (14, 24) is where the wind column pays the climb, and it is in
