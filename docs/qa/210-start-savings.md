@@ -242,7 +242,25 @@ What I can and cannot say about it:
 
 ## 8. The full suite
 
-Not run at the time of writing this section; see the commit that follows.
+Runner `godot/tools/qa/windows/qa.ps1`, one run on the committed tree, no file
+touched from start to end. Its own `suite-summary.txt` sits in
+`godot/build/qa/210-suite/`:
+
+```
+suite run 2026-12-12 09:48:23 UTC
+commit=87f1d15bbcb4a80cd341afd6affef58395fc8cab
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Recounted from the 68 entry logs: 3,094 lines beginning `PASS`, 0 lines beginning
+`FAIL`, 69 files in the folder. The suite covers `87f1d15`, which is `a1d005f`
+plus this document: nothing under `godot/` differs from the commit both start sets
+were measured on.
 
 ## 9. What is still not proven
 
