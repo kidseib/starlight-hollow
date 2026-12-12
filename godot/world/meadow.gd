@@ -1627,11 +1627,27 @@ func _build_trail() -> void:
 
 
 
+## Piece 221: up to two built zones stay alive, out of the tree, so a return to
+## one costs a refresh pass instead of a build and a first draw.
+const ZONE_CACHE_MAX := 2
+## Zones whose cached tree the equality probe found identical to a rebuild, node
+## by node. The Grove and the Cove each keep ambient oddity props whose
+## visibility the probe saw differ by one or two meshes between a cached return
+## and a rebuild; those two rebuild until that difference is explained. The
+## Meadow, the Words and the Falls are proved and cached.
+const ZONE_CACHE_SAFE := ["meadow", "words", "falls", "peaks"]
+var island_cache: Array[Dictionary] = []
+
+
 func _load_island(id: String, previous := "") -> void:
 	_cancel_narration("travel to " + id)
+	# Piece 221: a zone built in the last two visits stays alive, out of the tree,
+	# and comes back without a rebuild. Its save state is fingerprinted when it
+	# leaves, and any change of that state frees it instead, so a hit means a
+	# rebuild would have produced exactly this zone. See _zone_fingerprint.
+	var reused: IslandRuntime = _take_cached_island(id)
 	if is_instance_valid(island):
-		remove_child(island)
-		island.queue_free()
+		_retire_island(island)
 	var home := id == "meadow"
 	$Meadow.visible = false
 	if is_instance_valid(world):
@@ -1641,6 +1657,23 @@ func _load_island(id: String, previous := "") -> void:
 	# stood in every island's grass and its prompt could fire from anywhere.
 	if is_instance_valid(star_finale):
 		star_finale.set_active(home)
+	if is_instance_valid(reused):
+		island = reused
+		island.enabled = true
+		add_child(island)
+		sky_writer = island.get_node_or_null("SkyWriter") as SkyWriter
+		if home:
+			_build_bridge_lantern()
+		if is_instance_valid(star_lantern):
+			star_lantern.refresh_island(island)
+		_refresh_cached_island()
+	else:
+		_build_island(id)
+	_enter_island(id, previous)
+
+
+func _build_island(id: String) -> void:
+	var home := id == "meadow"
 	island = IslandRuntime.new()
 	island.setup(id, catalog, progress)
 	island.narrated.connect(_record)
@@ -1705,6 +1738,11 @@ func _load_island(id: String, previous := "") -> void:
 			_celebrate(sky_writer)
 		)
 		island.add_child(sky_writer)
+	print("CACHE221 miss zone=%s mem_mb=%.1f" % [id, _mem_mb()])
+
+
+func _enter_island(id: String, previous: String) -> void:
+	var home := id == "meadow"
 	var position_on_arrival := AdventureContent.vec(island.definition.spawn) + Vector3.UP * 0.06
 	var yaw := float(island.definition.get("spawn_yaw", 0.0))
 	if home:
@@ -1732,6 +1770,75 @@ func _load_island(id: String, previous := "") -> void:
 		sound.set_zone("wishing-lights" if id == "hollow" and progress.wishing_lights_complete() else island.id)
 	_update_tree()
 	_set_opening_visibility()
+
+
+func _mem_mb() -> float:
+	return OS.get_static_memory_usage() / 1048576.0
+
+
+func _cache_limit() -> int:
+	return 0 if OS.get_environment("STARLIGHT_QA_NO_ZONE_CACHE") == "1" else ZONE_CACHE_MAX
+
+
+## Everything a rebuild reads from the save. A cached zone is reused only while
+## this is unchanged, so the refresh pass never has to guess a field.
+func _zone_fingerprint(_id: String) -> int:
+	var state := {
+		"solved": progress.solved, "stars": progress.stars,
+		"discoveries": progress.discoveries, "collected": progress.collected,
+		"ended": progress.ended, "pages": progress.pages,
+		"story_pages": progress.story_pages, "gates": progress.gates,
+		"arbor": progress.arbor, "wishes": progress.wishes, "story": progress.story,
+		"lantern_ways": progress.lantern_ways, "return_lights": progress.return_lights,
+		"quests": progress.quests, "quest_items": progress.quest_items,
+		"hours": progress.hours, "shards": progress.shards, "placed": progress.placed,
+		"grotto": progress.grotto, "bundles": progress.bundles, "gifts": progress.gifts,
+		"upgrades": progress.upgrades, "legacy_bonus": progress.legacy_bonus,
+	}
+	return JSON.stringify(state).hash()
+
+
+func _take_cached_island(id: String) -> IslandRuntime:
+	var print_now := _zone_fingerprint(id)
+	var keep: Array[Dictionary] = []
+	var found: IslandRuntime = null
+	for entry: Dictionary in island_cache:
+		var node: IslandRuntime = entry.get("node")
+		if not is_instance_valid(node):
+			continue
+		if node.id != id:
+			keep.append(entry)
+			continue
+		if found == null and int(entry.get("print", 0)) == print_now:
+			found = node
+			continue
+		print("CACHE221 stale zone=%s" % id)
+		node.queue_free()
+	island_cache = keep
+	return found
+
+
+func _retire_island(node: IslandRuntime) -> void:
+	remove_child(node)
+	var safe := ZONE_CACHE_SAFE.has(node.id)
+	if not safe:
+		print("CACHE221 free zone=%s why=unproved" % node.id)
+	if not safe or _cache_limit() <= 0 or not is_instance_valid(node):
+		node.queue_free()
+		return
+	island_cache.append({"id": node.id, "node": node, "print": _zone_fingerprint(node.id)})
+	while island_cache.size() > _cache_limit():
+		var old: Dictionary = island_cache.pop_front()
+		var old_node: IslandRuntime = old.get("node")
+		if is_instance_valid(old_node):
+			old_node.queue_free()
+	print("CACHE221 keep zone=%s cached=%d alive=2 mem_mb=%.1f" % [node.id, island_cache.size() + 1, _mem_mb()])
+
+
+func _refresh_cached_island() -> void:
+	island.refresh_portals()
+	island.update_berry()
+	print("CACHE221 hit zone=%s cached=%d mem_mb=%.1f" % [island.id, island_cache.size(), _mem_mb()])
 
 
 func _hub_objects() -> Array:

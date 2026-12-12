@@ -142,6 +142,71 @@ func _measure(label: String) -> void:
 			print("ENTRY219 csv=%s rows=%d" % [path, rows.size()])
 		else:
 			print("ENTRY219 csv_failed=%s" % path)
+	_dump_state()
+
+
+## Piece 221: what a returning child can see and touch, field by field, so a
+## cached zone can be compared with one that was rebuilt.
+func _dump_state() -> void:
+	if not is_instance_valid(game) or not is_instance_valid(game.island):
+		return
+	var island: IslandRuntime = game.island
+	var air: Node = game.get_node_or_null("Air")
+	var sun: Node = game.get_node_or_null("Sun")
+	var env: Environment = air.environment if air != null else null
+	var lines := PackedStringArray()
+	lines.append("zone=%s hour=%s" % [island.id, island.hour.hour_key if is_instance_valid(island.hour) else "-"])
+	if env != null:
+		lines.append("ambient=%s energy=%.4f fog=%s density=%.6f bg=%.3f" % [
+			env.ambient_light_color.to_html(false), env.ambient_light_energy,
+			str(env.fog_enabled), env.fog_density, env.background_energy_multiplier])
+	if sun is DirectionalLight3D:
+		lines.append("sun=%s energy=%.3f rot=%s" % [
+			sun.light_color.to_html(false), sun.light_energy, str(sun.rotation_degrees.snapped(Vector3.ONE * 0.01))])
+	lines.append("aware=%s" % [
+		"berry=%s" % str(island.berry.visible if is_instance_valid(island.berry) else "-")])
+	var gate_ids := PackedStringArray()
+	for key: String in island.gate_items:
+		var item: Node = island.gate_items[key]
+		gate_ids.append("%s:%s" % [key, str(item.visible) if is_instance_valid(item) else "freed"])
+	gate_ids.sort()
+	lines.append("gates=%s" % ",".join(gate_ids))
+	lines.append("sparkles=%s count=%d" % [
+		str(island.sparkles.visible if is_instance_valid(island.sparkles) else "-"),
+		island.sparkles.multimesh.instance_count if is_instance_valid(island.sparkles) and island.sparkles.multimesh != null else 0])
+	lines.append("curios=%d arrival=%s yaw=%.3f" % [
+		island.curios.size(), str(game.explorer.position.snapped(Vector3.ONE * 0.01)), game.explorer.rotation.y])
+	lines.append("lantern=%s next=%s" % [
+		str(island.zone_lantern.zone) if is_instance_valid(island.zone_lantern) else "-",
+		str(island.zone_lantern.next_zone) if is_instance_valid(island.zone_lantern) else "-"])
+	var nodes := PackedStringArray()
+	_walk_visible(island, island, nodes)
+	nodes.sort()
+	lines.append("tree=%d hash=%d" % [nodes.size(), "\n".join(nodes).hash()])
+	lines.append("mem_mb=%.1f" % [OS.get_static_memory_usage() / 1048576.0])
+	print("STATE221 round=%d %s" % [round, lines[0]])
+	for i in range(1, lines.size()):
+		print("STATE221 round=%d %s" % [round, lines[i]])
+	if not out_dir.is_empty():
+		var text := "\n".join(lines) + "\n--nodes--\n" + "\n".join(nodes) + "\n"
+		var f := FileAccess.open(out_dir.path_join("state-%s-r%d.txt" % [tag, round]), FileAccess.WRITE)
+		if f:
+			f.store_string(text)
+			f.close()
+		else:
+			print("STATE221 write_failed=%s" % out_dir)
+
+
+func _walk_visible(root: Node, node: Node, into: PackedStringArray) -> void:
+	for child in node.get_children():
+		if child is Node3D or child is Control or child is Node:
+			var vis := true
+			if child is Node3D:
+				vis = (child as Node3D).visible
+			elif child is Control:
+				vis = (child as Control).visible
+			into.append("%s|%s|%s" % [str(root.get_path_to(child)), child.get_class(), str(vis)])
+		_walk_visible(root, child, into)
 
 
 func _run() -> void:
