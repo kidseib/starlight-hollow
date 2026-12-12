@@ -5,7 +5,7 @@ bar: about 0.1–0.3 s of margin, on an idle machine. This piece measures the st
 step by step on this machine, tries five ways to widen that margin, and reports
 what each one did. Four moved cost instead of removing it; the one that saved
 time came back as a 562–614 ms stall on the route and was rejected. **The
-shipped tree is behaviour-identical to 11.51: the change is six comment lines.**
+shipped tree is behaviour-identical to 11.51: the change is eleven comment lines.**
 
 Machine: AMD Ryzen Z1, 12 logical cores, AMD Radeon Graphics (the Ally's chip,
 not the handheld). Godot 4.7.2, windowed 1280x720, `--audio-driver Dummy`,
@@ -37,7 +37,7 @@ Idle, six runs, before any change (`8c7b979`). Median and range:
 | audio (theme synthesis) | 9 | 5–10 |
 | unhide (8 hidden props near spawn) | 12 | 10–14 |
 | **turn (two warm camera frames)** | **2,574** | 1,841–2,650 |
-| ring (0 poses; spawn view only) | 5 | 3–7 |
+| ring (0 poses; spawn view only) | 6 | 3–7 |
 | labels (Label3D atlases) | 216 | 203–506 |
 | **sprites (20 billboards in one frame)** | **977** | 820–1,033 |
 | hud (glyph + caption warm) | 183 | 119–197 |
@@ -58,7 +58,7 @@ Four busy loops, six runs:
 | **control** | **8,213** | 8,068–8,287 |
 
 Eight busy loops, three runs: **turn 4,798–5,566 ms**, labels 330–1,018, hud
-76–107, previews 96–114, sprites skipped, **sweep 6,085–6,140**, **control
+76–107, previews 96–118, sprites skipped, **sweep 6,085–6,140**, **control
 9,871–9,954**.
 
 Three findings, all from those tables:
@@ -97,10 +97,10 @@ turn pays for the sprite program), recorded here and **not fixed by this piece**
 | # | Change | Idle control | Loaded control | What actually happened |
 | --- | --- | --- | --- | --- |
 | 1 | skip both warm turn frames (`STARLIGHT_QA_NO_TURN_WARM=1`) | 7,699 / 7,713 / 7,827 | — | turn fell to 1–2 ms, **hud rose 119–197 → 2,533–2,565**, sprites 1,026–1,161. Cost moved; control 7,699–7,827 sits inside the before range. |
-| 2 | skip the HUD glyph/caption warm (`STARLIGHT_QA_NO_HUD_WARM=1`) | 7,823 / 7,757 / 7,961 | — | hud 148, labels 486, turn 2,223. No saving at all. |
-| 3 | four sprite copies instead of twenty (`c512fec`) | **7,367 / 7,392 / 7,409** | 8,043–8,247 (4 loops) | sprites stage 977 → **484 ms**, first turn still clean (16.9–20.7 ms, 0 over). **Rejected: §5.** |
+| 2 | skip the HUD glyph/caption warm (`STARLIGHT_QA_NO_HUD_WARM=1`) | 7,823 / 7,757 / 7,961 | — | hud 148, labels 486, turn 2,223 on run 2; runs 1 and 3 read hud 140 / 199 and labels 198 / 618. No saving at all. |
+| 3 | four sprite copies instead of twenty (`c512fec`) | **7,367 / 7,392 / 7,409** | 8,043–8,247 (4 loops) | sprites stage 977 → **476–508 ms** (484 on run 2), first turn still clean (16.9–20.7 ms, 0 over). **Rejected: §5.** |
 | 4 | one sprite copy when the budget is spent (8 loops) | — | **11,094 / 11,115 / 11,307** | the 1,082–1,101 ms frame-30 spike **disappeared** (worst 26.4–32.4 ms), but the start grew ~1.2 s. A trade, not a saving. |
-| 5 | twenty copies at a tenth of the size (same compile, less fill) | 7,881 / 7,939 / 8,004 | — | sprite stage still **1,055 ms**, control no better. The cost is the program compile, not fill. |
+| 5 | twenty copies at a tenth of the size (same compile, less fill) | 7,881 / 7,939 / 8,004 | — | sprite stage still **1,009–1,055 ms**, control no better. The cost is the program compile, not fill. |
 
 Attempt 3 is the only one that saved time on this machine: 484 ms of the idle
 start, and the first 300 frames stayed clean. It was committed as `c512fec` and
@@ -113,15 +113,15 @@ Route samples, `qa_route_perf`, 60 s after a 3 s warm-up, window set to
 
 | Tree | Samples | mean fps | low fps | frames < 45 | slow seconds | p95 / p99 ms | max ms | walked | creeps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| four copies | 3 | 83.7 / 83.3 / 83.2 | 1.6 / 1.6 / 1.8 | 5 / 6 / 4 | **1 of 60** | 16.2–16.3 / 17.7–18.0 | **613.8 / 609.5 / 562.3** | 368.8 m | 2 |
+| four copies | 3 | 83.7 / 83.3 / 83.2 | 1.6 / 1.6 / 1.8 | 5 / 6 / 4 | **1 of 60** | 16.2–16.3 / 17.7–18.0 | **613.8 / 609.5 / 562.3** | 368.6–368.8 m | 2 |
 | twenty copies (final behaviour) | 4 | 76.9 / 78.7 / 76.2 / 75.4 | 6.5 / 6.8 / 7.0 / 6.8 | 36 / 34 / 35 / 35 | 0 of 60 | 15.8–16.5 / 18.3–19.2 | **152.8 / 146.3 / 142.2 / 146.2** | 192 m | 34 |
 
 The twenty-copy samples were taken on the working tree with `SPRITE_WARM_MAX = 20`,
 which is the same code path the final tree runs (the final commit differs from it
 by comments only), not on the committed tree.
 
-**Every one of the three four-copy samples held a 562–614 ms frame.** The
-twenty-copy tree never exceeds 153 ms. That is exactly the shape 179 and 182
+**Every one of the three four-copy samples held a 562–614 ms frame.** In those
+four Low samples the twenty-copy tree never exceeds 153 ms. That is exactly the shape 179 and 182
 found: work taken out of the cover comes back on a drawn frame, here while the
 child walks the meadow. The brief rules that out ("a change that only moves cost
 does not count"), so the sprite stage stays at twenty copies.
@@ -130,7 +130,8 @@ does not count"), so the sprite stage stays at twenty copies.
 that walks the full route: all four stopped travelling at ~192 m while still
 rendering (`creeps=34`), where the four-copy samples walked 368.8 m. A High-quality
 twenty-copy sample walked 347.6 m but rendered 741 frames under 45 fps, so it is
-not comparable to a Low sample. The 562–614 ms spike is therefore **repeatable
+not comparable to a Low sample; a second High sample walked 192.9 m at a 48.6 fps
+mean with 490 frames under 45 fps, so it is not comparable either. The 562–614 ms spike is therefore **repeatable
 but unattributed**: I cannot say which frame in the route produced it, because
 the probe records no per-frame context. What is certain is that it appeared in
 3 of 3 samples with the change and 0 of 4 without it, and that the change was not
@@ -139,8 +140,9 @@ worth that risk to buy 484 ms.
 ## 6. The final tree: comments only
 
 `789a435` reverts the behaviour of `c512fec` and records the measurements beside
-the code it could not shorten. Net diff against `8c7b979` is **six comment
-lines** in `godot/world/meadow.gd`; `--check-only --script res://world/meadow.gd`
+the code it could not shorten. Net diff against `8c7b979` is **eleven comment
+lines** in `godot/world/meadow.gd` (`--numstat` reads 11 insertions and 0
+deletions, all of them `#` lines); `--check-only --script res://world/meadow.gd`
 passes.
 
 Confirmation on that tree, because a comments-only diff still deserves a run:
@@ -148,17 +150,19 @@ Confirmation on that tree, because a comments-only diff still deserves a run:
 | Condition | Control (ms) | Sweep (ms) | Worst frame in 300 |
 | --- | --- | --- | --- |
 | idle | 7,896 / 7,915 / 7,859 | 4,060–4,116 | 23.6 / 22.7 / 20.4, 0.3% / 0.3% / 0.0% over |
-| 4 loops | 8,240 / 8,265 / 8,261 | 4,455–4,477 | 27.5 / 28.1 / 35.1 (run 3: 14% over, a noisy machine — see below) |
+| 4 loops | 8,240 / 8,265 / 8,261; a fourth run read **12,095** | 4,455–4,477 | 27.5 / 28.1 / 25.4; the 12,095 ms run read **35.1**, 14% over |
 
 **After = before, as it must be.** Idle 7,859–7,915 against 7,790–7,910; four
-loops 8,240–8,265 against 8,068–8,287. The small differences are the machine, not
-the tree: there is no code difference to produce them. The third loaded run
-(8,261 ms, 14% of frames over 22.2 ms) overlapped other work on this desktop and
-is recorded as noisy, not as a regression.
+loops three runs at 8,240 / 8,265 / 8,261 against 8,068–8,287. The small
+differences are the machine, not the tree: there is no code difference to produce
+them. One fourth loaded run on the same tree read **12,095 ms** — 2.1 s over the
+10,000 ms loaded bar — with every stage slower (audio 30 ms, unhide 22 ms, turn
+7,392 ms, labels 523 ms, 14% of frames over 22.2 ms). That run is a busy machine,
+not a regression, but it is a real sample of this tree and it is over the bar.
 
 **So the honest answer to the brief is: the start cannot be safely widened on
-this tree.** The idle margin stays at 0.09–0.30 s under the 8.0 s bar, and the
-eight-loop start stays at 9.87–9.95 s under the 10.0 s bar, with the 1.1 s
+this tree.** The idle margin on this tree is 0.09–0.14 s under the 8.0 s bar, and
+the eight-loop start stays at 9.87–9.95 s under the 10.0 s bar, with the 1.1 s
 first-turn spike still in 2 of 3 runs (measured on the pre-change tree; the final
 tree differs from it by comments only, so the spike is unchanged).
 
@@ -230,9 +234,25 @@ identical in all three.
   full route, so the four-copy and twenty-copy frames come from different parts
   of the meadow.
 - **The child-facing cost is unchanged:** control is still 7.86–7.92 s idle,
-  8.24–8.27 s at four loops and 9.87–9.95 s at eight, and the first camera turn
+  8.24–8.27 s at four loops (one further run 12.10 s) and 9.87–9.95 s at eight,
+  and the first camera turn
   under heavy load still costs 0.78–1.16 s. On a real busy machine the child can
   still wait 10 s to play.
 - **Nobody has played this tree.** No hands, no child, no pad, no touch screen,
   and no ROG Ally: these numbers are this desktop's Ryzen Z1.
 - **The 300-frame probes are editor-side scripts**, not the shipped EXE.
+
+## 10. Corrections from the 209 audit
+
+The independent audit (`docs/qa/209-audit-208.md`) found this report's behaviour
+claim true — the tree is 11 comment lines from `8c7b979`, nothing that runs is
+different — and eight sentences false or mis-paired. Corrected here, as text
+only: the comment count (six → **eleven**), the idle `ring` median (5 → **6**),
+the eight-loop `previews` range (96–114 → **96–118**), the third loaded run in
+§6 (it read **12,095 ms**, which is 2.1 s over the loaded bar; the 14%-over run
+and the 35.1 ms frame are that run's, not the 8,261 ms run's), the unqualified
+"twenty-copy tree never exceeds 153 ms" (true of the four Low samples only), the
+four-copy walked distance (368.6–368.8 m), the idle margin (0.09–0.14 s, not
+0.09–0.30 s), the second High-quality route sample, and the single-run stage
+figures in attempts 2, 3 and 5 given as their sets. No bar was moved and no
+measurement was re-run.
