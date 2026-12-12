@@ -35,6 +35,12 @@ var rounds := 1
 var round := 0
 var via := "direct"
 var target := "words"
+## Piece 222: split the first draw into program compilation, upload and raster by
+## timing the same zone three ways in one session.
+var split := false
+var split_times: Array[float] = []
+var split_moving: Array[float] = []
+var split_worst: Array[float] = []
 
 var recording := false
 var frame := 0
@@ -62,6 +68,8 @@ func _ready() -> void:
 			via = arg.get_slice("=", 1)
 		if arg.begins_with("--qa-zone="):
 			target = arg.get_slice("=", 1)
+		if arg == "--qa-split":
+			split = true
 	log_on = OS.get_environment("STARLIGHT_QA_ENTRY_LOG") == "1"
 	# A watchdog: a stuck run must not hold a window open forever.
 	get_tree().create_timer(240.0).timeout.connect(func() -> void:
@@ -233,9 +241,104 @@ func _run() -> void:
 		str(game.explorer.position.snapped(Vector3.ONE * 0.1)), str(game.island.id), str(warm), str(log_on), rounds])
 	for i in rounds:
 		await _measure("r%d" % (i + 1))
+		split_times.append(first_frame_ms)
+		split_worst.append(worst_ms)
 		if i + 1 < rounds:
 			await _seconds(1.0)
 			game._travel("meadow")
 			await _seconds(1.0)
+	if split:
+		await _split_run()
 	print("ENTRY219 ok=true")
 	get_tree().quit(0)
+
+
+## Piece 222: what the first draw is made of, in one session.
+##
+## Pass 1 is already done (`rounds=1`): a cold process draws a zone it has never
+## drawn, so its programs are compiled on that frame.
+## Pass 2 rebuilds the same zone (`--qa-no-cache`) now that every program exists:
+## the frame still uploads geometry and textures and still rasterises, but compiles
+## nothing.
+## Pass 3 rebuilds it again at 320x180: the same uploads, a 36th of the pixels.
+##
+## compilation = pass1 - pass2, upload+raster = pass2, raster(res) = pass2 - pass3.
+func _split_run() -> void:
+	var island: IslandRuntime = game.island
+	var counts := {}
+	_count_draw(island, counts)
+	print("SPLIT222 zone=%s meshes=%d materials=%d shaders=%d textures=%d" % [
+		island.id, counts.get("meshes", 0), counts.get("materials", 0),
+		counts.get("shaders", 0), counts.get("textures", 0)])
+	print("SPLIT222 rd calls=%d primitives=%d objects=%d video_mb=%.1f texture_mb=%.1f" % [
+		int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+		int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)),
+		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0])
+	var window := get_window()
+	var was := window.size
+	var cold := split_times[0] if not split_times.is_empty() else -1.0
+	await _seconds(1.0)
+	game._travel("meadow")
+	await _seconds(1.0)
+	await _measure("warm")
+	var warm := first_frame_ms
+	var warm_worst := worst_ms
+	await _seconds(1.0)
+	game._travel("meadow")
+	await _seconds(1.0)
+	window.size = Vector2i(320, 180)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _measure("small")
+	var small := first_frame_ms
+	var small_worst := worst_ms
+	# Pass 4 and 5: back at full size, one more rebuild each. If full-size rebuilds
+	# are cheap now, the 1.5 s in pass 2 was a one-time full-size cost (mipmaps,
+	# pipelines), not per-frame fill; if they cost 1.5 s every time, it is fill.
+	window.size = was
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _seconds(1.0)
+	game._travel("meadow")
+	await _seconds(1.0)
+	await _measure("full2")
+	var full2 := first_frame_ms
+	await _seconds(1.0)
+	game._travel("meadow")
+	await _seconds(1.0)
+	await _measure("full3")
+	var full3 := first_frame_ms
+	print("SPLIT222 zone=%s cold=%.1f warm_upload_raster=%.1f small_320x180=%.1f compile=%.1f raster_share=%.1f full2=%.1f full3=%.1f worst_cold=%.1f worst_warm=%.1f" % [
+		str(game.island.id), cold, warm, small, cold - warm, warm - small, full2, full3,
+		split_worst[0] if not split_worst.is_empty() else -1.0, warm_worst])
+
+
+func _count_draw(node: Node, into: Dictionary) -> void:
+	if node is MeshInstance3D:
+		into["meshes"] = int(into.get("meshes", 0)) + 1
+		var mesh_instance := node as MeshInstance3D
+		var surfaces := 0
+		if mesh_instance.mesh != null:
+			surfaces = mesh_instance.mesh.get_surface_count()
+		for s in surfaces:
+			var material: Material = mesh_instance.get_active_material(s)
+			if material == null:
+				continue
+			into["materials"] = int(into.get("materials", 0)) + 1
+			var key := str(material.get_instance_id())
+			if into.has("mat:" + key):
+				continue
+			into["mat:" + key] = true
+			into["shaders"] = int(into.get("shaders", 0)) + 1
+			var textures := 0
+			if material is StandardMaterial3D:
+				var standard := material as StandardMaterial3D
+				if standard.albedo_texture != null:
+					textures += 1
+				if standard.normal_enabled and standard.normal_texture != null:
+					textures += 1
+			into["textures"] = int(into.get("textures", 0)) + textures
+	for child in node.get_children():
+		_count_draw(child, into)

@@ -1781,7 +1781,11 @@ func _mem_mb() -> float:
 
 
 func _cache_limit() -> int:
-	return 0 if OS.get_environment("STARLIGHT_QA_NO_ZONE_CACHE") == "1" else ZONE_CACHE_MAX
+	if OS.get_environment("STARLIGHT_QA_NO_ZONE_CACHE") == "1":
+		return 0
+	if OS.get_cmdline_args().has("--qa-no-cache"):
+		return 0
+	return ZONE_CACHE_MAX
 
 
 ## Everything a rebuild reads from the save. A cached zone is reused only while
