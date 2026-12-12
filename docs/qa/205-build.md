@@ -9,8 +9,14 @@ string: `godot/VERSION` and `project.godot` read `godot-alpha.11.51`.
 ## The pack
 
 Folder `godot/build/windows-11.51-turn/`, cut from commit `79b3273` with the tree
-clean. Nothing in `godot/build/windows-11.50-turn/` or in any older folder was
-touched, and no older Ally zip changed.
+clean. All 17 summed files in `godot/build/windows-11.50-turn/` and in every older
+pack are unchanged, and no older Ally zip changed. Nine `*.png.import` sidecars did
+appear in the 11.50 folder at 21:25; piece 206 measured them
+(`docs/qa/206-audit-build-11.51.md`).
+
+The pack's credits file is wrong and piece 206 failed it on that: the folder holds
+`docs/ASSET_CREDITS.md`, the development-skills record, instead of
+`godot/ASSET_CREDITS.md`, so the market bell row is not in the pack.
 
 | Item | Value | Where the number comes from |
 |---|---|---|

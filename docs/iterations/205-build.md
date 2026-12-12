@@ -23,12 +23,16 @@ boot lines in `HANDOFF.md`, all from piece 204. No game file changed in 204, so
    both run on a committed, clean tree.
 2. Export to a new folder: `build.ps1 -Out build/windows-11.51-turn` →
    **208,418,504 B**, the same size as 11.50 because the version strings are the
-   same length. `godot/build/windows-11.50-turn/` and every older pack were not
-   touched.
-3. Credits and licences copied in exactly as 11.50 did:
-   `docs/ASSET_CREDITS.md` (which carries the market bell row,
-   project-generated), `assets/fonts/OFL-Fredoka.txt`, `OFL-Nunito.txt`,
-   `LICENSE-DejaVu.txt`.
+   same length. All 17 summed files in `godot/build/windows-11.50-turn/` and in
+   every older pack are unchanged, though nine `*.png.import` sidecars did appear
+   in the 11.50 folder at 21:25 (an import scan wrote them; piece 206 measured
+   this).
+3. Licences copied as 11.50 did: `assets/fonts/OFL-Fredoka.txt`, `OFL-Nunito.txt`,
+   `LICENSE-DejaVu.txt`. **The credits copy is wrong:** it is
+   `docs/ASSET_CREDITS.md` (the development-skills record, 13,315 B), which does
+   not carry the market bell row. It should be `godot/ASSET_CREDITS.md`
+   (16,246 B), the file 11.49 and 11.50 shipped. Piece 206 found this; the pack
+   still holds the wrong file.
 4. Headless boot of the shipped EXE: `ok=true checks=37 failures=0`,
    `falls_build_ms=733`.
 5. Window boot at 1920x1050 with the stills: `ok=true checks=38 failures=0`,
