@@ -203,6 +203,13 @@ func _dump_state() -> void:
 			f.close()
 		else:
 			print("STATE221 write_failed=%s" % out_dir)
+		# Piece 227: the same node list on its own, so two runs can be compared line
+		# by line for exactly which nodes differ, not only whether the hash matches.
+		var nf := FileAccess.open(out_dir.path_join("nodes-%s-r%d.txt" % [tag, round]), FileAccess.WRITE)
+		if nf:
+			for line in nodes:
+				nf.store_line(line)
+			nf.close()
 
 
 func _walk_visible(root: Node, node: Node, into: PackedStringArray) -> void:

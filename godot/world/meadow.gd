@@ -1631,11 +1631,12 @@ func _build_trail() -> void:
 ## one costs a refresh pass instead of a build and a first draw.
 const ZONE_CACHE_MAX := 2
 ## Zones whose cached tree the equality probe found identical to a rebuild, node
-## by node. The Grove and the Cove each keep ambient oddity props whose
-## visibility the probe saw differ by one or two meshes between a cached return
-## and a rebuild; those two rebuild until that difference is explained. The
-## Meadow, the Words and the Falls are proved and cached.
-const ZONE_CACHE_SAFE := ["meadow", "words", "falls", "peaks"]
+## by node. 221 held back the Grove and the Cove; 227 showed the Grove identical
+## line for line, and the Cove's only difference to be its tide prop, which a
+## rebuild and a rebuild differ by too (a different random prop each time), so
+## the Cove re-mints its tide on the return and is cached as well. All six are
+## on this list now.
+const ZONE_CACHE_SAFE := ["meadow", "words", "falls", "peaks", "grove", "cove"]
 var island_cache: Array[Dictionary] = []
 
 
@@ -1742,6 +1743,7 @@ func _build_island(id: String) -> void:
 	# the save still reads exactly this, so a change made *inside* the zone (a
 	# keepsake earned, a quest done) frees it instead of returning it as it was.
 	island.set_meta("cache_print", _zone_fingerprint(id))
+	island.set_meta("cache_fields", _zone_fingerprint_fields(id))
 	print("CACHE221 miss zone=%s mem_mb=%.1f" % [id, _mem_mb()])
 
 
@@ -1820,20 +1822,57 @@ func _cache_limit() -> int:
 
 ## Everything a rebuild reads from the save. A cached zone is reused only while
 ## this is unchanged, so the refresh pass never has to guess a field.
-func _zone_fingerprint(_id: String) -> int:
+func _zone_fingerprint(id: String) -> int:
+	return JSON.stringify(_zone_fingerprint_fields(id)).hash()
+
+
+## The fingerprint by field, so a stale hit can name what changed instead of
+## only hashing it away. Piece 227.
+func _zone_fingerprint_fields(id: String) -> Dictionary:
 	var state := {
 		"solved": progress.solved, "stars": progress.stars,
 		"discoveries": progress.discoveries, "collected": progress.collected,
 		"ended": progress.ended, "pages": progress.pages,
 		"story_pages": progress.story_pages, "gates": progress.gates,
-		"arbor": progress.arbor, "wishes": progress.wishes, "story": progress.story,
+		"arbor": progress.arbor, "wishes": progress.wishes,
+		"story": _story_without_arrival(progress.story, id),
 		"lantern_ways": progress.lantern_ways, "return_lights": progress.return_lights,
 		"quests": progress.quests, "quest_items": progress.quest_items,
 		"hours": progress.hours, "shards": progress.shards, "placed": progress.placed,
 		"grotto": progress.grotto, "bundles": progress.bundles, "gifts": progress.gifts,
 		"upgrades": progress.upgrades, "legacy_bonus": progress.legacy_bonus,
 	}
-	return JSON.stringify(state).hash()
+	# A copy, not references: the stored snapshot must not change when the live
+	# save does, or a stale hit would compare a field with itself.
+	return state.duplicate(true)
+
+
+## Piece 227: the one story key a zone writes on the visit that builds it — the
+## note that its arrival line has been told. It is written by that visit, so the
+## zone would be freed the moment the child came back; no rebuild draws anything
+## from it (a cached island keeps its own record of what it has told, and a
+## rebuilt one replays the line), so the zone is not freed for it. Every other
+## story key — a Star Shard taken, the Star Tree planted, Wick's argument heard —
+## still frees the zone, because those do change what a build makes.
+func _story_without_arrival(story: Dictionary, id: String) -> Dictionary:
+	var copy := story.duplicate(true)
+	copy.erase("story-%s-arrive" % id)
+	return copy
+
+
+## Piece 227: print every save field that reads differently between the zone's
+## build and the return that frees it. `before` is what the zone was built from,
+## `after` is what the save reads now.
+func _print_stale_fields(id: String, before: Dictionary, after: Dictionary) -> void:
+	var names := PackedStringArray()
+	for key: String in after.keys():
+		if JSON.stringify(before.get(key)) != JSON.stringify(after.get(key)):
+			names.append(key)
+	names.sort()
+	print("CACHE227 stale zone=%s differing=%s" % [id, ",".join(names) if not names.is_empty() else "none"])
+	for key in names:
+		print("CACHE227 field zone=%s key=%s before=%s after=%s" % [
+			id, key, JSON.stringify(before.get(key)), JSON.stringify(after.get(key))])
 
 
 func _take_cached_island(id: String) -> IslandRuntime:
@@ -1851,6 +1890,7 @@ func _take_cached_island(id: String) -> IslandRuntime:
 			found = node
 			continue
 		print("CACHE221 stale zone=%s" % id)
+		_print_stale_fields(id, entry.get("fields", {}), _zone_fingerprint_fields(id))
 		node.queue_free()
 	island_cache = keep
 	return found
@@ -1864,7 +1904,11 @@ func _retire_island(node: IslandRuntime) -> void:
 	if not safe or _cache_limit() <= 0 or not is_instance_valid(node):
 		node.queue_free()
 		return
-	island_cache.append({"id": node.id, "node": node, "print": int(node.get_meta("cache_print", 0))})
+	island_cache.append({
+		"id": node.id, "node": node,
+		"print": int(node.get_meta("cache_print", 0)),
+		"fields": node.get_meta("cache_fields", {}),
+	})
 	while island_cache.size() > _cache_limit():
 		var old: Dictionary = island_cache.pop_front()
 		var old_node: IslandRuntime = old.get("node")
@@ -1876,6 +1920,8 @@ func _retire_island(node: IslandRuntime) -> void:
 func _refresh_cached_island() -> void:
 	island.refresh_portals()
 	island.update_berry()
+	if is_instance_valid(island.oddities):
+		island.oddities.refresh_visit()
 	print("CACHE221 hit zone=%s cached=%d mem_mb=%.1f" % [island.id, island_cache.size(), _mem_mb()])
 
 

@@ -689,6 +689,25 @@ func _build_tide() -> void:
 	tide_cool = 0.4
 
 
+## Piece 227: a zone that comes back from the cache still holds what its oddities
+## were doing when the child left. Every oddity keeps its own state on its own
+## nodes, which is what a return should show — except the tide, which mints props
+## at a random spot in a random shape every time. A cached cove would return the
+## props of the previous visit, half-way through their life, where a rebuild
+## would leave the shore empty and then send one in. Clearing them is what a
+## rebuild's own start looks like, so this is a re-mint, not a reset of anything
+## the child did.
+func refresh_visit() -> void:
+	if zone != "cove":
+		return
+	for item: Dictionary in tide.duplicate():
+		var node: Node3D = item.node
+		if is_instance_valid(node):
+			node.queue_free()
+	tide.clear()
+	tide_cool = 0.4
+
+
 func _tick_tide(delta: float) -> void:
 	for item: Dictionary in tide.duplicate():
 		var node: Node3D = item.node
