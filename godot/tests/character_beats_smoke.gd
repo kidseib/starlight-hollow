@@ -22,6 +22,10 @@ var errors := 0
 var base := "user://character-beats-%d" % Time.get_ticks_usec()
 var mouse_look_moves := 0
 var mouse_look_fallbacks := 0
+## Radians of yaw per injected pixel, measured at boot. 0.0027 is only right at a
+## comfort sensitivity of 1.0, and the saved value scales the live gain, so an
+## assumed constant aims long and the E press misses its target (piece 200).
+var look_gain := 0.0027
 
 
 func _initialize() -> void:
@@ -43,6 +47,7 @@ func _run() -> void:
 	if game.explorer.third_person:
 		game.explorer.toggle_view()
 		await _frames(3)
+	await _measure_look_gain()
 	await _wake_meadow()
 	for page_id: String in PAGE_IDS:
 		_check(AdventureSave.STORY_PAGE_IDS.has(page_id), "%s is an allow-listed Story page" % page_id)
@@ -205,6 +210,29 @@ func _use_beat(beat: CharacterBeat) -> void:
 	await _frames(17)
 
 
+## Measure the live pixels-to-radians gain once, then put the view back.
+func _measure_look_gain() -> void:
+	var player: Explorer = game.explorer
+	player.qa_look_input = true
+	var before_yaw: float = player.rotation.y
+	var before_lead: float = player.camera_lead_yaw
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(200.0, 0.0)
+	motion.position = Vector2(root.size) * 0.5
+	root.push_input(motion)
+	for i in 8:
+		await physics_frame
+		if not is_equal_approx(player.rotation.y, before_yaw):
+			break
+	var turned: float = absf(player.rotation.y - before_yaw)
+	player.rotation.y = before_yaw
+	player.camera_lead_yaw = before_lead
+	await _frames(2)
+	if turned > 0.0001:
+		look_gain = turned / 200.0
+	print("LOOK_GAIN per_px=%.6f sensitivity=%.2f" % [look_gain, player.sensitivity])
+
+
 func _aim_at(point: Vector3) -> void:
 	# Move the view through the same mouse-motion path a player uses; qa_look_input
 	# keeps that path live even when a headless window has no captured mouse.
@@ -217,7 +245,7 @@ func _aim_at(point: Vector3) -> void:
 		if absf(diff) <= 0.04:
 			break
 		var motion := InputEventMouseMotion.new()
-		motion.relative = Vector2(-diff / 0.0027, 0.0)
+		motion.relative = Vector2(-diff / maxf(look_gain, 0.0001), 0.0)
 		motion.position = Vector2(root.size) * 0.5
 		var before_yaw := player.rotation.y
 		root.push_input(motion)
@@ -225,13 +253,13 @@ func _aim_at(point: Vector3) -> void:
 		if is_equal_approx(player.rotation.y, before_yaw):
 			if absf(wrapf(want_yaw - player.rotation.y, -PI, PI)) > 0.04:
 				mouse_look_fallbacks += 1
-				player._look(Vector2(-diff, 0.0))
+				player._look(Vector2(-diff / maxf(player.sensitivity, 0.0001), 0.0))
 				await physics_frame
 		else:
 			mouse_look_moves += 1
 	var yaw_left := wrapf(want_yaw - player.rotation.y, -PI, PI)
 	if absf(yaw_left) > 0.04:
-		player._look(Vector2(-yaw_left, 0.0))
+		player._look(Vector2(-yaw_left / maxf(player.sensitivity, 0.0001), 0.0))
 		await physics_frame
 	# Pitch is look_pitch, the state the look input sets. The chase camera
 	# rewrites camera.rotation.x every physics frame, so that child rotation is
@@ -243,7 +271,7 @@ func _aim_at(point: Vector3) -> void:
 		if absf(diff) <= 0.03:
 			break
 		var motion := InputEventMouseMotion.new()
-		motion.relative = Vector2(0.0, -diff / 0.0027)
+		motion.relative = Vector2(0.0, -diff / maxf(look_gain, 0.0001))
 		motion.position = Vector2(root.size) * 0.5
 		var before_pitch := player.look_pitch
 		root.push_input(motion)
@@ -251,13 +279,13 @@ func _aim_at(point: Vector3) -> void:
 		if is_equal_approx(player.look_pitch, before_pitch):
 			if absf(want_pitch - player.look_pitch) > 0.03:
 				mouse_look_fallbacks += 1
-				player._look(Vector2(0.0, -diff))
+				player._look(Vector2(0.0, -diff / maxf(player.sensitivity, 0.0001)))
 				await physics_frame
 		else:
 			mouse_look_moves += 1
 	var pitch_left := want_pitch - player.look_pitch
 	if absf(pitch_left) > 0.03:
-		player._look(Vector2(0.0, -pitch_left))
+		player._look(Vector2(0.0, -pitch_left / maxf(player.sensitivity, 0.0001)))
 		await physics_frame
 
 

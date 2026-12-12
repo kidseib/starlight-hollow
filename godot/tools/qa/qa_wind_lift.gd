@@ -122,7 +122,13 @@ func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
 	_check(peak >= base + 4.0, "%s: the column carries her at least 4 m up her own glide could not (%.2f)" % [view, peak - base])
 	_check(over_cap == 0, "%s: the lift stops at its cap and never throws her above it (%d frames above)" % [view, over_cap])
 	# Glide east onto the perch: the lift has ended, and the ordinary sink resumes.
-	await _turn_to(game.island.wind_perch.global_position + Vector3(0, 0.2, 0), 0.05)
+	# Forward is pressed on the first frame out of the column, and only then is the
+	# heading steered, once per airborne frame. The cap stands 0.37 m above the
+	# perch top, which is 0.45 s of sink at -0.83 m/s, and that is the whole margin:
+	# a turn taken before the first forward frame spends it, so she re-enters the
+	# column and comes down on the Falls floor (piece 200: `releases=2`,
+	# `end_y=0.55`). Steering while she glides is what a player does, and it keeps
+	# the exit readable as one leave.
 	Input.action_press("forward")
 	var released := false
 	var vy_on_release := 0.0
@@ -131,8 +137,15 @@ func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
 		if not released and not ex.in_wind:
 			released = true
 			vy_on_release = ex.velocity.y
+			var flat: Vector3 = game.island.wind_perch.global_position - ex.global_position
+			flat.y = 0.0
+			print("WIND_EXIT %s released at=%s vy=%.2f flat_speed=%.2f to_perch=%.2f" % [
+				view, str(ex.global_position), vy_on_release,
+				Vector2(ex.velocity.x, ex.velocity.z).length(), flat.length()])
 		if ex.is_on_floor() and ex.global_position.y > base + 3.0:
 			break
+		if not ex.is_on_floor():
+			await _turn_to(game.island.wind_perch.global_position + Vector3(0, 0.2, 0), 0.05)
 	Input.action_release("forward")
 	Input.action_release("jump")
 	ex.jump_hold = false

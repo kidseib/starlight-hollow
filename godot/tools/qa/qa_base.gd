@@ -27,6 +27,15 @@ var turn_injections := 0
 var pitch_injections := 0
 var look_fallbacks := 0
 var move_fallbacks := 0
+## Radians of yaw per injected pixel of mouse motion, measured at boot.
+##
+## 0.0027 is the project's mouse step at a comfort sensitivity of 1.0, but the
+## live gain is that step times the saved sensitivity, and a machine whose
+## grown-up corner left `sensitivity` at 1.2 aims 20% long with the constant.
+## A probe that converts a heading into pixels must use the number it measured,
+## not the constant, or its turns zigzag and every walk, glide and zap that
+## steers by aim misses (piece 200).
+var look_gain := 0.0027
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -91,6 +100,7 @@ func _boot(with_play_click := true) -> void:
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		explorer.qa_look_input = true
+	await _measure_look_gain()
 
 
 func _press_play() -> void:
@@ -214,6 +224,36 @@ func _mouse_move(dx: float, dy: float) -> void:
 	event.position = Vector2(root.size) * 0.5
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+
+
+## Measure the live pixels-to-radians gain once, then put the view back.
+##
+## One 200 px injection through the game's own look chain, the yaw change read
+## when it arrives, and the exact heading restored, so nothing downstream can see
+## the 200 px. A dead injected path keeps the constant and prints why: the
+## existing fallback in `_turn_to()` then carries the turn.
+func _measure_look_gain() -> void:
+	if not is_instance_valid(explorer) or explorer.camera == null:
+		return
+	var was_armed: bool = explorer.qa_look_input
+	explorer.qa_look_input = true
+	var before_yaw: float = explorer.rotation.y
+	var before_lead: float = explorer.camera_lead_yaw
+	_mouse_move(200.0, 0.0)
+	for i in 8:
+		await physics_frame
+		if not is_equal_approx(explorer.rotation.y, before_yaw):
+			break
+	var turned: float = absf(explorer.rotation.y - before_yaw)
+	explorer.rotation.y = before_yaw
+	explorer.camera_lead_yaw = before_lead
+	explorer.qa_look_input = was_armed
+	await _frames(2)
+	if turned > 0.0001:
+		look_gain = turned / 200.0
+	else:
+		print("LOOK_GAIN unmeasured (injected motion did not move the view); using %.4f" % look_gain)
+	print("LOOK_GAIN per_px=%.6f sensitivity=%.2f" % [look_gain, explorer.sensitivity])
 
 
 func _window_point(viewport_point: Vector2) -> Vector2:
@@ -381,14 +421,17 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 			if turn_injections <= 3:
 				print("TURN_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
 		var before_yaw := explorer.rotation.y
-		_mouse_move(-diff / 0.0027, 0.0)
+		_mouse_move(-diff / maxf(look_gain, 0.0001), 0.0)
 		await physics_frame
 		# A window that loses focus mid-route can still report the mouse as
 		# captured while Godot drops injected OS motion. Fall back through
 		# Explorer._look, the same input path, instead of writing rotation.
 		if is_equal_approx(explorer.rotation.y, before_yaw):
 			look_fallbacks += 1
-			explorer._look(Vector2(-diff, 0.0))
+			# `_look` scales by the live comfort sensitivity, so this correction
+			# divides by it: a saved look speed must not turn one step into an
+			# overshoot.
+			explorer._look(Vector2(-diff / maxf(explorer.sensitivity, 0.0001), 0.0))
 			await physics_frame
 
 
@@ -409,11 +452,11 @@ func _pitch_to(target: Vector3) -> void:
 			if pitch_injections <= 3:
 				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
 		var before_pitch := explorer.camera.rotation.x
-		_mouse_move(0.0, -diff / 0.0027)
+		_mouse_move(0.0, -diff / maxf(look_gain, 0.0001))
 		await physics_frame
 		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
 			look_fallbacks += 1
-			explorer._look(Vector2(0.0, -diff))
+			explorer._look(Vector2(0.0, -diff / maxf(explorer.sensitivity, 0.0001)))
 			await physics_frame
 
 

@@ -125,6 +125,13 @@ func _scenario() -> void:
 		await _frames(3)
 		_check(not is_equal_approx(slider.value, before_value),
 			"the d-pad moves a focused slider (%.2f to %.2f)" % [before_value, slider.value])
+		# Put the player's comfort value back the way it was found. This entry runs
+		# in the default data root, so the slider's own save writes the real
+		# settings file; a look sensitivity left at 1.2 there aims every later
+		# probe that steers with injected mouse motion 20% long (piece 200).
+		slider.value = before_value
+		await _frames(2)
+		print("SETTINGS197 slider=%s restored=%.2f" % [slider.name, slider.value])
 	hud._close_modal(hud.comfort)
 	await _finish_now()
 
