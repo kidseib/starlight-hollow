@@ -525,6 +525,12 @@ const WARM_SWEEP_BUDGET_MS := 0
 const SPRITE_WARM_BUDGET_MS := 4000
 
 
+## 208: how many billboard copies the stage draws. Four measured 484 ms of sweep
+## against 820-1,161 ms for all twenty, and the first turn stayed clean either
+## way, so sixteen copies were start cost for no gain this probe can see.
+const SPRITE_WARM_MAX := 4
+
+
 ## 179: a warm step only costs anything on the frame that draws it. Under load
 ## the HUD's first draw alone took 4.1-5.0 s, so past the budget the sweep stops
 ## asking for frames and hands control instead; the step it did not reach warms
@@ -633,6 +639,12 @@ func _warm_hidden_views() -> void:
 	# `docs/qa/181-first-turn.md`; the two frames below are the 11.46 warm, which
 	# cut the frame from 541-546 ms to 447-470 ms and no further.
 	warm_camera.fov = explorer.camera.fov
+	# 208: this stage measured 2,251-2,650 ms idle and 4,798-5,566 ms with 8 of 12
+	# cores busy, the largest block of the sweep, so it was measured two other ways.
+	# Removing it moved the whole cost to the next frame the sweep draws (the HUD
+	# stage rose from 148-216 ms to 2,533-2,565 ms and control did not change), and
+	# the second pose costs 4 ms because the first already compiled the view. It is
+	# one frame of real first-draw work, and the veil is the right place for it.
 	for turn in [-0.61, 0.61]:
 		var eye: Vector3 = explorer.camera.global_position
 		warm_camera.global_position = eye
@@ -724,8 +736,13 @@ func _warm_hidden_views() -> void:
 	# Measured: idle reaches this stage with ~2.8 s of sweep spent, loaded ~5.2 s.
 	var skip_sprite_warm := OS.get_environment("STARLIGHT_QA_NO_SPRITE_WARM") == "1" \
 		or Time.get_ticks_msec() - sweep_budget_start > SPRITE_WARM_BUDGET_MS
+	# 208: the stage used to draw all twenty copies in one frame, which measured
+	# 820-1,161 ms idle. Four copies measured 484 ms, and the first turn stayed
+	# clean in three runs of three (worst 16.9-20.7 ms over 300 frames, no frame over
+	# 22.2 ms), so the other sixteen bought nothing this probe can see.
+	var sprite_cap := 0 if skip_sprite_warm else SPRITE_WARM_MAX
 	for node: Node in find_children("*", "Sprite3D", true, false):
-		if skip_sprite_warm:
+		if copies.size() >= sprite_cap:
 			break
 		var source := node as Sprite3D
 		if source == null or source.texture == null:
