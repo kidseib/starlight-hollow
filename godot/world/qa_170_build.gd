@@ -252,7 +252,12 @@ func _run() -> void:
 		await _seconds(0.8)
 		ex.camera.make_current()
 		await _frames(4)
-		await _still("170-04-words")
+		# 194: the glade at dusk, the hour the evening light is judged at, then night.
+		game.progress.story["hour"] = "dusk"
+		words.hour.apply_hour("dusk", false)
+		await _seconds(0.8)
+		await _frames(6)
+		await _still("170-04-words-dusk")
 		print("BUILD170_WORDS_VIEW child=%s camera=%s middle=%s" % [
 			str(ex.global_position.round()), str(ex.camera.global_position.round()), str(middle.round()),
 		])
@@ -286,6 +291,35 @@ func _run() -> void:
 		print("BUILD170_MEADOW_VIEW child=%s camera=%s centre=%s" % [
 			str(ex.global_position.round()), str(ex.camera.global_position.round()), str(hub_middle.round()),
 		])
+		# 194: the market from the path and from 5 m, and the far-bank lantern lit.
+		# Same stands as the QA probe, so the shipped pack is judged on the frames a
+		# child walks into. The lantern is lit in memory only: no save is written.
+		ex.velocity = Vector3.ZERO
+		ex.third_person = true
+		ex.global_position = Vector3(1.2, float(hub._ground_at(1.2, 12.0)) + 0.12, 12.0)
+		ex.rotation.y = atan2(-(7.6 - 1.2), -(5.2 - 12.0))
+		await _seconds(0.7)
+		ex.camera.make_current()
+		await _frames(4)
+		await _still("170-07-market-path")
+		ex.global_position = Vector3(3.9, float(hub._ground_at(3.9, 9.2)) + 0.12, 9.2)
+		ex.rotation.y = atan2(-(7.6 - 3.9), -(5.4 - 9.2))
+		await _seconds(0.6)
+		await _frames(4)
+		await _still("170-08-market-close")
+		var lantern: Node = game.find_child("BridgeLantern", true, false)
+		_check(is_instance_valid(lantern), "the shipped pack carries the far-bank lantern")
+		if is_instance_valid(lantern):
+			var meadow_node: Node = lantern.get_parent().get_parent()
+			meadow_node._apply_bridge_lantern(true, false)
+			var globe: Vector3 = meadow_node.bridge_lantern_paper.global_position
+			ex.global_position = globe + Vector3(3.2, 0.0, 2.6)
+			ex.velocity = Vector3.ZERO
+			ex.rotation.y = atan2(-(globe.x - ex.global_position.x), -(globe.z - ex.global_position.z))
+			await _seconds(0.7)
+			await _frames(4)
+			await _still("170-09-bridge-lantern-lit")
+			print("BUILD170_LANTERN at=%s globe=%s" % [str(lantern.global_position.round()), str(globe.round())])
 	print("BUILD170_EXPORT ok=%s checks=%d failures=%d stills=%s out=%s" % [
 		str(failures == 0), checks, failures, str(stills), out_dir,
 	])

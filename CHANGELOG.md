@@ -14,6 +14,11 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The market stands in the open now.** The stalls moved out from behind the Star Tree and their counters face the path, so from the path you see three counters with goods on them and the tree frames the left of the square instead of hiding it. The pennants and the warm pool moved with them.
+- **There is something to find past the pond bridge.** A small paper lantern on the far bank lights when you point at it, and it stays lit when you come back another day.
+- **The square has a voice.** A soft bell rings once as you walk into the market. It does not repeat while you stand there.
+- **Build 11.49 is the first build with all of this.** It is also the first build where both paper lanterns are made by the same builder, so a change to one is a change to the other.
+
 - **Evening light has a second colour.** The warm sun still lights everything it can see, and the sides it cannot see now take a soft cool blue-green instead of turning muddy brown. The greens read greener, the cream stone and the lantern glow stay warm, and the pink evening sky is unchanged. Every island is a little richer: the Words glade alone shows seven more distinct colours in the same frame.
 - **Build 11.48 is the first build with the new evening light**, and with the paved way into Tallybrook Falls, the flagstone walk in, the re-stoned shelf, the extra blooms in the Words glade and the soft cool fill.
 
