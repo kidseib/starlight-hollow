@@ -37,8 +37,8 @@ const STALLS := [
 	# shadow. From the path at z 12 the tree now stands at the left edge of the
 	# square instead of across it, and the counters face the walking line.
 	{"at": Vector2(5.60, 3.40), "yaw": -1.15, "scale": 1.04, "cloth": Color("#a8322a"), "special": false, "lit": false},
-	{"at": Vector2(6.60, 6.00), "yaw": -1.15, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
-	{"at": Vector2(8.40, 0.60), "yaw": -1.15, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
+	{"at": Vector2(7.00, 4.60), "yaw": -1.15, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
+	{"at": Vector2(10.30, 7.60), "yaw": -1.15, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
 	{"at": Vector2(6.20, 17.40), "yaw": -1.55, "scale": 1.02, "cloth": Color("#1f6f6a"), "special": false, "lit": false},
 ]
 

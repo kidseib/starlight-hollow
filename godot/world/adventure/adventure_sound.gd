@@ -95,6 +95,13 @@ func _ready() -> void:
 		"rustle": _noise(0.32, 0.13),
 		"sneeze": _noise(0.16, 0.22),
 	}
+	# 193: the market bell is a baked, measured clip, not a synthesised tone —
+	# 48 kHz mono, 1.30 s, -16.00 LUFS integrated and -1.96 dBFS peak by BS.1770,
+	# built by `godot/tools/audio/make_bell.py`. Loaded once here so the square's
+	# first play does not decode on the frame the child hears it.
+	var bell := load("res://assets/audio/bell_market.wav") as AudioStream
+	if bell != null:
+		clips["bell_market"] = bell
 	_set_theme("meadow")
 	eater.play()
 

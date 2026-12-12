@@ -229,3 +229,41 @@ spoken: the first four contradicted the spine (a snoring tree, sunbeams first,
 Honey in the opening) and the last was 23 words. Their clips stay in the pack
 until a later cleanup; `opening.intro` now names `story-first-wick`, and
 `opening.cinematic` names `story-open-one`/`-two`.
+
+## The market bell (piece 193)
+
+The market's arrival sound is the first **baked effect** in the game; every other
+effect is synthesised at boot in `AdventureSound`. It was made by an offline
+script, so its loudness is a measurement, not a guess.
+
+| Fact | Value |
+|---|---|
+| File | `godot/assets/audio/bell_market.wav` |
+| Bytes | 124,844 |
+| SHA-256 | `86f79dec675ea651837cef81b8c0d9f1a210ab6735574e7cd0f68a72b4a1edaf` |
+| Format | 48 kHz mono 16-bit PCM, 1.30 s |
+| Integrated loudness | **-16.00 LUFS** (ITU-R BS.1770: K-weighting, 400 ms blocks at 100 ms hop, -70 LU absolute gate, -10 LU relative gate) |
+| Peak | **-1.96 dBFS** |
+| Gain applied | 0.6855, not ceiling-limited |
+| Maker | `godot/tools/audio/make_bell.py` (plain Python 3, no packages), SHA-256 `61da9dfc989fd122e6ad4eba1f0a4bfa3296612ab11a6b2f7c574142a3e88d1f` |
+
+**Decode step.** The clip travelled base64 in a text file with `#` header lines.
+On Windows PowerShell, in the repository root:
+
+```powershell
+$raw = Get-Content 'bell_market.wav.b64.txt' -Raw
+$clean = ($raw -split "`n" | Where-Object { $_ -notmatch '^#' }) -join ''
+[IO.File]::WriteAllBytes('bell_market.wav', [Convert]::FromBase64String($clean))
+Get-FileHash bell_market.wav -Algorithm SHA256
+```
+
+The rebuilt file was **124,844 B** with the hash above, so the shipped WAV is the
+measured one. `make_bell.py` rebuilds the same clip from scratch: a C6 bell with
+seven partials, a 12 ms noise strike, loudness measured after K-weighting, then
+one gain to -16 LUFS.
+
+**How it plays.** `AdventureSound` loads it once at boot into `clips["bell_market"]`
+and plays it through the existing `effects` `AudioStreamPlayer` at **0 dB**: the
+player, the bus and its speech ducking are unchanged. The `effects` bus sits at
+unity when nobody speaks and drops 10 dB under a line, so the bell arrives under
+narration the same way every other effect does.

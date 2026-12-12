@@ -266,3 +266,14 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
   image is added.
 - No sound was added by this pass. The market bell is an open slot and needs a
   baked clip measured at -16 LUFS.
+
+## The market bell (193)
+
+- `godot/assets/audio/bell_market.wav` — **project-generated**, not third-party.
+  Made by `godot/tools/audio/make_bell.py` in this repository (plain Python, no
+  packages): a synthesised C6 bell with a noise strike, measured at -16.00 LUFS
+  and -1.96 dBFS peak by the script's own BS.1770 implementation, then written as
+  48 kHz mono 16-bit PCM. SHA-256
+  `86f79dec675ea651837cef81b8c0d9f1a210ab6735574e7cd0f68a72b4a1edaf`.
+  No sample library, recording or third-party synth was used, so no attribution
+  row is owed beyond this one.

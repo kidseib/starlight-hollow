@@ -37,6 +37,16 @@ var meadow_extras: Array[Node3D] = []
 var sun_clock: SunClock
 var garden: MeadowGarden
 var market: MoonMarket
+## 193: one warm bell as the child first walks into the square, then quiet until
+## they leave and come back. The other allowed option was a slow clink every 6-9 s
+## while they stand there; a single arrival sound marks the place and never becomes
+## a background tick that competes with the voice.
+const SQUARE_AT := Vector2(8.0, 5.6)
+const SQUARE_RING := 7.8
+const SQUARE_REARM := 13.5
+const SQUARE_GAP := 24.0
+var square_armed := true
+var square_bell_cd := 0.0
 var workshop: TreeWorkshop
 var sound: AdventureSound
 var opening: OpeningQuest
@@ -1456,6 +1466,7 @@ func _process(delta: float) -> void:
 		_animate_ending(delta)
 	if not explorer.active:
 		sound.tick(delta, voice.playing and not voice.stream_paused, false)
+	_market_arrival(delta)
 	cheer = maxf(0.0, cheer - delta)
 	puff_hop = maxf(0.0, puff_hop - delta * 1.5)
 	if explorer.active:
@@ -1980,6 +1991,7 @@ const BRIDGE_LANTERN_AT := Vector2(-18.6, 5.2)
 var bridge_lantern: Node3D
 var bridge_lantern_glow: OmniLight3D
 var bridge_lantern_paper: MeshInstance3D
+var bridge_lantern_warm: StandardMaterial3D
 var bridge_lantern_target: ZapTarget
 
 
@@ -1998,15 +2010,15 @@ func _build_bridge_lantern() -> void:
 	# lantern left at the root stayed zappable — and save-writing — on every island.
 	world.add_child(post)
 	bridge_lantern = post
-	var wood := Scenery.material(Color("#6b4a34"))
-	var brass := Scenery.material(Color("#a67c46"), 0.05)
-	Scenery.column(post, 0.09, 1.55, Vector3(0, 0.78, 0), wood, 7)
-	Scenery.ring(post, 0.28, 0.03, Vector3(0, 0.05, 0), brass)
-	bridge_lantern_paper = Scenery.orb(post, 0.34, Vector3(0, 1.62, 0), Scenery.material(Color("#6b5540"), 0.02))
-	bridge_lantern_paper.scale = Vector3(1.0, 1.16, 1.0)
-	for i in 4:
-		var angle := TAU * float(i) / 4.0
-		Scenery.box(post, Vector3(0.03, 0.72, 0.03), Vector3(cos(angle) * 0.35, 1.62, sin(angle) * 0.35), brass)
+	# One lantern implementation for the whole Meadow (`paper_lantern.gd`): 192 had
+	# a second copy of this geometry, and that was audit finding four.
+	var wood := PaperLantern.wood()
+	var brass := PaperLantern.brass()
+	PaperLantern.post(post, 1.55, 0.09, Vector3.ZERO, wood, brass, 0.28)
+	bridge_lantern_paper = PaperLantern.globe(post, 0.34, Vector3(0, 1.62, 0), PaperLantern.cold_paper(), 1.16)
+	PaperLantern.cage(post, 0.35, 0.72, Vector3(0, 1.62, 0), brass, 0.03, 0.13)
+	# Built here, at lantern build, not on the frame the child zaps it.
+	bridge_lantern_warm = PaperLantern.warm_paper(0.55)
 	bridge_lantern_glow = OmniLight3D.new()
 	bridge_lantern_glow.light_color = Color("#ffd489")
 	bridge_lantern_glow.omni_range = 5.5
@@ -2037,18 +2049,30 @@ func _light_bridge_lantern() -> void:
 func _apply_bridge_lantern(lit: bool, pay: bool) -> void:
 	if is_instance_valid(bridge_lantern_glow):
 		bridge_lantern_glow.light_energy = 0.85 if lit else 0.0
-	if is_instance_valid(bridge_lantern_paper) and lit:
-		var warm := Scenery.material(Color("#ffd08a"), 0.5)
-		warm.emission_enabled = true
-		warm.emission = Color("#ffb968")
-		warm.emission_energy_multiplier = 0.55
-		bridge_lantern_paper.material_override = warm
+	if is_instance_valid(bridge_lantern_paper) and lit and is_instance_valid(bridge_lantern_warm):
+		bridge_lantern_paper.material_override = bridge_lantern_warm
 	if is_instance_valid(bridge_lantern_target):
 		bridge_lantern_target.queue_free()
 		bridge_lantern_target = null
 	if pay and is_instance_valid(sound):
 		sound.effect("coin")
 		sound.effect("restore")
+
+
+## A ring, not a loop. `square_armed` clears on the ring and is set again only
+## after the child walks well clear, so standing in the square is quiet and a
+## second visit is a second welcome.
+func _market_arrival(delta: float) -> void:
+	square_bell_cd = maxf(0.0, square_bell_cd - delta)
+	if not explorer.active or not is_instance_valid(explorer):
+		return
+	var gap := Vector2(explorer.global_position.x - SQUARE_AT.x, explorer.global_position.z - SQUARE_AT.y).length()
+	if gap > SQUARE_REARM:
+		square_armed = true
+	elif gap < SQUARE_RING and square_armed and square_bell_cd <= 0.0:
+		square_armed = false
+		square_bell_cd = SQUARE_GAP
+		sound.effect("bell_market")
 
 
 func _collect_berry() -> void:

@@ -103,24 +103,17 @@ func _ground(x: float, z: float) -> float:
 
 func _build() -> void:
 	position = Vector3(AT.x, _ground(AT.x, AT.z), AT.z)
-	var wood := Scenery.material(Color("#6b4a34"))
-	var brass := Scenery.material(Color("#a67c46"), 0.05)
-	Scenery.column(self, 0.10, 2.15, Vector3(0, 1.07, 0), wood, 7)
+	# One lantern implementation for the whole Meadow (`paper_lantern.gd`).
+	var wood := PaperLantern.wood()
+	var brass_material := PaperLantern.brass()
+	PaperLantern.post(self, 2.15, 0.10, Vector3.ZERO, wood, brass_material, 0.34)
 	var arm := Scenery.column(self, 0.07, 0.62, Vector3(0.28, 2.10, 0), wood, 6)
 	arm.rotation_degrees.z = -90.0
-	Scenery.ring(self, 0.34, 0.035, Vector3(0, 0.06, 0), brass)
-	paper = Scenery.orb(self, 0.42, Vector3(0.58, 1.78, 0), Scenery.material(Color("#6b5540"), 0.02))
-	paper.scale = Vector3(1.0, 1.18, 1.0)
-	paper_soft = Scenery.material(Color("#ffd08a"), 0.5)
-	paper_soft.emission_enabled = true
-	paper_soft.emission = Color("#ffb968")
-	paper_soft.emission_energy_multiplier = 0.5
+	paper = PaperLantern.globe(self, 0.42, Vector3(0.58, 1.78, 0), PaperLantern.cold_paper(), 1.18)
+	paper_soft = PaperLantern.warm_paper(0.5)
 	ember = Scenery.orb(self, 0.13, Vector3(0.58, 1.78, 0), Scenery.material(Color("#ffca7a"), ember_base))
 	ember.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for i in 4:
-		var angle := TAU * float(i) / 4.0
-		Scenery.box(self, Vector3(0.035, 0.94, 0.035), Vector3(0.58 + cos(angle) * 0.43, 1.78, sin(angle) * 0.43), brass)
-	Scenery.column(self, 0.16, 0.09, Vector3(0.58, 2.24, 0), brass, 8)
+	PaperLantern.cage(self, 0.43, 0.94, Vector3(0.58, 1.78, 0), brass_material, 0.035, 0.16)
 	glow = OmniLight3D.new()
 	glow.light_color = Color("#ffd489")
 	glow.light_energy = 0.0

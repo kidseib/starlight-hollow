@@ -821,7 +821,7 @@ func _build_places_pass() -> void:
 	lamp_glow.emission_enabled = true
 	lamp_glow.emission = Color("#ffc26f")
 	lamp_glow.emission_energy_multiplier = 1.5
-	for spot in [Vector2(5.6, 3.4), Vector2(6.6, 6.0), Vector2(8.4, 0.6)]:
+	for spot in [Vector2(5.6, 3.4), Vector2(7.0, 4.6), Vector2(10.3, 7.6)]:
 		var ground := height_at(spot.x, spot.y)
 		Scenery.orb(self, 0.19, Vector3(spot.x, ground + 2.30, spot.y), lamp_glow)
 	var pool := OmniLight3D.new()
