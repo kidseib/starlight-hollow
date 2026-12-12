@@ -14,6 +14,10 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The puzzle-help choice is four rows you can see at once.** The grown-up corner used to hide the values in a little list that opened on top of itself; now Auto, Gentle, Normal and Stretch stand as four rows. The d-pad walks them, A chooses, and a thumb taps one.
+- **The keys screen lets you out with B.** Choose a key and change your mind: B stops the wait, the old key stays, and nothing is bound. B again closes the screen and puts you back on the button that opened it, so a player with a pad and no keyboard is never stuck.
+- **Build 11.50 is the first build with both of these.**
+
 - **The market stands in the open now.** The stalls moved out from behind the Star Tree and their counters face the path, so from the path you see three counters with goods on them and the tree frames the left of the square instead of hiding it. The pennants and the warm pool moved with them.
 - **There is something to find past the pond bridge.** A small paper lantern on the far bank lights when you point at it, and it stays lit when you come back another day.
 - **The square has a voice.** A soft bell rings once as you walk into the market. It does not repeat while you stand there.
