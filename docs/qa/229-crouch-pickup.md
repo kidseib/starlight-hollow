@@ -212,7 +212,23 @@ save is loaded.
 
 ## Suite
 
-Filled in below with the runner's own summary, on a clean committed tree.
+`godot/tools/qa/windows/qa.ps1 -Out build/qa/229-suite2` on `2761e70`, tree clean:
+
+```
+commit=2761e7042b29d86c56ea69cf99c889ec7c2b39c7
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**The first suite run (`build/qa/229-suite`) passed too** — 68 entries, 3,094
+pass-lines, 0 fail-lines, exit 0 — but its summary says `tree=dirty`, because
+Godot wrote the two new scripts' `.uid` sidecars during the run. They are
+committed (`2761e70`) and the suite was run again in a fresh folder; the block
+above is the clean one.
 
 ## What is not proven
 
