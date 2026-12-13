@@ -71,7 +71,7 @@ claim more than it shows.
 
 ## Exactly what code was added
 
-**`godot/world/adventure/meadow_bundle.gd`** (new, 214 lines) — the prop and its
+**`godot/world/adventure/meadow_bundle.gd`** (new, 231 lines) — the prop and its
 one rule. `AT = Vector2(-6.60, 26.40)`, `REACH = 2.4`, `HOLD_TIME = 0.9`,
 `FLAG = "meadow-bundle-open"`, `PROMPT = "✦  Hold to lift the bundle"`. It builds:
 
