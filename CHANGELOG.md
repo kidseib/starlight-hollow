@@ -14,7 +14,9 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **You can float down on a paper sail.** Jump, then keep holding the jump button: a little paper-boat sail opens in your free hand, you lean into the drift, and you come down slowly instead of falling. A gentle press steers you where you want to go, sharper in the air than on the ground. The first time you have room to try it, one short line tells you. The sail closes the moment you touch the ground.
 - **There is a small thing to find in every place.** Hold your hand on it for a moment and it lifts, with a warm glow that climbs while you hold it, a soft chime, and a little burst of light. A stone with a hole behind a rock in the Meadow, a honey drop behind a crate at the market, a tin bell at a cairn on the Peaks, a paper bird under a leaning board in the Words, sea glass in a stone pool on the Cove shore, and a wind shell on a Falls ledge you can only reach by floating down on your sail. Six things, no counter and no list: a child who finds none still finishes the game.
+- **Build 11.54 is the first build with the sail and the six things to find.**
 - **The market looks like a market.** The three stalls now carry cloth awnings and cloth over their counters, with goods set out along the front, and a small brass bell on its own frame rings once as you walk into the square. A barrel and a stack of crates stand beside the counters.
 - **The far bank of the bridge has something to walk to.** A pale stone gate with a lit lantern under its lintel stands across the bridge, so the way over leads to a warm doorway instead of a hedge.
 - **There is a cloth bundle on a bench in the Meadow.** Hold your hand on it and it lifts, with a warm glow that climbs as you hold; it stays found when you come back.

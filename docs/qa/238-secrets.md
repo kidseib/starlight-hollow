@@ -10,12 +10,20 @@ branch `godot-development`, tree clean — checked before anything was written.
 Every number below comes from a log or a still this piece wrote; the file is
 named beside each table.
 
+**Correction (audit 239, 13 December 2026).** Three sentences in this note were
+wrong when it was written. They are fixed where they stand, wording only; no
+code, save or build changed. The finds use **three** shared materials, not two;
+the find body is scaled **1.25 against the bundle's 1.30** and so is slightly
+smaller, not 1.25× it; and still `238-01` hides its ring behind the rock. Audit
+detail: `docs/qa/239-audit-237-238.md`.
+
 ## 1. The six, where each one is, and why a child looks there
 
 One prop class, `godot/world/adventure/found_secret.gd`, and six spots. Each
 prop is built from `Scenery` primitives — no model file, no Blender, no texture
-— and each is two materials off two statics the class holds, so all six cost the
-same two shader programs (224's rule) and no per-prop material.
+— and each is built from **three** shared materials minted once on the class
+(`_stone`, `_cream`, `_warm`), so all six cost the same **three** shader programs
+(224's rule) and no per-prop material.
 
 | Where | The thing | The cover it hides behind | Why a child looks there |
 | --- | --- | --- | --- |
@@ -26,8 +34,8 @@ same two shader programs (224's rule) and no per-prop material.
 | Words | a folded paper bird, wing lifted | two timber boards leaning together in the shade | it is off the page-stone path, where the shade is |
 | Cove | a piece of sea glass in a ring of pale stone | five grey stones round a shallow pool on the open shore | the stones are the only shape on that stretch of shore |
 
-Sizes: the prop body is 1.25× the bundle's, because 229's bundle reads at 8 m at
-1.30 and a find that is smaller is grass with a dot on it. In the stills the find
+Sizes: the prop body is scaled **1.25**, just under the bundle's **1.30**; a find
+much smaller than the bundle is grass with a dot on it. In the stills the find
 measures **61–81 px of 1050** at ten metres from the chase camera (probe line
 `S238_SIZE`), which is bigger than 229's bundle read at its still distance.
 
@@ -182,7 +190,7 @@ were looked at.** The caption is what is in the frame, not what was meant:
 
 | File | What the frame shows |
 | --- | --- |
-| `238-01-meadow-rock-final.png` | night-blue grass, fireflies, a tree with a lantern; a pale stone with a broken top and a **warm ring and a gold bead at its left flank**; the trail runs away on the right. The child is small, centre-bottom, facing it. |
+| `238-01-meadow-rock-final.png` | dark grass, fireflies, a tree with a lantern; a pale stone with a broken top and a **gold bead with a warm glow at its left flank** — the ring is behind the rock from this side, as §12 says; the trail runs away on the right. The child is small, centre-bottom, facing it. |
 | `238-02-market-drop-final.png` | the market square: a stall with a blue awning on the left, a round counter with a **pumpkin** on it to the right, hanging lights and a paper sign; a **small cream crate with a gold ball of light beside it** ahead of the child, between the two. |
 | `238-03-falls-ledge-final.png` | the child standing on the wind ledge itself — a moss-green square with a pale cream lip, hanging over a **teal valley far below**; the warm ring and shell are two steps in front of her, and the HUD names `The Counting Falls • Tallybrook Falls`. |
 | `238-04-peaks-cairn-final.png` | grey scree with pale flowers, a tall dark pattern board on the left, a sun-dial frame behind; **a four-slab cairn with a bright warm pool of light round its foot**, the child walking up the sunbeam toward it. |
