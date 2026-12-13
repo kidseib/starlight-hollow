@@ -212,21 +212,35 @@ same script; this piece does not, and no bar was moved.
 
 ## Suite
 
-`godot/tools/qa/windows/qa.ps1 -Out build/qa/228-suite`, on a clean tree at
-`1652d07`. `godot/build/qa/228-suite/suite-summary.txt`:
+`godot/tools/qa/windows/qa.ps1 -Out build/qa/228-suite4`, on a clean tree at
+`ed4ff9a`. `godot/build/qa/228-suite4/suite-summary.txt`:
 
-SUITE2_PLACEHOLDER
+```
+suite run 2026-12-13 00:07:36 UTC
+commit=ed4ff9a12541c65f486c29ada40e0672ee3ab4ce
+tree=clean
+entries=68
+pass-lines=3094
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
 
 Same 68 entries and the same 3,094 pass-lines as 212–227. No bar was moved and
 no ceiling raised.
 
-**Two runs before this one are recorded, not dropped.** The first (`build/qa/228-suite`)
-read `tree=dirty` at `f181291` because this note was untracked while it ran —
-every entry still passed. The second (`build/qa/228-suite2`) was green and clean
-at `26cc3bb`, and then the stripe instances' height was corrected: the cloth
-stripes were drawn at the shared tab mesh's 0.34 m height, so they read as small
-patches instead of full-height bands. That is a scale on two MultiMesh instances,
-and the suite was run once more for it.
+This is the run on the pushed code. Three runs before it are recorded, not
+dropped:
+
+- `build/qa/228-suite` read `tree=dirty` at `f181291` because this note was
+  untracked while it ran — every entry still passed.
+- `build/qa/228-suite2` was green and clean at `26cc3bb`, before the cloth
+  stripes' height was corrected: one mesh serves the whole MultiMesh, so the
+  stripes drew at the tab's 0.34 m and read as small patches instead of
+  full-height bands. Their size is now a scale on the instance.
+- `build/qa/228-suite3` was started at `ed4ff9a` and cut off by a machine
+  restart at 4 of 68 entries, so it is not a result. The run quoted above
+  (`build/qa/228-suite4`) replaces it.
 
 ## What is still not proven
 
