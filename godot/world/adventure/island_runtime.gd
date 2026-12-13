@@ -222,7 +222,7 @@ func _ready() -> void:
 			var body := child as StaticBody3D
 			if body != null:
 				body.collision_layer |= TERRAIN_LAYER
-		if id == "words":
+		if id in RIM_WALL_ZONES:
 			_build_rim_wall(walkable as Node3D)
 		var scenery := StorybookScenery.new()
 		scenery.setup(id, definition, landscape, _scenery_exclusions())
@@ -896,6 +896,11 @@ func _terrain_height(x: float, z: float) -> float:
 ##
 ## The height comes from the hull points' own vertices, not a ray: the terrain
 ## collider is created in this same frame and a ray would not see it yet.
+## 241: the Falls and the Cove join the Words. Audit 239 flew both lips: a jump
+## and a sail left the walkable mesh, and the leash snapped her 59 m back to the
+## spawn. Each zone gets the same invisible ribbon at its own lip; it is the walk
+## frame's outline, so it cannot cut a path that stays on the walkable mesh.
+const RIM_WALL_ZONES := ["words", "falls", "cove"]
 const RIM_INSET := 0.45
 const RIM_HEIGHT := 6.0
 const RIM_HEADINGS := 96

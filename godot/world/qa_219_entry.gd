@@ -187,6 +187,21 @@ func _dump_state() -> void:
 	lines.append("lantern=%s next=%s" % [
 		str(island.zone_lantern.zone) if is_instance_valid(island.zone_lantern) else "-",
 		str(island.zone_lantern.next_zone) if is_instance_valid(island.zone_lantern) else "-"])
+	# Piece 241: the two colliders the export has to carry. `--script` cannot run in
+	# a packed build, so this probe's own log is the export's evidence for them.
+	var rim: PackedVector2Array = island.get("rim_outline")
+	lines.append("rim241 walls=%d lip=%d" % [int(island.get("rim_walls")), rim.size()])
+	var sluice: Node3D = island.get("sluice")
+	if is_instance_valid(sluice):
+		var blocker: StaticBody3D = sluice.get("gate_blocker")
+		if is_instance_valid(blocker):
+			for child in blocker.get_children():
+				var shape := child as CollisionShape3D
+				if shape != null and shape.shape is BoxShape3D:
+					var box := shape.shape as BoxShape3D
+					lines.append("gate241 size=%s top=%.3f open=%s layer=%d" % [
+						str(box.size), shape.global_position.y + box.size.y * 0.5,
+						str(sluice.is_open), int(blocker.collision_layer)])
 	var nodes := PackedStringArray()
 	_walk_visible(island, island, nodes)
 	nodes.sort()

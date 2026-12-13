@@ -3,6 +3,17 @@ extends Node3D
 
 signal opened
 
+## The gate's drawn frame. The collider is derived from these, so the block and
+## the picture cannot drift apart again (241): the posts run 1.72 ± 3.48 / 2, and
+## the crossbar's top is 3.40 + 0.16 / 2 = 3.48, the highest thing on the gate.
+const GATE_POST_H := 3.48
+const GATE_POST_Y := 1.72
+const GATE_BAR_Y := 3.40
+const GATE_BAR_H := 0.16
+const GATE_PLANK_W := 2.05
+const GATE_PLANK_H := 1.38
+const GATE_PLANK_Y := 0.69
+
 var target: ZapTarget
 var gate_blocker: StaticBody3D
 var diverted_water: Node3D
@@ -65,17 +76,24 @@ func build(wheel_quest: IslandQuest, ground: Callable) -> void:
 
 	var gate_z := span * 0.43
 	for x in [-1.19, 1.19]:
-		Scenery.box(deck, Vector3(0.19, 3.48, 0.23), Vector3(x, 1.72, gate_z), timber)
-		Scenery.orb(deck, 0.12, Vector3(x, 3.56, gate_z), brass)
-	Scenery.box(deck, Vector3(2.58, 0.16, 0.30), Vector3(0, 3.40, gate_z), timber)
+		Scenery.box(deck, Vector3(0.19, GATE_POST_H, 0.23), Vector3(x, GATE_POST_Y, gate_z), timber)
+		Scenery.orb(deck, 0.12, Vector3(x, GATE_POST_H + 0.08, gate_z), brass)
+	Scenery.box(deck, Vector3(2.58, GATE_BAR_H, 0.30), Vector3(0, GATE_BAR_Y, gate_z), timber)
 	gate = Node3D.new()
 	deck.add_child(gate)
 	gate.position = Vector3(0, 0.12, gate_z)
 	for i in 5:
-		Scenery.box(gate, Vector3(0.11, 1.38, 0.13), Vector3(-0.83 + i * 0.415, 0.69, 0), timber)
+		Scenery.box(gate, Vector3(0.11, GATE_PLANK_H, 0.13), Vector3(-0.83 + i * 0.415, GATE_PLANK_Y, 0), timber)
 	for y in [0.30, 1.13]:
-		Scenery.box(gate, Vector3(2.05, 0.15, 0.16), Vector3(0, y, 0), board)
-	gate_blocker = _solid(deck, Vector3(2.05, 1.45, 0.18), gate.position + Vector3.UP * 0.69)
+		Scenery.box(gate, Vector3(GATE_PLANK_W, 0.15, 0.16), Vector3(0, y, 0), board)
+	# 241: the blocker is the frame the child can see, not a 1.45 m panel under it.
+	# A jump cleared the old panel by 0.54 m and the sail carried her 5.8 m past the
+	# gate's own exit, so the closed gate could be skipped. Its top is the crossbar's
+	# own top (`GATE_BAR_Y + GATE_BAR_H / 2`), which is the highest thing drawn; its
+	# width is the plank span, which sits inside the posts. The deck is the floor, so
+	# the block runs from the deck up to that top with no gap at the bottom.
+	var gate_top := GATE_BAR_Y + GATE_BAR_H * 0.5
+	gate_blocker = _solid(deck, Vector3(GATE_PLANK_W, gate_top, 0.18), Vector3(0, gate_top * 0.5, gate_z))
 	gate_blocker.name = "SluiceGateBlocker"
 
 	diverted_water = Node3D.new()
