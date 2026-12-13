@@ -23,6 +23,9 @@ var music: AudioStreamPlayer
 var eater: AudioStreamPlayer
 var eater_dark := true
 var wind_bed: AudioStreamPlayer
+## The glide's own air. Its own player, so the opening's bed and the sail cannot
+## start or stop each other.
+var glide_bed: AudioStreamPlayer
 var ambient: AudioStreamPlayer
 var effects: AudioStreamPlayer
 var steps: AudioStreamPlayer
@@ -151,6 +154,24 @@ func wind_on(on: bool) -> void:
 		wind_bed.play()
 	elif is_instance_valid(wind_bed):
 		wind_bed.stop()
+
+
+## The glide: the same soft noise the world uses, held at -14 dB so it sits under
+## the voice, looped so a long drift has no seam. Silent the frame the sail shuts.
+func glide_wind(on: bool) -> void:
+	if on:
+		if glide_bed == null:
+			glide_bed = AudioStreamPlayer.new()
+			var noise := _noise(1.4, 0.10)
+			noise.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			noise.loop_end = roundi(1.4 * RATE)
+			glide_bed.stream = noise
+			glide_bed.volume_db = -14.0
+			add_child(glide_bed)
+		if not glide_bed.playing:
+			glide_bed.play()
+	elif is_instance_valid(glide_bed) and glide_bed.playing:
+		glide_bed.stop()
 
 
 func _theme_stream(id: String) -> AudioStreamWAV:
@@ -433,6 +454,8 @@ func stop() -> void:
 		eater.stop()
 	if is_instance_valid(wind_bed):
 		wind_bed.stop()
+	if is_instance_valid(glide_bed):
+		glide_bed.stop()
 	ambient.stop()
 	effects.stop()
 	steps.stop()

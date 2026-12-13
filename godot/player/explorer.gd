@@ -21,6 +21,13 @@ signal bounced(pad_name: String)
 signal wind_caught
 signal wind_released
 signal view_changed(third_person: bool)
+## The sail opened, and closed again. The wind loop starts and stops with these,
+## so the sound cannot outlive the move.
+signal glide_started
+signal glide_ended
+## The first time she is in the air with room to glide and has not used it yet.
+## The HUD answers with one short line, once; the world never asks twice.
+signal glide_hint
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -127,6 +134,19 @@ var grab_shelf: Node3D = null
 var last_jump_usec := 0
 var grab_latency_ms := -1.0
 var gliding := false
+## The sail in her free hand: built once, shown only while gliding.
+var sail: Node3D
+## The bone the sail is held by; only its position is read, so the sail can stay
+## upright while the arm swings out in the glide pose.
+var sail_hand := -1
+## Counts sail openings so a probe can prove the move ran without a picture.
+var glide_starts := 0
+## Set by the world while a beat owns her hands: the carried lantern, a travel
+## veil, or anything that already deactivates her. The sail stays furled.
+var glide_blocked := false
+## The one-time hint has been given. Once a session, not once a fall.
+var glide_hinted := false
+var was_gliding := false
 ## The wind: one force on top of the glide, never a retune of it.
 var in_wind := false
 var wind_catches := 0
@@ -168,6 +188,13 @@ const GLIDE_FALL := -1.35
 const GLIDE_GRAVITY := 5.2
 const GLIDE_CARRY := 7.8
 const GLIDE_MIN_AIR := 0.18
+## Air steering while the sail is open, a little sharper than the ground's own
+## 58 m/s^2 so a child can curve her drift. The rest of the air keeps AIR_ACCEL.
+const GLIDE_STEER := 66.0
+## How far the ground below has to be, and for how long she has to have been
+## airborne, before the one-time hint is worth showing.
+const GLIDE_HINT_AIR := 0.30
+const GLIDE_HINT_ROOM := 0.90
 const CAMERA_CLEARANCE := 0.17
 ## The chase camera: 4 m behind, 1.8 m up, 0.85 m to the side (about 12 deg).
 ## The side offset is what lets the stride read past the cape and keeps the
@@ -195,6 +222,7 @@ func _ready() -> void:
 				anim.loop_mode = Animation.LOOP_LINEAR
 		body_player.play("idle")
 	_build_held_blaster()
+	_build_sail()
 	_apply_view()
 	_camera_probe = SphereShape3D.new()
 	_camera_probe.radius = CAMERA_CLEARANCE
@@ -293,6 +321,53 @@ func _build_held_blaster() -> void:
 	held_whisk.visible = false
 
 
+## The sail rides the free left hand, so the Starbolt in the right hand stays in
+## her grip. It is a paper boat's sail on a short stick: three primitives, three
+## shared materials, no texture and no new animation file. It is hidden on every
+## frame she is not gliding, so a walk, a jump and a landing cost nothing.
+func _build_sail() -> void:
+	if body_skeleton == null or body_skeleton.find_bone("hand.L") < 0:
+		push_warning("Explorer: no hand.L bone, the child cannot hold the sail")
+		return
+	sail_hand = body_skeleton.find_bone("hand.L")
+	sail = PaperSail.new()
+	add_child(sail)
+	sail.visible = false
+
+
+## One place for everything the move looks like: the sail's visibility, the
+## body's lean, and the bank into the steer. Visibility is written in the same
+## physics frame the state changes, so the sail is gone the frame the glide ends.
+func _set_glide_look(delta: float) -> void:
+	var on := gliding and active
+	if gliding != was_gliding:
+		was_gliding = gliding
+		if gliding:
+			glide_starts += 1
+			glide_started.emit()
+		else:
+			glide_ended.emit()
+	if is_instance_valid(sail):
+		sail.visible = on
+		if on and sail_hand >= 0 and body_skeleton != null:
+			# Seated at the hand, held upright: a mast that lay along the swinging
+			# arm would read as a wing, not a sail.
+			sail.global_position = body_skeleton.global_transform * body_skeleton.get_bone_global_pose(sail_hand).origin
+			# Turned a third of a right angle off her own heading so the chase camera,
+			# which sits behind her, sees the paper and not only its edge.
+			sail.global_basis = Basis(Vector3.UP, rotation.y + 0.55) * Basis(Vector3.RIGHT, -0.20)
+	if not is_instance_valid(body):
+		return
+	# The fall pose is the clip; this is the shape it is held in. The lean is
+	# small enough that the chase camera's aim does not change, and the bank is
+	# read from the sideways speed so a turn curves the whole child.
+	var lean := -0.24 if on else 0.0
+	var bank := clampf(-velocity.dot(basis.x) * 0.055, -0.42, 0.42) if on else 0.0
+	var k := 1.0 - exp(-delta * (7.0 if on else 12.0))
+	body.rotation.x = lerp_angle(body.rotation.x, lean, k)
+	body.rotation.z = lerp_angle(body.rotation.z, bank, k)
+
+
 ## Where the fist closes on each prop, in the prop's own space, and how far down
 ## the fingers that point sits. The prop's -Z is its forward (the blaster's
 ## muzzle, the whisk's brush).
@@ -341,6 +416,15 @@ func _seat_one(prop: Node3D, tool: String) -> void:
 
 func set_active(value: bool) -> void:
 	active = value
+	if not value and was_gliding:
+		# The hand is taken (a pause, a menu, a beat): the sail closes and its
+		# loop goes with it, on the frame she loses control, not on the frame she
+		# gets it back.
+		was_gliding = false
+		glide_ended.emit()
+	gliding = false
+	if is_instance_valid(sail):
+		sail.visible = false
 	_apply_view()
 
 	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
@@ -447,6 +531,7 @@ func _handle_touch(event: InputEvent) -> void:
 func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
 	grab_shelf = shelf
 	grab_state = 1
+	gliding = false
 	grab_t = 0.0
 	grab_rise = rise
 	grab_from = global_position
@@ -494,6 +579,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if grab_state > 0:
 		_grab(delta)
+		_set_glide_look(delta)
 		_drive_body(delta)
 		return
 	var move := Input.get_vector("left", "right", "forward", "back") + thumb
@@ -512,7 +598,9 @@ func _physics_process(delta: float) -> void:
 			if shelf.can_grab(global_position):
 				_begin_grab(shelf)
 				return
-	var accel := GROUND_ACCEL if grounded else AIR_ACCEL
+	# The ground keeps its 58 m/s^2 and the plain air its 34; a glide steers a
+	# little sharper than a walk so the sail can be curved where it is going.
+	var accel := GROUND_ACCEL if grounded else (GLIDE_STEER if gliding else AIR_ACCEL)
 	if direction.length_squared() > 0.001:
 		var target_speed := WALK_SPEED * (1.12 if gliding else 1.0)
 		velocity.x = move_toward(velocity.x, direction.x * target_speed, accel * delta)
@@ -532,9 +620,13 @@ func _physics_process(delta: float) -> void:
 	jump_buffer = JUMP_BUFFER_TIME if pending_jump else maxf(0.0, jump_buffer - delta)
 	if not grounded:
 		glide_time += delta
+		# A beat that takes her hands mid-glide closes the sail there and then; a
+		# sail held open over a fall is the one thing this move must never show.
+		if glide_blocked:
+			gliding = false
 		var holding_jump := jump_hold or Input.is_action_pressed("jump")
 		var column: Node3D = _wind_at(global_position)
-		if column != null and holding_jump and velocity.y < column.LIFT_SPEED:
+		if column != null and holding_jump and not glide_blocked and velocity.y < column.LIFT_SPEED:
 			# The wind outranks the sink while she holds the glide inside it: the
 			# same glide climbs at the column's own rate. It stops at the cap,
 			# because `contains` is false above it, and the sink resumes there.
@@ -550,13 +642,21 @@ func _physics_process(delta: float) -> void:
 			velocity.z = move_toward(velocity.z, to_axis.z * 1.2, AIR_ACCEL * 0.5 * delta)
 		elif velocity.y > 0.0 and not holding_jump and not spring_air:
 			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * JUMP_CUT * delta)
-		elif velocity.y <= 0.0 and holding_jump and not spring_air and glide_time >= GLIDE_MIN_AIR:
+		elif velocity.y <= 0.0 and holding_jump and not spring_air and not glide_blocked and glide_time >= GLIDE_MIN_AIR:
 			gliding = true
 			velocity.y = move_toward(velocity.y, GLIDE_FALL, GLIDE_GRAVITY * delta)
 			_glide_carry(direction, delta)
 		else:
 			var apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
 			velocity.y -= GRAVITY * apex * delta
+		# The one-time hint waits for a real fall with ground under it, so it is
+		# not spent on a hop off a kerb or a step off a boulder.
+		if not gliding and not glide_hinted and not spring_air and velocity.y < 0.0 \
+				and glide_time > GLIDE_HINT_AIR and not glide_blocked:
+			var below := _ground_below(global_position)
+			if below > -1.0e8 and global_position.y - below > GLIDE_HINT_ROOM:
+				glide_hinted = true
+				glide_hint.emit()
 		_wind_state(column != null and gliding and not grounded)
 	if grounded:
 		_wind_state(false)
@@ -588,6 +688,13 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		pad_peak_y = maxf(pad_peak_y, global_position.y)
 	was_grounded = is_on_floor()
+	# Any landing furles the sail. A glide reaches the floor at 1.35 m/s, which is
+	# under the 2.0 m/s the landing block below treats as a land, so a soft glide
+	# used to leave the sail open and the 1.12x glide speed on while she walked.
+	# Piece 237's probe found it: `gliding=true` on the floor.
+	if was_grounded:
+		gliding = false
+		glide_time = 0.0
 	if was_grounded and not was_floor and fall_speed < -2.0:
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
 		landed.emit()
@@ -729,6 +836,7 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(whisk_particles):
 			whisk_particles.emitting = false
 		whisk.rotation.z = 0.0
+	_set_glide_look(delta)
 	_drive_body(delta)
 
 

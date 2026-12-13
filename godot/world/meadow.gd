@@ -223,6 +223,17 @@ func _ready() -> void:
 		_landing_dust()
 	)
 	explorer.wind_caught.connect(func() -> void: sound.effect("wind"))
+	# The sail: one soft loop that starts with the glide and stops with it, so the
+	# sound can never outlive the move. It is the same noise the world already
+	# makes, held lower than the voice.
+	explorer.glide_started.connect(func() -> void:
+		hud.clear_hint()
+		sound.glide_wind(true)
+	)
+	explorer.glide_ended.connect(func() -> void: sound.glide_wind(false))
+	# The first glide is taught once, in the HUD's own badge, on the first fall
+	# that has room for it. Seven words a seven-year-old already reads.
+	explorer.glide_hint.connect(func() -> void: hud.show_hint("↑  Hold to float down on your sail"))
 	explorer.landed.connect(func() -> void:
 		sound.effect("land")
 		_landing_dust()
@@ -2567,7 +2578,18 @@ func _mystery_clue() -> void:
 			# itself waits at the Star Tree, where it is used.
 
 
+## The beats that own the child's hands, asked each frame: the carried lantern,
+## and any travel veil. A beat that pauses her already does it through
+## `set_active`, so it needs no line here. The opening arc is not one of these:
+## it filters teacher text and leaves her in control.
+func _glide_blocked() -> bool:
+	if is_instance_valid(star_lantern) and star_lantern.carrying:
+		return true
+	return is_instance_valid(entry_beat)
+
+
 func _update_prompt() -> void:
+	explorer.glide_blocked = _glide_blocked()
 	# The first three zones demonstrate with a warm stone or prop, never with a
 	# line of teacher text in the HUD. The dedicated opening cues live in
 	# StarlightLantern and LessonStation; this layer stays quiet.

@@ -35,6 +35,10 @@ var practice_step := -1
 var opening_count := 0
 var opening_total := 0
 var prompt_text := ""
+## One short first-time line, drawn in the prompt's own band. It is taught once
+## and it follows the caption card, not the caption timer (piece 232's rule).
+var hint_text := ""
+var hint_time := 0.0
 ## Preview text drawn for one covered warmup frame so every glyph the task
 ## card, goal, prompt and solve badge need is rasterized at the real sizes.
 var glyph_warm_text := ""
@@ -249,6 +253,12 @@ func _process(delta: float) -> void:
 	hit_flash = maxf(0.0, hit_flash - delta * 4.5)
 	if playing or _captioned_hold:
 		caption_time = maxf(0, caption_time - delta)
+	if playing:
+		# The hint's own short life, not a caption's: it is up for a few seconds
+		# on the first fall that has room for it, and never again.
+		hint_time = maxf(0.0, hint_time - delta)
+		if hint_time <= 0.0:
+			hint_text = ""
 	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled
 	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
@@ -492,7 +502,11 @@ func _draw() -> void:
 	# the game down for the whole timer, with nothing on screen to say why. A card
 	# that is really up still holds the badge: the badge is wider than the card and
 	# sits inside its band, so it would poke out at the sides.
-	if not prompt_text.is_empty() and not caption_card.visible:
+	if not hint_text.is_empty() and not caption_card.visible:
+		# A first-time line takes the band while it is up; the prompt returns when
+		# it goes, so a child never reads two lines at once.
+		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), hint_text, 19 if large_ui else 17, HINT_TEXT)
+	elif not prompt_text.is_empty() and not caption_card.visible:
 		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, PROMPT_TEXT)
 	if explorer.touch_mode:
 		var spots := explorer.controls()
@@ -576,6 +590,19 @@ func set_opening(found: int, total: int) -> void:
 ## The world writes its prompts with keyboard words. A pad shows its own.
 func set_prompt(value: String) -> void:
 	prompt_text = _device_words(value)
+
+
+## One short teaching line in the prompt's band, for the first fall with room to
+## glide. The words are picked by the caller; a pad sees the pad's own button.
+func show_hint(value: String, seconds := 6.0) -> void:
+	hint_text = _device_words(value)
+	hint_time = seconds
+	queue_redraw()
+
+
+func clear_hint() -> void:
+	hint_text = ""
+	hint_time = 0.0
 
 
 func _device_words(value: String) -> String:
