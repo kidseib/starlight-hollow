@@ -7,6 +7,11 @@ opened. No new content, no save key, no perf bar, no version bump.
 Start: `HEAD = origin = ca759a9f5e6753814da86befac5af048ed14d3dd`, branch
 `godot-development`, tree clean.
 
+**Corrections.** Audit 242 (`docs/qa/242-audit-241.md`) found three wrong lines in
+this note; they are corrected where they stand and marked, and piece 243
+(`docs/qa/243-ramp-and-lip.md`) fixed the ramp the last line was about. Nothing
+else in the note moved.
+
 ## 1. Hole 1 — the Falls sluice gate
 
 The gate is drawn inside a 3.48 m frame, but its blocker was a 1.45 m panel under
@@ -32,6 +37,13 @@ span 2.05, its depth is unchanged at 0.18, and it runs from the deck (y 0) to th
 top instead of starting 0.085 up. The frame is drawn exactly as before: the same
 posts, brass balls, crossbar, five spindles and two rails.
 
+**Correction (audit 242).** 3.48 m is the highest *collidable* point, not the
+highest point drawn: the two brass balls reach **3.68 m** over the deck, 0.20 m
+above the crossbar. They are 0.12 m decor with no collider on either side of the
+blocker, so nothing can stand on them and no route goes over them; the blocker's
+height is right, but the sentence that called the crossbar the highest thing on
+the gate was false.
+
 **Measured, before and after, from the stand at `(7, 0, 18)`.** The stand is the
 one 239 flew, on the entry side; `top` is the blocker's highest point in world
 space.
@@ -56,21 +68,34 @@ passes at **0.80 m left of centre, at the centre, and 0.80 m right of centre**,
 each in 22 frames. The clear gap between the posts is 2.19 m, so those three
 walks span the full width the gate opens.
 
-**One thing found on the way in, not fixed:** the approach from `(7, 0, 18)` has
-a **0.22 m terrain step at z = 17** (`GroundProbe` 0.00 → 0.22) that stops a plain
-walk; the probe walks, jumps once when the step stops her, and then reaches the
-deck and passes the open gate. That step is old ground geometry and is not one of
-239's holes, so this pass left it alone and says so here.
+**Correction (audit 242) and the fix (243).** This note said the approach has a
+"0.22 m terrain step at z = 17". That was false. The ground there is flat
+(0.211–0.216 for three metres); what stopped her is the sluice ramp's own foot,
+**0.66 m** above the terrain. The foot's height came from `_on_ground`, a
+layer-1 ray, which caught the top of a **village stall** standing beside the path
+(0.878 m), so the ramp began 0.66 m up and sloped *down* to the deck. A plain walk
+stopped 2.13 m short. Piece 243 put the foot on the terrain layer and rebuilt the
+slab so its walked surface runs from the ground (0.19 m) to the deck's top
+(0.48 m); the same walk now reaches the deck, 0.43 m from the shut gate, and
+crosses it when open. Details in `docs/qa/243-ramp-and-lip.md`.
 
 ## 2. Hole 2 — the Falls lip and the Cove lip
 
 239 flew both lips: a jump and a sail left the walkable mesh, and the leash
 (`radius × 0.982` = **56.96 m**, or `y < −18`) snapped her 59 m back to the
 spawn. **What the Words already had** is not a rock or a hedge: it is
-`_build_rim_wall`, a closed ribbon of the walkable mesh's own outline, **inset
-0.45 m, 6 m tall, 96 headings, invisible** (`MeshInstance3D.visible = false`,
+`_build_rim_wall`, a closed ribbon of the walkable mesh's own outline, **6 m tall,
+96 headings, invisible** (`MeshInstance3D.visible = false`,
 `create_trimesh_collision`, one-sided trimesh fixed with
-`backface_collision = true`). It draws nothing and has no light. Falls and Cove
+`backface_collision = true`).
+
+**Correction (audit 242).** There is **no inset**: the ribbon is built on the lip
+points themselves, and the constant `RIM_INSET := 0.45` was declared and never
+read. It is not true that it sits 0.45 m inside the lip. It has no inset, which
+is the good part — it takes no ground from the child — but the description was
+wrong. 243 deleted the dead constant. The strip was **1 m** below the sampled lip
+height and 5 m above it; 243 kept the 5 m above and deepened the skirt to 6 m,
+measured against the ground under all 24 headings of both rings. It draws nothing and has no light. Falls and Cove
 now use the same builder (`RIM_WALL_ZONES := ["words", "falls", "cove"]`).
 
 | Zone | Ring points | Shape owners | East lip | North lip |

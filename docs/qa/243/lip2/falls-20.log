@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Could not create directory: 'C:/Users/error/freebuff/projects/StarlightHollow/godot/falls:20'.
+   at: make_dir_recursive (core/io/dir_access.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tools/qa/qa_base.gd:56)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=152.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=5316
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.004512 sensitivity=1.20
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=162.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=215.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches falls for heading 20
+PASS: falls carries its lip ring (96 points)
+S243_WALLRAY zone=falls i=20 dist=3.00 body=RimWall
+S243_LIP zone=falls i=20 heading=300 lip=(24.0,-41.6) lip_r=48.00 stand_r=45.00 far_r=47.60 over=-0.40 depth=+0.33 y=[-0.33,0.34] frames=240 snapped=false end=(24.0, 0.0, -41.0)
+PASS: falls heading 20 stays inside the lip (far_r 47.60 of 48.00, depth +0.33)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=215.4
+QA qa_243_probe: 4 check(s), 0 failure(s), 11 s

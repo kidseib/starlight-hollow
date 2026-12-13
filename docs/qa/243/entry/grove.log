@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=0.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF warm audio=5
+PERF warm unhidden=8 of 909 radius=8
+PERF warm unhide=7
+PERF warm turn=1431
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=1
+PERF warm labels=453
+PERF warm sprites=20
+PERF warm sprites=1029
+PERF warm hud=169
+PERF warm previews=45
+PERF warmup total=3141
+PERF control total=0 veil=3141 started=0
+ENTRY219 start=(0.0, -0.7, 30.0) zone=meadow warm=true log=false rounds=3
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
+GROVE_ANSWER spot=(0.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_EDGES instances=18 spawn=(0.0, -0.100153, 32.0) ahead=(-0.287348, 0.0, -0.957826) first=(-3.696327, -0.020292, 31.85606)
+CACHE221 miss zone=grove mem_mb=0.0
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+ENTRY219 round=1 label=r1 zone=grove asked=grove build_ms=766.1 first_frame_ms=4246.5 worst_ms=138.0 over45=3 over100=3 frozen_ms=398.7 frames=120 total_ms=9328.7
+STATE221 round=1 zone=grove hour=green-noon
+STATE221 round=1 ambient=daf3ed energy=0.5400 fog=true density=0.000220 bg=0.840
+STATE221 round=1 sun=fff6d6 energy=0.950 rot=(-64.0, -22.0, 0.0)
+STATE221 round=1 aware=berry=-
+STATE221 round=1 gates=grove-drift:freed
+STATE221 round=1 sparkles=true count=26
+STATE221 round=1 curios=3 arrival=(0.0, -0.08, 32.0) yaw=0.000
+STATE221 round=1 lantern=grove next=falls
+STATE221 round=1 rim241 walls=0 lip=0
+STATE221 round=1 tree=2648 hash=77144420
+STATE221 round=1 mem_mb=0.0
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=story
+CACHE227 field zone=meadow key=story before={} after={"opening-lantern-ask":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=0.0
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=0.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
+CACHE221 hit zone=grove cached=1 mem_mb=0.0
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+ENTRY219 round=2 label=r2 zone=grove asked=grove build_ms=18.6 first_frame_ms=61.0 worst_ms=34.3 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=1546.0
+STATE221 round=2 zone=grove hour=green-noon
+STATE221 round=2 ambient=daf3ed energy=0.5400 fog=true density=0.000220 bg=0.840
+STATE221 round=2 sun=fff6d6 energy=0.950 rot=(-64.0, -22.0, 0.0)
+STATE221 round=2 aware=berry=-
+STATE221 round=2 gates=grove-drift:freed
+STATE221 round=2 sparkles=true count=26
+STATE221 round=2 curios=3 arrival=(0.0, -0.08, 32.0) yaw=0.000
+STATE221 round=2 lantern=grove next=falls
+STATE221 round=2 rim241 walls=0 lip=0
+STATE221 round=2 tree=2648 hash=77144420
+STATE221 round=2 mem_mb=0.0
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=0.0
+CACHE221 hit zone=meadow cached=1 mem_mb=0.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
+CACHE221 hit zone=grove cached=1 mem_mb=0.0
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+ENTRY219 round=3 label=r3 zone=grove asked=grove build_ms=18.6 first_frame_ms=32.5 worst_ms=33.3 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=1538.3
+STATE221 round=3 zone=grove hour=green-noon
+STATE221 round=3 ambient=daf3ed energy=0.5400 fog=true density=0.000220 bg=0.840
+STATE221 round=3 sun=fff6d6 energy=0.950 rot=(-64.0, -22.0, 0.0)
+STATE221 round=3 aware=berry=-
+STATE221 round=3 gates=grove-drift:freed
+STATE221 round=3 sparkles=true count=26
+STATE221 round=3 curios=3 arrival=(0.0, -0.08, 32.0) yaw=0.000
+STATE221 round=3 lantern=grove next=falls
+STATE221 round=3 rim241 walls=0 lip=0
+STATE221 round=3 tree=2648 hash=4261511950
+STATE221 round=3 mem_mb=0.0
+ENTRY219 ok=true
+CACHE234 drop cached=1 mem_mb=0.0
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,8 @@
+PASS: falls has a ribbon mesh to read
+S243_SKIRT_WORST zone=falls i=0 gap=+10.55
+PASS: falls: the ribbon reaches the ground all round (worst +10.55 m)
+QA qa_243_probe: 4 check(s), 0 failure(s), 6 s
+PASS: cove has a ribbon mesh to read
+S243_SKIRT_WORST zone=cove i=6 gap=+10.79
+PASS: cove: the ribbon reaches the ground all round (worst +10.79 m)
+QA qa_243_probe: 4 check(s), 0 failure(s), 6 s

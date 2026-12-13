@@ -5,7 +5,9 @@ signal opened
 
 ## The gate's drawn frame. The collider is derived from these, so the block and
 ## the picture cannot drift apart again (241): the posts run 1.72 ± 3.48 / 2, and
-## the crossbar's top is 3.40 + 0.16 / 2 = 3.48, the highest thing on the gate.
+## the crossbar's top is 3.40 + 0.16 / 2 = 3.48. The two brass balls stand 0.20 m
+## higher (3.68), but they are decor with no collider, so 3.48 is the top of the
+## gate's own frame and of its blocker.
 const GATE_POST_H := 3.48
 const GATE_POST_Y := 1.72
 const GATE_BAR_Y := 3.40
@@ -13,6 +15,10 @@ const GATE_BAR_H := 0.16
 const GATE_PLANK_W := 2.05
 const GATE_PLANK_H := 1.38
 const GATE_PLANK_Y := 0.69
+## The deck's plank surface over its own origin, and the ramp's drawn section.
+const DECK_SURFACE := 0.07
+const RAMP_WIDTH := 2.22
+const RAMP_THICK := 0.14
 
 var target: ZapTarget
 var gate_blocker: StaticBody3D
@@ -25,7 +31,7 @@ var spec: Dictionary
 var is_open := false
 
 
-func build(wheel_quest: IslandQuest, ground: Callable) -> void:
+func build(wheel_quest: IslandQuest, ground: Callable, terrain := Callable()) -> void:
 	quest = wheel_quest
 	spec = quest.definition.sluice
 	var at := AdventureContent.vec(spec.at)
@@ -66,8 +72,16 @@ func build(wheel_quest: IslandQuest, ground: Callable) -> void:
 	var direction := Vector2(exit.x - entry.x, exit.z - entry.z).normalized()
 	var approach := Vector2(entry.x, entry.z) - direction * 1.3
 	var landing := Vector2(exit.x, exit.z) + direction * 1.3
-	_ramp(to_local(_on_ground(approach.x, approach.y, ground)) - Vector3.UP * 0.10, start, board)
-	_ramp(end, to_local(_on_ground(landing.x, landing.y, ground)) - Vector3.UP * 0.10, board)
+	# 243: each ramp runs from the ground the child walks on to the deck's own top
+	# surface. The foot comes from the terrain layer, not from any solid: a
+	# layer-1 ray at this point caught the top of a village stall standing beside
+	# the path (0.878 m, 0.66 above the ground), which lifted the foot off the
+	# ground and left a wall at the approach.
+	var foot_h := _walk_height(approach.x, approach.y, ground, terrain)
+	var land_h := _walk_height(landing.x, landing.y, ground, terrain)
+	var deck_top := deck.position.y + DECK_SURFACE
+	_ramp(to_local(Vector3(approach.x, foot_h - 0.02, approach.y)), Vector3(start.x, deck_top + 0.005, start.z), board, "entry")
+	_ramp(Vector3(end.x, deck_top + 0.005, end.z), to_local(Vector3(landing.x, land_h - 0.02, landing.y)), board, "exit")
 	for side in [-1.0, 1.0]:
 		var x: float = side * 1.06
 		Scenery.box(deck, Vector3(0.13, 0.14, span), Vector3(x, 0.60, 0), timber)
@@ -113,14 +127,41 @@ func _on_ground(x: float, z: float, ground: Callable) -> Vector3:
 	return Vector3(x, ground.call(x, z), z)
 
 
-func _ramp(from: Vector3, to: Vector3, surface: Material) -> void:
+## A plank ramp from one point on the ground to one point on the deck.
+##
+## The slab's **top face** is what the child walks on, so the basis is built from
+## the run itself and the box is dropped half its thickness along that plane's own
+## up vector. That puts both ends of the walked surface exactly on `from` and `to`
+## with no lip at either end; the old version placed the box's centre line on the
+## two points and left half a slab standing above the ground at the foot.
+func _ramp(from: Vector3, to: Vector3, surface: Material, tag: String) -> void:
+	var run := to - from
+	if Vector2(run.x, run.z).length() < 0.05:
+		return
+	var dir := run.normalized()
+	var side := Vector3(-dir.z, 0.0, dir.x).normalized()
+	var up := side.cross(dir).normalized()
 	var ramp := Node3D.new()
 	add_child(ramp)
-	ramp.position = (from + to) * 0.5
-	ramp.look_at(to_global(to))
-	var size := Vector3(2.22, 0.14, from.distance_to(to) + 0.14)
+	ramp.transform = Transform3D(Basis(side, up, -dir), (from + to) * 0.5 - up * RAMP_THICK * 0.5)
+	var size := Vector3(RAMP_WIDTH, RAMP_THICK, run.length() + 0.10)
 	Scenery.box(ramp, size, Vector3.ZERO, surface)
 	_solid(ramp, size, Vector3.ZERO)
+	var foot := to_global(from)
+	var head := to_global(to)
+	print("RAMP243 %s foot=(%.2f,%.2f,%.2f) head=(%.2f,%.2f,%.2f) rise=%.2f run=%.2f" % [
+		tag, foot.x, foot.y, foot.z, head.x, head.y, head.z, head.y - foot.y,
+		Vector2(run.x, run.z).length()])
+
+
+## The height the child's feet meet: the terrain when the island can answer for
+## it, and the ordinary ground ray only as a fallback. A prop never sets it.
+func _walk_height(x: float, z: float, ground: Callable, terrain: Callable) -> float:
+	if terrain.is_valid():
+		var h := float(terrain.call(x, z))
+		if is_finite(h) and h > -1.0e7:
+			return h
+	return float(ground.call(x, z))
 
 
 func _solid(parent: Node3D, size: Vector3, at: Vector3) -> StaticBody3D:

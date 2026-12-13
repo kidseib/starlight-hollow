@@ -374,7 +374,8 @@ func _ready() -> void:
 			sluice = FallsSluice.new()
 			sluice.name = "MillSluice"
 			add_child(sluice)
-			sluice.build(quest, _ground_at)
+			# 243: the ramps' feet come from the terrain, not from a prop's top.
+			sluice.build(quest, _ground_at, _terrain_height)
 			sluice.opened.connect(func() -> void:
 				update_berry()
 				honey.react("celebrate")
@@ -885,14 +886,15 @@ func _terrain_height(x: float, z: float) -> float:
 	return hit.position.y if not hit.is_empty() else INF
 
 
-## One invisible wall, just inside the Words walkable mesh's own outline.
+## One invisible wall on the Words walkable mesh's own outline.
 ##
 ## A child walked off the south rim, fell about 12 m and waited for the leash in
 ## `meadow.gd` (radius * 0.982 = 56.96 m) to snap him back to the spawn. The leash
 ## is a circle, and the terrain mesh ends inside it, so the fall happens first.
-## This is that rim: the convex hull of every walkable vertex, one box per hull
-## edge, so there is no gap to fall through. Each box sits 0.45 m inside the lip
-## and is 6 m tall, so a jump cannot clear it. No light, no mesh, no draw.
+## This is that rim: a closed ribbon of the walkable mesh's own lip, 6 m above and
+## RIM_DEPTH below it, so a jump cannot clear it and no ground under it can show
+## daylight. No light, no mesh, no draw. It sits **on** the lip points, with no
+## inset: 243 deleted the `RIM_INSET` constant, which was never read.
 ##
 ## The height comes from the hull points' own vertices, not a ray: the terrain
 ## collider is created in this same frame and a ray would not see it yet.
@@ -901,8 +903,18 @@ func _terrain_height(x: float, z: float) -> float:
 ## spawn. Each zone gets the same invisible ribbon at its own lip; it is the walk
 ## frame's outline, so it cannot cut a path that stays on the walkable mesh.
 const RIM_WALL_ZONES := ["words", "falls", "cove"]
-const RIM_INSET := 0.45
-const RIM_HEIGHT := 6.0
+## How far the ribbon stands **above** the lip, and how far it reaches **below**
+## it. The two are separate numbers on purpose: 243 found that the old single
+## `RIM_HEIGHT` measured the whole strip from a 1 m skirt, so lowering the skirt
+## lowered the wall's top with it and the wall vanished below the ground.
+const RIM_ABOVE := 5.0
+## 243: the skirt. The lip height is the highest vertex in a 2 m cell, so the
+## ground at the ribbon's own line can sit lower: 243 measured 0.45 m of daylight
+## under a 1 m skirt at the Falls east shelf and 0.21 m at the Cove, a slit a child
+## could stand in at the wall's base. The skirt now runs below the cliff base, so
+## no heading has daylight under the wall. Collision only, under the walkable
+## surface, so it can take no path from the child.
+const RIM_DEPTH := 6.0
 const RIM_HEADINGS := 96
 const RIM_DROP := 1.2
 var rim_outline := PackedVector2Array()
@@ -959,9 +971,9 @@ func _build_rim_wall(walkable: Node3D) -> void:
 	var indices := PackedInt32Array()
 	for i in rim_outline.size():
 		var p := rim_outline[i]
-		var bottom := lip_h[i] - 1.0
+		var bottom := lip_h[i] - RIM_DEPTH
 		verts.append(Vector3(p.x, bottom, p.y))
-		verts.append(Vector3(p.x, bottom + RIM_HEIGHT, p.y))
+		verts.append(Vector3(p.x, lip_h[i] + RIM_ABOVE, p.y))
 	var count := rim_outline.size()
 	for i in count:
 		var a := i * 2

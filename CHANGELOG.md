@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **You can walk up to the mill gate.** The little plank ramp by the mill used to start a step above the ground, so you had to jump onto it. It now meets the grass at its foot and the deck at its top, so you walk up to the gate, and through it when the gate is open.
+- **The edge of the Falls and the Cove holds all the way round.** Under the low shelf at the Falls, the invisible edge had a hand's width of daylight at its base. It now reaches well below the ground, so there is nowhere to slip under it. Nothing new is drawn.
 - **The mill gate has to be opened, not jumped.** The gate by the mill wheel is as tall as its frame now, so you cannot hop over it or float past it while it is shut. Open the handle and you walk through.
 - **You cannot walk off the edge of the Falls or the Cove.** The ground stops where it looks like it stops: at the lip, a jump and a sail hold you on the walkable ground instead of dropping you and snapping you back to the start. Nothing new is drawn — the edge looks the same.
 - **You can float down on a paper sail.** Jump, then keep holding the jump button: a little paper-boat sail opens in your free hand, you lean into the drift, and you come down slowly instead of falling. A gentle press steers you where you want to go, sharper in the air than on the ground. The first time you have room to try it, one short line tells you. The sail closes the moment you touch the ground.

@@ -1,0 +1,56 @@
+PASS: falls has a ribbon mesh to read
+S243_SKIRT zone=falls i=0 at=(50.0,-0.0) ground=-2.31 bottom=-1.86 top=4.14 gap=-0.45
+S243_SKIRT zone=falls i=1 at=(47.3,12.7) ground=-1.30 bottom=-1.81 top=4.19 gap=+0.51
+S243_SKIRT zone=falls i=2 at=(43.3,25.0) ground=-2.16 bottom=-1.75 top=4.25 gap=-0.41
+S243_SKIRT zone=falls i=3 at=(25.5,25.5) ground=0.32 bottom=-0.67 top=5.33 gap=+0.99
+S243_SKIRT zone=falls i=4 at=(25.0,43.3) ground=-1.96 bottom=-1.57 top=4.43 gap=-0.39
+S243_SKIRT zone=falls i=5 at=(12.7,47.3) ground=-0.99 bottom=-1.50 top=4.50 gap=+0.50
+S243_SKIRT zone=falls i=6 at=(-0.0,52.0) ground=-0.60 bottom=-0.45 top=5.55 gap=-0.15
+S243_SKIRT zone=falls i=7 at=(-12.7,47.3) ground=-1.00 bottom=-1.50 top=4.50 gap=+0.50
+S243_SKIRT zone=falls i=8 at=(-23.5,40.7) ground=0.35 bottom=-0.60 top=5.40 gap=+0.96
+S243_SKIRT zone=falls i=9 at=(-25.5,25.5) ground=0.54 bottom=-0.45 top=5.55 gap=+0.99
+S243_SKIRT zone=falls i=10 at=(-41.6,24.0) ground=-0.91 bottom=-1.31 top=4.69 gap=+0.39
+S243_SKIRT zone=falls i=11 at=(-45.4,12.2) ground=-0.57 bottom=-1.51 top=4.49 gap=+0.94
+S243_SKIRT zone=falls i=12 at=(-47.0,-0.0) ground=-0.52 bottom=-1.47 top=4.53 gap=+0.95
+S243_SKIRT zone=falls i=13 at=(-45.4,-12.2) ground=-0.54 bottom=-1.48 top=4.52 gap=+0.94
+S243_SKIRT zone=falls i=14 at=(-40.7,-23.5) ground=-0.55 bottom=-1.51 top=4.49 gap=+0.96
+S243_SKIRT zone=falls i=15 at=(-25.5,-25.5) ground=-0.15 bottom=-1.15 top=4.85 gap=+1.00
+S243_SKIRT zone=falls i=16 at=(-23.5,-40.7) ground=-0.53 bottom=-1.48 top=4.52 gap=+0.96
+S243_SKIRT zone=falls i=17 at=(-12.2,-45.4) ground=-0.36 bottom=-1.30 top=4.70 gap=+0.94
+S243_SKIRT zone=falls i=18 at=(-0.0,-47.0) ground=-0.34 bottom=-1.29 top=4.71 gap=+0.96
+S243_SKIRT zone=falls i=19 at=(12.2,-45.4) ground=-0.23 bottom=-1.16 top=4.84 gap=+0.93
+S243_SKIRT zone=falls i=20 at=(24.0,-41.6) ground=-0.62 bottom=-1.03 top=4.97 gap=+0.41
+S243_SKIRT zone=falls i=21 at=(25.5,-25.5) ground=0.52 bottom=-0.49 top=5.51 gap=+1.00
+S243_SKIRT zone=falls i=22 at=(40.7,-23.5) ground=0.05 bottom=-0.91 top=5.09 gap=+0.95
+S243_SKIRT zone=falls i=23 at=(45.4,-12.2) ground=-0.14 bottom=-1.07 top=4.93 gap=+0.93
+S243_SKIRT_WORST zone=falls i=0 gap=-0.45
+ERROR: FAIL: falls: the ribbon reaches the ground all round (worst -0.45 m)
+QA qa_243_probe: 4 check(s), 1 failure(s), 6 s
+PASS: cove has a ribbon mesh to read
+S243_SKIRT zone=cove i=0 at=(48.0,-0.0) ground=-0.26 bottom=-0.64 top=5.36 gap=+0.38
+S243_SKIRT zone=cove i=1 at=(45.4,12.2) ground=0.45 bottom=-0.49 top=5.51 gap=+0.94
+S243_SKIRT zone=cove i=2 at=(41.6,24.0) ground=-0.12 bottom=-0.48 top=5.52 gap=+0.36
+S243_SKIRT zone=cove i=3 at=(25.5,25.5) ground=1.22 bottom=0.23 top=6.23 gap=+0.99
+S243_SKIRT zone=cove i=4 at=(24.0,41.6) ground=-0.15 bottom=-0.54 top=5.46 gap=+0.39
+S243_SKIRT zone=cove i=5 at=(12.2,45.4) ground=0.15 bottom=-0.77 top=5.23 gap=+0.92
+S243_SKIRT zone=cove i=6 at=(-0.0,52.0) ground=-0.76 bottom=-0.54 top=5.46 gap=-0.21
+S243_SKIRT zone=cove i=7 at=(-12.2,45.4) ground=0.28 bottom=-0.67 top=5.33 gap=+0.95
+S243_SKIRT zone=cove i=8 at=(-23.5,40.7) ground=0.20 bottom=-0.75 top=5.25 gap=+0.95
+S243_SKIRT zone=cove i=9 at=(-25.5,25.5) ground=0.72 bottom=-0.26 top=5.74 gap=+0.97
+S243_SKIRT zone=cove i=10 at=(-39.8,23.0) ground=-0.22 bottom=-1.04 top=4.96 gap=+0.82
+S243_SKIRT zone=cove i=11 at=(-44.4,11.9) ground=-0.31 bottom=-1.13 top=4.87 gap=+0.83
+S243_SKIRT zone=cove i=12 at=(-45.0,-0.0) ground=-0.28 bottom=-1.31 top=4.69 gap=+1.03
+S243_SKIRT zone=cove i=13 at=(-43.5,-11.6) ground=-0.61 bottom=-1.44 top=4.56 gap=+0.83
+S243_SKIRT zone=cove i=14 at=(-37.2,-21.5) ground=-0.30 bottom=-1.23 top=4.77 gap=+0.93
+S243_SKIRT zone=cove i=15 at=(-25.5,-25.5) ground=0.85 bottom=-0.15 top=5.85 gap=+1.00
+S243_SKIRT zone=cove i=16 at=(-23.0,-39.8) ground=-0.27 bottom=-1.08 top=4.92 gap=+0.81
+S243_SKIRT zone=cove i=17 at=(-11.9,-44.4) ground=-0.22 bottom=-1.04 top=4.96 gap=+0.81
+S243_SKIRT zone=cove i=18 at=(-0.0,-47.0) ground=-0.40 bottom=-1.35 top=4.65 gap=+0.95
+S243_SKIRT zone=cove i=19 at=(11.9,-44.4) ground=-0.06 bottom=-0.88 top=5.12 gap=+0.81
+S243_SKIRT zone=cove i=20 at=(24.0,-41.6) ground=-0.91 bottom=-1.29 top=4.71 gap=+0.38
+S243_SKIRT zone=cove i=21 at=(25.5,-25.5) ground=0.74 bottom=-0.25 top=5.75 gap=+0.99
+S243_SKIRT zone=cove i=22 at=(40.7,-23.5) ground=-0.24 bottom=-1.19 top=4.81 gap=+0.95
+S243_SKIRT zone=cove i=23 at=(45.4,-12.2) ground=-0.08 bottom=-1.07 top=4.93 gap=+0.98
+S243_SKIRT_WORST zone=cove i=6 gap=-0.21
+ERROR: FAIL: cove: the ribbon reaches the ground all round (worst -0.21 m)
+QA qa_243_probe: 4 check(s), 1 failure(s), 6 s

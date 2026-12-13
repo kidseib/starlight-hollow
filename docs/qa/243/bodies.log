@@ -1,0 +1,97 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=152.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3771
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.004512 sensitivity=1.20
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=162.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 foot_at=(6.80,16.90) ground=0.878 terrain=0.213 under=VillageStall3
+RAMP243 from=(3.1, 0.555611, 0.199999) to=(3.1, 0.187606, -1.1)
+RAMP243 from=(3.1, 0.174957, -6.900001) to=(3.1, -0.125234, -8.200001)
+CACHE221 miss zone=falls mem_mb=215.6
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches the Falls
+PASS: The Falls builds its sluice
+S243_BODIES sluice_at=(3.7, 0.22237, 16.7) entry=(6.8, 0.0, 15.6) exit=(6.8, 0.0, 9.8)
+S243_BODY name=@StaticBody3D@3855 shape=(0.88, 1.1, 0.85) size=(4.0, 2.0, 17.0) pos=(3.0, 1.0, 16.0) aabb_y=[1.172,2.272] aabb_z=[16.395,17.245]
+S243_BODY name=@Node3D@3856/CrossingDeck shape=(2.22, 0.14, 6.000014) size=(7.0, 0.0, 13.0) pos=(6.0, 0.0, 10.0) aabb_y=[0.327,0.480] aabb_z=[9.700,15.700]
+S243_BODY name=@Node3D@3856/SluiceGateBlocker shape=(2.05, 3.48, 0.18) size=(7.0, 2.0, 15.0) pos=(6.0, 0.0, 15.0) aabb_y=[0.409,3.889] aabb_z=[15.096,15.284]
+S243_BODY name=@Node3D@3870/@StaticBody3D@3873 shape=(2.22, 0.14, 1.491083) size=(7.0, 1.0, 16.0) pos=(6.0, 0.0, 16.0) aabb_y=[0.324,0.864] aabb_z=[15.514,16.986]
+S243_BODY name=@Node3D@3874/@StaticBody3D@3877 shape=(2.22, 0.14, 1.47421) size=(7.0, 0.0, 9.0) pos=(6.0, 0.0, 8.0) aabb_y=[0.013,0.481] aabb_z=[8.416,9.884]
+S243_TOP z=18.60 y=0.217 body=Walkable
+S243_TOP z=18.40 y=0.217 body=Walkable
+S243_TOP z=18.20 y=0.216 body=Walkable
+S243_TOP z=18.00 y=0.216 body=Walkable
+S243_TOP z=17.80 y=0.215 body=Walkable
+S243_TOP z=17.60 y=0.215 body=Walkable
+S243_TOP z=17.40 y=0.214 body=Walkable
+S243_TOP z=17.20 y=0.214 body=Walkable
+S243_TOP z=17.00 y=0.213 body=Walkable
+S243_TOP z=16.80 y=0.822 body=@Node3D@3870
+S243_TOP z=16.60 y=0.766 body=@Node3D@3870
+S243_TOP z=16.40 y=0.709 body=@Node3D@3870
+S243_TOP z=16.20 y=0.653 body=@Node3D@3870
+S243_TOP z=16.00 y=0.596 body=@Node3D@3870
+S243_TOP z=15.80 y=0.539 body=@Node3D@3870
+S243_TOP z=15.60 y=0.483 body=@Node3D@3870
+S243_TOP z=15.40 y=0.480 body=@Node3D@3856
+S243_TOP z=15.20 y=3.889 body=@Node3D@3856
+S243_TOP z=15.00 y=0.479 body=@Node3D@3856
+S243_TOP z=14.80 y=0.478 body=@Node3D@3856
+S243_TOP z=14.60 y=0.478 body=@Node3D@3856
+S243_TOP z=14.40 y=0.477 body=@Node3D@3856
+S243_TOP z=14.20 y=0.477 body=@Node3D@3856
+S243_TOP z=14.00 y=0.476 body=@Node3D@3856
+S243_RAMP_XF body=@StaticBody3D@3873 at=(6.8, 0.593979, 16.25) rot=(-16.0, 0.0, 0.0) size=(2.22, 0.14, 1.491083)
+S243_RAMP_XF body=@StaticBody3D@3877 at=(6.8, 0.247231, 9.15) rot=(-13.0, 0.0, 0.0) size=(2.22, 0.14, 1.47421)
+S243_FOOT at=(7.0, 0.0, 17.0) prop_y=0.213 prop=Walkable terrain=0.213
+S243_CORRIDOR body=@StaticBody3D@3661 owner=@Node3D@3636 aabb_x=[2.45,4.75] y=[0.02,2.22] z=[15.40,17.40]
+S243_CORRIDOR body=CrossingDeck owner=@Node3D@3856 aabb_x=[5.69,7.91] y=[0.33,0.48] z=[9.70,15.70]
+S243_CORRIDOR body=SluiceGateBlocker owner=@Node3D@3856 aabb_x=[5.78,7.83] y=[0.41,3.89] z=[15.10,15.28]
+S243_CORRIDOR body=@StaticBody3D@3873 owner=@Node3D@3870 aabb_x=[5.69,7.91] y=[0.32,0.86] z=[15.51,16.99]
+S243_AT_FOOT y=0.851 chain=[&"@StaticBody3D@3873", &"@Node3D@3870", &"MillSluice", &"@Node3D@2052", &"SunbeamMeadow"]
+S243_GROUND z=19.10 ground=0.218 knee_hit=true at=0.67 body=@Node3D@3870
+S243_GROUND z=18.60 ground=0.217 knee_hit=true at=0.67 body=@Node3D@3870
+S243_GROUND z=18.10 ground=0.216 knee_hit=true at=0.67 body=@Node3D@3870
+S243_GROUND z=17.60 ground=0.215 knee_hit=true at=0.66 body=@Node3D@3870
+S243_GROUND z=17.10 ground=0.214 knee_hit=true at=0.66 body=@Node3D@3870
+S243_GROUND z=16.60 ground=0.212 knee_hit=true at=0.66 body=@Node3D@3856
+S243_GROUND z=16.10 ground=0.211 knee_hit=true at=0.66 body=@Node3D@3856
+S243_GROUND z=15.60 ground=0.210 knee_hit=true at=0.66 body=@Node3D@3856
+S243_GROUND z=15.10 ground=0.209 knee_hit=true at=0.66 body=Curio0
+S243_GROUND z=14.60 ground=0.208 knee_hit=true at=0.66 body=Curio0
+S243_GROUND z=14.10 ground=0.207 knee_hit=true at=0.66 body=Curio0
+S243_GROUND z=13.60 ground=0.205 knee_hit=true at=0.66 body=Curio0
+S243_GROUND z=13.10 ground=0.204 knee_hit=true at=0.65 body=Curio0
+S243_GROUND z=12.60 ground=0.203 knee_hit=false at=-99.00 body=-
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=215.3
+QA qa_243_probe: 3 check(s), 0 failure(s), 6 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
