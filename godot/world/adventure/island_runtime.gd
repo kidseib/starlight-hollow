@@ -3584,11 +3584,12 @@ const FINDS := {
 		"yaw": 0.0,
 	},
 }
-## The wind ledge, in plan. Its top is two metres under the perch's own top; its
-## near edge stands 10.5 m from the take-off on the perch's rim, which is 0.8 m
-## past the furthest a plain jump from that rim reaches (9.7 m, measured), and it
-## is deep enough that the sail's own landing (12.7 m, measured) is well inside
-## it. `docs/qa/238-secrets.md` holds both numbers.
+## The wind ledge, in plan. Its top is 1.3 m under the perch's own top; its near
+## edge stands 10.47 m from the take-off on the perch's rim, which is 1.09 m past
+## the furthest a plain jump from that rim crosses the ledge's height (9.38 m,
+## measured), and it is deep enough that the sail's own footing is well inside
+## it. A plain jump also lands 4.94 m under the top, on the Falls floor.
+## `docs/qa/238-secrets.md` holds every number.
 const FIND_LEDGE := Vector3(24.0, 0.0, 36.2)
 const FIND_LEDGE_SIZE := Vector2(6.0, 7.5)
 ## 1.3 m: the drop sets both reaches. A bigger drop lets the jump reach further
