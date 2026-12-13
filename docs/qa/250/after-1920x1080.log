@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+P250_BOOT look_gain=0.000000 active=false
+PERF warm audio=0
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=7
+PERF warm turn=1575
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=238
+PERF warm sprites=20
+PERF warm sprites=952
+PERF warm hud=159
+PERF warm previews=41
+PERF warmup total=2980
+PERF control total=3048 veil=2980 started=22816
+P250_CONTROL active=true waited=24
+LOOK_GAIN per_px=0.001998 source=measured window_scale=1.6216 canvas_gain=0.003240 sensitivity=1.20
+P250_ENSURE measured_now=true look_gain=0.001998 model=0.001998
+P250_SCALE canvas=1184.0 window=1920 size_scale=1.6216 screen_scale=1.6216
+P250_PX100 canvas_gain=0.003240 expect=0.199800 measured=0.199800 ratio=1.0000
+P250_SCALE canvas=1184.0 window=1920 size_scale=1.6216 screen_scale=1.6216
+P250_SCAN meshes=1344 old_dir_local=0 old_dir_global=3 new_dir_local=0 new_dir_global=199 angle=0.043956
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_250_harness: 1 check(s), 0 failure(s), 23 s
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

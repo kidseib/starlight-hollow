@@ -27,15 +27,24 @@ var turn_injections := 0
 var pitch_injections := 0
 var look_fallbacks := 0
 var move_fallbacks := 0
-## Radians of yaw per injected pixel of mouse motion, measured at boot.
+## Radians of yaw per injected WINDOW pixel, measured through the game's own
+## look chain. Zero until a measurement lands.
+##
+## The game stretches a 1152x648 canvas into the window, so Godot divides an
+## injected pixel's motion by the window scale before `Explorer._input` sees
+## it: at a 1920-wide window one pixel turns 0.001998 rad, not the canvas gain
+## 0.003240 (piece 248 measured this, piece 250 fixes the probes).
 ##
 ## 0.0027 is the project's mouse step at a comfort sensitivity of 1.0, but the
-## live gain is that step times the saved sensitivity, and a machine whose
-## grown-up corner left `sensitivity` at 1.2 aims 20% long with the constant.
-## A probe that converts a heading into pixels must use the number it measured,
-## not the constant, or its turns zigzag and every walk, glide and zap that
-## steers by aim misses (piece 200).
-var look_gain := 0.0027
+## live gain is that step times the saved sensitivity and divided by the window
+## scale, and a machine whose grown-up corner left `sensitivity` at 1.2 aims 20%
+## long with the constant (piece 200). Never let the constant look like a
+## measurement: `look_gain_measured` says which one this is.
+var look_gain := 0.0
+var look_gain_measured := false
+## Printed once, the first time a turn has to aim with the model instead of a
+## measurement, so a reader is never handed a guess in a measurement's clothes.
+var look_gain_model_spoken := false
 
 # --- lifecycle -------------------------------------------------------------
 
@@ -226,15 +235,39 @@ func _mouse_move(dx: float, dy: float) -> void:
 	Input.flush_buffered_events()
 
 
+## The window's stretch scale: the window is wider than the 1152x648 canvas it
+## draws, and Godot divides an injected pixel's motion by this before the game
+## sees it. 1.6216 at a 1920-wide window, 1.0 at canvas size (piece 250).
+func look_window_scale() -> float:
+	var canvas := root.get_visible_rect().size.x
+	if canvas <= 0.0:
+		return 1.0
+	return maxf(float(DisplayServer.window_get_size().x) / canvas, 0.0001)
+
+
+## The gain one injected window pixel should ask for, from the shipped step, the
+## comfort slider and the window scale. A model, not a measurement: it is used
+## only where the run prints `source=MODEL`.
+func look_model_gain() -> float:
+	if not is_instance_valid(explorer):
+		return 0.0
+	return explorer.look_gain_per_pixel() / look_window_scale()
+
+
 ## Measure the live pixels-to-radians gain once, then put the view back.
 ##
 ## One 200 px injection through the game's own look chain, the yaw change read
 ## when it arrives, and the exact heading restored, so nothing downstream can see
-## the 200 px. A dead injected path keeps the constant and prints why: the
-## existing fallback in `_turn_to()` then carries the turn.
-func _measure_look_gain() -> void:
+## the 200 px. It refuses to inject while the explorer is inactive: the cold open
+## holds it there, `Explorer._input` returns early, and a dead 200 px used to
+## leave the 0.0027 constant behind looking like a measurement (piece 250).
+func _measure_look_gain() -> bool:
 	if not is_instance_valid(explorer) or explorer.camera == null:
-		return
+		print("LOOK_GAIN unmeasured (no explorer yet)")
+		return false
+	if not explorer.active:
+		print("LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)")
+		return false
 	var was_armed: bool = explorer.qa_look_input
 	explorer.qa_look_input = true
 	var before_yaw: float = explorer.rotation.y
@@ -249,11 +282,38 @@ func _measure_look_gain() -> void:
 	explorer.camera_lead_yaw = before_lead
 	explorer.qa_look_input = was_armed
 	await _frames(2)
-	if turned > 0.0001:
-		look_gain = turned / 200.0
-	else:
-		print("LOOK_GAIN unmeasured (injected motion did not move the view); using %.4f" % look_gain)
-	print("LOOK_GAIN per_px=%.6f sensitivity=%.2f" % [look_gain, explorer.sensitivity])
+	if turned <= 0.0001:
+		print("LOOK_GAIN unmeasured (200 injected pixels did not move the view)")
+		return false
+	look_gain = turned / 200.0
+	look_gain_measured = true
+	print("LOOK_GAIN per_px=%.6f source=measured window_scale=%.4f canvas_gain=%.6f sensitivity=%.2f" % [
+		look_gain, look_window_scale(), explorer.look_gain_per_pixel(), explorer.sensitivity,
+	])
+	return true
+
+
+## Measure at the first moment the explorer can look. The boot attempt runs
+## during the cold open and is refused, so the first turn that needs a gain
+## calls this and says what it got instead of aiming with a silent guess.
+func _ensure_look_gain() -> bool:
+	if look_gain_measured:
+		return true
+	return await _measure_look_gain()
+
+
+## The gain to inject with, and an explicit line the first time it is the model.
+## A run that could not measure says `source=MODEL`, so no reader mistakes it for
+## the number this machine really turns (piece 250).
+func _aim_gain() -> float:
+	if look_gain_measured:
+		return look_gain
+	if not look_gain_model_spoken:
+		look_gain_model_spoken = true
+		print("LOOK_GAIN per_px=%.6f source=MODEL (unmeasured; step x slider / window scale %.4f)" % [
+			look_model_gain(), look_window_scale(),
+		])
+	return look_model_gain()
 
 
 func _window_point(viewport_point: Vector2) -> Vector2:
@@ -458,7 +518,8 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 		if turn_injections <= 3:
 			print("TURN_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.rotation.y, want, Input.mouse_mode])
 		var before_yaw := explorer.rotation.y
-		_mouse_move(-fault / maxf(look_gain, 0.0001), 0.0)
+		await _ensure_look_gain()
+		_mouse_move(-fault / maxf(_aim_gain(), 0.0001), 0.0)
 		# A window that loses focus mid-route can still report the mouse as
 		# captured while Godot drops injected OS motion. Fall back through
 		# Explorer._look, the same input path, instead of writing rotation.
@@ -493,7 +554,8 @@ func _pitch_to(target: Vector3) -> void:
 			if pitch_injections <= 3:
 				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
 		var before_pitch := explorer.camera.rotation.x
-		_mouse_move(0.0, -diff / maxf(look_gain, 0.0001))
+		await _ensure_look_gain()
+		_mouse_move(0.0, -diff / maxf(_aim_gain(), 0.0001))
 		await _await_settled(_pitch_now, before_pitch, 8)
 		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
 			look_fallbacks += 1

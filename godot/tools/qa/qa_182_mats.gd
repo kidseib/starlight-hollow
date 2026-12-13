@@ -19,7 +19,10 @@ func _mat_of(mesh_instance: MeshInstance3D) -> Material:
 
 
 func _in_view(camera: Camera3D, item: MeshInstance3D) -> bool:
-	return camera.is_position_in_frustum(item.get_aabb().get_center())
+	# A mesh's AABB is in its own local space; the frustum test needs the world
+	# point. Reading the raw centre tested a spot near the world origin instead of
+	# the mesh, which is why this probe found no candidates at all (piece 250).
+	return camera.is_position_in_frustum(item.global_transform * item.get_aabb().get_center())
 
 
 func _candidates() -> Array[Dictionary]:
@@ -32,17 +35,31 @@ func _candidates() -> Array[Dictionary]:
 	root.add_child(look_camera)
 	var eye: Vector3 = explorer.camera.global_position
 	look_camera.global_position = eye
-	# The same per-pixel step the game applies, at this machine's comfort
-	# sensitivity, not a restated constant (piece 247).
-	var gain: float = explorer.look_gain_per_pixel()
-	look_camera.look_at(eye + Vector3(sin(-TURN_PX * gain), 0.0, cos(-TURN_PX * gain)), Vector3.UP)
+	# The angle 22 injected WINDOW pixels really turn: the canvas gain divided by
+	# the window's stretch scale, because Godot scales an injected pixel before
+	# `Explorer._input` sees it (piece 250).
+	var scale := look_window_scale()
+	var gain: float = explorer.look_gain_per_pixel() / scale
+	var angle: float = TURN_PX * gain
+	# The explorer looks down -Z at yaw 0, so the turned view is this way, not
+	# the `+sin/+cos` that faced the camera backwards over the child's shoulder.
+	look_camera.look_at(eye + Vector3(-sin(angle), 0.0, -cos(angle)), Vector3.UP)
+	print("MATS182 TURN px=%.1f expect=%.6f window_scale=%.4f canvas_gain=%.6f" % [
+		TURN_PX, angle, scale, explorer.look_gain_per_pixel(),
+	])
 	var found: Array[Dictionary] = []
 	var seen: Dictionary = {}
+	var meshes := 0
+	var in_turn := 0
 	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
 		var item := node as MeshInstance3D
 		if item == null or not item.is_visible_in_tree() or item.mesh == null:
 			continue
-		if _in_view(explorer.camera, item) or not _in_view(look_camera, item):
+		meshes += 1
+		if not _in_view(look_camera, item):
+			continue
+		in_turn += 1
+		if _in_view(explorer.camera, item):
 			continue
 		var material := _mat_of(item)
 		if material == null:
@@ -52,6 +69,7 @@ func _candidates() -> Array[Dictionary]:
 			continue
 		seen[rid] = true
 		found.append({"material": material, "mesh": item.mesh, "node": item})
+	print("MATS182 SCAN meshes=%d in_turn_view=%d new_materials=%d" % [meshes, in_turn, found.size()])
 	look_camera.queue_free()
 	return found
 
@@ -70,8 +88,9 @@ func _scenario() -> void:
 		await physics_frame
 		waited += 1
 	_check(is_instance_valid(explorer) and explorer.active, "Control arrives")
-	print("MATS182 LOOK_GAIN per_px=%.6f step=%.4f sensitivity=%.2f" % [
-		explorer.look_gain_per_pixel(), Explorer.LOOK_STEP, explorer.sensitivity,
+	print("MATS182 LOOK_GAIN per_px=%.6f canvas=%.6f step=%.4f sensitivity=%.2f" % [
+		explorer.look_gain_per_pixel() / look_window_scale(), explorer.look_gain_per_pixel(),
+		Explorer.LOOK_STEP, explorer.sensitivity,
 	])
 	await _frames(4)
 	var list := _candidates()
@@ -115,8 +134,8 @@ func _scenario() -> void:
 		if material is ShaderMaterial:
 			var shader: Shader = (material as ShaderMaterial).shader
 			label = "shader:" + (shader.resource_path.get_file() if shader != null else "?")
-		print("MATS182_COST rid=%d cost=%.1f base=%.1f with=%.1f %s node=%s" % [
-			rid, with_material - before, before, with_material, label, str((entry.node as Node).name),
+		print("MATS182_COST rid=%s cost=%.1f base=%.1f with=%.1f %s node=%s" % [
+			str(rid), with_material - before, before, with_material, label, str((entry.node as Node).name),
 		])
 		total += maxf(with_material - before, 0.0)
 		counted += 1

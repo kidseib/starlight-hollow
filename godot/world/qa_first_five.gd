@@ -66,13 +66,25 @@ var route_details: Dictionary = {}
 var reload_transition_ms := 0
 var turn_injections := 0
 var pitch_injections := 0
-## Radians the view turns for one injected mouse pixel at the live comfort
+## Radians the view turns for one injected WINDOW pixel at the live comfort
 ## sensitivity, read from the shipped tree once control arrives. Dividing by
 ## the bare `0.0027` step aims 20% long on a machine whose slider is not 1.0
 ## (piece 200); piece 247 points this at `Explorer.look_gain_per_pixel()`.
+##
+## One injected pixel is also scaled into the 1152x648 canvas before
+## `Explorer._input` sees it, so that canvas gain is divided by the window's
+## stretch scale here (piece 250): 0.001998 rad a pixel at a 1920-wide window,
+## 0.003240 at canvas size. Without the division every turn under-turns by the
+## window scale and the route needs more injections to reach the same heading.
 var look_gain := 0.0
+var look_scale := 1.0
+var look_px_logged := 0
 var look_fallbacks := 0
 var move_fallbacks := 0
+## A pitch the child's own view cannot show: the chase camera and the aim ray
+## clamp it. Counted by name, never as a fallback, so `look_fallbacks` keeps
+## meaning "an injection that did not arrive" (piece 250).
+var pitch_ceilings := 0
 var teleports := 0
 var play_pressed := false
 var spike_captured := false
@@ -120,11 +132,14 @@ func _run() -> void:
 	if is_instance_valid(game.cold_open):
 		cold_open_lines = game.cold_open.line_ids.duplicate()
 		cold_open_cues = game.cold_open.cues_seen.duplicate()
-	look_gain = explorer.look_gain_per_pixel() if is_instance_valid(explorer) else 0.0
-	if look_gain <= 0.0:
-		look_gain = Explorer.LOOK_STEP
-	print("FIRSTFIVE LOOK_GAIN per_px=%.6f step=%.4f sensitivity=%.2f" % [
-		look_gain, Explorer.LOOK_STEP, explorer.sensitivity if is_instance_valid(explorer) else 0.0,
+	look_scale = _window_scale()
+	var canvas_gain: float = explorer.look_gain_per_pixel() if is_instance_valid(explorer) else 0.0
+	if canvas_gain <= 0.0:
+		canvas_gain = Explorer.LOOK_STEP
+	look_gain = canvas_gain / look_scale
+	print("FIRSTFIVE LOOK_GAIN per_px=%.6f canvas=%.6f window_scale=%.4f step=%.4f sensitivity=%.2f" % [
+		look_gain, canvas_gain, look_scale, Explorer.LOOK_STEP,
+		explorer.sensitivity if is_instance_valid(explorer) else 0.0,
 	])
 	_check(game.cold_open.fired, "The packaged cold open fires before control")
 	_check(cold_open_lines.size() >= 2, "The packaged cold open plays its two authored lines")
@@ -945,6 +960,7 @@ func _finish() -> void:
 		"turn_injections": turn_injections,
 		"pitch_injections": pitch_injections,
 		"look_fallbacks": look_fallbacks,
+		"pitch_ceilings": pitch_ceilings,
 		"move_fallbacks": move_fallbacks,
 		"teleports": teleports,
 		"play_pressed": play_pressed,
@@ -1096,6 +1112,14 @@ func _yaw_to(target: Vector3) -> float:
 	return atan2(-to.x, -to.z)
 
 
+## The window's stretch scale: Godot divides an injected pixel's motion by this
+## before `Explorer._input` sees it, so one pixel turns the canvas gain over this
+## number, not the canvas gain itself (piece 250).
+func _window_scale() -> float:
+	var canvas := float(get_tree().root.get_visible_rect().size.x)
+	return maxf(float(DisplayServer.window_get_size().x) / maxf(canvas, 1.0), 0.0001)
+
+
 func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 	explorer.qa_look_input = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -1106,8 +1130,15 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 			return
 		turn_injections += 1
 		var before_yaw := explorer.rotation.y
-		_mouse_move(-diff / look_gain, 0.0)
+		var px := -diff / maxf(look_gain, 0.0001)
+		_mouse_move(px, 0.0)
 		await get_tree().physics_frame
+		var turned := wrapf(explorer.rotation.y - before_yaw, -PI, PI)
+		if look_px_logged < 3:
+			look_px_logged += 1
+			print("FIRSTFIVE LOOK_TURN px=%.2f expect=%.6f measured=%.6f window_scale=%.4f" % [
+				px, diff, turned, look_scale,
+			])
 		if is_equal_approx(explorer.rotation.y, before_yaw):
 			look_fallbacks += 1
 			break
@@ -1116,19 +1147,52 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 func _pitch_to(target: Vector3) -> void:
 	explorer.qa_look_input = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var to := target - explorer.camera.global_position
+	# Aim from the eye the aim ray uses: the head in third person, not the chase
+	# camera four metres behind it. A pitch taken from the camera is much
+	# shallower than the ray's, so the probe under-aimed every high target and
+	# only freed the First Spark before by accident, when the pitch pinned at the
+	# view's limit sat close to the real angle (piece 250).
+	var eye: Vector3 = explorer.global_position + Vector3(0, 1.45, 0) if explorer.third_person else explorer.camera.global_position
+	var to := target - eye
 	var want := atan2(to.y, Vector2(to.x, to.z).length())
+	var moved := false
 	for i in 16:
-		var diff := want - explorer.camera.rotation.x
+		# `look_pitch` is the pitch the look input writes and the aim ray reads.
+		# `camera.rotation.x` is the chase camera's own angle: it saturates, so a
+		# loop watching it drove `look_pitch` to its limit and then could never
+		# correct, and every later pitch in the route inherited the pinned value
+		# (piece 250). One wrong quantity produced the whole fallback count.
+		var diff := want - explorer.look_pitch
 		if absf(diff) <= 0.03:
 			return
 		pitch_injections += 1
-		var before_pitch := explorer.camera.rotation.x
-		_mouse_move(0.0, -diff / look_gain)
+		var before_pitch: float = explorer.look_pitch
+		var px := -diff / maxf(look_gain, 0.0001)
+		_mouse_move(0.0, px)
 		await get_tree().physics_frame
-		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
+		var now_pitch: float = explorer.look_pitch
+		if look_px_logged < 3:
+			look_px_logged += 1
+			print("FIRSTFIVE LOOK_PITCH px=%.2f expect=%.6f measured=%.6f camera=%.4f window_scale=%.4f" % [
+				px, diff, now_pitch - before_pitch, explorer.camera.rotation.x, look_scale,
+			])
+		if not is_equal_approx(now_pitch, before_pitch):
+			moved = true
+			continue
+		# The chase camera and the aim ray both clamp the pitch to what the view
+		# can show (`explorer.gd` clamps `look_pitch` before the chase offset and
+		# before the aim ray). A view that answered an earlier injection and now
+		# stops has reached that ceiling: the ask is out of reach, the input path
+		# is alive, and the child walks on. That is not a fallback (piece 250).
+		if moved and explorer.active and absf(want) > absf(now_pitch):
+			pitch_ceilings += 1
+			if pitch_ceilings <= 3:
+				print("FIRSTFIVE PITCH_CEILING at=%.4f want=%.4f stage=%s" % [
+					now_pitch, want, current_stage,
+				])
+		else:
 			look_fallbacks += 1
-			break
+		break
 
 
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:

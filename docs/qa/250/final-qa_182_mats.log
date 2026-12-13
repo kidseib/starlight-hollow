@@ -1,0 +1,102 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm audio=12
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=12
+PERF warm turn=1747
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=260
+PERF warm sprites=20
+PERF warm sprites=1007
+PERF warm hud=165
+PERF warm previews=52
+PERF warmup total=3262
+PERF control total=7051 veil=3262 started=27234
+PASS: Control arrives
+MATS182 LOOK_GAIN per_px=0.001998 canvas=0.003240 step=0.0027 sensitivity=1.20
+MATS182 TURN px=22.0 expect=0.043956 window_scale=1.6216 canvas_gain=0.003240
+MATS182 SCAN meshes=1344 in_turn_view=1245 new_materials=199
+MATS182 candidates=199
+PASS: The turn brings new material into view
+MATS182 floor_ms=10.63
+MATS182_COST rid=RID(5364414152882) cost=0.2 base=12.3 with=12.5 StandardMaterial3D node=@MeshInstance3D@150
+MATS182_COST rid=RID(5394478923955) cost=0.3 base=12.6 with=12.9 StandardMaterial3D node=@MeshInstance3D@151
+MATS182_COST rid=RID(6012954214598) cost=0.4 base=12.7 with=13.1 StandardMaterial3D node=CommonTree_3
+MATS182_COST rid=RID(6120328397005) cost=0.2 base=13.1 with=13.3 StandardMaterial3D node=PineTree_4
+MATS182_COST rid=RID(5914169966782) cost=-0.1 base=13.2 with=13.1 StandardMaterial3D node=CommonTree_2
+MATS182_COST rid=RID(6047313952969) cost=0.2 base=13.3 with=13.5 StandardMaterial3D node=CommonTree_5
+MATS182_COST rid=RID(5982889443524) cost=0.4 base=13.4 with=13.8 StandardMaterial3D node=Willow_2
+MATS182_COST rid=RID(5845450490040) cost=0.2 base=13.6 with=13.8 StandardMaterial3D node=BirchTree_1
+MATS182_COST rid=RID(6871947673814) cost=0.3 base=13.7 with=13.9 StandardMaterial3D node=canopy_0
+MATS182_COST rid=RID(6884832575703) cost=-0.2 base=13.7 with=13.6 StandardMaterial3D node=lobe_0_0
+MATS182_COST rid=RID(6897717477592) cost=-0.0 base=13.5 with=13.5 StandardMaterial3D node=lobe_0_1
+MATS182_COST rid=RID(6910602379481) cost=-0.0 base=13.3 with=13.3 StandardMaterial3D node=lobe_0_2
+MATS182_COST rid=RID(10058813407480) cost=0.4 base=13.1 with=13.5 StandardMaterial3D node=@MeshInstance3D@458
+MATS182_COST rid=RID(10118942949625) cost=-0.0 base=13.4 with=13.4 StandardMaterial3D node=@MeshInstance3D@463
+MATS182_COST rid=RID(1717986918458) cost=0.2 base=13.2 with=13.4 StandardMaterial3D node=meadow-village-stall-special
+MATS182_COST rid=RID(10406705758475) cost=0.1 base=13.3 with=13.5 StandardMaterial3D node=@MeshInstance3D@493
+MATS182_COST rid=RID(10419590660364) cost=1.6 base=11.8 with=13.4 StandardMaterial3D node=@MeshInstance3D@494
+MATS182_COST rid=RID(10432475562253) cost=0.6 base=13.1 with=13.7 StandardMaterial3D node=@MeshInstance3D@495
+MATS182_COST rid=RID(10445360464142) cost=0.4 base=13.2 with=13.6 StandardMaterial3D node=@MeshInstance3D@496
+MATS182_COST rid=RID(10458245366031) cost=0.2 base=13.6 with=13.8 StandardMaterial3D node=@MeshInstance3D@497
+MATS182_COST rid=RID(10471130267920) cost=0.2 base=13.6 with=13.8 StandardMaterial3D node=@MeshInstance3D@498
+MATS182_COST rid=RID(10484015169809) cost=0.1 base=13.4 with=13.5 StandardMaterial3D node=@MeshInstance3D@499
+MATS182_COST rid=RID(10496900071698) cost=0.3 base=13.0 with=13.4 StandardMaterial3D node=@MeshInstance3D@500
+MATS182_COST rid=RID(1756641624129) cost=0.3 base=13.3 with=13.6 StandardMaterial3D node=meadow-village-stall
+MATS182_COST rid=RID(1868310773843) cost=0.4 base=13.3 with=13.7 StandardMaterial3D node=meadow-village-sack
+MATS182_COST rid=RID(10767483011358) cost=0.0 base=13.5 with=13.5 StandardMaterial3D node=@MeshInstance3D@525
+MATS182_COST rid=RID(10823317586207) cost=0.3 base=13.3 with=13.6 StandardMaterial3D node=@MeshInstance3D@541
+MATS182_COST rid=RID(10844792422688) cost=0.2 base=13.4 with=13.5 StandardMaterial3D node=@MeshInstance3D@543
+MATS182_COST rid=RID(10870562226465) cost=0.3 base=13.2 with=13.5 StandardMaterial3D node=@MeshInstance3D@553
+MATS182_COST rid=RID(10995116278051) cost=0.1 base=13.2 with=13.3 StandardMaterial3D node=@MeshInstance3D@559
+MATS182_COST rid=RID(11660836208935) cost=0.1 base=13.3 with=13.4 StandardMaterial3D node=WoodLog_Moss
+MATS182_COST rid=RID(11712375816492) cost=0.4 base=13.3 with=13.7 StandardMaterial3D node=Bush_1
+MATS182_COST rid=RID(11845519802671) cost=0.1 base=13.5 with=13.7 StandardMaterial3D node=@MeshInstance3D@670
+MATS182_COST rid=RID(11858404704560) cost=0.4 base=13.1 with=13.5 StandardMaterial3D node=@MeshInstance3D@671
+MATS182_COST rid=RID(11879879541041) cost=0.3 base=13.2 with=13.6 StandardMaterial3D node=@MeshInstance3D@672
+MATS182_COST rid=RID(11905649344818) cost=0.4 base=13.5 with=13.9 StandardMaterial3D node=@MeshInstance3D@675
+MATS182_COST rid=RID(11965778886963) cost=0.4 base=13.4 with=13.7 StandardMaterial3D node=@MeshInstance3D@685
+MATS182_COST rid=RID(12038793330997) cost=-0.0 base=13.4 with=13.4 StandardMaterial3D node=@MeshInstance3D@715
+MATS182_COST rid=RID(12051678232886) cost=0.1 base=13.3 with=13.4 StandardMaterial3D node=@MeshInstance3D@716
+MATS182_COST rid=RID(12064563134775) cost=0.1 base=13.2 with=13.4 StandardMaterial3D node=@MeshInstance3D@717
+MATS182_COST rid=RID(12086037971256) cost=0.0 base=13.2 with=13.2 StandardMaterial3D node=@MeshInstance3D@720
+MATS182_COST rid=RID(12103217840441) cost=0.8 base=13.6 with=14.4 StandardMaterial3D node=@MeshInstance3D@723
+MATS182_COST rid=RID(12120397709626) cost=-0.2 base=14.7 with=14.5 StandardMaterial3D node=@MeshInstance3D@726
+MATS182_COST rid=RID(12455405158715) cost=-0.2 base=14.3 with=14.1 StandardMaterial3D node=@MeshInstance3D@779
+MATS182_COST rid=RID(22960895165213) cost=0.1 base=13.7 with=13.8 StandardMaterial3D node=@MeshInstance3D@2031
+MATS182_COST rid=RID(22969485099806) cost=0.1 base=13.5 with=13.6 StandardMaterial3D node=@MeshInstance3D@2032
+MATS182_COST rid=RID(22935125361436) cost=-0.1 base=13.4 with=13.3 StandardMaterial3D node=@MeshInstance3D@2028
+MATS182_COST rid=RID(16290810954158) cost=0.4 base=13.4 with=13.8 shader: node=ContactShadow
+MATS182_COST rid=RID(16312285790639) cost=0.2 base=13.4 with=13.6 StandardMaterial3D node=@MeshInstance3D@1344
+MATS182_COST rid=RID(16325170692528) cost=0.1 base=13.2 with=13.3 StandardMaterial3D node=@MeshInstance3D@1345
+MATS182_COST rid=RID(16338055594417) cost=0.1 base=13.3 with=13.5 StandardMaterial3D node=@MeshInstance3D@1346
+MATS182_COST rid=RID(16436839842228) cost=0.0 base=13.0 with=13.0 StandardMaterial3D node=@MeshInstance3D@1359
+MATS182_COST rid=RID(16445429776821) cost=0.1 base=13.0 with=13.2 StandardMaterial3D node=@MeshInstance3D@1360
+MATS182_COST rid=RID(16454019711414) cost=0.2 base=13.3 with=13.6 StandardMaterial3D node=@MeshInstance3D@1361
+MATS182_COST rid=RID(16462609646007) cost=0.2 base=13.2 with=13.4 StandardMaterial3D node=@MeshInstance3D@1362
+MATS182_COST rid=RID(16471199580600) cost=-0.1 base=13.5 with=13.4 StandardMaterial3D node=@MeshInstance3D@1363
+MATS182_COST rid=RID(16479789515193) cost=0.1 base=13.0 with=13.2 StandardMaterial3D node=@MeshInstance3D@1364
+MATS182_COST rid=RID(16488379449786) cost=0.2 base=13.2 with=13.4 StandardMaterial3D node=@MeshInstance3D@1365
+MATS182_COST rid=RID(16505559318971) cost=0.3 base=13.1 with=13.4 StandardMaterial3D node=@MeshInstance3D@1367
+MATS182_COST rid=RID(16535624090044) cost=0.2 base=13.2 with=13.4 StandardMaterial3D node=@MeshInstance3D@1370
+MATS182_TOTAL materials=60 sum_cost=13.4 mean=0.2
+PASS: At least one material was timed
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_182_mats: 4 check(s), 0 failure(s), 34 s
