@@ -14,6 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **There is a small thing to find in every place.** Hold your hand on it for a moment and it lifts, with a warm glow that climbs while you hold it, a soft chime, and a little burst of light. A stone with a hole behind a rock in the Meadow, a honey drop behind a crate at the market, a tin bell at a cairn on the Peaks, a paper bird under a leaning board in the Words, sea glass in a stone pool on the Cove shore, and a wind shell on a Falls ledge you can only reach by floating down on your sail. Six things, no counter and no list: a child who finds none still finishes the game.
 - **The market looks like a market.** The three stalls now carry cloth awnings and cloth over their counters, with goods set out along the front, and a small brass bell on its own frame rings once as you walk into the square. A barrel and a stack of crates stand beside the counters.
 - **The far bank of the bridge has something to walk to.** A pale stone gate with a lit lantern under its lintel stands across the bridge, so the way over leads to a warm doorway instead of a hedge.
 - **There is a cloth bundle on a bench in the Meadow.** Hold your hand on it and it lifts, with a warm glow that climbs as you hold; it stays found when you come back.
