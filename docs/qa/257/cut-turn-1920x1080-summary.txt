@@ -1,0 +1,1 @@
+cut-turn r1 size=1920x1080 extra='' env='STARLIGHT_QA_NO_TURN_WARM=1' exit=1 fail=1 pass=46 veil=3251 control=7043 turn=1 sprites=1125 labels=254 hud=1806 unhide=10 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=2.1 grove_arch_max=9.5 golden_bud_max=14

@@ -1,0 +1,1 @@
+hide-labels r1 size=1920x1080 extra='--qa-hide=labels' exit=1 fail=1 pass=46 veil=3246 control=7031 turn=1648 sprites=1033 labels=348 hud=159 unhide=10 cache_godot_before=48 after=48 amd_before=23 procs=264 load_pct=2.0 grove_arch_max=9.3 golden_bud_max=13.6

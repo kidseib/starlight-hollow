@@ -1,0 +1,1 @@
+hide-emitters r1 size=1920x1080 extra='--qa-hide=emitters' exit=1 fail=1 pass=46 veil=3290 control=7068 turn=1610 sprites=1084 labels=373 hud=152 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=2.1 grove_arch_max=11.4 golden_bud_max=13.8

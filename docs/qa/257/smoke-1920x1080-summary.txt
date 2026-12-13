@@ -1,0 +1,1 @@
+smoke r1 size=1920x1080 exit=1 failures=-1 veil=2760 control=6544 turn=1464 sprites=867 labels=203 hud=141 cache_godot_before=0 after=0 amd_before=23 procs=264 load_pct=2.1 grove_arch_max=10 golden_bud_max=8.6

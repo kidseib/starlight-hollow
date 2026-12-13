@@ -1,0 +1,1 @@
+hide-sprites r1 size=1920x1080 extra='--qa-hide=sprites' exit=1 fail=1 pass=46 veil=3703 control=7494 turn=1593 sprites=1495 labels=380 hud=177 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=263 load_pct=2.2 grove_arch_max=11.9 golden_bud_max=15.2

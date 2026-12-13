@@ -1,0 +1,1 @@
+cut-label r1 size=1152x648 extra='' env='STARLIGHT_QA_NO_LABEL_WARM=1' exit=1 fail=0 pass=47 veil=2373 control=6159 turn=1940 sprites=311 labels=4 hud=48 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=261 load_pct=8.5 grove_arch_max=138.3 golden_bud_max=15.4

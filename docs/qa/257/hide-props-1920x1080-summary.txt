@@ -1,0 +1,1 @@
+hide-props r1 size=1920x1080 extra='--qa-hide=props' exit=1 fail=1 pass=46 veil=4860 control=8642 turn=1569 sprites=1043 labels=370 hud=1828 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=2.0 grove_arch_max=11.5 golden_bud_max=9.3

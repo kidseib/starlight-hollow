@@ -1,0 +1,1 @@
+hide-hud r1 size=1920x1080 extra='--qa-hide=hud' exit=1 fail=1 pass=46 veil=3373 control=7158 turn=1612 sprites=986 labels=560 hud=151 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=2.1 grove_arch_max=9.7 golden_bud_max=14.1

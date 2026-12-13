@@ -1,0 +1,1 @@
+cut-sprite r1 size=1920x1080 extra='' env='STARLIGHT_QA_NO_SPRITE_WARM=1' exit=1 fail=0 pass=47 veil=1783 control=5559 turn=1351 sprites=8 labels=313 hud=54 unhide=10 cache_godot_before=48 after=48 amd_before=23 procs=261 load_pct=1.9 grove_arch_max=12 golden_bud_max=12.2

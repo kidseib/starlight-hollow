@@ -1,0 +1,5 @@
+base r1 size=1152x648 extra='' exit=1 fail=1 pass=46 veil=3858 control=7641 turn=1936 sprites=1211 labels=497 hud=147 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=8.2 grove_arch_max=9.5 golden_bud_max=11.2
+base r2 size=1152x648 extra='' exit=1 fail=1 pass=46 veil=3979 control=7767 turn=1997 sprites=1296 labels=448 hud=170 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=264 load_pct=8.5 grove_arch_max=9.1 golden_bud_max=16.6
+base r3 size=1152x648 extra='' exit=1 fail=1 pass=46 veil=3976 control=7769 turn=1923 sprites=1222 labels=535 hud=222 unhide=13 cache_godot_before=48 after=48 amd_before=23 procs=264 load_pct=9.1 grove_arch_max=11.5 golden_bud_max=14.5
+base r4 size=1152x648 extra='' exit=1 fail=1 pass=46 veil=4066 control=7860 turn=2148 sprites=1289 labels=357 hud=209 unhide=10 cache_godot_before=48 after=48 amd_before=23 procs=267 load_pct=8.7 grove_arch_max=9.3 golden_bud_max=13.8
+base r5 size=1152x648 extra='' exit=1 fail=1 pass=46 veil=4005 control=7794 turn=1950 sprites=1226 labels=502 hud=256 unhide=12 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=8.6 grove_arch_max=9.1 golden_bud_max=14.5

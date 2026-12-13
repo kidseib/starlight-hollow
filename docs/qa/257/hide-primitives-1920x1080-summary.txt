@@ -1,0 +1,1 @@
+hide-primitives r1 size=1920x1080 extra='--qa-hide=primitives' exit=1 fail=1 pass=46 veil=3192 control=6976 turn=1575 sprites=1034 labels=375 hud=142 unhide=15 cache_godot_before=48 after=48 amd_before=23 procs=265 load_pct=2.1 grove_arch_max=148.1 golden_bud_max=13.9
