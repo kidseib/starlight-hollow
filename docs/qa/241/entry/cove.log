@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=0.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=0
+ENTRY219 start=(0.0, -0.7, 30.0) zone=meadow warm=true log=false rounds=3
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+CACHE221 miss zone=cove mem_mb=0.0
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+ENTRY219 round=1 label=r1 zone=cove asked=cove build_ms=911.8 first_frame_ms=1106.0 worst_ms=136.1 over45=2 over100=2 frozen_ms=260.3 frames=120 total_ms=1922.1
+STATE221 round=1 zone=cove hour=low-tide
+STATE221 round=1 ambient=d7f1f8 energy=0.5600 fog=true density=0.000300 bg=0.840
+STATE221 round=1 sun=fff4c8 energy=0.920 rot=(-58.0, -10.0, 0.0)
+STATE221 round=1 aware=berry=-
+STATE221 round=1 gates=
+STATE221 round=1 sparkles=true count=26
+STATE221 round=1 curios=3 arrival=(0.0, 1.05, 32.0) yaw=0.000
+STATE221 round=1 lantern=cove next=hollow
+STATE221 round=1 rim241 walls=1 lip=96
+STATE221 round=1 tree=2137 hash=2137451395
+STATE221 round=1 mem_mb=0.0
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=story
+CACHE227 field zone=meadow key=story before={} after={"opening-lantern-ask":true,"story-cove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=cove cached=2 alive=2 mem_mb=0.0
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=0.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
+CACHE221 hit zone=cove cached=1 mem_mb=0.0
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+ENTRY219 round=2 label=r2 zone=cove asked=cove build_ms=11.1 first_frame_ms=14.2 worst_ms=7.3 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=835.0
+STATE221 round=2 zone=cove hour=low-tide
+STATE221 round=2 ambient=d7f1f8 energy=0.5600 fog=true density=0.000300 bg=0.840
+STATE221 round=2 sun=fff4c8 energy=0.920 rot=(-58.0, -10.0, 0.0)
+STATE221 round=2 aware=berry=-
+STATE221 round=2 gates=
+STATE221 round=2 sparkles=true count=26
+STATE221 round=2 curios=3 arrival=(0.0, 1.05, 32.0) yaw=0.000
+STATE221 round=2 lantern=cove next=hollow
+STATE221 round=2 rim241 walls=1 lip=96
+STATE221 round=2 tree=2138 hash=3577300093
+STATE221 round=2 mem_mb=0.0
+CACHE221 keep zone=cove cached=2 alive=2 mem_mb=0.0
+CACHE221 hit zone=meadow cached=1 mem_mb=0.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
+CACHE221 hit zone=cove cached=1 mem_mb=0.0
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+ENTRY219 round=3 label=r3 zone=cove asked=cove build_ms=7.4 first_frame_ms=9.9 worst_ms=6.9 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=834.3
+STATE221 round=3 zone=cove hour=low-tide
+STATE221 round=3 ambient=d7f1f8 energy=0.5600 fog=true density=0.000300 bg=0.840
+STATE221 round=3 sun=fff4c8 energy=0.920 rot=(-58.0, -10.0, 0.0)
+STATE221 round=3 aware=berry=-
+STATE221 round=3 gates=
+STATE221 round=3 sparkles=true count=26
+STATE221 round=3 curios=3 arrival=(0.0, 1.05, 32.0) yaw=0.000
+STATE221 round=3 lantern=cove next=hollow
+STATE221 round=3 rim241 walls=1 lip=96
+STATE221 round=3 tree=2138 hash=2835016747
+STATE221 round=3 mem_mb=0.0
+ENTRY219 ok=true
+CACHE234 drop cached=1 mem_mb=0.0
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

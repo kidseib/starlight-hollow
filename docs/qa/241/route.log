@@ -1,0 +1,165 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (injected motion did not move the view); using 0.0027
+LOOK_GAIN per_px=0.002700 sensitivity=1.20
+PERF warm audio=12
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=12
+PERF warm turn=1758
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=7
+PERF warm labels=254
+PERF warm sprites=20
+PERF warm sprites=1008
+PERF warm hud=166
+PERF warm previews=50
+PERF warmup total=3269
+PERF control total=7063 veil=3269 started=26879
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=175.3
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=519 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_FRAME boulders=4 stones=2 canopy=6 gate=1
+WORDS_TRAILS routes=10 kerb=175 straw=418 boulders=10 posts=6 lanterns=3 lights=3
+CACHE221 miss zone=words mem_mb=197.3
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+WORDS_FARWARM ms=3863 from=(16.0,-30.3)
+W215_TRAVEL lost_island_to_control_ms=9218
+QA_SAMPLE zone=words quality=medium window=1920x1080 trace=true no_lantern=false
+PASS: The world is playing
+PASS: Vsync is off for the sample
+W215_LIGHTS counted=12
+TOUCH seq=1 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup20 at=(0.89,1.01,30.26) t=2.08 player=(0.00,0.14,31.00)
+W215_START pos=(0.0,31.0) zone=words nodes=4711 lights_visible=11
+W215_S t=1.0 walk=6.7 zone=words pos=(0.0,24.3) draw=698 prim=832772 nodes=4712 lights=11 mem_mb=208.1 proc_ms=18.5 phys_ms=12.6
+TOUCH seq=2 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup19 at=(0.55,0.96,17.95) t=4.23 player=(0.08,0.00,18.88)
+W215_S t=2.0 walk=13.5 zone=words pos=(0.1,17.5) draw=550 prim=801475 nodes=4712 lights=11 mem_mb=208.1 proc_ms=19.6 phys_ms=1.9
+W215_S t=3.0 walk=14.5 zone=words pos=(0.2,16.5) draw=539 prim=790687 nodes=4712 lights=11 mem_mb=208.1 proc_ms=17.3 phys_ms=2.1
+W215_S t=4.0 walk=15.0 zone=words pos=(0.6,16.5) draw=524 prim=792625 nodes=4712 lights=11 mem_mb=208.1 proc_ms=17.7 phys_ms=2.2
+W215_S t=5.0 walk=16.2 zone=words pos=(0.5,16.5) draw=526 prim=791097 nodes=4712 lights=11 mem_mb=208.1 proc_ms=18.4 phys_ms=2.5
+W215_S t=6.1 walk=17.6 zone=words pos=(1.9,16.5) draw=533 prim=792657 nodes=4706 lights=11 mem_mb=208.2 proc_ms=20.3 phys_ms=2.1
+W215_S t=7.1 walk=18.6 zone=words pos=(2.8,16.5) draw=533 prim=791075 nodes=4704 lights=11 mem_mb=208.2 proc_ms=18.0 phys_ms=11.8
+W215_S t=8.1 walk=20.0 zone=words pos=(3.1,16.5) draw=536 prim=790671 nodes=4704 lights=11 mem_mb=208.2 proc_ms=16.9 phys_ms=2.9
+TOUCH seq=3 zone=words kind=clatter node=/root/SunbeamMeadow/@Node3D@2154/FunPass/ClatterStack at=(3.77,-0.05,14.90) t=10.65 player=(3.93,-0.02,16.59)
+TOUCH seq=4 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup3 at=(5.22,0.96,13.80) t=10.99 player=(4.38,-0.02,14.42)
+W215_S t=9.1 walk=26.5 zone=words pos=(5.0,11.1) draw=379 prim=768861 nodes=4704 lights=11 mem_mb=208.2 proc_ms=19.2 phys_ms=2.3
+W215_S t=10.1 walk=33.3 zone=words pos=(6.4,4.4) draw=400 prim=755309 nodes=4704 lights=11 mem_mb=208.2 proc_ms=17.2 phys_ms=5.1
+W215_S t=11.1 walk=40.2 zone=words pos=(8.0,-2.3) draw=361 prim=731534 nodes=4704 lights=11 mem_mb=208.2 proc_ms=15.6 phys_ms=2.0
+W215_S t=12.1 walk=47.0 zone=words pos=(9.6,-8.9) draw=319 prim=721554 nodes=4704 lights=11 mem_mb=208.2 proc_ms=13.1 phys_ms=1.8
+ROUTE_RUN reset
+W215_S t=13.1 walk=53.8 zone=words pos=(11.5,-15.4) draw=231 prim=703912 nodes=4704 lights=11 mem_mb=208.2 proc_ms=12.3 phys_ms=2.4
+W215_S t=14.1 walk=60.6 zone=words pos=(13.5,-21.9) draw=169 prim=690072 nodes=4705 lights=11 mem_mb=208.2 proc_ms=11.0 phys_ms=2.2
+W215_S t=15.1 walk=67.5 zone=words pos=(15.6,-28.5) draw=125 prim=680828 nodes=4704 lights=11 mem_mb=208.2 proc_ms=10.2 phys_ms=6.3
+W215_S t=16.1 walk=73.8 zone=words pos=(14.5,-26.3) draw=826 prim=868128 nodes=4704 lights=11 mem_mb=208.2 proc_ms=13.8 phys_ms=6.6
+W215_S t=17.1 walk=80.6 zone=words pos=(11.9,-20.0) draw=783 prim=861022 nodes=4704 lights=11 mem_mb=208.2 proc_ms=20.0 phys_ms=1.9
+W215_S t=18.1 walk=87.4 zone=words pos=(9.3,-13.7) draw=756 prim=854746 nodes=4704 lights=11 mem_mb=208.3 proc_ms=18.3 phys_ms=2.4
+W215_S t=19.1 walk=94.3 zone=words pos=(6.4,-7.5) draw=700 prim=843068 nodes=4704 lights=11 mem_mb=208.3 proc_ms=18.1 phys_ms=2.4
+W215_S t=20.2 walk=101.1 zone=words pos=(3.4,-1.3) draw=618 prim=825148 nodes=4704 lights=11 mem_mb=208.3 proc_ms=18.8 phys_ms=3.1
+TOUCH seq=5 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup36 at=(2.01,1.03,1.54) t=22.88 player=(2.48,0.07,0.59)
+W215_S t=21.2 walk=108.0 zone=words pos=(0.3,4.8) draw=504 prim=802827 nodes=4704 lights=11 mem_mb=208.3 proc_ms=17.0 phys_ms=5.2
+TOUCH seq=6 zone=words kind=pad node=/root/SunbeamMeadow/@Node3D@2154/FunPass/PopPad1 at=(-1.13,0.04,6.27) t=23.73 player=(-0.17,0.06,5.73)
+W215_S t=22.2 walk=114.9 zone=words pos=(-3.0,10.9) draw=465 prim=797475 nodes=4704 lights=11 mem_mb=208.3 proc_ms=18.7 phys_ms=4.8
+W215_S t=23.2 walk=121.6 zone=words pos=(-6.4,16.6) draw=346 prim=772297 nodes=4704 lights=11 mem_mb=208.3 proc_ms=14.6 phys_ms=3.0
+W215_S t=24.2 walk=128.5 zone=words pos=(-10.0,22.5) draw=205 prim=720715 nodes=4704 lights=11 mem_mb=208.3 proc_ms=14.5 phys_ms=2.4
+W215_S t=25.2 walk=135.3 zone=words pos=(-13.6,28.3) draw=122 prim=703325 nodes=4704 lights=11 mem_mb=208.3 proc_ms=12.2 phys_ms=2.2
+W215_S t=26.2 walk=141.5 zone=words pos=(-13.1,28.4) draw=669 prim=817863 nodes=4704 lights=11 mem_mb=208.3 proc_ms=11.3 phys_ms=2.2
+W215_S t=27.2 walk=148.0 zone=words pos=(-9.6,23.1) draw=660 prim=820873 nodes=4704 lights=11 mem_mb=208.3 proc_ms=16.7 phys_ms=2.4
+W215_S t=28.2 walk=154.9 zone=words pos=(-5.1,17.9) draw=497 prim=798695 nodes=4704 lights=11 mem_mb=208.3 proc_ms=19.1 phys_ms=2.0
+W215_S t=29.2 walk=160.5 zone=words pos=(-3.6,12.9) draw=419 prim=781627 nodes=4704 lights=11 mem_mb=208.3 proc_ms=16.2 phys_ms=2.5
+W215_S t=30.2 walk=166.9 zone=words pos=(-0.0,7.8) draw=341 prim=760071 nodes=4704 lights=11 mem_mb=208.3 proc_ms=17.8 phys_ms=3.4
+TOUCH seq=7 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup18 at=(1.12,1.02,6.27) t=32.76 player=(0.63,0.06,7.16)
+W215_S t=31.2 walk=173.8 zone=words pos=(4.8,2.9) draw=348 prim=754627 nodes=4704 lights=11 mem_mb=208.3 proc_ms=14.9 phys_ms=2.3
+W215_S t=32.2 walk=180.6 zone=words pos=(9.7,-1.8) draw=285 prim=722628 nodes=4704 lights=11 mem_mb=208.3 proc_ms=14.7 phys_ms=1.7
+W215_S t=33.2 walk=187.4 zone=words pos=(14.7,-6.5) draw=255 prim=706280 nodes=4704 lights=11 mem_mb=208.3 proc_ms=11.8 phys_ms=2.1
+W215_S t=34.2 walk=194.3 zone=words pos=(19.9,-11.1) draw=237 prim=702834 nodes=4704 lights=11 mem_mb=208.4 proc_ms=12.3 phys_ms=2.6
+ROUTE_RUN reset
+W215_S t=35.2 walk=201.0 zone=words pos=(25.0,-15.4) draw=221 prim=699308 nodes=4704 lights=11 mem_mb=208.7 proc_ms=113.4 phys_ms=2.4
+W215_S t=36.2 walk=207.3 zone=words pos=(28.0,-17.6) draw=865 prim=876604 nodes=4704 lights=11 mem_mb=208.7 proc_ms=10.9 phys_ms=8.2
+W215_S t=37.3 walk=214.3 zone=words pos=(23.0,-12.6) draw=786 prim=860030 nodes=4704 lights=11 mem_mb=208.7 proc_ms=18.2 phys_ms=2.2
+W215_S t=38.3 walk=221.1 zone=words pos=(18.1,-8.0) draw=743 prim=848081 nodes=4704 lights=11 mem_mb=208.7 proc_ms=17.1 phys_ms=2.2
+W215_S t=39.3 walk=228.0 zone=words pos=(12.9,-3.3) draw=675 prim=836665 nodes=4704 lights=11 mem_mb=208.7 proc_ms=19.2 phys_ms=1.9
+W215_S t=40.3 walk=234.8 zone=words pos=(7.8,1.1) draw=620 prim=828397 nodes=4704 lights=11 mem_mb=208.7 proc_ms=18.4 phys_ms=2.3
+W215_S t=41.3 walk=241.7 zone=words pos=(2.4,5.4) draw=567 prim=820563 nodes=4704 lights=11 mem_mb=208.7 proc_ms=15.6 phys_ms=3.0
+W215_S t=42.3 walk=248.6 zone=words pos=(-3.0,9.7) draw=493 prim=811017 nodes=4704 lights=11 mem_mb=208.7 proc_ms=17.3 phys_ms=3.0
+W215_S t=43.3 walk=255.4 zone=words pos=(-8.5,13.7) draw=407 prim=785071 nodes=4704 lights=11 mem_mb=208.7 proc_ms=13.6 phys_ms=3.5
+TOUCH seq=8 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup25 at=(-9.58,0.87,13.30) t=45.76 player=(-8.66,-0.07,13.88)
+W215_S t=44.3 walk=262.4 zone=words pos=(-14.1,17.7) draw=305 prim=760605 nodes=4705 lights=11 mem_mb=208.7 proc_ms=12.6 phys_ms=2.6
+W215_S t=45.3 walk=269.2 zone=words pos=(-19.8,21.5) draw=230 prim=732364 nodes=4704 lights=11 mem_mb=208.7 proc_ms=14.7 phys_ms=5.9
+W215_S t=46.3 walk=275.4 zone=words pos=(-23.5,23.7) draw=725 prim=828092 nodes=4704 lights=11 mem_mb=208.7 proc_ms=11.7 phys_ms=1.6
+W215_S t=47.3 walk=282.3 zone=words pos=(-17.2,20.8) draw=749 prim=830438 nodes=4704 lights=11 mem_mb=208.7 proc_ms=17.4 phys_ms=6.7
+W215_S t=48.4 walk=289.1 zone=words pos=(-11.0,18.0) draw=589 prim=818750 nodes=4704 lights=11 mem_mb=208.7 proc_ms=17.7 phys_ms=2.2
+W215_S t=49.4 walk=296.0 zone=words pos=(-4.6,15.3) draw=480 prim=800822 nodes=4704 lights=11 mem_mb=208.8 proc_ms=19.3 phys_ms=2.1
+W215_S t=50.4 walk=299.2 zone=words pos=(-3.6,12.8) draw=425 prim=790262 nodes=4704 lights=11 mem_mb=208.8 proc_ms=16.5 phys_ms=2.5
+W215_S t=51.4 walk=303.8 zone=words pos=(-0.3,10.4) draw=350 prim=769894 nodes=4704 lights=11 mem_mb=208.8 proc_ms=16.7 phys_ms=2.4
+W215_S t=52.4 walk=310.6 zone=words pos=(6.1,8.2) draw=276 prim=743483 nodes=4704 lights=11 mem_mb=208.8 proc_ms=14.3 phys_ms=2.7
+TOUCH seq=9 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@2154/FunPass/FunPickup33 at=(12.83,0.82,6.04) t=55.67 player=(11.77,0.04,6.50)
+W215_S t=53.4 walk=317.6 zone=words pos=(12.7,6.2) draw=278 prim=738743 nodes=4705 lights=11 mem_mb=208.8 proc_ms=12.6 phys_ms=2.4
+W215_S t=54.4 walk=324.4 zone=words pos=(19.3,4.3) draw=215 prim=722955 nodes=4704 lights=11 mem_mb=208.8 proc_ms=13.6 phys_ms=2.4
+W215_S t=55.4 walk=331.3 zone=words pos=(26.0,2.6) draw=190 prim=692754 nodes=4704 lights=11 mem_mb=208.8 proc_ms=11.7 phys_ms=2.2
+W215_S t=56.4 walk=337.9 zone=words pos=(32.5,1.0) draw=141 prim=682838 nodes=4704 lights=11 mem_mb=208.8 proc_ms=11.3 phys_ms=2.1
+W215_S t=57.4 walk=344.2 zone=words pos=(30.3,2.2) draw=776 prim=851435 nodes=4704 lights=11 mem_mb=208.8 proc_ms=10.4 phys_ms=2.1
+W215_S t=58.4 walk=351.1 zone=words pos=(23.7,4.1) draw=750 prim=847555 nodes=4704 lights=11 mem_mb=208.8 proc_ms=17.1 phys_ms=2.0
+W215_S t=59.4 walk=357.9 zone=words pos=(17.1,5.8) draw=678 prim=837705 nodes=4704 lights=11 mem_mb=208.8 proc_ms=17.8 phys_ms=2.1
+W215_S t=60.5 walk=364.8 zone=words pos=(10.3,7.4) draw=643 prim=835693 nodes=4704 lights=11 mem_mb=208.8 proc_ms=18.3 phys_ms=1.8
+ROUTE_RUN reset
+W215_S t=61.5 walk=371.8 zone=words pos=(3.6,8.8) draw=493 prim=801289 nodes=4704 lights=11 mem_mb=208.8 proc_ms=18.5 phys_ms=2.1
+W215_S t=62.5 walk=378.6 zone=words pos=(-3.1,10.0) draw=491 prim=801221 nodes=4704 lights=11 mem_mb=208.8 proc_ms=18.7 phys_ms=2.1
+WORDS_ROUTE zone=words window=1920x1080 viewport=1152x648 frames=4752 seconds=60.0 fps_min=7.3 fps_mean=79.2 below45=8 slow_seconds=0 of=60 ms_p95=16.5 ms_p99=19.1 ms_max=136.9 moved=356.1 creeps=5
+W215_SUM trace=true rows=4752 yields=5 slow_rows=6 ms_max=136.9
+W215_WORST1 t=4.177 walk=15.5 zone=words pos=(0.2,16.5) ms=136.9 draw=527 prim=793911 nodes=4712 proc_ms=17.7 yield=1
+W215_WORST2 t=7.206 walk=19.0 zone=words pos=(2.4,16.5) ms=135.8 draw=531 prim=790867 nodes=4704 proc_ms=18.0 yield=1
+W215_WORST3 t=5.184 walk=16.8 zone=words pos=(1.1,16.6) ms=135.1 draw=530 prim=791985 nodes=4712 proc_ms=18.4 yield=1
+W215_WORST4 t=34.157 walk=193.7 zone=words pos=(19.4,-10.6) ms=122.1 draw=237 prim=702634 nodes=4704 proc_ms=12.3 yield=0
+W215_WORST5 t=26.314 walk=142.1 zone=words pos=(-13.1,27.8) ms=119.7 draw=705 prim=824947 nodes=4704 proc_ms=11.3 yield=1
+W215_WORST6 t=8.190 walk=20.7 zone=words pos=(3.8,16.6) ms=119.4 draw=536 prim=790671 nodes=4704 proc_ms=16.9 yield=1
+W215_WORST7 t=5.935 walk=17.5 zone=words pos=(1.8,16.5) ms=25.9 draw=531 prim=791391 nodes=4706 proc_ms=20.3 yield=0
+W215_WORST8 t=21.022 walk=107.0 zone=words pos=(0.8,3.9) ms=22.7 draw=523 prim=805573 nodes=4704 proc_ms=17.0 yield=0
+W215_COLUMNS t=seconds walk=m zone place x,z pos ms frame draw prim nodes proc_ms yield=1 means the probe yielded frames in the frame before this one
+W215_AROUND t=3.936 walk=14.9 zone=words pos=(0.6,16.5) ms=15.7 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=3.949 walk=14.9 zone=words pos=(0.6,16.5) ms=13.4 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=3.965 walk=15.0 zone=words pos=(0.6,16.5) ms=15.2 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=3.981 walk=15.0 zone=words pos=(0.6,16.5) ms=16.0 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=3.995 walk=15.0 zone=words pos=(0.6,16.5) ms=14.8 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.011 walk=15.0 zone=words pos=(0.6,16.5) ms=15.8 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.025 walk=15.0 zone=words pos=(0.6,16.5) ms=13.9 draw=523 prim=792605 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.040 walk=15.0 zone=words pos=(0.6,16.5) ms=15.4 draw=524 prim=792625 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.177 walk=15.5 zone=words pos=(0.2,16.5) ms=136.9 draw=527 prim=793911 nodes=4712 proc_ms=17.7 yield=1
+W215_AROUND t=4.191 walk=15.6 zone=words pos=(0.1,16.5) ms=14.2 draw=525 prim=793055 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.207 walk=15.6 zone=words pos=(0.0,16.5) ms=15.1 draw=525 prim=793055 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.221 walk=15.6 zone=words pos=(-0.0,16.5) ms=14.7 draw=524 prim=793043 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.238 walk=15.7 zone=words pos=(-0.0,16.5) ms=16.5 draw=524 prim=793043 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.252 walk=15.7 zone=words pos=(-0.0,16.5) ms=13.9 draw=524 prim=793043 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.267 walk=15.7 zone=words pos=(-0.0,16.5) ms=14.9 draw=524 prim=793043 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.281 walk=15.7 zone=words pos=(-0.0,16.5) ms=14.5 draw=524 prim=793043 nodes=4712 proc_ms=17.7 yield=0
+W215_AROUND t=4.296 walk=15.7 zone=words pos=(-0.0,16.5) ms=15.4 draw=524 prim=793043 nodes=4712 proc_ms=17.7 yield=0
+W215_SPAN seconds_under_45=0 frames=4752 worst_ms=136.9
+PASS: The sample holds enough frames (4752)
+PASS: The child travelled the zone (356.1 m)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=202.3
+QA qa_215_words_route: 5 check(s), 0 failure(s), 103 s

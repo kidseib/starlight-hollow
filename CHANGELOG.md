@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The mill gate has to be opened, not jumped.** The gate by the mill wheel is as tall as its frame now, so you cannot hop over it or float past it while it is shut. Open the handle and you walk through.
+- **You cannot walk off the edge of the Falls or the Cove.** The ground stops where it looks like it stops: at the lip, a jump and a sail hold you on the walkable ground instead of dropping you and snapping you back to the start. Nothing new is drawn — the edge looks the same.
 - **You can float down on a paper sail.** Jump, then keep holding the jump button: a little paper-boat sail opens in your free hand, you lean into the drift, and you come down slowly instead of falling. A gentle press steers you where you want to go, sharper in the air than on the ground. The first time you have room to try it, one short line tells you. The sail closes the moment you touch the ground.
 - **There is a small thing to find in every place.** Hold your hand on it for a moment and it lifts, with a warm glow that climbs while you hold it, a soft chime, and a little burst of light. A stone with a hole behind a rock in the Meadow, a honey drop behind a crate at the market, a tin bell at a cairn on the Peaks, a paper bird under a leaning board in the Words, sea glass in a stone pool on the Cove shore, and a wind shell on a Falls ledge you can only reach by floating down on your sail. Six things, no counter and no list: a child who finds none still finishes the game.
 - **Build 11.54 is the first build with the sail and the six things to find.**
