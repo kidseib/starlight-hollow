@@ -1,0 +1,117 @@
+239 falls cached-return repro — editor 4.7.2, 1920x1050, commit 183f6e1
+command: --qa-219-entry --qa-zone=falls --qa-rounds=3 (5 runs)
+-- run1
+ENTRY219 round=2 label=r2 zone=falls asked=falls build_ms=26.0 first_frame_ms=43.4 worst_ms=37.4 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=1047.8
+
+
+
+
+
+
+
+
+
+
+ENTRY219 round=3 label=r3 zone=falls asked=falls build_ms=23.9 first_frame_ms=42.4 worst_ms=39.0 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=1040.6
+
+
+
+
+
+
+
+
+
+
+-- run2
+ENTRY219 round=2 label=r2 zone=falls asked=falls build_ms=35.0 first_frame_ms=96.1 worst_ms=98.6 over45=1 over100=0 frozen_ms=98.6 frames=120 total_ms=1768.8
+
+
+
+
+
+
+
+
+
+
+ENTRY219 round=3 label=r3 zone=falls asked=falls build_ms=34.4 first_frame_ms=57.0 worst_ms=51.2 over45=1 over100=0 frozen_ms=51.2 frames=120 total_ms=1649.9
+
+
+
+
+
+
+
+
+
+
+-- run3
+ENTRY219 round=2 label=r2 zone=falls asked=falls build_ms=34.0 first_frame_ms=106.1 worst_ms=93.5 over45=1 over100=0 frozen_ms=93.5 frames=120 total_ms=1793.6
+
+
+
+
+
+
+
+
+
+
+ENTRY219 round=3 label=r3 zone=falls asked=falls build_ms=29.5 first_frame_ms=52.3 worst_ms=48.9 over45=1 over100=0 frozen_ms=48.9 frames=120 total_ms=1582.5
+
+
+
+
+
+
+
+
+
+
+-- run4
+ENTRY219 round=2 label=r2 zone=falls asked=falls build_ms=31.7 first_frame_ms=99.9 worst_ms=101.4 over45=1 over100=1 frozen_ms=101.4 frames=120 total_ms=1885.2
+
+
+
+
+
+
+
+
+
+
+ENTRY219 round=3 label=r3 zone=falls asked=falls build_ms=32.0 first_frame_ms=48.6 worst_ms=23.4 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=1891.7
+
+
+
+
+
+
+
+
+
+
+-- run5
+ENTRY219 round=2 label=r2 zone=falls asked=falls build_ms=32.5 first_frame_ms=99.1 worst_ms=95.7 over45=1 over100=0 frozen_ms=95.7 frames=120 total_ms=1831.8
+
+
+
+
+
+
+
+
+
+
+ENTRY219 round=3 label=r3 zone=falls asked=falls build_ms=28.7 first_frame_ms=50.4 worst_ms=38.2 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=1785.7
+
+
+
+
+
+
+
+
+
+

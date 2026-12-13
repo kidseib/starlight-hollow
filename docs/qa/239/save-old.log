@@ -1,0 +1,58 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: The probe can write an old-format save
+PASS: The old revision loads (41)
+PASS: The old solve is kept exactly
+PASS: The old discovery is kept exactly
+PASS: The old gate is kept exactly
+PASS: The old quest is kept exactly
+PASS: The old story flags load exactly, with no invented key
+PASS: No story page is invented from an empty list
+PASS: The old basket is kept
+PASS: The old gifts are kept
+PASS: The old zone is kept
+PASS: The old difficulty is kept
+PASS: The old hour is kept
+PASS: The old learning record is kept
+PASS: The old save does not invent find-meadow-rock
+PASS: The old save does not invent find-market-stall
+PASS: The old save does not invent find-falls-wind
+PASS: The old save does not invent find-peaks-cairn
+PASS: The old save does not invent find-words-shade
+PASS: The old save does not invent find-cove-pool
+QA239_OLD story=star-shard,meadow-bundle-open,mossy-home sparkles=22 checkpoint=41
+PASS: The widened allowlist adds no story key of its own
+PASS: The rewrite advances the revision by one (42)
+PASS: The rewrite keeps every solved id
+PASS: The rewrite keeps every discovery
+PASS: The rewrite keeps every gate
+PASS: The rewrite keeps every quest
+PASS: The rewrite keeps every story flag
+PASS: The rewrite keeps the basket and gifts
+PASS: The rewrite keeps the learning record
+PASS: The rewrite pays no extra sparkle (22)
+PASS: The rewrite does not invent find-meadow-rock
+PASS: The rewrite does not invent find-market-stall
+PASS: The rewrite does not invent find-falls-wind
+PASS: The rewrite does not invent find-peaks-cairn
+PASS: The rewrite does not invent find-words-shade
+PASS: The rewrite does not invent find-cove-pool
+PASS: The save holds the six: find-meadow-rock
+PASS: The save holds the six: find-market-stall
+PASS: The save holds the six: find-falls-wind
+PASS: The save holds the six: find-peaks-cairn
+PASS: The save holds the six: find-words-shade
+PASS: The save holds the six: find-cove-pool
+PASS: An unknown find id is still dropped by the allowlist
+PASS: Exactly six story keys were added (9)
+PASS: Six finds do not disturb the old solved ledger
+PASS: Six finds do not disturb the old discoveries
+PASS: Six finds do not disturb the old gates
+PASS: Six finds do not disturb the old quests
+PASS: Six finds do not disturb the old learning record
+PASS: A find pays no sparkle (22)
+QA239_FINDS story=9 sparkles=22 checkpoint=43
+PASS: A quit and relaunch keeps all six find flags
+QA239_HASH no_find=2132412915 with_six=4171896481
+PASS: Adding a find changes the zone fingerprint (the zone is freed, not reused)
+QA239 save: 0 failure(s)
