@@ -10,7 +10,7 @@ headless run's own line says `version=godot-alpha.11.50`).
 StarlightHollow.exe  SHA256SUMS  BUILD.txt  ASSET_CREDITS.md
 LICENSE-DejaVu.txt  OFL-Fredoka.txt  OFL-Nunito.txt
 logs/headless.log  logs/window.log  logs/suite-summary.txt
-stills/170-01-north-pad.png … stills/170-09-bridge-lantern-lit.png   (nine)
+stills/170-01-meadow-pads-sign.png … stills/170-09-bridge-lantern-lit.png   (nine)
 ```
 
 | Thing | Value |
@@ -103,7 +103,7 @@ pack's `stills/`.
 |---|---|---|
 | `201-01-difficulty-rows.png` | the grown-up corner, opened with the HUD up | four rows — Auto, Gentle, Normal, Stretch — all readable at once, the tick on Auto and a pale outline on Stretch |
 | `201-02-key-screen-waiting.png` | the key screen with the walk-forward row waiting | the row reads "Press a key…", and the line under the title says "Escape or B cancels, B again goes back" |
-| `170-01-north-pad.png` | the north shelf pad from beside it, child in front | the leaf pad and the child, both in the frame at reading distance |
+| `170-01-meadow-pads-sign.png` | the north shelf pad from beside it, child in front | the leaf pad and the child, both in the frame at reading distance |
 | `170-03-falls-wide.png` | the Falls from a fixed wide camera | the dress, both pads, the shelf, the column and the perch in one picture |
 | `170-05-words-night.png` | the Words glade at night | cool shaded sides, warm lantern pools, the pink sky gone |
 | `170-07-market-path.png` | the market square from the path | three counters with goods, the tree framing the left of the square |

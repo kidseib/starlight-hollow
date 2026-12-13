@@ -114,8 +114,8 @@ seen without the caption band.
 
 | File | Bytes | What it shows |
 | --- | --- | --- |
-| `170-01-north-pad.png` | 958,271 | the leaf pad by the stone shelf, from the chase camera |
-| `170-02-pad-ride.png` | 1,153,104 | the child in the air over that pad, on the bounce |
+| `170-01-meadow-pads-sign.png` | 958,271 | the leaf pad by the stone shelf, from the chase camera |
+| `170-02-meadow-sun-wheel-air.png` | 1,153,104 | the child in the air over that pad, on the bounce |
 | `170-03-falls-wide.png` | 1,310,951 | the Falls from above: cream flagstone walk in, the shelf, the wheel, teal water, grass cool on the shaded side |
 | `170-04-words.png` | 1,171,640 | the Words glade at dusk: pink sky, warm worn way, warm lanterns, greens beside the way |
 | `170-05-words-night.png` | 1,116,633 | the same glade at night: the shaded grass reads blue-green, the lantern pools stay honey-warm, the way stays brown — the fill, not a filter |

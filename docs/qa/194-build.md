@@ -10,7 +10,7 @@ own line says `version=godot-alpha.11.49`).
 StarlightHollow.exe  SHA256SUMS  BUILD.txt  ASSET_CREDITS.md
 LICENSE-DejaVu.txt  OFL-Fredoka.txt  OFL-Nunito.txt
 logs/headless.log  logs/window.log
-stills/170-01-north-pad.png … stills/170-09-bridge-lantern-lit.png   (nine)
+stills/170-01-meadow-pads-sign.png … stills/170-09-bridge-lantern-lit.png   (nine)
 ```
 
 | Thing | Value |

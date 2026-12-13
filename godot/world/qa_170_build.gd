@@ -169,13 +169,17 @@ func _run() -> void:
 	await _seconds(0.7)
 	ex.camera.make_current()
 	await _frames(4)
-	await _still("170-01-north-pad")
+	# 246: the name says the place and what is in the frame — the Meadow's two leaf
+	# pads with the "Sunbeam Meadow" sign and the numbered stone between them. The
+	# old name said "north-pad", which is not where this frame is.
+	await _still("170-01-meadow-pads-sign")
 	print("BUILD170_PAD_VIEW pad=%s child=%s camera=%s" % [
 		str(north.position), str(ex.global_position.round()), str(ex.camera.global_position.round()),
 	])
 	# 4. The south pad: a child stands on it, touches nothing, and comes down on
 	# the top. A still is taken on the way up, so the same run shows the ride.
-	await _no_input_landing(ex, south, top_y, centre, "south", "170-02-pad-ride")
+	# 246: she is in the air over the sun-wheel plinth, so the name says that.
+	await _no_input_landing(ex, south, top_y, centre, "south", "170-02-meadow-sun-wheel-air")
 	# 5. The north pad, the same way, no still.
 	await _no_input_landing(ex, north, top_y, centre, "north", "")
 	# 6. The wind still lifts from the shipped column.
@@ -313,13 +317,50 @@ func _run() -> void:
 			var meadow_node: Node = lantern.get_parent().get_parent()
 			meadow_node._apply_bridge_lantern(true, false)
 			var globe: Vector3 = meadow_node.bridge_lantern_paper.global_position
-			ex.global_position = globe + Vector3(3.2, 0.0, 2.6)
+			# 246: the gate, not the lantern post. The old stand faced the post 4 m
+			# away, so her back filled the middle, the parapet took the right third
+			# and the gate sat at the frame's edge; 239, 240 and 245 all named the
+			# frame weak. She stands on the walked line 3.2 m short of the gate now
+			# and faces it, and the frame is a free camera, because the chase
+			# camera's sphere cast lifts it when ground or deck stands in the 4 m
+			# behind her: over this deck it rose to 2.9 m and looked down about 25
+			# degrees, which puts any gate level with it on the top edge. 170-03 is
+			# already a free camera at fov 70, so the set still reads as one set.
+			var gate: Vector3 = meadow_node.world.arch_point()
+			var toward_deck := Vector3(PondBridgeFrame.CENTRE.x - gate.x, 0.0, PondBridgeFrame.CENTRE.z - gate.z).normalized()
+			var stand: Vector3 = gate + toward_deck * 3.2
+			stand.y = float(hub._ground_at(stand.x, stand.z)) + 0.12
+			ex.global_position = stand
 			ex.velocity = Vector3.ZERO
-			ex.rotation.y = atan2(-(globe.x - ex.global_position.x), -(globe.z - ex.global_position.z))
-			await _seconds(0.7)
+			ex.rotation.y = atan2(-(gate.x - stand.x), -(gate.z - stand.z))
+			await _seconds(0.8)
+			ex.camera.make_current()
 			await _frames(4)
+			var gate_view := Camera3D.new()
+			gate_view.fov = 70.0
+			gate_view.far = 310.0
+			game.add_child(gate_view)
+			# 6.6 m from the gate on the walked line, 2.4 m over her feet, aimed at the
+			# gate's own lantern height: both posts, the crossbar and the banner land
+			# in the middle third across the frame and the gate's head sits above
+			# hers, so she is in the picture without covering what makes it a gate.
+			# 1.8 m, the chase camera's own height, was tried and lost her against the
+			# bright stone way; 2.4 m keeps her clear of it and is inside the set's
+			# range (170-03 already stands 7.5 m up for its wide frame).
+			gate_view.global_position = gate + toward_deck * 6.6
+			gate_view.global_position.y = stand.y + 2.4
+			gate_view.look_at(Vector3(gate.x, float(meadow_node.world.height_at(gate.x, gate.z)) + 2.6, gate.z), Vector3.UP)
+			gate_view.make_current()
+			await _frames(8)
 			await _still("170-09-bridge-lantern-lit")
-			print("BUILD170_LANTERN at=%s globe=%s" % [str(lantern.global_position.round()), str(globe.round())])
+			var shot_at: Vector3 = gate_view.global_position
+			gate_view.queue_free()
+			ex.camera.make_current()
+			await _frames(2)
+			print("BUILD170_LANTERN at=%s globe=%s gate=%s stand=%s cam=%s" % [
+				str(lantern.global_position.round()), str(globe.round()), str(gate.round()),
+				str(stand.round()), str(shot_at.round()),
+			])
 	print("BUILD170_EXPORT ok=%s checks=%d failures=%d stills=%s out=%s" % [
 		str(failures == 0), checks, failures, str(stills), out_dir,
 	])

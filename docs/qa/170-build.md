@@ -107,8 +107,8 @@ with the HUD hidden so no caption band covers the subject:
 
 | File | Bytes | What it shows |
 |---|---|---|
-| `170-01-north-pad.png` | 922,182 | the north pad from the real chase camera, 2.9 m away, the leaf bed clear of grass and stone, the shelf behind it |
-| `170-02-pad-ride.png` | 1,123,146 | the same flight frozen at its top (3.92 m): she is in the air, the leaf pad she left is below her, the shelf left and the wind column right |
+| `170-01-meadow-pads-sign.png` | 922,182 | the north pad from the real chase camera, 2.9 m away, the leaf bed clear of grass and stone, the shelf behind it |
+| `170-02-meadow-sun-wheel-air.png` | 1,123,146 | the same flight frozen at its top (3.92 m): she is in the air, the leaf pad she left is below her, the shelf left and the wind column right |
 | `170-03-falls-wide.png` | 1,312,642 | the Falls from the south-west: mill wheel, shelf with the child beside it, both pads, the wind ring and the stone perch |
 | `170-04-words.png` | 1,161,791 | the Words glade at dusk down the worn way, straw tussocks and coral bushes on both sides |
 

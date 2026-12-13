@@ -60,7 +60,7 @@ Neither log writes an exit code, so no exit code is quoted. The shell did return
 
 Nine stills are in the pack's `stills/`: each reads 1920x1050 in the PNG header
 (1920 x 1050 = `0x780` x `0x41a`). Three are copied beside this note:
-`170-01-north-pad.png`, `170-03-falls-wide.png`, `170-07-market-path.png`. They
+`170-01-meadow-pads-sign.png`, `170-03-falls-wide.png`, `170-07-market-path.png`. They
 are the same nine camera stops 11.50 shipped; this build adds no new screen, so
 there is nothing new to photograph.
 
