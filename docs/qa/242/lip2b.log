@@ -1,0 +1,190 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=152.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3646
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.004512 sensitivity=1.20
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=162.5
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+CACHE221 miss zone=falls mem_mb=215.5
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches falls
+PASS: falls has a rim ribbon mesh
+S242B_WALL zone=falls points=96 bottom_min=-2.30 bottom_max=-0.27 top_min=3.70 top_max=5.73
+S242B_WALK zone=falls i=0 lip=(50.0, 0.0) lip_r=50.0 stand_y=0.27 ring_low=-1.86 ring_high=4.99 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(50.0, -2.0, 0.0)
+PASS: falls heading 0: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -1.86)
+S242B_WALK zone=falls i=1 lip=(47.0, 13.0) lip_r=49.0 stand_y=0.40 ring_low=-1.81 ring_high=4.99 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(47.0, -1.0, 12.0)
+PASS: falls heading 1: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -1.81)
+ROUTE_RUN reset
+S242B_WALK zone=falls i=2 lip=(43.0, 25.0) lip_r=50.0 stand_y=0.33 ring_low=-1.79 ring_high=4.30 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(43.0, -2.0, 25.0)
+PASS: falls heading 2: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -1.79)
+S242B_WALK zone=falls i=3 lip=(25.0, 25.0) lip_r=36.0 stand_y=0.35 ring_low=-0.67 ring_high=5.33 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(23.0, 0.0, 23.0)
+PASS: falls heading 3: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.67)
+S242B_WALK zone=falls i=4 lip=(25.0, 43.0) lip_r=50.0 stand_y=0.49 ring_low=-1.61 ring_high=4.48 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(25.0, -2.0, 43.0)
+PASS: falls heading 4: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -1.61)
+S242B_WALK zone=falls i=5 lip=(13.0, 47.0) lip_r=49.0 stand_y=0.65 ring_low=-1.50 ring_high=5.36 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(12.0, -1.0, 47.0)
+PASS: falls heading 5: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -1.50)
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=story
+CACHE227 field zone=meadow key=story before={} after={"opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true}
+CACHE221 keep zone=falls cached=2 alive=2 mem_mb=220.3
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=224.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+TRAVEL_VEIL down zone=meadow frames=0
+S242B_NOSTAND zone=falls i=6 stand_y=0.65 feet_y=-0.33 floor=true
+S242B_WALK zone=falls i=7 lip=(-13.0, 47.0) lip_r=49.0 stand_y=-0.81 ring_low=-1.50 ring_high=5.40 stand_inside=true left=38 left_r=48.96 left_y=-0.42 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 7: if she leaves, it is under the ribbon (left y -0.42, ribbon bottom -1.50)
+S242B_WALK zone=falls i=8 lip=(-24.0, 41.0) lip_r=47.0 stand_y=-0.71 ring_low=-0.62 ring_high=5.73 stand_inside=true left=38 left_r=47.05 left_y=-0.80 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 8: if she leaves, it is under the ribbon (left y -0.80, ribbon bottom -0.62)
+S242B_WALK zone=falls i=9 lip=(-25.0, 25.0) lip_r=36.0 stand_y=-0.97 ring_low=-0.45 ring_high=5.55 stand_inside=true left=38 left_r=36.08 left_y=-0.97 snapped=false end=(-35.0, -1.0, 35.0)
+PASS: falls heading 9: if she leaves, it is under the ribbon (left y -0.97, ribbon bottom -0.45)
+S242B_WALK zone=falls i=10 lip=(-42.0, 24.0) lip_r=48.0 stand_y=-0.29 ring_low=-1.31 ring_high=4.98 stand_inside=true left=42 left_r=47.74 left_y=0.06 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 10: if she leaves, it is under the ribbon (left y 0.06, ribbon bottom -1.31)
+S242B_WALK zone=falls i=11 lip=(-45.0, 12.0) lip_r=47.0 stand_y=0.49 ring_low=-1.51 ring_high=4.88 stand_inside=true left=39 left_r=47.06 left_y=1.02 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 11: if she leaves, it is under the ribbon (left y 1.02, ribbon bottom -1.51)
+S242B_WALK zone=falls i=12 lip=(-47.0, 0.0) lip_r=47.0 stand_y=0.70 ring_low=-1.48 ring_high=4.54 stand_inside=true left=39 left_r=47.06 left_y=1.05 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 12: if she leaves, it is under the ribbon (left y 1.05, ribbon bottom -1.48)
+S242B_WALK zone=falls i=13 lip=(-45.0, -12.0) lip_r=47.0 stand_y=0.27 ring_low=-1.48 ring_high=4.85 stand_inside=true left=39 left_r=47.07 left_y=0.78 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 13: if she leaves, it is under the ribbon (left y 0.78, ribbon bottom -1.48)
+S242B_WALK zone=falls i=14 lip=(-41.0, -24.0) lip_r=47.0 stand_y=-0.44 ring_low=-1.53 ring_high=4.84 stand_inside=true left=38 left_r=47.01 left_y=0.06 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 14: if she leaves, it is under the ribbon (left y 0.06, ribbon bottom -1.53)
+S242B_WALK zone=falls i=15 lip=(-25.0, -25.0) lip_r=36.0 stand_y=-0.72 ring_low=-1.15 ring_high=4.85 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(-24.0, -1.0, -24.0)
+PASS: falls heading 15: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -1.15)
+S242B_WALK zone=falls i=16 lip=(-24.0, -41.0) lip_r=47.0 stand_y=0.11 ring_low=-1.48 ring_high=4.86 stand_inside=true left=38 left_r=47.02 left_y=0.58 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 16: if she leaves, it is under the ribbon (left y 0.58, ribbon bottom -1.48)
+S242B_WALK zone=falls i=17 lip=(-12.0, -45.0) lip_r=47.0 stand_y=0.88 ring_low=-1.31 ring_high=5.01 stand_inside=true left=39 left_r=47.07 left_y=1.38 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 17: if she leaves, it is under the ribbon (left y 1.38, ribbon bottom -1.31)
+S242B_WALK zone=falls i=18 lip=(0.0, -47.0) lip_r=47.0 stand_y=0.81 ring_low=-1.29 ring_high=4.71 stand_inside=true left=39 left_r=47.05 left_y=1.20 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 18: if she leaves, it is under the ribbon (left y 1.20, ribbon bottom -1.29)
+S242B_WALK zone=falls i=19 lip=(12.0, -45.0) lip_r=47.0 stand_y=0.64 ring_low=-1.23 ring_high=5.21 stand_inside=true left=39 left_r=47.05 left_y=1.23 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 19: if she leaves, it is under the ribbon (left y 1.23, ribbon bottom -1.23)
+S242B_WALK zone=falls i=20 lip=(24.0, -42.0) lip_r=48.0 stand_y=0.02 ring_low=-1.03 ring_high=5.28 stand_inside=true left=38 left_r=47.98 left_y=0.73 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 20: if she leaves, it is under the ribbon (left y 0.73, ribbon bottom -1.03)
+S242B_WALK zone=falls i=21 lip=(25.0, -25.0) lip_r=36.0 stand_y=-0.92 ring_low=-0.49 ring_high=5.51 stand_inside=true left=38 left_r=36.08 left_y=-0.79 snapped=false end=(34.0, 1.0, -35.0)
+PASS: falls heading 21: if she leaves, it is under the ribbon (left y -0.79, ribbon bottom -0.49)
+S242B_WALK zone=falls i=22 lip=(41.0, -24.0) lip_r=47.0 stand_y=1.42 ring_low=-0.91 ring_high=5.44 stand_inside=true left=38 left_r=47.02 left_y=1.86 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 22: if she leaves, it is under the ribbon (left y 1.86, ribbon bottom -0.91)
+S242B_WALK zone=falls i=23 lip=(45.0, -12.0) lip_r=47.0 stand_y=1.61 ring_low=-1.09 ring_high=5.33 stand_inside=true left=38 left_r=46.99 left_y=1.63 snapped=true end=(0.0, 0.0, -37.0)
+PASS: falls heading 23: if she leaves, it is under the ribbon (left y 1.63, ribbon bottom -1.09)
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=220.6
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+CACHE221 miss zone=cove mem_mb=252.6
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@5339 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@5348 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5356 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@5367 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+PASS: The child reaches cove
+PASS: cove has a rim ribbon mesh
+S242B_WALL zone=cove points=96 bottom_min=-1.50 bottom_max=0.23 top_min=4.50 top_max=6.23
+S242B_WALK zone=cove i=0 lip=(48.0, 0.0) lip_r=48.0 stand_y=0.95 ring_low=-0.72 ring_high=5.45 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(48.0, 0.0, 0.0)
+PASS: cove heading 0: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.72)
+S242B_WALK zone=cove i=1 lip=(45.0, 12.0) lip_r=47.0 stand_y=1.19 ring_low=-0.49 ring_high=5.91 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(45.0, 1.0, 12.0)
+PASS: cove heading 1: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.49)
+S242B_WALK zone=cove i=2 lip=(42.0, 24.0) lip_r=48.0 stand_y=1.14 ring_low=-0.48 ring_high=5.92 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(41.0, 0.0, 24.0)
+PASS: cove heading 2: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.48)
+ROUTE_RUN reset
+S242B_WALK zone=cove i=3 lip=(25.0, 25.0) lip_r=36.0 stand_y=1.26 ring_low=0.23 ring_high=6.23 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(25.0, 1.0, 25.0)
+PASS: cove heading 3: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom 0.23)
+S242B_WALK zone=cove i=4 lip=(24.0, 42.0) lip_r=48.0 stand_y=1.00 ring_low=-0.54 ring_high=5.77 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(24.0, 0.0, 41.0)
+PASS: cove heading 4: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.54)
+S242B_WALK zone=cove i=5 lip=(12.0, 45.0) lip_r=47.0 stand_y=0.84 ring_low=-0.77 ring_high=5.66 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(12.0, 0.0, 45.0)
+PASS: cove heading 5: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.77)
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,story
+CACHE227 field zone=meadow key=collected before={} after={"cove:14":true,"meadow:13":true,"meadow:19":true}
+CACHE227 field zone=meadow key=story before={"opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true} after={"opening-lantern-ask":true,"story-cove-arrive":true,"story-falls-arrive":true,"story-open-told":true}
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=257.1
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=261.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+TRAVEL_VEIL down zone=meadow frames=0
+S242B_NOSTAND zone=cove i=6 stand_y=0.56 feet_y=-0.77 floor=true
+S242B_WALK zone=cove i=7 lip=(-12.0, 45.0) lip_r=47.0 stand_y=-0.83 ring_low=-0.67 ring_high=5.67 stand_inside=true left=38 left_r=46.99 left_y=-0.71 snapped=true end=(-35.0, -1.0, 12.0)
+PASS: cove heading 7: if she leaves, it is under the ribbon (left y -0.71, ribbon bottom -0.67)
+S242B_WALK zone=cove i=8 lip=(-24.0, 41.0) lip_r=47.0 stand_y=-0.71 ring_low=-0.80 ring_high=5.67 stand_inside=true left=38 left_r=47.05 left_y=-0.80 snapped=true end=(-35.0, -1.0, 12.0)
+PASS: cove heading 8: if she leaves, it is under the ribbon (left y -0.80, ribbon bottom -0.80)
+S242B_WALK zone=cove i=9 lip=(-25.0, 25.0) lip_r=36.0 stand_y=-0.97 ring_low=-0.26 ring_high=5.74 stand_inside=true left=38 left_r=36.08 left_y=-0.97 snapped=false end=(-35.0, -1.0, 35.0)
+PASS: cove heading 9: if she leaves, it is under the ribbon (left y -0.97, ribbon bottom -0.26)
+S242B_WALK zone=cove i=10 lip=(-40.0, 23.0) lip_r=46.0 stand_y=-0.52 ring_low=-1.07 ring_high=5.16 stand_inside=true left=38 left_r=46.03 left_y=-0.12 snapped=false end=(-50.0, 1.0, 30.0)
+PASS: cove heading 10: if she leaves, it is under the ribbon (left y -0.12, ribbon bottom -1.07)
+S242B_WALK zone=cove i=11 lip=(-44.0, 12.0) lip_r=46.0 stand_y=0.30 ring_low=-1.13 ring_high=4.91 stand_inside=true left=39 left_r=46.05 left_y=0.90 snapped=false end=(-57.0, 1.0, 15.0)
+PASS: cove heading 11: if she leaves, it is under the ribbon (left y 0.90, ribbon bottom -1.13)
+S242B_WALK zone=cove i=12 lip=(-45.0, 0.0) lip_r=45.0 stand_y=0.41 ring_low=-1.39 ring_high=4.77 stand_inside=true left=39 left_r=45.04 left_y=0.87 snapped=false end=(-58.0, 1.0, 0.0)
+PASS: cove heading 12: if she leaves, it is under the ribbon (left y 0.87, ribbon bottom -1.39)
+S242B_WALK zone=cove i=13 lip=(-43.0, -12.0) lip_r=45.0 stand_y=-0.01 ring_low=-1.50 ring_high=4.56 stand_inside=true left=39 left_r=45.07 left_y=0.49 snapped=false end=(-56.0, 1.0, -15.0)
+PASS: cove heading 13: if she leaves, it is under the ribbon (left y 0.49, ribbon bottom -1.50)
+S242B_WALK zone=cove i=14 lip=(-37.0, -22.0) lip_r=43.0 stand_y=-0.78 ring_low=-1.42 ring_high=4.77 stand_inside=true left=39 left_r=43.15 left_y=-0.50 snapped=false end=(-48.0, 1.0, -28.0)
+PASS: cove heading 14: if she leaves, it is under the ribbon (left y -0.50, ribbon bottom -1.42)
+S242B_WALK zone=cove i=15 lip=(-25.0, -25.0) lip_r=36.0 stand_y=-0.72 ring_low=-0.15 ring_high=5.85 stand_inside=true left=-1 left_r=0.00 left_y=0.00 snapped=false end=(-24.0, -1.0, -24.0)
+PASS: cove heading 15: if she leaves, it is under the ribbon (left y 0.00, ribbon bottom -0.15)
+S242B_WALK zone=cove i=16 lip=(-23.0, -40.0) lip_r=46.0 stand_y=-0.02 ring_low=-1.10 ring_high=5.14 stand_inside=true left=38 left_r=46.02 left_y=0.44 snapped=false end=(-29.0, 1.0, -51.0)
+PASS: cove heading 16: if she leaves, it is under the ribbon (left y 0.44, ribbon bottom -1.10)
+S242B_WALK zone=cove i=17 lip=(-12.0, -44.0) lip_r=46.0 stand_y=0.69 ring_low=-1.08 ring_high=4.96 stand_inside=true left=39 left_r=46.05 left_y=1.28 snapped=false end=(-15.0, 1.0, -57.0)
+PASS: cove heading 17: if she leaves, it is under the ribbon (left y 1.28, ribbon bottom -1.08)
+S242B_WALK zone=cove i=18 lip=(0.0, -47.0) lip_r=47.0 stand_y=0.81 ring_low=-1.36 ring_high=4.67 stand_inside=true left=39 left_r=47.05 left_y=1.20 snapped=true end=(-35.0, -1.0, 12.0)
+PASS: cove heading 18: if she leaves, it is under the ribbon (left y 1.20, ribbon bottom -1.36)
+S242B_WALK zone=cove i=19 lip=(12.0, -44.0) lip_r=46.0 stand_y=0.43 ring_low=-1.29 ring_high=5.12 stand_inside=true left=39 left_r=46.04 left_y=1.10 snapped=false end=(15.0, 2.0, -57.0)
+PASS: cove heading 19: if she leaves, it is under the ribbon (left y 1.10, ribbon bottom -1.29)
+S242B_WALK zone=cove i=20 lip=(24.0, -42.0) lip_r=48.0 stand_y=0.02 ring_low=-1.29 ring_high=5.09 stand_inside=true left=38 left_r=47.98 left_y=0.73 snapped=true end=(-35.0, -1.0, 12.0)
+PASS: cove heading 20: if she leaves, it is under the ribbon (left y 0.73, ribbon bottom -1.29)
+S242B_WALK zone=cove i=21 lip=(25.0, -25.0) lip_r=36.0 stand_y=-0.92 ring_low=-0.25 ring_high=5.75 stand_inside=true left=38 left_r=36.08 left_y=-0.79 snapped=false end=(34.0, 1.0, -35.0)
+PASS: cove heading 21: if she leaves, it is under the ribbon (left y -0.79, ribbon bottom -0.25)
+S242B_WALK zone=cove i=22 lip=(41.0, -24.0) lip_r=47.0 stand_y=1.42 ring_low=-1.19 ring_high=5.20 stand_inside=true left=38 left_r=47.02 left_y=1.86 snapped=true end=(-35.0, -1.0, 12.0)
+PASS: cove heading 22: if she leaves, it is under the ribbon (left y 1.86, ribbon bottom -1.19)
+S242B_WALK zone=cove i=23 lip=(45.0, -12.0) lip_r=47.0 stand_y=1.61 ring_low=-1.07 ring_high=5.28 stand_inside=true left=38 left_r=46.99 left_y=1.63 snapped=true end=(-35.0, -1.0, 12.0)
+PASS: cove heading 23: if she leaves, it is under the ribbon (left y 1.63, ribbon bottom -1.07)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=190.5
+QA qa_242_lip2: 51 check(s), 0 failure(s), 151 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

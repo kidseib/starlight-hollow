@@ -1,0 +1,371 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=152.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3766
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.004512 sensitivity=1.20
+PASS: The market find stands in the hub
+S242_MARKET gap=1.73 prompt='' opening_arc=true floor=true end=(14.0, -1.0, 16.0)
+PASS: A walk reaches the market find on the ground (1.73 m)
+PASS: The market find offers its hold, or the opening arc owns the prompt
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=162.7
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+CACHE221 miss zone=falls mem_mb=215.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches the Falls
+PASS: The Falls builds its sluice
+S242_GATE size=(2.05, 3.48, 0.18) top=3.889 bottom=0.409 deck_y=0.404 drawn_top=3.680 clear_gap=-2.190 open=false layer=1
+ERROR: FAIL: The blocker's top is the highest drawn point of the frame (block 3.49, drawn 3.68 over the deck)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _walk_gate (res://tools/qa/qa_242_audit.gd:107)
+       [2] _seconds (res://tools/qa/qa_base.gd:175)
+PASS: The blocker runs down to the deck (bottom 0.41 vs deck 0.40)
+PASS: The blocker is taller than 3.4 m over the deck (3.49)
+S242_STAND stand=(7.0, 0.0, 18.0) entry=(6.8, 0.0, 15.6) exit=(6.8, 0.0, 9.8) top_over_stand=3.57
+S242_FLIGHT sail=false high=-999.00 top=3.89 clearance=-1002.89 along=-2.13 end=(7.0, 0.0, 17.0)
+S242_FLIGHT sail=true high=1.98 top=3.89 clearance=-1.91 along=-0.42 end=(7.0, 1.0, 16.0)
+S242_CLEAR jump_high=-999.00 sail_high=1.98 top=3.89
+PASS: A plain jump does not pass the shut gate (furthest -2.13 m along, high -999.00 against top 3.89)
+PASS: A glide does not pass the shut gate (furthest -0.42 m along)
+S242_FLIGHT sail=false high=-999.00 top=3.89 clearance=-1002.89 along=-2.13 end=(7.0, 0.0, 17.0)
+PASS: A jump launched at the gate does not pass it (furthest -2.13 m along, high -999.00)
+PASS: The gate opens through its own pull
+PASS: An open gate has no collider layer
+S242_OPENWALK offset=-0.90 past=2.07 end=(6.0, 0.0, 13.0)
+PASS: The open gate passes at -0.90 m from centre (2.07 m past)
+S242_OPENWALK offset=0.00 past=2.05 end=(7.0, 0.0, 13.0)
+PASS: The open gate passes at 0.00 m from centre (2.05 m past)
+S242_OPENWALK offset=0.90 past=2.07 end=(8.0, 0.0, 13.0)
+PASS: The open gate passes at 0.90 m from centre (2.07 m past)
+S242_STEP 19.50:0.22 19.25:0.22 19.00:0.22 18.75:0.22 18.50:0.22 18.25:0.22 18.00:0.21 17.75:0.21 17.50:0.21 17.25:0.21 17.00:0.21 16.75:0.21
+ROUTE_RUN reset
+S242_STEPWALK frames=240 along=-2.13 end=(7.0, 0.0, 17.0)
+ERROR: FAIL: A plain walk from the approach stand reaches the open gate (-2.13 m past the plane in 240 frames)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _walk_gate (res://tools/qa/qa_242_audit.gd:163)
+PASS: The child reaches falls for the lip walk
+S242_LIPZONE zone=falls walls=1 points=96
+PASS: falls has a lip ring to walk at (96 point(s))
+S242_LIPWALK zone=falls heading=0 lip=(50.0, 0.0) lip_r=50.00 far_r=49.67 stop=0.33 end=(50.0, -2.0, 0.0) frames=150
+S242_LIPWALK zone=falls heading=1 lip=(43.0, 25.0) lip_r=50.00 far_r=49.67 stop=0.33 end=(43.0, -2.0, 25.0) frames=150
+S242_LIPWALK zone=falls heading=2 lip=(25.0, 43.0) lip_r=50.00 far_r=49.67 stop=0.33 end=(25.0, -2.0, 43.0) frames=150
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,gates,story
+CACHE227 field zone=meadow key=collected before={} after={"falls:15":true,"meadow:11":true,"meadow:6":true}
+CACHE227 field zone=meadow key=gates before={} after={"falls-mill-sluice":true}
+CACHE227 field zone=meadow key=story before={} after={"opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true}
+CACHE221 keep zone=falls cached=2 alive=2 mem_mb=220.6
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=224.9
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+TRAVEL_VEIL down zone=meadow frames=0
+S242_LIPWALK zone=falls heading=3 lip=(0.0, 52.0) lip_r=52.00 far_r=37.18 stop=31.64 end=(0.0, -1.0, -20.0) frames=150
+S242_LIPSKIP zone=falls heading=4 stand=(-22.0, -1.0, 37.0) (no ground)
+S242_LIPWALK zone=falls heading=5 lip=(-42.0, 24.0) lip_r=48.00 far_r=59.02 stop=11.17 end=(0.0, 0.0, -37.0) frames=150
+S242_LIPWALK zone=falls heading=6 lip=(-47.0, 0.0) lip_r=47.00 far_r=58.95 stop=10.32 end=(0.0, 0.0, -37.0) frames=150
+S242_LIPSKIP zone=falls heading=7 stand=(-37.0, 0.0, -22.0) (no ground)
+S242_LIPWALK zone=falls heading=8 lip=(-24.0, -41.0) lip_r=47.00 far_r=58.98 stop=10.32 end=(0.0, 0.0, -37.0) frames=150
+S242_LIPWALK zone=falls heading=9 lip=(0.0, -47.0) lip_r=47.00 far_r=58.95 stop=10.32 end=(0.0, 0.0, -37.0) frames=150
+S242_LIPWALK zone=falls heading=10 lip=(24.0, -42.0) lip_r=48.00 far_r=58.99 stop=12.26 end=(0.0, -1.0, -36.0) frames=150
+S242_LIPWALK zone=falls heading=11 lip=(41.0, -24.0) lip_r=47.00 far_r=59.03 stop=10.32 end=(0.0, 0.0, -37.0) frames=150
+S242_LIPSUM zone=falls stop_min=0.33 stop_max=31.64 crossed=6 leashed=6 low=-1.83
+ERROR: FAIL: falls: no walk passes the lip ring (6 of 12 did)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _lips (res://tools/qa/qa_242_audit.gd:287)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+ERROR: FAIL: falls: no walk fires the leash (6 steps over 5 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _lips (res://tools/qa/qa_242_audit.gd:288)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+ERROR: FAIL: falls: every heading lets her walk to within 2.5 m of the lip (worst 31.64 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _lips (res://tools/qa/qa_242_audit.gd:289)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=221.0
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+CACHE221 miss zone=cove mem_mb=252.9
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@5340 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@5349 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5357 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@5368 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+PASS: The child reaches cove for the lip walk
+S242_LIPZONE zone=cove walls=1 points=96
+PASS: cove has a lip ring to walk at (96 point(s))
+S242_LIPWALK zone=cove heading=0 lip=(48.0, 0.0) lip_r=48.00 far_r=47.67 stop=0.33 end=(48.0, 0.0, 0.0) frames=150
+S242_LIPWALK zone=cove heading=1 lip=(42.0, 24.0) lip_r=48.00 far_r=47.60 stop=0.40 end=(41.0, 0.0, 24.0) frames=150
+S242_LIPWALK zone=cove heading=2 lip=(24.0, 42.0) lip_r=48.00 far_r=47.60 stop=0.40 end=(24.0, 0.0, 41.0) frames=150
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,story
+CACHE227 field zone=meadow key=collected before={"falls:15":true,"meadow:11":true,"meadow:6":true} after={"falls:15":true,"meadow:0":true,"meadow:11":true,"meadow:6":true}
+CACHE227 field zone=meadow key=story before={"opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true} after={"opening-lantern-ask":true,"story-cove-arrive":true,"story-falls-arrive":true,"story-open-told":true}
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=257.4
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=261.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+TRAVEL_VEIL down zone=meadow frames=0
+ROUTE_RUN reset
+S242_LIPWALK zone=cove heading=3 lip=(0.0, 52.0) lip_r=52.00 far_r=37.56 stop=27.08 end=(-24.0, -2.0, 7.0) frames=150
+S242_LIPSKIP zone=cove heading=4 stand=(-22.0, -1.0, 37.0) (no ground)
+S242_LIPSKIP zone=cove heading=5 stand=(-36.0, -1.0, 21.0) (no ground)
+S242_LIPWALK zone=cove heading=6 lip=(-45.0, 0.0) lip_r=45.00 far_r=57.61 stop=-12.85 end=(-58.0, 1.0, 0.0) frames=150
+S242_LIPSKIP zone=cove heading=7 stand=(-34.0, -1.0, -20.0) (no ground)
+S242_LIPWALK zone=cove heading=8 lip=(-23.0, -40.0) lip_r=46.00 far_r=58.65 stop=-12.85 end=(-29.0, 1.0, -51.0) frames=150
+S242_LIPWALK zone=cove heading=9 lip=(0.0, -47.0) lip_r=47.00 far_r=58.95 stop=9.84 end=(-35.0, -1.0, 12.0) frames=150
+S242_LIPWALK zone=cove heading=10 lip=(24.0, -42.0) lip_r=48.00 far_r=58.99 stop=10.94 end=(-35.0, -1.0, 12.0) frames=150
+S242_LIPWALK zone=cove heading=11 lip=(41.0, -24.0) lip_r=47.00 far_r=59.03 stop=9.84 end=(-35.0, -1.0, 12.0) frames=150
+S242_LIPSUM zone=cove stop_min=-12.85 stop_max=27.08 crossed=5 leashed=3 low=-1.64
+ERROR: FAIL: cove: no walk passes the lip ring (5 of 12 did)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _lips (res://tools/qa/qa_242_audit.gd:287)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+ERROR: FAIL: cove: no walk fires the leash (3 steps over 5 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _lips (res://tools/qa/qa_242_audit.gd:288)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+ERROR: FAIL: cove: every heading lets her walk to within 2.5 m of the lip (worst 27.08 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _lips (res://tools/qa/qa_242_audit.gd:289)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=257.7
+CACHE221 hit zone=cove cached=2 mem_mb=257.7
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+PASS: The child reaches cove for the beach walk
+S242_BEACH moved=19.89 start=(42.0, 1.0, 0.0) end=(41.0, 0.0, -20.0)
+PASS: A walk along the cove shore moves (19.89 m in 180 frames)
+PASS: The child reaches the Cove for the pool
+PASS: The sea glass stands in the Cove
+S242_POOL gap=1.60 prompt='✦  Hold to look' end=(15.0, 1.0, 5.0)
+PASS: A walk from the shore reaches the sea glass (1.60 m)
+PASS: The sea glass offers its hold after a walk
+PASS: The walk ends on the ground
+CACHE221 stale zone=falls
+CACHE227 stale zone=falls differing=collected,gates,story
+CACHE227 field zone=falls key=collected before={"meadow:11":true,"meadow:6":true} after={"cove:19":true,"cove:8":true,"falls:15":true,"meadow:0":true,"meadow:11":true,"meadow:6":true}
+CACHE227 field zone=falls key=gates before={} after={"falls-mill-sluice":true}
+CACHE227 field zone=falls key=story before={"opening-lantern-ask":true,"story-open-told":true} after={"opening-lantern-ask":true,"story-cove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=257.9
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+CACHE221 miss zone=falls mem_mb=280.3
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches the Falls for the ledge
+PASS: The ledge and the perch are built
+S242_PERCH ledge=(24.0, -1.0, 36.0) top=5.37 perch=(14.0, 0.0, 24.0) perch_to_ring=11.55 ledge_to_ring=6.26
+ROUTE_RUN reset
+S242_LEDGE released=true release=13.85 land_y=5.39 top=5.37 dist=2.07 on_ledge=true end=(25.0, 5.0, 38.0)
+PASS: A glide from the perch lands on the wind ledge (y 5.39 against top 5.37, 2.07 m from centre)
+S242_LEDGEPROMPT prompt=''
+ERROR: FAIL: The wind shell offers its hold on the ledge
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _falls_ledge (res://tools/qa/qa_242_audit.gd:424)
+       [2] _stand (res://tools/qa/qa_242_audit.gd:461)
+       [3] _frames (res://tools/qa/qa_base.gd:169)
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,stars
+CACHE227 field zone=meadow key=collected before={"falls:15":true,"meadow:0":true,"meadow:11":true,"meadow:6":true} after={"cove:19":true,"cove:8":true,"falls:15":true,"meadow:0":true,"meadow:11":true,"meadow:6":true}
+CACHE227 field zone=meadow key=stars before={} after={"cove":true,"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=259.6
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=263.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: The child reaches meadow
+S242_ZONE zone=meadow walls=0 points=0 rim_visible=false mesh=false
+PASS: meadow draws nothing for its lip (false)
+PASS: meadow has 0 rim shape owner(s), expected 0
+CACHE221 stale zone=falls
+CACHE227 stale zone=falls differing=stars
+CACHE227 field zone=falls key=stars before={} after={"cove":true,"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=259.4
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+CACHE221 miss zone=falls mem_mb=280.5
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches falls
+S242_ZONE zone=falls walls=1 points=96 rim_visible=false mesh=true
+PASS: falls draws nothing for its lip (false)
+PASS: falls has 1 rim shape owner(s), expected 1
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=261.3
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=519 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_FRAME boulders=4 stones=2 canopy=6 gate=1
+WORDS_TRAILS routes=10 kerb=175 straw=418 boulders=10 posts=6 lanterns=3 lights=3
+CACHE221 miss zone=words mem_mb=287.2
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PASS: The child reaches words
+S242_ZONE zone=words walls=1 points=96 rim_visible=false mesh=true
+PASS: words draws nothing for its lip (false)
+PASS: words has 1 rim shape owner(s), expected 1
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=265.6
+StageDressing: Puzzle0Closed replaced 8 plate(s)
+StageDressing: Puzzle0Open replaced 6 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StageDressing: peaks-puzzles replaced 34 plate(s)
+PEAKS_DRESS clumps=481 snow=15 shards=51 boulders=15 kerb=29 blooms=38 posts=5
+CACHE221 miss zone=peaks mem_mb=287.5
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000450 ambient=0.500
+PASS: The child reaches peaks
+S242_ZONE zone=peaks walls=0 points=0 rim_visible=false mesh=false
+PASS: peaks draws nothing for its lip (false)
+PASS: peaks has 0 rim shape owner(s), expected 0
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=286.6
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+GROVE_ANSWER spot=(0.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_EDGES instances=18 spawn=(0.0, -0.100153, 32.0) ahead=(-0.287348, 0.0, -0.957826) first=(-3.696327, -0.020292, 31.85606)
+CACHE221 miss zone=grove mem_mb=316.6
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+PASS: The child reaches grove
+S242_ZONE zone=grove walls=0 points=0 rim_visible=false mesh=false
+PASS: grove draws nothing for its lip (false)
+PASS: grove has 0 rim shape owner(s), expected 0
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=277.9
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+CACHE221 miss zone=cove mem_mb=302.4
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@15521 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@15530 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@15538 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@15549 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+PASS: The child reaches cove
+S242_ZONE zone=cove walls=1 points=96 rim_visible=false mesh=true
+PASS: cove draws nothing for its lip (false)
+PASS: cove has 1 rim shape owner(s), expected 1
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=226.1
+QA qa_242_audit: 57 check(s), 9 failure(s), 107 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

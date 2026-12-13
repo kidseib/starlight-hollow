@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS The 11.54 save file is there and parses
+S242_SAVE file revision=8 zone=falls story=3 gates=0 keys=29
+PASS The revision is kept (8)
+S242_SAVE_ZONE raw=falls loaded=meadow unlocked=false progress=false
+PASS The zone loads, or falls back by the loader's own unlock rule (falls -> meadow)
+S242_SAVE_FIELDS equal=28 different=["zone meadow != falls"]
+FAIL Every field the 11.54 file holds loads unchanged (28 of 29, ["zone meadow != falls"])
+PASS The write kept its own revision (9)
+S242_SAVE_FINGERPRINT before={ "meadow": 2137708050, "falls": 981837896, "words": 2137708050, "peaks": 2137708050, "grove": 2137708050, "cove": 2137708050 } after={ "meadow": 2137708050, "falls": 981837896, "words": 2137708050, "peaks": 2137708050, "grove": 2137708050, "cove": 2137708050 } moved=[]
+PASS A write and a reload move no zone's cache fingerprint ([])
+S242_SAVE_RELOAD revision=9 (file 8) lost=[]
+PASS The write advances the revision by one (9)
+PASS Nothing is lost across the write and the reload ([])
+S242_SAVE_FINDS held=0
+PASS The 11.54 save carries no find key (0)
+PASS The six find keys survive a write and a reload (6 of 6)
+PASS An invented story key is still dropped
+S242_SAVE_FINDS_FINGERPRINT before={ "meadow": 2137708050, "falls": 981837896, "words": 2137708050, "peaks": 2137708050, "grove": 2137708050, "cove": 2137708050 } after={ "meadow": 114444348, "falls": 246151026, "words": 114444348, "peaks": 114444348, "grove": 114444348, "cove": 114444348 }
+QA qa_242_save: 11 check(s), 1 failure(s)
