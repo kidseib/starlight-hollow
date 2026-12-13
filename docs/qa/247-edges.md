@@ -199,10 +199,29 @@ files of this piece, uncommitted when the suite ran. The console log is
   aim is unchanged in the editor run because its sensitivity is 1.0 there, so
   this is the environment (background window, dropped injected motion — every
   windowed run prints `LOOK_GAIN unmeasured` at boot) and not this change.
+  **Corrected by audit 248 (piece 249): the count is wrong.** Both logs this
+  bullet cites show **12** failing checks, not 8 and 10 (`grep -c "^FAIL"` = 12
+  in each), and audit 248's own runs at `859397b` and `165803b` failed the same
+  **12** names at both commits, with `look_fallbacks=37` and
+  `turn_injections=81` in both. `not this change` is right; the numbers in this
+  bullet are not, and the cause named for them is wrong too: see the next
+  correction.
 - **Injected mouse motion is dropped in this background window.** The boot
   measurement prints `LOOK_GAIN unmeasured ... using 0.0027` in every windowed
   run here. Item 3 was therefore measured by sending one shipped step through
   `_look()` rather than through an injected pixel.
+  **Corrected by audit 248 (piece 249): this is false.** With the window
+  focused, audit 248 measured **32 of 32** injected pixels turning the view at
+  1920x1080 (`A248_LATENCY_TALLY immediate=12 physics1=12 later=12 never=0`,
+  `A248_TURN_PATTERN tries=20 misses=0`), and the same at 1152x648. The real
+  cause of `LOOK_GAIN unmeasured` is a defect in the harness's order:
+  `qa_base._boot()` measures the gain straight after the Play click, while the
+  cold open holds the explorer inactive, and `Explorer._input` returns at
+  `if not active`. In plain words: **every look-gain number printed by a
+  `qa_base` probe on this machine is the `0.0027` fallback, not a measurement**,
+  and any probe that aims by dividing a heading by it is aiming with that
+  fallback. Injected **clicks** can still be dropped: audit 248's run took the
+  Play button's own signal fallback.
 - **Engine lines at exit.** The suite logs 25 `ERROR` lines and 0 fail-lines,
   all pre-existing: 18 are "resources still in use at exit", the rest are the
   `LandmarkArt` fixture messages and one read-only install test that cannot
