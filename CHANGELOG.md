@@ -14,6 +14,12 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The market looks like a market.** The three stalls now carry cloth awnings and cloth over their counters, with goods set out along the front, and a small brass bell on its own frame rings once as you walk into the square. A barrel and a stack of crates stand beside the counters.
+- **The far bank of the bridge has something to walk to.** A pale stone gate with a lit lantern under its lintel stands across the bridge, so the way over leads to a warm doorway instead of a hedge.
+- **There is a cloth bundle on a bench in the Meadow.** Hold your hand on it and it lifts, with a warm glow that climbs as you hold; it stays found when you come back.
+- **The touch hint shows up when it should.** With spoken captions turned off, the little line that tells you what you can hold could stay hidden behind a caption that was never drawn; it now appears with the thing it names.
+- **Build 11.53 is the first build with all of this.**
+
 - **Build 11.52 takes a half-second freeze out of the Words glade.** Walking south-east across the glade and turning back toward the middle used to stop the picture for about half a second, once, while the far view was drawn for the first time. That view is now drawn while the glade loads, where you cannot see it, so the walk runs without the freeze. Entering the glade for the first time takes about half a second longer.
 - **Build 11.52 is the first build with that fix in it.**
 
