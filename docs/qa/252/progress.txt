@@ -1,6 +1,0 @@
-beats headless exit=0
-beats 1920x1080 exit=0
-beats 1152x648 exit=0
-route 1920x1080 exit=1
-route 1152x648 exit=1
-DONE

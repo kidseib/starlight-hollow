@@ -301,7 +301,9 @@ caused by a print label.
 ## Suite
 
 ```
-suite run 2026-12-13 (this piece)
+suite run 2026-12-13 18:07:37 UTC
+commit=9b192c6e86fca49af077e9921d5db0af7d293ed4
+tree=clean
 entries=71
 pass-lines=3245
 fail-lines=0
@@ -309,10 +311,21 @@ exit=0
 verdict=SUITE PASSED
 ```
 
-SUITE-PLACEHOLDER
+`docs/qa/252/suite-summary.txt` is that file, and
+`docs/qa/252/suite-character_beats.log` is the one entry this piece touched. It
+printed `LOOK_GAIN per_px=0.004512 source=measured sensitivity=1.20` and
+`Character beats smoke: 0 failure(s), mouse look moves=232 fallbacks=0`.
 
-`qa_182_mats` and `qa_first_five` are not suite entries; `character_beats` is,
-and it is the only entry this piece touched.
+**71 entries, 3,245 pass-lines, 0 fail-lines, exit 0 — the same as 249, 250 and
+251.** The counts cannot move from this piece's other changes: `qa_182_mats` and
+`qa_first_five` are not suite entries, and `qa_base` is a harness whose lines are
+not `PASS` lines (the suite counts lines that start with `PASS`).
+`character_beats` is a suite entry and its printed `LOOK_GAIN` line changed shape;
+its checks and its `PASS` lines did not, so the counts stayed put.
+
+The earlier run of this suite was cut off at 10 of 71 entries when this session's
+runner restarted mid-turn. It was thrown away, not counted, and this is a fresh
+run of all 71 entries in a fresh folder.
 
 ## Verification summary
 
@@ -326,4 +339,4 @@ and it is the only entry this piece touched.
 | `character_beats`, after, windowed, both sizes | `LOOK_GAIN unmeasured ...` then `source=MODEL`, 0 failures |
 | `character_beats`, after, headless | `LOOK_GAIN per_px=0.004512 source=measured`, 0 failures |
 | Route, after, both sizes | `look_fallbacks=0`, `pitch_ceilings=0`, labels only changed |
-| Full suite | see above |
+| Full suite | 71 entries, 3,245 pass-lines, 0 fail-lines, exit 0, `SUITE PASSED` |
