@@ -28,6 +28,9 @@ var cold_open_start := 0.0
 var cold_open_started := false
 var cold_open_done := false
 var finish_at := 0.0
+## The ids of the opening lines this run actually spoke, in order. The schedule
+## is `lines`; this is the evidence that the beat reached the child (piece 256).
+var lines_spoken: Array[String] = []
 var snore_time := 0.0
 var honey_recoil := 0.0
 ## The opening's first seconds: black, wind and one star, with Moss speaking
@@ -98,6 +101,7 @@ func play() -> bool:
 	playing = true
 	elapsed = 0.0
 	next_line = 0
+	lines_spoken.clear()
 	cold_open_started = false
 	cold_open_done = false
 	snore_time = 0.0
@@ -230,6 +234,7 @@ func _speak_next() -> void:
 func _speak_cold_open(line: Array) -> void:
 	if line.size() < 2:
 		return
+	lines_spoken.append(str(line[0]))
 	var clip := catalog.clip(line[0])
 	if clip and is_instance_valid(voice):
 		voice.stream = clip

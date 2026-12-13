@@ -51,6 +51,7 @@ var route_complete := false
 var input_evidence_check := "The route reached the lesson with injected mouse and W input, with no fallback path"
 var cold_open_lines: Array = []
 var cold_open_cues: Array = []
+var opening_lines: Array = []
 var lesson_id := ""
 var lesson_first_solved := false
 var lesson_practice_started := false
@@ -132,6 +133,8 @@ func _run() -> void:
 	if is_instance_valid(game.cold_open):
 		cold_open_lines = game.cold_open.line_ids.duplicate()
 		cold_open_cues = game.cold_open.cues_seen.duplicate()
+	if is_instance_valid(game.cinematic):
+		opening_lines = game.cinematic.lines_spoken.duplicate()
 	look_scale = _window_scale()
 	var canvas_gain: float = explorer.look_gain_per_pixel() if is_instance_valid(explorer) else 0.0
 	if canvas_gain <= 0.0:
@@ -145,8 +148,28 @@ func _run() -> void:
 		explorer.sensitivity if is_instance_valid(explorer) else 0.0,
 	])
 	_check(game.cold_open.fired, "The packaged cold open fires before control")
-	_check(cold_open_lines.size() >= 2, "The packaged cold open plays its two authored lines")
-	_check(cold_open_cues.has("snore") and cold_open_cues.has("leaf"), "The packaged tree snore and leaf cue fire")
+	# 256: the Honey cold-open beat with its two lines and the tree snore was
+	# retired on purpose in 175 (the story spine replaced it, and `opening_smoke`
+	# asserts the shipped beat carries no content). This check still asked for
+	# the retired lines, so it was red on every run since. It now asks for the
+	# lines the opening really speaks before control: `catalog.cinematic`, which
+	# `IntroCinematic.lines_spoken` records as they play.
+	var authored_opening: Array = []
+	if game.catalog.cinematic is Array:
+		for row in game.catalog.cinematic:
+			if row is Array and row.size() >= 2:
+				authored_opening.append(str(row[0]))
+	print("FIRSTFIVE OPENING spoken=%s authored=%s cold_open_lines=%s cues=%s" % [
+		",".join(opening_lines), ",".join(authored_opening),
+		",".join(cold_open_lines), ",".join(cold_open_cues)])
+	_check(authored_opening.size() >= 2 and opening_lines.size() >= 2 \
+		and opening_lines.slice(0, 2) == authored_opening.slice(0, 2),
+		"The packaged opening plays its two authored lines before control")
+	# The same beat's cue half: no cue is authored today, so this holds every cue
+	# the content does author to the fact that it fired. It still fails on a cue
+	# that is authored and silently dropped.
+	_check(game.cold_open.cues_seen.size() == game.cold_open.cues.size(),
+		"The packaged opening fires every cue it authors")
 	_check(is_instance_valid(explorer) and explorer.active, "The explorer is active after the cold open")
 	if not control:
 		_check(false, "The route could not gain control; no interaction frames were measured")
@@ -221,12 +244,32 @@ func _route_opening() -> void:
 		return
 	await _tap(KEY_Q)
 	_check(explorer.using_whisk, "Q switches to the Leafwhisk on the route")
-	if not game.opening.tangles.is_empty():
-		await _turn_to(game.opening.tangles[0].global_position, 0.15)
-		_key(KEY_E, true)
-		await _frames(300)
-		_key(KEY_E, false)
-		await _frames(10)
+	# 256: a whisk hold only fills on the nearest vine within 5.8 m of the
+	# camera, and the three vines stand up to 1.7 m apart. A single 5 s hold from
+	# one stand cleared one vine and left the other two 7.2 m from the camera,
+	# where no hold counts, so the route could never finish the rescue. A child
+	# ticks off each vine in turn; the route now walks to the nearest vine it has
+	# not cleared while it holds.
+	_key(KEY_E, true)
+	for attempt in 6:
+		if game.opening.tangles.is_empty():
+			break
+		var next: Node3D = null
+		var nearest := INF
+		for vine: Node3D in game.opening.tangles:
+			if not is_instance_valid(vine):
+				continue
+			var away := vine.global_position.distance_to(explorer.global_position)
+			if away < nearest:
+				nearest = away
+				next = vine
+		if next == null:
+			break
+		await _walk_to(next.global_position, 1.2, 8.0)
+		await _frames(90)
+	_key(KEY_E, false)
+	await _frames(10)
+	print("FIRSTFIVE RESCUE ready=%s tangles=%d" % [str(game.opening.rescue_ready), game.opening.tangles.size()])
 	_check(game.opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff on the route")
 
 	_key(KEY_Q, true)
@@ -969,6 +1012,7 @@ func _finish() -> void:
 		"play_pressed": play_pressed,
 		"cold_open_lines": cold_open_lines,
 		"cold_open_cues": cold_open_cues,
+		"opening_lines": opening_lines,
 		"lesson_id": lesson_id,
 		"lesson_first_solved": lesson_first_solved,
 		"practice_started": lesson_practice_started,

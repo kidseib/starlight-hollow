@@ -1,0 +1,68 @@
+PASS: The packaged EXE leaves the title through the real Play button
+PERF warm audio=5
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=10
+PERF warm turn=1203
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels=379
+PERF warm sprites=20
+PERF warm sprites=859
+PERF warm hud=145
+PERF warm previews=34
+PERF warmup total=2640
+PERF control total=4669 veil=2640 started=22380
+PASS: The cold open hands control to the explorer
+FIRSTFIVE LOOK_GAIN per_px=0.001665 source=MODEL window_scale=1.6216 step=0.0027 sensitivity=1.00
+PASS: The packaged cold open fires before control
+FAIL: The packaged cold open plays its two authored lines
+FAIL: The packaged tree snore and leaf cue fire
+PASS: The explorer is active after the cold open
+FIRSTFIVE LOOK_TURN px=-355.21 expect=0.591422 measured=0.591422 window_scale=1.6216
+PASS: walk to the First Spark sapling
+PASS: The sapling hint is earned by walking, not teleporting
+FIRSTFIVE LOOK_TURN px=457.94 expect=-0.762475 measured=-0.762475 window_scale=1.6216
+FIRSTFIVE LOOK_PITCH px=-421.12 expect=0.701161 measured=0.701703 camera=-0.1494 window_scale=1.6216
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.0 status=0.4
+PASS: The route frees the First Spark with a real zap
+PASS: walk to Mossy's vines
+PASS: Q switches to the Leafwhisk on the route
+FAIL: Holding the Leafwhisk frees Mossy Puff on the route
+PASS: walk to Mossy Puff
+FAIL: The route wakes the first sunbeam
+PASS: walk to the floating trail sunbeam
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.0 status=0.4
+PASS: The route catches the floating sunbeam
+PASS: walk under the golden bud
+PERF opening_found total=0.4 tree=0.1 nav=0.0 line=0.0 status=0.3
+PASS: The route looks up and wakes the third sunbeam
+FAIL: Three sunbeams complete the opening on the route
+FAIL: The route carries all three sunbeams
+PASS: walk to the first gate
+FAIL: The Grove arch is open at the end of the route
+PASS: The Meadow color physical lesson is in the world
+PASS: walk to the physical lesson
+PASS: The physical lesson shows its spoken answer
+PASS: walk to the answer stone
+PASS: Walking to the answer stone picks up the spoken answer
+PASS: carry the answer to the hollow
+PASS: The physical lesson is solved on foot
+PASS: The physical lesson writes its save flag
+PASS: The solved board wears its gold replay ring
+PASS: Zapping the gold-ringed sign starts practice
+PASS: Practice re-arms the board and hides its ring
+PASS: walk to the practice answer stone
+PASS: Practice accepts the answer on foot
+PASS: carry the practice answer to the hollow
+PASS: The replay round is solved on foot
+PASS: The replay ring returns after practice
+PASS: Practice pays no second page or star
+PASS: The replay round is counted as practice, not a first solve
+PASS: The physical lesson survives a disk reload
+PASS: The First Spark survives the same disk reload
+PASS: The save reload rebuilds Sunbeam Meadow
+PASS: The explorer still has control after the reload
+PASS: The reloaded board is still solved and still offers its replay ring
+PASS: The route reached the lesson with injected mouse and W input, with no fallback path
+FAIL: Handoff: veil 2640 ms (ceiling 2500), press to control 4669 ms (ceiling 22000)
