@@ -14,6 +14,10 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **A line that comes late still shows at once.** When someone speaks after the picture has already been drawn, the words and their box now appear together, at the right size, and the little prompt stays out of their band.
+- **An empty line takes no room.** A line with nothing in it no longer leaves an empty box on the screen, so the prompt comes back at once instead of waiting behind nothing.
+- **The pad's B closes the Codex.** B closes the book the same way it closes every other panel, and your hand goes back to the child. Escape, C and the Close button still work.
+- **Build 11.56 is the first build with these three fixes.**
 - **Build 11.55 is the first build where you walk up to the mill gate, and the edge of the Falls and the Cove holds at every angle.**
 - **The edge holds whichever way you walk at it.** The invisible edge under the lip of the Falls and of the Cove now reaches far below the ground all the way round, so there is no gap at its base at any point. Nothing new is drawn: the edge still looks like the ground ending.
 - **You can walk up to the mill gate.** The little plank ramp by the mill used to start a step above the ground, so you had to jump onto it. It now meets the grass at its foot and the deck at its top, so you walk up to the gate, and through it when the gate is open.
