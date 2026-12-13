@@ -21,7 +21,7 @@ RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
 RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
 CACHE221 miss zone=falls mem_mb=0.0
 STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
-ENTRY219 round=1 label=r1 zone=falls asked=falls build_ms=781.3 first_frame_ms=920.1 worst_ms=136.4 over45=2 over100=2 frozen_ms=267.2 frames=120 total_ms=1736.0
+ENTRY219 round=1 label=r1 zone=falls asked=falls build_ms=861.0 first_frame_ms=1021.8 worst_ms=133.3 over45=2 over100=2 frozen_ms=260.2 frames=120 total_ms=1837.7
 STATE221 round=1 zone=falls hour=mist
 STATE221 round=1 ambient=d0e9f3 energy=0.5800 fog=true density=0.000750 bg=0.880
 STATE221 round=1 sun=fff0ce energy=0.620 rot=(-22.0, -100.0, 0.0)

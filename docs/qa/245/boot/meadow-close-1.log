@@ -17,7 +17,7 @@ CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
 OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
 CACHE221 miss zone=meadow mem_mb=0.0
 STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
-ENTRY219 round=1 label=r1 zone=meadow asked=meadow build_ms=30.7 first_frame_ms=32.6 worst_ms=19.3 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=852.6
+ENTRY219 round=1 label=r1 zone=meadow asked=meadow build_ms=35.1 first_frame_ms=37.4 worst_ms=34.5 over45=0 over100=0 frozen_ms=0.0 frames=120 total_ms=856.9
 STATE221 round=1 zone=meadow hour=dawn
 STATE221 round=1 ambient=e9dcd2 energy=0.5500 fog=true density=0.000350 bg=0.860
 STATE221 round=1 sun=ffb56e energy=0.780 rot=(-18.0, -50.0, 0.0)

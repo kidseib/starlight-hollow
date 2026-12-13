@@ -22,7 +22,7 @@ WORDS_TRAILS routes=10 kerb=175 straw=418 boulders=10 posts=6 lanterns=3 lights=
 CACHE221 miss zone=words mem_mb=0.0
 STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
 ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
-ENTRY219 round=1 label=r1 zone=words asked=words build_ms=788.8 first_frame_ms=940.4 worst_ms=143.0 over45=2 over100=2 frozen_ms=259.7 frames=120 total_ms=1755.5
+ENTRY219 round=1 label=r1 zone=words asked=words build_ms=764.2 first_frame_ms=941.5 worst_ms=133.3 over45=2 over100=2 frozen_ms=264.5 frames=120 total_ms=1756.5
 STATE221 round=1 zone=words hour=dusk
 STATE221 round=1 ambient=a58cb8 energy=0.1600 fog=true density=0.000600 bg=0.880
 STATE221 round=1 sun=ff8d6a energy=0.550 rot=(-3.0, -28.0, 0.0)
@@ -36,3 +36,7 @@ STATE221 round=1 tree=2240 hash=2777888833
 STATE221 round=1 mem_mb=0.0
 ENTRY219 ok=true
 CACHE234 drop cached=1 mem_mb=0.0
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

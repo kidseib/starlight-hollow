@@ -17,7 +17,7 @@ CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=0.0
 RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
 CACHE221 miss zone=cove mem_mb=0.0
 STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
-ENTRY219 round=1 label=r1 zone=cove asked=cove build_ms=951.5 first_frame_ms=1170.0 worst_ms=141.3 over45=2 over100=2 frozen_ms=258.0 frames=120 total_ms=1985.4
+ENTRY219 round=1 label=r1 zone=cove asked=cove build_ms=885.3 first_frame_ms=1097.0 worst_ms=140.3 over45=2 over100=2 frozen_ms=263.1 frames=120 total_ms=1912.4
 STATE221 round=1 zone=cove hour=low-tide
 STATE221 round=1 ambient=d7f1f8 energy=0.5600 fog=true density=0.000300 bg=0.840
 STATE221 round=1 sun=fff4c8 energy=0.920 rot=(-58.0, -10.0, 0.0)
@@ -27,7 +27,7 @@ STATE221 round=1 sparkles=true count=26
 STATE221 round=1 curios=3 arrival=(0.0, 1.05, 32.0) yaw=0.000
 STATE221 round=1 lantern=cove next=hollow
 STATE221 round=1 rim241 walls=1 lip=96
-STATE221 round=1 tree=2138 hash=2431503075
+STATE221 round=1 tree=2137 hash=2137451395
 STATE221 round=1 mem_mb=0.0
 ENTRY219 ok=true
 CACHE234 drop cached=1 mem_mb=0.0

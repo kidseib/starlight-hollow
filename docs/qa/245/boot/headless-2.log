@@ -11,7 +11,7 @@ ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
 OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
 CACHE221 miss zone=meadow mem_mb=0.0
 STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
-BUILD170_EXPORT engine=4.7.2-stable (official) version=godot-alpha.11.55 renderer=gl_compatibility adapter= window=(0, 0) data=C:/Users/error/AppData/Local/Temp/tmp.rYGzZID5WX/data
+BUILD170_EXPORT engine=4.7.2-stable (official) version=godot-alpha.11.55 renderer=gl_compatibility adapter= window=(0, 0) data=C:/Users/error/AppData/Local/Temp/tmp.2E6PDJ517M/data
 PASS the exported build boots its own game scene
 PERF control total=0 veil=-1 started=0
 PASS the exported build hands the child control (active=true)
@@ -24,7 +24,7 @@ RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
 CACHE221 miss zone=falls mem_mb=0.0
 STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
 PASS the exported build reaches Tallybrook Falls
-BUILD170_EXPORT falls_build_ms=755
+BUILD170_EXPORT falls_build_ms=750
 BUILD170_SHELF at=(4.20, 0.29, 24.00) top=3.191
 PASS the shipped Falls carries three leaf pads (3)
 PASS the shipped Falls names all three pads
@@ -105,7 +105,7 @@ BUILD170_STILL skipped name=170-08-market-close reason=headless
 PASS the shipped pack carries the far-bank lantern
 BUILD170_STILL skipped name=170-09-bridge-lantern-lit reason=headless
 BUILD170_LANTERN at=(-19.0, -2.0, 5.0) globe=(-19.0, -1.0, 5.0)
-BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:/Users/error/AppData/Local/Temp/tmp.rYGzZID5WX
+BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:/Users/error/AppData/Local/Temp/tmp.2E6PDJ517M
 CACHE234 drop cached=2 mem_mb=0.0
 WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
