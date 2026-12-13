@@ -29,6 +29,12 @@ signal glide_ended
 ## The HUD answers with one short line, once; the world never asks twice.
 signal glide_hint
 
+## Radians a single mouse pixel asks the look chain for, before the comfort
+## sensitivity is applied. One shipped value: a probe that aims by injecting
+## pixels reads it through `look_gain_per_pixel()` rather than restating it, so
+## a probe measures what ships (piece 247).
+const LOOK_STEP := 0.0027
+
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
 @onready var aim: RayCast3D = $Camera/Aim
@@ -464,7 +470,7 @@ func _input(event: InputEvent) -> void:
 		_handle_touch(event)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or qa_look_input):
-		_look(event.relative * 0.0027)
+		_look(event.relative * LOOK_STEP)
 	elif event.is_action_pressed("view"):
 		toggle_view()
 	elif event.is_action_pressed("pause"):
@@ -952,6 +958,15 @@ func _stick(device: int, x: JoyAxis, y: JoyAxis) -> Vector2:
 	var axes := Vector2(Input.get_joy_axis(device, x), Input.get_joy_axis(device, y))
 	var strength := clampf((axes.length() - 0.19) / 0.81, 0.0, 1.0)
 	return axes.normalized() * strength
+
+
+## Radians the view turns for one injected mouse pixel at the live comfort
+## sensitivity: the shipped step times the saved slider, which is the number
+## the game's own `_input` look chain applies. Piece 200 found three probes
+## that divided by the bare step and aimed 20% long on a machine whose slider
+## was not 1.0.
+func look_gain_per_pixel() -> float:
+	return LOOK_STEP * sensitivity
 
 
 func _look(amount: Vector2) -> void:

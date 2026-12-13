@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (injected motion did not move the view); using 0.0027
+LOOK_GAIN per_px=0.002700 sensitivity=1.20
+PERF warm audio=11
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=10
+PERF warm turn=1732
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels=231
+PERF warm sprites=20
+PERF warm sprites=1030
+PERF warm hud=154
+PERF warm previews=39
+PERF warmup total=3211
+PERF control total=6246 veil=3211 started=25292
+PASS: Control arrives
+MATS182 LOOK_GAIN per_px=0.003240 step=0.0027 sensitivity=1.20
+MATS182 candidates=0
+ERROR: FAIL: The turn brings new material into view
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _scenario (res://tools/qa/qa_182_mats.gd:79)
+       [2] _frames (res://tools/qa/qa_base.gd:169)
+MATS182 floor_ms=9.89
+MATS182_TOTAL materials=0 sum_cost=0.0 mean=0.0
+ERROR: FAIL: At least one material was timed
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:393)
+       [1] _scenario (res://tools/qa/qa_182_mats.gd:126)
+       [2] _time_frame (res://tools/qa/qa_182_mats.gd:62)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_182_mats: 4 check(s), 2 failure(s), 28 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

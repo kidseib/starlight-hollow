@@ -262,16 +262,24 @@ func _process(delta: float) -> void:
 	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled
 	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
-		# Grow the card with the words, not past the viewport. The prompt badge is
-		# hidden while a caption is up, so the bottom margin only has to clear the
-		# control hint and the safe area.
-		var width := minf(CAPTION_WIDTHS[clampi(caption_size, 1, 3) - 1], maxf(240.0, size.x - 36.0))
-		var tall: float = CAPTION_HEIGHTS[clampi(caption_size, 1, 3) - 1]
-		tall = minf(tall, maxf(60.0, size.y - 150.0))
-		caption_card.size = Vector2(width, tall)
-		var bottom := 172.0 if explorer.touch_mode else 60.0
-		caption_card.position = Vector2((size.x - width) * 0.5, size.y - bottom - caption_card.size.y)
+		_fit_caption_card()
 	queue_redraw()
+
+
+## The card's own size and place in the caption band. `_process` runs it on
+## every visible frame; `say()` runs it too, because a line can land after this
+## frame's `_process` and must be drawn at its real size on the first frame it
+## plays on (piece 247).
+func _fit_caption_card() -> void:
+	# Grow the card with the words, not past the viewport. The prompt badge is
+	# hidden while a caption is up, so the bottom margin only has to clear the
+	# control hint and the safe area.
+	var width := minf(CAPTION_WIDTHS[clampi(caption_size, 1, 3) - 1], maxf(240.0, size.x - 36.0))
+	var tall: float = CAPTION_HEIGHTS[clampi(caption_size, 1, 3) - 1]
+	tall = minf(tall, maxf(60.0, size.y - 150.0))
+	caption_card.size = Vector2(width, tall)
+	var bottom := 172.0 if explorer.touch_mode else 60.0
+	caption_card.position = Vector2((size.x - width) * 0.5, size.y - bottom - caption_card.size.y)
 
 
 ## The handhelds this game targets have a controller permanently attached, so
@@ -330,6 +338,12 @@ func _close_top_modal() -> bool:
 			_cancel_key_capture()
 		else:
 			_close_keys()
+		return true
+	# The Codex is a play overlay, not a card screen: closing it hands control
+	# back to the explorer, not to the pause card, so it closes through its own
+	# path. B reaches it here like every other panel (piece 247).
+	if codex_open():
+		_close_codex()
 		return true
 	for panel in [comfort, options, gate, import_window]:
 		if is_instance_valid(panel) and panel.visible:
@@ -431,14 +445,28 @@ func hide_menu() -> void:
 
 
 func say(line: String, duration: float) -> void:
+	# A blank line asks for no words, so it is a clear and not a beat: it starts
+	# no timer, shows no card and takes no prompt slot. The only caller is the
+	# cold open, which speaks its first real line on the same frame, so no pause
+	# is lost (piece 247).
+	if line.strip_edges().is_empty():
+		caption.text = ""
+		caption_time = 0.0
+		caption_card.hide()
+		queue_redraw()
+		return
 	caption.text = line
 	caption_time = maxf(2.0, duration + 0.35)
-	# The pre-control opening speaks over a black cover with no active explorer.
-	# `_process` permits that through `_captioned_hold`; setting the card here as
-	# well means the very first spoken line has its text on the first frame it
-	# plays, not one frame later (176 audit).
-	if _captioned_hold and captions_enabled and not line.is_empty():
+	# The line can land after this frame's `_process`, so show and fit the card
+	# here as well: the first frame it is drawn on is the first frame it plays
+	# on, at its real size, with the prompt badge already out of its band. The
+	# pre-control opening speaks over a black cover with no active explorer, and
+	# `_captioned_hold` is how `_process` permits that (176 audit, piece 247).
+	var playing := is_instance_valid(explorer) and explorer.active
+	if captions_enabled and (playing or _captioned_hold):
 		caption_card.visible = true
+		_fit_caption_card()
+		queue_redraw()
 
 
 ## A tap that misses every button advances the line that is up.

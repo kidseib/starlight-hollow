@@ -66,6 +66,11 @@ var route_details: Dictionary = {}
 var reload_transition_ms := 0
 var turn_injections := 0
 var pitch_injections := 0
+## Radians the view turns for one injected mouse pixel at the live comfort
+## sensitivity, read from the shipped tree once control arrives. Dividing by
+## the bare `0.0027` step aims 20% long on a machine whose slider is not 1.0
+## (piece 200); piece 247 points this at `Explorer.look_gain_per_pixel()`.
+var look_gain := 0.0
 var look_fallbacks := 0
 var move_fallbacks := 0
 var teleports := 0
@@ -115,6 +120,12 @@ func _run() -> void:
 	if is_instance_valid(game.cold_open):
 		cold_open_lines = game.cold_open.line_ids.duplicate()
 		cold_open_cues = game.cold_open.cues_seen.duplicate()
+	look_gain = explorer.look_gain_per_pixel() if is_instance_valid(explorer) else 0.0
+	if look_gain <= 0.0:
+		look_gain = Explorer.LOOK_STEP
+	print("FIRSTFIVE LOOK_GAIN per_px=%.6f step=%.4f sensitivity=%.2f" % [
+		look_gain, Explorer.LOOK_STEP, explorer.sensitivity if is_instance_valid(explorer) else 0.0,
+	])
 	_check(game.cold_open.fired, "The packaged cold open fires before control")
 	_check(cold_open_lines.size() >= 2, "The packaged cold open plays its two authored lines")
 	_check(cold_open_cues.has("snore") and cold_open_cues.has("leaf"), "The packaged tree snore and leaf cue fire")
@@ -1095,7 +1106,7 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 			return
 		turn_injections += 1
 		var before_yaw := explorer.rotation.y
-		_mouse_move(-diff / 0.0027, 0.0)
+		_mouse_move(-diff / look_gain, 0.0)
 		await get_tree().physics_frame
 		if is_equal_approx(explorer.rotation.y, before_yaw):
 			look_fallbacks += 1
@@ -1113,7 +1124,7 @@ func _pitch_to(target: Vector3) -> void:
 			return
 		pitch_injections += 1
 		var before_pitch := explorer.camera.rotation.x
-		_mouse_move(0.0, -diff / 0.0027)
+		_mouse_move(0.0, -diff / look_gain)
 		await get_tree().physics_frame
 		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
 			look_fallbacks += 1

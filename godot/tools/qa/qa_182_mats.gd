@@ -1,14 +1,13 @@
 extends "res://tools/qa/qa_base.gd"
 
 ## Piece 182: per-material first-draw cost. The turn the fill probe makes (22 px
-## of mouse motion, 0.0027 rad a pixel) is measured against a second camera at
-## the child's eye, so the set of meshes the turn newly draws can be worked out
-## without turning anything. Each of those materials is then drawn once, alone,
-## in front of the child, with a control frame either side, and the frame delta
-## is that material's first-draw cost.
+## of mouse motion, at the live look gain the shipped tree uses) is measured
+## against a second camera at the child's eye, so the set of meshes the turn
+## newly draws can be worked out without turning anything. Each of those
+## materials is then drawn once, alone, in front of the child, with a control
+## frame either side, and the frame delta is that material's first-draw cost.
 
 const TURN_PX := 22.0
-const RADS_PER_PX := 0.0027
 const MAX_CANDIDATES := 60
 
 
@@ -33,7 +32,10 @@ func _candidates() -> Array[Dictionary]:
 	root.add_child(look_camera)
 	var eye: Vector3 = explorer.camera.global_position
 	look_camera.global_position = eye
-	look_camera.look_at(eye + Vector3(sin(-TURN_PX * RADS_PER_PX), 0.0, cos(-TURN_PX * RADS_PER_PX)), Vector3.UP)
+	# The same per-pixel step the game applies, at this machine's comfort
+	# sensitivity, not a restated constant (piece 247).
+	var gain: float = explorer.look_gain_per_pixel()
+	look_camera.look_at(eye + Vector3(sin(-TURN_PX * gain), 0.0, cos(-TURN_PX * gain)), Vector3.UP)
 	var found: Array[Dictionary] = []
 	var seen: Dictionary = {}
 	for node: Node in game.find_children("*", "MeshInstance3D", true, false):
@@ -68,6 +70,9 @@ func _scenario() -> void:
 		await physics_frame
 		waited += 1
 	_check(is_instance_valid(explorer) and explorer.active, "Control arrives")
+	print("MATS182 LOOK_GAIN per_px=%.6f step=%.4f sensitivity=%.2f" % [
+		explorer.look_gain_per_pixel(), Explorer.LOOK_STEP, explorer.sensitivity,
+	])
 	await _frames(4)
 	var list := _candidates()
 	print("MATS182 candidates=%d" % list.size())
