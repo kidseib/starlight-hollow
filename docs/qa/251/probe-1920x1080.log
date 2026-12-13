@@ -1,0 +1,62 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+A251 BOOT look_gain=0.000000 measured=false active=false
+A251 PASS no measurement was taken while inactive active=false measured=false
+A251 PASS inactive injection moves nothing moved=false
+PERF warm audio=8
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=14
+PERF warm turn=1692
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels=548
+PERF warm sprites=20
+PERF warm sprites=1265
+PERF warm hud=190
+PERF warm previews=46
+PERF warmup total=3768
+PERF control total=7181 veil=3768 started=26016
+A251 PASS explorer becomes active waited=243
+A251 SCALE window=1920 canvas=1184.0 window_over_canvas=1.6216 screen_transform=1.6216 helper=1.6216 base=1152x648
+A251 PASS helper scale is window/canvas helper=1.6216 geo=1.6216
+A251 PASS screen transform agrees screen=1.6216
+A251 YAW px100=-0.199800 px200=-0.399600 per_px=-0.001998 model=0.001998 canvas_gain=0.003240 sensitivity=1.20
+A251 PASS 100 px turns half of 200 delta=0.000000
+A251 PASS view moves by the model per pixel abs_per_px=0.001998 model=0.001998
+A251 PASS one pixel turns -0.0027 x slider / scale abs_per_px=0.001998 step=0.002700
+LOOK_GAIN per_px=0.001998 source=measured window_scale=1.6216 canvas_gain=0.003240 sensitivity=1.20
+A251 PASS the printed gain equals the measured gain printed=0.001998 read_from_view=0.001998
+A251 PASS the first aim measured a gain look_gain=0.001998
+A251 DIR yaw=0.5096 real22=-0.043956 her_cam_yaw=0.7190 mats_camera_yaw=-0.0440 want=0.6750 error=0.7190 angle_used=-0.043956
+A251 PASS 22 injected px turn by the printed step real=-0.043956 step=-0.043956
+A251 DIRCHECK sign real22=-0.043956 mats_angle=-0.043956
+A251 SCAN meshes=1344 world=1245 local=1344 world_new=498 sample=["@MeshInstance3D@150", "@MeshInstance3D@151", "@MeshInstance3D@152"]
+A251 PASS world points find a real set world_new=498
+A251 PASS local points put every mesh in view local=1344 of 1344
+A251 SETS mats=200 true=21 shared=21 mats_only=179 true_only=0 mats_angle=+0.043956 true_delta=-0.043956
+A251 CAMYAW her=0.5096 her_cam=0.7190 mats=0.0440 true=0.6750 mats_err_deg=36.16
+A251 REALTURN yaw=0.6750 set=6 shared_with_mats=6 mats_only=194 real_only=0
+A251 PASS the printed 22 px step is what the view turns real=-0.0440 delta=-0.0440
+A251 PITCH before=0.0000 delta=-1.3200 peak_look_pitch=-1.3200 peak_camera_x=-0.6808
+A251 PASS look_pitch pins at its 1.32 limit peak=-1.3200
+A251 PASS camera angle is clamped below it camera=-0.6808 pitch=-1.3200
+A251 REPEAT per_px=-0.001998 delta=0.000000
+A251 PASS second measurement agrees delta=0.0000000
+A251_DONE bad=0 look_gain_measured=true look_gain=0.001998
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_251_audit: 1 check(s), 0 failure(s), 30 s
