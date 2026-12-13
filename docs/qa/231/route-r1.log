@@ -1,0 +1,115 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS: Play button leaves the title screen
+PERF warm audio=8
+PERF warm unhidden=8 of 905 radius=8
+PERF warm unhide=13
+PERF warm turn=2901
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=5
+PERF warm labels=275
+PERF warm sprites=20
+PERF warm sprites=1983
+PERF warm hud=63
+PERF warm previews=49
+PERF warmup total=5299
+PERF control total=8970 veil=5299 started=45341
+W215_TRAVEL lost_island_to_control_ms=14921
+PASS: The world is playing
+PASS: Vsync is off for the sample
+W215_LIGHTS counted=11
+W215_START pos=(0.0,31.0) zone=words nodes=4674 lights_visible=10
+W215_S t=1.0 walk=6.6 zone=words pos=(0.0,24.4) draw=699 prim=832960 nodes=4675 lights=10 mem_mb=207.3 proc_ms=10.1 phys_ms=12.5
+W215_S t=2.0 walk=13.4 zone=words pos=(0.1,17.6) draw=551 prim=801859 nodes=4675 lights=10 mem_mb=207.3 proc_ms=8.8 phys_ms=1.6
+W215_S t=3.0 walk=14.5 zone=words pos=(0.2,16.5) draw=530 prim=794241 nodes=4675 lights=10 mem_mb=207.3 proc_ms=11.2 phys_ms=1.4
+W215_S t=4.0 walk=15.0 zone=words pos=(0.6,16.5) draw=523 prim=792605 nodes=4675 lights=10 mem_mb=207.3 proc_ms=9.8 phys_ms=2.0
+W215_S t=5.0 walk=16.2 zone=words pos=(0.4,16.5) draw=526 prim=791097 nodes=4675 lights=10 mem_mb=207.3 proc_ms=13.0 phys_ms=3.6
+W215_S t=6.0 walk=17.6 zone=words pos=(1.9,16.5) draw=529 prim=792571 nodes=4669 lights=10 mem_mb=207.4 proc_ms=10.8 phys_ms=3.0
+W215_S t=7.0 walk=18.6 zone=words pos=(2.8,16.5) draw=533 prim=791075 nodes=4667 lights=10 mem_mb=207.4 proc_ms=13.0 phys_ms=14.1
+W215_S t=8.0 walk=20.0 zone=words pos=(3.1,16.5) draw=536 prim=790671 nodes=4667 lights=10 mem_mb=207.4 proc_ms=13.4 phys_ms=2.6
+W215_S t=9.0 walk=26.4 zone=words pos=(4.9,11.1) draw=379 prim=768861 nodes=4667 lights=10 mem_mb=207.4 proc_ms=16.3 phys_ms=3.1
+W215_S t=10.0 walk=33.2 zone=words pos=(6.4,4.4) draw=397 prim=754445 nodes=4667 lights=10 mem_mb=207.4 proc_ms=12.6 phys_ms=3.5
+W215_S t=11.0 walk=40.2 zone=words pos=(7.9,-2.3) draw=361 prim=731534 nodes=4667 lights=10 mem_mb=207.4 proc_ms=8.9 phys_ms=2.6
+W215_S t=12.0 walk=47.0 zone=words pos=(9.6,-8.9) draw=304 prim=718010 nodes=4667 lights=10 mem_mb=207.4 proc_ms=11.6 phys_ms=2.9
+W215_S t=13.1 walk=53.8 zone=words pos=(11.4,-15.4) draw=231 prim=703912 nodes=4667 lights=10 mem_mb=207.4 proc_ms=10.8 phys_ms=3.8
+W215_S t=14.1 walk=60.6 zone=words pos=(13.4,-21.9) draw=169 prim=690072 nodes=4668 lights=10 mem_mb=207.5 proc_ms=11.2 phys_ms=3.6
+W215_S t=15.1 walk=67.4 zone=words pos=(15.5,-28.4) draw=125 prim=680828 nodes=4667 lights=10 mem_mb=207.4 proc_ms=9.6 phys_ms=7.3
+W215_S t=16.1 walk=73.7 zone=words pos=(14.4,-26.4) draw=820 prim=867732 nodes=4667 lights=10 mem_mb=207.5 proc_ms=10.6 phys_ms=6.5
+W215_S t=17.1 walk=80.5 zone=words pos=(11.9,-20.1) draw=774 prim=859954 nodes=4667 lights=10 mem_mb=207.5 proc_ms=13.1 phys_ms=2.2
+W215_S t=18.1 walk=87.4 zone=words pos=(9.3,-13.7) draw=747 prim=853714 nodes=4667 lights=10 mem_mb=207.5 proc_ms=12.9 phys_ms=2.4
+W215_S t=19.1 walk=94.1 zone=words pos=(6.5,-7.6) draw=692 prim=842328 nodes=4667 lights=10 mem_mb=207.5 proc_ms=13.0 phys_ms=2.6
+W215_S t=20.1 walk=100.9 zone=words pos=(3.5,-1.5) draw=612 prim=825176 nodes=4667 lights=10 mem_mb=207.5 proc_ms=12.1 phys_ms=3.6
+W215_S t=21.1 walk=107.8 zone=words pos=(0.4,4.7) draw=509 prim=803711 nodes=4667 lights=10 mem_mb=207.5 proc_ms=16.3 phys_ms=6.1
+W215_S t=22.1 walk=114.6 zone=words pos=(-2.8,10.6) draw=469 prim=798453 nodes=4667 lights=10 mem_mb=207.5 proc_ms=12.3 phys_ms=6.1
+W215_S t=23.1 walk=121.2 zone=words pos=(-6.2,16.3) draw=351 prim=773233 nodes=4667 lights=10 mem_mb=207.6 proc_ms=11.8 phys_ms=24.7
+W215_S t=24.1 walk=128.1 zone=words pos=(-9.7,22.2) draw=217 prim=725449 nodes=4667 lights=10 mem_mb=207.6 proc_ms=11.4 phys_ms=3.1
+W215_S t=25.1 walk=134.9 zone=words pos=(-13.4,27.9) draw=122 prim=703325 nodes=4667 lights=10 mem_mb=207.6 proc_ms=8.6 phys_ms=2.8
+W215_S t=26.1 walk=141.2 zone=words pos=(-13.2,28.6) draw=668 prim=818457 nodes=4667 lights=10 mem_mb=207.6 proc_ms=10.0 phys_ms=3.0
+W215_S t=27.1 walk=147.4 zone=words pos=(-9.8,23.5) draw=659 prim=820901 nodes=4667 lights=10 mem_mb=207.6 proc_ms=14.0 phys_ms=3.4
+W215_S t=28.1 walk=154.4 zone=words pos=(-5.3,18.2) draw=513 prim=799403 nodes=4667 lights=10 mem_mb=207.6 proc_ms=14.3 phys_ms=2.7
+W215_S t=29.1 walk=160.2 zone=words pos=(-3.6,13.0) draw=421 prim=782219 nodes=4667 lights=10 mem_mb=207.6 proc_ms=11.0 phys_ms=2.7
+W215_S t=30.1 walk=166.5 zone=words pos=(-0.2,8.0) draw=341 prim=760047 nodes=4667 lights=10 mem_mb=207.6 proc_ms=12.2 phys_ms=3.5
+W215_S t=31.1 walk=173.3 zone=words pos=(4.5,3.2) draw=360 prim=757813 nodes=4667 lights=10 mem_mb=207.6 proc_ms=10.6 phys_ms=3.8
+W215_S t=32.1 walk=180.2 zone=words pos=(9.5,-1.7) draw=285 prim=721200 nodes=4667 lights=10 mem_mb=207.6 proc_ms=10.9 phys_ms=4.3
+W215_S t=33.1 walk=186.9 zone=words pos=(14.4,-6.2) draw=261 prim=716434 nodes=4667 lights=10 mem_mb=207.6 proc_ms=7.6 phys_ms=2.8
+W215_S t=34.1 walk=193.8 zone=words pos=(19.5,-10.8) draw=237 prim=702834 nodes=4667 lights=10 mem_mb=207.6 proc_ms=9.8 phys_ms=3.7
+W215_S t=35.1 walk=200.6 zone=words pos=(24.7,-15.2) draw=221 prim=699308 nodes=4667 lights=10 mem_mb=207.9 proc_ms=9.8 phys_ms=3.4
+W215_S t=36.2 walk=206.9 zone=words pos=(28.3,-17.9) draw=859 prim=876592 nodes=4667 lights=10 mem_mb=207.9 proc_ms=8.5 phys_ms=9.0
+W215_S t=37.2 walk=213.8 zone=words pos=(23.3,-13.0) draw=783 prim=860346 nodes=4667 lights=10 mem_mb=207.9 proc_ms=12.4 phys_ms=3.1
+W215_S t=38.2 walk=220.6 zone=words pos=(18.4,-8.3) draw=744 prim=850077 nodes=4667 lights=10 mem_mb=207.9 proc_ms=14.8 phys_ms=2.7
+W215_S t=39.2 walk=227.5 zone=words pos=(13.3,-3.7) draw=670 prim=836317 nodes=4667 lights=10 mem_mb=207.9 proc_ms=14.1 phys_ms=2.6
+W215_S t=40.2 walk=234.4 zone=words pos=(8.0,0.8) draw=627 prim=830035 nodes=4667 lights=10 mem_mb=208.0 proc_ms=11.5 phys_ms=2.8
+W215_S t=41.2 walk=241.1 zone=words pos=(2.9,5.1) draw=573 prim=819427 nodes=4667 lights=10 mem_mb=207.9 proc_ms=11.1 phys_ms=3.7
+W215_S t=42.2 walk=248.0 zone=words pos=(-2.5,9.3) draw=496 prim=811605 nodes=4667 lights=10 mem_mb=207.9 proc_ms=12.9 phys_ms=4.2
+W215_S t=43.2 walk=254.8 zone=words pos=(-8.0,13.4) draw=413 prim=786165 nodes=4667 lights=10 mem_mb=207.9 proc_ms=11.9 phys_ms=4.0
+W215_S t=44.2 walk=261.6 zone=words pos=(-13.5,17.3) draw=318 prim=765705 nodes=4668 lights=10 mem_mb=208.0 proc_ms=9.6 phys_ms=3.1
+W215_S t=45.2 walk=268.4 zone=words pos=(-19.2,21.2) draw=233 prim=742678 nodes=4667 lights=10 mem_mb=207.9 proc_ms=12.9 phys_ms=6.6
+W215_S t=46.2 walk=274.7 zone=words pos=(-23.9,24.0) draw=720 prim=828326 nodes=4667 lights=10 mem_mb=208.0 proc_ms=11.0 phys_ms=2.8
+W215_S t=47.2 walk=281.6 zone=words pos=(-17.7,21.0) draw=744 prim=830450 nodes=4667 lights=10 mem_mb=208.0 proc_ms=12.5 phys_ms=6.6
+W215_S t=48.2 walk=288.3 zone=words pos=(-11.6,18.2) draw=604 prim=820970 nodes=4667 lights=10 mem_mb=208.0 proc_ms=11.6 phys_ms=3.0
+W215_S t=49.2 walk=295.2 zone=words pos=(-5.2,15.6) draw=485 prim=802944 nodes=4667 lights=10 mem_mb=208.1 proc_ms=12.8 phys_ms=2.2
+W215_S t=50.2 walk=298.8 zone=words pos=(-3.6,13.1) draw=422 prim=790104 nodes=4667 lights=10 mem_mb=208.1 proc_ms=14.3 phys_ms=3.5
+W215_S t=51.2 walk=303.0 zone=words pos=(-1.0,10.6) draw=395 prim=784082 nodes=4667 lights=10 mem_mb=208.1 proc_ms=11.7 phys_ms=3.3
+W215_S t=52.2 walk=309.8 zone=words pos=(5.4,8.5) draw=244 prim=739137 nodes=4667 lights=10 mem_mb=208.1 proc_ms=12.0 phys_ms=3.9
+W215_S t=53.2 walk=316.6 zone=words pos=(11.9,6.4) draw=283 prim=739741 nodes=4668 lights=10 mem_mb=208.1 proc_ms=10.8 phys_ms=3.6
+W215_S t=54.2 walk=323.4 zone=words pos=(18.4,4.5) draw=222 prim=725643 nodes=4667 lights=10 mem_mb=208.1 proc_ms=10.5 phys_ms=3.3
+W215_S t=55.2 walk=330.3 zone=words pos=(25.1,2.7) draw=190 prim=692076 nodes=4667 lights=10 mem_mb=208.1 proc_ms=10.3 phys_ms=3.1
+W215_S t=56.3 walk=337.1 zone=words pos=(31.7,1.2) draw=144 prim=682954 nodes=4667 lights=10 mem_mb=208.0 proc_ms=9.3 phys_ms=3.2
+W215_S t=57.3 walk=343.3 zone=words pos=(31.2,1.9) draw=772 prim=850991 nodes=4667 lights=10 mem_mb=208.1 proc_ms=8.8 phys_ms=3.1
+W215_S t=58.3 walk=349.6 zone=words pos=(25.2,3.0) draw=764 prim=850737 nodes=4667 lights=10 mem_mb=208.0 proc_ms=13.0 phys_ms=2.5
+W215_S t=59.3 walk=356.4 zone=words pos=(18.7,4.7) draw=695 prim=840885 nodes=4667 lights=10 mem_mb=208.0 proc_ms=12.2 phys_ms=2.6
+W215_S t=60.3 walk=363.3 zone=words pos=(11.9,6.3) draw=684 prim=841361 nodes=4667 lights=10 mem_mb=208.0 proc_ms=14.2 phys_ms=2.2
+W215_S t=61.3 walk=370.1 zone=words pos=(5.3,7.7) draw=535 prim=811883 nodes=4667 lights=10 mem_mb=208.0 proc_ms=13.2 phys_ms=3.0
+W215_S t=62.3 walk=376.9 zone=words pos=(-1.4,9.0) draw=474 prim=798821 nodes=4667 lights=10 mem_mb=208.0 proc_ms=13.4 phys_ms=2.6
+WORDS_ROUTE zone=words window=1920x1080 viewport=1152x648 frames=7405 seconds=60.0 fps_min=7.0 fps_mean=123.4 below45=7 slow_seconds=0 of=60 ms_p95=11.6 ms_p99=13.1 ms_max=143.6 moved=354.1 creeps=6
+W215_SUM trace=true rows=7405 yields=6 slow_rows=6 ms_max=143.6
+W215_WORST1 t=26.246 walk=141.8 zone=words pos=(-13.2,28.0) ms=143.6 draw=700 prim=825011 nodes=4667 proc_ms=10.0 yield=1
+W215_WORST2 t=7.170 walk=19.0 zone=words pos=(2.4,16.5) ms=138.8 draw=531 prim=790867 nodes=4667 proc_ms=13.0 yield=1
+W215_WORST3 t=5.154 walk=16.8 zone=words pos=(1.1,16.6) ms=132.3 draw=530 prim=791985 nodes=4675 proc_ms=13.0 yield=1
+W215_WORST4 t=8.167 walk=20.7 zone=words pos=(3.7,16.6) ms=131.5 draw=536 prim=790671 nodes=4667 proc_ms=13.4 yield=1
+W215_WORST5 t=57.391 walk=343.8 zone=words pos=(30.8,1.6) ms=129.2 draw=771 prim=851147 nodes=4667 proc_ms=8.8 yield=1
+W215_WORST6 t=4.137 walk=15.5 zone=words pos=(0.1,16.5) ms=123.1 draw=527 prim=793911 nodes=4675 proc_ms=9.8 yield=1
+W215_WORST7 t=22.252 walk=115.6 zone=words pos=(-3.3,11.5) ms=30.9 draw=453 prim=795609 nodes=4667 proc_ms=12.3 yield=0
+W215_WORST8 t=5.942 walk=17.5 zone=words pos=(1.8,16.5) ms=20.7 draw=531 prim=791391 nodes=4669 proc_ms=10.8 yield=0
+W215_COLUMNS t=seconds walk=m zone place x,z pos ms frame draw prim nodes proc_ms yield=1 means the probe yielded frames in the frame before this one
+W215_AROUND t=26.037 walk=140.7 zone=words pos=(-13.5,28.9) ms=11.1 draw=683 prim=820153 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.046 walk=140.7 zone=words pos=(-13.5,28.9) ms=8.8 draw=680 prim=820195 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.056 walk=140.8 zone=words pos=(-13.4,28.8) ms=9.5 draw=680 prim=820195 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.063 walk=140.8 zone=words pos=(-13.4,28.8) ms=7.6 draw=675 prim=819689 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.075 walk=141.0 zone=words pos=(-13.4,28.7) ms=11.5 draw=675 prim=819689 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.082 walk=141.0 zone=words pos=(-13.4,28.7) ms=7.2 draw=669 prim=818527 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.091 walk=141.1 zone=words pos=(-13.3,28.6) ms=8.8 draw=669 prim=818527 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.102 walk=141.2 zone=words pos=(-13.2,28.6) ms=11.4 draw=668 prim=818457 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.246 walk=141.8 zone=words pos=(-13.2,28.0) ms=143.6 draw=700 prim=825011 nodes=4667 proc_ms=10.0 yield=1
+W215_AROUND t=26.255 walk=141.8 zone=words pos=(-13.2,28.0) ms=8.8 draw=697 prim=824091 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.263 walk=141.9 zone=words pos=(-13.2,27.9) ms=9.0 draw=697 prim=824091 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.271 walk=141.9 zone=words pos=(-13.2,27.9) ms=7.1 draw=697 prim=824091 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.279 walk=141.9 zone=words pos=(-13.2,27.8) ms=8.0 draw=697 prim=824091 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.286 walk=141.9 zone=words pos=(-13.2,27.8) ms=7.4 draw=697 prim=824219 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.295 walk=142.0 zone=words pos=(-13.2,27.7) ms=8.5 draw=697 prim=824219 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.303 walk=142.1 zone=words pos=(-13.1,27.6) ms=8.2 draw=697 prim=824219 nodes=4667 proc_ms=10.0 yield=0
+W215_AROUND t=26.310 walk=142.1 zone=words pos=(-13.1,27.6) ms=7.2 draw=697 prim=824219 nodes=4667 proc_ms=10.0 yield=0
+W215_SPAN seconds_under_45=0 frames=7405 worst_ms=143.6
+PASS: The sample holds enough frames (7405)
+PASS: The child travelled the zone (354.1 m)
+QA qa_215_words_route: 5 check(s), 0 failure(s), 127 s

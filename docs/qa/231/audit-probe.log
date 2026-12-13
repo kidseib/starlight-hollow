@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+S231_ALLOW_NEW n=37
+S231_ALLOW_OLD n=36
+S231_ALLOW_DIFF added=["meadow-bundle-open"] removed=[]
+PASS The allowlist gained exactly meadow-bundle-open and lost nothing
+PASS The loader keeps meadow-bundle-open
+PASS The loader still drops an unknown story key 'invented-story'
+PASS The loader still drops an unknown story key 'meadow-bundle-open-x'
+PASS The loader still drops an unknown story key ''
+S231_LIVE base=user://audit231-live flag=true bogus=false checkpoint=1
+PASS A written meadow-bundle-open loads back in a new instance
+PASS A written unknown key still does not load back
+S231_SPEECH cases=20 mismatch=0 detail=[]
+PASS The old rule and SpeechPolicy.of agree on every edge case
+S231_UNKNOWN before=11 after_three_distinct=14 after_two_same=15
+PASS Three distinct unknown values count three times
+PASS One unknown value repeated twice counts once
+PASS waiting() makes ['a','b',true]
+PASS forced() makes ['a','b','must']
+S231_WAIT_SHAPE literal=["a", "b", true] built=["a", "b", "x", true] equal=false
+S231_RESULT failures=0
+# second process, same save base:
+S231_RESUME base=user://audit231-live flag=true bogus=false checkpoint=1
+S231_RESULT failures=0

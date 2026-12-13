@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS: Play button leaves the title screen
+PERF warm audio=7
+PERF warm unhidden=8 of 905 radius=8
+PERF warm unhide=14
+PERF warm turn=2497
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=673
+PERF warm sprites=20
+PERF warm sprites=1906
+PERF warm hud=218
+PERF warm previews=57
+PERF warmup total=5380
+PERF control total=9068 veil=5380 started=44536
+S230_SWEEP arrays=1692 lines=855 cut=855 wait=0 force=0 mismatch=0 order_same=true
+PASS: The sweep reads enough arrays to mean something (1692)
+PASS: The sweep finds the authored lines (855)
+PASS: Every authored line asks for CUT; the other two policies are built in code (855 of 855)
+PASS: Old and new choose the same policy for every array (0 differ)
+PASS: Old and new see the lines in the same order (855 / 855)
+S230_BUILD wait_equal=true wait=["opening-lantern-next", "I wonder who lit the other return lanterns. Let\'s go find them.", true] force_equal=true force=["secret-meadow-kettle", "The kettle sings when the moon comes up.", "must"]
+PASS: The waiting builder makes the same line the `true` literal made
+PASS: The forced builder makes the same line the append made
+PASS: Built lines read back as the policy they name
+S230_EDGES cases=10 mismatch=0
+PASS: Every edge case picks the policy the old rule picked (0 differ)
+S230_UNKNOWN logged=1
+PASS: An unrecognised value is logged once, not per line (1)
+PASS: An unrecognised value still runs as CUT
+S230_E2E busy=true caption_a='You did it!' wait_q=1 wait_cap_same=true force_kept=1 force_cut=true force_cap='Almost! Try once more.' cut_kept=0 cut_cut=true cut_cap='Almost! Try once more.'
+PASS: A story line holds the voice channel for the three cases
+PASS: WAIT queues one line and keeps the caption (1, same=true)
+PASS: FORCE cuts in and keeps the held story line (1)
+PASS: CUT cuts in and drops the held story line (0)
+S230_E2E_OLD wait=1 force=2 cut=0 agree=true
+PASS: The old rule and the new one name the same three cases
+S230_SOURCES files=306 bare_index=2 kept=2 stray=[]
+PASS: Slot three is read by index in two places only, the boundary and the old-rule copy (2)
+PASS: No other game source reads slot three by index (0)
+QA qa_230_speech_policy: 19 check(s), 0 failure(s), 49 s
