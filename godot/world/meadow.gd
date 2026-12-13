@@ -679,12 +679,27 @@ func _warm_hidden_views() -> void:
 	# stage rose from 148-216 ms to 2,533-2,565 ms and control did not change), and
 	# the second pose costs 4 ms because the first already compiled the view. It is
 	# one frame of real first-draw work, and the veil is the right place for it.
+	# 257: a measurement switch, so this one stage can be cut and the result seen
+	# in the sweep and in the walk. It never ships on in play.
+	var skip_turn_warm := OS.get_environment("STARLIGHT_QA_NO_TURN_WARM") == "1"
 	for turn in [-0.61, 0.61]:
+		if skip_turn_warm:
+			break
 		var eye: Vector3 = explorer.camera.global_position
 		warm_camera.global_position = eye
 		warm_camera.look_at(eye + Vector3(sin(turn), 0.0, cos(turn)), Vector3.UP)
 		warm_camera.current = true
+		var pose_started := Time.get_ticks_usec()
 		await get_tree().process_frame
+		# 257: what the frame actually drew. Until now `turn` was one opaque
+		# number, so "the turned view is expensive" could not be split into
+		# draws, primitives and distinct material variants. Print-only.
+		var facing := QaDrawGroups.variant_report(self, warm_camera)
+		print("PERF warm turn_pose yaw=%.2f ms=%.1f draws=%d prims=%d variants=%d meshes_facing=%d keys=%s" % [
+			turn, float(Time.get_ticks_usec() - pose_started) / 1000.0,
+			int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+			int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+			int(facing.keys), int(facing.meshes), str(facing.ranked.slice(0, 4))])
 	mark_from = _perf_mark("turn", mark_from)
 	# 176: this ring used to warm every authored point on the island, twice
 	# over, and measured 12,118 ms of a 14,620 ms sweep. Only the points the
@@ -728,10 +743,23 @@ func _warm_hidden_views() -> void:
 	print("PERF warm ring_budget_ms=%d ring_skipped=%d" % [Time.get_ticks_msec() - ring_started, ring_skipped])
 	mark_from = _perf_mark("ring", mark_from)
 	var label_atlas := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
+	# 257: the label warm is one frame per node, so its cost is a count times a
+	# size. Print both, and how many distinct font sizes it really touches.
+	var labels_warmed := 0
+	var labels_seen := 0
+	var label_sizes := {}
+	# 257: measurement switch for the label stage, same rule as the turn and
+	# sprite switches above and below: default off, never on in play.
+	var skip_label_warm := OS.get_environment("STARLIGHT_QA_NO_LABEL_WARM") == "1"
 	for node: Node in find_children("*", "Label3D", true, false):
+		if skip_label_warm:
+			break
 		var label := node as Label3D
 		if label == null or label.text.is_empty():
 			continue
+		labels_seen += 1
+		labels_warmed += 1
+		label_sizes[label.font_size] = int(label_sizes.get(label.font_size, 0)) + 1
 		# A sign's text changes with the story (and a 64 px atlas is separate
 		# from the 16-26 px HUD one), so rasterize the whole authored alphabet at
 		# this label's own size, not just whichever line is visible at boot.
@@ -750,6 +778,7 @@ func _warm_hidden_views() -> void:
 	# Lessons also get focused first: their answer tiles and board labels only
 	# appear once focus is enabled at the opening, so a pre-focus view warms
 	# neither their textures nor their layouts.
+	print("PERF warm labels_detail warmed=%d of %d sizes=%s" % [labels_warmed, labels_seen, str(label_sizes)])
 	mark_from = _perf_mark("labels", mark_from)
 	# 182: the first turned view stalled 446-546 ms inside draw submission and the
 	# resource is the billboard sprite program. Hiding the twenty Sprite3D nodes
@@ -764,11 +793,24 @@ func _warm_hidden_views() -> void:
 	var copies: Array[Sprite3D] = []
 	# A QA switch, so the cost this stage pays can be measured against a run that
 	# skips it; it never ships on in play.
-	# 182: this stage is worth 976 ms idle and about 2.2 s with 8 of 12 cores busy,
+	# 182: this stage was worth 976 ms idle and about 2.2 s with 8 of 12 cores busy,
 	# and under load the first turn never stalled (worst 35 ms, not at the turn), so
-	# a busy machine pays nothing for it and the warm stays a fast-machine cost.
+	# a busy machine paid nothing for it and the warm stayed a fast-machine cost.
 	# Measured: idle reaches this stage with ~2.8 s of sweep spent, loaded ~5.2 s.
-	var skip_sprite_warm := OS.get_environment("STARLIGHT_QA_NO_SPRITE_WARM") == "1" \
+	# 257: it is off by default. On this tree the copies do not warm the billboard
+	# the authored sprites use: the first turn stalls about 0.5 s with them and
+	# 15 ms without, three runs each. See the note at the switch above.
+	# 257: the copies are gone from the shipped sweep. Measured on this tree, they
+	# cost 1,026-1,142 ms of the veil and they did not stop the stall they were
+	# built for: with them the child's first look after control stalled
+	# 500.9 / 560.5 / 512.4 ms, and with them skipped it stalled 15.2 / 15.6 /
+	# 15.5 ms (three runs each, `qa_180_firsts`, 1920x1080). So they bought
+	# nothing and paid a second time. `STARLIGHT_QA_SPRITE_WARM=1` draws them
+	# again for a re-measure; nothing in play sets it. The old switch
+	# (`STARLIGHT_QA_NO_SPRITE_WARM=1`) still skips, and is kept so the runs that
+	# quoted it can be repeated.
+	var skip_sprite_warm := OS.get_environment("STARLIGHT_QA_SPRITE_WARM") != "1" \
+		or OS.get_environment("STARLIGHT_QA_NO_SPRITE_WARM") == "1" \
 		or Time.get_ticks_msec() - sweep_budget_start > SPRITE_WARM_BUDGET_MS
 	# 208: this stage measured 820-1,161 ms of the sweep, from twenty copies drawn
 	# in one frame. Drawing four instead saved 484 ms of the start and kept the
@@ -803,12 +845,23 @@ func _warm_hidden_views() -> void:
 	# frame draws the same program and textures for a fraction of that. The warm
 	# camera keeps the pose the stage above left it in: moving it to a new place
 	# drew a view the cover had never drawn and cost 1,028 ms for the pose alone.
+	var sprite_pixels := 0
+	var sprite_nodes := 0
+	var sprite_started := Time.get_ticks_usec()
 	for index in copies.size():
 		var column := float(index % 5) - 2.0
 		var row := float(index / 5)
 		copies[index].global_position = warm_camera.global_position - warm_camera.global_basis.z * 2.4 \
 			+ warm_camera.global_basis.x * column * 0.35 + warm_camera.global_basis.y * (row * 0.22 - 0.2)
+		if copies[index].texture != null:
+			sprite_pixels += copies[index].texture.get_width() * copies[index].texture.get_height()
+	for node: Node in find_children("*", "Sprite3D", true, false):
+		sprite_nodes += 1
 	await get_tree().process_frame
+	print("PERF warm sprites_detail copies=%d of %d tex_px=%d draws=%d ms=%.1f" % [
+		copies.size(), sprite_nodes, sprite_pixels,
+		int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		float(Time.get_ticks_usec() - sprite_started) / 1000.0])
 	for copy: Sprite3D in copies:
 		copy.queue_free()
 	print("PERF warm sprites=%d" % sprites_warmed)
