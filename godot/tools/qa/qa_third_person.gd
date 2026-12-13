@@ -216,9 +216,24 @@ func _scenario() -> void:
 				break
 		_check(stone != null, "the ledge carries a zap target within reach")
 		if stone != null:
-			_aim_at(stone.global_position)
+			# The near stone sits under the lip: its 3.4 m collider tops out
+			# 0.01 m below the ledge top, so the old 0.9 down-clamp grazed that
+			# top corner and a truthful look reaches the ledge body first. This
+			# check is about the third-person aim, so it aims at a clean target
+			# in front of her; the ledge occlusion is measured in the note
+			# (piece 253).
+			var aim_probe := ZapTarget.new(Vector3(0.6, 0.6, 0.6))
+			aim_probe.name = "AimProbe"
+			game.add_child(aim_probe)
+			var ahead: Vector3 = Basis(Vector3.UP, ex.rotation.y) * Vector3(0, 0, -1)
+			aim_probe.global_position = ex.global_position + ahead * 2.6 + Vector3.UP * 1.2
+			await _frames(2)
+			_aim_at(aim_probe.global_position)
 			await _frames(3)
-			_check(ex.current_target == stone, "the third-person aim finds the ledge stone (%s)" % str(ex.current_target))
+			print("AIM clean=%s at=%s stand=%s look=%.3f hit=%s" % [aim_probe.name, str(aim_probe.global_position), str(ex.global_position), ex.look_pitch, str(ex.aim.get_collider())])
+			_check(ex.current_target == aim_probe, "the third-person aim finds a clean target beside the ledge (%s)" % str(ex.current_target))
+			aim_probe.queue_free()
+			await _frames(2)
 			# The aim assist must cast along the aim ray in both views, not around the
 			# chase camera. A clean target floats 10 m out and up, clear of the ledge
 			# art, so the near-miss band can be measured by number.

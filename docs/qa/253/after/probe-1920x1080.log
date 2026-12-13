@@ -1,0 +1,81 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+P253 BOOT third=true look=0.0000 ray_len=16.00 ray_mask=3
+P253 PITCH third=true set=-1.320 look=-1.3200 aim=-1.3200 view=-1.1221 cam_dy=4.051 cam_ground=5.522 cam_dist=4.486 tip_y=-14.756 tip_ground=-14.029
+P253 SHOT pitch-third-m1_32 look_after=-1.3200 view_after=-1.2553 active=true
+P253 PITCH third=true set=-0.900 look=-0.9000 aim=-0.9000 view=-1.2553 cam_dy=4.252 cam_ground=5.723 cam_dist=4.468 tip_y=-11.790 tip_ground=-11.062
+P253 PITCH third=true set=-0.450 look=-0.4500 aim=-0.4500 view=-0.9204 cam_dy=3.434 cam_ground=4.905 cam_dist=4.292 tip_y=-6.216 tip_ground=-5.489
+P253 PITCH third=true set=0.000 look=0.0000 aim=-0.0000 view=-0.4659 cam_dy=1.934 cam_ground=3.405 cam_dist=4.217 tip_y=0.743 tip_ground=1.471
+P253 SHOT pitch-third-0_0 look_after=0.0000 view_after=-0.4044 active=true
+P253 PITCH third=true set=0.450 look=0.4500 aim=0.4500 view=-0.0208 cam_dy=0.141 cam_ground=1.612 cam_dist=4.355 tip_y=7.703 tip_ground=8.430
+P253 PITCH third=true set=0.900 look=0.9000 aim=0.9000 view=0.3685 cam_dy=-1.152 cam_ground=0.319 cam_dist=3.320 tip_y=13.276 tip_ground=14.004
+P253 PITCH third=true set=1.200 look=1.2000 aim=1.2000 view=0.7321 cam_dy=-1.258 cam_ground=0.213 cam_dist=3.103 tip_y=15.656 tip_ground=16.384
+P253 PITCH third=true set=1.320 look=1.3200 aim=1.3200 view=0.8631 cam_dy=-1.267 cam_ground=0.204 cam_dist=3.051 tip_y=16.243 tip_ground=16.970
+P253 SHOT pitch-third-1_32 look_after=1.3200 view_after=0.8658 active=true
+P253 PITCH third=false set=-1.320 look=-1.3200 aim=-1.3200 view=-1.3200 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=-14.756 tip_ground=-14.029
+PERF warm audio=4
+PERF warm unhidden=129 of 832 radius=8
+PERF warm unhide=30
+P253 SHOT pitch-first-m1_32 look_after=-1.3200 view_after=-1.3200 active=true
+PERF warm turn=956
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=33
+P253 PITCH third=false set=-0.900 look=-0.9000 aim=-0.9000 view=-0.9000 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=-11.790 tip_ground=-11.062
+P253 PITCH third=false set=-0.450 look=-0.4500 aim=-0.4500 view=-0.4500 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=-6.216 tip_ground=-5.489
+P253 PITCH third=false set=0.000 look=0.0000 aim=-0.0000 view=-0.0000 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=0.743 tip_ground=1.471
+PERF warm labels=864
+PERF warm sprites=20
+PERF warm sprites=24
+PERF warm hud=53
+PERF warm previews=58
+PERF warmup total=2041
+PERF control total=6557 veil=2041 started=22153
+P253 SHOT pitch-first-0_0 look_after=0.0000 view_after=-0.0000 active=true
+P253 PITCH third=false set=0.450 look=0.4500 aim=0.4500 view=0.4500 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=7.703 tip_ground=8.430
+P253 PITCH third=false set=0.900 look=0.9000 aim=0.9000 view=0.9000 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=13.276 tip_ground=14.004
+P253 PITCH third=false set=1.200 look=1.2000 aim=1.2000 view=1.2000 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=15.656 tip_ground=16.384
+P253 PITCH third=false set=1.320 look=1.3200 aim=1.3200 view=1.3200 cam_dy=-0.030 cam_ground=1.441 cam_dist=0.030 tip_y=16.243 tip_ground=16.970
+P253 SHOT pitch-first-1_32 look_after=1.3200 view_after=1.3200 active=true
+P253 SCAN zap_targets=85 ray_len=16.0
+P253 REACH SUMMARY targets=85 reachable_only_at_new_limit=1
+P253 SECRET id=meadow-nest at=(11.20, -0.05, 13.90) proximity_only=true
+P253 SECRET id=meadow-root at=(-2.80, 0.39, -6.20) proximity_only=true
+P253 SECRET id=meadow-chime at=(-43.50, -0.28, 18.60) proximity_only=true
+P253 SECRET id=meadow-kettle at=(-6.00, -0.59, 18.00) proximity_only=true
+P253 SECRET id=meadow-teacup at=(-3.00, -0.56, 18.60) proximity_only=true
+P253 SECRET id=meadow-crate-bell at=(11.00, -0.07, 20.90) proximity_only=true
+P253 SUNBEAM rescue_ready=false
+TOUCH seq=1 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup30 at=(-8.53,-0.91,14.16) t=5.70 player=(-7.80,-1.01,17.20)
+P253 SUNBEAM id=meadow-sunbeam-mossy found_before=false stand=(-7.80, -1.03, 17.20) want=-0.201 look=-0.201 target=(-7.80, 0.04, 15.20) dist=2.04 ray_hit=GroundCollision found_after=false
+TOUCH seq=2 zone=meadow kind=pad node=/root/SunbeamMeadow/@Node3D@1341/FunPass/PopPad2 at=(4.60,-0.93,13.84) t=6.03 player=(5.60,-0.95,14.20)
+P253 SUNBEAM id=meadow-sunbeam-trail found_before=false stand=(5.60, -0.97, 14.20) want=0.970 look=0.970 target=(5.60, 1.96, 13.20) dist=1.77 ray_hit=none found_after=false
+PERF opening_found total=0.4 tree=0.1 nav=0.0 line=0.0 status=0.3
+P253 SUNBEAM id=meadow-sunbeam-root found_before=false stand=(0.00, -0.49, 9.00) want=1.249 look=1.249 target=(0.00, 15.97, 4.00) dist=15.80 ray_hit=none found_after=true
+P253 STACK start codex=false gate=false active=true
+P253 STACK o1 codex=true gate=true active=false codex_z=11 gate_z=12 top=@PanelContainer@2183
+P253 STACK o1_b codex=true gate=false active=false start_card=false focus=@Button@2172
+P253 STACK o1_esc codex=false gate=false active=true
+P253 STACK o2 codex=false gate=true active=true top=@PanelContainer@2183
+P253 STACK dump is_codex=true is_gate=false visible=true z=11
+P253 STACK dump is_codex=false is_gate=true visible=true z=12
+P253 STACK pre codex=true gate=true active=false
+P253 STACK o3_esc codex=true gate=false active=false
+P253 STACK o3_b codex=false gate=false active=true start_card=false
+P253 STACK end codex=false gate=false active=true
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_253_probe: 1 check(s), 0 failure(s), 30 s

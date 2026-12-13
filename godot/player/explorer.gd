@@ -34,6 +34,19 @@ signal glide_hint
 ## pixels reads it through `look_gain_per_pixel()` rather than restating it, so
 ## a probe measures what ships (piece 247).
 const LOOK_STEP := 0.0027
+## The look input's own limit, and now the aim ray's too. Before piece 253 the
+## input ran to 1.32 while the aim ray and the chase offset stopped at 0.9, so
+## the top 0.42 rad of the child's look pointed the ray at nothing and the view
+## rose no further than 0.50.
+const LOOK_PITCH_LIMIT := 1.32
+## The chase camera's orbit stops here. Past it the offset would swing the
+## camera in front of her, and the ground cast already holds it at head height.
+## The view itself follows `look_pitch` above this (see _update_chase_camera).
+const CHASE_ORBIT_LIMIT := 0.9
+## What the aim ray and the aim assist both reach. The tallest interaction is
+## the golden bud, 16.2 m up: the old 12 m ray stopped 3 m short of it at every
+## stance, whatever the pitch (piece 253).
+const AIM_REACH := 16.0
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -776,7 +789,7 @@ func _physics_process(delta: float) -> void:
 		# Aim where the child faces and looks, not along the camera's look-at
 		# pitch: the camera looks down at the head, so its own ray would point at
 		# the ground. The ray starts in front of the head, clear of the body.
-		var aim_dir := Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -0.9, 0.9)) * Vector3(0, 0, -1)
+		var aim_dir := Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
 		aim.global_position = global_position + Vector3(0, 1.45, 0) + aim_dir * 0.45
 		aim.global_basis = Basis.looking_at(aim_dir, Vector3.UP)
 	aim.force_raycast_update()
@@ -971,7 +984,7 @@ func look_gain_per_pixel() -> float:
 
 func _look(amount: Vector2) -> void:
 	rotate_y(-amount.x * sensitivity)
-	look_pitch = clampf(look_pitch - amount.y * sensitivity, -1.32, 1.32)
+	look_pitch = clampf(look_pitch - amount.y * sensitivity, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)
 	if not third_person:
 		camera.rotation.x = look_pitch
 	# The body turns immediately; the eye overshoots a few degrees and settles.
@@ -1136,7 +1149,7 @@ func _assist_target() -> ZapTarget:
 	# sees in both views, so the offsets below give each view the same help.
 	var start := aim.global_position
 	var axes := aim.global_basis
-	var endpoint := start - axes.z * 15.0
+	var endpoint := start - axes.z * AIM_REACH
 	var space := get_world_3d().direct_space_state
 	for amount in [0.0, 0.42, 0.86, 1.22]:
 		for offset in [Vector3.ZERO, axes.x, -axes.x, axes.y, -axes.y,
@@ -1193,7 +1206,7 @@ func _update_chase_camera(delta: float) -> void:
 	# third person and not only under a first-person eye.
 	var head := global_position + Vector3(0, 1.45 + landing_dip + pad_bob, 0)
 	var offset := Vector3(CAM_SIDE, CAM_HEIGHT, CAM_DISTANCE)
-	offset = Basis(Vector3.RIGHT, clampf(look_pitch, -0.9, 0.9)) * offset
+	offset = Basis(Vector3.RIGHT, clampf(look_pitch, -CHASE_ORBIT_LIMIT, CHASE_ORBIT_LIMIT)) * offset
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
 	var safe := 1.0
 	if is_inside_tree() and get_world_3d() != null:
@@ -1227,6 +1240,15 @@ func _update_chase_camera(delta: float) -> void:
 	# this frame; the body hides below and the child never sees a broken view.
 	if pos.distance_to(head + Vector3(0, 0.05, 0)) > 0.2:
 		camera.look_at(head + Vector3(0, 0.05, 0), Vector3.UP)
+		# Past the orbit limit the ground cast holds the camera at head height
+		# and looking at the head stops the view rising: measured at input 1.32
+		# the view pitch was 0.4977 while the aim ray pointed at 1.32. Tilt the
+		# view by the look beyond the orbit, so the aim point sits 0.42 rad above
+		# the centre, the same offset the old 0.9 limit already had, and stays in
+		# the frame (piece 253).
+		var over := maxf(look_pitch - CHASE_ORBIT_LIMIT, 0.0)
+		if over > 0.0001:
+			camera.rotate_object_local(Vector3.RIGHT, over)
 	camera_distance = pos.distance_to(head)
 	camera_blocked = safe < 0.999
 	if is_instance_valid(body):

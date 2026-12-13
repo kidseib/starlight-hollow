@@ -63,6 +63,12 @@ var codex_title: Label
 var codex_prev: Button
 var codex_next: Button
 var codex_was_active := false
+## The cards that are up, in the order they opened. The last entry is the one on
+## top: it draws above the others and it is the one B or Escape closes. Before
+## piece 253 the close order was a fixed list with the Codex first, so with the
+## gate over the Codex the press closed the covered card and left the one the
+## child was looking at, and the Codex then handed play back under it.
+var open_modals: Array[PanelContainer] = []
 var save: AdventureSave
 var voice_player: AudioStreamPlayer
 var settings := ConfigFile.new()
@@ -307,7 +313,11 @@ func _input(event: InputEvent) -> void:
 		return
 	# B is the pad's cancel. It closes the panel it is on, so a child never has
 	# to find a Back button to get out of settings.
+	# Escape is bound to `pause`, not to `ui_cancel`, on this build: while a card
+	# is up it must close the top card like B does, or it leaves the card the
+	# child is looking at. With no card up it stays the pause key (piece 253).
 	var cancel: bool = event.is_action_pressed("ui_cancel") \
+		or (event.is_action_pressed("pause") and modal_open()) \
 		or (event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B)
 	if cancel and _close_top_modal():
 		get_viewport().set_input_as_handled()
@@ -339,17 +349,34 @@ func _close_top_modal() -> bool:
 		else:
 			_close_keys()
 		return true
-	# The Codex is a play overlay, not a card screen: closing it hands control
-	# back to the explorer, not to the pause card, so it closes through its own
-	# path. B reaches it here like every other panel (piece 247).
-	if codex_open():
-		_close_codex()
-		return true
+	# Whatever opened last is what the child is looking at, so that is what
+	# closes. The Codex is a play overlay: it closes through its own path, which
+	# hands control back only when no card is left under it (piece 253).
+	for i in range(open_modals.size() - 1, -1, -1):
+		var top: PanelContainer = open_modals[i]
+		if is_instance_valid(top) and top.visible:
+			_dismiss_panel(top)
+			return true
+		open_modals.remove_at(i)
+	# A card opened before the stack kept it still closes the way it always did.
 	for panel in [comfort, options, gate, import_window]:
 		if is_instance_valid(panel) and panel.visible:
 			_close_modal(panel)
 			return true
 	return false
+
+
+## Close one card through the path it owns, so a card on top of another never
+## takes the layer under it with it.
+func _dismiss_panel(panel: PanelContainer) -> void:
+	if panel == codex:
+		_close_codex()
+	elif is_instance_valid(celebration_book) and panel == celebration_book:
+		close_celebration_book()
+	else:
+		_close_modal(panel)
+	if not open_modals.is_empty() and is_instance_valid(open_modals.back()):
+		_focus_first(open_modals.back())
 
 
 func _press_focused() -> bool:
@@ -412,6 +439,7 @@ func show_menu(is_pause: bool) -> void:
 	for panel in [import_window, options, comfort, gate, codex, celebration_book, key_window]:
 		if is_instance_valid(panel):
 			panel.hide()
+	open_modals.clear()
 	# A capture that outlives its screen would swallow the next key press.
 	_cancel_key_capture()
 	import_button.hide()
@@ -441,6 +469,7 @@ func hide_menu() -> void:
 	for panel in [import_window, options, comfort, gate, codex, celebration_book, key_window]:
 		if is_instance_valid(panel):
 			panel.hide()
+	open_modals.clear()
 	_cancel_key_capture()
 
 
@@ -1187,7 +1216,12 @@ func _render_how_to() -> void:
 func _close_codex() -> void:
 	if is_instance_valid(codex):
 		codex.hide()
-	if codex_was_active and is_instance_valid(explorer):
+		codex.z_index = 10
+	open_modals.erase(codex)
+	# Control returns only when nothing else is still up. A gate under the Codex
+	# keeps the child in the grown-up corner; before piece 253 the Codex handed
+	# play back with that card still on screen.
+	if codex_was_active and open_modals.is_empty() and is_instance_valid(explorer):
 		explorer.set_active(true)
 
 
@@ -1228,8 +1262,11 @@ func show_celebration_book() -> void:
 func close_celebration_book() -> void:
 	if celebration_book_open():
 		celebration_book.hide()
+		celebration_book.z_index = 10
+		open_modals.erase(celebration_book)
 		intro_shade.hide()
-		explorer.set_active(true)
+		if open_modals.is_empty():
+			explorer.set_active(true)
 
 
 func _modal() -> PanelContainer:
@@ -1247,11 +1284,23 @@ func _open_modal(panel: PanelContainer) -> void:
 	panel.reset_size()
 	_center_modal(panel)
 	_center_modal.call_deferred(panel)
+	# Draw order follows open order, so the card the child sees on top is the
+	# one the cancel press closes.
+	open_modals.erase(panel)
+	open_modals.append(panel)
+	panel.z_index = 10 + open_modals.size()
 
 
 func _close_modal(panel: PanelContainer) -> void:
 	panel.hide()
-	start_card.show()
+	panel.z_index = 10
+	open_modals.erase(panel)
+	# The card under it keeps its own screen: showing the pause card here would
+	# put a menu behind a card that is still up.
+	if open_modals.is_empty():
+		start_card.show()
+	elif is_instance_valid(open_modals.back()):
+		_focus_first(open_modals.back())
 
 
 func _button(root: Control, text: String, action: Callable) -> Button:

@@ -216,15 +216,23 @@ func _press_gate_key(text: String) -> bool:
 		return false
 	var target := -1
 	var current := -1
-	var owner := root.gui_get_focus_owner()
-	var i := 0
-	for child in keypad.get_children():
-		var button := child as Button
-		if button == owner:
-			current = i
-		if button != null and button.text == text:
-			target = i
-		i += 1
+	# The card's focus lands a frame or two after it shows, and slower under
+	# suite load: wait for it, bounded, rather than sampling one frame. A keypad
+	# that never takes the focus still fails (piece 253).
+	for wait in 8:
+		current = -1
+		var owner := root.gui_get_focus_owner()
+		var i := 0
+		for child in keypad.get_children():
+			var button := child as Button
+			if button == owner:
+				current = i
+			if button != null and button.text == text:
+				target = i
+			i += 1
+		if current >= 0:
+			break
+		await _frames(1)
 	if target < 0 or current < 0:
 		return false
 	var cols: int = keypad.columns
