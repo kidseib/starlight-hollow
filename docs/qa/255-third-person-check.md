@@ -43,7 +43,7 @@ Logs: `docs/qa/255/probe-1-scan.log`, `probe-2-after-pitch-fix.log`,
 
 ## 1. The aim check aims at its own marker again — FIXED
 
-**What was wrong.** `git diff 570ee50 37629c0` (253) replaced
+**What was wrong.** `git diff 570ee50 37629ca` (253) replaced
 `_aim_at(stone.global_position)` with a spawned `ZapTarget` box 2.6 m ahead and
 1.2 m up, and asserted that the aim found it. 254's suite log shows the line the
 entry printed:
