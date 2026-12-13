@@ -1,0 +1,100 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (injected motion did not move the view); using 0.0027
+LOOK_GAIN per_px=0.002700 sensitivity=1.20
+PERF warm audio=12
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=38
+PERF warm turn=1723
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=216
+PERF warm sprites=20
+PERF warm sprites=1022
+PERF warm hud=184
+PERF warm previews=45
+PERF warmup total=3247
+PERF control total=7039 veil=3247 started=26800
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=177.3
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+CACHE221 miss zone=cove mem_mb=200.6
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@2986 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@2995 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3003 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@3014 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+PASS: The still of 244-cove-edge looks at the lip
+PASS: The Cove sea glass stands in the Cove
+S244_SEAGLASS at=(14.0, 1.0, 6.0) gap=1.66 prompt='✦  Hold to look' zone_prompt='✦  Hold to look' card=false
+PASS: The sea glass still asks for a hold ('✦  Hold to look')
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=210.8
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=255.8
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The still of 244-falls-edge looks at the lip
+PASS: The wind ledge and its perch are built
+S244_LEDGE top=5.37 perch_top=6.67 span=15.77 near=10.47 far=17.97 release=13.85 glided=true land_y=5.39 end=(25.51,5.392,38.05) from_centre=2.38 on_ledge=true
+PASS: The sail still lands on the wind ledge (y=5.39, top=5.37)
+S244_LEDGE_SHELL gap=1.21
+S244_LEDGE_PROMPT prompt='✦  Hold to look' card=false
+PASS: The wind shell still asks for a hold ('✦  Hold to look')
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=230.9
+QA qa_244_look: 8 check(s), 0 failure(s), 50 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

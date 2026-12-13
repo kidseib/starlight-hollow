@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+S244_SAVE base=C:/Users/error/AppData/Local/Temp/save244/base
+S244_LOAD revision=4 zone=meadow stars=0 solved=0 discoveries=0 quests=0 items=0 gates=0 story=3 pages=0 story_pages=0 collected=0 lanterns=0 return_lights=0 arbor=0 wishes=0 legacy=0 upgrades=0 shards=0 placed=0 grotto=false ended=false difficulty=auto learning={ "letters": { "attempts": 0, "misses": 0, "firstTry": 0 }, "words": { "attempts": 0, "misses": 0, "firstTry": 0 }, "numbers": { "attempts": 0, "misses": 0, "firstTry": 0 }, "patterns": { "attempts": 0, "misses": 0, "firstTry": 0 }, "memory": { "attempts": 0, "misses": 0, "firstTry": 0 }, "time": { "attempts": 0, "misses": 0, "firstTry": 0 } }
+S244_KEYS zone=meadow gates=[] solved=[] discoveries=[] quests=[] story=["opening-lantern-ask", "story-open-told", "story-falls-arrive"]
+S244_RELOAD revision=5 zone=meadow stars=0 solved=0 discoveries=0 quests=0 items=0 gates=0 story=3 pages=0 story_pages=0 collected=0 lanterns=0 return_lights=0 arbor=0 wishes=0 legacy=0 upgrades=0 shards=0 placed=0 grotto=false ended=false difficulty=auto learning={ "letters": { "attempts": 0, "misses": 0, "firstTry": 0 }, "words": { "attempts": 0, "misses": 0, "firstTry": 0 }, "numbers": { "attempts": 0, "misses": 0, "firstTry": 0 }, "patterns": { "attempts": 0, "misses": 0, "firstTry": 0 }, "memory": { "attempts": 0, "misses": 0, "firstTry": 0 }, "time": { "attempts": 0, "misses": 0, "firstTry": 0 } }
+S244_SAVE_SAME true

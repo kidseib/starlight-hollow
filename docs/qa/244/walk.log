@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=152.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=3713
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.004512 sensitivity=1.20
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=162.5
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=215.5
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+ROUTE_RUN reset
+PASS: The audit reaches the Falls
+ROUTE_RUN reset
+PASS: The Falls builds its sluice
+S244_GATE size=(2.05,3.48,0.18) centre=(6.80,2.149,15.19) top=3.889 layer=1 open=false entry=(6.8, 0.0, 15.6) exit=(6.8, 0.0, 9.8)
+S244_RAY approach=(6.80,16.90) layer1: y=0.213 body=Walkable_col path=/root/SunbeamMeadow/@Node3D@2052/falls/Node86/Walkable/Walkable_col
+S244_RAY approach=(6.80,16.90) layer4: y=0.213 body=Walkable_col path=/root/SunbeamMeadow/@Node3D@2052/falls/Node86/Walkable/Walkable_col
+S244_RAY entry=(6.80,15.60) layer4: y=0.210 body=Walkable_col path=/root/SunbeamMeadow/@Node3D@2052/falls/Node86/Walkable/Walkable_col
+S244_START pos=(6.80,0.238,18.50) ground=0.217
+ROUTE_RUN reset
+S244_WALK tag=shut frames=300 end=(6.80,0.504,15.61) along=-0.42 feet=[0.234,0.511] max_rise=0.048 snaps=0
+PASS: The shut gate stops the walk before its plane (shut, along=-0.42)
+PASS: The open gate lets the same walk through (along=-0.42)
+PASS: The walk does not climb a step (shut, max_rise=0.048)
+S244_FLIGHT tag=jump sail=false apex=2.779 near_plane_apex=2.779 top=3.889 clearance=-1.110 end=(6.80,0.504,15.61)
+PASS: jump stays under the gate's top (2.779 vs 3.889)
+S244_FLIGHT tag=glide sail=true apex=1.985 near_plane_apex=1.985 top=3.889 clearance=-1.904 end=(6.80,0.503,15.61)
+PASS: glide stays under the gate's top (1.985 vs 3.889)
+S244_OPEN open=true layer=0
+S244_WALK tag=open frames=300 end=(7.18,0.256,-12.88) along=28.07 feet=[0.212,0.527] max_rise=0.048 snaps=0
+PASS: The shut gate stops the walk before its plane (open, along=28.07)
+PASS: The open gate lets the same walk through (along=28.07)
+PASS: The walk does not climb a step (open, max_rise=0.048)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=215.5
+QA qa_244_walk: 11 check(s), 0 failure(s), 7 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
