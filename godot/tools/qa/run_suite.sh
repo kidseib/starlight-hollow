@@ -39,6 +39,7 @@ TESTS=(
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
   "zone_lift||tests/zone_lift_smoke.gd"
+  "close_clean||tools/qa/qa_234_close_clean.gd"
   "character_beats||tests/character_beats_smoke.gd"
   "lesson_conversion||tests/lesson_conversion_smoke.gd"
   "hollow_chapter||tests/hollow_chapter_smoke.gd"
@@ -126,9 +127,14 @@ for entry in "${TESTS[@]}"; do
   pass_lines=$((pass_lines + $(grep -c '^PASS' "$out" || true)))
   fail_lines=$((fail_lines + $(grep -c '^FAIL' "$out" || true)))
   failures="$(grep -oE '[0-9]+ failure\(s\)' "$out" | tail -1 | grep -oE '^[0-9]+' || true)"
-  if [ "$code" -ne 0 ] || { [ -n "$failures" ] && [ "$failures" -ne 0 ]; }; then
+  # Entries that must leave no engine ERROR line behind. 234: the editor build
+  # could leak a cached zone at exit and still return 0, so the exit code alone
+  # cannot see it; the leak and the buried sound are both ERROR lines.
+  error_lines=0
+  case "$name" in close_clean) error_lines=$(grep -c '^ERROR' "$out" || true);; esac
+  if [ "$code" -ne 0 ] || { [ -n "$failures" ] && [ "$failures" -ne 0 ]; } || [ "$error_lines" -ne 0 ]; then
     fail=$((fail + 1))
-    summary+=("FAIL $name (exit=$code failures=${failures:-?}) -> $out")
+    summary+=("FAIL $name (exit=$code failures=${failures:-?} error-lines=$error_lines) -> $out")
   else
     summary+=("ok   $name${failures:+ ($failures failures)}")
   fi

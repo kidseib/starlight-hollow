@@ -468,6 +468,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
+	# 234: the window is closing, so the cached zones go now, while the audio and
+	# rendering servers are still up and can take them back.
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_drop_island_cache()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and explorer.active:
 		# An automated run must not stop when the console or the capture tool takes
 		# focus: a paused game looks exactly like a route that cannot be walked, and
@@ -1909,6 +1913,10 @@ func _take_cached_island(id: String) -> IslandRuntime:
 
 func _retire_island(node: IslandRuntime) -> void:
 	remove_child(node)
+	# 234: a buried zone is silent. Its sound would belong to a place the child has
+	# left, and a player left running out of the tree is what 233 logged as
+	# "Playback can only happen when a node is inside the scene tree".
+	node.stop_audio()
 	var safe := ZONE_CACHE_SAFE.has(node.id)
 	if not safe:
 		print("CACHE221 free zone=%s why=unproved" % node.id)
@@ -1934,6 +1942,30 @@ func _refresh_cached_island() -> void:
 	if is_instance_valid(island.oddities):
 		island.oddities.refresh_visit()
 	print("CACHE221 hit zone=%s cached=%d mem_mb=%.1f" % [island.id, island_cache.size(), _mem_mb()])
+
+
+## Piece 234: a cached zone lives outside the tree, so nothing else frees it when
+## the game closes. 233 shipped with those zones still alive: the editor logged 11
+## `RID allocations … were leaked at exit` lines, and the exported build's window
+## run printed 14,116 buffer and 29 texture leaks and then died mid-word while the
+## GL storage was torn down (rc 127; the entry probe gave 139). They are freed
+## here, made quiet first, while the servers can still take them back.
+func _drop_island_cache() -> void:
+	if island_cache.is_empty():
+		return
+	var dropped := island_cache.size()
+	for entry: Dictionary in island_cache:
+		var node: IslandRuntime = entry.get("node")
+		if not is_instance_valid(node):
+			continue
+		node.stop_audio()
+		node.free()
+	island_cache.clear()
+	print("CACHE234 drop cached=%d mem_mb=%.1f" % [dropped, _mem_mb()])
+
+
+func _exit_tree() -> void:
+	_drop_island_cache()
 
 
 func _hub_objects() -> Array:

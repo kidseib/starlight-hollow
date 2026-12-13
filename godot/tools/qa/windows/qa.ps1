@@ -136,9 +136,17 @@ try {
         $failLines += @(Select-String -Path $log -Pattern '^FAIL' -List:$false).Count
         $match = Select-String -Path $log -Pattern "(\d+) failure\(s\)" | Select-Object -Last 1
         $failures = if ($match) { [int]$match.Matches[0].Groups[1].Value } else { $null }
-        if ($code -ne 0 -or ($null -ne $failures -and $failures -ne 0)) {
+        # Entries that must leave no engine ERROR line behind. 234: the editor
+        # build could leak a cached zone at exit and still return 0, so the exit
+        # code alone cannot see it; the leak and the buried sound are both
+        # ERROR lines.
+        $errorLines = 0
+        if ($entry.Name -eq 'close_clean') {
+            $errorLines = @(Select-String -Path $log -Pattern '^ERROR').Count
+        }
+        if ($code -ne 0 -or ($null -ne $failures -and $failures -ne 0) -or $errorLines -ne 0) {
             $fail++
-            $summary += "FAIL $($entry.Name) (exit=$code failures=$failures) -> $log"
+            $summary += "FAIL $($entry.Name) (exit=$code failures=$failures error-lines=$errorLines) -> $log"
         }
         else {
             $summary += "ok   $($entry.Name)$(if ($null -ne $failures) { " ($failures failures)" })"

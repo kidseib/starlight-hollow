@@ -3486,6 +3486,16 @@ func _add_fun_pass() -> void:
 	add_child(fun_pass)
 
 
+## Piece 234: silence a zone that is about to be cached or freed. A buried sound
+## belongs to a place the child has left, and a player still running out of the
+## tree is what 233 logged as an engine error on every landing.
+func stop_audio() -> void:
+	for node in find_children("*", "AudioStreamPlayer", true, false):
+		(node as AudioStreamPlayer).stop()
+	for node in find_children("*", "AudioStreamPlayer3D", true, false):
+		(node as AudioStreamPlayer3D).stop()
+
+
 func _tick_sparkles(player: Vector3, delta: float) -> void:
 	for index: int in active_sparkles.keys():
 		var point: Vector3 = active_sparkles[index]

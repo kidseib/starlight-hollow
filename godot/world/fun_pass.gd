@@ -67,10 +67,36 @@ func _ready() -> void:
 	_build_puffs()
 	_build_clatter()
 	_build_bonk_buddy()
-	if is_instance_valid(player):
+
+
+## Piece 234: a zone that is cached is out of the tree, and this layer goes quiet
+## with it. 233 found the explorer's landing still reaching the fun layer of the
+## zone the child had left: `_burst` read the global transform of nodes that were
+## no longer in the world, and `_play` asked for audio on them, so a landing in the
+## Falls spoke — and errored — for the Meadow. The connections follow the node in
+## and out of the tree instead of being made once in `_ready`.
+func _enter_tree() -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("explorer") as Explorer
+	if not is_instance_valid(player):
+		return
+	if not player.landed.is_connected(_on_landed):
 		player.landed.connect(_on_landed)
+	if not player.wall_touched.is_connected(_on_wall):
 		player.wall_touched.connect(_on_wall)
+	if not player.zap_fired.is_connected(_on_zap):
 		player.zap_fired.connect(_on_zap)
+
+
+func _exit_tree() -> void:
+	if not is_instance_valid(player):
+		return
+	if player.landed.is_connected(_on_landed):
+		player.landed.disconnect(_on_landed)
+	if player.wall_touched.is_connected(_on_wall):
+		player.wall_touched.disconnect(_on_wall)
+	if player.zap_fired.is_connected(_on_zap):
+		player.zap_fired.disconnect(_on_zap)
 
 
 func _process(delta: float) -> void:
