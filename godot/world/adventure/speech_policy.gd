@@ -51,8 +51,20 @@ static func of(line: Array) -> int:
 
 ## Builders. The slot value is exactly the one the data always carried; only the
 ## site now says what it is.
+##
+## `waiting()` copies slots 0 and 1 and drops anything after them, because the
+## literal it replaced was `[line[0], line[1], true]`: appending would turn a
+## three-slot line into a four-slot one, which the old code never did. Every
+## caller passes two slots today, so this changes nothing a player hears; it
+## makes the returned array the array the old code returned for every shape.
 static func waiting(line: Array) -> Array:
-	return line + [true]
+	var out: Array = []
+	if line.size() > 0:
+		out.append(line[0])
+	if line.size() > 1:
+		out.append(line[1])
+	out.append(true)
+	return out
 
 
 static func forced(line: Array) -> Array:

@@ -485,7 +485,14 @@ func _draw() -> void:
 		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
 	elif complete and not adventure_hidden:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
-	if not prompt_text.is_empty() and caption_time <= 0.0:
+	# The prompt belongs to the thing in front of the child, so it follows the
+	# caption card, not the caption timer. Piece 231 found the bug this fixes: a
+	# timer that was running with no card on the screen (captions switched off in
+	# the comfort settings, or a line caught before its card) held every prompt in
+	# the game down for the whole timer, with nothing on screen to say why. A card
+	# that is really up still holds the badge: the badge is wider than the card and
+	# sits inside its band, so it would poke out at the sides.
+	if not prompt_text.is_empty() and not caption_card.visible:
 		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, PROMPT_TEXT)
 	if explorer.touch_mode:
 		var spots := explorer.controls()

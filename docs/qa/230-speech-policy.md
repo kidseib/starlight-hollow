@@ -125,7 +125,7 @@ calls with the same bad value give `logged=1`.
 | file:line | why |
 | --- | --- |
 | `godot/world/adventure/speech_policy.gd:43` | the boundary itself; it is the one function allowed to read slot three |
-| `godot/tools/qa/qa_230_speech_policy.gd:90` | the probe's copy of the old rule, which is what the comparison runs against |
+| `godot/tools/qa/qa_230_speech_policy.gd:107` | the probe's copy of the old rule, which is what the comparison runs against |
 
 No other `.gd` file in `res://world`, `res://tools`, `res://tests` or `res://ui`
 reads slot three by index: the probe scans all **306** files, strips comments and

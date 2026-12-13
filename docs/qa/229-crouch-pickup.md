@@ -51,9 +51,11 @@ the moment the lantern is lit is exactly when "hold" has just been learned.
 
 ## The stills
 
-`docs/qa/229-crouch-pickup/` — 1184×648, the child's own third-person chase
-camera, 1920×1080 requested (the window the probe got was 1184×648; the frame
-size is printed in the log rather than assumed).
+`docs/qa/229-crouch-pickup/` — **1920×1050**, the child's own third-person chase
+camera. The HUD is laid out at 1184×648 and the saved frame is the larger
+window, upscaled; both numbers are printed in the log rather than assumed.
+(`229-thing-2m-prompt.png` was retaken by piece 232, because the first version
+showed no prompt; the still at that stand now has it up.)
 
 | file | what it is |
 | --- | --- |
