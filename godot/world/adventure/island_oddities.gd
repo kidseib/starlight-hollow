@@ -411,7 +411,7 @@ func _tick_duet(delta: float) -> void:
 		duet_at -= delta
 		if duet_at <= 0.0:
 			var line: Array = duet_queue.pop_front()
-			narrated.emit([String(line[0]), String(line[1]), true])
+			narrated.emit(SpeechPolicy.waiting([String(line[0]), String(line[1])]))
 			duet_at = _line_length(String(line[0])) + 0.35
 			# The save only records an argument the child actually heard out. A
 			# travel in the middle clears the narrator's queue, so writing the

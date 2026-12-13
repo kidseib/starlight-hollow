@@ -587,7 +587,7 @@ func _light_lantern() -> void:
 	# Words skyline. The next want arrives behind the payoff line, queued so the
 	# child hears the chapter close before the next chapter opens.
 	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
-	game._record(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them.", true])
+	game._record(SpeechPolicy.waiting(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them."]))
 	game._protect_handoff(12.0)
 	var perf_line := Time.get_ticks_usec()
 	# Honey does not only say the next want; she turns toward the way out and

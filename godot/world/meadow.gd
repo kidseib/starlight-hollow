@@ -1148,16 +1148,15 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 func _record(line: Array) -> void:
 	if line.size() < 2:
 		return
-	# Lines that belong to a conversation carry a third element and wait their
-	# turn instead of ending the sentence already in progress. Everything else
-	# still interrupts, because a deliberate zap should answer immediately.
-	# Three policies, written in the line itself: no third element means speak now
-	# and cut whatever is on the channel; `true` means wait for the current line
-	# (a conversation); "must" means this line is the reward of the touch that
-	# caused it and takes the channel now, even over a story line.
-	var marker = line[2] if line.size() > 2 else null
-	var must: bool = marker is String and String(marker) == "must"
-	if marker is bool and bool(marker) and voice.playing:
+	# A line's third slot asks the channel for one of three things, and each one
+	# has a name in SpeechPolicy: CUT (no third element) speaks now and ends what
+	# is playing, because a deliberate zap should answer at once; WAIT (`true`)
+	# waits its turn, for a conversation; FORCE ("must") takes the channel now,
+	# because the line is the reward of the touch that asked for it. Piece 230
+	# replaced the bare index that read this slot. The slot in the data is
+	# unchanged, so every line written before it still reads the same.
+	var policy: int = SpeechPolicy.of(line)
+	if policy == SpeechPolicy.Mode.WAIT and voice.playing:
 		line_queue.append([str(line[0]), str(line[1])])
 		return
 	NarrationLog.add("queued", str(line[0]), island.id if is_instance_valid(island) else "boot", "signal", str(line[1]).left(56))
@@ -1165,7 +1164,7 @@ func _record(line: Array) -> void:
 	# this to tell a cut final line from one the child actually heard.
 	if is_instance_valid(island):
 		island.note_line(str(line[0]))
-	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]), must)
+	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]), policy == SpeechPolicy.Mode.FORCE)
 
 
 func _cancel_narration(reason: String) -> void:
@@ -2502,9 +2501,9 @@ func _discover(id: String) -> void:
 		island.honey.cheer(1.3)
 	for spec: Dictionary in island.definition.secrets:
 		if spec.id == id:
-			# "must": a find is the whole reward of the object the child touched, so
-			# its line takes the channel instead of waiting in a queue.
-			_record(spec.found + ["must"])
+			# A find is the whole reward of the object the child touched, so its line
+			# takes the channel instead of waiting in a queue.
+			_record(SpeechPolicy.forced(spec.found))
 			break
 	_mystery_clue()
 	_refresh_status()

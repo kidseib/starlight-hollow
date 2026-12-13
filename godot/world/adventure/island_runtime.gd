@@ -720,7 +720,7 @@ func _add_beachcomber() -> void:
 	add_child(beachcomber)
 	# His reviews are ambient commentary, not answers to a zap, so they queue
 	# behind whatever the narrator is saying instead of ending its sentence.
-	beachcomber.spoke.connect(func(line: Array) -> void: narrated.emit([line[0], line[1], true]))
+	beachcomber.spoke.connect(func(line: Array) -> void: narrated.emit(SpeechPolicy.waiting([line[0], line[1]])))
 	if is_instance_valid(oddities):
 		oddities.tide_arrived.connect(func(kind: int, where: Vector3) -> void:
 			if is_instance_valid(beachcomber):

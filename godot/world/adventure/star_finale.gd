@@ -257,7 +257,7 @@ func _speak_after() -> void:
 		honey.perform(String(entry[1]), 3.6)
 	# Third element: this waits for the narrator's ending and invitation instead
 	# of cutting them off.
-	narrated.emit([lines.clip_id(String(entry[0])), String(entry[0]), true])
+	narrated.emit(SpeechPolicy.waiting([lines.clip_id(String(entry[0])), String(entry[0])]))
 
 
 func _clip_length(id: String) -> float:
