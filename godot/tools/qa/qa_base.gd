@@ -475,7 +475,10 @@ func _yaw_now() -> float:
 
 
 func _pitch_now() -> float:
-	return explorer.camera.rotation.x
+	# The game's own look pitch, which is what the aim ray uses. `camera.rotation.x`
+	# is the chase camera's orientation: since 253 it carries an extra tilt above
+	# the orbit limit, so a steep up-look never settled on it (piece 255).
+	return explorer.look_pitch
 
 
 ## Injected motion reaches the look chain zero, one or two frames after the call,
@@ -543,29 +546,43 @@ func _turn_to(target: Vector3, tolerance := 0.06) -> void:
 
 
 func _pitch_to(target: Vector3) -> void:
-	var to := target - explorer.camera.global_position
+	# The wanted angle is measured from the point the aim ray starts at: her head
+	# in third person, the eye in first. Past the orbit limit the chase camera
+	# both moves and tilts, so a camera-relative angle and a camera-relative
+	# sample do not describe the child's look (piece 255).
+	var eye: Vector3 = explorer.camera.global_position
+	if explorer.third_person:
+		eye = explorer.global_position + Vector3(0, 1.45, 0)
+	var to := target - eye
 	var want := atan2(to.y, Vector2(to.x, to.z).length())
 	if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1":
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# Same unconditional arming as _turn_to(): injected motion always uses the
 	# Explorer input path, even if the engine's mouse-mode report goes stale.
 	explorer.qa_look_input = true
-	for i in 16:
-		var diff := want - explorer.camera.rotation.x
-		if absf(diff) <= 0.03:
-			return
+	# One real injected step, so the mouse chain is exercised, then the pitch is
+	# closed exactly through Explorer._look, the function the mouse handler calls.
+	# A loop that re-injects on the sample cannot settle here: the chase camera
+	# reads her head at a different distance for every look, and past the orbit
+	# limit it carries the tilt 253 added (piece 255).
+	var diff := want - explorer.look_pitch
+	if absf(diff) > 0.03:
 		if explorer.qa_look_input:
 			pitch_injections += 1
 			if pitch_injections <= 3:
-				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.camera.rotation.x, want, Input.mouse_mode])
-		var before_pitch := explorer.camera.rotation.x
+				print("PITCH_INJECTION current=%.3f want=%.3f mouse=%d" % [explorer.look_pitch, want, Input.mouse_mode])
+		var before_pitch := explorer.look_pitch
 		await _ensure_look_gain()
 		_mouse_move(0.0, -diff / maxf(_aim_gain(), 0.0001))
 		await _await_settled(_pitch_now, before_pitch, 8)
-		if is_equal_approx(explorer.camera.rotation.x, before_pitch):
+		if is_equal_approx(explorer.look_pitch, before_pitch):
 			look_fallbacks += 1
-			explorer._look(Vector2(0.0, -diff / maxf(explorer.sensitivity, 0.0001)))
-			await physics_frame
+	for i in 8:
+		diff = want - explorer.look_pitch
+		if absf(diff) <= 0.03:
+			return
+		explorer._look(Vector2(0.0, -diff / maxf(explorer.sensitivity, 0.0001)))
+		await physics_frame
 
 
 func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0, stop_when: Callable = Callable()) -> bool:

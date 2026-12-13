@@ -1,0 +1,24 @@
+QA qa_bounce_pad: 46 check(s), 0 failure(s), 17 s
+QA qa_bridge_cross: 8 check(s), 0 failure(s), 13 s
+QA qa_234_close_clean: 15 check(s), 0 failure(s), 10 s
+QA qa_crown_density: 8 check(s), 0 failure(s), 4 s
+QA finale: 63 check(s), 0 failure(s)
+QA qa_238_secrets: 83 check(s), 0 failure(s), 133 s
+QA qa_237_glide: 53 check(s), 0 failure(s), 21 s
+QA qa_ground_sites: 50 check(s), 0 failure(s), 8 s
+QA qa_199_keys: 23 check(s), 0 failure(s), 4 s
+QA qa_192_lantern: 12 check(s), 0 failure(s), 7 s
+QA qa_ledge_beat: 16 check(s), 0 failure(s), 14 s
+QA qa_meadow_route: 39 check(s), 0 failure(s), 47 s
+QA mystery_trail: 25 check(s), 0 failure(s)
+QA qa_north_walk: 16 check(s), 0 failure(s), 12 s
+QA qa_pad_arc: 30 check(s), 0 failure(s), 6 s
+QA qa_169_pad_bed: 6 check(s), 0 failure(s), 50 s
+QA qa_path_lanterns: 7 check(s), 0 failure(s), 12 s
+QA qa_rim_wall: 22 check(s), 0 failure(s), 52 s
+QA qa_197_settings: 21 check(s), 0 failure(s), 9 s
+QA qa_third_person: 52 check(s), 0 failure(s), 24 s
+QA qa_touch_arc: 16 check(s), 0 failure(s), 3 s
+QA qa_village_stalls: 18 check(s), 0 failure(s), 22 s
+QA qa_voice_channel: 8 check(s), 0 failure(s), 18 s
+QA qa_wind_lift: 25 check(s), 0 failure(s), 13 s

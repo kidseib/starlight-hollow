@@ -120,6 +120,14 @@ func _scenario() -> void:
 			break
 	await _seconds(0.5)
 
+	# The steep looks. Piece 253 moved this aim check onto a marker the test made
+	# for itself, 2.6 m ahead and 1.2 m up (a look of -0.093), so the entry kept
+	# a real hit but stopped covering a steep look or any target in the world —
+	# and a look limit that stops the child reaching something is exactly what
+	# 253 changed (audit 254, item 5). Both checks below use an authored target
+	# and the look input; nothing here is spawned.
+	await _steep_up_look()
+
 	# Grab and pull up at the Falls ledge.
 	game._travel("falls")
 	await _seconds(3.0)
@@ -206,6 +214,7 @@ func _scenario() -> void:
 		_check(ex.global_position.y > shelf.top - 0.2,
 			"the child ends on top (%.2f vs %.2f)" % [ex.global_position.y, shelf.top])
 		_check(ledge_hits == 0, "the camera stayed out of geometry at the ledge (%d hits)" % ledge_hits)
+		await _steep_down_look()
 		# The third-person aim: the ray starts clear of the body and finds the
 		# stone the child is standing next to.
 		var stone: ZapTarget = null
@@ -216,24 +225,6 @@ func _scenario() -> void:
 				break
 		_check(stone != null, "the ledge carries a zap target within reach")
 		if stone != null:
-			# The near stone sits under the lip: its 3.4 m collider tops out
-			# 0.01 m below the ledge top, so the old 0.9 down-clamp grazed that
-			# top corner and a truthful look reaches the ledge body first. This
-			# check is about the third-person aim, so it aims at a clean target
-			# in front of her; the ledge occlusion is measured in the note
-			# (piece 253).
-			var aim_probe := ZapTarget.new(Vector3(0.6, 0.6, 0.6))
-			aim_probe.name = "AimProbe"
-			game.add_child(aim_probe)
-			var ahead: Vector3 = Basis(Vector3.UP, ex.rotation.y) * Vector3(0, 0, -1)
-			aim_probe.global_position = ex.global_position + ahead * 2.6 + Vector3.UP * 1.2
-			await _frames(2)
-			_aim_at(aim_probe.global_position)
-			await _frames(3)
-			print("AIM clean=%s at=%s stand=%s look=%.3f hit=%s" % [aim_probe.name, str(aim_probe.global_position), str(ex.global_position), ex.look_pitch, str(ex.aim.get_collider())])
-			_check(ex.current_target == aim_probe, "the third-person aim finds a clean target beside the ledge (%s)" % str(ex.current_target))
-			aim_probe.queue_free()
-			await _frames(2)
 			# The aim assist must cast along the aim ray in both views, not around the
 			# chase camera. A clean target floats 10 m out and up, clear of the ledge
 			# art, so the near-miss band can be measured by number.
@@ -373,6 +364,127 @@ func _assist_band(target: ZapTarget, side: Vector3) -> float:
 		d += 0.02
 	explorer.aim_assist = true
 	return edge
+
+
+## The up half of the steep look: the golden bud, reached by the look input. The
+## pre-253 limit stopped the aim at 0.9 rad and the ray at 12 m, so this check
+## fails on a look that stops short of what the world holds. The down half, from
+## the Falls ledge, is _steep_down_look below.
+func _steep_up_look() -> void:
+	var ex := explorer
+	# Up: the golden bud, the tallest authored interaction in the meadow. From
+	# this stand it is 15.3 m from her head and 1.25 rad up.
+	var bud: Node3D = game.opening.beams.get("meadow-sunbeam-root") as Node3D
+	var bud_target := _target_of(bud)
+	_check(bud_target != null, "the golden bud is a zap target in the world")
+	if bud_target == null:
+		return
+	await _stand_at(0.0, 9.0)
+	var up_stand: Vector3 = ex.global_position
+	var reached_up: bool = await _look_to(bud_target.global_position)
+	await _frames(2)
+	print("STEEP up look=%.4f hit=%s target=%s stand=%s at=%s" % [
+		ex.look_pitch, str(ex.aim.get_collider()), bud_target.name, str(up_stand),
+		str(bud_target.global_position),
+	])
+	_check(reached_up, "the look reaches the golden bud (%.3f rad up)" % ex.look_pitch)
+	_check(ex.look_pitch > 0.95, "the up-look is steep enough to need the raised limit (%.3f rad)" % ex.look_pitch)
+	_check(ex.current_target == bud_target, "the steep up-look finds the golden bud first (%s)" % str(ex.current_target))
+
+
+## The down half of the same look, from the lip of the ledge she has just
+## climbed: the Falls hour stand sits below it, 1.2 rad down, and is the first
+## thing the ray meets.
+func _steep_down_look() -> void:
+	var ex := explorer
+	var hour = game.island.hour
+	var target: ZapTarget = hour.target if is_instance_valid(hour) else null
+	_check(target != null, "the Falls hour stand is a zap target in the world")
+	if target == null:
+		return
+	# The ledge top is a 3.4 m shelf; the far lip looks past its own body to the
+	# hour stand. This is the same stand 253 found, reached from the lip instead
+	# of from the middle.
+	await _stand_at(5.0, 24.4)
+	var down_stand: Vector3 = ex.global_position
+	var reached: bool = await _look_to(target.global_position)
+	await _frames(2)
+	print("STEEP down look=%.4f hit=%s target=%s stand=%s at=%s" % [
+		ex.look_pitch, str(ex.aim.get_collider()), target.name, str(down_stand),
+		str(target.global_position),
+	])
+	_check(reached, "the look reaches the Falls hour stand (%.3f rad down)" % ex.look_pitch)
+	_check(ex.look_pitch < -0.95, "the down-look is steep enough to need the raised limit (%.3f rad)" % ex.look_pitch)
+	_check(ex.current_target == target, "the steep down-look finds the hour stand first (%s)" % str(ex.current_target))
+
+
+## Aim at a point with the look input: one injected mouse step on the measured
+## gain, then the heading and pitch closed through Explorer._look, the function
+## the mouse handler itself calls (pieces 204, 250). True when both settled.
+func _look_to(point: Vector3, tolerance := 0.01) -> bool:
+	var ex := explorer
+	var head: Vector3 = ex.global_position + Vector3(0, 1.45, 0)
+	var off := point - head
+	var yaw: float = atan2(-off.x, -off.z)
+	var want: float = atan2(off.y, Vector2(off.x, off.z).length())
+	ex.qa_look_input = true
+	var fault: float = wrapf(yaw - ex.rotation.y, -PI, PI)
+	if absf(fault) > 0.02:
+		await _ensure_look_gain()
+		_mouse_move(-fault / maxf(_aim_gain(), 0.0001), 0.0)
+		await _frames(3)
+	for i in 6:
+		var left: float = wrapf(yaw - ex.rotation.y, -PI, PI)
+		if absf(left) <= 0.02:
+			break
+		ex._look(Vector2(-left / maxf(ex.sensitivity, 0.0001), 0.0))
+		await physics_frame
+	await _ensure_look_gain()
+	_mouse_move(0.0, -(want - ex.look_pitch) / maxf(_aim_gain(), 0.0001))
+	await _frames(3)
+	for i in 6:
+		var diff: float = want - ex.look_pitch
+		if absf(diff) <= tolerance:
+			break
+		ex._look(Vector2(0.0, -diff / maxf(ex.sensitivity, 0.0001)))
+		await physics_frame
+	return absf(want - ex.look_pitch) <= tolerance \
+		and absf(wrapf(yaw - ex.rotation.y, -PI, PI)) <= 0.05
+
+
+## Stand her on the real surface at this x/z, the way a walk would: a downward
+## query on the world's own collision, then settle on the floor. No geometry is
+## spawned and nothing but her position is written.
+func _stand_at(x: float, z: float) -> void:
+	var space: PhysicsDirectSpaceState3D = explorer.get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.new()
+	query.from = Vector3(x, 90.0, z)
+	query.to = Vector3(x, -90.0, z)
+	query.collision_mask = 1
+	var hit: Dictionary = space.intersect_ray(query)
+	var y: float = float(hit.position.y) + 0.06 if not hit.is_empty() else 0.0
+	explorer.global_position = Vector3(x, y, z)
+	explorer.velocity = Vector3.ZERO
+	for i in 90:
+		await physics_frame
+		if explorer.is_on_floor():
+			break
+	await _frames(6)
+
+
+func _target_of(node: Node3D) -> ZapTarget:
+	if not is_instance_valid(node):
+		return null
+	# A sunbeam keeps its zap collider on its own meta: the target is a sibling of
+	# the beam node, not a child (world/adventure/opening_quest.gd).
+	var meta: Variant = node.get_meta("target", null)
+	if meta is ZapTarget:
+		return meta as ZapTarget
+	if node is ZapTarget:
+		return node as ZapTarget
+	for child: Node in node.find_children("*", "ZapTarget", true, false):
+		return child as ZapTarget
+	return null
 
 
 func _body_screen() -> Vector2:

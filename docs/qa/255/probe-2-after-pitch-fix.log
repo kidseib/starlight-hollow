@@ -1,0 +1,99 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm audio=0
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=30
+PERF warm turn=1196
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=30
+PERF warm labels=365
+PERF warm sprites=20
+PERF warm sprites=875
+PERF warm hud=142
+PERF warm previews=44
+PERF warmup total=2683
+PERF control total=2778 veil=2683 started=23550
+P255 SPAWN at=(0.0, -0.749613, 30.0) yaw=0.510
+P255 meadow targets=60 live=60
+P255 meadow steep_up=24 steep_down=4
+P255 meadow UP#0 pitch=1.2519 stand=(-1.913417, -0.626422, -0.619398) dist=15.50 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#1 pitch=1.2503 stand=(-0.0, -0.543048, -1.0) dist=15.42 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#2 pitch=1.2499 stand=(-1.913417, -0.522144, 8.619398) dist=15.40 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#3 pitch=1.2484 stand=(1.913417, -0.449023, -0.619398) dist=15.33 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#4 pitch=1.2483 stand=(0.0, -0.443599, 9.0) dist=15.33 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#5 pitch=1.2477 stand=(1.913417, -0.413325, 8.619398) dist=15.30 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#6 pitch=1.2474 stand=(3.535534, -0.399417, 7.535534) dist=15.28 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow UP#7 pitch=1.2470 stand=(4.619398, -0.380588, 5.913417) dist=15.27 target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842
+P255 meadow DOWN#0 pitch=-1.1210 stand=(-0.632198, 9.945191, 4.936781) dist=11.05 target=@StaticBody3D@1586 at=(2.903336, 1.039357, 8.472315) node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup2
+P255 meadow DOWN#1 pitch=-1.0596 stand=(7.073968, 0.927981, 17.41926) dist=2.62 target=@StaticBody3D@1386 at=(8.134628, -0.295909, 18.47992) node=/root/SunbeamMeadow/@Node3D@1341/meadow-color/LooseStone0
+P255 meadow DOWN#2 pitch=-1.0187 stand=(1.418345, 9.945191, 4.06892) dist=12.90 target=@StaticBody3D@1610 at=(6.368092, 0.030192, 9.018667) node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup8
+P255 meadow DOWN#3 pitch=-0.9724 stand=(8.677791, 2.247025, 9.975376) dist=3.99 target=@StaticBody3D@1610 at=(6.368092, 0.030192, 9.018667) node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup8
+PITCH_INJECTION current=0.000 want=1.252 mouse=2
+LOOK_GAIN per_px=0.029418 source=measured window_scale=1.6216 sensitivity=1.20
+P255 PITCH_TO want_camera=0.9763 camera_x=0.6560 look_pitch=1.2525 aim_hit=@StaticBody3D@1881:<StaticBody3D#291906788870> ok=true
+P255 INJECT want=1.2525 look_pitch=1.2525 camera_x=0.2896 aim_hit=@StaticBody3D@1881:<StaticBody3D#291906788870> ok=true
+P255 meadow TRYDOWN#0 stand=(-0.632198, 9.915421, 4.936781) target_at=(2.903336, 1.048616, 8.472315) want=-1.1208 look=-1.1208 hit=@StaticBody3D@283:<StaticBody3D#215151022199> ok=false
+P255 meadow TRYDOWN#1 stand=(7.073968, 0.898211, 17.41926) target_at=(8.134628, -0.232631, 18.47992) want=-1.0442 look=-1.0442 hit=@StaticBody3D@1386:<StaticBody3D#265314900189> ok=true
+P255 meadow TRYDOWN#2 stand=(1.418345, 9.915421, 4.06892) target_at=(6.368092, 0.228914, 9.018667) want=-1.0104 look=-1.0104 hit=@StaticBody3D@1610:<StaticBody3D#281588800471> ok=true
+P255 meadow TRYDOWN#3 stand=(8.677791, 2.217255, 9.975376) target_at=(6.368092, 0.239231, 9.018667) want=-0.9405 look=-0.9405 hit=@StaticBody3D@1610:<StaticBody3D#281588800471> ok=true
+P255 meadow WALL open dist=13.41 target=@StaticBody3D@1392 direct=true
+P255 meadow WALL assist dist=13.41 blocked_direct=true picked_through=false aim_hit=@StaticBody3D@2156:<StaticBody3D#692798365558>
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=177.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=222.3
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+P255 FALLS at=(0.056891, 0.381581, 32.0)
+P255 falls SURFACE (4.2, 0.0, 24.0) at_y=3.19 body=LedgeBody:<StaticBody3D#835622813413>
+P255 falls SPOT (4.2, 3.21075, 24.0) target=Hourglass at=(5.8, 1.4821, 23.5) want=-1.0855 look=-1.0855 hit=LedgeBody:<StaticBody3D#835622813413> ok=false
+P255 falls SURFACE (4.2, 0.0, 24.6) at_y=3.19 body=LedgeBody:<StaticBody3D#835622813413>
+P255 falls SPOT (4.2, 3.21075, 24.6) target=Hourglass at=(5.8, 1.4821, 23.5) want=-1.0224 look=-1.0224 hit=LedgeBody:<StaticBody3D#835622813413> ok=false
+P255 falls SURFACE (4.7, 0.0, 24.2) at_y=3.19 body=LedgeBody:<StaticBody3D#835622813413>
+P255 falls SPOT (4.7, 3.21075, 24.2) target=Hourglass at=(5.8, 1.4821, 23.5) want=-1.1815 look=-1.1815 hit=LedgeBody:<StaticBody3D#835622813413> ok=false
+P255 falls SURFACE (4.7, 0.0, 24.6) at_y=3.19 body=LedgeBody:<StaticBody3D#835622813413>
+P255 falls SPOT (4.7, 3.21075, 24.6) target=Hourglass at=(5.8, 1.4821, 23.5) want=-1.1157 look=-1.1157 hit=LedgeBody:<StaticBody3D#835622813413> ok=false
+P255 falls SURFACE (5.0, 0.0, 24.4) at_y=3.19 body=LedgeBody:<StaticBody3D#835622813413>
+P255 falls SPOT (5.0, 3.21075, 24.4) target=Hourglass at=(5.8, 1.4821, 23.5) want=-1.2087 look=-1.2087 hit=@StaticBody3D@3676:<StaticBody3D#852668465261> ok=true
+P255 falls SURFACE (4.4, 0.0, 25.0) at_y=0.31 body=Walkable_col:<StaticBody3D#698670391531>
+P255 falls SPOT (4.400019, 0.341136, 25.25595) target=Hourglass want=-0.1368 too flat
+P255 falls SURFACE (6.6, 0.0, 15.1) at_y=3.89 body=SluiceGateBlocker:<StaticBody3D#873136669926>
+P255 falls SPOT (6.6, 3.909121, 15.1) target=Hourglass want=-0.4307 too flat
+P255 falls SURFACE (6.2, 0.0, 14.6) at_y=0.48 body=CrossingDeck:<StaticBody3D#872398472380>
+P255 falls SPOT (6.2, 0.497695, 14.6) target=Hourglass want=-0.0522 too flat
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=1 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=226.8
+QA qa_255_probe: 1 check(s), 0 failure(s), 34 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

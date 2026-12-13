@@ -1,0 +1,189 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm audio=1
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=30
+PERF warm turn=1460
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=44
+PERF warm labels=206
+PERF warm sprites=20
+PERF warm sprites=887
+PERF warm hud=134
+PERF warm previews=37
+PERF warmup total=2801
+PERF control total=2882 veil=2801 started=23593
+P255 SPAWN at=(0.0, -0.749613, 30.0) yaw=0.510
+P255 meadow targets=85 live=60
+P255 meadow steep_up=29 steep_down=4
+P255 meadow UP pitch=1.2551 stand=(-5.0, -0.790851, 4.0) target=@StaticBody3D@1881 at=(0.0, 15.9692, 4.0) node=/root/SunbeamMeadow/@Node3D@1842 dist=15.66
+P255 meadow DOWN pitch=-1.1215 stand=(-0.632198, 9.945191, 4.936781) target=@StaticBody3D@1586 at=(2.903336, 1.02533, 8.472315) node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup2 dist=11.06
+P255 meadow ASSIST dist=11.58 pitch=-0.073 blocker=@StaticBody3D@1549:<StaticBody3D#277914590031> target=@StaticBody3D@1841 picked=false
+TOUCH seq=1 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup5 at=(0.23,0.02,17.84) t=2.99 player=(4.20,-1.03,18.00)
+P255 meadow ASSIST dist=11.57 pitch=-0.061 blocker=@StaticBody3D@1598:<StaticBody3D#281135815615> target=@StaticBody3D@838 picked=false
+P255 meadow ASSIST dist=11.72 pitch=0.167 blocker=StallCollider:<StaticBody3D#225552896585> target=HoneyNestTarget picked=true
+P255 meadow ASSIST dist=11.73 pitch=0.171 blocker=@StaticBody3D@164:<StaticBody3D#195018362239> target=@StaticBody3D@1348 picked=false
+TOUCH seq=2 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup12 at=(16.71,0.63,21.18) t=3.12 player=(19.22,-1.06,23.07)
+P255 meadow ASSIST dist=11.57 pitch=-0.058 blocker=@StaticBody3D@1626:<StaticBody3D#282192780279> target=@StaticBody3D@1386 picked=false
+P255 meadow ASSIST dist=11.57 pitch=-0.051 blocker=Explorer:<CharacterBody3D#140643404248> target=@StaticBody3D@1392 picked=true
+P255 meadow ASSIST dist=11.58 pitch=-0.068 blocker=@StaticBody3D@164:<StaticBody3D#195018362239> target=@StaticBody3D@1398 picked=true
+P255 meadow ASSIST dist=11.55 pitch=-0.011 blocker=@StaticBody3D@595:<StaticBody3D#230703502184> target=@StaticBody3D@1498 picked=false
+TOUCH seq=3 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup11 at=(0.77,-0.05,19.84) t=3.25 player=(-5.29,-0.92,16.91)
+P255 meadow ASSIST dist=11.56 pitch=-0.034 blocker=@StaticBody3D@1622:<StaticBody3D#282041785327> target=@StaticBody3D@1531 picked=false
+P255 meadow ASSIST dist=11.56 pitch=-0.047 blocker=StallCollider:<StaticBody3D#225552896585> target=@StaticBody3D@1535 picked=false
+TOUCH seq=4 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup7 at=(15.57,0.53,2.58) t=3.25 player=(22.80,-0.95,2.20)
+P255 meadow ASSIST dist=11.55 pitch=-0.023 blocker=@StaticBody3D@1606:<StaticBody3D#281437805519> target=@StaticBody3D@1545 picked=false
+TOUCH seq=5 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup4 at=(-5.24,0.07,22.23) t=3.25 player=(-5.23,0.38,31.52)
+P255 meadow ASSIST dist=11.68 pitch=-0.145 blocker=@StaticBody3D@1594:<StaticBody3D#280984820663> target=@StaticBody3D@1578 picked=false
+TOUCH seq=6 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup29 at=(2.35,-0.08,13.84) t=3.37 player=(11.32,-0.96,13.97)
+P255 meadow ASSIST dist=11.56 pitch=-0.046 blocker=@StaticBody3D@1694:<StaticBody3D#284759694463> target=@StaticBody3D@1582 picked=false
+P255 meadow ASSIST dist=11.56 pitch=0.037 blocker=StallCollider:<StaticBody3D#225552896585> target=@StaticBody3D@1586 picked=false
+TOUCH seq=7 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup3 at=(-2.71,0.12,10.47) t=3.37 player=(9.29,-0.91,10.47)
+P255 meadow ASSIST dist=11.56 pitch=-0.037 blocker=@StaticBody3D@167:<StaticBody3D#195353906569> target=@StaticBody3D@1590 picked=true
+P255 meadow ASSIST dist=11.58 pitch=0.076 blocker=@StaticBody3D@838:<StaticBody3D#243923948816> target=@StaticBody3D@1594 picked=false
+P255 meadow ASSIST dist=11.55 pitch=0.018 blocker=TrunkBody:<StaticBody3D#292963753538> target=@StaticBody3D@1598 picked=false
+TOUCH seq=8 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup13 at=(3.29,-0.00,12.03) t=3.50 player=(-1.88,-0.83,14.49)
+P255 meadow ASSIST dist=11.57 pitch=-0.061 blocker=@StaticBody3D@1630:<StaticBody3D#282343775231> target=@StaticBody3D@1602 picked=false
+P255 meadow ASSIST dist=11.58 pitch=0.068 blocker=@StaticBody3D@170:<StaticBody3D#195706228116> target=@StaticBody3D@1606 picked=false
+TOUCH seq=9 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup6 at=(9.21,-0.11,9.90) t=3.60 player=(17.45,-0.87,13.61)
+P255 meadow ASSIST dist=11.56 pitch=-0.041 blocker=@StaticBody3D@1602:<StaticBody3D#281286810567> target=@StaticBody3D@1610 picked=false
+TOUCH seq=10 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup0 at=(-5.24,-0.08,19.54) t=3.65 player=(-4.78,-0.80,26.82)
+P255 meadow ASSIST dist=11.57 pitch=-0.054 blocker=@StaticBody3D@1578:<StaticBody3D#280364063638> target=@StaticBody3D@1614 picked=false
+P255 meadow ASSIST dist=11.57 pitch=-0.059 blocker=@StaticBody3D@155:<StaticBody3D#193978174815> target=@StaticBody3D@1618 picked=false
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000220 ambient=0.540
+P255 meadow ASSIST dist=11.55 pitch=0.027 blocker=@StaticBody3D@1531:<StaticBody3D#271170148817> target=@StaticBody3D@1622 picked=false
+P255 meadow ASSIST dist=11.61 pitch=0.100 blocker=@StaticBody3D@164:<StaticBody3D#195018362239> target=@StaticBody3D@1626 picked=false
+TOUCH seq=11 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup2 at=(2.90,1.10,8.47) t=3.78 player=(7.88,-1.00,23.12)
+P255 meadow ASSIST dist=11.56 pitch=0.035 blocker=StallCollider:<StaticBody3D#226324648567> target=@StaticBody3D@1630 picked=false
+TOUCH seq=12 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup14 at=(-5.45,0.05,4.65) t=3.83 player=(-16.54,-2.49,9.24)
+P255 meadow ASSIST dist=11.60 pitch=0.088 blocker=@StaticBody3D@1551:<StaticBody3D#277964921682> target=@StaticBody3D@1634 picked=true
+P255 meadow ASSIST dist=11.56 pitch=0.047 blocker=<Freed Object> target=@StaticBody3D@1638 picked=false
+TOUCH seq=13 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup15 at=(-14.98,-0.19,-3.38) t=3.89 player=(-14.85,-1.16,-2.27)
+P255 meadow ASSIST dist=11.57 pitch=-0.056 blocker=@StaticBody3D@1638:<StaticBody3D#282645765135> target=@StaticBody3D@1642 picked=false
+TOUCH seq=14 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup17 at=(-27.43,2.93,-18.84) t=3.92 player=(-32.02,-0.95,-7.75)
+P255 meadow ASSIST dist=11.79 pitch=0.198 blocker=@StaticBody3D@598:<StaticBody3D#230971937646> target=@StaticBody3D@1646 picked=true
+P255 meadow ASSIST dist=11.66 pitch=-0.135 blocker=@StaticBody3D@263:<StaticBody3D#204296162910> target=@StaticBody3D@1654 picked=false
+TOUCH seq=15 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup21 at=(8.76,-0.09,-34.05) t=3.99 player=(19.84,-1.05,-29.46)
+P255 meadow ASSIST dist=11.56 pitch=-0.043 blocker=@StaticBody3D@245:<StaticBody3D#202685550138> target=@StaticBody3D@1662 picked=true
+P255 meadow ASSIST dist=11.55 pitch=-0.009 blocker=@StaticBody3D@245:<StaticBody3D#202685550138> target=@StaticBody3D@1666 picked=false
+TOUCH seq=16 zone=meadow kind=bonk node=/root/SunbeamMeadow/@Node3D@1341/FunPass/BonkBuddy at=(29.77,-0.28,-17.63) t=4.07 player=(39.42,1.62,-18.33)
+P255 meadow ASSIST dist=11.92 pitch=-0.245 blocker=@StaticBody3D@1794:<StaticBody3D#288601677136> target=@StaticBody3D@1670 picked=false
+TOUCH seq=17 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup24 at=(33.11,1.26,-7.60) t=4.07 player=(37.70,0.88,3.49)
+P255 meadow ASSIST dist=11.60 pitch=-0.091 blocker=@StaticBody3D@188:<StaticBody3D#197585276360> target=@StaticBody3D@1674 picked=true
+TOUCH seq=18 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup25 at=(35.91,1.54,3.47) t=4.10 player=(47.91,1.73,3.47)
+P255 meadow ASSIST dist=11.67 pitch=-0.138 blocker=Explorer:<CharacterBody3D#140643404248> target=@StaticBody3D@1678 picked=true
+TOUCH seq=19 zone=meadow kind=puff node=/root/SunbeamMeadow/@Node3D@1341/FunPass/SqueakPuff1 at=(37.30,1.04,14.16) t=4.10 player=(27.35,-0.76,14.16)
+P255 meadow ASSIST dist=11.65 pitch=0.130 blocker=@StaticBody3D@1770:<StaticBody3D#287762816288> target=@StaticBody3D@1682 picked=false
+P255 meadow ASSIST dist=11.55 pitch=0.028 blocker=@StaticBody3D@176:<StaticBody3D#196310207908> target=@StaticBody3D@1686 picked=false
+P255 meadow ASSIST dist=11.56 pitch=-0.046 blocker=StallCollider:<StaticBody3D#226324648567> target=@StaticBody3D@1690 picked=false
+P255 meadow ASSIST dist=11.55 pitch=0.025 blocker=StallCollider:<StaticBody3D#226324648567> target=@StaticBody3D@1694 picked=false
+TOUCH seq=20 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup1 at=(-0.68,0.06,13.97) t=4.29 player=(3.47,-0.90,14.16)
+P255 meadow ASSIST dist=11.62 pitch=-0.107 blocker=@StaticBody3D@1582:<StaticBody3D#280531835807> target=@StaticBody3D@1698 picked=false
+TOUCH seq=21 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup32 at=(-32.95,0.46,14.16) t=4.32 player=(-36.23,-0.65,13.84)
+P255 meadow ASSIST dist=14.61 pitch=-0.090 blocker=@StaticBody3D@1706:<StaticBody3D#285212679319> target=@StaticBody3D@1702 picked=false
+TOUCH seq=22 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup33 at=(-36.47,0.17,10.74) t=4.36 player=(-24.46,-1.00,22.65)
+P255 meadow ASSIST dist=11.55 pitch=0.007 blocker=@StaticBody3D@1710:<StaticBody3D#285363674271> target=@StaticBody3D@1706 picked=false
+TOUCH seq=23 zone=meadow kind=pot node=/root/SunbeamMeadow/@Node3D@1341/FunPass/BreakPot2 at=(-34.52,-0.93,11.94) t=4.40 player=(-25.38,-1.11,15.33)
+P255 meadow ASSIST dist=11.55 pitch=-0.010 blocker=GroundCollision:<StaticBody3D#186025774232> target=@StaticBody3D@1710 picked=false
+TOUCH seq=24 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup34 at=(-25.89,-0.57,3.71) t=4.43 player=(-14.88,-2.53,8.37)
+P255 meadow ASSIST dist=11.56 pitch=0.040 blocker=PondRim16:<StaticBody3D#222583329189> target=@StaticBody3D@1714 picked=true
+TOUCH seq=25 zone=meadow kind=puff node=/root/SunbeamMeadow/@Node3D@1341/FunPass/SqueakPuff0 at=(-16.33,-1.18,-3.38) t=4.46 player=(-6.23,-0.99,0.64)
+P255 meadow ASSIST dist=11.57 pitch=-0.058 blocker=@StaticBody3D@1764:<StaticBody3D#287544712468> target=@StaticBody3D@1718 picked=false
+TOUCH seq=26 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup22 at=(18.70,0.46,-25.87) t=4.50 player=(24.07,-0.90,-25.67)
+P255 meadow ASSIST dist=11.60 pitch=-0.094 blocker=@StaticBody3D@1666:<StaticBody3D#283702729799> target=@StaticBody3D@1730 picked=false
+STORY_NIGHT zone=meadow hour=mist lit=0 fog=0.000750 ambient=0.580
+P255 meadow ASSIST dist=11.61 pitch=-0.099 blocker=@StaticBody3D@1531:<StaticBody3D#271170148817> target=@StaticBody3D@1747 picked=false
+P255 meadow ASSIST dist=11.59 pitch=-0.078 blocker=@StaticBody3D@245:<StaticBody3D#202685550138> target=@StaticBody3D@1752 picked=false
+P255 meadow ASSIST dist=11.57 pitch=-0.055 blocker=GroundCollision:<StaticBody3D#186025774232> target=@StaticBody3D@1757 picked=false
+TOUCH seq=27 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup35 at=(-17.31,-0.21,-3.95) t=4.63 player=(-28.33,-1.24,-3.38)
+P255 meadow ASSIST dist=11.59 pitch=-0.084 blocker=@StaticBody3D@1718:<StaticBody3D#285665664175> target=@StaticBody3D@1764 picked=false
+TOUCH seq=28 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup26 at=(39.35,2.15,14.16) t=4.66 player=(49.30,1.63,14.16)
+P255 meadow ASSIST dist=11.66 pitch=-0.138 blocker=@StaticBody3D@1682:<StaticBody3D#284306709607> target=@StaticBody3D@1770 picked=false
+TOUCH seq=29 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup23 at=(27.42,0.27,-18.33) t=4.70 player=(40.87,1.56,-13.04)
+P255 meadow ASSIST dist=11.83 pitch=-0.215 blocker=@StaticBody3D@1670:<StaticBody3D#283853724751> target=@StaticBody3D@1794 picked=false
+PERF opening_found total=0.3 tree=0.1 nav=0.0 line=0.0 status=0.2
+SCRIPT ERROR: Invalid access to property or key 'name' on a base object of type 'previously freed'.
+   at: _assist_scan (res://tools/qa/qa_255_probe.gd:178)
+   GDScript backtrace (most recent call first):
+       [0] _assist_scan (res://tools/qa/qa_255_probe.gd:178)
+       [1] _frames (res://tools/qa/qa_base.gd:178)
+PITCH_INJECTION current=-0.404 want=0.983 mouse=2
+LOOK_GAIN per_px=0.001998 source=measured window_scale=1.6216 sensitivity=1.20
+PITCH_INJECTION current=0.854 want=0.983 mouse=2
+PITCH_INJECTION current=0.871 want=0.983 mouse=2
+P255 PITCH_TO want_camera=0.9829 camera_x=0.8715 look_pitch=1.3200 aim_hit=@StaticBody3D@1881:<StaticBody3D#291906788870> target=@StaticBody3D@1881 ok=true
+P255 INJECT want=1.2556 look_pitch=1.2566 camera_x=0.6601 aim_hit=@StaticBody3D@1881:<StaticBody3D#291906788870> target=@StaticBody3D@1881 ok=true
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=177.7
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=222.4
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+P255 FALLS at=(0.056891, 0.381581, 32.0)
+P255 falls targets=97 live=28
+P255 falls steep_up=0 steep_down=8
+P255 falls UP none
+P255 falls DOWN pitch=-1.2407 stand=(14.51012, 6.670948, 22.37904) target=@StaticBody3D@2435 at=(15.46683, 0.824906, 20.06934) node=/root/SunbeamMeadow/@Node3D@2320/falls-add/LooseStone2 dist=7.26
+P255 falls ASSIST dist=11.69 pitch=0.154 blocker=@StaticBody3D@4106:<StaticBody3D#823442555983> target=@StaticBody3D@2328 picked=false
+P255 falls ASSIST dist=11.57 pitch=-0.061 blocker=@StaticBody3D@4251:<StaticBody3D#1124526474600> target=@StaticBody3D@2366 picked=true
+P255 falls ASSIST dist=11.57 pitch=-0.063 blocker=Explorer:<CharacterBody3D#140643404248> target=@StaticBody3D@2372 picked=true
+P255 falls ASSIST dist=11.57 pitch=-0.058 blocker=WickBenchTarget:<StaticBody3D#807688749258> target=@StaticBody3D@2378 picked=false
+P255 falls ASSIST dist=11.67 pitch=0.140 blocker=@StaticBody3D@3134:<StaticBody3D#750277113710> target=@StaticBody3D@2385 picked=false
+P255 falls ASSIST dist=11.58 pitch=-0.067 blocker=WindPerchBody:<StaticBody3D#790777315090> target=@StaticBody3D@2423 picked=false
+P255 falls ASSIST dist=11.58 pitch=-0.071 blocker=@StaticBody3D@2435:<StaticBody3D#724356313522> target=@StaticBody3D@2429 picked=false
+P255 falls ASSIST dist=11.59 pitch=-0.085 blocker=@StaticBody3D@3941:<StaticBody3D#812067602884> target=@StaticBody3D@2435 picked=false
+P255 falls ASSIST dist=11.68 pitch=0.148 blocker=RimWall_col:<StaticBody3D#651425751169> target=@StaticBody3D@3092 picked=false
+P255 falls ASSIST dist=11.58 pitch=0.069 blocker=RimWall_col:<StaticBody3D#651425751169> target=@StaticBody3D@3118 picked=false
+P255 falls ASSIST dist=11.58 pitch=0.070 blocker=@StaticBody3D@3134:<StaticBody3D#750277113710> target=@StaticBody3D@3126 picked=false
+P255 falls ASSIST dist=11.58 pitch=0.067 blocker=RimWall_col:<StaticBody3D#651425751169> target=@StaticBody3D@3134 picked=false
+P255 falls ASSIST dist=11.55 pitch=0.009 blocker=@StaticBody3D@4246:<StaticBody3D#1124174153053> target=@StaticBody3D@3681 picked=true
+P255 falls ASSIST dist=11.75 pitch=0.181 blocker=WheelGantryR:<StaticBody3D#804400414735> target=@StaticBody3D@3810 picked=true
+P255 falls ASSIST dist=11.55 pitch=-0.019 blocker=WindPerchBody:<StaticBody3D#790777315090> target=@StaticBody3D@3836 picked=false
+P255 falls ASSIST dist=11.56 pitch=-0.045 blocker=@StaticBody3D@4123:<StaticBody3D#824751178880> target=WickBenchTarget picked=false
+P255 falls ASSIST dist=11.57 pitch=-0.052 blocker=@StaticBody3D@4110:<StaticBody3D#823912318045> target=@StaticBody3D@3929 picked=false
+P255 falls ASSIST dist=11.56 pitch=-0.049 blocker=@StaticBody3D@4251:<StaticBody3D#1124526474600> target=@StaticBody3D@3931 picked=true
+P255 falls ASSIST dist=11.55 pitch=-0.003 blocker=RimWall_col:<StaticBody3D#651425751169> target=@StaticBody3D@3941 picked=false
+P255 falls ASSIST dist=11.59 pitch=-0.077 blocker=@StaticBody3D@2423:<StaticBody3D#724020769182> target=@StaticBody3D@3961 picked=false
+STORY_NIGHT zone=falls hour=golden lit=0 fog=0.000450 ambient=0.500
+P255 falls ASSIST dist=11.56 pitch=-0.035 blocker=@StaticBody3D@3836:<StaticBody3D#805323161665> target=@StaticBody3D@4102 picked=false
+P255 falls ASSIST dist=11.58 pitch=-0.069 blocker=@StaticBody3D@3931:<StaticBody3D#811748835715> target=@StaticBody3D@4106 picked=false
+P255 falls ASSIST dist=11.57 pitch=-0.053 blocker=WindPerchBody:<StaticBody3D#790777315090> target=@StaticBody3D@4110 picked=false
+P255 falls ASSIST dist=11.57 pitch=-0.052 blocker=FallsSteps:<StaticBody3D#789351251658> target=@StaticBody3D@4114 picked=true
+P255 falls ASSIST dist=11.55 pitch=-0.026 blocker=@StaticBody3D@3929:<StaticBody3D#808443724022> target=@StaticBody3D@4123 picked=false
+P255 falls assist_occluded_tried=25 assist_through=6
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=16 LOOK_FALLBACKS=11 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=228.2
+QA qa_255_probe: 1 check(s), 0 failure(s), 37 s
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
