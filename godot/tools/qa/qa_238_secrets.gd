@@ -567,7 +567,14 @@ func _freeze_diff(before: String, after: String, shot: String) -> int:
 	return differing
 
 
+## The badge is counted in pixels, so this probe needs a drawn frame: under the
+## headless renderer no frame is ever presented and the grab would wait forever
+## (the suite entry is marked `window` for that reason). If it is started
+## headless anyway it returns null and the pixel checks fail loudly instead of
+## hanging the suite.
 func _grab() -> Image:
+	if DisplayServer.get_name() == "headless":
+		return null
 	for i in 3:
 		await RenderingServer.frame_post_draw
 	return root.get_texture().get_image()

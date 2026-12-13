@@ -36,7 +36,7 @@ TESTS=(
   "north_walk||tools/qa/qa_north_walk.gd"
   "wind_lift||tools/qa/qa_wind_lift.gd"
   "glide||tools/qa/qa_237_glide.gd"
-  "finds||tools/qa/qa_238_secrets.gd"
+  "finds|window|tools/qa/qa_238_secrets.gd"
   "third_person||tools/qa/qa_third_person.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
