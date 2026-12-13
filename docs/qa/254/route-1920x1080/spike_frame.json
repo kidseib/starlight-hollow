@@ -1,0 +1,22 @@
+{
+  "at": 8.598,
+  "camera_rotation": [
+    0.269864916801453,
+    0.199755862355232,
+    0.0
+  ],
+  "center_hit": "",
+  "draws": 540.0,
+  "frame_ms": 144.393666666667,
+  "goal": "Tickle the vines with the Leafwhisk  •  0 / 3 sunbeams",
+  "physics_ms": 8.295,
+  "player": [
+    -7.05920314788818,
+    -0.955811083316803,
+    17.7785015106201
+  ],
+  "process_ms": 7.926,
+  "prompt": "",
+  "setup_cpu_ms": 0.477,
+  "stage": "mossy_vines"
+}

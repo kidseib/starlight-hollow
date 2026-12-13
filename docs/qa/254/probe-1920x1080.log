@@ -1,0 +1,87 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm audio=7
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=8
+PERF warm turn=1342
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels=418
+PERF warm sprites=20
+PERF warm sprites=963
+PERF warm hud=165
+PERF warm previews=36
+PERF warmup total=2944
+PERF control total=5535 veil=2944 started=22787
+P254 BOOT ray_len=16.00 aim_reach=16.00 look_limit=1.32 third=true
+P254 PITCH up_0.00 look=0.0000 aim=-0.0000 view=-0.4044 d_aim_view=0.4044 cam_y=2.493 cam_above=3.422 cam_from_head=4.448 solid=false hit=none hit_d=-1.00 in_frame=false
+P254 PITCH up_0.45 look=0.4500 aim=0.4500 view=0.0167 d_aim_view=0.4333 cam_y=0.670 cam_above=1.609 cam_from_head=4.405 solid=false hit=StaticBody3D hit_d=9.10 in_frame=false
+P254 PITCH up_0.90 look=0.9000 aim=0.9000 view=0.3888 d_aim_view=0.5112 cam_y=-0.461 cam_above=0.422 cam_from_head=3.175 solid=false hit=StaticBody3D hit_d=10.09 in_frame=false
+P254 PITCH up_1.20 look=1.2000 aim=1.2000 view=0.7372 d_aim_view=0.4628 cam_y=-0.517 cam_above=0.355 cam_from_head=2.976 solid=false hit=none hit_d=-1.00 in_frame=false
+P254 PITCH up_1.32 look=1.3200 aim=1.3200 view=0.8638 d_aim_view=0.4562 cam_y=-0.520 cam_above=0.350 cam_from_head=2.941 solid=false hit=none hit_d=-1.00 in_frame=false
+P254 INJECT up look=1.3200
+P254 PITCH inject_up look=1.3200 aim=1.3200 view=0.8649 d_aim_view=0.4551 cam_y=-0.520 cam_above=0.350 cam_from_head=2.935 solid=false hit=none hit_d=-1.00 in_frame=false
+P254 INJECT down look=-1.3200
+P254 PITCH inject_down look=-1.3200 aim=-1.3200 view=-1.2349 d_aim_view=-0.0851 cam_y=4.927 cam_above=5.731 cam_from_head=4.431 solid=false hit=StaticBody3D hit_d=1.04 in_frame=false
+P254 CLEAR stand=(0.0, 0.0, 9.0) look=1.32 frames=40 below_ground=0 inside_geometry=0 min_above=0.350
+P254 CLEAR stand=(11.0, -1.0, 20.0) look=1.32 frames=40 below_ground=0 inside_geometry=0 min_above=0.350
+P254 CLEAR stand=(-17.0, -2.0, 2.0) look=1.32 frames=40 below_ground=0 inside_geometry=0 min_above=0.899
+TOUCH seq=1 zone=meadow kind=pickup node=/root/SunbeamMeadow/@Node3D@1341/FunPass/FunPickup30 at=(-8.53,-0.89,14.16) t=10.43 player=(-8.00,-1.12,15.00)
+P254 CLEAR stand=(-8.0, -1.0, 15.0) look=1.32 frames=40 below_ground=0 inside_geometry=0 min_above=0.350
+P254 CLEAR stand=(6.0, -1.0, 13.0) look=1.32 frames=40 below_ground=0 inside_geometry=0 min_above=0.350
+P254 CLEAR stand=(4.0, -1.0, 22.0) look=1.32 frames=40 below_ground=0 inside_geometry=0 min_above=0.350
+P254 PITCH first_1.32 look=1.3200 aim=1.3200 view=1.3200 d_aim_view=0.0000 cam_y=0.664 cam_above=1.392 cam_from_head=0.080 solid=false hit=none hit_d=-1.00 in_frame=false
+P254 PITCH first_0.00 look=0.0000 aim=-0.0000 view=-0.0000 d_aim_view=0.0000 cam_y=0.664 cam_above=1.392 cam_from_head=0.080 solid=false hit=none hit_d=-1.00 in_frame=false
+P254 PITCH first_-1.32 look=-1.3200 aim=-1.3200 view=-1.3200 d_aim_view=-0.0000 cam_y=0.664 cam_above=1.392 cam_from_head=0.080 solid=false hit=StaticBody3D hit_d=1.41 in_frame=false
+P254 BUD node=(0.0, 15.95552, 4.0) target=(0.0, 15.9692, 4.0) at=(0.0, 16.0, 4.0) stand_ground=(0.0, 0.0, 9.0) from_head=15.824 need_pitch=1.2493
+P254 SCAN targets=85
+P254 NEW target=@StaticBody3D@1881 at=(0.0, 16.0, 4.0) stance=(-8.0, -1.0, 6.0) need_pitch=1.1050 dist=17.81
+P254 REACH targets=85 live=59 disabled=26 unreachable_before=1 unreachable_after=0 newly=1
+P254 LEDGE stone=@StaticBody3D@1531 at=(5.8, 0.153247, 21.5)
+P254 LEDGE on_top stand=(4.0, 2.0, 24.0) look=-0.863 aim_hit=@StaticBody3D@1531:<StaticBody3D#271186926034> target=@StaticBody3D@1531:<StaticBody3D#271186926034>
+P254 LEDGE ground stand=(7.0, -1.0, 22.0) look=-0.220 aim_hit=GroundCollision:<StaticBody3D#186042551449> target=<null>
+P254 LEDGE ground stand=(7.0, -1.0, 23.0) look=-0.131 aim_hit=@StaticBody3D@1531:<StaticBody3D#271186926034> target=@StaticBody3D@1531:<StaticBody3D#271186926034>
+P254 LEDGE ground stand=(4.0, -1.0, 22.0) look=-0.154 aim_hit=@StaticBody3D@1531:<StaticBody3D#271186926034> target=@StaticBody3D@1531:<StaticBody3D#271186926034>
+P254 LONGEST target=@StaticBody3D@1881 at=(0.0, 16.0, 4.0) stance=(-8.0, -1.0, 6.0) dist=17.81 pitch=1.1050
+TURN_INJECTION current=-1.508 want=-0.000 mouse=2
+LOOK_GAIN per_px=0.001998 source=measured window_scale=1.6216 sensitivity=1.20
+P254 BUD_ZAP look=1.3200 want=1.2489 target=@StaticBody3D@1881:<StaticBody3D#291923566087> aim_hit=@StaticBody3D@1881:<StaticBody3D#291923566087>
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.0 status=0.4
+P254 BUD_ZAP found=true
+PASS: the reach scan ran
+P254 STACK start codex=false gate=false active=true start_card=false stack=0 top=none codex_z=-1 gate_z=-1 focus=none
+P254 STACK codex_only codex=true gate=false active=false start_card=false stack=1 top=codex codex_z=11 gate_z=-1 focus=@Button@2168
+P254 STACK codex_b codex=false gate=false active=true start_card=false stack=0 top=none codex_z=10 gate_z=-1 focus=none
+P254 STACK o1_codex_then_gate codex=true gate=true active=false start_card=false stack=2 top=gate codex_z=11 gate_z=12 focus=@Button@2194
+P254 STACK o1_b codex=true gate=false active=false start_card=false stack=1 top=codex codex_z=11 gate_z=10 focus=@Button@2168
+P254 STACK o1_b2 codex=false gate=false active=true start_card=false stack=0 top=none codex_z=10 gate_z=10 focus=none
+P254 STACK clean codex=false gate=false active=true start_card=false stack=0 top=none codex_z=10 gate_z=10 focus=none
+P254 STACK o2_gate_then_codex codex=false gate=true active=true start_card=false stack=1 top=gate codex_z=10 gate_z=11 focus=@Button@2194
+P254 STACK o2_esc codex=false gate=false active=true start_card=true stack=0 top=none codex_z=10 gate_z=10 focus=none
+P254 STACK o2_esc2 codex=false gate=false active=false start_card=true stack=0 top=none codex_z=10 gate_z=10 focus=@Button@56
+P254 STACK o3_both codex=true gate=true active=false start_card=false stack=2 top=gate codex_z=11 gate_z=12 focus=@Button@2194
+P254 STACK o3_esc codex=true gate=false active=false start_card=false stack=1 top=codex codex_z=11 gate_z=10 focus=@Button@2168
+P254 STACK o3_b codex=false gate=false active=true start_card=false stack=0 top=none codex_z=10 gate_z=10 focus=none
+PASS: play resumes after the layered cards close
+P254 SUNBEAM rescue_ready=false discoveries=2
+P254 SUNBEAM first collect hint=true discovered=false count=1
+P254 SUNBEAM first at=(-8.0, 0.0, 15.0) stand=(-8.0, -1.0, 17.0) look=-0.121 dist=2.35 aim_hit=GroundCollision:<StaticBody3D#186042551449>
+P254 SUNBEAM trail at=(6.0, 2.0, 13.0) ground=(6.0, -1.0, 13.0) above_body_origin=2.94
+PASS: the 254 probe ran to the end
+QA_TURN_INJECTIONS=1 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_254_audit: 4 check(s), 0 failure(s), 37 s

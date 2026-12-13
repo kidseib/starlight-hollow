@@ -102,6 +102,13 @@ swings the camera in front of her), the view tilts by the look beyond 0.9 so the
 aim point sits the same 0.42 rad above the centre it did at the old limit, and
 the aim ray and aim assist reach 16 m.
 
+> **Corrected by audit 254.** In third person the ray does **not** arrive at the
+> view's own pitch: at the top limit the aim is 1.3200 and the view is 0.8638,
+> so the aim sits 0.456 rad above the centre of the frame (this note's own table
+> shows 1.32 against 0.86). That is the stated 0.42 rad offset, inside the 0.61
+> rad half-frame of a 70 deg camera, so the aim point is on screen; the two are
+> equal only in first person. See `docs/qa/254-audit.md` item 1.
+
 Lowering the input to what the camera could show was the other option, and it
 gives less reach: the view only reached 0.27 rad at an input of 0.9, and the bud
 would stay out of reach. Raising gives 0.42 rad more look, keeps the camera's
@@ -119,6 +126,13 @@ inside the Star Tree canopy; third person):
 | 0.00 | 0.0000 | −0.4659 | 3.405 m | 4.217 m | 1.471 m |
 | −1.32 | −1.3200 | −1.1221 | 5.522 m | 4.486 m | −14.029 m |
 
+> **Corrected by audit 254.** The before column and the after column are not
+> from the same stand: the before run does not print its stand, and the after
+> run was at `(0.00, 12.00)`. The camera's position path did not change (the
+> offset is still clamped to 0.9), so at one stand its height is the same
+> before and after; it is the **view** pitch that the tilt changes. Audit 254
+> measured one stand across the whole range: see its item 1 table.
+
 First person, the same eight samples: aim = view = input at every step
 (1.32 / 1.32 / 1.3200, 0 / 0 / 0.0000, −1.32 / −1.32 / −1.3200).
 
@@ -134,8 +148,19 @@ pictures are what I checked the limits with.
 
 **The reach after the change.** The same 85-target scan with the 16 m ray and
 the 1.32 aim finds **no unreachable target**: every one of the 85 has at least
-one clear stance with a pitch of 1.32 or less. Nothing was reachable before that
-is unreachable now; the only change is that the bud joined the set.
+one clear stance with a pitch of 1.32 or less.
+
+> **Corrected by audit 254.** Of the 85 `ZapTarget` nodes, **26 have
+> `collision_layer = 0`** (switched off: practice-ring posts, the pickup discs,
+> the trail posts) and no ray on the aim mask can hit them, whatever the stance
+> or the pitch. 59 are live. Of those 59, exactly **one** was unreachable before
+> the change (the bud) and **none** is unreachable after it, so the substance of
+> the claim holds. The sentence above overstates it, and the before log's
+> `in_ray=true` lines for the 26 were a line-clearance test, not a hit. See
+> `docs/qa/254-audit.md` item 2 (`P254 REACH targets=85 live=59 disabled=26`).
+
+Nothing was reachable before that is unreachable now; the only change is that
+the bud joined the set.
 
 **The route proves it on the walking path.** "The route looks up and wakes the
 third sunbeam" was one of the route's nine failures at 1920x1080 in 251 and 252.
@@ -282,6 +307,15 @@ the Grove arch, and the handoff veil (2988 ms against a 2500 ms ceiling).
 | Stack, after | B: gate closes, Codex stays, `active=false`; Escape: gate closes, Codex stays; then B closes the Codex, `active=true` |
 | Route, 1920x1080 | 47 checks, **8 failures**, `look_fallbacks=0`, `pitch_ceilings=0`, `move_fallbacks=0`, `soft_locks=0`, `teleports=0`, turns 22, pitches 5; the golden bud check passes |
 | Full suite | see below |
+
+> **Corrected by audit 254.** The turn count is a run number, not a constant:
+> audit 254's run of the same route at 1920x1080 gave `turn_injections=24` and
+> `pitch_injections=4`; at 1152x648 it gave 22 and 4. The checks, failures and
+> every fallback counter were 47 / 8 / 0 / 0 / 0, as this line says.
+>
+> The `85 targets, 0 unreachable` in the probe rows above is "0 of the **59
+> live**": 26 of the 85 are switched off (`collision_layer = 0`) and cannot be
+> hit by any ray, before or after. Audit 254's item 2 has the split.
 
 ### Route, in detail
 

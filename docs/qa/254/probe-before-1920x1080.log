@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm audio=7
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=9
+PERF warm turn=1185
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=388
+PERF warm sprites=20
+PERF warm sprites=899
+PERF warm hud=146
+PERF warm previews=38
+PERF warmup total=2680
+PERF control total=4790 veil=2680 started=21989
+P254B BOOT ray_len=12.00 third=true
+P254B PITCH set_0.00 look=0.0000 aim=-0.0000 view=-0.4044 d_aim_view=0.4044 cam_y=2.493 cam_above=3.422 cam_from_head=4.448
+P254B PITCH set_0.90 look=0.9000 aim=0.9000 view=0.3680 d_aim_view=0.5320 cam_y=-0.370 cam_above=0.511 cam_from_head=3.094
+P254B PITCH set_1.20 look=1.2000 aim=0.9000 view=0.4370 d_aim_view=0.4630 cam_y=-0.512 cam_above=0.359 cam_from_head=2.966
+P254B PITCH set_1.32 look=1.3200 aim=0.9000 view=0.4439 d_aim_view=0.4561 cam_y=-0.519 cam_above=0.351 cam_from_head=2.940
+P254B INJECT up look=1.3200
+P254B PITCH inject_up look=1.3200 aim=0.9000 view=0.4449 d_aim_view=0.4551 cam_y=-0.520 cam_above=0.350 cam_from_head=2.935
+P254B INJECT down look=-1.3200
+P254B PITCH inject_down look=-1.3200 aim=-0.9000 view=-1.2349 d_aim_view=0.3349 cam_y=4.927 cam_above=5.731 cam_from_head=4.431
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_254_before: 1 check(s), 0 failure(s), 24 s
