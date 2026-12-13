@@ -1,0 +1,22 @@
+{
+  "at": 35.769,
+  "camera_rotation": [
+    0.442829698324203,
+    0.214784115552902,
+    0.0
+  ],
+  "center_hit": "/root/SunbeamMeadow/Explorer",
+  "draws": 125.0,
+  "frame_ms": 147.133666666666,
+  "goal": "Jump into the floating sunbeam  •  1 / 3 sunbeams",
+  "physics_ms": 3.735,
+  "player": [
+    11.2408514022827,
+    -0.95488965511322,
+    23.8778553009033
+  ],
+  "process_ms": 9.715,
+  "prompt": "",
+  "setup_cpu_ms": 0.728,
+  "stage": "physical_carry"
+}

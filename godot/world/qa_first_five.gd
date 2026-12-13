@@ -137,8 +137,11 @@ func _run() -> void:
 	if canvas_gain <= 0.0:
 		canvas_gain = Explorer.LOOK_STEP
 	look_gain = canvas_gain / look_scale
-	print("FIRSTFIVE LOOK_GAIN per_px=%.6f canvas=%.6f window_scale=%.4f step=%.4f sensitivity=%.2f" % [
-		look_gain, canvas_gain, look_scale, Explorer.LOOK_STEP,
+	# `source=MODEL`: the step times the slider over the window scale, not a
+	# 200 px injection. The `LOOK_TURN` lines below validate it in this same run.
+	# No canvas number: it is the game's function, not a measurement (piece 252).
+	print("FIRSTFIVE LOOK_GAIN per_px=%.6f source=MODEL window_scale=%.4f step=%.4f sensitivity=%.2f" % [
+		look_gain, look_scale, Explorer.LOOK_STEP,
 		explorer.sensitivity if is_instance_valid(explorer) else 0.0,
 	])
 	_check(game.cold_open.fired, "The packaged cold open fires before control")

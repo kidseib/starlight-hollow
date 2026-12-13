@@ -86,7 +86,13 @@ stretch scale before `Explorer._input` sees it, so the gain a probe needs is
 
 **What I changed.** `qa_base` gained `look_window_scale()` (window width over
 canvas width; the probe checked it against `get_screen_transform().get_scale()`
-and both read 1.6216 / 1.0000). `qa_182_mats` divides the canvas gain by it and
+and both read 1.6216 / 1.0000).
+
+> **Corrected by audit 251.** The scale is right, the wording is not: at a
+> 1920-wide window the visible canvas is **1184** wide (1920 / 1.6216), not 1152.
+> 1152x648 is the base canvas, and it is also the visible canvas at that window
+> size only when the window is 1152 wide. The comment in `qa_base` said the
+> window draws "the 1152x648 canvas"; piece 252 fixes that comment. `qa_182_mats` divides the canvas gain by it and
 prints the pixels and the angle it expects; `qa_first_five` does the same in
 `look_gain` and prints `px=`, `expect=` and `measured=` for its first three yaw
 injections and its first three pitch injections.
@@ -186,6 +192,14 @@ QA qa_182_mats: 4 check(s), 0 failure(s), 34 s
 
 22 px used to turn 0.071280 rad (canvas gain); the game turns 0.043956.
 
+> **Corrected by audit 251.** `candidates=199` is **not** the material the turn
+> brings into view. The camera that found it was built from absolute world -Z,
+> so it sat 36.16 deg from the view a real 22 px turn shows at 1920 (33.03 at
+> 1152), ignored her yaw 0.5096 and turned the wrong way. 199 is a real count of
+> a wrongly aimed camera. Audit 251 counted the turn's own set as 6 at 1920 and
+> 10 at 1152. Piece 252 aims the scan at the game's own camera after a real
+> injection and now prints the true count; see `docs/qa/252-harness.md`.
+
 **One more fault found once the set was not empty.** The per-material line used
 `%d` for a `RID`, so all 60 lines printed the format string and a
 `String formatting error: a number is required.` Now `%s` with `str(rid)`. This
@@ -218,10 +232,16 @@ FF250_PITCHFALLBACK n=17 stage=replay_ring active=true mouse=0 pos=(11.0, -1.0, 
 ```
 
 `look_pitch` is pinned at its 1.32 limit while the camera shows 0.44 and the ask
-is 0.49 — every later pitch fails on the first injection. That is the whole
-fallback count: **all of them were pitch**, none was yaw, and none was a dropped
-event. Between them the route still walked to every waypoint, so the child was
-never wedged.
+is 0.49 — every later pitch fails on the first injection.
+
+> **Corrected by audit 251.** "All of them were pitch" is **not shown**. The old
+> script counted yaw and pitch into one `look_fallbacks` number and printed no
+> line per fallback, so no before log can split the 37. What the evidence does
+> show is 177 pitch injections against 84 turn injections and a pitch that pins
+> at its limit, so pitch is the likely cause; piece 250's `diag2` log came from
+> an instrumented script that is not in the tree. The fallback count itself did
+> go 36 → 0. Between them the route still walked to every waypoint, so the child
+> was never wedged.
 
 **What I changed.** `_pitch_to()` now reads `explorer.look_pitch`, aims from the
 head in third person (`global_position + 1.45 m`, where the aim ray starts),
@@ -237,13 +257,19 @@ not arrive".
 `turn_injections=25, pitch_injections=6, look_fallbacks=0, pitch_ceilings=0,
 move_fallbacks=0`.
 
-**What moved with it.** Route failures went from 12 to 9, and every change is a
-consequence of correct aim, not of loosened checks: "The route frees the First
-Spark with a real zap", "The First Spark survives the same disk reload",
-"Zapping the gold-ringed sign starts practice" and "Practice re-arms the board
-and hides its ring" now pass, and "The route reached the lesson with injected
-mouse and W input, with no fallback path" passes because there are no fallbacks
-left. The 9 that still fail: the handoff veil (3079 ms against a 2500 ms
+> **Corrected by audit 251.** Turns are **23** at 1920x1080 and 25 at 1152x648
+> in its runs. The turn count is a run number, not a constant.
+
+**What moved with it.** Route failures went from 12 to 9. The three that now
+pass are "Zapping the gold-ringed sign starts practice", "Practice re-arms the
+board and hides its ring" and "The route reached the lesson with injected mouse
+and W input, with no fallback path", and `practice_started` goes false → true.
+
+> **Corrected by audit 251.** "The route frees the First Spark with a real zap"
+> and "The First Spark survives the same disk reload" **passed before** — audit
+> 251's before run has `lesson_first_solved=true` and neither name among its 12
+> failures, and 247's json agrees. The practice ring is what correct aim starts;
+> the Spark was already freed. This note overstated the change. The 9 that still fail: the handoff veil (3079 ms against a 2500 ms
 ceiling), the two cold-open line and cue checks (`cold_open_lines` is `[]`),
 Mossy's Leafwhisk hold, the Grove arch, and the three sunbeam checks. None of
 them is a fallback and I did not investigate them further here.
@@ -264,6 +290,11 @@ them is a fallback and I did not investigate them further here.
 - `MATS182 SCAN meshes=... in_turn_view=... new_materials=...` and
   `MATS182 candidates=...`: real frustum tests on world points with the camera
   turned in the explorer's own direction.
+
+  > **Corrected by audit 251.** The frustum test and the world points are real,
+  > but the camera was 36 deg from the child's view, so the 199 is **not** "the
+  > turn's set" and the 60 first-draw timings that follow were not either. Piece
+  > 252 replaces the camera with the game's own.
 - `turn_injections`, `pitch_injections`, `look_fallbacks`, `move_fallbacks`,
   `pitch_ceilings` in `first_five.json`: real injected events, and a fallback
   only when an injected event did not move the view.
@@ -289,6 +320,13 @@ them is a fallback and I did not investigate them further here.
 
 **Still guesses, or still open.**
 
+- **Recorded by audit 251:** `qa_base._pitch_to()` still converges on
+  `explorer.camera.rotation.x`, the same clamped chase-camera quantity this
+  piece removed from the route, and falls back through `Explorer._look` when it
+  does not move. 163 scripts extend `qa_base`, so a pitch target above the
+  camera clamp is not reachable through the shared harness either. This piece
+  changed `qa_first_five` and left the shared harness alone: that is a piece of
+  its own, not fixed here.
 - The game's aim ray and chase camera clamp the pitch to ±0.9 rad
   (`explorer.gd`), while `look_pitch` runs to ±1.32. A target that needs more
   than 0.9 rad from the head cannot be hit. The third-sunbeam check at the
@@ -315,6 +353,9 @@ them is a fallback and I did not investigate them further here.
 | Probe, after, 1152x648 | same | `per_px=0.003240 source=measured`; `ratio=1.0000` |
 | `qa_182_mats`, after | `--script res://tools/qa/qa_182_mats.gd` | 4 checks, 0 failures, `candidates=199` |
 | Route, after, 1920x1080 | `-- --qa-first-five ...` | 9 failures, `look_fallbacks=0`, turns 25, pitches 6 |
+
+> **Corrected by audit 251.** At 1920x1080 the turns are 23, not 25 (25 is the
+> 1152x648 figure); pitches are 6 at both sizes and `look_fallbacks=0` stands.
 | Route, after, 1152x648 | same, scaled window | 9 failures, `look_fallbacks=0`, turns 25, pitches 6 |
 | Full suite | `qa.ps1 -Out 250-suite` | 71 entries, 3,245 pass-lines, 0 fail, exit 0 |
 

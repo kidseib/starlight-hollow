@@ -1,0 +1,678 @@
+{
+  "adapter": "AMD Radeon Graphics",
+  "beat_frames_over_budget": 6,
+  "beat_gate_pass": false,
+  "beat_max_ms": 149.984666666664,
+  "beat_p95_ms": 11.6666666666667,
+  "beat_repeat_spikes": true,
+  "beat_stage_max_ms": {
+    "golden_bud": 11.5009999999971,
+    "grove_arch": 11.7467619047619,
+    "mossy_vines": 53.6783333333333,
+    "physical_carry": 9.63788888888887,
+    "physical_lesson": 16.2827575757576,
+    "practice_carry": 16.6666666666667,
+    "replay_ring": 149.984666666664,
+    "second_pass_bud": 141.161,
+    "second_pass_ring": 143.055555555555
+  },
+  "cache": {},
+  "caption_events": [
+    {
+      "at": 2.359,
+      "kind": "caption",
+      "text": "A little hourglass! Zap it and the whole island tries a different time"
+    },
+    {
+      "at": 2.554,
+      "kind": "caption",
+      "text": "The Leafwhisk! Hold zap near leaves and they will swirl right up."
+    },
+    {
+      "at": 7.869,
+      "kind": "caption",
+      "text": "The Starbolt. Zap a sign, a friend or a crystal."
+    },
+    {
+      "at": 8.31,
+      "kind": "caption",
+      "text": "Sunrise. The sun is low and the world is waking up. Turn the shadow to"
+    },
+    {
+      "at": 13.65,
+      "kind": "caption",
+      "text": "This meadow is suspiciously well organised. Who mowed it?"
+    },
+    {
+      "at": 24.778,
+      "kind": "caption",
+      "text": "Choose a glowing arch. Each one leads somewhere new."
+    },
+    {
+      "at": 36.864,
+      "kind": "caption",
+      "text": "You did it!"
+    },
+    {
+      "at": 40.36,
+      "kind": "caption",
+      "text": "A little hourglass! Zap it and the whole island tries a different time"
+    }
+  ],
+  "check_results": [
+    {
+      "name": "The packaged EXE leaves the title through the real Play button",
+      "result": true
+    },
+    {
+      "name": "The cold open hands control to the explorer",
+      "result": true
+    },
+    {
+      "name": "The packaged cold open fires before control",
+      "result": true
+    },
+    {
+      "name": "The packaged cold open plays its two authored lines",
+      "result": false
+    },
+    {
+      "name": "The packaged tree snore and leaf cue fire",
+      "result": false
+    },
+    {
+      "name": "The explorer is active after the cold open",
+      "result": true
+    },
+    {
+      "name": "walk to the First Spark sapling",
+      "result": true
+    },
+    {
+      "name": "The sapling hint is earned by walking, not teleporting",
+      "result": false
+    },
+    {
+      "name": "The route frees the First Spark with a real zap",
+      "result": true
+    },
+    {
+      "name": "walk to Mossy's vines",
+      "result": true
+    },
+    {
+      "name": "Q switches to the Leafwhisk on the route",
+      "result": true
+    },
+    {
+      "name": "Holding the Leafwhisk frees Mossy Puff on the route",
+      "result": false
+    },
+    {
+      "name": "walk to Mossy Puff",
+      "result": true
+    },
+    {
+      "name": "The route wakes the first sunbeam",
+      "result": false
+    },
+    {
+      "name": "walk to the floating trail sunbeam",
+      "result": true
+    },
+    {
+      "name": "The route catches the floating sunbeam",
+      "result": true
+    },
+    {
+      "name": "walk under the golden bud",
+      "result": true
+    },
+    {
+      "name": "The route looks up and wakes the third sunbeam",
+      "result": false
+    },
+    {
+      "name": "Three sunbeams complete the opening on the route",
+      "result": false
+    },
+    {
+      "name": "The route carries all three sunbeams",
+      "result": false
+    },
+    {
+      "name": "walk to the first gate",
+      "result": true
+    },
+    {
+      "name": "The Grove arch is open at the end of the route",
+      "result": false
+    },
+    {
+      "name": "The Meadow color physical lesson is in the world",
+      "result": true
+    },
+    {
+      "name": "walk to the physical lesson",
+      "result": true
+    },
+    {
+      "name": "The physical lesson shows its spoken answer",
+      "result": true
+    },
+    {
+      "name": "walk to the answer stone",
+      "result": true
+    },
+    {
+      "name": "Walking to the answer stone picks up the spoken answer",
+      "result": false
+    },
+    {
+      "name": "carry the answer to the hollow",
+      "result": true
+    },
+    {
+      "name": "The physical lesson is solved on foot",
+      "result": true
+    },
+    {
+      "name": "The physical lesson writes its save flag",
+      "result": true
+    },
+    {
+      "name": "The solved board wears its gold replay ring",
+      "result": true
+    },
+    {
+      "name": "Zapping the gold-ringed sign starts practice",
+      "result": true
+    },
+    {
+      "name": "Practice re-arms the board and hides its ring",
+      "result": true
+    },
+    {
+      "name": "walk to the practice answer stone",
+      "result": true
+    },
+    {
+      "name": "Practice accepts the answer on foot",
+      "result": true
+    },
+    {
+      "name": "carry the practice answer to the hollow",
+      "result": true
+    },
+    {
+      "name": "The replay round is solved on foot",
+      "result": true
+    },
+    {
+      "name": "The replay ring returns after practice",
+      "result": true
+    },
+    {
+      "name": "Practice pays no second page or star",
+      "result": true
+    },
+    {
+      "name": "The replay round is counted as practice, not a first solve",
+      "result": true
+    },
+    {
+      "name": "The physical lesson survives a disk reload",
+      "result": true
+    },
+    {
+      "name": "The First Spark survives the same disk reload",
+      "result": true
+    },
+    {
+      "name": "The save reload rebuilds Sunbeam Meadow",
+      "result": true
+    },
+    {
+      "name": "The explorer still has control after the reload",
+      "result": true
+    },
+    {
+      "name": "The reloaded board is still solved and still offers its replay ring",
+      "result": true
+    },
+    {
+      "name": "The route reached the lesson with injected mouse and W input, with no fallback path",
+      "result": true
+    },
+    {
+      "name": "Handoff: veil 3083 ms (ceiling 2500), press to control 6875 ms (ceiling 22000)",
+      "result": false
+    }
+  ],
+  "checks": 47,
+  "cold_open_cues": [],
+  "cold_open_lines": [],
+  "control_budget_ms": 22000,
+  "data_root": "C:/Users/error/AppData/Local/Temp/slh252-1920x1080/data",
+  "draw_calls_max": 1413.0,
+  "draw_calls_mean": 533.847956989247,
+  "engine": "4.7.2-stable (official)",
+  "failures": 11,
+  "fps_mean": 109.149953722648,
+  "frame_ms_max": 149.984666666664,
+  "frame_ms_mean": 9.16170796133383,
+  "frame_ms_median": 9.25925925925926,
+  "frame_ms_p95": 11.6666666666667,
+  "frame_ms_p99": 13.6363636363636,
+  "frame_ms_worst": [
+    {
+      "at": 36.178,
+      "draws": 823.0,
+      "ms": 149.984666666664,
+      "near": [],
+      "physics_ms": 2.409,
+      "process_ms": 789.876,
+      "setup_cpu_ms": 0.697,
+      "stage": "replay_ring"
+    },
+    {
+      "at": 43.825,
+      "draws": 426.0,
+      "ms": 143.055555555555,
+      "near": [],
+      "physics_ms": 2.492,
+      "process_ms": 13.768,
+      "setup_cpu_ms": 0.461,
+      "stage": "second_pass_ring"
+    },
+    {
+      "at": 39.56,
+      "draws": 1413.0,
+      "ms": 141.161,
+      "near": [
+        {
+          "at": 39.546,
+          "checkpoint": 15,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 66.177,
+      "process_ms": 430.269,
+      "setup_cpu_ms": 0.462,
+      "stage": "second_pass_bud"
+    },
+    {
+      "at": 35.937,
+      "draws": 827.0,
+      "ms": 134.112666666667,
+      "near": [],
+      "physics_ms": 11.528,
+      "process_ms": 9.699,
+      "setup_cpu_ms": 0.77,
+      "stage": "replay_ring"
+    },
+    {
+      "at": 7.923,
+      "draws": 474.0,
+      "ms": 53.6783333333333,
+      "near": [
+        {
+          "at": 7.864,
+          "id": "call-site-73fe2768.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 7.869,
+          "kind": "caption",
+          "text": "The Starbolt. Zap a sign, a friend or a crystal."
+        },
+        {
+          "at": 8.308,
+          "id": "puzzle-round-5a24fd2e.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 8.31,
+          "kind": "caption",
+          "text": "Sunrise. The sun is low and the world is waking up. Turn the shadow to"
+        }
+      ],
+      "physics_ms": 1.767,
+      "process_ms": 12.35,
+      "setup_cpu_ms": 1.292,
+      "stage": "mossy_vines"
+    },
+    {
+      "at": 7.879,
+      "draws": 474.0,
+      "ms": 33.5404444444444,
+      "near": [
+        {
+          "at": 7.864,
+          "id": "call-site-73fe2768.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 7.869,
+          "kind": "caption",
+          "text": "The Starbolt. Zap a sign, a friend or a crystal."
+        },
+        {
+          "at": 8.308,
+          "id": "puzzle-round-5a24fd2e.ogg",
+          "kind": "voice"
+        },
+        {
+          "at": 8.31,
+          "kind": "caption",
+          "text": "Sunrise. The sun is low and the world is waking up. Turn the shadow to"
+        }
+      ],
+      "physics_ms": 1.767,
+      "process_ms": 12.35,
+      "setup_cpu_ms": 1.065,
+      "stage": "mossy_vines"
+    },
+    {
+      "at": 39.567,
+      "draws": 1385.0,
+      "ms": 21.492999999997,
+      "near": [
+        {
+          "at": 39.546,
+          "checkpoint": 15,
+          "kind": "save"
+        }
+      ],
+      "physics_ms": 1160.909,
+      "process_ms": 10.287,
+      "setup_cpu_ms": 1.155,
+      "stage": "second_pass_bud"
+    },
+    {
+      "at": 43.831,
+      "draws": 374.0,
+      "ms": 21.2446666666699,
+      "near": [],
+      "physics_ms": 1160.98,
+      "process_ms": 11.411,
+      "setup_cpu_ms": 0.477,
+      "stage": "second_pass_ring"
+    },
+    {
+      "at": 36.193,
+      "draws": 824.0,
+      "ms": 16.6666666666667,
+      "near": [],
+      "physics_ms": 2.409,
+      "process_ms": 789.876,
+      "setup_cpu_ms": 0.03,
+      "stage": "practice_carry"
+    },
+    {
+      "at": 36.227,
+      "draws": 654.0,
+      "ms": 16.6666666666667,
+      "near": [],
+      "physics_ms": 2.409,
+      "process_ms": 789.876,
+      "setup_cpu_ms": 0.46,
+      "stage": "practice_carry"
+    },
+    {
+      "at": 43.856,
+      "draws": 361.0,
+      "ms": 16.6666666666667,
+      "near": [],
+      "physics_ms": 1160.98,
+      "process_ms": 11.411,
+      "setup_cpu_ms": 0.424,
+      "stage": "second_pass_ring"
+    },
+    {
+      "at": 36.201,
+      "draws": 654.0,
+      "ms": 16.6666666666667,
+      "near": [],
+      "physics_ms": 2.409,
+      "process_ms": 789.876,
+      "setup_cpu_ms": 0.648,
+      "stage": "practice_carry"
+    }
+  ],
+  "frames": 4650,
+  "frames_over_12ms": 170,
+  "frames_over_15ms": 16,
+  "frames_over_budget": 6,
+  "handoff_pass": false,
+  "lesson_first_solved": true,
+  "lesson_id": "meadow-color",
+  "look_fallbacks": 0,
+  "memory_static_bytes": 199568816,
+  "mode": "windowed",
+  "move_fallbacks": 0,
+  "node_count": 3129.0,
+  "performance_pass": false,
+  "phase": "first-five",
+  "physics_ms_mean": 20.3445187096776,
+  "pitch_ceilings": 0,
+  "pitch_injections": 5,
+  "play_pressed": true,
+  "practice_reward_unchanged": true,
+  "practice_solved": true,
+  "practice_started": true,
+  "process_ms_mean": 29.8602075268822,
+  "reload_solved": true,
+  "reload_transition_ms": 60,
+  "reward_counts": {
+    "discoveries_after": 3,
+    "discoveries_before": 3,
+    "pages_after": 0,
+    "pages_before": 0,
+    "solved_after": 1,
+    "solved_before": 1,
+    "stars_after": 0,
+    "stars_before": 0
+  },
+  "route_complete": false,
+  "route_details": {},
+  "save_events": [
+    {
+      "at": 37.077,
+      "checkpoint": 14,
+      "kind": "save"
+    },
+    {
+      "at": 39.546,
+      "checkpoint": 15,
+      "kind": "save"
+    }
+  ],
+  "save_loaded": true,
+  "second_pass": {
+    "bud_visited": true,
+    "practice_started": true,
+    "ring_visited": true
+  },
+  "seconds": 46.66,
+  "soft_locks": 0,
+  "stage_max_ms": {
+    "first_control": 11.1111111111111,
+    "floating_sunbeam": 11.917,
+    "golden_bud": 11.5009999999971,
+    "grove_arch": 11.7467619047619,
+    "mossy_vines": 53.6783333333333,
+    "physical_carry": 9.63788888888887,
+    "physical_lesson": 16.2827575757576,
+    "practice_carry": 16.6666666666667,
+    "replay_ring": 149.984666666664,
+    "save_reload": 10.5106666666667,
+    "second_pass_bud": 141.161,
+    "second_pass_ring": 143.055555555555
+  },
+  "stages": [
+    {
+      "at": 0.0,
+      "checkpoint": 12,
+      "stage": "title"
+    },
+    {
+      "at": 0.0,
+      "checkpoint": 13,
+      "stage": "first_control"
+    },
+    {
+      "at": 1.051,
+      "checkpoint": 13,
+      "stage": "mossy_vines"
+    },
+    {
+      "at": 13.194,
+      "checkpoint": 13,
+      "stage": "floating_sunbeam"
+    },
+    {
+      "at": 15.734,
+      "checkpoint": 13,
+      "stage": "golden_bud"
+    },
+    {
+      "at": 19.355,
+      "checkpoint": 13,
+      "stage": "grove_arch"
+    },
+    {
+      "at": 25.086,
+      "checkpoint": 13,
+      "stage": "physical_lesson"
+    },
+    {
+      "at": 34.063,
+      "checkpoint": 13,
+      "stage": "physical_carry"
+    },
+    {
+      "at": 34.905,
+      "checkpoint": 13,
+      "stage": "replay_ring"
+    },
+    {
+      "at": 36.189,
+      "checkpoint": 13,
+      "stage": "practice_carry"
+    },
+    {
+      "at": 37.066,
+      "checkpoint": 13,
+      "stage": "save_reload"
+    },
+    {
+      "at": 37.179,
+      "checkpoint": 15,
+      "stage": "reload_transition"
+    },
+    {
+      "at": 38.391,
+      "checkpoint": 15,
+      "stage": "second_pass_bud"
+    },
+    {
+      "at": 42.65,
+      "checkpoint": 15,
+      "stage": "second_pass_ring"
+    },
+    {
+      "at": 46.667,
+      "checkpoint": 15,
+      "stage": "route_complete"
+    }
+  ],
+  "teleports": 0,
+  "time_to_control_ms": 6875,
+  "turn_injections": 24,
+  "vendor": "ATI Technologies Inc.",
+  "version": "godot-alpha.11.56",
+  "video_memory_bytes": 121610081.0,
+  "voice_events": [
+    {
+      "at": -7.093,
+      "id": "story-first-wick.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -3.635,
+      "id": "call-site-648cb2db.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -2.68,
+      "id": "puzzle-instruction-5feddfa0.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -2.526,
+      "id": "call-site-73fe2768.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -1.523,
+      "id": "call-site-648cb2db.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": -1.462,
+      "id": "call-site-73fe2768.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 2.357,
+      "id": "hour-hint.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 2.551,
+      "id": "call-site-648cb2db.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 2.598,
+      "id": "call-site-648cb2db.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 7.864,
+      "id": "call-site-73fe2768.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 8.308,
+      "id": "puzzle-round-5a24fd2e.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 13.65,
+      "id": "honey-this-meadow-is-suspiciously-well-6ae6e8411951.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 24.774,
+      "id": "meadow-arch.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 36.863,
+      "id": "praise-47aa2927.ogg",
+      "kind": "voice"
+    },
+    {
+      "at": 40.358,
+      "id": "hour-hint.ogg",
+      "kind": "voice"
+    }
+  ],
+  "warmup_budget_ms": 2500,
+  "warmup_ms": 3083,
+  "window_height": 1050,
+  "window_width": 1920,
+  "worst_fps": 6.66734821781796
+}

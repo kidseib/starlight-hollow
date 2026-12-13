@@ -235,9 +235,11 @@ func _mouse_move(dx: float, dy: float) -> void:
 	Input.flush_buffered_events()
 
 
-## The window's stretch scale: the window is wider than the 1152x648 canvas it
-## draws, and Godot divides an injected pixel's motion by this before the game
-## sees it. 1.6216 at a 1920-wide window, 1.0 at canvas size (piece 250).
+## The window's stretch scale: the window is wider than the canvas it draws, and
+## Godot divides an injected pixel's motion by this before the game sees it.
+## 1.6216 at a 1920-wide window, 1.0 at canvas size (piece 250). The canvas it
+## draws at 1920 is 1184 wide, not the 1152 base width: the base is 1152x648, the
+## visible canvas is 1184 (audit 251, piece 252).
 func look_window_scale() -> float:
 	var canvas := root.get_visible_rect().size.x
 	if canvas <= 0.0:
@@ -287,8 +289,11 @@ func _measure_look_gain() -> bool:
 		return false
 	look_gain = turned / 200.0
 	look_gain_measured = true
-	print("LOOK_GAIN per_px=%.6f source=measured window_scale=%.4f canvas_gain=%.6f sensitivity=%.2f" % [
-		look_gain, look_window_scale(), explorer.look_gain_per_pixel(), explorer.sensitivity,
+	# No canvas number on this line: the canvas gain is what the game asks for a
+	# canvas pixel, not what an injected window pixel gets, and it is a value read
+	# from the game rather than measured here (audit 251, piece 252).
+	print("LOOK_GAIN per_px=%.6f source=measured window_scale=%.4f sensitivity=%.2f" % [
+		look_gain, look_window_scale(), explorer.sensitivity,
 	])
 	return true
 

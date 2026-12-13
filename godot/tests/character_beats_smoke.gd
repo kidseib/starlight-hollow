@@ -22,10 +22,14 @@ var errors := 0
 var base := "user://character-beats-%d" % Time.get_ticks_usec()
 var mouse_look_moves := 0
 var mouse_look_fallbacks := 0
-## Radians of yaw per injected pixel, measured at boot. 0.0027 is only right at a
-## comfort sensitivity of 1.0, and the saved value scales the live gain, so an
-## assumed constant aims long and the E press misses its target (piece 200).
-var look_gain := 0.0027
+## Radians of yaw per injected WINDOW pixel. Zero until a measurement lands: a
+## constant here aims long because the saved slider and the window scale both
+## move the live gain, and an unmeasured constant that reads like a measurement
+## is worse than no number (pieces 200, 252). A run that cannot measure prints
+## `LOOK_GAIN unmeasured` and then names the model it aims with.
+var look_gain := 0.0
+var look_gain_measured := false
+var look_gain_model_spoken := false
 
 
 func _initialize() -> void:
@@ -210,27 +214,68 @@ func _use_beat(beat: CharacterBeat) -> void:
 	await _frames(17)
 
 
-## Measure the live pixels-to-radians gain once, then put the view back.
+## One injected mouse motion, through the same event path the measurement and
+## the aim both read, so a gain measured here is the gain this test aims with.
+func _mouse_move(dx: float, dy: float) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(dx, dy)
+	motion.position = Vector2(root.size) * 0.5
+	root.push_input(motion)
+
+
+## The window's stretch scale: Godot divides an injected pixel's motion by this
+## before `Explorer._input` sees it, so the gain to aim with is the canvas gain
+## over this number (piece 252).
+func _window_scale() -> float:
+	var canvas := float(root.get_visible_rect().size.x)
+	return maxf(float(DisplayServer.window_get_size().x) / maxf(canvas, 1.0), 0.0001)
+
+
+## Measure the live pixels-to-radians gain once, then put the view back. A run
+## whose injection moves nothing says so and leaves `look_gain` at 0; it never
+## prints the constant in a measurement's clothes (piece 252).
 func _measure_look_gain() -> void:
 	var player: Explorer = game.explorer
 	player.qa_look_input = true
-	var before_yaw: float = player.rotation.y
-	var before_lead: float = player.camera_lead_yaw
-	var motion := InputEventMouseMotion.new()
-	motion.relative = Vector2(200.0, 0.0)
-	motion.position = Vector2(root.size) * 0.5
-	root.push_input(motion)
-	for i in 8:
-		await physics_frame
-		if not is_equal_approx(player.rotation.y, before_yaw):
+	# A windowed run can drop the first injection while the window is still
+	# settling, so try three times before saying the view did not move.
+	var turned := 0.0
+	for attempt in 3:
+		var before_yaw: float = player.rotation.y
+		var before_lead: float = player.camera_lead_yaw
+		_mouse_move(200.0, 0.0)
+		for i in 8:
+			await physics_frame
+			if not is_equal_approx(player.rotation.y, before_yaw):
+				break
+		turned = absf(player.rotation.y - before_yaw)
+		player.rotation.y = before_yaw
+		player.camera_lead_yaw = before_lead
+		await _frames(2)
+		if turned > 0.0001:
 			break
-	var turned: float = absf(player.rotation.y - before_yaw)
-	player.rotation.y = before_yaw
-	player.camera_lead_yaw = before_lead
-	await _frames(2)
-	if turned > 0.0001:
-		look_gain = turned / 200.0
-	print("LOOK_GAIN per_px=%.6f sensitivity=%.2f" % [look_gain, player.sensitivity])
+	if turned <= 0.0001:
+		print("LOOK_GAIN unmeasured (200 injected pixels did not move the view, 3 attempts)")
+		return
+	look_gain = turned / 200.0
+	look_gain_measured = true
+	print("LOOK_GAIN per_px=%.6f source=measured sensitivity=%.2f" % [look_gain, player.sensitivity])
+
+
+## The gain to inject with. The model is used only behind a printed marker, so a
+## reader is never handed a guess that looks like a measurement.
+func _aim_gain() -> float:
+	if look_gain_measured:
+		return look_gain
+	var model := 0.0
+	if is_instance_valid(game) and is_instance_valid(game.explorer):
+		model = game.explorer.look_gain_per_pixel() / _window_scale()
+	if not look_gain_model_spoken:
+		look_gain_model_spoken = true
+		print("LOOK_GAIN per_px=%.6f source=MODEL (unmeasured; step x slider / window scale %.4f)" % [
+			model, _window_scale(),
+		])
+	return model
 
 
 func _aim_at(point: Vector3) -> void:
@@ -238,17 +283,15 @@ func _aim_at(point: Vector3) -> void:
 	# keeps that path live even when a headless window has no captured mouse.
 	var player: Explorer = game.explorer
 	player.qa_look_input = true
+	var gain := _aim_gain()
 	var offset := point - player.global_position
 	var want_yaw := atan2(-offset.x, -offset.z)
 	for i in 16:
 		var diff := wrapf(want_yaw - player.rotation.y, -PI, PI)
 		if absf(diff) <= 0.04:
 			break
-		var motion := InputEventMouseMotion.new()
-		motion.relative = Vector2(-diff / maxf(look_gain, 0.0001), 0.0)
-		motion.position = Vector2(root.size) * 0.5
 		var before_yaw := player.rotation.y
-		root.push_input(motion)
+		_mouse_move(-diff / maxf(gain, 0.0001), 0.0)
 		await physics_frame
 		if is_equal_approx(player.rotation.y, before_yaw):
 			if absf(wrapf(want_yaw - player.rotation.y, -PI, PI)) > 0.04:
@@ -270,11 +313,8 @@ func _aim_at(point: Vector3) -> void:
 		var diff := want_pitch - player.look_pitch
 		if absf(diff) <= 0.03:
 			break
-		var motion := InputEventMouseMotion.new()
-		motion.relative = Vector2(0.0, -diff / maxf(look_gain, 0.0001))
-		motion.position = Vector2(root.size) * 0.5
 		var before_pitch := player.look_pitch
-		root.push_input(motion)
+		_mouse_move(0.0, -diff / maxf(gain, 0.0001))
 		await physics_frame
 		if is_equal_approx(player.look_pitch, before_pitch):
 			if absf(want_pitch - player.look_pitch) > 0.03:

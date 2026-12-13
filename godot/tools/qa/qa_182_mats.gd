@@ -1,13 +1,16 @@
 extends "res://tools/qa/qa_base.gd"
 
 ## Piece 182: per-material first-draw cost. The turn the fill probe makes (22 px
-## of mouse motion, at the live look gain the shipped tree uses) is measured
-## against a second camera at the child's eye, so the set of meshes the turn
-## newly draws can be worked out without turning anything. Each of those
-## materials is then drawn once, alone, in front of the child, with a control
-## frame either side, and the frame delta is that material's first-draw cost.
+## of mouse motion, at the live look gain the shipped tree uses) is injected, and
+## the game's own camera is read before and after it, so the set of meshes the
+## turn newly draws is the set the child's view really adds (piece 252). Each of
+## those materials is then drawn once, alone, in front of the child, with a
+## control frame either side, and the frame delta is that material's first-draw
+## cost.
 
 const TURN_PX := 22.0
+## The true turn view adds tens of new materials, not hundreds: 20 at 1920x1080
+## and 31 at 1152x648 on this machine, so this cap does not truncate the set.
 const MAX_CANDIDATES := 60
 
 
@@ -25,28 +28,31 @@ func _in_view(camera: Camera3D, item: MeshInstance3D) -> bool:
 	return camera.is_position_in_frustum(item.global_transform * item.get_aabb().get_center())
 
 
-func _candidates() -> Array[Dictionary]:
-	## Meshes the turned view draws that the control view does not.
-	var look_camera := Camera3D.new()
-	look_camera.fov = explorer.camera.fov
-	look_camera.near = explorer.camera.near
-	look_camera.far = explorer.camera.far
-	look_camera.cull_mask = explorer.camera.cull_mask
-	root.add_child(look_camera)
-	var eye: Vector3 = explorer.camera.global_position
-	look_camera.global_position = eye
-	# The angle 22 injected WINDOW pixels really turn: the canvas gain divided by
-	# the window's stretch scale, because Godot scales an injected pixel before
-	# `Explorer._input` sees it (piece 250).
-	var scale := look_window_scale()
-	var gain: float = explorer.look_gain_per_pixel() / scale
-	var angle: float = TURN_PX * gain
-	# The explorer looks down -Z at yaw 0, so the turned view is this way, not
-	# the `+sin/+cos` that faced the camera backwards over the child's shoulder.
-	look_camera.look_at(eye + Vector3(-sin(angle), 0.0, -cos(angle)), Vector3.UP)
-	print("MATS182 TURN px=%.1f expect=%.6f window_scale=%.4f canvas_gain=%.6f" % [
-		TURN_PX, angle, scale, explorer.look_gain_per_pixel(),
-	])
+## The yaw and pitch of a view's forward axis, in radians. A camera looks down
+## its own -Z, so yaw 0 faces -Z and a positive pitch looks up.
+func _view_yaw(basis: Basis) -> float:
+	var forward := -basis.z
+	return atan2(-forward.x, -forward.z)
+
+
+func _view_pitch(basis: Basis) -> float:
+	return asin(clampf((-basis.z).y, -1.0, 1.0))
+
+
+## A camera with the live view's lens, so a frustum test sees what the child sees.
+func _view_camera() -> Camera3D:
+	var camera := Camera3D.new()
+	camera.fov = explorer.camera.fov
+	camera.near = explorer.camera.near
+	camera.far = explorer.camera.far
+	camera.cull_mask = explorer.camera.cull_mask
+	root.add_child(camera)
+	return camera
+
+
+## Meshes the turn view draws that the control view does not, and how many
+## materials that adds.
+func _scan(turn_camera: Camera3D, control_camera: Camera3D) -> Dictionary:
 	var found: Array[Dictionary] = []
 	var seen: Dictionary = {}
 	var meshes := 0
@@ -56,10 +62,10 @@ func _candidates() -> Array[Dictionary]:
 		if item == null or not item.is_visible_in_tree() or item.mesh == null:
 			continue
 		meshes += 1
-		if not _in_view(look_camera, item):
+		if not _in_view(turn_camera, item):
 			continue
 		in_turn += 1
-		if _in_view(explorer.camera, item):
+		if _in_view(control_camera, item):
 			continue
 		var material := _mat_of(item)
 		if material == null:
@@ -69,9 +75,83 @@ func _candidates() -> Array[Dictionary]:
 			continue
 		seen[rid] = true
 		found.append({"material": material, "mesh": item.mesh, "node": item})
-	print("MATS182 SCAN meshes=%d in_turn_view=%d new_materials=%d" % [meshes, in_turn, found.size()])
+	return {"meshes": meshes, "in_turn": in_turn, "found": found}
+
+
+func _candidates() -> Array[Dictionary]:
+	## The materials the view draws after a real 22 px turn and did not draw
+	## before it. Both views are the game's own camera: the turn is injected
+	## through `Input.parse_input_event`, the same path `qa_first_five` turns
+	## with, and the camera is read after the physics frame that applies it.
+	##
+	## The old code built its own camera from absolute world -Z, so it sat 36
+	## degrees from the view the turn shows, ignored the child's yaw, and turned
+	## the wrong way (audit 251, piece 252).
+	await _ensure_look_gain()
+	var gain: float = _aim_gain()
+	var was_armed: bool = explorer.qa_look_input
+	explorer.qa_look_input = true
+	var control: Transform3D = explorer.camera.global_transform
+	var before_yaw: float = explorer.rotation.y
+	var before_pitch: float = explorer.look_pitch
+	var before_lead: float = explorer.camera_lead_yaw
+	_mouse_move(TURN_PX, 0.0)
+	for i in 8:
+		await physics_frame
+		if not is_equal_approx(explorer.rotation.y, before_yaw):
+			break
+	await _frames(2)
+	var turned: Transform3D = explorer.camera.global_transform
+	var turned_yaw := wrapf(explorer.rotation.y - before_yaw, -PI, PI)
+	# Put her view back the way the measurement found it.
+	explorer.rotation.y = before_yaw
+	explorer.look_pitch = before_pitch
+	explorer.camera_lead_yaw = before_lead
+	explorer.qa_look_input = was_armed
+	print("MATS182 TURN px=%.1f expect=%.6f measured=%.6f window_scale=%.4f gain=%.6f sensitivity=%.2f" % [
+		TURN_PX, -TURN_PX * gain, turned_yaw, look_window_scale(), gain, explorer.sensitivity,
+	])
+	var look_camera := _view_camera()
+	look_camera.global_transform = turned
+	var control_camera := _view_camera()
+	control_camera.global_transform = control
+	# The yaw and pitch the scan aims at, beside the yaw and pitch the view the
+	# game shows is at. They are the same camera, so `d_deg` is 0 by
+	# construction: the reading shows the turn did not lose the aim (piece 252).
+	# `pos_delta` proves the two views differ by a turn and not by the chase
+	# camera still walking to its spot.
+	print("MATS182 AIM yaw=%.4f pitch=%.4f view_yaw=%.4f view_pitch=%.4f d_deg=%.4f explorer_yaw=%.4f look_pitch=%.4f control_yaw=%.4f turn_deg=%.4f pos_delta=%.4f" % [
+		_view_yaw(look_camera.global_transform.basis), _view_pitch(look_camera.global_transform.basis),
+		_view_yaw(turned.basis), _view_pitch(turned.basis),
+		rad_to_deg(wrapf(_view_yaw(look_camera.global_transform.basis) - _view_yaw(turned.basis), -PI, PI)),
+		before_yaw, explorer.look_pitch, _view_yaw(control.basis), rad_to_deg(turned_yaw),
+		control.origin.distance_to(turned.origin),
+	])
+	var scan := _scan(look_camera, control_camera)
+	print("MATS182 SCAN meshes=%d in_turn_view=%d new_materials=%d" % [
+		scan.meshes, scan.in_turn, (scan.found as Array).size(),
+	])
+	# Diagnostic (piece 252): the control view read one frame after the yaw goes
+	# back has the right basis but the turned camera position, because the chase
+	# camera orbits the head. Counting against it shows whether the count comes
+	# from the camera settling rather than from the turn. Audit 251 counted the
+	# turn twice and got 6 at 1920 and 21 from a basis turned by the yaw delta.
+	await _frames(1)
+	var late_camera := _view_camera()
+	late_camera.global_transform = explorer.camera.global_transform
+	var late := _scan(look_camera, late_camera)
+	print("MATS182 LATE late_yaw=%.4f late_camera_moved=%.4f new_against_late=%d" % [
+		_view_yaw(late_camera.global_transform.basis),
+		late_camera.global_transform.origin.distance_to(turned.origin),
+		(late.found as Array).size(),
+	])
+	late_camera.queue_free()
 	look_camera.queue_free()
-	return found
+	control_camera.queue_free()
+	var list: Array[Dictionary] = []
+	for entry: Dictionary in scan.found:
+		list.append(entry)
+	return list
 
 
 func _time_frame() -> float:
@@ -88,12 +168,8 @@ func _scenario() -> void:
 		await physics_frame
 		waited += 1
 	_check(is_instance_valid(explorer) and explorer.active, "Control arrives")
-	print("MATS182 LOOK_GAIN per_px=%.6f canvas=%.6f step=%.4f sensitivity=%.2f" % [
-		explorer.look_gain_per_pixel() / look_window_scale(), explorer.look_gain_per_pixel(),
-		Explorer.LOOK_STEP, explorer.sensitivity,
-	])
 	await _frames(4)
-	var list := _candidates()
+	var list: Array[Dictionary] = await _candidates()
 	print("MATS182 candidates=%d" % list.size())
 	_check(not list.is_empty(), "The turn brings new material into view")
 	# One probe prop in front of the child. A surface override with the same

@@ -1,0 +1,159 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF warm audio=0
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=9
+PERF warm turn=2070
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=224
+LOOK_GAIN unmeasured (200 injected pixels did not move the view, 3 attempts)
+PERF opening_found total=1.1 tree=0.1 nav=0.0 line=0.7 status=0.3
+PERF opening_found total=0.3 tree=0.1 nav=0.0 line=0.0 status=0.2
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.0 status=0.5
+PERF opening_complete total=2.4 tree=0.0 cheer=0.5 line=0.8 visibility=1.1 bloom=0.0
+PERF warm sprites=20
+PERF warm sprites=1249
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=169.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=214.4
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=224.8
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=519 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_FRAME boulders=4 stones=2 canopy=6 gate=1
+WORDS_TRAILS routes=10 kerb=175 straw=418 boulders=10 posts=6 lanterns=3 lights=3
+CACHE221 miss zone=words mem_mb=246.9
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PERF warm hud=13915
+WORDS_FARWARM ms=3226 from=(16.0,-30.3)
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=259.7
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+GROVE_ANSWER spot=(0.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_EDGES instances=18 spawn=(0.0, -0.100153, 32.0) ahead=(-0.287348, 0.0, -0.957826) first=(-3.696327, -0.020292, 31.85606)
+CACHE221 miss zone=grove mem_mb=285.1
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+PERF warm previews=4454
+PERF warmup total=21929
+PERF control total=46778 veil=21929 started=5593
+LOOK_GAIN per_px=0.003240 source=MODEL (unmeasured; step x slider / window scale 1.0000)
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=288.0
+StageDressing: Puzzle0Closed replaced 8 plate(s)
+StageDressing: Puzzle0Open replaced 6 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StageDressing: peaks-puzzles replaced 34 plate(s)
+PEAKS_DRESS clumps=481 snow=15 shards=51 boulders=15 kerb=29 blooms=38 posts=5
+CACHE221 miss zone=peaks mem_mb=306.8
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000450 ambient=0.500
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=268.8
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=307.8
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=289.2
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+CACHE221 miss zone=cove mem_mb=311.4
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@11089 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@11098 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11106 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@11117 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=288.8
+StageDressing: Puzzle0Closed replaced 5 plate(s)
+StageDressing: Puzzle0Open replaced 5 plate(s)
+StageDressing: Puzzle1Closed replaced 10 plate(s)
+StageDressing: Puzzle1Open replaced 10 plate(s)
+StageDressing: grove-puzzles replaced 30 plate(s)
+GROVE_ANSWER spot=(0.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_EDGES instances=18 spawn=(0.0, -0.100153, 32.0) ahead=(-0.287348, 0.0, -0.957826) first=(-3.696327, -0.020292, 31.85606)
+CACHE221 miss zone=grove mem_mb=312.5
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000220 ambient=0.540
+CACHE234 drop cached=2 mem_mb=222.2
+Character beats smoke: 0 failure(s), mouse look moves=16 fallbacks=0
