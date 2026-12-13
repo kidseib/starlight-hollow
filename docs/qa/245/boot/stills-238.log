@@ -1,0 +1,150 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=120.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (injected motion did not move the view); using 0.0027
+LOOK_GAIN per_px=0.002700 sensitivity=1.20
+PERF warm audio=12
+PERF warm unhidden=9 of 906 radius=8
+PERF warm unhide=13
+PERF warm turn=1454
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=6
+PERF warm labels=471
+PERF warm sprites=20
+PERF warm sprites=1026
+PERF warm hud=160
+PERF warm previews=42
+PERF warmup total=3186
+PERF control total=6962 veil=3186 started=27495
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, -1.0, 11.0)
+S238_SAVE base=user://qa-1797167758-15525 tag=1155
+S238_AIM flag=find-meadow-rock dot=0.965 cam=(7.0, 3.0, -11.0) find=(15.0, -1.0, -17.0) dist=10.30 visible=true
+S238_SIZE name=238-01-meadow-rock px=68.7 of 1050
+ROUTE_RUN reset
+S238_SHOT name=238-01-meadow-rock size=(1920, 1050) hud=(1184.0, 648.0)
+S238_AT name=238-01-meadow-rock px=(1066.0, 346.0) crop=(756, 116)
+S238_AIM flag=find-market-stall dot=0.965 cam=(4.0, 3.0, 11.0) find=(13.0, -1.0, 15.0) dist=10.31 visible=true
+S238_SIZE name=238-02-market-drop px=68.6 of 1050
+S238_SHOT name=238-02-market-drop size=(1920, 1050) hud=(1184.0, 648.0)
+S238_AT name=238-02-market-drop px=(1067.0, 346.0) crop=(756, 116)
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=177.5
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=222.2
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PASS: The child reaches falls
+S238_AIM flag=find-falls-wind dot=0.980 cam=(19.0, 10.0, 32.0) find=(24.0, 5.0, 36.0) dist=7.67 visible=true
+S238_SIZE name=238-03-falls-ledge px=80.6 of 1050
+S238_SHOT name=238-03-falls-ledge size=(1920, 1050) hud=(1184.0, 648.0)
+S238_AT name=238-03-falls-ledge px=(1047.0, 394.0) crop=(736, 164)
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=233.0
+StageDressing: Puzzle0Closed replaced 8 plate(s)
+StageDressing: Puzzle0Open replaced 6 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StageDressing: peaks-puzzles replaced 34 plate(s)
+PEAKS_DRESS clumps=481 snow=15 shards=51 boulders=15 kerb=29 blooms=38 posts=5
+CACHE221 miss zone=peaks mem_mb=250.7
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000450 ambient=0.500
+PASS: The child reaches peaks
+ROUTE_RUN reset
+S238_AIM flag=find-peaks-cairn dot=0.965 cam=(-12.0, 4.0, -4.0) find=(-13.0, -1.0, -14.0) dist=10.32 visible=true
+S238_SIZE name=238-04-peaks-cairn px=61.1 of 1050
+S238_SHOT name=238-04-peaks-cairn size=(1920, 1050) hud=(1184.0, 648.0)
+S238_AT name=238-04-peaks-cairn px=(1056.0, 365.0) crop=(746, 135)
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=258.5
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=519 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_FRAME boulders=4 stones=2 canopy=6 gate=1
+WORDS_TRAILS routes=10 kerb=175 straw=418 boulders=10 posts=6 lanterns=3 lights=3
+CACHE221 miss zone=words mem_mb=280.3
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+WORDS_FARWARM ms=3017 from=(16.0,-30.3)
+PASS: The child reaches words
+S238_AIM flag=find-words-shade dot=0.965 cam=(9.0, 4.0, 18.0) find=(18.0, 0.0, 23.0) dist=10.30 visible=true
+S238_SIZE name=238-05-words-shade px=68.7 of 1050
+S238_SHOT name=238-05-words-shade size=(1920, 1050) hud=(1184.0, 648.0)
+S238_AT name=238-05-words-shade px=(1066.0, 346.0) crop=(756, 116)
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=284.4
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 18 plate(s)
+StageDressing: Puzzle0Open replaced 18 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StageDressing: cove-puzzles replaced 38 plate(s)
+StaticGeometryBatch: Puzzle0Closed 233 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle0Open 197 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Closed 9 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 10 meshes -> 8 draw(s)
+CoveStaticBatch: 4 group(s), 449 source mesh(es) -> 39 draw(s)
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend3 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+CACHE221 miss zone=cove mem_mb=309.1
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000300 ambient=0.560
+StaticGeometryBatch: @Node3D@7455 7 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@7464 7 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@7472 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@7483 5 meshes -> 2 draw(s)
+StaticGeometryBatch: cove-count 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-add 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-take 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-match 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-more 16 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-memory 16 meshes -> 3 draw(s)
+StaticGeometryBatch: cove-pebbles 18 meshes -> 4 draw(s)
+StaticGeometryBatch: cove-tide 20 meshes -> 4 draw(s)
+PASS: The child reaches cove
+ROUTE_RUN reset
+S238_AIM flag=find-cove-pool dot=0.965 cam=(8.0, 5.0, 13.0) find=(14.0, 1.0, 6.0) dist=10.31 visible=true
+S238_SIZE name=238-06-cove-pool px=68.6 of 1050
+S238_SHOT name=238-06-cove-pool size=(1920, 1050) hud=(1184.0, 648.0)
+S238_AT name=238-06-cove-pool px=(1067.0, 346.0) crop=(756, 116)
+S238_STILLS_DONE
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=222.1
+QA qa_238_secrets: 5 check(s), 0 failure(s), 113 s

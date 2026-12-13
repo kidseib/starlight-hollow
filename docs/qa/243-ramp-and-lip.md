@@ -14,6 +14,12 @@ way to the sluice, and a 24-heading lip sweep that let her out at 14 headings bu
 would not reproduce. Both are closed here, and each has a root cause measured in
 the running game, not inferred.
 
+**Corrections, audit 244.** Three lines below were wrong and are fixed where they
+stand, with the old claim left visible: the ribbon is **not** entirely below the
+walkable surface, the skirt log prints **+10.55 / +10.79** and not the arithmetic,
+and "0.33 m inside" is **0.33–0.61 m to the wall face**. Audit 244
+(`docs/qa/244-audit-243.md`) found them; no code changed for any of them.
+
 ## 1. Fault 1 — the sluice ramp's foot
 
 **What a child met.** A plain walk from the path toward the gate stopped 2.13 m
@@ -84,8 +90,9 @@ spawn as its end position.
 
 1. **No heading gets out through the wall.** 24 headings per zone, **one heading
    per run** (48 runs, `docs/qa/243/lip2/`), standing 3 m inside the lip on the
-   ground, W only. Every one of the 48 stops **0.33 m inside the ring** — her own
-   radius against the ribbon — and none snaps:
+   ground, W only. Every one of the 48 stops with her body against the ribbon —
+   **0.33–0.61 m to the wall face** by audit 244's own chest rays, 0.35–0.90 m from
+   her centre to the polyline — and none snaps:
    `S243_LIP … far_r 46.67 of 47.00, depth +0.33`. The escapes do not reproduce,
    one per run, in either zone.
 2. **The "outside" test was a radius, not the wall.** The ribbon is a polyline
@@ -113,10 +120,12 @@ spawn as its end position.
 
 **The fix, at the source.** The skirt is now its own number, `RIM_DEPTH := 6.0`
 below the lip, and the height above the lip is `RIM_ABOVE := 5.0` — the same top
-11.54 shipped, so nothing above the rim moved. Collision only, invisible, and
-entirely below the walkable surface, so it cannot take a path from the child or
-reshape a view. The dead `RIM_INSET := 0.45` constant is deleted: it was declared
-and never read, and 241's note wrongly described the wall as inset.
+11.54 shipped, so nothing above the rim moved. Collision only and invisible: only
+the **new skirt** is below the walkable surface, and the ribbon's top still stands
+**5.73 m** above the lip at the Falls and **6.23 m** at the Cove. It cannot take a
+path from the child or reshape a view. The dead `RIM_INSET := 0.45` constant is
+deleted: it was declared and never read, and 241's note wrongly described the wall
+as inset.
 
 **A trap on the way, found and fixed.** The old code had one constant,
 `RIM_HEIGHT := 6.0`, added to the **bottom** of the strip. So the wall was 6 m tall
@@ -128,10 +137,18 @@ first version of this fix did exactly that, and heading 12 walked straight out
 probe's wall ray confirms the ribbon is back in front of her:
 `S243_WALLRAY dist=3.00 body=RimWall`.
 
-Measured after the change (`docs/qa/243/skirt-after.log`): the smallest gap between
-the ground and the ribbon's bottom is **+4.55 m** at the Falls and **+4.79 m** at
-the Cove, all 24 headings each; the ribbon's mesh is 13.02 m tall at the Falls
-(`aabb y −7.30 … +5.72`) and 12.73 m at the Cove.
+Measured after the change (`docs/qa/243/skirt-final.log`, this tree, `skirt falls`
+and `skirt cove`): the ribbon reaches below the ground all round both rings — the
+worst point is **4.55 m** under it at the Falls (`i=0`, ground −2.31) and **4.79 m**
+at the Cove (`i=6`, ground −0.76), all 24 headings each.
+
+The earlier `docs/qa/243/skirt-after.log` does **not** print those figures. It
+prints `S243_SKIRT_WORST zone=falls i=0 gap=+10.55` and
+`zone=cove i=6 gap=+10.79`, where `gap` is the ground height minus the ribbon's
+bottom vertex. Those two readings are **6.00 m more** than the shipped skirt gives
+at the same points, which is what a 12 m skirt would print; the log does not
+record its own depth, so it is not the 6 m build's number. The ribbon's mesh is
+13.02 m tall at the Falls (`aabb y −7.30 … +5.72`) and 12.73 m at the Cove.
 
 The Words shares this builder, so its ribbon is 12 m deep as well. Nothing about
 the Words changed above the lip: its build line is the same 96 points, one shape
@@ -194,8 +211,11 @@ reaches, `depth` her signed distance to the wall (+ inside), `y` her feet's rang
 | falls | 22 | 47.00 | 46.64 | -0.36 | +0.33 | [0.18,0.55] | no |
 | falls | 23 | 47.00 | 46.69 | -0.31 | +0.33 | [-0.01,0.33] | no |
 
-All 48 runs: **0 out, 0 snapped, 0 FAIL lines**. Every heading ends with her body 0.33 m
-inside the wall — her own radius against it, the same contact the 241 probe measured.
+All 48 runs: **0 out, 0 snapped, 0 FAIL lines**. Every heading ends with her body
+against the wall: **0.33–0.61 m to the face** and **0.35–0.90 m from her centre to
+the ribbon** by audit 244's chest rays — her own radius against it, the same contact
+the 241 probe measured. The `depth` column above is this probe's own signed reading,
+which lands on her radius; it is not a second measurement of the face.
 Two rows look odd and are not:
 
 - **Falls, heading 3 (45°)** ends 3.17 m *inside* the ring, not 0.33. The outline has

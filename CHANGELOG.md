@@ -14,6 +14,8 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **Build 11.55 is the first build where you walk up to the mill gate, and the edge of the Falls and the Cove holds at every angle.**
+- **The edge holds whichever way you walk at it.** The invisible edge under the lip of the Falls and of the Cove now reaches far below the ground all the way round, so there is no gap at its base at any point. Nothing new is drawn: the edge still looks like the ground ending.
 - **You can walk up to the mill gate.** The little plank ramp by the mill used to start a step above the ground, so you had to jump onto it. It now meets the grass at its foot and the deck at its top, so you walk up to the gate, and through it when the gate is open.
 - **The edge of the Falls and the Cove holds all the way round.** Under the low shelf at the Falls, the invisible edge had a hand's width of daylight at its base. It now reaches well below the ground, so there is nowhere to slip under it. Nothing new is drawn.
 - **The mill gate has to be opened, not jumped.** The gate by the mill wheel is as tall as its frame now, so you cannot hop over it or float past it while it is shut. Open the handle and you walk through.
