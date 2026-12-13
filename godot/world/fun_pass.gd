@@ -394,13 +394,21 @@ func _take_pickup(index: int) -> void:
 	interaction_times.append(_time)
 	var node: Node3D = item.node
 	_note_touch("pickup", node)
-	_play(420.0 if item.big else 840.0, node.global_position, 0.22, -3.0)
-	_burst(node.global_position, Color("#ffe58c"))
-	if is_instance_valid(player):
-		player.fun_feedback(0.45 if item.big else 0.25, "pickup")
+	pickup_answer(node.global_position, item.big)
 	_tween_pop(node)
 	if is_instance_valid(item.target):
 		item.target.set_deferred("collision_layer", 0)
+
+
+## Piece 229: the answer a pickup gives, in one place. The dropped bundle is
+## lifted by a held hand instead of by walking into it, and it must answer
+## exactly like the pickups beside it — the same tone, the same spark and the
+## same camera kick — so this is the one function both callers run.
+func pickup_answer(at: Vector3, big := false) -> void:
+	_play(420.0 if big else 840.0, at, 0.22, -3.0)
+	_burst(at, Color("#ffe58c"))
+	if is_instance_valid(player):
+		player.fun_feedback(0.45 if big else 0.25, "pickup")
 	feedback_count += 1
 
 

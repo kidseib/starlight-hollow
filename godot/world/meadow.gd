@@ -52,6 +52,8 @@ var sound: AdventureSound
 var opening: OpeningQuest
 var star_lantern: StarlightLantern
 var meadow_return_lantern: MeadowReturnLantern
+## Piece 229: the dropped bundle beside the first stretch of path.
+var bundle: Node3D
 var opening_step := -1
 var opening_origin := Vector3.ZERO
 var opening_yaw := 0.0
@@ -354,6 +356,16 @@ func _ready() -> void:
 	# lantern is already paid, and it cannot read `game` before this call.
 	meadow_return_lantern.setup(self, explorer, star_lantern)
 	add_child(meadow_return_lantern)
+	# Piece 229: one small thing a child can only lift by holding the interact
+	# button on it. It lives on the Meadow's own ground under `world`, not on the
+	# island, so a zone rebuild can never bring back what the save already took.
+	bundle = preload("res://world/adventure/meadow_bundle.gd").new()
+	bundle.name = "MeadowDroppedBundle"
+	bundle.setup(self, explorer)
+	if is_instance_valid(world):
+		world.add_child(bundle)
+	else:
+		add_child(bundle)
 	cold_open = ColdOpen.new()
 	cold_open.setup(catalog.zones["meadow"].opening.get("cold_open", {}))
 	if DisplayServer.get_name() != "headless":
@@ -2532,6 +2544,14 @@ func _update_prompt() -> void:
 		hud.set_prompt("")
 		return
 	var message := ""
+	# Piece 229: the dropped bundle asks for a held hand, and only while the child
+	# is beside it. It is the first thing asked, because standing next to it is the
+	# whole moment.
+	if is_instance_valid(bundle):
+		message = bundle.prompt_text()
+	if not message.is_empty():
+		hud.set_prompt(message)
+		return
 	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
 		message = "✦  Plant the golden star at the Star Tree"
 	elif island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
