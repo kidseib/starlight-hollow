@@ -73,6 +73,11 @@ func _ready() -> void:
 		"trail-star": _tone([783.99], 0.38, 0.20),
 		"trail-leaf": _tone([659.25], 0.38, 0.20),
 		"trail-motif": _tone([523.25, 783.99, 659.25], 1.14, 0.20),
+		# 238: a find's own chime. Two notes, lower than the pickup's own answer and
+		# softer than the trail motif, because a find is quiet and nothing else in
+		# the game answers with this shape. It carries the whole reward: a find has
+		# no line (see `found_secret.gd`).
+		"find": _tone([783.99, 1046.5], 0.55, 0.16),
 		"route-note-1": _tone([659.25], 0.18, 0.18),
 		"route-note-2": _tone([783.99], 0.18, 0.18),
 		"route-note-3": _tone([987.77], 0.18, 0.18),

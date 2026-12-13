@@ -54,6 +54,12 @@ var star_lantern: StarlightLantern
 var meadow_return_lantern: MeadowReturnLantern
 ## Piece 229: the dropped bundle beside the first stretch of path.
 var bundle: Node3D
+## Piece 238: the two finds in the Meadow's own world — a stone behind a rock on
+## the way to the east arch, and a honey drop behind a crate at the market's end.
+## The first spot tried stood in the pond: the still showed a pale block in blue
+## water, so the stand moved to the open grass on the east side.
+var find_stone: Node3D
+var find_market: Node3D
 var opening_step := -1
 var opening_origin := Vector3.ZERO
 var opening_yaw := 0.0
@@ -377,6 +383,7 @@ func _ready() -> void:
 		world.add_child(bundle)
 	else:
 		add_child(bundle)
+	_add_finds()
 	cold_open = ColdOpen.new()
 	cold_open.setup(catalog.zones["meadow"].opening.get("cold_open", {}))
 	if DisplayServer.get_name() != "headless":
@@ -1741,6 +1748,10 @@ func _build_island(id: String) -> void:
 			if is_instance_valid(sound):
 				sound.effect(name)
 		)
+	island.find_taken.connect(func(_at: Vector3) -> void:
+		if is_instance_valid(sound):
+			sound.effect("find")
+	)
 	if is_instance_valid(island.wishing_lights):
 		island.wishing_lights.changed.connect(_refresh_status)
 		island.wishing_lights.chime.connect(sound.effect)
@@ -2588,6 +2599,60 @@ func _glide_blocked() -> bool:
 	return is_instance_valid(entry_beat)
 
 
+## Piece 238: the two finds that stand in the Meadow's own world. Both live under
+## `world` for the bundle's reason — a zone rebuild must never bring back what the
+## save already took — and both are the same prop, so a child meets one shape
+## twice before she meets it in another zone.
+func _add_finds() -> void:
+	var stone := preload("res://world/adventure/found_secret.gd").new()
+	stone.name = "MeadowFoundStone"
+	stone.setup(progress, {
+		"zone": "meadow",
+		"flag": "find-meadow-rock",
+		"at": Vector3(16.0, 0.0, -16.0),
+		"kind": "stone-with-hole",
+		"cover": "rock",
+		"find_at": Vector3(0.92, 0.0, -0.30),
+		"yaw": 2.4,
+	})
+	stone.bind(explorer, _opening_arc)
+	find_stone = stone
+	_place_find(stone)
+	# The market's own end: the drop sits on the grass beside the right-hand end
+	# of the counter, where a child walks round to read the jars from the side,
+	# hidden behind a crate. Its spot comes from the market's own frame, so moving
+	# the market would move the find with it.
+	var local := Vector3(4.20, 0.0, 1.40)
+	var spot := Vector3(7.6, 0.0, 11.4)
+	if is_instance_valid(market):
+		var yaw: float = market.rotation.y
+		spot = market.position + Vector3(local.x * cos(yaw) + local.z * sin(yaw), 0.0, -local.x * sin(yaw) + local.z * cos(yaw))
+	var drop := preload("res://world/adventure/found_secret.gd").new()
+	drop.name = "MarketFoundDrop"
+	drop.setup(progress, {
+		"zone": "meadow",
+		"flag": "find-market-stall",
+		"at": spot,
+		"kind": "honey-drop",
+		"cover": "crate",
+		"find_at": Vector3(0.66, 0.0, 0.30),
+	})
+	drop.bind(explorer, _opening_arc)
+	find_market = drop
+	_place_find(drop)
+
+
+func _place_find(node: Node3D) -> void:
+	node.found.connect(func(_at: Vector3) -> void:
+		if is_instance_valid(sound):
+			sound.effect("find")
+	)
+	if is_instance_valid(world):
+		world.add_child(node)
+	else:
+		add_child(node)
+
+
 func _update_prompt() -> void:
 	explorer.glide_blocked = _glide_blocked()
 	# The first three zones demonstrate with a warm stone or prop, never with a
@@ -2602,6 +2667,14 @@ func _update_prompt() -> void:
 	# whole moment.
 	if is_instance_valid(bundle):
 		message = bundle.prompt_text()
+	if message.is_empty() and is_instance_valid(find_stone):
+		message = find_stone.prompt_text()
+	if message.is_empty() and is_instance_valid(find_market):
+		message = find_market.prompt_text()
+	# Piece 238: a find inside the current zone writes its own line, in its own
+	# zone, the same way every other prop's prompt is written.
+	if message.is_empty() and is_instance_valid(island):
+		message = island.nearest_find_prompt(explorer.position)
 	if not message.is_empty():
 		hud.set_prompt(message)
 		return

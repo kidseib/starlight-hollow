@@ -12,6 +12,9 @@ signal sparkle_found(id: String)
 signal bundle_gathered(kind: String)
 signal shard_found(line: Array)
 signal lantern_lit(id: String)
+## 238: a find was taken. The meadow answers with the chime; the zone says
+## nothing, because a find has no line (see `found_secret.gd`).
+signal find_taken(at: Vector3)
 ## True while the zone's story lantern is dark: the Eater's hum runs under the
 ## wind, and stops when the child lights it.
 signal lantern_state(dark: bool)
@@ -163,6 +166,10 @@ var landmark_target: ZapTarget
 var landmark_rotor: Node3D
 var landmark_parts: LandmarkArtBuilder.Parts
 var keepsake: IslandKeepsake
+## 238: one small thing to find per zone. Four of the six live in an island;
+## the meadow's stone and the market's honey drop are hub props.
+var finds: Array[FoundSecret] = []
+var find_ledge: Node3D = null
 var storybook_leaves: Array[Node3D] = []
 var wonder_line: Array = []
 var wonder_cooldown := 0.0
@@ -396,6 +403,7 @@ func _ready() -> void:
 		add_child(wishing_lights)
 		wishing_lights.build(checkpoint, _ground_at)
 		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+	_add_finds()
 	_add_return_lantern()
 	update_berry()
 	if id == "words":
@@ -619,6 +627,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 		update_berry()
 	_tick_return_lantern(delta, explorer)
 	_tick_curios(delta, explorer)
+	_tick_finds(explorer)
 	if is_instance_valid(berry):
 		berry.position.y = float(berry.get_meta("hover_y")) + sin(time * 2.4) * 0.21
 		berry.rotation.y += delta * 0.85
@@ -3531,6 +3540,154 @@ func refresh_portals() -> Array[String]:
 
 func unlock_hollow() -> void:
 	refresh_portals()
+
+
+## 238: the four finds that live inside an island. Each is a small built thing in
+## ground the placement scan found empty, 2–12 m off the worn trail, and each is
+## taken with the bundle's own hold, so no control is added and the pad and the
+## touch button already work.
+##
+## The Falls' find is the glide-only one: it sits on the top of a new stone pillar
+## two metres below the wind perch, seven and a half metres out from the perch's
+## edge. A jump from that edge carries about six metres and lands on the Falls
+## floor; the sail carries her onto the top. `docs/qa/238-secrets.md` holds the
+## numbers, and the meadow's own stone and the market's honey drop are built by
+## the hub because they stand in the Meadow's world.
+const FINDS := {
+	"falls": {
+		"flag": "find-falls-wind",
+		"kind": "wind-shell",
+		"cover": "ledge",
+		"ledge": true,
+	},
+	"peaks": {
+		"flag": "find-peaks-cairn",
+		"at": Vector3(-14.0, 0.0, -14.0),
+		"kind": "tin-bell",
+		"cover": "cairn",
+		"find_at": Vector3(0.52, 0.0, 0.42),
+		"yaw": 0.4,
+	},
+	"words": {
+		"flag": "find-words-shade",
+		"at": Vector3(18.0, 0.0, 22.0),
+		"kind": "paper-bird",
+		"cover": "board",
+		"find_at": Vector3(0.10, 0.0, 0.42),
+		"yaw": -0.6,
+	},
+	"cove": {
+		"flag": "find-cove-pool",
+		"at": Vector3(14.0, 0.0, 6.0),
+		"kind": "sea-glass",
+		"cover": "pool",
+		"yaw": 0.0,
+	},
+}
+## The wind ledge, in plan. Its top is two metres under the perch's own top; its
+## near edge stands 10.5 m from the take-off on the perch's rim, which is 0.8 m
+## past the furthest a plain jump from that rim reaches (9.7 m, measured), and it
+## is deep enough that the sail's own landing (12.7 m, measured) is well inside
+## it. `docs/qa/238-secrets.md` holds both numbers.
+const FIND_LEDGE := Vector3(24.0, 0.0, 36.2)
+const FIND_LEDGE_SIZE := Vector2(6.0, 7.5)
+## 1.3 m: the drop sets both reaches. A bigger drop lets the jump reach further
+## (it falls longer) while the sail reaches much further still, so the window
+## between them is narrow at a small drop and wide at a large one — but a large
+## drop pushes the sail past any ledge short enough to read as a ledge.
+const FIND_LEDGE_DROP := 1.3
+
+
+func _add_finds() -> void:
+	if not FINDS.has(id):
+		return
+	var spec: Dictionary = FINDS[id].duplicate()
+	spec["zone"] = id
+	if bool(spec.get("ledge", false)):
+		_add_find_ledge()
+		if not is_instance_valid(find_ledge):
+			return
+		spec["at"] = Vector3(FIND_LEDGE.x, find_ledge.get_meta("top", 0.0), FIND_LEDGE.z)
+		spec["on_top"] = true
+	var find := FoundSecret.new()
+	find.name = "Find"
+	find.setup(checkpoint, spec)
+	find.found.connect(func(at: Vector3) -> void: find_taken.emit(at))
+	add_child(find)
+	finds.append(find)
+
+
+## The glide-only ledge. A stone pillar in the empty grass north-east of the wind
+## perch, its top two metres below the perch's: close enough that the child on the
+## perch sees it and wants it, far enough that only the sail crosses the gap.
+## Solid on purpose — it is the one surface in this piece a child lands on —
+## layer 1, mask 0, exactly like the perch's own body.
+func _add_find_ledge() -> void:
+	var ground := _terrain_height(FIND_LEDGE.x, FIND_LEDGE.z)
+	if not is_finite(ground):
+		ground = _ground_at(FIND_LEDGE.x, FIND_LEDGE.z)
+	# The far half of the sill overhangs the slope into the valley, so the stone
+	# is rooted at the lowest ground under its own footprint, not at the middle.
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		var sample := _terrain_height(FIND_LEDGE.x + corner.x * FIND_LEDGE_SIZE.x * 0.5, FIND_LEDGE.z + corner.y * FIND_LEDGE_SIZE.y * 0.5)
+		if is_finite(sample):
+			ground = minf(ground, sample)
+	var perch_top := ground + 6.45
+	if is_instance_valid(wind_perch):
+		perch_top = wind_perch.position.y + 6.45
+	var top := perch_top - FIND_LEDGE_DROP
+	# The foot sits a metre into the ground so the stone cannot show a gap on a
+	# slope; the top is what the child stands on and what the probe reads.
+	var foot := ground - 1.0
+	var height := maxf(1.2, top - foot)
+	var stone := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.34), 0.92)
+	var pale := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lightened(0.06), 0.92)
+	var moss := Scenery.material(Color("#6f8f52"), 0.10)
+	find_ledge = Node3D.new()
+	find_ledge.name = "FindLedge"
+	find_ledge.set_meta("top", foot + height)
+	find_ledge.position = Vector3(FIND_LEDGE.x, foot, FIND_LEDGE.z)
+	add_child(find_ledge)
+	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x, height, FIND_LEDGE_SIZE.y), Vector3(0, height * 0.5, 0), stone)
+	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x + 0.3, 0.20, FIND_LEDGE_SIZE.y + 0.3), Vector3(0, height - 0.10, 0), pale)
+	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x - 0.4, 0.06, FIND_LEDGE_SIZE.y - 0.4), Vector3(0, height + 0.01, 0), moss)
+	# A fallen stone at its foot and two chips in the face, so it is a rock in the
+	# Falls band and not a floating block.
+	var foot_rock := Scenery.box(find_ledge, Vector3(1.1, 0.62, 0.95), Vector3(-2.05, 1.30, 1.25), stone)
+	foot_rock.rotation.y = 0.4
+	var chip := Scenery.box(find_ledge, Vector3(0.7, 0.5, 0.6), Vector3(1.85, 1.55, -1.15), pale)
+	chip.rotation.y = -0.3
+	var body := StaticBody3D.new()
+	body.name = "FindLedgeBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(FIND_LEDGE_SIZE.x + 0.3, height, FIND_LEDGE_SIZE.y + 0.3)
+	shape.shape = box
+	shape.position = Vector3(0, height * 0.5, 0)
+	body.add_child(shape)
+	find_ledge.add_child(body)
+
+
+## The HUD line for the nearest find in reach, or empty. The meadow asks the
+## zone for this, so a find's prompt is written in one place like every other.
+func nearest_find_prompt(at: Vector3) -> String:
+	for find in finds:
+		if not is_instance_valid(find):
+			continue
+		var line := find.prompt_text()
+		if not line.is_empty():
+			return line
+	return ""
+
+
+## 238: the finds tick themselves; the island only hands each one the child,
+## because a zone is built before the meadow passes the player in.
+func _tick_finds(player: Explorer) -> void:
+	for find in finds:
+		if is_instance_valid(find) and find.explorer != player:
+			find.bind(player)
 
 
 func _add_curios() -> void:
