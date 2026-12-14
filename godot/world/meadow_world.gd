@@ -118,11 +118,9 @@ func _batch_static_art() -> void:
 		total.nodes += int(report.nodes)
 	print("STATIC263 merge=on groups=%d sources=%d batches=%d kept=%s" % [
 		int(total.groups), int(total.sources), int(total.nodes), ",".join(skipped)])
-	# 299: the flat pass, across the authored groups, for the meshes the group pass
-	# cannot reach. `STARLIGHT_QA_NO_FLAT_MERGE=1` turns it off for an A/B.
-	var flat: Dictionary = StaticGeometryBatch.merge_flat(self)
-	if int(flat.sources) > 0:
-		print("STATIC299 flat world sources=%d batches=%d" % [int(flat.sources), int(flat.nodes)])
+	# 299's flat pass across the authored groups was removed in 301: it merged the
+	# trees and the crown-density check could no longer find them, and it bought no
+	# time (299 measured 24,285 ms with it off against 24,466 ms with it on).
 
 
 func set_active(active: bool) -> void:
