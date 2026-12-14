@@ -13,8 +13,23 @@ param(
     [string]$Godot = "",
     [string]$Out = "build/qa/windows",
     [string[]]$Scenario = @(),
+    [string[]]$Env = @(),
     [switch]$GpuProfile
 )
+
+# 269: a switch that is claimed must be a switch that is set. 268 lost a whole
+# experiment because this runner had no way to pass an environment variable and
+# the run silently went out with the switch off. Every KEY=VALUE here is set in
+# this process before any child starts, so the child inherits it; the value is
+# echoed once so the log says what the run was given.
+foreach ($pair in $Env) {
+    $split = $pair.Split("=", 2)
+    if ($split.Count -ne 2 -or $split[0].Trim() -eq "") {
+        throw "-Env expects KEY=VALUE, got '$pair'"
+    }
+    Set-Item -Path "env:$($split[0].Trim())" -Value $split[1]
+    Write-Output "env  $($split[0].Trim())=$($split[1])"
+}
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "../../..")).Path
@@ -49,6 +64,9 @@ try {
             # on stderr must not become a terminating NativeCommandError.
             $arguments = @("--path", $root, "--audio-driver", "Dummy", "--resolution", "1280x720", "--qa-no-focus-pause")
             if ($GpuProfile) { $arguments += "--gpu-profile" }
+            # 269: the switch is passed to the child through the environment above;
+            # this line makes the log say so next to the run it belongs to.
+            if ($Env.Count -gt 0) { Write-Output "env  $($Env -join ' ')" }
             $arguments += @("--script", "res://$script", "--", $outPath)
             $errLog = "$log.err"
             $process = Start-Process -FilePath $Godot -ArgumentList $arguments -NoNewWindow -Wait -PassThru `

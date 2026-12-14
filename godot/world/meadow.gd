@@ -1232,10 +1232,17 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 		if not line_queue.is_empty() or not queued_recording.is_empty():
 			get_tree().create_timer(hold).timeout.connect(_finish_recording)
 		return
-	voice.stream = clip
-	voice.play()
+	# 269: two measurement switches, both off in play, so the frame a line lands on
+	# can be split into its parts. `NO_VOICE` keeps the caption and skips the voice
+	# stream; `CAPTION_TEXT_ONLY` keeps the voice and lays out eight characters
+	# instead of the whole line. Neither changes what a child hears or reads.
+	var skip_voice := OS.get_environment("STARLIGHT_QA_NO_VOICE") == "1"
+	var short_caption := OS.get_environment("STARLIGHT_QA_CAPTION_TEXT_ONLY") == "1"
+	if not skip_voice:
+		voice.stream = clip
+		voice.play()
 	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "voice", caption.left(56))
-	hud.say(caption, clip.get_length())
+	hud.say(caption.left(8) if short_caption else caption, clip.get_length())
 	QaFirstFive.mark("speak.voice", mark_started)
 
 
