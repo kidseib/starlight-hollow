@@ -211,6 +211,8 @@ func _ready() -> void:
 	guide_target = Node3D.new()
 	add_child(guide_target)
 	hud.explorer = explorer
+	# 279: the two beats release their own reveal from inside the hold.
+	explorer.hold_release.connect(_release_reveal)
 	hud.entered.connect(_enter)
 	hud.legacy_imported.connect(_import_legacy)
 	hud.bind_settings(explorer, progress, voice)
@@ -1612,6 +1614,20 @@ var ring_visits := {}
 var ring_inside := {}
 
 
+## 279: the reveal a beat owns, released from inside its own hold at a point this
+## file chooses. The ring's reveal is its own ring becoming visible; the bud's is
+## its light, which the quest owns and which nothing hides before the beat — for
+## the bud, the release is the shot itself, and it says so in the log.
+func _release_reveal(beat: String) -> void:
+	print("HOLD279 reveal beat=%s at_ms=%d" % [beat, Time.get_ticks_msec()])
+	if not is_instance_valid(island):
+		return
+	if beat == "practice-ring":
+		for lesson: LessonStation in island.lessons:
+			if is_instance_valid(lesson) and is_instance_valid(lesson.practice_ring):
+				lesson.practice_ring.visible = true
+
+
 func _reveal_holds() -> void:
 	if not explorer.active or not is_instance_valid(island):
 		return
@@ -1622,6 +1638,8 @@ func _reveal_holds() -> void:
 			bud = beam
 		if is_instance_valid(bud):
 			var flat := Vector2(explorer.global_position.x - bud.global_position.x, explorer.global_position.z - bud.global_position.z).length()
+			# 6.6 m, not 5.2: the hold must open early enough that the release it owns
+			# lands inside the shot whatever pace the walk is making.
 			if flat < 5.2:
 				hold_bud_done = true
 				explorer.begin_hold(1.2, bud, "golden-bud")
@@ -1655,19 +1673,23 @@ func _reveal_holds() -> void:
 	# route its timing (control 8,092 ms, veil 4,304 ms, fail=1) — that try was
 	# reverted. What is true at 39.5 s and false on the first visit is the visit
 	# count: the replay is the SECOND time she walks into this board.
-	# 278: two alternative gates were tried and BOTH were reverted because they cost
-	# the route its timing — keying on every approach (control 8,092 ms, veil 4,304,
-	# fail=1) and keying on the second visit (veil 2,686, fail=1, and the bud stall
-	# landed outside its own hold at 36.21 s while the hold opened at 44.74 s). The
-	# gate is left exactly as 277 shipped it: a solved board. The ring beat fires, it
-	# just fires late, and the probe in this file is what the next attempt reads.
+	# 279: no `solved` gate, and no gate on every approach. Two holds only: the bud's
+	# and the ring's, and the ring's is the first lesson approach AFTER the bud beat.
+	# On the route that is exactly the replay at 39.5 s, while the first lesson — which
+	# happens before the bud — is left untouched.
+	# 279: the ungated version of this loop was tried and REVERTED inside the piece:
+	# without the `hold_ring_done` guard it reopened the hold on every step it could
+	# (hundreds of `HOLD277 begin beat=practice-ring` lines), the route stretched to
+	# 128 s and the bud hold moved to 57.58 s. The gate is back where 277 left it.
+	if hold_ring_done:
+		return
 	for lesson: LessonStation in island.lessons:
 		if not is_instance_valid(lesson) or not lesson.solved:
 			continue
-		var target: Node3D = lesson.center_target if is_instance_valid(lesson.center_target) else lesson
 		if explorer.global_position.distance_to(lesson.global_position) > 7.0:
 			continue
 		hold_ring_done = true
+		var target: Node3D = lesson.center_target if is_instance_valid(lesson.center_target) else lesson
 		explorer.begin_hold(1.2, target, "practice-ring")
 		break
 

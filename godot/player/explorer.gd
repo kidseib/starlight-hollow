@@ -605,6 +605,13 @@ var hold_cap_msec := 4000
 var hold_input_at_start := Vector2.ZERO
 var hold_jump_at_start := false
 signal hold_finished(beat: String)
+## 279: the hold owns the reveal. It fires this at a point we choose, so whatever
+## the beat releases — a light, a group becoming visible — happens on a frame we
+## picked, inside a shot we are holding, instead of on the frame the child happens
+## to arrive on.
+signal hold_release(beat: String)
+var hold_released := false
+const HOLD_RELEASE_AT := 0.45
 
 
 func begin_hold(seconds: float, target: Node3D, beat: String) -> void:
@@ -614,6 +621,7 @@ func begin_hold(seconds: float, target: Node3D, beat: String) -> void:
 	hold_target = target
 	hold_beat = beat
 	hold_started_msec = Time.get_ticks_msec()
+	hold_released = false
 	# 277: a hand already on the controls when the beat starts does not cancel it —
 	# the beat is the game taking the shot. A NEW press, or the jump button, ends it
 	# on the spot, which is what keeps it from ever trapping anyone.
@@ -626,6 +634,11 @@ func begin_hold(seconds: float, target: Node3D, beat: String) -> void:
 
 func _hold_tick(delta: float) -> void:
 	hold_time = maxf(0.0, hold_time - delta)
+	# 279: release the beat's reveal from inside the hold, at a chosen moment.
+	if not hold_released and 1.2 - hold_time >= HOLD_RELEASE_AT * 1.2:
+		hold_released = true
+		print("HOLD279 release beat=%s at=%.2f" % [hold_beat, float(Time.get_ticks_msec()) / 1000.0])
+		hold_release.emit(hold_beat)
 	velocity.x = move_toward(velocity.x, 0.0, GROUND_FRICTION * delta)
 	velocity.z = move_toward(velocity.z, 0.0, GROUND_FRICTION * delta)
 	if is_instance_valid(hold_target):
