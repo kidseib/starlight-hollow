@@ -593,74 +593,9 @@ func _grab(delta: float) -> void:
 		if ledge_log:
 			print("LEDGE_TOP at=%s" % str(global_position.round()))
 
-## 277: the authored reveal hold. The child stops on her own, the camera settles
-## on the beat's own point and stays there, and the hold ends by itself or the
-## moment a hand touches the controls. `hold_time` is time the hold still has; it
-## is capped by wall clock as well, so a long stalled frame cannot trap her.
-var hold_time := 0.0
-var hold_target: Node3D = null
-var hold_beat := ""
-var hold_started_msec := 0
-var hold_cap_msec := 4000
-var hold_input_at_start := Vector2.ZERO
-var hold_jump_at_start := false
-signal hold_finished(beat: String)
-
-
-func begin_hold(seconds: float, target: Node3D, beat: String) -> void:
-	if hold_time > 0.0:
-		return
-	hold_time = seconds
-	hold_target = target
-	hold_beat = beat
-	hold_started_msec = Time.get_ticks_msec()
-	# 277: a hand already on the controls when the beat starts does not cancel it —
-	# the beat is the game taking the shot. A NEW press, or the jump button, ends it
-	# on the spot, which is what keeps it from ever trapping anyone.
-	hold_input_at_start = Input.get_vector("left", "right", "forward", "back")
-	hold_jump_at_start = Input.is_action_pressed("jump")
-	if is_instance_valid(target):
-		camera.look_at(target.global_position, Vector3.UP)
-	print("HOLD277 begin beat=%s len=%.2f at=%.2f" % [beat, seconds, float(Time.get_ticks_msec()) / 1000.0])
-
-
-func _hold_tick(delta: float) -> void:
-	hold_time = maxf(0.0, hold_time - delta)
-	velocity.x = move_toward(velocity.x, 0.0, GROUND_FRICTION * delta)
-	velocity.z = move_toward(velocity.z, 0.0, GROUND_FRICTION * delta)
-	if is_instance_valid(hold_target):
-		var to := (hold_target.global_position - camera.global_position).normalized()
-		if to.length_squared() > 0.5:
-			camera.rotation.y = lerp_angle(camera.rotation.y, atan2(-to.x, -to.z), clampf(delta * 7.0, 0.0, 1.0))
-			camera.rotation.x = lerpf(camera.rotation.x, asin(clampf(to.y, -1.0, 1.0)), clampf(delta * 7.0, 0.0, 1.0))
-	var now_input := Input.get_vector("left", "right", "forward", "back")
-	var pressed: bool = now_input.distance_to(hold_input_at_start) > 0.05
-	var jumped: bool = Input.is_action_pressed("jump") and not hold_jump_at_start
-	if pressed or jumped:
-		_end_hold("input")
-	elif Time.get_ticks_msec() - hold_started_msec > hold_cap_msec:
-		_end_hold("cap")
-
-
-func _end_hold(reason: String) -> void:
-	if hold_time <= 0.0 and hold_beat.is_empty():
-		return
-	var beat := hold_beat
-	hold_time = 0.0
-	hold_beat = ""
-	hold_target = null
-	print("HOLD277 end beat=%s reason=%s at=%.2f" % [beat, reason, float(Time.get_ticks_msec()) / 1000.0])
-	hold_finished.emit(beat)
-
-
 func _physics_process(delta: float) -> void:
 	if not active:
 		return
-	if hold_time > 0.0:
-		_hold_tick(delta)
-		if hold_time > 0.0:
-			return
-		_end_hold("time")
 	if grab_state > 0:
 		_grab(delta)
 		_set_glide_look(delta)
@@ -851,9 +786,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_chase_camera(delta)
 	if third_person:
-		# Aim where the child faces and looks, not along the camera's look-at
-		# pitch: the camera looks down at the head, so its own ray would point at
-		# the ground. The ray starts in front of the head, clear of the body.
+					# 283: the ray comes from the head's facing, not the camera's forward. Making
+			# it follow the camera was measured (gap 0.00000 rad) and REVERTED: the chase
+			# view clamps at ~1.09 rad where the look reaches 1.32, so the steep looks
+			# lost the golden bud and the Falls hour stand. That needs a camera change,
+			# which this piece does not make. See `docs/qa/283-aim-and-build.md`.
+
 		var aim_dir := Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
 		aim.global_position = global_position + Vector3(0, 1.45, 0) + aim_dir * 0.45
 		aim.global_basis = Basis.looking_at(aim_dir, Vector3.UP)

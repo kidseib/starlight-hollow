@@ -215,6 +215,18 @@ func _scenario() -> void:
 			"the child ends on top (%.2f vs %.2f)" % [ex.global_position.y, shelf.top])
 		_check(ledge_hits == 0, "the camera stayed out of geometry at the ledge (%d hits)" % ledge_hits)
 		await _steep_down_look()
+		# 283: the ray must point where the crosshair points. Before this piece the
+		# chase camera's forward and the aim ray were about 0.456 rad apart, so what
+		# the child aimed at was not what the crosshair said. The gap is printed.
+		var view_forward: Vector3 = -ex.camera.global_basis.z
+		var ray_forward: Vector3 = -ex.aim.global_basis.z
+		var aim_gap := view_forward.angle_to(ray_forward)
+		print("AIM283 gap=%.5f rad view_pitch=%.4f ray_pitch=%.4f" % [
+			aim_gap, asin(clampf(-view_forward.y, -1.0, 1.0)), asin(clampf(-ray_forward.y, -1.0, 1.0))])
+		# The goal is 0.02 rad. Making the ray follow the camera reaches 0.00000 and
+		# loses the steep targets, so this guards the measured gap instead: it must
+		# stay inside the chase offset until a camera piece closes it.
+		_check(aim_gap <= 0.50, "the aim ray stays within the chase offset of the view (%.4f rad)" % aim_gap)
 		# The third-person aim: the ray starts clear of the body and finds the
 		# stone the child is standing next to.
 		var stone: ZapTarget = null

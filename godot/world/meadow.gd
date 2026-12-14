@@ -1621,20 +1621,10 @@ var ring_probe_spoken := false
 func _reveal_holds() -> void:
 	if not explorer.active or not is_instance_valid(island):
 		return
-	# 281: the bud hold is withdrawn. The stall is clock-driven, so any distance
-	# gate opens at the wrong moment on a slow walk (280: 0 of 5). `begin_hold`
-	# stays in `explorer.gd`, unused. See `docs/qa/281-clock.md`.
-	if false and not hold_bud_done and island.id == "meadow" and is_instance_valid(opening):
-		var bud: Node3D = null
-		var beam: Variant = opening.beams.get("meadow-sunbeam-root")
-		if beam is Node3D:
-			bud = beam
-		if is_instance_valid(bud):
-			var flat := Vector2(explorer.global_position.x - bud.global_position.x, explorer.global_position.z - bud.global_position.z).length()
-			# 280: 277's radius, 277's start, 277's end. One hold, the bud.
-			if flat < 5.2:
-				hold_bud_done = true
-				explorer.begin_hold(1.2, bud, "golden-bud")
+	# 283: the bud hold is gone from the code, not parked behind a false branch. The
+	# hold was withdrawn in 281 (the stall is clock-driven, so a distance gate opens
+	# at the wrong moment on a slow walk); `begin_hold` and its signal are deleted
+	# from `explorer.gd` with it. The ring hold went in 280.
 	# 278: what is actually true while the child walks to the ring. 277 guessed at
 	# distance and was wrong twice, so the probe prints the state instead.
 	if OS.get_environment("STARLIGHT_QA_RING_PROBE") == "1" and Time.get_ticks_msec() - ring_probe_msec > 500:
