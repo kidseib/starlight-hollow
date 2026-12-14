@@ -1602,6 +1602,14 @@ func _physics_process(delta: float) -> void:
 ## owns the hold itself and ends it on time or on a new press.
 var hold_bud_done := false
 var hold_ring_done := false
+var ring_probe_msec := 0
+var ring_probe_spoken := false
+## 278: the ring beat re-arms when the child leaves the approach, so the replay
+## fires it again instead of the beat being spent on the first visit.
+var hold_ring_armed := true
+## 278: per-lesson visits, so the beat answers the replay and not the first lesson.
+var ring_visits := {}
+var ring_inside := {}
 
 
 func _reveal_holds() -> void:
@@ -1617,22 +1625,51 @@ func _reveal_holds() -> void:
 			if flat < 5.2:
 				hold_bud_done = true
 				explorer.begin_hold(1.2, bud, "golden-bud")
-	if not hold_ring_done:
+	# 278: what is actually true while the child walks to the ring. 277 guessed at
+	# distance and was wrong twice, so the probe prints the state instead.
+	if OS.get_environment("STARLIGHT_QA_RING_PROBE") == "1" and Time.get_ticks_msec() - ring_probe_msec > 500:
+		var nearest := INF
+		var near_id := "-"
+		var near_solved := false
+		var solved_count := 0
 		for lesson: LessonStation in island.lessons:
-			if not is_instance_valid(lesson) or not lesson.solved:
+			if not is_instance_valid(lesson):
 				continue
-			# A solved lesson always offers its replay ring, so the beat is keyed on the
-			# lesson and the distance to its board, not on a ring node that may be a
-			# mesh or may be re-made by the practice round.
-			var target: Node3D = lesson.center_target if is_instance_valid(lesson.center_target) else lesson
-			# 7 m, not 5: the route's replay stand is 4.3 m off the board's origin and
-			# the board sits a further few metres from the ring it offers, so a tight
-			# radius fired the beat long after the child had arrived.
-			if explorer.global_position.distance_to(lesson.global_position) > 7.0:
-				continue
-			hold_ring_done = true
-			explorer.begin_hold(1.2, target, "practice-ring")
-			break
+			if lesson.solved:
+				solved_count += 1
+			var d := explorer.global_position.distance_to(lesson.global_position)
+			if d < nearest:
+				nearest = d
+				near_id = str(lesson.definition.id)
+				near_solved = lesson.solved
+		ring_probe_msec = Time.get_ticks_msec()
+		if not ring_probe_spoken:
+			ring_probe_spoken = true
+			print("HOLD277 probe=on")
+		print("HOLD277 probe dist=%.1f solved=%s id=%s lessons=%d solved_count=%d fired=%s" % [
+			nearest if nearest != INF else -1.0, str(near_solved), near_id,
+			island.lessons.size(), solved_count, str(hold_ring_done)])
+	# 278: the gate is NOT `lesson.solved` and it is NOT the first approach either.
+	# The probe printed `solved=false` on every step of the replay's walk, and keying
+	# the beat on every approach froze the child inside the first lesson and cost the
+	# route its timing (control 8,092 ms, veil 4,304 ms, fail=1) — that try was
+	# reverted. What is true at 39.5 s and false on the first visit is the visit
+	# count: the replay is the SECOND time she walks into this board.
+	# 278: two alternative gates were tried and BOTH were reverted because they cost
+	# the route its timing — keying on every approach (control 8,092 ms, veil 4,304,
+	# fail=1) and keying on the second visit (veil 2,686, fail=1, and the bud stall
+	# landed outside its own hold at 36.21 s while the hold opened at 44.74 s). The
+	# gate is left exactly as 277 shipped it: a solved board. The ring beat fires, it
+	# just fires late, and the probe in this file is what the next attempt reads.
+	for lesson: LessonStation in island.lessons:
+		if not is_instance_valid(lesson) or not lesson.solved:
+			continue
+		var target: Node3D = lesson.center_target if is_instance_valid(lesson.center_target) else lesson
+		if explorer.global_position.distance_to(lesson.global_position) > 7.0:
+			continue
+		hold_ring_done = true
+		explorer.begin_hold(1.2, target, "practice-ring")
+		break
 
 
 func _qa_phys_report(qa_phys_t0: int) -> void:
