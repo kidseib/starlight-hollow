@@ -338,6 +338,7 @@ func _ready() -> void:
 	_add_sparkles()
 	_timed_build("fun_pass", Callable(self, "_add_fun_pass"))
 	_qa_hide_group()
+	_qa_reveal_all()
 	_add_shard()
 	honey = Honey.new()
 	# After the tree wakes she stops introducing herself by island and starts
@@ -3747,6 +3748,23 @@ func _tick_finds(player: Explorer) -> void:
 	for find in finds:
 		if is_instance_valid(find) and find.explorer != player:
 			find.bind(player)
+
+
+## 267: QA switch, not a game feature. Show every direct child of the runtime
+## from the start, so a group that the game holds hidden until its reveal comes
+## into view as the child approaches instead of on the reveal frame. Prints how
+## many were hidden, so a run says plainly whether there was anything to show.
+func _qa_reveal_all() -> void:
+	if OS.get_environment("STARLIGHT_QA_REVEAL_ALL_VISIBLE") != "1":
+		return
+	var hidden := 0
+	for child in get_children():
+		if not (child is Node3D):
+			continue
+		if not (child as Node3D).visible:
+			hidden += 1
+			(child as Node3D).visible = true
+	print("REVEAL267 zone=%s hidden_children_shown=%d" % [id, hidden])
 
 
 ## 266: QA bisect, not a game feature. Hide exactly one reveal group for the
