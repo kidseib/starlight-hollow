@@ -1,0 +1,255 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+StaticGeometryBatch: @Node3D@322 8 meshes -> 1 draw(s)
+StaticGeometryBatch: MarketBell 4 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@667 9 meshes -> 4 draw(s)
+STATIC263 merge=on groups=3 sources=21 batches=8 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageStall3,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25,MeadowWelcomeArch
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 2 meshes -> 1 draw(s)
+StaticGeometryBatch: SqueakPuff1 2 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=121
+CACHE221 miss zone=meadow mem_mb=134.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 25 meshes -> 6 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=25 batches=6 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+PERF warm audio=9
+PERF warm unhidden=20 of 1014 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=2024.8 draws=29 prims=537163 variants=2 meshes_facing=11 keys=[[6, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [5, ""]]
+PERF warm turn_pose yaw=0.61 ms=28.8 draws=31 prims=538928 variants=2 meshes_facing=12 keys=[[7, ""], [5, "std:shade1,trans0,cull0,depth0:fmt34896613383"]]
+PERF warm turn=2057
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 52: 6 }
+PERF warm labels=512
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=10 ms=5.0
+PERF warm sprites=0
+PERF warm sprites=12
+PERF warm hud=60
+PERF warm previews=48
+PERF warmup total=2742
+PERF control total=6535 veil=2742 started=32815
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=189.3
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 3 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 7 plate(s)
+StageDressing: Puzzle2Open replaced 7 plate(s)
+StageDressing: Puzzle3Closed replaced 7 plate(s)
+StageDressing: Puzzle3Open replaced 7 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StageDressing: falls-puzzles replaced 73 plate(s)
+FALLS_DRESS grass=374 boulders=13 kerb=23 flowers=38 ring=13 posts=6 apron=54 shrubs=5 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=7
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+GROUP265 build=curios zone=falls ms=18
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=234.3
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.000750 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 25 meshes -> 6 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 25 meshes -> 6 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 22 meshes -> 6 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=22 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 20 meshes -> 4 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=20 batches=4 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 25 meshes -> 6 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 24 meshes -> 3 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=24 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 24 meshes -> 3 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=24 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 24 meshes -> 3 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=24 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 20 meshes -> 3 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=20 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 18 meshes -> 3 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=18 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 24 meshes -> 3 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=24 batches=3 items_sources=0 items_batches=0
+PASS: travel to falls
+PASS: falls has its wind use
+PLACE288 zone=falls current=(-27.00, 0.42, 3.00) nearest=falls-count gap=17.20 m
+PLACE288 zone=falls current_stand=(-30.77676, 0.472707, 3.41964) current_cam=(-34.54428, 3.859997, 4.693485) in_frame=["falls-add@{51.6}m", "falls-more@{35.0}m", "falls-order@{61.7}m", "falls-sub@{29.6}m"]
+PLACE288 zone=falls cand=(-27.0, 0.42, 3.0) ground=0.42 blocked=0 by=[] nearest=falls-count gap=17.20 m frame=["falls-add@{51.7}m", "falls-more@{35.1}m", "falls-order@{61.8}m", "falls-sub@{29.7}m"] stand=(-30.77676, 1.97339, 3.41964) puff=3.93 m
+PLACE288 zone=falls cand=(-25.0, 0.47, 6.0) ground=0.47 blocked=0 by=[] nearest=falls-count gap=13.60 m frame=["falls-add@{48.8}m", "falls-more@{34.6}m", "falls-order@{61.4}m", "falls-sub@{32.4}m"] stand=(-28.69507, 0.552858, 6.886817) puff=3.80 m
+PLACE288 zone=falls cand=(-28.0, 0.47, 11.0) ground=0.47 blocked=0 by=[] nearest=falls-count gap=12.53 m frame=["falls-count@{18.1}m", "falls-add@{50.9}m", "falls-more@{39.9}m", "falls-order@{66.6}m", "falls-sub@{38.9}m"] stand=(-31.53686, 0.521428, 12.38948) puff=3.80 m
+PLACE288 zone=falls cand=(-6.0, 0.36, 27.0) ground=0.36 blocked=0 by=[] nearest=falls-count gap=14.87 m frame=["falls-count@{20.5}m", "falls-add@{30.2}m", "falls-more@{43.0}m", "falls-order@{61.9}m", "falls-sub@{58.7}m"] stand=(-6.824336, 0.503526, 30.70951) puff=3.80 m
+PLACE288 zone=falls cand=(27.0, 0.20, 1.0) ground=0.20 blocked=0 by=[] nearest=falls-add gap=17.80 m frame=["falls-count@{54.3}m", "falls-add@{23.8}m", "falls-more@{37.7}m", "falls-sub@{61.0}m"] stand=(30.7974, 0.372602, 1.140644) puff=3.80 m
+PLACE288 zone=falls cand=(24.0, 0.17, 6.0) ground=0.17 blocked=0 by=[] nearest=falls-add gap=12.04 m frame=["falls-count@{49.7}m", "falls-add@{17.7}m", "falls-more@{36.9}m", "falls-sub@{61.1}m"] stand=(27.68654, 0.322164, 6.921635) puff=3.80 m
+PLACE288 zone=falls cand=(25.0, 0.26, -6.0) ground=0.26 blocked=0 by=[] nearest=falls-order gap=14.32 m frame=["falls-count@{55.6}m", "falls-add@{28.7}m", "falls-more@{34.3}m", "falls-sub@{56.0}m"] stand=(28.69507, 0.459668, -6.886817) puff=3.80 m
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=245.8
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StageDressing: words-puzzles replaced 18 plate(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=519 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_FRAME boulders=4 stones=2 canopy=6 gate=1
+WORDS_TRAILS routes=10 kerb=175 straw=418 boulders=10 posts=6 lanterns=3 lights=3
+GROUP265 build=island_hour zone=words ms=1
+GROUP265 build=friends zone=words ms=7
+StaticGeometryBatch: Friend0 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+StaticGeometryBatch: Friend2 11 meshes -> 6 draw(s)
+GROUP265 build=curios zone=words ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: SqueakPuff0 2 meshes -> 1 draw(s)
+StaticGeometryBatch: SqueakPuff1 2 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=118
+CACHE221 miss zone=words mem_mb=269.0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.000600 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 25 meshes -> 6 draw(s)
+STATIC263 lesson=words-sound zone=words sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 25 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 18 meshes -> 4 draw(s)
+STATIC263 lesson=words-cat zone=words sources=18 batches=4 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 25 meshes -> 6 draw(s)
+STATIC263 lesson=words-clap zone=words sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 20 meshes -> 4 draw(s)
+STATIC263 lesson=words-animals zone=words sources=20 batches=4 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 18 meshes -> 4 draw(s)
+STATIC263 lesson=words-dog zone=words sources=18 batches=4 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@4469 20 meshes -> 4 draw(s)
+STATIC263 lesson=@Node3D@4469 zone=words sources=20 batches=4 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 25 meshes -> 6 draw(s)
+STATIC263 lesson=words-path zone=words sources=25 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 18 meshes -> 3 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=18 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 20 meshes -> 3 draw(s)
+STATIC263 lesson=words-story zone=words sources=20 batches=3 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 20 meshes -> 3 draw(s)
+STATIC263 lesson=words-library zone=words sources=20 batches=3 items_sources=0 items_batches=0
+WORDS_FARWARM ms=2033 from=(16.0,-30.3)
+PASS: travel to words
+PASS: words has its wind use
+PLACE288 zone=words current=(-27.00, -0.38, 4.00) nearest=words-sound gap=15.00 m
+PLACE288 zone=words current_stand=(-30.75897, -0.401187, 4.556885) current_cam=(-34.47733, 2.986114, 5.96703) in_frame=["words-rhyme@{52.0}m", "words-cat@{34.5}m", "words-clap@{62.1}m", "words-animals@{32.5}m", "words-dog@{55.6}m"]
+TOUCH seq=1 zone=words kind=pickup node=/root/SunbeamMeadow/@Node3D@4140/FunPass/FunPickup27 at=(-30.83,0.98,3.27) t=1.89 player=(-30.76,1.03,4.56)
+PLACE288 zone=words cand=(-27.0, -0.38, 4.0) ground=-0.38 blocked=0 by=[] nearest=words-sound gap=15.00 m frame=["words-rhyme@{52.0}m", "words-cat@{34.5}m", "words-clap@{62.2}m", "words-animals@{32.5}m", "words-dog@{55.6}m"] stand=(-30.75897, 1.099497, 4.556885) puff=3.91 m
+PLACE288 zone=words cand=(-28.0, -0.39, 9.0) ground=-0.39 blocked=0 by=[] nearest=words-sound gap=12.21 m frame=["words-sound@{17.5}m", "words-rhyme@{52.1}m", "words-cat@{37.9}m", "words-clap@{65.7}m", "words-animals@{38.5}m", "words-dog@{60.8}m"] stand=(-31.61771, -0.409053, 10.16284) puff=3.80 m
+PLACE288 zone=words cand=(-8.0, 0.16, 28.0) ground=0.16 blocked=0 by=[] nearest=words-sound gap=15.62 m frame=["words-sound@{21.6}m", "words-rhyme@{34.7}m", "words-cat@{44.1}m", "words-clap@{65.1}m", "words-animals@{61.0}m", "words-dog@{72.5}m"] stand=(-9.043941, 0.327314, 31.65379) puff=3.80 m
+PLACE288 zone=words cand=(8.0, 0.06, 28.0) ground=0.06 blocked=0 by=[] nearest=words-rhyme gap=17.49 m frame=["words-sound@{34.7}m", "words-rhyme@{23.0}m", "words-cat@{45.4}m", "words-clap@{58.1}m", "words-animals@{67.7}m", "words-dog@{71.7}m"] stand=(9.043941, 0.147229, 31.65379) puff=3.80 m
+PLACE288 zone=words cand=(26.0, 0.33, 4.0) ground=0.33 blocked=0 by=[] nearest=words-rhyme gap=12.73 m frame=["words-sound@{53.1}m", "words-rhyme@{19.0}m", "words-cat@{38.8}m", "words-animals@{62.6}m"] stand=(29.75581, 0.563909, 4.577817) puff=3.80 m
+PLACE288 zone=words cand=(-26.0, -0.38, -6.0) ground=-0.38 blocked=0 by=[] nearest=words-animals gap=18.44 m frame=["words-rhyme@{54.5}m", "words-cat@{30.7}m", "words-clap@{56.7}m", "words-dog@{46.1}m"] stand=(-29.70269, -0.378798, -6.854466) puff=3.80 m
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=225.9
+QA qa_288_places: 5 check(s), 0 failure(s), 61 s
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)

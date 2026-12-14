@@ -2056,6 +2056,21 @@ func _add_wind_uses(id: String) -> void:
 	print("PUFF287 zone=%s anchor=%s props=%d" % [id, str(at.round()), wind_uses.props.size()])
 
 
+## 288: the authored use stands clear of the lesson ring, not beside it. 287 put
+## the Falls log and the Words bird 3.6 m out from the first lesson stop in each
+## zone — 4.44 m from the station itself — so the prop and the station shared
+## every frame at the chase camera and a child could confuse the two things.
+## Each now stands on the outer ground between stations, and measured from the
+## child's own stand 3.8 m away, no station is in the picture at all:
+##   falls  (-27.0, 3.0): 17.20 m from falls-count, nearest station in frame 29.6 m
+##   words  (-27.0, 4.0): 15.00 m from words-sound, nearest station in frame 32.5 m
+## The Meadow keeps its sunbeam, which is not a lesson stop.
+const WIND_USE_AT := {
+	"falls": Vector3(-27.0, 0.0, 3.0),
+	"words": Vector3(-27.0, 0.0, 4.0),
+}
+
+
 func _wind_anchor(id: String) -> Vector3:
 	var definition: Dictionary = island.definition
 	var at := AdventureContent.vec(definition.get("spawn", [0, 0, 0])) + Vector3(6.0, 0, 2.0)
@@ -2064,6 +2079,8 @@ func _wind_anchor(id: String) -> Vector3:
 		var beams: Array = opening.get("sunbeams", [])
 		if not beams.is_empty():
 			at = AdventureContent.vec(beams[0].get("at", at)) + Vector3(5.0, 0, 3.0)
+	elif WIND_USE_AT.has(id):
+		at = WIND_USE_AT[id]
 	else:
 		var stations: Array = definition.get("stations", [])
 		if not stations.is_empty():

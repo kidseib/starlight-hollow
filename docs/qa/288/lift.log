@@ -1,0 +1,142 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+StaticGeometryBatch: @Node3D@322 8 meshes -> 1 draw(s)
+StaticGeometryBatch: MarketBell 4 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@667 9 meshes -> 4 draw(s)
+STATIC263 merge=on groups=3 sources=21 batches=8 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageStall3,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25,MeadowWelcomeArch
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=5
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 2 meshes -> 1 draw(s)
+StaticGeometryBatch: SqueakPuff1 2 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=162
+CACHE221 miss zone=meadow mem_mb=134.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 25 meshes -> 6 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=25 batches=6 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+PERF warm audio=9
+PERF warm unhidden=20 of 1014 radius=8
+PERF warm unhide=11
+PERF warm turn_pose yaw=-0.61 ms=2167.7 draws=29 prims=537163 variants=2 meshes_facing=11 keys=[[6, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [5, ""]]
+PERF warm turn_pose yaw=0.61 ms=28.8 draws=31 prims=538928 variants=2 meshes_facing=12 keys=[[7, ""], [5, "std:shade1,trans0,cull0,depth0:fmt34896613383"]]
+PERF warm turn=2199
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 52: 6 }
+PERF warm labels=480
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=10 ms=4.4
+PERF warm sprites=0
+PERF warm sprites=10
+PERF warm hud=61
+PERF warm previews=53
+PERF warmup total=2830
+PERF control total=6614 veil=2830 started=35111
+LIFT288 tag=plain gate active=true paused=false floor=true at=(0.0, -1.0, 30.0)
+LIFT288 tag=plain start_y=-0.750 apex=2.044 rise=2.794 frames=41 air_s=1.33
+LIFT288 tag=puff gate active=true paused=false floor=true at=(0.0, 1.0, 30.0)
+LIFT288 tag=puff second_puff v_before=4.693 v_after=4.541 lifts=1 (one air time)
+LIFT288 tag=puff start_y=0.851 peak=5.417 rise=4.566 apex_v=0.223 lift_v=5.600 lift_frame=40 peak_frame=75 lifts=1 frames=132 air_s=2.20
+LIFT288 tag=puff frame_cost frames=132 mean_us=16913 worst_us=42289 worst_at=40 worst_process_ms=17.5
+LIFT288 summary plain_rise=2.794 puff_rise=4.566 above_jump_apex=1.772 plain_air_s=1.33 puff_air_s=2.20
+PASS: the lift is allowed in the air, once, off the sail
+PASS: a second puff in one air time is refused
+PASS: the lift is refused on the ground
+PASS: the lift is refused on the sail
+PASS: one jump buys exactly one lift (1)
+PASS: the lift tops the jump's own apex by 1.77 m
+PASS: a jump and a puff reach 4.57 m, above the 3.19 m Falls shelf top
+PASS: the puff reaches higher than the jump (4.57 m against 2.79 m)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_288_lift: 9 check(s), 0 failure(s), 44 s
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
