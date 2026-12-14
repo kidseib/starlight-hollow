@@ -8,6 +8,7 @@ extends Node3D
 
 signal narrated(line: Array)
 
+const StaticBatch = preload("res://world/static_geometry_batch.gd")
 const PICKUP_GAP := 12.0
 const MAX_INTERACTIONS_PER_ZONE := 40
 const MAX_PICKUPS_PER_ZONE := 40
@@ -67,6 +68,17 @@ func _ready() -> void:
 	_build_puffs()
 	_build_clatter()
 	_build_bonk_buddy()
+	# 265: a pad, a pot and a puff each move as one node, and their pieces never
+	# move relative to it, so each one batches inside itself. Same art, fewer
+	# objects for the reveal frame to prepare, and the first-draw cost on this
+	# renderer is paid per object.
+	if OS.get_environment("STARLIGHT_QA_NO_PREMERGE") != "1":
+		for item in pads:
+			StaticBatch.merge_group(item.node)
+		for item in pots:
+			StaticBatch.merge_group(item.node)
+		for item in puffs:
+			StaticBatch.merge_group(item.node)
 
 
 ## Piece 234: a zone that is cached is out of the tree, and this layer goes quiet
@@ -270,13 +282,17 @@ func _create_pickup(at: Vector3, big: bool) -> void:
 	add_child(node)
 	node.position = at + Vector3.UP * 0.88
 	var gold := Color("#ffe58c") if not big else Color("#ffc857")
-	var orb := Scenery.orb(node, 0.34 if big else 0.20, Vector3.ZERO, Scenery.material(gold, 1.05))
-	orb.scale.y = 1.35
+	# 265: the stretch is in the mesh, not on the node, so the orb and its ring can
+	# be batched into one object. One pickup was two meshes for the reveal frame to
+	# prepare, and there are up to forty pickups along a route.
+	Scenery.orb_y(node, 0.34 if big else 0.20, 1.35, Vector3.ZERO, Scenery.material(gold, 1.05))
 	var ring := Scenery.ring(node, 0.44 if big else 0.28, 0.027, Vector3.ZERO, Scenery.material(Color("#fff4c2"), 0.9))
 	ring.rotation.x = PI * 0.5
 	var target := ZapTarget.new(Vector3(1.25, 1.25, 1.25) if big else Vector3(1.0, 1.0, 1.0))
 	node.add_child(target)
 	target.zapped.connect(_take_pickup.bind(pickups.size()))
+	if OS.get_environment("STARLIGHT_QA_NO_PREMERGE") != "1":
+		StaticBatch.merge_group(node)
 	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target})
 
 

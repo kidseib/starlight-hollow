@@ -95,6 +95,22 @@ static func orb(parent: Node3D, radius: float, at: Vector3, surface: Material) -
 	return place(parent, mesh, at, surface)
 
 
+## 265: the same orb, taller than it is wide, with the stretch in the mesh rather
+## than on the node. A node with a non-uniform scale cannot be batched with its
+## neighbours (the batcher transforms vertices as points, so its normals would
+## be wrong), and every separate mesh is one more object the reveal frame has to
+## prepare. The vertices and the shading are the same as a sphere scaled in Y.
+static func orb_y(parent: Node3D, radius: float, stretch: float, at: Vector3, surface: Material) -> MeshInstance3D:
+	var mesh := _primitive("orb:%.3f:y%.3f" % [radius, stretch], func() -> Mesh:
+		var built := SphereMesh.new()
+		built.radius = radius
+		built.height = radius * 2.0 * stretch
+		built.radial_segments = 16
+		built.rings = 8
+		return built) as SphereMesh
+	return place(parent, mesh, at, surface)
+
+
 static func column(parent: Node3D, radius: float, height: float, at: Vector3, surface: Material, sides := 12) -> MeshInstance3D:
 	var mesh := _primitive("col:%.3f:%.3f:%d" % [radius, height, sides], func() -> Mesh:
 		var built := CylinderMesh.new()

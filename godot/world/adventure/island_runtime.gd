@@ -299,27 +299,30 @@ func _ready() -> void:
 	if id == "grove":
 		_add_grove_edges()
 	_add_landmark()
-	_add_island_hour()
+	_timed_build("island_hour", Callable(self, "_add_island_hour"))
 	_add_watchers()
 	_add_inventor()
 	_add_oddities()
 	_add_beachcomber()
 	_add_keepsake()
-	_add_friends()
+	_timed_build("friends", Callable(self, "_add_friends"))
 	_add_character_beat()
 	_add_page_story()
 	# Each Cove friend is one animated root: it hops and turns as a whole, but its
 	# eyes, cheeks, shoes and tuft never move relative to it. Batching inside that
 	# root keeps the hop and expression while collapsing its authored pieces.
-	if id == "cove":
-		for friend in friends:
-			StaticBatch.merge_group(friend)
-	_add_curios()
-	if id == "cove":
-		# Curios are collected as a whole prop with a scale tween; none of their
-		# child pieces is animated separately.
-		for item in curios:
-			StaticBatch.merge_group(item.model)
+	# 265: every zone, not only the Cove. A friend hops and turns as a whole and
+	# its eyes, cheeks, shoes and tuft never move relative to it, so the batch
+	# inside it changes nothing the child can see. The first-draw cost is paid per
+	# object on this renderer (~3 ms), so 22 friend meshes in the Meadow are 22
+	# objects the reveal frame had to prepare.
+	for friend in friends:
+		StaticBatch.merge_group(friend)
+	_timed_build("curios", Callable(self, "_add_curios"))
+	# 265: same for the curios in every zone. A curio is zapped and collected as a
+	# whole prop; none of its child pieces is animated separately.
+	for item in curios:
+		StaticBatch.merge_group(item.model)
 	for spec: Dictionary in definition.secrets:
 		if checkpoint.discoveries.has(spec.id):
 			continue
@@ -333,7 +336,7 @@ func _ready() -> void:
 		else:
 			_add_discovery(spec)
 	_add_sparkles()
-	_add_fun_pass()
+	_timed_build("fun_pass", Callable(self, "_add_fun_pass"))
 	_add_shard()
 	honey = Honey.new()
 	# After the tree wakes she stops introducing herself by island and starts
@@ -3743,6 +3746,14 @@ func _tick_finds(player: Explorer) -> void:
 	for find in finds:
 		if is_instance_valid(find) and find.explorer != player:
 			find.bind(player)
+
+
+## 265: what a reveal group costs to build, printed on every zone build. Four
+## lines, measured not guessed, so the note can say where the making goes.
+func _timed_build(label: String, step: Callable) -> void:
+	var started := Time.get_ticks_msec()
+	step.call()
+	print("GROUP265 build=%s zone=%s ms=%d" % [label, id, Time.get_ticks_msec() - started])
 
 
 func _add_curios() -> void:
