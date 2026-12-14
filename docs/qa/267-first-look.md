@@ -71,7 +71,21 @@ the geometry it draws, and the probe proves it by drawing the same geometry for
 
 ## 4. The suite
 
-SUITE_HERE
+`qa.ps1 -Out build/qa/267-suite` on this tree, one run, nothing else on the
+machine:
+
+```
+commit=12ac6e200a7a3fb29939702369cea55036deac66
+tree=clean
+entries=71
+pass-lines=3252
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Counted again over the 71 logs: **71 logs, 3,252 `^PASS` lines, 0 `^FAIL`
+lines**. 267 changed no game behaviour: a probe and a switch that is off in play.
 
 ## 5. Not proved
 
