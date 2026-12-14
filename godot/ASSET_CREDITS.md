@@ -79,6 +79,40 @@ existing treasure vocabulary. The moon landmark's new wonder
   revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`, q8 CPU, encoded with
   FFmpeg as Ogg Vorbis. Regional lines are in `world/adventure/quests.json` and finale lines are in `world/adventure/content.json`.
 
+#### Kokoro-82M clips — notice
+
+- **What they are:** 853 synthetic speech clips, Ogg Vorbis, mono 48 kHz, in
+  `godot/assets/adventure_voice/`. They are the game's spoken lines. The model
+  is not shipped and the game makes no network call at run time.
+- **Where they came from:** Kokoro-82M by Hexgrad,
+  <https://huggingface.co/hexgrad/Kokoro-82M>, through its ONNX build
+  <https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX> revision
+  `1939ad2a8e416c0acfeecc08a694d14ef25f2231`, run q8 on CPU by `kokoro-js`
+  1.2.1 from `scripts/bake-godot-voice.mjs`, offline.
+- **Licence:** Apache License 2.0. The full text ships with the game at
+  `licenses/Apache-2.0.txt`.
+- **Quoted as written:** the Kokoro-82M model card reads "**Kokoro** is an
+  open-weight TTS model with 82 million parameters." and its licence metadata is
+  `license: apache-2.0`; the ONNX card records `base_model:` —
+  `- hexgrad/Kokoro-82M`.
+- **Our changes to the audio:** the model returns 24 kHz audio, and the bake
+  script resamples it to 48 kHz mono and encodes it to Ogg Vorbis
+  (`libvorbis -q:a 4`). It does not trim, splice or re-order a clip, and no word
+  is added or removed.
+
+### Licence texts shipped with the game
+
+- `assets/fonts/OFL-Fredoka.txt` — SIL OFL 1.1, for Fredoka.
+- `assets/fonts/OFL-Nunito.txt` — SIL OFL 1.1, for Nunito.
+- `assets/fonts/LICENSE-DejaVu.txt` — Bitstream Vera Fonts licence, for DejaVu Sans.
+- `licenses/Apache-2.0.txt` — Apache License 2.0, for the Kokoro-82M clips.
+  Fetched from <https://www.apache.org/licenses/LICENSE-2.0.txt> (the Apache
+  Software Foundation's canonical file) on 14 December 2026; 11,358 bytes;
+  SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`.
+
+All four are named in both export presets' `include_filter`, so every build
+carries them inside the embedded pack.
+
 ### Engine
 
 - **Godot Engine 4.7.2** — MIT License. <https://godotengine.org/license>

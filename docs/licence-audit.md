@@ -6,8 +6,16 @@ redistribution and the voice/audio record. This is a paper audit: it reads the
 credits files and the tree. It is not legal advice.
 
 **Clear to release, with one accepted risk.** The code has a licence, every
-credited asset has one, and the three font licences now ship with the game. The
-Kokoro voice provenance is an accepted risk, recorded in section 2 (note 3).
+credited asset has one, the three font licences now ship with the game, and the
+Apache-2.0 text now ships for the Kokoro clips. The Kokoro voice provenance is
+an accepted risk, recorded in section 2 (note 3).
+
+Updated 14 December 2026 (piece 293): `godot/licenses/Apache-2.0.txt` is the
+Apache Software Foundation's canonical Apache-2.0 text, fetched from
+<https://www.apache.org/licenses/LICENSE-2.0.txt>, 11,358 bytes, SHA-256
+`cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`. Both export
+presets name it in `include_filter`, and `godot/ASSET_CREDITS.md` carries the
+notice line for the clips. No build was cut.
 
 ## 1. Code licence — fixed this pass
 

@@ -1,0 +1,869 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.20.15.14.261022 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+StaticGeometryBatch: @Node3D@322 8 meshes -> 1 draw(s)
+StaticGeometryBatch: MarketBell 4 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@667 9 meshes -> 4 draw(s)
+STATIC263 merge=on groups=3 sources=21 batches=8 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageStall3,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25,MeadowWelcomeArch
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=4
+StaticGeometryBatch: Friend1 11 meshes -> 6 draw(s)
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 13 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 2 meshes -> 1 draw(s)
+StaticGeometryBatch: SqueakPuff1 2 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=119
+CACHE221 miss zone=meadow mem_mb=134.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 25 meshes -> 6 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=25 batches=6 items_sources=0 items_batches=0
+PASS: Start screen holds movement
+PASS: Saved title screenshot
+PERF opening_found total=0.4 tree=0.1 nav=0.0 line=0.0 status=0.3
+PERF opening_found total=0.3 tree=0.0 nav=0.0 line=0.0 status=0.2
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.0 status=0.4
+PERF opening_complete total=2.6 tree=0.0 cheer=0.5 line=1.0 visibility=1.1 bloom=0.0
+PASS: Narration caption fits its lower-screen panel
+PASS: Saved lesson screenshot
+PASS: Answer tile is visible and targetable from the approach
+PASS: Answer tile is visible and targetable from the approach
+PASS: Answer tile is visible and targetable from the approach
+PASS: Answer tiles do not overlap on screen
+PASS: Answer tiles do not overlap on screen
+PASS: Answer tiles do not overlap on screen
+VEIL282 on stage=handover
+PERF warm audio=1
+PERF warm unhidden=11 of 650 radius=8
+PERF warm unhide=6
+PERF warm turn_pose yaw=-0.61 ms=1271.0 draws=56 prims=548763 variants=2 meshes_facing=26 keys=[[23, ""], [3, "std:shade1,trans0,cull0,depth0:fmt34896613383"]]
+PERF warm turn_pose yaw=0.61 ms=776.9 draws=190 prims=651321 variants=5 meshes_facing=125 keys=[[100, ""], [12, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [9, "std:shade1,trans0,cull2,depth0:fmt34896613399"], [3, "std:shade1,trans0,cull0,depth0,rim:fmt34359742487"]]
+PERF warm turn=2051
+PERF warm ring_points=2 of 35 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PASS: Saved solved screenshot
+PASS: Touch pauses
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 52: 6 }
+PERF warm labels=232
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=20 ms=5.4
+PERF warm sprites=0
+PERF warm sprites=11
+Slice smoke: 11 failure(s)
+ERROR: Enter starts and plays the recorded tutorial
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:30)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Keyboard walks over imported terrain
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:35)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Imported terrain has functioning floor collision
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:36)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Approach plays the shape lesson
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:44)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Circle registers a loss-free miss through aim and zap
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:63)
+       [2] _zap_key (res://tests/slice_smoke.gd:130)
+       [3] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Second miss plays triangle hint
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:65)
+       [2] _zap_key (res://tests/slice_smoke.gd:130)
+       [3] _frames (res://tests/slice_smoke.gd:151)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'PrismMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'TorusMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'TorusMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'TorusMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'BoxMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'TorusMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'CylinderMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'TorusMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'SphereMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'PrismMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'PrismMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_format' in base 'TorusMesh'.
+   at: _variant_key (res://world/qa_draw_groups.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _variant_key (res://world/qa_draw_groups.gd:79)
+       [1] variant_report (res://world/qa_draw_groups.gd:66)
+       [2] _warm_hidden_views (res://world/meadow.gd:725)
+ERROR: Touch can move and zap concurrently, then releases movement
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:77)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Solved state is reflected in the HUD
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:78)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Touch drag turns the camera and releases look
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:89)
+       [2] _capture (res://tests/slice_smoke.gd:160)
+ERROR: Escape resumes
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:97)
+       [2] _frames (res://tests/slice_smoke.gd:151)
+ERROR: Fall recovery preserves progress
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/slice_smoke.gd:166)
+       [1] _run (res://tests/slice_smoke.gd:100)
+       [2] _frames (res://tests/slice_smoke.gd:151)

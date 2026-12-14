@@ -14,7 +14,8 @@ extends Node
 ##
 ## 289: five of the nine stands are 288's (market 07 and 08, Falls 01, 02 and 03),
 ## moved in here so the next build shoots the reframed pictures instead of the
-## 11.57 ones. The other four stands are unchanged. A probe can drive this script
+## 11.57 ones. 293 moved 09's stand onto the bridge deck planks; the other three
+## stands are unchanged. A probe can drive this script
 ## with `driven = true`, which stops it auto-running and stops it quitting the
 ## tree, so the stills can be retaken without cutting a build.
 ## `world/` is used, not `tools/`, because the export preset excludes tools/*
@@ -378,8 +379,21 @@ func _run() -> void:
 			# already a free camera at fov 70, so the set still reads as one set.
 			var gate: Vector3 = meadow_node.world.arch_point()
 			var toward_deck := Vector3(PondBridgeFrame.CENTRE.x - gate.x, 0.0, PondBridgeFrame.CENTRE.z - gate.z).normalized()
-			var stand: Vector3 = gate + toward_deck * 3.2
-			stand.y = float(hub._ground_at(stand.x, stand.z)) + 0.12
+			# 293: her stand is on the deck planks, 1.20 m in from the stone way and
+			# 0.70 m off the centre line toward the pond. On the way the lip, the
+			# walkway post and the hedge took her body down to head and shoulder; from
+			# the planks she reads whole from head to feet, with the lit lantern at the
+			# left third, the gate reading and both rails in frame. The deck half width
+			# is 1.68 m, so 0.98 m of planks is left beside her.
+			var across := Vector3(toward_deck.z, 0.0, -toward_deck.x)
+			var stand: Vector3 = gate + toward_deck * 4.4 - across * 0.70
+			# Her feet are on the deck's own top, not on the terrain below it: one
+			# downward ray, her own body excluded.
+			var drop: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+				Vector3(stand.x, stand.y + 8.0, stand.z), Vector3(stand.x, stand.y - 8.0, stand.z), 1)
+			drop.exclude = [ex.get_rid()]
+			var floor: Dictionary = ex.get_world_3d().direct_space_state.intersect_ray(drop)
+			stand.y = (float(floor.position.y) if not floor.is_empty() else float(hub._ground_at(stand.x, stand.z))) + 0.06
 			ex.global_position = stand
 			ex.velocity = Vector3.ZERO
 			ex.rotation.y = atan2(-(gate.x - stand.x), -(gate.z - stand.z))
@@ -398,10 +412,13 @@ func _run() -> void:
 			# camera is 3.6 m over her feet now and the aim is the gate's own foot
 			# (+0.6 m), which puts her whole body inside the bottom edge and still
 			# holds the posts, the crossbar, the lamps and the banner at fov 76.
-			gate_view.fov = 76.0
-			gate_view.global_position = gate + toward_deck * 6.6
-			gate_view.global_position.y = stand.y + 3.6
-			gate_view.look_at(Vector3(gate.x, float(meadow_node.world.height_at(gate.x, gate.z)) + 0.6, gate.z), Vector3.UP)
+			# 293: 3.40 m behind her at 2.90 m, fov 72, aimed 1.10 m up the gate. From
+			# the planks the lens no longer has to look over the way's lip, so it can
+			# sit lower and hold her whole body, the gate and the lantern at once.
+			gate_view.fov = 72.0
+			gate_view.global_position = gate + toward_deck * 7.8
+			gate_view.global_position.y = ex.global_position.y + 2.9
+			gate_view.look_at(Vector3(gate.x, float(meadow_node.world.height_at(gate.x, gate.z)) + 1.1, gate.z), Vector3.UP)
 			gate_view.make_current()
 			await _frames(8)
 			await _still("170-09-bridge-lantern-lit")
