@@ -32,10 +32,14 @@ START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920
 
 - **Never above the display.** The request is `min(usable, screen)`, so a
   1280x720 handheld asks for 1280x~720, not for anything larger.
-- **Fallback is the old window.** If the desktop refuses or clamps, `ok=false`
-  and the window keeps the size it had, which is the 1280x720 start. The request
-  is repeated up to three frames because the first size request after boot is
+- **Fallback is the old window.** If the desktop refuses, `ok=false` and the
+  window keeps the size it had, which is the 1280x720 start. The request is
+  repeated up to three frames because the first size request after boot is
   sometimes swallowed (a note `qa_region_tour.gd` already carries).
+  **Corrected by audit 260:** this holds for a refusal only. A request the
+  desktop *clamps* leaves the window at the clamped size, not at the old one —
+  `start_window()` never sets the old size back. No clamp was forced, here or in
+  259, so the sentence described code that is not there.
 - **A runner's own size wins.** A QA run that passes `--resolution` is left
   alone — the engine consumes that switch before scripts see the arguments, so
   the signal is the window itself:
@@ -67,6 +71,16 @@ run, the same count in both halves.
 | 5 | 1280x720 | 2,505 | 1920x1044 | 2,135 | −370 |
 | **median** | | **2,534** | | **2,138** | **−396 (−15.6%)** |
 
+**Audit 260 re-ran this exact batch** (`qa_259_start.ps1 -Rounds 5`, one batch,
+output `godot/build/qa/260/start`): old **2,098 / 2,564 / 2,476 / 2,499 / 2,701
+(median 2,499)**, new **2,139 / 2,134 / 2,125 / 2,183 / 2,147 (median 2,139)**,
+**−360 ms**. The **new** start reproduces to the millisecond (2,139 against
+2,138). The **old** start does not: its spread was 603 ms in that batch against
+88 ms here, and **3 of its 5 runs are already under the 2,500 ms ceiling with 47
+checks and 0 failures** (2,098 / 2,476 / 2,499). So this note's "0 of 5" under
+the ceiling and "fails in all five old runs" are not stable results — the old
+window sits on the ceiling, and whether it fails is a coin toss on that batch.
+
 | | Old start | New start |
 | --- | --- | --- |
 | Veil, five runs | 2,505–2,593, median **2,534** | 2,128–2,154, median **2,138** |
@@ -79,7 +93,9 @@ run, the same count in both halves.
 
 The two stages that carry the entry (the island's first wide draw and the label
 atlases) are 16–20% cheaper at the display window, which is 258's finding
-reproduced from the other direction. The entry case is now **2,138 ms median,
+reproduced from the other direction. **Audit 260:** on its batch's medians they
+are **−15.8%** (`turn` 1,951 → 1,642) and **−14.4%** (`labels` 431 → 369), and
+its old `labels` spread **369–484**, not this note's 416–523. The entry case is now **2,138 ms median,
 362 ms inside the ceiling**, and the route's handoff check passes at the shipped
 start for the first time.
 
@@ -119,7 +135,10 @@ stage marker for its moment is one of nine names: `mossy_vines`, `golden_bud`,
 `grove_arch`, `physical_lesson`, `physical_carry`, `replay_ring`,
 `practice_carry`, `second_pass_ring`, `second_pass_bud`. The marker holds until
 the next `_stage()` call, so a beat window is the whole stretch between two
-stages — `physical_carry` alone runs 20.9 s to 29.9 s, about 1,050 frames.
+stages. **Corrected by audit 260:** 20.9 s to 29.9 s is `physical_lesson`;
+`physical_carry` runs **29.94 s to 31.86 s**, about 190 frames. The four stalls
+below still land inside `physical_carry`, `second_pass_bud` and
+`second_pass_ring`.
 
 ```gdscript
 var beat_gate_pass := beat_p95 <= 22.2 and beat_over_budget <= 1
@@ -157,7 +176,8 @@ limit in 3 of the 10 (`frames_over_budget` 7, 6 and 6 against a limit of 5), so
 
 ### Why: the same four stalls at three beats, in every run
 
-The worst frames of the 14 runs in this piece (`>100 ms` only):
+The worst frames of the 10 runs in 258 and the 4 in this piece (`>100 ms` only;
+this note's heading said "14 runs in this piece" — 10 of them are 258's):
 
 | Run | The frames over 100 ms |
 | --- | --- |
@@ -169,15 +189,21 @@ The worst frames of the 14 runs in this piece (`>100 ms` only):
 | 259 sprite warm on (`STARLIGHT_QA_SPRITE_WARM=1`) | 146.0 @31.1, 142.5 @30.7, 141.7 @40.7, 131.3 @36.4 |
 | 259 `--fixed-fps 60` | 148.1 @40.6, 145.3 @37.9, 143.3 @30.9, 140.8 @36.4, 118.9 @31.2 |
 
+| audit 260, 10 fresh runs, both windows | the same four at `physical_carry` 30.8–31.4, `second_pass_bud` 35.5–37.4, `second_pass_ring` 39.7–41.6; worst 143.4–150.0 ms; 4–7 frames over the 22.2 ms bar in **10 of 10** |
+
 Four stalls of **128–150 ms**, in the same three stages, at the same order, in
 **14 of 14 runs**, at both window sizes, at both window states, with 257's sprite
-warm both off and on, and with the frame clock pinned. The route's own record of
+warm both off and on, and with the frame clock pinned — and in **10 of 10 more**
+runs re-made by audit 260 (24 of 24 across both pieces). The route's own record of
 them is `beat_repeat_spikes: true` and `beat_stage_max_ms` of ~131–150 ms for
 exactly `physical_carry`, `second_pass_bud` and `second_pass_ring`.
 
 What those frames spent their time on, from the same report: `process` 8–18 ms,
 `physics` 2–4 ms, `setup` ~0.5 ms, and the rest of the 140 ms in the render or
-present. The 35.6 s frame reports 1,618 draw calls against ~500 in an ordinary
+present. **Corrected by audit 260:** "process 8–18 ms" describes two of the four
+frames only. The same column reads **481.7 and 813.6 ms** on the other two of
+its runs' four stalls, which is the same impossible reading this note already
+distrusts below; the column is not usable and the sentence should not rest on it. The 35.6 s frame reports 1,618 draw calls against ~500 in an ordinary
 frame. The two `physical_carry` frames at 30.8 and 31.1 s sit beside the
 `opening-spark-found` and `praise` voice events and a save. So the stalls are
 first-time render work at those moments, not script and not physics — but I could
