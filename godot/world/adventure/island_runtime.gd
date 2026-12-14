@@ -337,6 +337,7 @@ func _ready() -> void:
 			_add_discovery(spec)
 	_add_sparkles()
 	_timed_build("fun_pass", Callable(self, "_add_fun_pass"))
+	_qa_hide_group()
 	_add_shard()
 	honey = Honey.new()
 	# After the tree wakes she stops introducing herself by island and starts
@@ -3746,6 +3747,30 @@ func _tick_finds(player: Explorer) -> void:
 	for find in finds:
 		if is_instance_valid(find) and find.explorer != player:
 			find.bind(player)
+
+
+## 266: QA bisect, not a game feature. Hide exactly one reveal group for the
+## whole run so the reveal frame can be timed with that group's first draw
+## removed. Names are matched on the runtime's direct children; a child whose
+## name is auto-generated is addressed as `unnamed1`, `unnamed2`, in order.
+## With no switch set nothing is touched.
+func _qa_hide_group() -> void:
+	var want := OS.get_environment("STARLIGHT_QA_HIDE_GROUP")
+	if want.is_empty():
+		return
+	var unnamed := 0
+	for child in get_children():
+		if not (child is Node3D):
+			continue
+		var label := String(child.name)
+		if label.begins_with("@"):
+			unnamed += 1
+			label = "unnamed%d" % unnamed
+		if label.to_lower().findn(want.to_lower()) < 0:
+			continue
+		(child as Node3D).visible = false
+		print("HIDE266 group=%s matched=%s meshes=%d" % [
+			label, want, child.find_children("*", "MeshInstance3D", true, false).size()])
 
 
 ## 265: what a reveal group costs to build, printed on every zone build. Four

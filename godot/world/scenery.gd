@@ -2,7 +2,29 @@ class_name Scenery
 extends RefCounted
 
 
+## 266: a measurement switch, off in play. The bisect showed the reveal frame's
+## cost is not per object and not owned by any group; it is about 25 ms for every
+## group that is hidden, whatever its size, which is the shape of "a few
+## material keys first used on this frame". This makes two props with the same
+## colour and glow share one material, so a run with it on says whether the cost
+## follows the count of distinct materials. It changes the look only where two
+## props already had identical colour and glow, and it is never on in play: some
+## code mutates a material it gets back, and the sharing would leak that change.
+static var _material_cache := {}
+
+
 static func material(color: Color, glow: float = 0.0) -> StandardMaterial3D:
+	if OS.get_environment("STARLIGHT_QA_SHARE_MATERIALS") == "1":
+		var key := "%s|%.3f" % [color.to_html(true), glow]
+		if _material_cache.has(key):
+			return _material_cache[key]
+		var made := _material_make(color, glow)
+		_material_cache[key] = made
+		return made
+	return _material_make(color, glow)
+
+
+static func _material_make(color: Color, glow: float = 0.0) -> StandardMaterial3D:
 	var result := StandardMaterial3D.new()
 	result.albedo_color = color
 	result.roughness = 0.90
