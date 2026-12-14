@@ -8,7 +8,10 @@ extends "res://tools/qa/qa_base.gd"
 
 const VIEWS: Array[Dictionary] = [
 	{"name": "star-tree", "stand": Vector3(0.6, 2.2, 18.0), "look": Vector3(0.0, 4.6, 4.0)},
-	{"name": "market", "stand": Vector3(4.0, 2.2, 12.0), "look": Vector3(10.0, 1.6, 22.0)},
+	# 265: the old stand (4.0, 2.2, 12.0) was inside a boulder cluster, so every
+	# market still since 263 showed grey rock. Moved to the open path south of the
+	# stalls and raised, looking along the counters.
+	{"name": "market", "stand": Vector3(-1.5, 3.4, 7.0), "look": Vector3(10.0, 1.5, 22.0)},
 	{"name": "lesson", "stand": Vector3(-1.0, 2.2, 26.0), "look": Vector3(-11.0, 1.2, 20.0)},
 ]
 
