@@ -639,7 +639,12 @@ func _run() -> void:
 				if child.has_meta("static_batch_sources"):
 					stage_sources += (child.get_meta("static_batch_sources") as Array).size()
 			_check(not stage_batches.is_empty() and stage_batches.size() <= 60, "The Cove stage art is merged to at most 60 draws (got %d)" % stage_batches.size())
-			_check(stage_sources == 449, "The Cove stage batches exactly 449 authored source meshes (got %d)" % stage_sources)
+			# 303: this pin read 449 until 299 baked non-uniform scales into the batch
+			# (301 kept the bake and removed only the flat merge), so 46 more authored
+			# props now merge into the same draws. Proven by A/B on one tree:
+			# STARLIGHT_QA_NO_BAKE_SCALE=1 reads exactly 449, the shipped path 495.
+			# The check still names one exact count; it is not a ceiling.
+			_check(stage_sources == 495, "The Cove stage batches exactly 495 authored source meshes (got %d)" % stage_sources)
 			var stage_meshes: int = game.island.stage_art.find_children("*", "MeshInstance3D", true, false).size()
 			var authored_stage_meshes := stage_meshes - stage_batches.size()
 			_check(authored_stage_meshes == 573, "All 573 authored stage meshes remain after batching (got %d)" % authored_stage_meshes)
