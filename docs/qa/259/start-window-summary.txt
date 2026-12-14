@@ -1,0 +1,10 @@
+r1 case=old window=1280x720 render=1152x648 veil=2593 turn=1915 labels=523 hud=67 checks=47/1 fps_mean=122.0 worst_ms=143.9 gate=beat=4/over=4 focus=True vsync=0 procs_before=262 cache=48/23
+r1 case=new window=1920x1044 render=1191x648 veil=2128 turn=1619 labels=359 hud=68 checks=47/0 fps_mean=96.4 worst_ms=137.1 gate=beat=4/over=5 focus=True vsync=0 procs_before=264 cache=48/23
+r2 case=old window=1280x720 render=1152x648 veil=2534 turn=1943 labels=472 hud=43 checks=47/1 fps_mean=116.8 worst_ms=146.7 gate=beat=4/over=6 focus=True vsync=0 procs_before=263 cache=48/23
+r2 case=new window=1920x1044 render=1191x648 veil=2147 turn=1616 labels=385 hud=54 checks=47/0 fps_mean=94.6 worst_ms=146.7 gate=beat=4/over=4 focus=True vsync=0 procs_before=267 cache=48/23
+r3 case=old window=1280x720 render=1152x648 veil=2565 turn=1951 labels=483 hud=46 checks=47/1 fps_mean=120.8 worst_ms=148.3 gate=beat=4/over=4 focus=True vsync=0 procs_before=265 cache=48/23
+r3 case=new window=1920x1044 render=1191x648 veil=2138 turn=1625 labels=384 hud=47 checks=47/0 fps_mean=94.5 worst_ms=150.0 gate=beat=6/over=6 focus=True vsync=0 procs_before=265 cache=48/23
+r4 case=old window=1280x720 render=1152x648 veil=2531 turn=1954 labels=440 hud=55 checks=47/1 fps_mean=116.7 worst_ms=150.0 gate=beat=8/over=8 focus=True vsync=0 procs_before=268 cache=48/23
+r4 case=new window=1920x1044 render=1191x648 veil=2154 turn=1634 labels=373 hud=56 checks=47/0 fps_mean=97.1 worst_ms=145.8 gate=beat=4/over=4 focus=True vsync=0 procs_before=268 cache=48/23
+r5 case=old window=1280x720 render=1152x648 veil=2505 turn=1962 labels=416 hud=46 checks=47/1 fps_mean=119.0 worst_ms=146.4 gate=beat=7/over=7 focus=True vsync=0 procs_before=267 cache=48/23
+r5 case=new window=1920x1044 render=1191x648 veil=2135 turn=1639 labels=365 hud=50 checks=47/0 fps_mean=97.3 worst_ms=144.6 gate=beat=4/over=4 focus=True vsync=0 procs_before=269 cache=48/23

@@ -114,6 +114,14 @@ func _ready() -> void:
 			route_budget = clampf(float(arg.get_slice("=", 1)), 60.0, 900.0)
 	if out_dir.is_empty():
 		out_dir = StoragePaths.log_dir()
+	# 259: the frame budget is only the child's budget while this route's window
+	# owns the foreground. A window left behind another is throttled by the
+	# desktop compositor: the same route then reports 115 fps with five 140 ms
+	# frames instead of the 60 fps it plays at, and the beat gate reads the
+	# throttling, not the game. The other routes already set this by hand; this
+	# one now does too, and `--qa-first-five-no-focus` keeps the old case for an
+	# A/B on one machine.
+	focus_window = "--qa-first-five-no-focus" not in all_args
 	call_deferred("_run")
 
 
@@ -1005,6 +1013,11 @@ func _finish() -> void:
 		"render_width": int(get_tree().root.get_visible_rect().size.x),
 		"render_height": int(get_tree().root.get_visible_rect().size.y),
 		"mode": "windowed" if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED else str(DisplayServer.window_get_mode()),
+		# 259: a frame budget taken in a background window is not the child's
+		# budget, so every report says whether this run held the foreground.
+		"focus_window": focus_window,
+		"vsync_mode": DisplayServer.window_get_vsync_mode(),
+		"engine_max_fps": Engine.max_fps,
 		"route_complete": route_complete,
 		"checks": checks,
 		"check_results": check_results,

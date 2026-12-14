@@ -732,6 +732,7 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 	quality = VideoQuality.normalize(settings.get_value("video", "quality", "low"))
 	VideoQuality.apply(quality, get_tree(), explorer.camera)
 	VideoQuality.set_fullscreen(bool(settings.get_value("video", "fullscreen", false)))
+	_start_window.call_deferred()
 	# Capture the project defaults once, before any saved remap. A later
 	# profile/bind reload must not treat an already-remapped key as the default,
 	# otherwise Reset to defaults would preserve the remap it is meant to undo.
@@ -742,6 +743,56 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 		var action := str(spec.action)
 		if settings.has_section_key("keys", action):
 			remap_key(action, int(settings.get_value("keys", action)), false)
+
+
+## 259: open the game in the window it is played in — the display's usable area,
+## capped to the display — so the child does not start in the 1280x720 window the
+## entry sweep is slowest in. Skipped when a runner asked for a size on the
+## command line (a QA route passes `--resolution`, and its sizes are the point of
+## that run) and when the child chose fullscreen. A refused or clamped request
+## leaves the window where it was, which is the old 1280x720 start.
+func _start_window() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var args: Array = OS.get_cmdline_args()
+	args.append_array(OS.get_cmdline_user_args())
+	# A QA runner owns its window: every runner sets this marker, and every route
+	# or capture run passes its own size.
+	if OS.get_environment("STARLIGHT_QA_GRABBER") != "":
+		print("START_WINDOW skipped=qa window=%dx%d vsync=%d" % [DisplayServer.window_get_size().x, DisplayServer.window_get_size().y, DisplayServer.window_get_vsync_mode()])
+		return
+	for arg in args:
+		var text := str(arg)
+		if text.begins_with("--resolution") or text.begins_with("--position") or text.begins_with("--fullscreen"):
+			print("START_WINDOW skipped=cmdline arg=%s window=%dx%d" % [text, DisplayServer.window_get_size().x, DisplayServer.window_get_size().y])
+			return
+	if VideoQuality.is_fullscreen():
+		print("START_WINDOW skipped=fullscreen window=%dx%d" % [DisplayServer.window_get_size().x, DisplayServer.window_get_size().y])
+		return
+	var result := {}
+	var before := DisplayServer.window_get_size()
+	# A runner that asked for a size on the command line owns the window; the
+	# engine consumes `--resolution` before scripts see the arguments, so the
+	# size itself is the signal. The project's own start is 1280x720.
+	var project_start := Vector2i(
+		int(ProjectSettings.get_setting("display/window/size/window_width_override", 1152)),
+		int(ProjectSettings.get_setting("display/window/size/window_height_override", 648)))
+	if before != project_start:
+		print("START_WINDOW skipped=runner sized it window=%dx%d project=%s" % [before.x, before.y, str(project_start)])
+		return
+	# The first size request after boot is sometimes swallowed, and a window
+	# manager may clamp one: ask again, then report what the window really is.
+	for attempt in 3:
+		result = VideoQuality.start_window()
+		if bool(result.get("ok", false)):
+			break
+		await get_tree().process_frame
+	var got: Vector2i = result.get("got", DisplayServer.window_get_size())
+	print("START_WINDOW before=%dx%d ask=%s got=%dx%d ok=%s screen=%s usable=%s mode=%s vsync=%d" % [
+		before.x, before.y, str(result.get("ask", Vector2i.ZERO)), got.x, got.y,
+		str(result.get("ok", false)), str(result.get("screen", Vector2i.ZERO)),
+		str(result.get("usable", Vector2i.ZERO)), str(DisplayServer.window_get_mode()),
+		DisplayServer.window_get_vsync_mode()])
 
 
 func _grownups_pressed() -> void:

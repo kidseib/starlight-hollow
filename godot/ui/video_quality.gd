@@ -48,6 +48,30 @@ static func apply(level: Variant, tree: SceneTree, camera: Camera3D) -> void:
 		DisplayServer.window_set_size(WINDOW_SIZES[key])
 
 
+## 259: The window the game opens in.
+##
+## `canvas_items` stretch keeps the 3D canvas at 1152x648 whatever the window is,
+## so a bigger window is not a bigger 3D bill — and a window smaller than the
+## display measured about 460 ms slower in the entry sweep, 1280x720 included.
+## Ask for the display's usable area, never above the display, and report what
+## the desktop actually gave back so a refused request can be seen.
+static func start_window() -> Dictionary:
+	var screen := DisplayServer.window_get_current_screen()
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	var screen_size := DisplayServer.screen_get_size(screen)
+	var before := DisplayServer.window_get_size()
+	if usable.size.x < 640 or usable.size.y < 360 or screen_size.x <= 0 or screen_size.y <= 0:
+		return {"ok": false, "ask": before, "got": before, "screen": screen_size, "usable": usable.size}
+	# Never ask for more than the display has: on a 1280x720 handheld the usable
+	# area is already the whole screen, and a larger request would be clamped by
+	# the window manager into an unknown layout.
+	var want := Vector2i(mini(usable.size.x, screen_size.x), mini(usable.size.y, screen_size.y))
+	DisplayServer.window_set_position(usable.position)
+	DisplayServer.window_set_size(want)
+	var got := DisplayServer.window_get_size()
+	return {"ok": got == want, "ask": want, "got": got, "screen": screen_size, "usable": usable.size}
+
+
 static func set_fullscreen(on: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 
