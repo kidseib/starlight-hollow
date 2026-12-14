@@ -157,6 +157,27 @@ small glow motes near the path read one shade differently between the two states
 stall, arch or lantern moved or disappeared. **This is an engine capture at
 1280x720, looked at by me, not a playtest.**
 
+## The suite
+
+`qa.ps1 -Out build/qa/263-suite` on this tree, one run, no other QA run on the
+machine at the same time:
+
+```
+commit=020fdae37f910beb7f38b766163e4f0c81c3d54d
+tree=clean
+entries=71
+pass-lines=3252
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Counted again over the 71 logs rather than read from the summary: **71 logs, 3,252
+`^PASS` lines, 0 `^FAIL` lines**. The merge hid 273 more authored meshes and the
+suite does not see any of them change behaviour: the six secrets are still found,
+the zap targets, the lessons and the stalls all still work, and `close_clean` has
+no `ERROR` line.
+
 ## Not proved
 
 - **Whether a child still sees the two remaining freezes.** They were measured
