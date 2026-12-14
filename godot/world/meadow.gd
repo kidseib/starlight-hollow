@@ -122,6 +122,9 @@ const WARM_RING_POINTS := 2
 ## the compile of the whole hidden set measured 10.7 s, and this radius is the
 ## measured cut that keeps the first frame off that bill (176).
 const WARM_UNHIDE_RADIUS := 8.0
+## 264: preloaded, not taken from the global class list, so a fresh checkout runs
+## the same code without an editor scan first.
+const FIRST_DRAW_WARM := preload("res://world/first_draw_warm.gd")
 var character_beat_previews_built := 0
 var clock := 0.0
 var cheer := 0.0
@@ -1080,6 +1083,17 @@ func _begin_play() -> void:
 	if "--qa-hide-hud" in OS.get_cmdline_args():
 		hud.visible = false
 	explorer.set_active(true)
+	# 264: the walk first draws props it has not drawn yet (the fun pass, the
+	# curios, the return props) and pays a first-use cost for each one on the frame
+	# that draws it. This node pays that cost earlier, in batches on frames of
+	# their own, out of the child's view. See `first_draw_warm.gd`.
+	# 264 measured that warm and it made the stall worse, so it stays a probe
+	# that only runs when asked for by name. `docs/qa/264-station-warm.md`.
+	if OS.get_environment("STARLIGHT_QA_FIRST_DRAW_WARM") == "1" and is_instance_valid(explorer) and is_instance_valid(explorer.camera):
+		var first_draw: Node = FIRST_DRAW_WARM.new()
+		first_draw.name = "FirstDrawWarm"
+		add_child(first_draw)
+		first_draw.call("begin", explorer.camera)
 	_qa_shot("control.png")
 	if play_started_ms > 0:
 		time_to_control_ms = Time.get_ticks_msec() - play_started_ms

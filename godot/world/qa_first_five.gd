@@ -1076,7 +1076,10 @@ func _report_fresh_geometry(prefix := "SPIKE_NEW") -> void:
 	var by_group := {}
 	for path: String in fresh_meshes:
 		var parts := path.split("/")
-		var key := "/".join(parts.slice(0, 4)) if parts.size() >= 4 else path
+		# 264: five parts, not four. Four stops at the zone's runtime node and
+		# pools every station in the zone into one line, which is how 263 could
+		# name the zone but not the station.
+		var key := "/".join(parts.slice(0, 5)) if parts.size() >= 5 else path
 		by_group[key] = int(by_group.get(key, 0)) + 1
 	var ranked_groups: Array = []
 	for key: String in by_group:
