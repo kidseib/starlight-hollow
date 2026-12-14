@@ -476,6 +476,10 @@ func hide_menu() -> void:
 
 
 func say(line: String, duration: float) -> void:
+	# 281: every spoken line with its wall time, so a clock-driven stall can be put
+	# beside it. Off in play; `STARLIGHT_QA_CLOCK=1` turns it on.
+	if OS.get_environment("STARLIGHT_QA_CLOCK") == "1":
+		print("CLOCK281 say at=%.2f text=%s" % [float(Time.get_ticks_msec()) / 1000.0, line.substr(0, 40)])
 	# 261: caption work (text set, card fit, first glyph draws) gets a mark so a
 	# stall frame at a new line can be named instead of assumed.
 	var mark_started := Time.get_ticks_usec()

@@ -211,6 +211,11 @@ func _ready() -> void:
 	guide_target = Node3D.new()
 	add_child(guide_target)
 	hud.explorer = explorer
+	# 281: a clock probe, off unless `STARLIGHT_QA_CLOCK=1`, that prints every
+	# one-shot event of the first 45 s with its wall time. See `qa_clock.gd`.
+	# 281: the clock probe is NOT wired here. It is written and kept in
+	# `qa_clock.gd`, but the run that had it attached came back pass=0, veil=-1, so
+	# it is not shipped switched on. Wire it in a piece that can prove it first.
 	hud.entered.connect(_enter)
 	hud.legacy_imported.connect(_import_legacy)
 	hud.bind_settings(explorer, progress, voice)
@@ -1609,7 +1614,10 @@ var ring_probe_spoken := false
 func _reveal_holds() -> void:
 	if not explorer.active or not is_instance_valid(island):
 		return
-	if not hold_bud_done and island.id == "meadow" and is_instance_valid(opening):
+	# 281: the bud hold is withdrawn. The stall is clock-driven, so any distance
+	# gate opens at the wrong moment on a slow walk (280: 0 of 5). `begin_hold`
+	# stays in `explorer.gd`, unused. See `docs/qa/281-clock.md`.
+	if false and not hold_bud_done and island.id == "meadow" and is_instance_valid(opening):
 		var bud: Node3D = null
 		var beam: Variant = opening.beams.get("meadow-sunbeam-root")
 		if beam is Node3D:
