@@ -105,6 +105,7 @@ const KEY_ACTIONS := [
 	{"action": "right", "label": "Walk right"},
 	{"action": "jump", "label": "Hop"},
 	{"action": "zap", "label": "Use / zap"},
+	{"action": "puff", "label": "Puff the wind"},
 	{"action": "tool", "label": "Switch tool"},
 	{"action": "replay", "label": "Listen again"},
 	{"action": "codex", "label": "Codex"},
@@ -594,16 +595,17 @@ func _draw() -> void:
 		_touch_button(spots.zap, 49, "✦" if not using_whisk else "◎", 40, Color("#ffcc85"))
 		_touch_button(spots.tool, 34, "↻", 28, cream)
 		_touch_button(spots.jump, 36, "↑", 32, cream)
+		_touch_button(spots.puff, 36, "✧", 30, Color("#cfe9ff"))
 		_touch_button(spots.replay, 31, "♪", 30, cream)
 		_touch_button(spots.pause, 31, "Ⅱ", 25, cream)
 		_touch_button(spots.view, 31, "◉", 25, cream)
 		_touch_button(spots.codex, 31, "▤", 25, cream)
 	else:
-		var hint := "✦  Click     ↻  Q     ♪  R     ▤  C     Ⅱ  Esc"
+		var hint := "✦  Click    ✧  F    ↻  Q    ♪  R    ▤  C    Ⅱ  Esc"
 		if practice_step >= 0:
 			hint = ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
 		elif pad_active:
-			hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
+			hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  D↑  Puff  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
 		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 22 if large_ui or practice_step >= 0 else 16, cream)
 
 
@@ -686,7 +688,7 @@ func clear_hint() -> void:
 func _device_words(value: String) -> String:
 	if not pad_active:
 		return value
-	return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X")
+	return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X")
 
 
 func set_quality(value: String) -> void:

@@ -28,6 +28,9 @@ signal glide_ended
 ## The first time she is in the air with room to glide and has not used it yet.
 ## The HUD answers with one short line, once; the world never asks twice.
 signal glide_hint
+## 287: the leaf gun's second action left it, a wind puff. `lifted` is true when
+## the puff also gave the child her one lift for this air time.
+signal puffed(lifted: bool)
 
 ## Radians a single mouse pixel asks the look chain for, before the comfort
 ## sensitivity is applied. One shipped value: a probe that aims by injecting
@@ -187,6 +190,16 @@ var spring_air := false
 ## straight-up pad, so only an aimed pad changes how the air treats her.
 var pad_carry := Vector3.ZERO
 var glide_time := 0.0
+## 287: the puff. One button, one gust in front of her, and — only in the air
+## and only once per air time — one short lift. `puff_air_used` is cleared by
+## the floor and by nothing else, so a jump buys exactly one lift.
+var pending_puff := false
+var puff_air_used := false
+## Counts wind puffs, not the dust `puff_events` already counts.
+var wind_puffs := 0
+var puff_lifts := 0
+var wind: WindPuff
+const PUFF_LIFT_SPEED := 5.6
 var feedback_events := 0
 var camera_push := Vector3.ZERO
 var _camera_probe: SphereShape3D
@@ -242,6 +255,9 @@ func _ready() -> void:
 		body_player.play("idle")
 	_build_held_blaster()
 	_build_sail()
+	wind = WindPuff.new()
+	wind.name = "WindPuff"
+	add_child(wind)
 	_apply_view()
 	_camera_probe = SphereShape3D.new()
 	_camera_probe.radius = CAMERA_CLEARANCE
@@ -455,6 +471,7 @@ func set_active(value: bool) -> void:
 	thumb = Vector2.ZERO
 	pending_zap = false
 	pending_jump = false
+	pending_puff = false
 	jump_hold = false
 	velocity = Vector3.ZERO
 
@@ -470,6 +487,7 @@ func controls() -> Dictionary:
 		"codex": Vector2(frame.x - 52, 102),
 		"tool": frame - Vector2(77, 221),
 		"view": frame - Vector2(77, 300),
+		"puff": frame - Vector2(168, 178),
 	}
 
 
@@ -498,6 +516,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("zap") and not (event is InputEventMouseButton and touch_mode):
 		pending_zap = true
+	elif event.is_action_pressed("puff"):
+		pending_puff = true
 	elif event.is_action_pressed("jump"):
 		pending_jump = true
 
@@ -528,6 +548,8 @@ func _handle_touch(event: InputEvent) -> void:
 			jump_finger = event.index
 			jump_hold = true
 			pending_jump = true
+		elif event.position.distance_to(spots.puff) < 40:
+			pending_puff = true
 		elif event.position.distance_to(spots.replay) < 38:
 			narration_requested.emit()
 		elif event.position.distance_to(spots.pause) < 38:
@@ -701,6 +723,9 @@ func _physics_process(delta: float) -> void:
 		jumped_since_land = true
 		jumped.emit()
 	pending_jump = false
+	if pending_puff:
+		pending_puff = false
+		_wind_blast()
 	var fall_speed := velocity.y
 	var was_floor := is_on_floor()
 	move_and_slide()
@@ -714,6 +739,7 @@ func _physics_process(delta: float) -> void:
 	if was_grounded:
 		gliding = false
 		glide_time = 0.0
+		puff_air_used = false
 	if was_grounded and not was_floor and fall_speed < -2.0:
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
 		landed.emit()
@@ -940,6 +966,37 @@ func _bounce(pad: Node3D) -> void:
 	fun_feedback(0.95, "bounce")
 	_rumble(0.26, 0.42, 120)
 	bounced.emit(String(pad.id))
+
+
+## 287: the puff. One gust in front of her, and — in the air, once per air
+## time — one short lift. The lift is 5.6 m/s against the jump's 7.4, so it
+## reaches about a metre: enough to top a low wall after a jump, well under the
+## glide, which is the long-distance tool. The rule is a static function so the
+## suite reads exactly the rule the game runs.
+static func puff_lift_allowed(airborne: bool, used: bool, gliding_now: bool) -> bool:
+	return airborne and not used and not gliding_now
+
+
+func _wind_blast() -> void:
+	wind_puffs += 1
+	var dir := Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
+	var origin := global_position + Vector3(0, 1.10, 0) + dir * 0.55
+	var lifted := false
+	if puff_lift_allowed(not is_on_floor(), puff_air_used, gliding):
+		puff_air_used = true
+		puff_lifts += 1
+		velocity.y = maxf(velocity.y, PUFF_LIFT_SPEED)
+		lifted = true
+		landing_dip = -0.02
+	if is_instance_valid(wind):
+		wind.blast(origin, dir)
+	# A small lens push, never a reposition: the eye widens and settles, so a
+	# gust reads as a gust and can never make a child miss a jump.
+	fov_kick = 1.8
+	fun_feedback(0.42, "puff")
+	if lifted:
+		fun_feedback(0.62, "lift")
+	puffed.emit(lifted)
 
 
 ## The column the child's feet are inside, or null.

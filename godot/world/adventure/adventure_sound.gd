@@ -99,6 +99,11 @@ func _ready() -> void:
 		"boing": _tone([720.0, 540.0, 860.0, 600.0], 0.40, 0.18, 0.04),
 		# The wind column answers a glide with one soft gust, not a loop.
 		"wind": _noise(0.85, 0.12),
+		# 287: the leaf gun's puff. A real gust (soft noise, longer than the wind
+		# column's answer) and a lift that rises two notes, so the child hears the
+		# push and then hears the lift, one beat after it.
+		"gust": _noise(0.62, 0.20),
+		"lift": _tone([523.25, 783.99, 1046.5], 0.40, 0.17, 0.06),
 		"tool": _tone([660.0, 940.0], 0.10, 0.18, 0.10),
 		"rustle": _noise(0.32, 0.13),
 		"sneeze": _noise(0.16, 0.22),

@@ -56,6 +56,9 @@ func setup(id: String, data: Dictionary, checkpoint: AdventureSave, explorer: Ex
 
 
 func _ready() -> void:
+	# 287: the zone's loose props answer a wind puff. One entry in the group,
+	# not forty: this node moves its own children and returns the count.
+	add_to_group("wind_props")
 	if player == null:
 		player = get_tree().get_first_node_in_group("explorer") as Explorer
 	_rng.seed = hash(zone_id) ^ 0x11_18
@@ -571,6 +574,60 @@ func _bonk_buddy() -> void:
 			_bonk_target.set_meta("cool", 0.0)
 			_bonk_target.set_deferred("collision_layer", 2)
 	)
+
+
+## 287: a puff reaches this zone's loose props. Pickups bounce, pots rock, the
+## squeak puffs squish and the stone stack rattles; nothing breaks and nothing
+## is taken, so a puff is never a cheaper zap. Returns how many things moved.
+func puff_blast(origin: Vector3, dir: Vector3, reach: float, half: float) -> int:
+	var found := 0
+	var cos_half := cos(half)
+	for item in pickups:
+		if item.taken or not is_instance_valid(item.node):
+			continue
+		if not _in_puff(item.node.global_position - origin, dir, reach, cos_half):
+			continue
+		_wind_nudge(item.node, 0.22)
+		found += 1
+	for item in pots:
+		if item.broken or not is_instance_valid(item.node):
+			continue
+		if not _in_puff(item.node.global_position - origin, dir, reach, cos_half):
+			continue
+		_wind_nudge(item.node, 0.10)
+		found += 1
+	for item in puffs:
+		if not is_instance_valid(item.node):
+			continue
+		if not _in_puff(item.node.global_position - origin, dir, reach, cos_half):
+			continue
+		_wind_nudge(item.node, 0.26)
+		found += 1
+	if is_instance_valid(_clatter) and not _clatter_done:
+		if _in_puff(_clatter.global_position - origin, dir, reach, cos_half):
+			_topple_clatter()
+			found += 1
+	return found
+
+
+func _in_puff(offset: Vector3, dir: Vector3, reach: float, cos_half: float) -> bool:
+	var distance := offset.length()
+	if distance <= 1.6:
+		return true
+	if distance > reach:
+		return false
+	return offset.normalized().dot(dir) >= cos_half
+
+
+## A short sway away from the gust, then back: it shows the wind reached the
+## prop without moving anything out of reach or changing what it is.
+func _wind_nudge(node: Node3D, amount: float) -> void:
+	if not is_instance_valid(node):
+		return
+	var tween := node.create_tween()
+	tween.tween_property(node, "rotation:z", amount, 0.12)
+	tween.tween_property(node, "rotation:z", -amount * 0.4, 0.16)
+	tween.tween_property(node, "rotation:z", 0.0, 0.20)
 
 
 func _on_landed() -> void:

@@ -277,3 +277,14 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
   `86f79dec675ea651837cef81b8c0d9f1a210ab6735574e7cd0f68a72b4a1edaf`.
   No sample library, recording or third-party synth was used, so no attribution
   row is owed beyond this one.
+
+## Project-generated wind puff (piece 287)
+
+- `player/wind_puff.gd`, `world/wind_prop.gd`, `world/wind_uses.gd` — original
+  project work. The curl of air is a `CPUParticles3D` of 26 `SphereMesh` motes
+  and one `TorusMesh` ring; the pinwheel, gate, log, bird, leaves and pennants
+  are `BoxMesh`, `CylinderMesh` and `SphereMesh` primitives placed by code.
+- No third-party mesh, texture, font, reference image or audio file is added.
+  The gust and the lift are synthesised in `AdventureSound` at boot (see
+  `docs/VOICE.md`).
+- Licence of the project's own work: MIT, copyright 2026 kidseib2.

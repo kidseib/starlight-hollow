@@ -24,6 +24,7 @@ forward={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":87),O
 back={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":83),Object(InputEventKey,"physical_keycode":4194322)]}
 jump={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":32),Object(InputEventJoypadButton,"button_index":0)]}
 zap={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":69),Object(InputEventJoypadButton,"button_index":2),Object(InputEventMouseButton,"button_index":1)]}
+puff={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":70),Object(InputEventJoypadButton,"button_index":11)]}
 tool={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":81),Object(InputEventMouseButton,"button_index":2),Object(InputEventJoypadButton,"button_index":1)]}
 view={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":86),Object(InputEventJoypadButton,"button_index":10)]}
 replay={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":82),Object(InputEventJoypadButton,"button_index":3)]}

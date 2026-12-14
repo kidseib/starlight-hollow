@@ -267,3 +267,20 @@ and plays it through the existing `effects` `AudioStreamPlayer` at **0 dB**: the
 player, the bus and its speech ducking are unchanged. The `effects` bus sits at
 unity when nobody speaks and drops 10 dB under a line, so the bell arrives under
 narration the same way every other effect does.
+
+## Sound effects added by the wind puff (piece 287)
+
+Two new one-shots, both synthesised in `AdventureSound` at boot. **No new audio
+file ships, so no new licence is added.**
+
+| Key | How it is made | Length | What it is |
+|---|---|---|---|
+| `gust` | `_noise(0.62, 0.20)` | 0.62 s | the puff itself: soft noise, quieter than a landing and longer than the wind column's 0.85 s answer at 0.12 |
+| `lift` | `_tone([523.25, 783.99, 1046.5], 0.40, 0.17, 0.06)` | 0.40 s | the puff-jump: three rising notes with a little texture |
+
+**How they play.** Both go through the existing `effects` `AudioStreamPlayer` at
+unity (0 dB), so the speech ducking, the `SFX_TRIM` of 0.631 and the mix levels
+measured in `audio_mix_smoke.gd` are unchanged: a line stays about 16 dB above a
+gust. `meadow.gd` plays `gust` on `Explorer.puffed`, and `lift` only when the
+puff actually lifted her, 0.09 s later, so the push and the rise are heard as two
+beats and not one.

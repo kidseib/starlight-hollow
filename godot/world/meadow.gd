@@ -33,6 +33,8 @@ var developer_console: DeveloperConsole
 var catalog: AdventureContent
 var progress: AdventureSave
 var island: IslandRuntime
+## 287: the puff's authored uses, one per zone, and the loose props around them.
+var wind_uses: WindUses
 var meadow_extras: Array[Node3D] = []
 var sun_clock: SunClock
 var garden: MeadowGarden
@@ -251,6 +253,17 @@ func _ready() -> void:
 	explorer.landed.connect(func() -> void:
 		sound.effect("land")
 		_landing_dust()
+	)
+	# 287: the puff. A gust answers the button, and a lift answers one beat later,
+	# so the child hears the push and then hears herself rise.
+	explorer.puffed.connect(func(lifted: bool) -> void:
+		if is_instance_valid(sound):
+			sound.effect("gust")
+		if lifted:
+			get_tree().create_timer(0.09).timeout.connect(func() -> void:
+				if is_instance_valid(sound):
+					sound.effect("lift")
+			)
 	)
 	explorer.pause_requested.connect(_pause)
 	explorer.narration_requested.connect(_replay)
@@ -1983,6 +1996,7 @@ func _enter_island(id: String, previous: String) -> void:
 	_update_tree()
 	_set_opening_visibility()
 	_qa_flatten_materials()
+	_add_wind_uses(id)
 
 
 ## Piece 224, measurement only: draw every island surface with one shared, plain,
@@ -2012,6 +2026,50 @@ func _qa_flatten_materials() -> void:
 		multi_count += 1
 	print("ONE_MAT zone=%s meshes=%d multimeshes=%d material=%d" % [
 		island.id, mesh_count, multi_count, qa_one_material.get_instance_id()])
+
+
+## 287: the zone's wind use. It is placed off the zone's own authored anchor (the
+## first sunbeam in the Meadow, the first lesson stop elsewhere) and ground-snapped
+## by the island's own ray, so it never floats and never sits in a wall.
+func _add_wind_uses(id: String) -> void:
+	if not is_instance_valid(island):
+		return
+	var at := _wind_anchor(id)
+	if is_instance_valid(wind_uses) and wind_uses.zone_id == id:
+		wind_uses.anchor = at
+		return
+	if is_instance_valid(wind_uses):
+		wind_uses.queue_free()
+	wind_uses = WindUses.new()
+	wind_uses.name = "WindUses"
+	wind_uses.setup(id, at, Callable(island, "_ground_at"), explorer)
+	wind_uses.authored_moved.connect(func(kind: String) -> void:
+		if is_instance_valid(sound):
+			sound.effect("coin")
+		print("PUFF287 moved zone=%s kind=%s" % [id, kind])
+	)
+	wind_uses.use_in_sight.connect(func() -> void:
+		if is_instance_valid(hud):
+			hud.show_hint("✧  Puff the wind here")
+	)
+	add_child(wind_uses)
+	print("PUFF287 zone=%s anchor=%s props=%d" % [id, str(at.round()), wind_uses.props.size()])
+
+
+func _wind_anchor(id: String) -> Vector3:
+	var definition: Dictionary = island.definition
+	var at := AdventureContent.vec(definition.get("spawn", [0, 0, 0])) + Vector3(6.0, 0, 2.0)
+	if id == "meadow":
+		var opening: Dictionary = definition.get("opening", {})
+		var beams: Array = opening.get("sunbeams", [])
+		if not beams.is_empty():
+			at = AdventureContent.vec(beams[0].get("at", at)) + Vector3(5.0, 0, 3.0)
+	else:
+		var stations: Array = definition.get("stations", [])
+		if not stations.is_empty():
+			at = AdventureContent.vec(stations[0].get("at", at)) + Vector3(3.6, 0, 2.6)
+	at.y = float(Callable(island, "_ground_at").call(at.x, at.z))
+	return at
 
 
 func _mem_mb() -> float:
