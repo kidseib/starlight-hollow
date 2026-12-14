@@ -130,6 +130,11 @@ var watchdog_ticks: Array[int] = []
 var watchdog_mutex := Mutex.new()
 var watchdog_stop := false
 var watchdog_started_usec := 0
+## 273: entry and exit stamps of the idle callback, so the span inside `_process`
+## and the span between two idle callbacks can be told apart on the stall frame.
+var idle_entry_gap_ms := 0.0
+var idle_inner_ms := 0.0
+var idle_last_exit_usec := 0
 var trace_setup: Array[float] = []
 var trace_caption: Array[int] = []
 var trace_voice: Array[String] = []
@@ -945,6 +950,8 @@ func trace_row(frame_us: int, script_us: int) -> void:
 			"voice": trace_voice[-1], "stage": current_stage,
 			"prev_ms": float(trace_frame_us[-2]) / 1000.0 if trace_frame_us.size() > 1 else 0.0,
 			"marks": names,
+			"idle_in": idle_inner_ms, "idle_gap": idle_entry_gap_ms,
+			"nav": Performance.get_monitor(Performance.TIME_NAVIGATION_PROCESS) * 1000.0,
 		}
 	if trace_on:
 		_watchdog_start()
@@ -1003,7 +1010,14 @@ func _write_trace() -> void:
 
 
 func _process(delta: float) -> void:
+	# 273: the span inside this idle callback and the span between it and the last
+	# one. The engine's own process timer counts the first; if the second is where
+	# the second goes, the block sits outside every step.
+	var entry_usec := Time.get_ticks_usec()
+	if idle_last_exit_usec > 0:
+		idle_entry_gap_ms = float(entry_usec - idle_last_exit_usec) / 1000.0
 	if finished or not sampling:
+		idle_last_exit_usec = Time.get_ticks_usec()
 		return
 	var elapsed := (Time.get_ticks_msec() - sample_started_ms) / 1000.0
 	if trace_on:
@@ -1048,6 +1062,10 @@ func _process(delta: float) -> void:
 		_check(false, "The packaged route exceeded its %.0f s budget" % route_budget)
 		sampling = false
 		_finish()
+
+
+	idle_inner_ms = float(Time.get_ticks_usec() - entry_usec) / 1000.0
+	idle_last_exit_usec = Time.get_ticks_usec()
 
 
 ## Save the first over-budget frame's view so the owning content can be named
@@ -1109,7 +1127,7 @@ func _watchdog_start() -> void:
 	watchdog_started_usec = Time.get_ticks_usec()
 	watchdog = Thread.new()
 	watchdog.start(_watchdog_loop)
-	print("WATCHDOG started tick_ms=10")
+	print("WATCHDOG started tick_ms=10 unix_ms=%d" % int(Time.get_unix_time_from_system() * 1000.0))
 
 
 func _watchdog_loop() -> void:
@@ -1179,12 +1197,17 @@ func _print_wide(row: Dictionary) -> void:
 	# 272: was the whole process stopped, or only the main loop? The watchdog ticks
 	# from its own thread, so its gaps answer that for the two seconds around this
 	# frame.
+	# 273: the monitors the engine keeps beside the stamps.
+	var phys := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+	var proc := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 	var span_from := watchdog_started_usec + int((float(row.get("at", 0.0)) - 1.0) * 1000000.0)
 	var span_to := watchdog_started_usec + int((float(row.get("at", 0.0)) + 1.5) * 1000000.0)
 	var span := _watchdog_span(span_from, span_to) if watchdog_started_usec > 0 else {"ticks": 0, "gap_ms": 0.0, "gap_at": 0.0}
-	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
+	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
 		float(row.get("at", -1.0)), float(row.get("ms", 0.0)), float(row.get("prev_ms", 0.0)),
-		float(row.get("next_ms", -1.0)), int(span.get("ticks", 0)), float(span.get("gap_ms", 0.0)),
+		float(row.get("next_ms", -1.0)), float(row.get("idle_in", 0.0)), float(row.get("idle_gap", 0.0)),
+		phys, proc, float(row.get("nav", 0.0)),
+		int(span.get("ticks", 0)), float(span.get("gap_ms", 0.0)),
 		float(span.get("gap_at", 0.0)), Engine.get_frames_drawn(),
 		float(row.get("script", 0.0)),
 		int(row.get("draws", 0)), int(row.get("draw_delta", 0)), int(row.get("prims", 0)), int(row.get("objs", 0)),
