@@ -592,6 +592,13 @@ const WARM_RING_POSES := 0
 
 
 func _warm_hidden_views() -> void:
+	# 282: the handover veil and its sweep, switched off by their own QA switch so the
+	# two stalls can be put beside it. Off in play; `STARLIGHT_QA_NO_HANDOVER_VEIL=1`
+	# skips the veil and the sweep it hides, which is the whole stage.
+	if OS.get_environment("STARLIGHT_QA_NO_HANDOVER_VEIL") == "1":
+		print("VEIL282 off stage=handover")
+		return
+	print("VEIL282 on stage=handover")
 	if not is_instance_valid(explorer) or not is_instance_valid(hud):
 		return
 	var mark_from := Time.get_ticks_msec()
