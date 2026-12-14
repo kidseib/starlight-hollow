@@ -169,6 +169,19 @@ change.
 Not touched: `godot/VERSION`, `godot/project.godot`, the game code, the world
 layout, `godot/build/windows-11.58-final/`, `godot/build/StarlightHollow-ally-11.58.zip`.
 
+## Seal hygiene — the one thing this piece disturbed, and put back
+
+Every QA runner starts with `--import`, and that import walked into the 11.58
+seal: the sealed folder read **29 files with 9 `stills/*.png.import` sidecars**
+after my runs, not the sealed 20. The nine sidecars are moved to
+`godot/build/qa/293-import-sidecars-1158/stills/`, and the seal is back to
+**20 files, 0 `.import` sidecars, `sha256sum -c SHA256SUMS` 19 of 19 OK**. The
+zip is unchanged: **142,297,572 bytes**, sha256
+`a64efb9e6a6623c623e7a7b1140a83f8f88d6c397e8640f47f3b411940ad2c1c`, the same
+value 291 and 292 recorded. No sealed file was written, and no sidecar is named
+by the manifest.
+
+
 ## Not proved
 
 - **The sealed 11.58 EXE still has no Apache-2.0 text in it.** The fix is in the
