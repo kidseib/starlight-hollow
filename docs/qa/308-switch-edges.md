@@ -137,6 +137,15 @@ with a low-contrast warm pattern, beside two neighbours that read the same.
 | plain windowed boot, 1920x1050, 900 frames | **exit 0, 0 ERROR, 0 SCRIPT ERROR**, `D3D12 12_0 - Forward+`, world built (`GROUP265 … zone=falls`) |
 | windowed stills, `qa.ps1 -Scenario tools/qa/qa_288_stills.gd -Out build/qa/308/stills` | `ok qa_288_stills`, **SCENARIOS PASSED**; `170-08-market-close` **1280x720, 780,037 B**, `fov=66`, cam `(5, 2, 9)` |
 
+**Repeated on the committed tree, `8d3ef76`, after the code and these records
+were committed and the tree was clean:** `art_style` headless **44 PASS / 0
+FAIL**, exit 0; the plain windowed boot **exit 0, 0 ERROR, 0 SCRIPT ERROR**,
+`D3D12 12_0 - Forward+`; the stills scenario **`ok qa_288_stills`, SCENARIOS
+PASSED**, `170-08-market-close` **1280x720, 779,817 B** (first run 780,037 B, the
+same frame within the animated grass). That still is kept as
+`docs/qa/308/170-08-market-close.png`, beside 288's, so the band can be compared
+directly.
+
 The windowed script runs still print the known QA-probe errors from
 `world/qa_draw_groups.gd:79` (`surface_get_format` on a `CylinderMesh`): **33
 lines** in each `art_style` script run, unchanged by this piece. They are not game
