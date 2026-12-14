@@ -134,10 +134,10 @@ func apply_hour(key: String, announce := true) -> void:
 	# Exposure stays on the shared baseline; the hour changes colour, sun and
 	# atmosphere rather than re-grading the whole game and breaking the style
 	# gate.
-	environment.tonemap_exposure = RenderStyle.EXPOSURE
+	environment.tonemap_exposure = RenderStyle.exposure_for()
 	environment.fog_enabled = fog_density > 0.0
-	environment.fog_light_color = fog_color
-	environment.fog_density = minf(fog_density, 0.0010) * fog_far
+	environment.fog_light_color = RenderStyle.fog_colour_for(fog_color)
+	environment.fog_density = RenderStyle.fog_density_for(minf(fog_density, 0.0010) * fog_far)
 	print("STORY_NIGHT zone=%s hour=%s lit=%d fog=%.6f ambient=%.3f" % [zone_id, key, lit, environment.fog_density, environment.ambient_light_energy])
 	environment.fog_sky_affect = float(spec.get("fog_sky_affect", 0.10))
 	environment.fog_aerial_perspective = float(spec.get("fog_aerial", 0.0))

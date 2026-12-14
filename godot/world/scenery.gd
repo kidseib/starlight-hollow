@@ -35,8 +35,15 @@ static func _material_make(color: Color, glow: float = 0.0) -> StandardMaterial3
 	result.rim_tint = 0.40
 	if glow > 0:
 		result.emission_enabled = true
-		result.emission = color
-		result.emission_energy_multiplier = glow
+		# 304: on the new backend a warm glow read yellow-green where the shipped
+		# backend has it cream, so the emission there leans cream and sits a touch
+		# lower. On the shipped backend this branch does nothing at all.
+		if RenderStyle.is_forward_plus() and color.r >= color.b:
+			result.emission = color.lerp(RenderStyle.FP_LAMP_CREAM, RenderStyle.FP_LAMP_CREAM_MIX)
+			result.emission_energy_multiplier = glow * RenderStyle.FP_LAMP_ENERGY
+		else:
+			result.emission = color
+			result.emission_energy_multiplier = glow
 	return result
 
 

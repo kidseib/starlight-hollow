@@ -26,24 +26,61 @@ const FILL_SWING := 148.0
 const AMBIENT_FILL := Color("#8fb6d8")
 const AMBIENT_FILL_MIX := 0.35
 
+## 304, the second grade. The new backend (Forward+) reads the sky for ambient and
+## applies both fog and the cool fill harder than the shipped one, so the same
+## numbers gave a colder picture there: blue-green shaded plants at dusk, a green
+## rim on the warm lamp globes, a lavender bench, a sign that bloomed white and a
+## thinner light shaft and hill fog at night. These factors apply ONLY when the
+## backend is Forward+; on the shipped backend every one of them is 1.0 (or the
+## untouched constant), so its picture is the same picture.
+##
+## The grade keeps the hour's own colours and re-balances how hard the renderer
+## reads them: less sky in the ambient, less blue in the fill, a warmer and
+## thicker air, and a touch more light to hold the small label.
+const FP_AMBIENT_FILL_MIX := 0.12
+const FP_FILL_ENERGY := 0.09
+const FP_SKY_CONTRIBUTION := 0.13
+const FP_EXPOSURE := 0.96
+const FP_SATURATION := 0.98
+const FP_FOG_SCALE := 1.9
+const FP_FOG_WARM := Color("#ffe4c6")
+## 304: a warm prop's glow reads yellow-green on the new backend where the shipped
+## one has it cream. Emission is pulled a little toward this cream, and dimmed a
+## little, only there.
+const FP_LAMP_CREAM := Color("#fff1d8")
+const FP_LAMP_CREAM_MIX := 0.45
+const FP_LAMP_ENERGY := 0.86
+const FP_FOG_WARM_MIX := 0.34
+
 static var _shadow_shader: Shader
 static var _shadow_material: ShaderMaterial
+static var _forward_plus := -1
+
+
+## True on the new backend. Cached once: the rendering method cannot change while
+## the game runs.
+static func is_forward_plus() -> bool:
+        if _forward_plus < 0:
+                var method := str(RenderingServer.get_current_rendering_method())
+                _forward_plus = 1 if method.begins_with("forward") else 0
+        return _forward_plus == 1
 
 
 static func apply_environment(environment: Environment, meadow: bool, horizon: Color) -> void:
+        var fp := is_forward_plus()
         environment.background_energy_multiplier = 0.82 if meadow else 0.84
-        environment.ambient_light_energy = AMBIENT_ENERGY
-        environment.ambient_light_sky_contribution = SKY_CONTRIBUTION
+        environment.ambient_light_energy = AMBIENT_ENERGY * (1.18 if fp else 1.0)
+        environment.ambient_light_sky_contribution = FP_SKY_CONTRIBUTION if fp else SKY_CONTRIBUTION
         environment.reflected_light_source = 2
         environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-        environment.tonemap_exposure = EXPOSURE
+        environment.tonemap_exposure = FP_EXPOSURE if fp else EXPOSURE
         environment.adjustment_enabled = false
         environment.adjustment_brightness = 1.0
         environment.adjustment_contrast = CONTRAST
-        environment.adjustment_saturation = SATURATION
+        environment.adjustment_saturation = FP_SATURATION if fp else SATURATION
         environment.fog_enabled = false
-        environment.fog_light_color = horizon
-        environment.fog_density = FOG_DENSITY_MEADOW if meadow else FOG_DENSITY_ISLAND
+        environment.fog_light_color = _grade_fog_colour(horizon, fp)
+        environment.fog_density = (FOG_DENSITY_MEADOW if meadow else FOG_DENSITY_ISLAND) * (FP_FOG_SCALE if fp else 1.0)
         environment.fog_sky_affect = 0.08
         environment.glow_enabled = false
         environment.ssao_enabled = false
@@ -56,9 +93,10 @@ static func apply_environment(environment: Environment, meadow: bool, horizon: C
 ## ambient, so a cool ambient is what turns them blue-green without touching a
 ## single lit face.
 static func cool_ambient(ambient: Color) -> Color:
-        if AMBIENT_FILL_MIX <= 0.0:
+        var mix := FP_AMBIENT_FILL_MIX if is_forward_plus() else AMBIENT_FILL_MIX
+        if mix <= 0.0:
                 return ambient
-        var mixed := ambient.lerp(AMBIENT_FILL, AMBIENT_FILL_MIX)
+        var mixed := ambient.lerp(AMBIENT_FILL, mix)
         # Same luminance: the fill changes hue, never brightness.
         var was := 0.2126 * ambient.r + 0.7152 * ambient.g + 0.0722 * ambient.b
         var now := 0.2126 * mixed.r + 0.7152 * mixed.g + 0.0722 * mixed.b
@@ -73,7 +111,7 @@ static func apply_fill(fill: DirectionalLight3D, sun: DirectionalLight3D) -> voi
         if fill == null:
                 return
         fill.light_color = FILL_COLOR
-        fill.light_energy = FILL_ENERGY
+        fill.light_energy = FP_FILL_ENERGY if is_forward_plus() else FILL_ENERGY
         fill.light_specular = 0.0
         fill.shadow_enabled = false
         fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
@@ -91,6 +129,26 @@ static func apply_sun(sun: DirectionalLight3D, meadow: bool, hollow: bool, color
         sun.shadow_blur = SHADOW_BLUR
         sun.directional_shadow_max_distance = SHADOW_DISTANCE
         sun.directional_shadow_fade_start = 0.72
+
+
+## The hour code sets the fog directly after `apply_environment`, so it asks here
+## for the graded colour and the graded density instead of doing its own maths.
+static func _grade_fog_colour(horizon: Color, fp: bool) -> Color:
+        if not fp:
+                return horizon
+        return horizon.lerp(FP_FOG_WARM, FP_FOG_WARM_MIX)
+
+
+static func fog_density_for(density: float) -> float:
+        return density * (FP_FOG_SCALE if is_forward_plus() else 1.0)
+
+
+static func exposure_for() -> float:
+        return FP_EXPOSURE if is_forward_plus() else EXPOSURE
+
+
+static func fog_colour_for(colour: Color) -> Color:
+        return _grade_fog_colour(colour, is_forward_plus())
 
 
 static func matte(color: Color, roughness := 0.94, emission := 0.0) -> StandardMaterial3D:
