@@ -100,5 +100,14 @@ missed, a solved prop never counts twice, the lift truth table (air only, once,
 never on the sail, below the jump), an empty blast returns 0, both clips exist
 and the gust plays. Measured alone: 24 checks, 0 failures, exit 0.
 
-Full suite result is in `godot/build/qa/287-suite/suite-summary.txt`; the numbers
-are quoted in `HANDOFF.md` for this piece.
+**Full suite** (`powershell -File tools/qa/windows/qa.ps1 -Out build/qa/287-suite`)
+on commit `8035ae1`: **entries=72, pass-lines=3,277, fail-lines=0, exit=0,
+verdict=SUITE PASSED**. 72 because `wind_puff` is new; 3,277 because it adds 24
+`PASS:` lines to 283's 3,253. The summary records `tree=dirty` only because the
+`HANDOFF.md` entry for this piece was written while the suite ran; the game code
+it tested is exactly `8035ae1`.
+
+**`qa_third_person`:** 55 checks, 0 failures, `AIM283 gap=0.21794 rad
+view_pitch=1.0939 ray_pitch=1.2087` — the shipped aim ray and its guard are
+unchanged. That run (`build/qa/287-third`) overlapped the suite for its last
+two minutes; 286's suite-side count was 53.
