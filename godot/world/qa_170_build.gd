@@ -9,8 +9,14 @@ extends Node
 ## It proves the new content is in the shipped pack: both shelf pads stand at
 ## their merged spots, each one lands a child who touches nothing on the 3.19 m
 ## shelf top, the wind column still lifts, and the three dress passes are built
-## and keep their beds clear. It also saves four stills through the game's own
+## and keep their beds clear. It also saves nine stills through the game's own
 ## viewport. It writes no progress: point --data-root at a throwaway folder.
+##
+## 289: five of the nine stands are 288's (market 07 and 08, Falls 01, 02 and 03),
+## moved in here so the next build shoots the reframed pictures instead of the
+## 11.57 ones. The other four stands are unchanged. A probe can drive this script
+## with `driven = true`, which stops it auto-running and stops it quitting the
+## tree, so the stills can be retaken without cutting a build.
 ## `world/` is used, not `tools/`, because the export preset excludes tools/*
 ## and tests/*.
 
@@ -21,10 +27,15 @@ var out_dir := ""
 var stills: Array[String] = []
 var checks := 0
 var failures := 0
+## True when a QA probe owns this run: it calls `_run()` itself and the script
+## neither starts on its own nor quits the tree at the end.
+var driven := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if driven:
+		return
 	for arg in OS.get_cmdline_args():
 		if arg.begins_with("--qa-out="):
 			out_dir = arg.get_slice("=", 1)
@@ -159,29 +170,44 @@ func _run() -> void:
 	# 3. The north pad from the chase camera, before anything is flown: she stands
 	# 4.6 m east and 2.2 m south of it on the floor and faces the leaf bed, so the
 	# frame is the real camera and her body does not sit on top of the pad.
+	# 289: 288's stand. The camera stands east of the pads at (12.0, +2.0, 18.0),
+	# fov 64, with the WindPerch behind it, and the child stands on the ground at
+	# (8.2, 20.6) facing the pads so she is a figure in the frame, not a shape on
+	# top of the subject.
 	ex.third_person = true
 	if ex.has_method("_apply_view"):
 		ex._apply_view()
-	var look_from := Vector3(north.position.x + 2.9, float(north.ground) + 0.12, north.position.z - 2.3)
-	ex.global_position = look_from
 	ex.velocity = Vector3.ZERO
-	ex.rotation.y = atan2(-(north.position.x - look_from.x), -(north.position.z - look_from.z))
+	var sign_stand := Vector3(8.2, float(island._ground_at(8.2, 20.6)) + 0.12, 20.6)
+	ex.global_position = sign_stand
+	ex.rotation.y = atan2(-(7.0 - sign_stand.x), -(21.6 - sign_stand.z))
 	await _seconds(0.7)
-	ex.camera.make_current()
-	await _frames(4)
+	var sign_view := Camera3D.new()
+	sign_view.fov = 64.0
+	sign_view.far = 310.0
+	game.add_child(sign_view)
+	sign_view.global_position = Vector3(12.0, float(island._ground_at(12.0, 18.0)) + 2.0, 18.0)
+	sign_view.look_at(Vector3(7.0, float(island._ground_at(7.0, 21.6)) + 0.9, 21.6), Vector3.UP)
+	sign_view.make_current()
+	await _frames(8)
 	# 246: the name says the place and what is in the frame — the Meadow's two leaf
-	# pads with the "Sunbeam Meadow" sign and the numbered stone between them. The
-	# old name said "north-pad", which is not where this frame is.
+	# pads with the "Sunbeam Meadow" sign and the numbered stone between them.
 	await _still("170-01-meadow-pads-sign")
 	print("BUILD170_PAD_VIEW pad=%s child=%s camera=%s" % [
-		str(north.position), str(ex.global_position.round()), str(ex.camera.global_position.round()),
+		str(north.position), str(ex.global_position.round()), str(sign_view.global_position.round()),
 	])
+	sign_view.queue_free()
+	ex.camera.make_current()
+	await _frames(2)
 	# 4. The south pad: a child stands on it, touches nothing, and comes down on
-	# the top. A still is taken on the way up, so the same run shows the ride.
-	# 246: she is in the air over the sun-wheel plinth, so the name says that.
-	await _no_input_landing(ex, south, top_y, centre, "south", "170-02-meadow-sun-wheel-air")
-	# 5. The north pad, the same way, no still.
-	await _no_input_landing(ex, north, top_y, centre, "north", "")
+	# the top.
+	await _no_input_landing(ex, south, top_y, centre, "south", "")
+	# 5. The north pad, the same way, and the ride still from 288's stand. The
+	# shelf stands at (4.2, 24) between a camera west of the south pad and the
+	# south pad itself, so a ride shot of the south pad is a shot of the shelf's
+	# own side; the north pad at (7.0, 20.2) has the clear line. 246: she is in
+	# the air over the sun-wheel plinth, so the name says that.
+	await _no_input_landing(ex, north, top_y, centre, "north", "170-02-meadow-sun-wheel-air")
 	# 6. The wind still lifts from the shipped column.
 	var column: Node3D = island.wind
 	_check(is_instance_valid(column), "the shipped Falls carries the wind column")
@@ -221,12 +247,14 @@ func _run() -> void:
 	ex.global_position = Vector3(3.0, float(island._ground_at(3.0, 27.6)) + 0.12, 27.6)
 	ex.rotation.y = atan2(-(shelf.position.x - 3.0), -(shelf.position.z - 27.6))
 	await _seconds(0.5)
+	# 289: 288's stand, west and 9 m up at fov 74, so the perch reads as one pale
+	# structure among several instead of the wall it was at 7.6 m.
 	var wide := Camera3D.new()
-	wide.fov = 70.0
+	wide.fov = 74.0
 	wide.far = 310.0
 	game.add_child(wide)
-	wide.global_position = Vector3(-2.0, float(shelf.position.y) + 7.5, 35.5)
-	wide.look_at(Vector3(7.5, float(shelf.position.y) + 1.6, 22.5), Vector3.UP)
+	wide.global_position = Vector3(-4.0, float(island._ground_at(-4.0, 20.0)) + 9.0, 20.0)
+	wide.look_at(Vector3(8.0, float(island._ground_at(8.0, 23.0)) + 1.4, 23.0), Vector3.UP)
 	wide.make_current()
 	await _frames(8)
 	await _still("170-03-falls-wide")
@@ -298,19 +326,33 @@ func _run() -> void:
 		# 194: the market from the path and from 5 m, and the far-bank lantern lit.
 		# Same stands as the QA probe, so the shipped pack is judged on the frames a
 		# child walks into. The lantern is lit in memory only: no save is written.
+		# 289: 288's stands. 07 walks in from the south line at (6.9, 0.2) looking
+		# north into the square, which puts the Star Tree behind the stalls instead
+		# of across the left third; 08 is a free camera at (4.6, +2.2, 9.0) fov 66
+		# over a child standing between the two stalls at (6.4, 6.4).
 		ex.velocity = Vector3.ZERO
 		ex.third_person = true
-		ex.global_position = Vector3(1.2, float(hub._ground_at(1.2, 12.0)) + 0.12, 12.0)
-		ex.rotation.y = atan2(-(7.6 - 1.2), -(5.2 - 12.0))
+		ex.global_position = Vector3(6.9, float(hub._ground_at(6.9, 0.2)) + 0.12, 0.2)
+		ex.rotation.y = atan2(-(7.4 - 6.9), -(6.6 - 0.2))
 		await _seconds(0.7)
 		ex.camera.make_current()
 		await _frames(4)
 		await _still("170-07-market-path")
-		ex.global_position = Vector3(3.9, float(hub._ground_at(3.9, 9.2)) + 0.12, 9.2)
-		ex.rotation.y = atan2(-(7.6 - 3.9), -(5.4 - 9.2))
+		ex.global_position = Vector3(6.4, float(hub._ground_at(6.4, 6.4)) + 0.12, 6.4)
+		ex.rotation.y = atan2(-(8.6 - 6.4), -(4.6 - 6.4))
 		await _seconds(0.6)
-		await _frames(4)
+		var square := Camera3D.new()
+		square.fov = 66.0
+		square.far = 310.0
+		game.add_child(square)
+		square.global_position = Vector3(4.6, float(hub._ground_at(4.6, 9.0)) + 2.2, 9.0)
+		square.look_at(Vector3(8.6, float(hub._ground_at(8.6, 4.6)) + 1.2, 4.6), Vector3.UP)
+		square.make_current()
+		await _frames(8)
 		await _still("170-08-market-close")
+		square.queue_free()
+		ex.camera.make_current()
+		await _frames(2)
 		var lantern: Node = game.find_child("BridgeLantern", true, false)
 		_check(is_instance_valid(lantern), "the shipped pack carries the far-bank lantern")
 		if is_instance_valid(lantern):
@@ -365,7 +407,8 @@ func _run() -> void:
 		str(failures == 0), checks, failures, str(stills), out_dir,
 	])
 	await _seconds(0.2)
-	get_tree().quit(0 if failures == 0 else 4)
+	if not driven:
+		get_tree().quit(0 if failures == 0 else 4)
 
 
 ## A child stands on the pad and touches nothing until she lands. Every number
@@ -398,12 +441,16 @@ func _no_input_landing(ex, pad: Node3D, top_y: float, centre: Vector2, tag: Stri
 			# air over the pad. A still takes longer than a frame, so time stops
 			# for the capture and the flight resumes straight after it.
 			Engine.time_scale = 0.0
+			# 289: 288's stand, west of the pad at (-1.0, +2.6, 25.5), fov 66, aimed at
+			# the pad she launched from. 288 rode the north pad and this check rides
+			# the south one, because this run has to land her on the shelf too, so
+			# the camera follows the pad she is over rather than the frame's number.
 			var ride := Camera3D.new()
-			ride.fov = 70.0
+			ride.fov = 66.0
 			ride.far = 310.0
 			game.add_child(ride)
-			ride.global_position = Vector3(pad.position.x + 3.2, float(pad.ground) + 3.4, pad.position.z + 5.2)
-			ride.look_at(Vector3(pad.position.x, float(pad.ground) + 1.7, pad.position.z), Vector3.UP)
+			ride.global_position = Vector3(-1.0, float(game.island._ground_at(-1.0, 25.5)) + 2.6, 25.5)
+			ride.look_at(Vector3(pad.position.x, float(pad.ground) + 2.3, pad.position.z), Vector3.UP)
 			ride.make_current()
 			await _frames(2)
 			await _still(still_name)
