@@ -18,7 +18,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/qa.ps1 -Out
 tree b3c83d5 (flat merge already removed)
 ```
 
-Progress at the checkpoint: **4 of 72 logs, 66 `PASS`, 0 `FAIL`.** The earlier
+Progress at the last reading: **6 of 72 logs, 179 `PASS`, 0 `FAIL`** (it was still
+running when this note was committed, so even that is a reading, not a final
+count). The earlier
 `crown_density` failure is gone, which is the one thing this run had to show, but
 **the gate is still owed**: this machine needs over an hour for the full list and
 the box ended. No total, no exit code, no claim.
