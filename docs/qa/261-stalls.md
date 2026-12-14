@@ -15,7 +15,7 @@ busy during the runs.
 
 | Job | Verdict |
 | --- | --- |
-| 1 — name the cost | **DONE to the batch level.** Every stall frame is the frame on which 283–403 meshes enter the camera's view for the first time. Script is 1.6–6.2 ms, render setup 0.6–0.7 ms, and the rest is inside the draw: first-time GPU setup for that geometry. Not a script loop, not physics, not a resource load, not a save, not the caption, not a screenshot. Which driver call it is (program link vs buffer/texture upload) is **not** named — see "Not proved". |
+| 1 — name the cost | **DONE to the batch level.** Every stall frame is the frame on which 283–403 meshes enter the camera's view for the first time. Script is 1.6–6.2 ms, render setup 0.6–0.7 ms, and the rest is inside the draw: first-time GPU setup for that geometry. Not a script loop, not physics, not a resource load, not a save, not the caption, not a screenshot. Which driver call it is (program link vs buffer/texture upload) is **not** named — see "Not proved". **Corrected by 262:** re-measured at **325 / 391 / 403–407** meshes and render setup **0.45–1.00 ms**, and the count is a frustum diff, not a first-draw test (below). |
 | 2 — fix it or prove it cannot move | **NOT FIXED, and it cannot be moved under the current ceilings without paying the same bill in the entry.** The obvious warm is to render the walk's own views before the child walks them; that is 2–4× the entry's own first-draw cost (1,343–1,364 ms for 29 draws / 537k prims today) and the veil is at 1,805–2,109 ms of a 2,500 ms ceiling, with 1152x648 already 73 ms over it. Numbers below. |
 | 3 — the clamp | **FIXED.** A clamped `start_window()` request now puts the old 1280x720 window back, as a refusal does. `docs/qa/259-start-window.md` updated. |
 
@@ -26,6 +26,19 @@ freezes below are 217–1,207 ms on the wall clock and the route reports them as
 faithful reading of a column that is nearly five times too small on the worst
 frame. `beat_gate_pass` is still false, and it is false for a bigger reason than
 it says.
+
+**Corrected by 262 — the cause of the compression is now named and measured.**
+`application/run/delta_smoothing` is **true** (engine default, not set in
+`project.godot`). A planted **700.5 ms** block reads **6.7 / 127.0 / 19.5 ms** in
+the next three deltas (`tools/qa/qa_262_delta.gd`), so a long frame reaches the
+column as about one fifth, then a fifth of that; the rest never appears. 262's
+three clean traced runs price the stalls at **810.4–821.2**, **1,207.3–1,210.7** and
+**1,184.5–1,195.2 ms**, within 3% of this piece's numbers. And this piece never
+ran the route **untraced**: the three runs below are all `--qa-trace`, so the
+trace's own cost was never measured here. 262 ran both, alternating on a quiet
+machine: veil **1,802 / 2,101 / 2,125** plain against **2,112 / 2,338 / 2,103**
+traced (medians 2,101 and 2,112), worst frame 144.4–150.0 against 143.4–145.9,
+47 checks / 0 failures in all six — the trace is inside the spread.
 
 ## Job 1 — the cost of each stall frame
 
@@ -73,6 +86,13 @@ one seventh of the `second_pass_bud` freeze**. A second traced run
 (`run-trace2-1920x1080-1`, screenshot off, captions on) prints the same
 disagreement in the same call:
 
+**Corrected by 262:** "the same frame" is not exact. The call pairs the wall of
+the frame that just took 785.6 ms with the **next** frame's smoothed delta; that
+is what smoothing does, and it is why the freeze and the 139.2 ms never appear in
+the same row. 262 also found that this run's CSV does not carry the 785.6 ms at
+all (its largest row there is 242.9 ms), while 262's three clean traced runs do carry
+the wall in `frame_ms`, matching the `at` step to the millisecond.
+
 ```
 TRACE_MISMATCH at=30.764 delta_ms=139.2 wall_ms=785.6 stage=physical_carry
 TRACE_MISMATCH at=31.013 delta_ms=141.9 wall_ms=241.9 stage=physical_carry
@@ -110,9 +130,22 @@ the 217, 795, 1,207 and 1,171 ms frames, and no freeze in the run happens on a
 frame without such a batch. Draws and primitives rise with them (545 → 1,591
 draws on the 37.03 freeze).
 
+**Corrected by 262 — the count is not that stable, and it is not a first-draw
+test.** The counter (`qa_first_five.gd:1053`) compares every visible
+`MeshInstance3D` whose **node origin** is in the frustum now against the set that
+was in the frustum when the stage began. It has **no occlusion test and no AABB**,
+it re-counts geometry drawn in an earlier stage, and it counts nodes, not draws.
+Three clean traced runs on this tree read `second_pass_bud` **391** every time
+and `second_pass_ring` **403–407**, but `physical_carry` read **325 / 325 / 102**
+on freezes of 810–821 ms — and **0** in this piece's own `trace2` and in one run
+of 262's first pass, on an 805 ms frame with ordinary draws. So the honest
+line is "up to ~400 mesh nodes were in the frustum and not in the stage's opening
+view", not "283–403 meshes first drawn". The 391-node bud frame adds ~1,050
+draws, so the node count understates draws by about 2.5x.
+
 That is the same work, and the same size, as the entry's own `turn` stage: 29
 draws and 537,163 primitives cost **1,343–1,364 ms** of veil in the three traced
-runs of this piece (257 measured 1,386 ms at 24 more draws). The cost is inside
+runs of this piece (1,349–1,841 ms in 262's six runs) (257 measured 1,386 ms at 24 more draws). The cost is inside
 the draw call — first-time GPU setup for geometry whose shader variant or buffers
 the driver has never seen — which is why script and render setup are both near
 zero and why the frame takes a second.
@@ -203,20 +236,26 @@ behaviour. The only behaviour change in the tree is the clamp fallback.
   47 checks, **0 failures** each; veil 1,784 / 1,805 / 1,799 ms; `turn` 1,343 /
   1,364 / 1,352 ms; `beat_gate_pass` false in all three; worst frame as reported
   132.5–146.2 ms, which the trace shows is a 217–1,207 ms freeze (above).
+  **Corrected by 262:** all three of these runs were **traced**; no untraced
+  run was made. 262 ran both, alternating on a quiet machine: veil **1,802–2,125
+  ms** plain and **2,103–2,338 ms** traced, `turn` **1,349–1,841 ms**, **47
+  checks / 0 failures** and `beat_gate_pass` false in all six. This piece's
+  1,784 / 1,805 / 1,799 sit inside that range. (262's first pass read 2,564–3,009
+  ms because this piece's suite was still running on the machine; those runs are
+  not used.)
 - **1152x648: not run in this piece.** The stalls are the same ones 258/259/260
   recorded at both sizes, and this tree changed no drawing, no material and no
   loading; the one behaviour change is a start-window branch that a
   `--resolution` run skips entirely (`START_WINDOW skipped=runner sized it`).
-- **Suite: started, not finished.** `qa.ps1 -Out build/qa/261-suite` on this
-  tree was at **23 of 71 entries, 659 `PASS:` lines, 0 `FAIL:` lines** when this
-  piece stopped at its 100-minute mark. Its `suite-summary.txt` (71 entries,
-  pass-lines, `FAIL:` count, exit code) is the record when it ends.
-  **This is the open item of the piece.** Nothing changed in this tree touches a
-  scene, a save, a shader or a route check — the code change is prints, one
-  default-off environment switch, and a start-window clamp branch that a
-  `--resolution` run never reaches — but that is reasoning, not a green suite.
-  **Handoff: read `godot/build/qa/261-suite/suite-summary.txt`; if it is not
-  green, it is this tree's first job in the next piece.**
+- **Suite: started, not finished here — finished by 262.** `qa.ps1 -Out
+  build/qa/261-suite` on this tree reached **25 log files, 659 `PASS:` lines, 0
+  `FAIL:` lines** and no `suite-summary.txt` when this piece stopped. That is an
+  unfinished suite, not a green one. **Corrected by 262:** this run was still
+  alive and finished on its own at 02:28 UTC with **71 entries, 3,252
+  pass-lines, 0 `FAIL:`, exit 0, `SUITE PASSED`** — but it recorded `tree=dirty`
+  and it overlapped 262's first route runs. 262 then ran the whole suite on a
+  quiet machine: **71 entries, 3,252 `PASS:` lines, 0 `FAIL:` lines, exit 0**, on
+  `ae750d9` with no tracked file changed (`build/qa/262-suite`).
 
 ## Not proved
 
@@ -228,7 +267,7 @@ behaviour. The only behaviour change in the tree is the clamp fallback.
   first-draw cost per draw (about 40–60 ms) is measured on this machine only.
 - **A person did not play it.** Every input is injected; no child, no pad.
 - **The clamp was not forced.** The path is code, not a measured clamp.
-- **The delta compression is described, not explained.** The engine's `delta` on
-  the freeze frames reads 132–146 ms while the wall clock reads 217–1,207 ms in
-  the same call. Godot's frame timer smooths a long frame over its neighbours;
-  this piece did not read the engine source to say by which rule.
+- **The delta compression is described here, explained in 262.** The engine's
+  `delta` on the freeze frames reads 132–146 ms while the wall clock reads
+  217–1,207 ms. 262 measured the rule: `application/run/delta_smoothing=true`, a
+  planted 700.5 ms block reads 127.0 ms on the next delta and 19.5 ms after that.
