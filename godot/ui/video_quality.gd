@@ -60,6 +60,7 @@ static func start_window() -> Dictionary:
 	var usable := DisplayServer.screen_get_usable_rect(screen)
 	var screen_size := DisplayServer.screen_get_size(screen)
 	var before := DisplayServer.window_get_size()
+	var before_position := DisplayServer.window_get_position()
 	if usable.size.x < 640 or usable.size.y < 360 or screen_size.x <= 0 or screen_size.y <= 0:
 		return {"ok": false, "ask": before, "got": before, "screen": screen_size, "usable": usable.size}
 	# Never ask for more than the display has: on a 1280x720 handheld the usable
@@ -69,7 +70,14 @@ static func start_window() -> Dictionary:
 	DisplayServer.window_set_position(usable.position)
 	DisplayServer.window_set_size(want)
 	var got := DisplayServer.window_get_size()
-	return {"ok": got == want, "ask": want, "got": got, "screen": screen_size, "usable": usable.size}
+	if got != want:
+		# 261: a request the desktop *clamps* used to leave the clamped size in
+		# place, a size the layout was never measured in. A refusal already keeps
+		# the old window; a clamp now puts it back too, and reports both numbers.
+		DisplayServer.window_set_position(before_position)
+		DisplayServer.window_set_size(before)
+		return {"ok": false, "ask": want, "got": DisplayServer.window_get_size(), "clamped": got, "screen": screen_size, "usable": usable.size}
+	return {"ok": true, "ask": want, "got": got, "screen": screen_size, "usable": usable.size}
 
 
 static func set_fullscreen(on: bool) -> void:

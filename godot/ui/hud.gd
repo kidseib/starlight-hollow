@@ -474,6 +474,17 @@ func hide_menu() -> void:
 
 
 func say(line: String, duration: float) -> void:
+	# 261: caption work (text set, card fit, first glyph draws) gets a mark so a
+	# stall frame at a new line can be named instead of assumed.
+	var mark_started := Time.get_ticks_usec()
+	# 261 measurement only, default off: an A/B on whether a stall rides on the
+	# caption. The line is still spoken; only the words on screen are skipped.
+	if OS.get_environment("STARLIGHT_QA_NO_CAPTION") == "1":
+		caption.text = ""
+		caption_time = 0.0
+		caption_card.hide()
+		queue_redraw()
+		return
 	# A blank line asks for no words, so it is a clear and not a beat: it starts
 	# no timer, shows no card and takes no prompt slot. The only caller is the
 	# cold open, which speaks its first real line on the same frame, so no pause
@@ -496,6 +507,7 @@ func say(line: String, duration: float) -> void:
 		caption_card.visible = true
 		_fit_caption_card()
 		queue_redraw()
+	QaFirstFive.mark("hud.say", mark_started)
 
 
 ## A tap that misses every button advances the line that is up.
@@ -788,11 +800,14 @@ func _start_window() -> void:
 			break
 		await get_tree().process_frame
 	var got: Vector2i = result.get("got", DisplayServer.window_get_size())
-	print("START_WINDOW before=%dx%d ask=%s got=%dx%d ok=%s screen=%s usable=%s mode=%s vsync=%d" % [
+	# 261: a clamped request shows what the desktop gave back before the old
+	# window was restored, so a clamp is visible in the log instead of silent.
+	var clamped := " clamped=%s" % str(result["clamped"]) if result.has("clamped") else ""
+	print("START_WINDOW before=%dx%d ask=%s got=%dx%d ok=%s screen=%s usable=%s mode=%s vsync=%d%s" % [
 		before.x, before.y, str(result.get("ask", Vector2i.ZERO)), got.x, got.y,
 		str(result.get("ok", false)), str(result.get("screen", Vector2i.ZERO)),
 		str(result.get("usable", Vector2i.ZERO)), str(DisplayServer.window_get_mode()),
-		DisplayServer.window_get_vsync_mode()])
+		DisplayServer.window_get_vsync_mode(), clamped])
 
 
 func _grownups_pressed() -> void:

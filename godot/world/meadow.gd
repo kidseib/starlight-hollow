@@ -1187,6 +1187,9 @@ func _replay() -> void:
 
 
 func _speak(clip: AudioStream, caption: String, force := false) -> void:
+	# 261: a wall-clock mark on the narrator's own path, so a stall frame at a
+	# line can be attributed from inside the call instead of guessed at.
+	var mark_started := Time.get_ticks_usec()
 	# A find cuts in, but it must not swallow a story line that was holding for
 	# its turn: a forced line leaves `queued_recording` for its finish handler.
 	if not force:
@@ -1211,6 +1214,7 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 		var hold := maxf(2.2, 0.058 * float(caption.length()))
 		NarrationLog.add("playing", "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
 		hud.say(caption, hold)
+		QaFirstFive.mark("speak.chirp", mark_started)
 		if not line_queue.is_empty() or not queued_recording.is_empty():
 			get_tree().create_timer(hold).timeout.connect(_finish_recording)
 		return
@@ -1218,6 +1222,7 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	voice.play()
 	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "voice", caption.left(56))
 	hud.say(caption, clip.get_length())
+	QaFirstFive.mark("speak.voice", mark_started)
 
 
 func _record(line: Array) -> void:

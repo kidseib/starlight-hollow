@@ -225,6 +225,7 @@ func write() -> void:
 	if write_error != OK or DirAccess.rename_absolute(temp, dest) != OK:
 		push_warning("Could not save the adventure checkpoint.")
 		return
+	QaFirstFive.mark("save.write", write_started)
 	var write_ms := float(Time.get_ticks_usec() - write_started) / 1000.0
 	if OS.get_cmdline_args().has("--qa-first-five") and write_ms > 2.0:
 		print("SAVE_WRITE_MS %.2f checkpoint=%d" % [write_ms, revision])

@@ -98,6 +98,70 @@ var stage_materials := {}
 var seed_mesh_cache: Array[MeshInstance3D] = []
 var png_task := -1
 
+## 261: a trustworthy per-frame trace. 260 could not trust `Performance.TIME_PROCESS`
+## (it is a decaying average: it read 481.7 ms on a 144 ms frame), so the trace
+## measures the frame itself with a clock: `frame_us` is the gap between two end
+## probes a frame apart, and `script_us` is the span between a start probe at
+## priority -1000 and an end probe at +1000, i.e. every `_process` in the frame.
+## Whatever is left is raster, present or driver time, and the counters beside it
+## say whether new geometry, a new resource or a texture upload arrived on that
+## frame. Off unless `--qa-trace` is passed.
+static var trace_on := false
+static var marks: Array[Dictionary] = []
+var trace_t: Array[float] = []
+var trace_frame_us: Array[int] = []
+var trace_script_us: Array[int] = []
+var trace_draws: Array[float] = []
+var trace_prims: Array[float] = []
+var trace_objs: Array[float] = []
+var trace_vmem: Array[float] = []
+var trace_nodes: Array[float] = []
+var trace_res: Array[float] = []
+var trace_setup: Array[float] = []
+var trace_caption: Array[int] = []
+var trace_voice: Array[String] = []
+var trace_stage: Array[String] = []
+var trace_marks: Array[String] = []
+var trace_last_report := -1.0
+var proc_last_usec := 0
+
+
+## Leave a wall-clock mark from inside a subsystem, so a stall frame can be
+## attributed from the call that paid it rather than from an engine average.
+static func mark(name: String, started_usec: int) -> void:
+	if not trace_on:
+		return
+	var ms := float(Time.get_ticks_usec() - started_usec) / 1000.0
+	if ms < 0.8:
+		return
+	marks.append({"frame": Engine.get_process_frames(), "name": name, "ms": ms})
+	print("PERF_MARK %s ms=%.2f frame=%d" % [name, ms, Engine.get_process_frames()])
+
+
+## Two probes a frame apart: -1000 starts the clock, +1000 reads it and records
+## the row, so the span covers every `_process` of the frame in between.
+class FrameProbe:
+	extends Node
+	static var start_usec := 0
+	var is_start := false
+	var route: Node = null
+	var last_usec := 0
+	var primed := false
+
+	func _process(_delta: float) -> void:
+		var now := Time.get_ticks_usec()
+		if is_start:
+			start_usec = now
+			return
+		if not primed:
+			primed = true
+			last_usec = now
+			return
+		var frame_us := now - last_usec
+		last_usec = now
+		if route != null and route.has_method("trace_row"):
+			route.trace_row(frame_us, now - start_usec)
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -122,6 +186,20 @@ func _ready() -> void:
 	# one now does too, and `--qa-first-five-no-focus` keeps the old case for an
 	# A/B on one machine.
 	focus_window = "--qa-first-five-no-focus" not in all_args
+	if "--qa-trace" in all_args:
+		trace_on = true
+		# The spike screenshot reads the viewport back on the main thread, which
+		# costs more than the stall it is meant to describe. Keep it out of a
+		# trace run; `spike_frame.json` still comes from the ordinary runs.
+		capture_spikes = false
+		var start_probe := FrameProbe.new()
+		start_probe.is_start = true
+		start_probe.process_priority = -1000
+		add_child(start_probe)
+		var end_probe := FrameProbe.new()
+		end_probe.route = self
+		end_probe.process_priority = 1000
+		add_child(end_probe)
 	call_deferred("_run")
 
 
@@ -803,10 +881,91 @@ func _seed_stage_meshes() -> void:
 			stage_materials[material.get_instance_id()] = true
 
 
+## Called by the end probe once per frame while the trace is on.
+func trace_row(frame_us: int, script_us: int) -> void:
+	if not trace_on:
+		return
+	var at := (Time.get_ticks_msec() - sample_started_ms) / 1000.0 if sampling else -1.0
+	var i := Engine.get_process_frames()
+	var names := ""
+	for row: Dictionary in marks:
+		if int(row.get("frame", -1)) == i:
+			names += ("|" if not names.is_empty() else "") + "%s:%.1f" % [str(row.get("name", "")), float(row.get("ms", 0.0))]
+	if marks.size() > 600:
+		marks = marks.filter(func(row: Dictionary) -> bool: return int(row.get("frame", 0)) >= i - 4)
+	trace_t.append(at)
+	trace_frame_us.append(frame_us)
+	trace_script_us.append(script_us)
+	trace_draws.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	trace_prims.append(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+	trace_objs.append(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
+	trace_vmem.append(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)
+	trace_nodes.append(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	trace_res.append(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
+	trace_setup.append(RenderingServer.get_frame_setup_time_cpu())
+	trace_caption.append(game.hud.caption.text.length() if is_instance_valid(game) and is_instance_valid(game.hud) else 0)
+	trace_voice.append(_voice_id())
+	trace_stage.append(current_stage)
+	trace_marks.append(names)
+	var ms := float(frame_us) / 1000.0
+	if ms > 40.0 and sampling:
+		# The row is already recorded, so this print cannot change its number.
+		# It is rate-limited because console writes on Windows are slow enough
+		# to spoil the frame after a stall.
+		var since := at - trace_last_report
+		if since > 0.4:
+			trace_last_report = at
+			print("TRACE_SLOW at=%.2f ms=%.1f script=%.1f draws=%d prims=%d objs=%d vmem=%.1fMB nodes=%d res=%d setup=%.2f caption=%d marks=%s stage=%s" % [
+				at, ms, float(script_us) / 1000.0,
+				int(trace_draws[-1]), int(trace_prims[-1]), int(trace_objs[-1]), trace_vmem[-1],
+				int(trace_nodes[-1]), int(trace_res[-1]), trace_setup[-1], trace_caption[-1],
+				names if not names.is_empty() else "-", current_stage])
+			if ms > 90.0:
+				_report_fresh_geometry("TRACE_NEW")
+
+
+func _voice_id() -> String:
+	if not is_instance_valid(game):
+		return ""
+	var player: Variant = game.get("voice")
+	if player is AudioStreamPlayer and player.playing and player.stream != null:
+		return player.stream.resource_path.get_file()
+	return ""
+
+
+func _write_trace() -> void:
+	if not trace_on or trace_frame_us.is_empty():
+		return
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var path := out_dir.path_join("frame_trace.csv")
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string("at,frame_ms,script_ms,draws,prims,objs,vmem_mb,nodes,res,setup_ms,caption,voice,stage,marks\n")
+	for i in trace_frame_us.size():
+		file.store_string("%.3f,%.2f,%.2f,%d,%d,%d,%.1f,%d,%d,%.3f,%d,%s,%s,%s\n" % [
+			trace_t[i], float(trace_frame_us[i]) / 1000.0, float(trace_script_us[i]) / 1000.0,
+			int(trace_draws[i]), int(trace_prims[i]), int(trace_objs[i]), trace_vmem[i],
+			int(trace_nodes[i]), int(trace_res[i]), trace_setup[i], trace_caption[i],
+			trace_voice[i], trace_stage[i], trace_marks[i]])
+	file.close()
+	print("TRACE_WRITTEN rows=%d path=%s" % [trace_frame_us.size(), path])
+
+
 func _process(delta: float) -> void:
 	if finished or not sampling:
 		return
 	var elapsed := (Time.get_ticks_msec() - sample_started_ms) / 1000.0
+	if trace_on:
+		# The engine's `delta` and the wall clock are two different numbers, and
+		# 261 needs to know when they disagree: a stall that only exists in one of
+		# them is a reading, not a stall.
+		var now_usec := Time.get_ticks_usec()
+		if proc_last_usec > 0:
+			var wall_ms := float(now_usec - proc_last_usec) / 1000.0
+			if absf(wall_ms - delta * 1000.0) > 20.0:
+				print("TRACE_MISMATCH at=%.3f delta_ms=%.1f wall_ms=%.1f stage=%s" % [elapsed, delta * 1000.0, wall_ms, current_stage])
+		proc_last_usec = now_usec
 	frames.append(delta)
 	frame_at.append(elapsed)
 	frame_process.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
@@ -891,7 +1050,7 @@ func _capture_spike(elapsed: float) -> void:
 ## Name the meshes and materials that were not on screen when this stage began.
 ## Without this the spike can only be attributed by guessing, which is how 11.22
 ## spent two passes on the wrong object.
-func _report_fresh_geometry() -> void:
+func _report_fresh_geometry(prefix := "SPIKE_NEW") -> void:
 	var fresh_meshes: Array[String] = []
 	var fresh_materials: Array[String] = []
 	var probe_camera: Camera3D = explorer.camera if is_instance_valid(explorer) else null
@@ -908,8 +1067,8 @@ func _report_fresh_geometry() -> void:
 			material = mesh.get_active_material(0)
 		if material != null and not stage_materials.has(material.get_instance_id()):
 			fresh_materials.append(str(mesh.get_path()))
-	print("SPIKE_NEW_MESHES count=%d %s" % [fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 14))])
-	print("SPIKE_NEW_MATERIALS count=%d %s" % [fresh_materials.size(), ", ".join(fresh_materials.slice(0, 14))])
+	print("%s_MESHES count=%d %s" % [prefix, fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 10))])
+	print("%s_MATERIALS count=%d %s" % [prefix, fresh_materials.size(), ", ".join(fresh_materials.slice(0, 10))])
 
 
 func _finish() -> void:
@@ -917,6 +1076,7 @@ func _finish() -> void:
 		return
 	finished = true
 	sampling = false
+	_write_trace()
 	if png_task >= 0:
 		WorkerThreadPool.wait_for_task_completion(png_task)
 		png_task = -1

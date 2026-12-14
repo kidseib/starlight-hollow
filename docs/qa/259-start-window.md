@@ -36,10 +36,12 @@ START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920
   window keeps the size it had, which is the 1280x720 start. The request is
   repeated up to three frames because the first size request after boot is
   sometimes swallowed (a note `qa_region_tour.gd` already carries).
-  **Corrected by audit 260:** this holds for a refusal only. A request the
-  desktop *clamps* leaves the window at the clamped size, not at the old one —
-  `start_window()` never sets the old size back. No clamp was forced, here or in
-  259, so the sentence described code that is not there.
+  **Corrected by audit 260:** this held for a refusal only at the time: a request
+  the desktop *clamped* left the window at the clamped size, not at the old one,
+  because `start_window()` never set the old size back. **Corrected again by
+  261:** a clamp now restores the old size and position and reports `clamped=…`,
+  so a clamp and a refusal land in the same place. No clamp was forced, here, in
+  260 or in 261, so the sentence is code, not a measurement.
 - **A runner's own size wins.** A QA run that passes `--resolution` is left
   alone — the engine consumes that switch before scripts see the arguments, so
   the signal is the window itself:

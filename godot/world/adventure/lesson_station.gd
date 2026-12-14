@@ -557,6 +557,7 @@ func _tick_carry(player: Explorer) -> void:
 
 
 func _pick_up(index: int) -> void:
+	var mark_started := Time.get_ticks_usec()
 	if solved or carrying >= 0 or index < 0 or index >= item_nodes.size():
 		return
 	if not item_nodes[index].visible or item_placed[index]:
@@ -564,9 +565,11 @@ func _pick_up(index: int) -> void:
 	carrying = index
 	item_targets[index].set_deferred("collision_layer", 0)
 	_play_tone(640.0, 0.16, 0.10)
+	QaFirstFive.mark("lesson.pick_up", mark_started)
 
 
 func _deposit(index: int) -> void:
+	var mark_started := Time.get_ticks_usec()
 	var node := item_nodes[index]
 	var wanted := str(answers[mini(progress, answers.size() - 1)])
 	if str(item_keys[index]) == wanted:
@@ -580,6 +583,7 @@ func _deposit(index: int) -> void:
 			socket_rings[progress - 1].material_override = Scenery.material(Color("#b7ff9c"), 0.8)
 		_play_tone(720.0 + progress * 90.0, 0.18, 0.06)
 		carrying = -1
+		QaFirstFive.mark("lesson.deposit", mark_started)
 		if progress >= answers.size():
 			_complete()
 		return
@@ -1057,6 +1061,7 @@ func _finish_visuals() -> void:
 
 
 func _complete() -> void:
+	var mark_started := Time.get_ticks_usec()
 	var replay_round := practice
 	practice = false
 	solved = true
@@ -1066,7 +1071,9 @@ func _complete() -> void:
 		_finish_visuals()
 	else:
 		_finish_physical()
+	QaFirstFive.mark("lesson.finish_visuals", mark_started)
 	narrated.emit(definition.get("success", catalog.lines.praise))
+	QaFirstFive.mark("lesson.complete", mark_started)
 	# Practice is a real round with no purse. The save already records the
 	# first solve, so the runtime must not award a second page, star or berry.
 	if not replay_round:
