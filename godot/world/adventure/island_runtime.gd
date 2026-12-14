@@ -458,6 +458,11 @@ func _batch_static_art() -> void:
 			print("STATIC263 lesson=%s zone=%s sources=%d batches=%d items_sources=%d items_batches=%d" % [
 				String(lesson.name), id, int(report.sources), int(report.nodes),
 				int(inside.sources), int(inside.nodes)])
+	# 299: the flat pass, across the island's authored groups. A mesh under a
+	# scripted or animated ancestor is left alone by the guard, because that
+	# ancestor is what toggles a lesson's answer tiles.
+	var flat: Dictionary = StaticBatch.merge_flat(self)
+	print("STATIC299 flat island zone=%s sources=%d batches=%d" % [id, int(flat.sources), int(flat.nodes)])
 
 
 func _batch_cove_actor_static() -> void:

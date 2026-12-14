@@ -92,10 +92,17 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 			continue
 		var group_inverse := root.global_transform.affine_inverse()
 		var local := group_inverse * item.global_transform
-		# SurfaceTool transforms vertices as points; a non-uniform scale needs the
-		# inverse-transpose on normals or thin leaves turn black. Leave those
-		# authored meshes in place instead of shading them wrong.
-		if not _is_uniform_positive(local):
+		# 299: a non-uniform scale used to leave the prop unbatched, and 466 of the
+		# opening frame's 1,275 meshes were stopped only by this. SurfaceTool moves
+		# vertices as points and would shade those props wrong, so they are baked
+		# here instead: vertices by the transform, normals and tangents by its
+		# inverse-transpose. Anything that mirrors or flattens is still refused.
+		if local.basis.determinant() <= 0.0:
+			continue
+		var uniform := _is_uniform_positive(local)
+		# 299: `STARLIGHT_QA_NO_BAKE_SCALE=1` refuses a non-uniform scale again,
+		# so the same build can be measured with and without the bake.
+		if not uniform and OS.get_environment("STARLIGHT_QA_NO_BAKE_SCALE") == "1":
 			continue
 		for index in source_mesh.get_surface_count():
 			var surface_material: Material = item.get_active_material(index)
@@ -115,7 +122,13 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 				}
 				batches[key] = batch
 			var tool: SurfaceTool = batch.tool
-			tool.append_from(source_mesh, index, local)
+			if uniform:
+				tool.append_from(source_mesh, index, local)
+			else:
+				var baked := _baked_mesh(source_mesh, index, local)
+				if baked == null:
+					continue
+				tool.append_from(baked, 0, Transform3D())
 			batch.count += 1
 			if not used_sources.has(item):
 				used_sources.append(item)
@@ -166,6 +179,151 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 	return report
 
 
+## 299: the flat pass. `merge_group` only ever batches inside one authored group,
+## and most of this world is built as one-mesh groups, so 680 meshes that pass
+## every merge rule were still drawn one at a time. This gathers every static
+## mesh under one root — no matter which group it came from — and batches it by
+## exact material into the root.
+##
+## The guard is the point: a mesh with a scripted or animated ancestor between it
+## and the root is never baked, because that ancestor is what toggles a lesson's
+## answer tiles or moves a prop, and a baked mesh cannot follow it.
+## `STARLIGHT_QA_NO_FLAT_MERGE=1` turns the pass off for a same-build A/B.
+static func merge_flat(root: Node3D, exclusions: Array = []) -> Dictionary:
+	var report := {"groups": 0, "sources": 0, "nodes": 0}
+	if root == null or OS.get_environment("STARLIGHT_QA_NO_FLAT_MERGE") == "1":
+		return report
+	if _has_animated_descendant(root):
+		return report
+	var sources: Array[MeshInstance3D] = []
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		if not (node is MeshInstance3D):
+			continue
+		var item := node as MeshInstance3D
+		if exclusions.has(item) or item.is_in_group(GROUP_NAME):
+			continue
+		if not _mergeable(item, root):
+			continue
+		if _under_scripted_ancestor(item, root):
+			continue
+		sources.append(item)
+	if sources.size() < 2:
+		return report
+	var batches := {}
+	var used_sources: Array[MeshInstance3D] = []
+	for item in sources:
+		var source_mesh := _array_mesh(item.mesh)
+		if source_mesh == null or source_mesh.get_surface_count() == 0:
+			continue
+		var can_merge := true
+		for index in source_mesh.get_surface_count():
+			var arrays := source_mesh.surface_get_arrays(index)
+			if arrays.is_empty() or _is_skinned(arrays):
+				can_merge = false
+				break
+			if source_mesh.surface_get_primitive_type(index) != Mesh.PRIMITIVE_TRIANGLES:
+				can_merge = false
+				break
+			var material: Material = item.get_active_material(index)
+			if material is ShaderMaterial:
+				can_merge = false
+				break
+			if material is BaseMaterial3D and (material as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				can_merge = false
+				break
+		for child in item.get_children():
+			if child is Node3D and (child as Node3D).is_visible_in_tree():
+				can_merge = false
+				break
+		if not can_merge:
+			continue
+		var local := root.global_transform.affine_inverse() * item.global_transform
+		if local.basis.determinant() <= 0.0:
+			continue
+		var uniform := _is_uniform_positive(local)
+		# 299: `STARLIGHT_QA_NO_BAKE_SCALE=1` refuses a non-uniform scale again,
+		# so the same build can be measured with and without the bake.
+		if not uniform and OS.get_environment("STARLIGHT_QA_NO_BAKE_SCALE") == "1":
+			continue
+		for index in source_mesh.get_surface_count():
+			var surface_material: Material = item.get_active_material(index)
+			var spec := _batch_spec(item, surface_material)
+			if spec.is_empty():
+				continue
+			var key: String = spec.key
+			var batch: Dictionary = batches.get(key, {})
+			if batch.is_empty():
+				batch = {
+					"tool": SurfaceTool.new(),
+					"material": spec.material,
+					"shadow": item.cast_shadow,
+					"gi": item.gi_mode,
+					"layers": item.layers,
+					"count": 0,
+				}
+				batches[key] = batch
+			var tool: SurfaceTool = batch.tool
+			if uniform:
+				tool.append_from(source_mesh, index, local)
+			else:
+				var baked := _baked_mesh(source_mesh, index, local)
+				if baked == null:
+					continue
+				tool.append_from(baked, 0, Transform3D())
+			batch.count += 1
+			if not used_sources.has(item):
+				used_sources.append(item)
+	if used_sources.size() < 2:
+		return report
+	var merged: Array[MeshInstance3D] = []
+	var batch_index := 0
+	for key: String in batches:
+		var batch: Dictionary = batches[key]
+		var tool: SurfaceTool = batch.tool
+		var arrays: Array = tool.commit_to_arrays()
+		if arrays.is_empty():
+			continue
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		if mesh.get_surface_count() == 0:
+			continue
+		mesh.surface_set_material(0, batch.material)
+		var node := MeshInstance3D.new()
+		node.name = "FlatBatch%d" % batch_index
+		node.mesh = mesh
+		node.cast_shadow = batch.shadow
+		node.gi_mode = batch.gi
+		node.layers = batch.layers
+		node.add_to_group(GROUP_NAME)
+		node.set_meta("batch_source_group", String(root.name))
+		node.set_meta("batch_source_count", int(batch.count))
+		root.add_child(node)
+		merged.append(node)
+		batch_index += 1
+	if merged.is_empty() or merged.size() >= used_sources.size():
+		for node in merged:
+			node.visible = false
+			node.queue_free()
+		return report
+	_register(root, merged, used_sources)
+	report.groups = 1
+	report.sources = used_sources.size()
+	report.nodes = merged.size()
+	return report
+
+
+## True when a script or an animation sits between this mesh and the merge root.
+## That ancestor is what hides or moves the prop later, and a baked mesh cannot
+## follow it, so the mesh stays where it is.
+static func _under_scripted_ancestor(item: Node3D, root: Node3D) -> bool:
+	var node: Node = item
+	while node != null and node != root:
+		if node.get_script() != null or node is AnimationPlayer:
+			return true
+		node = node.get_parent()
+	return false
+
+
 ## Turn one merged group back into authored meshes, or batching back on, without
 ## rebuilding the island. Used by the evidence capture for a same-world comparison.
 static func set_group_enabled(root: Node3D, enabled: bool) -> void:
@@ -190,6 +348,55 @@ static func set_tree_enabled(root: Node3D, enabled: bool) -> void:
 	for node in root.find_children("*", "Node3D", true, false):
 		if node.has_meta("static_batch_nodes"):
 			set_group_enabled(node as Node3D, enabled)
+
+
+## 299: bake one surface into group space with its scale kept exact. The
+## vertices go through the transform; normals and tangents go through the
+## inverse-transpose, which is the only transform that keeps a stretched prop's
+## shading the same as the authored one. Index, UVs, UV2 and vertex colours are
+## carried through untouched.
+static func _baked_mesh(mesh: ArrayMesh, index: int, xform: Transform3D) -> ArrayMesh:
+	var arrays := mesh.surface_get_arrays(index)
+	if arrays.is_empty():
+		return null
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if verts.is_empty():
+		return null
+	var normal_xform := xform.basis.inverse().transposed()
+	var out := []
+	out.resize(Mesh.ARRAY_MAX)
+	var moved := PackedVector3Array()
+	moved.resize(verts.size())
+	for i in verts.size():
+		moved[i] = xform * verts[i]
+	out[Mesh.ARRAY_VERTEX] = moved
+	var normals = arrays[Mesh.ARRAY_NORMAL]
+	if normals != null and not normals.is_empty():
+		var turned := PackedVector3Array()
+		turned.resize(normals.size())
+		for i in normals.size():
+			turned[i] = (normal_xform * normals[i]).normalized()
+		out[Mesh.ARRAY_NORMAL] = turned
+	var tangents = arrays[Mesh.ARRAY_TANGENT]
+	if tangents != null and not tangents.is_empty():
+		var turned := PackedFloat32Array()
+		turned.resize(tangents.size())
+		for i in range(0, tangents.size(), 4):
+			var direction := Vector3(tangents[i], tangents[i + 1], tangents[i + 2])
+			direction = (normal_xform * direction).normalized()
+			turned[i] = direction.x
+			turned[i + 1] = direction.y
+			turned[i + 2] = direction.z
+			turned[i + 3] = tangents[i + 3]
+		out[Mesh.ARRAY_TANGENT] = turned
+	for slot in [Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2, Mesh.ARRAY_COLOR, Mesh.ARRAY_INDEX]:
+		if arrays[slot] != null:
+			out[slot] = arrays[slot]
+	var baked := ArrayMesh.new()
+	baked.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out)
+	if baked.get_surface_count() == 0:
+		return null
+	return baked
 
 
 static func _is_uniform_positive(xform: Transform3D) -> bool:
