@@ -207,13 +207,16 @@ behaviour. The only behaviour change in the tree is the clamp fallback.
   recorded at both sizes, and this tree changed no drawing, no material and no
   loading; the one behaviour change is a start-window branch that a
   `--resolution` run skips entirely (`START_WINDOW skipped=runner sized it`).
-- **Suite**: `godot/build/qa/261-suite`, started on this tree (`qa.ps1 -Out
-  build/qa/261-suite`). It was still running when this note was committed; its
-  `suite-summary.txt` (entries, pass-lines, `FAIL:` count, exit code) is the
-  record, and the line under "Suite" was filled in from it when it finished.
-  Nothing in this piece touches a scene, a save, a shader or a route check: the
-  code changes are prints, one default-off environment switch, and the
-  start-window clamp branch a `--resolution` run never reaches.
+- **Suite: started, not finished.** `qa.ps1 -Out build/qa/261-suite` on this
+  tree was at **23 of 71 entries, 659 `PASS:` lines, 0 `FAIL:` lines** when this
+  piece stopped at its 100-minute mark. Its `suite-summary.txt` (71 entries,
+  pass-lines, `FAIL:` count, exit code) is the record when it ends.
+  **This is the open item of the piece.** Nothing changed in this tree touches a
+  scene, a save, a shader or a route check — the code change is prints, one
+  default-off environment switch, and a start-window clamp branch that a
+  `--resolution` run never reaches — but that is reasoning, not a green suite.
+  **Handoff: read `godot/build/qa/261-suite/suite-summary.txt`; if it is not
+  green, it is this tree's first job in the next piece.**
 
 ## Not proved
 
