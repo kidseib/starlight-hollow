@@ -1,0 +1,6 @@
+seal  C:\Users\error\freebuff\projects\StarlightHollow\godot\build\windows-11.60-final
+MISSING  logs/headless.log      the packed EXE's headless boot
+present  logs/window.log           13,208 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,173 bytes  the packed EXE's gl_compatibility boot
+present  logs/suite-summary.txt  exit=0
+SEAL INCOMPLETE: 1 of 4 required records missing or bad. See docs/BUILD-CHECKLIST.md step 4.
