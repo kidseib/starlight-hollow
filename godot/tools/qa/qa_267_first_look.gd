@@ -42,6 +42,18 @@ func _scenario() -> void:
 	# over 60 ms is printed with the caption, card and voice state beside it, so the
 	# cost can be named instead of guessed.
 	await _watch(6.0)
+	# 269: the same frame with no pause before it. If this one is cheap and the
+	# one after a 0.4 s pause is expensive, the pause is the trigger and not the
+	# game's state.
+	_timed("post_watch_look")
+	# 269: does the cost follow the length of the pause? If a 0.2 s pause costs
+	# about 200 ms and a 1.0 s pause about 1,000 ms, the frame is paying for the
+	# wait, not for the game, and the 650-900 ms "stationary lever" is an artifact
+	# of an unfocused window that stops presenting while nothing asks for frames.
+	await _seconds(0.2)
+	_timed("pause_0_2")
+	await _seconds(1.0)
+	_timed("pause_1_0")
 	# The same look again after a pause: a cached look must be cheap, or the
 	# frame after the first is carrying work of its own.
 	await _seconds(0.4)

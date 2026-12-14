@@ -915,11 +915,19 @@ func trace_row(frame_us: int, script_us: int) -> void:
 		var since := at - trace_last_report
 		if since > 0.4:
 			trace_last_report = at
-			print("TRACE_SLOW at=%.2f ms=%.1f script=%.1f draws=%d prims=%d objs=%d vmem=%.1fMB nodes=%d res=%d setup=%.2f caption=%d marks=%s stage=%s" % [
+			# 269: the caption stack beside the frame, so a stall can be read instead
+			# of guessed: the length before this frame, the voice clip that is playing,
+			# and whether the card is up.
+			var caption_prev := int(trace_caption[-2]) if trace_caption.size() > 1 else 0
+			var card_up := false
+			if is_instance_valid(game) and is_instance_valid(game.hud) and game.hud.caption_card != null:
+				card_up = game.hud.caption_card.visible
+			print("TRACE_SLOW at=%.2f ms=%.1f script=%.1f draws=%d prims=%d objs=%d vmem=%.1fMB nodes=%d res=%d setup=%.2f caption=%d caption_prev=%d voice=%s card=%s marks=%s stage=%s" % [
 				at, ms, float(script_us) / 1000.0,
 				int(trace_draws[-1]), int(trace_prims[-1]), int(trace_objs[-1]), trace_vmem[-1],
 				int(trace_nodes[-1]), int(trace_res[-1]), trace_setup[-1], trace_caption[-1],
-				names if not names.is_empty() else "-", current_stage])
+				caption_prev, trace_voice[-1] if not trace_voice[-1].is_empty() else "-",
+				str(card_up), names if not names.is_empty() else "-", current_stage])
 			if ms > 90.0:
 				_report_fresh_geometry("TRACE_NEW")
 
