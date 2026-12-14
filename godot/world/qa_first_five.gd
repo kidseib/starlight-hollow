@@ -145,6 +145,29 @@ class BracketStamp extends Node:
 		if on_tick.is_valid():
 			on_tick.call()
 
+## 276: the engine's frame tail has three parts — build and submit the draw, swap
+## and wait, and anything left before the next script step. The two rendering
+## signals this build already has give the first two.
+var tail_pre_usec := 0
+var tail_post_usec := 0
+var tail_render_ms := 0.0
+var tail_swap_ms := 0.0
+var tail_left_ms := 0.0
+
+
+func _on_frame_pre_draw() -> void:
+	var t := Time.get_ticks_usec()
+	if tail_post_usec > 0:
+		tail_swap_ms = float(t - tail_post_usec) / 1000.0
+	tail_pre_usec = t
+
+
+func _on_frame_post_draw() -> void:
+	tail_post_usec = Time.get_ticks_usec()
+	if tail_pre_usec > 0:
+		tail_render_ms = float(tail_post_usec - tail_pre_usec) / 1000.0
+
+
 var bracket_head_ms := 0.0
 var bracket_tail_ms := 0.0
 var bracket_first_usec := 0
@@ -966,6 +989,7 @@ func trace_row(frame_us: int, script_us: int) -> void:
 			"marks": names,
 			"idle_in": idle_inner_ms, "idle_gap": idle_entry_gap_ms,
 			"brk_head": bracket_head_ms, "brk_tail": bracket_tail_ms,
+			"tail_render": tail_render_ms, "tail_swap": tail_swap_ms, "tail_left": tail_left_ms,
 			"nav": Performance.get_monitor(Performance.TIME_NAVIGATION_PROCESS) * 1000.0,
 			"physobj": Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS),
 			"pairs": Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),
@@ -1142,6 +1166,8 @@ func _bracket_head() -> void:
 	var t := Time.get_ticks_usec()
 	if bracket_last_exit_usec > 0:
 		bracket_tail_ms = float(t - bracket_last_exit_usec) / 1000.0
+	if tail_pre_usec > 0:
+		tail_left_ms = float(t - tail_pre_usec) / 1000.0
 	bracket_first_usec = t
 
 
@@ -1164,6 +1190,9 @@ func _watchdog_start() -> void:
 	tail.process_priority = 1000
 	tail.on_tick = _bracket_tail
 	add_child(tail)
+	# 276: the two rendering signals split what the bracket only bounded.
+	RenderingServer.frame_pre_draw.connect(_on_frame_pre_draw)
+	RenderingServer.frame_post_draw.connect(_on_frame_post_draw)
 	watchdog_started_usec = Time.get_ticks_usec()
 	watchdog = Thread.new()
 	watchdog.start(_watchdog_loop)
@@ -1243,9 +1272,11 @@ func _print_wide(row: Dictionary) -> void:
 	var span_from := watchdog_started_usec + int((float(row.get("at", 0.0)) - 1.0) * 1000000.0)
 	var span_to := watchdog_started_usec + int((float(row.get("at", 0.0)) + 1.5) * 1000000.0)
 	var span := _watchdog_span(span_from, span_to) if watchdog_started_usec > 0 else {"ticks": 0, "gap_ms": 0.0, "gap_at": 0.0}
-	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f brk_head_ms=%.1f brk_tail_ms=%.1f unaccounted_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f physobj=%d pairs=%d wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
+	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f tail_render_ms=%.1f tail_swap_ms=%.1f tail_left_ms=%.1f setup_ms=%.2f brk_head_ms=%.1f brk_tail_ms=%.1f unaccounted_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f physobj=%d pairs=%d wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
 		float(row.get("at", -1.0)), float(row.get("ms", 0.0)), float(row.get("prev_ms", 0.0)),
-		float(row.get("next_ms", -1.0)), float(row.get("brk_head", 0.0)), float(row.get("brk_tail", 0.0)),
+		float(row.get("next_ms", -1.0)), float(row.get("tail_render", 0.0)), float(row.get("tail_swap", 0.0)),
+		float(row.get("tail_left", 0.0)), float(row.get("setup", 0.0)),
+		float(row.get("brk_head", 0.0)), float(row.get("brk_tail", 0.0)),
 		float(row.get("ms", 0.0)) - (float(row.get("idle_in", 0.0)) + phys + proc),
 		float(row.get("idle_in", 0.0)), float(row.get("idle_gap", 0.0)),
 		phys, proc, float(row.get("nav", 0.0)), int(row.get("physobj", 0)), int(row.get("pairs", 0)),
