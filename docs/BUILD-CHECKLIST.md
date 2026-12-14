@@ -1,0 +1,77 @@
+# Build checklist — the order every Windows cut follows
+
+312 wrote this down because 309 got the order wrong, and the audit (310 §8)
+could only excuse it by luck. Read this before you cut anything.
+
+## The 309 mistake, so nobody repeats it
+
+In 309 the **full gate ran on `e3999dd`** and **the build was exported from
+`a2f4b25`**, the version-bump commit, **one commit later**. So **no suite ever ran
+on the tree that was packed**. It happened to be safe: `git diff e3999dd..a2f4b25`
+is two version lines in two files and nothing under `godot/` changed after it. But
+that safety was luck, not process, and the record's sentence "the gate was green
+on the tree it was cut from" was not true as written.
+
+Two things made it worse:
+
+- **No test read a version at all.** A grep of `tests/` and `tools/qa/` found no
+  `godot-alpha`, and no gate log contained one. The stamp was proven only by the
+  places that print it. 312 added `tests/version_stamp_smoke.gd` to close that.
+- **The 11.60 seal had no headless boot log.** 11.59 shipped `logs/headless.log`
+  with 37 checks / 0 failures; 11.60 shipped `logs/gl-fallback.log` in its place.
+  Same file count, weaker evidence.
+
+## The order
+
+1. **Bump the version first.** Write `godot-alpha.<n>.<n>` into `godot/VERSION`
+   and `config/version=` in `godot/project.godot`, and commit **those two lines
+   alone**: `NNN: stamp godot-alpha.<n>.<n>`. Nothing else in that commit. Do not
+   bump a second time in the same cut.
+2. **Run the full gate on that same commit**, with a clean tree:
+
+   ```text
+   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/<fresh-dir>
+   ```
+
+   Read `suite-summary.txt` and copy it. It must say `tree=clean`, the commit must
+   be the bump commit, `exit=0`, `fail-lines=0`. The `version_stamp` entry must be
+   in it and must pass.
+3. **Export from that same commit**, clean tree, with **no commit in between**:
+
+   ```text
+   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1 -Out build/windows-<n>-final
+   ```
+
+   If anything under `godot/` changes after the gate — a fix, a rename, a data
+   file — **stop, bump again, and go back to step 2**. An export from a tree the
+   gate did not see is the 309 mistake.
+4. **The seal carries three logs**, not two. Into `logs/`:
+
+   | log | what it proves |
+   |---|---|
+   | `headless.log` | the packed EXE boots with **0 `ERROR`, 0 `SCRIPT ERROR`, exit 0** |
+   | `window.log` | the packed EXE boots windowed on the real GPU (checks, window size) |
+   | `gl-fallback.log` | the same EXE boots on the `gl_compatibility` fallback, 0 `ERROR`, exit 0 |
+
+   Plus `suite-summary.txt` from step 2. A seal that is missing the headless log
+   is a weaker seal than 11.59's, whatever its file count says.
+5. **Check the seal** before you publish:
+
+   ```text
+   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/seal_check.ps1 -Seal godot/build/windows-<n>-final
+   ```
+
+   It prints `present` or `MISSING` for each of the three logs and the `ERROR` and
+   `SCRIPT ERROR` count in the headless log, and exits 1 if any log is missing.
+   Then the usual hash work: `SHA256SUMS` over every shipped file, checked in place
+   **and** from a fresh extraction made outside `godot/build/`.
+6. **Record it** in `docs/qa/<piece>-build-<version>.md`: the exact gate command
+   and `suite-summary.txt` quoted whole, the bump commit, the export output, the
+   three logs' readings, the hashes, and what is not proven.
+
+## Rules that do not move
+
+- Never loosen, skip or delete a check to make a gate green.
+- Never export, publish or tag from a tree whose gate you cannot point at.
+- A gate is a suite plus the three boots of the packed EXE. A green suite is not
+  a playtest.

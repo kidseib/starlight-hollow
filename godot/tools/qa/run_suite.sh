@@ -84,6 +84,7 @@ TESTS=(
   "mystery_trail||tests/mystery_trail_smoke.gd"
   "story_flags||tests/story_flags_smoke.gd"
   "finale||tests/finale_smoke.gd"
+  "version_stamp||tests/version_stamp_smoke.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
