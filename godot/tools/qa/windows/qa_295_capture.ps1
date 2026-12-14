@@ -38,8 +38,14 @@ public class Win295 {
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
 }
 "@
+
+# Without this the process reports scaled coordinates and the capture is a crop
+# of the window: the first attempt read 1295x711 of a 1920x1050 window.
+$null = [Win295]::SetProcessDPIAware()
 
 $arguments = @("--data-root=$dataRoot", "--audio-driver", "Dummy", "--qa-no-focus-pause")
 if ($GameArgs) { $arguments += $GameArgs.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries) }
@@ -59,9 +65,9 @@ while ($watch.Elapsed.TotalMilliseconds -lt $Ms) {
     if ($handle -ne [IntPtr]::Zero) {
         if ($handle -ne $lastHandle) {
             $lastHandle = $handle
-            $null = [Win295]::ShowWindow($handle, 5)
-            $null = [Win295]::SetForegroundWindow($handle)
-            if ($WarmupSeconds -gt 0) { Start-Sleep -Milliseconds ([int]($WarmupSeconds * 1000)) }
+            # Topmost, not foreground: bringing it to the front steals focus from
+            # whatever the owner is using, and the game renders the same either way.
+            $null = [Win295]::SetWindowPos($handle, [IntPtr](-1), 0, 0, 0, 0, 0x0001 -bor 0x0002 -bor 0x0040)
         }
         $rect = New-Object Win295+RECT
         if ([Win295]::GetWindowRect($handle, [ref]$rect)) {
