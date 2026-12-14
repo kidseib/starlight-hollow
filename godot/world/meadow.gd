@@ -1544,6 +1544,7 @@ func _physics_process(delta: float) -> void:
 		explorer.global_transform = spawn
 		explorer.camera.rotation.x = -0.02
 		explorer.velocity = Vector3.ZERO
+	_reveal_holds()
 	island.tick(delta, explorer)
 	if island.id == "meadow" and is_instance_valid(opening):
 		opening.tick(delta)
@@ -1593,6 +1594,45 @@ func _physics_process(delta: float) -> void:
 
 
 	_qa_phys_report(qa_phys_t0)
+
+
+## 277: two authored holds on the first-five route — the golden bud and, four
+## seconds later, the practice ring. Each takes the hands, settles the camera on
+## the beat and lets the heavy frame land inside the still picture. `explorer`
+## owns the hold itself and ends it on time or on a new press.
+var hold_bud_done := false
+var hold_ring_done := false
+
+
+func _reveal_holds() -> void:
+	if not explorer.active or not is_instance_valid(island):
+		return
+	if not hold_bud_done and island.id == "meadow" and is_instance_valid(opening):
+		var bud: Node3D = null
+		var beam: Variant = opening.beams.get("meadow-sunbeam-root")
+		if beam is Node3D:
+			bud = beam
+		if is_instance_valid(bud):
+			var flat := Vector2(explorer.global_position.x - bud.global_position.x, explorer.global_position.z - bud.global_position.z).length()
+			if flat < 5.2:
+				hold_bud_done = true
+				explorer.begin_hold(1.2, bud, "golden-bud")
+	if not hold_ring_done:
+		for lesson: LessonStation in island.lessons:
+			if not is_instance_valid(lesson) or not lesson.solved:
+				continue
+			# A solved lesson always offers its replay ring, so the beat is keyed on the
+			# lesson and the distance to its board, not on a ring node that may be a
+			# mesh or may be re-made by the practice round.
+			var target: Node3D = lesson.center_target if is_instance_valid(lesson.center_target) else lesson
+			# 7 m, not 5: the route's replay stand is 4.3 m off the board's origin and
+			# the board sits a further few metres from the ring it offers, so a tight
+			# radius fired the beat long after the child had arrived.
+			if explorer.global_position.distance_to(lesson.global_position) > 7.0:
+				continue
+			hold_ring_done = true
+			explorer.begin_hold(1.2, target, "practice-ring")
+			break
 
 
 func _qa_phys_report(qa_phys_t0: int) -> void:
