@@ -243,21 +243,29 @@ func _run() -> void:
 	# 7. One wide Falls frame from a fixed camera, so the dress, both pads, the
 	# shelf, the column and the perch are in one picture. She stands on the worn
 	# way first: a wide shot of the place, with the child in it.
+	# 290: 289's stand put two pale structures in the middle and the child at the
+	# frame's right edge. The mill wheel and its pool are the Falls, and they are
+	# north and west of the pads, so the camera now stands north-east of the child
+	# and looks across her at the water: the wheel is the subject at the frame's
+	# right edge, the pool behind her, and the WindPerch tower is behind the camera
+	# instead of in the middle of the picture. She is 3.9 m from the lens at fov 66,
+	# which makes her 1.5 m body 0.30 of the frame's height.
 	ex.velocity = Vector3.ZERO
-	ex.global_position = Vector3(3.0, float(island._ground_at(3.0, 27.6)) + 0.12, 27.6)
-	ex.rotation.y = atan2(-(shelf.position.x - 3.0), -(shelf.position.z - 27.6))
+	ex.global_position = Vector3(-3.6, float(island._ground_at(-3.6, 19.8)) + 0.12, 19.8)
+	ex.rotation.y = atan2(-(-7.6 - -3.6), -(16.6 - 19.8))
 	await _seconds(0.5)
-	# 289: 288's stand, west and 9 m up at fov 74, so the perch reads as one pale
-	# structure among several instead of the wall it was at 7.6 m.
 	var wide := Camera3D.new()
-	wide.fov = 74.0
+	wide.fov = 66.0
 	wide.far = 310.0
 	game.add_child(wide)
-	wide.global_position = Vector3(-4.0, float(island._ground_at(-4.0, 20.0)) + 9.0, 20.0)
-	wide.look_at(Vector3(8.0, float(island._ground_at(8.0, 23.0)) + 1.4, 23.0), Vector3.UP)
+	wide.global_position = Vector3(-0.2, float(island._ground_at(-0.2, 21.9)) + 2.1, 21.9)
+	wide.look_at(Vector3(-7.6, float(island._ground_at(-7.6, 16.6)) + 0.9, 16.6), Vector3.UP)
 	wide.make_current()
 	await _frames(8)
 	await _still("170-03-falls-wide")
+	print("BUILD170_WIDE_VIEW child=%s cam=%s fov=66" % [
+		str(ex.global_position.round()), str(wide.global_position.round()),
+	])
 	wide.queue_free()
 	ex.camera.make_current()
 	# 8. The Words glade: travel there, prove its dress is in the pack too, and
@@ -382,16 +390,18 @@ func _run() -> void:
 			gate_view.fov = 70.0
 			gate_view.far = 310.0
 			game.add_child(gate_view)
-			# 6.6 m from the gate on the walked line, 2.4 m over her feet, aimed at the
-			# gate's own lantern height: both posts, the crossbar and the banner land
-			# in the middle third across the frame and the gate's head sits above
-			# hers, so she is in the picture without covering what makes it a gate.
-			# 1.8 m, the chase camera's own height, was tried and lost her against the
-			# bright stone way; 2.4 m keeps her clear of it and is inside the set's
-			# range (170-03 already stands 7.5 m up for its wide frame).
+			# 6.6 m from the gate on the walked line, on the same stand as 246, so the
+			# gate, its banner and its lamps read as they did.
+			# 290: the frame cut her at the shoulders. She stands on the risen stone
+			# way, and from 2.4 m the way itself hid her body; the lens was also
+			# aimed at the gate's head, so her feet fell past the bottom edge. The
+			# camera is 3.6 m over her feet now and the aim is the gate's own foot
+			# (+0.6 m), which puts her whole body inside the bottom edge and still
+			# holds the posts, the crossbar, the lamps and the banner at fov 76.
+			gate_view.fov = 76.0
 			gate_view.global_position = gate + toward_deck * 6.6
-			gate_view.global_position.y = stand.y + 2.4
-			gate_view.look_at(Vector3(gate.x, float(meadow_node.world.height_at(gate.x, gate.z)) + 2.6, gate.z), Vector3.UP)
+			gate_view.global_position.y = stand.y + 3.6
+			gate_view.look_at(Vector3(gate.x, float(meadow_node.world.height_at(gate.x, gate.z)) + 0.6, gate.z), Vector3.UP)
 			gate_view.make_current()
 			await _frames(8)
 			await _still("170-09-bridge-lantern-lit")
