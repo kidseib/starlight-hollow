@@ -6,7 +6,12 @@ config/name="Starlight Hollow"
 config/version="godot-alpha.11.59"
 config/icon="res://assets/starlight-icon.png"
 run/main_scene="res://world/meadow.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+; 308: this line is engine metadata, not a runtime setting. No game line reads it;
+; the engine rewrites the version when Project Settings are saved (measured on a
+; throwaway project: it wrote "4.7" for the version) and the renderer label only
+; changes when the method is picked in the editor. It is edited here to say what
+; the project runs: "Forward Plus" is the engine's own label for forward_plus.
+config/features=PackedStringArray("4.7", "Forward Plus")
 ; Piece 294: the window's first picture. The engine draws this before any scene
 ; script runs, so the child never sees a bare dark rectangle while the world
 ; builds; `ui/start_picture.gd` draws the same image on the handover veil, so
@@ -45,7 +50,11 @@ pointing/emulate_mouse_from_touch=true
 
 [rendering]
 renderer/rendering_method="forward_plus"
-renderer/rendering_method.mobile="forward_plus"
+; 308: Android is untested. This line moved to forward_plus with the desktop switch
+; in 306, and no Android build or device has ever run, so the phone path goes back
+; to the renderer every earlier build used until one does. The two Windows lines
+; below are the switch as the owner accepted it in 306 and are not touched.
+renderer/rendering_method.mobile="gl_compatibility"
 rendering_device/driver.windows="d3d12"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=1

@@ -52,14 +52,17 @@ const FP_LAMP_CREAM_MIX := 0.45
 const FP_LAMP_ENERGY := 0.86
 const FP_FOG_WARM_MIX := 0.34
 
-## 306, the fog ceiling one check measures against, one exact pin per grade.
-## `0.0010` was written for the shipped GL grade. The second backend multiplies
-## island fog by FP_FOG_SCALE on purpose, to hold the light shaft and hill fog,
-## so its own ceiling is that graded density (FOG_DENSITY_ISLAND 0.0008 x
-## FP_FOG_SCALE 1.9 = 0.00152) plus a small margin. The owner accepted the
-## thicker air on this backend in 306; the GL ceiling did not move.
+## 306/308, the fog ceiling one check measures against, one exact pin per grade.
+## `0.0010` was written for the shipped GL grade and did not move. The second
+## backend multiplies island fog by FP_FOG_SCALE on purpose, so its ceiling is
+## set against what the game really writes there and not against the product:
+## the highest density on the switched tree is 0.001425 (Falls, mist hour,
+## measured from the engine's own STORY_NIGHT lines in the piece 307 audit), and
+## the ceiling is that value plus 0.000075, 5.3 % over it. It sits just under the
+## graded product of 0.0008 x 1.9 = 0.00152 on purpose: a ceiling set from the
+## product would let a denser hour through without anything saying so.
 const FOG_CEILING := 0.0010
-const FP_FOG_CEILING := 0.0016
+const FP_FOG_CEILING := 0.0015
 
 static var _shadow_shader: Shader
 static var _shadow_material: ShaderMaterial

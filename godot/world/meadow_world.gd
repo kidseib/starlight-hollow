@@ -937,6 +937,13 @@ func _build_read_pass() -> void:
 	_bridge_read(wood, stone, cream, warm)
 
 
+## 308: the pale paint the market band uses where a stall's cloth is too cool to
+## paint timber with. It is the apron timber (#b8805a) lifted toward the cream
+## rail (#f1e6c8), so the band stays in the pale wood family of the stalls beside
+## it instead of reading as a cold panel.
+const BAND_PAINT := Color("#d6a878")
+
+
 ## The stalls, made solid on the side the child arrives from and on the side the
 ## counter faces, with cloth tabs under both counter edges so the timber frame
 ## reads as a booth and not as scaffolding.
@@ -948,6 +955,13 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 		var basis := Basis(Vector3.UP, float(spec["yaw"])).scaled(Vector3.ONE * scale)
 		var xf := Transform3D(basis, Vector3(at.x, height_at(at.x, at.y), at.y))
 		var cloth: Color = spec["cloth"]
+		# 308: the band is pale painted timber. Painted in the stall's own cloth it
+		# reads right for the red stall and the amber one, but the pavilion's cloth
+		# is indigo, and that paint read lavender-grey beside them in every still
+		# since 301, on the shipped backend as well as on Forward+. A cool cloth
+		# keeps to the awning and the banner, where it belongs, and the band takes
+		# the pale timber paint. Nothing else on the stall moves.
+		var band: Color = BAND_PAINT if cloth.b > cloth.r else cloth
 		# 228: the counter face the child arrives at, in the stall's own cloth.
 		# The stall's own panel is pale timber and read as a fence; a cloth apron
 		# with cloth stripes over it is what makes it a stall at 8 m.
@@ -965,7 +979,7 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 				# One mesh for the whole MultiMesh, so the stripe's size is a scale on
 				# its instance: 0.24 x 0.34 becomes 0.34 x 0.86, the height of the face.
 				_valance_bases.append(xf * Transform3D(Basis().scaled(Vector3(1.42, 2.53, 1.0)), local))
-				_valance_colors.append(cloth if t % 2 == 0 else Color("#f1e6c8"))
+				_valance_colors.append(band if t % 2 == 0 else Color("#f1e6c8"))
 			# The rail over it, in the awning's own colour: one strong line at the
 			# height a hand would rest on.
 			_local_box(xf, Vector3(2.30, 0.12, 0.12), Vector3(0.0, 0.93, side * 1.06), trimmed)
@@ -973,7 +987,7 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 			for t in 5:
 				var local := Vector3(-0.68 + float(t) * 0.34, 0.76, side * 1.10)
 				_valance_bases.append(xf * Transform3D(Basis(), local))
-				_valance_colors.append(Color("#f1e6c8") if t % 2 == 0 else cloth)
+				_valance_colors.append(Color("#f1e6c8") if t % 2 == 0 else band)
 		# Goods over the counter's lip, where a child coming up the path sees them
 		# against the pale back wall: three shapes of different heights.
 		for g in 3:
