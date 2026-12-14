@@ -1069,6 +1069,39 @@ func _report_fresh_geometry(prefix := "SPIKE_NEW") -> void:
 			fresh_materials.append(str(mesh.get_path()))
 	print("%s_MESHES count=%d %s" % [prefix, fresh_meshes.size(), ", ".join(fresh_meshes.slice(0, 10))])
 	print("%s_MATERIALS count=%d %s" % [prefix, fresh_materials.size(), ", ".join(fresh_materials.slice(0, 10))])
+	# 263: the first ten paths only say what came first in tree order, which is
+	# not where the weight is. Count the fresh meshes by the group they live in
+	# and the render variants they ask the driver for, so a stall can be owned by
+	# a subtree instead of by "the world".
+	var by_group := {}
+	for path: String in fresh_meshes:
+		var parts := path.split("/")
+		var key := "/".join(parts.slice(0, 4)) if parts.size() >= 4 else path
+		by_group[key] = int(by_group.get(key, 0)) + 1
+	var ranked_groups: Array = []
+	for key: String in by_group:
+		ranked_groups.append([int(by_group[key]), key])
+	ranked_groups.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) > int(b[0]))
+	var group_text: Array[String] = []
+	for i in mini(ranked_groups.size(), 6):
+		group_text.append("%s=%d" % [String(ranked_groups[i][1]), int(ranked_groups[i][0])])
+	print("%s_BY %s" % [prefix, ", ".join(group_text)])
+	var variants := {}
+	for path: String in fresh_materials:
+		var item := game.get_node_or_null(NodePath(path)) as MeshInstance3D
+		if item == null or item.mesh == null or item.mesh.get_surface_count() == 0:
+			continue
+		var material: Material = item.get_active_material(0)
+		var variant := material.get_class() if material != null else "none"
+		if material is ShaderMaterial and (material as ShaderMaterial).shader != null:
+			variant += ":" + (material as ShaderMaterial).shader.resource_path.get_file()
+		elif material is BaseMaterial3D:
+			var base := material as BaseMaterial3D
+			variant += ":%d:%d:%d:%d:%d" % [base.transparency, base.cull_mode, base.shading_mode,
+				int(base.emission_enabled), int(base.albedo_texture != null)]
+		variant += ":fmt%d" % item.mesh.surface_get_format(0)
+		variants[variant] = true
+	print("%s_VARIANTS count=%d" % [prefix, variants.size()])
 
 
 func _finish() -> void:

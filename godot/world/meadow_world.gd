@@ -74,6 +74,50 @@ func _ready() -> void:
 	# Sky is kept clean; cloud cards read as smudges in this painterly palette.
 	_build_wildlife()
 	_build_lights()
+	_batch_static_art()
+
+
+## 263: the first look froze for 0.8-1.2 s on the frame that first drew the far
+## meadow, because every tree arrived as six to ten MeshInstance3D nodes and
+## every fence post, path slab and flower barrel as its own. None of that art
+## ever moves, so it is merged into one mesh per shared exact material here.
+##
+## Every source node stays in the tree and is only hidden, so collision bodies,
+## scripts, node paths and the authored art are unchanged, and
+## `STARLIGHT_QA_NO_MERGE=1` gives a same-world before/after for the evidence.
+##
+## Deliberately left alone: the Star Tree (its canopy changes as the game opens
+## up), the market stalls and their goods (each stall's cloth is tinted on its
+## own and a probe names the goods by material), the pond bridge, the welcome
+## arch, the terrain and the water (their own shaders), the grass and the
+## flowers (already one MultiMesh each), and every node that carries a script or
+## a non-uniform scale.
+func _batch_static_art() -> void:
+	if OS.get_environment("STARLIGHT_QA_NO_MERGE") == "1":
+		print("STATIC263 merge=off")
+		return
+	var total := {"groups": 0, "sources": 0, "nodes": 0}
+	var skipped: Array[String] = []
+	for child in get_children():
+		if not (child is Node3D):
+			continue
+		var label := String(child.name)
+		if label.begins_with("VillageStall") or label.begins_with("VillageProp") \
+			or label == "PondBridge" or label == "MeadowWelcomeArch" \
+			or (is_instance_valid(star_tree) and child == star_tree):
+			skipped.append(label)
+			continue
+		# Per child, not across the whole world: a merged mesh is one draw with
+		# one bounding box, so merging every tree into one world-sized mesh would
+		# draw the far meadow while the camera faces the near one (263 measured
+		# that as +0.7 ms on the ordinary frame). Keeping each tree or prop group
+		# its own batch keeps frustum culling exact.
+		var report := StaticGeometryBatch.merge_group(child as Node3D)
+		total.groups += int(report.groups)
+		total.sources += int(report.sources)
+		total.nodes += int(report.nodes)
+	print("STATIC263 merge=on groups=%d sources=%d batches=%d kept=%s" % [
+		int(total.groups), int(total.sources), int(total.nodes), ",".join(skipped)])
 
 
 func set_active(active: bool) -> void:

@@ -414,8 +414,45 @@ func _ready() -> void:
 	# Procedural characters build their meshes in their own _ready, which Godot
 	# calls after this parent's _ready returns. Merge their static innards on the
 	# next idle turn, when every authored piece exists but before play.
+	call_deferred("_batch_static_art")
+
+
+## 263: the first look froze for about a second on the frame that first drew the
+## lesson station's rune stones, board and cloth — 369 mesh nodes under one
+## lesson on the `second_pass_bud` frame — because every lesson's props were
+## separate draws. The Cove already batched its own; this runs it for every
+## zone, and still leaves every part the lesson animates or picks up alone.
+## `STARLIGHT_QA_NO_MERGE=1` turns it off for a same-world A/B.
+func _batch_static_art() -> void:
+	if not is_inside_tree():
+		return
+	if OS.get_environment("STARLIGHT_QA_NO_MERGE") == "1":
+		return
 	if id == "cove":
-		call_deferred("_batch_cove_actor_static")
+		_batch_cove_actor_static()
+	for lesson in lessons:
+		var moving: Array = []
+		for part in [lesson.beacon, lesson.practice_ring]:
+			if is_instance_valid(part):
+				moving.append(part)
+		moving.append_array(lesson.markers)
+		moving.append_array(lesson.step_pads)
+		var report := StaticBatch.merge_group(lesson, false, moving)
+		var inside := {"sources": 0, "nodes": 0}
+		# A carried stone or a socket is animated as a whole node, but its own
+		# pieces never move relative to it, so each one batches internally and
+		# keeps its pick-up. These are where the lesson's weight sits: 356 of the
+		# 379 mesh nodes the first bud frame drew.
+		for node in lesson.item_nodes + lesson.sockets:
+			if not is_instance_valid(node) or not (node is Node3D):
+				continue
+			var inner := StaticBatch.merge_group(node as Node3D)
+			inside.sources += int(inner.sources)
+			inside.nodes += int(inner.nodes)
+		if int(report.sources) + int(inside.sources) > 0:
+			print("STATIC263 lesson=%s zone=%s sources=%d batches=%d items_sources=%d items_batches=%d" % [
+				String(lesson.name), id, int(report.sources), int(report.nodes),
+				int(inside.sources), int(inside.nodes)])
 
 
 func _batch_cove_actor_static() -> void:
