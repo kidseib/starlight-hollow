@@ -175,7 +175,42 @@ of its own and removes nothing. It stays in the tree as a probe, off unless
 `STARLIGHT_QA_FIRST_DRAW_WARM=1` is set, because it is the cheapest way to
 re-run this measurement.
 
-## 7. Not proved
+## 7. Stills
+
+`build/qa/264-stills/` (probe `tools/qa/qa_263_census.gd`, `SCENARIOS PASSED`),
+the same three views as 263, authored and merged in one process. Viewed here:
+`263-lesson-merged.png` against `263-lesson-authored.png` (the lesson station and
+its path), and `263-star-tree-merged.png`. Framing and content match: the board,
+the pads, the ring, the pots, the bench, the stall, the Star Tree's lantern and
+the glow all stand where they stood. The only visible difference is the floating
+glow motes — three in one frame, two in the other — and those are animated, so
+they move between any two captures.
+
+The `263-market-merged.png` view is unusable in both captures: the probe's camera
+sits inside the boulders. That is the probe, not the art.
+
+## 8. The suite
+
+`qa.ps1 -Out build/qa/264-suite` on this tree, one run, nothing else on the
+machine:
+
+```
+commit=de9882857b4b986d7d3aee119fbcfe114852e10b
+tree=dirty
+entries=71
+pass-lines=3252
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+`tree=dirty` is this note, edited while the suite ran; the code under test is
+commit `de98828`. Counted again over the 71 logs: **71 logs, 3,252 `^PASS`
+lines, 0 `^FAIL` lines**. The six secrets, the zap targets, the lessons and the
+walk are all still green, and the only code change in the run is the trace line
+and the off-by-default probe.
+
+## 9. Not proved
 
 - Why one new object costs about 3 ms on this renderer is still unmeasured: no
   GPU capture was taken and there is one integrated adapter. 379 meshes and 241
