@@ -255,8 +255,35 @@ The dirty flag is honest and it is not the switch: it is a note written while th
 run was in progress.
 
 Because the owner's bar asks for a clean tree, the run was repeated after this
-note was committed. Its summary is recorded at the end of this section when it
-finishes.
+note was committed, at `5df5dc1`:
+
+```
+suite run 2026-12-14 21:57:00 UTC
+commit=5df5dc10548ebb2b6de50666e224965a8f94874f
+tree=clean
+entries=72
+pass-lines=3277
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+`godot/build/qa/307b-audit/suite-summary.txt`; recount 3,277 / 0; runner exit
+code **0**. Two independent runs, same totals, one dirty-of-my-own-making and one
+clean. **No check failed, so there is no failure to classify.**
+
+**The suite does reach the D3D12 driver, in two places.** The two windowed entries
+`finds` and `pad_bed` print the engine's own line inside the suite run:
+
+```
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+```
+
+and both pass. The other 70 entries run `--headless`, where the engine still
+reports the configured method, so `art_style` there takes the Forward+ branch:
+its `STORY_NIGHT` line reads `fog=0.001425` (the graded Falls value, not the
+0.000750 the GL grade writes) and it reads **42 PASS / 0 FAIL**. So the green
+suite is not a GL-only suite that happens to sit on a D3D12 project.
 
 ## 7. What this piece did not do
 
