@@ -135,6 +135,20 @@ var watchdog_started_usec := 0
 var idle_entry_gap_ms := 0.0
 var idle_inner_ms := 0.0
 var idle_last_exit_usec := 0
+## 275: two nodes at the ends of the process list. The first runs at priority
+## -1000, the second at +1000, so the pair brackets every other script step, and
+## the gap from the last one's exit to the next first one's entry is the span the
+## engine keeps for itself — the present and swap.
+class BracketStamp extends Node:
+	var on_tick: Callable = Callable()
+	func _process(_delta: float) -> void:
+		if on_tick.is_valid():
+			on_tick.call()
+
+var bracket_head_ms := 0.0
+var bracket_tail_ms := 0.0
+var bracket_first_usec := 0
+var bracket_last_exit_usec := 0
 var trace_setup: Array[float] = []
 var trace_caption: Array[int] = []
 var trace_voice: Array[String] = []
@@ -951,6 +965,7 @@ func trace_row(frame_us: int, script_us: int) -> void:
 			"prev_ms": float(trace_frame_us[-2]) / 1000.0 if trace_frame_us.size() > 1 else 0.0,
 			"marks": names,
 			"idle_in": idle_inner_ms, "idle_gap": idle_entry_gap_ms,
+			"brk_head": bracket_head_ms, "brk_tail": bracket_tail_ms,
 			"nav": Performance.get_monitor(Performance.TIME_NAVIGATION_PROCESS) * 1000.0,
 			"physobj": Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS),
 			"pairs": Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),
@@ -1123,9 +1138,32 @@ func _capture_spike(elapsed: float) -> void:
 ## Godot 4.7.2 exposes no pipeline-compilation monitor (checked: neither
 ## `RENDER_PIPELINE_COMPILATIONS_CANVAS` nor `..._SKETCH` exists in this build),
 ## so a shader compile can only be inferred from video memory and setup time.
+func _bracket_head() -> void:
+	var t := Time.get_ticks_usec()
+	if bracket_last_exit_usec > 0:
+		bracket_tail_ms = float(t - bracket_last_exit_usec) / 1000.0
+	bracket_first_usec = t
+
+
+func _bracket_tail() -> void:
+	bracket_last_exit_usec = Time.get_ticks_usec()
+	if bracket_first_usec > 0:
+		bracket_head_ms = float(bracket_last_exit_usec - bracket_first_usec) / 1000.0
+
+
 func _watchdog_start() -> void:
 	if is_instance_valid(watchdog):
 		return
+	var head := BracketStamp.new()
+	head.name = "QaBracketHead"
+	head.process_priority = -1000
+	head.on_tick = _bracket_head
+	add_child(head)
+	var tail := BracketStamp.new()
+	tail.name = "QaBracketTail"
+	tail.process_priority = 1000
+	tail.on_tick = _bracket_tail
+	add_child(tail)
 	watchdog_started_usec = Time.get_ticks_usec()
 	watchdog = Thread.new()
 	watchdog.start(_watchdog_loop)
@@ -1205,9 +1243,11 @@ func _print_wide(row: Dictionary) -> void:
 	var span_from := watchdog_started_usec + int((float(row.get("at", 0.0)) - 1.0) * 1000000.0)
 	var span_to := watchdog_started_usec + int((float(row.get("at", 0.0)) + 1.5) * 1000000.0)
 	var span := _watchdog_span(span_from, span_to) if watchdog_started_usec > 0 else {"ticks": 0, "gap_ms": 0.0, "gap_at": 0.0}
-	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f physobj=%d pairs=%d wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
+	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f brk_head_ms=%.1f brk_tail_ms=%.1f unaccounted_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f physobj=%d pairs=%d wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
 		float(row.get("at", -1.0)), float(row.get("ms", 0.0)), float(row.get("prev_ms", 0.0)),
-		float(row.get("next_ms", -1.0)), float(row.get("idle_in", 0.0)), float(row.get("idle_gap", 0.0)),
+		float(row.get("next_ms", -1.0)), float(row.get("brk_head", 0.0)), float(row.get("brk_tail", 0.0)),
+		float(row.get("ms", 0.0)) - (float(row.get("idle_in", 0.0)) + phys + proc),
+		float(row.get("idle_in", 0.0)), float(row.get("idle_gap", 0.0)),
 		phys, proc, float(row.get("nav", 0.0)), int(row.get("physobj", 0)), int(row.get("pairs", 0)),
 		int(span.get("ticks", 0)), float(span.get("gap_ms", 0.0)),
 		float(span.get("gap_at", 0.0)), Engine.get_frames_drawn(),
