@@ -997,6 +997,13 @@ func _finish() -> void:
 		"phase": phase,
 		"window_width": DisplayServer.window_get_size().x,
 		"window_height": DisplayServer.window_get_size().y,
+		# 258: the window is not the pixels the 3D pass draws. `stretch/mode` is
+		# `canvas_items`, so the root viewport is the base 1152x648 canvas and the
+		# window is a scale of it. Two window sizes are therefore not two render
+		# sizes, and a veil number without this pair beside it cannot be blamed on
+		# resolution.
+		"render_width": int(get_tree().root.get_visible_rect().size.x),
+		"render_height": int(get_tree().root.get_visible_rect().size.y),
 		"mode": "windowed" if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED else str(DisplayServer.window_get_mode()),
 		"route_complete": route_complete,
 		"checks": checks,

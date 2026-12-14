@@ -1,0 +1,10 @@
+r1 asked=1920x1080 window=1920x1050 render=1184x648 exit=1 fail=0 pass=47 veil=2100 turn=1591 sprites=10 labels=365 hud=60 unhide=10 cache_before=48 amd_before=23 procs=261 load_pct=2.1
+r1 asked=1152x648 window=1152x648 render=1152x648 exit=1 fail=1 pass=46 veil=2598 turn=2001 sprites=10 labels=457 hud=58 unhide=12 cache_before=48 amd_before=23 procs=265 load_pct=8.7
+r2 asked=1920x1080 window=1920x1050 render=1184x648 exit=1 fail=0 pass=47 veil=2142 turn=1639 sprites=10 labels=371 hud=52 unhide=12 cache_before=48 amd_before=23 procs=265 load_pct=2.0
+r2 asked=1152x648 window=1152x648 render=1152x648 exit=1 fail=1 pass=46 veil=2501 turn=1960 sprites=9 labels=408 hud=53 unhide=13 cache_before=48 amd_before=23 procs=265 load_pct=8.6
+r3 asked=1920x1080 window=1920x1050 render=1184x648 exit=1 fail=0 pass=47 veil=2161 turn=1567 sprites=8 labels=368 hud=44 unhide=105 cache_before=48 amd_before=23 procs=265 load_pct=2.1
+r3 asked=1152x648 window=1152x648 render=1152x648 exit=1 fail=1 pass=46 veil=2583 turn=2001 sprites=10 labels=436 hud=61 unhide=12 cache_before=48 amd_before=23 procs=265 load_pct=8.9
+r4 asked=1920x1080 window=1920x1050 render=1184x648 exit=1 fail=0 pass=47 veil=2121 turn=1629 sprites=9 labels=350 hud=62 unhide=13 cache_before=48 amd_before=23 procs=265 load_pct=1.9
+r4 asked=1152x648 window=1152x648 render=1152x648 exit=1 fail=1 pass=46 veil=2612 turn=2020 sprites=10 labels=444 hud=59 unhide=13 cache_before=48 amd_before=23 procs=263 load_pct=8.9
+r5 asked=1920x1080 window=1920x1050 render=1184x648 exit=1 fail=0 pass=47 veil=2125 turn=1620 sprites=10 labels=368 hud=53 unhide=10 cache_before=48 amd_before=23 procs=267 load_pct=2.2
+r5 asked=1152x648 window=1152x648 render=1152x648 exit=1 fail=1 pass=46 veil=2512 turn=1986 sprites=10 labels=391 hud=47 unhide=14 cache_before=48 amd_before=23 procs=266 load_pct=8.8

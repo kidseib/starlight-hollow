@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+JUMP258 env display=headless window=(0, 0) screen=(0, 0) scale=1.00 viewport=(1152.0, 1152.0) physics_ticks=60 time_scale=1.000 max_fps=0
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=66
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.86
+OPENING_LAMP build id=meadow made=true at=(-9.0, -1.0, 11.0)
+CACHE221 miss zone=meadow mem_mb=152.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000350 ambient=0.550
+PERF control total=0 veil=-1 started=0
+JUMP258 floor=true
+JUMP258 clock awaited=600 engine_steps=600 wall_ms=9992.4 wall_per_frame=16.654 sim_ms=10000.0
+ROUTE_RUN reset
+JUMP258 jump=1 frames=62 sim_s=1.033 wall_ms=1032 wall_per_frame=16.65 worst_gap_ms=31.4 apex=1.75 landed=true
+JUMP258 jump=2 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=20.9 apex=1.75 landed=true
+JUMP258 jump=3 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=20.7 apex=1.75 landed=true
+JUMP258 jump=4 frames=62 sim_s=1.033 wall_ms=1028 wall_per_frame=16.58 worst_gap_ms=20.8 apex=1.75 landed=true
+JUMP258 jump=5 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=20.8 apex=1.75 landed=true
+JUMP258 jump=6 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=20.7 apex=1.75 landed=true
+JUMP258 jump=7 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=21.0 apex=1.75 landed=true
+JUMP258 jump=8 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=20.9 apex=1.75 landed=true
+ROUTE_RUN reset
+JUMP258 jump=9 frames=62 sim_s=1.033 wall_ms=1028 wall_per_frame=16.58 worst_gap_ms=22.1 apex=1.75 landed=true
+JUMP258 jump=10 frames=62 sim_s=1.033 wall_ms=1028 wall_per_frame=16.58 worst_gap_ms=21.0 apex=1.75 landed=true
+JUMP258 done

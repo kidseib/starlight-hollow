@@ -1,0 +1,4 @@
+JUMP258 env display=headless window=(0, 0) screen=(0, 0) scale=1.00 viewport=(1152.0, 1152.0) physics_ticks=60 time_scale=1.000 max_fps=0
+JUMP258 clock awaited=600 engine_steps=600 wall_ms=735.6 wall_per_frame=1.226 sim_ms=10000.0
+JUMP258 jump=1 frames=62 sim_s=1.033 wall_ms=104 wall_per_frame=1.68 worst_gap_ms=14.4 apex=1.75 landed=true
+JUMP258 jump=10 frames=62 sim_s=1.033 wall_ms=63 wall_per_frame=1.02 worst_gap_ms=1.2 apex=1.75 landed=true

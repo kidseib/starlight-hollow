@@ -110,16 +110,24 @@ func _run() -> void:
 	quit(1 if errors else 0)
 
 
+## 258: the air time is a *physics* number, so it is counted in physics frames.
+## It used to be read with `Time.get_ticks_msec()` across `await physics_frame`,
+## which measures the wall clock the machine happened to keep, not the jump: the
+## suite run of 257 read 0.89 s where every other run read 1.02-1.03 s. The same
+## jump, run with `--fixed-fps 60`, reads 63-104 ms of wall clock for those 62
+## frames, so the wall reading is not a reading of the game at all. The band and
+## the expected numbers are unchanged; only the clock changed.
 func _measure_jump(glide: bool) -> float:
 	var start_y := explorer.position.y
 	var peak := start_y
 	Input.action_press("jump")
 	explorer.pending_jump = true
 	explorer.jump_hold = true
-	var started := Time.get_ticks_msec()
+	var frames := 0
 	var landed := false
 	for i in 150:
 		await physics_frame
+		frames = i + 1
 		peak = maxf(peak, explorer.position.y)
 		if i == 32 and not glide:
 			Input.action_release("jump")
@@ -129,9 +137,9 @@ func _measure_jump(glide: bool) -> float:
 			break
 	Input.action_release("jump")
 	explorer.jump_hold = false
-	var seconds := (Time.get_ticks_msec() - started) / 1000.0
-	_check(landed, "Jump returns to the floor (%.2f s)" % seconds)
-	_check(seconds >= 0.90 and seconds <= 1.15, "Jump air time is 0.90-1.15 s (%.2f s)" % seconds)
+	var seconds := frames / float(Engine.physics_ticks_per_second)
+	_check(landed, "Jump returns to the floor (%.2f s, %d frames)" % [seconds, frames])
+	_check(seconds >= 0.90 and seconds <= 1.15, "Jump air time is 0.90-1.15 s (%.2f s, %d frames)" % [seconds, frames])
 	return peak - start_y
 
 

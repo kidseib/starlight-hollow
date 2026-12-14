@@ -104,6 +104,12 @@ Three candidate causes, each checked against the columns above.
   1,950 against 1,623, `labels` 497 against 354 — and its process count is the
   same 263–267. The 2,799 ms outlier in the after-set (§6) is its own evidence:
   it read 13.2% load where its four neighbours read 8.5–8.9%.
+  **Corrected by 258:** that column subtracted the process the driver starts,
+  `Godot_v4.7.2-stable_win64_console.exe`, which does no work; the engine is its
+  **child**, so the column included the game's own CPU and cannot prove the
+  desktop was busy. 258 ran both sizes alternating inside one batch, and the
+  step followed the *window* in every round — 1920 median 2,123 ms against
+  1152 median 2,593 ms (`docs/qa/258-followup.md`, Job 2).
 
 So the 670 ms is the machine's background work landing on a single-threaded
 sweep, not the tree, not the cache, and not the window size. **A veil number
@@ -336,6 +342,13 @@ logs).
   could not name the resource they fail to warm.
 - **1152 is still 73 ms over** the ceiling, and the reason that window's wide
   draw is ~340 ms more expensive than 1920's was not found.
+  **Corrected by 258:** the difference is real and repeats interleaved, but it is
+  the *window*, not the resolution and not the tree. `stretch/mode="canvas_items"`
+  on a 1152×648 base makes a 1920×1050 window render **1184×648** and a 1152×648
+  window render **1152×648**, so the slower case draws *fewer* pixels; DWM idles
+  at 0.00 cores and every stage rises ~20% together. Not fixed, and the ceiling
+  was not raised — the cost is in the driver's path for a window smaller than
+  the screen.
 - **One machine, one adapter** (AMD Radeon Graphics), one tree, and the load
   column is a proxy: process count and CPU seconds, not a scheduler trace.
 - **`beat_gate_pass` is false in every run**, before and after, and this piece

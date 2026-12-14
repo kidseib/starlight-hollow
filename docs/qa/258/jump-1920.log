@@ -1,0 +1,14 @@
+JUMP258 env display=Windows window=(1920, 1010) screen=(1920, 1080) scale=1.00 viewport=(1231.0, 648.0) physics_ticks=60 time_scale=1.000 max_fps=0
+JUMP258 floor=false
+JUMP258 clock awaited=600 engine_steps=600 wall_ms=10183.5 wall_per_frame=16.972 sim_ms=10000.0
+JUMP258 jump=1 frames=62 sim_s=1.033 wall_ms=1031 wall_per_frame=16.63 worst_gap_ms=25.7 apex=1.75 landed=true
+JUMP258 jump=2 frames=62 sim_s=1.033 wall_ms=1024 wall_per_frame=16.52 worst_gap_ms=25.9 apex=1.75 landed=true
+JUMP258 jump=3 frames=62 sim_s=1.033 wall_ms=1028 wall_per_frame=16.58 worst_gap_ms=26.5 apex=1.75 landed=true
+JUMP258 jump=4 frames=62 sim_s=1.033 wall_ms=1035 wall_per_frame=16.69 worst_gap_ms=26.7 apex=1.75 landed=true
+JUMP258 jump=5 frames=62 sim_s=1.033 wall_ms=1013 wall_per_frame=16.34 worst_gap_ms=28.4 apex=1.75 landed=true
+JUMP258 jump=6 frames=62 sim_s=1.033 wall_ms=1040 wall_per_frame=16.77 worst_gap_ms=27.3 apex=1.75 landed=true
+JUMP258 jump=7 frames=62 sim_s=1.033 wall_ms=1038 wall_per_frame=16.74 worst_gap_ms=27.5 apex=1.75 landed=true
+JUMP258 jump=8 frames=62 sim_s=1.033 wall_ms=1031 wall_per_frame=16.63 worst_gap_ms=27.8 apex=1.75 landed=true
+JUMP258 jump=9 frames=62 sim_s=1.033 wall_ms=1018 wall_per_frame=16.42 worst_gap_ms=27.5 apex=1.75 landed=true
+JUMP258 jump=10 frames=62 sim_s=1.033 wall_ms=1032 wall_per_frame=16.65 worst_gap_ms=27.2 apex=1.75 landed=true
+JUMP258 done
