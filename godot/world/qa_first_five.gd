@@ -117,6 +117,9 @@ var trace_objs: Array[float] = []
 var trace_vmem: Array[float] = []
 var trace_nodes: Array[float] = []
 var trace_res: Array[float] = []
+## 270: the last frame over 100 ms, held for one frame so its successor's time
+## can be printed beside it.
+var pending_row: Dictionary = {}
 var trace_setup: Array[float] = []
 var trace_caption: Array[int] = []
 var trace_voice: Array[String] = []
@@ -907,7 +910,32 @@ func trace_row(frame_us: int, script_us: int) -> void:
 	trace_voice.append(_voice_id())
 	trace_stage.append(current_stage)
 	trace_marks.append(names)
+	# 270: a frame over 100 ms is printed with the frame before it and the frame
+	# after it, and with the deltas that say whether anything was created on it.
+	# The next frame's time is not known yet, so the row waits one frame.
 	var ms := float(frame_us) / 1000.0
+	if pending_row.size() > 0:
+		pending_row["next_ms"] = ms
+		_print_wide(pending_row)
+		pending_row = {}
+	if ms > 100.0 and sampling:
+		pending_row = {
+			"at": at, "ms": ms, "script": float(script_us) / 1000.0,
+			"draws": int(trace_draws[-1]),
+			"draw_delta": int(trace_draws[-1]) - (int(trace_draws[-2]) if trace_draws.size() > 1 else 0),
+			"prims": int(trace_prims[-1]), "objs": int(trace_objs[-1]),
+			"vmem": trace_vmem[-1],
+			"vmem_delta": trace_vmem[-1] - (trace_vmem[-2] if trace_vmem.size() > 1 else 0.0),
+			"nodes": int(trace_nodes[-1]),
+			"node_delta": int(trace_nodes[-1]) - (int(trace_nodes[-2]) if trace_nodes.size() > 1 else 0),
+			"res": int(trace_res[-1]),
+			"res_delta": int(trace_res[-1]) - (int(trace_res[-2]) if trace_res.size() > 1 else 0),
+			"setup": trace_setup[-1], "caption": int(trace_caption[-1]),
+			"caption_prev": int(trace_caption[-2]) if trace_caption.size() > 1 else 0,
+			"voice": trace_voice[-1], "stage": current_stage,
+			"prev_ms": float(trace_frame_us[-2]) / 1000.0 if trace_frame_us.size() > 1 else 0.0,
+			"marks": names,
+		}
 	if ms > 40.0 and sampling:
 		# The row is already recorded, so this print cannot change its number.
 		# It is rate-limited because console writes on Windows are slow enough
@@ -1053,6 +1081,39 @@ func _capture_spike(elapsed: float) -> void:
 		file.close()
 	print("SPIKE_FRAME: %s" % JSON.stringify(details))
 	_report_fresh_geometry()
+
+
+## 270: one line per frame over 100 ms, with everything that can be read about
+## it: the clock, the frame before and after, the deltas that say whether a
+## resource, a node or video memory was created on it, and the caption stack.
+## Godot 4.7.2 exposes no pipeline-compilation monitor (checked: neither
+## `RENDER_PIPELINE_COMPILATIONS_CANVAS` nor `..._SKETCH` exists in this build),
+## so a shader compile can only be inferred from video memory and setup time.
+func _print_wide(row: Dictionary) -> void:
+	var voice_playing := false
+	var voice_paused := false
+	var card_up := false
+	var caption_time := 0.0
+	var say_ms := 0.0
+	if is_instance_valid(game) and is_instance_valid(game.hud):
+		var hud = game.hud
+		card_up = hud.caption_card != null and hud.caption_card.visible
+		caption_time = hud.caption_time
+		say_ms = hud.last_say_ms
+	if is_instance_valid(game) and is_instance_valid(game.voice):
+		voice_playing = game.voice.playing
+		voice_paused = game.voice.stream_paused
+	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
+		float(row.get("at", -1.0)), float(row.get("ms", 0.0)), float(row.get("prev_ms", 0.0)),
+		float(row.get("next_ms", -1.0)), float(row.get("script", 0.0)),
+		int(row.get("draws", 0)), int(row.get("draw_delta", 0)), int(row.get("prims", 0)), int(row.get("objs", 0)),
+		float(row.get("vmem", 0.0)), float(row.get("vmem_delta", 0.0)),
+		int(row.get("nodes", 0)), int(row.get("node_delta", 0)),
+		int(row.get("res", 0)), int(row.get("res_delta", 0)), float(row.get("setup", 0.0)),
+		int(row.get("caption", 0)), int(row.get("caption_prev", 0)), say_ms,
+		str(row.get("voice", "")) if not str(row.get("voice", "")).is_empty() else "-",
+		str(voice_playing), str(voice_paused), str(card_up), caption_time,
+		str(row.get("stage", "")), str(row.get("marks", "")) if not str(row.get("marks", "")).is_empty() else "-"])
 
 
 ## Name the meshes and materials that were not on screen when this stage began.

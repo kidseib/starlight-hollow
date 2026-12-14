@@ -18,6 +18,8 @@ var aiming := false
 var aim_pulse := 0.0
 var hit_flash := 0.0
 var caption_time := 0.0
+## 270: milliseconds the last `say()` took to set the text and fit the card.
+var last_say_ms := 0.0
 var adventure_title := ""
 var adventure_goal := ""
 ## The opening arc has no objective card. Its goal is the lit lantern in the
@@ -507,6 +509,9 @@ func say(line: String, duration: float) -> void:
 		caption_card.visible = true
 		_fit_caption_card()
 		queue_redraw()
+	# 270: the cost of setting and fitting one line, so a trace frame can say
+	# whether the caption layout ran on it and what it cost.
+	last_say_ms = (Time.get_ticks_usec() - mark_started) / 1000.0
 	QaFirstFive.mark("hud.say", mark_started)
 
 
