@@ -38,6 +38,10 @@ func _scenario() -> void:
 	_timed("first_look")
 	_timed("second_look")
 	_timed("third_look")
+	# 268: watch what the game is doing when the 650 ms frame lands. Every frame
+	# over 60 ms is printed with the caption, card and voice state beside it, so the
+	# cost can be named instead of guessed.
+	await _watch(6.0)
 	# The same look again after a pause: a cached look must be cheap, or the
 	# frame after the first is carrying work of its own.
 	await _seconds(0.4)
@@ -89,10 +93,42 @@ func _scenario() -> void:
 				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
 
 
+func _watch(seconds: float) -> void:
+	var started := Time.get_ticks_msec()
+	var last := started
+	while Time.get_ticks_msec() - started < int(seconds * 1000.0):
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_msec()
+		var spent := now - last
+		last = now
+		if spent < 60:
+			continue
+		var hud: Node = game.hud
+		var card := false
+		var caption_len := 0
+		var caption_time := 0.0
+		if is_instance_valid(hud):
+			card = hud.caption_card.visible if hud.caption_card != null else false
+			caption_len = hud.caption.text.length() if hud.caption != null else 0
+			caption_time = hud.caption_time
+		print("FIRSTLOOK watch t=%.2f ms=%d card=%s caption_len=%d caption_time=%.2f" % [
+			float(now - started) / 1000.0, spent, str(card), caption_len, caption_time])
+
+
 func _timed(label: String) -> void:
 	var started := Time.get_ticks_msec()
 	await RenderingServer.frame_post_draw
-	print("FIRSTLOOK %s ms=%d" % [label, Time.get_ticks_msec() - started])
+	var spent := Time.get_ticks_msec() - started
+	var hud: Node = game.hud
+	var card := false
+	var caption_len := 0
+	var caption_time := 0.0
+	if is_instance_valid(hud):
+		card = hud.caption_card.visible if hud.caption_card != null else false
+		caption_len = hud.caption.text.length() if hud.caption != null else 0
+		caption_time = hud.caption_time
+	print("FIRSTLOOK %s ms=%d card=%s caption_len=%d caption_time=%.2f" % [
+		label, spent, str(card), caption_len, caption_time])
 
 
 func _ray_ground(x: float, z: float) -> float:
