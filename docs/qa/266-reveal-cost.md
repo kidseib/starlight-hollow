@@ -111,7 +111,36 @@ faster than the smaller one). **Treat it as a known limit at 1152x648, not as a
 bug in our code.** It still fails the 2,500 ms ceiling in the shipped runner and
 should be written into the limits list.
 
-## 4. Not proved yet
+## 4. The suite
+
+`qa.ps1 -Out build/qa/266-suite` on this tree, one run, nothing else on the
+machine:
+
+```
+commit=27d6976439bf6cccc7f406a546e1fd537e8d3278
+tree=clean
+entries=71
+pass-lines=3252
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Counted again over the 71 logs: **71 logs, 3,252 `^PASS` lines, 0 `^FAIL`
+lines**. The two new switches are off in play, so this is a suite on the same
+behaviour 265 shipped.
+
+## 5. What this piece did not run, and why
+
+- **No ABBA pairs.** The brief asks for four traced pairs so a fix can be
+  compared; 266 shipped no fix (the bisect is measurement only), so there was no
+  side to pair. The eight bisect runs and the two material runs are the record.
+- **No stills.** The three standard stills and the six group stills were not
+  taken: the bisect used the machine until past the 90-minute mark and the suite
+  then held it. 265's stills stand for the same look, because 266 changed no
+  visible code, and this note says so rather than implying a new capture.
+
+## 6. Not proved yet
 
 - Whether the ~800 ms that no group carries belongs to the view, to the walk's
   own state, or to something outside both. The probe in §2 is the next test.
