@@ -207,4 +207,50 @@ third-person probe.
 
 ## Suite
 
-(filled in below)
+`godot/build/qa/288-suite2`, run on **`43de25a` with a clean tree** (the commit
+carries this piece's code, notes and stills):
+
+```
+commit=43de25a4b4d7b2e2905b5ed9b5d2299983a808a9
+tree=clean
+entries=72
+pass-lines=3277
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**72 entries, 3,277 pass-lines, 0 fail-lines, exit 0, SUITE PASSED.** 72 entries
+and 3,277 lines are exactly 287's counts, so this piece added no test and broke
+none: the moved puff anchors and the retaken stills change no rule a test reads,
+and every entry — `wind_puff` included — still passes.
+
+The first attempt at this suite (`build/qa/288-suite`) was killed at 37 of its 71
+entries when the work machine restarted. It left no summary and no verdict, so it
+is not evidence and is not counted; this run is a full one from a clean tree.
+
+## Not proved
+
+- **Nobody played it.** Every still is a windowed frame with injected input. No
+  child, no pad, no touch looked at the five reframed pictures.
+- **The retakes are not the sealed build's stills.** They are real windowed
+  frames of this tree at `godot-alpha.11.57`, shot by `qa_288_stills.gd` at the
+  1280x720 window; the sealed folder still holds the 11.57 frames and was not
+  written to. `godot/world/qa_170_build.gd` still holds the old stands, so the
+  next build would shoot them again; porting the five stands into it is the next
+  small job.
+- **The Falls tower is still visible in 02 and 03.** It is 6.4 m of cream stone
+  7–14 m from those cameras; a camera-only fix could not remove it, only demote it
+  from subject to scenery, which is what these frames do.
+- **The 07 retake's hour is later than the 11.57 frame.** The leaves and awnings
+  read, but the sky is violet and the lanterns are lit, because the retake ran on
+  the ordinary boot save rather than the 170 run's own light.
+- **No one walked to either new puff use.** Reachability is measured (ground,
+  a chest sphere that hits nothing, 3.8 m stand, 2.2 m inside the 6.0 m cone), not
+  travelled: the probe places her at the stand.
+- **The lift was measured on the Meadow's flat spawn ground.** On a slope, a step
+  or a pad the numbers would differ; nothing else was sampled.
+- **The 4.566 m total against the 3.19 m shelf** is a number and a question, not a
+  finding: no play test says a child would rather puff than use the pad.
+- **The suite ran while the machine was otherwise idle**, but Windows timing is
+  not a hardware guarantee; no frame budget in this piece depends on it.
