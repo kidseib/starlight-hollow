@@ -120,6 +120,16 @@ var trace_res: Array[float] = []
 ## 270: the last frame over 100 ms, held for one frame so its successor's time
 ## can be printed beside it.
 var pending_row: Dictionary = {}
+## 272: a watchdog thread that ticks every 10 ms whatever the main loop does. If
+## it also loses the stall, the whole process stopped; if it keeps ticking, only
+## the main loop was blocked. A thread writing to a file every tick would cost
+## more than it measures, so it appends to memory under a mutex and the file is
+## written once, at the end.
+var watchdog: Thread = null
+var watchdog_ticks: Array[int] = []
+var watchdog_mutex := Mutex.new()
+var watchdog_stop := false
+var watchdog_started_usec := 0
 var trace_setup: Array[float] = []
 var trace_caption: Array[int] = []
 var trace_voice: Array[String] = []
@@ -936,6 +946,8 @@ func trace_row(frame_us: int, script_us: int) -> void:
 			"prev_ms": float(trace_frame_us[-2]) / 1000.0 if trace_frame_us.size() > 1 else 0.0,
 			"marks": names,
 		}
+	if trace_on:
+		_watchdog_start()
 	if ms > 40.0 and sampling:
 		# The row is already recorded, so this print cannot change its number.
 		# It is rate-limited because console writes on Windows are slow enough
@@ -986,6 +998,8 @@ func _write_trace() -> void:
 			trace_voice[i], trace_stage[i], trace_marks[i]])
 	file.close()
 	print("TRACE_WRITTEN rows=%d path=%s" % [trace_frame_us.size(), path])
+	# 272: the whole trace is written, so the watchdog can stop and dump its gaps.
+	_watchdog_stop()
 
 
 func _process(delta: float) -> void:
@@ -1089,6 +1103,65 @@ func _capture_spike(elapsed: float) -> void:
 ## Godot 4.7.2 exposes no pipeline-compilation monitor (checked: neither
 ## `RENDER_PIPELINE_COMPILATIONS_CANVAS` nor `..._SKETCH` exists in this build),
 ## so a shader compile can only be inferred from video memory and setup time.
+func _watchdog_start() -> void:
+	if is_instance_valid(watchdog):
+		return
+	watchdog_started_usec = Time.get_ticks_usec()
+	watchdog = Thread.new()
+	watchdog.start(_watchdog_loop)
+	print("WATCHDOG started tick_ms=10")
+
+
+func _watchdog_loop() -> void:
+	while not watchdog_stop:
+		var t := Time.get_ticks_usec()
+		watchdog_mutex.lock()
+		watchdog_ticks.append(t)
+		watchdog_mutex.unlock()
+		OS.delay_msec(10)
+
+
+## The ticks between two moments, and the largest gap inside them, in ms.
+func _watchdog_span(from_usec: int, to_usec: int) -> Dictionary:
+	var gap_ms := 0.0
+	var gap_at := 0.0
+	var count := 0
+	var prev := 0
+	watchdog_mutex.lock()
+	for t: int in watchdog_ticks:
+		if t < from_usec or t > to_usec:
+			if t > to_usec:
+				break
+			continue
+		count += 1
+		if prev > 0:
+			var d := float(t - prev) / 1000.0
+			if d > gap_ms:
+				gap_ms = d
+				gap_at = float(t - watchdog_started_usec) / 1000000.0
+		prev = t
+	watchdog_mutex.unlock()
+	return {"ticks": count, "gap_ms": gap_ms, "gap_at": gap_at}
+
+
+func _watchdog_stop() -> void:
+	if not is_instance_valid(watchdog):
+		return
+	watchdog_stop = true
+	watchdog.wait_to_finish()
+	watchdog = null
+	var prev := 0
+	watchdog_mutex.lock()
+	for t: int in watchdog_ticks:
+		if prev > 0:
+			var d := float(t - prev) / 1000.0
+			if d > 200.0:
+				print("WATCHDOG gap_ms=%.1f at=%.3f" % [d, float(t - watchdog_started_usec) / 1000000.0])
+		prev = t
+	watchdog_mutex.unlock()
+	print("WATCHDOG stopped ticks=%d" % watchdog_ticks.size())
+
+
 func _print_wide(row: Dictionary) -> void:
 	var voice_playing := false
 	var voice_paused := false
@@ -1103,9 +1176,17 @@ func _print_wide(row: Dictionary) -> void:
 	if is_instance_valid(game) and is_instance_valid(game.voice):
 		voice_playing = game.voice.playing
 		voice_paused = game.voice.stream_paused
-	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
+	# 272: was the whole process stopped, or only the main loop? The watchdog ticks
+	# from its own thread, so its gaps answer that for the two seconds around this
+	# frame.
+	var span_from := watchdog_started_usec + int((float(row.get("at", 0.0)) - 1.0) * 1000000.0)
+	var span_to := watchdog_started_usec + int((float(row.get("at", 0.0)) + 1.5) * 1000000.0)
+	var span := _watchdog_span(span_from, span_to) if watchdog_started_usec > 0 else {"ticks": 0, "gap_ms": 0.0, "gap_at": 0.0}
+	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
 		float(row.get("at", -1.0)), float(row.get("ms", 0.0)), float(row.get("prev_ms", 0.0)),
-		float(row.get("next_ms", -1.0)), float(row.get("script", 0.0)),
+		float(row.get("next_ms", -1.0)), int(span.get("ticks", 0)), float(span.get("gap_ms", 0.0)),
+		float(span.get("gap_at", 0.0)), Engine.get_frames_drawn(),
+		float(row.get("script", 0.0)),
 		int(row.get("draws", 0)), int(row.get("draw_delta", 0)), int(row.get("prims", 0)), int(row.get("objs", 0)),
 		float(row.get("vmem", 0.0)), float(row.get("vmem_delta", 0.0)),
 		int(row.get("nodes", 0)), int(row.get("node_delta", 0)),
