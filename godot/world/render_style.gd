@@ -52,6 +52,15 @@ const FP_LAMP_CREAM_MIX := 0.45
 const FP_LAMP_ENERGY := 0.86
 const FP_FOG_WARM_MIX := 0.34
 
+## 306, the fog ceiling one check measures against, one exact pin per grade.
+## `0.0010` was written for the shipped GL grade. The second backend multiplies
+## island fog by FP_FOG_SCALE on purpose, to hold the light shaft and hill fog,
+## so its own ceiling is that graded density (FOG_DENSITY_ISLAND 0.0008 x
+## FP_FOG_SCALE 1.9 = 0.00152) plus a small margin. The owner accepted the
+## thicker air on this backend in 306; the GL ceiling did not move.
+const FOG_CEILING := 0.0010
+const FP_FOG_CEILING := 0.0016
+
 static var _shadow_shader: Shader
 static var _shadow_material: ShaderMaterial
 static var _forward_plus := -1
@@ -145,6 +154,13 @@ static func fog_density_for(density: float) -> float:
 
 static func exposure_for() -> float:
         return FP_EXPOSURE if is_forward_plus() else EXPOSURE
+
+
+## 306: the fog ceiling for the backend that is running, read the same way as
+## exposure_for(). The check asks this instead of a bare literal, so it pins one
+## exact value per grade rather than one grade's value for every backend.
+static func fog_ceiling_for() -> float:
+        return FP_FOG_CEILING if is_forward_plus() else FOG_CEILING
 
 
 static func fog_colour_for(colour: Color) -> Color:

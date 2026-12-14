@@ -44,8 +44,9 @@ start={"deadzone":0.25,"events":[Object(InputEventKey,"physical_keycode":4194309
 pointing/emulate_mouse_from_touch=true
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="forward_plus"
+rendering_device/driver.windows="d3d12"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=1
 anti_aliasing/quality/use_debanding=true
