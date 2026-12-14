@@ -1525,7 +1525,19 @@ func _build_celebration() -> void:
 	celebration.visible = false
 	celebration.emitting = false
 
+## 274: the only GDScript physics step in the world. Its cost is printed when a
+## run asks for it, so a 240-286 ms physics phase can be attributed to this node
+## or ruled out of it. Off in play: the flag is read once, at construction.
+var qa_phys_watch := OS.get_environment("STARLIGHT_QA_PHYS_WATCH") == "1"
+## The switch prints itself once, so a run can prove it arrived instead of
+## assuming it: no `PHYS274 watch=on` in the log means the run is void.
+var qa_phys_announced := false
+
+
 func _physics_process(delta: float) -> void:
+	var qa_phys_t0 := 0
+	if qa_phys_watch:
+		qa_phys_t0 = Time.get_ticks_usec()
 	if not explorer.active:
 		return
 	if explorer.position.y < -18 or Vector2(explorer.position.x, explorer.position.z).length() > float(island.definition.radius) * 0.982:
@@ -1578,6 +1590,24 @@ func _physics_process(delta: float) -> void:
 				star_finale.approach(explorer.global_position, explorer.reduced_motion)
 			elif explorer.position.distance_to(Vector3(0, 0, 4)) < 8.0:
 				_wake_star_tree()
+
+
+	_qa_phys_report(qa_phys_t0)
+
+
+func _qa_phys_report(qa_phys_t0: int) -> void:
+	if not qa_phys_watch or qa_phys_t0 == 0:
+		return
+	if not qa_phys_announced:
+		qa_phys_announced = true
+		print("PHYS274 watch=on")
+	var ms := float(Time.get_ticks_usec() - qa_phys_t0) / 1000.0
+	if ms > 5.0:
+		print("PHYS274 node=meadow ms=%.1f objects=%d pairs=%d zone=%s" % [
+			ms,
+			int(Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS)),
+			int(Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS)),
+			island.id if is_instance_valid(island) else "-"])
 
 
 func _process(delta: float) -> void:

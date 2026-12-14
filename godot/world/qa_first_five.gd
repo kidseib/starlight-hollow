@@ -952,6 +952,8 @@ func trace_row(frame_us: int, script_us: int) -> void:
 			"marks": names,
 			"idle_in": idle_inner_ms, "idle_gap": idle_entry_gap_ms,
 			"nav": Performance.get_monitor(Performance.TIME_NAVIGATION_PROCESS) * 1000.0,
+			"physobj": Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS),
+			"pairs": Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),
 		}
 	if trace_on:
 		_watchdog_start()
@@ -1203,10 +1205,10 @@ func _print_wide(row: Dictionary) -> void:
 	var span_from := watchdog_started_usec + int((float(row.get("at", 0.0)) - 1.0) * 1000000.0)
 	var span_to := watchdog_started_usec + int((float(row.get("at", 0.0)) + 1.5) * 1000000.0)
 	var span := _watchdog_span(span_from, span_to) if watchdog_started_usec > 0 else {"ticks": 0, "gap_ms": 0.0, "gap_at": 0.0}
-	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
+	print("WIDE at=%.2f ms=%.1f prev_ms=%.1f next_ms=%.1f idle_in_ms=%.2f idle_gap_ms=%.1f mon_phys=%.2f mon_proc=%.2f mon_nav=%.2f physobj=%d pairs=%d wd_ticks=%d wd_gap_ms=%.1f wd_gap_at=%.3f frames_drawn=%d script=%.1f draws=%d draw_delta=%d prims=%d objs=%d vmem=%.1fMB vmem_delta=%.2f nodes=%d node_delta=%d res=%d res_delta=%d setup=%.2f caption=%d caption_prev=%d say_ms=%.2f voice=%s voice_playing=%s voice_paused=%s card=%s caption_time=%.2f stage=%s marks=%s" % [
 		float(row.get("at", -1.0)), float(row.get("ms", 0.0)), float(row.get("prev_ms", 0.0)),
 		float(row.get("next_ms", -1.0)), float(row.get("idle_in", 0.0)), float(row.get("idle_gap", 0.0)),
-		phys, proc, float(row.get("nav", 0.0)),
+		phys, proc, float(row.get("nav", 0.0)), int(row.get("physobj", 0)), int(row.get("pairs", 0)),
 		int(span.get("ticks", 0)), float(span.get("gap_ms", 0.0)),
 		float(span.get("gap_at", 0.0)), Engine.get_frames_drawn(),
 		float(row.get("script", 0.0)),
