@@ -7,6 +7,14 @@ config/version="godot-alpha.11.58"
 config/icon="res://assets/starlight-icon.png"
 run/main_scene="res://world/meadow.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
+; Piece 294: the window's first picture. The engine draws this before any scene
+; script runs, so the child never sees a bare dark rectangle while the world
+; builds; `ui/start_picture.gd` draws the same image on the handover veil, so
+; the handover from splash to game is the same picture, not a cut.
+boot_splash/bg_color=Color(0.086, 0.102, 0.180, 1)
+boot_splash/image="res://assets/start_picture.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
 
 [display]
 window/size/viewport_width=1152

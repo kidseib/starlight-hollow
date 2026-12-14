@@ -461,6 +461,13 @@ func _ready() -> void:
 		var entry219 = preload("res://world/qa_219_entry.gd").new()
 		entry219.name = "QaEntry219"
 		add_child(entry219)
+	if "--qa-start294" in launched_args:
+		# 294: launch-to-first-frame, launch-to-control and per-frame luminance on
+		# a windowed run. Print-only; never in play.
+		var start294 = preload("res://world/qa_294_start.gd").new()
+		start294.name = "QaStart294"
+		start294.game = self
+		add_child(start294)
 	if "--qa-build-170" in launched_args:
 		# The exported-build proof for 11.42 (170): both shelf pads at their
 		# merged spots, a no-input landing on the shelf from each, the wind, the
@@ -633,6 +640,23 @@ func _warm_hidden_views() -> void:
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.z_index = 1000
 	hud.add_child(veil)
+	# 294: the veil is the start picture, not a flat rectangle. The picture is
+	# `assets/start_picture.png`, one imported image (the meadow at dusk with the
+	# game's name on it) that is also the engine's own boot splash, so what the
+	# window shows at launch is what it shows here — no jump, no bare colour. It
+	# costs two draws a frame and nothing else: no build, no font, no layout. The
+	# veil itself stays underneath, so a frame the picture cannot cover is still
+	# the colour this stage always used.
+	# `STARLIGHT_QA_NO_START_PICTURE=1` keeps the old flat veil, so the picture's
+	# cost and its frames can be measured against the same build without it.
+	if OS.get_environment("STARLIGHT_QA_NO_START_PICTURE") == "1":
+		print("START294 off stage=handover")
+	else:
+		var picture: Control = START_PICTURE.new()
+		picture.name = "StartPicture"
+		veil.add_child(picture)
+		picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		print("START294 on stage=handover")
 	# Measured 11.22b: warming into a second, 160x90 SubViewport that shares the
 	# world is *slower* than the main viewport (14.6 s -> 22.4 s) because the
 	# extra pass re-renders the whole scene each frame and particle pipeline
@@ -2464,6 +2488,8 @@ func _request_travel(id: String) -> void:
 ## a body that does not pay it.
 const TRAVEL_VEIL_COLOR := Color("#111321")
 const ENTRY_BEAT := preload("res://world/entry_beat.gd")
+## Piece 294: the picture the handover veil shows instead of a flat rectangle.
+const START_PICTURE := preload("res://ui/start_picture.gd")
 
 ## Piece 226: the question changed from "is the stop shorter" to "does the stop
 ## look like a freeze". Nothing can be painted while the main thread is inside
