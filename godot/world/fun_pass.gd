@@ -722,7 +722,11 @@ func _build_bonk_buddy() -> void:
 
 ## One line per counted interaction, so a route measure can diff a 13-touch run
 ## against a 14-touch one and name the extra touch. Print only; no rule here.
+## 343: the line is opt-in. Writing it to the QA stdout capture measured 1.2-3 ms
+## on the take frame; with the switch on the diagnostic is unchanged.
 func _note_touch(kind: String, node: Node3D) -> void:
+	if OS.get_environment("STARLIGHT_QA_LOG_TOUCH") != "1":
+		return
 	var at := Vector3.ZERO
 	if is_instance_valid(node):
 		at = node.global_position

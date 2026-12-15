@@ -58,6 +58,7 @@ var hint_time := 0.0
 ## Preview text drawn for one covered warmup frame so every glyph the task
 ## card, goal, prompt and solve badge need is rasterized at the real sizes.
 var glyph_warm_text := ""
+var glyph_warm_pickup := false
 var options_button: Button
 var grownups_button: Button
 var options: PanelContainer
@@ -561,6 +562,14 @@ func _draw() -> void:
 		var warm_font := get_theme_default_font()
 		for warm_size in [16, 17, 19, 20, 26]:
 			draw_string(warm_font, Vector2(24, 140 + warm_size), glyph_warm_text, HORIZONTAL_ALIGNMENT_LEFT, -1, warm_size, Color.WHITE)
+	if glyph_warm_pickup:
+		# 343: every glyph and font size the star flight, tally chip bump and
+		# "N in a row!" pill draw: pill 18, chip 22-34, star 28-40.
+		var pickup_font := get_theme_default_font()
+		var pickup_text := "✦ 0123456789 in a row!"
+		draw_string(pickup_font, Vector2(24, 158), pickup_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
+		for pickup_size in range(22, 41):
+			draw_string(pickup_font, Vector2(24, 170 + pickup_size), pickup_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pickup_size, Color.WHITE)
 	if not is_instance_valid(explorer) or not explorer.active:
 		return
 	if is_instance_valid(start_card) and start_card.visible:
@@ -720,6 +729,16 @@ func _label(value: String, font_size: int, color: Color) -> Label:
 
 func warm_glyphs(text: String) -> void:
 	glyph_warm_text = text
+	queue_redraw()
+
+
+func warm_pickup_glyphs() -> void:
+	glyph_warm_pickup = true
+	queue_redraw()
+
+
+func clear_warm_pickup_glyphs() -> void:
+	glyph_warm_pickup = false
 	queue_redraw()
 
 

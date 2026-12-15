@@ -955,8 +955,14 @@ func _warm_hidden_views() -> void:
 	var prompt_was: String = hud.prompt_text
 	hud.set_prompt("Look up • zap the golden bud")
 	hud.say("One sunbeam! Mossy Puff sneezed it out. Two more to find!", 2.0)
+	# 343: the pickup star, tally and "N in a row!" text changes font size each
+	# frame. A new size rasterised in the HUD draw cost 1.5-3.3 ms on that frame;
+	# draw the whole pickup glyph set once here, under the veil, in the frame
+	# this warm already renders.
+	hud.warm_pickup_glyphs()
 	hud.queue_redraw()
 	await get_tree().process_frame
+	hud.clear_warm_pickup_glyphs()
 	hud.set_prompt(prompt_was)
 	# The task card, goal and prompt are drawn with draw_string at sizes 16, 17,
 	# 19 and 20, not with the 22/26 caption labels. A new glyph there (the `•`
@@ -3755,7 +3761,10 @@ func _drop_stale_opening_lines() -> void:
 func _on_fun_prize(at: Vector3, big: bool, streak: int, total: int) -> void:
 	if is_instance_valid(hud):
 		hud.prize_flight(at, big, streak, total)
-	print("FEEL331 TAKE at=(%.2f,%.2f,%.2f) big=%s streak=%d total=%d" % [at.x, at.y, at.z, str(big), streak, total])
+	# 343: opt-in with the TOUCH lines; the print itself cost 1.2-2.9 ms on the
+	# take frame in the QA stdout capture.
+	if OS.get_environment("STARLIGHT_QA_LOG_TOUCH") == "1":
+		print("FEEL331 TAKE at=(%.2f,%.2f,%.2f) big=%s streak=%d total=%d" % [at.x, at.y, at.z, str(big), streak, total])
 
 
 func _on_relit_beat(zone: String, lantern_at: Vector3, opened: Array, hold: bool) -> void:
