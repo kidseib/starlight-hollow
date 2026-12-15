@@ -279,7 +279,7 @@ func _build_pickups() -> void:
 				if away.length() < 0.1:
 					away = Vector3.RIGHT
 				if Vector2(point.x - at.x, point.z - at.z).length() < 2.6:
-					point += away.normalized() * 5.0
+					point += away.normalized() * (3.4 if zone_id == "meadow" else 5.0)
 					break
 		# The pond bridge sits on this leg of path 4. One pickup sat at eye
 		# height in front of the deck and hid it, so that one crouches: same
