@@ -18,9 +18,11 @@ extends Node3D
 ##   `TOUCH` 2.6 m — how far out the held hand counts. A child stops where she
 ##       stops; 0.4 m of slack costs nothing and is the difference between a
 ##       find that answers and a find that ignores her.
-##   `NOTICE` 3.2 m — a press this close makes the find lean and brighten even
+##   `NOTICE` 2.9 m — a press this close makes the find lean and brighten even
 ##       when it does not charge, so a press that lands just short is seen to
-##       land, in the game's own quiet way and with no words.
+##       land, in the game's own quiet way and with no words. 318 pulled this in
+##       from 316's 3.2 m: 1.0 m outside the prompt was leaning the find before
+##       the child had really looked at it.
 ##
 ## The answer is the chime and the light, and nothing else. The brief allows
 ## silence when it reads better, and it reads better here: a spoken line needs a
@@ -37,7 +39,7 @@ const REACH := 2.2
 ## that lands short still answers. Neither number moves the cover, the glow or
 ## the prompt radius, so a find is exactly as hard to notice as it was.
 const TOUCH := 2.6
-const NOTICE := 3.2
+const NOTICE := 2.9
 ## Shorter than the bundle's 0.9 s: this is a small thing, further from the
 ## path, and the hold only has to be longer than a tap.
 const HOLD_TIME := 0.8

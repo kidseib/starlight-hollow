@@ -1294,8 +1294,12 @@ func _build_village_stalls() -> void:
 ## square read as three stalls standing in grass — awnings, cloth and goods, but
 ## nothing that joined them into one place at the height a child looks. One line
 ## of small cloth flags across the way in does that, in the cloth colours the
-## stalls already wear, and it costs two posts and twelve flags. It hangs 2.9 m
-## up, so no child walks into it and no collider is needed.
+## stalls already wear, and it costs two posts and twelve flags. The posts are
+## 2.95 m tall, the cord runs at 2.90 m at each post and sags to 2.60 m at the
+## middle, and the lowest flag edge is about 2.28 m up, so no child walks into it
+## and no collider is needed. 318: the flags face the path — 316 turned each one
+## a quarter turn, which put its 0.24 m width along the cord's normal and left
+## the child looking at its 0.02 m edge.
 func _market_bunting() -> void:
 	var wood := Scenery.material(Color("#8a6a45"))
 	var posts := [Vector2(4.20, 1.30), Vector2(8.90, 1.30)]
@@ -1311,12 +1315,26 @@ func _market_bunting() -> void:
 	]
 	var from: Vector2 = posts[0]
 	var to: Vector2 = posts[1]
-	var span := Vector2(to.x - from.x, to.y - from.y).length()
-	# The cord: one thin box along the chord, so the flags hang from a line.
-	var chord := height_at((from.x + to.x) * 0.5, (from.y + to.y) * 0.5) + 2.90
-	var line := Scenery.box(self, Vector3(span, 0.025, 0.025), Vector3((from.x + to.x) * 0.5, chord, (from.y + to.y) * 0.5), wood)
-	line.rotation.y = atan2(-(to.y - from.y), to.x - from.x)
-	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The cord: four short boxes following the sag, so the cloth hangs from a line
+	# and not from air. 316 ran one straight box at 2.90 m while the flag tops
+	# sagged 0.30 m below it at the middle.
+	for s in 5:
+		var t0 := float(s) / 5.0
+		var t1 := float(s + 1) / 5.0
+		var x0 := lerpf(from.x, to.x, t0)
+		var x1 := lerpf(from.x, to.x, t1)
+		var z0 := lerpf(from.y, to.y, t0)
+		var z1 := lerpf(from.y, to.y, t1)
+		var y0 := height_at(x0, z0) + 2.90 - sin(PI * t0) * 0.30
+		var y1 := height_at(x1, z1) + 2.90 - sin(PI * t1) * 0.30
+		var run := Vector2(x1 - x0, z1 - z0).length()
+		var drop := y1 - y0
+		var seg := Scenery.box(self, Vector3(sqrt(run * run + drop * drop), 0.025, 0.025),
+			Vector3((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5), wood)
+		seg.name = "MarketCord%d" % s
+		seg.rotation.y = atan2(-(z1 - z0), x1 - x0)
+		seg.rotation.z = atan2(drop, run)
+		seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i in 12:
 		var t := float(i + 1) / 13.0
 		var x := lerpf(from.x, to.x, t)
@@ -1324,7 +1342,9 @@ func _market_bunting() -> void:
 		var sag := sin(PI * t) * 0.30
 		var top := height_at(x, z) + 2.90 - sag
 		var flag := Scenery.box(self, Vector3(0.24, 0.30, 0.02), Vector3(x, top - 0.17, z), cloths[i % 3])
-		flag.rotation.y = PI * 0.5
+		# 318: no turn. The cord runs along x, so an unrotated 0.24 x 0.30 box
+		# shows its face to the path (along z) and hangs its width along the cord.
+		flag.name = "MarketFlag%d" % i
 		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 

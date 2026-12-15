@@ -19,10 +19,16 @@ extends Node3D
 ##     was inside a 31 deg cone.
 ## 316 fixes both. A target answers from its own `aim_point()` — the part that
 ## moves, bird or log or pinwheel head — and it carries its own size as a ball,
-## so the cone opens by `asin(radius / distance)` and never past `WIDEST`. At
-## 3.07 m and 27 deg off the Words bird that is 0.72 rad (41 deg) of room for an
-## angle of 0.58 rad (33 deg), so the same puff now moves it. Reach does not
-## move: 6 m before and after.
+## so the cone opens by `asin(radius / distance)`. Reach does not move: 6 m
+## before and after.
+##
+## 318 — the aim help was too generous. 316 capped the opening at one flat
+## 0.95 rad, so at 3.8 m the Falls log answered a look 44.4 deg away: a careless
+## look and a careful look got the same answer, which teaches "face roughly at
+## it" instead of "aim". The cap now falls with distance — `AIM_WIDE` at
+## `AIM_NEAR`, less `AIM_FALL` for every metre past it, and never below the
+## cone's own `HALF_ANGLE`. So help is generous up close and strict far away:
+## about 47-50 deg at 2 m, 32-34 deg at 4 m, and the plain 31.5 deg cone at 6 m.
 ##
 ## Every prop that a puff can move adds itself to the `wind_props` group and
 ## answers one of two calls:
@@ -35,11 +41,15 @@ const REACH := 6.0
 const HALF_ANGLE := 0.55
 const NEAR_RADIUS := 1.6
 const CURL_LIFE := 0.42
-## The widest a target's own size may open the aim, in radians (about 54 deg).
-## A puff of air has width, so a thing whose edge is inside the cone is hit; the
-## cap keeps the puff pointing where the child points, and nothing behind her or
-## past her shoulder is ever reached.
-const WIDEST := 0.95
+## 318: the aim help's ceiling, and how fast it falls with distance, in radians
+## and metres. At `AIM_NEAR` and closer a target's own size may open the cone to
+## `AIM_WIDE` (50.4 deg); past it the ceiling drops by `AIM_FALL` per metre and
+## never goes below `HALF_ANGLE`, so far away the puff is exactly as strict as
+## 287 was. 316's one flat 0.95 rad cap is gone: it answered a look 44.4 deg off
+## the Falls log at 3.8 m, which is the same answer a careful look got.
+const AIM_NEAR := 1.5
+const AIM_WIDE := 0.88
+const AIM_FALL := 0.15
 
 ## Counters a probe reads instead of a picture.
 var puffs := 0
@@ -146,13 +156,20 @@ func blast(origin: Vector3, direction: Vector3) -> int:
 	return found
 
 
+## The ceiling on the aim help at `distance`: `AIM_WIDE` up close, falling by
+## `AIM_FALL` per metre past `AIM_NEAR`, and never below the cone's own half
+## angle. 318.
+static func aim_ceiling(distance: float, half := HALF_ANGLE) -> float:
+	return maxf(half, AIM_WIDE - AIM_FALL * maxf(0.0, distance - AIM_NEAR))
+
+
 ## How far off the aim a target of `radius` may stand at `distance` and still be
 ## in the puff: the cone's own half angle, opened by the target's angular size,
-## and never past `WIDEST`.
+## and never past the ceiling that falls with distance.
 static func aim_allowance(distance: float, radius: float, half := HALF_ANGLE) -> float:
 	if radius <= 0.0 or distance <= 0.001:
 		return half
-	return minf(WIDEST, half + asin(clampf(radius / distance, 0.0, 0.95)))
+	return minf(aim_ceiling(distance, half), half + asin(clampf(radius / distance, 0.0, 0.95)))
 
 
 ## The cone rule, shared by the game and the suite. A radius of 0 is 287's own

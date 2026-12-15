@@ -3081,13 +3081,15 @@ func _add_portal(spec: Dictionary) -> void:
 			var stem := Scenery.box(thicket, Vector3(0.21, 2.82, 0.25), Vector3((i - 3) * 0.49, 1.58, 0.24), moss)
 			stem.rotation.z = cos(i * 1.6) * 0.29
 	var title := Label3D.new()
-	title.text = spec.title
 	title.font_size = 52
-	title.pixel_size = 0.013
-	# 316: the arch name is the first words a child reads, and it stood over pale
-	# sky as cream on cream — the faintest thing in every look pass since 302. It
-	# is not made bigger; the ink is dark and the outline cream, so the letters
-	# read against the sky and the cream rim keeps them off a dark tree.
+	# 318: the name has to be read by a seven-year-old from the stand 288 shot it
+	# from, 30.8 m away. 316 fixed the ink and left the glyphs 12-14 px tall, so
+	# the world size doubles here: `pixel_size` 0.013 -> 0.026 makes the glyphs
+	# 24-28 px at that stand. The name is set on two lines so the label keeps the
+	# width it had — one line at twice the size would be a 15 m banner over a 4 m
+	# arch. The ink stays dark on the cream rim.
+	title.text = spec.title.replace(" ", "\n")
+	title.pixel_size = 0.026
 	title.outline_size = 15
 	title.outline_modulate = Color("#fdf3dc")
 	title.modulate = Color("#3b2f26") if not locked else Color("#4a4560")
