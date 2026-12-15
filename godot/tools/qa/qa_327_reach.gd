@@ -114,6 +114,7 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 	var walk_above := base.y - terrain
 	var on_walkable: bool = absf(walk_above - above) <= 0.25
 	var walk_in := bool(item.walk_in)
+	var crouch_only := bool(item.get("crouch_only", false))
 	var big := bool(item.big)
 	var kind := "walk_in" if walk_in else "elevated"
 	var row := {
@@ -158,6 +159,16 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 		var peak := 0.0
 		var hidden_frame := -1
 		var pop_interrupted := false
+		# 340: a crouch pickup is reached the same way: the child ducks
+		# (holds the crouch key) and walks under the low cover. Standing still
+		# refuses it; this only drives the probe's stand-in for the crouch input.
+		if crouch_only:
+			_key(KEY_SHIFT, true)
+			await _frames(4)
+			if not explorer.crouching:
+				last_note = "crouch input did not engage for the crouch pickup"
+				_key(KEY_SHIFT, false)
+				continue
 		_key(KEY_W, true)
 		while frames < MAX_PICKUP_FRAMES:
 			if not Input.is_action_pressed("forward"):
@@ -173,6 +184,8 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 			if bool(game.travel_queued) or game.island.id != zone:
 				_key(KEY_W, false)
 				Input.action_release("forward")
+				if crouch_only:
+					_key(KEY_SHIFT, false)
 				if walk_in and bool(item.taken):
 					pop_interrupted = true
 					break
@@ -206,6 +219,8 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 			prev_y = node.global_position.y
 		_key(KEY_W, false)
 		Input.action_release("forward")
+		if crouch_only:
+			_key(KEY_SHIFT, false)
 		var stand_after: Vector3 = explorer.global_position
 		if walk_in and bool(item.taken):
 			row.walk_frames = taken_frame if taken_frame > 0 else frames
