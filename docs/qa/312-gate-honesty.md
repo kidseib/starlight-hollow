@@ -80,8 +80,9 @@ three sources that are read at boot and at export and no others.
 
 ## 2. The build order, written where the next cut will read it
 
-`docs/BUILD-CHECKLIST.md` — new, short, and linked from `MISSION_STATE.md` (the
-file `AGENTS.md` tells every agent to read first) and from `HANDOFF.md`.
+`docs/BUILD-CHECKLIST.md` — new and short. It is named in the 312 checkpoint of
+`MISSION_STATE.md` (the file `AGENTS.md` tells every agent to read first) and at
+the top of `HANDOFF.md`, so a cutting chat meets it before it cuts.
 
 It states the order **bump first, commit it, gate that same commit, export from
 that same commit**, and it names the 309 mistake in its second section, with the
