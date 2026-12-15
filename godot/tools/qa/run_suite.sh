@@ -38,6 +38,7 @@ TESTS=(
   "glide||tools/qa/qa_237_glide.gd"
   "wind_puff||tests/wind_puff_smoke.gd"
   "finds|window|tools/qa/qa_238_secrets.gd"
+  "reachability||tools/qa/qa_327_reach.gd"
   "third_person||tools/qa/qa_third_person.gd"
   "collision_audit||tests/collision_audit.gd"
   "warmup_targets||tests/warmup_targets_smoke.gd"
