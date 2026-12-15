@@ -1,7 +1,7 @@
 """Build the Meadow pond bridge, replacing the flat plank placeholder.
 
 Run with:
-  /c/Users/error/tools/blender/blender-4.5.3-windows-x64/blender.exe --background --python \
+  ./.toolchain/blender-4.5.3-windows-x64/blender.exe --background --python \
       tools/blender/build_pond_bridge.py
 
 Original project work, authored here from primitives plus a real arch ring: a
@@ -84,7 +84,9 @@ def box(name, size, at, mat, rot=(0, 0, 0), bev=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=place(at), rotation=rot)
     obj = bpy.context.object
     obj.name = name
-    obj.scale = (size[0], size[1], size[2])
+    # 337: size follows the authored (x, height, depth) convention, like place().
+    # Blender local axes are (x, depth, height), so swap height and depth here.
+    obj.scale = (size[0], size[2], size[1])
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bev > 0.0:
         bevel(obj, bev)
@@ -150,6 +152,9 @@ def join_all(name):
     bpy.ops.object.join()
     joined = bpy.context.object
     joined.name = name
+    # Keep the exported node at identity: the builder's authored origin is the
+    # bridge centre on the deck, not whichever piece happened to be active.
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     return joined
 
 
@@ -213,8 +218,7 @@ def bridge():
         box("Voussoir%d" % i, (0.46, 0.52, 2.0 * HALF_WIDTH + 0.22),
             (x, y, 0), stone, rot=(0, math.pi * 0.5 - angle, 0), bev=0.03)
     box("Keystone", (0.52, 0.66, 2.0 * HALF_WIDTH + 0.30), (0, -0.10, 0), stone_dark, bev=0.04)
-    box("KeystoneMedallion", (0.30, 0.30, 0.06), (0, -0.10, HALF_WIDTH + 0.16), copper,
-        rot=(math.pi * 0.5, 0, 0))
+    box("KeystoneMedallion", (0.30, 0.30, 0.06), (0, -0.10, HALF_WIDTH + 0.16), copper)
     for i in range(5):
         a = math.pi * (0.5 + i / 4.0)
         sphere("MedallionStar%d" % i, 0.035,

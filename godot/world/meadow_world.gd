@@ -1451,136 +1451,8 @@ func arch_point() -> Vector3:
 	return PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4 + 3.0)
 
 
-func _bridge_deck_y(reach: float) -> float:
-	return PondBridgeFrame.DECK_TOP + 0.16 * cos(clampf(reach / 4.2, -1.0, 1.0) * PI * 0.5)
-
-
-## 334: the pond bridge's visible body. The authored GLB exported its deck, arch
-## and parapets with height and width swapped (deck 0.24 m wide and 3.4 m tall),
-## so the span showed water between the parapets. This builds the same bridge
-## from the project's own stone, cream and wood in the frame of the unchanged
-## collider: humped deck, kerbs, parapets and caps, inner handrail, three stone
-## piers, and both ramps matching the ramp collider planes. Static only; the
-## collider is never touched.
-func _bridge_body_read(body: Node3D, along: Vector3, across: Vector3, stone: Material, cream: Material, wood: Material) -> void:
-	var c := PondBridgeFrame.CENTRE
-	var frame := Basis(across, Vector3.UP, along)
-	# Humped stone deck, fifteen wedges like the authored model.
-	for i in 15:
-		var r0 := -4.2 + 8.4 * float(i) / 15.0
-		var r1 := -4.2 + 8.4 * float(i + 1) / 15.0
-		var a := c + along * r0
-		var b := c + along * r1
-		a.y = _bridge_deck_y(r0) - 0.09
-		b.y = _bridge_deck_y(r1) - 0.09
-		var span := b - a
-		var mid := (a + b) * 0.5
-		var slab := Scenery.box(body, Vector3(3.40, 0.18, span.length() + 0.05), mid, stone)
-		slab.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
-		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		slab.add_to_group("bridge_arch")
-		for side: float in [-1.0, 1.0]:
-			var kp: Vector3 = mid + across * (side * 1.60)
-			kp.y = _bridge_deck_y((r0 + r1) * 0.5) + 0.035
-			var kerb := Scenery.box(body, Vector3(0.20, 0.09, span.length() + 0.06), kp, wood)
-			kerb.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), kp)
-			kerb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			kerb.add_to_group("bridge_arch")
-	# Low stone parapets with pale capstones on both sides.
-	for side: float in [-1.0, 1.0]:
-		for i in 6:
-			var r0 := -3.6 + 7.2 * float(i) / 6.0
-			var r1 := -3.6 + 7.2 * float(i + 1) / 6.0
-			var a := c + along * r0
-			var b := c + along * r1
-			var span := b - a
-			var y := _bridge_deck_y((r0 + r1) * 0.5)
-			var mid := (a + b) * 0.5 + across * (side * 1.64)
-			mid.y = y + 0.24
-			var wall := Scenery.box(body, Vector3(0.26, 0.46, span.length() + 0.02), mid, stone)
-			wall.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
-			wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			wall.add_to_group("bridge_arch")
-			var cap_mid := mid + Vector3.UP * 0.28
-			var cap := Scenery.box(body, Vector3(0.36, 0.08, span.length() + 0.04), cap_mid, cream)
-			cap.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), cap_mid)
-			cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			cap.add_to_group("bridge_arch")
-		var end_r := 3.82 * side
-		var end_mid := c + along * end_r + across * (side * 1.64)
-		end_mid.y = _bridge_deck_y(end_r) + 0.30
-		var end_block := Scenery.box(body, Vector3(0.42, 0.68, 0.42), end_mid, stone)
-		end_block.transform = Transform3D(frame, end_mid)
-		end_block.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		end_block.add_to_group("bridge_arch")
-	# Inner timber handrail: three posts and three rails a side.
-	for side: float in [-1.0, 1.0]:
-		for r: float in [-3.2, 0.0, 3.2]:
-			var y := _bridge_deck_y(r)
-			var base := c + along * r + across * (side * 1.26)
-			base.y = y + 0.44
-			var post := Scenery.box(body, Vector3(0.13, 0.88, 0.13), base, wood)
-			post.transform = Transform3D(frame, base)
-			post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			post.add_to_group("bridge_arch")
-			var cap := Scenery.orb(body, 0.085, base + Vector3.UP * 0.52, cream)
-			cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			cap.add_to_group("bridge_arch")
-		for seg in 3:
-			var r0 := -4.0 + 8.0 * float(seg) / 3.0
-			var r1 := -4.0 + 8.0 * float(seg + 1) / 3.0
-			var a := c + along * r0
-			var b := c + along * r1
-			a.y = _bridge_deck_y(r0) + 0.98
-			b.y = _bridge_deck_y(r1) + 0.98
-			var span := b - a
-			var mid := (a + b) * 0.5 + across * (side * 1.26)
-			var rail := Scenery.box(body, Vector3(0.09, 0.09, span.length() + 0.05), mid, wood)
-			rail.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
-			rail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			rail.add_to_group("bridge_arch")
-	# Stone piers standing in the water under the deck.
-	for r: float in [-3.2, 0.0, 3.2]:
-		var top := _bridge_deck_y(r) - 0.16
-		var bottom := -2.05
-		var mid := c + along * r
-		mid.y = (top + bottom) * 0.5
-		var pier := Scenery.box(body, Vector3(3.10, top - bottom, 0.44), mid, stone)
-		pier.transform = Transform3D(frame, mid)
-		pier.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		pier.add_to_group("bridge_arch")
-	# Both ramps, matching the collider plane (0.47 m drop over 2.40 m).
-	for sign: float in [-1.0, 1.0]:
-		for seg in 4:
-			var s0 := 4.05 + 0.60 * float(seg)
-			var s1 := minf(6.55, s0 + 0.60)
-			var y0 := PondBridgeFrame.DECK_TOP - 0.47 * ((s0 - 4.05) / 2.40)
-			var y1 := PondBridgeFrame.DECK_TOP - 0.47 * ((s1 - 4.05) / 2.40)
-			var a := c + along * (sign * s0)
-			var b := c + along * (sign * s1)
-			a.y = y0 - 0.08
-			b.y = y1 - 0.08
-			var span := b - a
-			var mid := (a + b) * 0.5
-			var ramp := Scenery.box(body, Vector3(3.30, 0.16, span.length() + 0.05), mid, stone)
-			ramp.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
-			ramp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			ramp.add_to_group("bridge_arch")
-			for side: float in [-1.0, 1.0]:
-				var ep: Vector3 = mid + across * (side * 1.57)
-				ep.y = mid.y + 0.10
-				var lip := Scenery.box(body, Vector3(0.18, 0.12, span.length() + 0.05), ep, wood)
-				lip.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), ep)
-				lip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				lip.add_to_group("bridge_arch")
-		var foot_mid := c + along * (sign * 6.62)
-		foot_mid.y = PondBridgeFrame.DECK_TOP - 0.47 - 0.09
-		var foot := Scenery.box(body, Vector3(3.46, 0.16, 0.34), foot_mid, wood)
-		foot.transform = Transform3D(frame, foot_mid)
-		foot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		foot.add_to_group("bridge_arch")
-
-
+## 337: the authored pond bridge GLB is the visible body (see
+## _build_pond_bridge); this keeps only the 334 approach, gate and deck dressing.
 func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Material,
 		cloth_base: Material, market_red: Material, market_amber: Material) -> void:
 	var along := Vector3(PondBridgeFrame.ALONG.x, 0.0, PondBridgeFrame.ALONG.y)
@@ -1588,7 +1460,6 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	var body := Node3D.new()
 	body.name = "PondBridgeRead"
 	add_child(body)
-	_bridge_body_read(body, along, across, stone, cream, wood)
 	var far_end := PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4)
 	for i in 5:
 		var at := far_end - along * (0.80 + 0.74 * float(i))
@@ -2063,12 +1934,14 @@ func _build_pond_bridge() -> void:
 	bridge.position = PondBridgeFrame.CENTRE
 	bridge.rotation.y = PondBridgeFrame.YAW
 	add_child(bridge)
-	# 334: the authored GLB's visible mesh is hidden (its deck exported with axes
-	# swapped); _bridge_read builds the visible body in the same frame. The node
-	# and its mesh stay in the tree so the bridge probes still find them.
-	for kid in bridge.get_children():
-		if kid is Node3D:
-			(kid as Node3D).visible = false
+	# 337: the authored GLB is the visible bridge body. The builder exported its
+	# boxes with height and depth swapped until 337; with that fixed, the imported
+	# mesh (identity node transform in the GLB) sits in this frame on the unchanged
+	# collider. Keep the body in bridge_arch so group-based probes can hide it.
+	for node in bridge.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh != null:
+			mesh.add_to_group("bridge_arch")
 	# The deck collider is the same footprint the planks used, narrowed to the
 	# authored deck so a child is not stopped by air beside the parapet.
 	var deck := StaticBody3D.new()
