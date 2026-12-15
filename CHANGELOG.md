@@ -14,6 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The market looks like a market and the bridge invites you across.** All four stalls have cloth fronts and trays of colourful produce; a tall striped canopy marks the middle with swaying lanterns, fruit and cloth strips. The pond bridge now has a full pale stone deck with rails and ramps, lamps at its entry, a bright banner and flags on the far gate, and red chevrons on the deck pointing across. One lamp no longer stands in front of the bridge.
 - **A line that comes late still shows at once.** When someone speaks after the picture has already been drawn, the words and their box now appear together, at the right size, and the little prompt stays out of their band.
 - **An empty line takes no room.** A line with nothing in it no longer leaves an empty box on the screen, so the prompt comes back at once instead of waiting behind nothing.
 - **The pad's B closes the Codex.** B closes the book the same way it closes every other panel, and your hand goes back to the child. Escape, C and the Close button still work.
