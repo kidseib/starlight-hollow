@@ -290,12 +290,73 @@ func _build_pickups() -> void:
 		var elevated := pickups.size() % 5 == 2
 		point.y += 0.18 if elevated else 0.0
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
+		point = _clear_of_props(point, i)
 		point = _clear_of_portals(point, elevated)
 		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
 		if crouches:
 			point.y -= 0.45
 		_create_pickup(point, pickups.size() % 6 == 0)
 	pickup_count = pickups.size()
+
+
+## A route point can land on a prop collider (the Grove-portal leg did), and
+## `_ground_at` then reports the prop top as ground, floating the pickup above
+## walkable ground on top of the prop. Slide it the shortest way to a walkable
+## spot whose raycast ground agrees with the terrain probe, clear of portals.
+func _clear_of_props(point: Vector3, index: int) -> Vector3:
+	var island := get_parent() as Node3D
+	if island == null or not island.is_inside_tree():
+		return point
+	var raw := _ground_at(point.x, point.z)
+	var terrain := float(GroundProbe.height(island, point.x, point.z, raw))
+	if absf(raw - terrain) <= 0.25:
+		return point
+	var before: Vector3 = route_points[maxi(index - 1, 0)]
+	var after: Vector3 = route_points[mini(index + 1, route_points.size() - 1)]
+	var tangent := Vector3(after.x - before.x, 0.0, after.z - before.z)
+	if tangent.length() > 0.1:
+		tangent = tangent.normalized()
+	else:
+		tangent = Vector3(1.0, 0.0, 0.0)
+	var dirs: Array = [tangent, -tangent,
+		Vector3(-tangent.z, 0.0, tangent.x), Vector3(tangent.z, 0.0, -tangent.x)]
+	var portals: Array = definition.get("portals", [])
+	for radius: float in [1.6, 2.4, 3.2, 4.0, 4.8]:
+		for dir: Vector3 in dirs:
+			var cx := point.x + dir.x * radius
+			var cz := point.z + dir.z * radius
+			var clear_of_portal := true
+			for spec: Dictionary in portals:
+				var at := AdventureContent.vec(spec.at)
+				if Vector2(cx - at.x, cz - at.z).length() < 4.0:
+					clear_of_portal = false
+					break
+			if not clear_of_portal:
+				continue
+			if not _open_ground(island, cx, cz):
+				continue
+			if _portal_safe_at(island, cx, cz, _is_elevated_index(index)):
+				return Vector3(cx, _ground_at(cx, cz), cz)
+	return point
+
+
+func _is_elevated_index(index: int) -> bool:
+	return index % 5 == 2
+
+
+## True when the centre and a 1 m ring around it are on open terrain: no
+## rock, tree or prop collider rises through the pickup's standing space.
+func _open_ground(island: Node3D, cx: float, cz: float) -> bool:
+	for radius: float in [0.0, 1.0]:
+		for a in (1 if radius == 0.0 else 8):
+			var ang := 0.0 if radius == 0.0 else TAU * float(a) / 8.0
+			var px := cx + cos(ang) * radius
+			var pz := cz + sin(ang) * radius
+			var raw := _ground_at(px, pz)
+			var terrain := float(GroundProbe.height(island, px, pz, raw))
+			if absf(raw - terrain) > 0.25:
+				return false
+	return true
 
 
 ## A pickup placed inside a portal's reach is taken and then the arch fires
