@@ -21,7 +21,7 @@ pickup:
 
 In the matched slow host state (12 complete interleaved control/test pairs), the fix
 measured **+0.69 fps mean at pickups** (43.15 → 43.84 fps, paired SE 0.21, t = 3.27) and
-**−9.1 frames over 22.2 ms per 145–152-frame pickup window** (104.9 → 95.8 mean, paired
+**−9.1 frames over 22.2 ms per 144–152-frame pickup window** (104.9 → 95.8 mean, paired
 SE 2.9, t = −3.15; share 71.3 % → 64.0 %). The paired test host was also slightly faster
 in idle (+0.45 fps idle), so this is a modest, consistent gain, not a removal of every
 slow-state long frame. In the slow state the game still does not hold 45 fps at pickups
@@ -146,9 +146,10 @@ prints themselves add time, so the no-trace call values are the reliable total):
 | **whole call, after fix commit** | **0.52, 0.45, 0.43 ms** (fast run), **0.64, 0.43, 0.61 ms** (idle 47.7 run) | diagnostic prints now opt-in |
 
 So the largest single synchronous cost on the take frame was **the diagnostic print
-statements** (about 2.7–3.8 ms together), not any effect, node or mesh. That is still only
-3–4 ms of a 22–25 ms slow-state frame; the rest of the long frame is the slow host state's
-baseline frame, plus the per-frame HUD draw below.
+statements** (2.7–2.9 ms together on the first two takes, 5.9 ms on the third with print
+backlog), not any effect, node or mesh. That is still only a few milliseconds of a 22–25 ms
+slow-state frame; the rest of the long frame is the slow host state's baseline frame, plus
+the per-frame HUD draw below.
 
 ### 2. HUD `_draw` (per frame of the star flight and tally bump)
 
@@ -169,8 +170,10 @@ inside `_draw()`, producing the 1.5–3.3 ms spikes on the exact frames where th
 moving and the tally is bumping. Drawing the whole pickup glyph set once under the
 handover veil (the same covered warm frame the HUD already uses for task-card glyphs)
 removes the raster from the flight/bump frames. The warm frame grew from 72 µs HUD
-(581 ms total warmup) to 210–223 µs HUD (678–726 ms total warmup, measured with the
-temporary timer), still inside the existing 2,500 ms warmup budget.
+(581 ms total warmup, pre-fix slow host) to 223 µs HUD / 726 ms total warmup with the
+same temporary timer (`343-postwarmcheck`), and 210 µs HUD / 678 ms total warmup
+un-instrumented (`343-fixcheck`, fast host), still inside the existing 2,500 ms warmup
+budget.
 
 ### 3. Known suspects checked one at a time
 
@@ -219,9 +222,11 @@ Complete interleaved pairs (`12` pairs; same runs as above without the extra tes
 | c15/t15 | 45.8→45.8 | 42.3→43.7 | +1.40 | 115→101 | −14 |
 | **Mean paired delta** | **+0.45** | control 43.15 → test 43.84 | **+0.69** (SE 0.21, t 3.27) | mean 104.9 → 95.8 | **−9.1** (SE 2.9, t −3.15) |
 
-Ten of the twelve paired pickup-fps deltas are positive; ten of twelve over22 deltas are
-negative. The two losing pairs (`c6/t6`, `c7/t7`) had the test running 0.9–0.6 fps slower
-in idle than control, so their pickup delta follows the host drift. The control/test idle
+Nine of the twelve paired pickup-fps deltas are positive, one is zero and two are
+negative; ten of twelve over22 deltas are negative. The zero pair is `c3/t3` (pickup
+43.3→43.3). The two negative pickup pairs are `c6/t6` (test 0.9 fps slower in idle,
+pickup −1.10 fps) and `c7/t7` (test 0.6 fps faster in idle, pickup −0.10 fps, over22
++7), so `c6/t6` follows the host drift but `c7/t7` does not. The control/test idle
 difference overall (+0.45 fps) means part of the +0.69 fps pickup gain is host drift, but
 the over22 share (71.3 % → 64.0 %) and the paired t-values are consistent with a real
 reduction in pickup-frame cost.
@@ -267,8 +272,9 @@ No suite count changed.
 - **Getting slow-state pickups to the 45 fps floor.** After the fix the slow state still
   measures 43.8 fps mean at pickups and 64 % of pickup-window frames over 22.2 ms; the
   remaining long frames are mostly the slow host baseline (idle ~45 fps, ~22 ms frames),
-  not the pickup effect path. This fix removes measured pickup-path costs (~3–4 ms
-  synchronous prints and 1.5–3.3 ms glyph-raster spikes); it does not make the slow state
+  not the pickup effect path. This fix removes measured pickup-path costs (2.7–2.9 ms
+  synchronous prints on the first two takes, 5.9 ms on the third with print backlog; and
+  1.5–3.3 ms glyph-raster spikes); it does not make the slow state
   hit 45 fps at pickups.
 - **Attribution of every remaining millisecond.** The host load and free-memory samples
   swing (load 10–46 %, free 4642–4810 MB) and the control/test idle means differ by
