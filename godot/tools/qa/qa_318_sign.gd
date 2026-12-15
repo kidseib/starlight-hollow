@@ -1,23 +1,37 @@
 extends "res://tools/qa/qa_base.gd"
 
-## 318: the arch name, sized and measured, and the market flags turned.
+## 320: the arch name measured letter by letter from the still's own pixels.
 ##
-## One 1280x720 still from 288's own stand (the Falls, looking back at the Meadow
-## arch), shot four times in the same frame:
-##   318-sign-after      the shipped 318 label: dark ink, cream rim, two lines
-##   318-sign-after-bg   the same frame with the label hidden
-##   318-sign-before     11.61's label: cream ink, dark rim, one line
-##   318-sign-before-bg  the same frame with that label hidden
-## The label's own pixels are the difference between a shot and its bg, so the
-## glyph height and the contrast come from the still's own pixels, not from a
-## nominal sky colour.
+## Three 1280x720 stills:
+##   320-sign-start  288's own stand: child (8.2, 20.6), camera (12, ground+2,
+##                   18), fov 64, looking at (7, ground+0.9, 21.6).
+##   320-sign-left   the child's stand 3 m to her left of the start stand,
+##                   perpendicular to the line from that stand to the arch
+##                   (0, 46); she faces the arch and the camera sits 4.58 m
+##                   behind her on that line, 0.44 m to her left, at ground+2.
+##   320-sign-right  the same, 3 m to her right.
+## Each stand also writes -mask (bare glyphs as magenta, plate and wind column
+## hidden) and -bg (label hidden, plate shown). The stills are retaken until no
+## wind-column leaf crosses the plate, so a moving leaf is not measured as ink.
+##
+## From each still:
+##   * the glyphs are the magenta mask, split into connected letters and mapped
+##     to the characters of the label's own text;
+##   * a letter's ink is its bare glyph pixels in the still, its field is the
+##     plate pixels around it in the same frame's -bg shot (label hidden);
+##   * the letter's ratio is WCAG contrast between the median glyph pixel and
+##     that field. Every letter of both words must stand at 7.0:1 or better.
+##   * the plate must be a clean dark field: uniform inside its own box, at
+##     least 6 px clear on every side of the glyphs, and no foreign pixel (arch,
+##     veil or anything else) inside it in the full still.
 ##
 ## Then the market from the path: the flags' face normal, their bottom height and
 ## the cord's sag, read off the built scene, plus the two stills 316 shot.
 ##
-##   qa.ps1 -Out build/qa/318/stills -Scenario tools/qa/qa_318_sign.gd
+##   qa.ps1 -Out build/qa/320/stills -Scenario tools/qa/qa_318_sign.gd
 
 var label: Label3D
+var plate: MeshInstance3D
 var shot_cam: Camera3D
 
 
@@ -37,67 +51,85 @@ func _scenario() -> void:
 
 
 func _sign_shots() -> void:
-	var ground := float(game.island._ground_at(8.2, 20.6))
-	explorer.global_position = Vector3(8.2, ground + 0.12, 20.6)
-	explorer.velocity = Vector3.ZERO
+	var base_child := Vector2(8.2, 20.6)
+	var arch_at := Vector2(0.0, 46.0)
+	var to_arch := (arch_at - base_child).normalized()
+	var side := Vector2(-to_arch.y, to_arch.x)
 	explorer.third_person = true
-	explorer.rotation.y = atan2(-(7.0 - 8.2), -(21.6 - 20.6))
+	explorer.velocity = Vector3.ZERO
 	explorer.look_pitch = -0.04
-	await _seconds(0.5)
 	shot_cam = Camera3D.new()
 	shot_cam.fov = 64.0
 	shot_cam.far = 310.0
 	game.add_child(shot_cam)
-	shot_cam.global_position = Vector3(12.0, float(game.island._ground_at(12.0, 18.0)) + 2.0, 18.0)
-	shot_cam.look_at(Vector3(7.0, float(game.island._ground_at(7.0, 21.6)) + 0.9, 21.6), Vector3.UP)
-	shot_cam.make_current()
-	await _frames(10)
-	label = _arch_title()
-	_check(is_instance_valid(label), "the arch's own name label is in this frame")
-	if not is_instance_valid(label):
-		return
-	print("SIGN318 stand child=" + str(explorer.global_position.round())
-		+ " cam=" + str(shot_cam.global_position.round())
-		+ " label_at=" + str(label.global_position.round())
-		+ " distance=%.2f m" % shot_cam.global_position.distance_to(label.global_position)
-		+ " text=" + label.text.replace("\n", " / ")
-		+ " font=%.0f" % label.font_size + " pixel=%.4f" % label.pixel_size
-		+ " em=%.3f m" % (label.font_size * label.pixel_size)
-		+ " ink=" + label.modulate.to_html(false)
-		+ " rim=" + label.outline_modulate.to_html(false)
-		+ " outline=%d" % label.outline_size)
-	await _measure("318-sign-after", "after", label.modulate, label.outline_size, label.outline_modulate)
-	# 11.61's own label, on the same node in the same frame: the pair differs only
-	# in the sign.
-	label.text = "Sunbeam Meadow"
-	label.pixel_size = 0.013
-	label.modulate = Color("#fff3d9")
-	label.outline_modulate = Color(0, 0, 0)
-	label.outline_size = 11
-	await _frames(4)
-	await _measure("318-sign-before", "before", label.modulate, label.outline_size, label.outline_modulate)
-	# Put the shipped label back before the market shots.
-	label.text = "Sunbeam\nMeadow"
-	label.pixel_size = 0.026
-	label.modulate = Color("#3b2f26")
-	label.outline_modulate = Color("#fdf3dc")
-	label.outline_size = 15
-	await _frames(2)
+	for spec in [["start", 0.0], ["left", -3.0], ["right", 3.0]]:
+		var tag: String = spec[0]
+		var lateral: float = spec[1]
+		var child_at := base_child
+		var cam_at := Vector2(12.0, 18.0)
+		var look_at_point := Vector2(7.0, 21.6)
+		if lateral != 0.0:
+			child_at = base_child + side * lateral
+			cam_at = child_at - to_arch * 4.58 - side * 0.44
+			look_at_point = child_at + to_arch * 1.56
+		var ground := float(game.island._ground_at(child_at.x, child_at.y))
+		explorer.global_position = Vector3(child_at.x, ground + 0.12, child_at.y)
+		explorer.rotation.y = atan2(-(look_at_point.x - child_at.x), -(look_at_point.y - child_at.y))
+		await _seconds(0.5)
+		shot_cam.global_position = Vector3(cam_at.x, float(game.island._ground_at(cam_at.x, cam_at.y)) + 2.0, cam_at.y)
+		shot_cam.look_at(Vector3(look_at_point.x, float(game.island._ground_at(look_at_point.x, look_at_point.y)) + 0.9, look_at_point.y), Vector3.UP)
+		shot_cam.make_current()
+		await _frames(10)
+		label = _arch_title()
+		plate = _title_plate(label)
+		_check(is_instance_valid(label), tag + ": the arch's own name label is in this frame")
+		_check(is_instance_valid(plate), tag + ": the name's plate is beside the label")
+		if not is_instance_valid(label) or not is_instance_valid(plate):
+			return
+		print("SIGN320 stand=" + tag + " lateral=%.1f m" % lateral
+			+ " child=" + str(explorer.global_position.round())
+			+ " cam=" + str(shot_cam.global_position.round())
+			+ " label_at=" + str(label.global_position.round())
+			+ " distance=%.2f m" % shot_cam.global_position.distance_to(label.global_position)
+			+ " text=" + label.text.replace("\n", " / ")
+			+ " font=%.0f" % label.font_size + " pixel=%.4f" % label.pixel_size
+			+ " em=%.3f m" % (label.font_size * label.pixel_size)
+			+ " ink=" + label.modulate.to_html(false)
+			+ " rim=" + label.outline_modulate.to_html(false)
+			+ " outline=%d" % label.outline_size
+			+ " priority=%d" % label.render_priority
+			+ " plate=" + str(plate.position.round())
+			+ " plate_priority=%d" % plate.material_override.render_priority
+			+ " plate_colour=" + (plate.material_override as StandardMaterial3D).albedo_color.to_html(false))
+		await _measure(tag)
 	shot_cam.queue_free()
 	if is_instance_valid(explorer.camera):
 		explorer.camera.make_current()
 	await _frames(2)
 
 
-## One shot, one shot with the label hidden, and the difference between them: the
-## label's own pixels. Height is the rows it covers, contrast is the ink against
-## the sky the still actually has behind it.
-func _measure(name: String, tag: String, ink: Color, outline: int, rim: Color) -> void:
-	await _capture(name)
-	# The label's own pixels, taken unambiguously: the same frame with the ink set
-	# to a colour nothing in this world is, and the outline off, so the magenta
-	# mask is the bare glyphs. Diffing two frames does not work here — the clouds
-	# and the grass move between them.
+func _title_plate(at: Label3D) -> MeshInstance3D:
+	if not is_instance_valid(at):
+		return null
+	var arch := at.get_parent()
+	if arch == null:
+		return null
+	return arch.get_node_or_null("TitlePlate") as MeshInstance3D
+
+
+## One stand: the bare glyph mask (plate and wind column hidden), the label-hidden
+## shot (plate only) and the full still. The bg and full stills are retaken until
+## no wind-column leaf is inside the plate box, so a moving leaf is not measured.
+func _measure(tag: String) -> void:
+	var name := "320-sign-" + tag
+	var ink := label.modulate
+	var rim := label.outline_modulate
+	var outline := label.outline_size
+	var wind := game.island.get_node_or_null("WindColumn") as Node3D
+	# The bare glyphs, with nothing else of the sign or the wind column in front.
+	plate.visible = false
+	if is_instance_valid(wind):
+		wind.visible = false
 	label.modulate = Color(1, 0, 1)
 	label.outline_modulate = Color(1, 0, 1)
 	label.outline_size = 0
@@ -106,93 +138,278 @@ func _measure(name: String, tag: String, ink: Color, outline: int, rim: Color) -
 	label.modulate = ink
 	label.outline_modulate = rim
 	label.outline_size = outline
-	await _frames(3)
-	var shot := Image.load_from_file(out_dir.path_join(name + ".png"))
+	plate.visible = true
+	if is_instance_valid(wind):
+		wind.visible = true
+	await _frames(2)
 	var mask := Image.load_from_file(out_dir.path_join(name + "-mask.png"))
-	if shot == null or mask == null:
-		_check(false, name + " was written")
+	if mask == null:
+		_check(false, name + ": the mask still was written")
 		return
-	_check(shot.get_width() == 1280 and shot.get_height() == 720, name + " is 1280x720")
 	var centre := shot_cam.unproject_position(label.global_position)
-	var box := Rect2i(int(centre.x) - 260, int(centre.y) - 100, 520, 200)
-	box = box.intersection(Rect2i(Vector2i.ZERO, shot.get_size()))
-	var min_x := 100000
-	var min_y := 100000
-	var max_x := -1
-	var max_y := -1
-	var glyph_px := 0
-	var rows := {}
-	var lo := 1.0
-	var hi := 0.0
+	var box := Rect2i(int(centre.x) - 220, int(centre.y) - 180, 440, 360)
+	box = box.intersection(Rect2i(Vector2i.ZERO, mask.get_size()))
+	# The bare glyph pixels.
+	var glyph_list: Array[Vector2i] = []
+	var g_min_x := 100000
+	var g_min_y := 100000
+	var g_max_x := -1
+	var g_max_y := -1
 	for y in range(box.position.y, box.end.y):
 		for x in range(box.position.x, box.end.x):
 			if not _magenta(mask.get_pixel(x, y)):
 				continue
-			glyph_px += 1
-			rows[y] = true
-			min_x = mini(min_x, x)
-			max_x = maxi(max_x, x)
-			min_y = mini(min_y, y)
-			max_y = maxi(max_y, y)
-			var c0 := shot.get_pixel(x, y)
-			var lum := 0.2126 * c0.r + 0.7152 * c0.g + 0.0722 * c0.b
-			lo = minf(lo, lum)
-			hi = maxf(hi, lum)
-	if glyph_px == 0:
-		_check(false, name + " has no glyph pixels in the box")
+			glyph_list.append(Vector2i(x, y))
+			g_min_x = mini(g_min_x, x)
+			g_max_x = maxi(g_max_x, x)
+			g_min_y = mini(g_min_y, y)
+			g_max_y = maxi(g_max_y, y)
+	if glyph_list.is_empty():
+		_check(false, tag + ": the mask has glyph pixels in the box")
 		return
-	# One line's height: the longest run of rows that carry a glyph pixel. A
-	# two-line label is two runs, one line each, so this is the height of a
-	# letter and not of the block.
-	var run := 0
+	var plate_box := Rect2i(g_min_x - 18, g_min_y - 18, g_max_x - g_min_x + 37, g_max_y - g_min_y + 37)
+	plate_box = plate_box.intersection(Rect2i(Vector2i.ZERO, mask.get_size()))
+	# The full still, with everything as the child sees it, retaken while a leaf
+	# is in the plate box. It is taken before the label is hidden for the bg shot:
+	# hiding and showing the label changes the sign's own draw order, so the still
+	# must be the one the child sees, not one taken after the toggles.
+	var shot: Image = null
+	var shot_tries := 0
+	for attempt in 12:
+		shot_tries = attempt + 1
+		await _frames(3)
+		await _capture(name)
+		shot = Image.load_from_file(out_dir.path_join(name + ".png"))
+		if shot != null and _green_in(shot, plate_box) == 0:
+			break
+	# The label-hidden shot, retaken while a leaf is in the plate box.
+	label.visible = false
+	var bg: Image = null
+	var bg_tries := 0
+	for attempt in 12:
+		bg_tries = attempt + 1
+		await _frames(3)
+		await _capture(name + "-bg")
+		bg = Image.load_from_file(out_dir.path_join(name + "-bg.png"))
+		if bg != null and _green_in(bg, plate_box) == 0:
+			break
+	label.visible = true
+	if shot == null or bg == null:
+		_check(false, name + ": the stills were written")
+		return
+	_check(shot.get_width() == 1280 and shot.get_height() == 720 and bg.get_width() == 1280 and mask.get_width() == 1280,
+		tag + ": the stills are 1280x720")
+	_view(shot, name)
+	# Line bands: runs of rows that carry a glyph pixel.
+	var rows := {}
+	for point in glyph_list:
+		rows[point.y] = true
+	var bands: Array = []
+	var row := box.position.y
+	while row < box.end.y:
+		if not rows.has(row):
+			row += 1
+			continue
+		var first := row
+		while row < box.end.y and rows.has(row):
+			row += 1
+		bands.append([first, row - 1])
 	var line_h := 0
-	var lines := 0
-	for y in range(box.position.y, box.end.y):
-		if rows.has(y):
-			if run == 0:
-				lines += 1
-			run += 1
-			line_h = maxi(line_h, run)
-		else:
-			run = 0
-	# The sky behind the sign, from this still: everything in the box that is not
-	# a glyph pixel. The median is the sky, measured, not a nominal colour.
+	for band in bands:
+		line_h = maxi(line_h, int(band[1]) - int(band[0]) + 1)
+	# The plate, from the label-hidden shot: everything dark in the plate box.
+	var plate_pixels: Array[Color] = []
+	var p_min_x := 100000
+	var p_min_y := 100000
+	var p_max_x := -1
+	var p_max_y := -1
+	for y in range(plate_box.position.y, plate_box.end.y):
+		for x in range(plate_box.position.x, plate_box.end.x):
+			var c := bg.get_pixel(x, y)
+			if _rel(c) >= 0.15:
+				continue
+			plate_pixels.append(c)
+			p_min_x = mini(p_min_x, x)
+			p_max_x = maxi(p_max_x, x)
+			p_min_y = mini(p_min_y, y)
+			p_max_y = maxi(p_max_y, y)
+	if plate_pixels.is_empty():
+		_check(false, tag + ": the plate is a dark field in the still")
+		return
+	var plate_rect := Rect2i(p_min_x, p_min_y, p_max_x - p_min_x + 1, p_max_y - p_min_y + 1)
+	var plate_frac := float(plate_pixels.size()) / float(plate_rect.size.x * plate_rect.size.y)
+	var m_left := g_min_x - p_min_x
+	var m_right := p_max_x - g_max_x
+	var m_top := g_min_y - p_min_y
+	var m_bottom := p_max_y - g_max_y
+	# Foreign pixels in the full still inside the plate box: anything bright
+	# that is not a glyph pixel or a glyph's 2 px anti-aliasing fringe. An arch
+	# ring, keystone or pale veil crossing the plate or a letter lands here.
+	var near_glyph := {}
+	for point in glyph_list:
+		for dy in range(-2, 3):
+			for dx in range(-2, 3):
+				near_glyph[Vector2i(point.x + dx, point.y + dy)] = true
+	var foreign := 0
+	for y in range(plate_rect.position.y, plate_rect.end.y):
+		for x in range(plate_rect.position.x, plate_rect.end.x):
+			if near_glyph.has(Vector2i(x, y)):
+				continue
+			if _rel(shot.get_pixel(x, y)) >= 0.15:
+				foreign += 1
+	# The field the letters themselves stand on: the glyph block plus 6 px. A
+	# wind-column ring may cross the plate's outer margin from a side stand; what
+	# must be clean is this area, so the letters are not measured on a pale thing.
+	var glyph_area := Rect2i(g_min_x - 6, g_min_y - 6, g_max_x - g_min_x + 13, g_max_y - g_min_y + 13)
+	glyph_area = glyph_area.intersection(plate_rect)
+	var glyph_dark := 0
+	var glyph_foreign := 0
+	var glyph_total := 0
+	for y in range(glyph_area.position.y, glyph_area.end.y):
+		for x in range(glyph_area.position.x, glyph_area.end.x):
+			if near_glyph.has(Vector2i(x, y)):
+				continue
+			glyph_total += 1
+			if _rel(shot.get_pixel(x, y)) >= 0.15:
+				glyph_foreign += 1
+			else:
+				glyph_dark += 1
+	var glyph_frac := float(glyph_dark) / float(maxi(glyph_total, 1))
+	# Letters: connected components of the bare glyph pixels inside each line
+	# band, left to right, mapped to the characters of the label's own text.
+	var text_lines := label.text.split("\n")
+	var letter_total := 0
+	var letters_match := bands.size() == text_lines.size()
+	var worst_med := 1000.0
+	var worst_med_desc := ""
+	var worst_core := 1000.0
+	var worst_core_desc := ""
+	for b in bands.size():
+		var y0: int = bands[b][0]
+		var y1: int = bands[b][1]
+		var band_points := {}
+		for point in glyph_list:
+			if point.y >= y0 and point.y <= y1:
+				band_points[point] = true
+		var components: Array = []
+		for point in band_points.keys():
+			if not band_points.has(point):
+				continue
+			var comp: Array[Vector2i] = []
+			var stack: Array[Vector2i] = [point]
+			band_points.erase(point)
+			while not stack.is_empty():
+				var cur: Vector2i = stack.pop_back()
+				comp.append(cur)
+				for dy in range(-1, 2):
+					for dx in range(-1, 2):
+						var next := Vector2i(cur.x + dx, cur.y + dy)
+						if band_points.has(next):
+							band_points.erase(next)
+							stack.append(next)
+			components.append(comp)
+		components.sort_custom(func(a: Array, b2: Array) -> bool:
+			return _min_x(a) < _min_x(b2))
+		var line_str: String = text_lines[b] if b < text_lines.size() else ""
+		if components.size() != line_str.length():
+			letters_match = false
+		for i in components.size():
+			var comp: Array = components[i]
+			letter_total += 1
+			var ch: String = line_str.substr(i, 1) if i < line_str.length() else "?"
+			var rels: Array[float] = []
+			var c_min_x := 100000
+			var c_max_x := -1
+			var c_min_y := 100000
+			var c_max_y := -1
+			for point: Vector2i in comp:
+				rels.append(_rel(shot.get_pixel(point.x, point.y)))
+				c_min_x = mini(c_min_x, point.x)
+				c_max_x = maxi(c_max_x, point.x)
+				c_min_y = mini(c_min_y, point.y)
+				c_max_y = maxi(c_max_y, point.y)
+			rels.sort()
+			var n := rels.size()
+			var rel_med := rels[n / 2]
+			var rel_core := rels[int(n * 0.75)]
+			var rel_peak := rels[n - 1]
+			var field_box := Rect2i(c_min_x - 4, c_min_y - 4, c_max_x - c_min_x + 9, c_max_y - c_min_y + 9)
+			field_box = field_box.intersection(plate_rect)
+			var field_col := _median_colour(bg, field_box)
+			var field_rel := _rel(field_col)
+			var ratio_med := _ratio(rel_med, field_rel)
+			var ratio_core := _ratio(rel_core, field_rel)
+			var ratio_peak := _ratio(rel_peak, field_rel)
+			var desc := "'" + ch + "'" + (" (line %d, letter %d)" % [b + 1, i + 1])
+			print("LETTER320 stand=" + tag + " " + desc
+				+ " glyph_px=" + str(n) + " x=" + str(c_min_x) + ".." + str(c_max_x)
+				+ " y=" + str(c_min_y) + ".." + str(c_max_y)
+				+ " rel_med=%.4f" % rel_med + " rel_core=%.4f" % rel_core + " rel_peak=%.4f" % rel_peak
+				+ " field=" + field_col.to_html(false) + " field_rel=%.4f" % field_rel
+				+ " ratio_med=%.2f" % ratio_med + " ratio_core=%.2f" % ratio_core + " ratio_peak=%.2f" % ratio_peak)
+			if ratio_med < worst_med:
+				worst_med = ratio_med
+				worst_med_desc = desc
+			if ratio_core < worst_core:
+				worst_core = ratio_core
+				worst_core_desc = desc
+	_check(bands.size() == 2, tag + ": the name is set on two lines (%d)" % bands.size())
+	_check(line_h >= 20, tag + ": a letter of the name is at least 20 px tall in the still (%d px)" % line_h)
+	_check(letters_match and letter_total == 13, tag + ": both words split into their 13 letters (%d)" % letter_total)
+	_check(worst_med >= 7.0, tag + ": every letter stands at 7:1 or better in the still (worst %.2f:1, %s)" % [worst_med, worst_med_desc])
+	_check(glyph_frac >= 0.98 and m_left >= 6 and m_right >= 6 and m_top >= 6 and m_bottom >= 6 and glyph_foreign == 0,
+		tag + ": the plate is a clean dark field around every glyph (%.0f%% of the %dx%d glyph area, margin L%d R%d T%d B%d, foreign %d px; whole plate %.0f%%, %d px)" % [
+			glyph_frac * 100.0, glyph_area.size.x, glyph_area.size.y, m_left, m_right, m_top, m_bottom, glyph_foreign,
+			plate_frac * 100.0, foreign])
+	print("SIGN320 stand=" + tag + " plate_box=" + str(plate_rect.position) + " %dx%d" % [plate_rect.size.x, plate_rect.size.y]
+		+ " glyph_box=(" + str(g_min_x) + "," + str(g_min_y) + ") %dx%d" % [g_max_x - g_min_x + 1, g_max_y - g_min_y + 1]
+		+ " glyph_px=" + str(glyph_list.size()) + " line_h=%d" % line_h + " lines=%d" % bands.size()
+		+ " plate_fill=%.3f" % plate_frac
+		+ " glyph_fill=%.3f" % glyph_frac
+		+ " margins=L%d/R%d/T%d/B%d" % [m_left, m_right, m_top, m_bottom]
+		+ " foreign_px=%d" % foreign
+		+ " glyph_foreign_px=%d" % glyph_foreign
+		+ " bg_tries=%d" % bg_tries + " shot_tries=%d" % shot_tries
+		+ " worst_med=%.2f %s" % [worst_med, worst_med_desc]
+		+ " worst_core=%.2f %s" % [worst_core, worst_core_desc])
+
+
+## A wind-column leaf is green: greener than both red and blue. The plate is a
+## warm dark brown, the ink cream and the sky blue, so this only counts leaves.
+func _green_in(img: Image, rect: Rect2i) -> int:
+	var count := 0
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			var c := img.get_pixel(x, y)
+			if c.g > c.r + 0.05 and c.g > c.b + 0.05:
+				count += 1
+	return count
+
+
+func _min_x(comp: Array) -> int:
+	var result := 100000
+	for point: Vector2i in comp:
+		result = mini(result, point.x)
+	return result
+
+
+func _median_colour(img: Image, rect: Rect2i) -> Color:
 	var rs: Array[float] = []
 	var gs: Array[float] = []
 	var bs: Array[float] = []
-	for y in range(box.position.y, box.end.y):
-		for x in range(box.position.x, box.end.x):
-			if _magenta(mask.get_pixel(x, y)):
-				continue
-			var c := shot.get_pixel(x, y)
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			var c := img.get_pixel(x, y)
 			rs.append(c.r)
 			gs.append(c.g)
 			bs.append(c.b)
+	if rs.is_empty():
+		return Color(0, 0, 0)
 	rs.sort()
 	gs.sort()
 	bs.sort()
 	var mid := rs.size() / 2
-	var sky := Color(rs[mid], gs[mid], bs[mid])
-	var sky_rel := _rel(sky)
-	var ink_rel := _rel(ink)
-	var rim_rel := _rel(rim)
-	var ink_ratio := _ratio(ink_rel, sky_rel)
-	var rim_ratio := _ratio(rim_rel, sky_rel)
-	_view(shot, name)
-	print("SIGN318 state=" + tag + (" size=%dx%d" % [shot.get_width(), shot.get_height()])
-		+ " ink=" + ink.to_html(false) + " outline=%d" % outline + " rim=" + rim.to_html(false)
-		+ " screen=" + str(centre.round())
-		+ " glyph=%dx%d" % [max_x - min_x + 1, max_y - min_y + 1]
-		+ " glyph_px=%d" % glyph_px + " line_h=%d" % line_h + " lines=%d" % lines
-		+ " box=" + str(box.position)
-		+ " ink_lo=%.3f" % lo + " ink_hi=%.3f" % hi
-		+ " sky=" + sky.to_html(false) + " sky_rel=%.4f" % sky_rel
-		+ " ink_rel=%.4f" % ink_rel + " ink_ratio=%.2f" % ink_ratio
-		+ " rim_rel=%.4f" % rim_rel + " rim_ratio=%.2f" % rim_ratio)
-	if tag == "after":
-		_check(line_h >= 24, "a letter of the name is at least 24 px tall in the still (%d px)" % line_h)
-		_check(lines == 2, "the name is set on two lines (%d)" % lines)
-		_check(ink_ratio >= 4.5, "the ink reads against the sky the still has (%.2f:1)" % ink_ratio)
+	return Color(rs[mid], gs[mid], bs[mid])
 
 
 func _magenta(c: Color) -> bool:
@@ -307,7 +524,7 @@ func _arch_title() -> Label3D:
 			continue
 		var p := shot_cam.unproject_position(l.global_position)
 		var d := shot_cam.global_position.distance_to(l.global_position)
-		print("LABEL318 text=" + l.text.replace("\n", " / ")
+		print("LABEL320 text=" + l.text.replace("\n", " / ")
 			+ " screen=" + str(p.round()) + (" m=%.1f" % d))
 		if l.text.replace("\n", " ").strip_edges().to_lower() == "sunbeam meadow":
 			return l

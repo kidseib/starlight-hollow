@@ -3087,16 +3087,60 @@ func _add_portal(spec: Dictionary) -> void:
 	# the world size doubles here: `pixel_size` 0.013 -> 0.026 makes the glyphs
 	# 24-28 px at that stand. The name is set on two lines so the label keeps the
 	# width it had — one line at twice the size would be a 15 m banner over a 4 m
-	# arch. The ink stays dark on the cream rim.
+	# arch.
+	# 320: the 318 stand showed the arch's top ring and keystone cutting through
+	# "Meadow" and the Falls wind column's translucent air cylinder (13% alpha,
+	# double-sided, 6.25 m in front of the camera) washing the left half of both
+	# lines. The title is raised to 7.90 m so the glyphs clear the arch, and it
+	# sits on its own dark plate with cream ink, the plate and label drawn after
+	# the translucent wind column (`render_priority`) so no pale veil crosses
+	# the letters. Measurements and the three stands are in
+	# `docs/qa/320-arch-name.md`.
 	title.text = spec.title.replace(" ", "\n")
 	title.pixel_size = 0.026
 	title.outline_size = 15
-	title.outline_modulate = Color("#fdf3dc")
-	title.modulate = Color("#3b2f26") if not locked else Color("#4a4560")
+	title.outline_modulate = Color("#140f0c")
+	title.modulate = Color("#fff3d9") if not locked else Color("#cbc3b2")
 	title.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	# Draw order, low to high: wind column air (0), plate (2), dark rim (3),
+	# cream fill (4). The fill must sit above the rim, or the rim's expanded
+	# glyph covers the cream fill and the name reads as a dark ghost from some
+	# camera angles (the 320 side stands showed exactly that). No depth test on
+	# the label and the plate, so the arch's ring, the wind column's rings and
+	# the pale veil cannot cut the sign from any stand.
+	title.render_priority = 4
+	title.outline_render_priority = 3
+	title.no_depth_test = true
 	arch.add_child(title)
-	title.position = Vector3(0, 5.88, 0)
+	title.position = Vector3(0, 7.90, 0.6)
 	arch.set_meta("title_label", title)
+	# The plate: a plain dark field behind the two lines, billboarded with the
+	# label, 9.2 x 5.0 m (the 318 glyph block measures about 7.5 x 3.7 m from
+	# that stand). Its centre sits 0.59 m below the label origin, where the
+	# label's own glyph block is centred, and it is pushed 0.5 m in front of the
+	# arch plane (the title 0.1 m in front of the plate) so the nearer text always
+	# draws in front of the plate and the plate covers the arch's top ring and
+	# keystone instead of being cut by them. `render_priority` 2 draws it after
+	# the wind column's air cylinder, so no pale veil crosses it.
+	var plate := MeshInstance3D.new()
+	plate.name = "TitlePlate"
+	var quad := QuadMesh.new()
+	quad.size = Vector2(9.2, 5.0)
+	plate.mesh = quad
+	var plate_mat := StandardMaterial3D.new()
+	plate_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	plate_mat.albedo_color = Color("#1c1612")
+	plate_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	plate_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	plate_mat.disable_receive_shadows = true
+	plate_mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	plate_mat.render_priority = 2
+	plate_mat.no_depth_test = true
+	plate.material_override = plate_mat
+	plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	arch.add_child(plate)
+	plate.position = Vector3(0, 7.31, 0.5)
+	arch.set_meta("title_plate", plate)
 	if checkpoint.stars.has(spec.to):
 		Scenery.orb(arch, 0.26, Vector3(0, 6.55, 0), glow)
 	portals.append(arch)
@@ -3602,8 +3646,8 @@ func refresh_portals() -> Array[String]:
 				thicket.queue_free()
 			var label: Label3D = portal.get_meta("title_label")
 			if is_instance_valid(label):
-				# 316: the unlocked ink is the dark one the arch is built with.
-				label.modulate = Color("#3b2f26")
+				# 320: the unlocked ink is the cream the plate is built with.
+				label.modulate = Color("#fff3d9")
 			opened.append(destination)
 	return opened
 

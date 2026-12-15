@@ -1,5 +1,15 @@
 # 316 — the first ten minutes: the puff answers, the name reads, the market has an edge
 
+> **CORRECTED BY 320 — 15 December 2026.** The 319 check
+> (`docs/qa/319-check-318.md` §6) found one sentence of the 318 correction
+> below wrong: the old rule's turn off a look at the aim point is
+> **0.0°–50.4°**, not 0.0°–26.9° — the bird's foot turns 50.4° at 2 m and
+> 41.5° at 4 m (0.0° at 6 m); 318's own table and log already show 50.4° and
+> 41.5°. The old text is kept below with a **[Corrected by 320]** marker. Also
+> the 318 ledger's "31.5–33.7° from 4 m" is wrong: **4 m allowed is
+> 32.0–33.7°** (32.0° pinwheel, 33.7° log, 32.9° bird), 31.5° is the 6 m
+> value. The reason and the sign fix are in `docs/qa/320-arch-name.md`.
+>
 > **CORRECTED BY 318 — 15 December 2026.** The 317 audit
 > (`docs/qa/317-audit-316.md`) failed this record. Its verdict line: *"FAIL — on
 > the 316 record and its committed reach probe. The game changes themselves check
@@ -16,6 +26,9 @@
 >    the real turn off a look at the aim point is 43.5° / 28.6° / 29.2° for the
 >    pinwheel at 2 / 4 / 6 m, 37.5° / 28.6° / 28.6° for the log and 40.7° / 28.6° /
 >    28.9° for the bird, against 0.0°–26.9° for the old rule.
+>    **[Corrected by 320: the old rule's turn is 0.0°–50.4°, not 0.0°–26.9° —
+>    the bird's foot turns 50.4° at 2 m and 41.5° at 4 m (0.0° at 6 m). See
+>    `docs/qa/319-check-318.md` §6 and `docs/qa/320-arch-name.md` §6.]**
 > 2. **`off_after=36.9` while the stored log read 37.0.** The bird's aim point hops
 >    as the bird stirs, so the same measurement prints 36.9 or 37.0 from frame to
 >    frame. 318's run reads 36.9 again. Neither reading is wrong; the record quoted
