@@ -61,9 +61,10 @@ existing treasure vocabulary. The moon landmark's new wonder
   `godot/assets/fonts/DejaVuSans.ttf` and used only as the HUD symbol fallback
   for arrows, hearts and controller glyphs that Fredoka/Nunito do not contain.
   Source: <https://dejavu-fonts.github.io/>.
-- Fredoka and Nunito ship under the SIL Open Font License 1.1 (`OFL-Fredoka.txt`,
-  `OFL-Nunito.txt`); DejaVu Sans ships under the Bitstream Vera licence
-  (`LICENSE-DejaVu.txt`). None of the three is relicensed by this project.
+- Fredoka and Nunito ship under the SIL Open Font License 1.1
+  (`licenses/OFL-Fredoka.txt`, `licenses/OFL-Nunito.txt`); DejaVu Sans ships
+  under the Bitstream Vera licence (`licenses/LICENSE-DejaVu.txt`). None of the
+  three is relicensed by this project.
   Checked against this pack in piece 180: each licence file's header names the
   same family as its font, and the three families are the only fonts under
   `godot/assets/fonts/`.
@@ -102,16 +103,33 @@ existing treasure vocabulary. The moon landmark's new wonder
 
 ### Licence texts shipped with the game
 
-- `assets/fonts/OFL-Fredoka.txt` — SIL OFL 1.1, for Fredoka.
-- `assets/fonts/OFL-Nunito.txt` — SIL OFL 1.1, for Nunito.
-- `assets/fonts/LICENSE-DejaVu.txt` — Bitstream Vera Fonts licence, for DejaVu Sans.
-- `licenses/Apache-2.0.txt` — Apache License 2.0, for the Kokoro-82M clips.
-  Fetched from <https://www.apache.org/licenses/LICENSE-2.0.txt> (the Apache
-  Software Foundation's canonical file) on 14 December 2026; 11,358 bytes;
-  SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`.
+Every licence text the credits name ships as a plain file in `licenses/` beside
+the EXE (and inside the embedded pack). The build script copies the whole
+folder verbatim and `SHA256SUMS` covers each file.
 
-All four are named in both export presets' `include_filter`, so every build
-carries them inside the embedded pack.
+| File beside the EXE | Licence | Covers | Source URL | SHA-256 |
+|---|---|---|---|---|
+| `licenses/OFL-Fredoka.txt` | SIL Open Font License 1.1 | Fredoka | <https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/OFL.txt> | `5c9e7eee5c6b25f4b05b8d53b2e470ea4962f9ced742d044a98f7d95d1375bab` |
+| `licenses/OFL-Nunito.txt` | SIL Open Font License 1.1 | Nunito | <https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/OFL.txt> | `580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65` |
+| `licenses/LICENSE-DejaVu.txt` | Bitstream Vera Fonts licence | DejaVu Sans | <https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/master/LICENSE> | `7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93` |
+| `licenses/Apache-2.0.txt` | Apache License 2.0 | Kokoro-82M voice clips | <https://www.apache.org/licenses/LICENSE-2.0.txt> | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` |
+| `licenses/MIT-Godot.txt` | MIT License | Godot Engine 4.7.2 | <https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/LICENSE.txt> | `b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80` |
+| `licenses/MIT-StarlightHollow.txt` | MIT License | project-generated work | <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE> | `87692dba6485fd435a66809f7c032484f45b477433d191e8d8a661c266a773a9` |
+| `licenses/CC0-1.0.txt` | CC0 1.0 Universal | Quaternius Nature Pack and Animals Pack | <https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt> | `a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499` |
+
+The three font texts (4,388 / 4,385 / 8,816 bytes) were fetched on 15 December
+2026 from the URLs above and are byte-identical to the copies in
+`godot/assets/fonts/`, which they replace as the on-disk delivery. The Apache
+text was fetched from the Apache Software Foundation on 14 December 2026
+(11,358 bytes). The Godot MIT text was fetched from the `4.7.2-stable` tag of
+the engine repository (1,149 bytes); the project MIT text is the repository's
+own root `LICENSE` (1,065 bytes); the CC0 text is the Creative Commons legal
+code (7,048 bytes). The old credits paths `assets/fonts/OFL-Fredoka.txt`,
+`assets/fonts/OFL-Nunito.txt` and `assets/fonts/LICENSE-DejaVu.txt` were inside
+the embedded pack, not on disk beside the EXE; `licenses/` is where all seven
+are readable beside the EXE now. All seven files are named in both export
+presets' `include_filter`, so every build also carries them inside the
+embedded pack.
 
 ### Engine
 
