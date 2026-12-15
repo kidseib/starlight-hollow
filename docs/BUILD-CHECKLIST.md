@@ -35,7 +35,7 @@ just the text in the summary.
 | 2 | `exit=` | `0` |
 | 3 | `fail-lines=` | `0` |
 | 4 | `tree=` | `clean` |
-| 5 | `entries=` against the `*.log` files in the folder | **equal** — 315 |
+| 5 | `entries=` against the `*.log` files in the folder, and `pass-lines=` against the actual `^PASS` lines in those logs | **equal and greater than zero** — 315, pass lines read since 332 |
 | 6 | `version_stamp.log` in the folder | **present and 0 `FAIL`** — 315 |
 | 7 | `git status --porcelain -- godot/` at export time | **empty** — 315 |
 | 8 | `git diff --quiet <gate commit>..HEAD -- godot/VERSION` | true, so a version bumped after the gate refuses |
@@ -65,7 +65,7 @@ cutter who hits one of them reads its own line rather than the commit line.
    **name the gate folder** or the export refuses:
 
    ```text
-   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1 -Gate build/qa/<fresh-dir> -Out build/windows-<n>-final
+   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1 -Gate build/qa/<fresh-dir> -Out build/windows-<n>-final -Transcript build/qa/<fresh-dir>-build.log
    ```
 
    A refusal prints one `REFUSED:` line, exits 2 and **writes no build folder**.
@@ -75,13 +75,14 @@ cutter who hits one of them reads its own line rather than the commit line.
    since 315 it also refuses a folder whose `entries=` does not match its logs, a
    folder with no clean `version_stamp.log`, and a tree with uncommitted changes
    under `godot/` at the moment of the export.
-4. **The seal carries three logs**, not two. Into `logs/`:
+4. **The seal carries four logs and the gate summary.** Into `logs/`:
 
    | log | what it proves |
    |---|---|
    | `headless.log` | the packed EXE boots with **0 `ERROR`, 0 `SCRIPT ERROR`, exit 0** |
    | `window.log` | the packed EXE boots windowed on the real GPU (checks, window size) |
    | `gl-fallback.log` | the same EXE boots on the `gl_compatibility` fallback, 0 `ERROR`, exit 0 |
+   | `build.log` | the guarded build's console transcript (`GATE OK`, export, credits, `SHA256SUMS`) — since 332 |
 
    Plus `suite-summary.txt` from step 2. A seal that is missing the headless log
    is a weaker seal than 11.59's, whatever its file count says.
@@ -91,8 +92,10 @@ cutter who hits one of them reads its own line rather than the commit line.
    powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/seal_check.ps1 -Seal godot/build/windows-<n>-final
    ```
 
-   It prints `present` or `MISSING` for each of the three logs and the `ERROR` and
-   `SCRIPT ERROR` count in the headless log, and exits 1 if any log is missing.
+   It prints `present` or `MISSING` for each of the four logs and the gate
+   summary, the `ERROR` and `SCRIPT ERROR` count in the headless log, and the
+   `GATE OK` and `Built` lines in the build transcript; it exits 1 if any record
+   is missing or bad.
    Then the usual hash work: `SHA256SUMS` over every shipped file, checked in place
    **and** from a fresh extraction made outside `godot/build/`.
 6. **Record it** in `docs/qa/<piece>-build-<version>.md`: the exact gate command

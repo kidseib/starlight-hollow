@@ -2,6 +2,12 @@
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1
 #   ... -Godot C:\tools\Godot_v4.7.2-stable_win64_console.exe -Out build\windows
+#   ... -Gate build/qa/332-suite -Out build/windows-11.63-final -Transcript build/qa/332-build.log
+#
+# 332: Assert-Gate now reads the `^PASS` lines in the gate folder's logs and
+# requires them to equal `pass-lines=` in suite-summary.txt, not just to count
+# the files. `-Transcript` keeps the build console output (GATE OK, export,
+# credits, SHA256SUMS) for the seal's logs/build.log.
 #
 # Uses the Godot binary on PATH, $env:GODOT, or the repository-local portable
 # toolchain in .toolchain/. The export preset ("Windows Desktop") keeps the
@@ -11,6 +17,7 @@ param(
     [string]$Godot = "",
     [string]$Out = "build/windows",
     [string]$Gate = "",
+    [string]$Transcript = "",
     [switch]$Console
 )
 
@@ -70,6 +77,10 @@ function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
     # (1) entries= was never compared with the folder. A summary typed by hand,
     # naming HEAD with entries=0 and no logs beside it, printed GATE OK. The
     # runner writes one *.log per entry, so entries= must equal that count.
+    # 332: the same check now reads the pass lines in those logs. `pass-lines=`
+    # must equal the real count of `^PASS` lines across the gate folder's
+    # `*.log` files and must be greater than zero, so a full forged folder with a
+    # made-up pass-lines number refuses instead of passing on file count alone.
     # (2) The folder was never required to hold the version test's own log, so a
     # gate that never ran version_stamp still passed. It must be present and read
     # 0 failure(s).
@@ -80,9 +91,18 @@ function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
     #
     # These run before the version and commit rules on purpose: a cutter who hits
     # one of them needs its own line, not the commit line.
-    $logCount = @(Get-ChildItem -LiteralPath $gateDir -Filter "*.log" -File).Count
+    $gateLogs = @(Get-ChildItem -LiteralPath $gateDir -Filter "*.log" -File)
+    $logCount = $gateLogs.Count
     if ([string]$field['entries'] -ne [string]$logCount) {
         Write-Output ("REFUSED: the gate summary says entries={0} but the folder holds {1} *.log file(s). A gate folder is the runner's own -Out folder; a summary with no logs behind it is not a gate." -f $field['entries'], $logCount)
+        exit 2
+    }
+    $actualPass = 0
+    foreach ($gateLog in $gateLogs) {
+        $actualPass += @(Select-String -Path $gateLog.FullName -Pattern '^PASS' -List:$false).Count
+    }
+    if ([string]$field['pass-lines'] -ne [string]$actualPass -or $actualPass -le 0) {
+        Write-Output ("REFUSED: the gate summary says pass-lines={0} but the folder's {1} *.log file(s) hold {2} ^PASS line(s). The guard reads the pass lines, not only the log count." -f $field['pass-lines'], $logCount, $actualPass)
         exit 2
     }
     $versionLog = Join-Path $gateDir "version_stamp.log"
@@ -122,8 +142,13 @@ function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "../../..")).Path
+$transcriptStarted = $false
 Push-Location $root
 try {
+    if ($Transcript) {
+        Start-Transcript -Path $Transcript -Force | Out-Null
+        $transcriptStarted = $true
+    }
     Assert-Gate $Gate $root
     if (-not $Godot) {
         if ($env:GODOT) { $Godot = $env:GODOT }
@@ -243,5 +268,8 @@ try {
     Write-Output ("SHA256SUMS {0} line(s), all verified: {1}" -f $rows.Count, (($rows | ForEach-Object { $_.Path }) -join ', '))
 }
 finally {
+    if ($transcriptStarted) {
+        try { Stop-Transcript | Out-Null } catch { }
+    }
     Pop-Location
 }

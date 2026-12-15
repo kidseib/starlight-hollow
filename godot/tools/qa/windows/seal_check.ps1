@@ -1,4 +1,6 @@
-# 312: say which of the three seal logs are present.
+# 312: say which of the seal logs are present. 332 adds the build console
+# transcript (logs/build.log) as a required record beside the three boots and
+# the gate summary.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/seal_check.ps1 -Seal godot/build/windows-11.60-final
 #
@@ -19,7 +21,8 @@ $root = (Resolve-Path -LiteralPath $Seal).Path
 $required = @(
     @{ Name = "logs/headless.log"; Why = "the packed EXE's headless boot" },
     @{ Name = "logs/window.log"; Why = "the packed EXE's windowed boot" },
-    @{ Name = "logs/gl-fallback.log"; Why = "the packed EXE's gl_compatibility boot" }
+    @{ Name = "logs/gl-fallback.log"; Why = "the packed EXE's gl_compatibility boot" },
+    @{ Name = "logs/build.log"; Why = "the guarded build's console transcript" }
 )
 
 Write-Output "seal  $root"
@@ -35,6 +38,15 @@ foreach ($entry in $required) {
             Write-Output ("         headless.log lines: ERROR={0} SCRIPT ERROR={1}" -f $errors, $scriptErrors)
             if ($errors -ne 0 -or $scriptErrors -ne 0) {
                 Write-Output "         the headless boot must read 0 ERROR and 0 SCRIPT ERROR"
+                $missing++
+            }
+        }
+        elseif ($entry.Name -eq "logs/build.log") {
+            $gateLines = @(Select-String -Path $path -Pattern 'GATE OK ').Count
+            $builtLines = @(Select-String -Path $path -Pattern 'Built ').Count
+            Write-Output ("         build.log lines: GATE OK={0} Built={1}" -f $gateLines, $builtLines)
+            if ($gateLines -lt 1 -or $builtLines -lt 1) {
+                Write-Output "         the build transcript must record the GATE OK line and the Built line"
                 $missing++
             }
         }
@@ -56,8 +68,8 @@ else {
 }
 
 if ($missing -gt 0) {
-    Write-Output "SEAL INCOMPLETE: $missing of 4 required records missing or bad. See docs/BUILD-CHECKLIST.md step 4."
+    Write-Output "SEAL INCOMPLETE: $missing of 5 required records missing or bad. See docs/BUILD-CHECKLIST.md step 4."
     exit 1
 }
-Write-Output "SEAL LOGS OK: headless, windowed, fallback and the gate summary are all present"
+Write-Output "SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present"
 exit 0
