@@ -27,6 +27,20 @@ var adventure_goal := ""
 var adventure_hidden := false
 var berries := 0
 var sparkles := 0
+## 331: the opening-arc star tally and the star tokens that fly into it. It counts
+## FunPass ORBS taken this visit (not save sparkles, which are the adventure card
+## counter and stay unchanged). The tally only shows in the three opening zones.
+var pickup_tally := 0
+var pickup_tally_visible := false
+var pickup_zone := "__initial__"
+var star_flights: Array = []
+var tally_bump := 0.0
+var tally_flash := 0.0
+var streak_text := ""
+var streak_timer := 0.0
+var star_flights_started := 0
+var star_flights_landed := 0
+var tally_bumps := 0
 var using_whisk := false
 var basket_count := 0
 var import_button: Button
@@ -268,6 +282,18 @@ func _process(delta: float) -> void:
 		hint_time = maxf(0.0, hint_time - delta)
 		if hint_time <= 0.0:
 			hint_text = ""
+		tally_bump = maxf(0.0, tally_bump - delta * 3.2)
+		tally_flash = maxf(0.0, tally_flash - delta * 2.2)
+		streak_timer = maxf(0.0, streak_timer - delta)
+		if streak_timer <= 0.0:
+			streak_text = ""
+		for flight: Dictionary in star_flights:
+			flight["age"] = float(flight["age"]) + delta
+		for i in range(star_flights.size() - 1, -1, -1):
+			var done: Dictionary = star_flights[i]
+			if float(done["age"]) >= float(done["dur"]):
+				star_flights.remove_at(i)
+				_land_star(done)
 	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled
 	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
@@ -574,6 +600,47 @@ func _draw() -> void:
 		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
 	elif complete and not adventure_hidden:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
+	# 331: each orb taken sends one star from the orb's place on screen up to this
+	# top-right tally. The tally appears on the first landing and bumps and flashes
+	# with each one; every third quick take adds a short "N in a row!" line.
+	if pickup_tally_visible and pickup_tally > 0:
+		var chip_center := Vector2(size.x - 78.0, 50.0)
+		var grow := 1.0 + tally_bump * 0.35
+		var label := "✦ %d" % pickup_tally
+		var chip_font_size := int(round(22.0 * grow)) + int(round(tally_bump * 4.0))
+		var chip_font := get_theme_default_font()
+		var chip_w := chip_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, chip_font_size).x
+		var box := Rect2(chip_center - Vector2(chip_w * 0.5 + 18.0, 18.0 * grow), Vector2(chip_w + 36.0, 36.0 * grow))
+		var rim := Color("#ffd98b").lerp(Color("#fff7d6"), tally_flash)
+		var fill := Color("#25273ee8").lerp(Color("#4a3a2ae8"), tally_flash * 0.7)
+		draw_style_box(_panel(fill, rim, int(16.0 + tally_bump * 6.0)), box)
+		if tally_bump > 0.01:
+			var ring_r := 26.0 + (1.0 - tally_bump) * 34.0
+			draw_arc(chip_center, ring_r, 0.0, TAU, 28, Color("#ffe7aa", tally_bump * 0.85), 2.5, true)
+		_text(chip_center, label, chip_font_size, Color("#ffe7aa").lerp(Color("#ffffff"), tally_flash))
+		if streak_timer > 0.0 and not streak_text.is_empty():
+			var s_font := get_theme_default_font()
+			var s_w := s_font.get_string_size(streak_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+			var s_x := minf(chip_center.x, size.x - s_w * 0.5 - 26.0)
+			var s_alpha := clampf(streak_timer * 2.5, 0.0, 1.0)
+			var badge_w := s_w + 26.0
+			draw_style_box(_panel(Color(0.11, 0.12, 0.20, 0.86 * s_alpha), Color(1.0, 0.85, 0.55, 0.85 * s_alpha), 12), Rect2(s_x - badge_w * 0.5, chip_center.y + 30.0, badge_w, 30.0))
+			_text(Vector2(s_x, chip_center.y + 45.0), streak_text, 18, Color(1.0, 0.95, 0.80, s_alpha))
+	for flight: Dictionary in star_flights:
+		var t := clampf(float(flight["age"]) / float(flight["dur"]), 0.0, 1.0)
+		var e := t * t * (3.0 - 2.0 * t)
+		var from: Vector2 = flight["from"]
+		var to: Vector2 = flight["to"]
+		var lift := 80.0 + (34.0 if bool(flight["big"]) else 0.0)
+		var control := Vector2(lerpf(from.x, to.x, 0.5), minf(from.y, to.y) - lift)
+		var p := from.lerp(control, e).lerp(control.lerp(to, e), e)
+		var star_size := (34.0 if bool(flight["big"]) else 28.0) + sin(t * PI) * 6.0
+		draw_circle(p, star_size * 0.62, Color(1.0, 0.86, 0.46, 0.24 * (1.0 - t * 0.6)))
+		var star_fs := int(round(star_size))
+		var glyph_font := get_theme_default_font()
+		var glyph_w := glyph_font.get_string_size("✦", HORIZONTAL_ALIGNMENT_LEFT, -1, star_fs).x
+		var glyph_color := Color("#fff2b4").lerp(Color("#ffffff"), e * 0.55)
+		draw_string(glyph_font, p + Vector2(-glyph_w * 0.5, glyph_font.get_ascent(star_fs) * 0.42), "✦", HORIZONTAL_ALIGNMENT_LEFT, -1, star_fs, glyph_color)
 	# The prompt belongs to the thing in front of the child, so it follows the
 	# caption card, not the caption timer. Piece 231 found the bug this fixes: a
 	# timer that was running with no card on the screen (captions switched off in
@@ -665,6 +732,57 @@ func set_adventure(area: String, goal: String, starberries: int, collected_spark
 func set_opening(found: int, total: int) -> void:
 	opening_count = found
 	opening_total = total
+
+
+## 331: reset the opening-arc star tally when the zone changes. A flight already
+## in the air belongs to the zone that sent it; the zone leaving drops it.
+func sync_pickup_tally(zone_id: String, count: int) -> void:
+	if zone_id == pickup_zone:
+		return
+	pickup_zone = zone_id
+	pickup_tally = maxi(0, count)
+	pickup_tally_visible = zone_id in ["meadow", "grove", "words"]
+	star_flights.clear()
+	tally_bump = 0.0
+	tally_flash = 0.0
+	streak_text = ""
+	streak_timer = 0.0
+	queue_redraw()
+
+
+## 331: one orb was taken. Start a star at the orb's screen position and arc it
+## to the top-right tally. The tally itself only goes up when the star lands, so
+## the bump is seen at the same moment as the number.
+func prize_flight(world_pos: Vector3, big: bool, streak: int, total: int) -> void:
+	if not is_instance_valid(explorer) or not is_instance_valid(explorer.camera):
+		return
+	var start := Vector2(size.x * 0.5, size.y * 0.62)
+	if not explorer.camera.is_position_behind(world_pos):
+		start = explorer.camera.unproject_position(world_pos)
+	start.x = clampf(start.x, 28.0, size.x - 28.0)
+	start.y = clampf(start.y, 28.0, size.y - 28.0)
+	var target := Vector2(size.x - 78.0, 50.0)
+	if star_flights.size() >= 8:
+		star_flights.pop_front()
+	star_flights.append({
+		"from": start, "to": target, "age": 0.0,
+		"dur": 0.56 if not big else 0.68,
+		"big": big, "streak": streak, "total": total,
+	})
+	star_flights_started += 1
+	queue_redraw()
+
+
+func _land_star(flight: Dictionary) -> void:
+	pickup_tally += 1
+	tally_bump = 1.0
+	tally_flash = 1.0
+	tally_bumps += 1
+	star_flights_landed += 1
+	var streak := int(flight.get("streak", 1))
+	if streak >= 3 and streak % 3 == 0:
+		streak_text = "%d in a row!" % streak
+		streak_timer = 1.15
 
 
 ## The world writes its prompts with keyboard words. A pad shows its own.

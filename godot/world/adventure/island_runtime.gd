@@ -4,6 +4,13 @@ extends Node3D
 const StaticBatch = preload("res://world/static_geometry_batch.gd")
 
 signal narrated(line: Array)
+## 331: a FunPass orb was taken. The meadow forwards this to the HUD so a star
+## can fly to the tally and the tally can bump.
+signal prize_taken(at: Vector3, big: bool, streak: int, total: int)
+## 331: the zone lantern was lit; `opened` lists destinations whose arch opened
+## in this island, and `hold` is true only for the real aim-and-hold path so
+## direct QA calls keep their framing.
+signal relit_beat(zone: String, lantern_at: Vector3, opened: Array, hold: bool)
 signal lesson_completed(lesson: LessonStation)
 signal portal_reached(destination: String)
 signal berry_collected
@@ -38,6 +45,9 @@ var checkpoint: AdventureSave
 var definition: Dictionary
 var lessons: Array[LessonStation] = []
 var portals: Array[Node3D] = []
+## 331: portal-opening pulse counters for the focused feel probe.
+var portal_open_events := 0
+var portal_pulses_done := 0
 var opening_lamp
 var ledge: Node3D = null
 ## The two new ways to move (162). Both live in the Falls.
@@ -643,6 +653,28 @@ func tick(delta: float, explorer: Explorer) -> void:
 			friend.rotation.y = atan2(look.x - friend.position.x, look.z - friend.position.z)
 	for portal in portals:
 		var swirl: MeshInstance3D = portal.get_meta("swirl")
+		var pulse_t := float(portal.get_meta("open_pulse", -1.0))
+		if pulse_t >= 0.0:
+			pulse_t += delta
+			var k := clampf(pulse_t / 0.9, 0.0, 1.0)
+			var swell := sin(k * PI)
+			swirl.scale = Vector3.ONE * (1.0 + 1.15 * swell)
+			var glow_mat = portal.get_meta("glow_mat", null)
+			if glow_mat is StandardMaterial3D:
+				glow_mat.emission_energy_multiplier = 0.42 + 1.9 * swell
+			var veil_mat = portal.get_meta("veil_mat", null)
+			if veil_mat is StandardMaterial3D:
+				veil_mat.albedo_color = Color(veil_mat.albedo_color.r, veil_mat.albedo_color.g, veil_mat.albedo_color.b, 0.19 + 0.26 * swell)
+			if k >= 1.0:
+				swirl.scale = Vector3.ONE
+				if glow_mat is StandardMaterial3D:
+					glow_mat.emission_energy_multiplier = 0.42
+				if veil_mat is StandardMaterial3D:
+					veil_mat.albedo_color = Color(veil_mat.albedo_color.r, veil_mat.albedo_color.g, veil_mat.albedo_color.b, 0.19)
+				portal.set_meta("open_pulse", -1.0)
+				portal_pulses_done += 1
+			else:
+				portal.set_meta("open_pulse", pulse_t)
 		swirl.rotate_y(delta * 0.45)
 		var gap := explorer.position.distance_to(portal.position)
 		if portal.get_meta("locked"):
@@ -3020,6 +3052,9 @@ func _add_zone_lantern() -> void:
 	zone_lantern.name = "ZoneLantern"
 	zone_lantern.setup(self, id, at, String(spec.next), spec.light, spec.leave)
 	zone_lantern.lit.connect(func(_zone: String, line: Array) -> void: narrated.emit(line))
+	zone_lantern.relit_beat.connect(func(zone: String, opened: Array, hold: bool) -> void:
+		relit_beat.emit(zone, zone_lantern.global_position, opened, hold)
+	)
 	zone_lantern.eater_state.connect(func(dark: bool) -> void: lantern_state.emit(dark))
 	add_child(zone_lantern)
 
@@ -3068,10 +3103,13 @@ func _add_portal(spec: Dictionary) -> void:
 	swirl.rotation.x = PI / 2
 	swirl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	arch.set_meta("swirl", swirl)
+	arch.set_meta("glow_mat", glow)
 	var veil := glow.duplicate() as StandardMaterial3D
 	veil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	veil.albedo_color.a = 0.19
+	arch.set_meta("veil_mat", veil)
 	Scenery.orb(arch, 1.75, Vector3(0, 1.88, 0), veil).scale = Vector3(1, 1.06, 0.065)
+	arch.set_meta("open_pulse", -1.0)
 	if locked:
 		var thicket := Node3D.new()
 		arch.add_child(thicket)
@@ -3609,6 +3647,9 @@ func _add_fun_pass() -> void:
 	fun_pass.name = "FunPass"
 	fun_pass.setup(id, definition, checkpoint, get_tree().get_first_node_in_group("explorer") as Explorer, Callable(self, "_ground_at"))
 	fun_pass.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+	fun_pass.prize_taken.connect(func(at: Vector3, big: bool, streak: int, total: int) -> void:
+		prize_taken.emit(at, big, streak, total)
+	)
 	add_child(fun_pass)
 
 
@@ -3645,6 +3686,8 @@ func refresh_portals() -> Array[String]:
 		if portal.get_meta("locked") and checkpoint.island_unlocked(destination):
 			portal.set_meta("locked", false)
 			portal.set_meta("told", false)
+			portal.set_meta("open_pulse", 0.0)
+			portal_open_events += 1
 			var thicket: Node = portal.get_meta("thicket")
 			if is_instance_valid(thicket):
 				thicket.queue_free()

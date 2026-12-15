@@ -1927,6 +1927,8 @@ func _build_island(id: String) -> void:
 	island.hour_hinted.connect(_queue_or_record)
 	island.bundle_gathered.connect(garden.gather)
 	island.lantern_lit.connect(_on_lantern_lit)
+	island.prize_taken.connect(_on_fun_prize)
+	island.relit_beat.connect(_on_relit_beat)
 	island.lantern_state.connect(func(dark: bool) -> void:
 		if is_instance_valid(sound):
 			sound.set_eater(dark)
@@ -2654,6 +2656,8 @@ func _travel_behind_veil(id: String) -> void:
 
 func _travel(id: String) -> void:
 	var previous := island.id
+	if is_instance_valid(explorer):
+		explorer.cancel_beat_look()
 	_load_island(id, previous)
 	progress.zone = id
 	progress.write()
@@ -2951,16 +2955,16 @@ func _update_prompt() -> void:
 		hud.set_prompt(message)
 		return
 	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
-		message = "✦  Plant the golden star at the Star Tree"
+		message = "✦  Plant the star at the tree"
 	elif island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
 			var count := progress.sunbeam_count()
 			if count == 0 and not opening.rescue_ready:
-				message = "Q  Leafwhisk  •  hold ✦ near a vine"
+				message = "Q  Hold ✦ on the vines"
 			elif count == 0:
 				message = "✦  Zap Mossy Puff"
 			elif count == 1:
-				message = "↑  Jump into the sunbeam"
+				message = "↑  Catch the sunbeam"
 			elif count == 2:
 				message = "✦  Zap the golden bud"
 	else:
@@ -2976,11 +2980,11 @@ func _update_prompt() -> void:
 			message = island.quest.nearby_prompt(explorer.position)
 		if message.is_empty() and island.id == "meadow" and is_instance_valid(station):
 			if station.solved and explorer.position.distance_to(station.position) < 7.0:
-				message = "↻  Zap the sign to play again"
+				message = "↻  Play again"
 		if message.is_empty():
 			var nearest := island.nearest_lesson(explorer.position)
 			if nearest and nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
-				message = "↻  Zap the sign to play again"
+				message = "↻  Play again"
 			# The opening arc uses the warm prop cue instead of the old
 			# "Zap a sign" line. That sentence was the clearest surviving piece
 			# of worksheet UI in the first ten minutes.
@@ -3102,6 +3106,9 @@ func _refresh_status() -> void:
 	# child who just finished the path.
 	if is_instance_valid(star_finale):
 		star_finale.refresh()
+	if is_instance_valid(island) and is_instance_valid(hud):
+		var fp = island.get("fun_pass")
+		hud.sync_pickup_tally(island.id, int(fp.taken_count) if is_instance_valid(fp) else 0)
 	var chapter: Dictionary = island.definition.get("chapter", {})
 	var title: String = "%s  •  %s" % [chapter.get("title", island.definition.name), island.definition.name]
 	var count := progress.stars.size()
@@ -3740,6 +3747,24 @@ func _drop_stale_opening_lines() -> void:
 				continue
 		keep.append(queued)
 	line_queue = keep
+
+
+func _on_fun_prize(at: Vector3, big: bool, streak: int, total: int) -> void:
+	if is_instance_valid(hud):
+		hud.prize_flight(at, big, streak, total)
+	print("FEEL331 TAKE at=(%.2f,%.2f,%.2f) big=%s streak=%d total=%d" % [at.x, at.y, at.z, str(big), streak, total])
+
+
+func _on_relit_beat(zone: String, lantern_at: Vector3, opened: Array, hold: bool) -> void:
+	if is_instance_valid(sound):
+		sound.effect("relight")
+	if hold and is_instance_valid(explorer) and explorer.active and not explorer.reduced_motion:
+		explorer.begin_beat_look(lantern_at + Vector3.UP * 1.72, 1.25)
+	print("FEEL331 RELIGHT zone=%s opened=%s hold=%s sound=%s beat=%.2f" % [
+		zone, str(opened), str(hold),
+		sound.last_effect if is_instance_valid(sound) else "-",
+		explorer.beat_look_time if is_instance_valid(explorer) else 0.0,
+	])
 
 
 func _on_lantern_lit(_id: String) -> void:

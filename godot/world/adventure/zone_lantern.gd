@@ -11,6 +11,10 @@ extends Node3D
 ## quest panel: the lantern is the door, and its light is the reward.
 
 signal lit(zone: String, line: Array)
+## 331: emitted after every relight. `opened` lists destinations whose arch
+## opened in this island; `hold` is true only when the child completed the real
+## aim-and-hold, so direct QA `_pay()` calls keep their camera and timing.
+signal relit_beat(zone: String, opened: Array, hold: bool)
 signal near(zone: String)
 signal eater_state(dark: bool)
 
@@ -34,6 +38,11 @@ var pool_mat: StandardMaterial3D
 var pool_in: MeshInstance3D
 var pool_in_mat: StandardMaterial3D
 var target: ZapTarget
+var flash_ring: MeshInstance3D
+var ring_mat: StandardMaterial3D
+var relight_burst: CPUParticles3D
+var relights := 0
+var _ring_t := -1.0
 var dark_paper: StandardMaterial3D
 var warm_paper: StandardMaterial3D
 var dark_ember: StandardMaterial3D
@@ -131,6 +140,53 @@ func _build() -> void:
 	target = ZapTarget.new(Vector3(1.6, 1.9, 1.6))
 	add_child(target)
 	target.position = Vector3(0, 1.72, 0)
+	_build_relight_fx()
+
+
+## 331: the relight's growing ring and sparkle burst are built once, hidden,
+## and reused. First draw is paid inside the boot warmup, not on the relight.
+func _build_relight_fx() -> void:
+	ring_mat = StandardMaterial3D.new()
+	ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ring_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	ring_mat.albedo_color = Color(1.0, 0.86, 0.54, 0.85)
+	ring_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	flash_ring = Scenery.ring(self, 0.72, 0.055, Vector3(0, 1.72, 0), ring_mat)
+	flash_ring.rotation.x = PI * 0.5
+	flash_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	flash_ring.visible = false
+	relight_burst = CPUParticles3D.new()
+	relight_burst.name = "RelightBurst"
+	relight_burst.amount = 20
+	relight_burst.lifetime = 0.85
+	relight_burst.one_shot = true
+	relight_burst.explosiveness = 0.95
+	relight_burst.local_coords = false
+	relight_burst.direction = Vector3.UP
+	relight_burst.spread = 70.0
+	relight_burst.initial_velocity_min = 0.9
+	relight_burst.initial_velocity_max = 2.3
+	relight_burst.gravity = Vector3(0, -2.8, 0)
+	relight_burst.scale_amount_min = 0.35
+	relight_burst.scale_amount_max = 0.85
+	relight_burst.color = Color("#ffe9b0")
+	var mote := SphereMesh.new()
+	mote.radius = 0.045
+	mote.height = 0.09
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#ffe9b0"), 1.8)
+	relight_burst.mesh = mote
+	relight_burst.position = Vector3(0, 1.72, 0)
+	add_child(relight_burst)
+	relight_burst.visible = false
+	relight_burst.emitting = false
+	relight_burst.finished.connect(func() -> void:
+		if is_instance_valid(relight_burst):
+			relight_burst.visible = false
+			relight_burst.emitting = false
+	)
 
 
 func _apply_state(flash: bool) -> void:
@@ -177,9 +233,18 @@ func tick(delta: float, child: Node3D) -> void:
 	flare = maxf(0.0, flare - delta * 0.9)
 	if is_lit:
 		pulse = 0.5 + 0.5 * sin(clock * 1.4)
-		glow.light_energy = 0.62 + pulse * 0.12 + flare * 1.1
-		glow.omni_range = 6.0 + flare * 3.0
-		halo.scale = Vector3.ONE * (1.0 + flare * 0.3)
+		glow.light_energy = 0.62 + pulse * 0.12 + flare * 1.6
+		glow.omni_range = 6.0 + flare * 3.5
+		halo.scale = Vector3.ONE * (1.0 + flare * 0.55)
+		if _ring_t >= 0.0 and is_instance_valid(flash_ring):
+			_ring_t += delta / 0.85
+			var k := clampf(_ring_t, 0.0, 1.0)
+			var s := 0.45 + 1.85 * (1.0 - pow(1.0 - k, 2.0))
+			flash_ring.scale = Vector3(s, s, s)
+			ring_mat.albedo_color = Color(1.0, 0.86, 0.54, (1.0 - k) * 0.85)
+			if k >= 1.0:
+				_ring_t = -1.0
+				flash_ring.visible = false
 		if pool_t < 1.0:
 			pool_t = minf(1.0, pool_t + delta / POOL_SECONDS)
 			_apply_pool()
@@ -221,16 +286,31 @@ func _hold_step(delta: float, child) -> void:
 	if warm != null:
 		warm.emission_energy_multiplier = 0.18 + hold * 2.2
 	if hold >= 1.0:
-		_pay()
+		_pay(true)
 
 
-func _pay() -> void:
+## 331: `with_hold` is true only from the real hold. It still fires the flash,
+## ring, burst, sound and portal pulse on direct calls, but only a real hold
+## asks the camera to stay on the lantern for a beat.
+func _pay(with_hold := false) -> void:
 	if is_lit:
 		return
 	is_lit = true
+	relights += 1
 	hold = 1.0
 	flare = 1.0
 	pool_t = 0.0
+	var child = get_tree().get_first_node_in_group("explorer")
+	var still: bool = child != null and bool(child.get("reduced_motion"))
+	if not still and is_instance_valid(flash_ring):
+		_ring_t = 0.0
+		flash_ring.scale = Vector3.ONE * 0.45
+		ring_mat.albedo_color = Color(1.0, 0.86, 0.54, 0.85)
+		flash_ring.visible = true
+	if not still and is_instance_valid(relight_burst):
+		relight_burst.visible = true
+		relight_burst.restart()
+		relight_burst.emitting = true
 	if pool != null:
 		_apply_pool()
 	host.checkpoint.story["lantern-" + zone] = true
@@ -243,8 +323,9 @@ func _pay() -> void:
 	# re-applied so fog and ambient move to their new measured values.
 	if is_instance_valid(host.hour):
 		host.hour.apply_hour(host.hour.hour_key, false)
-	host.refresh_portals()
+	var opened: Array = host.refresh_portals()
 	lit.emit(zone, line)
+	relit_beat.emit(zone, opened, with_hold)
 
 
 func is_lantern_lit() -> bool:

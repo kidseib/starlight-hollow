@@ -203,10 +203,21 @@ var puff_lifts := 0
 var wind: WindPuff
 const PUFF_LIFT_SPEED := 5.6
 var feedback_events := 0
+## 331: a short camera beat for the relight/portal moment. It keeps the child
+## active (so the world keeps ticking) but ignores movement, jump and zap and
+## eases yaw/pitch onto the lantern; reduced motion skips it entirely.
+var beat_look_time := 0.0
+var beat_look_target := Vector3.ZERO
+var beat_look_starts := 0
+var beat_look_ends := 0
 var camera_push := Vector3.ZERO
 var _camera_probe: SphereShape3D
 ## Movement targets, kept here so the feel harness and the game cannot drift.
 ## 6.8 m/s is a run a child can steer, not a walk; 58 m/s^2 reaches it in 0.12 s.
+## 331 tried 62/66 here: it shifted the Falls ledge approach enough that the
+## third-person camera clipped the wall in the headless suite, so acceleration
+## and friction stay as they were; only the coyote and jump buffer widen for
+## small hands and the landing squash dips a little deeper.
 const WALK_SPEED := 6.8
 const GROUND_ACCEL := 58.0
 const AIR_ACCEL := 34.0
@@ -216,8 +227,8 @@ const JUMP_SPEED := 7.4
 const JUMP_CUT := 0.55
 const APEX_GRAVITY := 0.58
 const APEX_WINDOW := 1.25
-const COYOTE_TIME := 0.18
-const JUMP_BUFFER_TIME := 0.18
+const COYOTE_TIME := 0.20
+const JUMP_BUFFER_TIME := 0.20
 const GLIDE_FALL := -1.35
 const GLIDE_GRAVITY := 5.2
 const GLIDE_CARRY := 7.8
@@ -625,13 +636,39 @@ func _physics_process(delta: float) -> void:
 		_set_glide_look(delta)
 		_drive_body(delta)
 		return
-	var move := Input.get_vector("left", "right", "forward", "back") + thumb
-	var joy := Input.get_connected_joypads()
-	if not joy.is_empty():
-		move += _stick(joy[0], JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
-		_look(_stick(joy[0], JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y) * delta * 2.1)
-	move = move.limit_length()
-	var direction := basis * Vector3(move.x, 0, move.y)
+	var holding_beat := beat_look_time > 0.0
+	if holding_beat:
+		beat_look_time = maxf(0.0, beat_look_time - delta)
+		pending_jump = false
+		pending_zap = false
+		pending_puff = false
+		jump_hold = false
+		jump_buffer = 0.0
+		var beat_eye := global_position + Vector3(0, 1.45, 0)
+		var to_look := beat_look_target - beat_eye
+		if to_look.length_squared() > 0.01:
+			var want_yaw := atan2(-to_look.x, -to_look.z)
+			var want_pitch := clampf(atan2(to_look.y, Vector2(to_look.x, to_look.z).length()), -0.55, 0.65)
+			var ease := 1.0 - exp(-delta * 9.0)
+			rotation.y = lerp_angle(rotation.y, want_yaw, ease)
+			look_pitch = lerp(look_pitch, want_pitch, ease)
+		camera_lead_yaw = lerp(camera_lead_yaw, 0.0, 1.0 - exp(-delta * 12.0))
+		if not third_person:
+			camera.rotation.x = look_pitch
+			camera.rotation.y = camera_lead_yaw
+		if beat_look_time <= 0.0:
+			beat_look_ends += 1
+	var move := Vector2.ZERO
+	if not holding_beat:
+		move = Input.get_vector("left", "right", "forward", "back") + thumb
+		var joy := Input.get_connected_joypads()
+		if not joy.is_empty():
+			move += _stick(joy[0], JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
+			_look(_stick(joy[0], JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y) * delta * 2.1)
+		move = move.limit_length()
+	var direction := Vector3.ZERO
+	if not holding_beat:
+		direction = basis * Vector3(move.x, 0, move.y)
 	var grounded := is_on_floor()
 	# A jump that meets a stone lip pulls the child up. No button of its own:
 	# the lip is caught while the child is in the air, which is the moment
@@ -780,8 +817,8 @@ func _physics_process(delta: float) -> void:
 		pad_bob_v = 0.0
 	land_timer = maxf(0.0, land_timer - delta)
 	land_squash = move_toward(land_squash, 0.0, delta * 4.5)
-	body.scale = body_base_scale * Vector3(1.0 + 0.05 * land_squash,
-		1.0 - 0.10 * land_squash, 1.0 + 0.05 * land_squash)
+	body.scale = body_base_scale * Vector3(1.0 + 0.065 * land_squash,
+		1.0 - 0.13 * land_squash, 1.0 + 0.065 * land_squash)
 	# A leaf pad under her feet throws her far above a jump. Asked only on the
 	# floor, so one landing can only ever fire one pad.
 	if is_on_floor() and velocity.y <= 0.2 and grab_state == 0:
@@ -1046,6 +1083,8 @@ func look_gain_per_pixel() -> float:
 
 
 func _look(amount: Vector2) -> void:
+	if beat_look_time > 0.0:
+		return
 	rotate_y(-amount.x * sensitivity)
 	look_pitch = clampf(look_pitch - amount.y * sensitivity, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)
 	if not third_person:
@@ -1195,6 +1234,32 @@ func open_vista(amount := 6.0, seconds := 1.2, hold := 12.0) -> void:
 	vista_target = amount
 	vista_hold = hold
 	vista_rate = amount / maxf(seconds, 0.05)
+
+
+## 331: a short camera gesture for the relight/portal payoff. The child stays
+## active so the world keeps ticking, but movement, jump and zap rest for the
+## beat while the view eases onto the point. It ends on time and control returns
+## on the same facing; reduced motion skips it so no camera motion is forced.
+func begin_beat_look(point: Vector3, seconds := 1.25) -> void:
+	if reduced_motion or seconds <= 0.0:
+		return
+	beat_look_target = point
+	beat_look_time = seconds
+	beat_look_starts += 1
+	velocity.x = 0.0
+	velocity.z = 0.0
+	gliding = false
+	jump_buffer = 0.0
+	pending_jump = false
+	pending_zap = false
+	pending_puff = false
+	jump_hold = false
+
+
+func cancel_beat_look() -> void:
+	if beat_look_time > 0.0:
+		beat_look_time = 0.0
+		beat_look_ends += 1
 
 
 func _switch_tool() -> void:

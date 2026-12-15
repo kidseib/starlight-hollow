@@ -41,6 +41,10 @@ var step_zone := "grass"
 var bus_volume := 1.0
 var zone := ""
 var ducked := false
+## 331: the last effect asked for and how many have been asked for, so a probe
+## can name the cue that played without listening (the suite uses Dummy audio).
+var last_effect := ""
+var effect_plays := 0
 
 
 func _ready() -> void:
@@ -78,6 +82,10 @@ func _ready() -> void:
 		# the game answers with this shape. It carries the whole reward: a find has
 		# no line (see `found_secret.gd`).
 		"find": _tone([783.99, 1046.5], 0.55, 0.16),
+		# 331: the zone lantern catches and its way opens. A warm rising chord
+		# that ends high and clear; it answers both the relight flash and the
+		# portal ring pulse with one sound, so the moment is never muddy.
+		"relight": _tone([392.0, 523.25, 659.25, 783.99, 1046.5, 1567.98], 1.35, 0.22, 0.04),
 		"route-note-1": _tone([659.25], 0.18, 0.18),
 		"route-note-2": _tone([783.99], 0.18, 0.18),
 		"route-note-3": _tone([987.77], 0.18, 0.18),
@@ -352,6 +360,8 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 func effect(key: String) -> void:
 	if not clips.has(key):
 		return
+	last_effect = key
+	effect_plays += 1
 	var bus_db := linear_to_db(maxf(bus_volume, 0.0001))
 	if key.begins_with("step"):
 		steps.stream = clips[key]

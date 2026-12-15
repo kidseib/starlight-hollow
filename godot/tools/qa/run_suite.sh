@@ -18,6 +18,7 @@ TESTS=(
   "slice||tests/slice_smoke.gd"
   "movement||tests/movement_smoke.gd"
   "movement_feel||tests/movement_feel_smoke.gd"
+  "game_feel||tests/game_feel_smoke.gd"
   "first_sixty||tests/first_sixty_smoke.gd"
   "collision||tests/collision_smoke.gd"
   "bridge_cross||tools/qa/qa_bridge_cross.gd"

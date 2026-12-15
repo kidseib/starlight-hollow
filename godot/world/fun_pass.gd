@@ -7,6 +7,7 @@ extends Node3D
 ## already uses, so density follows the walk instead of clustering at stations.
 
 signal narrated(line: Array)
+signal prize_taken(at: Vector3, big: bool, streak: int, total: int)
 
 const StaticBatch = preload("res://world/static_geometry_batch.gd")
 const PICKUP_GAP := 12.0
@@ -18,6 +19,24 @@ const BASE_RATE := 22050
 ## at 0.88 m and 0.43 m; the 8 elevated pickups sit at 1.60 m (1.49–1.71 m with
 ## the bob), above a child's head, so those stay on the aimed zap only.
 const WALK_IN_MAX_BASE_HEIGHT := 1.10
+## 331: a rise of sparkle feedback for a child who takes orbs quickly. The window
+## is generous enough for a walk between route pickups; the pitch, burst and
+## camera kick grow with the streak and cap at five. Every third take adds the
+## high flourish notes and the HUD "N in a row!" line.
+const STREAK_WINDOW := 2.5
+const STREAK_FLOURISH_EVERY := 3
+const STREAK_CAP := 5
+## 331: a quiet diegetic wisp of sparkles points toward the next orb, portal or
+## dark lantern only after the child has stood still for a few seconds.
+const GUIDE_IDLE := 3.8
+const GUIDE_COOLDOWN := 4.5
+const GUIDE_RANGE := 30.0
+const FLASH_POOL := 4
+## 331: short rising chimes, synthesised once at boot. Normal, big and streak.
+const CHIME_NOTES := [880.0, 1174.66, 1567.98]
+const CHIME_BIG_NOTES := [987.77, 1318.51, 1975.53]
+const CHIME_STREAK_NOTES := [880.0, 1174.66, 1567.98, 2093.0, 2637.0]
+const GUIDE_NOTES := [1046.5, 1318.51]
 
 var zone_id := ""
 var definition: Dictionary
@@ -38,8 +57,23 @@ var clatter_count := 0
 var bonk_count := 0
 var interaction_times: Array[float] = []
 var feedback_count := 0
+## 331: reward-beat state. All counters are read by the focused probe; none of
+## them changes what an orb pays or what is saved.
+var taken_count := 0
+var streak := 0
+var last_streak := 0
+var sound_plays := 0
+var last_sound := ""
+var sound_log: Array[String] = []
+var guide_pulses := 0
+var _still_time := 0.0
+var _guide_cooldown := 0.0
+var _last_take_time := -100.0
+var _flash_slots: Array[MeshInstance3D] = []
+var _flash_next := 0
 
 var burst: CPUParticles3D
+var guide_particles: CPUParticles3D
 var audio: AudioStreamPlayer3D
 var _tones := {}
 var _rng := RandomNumberGenerator.new()
@@ -69,6 +103,7 @@ func _ready() -> void:
 	_rng.seed = hash(zone_id) ^ 0x11_18
 	_build_audio()
 	_build_burst()
+	_build_feel()
 	_build_route()
 	_build_pickups()
 	_build_pads()
@@ -122,6 +157,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_landing_cooldown = maxf(0.0, _landing_cooldown - delta)
+	_mind_guide(delta)
 	for i in pickups.size():
 		var item: Dictionary = pickups[i]
 		var node: Node3D = item.node
@@ -167,23 +203,27 @@ func _build_audio() -> void:
 	audio.max_distance = 34.0
 	audio.max_polyphony = 3
 	add_child(audio)
+	# 331: synthesise the short rising chimes once, at boot, so a take never
+	# pays waveform generation on its own frame.
+	for notes: Array in [CHIME_NOTES, CHIME_BIG_NOTES, CHIME_STREAK_NOTES, GUIDE_NOTES]:
+		_chime_stream(notes)
 
 
 func _build_burst() -> void:
 	burst = CPUParticles3D.new()
 	burst.name = "FunBurst"
-	burst.amount = 18
-	burst.lifetime = 0.62
+	burst.amount = 24
+	burst.lifetime = 0.72
 	burst.one_shot = true
 	burst.explosiveness = 1.0
 	burst.local_coords = false
 	burst.direction = Vector3.UP
-	burst.spread = 68.0
-	burst.initial_velocity_min = 0.8
-	burst.initial_velocity_max = 2.4
-	burst.gravity = Vector3(0, -3.0, 0)
-	burst.scale_amount_min = 0.3
-	burst.scale_amount_max = 0.85
+	burst.spread = 76.0
+	burst.initial_velocity_min = 1.0
+	burst.initial_velocity_max = 2.8
+	burst.gravity = Vector3(0, -4.6, 0)
+	burst.scale_amount_min = 0.32
+	burst.scale_amount_max = 0.95
 	var spark := SphereMesh.new()
 	spark.radius = 0.045
 	spark.height = 0.09
@@ -193,6 +233,63 @@ func _build_burst() -> void:
 	burst.mesh = spark
 	add_child(burst)
 	burst.emitting = false
+
+
+## 331: the take's flash and the idle guide, both built once and pooled. The
+## flash is one bright additive sphere that swells and fades over 0.2 s; four
+## slots cover overlapping takes without an allocation. The guide is a single
+## one-shot emitter of ten soft motes that drifts low toward the next place.
+func _build_feel() -> void:
+	var flash_mat := StandardMaterial3D.new()
+	flash_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	flash_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	flash_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	flash_mat.albedo_color = Color("#fff0b0")
+	flash_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var flash_mesh := SphereMesh.new()
+	flash_mesh.radius = 0.30
+	flash_mesh.height = 0.60
+	flash_mesh.radial_segments = 8
+	flash_mesh.rings = 5
+	flash_mesh.material = flash_mat
+	for i in FLASH_POOL:
+		var slot := MeshInstance3D.new()
+		slot.name = "TakeFlash%d" % i
+		slot.mesh = flash_mesh
+		slot.material_override = flash_mat
+		slot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		slot.visible = false
+		add_child(slot)
+		_flash_slots.append(slot)
+	guide_particles = CPUParticles3D.new()
+	guide_particles.name = "GuideSparkles"
+	guide_particles.amount = 10
+	guide_particles.lifetime = 0.85
+	guide_particles.one_shot = true
+	guide_particles.explosiveness = 0.25
+	guide_particles.local_coords = false
+	guide_particles.spread = 6.0
+	guide_particles.initial_velocity_min = 2.0
+	guide_particles.initial_velocity_max = 2.8
+	guide_particles.gravity = Vector3(0, 0.35, 0)
+	guide_particles.scale_amount_min = 0.35
+	guide_particles.scale_amount_max = 0.80
+	guide_particles.color = Color("#fff2c4")
+	var mote := SphereMesh.new()
+	mote.radius = 0.045
+	mote.height = 0.09
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#ffe9a8"), 1.7)
+	guide_particles.mesh = mote
+	add_child(guide_particles)
+	guide_particles.visible = false
+	guide_particles.emitting = false
+	guide_particles.finished.connect(func() -> void:
+		if is_instance_valid(guide_particles):
+			guide_particles.emitting = false
+			guide_particles.visible = false
+	)
 
 
 func _build_route() -> void:
@@ -607,9 +704,19 @@ func _take_pickup(index: int) -> void:
 	item.taken = true
 	interactions += 1
 	interaction_times.append(_time)
+	if _time - _last_take_time <= STREAK_WINDOW:
+		streak += 1
+	else:
+		streak = 1
+	_last_take_time = _time
+	last_streak = maxi(last_streak, streak)
+	taken_count += 1
 	var node: Node3D = item.node
 	_note_touch("pickup", node)
-	pickup_answer(node.global_position, item.big)
+	var at: Vector3 = node.global_position
+	pickup_answer(at, item.big, streak)
+	_take_flash(at, streak)
+	prize_taken.emit(at, item.big, streak, taken_count)
 	_tween_pop(node)
 	if is_instance_valid(item.target):
 		item.target.set_deferred("collision_layer", 0)
@@ -619,12 +726,197 @@ func _take_pickup(index: int) -> void:
 ## lifted by a held hand instead of by walking into it, and it must answer
 ## exactly like the pickups beside it — the same tone, the same spark and the
 ## same camera kick — so this is the one function both callers run.
-func pickup_answer(at: Vector3, big := false) -> void:
-	_play(420.0 if big else 840.0, at, 0.22, -3.0)
-	_burst(at, Color("#ffe58c"))
+## 331: a take now chimes rising, flashes, scatters more sparkles and lifts the
+## camera kick a little with the streak; `combo` 1 is the old single take.
+func pickup_answer(at: Vector3, big := false, combo := 1) -> void:
+	var level := clampi(combo, 1, STREAK_CAP)
+	var notes: Array = CHIME_NOTES
+	if big:
+		notes = CHIME_BIG_NOTES
+	if combo >= STREAK_FLOURISH_EVERY:
+		notes = CHIME_STREAK_NOTES
+	_play_chime(notes, at, 1.0 + float(level - 1) * 0.05)
+	_burst(at, Color("#ffe58c"), 18 + level * 3, 1.0 + 0.12 * float(level - 1))
 	if is_instance_valid(player):
-		player.fun_feedback(0.45 if big else 0.25, "pickup")
+		player.fun_feedback((0.45 if big else 0.25) + 0.05 * float(level - 1), "pickup")
 	feedback_count += 1
+
+
+## 331: one bright flash per take, pooled. It matches the orb colour and swells
+## faster for a streak, then fades out through the material's own transparency.
+func _take_flash(at: Vector3, combo: int) -> void:
+	if OS.get_environment("STARLIGHT_QA_NO_TAKE_FLASH") == "1" or _flash_slots.is_empty():
+		return
+	var slot: MeshInstance3D = _flash_slots[_flash_next % _flash_slots.size()]
+	_flash_next += 1
+	if not is_instance_valid(slot):
+		return
+	if slot.has_meta("tw"):
+		var old = slot.get_meta("tw")
+		if old is Tween and old.is_valid():
+			old.kill()
+	slot.global_position = at
+	slot.scale = Vector3.ONE * 0.35
+	slot.transparency = 0.0
+	slot.visible = true
+	var grow := 1.15 + 0.16 * float(clampi(combo, 1, STREAK_CAP))
+	var tween := slot.create_tween()
+	slot.set_meta("tw", tween)
+	tween.set_parallel(true)
+	tween.tween_property(slot, "scale", Vector3.ONE * grow, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(slot, "transparency", 1.0, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(func() -> void:
+		if is_instance_valid(slot):
+			slot.visible = false
+			slot.scale = Vector3.ONE
+			slot.transparency = 0.0
+	)
+
+
+## 331: the deliberate direction nudge. It only fires when the child has stood
+## still for GUIDE_IDLE seconds, and is a low drift of sparkles toward the next
+## untaken orb, or the open portal / dark lantern when the orbs are gone. It is
+## never a sky marker and it fades by itself, so it cannot nag.
+func _mind_guide(delta: float) -> void:
+	if not is_instance_valid(player) or not player.active:
+		_still_time = 0.0
+		return
+	_guide_cooldown = maxf(0.0, _guide_cooldown - delta)
+	if player.get("reduced_motion") == true:
+		_still_time = 0.0
+		return
+	var moving := Vector2(player.velocity.x, player.velocity.z).length()
+	if moving > 0.35 or not player.is_on_floor():
+		_still_time = 0.0
+		return
+	_still_time += delta
+	if _still_time < GUIDE_IDLE or _guide_cooldown > 0.0:
+		return
+	var target := _guide_target()
+	if target == Vector3.INF:
+		_still_time = 0.0
+		return
+	_emit_guide(target)
+	_still_time = 0.0
+	_guide_cooldown = GUIDE_COOLDOWN
+
+
+func _guide_target() -> Vector3:
+	var origin: Vector3 = player.global_position
+	var best := Vector3.INF
+	var best_d := 1.0e9
+	for item in pickups:
+		if item.taken or not is_instance_valid(item.node):
+			continue
+		var at: Vector3 = item.node.global_position
+		var d := at.distance_to(origin)
+		if d >= 1.8 and d < best_d:
+			best_d = d
+			best = at
+	if best != Vector3.INF and best_d <= GUIDE_RANGE:
+		return best
+	var island := get_parent()
+	if island != null:
+		var portals = island.get("portals")
+		if portals is Array:
+			for portal in portals:
+				if not is_instance_valid(portal) or bool(portal.get_meta("locked", true)):
+					continue
+				var at: Vector3 = portal.global_position + Vector3.UP * 1.9
+				var d := at.distance_to(origin)
+				if d < best_d:
+					best_d = d
+					best = at
+		var lantern = island.get("zone_lantern")
+		if is_instance_valid(lantern) and not lantern.is_lantern_lit():
+			var at: Vector3 = lantern.global_position + Vector3.UP * 1.6
+			var d := at.distance_to(origin)
+			if d < best_d:
+				best_d = d
+				best = at
+	return best
+
+
+func _emit_guide(target: Vector3) -> void:
+	if not is_instance_valid(guide_particles):
+		return
+	var origin: Vector3 = player.global_position
+	var flat := Vector3(target.x - origin.x, 0.0, target.z - origin.z)
+	if flat.length() < 0.5:
+		return
+	var dir := flat.normalized()
+	var start := origin + dir * 1.1 + Vector3.UP * 0.55
+	guide_particles.global_position = start
+	guide_particles.direction = Vector3(dir.x, 0.10, dir.z).normalized()
+	guide_particles.visible = true
+	guide_particles.restart()
+	guide_particles.emitting = true
+	guide_pulses += 1
+	var stream := _chime_stream(GUIDE_NOTES)
+	if is_instance_valid(audio) and stream != null:
+		audio.stream = stream
+		audio.pitch_scale = 1.0
+		audio.volume_db = -9.0
+		audio.global_position = start
+		audio.play()
+		sound_plays += 1
+		last_sound = "fun-guide-chime notes=1046.5,1318.51 pitch=1.00 dur=%.3f gain=-9.0 player=FunAudio" % stream.get_length()
+		if sound_log.size() < 16:
+			sound_log.append(last_sound)
+
+
+## 331: a rising chime made of short overlapping sine notes. Three notes for a
+## normal take, three lower notes for a big one, five bright notes on every third
+## streak take, and a soft two-note guide. All cached, so a take reuses its
+## stream and only changes the pitch scale.
+func _chime_stream(notes: Array) -> AudioStreamWAV:
+	var key := "chime:%s" % str(notes)
+	if _tones.has(key):
+		return _tones[key]
+	var step := 0.055 if notes.size() > 2 else 0.11
+	var note_len := 0.18 if notes.size() > 2 else 0.24
+	var length := step * float(notes.size() - 1) + note_len + 0.06
+	var frames := maxi(1, roundi(length * BASE_RATE))
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	for frame in frames:
+		var t := float(frame) / BASE_RATE
+		var sample := 0.0
+		for i in notes.size():
+			var local := t - step * float(i)
+			if local < 0.0 or local > note_len:
+				continue
+			var env := sin(PI * local / note_len) * exp(-local * 5.5)
+			var f := float(notes[i])
+			sample += (sin(TAU * f * local) * 0.72 + sin(TAU * f * 2.0 * local) * 0.16) * env
+		sample = clampf(sample * 0.42, -1.0, 1.0)
+		bytes.encode_s16(frame * 2, roundi(sample * 19000.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = BASE_RATE
+	stream.data = bytes
+	_tones[key] = stream
+	return stream
+
+
+func _play_chime(notes: Array, at: Vector3, pitch := 1.0) -> void:
+	if not is_instance_valid(audio):
+		return
+	var stream := _chime_stream(notes)
+	audio.stream = stream
+	audio.pitch_scale = pitch
+	audio.volume_db = -1.5
+	audio.global_position = at
+	audio.play()
+	sound_plays += 1
+	var names: Array[String] = []
+	for note in notes:
+		names.append("%.1f" % float(note))
+	last_sound = "fun-chime notes=%s pitch=%.2f dur=%.3f gain=-1.5 player=FunAudio" % [
+		",".join(names), pitch, stream.get_length(),
+	]
+	if sound_log.size() < 16:
+		sound_log.append(last_sound)
 
 
 func _pop_pad(index: int) -> void:
@@ -826,12 +1118,17 @@ func _on_zap() -> void:
 		feedback_count += 1
 
 
+## 331: the orb now snaps: a scale overshoot with a small turn, the same 0.9 m
+## rise (so the reach probe's pop threshold still measures the same pop), then a
+## quick pinch out and hide before the portal trigger can fire.
 func _tween_pop(node: Node3D) -> void:
+	var start_pos := node.position
 	var tween := node.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(node, "scale", Vector3(1.4, 1.4, 1.4), 0.12)
-	tween.tween_property(node, "position", node.position + Vector3.UP * 0.9, 0.18)
-	tween.chain().tween_property(node, "scale", Vector3(0.01, 0.01, 0.01), 0.12)
+	tween.tween_property(node, "scale", Vector3(1.58, 1.46, 1.58), 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "position", start_pos + Vector3.UP * 0.9, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "rotation:y", node.rotation.y + 2.4, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(node, "scale", Vector3(0.01, 0.01, 0.01), 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.chain().tween_callback(node.hide)
 
 
@@ -842,6 +1139,8 @@ func _play(frequency: float, at: Vector3, length: float, noise: float) -> void:
 	if not _tones.has(key):
 		_tones[key] = _tone(frequency, length, noise)
 	audio.stream = _tones[key]
+	audio.pitch_scale = 1.0
+	audio.volume_db = 0.0
 	audio.global_position = at
 	audio.play()
 
@@ -885,11 +1184,14 @@ func _index_at(fraction: float) -> int:
 	return clampi(roundi((route_points.size() - 1) * fraction), 0, route_points.size() - 1)
 
 
-func _burst(at: Vector3, color: Color, amount := 18) -> void:
+func _burst(at: Vector3, color: Color, amount := 18, boost := 1.0) -> void:
 	if not is_instance_valid(burst):
 		return
 	burst.color = color
-	burst.amount = amount
+	burst.amount = clampi(amount, 7, 40)
+	burst.initial_velocity_min = 0.9 * boost
+	burst.initial_velocity_max = 2.7 * boost
+	burst.scale_amount_max = 0.95 * boost
 	burst.global_position = at
 	burst.visible = true
 	burst.restart()
