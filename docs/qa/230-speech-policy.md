@@ -109,11 +109,14 @@ at load:
 
 **A value nobody recognises is not guessed.** `of()` returns `CUT` for it —
 which is exactly what `_record` did before, because the old rule tested for a
-true bool and for `"must"` and treated every other value as absent — and it
-prints one line per distinct value:
+true bool and for `"must"` and treated every other value as absent — and the
+parser reports one `push_error` line per distinct value (a `SPEECH321` engine
+ERROR line at parse time, not a hard failure; the line still runs as CUT).
+Since piece 321 the line reads (the old stdout `SPEECH230 unknown policy=…`
+line is gone):
 
 ```
-SPEECH230 unknown policy='wait' typeof=4 treated=cut
+ERROR: SPEECH321 bad speech policy 'wait' (typeof 4): a line's third slot must be absent (CUT), true (WAIT) or "must" (FORCE); the line runs as CUT
 ```
 
 `unknown_count` counts distinct values, not lines, so a bad line repeated a
@@ -124,7 +127,7 @@ calls with the same bad value give `logged=1`.
 
 | file:line | why |
 | --- | --- |
-| `godot/world/adventure/speech_policy.gd:43` | the boundary itself; it is the one function allowed to read slot three |
+| `godot/world/adventure/speech_policy.gd:73` | the boundary itself; it is the one function allowed to read slot three |
 | `godot/tools/qa/qa_230_speech_policy.gd:107` | the probe's copy of the old rule, which is what the comparison runs against |
 
 No other `.gd` file in `res://world`, `res://tools`, `res://tests` or `res://ui`

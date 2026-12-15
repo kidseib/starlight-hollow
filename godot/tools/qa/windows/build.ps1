@@ -189,7 +189,7 @@ try {
     $size = (Get-Item $target).Length
     $version = (Get-Content (Join-Path $root "VERSION") -Raw).Trim()
     $stamp = "{0}`n{1}`n{2} bytes`n{3} UTC`n" -f $version, (Split-Path $target -Leaf), $size, (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm")
-    Set-Content -Path (Join-Path $Out "BUILD.txt") -Value $stamp -NoNewline
+    Set-Content -Path (Join-Path $outDir "BUILD.txt") -Value $stamp -NoNewline
     Write-Output ("Built {0} ({1:N0} bytes) {2}" -f $target, $size, $version)
 
     # 321: credits and licence texts ship beside the exe as plain readable files,

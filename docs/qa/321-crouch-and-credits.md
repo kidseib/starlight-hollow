@@ -121,10 +121,18 @@ CROUCH321_PICKUP ... route=zap  distance=2.00 (all four) aimed=true interact=0.4
   rises 0.790–0.971 m at the 1.25 m walk-in (bob phase) and 0.900 m at the zap,
   then hides (`hidden=true`). Checks require find rise ≥ 0.30 m, zap rise
   ≥ 0.55 m, and hidden for both.
-- **Consequence to know:** the 8 elevated pickups (base 1.60 m above ground) had
-  a 3D gap of at least 1.50 m before, so the walk-in never fired for them; with
-  the horizontal rule they now have the same 1.45 m walk-in circle as the other
-  32. They were not individually walked to (see §7).
+- **Consequence to know (corrected by 323):** the 8 elevated pickups (base 1.60 m
+  above ground) had an orb-to-child-node 3D vertical gap of 1.50 m ± 0.11 m bob
+  = **1.39–1.61 m** before, so the old 3D rule `< 1.45 m` could fire when the orb
+  was at the bottom of its bob (`bob < −0.05 m`) and the child stood within about
+  **0.41 m** horizontally — directly underneath, not from the side. It was not
+  "never fired before"; with the horizontal rule they now have the same 1.45 m
+  walk-in circle as the other 32. Piece 323 keeps walk-in for the 32
+  hand-reachable pickups only and leaves the 8 elevated on the aimed zap (see
+  `docs/qa/323-fixes.md`). [Corrected by 323: the old sentence read "had a 3D
+  gap of at least 1.50 m before, so the walk-in never fired for them; with the
+  horizontal rule they now have the same 1.45 m walk-in circle as the other
+  32."]
 
 Stills, 1280×720, from a standing child 2.00 m from the item, in
 `godot/build/qa/321/crouch-after/`:
@@ -205,10 +213,12 @@ _speak(catalog.clip(parsed.clip) if not parsed.clip.is_empty() else null,
     parsed.caption, parsed.policy == SpeechPolicy.Mode.FORCE)
 ```
 
-- **A wrong policy is a load error.** `_report(marker)` calls `push_error`
+- **A wrong policy is reported with `push_error` at parse time; the line falls
+  back to CUT, not a hard failure.** `_report(marker)` calls `push_error`
   (`ERROR: SPEECH321 bad speech policy 'wait' (typeof 4): a line's third slot
   must be absent (CUT), true (WAIT) or "must" (FORCE); the line runs as CUT`),
-  once per distinct value, and the line still runs as CUT as before.
+  once per distinct value. The game keeps running and the line still runs as CUT
+  as before; it is not a failed load.
 - **The slot stays in the data.** Lines live in the content catalog, the zone
   definitions and the story records; converting them at load would copy every
   line and touch every reader for no gain. `parse()` is the one boundary that
@@ -397,9 +407,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps
 - **One find and two pickups.** The Meadow rock (`find-meadow-rock`) and one
   lowered plus one standing pickup were walked. The other 38 pickups, the other
   five finds, and the 8 elevated pickups were not individually walked; the
-  elevated ones did change behaviour (their walk-in circle is now 1.45 m where
-  their 3-D gap of ≥1.50 m meant it never fired before) and this is stated, not
-  measured per item.
+  elevated ones are now outside the walk-in entirely (piece 323; their old 3-D
+  gap of 1.39–1.61 m could fire only within about 0.41 m directly underneath at
+  the bob bottom, not "never"), and this is stated, not measured per item.
 - **The stills are a standing child at 2.0 m** from each named pickup. There is
   no still of the lowered child and no still of the pop/lift mid-animation; the
   lift is in the logs (`rise`, `pop_rise`, `lift_frames`) and in `hidden`.

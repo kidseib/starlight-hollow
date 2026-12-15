@@ -20,8 +20,10 @@ extends RefCounted
 ## `parse()` reads slot three once, at that boundary, and returns a `Line` whose
 ## `policy` is a typed `Mode`: CUT, WAIT or FORCE, one named case per policy.
 ## The speech code reads `parsed.policy` and never indexes a slot. A value that
-## is not one of the three is a load error (`push_error`), not a quiet wrong
-## index; the line still runs as CUT, the way it always did.
+## is not one of the three is reported with `push_error` when the line is parsed
+## (an engine ERROR line, once per distinct value), not a quiet wrong index. It
+## is not a hard failure: the game keeps running and the line falls back to CUT,
+## the way it always did.
 
 enum Mode { CUT, WAIT, FORCE }
 
@@ -65,7 +67,8 @@ static func of(line: Array) -> int:
 
 
 ## The one place slot three is read. A bool `true` is WAIT, `"must"` is FORCE,
-## and anything else is a load error that still runs as CUT.
+## and anything else is reported with `push_error` at parse time and falls back
+## to CUT; the line still runs, the game does not stop.
 static func _policy_of_slot(line: Array) -> Mode:
 	var marker: Variant = line[2]
 	if marker is bool:
@@ -98,9 +101,10 @@ static func forced(line: Array) -> Array:
 	return line + [MUST]
 
 
-## A wrong policy is a load error: it is reported as an engine ERROR once per
-## distinct value, and the line still runs as CUT so a bad line cannot silence
-## the speech channel.
+## A wrong policy is reported with `push_error` at parse time: one engine ERROR
+## line per distinct value. It is not a load failure; the line falls back to CUT
+## and still runs, so a bad line cannot silence the speech channel and the game
+## keeps running.
 static func _report(marker: Variant) -> void:
 	var key := "%d:%s" % [typeof(marker), str(marker)]
 	if _unknown.has(key):
