@@ -10,13 +10,77 @@
 param(
     [string]$Godot = "",
     [string]$Out = "build/windows",
+    [string]$Gate = "",
     [switch]$Console
 )
+
+# 313: the build order is enforced here, at the front of the export, because in
+# 309 the gate ran on `e3999dd` and the build was packed from `a2f4b25`, one
+# commit later, and nothing in the tool refused it. `docs/BUILD-CHECKLIST.md`
+# said the words; this function makes them a refusal.
+#
+# The export now needs the gate run's own folder. It refuses — non-zero exit, one
+# clear REFUSED line, no output folder written — unless that folder's
+# `suite-summary.txt`, written by the runner itself, reads `exit=0`,
+# `fail-lines=0`, `tree=clean`, names THIS commit, and `godot/VERSION` has not
+# changed since that commit. Nothing else about the pipeline is touched.
+function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
+    $repo = Split-Path $ProjectRoot -Parent
+    if (-not $GatePath) {
+        Write-Output "REFUSED: no -Gate folder given. Name the gate run that covers this commit, e.g. -Gate build/qa/313-suite (see docs/BUILD-CHECKLIST.md)."
+        exit 2
+    }
+    $gateDir = if ([System.IO.Path]::IsPathRooted($GatePath)) { $GatePath } else { Join-Path $ProjectRoot $GatePath }
+    $summary = Join-Path $gateDir "suite-summary.txt"
+    if (-not (Test-Path -LiteralPath $summary)) {
+        Write-Output "REFUSED: no suite-summary.txt in $gateDir. A gate folder is the runner's own -Out folder; without it there is no proof the suite saw this tree."
+        exit 2
+    }
+    $head = (& git -C $repo rev-parse HEAD).Trim()
+    $field = @{}
+    foreach ($line in Get-Content -LiteralPath $summary) {
+        if ($line -match '^([A-Za-z][A-Za-z0-9-]*)=(.*)$') { $field[$Matches[1]] = $Matches[2].Trim() }
+    }
+    $gateCommit = [string]$field['commit']
+    Write-Output ("gate  {0}`n      commit={1} exit={2} fail-lines={3} tree={4}`n      head={5}" -f $summary, $gateCommit, $field['exit'], $field['fail-lines'], $field['tree'], $head)
+    if ([string]$field['exit'] -ne '0') {
+        Write-Output ("REFUSED: the gate exited {0}, not 0. A red gate is never packed." -f $field['exit'])
+        exit 2
+    }
+    if ([string]$field['fail-lines'] -ne '0') {
+        Write-Output ("REFUSED: the gate log holds {0} FAIL line(s). A red gate is never packed." -f $field['fail-lines'])
+        exit 2
+    }
+    if ([string]$field['tree'] -ne 'clean') {
+        Write-Output ("REFUSED: the gate ran on tree={0}, not clean, so the commit it names is not the tree it tested." -f $field['tree'])
+        exit 2
+    }
+    if ($gateCommit -notmatch '^[0-9a-f]{7,40}$') {
+        Write-Output ("REFUSED: the gate summary's commit= reads '{0}', which is not a commit id." -f $gateCommit)
+        exit 2
+    }
+    # The version rule runs BEFORE the commit rule on purpose. A version bumped
+    # after the gate always moves HEAD, so if the commit rule ran first the
+    # version rule could never fire and its message would never be seen. In this
+    # order a version bumped after the gate refuses with this line, and every
+    # other difference refuses with the commit line below.
+    & git -C $repo diff --quiet "$gateCommit..$head" -- godot/VERSION
+    if ($LASTEXITCODE -ne 0) {
+        Write-Output ("REFUSED: godot/VERSION differs between the gate's commit {0} and HEAD {1}. A version bumped after the gate is a different build, so bump and gate again." -f $gateCommit, $head)
+        exit 2
+    }
+    if ($gateCommit -ne $head) {
+        Write-Output ("REFUSED: the gate ran on {0} but HEAD is {1}. Export from the commit the gate saw, or gate this one." -f $gateCommit, $head)
+        exit 2
+    }
+    Write-Output ("GATE OK  commit={0} entries={1} pass-lines={2} fail-lines=0 exit=0 tree=clean" -f $gateCommit, $field['entries'], $field['pass-lines'])
+}
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "../../..")).Path
 Push-Location $root
 try {
+    Assert-Gate $Gate $root
     if (-not $Godot) {
         if ($env:GODOT) { $Godot = $env:GODOT }
         elseif (Get-Command godot -ErrorAction SilentlyContinue) { $Godot = (Get-Command godot).Source }
