@@ -1298,25 +1298,25 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 
 
 func _record(line: Array) -> void:
-	if line.size() < 2:
+	# 321: a line is parsed once into a typed SpeechPolicy.Line. Its policy is
+	# the named case CUT, WAIT or FORCE on `parsed.policy`, never a slot this
+	# code indexes. CUT speaks now and ends what is playing, because a
+	# deliberate zap should answer at once; WAIT waits its turn, for a
+	# conversation; FORCE takes the channel now, because the line is the reward
+	# of the touch that asked for it. An array with fewer than two slots parses
+	# to null, which is the old early return.
+	var parsed := SpeechPolicy.parse(line)
+	if parsed == null:
 		return
-	# A line's third slot asks the channel for one of three things, and each one
-	# has a name in SpeechPolicy: CUT (no third element) speaks now and ends what
-	# is playing, because a deliberate zap should answer at once; WAIT (`true`)
-	# waits its turn, for a conversation; FORCE ("must") takes the channel now,
-	# because the line is the reward of the touch that asked for it. Piece 230
-	# replaced the bare index that read this slot. The slot in the data is
-	# unchanged, so every line written before it still reads the same.
-	var policy: int = SpeechPolicy.of(line)
-	if policy == SpeechPolicy.Mode.WAIT and voice.playing:
-		line_queue.append([str(line[0]), str(line[1])])
+	if parsed.policy == SpeechPolicy.Mode.WAIT and voice.playing:
+		line_queue.append([parsed.clip, parsed.caption])
 		return
-	NarrationLog.add("queued", str(line[0]), island.id if is_instance_valid(island) else "boot", "signal", str(line[1]).left(56))
+	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
 	# Speaking now interrupts anything on the channel. The Falls argument uses
 	# this to tell a cut final line from one the child actually heard.
 	if is_instance_valid(island):
-		island.note_line(str(line[0]))
-	_speak(catalog.clip(str(line[0])) if not str(line[0]).is_empty() else null, str(line[1]), policy == SpeechPolicy.Mode.FORCE)
+		island.note_line(parsed.clip)
+	_speak(catalog.clip(parsed.clip) if not parsed.clip.is_empty() else null, parsed.caption, parsed.policy == SpeechPolicy.Mode.FORCE)
 
 
 func _cancel_narration(reason: String) -> void:

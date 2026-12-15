@@ -2,14 +2,11 @@ class_name SpeechPolicy
 extends RefCounted
 
 ## Piece 230: the third slot of a narration line, given a name.
+## Piece 321: the name is a typed field on a parsed line, not a slot the speech
+## code indexes.
 ##
-## A narration line is `[clip id, caption]`, and it may carry one more element
-## that tells the one speech channel what to do with it. Until this file, that
-## element was read as `line[2]` in `meadow.gd`, and written as a bare `true` or
-## `"must"` at five places. Nothing said what it meant, and a change to a line's
-## shape would have read the wrong thing without a word.
-##
-## Three policies, written down:
+## A narration line in the data is `[clip id, caption]`, and it may carry one
+## more element that tells the one speech channel what to do with it:
 ##   CUT   - no third element: speak now, ending whatever is on the channel.
 ##   WAIT  - `true`: wait for the current line to end (a conversation).
 ##   FORCE - `"must"`: take the channel now, even over a story line, because
@@ -18,9 +15,13 @@ extends RefCounted
 ## The data keeps the slot it always had, and this is the one boundary that
 ## names it. That is deliberate: lines live in the content catalog, in the zone
 ## definitions and in the save-facing story records, so converting them at load
-## would copy every line and touch every reader for no gain. `of()` is one
-## static call, allocates nothing, and is the only code in .gd that reads slot
-## three.
+## would copy every line and touch every reader for no gain.
+##
+## `parse()` reads slot three once, at that boundary, and returns a `Line` whose
+## `policy` is a typed `Mode`: CUT, WAIT or FORCE, one named case per policy.
+## The speech code reads `parsed.policy` and never indexes a slot. A value that
+## is not one of the three is a load error (`push_error`), not a quiet wrong
+## index; the line still runs as CUT, the way it always did.
 
 enum Mode { CUT, WAIT, FORCE }
 
@@ -34,12 +35,38 @@ static var unknown_count := 0
 static var _unknown: Dictionary = {}
 
 
-## The policy a line asks for. A value that is neither a bool nor `MUST` keeps
-## the old fallback — CUT, which is what such a marker did before — and is
-## reported once per distinct value, so a bad line still runs and is visible.
+## One parsed narration line: the clip id, the caption, and the policy as a
+## typed enum case.
+class Line:
+	extends RefCounted
+	var clip: String = ""
+	var caption: String = ""
+	var policy: Mode = Mode.CUT
+
+
+## A line's two slots and its policy, typed. `null` when the array has fewer
+## than two slots (the old `_record` returned on the same test).
+static func parse(line: Array) -> Line:
+	if line.size() < 2:
+		return null
+	var out := Line.new()
+	out.clip = str(line[0])
+	out.caption = str(line[1])
+	if line.size() > 2:
+		out.policy = _policy_of_slot(line)
+	return out
+
+
+## The policy a line asks for, as the old `of()` returned it. Kept for probes
+## written against 230; the speech code uses `parse()` and `Line.policy`.
 static func of(line: Array) -> int:
-	if line.size() <= 2:
-		return Mode.CUT
+	var parsed := parse(line)
+	return parsed.policy if parsed != null else Mode.CUT
+
+
+## The one place slot three is read. A bool `true` is WAIT, `"must"` is FORCE,
+## and anything else is a load error that still runs as CUT.
+static func _policy_of_slot(line: Array) -> Mode:
 	var marker: Variant = line[2]
 	if marker is bool:
 		return Mode.WAIT if bool(marker) else Mode.CUT
@@ -71,10 +98,13 @@ static func forced(line: Array) -> Array:
 	return line + [MUST]
 
 
+## A wrong policy is a load error: it is reported as an engine ERROR once per
+## distinct value, and the line still runs as CUT so a bad line cannot silence
+## the speech channel.
 static func _report(marker: Variant) -> void:
 	var key := "%d:%s" % [typeof(marker), str(marker)]
 	if _unknown.has(key):
 		return
 	_unknown[key] = true
 	unknown_count += 1
-	print("SPEECH230 unknown policy='%s' typeof=%d treated=cut" % [str(marker), typeof(marker)])
+	push_error("SPEECH321 bad speech policy '%s' (typeof %d): a line's third slot must be absent (CUT), true (WAIT) or \"must\" (FORCE); the line runs as CUT" % [str(marker), typeof(marker)])
