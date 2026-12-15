@@ -291,7 +291,7 @@ func _build_pickups() -> void:
 		point.y += 0.18 if elevated else 0.0
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
 		point = _clear_of_props(point, i)
-		point = _clear_of_portals(point, elevated)
+		point = _clear_of_portals(point, elevated, i)
 		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
 		if crouches:
 			point.y -= 0.45
@@ -360,9 +360,9 @@ func _open_ground(island: Node3D, cx: float, cz: float) -> bool:
 
 
 ## A pickup placed inside a portal's reach is taken and then the arch fires
-## before the pop can finish. Slide it away from the nearest portal until a
-## child standing at its pickup reach is still outside the 2.35 m trigger.
-func _clear_of_portals(point: Vector3, elevated: bool) -> Vector3:
+## before the pop can finish. Slide it away from the nearest portal until the
+## whole pickup reach is outside the 2.35 m trigger sphere.
+func _clear_of_portals(point: Vector3, elevated: bool, index: int) -> Vector3:
 	var island := get_parent() as Node3D
 	if island == null or not island.is_inside_tree():
 		return point
@@ -381,8 +381,20 @@ func _clear_of_portals(point: Vector3, elevated: bool) -> Vector3:
 	if away.length() < 0.01:
 		away = Vector2(1.0, 0.0)
 	away = away.normalized()
-	var dirs: Array = [away, away.rotated(PI * 0.25), away.rotated(-PI * 0.25),
-		away.rotated(PI * 0.5), away.rotated(-PI * 0.5)]
+	# Prefer sliding along the route's own leg so the pickup stays on the path
+	# the child walks; 329 measured the radial slide changing the opening route.
+	var dirs: Array = []
+	for neighbor in [mini(index + 1, route_points.size() - 1), maxi(index - 1, 0)]:
+		if neighbor == index:
+			continue
+		var nb: Vector3 = route_points[neighbor]
+		var along := Vector2(nb.x - point.x, nb.z - point.z)
+		if along.length() > 0.2:
+			along = along.normalized()
+			if not dirs.has(along):
+				dirs.append(along)
+	dirs.append_array([away, away.rotated(PI * 0.25), away.rotated(-PI * 0.25),
+		away.rotated(PI * 0.5), away.rotated(-PI * 0.5)])
 	for step in range(1, 15):
 		var radius := 0.25 * float(step)
 		for dir: Vector2 in dirs:
@@ -392,24 +404,43 @@ func _clear_of_portals(point: Vector3, elevated: bool) -> Vector3:
 			var terrain := float(GroundProbe.height(island, cx, cz, raw))
 			if absf(raw - terrain) > 0.25:
 				continue
+			if not _open_ground(island, cx, cz):
+				continue
 			if _portal_safe_at(island, cx, cz, elevated):
 				return Vector3(cx, raw, cz)
 	return point
 
 
+## True when every point the child can stand on to take this pickup is outside
+## the portal's 2.35 m trigger sphere (island_runtime.gd) with 0.10 m to spare
+## for the sampled circle. A walk-in pickup is taken anywhere inside a 1.45 m
+## horizontal circle around its centre; an elevated pickup is aimed, so the
+## child can stand under it. Test the whole circle at the child's feet against
+## the portal's 3D position, including its height offset. 329: the old check
+## tested one point on the far side of the pickup, so pickups still sat inside
+## the trigger and lost their pop.
 func _portal_safe_at(island: Node3D, cx: float, cz: float, elevated: bool) -> bool:
-	var take := 0.60 if elevated else 1.50
+	# 2.35 m trigger in island_runtime.gd plus 0.10 m of clearance.
+	const CLEAR := 2.45
+	var reach := 0.0 if elevated else 1.45
 	for spec: Dictionary in definition.get("portals", []):
 		var p := AdventureContent.vec(spec.at)
 		var dx := cx - p.x
 		var dz := cz - p.z
 		var d := Vector2(dx, dz).length()
+		if d >= CLEAR + reach:
+			continue
 		if d < 0.01:
 			return false
-		var far := Vector2(cx + dx / d * take, cz + dz / d * take)
-		var gy := float(GroundProbe.height(island, far.x, far.y, _ground_at(far.x, far.y)))
-		if Vector3(far.x, gy, far.y).distance_to(p) < 2.85:
-			return false
+		var away := Vector2(dx, dz) / d
+		var points := 1 if elevated else 13
+		for i in points:
+			var pt := Vector2(cx, cz)
+			if i > 0:
+				pt += away.rotated(TAU * float(i - 1) / 12.0) * reach
+			var gy := float(GroundProbe.height(island, pt.x, pt.y, _ground_at(pt.x, pt.y)))
+			if Vector3(pt.x, gy, pt.y).distance_to(p) < CLEAR:
+				return false
 	return true
 
 
