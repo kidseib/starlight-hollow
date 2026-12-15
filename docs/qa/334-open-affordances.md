@@ -252,13 +252,15 @@ noise appears in some windowed logs and is not a FAIL line.
 - The authored `meadow-pond-bridge.glb` was found to have height/width axes swapped
   in the Blender box builder (deck exported 0.24 m wide × 3.4 m tall, plus broken
   voussoirs/parapets), which is why the old span showed water between its parapets.
-  Blender is not installed on this machine, so the GLB and builder script were not
-  regenerated; the old GLB node stays in the tree hidden for probes, and the visible
-  bridge body is built procedurally in `meadow_world.gd` from existing materials.
-  `qa_bridge_capture` still reads the hidden mesh's 7 surfaces and 12.08 m span, so
-  that check no longer audits the visible body; `qa_334_places` and the stills are
-  the evidence for the visible body. The builder script bug is left recorded rather
-  than fixed.
+  The model was not rebuilt in that pass because Blender was not on PATH and the
+  pass did not look for the portable toolchain copy, leaving the builder defect
+  unfixed, so the old GLB stayed hidden and the visible bridge body was built
+  procedurally in `meadow_world.gd` from existing materials; the model was rebuilt
+  in 337 (`docs/qa/337-bridge-model.md`). At 334 time `qa_bridge_capture` still
+  read the hidden mesh's 7 surfaces and 12.08 m span, so that check did not audit
+  the visible body; `qa_334_places` and the stills were the evidence for the 334
+  visible body, and 337 fixed the builder, made the authored mesh visible, removed
+  the code-built body and updated the capture probe.
 - The 8 m still keeps the opening-quest vine tangle in the left foreground because
   it is a story gameplay object; it was not moved or removed. The deck, direction
   chevrons and far gate remain visible around it.
