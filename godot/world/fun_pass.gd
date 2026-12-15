@@ -290,11 +290,66 @@ func _build_pickups() -> void:
 		var elevated := pickups.size() % 5 == 2
 		point.y += 0.18 if elevated else 0.0
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
+		point = _clear_of_portals(point, elevated)
 		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
 		if crouches:
 			point.y -= 0.45
 		_create_pickup(point, pickups.size() % 6 == 0)
 	pickup_count = pickups.size()
+
+
+## A pickup placed inside a portal's reach is taken and then the arch fires
+## before the pop can finish. Slide it away from the nearest portal until a
+## child standing at its pickup reach is still outside the 2.35 m trigger.
+func _clear_of_portals(point: Vector3, elevated: bool) -> Vector3:
+	var island := get_parent() as Node3D
+	if island == null or not island.is_inside_tree():
+		return point
+	if _portal_safe_at(island, point.x, point.z, elevated):
+		return point
+	var portals: Array = definition.get("portals", [])
+	var nearest := Vector3.ZERO
+	var nearest_d := 1.0e9
+	for spec: Dictionary in portals:
+		var at := AdventureContent.vec(spec.at)
+		var d := Vector2(point.x - at.x, point.z - at.z).length()
+		if d < nearest_d:
+			nearest_d = d
+			nearest = at
+	var away := Vector2(point.x - nearest.x, point.z - nearest.z)
+	if away.length() < 0.01:
+		away = Vector2(1.0, 0.0)
+	away = away.normalized()
+	var dirs: Array = [away, away.rotated(PI * 0.25), away.rotated(-PI * 0.25),
+		away.rotated(PI * 0.5), away.rotated(-PI * 0.5)]
+	for step in range(1, 15):
+		var radius := 0.25 * float(step)
+		for dir: Vector2 in dirs:
+			var cx := point.x + dir.x * radius
+			var cz := point.z + dir.y * radius
+			var raw := _ground_at(cx, cz)
+			var terrain := float(GroundProbe.height(island, cx, cz, raw))
+			if absf(raw - terrain) > 0.25:
+				continue
+			if _portal_safe_at(island, cx, cz, elevated):
+				return Vector3(cx, raw, cz)
+	return point
+
+
+func _portal_safe_at(island: Node3D, cx: float, cz: float, elevated: bool) -> bool:
+	var take := 0.60 if elevated else 1.50
+	for spec: Dictionary in definition.get("portals", []):
+		var p := AdventureContent.vec(spec.at)
+		var dx := cx - p.x
+		var dz := cz - p.z
+		var d := Vector2(dx, dz).length()
+		if d < 0.01:
+			return false
+		var far := Vector2(cx + dx / d * take, cz + dz / d * take)
+		var gy := float(GroundProbe.height(island, far.x, far.y, _ground_at(far.x, far.y)))
+		if Vector3(far.x, gy, far.y).distance_to(p) < 2.85:
+			return false
+	return true
 
 
 func _create_pickup(at: Vector3, big: bool) -> void:
