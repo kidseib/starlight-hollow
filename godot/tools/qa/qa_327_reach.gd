@@ -19,6 +19,13 @@ const WALK_SPEED_SETTLE := 6
 const MAX_PICKUP_FRAMES := 300
 const MAX_FIND_FRAMES := 420
 const MAX_HOLD_FRAMES := 180
+## 329: after a walk-in take the child keeps walking this long, so a portal
+## near the pickup has time to fire inside the pop if its placement is bad.
+## The pop hides about 18 frames after the take; the old broken placements
+## fired travel 5-7 frames after the take.
+const POST_TAKE_FRAMES := 48
+## Full pop rise is about 0.900 m; cut pops measured 0.373-0.654 m.
+const FULL_POP_RISE := 0.85
 
 var rows: Array = []
 var taken_count := 0
@@ -40,6 +47,9 @@ func _scenario() -> void:
 	game.progress.story["opening-lantern-ask"] = false
 	game.progress.story["star-lantern-lit"] = true
 	game.progress.story["star-wick"] = true
+	# 329: open the Hollow arch too, so a pickup near it is walked into a live
+	# portal trigger and not into a locked one that can never fire.
+	game.progress.wishes = 1
 	game.progress.write()
 	await _seconds(0.4)
 	_unlock_all()
@@ -143,6 +153,11 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 		var last: Vector3 = explorer.global_position
 		var min_gap := 1.0e9
 		var stop_gap := 0.35 if walk_in else 0.55
+		var taken_frame := -1
+		var y_take := 0.0
+		var peak := 0.0
+		var hidden_frame := -1
+		var pop_interrupted := false
 		_key(KEY_W, true)
 		while frames < MAX_PICKUP_FRAMES:
 			if not Input.is_action_pressed("forward"):
@@ -153,10 +168,14 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 			frames += 1
 			var here: Vector3 = explorer.global_position
 			var flat := Vector2(here.x - base.x, here.z - base.z).length()
-			min_gap = minf(min_gap, flat)
+			if taken_frame < 0:
+				min_gap = minf(min_gap, flat)
 			if bool(game.travel_queued) or game.island.id != zone:
 				_key(KEY_W, false)
 				Input.action_release("forward")
+				if walk_in and bool(item.taken):
+					pop_interrupted = true
+					break
 				row.walk_frames = frames
 				row.walk_min_flat = min_gap
 				row.final_flat = flat
@@ -164,6 +183,19 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 				row.note = "walking to pickup triggers portal travel before pickup (flat %.2f, start %d)" % [flat, attempt + 1]
 				return row
 			if bool(item.taken):
+				if walk_in:
+					if taken_frame < 0:
+						taken_frame = frames
+						y_take = prev_y
+						peak = prev_y
+					if is_instance_valid(node):
+						peak = maxf(peak, node.global_position.y)
+						if hidden_frame < 0 and not bool(node.visible):
+							hidden_frame = frames
+					if hidden_frame >= 0 or frames >= taken_frame + POST_TAKE_FRAMES:
+						break
+					prev_y = node.global_position.y if is_instance_valid(node) else prev_y
+					continue
 				break
 			var step := Vector2(here.x - last.x, here.z - last.z).length()
 			last = here
@@ -172,9 +204,35 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 				prev_y = node.global_position.y
 				break
 			prev_y = node.global_position.y
-			_key(KEY_W, false)
+		_key(KEY_W, false)
 		Input.action_release("forward")
 		var stand_after: Vector3 = explorer.global_position
+		if walk_in and bool(item.taken):
+			row.walk_frames = taken_frame if taken_frame > 0 else frames
+			row.walk_min_flat = min_gap
+			row.final_flat = Vector2(stand_after.x - base.x, stand_after.z - base.z).length()
+			row.final_gap = stand_after.distance_to(base)
+			row.walk_taken = true
+			row.taken = true
+			row.prompt_frame = -1
+			row.interactions_gain = int(fun.interactions) - inter0
+			row.feedback_gain = int(fun.feedback_count) - fb0
+			row.pop_rise = peak - y_take
+			row.hidden = hidden_frame >= 0 and is_instance_valid(node) and node.is_inside_tree() and not bool(node.visible)
+			var still_here: bool = game.island.id == zone and not bool(game.travel_queued)
+			var good: bool = on_walkable and int(row.interactions_gain) >= 1 and int(row.feedback_gain) >= 1 and float(row.pop_rise) >= FULL_POP_RISE and bool(row.hidden) and not pop_interrupted and still_here
+			if not on_walkable:
+				row.note = "pickup is off the walkable ground (walk_above %.2f vs placed %.2f)" % [walk_above, above]
+			elif pop_interrupted or not still_here:
+				row.note = "portal travel interrupted the reward/pop while the child kept walking (rise %.3f, hidden=%s)" % [float(row.pop_rise), str(hidden_frame >= 0)]
+			elif float(row.pop_rise) < FULL_POP_RISE:
+				row.note = "pop peak %.3f is short of full %.2f (hidden=%s)" % [float(row.pop_rise), FULL_POP_RISE, str(bool(row.hidden))]
+			elif not bool(row.hidden):
+				row.note = "pop did not complete within %d frames after the take" % POST_TAKE_FRAMES
+			elif not good:
+				row.note = "taken but reward/pop incomplete"
+			row.ok = good
+			return row
 		await _frames(4)
 		row.walk_frames = frames
 		row.walk_min_flat = min_gap
@@ -186,34 +244,9 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 			row.note = "portal travel right after pickup interrupted the reward/pop (flat %.2f)" % float(row.final_flat)
 			return row
 		if walk_in:
-			if not bool(item.taken):
-				last_note = "walk-in did not take the pickup after %d frames (start %d, flat %.2f, min %.2f)" % [
-					frames, attempt + 1, float(row.final_flat), min_gap]
-				continue
-			row.taken = bool(item.taken)
-			row.prompt_frame = -1
-			row.interactions_gain = int(fun.interactions) - inter0
-			row.feedback_gain = int(fun.feedback_count) - fb0
-			var peak := prev_y
-			var pop_interrupted := false
-			for i in 50:
-				await physics_frame
-				if game.island.id != zone or bool(game.travel_queued):
-					pop_interrupted = true
-					break
-				peak = maxf(peak, node.global_position.y)
-			row.pop_rise = peak - prev_y
-			await _seconds(0.35)
-			row.hidden = is_instance_valid(node) and node.is_inside_tree() and not bool(node.visible)
-			var good: bool = on_walkable and bool(row.taken) and int(row.interactions_gain) >= 1 and int(row.feedback_gain) >= 1 and float(row.pop_rise) >= 0.55 and bool(row.hidden)
-			if not on_walkable:
-				row.note = "pickup is off the walkable ground (walk_above %.2f vs placed %.2f)" % [walk_above, above]
-			elif pop_interrupted:
-				row.note = "portal travel interrupted the reward/pop"
-			elif not good:
-				row.note = "taken but reward/pop incomplete"
-			row.ok = good
-			return row
+			last_note = "walk-in did not take the pickup after %d frames (start %d, flat %.2f, min %.2f)" % [
+				frames, attempt + 1, float(row.final_flat), min_gap]
+			continue
 		# Elevated: the walk-in must NOT take it. Below is the aimed side.
 		if bool(item.taken):
 			row.walk_taken = true
