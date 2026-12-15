@@ -87,7 +87,7 @@ All fixes are small placement or entry-state changes. No check was weakened or s
    - Grove `FunPickup20`: `(0.21, 44.58)` → `(0.58, 42.11)`, meadow portal `(0, -0.53, 46)`: 1.435 → 3.932 m, 2.482 m.
    - Meadow `FunPickup23`: `(27.42, -18.33)` → `(27.04, -18.65)`, peaks portal `(30, -0.70, -16)`: 3.476 → 3.973 m (whole reach now outside 2.45 m).
    Measured straight walks (start 2.8 m away, W held past the pickup, 329 repro): before, pop
-   peaks were 0.654 / 0.588 / 0.517 m and portal travel fired 5–8 frames after the take
+   peaks were 0.654 / 0.588 / 0.517 m and portal travel fired 6–8 frames after the take
    (`hidden=false`); after, peaks are 0.898 / 0.902 / 0.899 / 0.899 m, hidden at 32–33
    frames, and travel fires at 43–45 frames on the three lines that travel (after the pop
    completed). The extended probe (`a4c1612`) keeps walking past a take, requires the full

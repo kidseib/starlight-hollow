@@ -25,13 +25,13 @@ distance, take frame, travel frame, hidden frame and pop peak. Log
 | Case (old tree `d860bd7`) | Pickup-to-portal horizontal | Pickup ground point 3D | Take frame | Travel frame → island | Hidden frame | Pop peak |
 |---|---:|---:|---:|---:|---:|---:|
 | Meadow `FunPickup26` → words portal | 0.924 m | 1.959 m | 15 | 23 → `words` | never | 0.654 m |
-| Meadow `FunPickup20` → falls portal | 1.392 m | 1.661 m | 15 | 21 → `falls` | never | 0.588 m |
+| Meadow `FunPickup20` → falls portal | 1.392 m | 1.661 m | 15 | 22 → `falls` | never | 0.588 m |
 | Meadow `FunPickup39` → hollow portal (locked in this script) | 1.642 m | 1.807 m | 15 | none | 32 | 0.899 m |
 | Grove `FunPickup20` → meadow portal | 1.432 m | 1.432 m | 15 | 21 → `meadow` | never | 0.517 m |
 | Meadow `FunPickup1` (control) | 39.318 m | 39.319 m | 15 | none | 32 | 0.898 m |
 
 The horizontal gaps match the 328 audit (0.926 / 1.391 / 1.435 / 1.639 m from full-precision
-positions; the repro prints rounded coordinates). The three live portals cut the pop 5–8 frames
+positions; the repro prints rounded coordinates). The three live portals cut the pop 6–8 frames
 after the take and the pickup never hid.
 
 ## 2. Fix (`11d3f92`)
@@ -101,7 +101,7 @@ fires 11–12 frames after the pop hid on the three lines that travel.
 - The probe now sets `game.progress.wishes = 1` so the Hollow portal is unlocked during the
   probe as well, and the pickup beside it is walked into a live trigger.
 
-**Fails on the old broken placement** (`godot/build/qa/329/probe-old/`, HEAD `fun_pass.gd`):
+**Fails on the old broken placement** (`godot/build/qa/329/probe-old/`, the old `fun_pass.gd` from `d860bd7`):
 
 - `--zone=meadow`: `REACH327_SUMMARY taken=39/42 failures=3`, exit 1 — Meadow `FunPickup20`
   pop 0.519, `FunPickup26` 0.587, `FunPickup39` 0.759, all `hidden=false`.
@@ -174,10 +174,13 @@ prepended.
   says `aimed=true`.
 - No gamepad, touch input, human playtest or child review was run; nothing was measured on the
   ROG Ally (frame rate, loading, thermals).
-- The five moved pickups were not re-shot as stills; the 327 stills show their old spots.
-  Their reachability and open-ground state is covered by the probe (`walk_above=0.880`,
-  `ok=true`), not by new pictures.
-- `FunPickup39`'s Hollow portal is locked in the 2.8 m repro script, so only the probe (with
-  `wishes=1`) exercises travel at that arch.
+- Only two of the five moved pickups, Meadow `FunPickup20` and `FunPickup26`, were in the 327
+  still set; the other three had no 327 still. Their reachability and open-ground state is
+  covered by the probe (`walk_above=0.880`, `ok=true`), not by new pictures.
+- `FunPickup39`'s Hollow portal is locked in the 2.8 m repro script. The fixed probe sets
+  `wishes=1` and unlocks the arch, but it stops at the pop-hidden frame before the 2.35 m
+  trigger, so it does not exercise travel there; the old-placement probe run records the
+  portal cut at that arch (and the 330 audit ran a live-Hollow straight walk that shows
+  hidden 33 → travel 43).
 - The sealed build 11.62 was not re-cut, launched or changed for this piece; no audio, voice
   or Windows export check was made.
