@@ -29,8 +29,10 @@ signal glide_ended
 ## The HUD answers with one short line, once; the world never asks twice.
 signal glide_hint
 ## 287: the leaf gun's second action left it, a wind puff. `lifted` is true when
-## the puff also gave the child her one lift for this air time.
-signal puffed(lifted: bool)
+## the puff also gave the child her one lift for this air time. 316 adds `found`,
+## how many things the puff moved, so the world can answer a hit and a miss with
+## two different sounds instead of the same gust twice.
+signal puffed(lifted: bool, found: int)
 
 ## Radians a single mouse pixel asks the look chain for, before the comfort
 ## sensitivity is applied. One shipped value: a probe that aims by injecting
@@ -988,15 +990,16 @@ func _wind_blast() -> void:
 		velocity.y = maxf(velocity.y, PUFF_LIFT_SPEED)
 		lifted = true
 		landing_dip = -0.02
+	var found := 0
 	if is_instance_valid(wind):
-		wind.blast(origin, dir)
+		found = wind.blast(origin, dir)
 	# A small lens push, never a reposition: the eye widens and settles, so a
 	# gust reads as a gust and can never make a child miss a jump.
 	fov_kick = 1.8
 	fun_feedback(0.42, "puff")
 	if lifted:
 		fun_feedback(0.62, "lift")
-	puffed.emit(lifted)
+	puffed.emit(lifted, found)
 
 
 ## The column the child's feet are inside, or null.

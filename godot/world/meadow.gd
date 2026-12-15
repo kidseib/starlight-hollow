@@ -256,9 +256,11 @@ func _ready() -> void:
 	)
 	# 287: the puff. A gust answers the button, and a lift answers one beat later,
 	# so the child hears the push and then hears herself rise.
-	explorer.puffed.connect(func(lifted: bool) -> void:
+	# 316: a puff that moved nothing plays the softer `wind` instead of the gust,
+	# so a miss is heard as a miss and not as the same gust that hit the bird.
+	explorer.puffed.connect(func(lifted: bool, found: int) -> void:
 		if is_instance_valid(sound):
-			sound.effect("gust")
+			sound.effect("gust" if found > 0 else "wind")
 		if lifted:
 			get_tree().create_timer(0.09).timeout.connect(func() -> void:
 				if is_instance_valid(sound):

@@ -32,6 +32,11 @@ var near := 0.0
 var open_angle := 1.35
 ## The part that turns, swings or rises.
 var body: Node3D
+## 316: the part a child aims at — the bird, the log, the pinwheel head. The
+## prop's own origin stands on the ground, and a puff leaves at chest height, so
+## reading the origin cost a ground-level prop 20 deg of aim before the child had
+## aimed at all. Falls back to `body`, then to the origin.
+var aim_node: Node3D
 ## Where the moving part rests, in this prop's own space. The bird rises from it.
 var body_home := Vector3.ZERO
 var home := Vector3.ZERO
@@ -44,6 +49,34 @@ var _rise := 0.0
 func _ready() -> void:
 	add_to_group("wind_props")
 	home = position
+
+
+## 316: where the puff should aim, and how wide that thing is. The widths are
+## the moving part's own size — the log is 2.6 m long, the gate leaf 2.4 m tall —
+## so a puff that reaches the edge of a thing counts, and the game's answer and
+## the rule that decides it are the same shape.
+func aim_point() -> Vector3:
+	if is_instance_valid(aim_node):
+		return aim_node.global_position
+	if is_instance_valid(body):
+		return body.global_position
+	return global_position
+
+
+func aim_radius() -> float:
+	match kind:
+		LOG:
+			return 1.15
+		GATE:
+			return 1.20
+		PINWHEEL:
+			return 0.80
+		BIRD:
+			return 0.55
+		PENNANT:
+			return 0.45
+		_:
+			return 0.40
 
 
 ## One puff. False means nothing moved, which is also the answer for a prop

@@ -12,6 +12,16 @@ extends Node3D
 ## there before the light: a stone, a cairn, a leaning board, a pool, a market
 ## counter, or the wind ledge.
 ##
+## 316 — three radii, not one, because finding and touching are different acts:
+##   `REACH` 2.2 m — where the prompt shows and the light is read. Unchanged, so
+##       no find is easier to find and no cover moved.
+##   `TOUCH` 2.6 m — how far out the held hand counts. A child stops where she
+##       stops; 0.4 m of slack costs nothing and is the difference between a
+##       find that answers and a find that ignores her.
+##   `NOTICE` 3.2 m — a press this close makes the find lean and brighten even
+##       when it does not charge, so a press that lands just short is seen to
+##       land, in the game's own quiet way and with no words.
+##
 ## The answer is the chime and the light, and nothing else. The brief allows
 ## silence when it reads better, and it reads better here: a spoken line needs a
 ## baked clip, this piece cannot bake one, and the tree's fallback for a missing
@@ -23,6 +33,11 @@ extends Node3D
 signal found(at: Vector3)
 
 const REACH := 2.2
+## 316: the hold counts a little further out than the prompt shows, and a press
+## that lands short still answers. Neither number moves the cover, the glow or
+## the prompt radius, so a find is exactly as hard to notice as it was.
+const TOUCH := 2.6
+const NOTICE := 3.2
 ## Shorter than the bundle's 0.9 s: this is a small thing, further from the
 ## path, and the hold only has to be longer than a tap.
 const HOLD_TIME := 0.8
@@ -45,6 +60,8 @@ var spec: Dictionary = {}
 var flag := ""
 var taken := false
 var hold := 0.0
+## 316: how far the find has leaned toward a press that did not charge yet.
+var notice := 0.0
 var time := 0.0
 var body: Node3D
 ## The find itself can stand beside its cover, not inside it: the first still of
@@ -229,20 +246,25 @@ func _process(delta: float) -> void:
 	time += delta
 	var gap := flat_gap()
 	var pressing := holding()
-	if gap <= REACH and pressing:
+	if gap <= TOUCH and pressing:
 		hold = minf(1.0, hold + delta / HOLD_TIME)
 	else:
 		hold = maxf(0.0, hold - delta * 1.9)
+	# 316: a press that lands inside `NOTICE` but outside `TOUCH` still makes the
+	# find lean and lift its light, so the child sees the press land even when it
+	# is too far to count. It fades as fast as it comes, so it never looks like
+	# a charge.
+	notice = move_toward(notice, 1.0 if (pressing and gap <= NOTICE) else 0.0, delta * 5.0)
 	# The glow climbs while the hand is down, and the whole prop is shared
 	# surfaces, so the charge shows as scale and light, never as a new material.
 	var breathe := 0.5 + 0.5 * sin(time * 1.9)
 	if is_instance_valid(spark):
-		spark.scale = Vector3.ONE * (0.85 + 0.22 * breathe + hold * 1.5)
+		spark.scale = Vector3.ONE * (0.85 + 0.22 * breathe + hold * 1.5 + notice * 0.34)
 	if is_instance_valid(ring):
-		var wide := 1.0 + hold * 0.20
+		var wide := 1.0 + hold * 0.20 + notice * 0.10
 		ring.scale = Vector3(wide, wide, wide)
 	if is_instance_valid(lamp):
-		lamp.light_energy = 0.72 + 0.16 * breathe + hold * 1.3
+		lamp.light_energy = 0.72 + 0.16 * breathe + hold * 1.3 + notice * 0.30
 	if hold >= 1.0:
 		_lift()
 

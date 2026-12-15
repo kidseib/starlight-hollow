@@ -3084,8 +3084,13 @@ func _add_portal(spec: Dictionary) -> void:
 	title.text = spec.title
 	title.font_size = 52
 	title.pixel_size = 0.013
-	title.outline_size = 11
-	title.modulate = Color("#fff3d9") if not locked else Color("#b9b2c8")
+	# 316: the arch name is the first words a child reads, and it stood over pale
+	# sky as cream on cream — the faintest thing in every look pass since 302. It
+	# is not made bigger; the ink is dark and the outline cream, so the letters
+	# read against the sky and the cream rim keeps them off a dark tree.
+	title.outline_size = 15
+	title.outline_modulate = Color("#fdf3dc")
+	title.modulate = Color("#3b2f26") if not locked else Color("#4a4560")
 	title.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	arch.add_child(title)
 	title.position = Vector3(0, 5.88, 0)
@@ -3595,7 +3600,8 @@ func refresh_portals() -> Array[String]:
 				thicket.queue_free()
 			var label: Label3D = portal.get_meta("title_label")
 			if is_instance_valid(label):
-				label.modulate = Color("#fff3d9")
+				# 316: the unlocked ink is the dark one the arch is built with.
+				label.modulate = Color("#3b2f26")
 			opened.append(destination)
 	return opened
 

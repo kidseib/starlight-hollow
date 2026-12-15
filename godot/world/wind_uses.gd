@@ -85,6 +85,8 @@ func _build_pinwheel_gate(at: Vector3) -> WindProp:
 	head.position = Vector3(0, 2.35, -0.10)
 	prop.add_child(head)
 	prop.body = head
+	# 316: the puff aims at the blades, not at the pole's foot on the ground.
+	prop.aim_node = head
 	for i in 4:
 		var blade := _box(head, Vector3(0.52, 0.36, 0.03), Vector3(0, 0, 0), Color("#ffe9a6"))
 		blade.position = Vector3(cos(TAU * i / 4.0), sin(TAU * i / 4.0), 0) * 0.30
@@ -114,6 +116,7 @@ func _build_pinwheel_gate(at: Vector3) -> WindProp:
 	gate_wind.position = gate.position
 	add_child(gate_wind)
 	gate_wind.body = hinge
+	gate_wind.aim_node = leaf
 	props.append(gate_wind)
 	prop.moved.connect(func(_kind: String) -> void:
 		gate_wind.solved = true
@@ -146,6 +149,9 @@ func _build_log(at: Vector3) -> WindProp:
 	var log := _box(swing, Vector3(0.46, 0.46, 2.60), Vector3(0, -1.15, 0), Color("#8a6a45"))
 	log.rotation.x = PI * 0.5
 	log.name = "LogBody"
+	# 316: the log itself is the aim point, 1.15 m under its pivot, not the prop
+	# foot at 0 m where the child is not looking.
+	prop.aim_node = log
 	# Its low end grazes the ground, so the way past it is shut until it swings.
 	Scenery.column(prop, 0.34, 0.55, Vector3(0, 0.27, 0), Scenery.material(Color("#cfc7b4")), 8)
 	return prop
@@ -169,6 +175,7 @@ func _build_bird(at: Vector3) -> WindProp:
 	prop.add_child(bird)
 	prop.body = bird
 	prop.body_home = bird.position
+	prop.aim_node = bird
 	var paper := Scenery.material(Color("#fdf6e4"))
 	var wing := _box(bird, Vector3(0.34, 0.20, 0.16), Vector3(0, 0.10, 0), Color("#fdf6e4"))
 	wing.name = "Body"

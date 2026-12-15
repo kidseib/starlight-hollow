@@ -1274,6 +1274,7 @@ func _build_village_stalls() -> void:
 			lamp.omni_range = 5.0
 			lamp.position = Vector3(0.0, 2.70 * float(spec["scale"]), 0.0)
 			stall.add_child(lamp)
+	_market_bunting()
 	for spec: Dictionary in VillageStalls.PROPS:
 		var kind: String = spec["kind"]
 		var scene: PackedScene = VillageStalls.PROP_SCENES[kind]
@@ -1287,6 +1288,44 @@ func _build_village_stalls() -> void:
 		prop.set_meta("kind", kind)
 		add_child(prop)
 		_add_prop_collider(prop)
+
+
+## 316: the way into the market, told as a hanging thing. From the approach the
+## square read as three stalls standing in grass — awnings, cloth and goods, but
+## nothing that joined them into one place at the height a child looks. One line
+## of small cloth flags across the way in does that, in the cloth colours the
+## stalls already wear, and it costs two posts and twelve flags. It hangs 2.9 m
+## up, so no child walks into it and no collider is needed.
+func _market_bunting() -> void:
+	var wood := Scenery.material(Color("#8a6a45"))
+	var posts := [Vector2(4.20, 1.30), Vector2(8.90, 1.30)]
+	var tops: Array[float] = []
+	for spot: Vector2 in posts:
+		var foot := height_at(spot.x, spot.y)
+		Scenery.column(self, 0.075, 2.95, Vector3(spot.x, foot + 1.47, spot.y), wood, 7)
+		tops.append(foot + 2.94)
+	var cloths := [
+		Scenery.material(Color("#a8322a")),
+		Scenery.material(Color("#c98a1e")),
+		Scenery.material(Color("#3a3f8f")),
+	]
+	var from: Vector2 = posts[0]
+	var to: Vector2 = posts[1]
+	var span := Vector2(to.x - from.x, to.y - from.y).length()
+	# The cord: one thin box along the chord, so the flags hang from a line.
+	var chord := height_at((from.x + to.x) * 0.5, (from.y + to.y) * 0.5) + 2.90
+	var line := Scenery.box(self, Vector3(span, 0.025, 0.025), Vector3((from.x + to.x) * 0.5, chord, (from.y + to.y) * 0.5), wood)
+	line.rotation.y = atan2(-(to.y - from.y), to.x - from.x)
+	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i in 12:
+		var t := float(i + 1) / 13.0
+		var x := lerpf(from.x, to.x, t)
+		var z := lerpf(from.y, to.y, t)
+		var sag := sin(PI * t) * 0.30
+		var top := height_at(x, z) + 2.90 - sag
+		var flag := Scenery.box(self, Vector3(0.24, 0.30, 0.02), Vector3(x, top - 0.17, z), cloths[i % 3])
+		flag.rotation.y = PI * 0.5
+		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## The goods on each counter: ten big shapes, one trade per stall, in colours
