@@ -126,10 +126,14 @@ CROUCH321_PICKUP ... route=zap  distance=2.00 (all four) aimed=true interact=0.4
   = **1.39–1.61 m** before, so the old 3D rule `< 1.45 m` could fire when the orb
   was at the bottom of its bob (`bob < −0.05 m`) and the child stood within about
   **0.41 m** horizontally — directly underneath, not from the side. It was not
-  "never fired before"; with the horizontal rule they now have the same 1.45 m
-  walk-in circle as the other 32. Piece 323 keeps walk-in for the 32
-  hand-reachable pickups only and leaves the 8 elevated on the aimed zap (see
-  `docs/qa/323-fixes.md`). [Corrected by 323: the old sentence read "had a 3D
+  "never fired before": with 321's horizontal rule alone the 8 elevated pickups
+  would have had the same 1.45 m walk-in circle as the other 32, and **piece
+  323 excludes them**: it keeps walk-in for the 32 hand-reachable pickups only
+  and leaves the 8 elevated on the aimed zap (see `docs/qa/323-fixes.md`).
+  [Corrected by 324: the live clause "with the horizontal rule they now have the
+  same 1.45 m walk-in circle as the other 32" was false after 323 — the 8
+  elevated pickups have no walk-in circle now; the old 321 sentence is kept in
+  the 323 marker below.] [Corrected by 323: the old sentence read "had a 3D
   gap of at least 1.50 m before, so the walk-in never fired for them; with the
   horizontal rule they now have the same 1.45 m walk-in circle as the other
   32."]

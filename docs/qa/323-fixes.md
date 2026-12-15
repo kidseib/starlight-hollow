@@ -306,9 +306,12 @@ StarlightHollow.exe
 exported `ASSET_CREDITS.md` = `docs/ASSET_CREDITS.md`; exported
 `RUNTIME_CREDITS.md` = `godot/ASSET_CREDITS.md`; each of the seven licence
 files = its source (font copies, upstream downloads, root `LICENSE`). The
-`godot/build/qa/323-export` folder was then **deleted** (`test -e` = NO); copies
-of `SHA256SUMS`, `BUILD.txt`, both credits and the seven licence files remain in
-`godot/build/qa/323/export-proof/`. `git status` was clean at the gate, during
+`godot/build/qa/323-export` folder was then **deleted** (`test -e` = NO). The
+surviving proof folder `godot/build/qa/323/export-proof/` keeps `SHA256SUMS`,
+`BUILD.txt`, both credits and the seven licence files under `licenses/`, with a
+`README.txt` (added in 324). `sha256sum -c SHA256SUMS` there passes the 10
+present files and fails only the `StarlightHollow.exe` row, which cannot be
+verified because the throwaway EXE was deleted. `git status` was clean at the gate, during
 the export command and after the deletion. No release build was cut, nothing was
 sealed or published, and `godot/VERSION` stays `godot-alpha.11.61`.
 
