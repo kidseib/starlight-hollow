@@ -176,3 +176,76 @@ is the commit it names, plus two documentation paths and one editor sidecar.
 Even so, a `tree=clean` reading is stronger, so the gate was run a second time on
 the committed tree:
 
+`-Out build/qa/312b-suite`, same command otherwise, with `docs/BUILD-CHECKLIST.md`,
+the note, the evidence folder and the test's `.uid` all committed first:
+
+```text
+suite run 2026-12-14 23:58:48 UTC
+commit=afd1bd5c27fca3bca628221c3a09f1a7a3c87801
+tree=clean
+entries=73
+pass-lines=3288
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**`tree=clean`, the same 73 entries, the same 3,288 PASS lines, 0 FAIL, exit 0.**
+`git status --porcelain` was empty before it started and empty after it finished,
+and the recount from the logs is the same 3,288 / 0. This is the gate result this
+piece reports: the suite ran on the tree it names, which is the whole point of the
+checklist in §2.
+
+### What the two runs agree on
+
+| reading | run 1 | run 2 |
+|---|---|---|
+| commit | `8dbc7d3` | `afd1bd5` |
+| tree | `dirty` (3 untracked paths) | **`clean`** |
+| entries | **73** | **73** |
+| pass-lines | **3,288** | **3,288** |
+| fail-lines | **0** | **0** |
+| exit | **0** | **0** |
+| verdict | SUITE PASSED | SUITE PASSED |
+
+The two commits differ only in documentation and in the `.uid` sidecar, so the
+identical totals are the expected result, not a coincidence: no game file changed
+between them (`git diff --stat 8dbc7d3..afd1bd5 -- godot/` is the `.uid` alone).
+
+## 5. What is not proven
+
+- **No playtest, no hardware frame rate, no spoken line, no pad, no touch, no
+  Android.** Nothing here is child validation, and no build was cut or sealed, so
+  there is no packed EXE to boot.
+- **The version test proves agreement, not correctness.** Three sources that all
+  carry the same *wrong* number pass it. Only the release tag and a human can
+  judge whether a number is the intended one.
+- **It reads three sources and no others.** A stray older stamp in some other
+  file under `godot/` — a comment, a tool, a doc — is not caught.
+- **The checklist is a document, not a gate.** Nothing fails mechanically when
+  someone exports from a commit the suite did not see. The cheap enforcement would
+  be a check that refuses an export when `godot/VERSION` changed after the commit
+  in `suite-summary.txt`; that was not built, and it is the next step if this
+  ever slips again.
+- **`seal_check.ps1` only reads.** It cannot put the missing headless log into
+  11.60; that seal stays exactly as it was sealed, and 11.60 stays a build with
+  windowed and fallback proof but no headless proof.
+- **The seal pipeline was not rewritten**, by instruction — the checker is a
+  reader beside it, not a stage inside it.
+- **The suite's own known limits are unchanged**: the two ~1,000 ms stalls at
+  ~35 s and ~40 s, and the windowed slice smoke and `qa_first_five` are still not
+  in `run_suite.sh`.
+
+## 6. Files
+
+- `godot/tests/version_stamp_smoke.gd` (+ `.uid`) — the new test, 9 checks.
+- `godot/tools/qa/run_suite.sh` — one new entry, `"version_stamp||tests/version_stamp_smoke.gd"`.
+- `docs/BUILD-CHECKLIST.md` — new: the order, the 309 mistake, the three seal logs.
+- `godot/tools/qa/windows/seal_check.ps1` — new: prints which of the four seal
+  records are present, exits 1 on a gap.
+- `docs/qa/312/` — `version-clean.log`, `version-broken-form.log`,
+  `version-broken-value.log`, `version-restored.log`, `seal-check-11.60.log`.
+- Suite logs: `godot/build/qa/312-suite/` and `godot/build/qa/312b-suite/`
+  (gitignored, 73 logs plus `suite-summary.txt` each).
+- Commits: `8dbc7d3` (test, checklist, seal check, suite entry) and `afd1bd5`
+  (this note, `MISSION_STATE.md`, `HANDOFF.md`, the evidence, the `.uid`).
