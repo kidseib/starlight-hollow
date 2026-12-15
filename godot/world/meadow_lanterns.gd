@@ -13,7 +13,7 @@ const UNLIT := preload("res://assets/models/meadow-path-lantern-unlit.glb")
 ## lean: radians of sideways tilt.
 const POSTS := [
 	{"at": Vector2(-5.4, 14.9), "side": 1.0, "stretch": 1.03, "lit": false, "sink": 0.0, "lean": 0.0},
-	{"at": Vector2(-7.4, 12.8), "side": -1.0, "stretch": 0.96, "lit": true, "sink": 0.0, "lean": 0.0},
+	{"at": Vector2(-7.4, 12.8), "side": 1.0, "stretch": 0.96, "lit": true, "sink": 0.0, "lean": 0.0},
 	{"at": Vector2(-9.5, 11.0), "side": 1.0, "stretch": 1.0, "lit": false, "sink": 0.0, "lean": 0.16},
 	{"at": Vector2(-11.5, 9.1), "side": -1.0, "stretch": 1.06, "lit": true, "sink": 0.0, "lean": 0.0},
 	{"at": Vector2(-14.9, 5.6), "side": 1.0, "stretch": 0.93, "lit": false, "sink": 0.28, "lean": 0.0},

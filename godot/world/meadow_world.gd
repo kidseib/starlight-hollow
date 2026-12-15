@@ -235,17 +235,27 @@ func _build_water() -> void:
 	for i in 11:
 		var angle := TAU * i / 11.0
 		var at := Vector3(-16.0 + cos(angle) * (4.4 + rng.randf() * 2.3), WATER_LEVEL + 0.04, 8.0 + sin(angle) * (3.3 + rng.randf() * 1.6))
-		var pad := _add_scene("res://assets/nature/Lilypad.glb", at, 1.2 + rng.randf() * 0.8, rng.randf() * TAU, false)
+		# 334: draw the pad's size and turn before skipping, so the scatter that
+		# follows keeps the same random sequence. Keep pads off the bridge deck and
+		# both approaches: a pad over the deck hid the direction marks.
+		var pad_scale := 1.2 + rng.randf() * 0.8
+		var pad_yaw := rng.randf() * TAU
+		if absf(PondBridgeFrame.along_of(at)) < 7.5 and absf(PondBridgeFrame.across_of(at)) < 3.6:
+			continue
+		var pad := _add_scene("res://assets/nature/Lilypad.glb", at, pad_scale, pad_yaw, false)
 		pad.scale.y = 0.2
 	for i in 24:
 		var angle := rng.randf() * TAU
 		var radius := 6.4 + rng.randf() * 2.0
 		var at := Vector3(-16.0 + cos(angle) * radius, 0, 8.0 + sin(angle) * radius * 0.75)
-		# The bridge stands on the path crossing at this bank; keep a sight
-		# corridor open from the trail to it instead of a wall of reeds.
-		if at.x > -15.0 and at.z > 4.0 and at.z < 13.0:
+		# 334: the corridor reaches the near-bank approach as well as the deck, so
+		# no reed stands in the sightline from path 4. Draw the two random values
+		# even when a reed is skipped, so every later scatter keeps its old spot.
+		var reed_scale := 1.0 + rng.randf() * 1.1
+		var reed_yaw := rng.randf() * TAU
+		if at.x > -15.0 and at.z > 4.0 and at.z < 16.5:
 			continue
-		var reed := _add_scene("res://assets/nature/Plant_4.glb", at, 1.0 + rng.randf() * 1.1, rng.randf() * TAU)
+		var reed := _add_scene("res://assets/nature/Plant_4.glb", at, reed_scale, reed_yaw)
 		reed.scale.y *= 1.8
 
 
@@ -919,12 +929,18 @@ var _bridge_swing := 0.0
 var _valance: MultiMeshInstance3D
 var _valance_bases: Array[Transform3D] = []
 var _valance_colors: Array[Color] = []
+var _hang_swing := 0.0
+var _hang_tick := 0
+var _market_lanterns: MultiMeshInstance3D
+var _market_fruit: MultiMeshInstance3D
+var _market_strips: MultiMeshInstance3D
+var _hang_lantern_data: Array[Dictionary] = []
+var _hang_fruit_data: Array[Dictionary] = []
+var _hang_strip_data: Array[Dictionary] = []
 
 
 func _build_read_pass() -> void:
-	# Six materials for the whole pass, made once. Every one of them is a shader
-	# program the Meadow has to compile the first time it draws them (224), so the
-	# count is a frame cost, not a tidiness question.
+	# Materials are made once and shared across the whole pass.
 	var wood := Scenery.material(Color("#7d5637"))
 	var cloth_base := Scenery.material(Color("#b8805a"))
 	var brass := Scenery.material(Color("#e0b062"), 0.40)
@@ -934,9 +950,17 @@ func _build_read_pass() -> void:
 	warm.emission_enabled = true
 	warm.emission = Color("#ffc26f")
 	warm.emission_energy_multiplier = 2.3
+	var market_red := Scenery.material(Color("#a8322a"))
+	var market_amber := Scenery.material(Color("#d99a4e"))
+	var market_blue := Scenery.material(Color("#3a3f8f"))
+	var produce_orange := Scenery.material(Color("#e2571f"))
+	var produce_gold := Scenery.material(Color("#f0a11c"))
+	var produce_green := Scenery.material(Color("#7c8f3a"))
 	_market_read(cloth_base, cream, warm, wood)
+	_market_focal(cloth_base, cream, warm, wood, market_red, market_amber, market_blue, produce_orange, produce_gold, produce_green)
 	_bell_read(wood, brass, warm)
-	_bridge_read(wood, stone, cream, warm)
+	_bridge_read(wood, stone, cream, warm, cloth_base, market_red, market_amber)
+	_build_market_hang(warm)
 
 
 ## 308: the pale paint the market band uses where a stall's cloth is too cool to
@@ -950,7 +974,7 @@ const BAND_PAINT := Color("#d6a878")
 ## counter faces, with cloth tabs under both counter edges so the timber frame
 ## reads as a booth and not as scaffolding.
 func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: Material) -> void:
-	for i in 3:
+	for i in VillageStalls.STALLS.size():
 		var spec: Dictionary = VillageStalls.STALLS[i]
 		var at: Vector2 = spec["at"]
 		var scale := float(spec["scale"])
@@ -1021,6 +1045,294 @@ func _local_box(xf: Transform3D, size: Vector3, at: Vector3, surface: Material) 
 	return node
 
 
+## 334: the open market from the approach. One taller striped canopy gives the
+## square a centre above the stall roofs; two side poles, a rope of lanterns and
+## swaying strips frame it from the path. Trays of round produce sit on every
+## stall lip, and barrels, crates and a second produce pile cluster at the way in.
+func _market_focal(cloth_base: Material, cream: Material, warm: Material, wood: Material,
+		market_red: Material, market_amber: Material, market_blue: Material,
+		produce_orange: Material, produce_gold: Material, produce_green: Material) -> void:
+	# Every static piece goes under one container so StaticGeometryBatch folds the
+	# focal, trays and produce into one draw per material instead of about 100.
+	var group := Node3D.new()
+	group.name = "MarketFocal334"
+	add_child(group)
+	var c := Vector2(6.95, 10.90)
+	var g := height_at(c.x, c.y)
+	var post_b := 1.15
+	var eave := 1.62
+	var eave_y := g + 3.58
+	var apex := Vector3(c.x, g + 4.95, c.y)
+	for corner in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		var fx: float = c.x + corner.x * post_b
+		var fz: float = c.y + corner.y * post_b
+		var foot_y := height_at(fx, fz)
+		var post := Scenery.column(group, 0.085, 3.70, Vector3(fx, foot_y + 1.85, fz), wood, 7)
+		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		post.add_to_group("market_focal")
+		var cap := Scenery.orb(group, 0.11, Vector3(fx, foot_y + 3.74, fz), cream)
+		cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cap.add_to_group("market_focal")
+	var corners: Array[Vector2] = [Vector2(c.x - eave, c.y - eave), Vector2(c.x + eave, c.y - eave), Vector2(c.x + eave, c.y + eave), Vector2(c.x - eave, c.y + eave)]
+	var face_mats: Array[Material] = [market_red, market_amber, market_blue, market_red]
+	for f in 4:
+		var a: Vector2 = corners[f]
+		var b: Vector2 = corners[(f + 1) % 4]
+		var face_mat: Material = face_mats[f]
+		for s in 3:
+			var t0 := float(s) / 3.0
+			var t1 := float(s + 1) / 3.0
+			var e0: Vector2 = a.lerp(b, t0)
+			var e1: Vector2 = a.lerp(b, t1)
+			var e_mid: Vector2 = (e0 + e1) * 0.5
+			var eave_mid := Vector3(e_mid.x, eave_y, e_mid.y)
+			var slope: Vector3 = apex - eave_mid
+			var dir := slope.normalized()
+			var tangent := Vector3(b.x - a.x, 0.0, b.y - a.y).normalized()
+			var normal := tangent.cross(dir).normalized()
+			if normal.y < 0.0:
+				normal = -normal
+			var mid := eave_mid + slope * 0.5
+			var strip := Scenery.box(group, Vector3(Vector2(e1.x - e0.x, e1.y - e0.y).length() * 1.04, 0.055, slope.length() + 0.04),
+				mid, face_mat if s != 1 else cream)
+			strip.transform = Transform3D(Basis.looking_at(dir, normal), mid)
+			strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			strip.add_to_group("market_focal")
+	var finial_post := Scenery.column(group, 0.04, 0.55, apex + Vector3(0.0, 0.24, 0.0), wood, 6)
+	finial_post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	finial_post.add_to_group("market_focal")
+	var finial := Scenery.orb(group, 0.18, apex + Vector3(0.0, 0.58, 0.0), produce_gold)
+	finial.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	finial.add_to_group("market_focal")
+	var center_glow := Scenery.orb(group, 0.22, Vector3(c.x, g + 3.30, c.y), warm)
+	center_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	center_glow.add_to_group("market_focal")
+	_hang_lantern(Vector3(c.x, g + 3.42, c.y), 0.40, 0.1)
+	for i in corners.size():
+		var corner: Vector2 = corners[i]
+		var strip_colour: Color = Color("#a8322a") if i % 2 == 0 else Color("#f1e6c8")
+		_hang_strip(Vector3(corner.x, eave_y - 0.02, corner.y), Vector3(0.22, 0.62, 0.035), strip_colour, 0.2 + 0.3 * float(i))
+	# Two side poles flank the way in, with a swaying strip and a rope of lanterns
+	# running back to the canopy eaves.
+	var pole_spots: Array[Vector2] = [Vector2(4.20, 12.05), Vector2(9.85, 11.55)]
+	var pole_tops: Array[Vector3] = []
+	for i in 2:
+		var p2: Vector2 = pole_spots[i]
+		var pg := height_at(p2.x, p2.y)
+		var p := Vector3(p2.x, pg, p2.y)
+		var h := 3.25 if i == 0 else 3.08
+		var pole := Scenery.column(group, 0.07, h, p + Vector3.UP * h * 0.5, wood, 7)
+		pole.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pole.add_to_group("market_focal")
+		var knob := Scenery.orb(group, 0.09, p + Vector3.UP * (h + 0.04), cream)
+		knob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		knob.add_to_group("market_focal")
+		var strip_colour: Color = Color("#a8322a") if i == 0 else Color("#d99a4e")
+		_hang_strip(p + Vector3.UP * (h - 0.12), Vector3(0.26, 0.68, 0.035), strip_colour, 0.5 + 0.4 * float(i))
+		pole_tops.append(p + Vector3.UP * (h - 0.05))
+	for i in 2:
+		var from: Vector3 = pole_tops[i]
+		var corner: Vector2 = corners[3] if i == 0 else corners[2]
+		var to := Vector3(corner.x, eave_y, corner.y)
+		_rope_between(from, to, 0.30, cloth_base, 5, "market_focal", group)
+		for t in [0.22, 0.42, 0.62, 0.80]:
+			_hang_lantern(_rope_at(from, to, 0.30, float(t)), 0.20, float(t) * 2.0 + float(i))
+		_hang_strip(_rope_at(from, to, 0.30, 0.52), Vector3(0.16, 0.36, 0.03), Color("#f1e6c8"), 1.2 + float(i))
+	# Trays of round produce on every stall lip: colour that breaks the timber.
+	for i in VillageStalls.STALLS.size():
+		var spec: Dictionary = VillageStalls.STALLS[i]
+		var at: Vector2 = spec["at"]
+		var sc := float(spec["scale"])
+		var basis := Basis(Vector3.UP, float(spec["yaw"])).scaled(Vector3.ONE * sc)
+		var xf := Transform3D(basis, Vector3(at.x, height_at(at.x, at.y), at.y))
+		var sets: Array = [
+			[produce_orange, produce_gold, market_red],
+			[produce_green, produce_gold, produce_orange],
+			[cream, produce_orange, market_blue],
+			[produce_gold, produce_green, market_red],
+		]
+		var colours: Array = sets[i % sets.size()]
+		for side in [1.0, -1.0]:
+			for slot in 2:
+				var bx := -0.50 + float(slot) * 1.00
+				var tray_local := Vector3(bx, 1.01, side * 1.14)
+				var tray := Scenery.column(group, 0.26, 0.12, Vector3.ZERO, wood, 12)
+				tray.transform = xf * Transform3D(Basis(), tray_local)
+				tray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				tray.add_to_group("market_read")
+				var offs: Array[Vector2] = [Vector2(-0.11, -0.07), Vector2(0.11, -0.07), Vector2(-0.11, 0.07), Vector2(0.11, 0.07)]
+				for p in 4:
+					var local := Vector3(bx + offs[p].x, 1.125 + 0.015 * float(p % 2), side * 1.14 + offs[p].y)
+					var mat: Material = colours[p % 3]
+					var orb := Scenery.orb(group, 0.115, Vector3.ZERO, mat)
+					orb.transform = xf * Transform3D(Basis().scaled(Vector3(1.0, 0.86, 1.0)), local)
+					orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					orb.add_to_group("market_read")
+		# Two small bunches of goods hanging under each stall's awning edge. Two
+		# bunches of two keep the sway pass to a handful of instances per stall.
+		for hx in [-0.66, 0.66]:
+			for b in 2:
+				var local_top := Vector3(hx + (-0.05 + 0.10 * float(b)), 2.06, 1.26)
+				var top_world: Vector3 = xf * local_top
+				var hmat: Material = colours[(b + 1) % 3]
+				var html := (hmat as StandardMaterial3D).albedo_color.to_html(false)
+				_hang_fruit(top_world, 0.18 + 0.10 * float(b), 0.13 + 0.02 * float(b), Color(html), 0.4 * float(b) + absf(hx))
+	# Ground goods at the way in: barrel, crate stack with a produce tray, and
+	# a second low tray by the other pole.
+	_barrel(Vector3(4.50, 0.0, 12.60), wood, group)
+	var crate_at := Vector3(9.25, 0.0, 11.95)
+	_crate_stack(crate_at, wood, group)
+	var tray_y := height_at(crate_at.x, crate_at.z) + 1.055
+	var tray := Scenery.column(group, 0.27, 0.12, Vector3(crate_at.x, tray_y, crate_at.z), wood, 12)
+	tray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tray.add_to_group("market_read")
+	for p in 3:
+		var ang := TAU * float(p) / 3.0
+		var orb := Scenery.orb(group, 0.135, Vector3(crate_at.x + cos(ang) * 0.11, tray_y + 0.13, crate_at.z + sin(ang) * 0.11), produce_orange if p % 2 == 0 else produce_gold)
+		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		orb.add_to_group("market_read")
+	print("AFF334 focal=%s apex_y=%.2f poles=%s" % [str(apex.round()), apex.y, str(pole_spots)])
+
+
+func _rope_at(from: Vector3, to: Vector3, sag: float, t: float) -> Vector3:
+	var p := from.lerp(to, t)
+	p.y -= sin(PI * t) * sag
+	return p
+
+
+func _rope_between(from: Vector3, to: Vector3, sag: float, surface: Material, segments: int, group_name: String, parent: Node3D = null) -> void:
+	var host: Node3D = self if parent == null else parent
+	for s in segments:
+		var t0 := float(s) / float(segments)
+		var t1 := float(s + 1) / float(segments)
+		var p0 := _rope_at(from, to, sag, t0)
+		var p1 := _rope_at(from, to, sag, t1)
+		var span := p1 - p0
+		var seg := Scenery.box(host, Vector3(0.035, 0.035, span.length()), (p0 + p1) * 0.5, surface)
+		seg.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), (p0 + p1) * 0.5)
+		seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if not group_name.is_empty():
+			seg.add_to_group(group_name)
+
+
+func _hang_lantern(anchor: Vector3, diameter: float, phase := 0.0) -> void:
+	_hang_lantern_data.append({
+		"anchor": anchor,
+		"scale": Vector3(diameter, diameter * 1.18, diameter),
+		"offset": Vector3(0.0, -diameter * 0.62, 0.0),
+		"phase": phase,
+	})
+
+
+func _hang_fruit(anchor: Vector3, drop: float, size: float, colour: Color, phase := 0.0) -> void:
+	_hang_fruit_data.append({
+		"anchor": anchor,
+		"scale": Vector3(size, size, size),
+		"offset": Vector3(0.0, -drop, 0.0),
+		"colour": colour,
+		"phase": phase,
+	})
+
+
+func _hang_strip(anchor: Vector3, size: Vector3, colour: Color, phase := 0.0) -> void:
+	_hang_strip_data.append({
+		"anchor": anchor,
+		"scale": size,
+		"offset": Vector3(0.0, -size.y * 0.5, 0.0),
+		"colour": colour,
+		"phase": phase,
+	})
+
+
+func _hang_transform(item: Dictionary, swing: float) -> Transform3D:
+	var phase: float = _hang_swing * 1.05 + float(item["phase"])
+	var tilt: float = sin(phase) * swing
+	var drift: float = sin(phase * 0.73 + 0.8) * swing * 0.45
+	var anchor: Vector3 = item["anchor"]
+	var scale_v: Vector3 = item["scale"]
+	var offset: Vector3 = item["offset"]
+	var pivot := Transform3D(Basis(Vector3.RIGHT, tilt) * Basis(Vector3.BACK, drift), anchor)
+	return pivot * Transform3D(Basis().scaled(scale_v), offset)
+
+
+func _sway_hang(node: MultiMeshInstance3D, data: Array[Dictionary], flex: float) -> void:
+	if not is_instance_valid(node) or data.is_empty():
+		return
+	var multi := node.multimesh
+	for i in data.size():
+		multi.set_instance_transform(i, _hang_transform(data[i], flex))
+
+
+func _build_market_hang(warm: Material) -> void:
+	var hang_mat := StandardMaterial3D.new()
+	hang_mat.vertex_color_use_as_albedo = true
+	hang_mat.roughness = 0.86
+	hang_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.5
+	sphere.height = 1.0
+	sphere.radial_segments = 10
+	sphere.rings = 5
+	if not _hang_lantern_data.is_empty():
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = sphere
+		multi.instance_count = _hang_lantern_data.size()
+		multi.custom_aabb = AABB(Vector3(-21.0, -4.0, -2.0), Vector3(34.0, 18.0, 24.0))
+		_market_lanterns = MultiMeshInstance3D.new()
+		_market_lanterns.name = "MarketHangingLanterns"
+		_market_lanterns.multimesh = multi
+		_market_lanterns.material_override = warm
+		_market_lanterns.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_market_lanterns.add_to_group("market_read")
+		add_child(_market_lanterns)
+		for i in _hang_lantern_data.size():
+			multi.set_instance_transform(i, _hang_transform(_hang_lantern_data[i], 0.0))
+	if not _hang_fruit_data.is_empty():
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.use_colors = true
+		multi.mesh = sphere
+		multi.instance_count = _hang_fruit_data.size()
+		multi.custom_aabb = AABB(Vector3(-21.0, -4.0, -2.0), Vector3(34.0, 18.0, 24.0))
+		var node := MultiMeshInstance3D.new()
+		node.name = "MarketHangingFruit"
+		node.multimesh = multi
+		node.material_override = hang_mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_to_group("market_read")
+		add_child(node)
+		_market_fruit = node
+		for i in _hang_fruit_data.size():
+			var item: Dictionary = _hang_fruit_data[i]
+			multi.set_instance_transform(i, _hang_transform(item, 0.0))
+			multi.set_instance_color(i, item["colour"])
+	if not _hang_strip_data.is_empty():
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.use_colors = true
+		multi.mesh = box
+		multi.instance_count = _hang_strip_data.size()
+		multi.custom_aabb = AABB(Vector3(-21.0, -4.0, -2.0), Vector3(34.0, 18.0, 24.0))
+		var node := MultiMeshInstance3D.new()
+		node.name = "MarketHangingStrips"
+		node.multimesh = multi
+		node.material_override = hang_mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_to_group("market_read")
+		add_child(node)
+		_market_strips = node
+		for i in _hang_strip_data.size():
+			var item: Dictionary = _hang_strip_data[i]
+			multi.set_instance_transform(i, _hang_transform(item, 0.0))
+			multi.set_instance_color(i, item["colour"])
+	print("AFF334 hang lanterns=%d fruit=%d strips=%d" % [
+		_hang_lantern_data.size(), _hang_fruit_data.size(), _hang_strip_data.size(),
+	])
+
+
 func _build_valance() -> void:
 	if _valance_bases.is_empty():
 		return
@@ -1050,21 +1362,23 @@ func _build_valance() -> void:
 
 ## A barrel is a wide column with two iron hoops: the same shapes the rest of the
 ## Meadow is built from, at the size a child sees beside a counter.
-func _barrel(at: Vector3, wood: Material) -> void:
+func _barrel(at: Vector3, wood: Material, parent: Node3D = null) -> void:
+	var host: Node3D = self if parent == null else parent
 	var iron := wood
 	var ground := height_at(at.x, at.z)
-	var body := Scenery.column(self, 0.34, 0.86, Vector3(at.x, ground + 0.43, at.z), wood, 12)
+	var body := Scenery.column(host, 0.34, 0.86, Vector3(at.x, ground + 0.43, at.z), wood, 12)
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for y in [0.20, 0.66]:
-		var hoop := Scenery.column(self, 0.355, 0.07, Vector3(at.x, ground + y, at.z), iron, 12)
+		var hoop := Scenery.column(host, 0.355, 0.07, Vector3(at.x, ground + y, at.z), iron, 12)
 		hoop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-func _crate_stack(at: Vector3, wood: Material) -> void:
+func _crate_stack(at: Vector3, wood: Material, parent: Node3D = null) -> void:
+	var host: Node3D = self if parent == null else parent
 	var ground := height_at(at.x, at.z)
-	var lower := Scenery.box(self, Vector3(0.62, 0.56, 0.58), Vector3(at.x, ground + 0.28, at.z), wood)
+	var lower := Scenery.box(host, Vector3(0.62, 0.56, 0.58), Vector3(at.x, ground + 0.28, at.z), wood)
 	lower.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var upper := Scenery.box(self, Vector3(0.50, 0.44, 0.48), Vector3(at.x + 0.06, ground + 0.78, at.z - 0.04), wood)
+	var upper := Scenery.box(host, Vector3(0.50, 0.44, 0.48), Vector3(at.x + 0.06, ground + 0.78, at.z - 0.04), wood)
 	upper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	upper.rotation.y = 0.34
 
@@ -1137,13 +1451,148 @@ func arch_point() -> Vector3:
 	return PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4 + 3.0)
 
 
-func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Material) -> void:
+func _bridge_deck_y(reach: float) -> float:
+	return PondBridgeFrame.DECK_TOP + 0.16 * cos(clampf(reach / 4.2, -1.0, 1.0) * PI * 0.5)
+
+
+## 334: the pond bridge's visible body. The authored GLB exported its deck, arch
+## and parapets with height and width swapped (deck 0.24 m wide and 3.4 m tall),
+## so the span showed water between the parapets. This builds the same bridge
+## from the project's own stone, cream and wood in the frame of the unchanged
+## collider: humped deck, kerbs, parapets and caps, inner handrail, three stone
+## piers, and both ramps matching the ramp collider planes. Static only; the
+## collider is never touched.
+func _bridge_body_read(body: Node3D, along: Vector3, across: Vector3, stone: Material, cream: Material, wood: Material) -> void:
+	var c := PondBridgeFrame.CENTRE
+	var frame := Basis(across, Vector3.UP, along)
+	# Humped stone deck, fifteen wedges like the authored model.
+	for i in 15:
+		var r0 := -4.2 + 8.4 * float(i) / 15.0
+		var r1 := -4.2 + 8.4 * float(i + 1) / 15.0
+		var a := c + along * r0
+		var b := c + along * r1
+		a.y = _bridge_deck_y(r0) - 0.09
+		b.y = _bridge_deck_y(r1) - 0.09
+		var span := b - a
+		var mid := (a + b) * 0.5
+		var slab := Scenery.box(body, Vector3(3.40, 0.18, span.length() + 0.05), mid, stone)
+		slab.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
+		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		slab.add_to_group("bridge_arch")
+		for side: float in [-1.0, 1.0]:
+			var kp: Vector3 = mid + across * (side * 1.60)
+			kp.y = _bridge_deck_y((r0 + r1) * 0.5) + 0.035
+			var kerb := Scenery.box(body, Vector3(0.20, 0.09, span.length() + 0.06), kp, wood)
+			kerb.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), kp)
+			kerb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			kerb.add_to_group("bridge_arch")
+	# Low stone parapets with pale capstones on both sides.
+	for side: float in [-1.0, 1.0]:
+		for i in 6:
+			var r0 := -3.6 + 7.2 * float(i) / 6.0
+			var r1 := -3.6 + 7.2 * float(i + 1) / 6.0
+			var a := c + along * r0
+			var b := c + along * r1
+			var span := b - a
+			var y := _bridge_deck_y((r0 + r1) * 0.5)
+			var mid := (a + b) * 0.5 + across * (side * 1.64)
+			mid.y = y + 0.24
+			var wall := Scenery.box(body, Vector3(0.26, 0.46, span.length() + 0.02), mid, stone)
+			wall.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
+			wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			wall.add_to_group("bridge_arch")
+			var cap_mid := mid + Vector3.UP * 0.28
+			var cap := Scenery.box(body, Vector3(0.36, 0.08, span.length() + 0.04), cap_mid, cream)
+			cap.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), cap_mid)
+			cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			cap.add_to_group("bridge_arch")
+		var end_r := 3.82 * side
+		var end_mid := c + along * end_r + across * (side * 1.64)
+		end_mid.y = _bridge_deck_y(end_r) + 0.30
+		var end_block := Scenery.box(body, Vector3(0.42, 0.68, 0.42), end_mid, stone)
+		end_block.transform = Transform3D(frame, end_mid)
+		end_block.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		end_block.add_to_group("bridge_arch")
+	# Inner timber handrail: three posts and three rails a side.
+	for side: float in [-1.0, 1.0]:
+		for r: float in [-3.2, 0.0, 3.2]:
+			var y := _bridge_deck_y(r)
+			var base := c + along * r + across * (side * 1.26)
+			base.y = y + 0.44
+			var post := Scenery.box(body, Vector3(0.13, 0.88, 0.13), base, wood)
+			post.transform = Transform3D(frame, base)
+			post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			post.add_to_group("bridge_arch")
+			var cap := Scenery.orb(body, 0.085, base + Vector3.UP * 0.52, cream)
+			cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			cap.add_to_group("bridge_arch")
+		for seg in 3:
+			var r0 := -4.0 + 8.0 * float(seg) / 3.0
+			var r1 := -4.0 + 8.0 * float(seg + 1) / 3.0
+			var a := c + along * r0
+			var b := c + along * r1
+			a.y = _bridge_deck_y(r0) + 0.98
+			b.y = _bridge_deck_y(r1) + 0.98
+			var span := b - a
+			var mid := (a + b) * 0.5 + across * (side * 1.26)
+			var rail := Scenery.box(body, Vector3(0.09, 0.09, span.length() + 0.05), mid, wood)
+			rail.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
+			rail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			rail.add_to_group("bridge_arch")
+	# Stone piers standing in the water under the deck.
+	for r: float in [-3.2, 0.0, 3.2]:
+		var top := _bridge_deck_y(r) - 0.16
+		var bottom := -2.05
+		var mid := c + along * r
+		mid.y = (top + bottom) * 0.5
+		var pier := Scenery.box(body, Vector3(3.10, top - bottom, 0.44), mid, stone)
+		pier.transform = Transform3D(frame, mid)
+		pier.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pier.add_to_group("bridge_arch")
+	# Both ramps, matching the collider plane (0.47 m drop over 2.40 m).
+	for sign: float in [-1.0, 1.0]:
+		for seg in 4:
+			var s0 := 4.05 + 0.60 * float(seg)
+			var s1 := minf(6.55, s0 + 0.60)
+			var y0 := PondBridgeFrame.DECK_TOP - 0.47 * ((s0 - 4.05) / 2.40)
+			var y1 := PondBridgeFrame.DECK_TOP - 0.47 * ((s1 - 4.05) / 2.40)
+			var a := c + along * (sign * s0)
+			var b := c + along * (sign * s1)
+			a.y = y0 - 0.08
+			b.y = y1 - 0.08
+			var span := b - a
+			var mid := (a + b) * 0.5
+			var ramp := Scenery.box(body, Vector3(3.30, 0.16, span.length() + 0.05), mid, stone)
+			ramp.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
+			ramp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			ramp.add_to_group("bridge_arch")
+			for side: float in [-1.0, 1.0]:
+				var ep: Vector3 = mid + across * (side * 1.57)
+				ep.y = mid.y + 0.10
+				var lip := Scenery.box(body, Vector3(0.18, 0.12, span.length() + 0.05), ep, wood)
+				lip.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), ep)
+				lip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				lip.add_to_group("bridge_arch")
+		var foot_mid := c + along * (sign * 6.62)
+		foot_mid.y = PondBridgeFrame.DECK_TOP - 0.47 - 0.09
+		var foot := Scenery.box(body, Vector3(3.46, 0.16, 0.34), foot_mid, wood)
+		foot.transform = Transform3D(frame, foot_mid)
+		foot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		foot.add_to_group("bridge_arch")
+
+
+func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Material,
+		cloth_base: Material, market_red: Material, market_amber: Material) -> void:
 	var along := Vector3(PondBridgeFrame.ALONG.x, 0.0, PondBridgeFrame.ALONG.y)
 	var across := Vector3(along.z, 0.0, -along.x)
+	var body := Node3D.new()
+	body.name = "PondBridgeRead"
+	add_child(body)
+	_bridge_body_read(body, along, across, stone, cream, wood)
 	var far_end := PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4)
 	for i in 5:
 		var at := far_end - along * (0.80 + 0.74 * float(i))
-		var slab := Scenery.column(self, 0.48, 0.03, Vector3(at.x, height_at(at.x, at.z) + 0.02, at.z), stone, 10)
+		var slab := Scenery.column(body, 0.48, 0.03, Vector3(at.x, height_at(at.x, at.z) + 0.02, at.z), stone, 10)
 		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		slab.rotation.y = 0.3 * float(i)
 	# As close to the deck as the ramp allows (the ramp ends 6.45 m out), because
@@ -1156,29 +1605,56 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 		foot.y = height_at(foot.x, foot.z)
 		# Pale stone, not timber: dark posts vanished into the dark hedge behind
 		# them, and a gate the far bank does not show is not a gate.
-		var post := Scenery.column(self, 0.22, 3.70, foot + Vector3(0.0, 1.85, 0.0), stone, 9)
+		var post := Scenery.column(body, 0.22, 3.70, foot + Vector3(0.0, 1.85, 0.0), stone, 9)
 		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		post.add_to_group("bridge_arch")
-		var base := Scenery.column(self, 0.36, 0.30, foot + Vector3(0.0, 0.15, 0.0), stone, 9)
+		var base := Scenery.column(body, 0.36, 0.30, foot + Vector3(0.0, 0.15, 0.0), stone, 9)
 		base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		base.add_to_group("bridge_arch")
 		# A warm lamp on each post's head: two points of light make a gateway
 		# where one makes a lamp.
-		var head := Scenery.orb(self, 0.27, foot + Vector3(0.0, 3.70, 0.0), warm)
+		var head := Scenery.orb(body, 0.31, foot + Vector3(0.0, 3.70, 0.0), warm)
 		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		head.add_to_group("bridge_arch")
 
 	var beam_at := Vector3(arch.x, ground + 3.62, arch.z)
-	var beam := Scenery.box(self, Vector3(5.90, 0.30, 0.30), beam_at, stone)
+	var beam := Scenery.box(body, Vector3(5.90, 0.30, 0.30), beam_at, stone)
 	beam.transform = Transform3D(Basis(Vector3.UP, yaw), beam_at)
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	beam.add_to_group("bridge_arch")
-	# A cloth banner on the lintel, in the market's ochre: the colour is what
-	# carries 20 m across the water when a shape alone does not.
-	var banner := Scenery.box(self, Vector3(3.40, 0.80, 0.06), Vector3(arch.x, ground + 3.05, arch.z), wood)
+	# 334: a bright ochre cloth banner with a cream band, and a tall crest above
+	# the lintel, so the far end is a landmark from the near bank even when the
+	# low foreground vines sit beside the view.
+	var banner := Scenery.box(body, Vector3(3.80, 0.95, 0.07), Vector3(arch.x, ground + 3.05, arch.z), market_amber)
 	banner.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(arch.x, ground + 3.05, arch.z))
 	banner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	banner.add_to_group("bridge_arch")
+	var band := Scenery.box(body, Vector3(3.60, 0.17, 0.085), Vector3(arch.x, ground + 3.05, arch.z), cream)
+	band.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(arch.x, ground + 3.05, arch.z))
+	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	band.add_to_group("bridge_arch")
+	var mast_at := Vector3(arch.x, ground + 3.62, arch.z)
+	var mast := Scenery.column(body, 0.065, 1.80, mast_at + Vector3(0.0, 0.90, 0.0), wood, 7)
+	mast.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mast.add_to_group("bridge_arch")
+	var crest_bar := Scenery.box(body, Vector3(1.86, 0.10, 0.10), mast_at + Vector3(0.0, 1.78, 0.0), wood)
+	crest_bar.transform = Transform3D(Basis(Vector3.UP, yaw), mast_at + Vector3(0.0, 1.78, 0.0))
+	crest_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	crest_bar.add_to_group("bridge_arch")
+	for side in [-1.0, 1.0]:
+		var flag_at: Vector3 = mast_at + Vector3(0.0, 1.46, 0.0) + across * (0.52 * side)
+		var flag := Scenery.box(body, Vector3(0.52, 0.62, 0.045), flag_at, market_amber if side < 0.0 else market_red)
+		flag.transform = Transform3D(Basis(Vector3.UP, yaw), flag_at)
+		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		flag.add_to_group("bridge_arch")
+	var crest_top := mast_at + Vector3(0.0, 2.08, 0.0)
+	var crest_orb := Scenery.orb(body, 0.18, crest_top, warm)
+	crest_orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	crest_orb.add_to_group("bridge_arch")
+	var tail_l := Vector3(arch.x, ground + 2.58, arch.z) + across * 1.58
+	var tail_r := Vector3(arch.x, ground + 2.58, arch.z) - across * 1.58
+	_hang_strip(tail_l, Vector3(0.26, 0.52, 0.035), Color("#a8322a"), 0.3)
+	_hang_strip(tail_r, Vector3(0.26, 0.52, 0.035), Color("#f1e6c8"), 0.9)
 	# The lantern under the arch. Its own pivot so it can drift without the rope
 	# leaving the beam.
 	_bridge_lantern = Node3D.new()
@@ -1190,7 +1666,7 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	var cap := Scenery.orb(_bridge_lantern, 0.15, Vector3(0.0, -0.32, 0.0), warm)
 	cap.scale = Vector3(1.0, 0.6, 1.0)
 	cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var globe := Scenery.orb(_bridge_lantern, 0.36, Vector3(0.0, -0.62, 0.0), warm)
+	var globe := Scenery.orb(_bridge_lantern, 0.44, Vector3(0.0, -0.68, 0.0), warm)
 	globe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	globe.add_to_group("bridge_arch")
 	# One warm light, so the ground under the arch is the bright end of the
@@ -1208,14 +1684,60 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	# Warm ground under the gate. Emissive, not a second light: the far bank has to
 	# show as a lit place from 20 m across the water, and a flat patch of warm
 	# ground does that at no lighting cost.
-	var pool := Scenery.column(self, 2.70, 0.02, Vector3(arch.x, ground + 0.05, arch.z), warm, 14)
+	var pool := Scenery.column(body, 2.70, 0.02, Vector3(arch.x, ground + 0.05, arch.z), warm, 14)
 	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pool.add_to_group("bridge_arch")
 	# The post's head on the far bank is the other warm point in that direction.
 	var head := Vector3(BRIDGE_LAMP.x, height_at(BRIDGE_LAMP.x, BRIDGE_LAMP.z) + 3.12, BRIDGE_LAMP.z)
-	var crown := Scenery.ring(self, 0.52, 0.04, head + Vector3(0.0, -0.02, 0.0), warm)
+	var crown := Scenery.ring(body, 0.52, 0.04, head + Vector3(0.0, -0.02, 0.0), warm)
 	crown.rotation.x = PI * 0.5
 	crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# 334: a deck that points across. Five red chevrons lie on the humped deck's
+	# centre line (following the 0.16 m crown so they sit on the stone, not in it),
+	# each pointing at the far gate. Visual only, on top of the flat collider.
+	for i in 5:
+		var reach := -2.8 + 1.4 * float(i)
+		var mark: Vector3 = PondBridgeFrame.CENTRE + along * reach
+		var hump: float = 0.16 * cos(clampf(reach / 4.2, -1.0, 1.0) * PI * 0.5)
+		var mark_y := PondBridgeFrame.DECK_TOP + hump + 0.018
+		var tip := Vector3(mark.x, mark_y, mark.z) - along * 0.20
+		for side: float in [-1.0, 1.0]:
+			var tail: Vector3 = Vector3(mark.x, mark_y, mark.z) + along * 0.20 + across * (0.22 * side)
+			var span: Vector3 = tip - tail
+			var mid: Vector3 = (tip + tail) * 0.5
+			var arm := Scenery.box(body, Vector3(0.10, 0.03, span.length() + 0.02), mid, market_red)
+			arm.transform = Transform3D(Basis.looking_at(span.normalized(), Vector3.UP), mid)
+			arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			arm.add_to_group("bridge_arch")
+			arm.add_to_group("deck_chevron")
+	# 334: two warm lantern posts mark the near entry, with low posts and a rope
+	# along both bank shoulders, so the crossing reads before the deck starts.
+	for side in [-1.0, 1.0]:
+		var entry: Vector3 = PondBridgeFrame.CENTRE + along * 7.05 + across * (2.55 * side)
+		var ey := height_at(entry.x, entry.z)
+		var ep := Vector3(entry.x, ey, entry.z)
+		var entry_post := Scenery.column(body, 0.085, 2.72, ep + Vector3.UP * 1.36, wood, 7)
+		entry_post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		entry_post.add_to_group("bridge_arch")
+		var entry_base := Scenery.column(body, 0.16, 0.24, ep + Vector3.UP * 0.12, stone, 8)
+		entry_base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		entry_base.add_to_group("bridge_arch")
+		var entry_lamp := Scenery.orb(body, 0.24, ep + Vector3.UP * 2.86, warm)
+		entry_lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		entry_lamp.add_to_group("bridge_arch")
+		var entry_cap := Scenery.column(body, 0.11, 0.08, ep + Vector3.UP * 3.08, wood, 6)
+		entry_cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		entry_cap.add_to_group("bridge_arch")
+		_hang_strip(ep + Vector3.UP * 2.50 + across * (0.26 * side), Vector3(0.24, 0.62, 0.035), Color("#a8322a") if side < 0.0 else Color("#d99a4e"), 0.4 + 0.3 * side)
+		var low_a: Vector3 = PondBridgeFrame.CENTRE + along * 6.75 + across * (1.98 * side)
+		var low_b: Vector3 = PondBridgeFrame.CENTRE + along * 8.45 + across * (1.98 * side)
+		var pa := Vector3(low_a.x, height_at(low_a.x, low_a.z), low_a.z)
+		var pb := Vector3(low_b.x, height_at(low_b.x, low_b.z), low_b.z)
+		for pp in [pa, pb]:
+			var low_post := Scenery.column(body, 0.065, 0.82, pp + Vector3.UP * 0.41, wood, 6)
+			low_post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			low_post.add_to_group("bridge_arch")
+		_rope_between(pa + Vector3.UP * 0.76, pb + Vector3.UP * 0.76, 0.14, cloth_base, 4, "bridge_arch", body)
 	print("READE228 arch=%s far_end=%s ground=%.2f lantern=%s" % [
 		str(arch.round()), str(far_end.round()), ground, str(Vector3(arch.x, ground + 2.22, arch.z).round()),
 	])
@@ -1232,6 +1754,12 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_bridge_lantern):
 		_bridge_lantern.rotation.x = sin(_bridge_swing * 1.05) * 0.055
 		_bridge_lantern.rotation.z = sin(_bridge_swing * 0.77 + 1.1) * 0.035
+	_hang_swing += delta
+	_hang_tick += 1
+	if _hang_tick % 2 == 0:
+		_sway_hang(_market_lanterns, _hang_lantern_data, 0.10)
+		_sway_hang(_market_fruit, _hang_fruit_data, 0.14)
+		_sway_hang(_market_strips, _hang_strip_data, 0.20)
 	if is_instance_valid(_pennants) and not _pennant_bases.is_empty():
 		# The same slow air the lantern halos drift in: a small per-flag lag so the
 		# line ripples instead of turning as one board.
@@ -1535,6 +2063,12 @@ func _build_pond_bridge() -> void:
 	bridge.position = PondBridgeFrame.CENTRE
 	bridge.rotation.y = PondBridgeFrame.YAW
 	add_child(bridge)
+	# 334: the authored GLB's visible mesh is hidden (its deck exported with axes
+	# swapped); _bridge_read builds the visible body in the same frame. The node
+	# and its mesh stay in the tree so the bridge probes still find them.
+	for kid in bridge.get_children():
+		if kid is Node3D:
+			(kid as Node3D).visible = false
 	# The deck collider is the same footprint the planks used, narrowed to the
 	# authored deck so a child is not stopped by air beside the parapet.
 	var deck := StaticBody3D.new()
