@@ -126,7 +126,9 @@ func _batch_static_art() -> void:
 func set_active(active: bool) -> void:
 	visible = active
 	for body in find_children("*", "StaticBody3D", true, false):
-		body.set_deferred("collision_layer", (2 if body is ZapTarget else 1) if active else 0)
+		# Direct, so a Meadow rebuilt in the same frame as re-entry can raycast
+		# its terrain when FunPass places pickups (`set_deferred` left layer 0).
+		body.collision_layer = (2 if body is ZapTarget else 1) if active else 0
 	for area: Area3D in find_children("*", "Area3D", true, false):
 		area.set_deferred("monitoring", active)
 		area.set_deferred("monitorable", active)
