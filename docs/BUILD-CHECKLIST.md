@@ -1,7 +1,9 @@
 # Build checklist — the order every Windows cut follows
 
 312 wrote this down because 309 got the order wrong, and the audit (310 §8)
-could only excuse it by luck. Read this before you cut anything.
+could only excuse it by luck. 313 made the order **refuse**: `build.ps1` now
+needs the gate's own folder and will not write a build without it. Read this
+before you cut anything.
 
 ## The 309 mistake, so nobody repeats it
 
@@ -21,6 +23,23 @@ Two things made it worse:
   with 37 checks / 0 failures; 11.60 shipped `logs/gl-fallback.log` in its place.
   Same file count, weaker evidence.
 
+**313 closed the first one with a refusal, not a sentence.** The export takes the
+gate folder (step 3 below) and refuses with a `REFUSED:` line and exit 2, writing
+no folder, when any of these is false:
+
+| what it reads | must be |
+|---|---|
+| the folder has a `suite-summary.txt` | present — the runner wrote it |
+| `exit=` | `0` |
+| `fail-lines=` | `0` |
+| `tree=` | `clean` |
+| `git diff --quiet <gate commit>..HEAD -- godot/VERSION` | true, so a version bumped after the gate refuses |
+| `commit=` | equal to `HEAD` |
+
+The version rule is checked **before** the commit rule on purpose: a version
+bumped after the gate always moves `HEAD`, and in the other order the version
+message could never be printed.
+
 ## The order
 
 1. **Bump the version first.** Write `godot-alpha.<n>.<n>` into `godot/VERSION`
@@ -36,15 +55,17 @@ Two things made it worse:
    Read `suite-summary.txt` and copy it. It must say `tree=clean`, the commit must
    be the bump commit, `exit=0`, `fail-lines=0`. The `version_stamp` entry must be
    in it and must pass.
-3. **Export from that same commit**, clean tree, with **no commit in between**:
+3. **Export from that same commit, clean tree, with no commit in between**, and
+   **name the gate folder** or the export refuses:
 
    ```text
-   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1 -Out build/windows-<n>-final
+   powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1 -Gate build/qa/<fresh-dir> -Out build/windows-<n>-final
    ```
 
+   A refusal prints one `REFUSED:` line, exits 2 and **writes no build folder**.
    If anything under `godot/` changes after the gate — a fix, a rename, a data
    file — **stop, bump again, and go back to step 2**. An export from a tree the
-   gate did not see is the 309 mistake.
+   gate did not see is the 309 mistake, and since 313 the tool will not make it.
 4. **The seal carries three logs**, not two. Into `logs/`:
 
    | log | what it proves |
@@ -73,5 +94,7 @@ Two things made it worse:
 
 - Never loosen, skip or delete a check to make a gate green.
 - Never export, publish or tag from a tree whose gate you cannot point at.
-- A gate is a suite plus the three boots of the packed EXE. A green suite is not
-  a playtest.
+- A gate is a suite plus the three boots of the packed EXE. A green suite is not a
+  playtest.
+- The guard is a refusal, not a reminder. If it refuses, the answer is a new gate,
+  never an edited summary.
