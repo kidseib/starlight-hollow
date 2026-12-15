@@ -125,7 +125,18 @@ func _process(delta: float) -> void:
 		var base: Vector3 = item.base
 		node.position.y = base.y + sin(_time * 2.7 + i * 1.13) * 0.11
 		node.rotation.y += delta * (1.2 if i % 3 == 0 else 0.75)
-		if is_instance_valid(player) and player.global_position.distance_to(node.global_position) < 1.45:
+		# 321: the walk-in pickup was a 3D distance to the orb, so the child's
+		# height changed it: the one pickup that crouches 0.45 m had a 1.385 m
+		# horizontal circle for a standing child and 1.153 m for a child held
+		# 0.45 m lower, and a standing pickup only 1.153 m / 0.575 m. The gap
+		# is now on the ground plane, as the find's own reach is, so a crouched
+		# child picks up exactly what a standing child picks up and the lowered
+		# pickup gives what any other pickup gives.
+		var flat_gap := 1.0e9
+		if is_instance_valid(player):
+			flat_gap = Vector2(player.global_position.x - node.global_position.x,
+				player.global_position.z - node.global_position.z).length()
+		if flat_gap < 1.45:
 			_take_pickup(i)
 	for i in pads.size():
 		var pad: Dictionary = pads[i]
