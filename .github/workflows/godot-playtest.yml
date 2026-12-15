@@ -147,6 +147,32 @@ jobs:
           mkdir -p godot/build/windows
           "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe
           file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'
+      - name: Package credits, licences and SHA256SUMS beside the EXE
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 323: the same set godot/tools/qa/windows/build.ps1 puts beside the
+          # EXE: BUILD.txt, ASSET_CREDITS.md, RUNTIME_CREDITS.md, licenses/ and
+          # SHA256SUMS over every file except itself.
+          out="godot/build/windows"
+          version="$(tr -d '[:space:]' < godot/VERSION)"
+          size="$(stat -c%s "$out/StarlightHollow.exe")"
+          stamp="$(printf '%s\n%s\n%s bytes\n%s UTC\n' "$version" 'StarlightHollow.exe' "$size" "$(date -u '+%Y-%m-%d %H:%M')")"
+          printf '%s' "$stamp" > "$out/BUILD.txt"
+          cp docs/ASSET_CREDITS.md "$out/ASSET_CREDITS.md"
+          cp godot/ASSET_CREDITS.md "$out/RUNTIME_CREDITS.md"
+          mkdir -p "$out/licenses"
+          cp godot/licenses/* "$out/licenses/"
+          test -s "$out/licenses/Apache-2.0.txt"
+          (
+            cd "$out"
+            find . -type f ! -name SHA256SUMS -printf '%P\n' | LC_ALL=C sort | while IFS= read -r rel; do
+              printf '%s *%s\n' "$(sha256sum "$rel" | cut -d' ' -f1)" "$rel"
+            done > SHA256SUMS
+            test "$(grep -c '^[0-9a-f]\{64\} \*' SHA256SUMS)" -eq "$(find . -type f ! -name SHA256SUMS | wc -l)"
+            sha256sum -c SHA256SUMS
+          )
+          ls -l "$out" "$out/licenses"
       - name: Cinematic skip and completion
         shell: bash
         run: |
@@ -158,7 +184,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Starlight-Hollow-Godot-Windows-x64
-          path: godot/build/windows/StarlightHollow.exe
+          path: godot/build/windows/
           if-no-files-found: error
           retention-days: 30
 
@@ -265,13 +291,18 @@ jobs:
           cp godot/releases/START-HERE.txt build/release/START-HERE.txt
           cp godot/releases/DEVELOPER-CONSOLE.md build/release/DEVELOPER-CONSOLE.md
           cp godot/releases/PORTABLE-SAVES.md build/release/PORTABLE-SAVES.md
-          cp godot/ASSET_CREDITS.md build/release/ASSET_CREDITS.md
-          zip -j "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip" \
-            build/windows/StarlightHollow.exe \
-            build/release/START-HERE.txt \
-            build/release/DEVELOPER-CONSOLE.md \
-            build/release/PORTABLE-SAVES.md \
-            build/release/ASSET_CREDITS.md
+          cp build/windows/StarlightHollow.exe build/release/StarlightHollow.exe
+          cp build/windows/ASSET_CREDITS.md build/release/ASSET_CREDITS.md
+          cp build/windows/RUNTIME_CREDITS.md build/release/RUNTIME_CREDITS.md
+          cp build/windows/BUILD.txt build/release/BUILD.txt
+          cp build/windows/SHA256SUMS build/release/SHA256SUMS
+          mkdir -p build/release/licenses
+          cp build/windows/licenses/* build/release/licenses/
+          # 323: -D keeps directory entries out of the zip so the name-list
+          # assertion is the exact set of files, licenses/ included.
+          (cd build/release && zip -r -D "Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip" \
+            StarlightHollow.exe START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md \
+            ASSET_CREDITS.md RUNTIME_CREDITS.md BUILD.txt SHA256SUMS licenses)
           unzip -t "build/release/Starlight-Hollow-${RELEASE_TAG}-Windows-x64.zip"
       - name: Capture release screenshots from this commit
         shell: bash
@@ -311,7 +342,7 @@ jobs:
           "$ALPHA_ENGINE" --headless --fixed-fps 60 --main-pack "$PWD/build/windows/StarlightHollow.exe" \
             --script "$PWD/godot/tests/adventure_smoke.gd"
           cp build/release/screenshots/CAPTURE.txt build/release/CAPTURE.txt
-          (cd build/release && sha256sum *.zip *.png CAPTURE.txt ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md > SHA256SUMS.txt)
+          (cd build/release && sha256sum *.zip *.png CAPTURE.txt ASSET_CREDITS.md RUNTIME_CREDITS.md BUILD.txt START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md > SHA256SUMS.txt)
       - name: Build release notes
         shell: bash
         run: |
@@ -324,7 +355,7 @@ jobs:
             echo "## Release assets and checksums"
             echo
             echo '```'
-            (cd build/release && sha256sum *.zip *.png CAPTURE.txt ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md)
+            (cd build/release && sha256sum *.zip *.png CAPTURE.txt ASSET_CREDITS.md RUNTIME_CREDITS.md BUILD.txt START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md)
             echo '```'
             echo
             echo "- Commit: \`${GITHUB_SHA}\`"
@@ -359,7 +390,7 @@ jobs:
           (cd "$RUNNER_TEMP/verify" && sha256sum -c SHA256SUMS.txt)
           test "$(find "$RUNNER_TEMP/verify" -maxdepth 1 -name '*.png' | wc -l)" -ge 8
           grep -q "$GITHUB_SHA" "$RUNNER_TEMP/verify/CAPTURE.txt"
-          for doc in ASSET_CREDITS.md START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md; do
+          for doc in ASSET_CREDITS.md RUNTIME_CREDITS.md BUILD.txt START-HERE.txt DEVELOPER-CONSOLE.md PORTABLE-SAVES.md; do
             test -s "$RUNNER_TEMP/verify/$doc"
           done
           python - <<'PY'
@@ -367,12 +398,27 @@ jobs:
           from pathlib import Path
           root = Path(os.environ["RUNNER_TEMP"]) / "verify"
           win = next(root.glob("*Windows-x64.zip"))
+          licence_files = [
+            "licenses/Apache-2.0.txt", "licenses/CC0-1.0.txt",
+            "licenses/LICENSE-DejaVu.txt", "licenses/MIT-Godot.txt",
+            "licenses/MIT-StarlightHollow.txt", "licenses/OFL-Fredoka.txt",
+            "licenses/OFL-Nunito.txt",
+          ]
           expected = {
             "StarlightHollow.exe", "START-HERE.txt", "DEVELOPER-CONSOLE.md",
-            "PORTABLE-SAVES.md", "ASSET_CREDITS.md",
-          }
+            "PORTABLE-SAVES.md", "ASSET_CREDITS.md", "RUNTIME_CREDITS.md",
+            "BUILD.txt", "SHA256SUMS",
+          } | set(licence_files)
+          covered_files = {
+            "StarlightHollow.exe", "ASSET_CREDITS.md", "RUNTIME_CREDITS.md",
+            "BUILD.txt",
+          } | set(licence_files)
           with zipfile.ZipFile(win) as z:
-            assert set(z.namelist()) == expected, z.namelist()
+            names = z.namelist()
+            assert set(names) == expected, sorted(names)
+            sums = z.read("SHA256SUMS").decode("ascii").strip().split("\n")
+            covered = {line.split(" *", 1)[1] for line in sums}
+            assert covered == covered_files, sorted(covered)
           shots = next(root.glob("*Screenshots.zip"))
           with zipfile.ZipFile(shots) as z:
             names = [n for n in z.namelist() if n.endswith(".png")]
