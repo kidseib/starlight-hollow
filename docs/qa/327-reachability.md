@@ -32,8 +32,11 @@ So the probe covers **120 pickups + 6 finds = 126 items**.
 | **Total** | **120** | **96 walk-in, 24 elevated** | **6** |
 
 Table path note: the suite entry gets no output-directory argument, so the probe writes its
-table to the stable QA copy `godot/build/qa/327-reach/327-reach.csv` (and also to the run
-folder's `327-reach.csv`). The file is under gitignored `godot/build/`.
+table to the shared default `godot/build/qa/shots/327-reach.csv` and publishes the stable QA
+copy `godot/build/qa/327-reach/327-reach.csv` (`REACH327_TABLE` in
+`godot/build/qa/327-suite2/reachability.log`). The `327-suite2/` run folder has no CSV of its
+own. Both files are under gitignored `godot/build/`. [Corrected by 329: 327 said the run
+folder got its own `327-reach.csv`; it did not.]
 
 ## 2. How the walk is driven
 
@@ -70,9 +73,27 @@ All fixes are small placement or entry-state changes. No check was weakened or s
    the pickups land on terrain.
 
 2. **`c39a71f` — `327: slide pickups out of portal reach so the reward pop completes`**  
-   `godot/world/fun_pass.gd`. A pickup could be taken inside a portal's reach, then the
-   portal fired before the reward pop finished. The pickup now slides outside the portal
-   trigger; the aimed/walk-in take ends with the pop and hidden state complete.
+   `godot/world/fun_pass.gd`. **This 327 fix did not work.** Its `_portal_safe_at` tested one
+   point on the far side of the pickup, so four pickups still sat inside the 2.35 m portal
+   trigger: Meadow `FunPickup26` 0.926 m horizontal, Meadow `FunPickup20` 1.391 m, Grove
+   `FunPickup20` 1.435 m, Meadow `FunPickup39` 1.639 m (328 audit). A straight walk past them
+   cut the pop. Piece 329 fixed it in `11d3f92`: `_portal_safe_at` now tests the whole 1.45 m
+   take circle (centre and 12 ring points) at the child's ground height against the portal's
+   3D trigger with 0.10 m clearance (2.45 m), and `_clear_of_portals` slides along the route
+   leg on open ground. Five pickups moved:
+   - Meadow `FunPickup26`: `(39.10, 14.22)` → `(36.60, 14.09)`, words portal `(40, -0.39, 14)`: horizontal gap 0.926 → 3.405 m, nearest reach point 3D 2.499 m.
+   - Meadow `FunPickup20`: `(1.23, -41.35)` → `(3.01, -39.57)`, falls portal `(0, -0.47, -42)`: 1.391 → 3.870 m, 2.535 m.
+   - Meadow `FunPickup39`: `(20.50, -33.34)` → `(18.80, -31.86)`, hollow portal `(22, -0.13, -34)`: 1.639 → 3.849 m, 2.543 m.
+   - Grove `FunPickup20`: `(0.21, 44.58)` → `(0.58, 42.11)`, meadow portal `(0, -0.53, 46)`: 1.435 → 3.932 m, 2.482 m.
+   - Meadow `FunPickup23`: `(27.42, -18.33)` → `(27.04, -18.65)`, peaks portal `(30, -0.70, -16)`: 3.476 → 3.973 m (whole reach now outside 2.45 m).
+   Measured straight walks (start 2.8 m away, W held past the pickup, 329 repro): before, pop
+   peaks were 0.654 / 0.588 / 0.517 m and portal travel fired 5–8 frames after the take
+   (`hidden=false`); after, peaks are 0.898 / 0.902 / 0.899 / 0.899 m, hidden at 32–33
+   frames, and travel fires at 43–45 frames on the three lines that travel (after the pop
+   completed). The extended probe (`a4c1612`) keeps walking past a take, requires the full
+   pop and no island change: it fails the old placement on Meadow `FunPickup20` (0.519),
+   `FunPickup26` (0.587), `FunPickup39` (0.759) and Grove `FunPickup20` (0.412), and takes
+   126/126 on the fixed tree. Full record: `docs/qa/329-portal-pop.md`.
 
 3. **`bfbf7d7` — `327: slide pickups off prop colliders so they sit on open terrain`**  
    `godot/world/fun_pass.gd`. `_ground_at` could report a prop top as the ground. The pickup
@@ -88,7 +109,9 @@ All fixes are small placement or entry-state changes. No check was weakened or s
 
 5. **`d95cd28` — `327: keep the Meadow station pickups 3.4 m aside so the opening route stays under five seconds`**  
    `godot/world/fun_pass.gd`. The first full suite on `8d4f97f` had one real failure:
-   `first_sixty_smoke` measured a 5.1 s gap (limit 5.0 s). The prop-clear slide had pushed the
+   `first_sixty_smoke` measured a 5.0 s gap (limit 5.0 s; `godot/build/qa/327-suite/first_sixty.log`
+   line 89 reads `max_gap=5.0`, line 194 `No interaction gap exceeds five seconds (5.0)`).
+   The prop-clear slide had pushed the
    Meadow station pickup to 5.33 m from its route point (`base=(18.222,0.582,21.706)` vs
    `route=(13.153,-0.607,20.053)`), lengthening the opening detour. The station nudge is now
    3.4 m for Meadow and 5.0 m for Grove/Words. After the fix, `first_sixty_smoke` reads
@@ -115,8 +138,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/q
   -Scenario tools/qa/qa_327_stills.gd -Out build/qa/327/stills
 ```
 
-Measured result: **25 shots = 6 finds + 19 pickups**, **56 PASS / 0 FAIL**, `STILL327_DONE
-shots=25`, exit 0 (`SCENARIOS PASSED`). Each shot is a 1280×720 full still plus a crop in
+Measured result: **25 shots = 6 finds + 19 pickups**, **57 PASS / 0 FAIL** (56 `still327`
+checks plus the boot `Play button leaves the title screen` check; the log reads
+`QA qa_327_stills: 57 check(s), 0 failure(s)`), `STILL327_DONE shots=25`, exit 0
+(`SCENARIOS PASSED`). Each shot is a 1280×720 full still plus a crop in
 `godot/build/qa/327/stills/` and a 960×540 preview in `previews/` (25 previews; 50 PNGs
 together with the crops).
 
@@ -175,7 +200,9 @@ picture was readable, Grove8 was removed from `PICKUPS` in `qa_327_stills.gd`, a
 - An automated walk is not a child. The probe unlocks travel, places the explorer at a chosen
   clear stand, turns the look with scripted input and presses keys. It shows the items are
   reachable by those inputs; it does not show that a child will notice them, find the way
-  without help, or enjoy them.
+  without help, or enjoy them. The stand is chosen by script and is not proven joined to the
+  route or spawn by a walk; elevated aiming can fall back to `_aim_at`, which snaps the aim
+  directly while the row still says `aimed=true`.
 - No gamepad was tested and no touch input was tested in this piece. No human playtest was
   run.
 - Nothing was measured on the ROG Ally: no frame rate, frame time, loading time or thermal
