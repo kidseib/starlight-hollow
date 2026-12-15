@@ -25,20 +25,26 @@ Two things made it worse:
 
 **313 closed the first one with a refusal, not a sentence.** The export takes the
 gate folder (step 3 below) and refuses with a `REFUSED:` line and exit 2, writing
-no folder, when any of these is false:
+no folder, when any of these is false. **315 added the last three** (see
+`docs/qa/315-guard-holes.md`): the guard now weighs the folder and the tree, not
+just the text in the summary.
 
-| what it reads | must be |
-|---|---|
-| the folder has a `suite-summary.txt` | present — the runner wrote it |
-| `exit=` | `0` |
-| `fail-lines=` | `0` |
-| `tree=` | `clean` |
-| `git diff --quiet <gate commit>..HEAD -- godot/VERSION` | true, so a version bumped after the gate refuses |
-| `commit=` | equal to `HEAD` |
+| # | what it reads | must be |
+|---|---|---|
+| 1 | the folder has a `suite-summary.txt` | present — the runner wrote it |
+| 2 | `exit=` | `0` |
+| 3 | `fail-lines=` | `0` |
+| 4 | `tree=` | `clean` |
+| 5 | `entries=` against the `*.log` files in the folder | **equal** — 315 |
+| 6 | `version_stamp.log` in the folder | **present and 0 `FAIL`** — 315 |
+| 7 | `git status --porcelain -- godot/` at export time | **empty** — 315 |
+| 8 | `git diff --quiet <gate commit>..HEAD -- godot/VERSION` | true, so a version bumped after the gate refuses |
+| 9 | `commit=` | a commit id, and equal to `HEAD` |
 
-The version rule is checked **before** the commit rule on purpose: a version
-bumped after the gate always moves `HEAD`, and in the other order the version
-message could never be printed.
+The version rule (#8) is checked **before** the commit rule (#9) on purpose: a
+version bumped after the gate always moves `HEAD`, and in the other order the
+version message could never be printed. Rules 5, 6 and 7 sit before both, so a
+cutter who hits one of them reads its own line rather than the commit line.
 
 ## The order
 
@@ -65,7 +71,10 @@ message could never be printed.
    A refusal prints one `REFUSED:` line, exits 2 and **writes no build folder**.
    If anything under `godot/` changes after the gate — a fix, a rename, a data
    file — **stop, bump again, and go back to step 2**. An export from a tree the
-   gate did not see is the 309 mistake, and since 313 the tool will not make it.
+   gate did not see is the 309 mistake, and since 313 the tool will not make it;
+   since 315 it also refuses a folder whose `entries=` does not match its logs, a
+   folder with no clean `version_stamp.log`, and a tree with uncommitted changes
+   under `godot/` at the moment of the export.
 4. **The seal carries three logs**, not two. Into `logs/`:
 
    | log | what it proves |
@@ -98,3 +107,9 @@ message could never be printed.
   playtest.
 - The guard is a refusal, not a reminder. If it refuses, the answer is a new gate,
   never an edited summary.
+- A gate folder that is copied, trimmed or padded is not a gate. The guard counts
+  the logs; it does not read them, so a full forged folder still passes
+  (`docs/qa/315-guard-holes.md`, "what is still not stopped").
+- Never run an export from `build.ps1` with an uncommitted change under `godot/`.
+  Since 315 it refuses, and the refusal is right: that tree is not the tree the
+  gate tested.
