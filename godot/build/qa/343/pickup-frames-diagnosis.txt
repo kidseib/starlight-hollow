@@ -1,0 +1,69 @@
+343 pickup frames: where the frame time went (raw measured values)
+date 2026-12-15, host AMD Ryzen Z1 / AMD Radeon Graphics, D3D12 Forward+ 1920x1050 client
+measurement tool: godot/tools/qa/qa_343_pickup.gd (same boot, Low preset, 1920x1080,
+vsync off and 3 pickups at 0.38 s spacing as qa_331_perf.gd), warm cache (cold=false)
+
+Synchronous cost of FunPass._take_pickup, measured with a Timer around the call and
+timed prints around each step (temporary instrumentation, removed before the fix commit).
+Trace run (godot/build/qa/343-probe-trace/qa_343_pickup.log; trace prints add their own
+cost to the run, so use the step values and the no-trace call values below):
+QA343_TRACE_ANSWER chime=0.13 burst=0.14 feedback=0.01 tout=0.27
+QA343_TRACE_PRIZE hud=0.03 print=1.39
+QA343_TRACE take=0 note=1.51 answer=1.40 flash=0.08 emit=2.61 pop=0.06 total=5.67
+QA343_TRACE_ANSWER chime=0.12 burst=0.12 feedback=0.01 tout=0.25
+QA343_TRACE_PRIZE hud=0.03 print=1.17
+QA343_TRACE take=1 note=1.55 answer=1.49 flash=0.11 emit=2.26 pop=0.05 total=5.47
+QA343_TRACE_ANSWER chime=0.15 burst=0.15 feedback=0.01 tout=0.30
+QA343_TRACE_PRIZE hud=0.03 print=1.21
+QA343_TRACE take=2 note=4.65 answer=1.59 flash=0.09 emit=2.59 pop=0.05 total=8.98
+(Inside emit, hud.prize_flight is 0.03 ms; the rest is the FEEL331 print and the trace print.
+ Inside answer, chime+burst+feedback are 0.25-0.30 ms; flash 0.08-0.11 ms; tween pop 0.05-0.06 ms.)
+
+No-trace _take_pickup call cost before the fix (same probe, prints active):
+343-diag-baseA: QA343_TAKE_CALLS count=3 call_ms=[3.61, 6.23, 4.01]
+343-diag-baseB: QA343_TAKE_CALLS count=3 call_ms=[3.24, 6.05, 6.41]
+343-prewarm-base2: QA343_TAKE_CALLS count=3 call_ms=[3.43, 6.83, 6.48]
+With the two prints silenced (STARLIGHT_QA_NO_343_NOTE=1 STARLIGHT_QA_NO_343_PRIZE_PRINT=1):
+343-diag-noprint: QA343_TAKE_CALLS count=3 call_ms=[0.52, 0.48, 0.49]
+  idle 45.5 fps / pickups 43.0 fps / over22 108 of 147 (host slow)
+After the fix commit:
+343-fixcheck (fast host): QA343_TAKE_CALLS count=3 call_ms=[0.52, 0.45, 0.43]
+343-postwarmcheck (idle 47.7): QA343_TAKE_CALLS count=3 call_ms=[0.64, 0.43, 0.61]
+
+HUD CanvasItem._draw cost, timed inside hud.gd (temporary instrumentation, removed before
+the fix commit). Aggregates are over every QA343_FRAME row of the pickup window:
+mean_us = mean hdraw_us, max_us = largest hdraw_us, over500 = frames over 500 us,
+flight_mean = mean hdraw_us on frames with >=1 star flight, bump_mean = mean hdraw_us on
+frames with tally_bump > 0.001.
+Pre-fix, slow host (godot/build/qa/343-prewarm-base2/qa_343_pickup.log):
+  frames=153 mean_us=856 max_us=3033 over500=131 flight_mean=1170 (n=61) bump_mean=1273 (n=42)
+  PERF warm hud=72 PERF warmup total=581
+Pre-fix with glyph prewarm applied in a diagnostic test (godot/build/qa/343-prewarm-warm2):
+  frames=148 mean_us=608 max_us=913 over500=116 flight_mean=625 (n=56) bump_mean=768 (n=38)
+  PERF warm hud=73 PERF warmup total=590
+Final fix with the same temporary timer (godot/build/qa/343-postwarmcheck/qa_343_pickup.log):
+  frames=161 mean_us=607 max_us=976 over500=126 flight_mean=633 (n=63) bump_mean=745 (n=43)
+  PERF warm hud=223 PERF warmup total=726
+Un-instrumented final fix on a fast host (godot/build/qa/343-fixcheck):
+  PERF warm hud=210 PERF warmup total=678; idle 65.0 fps, pickups 63.9 fps, over22=0
+
+Suspect screening runs (single run per switch; host state varied between runs, so the fps
+values are NOT used as a matched A/B; they only show no effect large enough to stand out
+of host swing, alongside the synchronous step timings above):
+  baseA (no switch)          idle 48.2 fps, pickups 44.7 fps, over22=75/152
+  NO_343_BURST=1             idle 44.1 fps, pickups 42.7 fps, over22=110/146
+  NO_343_CHIME=1             idle 45.6 fps, pickups 43.3 fps, over22=106/148
+  NO_TAKE_FLASH=1            idle 42.0 fps, pickups 42.5 fps, over22=114/145
+  NO_343_POP=1               idle 44.2 fps, pickups 43.3 fps, over22=100/148
+  NO_343_HUD=1 (no star/pill) idle 42.1 fps, pickups 43.6 fps, over22=103/149;
+    HUD draw mean 424 us, max 715 us (vs 856/3033 with the HUD effect); hud draw was the
+    only switch that removed a visible per-frame cost, while its synchronous
+    hud.prize_flight call is only 0.03 ms and creates/frees no nodes.
+  First take vs later takes: with prints off call_ms=[0.52, 0.48, 0.49]; with prints on the
+    first take is not more expensive than the later ones (e.g. [3.10, 6.62, 6.17] in
+    343-diag-base343), so no first-use shader/pipeline spike was measured on the take frame
+    in the warm-cache runs.
+  Guide sparkles: the probe stands still past GUIDE_IDLE, so the 10-mote guide burst fired
+    once at frame 12-18 of the window in runs; no frame-time or GPU spike was seen on it
+    and it is not called by _take_pickup. The relight ring is not in the pickup path;
+    _take_pickup calls no relight code.

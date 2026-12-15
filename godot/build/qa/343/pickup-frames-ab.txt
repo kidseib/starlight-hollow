@@ -1,0 +1,309 @@
+343 pickup frames: raw A/B run log
+date 2026-12-15 (UTC times in each run)
+control commit c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 (game code unchanged from 11.66)
+test    commit d8dd3251ae76931979ef7a12523c317fe175235c (343: warm pickup HUD glyphs and silence take-frame prints)
+measurement: godot/tools/qa/qa_331_perf.gd, Low preset, 1920x1080 window, warm cache (cold=false), 3 pickups
+interleave: c1,t1,c2,t2,...,c15,t15; each run is issued from the commit shown on its HOST line, tree clean (dirty=0)
+host: load_before/load_after = Win32_Processor LoadPercentage average sampled immediately before/after the run; free_mb = FreePhysicalMemory/1024; procs = Get-Process count
+state: fast = idle fps >= 52 and relight fps >= 71; slow = idle fps < 47.3; excluded = other
+
+--- c1 ---
+RUN tag=c1 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 20:55:32 end=2026-12-15 20:56:03 load_before=25 load_after=41 free_mb_before=4715 free_mb_after=4810 procs_before=264 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=76 fps_mean=62.8 ms_mean=15.93 ms_p95=17.60 ms_p99=18.11 ms_max=18.42 over22=0 under75=74 max_at=49 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=218 fps_mean=63.8 ms_mean=15.66 ms_p95=17.27 ms_p99=18.45 ms_max=19.93 over22=0 under75=215 max_at=25 event_frames=[0:11.0ms, 24:15.3ms, 48:15.3ms]
+QA331_PERF relight frames=226 fps_mean=96.7 ms_mean=10.34 ms_p95=12.54 ms_p99=13.69 ms_max=28.09 over22=1 under75=4 max_at=109 event_frames=[109:28.1ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t1 ---
+RUN tag=t1 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 20:56:05 end=2026-12-15 20:56:37 load_before=46 load_after=26 free_mb_before=4807 free_mb_after=4795 procs_before=264 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=65 fps_mean=53.9 ms_mean=18.55 ms_p95=20.22 ms_p99=20.36 ms_max=20.50 over22=0 under75=64 max_at=59 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=177 fps_mean=51.8 ms_mean=19.29 ms_p95=21.08 ms_p99=22.15 ms_max=22.33 over22=1 under75=177 max_at=168 event_frames=[0:15.1ms, 19:21.7ms, 39:19.1ms]
+QA331_PERF relight frames=175 fps_mean=75.3 ms_mean=13.28 ms_p95=15.76 ms_p99=16.17 ms_max=27.62 over22=1 under75=85 max_at=84 event_frames=[84:27.6ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- c2 ---
+RUN tag=c2 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 20:56:45 end=2026-12-15 20:57:18 load_before=23 load_after=17 free_mb_before=4790 free_mb_after=4782 procs_before=265 procs_after=265 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=58 fps_mean=47.5 ms_mean=21.06 ms_p95=23.76 ms_p99=24.38 ms_max=24.48 over22=15 under75=57 max_at=32 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=154 fps_mean=45.2 ms_mean=22.15 ms_p95=24.17 ms_p99=25.02 ms_max=25.63 over22=72 under75=154 max_at=145 event_frames=[0:16.7ms, 17:23.3ms, 34:23.7ms]
+QA331_PERF relight frames=153 fps_mean=66.2 ms_mean=15.09 ms_p95=17.05 ms_p99=17.89 ms_max=28.54 over22=1 under75=141 max_at=73 event_frames=[73:28.5ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t2 ---
+RUN tag=t2 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 20:57:20 end=2026-12-15 20:57:53 load_before=13 load_after=28 free_mb_before=4783 free_mb_after=4750 procs_before=265 procs_after=266 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.7 ms_mean=21.89 ms_p95=24.65 ms_p99=25.04 ms_max=25.71 over22=25 under75=54 max_at=21 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=145 fps_mean=42.6 ms_mean=23.48 ms_p95=28.73 ms_p99=30.40 ms_max=31.99 over22=104 under75=145 max_at=142 event_frames=[0:19.7ms, 16:23.3ms, 33:22.7ms]
+QA331_PERF relight frames=148 fps_mean=64.2 ms_mean=15.57 ms_p95=17.57 ms_p99=18.51 ms_max=26.51 over22=1 under75=139 max_at=71 event_frames=[71:26.5ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c3 ---
+RUN tag=c3 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 20:57:55 end=2026-12-15 20:58:29 load_before=23 load_after=17 free_mb_before=4751 free_mb_after=4769 procs_before=266 procs_after=265 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.4 ms_mean=22.00 ms_p95=24.43 ms_p99=25.16 ms_max=25.32 over22=29 under75=54 max_at=34 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=148 fps_mean=43.3 ms_mean=23.12 ms_p95=25.92 ms_p99=26.29 ms_max=26.55 over22=106 under75=148 max_at=124 event_frames=[0:17.5ms, 16:22.0ms, 33:22.9ms]
+QA331_PERF relight frames=152 fps_mean=65.8 ms_mean=15.19 ms_p95=17.14 ms_p99=19.13 ms_max=30.25 over22=1 under75=141 max_at=73 event_frames=[73:30.2ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t3 ---
+RUN tag=t3 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 20:58:31 end=2026-12-15 20:59:04 load_before=18 load_after=20 free_mb_before=4778 free_mb_after=4747 procs_before=265 procs_after=265 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.5 ms_mean=21.52 ms_p95=24.36 ms_p99=24.47 ms_max=25.36 over22=21 under75=55 max_at=51 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=148 fps_mean=43.3 ms_mean=23.08 ms_p95=25.98 ms_p99=26.99 ms_max=28.17 over22=99 under75=148 max_at=134 event_frames=[0:19.2ms, 16:23.8ms, 33:21.3ms]
+QA331_PERF relight frames=155 fps_mean=66.3 ms_mean=15.08 ms_p95=17.52 ms_p99=18.05 ms_max=30.60 over22=1 under75=143 max_at=75 event_frames=[75:30.6ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c4 ---
+RUN tag=c4 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 20:59:07 end=2026-12-15 20:59:40 load_before=14 load_after=22 free_mb_before=4749 free_mb_after=4739 procs_before=265 procs_after=266 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.0 ms_mean=21.75 ms_p95=24.29 ms_p99=24.68 ms_max=24.95 over22=28 under75=55 max_at=36 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=149 fps_mean=43.7 ms_mean=22.90 ms_p95=24.95 ms_p99=25.48 ms_max=25.75 over22=106 under75=149 max_at=70 event_frames=[0:19.7ms, 16:24.1ms, 32:22.4ms]
+QA331_PERF relight frames=143 fps_mean=61.1 ms_mean=16.36 ms_p95=19.87 ms_p99=22.48 ms_max=31.72 over22=3 under75=136 max_at=75 event_frames=[75:31.7ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t4 ---
+RUN tag=t4 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 20:59:42 end=2026-12-15 21:00:16 load_before=22 load_after=22 free_mb_before=4739 free_mb_after=4695 procs_before=266 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.2 ms_mean=21.66 ms_p95=24.08 ms_p99=24.37 ms_max=24.37 over22=27 under75=55 max_at=15 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=152 fps_mean=44.6 ms_mean=22.44 ms_p95=24.20 ms_p99=24.54 ms_max=24.98 over22=88 under75=152 max_at=7 event_frames=[0:17.4ms, 16:23.7ms, 33:21.4ms]
+QA331_PERF relight frames=153 fps_mean=66.0 ms_mean=15.15 ms_p95=17.57 ms_p99=18.98 ms_max=29.01 over22=1 under75=142 max_at=73 event_frames=[73:29.0ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c5 ---
+RUN tag=c5 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:00:19 end=2026-12-15 21:00:52 load_before=33 load_after=28 free_mb_before=4699 free_mb_after=4711 procs_before=267 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.0 ms_mean=22.22 ms_p95=24.71 ms_p99=25.56 ms_max=25.80 over22=31 under75=54 max_at=9 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=144 fps_mean=42.2 ms_mean=23.67 ms_p95=26.33 ms_p99=26.90 ms_max=26.92 over22=118 under75=144 max_at=129 event_frames=[0:19.6ms, 16:25.9ms, 31:26.6ms]
+QA331_PERF relight frames=151 fps_mean=65.2 ms_mean=15.34 ms_p95=18.02 ms_p99=19.37 ms_max=29.75 over22=1 under75=139 max_at=70 event_frames=[70:29.8ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- t5 ---
+RUN tag=t5 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:00:54 end=2026-12-15 21:01:27 load_before=30 load_after=25 free_mb_before=4717 free_mb_after=4642 procs_before=267 procs_after=269 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=52 fps_mean=43.1 ms_mean=23.22 ms_p95=27.22 ms_p99=27.56 ms_max=27.60 over22=39 under75=51 max_at=22 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=148 fps_mean=43.4 ms_mean=23.04 ms_p95=25.19 ms_p99=25.92 ms_max=26.20 over22=106 under75=148 max_at=53 event_frames=[0:19.6ms, 16:24.4ms, 33:23.6ms]
+QA331_PERF relight frames=153 fps_mean=66.1 ms_mean=15.12 ms_p95=17.31 ms_p99=19.14 ms_max=27.91 over22=1 under75=140 max_at=74 event_frames=[74:27.9ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c6 ---
+RUN tag=c6 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:01:47 end=2026-12-15 21:02:19 load_before=14 load_after=23 free_mb_before=4646 free_mb_after=4666 procs_before=266 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.4 ms_mean=21.54 ms_p95=24.13 ms_p99=24.17 ms_max=24.25 over22=21 under75=55 max_at=49 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=151 fps_mean=44.3 ms_mean=22.58 ms_p95=24.57 ms_p99=25.33 ms_max=25.92 over22=91 under75=151 max_at=35 event_frames=[0:20.5ms, 17:22.0ms, 34:22.7ms]
+QA331_PERF relight frames=155 fps_mean=66.2 ms_mean=15.11 ms_p95=17.27 ms_p99=19.37 ms_max=31.41 over22=1 under75=144 max_at=74 event_frames=[74:31.4ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- t6 ---
+RUN tag=t6 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:02:22 end=2026-12-15 21:02:55 load_before=21 load_after=23 free_mb_before=4659 free_mb_after=4659 procs_before=264 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.5 ms_mean=21.99 ms_p95=24.63 ms_p99=24.75 ms_max=25.25 over22=28 under75=54 max_at=19 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=148 fps_mean=43.2 ms_mean=23.12 ms_p95=25.60 ms_p99=27.19 ms_max=28.08 over22=106 under75=148 max_at=62 event_frames=[0:17.3ms, 16:21.3ms, 33:23.4ms]
+QA331_PERF relight frames=155 fps_mean=67.0 ms_mean=14.93 ms_p95=17.24 ms_p99=17.90 ms_max=28.29 over22=1 under75=139 max_at=73 event_frames=[73:28.3ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c7 ---
+RUN tag=c7 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:02:58 end=2026-12-15 21:03:32 load_before=23 load_after=26 free_mb_before=4661 free_mb_after=4653 procs_before=264 procs_after=265 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.6 ms_mean=21.91 ms_p95=24.73 ms_p99=25.38 ms_max=26.12 over22=24 under75=54 max_at=49 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=148 fps_mean=43.4 ms_mean=23.06 ms_p95=25.62 ms_p99=26.26 ms_max=26.80 over22=100 under75=148 max_at=141 event_frames=[0:18.1ms, 16:21.3ms, 33:23.7ms]
+QA331_PERF relight frames=153 fps_mean=66.5 ms_mean=15.05 ms_p95=17.09 ms_p99=18.94 ms_max=29.44 over22=1 under75=143 max_at=73 event_frames=[73:29.4ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t7 ---
+RUN tag=t7 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:03:35 end=2026-12-15 21:04:08 load_before=32 load_after=25 free_mb_before=4652 free_mb_after=4658 procs_before=265 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.2 ms_mean=21.66 ms_p95=23.86 ms_p99=24.46 ms_max=24.67 over22=24 under75=55 max_at=27 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=148 fps_mean=43.3 ms_mean=23.10 ms_p95=25.19 ms_p99=26.24 ms_max=27.48 over22=107 under75=148 max_at=33 event_frames=[0:18.2ms, 16:22.4ms, 33:27.5ms]
+QA331_PERF relight frames=153 fps_mean=66.1 ms_mean=15.12 ms_p95=17.29 ms_p99=18.36 ms_max=29.54 over22=1 under75=143 max_at=72 event_frames=[72:29.5ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c8 ---
+RUN tag=c8 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:04:11 end=2026-12-15 21:04:44 load_before=40 load_after=20 free_mb_before=4657 free_mb_after=4656 procs_before=264 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.1 ms_mean=21.68 ms_p95=24.10 ms_p99=25.18 ms_max=25.33 over22=23 under75=55 max_at=37 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=146 fps_mean=42.9 ms_mean=23.32 ms_p95=26.07 ms_p99=27.87 ms_max=28.37 over22=105 under75=146 max_at=123 event_frames=[0:19.3ms, 17:22.5ms, 33:25.5ms]
+QA331_PERF relight frames=154 fps_mean=66.2 ms_mean=15.09 ms_p95=17.41 ms_p99=18.67 ms_max=25.08 over22=1 under75=141 max_at=74 event_frames=[74:25.1ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- t8 ---
+RUN tag=t8 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:04:47 end=2026-12-15 21:05:20 load_before=17 load_after=32 free_mb_before=4657 free_mb_after=4658 procs_before=264 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=57 fps_mean=46.9 ms_mean=21.31 ms_p95=23.79 ms_p99=24.15 ms_max=24.39 over22=21 under75=56 max_at=41 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=151 fps_mean=44.2 ms_mean=22.61 ms_p95=24.87 ms_p99=25.25 ms_max=25.35 over22=90 under75=151 max_at=107 event_frames=[0:16.3ms, 16:22.8ms, 33:20.9ms]
+QA331_PERF relight frames=153 fps_mean=65.4 ms_mean=15.29 ms_p95=17.61 ms_p99=19.14 ms_max=31.48 over22=1 under75=140 max_at=76 event_frames=[76:31.5ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c9 ---
+RUN tag=c9 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:05:23 end=2026-12-15 21:05:57 load_before=41 load_after=27 free_mb_before=4662 free_mb_after=4774 procs_before=264 procs_after=264 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.4 ms_mean=22.04 ms_p95=24.60 ms_p99=24.85 ms_max=25.06 over22=29 under75=54 max_at=12 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=147 fps_mean=43.2 ms_mean=23.14 ms_p95=26.02 ms_p99=27.41 ms_max=27.42 over22=98 under75=147 max_at=10 event_frames=[0:18.8ms, 15:26.4ms, 31:24.0ms]
+QA331_PERF relight frames=150 fps_mean=64.7 ms_mean=15.45 ms_p95=17.93 ms_p99=20.45 ms_max=29.65 over22=1 under75=142 max_at=72 event_frames=[72:29.6ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t9 ---
+RUN tag=t9 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:05:59 end=2026-12-15 21:06:33 load_before=16 load_after=20 free_mb_before=4773 free_mb_after=4774 procs_before=264 procs_after=263 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=57 fps_mean=47.0 ms_mean=21.30 ms_p95=23.71 ms_p99=23.81 ms_max=23.83 over22=20 under75=56 max_at=41 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=151 fps_mean=44.2 ms_mean=22.62 ms_p95=24.51 ms_p99=25.25 ms_max=25.28 over22=89 under75=151 max_at=98 event_frames=[0:22.1ms, 16:22.8ms, 33:23.8ms]
+QA331_PERF relight frames=155 fps_mean=66.8 ms_mean=14.97 ms_p95=17.41 ms_p99=18.54 ms_max=29.73 over22=1 under75=139 max_at=75 event_frames=[75:29.7ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c10 ---
+RUN tag=c10 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:08:32 end=2026-12-15 21:09:05 load_before=17 load_after=18 free_mb_before=4768 free_mb_after=4748 procs_before=263 procs_after=263 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=58 fps_mean=48.0 ms_mean=20.82 ms_p95=22.93 ms_p99=23.05 ms_max=23.68 over22=11 under75=57 max_at=23 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=146 fps_mean=42.8 ms_mean=23.37 ms_p95=27.68 ms_p99=29.76 ms_max=30.17 over22=99 under75=146 max_at=66 event_frames=[0:17.8ms, 17:21.4ms, 33:22.9ms]
+QA331_PERF relight frames=141 fps_mean=60.5 ms_mean=16.54 ms_p95=20.88 ms_p99=22.77 ms_max=28.31 over22=3 under75=133 max_at=73 event_frames=[73:28.3ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t10 ---
+RUN tag=t10 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:09:07 end=2026-12-15 21:09:41 load_before=28 load_after=34 free_mb_before=4749 free_mb_after=4755 procs_before=263 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=57 fps_mean=46.7 ms_mean=21.42 ms_p95=23.43 ms_p99=23.55 ms_max=23.64 over22=21 under75=56 max_at=24 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=152 fps_mean=44.6 ms_mean=22.44 ms_p95=24.45 ms_p99=24.85 ms_max=25.37 over22=86 under75=152 max_at=97 event_frames=[0:15.1ms, 17:24.2ms, 34:23.5ms]
+QA331_PERF relight frames=148 fps_mean=59.1 ms_mean=16.93 ms_p95=18.16 ms_p99=23.84 ms_max=205.44 over22=3 under75=135 max_at=75 event_frames=[75:205.4ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c11 ---
+RUN tag=c11 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:09:43 end=2026-12-15 21:10:17 load_before=32 load_after=26 free_mb_before=4753 free_mb_after=4756 procs_before=267 procs_after=266 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=54 fps_mean=45.0 ms_mean=22.24 ms_p95=24.99 ms_p99=25.35 ms_max=26.03 over22=31 under75=53 max_at=41 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=147 fps_mean=43.2 ms_mean=23.16 ms_p95=25.67 ms_p99=26.92 ms_max=27.96 over22=108 under75=147 max_at=136 event_frames=[0:17.4ms, 16:22.4ms, 33:24.8ms]
+QA331_PERF relight frames=154 fps_mean=66.3 ms_mean=15.08 ms_p95=17.47 ms_p99=18.46 ms_max=27.46 over22=1 under75=139 max_at=74 event_frames=[74:27.5ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- t11 ---
+RUN tag=t11 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:10:19 end=2026-12-15 21:10:53 load_before=28 load_after=33 free_mb_before=4756 free_mb_after=4747 procs_before=266 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=46.0 ms_mean=21.76 ms_p95=23.95 ms_p99=24.17 ms_max=24.74 over22=25 under75=55 max_at=35 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=150 fps_mean=43.9 ms_mean=22.77 ms_p95=24.99 ms_p99=25.40 ms_max=25.63 over22=96 under75=150 max_at=4 event_frames=[0:17.8ms, 16:25.2ms, 33:23.2ms]
+QA331_PERF relight frames=155 fps_mean=66.7 ms_mean=14.99 ms_p95=17.70 ms_p99=19.88 ms_max=26.86 over22=1 under75=139 max_at=75 event_frames=[75:26.9ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c12 ---
+RUN tag=c12 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:10:55 end=2026-12-15 21:11:29 load_before=36 load_after=21 free_mb_before=4747 free_mb_after=4789 procs_before=267 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=51 fps_mean=42.1 ms_mean=23.75 ms_p95=28.69 ms_p99=29.16 ms_max=29.16 over22=38 under75=50 max_at=37 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=147 fps_mean=43.0 ms_mean=23.25 ms_p95=25.93 ms_p99=26.70 ms_max=26.88 over22=104 under75=147 max_at=127 event_frames=[0:21.0ms, 16:20.1ms, 33:22.0ms]
+QA331_PERF relight frames=152 fps_mean=65.6 ms_mean=15.25 ms_p95=17.32 ms_p99=19.74 ms_max=25.30 over22=1 under75=143 max_at=72 event_frames=[72:25.3ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t12 ---
+RUN tag=t12 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:11:32 end=2026-12-15 21:12:05 load_before=32 load_after=26 free_mb_before=4738 free_mb_after=4713 procs_before=267 procs_after=269 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.2 ms_mean=22.11 ms_p95=24.95 ms_p99=25.45 ms_max=25.99 over22=31 under75=54 max_at=20 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=150 fps_mean=44.1 ms_mean=22.69 ms_p95=24.65 ms_p99=25.32 ms_max=25.44 over22=91 under75=150 max_at=127 event_frames=[0:17.3ms, 16:21.7ms, 33:24.8ms]
+QA331_PERF relight frames=153 fps_mean=65.9 ms_mean=15.18 ms_p95=17.75 ms_p99=19.32 ms_max=30.16 over22=1 under75=142 max_at=74 event_frames=[74:30.2ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c13 ---
+RUN tag=c13 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:12:08 end=2026-12-15 21:12:41 load_before=31 load_after=40 free_mb_before=4713 free_mb_after=4717 procs_before=269 procs_after=268 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=57 fps_mean=46.8 ms_mean=21.37 ms_p95=23.45 ms_p99=23.61 ms_max=23.79 over22=17 under75=56 max_at=44 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=147 fps_mean=43.1 ms_mean=23.20 ms_p95=25.94 ms_p99=26.60 ms_max=27.34 over22=103 under75=147 max_at=5 event_frames=[0:18.3ms, 15:23.5ms, 32:22.5ms]
+QA331_PERF relight frames=149 fps_mean=64.2 ms_mean=15.57 ms_p95=17.85 ms_p99=19.14 ms_max=30.71 over22=1 under75=142 max_at=70 event_frames=[70:30.7ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 16 s
+
+--- t13 ---
+RUN tag=t13 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:12:44 end=2026-12-15 21:13:17 load_before=17 load_after=21 free_mb_before=4723 free_mb_after=4717 procs_before=268 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=56 fps_mean=45.8 ms_mean=21.84 ms_p95=24.30 ms_p99=24.85 ms_max=25.10 over22=29 under75=55 max_at=21 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=150 fps_mean=44.0 ms_mean=22.70 ms_p95=25.19 ms_p99=26.17 ms_max=26.29 over22=87 under75=150 max_at=60 event_frames=[0:17.2ms, 17:22.5ms, 34:22.3ms]
+QA331_PERF relight frames=154 fps_mean=66.5 ms_mean=15.03 ms_p95=17.47 ms_p99=18.03 ms_max=29.68 over22=1 under75=141 max_at=73 event_frames=[73:29.7ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c14 ---
+RUN tag=c14 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:13:20 end=2026-12-15 21:13:53 load_before=10 load_after=33 free_mb_before=4720 free_mb_after=4721 procs_before=267 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=54 fps_mean=44.9 ms_mean=22.25 ms_p95=24.93 ms_p99=25.71 ms_max=26.08 over22=32 under75=53 max_at=31 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=147 fps_mean=43.2 ms_mean=23.13 ms_p95=25.42 ms_p99=27.91 ms_max=28.46 over22=105 under75=147 max_at=146 event_frames=[0:16.2ms, 16:25.5ms, 33:24.3ms]
+QA331_PERF relight frames=150 fps_mean=64.6 ms_mean=15.49 ms_p95=17.96 ms_p99=18.71 ms_max=27.34 over22=1 under75=143 max_at=71 event_frames=[71:27.3ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- t14 ---
+RUN tag=t14 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:13:56 end=2026-12-15 21:14:29 load_before=25 load_after=24 free_mb_before=4720 free_mb_after=4712 procs_before=267 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.7 ms_mean=21.87 ms_p95=24.37 ms_p99=24.56 ms_max=25.38 over22=25 under75=54 max_at=20 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=151 fps_mean=44.2 ms_mean=22.61 ms_p95=24.54 ms_p99=24.94 ms_max=25.36 over22=90 under75=151 max_at=117 event_frames=[0:19.4ms, 17:24.4ms, 34:22.7ms]
+QA331_PERF relight frames=153 fps_mean=66.0 ms_mean=15.14 ms_p95=17.15 ms_p99=18.85 ms_max=27.23 over22=1 under75=144 max_at=73 event_frames=[73:27.2ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- c15 ---
+RUN tag=c15 tree=control commit=c09343cfcbbe8ba5d0721252a142cbe70fd9cb06 dirty=0 start=2026-12-15 21:14:32 end=2026-12-15 21:15:06 load_before=25 load_after=26 free_mb_before=4714 free_mb_after=4702 procs_before=267 procs_after=267 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.8 ms_mean=21.83 ms_p95=24.42 ms_p99=24.48 ms_max=25.09 over22=28 under75=54 max_at=46 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=144 fps_mean=42.3 ms_mean=23.61 ms_p95=26.17 ms_p99=28.10 ms_max=28.98 over22=115 under75=144 max_at=139 event_frames=[0:16.4ms, 16:23.8ms, 33:21.4ms]
+QA331_PERF relight frames=153 fps_mean=65.8 ms_mean=15.19 ms_p95=17.32 ms_p99=18.11 ms_max=29.99 over22=1 under75=143 max_at=72 event_frames=[72:30.0ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
+--- t15 ---
+RUN tag=t15 tree=test commit=d8dd3251ae76931979ef7a12523c317fe175235c dirty=0 start=2026-12-15 21:15:08 end=2026-12-15 21:15:41 load_before=32 load_after=19 free_mb_before=4706 free_mb_after=4700 procs_before=267 procs_after=268 exit=0
+QA331_PERF quality=low window=1920x1080 viewport=1152x648
+QA331_CACHE cold=false imported_files=16650 user_shader_cache_files=269 user_dir=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/
+QA331_PERF idle frames=55 fps_mean=45.8 ms_mean=21.83 ms_p95=24.59 ms_p99=25.30 ms_max=25.43 over22=27 under75=54 max_at=47 event_frames=[]
+QA331_TAKES requested=3 took_field=3 sound_plays=4 streak=3 audio_playing=false
+QA331_PERF pickups frames=149 fps_mean=43.7 ms_mean=22.88 ms_p95=24.82 ms_p99=26.10 ms_max=26.19 over22=101 under75=149 max_at=96 event_frames=[0:16.8ms, 16:22.8ms, 33:19.8ms]
+QA331_PERF relight frames=147 fps_mean=63.5 ms_mean=15.75 ms_p95=18.08 ms_p99=22.32 ms_max=29.53 over22=2 under75=139 max_at=74 event_frames=[74:29.5ms]
+QA qa_331_perf: 6 check(s), 0 failure(s), 17 s
+
