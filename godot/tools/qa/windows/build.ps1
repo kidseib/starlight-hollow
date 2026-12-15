@@ -191,6 +191,56 @@ try {
     $stamp = "{0}`n{1}`n{2} bytes`n{3} UTC`n" -f $version, (Split-Path $target -Leaf), $size, (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm")
     Set-Content -Path (Join-Path $Out "BUILD.txt") -Value $stamp -NoNewline
     Write-Output ("Built {0} ({1:N0} bytes) {2}" -f $target, $size, $version)
+
+    # 321: credits and licence texts ship beside the exe as plain readable files,
+    # not only inside the packed resources, and SHA256SUMS covers them. A player
+    # who never opens the repository can read who made what and under what
+    # licence. The texts are copied verbatim; nothing in them is rewritten.
+    #   ASSET_CREDITS.md     <- docs/ASSET_CREDITS.md (the repository's full credits)
+    #   RUNTIME_CREDITS.md   <- ASSET_CREDITS.md in godot/ (the runtime asset credits
+    #                           the first file points to at its top)
+    #   licenses/            <- godot/licenses/ (the Apache-2.0 text included)
+    $repoRoot = Split-Path $root -Parent
+    $credits = Join-Path $repoRoot "docs/ASSET_CREDITS.md"
+    if (-not (Test-Path -LiteralPath $credits)) { throw "Credits file missing: $credits" }
+    Copy-Item -LiteralPath $credits -Destination (Join-Path $outDir "ASSET_CREDITS.md") -Force
+    $runtimeCredits = Join-Path $root "ASSET_CREDITS.md"
+    if (-not (Test-Path -LiteralPath $runtimeCredits)) { throw "Runtime credits file missing: $runtimeCredits" }
+    Copy-Item -LiteralPath $runtimeCredits -Destination (Join-Path $outDir "RUNTIME_CREDITS.md") -Force
+    $licSrc = Join-Path $root "licenses"
+    if (-not (Test-Path -LiteralPath $licSrc)) { throw "Licence folder missing: $licSrc" }
+    $licDst = Join-Path $outDir "licenses"
+    New-Item -ItemType Directory -Force $licDst | Out-Null
+    $licCount = 0
+    foreach ($lic in Get-ChildItem -LiteralPath $licSrc -File) {
+        Copy-Item -LiteralPath $lic.FullName -Destination (Join-Path $licDst $lic.Name) -Force
+        $licCount++
+    }
+    if ($licCount -lt 1) { throw "No licence texts in $licSrc" }
+    Write-Output ("Credits: ASSET_CREDITS.md ({0:N0} bytes), RUNTIME_CREDITS.md ({1:N0} bytes), licenses/ ({2} file(s))" -f (Get-Item (Join-Path $outDir "ASSET_CREDITS.md")).Length, (Get-Item (Join-Path $outDir "RUNTIME_CREDITS.md")).Length, $licCount)
+
+    # SHA256SUMS over every shipped file except itself: plain relative paths with
+    # forward slashes, one "<lowercase sha256> *<path>" line each, LF line endings,
+    # so `sha256sum -c` reads it on any platform. Each hash is read back from the
+    # written list and checked against the file on disk before the build returns.
+    $sumPath = Join-Path $outDir "SHA256SUMS"
+    $files = @(Get-ChildItem -LiteralPath $outDir -Recurse -File | Where-Object { $_.FullName -ne $sumPath })
+    $rows = @()
+    foreach ($file in $files) {
+        $rel = $file.FullName.Substring($outDir.Length + 1).Replace('\', '/')
+        $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLower()
+        $rows += [pscustomobject]@{ Path = $rel; Hash = $hash }
+    }
+    $rows = @($rows | Sort-Object -Property @{ Expression = { $_.Path } })
+    $lines = @($rows | ForEach-Object { "{0} *{1}" -f $_.Hash, $_.Path })
+    [System.IO.File]::WriteAllText($sumPath, (($lines -join "`n") + "`n"), [System.Text.Encoding]::ASCII)
+    $read = @(Get-Content -LiteralPath $sumPath | Where-Object { $_ -match '^[0-9a-f]{64} \*' })
+    if ($read.Count -ne $rows.Count) { throw "SHA256SUMS lists $($read.Count) file(s), expected $($rows.Count)" }
+    foreach ($row in $rows) {
+        $now = (Get-FileHash -LiteralPath (Join-Path $outDir $row.Path) -Algorithm SHA256).Hash.ToLower()
+        if ($now -ne $row.Hash) { throw "SHA256SUMS mismatch for $($row.Path)" }
+    }
+    Write-Output ("SHA256SUMS {0} line(s), all verified: {1}" -f $rows.Count, (($rows | ForEach-Object { $_.Path }) -join ', '))
 }
 finally {
     Pop-Location
