@@ -1,5 +1,22 @@
 # 320 — the arch name: every letter clears the arch and stands at 9.88:1 or better
 
+> **Corrected by 323 (15 December 2026):** the plate figures in §2–§3 below
+> were the probe's glyph block + 18 px box, not the real plate. The real plate
+> measured from the label-hidden still in the 320 stills: start bbox (163,62)
+> 229×123 rows 62..184; left (577,96) 181×102; right (452,69) 188×106. True
+> margins (glyph box to plate bbox): start L41 R43 T10 B39; left L31 R31 T9
+> B32; right L33 R32 T9 B33. The plate bottom sits on/just above the arch top
+> (the visible arch ring starts at row 185 at the start stand); it does not
+> float 12 px above a row-176 arch top. Piece 323 made `qa_318_sign.gd` measure
+> the real plate from the label-hidden still and restored the 24 px line-height
+> floor by raising the title from font 52 to 60 and growing the plate to
+> 9.2 × 5.45 m (title 8.15 m, plate 7.53 m). New numbers: line height 31 / 25 /
+> 26 px at start / left / right; worst letter 9.84 / 9.99 / 9.88:1; real-plate
+> margins start L30 R33 T11 B40, left L23 R22 T9 B33, right L25 R23 T10 B35;
+> 0 foreign px on the plate at all three stands. Details in
+> `docs/qa/323-fixes.md`. Wrong lines below are kept visible with
+> `[Corrected by 323]` markers.
+
 Date: 15 December 2026. Branch `godot-development`. Start HEAD **`8e642a5`**,
 tree clean. Code: `godot/world/adventure/island_runtime.gd` (the arch title and
 its plate, `refresh_portals` ink) and the probe `godot/tools/qa/qa_318_sign.gd`.
@@ -30,6 +47,9 @@ documents, not a build. The checks that cover it are `art_style_smoke.gd` and
   child's stand the second line's glyphs now end at row 145; the arch's top
   row is 176 (same camera and arch as 318's still), so **line 2 clears the
   arch by 31 px**, about 1.7 m. The first line starts at row 72.
+  [Corrected by 323: the 31 px was glyph bottom to the glyph+18 box bottom;
+  the real plate bottom is row 184, the arch ring is first visible at row 185,
+  and the glyph block clears the arch ring by 39 rows at the start stand.]
 - **Dark plate added (the plate was changed as well).** A raised title alone
   still sat under the wind column's air at the side stands (`stills4` and
   `stills5`: the veil is 13% alpha over the whole plate area), and the veil
@@ -40,6 +60,9 @@ documents, not a build. The checks that cover it are `art_style_smoke.gd` and
   two-line glyph block is centred), 0.1 m behind the title, 0.5 m in front of
   the arch plane. Its bottom edge is row 163, **12 px above the arch's top
   row**: the board sits just above the arch, it does not float far away.
+  [Corrected by 323: the real plate bottom is row 184 at the start stand (197
+  left, 174 right); row 163 was the probe's glyph+18 box bottom. The plate sits
+  on/just above the arch top, not 12 px above it.]
 - **Ink inverted to suit the plate:** cream `#fff3d9` (locked `#cbc3b2`) with a
   dark rim `#140f0c`, outline 15. The 318 look was dark ink on a cream rim;
   that rim would only have added a pale ring over the dark plate.
@@ -56,7 +79,10 @@ documents, not a build. The checks that cover it are `art_style_smoke.gd` and
   plate is a clean field at all three stands (100%, 0 foreign px).
 - **Two lines and the size kept:** font_size 52, pixel_size 0.026 (em
   1.352 m), outline 15, text "Sunbeam\nMeadow". Glyph block 145×74 px at the
-  start stand.
+  start stand. [Corrected by 323: the type was raised to font_size 60 (title
+  y 8.15 m, plate 9.2 × 5.45 m at y 7.53 m) so the two 3 m side stands also
+  reach the 24 px line-height floor; start/left/right now read 31 / 25 / 26 px
+  and 9.84 / 9.99 / 9.88:1 worst letters.]
 
 ## 3. Measurements from the new stills (not nominal colours)
 
@@ -98,6 +124,11 @@ Runs: `godot/build/qa/320/stills7/` (`qa_318_sign.log`, exit 0).
   keystone, wind ring, leaf or veil) inside the glyph block ± 6 px or the whole
   plate in the full still. The arch's top row is 176 at the start stand; the
   plate's bottom row is 163.
+  [Corrected by 323: the table's "plate box" and "margins" columns are the
+  glyph+18 box, not the plate. Real plate bbox: start (163,62) 229×123 rows
+  62..184; left (577,96) 181×102; right (452,69) 188×106. True margins: start
+  L41 R43 T10 B39; left L31 R31 T9 B32; right L33 R32 T9 B33. The arch ring is
+  first visible at row 185 at the start stand.]
 - `SIGN320 stand=start ... label_at=(0.0, 8.0, 45.0) ... font=52 pixel=0.0260
   em=1.352 m ink=fff3d9 rim=140f0c outline=15 priority=4 plate=(0.0, 7.0, 1.0)
   plate_priority=2 plate_colour=1c1612`; the left and right lines are the
@@ -116,7 +147,10 @@ Runs: `godot/build/qa/320/stills7/` (`qa_318_sign.log`, exit 0).
 - **Expected numbers that changed, and why:**
   - the line-height floor is **20 px** (318's probe required 24 px on the
     single stand). The start stand reads **27 px**; the side stands read **22
-    and 23 px** from the mask. The mask row count is a threshold artefact of
+    and 23 px** from the mask. [Corrected by 323: the 20 px floor is withdrawn;
+    the honest floor is 24 px at all three stands and the title was raised to
+    font 60, giving 31 / 25 / 26 px. The probe's plate box is now the real plate
+    component from the label-hidden still, not glyph+18.] The mask row count is a threshold artefact of
     the anti-aliased magenta glyphs against different backgrounds; the font
     and world size are unchanged (52 × 0.026 = 1.352 m), and the glyph block
     height is 74 / 61 / 64 px. The floor was set to 20 px so the side stands
@@ -183,3 +217,7 @@ Runs: `godot/build/qa/320/stills7/` (`qa_318_sign.log`, exit 0).
 - The title is raised 2.02 m above its 318 height and the plate is 0.5 m in
   front of the arch plane; the 31 px clearance is measured in the start still,
   not in 3D from other cameras.
+  [Corrected by 323: the real start-stand clearance is 39 rows between glyph
+  bottom row 145 and the arch ring first visible at row 185 (plate bottom row
+  184); piece 323 raises the title to 8.15 m and the plate to 9.2 × 5.45 m at
+  7.53 m, keeping the plate bottom on/just above the arch.]

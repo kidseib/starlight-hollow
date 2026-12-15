@@ -12,7 +12,8 @@ extends "res://tools/qa/qa_base.gd"
 ##   320-sign-right  the same, 3 m to her right.
 ## Each stand also writes -mask (bare glyphs as magenta, plate and wind column
 ## hidden) and -bg (label hidden, plate shown). The stills are retaken until no
-## wind-column leaf crosses the plate, so a moving leaf is not measured as ink.
+## wind-column leaf crosses the real plate, so a moving leaf is not measured as
+## ink.
 ##
 ## From each still:
 ##   * the glyphs are the magenta mask, split into connected letters and mapped
@@ -21,9 +22,12 @@ extends "res://tools/qa/qa_base.gd"
 ##     plate pixels around it in the same frame's -bg shot (label hidden);
 ##   * the letter's ratio is WCAG contrast between the median glyph pixel and
 ##     that field. Every letter of both words must stand at 7.0:1 or better.
-##   * the plate must be a clean dark field: uniform inside its own box, at
-##     least 6 px clear on every side of the glyphs, and no foreign pixel (arch,
-##     veil or anything else) inside it in the full still.
+##   * the plate is the real dark plate read from the label-hidden still (the
+##     connected dark region under the glyphs, not a box drawn round them):
+##     every glyph must sit inside it with at least 6 px margin on each side,
+##     the field behind the glyphs must be 98% plate, and no foreign pixel
+##     (arch, veil or leaf) may lie anywhere on the plate in the full still.
+##   * a line of the name must be at least 24 px tall in the still (323).
 ##
 ## Then the market from the path: the flags' face normal, their bottom height and
 ## the cord's sag, read off the built scene, plus the two stills 316 shot.
@@ -167,33 +171,41 @@ func _measure(tag: String) -> void:
 	if glyph_list.is_empty():
 		_check(false, tag + ": the mask has glyph pixels in the box")
 		return
-	var plate_box := Rect2i(g_min_x - 18, g_min_y - 18, g_max_x - g_min_x + 37, g_max_y - g_min_y + 37)
-	plate_box = plate_box.intersection(Rect2i(Vector2i.ZERO, mask.get_size()))
-	# The full still, with everything as the child sees it, retaken while a leaf
-	# is in the plate box. It is taken before the label is hidden for the bg shot:
-	# hiding and showing the label changes the sign's own draw order, so the still
-	# must be the one the child sees, not one taken after the toggles.
+	# The full still (as the child sees it) and the label-hidden still (plate
+	# only), retaken together while a wind-column leaf is on the real plate, so
+	# a moving leaf is not measured as ink. In each attempt the full still is
+	# taken before the label is hidden (hiding and showing the label can change
+	# the sign's own draw order).
 	var shot: Image = null
+	var bg: Image = null
+	var plate_info := {}
+	var plate_rect := Rect2i()
 	var shot_tries := 0
+	var bg_tries := 0
 	for attempt in 12:
 		shot_tries = attempt + 1
 		await _frames(3)
 		await _capture(name)
 		shot = Image.load_from_file(out_dir.path_join(name + ".png"))
-		if shot != null and _green_in(shot, plate_box) == 0:
-			break
-	# The label-hidden shot, retaken while a leaf is in the plate box.
-	label.visible = false
-	var bg: Image = null
-	var bg_tries := 0
-	for attempt in 12:
+		label.visible = false
 		bg_tries = attempt + 1
 		await _frames(3)
 		await _capture(name + "-bg")
 		bg = Image.load_from_file(out_dir.path_join(name + "-bg.png"))
-		if bg != null and _green_in(bg, plate_box) == 0:
+		label.visible = true
+		if shot == null or bg == null:
+			continue
+		plate_info = _plate_component(bg, Rect2i(g_min_x, g_min_y, g_max_x - g_min_x + 1, g_max_y - g_min_y + 1))
+		if plate_info.is_empty():
+			continue
+		plate_rect = plate_info.rect
+		var green := 0
+		for point: Vector2i in plate_info.pixels:
+			var c := shot.get_pixel(point.x, point.y)
+			if c.g > c.r + 0.05 and c.g > c.b + 0.05:
+				green += 1
+		if green == 0:
 			break
-	label.visible = true
 	if shot == null or bg == null:
 		_check(false, name + ": the stills were written")
 		return
@@ -217,46 +229,32 @@ func _measure(tag: String) -> void:
 	var line_h := 0
 	for band in bands:
 		line_h = maxi(line_h, int(band[1]) - int(band[0]) + 1)
-	# The plate, from the label-hidden shot: everything dark in the plate box.
-	var plate_pixels: Array[Color] = []
-	var p_min_x := 100000
-	var p_min_y := 100000
-	var p_max_x := -1
-	var p_max_y := -1
-	for y in range(plate_box.position.y, plate_box.end.y):
-		for x in range(plate_box.position.x, plate_box.end.x):
-			var c := bg.get_pixel(x, y)
-			if _rel(c) >= 0.15:
-				continue
-			plate_pixels.append(c)
-			p_min_x = mini(p_min_x, x)
-			p_max_x = maxi(p_max_x, x)
-			p_min_y = mini(p_min_y, y)
-			p_max_y = maxi(p_max_y, y)
-	if plate_pixels.is_empty():
+	# The real plate from the label-hidden shot: the connected dark region under
+	# the glyphs, not a box drawn round the glyphs. Its bbox gives the true
+	# margins; every one of its pixels is dark in the label-hidden shot.
+	if plate_info.is_empty():
 		_check(false, tag + ": the plate is a dark field in the still")
 		return
-	var plate_rect := Rect2i(p_min_x, p_min_y, p_max_x - p_min_x + 1, p_max_y - p_min_y + 1)
+	var plate_pixels: Array = plate_info.pixels
 	var plate_frac := float(plate_pixels.size()) / float(plate_rect.size.x * plate_rect.size.y)
-	var m_left := g_min_x - p_min_x
-	var m_right := p_max_x - g_max_x
-	var m_top := g_min_y - p_min_y
-	var m_bottom := p_max_y - g_max_y
-	# Foreign pixels in the full still inside the plate box: anything bright
-	# that is not a glyph pixel or a glyph's 2 px anti-aliasing fringe. An arch
-	# ring, keystone or pale veil crossing the plate or a letter lands here.
+	var m_left := g_min_x - plate_rect.position.x
+	var m_right := plate_rect.end.x - 1 - g_max_x
+	var m_top := g_min_y - plate_rect.position.y
+	var m_bottom := plate_rect.end.y - 1 - g_max_y
+	# Foreign pixels on the real plate in the full still: anything bright that is
+	# not a glyph pixel or a glyph's 2 px anti-aliasing fringe. An arch ring,
+	# keystone, veil or leaf on the plate or on a letter lands here.
 	var near_glyph := {}
 	for point in glyph_list:
 		for dy in range(-2, 3):
 			for dx in range(-2, 3):
 				near_glyph[Vector2i(point.x + dx, point.y + dy)] = true
 	var foreign := 0
-	for y in range(plate_rect.position.y, plate_rect.end.y):
-		for x in range(plate_rect.position.x, plate_rect.end.x):
-			if near_glyph.has(Vector2i(x, y)):
-				continue
-			if _rel(shot.get_pixel(x, y)) >= 0.15:
-				foreign += 1
+	for point: Vector2i in plate_pixels:
+		if near_glyph.has(point):
+			continue
+		if _rel(shot.get_pixel(point.x, point.y)) >= 0.15:
+			foreign += 1
 	# The field the letters themselves stand on: the glyph block plus 6 px. A
 	# wind-column ring may cross the plate's outer margin from a side stand; what
 	# must be clean is this area, so the letters are not measured on a pale thing.
@@ -354,14 +352,15 @@ func _measure(tag: String) -> void:
 				worst_core = ratio_core
 				worst_core_desc = desc
 	_check(bands.size() == 2, tag + ": the name is set on two lines (%d)" % bands.size())
-	_check(line_h >= 20, tag + ": a letter of the name is at least 20 px tall in the still (%d px)" % line_h)
+	_check(line_h >= 24, tag + ": a letter of the name is at least 24 px tall in the still (%d px)" % line_h)
 	_check(letters_match and letter_total == 13, tag + ": both words split into their 13 letters (%d)" % letter_total)
 	_check(worst_med >= 7.0, tag + ": every letter stands at 7:1 or better in the still (worst %.2f:1, %s)" % [worst_med, worst_med_desc])
-	_check(glyph_frac >= 0.98 and m_left >= 6 and m_right >= 6 and m_top >= 6 and m_bottom >= 6 and glyph_foreign == 0,
-		tag + ": the plate is a clean dark field around every glyph (%.0f%% of the %dx%d glyph area, margin L%d R%d T%d B%d, foreign %d px; whole plate %.0f%%, %d px)" % [
-			glyph_frac * 100.0, glyph_area.size.x, glyph_area.size.y, m_left, m_right, m_top, m_bottom, glyph_foreign,
-			plate_frac * 100.0, foreign])
+	_check(glyph_frac >= 0.98 and m_left >= 6 and m_right >= 6 and m_top >= 6 and m_bottom >= 6 and glyph_foreign == 0 and foreign == 0,
+		tag + ": the real plate is a clean dark field around every glyph (%.0f%% of the %dx%d glyph area, margins L%d R%d T%d B%d, plate bbox %dx%d fill %.0f%%, foreign %d px on plate)" % [
+			glyph_frac * 100.0, glyph_area.size.x, glyph_area.size.y, m_left, m_right, m_top, m_bottom,
+			plate_rect.size.x, plate_rect.size.y, plate_frac * 100.0, foreign])
 	print("SIGN320 stand=" + tag + " plate_box=" + str(plate_rect.position) + " %dx%d" % [plate_rect.size.x, plate_rect.size.y]
+		+ " plate_px=" + str(plate_pixels.size())
 		+ " glyph_box=(" + str(g_min_x) + "," + str(g_min_y) + ") %dx%d" % [g_max_x - g_min_x + 1, g_max_y - g_min_y + 1]
 		+ " glyph_px=" + str(glyph_list.size()) + " line_h=%d" % line_h + " lines=%d" % bands.size()
 		+ " plate_fill=%.3f" % plate_frac
@@ -374,16 +373,53 @@ func _measure(tag: String) -> void:
 		+ " worst_core=%.2f %s" % [worst_core, worst_core_desc])
 
 
-## A wind-column leaf is green: greener than both red and blue. The plate is a
-## warm dark brown, the ink cream and the sky blue, so this only counts leaves.
-func _green_in(img: Image, rect: Rect2i) -> int:
-	var count := 0
-	for y in range(rect.position.y, rect.end.y):
-		for x in range(rect.position.x, rect.end.x):
-			var c := img.get_pixel(x, y)
-			if c.g > c.r + 0.05 and c.g > c.b + 0.05:
-				count += 1
-	return count
+## The real plate: the connected dark region under the glyphs in the
+## label-hidden still (dark = WCAG relative luminance < 0.15, the same threshold
+## the glyph+18 box used for "dark"). Bounded search: the glyph block plus
+## 140 px each way. Returns {"rect": Rect2i, "pixels": Array[Vector2i]} or {}.
+func _plate_component(img: Image, glyph_rect: Rect2i) -> Dictionary:
+	var search := Rect2i(glyph_rect.position.x - 140, glyph_rect.position.y - 140,
+		glyph_rect.size.x + 280, glyph_rect.size.y + 280)
+	search = search.intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+	var seed := Vector2i(-1, -1)
+	var cx := glyph_rect.position.x + glyph_rect.size.x / 2
+	var cy := glyph_rect.position.y + glyph_rect.size.y / 2
+	var best := 1.0e9
+	for y in range(glyph_rect.position.y, glyph_rect.end.y):
+		for x in range(glyph_rect.position.x, glyph_rect.end.x):
+			if _rel(img.get_pixel(x, y)) >= 0.15:
+				continue
+			var d := Vector2(x - cx, y - cy).length_squared()
+			if d < best:
+				best = d
+				seed = Vector2i(x, y)
+	if seed.x < 0:
+		return {}
+	var seen := {seed: true}
+	var stack: Array[Vector2i] = [seed]
+	var pixels: Array = []
+	var min_x := seed.x
+	var max_x := seed.x
+	var min_y := seed.y
+	var max_y := seed.y
+	while not stack.is_empty():
+		var cur: Vector2i = stack.pop_back()
+		pixels.append(cur)
+		min_x = mini(min_x, cur.x)
+		max_x = maxi(max_x, cur.x)
+		min_y = mini(min_y, cur.y)
+		max_y = maxi(max_y, cur.y)
+		for step in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var next: Vector2i = cur + step
+			if next.x < search.position.x or next.y < search.position.y or next.x >= search.end.x or next.y >= search.end.y:
+				continue
+			if seen.has(next):
+				continue
+			if _rel(img.get_pixel(next.x, next.y)) >= 0.15:
+				continue
+			seen[next] = true
+			stack.append(next)
+	return {"rect": Rect2i(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1), "pixels": pixels}
 
 
 func _min_x(comp: Array) -> int:

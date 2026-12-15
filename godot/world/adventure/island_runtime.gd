@@ -3081,7 +3081,11 @@ func _add_portal(spec: Dictionary) -> void:
 			var stem := Scenery.box(thicket, Vector3(0.21, 2.82, 0.25), Vector3((i - 3) * 0.49, 1.58, 0.24), moss)
 			stem.rotation.z = cos(i * 1.6) * 0.29
 	var title := Label3D.new()
-	title.font_size = 52
+	# 323: the 3 m left/right stands read 22 / 23 px line height at font 52,
+	# short of the 24 px floor. Raised to 60 (~15% larger glyphs), title raised
+	# to 8.15 m and plate grown to 9.2 x 5.45 m at 7.53 m so its bottom edge
+	# still sits just above the arch and the top margin stays ~10 px.
+	title.font_size = 60
 	# 318: the name has to be read by a seven-year-old from the stand 288 shot it
 	# from, 30.8 m away. 316 fixed the ink and left the glyphs 12-14 px tall, so
 	# the world size doubles here: `pixel_size` 0.013 -> 0.026 makes the glyphs
@@ -3112,11 +3116,11 @@ func _add_portal(spec: Dictionary) -> void:
 	title.outline_render_priority = 3
 	title.no_depth_test = true
 	arch.add_child(title)
-	title.position = Vector3(0, 7.90, 0.6)
+	title.position = Vector3(0, 8.15, 0.6)
 	arch.set_meta("title_label", title)
 	# The plate: a plain dark field behind the two lines, billboarded with the
-	# label, 9.2 x 5.0 m (the 318 glyph block measures about 7.5 x 3.7 m from
-	# that stand). Its centre sits 0.59 m below the label origin, where the
+	# label, 9.2 x 5.45 m (the 323 glyph block measures about 8.2 x 4.1 m from
+	# that stand). Its centre sits 0.62 m below the label origin, where the
 	# label's own glyph block is centred, and it is pushed 0.5 m in front of the
 	# arch plane (the title 0.1 m in front of the plate) so the nearer text always
 	# draws in front of the plate and the plate covers the arch's top ring and
@@ -3125,7 +3129,7 @@ func _add_portal(spec: Dictionary) -> void:
 	var plate := MeshInstance3D.new()
 	plate.name = "TitlePlate"
 	var quad := QuadMesh.new()
-	quad.size = Vector2(9.2, 5.0)
+	quad.size = Vector2(9.2, 5.45)
 	plate.mesh = quad
 	var plate_mat := StandardMaterial3D.new()
 	plate_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -3139,7 +3143,7 @@ func _add_portal(spec: Dictionary) -> void:
 	plate.material_override = plate_mat
 	plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	arch.add_child(plate)
-	plate.position = Vector3(0, 7.31, 0.5)
+	plate.position = Vector3(0, 7.53, 0.5)
 	arch.set_meta("title_plate", plate)
 	if checkpoint.stars.has(spec.to):
 		Scenery.orb(arch, 0.26, Vector3(0, 6.55, 0), glow)
