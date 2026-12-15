@@ -13,6 +13,11 @@ const PICKUP_GAP := 12.0
 const MAX_INTERACTIONS_PER_ZONE := 40
 const MAX_PICKUPS_PER_ZONE := 40
 const BASE_RATE := 22050
+## 323: the highest base a pickup can have above its own ground and still be
+## hand-reachable for the walk-in pickup. The 32 standing/lowered pickups sit
+## at 0.88 m and 0.43 m; the 8 elevated pickups sit at 1.60 m (1.49–1.71 m with
+## the bob), above a child's head, so those stay on the aimed zap only.
+const WALK_IN_MAX_BASE_HEIGHT := 1.10
 
 var zone_id := ""
 var definition: Dictionary
@@ -132,12 +137,14 @@ func _process(delta: float) -> void:
 		# is now on the ground plane, as the find's own reach is, so a crouched
 		# child picks up exactly what a standing child picks up and the lowered
 		# pickup gives what any other pickup gives.
-		var flat_gap := 1.0e9
-		if is_instance_valid(player):
-			flat_gap = Vector2(player.global_position.x - node.global_position.x,
+		# 323: only the hand-reachable pickups take the flat walk-in; the 8
+		# elevated pickups (base 1.60 m, above a child's head) stay on the aimed
+		# zap, so walking under a bobbing orb does not pull it into the hand.
+		if bool(item.walk_in) and is_instance_valid(player):
+			var flat_gap := Vector2(player.global_position.x - node.global_position.x,
 				player.global_position.z - node.global_position.z).length()
-		if flat_gap < 1.45:
-			_take_pickup(i)
+			if flat_gap < 1.45:
+				_take_pickup(i)
 	for i in pads.size():
 		var pad: Dictionary = pads[i]
 		var node: Node3D = pad.node
@@ -295,6 +302,11 @@ func _create_pickup(at: Vector3, big: bool) -> void:
 	node.name = "FunPickup%d" % pickups.size()
 	add_child(node)
 	node.position = at + Vector3.UP * 0.88
+	# 323: how high this pickup's base sits above its own ground decides
+	# whether walking into it can take it: 0.88 m standing, 0.43 m lowered,
+	# 1.60 m elevated. The constant is 1.10 m, between those heights.
+	var base_above_ground := node.position.y - _ground_at(at.x, at.z)
+	var walk_in := base_above_ground <= WALK_IN_MAX_BASE_HEIGHT
 	var gold := Color("#ffe58c") if not big else Color("#ffc857")
 	# 265: the stretch is in the mesh, not on the node, so the orb and its ring can
 	# be batched into one object. One pickup was two meshes for the reveal frame to
@@ -307,7 +319,7 @@ func _create_pickup(at: Vector3, big: bool) -> void:
 	target.zapped.connect(_take_pickup.bind(pickups.size()))
 	if OS.get_environment("STARLIGHT_QA_NO_PREMERGE") != "1":
 		StaticBatch.merge_group(node)
-	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target})
+	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target, "walk_in": walk_in})
 
 
 func _build_pads() -> void:

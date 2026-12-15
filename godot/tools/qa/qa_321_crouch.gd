@@ -15,8 +15,10 @@ extends "res://tools/qa/qa_base.gd"
 ##      held hand, charge, lamp/ring, lift, reward and pop, standing and lowered.
 ##   B. The fun-layer pickups at the same horizontal distance: the crouched
 ##      (lowered) pickup and an ordinary standing pickup. Walk-in pickup at
-##      1.25 m and 1.50 m, and the zap hand at 2.00 m. The item's rise in the pop
-##      is logged so "still lifts clear of the ground" is a number.
+##      1.25 m and 1.50 m, and the zap hand at 2.00 m. Piece 323 adds an
+##      elevated pickup: walk-in at 1.25 m must NOT take it; the aimed zap at
+##      2.00 m must. The item's rise in the pop is logged so "still lifts clear
+##      of the ground" is a number.
 ##   C. Two 1280x720 stills: the crouched pickup and the standing pickup.
 ##
 ##   <godot> --path godot --resolution 1280x720 --audio-driver Dummy \
@@ -45,6 +47,7 @@ var find: Node3D
 var find_home := Vector3.ZERO
 var crouched_item := {}
 var standing_item := {}
+var elevated_item := {}
 var hold: CrouchHold
 
 
@@ -104,7 +107,17 @@ func _scenario() -> void:
 		for crouched: bool in [false, true]:
 			zap.append(await _pickup_trial(item, crouched, "zap", ZAP_GAP))
 			await _seconds(0.5)
-	_pickup_checks(walk_in, walk_out, zap)
+	# 323: an elevated pickup (base 1.60 m) ignores the 1.25 m walk-in; the
+	# aimed zap at 2.00 m still takes it.
+	var elevated_walk: Array = []
+	for crouched: bool in [false, true]:
+		elevated_walk.append(await _pickup_trial(elevated_item, crouched, "walk", PICKUP_IN))
+		await _seconds(0.5)
+	var elevated_zap: Array = []
+	for crouched: bool in [false, true]:
+		elevated_zap.append(await _pickup_trial(elevated_item, crouched, "zap", ZAP_GAP))
+		await _seconds(0.5)
+	_pickup_checks(walk_in, walk_out, zap, elevated_walk, elevated_zap)
 	# C. The two stills, 1280x720, from a standing child 2.0 m from the item.
 	await _still_item(crouched_item, "321-crouched-pickup")
 	await _still_item(standing_item, "321-standing-pickup")
@@ -151,6 +164,7 @@ func _locate_pickups() -> void:
 	var elevated := 0
 	var other := 0
 	var best_standing := 0.0
+	var best_elevated := 0.0
 	for item: Dictionary in fun.pickups:
 		var base: Vector3 = item.base
 		var ground := float(fun._ground_at(base.x, base.z))
@@ -171,11 +185,20 @@ func _locate_pickups() -> void:
 				best_standing = slope
 		elif absf(lift - 1.60) < 0.06:
 			elevated += 1
+			var here_e := Vector3(base.x, ground, base.z)
+			var dir_e := _flat_dir(here_e)
+			var slope_e := 0.0
+			for step in [-1.5, -0.75, 0.75, 1.5]:
+				slope_e = maxf(slope_e, absf(float(fun._ground_at(base.x + dir_e.x * step, base.z + dir_e.z * step)) - ground))
+			if elevated_item.is_empty() or slope_e < best_elevated:
+				elevated_item = item
+				best_elevated = slope_e
 		else:
 			other += 1
 	print("CROUCH321_PICKUPS total=%d crouched=%d standing=%d elevated=%d other=%d" % [fun.pickups.size(), crouched, standing, elevated, other])
 	_check(crouched == 1, "One crouched (lowered 0.45 m) pickup exists (%d)" % crouched)
 	_check(not crouched_item.is_empty() and not standing_item.is_empty(), "Both a crouched pickup and a standing pickup are found")
+	_check(elevated == 8 and not elevated_item.is_empty(), "Eight elevated pickups exist and one is chosen for the 323 check (%d)" % elevated)
 	if not crouched_item.is_empty():
 		var b: Vector3 = crouched_item.base
 		var g := float(fun._ground_at(b.x, b.z))
@@ -184,6 +207,10 @@ func _locate_pickups() -> void:
 		var b2: Vector3 = standing_item.base
 		var g2 := float(fun._ground_at(b2.x, b2.z))
 		print("CROUCH321_ITEM which=standing node=%s base=%s base_above_ground=%.3f" % [String(standing_item.node.name), str(b2.round()), b2.y - g2])
+	if not elevated_item.is_empty():
+		var b3: Vector3 = elevated_item.base
+		var g3 := float(fun._ground_at(b3.x, b3.z))
+		print("CROUCH321_ITEM which=elevated node=%s base=%s base_above_ground=%.3f walk_in=%s" % [String(elevated_item.node.name), str(b3.round()), b3.y - g3, str(elevated_item.get("walk_in", false))])
 
 
 func _find_trial(crouched: bool) -> Dictionary:
@@ -301,9 +328,9 @@ func _pickup_trial(item: Dictionary, crouched: bool, route: String, distance: fl
 			await physics_frame
 			peak = maxf(peak, node.global_position.y)
 	await _seconds(0.35)
-	var item_crouched := item == crouched_item
+	var which := "elevated" if item == elevated_item else ("crouched" if item == crouched_item else "standing")
 	var out := {
-		"item_crouched": item_crouched, "crouched": crouched, "route": route, "distance": distance,
+		"which": which, "item_crouched": item == crouched_item, "crouched": crouched, "route": route, "distance": distance,
 		"gap_flat": gap_flat, "gap_3d": gap_3d, "aimed": aimed, "interact": interact,
 		"taken": taken, "rise": peak - start_y, "hidden": not bool(node.visible),
 		"base_above_ground": base.y - ground,
@@ -312,29 +339,38 @@ func _pickup_trial(item: Dictionary, crouched: bool, route: String, distance: fl
 	hold.active = false
 	await _frames(4)
 	print("CROUCH321_PICKUP item=%s child=%s route=%s distance=%.2f base_above_ground=%.3f child_drop=%.3f gap_flat=%.3f gap_3d=%.3f aimed=%s interact=%.2f taken=%s rise=%.3f hidden=%s" % [
-		"crouched" if item_crouched else "standing", "crouch" if crouched else "stand",
+		which, "crouch" if crouched else "stand",
 		route, distance, float(out.base_above_ground), float(out.child_drop), gap_flat, gap_3d,
 		str(aimed), interact, str(taken), float(out.rise), str(out.hidden),
 	])
 	return out
 
 
-func _pickup_checks(walk_in: Array, walk_out: Array, zap: Array) -> void:
+func _pickup_checks(walk_in: Array, walk_out: Array, zap: Array, elevated_walk: Array = [], elevated_zap: Array = []) -> void:
 	for row: Dictionary in walk_in:
 		var label := "%s pickup, %s child, walk in at %.2f m" % [
-			"crouched" if row.item_crouched else "standing", "crouched" if bool(row.crouched) else "standing", float(row.distance),
+			str(row.which), "crouched" if bool(row.crouched) else "standing", float(row.distance),
 		]
 		_check(bool(row.taken), "Walk-in pickup works: " + label)
 	for row: Dictionary in walk_out:
 		_check(not bool(row.taken), "Outside 1.45 m the walk-in pickup does not fire: %s pickup, %s child at %.2f m" % [
-			"crouched" if row.item_crouched else "standing", "crouched" if bool(row.crouched) else "standing", float(row.distance),
+			str(row.which), "crouched" if bool(row.crouched) else "standing", float(row.distance),
 		])
 	for row: Dictionary in zap:
-		var which := "crouched" if row.item_crouched else "standing"
+		var which := str(row.which)
 		var who := "crouched" if bool(row.crouched) else "standing"
 		_check(bool(row.aimed) and bool(row.taken), "The zap hand takes the %s pickup for a %s child at %.2f m (aimed %s, taken %s)" % [which, who, float(row.distance), str(row.aimed), str(row.taken)])
 		_check(float(row.rise) >= 0.55, "The %s pickup still lifts clear of the ground for a %s child (rise %.3f m)" % [which, who, float(row.rise)])
 		_check(bool(row.hidden), "The %s pickup leaves the ground after the pop for a %s child" % [which, who])
+	for row: Dictionary in elevated_walk:
+		_check(not bool(row.taken), "The elevated pickup ignores the walk-in: %s child at %.2f m (taken %s)" % [
+			"crouched" if bool(row.crouched) else "standing", float(row.distance), str(row.taken),
+		])
+	for row: Dictionary in elevated_zap:
+		var who := "crouched" if bool(row.crouched) else "standing"
+		_check(bool(row.aimed) and bool(row.taken), "The aimed zap takes the elevated pickup for a %s child at %.2f m (aimed %s, taken %s)" % [who, float(row.distance), str(row.aimed), str(row.taken)])
+		_check(float(row.rise) >= 0.55, "The elevated pickup still lifts clear of the ground for a %s child (rise %.3f m)" % [who, float(row.rise)])
+		_check(bool(row.hidden), "The elevated pickup leaves the ground after the pop for a %s child" % who)
 
 
 func _still_item(item: Dictionary, name: String) -> void:
