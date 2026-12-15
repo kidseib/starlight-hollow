@@ -14,6 +14,14 @@ regrade, no fog or exposure ceiling, no `art_style_smoke` pin, no renderer or
 driver, no `rendering_method.mobile`, no change to the child's movement, no
 change to any secret's reward, no change to the 2.2 m find prompt.
 
+> **Correction — 321.** Two sentences in §1 below gave the allowed angle at
+> 4 m as "31.5–33.7°". It is **32.0–33.7°** at 4 m (32.0° pinwheel, 33.7° log,
+> 32.9° bird); **31.5°** is the 6 m value (and the plain-cone value from 3.7 m
+> out). The wrong text is kept below with a `[Corrected by 321: …]` marker.
+> Reason: `aim_ceiling` at 4 m is 0.505 rad and the three radii give 32.0°,
+> 33.7° and 32.9°; at 6 m the ceiling is back at 0.55 rad = 31.5°. See
+> `docs/qa/321-crouch-and-credits.md` §5.
+
 ## 1. The aim rule, tightened
 
 ### The one formula
@@ -99,7 +107,10 @@ REACH318 use=words kind=bird radius=0.55 aim_up=0.24 stand=6.00 muzzle=5.51 near
 Yes. Checks in the same probe, all passing at `af25db8`:
 
 - a look **36° off** the aim point **misses** at 4 m and at 6 m for all three
-  targets (allowed there is 31.5–33.7°);
+  targets (allowed there is 31.5–33.7°) **[Corrected by 321: at 4 m the allowed
+  angle is 32.0–33.7° — 32.0° pinwheel, 33.7° log, 32.9° bird; 31.5° is the 6 m
+  value (and from 3.7 m out). The 36° look misses at both distances. See
+  `docs/qa/321-crouch-and-credits.md` §5.]**;
 - a look **44.4° off** — the look 316 answered from the Falls log at 3.8 m —
   **misses** at 4 m and at 6 m for all three;
 - a look **20° off** hits at 2 m, 4 m and 6 m for all three;
@@ -108,7 +119,10 @@ Yes. Checks in the same probe, all passing at `af25db8`:
 - no target opens the cone past `AIM_WIDE` (50.4°).
 
 What the audit measured at 3.8 m as 44.4° (log), 35.0° (pinwheel) and 33° (bird)
-is now **35.4°, 33.4° and 34.4°** at 3.8 m, and **31.5–33.7°** from 4 m out.
+is now **35.4°, 33.4° and 34.4°** at 3.8 m, and **31.5–33.7°** from 4 m out
+**[Corrected by 321: from 4 m out it is 32.0–33.7° at 4 m (32.0° pinwheel,
+33.7° log, 32.9° bird) and 31.5° at 6 m and beyond. See
+`docs/qa/321-crouch-and-credits.md` §5.]**.
 
 ### 289's walk, on the fixed probe
 
