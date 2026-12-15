@@ -102,6 +102,12 @@ var look_velocity := Vector2.ZERO
 var qa_look_input := false
 var jump_hold := false
 var jump_finger := -1
+## 340: hold-to-crouch. The state is only true on the floor; the blend eases
+## the body down in 0.12 s and back up in the same short beat. `crouch_finger`
+## holds the touch button under a finger, like `jump_finger`.
+var crouching := false
+var crouch_blend := 0.0
+var crouch_finger := -1
 var whisk_swing := 0.0
 var whisk_particles: CPUParticles3D
 var hit_burst: CPUParticles3D
@@ -219,6 +225,14 @@ var _camera_probe: SphereShape3D
 ## and friction stay as they were; only the coyote and jump buffer widen for
 ## small hands and the landing squash dips a little deeper.
 const WALK_SPEED := 6.8
+## 340: crouch. Slightly slower walk (0.70x), a visibly lower body (0.62x tall,
+## 1.10x wide) blended over 0.12 s, and a 0.45 m lower first-person eye. No new
+## movement physics: acceleration, friction, jump and glide are unchanged.
+const CROUCH_SPEED_MULT := 0.70
+const CROUCH_BLEND_TIME := 0.12
+const CROUCH_SCALE_Y := 0.62
+const CROUCH_SCALE_WIDE := 1.10
+const CROUCH_EYE_DROP := 0.45
 const GROUND_ACCEL := 58.0
 const AIR_ACCEL := 34.0
 const GROUND_FRICTION := 62.0
@@ -481,6 +495,12 @@ func set_active(value: bool) -> void:
 	look_finger = -1
 	zap_finger = -1
 	jump_finger = -1
+	crouch_finger = -1
+	crouching = false
+	crouch_blend = 0.0
+	if is_instance_valid(body):
+		body.scale = body_base_scale * Vector3(1.0 + 0.065 * land_squash,
+			1.0 - 0.13 * land_squash, 1.0 + 0.065 * land_squash)
 	thumb = Vector2.ZERO
 	pending_zap = false
 	pending_jump = false
@@ -501,6 +521,7 @@ func controls() -> Dictionary:
 		"tool": frame - Vector2(77, 221),
 		"view": frame - Vector2(77, 300),
 		"puff": frame - Vector2(168, 178),
+		"crouch": frame - Vector2(248, 178),
 	}
 
 
@@ -547,6 +568,8 @@ func _handle_touch(event: InputEvent) -> void:
 			if event.index == jump_finger:
 				jump_finger = -1
 				jump_hold = false
+			if event.index == crouch_finger:
+				crouch_finger = -1
 			if event.index == look_finger:
 				look_finger = -1
 			return
@@ -563,6 +586,8 @@ func _handle_touch(event: InputEvent) -> void:
 			pending_jump = true
 		elif event.position.distance_to(spots.puff) < 40:
 			pending_puff = true
+		elif event.position.distance_to(spots.crouch) < 38:
+			crouch_finger = event.index
 		elif event.position.distance_to(spots.replay) < 38:
 			narration_requested.emit()
 		elif event.position.distance_to(spots.pause) < 38:
@@ -586,6 +611,11 @@ func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
 	grab_shelf = shelf
 	grab_state = 1
 	gliding = false
+	crouching = false
+	crouch_blend = 0.0
+	if is_instance_valid(body):
+		body.scale = body_base_scale * Vector3(1.0 + 0.065 * land_squash,
+			1.0 - 0.13 * land_squash, 1.0 + 0.065 * land_squash)
 	grab_t = 0.0
 	grab_rise = rise
 	grab_from = global_position
@@ -670,6 +700,8 @@ func _physics_process(delta: float) -> void:
 	if not holding_beat:
 		direction = basis * Vector3(move.x, 0, move.y)
 	var grounded := is_on_floor()
+	var crouch_held := Input.is_action_pressed("crouch") or crouch_finger >= 0
+	crouching = grounded and crouch_held and not holding_beat
 	# A jump that meets a stone lip pulls the child up. No button of its own:
 	# the lip is caught while the child is in the air, which is the moment
 	# their hands are already there.
@@ -683,6 +715,8 @@ func _physics_process(delta: float) -> void:
 	var accel := GROUND_ACCEL if grounded else (GLIDE_STEER if gliding else AIR_ACCEL)
 	if direction.length_squared() > 0.001:
 		var target_speed := WALK_SPEED * (1.12 if gliding else 1.0)
+		if crouching:
+			target_speed *= CROUCH_SPEED_MULT
 		velocity.x = move_toward(velocity.x, direction.x * target_speed, accel * delta)
 		velocity.z = move_toward(velocity.z, direction.z * target_speed, accel * delta)
 	else:
@@ -754,6 +788,7 @@ func _physics_process(delta: float) -> void:
 					pending_jump = false
 					return
 		velocity.y = JUMP_SPEED
+		crouching = false
 		jump_buffer = 0.0
 		coyote = 0.0
 		gliding = false
@@ -817,8 +852,12 @@ func _physics_process(delta: float) -> void:
 		pad_bob_v = 0.0
 	land_timer = maxf(0.0, land_timer - delta)
 	land_squash = move_toward(land_squash, 0.0, delta * 4.5)
-	body.scale = body_base_scale * Vector3(1.0 + 0.065 * land_squash,
-		1.0 - 0.13 * land_squash, 1.0 + 0.065 * land_squash)
+	crouch_blend = move_toward(crouch_blend, 1.0 if crouching else 0.0, delta / CROUCH_BLEND_TIME)
+	if is_instance_valid(body):
+		var crouch_y := lerpf(1.0, CROUCH_SCALE_Y, crouch_blend)
+		var crouch_wide := lerpf(1.0, CROUCH_SCALE_WIDE, crouch_blend)
+		body.scale = body_base_scale * Vector3((1.0 + 0.065 * land_squash) * crouch_wide,
+			(1.0 - 0.13 * land_squash) * crouch_y, (1.0 + 0.065 * land_squash) * crouch_wide)
 	# A leaf pad under her feet throws her far above a jump. Asked only on the
 	# floor, so one landing can only ever fire one pad.
 	if is_on_floor() and velocity.y <= 0.2 and grab_state == 0:
@@ -844,7 +883,7 @@ func _physics_process(delta: float) -> void:
 	interact_timer = maxf(0.0, interact_timer - delta)
 	head_bob += delta * velocity.length() * (2.0 if was_grounded else 0.0)
 	var bob := 0.0 if reduced_motion or not was_grounded else sin(head_bob) * 0.022
-	var eye_height := 1.42 + bob + landing_dip + pad_bob
+	var eye_height := 1.42 + bob + landing_dip + pad_bob - CROUCH_EYE_DROP * crouch_blend
 	if not third_person:
 		camera.position = Vector3(0, eye_height, 0) + camera_push
 		_resolve_camera_collision(delta, eye_height)

@@ -118,6 +118,7 @@ const KEY_ACTIONS := [
 	{"action": "left", "label": "Walk left"},
 	{"action": "right", "label": "Walk right"},
 	{"action": "jump", "label": "Hop"},
+	{"action": "crouch", "label": "Crouch"},
 	{"action": "zap", "label": "Use / zap"},
 	{"action": "puff", "label": "Puff the wind"},
 	{"action": "tool", "label": "Switch tool"},
@@ -663,6 +664,7 @@ func _draw() -> void:
 		_touch_button(spots.tool, 34, "↻", 28, cream)
 		_touch_button(spots.jump, 36, "↑", 32, cream)
 		_touch_button(spots.puff, 36, "✧", 30, Color("#cfe9ff"))
+		_touch_button(spots.crouch, 32, "▼", 24, cream)
 		_touch_button(spots.replay, 31, "♪", 30, cream)
 		_touch_button(spots.pause, 31, "Ⅱ", 25, cream)
 		_touch_button(spots.view, 31, "◉", 25, cream)
@@ -804,9 +806,11 @@ func clear_hint() -> void:
 
 
 func _device_words(value: String) -> String:
-	if not pad_active:
-		return value
-	return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X")
+	if pad_active:
+		return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ")
+	if is_instance_valid(explorer) and explorer.touch_mode:
+		return value.replace("Shift  ", "▼  ")
+	return value
 
 
 func set_quality(value: String) -> void:

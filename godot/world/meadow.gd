@@ -2951,6 +2951,9 @@ func _update_prompt() -> void:
 	# zone, the same way every other prop's prompt is written.
 	if message.is_empty() and is_instance_valid(island):
 		message = island.nearest_find_prompt(explorer.position)
+	# 340: a crouch pickup under its low cover asks for a duck in plain words.
+	if message.is_empty() and is_instance_valid(island) and is_instance_valid(island.fun_pass):
+		message = island.fun_pass.nearest_crouch_prompt(explorer.position)
 	if not message.is_empty():
 		hud.set_prompt(message)
 		return

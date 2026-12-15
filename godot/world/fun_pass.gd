@@ -19,6 +19,12 @@ const BASE_RATE := 22050
 ## at 0.88 m and 0.43 m; the 8 elevated pickups sit at 1.60 m (1.49–1.71 m with
 ## the bob), above a child's head, so those stay on the aimed zap only.
 const WALK_IN_MAX_BASE_HEIGHT := 1.10
+## 340: one pickup per opening zone is taken only while crouched. It stays a
+## walk-in pickup (same 126 total, same 24 elevated and 96 walk-in), lowered
+## 0.45 m under a low wooden cover so the reason to duck is visible.
+const CROUCH_PICKUP_INDEX := 39
+const CROUCH_PROMPT := "Shift  Duck under"
+const CROUCH_PROMPT_RADIUS := 3.2
 ## 331: a rise of sparkle feedback for a child who takes orbs quickly. The window
 ## is generous enough for a walk between route pickups; the pitch, burst and
 ## camera kick grow with the streak and cap at five. Every third take adds the
@@ -45,6 +51,7 @@ var player: Explorer
 var ground: Callable
 var route_points: Array[Vector3] = []
 var pickups: Array[Dictionary] = []
+var covers: Array[Node3D] = []
 var pads: Array[Dictionary] = []
 var pots: Array[Dictionary] = []
 var puffs: Array[Dictionary] = []
@@ -122,6 +129,8 @@ func _ready() -> void:
 			StaticBatch.merge_group(item.node)
 		for item in puffs:
 			StaticBatch.merge_group(item.node)
+		for cover in covers:
+			StaticBatch.merge_group(cover)
 
 
 ## Piece 234: a zone that is cached is out of the tree, and this layer goes quiet
@@ -385,14 +394,15 @@ func _build_pickups() -> void:
 		var across := PondBridgeFrame.across_of(point)
 		var crouches := along > 7.0 and along < 9.6 and absf(across) < 1.0
 		var elevated := pickups.size() % 5 == 2
+		var crouch_only := pickups.size() == CROUCH_PICKUP_INDEX
 		point.y += 0.18 if elevated else 0.0
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
 		point = _clear_of_props(point, i)
 		point = _clear_of_portals(point, elevated, i)
 		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
-		if crouches:
+		if crouches or crouch_only:
 			point.y -= 0.45
-		_create_pickup(point, pickups.size() % 6 == 0)
+		_create_pickup(point, pickups.size() % 6 == 0, crouch_only)
 	pickup_count = pickups.size()
 
 
@@ -541,7 +551,7 @@ func _portal_safe_at(island: Node3D, cx: float, cz: float, elevated: bool) -> bo
 	return true
 
 
-func _create_pickup(at: Vector3, big: bool) -> void:
+func _create_pickup(at: Vector3, big: bool, crouch_only := false) -> void:
 	var node := Node3D.new()
 	node.name = "FunPickup%d" % pickups.size()
 	add_child(node)
@@ -563,7 +573,38 @@ func _create_pickup(at: Vector3, big: bool) -> void:
 	target.zapped.connect(_take_pickup.bind(pickups.size()))
 	if OS.get_environment("STARLIGHT_QA_NO_PREMERGE") != "1":
 		StaticBatch.merge_group(node)
-	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target, "walk_in": walk_in})
+	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target, "walk_in": walk_in, "crouch_only": crouch_only})
+	if crouch_only:
+		_build_crouch_cover(at)
+
+
+## 340: a low four-post wooden ledge over the crouch pickup. It is visual only
+## (no collider), so it adds no movement physics and cannot change reach or the
+## aim ray. Its roof underside is 0.88 m above the ground, under a standing
+## child's head and above the bobbing orb.
+func _build_crouch_cover(at: Vector3) -> void:
+	var cover := Node3D.new()
+	cover.name = "CrouchCover%d" % covers.size()
+	add_child(cover)
+	cover.position = Vector3(at.x, _ground_at(at.x, at.z), at.z)
+	var wood := Scenery.material(Color("#b98a5e"))
+	for sx in [-0.82, 0.82]:
+		for sz in [-0.56, 0.56]:
+			Scenery.box(cover, Vector3(0.14, 0.88, 0.14), Vector3(sx, 0.44, sz), wood)
+	Scenery.box(cover, Vector3(1.90, 0.14, 1.40), Vector3(0.0, 0.95, 0.0), wood)
+	covers.append(cover)
+
+
+## The plain-word prompt for the nearest untaken crouch pickup in reach, or
+## empty. The meadow asks the zone's FunPass so the line lives beside the rule.
+func nearest_crouch_prompt(at: Vector3) -> String:
+	for item: Dictionary in pickups:
+		if item.taken or not bool(item.get("crouch_only", false)) or not is_instance_valid(item.node):
+			continue
+		var node: Node3D = item.node
+		if Vector2(at.x - node.global_position.x, at.z - node.global_position.z).length() < CROUCH_PROMPT_RADIUS:
+			return CROUCH_PROMPT
+	return ""
 
 
 func _build_pads() -> void:
@@ -700,6 +741,10 @@ func _take_pickup(index: int) -> void:
 		return
 	var item: Dictionary = pickups[index]
 	if item.taken:
+		return
+	# 340: a crouch pickup refuses every standing take, walk-in or zap. The
+	# wind puff still only nudges and never calls here.
+	if bool(item.get("crouch_only", false)) and is_instance_valid(player) and not player.crouching:
 		return
 	item.taken = true
 	interactions += 1
