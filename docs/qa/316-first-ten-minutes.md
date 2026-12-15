@@ -1,5 +1,43 @@
 # 316 — the first ten minutes: the puff answers, the name reads, the market has an edge
 
+> **CORRECTED BY 318 — 15 December 2026.** The 317 audit
+> (`docs/qa/317-audit-316.md`) failed this record. Its verdict line: *"FAIL — on
+> the 316 record and its committed reach probe. The game changes themselves check
+> out, and the clean-tree gate is green."* The old text is kept below, marked
+> **[Corrected by 318]** where it is wrong. The corrected numbers live in
+> `docs/qa/318-puff-and-sign.md`.
+>
+> What this record got wrong:
+>
+> 1. **The turn figures were never measured.** `qa_316_reach.gd:58` formatted a
+>    `Vector2` with `%.1f`, so the run printed three engine `ERROR` lines and the
+>    literal `turn_after=%.1f`. The 35.0 / 44.4 / 32.9–51.0 figures are not in the
+>    log. The probe is fixed and run at `af25db8` (exit 0, 0 failures, 0 `ERROR`);
+>    the real turn off a look at the aim point is 43.5° / 28.6° / 29.2° for the
+>    pinwheel at 2 / 4 / 6 m, 37.5° / 28.6° / 28.6° for the log and 40.7° / 28.6° /
+>    28.9° for the bird, against 0.0°–26.9° for the old rule.
+> 2. **`off_after=36.9` while the stored log read 37.0.** The bird's aim point hops
+>    as the bird stirs, so the same measurement prints 36.9 or 37.0 from frame to
+>    frame. 318's run reads 36.9 again. Neither reading is wrong; the record quoted
+>    one that was not in that run's log.
+> 3. **289's miss does reproduce from geometry.** On 289's own definitions (3.07 m
+>    to the prop's origin, 27° off the prop) the old rule puts the prop origin
+>    39.1° off at 2.82 m against 31.5° allowed → miss. The cause was the old cone.
+>    The counter-example below stood 3.07 m from the bird's **aim point**, which
+>    289 never measured.
+> 4. **The sign's contrast was 8.7:1 only for the 0.83 sky this record named.** The
+>    still's own sky gives 7.3–7.9:1 and the before figure is 1.35–1.61:1, not
+>    1.2:1. The glyphs were 138x12 px, not "about 2 px tall" — the strokes are
+>    1–2 px. 318 doubled the world size and re-measured: 25 px a line, 7.62:1.
+> 5. **The bunting was edge-on, and its height was the post top.**
+>    `rotation.y = PI*0.5` showed the 0.02 m edge to the path; the flags hung to
+>    about 2.28 m above the ground (1.71 m in world y), not 2.9 m, and the cord was
+>    one straight box at 2.90 m while the flag tops sagged 0.30 m below it.
+> 6. **The six-find block in the probe is constants**, not per-find measurements.
+> 7. **The gate was `tree=dirty`.** The clean-tree gate on `c47a5f9` was run by
+>    317: 73 entries, 3,288 pass, 0 fail, exit 0, `tree=clean`. 318's own gate is
+>    clean too (`af25db8`).
+
 Date: 15 December 2026. Branch `godot-development`. Code commit **`ef0811e`**
 (probes and their `.uid` files in `7c43ee1`). No version bump, no export, no
 seal, no publish — by order.
@@ -90,6 +128,10 @@ answered is **35.0° (pinwheel), 44.4° (log), 32.9–51.0° (bird)**, where bef
 was 21.8–22.3° at a look at the part and up to 37.8° only where the prop's own
 offset happened to sit on the side the child turned toward.
 
+**[Corrected by 318: those turn figures were never measured — the probe printed
+`turn_after=%.1f` literally. See the section at the top and
+`docs/qa/318-puff-and-sign.md` §1 for the real ones.]**
+
 The recorded case, measured on the same stand:
 
 ```
@@ -97,12 +139,21 @@ REACH316 recorded kind=bird stand=3.07 yaw=27 off_before=22.5 allow_before=31.5
           hit_before=true off_after=36.9 allow_after=43.1 hit_after=true
 ```
 
+**[Corrected by 318: the stored 316 log read `off_after=37.0`, not 36.9; the
+bird's aim point hops, so the same measurement prints both.]**
+
 **The 289 miss does not reproduce from geometry alone.** At 3.07 m and 27° of yaw
 from a level look, the 287 rule still reaches the bird (22.5° off its own foot
 against 31.5° allowed), so the recorded miss came from something the record does
 not carry — a pitched look, a stand on lower ground, or a turn larger than 27°.
 That is stated here rather than smoothed over: **the fix widens the envelope, and
 the envelope is what was measured**; it does not claim to reproduce 289's one run.
+
+**[Corrected by 318 — this paragraph is wrong.** 289 measured 3.07 m and 27° to
+the **prop's origin**, not to the bird's aim point. On that reading the old rule
+puts the prop origin 39.1° off at 2.82 m against 31.5° allowed: the miss is what
+the old cone does, and it reproduces. The counter-example above used a stand 289
+never measured. See the section at the top and the 317 audit §B.7.]**
 
 ### The answer a miss gets
 
@@ -167,6 +218,12 @@ are about 2 px tall, so the darkest pixel inside the sign's box in the still
 measures **0.309** before and **0.357** after — the measurement is capped by the
 frame's own antialiasing, not by the ink.
 
+**[Corrected by 318.** 8.7:1 needs that 0.83 sky; the still's own sky gives
+7.3–7.9:1, and the before figure is 1.35–1.61:1, not 1.2:1. The glyphs were
+**138x12 px**, not 2 px tall — the strokes are 1–2 px. 318 doubled the world size
+(`pixel_size` 0.013 → 0.026, on two lines) and measured **25 px a line** and
+**7.62:1** against the still's own sky.]**
+
 **The stills, both 1280x720, one run, one camera, one light** — the pair differs
 only in the label, which the probe re-inks between the two shots:
 
@@ -199,7 +256,13 @@ stalls already wear.
 two 2.95 m posts at (4.20, 1.30) and (8.90, 1.30), one cord, **twelve** small
 flags (0.24 × 0.30) in the red, amber and indigo of the three stalls, sagging
 0.30 m at the middle and hung 2.9 m up, so no child walks into it and no collider
-was added. **Nothing else in the market moved**, and the lavender band fix from
+was added.
+
+**[Corrected by 318.** 2.9 m is the post top. The cord was 2.90 m at the posts and
+one straight box, the flag tops sagged 0.30 m to 2.60 m, and the flag bottoms were
+2.28 m above the ground at the middle (1.71 m in world y). The flags were also
+turned edge-on to the path by `rotation.y = PI*0.5`; 318 removed the turn and made
+the cord follow the sag.]** **Nothing else in the market moved**, and the lavender band fix from
 308 (`BAND_PAINT`, `_market_read`) was not touched.
 
 Stills, 1280x720: `godot/build/qa/316/stills/316-market-path.png` and
@@ -250,6 +313,8 @@ clock ran out; that is the one sentence of the bar this piece does not meet.
   number above is geometry read through the game's own functions.
 - **The 289 miss is not reproduced** (see above). The envelope is wider; that one
   run's exact cause is unknown and is not claimed.
+
+  **[Corrected by 318: it reproduces — see the section at the top.]**
 - **The sign was not seen by a child**, and only at this one stand in this one
   zone. Its ink changed on every arch, and the other six arches were not opened.
 - **The bunting was not walked to** and is not in a build. It hangs 2.9 m up over
