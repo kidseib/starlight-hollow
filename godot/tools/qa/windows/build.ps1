@@ -24,6 +24,11 @@ param(
 # `suite-summary.txt`, written by the runner itself, reads `exit=0`,
 # `fail-lines=0`, `tree=clean`, names THIS commit, and `godot/VERSION` has not
 # changed since that commit. Nothing else about the pipeline is touched.
+#
+# 315 added three checks the 314 audit asked for: `entries=` must equal the number
+# of `*.log` files in the folder, the folder must hold a `version_stamp.log` that
+# reads 0 failure(s), and `git status --porcelain -- godot/` must be empty at
+# export time. See `docs/qa/315-guard-holes.md`.
 function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
     $repo = Split-Path $ProjectRoot -Parent
     if (-not $GatePath) {
@@ -57,6 +62,45 @@ function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
     }
     if ($gateCommit -notmatch '^[0-9a-f]{7,40}$') {
         Write-Output ("REFUSED: the gate summary's commit= reads '{0}', which is not a commit id." -f $gateCommit)
+        exit 2
+    }
+    # 315: three holes the 314 audit found, all in the same family - the guard
+    # weighed text and never weighed the tree.
+    #
+    # (1) entries= was never compared with the folder. A summary typed by hand,
+    # naming HEAD with entries=0 and no logs beside it, printed GATE OK. The
+    # runner writes one *.log per entry, so entries= must equal that count.
+    # (2) The folder was never required to hold the version test's own log, so a
+    # gate that never ran version_stamp still passed. It must be present and read
+    # 0 failure(s).
+    # (3) tree=clean is a string the runner wrote at gate time. The working tree
+    # was never re-read, so an uncommitted edit made after the gate - in any file
+    # but godot/VERSION - would still be packed. That is the 309 mistake one step
+    # further along, so the tree is read here, at export time.
+    #
+    # These run before the version and commit rules on purpose: a cutter who hits
+    # one of them needs its own line, not the commit line.
+    $logCount = @(Get-ChildItem -LiteralPath $gateDir -Filter "*.log" -File).Count
+    if ([string]$field['entries'] -ne [string]$logCount) {
+        Write-Output ("REFUSED: the gate summary says entries={0} but the folder holds {1} *.log file(s). A gate folder is the runner's own -Out folder; a summary with no logs behind it is not a gate." -f $field['entries'], $logCount)
+        exit 2
+    }
+    $versionLog = Join-Path $gateDir "version_stamp.log"
+    if (-not (Test-Path -LiteralPath $versionLog)) {
+        Write-Output ("REFUSED: no version_stamp.log in {0}. The gate must have run the version test, or this build does not prove which version it carries." -f $gateDir)
+        exit 2
+    }
+    $stampFails = @(Select-String -Path $versionLog -Pattern '^FAIL').Count
+    $stampLine = (Select-String -Path $versionLog -Pattern 'Version stamp smoke: (\d+) failure\(s\)' | Select-Object -Last 1)
+    if ($stampFails -ne 0 -or -not $stampLine -or $stampLine.Matches[0].Groups[1].Value -ne '0') {
+        $stampRead = if ($stampLine) { $stampLine.Line.Trim() } else { 'no summary line' }
+        Write-Output ("REFUSED: {0} does not read a clean version test (FAIL lines={1}, summary='{2}'). A gate must show version_stamp at 0 failure(s)." -f $versionLog, $stampFails, $stampRead)
+        exit 2
+    }
+    $dirty = @(& git -C $repo status --porcelain -- godot/)
+    if ($dirty.Count -gt 0) {
+        $sample = ($dirty | Select-Object -First 3) -join '; '
+        Write-Output ("REFUSED: godot/ has {0} uncommitted change(s) no gate saw ({1}). The tree the export would pack is not the tree the gate tested, so commit or revert them and gate that commit." -f $dirty.Count, $sample)
         exit 2
     }
     # The version rule runs BEFORE the commit rule on purpose. A version bumped
