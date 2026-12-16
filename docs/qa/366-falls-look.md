@@ -357,9 +357,33 @@ The session sat at 55.1–73.0 fps, so the 75 aim cannot be claimed.
 
 ## 6. Clean-tree suite
 
-To be run on the committed clean tree with the brief's exact command
-(`powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1
--Out build/qa/366-falls-suite`); the result, commit hash and log location are
-added in the follow-up docs commit and checkpoints. This piece added **no
-suite entry** (its four probes are non-suite and all call `_complete()`), so
-the totals should stay at the 76-entry, 3,461 PASS, 0 FAIL baseline.
+Ran the brief's exact command on the committed clean tree, commit
+`1137c0c275d4bc143981ee8a4130041b7022c0d2`:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/366-falls-suite
+```
+
+Start 21:37 UTC, summary written 2026-12-16 21:58:23 UTC. Summary
+(`godot/build/qa/366-falls-suite/suite-summary.txt`, copy at
+`godot/build/qa/366-falls/suite-summary.txt`):
+
+```
+commit=1137c0c275d4bc143981ee8a4130041b7022c0d2
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+76 logs, **3,461 PASS lines, 0 FAIL lines, exit 0, `tree=clean`, SUITE
+PASSED**. This piece added **no suite entry** (its four probes are non-suite
+and all call `_complete()`), so the totals stay at the 76-entry, 3,461 PASS, 0
+FAIL baseline. Key logs: `version_stamp` 0 failures (VERSION and project.godot agree on
+`godot-alpha.11.67`), `third_person` 53/0, `reachability` 128/0,
+`bridge_cross` 8/0, `ground_sites` 50/0, `art_style` 0 failures, `game_feel`
+0 failures. `git status --short` was empty
+before and after the run. Version remains `godot-alpha.11.67`; no export or
+seal was made.
