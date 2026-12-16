@@ -513,3 +513,50 @@ adds a collider, light, script or story line.
   this pass. The Words zone's existing stage (`storysong-stage.glb`, 11 meshes),
   stage pennant, gate, lanterns, pickups, find, friends, portal and ground are
   existing credited work and are not replaced.
+
+## Project-generated Peaks read pass (piece 364)
+
+- `godot/assets/models/peaks-summit-crown.glb` — original project work,
+  Blender 4.5.3, 1 surface, 1 vertex-colour layer, 1,408 triangles, 112,832
+  bytes, SHA-256
+  `56f0f44e3c6f400256c4c7e79d8eb0a6e357e5a8da73fdb9e8c8729c75296aed`.
+  Measured bounds x -11.616..11.404, y -0.070..11.883, z -5.383..3.173
+  (23.02 m wide, 11.95 m tall, 8.56 m deep at scale 1.0).
+- `godot/assets/models/peaks-star-crystal.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 336 triangles, 27,836 bytes, SHA-256
+  `bb6f42da7bec92787fd9f2d077dfac90fd03928514f84969fe2e6dbf8f4ec2d9`.
+  Measured bounds 1.38 m wide × 1.77 m tall. One faceted five-crystal cluster
+  (pink, lilac, ice-blue and cream) on a snow and stone collar.
+- Built from `tools/blender/build_peaks_summit.py` (Blender 4.5.3, primitives
+  only), SHA-256
+  `c1f951316c4cb3f45325c92a6fac7fe227694aa4682b04cdc240e33ac09ffa99`.
+  The builder's size note for the cluster was corrected to the measured 1.77 m
+  tall after the build (docstring only; the GLBs were not rebuilt).
+- Covered parts: a twin snow-capped slate mountain-pass crown that frames the
+  existing pattern spire — six slate peaks (two main, two outer shoulders, two
+  rear spurs) with snow caps and snow drifts at the outer feet, pink crystal
+  veins and pairs of gold pattern diamonds on the main front faces, and an open
+  central corridor for the north way. Front faces +z, origin at ground centre.
+  One surface, one vertex-colour layer, one shared runtime material; it adds no
+  collider, light, script or shadow.
+- Runtime dressing in `godot/world/adventure/island_runtime.gd`
+  (`_add_peaks_read_364`, called from the Peaks block of `_ready()`): the crown
+  sits at `(0, ground_at(0, 14), 14)` = `(0, -0.4588, 14)`, scaled 0.90
+  (measured 20.72 m wide × 10.76 m tall × 7.70 m deep), with `cast_shadow` off.
+  The Peaks-only family is `PeaksStarCrystals`: one MultiMesh of 16 faceted
+  star-crystal clusters (336 triangles each, 5,376 authored triangles across
+  the instances) on the flanks, placed from its own RNG seed `0x3641`, 16 fixed
+  spots clear of the worn way and at least 2.33 m from any beat, pad, find or
+  portal; no collider, light, script, shadow or ZapTarget.
+- The shared pale cream cube kerb is removed from Peaks (`PeaksDressKerb`,
+  29 box instances, 348 authored triangles); the RNG draw loop that placed it
+  is kept, so later Peaks dress pieces draw identically.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The Peaks zone's existing `PeaksSpire` (12 meshes), `SpireVane`,
+  `SpireHead`, `SpirePlinth`, `SpireShaft`, landmark at (0, 14), ray target and
+  wonder line, ground, dress families, stations, puzzle frames, pickups, tin
+  bell cairn find at (-14, -14), friends, portal and walk lines are existing
+  credited work and are not replaced.
