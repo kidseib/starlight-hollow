@@ -12,12 +12,15 @@ folder touched.
 ### 1.1 The authored bridge body (`build_pond_bridge.py`, GLB)
 
 - Replaced the solid stone parapet walls with an **open stone balustrade**: a low
-  dark curb, seven turned balusters a side, a pale top rail, and a tall dark end
+  dark curb, seven eight-sided balusters a side, a pale top rail, and a tall dark end
   post with a copper orb at each corner. The water and the drop now show through
   the sides instead of a flat wall.
 - Added a **stone threshold** at both deck ends, a **dark soffit** under the deck,
-  a **dark arch ring with a light keystone**, and the keystone medallion and star
-  on **both** faces (it was on one side only).
+  a **light keystone** against the existing medium-stone arch ring (the voussoir
+  stones keep their original `BridgeStone` material; only the keystone changed
+  from dark to light), and the keystone medallion and star on **both** faces (it
+  was on one side only). *(348 audit correction: this record first said "dark
+  arch ring"; the ring material did not change.)*
 - Added the **far-side lantern posts** and a stone bracket under every lantern
   post, so all four corners are framed and no lantern floats beside the deck.
 - Rebuilt GLB: **12,568 triangles, 7 surfaces, 774,376 bytes**, SHA-256
@@ -46,7 +49,10 @@ folder touched.
 - Banner enlarged to **4.40 x 1.15 m** with a 4.20 x 0.20 m cream band.
 - Crest mast raised to 2.55 m above the beam; the crossbar is 2.20 m wide, the
   flags are **0.66 x 0.90 m**, two long streamers hang below them, and the crest
-  orb (0.24 m) sits **7.15 m above the far bank** with a warm halo and a finial.
+  orb (0.24 m) sits **7.15 m above the far bank** with a warm halo and a finial
+  (the probe prints 7.15 m above `height_at(arch_point())`, whose ground point is
+  0.4 m beyond the gate line; the code places the orb 7.20 m above the ground at
+  the gate line. 348 audit note).
 - The gate still stands on the same line, with the same posts at 2.45 m either
   side of the path. No portal, lock, travel target or story rule changed.
 
@@ -61,8 +67,10 @@ folder touched.
 
 ## 2. Stills opened
 
-All stills are 1280x720, HUD hidden, child eye height, from the child's own
-third-person camera. Before is `ca2a155`; after is this tree.
+All stills are 1280x720 with the HUD hidden. Four use the child's own
+third-person camera; `347-side` uses a free `Camera3D` at 2.2 m above the
+near-bank ground, not the child's camera (348 audit correction). Before is
+`ca2a155`; after is this tree.
 
 | Stand | Before | After |
 | --- | --- | --- |
@@ -148,23 +156,34 @@ market and Words frames were not changed by this pass.
   `art_style` **44/0**, `game_feel` **43/0**, `bridge_cross` **8/0**,
   `reachability` **128 PASS / 0 FAIL** with `REACH327_SUMMARY taken=126/126
   failures=0`. `qa_340_crouch` **94/0** (separate scenario, `build/qa/347-crouch`).
+- **348 audit note:** that suite ran on a dirty tree at `ca2a155`. The same suite
+  re-run on the clean committed tree `7622b29` gave `entries=75 pass-lines=3459
+  fail-lines=0 exit=0 verdict=SUITE PASSED tree=clean` at 2026-12-16 01:28:19 UTC.
 
 ## 4. Performance
 
 `qa_347_bridge_perf.gd`, Low preset, 1920x1080 window / 1152x648 viewport,
 vsync off, warm cache. Matched before/after by stashing only the three changed
 tracked files and reimporting the old GLB, then restoring and reimporting the new
-one. Host load was sampled immediately before and after each run.
+one. Host load was sampled immediately before and after each run, outside the log
+file (only fps, cache lines, draws and prims were written to the log).
 
 | Run | Cache | Host before → after | near-bank fps | mid-span fps |
 | --- | --- | --- | ---: | ---: |
 | Before (`347-before-perf2`) | `cold=false imported_files=16846 user_shader_cache_files=269` | 17% / 264 / 4321 MB → 17% / 263 / 4324 MB | 51.0 | 52.4 |
 | After (`347-after-perf2`) | `cold=false imported_files=16828 user_shader_cache_files=269` | 39% / 266 / 4339 MB → 27% / 265 / 4336 MB | 55.9 | 55.2 |
 
-- The **45 fps floor is met** at both stands in both runs. The after run is
-  faster than the before run even though its host load was higher, so this pair
-  shows **no measurable frame cost** from the bridge pass. A second after run
+- The **45 fps floor is met** at both stands in both runs. A second after run
   measured 55.2 / 56.1 fps; a second before run measured 49.7 / 52.1 fps.
+- **348 audit correction (16 December 2026):** this pair does **not** support
+  "no measurable frame cost". The two runs were not load-matched (host load was
+  sampled outside the logs and differed: 17%/17% before against 39%/27% after),
+  and a matched interleaved re-run of this probe on the clean tree against
+  `ca2a155` puts the after tree about **2–3 fps lower** at both stands (before
+  57.8 / 57.7 and 55.2 / 55.2 fps at host 14–25%; after 54.2 / 53.0 and
+  55.1 / 54.0 fps at host 18–32%; about 3–5%). Every run stays above the 45 fps
+  floor with `over22=0`; draw calls stay 308 / 155 and primitives rise by 5,240.
+  See `docs/qa/348-audit.md`.
 - Draw calls are unchanged: near bank **308 → 308**, mid-span **155 → 155**.
   Primitives rise by about **5.2k** at each stand (near 754,459 → 759,699; mid
   604,107 → 609,275), from the open balustrade, thresholds, soffit and gate
