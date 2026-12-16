@@ -158,7 +158,8 @@ is in frame (+15 arrival, +24 gate, +7 C-stones on own run), down slightly at
 far/east where the pale cube scatter left. Renderer counts match the record
 exactly at arrival/gate/far/east (575/884,429; 490/860,763; 531/869,028;
 535/867,011), west 512/860,796 vs 511/860,396 (one 400-prim prop culling at a
-frame boundary); old counts 570–571/853,037 (own 570/853,037 at arrival).
+frame boundary); old own counts match 362 at arrival/gate/far/east (570/853,037;
+485/832,611; 526/837,636; 530/835,619) and west 507/829,404 vs 506/829,004.
 
 **Opened stills (own, before and after).** Own frozen stills from the runs
 (`/tmp/363-audit/views-old`, `godot/build/qa/363-audit/views-new`) were
