@@ -7,6 +7,13 @@ Code: `godot/world/meadow_world.gd` (`_bridge_read`), `tools/blender/build_pond_
 `godot/assets/models/meadow-pond-bridge.glb`. No version bump, no export, no seal
 folder touched.
 
+> **349 follow-up (16 December 2026):** piece 349 closed the 348 audit findings:
+> it removed the duplicate 334 entry posts, moved the far-gate still stand,
+> trimmed the GLB bevels (12,568 → 7,704 triangles), corrected the arch wording
+> and re-measured the bridge cost with host load in the log. The stills in §2 are
+> the 347 after tree; the current bridge stills are in `build/qa/349-views` and
+> the 349 record is `docs/qa/349-bridge-cleanup.md`.
+
 ## 1. What changed
 
 ### 1.1 The authored bridge body (`build_pond_bridge.py`, GLB)
@@ -24,7 +31,9 @@ folder touched.
 - Added the **far-side lantern posts** and a stone bracket under every lantern
   post, so all four corners are framed and no lantern floats beside the deck.
 - Rebuilt GLB: **12,568 triangles, 7 surfaces, 774,376 bytes**, SHA-256
-  `bf61d35ececba0821fb7a169d9e8719640d739831bb641dea4f4b00609aa850e`.
+  `bf61d35ececba0821fb7a169d9e8719640d739831bb641dea4f4b00609aa850e`
+  (349 rebuilt the GLB at 7,704 triangles and 453,340 bytes by trimming bevel
+  segments; see §4 and the 349 record).
   Builder SHA-256 `2ef2cf84ebd8dfcc77f731d0228eb93783d15e6c1d0d8165baf55b44512460c3`.
 - **The deck collider is untouched**: box `8.2 x 0.18 x 3.36` at
   `PondBridgeFrame.CENTRE + (0, -0.08, 0)`, with the same two ramp shapes. No
@@ -163,31 +172,55 @@ market and Words frames were not changed by this pass.
 ## 4. Performance
 
 `qa_347_bridge_perf.gd`, Low preset, 1920x1080 window / 1152x648 viewport,
-vsync off, warm cache. Matched before/after by stashing only the three changed
-tracked files and reimporting the old GLB, then restoring and reimporting the new
-one. Host load was sampled immediately before and after each run, outside the log
-file (only fps, cache lines, draws and prims were written to the log).
+vsync off, warm cache. The probe logs host CPU load (Windows processor counter
+through PowerShell) and static memory before and after each stand's frame
+sample, inside the QA log itself (`QA347_HOST`).
 
-| Run | Cache | Host before → after | near-bank fps | mid-span fps |
-| --- | --- | --- | ---: | ---: |
-| Before (`347-before-perf2`) | `cold=false imported_files=16846 user_shader_cache_files=269` | 17% / 264 / 4321 MB → 17% / 263 / 4324 MB | 51.0 | 52.4 |
-| After (`347-after-perf2`) | `cold=false imported_files=16828 user_shader_cache_files=269` | 39% / 266 / 4339 MB → 27% / 265 / 4336 MB | 55.9 | 55.2 |
+**348 audit (16 December 2026).** The original 347 pair was not load-matched and
+could not support "no measurable frame cost". A matched re-run put that untrimmed
+347 tree 2–3 fps (3–5%) lower at both stands, with +5,240 primitives and
+unchanged draw calls (see `docs/qa/348-audit.md`).
 
-- The **45 fps floor is met** at both stands in both runs. A second after run
-  measured 55.2 / 56.1 fps; a second before run measured 49.7 / 52.1 fps.
-- **348 audit correction (16 December 2026):** this pair does **not** support
-  "no measurable frame cost". The two runs were not load-matched (host load was
-  sampled outside the logs and differed: 17%/17% before against 39%/27% after),
-  and a matched interleaved re-run of this probe on the clean tree against
-  `ca2a155` puts the after tree about **2–3 fps lower** at both stands (before
-  57.8 / 57.7 and 55.2 / 55.2 fps at host 14–25%; after 54.2 / 53.0 and
-  55.1 / 54.0 fps at host 18–32%; about 3–5%). Every run stays above the 45 fps
-  floor with `over22=0`; draw calls stay 308 / 155 and primitives rise by 5,240.
-  See `docs/qa/348-audit.md`.
-- Draw calls are unchanged: near bank **308 → 308**, mid-span **155 → 155**.
-  Primitives rise by about **5.2k** at each stand (near 754,459 → 759,699; mid
-  604,107 → 609,275), from the open balustrade, thresholds, soffit and gate
-  pieces. The GLB is 12,568 triangles against 9,056 before (+3,512).
+**349 trim and matched re-measure (16 December 2026).** Piece 349 trimmed the
+authored GLB's box bevels from two segments to one (12,568 → 7,704 triangles,
+774,376 → 453,340 bytes; same seven surfaces). In-frame primitives are now
+**below** the pre-347 tree at both stands: near bank **753,731** against 754,459
+(−728) and mid-span **603,307** against 604,107 (−800), replacing the old
++5,240; draw calls stay **308 / 155**. Four interleaved matched runs of
+`ca2a155` (before) and this tree (after) were made in the order before-a,
+after-a, after-b, before-b, after-c, before-c, before-d, after-d, with the same
+probe, engine and preset. All runs were warm: before `cold=false
+imported_files=2098 user_shader_cache_files=269`; after `cold=false
+imported_files=16910 user_shader_cache_files=269` (the before tree is an
+extracted copy, so its file count is smaller; the shader cache count is equal).
+Each row's host load is the before → after reading written in that log at the
+stand.
+
+| Run | Tree | Host near before → after | Host mid before → after | near fps | mid fps | prims near / mid |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| before-a | `ca2a155` | 29% → 18% | 18% → 19% | 59.4 | 61.0 | 754,459 / 604,107 |
+| after-a | 349 | 12% → 13% | 23% → 21% | 56.0 | 56.9 | 753,731 / 603,307 |
+| after-b | 349 | 16% → 22% | 15% → 19% | 53.5 | 58.1 | 753,731 / 603,307 |
+| before-b | `ca2a155` | 20% → 16% | 13% → 17% | 54.2 | 56.1 | 754,459 / 604,107 |
+| after-c | 349 | 14% → 21% | 31% → 21% | 60.5 | 61.0 | 753,731 / 603,307 |
+| before-c | `ca2a155` | 21% → 15% | 21% → 17% | 55.8 | 59.4 | 754,459 / 604,107 |
+| before-d | `ca2a155` | 29% → 14% | 11% → 23% | 53.4 | 59.6 | 754,459 / 604,107 |
+| after-d | 349 | 29% → 19% | 12% → 20% | 56.2 | 58.2 | 753,731 / 603,307 |
+
+- Means: **before 55.7 near / 59.0 mid fps; after 56.6 near / 58.6 mid fps.**
+  The after means are +0.9 fps near and −0.5 fps mid against before, inside the
+  53.4–61.0 fps run-to-run spread on a host whose logged CPU load moved between
+  11% and 31%. The old untrimmed tree's matched after mean was 54.7 / 53.5 fps;
+  the trimmed tree is above that, but host conditions differed, so this is not a
+  controlled before/after-349 comparison. The trim recovered the primitive cost
+  and no 3–5% frame cost is visible in these means; I cannot prove a zero cost
+  from eight runs (see §6).
+- The **45 fps floor is met** in every run at both stands (lowest mean 53.4 fps,
+  max mean frame time 18.72 ms). `over22` was 2 in every stand except after-b
+  near (8) and before-d near (7).
+- Draw calls are unchanged: near bank **308**, mid-span **155**. Primitives are
+  728 below the pre-347 tree near bank and 800 below mid-span. The GLB is 7,704
+  triangles against 9,056 before and 12,568 in the untrimmed 347 tree.
 - No new per-frame allocation and no new light. `PondBridgeRead` is 77 meshes
   into 7 draws; the GLB is 7 surfaces.
 
@@ -210,17 +243,19 @@ file (only fps, cache lines, draws and prims were written to the log).
   pond (deck about 0.36 m above the water); the open rails and the water below
   read, but the drop is modest. I did not raise the deck or change the walk
   surface.
-- That the far gate crest reads from the far-gate stand: that camera sits under
-  the banner and the crest is above the frame. The mid-span still is the payoff
-  view.
+- That the far gate crest reads from the far-gate stand in this 347 pass: that
+  camera sat under the banner and the crest was above the frame. **349 closed
+  this**: the stand moved 6.5 m beyond the gate aiming at the crest, and the
+  re-shot still shows the crest mast, flags, halo and orb (see
+  `docs/qa/349-bridge-cleanup.md`).
 - That the story vines no longer crowd the gate. They are existing gameplay
   objects and were not moved; the taller crest and orb clear them, but the lower
   gate is still partly behind leaves.
 - That the near-bank pickup orb and vine do not compete with the mouth. They are
   gameplay objects and were not moved.
-- A frame cost below this host's run-to-run noise. The matched pair and the
-  repeat both show the after run faster, but host load differed and only two
-  stands were sampled.
+- A zero frame cost. The 349 matched eight-run pairs have equal means inside
+  run-to-run noise (after +0.9 fps near, −0.5 fps mid), not proof of zero cost,
+  and only two stands were sampled.
 - That no floating or intersecting piece can be seen from an angle outside the
   five stills. The checks cover the fixed stands, the collider and the walk.
 - No export or sealed build was made; the version stays `godot-alpha.11.67`.

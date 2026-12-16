@@ -364,14 +364,18 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
 ## Project-generated bridge crossing pass (piece 347)
 
 - `godot/assets/models/meadow-pond-bridge.glb` — original project work, Blender
-  4.5.3, 7 joined material surfaces, 12,568 triangles, 774,376 bytes, SHA-256
-  `bf61d35ececba0821fb7a169d9e8719640d739831bb641dea4f4b00609aa850e`.
+  4.5.3, 7 joined material surfaces, 7,704 triangles, 453,340 bytes, SHA-256
+  `d98c522b1b14438c4cf36939647f71c1569db4057a15a2527bf0c0848588abca`.
   Rebuilt from `tools/blender/build_pond_bridge.py`, SHA-256
-  `2ef2cf84ebd8dfcc77f731d0228eb93783d15e6c1d0d8165baf55b44512460c3`.
+  `258f4e4bb3cc71b938e481e8a1952352f7bf41bb527a121f2e55254b67bad4f8`.
+- Piece 349 trimmed the box bevel modifier from two segments to one in that
+  builder (12,568 → 7,704 triangles, 774,376 → 453,340 bytes; same seven
+  surfaces and the same read), and the hash above is the rebuilt GLB.
 - Covered parts: the open stone balustrade (low curb, seven balusters a side, top
   rail and tall end posts), stone thresholds at both deck ends, the dark soffit
-  under the deck, the dark arch ring with a light keystone and medallions on both
-  faces, and lantern posts on all four corners with stone brackets.
+  under the deck, the existing medium-stone arch ring with a light keystone and
+  medallions on both faces, and lantern posts on all four corners with stone
+  brackets.
 - Runtime dressing in `godot/world/meadow_world.gd` (`_bridge_read`): the near-bank
   threshold posts, warm lanterns, sagging rope and seven cloth flags, the stone
   threshold slab, and the taller far gate posts, beam, banner, crest mast, flags,
