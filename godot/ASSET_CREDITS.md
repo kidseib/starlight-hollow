@@ -563,36 +563,49 @@ adds a collider, light, script or story line.
   bell cairn find at (-14, -14), friends, portal and walk lines are existing
   credited work and are not replaced.
 
-## Project-generated Falls read pass (piece 366)
+## Project-generated Falls read pass (piece 366, fixed piece 368)
 
 - `godot/assets/models/falls-twin-cascade.glb` — original project work, Blender
   4.5.3, 1 surface, 1 vertex-colour layer, 1,952 triangles, 167,212 bytes,
   SHA-256
-  `9ffa04eb93b1d72b9eed1d3c4f06b0a1631e747b1533595d56a4e3b90b9453fa`.
-  Measured bounds x -11.347..11.297, y -0.350..11.625, z -3.647..3.150
-  (22.644 m wide × 11.975 m tall × 6.797 m deep at scale 1.0). At the runtime
-  scale 0.92 it measures 20.83 × 11.02 × 6.25 m, top 10.695 m above the ground.
+  `466c98307cae97bbde58e387544179596f6d2a3032b71fe242737bea61fdc4d0`
+  (piece 368 fix; the original 366 file was
+  `9ffa04eb93b1d72b9eed1d3c4f06b0a1631e747b1533595d56a4e3b90b9453fa`).
+  Measured bounds x -11.347..11.297, y -0.350..11.625, z -3.647..3.047
+  (22.644 m wide × 11.975 m tall × 6.693 m deep at scale 1.0). At the runtime
+  scale 0.92 it measures 20.83 × 11.02 × 6.16 m (world AABB x -10.439..10.394,
+  y -0.113..10.904, z 8.245..14.403), top 10.695 m above the origin/ground.
   A tall twin waterfall gateway: two faceted slate-teal cliffs with pale
   mill-stone ledges and moss caps, a high stone bridge linking them with a
   brass trough and pale water crest on top, two white-teal water ribbons
   falling into foam pools with spray lumps and droplets, and pairs of gold and
   cream tally diamonds on the front faces. Front faces +z, origin at ground
-  centre, centre open under the bridge for the trail and wheel.
+  centre, centre open under the bridge for the trail and wheel. Piece 368
+  pulled the world +x (east) cliff depth north and pulled its pool, foam and
+  spray in clear of the bowed east trail and the wheel plinth, and narrowed
+  the world -x (west) pool clear of the bowed west trail; the right pool still
+  reads as a pool on the east side.
 - `godot/assets/models/falls-spray-plume.glb` — original project work, Blender
   4.5.3, 1 surface, 1 vertex-colour layer, 454 triangles, 42,788 bytes,
   SHA-256
-  `40a9b6e265b5be7c783c0fe9a1c66095a67df40ebd0cfbf3d1e7acee8db5c334`.
-  Measured bounds x -0.867..0.827, y -0.020..1.545, z -0.829..0.840
-  (1.694 m wide × 1.565 m tall × 1.669 m deep). One Falls-only splash family:
-  a faceted white and cyan spray plume rising from a wet slate ring and teal
-  puddle. Origin at ground centre.
+  `aadac285be189d7ee9b9f1d3f7154fa60622bb5ca7f766e50804eb42e5780efd`
+  (piece 368 rebuild; the original 366 file was
+  `40a9b6e265b5be7c783c0fe9a1c66095a67df40ebd0cfbf3d1e7acee8db5c334`;
+  the plume geometry did not change in 368, only the index order differed on
+  rebuild). Measured bounds x -0.867..0.827, y -0.020..1.545, z -0.829..0.840
+  (1.694 m wide × 1.565 m tall × 1.669 m deep), exact max horizontal radius
+  0.887 m. One Falls-only splash family: a faceted white and cyan spray plume
+  rising from a wet slate ring and teal puddle. Origin at ground centre.
 - Built from `tools/blender/build_falls_cascade.py` (Blender 4.5.3, primitives
-  only), 15,956 bytes, SHA-256
-  `17a4981a01cefea6ba18b7629ede6b8e9c63fa2da0ff4eb7016e499e518fb139`.
+  only), 19,739 bytes, SHA-256
+  `5e5fd32940ecbde7dc5b010d0564480793c89c477e5002acf1430677dc04df15`
+  (piece 368 builder: real geometry docstring, depth-fit cliff and
+  parameterised pool/foam/spray; the original 366 builder was 15,956 bytes,
+  `17a4981a01cefea6ba18b7629ede6b8e9c63fa2da0ff4eb7016e499e518fb139`).
   A rebuild with the committed builder gives the same vertices (position,
   colour, normal, UV) in the same order and the same triangle set, but the
   exported index order varies from run to run; neither GLB rebuilds byte for
-  byte (367 audit; sizes and tracked SHA-256 values unchanged).
+  byte (367 audit; confirmed again by the 368 rebuilds).
 - Runtime dressing in `godot/world/adventure/island_runtime.gd`
   (`_add_falls_read_366`, called from the Falls block of `_ready()` after
   `_add_perch_dress`): the cascade sits at `(0, ground_at(0, 11.6), 11.6)` =
@@ -601,15 +614,22 @@ adds a collider, light, script or story line.
   one MultiMesh of 16 faceted spray plumes (454 triangles each, 7,264 authored
   triangles across the instances) on the flanks, placed from its own RNG seed
   `0x3661`, 16 fixed spots clear of the pads and their 1.6 m beds, the shelf,
-  the wind ring and perch, the ridge, apron, worn way, the cascade's own
-  footprint, stations, friends, finds, secrets, lantern, puff log, portal and
-  spawn; nearest to any beat or pad 3.05 m (`pad-shelf-north`); nearest to
-  the actual bowed trail centre 2.385 m at (-12.8, 19.4) (the 366 check's
-  straight-segment figure was 3.03 m), leaving 0.168 m to the ribbon's outer
-  feather edge; no collider, light, script, shadow or ZapTarget. Audited in
-  piece 367 (`docs/qa/367-audit.md`), which also reports the cascade's right
-  pool overlapping the east trail and touching the wheel plinth envelope;
-  reported, not fixed.
+  the wind ring and perch, the ridge, apron, the real bowed worn trail
+  centrelines, the cascade's own footprint, stations, friends, finds, secrets,
+  lantern, puff log, portal and spawn. Piece 368 moved the west spot from
+  `(-12.8, 19.4)` to `(-12.0, 21.6)`: nearest plume centre to any bowed trail
+  centre is 3.561 m at `(18.8, 12.8)` on the east route, nearest plume
+  footprint edge is 2.674 m from a bowed centreline (needs 1.25 m), and
+  nearest to either shelf pad is 3.046 m (`pad-shelf-north`, needs 3.0 m);
+  no collider, light, script, shadow or ZapTarget. Piece 368 also pulled the
+  cascade's east pool, foam and spray in: every water/foam/spray vertex is at
+  least 1.455 m from the bowed east trail centreline and 1.510 m from the
+  bowed west one, 0 cascade vertices lie inside the `WheelPlinth` collision
+  box, the nearest water/foam vertex to the wheel frame is 0.217 m (needs
+  0.15 m), and the Last Drop secret at (3, 13.2) has nearest low geometry
+  1.551 m (ground 1.605 m; was 0.153/0.325 m). Audited in piece 367
+  (`docs/qa/367-audit.md`) and fixed in piece 368
+  (`docs/qa/368-falls-fix.md`).
 - The shared pale cream cube kerb is removed from Falls (`FallsDressKerb`,
   23 box instances, 276 authored triangles); the RNG draw loops that placed it
   are kept, so every later Falls dress piece keeps its exact place and tint.

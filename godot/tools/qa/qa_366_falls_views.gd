@@ -57,7 +57,7 @@ func _scenario() -> void:
 			draws += 1
 			pieces += batch.multimesh.instance_count
 	print("AUD366_DRESS draws=%d pieces=%d" % [draws, pieces])
-	for nm in ["FallsTallyCascade", "FallsSprayPlumes"]:
+	for nm in ["FallsTwinCascade", "FallsSprayPlumes"]:
 		var node: Node = island.find_child(nm, true, false)
 		if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null:
 			print("AUD366_READ name=%s instances=%d" % [nm, (node as MultiMeshInstance3D).multimesh.instance_count])

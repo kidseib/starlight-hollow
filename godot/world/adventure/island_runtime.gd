@@ -2083,11 +2083,13 @@ func _add_falls_read_366() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 0x3661
 	# (x, z, scale). Every spot is clear of the pads and their 1.6 m beds, the
-	# shelf, the wind ring and perch, the ridge, apron, worn way, the twin
-	# cascade's own footprint, stations, friends, finds, secrets, lantern,
-	# puff log, portal and spawn.
+	# shelf, the wind ring and perch, the ridge, apron, the real bowed worn
+	# trail centrelines (nearest 3.56 m at (18.8, 12.8)), the twin cascade's
+	# own footprint, stations, friends, finds, secrets, lantern, puff log,
+	# portal and spawn. The west spot moved from (-12.8, 19.4) to (-12.0, 21.6)
+	# in 368 so its plume footprint stays clear of the bowed west trail.
 	for spot: Array in [
-		[-12.8, 19.4, 1.00], [12.4, 10.2, 0.95], [-11.8, 8.6, 0.95], [11.6, 6.4, 0.90],
+		[-12.0, 21.6, 1.00], [12.4, 10.2, 0.95], [-11.8, 8.6, 0.95], [11.6, 6.4, 0.90],
 		[-15.6, 21.6, 0.95], [18.8, 12.8, 1.00], [5.8, 17.4, 0.90], [-6.8, 22.4, 0.95],
 		[10.4, 31.6, 0.90], [-8.2, 31.2, 0.95], [-16.2, 29.4, 0.95], [14.8, 33.0, 0.90],
 		[-13.2, 2.6, 1.00], [5.2, -17.8, 0.90], [-13.8, -15.6, 0.95], [27.6, 8.2, 0.95],
