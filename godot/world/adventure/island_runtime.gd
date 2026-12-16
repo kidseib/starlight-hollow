@@ -3065,7 +3065,8 @@ func _mesh_nodes(root: Node) -> Array[MeshInstance3D]:
 ## weed and shells on the plateau rim, and low harbour shapes around the
 ## lighthouse (a rowboat pulled up, net poles, a jetty on the north shore).
 ## Nothing here adds a collider, a ZapTarget, a light or a story line; the
-## lighthouse stays at (0, 14) and stays the tallest thing. The terrain height
+## lighthouse stays at (0, 14) and is taller than every new prop (pre-existing
+## sky, portal-title and beacon-beam meshes reach higher). The terrain height
 ## comes from the surveyed 4 m grid, not a ray, because the terrain collider is
 ## created in this same frame and a ray would not see it yet.
 const COVE_SEA_LEVEL := -1.5

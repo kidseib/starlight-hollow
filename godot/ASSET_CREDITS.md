@@ -460,7 +460,9 @@ adds a collider, light, script or story line.
 - Runtime dressing in `godot/world/adventure/island_runtime.gd`
   (`_add_cove_read_356`): `CoveSea` at y = -1.5 with
   `godot/world/cove_sea.gdshader` (SHA-256
-  `669463e10bb67c8fb9435eeabdcf9aa2a089a1db185e5826da3ab956935a9d68`), 22
+  `3ebda8b6488b8a52bcb971a7e3c053adaad117fade46c1d5adc8f9eeb1ccec8c`; the
+  356 hash was `669463e1…`, changed in 358 to an unshaded one-ripple shader that
+  keeps the same vertex-colour bands and look), 22
   rock shelves and 29 sea rocks in two MultiMeshes, 11 driftwood logs, 11 weed
   clumps and 11 shells in three MultiMeshes along the plateau rim, the rowboat
   at `(7.5, ground, 21)`, four net poles east of the lighthouse, and the jetty
