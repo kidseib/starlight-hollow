@@ -247,4 +247,26 @@ reading above**; CI was not run.
 
 ## 6. Clean-tree suite
 
-PENDING
+Run on the committed clean tree `005d591` with the brief's exact command
+(`powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1
+-Out build/qa/362-words-room`); log and summary copied under
+`godot/build/qa/362-words/suite-summary.txt`. This piece added **no suite entry**
+(its four probes are non-suite and all call `_complete()`), so the totals are
+unchanged:
+
+```
+suite run 2026-12-16 18:03:15 UTC
+commit=005d591f5154c41e863839227ff9d1c0bf2a9472
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Recounted from the 76 logs: 3,461 `^PASS` lines, 0 `^FAIL` lines,
+`SUITE_EXIT=0`. Sub-gates in this run: `third_person` 53/0, `reachability`
+128/0 (`REACH327_SUMMARY taken=126/126 failures=0`), `bridge_cross` 8/0,
+`ground_sites` 50/0.
+
