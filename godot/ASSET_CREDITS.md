@@ -562,3 +562,58 @@ adds a collider, light, script or story line.
   wonder line, ground, dress families, stations, puzzle frames, pickups, tin
   bell cairn find at (-14, -14), friends, portal and walk lines are existing
   credited work and are not replaced.
+
+## Project-generated Falls read pass (piece 366)
+
+- `godot/assets/models/falls-twin-cascade.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 1,952 triangles, 167,212 bytes,
+  SHA-256
+  `9ffa04eb93b1d72b9eed1d3c4f06b0a1631e747b1533595d56a4e3b90b9453fa`.
+  Measured bounds x -11.347..11.297, y -0.350..11.625, z -3.647..3.150
+  (22.644 m wide × 11.975 m tall × 6.797 m deep at scale 1.0). At the runtime
+  scale 0.92 it measures 20.83 × 11.02 × 6.25 m, top 10.695 m above the ground.
+  A tall twin waterfall gateway: two faceted slate-teal cliffs with pale
+  mill-stone ledges and moss caps, a high stone bridge linking them with a
+  brass trough and pale water crest on top, two white-teal water ribbons
+  falling into foam pools with spray lumps and droplets, and pairs of gold and
+  cream tally diamonds on the front faces. Front faces +z, origin at ground
+  centre, centre open under the bridge for the trail and wheel.
+- `godot/assets/models/falls-spray-plume.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 454 triangles, 42,788 bytes,
+  SHA-256
+  `40a9b6e265b5be7c783c0fe9a1c66095a67df40ebd0cfbf3d1e7acee8db5c334`.
+  Measured bounds x -0.867..0.827, y -0.020..1.545, z -0.829..0.840
+  (1.694 m wide × 1.565 m tall × 1.669 m deep). One Falls-only splash family:
+  a faceted white and cyan spray plume rising from a wet slate ring and teal
+  puddle. Origin at ground centre.
+- Built from `tools/blender/build_falls_cascade.py` (Blender 4.5.3, primitives
+  only), 15,956 bytes, SHA-256
+  `17a4981a01cefea6ba18b7629ede6b8e9c63fa2da0ff4eb7016e499e518fb139`.
+  A rebuild with the committed builder reproduced both GLBs byte for byte.
+- Runtime dressing in `godot/world/adventure/island_runtime.gd`
+  (`_add_falls_read_366`, called from the Falls block of `_ready()` after
+  `_add_perch_dress`): the cascade sits at `(0, ground_at(0, 11.6), 11.6)` =
+  `(0, 0.2091, 11.6)`, scaled 0.92, rotation 0, one shared vertex-colour
+  material, `cast_shadow` off. The Falls-only family is `FallsSprayPlumes`:
+  one MultiMesh of 16 faceted spray plumes (454 triangles each, 7,264 authored
+  triangles across the instances) on the flanks, placed from its own RNG seed
+  `0x3661`, 16 fixed spots clear of the pads and their 1.6 m beds, the shelf,
+  the wind ring and perch, the ridge, apron, worn way, the cascade's own
+  footprint, stations, friends, finds, secrets, lantern, puff log, portal and
+  spawn; nearest to any beat or pad 3.05 m (`pad-shelf-north`), nearest to a
+  worn trail centre 3.03 m; no collider, light, script, shadow or ZapTarget.
+- The shared pale cream cube kerb is removed from Falls (`FallsDressKerb`,
+  23 box instances, 276 authored triangles); the RNG draw loops that placed it
+  are kept, so every later Falls dress piece keeps its exact place and tint.
+  `FallsDress` now keeps 8 MultiMesh families (514 pieces) plus the apron body
+  and mill pool.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The Falls zone's existing `FallsWheel` counting-wheel landmark at
+  (0, 14), its rotor and six named collision bodies, ray target and wonder
+  line, stone lip, mill-stone posts, worn flag apron and its body, grass ridge,
+  WindPerch tower, pads, sluice, rim wall, stations, puzzles, friends, pickups,
+  wind-shell find at (24, 36.2), ground and walk lines are existing credited
+  work and are not replaced.
