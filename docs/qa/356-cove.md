@@ -62,8 +62,9 @@ height grid `COVE_GRID` (29×29), because `_ground_at` raycasts fail in
 `CoveStrandWeed` (11), `CoveStrandShells` (11) — plus `CoveRowboat`,
 `CoveNetPoles` (4) and `CoveJetty` (1). The existing sky-static golden shore
 ring at r 150–205 stays as the distant coast. The lighthouse stays at
-`(0, 14)`, foot on the ground at y 0.56, top 7.74 m; the tallest new thing
-(jetty lamp/posts) tops out at 3.37 m. No new story line: the Cove still has 3
+`(0, 14)`, foot on the ground at y 0.56, top 7.737586 m (7.74 m); the tallest
+new thing (CoveNetPoles) tops out at 3.3725 m (3.37 m). No new story line: the
+Cove still has 3
 story lines and its intro/outro lines are unchanged.
 
 ## 2. Before and after stills
@@ -89,15 +90,17 @@ All ten stills were opened and read (downscaled copies):
   haze with no water at any stand. Arrival and harbour show the lighthouse
   centred in a wide pale field; shore and both strand stands show empty pale
   ground and horizon.
-- **After, arrival (corrected in 358 after the 357 audit).** Almost the same
-  pale frame as before (0.92% of pixels changed). The rowboat and net poles
-  are small details low on the east side; the lighthouse is centred. No sea
-  band, foam line or coast is visible behind the lighthouse from this stand:
-  the plateau rim hides the sea at eye height.
-- **After, harbour (corrected in 358 after the 357 audit).** The rowboat pulled
-  up on the east green and the row of net poles with hanging nets and coral
-  floats sit beside the lighthouse and read as a harbour silhouette. The sea
-  itself is hidden behind the rise at this stand.
+- **After, arrival (corrected in 358 after the 357 audit, wording corrected in
+  359).** Almost the same pale frame as before (0.92% of pixels changed). The
+  rowboat and net poles are small details low on the east side; the lighthouse
+  is centred. No sea band, foam line or coast is visible behind the lighthouse
+  from this stand: the plateau rim hides the sea band at eye height; only a
+  thin sea sliver (433 px, 0.05% of the frame) remains low on the east side.
+- **After, harbour (corrected in 358 after the 357 audit, wording corrected in
+  359).** The rowboat pulled up on the east green and the row of net poles with
+  hanging nets and coral floats sit beside the lighthouse and read as a
+  harbour silhouette. The sea band is hidden behind the rise at this stand;
+  only a thin distant horizon strip (4,304 px, 0.47%) is in frame.
 - **After, shore.** Turquoise shallow water with foam at the foot of the
   plateau, the jetty on the north shore in front of the sea, golden distant
   hills on the horizon.
@@ -111,11 +114,13 @@ edge and bright turquoise shallows is the strongest carrier there — the ground
 ends in water at those three stands — and the harbour group (jetty on the north
 shore, rowboat and net poles east of the lighthouse) plus the rim strand line
 (rock shelves, sea rocks, driftwood, kelp, shells) give the Cove a coast-only
-prop family. At the arrival and harbour stands the sea is not in frame; those
-stands show the rowboat and net poles only. The lighthouse stays the landmark
-and is taller than every new prop (top 7.74 m against 3.37 m), though
-pre-existing sky, portal-title and beacon-beam meshes reach higher. This is one
-adult's read of 1280×720 frames, not a child playtest or a numeric readability
+prop family. At the arrival and harbour stands the sea does not read as a band
+or coast: only a thin sliver at arrival (433 px, 0.05%) and a thin distant
+horizon strip at harbour (4,304 px, 0.47%) are in frame; those stands show the
+rowboat and net poles only as new coast props. The lighthouse stays the
+landmark and is taller than every new prop (top 7.737586 m against 3.3725 m),
+though pre-existing sky, portal-title and beacon-beam meshes reach higher. This
+is one adult's read of 1280×720 frames, not a child playtest or a numeric readability
 score.
 
 ## 3. Nothing else moved: position diff

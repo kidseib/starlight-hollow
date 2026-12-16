@@ -170,7 +170,7 @@ turquoise-to-teal sea band fills the horizon behind the lighthouse, with a pale
 foam line at the plateau edge" and that "the ground now ends in water, not
 sky". The 357 audit showed the arrival still changed only 8,497 pixels (0.92%)
 against before, with no sea band, foam line or coast behind the lighthouse, and
-the harbour still changed 2.2% with the sea hidden behind the rise.
+the harbour still changed 2.2% with the sea band hidden behind the rise.
 
 **Choice.** I corrected the record and did **not** raise the water, widen the
 ring or reshape the rise. Why: the sea sits at y = −1.5 beyond the plateau rim
@@ -187,10 +187,13 @@ five stills).
 
 **What changed.**
 - `docs/qa/356-cove.md` section 2: the arrival and harbour after-still
-  descriptions now say the sea is not in frame at those stands; the "Does the
-  Cove now read as its own place" paragraph now says the sea reads from shore
-  and both strand stands, and the arrival/harbour stands show the rowboat and
-  net poles only. Section 1 and section 5 get matching notes.
+  descriptions now say the sea band/coast is not visible behind the lighthouse
+  (359 correction: arrival keeps a thin sea sliver of 433 px, 0.05%, low on the
+  east side; harbour keeps a thin distant horizon strip of 4,304 px, 0.47%);
+  the "Does the Cove now read as its own place" paragraph says the sea reads
+  from shore and both strand stands, and the arrival/harbour stands show the
+  rowboat and net poles only as new coast props. Section 1 and section 5 get
+  matching notes.
 - No runtime, terrain, water or prop change. The lighthouse, trails, pickups,
   find and lantern are untouched.
 
@@ -216,17 +219,23 @@ runner carried on, printed `3 check(s), 0 failure(s)` and exited 0.
   at `(14, 6)` untaken, and the dark lantern at `(0, 36)` dark. The probe sets
   a completion flag on its last line.
 - `godot/tools/qa/qa_base.gd`: new `_scenario_completed()` hook. `_run()` calls
-  it after `await _scenario()`; a probe that overrides it and never sets its
+  it after `await _scenario()`. **359 correction: the hook is opt-in** — its
+  default returns `true`, and only a probe that overrides it and never sets its
   flag (because a script error aborted the coroutine) is recorded as
   `FAIL: the probe reached its own end (no script error aborted it)`, increases
-  failures and exits 1. Existing scenarios are unchanged (hook returns true).
+  failures and exits 1. Existing scenarios are unchanged because the default
+  returns true; `qa_356_cove_positions.gd` is currently the only probe that
+  overrides it. A generic crashed probe that does not override it still prints
+  `0 failure(s)` and exits 0 (the 359 audit's unguarded fixture: 2 checks, 0
+  failures, exit 0, runner `ok`).
 - **Guard proof.** Private probe `godot/build/qa/358-probe/crash_probe.gd`
-  (ignored) passed one check and then hit a runtime script error. Result:
+  (ignored) opted in (`_completed` + override) and then hit a runtime script
+  error. Result:
   `SCRIPT ERROR: Cannot call method 'get_path' on a null value.`, `ERROR: FAIL:
   the probe reached its own end (no script error aborted it)`,
   `QA crash_probe: 3 check(s), 1 failure(s)`, **exit 1** (log
-  `C:/Users/error/AppData/Local/Temp/358/crash/run.log`). A crashed probe no
-  longer reads as clean.
+  `C:/Users/error/AppData/Local/Temp/358/crash/run.log`). An opted-in crashed
+  probe no longer reads as clean; a generic crashed probe still can.
 - **Real result.** Fixed probe run directly with the runner flags
   (`STARLIGHT_QA_GRABBER=0 <Godot> --path <tree>/godot --audio-driver Dummy
   --resolution 1280x720 --qa-no-focus-pause --script
@@ -338,8 +347,10 @@ pixels):
 The 358 arrival still again changes only under 1% against 356 before and
 0.13% against 356 after: I viewed it downscaled and it shows sky, hills,
 the lighthouse and the lower harbour pieces only — **no sea band, foam line or
-coast behind the lighthouse**. Harbour shows the rowboat, net poles and thin
-distant sea slivers unchanged (0.52% against 356 after). Shore and both strand
+coast behind the lighthouse**; our 359 frozen probe measures a thin sea sliver
+low on the east side (433 px, 0.05%). Harbour shows the rowboat, net poles and
+thin distant sea slivers unchanged (0.52% against 356 after; our 359 probe
+measures 4,304 px, 0.47%). Shore and both strand
 stills show the sea bands, foam line and the single soft ripple; the change
 against 356 after is the new shader's tone and ripple (10.35% / 7.41% / 8.79%).
 (`Temp/358/pixdiff.ps1`; downscaled stills in `Temp/358/view/`.)
@@ -382,11 +393,15 @@ against 356 after is the new shader's tone and ripple (10.35% / 7.41% / 8.79%).
 ## 9. Could not prove
 
 - No child or human playtest and no numeric readability score. The look is one
-  adult's read of 1280×720 stills; the 358 sea is a few percent darker in
-  red/green than the 356 one and its ripple is one wave direction instead of
-  crossed waves.
-- No sea visible at the arrival or harbour stand: this pass corrected the
-  record instead of changing the terrain or water height. A different choice
+  adult's read of 1280×720 stills; the 358 sea is darker than the 356 one on
+  sea pixels — the 359 audit measured red 13–24% lower and green 7–9% lower,
+  with 73–87% of sea pixels changed >24 (mean abs 18–21) — and its ripple is
+  one wave direction instead of crossed waves; it still reads pale foam, bright
+  turquoise and deep blue and still receives fog and exposure.
+- No sea band or coast visible at the arrival or harbour stand: thin sea
+  slivers remain (the 359 audit measured 433 px / 0.05% at arrival, 4,304 px /
+  0.47% at harbour). This pass corrected the record instead of changing the
+  terrain or water height. A different choice
   (raising water or opening the rise) was not built and was not tested; it
   would risk existing prop, station and walk-line heights.
 - Perf: one host, one preset (Low), warm cache only, two stands, 180 frames per
@@ -405,7 +420,8 @@ against 356 after is the new shader's tone and ripple (10.35% / 7.41% / 8.79%).
   measurement separates one sine from zero sines on geometry alone.
 - Shadow check covers the runtime `cast_shadow` property on all 9 new geometry
   nodes; it does not render a shadow map (the Low preset has no directional
-  shadow maps).
+  shadow maps, and the check does not test Medium/High where `VideoQuality`
+  enables directional shadows).
 - Position diff prints friend X/Z and definition Y; the existing idle bob on
   friend Y is not compared. No pixel-level occlusion or line-of-sight check.
 - No export, packed build or seal was made or tested, by brief. No audio added
