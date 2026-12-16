@@ -305,8 +305,25 @@ all 12 means stayed comfortably above the 45 floor.
 
 ## 6. Clean-tree suite
 
-To be run on the committed clean tree with the brief's exact command
+Run on the committed clean tree `d1c3fbe` with the brief's exact command
 (`powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1
--Out build/qa/364-peaks-suite`); result recorded in the final commit. This
-piece added **no suite entry** (its four probes are non-suite and all call
-`_complete()`).
+-Out build/qa/364-peaks-suite`); log and summary copied under
+`godot/build/qa/364-peaks/suite-summary.txt`. This piece added **no suite entry**
+(its four probes are non-suite and all call `_complete()`), so the totals are
+unchanged from the baseline:
+
+```
+suite run 2026-12-16 20:07:34 UTC
+commit=d1c3fbefe38ee91c06b4f46cdc76cd17801dccc2
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Recounted from the 76 logs: 3,461 `^PASS` lines, 0 `^FAIL` lines,
+`SUITE_EXIT=0`. Sub-gates in this run: `version_stamp` 9 PASS / 0 FAIL,
+`third_person` 53/0, `reachability` 128/0 (`REACH327_SUMMARY taken=126/126
+failures=0`), `bridge_cross` 8/0, `ground_sites` 50/0.
