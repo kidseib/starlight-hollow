@@ -3123,7 +3123,12 @@ func _add_portal(spec: Dictionary) -> void:
 	# short of the 24 px floor. Raised to 60 (~15% larger glyphs), title raised
 	# to 8.15 m and plate grown to 9.2 x 5.45 m at 7.53 m so its bottom edge
 	# still sits just above the arch and the top margin stays ~10 px.
-	title.font_size = 60
+	# 346: grown once more by ~16% (font 66, pixel 0.0274) with the plate growth
+	# and offset scaled from the same bottom anchor, so every measured margin
+	# stays at least as large as 323's. The sign gains a wood and cream border
+	# behind the same dark field, so it reads as a painted sign rather than a
+	# floating label, without becoming a billboard.
+	title.font_size = 66
 	# 318: the name has to be read by a seven-year-old from the stand 288 shot it
 	# from, 30.8 m away. 316 fixed the ink and left the glyphs 12-14 px tall, so
 	# the world size doubles here: `pixel_size` 0.013 -> 0.026 makes the glyphs
@@ -3139,10 +3144,10 @@ func _add_portal(spec: Dictionary) -> void:
 	# the letters. Measurements and the three stands are in
 	# `docs/qa/320-arch-name.md`.
 	title.text = spec.title.replace(" ", "\n")
-	title.pixel_size = 0.026
+	title.pixel_size = 0.0274
 	title.outline_size = 15
-	title.outline_modulate = Color("#140f0c")
-	title.modulate = Color("#fff3d9") if not locked else Color("#cbc3b2")
+	title.outline_modulate = Color("#0d0907")
+	title.modulate = Color("#fff8e6") if not locked else Color("#d6cfbf")
 	title.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	# Draw order, low to high: wind column air (0), plate (2), dark rim (3),
 	# cream fill (4). The fill must sit above the rim, or the rim's expanded
@@ -3154,7 +3159,7 @@ func _add_portal(spec: Dictionary) -> void:
 	title.outline_render_priority = 3
 	title.no_depth_test = true
 	arch.add_child(title)
-	title.position = Vector3(0, 8.15, 0.6)
+	title.position = Vector3(0, 8.68, 0.62)
 	arch.set_meta("title_label", title)
 	# The plate: a plain dark field behind the two lines, billboarded with the
 	# label, 9.2 x 5.45 m (the 323 glyph block measures about 8.2 x 4.1 m from
@@ -3164,10 +3169,36 @@ func _add_portal(spec: Dictionary) -> void:
 	# draws in front of the plate and the plate covers the arch's top ring and
 	# keystone instead of being cut by them. `render_priority` 2 draws it after
 	# the wind column's air cylinder, so no pale veil crosses it.
+	# 346: wood frame and cream inner rule, drawn behind the dark field (lower
+	# render_priority) and billboarded with it. The dark plate stays the top
+	# opaque layer and keeps its own 98% clean-field bar.
+	var frame_layers: Array = [
+		[Vector2(11.28, 6.94), Color("#6e4f33"), 1.2],
+		[Vector2(10.98, 6.64), Color("#efdfbd"), 1.5],
+	]
+	for layer in frame_layers:
+		var frame := MeshInstance3D.new()
+		frame.name = "TitleFrame"
+		var frame_quad := QuadMesh.new()
+		frame_quad.size = layer[0] as Vector2
+		frame.mesh = frame_quad
+		var frame_mat := StandardMaterial3D.new()
+		frame_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		frame_mat.albedo_color = layer[1] as Color
+		frame_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		frame_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		frame_mat.disable_receive_shadows = true
+		frame_mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+		frame_mat.render_priority = int(layer[2])
+		frame_mat.no_depth_test = true
+		frame.material_override = frame_mat
+		frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		arch.add_child(frame)
+		frame.position = Vector3(0, 7.96, 0.49)
 	var plate := MeshInstance3D.new()
 	plate.name = "TitlePlate"
 	var quad := QuadMesh.new()
-	quad.size = Vector2(9.2, 5.45)
+	quad.size = Vector2(10.66, 6.32)
 	plate.mesh = quad
 	var plate_mat := StandardMaterial3D.new()
 	plate_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -3181,7 +3212,7 @@ func _add_portal(spec: Dictionary) -> void:
 	plate.material_override = plate_mat
 	plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	arch.add_child(plate)
-	plate.position = Vector3(0, 7.53, 0.5)
+	plate.position = Vector3(0, 7.96, 0.5)
 	arch.set_meta("title_plate", plate)
 	if checkpoint.stars.has(spec.to):
 		Scenery.orb(arch, 0.26, Vector3(0, 6.55, 0), glow)
