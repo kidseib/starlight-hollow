@@ -5,7 +5,8 @@ Branch: `godot-development`
 Start HEAD: `f2750c8` (clean, origin equal), version `godot-alpha.11.67`.  
 Commits: `52edb4e` (Cove coast and harbour models and sea shader), `e05d8b7`
 (Cove placement in `island_runtime.gd`, four 356 probes, credits and licence
-rows), the record commit on top.  
+rows), `b9849ef` (record doc, changelog, handoff and mission state; full clean
+suite ran on this commit), and one small record-update commit on top.  
 No version bump, export or seal folder touched. No pickup, find, trail, portal,
 collider, walk line, story, take, reach, crouch, save, input or movement code
 changed. No fog or exposure ceiling changed.
@@ -230,6 +231,13 @@ Existing gates:
   `ground_sites` 50/0, `version_stamp` 9/0. The summary's `tree=dirty` comes
   from this record doc being written while the suite ran; no code file
   differed from `e05d8b7`.
+- Clean-tree rerun on committed tree `b9849ef` (2026-12-16 09:09:14 UTC):
+  **`entries=75 pass-lines=3459 fail-lines=0 exit=0 verdict=SUITE PASSED`**,
+  `commit=b9849ef5cc514dd6661f98006676fb5a9ca5a6c8`, `tree=clean`; 75 logs
+  recounted, 3,459 `^PASS`, 0 `^FAIL`; same subtotals (`art_style` 44/0,
+  `game_feel` 43/0, `reachability` 128 PASS / 0 FAIL, `REACH327_SUMMARY
+  taken=126/126 failures=0`, `bridge_cross` 8/0, `ground_sites` 50/0,
+  `version_stamp` 9/0); log dir `godot/build/qa/356-suite2/`.
 
 Credits: new section "Project-generated Cove read pass (piece 356)" in
 `godot/ASSET_CREDITS.md` (all nine sha256, triangles, bytes, builder and
