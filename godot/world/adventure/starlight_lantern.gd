@@ -164,8 +164,10 @@ func _build_sky() -> void:
 	cap_mat = Scenery.material(Color("#9a7449"), 0.10)
 	halo_dark_mat = Scenery.material(Color("#ffc36f"), 0.55)
 	halo_lit_mat = Scenery.material(Color("#ffe7aa"), 1.8)
-	beacon_dark_mat = Scenery.material(Color("#ffd58e"), 0.72)
-	beacon_lit_mat = Scenery.material(Color("#ffe5a0"), 1.1)
+	# 346: own solid-glow materials instead of the shared warm Scenery helper, so
+	# the column stays amber instead of washing to forward-plus cream.
+	beacon_dark_mat = _solid_glow(Color("#e09032"), Color("#ff9a2e"), 0.55, 0.45)
+	beacon_lit_mat = _solid_glow(Color("#ffb23e"), Color("#ffb23e"), 1.55, 0.35)
 	socket_dark_mat = Scenery.material(Color("#6d5b3e"), 0.05)
 	socket_lit_mat = Scenery.material(Color("#ffe9a3"), 2.0)
 
@@ -220,18 +222,80 @@ func _build_sky() -> void:
 	# horizon. It is thin on purpose; at 70 m it is one quiet vertical.
 	Scenery.column(sky, 0.045, 9.0, Vector3(0, 10.0, 0), metal, 5)
 
-	# The waiting light is a low, visible shaft under the lantern. It never has
-	# a marker or an arrowhead; it is the lantern's own spill.
-	# A solid tapered light tower is the thing a child can point at from the
-	# first frame; the translucent cylinders and billboards are only its glow.
+	# 346: the old 42 m pale cone stretched from the ground through the sky lantern
+	# and read as a washed-out wedge with no top or base. In its place: a solid
+	# amber pylon with a stepped stone pedestal, a glowing gold base collar, a
+	# faceted shaft with bronze bands and ribs, a flared capital, a glowing head
+	# orb and a dark roof cap and finial. World y = sky local y + 34: the pedestal
+	# meets the Words plinth (world y ~0.75) and reaches world y 0 at its foot so
+	# it also stands on the meadow horizon; the head top is world y 15.4, inside
+	# the top of the 170-04 frame. Static parts are one batched container; only
+	# the shaft keeps a swap material for the lit state.
+	var pylon := Node3D.new()
+	pylon.name = "LanternColumn346"
+	sky.add_child(pylon)
+	var pylon_stone := _solid_glow(Color("#8d806e"), Color("#6f5a44"), 0.10, 0.85)
+	var pylon_bronze := _solid_glow(Color("#6b4526"), Color("#3e2413"), 0.05, 0.55)
+	var pylon_gold := _solid_glow(Color("#ffc24d"), Color("#ffaa2e"), 1.35, 0.35)
+	# world y 0.0..1.10 foot drum, 0.90..1.45 step, 1.45..4.30 stone pedestal.
+	var foot := Scenery.column(pylon, 2.05, 1.10, Vector3(0, -33.45, 0), pylon_stone, 16)
+	foot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var step := Scenery.column(pylon, 1.72, 0.55, Vector3(0, -32.83, 0), pylon_bronze, 16)
+	step.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var base_shaft := Scenery.column(pylon, 1.30, 2.85, Vector3(0, -31.08, 0), pylon_stone, 14)
+	base_shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Bright gold base collar, world y 4.30..5.15: the clear base band above ridge.
+	var base_glow := Scenery.column(pylon, 1.62, 0.85, Vector3(0, -29.28, 0), pylon_gold, 18)
+	base_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var base_ring := Scenery.column(pylon, 1.60, 0.18, Vector3(0, -28.76, 0), pylon_bronze, 18)
+	base_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The glowing shaft, world y 5.33..11.28, tapering slightly upward.
 	var cone := CylinderMesh.new()
-	cone.top_radius = 1.0
-	cone.bottom_radius = 2.7
-	cone.height = 42.0
-	cone.radial_segments = 24
-	beacon = Scenery.place(sky, cone, Vector3(0, -13.0, 0), Scenery.material(Color("#ffd58e"), 0.72))
+	cone.top_radius = 1.15
+	cone.bottom_radius = 1.38
+	cone.height = 5.95
+	cone.radial_segments = 20
+	beacon = Scenery.place(sky, cone, Vector3(0, -25.70, 0), beacon_dark_mat)
 	beacon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	beam = Scenery.column(sky, 1.55, 36.0, Vector3(0, -18.0, 0), beam_dark, 20)
+	for band_y in [-27.40, -25.65, -23.80]:
+		var band := Scenery.column(pylon, 1.44, 0.16, Vector3(0, band_y, 0), pylon_bronze, 20)
+		band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i in 4:
+		var angle := TAU * float(i) / 4.0 + PI * 0.25
+		var rib := Scenery.box(pylon, Vector3(0.20, 5.95, 0.20),
+			Vector3(cos(angle) * 1.48, -25.70, sin(angle) * 1.48), pylon_bronze)
+		rib.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Capital and gold flare, world y 11.27..12.16, then the head orb, roof cap
+	# and finial to world y 15.4: a readable top with sky above it.
+	var capital_mesh := CylinderMesh.new()
+	capital_mesh.top_radius = 1.72
+	capital_mesh.bottom_radius = 1.38
+	capital_mesh.height = 0.68
+	capital_mesh.radial_segments = 20
+	var capital := Scenery.place(pylon, capital_mesh, Vector3(0, -22.39, 0), pylon_bronze)
+	capital.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var flare := Scenery.column(pylon, 1.86, 0.24, Vector3(0, -21.96, 0), pylon_gold, 20)
+	flare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var head_collar := Scenery.column(pylon, 1.25, 0.35, Vector3(0, -21.72, 0), pylon_bronze, 16)
+	head_collar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var head := Scenery.orb(pylon, 1.28, Vector3(0, -21.10, 0), pylon_gold)
+	head.scale = Vector3(1.0, 1.08, 1.0)
+	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var roof_mesh := CylinderMesh.new()
+	roof_mesh.top_radius = 0.14
+	roof_mesh.bottom_radius = 1.28
+	roof_mesh.height = 0.58
+	roof_mesh.radial_segments = 16
+	var roof := Scenery.place(pylon, roof_mesh, Vector3(0, -19.44, 0), pylon_bronze)
+	roof.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var finial := Scenery.column(pylon, 0.10, 0.75, Vector3(0, -18.95, 0), pylon_bronze, 8)
+	finial.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var finial_tip := Scenery.orb(pylon, 0.20, Vector3(0, -18.50, 0), pylon_gold)
+	finial_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	StaticGeometryBatch.merge_group(pylon)
+	# Translucent link only from pylon top (world 15.3) to the hanging body
+	# (world 28): the sitting column itself is solid, not a full-height cone.
+	beam = Scenery.column(sky, 0.80, 12.55, Vector3(0, -12.45, 0), beam_dark, 16)
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# The upper shaft is the silhouette a child can find through the arch and
 	# across the meadow. It is the lantern's own spill, not a waypoint arrow.
@@ -289,6 +353,19 @@ func _beam_surface(alpha: float) -> StandardMaterial3D:
 	surface.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	surface.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return surface
+
+
+## 346: an opaque lit material with its own body colour and glow, used by the
+## lantern pylon so it keeps its amber read on both render backends.
+func _solid_glow(albedo: Color, glow: Color, energy: float, roughness: float) -> StandardMaterial3D:
+	var surface := StandardMaterial3D.new()
+	surface.albedo_color = albedo
+	surface.roughness = roughness
+	surface.metallic = 0.0
+	surface.emission_enabled = true
+	surface.emission = glow
+	surface.emission_energy_multiplier = energy
 	return surface
 
 
