@@ -217,13 +217,17 @@ def bridge():
         y = math.sin(angle) * ring_radius - 0.02
         box("Voussoir%d" % i, (0.46, 0.52, 2.0 * HALF_WIDTH + 0.22),
             (x, y, 0), stone, rot=(0, math.pi * 0.5 - angle, 0), bev=0.03)
-    box("Keystone", (0.52, 0.66, 2.0 * HALF_WIDTH + 0.30), (0, -0.10, 0), stone_dark, bev=0.04)
-    box("KeystoneMedallion", (0.30, 0.30, 0.06), (0, -0.10, HALF_WIDTH + 0.16), copper)
-    for i in range(5):
-        a = math.pi * (0.5 + i / 4.0)
-        sphere("MedallionStar%d" % i, 0.035,
-               (math.cos(a) * 0.10, -0.10 + math.sin(a) * 0.10, HALF_WIDTH + 0.20), glow,
-               segs=8, rings=6)
+    box("Keystone", (0.52, 0.66, 2.0 * HALF_WIDTH + 0.30), (0, -0.10, 0), stone_light, bev=0.04)
+    # 347: the arch ring is dark and the keystone light, so the curve reads
+    # against the pale deck and the water instead of one flat stone slab.
+    for side in (-1, 1):
+        box("KeystoneMedallion%+d" % side, (0.30, 0.30, 0.06),
+            (0, -0.10, side * (HALF_WIDTH + 0.16)), copper)
+        for i in range(5):
+            a = math.pi * (0.5 + i / 4.0)
+            sphere("MedallionStar%+d-%d" % (side, i), 0.035,
+                   (math.cos(a) * 0.10, -0.10 + math.sin(a) * 0.10,
+                    side * (HALF_WIDTH + 0.20)), glow, segs=8, rings=6)
 
     # 4. Springing plinths at the four corners: the bridge sits on stone, not
     # on the water.
@@ -236,23 +240,56 @@ def bridge():
             box("PlinthCap%+d%+d" % (sx, sz), (1.08, 0.14, 0.72), (px, -0.16, pz), stone_light,
                 bev=0.03)
 
-    # 5. Curved parapets, six stones a side, with flat capstones and one carved
-    # end block each.
+    # 5. An open stone balustrade: a low curb, turned balusters and a top rail.
+    # 347 replaced the solid parapet wall, which hid the water and made the
+    # crossing read as a flat walkway. The gaps let the drop show through, while
+    # the timber handrail inside still gives a small hand something to hold.
     for side in (-1, 1):
         for i in range(6):
             x = -SPAN * 0.86 + (i + 0.5) * (2.0 * SPAN * 0.86 / 6.0)
             x0 = -SPAN * 0.86 + i * (2.0 * SPAN * 0.86 / 6.0)
             x1 = x0 + (2.0 * SPAN * 0.86 / 6.0)
             slope = math.atan2(deck_height(x1) - deck_height(x0), x1 - x0)
-            box("Parapet%+d-%d" % (side, i), (2.0 * SPAN * 0.86 / 6.0 + 0.04, 0.52, 0.30),
-                (x, deck_height(x) + 0.26, side * (HALF_WIDTH - 0.02)), stone,
-                rot=(0, -slope, 0), bev=0.03)
-            box("ParapetCap%+d-%d" % (side, i), (2.0 * SPAN * 0.86 / 6.0 + 0.10, 0.10, 0.40),
-                (x, deck_height(x) + 0.56, side * (HALF_WIDTH - 0.02)), stone_light,
+            box("Curb%+d-%d" % (side, i), (2.0 * SPAN * 0.86 / 6.0 + 0.04, 0.18, 0.26),
+                (x, deck_height(x) + 0.09, side * (HALF_WIDTH - 0.02)), stone_dark,
                 rot=(0, -slope, 0), bev=0.02)
-        box("ParapetEnd%+d" % side, (0.42, 0.86, 0.46),
-            (-SPAN * 0.87, deck_height(SPAN * 0.87) + 0.30, side * (HALF_WIDTH - 0.02)), stone_dark,
-            bev=0.04)
+            box("RailCap%+d-%d" % (side, i), (2.0 * SPAN * 0.86 / 6.0 + 0.08, 0.12, 0.30),
+                (x, deck_height(x) + 0.78, side * (HALF_WIDTH - 0.02)), stone_light,
+                rot=(0, -slope, 0), bev=0.02)
+        for i in range(7):
+            x = -3.6 + i * 1.2
+            cylinder("Baluster%+d-%d" % (side, i), 0.085, 0.58,
+                     (x, deck_height(x) + 0.47, side * (HALF_WIDTH - 0.02)), stone,
+                     vertices=8)
+        # Tall end posts frame the mouth at both ends of the crossing.
+        for sx in (-1, 1):
+            x = sx * (SPAN - 0.30)
+            box("EndPost%+d%+d" % (sx, side), (0.34, 1.10, 0.34),
+                (x, deck_height(x) + 0.55, side * (HALF_WIDTH - 0.02)), stone_dark,
+                bev=0.03)
+            box("EndPostCap%+d%+d" % (sx, side), (0.42, 0.10, 0.42),
+                (x, deck_height(x) + 1.15, side * (HALF_WIDTH - 0.02)), stone_light,
+                bev=0.02)
+            sphere("EndPostOrb%+d%+d" % (sx, side), 0.10,
+                   (x, deck_height(x) + 1.28, side * (HALF_WIDTH - 0.02)), copper,
+                   segs=10, rings=6)
+
+    # 5b. A stone threshold at each deck end, so the mouth has a readable lip.
+    for sx in (-1, 1):
+        box("Threshold%+d" % sx, (0.36, 0.08, 3.30),
+            (sx * 4.12, 0.04, 0), stone_light, bev=0.015)
+
+    # 5c. A dark soffit under the deck, so the arch and the water below read as
+    # depth instead of one pale slab.
+    for i in range(segments):
+        x = -SPAN + (i + 0.5) * (2.0 * SPAN / segments)
+        x0 = -SPAN + i * (2.0 * SPAN / segments)
+        x1 = x0 + (2.0 * SPAN / segments)
+        slope = math.atan2(deck_height(x1) - deck_height(x0), x1 - x0)
+        length = math.hypot(x1 - x0, deck_height(x1) - deck_height(x0)) + 0.03
+        box("Soffit%d" % i, (length, 0.04, 2.60),
+            (x, deck_height(x) - DECK - 0.02, 0), stone_dark,
+            rot=(0, -slope, 0))
 
     # 6. A timber handrail on three carved posts a side, inside the parapet, so
     # a small hand has something to hold.
@@ -271,22 +308,29 @@ def bridge():
                 (x, deck_height(x) + 1.16, side * (HALF_WIDTH - 0.40)), timber,
                 rot=(0, -slope, 0), bev=0.02)
 
-    # 7. One lantern post at each end: a carved stone shaft, a copper collar and
-    # a warm pane, so the bridge is a place, not a crossing.
+    # 7. A lantern post at each corner: a carved stone shaft, a copper collar and
+    # a warm pane, so the bridge is a place, not a crossing. 347 added the far
+    # side pair and a stone bracket under each, so both mouths are framed and no
+    # lantern floats beside the deck.
     for sx in (-1, 1):
-        x = sx * (SPAN - 0.30)
-        base_y = deck_height(x)
-        box("LanternBase%+d" % sx, (0.44, 0.34, 0.44), (x, base_y + 0.17, HALF_WIDTH + 0.42),
-            stone_dark, bev=0.04)
-        cylinder("LanternShaft%+d" % sx, 0.085, 2.35,
-                 (x, base_y + 1.45, HALF_WIDTH + 0.42), stone, vertices=10)
-        cylinder("LanternCollar%+d" % sx, 0.13, 0.09,
-                 (x, base_y + 2.60, HALF_WIDTH + 0.42), copper, vertices=10)
-        box("LanternPane%+d" % sx, (0.26, 0.30, 0.26),
-            (x, base_y + 2.82, HALF_WIDTH + 0.42), glow)
-        cone("LanternHat%+d" % sx, 0.26, 0.05, 0.16,
-             (x, base_y + 3.04, HALF_WIDTH + 0.42), copper, vertices=8)
-        sphere("LanternOrb%+d" % sx, 0.06, (x, base_y + 3.18, HALF_WIDTH + 0.42), glow)
+        for sz in (-1, 1):
+            x = sx * (SPAN - 0.30)
+            z = sz * (HALF_WIDTH + 0.42)
+            base_y = deck_height(x)
+            box("LanternBracket%+d%+d" % (sx, sz), (0.50, 0.18, 0.55),
+                (x, base_y + 0.05, sz * (HALF_WIDTH + 0.18)), stone_dark, bev=0.02)
+            box("LanternBase%+d%+d" % (sx, sz), (0.44, 0.34, 0.44),
+                (x, base_y + 0.17, z), stone_dark, bev=0.04)
+            cylinder("LanternShaft%+d%+d" % (sx, sz), 0.085, 2.35,
+                     (x, base_y + 1.45, z), stone, vertices=10)
+            cylinder("LanternCollar%+d%+d" % (sx, sz), 0.13, 0.09,
+                     (x, base_y + 2.60, z), copper, vertices=10)
+            box("LanternPane%+d%+d" % (sx, sz), (0.26, 0.30, 0.26),
+                (x, base_y + 2.82, z), glow)
+            cone("LanternHat%+d%+d" % (sx, sz), 0.26, 0.05, 0.16,
+                 (x, base_y + 3.04, z), copper, vertices=8)
+            sphere("LanternOrb%+d%+d" % (sx, sz), 0.06,
+                   (x, base_y + 3.18, z), glow)
 
     # 8. Moss on the haunches and the waterline: the bridge has been here a
     # while.
