@@ -16,8 +16,8 @@ not touched.
 
 | Item | Result |
 | --- | --- |
-| One aimable landmark from the walking line | **In.** `peaks-summit-crown.glb`: twin snow-capped slate mountain ranges framing the existing pattern spire at (0, ground, 14), scaled 0.90, measured 20.72 m wide × 10.76 m tall × 7.70 m deep, real top 10.236 m. From the 1152×648 arrival camera the right peak top unprojects to (754.1, 172.9) and the left to (541.2, 190.9), both inside the frame with wide margin. |
-| One Peaks-only prop/surface family | **In.** `PeaksStarCrystals`: 16 faceted five-crystal clusters (pink, lilac, ice-blue, cream) on snow/stone collars, one vertex-colour mesh (336 tris, 1.38 × 1.77 m) in one MultiMesh, placed from its own RNG seed `0x3641`; no collider, light, script, shadow or ZapTarget. |
+| One aimable landmark from the walking line | **In.** `peaks-summit-crown.glb`: twin snow-capped slate mountain ranges framing the existing pattern spire at (0, ground, 14), scaled 0.90, measured 20.72 m wide × 10.76 m tall × 7.70 m deep, real top 10.236 m (the taller left peak; the right peak top is 9.960 m). From the 1152×648 arrival camera the actual highest mesh vertices unproject to (765.8, 178.3) right and (525.4, 194.4) left (365 correction: the first numbers (754.1, 172.9) and (541.2, 190.9) came from nominal constants that are not mesh vertices), both inside the frame with wide margin. |
+| One Peaks-only prop/surface family | **In.** `PeaksStarCrystals`: 16 faceted five-crystal clusters (pink, lilac, ice-blue, cream) on snow/stone collars, one vertex-colour mesh (336 tris, 1.34 m wide × 1.84 m tall, top 1.77 m above origin) in one MultiMesh, placed from its own RNG seed `0x3641`; no collider, light, script, shadow or ZapTarget. |
 | One duplicated signature removed | **Gone.** `PeaksDressKerb`: the 29 pale cream cube kerb instances (the shared edge-block family) are no longer built; the kerb RNG loop is kept so later Peaks dress draws identically. |
 | Look measure before/after | Colours up at all five stands (+16 arrival, +2 gate, +3 far, +6 east, +3 west); structure flat except gate +0.009 and far −0.002; mean down 0.010 arrival, 0.060 gate, 0.009 east, 0.009 west, flat far. Stills opened: the twin slate peaks, gold pattern diamonds and snow caps read at a glance from arrival, gate, far, east and west; the kerb line is gone and the path reads clean. |
 | Cost before/after | Paired 6 + 6 warm Low 1080p runs on the same probe: new minus old **+0.017 ms** arrival [95% CI −0.579, +0.613], **+0.450 ms** gate [+0.069, +0.831]; 1/6 pairs slower arrival, 6/6 gate. 45 fps floor held in all 12 runs (min 64.6 fps new arrival); 75 fps aim **not met** on the new tree (0/6 both stands; old gate 1/6). Draws +1 arrival / +2 gate; renderer primitives +1,396 arrival / +1,744 gate (authored net +6,436 tris, +1 draw). |
@@ -36,16 +36,20 @@ not touched.
   (23.02 m wide, 11.95 m tall, 8.56 m deep at scale 1.0). Six slate peaks
   (two main, two outer shoulders, two rear spurs), snow caps and drifts at the
   outer feet, pink crystal veins and pairs of gold pattern diamonds on the main
-  front faces, an open central corridor for the north walk. Front faces +z,
-  origin at ground centre.
+  front faces, an open   central corridor for the north walk. Front faces +z, origin at ground centre.
+  A 365 rebuild reproduces every vertex attribute and the 1,408 triangles, but
+  the index order differs (190 of 4,224 values), so the crown GLB hash is not
+  byte-reproducible (rebuilt `4357ff0b…`).
 - `godot/assets/models/peaks-star-crystal.glb` — new GLB built by the same
   builder: one faceted five-crystal cluster (pink, lilac, ice-blue, cream) on a
   snow and stone collar, 336 triangles, 1 surface, 1 vertex-colour layer,
   27,836 bytes, SHA-256
   `bb6f42da7bec92787fd9f2d077dfac90fd03928514f84969fe2e6dbf8f4ec2d9`.
-  Measured bounds 1.38 m wide × 1.77 m tall. The builder's size note for the
-  cluster was corrected to the measured 1.77 m after the build (docstring
-  only; the GLBs were not rebuilt or re-imported).
+  Measured bounds 1.34 m wide × 1.84 m tall × 1.32 m deep (top 1.77 m above
+  the origin; corrected in 365 — the first wording said 1.38 × 1.77 m). The
+  builder's docstring says "about 1.8 m tall and 1.4 m wide"; it does not
+  mention 1.77 m. A 365 rebuild with the committed builder reproduces this
+  GLB byte for byte.
 - `godot/world/adventure/island_runtime.gd` (`PEAKS_CROWN_SCALE := 0.90`,
   `_add_peaks_read_364`, called from the Peaks block of `_ready()` after
   `_add_peaks_dress`): crown at `(0, ground_at(0, 14), 14)` =
@@ -139,9 +143,12 @@ I opened all five before and all five after previews (before previews
   the spire; a cyan star-crystal cluster stands beside the child in the
   foreground, reading as a distinct cool-cyan facet family against the zone's
   existing pink crystals. **Reads.**
-- **Star-crystal family note:** at arrival distance the 16 clusters are small
-  accents rather than dominant masses (the crown carries the landmark read);
-  they read clearest at the west and east flanks and along the trails. The
+- **Star-crystal family note:** at arrival distance 14 of the 16 clusters are
+  small accents (the crown carries the landmark read); the two spots at
+  (−4.2, 31.2) and (4.4, 31.0) sit about 1.2 m ahead of and beside the arrival
+  stand and read as large foreground clusters at the frame edges (365 note —
+  they are not tiny accents, though the crown still dominates). They read
+  clearest at the west and east flanks and along the trails. The
   family is distinct by its five-shard star silhouette, snow collar and
   cyan/lilac/cream palette; it adds no collision and nothing sits on the worn
   way.
@@ -158,8 +165,9 @@ Run windowed in `godot/build/qa/364-peaks-check/`: **43 checks, 0 failures,
   positioned at ground (0, −0.4588, 14) with landmark base, scaled 0.90,
   measured 20.72 m wide × 10.76 m tall × 7.70 m deep, origin at spire ground
   (0.0000 m).
-- Star crystals: one surface, vertex colours present, measured 1.38 m wide ×
-  1.77 m tall, all 16 instances stand at their fixed spots and scales;
+- Star crystals: one surface, vertex colours present, measured 1.34 m wide ×
+  1.84 m tall (top 1.77 m above origin; the check's own PASS line said 1.34 ×
+  1.84), all 16 instances stand at their fixed spots and scales;
   per-instance colours off (vertex colours used).
 - `PeaksDressKerb` is gone; `PeaksDress` keeps 6 families and no kerb.
 - Both new nodes add 0 colliders, 0 ZapTargets, 0 lights, 0 scripts; both new
@@ -173,9 +181,12 @@ Run windowed in `godot/build/qa/364-peaks-check/`: **43 checks, 0 failures,
   nearest to any beat, find, pad or spawn 2.33 m (lantern, needs 2.0), no
   overlap with any collider on 32 sphere probes (radius 0.35 m at 0.4 and
   1.0 m above ground; 0 hits).
-- Arrival frame: at the real chase camera (cam (1, 0, 34), 1152×648), right
-  peak top unprojects to (754.1, 172.9), left peak top to (541.2, 190.9) —
-  both inside the frustum and inside the frame with wide margin.
+- Arrival frame: at the real chase camera (cam (1, 0, 34), 1152×648), the
+  check's two nominal peak points unproject to (754.1, 172.9) and (541.2,
+  190.9). 365 measured the actual highest mesh vertices: right (765.8, 178.3)
+  and left (525.4, 194.4) — both inside the frustum and inside the frame with
+  wide margin (the nominal points are not mesh vertices; nearest vertices are
+  0.62 m and 0.98 m away).
 - Real input: holding W from (0, 30) walks the child toward the gate
   z 30.00 → below 26.5 (over 3.5 m) with no new obstruction.
 
@@ -270,10 +281,12 @@ in view) and 1,408 + 336 = 1,744 at the gate (kerb off-frame). At the five
 view stands the deltas are +1,396 at arrival/far/east/west and +1,744 at gate.
 
 At the gate the new tree is slower in **6 of 6 pairs**, paired mean
-**+0.450 ms** with 95% CI [+0.069, +0.831] — a small real cost above the
-session resolution (80% floor 0.518 ms, mean about 3% of a 60 fps frame),
-consistent with one extra 1,408-triangle mesh and one extra MultiMesh draw
-filling the frame. At arrival the paired mean is **+0.017 ms** with CI
+**+0.450 ms** with 95% CI [+0.069, +0.831] — a small cost that is
+statistically detectable in this pairing (CI excludes zero, 6/6 slower) but
+lies **below** the session's 80% floor of 0.518 ms (365 correction: the first
+wording called it "above the session resolution (80% floor 0.518 ms)"; 0.450
+is below 0.518). Mean about 3% of a 60 fps frame, consistent with the crown
+mesh and crystal MultiMesh filling the gate frame (two extra draws there). At arrival the paired mean is **+0.017 ms** with CI
 [−0.579, +0.613] and 1/6 pairs slower: at or below the measurable resolution
 of this session (80% floor 0.809 ms); only pair 5 (new 64.6 fps) is a clear
 outlier. Neither stand puts Peaks near the 45 fps floor.
@@ -295,13 +308,36 @@ all 12 means stayed comfortably above the 45 floor.
 - No cold-cache timing; both trees were warm.
 - 75 fps aim not met on the new tree in this session (see above).
 - Independent audit of 364 not done in this chat.
-- The builder was not re-run after the docstring-only size correction; the GLB
-  hashes are the built files. A rebuild may not be byte-identical, as 363 found
-  for 362.
+- 365 rebuilt with the committed builder: the star-crystal GLB is
+  byte-identical (`bb6f42da…`); the crown GLB has identical vertices, colours
+  and 1,408 triangles but 190 of 4,224 index values differ in order, so its
+  hash is not byte-reproducible (rebuilt `4357ff0b…` vs `56f0f44e…`).
 - Renderer primitive counts undercount MultiMesh instances; the authored
   triangle ledger (+6,436 net) is stated separately from the counter deltas.
 - No packed/exported build was made; version stays `godot-alpha.11.67`, the
   11.63 seal/zip is untouched.
+
+## 365 audit note (16 December 2026)
+
+The independent audit is `docs/qa/365-audit.md`. Own fresh runs confirmed the
+crown (hash, size, placement, one mesh/surface, vertex colours, no shadow,
+collider, ZapTarget, light or script, untouched spire), the crystal family
+(16 spots matched, nearest 2.332 m, 32 unfiltered probes 0 hits), the kerb
+removal with identical dress placements and historical RNG state, identical
+colliders (shape and XZ), pickups, find, definitions and other zones, and the
+check/views numbers. Corrections made here: crystal bounds are 1.34 m wide ×
+1.84 m tall (not 1.38 × 1.77); actual peak-top vertices unproject to (765.8,
+178.3) right and (525.4, 194.4) left (the first numbers came from nominal
+constants, not mesh vertices); the gate cost 0.450 ms is below, not above, the
+80% floor 0.518 ms. Own paired rerun (old extract 0446cb8 vs this tree):
+arrival old 70.92 fps / 14.168 ms vs new 73.80 / 13.560, −0.608 ms [CI −1.709,
++0.492] 2/6 slower; gate old 77.00 / 13.000 vs new 75.20 / 13.302, +0.302 ms
+[−0.066, +0.669] 5/6 slower; 0 retries, all 12 valid, 45 fps floor held (min
+62.4 fps); the host was uncapped (vsync diag 115.7 fps default) and neither
+session was in the 60.5 Hz cap. The gate cost reproduces in sign and size
+(5/6 slower) but is below the 80% floor in both sessions (own mean 0.302 <
+0.499); the 75 fps aim depends on host state (own session: new arrival 2/6,
+gate 3/6 at or above 75 fps).
 
 ## 6. Clean-tree suite
 

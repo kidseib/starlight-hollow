@@ -525,13 +525,15 @@ adds a collider, light, script or story line.
 - `godot/assets/models/peaks-star-crystal.glb` — original project work, Blender
   4.5.3, 1 surface, 1 vertex-colour layer, 336 triangles, 27,836 bytes, SHA-256
   `bb6f42da7bec92787fd9f2d077dfac90fd03928514f84969fe2e6dbf8f4ec2d9`.
-  Measured bounds 1.38 m wide × 1.77 m tall. One faceted five-crystal cluster
-  (pink, lilac, ice-blue and cream) on a snow and stone collar.
+  Measured bounds 1.34 m wide × 1.84 m tall × 1.32 m deep (top 1.77 m above
+  the origin). One faceted five-crystal cluster (pink, lilac, ice-blue and
+  cream) on a snow and stone collar.
 - Built from `tools/blender/build_peaks_summit.py` (Blender 4.5.3, primitives
   only), SHA-256
   `c1f951316c4cb3f45325c92a6fac7fe227694aa4682b04cdc240e33ac09ffa99`.
-  The builder's size note for the cluster was corrected to the measured 1.77 m
-  tall after the build (docstring only; the GLBs were not rebuilt).
+  The builder's docstring gives the cluster as about 1.8 m tall and 1.4 m wide;
+  a 365 rebuild reproduced the star-crystal GLB byte for byte, while the crown
+  GLB matched every vertex but differed in index order.
 - Covered parts: a twin snow-capped slate mountain-pass crown that frames the
   existing pattern spire — six slate peaks (two main, two outer shoulders, two
   rear spurs) with snow caps and snow drifts at the outer feet, pink crystal
