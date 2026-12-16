@@ -28,8 +28,10 @@ light, script or per-frame work, `cast_shadow` off).** Builder:
 `godot/world/cove_sea.gdshader` (356 SHA-256
 `669463e10bb67c8fb9435eeabdcf9aa2a089a1db185e5826da3ab956935a9d68`; changed
 in 358 to an unshaded one-ripple shader, SHA-256
-`3ebda8b6488b8a52bcb971a7e3c053adaad117fade46c1d5adc8f9eeb1ccec8c`, see
-`docs/qa/358-cove-fix.md`).
+`3ebda8b6488b8a52bcb971a7e3c053adaad117fade46c1d5adc8f9eeb1ccec8c`, then in
+360 to an unshaded crossed-ripple shader with a grazing-angle sky tint, SHA-256
+`f4ef6600166cab65244ee91ba044a4703ce49c2c891bc5a484a2f004631b5a9c`; see
+`docs/qa/358-cove-fix.md` and `docs/qa/360-guard-and-sea-look.md`).
 
 | Model | Triangles | Bytes | SHA-256 | Why |
 | --- | ---: | ---: | --- | --- |
