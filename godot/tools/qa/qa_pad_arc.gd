@@ -168,6 +168,7 @@ func _scenario() -> void:
 	await _pad(JOY_BUTTON_B)
 	await _frames(4)
 	_check(explorer.active and not hud.start_card.visible, "B leaves the pause card")
+	_complete()
 
 
 func _focus_text() -> String:

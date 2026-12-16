@@ -169,6 +169,7 @@ func _scenario() -> void:
 	_check(on_top_frames >= 3, "the pull-up leaves her standing on the %.2f m top (%d frames, %.2f)" % [top, on_top_frames, on_top])
 	_check(absf(settled - top) < 0.35, "she stays on the top (%.2f vs %.2f)" % [settled, top])
 	_check(all_launches == 0, "no pad fires at any point of the walk in or the pull-up (%d launches)" % all_launches)
+	_complete()
 
 
 ## Walk one leg of the approach to a waypoint, by input only.

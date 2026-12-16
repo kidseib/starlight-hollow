@@ -36,6 +36,7 @@ func _scenario() -> void:
 	await _extra_ground()
 	await _steer_proof()
 	await _stills()
+	_complete()
 
 
 # --- lifecycle --------------------------------------------------------------

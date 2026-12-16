@@ -73,6 +73,7 @@ func _scenario() -> void:
 	explorer.pending_jump = true
 	await _seconds(1.2)
 	print("CLOSE234 closing with cached=%d" % game.island_cache.size())
+	_complete()
 
 
 func _round(label: String) -> void:

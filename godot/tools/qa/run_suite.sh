@@ -87,6 +87,7 @@ TESTS=(
   "story_flags||tests/story_flags_smoke.gd"
   "finale||tests/finale_smoke.gd"
   "version_stamp||tests/version_stamp_smoke.gd"
+  "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
@@ -138,6 +139,19 @@ for entry in "${TESTS[@]}"; do
   # cannot see it; the leak and the buried sound are both ERROR lines.
   error_lines=0
   case "$name" in close_clean) error_lines=$(grep -c '^ERROR' "$out" || true);; esac
+  # guard_fixture (360): the unguarded crash fixture MUST crash and fail loud.
+  # The entry passes only when the process exited non-zero, the failure count is
+  # at least 1, and the guard's FAIL line is in the log; a guard regression that
+  # lets it read ok/exit 0 fails this entry and the suite.
+  if [ "$name" = "guard_fixture" ]; then
+    if [ "$code" -ne 0 ] && [ -n "$failures" ] && [ "$failures" -ge 1 ] && grep -q "FAIL: the probe reached its own end" "$out"; then
+      summary+=("ok   $name (expected loud crash: exit=$code failures=$failures)")
+    else
+      fail=$((fail + 1))
+      summary+=("FAIL $name (guard fixture did not fail loud: exit=$code failures=${failures:-?}) -> $out")
+    fi
+    continue
+  fi
   if [ "$code" -ne 0 ] || { [ -n "$failures" ] && [ "$failures" -ne 0 ]; } || [ "$error_lines" -ne 0 ]; then
     fail=$((fail + 1))
     summary+=("FAIL $name (exit=$code failures=${failures:-?} error-lines=$error_lines) -> $out")

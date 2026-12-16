@@ -61,6 +61,7 @@ func _scenario() -> void:
 		str(ex.global_position.round()), str(ex.camera.global_position.round()),
 	])
 	print("BED_STILLS out=%s shots=2" % OUT)
+	_complete()
 
 
 ## For each pad, walk every instance of every Falls dress batch and read the

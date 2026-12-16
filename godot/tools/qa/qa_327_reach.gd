@@ -65,6 +65,7 @@ func _scenario() -> void:
 	print("REACH327_SUMMARY taken=%d/%d failures=%d" % [taken_count, total_items, item_failures])
 	_check(item_failures == 0 and taken_count == total_items,
 		"REACH327 summary: %d/%d taken, %d failures" % [taken_count, total_items, item_failures])
+	_complete()
 
 
 # --- pickups ---------------------------------------------------------------

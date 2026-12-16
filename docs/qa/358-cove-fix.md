@@ -39,7 +39,11 @@ then teal to deep blue `#22618e`), so the look still reads as sea. Shader
 SHA-256 changed from `669463e1…` (356) to
 `3ebda8b6488b8a52bcb971a7e3c053adaad117fade46c1d5adc8f9eeb1ccec8c`
 (358); `godot/ASSET_CREDITS.md` carries the new hash and the old one.
-`cove-sea.glb` is unchanged: 672 triangles, 26,624 bytes, SHA-256
+**360 note:** this one-ripple shader was measured 13–24% low in red and 7–9%
+low in green against 356 and was replaced in 360 by an unshaded crossed-ripple
+shader with per-channel gains and a grazing-angle sky tint (SHA-256
+`f4ef6600…`, see `docs/qa/360-guard-and-sea-look.md`); the 358 speed recovery
+stands. `cove-sea.glb` is unchanged: 672 triangles, 26,624 bytes, SHA-256
 `736d285811ff1f7fcfd4fd2174477c8f608fbee0bdb57860b35add042b3a3993`.
 
 **Steps tried, in the order the brief asked.** Step 1 (cheaper ripple maths,
@@ -216,26 +220,37 @@ runner carried on, printed `3 check(s), 0 failure(s)` and exited 0.
   so pickups print only when the stream exists. Friend positions print X/Z
   from the live node and Y from the definition `at`, because the live Y carries
   the existing idle bob. Checks now include secret count, the sea-glass find
-  at `(14, 6)` untaken, and the dark lantern at `(0, 36)` dark. The probe sets
-  a completion flag on its last line.
+  at `(14, 6)` untaken, and the dark lantern at `(0, 36)` dark. The probe calls
+  `_complete()` on its last line (360: universal completion stamp).
 - `godot/tools/qa/qa_base.gd`: new `_scenario_completed()` hook. `_run()` calls
-  it after `await _scenario()`. **359 correction: the hook is opt-in** — its
-  default returns `true`, and only a probe that overrides it and never sets its
-  flag (because a script error aborted the coroutine) is recorded as
-  `FAIL: the probe reached its own end (no script error aborted it)`, increases
-  failures and exits 1. Existing scenarios are unchanged because the default
-  returns true; `qa_356_cove_positions.gd` is currently the only probe that
-  overrides it. A generic crashed probe that does not override it still prints
-  `0 failure(s)` and exits 0 (the 359 audit's unguarded fixture: 2 checks, 0
-  failures, exit 0, runner `ok`).
-- **Guard proof.** Private probe `godot/build/qa/358-probe/crash_probe.gd`
-  (ignored) opted in (`_completed` + override) and then hit a runtime script
-  error. Result:
+  it after `await _scenario()`. **359 correction: the hook was opt-in in 358** —
+  its default returned `true`, and only a probe that overrode it and never set
+  its flag (because a script error aborted the coroutine) was recorded as
+  `FAIL: the probe reached its own end (no script error aborted it)`, increased
+  failures and exited 1. A generic crashed probe still printed `0 failure(s)`,
+  exited 0 and the runner printed `ok` (the 359 audit's unguarded fixture: 2
+  checks, 0 failures, exit 0).
+- **360 correction: the guard is now universal.** `qa_base.gd` defaults the
+  completion stamp to `false`; every probe must call `_complete()` on the last
+  line of `_scenario()`, so a probe that dies part-way never stamps it and
+  `_run()` records `FAIL: the probe reached its own end (no script error
+  aborted it)`, adds a failure and exits 1. A probe that returns early on
+  purpose must call `_allow_early_exit()` in that branch; the opt-out is
+  explicit in the probe's own code. All 23 suite probes that extend `qa_base`
+  now stamp `_complete()` (the intentional early exits in `qa_197_settings.gd`
+  and `qa_238_secrets.gd` call `_allow_early_exit()`), and the suite carries the
+  unguarded crash fixture `guard_fixture` (`qa_360_fixture_unguarded.gd`), which
+  must exit non-zero with a failure and the guard's FAIL line. Proof and totals:
+  `docs/qa/360-guard-and-sea-look.md`; the 358 private probe record below is
+  kept as history only.
+- **Guard proof (358, historical).** Private probe
+  `godot/build/qa/358-probe/crash_probe.gd` (ignored) opted in (`_completed` +
+  override) and then hit a runtime script error. Result:
   `SCRIPT ERROR: Cannot call method 'get_path' on a null value.`, `ERROR: FAIL:
   the probe reached its own end (no script error aborted it)`,
   `QA crash_probe: 3 check(s), 1 failure(s)`, **exit 1** (log
-  `C:/Users/error/AppData/Local/Temp/358/crash/run.log`). An opted-in crashed
-  probe no longer reads as clean; a generic crashed probe still can.
+  `C:/Users/error/AppData/Local/Temp/358/crash/run.log`). In 358 that guard was
+  opt-in only; 360 makes the same failure happen for every un-stamped probe.
 - **Real result.** Fixed probe run directly with the runner flags
   (`STARLIGHT_QA_GRABBER=0 <Godot> --path <tree>/godot --audio-driver Dummy
   --resolution 1280x720 --qa-no-focus-pause --script

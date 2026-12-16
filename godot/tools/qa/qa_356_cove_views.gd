@@ -65,6 +65,7 @@ func _scenario() -> void:
 		_check(img != null and img.get_width() == 1280 and img.get_height() == 720,
 			tag + " is 1280x720 (%s)" % ("missing" if img == null else "%dx%d" % [img.get_width(), img.get_height()]))
 	print("COVE356_VIEWS_DONE stills=%d" % SHOTS.size())
+	_complete()
 
 
 func _play_shot(at: Vector3, look: Vector3, tag: String) -> void:

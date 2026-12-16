@@ -32,6 +32,7 @@ func _scenario() -> void:
 		await _frames(6)
 		await _sample("%s-screen" % tag)
 		await _finish_now()
+		_allow_early_exit()
 		return
 
 	# 1. The pad opens the pause card. Start is the pause action's pad button.
@@ -134,6 +135,7 @@ func _scenario() -> void:
 		print("SETTINGS197 slider=%s restored=%.2f" % [slider.name, slider.value])
 	hud._close_modal(hud.comfort)
 	await _finish_now()
+	_complete()
 
 
 func _finish_now() -> void:

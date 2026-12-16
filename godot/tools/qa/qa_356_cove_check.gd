@@ -4,12 +4,17 @@ extends "res://tools/qa/qa_base.gd"
 ##   qa.ps1 -Out build/qa/356-cove-check -Scenario tools/qa/qa_356_cove_check.gd
 ## Verifies the new sea, rock shelves, sea rocks, strand line, rowboat, net
 ## poles and jetty; that none adds a collider, ZapTarget or light; that the
-## lighthouse stays at (0, 14) and stays the tallest thing; that every new
-## object keeps clear of trails (1.4 m from the ribbon edge), pickups (outside
-## the 1.45 m take circle), the sea-glass find (2.6 m touch), the portal
-## trigger (2.35 m) and the other Cove objects; that the sea is clearly sea
-## coloured; and that the main line, the sea-glass find and the dark lantern
+## lighthouse stays at (0, 14) and stays taller than every new prop; that every
+## new object keeps clear of trails (1.4 m from the ribbon edge), pickups
+## (outside the 1.45 m take circle), the sea-glass find (2.6 m touch), the
+## portal trigger (2.35 m) and the other Cove objects; that the sea is clearly
+## sea coloured; and that the main line, the sea-glass find and the dark lantern
 ## still work with real input.
+##
+## 360: the completion guard in qa_base.gd is universal (default false). This
+## probe calls `_complete()` on the last line of `_scenario()`, so a runtime
+## script error aborts the scenario, leaves the stamp false, records a FAIL and
+## exits 1. A probe that ends early on purpose must call `_allow_early_exit()`.
 
 const NEW_NODES := ["CoveSea", "CoveRockShelves", "CoveSeaRocks", "CoveStrandDriftwood", "CoveStrandWeed", "CoveStrandShells", "CoveRowboat", "CoveNetPoles", "CoveJetty"]
 const MAX_RIBBON_HALF := 1.37
@@ -368,3 +373,4 @@ func _scenario() -> void:
 		await _frames(6)
 		_check(lantern.is_lit, "holding the hand lights the dark lantern")
 	_check(true, "Cove read check done")
+	_complete()

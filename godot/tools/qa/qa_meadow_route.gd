@@ -289,6 +289,7 @@ func _scenario() -> void:
 		await _walk_to(spot, 1.6, 8.0)
 		await _seconds(0.3)
 		_check(bool(answer.is_reached()), "Walking to the light answers it")
+	_complete()
 
 
 ## The suite runs headless, and headless has no mouse pipeline. The shared

@@ -40,6 +40,7 @@ func _scenario() -> void:
 	ex.third_person = true
 	ex._apply_view()
 	await _frames(2)
+	_complete()
 
 
 ## Stand her on a pad, wait for the launch, then fly the whole arc and read it.

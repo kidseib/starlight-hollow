@@ -44,6 +44,7 @@ func _scenario() -> void:
 	print("CROUCH340_DONE poses=(%s,%s) zones=%d" % [
 		str(pose_scale_standing), str(pose_scale_crouched), ZONES.size(),
 	])
+	_complete()
 
 
 # --- bindings ---------------------------------------------------------------

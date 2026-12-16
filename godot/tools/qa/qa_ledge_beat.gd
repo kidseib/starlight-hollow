@@ -139,6 +139,7 @@ func _scenario() -> void:
 	await _capture("ledge-03-after-top")
 	await _capture_from(Vector3(5.0, seat_y + 1.45, 32.4), Vector3(4.2, top, 24.0), "ledge-03-after-8m")
 	await _capture_from(Vector3(5.0, seat_y + 1.45, 28.6), Vector3(4.2, top, 24.0), "ledge-03-after-4m")
+	_complete()
 
 
 func _until_grounded() -> void:

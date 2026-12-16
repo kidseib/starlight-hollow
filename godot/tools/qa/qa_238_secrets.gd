@@ -49,15 +49,18 @@ func _scenario() -> void:
 	print("S238_SAVE base=%s tag=%s" % [str(game.save_base), tag])
 	if OS.get_environment("STARLIGHT_QA_RESUME") == "1":
 		await _resume_check()
+		_allow_early_exit()
 		return
 	if OS.get_environment("STARLIGHT_QA_MEASURE") == "1":
 		await _glide_measure()
 		print("S238_MEASURE_DONE")
+		_allow_early_exit()
 		return
 	if OS.get_environment("STARLIGHT_QA_STILLS") == "1":
 		for entry: Dictionary in FINDS:
 			await _visit_still(entry)
 		print("S238_STILLS_DONE")
+		_allow_early_exit()
 		return
 	# The prompt rule first, on a find nobody has taken yet: its prompt only exists
 	# while the thing is on the ground.
@@ -66,6 +69,7 @@ func _scenario() -> void:
 		await _visit_and_take(entry)
 	await _glide_proof()
 	print("S238_DONE taken=%s" % str(taken_flags))
+	_complete()
 
 
 ## One find: the still from where a child spots it, the prompt only inside its

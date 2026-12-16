@@ -31,6 +31,7 @@ func _scenario() -> void:
 	else:
 		_check(false, "The probe reached the Grove")
 	print("SITES_DONE lines=%d" % lines)
+	_complete()
 
 
 func _wait_playing() -> void:

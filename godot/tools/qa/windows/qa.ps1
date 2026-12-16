@@ -162,6 +162,20 @@ try {
         if ($entry.Name -eq 'close_clean') {
             $errorLines = @(Select-String -Path $log -Pattern '^ERROR').Count
         }
+        # guard_fixture (360): the unguarded crash fixture MUST crash and fail
+        # loud. The entry passes only on non-zero exit, failure count >= 1 and
+        # the guard's own FAIL line; otherwise the suite fails.
+        if ($entry.Name -eq 'guard_fixture') {
+            $guardLine = @(Select-String -Path $log -Pattern 'FAIL: the probe reached its own end').Count
+            if ($code -ne 0 -and $null -ne $failures -and $failures -ge 1 -and $guardLine -ge 1) {
+                $summary += "ok   $($entry.Name) (expected loud crash: exit=$code failures=$failures)"
+            }
+            else {
+                $fail++
+                $summary += "FAIL $($entry.Name) (guard fixture did not fail loud: exit=$code failures=$failures) -> $log"
+            }
+            continue
+        }
         if ($code -ne 0 -or ($null -ne $failures -and $failures -ne 0) -or $errorLines -ne 0) {
             $fail++
             $summary += "FAIL $($entry.Name) (exit=$code failures=$failures error-lines=$errorLines) -> $log"

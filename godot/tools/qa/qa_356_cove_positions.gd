@@ -10,15 +10,10 @@ extends "res://tools/qa/qa_base.gd"
 ##   qa.ps1 -Out build/qa/356-positions-after  -Scenario tools/qa/qa_356_cove_positions.gd
 ##
 ## 358: section 4 iterates the `island.secrets` Dictionary by sorted key (it used
-## to index it as an array and crash at line 121). The probe also overrides
-## `_scenario_completed()`: a script error that aborts the scenario leaves the
-## completion flag false, and qa_base's runner records a FAIL and exits 1.
-
-var _completed := false
-
-
-func _scenario_completed() -> bool:
-	return _completed
+## to index it as an array and crash at line 121). 360: the completion guard is
+## universal in qa_base; this probe calls `_complete()` on its last line, so a
+## script error that aborts the scenario leaves the stamp false and the runner
+## records a FAIL and exits 1.
 
 
 func _scenery(island: Node) -> Node:
@@ -201,4 +196,4 @@ func _scenario() -> void:
 		var sh: Array = def.shard
 		print("POS356_SHARD at=%.4f,%.4f,%.4f" % [float(sh[0]), float(sh[1]), float(sh[2])])
 	_check(true, "Cove stream positions printed")
-	_completed = true
+	_complete()

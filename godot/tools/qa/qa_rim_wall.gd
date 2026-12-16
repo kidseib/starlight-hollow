@@ -120,6 +120,7 @@ func _scenario() -> void:
 	_check(stayed == HEADINGS, "All %d headings stay on the island" % HEADINGS)
 	_check(rescues == 0, "No heading enters the fall rescue")
 	_check(fell == 0, "No heading leaves the ground")
+	_complete()
 
 
 ## Headless delivers an injected mouse step a frame late, so the harness fallback

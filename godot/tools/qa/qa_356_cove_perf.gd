@@ -126,3 +126,4 @@ func _scenario() -> void:
 		_stats(tag, frames)
 		print("QA356_HOST stand=%s before=[%s] after=[%s]" % [tag, host_before, host_after])
 		await _frames(6)
+	_complete()

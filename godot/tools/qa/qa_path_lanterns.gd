@@ -111,6 +111,7 @@ func _scenario() -> void:
 	_check(min_clear >= MIN_CLEARANCE, "No post comes within %.1f m of the child's walked line (min %.2f)" % [MIN_CLEARANCE, min_clear])
 	_check(lit_wrong == 0, "Every light state matches its glass (%d)" % lit_wrong)
 	await _capture("path-lanterns")
+	_complete()
 
 
 func _teleport_eye(eye: Vector3, look: Vector3) -> void:

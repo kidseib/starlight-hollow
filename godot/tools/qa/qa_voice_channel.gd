@@ -36,6 +36,7 @@ func _scenario() -> void:
 	print("CHANNEL queued_line_heard=%s" % str(heard))
 	_check(heard, "The queued line speaks once the story line ends")
 	_check(_ogg_playing() == 1, "One spoken file at a time after the changeover (%d)" % _ogg_playing())
+	_complete()
 
 
 func _playing_path() -> String:

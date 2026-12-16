@@ -112,6 +112,7 @@ func _scenario() -> void:
 	_check(step_max < 0.35, "The deck step stays small (%.2f m)" % step_max)
 	_check(cam_jump < 0.12, "The camera does not jump over the crown (%.2f m)" % cam_jump)
 	await _capture("cross-far-side")
+	_complete()
 
 
 func _until_grounded() -> void:

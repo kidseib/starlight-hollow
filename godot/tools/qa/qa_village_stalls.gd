@@ -238,6 +238,7 @@ func _scenario() -> void:
 	var special: Vector2 = VillageStalls.STALLS[VillageStalls.special_index()]["at"]
 	await _stand_at(Vector2(special.x - 6.4, special.y + 0.2), special)
 	await _capture("stalls-special")
+	_complete()
 
 
 func _footprint(stall: Node3D) -> Rect2:

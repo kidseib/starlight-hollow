@@ -98,6 +98,7 @@ func _scenario() -> void:
 	await _frames(2)
 	await _touch(Vector2(576, 250))
 	_check(hud.caption_time < 0.4, "A tap advances the caption (%.2f)" % hud.caption_time)
+	_complete()
 
 
 func _touch(point: Vector2) -> void:

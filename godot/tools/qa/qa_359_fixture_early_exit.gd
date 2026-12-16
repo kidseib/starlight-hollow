@@ -6,5 +6,6 @@ func _scenario() -> void:
 	await _frames(2)
 	_check(true, "early_exit probe condition satisfied")
 	if true:
+		_allow_early_exit()
 		return
 	_check(false, "unreachable after intentional early return")

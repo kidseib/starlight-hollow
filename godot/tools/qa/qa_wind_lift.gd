@@ -48,6 +48,7 @@ func _scenario() -> void:
 	game.explorer.third_person = true
 	game.explorer._apply_view()
 	await _frames(2)
+	_complete()
 
 
 ## Ride once: enter gliding, climb to the cap, read the rate, then glide east onto

@@ -63,6 +63,7 @@ func _scenario() -> void:
 	_check(int(got["mid_rays"]) >= 10, "The middle band has rays to judge (%d)" % got["mid_rays"])
 	_check(float(got["near_hole"]) <= NEAR_HOLE_MAX, "Near crown hole share %.2f is at most %.2f" % [got["near_hole"], NEAR_HOLE_MAX])
 	_check(float(got["fill"]) >= FILL_MIN, "Crown filled share %.2f is at least %.2f" % [got["fill"], FILL_MIN])
+	_complete()
 
 
 func _collect() -> void:

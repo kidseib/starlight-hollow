@@ -53,6 +53,7 @@ func _scenario() -> void:
 	await _frames(3)
 	_check(meadow.bridge_lantern_glow.light_energy > 0.0, "The lit lantern carries a light")
 	_check(_target() == null, "A lit lantern has no zap target left")
+	_complete()
 
 
 func _target() -> ZapTarget:

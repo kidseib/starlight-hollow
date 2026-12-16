@@ -121,6 +121,7 @@ func _scenario() -> void:
 	_check(not is_instance_valid(hud.comfort) or not hud.comfort.visible, "B closes the comfort screen")
 	_check(hud.start_card.visible, "the pause card is in front of the player")
 	await _finish()
+	_complete()
 
 
 func _finish() -> void:

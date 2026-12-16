@@ -21,6 +21,13 @@ var base := ""
 var out_dir := ""
 var errors := 0
 var checks := 0
+## Completion stamp: set true only by `_complete()` on the last line of a probe's
+## `_scenario()`. Default false, so a probe that dies part-way (runtime script
+## error) never gets the stamp and `_run()` records a FAIL and exits 1.
+var completed := false
+## Explicit opt-out for a probe that returns early on purpose: set true only by
+## `_allow_early_exit()` in that branch, so the opt-out is visible in the probe.
+var early_exit_allowed := false
 var capture_enabled := true
 var started_msec := 0
 var turn_injections := 0
@@ -70,9 +77,11 @@ func _run() -> void:
 	await _boot(boot_with_play())
 	await _scenario()
 	# A runtime script error aborts the awaited coroutine and `await _scenario()`
-	# returns as if the scenario had finished. A probe that needs to prove it
-	# reached its own end overrides this hook and sets its flag on the last line,
-	# so a crash is recorded as a failure instead of a clean pass.
+	# returns as if the scenario had finished. The completion guard is universal:
+	# a probe must call `_complete()` on the last line of `_scenario()`. A probe
+	# that dies mid-way never stamps it, so the crash is recorded as a FAIL and the
+	# run exits 1. A probe that ends early on purpose calls `_allow_early_exit()`
+	# in that branch first; the opt-out is explicit in its own code.
 	if not _scenario_completed():
 		_check(false, "the probe reached its own end (no script error aborted it)")
 	await _shutdown()
@@ -97,10 +106,21 @@ func _scenario() -> void:
 	errors += 1
 
 
-## Override in a probe that must fail loudly if a script error aborts it: keep a
-## flag that starts false and becomes true on the scenario's last line.
+## Call on the last line of `_scenario()`: proves the probe reached its own
+## end and did not die from a script error. The stamp starts false.
+func _complete() -> void:
+	completed = true
+
+
+## A probe that stops before its last line on purpose calls this in the branch
+## that returns early. The opt-out is explicit and visible in the probe's code.
+func _allow_early_exit() -> void:
+	early_exit_allowed = true
+
+
+## True only after `_complete()` or an explicit `_allow_early_exit()`.
 func _scenario_completed() -> bool:
-	return true
+	return completed or early_exit_allowed
 
 
 # --- boot / shutdown -------------------------------------------------------
