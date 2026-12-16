@@ -943,7 +943,7 @@ func _build_read_pass() -> void:
 	# Materials are made once and shared across the whole pass.
 	var wood := Scenery.material(Color("#7d5637"))
 	var cloth_base := Scenery.material(Color("#b8805a"))
-	var brass := Scenery.material(Color("#e0b062"), 0.40)
+	var brass := Scenery.material(Color("#b9823a"), 0.18)
 	var stone := Scenery.material(Color("#c9c0ae"), 0.30)
 	var cream := Scenery.material(Color("#f1e6c8"))
 	var warm := Scenery.material(Color("#ffcf8a"), 0.35)
@@ -956,7 +956,7 @@ func _build_read_pass() -> void:
 	var produce_orange := Scenery.material(Color("#e2571f"))
 	var produce_gold := Scenery.material(Color("#f0a11c"))
 	var produce_green := Scenery.material(Color("#7c8f3a"))
-	_market_read(cloth_base, cream, warm, wood)
+	_market_read(cloth_base, cream, warm, wood, market_red, market_amber, market_blue, produce_orange, produce_gold, produce_green)
 	_market_focal(cloth_base, cream, warm, wood, market_red, market_amber, market_blue, produce_orange, produce_gold, produce_green)
 	_bell_read(wood, brass, warm)
 	_bridge_read(wood, stone, cream, warm, cloth_base, market_red, market_amber)
@@ -973,7 +973,52 @@ const BAND_PAINT := Color("#d6a878")
 ## The stalls, made solid on the side the child arrives from and on the side the
 ## counter faces, with cloth tabs under both counter edges so the timber frame
 ## reads as a booth and not as scaffolding.
-func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: Material) -> void:
+func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: Material,
+		market_red: Material, market_amber: Material, market_blue: Material,
+		produce_orange: Material, produce_gold: Material, produce_green: Material) -> void:
+	# 346: the stall dressing sits under one static container so StaticGeometryBatch
+	# folds every post, tray, basket and cloth panel into a few draws. Nothing here
+	# is added to a VillageStall node, so the stall footprint/collider probes keep
+	# the authored model as their only measure.
+	var group := Node3D.new()
+	group.name = "MarketRead346"
+	add_child(group)
+	var teal := Scenery.material(Color("#1f6f6a"))
+	var basket := Scenery.material(Color("#8a6238"))
+	var dirt := Scenery.material(Color("#a98458"))
+	var dirt_pale := Scenery.material(Color("#b9966a"))
+	var cloth_mats: Array[Material] = [market_red, market_amber, market_blue, teal]
+	var goods_sets: Array = [
+		[produce_orange, market_red, produce_gold],
+		[produce_green, produce_gold, produce_orange],
+		[cream, produce_orange, produce_gold],
+		[produce_gold, produce_green, market_red],
+	]
+	# 346: the worked-earth aisle from the south path, between the stall row and
+	# the blue pavilion, on to the focal canopy. Overlapping flat discs only: no
+	# collider, no light, no shader. It gives the eye one clear way through.
+	var lane: Array[Vector2] = [
+		Vector2(6.95, 1.35), Vector2(7.55, 2.35), Vector2(8.2, 3.4), Vector2(8.85, 4.55),
+		Vector2(9.2, 5.65), Vector2(9.08, 6.85), Vector2(8.62, 8.05), Vector2(7.9, 9.25),
+		Vector2(7.18, 10.25), Vector2(6.98, 10.85),
+	]
+	var lane_discs := 0
+	for i in range(lane.size() - 1):
+		var a: Vector2 = lane[i]
+		var b: Vector2 = lane[i + 1]
+		var steps := maxi(1, ceili(a.distance_to(b) / 0.58))
+		var normal := Vector2(-(b - a).y, b.x - a.x).normalized()
+		for s in steps:
+			var t := (float(s) + 0.5) / float(steps)
+			var p: Vector2 = a.lerp(b, t) + normal * (0.18 if (s + i) % 2 == 0 else -0.18)
+			var radius := 0.62 + 0.06 * float((s + i) % 3)
+			var patch := Scenery.column(group, radius, 0.035, Vector3.ZERO, dirt if (s + i) % 4 != 0 else dirt_pale, 12)
+			patch.transform = Transform3D(Basis().scaled(Vector3(1.15, 1.0, 1.0)),
+				Vector3(p.x, height_at(p.x, p.y) + 0.026, p.y))
+			patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			patch.add_to_group("market_read")
+			lane_discs += 1
+	var static_pieces := lane_discs
 	for i in VillageStalls.STALLS.size():
 		var spec: Dictionary = VillageStalls.STALLS[i]
 		var at: Vector2 = spec["at"]
@@ -981,58 +1026,99 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 		var basis := Basis(Vector3.UP, float(spec["yaw"])).scaled(Vector3.ONE * scale)
 		var xf := Transform3D(basis, Vector3(at.x, height_at(at.x, at.y), at.y))
 		var cloth: Color = spec["cloth"]
-		# 308: the band is pale painted timber. Painted in the stall's own cloth it
-		# reads right for the red stall and the amber one, but the pavilion's cloth
-		# is indigo, and that paint read lavender-grey beside them in every still
-		# since 301, on the shipped backend as well as on Forward+. A cool cloth
-		# keeps to the awning and the banner, where it belongs, and the band takes
-		# the pale timber paint. Nothing else on the stall moves.
-		var band: Color = BAND_PAINT if cloth.b > cloth.r else cloth
-		# 228: the counter face the child arrives at, in the stall's own cloth.
-		# The stall's own panel is pale timber and read as a fence; a cloth apron
-		# with cloth stripes over it is what makes it a stall at 8 m.
-		var apron := cloth_base
-		var trimmed := cream
-		for side in [1.0, -1.0]:
-			_local_box(xf, Vector3(2.24, 0.86, 0.05), Vector3(0.0, 0.46, side * 1.05), apron)
-			# The pale timber board above the counter is the stall's own back; from
-			# the path it read as a fence. Cloth over it makes the whole face cloth.
-			_local_box(xf, Vector3(2.22, 1.14, 0.05), Vector3(0.0, 1.57, side * 1.05), apron)
-			# Six vertical cloth stripes over the face: the stripe is the market's
-			# own signal, and it is the same cloth the awning above is cut from.
-			for t in 6:
-				var local := Vector3(-0.85 + float(t) * 0.34, 0.46, side * 1.09)
-				# One mesh for the whole MultiMesh, so the stripe's size is a scale on
-				# its instance: 0.24 x 0.34 becomes 0.34 x 0.86, the height of the face.
-				_valance_bases.append(xf * Transform3D(Basis().scaled(Vector3(1.42, 2.53, 1.0)), local))
-				_valance_colors.append(band if t % 2 == 0 else Color("#f1e6c8"))
-			# The rail over it, in the awning's own colour: one strong line at the
-			# height a hand would rest on.
-			_local_box(xf, Vector3(2.30, 0.12, 0.12), Vector3(0.0, 0.93, side * 1.06), trimmed)
-			# Cloth tabs under the rail, so the edge is scalloped, not a board.
-			for t in 5:
-				var local := Vector3(-0.68 + float(t) * 0.34, 0.76, side * 1.10)
-				_valance_bases.append(xf * Transform3D(Basis(), local))
-				_valance_colors.append(Color("#f1e6c8") if t % 2 == 0 else band)
-		# Goods over the counter's lip, where a child coming up the path sees them
-		# against the pale back wall: three shapes of different heights.
-		for g in 3:
-			var height := 0.26 + 0.10 * float(g % 2)
-			var local := Vector3(-0.62 + float(g) * 0.62, 1.02 + height * 0.5, 1.02)
-			var dish := Scenery.column(self, 0.17 + 0.02 * float(g), height, xf * local, warm, 10)
-			dish.transform = xf * Transform3D(Basis(), local)
-			dish.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			dish.add_to_group("market_read")
-	# One draw for every cloth tab in the square.
+		var special := bool(spec["special"])
+		var cloth_mat: Material = cloth_mats[i % cloth_mats.size()]
+		var colours: Array = goods_sets[i % goods_sets.size()]
+		# 346: the old pass covered each stall with two blank apron boards, front
+		# and back, which read as flat orange walls under the awning. The counter
+		# and shelves are now left open. A striped cloth skirt hangs from the
+		# counter rail to the ground on the front (both faces on the round pavilion),
+		# with an alternating long/short hem that reads as hung cloth, not a board.
+		var sides: Array = [1.0, -1.0] if special else [1.0]
+		for side: float in sides:
+			var front := side * (0.985 if special else 1.035)
+			_stall_box(group, xf, Vector3(2.18, 0.10, 0.08), Vector3(0.0, 0.86, front + side * 0.02), cloth_mat)
+			static_pieces += 1
+			for t in 7:
+				var sx := -0.90 + float(t) * 0.30
+				var cloth_h := 0.74 if t % 2 == 0 else 0.60
+				_valance_bases.append(xf * Transform3D(
+					Basis().scaled(Vector3(0.29 / 0.24, cloth_h / 0.34, 1.0)),
+					Vector3(sx, 0.85 - cloth_h * 0.5, front + side * 0.045)))
+				_valance_colors.append(cloth_mat.albedo_color if t % 2 == 0 else Color("#f1e6c8"))
+		# 346: two wooden trays of piled produce on the counter top, where a child
+		# can see them over the lip. Spheres are 0.21 m across, larger than the old
+		# 0.23 cm orbs, and stand in two layers so the colours carry at 8 m.
+		for slot in 2:
+			var tx := -0.55 + float(slot) * 1.08
+			var tz := 0.58 if special else 0.80
+			_stall_box(group, xf, Vector3(0.60, 0.08, 0.46), Vector3(tx, 0.99, tz), wood)
+			_stall_box(group, xf, Vector3(0.64, 0.06, 0.05), Vector3(tx, 1.03, tz - 0.20), basket)
+			_stall_box(group, xf, Vector3(0.64, 0.06, 0.05), Vector3(tx, 1.03, tz + 0.20), basket)
+			static_pieces += 3
+			for row in 2:
+				for col in 4:
+					var orb := Scenery.orb(group, 0.105, Vector3.ZERO, colours[(row * 4 + col + slot) % colours.size()])
+					var lx := tx - 0.21 + float(col) * 0.14 + (0.03 if row % 2 == 0 else -0.03)
+					var lz := tz - 0.10 + float(row) * 0.20
+					orb.transform = xf * Transform3D(Basis().scaled(Vector3(1.0, 0.92, 1.0)), Vector3(lx, 1.14, lz))
+					orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					orb.add_to_group("market_read")
+					static_pieces += 1
+			for top in 2:
+				var orb := Scenery.orb(group, 0.105, Vector3.ZERO, colours[(slot + top) % colours.size()])
+				orb.transform = xf * Transform3D(Basis(), Vector3(tx - 0.07 + float(top) * 0.14, 1.27, tz))
+				orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				orb.add_to_group("market_read")
+				static_pieces += 1
+		# 346: a basket of the stall's produce on the ground beside the counter, at
+		# child knee height. Ordinary stalls use the outer corner only so the
+		# 170-08 stand and the aisle stay clear; the round pavilion gets both.
+		for corner in ([0, 1] if special else [0]):
+			var local_pt := Vector3((-1.26 if corner == 0 else 1.26), 0.0, 1.18)
+			var wp: Vector3 = xf * local_pt
+			var gy := height_at(wp.x, wp.z)
+			var pot := Scenery.column(group, 0.30, 0.30, Vector3.ZERO, basket, 12)
+			pot.transform = Transform3D(Basis(), Vector3(wp.x, gy + 0.15, wp.z))
+			pot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			pot.add_to_group("market_read")
+			static_pieces += 1
+			for k in 4:
+				var ang := TAU * float(k) / 4.0 + 0.4
+				var orb := Scenery.orb(group, 0.105, Vector3.ZERO, colours[(k + corner) % colours.size()])
+				orb.transform = Transform3D(Basis().scaled(Vector3(1.0, 0.9, 1.0)),
+					Vector3(wp.x + cos(ang) * 0.13, gy + 0.33 + 0.04 * float(k % 2), wp.z + sin(ang) * 0.13))
+				orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				orb.add_to_group("market_read")
+				static_pieces += 1
+		# Cloth fringe hanging from the eave, two long side ribbons and two warm
+		# paper lanterns over each counter. They use the three swaying MultiMeshes
+		# already drawn, so the booth looks alive without a new per-frame pass.
+		for t in 9:
+			var lx := -1.0 + float(t) * 0.25
+			var strip_colour: Color = Color("#f1e6c8") if t % 2 == 0 else cloth
+			_hang_strip(xf * Vector3(lx, 1.96, 1.05), Vector3(0.24, 0.34 + 0.06 * float(t % 3), 0.035), strip_colour, 0.3 + 0.25 * float(t))
+		for side_x: float in [-1.0, 1.0]:
+			_hang_strip(xf * Vector3(side_x * 1.14, 2.02, 0.72), Vector3(0.19, 0.78, 0.035), cloth if side_x < 0.0 else Color("#f1e6c8"), 0.9 + side_x * 0.3)
+			_hang_lantern(xf * Vector3(side_x * 0.80, 1.98, 1.03), 0.24, 0.6 + absf(side_x))
+		for hx: float in [-0.62, 0.60]:
+			var anchor: Vector3 = xf * Vector3(hx, 1.94, 1.08)
+			_hang_fruit(anchor, 0.27, 0.15, (colours[0] as StandardMaterial3D).albedo_color, 0.4 + absf(hx))
+			_hang_fruit(anchor + Vector3(0.10, 0.0, 0.02), 0.34, 0.13, (colours[1] as StandardMaterial3D).albedo_color, 0.7 + absf(hx))
+	# One draw for every cloth stripe and panel in the square.
 	_build_valance()
-	# A barrel against the first stall's outer corner and a crate stack against the
-	# second's: the goods a stall keeps beside it, at the height of a child's knee.
-	_barrel(Vector3(4.42, 0.0, 4.02), wood)
-	var crates := Vector3(8.44, 0.0, 5.24)
-	_crate_stack(crates, wood)
-	Scenery.box(self, Vector3(0.70, 0.34, 0.60), Vector3(crates.x, height_at(crates.x, crates.z) + 1.09, crates.z), wood)
-	for g in 2:
-		Scenery.orb(self, 0.17, Vector3(crates.x - 0.18 + float(g) * 0.36, height_at(crates.x, crates.z) + 1.39, crates.z), cream)
+	# A barrel and crate stack beside the row, out of the aisle now, with produce
+	# on the top crate so the corner reads as goods, not boxes.
+	_barrel(Vector3(4.42, 0.0, 4.02), wood, group, "market_read")
+	var crates := Vector3(4.58, 0.0, 4.86)
+	_crate_stack(crates, wood, group, "market_read")
+	_stall_box_world(group, Vector3(0.66, 0.30, 0.56), Vector3(crates.x, height_at(crates.x, crates.z) + 1.07, crates.z), wood)
+	for g in 3:
+		var orb := Scenery.orb(group, 0.105, Vector3.ZERO, produce_gold if g % 2 == 0 else produce_orange)
+		orb.transform = Transform3D(Basis(), Vector3(crates.x - 0.20 + float(g) * 0.20, height_at(crates.x, crates.z) + 1.31, crates.z))
+		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		orb.add_to_group("market_read")
+	print("READ346 market_dressing lane_discs=%d static_sources=%d valance=%d" % [lane_discs, static_pieces, _valance_bases.size()])
 
 
 func _local_box(xf: Transform3D, size: Vector3, at: Vector3, surface: Material) -> MeshInstance3D:
@@ -1041,6 +1127,23 @@ func _local_box(xf: Transform3D, size: Vector3, at: Vector3, surface: Material) 
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# One group for everything this pass adds to the square, so a probe can hide
 	# it and say whether the stand sees it at all.
+	node.add_to_group("market_read")
+	return node
+
+
+## 346: a box placed in a stall's local frame, collected under the market's static
+## container and tagged market_read.
+func _stall_box(parent: Node3D, xf: Transform3D, size: Vector3, at: Vector3, surface: Material) -> MeshInstance3D:
+	var node := Scenery.box(parent, size, Vector3.ZERO, surface)
+	node.transform = xf * Transform3D(Basis(), at)
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.add_to_group("market_read")
+	return node
+
+
+func _stall_box_world(parent: Node3D, size: Vector3, at: Vector3, surface: Material) -> MeshInstance3D:
+	var node := Scenery.box(parent, size, at, surface)
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.add_to_group("market_read")
 	return node
 
@@ -1138,47 +1241,10 @@ func _market_focal(cloth_base: Material, cream: Material, warm: Material, wood: 
 		for t in [0.22, 0.42, 0.62, 0.80]:
 			_hang_lantern(_rope_at(from, to, 0.30, float(t)), 0.20, float(t) * 2.0 + float(i))
 		_hang_strip(_rope_at(from, to, 0.30, 0.52), Vector3(0.16, 0.36, 0.03), Color("#f1e6c8"), 1.2 + float(i))
-	# Trays of round produce on every stall lip: colour that breaks the timber.
-	for i in VillageStalls.STALLS.size():
-		var spec: Dictionary = VillageStalls.STALLS[i]
-		var at: Vector2 = spec["at"]
-		var sc := float(spec["scale"])
-		var basis := Basis(Vector3.UP, float(spec["yaw"])).scaled(Vector3.ONE * sc)
-		var xf := Transform3D(basis, Vector3(at.x, height_at(at.x, at.y), at.y))
-		var sets: Array = [
-			[produce_orange, produce_gold, market_red],
-			[produce_green, produce_gold, produce_orange],
-			[cream, produce_orange, market_blue],
-			[produce_gold, produce_green, market_red],
-		]
-		var colours: Array = sets[i % sets.size()]
-		for side in [1.0, -1.0]:
-			for slot in 2:
-				var bx := -0.50 + float(slot) * 1.00
-				var tray_local := Vector3(bx, 1.01, side * 1.14)
-				var tray := Scenery.column(group, 0.26, 0.12, Vector3.ZERO, wood, 12)
-				tray.transform = xf * Transform3D(Basis(), tray_local)
-				tray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				tray.add_to_group("market_read")
-				var offs: Array[Vector2] = [Vector2(-0.11, -0.07), Vector2(0.11, -0.07), Vector2(-0.11, 0.07), Vector2(0.11, 0.07)]
-				for p in 4:
-					var local := Vector3(bx + offs[p].x, 1.125 + 0.015 * float(p % 2), side * 1.14 + offs[p].y)
-					var mat: Material = colours[p % 3]
-					var orb := Scenery.orb(group, 0.115, Vector3.ZERO, mat)
-					orb.transform = xf * Transform3D(Basis().scaled(Vector3(1.0, 0.86, 1.0)), local)
-					orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-					orb.add_to_group("market_read")
-		# Two small bunches of goods hanging under each stall's awning edge. Two
-		# bunches of two keep the sway pass to a handful of instances per stall.
-		for hx in [-0.66, 0.66]:
-			for b in 2:
-				var local_top := Vector3(hx + (-0.05 + 0.10 * float(b)), 2.06, 1.26)
-				var top_world: Vector3 = xf * local_top
-				var hmat: Material = colours[(b + 1) % 3]
-				var html := (hmat as StandardMaterial3D).albedo_color.to_html(false)
-				_hang_fruit(top_world, 0.18 + 0.10 * float(b), 0.13 + 0.02 * float(b), Color(html), 0.4 * float(b) + absf(hx))
-	# Ground goods at the way in: barrel, crate stack with a produce tray, and
-	# a second low tray by the other pole.
+	# 346: the stall counters and their goods are dressed with the stalls in
+	# `_market_read` so every tray sits on its own counter and no flat apron board
+	# hides the goods. Ground goods at the way in stay here: barrel, crate stack
+	# with a produce tray.
 	_barrel(Vector3(4.50, 0.0, 12.60), wood, group)
 	var crate_at := Vector3(9.25, 0.0, 11.95)
 	_crate_stack(crate_at, wood, group)
@@ -1362,25 +1428,33 @@ func _build_valance() -> void:
 
 ## A barrel is a wide column with two iron hoops: the same shapes the rest of the
 ## Meadow is built from, at the size a child sees beside a counter.
-func _barrel(at: Vector3, wood: Material, parent: Node3D = null) -> void:
+func _barrel(at: Vector3, wood: Material, parent: Node3D = null, group_name: String = "") -> void:
 	var host: Node3D = self if parent == null else parent
 	var iron := wood
 	var ground := height_at(at.x, at.z)
 	var body := Scenery.column(host, 0.34, 0.86, Vector3(at.x, ground + 0.43, at.z), wood, 12)
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not group_name.is_empty():
+		body.add_to_group(group_name)
 	for y in [0.20, 0.66]:
 		var hoop := Scenery.column(host, 0.355, 0.07, Vector3(at.x, ground + y, at.z), iron, 12)
 		hoop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if not group_name.is_empty():
+			hoop.add_to_group(group_name)
 
 
-func _crate_stack(at: Vector3, wood: Material, parent: Node3D = null) -> void:
+func _crate_stack(at: Vector3, wood: Material, parent: Node3D = null, group_name: String = "") -> void:
 	var host: Node3D = self if parent == null else parent
 	var ground := height_at(at.x, at.z)
 	var lower := Scenery.box(host, Vector3(0.62, 0.56, 0.58), Vector3(at.x, ground + 0.28, at.z), wood)
 	lower.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not group_name.is_empty():
+		lower.add_to_group(group_name)
 	var upper := Scenery.box(host, Vector3(0.50, 0.44, 0.48), Vector3(at.x + 0.06, ground + 0.78, at.z - 0.04), wood)
 	upper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	upper.rotation.y = 0.34
+	if not group_name.is_empty():
+		upper.add_to_group(group_name)
 
 
 ## A small solid foot for the props beside a counter. They sit off every walked
@@ -1425,12 +1499,22 @@ func _bell_read(wood: Material, brass: Material, cream: Material) -> void:
 	cord.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var yoke := Scenery.box(_bell, Vector3(0.46, 0.07, 0.07), Vector3(0.0, -0.26, 0.0), brass)
 	yoke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var body := Scenery.column(_bell, 0.36, 0.54, Vector3(0.0, -0.58, 0.0), brass, 16)
+	# 346: a flared bronze body with a dark rim and a clapper hanging clear below
+	# it. The old straight pale cylinder filled the 170-08 foreground as a blank
+	# cream slab; from the same stand this reads as a bell at 3 m.
+	var bell_mesh := CylinderMesh.new()
+	bell_mesh.top_radius = 0.21
+	bell_mesh.bottom_radius = 0.40
+	bell_mesh.height = 0.56
+	bell_mesh.radial_segments = 16
+	var body := Scenery.place(_bell, bell_mesh, Vector3(0.0, -0.58, 0.0), brass)
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var rim := Scenery.column(_bell, 0.42, 0.075, Vector3(0.0, -0.86, 0.0), wood, 16)
+	rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var cap := Scenery.orb(_bell, 0.16, Vector3(0.0, -0.34, 0.0), brass)
 	cap.scale = Vector3(1.0, 0.58, 1.0)
 	cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var clapper := Scenery.orb(_bell, 0.09, Vector3(0.0, -0.86, 0.0), wood)
+	var clapper := Scenery.orb(_bell, 0.10, Vector3(0.0, -0.99, 0.0), wood)
 	clapper.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	print("READE228 bell=%s" % str(top.round()))
 
