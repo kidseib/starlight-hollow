@@ -347,6 +347,7 @@ func _scenario() -> void:
 	_check(ex.third_person, "and back mid-jump, with the jump still running")
 	_key(KEY_SPACE, false)
 	await _seconds(1.4)
+	_complete()
 
 
 ## The outer edge (metres at the target) of the band where the direct ray misses
