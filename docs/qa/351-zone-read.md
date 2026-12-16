@@ -3,8 +3,9 @@
 Date: 16 December 2026  
 Branch: `godot-development`  
 Start HEAD: `1ba5ffe` (clean, origin equal), version `godot-alpha.11.67`.  
-Commits: `1bee9f0` (Grove art, builder, probes, credits and licence rows) plus
-the record/checkpoint commit on top.  
+Commits: `1bee9f0` (Grove art, builder, probes, credits and licence rows),
+`5070146` (ground-sites audit of the new Grove art), `b3ec1d2` (survey, fix and
+perf record) plus the suite/checkpoint update commit on top.  
 No version bump, export or seal folder touched. Art, layout, dressing, QA tools
 and record docs only.
 
@@ -214,8 +215,20 @@ reads 403 → 407 draws, so draws are not lower at every stand.
   viewport top by 66.6 px, so the feather tip is cropped in that close frame).
 - `qa_340_crouch.gd`: 94 PASS, 0 FAIL, exit 0, run separately on this tree
   (`godot/build/qa/351-crouch-check/`).
-- Full suite: running on this branch at the time of this commit; the totals,
-  timestamp and clean-tree summary are added in the next commit once it ends.
+- Full suite on clean committed tree `5070146` (2026-12-16 04:52:33 UTC):
+  `entries=75 pass-lines=3459 fail-lines=0 exit=0 verdict=SUITE PASSED`; 75
+  logs, 3,459 PASS and 0 FAIL recounted; log dir
+  `godot/build/qa/351-suite2/`. Subtotals: `art_style` 44/0, `game_feel`
+  43/0, `reachability` 126/126 (`REACH327_SUMMARY taken=126/126 failures=0`,
+  128 PASS lines), `bridge_cross` 8/0, `version_stamp` 9/0, `ground_sites`
+  50/0.
+- The first suite run on `1bee9f0` read 3,456 pass lines: removing the three
+  shared Grove layers (`_build_mushrooms` stems and caps, `_build_petals`) also
+  removed the three per-layer checks `qa_ground_sites.gd` used to count in
+  the Grove. `qa_ground_sites.gd` now audits the replacement art with the same
+  ground-only rule: `GroveStorycaps` 11 instances / 0 proud, `GroveEdges` 18
+  instances / 0 proud, and the shrine foot 0.000 m from ground. The probe
+  stays at 50 PASS and 0 FAIL; no existing check was removed or loosened.
 
 ## 7. Could not prove
 
