@@ -70,7 +70,7 @@ def place(at):
     return (at[0], at[2], at[1])
 
 
-def bevel(obj, width=0.035, segments=2):
+def bevel(obj, width=0.035, segments=1):
     mod = obj.modifiers.new("bev", "BEVEL")
     mod.width = width
     mod.segments = segments
@@ -218,8 +218,9 @@ def bridge():
         box("Voussoir%d" % i, (0.46, 0.52, 2.0 * HALF_WIDTH + 0.22),
             (x, y, 0), stone, rot=(0, math.pi * 0.5 - angle, 0), bev=0.03)
     box("Keystone", (0.52, 0.66, 2.0 * HALF_WIDTH + 0.30), (0, -0.10, 0), stone_light, bev=0.04)
-    # 347: the arch ring is dark and the keystone light, so the curve reads
-    # against the pale deck and the water instead of one flat stone slab.
+    # 347: the keystone is light stone over the existing medium-stone arch
+    # ring, so the curve reads against the pale deck and the water instead of
+    # one flat stone slab.
     for side in (-1, 1):
         box("KeystoneMedallion%+d" % side, (0.30, 0.30, 0.06),
             (0, -0.10, side * (HALF_WIDTH + 0.16)), copper)

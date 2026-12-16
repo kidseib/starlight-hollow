@@ -1735,25 +1735,11 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 			arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			arm.add_to_group("bridge_arch")
 			arm.add_to_group("deck_chevron")
-	# 334: two warm lantern posts mark the near entry, with low posts and a rope
-	# along both bank shoulders, so the crossing reads before the deck starts.
+	# 334: low posts and a rope along both bank shoulders, so the crossing reads
+	# before the deck starts. 349 removed the old 334 tall entry posts: they
+	# stood 0.1 m beside the 347 threshold posts and made the mouth read as two
+	# pairs; the 347 pair is now the one tall lit post each side.
 	for side in [-1.0, 1.0]:
-		var entry: Vector3 = PondBridgeFrame.CENTRE + along * 7.05 + across * (2.55 * side)
-		var ey := height_at(entry.x, entry.z)
-		var ep := Vector3(entry.x, ey, entry.z)
-		var entry_post := Scenery.column(body, 0.085, 2.72, ep + Vector3.UP * 1.36, wood, 7)
-		entry_post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		entry_post.add_to_group("bridge_arch")
-		var entry_base := Scenery.column(body, 0.16, 0.24, ep + Vector3.UP * 0.12, stone, 8)
-		entry_base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		entry_base.add_to_group("bridge_arch")
-		var entry_lamp := Scenery.orb(body, 0.24, ep + Vector3.UP * 2.86, warm)
-		entry_lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		entry_lamp.add_to_group("bridge_arch")
-		var entry_cap := Scenery.column(body, 0.11, 0.08, ep + Vector3.UP * 3.08, wood, 6)
-		entry_cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		entry_cap.add_to_group("bridge_arch")
-		_hang_strip(ep + Vector3.UP * 2.50 + across * (0.26 * side), Vector3(0.24, 0.62, 0.035), Color("#a8322a") if side < 0.0 else Color("#d99a4e"), 0.4 + 0.3 * side)
 		var low_a: Vector3 = PondBridgeFrame.CENTRE + along * 6.75 + across * (1.98 * side)
 		var low_b: Vector3 = PondBridgeFrame.CENTRE + along * 8.45 + across * (1.98 * side)
 		var pa := Vector3(low_a.x, height_at(low_a.x, low_a.z), low_a.z)
