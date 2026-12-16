@@ -476,3 +476,40 @@ adds a collider, light, script or story line.
   this pass. The Cove's existing lighthouse, station and puzzle frames, ground,
   trails, pickups, find, lantern, portal, friends and sky-static hills are
   existing credited work and are not replaced.
+
+## Project-generated Words read pass (piece 362)
+
+- `godot/assets/models/words-storysong-arch.glb` — original project work,
+  Blender 4.5.3, 1 surface, 1 vertex-colour layer, 3,152 triangles, 272,000
+  bytes, SHA-256
+  `7e3329a2dadda3f567613a6bf086814cc2c31ac1e3260f250fa8f2e17f77182b`.
+  Built from `tools/blender/build_words_theatre.py`, SHA-256
+  `d843a78e036bba30520f17d1eeafaaca5a790999900bbe5c6c0b45d8d051fcd9`.
+- Covered parts: a grand storybook theatre front that frames the existing
+  Storysong Glade puppet stage — twin coral-and-cream towers with cream
+  pilasters, inset panels with coral and gold diamonds, stepped teal and coral
+  roofs, gold finials and pole pennants, a coral beam with gold and cream
+  trims, a nine-scoop cream-and-coral scalloped valance with gold dots, two
+  teal hanging banners with gold bars and tassels, a gold sun with twelve
+  alternating gold and coral rays and a cream crescent moon on the crest (front
+  and back, so it reads from the south trail and from the north), and gold
+  stars on the beam. One surface, one vertex-colour layer, one shared runtime
+  material; it adds no collider, light or script.
+- Runtime dressing in `godot/world/adventure/island_runtime.gd`
+  (`_add_words_dress`, `_add_words_trails`, `_add_words_read_362`): the arch is
+  placed at `(0, ground, 14)`, scaled 0.80, centred on and under the existing
+  stage landmark (8.28 m wide, 8.66 m tall including the crest), with
+  `cast_shadow` off. The Words-only bunting family is 6 poles, 75 rope
+  segments, 68 prism flag pennants and 6 gold glowing knobs in four MultiMeshes
+  (no collider, light or script). The shared pale cream cube kerb is removed
+  from the arrival and trails (30 + 175 boxes, the edge-block family Grove also
+  had) and replaced by 205 round vertex-coloured song pebbles in two MultiMeshes
+  (30 dress, 175 trail; `SphereMesh` 10×5; coral, cream, gold, sage and teal;
+  same lines and the same RNG draw sequence).
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The Words zone's existing stage (`storysong-stage.glb`, 11 meshes),
+  stage pennant, gate, lanterns, pickups, find, friends, portal and ground are
+  existing credited work and are not replaced.

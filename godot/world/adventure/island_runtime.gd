@@ -306,6 +306,7 @@ func _ready() -> void:
 		_add_words_dress()
 		_add_words_frame()
 		_add_words_trails()
+		_add_words_read_362()
 	if id == "grove":
 		_add_grove_edges()
 		_add_grove_read_351()
@@ -2343,22 +2344,40 @@ func _add_words_dress() -> void:
 		bush_material.vertex_color_use_as_albedo = true
 		bush_material.roughness = 0.85
 		_dress_multimesh("WordsDressBushes", bush_mesh, bushes, bush_material, bush_colors, false, words_dress)
-	# 3. The kerb: warm sand stones on both sides of the worn way, so the path has
-	#    an edge a child can follow at dusk.
+	# 3. 362: the pale cube kerb that filled every trail was the shared edge-block
+	#    family the Grove also carried; it read as scattered sugar cubes across
+	#    the glade. The way now has its own family: smooth, low, round "song
+	#    pebbles" in the zone's coral, cream, gold, sage and teal. Same lines and
+	#    same rng draws as before, so every later batch keeps its place.
 	var kerb: Array[Transform3D] = []
+	var kerb_colors: Array[Color] = []
+	var pebble_palette: Array[Color] = [
+		leaf, edge.lerp(Color("#ffffff"), 0.55), gold.lerp(Color("#ffffff"), 0.22),
+		Color("#9fbf7a"), Color("#6fb8a8"),
+	]
 	for side: float in [-1.0, 1.0]:
 		var kerb_z := 24.6
 		while kerb_z < 34.0:
 			var kerb_x: float = side * 3.35 + rng.randf_range(-0.12, 0.12)
 			if free_spot.call(kerb_x, kerb_z):
 				var size := rng.randf_range(0.30, 0.40)
-				var basis := Basis(Vector3.UP, rng.randf_range(-0.30, 0.30)).scaled(Vector3(size, size * rng.randf_range(0.8, 1.1), size * 0.9))
+				var yaw := rng.randf_range(-0.30, 0.30)
+				var lift := rng.randf_range(0.8, 1.1)
+				var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size * 1.55, size * 0.42 * lift, size * 1.15))
 				kerb.append(Transform3D(basis, Vector3(kerb_x, _dress_ground(kerb_x, kerb_z) + 0.04, kerb_z)))
+				kerb_colors.append(pebble_palette[kerb.size() % pebble_palette.size()])
 			kerb_z += rng.randf_range(0.58, 0.72)
 	if not kerb.is_empty():
-		var kerb_mesh := BoxMesh.new()
-		kerb_mesh.size = Vector3(1.0, 1.0, 1.0)
-		_dress_multimesh("WordsDressKerb", kerb_mesh, kerb, Scenery.material(edge.lerp(Color("#ffffff"), 0.62), 0.30), [], true, words_dress)
+		var kerb_mesh := SphereMesh.new()
+		kerb_mesh.radius = 0.5
+		kerb_mesh.height = 1.0
+		kerb_mesh.radial_segments = 10
+		kerb_mesh.rings = 5
+		var kerb_material := StandardMaterial3D.new()
+		kerb_material.albedo_color = Color.WHITE
+		kerb_material.vertex_color_use_as_albedo = true
+		kerb_material.roughness = 0.82
+		_dress_multimesh("WordsDressPebbles", kerb_mesh, kerb, kerb_material, kerb_colors, false, words_dress)
 	# 4. Boulders in the trunk-brown stone: dark against the straw, so the field has
 	#    a third value and not only light and mid.
 	var boulders: Array[Transform3D] = []
@@ -2600,6 +2619,13 @@ func _add_words_trails() -> void:
 	#    the way; past the bowl the way had no edge at all, which is most of what
 	#    made the far frames read as a sheet.
 	var kerb: Array[Transform3D] = []
+	var kerb_colors: Array[Color] = []
+	var pebble_palette: Array[Color] = [
+		AdventureContent.color(int(definition.palette.get("leaf", 0xFF9A76))),
+		edge.lerp(Color("#ffffff"), 0.55),
+		gold.lerp(Color("#ffffff"), 0.22),
+		Color("#9fbf7a"), Color("#6fb8a8"),
+	]
 	# The trails fan out from the stage, so four of them run within a few degrees
 	# of each other and their kerbs would draw parallel rows of stones across the
 	# open field. Longest first, and a route keeps only if it is a new arm: the
@@ -2625,8 +2651,11 @@ func _add_words_trails() -> void:
 					if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
 						continue
 					var size := rng.randf_range(0.32, 0.44)
-					var basis := Basis(Vector3.UP, rng.randf_range(-0.35, 0.35)).scaled(Vector3(size, size * rng.randf_range(0.8, 1.1), size * 0.9))
+					var yaw := rng.randf_range(-0.35, 0.35)
+					var lift := rng.randf_range(0.8, 1.1)
+					var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size * 1.55, size * 0.42 * lift, size * 1.15))
 					kerb.append(Transform3D(basis, Vector3(point.x, _dress_ground(point.x, point.y) + 0.04, point.y)))
+					kerb_colors.append(pebble_palette[kerb.size() % pebble_palette.size()])
 	# 2. Straw banks on the same walks, and drifts out in the far bands away from
 	#    any trail, so the floor is not one value whichever way the child turns.
 	var straw: Array[Transform3D] = []
@@ -2660,9 +2689,16 @@ func _add_words_trails() -> void:
 	if not straw.is_empty():
 		_dress_multimesh("WordsTrailStraw", clump_mesh, straw, clump_material, straw_colors, false, words_dress)
 	if not kerb.is_empty():
-		var kerb_mesh := BoxMesh.new()
-		kerb_mesh.size = Vector3(1.0, 1.0, 1.0)
-		_dress_multimesh("WordsTrailKerb", kerb_mesh, kerb, Scenery.material(edge.lerp(Color("#ffffff"), 0.62), 0.30), [], true, words_dress)
+		var kerb_mesh := SphereMesh.new()
+		kerb_mesh.radius = 0.5
+		kerb_mesh.height = 1.0
+		kerb_mesh.radial_segments = 10
+		kerb_mesh.rings = 5
+		var kerb_material := StandardMaterial3D.new()
+		kerb_material.albedo_color = Color.WHITE
+		kerb_material.vertex_color_use_as_albedo = true
+		kerb_material.roughness = 0.82
+		_dress_multimesh("WordsTrailPebbles", kerb_mesh, kerb, kerb_material, kerb_colors, false, words_dress)
 	# 3. Boulders out in the far bands: a dark value at eye level, so the flat green
 	#    has something to sit against and the horizon is not a clean line.
 	var boulders: Array[Transform3D] = []
@@ -2827,6 +2863,150 @@ func _add_words_frame() -> void:
 	gate_light.position = Vector3(0.0, 2.32, 0.0)
 	gate.add_child(gate_light)
 	print("WORDS_FRAME boulders=%d stones=%d canopy=%d gate=1" % [rocks.size(), stones.size(), leaves.size()])
+
+
+## 362: the Words look pass. The glade's stage was a small box behind a wider
+## gate and its trails were edged with the shared pale cube kerb. This adds one
+## aimable landmark on the walking line — a grand storybook theatre arch that
+## frames the existing stage, built by tools/blender/build_words_theatre.py —
+## plus the glade's own prop family no other zone has: strings of festival
+## bunting on tall poles along the way in. The stage, its colliders, ray target,
+## pennant and wonder line are untouched. Everything here is decoration with no
+## collider, ZapTarget, light, script or per-frame work.
+func _add_words_read_362() -> void:
+	if not is_instance_valid(words_dress):
+		return
+	var base := _ground_at(0.0, 14.0)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+	var arch_scene := load("res://assets/models/words-storysong-arch.glb") as PackedScene
+	var arch_ok := false
+	if arch_scene != null:
+		var arch := arch_scene.instantiate() as Node3D
+		arch.name = "WordsStoryArch"
+		arch.position = Vector3(0.0, base, 14.0)
+		# 0.80 keeps the whole crest inside the arrival chase-camera frame with
+		# margin while the arch still rises to 8.66 m and spans 8.28 m, wider and
+		# nearly three times taller than the 7.5 m by 3.1 m gate in front of it.
+		arch.scale = Vector3.ONE * 0.80
+		words_dress.add_child(arch)
+		for item in _mesh_nodes(arch):
+			item.material_override = mat
+			item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		arch_ok = true
+	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0xA9744F)))
+	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE9C08A)))
+	var leaf := AdventureContent.color(int(definition.palette.get("leaf", 0xFF9A76)))
+	var gold := AdventureContent.color(int(definition.palette.get("crystal", 0xFFE08A)))
+	# Bunting poles: two just inside the gate either side of the way in, two
+	# outside the gate posts, and two beside the theatre wings. All six are
+	# clear of the worn way and the gate posts.
+	var pole_specs := [
+		[Vector2(-4.4, 23.0), 4.9], [Vector2(4.4, 23.0), 4.9],
+		[Vector2(-7.6, 27.4), 4.6], [Vector2(7.6, 27.6), 4.6],
+		[Vector2(-6.2, 16.6), 4.6], [Vector2(6.2, 16.6), 4.6],
+	]
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.06
+	pole_mesh.bottom_radius = 0.085
+	pole_mesh.height = 1.0
+	pole_mesh.radial_segments = 8
+	var pole_material := Scenery.material(edge.lerp(trunk, 0.30), 0.35)
+	var pole_spots: Array[Transform3D] = []
+	var tops: Array[Vector3] = []
+	for spec: Array in pole_specs:
+		var p: Vector2 = spec[0]
+		var tall: float = float(spec[1])
+		var ground := _dress_ground(p.x, p.y)
+		pole_spots.append(Transform3D(Basis().scaled(Vector3(1.0, tall, 1.0)), Vector3(p.x, ground + tall * 0.5, p.y)))
+		tops.append(Vector3(p.x, ground + tall, p.y))
+	_dress_multimesh("WordsBuntingPoles", pole_mesh, pole_spots, pole_material, [], false, words_dress)
+	var knob_mesh := SphereMesh.new()
+	knob_mesh.radius = 0.15
+	knob_mesh.height = 0.30
+	knob_mesh.radial_segments = 8
+	knob_mesh.rings = 4
+	var knob_material := StandardMaterial3D.new()
+	knob_material.albedo_color = gold.lerp(Color("#ffffff"), 0.30)
+	knob_material.emission_enabled = true
+	knob_material.emission = gold
+	knob_material.emission_energy_multiplier = 1.1
+	var knob_spots: Array[Transform3D] = []
+	for top: Vector3 in tops:
+		knob_spots.append(Transform3D(Basis(), top + Vector3(0, 0.06, 0)))
+	_dress_multimesh("WordsBuntingKnobs", knob_mesh, knob_spots, knob_material, [], false, words_dress)
+
+	# Spans: a cross-line over the way between the two inner poles, a long line
+	# from each theatre tower to its inner pole, a short line to each outer pole,
+	# and a short line from each tower shoulder to the pole by its wing.
+	var spans := [
+		[tops[0], tops[1], 0.65],
+		[Vector3(-3.24, base + 5.96, 14.0), tops[0], 0.95],
+		[Vector3(3.24, base + 5.96, 14.0), tops[1], 0.95],
+		[tops[0], tops[2], 0.45],
+		[tops[1], tops[3], 0.45],
+		[Vector3(-3.24, base + 4.96, 14.2), tops[4], 0.32],
+		[Vector3(3.24, base + 4.96, 14.2), tops[5], 0.32],
+	]
+	var rope_mesh := CylinderMesh.new()
+	rope_mesh.top_radius = 0.022
+	rope_mesh.bottom_radius = 0.022
+	rope_mesh.height = 1.0
+	rope_mesh.radial_segments = 5
+	var rope_spots: Array[Transform3D] = []
+	var flag_mesh := PrismMesh.new()
+	flag_mesh.size = Vector3(0.34, 0.42, 0.035)
+	flag_mesh.left_to_right = 0.5
+	var flag_material := StandardMaterial3D.new()
+	flag_material.albedo_color = Color.WHITE
+	flag_material.vertex_color_use_as_albedo = true
+	flag_material.roughness = 0.90
+	flag_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var flag_spots: Array[Transform3D] = []
+	var flag_colors: Array[Color] = []
+	var flag_palette: Array[Color] = [
+		leaf, gold, Color("#fff2d0"), Color("#9fbf7a"), Color("#6fb8a8"), Color("#c2a6f0"),
+	]
+	for span: Array in spans:
+		var a: Vector3 = span[0]
+		var b: Vector3 = span[1]
+		var sag: float = float(span[2])
+		var flat_len := Vector2(b.x - a.x, b.z - a.z).length()
+		var steps := maxi(4, int(round(flat_len / 0.60)))
+		var prev := a
+		for j in range(1, steps + 1):
+			var t := float(j) / float(steps)
+			var here := a.lerp(b, t) - Vector3(0.0, sag * 4.0 * t * (1.0 - t), 0.0)
+			var mid := (prev + here) * 0.5
+			var d := here - prev
+			if d.length() > 0.001:
+				rope_spots.append(Transform3D(Basis(Quaternion(Vector3.UP, d.normalized())).scaled(Vector3(1.0, maxf(d.length(), 0.01), 1.0)), mid))
+			prev = here
+			if j < steps:
+				var dir := Vector3(b.x - a.x, 0.0, b.z - a.z)
+				if dir.length() > 0.01:
+					var x_axis := dir.normalized()
+					var y_axis := -Vector3.UP
+					var z_axis := x_axis.cross(y_axis)
+					var basis := Basis(x_axis, y_axis, z_axis)
+					flag_spots.append(Transform3D(basis, here - Vector3(0.0, 0.215, 0.0)))
+					flag_colors.append(flag_palette[flag_spots.size() % flag_palette.size()])
+	_dress_multimesh("WordsBuntingRopes", rope_mesh, rope_spots, pole_material, [], false, words_dress)
+	_dress_multimesh("WordsBuntingFlags", flag_mesh, flag_spots, flag_material, flag_colors, false, words_dress)
+	var pebbles := 0
+	for nm in ["WordsDressPebbles", "WordsTrailPebbles"]:
+		var node: Node = find_child(nm, true, false)
+		if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null:
+			pebbles += (node as MultiMeshInstance3D).multimesh.instance_count
+	print("WORDS_READ_362 arch=%s poles=%d ropes=%d flags=%d pebbles=%d" % [
+		str(arch_ok), pole_spots.size(), rope_spots.size(), flag_spots.size(), pebbles,
+	])
 
 
 ## The perch at (14, 24) is where the wind column pays the climb, and it is in
