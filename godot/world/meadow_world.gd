@@ -1523,11 +1523,11 @@ func ring_bell() -> void:
 	_bell_swing = 1.0
 
 
-## The far bank, made the goal from the near bank: a pale stone way out of the
-## deck, a timber arch over the path through it, and a warm lantern hung under the
-## arch — the bright point the eye crosses to. Everything sits on the walked path
-## (path 4 runs (-15, 5) to (-20, 0)), and only the two posts collide, at 2.20 m
-## either side of the line, outside the 2.15 m path corridor.
+## The far bank, made the goal from the near bank (built in `_bridge_read`): five
+## pale stone slabs step out of the deck, then a gate of two pale stone posts at
+## 2.45 m either side of the line, a stone beam with an ochre banner and crest,
+## and the warm lantern hung under the beam. The gate adds no collider; only the
+## deck body collides, so the 2.15 m path corridor stays open.
 ## Where the far-bank gate stands. One owner, so the probe that judges the far
 ## bank and the world that builds it cannot drift apart.
 func arch_point() -> Vector3:
