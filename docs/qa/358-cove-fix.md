@@ -346,7 +346,38 @@ against 356 after is the new shader's tone and ripple (10.35% / 7.41% / 8.79%).
 
 ## 8. Gates and suite
 
-<<SUITE_SECTION>>
+- **Clean-tree full suite** on commit
+  `4c6c374b3a050ad3c24d46e89b4c421a67a8949a` (tree clean; the only later
+  commit is this record update): `powershell.exe -NoProfile
+  -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out
+  build/qa/358-suite`. `godot/build/qa/358-suite/suite-summary.txt`:
+  `suite run 2026-12-16 11:45:43 UTC`, `commit=4c6c374...`,
+  `tree=clean`, `entries=75`, `pass-lines=3459`, `fail-lines=0`, `exit=0`,
+  `verdict=SUITE PASSED`. Recount of the 75 logs: **3,459 `^PASS`, 0
+  `^FAIL`**, and 0 logs with `SCRIPT ERROR`. Subtotals: `art_style` **44/0**,
+  `game_feel` **43/0**, `reachability` **128 checks / 0 failures**
+  (`QA qa_327_reach: 128 check(s), 0 failure(s)`; the brief wrote 126/126 but
+  the gate reports 128 checks / 0 failures — same as the 357 suite — and the
+  suite total is the required 3,459), `bridge_cross` **8/0**,
+  `ground_sites` **50/0**, `version_stamp` **9/0**.
+- **Separate Cove check** on the same clean `4c6c374` tree (`qa.ps1 -Out
+  build/qa/358-check -Scenario tools/qa/qa_356_cove_check.gd`):
+  `qa_356_cove_check: 90 check(s), 0 failure(s)` — **90 PASS / 0 FAIL, exit
+  0** (`godot/build/qa/358-check/qa_356_cove_check.log`), including
+  `COVE356_SHADOW geometry_nodes=9 mesh_nodes=3 multimesh_nodes=6
+  all_shadow_off=true`.
+- **Crouch gate** on the same clean tree (`qa.ps1 -Out build/qa/358-crouch
+  -Scenario tools/qa/qa_340_crouch.gd`): `qa_340_crouch: 94 check(s), 0
+  failure(s)` — **94 PASS / 0 FAIL, exit 0**
+  (`godot/build/qa/358-crouch/qa_340_crouch.log`).
+- **Positions probe** (section 3): **11 checks / 0 failures, exit 0**, 199
+  `POS356_*` lines, identical 0-line diff between the `f2750c8` extract and
+  the 358 tree. It ran on the `6d8325d` tree; the runtime files it reads have
+  not changed since `20f0da2`.
+- `qa_356_cove_check` and `qa_340_crouch` are not suite entries (the 75-entry
+  list is unchanged), so they ran with `-Scenario` on the same clean commit.
+  `godot/VERSION` is still `godot-alpha.11.67`; no version, export or seal
+  change.
 
 ## 9. Could not prove
 
