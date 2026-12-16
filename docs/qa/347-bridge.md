@@ -209,9 +209,10 @@ stand.
 
 - Means: **before 55.7 near / 59.0 mid fps; after 56.6 near / 58.6 mid fps.**
   The after means are +0.9 fps near and −0.5 fps mid against before, inside the
-  53.4–61.0 fps run-to-run spread on a host whose logged CPU load moved between
-  11% and 31%. The old untrimmed tree's matched after mean was 54.7 / 53.5 fps;
-  the trimmed tree is above that, but host conditions differed, so this is not a
+  53.4–61.0 fps run-to-run spread on a host whose stand readings moved between
+  11% and 31% (one run-start sample in before-b logged 40%; 350 audit note).
+  The old untrimmed tree's matched after mean was 54.7 / 53.5 fps; the trimmed
+  tree is above that, but host conditions differed, so this is not a
   controlled before/after-349 comparison. The trim recovered the primitive cost
   and no 3–5% frame cost is visible in these means; I cannot prove a zero cost
   from eight runs (see §6).

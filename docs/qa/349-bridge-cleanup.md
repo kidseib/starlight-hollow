@@ -42,8 +42,8 @@ so the frame showed the banner underside and not the gate crest.
 **Done:** in `godot/tools/qa/qa_347_bridge_views.gd` the far-gate stand moved
 from `BRIDGE - along * (RAMP_OUT + 0.05)` to `BRIDGE - along * (DECK_HALF + 0.4
 + 2.6 + 6.5)` — 6.5 m beyond the gate line on the far bank — and now aims at
-the gate line at `ground + 5.6 m`, so the third-person camera looks back up at
-the gate. The header comment is updated. Only `347-far-gate` changed as a
+`world.arch_point()` (the probe's gate point, 0.4 m beyond the gate line) at
+`ground + 5.6 m`, so the third-person camera looks back up at the gate. The header comment is updated. Only `347-far-gate` changed as a
 stand; all five after stills were re-shot because the model trim and post
 removal also changed the other frames.
 
@@ -126,8 +126,9 @@ also in each log.
 
 - **Means:** before **55.7** near / **59.0** mid fps; after **56.6** near /
   **58.6** mid fps. Change after − before: **+0.9 fps near, −0.5 fps mid**,
-  inside the 53.4–61.0 fps run-to-run spread and a host whose logged CPU load
-  moved between 11% and 31% over the sequence.
+  inside the 53.4–61.0 fps run-to-run spread and stand host-load readings of
+  11–31% over the sequence (one run-start sample, before-b, logged 40%; 350
+  audit note).
 - Compared with the audit's untrimmed after mean (54.65 near / 53.5 mid), the
   trimmed tree is higher on both stands, but host conditions differed, so that
   is context, not a controlled pair.
@@ -155,7 +156,7 @@ opened from a downscaled JPEG copy; the originals are 1280×720 / 1920×1050.
 | `347-looking-back` | `godot/build/qa/349-views/347-looking-back.png` | From the crown looking to the near bank: open rails with water both sides, red chevrons on the deck, the near-bank path and busy market stalls, canopy and trees beyond, tan creature at left. The near bank reads as a place to come from. |
 | `347-far-gate` | `godot/build/qa/349-views/347-far-gate.png` | From 6.5 m beyond the gate looking back: the full gate with two pale lamp posts, stone beam, amber banner with cream band, crest mast, two flags, two long streamers, and the warm orb with halo ring at the top; bridge deck behind the child in the foreground. This stand is fixed. |
 | `347-side` | `godot/build/qa/349-views/347-side.png` | Free camera 2.2 m above near-bank ground: the stone bridge from outside over cyan water, open balustrade, four corner lantern posts with lamps, timber handrail, deck and ramps, far gate banner and crest flags/orb/halo and amber lantern tower behind. The arch ring and keystone are still hidden by the deck from this height. |
-| `170-09-bridge-lantern-lit` | `godot/build/qa/349-packed/170-09-bridge-lantern-lit.png` | Packed 170 framing, child on the deck facing the far gate: open rails with water on both sides, red chevron, gate posts with lamps, banner, crest flags/streamers and crest orb at the top, vines/leaf canopy still covering the lower gate and right side. No duplicate mouth posts in this view. |
+| `170-09-bridge-lantern-lit` | `godot/build/qa/349-packed/170-09-bridge-lantern-lit.png` | Packed 170 framing, child on the deck facing the far gate: open rails with water visible on the left side (the right rail is beside vine leaves; 350 audit note), red chevron, gate posts with lamps, banner, crest flags/streamers and crest orb at the top, vines/leaf canopy still covering the lower gate and right side. No duplicate mouth posts in this view. |
 
 ## 3. Checks and suite totals
 
@@ -189,8 +190,9 @@ opened from a downscaled JPEG copy; the originals are 1280×720 / 1920×1050.
 - A child's (or any human's) read of the bridge. Every still judgement above
   is an adult looking at opened images; there is no child playtest.
 - A zero frame cost. Eight matched runs have equal means inside run-to-run
-  noise (+0.9 fps near, −0.5 fps mid) on a host whose logged CPU load moved
-  11–31%; only two stands were sampled and no profiler split was taken.
+  noise (+0.9 fps near, −0.5 fps mid) on a host whose stand readings moved
+  11–31% (before-b run-start logged 40%; 350 audit note); only two stands were
+  sampled and no profiler split was taken.
 - That the bridge reads as a high drop: the deck is still about 0.36 m above
   the pond and the deck, collider and ramps were not changed.
 - That the story vines and the bright pickup orb no longer crowd the gate and
