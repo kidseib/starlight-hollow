@@ -1545,6 +1545,52 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	body.name = "PondBridgeRead"
 	add_child(body)
 	var far_end := PondBridgeFrame.CENTRE - along * (PondBridgeFrame.DECK_HALF + 0.4)
+	var yaw := atan2(-across.z, across.x)
+	# 347: the near bank gets a readable mouth: two tall timber posts on stone
+	# feet, warm lanterns, a sagging rope with seven cloth flags, and a stone
+	# threshold across the path. The posts sit outside the 2.15 m walk corridor,
+	# so they frame the way without adding a collider or narrowing the path.
+	var threshold := Node3D.new()
+	threshold.name = "BridgeThreshold347"
+	body.add_child(threshold)
+	var near_at := PondBridgeFrame.CENTRE + along * 6.95
+	var near_ground := height_at(near_at.x, near_at.z)
+	var rope_a := Vector3.ZERO
+	var rope_b := Vector3.ZERO
+	for side in [-1.0, 1.0]:
+		var foot: Vector3 = near_at + across * (2.45 * side)
+		foot.y = height_at(foot.x, foot.z)
+		var base := Scenery.column(threshold, 0.18, 0.42, foot + Vector3.UP * 0.21, stone, 8)
+		base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		base.add_to_group("bridge_threshold")
+		var post := Scenery.column(threshold, 0.105, 3.30, foot + Vector3.UP * 1.65, wood, 7)
+		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		post.add_to_group("bridge_threshold")
+		var lamp := Scenery.orb(threshold, 0.27, foot + Vector3.UP * 3.38, warm)
+		lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		lamp.add_to_group("bridge_threshold")
+		var cap := Scenery.column(threshold, 0.12, 0.09, foot + Vector3.UP * 3.62, wood, 6)
+		cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cap.add_to_group("bridge_threshold")
+		var top := foot + Vector3.UP * 3.18
+		if side < 0.0:
+			rope_a = top
+		else:
+			rope_b = top
+	var slab_at := Vector3(near_at.x, near_ground + 0.04, near_at.z)
+	var threshold_slab := Scenery.box(threshold, Vector3(4.60, 0.08, 0.55), slab_at, stone)
+	threshold_slab.transform = Transform3D(Basis(Vector3.UP, yaw), slab_at)
+	threshold_slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	threshold_slab.add_to_group("bridge_threshold")
+	_rope_between(rope_a, rope_b, 0.24, cloth_base, 6, "bridge_threshold", threshold)
+	var flag_colours := [market_red, cream, market_amber]
+	for i in 7:
+		var t := float(i + 1) / 8.0
+		var at := _rope_at(rope_a, rope_b, 0.24, t) + Vector3.DOWN * 0.17
+		var flag := Scenery.box(threshold, Vector3(0.22, 0.30, 0.03), at, flag_colours[i % 3])
+		flag.transform = Transform3D(Basis(Vector3.UP, yaw), at)
+		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		flag.add_to_group("bridge_threshold")
 	for i in 5:
 		var at := far_end - along * (0.80 + 0.74 * float(i))
 		var slab := Scenery.column(body, 0.48, 0.03, Vector3(at.x, height_at(at.x, at.z) + 0.02, at.z), stone, 10)
@@ -1554,58 +1600,82 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	# at 18 m a gate has to be big to be a gate.
 	var arch := far_end - along * 2.6
 	var ground := height_at(arch.x, arch.z)
-	var yaw := atan2(-across.z, across.x)
+	# 347: the far gate is taller and wider, so its crest, flags and orb clear
+	# the foreground vines from the middle of the span. The posts stay at 2.45 m
+	# either side of the line, outside the 2.15 m walk corridor.
+	var post_height := 4.35
 	for side in [-1.0, 1.0]:
 		var foot: Vector3 = arch + across * (2.45 * side)
 		foot.y = height_at(foot.x, foot.z)
 		# Pale stone, not timber: dark posts vanished into the dark hedge behind
 		# them, and a gate the far bank does not show is not a gate.
-		var post := Scenery.column(body, 0.22, 3.70, foot + Vector3(0.0, 1.85, 0.0), stone, 9)
+		var post := Scenery.column(body, 0.22, post_height, foot + Vector3(0.0, post_height * 0.5, 0.0), stone, 9)
 		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		post.add_to_group("bridge_arch")
-		var base := Scenery.column(body, 0.36, 0.30, foot + Vector3(0.0, 0.15, 0.0), stone, 9)
+		var base := Scenery.column(body, 0.40, 0.40, foot + Vector3(0.0, 0.20, 0.0), stone, 9)
 		base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		base.add_to_group("bridge_arch")
 		# A warm lamp on each post's head: two points of light make a gateway
 		# where one makes a lamp.
-		var head := Scenery.orb(body, 0.31, foot + Vector3(0.0, 3.70, 0.0), warm)
+		var head := Scenery.orb(body, 0.34, foot + Vector3(0.0, post_height, 0.0), warm)
 		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		head.add_to_group("bridge_arch")
 
-	var beam_at := Vector3(arch.x, ground + 3.62, arch.z)
-	var beam := Scenery.box(body, Vector3(5.90, 0.30, 0.30), beam_at, stone)
+	var beam_at := Vector3(arch.x, ground + 4.25, arch.z)
+	var beam := Scenery.box(body, Vector3(6.20, 0.34, 0.34), beam_at, stone)
+	beam.name = "BridgeGateBeam"
 	beam.transform = Transform3D(Basis(Vector3.UP, yaw), beam_at)
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	beam.add_to_group("bridge_arch")
 	# 334: a bright ochre cloth banner with a cream band, and a tall crest above
 	# the lintel, so the far end is a landmark from the near bank even when the
-	# low foreground vines sit beside the view.
-	var banner := Scenery.box(body, Vector3(3.80, 0.95, 0.07), Vector3(arch.x, ground + 3.05, arch.z), market_amber)
-	banner.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(arch.x, ground + 3.05, arch.z))
+	# low foreground vines sit beside the view. 347 raised and widened it.
+	var banner_at := Vector3(arch.x, ground + 3.55, arch.z)
+	var banner := Scenery.box(body, Vector3(4.40, 1.15, 0.08), banner_at, market_amber)
+	banner.transform = Transform3D(Basis(Vector3.UP, yaw), banner_at)
 	banner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	banner.add_to_group("bridge_arch")
-	var band := Scenery.box(body, Vector3(3.60, 0.17, 0.085), Vector3(arch.x, ground + 3.05, arch.z), cream)
-	band.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(arch.x, ground + 3.05, arch.z))
+	var band := Scenery.box(body, Vector3(4.20, 0.20, 0.095), banner_at, cream)
+	band.transform = Transform3D(Basis(Vector3.UP, yaw), banner_at)
 	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	band.add_to_group("bridge_arch")
-	var mast_at := Vector3(arch.x, ground + 3.62, arch.z)
-	var mast := Scenery.column(body, 0.065, 1.80, mast_at + Vector3(0.0, 0.90, 0.0), wood, 7)
+	var mast_at := Vector3(arch.x, ground + 4.25, arch.z)
+	var mast := Scenery.column(body, 0.075, 2.55, mast_at + Vector3(0.0, 1.275, 0.0), wood, 7)
 	mast.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mast.add_to_group("bridge_arch")
-	var crest_bar := Scenery.box(body, Vector3(1.86, 0.10, 0.10), mast_at + Vector3(0.0, 1.78, 0.0), wood)
-	crest_bar.transform = Transform3D(Basis(Vector3.UP, yaw), mast_at + Vector3(0.0, 1.78, 0.0))
+	var crest_bar_at := mast_at + Vector3(0.0, 2.50, 0.0)
+	var crest_bar := Scenery.box(body, Vector3(2.20, 0.12, 0.12), crest_bar_at, wood)
+	crest_bar.transform = Transform3D(Basis(Vector3.UP, yaw), crest_bar_at)
 	crest_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	crest_bar.add_to_group("bridge_arch")
 	for side in [-1.0, 1.0]:
-		var flag_at: Vector3 = mast_at + Vector3(0.0, 1.46, 0.0) + across * (0.52 * side)
-		var flag := Scenery.box(body, Vector3(0.52, 0.62, 0.045), flag_at, market_amber if side < 0.0 else market_red)
+		var flag_at: Vector3 = mast_at + Vector3(0.0, 2.05, 0.0) + across * (0.62 * side)
+		var flag := Scenery.box(body, Vector3(0.66, 0.90, 0.05), flag_at, market_amber if side < 0.0 else market_red)
 		flag.transform = Transform3D(Basis(Vector3.UP, yaw), flag_at)
 		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		flag.add_to_group("bridge_arch")
-	var crest_top := mast_at + Vector3(0.0, 2.08, 0.0)
-	var crest_orb := Scenery.orb(body, 0.18, crest_top, warm)
+		# Long streamers hang below the flags, so the crest reads as cloth from
+		# the middle of the span, not as two small boards.
+		var streamer_at: Vector3 = mast_at + Vector3(0.0, 1.35, 0.0) + across * (0.98 * side)
+		var streamer := Scenery.box(body, Vector3(0.18, 1.10, 0.04), streamer_at, market_red if side < 0.0 else market_amber)
+		streamer.transform = Transform3D(Basis(Vector3.UP, yaw), streamer_at)
+		streamer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		streamer.add_to_group("bridge_arch")
+	var crest_top := mast_at + Vector3(0.0, 2.95, 0.0)
+	var crest_orb := Scenery.orb(body, 0.24, crest_top, warm)
+	crest_orb.name = "BridgeCrestOrb"
 	crest_orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	crest_orb.add_to_group("bridge_arch")
+	crest_orb.add_to_group("bridge_crest")
+	var halo := Scenery.ring(body, 0.55, 0.06, crest_top, warm)
+	halo.transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, PI * 0.5), crest_top)
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halo.add_to_group("bridge_arch")
+	halo.add_to_group("bridge_crest")
+	var finial := Scenery.column(body, 0.035, 0.55, crest_top + Vector3.UP * 0.55, warm, 6)
+	finial.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	finial.add_to_group("bridge_arch")
+	finial.add_to_group("bridge_crest")
 	var tail_l := Vector3(arch.x, ground + 2.58, arch.z) + across * 1.58
 	var tail_r := Vector3(arch.x, ground + 2.58, arch.z) - across * 1.58
 	_hang_strip(tail_l, Vector3(0.26, 0.52, 0.035), Color("#a8322a"), 0.3)
