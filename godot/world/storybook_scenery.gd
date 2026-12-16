@@ -11,6 +11,10 @@ var terrain: Node3D
 var exclusions: Array[Vector4] = []
 ## Ground clutter may grow inside the camera bubbles; large props may not.
 var clutter_scale := 1.0
+## 353: when true the mushroom and petal builders still draw from the shared
+## random stream but add no nodes. The Grove uses this so skipping its repeated
+## layers cannot re-roll anything built after them.
+var _discard_layers := false
 var rng := RandomNumberGenerator.new()
 
 const TREE_FILES := {
@@ -40,13 +44,17 @@ func _ready() -> void:
 	_build_flowers()
 	_build_shrubs()
 	_build_rocks()
-	# 351: tiny red-cap mushrooms and petal scatter repeated in every zone. The
-	# Grove grows its own giant storycap family beside the storybook shrine
-	# instead, so the repeated layers are left out here (three fewer draws).
-	if zone_id != "grove":
-		_build_mushrooms()
-		_build_petals()
+	# 351/353: tiny red-cap mushrooms and petal scatter repeated in every zone.
+	# The Grove grows its own giant storycap family beside the storybook shrine
+	# instead, so its shared layers are left out. Both builders still run in
+	# their original places with the nodes discarded, so the shared random
+	# stream lands exactly where it did before 351 and every zone's trees, ridge
+	# rings and clouds keep their pre-351 places.
+	_discard_layers = zone_id == "grove"
+	_build_mushrooms()
 	_build_trees()
+	_build_petals()
+	_discard_layers = false
 	_build_horizon()
 	_build_clouds()
 	_build_fireflies()
@@ -351,6 +359,8 @@ func _build_mushrooms() -> void:
 		placed += 1
 	stems.visible_instance_count = placed
 	caps.visible_instance_count = placed
+	if _discard_layers:
+		return
 	var stem_node := MultiMeshInstance3D.new()
 	stem_node.multimesh = stems
 	stem_node.material_override = Scenery.material(Color("#f4dfbd"))
@@ -484,6 +494,8 @@ func _build_petals() -> void:
 		multi.set_instance_color(placed, palette[rng.randi_range(0, palette.size() - 1)])
 		placed += 1
 	multi.visible_instance_count = placed
+	if _discard_layers:
+		return
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = multi
 	node.material_override = surface

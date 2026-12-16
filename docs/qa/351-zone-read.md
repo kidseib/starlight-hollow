@@ -79,7 +79,8 @@ an indigo inkpot. Built in `tools/blender/build_grove_shrine.py` (Blender
 `1.28` (10.74 m above its foot). It is 1 mesh node, 1 surface, 1 draw; no
 collider, ZapTarget, light, script or per-frame work. Its 2.62 m dais radius
 keeps 4.07 m from the nearest pickup, 2.74 m from the nearest trail centre
-(0.94 m beyond the 1.8 m trail ribbon edge), 0.92 m from the nearest watcher
+(the trail ribbon half-width is 1.13–1.37 m, so the dais edge is at least
+1.37 m beyond the ribbon edge), 0.92 m from the nearest watcher
 stone and clear of all non-terrain colliders.
 
 **Unique family — `GroveStorycaps`.** 11 violet-indigo storycap mushrooms with
@@ -222,7 +223,7 @@ reads 403 → 407 draws, so draws are not lower at every stand.
   43/0, `reachability` 126/126 (`REACH327_SUMMARY taken=126/126 failures=0`,
   128 PASS lines), `bridge_cross` 8/0, `version_stamp` 9/0, `ground_sites`
   50/0.
-- The first suite run on `1bee9f0` read 3,456 pass lines: removing the three
+- The first suite run on `b3ec1d2` read 3,456 pass lines: removing the three
   shared Grove layers (`_build_mushrooms` stems and caps, `_build_petals`) also
   removed the three per-layer checks `qa_ground_sites.gd` used to count in
   the Grove. `qa_ground_sites.gd` now audits the replacement art with the same
