@@ -21,7 +21,7 @@ seal was changed. No version bump.
 | 3. Kerb removal and nothing else moved | **PASS WITH NOTE** — windowed old/old2/new dumps: only the expected Falls lines changed; 23 kerb cubes gone, 8 dress families and all other nodes/hashes identical; 188 colliders, same shapes/owners, 181 identical XZ lines, 7 jitter lines (max 0.049 m); my old-vs-old2 had 5 jitter lines, not 3. |
 | 4. Look | **PASS WITH CORRECTION** — own views within ±0.002 / ±2 colours of 366; all ten stills opened; arrival, gate and far read as a twin waterfall-mill gateway, kerb line gone, no obvious float/clip at the five mist stands; shoulder numbers and trail/clearance wording corrected. |
 | 5. Cost | **PASS WITH NOTE** — my own paired 6+6 (host uncapped): arrival +0.207 ms CI [−0.329, +0.743], gate +0.132 ms CI [−0.101, +0.364], both below the 80% floor; 366's +1.067/+0.983 from its slower session not reproduced; a ~1 ms cost is not proven. |
-| 6. Checks, probes and suite | **PASS WITH NOTE** — check 46/0, views 11/0, own probes 2/0 each; 366 probes call `_complete()` and are not in `run_suite.sh`; 366 suite log 76 entries / 3,461 PASS / 0 FAIL verified; own clean suite result appended at the end. |
+| 6. Checks, probes and suite | **PASS** — check 46/0, views 11/0, own probes 2/0 each; 366 probes call `_complete()` and are not in `run_suite.sh`; own clean-tree suite on `e51bc91`: 76 entries / 3,461 PASS / 0 FAIL / exit 0 / `tree=clean`; 366 suite log verified; views probe name typo noted. |
 
 ## 1. Landmark
 
@@ -380,15 +380,35 @@ Paired differences (new − old, ms; positive = new slower):
 
 ### Own clean-tree suite
 
-Ran the brief's exact command on the committed clean tree of this audit
-(commit to be appended below):
+Ran the brief's exact command on the committed clean tree of this audit,
+commit `e51bc914fac73543640313f4796769e8137785de` (probes `c263fa7`, audit
+record and corrections `e51bc91`):
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/367-audit/suite-clean
 ```
 
-Result appended in the follow-up docs commit (suite runs on the commit that
-adds this record and the corrections).
+First log 22:39:13 UTC, summary written 2026-12-16 23:00:38 UTC (~21.5 min).
+Summary (`godot/build/qa/367-audit/suite-clean/suite-summary.txt`):
+
+```
+commit=e51bc914fac73543640313f4796769e8137785de
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Own recount of the 76 logs: **76 entries, 3,461 `^PASS`, 0 `^FAIL`**; the only
+`SCRIPT ERROR` is in the designed `guard_fixture.log`; `art_style` 44/0,
+`third_person` 53/0, `reachability` 128/0, `bridge_cross` 8/0, `ground_sites`
+50/0, `version_stamp` 9/0 (11.67), `game_feel` 43/0; no 366/367 probe log is
+in the suite. `git status --short` was empty before and after the run. This
+matches the 366 baseline (76 entries, 3,461 PASS, 0 FAIL, exit 0,
+`tree=clean`). Result added in the follow-up docs-only commit; no suite entry
+or runner file changed.
 
 ## 7. Corrections made to 366 record and credits
 
