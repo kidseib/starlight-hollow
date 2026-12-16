@@ -340,3 +340,23 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
   The gust and the lift are synthesised in `AdventureSound` at boot (see
   `docs/VOICE.md`).
 - Licence of the project's own work: MIT, copyright 2026 kidseib2.
+
+## Project-generated world-read pass (piece 346)
+
+- All meshes added by piece 346 are built at runtime from the project's own
+  `Scenery` primitives and `CylinderMesh`, `QuadMesh` and `Label3D` nodes in
+  `godot/world/meadow_world.gd` (`_market_read`, `_market_focal`, `_bell_read`,
+  `_build_read_pass`), `godot/world/adventure/island_runtime.gd` (`_add_portal`)
+  and `godot/world/adventure/starlight_lantern.gd` (`_build_sky`, `_solid_glow`).
+  Covered parts: the market lane patches, striped cloth counter skirts, eave
+  fringe, side ribbons, produce trays and piles, ground baskets, hanging lanterns
+  and fruit bunches, crate-top produce, the flared market bell body/rim/clapper,
+  the wood and cream frame layers behind the arch title plate, and the stepped
+  stone/amber/gold lantern column with its bands, ribs, capital, head orb, roof
+  cap and finial.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The stall GLBs, market flags, pennants, arch title font and lantern
+  sky body are existing credited work and are not replaced.

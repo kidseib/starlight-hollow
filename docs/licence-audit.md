@@ -83,6 +83,7 @@ way; only the attribution line is blank. The author is named in the credits row.
 | Kokoro-82M voice clips (`godot/assets/adventure_voice/`, `godot/assets/voice/`) | Hexgrad | Apache-2.0 | accepted 10 Dec 2026 (note 3) | <https://huggingface.co/hexgrad/Kokoro-82M> |
 | Godot Engine 4.7.2 | Godot contributors | MIT | fine | <https://godotengine.org/license> |
 | Project-generated models, textures, glyphs, code props and screenshots (the `11.15`, `11.16`, W-09, pond bridge, lantern, stall and quest rows in both credits files) | Starlight Hollow project | project-owned, now MIT | fine | `godot/ASSET_CREDITS.md`, `tools/blender/` |
+| Project-generated world-read pass, piece 346 (market lane, cloth skirts/fringe, produce trays/baskets, bell body, arch sign frame layers, lantern column) | Starlight Hollow project (kidseib2) | project-owned, MIT | fine | `godot/ASSET_CREDITS.md`, `godot/world/meadow_world.gd`, `godot/world/adventure/island_runtime.gd`, `godot/world/adventure/starlight_lantern.gd` |
 
 Note 2: all three font licences allow redistribution in a free game, so no asset
 needed to be swapped. What was wrong is that none of the three licence texts

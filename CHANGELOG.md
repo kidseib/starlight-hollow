@@ -14,6 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The market looks ready to buy from, the arch sign is clearer, and the far lantern is a solid glowing tower.** The stalls have striped cloth fronts, trays of produce on the counters, baskets at their feet and cloth and lanterns hanging from the eaves. A worn path leads through the square, and the bell is a proper bronze bell. The sign over the arch keeps the same words and is bigger and easier to read. The tall lantern in the Words glade now has a clear glowing top and a strong base instead of a pale, vague column.
 - **The market looks like a market and the bridge invites you across.** All four stalls have cloth fronts and trays of colourful produce; a tall striped canopy marks the middle with swaying lanterns, fruit and cloth strips. The pond bridge now has a full pale stone deck with rails and ramps, lamps at its entry, a bright banner and flags on the far gate, and red chevrons on the deck pointing across. One lamp no longer stands in front of the bridge.
 - **A line that comes late still shows at once.** When someone speaks after the picture has already been drawn, the words and their box now appear together, at the right size, and the little prompt stays out of their band.
 - **An empty line takes no room.** A line with nothing in it no longer leaves an empty box on the screen, so the prompt comes back at once instead of waiting behind nothing.
