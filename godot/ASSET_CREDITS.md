@@ -589,7 +589,10 @@ adds a collider, light, script or story line.
 - Built from `tools/blender/build_falls_cascade.py` (Blender 4.5.3, primitives
   only), 15,956 bytes, SHA-256
   `17a4981a01cefea6ba18b7629ede6b8e9c63fa2da0ff4eb7016e499e518fb139`.
-  A rebuild with the committed builder reproduced both GLBs byte for byte.
+  A rebuild with the committed builder gives the same vertices (position,
+  colour, normal, UV) in the same order and the same triangle set, but the
+  exported index order varies from run to run; neither GLB rebuilds byte for
+  byte (367 audit; sizes and tracked SHA-256 values unchanged).
 - Runtime dressing in `godot/world/adventure/island_runtime.gd`
   (`_add_falls_read_366`, called from the Falls block of `_ready()` after
   `_add_perch_dress`): the cascade sits at `(0, ground_at(0, 11.6), 11.6)` =
@@ -600,8 +603,13 @@ adds a collider, light, script or story line.
   `0x3661`, 16 fixed spots clear of the pads and their 1.6 m beds, the shelf,
   the wind ring and perch, the ridge, apron, worn way, the cascade's own
   footprint, stations, friends, finds, secrets, lantern, puff log, portal and
-  spawn; nearest to any beat or pad 3.05 m (`pad-shelf-north`), nearest to a
-  worn trail centre 3.03 m; no collider, light, script, shadow or ZapTarget.
+  spawn; nearest to any beat or pad 3.05 m (`pad-shelf-north`); nearest to
+  the actual bowed trail centre 2.385 m at (-12.8, 19.4) (the 366 check's
+  straight-segment figure was 3.03 m), leaving 0.168 m to the ribbon's outer
+  feather edge; no collider, light, script, shadow or ZapTarget. Audited in
+  piece 367 (`docs/qa/367-audit.md`), which also reports the cascade's right
+  pool overlapping the east trail and touching the wheel plinth envelope;
+  reported, not fixed.
 - The shared pale cream cube kerb is removed from Falls (`FallsDressKerb`,
   23 box instances, 276 authored triangles); the RNG draw loops that placed it
   are kept, so every later Falls dress piece keeps its exact place and tint.

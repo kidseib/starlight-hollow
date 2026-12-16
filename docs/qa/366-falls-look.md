@@ -19,10 +19,10 @@ draw order changed. Existing Falls positions, the wind-shell find at (24,
 
 | Item | Result |
 | --- | --- |
-| One aimable landmark on the walking line | **In.** `falls-twin-cascade.glb`: a tall twin waterfall gateway at `(0, ground, 11.6)` = `(0, 0.2091, 11.6)`, scale 0.92, measured 20.83 m wide × 11.02 m tall × 6.25 m deep (top 10.695 m above ground). Two faceted slate-teal cliffs with pale mill-stone ledges, moss caps and gold/cream tally diamonds; a high stone bridge with a brass trough and pale water crest; two white-teal water ribbons falling into foam pools with spray lumps and droplets. The centre stays open below the bridge for the trail south from the wheel. From the arrival camera the crest unprojects to (650.8, 102.0) of 1152×648; shoulders at (446.2, 165.4) and (894.6, 141.2). |
+| One aimable landmark on the walking line | **In.** `falls-twin-cascade.glb`: a tall twin waterfall gateway at `(0, ground, 11.6)` = `(0, 0.2091, 11.6)`, scale 0.92, measured 20.83 m wide × 11.02 m tall × 6.25 m deep (top 10.695 m above ground). Two faceted slate-teal cliffs with pale mill-stone ledges, moss caps and gold/cream tally diamonds; a high stone bridge with a brass trough and pale water crest; two white-teal water ribbons falling into foam pools with spray lumps and droplets. The centre stays open below the bridge for the trail south from the wheel (0 cascade vertices inside |x| < 2.6 m below 7.0 m). From the arrival camera the nominal crest point unprojects to (650.8, 102.0) of 1152×648 and nominal shoulders at ±width/2, crest − 2.4 m to (446.2, 165.4) and (894.6, 141.2); the actual highest vertex unprojects to (649.7, 102.2) and the actual cliff tops to (515.1, 128.5) and (814.4, 110.3) (367 audit). |
 | One Falls-only prop/surface family | **In.** `FallsSprayPlumes`: 16 faceted white-cyan spray plumes rising from a wet slate ring and teal puddle, one vertex-colour mesh (454 tris, 1.694 m wide × 1.565 m tall × 1.669 m deep) in one MultiMesh, placed from its own RNG seed `0x3661`; no collider, light, script, shadow or ZapTarget. |
 | One duplicated signature removed | **Gone.** `FallsDressKerb`: the 23 pale cream cube kerb instances (the shared edge-block family Grove, Words and Peaks used; 276 authored triangles) are no longer built; both kerb RNG loops are kept so every later Falls dress piece keeps its exact place and tint. `FallsDress` now keeps 8 MultiMesh families (514 pieces) plus the apron body and mill pool (9 draws / 537 pieces before). |
-| Look measure before/after | Structure up at all five stands (+0.004 arrival, +0.019 gate, +0.012 far, +0.014 east, +0.005 west); colours up at all five (+11, +20, +5, +3, +5); mean down 0.014–0.035 because dark slate cliffs and pools replace pale sky. Stills opened: the twin waterfall gateway frames the counting wheel and reads at a glance from arrival, gate, far, east and west; the old pale cube kerb line is gone and the path reads clean. |
+| Look measure before/after | Structure up at all five stands (+0.004 arrival, +0.019 gate, +0.012 far, +0.014 east, +0.005 west; 367 audit: +0.004, +0.019, +0.010, +0.016, +0.004); colours up at all five (+11, +20, +5, +3, +5; 367 audit: +12, +18, +3, +2, +5); mean down 0.014–0.035 because dark slate cliffs and pools replace pale sky. Stills opened: the twin waterfall gateway frames the counting wheel and reads at a glance from arrival, gate, far, east and west; the old pale cube kerb line is gone and the path reads clean. |
 | Cost before/after | Paired 6 + 6 warm Low 1080p runs on the same probe: new minus old **+1.067 ms** arrival [95% CI −0.567, +2.700], **+0.983 ms** gate [−0.140, +2.106]; 4/6 pairs slower at both stands; both means below their 80% floor (2.218 arrival, 1.525 gate) and both CIs include zero. 45 fps floor held in all 12 runs (min 55.1 fps new gate); 75 fps aim **not met** on either tree at either stand (0/6 all four sets). Draws +1 arrival / +2 gate (754, one run 755); renderer primitives +2,130 arrival / +2,406 gate. Authored net +8,940 tris, +1 draw. |
 | Clean-tree suite | See "Clean-tree suite" at the end. |
 | Other zones / pins / ceilings / version | Untouched: only the Falls blocks of `island_runtime.gd` changed, plus new art, builder, probes, credits, licence row and records. |
@@ -38,8 +38,13 @@ draw order changed. Existing Falls positions, the wind-shell find at (24,
   (15,956 bytes). Measured bounds x −11.347..11.297, y −0.350..11.625,
   z −3.647..3.150 (22.644 m wide × 11.975 m tall × 6.797 m deep at scale 1.0);
   at scale 0.92: 20.83 × 11.02 × 6.25 m, top 10.695 m above the ground. Front
-  faces +z, origin at ground centre. A rebuild with the committed builder
-  reproduced both this GLB and the plume GLB byte for byte.
+  faces +z, origin at ground centre. **367 audit correction:** a rebuild with
+  the committed builder gives the same 3,854 vertices (position, colour,
+  normal, UV) in the same order and the same 1,952-triangle set, but the
+  exported index order varies run to run (two 367 runs gave `22dd6cd7…` and
+  `717dac7c…` for this GLB, `eb89c877…` and `fd72f1d8…` for the plume, same
+  byte sizes); neither GLB rebuilds byte for byte. The hashes above are the
+  shipped files.
 - `godot/assets/models/falls-spray-plume.glb` — new GLB built by the same
   builder: one faceted spray plume (white, pale cyan and foam-blue spikes) on a
   wet slate ring and teal puddle, 454 triangles, 1 surface, 1 vertex-colour
@@ -92,13 +97,16 @@ draw order changed. Existing Falls positions, the wind-shell find at (24,
 - The first plume list had `(-9.6, -2.8)` (0.57 m from the trail to the
   −22, −22 station) and `(12.2, 29.6)` (inside a tree's cylinder collider at
   (12.563, 30.213)). `qa_366_falls_check.gd` caught both; the spots moved to
-  `(-13.2, 2.6)` (nearest trail centre 3.03 m or more) and `(10.4, 31.6)`
+  `(-13.2, 2.6)` and `(10.4, 31.6)`
   (0 collider hits on 32 probes).
 - The first cascade GLB had its left pool shifted toward the centre (inner
   edge |x| 1.70 m at ground in the trail corridor). The builder now sets each
   pool outward under its own fall; the rebuilt GLB has 0 vertices inside
-  |x| < 2.6 m below 7.0 m and 0 in the mid-air corridor. Both GLBs were rebuilt
-  twice and compared byte for byte (`SAME_CASCADE`, `SAME_PLUME`).
+  |x| < 2.6 m below 7.0 m and 0 in the mid-air corridor. The 366 run reported
+  comparing two rebuilt GLBs byte for byte (`SAME_CASCADE`, `SAME_PLUME`); the
+  367 audit rebuilt twice and found identical vertices and triangle sets but
+  different index order and hashes each run, so byte-for-byte reproduction
+  does not hold (see 367 audit).
 - Nothing was reverted in this pass.
 
 ## 2. Look measure (32×18 structure / colour metric)
@@ -195,16 +203,26 @@ Run windowed in `godot/build/qa/366-falls-check/`: **46 checks, 0 failures,
   (24.000, 36.200); island keeps 188 colliders.
 - Corridor: 0 cascade vertices inside |x| < 2.6 m below 7.0 m (nearest
   |x| 0.013 m is the high bridge and crest), 0 in the mid-air corridor |x| <
-  3.0 m between 0.3 and 7.0 m up; the trail and wheel stay clear under the
-  bridge.
+  3.0 m between 0.3 and 7.0 m up; the south trail corridor stays clear under
+  the bridge. **367 audit correction:** the right plunge pool/foam/spray
+  overlaps the east trail (0, 14) → (16, 15) (887 low vertices within 1.25 m
+  of the bowed centreline, min 0.007 m, max penetration 1.243 m), the west
+  trail is grazed by 11 ground-level left-pool vertices (min 0.985 m), and
+  the right foam vertex (3.1363, 0.5034, 12.7994) is 0.0234 m from the wheel
+  `Frame_Mill_stone` with 16 cascade vertices inside the `WheelPlinth`
+  collision box; reported, not fixed (see `docs/qa/367-audit.md`).
 - Plumes: nearest to any beat, find, secret, pad or spawn 3.05 m
-  (`pad-shelf-north`, needs 2.0); nearest to a worn trail centre 3.03 m at
-  (5.8, 17.4) (needs 1.4); all clear of the arrival way and apron; 32 sphere
+  (`pad-shelf-north`, needs 2.0); nearest to a straight trail segment 3.03 m
+  at (5.8, 17.4) (needs 1.4); against the actual bowed trail centreline the
+  nearest centre is 2.385 m at (−12.8, 19.4) (367 audit), leaving 0.168 m to
+  the ribbon's outer feather edge; all clear of the arrival way and apron; 32 sphere
   probes (radius 0.40 m at 0.4 and 1.0 m) 0 collider hits (only the terrain
   `Walkable_col` reports, ignored).
 - Arrival frame: at the real chase camera (cam (1, 0, 34), 1152×648), crest
   unprojects to (650.8, 102.0), shoulders to (446.2, 165.4) and (894.6,
-  141.2); all inside the frustum and the frame with margin.
+  141.2); these are nominal points. The 367 audit measured the actual highest
+  vertex at (649.7, 102.2) and the actual cliff tops at (515.1, 128.5) and
+  (814.4, 110.3); all are inside the frustum and the frame with margin.
 - Real input: holding W from (0, 30) walks the child toward the wheel and up
   the worn steps z 30.00 → 25.95 (4.1 m) with no new obstruction.
 
@@ -227,10 +245,10 @@ this working tree. Logs `godot/build/qa/366-falls/dump-old.log` and
   (50) and hash `290489bcbb1fce25` identical.
 - Colliders: 188 on both trees, same shapes, parents, owners and 181 identical
   XZ lines. Seven lines differ only by small XZ jitter from time-animated
-  props: six `falls-spouts` moving stones (0.001–0.02 m; the same three lines
-  also differ between two runs of the OLD tree, `dump-old-vs-old2.txt`) and
-  the Oddities boiler (`@Node3D@4114`, box 1.12×1.12×0.86 at about (1.76,
-  27.13)) whose idle wobble shifts XZ by 0.002 m. The collider hash therefore
+  props: six `falls-spouts` moving stones (0.003–0.049 m in the 367 audit;
+  five spout lines also differed by 0.001 m between two 367 runs of the OLD
+  tree) and the Oddities boiler (`@Node3D@4114`, box 1.12×1.12×0.86 at about
+  (1.76, 27.13)) whose idle wobble shifts XZ by 0.008 m (367 audit). The collider hash therefore
   reads `987ca79e7b30eb2b` old vs `93116c7f7b30eb2b` new, with the same count
   and same 181 static lines.
 - Landmark: same position `(0, 0.2195, 14)`, `FallsWheel` 11 meshes, rotor,
@@ -338,7 +356,7 @@ The session sat at 55.1–73.0 fps, so the 75 aim cannot be claimed.
 - 75 fps aim not met on the new tree in this session (see above); the session
   was slower and noisier than 364's and could not resolve a ~1 ms difference
   at either stand.
-- Independent audit of 366 not done in this chat.
+- Independent audit of 366 was done in piece 367; see `docs/qa/367-audit.md`.
 - Renderer primitive counts undercount MultiMesh instances; the authored
   triangle ledger (+8,940 net) is stated separately from the counter deltas.
 - The collider hash differs between the two dumps because time-animated
@@ -346,12 +364,16 @@ The session sat at 55.1–73.0 fps, so the 75 aim cannot be claimed.
   count, shapes, owners and 181 static XZ lines are identical, and the same
   jitter occurs between two runs of the old tree.
 - The "Last Drop" secret at (3, 13.2) appears only at dusk/night; at mist the
-  right cascade pool rim sits 0.29 m from its XZ at ground level. It has no
-  collider and stays reachable, and the secret was not moved.
+  right cascade pool rim sits 0.29 m from its XZ at ground level (367 audit:
+  nearest vertex XZ 0.153 m at 0.291 m above ground; nearest ground-level
+  vertex 0.325 m; 54 low vertices within 0.5 m XZ). It has no collider and
+  stays reachable, and the secret was not moved.
 - The landmark is an added gateway in front of the wheel from the south/far
   view; at the far stand the Sunbeam Meadow portal sign and sparkles show
   through the open bridge, and the trail south from the wheel passes under the
-  bridge with 0 cascade vertices inside |x| < 2.6 m.
+  bridge with 0 cascade vertices inside |x| < 2.6 m; the 367 audit found the
+  right pool/foam overlapping the east trail to `falls-add` and touching the
+  wheel base envelope (reported there, not fixed).
 - No packed/exported build was made; version stays `godot-alpha.11.67`, the
   11.63 seal/zip is untouched.
 
@@ -387,3 +409,25 @@ FAIL baseline. Key logs: `version_stamp` 0 failures (VERSION and project.godot a
 0 failures. `git status --short` was empty
 before and after the run. Version remains `godot-alpha.11.67`; no export or
 seal was made.
+## 8. 367 audit
+
+Independent audit in piece 367: see `docs/qa/367-audit.md` for own numbers,
+verdicts and evidence. Corrections made in place above: rebuild is not
+byte-identical (same vertices and triangle set, index order varies run to run);
+arrival crest/shoulders are nominal points (actual top (649.7, 102.2), cliff
+tops (515.1, 128.5) and (814.4, 110.3)); nearest actual bowed trail centre is
+2.385 m at (−12.8, 19.4), not 3.03 m; collider jitter reaches 0.049 m and
+old-vs-old2 had 5 spout lines at 0.001 m; Last Drop nearest vertex 0.153 m
+(ground-level 0.325 m); builder docstring `|x| < 3.6 m` open to 8 m and plume
+size are inaccurate (builder not edited; hash stands); defects reported, not
+fixed: right pool/foam/spray overlaps the east trail (0, 14) → (16, 15) with
+887 low vertices within 1.25 m (min 0.007 m, max penetration 1.243 m), right
+FoamR vertex 0.0234 m from the wheel `Frame_Mill_stone` with 16 cascade
+vertices inside the `WheelPlinth` collision box, west trail grazed by 11
+ground-level left-pool vertices (min 0.985 m). `qa_366_falls_views.gd` prints
+`FallsTallyCascade` instead of `FallsTwinCascade` (display only). Cost: 367
+own paired 6 + 6 on the uncapped host gave +0.207 ms arrival CI [−0.329,
++0.743] and +0.132 ms gate CI [−0.101, +0.364] (both below floor, CIs include
+zero); the 366 numbers reanalyze exactly from its logs; a ~1 ms cost is not
+proven. The 366 suite log was verified (76 entries, 3,461 PASS, 0 FAIL, exit
+0, tree=clean).
