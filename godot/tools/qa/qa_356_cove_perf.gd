@@ -103,6 +103,14 @@ func _scenario() -> void:
 		_aim_at(look)
 		await _seconds(0.8)
 		await _frames(20)
+		# 358: the warm-up veil can restore the previous vsync mode after the
+		# scenario starts, capping some runs at the refresh rate. Force vsync
+		# off and an uncapped frame rate again immediately before the sample.
+		if DisplayServer.get_name() != "headless":
+			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = 0
+		await _frames(10)
+		print("QA356_VSYNC stand=%s vsync=%d max_fps=%d" % [tag, DisplayServer.window_get_vsync_mode(), Engine.max_fps])
 		var host_before := host_load_text()
 		var frames: Array[float] = []
 		var last := Time.get_ticks_usec()

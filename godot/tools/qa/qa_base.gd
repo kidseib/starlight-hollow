@@ -69,6 +69,12 @@ func _initialize() -> void:
 func _run() -> void:
 	await _boot(boot_with_play())
 	await _scenario()
+	# A runtime script error aborts the awaited coroutine and `await _scenario()`
+	# returns as if the scenario had finished. A probe that needs to prove it
+	# reached its own end overrides this hook and sets its flag on the last line,
+	# so a crash is recorded as a failure instead of a clean pass.
+	if not _scenario_completed():
+		_check(false, "the probe reached its own end (no script error aborted it)")
 	await _shutdown()
 	print("QA %s: %d check(s), %d failure(s), %d s" % [
 		scenario_name(), checks, errors,
@@ -89,6 +95,12 @@ func scenario_name() -> String:
 func _scenario() -> void:
 	push_error("Scenario did not implement _scenario()")
 	errors += 1
+
+
+## Override in a probe that must fail loudly if a script error aborts it: keep a
+## flag that starts false and becomes true on the scenario's last line.
+func _scenario_completed() -> bool:
+	return true
 
 
 # --- boot / shutdown -------------------------------------------------------

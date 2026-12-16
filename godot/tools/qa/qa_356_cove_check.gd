@@ -64,6 +64,20 @@ func _mesh_nodes(root: Node) -> Array[MeshInstance3D]:
 	return out
 
 
+## 358: every geometry node under the new art, including MultiMeshInstance3D.
+## `_mesh_nodes()` returns only MeshInstance3D (the six MultiMeshes in the coast
+## pass are not MeshInstance3D), so the old shadow check was vacuous for them.
+## Both MeshInstance3D and MultiMeshInstance3D inherit GeometryInstance3D, which
+## is where cast_shadow lives.
+func _geometry_nodes(root: Node) -> Array[GeometryInstance3D]:
+	var out: Array[GeometryInstance3D] = []
+	if root is GeometryInstance3D:
+		out.append(root as GeometryInstance3D)
+	for node in root.find_children("*", "GeometryInstance3D", true, false):
+		out.append(node as GeometryInstance3D)
+	return out
+
+
 func _footprint(aabb: AABB, xf: Transform3D) -> float:
 	var sc := xf.basis.get_scale()
 	return 0.5 * maxf(aabb.size.x, aabb.size.z) * maxf(absf(sc.x), absf(sc.z))
@@ -96,6 +110,10 @@ func _scenario() -> void:
 	var path_pts := _path_points(def)
 
 	# 1. New nodes exist and add no collider, ZapTarget, light or particle node.
+	var shadow_geom := 0
+	var shadow_mesh := 0
+	var shadow_mm := 0
+	var shadow_all_off := true
 	for node_name: String in NEW_NODES:
 		var node := island.find_child(node_name, true, false) as Node3D
 		_check(node != null, node_name + " exists")
@@ -105,11 +123,21 @@ func _scenario() -> void:
 		_check(node.find_children("*", "ZapTarget", true, false).is_empty(), node_name + " adds no ZapTarget")
 		_check(node.find_children("*", "Light3D", true, false).is_empty(), node_name + " adds no light")
 		_check(node.find_children("*", "CPUParticles3D", true, false).is_empty() and node.find_children("*", "GPUParticles3D", true, false).is_empty(), node_name + " adds no particles")
-		var shadows_off := true
-		for item in _mesh_nodes(node):
+		var geom := _geometry_nodes(node)
+		var shadows_off := not geom.is_empty()
+		for item in geom:
+			shadow_geom += 1
+			if item is MultiMeshInstance3D:
+				shadow_mm += 1
+			elif item is MeshInstance3D:
+				shadow_mesh += 1
 			if item.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 				shadows_off = false
-		_check(shadows_off, node_name + " casts no shadow")
+				shadow_all_off = false
+		_check(shadows_off, node_name + " casts no shadow (geometry nodes %d)" % geom.size())
+	print("COVE356_SHADOW geometry_nodes=%d mesh_nodes=%d multimesh_nodes=%d all_shadow_off=%s" % [
+		shadow_geom, shadow_mesh, shadow_mm, str(shadow_all_off),
+	])
 
 	# 2. The sea: one surface, vertex colours, sea-coloured bands, below the plateau.
 	var sea := island.find_child("CoveSea", true, false) as Node3D
@@ -190,7 +218,7 @@ func _scenario() -> void:
 	var max_new_top := -INF
 	for obj in objects:
 		max_new_top = maxf(max_new_top, float(obj.top))
-	_check(lighthouse_top > max_new_top + 2.0, "lighthouse (top %.2f) stays the tallest thing (new top %.2f)" % [lighthouse_top, max_new_top])
+	_check(lighthouse_top > max_new_top + 2.0, "lighthouse (top %.2f) stays taller than every new prop (new top %.2f)" % [lighthouse_top, max_new_top])
 
 	# 5. Clearances: trails, pickups, find, portal, other Cove objects.
 	var pickups: Array = []
