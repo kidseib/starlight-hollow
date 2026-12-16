@@ -24,9 +24,12 @@ change also hit every non-Grove zone.
 original `1ba5ffe` order: `_build_mushrooms()`, `_build_trees()`,
 `_build_petals()`, `_build_horizon()`, `_build_clouds()`. For the Grove only,
 `_discard_layers` is true while the mushroom and petal builders run. Both
-builders make every random draw exactly as before and then return before
-creating any node or material. The Grove therefore adds no tiny-mushroom or
-petal nodes (still 3 layers fewer than pre-351) but leaves the shared stream
+builders make every random draw exactly as before. They still create their
+temporary meshes and MultiMesh resources (and `_build_petals()` one
+`StandardMaterial3D`), then return before creating or attaching any node or
+attaching any material; those temporary resources are dropped and freed on
+return. The Grove therefore adds no attached tiny-mushroom or petal nodes or
+materials (still 3 layers fewer than pre-351) but leaves the shared stream
 where it was. Other zones build all layers as before 351. No collider, pickup,
 story, portal, input, movement, take, reach, crouch or save code changed.
 
