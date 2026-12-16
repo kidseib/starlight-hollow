@@ -36,7 +36,7 @@ just the text in the summary.
 | 3 | `fail-lines=` | `0` |
 | 4 | `tree=` | `clean` |
 | 5 | `entries=` against the `*.log` files in the folder, and `pass-lines=` against the actual `^PASS` lines in those logs | **equal and greater than zero** — 315, pass lines read since 332 |
-| 6 | `version_stamp.log` in the folder | **present and 0 `FAIL`** — 315 |
+| 6 | `version_stamp.log` in the folder: its `^FAIL` lines and its last `Version stamp smoke: N failure(s)` line | **present, 0 `FAIL`, and the smoke line reads `0 failure(s)`** — 315 |
 | 7 | `git status --porcelain -- godot/` at export time | **empty** — 315 |
 | 8 | `git diff --quiet <gate commit>..HEAD -- godot/VERSION` | true, so a version bumped after the gate refuses |
 | 9 | `commit=` | a commit id, and equal to `HEAD` |
@@ -111,8 +111,10 @@ cutter who hits one of them reads its own line rather than the commit line.
 - The guard is a refusal, not a reminder. If it refuses, the answer is a new gate,
   never an edited summary.
 - A gate folder that is copied, trimmed or padded is not a gate. The guard counts
-  the logs; it does not read them, so a full forged folder still passes
-  (`docs/qa/315-guard-holes.md`, "what is still not stopped").
+  the logs, reads their `^PASS` lines against `pass-lines=` (since 332), and reads
+  `version_stamp.log`'s `^FAIL` lines and `Version stamp smoke: N failure(s)` line;
+  it does not read the other logs, so a full forged folder that matches those
+  lines still passes (`docs/qa/315-guard-holes.md`, "what is still not stopped").
 - Never run an export from `build.ps1` with an uncommitted change under `godot/`.
   Since 315 it refuses, and the refusal is right: that tree is not the tree the
   gate tested.
