@@ -110,7 +110,10 @@ func _scenario() -> void:
 			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = 0
 		await _frames(10)
-		print("QA356_VSYNC stand=%s vsync=%d max_fps=%d" % [tag, DisplayServer.window_get_vsync_mode(), Engine.max_fps])
+		print("QA356_VSYNC stand=%s vsync=%d max_fps=%d focused=%s screen_refresh=%.0f" % [
+			tag, DisplayServer.window_get_vsync_mode(), Engine.max_fps,
+			str(DisplayServer.window_is_focused()), DisplayServer.screen_get_refresh_rate(),
+		])
 		var host_before := host_load_text()
 		var frames: Array[float] = []
 		var last := Time.get_ticks_usec()

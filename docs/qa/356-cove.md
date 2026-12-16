@@ -212,7 +212,10 @@ New probes (not suite entries), all committed in `e05d8b7`:
 - `qa_356_cove_check.gd`: **90 PASS / 0 FAIL, exit 0**
   (`godot/build/qa/356-after-check/qa_356_cove_check.log`). Checks: every new
   node exists, adds no collision body, no ZapTarget, no light, no particles,
-  casts no shadow; `CoveSea` is 1 mesh node / 1 surface, vertex colours on all
+  casts no shadow (358 correction: the 356 helper collected only
+  `MeshInstance3D`, so its shadow checks skipped the six
+  `MultiMeshInstance3D` nodes; the 358 check covers all 9 geometry nodes, see
+  `docs/qa/358-cove-fix.md`); `CoveSea` is 1 mesh node / 1 surface, vertex colours on all
   672 vertices, radius 250 m, foam band, shallow turquoise band, deep blue at
   the horizon, at y = -1.50 below the plateau; lighthouse stays at `(0, 14)`,
   foot y 0.56, top 7.74 m and taller than the tallest new object (3.37 m);
