@@ -308,6 +308,7 @@ func _ready() -> void:
 		_add_words_trails()
 	if id == "grove":
 		_add_grove_edges()
+		_add_grove_read_351()
 	_add_landmark()
 	_timed_build("island_hour", Callable(self, "_add_island_hour"))
 	_add_watchers()
@@ -2956,6 +2957,105 @@ func _dress_multimesh(name: String, mesh: Mesh, spots: Array, surface: Material,
 	return node
 
 
+## 351: the Grove's landmark sat off the walking line and its path stones were
+## the same pale cream blocks other zones use. This gives the Grove one clear
+## storybook-and-quill shrine on the open grass wedge the main line passes,
+## plus its own family of giant glowing storycaps. Both are single-surface
+## vertex-colour models built by tools/blender/build_grove_shrine.py: one draw
+## for the shrine, one MultiMesh draw for the caps. No collider or ZapTarget is
+## added, so no walk line, pickup, story beat or portal moves.
+func _add_grove_read_351() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+
+	var spawn := AdventureContent.vec(definition.spawn)
+	# 351: the clear left glade in front of the Sun Arch. Checked against the
+	# full trail ribbon, every pickup, the watcher stone (3.5 m), the curios,
+	# the hidden seed-glade curtain and every collider (none within 2.62 m at
+	# 0.7-5.6 m height). Sightlines from the arrival and from the mid path are
+	# clear. The right wedge near (8, 8) was rejected: it overlaps a curio and
+	# is too narrow between the two trails.
+	var shrine_at := Vector3(-5.0, 0.0, 1.0)
+	shrine_at.y = _ground_at(shrine_at.x, shrine_at.z)
+	var shrine_scene := load("res://assets/models/grove-storybook-shrine.glb") as PackedScene
+	if shrine_scene != null:
+		var shrine := shrine_scene.instantiate() as Node3D
+		shrine.name = "GroveStorybookShrine"
+		shrine.position = shrine_at
+		# 1.28 makes the open book and quill read above the arrival ring from the
+		# main line. The dais radius becomes 2.62 m: still 0.9 m clear of the
+		# watcher stone, 2.7 m from the nearest trail centre and 4 m clear of pickups.
+		shrine.scale = Vector3.ONE * 1.28
+		var toward := spawn - shrine_at
+		toward.y = 0.0
+		if toward.length() > 0.01:
+			shrine.rotation.y = atan2(toward.x, toward.z)
+		add_child(shrine)
+		for item in _mesh_nodes(shrine):
+			item.material_override = mat
+			item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		print("GROVE_READ_351 shrine=%s yaw=%.3f" % [str(shrine_at.round()), shrine.rotation.y])
+
+	# Curated on the grass wedge around the shrine and along the open edges of
+	# the arrival walk. Every spot was checked against pickups, route points,
+	# stations and colliders. No instance sits in the walking lane.
+	var placements := [
+		[Vector3(-8.8, 0.0, 0.6), 1.05, 0.4],
+		[Vector3(-7.8, 0.0, -2.0), 0.78, 2.1],
+		[Vector3(-2.0, 0.0, -1.8), 0.72, 4.0],
+		[Vector3(-9.4, 0.0, 2.4), 0.62, 5.1],
+		[Vector3(-5.2, 0.0, -3.4), 0.78, 1.4],
+		[Vector3(-7.0, 0.0, -1.2), 0.52, 3.0],
+		[Vector3(-1.5, 0.0, 0.2), 0.58, 5.4],
+		[Vector3(-3.2, 0.0, 21.6), 0.84, 2.6],
+		[Vector3(-4.8, 0.0, 18.7), 0.68, 0.9],
+		[Vector3(5.7, 0.0, 16.4), 0.56, 0.8],
+		[Vector3(-8.6, 0.0, 12.6), 0.66, 3.6],
+	]
+	var cap_scene := load("res://assets/models/grove-storycap.glb") as PackedScene
+	if cap_scene != null:
+		var cap_root := cap_scene.instantiate() as Node3D
+		var source: Mesh = null
+		for item in _mesh_nodes(cap_root):
+			source = item.mesh
+			if source != null:
+				break
+		cap_root.free()
+		if source != null:
+			var multi := MultiMesh.new()
+			multi.transform_format = MultiMesh.TRANSFORM_3D
+			multi.mesh = source
+			multi.instance_count = placements.size()
+			for i in placements.size():
+				var spec: Array = placements[i]
+				var spot: Vector3 = spec[0]
+				spot.y = _ground_at(spot.x, spot.z) - 0.015
+				var basis := Basis(Vector3.UP, float(spec[2])).scaled(Vector3.ONE * float(spec[1]))
+				multi.set_instance_transform(i, Transform3D(basis, spot))
+			var caps := MultiMeshInstance3D.new()
+			caps.name = "GroveStorycaps"
+			caps.multimesh = multi
+			caps.material_override = mat
+			caps.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(caps)
+			print("GROVE_READ_351 caps=%d" % placements.size())
+
+
+func _mesh_nodes(root: Node) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	if root is MeshInstance3D:
+		out.append(root as MeshInstance3D)
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		out.append(node as MeshInstance3D)
+	return out
+
+
 ## The grove read flat because the path is one wide brown band with nothing on
 ## its edges and the middle distance is bare grass. Two runs of the pond rim's
 ## rock fix both: a low kerb along the path from the landing spot toward the
@@ -2966,7 +3066,11 @@ func _add_grove_edges() -> void:
 	# island at these scales, and a stone the child cannot see is not a fix.
 	var block := BoxMesh.new()
 	block.size = Vector3(1.0, 0.82, 0.9)
-	var stone := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.42), 0.96)
+	# 351: pale cream blocks repeated the edge kit of the other zones and pulled
+	# the eye away from the storybook shrine. These blocks are now deep mossy
+	# forest stone, a surface treatment no other zone uses. Same 18 stones, same
+	# one draw call.
+	var stone := Scenery.material(Color("#31594d").lerp(Color("#4f7a62"), 0.35), 0.96)
 	block.material = stone
 	var spawn := AdventureContent.vec(definition.spawn)
 	var ahead := Vector3(0.0, 0.0, -1.0)

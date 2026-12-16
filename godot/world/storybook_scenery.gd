@@ -40,9 +40,13 @@ func _ready() -> void:
 	_build_flowers()
 	_build_shrubs()
 	_build_rocks()
-	_build_mushrooms()
+	# 351: tiny red-cap mushrooms and petal scatter repeated in every zone. The
+	# Grove grows its own giant storycap family beside the storybook shrine
+	# instead, so the repeated layers are left out here (three fewer draws).
+	if zone_id != "grove":
+		_build_mushrooms()
+		_build_petals()
 	_build_trees()
-	_build_petals()
 	_build_horizon()
 	_build_clouds()
 	_build_fireflies()

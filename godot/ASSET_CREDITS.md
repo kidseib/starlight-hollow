@@ -387,3 +387,34 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
 - No third-party mesh, texture, font, audio clip or reference image is added by
   this pass. The bridge's existing stone, timber, copper, moss and glow materials
   and the stall cloth palette are existing project work and are not replaced.
+
+## Project-generated Grove read pass (piece 351)
+
+- `godot/assets/models/grove-storybook-shrine.glb` — original project work,
+  Blender 4.5.3, 1 surface, 1 vertex-colour layer, 2,240 triangles, 190,796
+  bytes, SHA-256
+  `194dd5fc95bcc92981a41039919d7ed8ea9c04a014f1f7db63ee952419bb086c`.
+  Built from `tools/blender/build_grove_shrine.py`, SHA-256
+  `376a6be2aa1ed4fc29f7d4b68fbe67aed6505afb1ce809843fe6d9bfb1844588`.
+- `godot/assets/models/grove-storycap.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 860 triangles, 80,244 bytes, SHA-256
+  `2ae8bf3c18d840af549ba494ab50f3828f817c9ee84e603a5cf9df3f78c2d009`.
+  Built by the same script.
+- Covered parts: the giant open storybook on its mossy dais (sun page, moon
+  page, cream pages, dark-green cover and edge, ribbon bookmark), the tall cream
+  quill with green rib and nib, and the indigo inkpot; the family model is the
+  violet-indigo storycap with cream spots and pale stem. Each GLB has one
+  surface, one vertex-colour layer and one shared runtime material, and neither
+  adds a collider, light or script.
+- Runtime dressing in `godot/world/adventure/island_runtime.gd`
+  (`_add_grove_read_351`): the shrine at `(-5, ground, 1)` scaled 1.28 facing
+  the arrival, 11 storycaps in one MultiMesh, and the re-tone of the existing
+  18 `GroveEdges` kerb blocks from pale cream to deep mossy green stone.
+  `godot/world/storybook_scenery.gd` skips the repeated tiny generic mushroom
+  layer and petal scatter in the Grove only; all other zones keep them.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The Grove's existing trees, flowers, red toadstool, old book stage,
+  arch, pickups and frames are existing credited work and are not replaced.
