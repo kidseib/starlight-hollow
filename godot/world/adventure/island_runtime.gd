@@ -421,6 +421,8 @@ func _ready() -> void:
 		wishing_lights.build(checkpoint, _ground_at)
 		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 	_add_finds()
+	if id == "cove":
+		_add_cove_read_356()
 	_add_return_lantern()
 	update_berry()
 	if id == "words":
@@ -3054,6 +3056,328 @@ func _mesh_nodes(root: Node) -> Array[MeshInstance3D]:
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		out.append(node as MeshInstance3D)
 	return out
+
+
+## 356: the Cove read pass. The Cove was one white lighthouse on a wide pale
+## field with no sea in sight. This adds the coast and the harbour: a sea ring
+## at the foot of the cliff with shallow-water colour bands, low rock shelves
+## at the water edge, sea rocks in the shallows, a strand line of driftwood,
+## weed and shells on the plateau rim, and low harbour shapes around the
+## lighthouse (a rowboat pulled up, net poles, a jetty on the north shore).
+## Nothing here adds a collider, a ZapTarget, a light or a story line; the
+## lighthouse stays at (0, 14) and stays the tallest thing. The terrain height
+## comes from the surveyed 4 m grid, not a ray, because the terrain collider is
+## created in this same frame and a ray would not see it yet.
+const COVE_SEA_LEVEL := -1.5
+const COVE_CENTRE := Vector2(2.5, 2.5)
+const COVE_GRID := [
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -12.9, -12.5, -12.1, -11.9, -12.0, -12.5, -12.8, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -13.0, -11.6, -9.8, -8.0, -6.7, -6.0, -5.7, -5.9, -6.7, -7.9, -9.6, -11.5, -12.9, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -13.2, -11.5, -8.6, -5.8, -3.7, -2.3, -1.5, -1.1, -1.0, -1.1, -1.4, -2.2, -3.6, -5.6, -8.4, -11.3, -13.1, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -12.7, -9.8, -6.1, -3.1, -1.3, -0.5, -0.1, 0.1, 0.3, 0.4, 0.3, 0.2, 0.0, -0.3, -1.1, -2.9, -5.9, -9.7, -12.6, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -12.7, -8.8, -4.6, -1.7, -0.4, 0.0, 0.1, 0.2, 0.5, 0.7, 0.8, 0.7, 0.6, 0.4, 0.3, 0.1, -0.2, -1.5, -4.4, -8.7, -12.4, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -13.1, -9.0, -4.2, -1.2, -0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 0.8, 0.8, 0.8, 0.8, 0.6, 0.5, 0.4, 0.2, 0.0, -1.0, -3.9, -8.5, -12.4, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -13.7, -10.3, -4.9, -1.3, -0.1, 0.4, 0.6, 0.7, 0.7, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.9, 0.7, 0.6, 0.4, 0.2, 0.1, -0.9, -4.3, -9.5, -12.8, -99.0, -99.0],
+	[-99.0, -99.0, -12.1, -6.6, -2.1, -0.4, 0.2, 0.7, 0.8, 0.8, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9, 1.0, 1.0, 0.8, 0.7, 0.7, 0.5, 0.3, 0.1, -1.4, -5.7, -11.1, -99.0, -99.0],
+	[-99.0, -13.7, -9.2, -3.7, -0.9, -0.2, 0.4, 0.8, 0.9, 0.9, 0.9, 0.9, 1.0, 1.0, 1.0, 1.0, 1.1, 0.9, 0.8, 0.7, 0.7, 0.7, 0.5, 0.3, -0.1, -2.7, -8.3, -12.8, -99.0],
+	[-99.0, -12.4, -6.5, -1.9, -0.5, -0.2, 0.4, 0.8, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 1.0, 0.9, 0.8, 0.7, 0.7, 0.7, 0.6, 0.4, 0.2, -1.0, -5.5, -11.4, -99.0],
+	[-99.0, -10.5, -4.4, -1.1, -0.4, -0.1, 0.3, 0.7, 0.8, 0.9, 0.8, 0.8, 0.6, 0.5, 0.5, 0.6, 0.8, 0.8, 0.8, 0.7, 0.7, 0.7, 0.7, 0.5, 0.4, -0.1, -3.4, -9.5, -99.0],
+	[-13.7, -8.8, -3.0, -0.7, -0.3, 0.0, 0.4, 0.7, 0.8, 0.8, 0.8, 0.6, 0.5, 0.5, 0.5, 0.5, 0.6, 0.7, 0.8, 0.8, 0.8, 0.9, 0.8, 0.7, 0.6, 0.3, -1.9, -7.6, -12.5],
+	[-13.2, -7.4, -2.1, -0.5, -0.2, 0.2, 0.5, 0.7, 0.8, 0.8, 0.7, 0.6, 0.5, 0.5, 0.5, 0.5, 0.5, 0.6, 0.7, 0.9, 1.0, 1.1, 1.0, 0.9, 0.7, 0.6, -1.0, -6.2, -12.0],
+	[-12.7, -6.5, -1.6, -0.3, 0.0, 0.3, 0.5, 0.7, 0.8, 0.7, 0.7, 0.5, 0.5, 0.5, 0.5, 0.5, 0.4, 0.5, 0.7, 0.9, 1.1, 1.2, 1.2, 1.0, 0.9, 0.7, -0.5, -5.3, -11.5],
+	[-12.4, -6.1, -1.4, -0.2, 0.1, 0.3, 0.6, 0.7, 0.8, 0.7, 0.6, 0.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5, 0.7, 0.9, 1.1, 1.3, 1.3, 1.2, 1.0, 0.9, -0.3, -4.9, -11.2],
+	[-12.5, -6.3, -1.4, -0.1, 0.1, 0.4, 0.6, 0.8, 0.8, 0.8, 0.7, 0.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.6, 0.8, 0.9, 1.1, 1.3, 1.3, 1.3, 1.2, 1.0, -0.3, -5.1, -11.3],
+	[-12.9, -7.0, -1.7, -0.1, 0.2, 0.4, 0.6, 0.8, 0.9, 0.9, 0.8, 0.7, 0.5, 0.4, 0.4, 0.4, 0.6, 0.9, 0.9, 0.9, 1.1, 1.2, 1.3, 1.3, 1.2, 1.0, -0.6, -5.9, -11.7],
+	[-13.3, -8.3, -2.5, -0.2, 0.1, 0.3, 0.6, 0.8, 0.9, 0.9, 0.9, 0.9, 0.7, 0.5, 0.5, 0.5, 0.8, 0.9, 0.9, 0.9, 1.0, 1.2, 1.3, 1.3, 1.2, 0.8, -1.4, -7.1, -12.1],
+	[-99.0, -10.1, -3.9, -0.5, 0.1, 0.3, 0.5, 0.7, 0.9, 0.9, 0.9, 0.9, 0.8, 0.7, 0.7, 0.6, 0.8, 0.9, 0.9, 0.9, 1.0, 1.2, 1.3, 1.2, 1.1, 0.5, -2.8, -8.9, -99.0],
+	[-99.0, -12.0, -6.0, -1.4, 0.0, 0.2, 0.4, 0.7, 0.8, 0.9, 0.9, 0.9, 0.9, 0.8, 0.8, 0.8, 0.8, 0.9, 0.9, 1.0, 1.1, 1.2, 1.2, 1.2, 1.0, -0.4, -4.9, -10.9, -99.0],
+	[-99.0, -13.3, -8.8, -3.1, -0.4, 0.2, 0.4, 0.6, 0.8, 0.9, 0.9, 0.9, 1.0, 1.0, 1.0, 0.9, 0.9, 0.9, 1.0, 1.1, 1.2, 1.2, 1.2, 1.1, 0.6, -2.1, -7.8, -12.3, -99.0],
+	[-99.0, -99.0, -11.7, -6.1, -1.7, 0.0, 0.4, 0.6, 0.7, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.1, 1.1, 1.2, 1.2, 1.1, 0.9, -0.7, -5.2, -10.7, -99.0, -99.0],
+	[-99.0, -99.0, -13.4, -9.9, -4.5, -1.0, 0.3, 0.6, 0.7, 0.9, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.1, 1.1, 1.1, 1.0, -0.1, -3.6, -8.9, -12.5, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -12.9, -8.8, -3.9, -0.8, 0.4, 0.7, 0.8, 0.9, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.9, 1.0, 1.0, 0.9, -0.1, -3.1, -7.8, -11.9, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -12.6, -8.6, -4.2, -1.1, 0.3, 0.7, 0.8, 0.8, 0.8, 0.7, 0.6, 0.7, 0.8, 0.8, 0.8, 0.8, 0.5, -0.7, -3.6, -7.8, -11.6, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -12.5, -9.4, -5.5, -2.4, -0.6, 0.3, 0.6, 0.6, 0.5, 0.5, 0.5, 0.6, 0.5, 0.3, -0.5, -2.1, -5.1, -8.8, -11.8, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -12.8, -11.0, -7.9, -5.1, -2.9, -1.5, -0.4, 0.4, 0.5, 0.4, -0.5, -1.7, -3.0, -5.0, -7.7, -10.5, -12.2, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -12.4, -11.0, -9.1, -7.3, -5.4, -2.5, -0.8, -2.5, -5.9, -7.4, -9.1, -10.9, -12.1, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0],
+	[-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -12.3, -11.9, -11.4, -10.8, -11.5, -11.9, -12.3, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0],
+]
+
+
+func _cove_ground(x: float, z: float) -> float:
+	var fx := (x + 56.0) / 4.0
+	var fz := (z + 56.0) / 4.0
+	var ix := clampi(int(floor(fx)), 0, 27)
+	var iz := clampi(int(floor(fz)), 0, 27)
+	var tx := clampf(fx - float(ix), 0.0, 1.0)
+	var tz := clampf(fz - float(iz), 0.0, 1.0)
+	var h00: float = COVE_GRID[iz][ix]
+	var h10: float = COVE_GRID[iz][ix + 1]
+	var h01: float = COVE_GRID[iz + 1][ix]
+	var h11: float = COVE_GRID[iz + 1][ix + 1]
+	if h00 < -50.0 or h10 < -50.0 or h01 < -50.0 or h11 < -50.0:
+		var best := -99.0
+		for h: float in [h00, h10, h01, h11]:
+			if h > best:
+				best = h
+		return best if best > -50.0 else 0.0
+	return lerpf(lerpf(h00, h10, tx), lerpf(h01, h11, tx), tz)
+
+
+func _cove_edge_radius(a: float) -> float:
+	var last := 30.0
+	var r := 30.0
+	while r <= 56.0:
+		if _cove_ground(COVE_CENTRE.x + cos(a) * r, COVE_CENTRE.y + sin(a) * r) < 0.3:
+			break
+		last = r
+		r += 0.5
+	return last
+
+
+func _cove_shore_radius(a: float) -> float:
+	var r := 40.0
+	while r <= 62.0:
+		if _cove_ground(COVE_CENTRE.x + cos(a) * r, COVE_CENTRE.y + sin(a) * r) <= COVE_SEA_LEVEL:
+			return r
+		r += 0.5
+	return 54.0
+
+
+func _cove_path_points() -> Array[Vector2]:
+	var spawn_arr: Array = definition.get("spawn", [0, 0, 0])
+	var spawn := Vector2(float(spawn_arr[0]), float(spawn_arr[2]))
+	var stops: Array[Vector2] = []
+	var lm: Dictionary = definition.get("landmark", {})
+	if lm.has("at"):
+		stops.append(Vector2(float(lm.at[0]), float(lm.at[2])))
+	for spec: Dictionary in definition.get("stations", []):
+		if spec.has("at"):
+			stops.append(Vector2(float(spec.at[0]), float(spec.at[2])))
+	var segs := []
+	if not stops.is_empty():
+		segs.append([spawn, stops[0]])
+		for i in range(1, stops.size()):
+			segs.append([stops[0], stops[i]])
+	for spec: Dictionary in definition.get("portals", []):
+		if spec.has("at"):
+			segs.append([spawn, Vector2(float(spec.at[0]), float(spec.at[2]))])
+	for trail: Array in definition.get("trails", []):
+		segs.append([spawn, Vector2(float(trail[0]), float(trail[1]))])
+	var pts: Array[Vector2] = []
+	for seg in segs:
+		var from: Vector2 = seg[0]
+		var to: Vector2 = seg[1]
+		var span := from.distance_to(to)
+		if span < 3.0:
+			continue
+		var direction := (to - from) / span
+		var normal := Vector2(-direction.y, direction.x)
+		var bow := sin(float(abs(hash(Vector2i(from.round()))) % 1000) * 0.0063) * minf(span * 0.12, 2.6)
+		for i in 65:
+			var t := float(i) / 64.0
+			pts.append(from.lerp(to, t) + normal * bow * sin(t * PI))
+	return pts
+
+
+func _cove_keep_clear() -> Array:
+	var out: Array = []
+	for spec in definition.get("sparkles", []):
+		if spec is Array:
+			out.append([Vector2(float(spec[0]), float(spec[2])), 3.0])
+		elif spec is Dictionary and spec.has("at"):
+			out.append([Vector2(float(spec.at[0]), float(spec.at[2])), 3.0])
+	for spec: Dictionary in definition.get("secrets", []):
+		if spec.has("at"):
+			out.append([Vector2(float(spec.at[0]), float(spec.at[2])), 3.4])
+	for spec: Dictionary in definition.get("friends", []):
+		if spec.has("at"):
+			out.append([Vector2(float(spec.at[0]), float(spec.at[2])), 3.6])
+	for spec: Dictionary in definition.get("stations", []):
+		if spec.has("at"):
+			out.append([Vector2(float(spec.at[0]), float(spec.at[2])), 4.2])
+	for spec: Dictionary in definition.get("puzzles", []):
+		if spec.has("at"):
+			out.append([Vector2(float(spec.at[0]), float(spec.at[2])), 4.2])
+	for spec: Dictionary in definition.get("portals", []):
+		if spec.has("at"):
+			out.append([Vector2(float(spec.at[0]), float(spec.at[2])), 4.0])
+	var lm: Dictionary = definition.get("landmark", {})
+	if lm.has("at"):
+		out.append([Vector2(float(lm.at[0]), float(lm.at[2])), 4.6])
+	if definition.has("shard"):
+		var sh: Array = definition.shard
+		out.append([Vector2(float(sh[0]), float(sh[2])), 3.4])
+	for find in finds:
+		if find is Node3D:
+			var fp: Vector3 = (find as Node3D).global_position
+			out.append([Vector2(fp.x, fp.z), 4.2])
+	for item in curios:
+		var node := item.get("model") as Node3D
+		if node != null:
+			out.append([Vector2(node.global_position.x, node.global_position.z), 3.6])
+	if is_instance_valid(zone_lantern):
+		out.append([Vector2(zone_lantern.global_position.x, zone_lantern.global_position.z), 4.0])
+	if is_instance_valid(beachcomber):
+		out.append([Vector2(beachcomber.global_position.x, beachcomber.global_position.z), 3.6])
+	return out
+
+
+func _cove_spot_clear(at: Vector2, path_pts: Array[Vector2], keep: Array, trail_margin: float, extra: float = 0.0) -> bool:
+	for pp in path_pts:
+		if pp.distance_to(at) < trail_margin:
+			return false
+	for item in keep:
+		var kp: Vector2 = item[0]
+		if kp.distance_to(at) < float(item[1]) + extra:
+			return false
+	return true
+
+
+func _cove_multimesh(node_name: String, model_path: String, placements: Array, mat: Material) -> MultiMeshInstance3D:
+	if placements.is_empty():
+		return null
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		return null
+	var root := packed.instantiate() as Node3D
+	var source: Mesh = null
+	for item in _mesh_nodes(root):
+		source = item.mesh
+		if source != null:
+			break
+	root.free()
+	if source == null:
+		return null
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = source
+	multi.instance_count = placements.size()
+	for i in placements.size():
+		var spec: Array = placements[i]
+		var at: Vector3 = spec[0]
+		var basis := Basis(Vector3.UP, float(spec[1])).scaled(spec[2] as Vector3)
+		multi.set_instance_transform(i, Transform3D(basis, at))
+	var node := MultiMeshInstance3D.new()
+	node.name = node_name
+	node.multimesh = multi
+	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+	return node
+
+
+func _cove_model(node_name: String, model_path: String, at: Vector3, yaw: float, scale: float, mat: Material) -> Node3D:
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		return null
+	var node := packed.instantiate() as Node3D
+	node.name = node_name
+	node.position = at
+	node.rotation.y = yaw
+	node.scale = Vector3.ONE * scale
+	add_child(node)
+	for item in _mesh_nodes(node):
+		item.material_override = mat
+		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
+func _add_cove_read_356() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+
+	var path_pts := _cove_path_points()
+	var keep := _cove_keep_clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x356C0A57
+
+	# 1. Sea ring at the foot of the cliff.
+	var sea_scene := load("res://assets/models/cove-sea.glb") as PackedScene
+	if sea_scene != null:
+		var sea := sea_scene.instantiate() as Node3D
+		sea.name = "CoveSea"
+		sea.position = Vector3(0.0, COVE_SEA_LEVEL, 0.0)
+		add_child(sea)
+		var sea_mat := ShaderMaterial.new()
+		sea_mat.shader = load("res://world/cove_sea.gdshader") as Shader
+		for item in _mesh_nodes(sea):
+			item.material_override = sea_mat
+			item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	# 2. Rock shelves at the water edge and sea rocks in the shallows.
+	var shelf_places: Array = []
+	var rock_places: Array = []
+	var angle := -PI
+	while angle < PI:
+		var a := angle + rng.randf_range(-0.05, 0.05)
+		var jetty_gap := absf(wrapf(a + PI * 0.5, -PI, PI)) < 0.22
+		if not jetty_gap:
+			var shore := _cove_shore_radius(a)
+			var shelf_r := shore + rng.randf_range(-0.4, 1.4)
+			shelf_places.append([Vector3(COVE_CENTRE.x + cos(a) * shelf_r, COVE_SEA_LEVEL - 0.16, COVE_CENTRE.y + sin(a) * shelf_r), rng.randf_range(0.0, TAU), Vector3.ONE * rng.randf_range(0.8, 1.3)])
+			var rock_r := shore + rng.randf_range(1.8, 6.0)
+			rock_places.append([Vector3(COVE_CENTRE.x + cos(a + 0.12) * rock_r, COVE_SEA_LEVEL - 0.12, COVE_CENTRE.y + sin(a + 0.12) * rock_r), rng.randf_range(0.0, TAU), Vector3.ONE * rng.randf_range(0.7, 1.35)])
+		angle += 0.27
+	for i in 7:
+		var a2 := rng.randf_range(-PI, PI)
+		var r2 := _cove_shore_radius(a2) + rng.randf_range(8.0, 15.0)
+		rock_places.append([Vector3(COVE_CENTRE.x + cos(a2) * r2, COVE_SEA_LEVEL - 0.15, COVE_CENTRE.y + sin(a2) * r2), rng.randf_range(0.0, TAU), Vector3.ONE * rng.randf_range(0.9, 1.5)])
+	_cove_multimesh("CoveRockShelves", "res://assets/models/cove-rock-shelf.glb", shelf_places, mat)
+	_cove_multimesh("CoveSeaRocks", "res://assets/models/cove-sea-rock.glb", rock_places, mat)
+
+	# 3. Strand line: driftwood, weed and shells along the plateau rim.
+	var drift_places: Array = []
+	var weed_places: Array = []
+	var shell_places: Array = []
+	var strand_angle := -PI
+	var strand_i := 0
+	while strand_angle < PI:
+		var sa := strand_angle + rng.randf_range(-0.03, 0.03)
+		var sr := _cove_edge_radius(sa) - 2.7 + rng.randf_range(-0.7, 0.7)
+		var px := COVE_CENTRE.x + cos(sa) * sr
+		var pz := COVE_CENTRE.y + sin(sa) * sr
+		var gy := _cove_ground(px, pz)
+		var kind := strand_i % 3
+		var trail_margin := 4.4 if kind == 0 else 3.6
+		if gy >= 0.45 and _cove_spot_clear(Vector2(px, pz), path_pts, keep, trail_margin):
+			var yaw := rng.randf_range(0.0, TAU)
+			var sc := rng.randf_range(0.85, 1.15)
+			if kind == 0:
+				drift_places.append([Vector3(px, gy + 0.01, pz), yaw, Vector3.ONE * sc])
+			elif kind == 1:
+				weed_places.append([Vector3(px, gy + 0.01, pz), yaw, Vector3.ONE * sc])
+			else:
+				shell_places.append([Vector3(px, gy + 0.01, pz), yaw, Vector3.ONE * sc])
+			strand_i += 1
+		strand_angle += 0.14
+	_cove_multimesh("CoveStrandDriftwood", "res://assets/models/cove-driftwood.glb", drift_places, mat)
+	_cove_multimesh("CoveStrandWeed", "res://assets/models/cove-weed.glb", weed_places, mat)
+	_cove_multimesh("CoveStrandShells", "res://assets/models/cove-shell.glb", shell_places, mat)
+
+	# 4. Harbour shapes around the lighthouse: a rowboat pulled up, net poles
+	#    drying on the green, and a low jetty on the north shore behind it.
+	var boat_at := Vector2(7.5, 21.0)
+	if _cove_spot_clear(boat_at, path_pts, keep, 4.8, 0.4):
+		var boat := _cove_model("CoveRowboat", "res://assets/models/cove-rowboat.glb",
+			Vector3(boat_at.x, _cove_ground(boat_at.x, boat_at.y) + 0.05, boat_at.y), 0.55, 1.0, mat)
+		if boat != null:
+			boat.rotation.z = 0.06
+	var net_spots := [Vector2(10.8, 18.6), Vector2(12.0, 20.9), Vector2(12.8, 23.3), Vector2(13.2, 25.7)]
+	var net_places: Array = []
+	for spot: Vector2 in net_spots:
+		if _cove_spot_clear(spot, path_pts, keep, 4.0):
+			net_places.append([Vector3(spot.x, _cove_ground(spot.x, spot.y), spot.y), atan2(-spot.x, 14.0 - spot.y), Vector3.ONE])
+	_cove_multimesh("CoveNetPoles", "res://assets/models/cove-net-pole.glb", net_places, mat)
+	_cove_model("CoveJetty", "res://assets/models/cove-jetty.glb", Vector3(4.0, 0.45, -50.0), PI * 0.5, 1.0, mat)
+	print("COVE_READ_356 shelves=%d rocks=%d drift=%d weed=%d shell=%d nets=%d" % [
+		shelf_places.size(), rock_places.size(), drift_places.size(), weed_places.size(),
+		shell_places.size(), net_places.size()])
 
 
 ## The grove read flat because the path is one wide brown band with nothing on

@@ -418,3 +418,57 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
 - No third-party mesh, texture, font, audio clip or reference image is added by
   this pass. The Grove's existing trees, flowers, red toadstool, old book stage,
   arch, pickups and frames are existing credited work and are not replaced.
+
+## Project-generated Cove read pass (piece 356)
+
+All nine models are original project work, built in Blender 4.5.3 from
+primitives by `tools/blender/build_cove_coast.py` (SHA-256
+`e1fb6f685d42439474670ce3d55ec4a141c93780842bb390bcef84792fdfc107`). Each GLB
+has 1 surface, 1 vertex-colour layer and 1 shared runtime material, and none
+adds a collider, light, script or story line.
+
+- `godot/assets/models/cove-sea.glb` — 672 triangles, 26,624 bytes, SHA-256
+  `736d285811ff1f7fcfd4fd2174477c8f608fbee0bdb57860b35add042b3a3993`.
+  Wide flat sea ring, radius 44..250 m, with radial colour bands: pale foam at
+  the shore, bright shallow turquoise, teal, deep blue to the horizon.
+- `godot/assets/models/cove-rock-shelf.glb` — 502 triangles, 48,576 bytes,
+  SHA-256 `b439f1c2f9a884af504a7ba488d1d51b05c12e9efeda21c900016fa613bb61cc`.
+  Low layered rock shelf with moss cushions, a tide pool and barnacles.
+- `godot/assets/models/cove-sea-rock.glb` — 396 triangles, 39,872 bytes,
+  SHA-256 `c6dc23f8f1625efa16c6d1e8e859ae90660e0fa7cfc743050b1c5197499fa00e`.
+  Rounded sea stack with a wet foot, weed and barnacles.
+- `godot/assets/models/cove-driftwood.glb` — 218 triangles, 19,528 bytes,
+  SHA-256 `914dfa454f970c58ce9ebef7f7b5f2e95b84ea7ce7b54607a4d8b26e30748a88`.
+  Weathered log with a branch stub, crack and weed strand.
+- `godot/assets/models/cove-weed.glb` — 428 triangles, 42,460 bytes, SHA-256
+  `13506f8357b9dfab08c3c9b3a04bf7d1d6d88cc237e209477e3f9b426c0cb96a`.
+  Clump of kelp blades with air bladders.
+- `godot/assets/models/cove-shell.glb` — 384 triangles, 36,820 bytes, SHA-256
+  `4a5e2f0613a492aca016546291da44fe3ee84b77f36ed83e034e05ac2bd943bd`.
+  Scallop shell with a small spiral shell beside it.
+- `godot/assets/models/cove-jetty.glb` — 2,160 triangles, 185,544 bytes,
+  SHA-256 `e6bcfe26737f41aadba7cba864e10db55347df9a51c4c1f23314f53b85f2634e`.
+  Low timber jetty: deck planks, posts, braces, mooring posts with rope,
+  ladder, crate and a small lamp.
+- `godot/assets/models/cove-rowboat.glb` — 612 triangles, 56,132 bytes,
+  SHA-256 `db98a6af487f7315bd9ed49adae3170c75b3d02bdb60654aae13f870b9b1ef22`.
+  Rowboat pulled up: cream hull, coral stripe, teal bottom, thwarts and oars.
+- `godot/assets/models/cove-net-pole.glb` — 442 triangles, 41,352 bytes,
+  SHA-256 `3440a2e86453de0ce3c821fe97fba2d041ae1171f020ccfdc15c0ef1e4f6924d`.
+  Timber net pole with crossbar, hanging net, coral floats, rope and basket.
+- Total: 5,814 triangles, 496,908 bytes across the nine GLBs.
+- Runtime dressing in `godot/world/adventure/island_runtime.gd`
+  (`_add_cove_read_356`): `CoveSea` at y = -1.5 with
+  `godot/world/cove_sea.gdshader` (SHA-256
+  `669463e10bb67c8fb9435eeabdcf9aa2a089a1db185e5826da3ab956935a9d68`), 22
+  rock shelves and 29 sea rocks in two MultiMeshes, 11 driftwood logs, 11 weed
+  clumps and 11 shells in three MultiMeshes along the plateau rim, the rowboat
+  at `(7.5, ground, 21)`, four net poles east of the lighthouse, and the jetty
+  at `(4, 0.45, -50)` on the north shore. No fog or exposure ceiling changed.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The Cove's existing lighthouse, station and puzzle frames, ground,
+  trails, pickups, find, lantern, portal, friends and sky-static hills are
+  existing credited work and are not replaced.
