@@ -42,8 +42,10 @@ this with an unguarded throwing fixture: 2 checks, 0 failures, exit 0, runner
     after `await _scenario()`, `_run()` records
     `FAIL: the probe reached its own end (no script error aborted it)`, adds a
     failure and exits 1.
-- All **24** suite probes that extend `qa_base.gd` now call `_complete()` at the
-  end of `_scenario()`. This includes `qa_third_person.gd`, which was missed in
+- All **23** real suite probes that extend `qa_base.gd` now call `_complete()`
+  at the end of `_scenario()` (the 24th suite entry extending `qa_base.gd` is the
+  unguarded crash fixture, which must not stamp; corrected in 361 from "24").
+  This includes `qa_third_person.gd`, which was missed in
   the first pass because its `extends` line is not line 1; the first clean-tree
   suite on `ba2be2e` failed only that entry (54 checks, 1 failure: the guard
   line) and `1ac5f4a` stamps it (53 checks, 0 failures).
@@ -183,6 +185,18 @@ ALBEDO = base + glint * vec3(0.18, 0.24, 0.23) + fresnel * vec3(0.145, 0.16, 0.0
   record the new hash and the two older ones. `cove-sea.glb` (672 tris, 26,624
   bytes, SHA-256 `736d2858…`), the other eight GLBs, the ring geometry, the
   builder, VERSION and all runtime placement files are untouched.
+
+**361 audit note (16 December 2026).** The guard was re-tested independently
+(`docs/qa/361-audit.md`): the unstamped crash fixture and early-exit fixture
+behave as recorded here, but the guard only sees a crash that aborts the direct
+body of `_scenario()` before its last line. A runtime error inside an awaited
+helper returns to `_scenario()`, which then still reaches `_complete()`; a crash
+after `_complete()`, or after `_allow_early_exit()` (including inside the awaited
+work before the opt-out in `qa_238_secrets.gd` RESUME/MEASURE/STILLS and
+`qa_197_settings.gd` DIRECT), still reads `ok` and exits 0. So "a probe that dies
+part-way never stamps it" is not true for helper crashes; the next guard fix
+must also fail on engine script errors and move the opt-outs before their
+awaited work.
 
 ### Look evidence (same comparison as 359)
 
