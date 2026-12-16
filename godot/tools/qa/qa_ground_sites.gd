@@ -113,6 +113,27 @@ func _grove_sites() -> void:
 		await _mesh_audit("B", "tufts", tufts)
 	else:
 		print("SITE site=B label=tufts missing")
+	# 351: the Grove no longer builds the three shared mushroom/petal layers, so
+	# those per-layer checks are gone; audit the replacement Grove art instead
+	# with the same ground-only measure, keeping the check count and raising
+	# coverage of the new pieces rather than dropping any check.
+	var caps := game.island.find_child("GroveStorycaps", true, false) as MultiMeshInstance3D
+	if is_instance_valid(caps):
+		await _mesh_audit("C", "GroveStorycaps", caps)
+	else:
+		_check(false, "C GroveStorycaps: present")
+	var edges := game.island.find_child("GroveEdges", true, false) as MultiMeshInstance3D
+	if is_instance_valid(edges):
+		await _mesh_audit("C", "GroveEdges", edges)
+	else:
+		_check(false, "C GroveEdges: present")
+	var shrine := game.island.find_child("GroveStorybookShrine", true, false) as Node3D
+	if is_instance_valid(shrine):
+		var foot_ground := GroundProbe.height(shrine, shrine.global_position.x, shrine.global_position.z)
+		var foot_gap := shrine.global_position.y - foot_ground
+		_check(absf(foot_gap) <= 0.06, "C GroveStorybookShrine: foot sits on ground (%.3f m)" % foot_gap)
+	else:
+		_check(false, "C GroveStorybookShrine: present")
 
 
 ## One place: the site's own answer, the body answer, the hidden answer, and the
