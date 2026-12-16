@@ -76,7 +76,9 @@ static func _variant_key(item: MeshInstance3D) -> String:
 	var material: Material = item.material_override
 	if material == null and item.mesh.get_surface_count() > 0:
 		material = item.mesh.surface_get_material(0)
-	var format: int = item.mesh.surface_get_format(0) if item.mesh.get_surface_count() > 0 else 0
+	var format: int = 0
+	if item.mesh is ArrayMesh and item.mesh.get_surface_count() > 0:
+		format = item.mesh.surface_get_format(0)
 	if material is ShaderMaterial:
 		var shader: Shader = (material as ShaderMaterial).shader
 		return "shader:" + (shader.resource_path.get_file() if shader != null else "?") + ":fmt" + str(format)
