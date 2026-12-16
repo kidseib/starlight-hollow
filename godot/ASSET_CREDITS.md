@@ -498,8 +498,8 @@ adds a collider, light, script or story line.
 - Runtime dressing in `godot/world/adventure/island_runtime.gd`
   (`_add_words_dress`, `_add_words_trails`, `_add_words_read_362`): the arch is
   placed at `(0, ground, 14)`, scaled 0.80, centred on and under the existing
-  stage landmark (8.28 m wide, 8.66 m tall including the crest), with
-  `cast_shadow` off. The Words-only bunting family is 6 poles, 75 rope
+  stage landmark (8.36 m wide, 8.60 m tall including the crest; 8.66 m is the
+  nominal crest height), with `cast_shadow` off. The Words-only bunting family is 6 poles, 75 rope
   segments, 68 prism flag pennants and 6 gold glowing knobs in four MultiMeshes
   (no collider, light or script). The shared pale cream cube kerb is removed
   from the arrival and trails (30 + 175 boxes, the edge-block family Grove also

@@ -14,7 +14,7 @@ zone changed. The Cove sea shader and the QA guard were not touched.
 
 | Item | Result |
 | --- | --- |
-| One aimable landmark from the walking line | **In.** `words-storysong-arch.glb`: a storybook theatre arch framing the existing stage at (0, 14), 8.36 m wide × 8.66 m tall at scale 0.80, crest top 11 px inside the top of the 1152×648 arrival frame and inside the camera frustum. |
+| One aimable landmark from the walking line | **In.** `words-storysong-arch.glb`: a storybook theatre arch framing the existing stage at (0, 14), 8.36 m wide × 8.60 m tall measured at scale 0.80 (8.66 m is the nominal `CREST_TOP` 10.82 × 0.8), real crest top unprojects to y = 12.9 px in the 1152×648 arrival frame (nominal top y = 11.0 px), inside the camera frustum. (363 correction/measurement.) |
 | One Words-only prop/surface family | **In.** Bunting: 6 poles, 75 rope segments, 68 prism pennants, 6 gold glowing knobs, in four MultiMeshes, no collider, light or script. |
 | One duplicated signature removed | **Gone.** The shared pale cream cube kerb (30 arrival + 175 trail boxes, the edge-block family Grove also had) is replaced by 205 round vertex-coloured song pebbles in two MultiMeshes, on the same lines and the same RNG draw sequence. |
 | Look measure before/after | Structure flat (within ±0.007 on 7 of 8 stands), colours up where the new art is in frame (arrival +15, gate +22, C-stones +11, west +2) and down slightly where the pale cube scatter was removed (east −4, far −3). Stills opened: the zone reads. |
@@ -30,6 +30,10 @@ zone changed. The Cove sea shader and the QA guard were not touched.
   `7e3329a2dadda3f567613a6bf086814cc2c31ac1e3260f250fa8f2e17f77182b`;
   builder SHA-256
   `d843a78e036bba30520f17d1eeafaaca5a790999900bbe5c6c0b45d8d051fcd9`.
+  (363: rebuilding with that builder reproduces the 3,152 triangles, 1 surface,
+  1 colour layer, 272,000 bytes and every POSITION/NORMAL/TEXCOORD/COLOR value,
+  but the triangle index order differs, so the rebuilt GLB SHA-256 is
+  `1b7c50fe…`; the hash is not byte-reproducible.)
   Twin coral-and-cream towers with cream pilasters and coral/gold diamonds,
   stepped teal and coral roofs, gold finials and pole pennants, coral beam with
   gold and cream trims, nine-scoop cream-and-coral scalloped valance with gold
@@ -119,8 +123,10 @@ I opened the before and after previews at each stand. After stills:
 - **Gate (0, 21):** the theatre face fills the frame: scalloped valance, two
   teal banners, the stage inside the opening, bunting sweeping across the top
   and sides, pebbles underfoot. **Reads clearly as a storybook theatre.**
-- **Far (0, −18):** looking back south, the back of the arch shows its sun
-  crest above the Sunbeam Meadow sign, towers and bunting line; small but
+- **Far (0, −18):** looking back south, the back of the arch shows its towers,
+  roof steps and bunting line above the Sunbeam Meadow sign; the sign hides most
+  of the back crest, only the tips of its rays peek above it (363 correction —
+  the first wording said the sun crest showed above the sign). Small but
   distinct from the meadow trees. Pebbles mark the trail, no cube scatter.
   **Reads.**
 - **East (18, 4):** from the flank, the arch silhouette (towers, crest, roof
@@ -232,6 +238,24 @@ the 16.95–17.07 / 17.1–17.8 profile).
 Both stands render 58.9–64.1 fps in this session, so the true cost of the pass
 in a normal foreground run is **not proven beyond the paired +0.23 to +0.35 ms
 reading above**; CI was not run.
+
+## 363 audit note (16 December 2026)
+
+The independent audit is `docs/qa/363-audit.md`. Own fresh runs confirmed the
+arch, bunting, pebble origins (identical to the old kerb), untouched stage,
+colliders, pickups, finds, story and other zones, and the check/views/look/cycle
+counts; measured size is 8.36 m wide × 8.60 m tall (credits said 8.28 m wide —
+corrected in 363). The 362 paired session was **not** the 361 Radeon Chill
+60.5 Hz cap (p95 17.5–19.9 ms, max 23–28 ms, `over22` 1–3, 58.9–64.1 fps): it sat
+in an ordinary ~60–64 fps host/render state, so the 75 fps aim could not be
+judged there. An own paired rerun (old extract 72a8633 vs this tree, same probe)
+read old 65.92 / 65.37 fps (huge host swing 53.2–83.5 fps) vs new 61.77 / 62.45:
+arrival +0.820 ms [CI −0.831, +2.471], floor 2.242; arch +0.492 ms [−1.690,
++2.674], floor 2.963; 5/6 slower, 0 retries, 45 fps floor held in all 12. Cost
+sign matches 362; magnitude is below the 80% floor in that noisy session. Ledger:
+arch 3,152 + bunting 6,100 + pebble net 22,140 = +31,392 prims and +5 draws.
+The check probe's PASS text says "16 probes" while its loop runs 24 (record's
+24 is correct).
 
 ## 5. Not proven / not touched
 
