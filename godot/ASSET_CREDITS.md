@@ -360,3 +360,26 @@ The Grove approach reuses the existing credited nature meshes. Its authored tree
 - No third-party mesh, texture, font, audio clip or reference image is added by
   this pass. The stall GLBs, market flags, pennants, arch title font and lantern
   sky body are existing credited work and are not replaced.
+
+## Project-generated bridge crossing pass (piece 347)
+
+- `godot/assets/models/meadow-pond-bridge.glb` — original project work, Blender
+  4.5.3, 7 joined material surfaces, 12,568 triangles, 774,376 bytes, SHA-256
+  `bf61d35ececba0821fb7a169d9e8719640d739831bb641dea4f4b00609aa850e`.
+  Rebuilt from `tools/blender/build_pond_bridge.py`, SHA-256
+  `2ef2cf84ebd8dfcc77f731d0228eb93783d15e6c1d0d8165baf55b44512460c3`.
+- Covered parts: the open stone balustrade (low curb, seven balusters a side, top
+  rail and tall end posts), stone thresholds at both deck ends, the dark soffit
+  under the deck, the dark arch ring with a light keystone and medallions on both
+  faces, and lantern posts on all four corners with stone brackets.
+- Runtime dressing in `godot/world/meadow_world.gd` (`_bridge_read`): the near-bank
+  threshold posts, warm lanterns, sagging rope and seven cloth flags, the stone
+  threshold slab, and the taller far gate posts, beam, banner, crest mast, flags,
+  streamers, orb, halo and finial. All are built from the project's own `Scenery`
+  primitives and existing project materials.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added by
+  this pass. The bridge's existing stone, timber, copper, moss and glow materials
+  and the stall cloth palette are existing project work and are not replaced.
