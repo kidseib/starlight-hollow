@@ -9,6 +9,17 @@ perf record) plus the suite/checkpoint update commit on top.
 No version bump, export or seal folder touched. Art, layout, dressing, QA tools
 and record docs only.
 
+> **353 correction (16 December 2026).** The 352 audit and the 353 fix pass
+> corrected three things in this record: the shared random stream re-rolled the
+> Grove's random trees (16 of 20 tree colliders), both ridge rings and all 56
+> clouds, which this record did not list — 353 restored them to their `1ba5ffe`
+> places (`docs/qa/353-grove-fix.md`); pickup 15 sat 0.25 m from a re-rolled
+> trunk and is now clear; and the original perf verdict below was not
+> reproduced by the 352 audit, whose matched quad read about 6% slower mean
+> frame time after 351. The 353 record has the corrected matched runs and
+> plain numbers. The two wording errors below (first-suite commit and trail
+> ribbon width) are corrected in place.
+
 ## 1. How the survey was done
 
 `godot/tools/qa/qa_351_zone_reads.gd` put the child at a fixed third-person
