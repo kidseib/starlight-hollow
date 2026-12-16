@@ -1,0 +1,24 @@
+Pre-registered addendum 1 for piece 359 audit — host-interference rule.
+Written after the original P1 run and before any replication run or P2 result inspection.
+Timestamp: 2026-12-16T12:42:30Z UTC (see file mtime; written before P2 finished).
+
+Reason: the original pre-registered P1 run (6/6 blocks valid by the cap/checks/cache
+rule, no capped runs) contained clear external-interference outliers:
+- slot 3: arrival 73.4 fps (B) and 79.2 fps (A), both far below the 88-95 fps clean
+  arrival range; shore B 80.6 fps, far below the 111-120 fps clean shore range.
+- slot 6: B shore 46.4 fps, over22=70, ms_max=31.47, arrival B ms_max=30.96,
+  vsync=0 max_fps=0 focused=true refresh=120.
+These were not capped at 60.5 Hz; they are host/GPU interference. The original
+pre-registered design had no rule to discard them, so the original P1 result is
+reported as-is and is uninformative (CI spans zero, floor 7.55 ms). No valid run
+from the original P1 is dropped.
+
+Addendum rule (declared before replication): in addition to the original rules
+(cap signature, checks, no SCRIPT ERROR, exit 0, vsync=0/max_fps=0, equal cache),
+a block is invalid if either run has any stand with:
+  fps_mean < 80.0  OR  over22 > 5  OR  ms_max > 22.0.
+An invalid block is logged and the same slot and order is repeated until 6 valid
+blocks exist. Every attempt and reason is logged. This rule is used for the P1
+replication (and for P2 replication if the original P2 run has an interference
+outlier under this rule). Clean bounds are from the original run's clean runs:
+arrival 88.8-95.0 fps, shore 111.6-119.7 fps, over22=0, ms_max<=18.84.

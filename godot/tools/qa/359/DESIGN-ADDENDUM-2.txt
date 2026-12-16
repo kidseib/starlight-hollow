@@ -1,0 +1,18 @@
+Pre-registered addendum 2 for piece 359 audit — cycling probe host-interference rule and unit fix.
+Timestamp: 2026-12-16T13:14:00Z UTC.
+
+The first cycling attempt (13:10:50) was stopped during slot 1: every N/C sample was
+capped at 60.8-60.9 fps / 16.43-16.44 ms, even with vsync=0/max_fps=0/focused=true,
+and one H sample was 72.5 fps / 13.80 ms. No measured round was accepted.
+Also found in the probe's print/cap code: p95 and max were in seconds while printed
+as ms and compared against ms thresholds; capped used max<=18.0 on seconds (always
+true), though the fps/ms condition still caught the 60.5-61 Hz cluster. Fixed:
+p95_ms/mx_ms in ms, cap max<=18.0 ms now effective, printed in ms.
+
+Host-interference rule for cycling (same as addendum 1, declared before the
+re-run): a sample is invalid if capped OR fps_mean < 80.0 OR over22 > 5 OR
+ms_max > 22.0 OR vsync != 0 OR max_fps != 0 OR frame count != 120. Any invalid
+sample invalidates its round; the round is repeated in the same permutation slot
+until 6 valid rounds exist. Every attempt/sample is logged.
+Re-run uses the clean after358 extract (same 17,190-file warm cache as P1s/P2s)
+with the fixed probe, not the root cache.

@@ -1,0 +1,72 @@
+Pre-registered measurement design for piece 359 audit (written before any timing run).
+Timestamp: 2026-12-16T11:58:11Z UTC.
+
+Repo branch godot-development, start HEAD=origin=9541e49 (358 record). Tree clean.
+Audit-only: no game/art change, no version bump, no export, no seal.
+
+Clean game trees (git archive, no working-tree edits):
+- B = f2750c8 (pre-356; 356-before)
+- C = aa4f0a9 (356 after; 357 audit HEAD)
+- A = 9541e49 (358 HEAD; sea fix)
+Each extract gets the same copy of the project's warm godot/.godot cache after the
+audit's own clean-tree full suite, and the same QA harness/probe files copied from
+HEAD (only res://tools/qa/qa_base.gd and perf/views/positions probes, so both
+builds run identical QA code). Runtime game files differ only where the commits
+differ; this is recorded by diffing each tree's game files.
+
+Primary pair P1: B (pre-356) vs A (358), same design as piece 357.
+- Probe: res://tools/qa/qa_356_cove_perf.gd copied from HEAD; SHA-256 recorded.
+- Low preset, 1920x1080 window / 1152x648 viewport, 180 measured frames per stand,
+  warm cache, fresh process per run, direct engine flags as qa.ps1.
+- Stands: arrival (0, ground+0.12, 30) looking at (0, ground+2.4, 14);
+  shore (0, ground+0.12, -40) looking at (4, 0, -52).
+- Host CPU load and static memory logged at run start and before/after each stand
+  in every run; cache line logged every run.
+- 4 discarded warm-ups in order A,B,B,A, then 6 paired blocks in order
+  AB/BA/AB/BA/AB/BA (each build first in 3). Each block has one run per build.
+- Primary statistic: paired within-block difference A-B ms (positive = A slower),
+  n=6, t(0.975,5)=2.570582, 95% CI, 80% detection floor
+  (2.570582+0.919544)/sqrt(6)=1.4248*SD. Report same for fps.
+- Also require: exit 0, "3 check(s), 0 failure(s)", no SCRIPT ERROR, cache
+  cold=false and same imported/shader counts in both runs of a block, cache
+  matches across blocks (record any mismatch and treat as invalid if unequal).
+
+Secondary pair P2: C (356 after) vs A (358), same probe, flags, warm-ups and
+6 paired blocks (AB/BA/AB/BA/AB/BA where A=358 and B=C). Statistic A-C ms
+(positive = 358 slower than 356 after); recovered shader cost = C-A = -(A-C).
+
+Pre-registered present-cap rule (declared before runs):
+- A run is invalid if either stand has the 60.5 Hz present-cap signature:
+  fps_mean 60.0..61.0 AND ms_mean 16.20..17.00 AND ms_max <= 18.0
+  (observed cluster: 60.5 fps, mean 16.51-16.53, p95 16.89-17.09, max 17.09-17.51),
+  even if QA356_VSYNC prints vsync=0 max_fps=0 focused=true screen_refresh=120.
+- Also invalid: missing/extra checks, script error, non-zero exit, "QA356_VSYNC"
+  showing vsync!=0 or max_fps!=0, or unequal cache counts inside a block.
+- A block with an invalid run is logged and discarded; the same slot and order is
+  repeated until 6 valid paired blocks exist. No valid run is dropped. Every
+  attempt and every reason is logged in blocks.txt/progress.txt.
+
+Cycling attribution (one process, A tree, runtime-only material/visibility swaps):
+- Shore stand only; Low preset, 1920x1080 window / 1152x648 viewport, 120 frames
+  per sample, warm cache; vsync disabled and max_fps 0 re-asserted before sample.
+- Modes: N = exact 356 lit PBR shader (inline copy of aa4f0a9 shader on the same
+  CoveSea mesh), C = 358 unshaded one-ripple shader (the tree's actual material),
+  H = sea node hidden, all other objects unchanged.
+- One discarded warm-up round of N,C,H; then 6 measured rounds. Each round uses
+  one of the 6 permutations of N,C,H, so each mode is first/second/third twice.
+  1 discarded warm-up sample per mode before the rounds.
+- Paired within round: N-C, C-H, N-H (ms, positive = first mode slower). n=6,
+  t(0.975,5)=2.570582, 80% floor 1.4248*SD. Host/cache/vsync/focus logged.
+- Same cap rule: any sample with the capped signature invalidates its round,
+  which is repeated in the same permutation slot until 6 valid rounds exist.
+- Also print draws/prims and Environment settings (fog, exposure) and shader
+  render modes for the record.
+
+Look / record checks (separate, not timing):
+- Five 1280x720 stills at the 356 stands from clean B, C and A with the same
+  views probe; pixel diffs and colours measured by my own script; stills viewed.
+- Same-process look probe on A at the five stands: current 358 shader vs 356
+  shader vs sea hidden, plus environment fog on/off and exposure change at shore
+  to test whether unshaded still receives fog/tonemap. Sea-hidden vs current at
+  arrival/harbour tests whether any sea pixel is in frame.
+- No timing conclusion depends on the look probe.
