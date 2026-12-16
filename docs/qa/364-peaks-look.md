@@ -36,10 +36,10 @@ not touched.
   (23.02 m wide, 11.95 m tall, 8.56 m deep at scale 1.0). Six slate peaks
   (two main, two outer shoulders, two rear spurs), snow caps and drifts at the
   outer feet, pink crystal veins and pairs of gold pattern diamonds on the main
-  front faces, an open   central corridor for the north walk. Front faces +z, origin at ground centre.
-  A 365 rebuild reproduces every vertex attribute and the 1,408 triangles, but
-  the index order differs (190 of 4,224 values), so the crown GLB hash is not
-  byte-reproducible (rebuilt `4357ff0b…`).
+  front faces, an open central corridor for the north walk. Front faces +z,
+  origin at ground centre. A 365 rebuild reproduces every vertex attribute and
+  the 1,408 triangles, but the index order differs (190 of 4,224 values), so
+  the crown GLB hash is not byte-reproducible (rebuilt `4357ff0b…`).
 - `godot/assets/models/peaks-star-crystal.glb` — new GLB built by the same
   builder: one faceted five-crystal cluster (pink, lilac, ice-blue, cream) on a
   snow and stone collar, 336 triangles, 1 surface, 1 vertex-colour layer,

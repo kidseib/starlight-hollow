@@ -394,14 +394,32 @@ wording and §4 far/star-crystal note).
 
 ## 7. Clean-tree suite
 
-Run on the clean committed text of this audit's commit (`git status` empty
-before start), with the brief's command
+Run on the clean committed tree `2fcdfa8` (probes and this record committed;
+`git status` empty before start and at summary time), with the brief's command
 `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1
--Out build/qa/365-audit/suite-clean`:
+-Out build/qa/365-audit/suite-clean`; log and summary under
+`godot/build/qa/365-audit/suite-clean/`:
 
 ```
-(suite result appended in the following docs-only commit)
+suite run 2026-12-16 20:59:06 UTC
+commit=2fcdfa80a895a3df24bb1875bf0e334f12606f28
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
 ```
+
+Recounted from the 76 logs: 3,461 `^PASS` lines, 0 `^FAIL` lines, script exit
+0. Sub-gates in this run: `version_stamp` 9 PASS / 0 FAIL, `third_person`
+53/0, `reachability` 128/0 (`REACH327_SUMMARY taken=126/126 failures=0`),
+`bridge_cross` 8/0, `ground_sites` 50/0, `art_style` 44/0, `game_feel` 43/0.
+The only log with a `SCRIPT ERROR` is the designed `guard_fixture.log` (1
+expected failure, exit 1). Totals are unchanged from the 364 baseline, as
+expected: this audit added no suite entry. The final docs-only commit after
+this suite changes only `docs/qa/364-peaks-look.md` wording (line wrap) and this
+section.
 
 ## Could not prove
 
