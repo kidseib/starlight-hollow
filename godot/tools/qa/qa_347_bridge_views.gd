@@ -5,7 +5,7 @@ extends "res://tools/qa/qa_base.gd"
 ##   347-near-bank     on path 4, 9 m before the bridge centre, looking at the gate
 ##   347-mid-span      standing on the crown, looking at the far gate
 ##   347-looking-back   standing on the crown, looking back to the near bank
-##   347-far-gate      at the far ramp foot, looking back across the deck
+##   347-far-gate      on the far bank beyond the gate, looking back up at the gate crest
 ##   347-side          a free side camera on the near bank, to see the arch and water
 ## The packed 170 framing is shot separately by qa_346_packed.gd.
 ##
@@ -87,9 +87,6 @@ func _scenario() -> void:
 	var near_stand := BRIDGE + along * 9.0
 	var near_eye := Vector3(near_stand.x, world.height_at(near_stand.x, near_stand.z) + EYE, near_stand.z)
 	var look_back := Vector3(near_stand.x, world.height_at(near_stand.x, near_stand.z) + 1.35, near_stand.z)
-	var far_at: Vector3 = BRIDGE - along * (PondBridgeFrame.RAMP_OUT + 0.05)
-	var far_ground := maxf(world.height_at(far_at.x, far_at.z), PondBridgeFrame.DECK_TOP - PondBridgeFrame.RAMP_RISE)
-	var far_eye := Vector3(far_at.x, far_ground + EYE, far_at.z)
 
 	# 1-4: the child's own chase camera. Put the child on the stand, aim, wait for
 	# the camera to settle, then capture the play view.
@@ -97,7 +94,13 @@ func _scenario() -> void:
 	await _play_shot(Vector3(near_stand.x, world.height_at(near_stand.x, near_stand.z) + 0.12, near_stand.z), look_gate, "347-near-bank")
 	await _play_shot(Vector3(BRIDGE.x, PondBridgeFrame.DECK_TOP + 0.12, BRIDGE.z), look_gate, "347-mid-span")
 	await _play_shot(Vector3(BRIDGE.x, PondBridgeFrame.DECK_TOP + 0.12, BRIDGE.z), look_back, "347-looking-back")
-	await _play_shot(Vector3(far_at.x, far_ground + 0.12, far_at.z), look_back, "347-far-gate")
+	# 349: the old stand sat at the far ramp foot, under the banner, so the
+	# crest was out of frame. Stand 6.5 m beyond the gate on the far path and
+	# aim at the crest mast so the still shows the gate as a destination.
+	var gate_stand: Vector3 = BRIDGE - along * (PondBridgeFrame.DECK_HALF + 0.4 + 2.6 + 6.5)
+	var gate_stand_ground: float = world.height_at(gate_stand.x, gate_stand.z)
+	var look_crest := Vector3(arch.x, gate_ground + 5.6, arch.z)
+	await _play_shot(Vector3(gate_stand.x, gate_stand_ground + 0.12, gate_stand.z), look_crest, "347-far-gate")
 
 	# 5: a free side camera, so the arch, the open rail and the water below are
 	# judged from outside the deck as well as from on it.

@@ -247,6 +247,40 @@ func look_window_scale() -> float:
 	return maxf(float(DisplayServer.window_get_size().x) / canvas, 0.0001)
 
 
+## Host CPU load (%) sampled from the operating system for perf logs. Windows
+## reads the processor counter through PowerShell; Linux reads /proc/loadavg;
+## other hosts return -1.0 ("n/a"). Never sample this during a frame window:
+## the call takes about a second and would pollute the measurement.
+func host_cpu_percent() -> float:
+	if OS.get_name() == "Windows":
+		var output: Array = []
+		var code := OS.execute("powershell.exe", [
+			"-NoProfile", "-Command",
+			"[math]::Round((Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average)",
+		], output, true)
+		if code == 0 and output.size() > 0:
+			var text := String(output[0]).strip_edges()
+			if text.is_valid_float():
+				return text.to_float()
+	elif FileAccess.file_exists("/proc/loadavg"):
+		var file := FileAccess.open("/proc/loadavg", FileAccess.READ)
+		if file != null:
+			var parts := file.get_as_text().strip_edges().split(" ", false)
+			if parts.size() > 0 and parts[0].is_valid_float():
+				var cpus := maxi(OS.get_processor_count(), 1)
+				return clampf(parts[0].to_float() * 100.0 / float(cpus), 0.0, 100.0)
+	return -1.0
+
+
+## One log-ready host line: CPU load and the engine's static memory in MB.
+func host_load_text() -> String:
+	var cpu := host_cpu_percent()
+	var cpu_text := "n/a" if cpu < 0.0 else "%d%%" % roundi(cpu)
+	return "host_cpu=%s static_mem_mb=%.0f" % [
+		cpu_text, Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+	]
+
+
 ## The gain one injected window pixel should ask for, from the shipped step, the
 ## comfort slider and the window scale. A model, not a measurement: it is used
 ## only where the run prints `source=MODEL`.

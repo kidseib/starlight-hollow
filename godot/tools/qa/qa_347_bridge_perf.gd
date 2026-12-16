@@ -5,7 +5,8 @@ extends "res://tools/qa/qa_base.gd"
 ##   near-bank  on path 4, 9 m before the bridge centre, looking at the far gate
 ##   mid-span   standing on the crown, looking at the far gate
 ## Low preset, 1920x1080 window, vsync off, warm cache. Prints mean/p95/max ms,
-## frames over the 45 fps budget (22.2 ms), draw calls and primitives.
+## frames over the 45 fps budget (22.2 ms), draw calls and primitives, plus
+## host CPU load and static memory before and after each stand's frame sample.
 ##
 ##   qa.ps1 -Out build/qa/347-before-perf -Scenario tools/qa/qa_347_bridge_perf.gd
 ##   qa.ps1 -Out build/qa/347-after-perf  -Scenario tools/qa/qa_347_bridge_perf.gd
@@ -86,6 +87,7 @@ func _scenario() -> void:
 	print("QA347_CACHE cold=%s imported_files=%d user_shader_cache_files=%d user_dir=%s" % [
 		str(cold), imported, shader_cache, ProjectSettings.globalize_path("user://"),
 	])
+	print("QA347_HOST run=start %s" % host_load_text())
 
 	var along := Vector3(ALONG.x, 0.0, ALONG.y)
 	var arch: Vector3 = world.arch_point()
@@ -107,6 +109,7 @@ func _scenario() -> void:
 		_aim_at(look_gate)
 		await _seconds(0.8)
 		await _frames(20)
+		var host_before := host_load_text()
 		var frames: Array[float] = []
 		var last := Time.get_ticks_usec()
 		for i in 180:
@@ -114,5 +117,7 @@ func _scenario() -> void:
 			var now := Time.get_ticks_usec()
 			frames.append(float(now - last) / 1000000.0)
 			last = now
+		var host_after := host_load_text()
 		_stats(tag, frames)
+		print("QA347_HOST stand=%s before=[%s] after=[%s]" % [tag, host_before, host_after])
 		await _frames(6)
