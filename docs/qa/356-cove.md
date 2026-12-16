@@ -25,8 +25,11 @@ vertex-colour layer each, 1 shared runtime material, no collider, ZapTarget,
 light, script or per-frame work, `cast_shadow` off).** Builder:
 `tools/blender/build_cove_coast.py` (SHA-256
 `e1fb6f685d42439474670ce3d55ec4a141c93780842bb390bcef84792fdfc107`); shader
-`godot/world/cove_sea.gdshader` (SHA-256
-`669463e10bb67c8fb9435eeabdcf9aa2a089a1db185e5826da3ab956935a9d68`).
+`godot/world/cove_sea.gdshader` (356 SHA-256
+`669463e10bb67c8fb9435eeabdcf9aa2a089a1db185e5826da3ab956935a9d68`; changed
+in 358 to an unshaded one-ripple shader, SHA-256
+`3ebda8b6488b8a52bcb971a7e3c053adaad117fade46c1d5adc8f9eeb1ccec8c`, see
+`docs/qa/358-cove-fix.md`).
 
 | Model | Triangles | Bytes | SHA-256 | Why |
 | --- | ---: | ---: | --- | --- |
@@ -41,6 +44,14 @@ light, script or per-frame work, `cast_shadow` off).** Builder:
 | `cove-net-pole.glb` | 442 | 41,352 | `3440a2e86453de0ce3c821fe97fba2d041ae1171f020ccfdc15c0ef1e4f6924d` | Timber net pole with crossbar, hanging net, coral floats, rope and basket; 4 in a row at `(10.8, 18.6)`, `(12.0, 20.9)`, `(12.8, 23.3)`, `(13.2, 25.7)`. |
 
 Total 5,814 triangles, 496,908 bytes.
+
+**Rebuild check (corrected in 358 after the 357 audit).** Blender 4.5.3 rebuilds
+from `tools/blender/build_cove_coast.py` give identical geometry, vertex
+attributes, triangle sets and winding for all nine models, and the same file
+sizes and triangle counts. Only `cove-sea.glb` matches byte for byte. The other
+eight differ byte-for-byte on each rebuild because Blender repeats vary the
+triangle index order and tiny UV values (maximum UV delta 1.79e-7; no texture
+uses UVs). The sha256 rows above are the committed files' real hashes.
 
 **Runtime placement** (`_add_cove_read_356()` in
 `godot/world/adventure/island_runtime.gd`, called after `_add_finds()` for the
@@ -78,14 +89,15 @@ All ten stills were opened and read (downscaled copies):
   haze with no water at any stand. Arrival and harbour show the lighthouse
   centred in a wide pale field; shore and both strand stands show empty pale
   ground and horizon.
-- **After, arrival.** A turquoise-to-teal sea band fills the horizon behind
-  the lighthouse, with a pale foam line at the plateau edge, the low golden
-  shore hills beyond, and the jetty low on the north shore; the lighthouse
-  still centred and tallest.
-- **After, harbour.** The rowboat pulled up on the east green and the row of
-  net poles with hanging nets and coral floats sit beside the lighthouse, with
-  the jetty and sea behind; a coast-harbour skyline instead of a blue-violet
-  wall.
+- **After, arrival (corrected in 358 after the 357 audit).** Almost the same
+  pale frame as before (0.92% of pixels changed). The rowboat and net poles
+  are small details low on the east side; the lighthouse is centred. No sea
+  band, foam line or coast is visible behind the lighthouse from this stand:
+  the plateau rim hides the sea at eye height.
+- **After, harbour (corrected in 358 after the 357 audit).** The rowboat pulled
+  up on the east green and the row of net poles with hanging nets and coral
+  floats sit beside the lighthouse and read as a harbour silhouette. The sea
+  itself is hidden behind the rise at this stand.
 - **After, shore.** Turquoise shallow water with foam at the foot of the
   plateau, the jetty on the north shore in front of the sea, golden distant
   hills on the horizon.
@@ -94,13 +106,17 @@ All ten stills were opened and read (downscaled copies):
   logs, kelp clumps and shells, with bright shallow sea beyond.
 
 **Does the Cove now read as its own place?** By hand read of the before/after
-stills: yes. The sea ring with its foam edge and bright turquoise shallows is
-the strongest carrier — the ground now ends in water, not sky — and the
-harbour group (jetty on the north shore, rowboat and net poles east of the
-lighthouse) plus the rim strand line (rock shelves, sea rocks, driftwood, kelp,
-shells) give the Cove a coast-only prop family, while the lighthouse stays the
-landmark and the tallest thing. This is one adult's read of 1280×720 frames,
-not a child playtest or a numeric readability score.
+stills: from the shore and both strand stands, yes. The sea ring with its foam
+edge and bright turquoise shallows is the strongest carrier there — the ground
+ends in water at those three stands — and the harbour group (jetty on the north
+shore, rowboat and net poles east of the lighthouse) plus the rim strand line
+(rock shelves, sea rocks, driftwood, kelp, shells) give the Cove a coast-only
+prop family. At the arrival and harbour stands the sea is not in frame; those
+stands show the rowboat and net poles only. The lighthouse stays the landmark
+and is taller than every new prop (top 7.74 m against 3.37 m), though
+pre-existing sky, portal-title and beacon-beam meshes reach higher. This is one
+adult's read of 1280×720 frames, not a child playtest or a numeric readability
+score.
 
 ## 3. Nothing else moved: position diff
 
@@ -170,12 +186,15 @@ Host load: run start / arrival before→after / shore before→after.
 - **Arrival: −0.48 fps (−0.50%).** The before and after ranges overlap
   almost completely (93.0–98.1 vs 93.1–97.1); the difference is smaller than
   the run spread on both sides.
-- **Shore: −7.62 fps (−6.39%), +0.56 ms.** This drop is **real**: every
-  after run (110.7–112.8 fps) is below every before run (114.9–123.3 fps), the
-  ranges do not overlap, and it comes with the new draw and primitive counts
-  at this stand: draws 79 → 86, prims 664,430 → 673,030 (+8,600). The shore
-  stand looks straight at the sea ring, jetty and rim strand, so this is the
-  measured cost of the new coast art at this stand.
+- **Shore: −7.62 fps (−6.39%), +0.56 ms (356's own runs).** This drop is
+  **real**: every after run (110.7–112.8 fps) is below every before run
+  (114.9–123.3 fps), the ranges do not overlap, and it comes with the new draw
+  and primitive counts at this stand: draws 79 → 86, prims 664,430 → 673,030
+  (+8,600). The shore stand looks straight at the sea ring, jetty and rim
+  strand. The 357 audit's clean equal-cache paired rerun measured a larger drop
+  in the same direction: **118.23 → 106.95 fps (−11.28 fps, −9.5%, +0.888 ms,
+  95% CI 0.724–1.053 ms, 6/6 blocks)**; see `docs/qa/357-audit.md` and the
+  sea-cost fix and re-measurement in `docs/qa/358-cove-fix.md`.
 - Draws and prims at arrival: draws 389–390 → 398–399, prims
   802,204–803,632 → 811,858–813,286 (+9,820 mean).
 - Host load over all logged run-start/stand readings: before 11–30%, after
@@ -212,8 +231,11 @@ New probes (not suite entries), all committed in `e05d8b7`:
 - `qa_356_cove_views.gd`: 11 PASS / 0 FAIL, exit 0 (after stills in
   `godot/build/qa/356-cove/stills/`; before run 11/0 on the `f2750c8`
   extract).
-- `qa_356_cove_positions.gd`: 3 PASS / 0 FAIL, exit 0, both trees; 169-line
-  diff empty.
+- `qa_356_cove_positions.gd`: 3 PASS / 0 FAIL in 356 (see 358 correction
+  below); 169-line diff empty. **358 correction:** the probe crashed at line
+  121 on `island.secrets` (a Dictionary) before section 4 ran, and still
+  reported 3/0. The fixed probe prints section 4 and fails loudly on a script
+  error; its result is in `docs/qa/358-cove-fix.md`.
 - `qa_356_cove_perf.gd`: 3 PASS / 0 FAIL, exit 0 in all 12 measured runs plus
   warm-ups.
 
