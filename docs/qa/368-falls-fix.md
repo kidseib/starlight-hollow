@@ -246,4 +246,9 @@ All ten fixed-stand stills opened (old extract in
 
 ## 8. Clean-tree suite
 
-Pending: run on the committed clean tree; filled in the docs/suite commit.
+Run on the committed clean tree `2e84293` (docs/suite commit on top):
+`powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/368-falls-suite`
+finished 00:12:37 UTC. `suite-summary.txt`: `commit=2e8429327bef52d047873de04e0de2eece68f452`,
+`tree=clean`, `entries=76`, `pass-lines=3461`, `fail-lines=0`, `exit=0`,
+`verdict=SUITE PASSED`. Recount of logs: 76 `.log` files, 3,461 `^PASS`,
+0 `^FAIL`. No probe was added to `run_suite.sh`; no version bump.
