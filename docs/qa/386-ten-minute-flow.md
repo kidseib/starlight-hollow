@@ -11,7 +11,11 @@ insertions / 9 deletions)**, plus new probe `godot/tools/qa/qa_386_flow.gd`
 
 Logs and stills (gitignored): `godot/build/qa/386/` — `flow-before/` and
 `flow-after/` (`flow.log`, `flow.err.log`, `launch.txt`, 16 PNG stills each),
-`view-before/` and `view-after/` (the same stills as JPGs, read here),
+`view-before/` and `view-after/` (JPG reductions read in this pass; `view-after/`
+matches the 16 `flow-after/` stills, but `view-before/` was made at 08:21:30
+local from an earlier before-run: 15 of the final `flow-before/` stills, no
+`386-01b-glide.jpg`, plus an old `386-10-glide.jpg`; the final `flow-before/`
+PNGs were written 08:34:22–08:35:38),
 `tools/run_flow386.ps1`, `tools/stills386.ps1`, `tools/run_speech386.ps1`,
 `speech380/`, `speech382/`, `speech383/`, `check-*.log`, `suite/`
 (`suite-summary.txt`, per-scenario logs).
@@ -58,11 +62,15 @@ Run totals: old `1998f32` **25 checks, 5 failures, exit 1, 108 s**; new
 `d1b2d7a` **25 checks, 0 failures, exit 0, 106 s**. Both runs were made back to
 back on the same host state with the same probe (the only difference between
 the two probe versions is a check threshold lowered from 2,000 to 1,500 ms
-after the first new-tree run; the old tree's 672 ms fails either way).
+after the first new-tree run; the old tree's 672 ms fails either way; the
+earlier probe version and its log were not kept). The two flow runs were made
+on the editing tree before the commit: `flow-before` launched 16:33:50 UTC and
+`flow-after` 16:37:02 UTC, while `d1b2d7a` is dated 16:40:20 UTC.
 
-Titles/launch: title card ready 3.26–3.36 s after init, title→Play (probe
-dwell) 575–600 ms, Play→control **4.50 s** (`time_to_control_ms` 4,443–4,512,
-cinematic not skipped), first story line 0.01 s.
+Titles/launch: title card ready 3.25–3.36 s after init, title→Play (probe
+dwell) 575–600 ms, Play→control **4.50–4.57 s** (`time_to_control_ms`
+4,443–4,512, cinematic not skipped), first story line 0.01–0.03 s after the
+Play tick.
 
 ## 2. Beats, timings and what the child sees (seconds from Play click)
 
@@ -70,20 +78,21 @@ Old = `1998f32` (run `flow-before`), new = `d1b2d7a` (run `flow-after`).
 `opening_ready` 22.14 → 22.06 s (3 sunbeams), **glide 24.93 → 24.86 s**
 (`gliding=true`, 32 frames after a jump + held Space, `glide_starts=1`,
 `tries=1`; before this pass the probe tried the glide only at the end while
-carrying the wick and it never opened — see §5). The 380/382 opening caption
+carrying the wick and it never opened — see §4 item 3; the earlier probe
+version and its log were not kept). The 380/382 opening caption
 times on this route are unchanged within run noise (control 4.50–4.57 s,
-First Spark 5.6–5.8 s, Leafwhisk hint 15.7 s, rescue line 11.1 s, One/Two/Three
-sunbeams 19.9 / 20.1–20.2 / 21.8 s, Grove Arch guide 26.5–26.6 s, first-lantern
-intro 30.1–30.2 s, Meadow lantern lit 33.4 s, lantern owner line 34.7–34.8 s,
-Grove arrival 39.6–40.3 s).
+First Spark 5.8–5.9 s, Leafwhisk hint 15.7–15.8 s, rescue line 11.1 s,
+One/Two/Three sunbeams 19.9–20.0 / 20.1–20.2 / 21.8 s, Grove Arch guide
+26.5–26.6 s, first-lantern intro 30.2 s, Meadow lantern lit 33.5 s
+(33.48 / 33.46 s), lantern owner line 34.7–34.8 s, Grove arrival 39.6–40.3 s).
 
 | beat | old `1998f32` | new `d1b2d7a` |
 | --- | --- | --- |
 | title ready / title→Play | 3.36 s / 600 ms | 3.25 s / 575 ms |
-| Play→control | 4.50 s (`4512`) | 4.50 s (`4443`) |
+| Play→control | 4.57 s beat (`4512` ms) | 4.50 s beat (`4443` ms) |
 | opening_ready (3 sunbeams) | 22.14 s | 22.06 s |
 | glide (jump + hold Space, after the opening) | 24.93 s, 32 frames, `starts=1` | 24.86 s, 32 frames, `starts=1` |
-| Meadow zone lantern lit | 33.44 s | 33.4 s |
+| Meadow zone lantern lit | 33.48 s | 33.46 s |
 | Grove arrival (zone=grove) | 40.29 s | 39.91 s |
 | Grove ready on the ground (after the veil) | 42.06 s | 41.62 s |
 | Grove storybook wick taken | 47.84 s (`ev=wick` carrying 47.72 s) | 47.32 s (`ev=wick` carrying 47.21 s) |
@@ -103,11 +112,13 @@ Grove arrival 39.6–40.3 s).
 | jump + hold Space while the star wick is carried | `gliding=false`, 70 frames, `starts_delta=0`, `blocked=true` | same |
 | sortie / run | 104.3 s / 108 s | 102.3 s / 106 s |
 
-Measured dead moments (`ev=dead`): longest stretch with no caption card, no
+Measured dead moments (`ev=dead`): longest logged stretch with no caption card, no
 prompt and no hint badge on screen while in control — old **11.41 s** (the
 child standing at the honey drop during the 2.0 s hold in vain, plus the walk
 on), new **6.22 s** (the walk from the Grove arch arrival to the pinwheel
-before the puff hint). Both under 20 s; no dead moment over 20 s was measured.
+before the puff hint); the probe's own `MEASURE386 dead_max_s` line reads
+**11.38 s** old / **6.20 s** new (§4 item 6). Both under 20 s; no dead moment
+over 20 s was measured.
 Prompt timing: no prompt came too early; the pinwheel hint came at 6 m
 (71.7 s) and, after fix 2, waits for the caption card and is on screen at the
 stand (79.1 s) instead of dying 0.6 s before the card cleared.
@@ -152,10 +163,15 @@ After: the honey drop shows `✦  Hold to look` and the hold finds it in 50
 frames (0.83 s = the 0.80 s `HOLD_TIME`); the low cover shows
 `Shift  Duck under` and the standing walk-in still takes nothing.
 
-Stills (read full size): `386-08-market-find-cover` before = Sun Teacup
-caption, no badge, child at the crate end; after = `✦  Hold to look` badge.
-`386-09-crouch-cover` before = table with the glowing pickup, no badge; after =
-`Shift  Duck under` badge.
+Stills: the final `flow-before` PNGs (`386-06`, `386-08`, `386-09`, read as
+reduced previews) show no caption card and no badge (card hidden 79.04 s, next
+card 90.46 s): `386-08-market-find-cover` before = child at the crate end, no
+badge, no card; the earlier `view-before/386-08-market-find-cover.jpg` shows the
+Sun Teacup caption instead (and so does the earlier `view-before/386-06`).
+`386-09-crouch-cover` before = table with the glowing pickup, no caption, no
+badge; after = `Shift  Duck under` badge. `386-08-market-find-cover` after =
+`✦  Hold to look` badge; `386-08b-market-find-found` after has no badge
+(`prompt=[]` from 85.99 s).
 
 ### Fix 2 — the pinwheel's "Puff the wind here" hint was drawn 672 ms and gone before the child reached the gate
 
@@ -165,15 +181,19 @@ sits inside the caption band and is hidden while a card is up). On the old
 tree the hint fired at 72.43 s with the default 6 s life: drawn 672 ms
 (72.44–73.11 s) before the "A Sun Teacup!" caption card took the band
 (73.11–79.04 s), the hint text expired at 78.44 s while the card still held
-the band — **0.60 s before the card cleared and 0.87 s before the child stood
-at the pinwheel** (`pinwheel_ready` 79.91 s, `hint=[]`, `hint_shown=false` in
-`386-06-pinwheel-gate-shut`). A 7-year-old at the green gate leaf had no
+the band — **0.60 s before the card cleared and 1.47 s before `pinwheel_ready`**
+(79.91 s, `hint=[]`, `hint_shown=false`; the final `flow-before` still
+`386-06-pinwheel-gate-shut` shows no card and no badge). A 7-year-old at the green gate leaf had no
 badge.
 
 Change (`godot/world/meadow.gd` only, `_add_wind_uses`):
 - `hud.show_hint("✧  Puff the wind here", 12.0)` — the one-time hint lives long
-  enough to outlast a caption card (12 s; the same hint in the opening leaf
-  drift is unchanged in words and no longer expires under a card either).
+  enough to outlast a caption card (12 s). The same Meadow wind hint also fires
+  in the opening (near the first sunbeam, at 6.75 s after / 6.82 s before): with
+  12 s it lives 6.75–18.75 s (was 6.82–12.82 s) and still expires under the
+  opening caption card, which holds the band continuously from 4.45 s to 65.46 s
+  in the after run; it is drawn 0 ms in the opening in both runs (words
+  unchanged).
 - the hint is cleared when the wind has moved the prop
   (`wind_uses.authored_moved` → `hud.clear_hint()`), so it cannot sit on the
   band in front of the Market find prompt (first after-run still had the stale
@@ -222,12 +242,16 @@ line ("A paper star caught in the arch…"); `hour-hint` (15 words) is shown
 4. **Lines over 12 words**: 10 on the route (§2). Baked voices; text untouched.
 5. **HUD band priority**: hint badge beats prompt badge; fix 2 clears the wind
    hint on solve so it does not hide the find prompt.
-6. Dead moments: longest 6.20 s after (11.38 s before), none over 20 s.
+6. Dead moments: `MEASURE386 dead_max_s` 6.20 s after (11.38 s before); longest
+   logged `ev=dead` stretch 6.22 s after (11.41 s before); none over 20 s.
 
 ## 5. Regression and required checks (on committed code `d1b2d7a`, clean tree)
 
 - `qa_386_flow.gd`: old `1998f32` 25 checks / 5 failures / exit 1 / 108 s; new
-  `d1b2d7a` 25 checks / 0 failures / exit 0 / 106 s.
+  `d1b2d7a` 25 checks / 0 failures / exit 0 / 106 s. These two flow runs were
+  made on the editing tree before the commit (16:33:50 and 16:37:02 UTC; commit
+  16:40:20 UTC); the checks below ran on committed `d1b2d7a` (16:40:27–16:45:06
+  UTC) and the suite from 16:45:47 to 17:06:40 UTC.
 - `qa_380_flow.gd`: **12 checks, 0 failures**, 51 s, exit 0 (no Play fallback).
 - `qa_382_speech_order.gd`: **20 checks, 0 failures**, 58 s, exit 0.
 - 383 audit speech probe (`godot/build/qa/383-audit/tools/qa_383_speech_order.gd`):
@@ -266,8 +290,7 @@ final probe and are gone on `d1b2d7a` (25/0, exit 0); the glide beat passes
 before the wick on both trees; the crouch-only rule (standing walk-in takes
 nothing, Shift + walk-in takes `FunPickup39`), the puff hit (pinwheel, gate
 opens) and miss (hits unchanged, misses +1, `last_found=0`) rules hold; the
-three speech probes and the four headless smokes above pass on `d1b2d7a`; only
-`godot/world/meadow.gd` runtime code changed (24+/9−, three hunks) and the new
+three speech probes and the four headless smokes above pass on `d1b2d7a`; only `godot/world/meadow.gd` runtime code changed (24+/9−, six hunks) and the new
 probe.
 
 Not proven: Dummy audio only (no listening, no loudness); no child or human
@@ -282,6 +305,8 @@ and the >12-word lines are measured but not fixed (§4).
 
 ```
 # flow probe, both trees (meadow.gd at 1998f32 vs d1b2d7a), 1920x1050:
+# run_flow386.ps1 always runs the main `godot` project and does not switch
+# trees; copy the probe into a 1998f32 worktree for `before` (as 382 did).
 powershell -NoProfile -ExecutionPolicy Bypass -File godot/build/qa/386/tools/run_flow386.ps1 -Tag before   # or after
 powershell -NoProfile -ExecutionPolicy Bypass -File godot/build/qa/386/tools/stills386.ps1 -Tag before   # or after
 # speech probes + headless smokes on the committed tree:
