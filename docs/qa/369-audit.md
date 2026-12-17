@@ -28,7 +28,7 @@ seal was changed. No version bump.
 | 9. State dump old vs new | **PASS WITH NOTE** — only the cascade mesh hash, the moved plume spot and animated collider jitter differ; 188 colliders same shapes/parents/owners; 181 static XZ lines identical; my XZ diff has 6 lines (5 `falls-spouts` + Oddities boiler, 0.001–0.002 m; 368 saw 7 = 6 spouts + boiler; jitter count varies with animation phase); RNG, layers, dress, wheel, defs, story, pickups, finds, named nodes and all six other zones identical; protected files untouched. |
 | 10. Perf | **PASS WITH NOTE** — host uncapped (113.21 fps default). Own paired 6+6 warm Low 1080p 150 f, 12 valid, 0 retries: arrival **−0.063 ms** CI [−0.438, +0.311] floor 0.508 (new slower 2/6); gate **−0.063 ms** CI [−0.401, +0.275] floor 0.459 (new slower 1/6). No cost shown; 95% rules out > +0.31 ms arrival / +0.28 ms gate. 368's logs reanalyze exactly to its +0.212 / +0.603 ms table. The 40.1 fps run is host contention (old tree also fell to 45.1 fps then; rerun passed; my quiet session min 68.8 fps on both trees). 75 aim: arrival 6/6 both trees here, gate 0/6 both. |
 | 11. Checks and probes | **PASS WITH CORRECTION** — check probe 56/0 new, 56 checks / 8 failures old (plume spot identity 15/16 + 7 defect checks); views 11/0 both; close-look 9/0 both; cycle 12 valid; probes call `_complete()` and none is in `run_suite.sh`. Correction: one old check (corridor mid-air \|x\| < 3.0 m, 0.3–7.0 m) is no longer a `_check` (still computed and printed 0; my probe checks it 0); plume centre threshold literal 1.4 → 1.25 because it now measures the real bowed centreline, plus a new footprint-edge ≥ 1.25 m check; 11 checks added, 1 dropped, 46 → 56 (net +10). |
-| 12. Suite | **PASS** — 368 suite log verified (76 logs, 3,461 PASS, 0 FAIL, `commit=2e84293… tree=clean entries=76 exit=0`); own clean-tree suite result at the end. |
+| 12. Suite | **PASS** — 368 suite log verified (76 logs, 3,461 PASS, 0 FAIL, `commit=2e84293… tree=clean entries=76 exit=0`); own clean-tree suite on `0b8337a`: 76 entries, 3,461 PASS, 0 FAIL, exit 0, `tree=clean`, `SUITE PASSED`. |
 
 ## 1. Assets, builder and rebuild
 
@@ -388,7 +388,35 @@ Paired differences (new − old, ms; positive = new slower):
 
 ### Own clean-tree suite
 
-SUITE_PLACEHOLDER
+Started 00:44 UTC on the committed clean tree `0b8337a` (own probes commit;
+`git status --short` empty) with the brief's command:
+
+```
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/369-audit/suite-clean
+```
+
+Summary written 2026-12-17 01:04:50 UTC
+(`godot/build/qa/369-audit/suite-clean/suite-summary.txt`):
+
+```
+commit=301fa5a95c107b1bfb6f06fd9ef7a10368d6c181
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+The summary commit is `301fa5a`, the docs-only commit (audit record, 368/366
+records, MISSION_STATE, HANDOFF) made while the suite was running; the suite
+started on clean `0b8337a` and `git diff --name-only 0b8337a 301fa5a` is those
+5 docs files only (no code or probe change). Recount: **76 `.log` files,
+3,461 `^PASS`, 0 `^FAIL`**, exit code 0; no 369 probe log in the suite. Key
+logs: `version_stamp` 9/0 (`godot-alpha.11.67`), `art_style` 44/0, `game_feel`
+43/0, `reachability` 128/0, `bridge_cross` 8/0, `ground_sites` 50/0,
+`third_person` 53/0. No probe was added to `run_suite.sh`; no version bump,
+export or seal.
 
 ## 7. Corrections made to the 368 record (and notes)
 
