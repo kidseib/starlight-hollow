@@ -400,3 +400,43 @@ the 374 check (43/0), views (20/0 both trees), dump, cycle paired runs and
   are not in `run_suite.sh`.
 - The full suite is run on the committed clean tree; see the suite section
   and `MISSION_STATE.md`.
+
+## 375 audit
+
+Independent audit: `docs/qa/375-audit.md` (piece 375, start HEAD `c18b74f`,
+version `godot-alpha.11.67`, own probe `godot/tools/qa/qa_375_pond_frame.gd`,
+commit `acba030` with the corrections below; docs/checkpoint commit on top).
+Own measurements confirmed the GLB/builder hashes, 980 triangles, 2,124
+vertices, 1 surface, bounds, seed `0x3741` yaw-first (own basis-column
+extraction 14/14, reverse and wrong seed 0/14), water/ellipse/bed, real PATHS
+minimum 2.9973 m (0 of 29,736 under 1.25), collider clearances (0 inside,
+nearest 0.3953 m PondRim6; engine sphere cross-check 14/14; 26 of the 230
+scanned shapes are layer-0 hidden hub objects), bridge body 0.617 m AABB
+(1.1783 m to the actual bridge mesh), 0 corridor vertices, pad 16.784,
+pickup 3.117, find 26.113, portal 20.242, arrival framing 29,736/29,736 and
+14/14 in frustum, 70 targets 0 blocked, scope counts, dump (children
+492→493, MultiMeshes 12→13 `PondMoonLilies` `1321442f69029b6c` /
+`29c6161ec81ab214`, 12 existing MultiMeshes including the four sway ones
+identical, colliders 231 both — own run one existing idle-bob box line
+differs 0.002 m, 374's 0.001 m, other zones identical), views (own 20/0
+both), check 43/0, suite on clean `acba030` (76 entries, 3,461 PASS, 0 FAIL,
+exit 0, tree=clean) and credits/licence. **Rebuild note:** own two clean
+rebuilds gave `2bebbb2b4a166986e7c6041a7545f8e68e026c3911d623bb1d7de9ca09c27c50`
+and `298832710fccae3d927c3fabe6f6d5b6975035b2496bfe44661fcb046575755f`
+(neither the shipped `7f01334e…`), identical positions/normals/UVs/colours
+and triangle multiset, index order only differs (70/66/104 entries, first at
+2364). **Corrections made here and in `godot/ASSET_CREDITS.md`:** bbox
+half-extents vs outermost vertex radius 0.5323 m / bbox corner 0.7068 m;
+BridgeLantern 0.596 m is a 2D footprint gap (3D vertex-to-box 0.668 m);
+arrival lily cluster (not "fleck"); mid about a dozen or more blossoms (not
+eight to ten); far raft is visible in the gap right of the gate between the
+post and shrubs as a small gold/cream patch behind grass tufts (not "not
+distinguishable / occluded"), same in the 374 logged still. **Perf note:**
+own 06:37 UTC vsync diag saw the 60.5 Hz cap in all 8 states (it cleared by
+06:59); own paired 6+6 (12 valid, 0 retries, uncapped) gave approach
++0.698 ms (CI [−1.229,+2.626], floor 2.617, dominated by a +4.43 outlier;
+other five −0.048) and mid −1.045 ms (CI [−2.039,−0.051], floor 1.349,
+pair-1-driven; other five −0.686), 45 floor failed in pair 1 mid (old 39.7 /
+new 44.7 fps), 75 aim 0/6; cost still **not proven real**; 374's logs
+reanalyze byte-identically. **Docs note:** `HANDOFF.md` had no 374 entry;
+the 375 checkpoint adds one.
