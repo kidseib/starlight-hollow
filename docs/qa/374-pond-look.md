@@ -26,8 +26,9 @@ the Meadow hub (`MeadowWorld`).
   `7f01334e887419503e864f7473b82d3f4d39e490e9c07847319ba570a4cef8e5`.
   Measured local bounds x -0.4989..0.4989, y 0.0000..0.4004, z
   -0.5007..0.4937 (0.998 m wide × 0.400 m tall × 0.994 m deep at scale 1.0);
-  footprint radius 0.4989–0.5007 m (bounds corner 0.5323 m); origin at the pad
-  underside / water-surface plane. Geometry: 12-sided deep-teal lily pad
+  bbox half-extents 0.4989–0.5007 m (bbox corner radius 0.7068 m; outermost
+  vertex radius 0.5323 m, the footprint radius the checks use); origin at the
+  pad underside / water-surface plane. Geometry: 12-sided deep-teal lily pad
   radius 0.48 m, 0.05 m thick, lighter teal centre, 8 gold rim beads, 4 teal
   pad lobes; 8 broad cream/pale-gold outer petals tilted 0.56 rad with tip
   beads; 8 gold/deep-gold inner petals tilted 0.98 rad; teal/gold/warm/cream
@@ -156,8 +157,9 @@ ellipse <= 0.90, bed depth >= 0.15 m).
 - Pickups: nearest footprint edge **3.117 m** (pickup 31, `base_y=-0.58`).
   Finds: nearest **26.113 m** (`MarketFoundDrop`, instance 11). Portals:
   nearest **20.242 m**. Hub pieces / lanterns / lamp / bell / stalls / Sun
-  Gate / MoonMarket: nearest **0.596 m** (`bridge_lantern_zap_box`, the
-  existing `BridgeLantern` ZapTarget box).
+  Gate / MoonMarket: nearest **0.596 m** footprint gap (`bridge_lantern_zap_box`,
+  the existing `BridgeLantern` ZapTarget box; nearest actual lily vertex to
+  the box in 3D 0.668 m).
 - Instance spacing: closest centres **1.273 m** (instances 2–3).
 
 ### Dump-scope counts measured in the check probe
@@ -215,25 +217,29 @@ Mean and near stay within ±0.004.
   the far gate's banner, crest orb/halo and amber lantern tower rise behind.
   The child stands on the brown path with the signpost and pickups in the
   foreground. The pond is only a small blue sliver left of the bridge; the
-  lily raft appears there as a small pale-gold fleck among the reeds and does
-  not read as separate flowers from this distance. Before and after, the
-  bridge mouth and far gate are the landmark; no new landmark is needed.
+  lily raft appears there as a small pale-gold cluster of blossoms on teal
+  pads among the reeds, partly hidden by the existing green pads and reeds;
+  from this distance it reads as a small gold patch rather than a strong
+  flower display. Before and after, the bridge mouth and far gate are the
+  landmark; no new landmark is needed.
 - **approach** — The threshold posts, sagging rope and flags frame the bridge
   head-on; the open balustrade leads to the far gate crest. Turquoise water
   shows on both sides. On the left water the lily raft is partly screened by
   the green reeds and threshold posts, showing as a gold/teal patch with a few
   cream tips, not as a clear row. The bridge and far gate carry the view.
 - **mid** — Standing on the deck crown, the gold moon-lilies on teal pads read
-  clearly on the left water below the open balustrade: roughly eight to ten
-  star-like golden blossoms with cream tips over teal pads in the opened
-  still. The red chevrons on the pale deck, the rail and the far gate crest
+  clearly on the left water below the open balustrade: roughly a dozen or
+  more star-like golden blossoms with cream tips over teal pads in the opened
+  still (most of the 14 instances; some clipped by the frame edge). The red
+  chevrons on the pale deck, the rail and the far gate crest
   stay clear. This is the strongest bridge-side read of the new family.
 - **far** — From the far bank beyond the gate looking back at the crest: the
   banner, crest orb/halo, gate posts, Star Tree and foreground foliage
   dominate. The bridge deck is mostly hidden behind the gate structure and
-  shrubs; the lily raft is **not distinguishable** in this still (occluded by
-  the far gate, bank and foliage). No claim is made that the lilies read from
-  the far stand.
+  shrubs; the lily raft is visible in the gap to the right of the gate,
+  between the gate post and the shrubs, as a small gold/cream patch on the
+  pond water partly screened by foreground grass tufts (the same in the 374
+  logged still). It is not a strong read from this stand.
 - **side** — Near-bank side camera: the pale bridge crosses turquoise water
   with open balustrade, lantern posts and the far gate crest/amber tower
   behind. The lily raft reads clearly on the left water below the bridge as a
@@ -382,8 +388,9 @@ the 374 check (43/0), views (20/0 both trees), dump, cycle paired runs and
   polylines for every lily vertex (all 29,736 vertices are in the 0–3 m
   walking band).
 - From the arrival, approach and far stills the new family reads as a small
-  fleck or is hidden; it reads strongly from mid, side and side-pond. The
-  record states this rather than claiming it reads everywhere.
+  gold patch or fleck (visible in the far gap right of the gate); it reads
+  strongly from mid, side and side-pond. The record states this rather than
+  claiming it reads everywhere.
 - The in-frame primitive counter rises by 980 per stand for the new MultiMesh
   (the same behaviour recorded for the Market jars in 372); authored
   triangles across all 14 instances are 13,720.

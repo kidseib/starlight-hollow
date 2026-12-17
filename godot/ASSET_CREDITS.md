@@ -786,7 +786,8 @@ adds a collider, light, script or story line.
   `7f01334e887419503e864f7473b82d3f4d39e490e9c07847319ba570a4cef8e5`.
   Measured local bounds x -0.4989..0.4989, y 0.0000..0.4004, z
   -0.5007..0.4937 (0.998 m wide × 0.400 m tall × 0.994 m deep at scale 1.0);
-  footprint radius 0.4989–0.5007 m (bounds corner 0.5323 m); origin at the
+  bbox half-extents 0.4989–0.5007 m (bbox corner radius 0.7068 m; outermost
+  vertex radius 0.5323 m, the footprint radius the checks use); origin at the
   pad underside / water-surface plane. A floating golden moon-lily: a 12-sided
   deep-teal lily pad of radius 0.48 m and 0.05 m thickness with a lighter teal
   centre, 8 gold rim beads and 4 teal pad lobes; 8 broad cream/pale-gold outer
