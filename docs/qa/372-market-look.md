@@ -94,12 +94,15 @@ Run windowed at 1280×720: **96 checks, 0 failures, 14 s** (log
   the game including the terrain concave shape). **0 spire vertices inside any
   box**; nearest **1.3028 m** (`StallCollider:BoxShape3D`). Key boxes: Curio
   4.3485 m, FunPickup2 7.0016 m.
-- Pickups/finds/pads/hub pieces (spire, low band): nearest pickup 3D
-  **7.661 m** (pickup2), low-band horizontal 7.967 m; pad disc clear
-  **11.784 m** beyond the 0.66 m radius (centre 12.444 m, pad0); find
-  **13.993 m** (MarketFoundDrop); stone circle 26.206 m; dark lantern
-  16.446 m; market bell 5.406 m; nearest stall centre 2.658 m (stall0); focal
-  canopy 10.277 m; MoonMarket 10.888 m.
+- Pickups/finds/pads/hub pieces: nearest pickup probe point **7.661 m** is
+  pickup2's orb base + 0.45 m (pickup2 is one of the 8 elevated pickups; its
+  orb centre base is 7.794 m away and base + 0.88 m is 7.517 m), low-band
+  horizontal 7.967 m; pad disc clear **11.784 m** beyond the 0.66 m radius
+  (centre 12.444 m, pad0); find **13.993 m** (MarketFoundDrop) is the
+  all-vertex horizontal distance (low-band horizontal 15.233 m, 3D to the find
+  + 0.5 m 15.004 m); stone circle 26.206 m; dark lantern 16.446 m; market bell
+  5.406 m; nearest stall centre 2.658 m (stall0); focal canopy 10.277 m;
+  MoonMarket 10.888 m.
 - New nodes: `MarketLanternSpire` and `MarketSpiceJars` each have 0 colliders,
   0 Area3D, 0 ZapTarget, 0 lights, 0 scripts, 1 geometry node, no shadow.
 
@@ -145,14 +148,27 @@ Run windowed at 1280×720: **96 checks, 0 failures, 14 s** (log
 - Measured against the real bowed lane polyline (not an x-range): worst
   sample distance **0.633 m** off the lane centreline (sample 56), threshold
   0.8 m. Real PATHS worst 6.641 m (the lane is off the hub PATHS). **0 solid
-  collider box hits**, 0 pickup-trigger samples. Nearest horizontal approach
-  to the spire axis **2.217 m**; nearest approach to the spire's 0–3 m
-  geometry **1.692 m** (threshold 1.25 m). End ground gap 0.022 m.
-- Note: existing stall posts/counters pinch the lane edge for a 0.33 m child
-  capsule (stall0 corner near `(7.55,2.35)` and the blue pavilion post near
-  `(9.03,6.68)`). The walk steers through the clear side of the lane bed at
-  those points; the worst 0.633 m offset is from that existing pinch, not from
-  the new spire (which has no collider).
+  collider box hits** (the child centre never enters a solid box; audit 373's
+  engine capsule query also found 0/93 frames overlapping a solid collider,
+  nearest exact capsule gap 0.046 m at `(7.44,1.82)`), 0 pickup-trigger
+  samples. Nearest horizontal approach to the spire axis **2.217 m**; nearest
+  approach to the spire's 0–3 m geometry **1.692 m** (threshold 1.25 m). End
+  ground gap 0.022 m.
+- Note (corrected by audit 373): the lane centreline is blocked for a 0.33 m
+  child capsule by existing colliders at 32 of 111 sampled points along the
+  lane: market **PropCollider** prop boxes on `lane[0-2]` (12 points, including
+  the box at `(7.55, 2.35)`, xz 6.96..7.64 × 2.16..2.84 — a prop box, not
+  stall0's counter, which is 0.78 m away), the blue pavilion **StallCollider**
+  on `lane[4-7]` (27 points; the post near `(9.03, 6.68)` and the counter box
+  `[8.91..9.16, 6.56..6.81]`), plus a second existing unnamed box on
+  `lane[6-8]`. The child capsule never touches a solid collider while walking
+  (0/93 frames). The worst 0.633 m offset at `(8.45, 6.73)` is the steering
+  line itself: the check's waypoint `(8.38, 6.85)` is 0.70 m off the lane
+  centreline and the child touches no collider there (nearest collider
+  0.368 m). Of the 30 frames more than 0.35 m off the lane, 21 sit at lane
+  points whose centre is blocked and 9 do not (up to 0.479 m off at
+  `(8.31, 7.51)`). So the pinch is real and existing, most of the excess
+  offset is steering around it, and the spire adds nothing to it.
 
 ## Clearance fixes found by the probes before commit (not hidden)
 
@@ -198,11 +214,15 @@ stills copied to `godot/build/qa/372-market-views-before/`). Both runs passed
 | west | 2.9, 8.8 | 0.473 / 0.104 / 112 / 0.363 | 0.473 / 0.105 / 120 / 0.363 | 311 / 654,862 | 313 / 657,450 |
 | hub | 1.1, 10.5 | 0.447 / 0.110 / 114 / 0.373 | 0.446 / 0.111 / 116 / 0.373 | 358 / 780,117 | 360 / 782,705 |
 
-Every stand gains +2 draws (spire + jar MultiMesh) and +2,588..+2,612 prims
-(visible spire plus the jars in frame). Structure rises at arrival (+0.002),
-gate (+0.006), mid (+0.005), east (+0.007), west (+0.001) and is flat at hub
-(-0.001); colours rise at all six (+8/+9/+6/+10/+8/+2); mean and near stay
-within ±0.012.
+Every stand gains +2 draws (spire + jar MultiMesh). In these logged runs
+prims rise by **+2,576..+2,612** (gate 921,410→923,986 = +2,576; arrival
++2,612; the other four +2,588); audit 373's repeat read +2,588 at all six.
+Structure rises at arrival (+0.002), gate (+0.006), mid (+0.005), east
+(+0.007), west (+0.001) and is flat at hub (-0.001); colours rise at all six
+(+8/+9/+6/+10/+8/+2); mean and near stay within ±0.012. Audit 373's repeat
+held the same direction (structure +0.002/+0.007/+0.005/+0.007/+0.001/+0.001,
+colours +6/+7/+6/+9/+7/+3, mean within ±0.002, near within ±0.005); exact
+deltas are session-specific.
 
 ### What reads from each stand (opened stills)
 
@@ -225,11 +245,18 @@ within ±0.012.
   background. Jars are scattered small accents across the grass. This is the
   clearest side view of the landmark.
 - **west** (at `(2.9, 8.8)`) — the Star Tree fills the left, stalls and red
-  roof fill the centre/right. The spire is **not visible** from this stand
-  (hidden by the Star Tree and stall roofs). Jars are not visible here either.
+  roof fill the centre/right. The spire's upper part is visible above the
+  stall roofs at upper centre-left: pale shaft with teal/gold diamond
+  medallions, four teal banners with gold hems and cream dots, and the teal
+  roof underside at the top edge (the lantern house and star are cropped off
+  the frame top). Jars are visible beside the stalls on both sides. (The
+  earlier claim that the spire and jars were not visible here was wrong; the
+  logged still shows both.)
 - **hub** (at `(1.1, 10.5)`) — the Star Tree fills the left and the market
-  stalls fill the right. The spire is **not visible** from this stand (hidden
-  behind the Star Tree and stalls). Jars are not visible here either.
+  stalls fill the right. The spire's pale shaft, diamond medallions, teal
+  banners and teal roof underside are visible at the top edge/upper left,
+  clipped by the frame top. Jars are visible beside the stalls. (The earlier
+  claim that the spire and jars were not visible here was wrong.)
 
 ## Dump — `qa_372_dump.gd` (windowed, clean `70496a9` vs new)
 
@@ -350,12 +377,30 @@ edited.
   this host; no child or human read test was done. The west and hub stands do
   not show the spire; the gate stand shows only its edge.
 - The real-input walk is steered along the clear side of the existing lane
-  bed; the worst 0.633 m offset from the lane centreline is caused by existing
-  stall/pavilion colliders, not by the spire. The spire itself adds no
-  collider.
+  bed; the worst 0.633 m offset at `(8.45, 6.73)` comes from the steering
+  waypoints (the waypoint there is 0.70 m off the lane) chosen to pass the
+  blocked lane centre, not from a collider contact or from the spire. Existing
+  props and pavilion colliders block the lane centre at 32 of 111 sampled lane
+  points; the child capsule never overlaps a collider. The spire itself adds
+  no collider.
 - No version bump, export, seal, other zone, pickup, find, story, save, input,
   movement or perf bar was changed. `art_style_smoke.gd` and `run_suite.sh`
   were not edited. The new probes call `_complete()` and are not in
   `run_suite.sh`.
 - The full suite was run on the committed clean tree; see the suite section
   and `MISSION_STATE.md`.
+
+## 373 audit
+
+Independent audit in `docs/qa/373-audit.md`. It reproduces the asset hashes,
+mesh counts, bounds, node placement, ground gap, all clearances, the seed
+test, arrival framing/occlusion, the six-stand stills, the dump and the
+audited perf table. Corrections made to this record: the pickup and find
+clearance labels (the 7.661 m point is base + 0.45 m; 13.993 m is
+all-vertex horizontal), the views prim range (+2,576..+2,612 in these logs,
+not +2,588..+2,612), the west and hub prose (the spire shaft/banners and jars
+are visible there; the logged stills show them), and the walk note (lane
+centre blocked at 32/111 sampled points; no capsule contact; the 0.633 m
+worst offset is the steering line at a 0.70 m waypoint; 9 of 30 frames over
+0.35 m have a free lane centre). Verdicts and every measured number are in
+`docs/qa/373-audit.md`.
