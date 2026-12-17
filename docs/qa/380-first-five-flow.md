@@ -23,7 +23,7 @@ only in runtime code, 20+/8−).
 
 | # | beat | where it lives | what the child meets |
 | --- | --- | --- | --- |
-| 1 | launch → title | `meadow._ready()`, `hud.gd` start card, `StartPicture` | packaged boot picture, then the title card over the live title shot: `✦ SUNBEAM MEADOW ✦`, `Starlight Hollow`, tagline, **Play** button, `Grown-ups`, `Comfort settings`, `Ages 5–7 • Sound on • No reading needed`; the dark sky lantern hangs in the sky |
+| 1 | launch → title | `meadow._ready()`, `hud.gd` start card, `StartPicture` | packaged boot picture, then the title card over the live title shot: `THE SLEEPING TREE • SUNBEAM MEADOW`, `Starlight Hollow`, tagline `A gentle adventure for curious explorers.`, **Play** button, `Grown-ups`, `Comfort settings`, `Ages 5–7 • Sound on • No reading needed`; the dark sky lantern hangs in the sky |
 | 2 | title → Play | `hud.enter_button` → `entered` → `meadow._enter()` | real click; `play_started_ms` starts the clock |
 | 3 | opening cinematic | `intro_cinematic.gd`, `opening_timeline.gd`, `opening.cinematic` | black cover + one `✦` + wind; line 1 spoken on the first frame, line 2 at 2.0 s; cover lifts 2.8–4.2 s; `cold_open` at 3.8 s for 0.6 s with no lines/cues; finish at 4.8 s or on any input |
 | 4 | first control | `meadow._begin_play()` | explorer active, `PERF control`, HUD start card hidden; `opening-lantern-ask` and `story-open-told` written; camera turned to the dark sky lantern at `(-38, 34, -38)`; `story-open-three` recorded and `story-open-four`, `story-open-five`, `opening.intro_line()` queued |
@@ -87,9 +87,10 @@ host.
 - Stills are viewport grabs of the live 1920×1050 window (`_shot()`, no
   state change). One still per beat; opened at full size as q90 JPEGs in
   `view-before/` and `view-after/`.
-- The probe drives the shortest natural route: 45.3 s from control to
-  Letterleaf Grove on the before run and 45.9 s on the after run (the after
-  route includes a 0.4 s stop for the first-pickup still). It is a
+- The probe drives the shortest natural route: 45.3 s from Play to
+  Letterleaf Grove on the before run (40.8 s from control) and 45.9 s on the
+  after run (41.4 s from control; the after route includes a ~0.6 s stop for
+  the first-pickup still). It is a
   fastest-path child, not a five-minute wandering child: every beat in the
   brief is reached inside the first minute except the sky lantern's wick
   loop, which is not part of this arc.
@@ -104,9 +105,9 @@ Times are seconds from the Play click (`play_started_ms`) unless marked.
 | launch → title | 5.91 s (tick) | **5.96 s** (wall) | before: engine tick at title 5,907 ms (`launch.txt` was empty on the before run; runner fixed before the after run); after: launch 11:28:45.835Z → title visible 11:28:51.796Z, engine tick 5,883 ms |
 | title → Play | 1.03 s | 1.03 s | probe dwell: 30 settle frames + `01-title` still + click; not a child's reading time |
 | Play → first control | 4.50 s | **4.50 s** | `time_to_control_ms` 4,500 / 4,496; cinematic never skipped |
-| first story line | 0.01 s | **0.01 s** | line 1 caption on the first frame after Play: "You came. Good. We did not think anyone would come." (10 words); line 2 at 2.00 / 1.99 s (8 words) |
+| first story line | 0.01 s | **0.01 s** | line 1 caption on the first frame after Play: "You came. Good. We did not think anyone would come." (10 words); caption tick 9 ms after the play tick in both runs (the watcher logged it 21 ms before the probe read `play_started_ms`; the probe's own beat print is 0.23 s after a 0.15 s settle); line 2 at 2.00 / 1.99 s (8 words) |
 | first in-control line | 4.51 s | **4.50 s** | "The way north is shut. The first lantern is past the market." (12 words) shown at control |
-| first ask still | 7.2 s | 7.2 s | at the First Spark sapling; caption still the control line |
+| first ask still | ~7.2 s | ~7.2 s | at the First Spark sapling, just before the zap (no timestamp printed for the still); caption still the control line |
 | First Spark freed | 7.37 s | **7.36 s** | caption at **7.36 s** after (before: its line arrived at 30.00 s, 22.6 s late) |
 | first pickup (`FunPickup`) | 9.26 s | **9.06 s** | tally chip `✦ 1` + star flight |
 | whisk hint caption | 10.03 s | **10.87 s** | "The Leafwhisk! Hold zap near leaves and they will swirl right up." (12 words) |
@@ -114,7 +115,7 @@ Times are seconds from the Play click (`play_started_ms`) unless marked.
 | first sunbeam (Mossy) | 21.01 s | **21.88 s** | before: caption repeated "This is a Mossy Puff…" (14 words); after: "One sunbeam! Mossy Puff sneezed it out. Two more to find!" (11 words) at 21.88 s |
 | second sunbeam (jump) | 24.20 s | **25.03 s** | before: no payoff line (Honey quip instead); after: "Two sunbeams! One more, explorer!" (5 words) at 25.02 s |
 | third sunbeam / opening complete | 26.41 s | **27.24 s** | "The Grove Arch is awake! Walk through when you are ready." (11 words) at 26.41 / 27.24 s |
-| **first lantern** lit (held zap 1.13 s) | 35.79 s | **36.58 s** | "One lantern back. The Grove way is open now." (9 words) at the same moment; before: intro line "The first lantern is dark…" showed 20.97 s and was cut 40 ms later; after: it shows at 33.62 s on the walk to the lantern |
+| **first lantern** lit (held zap 1.13 s) | 35.79 s | **36.58 s** | "One lantern back. The Grove way is open now." (9 words) at the same moment; before: intro line "The first lantern is dark…" showed 20.97 s and was cut 42 ms later; after: it shows at 33.62 s on the walk to the lantern |
 | **first portal** (travel starts) | 43.12 s | **43.76 s** | "Go on. The Grove is listening." (6 words); leaving line |
 | **first new zone** (island = grove) | 43.13 s | **43.76 s** | beat line printed after veil: 43.39 / 44.02 s; arrival still at +1.2 s |
 | probe sortie (control → Grove) | 45.3 s | 45.9 s | 12 checks / 0 failures both runs, 50 s wall including title/cinematic |
@@ -127,7 +128,7 @@ Both runs: every still was opened at full size (q90 JPEG copies in
 
 | still | before | after |
 | --- | --- | --- |
-| `01-title` | title card left/centre: `✦ SUNBEAM MEADOW ✦`, `Starlight Hollow`, tagline, Play, Grown-ups, Comfort settings, `Ages 5–7 • Sound on • No reading needed`; title shot right with the dark sky lantern top-left | unchanged |
+| `01-title` | title card left/centre: `THE SLEEPING TREE • SUNBEAM MEADOW`, `Starlight Hollow`, tagline `A gentle adventure for curious explorers.`, Play, Grown-ups, Comfort settings, `Ages 5–7 • Sound on • No reading needed`; title shot right with the dark sky lantern top-left | unchanged |
 | `02-first-story-line` | black cover, one `✦`, caption "You came. Good. We did not think anyone would come." | unchanged |
 | `03-first-control` | spawn view at the Star Tree edge, child on the yellow pad, HUD legend bottom, caption "The way north is shut. The first lantern is past the market." | unchanged |
 | `04-first-ask` | at the First Spark sapling, spark glowing overhead, caption still the control line; the sapling's own hint did not show before the zap | unchanged |
@@ -135,7 +136,7 @@ Both runs: every still was opened at full size (q90 JPEG copies in
 | `05-first-pickup` | — (first pickup came on the next leg; no still in the before run) | tally chip `✦ 1` top right, star flight, sparkles around the child, same caption; signpost partly in front of the child |
 | `06-mossy-vines` | at the vines, Mossy Puff left, pale stall awning top right, tally `✦ 2`, caption "The Leafwhisk! Hold zap near leaves and they will swirl right up." | same framing, caption same (12 words) |
 | `07-sunbeam-one` | camera looking down from the market edge: big dark awning fills lower-left, child hidden behind it, Mossy Puff by the pond bridge, tally `✦ 4`, caption "This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!" (14 words) | same camera spot, caption now "One sunbeam! Mossy Puff sneezed it out. Two more to find!" (11 words), tally `✦ 4` |
-| `08-golden-bud` | under the Star Tree looking up at the golden bud, tally `✦ 6`, no caption | same |
+| `08-golden-bud` | under the Star Tree looking up at the golden bud, tally `✦ 6`, caption "This meadow is suspiciously well organised. Who mowed it?" (9 words) | same framing, tally `✦ 6`, caption "Two sunbeams! One more, explorer!" (5 words) |
 | `09-opening-complete` | Star Tree looking up, zone signs/portals now visible around the tree, tally `✦ 6`, caption "The Grove Arch is awake! Walk through when you are ready." | same |
 | `10-lantern-dark` | far-bank path facing the dark zone lantern in front of the Grove arch, waystar posts both sides, Honey by the arch, big `Grove` sign cropped at the top edge, tally `✦ 7`, caption "A little spark sneezed itself loose!…" (the 22.6 s late line) | same spot, caption "The first lantern is dark. Its wick hides in the Grove storybook." (12 words) |
 | `11-first-lantern` | lantern lit: warm paper, halo ring, golden pool on the ground; caption "One lantern back. The Grove way is open now." | same (lit at 36.58 s) |
@@ -157,7 +158,7 @@ Measured on the before run (fresh save, default settings):
      to the Starbolt 0.25 s later (14.35 s), the tool tutorial line "The
      Starbolt. Zap a sign, a friend or a crystal." cut it.
    - 20.97 s: "The first lantern is dark. Its wick hides in the Grove
-     storybook." appeared for 40 ms and was replaced at 21.01 s by the same
+     storybook." appeared for 42 ms and was replaced at 21.01 s by the same
      14-word species card when Mossy Puff was zapped.
    - "One sunbeam! Mossy Puff sneezed it out. Two more to find!" and "Two
      sunbeams! One more, explorer!" never appeared in the before run; the
@@ -171,13 +172,18 @@ Measured on the before run (fresh save, default settings):
    `qa_175_story.gd`): story lines are 12 words or fewer. The brief's
    wording is "under 12 words a line". Measured in the first-five run:
    `opening-spark-found` 18 words, `opening-mossy` 13, `MOSSY_CAPTION` 14
-   (before only; removed from the opening arc by the fix), `opening-bud` 14
-   (never spoken in the arc because `_guide()` is off while `_opening_arc()`),
-   `opening-lantern-grove` 13 (Grove arrival line; not reached in this run's
-   first minute), Honey quip "The grass is soft here. I've been told that's
-   not a personality, but I disagree." 15 words (24.65 s after the fix).
-   Three 12-word lines sit exactly on the project limit and above the
-   brief's "under 12": `story-open-three`, `story-first-wick`,
+   (before only; removed from the opening arc by the fix), and one Honey
+   quip "The grass is soft here. I've been told that's not a personality,
+   but I disagree." 15 words (24.65 s after the fix; Honey's quips vary: the
+   audit rerun got the 9-word "This meadow is suspiciously well organised.
+   Who mowed it?"). Opening lines over 12 that never show in the arc:
+   `opening-three` 13 (recorded at the third sunbeam and cut in the same
+   frame by `opening-grove`), `opening-bud` 16 and `opening-rescue` 17
+   (`_guide()` is off while `_opening_arc()`), `opening-lantern-grove` 13
+   (the dark sky lantern's storybook line in `starlight_lantern.gd`; not
+   reached in this run's first minute), `opening-starling` 16 (a secret,
+   not on this route). Three 12-word lines sit exactly on the project limit
+   and above the brief's "under 12": `story-open-three`, `story-first-wick`,
    `catalog.lines.whisk` (the Leafwhisk hint). Not changed: the captions are
    paired with baked voice clips, so editing text would desync the audio.
 3. **No HUD prompt badge during the opening arc.** `prompt_text` stays empty
@@ -203,7 +209,9 @@ above frame).
 
 1. **Opening reward lines take the channel at the beat.** `_on_rescue_cleared`
    now records the rescue line with `SpeechPolicy.forced(line)` instead of
-   parking it in `queued_recording` (where the next tool switch dropped it);
+   parking it in `queued_recording` when a voice was playing (where the next
+   tool switch dropped it; in the measured before run the species chirp
+   replaced it on the beat and the Starbolt line cut it 0.25 s later);
    `_opening_found` records each freed-spark / sunbeam line with
    `SpeechPolicy.forced(line)` instead of `_queue_or_record(line)`. This is
    the same rule the `_speak` comment already states for finds: the reward
@@ -213,8 +221,10 @@ above frame).
 2. **Tool tutorial lines stay quiet during the opening arc.**
    `explorer.tool_changed` still plays the tool sound and refreshes the HUD
    badge, but only records `catalog.lines.whisk` / `catalog.lines.bolt`
-   when `not _opening_arc()`. Result: pressing `Q` no longer repeats the
-   Leafwhisk line or cuts the rescue line with "The Starbolt…".
+   when `not _opening_arc()`. Result: the Leafwhisk hint still plays once at
+   the vines from `opening.rescue_hint` (10.87 s after; 10.03 s before), and
+   the `Q` switch back to the Starbolt no longer cuts the rescue line with
+   "The Starbolt…" (15.21 s after; 14.35 s before).
 3. **Mossy's species chirp stays quiet during the opening arc.**
    `puff_target.zapped` and `_mossy_tick` keep the hop, sneeze, greet wave
    and cooldown, but only speak `MOSSY_FACT` / `MOSSY_CAPTION` when
@@ -271,7 +281,8 @@ ceiling, version or tooling list.
   lines change which clip starts when; whether that sounds right was not
   heard.
 - Word counts are measured on captions; lines never reached inside the
-  first minute (`opening-bud`, `opening-lantern-grove`) were counted from
+  first minute (`opening-three`, `opening-bud`, `opening-rescue`,
+  `opening-lantern-grove`, `opening-starling`) were counted from
   `content.json` only.
 - Host is in the 60.5 Hz cap state; no frame-time claim is made here.
 - The clean-tree suite ran on the code commit `9b55dc1` (tree clean); the
