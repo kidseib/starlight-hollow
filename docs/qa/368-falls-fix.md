@@ -13,8 +13,8 @@ Record: `docs/qa/368-falls-fix.md`. Read first: `docs/qa/367-audit.md`,
 | East trail overlap | **Fixed.** Every water/foam/spray vertex is ≥1.455 m from the bowed east trail centreline (was 992 within 1.25 m, nearest 0.002 m; 887 low cascade vertices within 1.25 m, nearest 0.005 m). Right pool stays a pool. |
 | Wheel base | **Fixed.** 0 cascade vertices inside `WheelPlinth` (was 16); nearest water/foam vertex near the wheel frame is 0.217 m (was 0.023 m; needs 0.15 m). |
 | West trail graze | **Fixed.** 0 cascade vertices within 1.25 m of the bowed west centreline (was 11, nearest 0.984 m); nearest low water/foam 1.510 m. |
-| Plume spot | **Fixed.** West spot moved `(-12.8, 19.4)` → `(-12.0, 21.6)`. Every plume centre is ≥3.561 m from every bowed trail centre, every plume footprint edge ≥2.674 m (needs 1.25 m), nearest shelf pad 3.046 m (needs 3.0 m; 1.6 m clear bed). |
-| Last Drop | **Untouched and clearer.** At (3, 13.2): nearest any-height XZ 0.656 m (high moss at 9.336 m y), nearest low (≤2.5 m) 1.551 m, nearest ground (<0.15 m) 1.605 m (was 0.153/0.153/0.325 m). Secret definition unchanged. |
+| Plume spot | **Fixed.** West spot moved `(-12.8, 19.4)` → `(-12.0, 21.6)`. Every plume centre is ≥3.561 m from every bowed trail centre, every plume footprint edge is ≥2.674 m from every bowed trail centre (needs 1.25 m; new gap to the ribbon's outer feather edge 1.304 m), nearest shelf pad 3.046 m (needs 3.0 m; 1.6 m clear bed). |
+| Last Drop | **Untouched and clearer.** At (3, 13.2): nearest any-height XZ 0.656 m (high moss at 9.335 m y), nearest low (≤2.5 m) 1.551 m, nearest ground (<0.15 m) 1.605 m (was 0.153/0.153/0.325 m). Secret definition unchanged. |
 | Builder docstring | **Corrected** to the real measured geometry (bounds, corridor, both trail clearances, plume size). |
 | Views probe node name | **Fixed** `FallsTallyCascade` → `FallsTwinCascade`; views 11 checks / 0 failures. |
 | Look from five stands | **Unchanged read.** Twin waterfall-mill gateway still reads from all five stands; own old/new stills opened. |
@@ -66,15 +66,21 @@ Record: `docs/qa/368-falls-fix.md`. Read first: `docs/qa/367-audit.md`,
   movement, ceilings and pins are not touched.
 - `godot/tools/qa/qa_366_falls_views.gd` — node name fixed to
   `FallsTwinCascade`.
-- `godot/tools/qa/qa_366_falls_check.gd` — upgraded from 46 to **56 checks**:
-  bowed routes rebuilt exactly as `IslandPaths.build` (same hash bow per
-  route; 7 routes, east bow −1.016, west bow −1.094) and used for every trail
-  check; new checks for east/west low cascade clearance, water/spray vs all
-  bowed routes, plinth AABB vertex count, water/foam vs `Frame_*` wheel frame,
-  Last Drop low/ground/any-height clearance and secret definition position,
-  plume footprint edge and shelf-pad distance; arrival frame now uses the real
-  highest vertex and real cliff-top vertices (`|x| > 3 m`) instead of nominal
-  bounds. No check was weakened. Calls `_complete()`; not in `run_suite.sh`.
+- `godot/tools/qa/qa_366_falls_check.gd` — upgraded from 46 to **56 checks**
+  (11 added, 1 old check dropped; net +10): bowed routes rebuilt exactly as
+  `IslandPaths.build` (same hash bow per route; 7 routes, east bow −1.016,
+  west bow −1.094) and used for every trail check; new checks for east/west
+  low cascade clearance, water/spray vs all bowed routes, plinth AABB vertex
+  count, water/foam vs `Frame_*` wheel frame, Last Drop low/ground/any-height
+  clearance and secret definition position, plume footprint edge and
+  shelf-pad distance; arrival frame now uses the real highest vertex and real
+  cliff-top vertices (`|x| > 3 m`) instead of nominal bounds. **369 audit
+  correction:** one old check (corridor mid-air `|x| < 3.0 m`, 0.3–7.0 m) is
+  no longer a `_check`; it is still computed and printed 0, and the 369 probe
+  checks it 0. The plume centre threshold literal changed 1.4 → 1.25 because
+  it now measures the real bowed centreline instead of straight segments, and
+  a new footprint-edge ≥ 1.25 m check was added (stricter overall). Calls
+  `_complete()`; not in `run_suite.sh`.
 - `godot/tools/qa/qa_368_falls_detail.gd` — new non-suite close-look still
   probe (4 fixed close cameras: right pool/east trail edge high and low, west
   pool, wheel right base; 9 checks / 0 failures, 16 s); calls `_complete()`;
@@ -101,19 +107,22 @@ extract (old art/runtime) and the 368 tree:
 | Nearest water/foam vert to wheel `Frame_*` (3D, 4 m filter) | 0.023 m | **0.217 m** | 0.15 m |
 | Last Drop nearest low / ground XZ | 0.153 m / 0.325 m | **1.551 m / 1.605 m** | not touched |
 | Plume centre to nearest bowed trail centre | 2.385 m at (−12.8, 19.4) | **3.561 m at (18.8, 12.8)** | 1.25 m |
-| Plume footprint edge to nearest bowed trail centre | 0.168 m (feather, 367) | **2.674 m** | 1.25 m |
+| Plume footprint edge to nearest bowed trail centre | 1.498 m (2.385 − 0.8874; 0.168 m was the 367 gap to the ribbon's outer feather edge) | **2.674 m** (feather gap 1.304 m) | 1.25 m |
 | Plume centre to nearest shelf pad | 3.046 m | **3.046 m** (`pad-shelf-north`) | 3.0 m |
 | Check result | 56 checks, **8 failures** | **56 checks, 0 failures** | 0 |
 
 Original 366 probe on old art was 46 checks / 0 failures; the updated probe adds
-10 checks. The eight failures on the old tree are the seven defect checks above
-plus the plume spot identity check (15/16 matched, because the west spot moved).
+10 net checks (11 added, 1 old corridor mid-air check dropped as a `_check` but
+still printed 0; 369 audit). The eight failures on the old tree are the seven
+defect checks above plus the plume spot identity check (15/16 matched, because
+the west spot moved).
 Corridor check still passes: 0 vertices inside `|x| < 2.6 m` below 7.0 m and 0
 inside `|x| < 3.0 m` in 0.3–7.0 m; min `|x|` below 7 m 3.176 m (was 2.806 m).
 Pool position after fix: low water world x 3.30..6.54 on east and −6.10..−3.18
 on west; low east water max z 12.02 (was spilling to east trail around z 13.6).
 The high bridge, caps and moss still overhang the east lane horizontally at
-7.64–9.36 m up (24 verts, ≥1.053 m horizontal); nothing below 7 m crosses.
+7.64–9.36 m up (24 verts, ≥1.056 m horizontal; 369 audit); nothing below 7 m
+crosses.
 
 ## 3. Checks and probes
 
@@ -137,15 +146,18 @@ Clean extract created with `git archive 8583895 godot` in temp and its own
 `--headless --import`. Probes copied in; both dumps run windowed. Diff of all
 `AUD366_*` lines: **only 2 lines differ** —
 
-- `FallsTwinCascade` line identical: `Node3D pos=0.0000,0.2091,11.6000
-  scale=0.9200,0.9200,0.9200`.
+- `FallsTwinCascade` line identical in position/scale: `Node3D
+  pos=0.0000,0.2091,11.6000 scale=0.9200,0.9200,0.9200` (the 369 dump also
+  hashes the mesh and shows the mesh hash changed, as expected for the new
+  GLB).
 - `FallsSprayPlumes`: inst 16, origin hash `bb500ae9638f96f1` →
   `554d22c2638f96f1`, full hash `7964ed5bb039c52f` → `9be44ef4b039c52f`
   (the moved west spot).
 - `AUD366_COLLIDERS`: count 188 both; shape + parent + owner multiset
-  identical (diff verified after stripping `xz`); 7 XZ lines differ from
-  animated-prop jitter (6 `falls-spouts` boxes and the Oddities boiler, same
-  owners/shapes as 367 noted).
+  identical (diff verified after stripping `xz`); 6–7 XZ lines differ from
+  animated-prop jitter (5–6 `falls-spouts` boxes and the Oddities boiler,
+  0.001–0.049 m depending on animation phase; the 369 run saw 6 lines at
+  0.001–0.002 m, same owners/shapes as 367 noted).
 - Identical old/new: Falls `children=53`, scenery RNG
   `2702439616473644390`, layers 50, layer hash `290489bcbb1fce25`;
   `FallsDress` all 8 families + apron body + mill pool hashes; wheel, rotor,
@@ -164,11 +176,13 @@ All ten fixed-stand stills opened (old extract in
 - **Arrival (0, 30), gate (0, 21), far (0, −2), east (12, 4), west (−16, 6):**
   all five before and after stills read as the same twin waterfall-mill
   gateway framing the counting wheel. The new fix does not change the
-  composition: metrics are within ±0.001 mean / ±1 structure / ±3 colours
-  (arrival 0.606/0.155/124 → same; gate 0.608/0.148/112 → 110; far
-  0.561/0.145/83 → 0.560/0.144/80; east 0.552/0.169/103 → 0.553/0.170/103;
-  west 0.589/0.123/91 → 0.590/0.124/89). Renderer draws/prims are within
-  ±1 draw / ±336 prims.
+  composition: metrics are within ±0.003 mean / ±0.002 structure / ±3 colours
+  in the 369 rerun (368 run: arrival 0.606/0.155/124 → same; gate
+  0.608/0.148/112 → 110; far 0.561/0.145/83 → 0.560/0.144/80; east
+  0.552/0.169/103 → 0.553/0.170/103; west 0.589/0.123/91 → 0.590/0.124/89;
+  369 run: east mean +0.003, far/west structure ±0.002). Renderer
+  draws/prims are within ±2 draws / ±576 prims (369 run: far −2 draws /
+  −576 prims, west +1 / +320).
 - **Right pool / east trail edge close look (`368-pool-east`):** before, the
   white foam pile and teal pool spilled across the brown east trail onto the
   wooden stall base; after, the brown trail is continuous and clear, the
@@ -252,3 +266,21 @@ finished 00:12:37 UTC. `suite-summary.txt`: `commit=2e8429327bef52d047873de04e0d
 `tree=clean`, `entries=76`, `pass-lines=3461`, `fail-lines=0`, `exit=0`,
 `verdict=SUITE PASSED`. Recount of logs: 76 `.log` files, 3,461 `^PASS`,
 0 `^FAIL`. No probe was added to `run_suite.sh`; no version bump.
+
+## 9. 369 audit
+
+Independent audit in piece 369: see `docs/qa/369-audit.md` for own numbers,
+verdicts and evidence. Corrections made in place above: plume footprint-edge
+before value 0.168 m (feather) → 1.498 m (edge-to-centreline; new feather gap
+1.304 m); check probe 11 added / 1 old corridor mid-air check dropped as a
+`_check` (still printed 0; 369 probe checks it 0), plume centre threshold
+1.4 → 1.25 on the real bowed centreline plus new footprint-edge ≥ 1.25 m
+check, net +10; east overhang min horizontal 1.053 → 1.056 m; dump collider
+jitter 6–7 XZ lines depending on animation phase; views spread ±0.003 mean /
+±0.002 structure / ±3 colours and ±2 draws / ±576 prims; Last Drop high moss
+y 9.335. 369 own quiet-session paired 6+6 gave −0.063 ms arrival CI [−0.438,
++0.311] and −0.063 ms gate CI [−0.401, +0.275] (both below floor, CIs include
+zero; 75 aim arrival 6/6 both trees, gate 0/6 both); the 40.1 fps run is host
+contention (old tree fell to 45.1 fps at the same time; rerun passed; 369 min
+68.8 fps). 368 suite log verified (76 entries, 3,461 PASS, 0 FAIL, exit 0,
+tree=clean).

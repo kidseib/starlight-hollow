@@ -431,3 +431,15 @@ own paired 6 + 6 on the uncapped host gave +0.207 ms arrival CI [−0.329,
 zero); the 366 numbers reanalyze exactly from its logs; a ~1 ms cost is not
 proven. The 366 suite log was verified (76 entries, 3,461 PASS, 0 FAIL, exit
 0, tree=clean).
+
+## 9. 368 fix
+
+The 368 fix (`docs/qa/368-falls-fix.md`, audited in `docs/qa/369-audit.md`)
+superseded the defect numbers above for the current tree: east trail 0 water/
+foam/spray verts within 1.25 m of the bowed centre (min 1.455 m), west trail 0
+(min 1.510 m), 0 cascade verts inside `WheelPlinth`, nearest water/foam to the
+wheel frame 0.217 m, Last Drop nearest low 1.551 m / ground 1.605 m, west plume
+spot moved to (−12.0, 21.6) (nearest bowed centre 3.561 m, footprint edge
+2.674 m), right cliff top now unprojects to (808.8, 117.0), right pool low
+water world x 3.30..6.54, z 10.59..12.02. The 366 numbers above remain the
+366-art record.
