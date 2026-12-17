@@ -395,7 +395,9 @@ edited.
 Independent audit in `docs/qa/373-audit.md`. It reproduces the asset hashes,
 mesh counts, bounds, node placement, ground gap, all clearances, the seed
 test, arrival framing/occlusion, the six-stand stills, the dump and the
-audited perf table. Corrections made to this record: the pickup and find
+audited perf table. Own clean-temp rebuilds repeated: jar byte-identical both
+times, spire `73881231…` (index order only) and shipped `947afdde…`.
+Corrections made to this record: the pickup and find
 clearance labels (the 7.661 m point is base + 0.45 m; 13.993 m is
 all-vertex horizontal), the views prim range (+2,576..+2,612 in these logs,
 not +2,588..+2,612), the west and hub prose (the spire shaft/banners and jars
