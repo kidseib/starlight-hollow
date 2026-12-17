@@ -78,6 +78,7 @@ func _ready() -> void:
 	_build_meadow_read_370()
 	_build_market_read_372()
 	_build_pond_read_374()
+	_build_far_read_376()
 
 
 ## 263: the first look froze for 0.8-1.2 s on the frame that first drew the far
@@ -2757,3 +2758,75 @@ func _build_pond_read_374() -> void:
 	else:
 		push_error("Pond read: missing pond-moon-lily.glb")
 	print("POND_READ_374 lilies=%d seed=0x3741 water_top=%.3f" % [spots.size(), water_top])
+
+
+## 376: the far gate already reads as a strong storybook gateway after 347/349
+## and 374 (pale stone posts with warm orb heads, 4.25 m beam, ochre banner with
+## cream band, crest mast with flags and streamers, orb with halo and finial,
+## hanging lantern and warm ground pool on the far bank). No second landmark
+## is added; this pass adds one Far-gate-only decoration family, small
+## storybook waystars on the shoulders of the far-bank path beyond the gate so
+## the onward path reads as a place to keep walking. Ten fixed spots from
+## seed 0x3761 (yaw then Y scale 0.94-1.06), one single-surface vertex-colour
+## model built by tools/blender/build_far_gate_waystar.py: one MultiMesh draw.
+## No collider, shadow, light, script or ZapTarget is added, nothing existing
+## moves, and every waystar keeps clear of the real PATHS centrelines, the
+## gateway walk-through, every collider, pad bed, pickup, find, lantern and
+## portal.
+func _build_far_read_376() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+	var star_mesh: Mesh = null
+	var star_scene := load("res://assets/models/far-gate-waystar.glb") as PackedScene
+	if star_scene != null:
+		var probe := star_scene.instantiate()
+		if probe is MeshInstance3D and (probe as MeshInstance3D).mesh != null:
+			star_mesh = (probe as MeshInstance3D).mesh
+		else:
+			for item in probe.find_children("*", "MeshInstance3D", true, false):
+				var sm := item as MeshInstance3D
+				if sm != null and sm.mesh != null:
+					star_mesh = sm.mesh
+					break
+		probe.free()
+	var spots: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x3761
+	# (x, z, scale). Five pairs along the shoulders of the far-bank path from
+	# just beyond the gate toward the ZoneLantern and Grove portal. Fixed
+	# before measurement and never moved after; the check probe measures the
+	# final clearances.
+	for spot: Array in [
+		[-18.45, -1.96, 1.00], [-21.83, 0.45, 0.96], [-19.11, -2.97, 1.04], [-22.59, -0.48, 1.00],
+		[-19.85, -3.92, 1.00], [-23.35, -1.42, 1.03], [-20.59, -4.86, 1.05], [-24.00, -2.42, 0.97],
+		[-21.28, -5.84, 0.95], [-24.66, -3.43, 0.98],
+	]:
+		var dx: float = float(spot[0])
+		var dz: float = float(spot[1])
+		var sc: float = float(spot[2])
+		var yaw := rng.randf() * TAU
+		var y_scale := rng.randf_range(0.94, 1.06)
+		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(sc, sc * y_scale, sc))
+		spots.append(Transform3D(basis, Vector3(dx, height_at(dx, dz) - 0.015, dz)))
+	if star_mesh != null and not spots.is_empty():
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = star_mesh
+		batch.instance_count = spots.size()
+		for i in spots.size():
+			batch.set_instance_transform(i, spots[i])
+		var node := MultiMeshInstance3D.new()
+		node.name = "FarGateWaystars"
+		node.multimesh = batch
+		node.material_override = mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+	else:
+		push_error("Far gate read: missing far-gate-waystar.glb")
+	print("FAR_READ_376 waystars=%d seed=0x3761" % [spots.size()])

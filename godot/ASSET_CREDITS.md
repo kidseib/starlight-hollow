@@ -834,3 +834,65 @@ adds a collider, light, script or story line.
   by this pass. The Pond bridge, far gate, thresholds, lantern posts, pond
   water, reeds and lilypads, paths, colliders and scripts are existing
   credited work and are not replaced or moved.
+
+## Project-generated Far gate look pass (piece 376)
+
+- `godot/assets/models/far-gate-waystar.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 520 triangles, 1,020 exported
+  vertices, 45,268 bytes, SHA-256
+  `6510287540f274a5e320d8779d9eeb057e31119d088e7f7df99fafbeafa5793f`.
+  Measured local bounds x -0.270..0.270, y -0.060..1.647, z -0.270..0.270
+  (0.540 m wide × 1.707 m tall × 0.540 m deep at scale 1.0); origin at ground
+  centre, foot bottom 0.06 m below origin; foot radius 0.270 m; 1.647 m tall
+  above the origin. A small storybook waystar marker: octagonal pale stone
+  foot (base radius 0.27 m), slate band, upper pale step, slim tapered pale
+  stone shaft with teal band and gold collar, slate neck, gold eight-point
+  star head (outer radius 0.25 m, inner 0.13 m, 0.075 m thick) with cream
+  inner disc, teal boss, warm centre bead and four small point beads, two
+  short front ribbon tails (teal and ochre like the gate banner) with gold
+  tips, and a small gold orb finial. No light, lantern, collider or arch is
+  built.
+- Built from `tools/blender/build_far_gate_waystar.py` (Blender 4.5.3,
+  primitives plus one extruded star prism), 9,548 bytes, SHA-256
+  `2ee2ce4a1d20a21027753071ae9bfbe821ecd64d41cc57f52931a07b092c99f1`.
+  Rebuild note: two clean rebuilds of the committed builder on this host
+  (17 Dec 2026) produced byte-identical GLBs (same SHA-256
+  `6510287540f274a5e320d8779d9eeb057e31119d088e7f7df99fafbeafa5793f`,
+  45,268 bytes, 520 triangles; `cmp` clean). No cross-host byte-identity is
+  claimed; the committed file is `65102875...93f`.
+- Runtime dressing in `godot/world/meadow_world.gd` (`_build_far_read_376`,
+  called at the end of `MeadowWorld._ready()` after `_build_pond_read_374()`):
+  the one new Far-gate-only family is `FarGateWaystars`, one MultiMesh of 10
+  star-topped way-marker posts (520 triangles each, 5,200 authored triangles
+  across the instances) from its own RNG seed `0x3761` (yaw first, then Y
+  scale 0.94–1.06), at 10 fixed spots on the shoulders of the far-bank path
+  beyond the gate: `(-18.45, -1.96)` 1.00, `(-21.83, 0.45)` 0.96,
+  `(-19.11, -2.97)` 1.04, `(-22.59, -0.48)` 1.00, `(-19.85, -3.92)` 1.00,
+  `(-23.35, -1.42)` 1.03, `(-20.59, -4.86)` 1.05, `(-24.00, -2.42)` 0.97,
+  `(-21.28, -5.84)` 0.95, `(-24.66, -3.43)` 0.98. Origin y = `height_at(x, z)
+  - 0.015`; bottom vertex terrain gap -0.0894..-0.0619 m (sunk, no float).
+  One shared vertex-colour material (`roughness 0.88`, `metallic_specular
+  0.10`, rim 0.10/0.40), `cast_shadow` off. No collider, Area3D, light,
+  script, shadow or ZapTarget is added. Measured clearances: real bowed PATHS
+  all-vertex min 1.494 m (0/10,200 under 1.25), 0–3 m band min 1.508 m;
+  gateway 2.15 m corridor nearest across 1.403 m over 8,385 vertices (0
+  inside); gate post feet 2D 3.116 m; 230 colliders 0 vertices inside, nearest
+  1.081 m (`FunPickup35` box); pad bed 18.722 m; pickup 2D 1.316 m / 3D
+  1.789 m (`FunPickup35`); find 34.511 m; portal 13.132 m; `ZoneLantern` box
+  2.390 m; `BridgeLantern` box 4.378 m; puff box 1.489 m; bridge lamp
+  4.565 m; PathLantern5/6 4.221 m; spacing between centres 1.193 m.
+- No new landmark was added: the existing far gate (pale posts with warm orb
+  heads, 4.25 m beam, ochre banner with cream band, crest mast with flags and
+  streamers, orb with halo and finial, hanging lantern and warm ground pool)
+  already reads well, and the waystar family adds the onward-path cue without
+  competing with it. The existing far gate, `BRIDGE_LAMP`, five far-bank slabs,
+  bridge, pickups (40), pads (3), pots (3), puffs (2), finds, portals (6),
+  story cues, paths and colliders were not moved or edited; shared hub/pond
+  dress is untouched (no duplicated signature removed).
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added
+  by this pass. The far gate, bridge, thresholds, lantern posts, pond water,
+  portal stones, ZoneLantern, paths, colliders and scripts are existing
+  credited work and are not replaced or moved.
