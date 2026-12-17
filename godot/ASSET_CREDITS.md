@@ -777,3 +777,59 @@ adds a collider, light, script or story line.
   pads (3), pots (3), puffs (2), finds (`MeadowFoundStone`, `MarketFoundDrop`),
   paths, colliders and scripts are existing credited work and are not
   replaced or moved.
+
+## Project-generated Pond bridge look pass (piece 374)
+
+- `godot/assets/models/pond-moon-lily.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 980 triangles, 2,124 vertices,
+  92,168 bytes, SHA-256
+  `7f01334e887419503e864f7473b82d3f4d39e490e9c07847319ba570a4cef8e5`.
+  Measured local bounds x -0.4989..0.4989, y 0.0000..0.4004, z
+  -0.5007..0.4937 (0.998 m wide × 0.400 m tall × 0.994 m deep at scale 1.0);
+  footprint radius 0.4989–0.5007 m (bounds corner 0.5323 m); origin at the
+  pad underside / water-surface plane. A floating golden moon-lily: a 12-sided
+  deep-teal lily pad of radius 0.48 m and 0.05 m thickness with a lighter teal
+  centre, 8 gold rim beads and 4 teal pad lobes; 8 broad cream/pale-gold outer
+  petals tilted 0.56 rad with tip beads; 8 gold/deep-gold inner petals tilted
+  0.98 rad; a teal/gold/warm/cream centre boss with 6 crown pins. No stem,
+  base or arch is built.
+- Built from `tools/blender/build_pond_lily.py` (Blender 4.5.3, primitives
+  only), 9,266 bytes, SHA-256
+  `1445219c98096ffa06136da8770dc7502e2234e9655e7f92ea4eb18c1e89d21a`.
+  Rebuild note: clean rebuilds of the committed builder on this host
+  (17 Dec 2026) are not byte-identical; observed hashes include
+  `b0049930...`, `7005092e...`, `0042992b...` and the shipped
+  `7f01334e...` (all 92,168 B, 2,124 vertices, 980 triangles). A comparison
+  of two rebuilds showed identical positions, normals, UVs and vertex colours
+  and the same triangle multiset; only the triangle index order differed. No
+  byte-identical claim is made, and no cross-host byte-identity is claimed.
+  The committed file is `7f01334e...8e5`.
+- Runtime dressing in `godot/world/meadow_world.gd` (`_build_pond_read_374`,
+  called at the end of `MeadowWorld._ready()` after `_build_market_read_372()`):
+  the one new Pond-only family is `PondMoonLilies`, one MultiMesh of 14
+  floating moon-lilies (980 triangles each, 13,720 authored triangles across
+  the instances) from its own RNG seed `0x3741` (yaw first, then Y scale
+  0.92–1.08), 14 fixed spots on the pond water north-west of the bridge:
+  `(-18.7, 8.9)` 0.96, `(-19.6, 7.1)` 0.98, `(-17.8, 8.0)` 1.04,
+  `(-16.9, 8.9)` 0.94, `(-17.8, 9.8)` 1.02, `(-19.6, 9.8)` 1.10,
+  `(-16.0, 9.8)` 1.12, `(-16.9, 10.7)` 0.96, `(-15.1, 10.7)` 1.08,
+  `(-17.8, 11.6)` 1.00, `(-16.0, 11.6)` 0.92, `(-14.2, 11.6)` 1.04,
+  `(-16.9, 12.5)` 0.96, `(-15.1, 12.5)` 1.02 (overall scale before yaw and Y
+  scale). Origin y = `WATER_LEVEL + 0.03` = `-1.690` (visible water top; the
+  pond bed is 0.298–0.832 m below). One shared vertex-colour material
+  (`roughness 0.88`, `metallic_specular 0.10`, rim 0.10/0.40), `cast_shadow`
+  off. No collider, Area3D, light, script, shadow or ZapTarget is added.
+  The existing bridge model (`meadow-pond-bridge.glb`, piece 347/349) and the
+  far gate were left untouched and unchanged; no new landmark was added because
+  the bridge plus far gate already read as the crossing landmark. No existing
+  Pond node, pickup, find, portal, story trigger, pad, collider, light, script
+  or path was moved or edited. Shared Pond dress was left untouched: the four
+  swaying hanging MultiMeshes were not edited (frozen windowed dump matches
+  old), and no duplicated shared decoration signature was removed.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added
+  by this pass. The Pond bridge, far gate, thresholds, lantern posts, pond
+  water, reeds and lilypads, paths, colliders and scripts are existing
+  credited work and are not replaced or moved.

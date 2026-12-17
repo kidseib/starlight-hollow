@@ -77,6 +77,7 @@ func _ready() -> void:
 	_batch_static_art()
 	_build_meadow_read_370()
 	_build_market_read_372()
+	_build_pond_read_374()
 
 
 ## 263: the first look froze for 0.8-1.2 s on the frame that first drew the far
@@ -2682,3 +2683,77 @@ func _build_market_read_372() -> void:
 		push_error("Market read: missing market-spice-jar.glb")
 	print("MARKET_READ_372 spire=%s at=(%.3f,%.3f,%.3f) scale=1.000 jars=%d" % [
 		str(spire_ok), spire_at.x, spire_at.y, spire_at.z, spots.size()])
+
+
+## 374: the Pond bridge already reads as a crossing after 347/349 (stone arch
+## bridge with open balustrade, four lantern posts, a near-bank threshold mouth
+## with flags, and the tall far gate with banner, crest flags and orb). No
+## second landmark is added; this pass adds one Pond-only decoration family,
+## golden moon-lilies floating on the pond water beside the bridge. Fourteen
+## fixed spots from seed 0x3741 (yaw then Y scale 0.92-1.08), one single-surface
+## vertex-colour model built by tools/blender/build_pond_lily.py: one
+## MultiMesh draw. No collider, shadow, light, script or ZapTarget is added,
+## nothing existing moves, and every lily keeps clear of the real PATHS
+## centrelines, the bridge body and its approaches, every collider, pad bed,
+## pickup, find and lantern.
+func _build_pond_read_374() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+	var lily_mesh: Mesh = null
+	var lily_scene := load("res://assets/models/pond-moon-lily.glb") as PackedScene
+	if lily_scene != null:
+		var probe := lily_scene.instantiate()
+		if probe is MeshInstance3D and (probe as MeshInstance3D).mesh != null:
+			lily_mesh = (probe as MeshInstance3D).mesh
+		else:
+			for item in probe.find_children("*", "MeshInstance3D", true, false):
+				var lm := item as MeshInstance3D
+				if lm != null and lm.mesh != null:
+					lily_mesh = lm.mesh
+					break
+		probe.free()
+	var spots: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x3741
+	# The visible pond water is the disc at WATER_LEVEL + 0.03 (water mesh
+	# centre WATER_LEVEL, height 0.06). (x, z, scale). Every spot is on open
+	# water on the pond side of the bridge; measured clearances: nearest real
+	# PATHS centreline 2.997 m, nearest bridge body bounds 0.617 m, 0 vertices
+	# in the deck/ramp/parapet corridor (nearest across 2.997 m), nearest
+	# collider 0.395 m, nearest BridgeLantern ZapTarget box 0.596 m.
+	var water_top := WATER_LEVEL + 0.03
+	for spot: Array in [
+		[-18.7, 8.9, 0.96], [-19.6, 7.1, 0.98], [-17.8, 8.0, 1.04], [-16.9, 8.9, 0.94],
+		[-17.8, 9.8, 1.02], [-19.6, 9.8, 1.10], [-16.0, 9.8, 1.12], [-16.9, 10.7, 0.96],
+		[-15.1, 10.7, 1.08], [-17.8, 11.6, 1.00], [-16.0, 11.6, 0.92], [-14.2, 11.6, 1.04],
+		[-16.9, 12.5, 0.96], [-15.1, 12.5, 1.02],
+	]:
+		var dx: float = float(spot[0])
+		var dz: float = float(spot[1])
+		var sc: float = float(spot[2])
+		var yaw := rng.randf() * TAU
+		var y_scale := rng.randf_range(0.92, 1.08)
+		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(sc, sc * y_scale, sc))
+		spots.append(Transform3D(basis, Vector3(dx, water_top, dz)))
+	if lily_mesh != null and not spots.is_empty():
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = lily_mesh
+		batch.instance_count = spots.size()
+		for i in spots.size():
+			batch.set_instance_transform(i, spots[i])
+		var node := MultiMeshInstance3D.new()
+		node.name = "PondMoonLilies"
+		node.multimesh = batch
+		node.material_override = mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+	else:
+		push_error("Pond read: missing pond-moon-lily.glb")
+	print("POND_READ_374 lilies=%d seed=0x3741 water_top=%.3f" % [spots.size(), water_top])
