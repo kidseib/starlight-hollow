@@ -2173,11 +2173,19 @@ func _add_wind_uses(id: String) -> void:
 	wind_uses.authored_moved.connect(func(kind: String) -> void:
 		if is_instance_valid(sound):
 			sound.effect("coin")
+		# 386: the hint has done its job once the wind moved the prop; it must
+		# not stay up in the next place the child walks to.
+		if is_instance_valid(hud):
+			hud.clear_hint()
 		print("PUFF287 moved zone=%s kind=%s" % [id, kind])
 	)
 	wind_uses.use_in_sight.connect(func() -> void:
 		if is_instance_valid(hud):
-			hud.show_hint("✧  Puff the wind here")
+			# 386: 6 s ran out while a caption card held the bottom band, so the
+			# badge was drawn 646 ms and was gone before the card cleared and
+			# before the child reached the gate. 12 s lets the badge wait for the
+			# band and still be on screen at the pinwheel.
+			hud.show_hint("✧  Puff the wind here", 12.0)
 	)
 	add_child(wind_uses)
 	print("PUFF287 zone=%s anchor=%s props=%d" % [id, str(at.round()), wind_uses.props.size()])
@@ -2977,6 +2985,13 @@ func _glide_blocked() -> bool:
 	return is_instance_valid(entry_beat)
 
 
+## 386: the beats that take the child's hands away from a find. The opening arc
+## is not one of them (it filters teacher text and leaves her in control), so a
+## Meadow find answers in minutes 1-10; only the travel veil owns the hand.
+func _find_hands_owned() -> bool:
+	return is_instance_valid(entry_beat)
+
+
 ## Piece 238: the two finds that stand in the Meadow's own world. Both live under
 ## `world` for the bundle's reason — a zone rebuild must never bring back what the
 ## save already took — and both are the same prop, so a child meets one shape
@@ -2993,7 +3008,7 @@ func _add_finds() -> void:
 		"find_at": Vector3(0.92, 0.0, -0.30),
 		"yaw": 2.4,
 	})
-	stone.bind(explorer, _opening_arc)
+	stone.bind(explorer, _find_hands_owned)
 	find_stone = stone
 	_place_find(stone)
 	# The market's own end: the drop sits on the grass beside the right-hand end
@@ -3015,7 +3030,7 @@ func _add_finds() -> void:
 		"cover": "crate",
 		"find_at": Vector3(0.66, 0.0, 0.30),
 	})
-	drop.bind(explorer, _opening_arc)
+	drop.bind(explorer, _find_hands_owned)
 	find_market = drop
 	_place_find(drop)
 
@@ -3033,12 +3048,6 @@ func _place_find(node: Node3D) -> void:
 
 func _update_prompt() -> void:
 	explorer.glide_blocked = _glide_blocked()
-	# The first three zones demonstrate with a warm stone or prop, never with a
-	# line of teacher text in the HUD. The dedicated opening cues live in
-	# StarlightLantern and LessonStation; this layer stays quiet.
-	if _opening_arc():
-		hud.set_prompt("")
-		return
 	var message := ""
 	# Piece 229: the dropped bundle asks for a held hand, and only while the child
 	# is beside it. It is the first thing asked, because standing next to it is the
@@ -3056,8 +3065,14 @@ func _update_prompt() -> void:
 	# 340: a crouch pickup under its low cover asks for a duck in plain words.
 	if message.is_empty() and is_instance_valid(island) and is_instance_valid(island.fun_pass):
 		message = island.fun_pass.nearest_crouch_prompt(explorer.position)
+	# 386: these prompts belong to the prop in front of the child, not to the
+	# opening arc's teacher text, so they show in minutes 1-10 too. The rest of
+	# this layer keeps the first three zones quiet as before.
 	if not message.is_empty():
 		hud.set_prompt(message)
+		return
+	if _opening_arc():
+		hud.set_prompt("")
 		return
 	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
 		message = "✦  Plant the star at the tree"
