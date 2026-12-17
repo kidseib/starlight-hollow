@@ -44,8 +44,14 @@ never heard. Queue depth reached 2.
 
 The design call: a story line that has started playing is never cut by a
 hint, quip, chatter line or other non-story cue; a cue that collides with a
-story line is dropped, not queued; one pending line at most; a line whose
-moment has passed is dropped, not played late.
+story line is dropped, not queued; one pending story line at most; a line
+whose moment has passed is dropped, not played late. What the code enforces
+is narrower than that sentence: the rules run only while `_opening_arc()` is
+true (Meadow, Grove and Words until `star-lantern-lit`), cover only the cue
+clips named in item 2, cap only the single parked-story slot
+`queued_recording` (`line_queue` still exists), and leave other `_record`
+callers unguarded (see “What the rules do not cover” below and the audit
+note at the end).
 
 1. **Travel order** (`_travel` 2844, `_load_island` 2055): `_leaving_line()` is
    read before `_load_island` and recorded inside `_load_island` right after
@@ -62,20 +68,55 @@ moment has passed is dropped, not played late.
    (`story-grove-arrive`); `_park_story_line()` fills the single
    `queued_recording` slot and logs a dropped older pending line;
    `_note_speech_drop()` prints `SPEECH388 drop clip=… playing=… why=…`.
+   The cap is on the parked-story slot only: `line_queue` still exists and
+   can stack lines when a cue meets another cue, when a non-cue non-story
+   line (`opening-spark-hint`, `meadow-return-ask/hint`) or a WAIT line is
+   queued, and outside the opening arc. `_note_speech_drop()` does not log
+   a pending slot cleared by a non-force `_speak()` or by
+   `_cancel_narration()`.
 3. **`_record`** (1312): in the opening arc a cue that would cut a playing
-   story line is dropped.
+   story line is dropped. The check is the fixed `_is_cue_clip` list, not
+   “any non-story line”.
 4. **`_on_island_narrated`** (1480): the zone story intro waits in the one
    pending slot behind a playing story line. The 382 Honey drop and zone
    lantern defer are unchanged. Other narrated lines (a choice payoff such as
    `story-page-mossy`, quest lines, secrets) keep their policy and can still
    cut a playing story line — an intermediate version parked every narrated
    `story-*` clip and broke 2 checks of `island_hours_smoke`; the final rule
-   parks only the zone intro.
+   parks only the zone intro. If the one pending slot is already occupied when
+   the zone lantern owner line arrives, `_defer_opening_line()` returns false
+   and the code falls through to `_record(line)`, which can cut the playing
+   line (not seen in the runs).
 5. **`_queue_or_record`** (3931): in the opening arc while the voice plays, a
    cue meeting a story line is dropped; a story line meeting a story line (or
    a protected opening clip) waits in the one pending slot; a story line
    meeting any other line (e.g. `opening-lantern-wick-take` over a cue, or a
    cue in `island_hours_smoke`) takes the channel at once.
+
+### What the rules do not cover (389 audit)
+
+- Outside `_opening_arc()` (Falls, Peaks, Cove, Hollow and any post-lit play)
+  none of the 388 rules apply: `_record`, `_on_island_narrated` and
+  `_queue_or_record` use the old policies, so a cue, lesson, event or hint can
+  cut a story line again.
+- Only the six cue patterns are blocked from cutting a story line. Other
+  non-story lines that call `_record` directly or through `_on_island_narrated`
+  keep CUT/FORCE/WAIT and can still cut a playing story line inside the arc:
+  the hourglass time-change lines (`hour-dawn`, `hour-green-noon`, …, emitted
+  through `island.hour.changed` -> `narrated`), the Leafwhisk hint
+  (`call-site-648cb2db`, through `_on_rescue_hint`; it defers only behind
+  `_is_opening_voice_clip` lines, so it can cut `story-open-*`), and lesson,
+  quest, market, workshop, garden and sun-clock lines. `story-*` lines that
+  call `_record` directly can also cut another `story-*` line; that is the
+  kept policy in item 4.
+- “One pending line” means one parked story line in `queued_recording`;
+  `line_queue` can hold more, and the probe measures queue depth only at the
+  Grove.
+- Moving `_record(leave)` into `_load_island` changes which island receives
+  `note_line(leave)`: now the leaving island. If its oddities two-hander is in
+  the last-line hold, `note_line` clears `duet_hold`, so `wick-honey` is not
+  saved and the argument replays next session instead of being marked heard.
+  Not measured (that zone is outside the opening arc).
 
 `opening-lantern-grove` is classified as the Grove storybook look-ahead hint
 (13 words, over the 12-word project rule already recorded in 380; text not
@@ -104,8 +145,11 @@ What was dropped and why:
   play it late and behind the wick line. What plays instead: `moss-leave-meadow`
   whole, then `story-grove-arrive` whole. The child sees the storybook ahead
   and the wick's gold curl, and the take line names the storybook/wick 0.71 s
-  after the pickup. On a later visit where the channel is free, the line can
-  still play (the drop applies only when a story line is playing).
+  after the pickup. `spoke_grove_arrival` is set at the first emission and lasts
+  for the `StarlightLanternQuest` node (one game session), so a later Grove
+  visit in the same session does not emit the line again; a later visit in a
+  new session (reload), with the save still before the lit lantern, emits it
+  again and it plays if the channel is free (code read; not measured).
 - `hour-hint` (hourglass proximity hint): collided with the guardian story
   line; dropped, not queued. Had it started with the channel free it would
   play whole.
@@ -118,8 +162,13 @@ What was dropped and why:
 - `opening-lantern-wick-take`: not dropped. It waited in the single pending
   slot behind the guardian story line (0.71 s) and then played whole.
 - Maximum queue depth at the Grove: **1** (the parked take line at 42.73 s).
-  `line_queue` stayed empty; the leave line, the guardian line and the take
-  line all went through the one pending slot.
+  `line_queue` stayed empty. Only the take line went through the pending
+  slot: `opening-lantern-wick-take` is the one `park` line in the log. The
+  leave line was started directly by `_load_island`; `story-grove-arrive`
+  started at 37.24 s as the leave line ended (there is no `park` line for it),
+  so the zone-intro park rule in item 4 was not exercised by this run. It
+  applies when the guardian line fires while a story line is still playing
+  (code read).
 
 ## 4. Probe `godot/tools/qa/qa_388_grove_speech.gd`
 
@@ -151,6 +200,20 @@ The other 12 route checks (Play button, cinematic hands control, First Spark,
 Q Leafwhisk, rescue, three sunbeams, opening ready, Meadow lantern, Grove
 portal, wick taken) pass in both runs.
 
+Run provenance (389 audit): `grove-before/grove.log` (18:18:53 UTC mtime) is
+one run, exit 1. `grove-after/grove.log` (18:43:34 UTC mtime, exit 0) is the
+last of three after runs appended to `grove-after/launch.txt` (`exit=1`,
+`exit=0`, `exit=0`); the earlier after logs and stills were overwritten and
+are not kept. Both flow logs and the stills were written on the editing tree
+before the `6926e7a` commit (18:44:15 UTC); `regress.log` ran 18:29–18:42 UTC
+on that same editing tree; the suite ran after the commit on clean `6926e7a`
+(19:05:48 UTC). The 389 audit re-ran the probe on an `a3c44d5` worktree
+(20 checks / 7 failures / 62 s / exit 1) and on committed `3b9b6c5` twice
+(20 / 0 / 55 s / exit 0; arrival 35.04 / 35.12 s, `story-grove-arrive`
+6,235 / 6,241 of 6,169 ms, take delay 0.77 / 0.73 s, queue max 1). The probe
+measures “heard whole” by caption duration with a 180 ms tolerance; a voice
+cut that left the caption unchanged would not be detected by it.
+
 ## 5. Stills read with a child's eye
 
 1920×1050 PNGs in `grove-before/` and `grove-after/`; 1280-wide JPGs in
@@ -170,8 +233,9 @@ approach still were opened.
 - `388-03-grove-wick-take` (after, 45.4 s): the child at the storybook with
   the gold curl beside them; the caption reads "The star wick! It was hiding
   in the storybook's warm pages. The sky lantern needs it." The before still
-  is taken at 52.2 s, 9.8 s after the pickup, with the same caption — the
-  take line starts 6.96 s later on the old tree (50.40 s vs 43.44 s).
+  is taken at 52.24 s with the same caption — 9.9 s after the pickup in §1
+  (42.32 s; 9.8 s after the `route=wick_taken` stamp at 42.44 s). The take
+  line starts 6.96 s later than on the new tree (old 50.40 s vs new 43.44 s).
 
 A child's-eye reading: after the fix the arrival reads in two clean turns —
 first the Grove welcomes you, then the guardian explains the Grove — and the
@@ -180,23 +244,30 @@ the old tree the guardian sentence vanished after half a second and the
 paper-star and hourglass lines spoke over it, then the wick line came long
 after the pickup.
 
-## 6. Regression probes and smokes (working tree on final code, before commit)
+## 6. Regression probes and smokes (working tree on final code, 18:29–18:42 UTC; code commit 18:44:15 UTC)
 
 `godot/build/qa/388/regress.log`, all exit 0:
 
 | run | result | notes |
 | --- | --- | --- |
-| `qa_380_flow.gd` | **12/0**, 52 s | opening_ready 27.95 s, first_new_zone 45.10 s (387's 12/0 run was 52 s, 45.53 s; shift −0.43 s) |
+| `qa_380_flow.gd` | **12/0**, 52 s | opening_ready 27.95 s, first_new_zone 45.10 s (384's gate run at `945a186`: 28.16 s, 45.53 s, shift −0.43 s; 387's 12/0 run: 28.02 s, 45.00 s; 389 re-run on committed `3b9b6c5`: 28.06 s, 45.31 s) |
 | `qa_382_speech_order.gd` | **20/0**, 58 s | all four 382 fixes hold |
 | 383 speech probe (`build/qa/383-audit/tools/qa_383_speech_order.gd`) | **23/0**, 82 s | |
-| `qa_386_flow.gd` | **25/0**, 108 s, exit 0 | grove_arrive 40.11 s (387: 39.76 s), wick_taken 47.68 s (387: 47.44 s), grove_lantern_lit 57.51 s (386 after: 56.97 s), dead_max 6.20 s (6.21), puff hint drawn 1544 ms (1530) — within 0.54 s of the earlier runs of the same probe |
+| `qa_386_flow.gd` | **25/0**, 108 s, exit 0 | `beat=grove_arrive` 40.11 s (387: 40.03 s; 389 re-run: 40.35 s), `ev=wick` 47.56 s / `route=wick_taken` 47.68 s (387: 47.44 / 47.54 s; 389: 47.80 / 47.90 s), `beat=grove_lantern_lit` 57.51 s (386 after: 56.97 s; 387: 57.31 s; 389: 57.76 s), dead_max 6.20 s (387: 6.21; 389: 6.17), puff hint drawn 1544 ms (387: 1530; 389: 1568) — 0.08–0.20 s from 387 on the same beats and +0.54 s on the lantern beat vs 386 after |
 | headless `opening_smoke` | 48/0 | |
 | headless `narration_lifecycle_smoke` | 15/0 | |
 | headless `honey_personality_smoke` | PASS | exit 0 |
-| headless `island_hours_smoke` | 288/0 | first intermediate version failed 2 checks (sleepy ending line parked behind `opening-lantern-words`); fixed by parking only the zone intro line |
+| headless `island_hours_smoke` | 288/0 | final run 288/0 (the earlier intermediate-version failure is not kept; recorded, not verified) |
 | headless `adventure_smoke` | 140/0 | |
 | headless `narration_smoke` | 6/0 | |
 | headless `opening_quiet_smoke` | 6/0 | |
+
+Re-run by the 389 audit on committed `3b9b6c5` (all exit 0): `qa_380_flow.gd`
+12/0 (52 s), `qa_382_speech_order.gd` 20/0 (58 s), the 383 speech probe 23/0
+(82 s), `qa_386_flow.gd` 25/0 (108 s), headless `opening_smoke` 48/0,
+`narration_lifecycle_smoke` 15/0, `honey_personality` PASS,
+`island_hours_smoke` 288/0, `adventure_smoke` 140/0, `narration_smoke` 6/0,
+`opening_quiet_smoke` 6/0.
 
 ## 7. Full suite on the clean committed tree
 
@@ -208,15 +279,24 @@ after the pickup.
 `reachability.log` `QA qa_327_reach: 128 check(s), 0 failure(s), 214 s`
 (`REACH327 summary: 126/126 taken, 0 failures`). The probe
 `qa_388_grove_speech.gd` is not in `run_suite.sh` and adds no suite entry.
+Re-run by the 389 audit on committed `3b9b6c5` (the `godot/` tree of `3b9b6c5`
+equals `6926e7a`; `6926e7a..3b9b6c5` is docs only): started 19:34:24 UTC,
+summary 19:55:44 UTC, `commit=3b9b6c5`, `tree=clean`, **76 entries / 3,461 PASS
+/ 0 FAIL / exit 0 / SUITE PASSED**, per-log counts identical to 388's suite
+(0 diffs), `game_feel` 43/0, `version_stamp` 9/0, `reachability` 128/0
+(126/126, 214 s).
 
 ## 8. What was not proven
 
 - No child or human playtest and no voice listened to (Dummy audio). The
   probe is the fastest natural route, not a wandering or slow child: a child
   who waits at the Grove spawn before walking gets the same lines with longer
-  gaps (guardian line fires later; if it fires after `moss-leave-meadow` ends,
-  it plays at once instead of parking — reasoned from code, only the 2.07 s
-  trigger case was measured).
+  gaps. The guardian line fired 2.07 s after arrival in the before run and
+  2.22 s (389: 2.19 s) in the after run, as the leave line ended, so in the
+  after run it started directly and was not parked. A slower trigger after
+  `moss-leave-meadow` ends plays at once, and a trigger while a story line is
+  still playing parks behind it — both reasoned from code, not measured in
+  the after run.
 - The Words arrival (`opening-lantern-words` behind `moss-leave-grove`) is
   reasoned from code and the existing smokes, not measured in a flow probe.
 - Cue drops in zones after the Grove (Words, Falls, Peaks, Cove, Hollow) are
@@ -224,9 +304,22 @@ after the pickup.
   and Page Puff lines. The rule is global to `_opening_arc()` (Meadow → Grove →
   Words until `star-lantern-lit`), so the other zones' opening-arc speech was
   not flow-measured in this piece.
+- The 388 rules run only inside `_opening_arc()` and cover only the six cue
+  patterns. Outside the opening arc (Falls, Peaks, Cove, Hollow, post-lit
+  play) the old policies apply and a cue, lesson or hint can cut a story line
+  again. Inside the arc, hour-change lines (`hour-dawn`, `hour-green-noon`, …),
+  the Leafwhisk hint (`call-site-648cb2db`), lesson/quest/market/workshop/
+  garden/sun-clock lines and a zone-lantern owner line when the one pending
+  slot is occupied can still cut a playing story line; only
+  `queued_recording` is capped at one line (`line_queue` still exists). 389
+  code read; not measured in this probe.
 - Whether the missing "The Grove storybook is just ahead…" line ever matters
   to a child: the storybook and the gold curl are visible and the take line
   names them; not judged by a child.
+- The earlier after flow run (`grove-after/launch.txt`: `exit=1`, then two
+  `exit=0` runs) and the earlier intermediate version's logs are not kept; the
+  retained `grove-after/grove.log` is the last `exit=0` run, made 41 s before
+  the 18:44:15 UTC commit.
 - No new performance measurement (no runtime cost expected: string compares
   and prints only; suite runs on the same host). No export, seal, zip, package
   or version bump; no CI or multi-host run.
@@ -246,4 +339,13 @@ after the pickup.
 - `6926e7a408443a330e58a1b26160cba4a793cc61` — `388: let Grove story lines
   finish before hints and wick lines` (`godot/world/meadow.gd`,
   `godot/tools/qa/qa_388_grove_speech.gd` + `.uid`)
-- record commit (docs only: this document, `HANDOFF.md`, `MISSION_STATE.md`)
+- `3b9b6c5cbf592e1fff92f6e6498d8d10edfbcc53` — `388: record the Grove
+  arrival speech fix` (docs only: this document, `HANDOFF.md`,
+  `MISSION_STATE.md`)
+
+## 11. Audit (389)
+
+`docs/qa/389-audit.md` is the independent audit of this record and commit
+`6926e7a`: verdict PASS WITH CORRECTIONS. The corrections are docs-only in
+this record and in `HANDOFF.md`/`MISSION_STATE.md`; no code, probe or artefact
+was changed.
