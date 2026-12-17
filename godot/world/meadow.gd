@@ -383,7 +383,7 @@ func _ready() -> void:
 	opening.found.connect(_opening_found)
 	opening.completed.connect(_opening_complete)
 	opening.starling_found.connect(_opening_starling)
-	opening.rescue_hint.connect(func() -> void: _record(catalog.lines.whisk))
+	opening.rescue_hint.connect(_on_rescue_hint)
 	opening.rescue_cleared.connect(_on_rescue_cleared)
 	opening.spark_hint.connect(func() -> void:
 		_queue_or_record(catalog.zones["meadow"].opening.spark.get("hint", []))
@@ -1347,6 +1347,10 @@ func _finish_recording() -> void:
 		queued_recording = []
 		_record(next)
 	elif not line_queue.is_empty():
+		# 382: an opening line finishing must not pull a stale cold-open story
+		# line onto the channel in the short gap before the next opening beat.
+		if _opening_arc() and not progress.opening_ready() and _is_opening_voice_clip(_voice_stream_id()):
+			return
 		_record(line_queue.pop_front())
 
 
@@ -1360,6 +1364,79 @@ func _complete() -> void:
 		queued_recording = catalog.lines.arches
 
 
+## 382: the clip id on the one voice channel, read even after it stops so the
+## finish handler can tell which line just ended. Empty when there is no clip.
+func _voice_stream_id() -> String:
+	if voice == null or voice.stream == null:
+		return ""
+	return voice.stream.resource_path.get_file().get_basename()
+
+
+## 382: true while the clip is a zone lantern owner line (Meadow, Grove,
+## Falls, Peaks, Words, Cove or Hollow).
+func _is_zone_lantern_clip(clip_id: String) -> bool:
+	if clip_id.is_empty():
+		return false
+	for zone in IslandRuntime.ZONE_LANTERNS:
+		var light: Array = IslandRuntime.ZONE_LANTERNS[zone].get("light", [])
+		if light.size() > 0 and str(light[0]) == clip_id:
+			return true
+	return false
+
+
+## 382: the lines the opening arc owns: earned reward lines, the Leafwhisk
+## hint, and the zone lantern owner line.
+func _is_opening_voice_clip(clip_id: String) -> bool:
+	if clip_id.is_empty():
+		return false
+	return clip_id.begins_with("opening-") or clip_id == str(catalog.lines.whisk[0]) or _is_zone_lantern_clip(clip_id)
+
+
+## 382: opening lines that the next opening cue must let finish instead of
+## cutting: the zone lantern owner line (a), the Leafwhisk hint (c) and the
+## third-sunbeam line (b).
+func _is_protected_opening_clip(clip_id: String) -> bool:
+	if clip_id.is_empty():
+		return false
+	if _is_zone_lantern_clip(clip_id) or clip_id == str(catalog.lines.whisk[0]):
+		return true
+	return clip_id.begins_with("opening-three")
+
+
+## 382: park one opening line to play as soon as the speaking line finishes.
+## One slot only, because queued_recording already drains before line_queue; a
+## second line falls back to speaking now rather than being lost.
+func _defer_opening_line(line: Array) -> bool:
+	if not queued_recording.is_empty():
+		return false
+	queued_recording = line
+	return true
+
+
+func _on_island_narrated(line: Array) -> void:
+	# 382: inside the opening arc the zone lantern line waits its turn instead of
+	# cutting an opening line that is speaking. Honey's quip lines stay off the
+	# speech channel so they cannot start and be cut by the next reward line
+	# (her quip signal and face still work; the channel just does not take it).
+	var parsed := SpeechPolicy.parse(line)
+	if parsed != null and _opening_arc() and (parsed.clip.begins_with("honey-") or parsed.clip.is_empty()):
+		return
+	if parsed != null and _opening_arc() and _is_zone_lantern_clip(parsed.clip) and voice.playing:
+		if _defer_opening_line(line):
+			return
+	_record(line)
+
+
+func _on_rescue_hint() -> void:
+	# 382: the Leafwhisk hint waits behind an opening line instead of cutting the
+	# First Spark line after 3.5 s.
+	var line: Array = catalog.lines.whisk
+	if _opening_arc() and voice.playing and _is_opening_voice_clip(_voice_stream_id()):
+		if _defer_opening_line(line):
+			return
+	_record(line)
+
+
 func _opening_found(_id: String, line: Array) -> void:
 	var perf := Time.get_ticks_usec()
 	_update_tree()
@@ -1371,7 +1448,9 @@ func _opening_found(_id: String, line: Array) -> void:
 	# 380: a freed spark or woken sunbeam is the reward of the touch that
 	# asked for it; its line answers at once rather than arriving 20 s late
 	# behind the opening story queue (or being dropped when the gate opens).
-	_record(SpeechPolicy.forced(line))
+	var reward := SpeechPolicy.forced(line)
+	if not (_opening_arc() and voice.playing and _is_protected_opening_clip(_voice_stream_id()) and _defer_opening_line(reward)):
+		_record(reward)
 	var perf_line := Time.get_ticks_usec()
 	_refresh_status()
 	var perf_done := Time.get_ticks_usec()
@@ -1399,7 +1478,12 @@ func _opening_complete() -> void:
 		# payoff; the spark hint is stale once the gate is open, and non-opening
 		# lines such as a friend's quip are not ours to drop.
 		_drop_stale_opening_lines()
-		_record(opening.guide_line())
+		var guide: Array = opening.guide_line()
+		if _opening_arc() and voice.playing and _is_protected_opening_clip(_voice_stream_id()):
+			if not _defer_opening_line(guide):
+				line_queue.push_front(guide)
+		else:
+			_record(guide)
 	var perf_line := Time.get_ticks_usec()
 	_set_opening_visibility()
 	if is_instance_valid(island):
@@ -1933,7 +2017,7 @@ func _build_island(id: String) -> void:
 	var home := id == "meadow"
 	island = IslandRuntime.new()
 	island.setup(id, catalog, progress)
-	island.narrated.connect(_record)
+	island.narrated.connect(_on_island_narrated)
 	island.lesson_completed.connect(_complete_lesson)
 	island.quest_completed.connect(_quest_completed)
 	island.portal_reached.connect(_request_travel)
@@ -3217,7 +3301,9 @@ func _on_rescue_cleared() -> void:
 	# 380: the instruction to zap Mossy is the reward of the hold that just
 	# freed him, so it takes the channel at once instead of waiting behind a
 	# story line (where the next tool switch dropped it).
-	_record(SpeechPolicy.forced(line))
+	var reward := SpeechPolicy.forced(line)
+	if not (_opening_arc() and voice.playing and _is_protected_opening_clip(_voice_stream_id()) and _defer_opening_line(reward)):
+		_record(reward)
 	_refresh_status()
 
 
@@ -3764,7 +3850,7 @@ func _drop_stale_opening_lines() -> void:
 	for queued in line_queue:
 		if queued is Array and not queued.is_empty():
 			var id := str(queued[0])
-			if id.begins_with("opening-") and id != "opening-spark-found":
+			if (id.begins_with("opening-") and id != "opening-spark-found") or id.begins_with("story-open-"):
 				continue
 		keep.append(queued)
 	line_queue = keep
