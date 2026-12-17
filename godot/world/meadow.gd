@@ -1318,16 +1318,18 @@ func _record(line: Array) -> void:
 	var parsed := SpeechPolicy.parse(line)
 	if parsed == null:
 		return
-	# 392: in the opening arc no non-story line cuts a story line that is
-	# playing. Hints, quips, chatter, secrets, hour, lesson, quest, market,
+	# WAIT is an explicit conversation line: it waits in line_queue (it never
+	# cuts) and speaks after the story line ends (qa_voice_channel, 392).
+	if parsed.policy == SpeechPolicy.Mode.WAIT and voice.playing:
+		line_queue.append([parsed.clip, parsed.caption])
+		return
+	# 392: in the opening arc no cut-style non-story line cuts a story line that
+	# is playing. Hints, quips, chatter, secrets, hour, lesson, quest, market,
 	# workshop, garden, sun-clock lines and any new name are dropped rather than
 	# queued into a backlog behind the story. Story lines are recognised by what
 	# marks them as story, not by a list of cue names (see _is_story_clip).
 	if _opening_speech_protected() and voice.playing and not _is_story_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
 		_note_speech_drop(parsed.clip, "non_story_cuts_story")
-		return
-	if parsed.policy == SpeechPolicy.Mode.WAIT and voice.playing:
-		line_queue.append([parsed.clip, parsed.caption])
 		return
 	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
 	# Speaking now interrupts anything on the channel. The Falls argument uses
@@ -3975,10 +3977,11 @@ func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
 		return
 	if voice.playing:
-		# 392: in the opening arc no non-story line cuts or queues behind a
-		# playing story line: it is dropped. A story line waits in the one
-		# pending slot behind a story line (or a protected opening clip), and
-		# beats any other line that is playing.
+		# 392: in the opening arc no cut-style non-story line cuts or queues
+		# behind a playing story line: it is dropped. A WAIT conversation line
+		# still waits in line_queue (it never cuts). A story line waits in the
+		# one pending slot behind a story line (or a protected opening clip),
+		# and beats any other line that is playing.
 		if _opening_speech_protected():
 			var clip := str(line[0])
 			var playing := _voice_stream_id()
@@ -3988,7 +3991,7 @@ func _queue_or_record(line: Array) -> void:
 				else:
 					_record(line)
 				return
-			if _is_story_clip(playing):
+			if _is_story_clip(playing) and SpeechPolicy.of(line) != SpeechPolicy.Mode.WAIT:
 				_note_speech_drop(clip, "non_story_cuts_story")
 				return
 		line_queue.append(line)
