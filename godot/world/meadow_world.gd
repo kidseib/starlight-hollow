@@ -76,6 +76,7 @@ func _ready() -> void:
 	_build_lights()
 	_batch_static_art()
 	_build_meadow_read_370()
+	_build_market_read_372()
 
 
 ## 263: the first look froze for 0.8-1.2 s on the frame that first drew the far
@@ -2584,3 +2585,100 @@ func _build_meadow_read_370() -> void:
 		push_error("Meadow read: missing meadow-sun-daisy.glb")
 	print("MEADOW_READ_370 gate=%s at=(%.3f,%.3f,%.3f) scale=1.000 daisies=%d" % [
 		str(gate_ok), gate_at.x, gate_at.y, gate_at.z, spots.size()])
+
+
+## 372: the market square already had stalls, cloth, goods and a worked-earth
+## aisle, but no one silhouette a child could aim at from the arrival. This
+## adds the Market Lantern Spire on the lane entry's south-west shoulder at
+## (5.05, height_at, 0.25), scale 1.0, yaw 0, plus one Market-only decoration
+## family of teal spice jars at 16 fixed grass spots from seed 0x3721. Both
+## are single-surface vertex-colour models built by
+## tools/blender/build_market_lantern.py: one draw for the spire, one MultiMesh
+## draw for the jars. No collider, shadow, light, script or ZapTarget is added,
+## nothing existing moves, and the jars sit off every lane and outside every
+## pad bed. Placement and scale are fixed: origin (5.05, 0.25), scale 1.0.
+func _build_market_read_372() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+	var spire_at := Vector3(5.05, 0.0, 0.25)
+	spire_at.y = height_at(spire_at.x, spire_at.z)
+	var spire_ok := false
+	var spire_scene := load("res://assets/models/market-lantern-spire.glb") as PackedScene
+	if spire_scene != null:
+		var spire := spire_scene.instantiate() as Node3D
+		spire.name = "MarketLanternSpire"
+		spire.position = spire_at
+		spire.scale = Vector3.ONE
+		spire.rotation.y = 0.0
+		var spire_meshes: Array = []
+		if spire is MeshInstance3D:
+			spire_meshes.append(spire)
+		for item in spire.find_children("*", "MeshInstance3D", true, false):
+			spire_meshes.append(item)
+		for item in spire_meshes:
+			var sm := item as MeshInstance3D
+			if sm == null:
+				continue
+			sm.material_override = mat
+			sm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(spire)
+		spire_ok = true
+	else:
+		push_error("Market read: missing market-lantern-spire.glb")
+	var jar_mesh: Mesh = null
+	var jar_scene := load("res://assets/models/market-spice-jar.glb") as PackedScene
+	if jar_scene != null:
+		var probe := jar_scene.instantiate()
+		if probe is MeshInstance3D and (probe as MeshInstance3D).mesh != null:
+			jar_mesh = (probe as MeshInstance3D).mesh
+		else:
+			for item in probe.find_children("*", "MeshInstance3D", true, false):
+				var jm := item as MeshInstance3D
+				if jm != null and jm.mesh != null:
+					jar_mesh = jm.mesh
+					break
+		probe.free()
+	var spots: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x3721
+	# (x, z, scale). Every spot is on open grass around the market square, off
+	# the worked-earth lane and every PATHS route, outside every 1.6 m pad bed,
+	# and clear of stalls, props, pickups, finds, puffs, pots, colliders, the
+	# Sun Gate, the Star Tree and the new spire. Scale 0.58-0.66 makes a jar
+	# about 0.65-0.74 m tall, a small accent family beside the lane.
+	for spot: Array in [
+		[5.5, -2.0, 0.66], [8.5, -2.0, 0.62], [3.5, -1.5, 0.64], [10.0, -3.5, 0.66],
+		[3.0, 2.0, 0.60], [13.0, 1.5, 0.66], [12.5, 3.5, 0.60], [14.2, 5.5, 0.64],
+		[14.5, 7.6, 0.62], [15.2, 10.0, 0.66], [14.6, 12.2, 0.60], [11.5, 16.2, 0.64],
+		[9.5, 13.8, 0.66], [8.0, 14.5, 0.62], [16.5, 5.8, 0.62], [10.5, 15.6, 0.64],
+	]:
+		var dx: float = float(spot[0])
+		var dz: float = float(spot[1])
+		var sc: float = float(spot[2])
+		var yaw := rng.randf() * TAU
+		var y_scale := rng.randf_range(0.92, 1.08)
+		var basis := Basis(Vector3.UP, yaw).scaled(Vector3(sc, sc * y_scale, sc))
+		spots.append(Transform3D(basis, Vector3(dx, height_at(dx, dz) - 0.02, dz)))
+	if jar_mesh != null and not spots.is_empty():
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = jar_mesh
+		batch.instance_count = spots.size()
+		for i in spots.size():
+			batch.set_instance_transform(i, spots[i])
+		var node := MultiMeshInstance3D.new()
+		node.name = "MarketSpiceJars"
+		node.multimesh = batch
+		node.material_override = mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+	else:
+		push_error("Market read: missing market-spice-jar.glb")
+	print("MARKET_READ_372 spire=%s at=(%.3f,%.3f,%.3f) scale=1.000 jars=%d" % [
+		str(spire_ok), spire_at.x, spire_at.y, spire_at.z, spots.size()])

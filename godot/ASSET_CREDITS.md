@@ -709,3 +709,71 @@ adds a collider, light, script or story line.
   pickups (40), pads (3), pots (3), puffs (2), finds (`MeadowFoundStone`,
   `MarketFoundDrop`), paths, colliders and scripts are existing credited work
   and are not replaced or moved.
+
+## Project-generated Market look pass (piece 372)
+
+- `godot/assets/models/market-lantern-spire.glb` — original project work,
+  Blender 4.5.3, 1 surface, 1 vertex-colour layer, 2,068 triangles, 177,844
+  bytes, SHA-256
+  `947afdde81f96d9a27185cd1035743d36d20eaeecf2b719b08eaa8d0bd1f3c59`.
+  Measured local bounds x -1.331..1.331, y -0.140..9.255, z -1.342..1.342
+  (2.663 m wide × 9.395 m tall × 2.685 m deep at scale 1.0). At runtime origin
+  `(5.05, -0.5010, 0.25)`, scale 1.0, yaw 0: world AABB x 3.719..6.381, y
+  -0.641..8.754, z -1.092..1.592; top 9.255 m above the origin; base bottom
+  0.140 m below the origin. A storybook Market Lantern Spire on the south-west
+  shoulder of the worked-earth aisle entry: an octagonal pale stone base
+  (radius 0.55 m) with a slate band and teal/gold diamonds, a slim tapered
+  pale stone shaft with slate rings, gold collars and teal/gold diamond
+  medallions, a four-post teal lantern house on a slate frame holding one warm
+  gold faceted lantern, a three-band teal/cream/teal square pyramidal awning
+  roof (eave half-width 1.30 m) with gold corner beads and hanging cream
+  drops, four teal banners with gold hems and cream dots under the eaves, and
+  a gold, cream and teal eight-ray star medallion above the roof. Front and
+  back carry the same star, banners and diamonds. No arch or opening is built.
+  Origin at ground centre.
+- `godot/assets/models/market-spice-jar.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 520 triangles, 41,904 bytes,
+  SHA-256
+  `2fc251adfd8a8971103948c41769e8f11d0f2fe58e0941543ef9108d2459bdaf`.
+  Measured mesh y -0.020..1.119 (1.119 m tall at scale 1.0), footprint radius
+  0.394 m, pale stone collar radius 0.36 m. One Market-only decoration
+  family: a faceted teal spice jar with a cream belly band, slate neck, gold
+  lid and knob, gold star medallions front and back, a cream tag with a teal
+  diamond, standing in a pale stone collar beside two small gold coins and a
+  slate pebble. Origin at ground centre.
+- Built from `tools/blender/build_market_lantern.py` (Blender 4.5.3,
+  primitives only), 17,365 bytes, SHA-256
+  `6c6b46b61e1cbe2fc7861e85df2ec316463f764444e1ef33eda4de2a55beb7c2`.
+  Rebuild note: two consecutive rebuilds of the committed builder on this
+  host (17 Dec 2026) produced the jar GLB byte for byte (`2fc251ad...bdaf`,
+  41,904 B, 520 tris) but the spire GLB differed in bytes/index order
+  (`0dff17ba...0361` vs `947afdde...3c59`; both 177,844 B, 2,068 tris, same
+  bounds). No byte-identical claim is made for the spire, and no cross-host
+  byte-identity is claimed. The committed spire is `947afdde...3c59`.
+- Runtime dressing in `godot/world/meadow_world.gd` (`_build_market_read_372`,
+  called at the end of `MeadowWorld._ready()` after `_build_meadow_read_370()`):
+  the spire sits at `(5.05, height_at(5.05, 0.25), 0.25)` =
+  `(5.05, -0.5010, 0.25)`, scale 1.0, yaw 0, one shared vertex-colour
+  material (`roughness 0.88`, `metallic_specular 0.10`, rim 0.10/0.40),
+  `cast_shadow` off. The Market-only family is `MarketSpiceJars`: one
+  MultiMesh of 16 spice jars (520 triangles each, 8,320 authored triangles
+  across the instances) from its own RNG seed `0x3721` (yaw then Y scale
+  0.92–1.08), 16 fixed spots at scale 0.60–0.66 (about 0.67–0.74 m tall),
+  ground `height_at(x, z) - 0.02`, off the real `MeadowWorld.PATHS` lanes and
+  the worked-earth lane, outside every 1.6 m pad bed, and clear of pickups,
+  finds, pots, puffs, colliders, stalls, canopy, MoonMarket, Sun Gate and the
+  spire. No collider, Area3D, light, script, shadow or ZapTarget is added.
+  Shared Market dress was left untouched: no duplicated shared decoration
+  signature was removed, and the four swaying MultiMeshes
+  (`MarketHangingLanterns`, `MarketHangingFruit`, `MarketHangingStrips`,
+  `MarketPennants`) were not edited (frozen windowed dump matches old).
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added
+  by this pass. The Market's existing stalls, worked-earth lane, focal canopy,
+  bell, bunting, hanging lanterns/fruit/strips/pennants, MoonMarket shop,
+  Curio, dark lantern (`ReturnLantern`), Sun Gate, Star Tree, pickups (40),
+  pads (3), pots (3), puffs (2), finds (`MeadowFoundStone`, `MarketFoundDrop`),
+  paths, colliders and scripts are existing credited work and are not
+  replaced or moved.
