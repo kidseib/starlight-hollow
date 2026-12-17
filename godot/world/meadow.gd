@@ -1320,6 +1320,12 @@ func _record(line: Array) -> void:
 	var parsed := SpeechPolicy.parse(line)
 	if parsed == null:
 		return
+	# 388: in the opening arc a cue (hint, quip, secret line, oddity chatter)
+	# never cuts a story line that is playing; the cue is dropped rather than
+	# queued into a backlog behind the story.
+	if _opening_arc() and voice.playing and _is_cue_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
+		_note_speech_drop(parsed.clip, "cue_cuts_story")
+		return
 	if parsed.policy == SpeechPolicy.Mode.WAIT and voice.playing:
 		line_queue.append([parsed.clip, parsed.caption])
 		return
@@ -1413,6 +1419,64 @@ func _defer_opening_line(line: Array) -> bool:
 	return true
 
 
+## 388: hints, quips, secret lines and oddity chatter. A cue never cuts a story
+## line that is playing and never queues into a backlog behind one.
+## opening-lantern-grove is the Grove storybook look-ahead hint: at Grove
+## arrival the guardian's story line (story-grove-arrive) is the Grove's story,
+## so the hint is dropped rather than played late behind the leaving line. The
+## Words guide (opening-lantern-words) has no such story line and stays a story.
+func _is_cue_clip(clip_id: String) -> bool:
+	if clip_id.is_empty():
+		return false
+	return clip_id == "hour-hint" \
+		or clip_id == "opening-lantern-wick-near" \
+		or clip_id == "opening-lantern-grove" \
+		or clip_id.begins_with("event-") \
+		or clip_id.begins_with("secret-") \
+		or clip_id.begins_with("honey-")
+
+
+## 388: the lines the opening arc must be heard whole: story-* and opening-*
+## story lines, and the zone lantern owner lines (light and leave). The hint
+## lines (opening-lantern-wick-near, opening-spark-hint, opening-lantern-grove)
+## are not story lines.
+func _is_story_clip(clip_id: String) -> bool:
+	if clip_id.is_empty() or _is_cue_clip(clip_id) or clip_id == "opening-spark-hint":
+		return false
+	if _is_zone_lantern_clip(clip_id):
+		return true
+	for zone in IslandRuntime.ZONE_LANTERNS:
+		var leave: Array = IslandRuntime.ZONE_LANTERNS[zone].get("leave", [])
+		if leave.size() > 0 and str(leave[0]) == clip_id:
+			return true
+	return clip_id.begins_with("story-") or clip_id.begins_with("opening-")
+
+
+## 388: the zone's own story intro line (story-grove-arrive and its kin), the
+## narrated line that is the chapter's story and outranks hints and quips.
+func _is_zone_intro_clip(clip_id: String) -> bool:
+	if clip_id.is_empty() or not is_instance_valid(island):
+		return false
+	var story: Dictionary = island.definition.get("story", {}) if island.definition is Dictionary else {}
+	var intro: Array = story.get("intro", [])
+	return intro.size() > 0 and str(intro[0]) == clip_id
+
+
+## 388: one pending line only. A newer story beat replaces an older pending line
+## whose moment has passed; the older line is dropped, not played late.
+func _park_story_line(line: Array, why: String) -> void:
+	if not queued_recording.is_empty() and queued_recording is Array and queued_recording.size() > 0:
+		_note_speech_drop(str(queued_recording[0]), why)
+	queued_recording = line
+	print("SPEECH388 park clip=%s playing=%s" % [str(line[0]), _voice_stream_id()])
+
+
+## 388: one line in the log for every dropped cue or superseded pending line,
+## so a probe and a later reader can see why it was not heard.
+func _note_speech_drop(clip_id: String, why: String) -> void:
+	print("SPEECH388 drop clip=%s playing=%s why=%s" % [clip_id, _voice_stream_id(), why])
+
+
 func _on_island_narrated(line: Array) -> void:
 	# 382: inside the opening arc the zone lantern line waits its turn instead of
 	# cutting an opening line that is speaking. Honey's quip lines stay off the
@@ -1424,6 +1488,14 @@ func _on_island_narrated(line: Array) -> void:
 	if parsed != null and _opening_arc() and _is_zone_lantern_clip(parsed.clip) and voice.playing:
 		if _defer_opening_line(line):
 			return
+	# 388: the zone's own story intro line waits in the one pending slot behind a
+	# story line that is playing instead of cutting it. A newer story beat
+	# replaces an older pending line whose moment has passed. Other narrated
+	# lines (a choice payoff, a quest line, a secret) keep their policy and can
+	# still cut a playing story line.
+	if parsed != null and _opening_arc() and voice.playing and _is_zone_intro_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
+		_park_story_line(line, "story_waits")
+		return
 	_record(line)
 
 
@@ -1980,8 +2052,13 @@ const ZONE_CACHE_SAFE := ["meadow", "words", "falls", "peaks", "grove", "cove"]
 var island_cache: Array[Dictionary] = []
 
 
-func _load_island(id: String, previous := "") -> void:
+func _load_island(id: String, previous := "", leave: Array = []) -> void:
 	_cancel_narration("travel to " + id)
+	# 388: the left zone's leaving line speaks first; the new zone's arrival
+	# line waits behind it by the opening-arc speech rules instead of cutting it
+	# in the same frame.
+	if not leave.is_empty():
+		_record(leave)
 	# Piece 221: a zone built in the last two visits stays alive, out of the tree,
 	# and comes back without a rebuild. Its save state is fingerprinted when it
 	# leaves, and any change of that state frees it instead, so a hit means a
@@ -2768,18 +2845,20 @@ func _travel(id: String) -> void:
 	var previous := island.id
 	if is_instance_valid(explorer):
 		explorer.cancel_beat_look()
-	_load_island(id, previous)
+	# The zone the child just left gets one line from its owner, once, and that
+	# line is the arrival's only narration: it is why the place is worth leaving.
+	# 388: read it before the load and record it inside _load_island right after
+	# the old narration is cancelled, so the new zone's arrival line can wait
+	# behind it instead of cutting it in the same frame.
+	var leave := _leaving_line(previous)
+	_load_island(id, previous, leave)
 	progress.zone = id
 	progress.write()
 	travel_queued = false
 	opening_step = -1
 	hud.practice_step = -1
 	_refresh_status()
-	# The zone the child just left gets one line from its owner, once, and that
-	# line is the arrival's only narration: it is why the place is worth leaving.
-	var leave := _leaving_line(previous)
 	if not leave.is_empty():
-		_record(leave)
 		return
 	if not _opening_arc() and not _story_intro():
 		_guide()
@@ -3853,6 +3932,22 @@ func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
 		return
 	if voice.playing:
+		# 388: in the opening arc a cue that meets a story line is dropped, not
+		# queued into a backlog; a story line waits in the one pending slot
+		# behind a story line, and beats any other line that is playing.
+		if _opening_arc():
+			var clip := str(line[0])
+			var playing := _voice_stream_id()
+			if _is_cue_clip(clip):
+				if _is_story_clip(playing):
+					_note_speech_drop(clip, "cue_cuts_story")
+					return
+			elif _is_story_clip(clip):
+				if _is_story_clip(playing) or _is_protected_opening_clip(playing):
+					_park_story_line(line, "story_waits")
+				else:
+					_record(line)
+				return
 		line_queue.append(line)
 	else:
 		_record(line)
