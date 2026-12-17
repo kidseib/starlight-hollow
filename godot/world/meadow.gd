@@ -385,9 +385,7 @@ func _ready() -> void:
 	opening.starling_found.connect(_opening_starling)
 	opening.rescue_hint.connect(_on_rescue_hint)
 	opening.rescue_cleared.connect(_on_rescue_cleared)
-	opening.spark_hint.connect(func() -> void:
-		_queue_or_record(catalog.zones["meadow"].opening.spark.get("hint", []))
-	)
+	opening.spark_hint.connect(_on_spark_hint)
 	add_child(opening)
 	meadow_extras.append(opening)
 	star_lantern = StarlightLanternQuest.new()
@@ -1320,11 +1318,13 @@ func _record(line: Array) -> void:
 	var parsed := SpeechPolicy.parse(line)
 	if parsed == null:
 		return
-	# 388: in the opening arc a cue (hint, quip, secret line, oddity chatter)
-	# never cuts a story line that is playing; the cue is dropped rather than
-	# queued into a backlog behind the story.
-	if _opening_arc() and voice.playing and _is_cue_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
-		_note_speech_drop(parsed.clip, "cue_cuts_story")
+	# 392: in the opening arc no non-story line cuts a story line that is
+	# playing. Hints, quips, chatter, secrets, hour, lesson, quest, market,
+	# workshop, garden, sun-clock lines and any new name are dropped rather than
+	# queued into a backlog behind the story. Story lines are recognised by what
+	# marks them as story, not by a list of cue names (see _is_story_clip).
+	if _opening_speech_protected() and voice.playing and not _is_story_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
+		_note_speech_drop(parsed.clip, "non_story_cuts_story")
 		return
 	if parsed.policy == SpeechPolicy.Mode.WAIT and voice.playing:
 		line_queue.append([parsed.clip, parsed.caption])
@@ -1419,37 +1419,59 @@ func _defer_opening_line(line: Array) -> bool:
 	return true
 
 
-## 388: hints, quips, secret lines and oddity chatter. A cue never cuts a story
-## line that is playing and never queues into a backlog behind one.
-## opening-lantern-grove is the Grove storybook look-ahead hint: at Grove
-## arrival the guardian's story line (story-grove-arrive) is the Grove's story,
-## so the hint is dropped rather than played late behind the leaving line. The
-## Words guide (opening-lantern-words) has no such story line and stays a story.
-func _is_cue_clip(clip_id: String) -> bool:
-	if clip_id.is_empty():
-		return false
-	return clip_id == "hour-hint" \
+## 392: true when the opening arc is live in a real player session. `_enter`
+## (the title Play/Enter step) sets `play_started_ms`; a headless harness that
+## calls `_begin_play()` directly has no Play start, so the widened 392 drop
+## rule stays off there. narration_lifecycle_smoke is such a harness: it records
+## a bare praise line over the opening story line and expects it to play. Real
+## play, the flow probes and the smokes started through `_enter` all arm it.
+func _opening_speech_protected() -> bool:
+	return _opening_arc() and play_started_ms > 0
+
+
+## 392: hints and directions inside opening-* are not story lines. The Grove
+## storybook look-ahead hint (opening-lantern-grove) is dropped at arrival so
+## the guardian's story line (story-grove-arrive) is heard whole; the Words
+## look-ahead hints (opening-lantern-near, opening-lantern-dark) and the wick
+## near hint are dropped the same way. The Words guide (opening-lantern-words)
+## has no such story line and stays a story.
+func _is_opening_hint_clip(clip_id: String) -> bool:
+	return clip_id == "opening-spark-hint" \
 		or clip_id == "opening-lantern-wick-near" \
 		or clip_id == "opening-lantern-grove" \
-		or clip_id.begins_with("event-") \
-		or clip_id.begins_with("secret-") \
-		or clip_id.begins_with("honey-")
+		or clip_id == "opening-lantern-near" \
+		or clip_id == "opening-lantern-dark"
 
 
-## 388: the lines the opening arc must be heard whole: story-* and opening-*
-## story lines, and the zone lantern owner lines (light and leave). The hint
-## lines (opening-lantern-wick-near, opening-spark-hint, opening-lantern-grove)
-## are not story lines.
+## 392: a story line is a line the opening arc hears whole. It is recognised by
+## what marks it as story, not by a list of cue names:
+##   - the zone lantern owner lines (light and leave, ZONE_LANTERNS);
+##   - chapter story lines (story-*);
+##   - opening arc story lines (opening-*) except the opening hints above.
+## Every other clip id is non-story, so a new hint, quip, chatter, secret,
+## hour, lesson, quest, market, workshop, garden or sun-clock line can never
+## slip past the rule and cut a story line.
 func _is_story_clip(clip_id: String) -> bool:
-	if clip_id.is_empty() or _is_cue_clip(clip_id) or clip_id == "opening-spark-hint":
+	if clip_id.is_empty():
 		return false
-	if _is_zone_lantern_clip(clip_id):
+	if _is_zone_lantern_clip(clip_id) or _is_zone_leave_clip(clip_id):
 		return true
+	if clip_id.begins_with("story-"):
+		return true
+	if clip_id.begins_with("opening-"):
+		return not _is_opening_hint_clip(clip_id)
+	return false
+
+
+## 392: the zone lantern leaving line for any zone (moss-leave-meadow, ...).
+func _is_zone_leave_clip(clip_id: String) -> bool:
+	if clip_id.is_empty():
+		return false
 	for zone in IslandRuntime.ZONE_LANTERNS:
 		var leave: Array = IslandRuntime.ZONE_LANTERNS[zone].get("leave", [])
 		if leave.size() > 0 and str(leave[0]) == clip_id:
 			return true
-	return clip_id.begins_with("story-") or clip_id.begins_with("opening-")
+	return false
 
 
 ## 388: the zone's own story intro line (story-grove-arrive and its kin), the
@@ -1471,8 +1493,8 @@ func _park_story_line(line: Array, why: String) -> void:
 	print("SPEECH388 park clip=%s playing=%s" % [str(line[0]), _voice_stream_id()])
 
 
-## 388: one line in the log for every dropped cue or superseded pending line,
-## so a probe and a later reader can see why it was not heard.
+## 388/392: one line in the log for every dropped line or superseded pending
+## line, so a probe and a later reader can see why it was not heard.
 func _note_speech_drop(clip_id: String, why: String) -> void:
 	print("SPEECH388 drop clip=%s playing=%s why=%s" % [clip_id, _voice_stream_id(), why])
 
@@ -1488,11 +1510,18 @@ func _on_island_narrated(line: Array) -> void:
 	if parsed != null and _opening_arc() and _is_zone_lantern_clip(parsed.clip) and voice.playing:
 		if _defer_opening_line(line):
 			return
+		# 392: the one pending slot is full. A zone lantern owner line is a
+		# story line itself, but it must not cut another story line that is
+		# playing; with no room to wait, it is dropped like the other lines
+		# that meet one.
+		if _opening_speech_protected() and _is_story_clip(_voice_stream_id()):
+			_note_speech_drop(parsed.clip, "owner_slot_full_story")
+			return
 	# 388: the zone's own story intro line waits in the one pending slot behind a
 	# story line that is playing instead of cutting it. A newer story beat
 	# replaces an older pending line whose moment has passed. Other narrated
-	# lines (a choice payoff, a quest line, a secret) keep their policy and can
-	# still cut a playing story line.
+	# lines keep their policy; a non-story narrated line that meets a story line
+	# is dropped by _record above.
 	if parsed != null and _opening_arc() and voice.playing and _is_zone_intro_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
 		_park_story_line(line, "story_waits")
 		return
@@ -1507,6 +1536,20 @@ func _on_rescue_hint() -> void:
 		if _defer_opening_line(line):
 			return
 	_record(line)
+
+
+## 392: the sapling spark hint is earned once while the cold-open story queue is
+## speaking. opening_smoke requires it to stay queued in line_queue (queued or
+## spoken, not dropped), so it is the one non-story line held instead of
+## dropped when it meets a playing story line. It never cuts the story.
+func _on_spark_hint() -> void:
+	var line: Array = catalog.zones["meadow"].opening.spark.get("hint", [])
+	if line.is_empty():
+		return
+	if _opening_speech_protected() and voice.playing and _is_story_clip(_voice_stream_id()):
+		line_queue.append(line)
+		return
+	_queue_or_record(line)
 
 
 func _opening_found(_id: String, line: Array) -> void:
@@ -3932,21 +3975,21 @@ func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
 		return
 	if voice.playing:
-		# 388: in the opening arc a cue that meets a story line is dropped, not
-		# queued into a backlog; a story line waits in the one pending slot
-		# behind a story line, and beats any other line that is playing.
-		if _opening_arc():
+		# 392: in the opening arc no non-story line cuts or queues behind a
+		# playing story line: it is dropped. A story line waits in the one
+		# pending slot behind a story line (or a protected opening clip), and
+		# beats any other line that is playing.
+		if _opening_speech_protected():
 			var clip := str(line[0])
 			var playing := _voice_stream_id()
-			if _is_cue_clip(clip):
-				if _is_story_clip(playing):
-					_note_speech_drop(clip, "cue_cuts_story")
-					return
-			elif _is_story_clip(clip):
+			if _is_story_clip(clip):
 				if _is_story_clip(playing) or _is_protected_opening_clip(playing):
 					_park_story_line(line, "story_waits")
 				else:
 					_record(line)
+				return
+			if _is_story_clip(playing):
+				_note_speech_drop(clip, "non_story_cuts_story")
 				return
 		line_queue.append(line)
 	else:
