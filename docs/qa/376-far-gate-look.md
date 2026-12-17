@@ -152,11 +152,10 @@ clean extract of `5d567b2` at `/tmp/376/old` (own `--headless --import`), after
 | through | new | 0.433 | 0.096 | 76 | 0.340 | 95 / 581,244 |
 | side-pond (eye -20.8, 1.48, 10.6) | old | 0.508 | 0.125 | 152 | 0.339 | 747 / 1,005,901 |
 | side-pond | new | 0.508 | 0.125 | 152 | 0.339 | 748 / 1,006,421 |
-| side-far (eye -21.5, 2.29, 5.5) | old | 513 | 0.092 | 87 | 0.467 | 200 / 613,927 |
+| side-far (eye -21.5, 2.29, 5.5) | old | 0.513 | 0.092 | 87 | 0.467 | 200 / 613,927 |
 | side-far | new | 0.517 | 0.098 | 94 | 0.467 | 203 / 614,991 |
 
-(Full precision from logs: side-far old mean 0.513.) Every stand adds the one
-waystar MultiMesh draw: +1 draw / +520 prims except side-far, which read +3
+Every stand adds the one waystar MultiMesh draw: +1 draw / +520 prims except side-far, which read +3
 draws / +1,064 prims in this still; the extra +2 draws / +544 prims match a
 background object entering the frustum (the same kind of still-to-still
 variance recorded for the 374 mid stand), not the waystar mesh, which is one
@@ -358,15 +357,30 @@ the 75 aim cannot be claimed overall.
 
 ## 8. Clean-tree suite
 
-Ran the brief's exact command on the committed clean tree; see the final
-checkpoint commit / `HANDOFF.md` for the recorded commit and summary:
+Ran the brief's exact command on the committed clean tree, commit
+`3d3a641f2660d9645c36c88f00903388f2b1e5a4`:
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/376-suite-clean
 ```
 
-Result recorded after the run in `HANDOFF.md` and `MISSION_STATE.md`:
-**76 entries, 3,461 PASS, 0 FAIL, exit 0, `tree=clean`, `SUITE PASSED`**.
-No suite entry was added by this piece; the totals stay at the 76-entry,
-3,461 PASS, 0 FAIL baseline. Version remains `godot-alpha.11.67`; no export or
-seal was made.
+Suite summary (`godot/build/qa/376-suite-clean/suite-summary.txt`, copy at
+`godot/build/qa/376-far/suite-summary.txt`):
+
+```
+suite run 2026-12-17 08:33:57 UTC
+commit=3d3a641f2660d9645c36c88f00903388f2b1e5a4
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+76 logs, **3,461 PASS lines, 0 FAIL lines, exit 0, `tree=clean`, SUITE
+PASSED** recounted from the logs. No suite entry was added by this piece; the
+totals stay at the 76-entry, 3,461 PASS, 0 FAIL baseline. `git status --short`
+was empty before and after the run. Version remains `godot-alpha.11.67`; no
+export or seal was made. A docs-only checkpoint commit records this suite
+result on top of `3d3a641`.
