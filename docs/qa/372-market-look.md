@@ -318,7 +318,28 @@ phase `i*0.55`) before dumping, so old and new compare without editing them.
 
 ## Suite
 
-@@SUITE@@
+Full suite run through `godot/tools/qa/windows/qa.ps1 -Out build/qa/372-suite-clean`
+on the committed clean tree `5e7adf993e25add1ae68854d6106ab1ba6459a34` at
+04:48 UTC (log `godot/build/qa/372-suite-clean/suite-summary.txt`):
+
+```
+suite run 2026-12-17 04:48:03 UTC
+commit=5e7adf993e25add1ae68854d6106ab1ba6459a34
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+The earlier suite run at 04:26 UTC also passed (76 entries, 3,461 PASS, 0 FAIL,
+exit 0) but recorded `tree=dirty` because `MISSION_STATE.md` was being edited
+while it ran. That draft was reverted, and the clean re-run above is the
+recorded suite. The suite run does not include the new 372 probes (they are
+not in `run_suite.sh`); the 372 check, views, dump and cycle probes were run
+separately as recorded above. `art_style_smoke.gd` and `run_suite.sh` were not
+edited.
 
 ## Honest limits
 
