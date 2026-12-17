@@ -2,7 +2,9 @@
 
 Date: 17 December 2026. Branch `godot-development`, start HEAD = origin
 `418988d`, version `godot-alpha.11.67` (no version bump, no export, no seal).
-Scope: the Pond bridge inside the Meadow hub (`MeadowWorld`).
+Art, probes, credits and this record are commit `6485b7a`; the suite section
+and checkpoint are the follow-up docs commit. Scope: the Pond bridge inside
+the Meadow hub (`MeadowWorld`).
 
 ## What was made
 
@@ -344,9 +346,27 @@ with the same probe). The 12 existing MultiMeshes are identical old vs new.
 
 ## Suite
 
-To be recorded from the full clean-tree suite run on the committed tree
-(`godot/build/qa/374-suite-clean/suite-summary.txt`); see the 374 checkpoint
-in `MISSION_STATE.md`.
+Full suite run through `godot/tools/qa/windows/qa.ps1 -Out build/qa/374-suite-clean`
+on the committed clean tree `6485b7ada790c4b06a15db010d96d6dbbb518181` at
+06:34 UTC (log `godot/build/qa/374-suite-clean/suite-summary.txt`):
+
+```
+suite run 2026-12-17 06:34:38 UTC
+commit=6485b7ada790c4b06a15db010d96d6dbbb518181
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+The 76 logs recount 3,461 `^PASS` lines and 0 `^FAIL` lines; exit 0; the
+worktree was clean when the suite started and was not edited while it ran.
+The suite does not include the new 374 probes (they are not in `run_suite.sh`);
+the 374 check (43/0), views (20/0 both trees), dump, cycle paired runs and
+`qa_361_vsync_diag.gd` were run separately as recorded above.
+`art_style_smoke.gd`, `render_style.gd` and `run_suite.sh` were not edited.
 
 ## Honest limits
 
