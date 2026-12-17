@@ -75,6 +75,7 @@ func _ready() -> void:
 	_build_wildlife()
 	_build_lights()
 	_batch_static_art()
+	_build_meadow_read_370()
 
 
 ## 263: the first look froze for 0.8-1.2 s on the frame that first drew the far
@@ -2490,3 +2491,96 @@ func _add_rock_collision(node: Node3D, radius: float) -> void:
 	node.add_child(body)
 
 
+
+
+## 370: the Meadow hub is the first place a child stands after the opening, and
+## it read as a busy village around a big tree with no one landmark framing the
+## skyline. This adds the Sun Gate, a pale stone and gold arch on the main
+## walk's shoulders that frames the existing Star Tree from the arrival, plus
+## one hub-only decoration family of golden sun daisies in pale stone collars.
+## Both are single-surface vertex-colour models built by
+## tools/blender/build_meadow_sun_gate.py: one draw for the gate, one MultiMesh
+## draw for the daisies. No collider, shadow, light, script or ZapTarget is
+## added, nothing existing moves, and the daisies sit off the lanes and outside
+## every pad bed. Placement and scale are fixed: origin (0.55, 14.2), scale 1.0.
+func _build_meadow_read_370() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color.WHITE
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.88
+	mat.metallic_specular = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.10
+	mat.rim_tint = 0.40
+	var gate_at := Vector3(0.55, 0.0, 14.2)
+	gate_at.y = height_at(gate_at.x, gate_at.z)
+	var gate_ok := false
+	var gate_scene := load("res://assets/models/meadow-sun-gate.glb") as PackedScene
+	if gate_scene != null:
+		var gate := gate_scene.instantiate() as Node3D
+		gate.name = "MeadowSunGate"
+		gate.position = gate_at
+		gate.scale = Vector3.ONE
+		gate.rotation.y = 0.0
+		var gate_meshes: Array = []
+		if gate is MeshInstance3D:
+			gate_meshes.append(gate)
+		for item in gate.find_children("*", "MeshInstance3D", true, false):
+			gate_meshes.append(item)
+		for item in gate_meshes:
+			var gm := item as MeshInstance3D
+			if gm == null:
+				continue
+			gm.material_override = mat
+			gm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(gate)
+		gate_ok = true
+	else:
+		push_error("Meadow read: missing meadow-sun-gate.glb")
+	var daisy_mesh: Mesh = null
+	var daisy_scene := load("res://assets/models/meadow-sun-daisy.glb") as PackedScene
+	if daisy_scene != null:
+		var probe := daisy_scene.instantiate()
+		if probe is MeshInstance3D and (probe as MeshInstance3D).mesh != null:
+			daisy_mesh = (probe as MeshInstance3D).mesh
+		else:
+			for item in probe.find_children("*", "MeshInstance3D", true, false):
+				var dm := item as MeshInstance3D
+				if dm != null and dm.mesh != null:
+					daisy_mesh = dm.mesh
+					break
+		probe.free()
+	var spots: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x3701
+	# (x, z, scale). Every spot is on open grass off the main lanes and outside
+	# every pad bed (1.6 m), pickups, finds, pots, puffs, colliders, the pond,
+	# the market, the garden, the stone circle and the Sun Gate's own footprint.
+	for spot: Array in [
+		[-14.5, 28.5, 1.00], [7.5, 26.0, 0.95], [-14.0, 26.0, 1.00], [15.5, 26.5, 0.95],
+		[-18.0, 23.5, 0.95], [20.0, 22.0, 1.00], [17.5, 15.5, 0.90], [-24.5, 23.5, 0.95],
+		[-6.5, 6.0, 0.90], [17.5, 7.0, 1.00], [6.5, -4.5, 0.95], [-7.0, -4.0, 0.90],
+		[-10.0, -12.0, 1.00], [9.5, -12.5, 0.95], [-8.5, -27.0, 0.95], [9.0, -27.5, 1.00],
+	]:
+		var dx: float = float(spot[0])
+		var dz: float = float(spot[1])
+		var sc: float = float(spot[2])
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sc, sc * rng.randf_range(0.94, 1.06), sc))
+		spots.append(Transform3D(basis, Vector3(dx, height_at(dx, dz) - 0.02, dz)))
+	if daisy_mesh != null and not spots.is_empty():
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = daisy_mesh
+		batch.instance_count = spots.size()
+		for i in spots.size():
+			batch.set_instance_transform(i, spots[i])
+		var node := MultiMeshInstance3D.new()
+		node.name = "MeadowSunDaisies"
+		node.multimesh = batch
+		node.material_override = mat
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+	else:
+		push_error("Meadow read: missing meadow-sun-daisy.glb")
+	print("MEADOW_READ_370 gate=%s at=(%.3f,%.3f,%.3f) scale=1.000 daisies=%d" % [
+		str(gate_ok), gate_at.x, gate_at.y, gate_at.z, spots.size()])

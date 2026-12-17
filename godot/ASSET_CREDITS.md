@@ -645,3 +645,62 @@ adds a collider, light, script or story line.
   WindPerch tower, pads, sluice, rim wall, stations, puzzles, friends, pickups,
   wind-shell find at (24, 36.2), ground and walk lines are existing credited
   work and are not replaced.
+
+## Project-generated Meadow hub read pass (piece 370)
+
+- `godot/assets/models/meadow-sun-gate.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 1,440 triangles, 115,588 bytes,
+  SHA-256
+  `9323f7e1942a3bfe4a8fda5b285c17c5b53c3789b2153f6fcd19a08c8750981e`.
+  Measured local bounds x -3.505..3.415, y -0.100..9.170, z -0.420..0.600
+  (6.920 m wide × 9.270 m tall × 1.020 m deep at scale 1.0). At runtime origin
+  `(0.55, -0.8523, 14.2)`, scale 1.0: world AABB x -2.955..3.965, y
+  -0.952..8.318, z 13.780..14.800; top 9.170 m above the origin/ground; pillar
+  bases sink 0.10 m into the terrain. A storybook Sun Gate that frames the
+  existing Star Tree on the Meadow hub's main walking line: two slim pale
+  stone pillars (r 0.33 base, r 0.27→0.21 eight-sided shaft) with slate bands
+  and rings, teal/gold diamond medallions, an arched pale beam with slate cap
+  and cream/gold ends, three teal/gold diamonds, two hanging teal banners with
+  gold hems and cream sun dots, and a gold sun crest with twelve alternating
+  gold and cream rays and teal boss over the beam. Front faces +z, origin at
+  ground centre, open centre for the bowed walk. World left pillar faces x
+  -2.87..-2.21 and right pillar faces x 3.22..3.88.
+- `godot/assets/models/meadow-sun-daisy.glb` — original project work, Blender
+  4.5.3, 1 surface, 1 vertex-colour layer, 344 triangles, 30,044 bytes,
+  SHA-256
+  `59106f00241ac5b41cd541a0d27bdea374afbb61bae6078cc4cecae6cef6ef3e`.
+  Measured bounds: height 1.255 m, exact max horizontal radius 0.468 m at
+  scale 1.0. One Meadow-hub-only decoration family: a faceted golden sun
+  daisy with eight gold/gold-deep front petals, six back petals, a cream
+  centre on a teal stem with two leaves, standing in a pale stone collar with
+  a slate pebble and a moss tuft. Origin at ground centre.
+- Built from `tools/blender/build_meadow_sun_gate.py` (Blender 4.5.3,
+  primitives only), 14,529 bytes, SHA-256
+  `a52aa7017ea478a214e8a5909c9325e1af75b447eec176450e3bc6de9f29e2b2`.
+  Rebuild note: a rebuild of the committed builder in a clean temp copy on
+  this host (17 Dec 2026) reproduced both GLBs byte for byte (gate
+  `9323f7e1...0981e`, daisy `59106f00...f3e`). Earlier rebuilds during shaping
+  differed only because the geometry was edited. Other Blender builds may
+  still vary in index order, as recorded for Falls and Peaks; no cross-host
+  byte-identity is claimed.
+- Runtime dressing in `godot/world/meadow_world.gd` (`_build_meadow_read_370`,
+  called at the end of `MeadowWorld._ready()` after `_batch_static_art()`):
+  the gate sits at `(0.55, height_at(0.55, 14.2), 14.2)` =
+  `(0.55, -0.8523, 14.2)`, scale 1.0, yaw 0, one shared vertex-colour
+  material, `cast_shadow` off. The Meadow-only family is `MeadowSunDaisies`:
+  one MultiMesh of 16 sun daisies (344 triangles each, 5,504 authored
+  triangles across the instances) from its own RNG seed `0x3701`, 16 fixed
+  spots off the real `MeadowWorld.PATHS` lanes and outside every 1.6 m pad
+  bed, the pickups, finds, pots, puffs, colliders, stone circle, dark lantern,
+  bell, portal, spawn, pond and Sun Gate footprint. No collider, Area3D,
+  light, script, shadow or ZapTarget is added. Shared Meadow hub dress was
+  left untouched: no duplicated shared decoration signature was removed.
+- Author: Starlight Hollow project (kidseib2). Licence: MIT, copyright 2026
+  kidseib2, as the project's own work. Licence text:
+  <https://github.com/kidseib/starlight-hollow/blob/godot-development/LICENSE>.
+- No third-party mesh, texture, font, audio clip or reference image is added
+  by this pass. The Meadow hub's existing Star Tree, stone circle, dark
+  lantern (`ReturnLantern`), zone lantern, market bell/portal, welcome arch,
+  pickups (40), pads (3), pots (3), puffs (2), finds (`MeadowFoundStone`,
+  `MarketFoundDrop`), paths, colliders and scripts are existing credited work
+  and are not replaced or moved.
