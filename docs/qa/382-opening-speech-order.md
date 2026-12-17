@@ -9,8 +9,8 @@ Code commit: `dec760dd39c87e30662fa755a972a63a010154bb`
 
 Scope: `godot/world/meadow.gd` only in runtime code (92 insertions / 6
 deletions = 98 changed lines) plus a new probe
-`godot/tools/qa/qa_382_speech_order.gd` (+ `.uid`, 306 lines), not added to
-`run_suite.sh`. No story text, captions, baked voices, pickups, portals,
+`godot/tools/qa/qa_382_speech_order.gd` (305 lines) and its 1-line `.uid`, not
+added to `run_suite.sh`. No story text, captions, baked voices, pickups, portals,
 lantern placement, save keys, art, camera, version or seal changed. No
 ceiling/pin change.
 
@@ -87,26 +87,37 @@ instant sequence (the opening smoke stayed at 1 failure until narrowed).
 
 ## 2. Probe: `qa_382_speech_order.gd` before and after
 
-Probe extends `qa_base.gd`; real Play click, cinematic skipped by probe
-input, fresh isolated save/settings root, Dummy audio, 1280×720 window.
-Scenario 1 runs (c) real spark zap, Leafwhisk hint at +3.5 s, rescue at
-+7.59 s; (d) real `honey.quip("meadow", true)` then the second sunbeam
-0.39 s later; (b) `opening.collect("meadow-sunbeam-root")` as the third
-sunbeam with the first two preset. Scenario 2 runs a fresh game, waits for
-the cold queue to be quiet, walks with injected input to the golden bud
-view, calls the real `lantern._pay()`, then injects the bud zap 1.04 s
-later. The watcher logs `SPEECH382 ev=start|end` and `MEASURE382` lines.
+Probe extends `qa_base.gd`; base Play click, cinematic finished by the base
+`_skip_cinematic()` helper (it calls `game.cinematic.finish()`, no input
+skips it), isolated settings root under the run's save base, fresh save,
+Dummy audio, 1280×720 window. Both probe logs print `QA: Play button signal
+fallback` once, so one of the two Play presses fell back to
+`button.pressed.emit()` (the log does not say which). Scenario 2 sets its
+own save base `user://qa-382-lantern-first-<usec>`, which the base cleanup
+does not remove (files remain in user data). Scenario 1 runs (c)
+`opening.spark_target.zap()` (the target's `zap()` signal, no injected
+key), `opening.rescue_hint.emit()` at +3.5 s and
+`opening.rescue_cleared.emit()` at +7.59 s; (d) `honey.quip("meadow", true)`
+then `opening.found.emit("meadow-sunbeam-trail", ...)` 0.39 s later (no
+second-sunbeam zap); (b) `opening.collect("meadow-sunbeam-root")` as the
+third sunbeam with the first two discoveries preset in the save. Scenario 2
+runs a fresh game, waits for the cold queue to be quiet, walks with injected
+input to the golden bud view, calls `lantern._pay()` directly (not a held
+zap), then injects the bud zap; the measured time from `_pay()` to the
+completed zap is 1.04 s. The watcher logs `SPEECH382 ev=start|end` and
+`MEASURE382` lines.
 
 | case | old tree `6ca7f83` (before) | new tree `dec760d` (after) |
 | --- | --- | --- |
 | (a) lantern line, zap 1.04 s later | lantern `moss-light-meadow` shown **721 ms** (64.879 → 65.600 s), cut by forced `opening-three` at 65.600 s; FAIL lantern starts, FAIL lantern survives | lantern shown **3,429 ms** (full clip), then forced `opening-three` starts after it; zap 1.04 s after lantern; PASS both |
 | (c) First Spark line vs hint at +3.5 s | spark shown **3,519 ms** (8.564 → 12.083 s), hint cuts it; hint shown 4,073 ms; `hint_cuts_spark=true`; FAIL | spark shown **5,560 ms** (full clip), hint then starts and is shown 4,181 ms; `hint_cuts_spark=false`; PASS |
 | (d) Honey quip vs second sunbeam at +0.39 s | `started=true`, shown **407 ms** ("The Star Tree is asleep. I checked twice. It snored."); cut by `opening-two`; FAIL | quip line dropped at the narration handler: `started=false`, shown **0 ms**, caption stays on the rescue line (`quip_enabled=true` untouched); `opening-two` starts at the beat; PASS |
-| (b) third sunbeam vs Grove Arch line | `opening-three` shown **-1 ms** (never heard: `opening-grove` starts at 36.072 s in the same frame `opening-two` ends); FAIL both start and survives | `opening-three` shown **4,756 ms**, then `opening-grove` starts after it and is shown 4,180 ms; PASS both |
+| (b) third sunbeam vs Grove Arch line | `opening-three` shown **-1 ms** (never heard: `opening-grove` starts at 36.072 s in the same frame `opening-two` ends); FAIL both start and survives | `opening-three` shown **4,756 ms** (full clip), then `opening-grove` starts after it (the probe frees the game for scenario 2 about 0.4 s later; the log's `shown_ms=4834` is that teardown gap, and the clip is 3.532 s long); PASS both |
 | probe totals | 20 checks, **5 failures**, 64 s, exit 1 | 20 checks, **0 failures**, 59 s, exit 0 |
 
-On the old tree the earlier probe run also recorded a second Honey quip
-variation (butterfly quip cut at 406 ms); the cause is the same.
+On the old tree an earlier probe run also recorded a second Honey quip
+variation (butterfly quip cut at 406 ms, no log of that earlier run kept);
+the cause is the same.
 
 ## 3. Flow probe `qa_380_flow.gd` before and after
 
@@ -118,9 +129,9 @@ failures**, old 58 s / new 55 s, exit 0.
 Times are seconds from the Play click. Host pace varied by a few tenths of a
 second between runs; the pair below was run back to back on the same host
 state. The 380 record numbers (43.76 s new zone) came from a faster host run.
-An earlier same-pattern pair (old 51 s / new 52 s) showed the same caption
-shifts (rescue 15.11→17.30, guide 27.52→32.59, intro 33.92→36.30, lantern
-36.89→40.79, new zone 44.59→45.10).
+An earlier same-pattern pair (old 51 s / new 52 s, logs not kept) showed the
+same caption shifts (rescue 15.11→17.30, guide 27.52→32.59, intro
+33.92→36.30, lantern 36.89→40.79, new zone 44.59→45.10).
 
 | beat / caption | old `6ca7f83` | new `dec760d` | note |
 | --- | ---: | ---: | --- |
@@ -153,8 +164,9 @@ lit on the new run). What necessarily shifted: because every opening line is
 now heard to its end on one channel, the rescue caption starts 1.38 s later,
 the guide 4.69 s later, the first-lantern intro 5.05 s later and the lantern
 owner line 3.47 s later than on the old tree; two cold-open story lines
-(`story-open-four`, `story-open-five`, the latter itself cut in the old
-flow's earlier run) are dropped at the gate to make room. The opening still
+(`story-open-four`, cut after 0.14 s by the rescue line, and `story-open-five`,
+cut after 2.31 s by One sunbeam in this before run) are dropped at the gate
+to make room. The opening still
 reaches Letterleaf Grove at 47.12 s (old pair 47.30 s).
 
 ## 4. Regression and required checks
@@ -197,6 +209,8 @@ first portal.
 ```
 # old tree
 git worktree add C:/Users/error/AppData/Local/Temp/382/old 6ca7f83
+# import the old tree once before its first run:
+.\toolchain\Godot_v4.7.2-stable_win64_console.exe --headless --path C:/Users/error/AppData/Local/Temp/382/old/godot --import
 # copy godot/tools/qa/qa_382_speech_order.gd + .uid and the 381 probe into old tree
 powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 ^
   -Godot C:/.../.toolchain/Godot_v4.7.2-stable_win64_console.exe ^
