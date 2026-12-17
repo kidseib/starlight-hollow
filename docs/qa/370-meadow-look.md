@@ -313,4 +313,31 @@ claimed.
 
 ## 7. Clean-tree suite
 
-To be filled after the committed clean-tree run (see next commit).
+Ran the brief's exact command on the committed clean tree, commit
+`3bf69da2a8f85621501b34fe2fa688be7bdc4a19`:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/370-meadow-suite
+```
+
+Start 01:51 UTC, summary written 2026-12-17 02:12:19 UTC. Summary
+(`godot/build/qa/370-meadow-suite/suite-summary.txt`, copy at
+`godot/build/qa/370-meadow/suite-summary.txt`):
+
+```
+commit=3bf69da2a8f85621501b34fe2fa688be7bdc4a19
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+76 logs, **3,461 PASS lines, 0 FAIL lines, exit 0, `tree=clean`, SUITE PASSED**.
+This piece added **no suite entry** (its four probes are non-suite and all call
+`_complete()`), so the totals stay at the 76-entry, 3,461 PASS, 0 FAIL
+baseline. Key logs: `version_stamp` 9/0, `art_style` 0 failures
+(`art_style_smoke.gd` untouched; ceilings, exposure and fog pins untouched).
+`git status --short` was empty before and after the run. Version remains
+`godot-alpha.11.67`; no export or seal was made.
