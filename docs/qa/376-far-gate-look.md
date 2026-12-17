@@ -18,9 +18,9 @@ no suite entry was added.
 | New landmark | **Not added.** After inspecting the Far gate in game and runtime, the existing gate already reads strongly as a storybook gateway: two pale stone posts at 2.45 m either side with warm orb heads, a 4.25 m stone beam, a 4.40 × 1.15 m ochre banner with cream band, a crest mast with amber/red flags and streamers, a crest orb with halo and finial, a hanging warm lantern, `BridgeArchLight` and a warm ground pool, plus the `BRIDGE_LAMP` beacon and the five pale far-bank slabs. Adding a second gateway would compete with it. |
 | One Far-gate-only family | **In.** `FarGateWaystars`: 10 small storybook star-topped way-marker posts on the shoulders of the far-bank path beyond the gate, one MultiMesh from its own RNG seed `0x3761` (yaw first, then Y scale 0.94–1.06), one single-surface vertex-colour model built by `tools/blender/build_far_gate_waystar.py`: one draw. Fixed spots (x, z, scale): `(-18.45, -1.96)` 1.00, `(-21.83, 0.45)` 0.96, `(-19.11, -2.97)` 1.04, `(-22.59, -0.48)` 1.00, `(-19.85, -3.92)` 1.00, `(-23.35, -1.42)` 1.03, `(-20.59, -4.86)` 1.05, `(-24.00, -2.42)` 0.97, `(-21.28, -5.84)` 0.95, `(-24.66, -3.43)` 0.98. Origin y = `height_at(x, z) - 0.015`. Mesh 520 triangles, 1,020 exported vertices, 1 surface, 1 colour layer, local bounds x -0.270..0.270, y -0.060..1.647, z -0.270..0.270, foot radius 0.270 m, 1.647 m tall (1.707 m full extent). No collider, Area3D, light, script, shadow or ZapTarget. |
 | Shared dress / duplicated signature | **Left alone.** No shared Meadow or Pond dress was removed or edited; all existing MultiMeshes keep identical full transform hashes (windowed dump). No shared signature was proven duplicated for the Far gate. |
-| Look measure before/after | Seven fixed stands, 32×18 metric; before = clean extract of `5d567b2` under `/tmp/376/old`, after = this tree. Mean within ±0.013, structure +0.007..+0.014 at the two far-bank stands (+0.001 at arrival/approach, -0.001 mid, 0 side-pond), colours +17 at `far` (86→103), +15 at `through` (61→76), +7 at `side-far` (87→94), +1 at approach/mid, 0 at arrival/side-pond. Stills opened: all 7 after PNGs at full 1152×648 and all 7 before previews (960 wide; before `far` also full size). `far` shows both rows of five waystars framing the path back to the gate; `through` shows all 10 framing the onward path to the ZoneLantern/portal stones; `side-far` shows the left-hand row of five and one right-shoulder waystar plus the ZoneLantern/portal. From arrival, approach, mid and side-pond I could not distinguish the waystars in the stills; the existing gate reads as before at every near-bank stand and the waystars block 0 of 16 gate target points at both arrival and approach. |
-| Clearances | Real `MeadowWorld.PATHS`: all 10,200 waystar vertices ≥ **1.494 m** (nearest on `line3[4]` at i1 vertex (-21.60, -1.51, 0.33)), 0 under 1.25 m; 0–3 m walking band: 9,960 vertices ≥ **1.508 m**, 0 under. Gateway corridor (2.15 m wide, half-width 1.075 m, from 8 m beyond the gate line to far_end): nearest across **1.403 m** over 8,385 vertices in range, 0 inside. Gate post foot centres: nearest 2D **3.116 m** (post base radius 0.40 m). Existing colliders: 230 scanned (231 total incl terrain), **0 vertices inside**, nearest **1.081 m** from the `FunPickup35` box (i2). Ground contact: bottom vertex gap **-0.0894..-0.0619 m** (sunk, no float), origin height error 0.00000 m. |
-| Cost before/after | Paired 6 old + 6 new warm Low 1080p runs (150 frames/sample, interleaved, one discarded warm-up per tree): new minus old **+0.953 ms** approach, CI95 **[-0.603, +2.510]**, 80% floor 2.114, 4/6 slower; **-0.010 ms** through, CI95 **[-1.046, +1.026]**, floor 1.407, 4/6 slower. 12/12 valid, 0 retries, uncapped. 45 fps floor held on all 12 means (lowest 45.1 fps, new approach pair 2); 75 fps aim 0/6 approach both trees, 2/6 through both trees. Authored net **+5,200 triangles**, **+1 draw** (10 × 520; the MultiMesh adds 1 draw / 520 renderer primitives in the baseline frame, with background-object variance of +144 old / +544 new prims in some samples). |
+| Look measure before/after | Seven fixed stands, 32×18 metric; before = clean extract of `5d567b2` under `/tmp/376/old`, after = this tree. Mean within ±0.013 there (+0.013 far, +0.008 through, +0.004 side-far; near-bank within ±0.002), structure +0.002 far, +0.014 through, +0.006 side-far (+0.001 at arrival/approach, -0.001 mid, 0 side-pond), colours +17 at `far` (86→103), +15 at `through` (61→76), +7 at `side-far` (87→94), +1 at approach/mid, 0 at arrival/side-pond (near-bank colour counts drift ±1 run to run; the 377 audit run read far 85→101, through 61→76, side-far 88→94, arrival 105→106, approach 121→121, mid 114→114, side-pond 152→151). Stills opened: all 7 after PNGs at full 1152×648 and all 7 before PNGs (1152×648 on disk; viewed downscaled 960 wide, before `far` also full size). `far` shows both rows of five waystars framing the path back to the gate; `through` shows all 10 framing the onward path to the ZoneLantern/portal stones; `side-far` shows the left-hand row of five plus **four** right-row waystars (two just behind-left of the child, one just right of the child, one at the right edge partly behind foliage; only the middle right-row waystar is hidden behind the child) plus the ZoneLantern/portal (corrected by the 377 audit; the earlier text said one right-shoulder waystar). From arrival, approach, mid and side-pond I could not distinguish the waystars in the stills; the existing gate reads as before at every near-bank stand and the waystars block 0 of 16 gate target points at both arrival and approach. |
+| Clearances | Real `MeadowWorld.PATHS`: all 10,200 waystar vertices ≥ **1.494 m** (nearest on `line3[4]` at i1 vertex (-21.60, -1.51, 0.33)), 0 under 1.25 m; 0–3 m walking band: 9,960 vertices ≥ **1.508 m**, 0 under. Gateway corridor (2.15 m wide, half-width 1.075 m; along-axis range −8.0..+2.6 m from the far gate arch point, i.e. 8 m beyond the gate line to 2.6 m on the bridge side, just short of the deck far end): nearest across **1.403 m** over 8,385 vertices in range, 0 inside. Gate post foot centres: nearest 2D **3.116 m** (post base radius 0.40 m). Existing colliders: 230 scanned (231 total incl terrain; 26 of the 230 are layer-0 hidden hub shapes), **0 vertices inside**, nearest **1.081 m** from the `FunPickup35` box (i2; the pickup box bobs in y, so the nearest distance follows its phase — 1.081–1.101 m over three 377 audit runs, 0 inside every run). Ground contact: bottom vertex gap **-0.0894..-0.0619 m** (sunk, no float), origin height error 0.00000 m. |
+| Cost before/after | Paired 6 old + 6 new warm Low 1080p runs (150 frames/sample, interleaved, one discarded warm-up per tree): new minus old **+0.953 ms** approach, CI95 **[-0.603, +2.510]**, 80% floor 2.114, 4/6 slower; **-0.010 ms** through, CI95 **[-1.046, +1.026]**, floor 1.407, 4/6 slower. 12/12 valid, 0 retries, uncapped. 45 fps floor held on all 24 stand means (12 runs × 2 stands; lowest 45.1 fps, new approach pair 2); 75 fps aim 0/6 approach both trees, 2/6 through both trees. Authored net **+5,200 triangles**, **+1 draw** (10 × 520; the MultiMesh adds 1 draw / 520 renderer primitives in the baseline frame, with background-object variance of +144 old / +544 new prims in some samples). |
 | Clean-tree suite | See end of this file. |
 | Other zones / pins / ceilings / version | Untouched: the only runtime change is `_build_far_read_376()` in `godot/world/meadow_world.gd`, called at the end of `MeadowWorld._ready()` after `_build_pond_read_374()`. Version remains `godot-alpha.11.67`. |
 
@@ -95,13 +95,18 @@ Log: `godot/build/qa/376-far-check/qa_376_far_check.log`.
   polylines, all 10,200 vertices: nearest **1.4940 m**, on `line3[4]` at i1
   vertex (-21.60, -1.51, 0.33), **0 under 1.25 m**; band vertices (0–3 m above
   origin): 9,960 vertices, nearest **1.5080 m**, 0 under 1.25 m.
-- **Gateway corridor**: 8,385 vertices in the range (gate line −8 m to far_end
-  2.6 m), nearest across **1.403 m** (margin 0.328 m outside the 1.075 m
-  half-width), **0 inside**; gate post foot centres nearest 2D **3.116 m**
-  (post base radius 0.40 m).
+- **Gateway corridor**: 8,385 vertices in the range (along-axis coordinate
+  relative to the far gate arch point −8.0 m to +2.6 m: 8 m beyond the gate
+  line to 2.6 m on the bridge side, just short of the deck far end; all 10,200
+  waystar vertices lie 3.037–8.564 m beyond the gate line), nearest across
+  **1.403 m** (margin 0.328 m outside the 1.075 m half-width), **0 inside**;
+  gate post foot centres nearest 2D **3.116 m** (post base radius 0.40 m).
 - **Colliders**: 230 non-terrain collider shapes scanned (231 total incl
-  terrain); exact OBB/cylinder/sphere/capsule test, **0 vertices inside**,
-  nearest **1.081 m** from the `FunPickup35` box (i2).
+  terrain; 26 of the 230 are layer-0 hidden hub shapes); exact
+  OBB/cylinder/sphere/capsule test, **0 vertices inside**, nearest **1.081 m**
+  from the `FunPickup35` box (i2). The pickup box idles in y, so the nearest
+  distance follows its phase: the 377 audit measured 1.081, 1.084 and 1.101 m
+  in three runs, 0 inside every run.
 - **Named pieces**: 40 pickups, 3 pads, 3 pots, 2 puffs, 2 finds, 6 portals,
   4 stalls, 2 path lanterns. Clearances: pad bed **18.722 m** (i8); pickup 2D
   horizontal footprint edge **1.316 m** to `FunPickup35` base (y -0.32), 3D
@@ -155,11 +160,16 @@ clean extract of `5d567b2` at `/tmp/376/old` (own `--headless --import`), after
 | side-far (eye -21.5, 2.29, 5.5) | old | 0.513 | 0.092 | 87 | 0.467 | 200 / 613,927 |
 | side-far | new | 0.517 | 0.098 | 94 | 0.467 | 203 / 614,991 |
 
-Every stand adds the one waystar MultiMesh draw: +1 draw / +520 prims except side-far, which read +3
-draws / +1,064 prims in this still; the extra +2 draws / +544 prims match a
+In this logged run every stand read the one waystar MultiMesh draw (+1 draw / +520 prims) except
+side-far, which read +3 draws / +1,064 prims; the extra +2 draws / +544 prims match a
 background object entering the frustum (the same kind of still-to-still
 variance recorded for the 374 mid stand), not the waystar mesh, which is one
-draw / 520 primitives.
+draw / 520 primitives. **377 audit note:** the frame counter is not stable
+run to run at these stands — the audit's own old/new stills read +1 draw /
++520 prims at arrival, approach, mid, far and side-pond, but `through` read
++0 draws / +376 prims and `side-far` +0 draws / +376 prims (the old tree
+carried a background draw in that run); the authored +1 draw / 520 prims is
+unchanged.
 
 ### Stills opened
 
@@ -213,11 +223,15 @@ stills (downscaled to 960 wide; before `far` also at full size). What reads:
   before: child on the path between grass, grey portal stones and orange
   `ZoneLantern` tower left, pine trees, the Star Tree spires right; no
   path-side markers. After: five star-topped waystars recede along the left
-  edge of the path and one more right-shoulder waystar stands just beyond the
-  child; the nearby pale gate post and its lamp halo fill the right foreground
-  and cut most of the gate out of this frame; the portal stones, zone lantern
-  and path remain clear. (Metrics: mean 0.513→0.517, structure 0.092→0.098,
-  colours 87→94.)
+  edge of the path, and **four** right-row waystars are visible too — two just
+  behind-left of the child, one just right of the child, and one at the right
+  edge partly behind foreground foliage (only the middle right-row waystar is
+  hidden behind the child; 9 of the 10 are visible); the nearby pale gate post
+  and its lamp halo fill the right foreground and cut most of the gate out of
+  this frame; the portal stones, zone lantern and path remain clear.
+  (Metrics: mean 0.513→0.517, structure 0.092→0.098, colours 87→94; 377
+  audit run: 0.513→0.516, 0.092→0.098, 88→94.) **Corrected by the 377
+  audit:** the earlier text claimed only one right-shoulder waystar here.
 
 The waystar rows read as a deliberate storybook avenue on the far bank, in the
 same pale stone/slate/teal/gold family with the gate's ochre accent, without
@@ -323,8 +337,9 @@ result as "a sub-1 ms approach cost is possible but not resolved above this
 session's noise; the 80% floor is not cleared and the CIs include zero". No
 stand is near the 45 fps floor in mean.
 
-**Floors and aim.** 45 fps floor (22.22 ms): **held on all 12 run means**,
-lowest mean 45.1 fps (new approach pair 2); `over22` totals approach old 34 /
+**Floors and aim.** 45 fps floor (22.22 ms): **held on all 24 stand means**
+(12 runs × 2 stands), lowest mean 45.1 fps (new approach pair 2; old minimum
+53.0 fps, new through minimum 58.1 fps); `over22` totals approach old 34 /
 new 153 of 900, through old 18 / new 12. 75 fps aim (13.33 ms): **not met** on
 approach (old 0/6, new 0/6); met on 2/6 runs on both trees at through (old
 79.3 and 76.4 fps; new 76.4 and 78.8 fps). The session sat at 45.1–79.3 fps;
