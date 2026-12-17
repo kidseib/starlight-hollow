@@ -4,7 +4,9 @@ Date: 17 December 2026. Branch `godot-development`. Start HEAD = origin
 `f8b95b724d9ce5e5b528736ab5f2ddc4f5b55948` (`391: add the independent audit of
 build 11.70 and correct its record`). Code commits: `acf6335` (`392: widen opening
 speech protection to every non-story line`) and `2560583` (`392: keep WAIT
-conversation lines queued behind a story line`). Version stays
+conversation lines queued behind a story line`). Record commit: `4185ee5`
+(`392: record the widened opening speech protection and its measurements`);
+the 393 audit corrections are in that audit's later commit. Version stays
 `godot-alpha.11.70`; no stamp, export, rebuild, art, story text, caption or voice
 change.
 
@@ -24,10 +26,17 @@ One runtime file changed: `godot/world/meadow.gd` (`f8b95b7..2560583`, 90+/44−
      (`_is_opening_hint_clip`: `opening-spark-hint`, `opening-lantern-wick-near`,
      `opening-lantern-grove`, `opening-lantern-near`, `opening-lantern-dark`).
 
-  Every other clip id is non-story by default. A new hint, quip, chatter,
-  secret, hour, lesson, quest, market, workshop, garden or sun-clock line name
-  therefore cannot slip past the rule. `opening-lantern-words` stays a story
-  line, as the 388 record says.
+  Every other clip id is non-story by default. A new non-story line cannot slip
+  past the rule if its id has no story marker: an id starting with `story-*` or
+  `opening-*` (other than the five opening hint ids), or a zone lantern
+  light/leave id, is story class, so a new hint or chatter line with one of
+  those names would be treated as a story line (the converse limit is also in
+  §6). Existing `opening-*` instruction or story lines that are not among the
+  five hints — for example `opening-jump-3ce0a712`, `opening-rescue-7a2c914e`,
+  `opening-bud-9b2c114f`, `opening-grove-c5a4a514`, `opening-one-21bd69ea`,
+  `opening-two-8bf026f4`, `opening-three-addf58c5` — are still story class and
+  keep the story-vs-story policy. `opening-lantern-words` stays a story line,
+  as the 388 record says.
 - **`_record` guard** (line 1310, guard around line 1330): when
   `_opening_speech_protected()` is true, the voice is playing a story line, and
   the new line is not a story line, a cut-style line is dropped with
@@ -36,15 +45,27 @@ One runtime file changed: `godot/world/meadow.gd` (`f8b95b7..2560583`, 90+/44−
   sun-clock, the Leafwhisk hint and any new caller.
 - **WAIT conversation lines keep waiting** (line 1310, around 1321): the WAIT
   check now runs before the 392 drop guard. A line with slot three `true`
-  (WAIT) still waits in `line_queue` and never cuts the story line.
-  `qa_voice_channel.gd` requires this (`game._record(WAIT)` runs a conversation
-  line behind a story line and proves it speaks after the story ends).
+  (WAIT) still waits in `line_queue` and never cuts the story line. It speaks
+  right after the clip ends when that clip is not an `opening-*` clip in the
+  unfinished arc (`qa_voice_channel`; measured behind `story-open-four`);
+  behind an `opening-*` story clip in the unfinished arc
+  (`opening-lantern-words`) it stays in `line_queue` past the clip end because
+  the 382 finish guard in `_finish_recording` returns for an opening voice
+  clip, and plays when a later clip finishes (393 check, §6).
+  `qa_voice_channel.gd` requires the WAIT line to be kept (`game._record(WAIT)`
+  runs a conversation line behind a story line and proves it speaks after the
+  story ends; see the 393 note in §5).
 - **`_queue_or_record` opening block** (line 3976): with
   `_opening_speech_protected()`, a story line parks behind a story line or a
   protected opening clip (unchanged); a cut-style non-story line that meets a
   playing story line is dropped (`non_story_cuts_story`) instead of appended to
   `line_queue`. A WAIT line still goes to `line_queue`. This covers lines routed
   through the queue: `hour-*`, lesson, quest, event, secret, honey and the rest.
+  The opening block's guard is now `_opening_speech_protected()` (388 used
+  `_opening_arc()`), so in the arc before Play (`play_started_ms == 0`, a
+  direct-`_begin_play` harness) the park branch and the story-beats-cue branch
+  are off and lines append to `line_queue` as before 388; the zone-intro park
+  in `_on_island_narrated` still uses `_opening_arc()`.
 - **Zone lantern owner line with a full pending slot** (`_on_island_narrated`,
   line 1504): when `_defer_opening_line` finds the one pending slot full and a
   story line is playing under `_opening_speech_protected()`, the owner line is
@@ -55,7 +76,11 @@ One runtime file changed: `godot/world/meadow.gd` (`f8b95b7..2560583`, 90+/44−
   inline lambda. When an armed opening arc is playing a story line, the sapling
   spark hint is held in `line_queue` (a documented exception) so it does not cut
   the story and `opening_smoke` still sees it queued or spoken; it never cuts
-  the story. Otherwise it calls `_queue_or_record` as before.
+  the story. Otherwise it calls `_queue_or_record` as before. Measured (393):
+  behind `story-open-four` it plays right after the story ends; behind
+  `opening-lantern-words` in the unfinished arc it stays in `line_queue` past
+  the clip end (same 382 finish guard as a WAIT line) until a later clip
+  finishes.
 - **`_opening_speech_protected()`** (line 1430):
   `return _opening_arc() and play_started_ms > 0`. `play_started_ms` is set only
   by `_enter()` (the title Play/Enter step). This gate was added after the
@@ -79,16 +104,22 @@ In the armed opening arc, a **non-story line with the default CUT policy, or
 with `"must"` (FORCE), is dropped, not held and replayed**. Its moment has
 passed: a market price, lesson, hour change or hint said after the story ends is
 stale, and holding it would build a backlog behind the story and delay the next
-story line. One line in the log records each drop. Three cases keep their
-existing channel rules and never cut the story line:
+story line. One line in the log records each drop. Two cases never cut the story
+line and keep their existing channel rules, and story lines keep the 388 rules:
 
-- a WAIT conversation line (slot three `true`) waits in `line_queue` and speaks
-  after the story ends (`qa_voice_channel`);
+- a WAIT conversation line (slot three `true`) waits in `line_queue` and never
+  cuts the story line; it speaks after the story ends when the finished clip is
+  not an `opening-*` clip in the unfinished arc (`qa_voice_channel`; measured
+  behind `story-open-four`), and behind an `opening-*` story clip it stays
+  queued past the clip end until a later clip finishes (393 check);
 - `opening-spark-hint` is held in `line_queue` because `opening_smoke` requires
-  the earned spark hint to be queued or spoken, not dropped;
+  the earned spark hint to be queued or spoken, not dropped; it shows the same
+  finish behaviour as a WAIT line (plays after `story-open-four`, stays queued
+  past `opening-lantern-words` in the unfinished arc);
 - story lines use the 388 rules: one pending story line, a newer one replaces
   the older with a log line (`story_waits`), and a parked zone intro plays
-  after the story ends.
+  after the story ends. These rules do not stop a story line that calls
+  `_record` directly from cutting a playing story line (unchanged 388 policy).
 
 Story-vs-story policy is unchanged from 388 (a non-intro story line that
 reaches `_record` directly keeps its old policy).
@@ -142,6 +173,14 @@ runs
   (`godot/build/qa/392/probe-new/probe.log`). The probe file is the same in both
   runs (`acf6335`; never edited after the old run).
 
+Run provenance (393 audit): the retained `probe-new/probe.log` was written
+22:00:03–04 UTC, 6 s before commit `2560583` (22:00:10 UTC), on the tree that
+became `2560583`; `probe-new/launch.txt` holds two `exit=0 secs=48` new lines
+(the earlier new log was overwritten). The old probe ran 21:25:25–21:26:27 UTC
+before code commit `acf6335` (21:28:24 UTC). The 393 audit re-ran the same
+probe on committed HEAD (`4185ee5`, same `godot/` tree as `2560583`) and on an
+`f8b95b7` worktree: 21/0/exit 0/48 s vs 21/10/exit 1/62 s.
+
 ## 4. Regression probes and smokes
 
 Headless smoke runner (`godot/build/qa/392/tools/run_smokes392.ps1`, direct
@@ -189,6 +228,15 @@ Targeted re-check on the fix:
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/392/voicecheck -Scenario tools/qa/qa_voice_channel.gd`
 → `ok qa_voice_channel`, `SCENARIOS PASSED`; log `QA qa_voice_channel: 8 check(s), 0 failure(s), 24 s`.
 
+Note (393 audit): in `qa_voice_channel.gd` the clip it calls its story line,
+`landmark-cove`, is non-story under the 392 classification. In the passing runs
+the log shows `SPEECH388 drop clip=landmark-cove playing=story-open-three
+why=non_story_cuts_story`: the opening story line `story-open-three` was already
+playing, `landmark-cove` was dropped, and the WAIT line waited behind
+`story-open-three` and spoke after it ended. The script still passes (8/0), but
+"A story line takes the voice channel" now observes the already-playing
+`story-open-three`, not `landmark-cove` taking the channel.
+
 ### Second run (`2560583`, `build/qa/392/suite2`)
 
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/392/suite2`
@@ -208,17 +256,30 @@ after the changeover (1)`; `game_feel.log` 43 PASS / 0 FAIL;
 - Story-vs-story policy is unchanged from 388. A non-intro `story-*` or
   `opening-*` story line that calls `_record` directly can still replace a
   playing story line (for example a sleepy page line); only zone intro lines
-  park and only non-story lines are dropped by 392.
+  park and only non-story lines are dropped by 392. Own 393 re-run of
+  `qa_388_grove_speech.gd` shows this in the natural opening:
+  `opening-spark-found` cuts `story-open-three` at 1405 of 4172 ms and
+  `opening-two` cuts `opening-one` at 340 of 4305 ms (both unchanged 388
+  behaviour; 20/0).
 - Story classification assumes a new story line uses `story-*` or `opening-*`
   (not one of the five opening hint names) or is a zone lantern owner line. A
   new story line with an unmarked clip id would be treated as non-story and
-  dropped behind a playing story line.
+  dropped behind a playing story line. The converse also holds: a new
+  non-story line must not use a `story-*` or `opening-*` id (except the five
+  opening hint ids) or a zone lantern light/leave id, or it is classified as
+  story and follows the story-vs-story policy; existing `opening-*` instruction
+  lines (`opening-jump-3ce0a712`, etc.) are already in that class.
 - A WAIT line and `opening-spark-hint` are held in `line_queue`, not dropped;
   they never cut the story line but can play after it, and `opening-spark-hint`
-  may play after other queued lines.
+  may play after other queued lines. Behind an `opening-*` story clip in the
+  unfinished arc they stay queued past the clip end (measured
+  `opening-lantern-words`: queue left 1 after 2.5 s) until a later clip
+  finishes, because of the 382 `_finish_recording` guard; behind
+  `story-open-four` they play at its end.
 - The 392 drop rule is armed only when `play_started_ms > 0` (set by `_enter`).
   A harness that calls `_begin_play()` directly does not get it (see
-  `narration_lifecycle_smoke` in section 1).
+  `narration_lifecycle_smoke` in section 1); in that state `_queue_or_record`'s
+  392 block is off too (story lines append to `line_queue` instead of parking).
 - Out-of-arc behaviour is deliberately unchanged: a market line can still cut a
   story line there, and hints queue behind. No out-of-arc wrong case was found
   and none was changed.
@@ -246,4 +307,11 @@ prompt veil gate. No art, story text, caption or voice change.
 - `2560583` `392: keep WAIT conversation lines queued behind a story line`
   (`godot/world/meadow.gd` only; fixes the `voice_channel` suite failure).
 - This record and the `HANDOFF.md` / `MISSION_STATE.md` updates: docs-only
-  commit after the code commits.
+  commit `4185ee5` after the code commits.
+
+## 9. Audit (393)
+
+`docs/qa/393-audit.md` is the independent audit of this record and commits
+`acf6335` + `2560583`: verdict PASS WITH CORRECTIONS. The corrections are
+docs-only in this record and in `HANDOFF.md`/`MISSION_STATE.md`; no code, probe
+or artefact was changed.
