@@ -399,3 +399,63 @@ totals stay at the 76-entry, 3,461 PASS, 0 FAIL baseline. `git status --short`
 was empty before and after the run. Version remains `godot-alpha.11.67`; no
 export or seal was made. A docs-only checkpoint commit records this suite
 result on top of `3d3a641`.
+
+## 377 audit
+
+Audited by piece 377; the full independent audit is in
+`docs/qa/377-audit.md`. Own probe `godot/tools/qa/qa_377_far_frame.gd` and
+offline still-diff helper `godot/tools/qa/qa_377_still_diff.gd`, committed
+`c115214` together with the corrections in this record; suite run clean on
+`c115214`: 76 entries, 3,461 PASS, 0 FAIL, exit 0, tree=clean. Own
+measurements reproduce the asset (45,268 B `65102875…`, 520 tris, 1,020 verts,
+1 surface, bounds x −0.270..0.270 y −0.060..1.647 z −0.270..0.270), builder
+(9,548 B `2ee2ce4a…`, docstring truthful), two own clean rebuilds
+**byte-identical** to the shipped GLB (`65102875…`, `cmp` clean), runtime (one
+MultiMesh child `FarGateWaystars`, 10 instances, no collider/Area/light/
+script/shadow, material vcol white 0.88/0.10/0.10/0.40, seed `0x3761` yaw-first
+10/10, reverse 0/10, wrong seed 0/10, spots 10/10, gap −0.0894..−0.0619),
+clearances (PATHS 1.4940 m 0/10,200 under 1.25, band 9,960 min 1.5080,
+corridor 8,385 verts across 1.403 0 inside, waystar la −8.564..−3.037, gate
+post feet 2D 3.116, 231 colliders / 230 scanned 0 inside nearest 1.0841
+`FunPickup35` phase-dependent 1.081–1.101, 26 layer-0 conservative, engine
+sphere 10/10, capsule 20 hits all pre-existing and 0 near waystars, pad
+18.722, pickup 2D 1.316 / 3D 1.789, find 34.511, portal 13.132, `ZoneLantern`
+2D 2.390 / 3D 2.458, `BridgeLantern` 4.378/4.379, puff 2D 1.489 / 3D 1.499,
+spacing 1.193, arrival/approach 10,200/10,200 and 10/10 in frustum, 16/16
+targets 0 blocked), dump (children 493→494, MultiMeshes 13→14
+`FarGateWaystars` `c483aba6bb3da0ba` / `ef48bfd9b80f6efa`, 13 existing
+MultiMeshes identical incl. four sway, colliders 231 both — own run one
+existing idle-bob box line differs 1 mm, other zones identical; filtered state
+diff 14 lines), views (own 22/0 both; own table far 0.508→0.521 / 0.082→0.084
+/ 85→101, through 0.425→0.433 / 0.082→0.096 / 61→76, side-far 0.513→0.516 /
+0.092→0.098 / 88→94; +1 draw/+520 prims at arrival/approach/mid/far/side-pond,
++0/+376 at through and side-far), check 44/0, suite on clean `c115214`,
+credits/licence rows match the mesh (no credit edit needed).
+
+**Corrections made in this record (docs only, commit `c115214`):** side-far
+shows the left row of five plus **four** right-row waystars (9 of 10 visible;
+only the middle right-row waystar is hidden behind the child); structure
+sentence corrected to far +0.002 / through +0.014 / side-far +0.006; corridor
+wording corrected to along-axis la −8.0..+2.6 from the arch point (2.6 m on
+the bridge side, just short of the deck far end); per-stand draws/prims
+qualified as the logged run with the audit's through/side-far +0/+376
+background-variance note; near-bank colour counts marked as ±1 drift; "45 fps
+floor held on all 12 means" corrected to 24 stand means; "before previews 960
+wide" corrected to before PNGs 1152×648 on disk.
+
+**Perf note:** own vsync diag at 08:39:46–08:40:51 UTC uncapped (default 94.29
+fps, CPU 10–43%); 376's logs reanalyze byte-identically to
+`376-far/analysis.txt` (12/12 valid, 0 retries, attempt 1 only; approach
++0.953 ms CI [−0.603,+2.510] floor 2.114 4/6, pair 2 +3.290, other five
++0.486; through −0.010 ms CI [−1.046,+1.026] floor 1.407; 45 floor min
+45.1 fps on 24 stand means; 75 aim 0/6 approach, 2/6 through both). Own
+paired 6+6 on this host ran on a slower host state (approach ~31 fps, through
+~44 fps on both trees; 45 floor not met in own sessions, old tree also below
+45) and gave approach +0.908 ms CI [−1.012,+2.828] floor 2.607 (pair 2 +3.820;
+other five +0.326), through −0.002 ms CI [−1.397,+1.393] floor 1.894; retry
+session approach +0.287 ms CI [−1.831,+2.405] (pair 1 +3.770; other five
+−0.410), through −0.388 ms CI [−1.461,+0.685]. Cost still **not proven real**;
+authored +5,200 tris / +1 draw confirmed (approach +1 draw/+520 prims 6/6 in
+both own sessions; through carries background variance). **Docs note:** this
+record had no 377 audit section; this section is added by the 377 checkpoint
+commit on top of `c115214`.
