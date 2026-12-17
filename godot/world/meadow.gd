@@ -273,7 +273,11 @@ func _ready() -> void:
 	explorer.advance_requested.connect(hud.advance_caption)
 	explorer.tool_changed.connect(func(whisk: bool) -> void:
 		sound.effect("tool")
-		_record(catalog.lines.whisk if whisk else catalog.lines.bolt)
+		# 380: during the opening arc the tutorial line was cutting the rescue
+		# and sunbeam payoff lines the child had just earned. The HUD badge
+		# already names the held tool; the opening keeps its own voice.
+		if not _opening_arc():
+			_record(catalog.lines.whisk if whisk else catalog.lines.bolt)
 		_refresh_status()
 	)
 	explorer.target_changed.connect(func(target: ZapTarget) -> void: hud.aiming = target != null)
@@ -315,7 +319,9 @@ func _ready() -> void:
 		honey_sneeze = 0.8
 		if is_instance_valid(sound):
 			sound.effect("sneeze")
-		_speak(MOSSY_FACT, MOSSY_CAPTION)
+		# 380: the 14-word species card cut the opening's first sunbeam payoff.
+		if not _opening_arc():
+			_speak(MOSSY_FACT, MOSSY_CAPTION)
 		if is_instance_valid(opening):
 			opening.collect("meadow-sunbeam-mossy")
 	)
@@ -1362,7 +1368,10 @@ func _opening_found(_id: String, line: Array) -> void:
 		navigation = opening.current_position()
 		guide_time = 7.0
 	var perf_nav := Time.get_ticks_usec()
-	_queue_or_record(line)
+	# 380: a freed spark or woken sunbeam is the reward of the touch that
+	# asked for it; its line answers at once rather than arriving 20 s late
+	# behind the opening story queue (or being dropped when the gate opens).
+	_record(SpeechPolicy.forced(line))
 	var perf_line := Time.get_ticks_usec()
 	_refresh_status()
 	var perf_done := Time.get_ticks_usec()
@@ -2282,7 +2291,10 @@ func _mossy_tick(delta: float) -> void:
 	if mossy_greet_cd <= 0.0 and explorer.position.distance_to(mossy_creature.position) < 3.4:
 		mossy_greet_cd = 11.0
 		mossy_creature.greet()
-		_speak(MOSSY_FACT, MOSSY_CAPTION)
+		# 380: at the vines this greet fired on the rescue beat and replaced
+		# the instruction; keep the wave, keep the opening's own line.
+		if not _opening_arc():
+			_speak(MOSSY_FACT, MOSSY_CAPTION)
 
 
 func _send_mossy_home() -> void:
@@ -3202,10 +3214,10 @@ func _on_rescue_cleared() -> void:
 	if is_instance_valid(island) and is_instance_valid(island.honey):
 		island.honey.cheer(1.2)
 	var line: Array = catalog.zones["meadow"].opening.get("mossy", [])
-	if voice.playing:
-		queued_recording = line
-	else:
-		_record(line)
+	# 380: the instruction to zap Mossy is the reward of the hold that just
+	# freed him, so it takes the channel at once instead of waiting behind a
+	# story line (where the next tool switch dropped it).
+	_record(SpeechPolicy.forced(line))
 	_refresh_status()
 
 
