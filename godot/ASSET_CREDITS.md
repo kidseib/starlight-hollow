@@ -659,7 +659,8 @@ adds a collider, light, script or story line.
   bases sink 0.10 m into the terrain. A storybook Sun Gate that frames the
   existing Star Tree on the Meadow hub's main walking line: two slim pale
   stone pillars (r 0.33 base, r 0.27→0.21 eight-sided shaft) with slate bands
-  and rings, teal/gold diamond medallions, an arched pale beam with slate cap
+  and rings, teal/gold diamond medallions, a straight pale stone beam (lintel)
+  with slate cap
   and cream/gold ends, three teal/gold diamonds, two hanging teal banners with
   gold hems and cream sun dots, and a gold sun crest with twelve alternating
   gold and cream rays and teal boss over the beam. Front faces +z, origin at
@@ -669,7 +670,8 @@ adds a collider, light, script or story line.
   4.5.3, 1 surface, 1 vertex-colour layer, 344 triangles, 30,044 bytes,
   SHA-256
   `59106f00241ac5b41cd541a0d27bdea374afbb61bae6078cc4cecae6cef6ef3e`.
-  Measured bounds: height 1.255 m, exact max horizontal radius 0.468 m at
+  Measured bounds: top 1.255 m above origin (mesh y −0.011..1.255, 1.266 m
+  full extent), exact max horizontal radius 0.468 m at
   scale 1.0. One Meadow-hub-only decoration family: a faceted golden sun
   daisy with eight gold/gold-deep front petals, six back petals, a cream
   centre on a teal stem with two leaves, standing in a pale stone collar with
@@ -682,7 +684,10 @@ adds a collider, light, script or story line.
   `9323f7e1...0981e`, daisy `59106f00...f3e`). Earlier rebuilds during shaping
   differed only because the geometry was edited. Other Blender builds may
   still vary in index order, as recorded for Falls and Peaks; no cross-host
-  byte-identity is claimed.
+  byte-identity is claimed. The builder docstring calls the lintel an
+  "arched" beam, but the geometry is a straight horizontal box
+  (`Beam` 6.79 × 0.56 × 0.72 m at y 6.28 m); the builder was not edited so
+  its SHA-256 stays valid.
 - Runtime dressing in `godot/world/meadow_world.gd` (`_build_meadow_read_370`,
   called at the end of `MeadowWorld._ready()` after `_batch_static_art()`):
   the gate sits at `(0.55, height_at(0.55, 14.2), 14.2)` =

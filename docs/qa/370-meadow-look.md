@@ -14,10 +14,10 @@ hub node was moved or changed. `godot/tests/art_style_smoke.gd` was not touched.
 
 | Item | Result |
 | --- | --- |
-| One aimable landmark on the walking line | **In.** `meadow-sun-gate.glb`: a pale-stone and gold Sun Gate at `(0.55, height_at(0.55, 14.2), 14.2)` = `(0.55, -0.8523, 14.2)`, scale 1.0, yaw 0, measured 6.920 m wide × 9.270 m tall × 1.020 m deep (world AABB x -2.955..3.965, y -0.952..8.318, z 13.780..14.800; top 9.170 m above the origin). Two slim pale pillars (r 0.33 base, r 0.27→0.21 eight-sided shaft) with slate bands and rings, teal/gold diamond medallions, a pale beam with slate cap and cream/gold ends, three teal/gold diamonds, two teal banners with gold hems and cream sun dots, and a gold sun crest with twelve alternating gold and cream rays over a teal boss. It frames the existing Star Tree and leaves the centre open for the main walk. From the real arrival chase camera all 2,640 gate vertices are inside the frustum and frame: screen rect x 567.5..751.7, y 17.7..268.6 of 1280×720 (cover 14.4% wide × 34.8% tall). Zero of 66 sight targets are blocked by the gate (0 of 40 pickups, 0 of 3 pads, 0 of 6 portals, 0 finds, dark lantern, stone circle, market bell, all 7 main-walk path points, tree trunk and both crown sides). |
-| One hub-only decoration family | **In.** `MeadowSunDaisies`: 16 faceted golden sun daisies (344 tris, 1.255 m tall, max horizontal radius 0.468 m) in pale stone collars, one MultiMesh from its own RNG seed `0x3701`, at 16 fixed spots. No collider, Area3D, light, script, shadow or ZapTarget. |
+| One aimable landmark on the walking line | **In.** `meadow-sun-gate.glb`: a pale-stone and gold Sun Gate at `(0.55, height_at(0.55, 14.2), 14.2)` = `(0.55, -0.8523, 14.2)`, scale 1.0, yaw 0, measured 6.920 m wide × 9.270 m tall × 1.020 m deep (world AABB x -2.955..3.965, y -0.952..8.318, z 13.780..14.800; top 9.170 m above the origin). Two slim pale pillars (r 0.33 base, r 0.27→0.21 eight-sided shaft) with slate bands and rings, teal/gold diamond medallions, a pale beam with slate cap and cream/gold ends, three teal/gold diamonds, two teal banners with gold hems and cream sun dots, and a gold sun crest with twelve alternating gold and cream rays over a teal boss. It frames the existing Star Tree and leaves the centre open for the main walk. From the real arrival chase camera all 2,640 gate vertices are inside the frustum and frame: screen rect x 567.5..751.7, y 17.7..268.6 of 1280×720 (cover 14.4% wide × 34.8% tall). Zero of 66 sight targets are blocked by the gate (0 of 40 pickups, 0 of 3 pads, 0 of 6 portals, 0 of 2 finds, 0 of 2 forward way points z14/z11, dark lantern, stone circle, market bell, all 7 main-walk path points, tree trunk and both crown sides; see the 371 audit note on the target list). |
+| One hub-only decoration family | **In.** `MeadowSunDaisies`: 16 faceted golden sun daisies (344 tris, top 1.255 m above origin, mesh y −0.011..1.255 = 1.266 m full extent, max horizontal radius 0.468 m) in pale stone collars, one MultiMesh from its own RNG seed `0x3701` (371 check: Y-scale draw before yaw reproduces all 16 instance transforms, error 0.00000; yaw-first 0/16), at 16 fixed spots. No collider, Area3D, light, script, shadow or ZapTarget. |
 | Duplicated shared hub signature | **Left alone.** No shared Meadow hub decoration signature was removed; both shared RNG loops and all shared dress are untouched. The dump shows the 6 non-swaying shared MultiMeshes (Grass, Flowers, 2 auto groups, MarketValance, PondRimStones) with identical full transform hashes. |
-| Look measure before/after | Structure up at 5 of 7 stands (+0.003 arrival, +0.008 gate, +0.007 mid, +0.001 arch, +0.000 east, +0.004 west, +0.000 south); colours up at 5 of 7 (+8 arrival, +8 gate, +10 mid, 0 arch, 0 east, +8 west, +3 south); mean within ±0.003 and near rect within ±0.002 at every stand. Stills opened: the Sun Gate reads as one clear landmark from arrival (sun crest and teal banners rise above the existing wooden welcome arch, centred on the Star Tree), from the gate and mid stands (full arch framing the tree trunk and market), and from the east stand; golden daisies read in the near grass at arrival. |
+| Look measure before/after | Structure up at 5 of 7 stands (+0.003 arrival, +0.008 gate, +0.007 mid, +0.001 arch, +0.000 east, +0.004 west, +0.000 south); colours up at 5 of 7 (+8 arrival, +8 gate, +10 mid, 0 arch, 0 east, +8 west, +3 south); mean within ±0.003 and near rect within ±0.002 at every stand. Stills opened: the Sun Gate reads as one clear landmark from arrival (sun crest and teal banners rise behind/above the existing wooden welcome arch, centred with the Star Tree), from the gate and mid stands (full gate framing the tree trunk and market) and from west (clearly visible centre-right behind the pond/market); from east only the top of the gold sun crest peeks above the Star Tree canopy (right pillar, banner and beam end do not read), and from south the upper gate fragment is partly hidden by the canopy; golden daisies read in the near grass at arrival left and right. (Corrected by 371; the earlier east and west descriptions were wrong. Own repeat at west: 888/1,029,629 → 890/1,031,413, same still, +2 draws/+1,784 prims; see section 8.) |
 | Cost before/after | Paired 6 + 6 warm Low 1080p runs: new minus old **+0.827 ms** arrival [95% CI −0.335, +1.988], **+0.265 ms** gate [−0.463, +0.993]; 5/6 pairs slower arrival, 4/6 gate; both means below their 80% floor (1.577 arrival, 0.988 gate) and both CIs include zero. 0 retries, all 12 runs valid. 45 fps floor held in all 12 runs (lowest mean 47.8 fps, new arrival pair 2, an outlier); 75 fps aim **not met** on either tree at either stand (0/6 in all four sets). Draws +2 arrival (978→980), +1..2 gate (858→859–860); renderer primitives +1,784 arrival, +1,496..1,784 gate. Authored net +6,944 tris, +2 draws. |
 | Clean-tree suite | See the end of this file. |
 | Other zones / pins / ceilings / version | Untouched: the only runtime change is `_build_meadow_read_370` in `godot/world/meadow_world.gd`, called at the end of `MeadowWorld._ready()` after `_batch_static_art()`. Version remains `godot-alpha.11.67`. |
@@ -36,7 +36,8 @@ hub node was moved or changed. `godot/tests/art_style_smoke.gd` was not touched.
   - `godot/assets/models/meadow-sun-daisy.glb`: 344 tris, 1 surface, 1 colour
     layer, 30,044 bytes, SHA-256
     `59106f00241ac5b41cd541a0d27bdea374afbb61bae6078cc4cecae6cef6ef3e`.
-    Height 1.255 m, max horizontal radius 0.468 m.
+    Top 1.255 m above origin (mesh y -0.011..1.255, 1.266 m full extent), max
+    horizontal radius 0.468 m.
 - Rebuild proof: the committed builder was re-run in a clean temp copy
   (`/tmp/370/rebuild`) on this host and produced both GLBs **byte for byte**
   (same two SHA-256 hashes, 1,440 and 344 tris). Earlier rebuilds during shaping
@@ -84,10 +85,15 @@ in the builder/spots before the final measurements:
    crest above FunPickup1 is not a collision), pad clearance is measured for
    the walking band (0–3 m above the base) against the 0.66 m pad disc, and
    overhead clearance over the walk centreline is checked separately
-   (lowest overhead geometry 4.370 m above the base). Walk check uses lane x
-   (the printed `end_ground_gap=-1.480` is not a terrain gap: `_ground_at` at
-   that point hits a prop above the terrain; the gate ground check uses the
-   origin ray -0.8519 against height_at -0.8523).
+   (lowest overhead geometry 4.370 m above the base). The walk check asserts
+   only x inside -0.5..2.6 at the crossing; it does not test membership of the
+   bent main walk (371: holding W leaves the bowed centreline by up to
+   3.042 m; see section 3). The printed `end_ground_gap=-1.480` is not a
+   terrain gap: `_ground_at` at that point hits the child's own Explorer
+   capsule (ray y 0.840), not a prop; excluding Explorer the ray hits
+   `GroundCollision` at -0.661 against `height_at` -0.6616 (terrain gap
+   +0.022 m). The gate ground check uses the origin ray -0.8519 against
+   height_at -0.8523.
 
 ## 2. Look measure (32×18 structure / colour metric)
 
@@ -116,7 +122,11 @@ HUD hidden, third-person chase camera, same file in the clean `b5ccbed` extract
 
 Every stand gains exactly +2 draws and +1,784 renderer primitives (= gate
 1,440 + daisy mesh 344; the MultiMesh primitive counter counts the mesh once
-per draw, not per instance).
+per draw, not per instance). The 371 audit repeat again gained +2 draws /
++1,784 prims at all seven stands, but its west stand read 888 / 1,029,629
+(old) → 890 / 1,031,413 (new), 1 draw / 76,032 prims below the chat's logged
+889 / 1,105,661 → 891 / 1,107,445 with the same still; the other six stands
+matched the chat's counts exactly. The table keeps the chat's logged values.
 
 ### Stills opened
 
@@ -139,12 +149,15 @@ I opened all seven before previews and all seven after previews (downscaled to
 - **arch** (child under the tree, camera behind at gate plane) — the tree trunk
   and canopy fill the frame, stalls right; the gate is at/behind the camera
   and is not in this view.
-- **east** — the gate's right pillar, banner and beam end read from the market
-  side beside the tree; the market stays intact.
-- **west** — the stone circle and a round platform/pad sit in the foreground
-  with a wooden prop close to camera; the gate is not in this frame (blocked
-  by the existing stone circle/porch structure from this stand). This view
-  shows no new occlusion.
+- **east** (corrected by 371) — the foreground wooden frame and the Star Tree
+  canopy hide almost all of the gate; only the top of the gold sun crest peeks
+  above the canopy near top centre. The right pillar, banner and beam end do
+  not read from this stand; the market stays intact and shows no new occlusion.
+- **west** (corrected by 371) — the Sun Gate is clearly visible centre-right
+  behind the pond and market: pale pillars, teal banners and gold crest read.
+  The pond is left and a rock sits in the right foreground; the earlier
+  "stone circle and round pad / wooden prop, gate not in this frame" text did
+  not match the still. This view shows no new occlusion.
 - **south** — the walk and tree/gate from the south trail; the gate is distant
   and partly hidden by the Star Tree, as before.
 
@@ -190,15 +203,25 @@ Run windowed 1280×720: **66 checks, 0 errors** (log copy
   gate mesh over 66 targets: **0 blocked** (0/40 pickups, 0/3 pads, 0/6
   portals, 0/2 finds, dark lantern, stone circle centre, market bell, 7
   main-walk path points z 31→14, tree trunk, crown left/right).
-- **Daisies**: 16/16 at fixed spots; mesh foot radius 0.468 m, height 1.255 m.
+- **Daisies**: 16/16 at fixed spots; mesh foot radius 0.468 m, top 1.255 m
+  above origin (mesh y -0.011..1.255, full extent 1.266 m).
   Nearest footprint edge to any real path **2.425 m** (instance 6), 0 under
   1.25 m; outside every 1.6 m pad bed by ≥ **2.368 m**; pickup ≥ 0.840 m;
   find ≥ 4.897 m; collider footprint gap ≥ **0.441 m** (instance 8), 0 hits;
   nearest to stone circle/dark lantern/bell/portal/spawn/pot/puff **1.815 m**
   (stone circle edge); height error vs `height_at - 0.02` max 0.0000 m.
-- **Real input**: holding W from (0, -0.63, 30) walks through the gate opening
-  to (0.52, -0.79, 13.29) (z 30.00 → 13.29) with x inside -0.5..2.6: the
-  child stays on the bent main walk and passes the gate plane z 14.2.
+- **Real input** (corrected by 371): holding W from (0, -0.63, 30) walks
+  through the gate opening to (0.52, -0.79, 13.29) (z 30.00 → 13.29) with x
+  inside -0.5..2.6, and passes the gate plane z 14.2. It does **not** stay on
+  the bent main walk: the 371 170-sample walk from (0, -0.75, 30) to
+  (0.59, -0.64, 11.10) left the real `MeadowWorld.PATHS` centreline by up to
+  **3.042 m** at (0.24, 22.64) (67/170 frames > 1 m, 39 > 1.5 m, 28 > 2 m;
+  offsets at z 25/22/19/17/14.2/13.4 = 1.91/2.37/0.64/0.22/1.19/1.10 m). It
+  still goes through the open centre: nearest horizontal approach to either
+  pillar 2.573 m, 0 frames touching a solid layer-1 collider (nearest solid
+  1.175 m); it passes only the non-solid layer-2 ZapTarget aim boxes of
+  `FunPickup5` and `FunPickup11`. The check's "stays on the bent main walk"
+  label tests only x inside -0.5..2.6, not path membership.
 
 ## 4. State dump (`godot/tools/qa/qa_370_dump.gd`, windowed, not a suite entry)
 
@@ -341,3 +364,28 @@ baseline. Key logs: `version_stamp` 9/0, `art_style` 0 failures
 (`art_style_smoke.gd` untouched; ceilings, exposure and fog pins untouched).
 `git status --short` was empty before and after the run. Version remains
 `godot-alpha.11.67`; no export or seal was made.
+
+## 8. 371 audit
+
+Full independent audit: `docs/qa/371-audit.md`. Own probe
+`godot/tools/qa/qa_371_frame.gd` (commit `482b455`); own clean extract of
+`b5ccbed`; own rebuilds. Corrections to this record:
+
+1. East and west still descriptions (above) were wrong: west clearly shows the
+   Sun Gate; east shows only a gold crest tip above the canopy.
+2. "Stays on the bent main walk" was false: holding W cuts across the grass up
+   to 3.042 m off the bowed centreline; it still passes cleanly through the
+   open centre with no pillar or solid-collider touch.
+3. `end_ground_gap=-1.480` came from `_ground_at` hitting the Explorer capsule,
+   not a prop; terrain gap is +0.022 m.
+4. Occlusion prose omitted the 2 forward way points (z14, z11) from its
+   breakdown; the 66-target list and 0-blocked result are correct. A broader
+   538-point sample shows only partial background silhouettes (tree crown
+   10/21, market pieces 3–7/45, bell 1/5) and 0 blocked on all key objects,
+   pickups, pads, portals, finds, lantern, stone circle, trunk and forward way.
+5. Minor precision: daisy top 1.255 m above origin, full mesh extent 1.266 m;
+   the gate's low moss tufts reach world x −2.091/3.105 (pillar faces alone
+   −2.87..−2.21 and 3.22..3.88); pickup-box nearest gap and daisy collider gap
+   vary a few mm with idle bob. Credits row wording "arched pale beam" was
+   corrected there (the beam is a straight box; the builder docstring still
+   says "arched" and was not edited so its SHA-256 stays valid).
