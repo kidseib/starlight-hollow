@@ -8,8 +8,9 @@ extends SceneTree
 ## replaces an older pending one, the playing story line plays whole, and the
 ## parked story line plays whole right after it ends. Queue depth stays 1
 ## (line_queue 0 plus the one pending slot), and the line_queue never grows.
-## Also checks that outside the opening arc a direct _record story line still
-## cuts a playing story line (old policy unchanged).
+## Also checks that outside the opening arc a non-story line still cuts a
+## playing story line (out-of-arc non-story policy unchanged; a story line
+## outside the arc now parks, see qa_402_story_outside_arc.gd).
 ##
 ## Not in run_suite.sh. Run:
 ##   Godot --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
@@ -463,13 +464,15 @@ func _run() -> void:
 		await _reset()
 
 	# ---------------------------------------------------------------- Case E
-	# Outside the opening arc the old policy is unchanged: a direct _record
-	# story line still cuts a playing story line. Light the sky lantern flag
-	# so the arc is over (same save flags the game uses).
+	# Outside the opening arc the non-story policy is unchanged: a non-story
+	# line (market quote) still cuts a playing story line. Light the sky lantern
+	# flag so the arc is over (same save flags the game uses). A story line
+	# outside the arc now parks; qa_402_story_outside_arc.gd covers that.
 	game.progress.story["star-lantern-lit"] = true
 	await _frames(3)
 	_check(not game._opening_arc(), "With star-lantern-lit saved the opening arc is over")
-	var e_tag := "outside_story_cuts"
+	var e_market: Array = game.catalog.hub.market.items[0].quote
+	var e_tag := "outside_non_story_cuts"
 	var e_index := rows.size()
 	_begin_case()
 	var e_story := await _start_line(e_tag, STORY)
@@ -478,10 +481,10 @@ func _run() -> void:
 	else:
 		await _wait_trigger(e_story)
 		var e_trigger := _now()
-		game._record(WORDS_LINE.duplicate())
+		game._record(e_market.duplicate())
 		await _frames(8)
 		var e_depth := _depth()
-		var e_late_row := _first_row_after(e_index, str(WORDS_LINE[0]), e_trigger)
+		var e_late_row := _first_row_after(e_index, str(e_market[0]), e_trigger)
 		var e_gap := (int(e_late_row.get("start_ms", 0)) - e_trigger) if not e_late_row.is_empty() else -1
 		await _wait_closed(e_story, int(e_story.get("clip_len_ms", 0)) + 2500)
 		var e_shown := int(e_story.get("shown_ms", -1))
@@ -489,14 +492,14 @@ func _run() -> void:
 		var e_whole: bool = e_shown >= e_len - TOL_MS
 		print("MEASURE396 case=%s playing=%s story=%s story_shown_ms=%d story_len_ms=%d story_whole=%s late_clip=%s late_started=%s late_gap_ms=%d pending=%s depth_at_trigger=%d" % [
 			e_tag, str(STORY[0]), str(STORY[0]), e_shown, e_len, str(e_whole),
-			str(WORDS_LINE[0]), str(not e_late_row.is_empty()), e_gap, _pending_clip(), e_depth,
+			str(e_market[0]), str(not e_late_row.is_empty()), e_gap, _pending_clip(), e_depth,
 		])
 		_check(not e_late_row.is_empty() and e_gap >= 0 and e_gap <= 300 and not e_whole,
-			"%s: outside the arc the later story line %s still cuts the story line (story shown %d/%d ms, new line started %d ms after trigger)" % [
-				e_tag, str(WORDS_LINE[0]), e_shown, e_len, e_gap,
+			"%s: outside the arc the later non-story line %s still cuts the story line (story shown %d/%d ms, new line started %d ms after trigger)" % [
+				e_tag, str(e_market[0]), e_shown, e_len, e_gap,
 			])
 		_check(_pending_clip() == "" and e_depth == 0,
-			"%s: outside the arc the later story line is not parked (pending=%s, depth=%d)" % [
+			"%s: outside the arc the non-story line is not parked (pending=%s, depth=%d)" % [
 				e_tag, _pending_clip(), e_depth,
 			])
 

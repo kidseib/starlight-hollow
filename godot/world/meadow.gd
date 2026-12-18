@@ -1332,10 +1332,14 @@ func _record(line: Array) -> void:
 	# parks in the one pending slot (queued_recording) and plays when the
 	# playing story line ends; a newer pending story line replaces an older one
 	# (388 rule, logged by _park_story_line).
-	if _opening_speech_protected() and voice.playing and _is_story_clip(_voice_stream_id()):
-		if _is_story_clip(parsed.clip):
-			_park_story_line(line, "story_waits")
-			return
+	# 402: the story-vs-story park rule now applies anywhere in play, not only
+	# in the armed opening arc. The non-story drop rule stays inside the arc;
+	# outside it a non-story line still cuts (and WAIT lines still queue above).
+	var story_playing := voice.playing and _is_story_clip(_voice_stream_id())
+	if story_playing and _is_story_clip(parsed.clip):
+		_park_story_line(line, "story_waits")
+		return
+	if _opening_speech_protected() and story_playing:
 		_note_speech_drop(parsed.clip, "non_story_cuts_story")
 		return
 	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
