@@ -1265,17 +1265,23 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 261: a wall-clock mark on the narrator's own path, so a stall frame at a
 	# line can be attributed from inside the call instead of guessed at.
 	var mark_started := Time.get_ticks_usec()
-	# 404: outside the opening arc a non-story line never cuts a playing story
-	# line. Most callers pass through _record, which drops it before _speak;
-	# this guards the direct _speak callers (station lines and Mossy's fact)
-	# and returns before the pending clear below, so a parked story line stays.
-	# Inside the arc _speak keeps its old behaviour (narration_smoke).
-	if not force and clip != null and voice.playing and not _opening_arc() \
-			and _is_story_clip(_voice_stream_id()):
+	# 404/406: a non-story line never cuts a playing story line anywhere in
+	# play. Most callers pass through _record, which drops it before _speak;
+	# this guards the direct _speak callers (station lesson lines and Mossy's
+	# fact) and returns before the pending clear below, so a parked story line
+	# stays. The pre-Play and direct-_begin_play harness carve-out stays through
+	# _opening_speech_protected(). A later non-story line also never cuts
+	# Leafwhisk while a story line is parked behind it (406).
+	if not force and clip != null and voice.playing:
 		var incoming := clip.resource_path.get_file().get_basename()
 		if not _is_story_clip(incoming):
-			_note_speech_drop(incoming, "non_story_cuts_story")
-			return
+			if _leafwhisk_story_waits():
+				_note_speech_drop(incoming, "leafwhisk_story_waits")
+				return
+			if (_opening_speech_protected() or not _opening_arc()) \
+					and _is_story_clip(_voice_stream_id()):
+				_note_speech_drop(incoming, "non_story_cuts_story")
+				return
 	# A find cuts in, but it must not swallow a story line that was holding for
 	# its turn: a forced line leaves `queued_recording` for its finish handler.
 	if not force:
@@ -1350,6 +1356,13 @@ func _record(line: Array) -> void:
 	if voice.playing and _is_story_clip(parsed.clip) \
 			and (_is_story_clip(_voice_stream_id()) or _is_leafwhisk_clip(_voice_stream_id())):
 		_park_story_line(line, "story_waits")
+		return
+	# 406: while the Leafwhisk clip plays with a story line parked behind it, a
+	# later non-story line must not cut Leafwhisk or clear the parked story
+	# line. It is dropped with its own reason; a newer story line still parks
+	# above (the story-vs-story single-slot rule).
+	if not _is_story_clip(parsed.clip) and _leafwhisk_story_waits():
+		_note_speech_drop(parsed.clip, "leafwhisk_story_waits")
 		return
 	# 404: a non-story line never cuts a playing story line anywhere in play and
 	# never clears a parked story line (this returns before _speak). The 392 arc
@@ -1445,6 +1458,17 @@ func _is_leafwhisk_clip(clip_id: String) -> bool:
 	if clip_id.is_empty():
 		return false
 	return clip_id == str(catalog.lines.whisk[0])
+
+
+## 406: true while the non-story Leafwhisk clip plays and a story line is
+## parked behind it in the one pending slot. A later non-story line must not
+## cut Leafwhisk or clear that parked story line; it is dropped instead.
+func _leafwhisk_story_waits() -> bool:
+	if not voice.playing or not _is_leafwhisk_clip(_voice_stream_id()):
+		return false
+	if not (queued_recording is Array) or queued_recording.is_empty():
+		return false
+	return _is_story_clip(str(queued_recording[0]))
 
 
 ## 382: park one opening line to play as soon as the speaking line finishes.
@@ -4019,6 +4043,13 @@ func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
 		return
 	if voice.playing:
+		# 406: while Leafwhisk plays with a story line parked behind it, a later
+		# non-story line is dropped instead of queued (the parked story line and
+		# Leafwhisk both stay whole). WAIT lines still wait in line_queue.
+		if _leafwhisk_story_waits() and not _is_story_clip(str(line[0])) \
+				and SpeechPolicy.of(line) != SpeechPolicy.Mode.WAIT:
+			_note_speech_drop(str(line[0]), "leafwhisk_story_waits")
+			return
 		# 392: in the opening arc no cut-style non-story line cuts or queues
 		# behind a playing story line: it is dropped. A WAIT conversation line
 		# still waits in line_queue (it never cuts). A story line waits in the

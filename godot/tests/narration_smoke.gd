@@ -14,6 +14,14 @@ func _run() -> void:
 	root.add_child(game)
 	await _frames(4)
 	game._enter()
+	# 406: a non-story line no longer cuts a playing story line inside the
+	# armed opening arc either. _enter() starts the opening story lines, so let
+	# them finish before testing the single voice channel below. Same intent
+	# and checks; wait-only.
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline and (game.voice.playing or not game.line_queue.is_empty() or not game.queued_recording.is_empty()):
+		await process_frame
+	await _frames(2)
 	var catalog: AdventureContent = game.catalog
 	var first: AudioStream = catalog.clip(catalog.lines.praise[0])
 	var second: AudioStream = catalog.clip(catalog.lines.retry[0])
