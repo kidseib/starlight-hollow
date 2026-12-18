@@ -93,6 +93,15 @@ What it cannot catch:
   rule still catches nested `godot/`, `build/`, `qa/`, `screenshots/`,
   `probe386` and `qa_40x/41x` names, but not a rogue root-level image added to
   the allowlist by hand.
+- A forged EXE carrying a synthetic PCK whose entry names equal the clean
+  listing passes (it checks names, not authentic export). Trailing bytes in
+  the directory region after the last entry are not checked. The header
+  format 4 / engine 4.7.2 / flags 2 are hard-coded, so a future Godot upgrade
+  needs a `check_pack.ps1` edit as well as an allowlist update.
+- The GitHub workflow `.github/workflows/godot-playtest.yml` exports with
+  `--export-release` directly and does not call `build.ps1` or
+  `check_pack.ps1`: the preset exclusion still applies there, the name
+  allowlist guard does not run in CI.
 - A legitimate new game file needs its name added to `pack_allowlist.txt`; the
   guard will refuse the build until it is (this is the exact clean-listing
   requirement, not a silent pass).
@@ -117,7 +126,10 @@ modified.
    **2,264 entries** = allowlist + 64 (32 `386-*.ctex` under
    `.godot/imported/` + 32 `godot/build/qa/.../386-*.png.import`). Guard on it:
    `unexpected=64 missing=0 forbidden=32`, `REFUSED ...`, exit 2. (Delta vs
-   clean sealed EXE: +42,609,488 B.)
+   clean sealed EXE: +42,609,488 B.) `old/run.log` also shows one earlier
+   old-preset export attempt at 18:17:37 UTC that exited 1; its error text
+   was overwritten by the successful 18:17:53 run, which produced the
+   artifact measured here.
 2. **Guard on the archived 410 first export.**
    `410-work/first-export-with-stray/StarlightHollow.exe`: 2,264 entries,
    `unexpected=64 missing=0 forbidden=32`, `REFUSED ...`, exit 2.
@@ -216,6 +228,11 @@ Not run in 412:
   that 411 booted: headless 37/0, window 38/0, GL fallback pass).
 - No human/child playtest, controller or audio hardware test.
 
+Closed by the 413 audit on `c690cb5`: the full suite ran and passed (76
+entries / 3,461 PASS / 0 FAIL / exit 0 / tree=clean) and a real `build.ps1
+-Gate build/qa/413` export succeeded with `PACK OK` 2,200 entries and the
+sealed EXE sha256 `45586650…` (byte-identical). See `docs/qa/413-audit.md`.
+
 ## 8. Files, logs, commits
 
 - Code commit `80afa0cf725d84d9a00bc805754c5b369db0304f` (`412: exclude nested
@@ -236,4 +253,7 @@ Not run in 412:
   Scratch `wt/` removed.
 - Open follow-up: when the next game asset/script is added, add its pack entry
   name to `pack_allowlist.txt` in the same commit that adds it, or the guard
-  will stop the export loudly.
+  will stop the export loudly. A Godot engine upgrade also needs the
+  hard-coded 4.7.2 header check in `check_pack.ps1` updated. The GitHub
+  workflow exports directly and does not run the guard (preset exclusions
+  still apply there); adding the guard to CI is a separate open item.
