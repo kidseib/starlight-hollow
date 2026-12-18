@@ -189,6 +189,37 @@ jobs:
           xvfb-run -a -s '-screen 0 1280x720x24' \
             "Godot_v${GODOT_VERSION}-stable_linux.x86_64" --path godot --audio-driver Dummy \
             --resolution 1280x720 --script res://tests/cinematic_smoke.gd
+      - name: Speech-guard probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          engine="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          probes=(
+            qa_404_story_protection
+            qa_406_story_gaps
+            qa_408_parked_clip_guard
+          )
+          failed=0
+          for probe in "${probes[@]}"; do
+            echo "::group::Speech guard: ${probe}"
+            start=$(date +%s)
+            if "$engine" --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
+              --script "res://tools/qa/${probe}.gd"; then
+              code=0
+            else
+              code=$?
+            fi
+            wall=$(( $(date +%s) - start ))
+            echo "SPEECH_GUARD ${probe}: exit=${code} wall=${wall}s"
+            echo "::endgroup::"
+            if [ "$code" -ne 0 ]; then
+              failed=$((failed + 1))
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::${failed} speech-guard probe(s) failed; nothing is uploaded."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: Starlight-Hollow-Godot-Windows-x64
