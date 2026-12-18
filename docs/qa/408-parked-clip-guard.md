@@ -57,7 +57,13 @@ func _parked_story_waits_reason() -> String:
   cleared. WAIT lines still queue in `line_queue` above both branches.
 - `_queue_or_record`: a non-story non-WAIT line arriving while
   `_parked_story_waits()` is true is dropped with the same reason instead of
-  being queued. A story line arriving in that state parks (story-vs-story rule).
+  being queued (this drop guard has no arc gate). A story line arriving in that
+  state parks (story-vs-story rule) inside `_opening_speech_protected()` (armed
+  arc); outside the protected arc `_queue_or_record` still appends a story line
+  to `line_queue` as before (409 audit case K: parked `opening-lantern-words`
+  plays whole, then the queued `moss-light-meadow` plays whole gap 0).
+- `_leafwhisk_story_waits()` is kept as a wrapper but has no callers in tracked
+  code after 408; the three guards call `_parked_story_waits()` directly.
 - `_finish_recording` is unchanged: it drains `queued_recording` first, so the
   parked story line starts right after the playing clip ends and plays whole.
 
@@ -83,16 +89,20 @@ func _parked_story_waits_reason() -> String:
   one slot instead of cutting the clip and clearing the slot. This is the
   existing single-slot replace rule extended to the new state; without it the
   story-vs-story rule would fail in the state this piece creates.
-- **No arc gate.** Like the 406 Leafwhisk guard, the new check has no
-  `_opening_arc()` / `_opening_speech_protected()` gate; it applies wherever
-  the state exists (armed arc, pre-Play arc, direct-`_begin_play()` harness,
-  outside the arc). Outside the arc, the game's own arc-only producers are the
-  only paths that park a story line behind a clip, and those park behind
-  Leafwhisk (or behind a story line, covered by 404/396). So outside the arc
-  the general rule is reachable naturally only through Leafwhisk; the probe's
-  outside-arc `opening-spark-hint` case seeds `queued_recording` with the story
-  line to exercise the rule in that state. This is stated plainly because that
-  outside-arc state is not produced by normal gameplay today.
+- **No arc gate on the drop guards.** Like the 406 Leafwhisk guard, the
+  `_parked_story_waits()` drop checks in `_speak`, `_record` and
+  `_queue_or_record` have no `_opening_arc()` / `_opening_speech_protected()`
+  gate; they apply wherever the state exists (armed arc, pre-Play arc,
+  direct-`_begin_play()` harness, outside the arc). The story-park extension in
+  `_record` also has no gate, but the same extension in `_queue_or_record` sits
+  inside `if _opening_speech_protected():` (see §2). Outside the arc, the
+  game's own arc-only producers are the only paths that park a story line
+  behind a clip, and those park behind Leafwhisk (or behind a story line,
+  covered by 404/396). So outside the arc the general rule is reachable
+  naturally only through Leafwhisk; the probe's outside-arc `opening-spark-hint`
+  case seeds `queued_recording` with the story line to exercise the rule in that
+  state. This is stated plainly because that outside-arc state is not produced
+  by normal gameplay today.
 - **Narrower rule not chosen.** Keeping the guard to Leafwhisk plus
   `opening-spark-hint` would leave the same gap open for any other clip that
   ever plays while a story line is parked (for example a zone lantern line or
@@ -184,8 +194,10 @@ Scripts `godot/build/qa/408-work/run_regress408.ps1` and `run_rest408.ps1`
 | `qa_380_flow.gd` | 12 / 0, exit 0 | 55 s | unchanged; stderr 0 B |
 
 The `qa_386` first-run failure is the same known marginal puff-hint badge
-timing seen in 400 (1499 ms), 404 (1496 ms), 405 (1496 ms) and 406 (1499 ms);
-408 does not touch that code path. Both logs are in
+timing seen in 400 (1499 ms, `build/qa/386/flow-400/flow.log`), 405's audit
+first run (1496 ms) and 406's first run (1499 ms); 404's own run passed at
+1546 ms (record 1544 ms), 407's passed at 1610 ms, and 408 does not touch that
+code path. Both logs are in
 `408-work/regress/probe386/` and `probe386-rerun/`.
 
 ## 6. Smokes on `1b296de`
@@ -229,11 +241,15 @@ Console `408-work/suite-console-clean.log`: 76 entries `ok`, 0 `FAIL`,
 `git status --porcelain` was empty before and after.
 
 History: an earlier run on `1b296de` gave the same counts (`entries=76`,
-`pass-lines=3461`, `fail-lines=0`, `exit=0`, `SUITE PASSED`) but reported
-`tree=dirty` because the new untracked record file existed during that run
-(console `408-work/suite-console.log`). The record was committed (`319c0e0`)
-and the suite was rerun on the clean committed tree; the result above is that
-clean rerun.
+`pass-lines=3461`, `fail-lines=0`, `exit=0`, `SUITE PASSED`); its console is
+preserved at `408-work/suite-console.log` (mtime 16:10:41 UTC, before commit
+`319c0e0` at 16:11:27 UTC; byte-identical to the clean rerun console, which
+carries no tree status). That earlier run reported `tree=dirty` because the new
+untracked record file existed during it; the earlier
+`godot/build/qa/408/suite-summary.txt` was overwritten by the clean rerun, so
+the dirty state itself is not on disk now (409 audit §8). The record was
+committed (`319c0e0`) and the suite was rerun on the clean committed tree; the
+result above is that clean rerun.
 
 ## 8. 11.72 seal and zip
 
@@ -268,9 +284,19 @@ not changed (`godot-alpha.11.72`). The seal and zip were only read.
   cuts it (unchanged).
 - WAIT lines still queue in `line_queue` while a clip plays with a parked story
   line (they do not cut the clip nor clear the parked story line); the probe
-  does not interleave a WAIT line in the new `opening-spark-hint` state.
+  does not interleave a WAIT line in the new `opening-spark-hint` state. The
+  409 audit measured that a WAIT line queued in that armed-arc state stays in
+  `line_queue` after the parked zone lantern owner line ends (existing 382
+  finish guard: opening arc, opening not ready, opening voice clip just ended);
+  this is the same guard 393 recorded for a WAIT line behind
+  `opening-lantern-words`.
 - FORCE non-story lines are dropped in the parked state (same trade-off as
   406); the probe does not add a FORCE case for the non-Leafwhisk state.
+- The probe covers the replace case through `_record` only; the 409 audit's own
+  checks cover `_queue_or_record` (replace in the armed arc, queue outside it),
+  direct `_speak`, WAIT, FORCE and the carve-out. Its Classification PASS label
+  prints `call-site-648cb2db` in both groups (print typo); the check asserts
+  `not _is_story_clip("call-site-648cb2db")`.
 - The 406 trade-offs stay: the shape station's prompt/praise/retry/hint voice
   is dropped, not delayed, while a story line plays in the armed arc.
 - Pre-existing `quest_campaign_smoke` Words page pickup timing sensitivity
