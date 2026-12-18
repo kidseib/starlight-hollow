@@ -28,7 +28,7 @@ hold, the arc zone-intro park, the 392 owner-slot rule
 (`owner_slot_full_story`), `_queue_or_record`, `_on_island_narrated`, and the
 380/382/386/388/392/396/402 protections and timing numbers.
 
-## 2. Rule 1: a non-story line never cuts a playing story line anywhere in play
+## 2. Rule 1: a non-story line never cuts a playing story line anywhere in play (through `_record`, and direct `_speak` outside the arc)
 
 The 392 drop rule (`_note_speech_drop(parsed.clip, "non_story_cuts_story")`)
 was gated on `_opening_speech_protected()`. In `_record` the guard is now:
@@ -62,7 +62,9 @@ pending clear. Inside the opening arc `_speak` keeps its old behaviour. The
 first smoke pass had the guard active in the armed arc too and
 `narration_smoke` failed 4 checks (its direct `_speak` calls were dropped
 behind `story-open-three`); the guard was restricted to outside the arc, and
-the smoke passes 6 PASS / 0 FAIL / exit 0.
+the smoke passes 6 PASS / 0 FAIL / exit 0. Inside the armed arc only
+`station.narrated` (shape station lesson lines) reaches `_speak`, and it can
+still cut a playing story line there (see §9; 405 measured 302/2889 ms).
 
 **Arrival objective (`_story_intro`, `4e48ea1`).** When `island.regional_ending`
 is pending and the island quest is not complete, `_story_intro` replaces the
@@ -106,7 +108,8 @@ whole; at its end `_finish_recording` drains `queued_recording` first, so the
 story line starts after Leafwhisk ends and plays whole. Forced story lines park
 the same way. This applies in the armed arc and outside it. The non-story
 cut policy for other speakers (a non-story line meeting Leafwhisk) is
-unchanged.
+unchanged: a later non-story line while Leafwhisk still plays cuts Leafwhisk
+and clears a story line parked behind it (see §9; 405 measured 436/4111 ms).
 
 ## 4. Probe `godot/tools/qa/qa_404_story_protection.gd`
 
@@ -210,9 +213,12 @@ Smokes (`godot/build/qa/404-work/run_smokes_final.ps1`, logs
 | `narration_smoke` | 6 / 0 | 0 |
 | `opening_quiet_smoke` | 6 / 0 | 0 |
 
-An earlier regress/smoke pass on `e75f22c` gave the same counts
-(`godot/build/qa/404-work/regress/`, `.../smokes/`); the runs above are the
-final-tree evidence after `4e48ea1`.
+The earlier smoke pass on `e75f22c` gave the same counts
+(`godot/build/qa/404-work/smokes/`). The earlier regress pass
+(`godot/build/qa/404-work/regress/`) has complete logs with the same counts
+for seven probes, but its `probe402/probe.log` stops after a `SPEECH388 park`
+line with no QA result and its `regress.log` holds only an interrupted start
+line, so the `regress2` runs above are the evidence for all eight.
 
 ## 7. Full suite on the clean committed tree
 
@@ -273,10 +279,13 @@ godot/project.godot` empty). The seal and zip were only read.
   opening arc before `play_started_ms` is set, a non-story line can still cut a
   story line (narration_lifecycle_smoke behaviour). Real play always sets
   `play_started_ms` in `_enter()`.
-- Inside the armed opening arc `_speak`'s direct callers (`station.narrated`,
-  `MOSSY_FACT`) keep their pre-404 behaviour; the new `_speak` guard applies
-  only outside the arc. Direct `_record` lines in the arc are governed by the
-  unchanged 392/396/402 guards.
+- Inside the armed opening arc `_speak`'s direct callers keep their pre-404
+  behaviour; the new `_speak` guard applies only outside the arc. Both
+  `MOSSY_FACT` call sites are already gated `if not _opening_arc()`, so in the
+  arc only `station.narrated` (shape station lesson lines) reaches `_speak`,
+  and it can still cut a playing story line there (405 measured 302/2889 ms);
+  `narration_smoke` relies on that old direct `_speak` cut in the arc. Direct
+  `_record` lines in the arc are governed by the unchanged 392/396/402 guards.
 - A non-story arrival guide that meets a playing story line now queues as WAIT
   in `line_queue` and speaks after the story line ends; this changes its timing
   (not its eventual speech) and was only exercised in the Words arrival by the
@@ -289,7 +298,11 @@ godot/project.godot` empty). The seal and zip were only read.
   not changed; the probes cover the named cases, not every queue interleaving.
 - No child or human playtest, no voice listening, no controller/touch/ROG Ally
   hardware run. No version bump, stamp, export, rebuild, seal or zip change;
-  the shipped 11.72 pack does not contain this change or any probe.
+  the shipped 11.72 pack does not contain this change or any of the new
+  probes/tools/tests (the pack still carries the 11 pre-existing
+  `world/qa_*.gd` scripts plus their `.remap`/`.gdc` files, including the
+  pre-400 `world/qa_first_five.gdc`, as recorded in 399/403; 405 re-checked
+  2,200 entries, 0 `tests/`, 0 `tools/`, 0 new probe entries).
 - `qa_404` extends `SceneTree` directly (like `qa_402`), so it has no `qa_base`
   script-error guard; it prints its own `QA qa_404` count and exits 1 on
   failure. `qa_404` is not in `run_suite.sh`.
