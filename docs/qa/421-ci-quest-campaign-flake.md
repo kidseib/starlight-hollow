@@ -59,13 +59,13 @@ Note: this step runs `--headless` on Linux; it does not use xvfb (xvfb is used o
 What the probe does on Words (`quests.json`, quest `words-story-pages`, ordered story):
 
 - Items in order: `words-page-sun` at `[-9, 0, 24]`, `words-page-dog` at `[9, 0, 23]`, `words-page-hat` at `[-4, 0, 21]`; target `QuestTarget` at `[0, 0, 18]`.
-- Every item gets a `ZapTarget` box (`1.5 × 2.0 × 1.5`, at `(0, 0.9, 0)`, layer 2) as a direct child; `FunPickup*` collectibles (`fun_pass.gd`) are also `ZapTarget`s (`1.0` box) and float along the route.
+- Every item gets a `ZapTarget` box (`1.5 × 2.0 × 1.5`, at `(0, 0.9, 0)`, layer 2) as a direct child; item nodes also bob in y (`±0.08 m`, 2.1 rad/s) and rotate around y (`0.45 rad/s`) in `island_quest.gd` `tick()` lines 115–117. `FunPickup*` collectibles (`fun_pass.gd`) are also `ZapTarget`s (`1.0` box, or `1.25` for big pickups where `i % 6 == 0`, which includes `FunPickup0`); their nodes bob in y (`±0.11 m`, line 176) and rotate around y (`1.2 rad/s` for index 0, line 177). [422 audit: corrected box size and added the rotations.]
 - `_stance(node)` tries 8 spots 4.2 m from the node and returns at the first spot whose aim ray hits **any** `ZapTarget` (`if hit is ZapTarget: return`). `_pickup` then presses E once: `_zap(point)` = `_aim`, `KEY_E` down for 3 frames, up, wait 17 frames. The explorer's E is edge-triggered: `_input` sets `pending_zap = true`; `_physics_process` recomputes the aim ray, picks `current_target`, then zaps it (and clears `pending_zap`).
-- In the Words zone, `FunPickup0` sits at about `(-9, y, 24.88)`, between the angle-0 stance `(-9, y, 28.20)` and the sun page's box front at `z = 24.75`. `fun_pass.gd` `_process` line 176 bobs it: `node.position.y = base.y + sin(_time * 2.7 + i * 1.13) * 0.11`. For part of its 2.33 s cycle its box crosses the ray to the centre of the sun page.
-- When the bob phase at the moment of the press is at that crossing, `_stance` returns angle 0 because the first `ZapTarget` on the ray is `FunPickup0`, and the single E press zaps `FunPickup0` (it is collected; the orb disappears). From the next frame the ray cleanly hits `words-page-sun`, but `pending_zap` was already consumed and E is not held-repeat, so the page is never picked up. `carrying` is empty, so the first check fails; the cascade follows (`places` fails, dog and hat are picked up but rejected in order, the Words quest never completes, stars/save/reload checks fail, the arch to Hollow is locked, `game.island` stays Meadow on reload, `game.island.wishing_lights` is `null`, and line 112 `game.island.wishing_lights.book.visible` raises SCRIPT ERROR). The error aborts the `_run` coroutine before `quit()` is reached; the SceneTree stays alive with nothing to end it, so the job hangs to its 20-minute timeout.
-- Why it is intermittent: whether the bob is at the crossing when the press lands depends on the wall-clock pace of the preceding lines/voice (frame count at the arrival guide wait is fixed by physics frames, but the speech queue and CPU load are real-time). The old probe's single press and "any ZapTarget" stance check turn that into a flake.
+- In the Words zone, a read-only audit probe measured `FunPickup0` at `(-8.6189, y, 24.1876)`, base y `0.9755`. The angle-0 stance is `(-9, 0.20, 28.20)` and aims at the sun page node `(-9, 0.10, 24)`; the aim ray runs at `x = -9` and `y ≈ 1.11` through both boxes. The orb box (`1.25` cube) rotates with its node at `1.2 rad/s`; its front face along that ray is at `z ≈ 24.69–24.81`. The sun page box (`1.5 × 2.0 × 1.5`) rotates at `0.45 rad/s`; its front face along the same ray is at `z ≈ 24.75–25.06` (flat face to corner). The y-bobs do not move either box off the ray: both vertical spans contain `y ≈ 1.11` at every bob phase. What changes is which **rotating** front face is nearer: the page wins when its corner faces the stance, the orb wins when the page's flat face faces the stance and the orb's turned face is in front. Measured hit points confirm this: passing runs hit the page's own `ZapTarget` at `z = 25.05` and `24.91`; failing runs hit `FunPickup0` at `z = 24.82–24.89`. [422 audit: this replaces the earlier 'bob ±0.11 crosses the ray in its 2.33 s cycle' explanation, which was wrong.]
+- When the rotation phases at the moment of the press put the orb's front face ahead of the page's, `_stance` returns angle 0 because the first `ZapTarget` on the ray is `FunPickup0`, and the single E press zaps `FunPickup0` (it is collected; the orb disappears). From the next frame the ray cleanly hits `words-page-sun`, but `pending_zap` was already consumed and E is not held-repeat, so the page is never picked up. `carrying` is empty, so the first check fails; the cascade follows (`places` fails, dog and hat are picked up but rejected in order, the Words quest never completes, stars/save/reload checks fail, the arch to Hollow is locked, `game.island` stays Meadow on reload, `game.island.wishing_lights` is `null`, and line 112 `game.island.wishing_lights.book.visible` raises SCRIPT ERROR). The error aborts the `_run` coroutine before `quit()` is reached; the SceneTree stays alive with nothing to end it, so the job hangs to its 20-minute timeout.
+- Why it is intermittent: whether the orb or the page is in front when the press lands depends on the two Y-rotation phases at arrival; those are set by the wall-clock pace of the preceding lines/voice and CPU load (the arrival guide wait is a fixed physics frame count, but the speech queue is real-time). The old probe's single press and "any ZapTarget" stance check turn that phase race into a flake. [422 audit: rotation phases, not the y-bob period.]
 
-Measured evidence with a lightweight instrumented copy (in-memory ring buffer, printed only on failure; `godot/build/qa/421-work/dbg2_smoke.gd`, 8 parallel headless runs with CI flags): 2/8 runs failed with the same cascade; both dump the interception:
+Measured evidence with a lightweight instrumented copy (in-memory ring buffer, printed only on failure; `godot/build/qa/421-work/dbg2_smoke.gd`, 8 parallel headless runs with CI flags): **4/8 runs failed** (run2–run5), each 100 PASS / 1 FAIL with exit 1 and the same interception dump. This instrumented copy stops at the missed sun pickup (`quit(1)` at `dbg2_smoke.gd:342`); it does not reach the later cascade. The full cascade (16 FAIL, the `book` SCRIPT ERROR, no exit) was measured separately in the 6-process `par/` batch below. 4/8 passed 214/0. Sample dumps (run4, run5):
 
 ```
 DBG421REC 1580 stance words-page-sun angle=0 hit=ZT:FunPickup0[@StaticBody3D@9784:<...>] at=(-9.00,1.10,24.82) epos=(-9.00,0.20,28.20)          (run4)
@@ -83,7 +83,7 @@ DBG421REC 1590 zap-f3 ... cur=ZT:words-page-sun[...] ap=(-9.00,1.12,24.75)
 DBG421REC 1607 pickup-post words-page-sun carry= placed=[] ...
 ```
 
-In passing runs the same stance line reads `hit=ZT:words-page-sun[...]` and the press takes the page. The runtime did the right thing (zapped the first `ZapTarget` on the ray); no runtime or content change is indicated or made.
+In passing runs the press takes the page. A separate read-only probe of the old code measured the stance ray hitting the page's own `ZapTarget` (`is_page=true`, `is_orb=false`, `fun0_taken=false`, hit at `z = 25.05` / `24.91`), then the press carrying `words-page-sun`. The runtime did the right thing (zapped the first `ZapTarget` on the ray); no runtime or content change is indicated or made.
 
 ## 3. Change (`godot/tests/quest_campaign_smoke.gd` only, +77/−12)
 
@@ -105,18 +105,18 @@ All logs are in gitignored `godot/build/qa/421-work/`.
 |---|---|
 | Before, single | exit 0, 34 s, 214 PASS / 0 FAIL (baseline) |
 | Before, 6 processes in parallel | 3/6 failed with the identical Words cascade, the `book` SCRIPT ERROR and no exit (killed by `timeout 300`); 3/6 exit 0, 214/0 |
-| Before, instrumented ring-buffer copy, 8 in parallel | 2/8 failed with the `FunPickup0` dump above; 6/8 pass |
+| Before, instrumented ring-buffer copy, 8 in parallel | 4/8 failed with the `FunPickup0` interception (each 100 PASS / 1 FAIL, early `quit(1)`); 4/8 exit 0, 214/0 |
 | After final code, single, run2 | exit 0, 31 s, 214 PASS / 0 FAIL |
 | After final code, 8 in parallel (`final_par/run1..8.log`) | **8/8 exit 0, 214 PASS / 0 FAIL** each |
 | After first fix, 8 in parallel (`after_par/`) | 8/8 exit 0, 214 PASS / 0 FAIL |
 
-The failing runs did not fail at the same point on every run; that is the nature of the bob-phase race. The 6- and 8-way parallel runs simply load the CPU and change the wall-clock pace of the speech queue relative to the fixed physics frames; the failure text and backtrace match CI attempt 1.
+The failing runs did not fail at the same point on every run; that is the nature of the rotation-phase race. The 6- and 8-way parallel runs simply load the CPU and change the wall-clock pace of the speech queue relative to the fixed physics frames; the failure text and backtrace match CI attempt 1.
 
 ### Real display (no `--headless`; `--fixed-fps 60 --path godot`, Windows D3D12 Forward+, AMD Radeon Graphics)
 
 | Run | Result |
 |---|---|
-| Before (copy of `HEAD:godot/tests/quest_campaign_smoke.gd` run as `res://build/qa/421-work/before_display_smoke.gd`) | exit 124 at the 200 s `timeout`, 180 PASS, FAILs `Solved the meadow shape sign with controls` and `Arrival speaks the adventure objective in words`, then `SCRIPT ERROR: Invalid access to property or key 'book' on a base object of type 'Nil'.` at old line 112 and the process kept running (Words page pickups/placements passed in this run by bob phase) |
+| Before (copy of `HEAD:godot/tests/quest_campaign_smoke.gd` run as `res://build/qa/421-work/before_display_smoke.gd`) | exit 124 at the 200 s `timeout`, 180 PASS, FAILs `Solved the meadow shape sign with controls` and `Arrival speaks the adventure objective in words`, then `SCRIPT ERROR: Invalid access to property or key 'book' on a base object of type 'Nil'.` at old line 112 and the process kept running (Words page pickups/placements passed in this run by rotation phase) |
 | After first fix only (aim fix + nil guard + logger) | exit 1, 94 s, 210 PASS / 4 FAIL (`Solved the meadow shape sign with controls`, `Arrival speaks the adventure objective in words`, `Repeat visits restore the celebration book and music`, `The celebration book stays replayable after reload`), no hang — the nil dereference had been turned into clean FAILs |
 | After final code (adds `_wait_active` and the bounded Hollow-reload wait) | **exit 0, 89 s, 214 PASS / 0 FAIL**, no SCRIPT ERROR |
 
@@ -148,7 +148,7 @@ The failing runs did not fail at the same point on every run; that is the nature
 
 ## 7. What is not proven
 
-- The root-cause mechanism is proven from the instrumented runs and the reproduction on Windows with the same flags, not from a Linux debugger on the CI runner itself; CI shows the same failure text, line numbers and hang.
+- The interception mechanism (probe `_stance` accepted any ZapTarget; one E press took the orb) is proven from the instrumented runs and the reproduction on Windows with the same flags, not from a Linux debugger on the CI runner itself; CI shows the same failure text, line numbers and hang. The exact competition between the rotating orb and page boxes is from source plus measured hit points/positions, not from a Linux debugger.
 - Local stress runs are small samples (6 plain, 8 instrumented before; 8 + 8 after), not a statistical flake rate. The 8 parallel after runs are one batch each on this 12-core machine.
 - The fail-fast exit on SCRIPT ERROR was proven with a small copy of the same logger/watch code, not by forcing the full campaign probe to hit a script error after the fix.
 - The probe now waits up to 150 frames for a clear ray per attempt and up to 15 s for the Hollow reload on the failure path; a genuinely blocked or missing target still fails the same checks after those bounds.
@@ -158,3 +158,11 @@ The failing runs did not fail at the same point on every run; that is the nature
 ## 8. Next item before the January freeze
 
 Run the release path (a `[release]` push or a manual dispatch of `adventure-alpha-release`) to prove the package → release upload from a green `windows-preview` on this tree, and boot-check the downloaded 11.74 artifact; the Import-step hang that blocked that run is now fixed and proven on attempt 1. Then continue the mission roadmap.
+
+## 9. 422 audit corrections (18 December 2026)
+
+Independent audit `docs/qa/422-audit.md` checked the logs and source and corrected these record errors (docs only; no code changed):
+
+1. **Failure count and outcome in §2 and §4:** the `dbg2` instrumented 8-parallel batch had **4/8 failures** (run2, run3, run4, run5), each 100 PASS / 1 FAIL and exit 1 with the same `FunPickup0` interception dump; 4/8 passed 214/0. The instrumented copy stops early (`quit(1)` at the missed sun pickup) and did not run the later cascade/SCRIPT ERROR/hang; that cascade is from the plain 6-parallel `par/` batch (3/6 failed, 16 FAIL, SCRIPT ERROR, no exit).
+2. **Cause detail in §2:** `FunPickup0` is at `(-8.6189, y, 24.1876)` with base y `0.9755` and a `1.25` box, not at about `(-9, 24.88)` with a `1.0` box. The failure is a race between two rotating Y-facing boxes (the page box at `0.45 rad/s`, the orb box at `1.2 rad/s`), not the `±0.11 m` y-bob crossing the ray in a 2.33 s cycle; the y-bobs never move either box off the ray. Passing runs measured the ray on the page's own `ZapTarget`.
+3. The code fix, 214 checks and GitHub run result stand as recorded; the interception (probe stance accepted any `ZapTarget` + one E press took the orb) is proven.

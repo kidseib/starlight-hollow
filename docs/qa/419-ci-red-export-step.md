@@ -4,6 +4,7 @@ Date: 18 December 2026
 Branch: `godot-development`
 Start HEAD = origin: `9b4b6bc60c4df0ac757b18efcbceb1e440054424`
 Version: `godot-alpha.11.74`
+Commits: `f5c0d41` (code: `qa_playthrough_a.gd` +30/−5, `qa_complete_campaign.gd` +15/−4; total +45/−9), `7e0bd72` and `b77c800` (docs). The brief listed only the two docs commits. [422 audit]
 Files changed: `godot/tools/qa/qa_playthrough_a.gd`, `godot/tools/qa/qa_complete_campaign.gd` (test probes only)
 Not changed: any game/runtime script, `VERSION`, `project.godot`, `.github/workflows/godot-playtest.yml`, `check_pack.ps1`, `pack_allowlist.txt`, export presets, `build.ps1`, seals or zips. No new build.
 
@@ -47,7 +48,7 @@ The step uses `shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}`, so t
 
 and then six more smokes and the Windows release export. There is no explicit step timeout. The probe uses only Godot APIs and `res://` paths (no OS paths, no display or font dependency, no file reads), so no Linux-only difference was found in it. The failure is a state/logic failure in the probe, not a CI-environment difference: the same Godot version (`4.7.2.stable.official.ed1daf0bf`) on Windows with the same flags failed with the same 5 lines.
 
-Note on the brief: the "passes 214/0 in the 414 gate" line belongs to `godot/tests/quest_campaign_smoke.gd` (`quest_campaign.log`: 214 PASS / 0 FAIL). `qa_complete_campaign.gd` is not in `godot/tools/qa/run_suite.sh`, not in `build.ps1`, and has no 414 log; its only caller is workflow line 140. It also extends `qa_playthrough_a.gd`, which no other script uses. That is why it drifted red with no local gate noticing.
+Note on the brief: the "passes 214/0 in the 414 gate" line belongs to `godot/tests/quest_campaign_smoke.gd` (`quest_campaign.log`: 214 PASS / 0 FAIL). `qa_complete_campaign.gd` is not in `godot/tools/qa/run_suite.sh`, not in `build.ps1`, and has no 414 log (`docs/qa/414-cut-11.74.md` ran `qa.ps1 -Out build/qa/414` without `-Campaign`; no `414/campaign` folder exists). Its only caller is workflow line 140: **this is wrong** — `godot/tools/qa/windows/qa.ps1` also runs it under the optional `-Campaign` switch (lines 213–237). It also extends `qa_playthrough_a.gd`, which no other script uses. That is why it drifted red with no local gate noticing. [422 audit correction]
 
 ## 3. Local reproduction, before any change
 
@@ -73,7 +74,7 @@ Fix: hold `KEY_E` and loop up to 6 rounds: pick the nearest remaining tangle, `_
 
 In `_finish_chapter()`, `grove-letter-n` did `await _jump()` then `await _frames(65)`. Debug instrumentation (removed before commit) showed at frame 65 the player was still at y=1.699, vy=-5.40, `floor=false`; the game carried the letter at frame 73 after `_jump()` returned. The letter was not yet carried when the check ran.
 
-Fix: replace `await _frames(65)` with a bounded wait of up to 240 physics frames that stops when `quest.carrying == id`; keep `_check(quest.carrying == id and entry.done, "Rescued and carried " + id)`. The spring trigger and check are unchanged.
+Fix: replace `await _frames(65)` with a bounded wait of up to 240 physics frames that stops when `quest.carrying == id`. **Defect found by 422 audit:** the copied line `_check(quest.carrying == id and entry.done, "Rescued and carried " + id)` also moved from 2 tabs to 3 tabs (line 171 → line 196), inside the `else:` branch. It now runs only for `grove-letter-u` and `grove-letter-n`; the old line also ran for `grove-letter-s` (`fixed-headless/run.log:136` has `PASS: Rescued and carried grove-letter-s`; new logs have only u/n, see §9). The claim 'keep the check / check unchanged' is false. The spring trigger and wait are otherwise unchanged.
 
 ### C. The probe never stamped its own completion
 
@@ -85,9 +86,9 @@ Intermediate local run with A, B and C fixed (`godot/build/qa/419-work/fixed-hea
 
 ### D. The Listen check was stale against the 11.19 opening arc
 
-`godot/world/meadow.gd` `_guide()` starts with `if _opening_arc(): return` (introduced in `8aa45d7` 2026-12-07, narrowed in `16f7f73` and `392`). `_opening_arc()` is `island.id in ["meadow", "grove", "words"] and not progress.story.get("star-lantern-lit", false) and progress.story.get("opening-lantern-ask", false)`. By design (`16f7f73`: "only the lit lantern ends it") the opening stays quiet until the Starlight Lantern in Words is lit. `qa_complete_campaign.gd` starts a fresh save, hears Honey's ask, and never picks up the wick or lights the lantern, so it stays inside the opening arc for all four chapters. Read-only debug prints (removed) showed after `_tap(KEY_R)`: `progress.next_island()` correct, no close lesson, `explorer.current_target` null, and `game.navigation` unchanged (falls/peaks `(0, 0, 4.0)`, words/cove `(inf, inf, inf)`). So Listen was deliberately quiet, not broken; the check expected the pre-11.19 guide.
+`godot/world/meadow.gd` `_guide()` starts with `if _opening_arc(): return` (introduced in `8aa45d7` 2026-12-07, narrowed in `16f7f73`; commit `acf6335`, piece 392, changed opening speech protection, not `_guide()` or `_opening_arc()`) [422 audit]. `_opening_arc()` is `island.id in ["meadow", "grove", "words"] and not progress.story.get("star-lantern-lit", false) and progress.story.get("opening-lantern-ask", false)`. By design (`16f7f73`: "only the lit lantern ends it") the opening stays quiet until the Starlight Lantern in Words is lit. `qa_complete_campaign.gd` starts a fresh save, hears Honey's ask, and never picks up the wick or lights the lantern, so it stays inside the opening arc for all four chapters. Read-only debug prints (removed) showed after `_tap(KEY_R)`: `progress.next_island()` correct, no close lesson, `explorer.current_target` null, and `game.navigation` unchanged (falls/peaks `(0, 0, 4.0)`, words/cove `(inf, inf, inf)`). So Listen was deliberately quiet, not broken; the check expected the pre-11.19 guide.
 
-Runtime is not changed. Fix in `qa_complete_campaign.gd`: capture the arch position and `game.navigation` before `await _tap(KEY_R)`. If `game._opening_arc()` is true, check `game.navigation == guide_before and game.navigation != arch_at` ("Listen keeps the opening arc quiet"); otherwise keep the old positive check `game.navigation.is_equal_approx(arch_at)` ("Listen guides the player to the next campaign arch"). Each chapter still has two checks (HUD goal name + Listen behaviour), 109 checks in total, no check deleted and no gate loosened.
+Runtime is not changed. Fix in `qa_complete_campaign.gd`: capture the arch position and `game.navigation` before `await _tap(KEY_R)`. If `game._opening_arc()` is true, check `game.navigation == guide_before and game.navigation != arch_at` ("Listen keeps the opening arc quiet"); otherwise keep the old positive check `game.navigation.is_equal_approx(arch_at)` ("Listen guides the player to the next campaign arch"). Each chapter still has two checks (HUD goal name + Listen behaviour), and this run logs 109 checks. **The claim 'no check deleted' is false**: the §4B edit also removed the `grove-letter-s` `Rescued and carried` check from execution (see §9). No Listen check or gate was loosened.
 
 Coverage note: this probe never lights the Starlight Lantern, so it now exercises the opening-arc quiet rule and does not exercise the positive "Listen guides to the next campaign arch" line (the `else` branch remains for a route that leaves the arc). No other test in the repo mentions that exact check. Positive Listen guidance outside the opening arc is covered only by code inspection here; a follow-up probe on a normal-campaign save that never heard Honey's ask, or a route that lights the lantern, would restore positive coverage. `qa_opening_loop.gd` is the existing probe that covers the opening arc through the wick and lantern.
 
@@ -102,7 +103,7 @@ PASS: Listen keeps the opening arc quiet   (x4, falls / peaks / words / cove)
 QA qa_complete_campaign: 109 check(s), 0 failure(s), 51 s
 ```
 
-Exit code 0. None of `ERROR`, `WARNING`, `SCRIPT ERROR`, `FAIL`, `DEBUG419` appears in the log. `--check-only` parse on both scripts exits 0 with no error lines. The diff is +45/−9 lines in two files; the temporary `DEBUG419` prints and `reached` variable were removed before this run and commit.
+Exit code 0. None of `ERROR`, `WARNING`, `SCRIPT ERROR`, `FAIL`, `DEBUG419` appears in the log. `--check-only` parse on both scripts exits 0 with no error lines. The diff is +45/−9 lines in two files; the temporary `DEBUG419` prints and `reached` variable were removed before this run and commit. `[422 audit]` The `Rescued and carried` lines in this log are only `grove-letter-u` (line 143) and `grove-letter-n` (line 152); `PASS: Rescued and carried grove-letter-s` is absent.
 
 ## 6. Workflow, YAML and untouched files
 
@@ -148,3 +149,12 @@ Exact FAIL lines from the run (step `Cinematic skip and completion`, `xvfb-run -
 ```
 
 Read-only findings (no change made): `godot/world/adventure/content.json` lines 785–803 now has 2 `cinematic` lines with `cinematic_at` `[0.4, 2]` and an empty `cold_open` (`lines: []`, `line_at: []`, `cues: []`). `opening_smoke.gd` (headless, in the same passing CI step) already asserts 2 lines at 0.4 and 2.0 (`PASS: The opening timeline reads cinematic times from content`). `tests/cinematic_smoke.gd` still asserts 3 cinematic lines at 0.35 and 9.2 (line 21–23), 2 cold-open lines (line 50), and checks `game.explorer.active` after fixed `await _frames(2)` waits (lines 34–35, 51–52, 60–61). Under xvfb/llvmpipe the warm-up behind `_begin_play()` took about 6.1 s (`PERF warm turn_pose ms=6151.5`), longer than 2 frames, so the active checks ran before control was handed over. This is a stale test versus the current opening content plus a fixed-frame wait racing the warm-up; no runtime change is indicated. Not run locally (needs a display/xvfb); not fixed here because it is outside the 419 brief. It is the next item.
+
+## 9. 422 audit corrections and open defect (18 December 2026)
+
+Independent audit `docs/qa/422-audit.md` found and corrected these record errors (docs only; no code changed):
+
+1. **Missing code commit:** `f5c0d41` (the brief listed only the two docs commits `7e0bd72`, `b77c800`).
+2. **Caller:** `qa.ps1` `-Campaign` also runs `qa_complete_campaign.gd`; workflow line 140 is not the only caller. The 414 gate still left no campaign log.
+3. **Lost check (open code defect):** `qa_playthrough_a.gd:196` `_check(quest.carrying == id and entry.done, "Rescued and carried " + id)` is inside `else:` and no longer runs for `grove-letter-s`; old line 171 ran for all three letters (`fixed-headless/run.log:136`). The 109-check run and the CI log show only u/n. A failure of `entry.done` for s alone would not be caught by this check; a full miss still fails the later route. Not fixed here because 422 is audit-only. Next code step: dedent line 196 back to 2 tabs, run the exact CI command (expect 110 checks / 0 FAIL) and update the check count.
+4. **`_opening_arc()` wording:** 392 (`acf6335`) changed opening speech protection, not `_guide()`/`_opening_arc()`; only `16f7f73` narrowed the arc after `8aa45d7`.
