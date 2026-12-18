@@ -557,6 +557,12 @@ func _run() -> void:
 			var stand_sweep := Transform3D(Basis(), story.global_position + Vector3(0, 0.5, 1.25))
 			_check(explorer.test_move(stand_sweep, Vector3(0, 0, -2.5)), "The story stand is solid furniture at the approach")
 			mossy_target.zap()
+			# 396: the sleepy ending is a story line and now parks behind a story
+			# line that is playing (opening-lantern-words here) instead of cutting
+			# it. Wait for it to reach the channel, then check the exact line.
+			var sleepy_deadline := Time.get_ticks_msec() + 8000
+			while Time.get_ticks_msec() < sleepy_deadline and not (game.voice.stream == mossy_clip and game.hud.caption.text == str(mossy_line[1])):
+				await physics_frame
 			_check(game.voice.stream == mossy_clip and game.hud.caption.text == str(mossy_line[1]), "Picking the sleepy ending plays the exact sleepy line and caption")
 			await _frames(4)
 			_check(story.chosen_id == PagePuffStory.MOSSY, "Picking the sleepy card remembers the sleepy ending")

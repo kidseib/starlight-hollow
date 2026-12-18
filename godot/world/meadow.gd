@@ -1328,7 +1328,14 @@ func _record(line: Array) -> void:
 	# workshop, garden, sun-clock lines and any new name are dropped rather than
 	# queued into a backlog behind the story. Story lines are recognised by what
 	# marks them as story, not by a list of cue names (see _is_story_clip).
-	if _opening_speech_protected() and voice.playing and not _is_story_clip(parsed.clip) and _is_story_clip(_voice_stream_id()):
+	# 396: a later story line never cuts a story line that is playing either. It
+	# parks in the one pending slot (queued_recording) and plays when the
+	# playing story line ends; a newer pending story line replaces an older one
+	# (388 rule, logged by _park_story_line).
+	if _opening_speech_protected() and voice.playing and _is_story_clip(_voice_stream_id()):
+		if _is_story_clip(parsed.clip):
+			_park_story_line(line, "story_waits")
+			return
 		_note_speech_drop(parsed.clip, "non_story_cuts_story")
 		return
 	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))

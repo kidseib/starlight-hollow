@@ -192,7 +192,10 @@ func _scenario() -> void:
 	# (c) Spark line, hint at +3.5 s, rescue signal at +7.59 s (the 380 flow's
 	# 7.36 -> 10.87 -> 14.95 order).
 	opening.spark_target.zap()
-	var c_spark := await _wait_caption("A little spark sneezed", 2.0)
+	# 396: the First Spark line is a story line and now parks behind the playing
+	# story-open-three line instead of cutting it; it starts when that story
+	# line ends (4.17 s clip), so wait up to 8 s for the caption.
+	var c_spark := await _wait_caption("A little spark sneezed", 8.0)
 	_check(c_spark, "(c) the First Spark line starts from a real zap")
 	var spark_start := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - spark_start < 3500:
