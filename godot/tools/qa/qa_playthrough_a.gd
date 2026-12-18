@@ -193,7 +193,8 @@ func _finish_chapter() -> void:
 					if quest.carrying == id:
 						break
 					await physics_frame
-			_check(quest.carrying == id and entry.done, "Rescued and carried " + id)
+		# 423: check every letter, including grove-letter-s, after the branch.
+		_check(quest.carrying == id and entry.done, "Rescued and carried " + id)
 		if quest.carrying != id:
 			return
 		if id == "grove-letter-n":
