@@ -10,7 +10,7 @@ runtime pays one draw call per model family:
   godot/assets/models/meadow-sun-gate.glb
       A storybook sun gate that frames the existing Star Tree on the Meadow
       hub's main walking line: two pale stone pillars with slate bands, teal
-      and gold medallions, an arched pale stone beam with gold and teal
+      and gold medallions, a straight pale stone beam with gold and teal
       diamonds, two teal hanging banners, and a gold sun crest with twelve
       alternating gold and cream rays over a teal boss. Front faces +z (Godot),
       origin at ground centre. The centre stays open for the bowed main walk.

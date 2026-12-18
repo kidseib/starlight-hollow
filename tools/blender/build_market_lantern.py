@@ -189,7 +189,7 @@ def market_lantern_spire():
     )
     slate_deep, slate, teal, teal_light, pale, pale_light, cream, gold, gold_deep, warm = palette
 
-    # Octagonal stone base, bottom sunk 0.12 m so it meets the sloping ground.
+    # Octagonal stone base, bottom sunk 0.14 m so it meets the sloping ground.
     cylinder("Base", 0.55, 0.66, (0.0, 0.19, 0.0), pale_light, mat, vertices=8, top_radius=0.50)
     cylinder("BaseBand", 0.47, 0.15, (0.0, 0.54, 0.0), slate, mat, vertices=8, top_radius=0.45)
     cylinder("Plinth", 0.42, 0.26, (0.0, 0.70, 0.0), pale, mat, vertices=8, top_radius=0.37)

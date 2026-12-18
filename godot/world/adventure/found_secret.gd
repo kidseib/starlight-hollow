@@ -6,11 +6,11 @@ extends Node3D
 ## page, no badge, no number, no quest and no text. Six of them, and a child who
 ## finds none still finishes the game.
 ##
-## The rule is piece 229's, copied on purpose: inside `REACH` with the hand held
-## down for `HOLD_TIME`, read through `explorer.zap_held()` so the touch button
-## and the pad work with no new input. A tap gives nothing. The cover is already
-## there before the light: a stone, a cairn, a leaning board, a pool, a market
-## counter, or the wind ledge.
+## The rule is piece 229's, copied on purpose: inside `TOUCH` (316; the prompt
+## shows at `REACH`) with the hand held down for `HOLD_TIME`, read through
+## `explorer.zap_held()` so the touch button and the pad work with no new input.
+## A tap gives nothing. The cover is already there before the light: a stone, a
+## cairn, a leaning board, a pool, a market counter, or the wind ledge.
 ##
 ## 316 — three radii, not one, because finding and touching are different acts:
 ##   `REACH` 2.2 m — where the prompt shows and the light is read. Unchanged, so
@@ -46,11 +46,11 @@ const HOLD_TIME := 0.8
 ## Four words, and the pad's own X replaces the ✦ (the zap action).
 const PROMPT := "✦  Hold to look"
 
-## Two materials for all six finds, made once. Every material is a shader
+## Three materials for all six finds, made once. Every material is a shader
 ## program the zone compiles the first time it draws it (224), so the count is a
-## frame cost; six props that each minted their own would be twelve programs per
-## game. Pale stone and warm gold read in every zone's palette, and 228's pale
-## stone gate proves the stone colour against five different grounds.
+## frame cost; six props that each minted their own would be eighteen programs
+## per game. Pale stone, cream and warm gold read in every zone's palette, and
+## 228's pale stone gate proves the stone colour against five different grounds.
 static var _stone: StandardMaterial3D
 static var _cream: StandardMaterial3D
 static var _warm: StandardMaterial3D
@@ -92,8 +92,9 @@ func setup(owner_save, what: Dictionary) -> void:
 	flag = String(what.get("flag", ""))
 
 
-## True while a beat owns the hand. The meadow passes its own opening test; an
-## island passes nothing, because it cannot see that state.
+## True while a beat owns the hand. The meadow passes `_find_hands_owned` (true
+## while a travel veil is up; 386); an island passes nothing, because it cannot
+## see that state.
 func bind(who: Explorer, hand_owner := Callable()) -> void:
 	explorer = who
 	gate = hand_owner
@@ -113,10 +114,10 @@ func _ready() -> void:
 		visible = false
 
 
-## The cover first, then the thing itself. Each cover is two to five primitives
-## and each find is two or three, all of them `Scenery` shapes on the class's two
-## shared surfaces: no model file, no texture, no shader, no new material per
-## prop.
+## The cover first, then the thing itself. Each cover is one to five primitives
+## and each find is two or three, all of them `Scenery` shapes on the class's
+## three shared surfaces: no model file, no texture, no shader, no new material
+## per prop.
 func _build() -> void:
 	body = Node3D.new()
 	body.name = "Body"

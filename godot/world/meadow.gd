@@ -2311,7 +2311,7 @@ func _add_wind_uses(id: String) -> void:
 	wind_uses.use_in_sight.connect(func() -> void:
 		if is_instance_valid(hud):
 			# 386: 6 s ran out while a caption card held the bottom band, so the
-			# badge was drawn 646 ms and was gone before the card cleared and
+			# badge was drawn 672 ms and was gone before the card cleared and
 			# before the child reached the gate. 12 s lets the badge wait for the
 			# band and still be on screen at the pinwheel.
 			hud.show_hint("✧  Puff the wind here", 12.0)

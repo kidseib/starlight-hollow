@@ -10,6 +10,16 @@ not opened.
 before the version and commit rules so each prints its own `REFUSED:` line. The
 guard commit is **`8610b8b`**. Nothing else in the pipeline moved.
 
+**Status at piece 400 (18 December 2026).** This note is a history record of
+piece 315; the guard was not replaced, it was extended. Commit **`984c9f7`**
+(piece 332) made the log check read the logs: `pass-lines=` in
+`suite-summary.txt` must now equal the real count of `^PASS` lines summed across
+the gate folder's `*.log` files and must be above zero. The version rule still
+requires `version_stamp.log` with 0 `^FAIL` lines and the last
+`Version stamp smoke: N failure(s)` line reading 0 failure(s). The table and the
+refusals below are kept as 315 measured them; the two bullets in "What is still
+not stopped" that became stale in 332 are corrected in place.
+
 ## The three checks
 
 | # | what it reads | must be | the line if it is not |
@@ -77,14 +87,19 @@ row 1. The tool ships refusing.
 
 ## What is still not stopped
 
-- **A forged but full folder passes.** The guard compares the summary with the
-  folder's shape, not with the run that made it. A typed summary naming HEAD, 73
-  log files copied from a real gate and a real `version_stamp.log` would pass. It
+- **A forged but full folder can still pass when its numbers match.** The guard
+  compares the summary with the folder's shape and its `^PASS` total, not with
+  the run that made it. Since 332 (`984c9f7`) a made-up `pass-lines=` refuses
+  unless it equals the real `^PASS` count across the folder's logs. A typed
+  summary naming HEAD, a real set of 73 logs and a real `version_stamp.log`
+  whose `pass-lines=` equals their real `^PASS` total would still pass. It
   cannot tell a copied folder from a real one.
-- **The logs are counted, not read.** `entries=73` proves 73 `*.log` files exist,
-  not that each one ran and passed. `pass-lines=` is still an unverified string,
-  and nothing hashes the logs or compares them with the runner's per-entry `ok`
-  lines.
+- **The logs' PASS lines are summed, not checked test by test.** Since 332
+  (`984c9f7`) the guard reads every `*.log` and requires `pass-lines=` to equal
+  the sum of `^PASS` lines and to be above zero. It still trusts `fail-lines=0`
+  and `exit=0` in the summary instead of reading every log's `^FAIL` lines, exit
+  code or test identity, and nothing hashes the logs or compares them with the
+  runner's per-entry `ok` lines.
 - **A real, stale gate folder can be reused.** Nothing compares the summary's
   `suite run <time>` with the commit's date or with the current time, so an old
   green gate on this same commit works any number of times. `tree=clean` was true
