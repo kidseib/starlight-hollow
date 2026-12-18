@@ -8,9 +8,9 @@ extends SceneTree
 ## replaces an older pending one, the playing story line plays whole, and the
 ## parked story line plays whole right after it ends. Queue depth stays 1
 ## (line_queue 0 plus the one pending slot), and the line_queue never grows.
-## Also checks that outside the opening arc a non-story line still cuts a
-## playing story line (out-of-arc non-story policy unchanged; a story line
-## outside the arc now parks, see qa_402_story_outside_arc.gd).
+## Also checks that outside the opening arc a non-story line is dropped behind
+## a playing story line and never cuts it (404; a story line outside the arc
+## parks, see qa_402_story_outside_arc.gd and qa_404_story_protection.gd).
 ##
 ## Not in run_suite.sh. Run:
 ##   Godot --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
@@ -464,15 +464,15 @@ func _run() -> void:
 		await _reset()
 
 	# ---------------------------------------------------------------- Case E
-	# Outside the opening arc the non-story policy is unchanged: a non-story
-	# line (market quote) still cuts a playing story line. Light the sky lantern
-	# flag so the arc is over (same save flags the game uses). A story line
-	# outside the arc now parks; qa_402_story_outside_arc.gd covers that.
+	# 404: outside the opening arc a non-story line (market quote) is dropped
+	# behind a playing story line and the story line plays whole. Light the sky
+	# lantern flag so the arc is over (same save flags the game uses). A story
+	# line outside the arc parks; qa_402_story_outside_arc.gd covers that.
 	game.progress.story["star-lantern-lit"] = true
 	await _frames(3)
 	_check(not game._opening_arc(), "With star-lantern-lit saved the opening arc is over")
 	var e_market: Array = game.catalog.hub.market.items[0].quote
-	var e_tag := "outside_non_story_cuts"
+	var e_tag := "outside_non_story_dropped"
 	var e_index := rows.size()
 	_begin_case()
 	var e_story := await _start_line(e_tag, STORY)
@@ -494,9 +494,9 @@ func _run() -> void:
 			e_tag, str(STORY[0]), str(STORY[0]), e_shown, e_len, str(e_whole),
 			str(e_market[0]), str(not e_late_row.is_empty()), e_gap, _pending_clip(), e_depth,
 		])
-		_check(not e_late_row.is_empty() and e_gap >= 0 and e_gap <= 300 and not e_whole,
-			"%s: outside the arc the later non-story line %s still cuts the story line (story shown %d/%d ms, new line started %d ms after trigger)" % [
-				e_tag, str(e_market[0]), e_shown, e_len, e_gap,
+		_check(e_whole and e_late_row.is_empty(),
+			"%s: outside the arc the later non-story line %s does not cut the story line (story shown %d/%d ms, new line started=%s)" % [
+				e_tag, str(e_market[0]), e_shown, e_len, str(not e_late_row.is_empty()),
 			])
 		_check(_pending_clip() == "" and e_depth == 0,
 			"%s: outside the arc the non-story line is not parked (pending=%s, depth=%d)" % [

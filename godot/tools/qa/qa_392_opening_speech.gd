@@ -11,7 +11,8 @@ extends SceneTree
 ## Also checks the 388 cases (the six registered cue patterns, hour-hint,
 ## wick-take parked, the pending slot replaced by a newer story line and logged,
 ## the zone intro parked behind a story line), and that outside the opening arc
-## the old policy is unchanged (a market line cuts, a hint queues behind).
+## a non-story market line is dropped behind a story line (404) while a hint
+## still queues behind it.
 ##
 ## Not in run_suite.sh. Run:
 ##   Godot --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
@@ -463,8 +464,8 @@ func _run() -> void:
 		var out_trigger := _now()
 		game.market.narrated.emit(market_line)
 		var om2 := await _measure("outside_market_cuts_story", str(market_line[0]), out_story, out_index, out_trigger)
-		_check(bool(om2.started) and not bool(om2.whole) and int(om2.gap_ms) <= 300,
-			"Outside the arc a market line still cuts a story line (story shown %d/%d ms, culprit started=%s, gap %d ms)" % [
+		_check(not bool(om2.started) and bool(om2.whole),
+			"Outside the arc a market line is dropped behind the story line (story shown %d/%d ms, culprit started=%s, gap %d ms)" % [
 				int(om2.shown_ms), int(om2.len_ms), str(om2.started), int(om2.gap_ms),
 			])
 		await _reset()

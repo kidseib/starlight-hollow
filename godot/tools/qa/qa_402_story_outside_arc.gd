@@ -11,10 +11,11 @@ extends SceneTree
 ## right after it ends. Queue depth stays 1 (line_queue 0 plus the one pending
 ## slot), and the line_queue never grows.
 ##
-## Also checks the out-of-arc policies that stay unchanged: a non-story line
-## still cuts a playing story line (not parked), and a story line that calls
-## `_record` while the non-story Leafwhisk hint clip plays still cuts it (the
-## recorded 392/396 open case, measured here).
+## 404 update: outside the arc a non-story line is now dropped behind a
+## playing story line (not cut, not parked), and a story line that calls
+## `_record` while the non-story Leafwhisk hint clip plays now parks behind it
+## (the Leafwhisk clip plays whole, then the story line plays whole). See
+## qa_404_story_protection.gd for the new out-of-arc and Leafwhisk proof.
 ##
 ## Not in run_suite.sh. Run:
 ##   Godot --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
@@ -439,10 +440,11 @@ func _run() -> void:
 		await _reset()
 
 	# ---------------------------------------------------------------- Case D
-	# Outside the arc a non-story line (market quote) is unchanged: it still
-	# cuts a playing story line and is not parked.
+	# 404: outside the arc a non-story line (market quote) no longer cuts a
+	# playing story line and is not parked: it is dropped and the story line
+	# plays whole.
 	var market_line: Array = game.catalog.hub.market.items[0].quote
-	var d_tag := "outside_non_story_still_cuts"
+	var d_tag := "outside_non_story_dropped"
 	var d_index := rows.size()
 	_begin_case()
 	var d_story := await _start_line(d_tag, STORY)
@@ -465,9 +467,9 @@ func _run() -> void:
 			d_tag, str(STORY[0]), str(STORY[0]), d_shown, d_len, str(d_whole),
 			str(market_line[0]), str(not d_late_row.is_empty()), d_gap, _pending_clip(), d_depth,
 		])
-		_check(not d_late_row.is_empty() and d_gap >= 0 and d_gap <= 300 and not d_whole,
-			"%s: outside the arc a non-story line %s still cuts the story line (story shown %d/%d ms, new line started %d ms after trigger)" % [
-				d_tag, str(market_line[0]), d_shown, d_len, d_gap,
+		_check(d_whole and d_late_row.is_empty(),
+			"%s: outside the arc a non-story line %s does not cut the story line (story whole %d/%d ms, new line started=%s)" % [
+				d_tag, str(market_line[0]), d_shown, d_len, str(not d_late_row.is_empty()),
 			])
 		_check(_pending_clip() == "" and d_depth == 0,
 			"%s: the non-story line is not parked (pending=%s, depth=%d)" % [
@@ -476,11 +478,12 @@ func _run() -> void:
 		await _reset()
 
 	# ---------------------------------------------------------------- Case E
-	# Recorded 392/396 open case, measured here: the Leafwhisk hint clip
-	# (call-site-648cb2db) is a non-story protected clip. A story line that
-	# calls _record while it plays still cuts it and does not park.
+	# 404: the Leafwhisk hint clip (call-site-648cb2db) is a non-story clip. A
+	# story line that calls _record while it plays now waits behind it: the
+	# Leafwhisk clip plays whole, the story line parks in the one pending slot,
+	# then starts after the clip ends and plays whole.
 	var whisk_line: Array = game.catalog.lines.whisk
-	var e_tag := "leafwhisk_non_story_clip_cut"
+	var e_tag := "leafwhisk_story_parks_behind_clip"
 	var e_index := rows.size()
 	_begin_case()
 	var e_whisk := await _start_line(e_tag, whisk_line)
@@ -494,23 +497,39 @@ func _run() -> void:
 		await _frames(8)
 		var e_depth := _depth()
 		var e_pending := _pending_clip()
-		var e_words_row := _first_row_after(e_index, str(WORDS_LINE[0]), e_trigger)
-		var e_gap := (int(e_words_row.get("start_ms", 0)) - e_trigger) if not e_words_row.is_empty() else -1
+		var e_lq := int(game.line_queue.size())
 		await _wait_closed(e_whisk, int(e_whisk.get("clip_len_ms", 0)) + 2500)
-		var e_shown := int(e_whisk.get("shown_ms", -1))
-		var e_len := int(e_whisk.get("clip_len_ms", 0))
-		var e_whole: bool = e_shown >= e_len - TOL_MS
-		print("MEASURE402 case=%s playing=%s story=%s story_shown_ms=%d story_len_ms=%d story_whole=%s late_clip=%s late_started=%s late_gap_ms=%d pending=%s depth_at_trigger=%d" % [
-			e_tag, str(whisk_line[0]), str(whisk_line[0]), e_shown, e_len, str(e_whole),
-			str(WORDS_LINE[0]), str(not e_words_row.is_empty()), e_gap, e_pending, e_depth,
+		await _frames(4)
+		var e_whisk_shown := int(e_whisk.get("shown_ms", -1))
+		var e_whisk_len := int(e_whisk.get("clip_len_ms", 0))
+		var e_whisk_whole: bool = e_whisk_shown >= e_whisk_len - TOL_MS
+		var e_words_row := _first_row_after(e_index, str(WORDS_LINE[0]), e_trigger)
+		var e_words_gap := -1
+		var e_words_shown := -1
+		var e_words_len := 0
+		var e_words_whole := false
+		var e_after_full := false
+		if not e_words_row.is_empty():
+			e_words_len = int(e_words_row.get("clip_len_ms", 0))
+			await _wait_closed(e_words_row, e_words_len + 2500)
+			e_words_shown = int(e_words_row.get("shown_ms", -1))
+			e_words_whole = e_words_shown >= e_words_len - TOL_MS
+			e_words_gap = int(e_words_row.get("start_ms", 0)) - int(e_whisk.get("end_ms", 0))
+			e_after_full = int(e_words_row.get("start_ms", 0)) >= int(e_whisk.get("start_ms", 0)) + e_whisk_len - TOL_MS
+		print("MEASURE402 case=%s playing=%s story=%s story_shown_ms=%d story_len_ms=%d story_whole=%s late_clip=%s late_started=%s late_gap_ms=%d pending=%s depth_at_trigger=%d line_queue=%d max_depth=%d max_line_queue=%d" % [
+			e_tag, str(whisk_line[0]), str(WORDS_LINE[0]), e_words_shown, e_words_len, str(e_words_whole),
+			str(WORDS_LINE[0]), str(not e_words_row.is_empty()), e_words_gap, e_pending, e_depth, e_lq,
+			max_depth, max_line_queue,
 		])
-		_check(not e_words_row.is_empty() and e_gap >= 0 and e_gap <= 300 and not e_whole,
-			"%s: a story line %s still cuts the non-story Leafwhisk clip %s (shown %d/%d ms, story line started %d ms after trigger)" % [
-				e_tag, str(WORDS_LINE[0]), str(whisk_line[0]), e_shown, e_len, e_gap,
+		_check(e_whisk_whole,
+			"%s: a story line calling _record does not cut the Leafwhisk clip %s; the clip plays whole (%d/%d ms)" % [
+				e_tag, str(whisk_line[0]), e_whisk_shown, e_whisk_len,
 			])
-		_check(e_pending == "" and e_depth == 0,
-			"%s: the story line is not parked behind the Leafwhisk clip (pending=%s, depth=%d)" % [
-				e_tag, e_pending, e_depth,
+		_check(e_pending == str(WORDS_LINE[0]) and e_depth == 1 and e_lq == 0 \
+				and not e_words_row.is_empty() and e_after_full and e_words_gap >= -20 and e_words_gap <= GAP_MAX_MS and e_words_whole \
+				and max_depth <= 1 and max_line_queue == 0,
+			"%s: the story line %s parks behind the Leafwhisk clip (pending=%s, depth=%d) and plays whole (%d/%d ms) %d ms after it ends" % [
+				e_tag, str(WORDS_LINE[0]), e_pending, e_depth, e_words_shown, e_words_len, e_words_gap,
 			])
 
 	print("QA qa_402: %d check(s), %d failure(s)" % [checks, errors])

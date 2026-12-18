@@ -1265,6 +1265,17 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 261: a wall-clock mark on the narrator's own path, so a stall frame at a
 	# line can be attributed from inside the call instead of guessed at.
 	var mark_started := Time.get_ticks_usec()
+	# 404: outside the opening arc a non-story line never cuts a playing story
+	# line. Most callers pass through _record, which drops it before _speak;
+	# this guards the direct _speak callers (station lines and Mossy's fact)
+	# and returns before the pending clear below, so a parked story line stays.
+	# Inside the arc _speak keeps its old behaviour (narration_smoke).
+	if not force and clip != null and voice.playing and not _opening_arc() \
+			and _is_story_clip(_voice_stream_id()):
+		var incoming := clip.resource_path.get_file().get_basename()
+		if not _is_story_clip(incoming):
+			_note_speech_drop(incoming, "non_story_cuts_story")
+			return
 	# A find cuts in, but it must not swallow a story line that was holding for
 	# its turn: a forced line leaves `queued_recording` for its finish handler.
 	if not force:
@@ -1332,14 +1343,19 @@ func _record(line: Array) -> void:
 	# parks in the one pending slot (queued_recording) and plays when the
 	# playing story line ends; a newer pending story line replaces an older one
 	# (388 rule, logged by _park_story_line).
-	# 402: the story-vs-story park rule now applies anywhere in play, not only
-	# in the armed opening arc. The non-story drop rule stays inside the arc;
-	# outside it a non-story line still cuts (and WAIT lines still queue above).
+	# 402: the story-vs-story park rule applies anywhere in play.
+	# 404: a story line arriving while the non-story Leafwhisk hint clip plays
+	# parks behind it too, so Leafwhisk plays whole and then the story line.
 	var story_playing := voice.playing and _is_story_clip(_voice_stream_id())
-	if story_playing and _is_story_clip(parsed.clip):
+	if voice.playing and _is_story_clip(parsed.clip) \
+			and (_is_story_clip(_voice_stream_id()) or _is_leafwhisk_clip(_voice_stream_id())):
 		_park_story_line(line, "story_waits")
 		return
-	if _opening_speech_protected() and story_playing:
+	# 404: a non-story line never cuts a playing story line anywhere in play and
+	# never clears a parked story line (this returns before _speak). The 392 arc
+	# gate stays, so a direct-_begin_play harness keeps its old policy. WAIT
+	# lines still queue above.
+	if story_playing and (_opening_speech_protected() or not _opening_arc()):
 		_note_speech_drop(parsed.clip, "non_story_cuts_story")
 		return
 	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
@@ -1420,6 +1436,15 @@ func _is_protected_opening_clip(clip_id: String) -> bool:
 	if _is_zone_lantern_clip(clip_id) or clip_id == str(catalog.lines.whisk[0]):
 		return true
 	return clip_id.begins_with("opening-three")
+
+
+## 404: the non-story Leafwhisk hint clip (call-site-648cb2db). It plays in the
+## opening arc (rescue hint) and outside it (the Q tool switch), so a story
+## line that arrives while it plays waits behind it instead of cutting it.
+func _is_leafwhisk_clip(clip_id: String) -> bool:
+	if clip_id.is_empty():
+		return false
+	return clip_id == str(catalog.lines.whisk[0])
 
 
 ## 382: park one opening line to play as soon as the speaking line finishes.
