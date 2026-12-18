@@ -147,6 +147,14 @@ jobs:
           mkdir -p godot/build/windows
           "$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe
           file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'
+      - name: Guard the exported pack against stray and QA files
+        shell: pwsh
+        run: |
+          & ./godot/tools/qa/windows/check_pack.ps1 -Exe godot/build/windows/StarlightHollow.exe
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "check_pack.ps1 refused the exported pack (exit $LASTEXITCODE); nothing is uploaded."
+            exit 1
+          }
       - name: Package credits, licences and SHA256SUMS beside the EXE
         shell: bash
         run: |
