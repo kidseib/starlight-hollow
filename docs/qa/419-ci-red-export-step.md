@@ -7,7 +7,7 @@ Version: `godot-alpha.11.74`
 Files changed: `godot/tools/qa/qa_playthrough_a.gd`, `godot/tools/qa/qa_complete_campaign.gd` (test probes only)
 Not changed: any game/runtime script, `VERSION`, `project.godot`, `.github/workflows/godot-playtest.yml`, `check_pack.ps1`, `pack_allowlist.txt`, export presets, `build.ps1`, seals or zips. No new build.
 
-Workflow status: **not re-run on GitHub.** Local reproduction of the exact CI command now exits 0. The next step is a manual `workflow_dispatch` with `publish=false`, `android=false` (push to `godot-development` also triggers the workflow because the change is under `godot/**`).
+Workflow status at commit time: not re-run on GitHub; local reproduction of the exact CI command exits 0. After push, the workflow did run on GitHub (run `50380122708`, see §8): the export step and the guard step passed, the package step passed, and the workflow is still red at the next step, `Cinematic skip and completion` (`tests/cinematic_smoke.gd`), which was never reached before. That step is a separate, pre-existing stale test and is not changed by this piece.
 
 ## 1. Real CI failure text (obtained, not guessed)
 
@@ -108,11 +108,43 @@ Exit code 0. None of `ERROR`, `WARNING`, `SCRIPT ERROR`, `FAIL`, `DEBUG419` appe
 
 Bun 1.4.2 `Bun.YAML.parse` via `godot/build/qa/416-work/check416.ts` (log `godot/build/qa/419-work/yaml-check.log`): `YAML parsed OK`, exit 0. `windows-preview`: export step index 2, guard step index 3 (`shell: pwsh`, `-Exe godot/build/windows/StarlightHollow.exe`), package index 4, cinematic skip index 5, upload-artifact index 6; `guard after export and before package/upload: true`. Workflow sha256 `4130de7a…` unchanged (435 lines). Guard `b387b5ee…`, allowlist `7595d5f0…`, `build.ps1` `29d4c0e7…`, presets `b2e67ac3…` unchanged. Sealed 11.74 EXE `d93a00a3abb1ee9aaa80751fcbf52b782d92853711a8323b0a9c8c128794c05e` and zip `fe7db10cfe21dc74c2f3698b5cf7062af2f7d794c1c4d8d94dd859b14ae3a873` unchanged. `godot/godot` absent. Working tree before commit: only the two GDScript files modified; all logs are in gitignored `godot/build/qa/419-work/`.
 
-## 7. What is not proven
+## 7. What is not proven (at the time of the local run)
 
-- The workflow has not been re-run on GitHub. No GitHub Actions run was triggered by this piece.
-- The guard step (`check_pack.ps1`), package, cinematic skip, upload and release job have still never run on GitHub.
-- The six smoke commands after `qa_complete_campaign` in the same step and the Linux CI Windows export have not been reached on GitHub since the last green run (`47688934742`, 2026-12-06 19:02:33Z). They are expected to pass but are unverified by this piece. A Linux-only failure later in the step would still keep the workflow red.
-- The vine loop, bounded spring wait and opening-arc branch were run on Windows headless with `--fixed-fps 60 --audio-driver Dummy` only. Linux headless timing could still differ for the walking loops (the fixed frame waits were replaced by state-based loops, which reduces this risk).
+- The workflow had not been re-run on GitHub at local-run time; §8 records the run that the push then triggered.
+- The upload step, the artifact and the release job have not run on GitHub yet (the artifact upload is skipped when a later step fails).
+- The vine loop, bounded spring wait and opening-arc branch were run on Windows headless with `--fixed-fps 60 --audio-driver Dummy` only; §8 shows the Linux run passed.
 - Positive "Listen guides to next arch" behaviour outside the opening arc is not exercised by this probe any more (see §4D).
 - No windowed/native run and no child playtest; no new build or seal.
+
+## 8. After push: GitHub run `50380122708` (measured)
+
+Push of `9b4b6bc..7e0bd72` triggered workflow run `50380122708` (event `push`, head `7e0bd72a63c3d1351836be70cc852cdb4c636387`, 2026-12-18 20:17:48–20:25:56 UTC, conclusion `failure`; https://github.com/kidseib/starlight-hollow/actions/runs/50380122708). Logs saved in gitignored `godot/build/qa/419-work/gh-run-50380122708-full.log` (14,679 lines) and `gh-run-50380122708-failed.log` (85 lines).
+
+`windows-preview` step results:
+
+| step | result | evidence |
+|---|---|---|
+| Import, smoke test and export | success | `QA qa_complete_campaign: 109 check(s), 0 failure(s), 42 s` at 20:24:37Z; 4 × `PASS: Listen keeps the opening arc quiet`; all 35 commands and the Linux export passed |
+| Guard the exported pack against stray and QA files | success | `entries=2200 allowlist=2200 unexpected=0 missing=0 forbidden=0`, `PACK OK  entries=2200 allowlisted=2200 unexpected=0 missing=0 forbidden=0` at 20:25:22Z |
+| Package credits, licences and SHA256SUMS beside the EXE | success | `godot/build/windows/StarlightHollow.exe` 211,760,888 B, `SHA256SUMS` checks OK |
+| Cinematic skip and completion | **failure** | 5 FAILs in `tests/cinematic_smoke.gd`, exit code 1 at 20:25:52Z |
+| Run actions/upload-artifact@v4 | skipped | because the cinematic step failed |
+
+`android-preview` and `adventure-alpha-release` were skipped.
+
+So the 419 goal on GitHub is met: the `qa_complete_campaign` failures are gone on Linux CI, the export step passed, and the guard step ran for the first time and passed. The workflow is not green yet because the next step now fails.
+
+### Next failure seen (not fixed by 419): `Cinematic skip and completion`
+
+Exact FAIL lines from the run (step `Cinematic skip and completion`, `xvfb-run -a -s '-screen 0 1280x720x24' Godot ... --path godot --audio-driver Dummy --resolution 1280x720 --script res://tests/cinematic_smoke.gd`; software renderer `Mesa - llvmpipe`, OpenGL 4.6 after Vulkan was unavailable):
+
+```
+20:25:45.3282226Z FAIL: The opening has one timeline owner for its three cinematic lines
+20:25:51.4859445Z FAIL: Player is active after a skip
+20:25:51.4894289Z FAIL: The cinematic delivers both cold-open lines
+20:25:51.4895453Z FAIL: Player is active after automatic completion
+20:25:51.4895823Z FAIL: Missing cinematic lines fall through to play
+20:25:52.1435664Z ##[error]Process completed with exit code 1.
+```
+
+Read-only findings (no change made): `godot/world/adventure/content.json` lines 785–803 now has 2 `cinematic` lines with `cinematic_at` `[0.4, 2]` and an empty `cold_open` (`lines: []`, `line_at: []`, `cues: []`). `opening_smoke.gd` (headless, in the same passing CI step) already asserts 2 lines at 0.4 and 2.0 (`PASS: The opening timeline reads cinematic times from content`). `tests/cinematic_smoke.gd` still asserts 3 cinematic lines at 0.35 and 9.2 (line 21–23), 2 cold-open lines (line 50), and checks `game.explorer.active` after fixed `await _frames(2)` waits (lines 34–35, 51–52, 60–61). Under xvfb/llvmpipe the warm-up behind `_begin_play()` took about 6.1 s (`PERF warm turn_pose ms=6151.5`), longer than 2 frames, so the active checks ran before control was handed over. This is a stale test versus the current opening content plus a fixed-frame wait racing the warm-up; no runtime change is indicated. Not run locally (needs a display/xvfb); not fixed here because it is outside the 419 brief. It is the next item.
