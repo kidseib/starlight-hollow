@@ -4,8 +4,10 @@ Date: 18 December 2026. Branch `godot-development`. Start HEAD = origin
 `8bd2d37b23179efd0fa5fc32b338e013bb6cf0c7` (`395: add the independent audit of
 the 11.71 cut and correct its record`), tree clean. Code commit:
 `43ee0075e8dcabaf0d77a946dd4ab8877e0f23ac` (`396: park a later story line behind
-a playing story line in the opening arc`). Record commit: the docs-only commit on top of `43ee007` (`396: record the parked
-story line rule and its measurements`); HEAD = origin, tree clean. Version stays
+a playing story line in the opening arc`). Record commit:
+`181e03f94a44ac04602d27d72622c1628401f01c` (`396: record the parked story line
+rule and its measurements`), docs only on top of `43ee007`; HEAD = origin, tree
+clean. Version stays
 `godot-alpha.11.71`; no stamp, export, seal, rebuild, art, story text, caption
 or voice change.
 
@@ -89,12 +91,16 @@ Run command (`godot/build/qa/396/tools/run_probe396.ps1 -Tag old|new`):
 --audio-driver Dummy --qa-no-focus-pause --script
 res://tools/qa/qa_396_story_vs_story.gd`.
 Old run: `8bd2d37` working tree, probe file new and untracked (`-Tag old`,
-16:21:22 local = 00:21:22 UTC, exit 1, 44 s). New run: `43ee007` code with the
-same probe file (`-Tag new`, 00:22:29 UTC, exit 0, 57 s). The probe file was not
-edited between the two runs.
+16:21:22 local = 00:21:22 UTC, exit 1, 44 s). New run: the tree that became
+`43ee007`, with the same probe file (`-Tag new`, 00:22:29 UTC, exit 0, 57 s).
+Both probe runs and the §5 regressions/smokes ran **before** code commit
+`43ee007` (00:40:09 UTC); only the §6 suite ran on the committed `43ee007`. The
+probe file was not edited between the two runs. The 397 audit re-ran both on
+committed `8bd2d37` (worktree) and `181e03f` and reproduced both results.
 
 Whole rule: `shown_ms >= clip_len_ms − 180`. Parked gap: start of later line
-minus end of the playing line's row; accepted −20..700 ms (new measured 0 ms).
+minus end of the playing line's row; accepted −20..700 ms (new measured 0 ms here;
+the 397 audit measured 0 ms in four cases and 7 ms in `pending_replaced`).
 
 | Case | Old `8bd2d37` | New `43ee007` |
 |---|---|---|
@@ -120,11 +126,12 @@ the intended park was made long enough for the queue to drain.
 1. **`godot/tools/qa/qa_382_speech_order.gd`** (4+/1−): scenario 1(c) waits for
    the First Spark caption after `opening.spark_target.zap()`. With 396 the
    First Spark line (`opening-spark-found`, a story line) parks behind the
-   playing `story-open-three` (4172 ms clip) and starts when that ends, so the
-   old 2.0 s wait failed: first 396 run of this probe **20 checks / 1 failure /
+   playing `story-open-three` (4172 ms clip) and starts when that ends, so    the old 2.0 s wait failed: first 396 run of this probe **20 checks / 1 failure /
    exit 1 / 57 s**, `FAIL: (c) the First Spark line starts from a real zap`
    (the caption arrived after `story-open-three` ended; `c_spark_shown_ms=5597`,
-   `hint_cuts_spark=false`). The wait is now **8.0 s** (line 198) with a 396
+   `hint_cuts_spark=false`). That first failure log is overwritten by the final
+   run and not kept; the 397 audit reproduced it on the 396 code with a 2.0 s
+   copy (20/1, exit 1, 57 s). The wait is now **8.0 s** (line 198) with a 396
    comment. Final run: **20/0 / exit 0 / 58 s**; `c_spark_shown_ms=5591`,
    `hint_cuts_spark=false hint_shown_ms=-1`, `b_opening_three_shown_ms=4840`,
    `a_lantern_shown_ms=3425`, `d_quip started=false`.
@@ -137,7 +144,9 @@ the intended park was made long enough for the queue to drain.
    and `FAIL: The sleepy line stays on the channel after the nearby lesson
    tick`. The smoke now waits up to 8 s for the exact clip and caption on the
    channel before the same two checks (line 560–566); both check labels are
-   unchanged. Final run: **288 PASS / 0 FAIL / exit 0**.
+   unchanged. Final run: **288 PASS / 0 FAIL / exit 0**. The first failed run's
+   log is overwritten by the final run and not kept; the 397 audit did not
+   re-run the smoke without the wait.
 3. **383 speech probe** (`godot/build/qa/383-audit/tools/qa_383_speech_order.gd`,
    gitignored audit copy, not changed): same 2.0 s First Spark caption wait.
    Stock run on 396: **23 checks / 1 failure / exit 1 / 82 s**, the one failure
@@ -149,7 +158,8 @@ the intended park was made long enough for the queue to drain.
    (`godot/build/qa/396/probe383-396/probe.log`). The 383 audit file itself was
    left untouched.
 
-## 5. Regressions (all on the 396 code, working tree before the record commit)
+## 5. Regressions (all on the 396 code, working tree before code commit
+`43ee007` at 00:40:09 UTC; runs 00:28:01–00:38:53 UTC)
 
 Headless smokes (`godot/build/qa/396/tools/run_smokes396.ps1`, final clean log
 `godot/build/qa/396/smokes.log`, 00:36:57–00:38:53 UTC on 18 Dec; direct
@@ -279,6 +289,14 @@ gate. No art, story text, caption, voice or line-over-12-words change. The
   `godot/tools/qa/qa_396_story_vs_story.gd` 504+, `.uid` 1+,
   `godot/tools/qa/qa_382_speech_order.gd` 4+/1−,
   `godot/tests/island_hours_smoke.gd` 6+).
-- Record and `HANDOFF.md` / `MISSION_STATE.md` update: a docs-only commit on top
-  of `43ee007` (`396: record the parked story line rule and its measurements`);
-  HEAD = origin, tree clean.
+- `181e03f94a44ac04602d27d72622c1628401f01c` `396: record the parked story line
+  rule and its measurements` (docs only: `docs/qa/396-story-vs-story.md` 284+,
+  `HANDOFF.md` 2+, `MISSION_STATE.md` 3+/1−); HEAD = origin, tree clean.
+
+## 10. Audit (397)
+
+`docs/qa/397-audit.md` is the independent audit of this record and commits
+`43ee007` / `181e03f`: verdict PASS WITH CORRECTIONS. The corrections are
+docs-only in this record and in `HANDOFF.md`/`MISSION_STATE.md` (§3, §4, §5 and
+§10 here: run provenance before the code commit, retention notes, parked-gap
+wording, record commit hash); no code, probe, test or artefact was changed.
