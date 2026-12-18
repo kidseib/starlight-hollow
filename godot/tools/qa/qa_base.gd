@@ -23,11 +23,34 @@ var errors := 0
 var checks := 0
 ## Completion stamp: set true only by `_complete()` on the last line of a probe's
 ## `_scenario()`. Default false, so a probe that dies part-way (runtime script
-## error) never gets the stamp and `_run()` records a FAIL and exits 1.
+## error) never gets the stamp and `_run()` records a FAIL and exits 1. A crash
+## inside an awaited helper only ends that helper and resumes `_scenario()`, so
+## the ScriptErrorLogger below also fails any run that logged a SCRIPT ERROR.
 var completed := false
 ## Explicit opt-out for a probe that returns early on purpose: set true only by
 ## `_allow_early_exit()` in that branch, so the opt-out is visible in the probe.
 var early_exit_allowed := false
+
+## Counts engine script errors printed while the probe runs (piece 401). A
+## runtime error inside an awaited helper resumes its caller, so `_scenario()`
+## can still reach `_complete()`; code after `_complete()` can also crash. Every
+## `Logger.ERROR_TYPE_SCRIPT` line is counted so `_run()` can fail the run no
+## matter where the crash happened. Own `_check(false, ...)` calls use
+## `push_error` (ERROR_TYPE_ERROR), not SCRIPT ERROR, so they do not count here.
+class ScriptErrorLogger extends Logger:
+	var count := 0
+	var first := ""
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String, editor_notify: bool, error_type: int, script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == Logger.ERROR_TYPE_SCRIPT:
+			count += 1
+			if first.is_empty():
+				first = "%s:%d %s" % [file, line, code]
+
+	func _log_message(message: String, error: bool) -> void:
+		pass
+
+var script_error_logger: ScriptErrorLogger = ScriptErrorLogger.new()
 var capture_enabled := true
 var started_msec := 0
 var turn_injections := 0
@@ -57,6 +80,9 @@ var look_gain_model_spoken := false
 
 
 func _initialize() -> void:
+	# Register before anything runs so a script error during boot or in the
+	# scenario is seen even if the probe later reaches `_complete()`.
+	OS.add_logger(script_error_logger)
 	started_msec = Time.get_ticks_msec()
 	base = "user://qa-%d-%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec() % 100000]
 	# A parent capture can hand a written save to a *separate* OS process for
@@ -85,6 +111,14 @@ func _run() -> void:
 	if not _scenario_completed():
 		_check(false, "the probe reached its own end (no script error aborted it)")
 	await _shutdown()
+	# The stamp alone cannot see a crash inside an awaited helper (the caller
+	# resumes and can still call `_complete()`) or a crash after `_complete()`.
+	# Any engine SCRIPT ERROR logged during the run fails the probe (piece 401).
+	if script_error_logger.count > 0:
+		_check(false, "the probe printed no engine SCRIPT ERROR (%d seen; first: %s)" % [
+			script_error_logger.count, script_error_logger.first,
+		])
+	OS.remove_logger(script_error_logger)
 	print("QA %s: %d check(s), %d failure(s), %d s" % [
 		scenario_name(), checks, errors,
 		roundi((Time.get_ticks_msec() - started_msec) / 1000.0)])
