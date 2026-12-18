@@ -24,7 +24,11 @@ parked story line playing whole after it, WAIT conversation lines in
 `line_queue`, `_story_intro` guide WAIT, the `opening-spark-hint` hold, the
 owner-slot rule, `_finish_recording`, the 392 pre-Play / direct-`_begin_play()`
 harness carve-out (`_opening_speech_protected()` false there), and the
-380/382/386/388/392/396/402/404 protections and timings.
+380/382/386/388/392/396/402/404 protections and timings. The carve-out covers
+only the gap-1 story-line guard in `_speak`: the gap-2 `_leafwhisk_story_waits()`
+guards have no `_opening_speech_protected()` / `_opening_arc()` gate, so they
+also apply in the pre-Play armed arc and in direct-`_begin_play()` harnesses
+(407 audit, measured).
 
 ## 2. Why drop (not park) for the new non-story lines
 
@@ -42,9 +46,11 @@ Both gaps use **drop**, with the existing `SPEECH388 drop` log:
 - **Gap 2 (later non-story line while Leafwhisk plays with a parked story
   line):** parking the new non-story line would replace the parked story line in
   the one pending slot, which is the loss this piece must stop. Queuing it in
-  `line_queue` would make the parked story line wait behind an unrelated line.
-  Dropping it keeps Leafwhisk whole, keeps the parked story line in the slot, and
-  keeps the parked story line next on the channel. It has its own log reason
+  `line_queue` would not delay the parked story line (`_finish_recording` drains
+  `queued_recording` before `line_queue`), but it would keep an unrelated line
+  and play it late after the parked story line. Dropping it keeps Leafwhisk
+  whole, keeps the parked story line in the slot, and keeps the parked story
+  line next on the channel. It has its own log reason
   `leafwhisk_story_waits`. WAIT conversation lines still wait in `line_queue`
   (they do not cut Leafwhisk and do not clear the parked story line).
 
@@ -89,8 +95,13 @@ two `_speak` calls. Checks unchanged, 6 PASS / 0 FAIL / exit 0.
 | Station line | started and played | **not started**; `SPEECH388 drop clip=market-price-b886636c playing=story-open-four why=non_story_cuts_story` |
 | Pending / depth / line_queue | 0 / 0 / 0 | 0 / 0 / 0 |
 
-No other out-of-arc behaviour changed: all other `_speak` callers (`_record`)
-were already governed by the 404 `_record` drop guard. In the arc the change forced a test-only wait in `slice_smoke`; see §8.
+Outside the arc the story-line drop rule for direct `_speak` callers is the same
+as 404 (`_record` callers were already governed by the 404 `_record` drop
+guard). The 406 Leafwhisk guard is new outside the arc too: direct `_speak` and
+`_queue_or_record` now also drop a non-story line in the Leafwhisk +
+parked-story state (`why=leafwhisk_story_waits`); `qa_406` exercises the
+`_record` path there, not these two (the 407 audit measured the direct-`_speak`
+path). In the arc the change forced a test-only wait in `slice_smoke`; see §8.
 
 ## 4. Gap 2: later non-story line while Leafwhisk plays with a parked story line
 
@@ -109,8 +120,11 @@ func _leafwhisk_story_waits() -> bool:
   replaces the older parked line), a non-story line is dropped with
   `_note_speech_drop(parsed.clip, "leafwhisk_story_waits")` and returns before
   `_speak`, so Leafwhisk is not cut and the parked story line is not cleared.
-  The guard has no `force` check, like the 404 story drop guard, so a forced
-  non-story line is dropped too.
+  The `_record` and `_queue_or_record` guards have no `force` check, like the 404
+  story drop guard, so a forced non-story line is dropped too. The `_speak`
+  guard keeps `not force`, but no caller other than `_record` passes `force` to
+  `_speak`, and `_record` drops a forced non-story line before `_speak` in this
+  state.
 - `_speak`: a direct non-story caller is dropped with the same reason before
   the pending clear.
 - `_queue_or_record`: a non-story, non-WAIT line is dropped with the same
@@ -214,7 +228,7 @@ failure; exit 0 in all.
 **Final result: PASSED, exit 0 (clean-tree suite on `43d22a4`).** Final run `godot/build/qa/406/suite-summary.txt`: `suite run 2026-12-18 14:37:13 UTC`, `commit=43d22a4f733ac51572124d3ecee9a7c9b002ecc4`, `tree=clean`, `entries=76`, `pass-lines=3461`, `fail-lines=0`, `exit=0`, `verdict=SUITE PASSED`. Console `406-work/suite-console.log`: 76 entries `ok`, 0 `FAIL`, `slice (0 failures)`, `quest_campaign (0 failures)`, `guard_fixture` expected loud crash, `SUITE_EXIT=0`. This run had no `quest_campaign` hang.
 
 Earlier run on `ded2597` before the slice fix: **FAILED (1 script: `slice`), exit 1.** `godot/build/qa/406/suite-summary.txt`:
-`suite run 2026-12-18 14:12:03 UTC`, `commit=ded259774470c71773f0aead8721fd6472aa63c1`, `tree=clean`, `entries=76`, `pass-lines=3460`, `fail-lines=0`, `exit=1`, `verdict=SUITE FAILED: 1 script(s)`. Console `406-work/suite-console.log`: 75 entries ok, `FAIL slice (exit=1 failures=1 error-lines=0)`. The expected 3,461 PASS is 3,460 because the one failed assertion in `slice` is the missing PASS line. `quest_campaign` passed in this run (`Quest campaign smoke: 0 failure(s)`).
+`suite run 2026-12-18 14:12:03 UTC`, `commit=ded259774470c71773f0aead8721fd6472aa63c1`, `tree=clean`, `entries=76`, `pass-lines=3460`, `fail-lines=0`, `exit=1`, `verdict=SUITE FAILED: 1 script(s)`. The console output of this earlier run was overwritten by the final passing run's `406-work/suite-console.log` and was not kept; the preserved evidence is `406-work/second-failed/suite-summary.txt` (exit 1, one script failed) and `second-failed/slice.log` (19 PASS, 1 failure, `Slice smoke: 1 failure(s)`). The expected 3,461 PASS is 3,460 because the one failed assertion in `slice` is the missing PASS line. `quest_campaign` passed in this run (`Quest campaign smoke: 0 failure(s)`).
 
 **Why `slice` failed before the fix:**
 `godot/tests/slice_smoke.gd` presses Enter, walks to the shape station and zaps two misses.
@@ -282,7 +296,8 @@ exit 0, `PASS: Second miss plays triangle hint`.
   interleaving is not exercised by `qa_406`.
 - A non-story line meeting a playing story line through `_record` in the
   pre-Play armed arc / direct `_begin_play()` harness keeps the old policy
-  (unchanged carve-out).
+  (unchanged carve-out). The gap-2 Leafwhisk guard is not carved out: it also
+  applies in that harness (407 audit, measured).
 - Non-story lines meeting non-story clips other than the Leafwhisk parked case
   are unchanged: a non-story line still cuts a non-story clip when no story line
   is parked behind it.
