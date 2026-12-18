@@ -208,7 +208,32 @@ Logs `godot/build/qa/408-work/smokes/`, headless Dummy audio,
 
 `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/408`
 
-PENDING_FINAL_SUITE
+**Final result: PASSED, exit 0, clean tree.** `godot/build/qa/408/suite-summary.txt`:
+
+```text
+suite run 2026-12-18 16:33:10 UTC
+commit=319c0e0dd781fa5bfb0b0b59a099e49181db2fdd
+tree=clean
+entries=76
+pass-lines=3461
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Console `408-work/suite-console-clean.log`: 76 entries `ok`, 0 `FAIL`,
+`slice (0 failures)` (20 PASS), `quest_campaign (0 failures)` (no hang),
+`guard_fixture` expected loud crash (exit 1, 2 failures in its own run),
+`reachability (0 failures)`, `version_stamp (0 failures)`,
+`game_feel (0 failures)`, `voice_channel (0 failures)`, `SUITE PASSED`.
+`git status --porcelain` was empty before and after.
+
+History: an earlier run on `1b296de` gave the same counts (`entries=76`,
+`pass-lines=3461`, `fail-lines=0`, `exit=0`, `SUITE PASSED`) but reported
+`tree=dirty` because the new untracked record file existed during that run
+(console `408-work/suite-console.log`). The record was committed (`319c0e0`)
+and the suite was rerun on the clean committed tree; the result above is that
+clean rerun.
 
 ## 8. 11.72 seal and zip
 
@@ -263,5 +288,6 @@ not changed (`godot-alpha.11.72`). The seal and zip were only read.
 - `1b296de` `408: drop a non-story line while any clip plays with a parked
   story line` (`godot/world/meadow.gd`, `godot/tools/qa/qa_408_parked_clip_guard.gd`
   + `.uid`).
-- This record commit (docs only: this record, `HANDOFF.md`, `MISSION_STATE.md`);
-  HEAD = origin, tree clean.
+- `319c0e0` `408: record the parked-clip guard, probe measurements and checks`
+  (docs only: this record, `HANDOFF.md`, `MISSION_STATE.md`); this commit
+  records the clean-tree suite rerun (docs only), HEAD = origin, tree clean.
