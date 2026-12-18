@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://tools/qa/qa_base.gd"
 
 ## Piece 404: story line protection outside the opening arc and the Leafwhisk
 ## case (headless, fresh save).
@@ -19,14 +19,14 @@ extends SceneTree
 ##      whole. Checked in the armed opening arc (rescue hint path) and outside
 ##      it (the Q tool-switch path calls `_record(catalog.lines.whisk)`).
 ##
-## Not in run_suite.sh. Run:
+## Suite entry `story_protection` in run_suite.sh (piece 425), guarded by
+## qa_base. Run:
 ##   Godot --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
 ##     --script res://tools/qa/qa_404_story_protection.gd
 ## Prints SPEECH404 ev=start/end rows, MEASURE404 for each case, PASS/FAIL and
-## a final "QA qa_404: N check(s), M failure(s)" line. Exit 0 only with 0
-## failures. The game's own park/drop trace uses the SPEECH388 prefix.
+## the qa_base summary line; _complete() stamps the true end. Exit 0 only with
+## 0 failures. The game's own park/drop trace uses the SPEECH388 prefix.
 
-const GAME := preload("res://world/meadow.tscn")
 const TOL_MS := 180
 const TRIGGER_AT_MS := 300
 const GAP_MAX_MS := 700
@@ -34,10 +34,7 @@ const STORY := ["story-open-four", "Light it and the path opens. That is all."]
 const WORDS_LINE := ["opening-lantern-words", "The Words glade is full of songs. The dark lantern is waiting past the animals."]
 const WHISK_CLIP := "call-site-648cb2db"
 
-var game
 var rows: Array = []
-var errors := 0
-var checks := 0
 var start_ms := 0
 var last_cap := ""
 var last_clip := ""
@@ -58,17 +55,8 @@ class Speech404Watch:
 			probe.poll()
 
 
-func _initialize() -> void:
-	call_deferred("_run")
-
-
 func _now() -> int:
 	return Time.get_ticks_msec() - start_ms
-
-
-func _frames(count: int) -> void:
-	for i in count:
-		await physics_frame
 
 
 func _clip_len_ms(clip: String) -> int:
@@ -181,15 +169,6 @@ func _wait_closed(row: Dictionary, timeout_ms: int) -> void:
 		await process_frame
 
 
-func _check(ok: bool, label: String) -> void:
-	checks += 1
-	if ok:
-		print("PASS: " + label)
-	else:
-		errors += 1
-		print("FAIL: " + label)
-
-
 func _begin_case() -> void:
 	max_depth = 0
 	max_line_queue = 0
@@ -251,10 +230,11 @@ func _wait_later_case(tag: String, start_line: Array, trigger_fn: Callable) -> D
 
 
 
-func _run() -> void:
+func _boot(_with_play_click := true) -> void:
 	start_ms = Time.get_ticks_msec()
 	game = GAME.instantiate()
 	game.save_base = "user://qa-404-%d" % Time.get_ticks_usec()
+	base = game.save_base
 	root.add_child(game)
 	await _frames(6)
 	var watch := Speech404Watch.new()
@@ -268,6 +248,9 @@ func _run() -> void:
 	game._enter()
 	await _frames(4)
 	game._protect_handoff(600.0)
+
+
+func _scenario() -> void:
 	_check(game._opening_arc() and game._opening_speech_protected(),
 		"The fresh save enters the armed opening arc through the Play/Enter step")
 	await _reset()
@@ -511,5 +494,5 @@ func _run() -> void:
 			])
 		await _reset()
 
-	print("QA qa_404: %d check(s), %d failure(s)" % [checks, errors])
-	quit(1 if errors > 0 else 0)
+	# All checks ran; stamp completion for qa_base.
+	_complete()

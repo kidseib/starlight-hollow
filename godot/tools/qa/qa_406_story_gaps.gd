@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://tools/qa/qa_base.gd"
 
 ## Piece 406: close the two story-speech gaps the 405 audit left open.
 ##
@@ -13,14 +13,14 @@ extends SceneTree
 ##      line is dropped, Leafwhisk plays whole, and the parked story line plays
 ##      whole right after it. Checked in the armed arc and outside it.
 ##
-## Not in run_suite.sh. Run:
+## Suite entry `story_gaps` in run_suite.sh (piece 425), guarded by qa_base.
+## Run:
 ##   Godot --headless --path godot --audio-driver Dummy --qa-no-focus-pause \
 ##     --script res://tools/qa/qa_406_story_gaps.gd
 ## Prints SPEECH406 ev=start/end rows, MEASURE406 for each case, PASS/FAIL and
-## a final "QA qa_406: N check(s), M failure(s)" line. Exit 0 only with 0
-## failures. The game's own park/drop trace uses the SPEECH388 prefix.
+## the qa_base summary line; _complete() stamps the true end. Exit 0 only with
+## 0 failures. The game's own park/drop trace uses the SPEECH388 prefix.
 
-const GAME := preload("res://world/meadow.tscn")
 const TOL_MS := 180
 const TRIGGER_AT_MS := 300
 const LATE_TRIGGER_AT_MS := 800
@@ -29,10 +29,7 @@ const STORY := ["story-open-four", "Light it and the path opens. That is all."]
 const WORDS_LINE := ["opening-lantern-words", "The Words glade is full of songs. The dark lantern is waiting past the animals."]
 const WHISK_CLIP := "call-site-648cb2db"
 
-var game
 var rows: Array = []
-var errors := 0
-var checks := 0
 var start_ms := 0
 var last_cap := ""
 var last_clip := ""
@@ -53,17 +50,8 @@ class Speech406Watch:
 			probe.poll()
 
 
-func _initialize() -> void:
-	call_deferred("_run")
-
-
 func _now() -> int:
 	return Time.get_ticks_msec() - start_ms
-
-
-func _frames(count: int) -> void:
-	for i in count:
-		await physics_frame
 
 
 func _clip_len_ms(clip: String) -> int:
@@ -176,15 +164,6 @@ func _wait_closed(row: Dictionary, timeout_ms: int) -> void:
 		await process_frame
 
 
-func _check(ok: bool, label: String) -> void:
-	checks += 1
-	if ok:
-		print("PASS: " + label)
-	else:
-		errors += 1
-		print("FAIL: " + label)
-
-
 func _begin_case() -> void:
 	max_depth = 0
 	max_line_queue = 0
@@ -294,10 +273,11 @@ func _leafwhisk_case(tag: String, market_line: Array, area: String) -> void:
 	await _reset()
 
 
-func _run() -> void:
+func _boot(_with_play_click := true) -> void:
 	start_ms = Time.get_ticks_msec()
 	game = GAME.instantiate()
 	game.save_base = "user://qa-406-%d" % Time.get_ticks_usec()
+	base = game.save_base
 	root.add_child(game)
 	await _frames(6)
 	var watch := Speech406Watch.new()
@@ -311,6 +291,9 @@ func _run() -> void:
 	game._enter()
 	await _frames(4)
 	game._protect_handoff(600.0)
+
+
+func _scenario() -> void:
 	_check(game._opening_arc() and game._opening_speech_protected() and game.play_started_ms > 0,
 		"The fresh save enters the armed opening arc through the Play/Enter step")
 	var market_line: Array = game.catalog.hub.market.items[0].quote
@@ -386,5 +369,5 @@ func _run() -> void:
 	# Outside the arc: same Leafwhisk + parked story + later non-story line.
 	await _leafwhisk_case("outside_leafwhisk_parked_story_survives_non_story", market_line, "outside the arc")
 
-	print("QA qa_406: %d check(s), %d failure(s)" % [checks, errors])
-	quit(1 if errors > 0 else 0)
+	# All checks ran; stamp completion for qa_base.
+	_complete()

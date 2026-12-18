@@ -87,6 +87,9 @@ TESTS=(
   "story_flags||tests/story_flags_smoke.gd"
   "finale||tests/finale_smoke.gd"
   "version_stamp||tests/version_stamp_smoke.gd"
+  "story_protection||tools/qa/qa_404_story_protection.gd"
+  "story_gaps||tools/qa/qa_406_story_gaps.gd"
+  "parked_clip_guard||tools/qa/qa_408_parked_clip_guard.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
 )
 if [ "$FAST" -eq 0 ]; then
