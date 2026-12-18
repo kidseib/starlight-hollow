@@ -31,6 +31,13 @@ func _run() -> void:
         _check(quest.target_node != null and quest.target_node.visible, "Quest target is visible in " + id)
         _check(not quest.objective_text().is_empty(), "Quest has a child-facing objective in " + id)
         if quest.definition.has("finale"):
+            # 404: a playing story line plays whole before the arrival objective
+            # (its Words look-ahead line), so wait up to 8 s for the guide clip.
+            var guide_deadline := Time.get_ticks_msec() + 8000
+            while Time.get_ticks_msec() < guide_deadline:
+                if game.voice.stream != null and game.voice.stream.resource_path.get_file().get_basename() == quest.definition.guide[0]:
+                    break
+                await physics_frame
             _check(game.voice.stream.resource_path.get_file().get_basename() == quest.definition.guide[0], "Arrival speaks the adventure objective in " + id)
         var spoken := [0]
         var honey := [0]

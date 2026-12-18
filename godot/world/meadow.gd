@@ -3998,6 +3998,12 @@ func _story_intro() -> bool:
 	progress.write()
 	if is_instance_valid(island.regional_ending) and not island.quest.complete:
 		line = island.quest.definition.get("guide", line)
+		# 404: the arrival objective is a non-story quest guide. Outside the arc
+		# it must not cut a playing story line (the Words look-ahead line now
+		# plays whole); it waits in line_queue behind it with the existing WAIT
+		# policy and speaks when the story line ends.
+		if voice.playing and _is_story_clip(_voice_stream_id()):
+			line = SpeechPolicy.waiting(line)
 	_record(line)
 	return true
 
