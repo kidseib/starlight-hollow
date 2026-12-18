@@ -11,8 +11,11 @@ Result: `.github/workflows/godot-playtest.yml` now runs
 `godot/build/windows/StarlightHollow.exe` right after the export step and
 before the package step, the upload-artifact step and the release job. A bad
 pack fails the `windows-preview` job with a non-zero exit, so nothing is
-uploaded or published. The workflow has **not** been run on GitHub; §4 lists
-exactly what is unproven.
+uploaded or published. At the time this record was written the workflow had not
+been run on GitHub. A push-triggered run started 5 s later on this record
+commit (`c831d7b`) and failed in the existing export/smoke step before the
+new guard step, so the guard itself has still not executed on GitHub; §4 and
+the 418 audit give the measured run facts.
 
 ## 1. What the workflow did before this change
 
@@ -33,8 +36,9 @@ Read from `.github/workflows/godot-playtest.yml` at `f55d2cf` (427 lines):
   windows-preview]`, `if: needs.prepare.outputs.publish == 'true'`,
   `permissions: contents: write`).
 - **Export command (`windows-preview`, step "Import, smoke test and export",
-  `shell: bash`):** runs `--headless --path godot --editor --import`, 33
-  headless smoke/probe scripts, then
+  `shell: bash`):** runs `--headless --path godot --editor --import`, 32
+  headless smoke/probe scripts (31 under `res://tests/` and one tool script
+  `res://tools/qa/qa_complete_campaign.gd`), then
   `mkdir -p godot/build/windows` and
   `"$engine" --headless --path godot --export-release 'Windows Desktop' build/windows/StarlightHollow.exe`,
   followed by `file godot/build/windows/StarlightHollow.exe | grep 'PE32+ executable'`.
@@ -77,7 +81,8 @@ export" and before "Package credits, licences and SHA256SUMS beside the EXE":
 
 - `shell: pwsh` because the job runs on `ubuntu-latest`: that runner has
   PowerShell 7 as `pwsh`, not Windows PowerShell (`powershell.exe`). The other
-  steps keep `shell: bash`.
+  `run` steps keep `shell: bash` (the checkout and artifact steps are
+  actions, not shell steps).
 - Parameters match `check_pack.ps1`: `-Exe <path>` (mandatory); `-AllowList`
   defaults to `pack_allowlist.txt` beside the script (`$PSScriptRoot`). The
   script prints `PACK OK  entries=...` and exits 0 on a match; on a mismatch it
@@ -157,27 +162,46 @@ export" and before "Package credits, licences and SHA256SUMS beside the EXE":
 
 ## 4. What is not proven
 
-- **The workflow has not been run on GitHub.** GitHub Actions cannot run from
-  this machine; no CI run, no `workflow_dispatch` run, no push-triggered run
-  was observed. The YAML parse and local guard runs are the only checks.
-- **`shell: pwsh` on `ubuntu-latest` was not executed here.** It relies on the
+- **The guard step has not executed on GitHub.** A push-triggered run exists:
+  run `50375289208` on the 416 record commit `c831d7b` (event `push`,
+  `godot-development`, 2026-12-18 19:48:45–19:54:34 UTC, 5m49s, conclusion
+  `failure`). It failed in the existing step "Import, smoke test and export"
+  (`QA qa_complete_campaign: 13 check(s), 5 failure(s), 4 s`, process exit 1).
+  The new guard step, the package step, the cinematic step and
+  `actions/upload-artifact@v4` were all **skipped**, and the
+  `adventure-alpha-release` job was skipped. The guard step was never reached;
+  whether it passes on a Linux export is unverified. The YAML parse and local
+  guard runs in §3 are the only checks of the guard itself.
+- **`shell: pwsh` on `ubuntu-latest` was not executed.** It relies on the
   GitHub-hosted Ubuntu runner having PowerShell 7 (`pwsh`) on PATH, which
-  GitHub documents but this piece did not observe. The script's PowerShell 7
-  compatibility is from a code read and the Microsoft encoding docs, not a
-  run under `pwsh`.
+  GitHub documents (and the hosted Ubuntu images ship) but this piece did not
+  observe, and the run above skipped the step before `pwsh` was invoked. The
+  script's PowerShell 7 compatibility is from a code read and the Microsoft
+  encoding docs, not a run under `pwsh`.
 - **The Linux CI export has not been compared with `pack_allowlist.txt`.** The
   workflow exports with the Godot 4.7.2 **Linux** engine on `ubuntu-latest`;
   the 2,200-entry allowlist came from the clean Windows 11.73/11.74 pack. The
   preset exclusions apply to both, but whether the Linux-run export names are
-  identical to the allowlist is unverified. If any name differs, the guard
-  will refuse and fail the job (loud, intended behaviour) until the cause is
-  checked.
-- **The workflow was already unrun before this piece:** `docs/qa/414-cut-11.74.md`
-  §8 records "GitHub CI workflow was not run". A first real run may also fail
-  for reasons unrelated to this step.
-- **No refusal was observed on GitHub.** That a refusal stops the artifact
-  upload and the release follows from step order and the release job's
-  `needs: [prepare, windows-preview]`, not from a run.
+  identical to the allowlist is unverified; the observed runs never reached
+  the export command because the campaign probe failed before it. If any name
+  differs, the guard will refuse and fail the job (loud, intended behaviour)
+  until the cause is checked.
+- **The workflow was already red before this piece.** GitHub has 60 runs of
+  `godot-playtest.yml` from 2026-12-15 13:29 UTC to 2026-12-18 19:48 UTC, all
+  with conclusion `failure`; the latest 20 push runs all failed. The two runs
+  inspected (`50375289208` on `c831d7b` and `50366940944` on the 414 stamp
+  `85e0091`) fail in the same step, "Import, smoke test and export", on
+  `qa_complete_campaign` (`13 check(s), 5 failure(s)`). The export and smoke
+  step must be green before the guard can be exercised on GitHub. (The 414
+  record's "GitHub CI workflow was not run" is stale; see the 418 audit.)
+- **No guard refusal was observed on GitHub, but a pre-guard failure was.** In
+  run `50375289208` the step 4 failure skipped the guard, package and
+  cinematic steps, skipped the artifact upload, and the
+  `adventure-alpha-release` job was skipped (`conclusion: skipped`). That a
+  guard refusal would do the same follows from the same step order and the
+  release job's `needs: [prepare, windows-preview]` (GitHub applies
+  `success()` to steps and jobs with no status function), now backed by one
+  observed pre-guard failure.
 - **Android APK is not guarded.** `check_pack.ps1` reads only a Windows EXE's
   embedded PCK; `android-preview` still exports and uploads an APK without a
   guard. This piece was scoped to the exported EXE and did not change Android.
@@ -195,3 +219,19 @@ export" and before "Package credits, licences and SHA256SUMS beside the EXE":
   `step-neg.ps1`, `step-neg.log`, small PowerShell test files `t0.ps1`,
   `t2.ps1`, `c.ps1`, `c0.ps1`). No build output, no new EXE, no seal or zip
   touched.
+
+## 6. Audit note
+
+Audited by piece 418 (`docs/qa/418-audit.md`, verdict PASS WITH CORRECTIONS,
+docs only, no runtime, test, probe, preset, script, allowlist, workflow, seal
+or zip change). Re-measured: history, workflow diff and step order, export
+path resolution, guard script and allowlist, local guard/step-body runs, and
+all seals/zips. Corrections applied above: §1 script count 33 → 32; §2
+"other steps" → "other run steps" (checkout/upload are actions); header and
+§4 updated with the real GitHub run `50375289208` on `c831d7b` (failed at step
+4 before the guard; guard/package/cinematic/upload skipped; release job
+skipped) and the earlier red runs (60 of 60 failed back to 2026-12-15 13:29
+UTC). Also noted: the 416 HANDOFF/MISSION_STATE entries and `check416.ts` log
+number the guard "step 5" (helper printed `i + 2`); it is the 4th of 7 steps
+of `windows-preview` (index 3). Still not proven: guard execution on GitHub
+(`pwsh` + Linux export names), Android APK guard, workflow green.
