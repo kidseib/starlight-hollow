@@ -39,6 +39,14 @@ func _run() -> void:
 	for beam in ["meadow-sunbeam-mossy", "meadow-sunbeam-trail", "meadow-sunbeam-root"]:
 		meadow.opening.collect(beam)
 	await _frames(3)
+	# 406: a non-story line no longer cuts a playing story line inside the
+	# armed opening arc. Enter starts the opening story lines, so let them
+	# finish before testing the shape station's prompt and hints below. Same
+	# intent and checks; wait-only.
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline and (meadow.voice.playing or not meadow.line_queue.is_empty() or not meadow.queued_recording.is_empty()):
+		await process_frame
+	await _frames(2)
 	explorer.position = station.to_global(Vector3(0.0, 0.35, 4.0))
 	await _frames(20)
 	_check(station.prompted, "Approach plays the shape lesson")
