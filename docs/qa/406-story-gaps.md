@@ -14,6 +14,7 @@ No version bump, no export, no seal or zip change. `godot/VERSION` is still
 | --- | --- |
 | `godot/world/meadow.gd` (49 changed lines) | `_speak` guard now applies inside the armed arc too (gap 1) and drops a later non-story line while Leafwhisk plays with a story line parked behind it (gap 2). New `_leafwhisk_story_waits()`. `_record` and `_queue_or_record` drop a later non-story line in that Leafwhisk state with `why=leafwhisk_story_waits`. See §2–§4. |
 | `godot/tests/narration_smoke.gd` (8+) | Wait up to 30 s for the opening lines that `_enter()` starts to finish before the two `_speak` calls; checks unchanged. See §3. |
+| `godot/tests/slice_smoke.gd` (8+) | Wait up to 30 s for the opening story lines to finish before the shape station checks; checks unchanged (20 PASS). See §8. |
 | `godot/tools/qa/qa_406_story_gaps.gd` (390 lines) + `.uid` | New headless probe (not in `run_suite.sh`): station line in the armed arc, and Leafwhisk + parked story + later non-story line in the arc and outside it. See §5. |
 
 Unchanged: story classification (`_is_story_clip`), the single pending slot and
@@ -89,9 +90,7 @@ two `_speak` calls. Checks unchanged, 6 PASS / 0 FAIL / exit 0.
 | Pending / depth / line_queue | 0 / 0 / 0 | 0 / 0 / 0 |
 
 No other out-of-arc behaviour changed: all other `_speak` callers (`_record`)
-were already governed by the 404 `_record` drop guard. In the arc the change is
-forced onto `slice_smoke`, which expects a station hint to cut the playing
-opening story line; see §8 and §10.
+were already governed by the 404 `_record` drop guard. In the arc the change forced a test-only wait in `slice_smoke`; see §8.
 
 ## 4. Gap 2: later non-story line while Leafwhisk plays with a parked story line
 
@@ -212,10 +211,12 @@ failure; exit 0 in all.
 
 `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/406`
 
-**Result: FAILED (1 script: `slice`), exit 1.** `godot/build/qa/406/suite-summary.txt`:
+**Final result: PASSED, exit 0 (clean-tree suite on `43d22a4`).** Final run `godot/build/qa/406/suite-summary.txt`: `suite run 2026-12-18 14:37:13 UTC`, `commit=43d22a4f733ac51572124d3ecee9a7c9b002ecc4`, `tree=clean`, `entries=76`, `pass-lines=3461`, `fail-lines=0`, `exit=0`, `verdict=SUITE PASSED`. Console `406-work/suite-console.log`: 76 entries `ok`, 0 `FAIL`, `slice (0 failures)`, `quest_campaign (0 failures)`, `guard_fixture` expected loud crash, `SUITE_EXIT=0`. This run had no `quest_campaign` hang.
+
+Earlier run on `ded2597` before the slice fix: **FAILED (1 script: `slice`), exit 1.** `godot/build/qa/406/suite-summary.txt`:
 `suite run 2026-12-18 14:12:03 UTC`, `commit=ded259774470c71773f0aead8721fd6472aa63c1`, `tree=clean`, `entries=76`, `pass-lines=3460`, `fail-lines=0`, `exit=1`, `verdict=SUITE FAILED: 1 script(s)`. Console `406-work/suite-console.log`: 75 entries ok, `FAIL slice (exit=1 failures=1 error-lines=0)`. The expected 3,461 PASS is 3,460 because the one failed assertion in `slice` is the missing PASS line. `quest_campaign` passed in this run (`Quest campaign smoke: 0 failure(s)`).
 
-**Why `slice` failed (open item, forced behaviour conflict):**
+**Why `slice` failed before the fix:**
 `godot/tests/slice_smoke.gd` presses Enter, walks to the shape station and zaps two misses.
 In the armed opening arc `story-open-three` is still playing, so under the new gap-1
 rule the direct station lines are dropped:
@@ -227,12 +228,16 @@ The hint line `physical-hint-meadow-shape` never plays, so
 deterministically standalone (`406-work/slice-rerun/slice.log`, exit 1, same
 drops). `slice_smoke` expects the station hint to cut the playing story line in
 the arc - the old gap-1 behaviour this piece removes. The 405 suite log passed
-(`405/slice.log`) because the hint cut `story-open-three` there. This is the
-"other arc behaviour forced" case in the brief; it was reported, not patched in
-406. Fix needs a decision: give `slice_smoke` a wait until the opening lines
-finish before the station checks (as `narration_smoke` got, assertions
-unchanged), or another agreed honest resolution. Do not weaken or drop the check.
-After the fix rerun `slice` and a full clean-tree suite.
+(`405/slice.log`) because the hint cut `story-open-three` there.
+
+**Fix (test only, `43d22a4`):** `godot/tests/slice_smoke.gd` now waits up to
+30 s before the station approach until `meadow.voice.playing` is false and
+`line_queue` and `queued_recording` are empty (the same wait-only pattern as
+`narration_smoke.gd`), then runs the unchanged shape station checks. No
+assertion added, weakened or dropped (20 PASS in 405 and 20 PASS after), no
+runtime change. Standalone slice run on `43d22a4`
+(`406-work/slice-fixed/slice.log`): `Slice smoke: 0 failure(s)`, 20 PASS,
+exit 0, `PASS: Second miss plays triangle hint`.
 
 ## 9. 11.72 seal and zip (unchanged before and after)
 
@@ -250,10 +255,10 @@ After the fix rerun `slice` and a full clean-tree suite.
 
 ## 10. Not covered / left open
 
-- `slice_smoke` forced conflict (§8): the suite fails on `slice` (exit 1,
-  3,460 PASS, 75/76 entries ok); `slice_smoke` expects a station line to cut a
-  playing story line in the arc, which gap 1 forbids. Fix and full clean-tree
-  rerun are left for the next piece.
+- `slice_smoke` forced conflict: fixed test-only in `43d22a4` by a wait for the
+  opening story lines before the station checks (see §8); full clean-tree suite
+  on `43d22a4` passes 76 entries / 3,461 PASS / 0 FAIL / exit 0. The `slice`
+  assertion itself is unchanged.
 - `quest_campaign_smoke` timing sensitivity (observed, not caused by 406): the
   first clean-tree suite attempt on `ded2597` hung in `quest_campaign_smoke`
   (moved to `406-work/first-failed/`): `A real zap picks up words-page-sun`
@@ -264,8 +269,9 @@ After the fix rerun `slice` and a full clean-tree suite.
   and the unmodified rerun passed 214 PASS / 0 FAIL / exit 0
   (`406-work/quest_campaign_rerun/`). 406 touches only speech functions; the
   Words page pickup path is not changed. Root cause of the sensitivity was not
-  found; it is an open item, not a 406 regression.
-  See §8 for the final suite run.
+  found; it is an open item, not a 406 regression. The final suite on
+  `43d22a4` completed without a hang and passed it (`Quest campaign smoke: 0
+  failure(s)`).
 - Probe limits: headless, Dummy audio, three clip ids (`story-open-four`,
   `opening-lantern-words`, `call-site-648cb2db`) plus the market line and the
   station stream; shown ms are not an audio-device measurement. `qa_406`
@@ -290,5 +296,9 @@ After the fix rerun `slice` and a full clean-tree suite.
   station lines in the arc and parked lines behind Leafwhisk`
   (`godot/world/meadow.gd`, `godot/tests/narration_smoke.gd`,
   `godot/tools/qa/qa_406_story_gaps.gd` + `.uid`).
-- This record commit (docs only: this record, `HANDOFF.md`,
+- `b95c104` `406: record the story gap closures and measurements` (docs only:
+  this record, `HANDOFF.md`, `MISSION_STATE.md`).
+- `43d22a4` `406: wait for the opening story lines before the slice shape
+  station checks` (`godot/tests/slice_smoke.gd` 8+, test only).
+- This record update (docs only: this record, `HANDOFF.md`,
   `MISSION_STATE.md`); HEAD = origin, tree clean.
