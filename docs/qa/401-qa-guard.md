@@ -21,12 +21,12 @@ Only QA guard files changed: `godot/tools/qa/qa_base.gd`,
 | --- | --- |
 | `godot/tools/qa/qa_base.gd` | Inner `class ScriptErrorLogger extends Logger` counts engine `Logger.ERROR_TYPE_SCRIPT` lines (a runtime script error in GDScript; own `_check(false)` lines use `push_error`, type ERROR, and do not count). Registered with `OS.add_logger()` at the start of `_initialize()`, removed at the end of `_run()`. After `await _shutdown()`, any count > 0 adds `_check(false, "the probe printed no engine SCRIPT ERROR (%d seen; first: ...)")`, so the run reports a FAIL and exits 1. The existing completion stamp (`_complete()` / `_scenario_completed()`) and `_allow_early_exit()` opt-out are unchanged. A crash inside an awaited helper resumes the caller and can still reach `_complete()`; it now fails through the logger. A crash after `_complete()` also fails. |
 | `godot/tools/qa/qa_401_fixture_helper_crash.gd` (+ `.uid`) | New fast fixture (not a suite entry). Overrides `_boot` to skip the scene, runs one real check, crashes in awaited `_inner()` (`null.get_path()`), prints `QA401 continued after awaited helper crash`, then calls `_complete()`. Under the old guard that is exit 0 / 0 failures. |
-| `godot/tools/qa/windows/qa_401_guard_test.ps1` | New test (not in suite). Runs the old `qa_base.gd` from `d0a5f25` with a fixture copy extending it, then the new tracked fixture, then `qa_360_fixture_unguarded.gd`. Writes work logs to gitignored `godot/build/qa/401-work/guard-test/`. Prints `QA401_GUARD RESULT=PASS`. |
+| `godot/tools/qa/windows/qa_401_guard_test.ps1` | New test (not in suite). Runs the old `qa_base.gd` from `d0a5f25` with a fixture copy extending it, then the new tracked fixture, then `qa_360_fixture_unguarded.gd`. Writes work logs to gitignored `godot/build/qa/401/guard-test/`. Prints `QA401_GUARD RESULT=PASS`. |
 | `godot/tools/qa/windows/first_five.ps1` | Manifest now 47 checks: 46 fixed names plus the dynamic `Handoff:` line. Two names updated to the 400 probe: `The packaged opening plays its two authored lines before control`, `The packaged opening fires every cue it authors`; added the missing names (e.g. `route reached the lesson...`). Handoff check is matched by pattern `^Handoff: veil -?\d+ ms \(ceiling 2500\), press to control -?\d+ ms \(ceiling 22000\)$` and must match exactly once (ceilings stay pinned). Retired `cold_open_lines` / `cold_open_cues` asserts removed; output and summary use `opening_lines`. Beat-gate error message reads `$report.beat_max_ms` (was `$report.beat_stage_max_ms`, which is now a map and crashed the cast). New `-ValidateReport <path>` switch validates an existing `first_five.json` without launching the EXE. |
 
 ## Guard test: old fails, new holds
 
-Command: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa_401_guard_test.ps1` → exit 0, `QA401_GUARD RESULT=PASS`. Logs in `godot/build/qa/401-work/guard-test/`.
+Command: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa_401_guard_test.ps1` → exit 0, `QA401_GUARD RESULT=PASS`. Logs in `godot/build/qa/401/guard-test/`.
 
 | Case | Base | Exit | Result | stderr |
 | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ All runs used `-ValidateReport` on JSON files in `godot/build/qa/401-work/` (log
 | Report with 46 checks | 1 | `ran 46 checks, expected 47; the report is incomplete.` |
 | Report with 48 results | 1 | `did not write one result for every check.` |
 | Report with a retired check name | 1 | `did not run the exact required check manifest (missing 1, extra 1, handoff 1)` |
-| Real 400 report (`godot/build/qa/400/first-five/first_five.json`) | 1 | `A measured story-beat stage crossed 22.2 ms (worst beat 25.45 ms).` — the old cast error on `beat_stage_max_ms` is gone |
+| Real 400 report (`godot/build/qa/400/first-five-after/first_five.json`) | 1 | `A measured story-beat stage crossed 22.2 ms (worst beat 25.45 ms).` — the old cast error on `beat_stage_max_ms` is gone |
 
 ## Focused checks on `68e1d39` (before commit, no code changed after; logs `godot/build/qa/401-work/checks/`)
 
