@@ -38,10 +38,28 @@ func _scenario() -> void:
 	_key(KEY_Q, false)
 	await _frames(3)
 	_check(explorer.using_whisk, "Q switches to the Leafwhisk")
-	if not game.opening.tangles.is_empty():
-		await _turn_to(game.opening.tangles[0].global_position, 0.15)
+	# 419: a whisk hold only fills on the nearest vine within 5.8 m of the
+	# camera. One 5 s hold from a single stand cleared one vine and left the
+	# other two out of reach (docs/qa/256-route-failures.md), so rescue_ready
+	# stayed false. Walk to each remaining vine while holding, as a child does;
+	# the reach, the rate and the check are unchanged.
 	_key(KEY_E, true)
-	await _frames(300)
+	for attempt in 6:
+		if game.opening.tangles.is_empty():
+			break
+		var next: Node3D = null
+		var nearest := INF
+		for vine: Node3D in game.opening.tangles:
+			if not is_instance_valid(vine):
+				continue
+			var away := vine.global_position.distance_to(explorer.global_position)
+			if away < nearest:
+				nearest = away
+				next = vine
+		if next == null:
+			break
+		await _walk_to(next.global_position, 1.2, 8.0)
+		await _frames(90)
 	_key(KEY_E, false)
 	await _frames(10)
 	_check(game.opening.rescue_ready, "Holding the Leafwhisk near the vines frees Mossy Puff")
@@ -167,8 +185,15 @@ func _finish_chapter() -> void:
 			await _walk_to(control.global_position, 0.30, 38.0)
 			if spring:
 				await _jump()
-				await _frames(65)
-		_check(quest.carrying == id and entry.done, "Rescued and carried " + id)
+				# 419: the old fixed 65-frame wait ended while the player was still
+				# in the air in the headless fixed-fps run (the letter was carried
+				# at frame 73 after the jump). Wait, bounded, until the game
+				# carries the letter; the spring and the check are unchanged.
+				for i in 240:
+					if quest.carrying == id:
+						break
+					await physics_frame
+			_check(quest.carrying == id and entry.done, "Rescued and carried " + id)
 		if quest.carrying != id:
 			return
 		if id == "grove-letter-n":

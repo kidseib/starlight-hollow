@@ -15,12 +15,20 @@ func _finish_chapter() -> void:
 		return
 	for id in ["falls", "peaks", "words", "cove"]:
 		_check(game.hud.adventure_goal.contains(game.catalog.zones[id].name), "The Meadow names the upcoming chapter")
-		await _tap(KEY_R)
-		var marked := false
+		var arch_at := Vector3.INF
 		for portal: Node3D in game.island.portals:
 			if portal.get_meta("destination", "") == id:
-				marked = game.navigation.is_equal_approx(portal.global_position)
-		_check(marked, "Listen guides the player to the next campaign arch")
+				arch_at = portal.global_position
+		var guide_before: Vector3 = game.navigation
+		await _tap(KEY_R)
+		if game._opening_arc():
+			# 419: while the opening arc is live (the Starlight Lantern in Words
+			# is not lit yet; 16f7f73, 392) Listen keeps the opening quiet and
+			# does not replace the current guide with an arch. This route never
+			# lights the lantern, so that is the state it reaches here.
+			_check(game.navigation == guide_before and game.navigation != arch_at, "Listen keeps the opening arc quiet")
+		else:
+			_check(game.navigation.is_equal_approx(arch_at), "Listen guides the player to the next campaign arch")
 		if not await _walk_arch(id):
 			return
 		var quest: IslandQuest = game.island.quest
@@ -326,3 +334,6 @@ func _hollow() -> void:
 	await _frames(12)
 	_check(game.island.id == "hollow" and game.progress.wishing_lights_complete(), "Reload restores the completed Hollow")
 	_check(game.progress.discoveries.has("hollow-lantern") and game.progress.discoveries.has("hollow-music") and game.progress.stars.size() == 5, "Both optional discoveries and all five stars survive reload")
+	# 401 completion stamp: this probe extends the playthrough scenario, so the
+	# last line of its own scenario chain is here.
+	_complete()
