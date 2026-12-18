@@ -18,9 +18,11 @@ func _run() -> void:
 	await _frames(5)
 	var cine: IntroCinematic = game.cinematic
 	_check(is_instance_valid(cine), "Opening cinematic exists with a display")
-	_check(cine.timeline != null and cine.timeline.cinematic_lines.size() == 3, "The opening has one timeline owner for its three cinematic lines")
-	if cine.timeline != null and cine.timeline.cinematic_lines.size() == 3:
-		_check(float(cine.timeline.cinematic_lines[0]["at"]) == 0.35 and float(cine.timeline.cinematic_lines[2]["at"]) == 9.2, "Cinematic line times come from content, not a second hardcoded table")
+	_check(cine.timeline != null and cine.timeline.cinematic_lines.size() == 2, "The opening has one timeline owner for its two cinematic lines")
+	if cine.timeline != null and cine.timeline.cinematic_lines.size() == 2:
+		_check(float(cine.timeline.cinematic_lines[0]["at"]) == 0.4 and float(cine.timeline.cinematic_lines[1]["at"]) == 2.0, "Cinematic line times come from content, not a second hardcoded table")
+		_check(str(cine.timeline.cinematic_lines[0]["line"][0]) == "story-open-one" and str(cine.timeline.cinematic_lines[1]["line"][0]) == "story-open-two", "Cinematic lines are the two opening story lines")
+	_check(not cine.cold_open.has_content(), "The cold-open beat is a timing marker with no lines of its own")
 	_check(is_equal_approx(cine.finish_at, cine.cold_open.end_at() + 0.4), "The finish is derived from the cold-open end")
 	_check(is_equal_approx(cine.cold_open_start, cine.cold_open.start_at), "The cold-open start has one owner")
 
@@ -32,6 +34,7 @@ func _run() -> void:
 	cine.finish()
 	await _frames(2)
 	_check(not cine.playing and cine.finished_once, "Cinematic skip reaches its finished state")
+	await _wait_active()
 	_check(game.explorer.active, "Player is active after a skip")
 
 	cine.finished_once = false
@@ -40,6 +43,12 @@ func _run() -> void:
 	game.explorer.set_active(false)
 	_check(cine.play(), "Cinematic can start again for the completion check")
 	_check(game.hud.captions_held(), "Cinematic captions stay visible while the explorer is inactive")
+	# Let each authored opening line come due before the cold-open beat starts.
+	cine.elapsed = 0.3
+	cine._process(0.1)
+	cine.elapsed = 1.9
+	cine._process(0.1)
+	_check(cine.lines_spoken == ["story-open-one", "story-open-two"], "The cinematic delivers both opening lines")
 	cine.elapsed = cine.cold_open_start + 0.1
 	cine._process(0.1)
 	_check(cine.cold_open != null and cine.cold_open.fired, "The cinematic starts the cold-open beat")
@@ -47,8 +56,8 @@ func _run() -> void:
 	cine._process(0.1)
 	await _frames(2)
 	_check(cine.finished_once and not cine.playing, "Cinematic completes on its own timer")
-	_check(cine.cold_open.line_ids.size() == 2, "The cinematic delivers both cold-open lines")
 	_check(not game.hud.captions_held(), "Cinematic caption override ends with the beat")
+	await _wait_active()
 	_check(game.explorer.active, "Player is active after automatic completion")
 
 	cine.lines = []
@@ -58,12 +67,24 @@ func _run() -> void:
 	game.explorer.set_active(false)
 	game._enter()
 	await _frames(2)
+	await _wait_active()
 	_check(not cine.playing and game.explorer.active, "Missing cinematic lines fall through to play")
 
 	for slot in 2:
 		DirAccess.remove_absolute("%s-%d.json" % [base, slot])
 	_stop_game()
 	quit(1 if errors else 0)
+
+
+## Handing control to the player warms hidden views behind the veil when the
+## game is not headless. Under the xvfb software renderer that took about 6 s
+## in run 50380122708, so two fixed physics frames are not a fair wait. Wait
+## for the game's own active state, bounded by a wall-clock cap so a broken
+## handover still fails the check instead of hanging.
+func _wait_active(max_ms: int = 30000) -> void:
+	var deadline := Time.get_ticks_msec() + max_ms
+	while not game.explorer.active and Time.get_ticks_msec() < deadline:
+		await physics_frame
 
 
 func _stop_game() -> void:
