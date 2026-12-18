@@ -2,19 +2,45 @@ extends SceneTree
 
 const GAME := preload("res://world/meadow.tscn")
 
+## Any engine SCRIPT ERROR fails the run: a crash inside an awaited helper can
+## otherwise leave this SceneTree alive with nothing that calls quit().
+class ScriptErrorLogger extends Logger:
+    var count := 0
+    var first := ""
+
+    func _log_error(function: String, file: String, line: int, code: String, rationale: String, editor_notify: bool, error_type: int, script_backtraces: Array[ScriptBacktrace]) -> void:
+        if error_type == Logger.ERROR_TYPE_SCRIPT:
+            count += 1
+            if first.is_empty():
+                first = "%s:%d %s" % [file, line, code]
+
+    func _log_message(message: String, error: bool) -> void:
+        pass
+
 var errors := 0
 var game
 var explorer: Explorer
 var base := "user://quest-campaign-%d" % Time.get_ticks_usec()
+var script_error_logger: ScriptErrorLogger = ScriptErrorLogger.new()
 
 
 func _initialize() -> void:
+    OS.add_logger(script_error_logger)
     call_deferred("_run")
+    call_deferred("_watch")
+
+
+func _watch() -> void:
+    while script_error_logger.count == 0:
+        await process_frame
+    print("Quest campaign smoke: aborted on engine SCRIPT ERROR (%s)" % script_error_logger.first)
+    quit(1)
 
 
 func _run() -> void:
     _boot()
     await _frames(5)
+    await _wait_active()
     await _wake_meadow()
 
     await _solve_shape()
@@ -104,13 +130,21 @@ func _run() -> void:
     profile.write()
     _boot()
     await _frames(5)
+    await _wait_active()
     _check(game.progress.quests.size() == 5 and game.progress.ended, "Reload keeps all five quests and the final restoration")
     _check(game.progress.stars.has("grove"), "Reload recovers a Grove star omitted by older builds")
     _check(game.progress.wishing_lights_complete(), "Reload preserves the completed Wishing Lights")
     _cross_arch("hollow")
     await _frames(18)
-    _check(game.island.wishing_lights.book.visible and game.sound.zone == "wishing-lights", "Repeat visits restore the celebration book and music")
-    await _world_action(game.island.wishing_lights.page_post)
+    # With a real display, the arch travel can still be behind the travel veil
+    # after 18 physics frames; wait (bounded) for the real island and its node.
+    var return_deadline := Time.get_ticks_msec() + 15000
+    while Time.get_ticks_msec() < return_deadline and not (game.island.id == "hollow" and is_instance_valid(game.island.wishing_lights)):
+        await physics_frame
+    var return_finale = game.island.wishing_lights
+    _check(is_instance_valid(return_finale) and return_finale.book.visible and game.sound.zone == "wishing-lights", "Repeat visits restore the celebration book and music")
+    if is_instance_valid(return_finale):
+        await _world_action(return_finale.page_post)
     _check(game.hud.celebration_book_open(), "The celebration book stays replayable after reload")
     await _press_escape()
     _cross_arch("meadow")
@@ -261,7 +295,8 @@ func _pieces(quest: IslandQuest) -> void:
 
 func _stance(node: Node3D) -> void:
     # A player walks around an obstacle; try eight approaches and keep the first
-    # one with a clear line to the item.
+    # one whose aim ray lands on this node's own target, not on a nearer
+    # collectible orb that floats across the line to it.
     for i in 8:
         var angle := float(i) * TAU / 8.0
         explorer.position = node.global_position + Vector3(sin(angle), 0.0, cos(angle)) * 4.2 + Vector3(0, 0.4, 0)
@@ -270,7 +305,7 @@ func _stance(node: Node3D) -> void:
         await _frames(2)
         explorer.aim.force_raycast_update()
         var hit: Object = explorer.aim.get_collider()
-        if hit is ZapTarget:
+        if hit is ZapTarget and hit.get_parent() == node:
             return
 
 
@@ -281,7 +316,7 @@ func _pickup(quest: IslandQuest, item: Dictionary) -> void:
     await _stance(node)
     await _frames(3)
     _check(not quest.nearby_prompt(explorer.position).is_empty(), "Quest prompt appears near " + str(item.id))
-    await _zap(node.global_position + Vector3(0, 0.9, 0))
+    await _zap(node.global_position + Vector3(0, 0.9, 0), node, func() -> bool: return quest.carrying == item.id)
 
 
 func _place(quest: IslandQuest) -> void:
@@ -290,7 +325,7 @@ func _place(quest: IslandQuest) -> void:
     var target := quest.target_node
     await _stance(target)
     await _frames(3)
-    await _zap(target.global_position + Vector3(0, 1.1, 0))
+    await _zap(target.global_position + Vector3(0, 1.1, 0), target, func() -> bool: return quest.carrying.is_empty())
 
 
 func _operate_sluice(expected_open: bool) -> void:
@@ -428,6 +463,14 @@ func _solve(lesson: LessonStation) -> void:
                 break
 
 
+## Wait for real player control after a boot. Headless returns at once; a real
+## display warms the hidden views before _begin_play() makes the explorer active.
+func _wait_active(max_ms: int = 30000) -> void:
+    var deadline := Time.get_ticks_msec() + max_ms
+    while not explorer.active and Time.get_ticks_msec() < deadline:
+        await physics_frame
+
+
 func _boot() -> void:
     game = GAME.instantiate()
     game.save_base = base
@@ -458,12 +501,34 @@ func _stop_game() -> void:
     await process_frame
 
 
-func _zap(point: Vector3) -> void:
-    _aim(point)
-    _key(KEY_E, true)
-    await _frames(3)
-    _key(KEY_E, false)
-    await _frames(17)
+func _zap(point: Vector3, owner: Node = null, done: Callable = Callable()) -> void:
+    if owner == null:
+        _aim(point)
+        _key(KEY_E, true)
+        await _frames(3)
+        _key(KEY_E, false)
+        await _frames(17)
+        return
+    # A collectible orb bobs across the line to a page for part of its cycle
+    # (fun_pass.gd: sin(_time * 2.7 + i * 1.13) * 0.11). Wait, bounded, for a
+    # frame whose aim ray lands on this node's own ZapTarget, then press E. If
+    # the orb still took the press, press again once the ray is clear. The
+    # caller's check on the real quest state is unchanged.
+    for attempt in 3:
+        for wait in 150:
+            _aim(point)
+            await _frames(1)
+            explorer.aim.force_raycast_update()
+            var hit: Object = explorer.aim.get_collider()
+            if hit is ZapTarget and hit.get_parent() == owner:
+                break
+        _aim(point)
+        _key(KEY_E, true)
+        await _frames(3)
+        _key(KEY_E, false)
+        await _frames(17)
+        if done.call():
+            return
 
 
 func _aim(point: Vector3) -> void:
