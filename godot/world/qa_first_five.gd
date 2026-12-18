@@ -924,7 +924,9 @@ func _seed_stage_meshes() -> void:
 			if cached != null:
 				seed_mesh_cache.append(cached)
 	for mesh: MeshInstance3D in seed_mesh_cache:
-		if not is_instance_valid(mesh) or not mesh.is_visible_in_tree():
+		# 400: a reload frees the old island's meshes; a cached node that is out
+		# of the tree has no global transform, so ask that before reading it.
+		if not is_instance_valid(mesh) or not mesh.is_inside_tree() or not mesh.is_visible_in_tree():
 			continue
 		if seed_camera != null and not seed_camera.is_position_in_frustum(mesh.global_position):
 			continue
@@ -1348,7 +1350,12 @@ func _report_fresh_geometry(prefix := "SPIKE_NEW") -> void:
 			var base := material as BaseMaterial3D
 			variant += ":%d:%d:%d:%d:%d" % [base.transparency, base.cull_mode, base.shading_mode,
 				int(base.emission_enabled), int(base.albedo_texture != null)]
-		variant += ":fmt%d" % item.mesh.surface_get_format(0)
+		# 400: only an ArrayMesh has surface_get_format; primitives keep fmt0
+		# (same guard as piece 355 in qa_draw_groups.gd).
+		var format: int = 0
+		if item.mesh is ArrayMesh and item.mesh.get_surface_count() > 0:
+			format = item.mesh.surface_get_format(0)
+		variant += ":fmt%d" % format
 		variants[variant] = true
 	print("%s_VARIANTS count=%d" % [prefix, variants.size()])
 
