@@ -1270,13 +1270,14 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# this guards the direct _speak callers (station lesson lines and Mossy's
 	# fact) and returns before the pending clear below, so a parked story line
 	# stays. The pre-Play and direct-_begin_play harness carve-out stays through
-	# _opening_speech_protected(). A later non-story line also never cuts
-	# Leafwhisk while a story line is parked behind it (406).
+	# _opening_speech_protected(). A later non-story line also never cuts a
+	# playing clip while a story line is parked behind it (406 Leafwhisk, 408
+	# any clip), and never clears that parked story line.
 	if not force and clip != null and voice.playing:
 		var incoming := clip.resource_path.get_file().get_basename()
 		if not _is_story_clip(incoming):
-			if _leafwhisk_story_waits():
-				_note_speech_drop(incoming, "leafwhisk_story_waits")
+			if _parked_story_waits():
+				_note_speech_drop(incoming, _parked_story_waits_reason())
 				return
 			if (_opening_speech_protected() or not _opening_arc()) \
 					and _is_story_clip(_voice_stream_id()):
@@ -1354,15 +1355,15 @@ func _record(line: Array) -> void:
 	# parks behind it too, so Leafwhisk plays whole and then the story line.
 	var story_playing := voice.playing and _is_story_clip(_voice_stream_id())
 	if voice.playing and _is_story_clip(parsed.clip) \
-			and (_is_story_clip(_voice_stream_id()) or _is_leafwhisk_clip(_voice_stream_id())):
+			and (_is_story_clip(_voice_stream_id()) or _is_leafwhisk_clip(_voice_stream_id()) or _parked_story_waits()):
 		_park_story_line(line, "story_waits")
 		return
-	# 406: while the Leafwhisk clip plays with a story line parked behind it, a
-	# later non-story line must not cut Leafwhisk or clear the parked story
-	# line. It is dropped with its own reason; a newer story line still parks
-	# above (the story-vs-story single-slot rule).
-	if not _is_story_clip(parsed.clip) and _leafwhisk_story_waits():
-		_note_speech_drop(parsed.clip, "leafwhisk_story_waits")
+	# 406/408: while a clip plays with a story line parked behind it, a later
+	# non-story line must not cut the clip or clear the parked story line. It is
+	# dropped with its own reason; a newer story line still parks above (the
+	# story-vs-story single-slot rule).
+	if not _is_story_clip(parsed.clip) and _parked_story_waits():
+		_note_speech_drop(parsed.clip, _parked_story_waits_reason())
 		return
 	# 404: a non-story line never cuts a playing story line anywhere in play and
 	# never clears a parked story line (this returns before _speak). The 392 arc
@@ -1464,11 +1465,26 @@ func _is_leafwhisk_clip(clip_id: String) -> bool:
 ## parked behind it in the one pending slot. A later non-story line must not
 ## cut Leafwhisk or clear that parked story line; it is dropped instead.
 func _leafwhisk_story_waits() -> bool:
-	if not voice.playing or not _is_leafwhisk_clip(_voice_stream_id()):
+	return _parked_story_waits() and _is_leafwhisk_clip(_voice_stream_id())
+
+
+## 408: true while any non-story clip plays and a story line is parked behind
+## it in the one pending slot. A later non-story line must not cut that playing
+## clip or clear the parked story line; it is dropped instead. A playing story
+## line is excluded because the 404/396 rule already covers it.
+func _parked_story_waits() -> bool:
+	if not voice.playing or _is_story_clip(_voice_stream_id()):
 		return false
 	if not (queued_recording is Array) or queued_recording.is_empty():
 		return false
 	return _is_story_clip(str(queued_recording[0]))
+
+
+## 408: the drop reason for a non-story line that meets a clip with a parked
+## story line. The Leafwhisk clip keeps its 406 reason; every other clip uses
+## the general one.
+func _parked_story_waits_reason() -> String:
+	return "leafwhisk_story_waits" if _is_leafwhisk_clip(_voice_stream_id()) else "parked_story_waits"
 
 
 ## 382: park one opening line to play as soon as the speaking line finishes.
@@ -4043,12 +4059,12 @@ func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
 		return
 	if voice.playing:
-		# 406: while Leafwhisk plays with a story line parked behind it, a later
+		# 406/408: while a clip plays with a story line parked behind it, a later
 		# non-story line is dropped instead of queued (the parked story line and
-		# Leafwhisk both stay whole). WAIT lines still wait in line_queue.
-		if _leafwhisk_story_waits() and not _is_story_clip(str(line[0])) \
+		# the playing clip both stay whole). WAIT lines still wait in line_queue.
+		if _parked_story_waits() and not _is_story_clip(str(line[0])) \
 				and SpeechPolicy.of(line) != SpeechPolicy.Mode.WAIT:
-			_note_speech_drop(str(line[0]), "leafwhisk_story_waits")
+			_note_speech_drop(str(line[0]), _parked_story_waits_reason())
 			return
 		# 392: in the opening arc no cut-style non-story line cuts or queues
 		# behind a playing story line: it is dropped. A WAIT conversation line
@@ -4059,7 +4075,7 @@ func _queue_or_record(line: Array) -> void:
 			var clip := str(line[0])
 			var playing := _voice_stream_id()
 			if _is_story_clip(clip):
-				if _is_story_clip(playing) or _is_protected_opening_clip(playing):
+				if _is_story_clip(playing) or _is_protected_opening_clip(playing) or _parked_story_waits():
 					_park_story_line(line, "story_waits")
 				else:
 					_record(line)
