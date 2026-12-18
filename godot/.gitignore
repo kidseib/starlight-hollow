@@ -1,2 +1,4 @@
 .godot/
 build/
+# 412: a stray nested copy of the project (godot/godot/...) is never tracked.
+/godot/

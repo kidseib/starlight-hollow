@@ -208,6 +208,18 @@ try {
     if (-not (Test-Path $staging) -or (Get-Item $staging).Length -lt 1MB) {
         throw "Export did not produce a stable staged executable: $staging"
     }
+    # 412: the exported pack must match the clean listing `pack_allowlist.txt`
+    # beside this script. A stray nested tree (res://godot/build/... in 410) is
+    # excluded by the export preset; this second lock reads the embedded PCK in
+    # the staged EXE and refuses any entry outside the listing, any missing
+    # entry, or any stray/QA path before the EXE can move into place.
+    $packCheck = Join-Path $PSScriptRoot "check_pack.ps1"
+    $packAllow = Join-Path $PSScriptRoot "pack_allowlist.txt"
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $packCheck -Exe $staging -AllowList $packAllow
+    if ($LASTEXITCODE -ne 0) {
+        Remove-Item -Force -ErrorAction SilentlyContinue $staging
+        throw "Pack guard refused $staging (exit $LASTEXITCODE): the packed PCK has entries outside the clean listing or a stray/QA path."
+    }
     Move-Item -Force $staging $target
     if (-not (Test-Path $target)) { throw "Export finished but $target is missing" }
 

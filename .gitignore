@@ -44,6 +44,9 @@ godot/docs/qa/**/*.import
 
 # QA run output and scratch folders from past pieces. Never part of the game.
 godot/build/qa/
+
+# 412: a stray nested copy of the project (godot/godot/...) is never tracked.
+godot/godot/
 tools/tmp/
 *.tmp
 *.bak
