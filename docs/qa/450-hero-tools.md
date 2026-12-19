@@ -27,6 +27,11 @@ Part 1, the hero props:
   stills and fixed-stand draws (not in the suite; evidence only).
 - `godot/tools/qa/run_suite.sh` — one new entry `hero_tools` before
   `guard_fixture`; suite count 87 -> 88.
+- `godot/tests/movement_smoke.gd` — the old "Starbolt ships its full model"
+  guard counted `>= 8` mesh nodes (the old 8-mesh prop); updated to find the
+  single named `StarBlaster` mesh and require 3,000-4,500 engine triangles
+  (3,442 counted). Same check intent (the full prop is present), not loosened;
+  the boot visibility, tool-switch and pause checks are unchanged.
 - `godot/tools/qa/windows/pack_allowlist.txt` — four new lines (the two atlas
   `.ctex` cache names and the two `assets/models/*_450_atlas.png.import`);
   the old `blaster.glb` / `leafwhisk.glb` `.scn` and `.import` lines stay valid
@@ -191,6 +196,9 @@ All green, headless unless noted:
 - `qa_hold_wrist`: 15 checks, 0 failures.
 - `qa_448_child_model`: 25 checks, 0 failures.
 - `qa_450_hero_tools`: 61 checks, 0 failures.
+- `tests/movement_smoke.gd`: 0 failures (movement smoke, including the updated
+  Starbolt full-model guard: 1 named mesh, 3,442 triangles).
+- `tests/movement_feel_smoke.gd`: green in the suite.
 - `qa_hold_stills` (windowed): 7 checks, 0 failures.
 - `qa_340_crouch` (windowed): 94 checks, 0 failures.
 

@@ -30,7 +30,21 @@ func _run() -> void:
                 await _frames(3)
         _check(explorer.is_on_floor(), "Explorer starts on the meadow floor")
         _check(explorer.blaster.visible and explorer.blaster.is_visible_in_tree(), "The Starbolt model is visible on boot")
-        _check(explorer.blaster.find_children("*", "MeshInstance3D", true, false).size() >= 8, "The Starbolt ships its full model")
+        # 450: the rebuilt Starbolt is one named mesh with one atlas; keep the
+        # full-model guard by checking that mesh and its triangle budget
+        # (glTF 3,442; the engine splits flat-shaded corners to ~4,114).
+        var star_model := explorer.blaster.find_child("StarBlaster", true, false) as MeshInstance3D
+        var blaster_tris := 0
+        if star_model != null and star_model.mesh != null:
+                var bmesh: Mesh = star_model.mesh
+                for s in bmesh.get_surface_count():
+                        var arrays := bmesh.surface_get_arrays(s)
+                        var indices = arrays[Mesh.ARRAY_INDEX]
+                        if indices != null and indices.size() > 0:
+                                blaster_tris += indices.size() / 3
+                        else:
+                                blaster_tris += arrays[Mesh.ARRAY_VERTEX].size() / 3
+        _check(star_model != null and blaster_tris >= 3000 and blaster_tris <= 4500, "The Starbolt ships its full model (%d triangles)" % blaster_tris)
 
         Input.action_press("forward")
         await _frames(40)
