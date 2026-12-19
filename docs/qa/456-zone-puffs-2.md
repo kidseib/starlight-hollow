@@ -125,6 +125,14 @@ Evidence script `tools/qa/qa_454_views.gd` (not in the suite).
   (unguarded fixture probe), which the suite expects. Suite entries stay 90:
   the existing `zone_puffs` line now covers six zones. Previous green suite
   (piece 454): 90 entries, 4,093 pass lines, 0 failures.
+- First full run into `build/qa/456` (same commit `615f33c`, tree clean) ended
+  `SUITE FAILED: 1 script(s)`: `settings_pad_touch` (`qa_197_settings.gd`)
+  failed one d-pad walk check ("the pad reaches the settings screen a second
+  time") in 8 s. A standalone rerun of `qa_197_settings.gd` passed (21 checks,
+  0 failures) and the fresh full rerun above passed everywhere. The failed
+  run's summary and log are kept in gitignored `456-work/run1_failed/`. That
+  probe is the pause/settings pad walk and does not open an island; it is not
+  changed by this piece and the flake is not diagnosed here.
 
 ## What is not proven
 
