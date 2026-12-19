@@ -176,6 +176,35 @@ Baked with the same offline Kokoro pass, before use.
 | `return-grove-7e2b4c11` | af_sky | 1.05 | 34,614 | A paper lantern in the grove. It is keeping the arch company. |
 | `return-words-5a9f2d33` | af_sky | 1.05 | 31,688 | A little lantern by the gate. The words glow on its glass. |
 
+Piece 443 re-baked `return-words-5a9f2d33` and `secret-post-9c4e5a12` with new
+text after the 441 Words look cut removed the gate, and also re-baked the
+second-run find `secret-words-paper-boat`; see "Lines re-voiced after the 441
+Words look cut (piece 443)" below for the current clips and measurements. The
+11.24 rows above are kept as history.
+
+## Lines re-voiced after the 441 Words look cut (piece 443)
+
+Piece 441 removed the Words arrival gate; three voiced Words lines still named
+it. Piece 443 rewrote the captions and re-baked only those three clips with the
+same pipeline (`scripts/bake-godot-voice.mjs`, Kokoro-82M q8, CPU, Vorbis
+48 kHz mono) and the same voices/speeds (`af_sky`, 1.05). The raw clips were
+levelled with `godot/tools/audio/normalise_voice.mjs` (fixed gain + limiter) in
+two passes: pass 1 at a -2.0 dBFS ceiling reached the band but Vorbis true peaks
+measured -1.85..-1.87 dBTP; pass 2 at -2.6 dBFS brought them under the -2.0 dBTP
+ceiling.
+
+| id | voice | speed | clip bytes | duration | LUFS | true peak | text |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `return-words-5a9f2d33` | af_sky | 1.05 | 41,325 | 4.079 s | -16.24 | -2.52 dBTP | A little lantern by the flags. The words glow on its glass. |
+| `secret-post-9c4e5a12` | af_sky | 1.05 | 47,199 | 4.809 s | -16.44 | -2.32 dBTP | A smooth pebble beside the round stones. It is still warm from the sun. |
+| `secret-words-paper-boat` | af_sky | 1.05 | 45,511 | 4.516 s | -16.40 | -2.47 dBTP | A paper boat in the tall grass. Somebody wrote a wish on the sail. |
+
+Measured after re-baking (ffmpeg `loudnorm` meter, same as `measure_voice.mjs`):
+**3 of 3 in band -17..-15 LUFS**, highest true peak **-2.32 dBTP**. Manifest
+hashes: `e367c496ec63`, `34cfd063b64d`, `14322ad4fa31`; manifest text matches
+the captions (new probe `qa_443_words_landmarks`). Nobody has listened; these
+are file measurements only. Record: `docs/qa/443-words-lines.md`.
+
 ## Authored lines added by the story pass (piece 175)
 
 Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, Vorbis 48 kHz mono)
