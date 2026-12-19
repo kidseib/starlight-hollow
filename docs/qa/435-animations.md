@@ -94,3 +94,15 @@ Clean-tree suite run on the committed code `47d8792` with a fresh `godot/build/q
 
 - Not proven: a human playtest or visual review of the motion in real play; how the run/jump/glide and first-person tool motion feel in the hand (only frame measurements and stills); audio listening (headless Dummy audio only); controller, touch and ROG Ally; export/seal/zip and desktop build (not made, not in scope).
 - Needed from kidseib2: say whether the third-person tools should keep their own rigid size in the crouch (now they do) or follow the body squash; whether the first-person Leafwhisk size (1.0 vs held 0.52) and no first-person arm mesh are still the wanted look; and whether the arm should stay free like the plain clips (now) or some tool-specific arm poses are wanted in a future art pass. Build 11.75 remains the latest sealed build and does not contain this piece.
+
+## 10. Audit note (piece 440, 19 December 2026)
+
+Read-only audit: `docs/qa/435-audit.md`; verdict PASS WITH CORRECTIONS. All six fixes and their measured values are confirmed. These wording/numbers are corrected (docs only, no fix or conclusion changes):
+
+1. §1 table: `qa_hold_stills.gd` (+4/−3) is the total of both commits. `47d8792` is +3/−3; the `_complete()` (+1) is in `3a496fd`.
+2. The archived focused log prints the live-run wrist **59.9°**, not 60.0° (the 440 audit rerun reads 60.7°). Rounding only.
+3. §2/§5 grab values (0.167 s before, 0.267 s after) are the probe's last sample while the hang state is still 1. The hang timers are 0.18 s before (`span + 0.08`) and 0.28 s after (`GRAB_MIN_HANG := 0.28`), so the 0.267 s clip now plays whole with 0.013 s to spare; §3 item 6 already gives the 0.28 s timer.
+4. §3 item 4: the Starbolt's first-person point is the `Muzzle` node at (0, 0.005, −0.71); the Leafwhisk's first-person point is the intake particle position (0, 0, −0.55), not a node.
+5. "one `landed` signal": the probe connects with `CONNECT_ONE_SHOT`, so it proves at least one; exactly one follows from the single `landed.emit()` at `explorer.gd:865`.
+
+Audit observation, not a defect of this piece: the new first-person `view_lag`/`view_sail` lift and tilt are not gated by `reduced_motion` (breathe, step bob, recoil and land squash are); worth a follow-up.
