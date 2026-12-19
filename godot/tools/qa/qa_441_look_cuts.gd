@@ -8,7 +8,8 @@ extends "res://tools/qa/qa_base.gd"
 ## Meadow: one arrival gate (the Sun Gate; the old welcome arch is retired), the
 ##   Star Tree kept, 3 stalls (was 4), no worked-earth lane discs (was 25),
 ##   hanging trim cut (strips 54 -> 6, lanterns 17 -> 4, fruit 16 -> 0), route
-##   pickups 40 -> 24 with the one crouch-only pickup and its cover kept, the
+##   pickups stay at 40 (the 40 -> 24 cut broke first_sixty's 5 s gap rule), the
+##   one crouch-only pickup and its cover kept, the
 ##   arrival axis clear, a clear sightline to the Star Tree.
 ## Words: the stage and theatre arch as the single hero (no entry gate, no dark
 ##   frame boulders, stones or canopy), bunting one span of about 24 flags on two
@@ -28,7 +29,7 @@ extends "res://tools/qa/qa_base.gd"
 ## dressing filter can skip a spot.
 const MEADOW_STALLS := 3
 const MEADOW_PROPS := 8
-const MEADOW_PICKUPS := 24
+const MEADOW_PICKUPS := 40
 const MEADOW_HANG_LANTERNS_MAX := 4
 const MEADOW_HANG_STRIPS_MAX := 6
 const WORDS_POLES := 2
@@ -179,7 +180,7 @@ func _meadow_checks() -> void:
 				crouch += 1
 	var covers: int = 0 if fun == null else int(fun.covers.size())
 	print("QA441 meadow pickups=%d crouch=%d covers=%d" % [count, crouch, covers])
-	_check(count == MEADOW_PICKUPS, "441 the Meadow route carries %d pickups (got %d, was 40)" % [MEADOW_PICKUPS, count])
+	_check(count == MEADOW_PICKUPS, "441 the Meadow keeps its 40 pickups so first_sixty's 5 s gap holds (got %d)" % count)
 	_check(crouch == 1 and covers == 1, "441 the Meadow keeps its one crouch-only pickup and its low cover (crouch %d, covers %d)" % [crouch, covers])
 	var axis_min := _axis_min("meadow")
 	print("QA441 meadow axis_min=%.1f" % axis_min)

@@ -13,8 +13,11 @@ const StaticBatch = preload("res://world/static_geometry_batch.gd")
 const PICKUP_GAP := 12.0
 const MAX_INTERACTIONS_PER_ZONE := 40
 const MAX_PICKUPS_PER_ZONE := 40
-## 441 look cut: the Meadow route keeps 24 pickups instead of 40.
-const MEADOW_PICKUPS := 24
+## 441: the Meadow pickup cut (40 -> 24) was tried and reverted. The existing
+## tests/first_sixty_smoke.gd rule "No interaction gap exceeds five seconds"
+## failed at 24 (7.2 s), 28 (5.5 s), 30 (7.1 s), 32 (6.6 s) and 34 (stuck) pickups,
+## so the Meadow keeps all 40 route pickups (same count and order as before 441).
+const MEADOW_PICKUPS := MAX_PICKUPS_PER_ZONE
 const BASE_RATE := 22050
 ## 323: the highest base a pickup can have above its own ground and still be
 ## hand-reachable for the walk-in pickup. The 32 standing/lowered pickups sit
@@ -370,8 +373,8 @@ func _add_anchor(anchors: Array[Vector3], point: Vector3) -> void:
 func _build_pickups() -> void:
 	# Route points are already arc-spaced, so take every one. A coarser stride
 	# left visible 6-8 second walking holes on the long Meadow legs.
-	# 441 look cut: the Meadow takes 24 route points spread evenly over the same
-	# walked route. Grove and Words keep their 40.
+	# 441: the Meadow keeps all 40 route points (the 24-pickup cut broke the
+	# first_sixty 5 s interaction-gap rule; see MEADOW_PICKUPS).
 	var target := _target_pickups()
 	var total := route_points.size()
 	if total == 0:
@@ -459,8 +462,7 @@ func _target_pickups() -> int:
 	return MEADOW_PICKUPS if zone_id == "meadow" else MAX_PICKUPS_PER_ZONE
 
 
-## 441: the crouch-only pickup stays the last route pickup, so the Meadow's
-## shorter route keeps it at the same route point as before.
+## 441: the crouch-only pickup is the last route pickup (index 39).
 func _crouch_index() -> int:
 	return _target_pickups() - 1
 

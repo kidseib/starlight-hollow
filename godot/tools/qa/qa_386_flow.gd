@@ -767,7 +767,7 @@ func _scenario() -> void:
 	await _shot("386-08b-market-find-found")
 	await _seconds(0.8)
 
-	# --- the Meadow crouch-only pickup (FunPickup23 since 441) ---------------
+	# --- the Meadow crouch-only pickup (FunPickup39) -------------------------
 	var crouch_node: Node3D = _crouch_pickup()
 	if crouch_node == null:
 		_check(false, "The Meadow carries its crouch-only pickup")
@@ -775,8 +775,8 @@ func _scenario() -> void:
 		return
 	var cpos: Vector3 = crouch_node.global_position
 	print("FLOW386 route=crouch_pickup at=(%.2f,%.2f,%.2f) node=%s" % [cpos.x, cpos.y, cpos.z, str(crouch_node.name)])
-	# Walk the open grass to the low cover from the north-west. 441: a ground pickup
-	# sits on this approach walk now, so the standing count starts at the cover.
+	# Walk the open grass to the low cover from the north-west. 441: the standing
+	# count starts once the child is at the cover.
 	await _walk_to(_ground_now(cpos.x - 3.0, cpos.z + 6.0), 1.2, 30.0)
 	await _walk_to(_ground_now(cpos.x, cpos.z + 2.35), 0.6, 25.0)
 	await _turn_to(cpos, 0.05)
