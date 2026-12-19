@@ -189,7 +189,14 @@ was still untracked while it ran. Summary kept at
 `godot/build/qa/453-work/suite-summary-run1-dirty.txt`, console copy at
 `godot/build/qa/453-work/suite-console.log`.
 
-Run 2 (clean tree, this record file committed first): RUN2_RESULT
+Run 2 (clean tree, record file committed first at `88a9f73`): commit `88a9f73` (tree clean, status
+empty before the run), 19 Dec 07:00-07:23 PST: `tree=clean`, entries=89,
+pass-lines=3865, fail-lines=0, exit=0, verdict=SUITE PASSED. `mossy_puff` ok
+(46 checks, 0 failures, 2 s), `guard_fixture` fails loud as required
+(expected loud crash: exit=1, failures=2), `island_hours` ok. Evidence:
+`godot/build/qa/453/suite-summary.txt`, the 89 per-entry logs beside it,
+console copy `godot/build/qa/453-work/suite-console-run2.log`.
+
 
 ## 7. Stills (gitignored)
 
@@ -248,8 +255,10 @@ Not proven / not measured:
   old model" - GLB, atlas, builder, `creature.gd`, `meadow.gd`, `meadow.tscn`,
   retired `mossy_alpha8.glb` / `build_mossy.py`, allowlist, credits, licence
   audit, probe, views script, suite entry.
-- This commit: record `docs/qa/453-mossy-puff.md` (run 1 result; run 2 then
-  runs on this clean tree and its result is added by the handoff commit).
+- `88a9f73` "453: add the Mossy Puff record with the first suite result" -
+  record file with run 1 (rebased over `ef4c4ab`, the 452 audit commit from
+  another chat, which sits between `eb3b2c2` and `88a9f73`; no conflict).
+- Final handoff commit: this record with the clean-tree run 2 result.
 
 Handoff: owner decisions or follow-ups: none blocking. Optional: re-check the
 Meadow look of the new Mossy at sunset lighting (it reads darker than the
