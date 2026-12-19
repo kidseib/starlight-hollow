@@ -111,8 +111,12 @@ Evidence script `tools/qa/qa_454_views.gd` (not in the suite).
   `godot/build/qa/454-work/before/` and `after/` (gitignored), plus
   `grove-before-after.jpg` and `cove-before-after.jpg` contact sheets and
   Blender preview sheets in `previews/`.
-- Suite: full clean-tree run into `build/qa/454` (see `suite-summary.txt` for
-  commit, `tree=clean`, entries, pass lines, failures, `SUITE PASSED`).
+- Suite: full clean-tree run into `build/qa/454` on commit `90dec68`
+  (`build/qa/454/suite-summary.txt`): `tree=clean`, `entries=90`,
+  `pass-lines=4093`, `fail-lines=0`, `exit=0`, `verdict=SUITE PASSED`.
+  `zone_puffs.log`: 188 PASS, 0 FAIL. `guard_fixture` failed loud as designed
+  (unguarded fixture probe), which the suite expects. Previous green suite
+  (piece 453): 89 entries, 3,865 pass lines, 0 failures.
 
 ## What is not proven
 
