@@ -2175,6 +2175,11 @@ var island_cache: Array[Dictionary] = []
 
 func _load_island(id: String, previous := "", leave: Array = []) -> void:
 	_cancel_narration("travel to " + id)
+	# 429: a hint from the old zone must not carry through travel (387 audit).
+	# Clear before the new zone is built and entered, so a hint the new zone
+	# raises after arrival is not touched.
+	if not previous.is_empty() and previous != id and is_instance_valid(hud):
+		hud.clear_hint()
 	# 388: the left zone's leaving line speaks first; the new zone's arrival
 	# line waits behind it by the opening-arc speech rules instead of cutting it
 	# in the same frame.
@@ -2373,7 +2378,9 @@ func _add_wind_uses(id: String) -> void:
 			sound.effect("coin")
 		# 386: the hint has done its job once the wind moved the prop; it must
 		# not stay up in the next place the child walks to.
-		if is_instance_valid(hud):
+		# 429: only the wind/puff hint belongs to a wind prop; keep another
+		# hint in the shared slot (for example the sail/glide hint).
+		if is_instance_valid(hud) and hud.hint_text.ends_with("Puff the wind here"):
 			hud.clear_hint()
 		print("PUFF287 moved zone=%s kind=%s" % [id, kind])
 	)
@@ -3263,7 +3270,9 @@ func _update_prompt() -> void:
 	if message.is_empty() and is_instance_valid(island):
 		message = island.nearest_find_prompt(explorer.position)
 	# 340: a crouch pickup under its low cover asks for a duck in plain words.
-	if message.is_empty() and is_instance_valid(island) and is_instance_valid(island.fun_pass):
+	# 429: no crouch prompt while the travel veil owns the hands, the same
+	# check the find prompts use.
+	if message.is_empty() and is_instance_valid(island) and is_instance_valid(island.fun_pass) and not _find_hands_owned():
 		message = island.fun_pass.nearest_crouch_prompt(explorer.position)
 	# 386: these prompts belong to the prop in front of the child, not to the
 	# opening arc's teacher text, so they show in minutes 1-10 too. The rest of
