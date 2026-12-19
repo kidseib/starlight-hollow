@@ -16,9 +16,29 @@ extends "res://tools/qa/qa_base.gd"
 ##        2 mm clear of any upward face of Lighthouse_Whitewash (was 0.00 mm,
 ##        3.5 m2: disc top vs whitewashed gallery floor). Fails with the names.
 ## Fails loud on the tree before piece 458; passes on the fixed tree.
+##
+## Piece 462 adds guards for the authored-GLB and runtime coplanar pairs fixed
+## in that piece, with the node names in every failure line:
+##   - puzzle stage slabs: no two visible slab-like cylinders under `<zone>-puzzles`
+##     may share a top plane within 2 mm over more than 0.05 m2.
+##   - title panels: TitleFrame and TitlePlate quads must sit at least 15 mm apart
+##     along their billboard normal (QuadMesh.center_offset.z).
+##   - island arch: arch root is at least 3 mm above the Walkable base, and the
+##     ArchStone, ArchMoss, ArchCopper, ArchWoodLight and ArchLantern surfaces
+##     have no coplanar overlapping triangles within 0.5 mm.
+##   - Cove lighthouse: Lighthouse_Cove_stone vs Lighthouse_Wet_slate and
+##     Lighthouse_Warm_window have no coplanar overlapping triangles within 0.5 mm.
+##   - Cove SortingHollow: its stone base column vs the lesson's StaticBatch1 has
+##     no coplanar overlapping triangles within 0.5 mm.
+##   - treasure chest: body vs lock within 0.5 mm.
+##   - Hollow MoonObservatory: MoonStoneDark vs MoonStone within 0.5 mm.
+##   - Hollow wishing lanterns: visible child mesh pairs (including StaticBatch0
+##     vs StaticBatch1) within 0.5 mm.
 
 const ZONES := ["meadow", "grove", "falls", "peaks", "words", "cove", "hollow"]
 const SAME_PLACE_M := 0.005
+const COPLANAR_TOL_M := 0.0005
+const MIN_OVERLAP_M2 := 0.00002
 
 
 func _scenario() -> void:
@@ -49,12 +69,29 @@ func _scenario() -> void:
 		total_flat += int(sh["flat"])
 		_check(int(sh["count"]) > 0 and int(sh["flat"]) == 0,
 			"zone %s contact shadows conformed: %d shadow(s), %d flat quad(s)%s" % [zone, int(sh["count"]), int(sh["flat"]), "" if int(sh["flat"]) == 0 else " first=" + String(sh["first"])])
+		var slab_line := _puzzle_slabs_line(tree, zone)
+		_check(slab_line.is_empty(), "zone %s puzzle stage slabs clear of each other%s" % [zone, "" if slab_line.is_empty() else ": " + slab_line])
+		var title_line := _title_layers_line(tree)
+		_check(title_line.is_empty(), "zone %s title layers clear in depth%s" % [zone, "" if title_line.is_empty() else ": " + title_line])
+		var arch_line := _arch_line(tree)
+		_check(arch_line.is_empty(), "zone %s island arch clear of terrain and itself%s" % [zone, "" if arch_line.is_empty() else ": " + arch_line])
+		var chest_line := _chest_line(tree)
+		_check(chest_line.is_empty(), "zone %s treasure chest body and lock clear%s" % [zone, "" if chest_line.is_empty() else ": " + chest_line])
 		if zone == "falls":
 			var fl := _find_ledge_line(tree)
 			_check(fl.is_empty(), "zone falls FindLedge top faces clear of each other%s" % ("" if fl.is_empty() else ": " + fl))
 		if zone == "cove":
 			var lh := _lighthouse_line(tree)
 			_check(lh.is_empty(), "zone cove lighthouse gallery disc clear of Whitewash%s" % ("" if lh.is_empty() else ": " + lh))
+			var lh_pairs := _lighthouse_pairs_line(tree)
+			_check(lh_pairs.is_empty(), "zone cove lighthouse stone/slate/window faces clear%s" % ("" if lh_pairs.is_empty() else ": " + lh_pairs))
+			var sort_line := _sorting_line(tree)
+			_check(sort_line.is_empty(), "zone cove SortingHollow base clear of batched mesh%s" % ("" if sort_line.is_empty() else ": " + sort_line))
+		if zone == "hollow":
+			var moon_line := _moon_line(tree)
+			_check(moon_line.is_empty(), "zone hollow MoonObservatory dark vs stone faces clear%s" % ("" if moon_line.is_empty() else ": " + moon_line))
+			var wish_line := _wishing_line(tree)
+			_check(wish_line.is_empty(), "zone hollow wishing lantern faces clear%s" % ("" if wish_line.is_empty() else ": " + wish_line))
 	_check(total_dups == 0, "all zones: no duplicated overlapping props (%d zone(s) with a duplicate)" % total_dups)
 	_check(total_shadows > 0 and total_flat == 0, "all zones: %d contact shadows checked, %d flat quad(s)" % [total_shadows, total_flat])
 	_complete()
@@ -144,6 +181,391 @@ func _find_ledge_line(tree: Node) -> String:
 			var oz := maxf(0.0, minf(a.end.z, b.end.z) - maxf(a.position.z, b.position.z))
 			if ox * oz > 0.05:
 				return "zone falls: %s and %s top faces %.2f mm apart over %.2f m2" % [String(kids[i][0].name), String(kids[j][0].name), absf(ta - tb) * 1000.0, ox * oz]
+	return ""
+
+
+# ---------- 462 helpers ------------------------------------------------------
+
+func _surface_tris(mi: MeshInstance3D, s: int, xf: Transform3D) -> Array:
+	var out: Array = []
+	var arr := mi.mesh.surface_get_arrays(s)
+	if arr.size() == 0 or arr[Mesh.ARRAY_VERTEX] == null:
+		return out
+	var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+	var n_tri: int = (idx.size() / 3) if idx.size() > 0 else (verts.size() / 3)
+	for t in n_tri:
+		var i0: int = idx[t * 3] if idx.size() > 0 else t * 3
+		var i1: int = idx[t * 3 + 1] if idx.size() > 0 else t * 3 + 1
+		var i2: int = idx[t * 3 + 2] if idx.size() > 0 else t * 3 + 2
+		out.append([xf * verts[i0], xf * verts[i1], xf * verts[i2]])
+	return out
+
+
+func _node_tris(mi: MeshInstance3D) -> Array:
+	var out: Array = []
+	if mi == null or mi.mesh == null:
+		return out
+	var xf := mi.global_transform
+	for s in mi.mesh.get_surface_count():
+		out.append_array(_surface_tris(mi, s, xf))
+	return out
+
+
+func _mesh_surface_tris(mi: MeshInstance3D, mat_name: String) -> Array:
+	var out: Array = []
+	if mi == null or mi.mesh == null:
+		return out
+	var xf := mi.global_transform
+	for s in mi.mesh.get_surface_count():
+		var mat = mi.get_active_material(s)
+		if mat == null:
+			mat = mi.mesh.surface_get_material(s)
+		if mat == null or String(mat.resource_name) != mat_name:
+			continue
+		out.append_array(_surface_tris(mi, s, xf))
+	return out
+
+
+func _tri_area2_2d(a: Vector2, b: Vector2, c: Vector2) -> float:
+	return 0.5 * ((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x))
+
+
+func _clip_area_2d(A: Array, B: Array) -> float:
+	if _tri_area2_2d(B[0], B[1], B[2]) < 0.0:
+		B = [B[0], B[2], B[1]]
+	var out_pts: Array = [A[0], A[1], A[2]]
+	for i in 3:
+		if out_pts.is_empty():
+			return 0.0
+		var p1: Vector2 = B[i]
+		var p2: Vector2 = B[(i + 1) % 3]
+		var ex := p2.x - p1.x
+		var ey := p2.y - p1.y
+		var inp := out_pts
+		out_pts = []
+		for j in inp.size():
+			var cur: Vector2 = inp[j]
+			var prv: Vector2 = inp[(j - 1 + inp.size()) % inp.size()]
+			var dc := ex * (cur.y - p1.y) - ey * (cur.x - p1.x)
+			var dp := ex * (prv.y - p1.y) - ey * (prv.x - p1.x)
+			if dc >= 0.0:
+				if dp < 0.0:
+					var t := dp / (dp - dc)
+					out_pts.append(prv + (cur - prv) * t)
+				out_pts.append(cur)
+			elif dp >= 0.0:
+				var t := dp / (dp - dc)
+				out_pts.append(prv + (cur - prv) * t)
+	var area := 0.0
+	for i in out_pts.size():
+		var a: Vector2 = out_pts[i]
+		var b: Vector2 = out_pts[(i + 1) % out_pts.size()]
+		area += a.x * b.y - b.x * a.y
+	return absf(area) * 0.5
+
+
+## First coplanar / near-coplanar overlapping triangle pair between two triangle
+## lists, as a failure line with both object names, or "" when clear.
+func _coplanar_pair(tris_a: Array, tris_b: Array, tol_m: float, label: String) -> String:
+	if tris_a.is_empty() or tris_b.is_empty():
+		return ""
+	var same := is_same(tris_a, tris_b)
+	const CELL := 0.75
+	var b_prep: Array = []
+	var cells: Dictionary = {}
+	var big: Array = []
+	for j in tris_b.size():
+		var tb: Array = tris_b[j]
+		var n: Vector3 = (tb[1] - tb[0]).cross(tb[2] - tb[0])
+		var ln := n.length()
+		if ln < 1e-12:
+			continue
+		n /= ln
+		var bb := AABB(tb[0], Vector3.ZERO).expand(tb[1]).expand(tb[2])
+		var idx := b_prep.size()
+		b_prep.append([tb, n, bb])
+		var x0 := int(floor(bb.position.x / CELL))
+		var x1 := int(floor(bb.end.x / CELL))
+		var z0 := int(floor(bb.position.z / CELL))
+		var z1 := int(floor(bb.end.z / CELL))
+		if (x1 - x0 + 1) * (z1 - z0 + 1) > 9:
+			big.append(idx)
+		else:
+			for cx in range(x0, x1 + 1):
+				for cz in range(z0, z1 + 1):
+					var key := Vector2i(cx, cz)
+					if not cells.has(key):
+						cells[key] = []
+					cells[key].append(idx)
+	for i in tris_a.size():
+		var ta: Array = tris_a[i]
+		var na: Vector3 = (ta[1] - ta[0]).cross(ta[2] - ta[0])
+		var la := na.length()
+		if la < 1e-12:
+			continue
+		na /= la
+		var ab := AABB(ta[0], Vector3.ZERO).expand(ta[1]).expand(ta[2])
+		var x0 := int(floor(ab.position.x / CELL))
+		var x1 := int(floor(ab.end.x / CELL))
+		var z0 := int(floor(ab.position.z / CELL))
+		var z1 := int(floor(ab.end.z / CELL))
+		var cand: Array = []
+		if (x1 - x0 + 1) * (z1 - z0 + 1) > 9:
+			for j in b_prep.size():
+				cand.append(j)
+		else:
+			for cx in range(x0, x1 + 1):
+				for cz in range(z0, z1 + 1):
+					var key := Vector2i(cx, cz)
+					if cells.has(key):
+						cand.append_array(cells[key])
+			cand.append_array(big)
+		var seen: Dictionary = {}
+		for j in cand:
+			if same and j <= i:
+				continue
+			if seen.has(j):
+				continue
+			seen[j] = true
+			var eb: Array = b_prep[j]
+			var tb: Array = eb[0]
+			var nb: Vector3 = eb[1]
+			var bb: AABB = eb[2]
+			if ab.position.x > bb.end.x + 1e-5 or bb.position.x > ab.end.x + 1e-5 or ab.position.z > bb.end.z + 1e-5 or bb.position.z > ab.end.z + 1e-5:
+				continue
+			if absf(na.dot(nb)) < 0.995:
+				continue
+			var sep := maxf(absf(na.dot(tb[0] - ta[0])), absf(nb.dot(ta[0] - tb[0])))
+			if sep > tol_m:
+				continue
+			var ref := Vector3(0, 0, 1) if absf(na.z) < 0.9 else Vector3(1, 0, 0)
+			var u := na.cross(ref).normalized()
+			var v := na.cross(u)
+			var pa: Array = []
+			var pb: Array = []
+			for k in 3:
+				var qa: Vector3 = ta[k] - ta[0]
+				var qb: Vector3 = tb[k] - ta[0]
+				pa.append(Vector2(qa.dot(u), qa.dot(v)))
+				pb.append(Vector2(qb.dot(u), qb.dot(v)))
+			var area := _clip_area_2d(pa, pb)
+			if area >= MIN_OVERLAP_M2:
+				var sample: Vector3 = (ta[0] + ta[1] + ta[2] + tb[0] + tb[1] + tb[2]) / 6.0
+				return "%s: coplanar faces %.2f mm apart over %.2f cm2 at (%.2f, %.2f, %.2f)" % [label, sep * 1000.0, area * 10000.0, sample.x, sample.y, sample.z]
+	return ""
+
+
+func _puzzle_slabs_line(tree: Node, zone: String) -> String:
+	var stage := tree.find_child("%s-puzzles" % zone, true, false) as Node3D
+	if stage == null:
+		return ""
+	# 462: on the fixed tree the replaced slabs carry meta "stage_slab"; check
+	# only those so authored stage art (gate stones, tables) is not misread as a
+	# slab. The meta slabs may already be hidden by the stage's static batching;
+	# their geometry is still the replacement slab, so the hidden originals are
+	# read. On a tree before the fix no slab has the meta, so fall back to the
+	# geometric filter and catch the stacked replacement slabs.
+	var marked: Array = []
+	for node in stage.find_children("*", "Node3D", true, false):
+		var holder := node as Node3D
+		if holder != null and holder.has_meta("stage_slab"):
+			var self_mi := holder as MeshInstance3D
+			if self_mi != null and self_mi.mesh != null:
+				marked.append(self_mi)
+			for c in holder.find_children("*", "MeshInstance3D", true, false):
+				var cm := c as MeshInstance3D
+				if cm != null and cm.mesh != null:
+					marked.append(cm)
+	var candidates: Array = marked
+	if candidates.is_empty():
+		for node in stage.find_children("*", "MeshInstance3D", true, false):
+			candidates.append(node)
+	var slabs: Array = []
+	for node in candidates:
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		if not (mi.mesh is ArrayMesh or mi.mesh is PrimitiveMesh):
+			continue
+		var box := mi.global_transform * mi.get_aabb()
+		var width := maxf(box.size.x, box.size.z)
+		if box.size.y > 0.8 or width < 1.6 or width > 9.0:
+			continue
+		if minf(box.size.x, box.size.z) / maxf(0.001, width) < 0.65:
+			continue
+		var e := {"mi": mi, "box": box, "cyl": false, "cx": box.position.x + box.size.x * 0.5, "cz": box.position.z + box.size.z * 0.5, "r": width * 0.5, "top": box.end.y}
+		if mi.mesh is CylinderMesh:
+			# A round slab under a rotated/scaled stage parent has a misleading
+			# world AABB; read its true world centre, radius and top face instead.
+			var cm2 := mi.mesh as CylinderMesh
+			var cw: Vector3 = mi.global_transform * Vector3.ZERO
+			var tw: Vector3 = mi.global_transform * Vector3(0, cm2.height * 0.5, 0)
+			var sc := maxf(mi.global_transform.basis.x.length(), mi.global_transform.basis.z.length())
+			e["cyl"] = true
+			e["cx"] = cw.x
+			e["cz"] = cw.z
+			e["r"] = maxf(cm2.top_radius, cm2.bottom_radius) * sc
+			e["top"] = tw.y
+		slabs.append(e)
+	for i in slabs.size():
+		for j in range(i + 1, slabs.size()):
+			var a: Dictionary = slabs[i]
+			var b: Dictionary = slabs[j]
+			if absf(float(a["top"]) - float(b["top"])) >= 0.002:
+				continue
+			var dist := Vector2(float(a["cx"]) - float(b["cx"]), float(a["cz"]) - float(b["cz"])).length()
+			if a["cyl"] and b["cyl"]:
+				if dist >= float(a["r"]) + float(b["r"]) - 0.02:
+					continue
+			else:
+				var ba: AABB = a["box"]
+				var bb: AABB = b["box"]
+				var bx := maxf(0.0, minf(ba.end.x, bb.end.x) - maxf(ba.position.x, bb.position.x))
+				var bz := maxf(0.0, minf(ba.end.z, bb.end.z) - maxf(ba.position.z, bb.position.z))
+				if bx * bz <= 0.05:
+					continue
+			var ba2: AABB = a["box"]
+			var bb2: AABB = b["box"]
+			var ox := maxf(0.0, minf(ba2.end.x, bb2.end.x) - maxf(ba2.position.x, bb2.position.x))
+			var oz := maxf(0.0, minf(ba2.end.z, bb2.end.z) - maxf(ba2.position.z, bb2.position.z))
+			return "%s and %s slab tops %.2f mm apart over %.2f m2 (discs %.2f m apart, r %.2f + %.2f)" % [String((a["mi"] as MeshInstance3D).name), String((b["mi"] as MeshInstance3D).name), absf(float(a["top"]) - float(b["top"])) * 1000.0, maxf(ox * oz, 0.0001), dist, float(a["r"]), float(b["r"])]
+	return ""
+
+
+func _title_layers_line(tree: Node) -> String:
+	for node in tree.find_children("*", "Node3D", true, false):
+		var arch := node as Node3D
+		if arch == null or not arch.has_meta("title_plate"):
+			continue
+		var plate := arch.get_meta("title_plate") as MeshInstance3D
+		if plate == null or not (plate.mesh is QuadMesh) or not plate.is_visible_in_tree():
+			continue
+		var plate_off: float = (plate.mesh as QuadMesh).center_offset.z
+		var frames: Array = []
+		for c in arch.get_children():
+			if c == plate:
+				continue
+			var fr := c as MeshInstance3D
+			if fr == null or not (fr.mesh is QuadMesh) or not fr.is_visible_in_tree():
+				continue
+			var mo := fr.material_override as StandardMaterial3D
+			if mo == null or not mo.no_depth_test or mo.billboard_mode == BaseMaterial3D.BILLBOARD_DISABLED:
+				continue
+			frames.append(fr)
+		if frames.is_empty():
+			return "TitlePlate has no TitleFrame quad sibling in %s" % String(arch.name)
+		for i in frames.size():
+			var fi: MeshInstance3D = frames[i]
+			var oi: float = (fi.mesh as QuadMesh).center_offset.z
+			if absf(plate_off - oi) < 0.015:
+				return "%s (%.1f mm) and TitlePlate (%.1f mm) quad planes %.2f mm apart in depth" % [String(fi.name), oi * 1000.0, plate_off * 1000.0, absf(plate_off - oi) * 1000.0]
+			for j in range(i + 1, frames.size()):
+				var fj: MeshInstance3D = frames[j]
+				var oj: float = (fj.mesh as QuadMesh).center_offset.z
+				if absf(oi - oj) < 0.015:
+					return "%s (%.1f mm) and %s (%.1f mm) quad planes %.2f mm apart in depth" % [String(fi.name), oi * 1000.0, String(fj.name), oj * 1000.0, absf(oi - oj) * 1000.0]
+	return ""
+
+
+func _arch_line(tree: Node) -> String:
+	var holder := tree.find_child("island-arch", true, false) as Node3D
+	if holder == null:
+		return ""
+	if holder.position.y < 0.003:
+		return "IslandArch arch root is %.2f mm above the Walkable base (needs >= 3 mm)" % [holder.position.y * 1000.0]
+	var arch := holder.find_child("IslandArch", true, false) as MeshInstance3D
+	if arch == null or arch.mesh == null:
+		return "IslandArch mesh missing under island-arch"
+	var stone := _mesh_surface_tris(arch, "ArchStone")
+	var line := _coplanar_pair(stone, stone, COPLANAR_TOL_M, "IslandArch ArchStone vs ArchStone")
+	if not line.is_empty():
+		return line
+	line = _coplanar_pair(stone, _mesh_surface_tris(arch, "ArchMoss"), COPLANAR_TOL_M, "IslandArch ArchStone vs ArchMoss")
+	if not line.is_empty():
+		return line
+	var copper := _mesh_surface_tris(arch, "ArchCopper")
+	line = _coplanar_pair(copper, _mesh_surface_tris(arch, "ArchWoodLight"), COPLANAR_TOL_M, "IslandArch ArchCopper vs ArchWoodLight")
+	if not line.is_empty():
+		return line
+	return _coplanar_pair(copper, _mesh_surface_tris(arch, "ArchLantern"), COPLANAR_TOL_M, "IslandArch ArchCopper vs ArchLantern")
+
+
+func _lighthouse_pairs_line(tree: Node) -> String:
+	var model := tree.find_child("CoveLighthouse", true, false) as Node3D
+	if model == null:
+		return "CoveLighthouse node missing"
+	var stone := model.find_child("Lighthouse_Cove_stone", true, false) as MeshInstance3D
+	var slate := model.find_child("Lighthouse_Wet_slate", true, false) as MeshInstance3D
+	var glass := model.find_child("Lighthouse_Warm_window", true, false) as MeshInstance3D
+	var line := _coplanar_pair(_node_tris(stone), _node_tris(slate), COPLANAR_TOL_M, "Lighthouse_Cove_stone vs Lighthouse_Wet_slate")
+	if line.is_empty():
+		line = _coplanar_pair(_node_tris(stone), _node_tris(glass), COPLANAR_TOL_M, "Lighthouse_Cove_stone vs Lighthouse_Warm_window")
+	return line
+
+
+func _sorting_line(tree: Node) -> String:
+	for node in tree.find_children("SortingHollow", "Node3D", true, false):
+		var fixture := node as Node3D
+		if fixture == null:
+			continue
+		if fixture.position.y < 0.003:
+			return "SortingHollow fixture base is %.2f mm above the lesson StaticBatch1 plane (needs >= 3 mm) under %s" % [fixture.position.y * 1000.0, String(fixture.get_parent().name)]
+		if not fixture.is_visible_in_tree():
+			continue
+		var lesson := fixture.get_parent()
+		if lesson == null:
+			continue
+		var batch := lesson.get_node_or_null("StaticBatch1") as MeshInstance3D
+		if batch == null or not batch.is_visible_in_tree():
+			continue
+		for c in fixture.get_children():
+			var mi := c as MeshInstance3D
+			if mi == null or mi.mesh == null or not mi.is_visible_in_tree():
+				continue
+			var box := mi.global_transform * mi.get_aabb()
+			var w := maxf(box.size.x, box.size.z)
+			if w < 1.4 or w > 1.6:
+				continue
+			var line := _coplanar_pair(_node_tris(mi), _node_tris(batch), COPLANAR_TOL_M, "SortingHollow %s vs StaticBatch1" % String(mi.name))
+			if not line.is_empty():
+				return line
+	return ""
+
+
+func _chest_line(tree: Node) -> String:
+	var chest := tree.find_child("treasure_chest", true, false) as Node3D
+	if chest == null:
+		return ""
+	var body := chest.find_child("body", true, false) as MeshInstance3D
+	var lock := chest.find_child("lock", true, false) as MeshInstance3D
+	if body == null or lock == null:
+		return "treasure_chest body/lock node missing"
+	return _coplanar_pair(_node_tris(body), _node_tris(lock), COPLANAR_TOL_M, "treasure_chest body vs lock")
+
+
+func _moon_line(tree: Node) -> String:
+	var mi := tree.find_child("MoonObservatory", true, false) as MeshInstance3D
+	if mi == null or mi.mesh == null:
+		return ""
+	return _coplanar_pair(_mesh_surface_tris(mi, "MoonStoneDark"), _mesh_surface_tris(mi, "MoonStone"), COPLANAR_TOL_M, "MoonObservatory MoonStoneDark vs MoonStone")
+
+
+func _wishing_line(tree: Node) -> String:
+	for node in tree.find_children("wishing_lantern", "Node3D", true, false):
+		var holder := node as Node3D
+		if holder == null or not holder.is_visible_in_tree():
+			continue
+		var parts: Array = []
+		for c in holder.get_children():
+			var mi := c as MeshInstance3D
+			if mi != null and mi.mesh != null and mi.is_visible_in_tree():
+				parts.append(mi)
+		for i in parts.size():
+			for j in range(i + 1, parts.size()):
+				var line := _coplanar_pair(_node_tris(parts[i]), _node_tris(parts[j]), COPLANAR_TOL_M, "wishing_lantern %s vs %s" % [String((parts[i] as MeshInstance3D).name), String((parts[j] as MeshInstance3D).name)])
+				if not line.is_empty():
+					return line
 	return ""
 
 

@@ -442,7 +442,8 @@ func _ready() -> void:
 	_conform_contact_shadows_soon()
 
 
-## 458: contact shadows are flat quads at the node origin + 18 mm. On a slope the
+## 458: contact shadows are flat quads at the node origin + 18 mm (22 mm since
+## 462, see RenderStyle.blob_shadow). On a slope the
 ## terrain rises through the quad (measured: 1.5 mm to 37 mm of ground above the
 ## quad under 76 of 86 shadows in the seven zones), so the shadow is cut by the
 ## ground and the cut line z-fights the walkable mesh. Each shadow is rebuilt as
@@ -485,8 +486,11 @@ func _conform_contact_shadows() -> void:
 				if not hit.is_empty():
 					h = maxf(h if is_finite(h) else -INF, hit.position.y)
 				var lift := 0.0
+				# 462: 4 -> 10 mm clearance over the floor: the cove-tide shadow
+				# support mesh sits 5.5 mm above the collider the ray finds, so the
+				# old 4 mm left the shadow 1.5 mm inside that mesh.
 				if is_finite(h):
-					lift = maxf(0.0, h + 0.004 - at.y)
+					lift = maxf(0.0, h + 0.010 - at.y)
 				verts.append(Vector3(local.x, lift * inv_scale_y, local.z))
 				normals.append(Vector3.UP)
 				uvs.append(Vector2(u, v))
@@ -3845,7 +3849,12 @@ func _add_portal(spec: Dictionary) -> void:
 	# behave exactly as before.
 	var packed := load("res://assets/models/island-arch.glb") as PackedScene
 	if packed != null:
-		arch.add_child(packed.instantiate())
+		var arch_art: Node3D = packed.instantiate()
+		# 462: the arch feet sat 0.19 mm above the Cove 'Walkable' terrain, so the
+		# base faces fought the ground (22,595 cm2 at 0.19 mm). 4 mm is below the
+		# eye's read and above any depth-buffer tie.
+		arch_art.position.y = 0.004
+		arch.add_child(arch_art)
 	else:
 		push_error("IslandRuntime: island-arch.glb is missing")
 		var stone := Scenery.material(Color("#b9aa92"))
@@ -3936,11 +3945,17 @@ func _add_portal(spec: Dictionary) -> void:
 		[Vector2(11.28, 6.94), Color("#6e4f33"), 1.2],
 		[Vector2(10.98, 6.64), Color("#efdfbd"), 1.5],
 	]
-	for layer in frame_layers:
+	# 462: each stack layer is pushed a few centimetres along its own billboard
+	# normal (no depth test, render_priority still fixes the order), so the wood,
+	# cream and dark quads are no longer coplanar in depth (measured 729,072 cm2
+	# at 0.00 mm between the frame and the dark plate).
+	for layer_index in frame_layers.size():
+		var layer: Array = frame_layers[layer_index]
 		var frame := MeshInstance3D.new()
 		frame.name = "TitleFrame"
 		var frame_quad := QuadMesh.new()
 		frame_quad.size = layer[0] as Vector2
+		frame_quad.center_offset = Vector3(0, 0, -0.02 + 0.03 * float(layer_index))
 		frame.mesh = frame_quad
 		var frame_mat := StandardMaterial3D.new()
 		frame_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -3959,6 +3974,7 @@ func _add_portal(spec: Dictionary) -> void:
 	plate.name = "TitlePlate"
 	var quad := QuadMesh.new()
 	quad.size = Vector2(10.66, 6.32)
+	quad.center_offset = Vector3(0, 0, 0.04)
 	plate.mesh = quad
 	var plate_mat := StandardMaterial3D.new()
 	plate_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

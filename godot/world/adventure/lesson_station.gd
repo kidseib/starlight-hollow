@@ -391,7 +391,10 @@ func _build_carry_stones() -> void:
 	fixture = Node3D.new()
 	fixture.name = "SortingHollow"
 	add_child(fixture)
-	fixture.position = Vector3(0, 0, 2.55)
+	# 462: the stone base's bottom cap sat in the same plane as a batched stone
+	# disc at ground height (1,743 cm2 at 0.00 mm in each of the six Cove
+	# stations). 4 mm lift puts the cap off that plane; it is under the base rim.
+	fixture.position = Vector3(0, 0.004, 2.55)
 	Scenery.column(fixture, 0.76, 0.26, Vector3(0, 0.13, 0), stone, 14)
 	Scenery.column(fixture, 0.64, 0.09, Vector3(0, 0.30, 0), wood, 14)
 	var lip := Scenery.ring(fixture, 0.67, 0.05, Vector3(0, 0.35, 0), moss)

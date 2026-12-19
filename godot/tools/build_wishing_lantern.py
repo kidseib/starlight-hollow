@@ -14,12 +14,15 @@ def material(name, color, roughness, metallic=0.0):
     return out
 
 
-def lathe(name, profile, surface, sides=32):
+def lathe(name, profile, surface, sides=32, cap_bottom=True, cap_top=True):
     vertices = [(r * cos(tau * i / sides), r * sin(tau * i / sides), z)
                 for z, r in profile for i in range(sides)]
     faces = [(j*sides+i, j*sides+(i+1)%sides, (j+1)*sides+(i+1)%sides, (j+1)*sides+i)
              for j in range(len(profile)-1) for i in range(sides)]
-    faces += [tuple(reversed(range(sides))), tuple(range(len(vertices)-sides, len(vertices)))]
+    if cap_bottom:
+        faces.append(tuple(reversed(range(sides))))
+    if cap_top:
+        faces.append(tuple(range(len(vertices)-sides, len(vertices))))
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(vertices, [], faces)
     mesh.update()
@@ -51,8 +54,11 @@ bpy.ops.object.delete(use_global=False)
 wood = material("Mulberry enamel", (.14, .07, .18), .79)
 trim = material("Brushed apricot brass", (.69, .32, .09), .57, .14)
 paper = material("Frosted paper", (.70, .53, .64), .84)
+# 462: the Foot's top cap (z .52, r .35) sat on the Gilt lower rim's top
+# cap (z .52, r .348): 3,780 cm2 coplanar in the same plane. The rim hides
+# the Foot top, so the Foot's top cap is dropped instead of drawn twice.
 lathe("Foot", [(0, .32), (.035, .44), (.115, .46), (.15, .41), (.19, .24),
-               (.30, .17), (.39, .24), (.44, .39), (.52, .35)], wood)
+               (.30, .17), (.39, .24), (.44, .39), (.52, .35)], wood, cap_top=False)
 lathe("Gilt lower rim", [(.435,.371),(.46,.405),(.499,.401),(.52,.348)], trim)
 lathe("Paper", [(.48,.29),(.55,.39),(.67,.475),(.81,.515),(.98,.517),
                 (1.13,.49),(1.29,.415),(1.42,.305),(1.49,.26)], paper)

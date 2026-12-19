@@ -80,9 +80,17 @@ static func _replace_plates(root: Node3D, stone: Color, seed_value: int, visible
 	# its mesh descendants, so the meshes are collected per group and replaced
 	# inside that group: the authored stone then toggles with the stage state.
 	var replaced := 0
+	# 462: a stage can carry two or more round plates stacked on the same spot
+	# (a rim disc and an inner disc). Replacing each one separately stood two
+	# chamfered slabs in the same footprint with exactly coplanar faces (the
+	# Grove measured 956,511 cm2 at 0.00 mm). Collect the plates per parent,
+	# group the ones that share a footprint, and stand one slab per group.
+	var groups: Array = []
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var item := node as MeshInstance3D
 		if item == null or item.mesh == null or not item.visible:
+			continue
+		if item.get_parent() != null and item.get_parent().has_meta("stage_slab"):
 			continue
 		if visible_only and not item.is_visible_in_tree():
 			continue
@@ -95,15 +103,104 @@ static func _replace_plates(root: Node3D, stone: Color, seed_value: int, visible
 		var roundness := minf(box.size.x, box.size.z) / maxf(box.size.x, box.size.z)
 		if visible_only and roundness < 0.65:
 			continue
-		var center := box.get_center()
 		var parent := item.get_parent() as Node3D
 		if parent == null:
 			continue
-		item.visible = false
-		replaced += 1
-		var slab := Scenery.stone_slab(parent, width * 0.5, box.size.y, Vector3.ZERO, stone)
-		slab.global_position = Vector3(center.x, box.position.y, center.z)
-		_add_rim_stones(parent, center, width * 0.5, box.size.y, stone, rng)
+		var center := box.get_center()
+		var group = null
+		for candidate in groups:
+			var other: AABB = candidate["box"]
+			var other_center := other.get_center()
+			var apart := Vector2(center.x - other_center.x, center.z - other_center.z).length()
+			var other_width: float = candidate["width"]
+			if apart > maxf(0.35, minf(width, other_width) * 0.12):
+				continue
+			if absf(box.position.y - other.position.y) > 0.30:
+				continue
+			if maxf(width, other_width) > minf(width, other_width) * 1.45:
+				continue
+			group = candidate
+			break
+		if group == null:
+			group = {"items": [], "box": box, "width": width}
+			groups.append(group)
+		group["items"].append(item)
+		group["box"] = (group["box"] as AABB).merge(box)
+		group["width"] = maxf(group["width"], width)
+	# 462: sweep() may already have stood a slab on the visible state of this
+	# stage; dress() then walks the hidden open/closed twin whose authored plate
+	# sits on the same footprint. Standing a second slab there left two slab tops
+	# 0.00 mm apart (words measured 0.34 m2). A group already covered by a slab
+	# only hides its authored plate.
+	var existing: Array = []
+	var scope: Node = root
+	for _up in 3:
+		if scope.get_parent() == null:
+			break
+		scope = scope.get_parent()
+	for node in scope.find_children("*", "Node3D", true, false):
+		var holder := node as Node3D
+		if holder == null or not holder.has_meta("stage_slab"):
+			continue
+		var hp := holder.global_position
+		existing.append({"pos": Vector2(hp.x, hp.z), "base": hp.y})
+	var placed: Array = []
+	for group in groups:
+		var parent: Node3D = (group["items"][0] as MeshInstance3D).get_parent()
+		var union: AABB = group["box"]
+		var center := union.get_center()
+		var width: float = maxf(group["width"], maxf(union.size.x, union.size.z))
+		var height: float = maxf(union.size.y, 0.18)
+		var radius := minf(width * 0.5, PLATE_MAX_WIDTH * 0.5)
+		var base_y: float = union.position.y
+		var covered := false
+		for other_slab in existing:
+			var od: float = Vector2(center.x - float(other_slab["pos"].x), center.z - float(other_slab["pos"].y)).length()
+			if od < 0.45 and absf(base_y - float(other_slab["base"])) < 0.45:
+				covered = true
+				break
+		if covered:
+			for item in group["items"]:
+				(item as MeshInstance3D).visible = false
+				replaced += 1
+			continue
+		# 462: two separate plates can overlap in footprint (the Falls stage
+		# measured 354,361 cm2 at 0.00 mm between two 5.8 m discs). If two slabs
+		# would share a top plane or a side radius, separate them by 4 mm of top
+		# height and 1.5% of radius so no faces are coplanar; neither is visible.
+		var foot_h := maxf(height * 0.34, 0.1)
+		for attempt in 12:
+			var clash := false
+			for other in placed:
+				var apart := Vector2(center.x - other["center"].x, center.z - other["center"].z).length()
+				if apart > radius + float(other["radius"]) + 0.05:
+					continue
+				# Compare all three horizontal planes of a slab (base, foot top,
+				# body top) against the other slab's planes; words had one slab's
+				# body top land on another slab's foot top (0.34 m2 at 0.00 mm).
+				var planes: Array = [base_y, base_y + foot_h, base_y + height]
+				var other_planes: Array = [float(other["base"]), float(other["base"]) + float(other["foot"]), float(other["top"])]
+				var hit := false
+				for p in planes:
+					for q in other_planes:
+						if absf(float(p) - float(q)) < 0.004:
+							hit = true
+				if hit:
+					base_y = float(other["top"]) + 0.004
+					clash = true
+				if absf(radius - float(other["radius"])) < 0.012:
+					radius *= 0.985
+					clash = true
+			if not clash:
+				break
+		placed.append({"center": center, "radius": radius, "top": base_y + height, "base": base_y, "foot": foot_h})
+		for item in group["items"]:
+			(item as MeshInstance3D).visible = false
+			replaced += 1
+		var slab := Scenery.stone_slab(parent, radius, height, Vector3.ZERO, stone)
+		slab.set_meta("stage_slab", true)
+		slab.global_position = Vector3(center.x, base_y, center.z)
+		_add_rim_stones(parent, Vector3(center.x, base_y, center.z), radius, height, stone, rng)
 	if replaced > 0 and OS.is_debug_build():
 		print("StageDressing: %s replaced %d plate(s)" % [root.name, replaced])
 

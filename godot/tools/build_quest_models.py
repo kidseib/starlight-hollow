@@ -182,7 +182,9 @@ def treasure_chest():
     cube("lid_top", (0, 0.90, 0), (0.82, 0.12, 0.52), wood, 0.05)
     for x in (-0.40, 0.40):
         cube("band_%s" % x, (x, 0.54, 0.31), (0.08, 0.72, 0.055), brass, 0.02)
-    cube("lock", (0, 0.55, 0.34), (0.20, 0.20, 0.08), brass, 0.03)
+    # 462: the lock back face sat on the body front face at 0.00 mm (196 cm2);
+    # 6 mm proud of it keeps the brass plate off the wood plane.
+    cube("lock", (0, 0.55, 0.346), (0.20, 0.20, 0.08), brass, 0.03)
     torus("lock_ring", (0, 0.55, 0.39), 0.075, 0.018, glow, (0, 0, 0))
     for x in (-0.34, 0.34):
         cube("foot_%s" % x, (x, 0.06, 0.0), (0.14, 0.12, 0.12), dark, 0.02)

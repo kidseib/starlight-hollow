@@ -169,8 +169,10 @@ def moon():
             (math.cos(angle) * 2.18, 2.30 + math.sin(angle) * 2.18, -0.27),
             copper, rot=(0, 0, angle))
     for side in (-1, 1):
+        # 462: the buttress back face lay on the MoonRing front face at 0.00 mm
+        # (3,041 cm2); 4 mm further back keeps the two dark planes apart.
         box("MoonButtress%+d" % side, (0.30, 0.42, 1.25),
-            (side * 1.55, 1.03, 0.38), stone_dark, rot=(0, side * math.radians(8), 0))
+            (side * 1.55, 1.03, 0.384), stone_dark, rot=(0, side * math.radians(8), 0))
         cylinder("MoonFinial%+d" % side, 0.08, 0.62, (side * 2.72, 3.34, 0), copper, 8)
         sphere("MoonFinialOrb%+d" % side, 0.13, (side * 2.72, 3.68, 0), cream)
         # Two hanging lamps make the frame legible at dusk and night.
@@ -223,7 +225,8 @@ def arch():
         cylinder("ArchCapital%+d" % side, 0.52, 0.22, (side * 2.05, 2.63, 0), stone, 10)
         cylinder("ArchBolt%+d" % side, 0.065, 0.06, (side * 2.05, 1.02, 0.41), copper, 8, rot=(math.pi / 2, 0, 0))
         # Hanging lanterns sit outside the walking line.
-        cylinder("ArchLampChain%+d" % side, 0.022, 0.56, (side * 2.48, 3.18, 0.10), copper, 6)
+        # 462: chain foot met the lamp cone's flat top at the same height (25 cm2).
+        cylinder("ArchLampChain%+d" % side, 0.022, 0.56, (side * 2.48, 3.184, 0.10), copper, 6)
         cone("ArchLamp%+d" % side, 0.19, 0.13, 0.32, (side * 2.48, 2.74, 0.10), lantern, 8)
         sphere("ArchLampGlow%+d" % side, 0.10, (side * 2.48, 2.61, 0.10), lantern)
 
@@ -231,8 +234,12 @@ def arch():
     # the existing swirl and veil, so travel and occlusion are unchanged.
     for i in range(13):
         angle = math.pi * i / 12.0
+        # 462: adjacent voussoirs overlap at the corners with both front faces
+        # on one plane (5,782 cm2 at 0.00 mm). Alternating 4 mm fore/aft relief
+        # separates every neighbour pair; at this scale it is not visible.
         block = box("ArchStone%d" % i, (0.55, 0.45, 0.58),
-                    (math.cos(angle) * 2.05, 2.70 + math.sin(angle) * 2.05, 0), stone)
+                    (math.cos(angle) * 2.05, 2.70 + math.sin(angle) * 2.05,
+                     0.004 if i % 2 else -0.004), stone)
         block.rotation_euler[1] = -angle
     # Timber ribs and copper studs on the camera face.
     for i in range(7):
@@ -242,13 +249,16 @@ def arch():
             rot=(0, 0, angle))
         sphere("ArchStud%d" % i, 0.055,
                (math.cos(angle) * 2.05, 2.70 + math.sin(angle) * 2.05, 0.43), copper)
-    box("ArchKeystone", (0.42, 0.66, 0.52), (0, 4.92, 0), copper, rot=(0, 0, 0))
+    # 462: its underside lay on the crown rib underside at 4.66 m (272 cm2).
+    box("ArchKeystone", (0.42, 0.66, 0.52), (0, 4.926, 0), copper, rot=(0, 0, 0))
     sphere("ArchKeystoneOrb", 0.12, (0, 5.22, 0.30), lantern)
     # Small moss shelves and a trailing vine make the arch feel grown-in.
     for side in (-1, 1):
         for i in range(4):
+            # 462: the top shelf's top face lay on the capital's top face at
+            # 2.74 m (736 cm2); 4 mm lift keeps the moss off that plane.
             box("ArchMoss%+d-%d" % (side, i), (0.46, 0.08, 0.20),
-                (side * (1.82 + 0.08 * i), 1.20 + i * 0.48, 0.34), moss,
+                (side * (1.82 + 0.08 * i), 1.204 + i * 0.48, 0.34), moss,
                 rot=(0, 0, side * 0.08 * i))
     # A shallow threshold stone, not a collider.
     box("ArchThreshold", (3.5, 0.10, 0.75), (0, 0.05, 0.42), stone)

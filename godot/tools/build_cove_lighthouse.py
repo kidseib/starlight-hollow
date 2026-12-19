@@ -127,7 +127,9 @@ cylinder("TowerCornice", (0, 0, 4.48), 0.91, 0.14, stone, 12, bucket=static)
 # Recessed dark frame behind the blue door gives it depth at the base.
 box("DoorRecess", (0.70, 0.14, 1.30), (0, -1.24, 0.98), slate, 0.025, bucket=static)
 box("Door", (0.56, 0.20, 1.08), (0, -1.29, 0.91), blue, 0.045, bucket=static)
-box("DoorLintel", (0.70, 0.22, 0.11), (0, -1.29, 1.51), stone, 0.012, bucket=static)
+# 462: 0.70 wide put the lintel sides on the DoorRecess sides at 0.00 mm
+# (206 cm2); 4 cm wider keeps the stone proud of the slate recess.
+box("DoorLintel", (0.74, 0.22, 0.11), (0, -1.29, 1.51), stone, 0.012, bucket=static)
 bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, location=(0, -1.385, 0.91))
 knob = bpy.context.object
 knob.name = "DoorKnob"
@@ -136,10 +138,13 @@ bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 finish(knob, brass, True)
 static.append(knob)
 for index, z in enumerate((2.02, 3.10)):
-    box("WindowRear%d" % index, (0.42, 0.10, 0.58), (0, -1.04 + index * 0.10, z), slate, 0.018, bucket=static)
-    box("WindowGlass%d" % index, (0.31, 0.09, 0.45), (0, -1.10 + index * 0.10, z), glass, 0.018, bucket=static)
+    # 462: the glass bottom face lay on the sill top face at 0.00 mm (296 cm2).
+    # The window sits 4 mm into the sill instead of flush on it.
+    wz = z + 0.004
+    box("WindowRear%d" % index, (0.42, 0.10, 0.58), (0, -1.04 + index * 0.10, wz), slate, 0.018, bucket=static)
+    box("WindowGlass%d" % index, (0.31, 0.09, 0.45), (0, -1.10 + index * 0.10, wz), glass, 0.018, bucket=static)
     for side in (-1, 1):
-        box("WindowFrame%d%s" % (index, side), (0.055, 0.13, 0.56), (side * 0.19, -1.11 + index * 0.10, z),
+        box("WindowFrame%d%s" % (index, side), (0.055, 0.13, 0.56), (side * 0.19, -1.11 + index * 0.10, wz),
             stone, 0.008, bucket=static)
     box("WindowSill%d" % index, (0.52, 0.17, 0.07), (0, -1.10 + index * 0.10, z - 0.26), stone, 0.008, bucket=static)
 

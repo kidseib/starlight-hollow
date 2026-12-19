@@ -8,12 +8,15 @@ build without opening the source tree.
 
 - `assets/models/lantern-moon-observatory.glb` — original project work, Blender
   4.5.3, 7 joined material surfaces, 5,500 triangles, 399,872 bytes, SHA-256
-  `0784b606e85bc7aa9d6fb78a7c141115c42854cc0c45cf0e93b72d93f297a454`.
+  `aa8b4b5f33e7a2de001e562d61099b649de70bf7a9a1967ede2f96874ec88f6c`.
+  (462 moved the MoonButtress back 4 mm to clear the MoonRing plane.)
 - `assets/models/island-arch.glb` — original project work, Blender 4.5.3, 6
   joined material surfaces, 3,040 triangles, 224,768 bytes, SHA-256
-  `b1956a390ff41dac55c8bd2187d88db7b09dbfaef5df1a800a36d890ef19bdc9`.
+  `2c34323f319b4ac8dd66d9d7b21eff16a7da7feae2e27a8b1af1460715b1bf7a`.
+  (462 alternated the voussoir depth 4 mm, lifted the moss shelves 4 mm, the
+  keystone 6 mm and the lamp chains 4 mm to clear coplanar faces.)
 - Source: `tools/blender/build_w09_setpieces.py`, SHA-256
-  `12346803b4e1fc1e6f9aa11fcd02d4b9f6625e4cd65f4e51a2ec02e9fc6446c1`.
+  `6f14387eb6d207602ee3a73105677e988d0401fbdc125e48f777020c706ceff2`.
 - No third-party mesh, texture or reference image is included.
 
 ## Project-generated Hollow chapter lessons
@@ -442,7 +445,7 @@ gold trim, and carries one pack-based species feature.
   (1,416 B), `hollow-friends_DewdropPuff.png` (1,370 B).
 - Builders: `tools/build_meadow_puffs_460.py` (2,267 B),
   `tools/build_words_puffs_460.py` (6,076 B) and
-  `tools/build_hollow_puffs_460.py` (5,189 B), project-owned (MIT). The old
+  `tools/build_hollow_puffs_460.py` (5,416 B), project-owned (MIT). The old
   15-mesh, 15-material untextured Puffs in these three GLBs are retired; with
   them all 20 zone Puffs are one-mesh atlas models.
 
@@ -492,7 +495,8 @@ gold trim, and carries one pack-based species feature.
 
 - `assets/models/wishing_lantern.glb` is original project artwork, made with
   Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
-  `23f5ea0a193a37551d49f1faaaba1188a2eaa089964000dbe3530ac340d9f73d`.
+  `0afb83a0f00a50999257e66dbf0a25a5ee27bc671f4ae91cac8df923bd014d11`
+  (462 dropped the Foot's hidden top cap; 199,176 bytes).
 
 - These original Alpha 10 GLBs were made in Blender 4.3.2 with the included
   source scripts:
@@ -517,7 +521,8 @@ gold trim, and carries one pack-based species feature.
 - Alpha 7 adds six project-generated quest GLBs in
   `godot/assets/models/quest/`: letterling, wheel paddle, rune stone, story page,
   treasure chest and cove shell. They were modelled for this project in Blender
-  and may be redistributed with the release.
+  and may be redistributed with the release. (462 moved the treasure chest lock
+  6 mm proud of the body front face; 120,068 bytes.)
 - Alpha 7 adds composed per-island themes generated in `adventure_sound.gd` from
   project-authored note data. No third-party music recording is shipped.
 - Alpha 8 adds `star_tree_alpha8.glb`, a project-authored model for the Star
@@ -545,7 +550,9 @@ gold trim, and carries one pack-based species feature.
   4.5.3 from `tools/build_cove_lighthouse.py`. It merges to 7 MeshInstance3D
   nodes (7 material surfaces), 8,112 triangles, 4,150 Blender source vertices,
   and is 516,320 bytes; SHA-256
-  `af579ff7b416a7ec617a5a2cfae7dc5b0b14be4f053279db54d49327a367b9b5`.
+  `431a0504cd13735062dc0f322745d7942042d6a4d71eefe5c7a7771af8537365`.
+  (462 widened the door lintel 4 cm and set the window glass 4 mm into the
+  sill to clear coplanar faces with the door recess and sills.)
   This is original project-generated artwork; it may be redistributed with the
   release. No third-party mesh, texture or reference image is included.
 - Alpha 11.3's fifth slice adds `assets/models/storysong-stage.glb`, the

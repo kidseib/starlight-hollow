@@ -25,7 +25,7 @@ before the edits). No build or export was made.
    `tools/build_falls_puffs_456.py` (6,131 B) and
    `tools/build_peaks_puffs_456.py` (5,408 B). Measured `git cat-file -s` of
    the tracked blobs; the CRLF worktree files are 6,240 B and 5,501 B.
-5. `godot/tools/qa/windows/check_pack.ps1` line 6 was already 2,228 after
+5. `godot/tools/qa/windows/check_pack.ps1` line 5 was already 2,228 after
    piece 458, so audit correction 5 needed no edit there. Part B adds 12
    allowlist rows, so that same header was then updated to 2,240 entries.
 
@@ -52,7 +52,7 @@ same names).
 Builders (Blender 4.5.3, `tools/puffs_454_lib.py`):
 `tools/build_meadow_puffs_460.py` (2,267 B),
 `tools/build_words_puffs_460.py` (6,076 B) and
-`tools/build_hollow_puffs_460.py` (5,189 B), all project-owned (MIT).
+`tools/build_hollow_puffs_460.py` (5,416 B), all project-owned (MIT).
 
 ### Model numbers (GLB accessors, measured)
 
@@ -140,7 +140,7 @@ state after the zone opened and 12 warm frames; no cold-cache, cache-cleared
 or timed frame measurement. Logs: `460-work/before/qa_454_views.log` (old GLBs)
 and `460-work/after/qa_454_views.log` (new GLBs); 20 stills each.
 
-| Zone | Stand (x, z) | Look-at (x, z) | Camera before / after | | Draws | Primitives | Objects |
+| Zone | Stand (x, z) | Look-at (x, z) | Camera before / after | State | Draws | Primitives | Objects |
 |------|--------------|----------------|-----------------------|---|------:|-----------:|--------:|
 | Meadow | (21.35, 9.00) | (21.00, 6.00) | (22.6093, 3.1835, 12.4587) / identical | before | 487 | 706,054 | 559 |
 | Meadow | | | | after | 472 | 704,742 | 544 |
@@ -150,15 +150,21 @@ and `460-work/after/qa_454_views.log` (new GLBs); 20 stills each.
 | Hollow | | | | after | 126 | 220,383 | 130 |
 
 - Difference: Meadow -15 draws, -1,312 primitives, -15 objects; Words -15,
-  -584, -15; Hollow -14, -1,058, -14. In the same runs the unchanged zones
-  moved by 0-2 draws, -288 to +1,152 primitives and -1 to +4 objects (zone
-  state variation). Whole-frame numbers include every other prop in view, so
-  the difference is what the rebuilt Puffs in that zone contribute, not the
-  Puff alone.
-- The camera is identical in Meadow and Words to the logged 4 decimals. In
-  Hollow the camera differs by 0.0002 m in x, 0.0022 m in y and 0.0019 m in z
-  (2.9 mm, terrain-ray / settle noise); the stand, look-at, FOV (70) and
-  window are the same.
+  -584, -15; Hollow -14, -1,058, -14. Whole-frame totals are not stable run
+  to run: in the archived pair the unchanged zones moved by up to ~2 draws /
+  ~1,200 primitives / ~4 objects, and in piece 461's audit pairs by 0-1 draw /
+  0-+12 primitives / 0-+1 objects (zone state variation). In that audit's
+  pairs Hollow after measured 125 draws / 220,383 primitives / 129 objects
+  (126 / 220,383 / 130 in this record), which makes the Hollow delta -15
+  draws / -1,058 primitives / -15 objects there. Whole-frame numbers include
+  every other prop in view, so the difference is what the rebuilt Puffs in
+  that zone contribute, not the Puff alone.
+- The camera is not bit-identical between repeated runs with the same GLBs:
+  piece 461's audit saw 0.8-8.9 mm of drift across all zones. The "identical"
+  entries for Meadow and Words hold only for this logged pair (to the logged 4
+  decimals). In the logged pair Hollow's camera differs by 0.0002 m in x,
+  0.0022 m in y and 0.0019 m in z (2.9 mm), which is inside that run-to-run
+  drift; the stand, look-at, FOV (70) and window are the same.
 
 ## Close-up stills
 
@@ -217,15 +223,19 @@ verdict=SUITE PASSED
   was done. The rebuilt models were not checked in Blender preview renders
   this piece (only the engine close-ups).
 - The fixed-stand whole-frame totals in the first capture session differed
-  from the logged session (the logged pair has the deterministic camera); only
-  the logged pair is recorded, and the per-zone deltas were the same in both.
-- The camera in the Hollow fixed-stand read differs by 2.9 mm before/after;
-  it is not bit-identical.
+  from the logged session (the camera is not deterministic between runs;
+  piece 461's audit saw 0.8-8.9 mm of drift across all zones with the same
+  GLBs); only the logged pair is recorded, and the per-zone deltas were the
+  same in both.
+- The camera is not bit-identical between repeated runs with the same GLBs
+  (0.8-8.9 mm across all zones in piece 461's audit). The Hollow fixed-stand
+  2.9 mm before/after difference is inside that run-to-run drift.
 
 ## Handoff
 
 - All 20 zone Puffs are one-mesh atlas models; Meadow, Words and Hollow are
-  done in this piece. `puffs_454_lib.py` is shared by all five zone builders.
+  done in this piece. `puffs_454_lib.py` is shared by all seven zone builder
+  scripts.
 - Open: no post-460 EXE pack validation; the exact Hollow fixed-stand camera
   still drifts by 2.9 mm between runs (scene settle).
 - Evidence: `godot/build/qa/460/` (suite logs and summary) and

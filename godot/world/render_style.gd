@@ -191,7 +191,9 @@ static func blob_shadow(parent: Node3D, radius: float, opacity := 0.22) -> MeshI
         shadow.mesh = plane
         shadow.material_override = _shadow_surface(opacity)
         shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        shadow.position = Vector3(0, 0.018, 0)
+        # 462: 18 -> 22 mm so a conformed shadow whose support mesh sits 1.5 mm
+        # above its old height (cove-tide ContactShadow vs StaticBatch1) clears it.
+        shadow.position = Vector3(0, 0.022, 0)
         shadow.add_to_group("contact_shadow")
         parent.add_child(shadow)
         return shadow

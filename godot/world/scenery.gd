@@ -434,6 +434,10 @@ static func stone_slab(parent: Node3D, radius: float, height: float, at: Vector3
 	body.bottom_radius = radius * 1.01
 	body.height = maxf(height, 0.18)
 	body.radial_segments = 30
+	# 462: the body's bottom cap and the foot's bottom cap shared one plane at
+	# the slab base (30 triangle pairs, 33 m2 per slab in the Falls), so the
+	# hidden interior cap is not built; the foot already closes the base.
+	body.cap_bottom = false
 	var item := MeshInstance3D.new()
 	item.mesh = body
 	item.material_override = material(tint)
