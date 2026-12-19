@@ -254,3 +254,45 @@ updated to the single named `StarBlaster` mesh and its triangle budget
 (`a8b3514`), verified alone (0 failures, 3,442 triangles) and then in the full
 re-run above. The failed run's summary is kept at
 `godot/build/qa/450-work/suite-summary-failed-movement.txt`.
+
+## 11. 452 audit corrections (19 December 2026)
+
+Independent audit `docs/qa/452-audit.md` at `e28a3e8`, verdict PASS WITH
+CORRECTIONS. The models, probe, guard, cleanup, credits, focused probes and
+clean-tree suite verified; no functional defect found. Corrections to this
+record:
+
+1. §1 line 43: the allowlist had 2,198 lines at `c96a273` and has 2,200 at
+   `e28a3e8`, not 2,197 -> 2,201. Net change is +2 (+4 new 450 atlas lines,
+   -2 peaks-summit-crown lines; the two old palette lines were replaced
+   one-for-one). The removed peaks-summit-crown lines were old lines 586 and
+   1937 as stated.
+2. §3 lines 118-120: both "before" height x length figures are mesh-local
+   AABB unions from `qa_450_views.gd` (it unions `mesh.get_aabb()`), ignoring
+   old GLB node matrices; only the Leafwhisk row was marked raw. The old
+   `StarBlaster` root carried scale ~0.86 and ~2.29 deg yaw; the old
+   `Leafwhisk` root had scale 0.8; the old `IntakeFan` had translation
+   (0, 0.01, -0.235). The 450 GLBs bake those transforms into geometry and
+   use identity nodes, so the after bounds are both mesh-local and
+   model-space. Both root pivots stay at (0, 0, 0); the new `IntakeFan`
+   pivot is at the origin. Explorer.gd attachment offsets and scales are
+   unchanged.
+3. §3 line 140: the Leafwhisk primitive rise at the same fixed-stand read is
+   +1,042, not +1,426. The 1,426 subtracts before FIXED prims (1,099,276)
+   from after first STILL prims (1,100,702); same-read logs give +1,042
+   (FIXED 1,099,276 -> 1,100,318; STILL 1,099,660 -> 1,100,702), and the
+   audit rerun also measured +1,042.
+4. §5 lines 165-171: the full list under "held and first-person" is
+   asserted across both paths but not twice. The held path asserts one
+   material/one atlas/square 512/triangles, mouth, bore, spark and grip; the
+   first-person path re-checks mesh pieces, surfaces, atlas presence/square,
+   first-person Leafwhisk total triangle range, `IntakeFan` presence and the
+   muzzle local (0, 0.005, -0.71), but does not separately assert
+   first-person one-material uniqueness or exact blaster triangle equality.
+   All current properties pass; tighten in a later pass.
+5. §6 line 189: `qa_435_animations` arm swing / jump reach / glide reach are
+   run-dependent and the record mixes runs. Archived `probe435.log`:
+   75.1 deg / 0.534 m / 0.613 m; archived `focused/animations.log`:
+   75.0 / 0.535 / 0.612; this audit's suite run: 75.1 / 0.535 / 0.612;
+   standalone rerun: 74.2 / 0.534 / 0.612. Report one run or a range
+   (~74-75 deg, 0.534-0.535 m, glide 0.612-0.613 m); all pass thresholds.
