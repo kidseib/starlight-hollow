@@ -150,3 +150,23 @@ Evidence script `tools/qa/qa_454_views.gd` (not in the suite).
   path; that path is unchanged and covered only by the existing suite probes.
 - Voice lines, facts and any audio were not re-listened; the probe only checks
   the clip ids and that the `.ogg` files ship.
+
+## 459 audit (19 December 2026)
+
+The independent piece 459 audit is in `docs/qa/456-audit.md`. Verdict: **PASS
+WITH CORRECTIONS**. No functional defect was found; the models, builders,
+probe (335/0 new, 269 checks / 28 failures / exit 1 on the old GLBs), full
+suite (90 entries, 4,240 pass lines, 0 fail lines, exit 0), allowlist,
+credits/licence coverage and fixed-stand archive all reproduce. Corrections:
+
+1. Lines 25–26 and 126: the probe covers four zones (Grove, Cove, Falls,
+   Peaks) and 14 Puffs, not six zones.
+2. Line 81: the Page Puff story is Words-only and tied to Words `Friend1`;
+   Peaks Dream Puff has no Page beat.
+3. Lines 69–72: 32 mesh nodes = 15 old Puff meshes + 6 runtime primitives +
+   10 batcher `StaticBatch0..9` nodes + 1 `ContactShadow`; the numbers
+   (7,236 triangles, 31 surfaces, 18 materials) are right.
+4. `godot/ASSET_CREDITS.md` lines 371–372: builder sizes are 6,131 B (falls)
+   and 5,408 B (peaks), not 6,122 B and 5,409 B.
+5. `godot/tools/qa/windows/check_pack.ps1` line 6: allowlist has 2,228
+   entries, not 2,200; no post-456 EXE exists to validate it.
