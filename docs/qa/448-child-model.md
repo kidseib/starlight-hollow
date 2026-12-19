@@ -157,8 +157,7 @@ gap 0.0400 m, muzzle gaps 0.000 m for blaster and whisk, grab hang 0.267 s,
 glide sail present. `qa_hold_stills` hangs if run headless; it needs the
 windowed scenario mode used here.
 
-Full clean-tree suite into `build/qa/448`: PENDING (filled in section 10 after
-the run).
+Full clean-tree suite into `build/qa/448`: see section 10.
 
 ## 7. Stills
 
@@ -211,9 +210,16 @@ sleeve and the held tool sit at the lower right.
 - Code + docs commit: see `git log` on `godot-development` (message
   "448: rebuild the player child as a hero character from the CC0 KayKit
   Rogue").
-- Docs follow-up (suite result + handoff): see `git log`.
+- Docs follow-up (suite result + handoff): the commit after `ad7de5d` on
+  `godot-development`.
 
 ## 10. Full clean-tree suite
 
-PENDING: run `qa.ps1 -Out build/qa/448` on the committed clean tree and fill
-in entries, pass/fail lines, verdict and exit.
+`qa.ps1 -Out build/qa/448` on the tree at `ad7de5d` (447 audit docs on top of
+the 448 code commit `acc6a31`; tree clean): entries=87, pass-lines=3,758,
+fail-lines=0, exit=0, verdict=SUITE PASSED. Evidence: `godot/build/qa/448/
+suite-summary.txt`, the 87 per-entry logs beside it, and console copy
+`godot/build/qa/448-work/suite-console.log`. `guard_fixture` fails loud as
+required (2 expected failures); every other entry is green, including the new
+`child_model` (25 checks, 0 failures, 3 s). A copy of the summary is saved at
+`godot/build/qa/448-work/suite-summary.txt`.
