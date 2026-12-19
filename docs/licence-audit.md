@@ -187,3 +187,18 @@ and recoloured by `godot/tools/build_player_448.py`; the base pack is CC0 1.0 an
 the output stays project-owned (MIT). Base author, licence link, source pack path
 and every edit are logged in `godot/ASSET_CREDITS.md`; no pack file other than
 the edited, reshaped result ships, and no third-party reference image is used.
+
+Updated 19 December 2026 (piece 450): the two held hero props are rebuilt from
+CC0 bases and reshaped by `godot/tools/build_hero_tools_450.py`. `blaster.glb`
+uses KayKit Adventurers 2.0 (FREE) `mug_empty.gltf` and `smokebomb.gltf` (Kay
+Lousberg, CC0 1.0); `leafwhisk.glb` uses Quaternius Stylized Nature MegaKit
+`Mushroom_Common.gltf` and `Fern_1.gltf` (Quaternius, CC0 1.0 Universal). Both
+outputs stay project-owned (MIT); the pack files are not committed and the
+models do not ship as they come. Sources, authors, licence links and every edit
+are logged in `godot/ASSET_CREDITS.md`; the new 512x512 atlases
+(`blaster_450_atlas.png`, `leafwhisk_450_atlas.png`) are project-painted and
+extracted from the GLBs. Same pass removed the deleted
+`peaks-summit-crown.glb` (piece 445) from the tree, its two pack-allowlist
+lines and its credit bullet, retired `godot/tools/build_grove_storybook.py`,
+and removed the stale `qa_player_body_still.gd` probe (replaced by
+`qa_448_child_model` / `qa_448_views`); no third-party reference image is used.

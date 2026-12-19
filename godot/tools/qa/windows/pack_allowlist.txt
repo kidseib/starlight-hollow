@@ -48,6 +48,7 @@
 .godot/imported/basket-hint-d39b8f2b.ogg-ad9cfbe78c8541a13fd7fddb45deb8a8.oggvorbisstr
 .godot/imported/bell_market.wav-5daa08168a321d8aa3bce22a2fdddb78.sample
 .godot/imported/blaster.glb-a9952abce693a692215dd00250fb78f4.scn
+.godot/imported/blaster_450_atlas.png-0c3dacd0b6959c5b10fe145886830691.ctex
 .godot/imported/boat-leave-cove.ogg-16fdb46de702adb26552cc043cc1482e.oggvorbisstr
 .godot/imported/boat-leave-words.ogg-0c26b5955cc00a730f988cb7072f2c2d.oggvorbisstr
 .godot/imported/boat-light-cove.ogg-20f6f3b7458e9489518b6be036c6fa5c.oggvorbisstr
@@ -362,6 +363,7 @@
 .godot/imported/lantern-moon-observatory.glb-6932101c8c514fcf22738375eaabf22f.scn
 .godot/imported/leaf.svg-608c8427eea66557e0e74355c9b6dbf8.ctex
 .godot/imported/leafwhisk.glb-2c5862ae84c9c1f4f7b3f7ea6606ad65.scn
+.godot/imported/leafwhisk_450_atlas.png-b3cb90539846abc62b0a837af59ff842.ctex
 .godot/imported/letterling.glb-7f4b132dfea7fd166472eadb0b2c0be7.scn
 .godot/imported/line-08178097.ogg-7dca852290f116f25866391d27f025fd.oggvorbisstr
 .godot/imported/line-e236523d.ogg-7ffbdb51cde10a969e50ed887bfbfaeb.oggvorbisstr
@@ -1866,6 +1868,7 @@ assets/glyphs/trail/leaf.svg.import
 assets/glyphs/trail/star.svg.import
 assets/glyphs/trail/sun.svg.import
 assets/models/blaster.glb.import
+assets/models/blaster_450_atlas.png.import
 assets/models/cove-curios.glb.import
 assets/models/cove-driftwood.glb.import
 assets/models/cove-friends.glb.import
@@ -1905,6 +1908,7 @@ assets/models/honey_sculpt.glb.import
 assets/models/island-arch.glb.import
 assets/models/lantern-moon-observatory.glb.import
 assets/models/leafwhisk.glb.import
+assets/models/leafwhisk_450_atlas.png.import
 assets/models/market-lantern-spire.glb.import
 assets/models/market-spice-jar.glb.import
 assets/models/meadow-curios.glb.import

@@ -135,21 +135,61 @@ embedded pack.
 
 - **Godot Engine 4.7.2** — MIT License. <https://godotengine.org/license>
 
-## Alpha 11.5 — held Starbolt
+## Hero tools (piece 450) — Starbolt and Leafwhisk
 
-- `assets/models/blaster.glb` is the first-person Starbolt held by the child.
-  It is the project's original in-repo prop, introduced with the first voiced
-  Godot slice in commit `cc283d8` and carried forward from the project's own
-  Three.js Starbolt art. Author: Starlight Hollow project. Licence: project
-  work, redistributed with the game; no third-party mesh, texture or reference
-  image is included.
-- Source: `godot/assets/models/blaster.glb` (no external download). SHA-256
-  `fd2dc6b7bc53a71bb7a376f8038f34d83a0c57ea055dca405fcc839230435e47`.
-- Changes in Alpha 11.5: no mesh rewrite. The model is now shown by default
-  instead of forced hidden; the runtime adds a generated aqua muzzle emitter
-  ring and a generated warm charge spark, and disables shadow casting for the
-  held prop. The added rings and sparks are procedural project geometry, not
-  imported assets.
+Both held props are rebuilt from approved CC0 packs and reshaped to the
+Starlight Hollow style with Blender 4.5.3 (`godot/tools/build_hero_tools_450.py`).
+Neither ships as it comes; only the edited, reshaped result is in the tree.
+
+- `assets/models/blaster.glb` (the Starbolt, held and first-person view model).
+  Base geometry: KayKit Adventurers Character Pack 2.0 (FREE) `mug_empty.gltf`
+  (teal-lacquered housing and its brass hoops, reshaped into the body) and
+  `smokebomb.gltf` (round chamber reshaped into the glass starlight core on
+  top). Author: Kay Lousberg, <https://www.kaylousberg.com/>,
+  <https://kaylousberg.itch.io/kaykit-adventurers>. Licence: CC0 1.0
+  (`License.txt` in the pack, creation date 22 October 2025). Source path in
+  the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\kaykit-character-pack-adventurers\KayKit_Adventurers_2.0_FREE\Assets\gltf\`.
+  Edits: both base meshes triangulated, vertex colours dropped, UVs remapped
+  into one new 512x512 atlas and repainted in the game palette (teal lacquer,
+  brass, dark wood, cream, aqua starlight); body and core reshaped to gun
+  proportions; modelled from scratch: brass muzzle bell with dark bore and
+  aqua glow ring, lantern-style brass cage and bail ring around the glass
+  core, gold star finial and star badges, teal leaf fins, wooden grip with
+  leather wrap, trigger guard and rear cap. Combined into one mesh
+  (`StarBlaster`), one surface, one material (`Starbolt atlas`), one atlas.
+  3,442 triangles, 2,194 vertices, 100,540 bytes, SHA-256
+  `3aa36a715a335026df727acc220735677f20463573a40c96e7718470d6e70cf2`.
+  The runtime muzzle spark and ring are procedural project geometry, unchanged;
+  the modelled bore sits at the shot axis (glTF z -0.656, axis y 0.005).
+  The pre-450 in-repo original (SHA-256 `fd2dc6b7...`, no third-party mesh) is
+  replaced by this rebuild.
+- `assets/models/blaster_450_atlas.png` — the 512x512 atlas Godot extracts from
+  the GLB on import (`450_atlas`); 8,253 bytes, SHA-256 `8ed04241...`.
+- `assets/models/leafwhisk.glb` (Leafwhisk, the creature the child carries).
+  Base geometry: Quaternius Stylized Nature MegaKit (Standard FREE tier)
+  `Mushroom_Common.gltf` (one cap reshaped into the leaf hat) and `Fern_1.gltf`
+  (fronds reshaped into two leaf ears and the five-blade intake fan). Author:
+  Quaternius (@Quaternius, <https://quaternius.com/>),
+  <https://quaternius.itch.io/stylized-nature-megakit>. Licence: CC0 1.0
+  Universal. Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\quaternius-stylized-nature-megakit\glTF\`.
+  Edits: both base meshes triangulated and vertex colours dropped; cap scaled,
+  rotated and cut into the leaf hat; fronds reshaped into two leaf ears and a
+  five-blade fan; UVs remapped into one new 512x512 atlas and repainted in the
+  game palette; modelled from scratch: round teal body, cream face mask and
+  belly, big dark eyes with aqua iris, white glints and brows, gold beak and
+  smile, rosy cheeks, cream/teal fur ruff, tail tufts, paws with gold toes,
+  twig stem grip with teal wrap and gold bead, gold forehead star, cap gold
+  rim and spots, chest aqua starlight bead. Root `Leafwhisk` plus child
+  `IntakeFan` (the fan keeps a separate node so `explorer.gd` can spin it),
+  one material (`Leafwhisk atlas`), one atlas. 4,306 triangles (body 3,766 +
+  fan 540), 2,421 vertices, 113,980 bytes, SHA-256
+  `cc4ed09e25dcda0a1c65348879b0eb6b6c2b239c7c3132d549b0daca76041319`.
+  The brush point stays at the fan mouth (glTF z -0.493, particles emit at
+  -0.55); the grip point sits inside the twig stem.
+- `assets/models/leafwhisk_450_atlas.png` — the 512x512 atlas Godot extracts
+  from the GLB on import (`450_atlas`); 8,430 bytes, SHA-256 `ac5f52f4...`.
 
 ## Project-generated work
 
@@ -550,12 +590,6 @@ adds a collider, light, script or story line.
 
 ## Project-generated Peaks read pass (piece 364)
 
-- `godot/assets/models/peaks-summit-crown.glb` — original project work,
-  Blender 4.5.3, 1 surface, 1 vertex-colour layer, 1,408 triangles, 112,832
-  bytes, SHA-256
-  `56f0f44e3c6f400256c4c7e79d8eb0a6e357e5a8da73fdb9e8c8729c75296aed`.
-  Measured bounds x -11.616..11.404, y -0.070..11.883, z -5.383..3.173
-  (23.02 m wide, 11.95 m tall, 8.56 m deep at scale 1.0).
 - `godot/assets/models/peaks-star-crystal.glb` — original project work, Blender
   4.5.3, 1 surface, 1 vertex-colour layer, 336 triangles, 27,836 bytes, SHA-256
   `bb6f42da7bec92787fd9f2d077dfac90fd03928514f84969fe2e6dbf8f4ec2d9`.
