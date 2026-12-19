@@ -134,3 +134,16 @@ Evidence script `tools/qa/qa_454_views.gd` (not in the suite).
   and covered only by the existing suite probes for those zones.
 - Voice lines, facts and any audio were not re-listened; the probe only checks
   the clip ids and that the `.ogg` files ship.
+
+## 11. 457 audit corrections (19 December 2026)
+
+1. Model numbers, old GLBs line: the byte sizes are swapped. Old
+   `grove-friends.glb` is 216,492 B (SHA-256 `931e1094...`) and old
+   `cove-friends.glb` is 216,452 B (SHA-256 `395df107...`), matching the plan
+   table; both are 15 meshes / 15 materials / 0 textures per Puff.
+2. `godot/ASSET_CREDITS.md` KayKit Forest row: the piece path is
+   `Assets/fbx/Tree_Bare_1_A_Color1.fbx` under the pack root, not
+   `fbx/Tree_Bare_1_A_Color1.fbx`.
+3. `godot/tools/qa/windows/check_pack.ps1` header still describes the
+   allowlist as 2,200 entries; it is 2,216 after this piece, and no post-454
+   EXE exists yet to validate it against a pack.
