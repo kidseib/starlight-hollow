@@ -228,11 +228,29 @@ All green, headless unless noted:
 - Cleanup: `9a8f816` "450 cleanup: update the pack allowlist, drop
   peaks-summit-crown, retire the Grove storybook builder and the stale player
   still probe".
-- Hero models + probe + docs: the commit after `9a8f816` on
-  `godot-development` (message "450: rebuild the Starbolt and Leafwhisk from
-  CC0 bases...").
-- Suite result / handoff follow-up: the commit after that.
+- Hero models + probe + docs: `1a78346` "450: rebuild the Starbolt and
+  Leafwhisk as hero props from CC0 bases".
+- Movement smoke baseline: `a8b3514` "450: update the movement smoke blaster
+  guard to the single-mesh hero model" (on top of the 449 audit docs commit
+  `b9ebcf3` by the audit chat).
+- Suite result / handoff follow-up: this commit.
 
 ## 9. Full clean-tree suite
 
-(Result filled in after the run; see `godot/build/qa/450/suite-summary.txt`.)
+`qa.ps1 -Out build/qa/450` on the tree at `a8b3514` (tree clean; the 449 audit
+docs commit `b9ebcf3` sits on top of the 450 code commit `1a78346` and before
+`a8b3514`): entries=88, pass-lines=3819, fail-lines=0, exit=0, verdict=SUITE PASSED.
+Evidence: `godot/build/qa/450/suite-summary.txt`, the 88 per-entry logs beside
+it, console copy `godot/build/qa/450-work/suite-console-2.log`, and a copy at
+`godot/build/qa/450-work/suite-summary.txt`. The new `hero_tools` entry is
+green in the suite (61 checks, 0 failures, 3 s); `guard_fixture` fails loud as
+required (2 expected failures); `movement` is green with the updated Starbolt
+guard.
+
+The first clean-tree attempt on `1a78346` (same 88 entries, pass-lines 3,818)
+had one failure: `tests/movement_smoke.gd` still expected the old 8-mesh
+Starbolt ("ships its full model" counted >= 8 mesh nodes). The guard was
+updated to the single named `StarBlaster` mesh and its triangle budget
+(`a8b3514`), verified alone (0 failures, 3,442 triangles) and then in the full
+re-run above. The failed run's summary is kept at
+`godot/build/qa/450-work/suite-summary-failed-movement.txt`.
