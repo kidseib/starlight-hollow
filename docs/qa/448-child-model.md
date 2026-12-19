@@ -223,3 +223,44 @@ suite-summary.txt`, the 87 per-entry logs beside it, and console copy
 required (2 expected failures); every other entry is green, including the new
 `child_model` (25 checks, 0 failures, 3 s). A copy of the summary is saved at
 `godot/build/qa/448-work/suite-summary.txt`.
+
+## 11. 449 audit corrections (19 December 2026)
+
+Independent confirming audit `docs/qa/448-audit.md` at `c96a273`, verdict PASS
+WITH CORRECTIONS. The model, rig identity, probe, suite and probes verified;
+these record/credit slips are corrected here:
+
+1. §4 table: old GLB size and SHA-256 were wrong. The pre-448 GLB at `d2cbd1b`
+   (`e3fbd3f`) is 580,160 B, SHA-256 `73d2174a32a846215a35f76ec274a7b26b619c8068e0e0e238faf5e76497e48e`.
+   `b4931808…` is the earlier 485,152 B blob at `79c3df1`; `272,176 B` matches
+   no blob in the model's history. The same stale old hash in
+   `godot/ASSET_CREDITS.md` is corrected by the audit note there.
+2. §4 table: "8,083 vertices" is Blender's pre-export count (`build4.log`
+   `PLAYER_STATS`); the exported GLB and the in-engine surface both have 7,965
+   vertices.
+3. §4 table, §4 prose and §8: the "80-triangle Icosphere helper mesh" / "the
+   old stray 80-tri Icosphere draw is gone" is unsupported. Old and new GLBs
+   each have 24 nodes, one mesh (`PlayerBody`), one primitive, one material and
+   one texture; the old GLB is 2,807 vertices / 5,326 triangles. Archived
+   before and after logs both show 1,157 objects and 896 draws at the arrival
+   stand, and 159 draws at Hollow mid; no draw disappeared.
+4. §6: run arm swing is 75.0° and glide reach is 0.612 m, not 75.5° and
+   0.613 m; both match `focused/435.log` and the audit rerun. Jump reach
+   0.535 m is correct.
+5. §4: the first-person after figure 793 / 990,019 is real but not in the
+   archived `after.log` (800 / 991,587 at camera z 23.15). It was rerun at
+   camera z 23.04 after the 0.6 s forward walk landed differently; the body is
+   hidden in first person, so the 7-draw / 1,568-primitive difference is camera
+   position, not model cost.
+6. §5: the probe checks all 18 clip names exist but does not assert the clip
+   list has exactly 18 entries; the grip check takes the minimum over both
+   tools, not the worst (435 checks the worst); it does not assert the body
+   mesh is skinned or visible. The current model passes all of these; tighten
+   in a later pass.
+7. §7 and credits: `pack_allowlist.txt` at `c96a273` still lists the old
+   palette entries (lines 637–638, 1940–1941) and not the new atlas; the
+   stale `qa_player_body_still.gd` still expects the old 20-bone / <6k-triangle
+   baseline. Both are open cleanup items, not defects of 448.
+8. §4/§10: the archived suite counts (87 entries, 3,758 pass, 0 fail, exit 0 on
+   `ad7de5d`) are correct and were reproduced exactly on `c96a273` at
+   12:56:25 UTC; the doc commit moved no count.

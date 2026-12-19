@@ -222,14 +222,18 @@ Neither ships as it comes; only the edited, reshaped result is in the tree.
     purse; hanging brass lantern charm with glowing glass and four cage bars
     on the left hip; two-bead gold cape clasp with chain; gold hem trim on the
     cape; gold star badge on the back of the cape. One mesh, one surface, one
-    material, one atlas, 10,420 triangles, 8,083 vertices.
+    material, one atlas, 10,420 triangles, 7,965 exported/in-engine vertices
+    (8,083 in the Blender build mesh before export).
   - GLB: 891,496 B, SHA-256
     `c6c783d333d8dfe4453d1e4557fd796b30d5efed96af30eaed2c98a82972d7cd`.
     Builder: `tools/build_player_448.py`, SHA-256
     `3a6ed04d764344724da6b1bf27eb422676d197ba65925aa8435a1a251149257d`.
-  - The old original model had GLB SHA-256
-    `b4931808b9bb1ce555abf381b02915311deaf7c004061daeacb3215543a67392`
+  - The old original model at the 448 parent (`d2cbd1b`, built at `e3fbd3f`) was
+    580,160 B, GLB SHA-256
+    `73d2174a32a846215a35f76ec274a7b26b619c8068e0e0e238faf5e76497e48e`
     (5,326-triangle PlayerBody, 64×64 palette, 22-bone rig, same 18 clips).
+    The earlier `b4931808b9bb1ce555abf381b02915311deaf7c004061daeacb3215543a67392`
+    hash belongs to the older 485,152 B revision at `79c3df1`.
 
 - `assets/models/wishing_lantern.glb` is original project artwork, made with
   Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
