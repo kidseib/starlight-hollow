@@ -51,6 +51,7 @@ func _scenario() -> void:
 	ex._back_to_state()
 	await _frames(4)
 	print("HOLD_GRIP worst_overall=%.3f m limit=%.2f" % [worst, LIMIT])
+	_complete()
 
 
 func _hand_point(ex) -> Vector3:

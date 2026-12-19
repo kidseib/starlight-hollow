@@ -140,6 +140,15 @@ var muzzle: Node3D
 var muzzle_glow: MeshInstance3D
 var blaster_home := Vector3(0.42, -0.36, -0.92)
 var blaster_rest_yaw := -0.279
+## 435: the Leafwhisk view model's rest place, plus the smoothed first-person
+## answer to a jump, a fall and the sail, so both tools move with the move.
+var whisk_home := Vector3(0.52, -0.41, -0.79)
+var whisk_rest_yaw := 0.48
+var view_lag := 0.0
+var view_sail := 0.0
+## 435: the seat of each held prop in hand.R bone space, kept so the prop can be
+## written back with the body's crouch/land squash removed.
+var held_seat := {}
 var look_sway := Vector2.ZERO
 var fov_kick := 0.0
 var fun_kick := 0.0
@@ -233,6 +242,9 @@ const CROUCH_BLEND_TIME := 0.12
 const CROUCH_SCALE_Y := 0.62
 const CROUCH_SCALE_WIDE := 1.10
 const CROUCH_EYE_DROP := 0.45
+## 435: the grab clip is 0.267 s; the hang lasts it whole so the pull-up never
+## blends in from a half-raised arm.
+const GRAB_MIN_HANG := 0.28
 const GROUND_ACCEL := 58.0
 const AIR_ACCEL := 34.0
 const GROUND_FRICTION := 62.0
@@ -294,8 +306,10 @@ func _ready() -> void:
 	touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 	whisk = load("res://assets/models/leafwhisk.glb").instantiate()
 	camera.add_child(whisk)
-	whisk.position = Vector3(0.52, -0.41, -0.79)
-	whisk.rotation.y = 0.48
+	whisk_home = Vector3(0.52, -0.41, -0.79)
+	whisk_rest_yaw = 0.48
+	whisk.position = whisk_home
+	whisk.rotation.y = whisk_rest_yaw
 	whisk.hide()
 	fan = whisk.find_child("IntakeFan", true, false)
 	whisk_particles = CPUParticles3D.new()
@@ -410,8 +424,10 @@ func _set_glide_look(delta: float) -> void:
 		else:
 			glide_ended.emit()
 	if is_instance_valid(sail):
-		sail.visible = on
-		if on and sail_hand >= 0 and body_skeleton != null:
+		# 435: the sail is the third-person prop in her visible left hand; in
+		# first person the body is hidden, so the sail must not float alone.
+		sail.visible = on and third_person
+		if sail.visible and sail_hand >= 0 and body_skeleton != null:
 			# Seated at the hand, held upright: a mast that lay along the swinging
 			# arm would read as a wing, not a sail.
 			sail.global_position = body_skeleton.global_transform * body_skeleton.get_bone_global_pose(sail_hand).origin
@@ -473,7 +489,33 @@ func _seat_one(prop: Node3D, tool: String) -> void:
 	var basis := Basis(Quaternion(axis.normalized(), Vector3.UP))
 	if not is_zero_approx(roll):
 		basis = Basis(Vector3.UP, roll) * basis
-	prop.transform = Transform3D(basis * keep, Vector3(0.0, HAND_GRIP_DEPTH, 0.0) - basis * (grip * keep))
+	var seat := Transform3D(basis * keep, Vector3(0.0, HAND_GRIP_DEPTH, 0.0) - basis * (grip * keep))
+	prop.transform = seat
+	held_seat[tool] = seat
+
+
+## 435: the body squashes for a crouch and a landing. A prop parented under a
+## body with a non-uniform scale inherits that squash (the Starbolt read 0.68 x
+## 0.49 x 0.61 m in a full crouch), so the tool flattens with the child. Rewrite
+## each held prop from the hand bone with the body scale removed: the tool keeps
+## its own rigid size and still rides the animated hand.
+func _keep_tools_rigid() -> void:
+	if body_skeleton == null or held_seat.is_empty():
+		return
+	var hand_bone := body_skeleton.find_bone("hand.R")
+	if hand_bone < 0:
+		return
+	var socket: Transform3D = body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand_bone)
+	var rigid := socket.basis.orthonormalized()
+	var origin := socket.origin
+	for tool in ["blaster", "whisk"]:
+		if not held_seat.has(tool):
+			continue
+		var prop: Node3D = held_whisk if tool == "whisk" else held_blaster
+		if not is_instance_valid(prop):
+			continue
+		var seat: Transform3D = held_seat[tool]
+		prop.global_transform = Transform3D(rigid * seat.basis, origin + rigid * seat.origin)
 
 
 func set_active(value: bool) -> void:
@@ -638,7 +680,7 @@ func _grab(delta: float) -> void:
 		var span := grab_rise if grab_rise > 0.0 else 0.10
 		var catch := clampf(grab_t / span, 0.0, 1.0)
 		global_position = grab_from.lerp(hang, catch * catch * (3.0 - 2.0 * catch))
-		if catch >= 1.0 and grab_t >= span + 0.08:
+		if catch >= 1.0 and grab_t >= maxf(span + 0.08, GRAB_MIN_HANG):
 			grab_state = 2
 			grab_t = 0.0
 			grab_from = global_position
@@ -806,6 +848,10 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		pad_peak_y = maxf(pad_peak_y, global_position.y)
 	was_grounded = is_on_floor()
+	# 435: a glide reaches the floor at 1.35 m/s, under the 2.0 m/s a hard landing
+	# needs, so a held sail used to touch down with no land clip, dip, squash, dust
+	# or sound. A touchdown from the glide is a real landing and gets the soft set.
+	var glide_touchdown := gliding and was_grounded and not was_floor
 	# Any landing furles the sail. A glide reaches the floor at 1.35 m/s, which is
 	# under the 2.0 m/s the landing block below treats as a land, so a soft glide
 	# used to leave the sail open and the 1.12x glide speed on while she walked.
@@ -814,7 +860,7 @@ func _physics_process(delta: float) -> void:
 		gliding = false
 		glide_time = 0.0
 		puff_air_used = false
-	if was_grounded and not was_floor and fall_speed < -2.0:
+	if was_grounded and not was_floor and (fall_speed < -2.0 or glide_touchdown):
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
 		landed.emit()
 		last_bounce_height = pad_peak_y - pad_launch_y
@@ -911,8 +957,20 @@ func _physics_process(delta: float) -> void:
 	var stride := clampf(velocity.length() / WALK_SPEED, 0.0, 1.0)
 	var breathe := 0.0 if reduced_motion else sin(Time.get_ticks_msec() * 0.0016) * 0.0022
 	var step_bob := 0.0 if reduced_motion else sin(head_bob) * 0.006 * stride
-	blaster.position = blaster_home + Vector3(-look_sway.x * 0.09, -look_sway.y * 0.07 + breathe + step_bob, recoil * (0.0 if reduced_motion else 0.13))
-	blaster.rotation = Vector3(-look_sway.y * 0.26, blaster_rest_yaw + look_sway.x * 0.34, look_sway.x * 0.46)
+	# 435: the view models answer the move the body makes: a short eased dip on
+	# the rise, a lift on the fall, and a small rise and tilt under the sail. The
+	# Leafwhisk gets the same sway, breath, step bob and move answer as the
+	# Starbolt, so neither tool sits frozen on the camera.
+	view_lag = lerpf(view_lag, clampf(-velocity.y, -7.4, 7.4) * 0.011, 1.0 - exp(-delta * 9.0))
+	view_sail = lerpf(view_sail, 1.0 if gliding else 0.0, 1.0 - exp(-delta * 10.0))
+	var tool_lift := view_lag + view_sail * 0.020
+	var tool_tilt := clampf(view_lag * 1.8, -0.14, 0.14) - view_sail * 0.08
+	blaster.position = blaster_home + Vector3(-look_sway.x * 0.09, -look_sway.y * 0.07 + breathe + step_bob + tool_lift, recoil * (0.0 if reduced_motion else 0.13))
+	blaster.rotation = Vector3(-look_sway.y * 0.26 + tool_tilt, blaster_rest_yaw + look_sway.x * 0.34, look_sway.x * 0.46 + view_sail * 0.07)
+	if is_instance_valid(whisk):
+		whisk.position = whisk_home + Vector3(-look_sway.x * 0.07, -look_sway.y * 0.055 + breathe + step_bob * 0.8 + tool_lift * 0.9, 0.0)
+		whisk.rotation.x = -look_sway.y * 0.20 + tool_tilt * 0.8
+		whisk.rotation.y = whisk_rest_yaw + look_sway.x * 0.28
 	# The vista lens is driven here, not by a tween: this loop writes camera.fov
 	# every frame, so anything else animating it would be overwritten.
 	if vista_target != 0.0 or vista_kick != 0.0:
@@ -1465,6 +1523,7 @@ func _drive_body(delta: float) -> void:
 		body_player.speed_scale = clampf(velocity.length() / WALK_SPEED, 0.55, 1.3)
 	else:
 		body_player.speed_scale = 1.0
+	_keep_tools_rigid()
 
 
 ## QA only: freeze the body on one clip at a given phase so a probe can measure
@@ -1496,11 +1555,12 @@ func _back_to_state() -> void:
 ## the right arm takes the hold twin of the same clip; the swap happens in the
 ## same frame the view model changes, and the left arm and legs are identical.
 func _clip_for_body(clip: String) -> String:
-	if not third_person:
-		return clip
-	var base := "jump" if clip == "jump_up" else clip
-	var hold := base + "_hold"
-	return hold if body_player.has_animation(hold) else clip
+	# 435: every clip carries the right arm through the move, and the tool is
+	# seated in hand.R (0.04 m from the bone, 0 deg off the forearm), so it stays
+	# in the palm while the arm runs, jumps and spreads. The frozen `*_hold`
+	# twins stay in the glb but are no longer played: a dead-still right arm read
+	# as a broken run, jump and glide in the tool hand.
+	return clip
 
 
 ## The use press is the game's only interact verb; the reach answers it when the
@@ -1510,10 +1570,17 @@ func play_interact() -> void:
 
 
 func _muzzle_point() -> Vector3:
-	if third_person and body_skeleton != null:
-		var hand := body_skeleton.find_bone("hand.R")
-		if hand >= 0:
-			return body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand).origin
+	# 435: the bolt leaves the tool the child holds, not the wrist. The old hand
+	# bone origin sat 0.49 m (Starbolt) and 0.31 m (Leafwhisk) behind the muzzle.
+	if third_person:
+		if using_whisk and is_instance_valid(held_whisk):
+			return held_whisk.global_transform * Vector3(0.0, 0.0, -0.55)
+		if not using_whisk and is_instance_valid(held_blaster):
+			return held_blaster.global_transform * Vector3(0.0, 0.005, -0.71)
+		if body_skeleton != null:
+			var hand := body_skeleton.find_bone("hand.R")
+			if hand >= 0:
+				return body_skeleton.global_transform * body_skeleton.get_bone_global_pose(hand).origin
 	return muzzle.global_position
 
 

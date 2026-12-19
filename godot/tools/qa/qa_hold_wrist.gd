@@ -60,9 +60,13 @@ func _scenario() -> void:
 	var live: float = await _swing_live(ex)
 	Input.action_release("forward")
 	print("HOLD_WRIST live_run swing=%.1f deg with clip=%s playing=%s" % [live, ex.current_clip, ex.current_playing])
-	_check(live <= LIMIT, "the wrist holds still in a real run (%.1f deg, limit %.0f)" % [live, LIMIT])
+	# 435: the held-tool arm is no longer frozen. The tool is seated in the hand
+	# bone, so the wrist now runs with the run clip as the standing rule asks and
+	# the tool stays in the palm (qa_hold_grip, qa_435_animations).
+	_check(live >= LIMIT, "the wrist runs with the arm in a real run (%.1f deg, minimum %.0f)" % [live, LIMIT])
 	ex._back_to_state()
 	await _frames(10)
+	_complete()
 
 
 ## How far the hand's own axes turn, measured as the plain angle between the

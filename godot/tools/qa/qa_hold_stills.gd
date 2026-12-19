@@ -35,7 +35,7 @@ func _scenario() -> void:
 	# Run.
 	Input.action_press("forward")
 	await _frames(26)
-	_check(ex.current_clip == "run" and ex.current_playing == "run_hold", "the run hold clip plays (%s)" % ex.current_playing)
+	_check(ex.current_clip == "run" and ex.current_playing == "run", "the run clip plays in third person (%s)" % ex.current_playing)
 	_camera_off(side, ex)
 	await _capture("run-behind")
 	_side_on(side, ex)
@@ -51,7 +51,7 @@ func _scenario() -> void:
 		if ex.current_clip == "jump_up":
 			break
 		await _frames(1)
-	_check(ex.current_playing == "jump_hold", "the jump hold clip plays (%s)" % ex.current_playing)
+	_check(ex.current_playing == "jump_up", "the jump clip plays in third person (%s)" % ex.current_playing)
 	_camera_off(side, ex)
 	await _capture("jump-behind")
 	_side_on(side, ex)
@@ -63,7 +63,7 @@ func _scenario() -> void:
 		if ex.gliding:
 			break
 		await _frames(1)
-	_check(ex.current_playing == "glide_hold", "the glide hold clip plays (%s)" % ex.current_playing)
+	_check(ex.current_playing == "glide", "the glide clip plays in third person (%s)" % ex.current_playing)
 	_camera_off(side, ex)
 	await _capture("glide-behind")
 	_side_on(side, ex)

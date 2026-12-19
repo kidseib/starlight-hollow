@@ -10,6 +10,9 @@ extends "res://tools/qa/qa_base.gd"
 ## is the touch button's own state, then with the jump action a pad's A sets.
 
 
+var wind_heard := false
+
+
 func _scenario() -> void:
 	if not await _go("falls", true):
 		_check(false, "the probe reaches the Falls")
@@ -37,7 +40,11 @@ func _scenario() -> void:
 	var sound: Node = game.sound
 	var climb := await _ride(column, "third", false)
 	_check(sound.clips.has("wind"), "the wind has its own sound")
-	_check(sound.effects.stream == sound.clips["wind"], "the wind sound played when the column caught the glide")
+	# 435: this used to read `effects.stream == clips["wind"]` right after the
+	# ride, which only held while a glide touchdown on the perch played no sound.
+	# A glide landing now plays the land sound after the wind, so the wind is
+	# read at the catch itself (in `_ride`).
+	_check(wind_heard, "the wind sound played when the column caught the glide")
 	_check(climb >= 1.0 and climb <= 2.2, "a glide in the column climbs at 1.0-2.2 m/s (%.2f m/s)" % climb)
 	# Touch path: the same hold the touch jump button sets, in first person.
 	game.explorer.third_person = false
@@ -73,6 +80,8 @@ func _ride(column: Node3D, view: String, touch_hold: bool) -> float:
 			entered = true
 			break
 	_check(entered, "%s: the glide is caught by the column" % view)
+	if entered and game.sound.last_effect == "wind":
+		wind_heard = true
 	if not entered:
 		Input.action_release("jump")
 		ex.jump_hold = false
