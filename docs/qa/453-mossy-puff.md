@@ -266,3 +266,20 @@ studio stills there); confirm the plan's 42,232-triangle figure for the old
 file, which the on-disk file does not support (32,872 measured); decide
 whether the +0.35 % third-person primitive count at the fixed stand needs a
 look (draw calls are below the old model).
+
+## 11. 455 audit corrections (19 December 2026)
+
+1. §§2-3, 8-9: the old `mossy_alpha10.glb` at `e28a3e8` has **42,232
+triangles and 23,245 vertices in 8 meshes** (`Body` 32,872 / 17,873; `Belly`
+1,520 / 859; `ArmL`, `ArmR`, `FootL`, `FootR`, `Tail` 960 / 559 each; `Tuft`
+3,040 / 1,718). The 32,872 tris / 17,873 verts in the §2 table and the
+note at lines 78-80 are the `Body` mesh only (the probe reads `Body`). The
+plan's 42,232 figure is correct; `docs/plans/451-zone-friends-plan.md` needs
+no change.
+2. §6 line 184: Run 1 `pass-lines` is **3,865**, not 3,965;
+`godot/build/qa/453-work/suite-summary-run1-dirty.txt` records
+`pass-lines=3865`.
+3. §5 lines 166-168: the ±3 repeated-run draw-call variation has no archived
+log; only one before/after `views.log` pair exists. The logged fixed-stand
+values and deltas are reproducible; the ±3 spread should be treated as
+unrecorded.
