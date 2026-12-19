@@ -583,7 +583,6 @@
 .godot/imported/peaks-puzzles.glb-f07742245d67ce9dba3a2f80322fa99d.scn
 .godot/imported/peaks-spire.glb-b3af3da163e8c7472b81ca1ef0bdead2.scn
 .godot/imported/peaks-star-crystal.glb-29ae937413fd8dcf6bcf73f125655c0f.scn
-.godot/imported/peaks-summit-crown.glb-cf9c07476149f02a30ff31b85f60a9af.scn
 .godot/imported/peaks.glb-b822858067e429432b27ab1ef283c920.scn
 .godot/imported/phoneme-0c731a5f.ogg-1683288599b18046efd295bbc44257cd.oggvorbisstr
 .godot/imported/phoneme-10133f79.ogg-eaa8de2e2a4b21a39952940b39640b0d.oggvorbisstr
@@ -635,7 +634,7 @@
 .godot/imported/pip-hello.ogg-9ecca87d2e7925083ce4116f42529b1a.oggvorbisstr
 .godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
 .godot/imported/player.glb-ae1edf01baaba8d1685741a4f60c906f.scn
-.godot/imported/player_Explorer palette.png-5d65b928bcd82474bfc94ded3061edc0.ctex
+.godot/imported/player_player448_atlas.png-e842e4f3c7979272ab399ffc6c0c2c0b.ctex
 .godot/imported/pond-moon-lily.glb-89cbb1809a39d9f65714d96206917c48.scn
 .godot/imported/praise-47aa2927.ogg-5502d63acb547524efa38d7f8693c3d4.oggvorbisstr
 .godot/imported/praise-starberry.ogg-5ce6a59a28f873e5aaedbb2f96716c97.oggvorbisstr
@@ -1934,11 +1933,10 @@ assets/models/peaks-friends.glb.import
 assets/models/peaks-puzzles.glb.import
 assets/models/peaks-spire.glb.import
 assets/models/peaks-star-crystal.glb.import
-assets/models/peaks-summit-crown.glb.import
 assets/models/peaks.glb.import
 assets/models/pip.glb.import
 assets/models/player.glb.import
-assets/models/player_Explorer palette.png.import
+assets/models/player_player448_atlas.png.import
 assets/models/pond-moon-lily.glb.import
 assets/models/quest/cove_shell.glb.import
 assets/models/quest/letterling.glb.import
