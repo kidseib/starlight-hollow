@@ -115,3 +115,10 @@ New step results (log section lines 14681–15059):
 1. Prepare `godot/releases/godot-alpha.11.74.md` before January: the workflow's release step requires `godot/releases/${RELEASE_TAG}.md`, and the last release note in `godot/releases/` is older than `godot-alpha.11.74` (as recorded in 426). Do not publish or dispatch the release now.
 2. If wanted before January, download and boot-check artifact `17278843210` from this green run; release publish and the `adventure-alpha-release` path still wait until January.
 3. Human/child playtest of the sealed 11.74 build remains open.
+
+## 7. 428 audit note (19 December 2026)
+
+Independent audit `docs/qa/428-audit.md` re-read the workflow, the GitHub run `50413842174` log and API data, and reran the step script locally with a fake engine and a missing probe script; the verdict is PASS WITH CORRECTIONS (docs-only wording, no code or workflow change). Two wording errors in this record are corrected here:
+
+1. **§2, log lines of a failed check:** pass lines are `PASS: <text>`; a failed check prints `ERROR: FAIL: <text>` (qa_base.gd `_check` line 552, `push_error`), and the `QA qa_<probe>: N check(s), M failure(s), T s` summary reports the failures. There is no plain `FAIL:` line. The green run has none of these, so its log is unchanged.
+2. **§4, log line range:** the `Speech-guard probes` step's log lines are 14681–15018 (338 lines). Lines 15019–15060 belong to the upload step; line 15059 is the artifact's `has been successfully uploaded!` line, as the table in §4 already says. All other line references in §4 (11294, 14517, 14678, 14807, 14810, 14896, 14899, 15014, 15017) match the log.
