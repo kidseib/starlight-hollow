@@ -529,7 +529,7 @@
 .godot/imported/moss-light-meadow.ogg-c8282ec4b57e87b0ba5efb9eaeb05f4a.oggvorbisstr
 .godot/imported/mossy.glb-a67e133da5d4476c960b8991c2639a85.scn
 .godot/imported/mossy_alpha10.glb-563ddafe621c65393d4d82b2a4dd73db.scn
-.godot/imported/mossy_alpha8.glb-f7b98610f1bf843c3d275b097aa736c9.scn
+.godot/imported/mossy_alpha10_atlas.png-ee8c04c61c335accebe239b75060ee32.ctex
 .godot/imported/number-word-4db2c1df.ogg-9d7a950f9f820cb32bf4151f12050be4.oggvorbisstr
 .godot/imported/number-word-5cf896e6.ogg-cfb273cb76164e93d6941c277f57219c.oggvorbisstr
 .godot/imported/number-word-885c39ac.ogg-e287d98a2dc14e953aa3a900530202fb.oggvorbisstr
@@ -1930,7 +1930,7 @@ assets/models/meadow.glb.import
 assets/models/meadow_welcome_arch.glb.import
 assets/models/mossy.glb.import
 assets/models/mossy_alpha10.glb.import
-assets/models/mossy_alpha8.glb.import
+assets/models/mossy_alpha10_atlas.png.import
 assets/models/ornaments.glb.import
 assets/models/peaks-curios.glb.import
 assets/models/peaks-friends.glb.import

@@ -202,3 +202,13 @@ extracted from the GLBs. Same pass removed the deleted
 lines and its credit bullet, retired `godot/tools/build_grove_storybook.py`,
 and removed the stale `qa_player_body_still.gd` probe (replaced by
 `qa_448_child_model` / `qa_448_views`); no third-party reference image is used.
+
+Updated 19 December 2026 (piece 453): the Mossy Puff friend
+`godot/assets/models/mossy_alpha10.glb` is rebuilt from Quaternius Stylized
+Nature MegaKit pieces (`Mushroom_Common`, `Plant_7`, `Bush_Common_Flowers`;
+Quaternius, CC0 1.0 Universal) by `godot/tools/build_mossy_453.py` into one
+painted-atlas mesh; the output stays project-owned (MIT), the pack files are
+not committed, and the new 256x256 `mossy_alpha10_atlas.png` is project-painted
+and extracted from the GLB. The old hidden `mossy_alpha8.glb` and
+`tools/build_mossy.py` are removed with their allowlist and credit lines. Base,
+author, licence link and every edit are logged in `godot/ASSET_CREDITS.md`.

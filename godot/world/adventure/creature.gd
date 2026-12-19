@@ -30,6 +30,7 @@ const KINDS := {
 		"tuft": true,
 		"wings": false,
 		"eyes": 0.135,
+		"iris": "#5fd6c6",
 		"staff": false,
 		"brow": Vector2(0.185, 0.190),
 	},
@@ -139,6 +140,12 @@ func setup(kind_name: String, tint := Color.TRANSPARENT) -> void:
 		face.add_child(holder)
 		var sclera := Scenery.orb(holder, eye_size, Vector3.ZERO, white)
 		sclera.scale = Vector3(0.94, 1.12, 0.55)
+		if spec.has("iris"):
+			# 453: the painted Mossy Puff eyes show an aqua iris ring around the
+			# dark pupil; the guardian and fliers keep the plain two-tone eye.
+			var iris := Scenery.orb(holder, eye_size * 0.68, Vector3(0, 0, eye_size * 0.32), Scenery.material(Color(spec.iris), 0.0))
+			iris.scale = Vector3(0.96, 1.06, 0.5)
+			iris.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var pupil := Scenery.orb(holder, eye_size * 0.52, Vector3(0, 0, eye_size * 0.42), dark)
 		pupil.scale = Vector3(0.9, 1.0, 0.5)
 		var shine := Scenery.orb(holder, eye_size * 0.17, Vector3(eye_size * 0.22, eye_size * 0.32, eye_size * 0.72), white)
@@ -221,32 +228,49 @@ func _build_sculpt(kind_name: String, skin: Material, belly: Material, accent: M
 		_build_primitive_head(skin)
 		return
 	sculpted = true
+	# A sculpt that carries its own painted atlas keeps that texture on the
+	# body; the flat palette override is only for bare clay sculpts (guardian).
+	var baked := _body_has_atlas(body)
 	# A sculpt unions its head into the body, so there is no head node to turn;
 	# _pose_face leans the whole body toward the look target instead.
-	if body:
+	if body and not baked:
 		# Without this the sculpt keeps its flat white authoring clay, which is
 		# why the first in-game shots had a white guardian with green feet.
 		body.material_override = skin
 	var belly_node := sculpt.find_child("Belly", true, false) as MeshInstance3D
-	if belly_node:
+	if belly_node and not baked:
 		belly_node.material_override = belly
 	for key in ["ArmL", "ArmR", "FootL", "FootR"]:
 		var part := sculpt.find_child(key, true, false) as MeshInstance3D
 		if part == null:
 			continue
-		part.material_override = skin if key.begins_with("Arm") else accent
+		if not baked:
+			part.material_override = skin if key.begins_with("Arm") else accent
 		if key.begins_with("Arm"):
 			arms.append(part)
 		else:
 			feet.append(part)
 	var tuft_node := sculpt.find_child("Tuft", true, false) as MeshInstance3D
 	if tuft_node:
-		tuft_node.material_override = accent
+		if not baked:
+			tuft_node.material_override = accent
 		tuft = tuft_node
 	for key in ["Bark", "Tail", "Staff"]:
 		var detail := sculpt.find_child(key, true, false) as MeshInstance3D
-		if detail:
+		if detail and not baked:
 			detail.material_override = accent
+
+
+## True when the sculpt's body mesh already carries an albedo atlas (453 Mossy
+## Puff and later painted sculpts); such a body must not be flat-tinted.
+func _body_has_atlas(mesh_node: MeshInstance3D) -> bool:
+	if mesh_node == null or mesh_node.mesh == null:
+		return false
+	for s in mesh_node.mesh.get_surface_count():
+		var material := mesh_node.mesh.surface_get_material(s)
+		if material is BaseMaterial3D and (material as BaseMaterial3D).albedo_texture != null:
+			return true
+	return false
 
 
 func _build_primitive_body(skin: Material, belly: Material, accent: Material) -> void:
@@ -425,7 +449,7 @@ func _pose_face(delta: float) -> void:
 		segment.scale = Vector3(1.0, mouth_open, 1.0)
 	for arm in arms:
 		arm.rotation.z = 0.42 * (1.0 if arm.position.x > 0.0 else -1.0) + sin(time * 2.2) * 0.06
-	if wave > 0.0:
+	if wave > 0.0 and arms.size() > 1:
 		arms[1].rotation.z = 0.42 + sin(time * 12.0) * 0.7
 	if tuft:
 		tuft.rotation.z = sin(time * 2.4) * 0.10

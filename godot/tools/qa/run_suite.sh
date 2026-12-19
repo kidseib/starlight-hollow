@@ -99,6 +99,7 @@ TESTS=(
   "look_cuts_3||tools/qa/qa_445_look_cuts_3.gd"
   "child_model||tools/qa/qa_448_child_model.gd"
   "hero_tools||tools/qa/qa_450_hero_tools.gd"
+  "mossy_puff||tools/qa/qa_453_mossy_puff.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
 )
 if [ "$FAST" -eq 0 ]; then

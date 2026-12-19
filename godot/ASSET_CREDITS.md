@@ -191,6 +191,38 @@ Neither ships as it comes; only the edited, reshaped result is in the tree.
 - `assets/models/leafwhisk_450_atlas.png` — the 512x512 atlas Godot extracts
   from the GLB on import (`450_atlas`); 8,430 bytes, SHA-256 `ac5f52f4...`.
 
+## Hero friend (piece 453) — Mossy Puff
+
+- `assets/models/mossy_alpha10.glb` (Mossy Puff, the Meadow's first friend and
+  the visible body shared by the FunPass BonkBuddy). Base geometry: Quaternius
+  Stylized Nature MegaKit (Standard FREE tier) `Mushroom_Common.gltf` (one cap
+  reshaped into the leaf hat), `Plant_7.gltf` (two leaf blades reshaped into
+  the unequal two-leaf sprout) and `Bush_Common_Flowers.gltf` (the bush's leaf
+  cards reshaped into overlapping moss scales on the back). Author: Quaternius
+  (@Quaternius, <https://quaternius.com/>),
+  <https://quaternius.itch.io/stylized-nature-megakit>. Licence: CC0 1.0
+  Universal. Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\quaternius-stylized-nature-megakit\glTF\`.
+  Edits: pack pieces triangulated, UVs remapped into one new 256x256 atlas and
+  repainted in the Leafwhisk/child palette (teal-green moss, cream, leaf green,
+  gold trim, aqua starlight); cap scaled, tilted and cut into the hat; leaves
+  flattened and placed as the two-leaf sprout; bush cards laid as moss scales.
+  Modelled from scratch with Blender 4.5.3 (`tools/build_mossy_453.py`): round
+  pear body, cream belly panel with the gold sun-seed star and rays, cream face
+  mask, rose cheek pads, fur ruff, tiny rounded arms, stubby feet with gold
+  toes, gold hat rim and inner band, gold hat star, cap spots and a small
+  aqua starlight bead on the ruff. One mesh (`Body`), one surface, one material
+  (`MossyPuff atlas`), one atlas, 4,906 triangles, 119,180 bytes, SHA-256
+  `213db3af37ac626400de5ac711b5d2c1c645350cf3cabde14b89741c784014e9`.
+  The runtime face rig (`world/adventure/creature.gd`: eyes, aqua iris ring,
+  pupils, glints, brows, cheeks and five-segment mouth) is project code and is
+  not baked into the atlas. This replaces the 42,232-triangle, 8-mesh,
+  untextured `mossy_alpha10.glb` sculpt; the hidden `mossy_alpha8.glb` and
+  `tools/build_mossy.py` are retired.
+- `assets/models/mossy_alpha10_atlas.png` — the 256x256 atlas Godot extracts
+  from the GLB on import (`atlas`); 2,858 bytes, SHA-256
+  `d25748291101e155634cd835b2556915ebfdf5e20f69838c505ed18701e60b8a`.
+
 ## Project-generated work
 
 - `assets/models/player.glb` (the third-person hero child body, its 18 clips —
@@ -265,9 +297,10 @@ Neither ships as it comes; only the edited, reshaped result is in the tree.
   and may be redistributed with the release.
 - Alpha 7 adds composed per-island themes generated in `adventure_sound.gd` from
   project-authored note data. No third-party music recording is shipped.
-- Alpha 8 adds `mossy_alpha8.glb` and `star_tree_alpha8.glb`, project-authored
-  models for the Mossy Puff character and the Star Tree landmark. Their
-  reproducible Blender source scripts are in `godot/tools/`.
+- Alpha 8 adds `star_tree_alpha8.glb`, a project-authored model for the Star
+  Tree landmark. Its reproducible Blender source script is in `godot/tools/`.
+  (The Alpha 8 `mossy_alpha8.glb` sculpt and `tools/build_mossy.py` were
+  retired in piece 453; see the Mossy Puff entry below.)
 - Alpha 11.3's second slice adds `assets/models/falls-wheel.glb`, the authored
   mill wheel for Tallybrook Falls, built with Blender 4.5.3 from
   `tools/build_falls_wheel.py`. It merges to 11 meshes (28,168 triangles /

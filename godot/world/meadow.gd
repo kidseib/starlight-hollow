@@ -21,7 +21,7 @@ const HONEY_NEST_LINE := ["story-honey-nest", "That's my nest. I built it out of
 @onready var pip: Node3D = $Pip
 @onready var left_wing: Node3D = $Pip/Pip/LeftWing
 @onready var right_wing: Node3D = $Pip/Pip/RightWing
-@onready var mossy: Node3D = $Mossy
+var mossy: Node3D
 @onready var spawn: Transform3D = explorer.global_transform
 
 var save_base := ""
@@ -160,6 +160,13 @@ var star_flying := false
 
 
 func _ready() -> void:
+	# 453: the old hidden mossy_alpha8.glb scene node is retired; a tiny marker
+	# keeps the authoring spot and the hidden blob-shadow carrier the creature
+	# used to hook to, while StorybookCreature draws the visible Mossy Puff.
+	mossy = Node3D.new()
+	mossy.name = "MossySpot"
+	mossy.position = Vector3(-22, -0.79, 8)
+	add_child(mossy)
 	catalog = AdventureContent.new()
 	# A QA run can point the game at a throwaway data folder so a packaged build
 	# is exercised without ever touching a player's real saves.
