@@ -58,7 +58,8 @@ func _scenario() -> void:
 	_check_triangles()
 	_check_bones()
 	_check_clips()
-	_check_tools_attached()
+	await _check_tools_attached()
+	await _check_skin_and_views()
 	_complete()
 
 
@@ -136,6 +137,11 @@ func _check_clips() -> void:
 			missing.append(clip_name)
 	print("QA448 clips=%d missing=%s" % [listed.size(), str(missing)])
 	_check(missing.is_empty(), "every exact clip name is present (missing %s)" % str(missing))
+	var extra: Array = []
+	for clip_name in listed:
+		if not CLIPS.has(clip_name):
+			extra.append(clip_name)
+	_check(listed.size() == CLIPS.size() and extra.is_empty(), "the rig has exactly %d clips and no others (found %d, extra %s)" % [CLIPS.size(), listed.size(), str(extra)])
 	for clip_name in ["idle", "run", "fall", "glide"]:
 		var anim := player.get_animation(clip_name)
 		_check(anim != null and anim.loop_mode == Animation.LOOP_LINEAR, "the %s loop is set to loop" % clip_name)
@@ -151,16 +157,44 @@ func _check_tools_attached() -> void:
 	_check(ex.held_blaster_bone != null and ex.held_blaster_bone.bone_name == "hand.R", "the held tool bone rides hand.R")
 	_check(ex.held_blaster != null and ex.held_whisk != null, "the Starbolt and Leafwhisk are attached to the hand")
 	_check(ex.sail != null and ex.sail_hand == hand_l, "the glide sail is bound to hand.L")
-	# The grip contract from 435 must still hold on the new mesh.
+	# The grip contract from 435 must still hold on the new mesh, for BOTH tools:
+	# each tool's own gap is checked and the worst of the two is reported.
 	await _frames(2)
-	var tool_gap := 9.0
+	var gaps := {}
 	for tool in ["blaster", "whisk"]:
 		var prop: Node3D = ex.held_whisk if tool == "whisk" else ex.held_blaster
 		if prop == null:
+			gaps[tool] = 9.0
 			continue
 		var bone: int = hand_r
 		var hand_at: Vector3 = skel.global_transform * skel.get_bone_global_pose(bone).origin
 		var grip: Vector3 = prop.global_transform * (Vector3(0.0, -0.17, 0.0) if tool == "blaster" else Vector3(0.0, -0.16, 0.0))
-		tool_gap = minf(tool_gap, grip.distance_to(hand_at))
-	print("QA448 tool_gap=%.4f" % tool_gap)
-	_check(tool_gap <= 0.08, "a held tool sits in the palm of hand.R (%.4f m, max 0.08)" % tool_gap)
+		gaps[tool] = grip.distance_to(hand_at)
+		_check(float(gaps[tool]) <= 0.08, "the held %s sits in the palm of hand.R (%.4f m, max 0.08)" % [tool, float(gaps[tool])])
+	var worst_gap: float = maxf(float(gaps.get("blaster", 9.0)), float(gaps.get("whisk", 9.0)))
+	print("QA448 tool_gap blaster=%.4f whisk=%.4f worst=%.4f" % [float(gaps.get("blaster", 9.0)), float(gaps.get("whisk", 9.0)), worst_gap])
+	_check(worst_gap <= 0.08, "the worst grip gap over both tools is in the palm of hand.R (%.4f m, max 0.08)" % worst_gap)
+
+
+func _check_skin_and_views() -> void:
+	# The child is one skinned mesh, visible in third person; in first person
+	# the explorer stays active, the body hides and the first-person tool shows.
+	if mesh_node == null:
+		return
+	_check(mesh_node.skin != null, "the child body carries a Skin")
+	_check(mesh_node.is_visible_in_tree(), "the child body is visible in third person")
+	ex.third_person = false
+	ex._apply_view()
+	await _frames(3)
+	var fp_meshes := 0
+	if ex.blaster != null:
+		for node in ex.blaster.find_children("*", "MeshInstance3D", true, false):
+			if (node as MeshInstance3D).is_visible_in_tree():
+				fp_meshes += 1
+	print("QA448 views fp_body_visible=%s fp_active=%s fp_view_model_meshes=%d" % [str(ex.body.is_visible_in_tree()), str(ex.active), fp_meshes])
+	_check(ex.active and not ex.body.is_visible_in_tree(), "in first person the child stays active and the skinned body hides")
+	_check(ex.blaster != null and ex.blaster.is_visible_in_tree() and fp_meshes >= 1, "in first person the first-person view model is visible (%d meshes)" % fp_meshes)
+	ex.third_person = true
+	ex._apply_view()
+	await _frames(3)
+	_check(ex.active and ex.body.is_visible_in_tree() and mesh_node.is_visible_in_tree(), "back in third person the skinned child body is visible again")

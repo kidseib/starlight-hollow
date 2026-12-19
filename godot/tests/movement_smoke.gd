@@ -32,7 +32,7 @@ func _run() -> void:
         _check(explorer.blaster.visible and explorer.blaster.is_visible_in_tree(), "The Starbolt model is visible on boot")
         # 450: the rebuilt Starbolt is one named mesh with one atlas; keep the
         # full-model guard by checking that mesh and its triangle budget
-        # (glTF 3,442; the engine splits flat-shaded corners to ~4,114).
+        # (3,442 triangles; printed by qa_450_hero_tools.gd).
         var star_model := explorer.blaster.find_child("StarBlaster", true, false) as MeshInstance3D
         var blaster_tris := 0
         if star_model != null and star_model.mesh != null:
