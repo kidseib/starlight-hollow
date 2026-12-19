@@ -95,6 +95,7 @@ func _scenario() -> void:
 	ex.camera.current = true
 	await _frames(4)
 	_check(true, "stills captured")
+	_complete()
 
 
 func _side_on(side: Camera3D, _ex) -> void:
