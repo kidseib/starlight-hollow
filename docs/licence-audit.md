@@ -228,3 +228,18 @@ The outputs stay project-owned (MIT), the pack files are not committed and no
 pack mesh ships as it comes. The eight extracted 128x128 atlases
 (`*-friends_<Name>.png`) are project-painted. Base, author, licence links,
 source paths and every edit are logged in `godot/ASSET_CREDITS.md`.
+
+Updated 19 December 2026 (piece 456): the six Tallybrook Falls and Pattern
+Peaks zone Puffs (`godot/assets/models/falls-friends.glb` and
+`godot/assets/models/peaks-friends.glb`) are rebuilt as one-mesh,
+one-material, one-128x128-atlas models from Quaternius Stylized Nature MegaKit
+(`Plant_1`, `Pebble_Round_1`, `Pebble_Round_4`, `Pebble_Square_2`, `Clover_1`,
+`Pine_1`, `Petal_5`, `Flower_3_Single`; Quaternius, CC0 1.0 Universal) by
+`godot/tools/build_falls_puffs_456.py` and
+`godot/tools/build_peaks_puffs_456.py` on the shared
+`godot/tools/puffs_454_lib.py`. No KayKit pack piece is used in this build.
+The outputs stay project-owned (MIT), the pack files are not committed and no
+pack mesh ships as it comes. The six extracted 128x128 atlases
+(`falls-friends_<Name>.png`, `peaks-friends_<Name>.png`) are project-painted.
+Base, author, licence links, source paths and every edit are logged in
+`godot/ASSET_CREDITS.md`.

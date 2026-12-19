@@ -183,6 +183,9 @@
 .godot/imported/event-whisper-3.ogg-8c5b476aa9be3a856dfe4ca2daa5039a.oggvorbisstr
 .godot/imported/falls-curios.glb-6ff64859bcb578601be6e9b935a75afd.scn
 .godot/imported/falls-friends.glb-bf90dd9cf5ec65a43d630bd6e670c366.scn
+.godot/imported/falls-friends_MintPuff.png-bff64e8f3e126bc5214ec2fd80cb692a.ctex
+.godot/imported/falls-friends_PebblePuff.png-a1fefbdd35be8300a8164364f14c2a08.ctex
+.godot/imported/falls-friends_SplashPuff.png-884cbb4913126994f7a485471241c175.ctex
 .godot/imported/falls-puzzles.glb-bd902139c0d2fd7f8f8759f731edbff3.scn
 .godot/imported/falls-spray-plume.glb-337329c4d1837a47563b397c8e497e63.scn
 .godot/imported/falls-test-flight.glb-161563f577e1465e01c52445dc4787b9.scn
@@ -590,6 +593,9 @@
 .godot/imported/pattern-watch.ogg-44c6edad6dc7d6b5e14460e0e0720d8b.oggvorbisstr
 .godot/imported/peaks-curios.glb-063a499986ff180a1108020fd5ad4a12.scn
 .godot/imported/peaks-friends.glb-1bf31f8fbac75c177f156e44156c0780.scn
+.godot/imported/peaks-friends_DreamPuff.png-26f643959b18bedb86bb2b6c6e4cb60d.ctex
+.godot/imported/peaks-friends_SnowPuff.png-cf43aadcfca30a28ff45094a0345278d.ctex
+.godot/imported/peaks-friends_StarPuff.png-e33644495e0cfb93159412bffe15d5e8.ctex
 .godot/imported/peaks-puzzles.glb-f07742245d67ce9dba3a2f80322fa99d.scn
 .godot/imported/peaks-spire.glb-b3af3da163e8c7472b81ca1ef0bdead2.scn
 .godot/imported/peaks-star-crystal.glb-29ae937413fd8dcf6bcf73f125655c0f.scn
@@ -1898,6 +1904,9 @@ assets/models/cove-weed.glb.import
 assets/models/cove.glb.import
 assets/models/falls-curios.glb.import
 assets/models/falls-friends.glb.import
+assets/models/falls-friends_MintPuff.png.import
+assets/models/falls-friends_PebblePuff.png.import
+assets/models/falls-friends_SplashPuff.png.import
 assets/models/falls-puzzles.glb.import
 assets/models/falls-spray-plume.glb.import
 assets/models/falls-test-flight.glb.import
@@ -1950,6 +1959,9 @@ assets/models/mossy_alpha10_atlas.png.import
 assets/models/ornaments.glb.import
 assets/models/peaks-curios.glb.import
 assets/models/peaks-friends.glb.import
+assets/models/peaks-friends_DreamPuff.png.import
+assets/models/peaks-friends_SnowPuff.png.import
+assets/models/peaks-friends_StarPuff.png.import
 assets/models/peaks-puzzles.glb.import
 assets/models/peaks-spire.glb.import
 assets/models/peaks-star-crystal.glb.import

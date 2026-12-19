@@ -1,6 +1,7 @@
 extends "res://tools/qa/qa_base.gd"
 
-## Piece 454 scratch capture: before/after stills of the Grove and Cove Puffs
+## Piece 454 / 456 scratch capture: before/after stills of the Grove, Cove,
+## Falls and Peaks Puffs
 ## (third-person in-zone frame at a fixed stand in front of each Puff), the
 ## fixed-stand draw/primitives read per zone, and the live runtime model read
 ## (tris, surfaces, materials, textured surfaces) per Puff. Windowed D3D12
@@ -15,6 +16,8 @@ const STAND_DIST := 3.0
 const PUFFS := {
 	"grove": ["Friend0", "Friend1", "Friend2", "Friend3"],
 	"cove": ["Friend0", "Friend1", "Friend2", "Friend3"],
+	"falls": ["Friend0", "Friend1", "Friend2"],
+	"peaks": ["Friend0", "Friend1", "Friend2"],
 }
 
 
@@ -33,7 +36,7 @@ func _scenario() -> void:
 		game.hud.visible = false
 	print("V454_ENV adapter=%s api=%s window=%s warm=12" % [
 		RenderingServer.get_video_adapter_name(), RenderingServer.get_video_adapter_api_version(), str(root.size)])
-	for zone in ["grove", "cove"]:
+	for zone in ["grove", "cove", "falls", "peaks"]:
 		if not await _go(zone):
 			print("V454_FAIL zone=%s" % zone)
 			continue

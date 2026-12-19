@@ -308,6 +308,71 @@ pack-based species feature.
   15-mesh, 15-material untextured Puffs in these two GLBs are retired; the other
   five zone friend GLBs are untouched.
 
+## Zone Puffs (piece 456) — Tallybrook Falls and Pattern Peaks
+
+The three Falls Puffs (`assets/models/falls-friends.glb`) and the three Peaks
+Puffs (`assets/models/peaks-friends.glb`) are rebuilt from Quaternius Stylized
+Nature MegaKit pieces and reshaped to the Starlight Hollow family style with
+Blender 4.5.3 (`tools/puffs_454_lib.py` plus `tools/build_falls_puffs_456.py`
+and `tools/build_peaks_puffs_456.py`). No pack piece ships as it comes; each
+pack mesh is triangulated, its UVs are remapped to one flat palette cell, and
+it is scaled, rotated and joined with modelled geometry (round body, cream
+belly, face, brows, cheeks, arms, shoes and trim) into one mesh. Each Puff
+keeps its species hue plus teal, cream and gold trim, and carries one
+pack-based species feature.
+
+- **Quaternius Stylized Nature MegaKit** (Standard FREE tier). Author:
+  Quaternius (@Quaternius, <https://quaternius.com/>),
+  <https://quaternius.itch.io/stylized-nature-megakit>. Licence: CC0 1.0
+  Universal. Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\quaternius-stylized-nature-megakit\glTF\`.
+  Pieces used: `Plant_1.gltf` (Splash Puff water-splash rosette crown),
+  `Pebble_Round_1.gltf`, `Pebble_Round_4.gltf` (twice) and
+  `Pebble_Square_2.gltf` (Falls Pebble Puff four-stone counting cairn hat),
+  `Clover_1.gltf` (Mint Puff mint sprigs, twice), `Pine_1.gltf` (Snow Puff
+  frosted pine; `Leaves_Pine` material only, trunk dropped), `Petal_5.gltf`
+  (Star Puff gold star-petal hood) and `Flower_3_Single.gltf` (Dream Puff
+  dream bell-flowers, twice). No KayKit pack piece is used in this build.
+- Puff list (each: one mesh `Body`, one surface, one material `<Name> atlas`,
+  one 128x128 atlas, no animations; 3,200-triangle ceiling, 1,800-triangle
+  floor):
+  - Falls `Friend0` Splash Puff — sky-blue, open eyes and mouth, `Plant_1`
+    splash crown with three flung water droplets, white foam collar ring, two
+    small sneeze bubbles by the mouth, gold chest star.
+  - Falls `Friend1` Pebble Puff — warm grey-beige, four-stone pebble cairn
+    (`Pebble_Round_1`, `Pebble_Round_4` twice, `Pebble_Square_2`), three teal
+    belly pebbles counting one, two, three, gold star.
+  - Falls `Friend2` Mint Puff — mint green, two `Clover_1` mint sprigs under a
+    gold band, white peppermint swirl on the belly, gold star.
+  - Peaks `Friend0` Snow Puff — ice-white, frosted `Pine_1` needles on a
+    modelled snow cap with scalloped blobs, three falling snow beads, teal
+    collar ring, gold chest star.
+  - Peaks `Friend1` Star Puff — gold, half-lidded eyes, big `Petal_5`
+    star-petal hood behind the head with a gold crown bead, three floating
+    gold stars, gold belly star, teal collar ring.
+  - Peaks `Friend2` Dream Puff — violet, closed eyes, two drooping
+    `Flower_3_Single` dream bell-flowers with gold base beads, three floating
+    dream bubbles, gold chest star, teal collar ring.
+- `assets/models/falls-friends.glb`: 3 meshes / 3 materials / 3 images / 0
+  animations; Splash Puff 2,578 tris, Pebble Puff 2,384 tris, Mint Puff 2,804
+  tris; 216,656 bytes, SHA-256
+  `08b884adc38c72e2844198af380c73e79605a204cf2b0e13ee2a9fa66eb85068`.
+- `assets/models/peaks-friends.glb`: 3 meshes / 3 materials / 3 images / 0
+  animations; Snow Puff 3,072 tris, Star Puff 2,209 tris, Dream Puff 2,660
+  tris; 221,180 bytes, SHA-256
+  `da44c46400b2b62e9b78870ecd47fcae221c0d67700c88dedc866d802ed8c55a`.
+- The six 128x128 atlases are project-painted in the shared palette and
+  extracted from the GLBs on import (one `<Name>` image per Puff, flat cell
+  colours for the pack pieces and modelled trim): `falls-friends_SplashPuff.png`
+  (1,378 B), `falls-friends_PebblePuff.png` (1,398 B),
+  `falls-friends_MintPuff.png` (1,409 B), `peaks-friends_SnowPuff.png`
+  (1,390 B), `peaks-friends_StarPuff.png` (1,360 B),
+  `peaks-friends_DreamPuff.png` (1,398 B).
+- Builders: `tools/build_falls_puffs_456.py` (6,122 B) and
+  `tools/build_peaks_puffs_456.py` (5,409 B), project-owned (MIT). The old
+  15-mesh, 15-material untextured Puffs in these two GLBs are retired; the
+  Meadow, Words and Hollow friend GLBs are untouched.
+
 ## Project-generated work
 
 - `assets/models/player.glb` (the third-person hero child body, its 18 clips —

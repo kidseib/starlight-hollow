@@ -1,7 +1,8 @@
 extends "res://tools/qa/qa_base.gd"
 
-## Piece 454: the rebuilt Letterleaf Grove and Pebblecount Cove Puffs.
-## Guards the contract of the eight one-mesh Puffs:
+## Piece 454 / 456: the rebuilt Letterleaf Grove, Pebblecount Cove, Tallybrook
+## Falls and Pattern Peaks Puffs. Guards the contract of the one-mesh Puffs
+## (four Grove, four Cove, three Falls, three Peaks):
 ##   - GLB: four FriendN roots (Friend0..3), each with one mesh node `Body`,
 ##     one surface, one material, one 128x128 atlas, 0 animations,
 ##     1,800-3,200 triangles, 0.9-1.3 m wide, 0.85-1.35 m tall, origin at feet.
@@ -36,6 +37,28 @@ const EXPECTED := {
 			["Friend3", "TidepoolPuff", 36.4, 1.3263, 6.4, "creature-intro-de96d91b"],
 		],
 	},
+	# Piece 456: the three Falls and three Peaks Puffs.
+	"falls": {
+		"file": "res://assets/models/falls-friends.glb",
+		"friends": [
+			["Friend0", "SplashPuff", -18.0, 0.6117, 30.0, "creature-intro-7b103cac"],
+			["Friend1", "PebblePuff", 24.0, 0.29592629042896645, 24.0, "creature-intro-42857801"],
+			["Friend2", "MintPuff", 0.0, 0.2825588711216813, -32.0, "creature-intro-468f7289"],
+		],
+	},
+	"peaks": {
+		"file": "res://assets/models/peaks-friends.glb",
+		"friends": [
+			["Friend0", "SnowPuff", -16.0, -0.5989, 29.5, "creature-intro-a214b56f"],
+			["Friend1", "StarPuff", 22.0, -0.6382722555850837, 30.0, "creature-intro-9afea539"],
+			["Friend2", "DreamPuff", 2.0, -0.8029113660731818, -32.0, "creature-intro-ce806536"],
+		],
+	},
+}
+# CharacterBeat ties that must stay unchanged: zone -> [friend, beat page id, story clip].
+const BEATS := {
+	"grove": ["Friend3", "grove-bramble-nap", "story-grove-bramble-nap"],
+	"peaks": ["Friend0", "peaks-warm-inside", "story-peaks-warm-inside"],
 }
 const TRIS_MIN := 1800
 const TRIS_MAX := 3200
@@ -54,7 +77,7 @@ func _scenario() -> void:
 		if game.hud.get_node_or_null("FirstViewWarmupVeil") == null:
 			break
 		await _frames(1)
-	for zone in ["grove", "cove"]:
+	for zone in ["grove", "cove", "falls", "peaks"]:
 		_check_zone_files(zone)
 		await _check_zone_runtime(zone)
 	_complete()
@@ -81,8 +104,9 @@ func _check_zone_files(zone: String) -> void:
 	var accessors: Array = glb.get("accessors", [])
 	print("QA454 %s glb nodes=%d meshes=%d materials=%d images=%d anims=%d" % [
 		zone, nodes.size(), meshes.size(), materials.size(), images.size(), (glb.get("animations", []) as Array).size()])
-	_check(nodes.size() == 8, "%s GLB has 8 nodes: four Friend roots and four Body meshes (%d)" % [zone, nodes.size()])
-	_check(meshes.size() == 4 and materials.size() == 4 and images.size() == 4, "%s GLB has 4 meshes, 4 materials and 4 atlases" % zone)
+	var count: int = (spec["friends"] as Array).size()
+	_check(nodes.size() == count * 2, "%s GLB has %d nodes: %d Friend roots and %d Body meshes (%d)" % [zone, count * 2, count, count, nodes.size()])
+	_check(meshes.size() == count and materials.size() == count and images.size() == count, "%s GLB has %d meshes, %d materials and %d atlases" % [zone, count, count, count])
 	_check((glb.get("animations", []) as Array).is_empty(), "%s GLB carries no animations" % zone)
 	var expected_names: Array = []
 	for row: Array in spec["friends"]:
@@ -137,7 +161,7 @@ func _check_zone_files(zone: String) -> void:
 			names_found.append(str(node.get("name", "")))
 	names_found.sort()
 	expected_names.sort()
-	_check(names_found == expected_names, "%s GLB roots are Friend0..Friend3 (%s)" % [zone, str(names_found)])
+	_check(names_found == expected_names, "%s GLB roots are %s (%s)" % [zone, str(expected_names), str(names_found)])
 
 
 func _check_zone_runtime(zone: String) -> void:
@@ -150,10 +174,11 @@ func _check_zone_runtime(zone: String) -> void:
 	_check(island != null and island.id == zone, "%s runtime is active" % zone)
 	if island == null or island.id != zone:
 		return
-	_check(island.friends.size() == 4, "%s has 4 friends (%d)" % [zone, island.friends.size()])
+	var count: int = (spec["friends"] as Array).size()
+	_check(island.friends.size() == count, "%s has %d friends (%d)" % [zone, count, island.friends.size()])
 	var content_friends: Array = game.catalog.zones[zone].friends
-	_check(content_friends.size() == 4, "%s content keeps 4 friend rows (%d)" % [zone, content_friends.size()])
-	_check(island.friends_by_id.size() == 4, "%s friends_by_id has 4 entries (%d)" % [zone, island.friends_by_id.size()])
+	_check(content_friends.size() == count, "%s content keeps %d friend rows (%d)" % [zone, count, content_friends.size()])
+	_check(island.friends_by_id.size() == count, "%s friends_by_id has %d entries (%d)" % [zone, count, island.friends_by_id.size()])
 	for row: Array in spec["friends"]:
 		var fid: String = row[0]
 		var puff_name: String = row[1]
@@ -242,13 +267,16 @@ func _check_zone_runtime(zone: String) -> void:
 		_check(keep_out != null and keep_out.collision_layer == 1 and is_equal_approx(cyl_r, 0.78) and is_equal_approx(cyl_h, 1.5) and is_equal_approx(cyl_y, 0.75),
 			"%s %s keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer %d, r %.2f, h %.2f, y %.2f)" % [zone, fid, keep_out.collision_layer if keep_out != null else -1, cyl_r, cyl_h, cyl_y])
 		print("QA454 %s %s %-12s tris=%d textures=%d extra_meshes=%d meta=%s" % [zone, fid, puff_name, body_tris, textured, extra_meshes, str(friend.has_meta("static_batch_nodes"))])
-	# Bramble beat tie stays on Friend3 in Grove.
-	if zone == "grove":
-		_check(island.get("character_beat_friend") == island.friends_by_id.get("Friend3"), "Grove keeps its Bramble beat tied to Friend3")
+	# CharacterBeat ties: Grove Bramble on Friend3, Peaks Snow on Friend0.
+	if BEATS.has(zone):
+		var beat_row: Array = BEATS[zone]
+		_check(island.get("character_beat_friend") == island.friends_by_id.get(str(beat_row[0])), "%s keeps its CharacterBeat tied to %s" % [zone, str(beat_row[0])])
 		var beat = island.get("character_beat")
-		_check(beat != null and is_instance_valid(beat), "Grove still builds its Bramble CharacterBeat prop")
+		_check(beat != null and is_instance_valid(beat), "%s still builds its CharacterBeat prop" % zone)
+		_check(str(beat.get("page_id")) == str(beat_row[1]) and str(beat.get("zone")) == zone,
+			"%s CharacterBeat page is unchanged (%s, %s)" % [zone, str(beat_row[1]), zone])
 		var beat_src := FileAccess.get_file_as_string("res://world/adventure/character_beat.gd")
-		_check(beat_src.contains("grove-bramble-nap") and beat_src.contains("story-grove-bramble-nap"), "the Bramble beat ids are unchanged")
+		_check(beat_src.contains(str(beat_row[1])) and beat_src.contains(str(beat_row[2])), "%s beat ids are unchanged (%s, %s)" % [zone, str(beat_row[1]), str(beat_row[2])])
 
 
 func _set_tris(_body: MeshInstance3D, _value: int) -> void:
