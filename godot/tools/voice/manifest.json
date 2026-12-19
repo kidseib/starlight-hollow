@@ -1990,13 +1990,13 @@
       "bytes": 29695
     },
     "secret-post-9c4e5a12": {
-      "hash": "cd0d26a8d4ff",
+      "hash": "34cfd063b64d",
       "voice": "af_sky",
       "speed": 1.05,
-      "text": "A smooth pebble behind the gate post. It is still warm from the sun.",
+      "text": "A smooth pebble beside the round stones. It is still warm from the sun.",
       "pool": "opening",
-      "ms": 4600,
-      "bytes": 36593
+      "ms": 4775,
+      "bytes": 37566
     },
     "return-grove-7e2b4c11": {
       "hash": "56ec8911f670",
@@ -2008,13 +2008,13 @@
       "bytes": 34614
     },
     "return-words-5a9f2d33": {
-      "hash": "2aafa1ae7cb7",
+      "hash": "e367c496ec63",
       "voice": "af_sky",
       "speed": 1.05,
-      "text": "A little lantern by the gate. The words glow on its glass.",
+      "text": "A little lantern by the flags. The words glow on its glass.",
       "pool": "opening",
-      "ms": 3900,
-      "bytes": 31688
+      "ms": 4050,
+      "bytes": 32658
     },
     "secret-ledge-4b7e2a19": {
       "hash": "d7c033fbaee2",
@@ -2035,13 +2035,13 @@
       "bytes": 33255
     },
     "secret-words-paper-boat": {
-      "hash": "2ba780cba178",
+      "hash": "14322ad4fa31",
       "voice": "af_sky",
       "speed": 1.05,
-      "text": "A paper boat under the gate step. Somebody wrote a wish on the sail.",
+      "text": "A paper boat in the tall grass. Somebody wrote a wish on the sail.",
       "pool": "second-run",
-      "ms": 4450,
-      "bytes": 33600
+      "ms": 4500,
+      "bytes": 35532
     },
     "secret-cove-brass-button": {
       "hash": "2c1aed612f04",
@@ -2233,5 +2233,5 @@
       "bytes": 26002
     }
   },
-  "updated": "2026-12-11T17:38:46.218Z"
+  "updated": "2026-12-19T08:08:57.503Z"
 }

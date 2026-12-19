@@ -753,7 +753,7 @@
     "speed": 1.05,
     "pool": "opening",
     "id": "secret-post-9c4e5a12",
-    "text": "A smooth pebble behind the gate post. It is still warm from the sun."
+    "text": "A smooth pebble beside the round stones. It is still warm from the sun."
   },
   {
     "voice": "af_sky",
@@ -767,7 +767,7 @@
     "speed": 1.05,
     "pool": "opening",
     "id": "return-words-5a9f2d33",
-    "text": "A little lantern by the gate. The words glow on its glass."
+    "text": "A little lantern by the flags. The words glow on its glass."
   },
   {
     "id": "secret-ledge-4b7e2a19",
@@ -788,7 +788,7 @@
     "voice": "af_sky",
     "speed": 1.05,
     "pool": "second-run",
-    "text": "A paper boat under the gate step. Somebody wrote a wish on the sail."
+    "text": "A paper boat in the tall grass. Somebody wrote a wish on the sail."
   },
   {
     "id": "secret-cove-brass-button",

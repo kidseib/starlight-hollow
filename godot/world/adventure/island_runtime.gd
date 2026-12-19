@@ -73,7 +73,7 @@ const OPENING_LAMP_SPOTS := {
 const OPENING_LAMP_LINES := {
 	"meadow": ["return-meadow-3d1f8a55", "A small lantern by the path. It woke when the big light did."],
 	"grove": ["return-grove-7e2b4c11", "A paper lantern in the grove. It is keeping the arch company."],
-	"words": ["return-words-5a9f2d33", "A little lantern by the gate. The words glow on its glass."],
+	"words": ["return-words-5a9f2d33", "A little lantern by the flags. The words glow on its glass."],
 }
 ## The story's one job per zone: one dark standing lantern beside the way out.
 ## Its light opens the next zone's arch in the Meadow; `next` names that zone.

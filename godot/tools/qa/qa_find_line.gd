@@ -15,7 +15,7 @@ const FINDS := {
 }
 const BUSY := {
 	"grove": ["return-grove-7e2b4c11", "A paper lantern in the grove. It is keeping the arch company."],
-	"words": ["return-words-5a9f2d33", "A little lantern by the gate. The words glow on its glass."],
+	"words": ["return-words-5a9f2d33", "A little lantern by the flags. The words glow on its glass."],
 	"cove": ["landmark-cove", "This lighthouse has kept every boat safe. Its light still remembers the way home."],
 }
 
