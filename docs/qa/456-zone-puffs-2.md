@@ -112,13 +112,19 @@ Evidence script `tools/qa/qa_454_views.gd` (not in the suite).
   exit 1, 28 `FAIL` lines (48 GLB nodes, 15 children per friend, no Body
   texture, old primitives). Log: `456-work/probe_old.log`. Grove and Cove still
   pass in the same run on their rebuilt GLBs.
-- New GLBs: probe exit 0, 334 checks passed, 0 failed (`456-work/probe456.log`).
+- New GLBs: probe exit 0, 335 checks passed, 0 failed (`456-work/probe456.log`).
 - `qa_454_views.gd` before/after stills for all six Puffs:
   `godot/build/qa/456-work/before/` and `after/` (gitignored), plus
   `falls-before-after.jpg` and `peaks-before-after.jpg` contact sheets,
-  `previews/sheet-{falls,peaks}.jpg` Blender preview sheets and
-  `previews/shot-*.png` front/three-quarter/back renders.
-- Suite: filled in below after the clean-tree run into `build/qa/456`.
+  `previews/sheet-{falls,peaks}.jpg` Blender preview sheets, and the per-Puff
+  `previews/{falls,peaks}-FriendN-{front,tq,back}.png` renders.
+- Suite: full clean-tree run into `build/qa/456` on commit `615f33cf`
+  (`build/qa/456/suite-summary.txt`): `tree=clean`, `entries=90`,
+  `pass-lines=4240`, `fail-lines=0`, `exit=0`, `verdict=SUITE PASSED`.
+  `zone_puffs.log`: 335 PASS, 0 FAIL. `guard_fixture` failed loud as designed
+  (unguarded fixture probe), which the suite expects. Suite entries stay 90:
+  the existing `zone_puffs` line now covers six zones. Previous green suite
+  (piece 454): 90 entries, 4,093 pass lines, 0 failures.
 
 ## What is not proven
 
