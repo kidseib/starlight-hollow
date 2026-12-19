@@ -53,7 +53,7 @@ Paper Boat, zone geometry, voice lines and every perf ceiling are untouched.
   `2e89d82fe04c7775da2ac1bfdf396051c80dbc9dad11d0ad9cfab32f1da9db2c`.
 - `cove-friends.glb`: 348,196 B, SHA-256
   `b1c293495b38c8a98c02b7a39b2643455735d16fdfcb40455bcc7439151717f5`.
-- Old GLBs (before): 216,452 B (grove) / 216,492 B (cove), 64 nodes,
+- Old GLBs (before): 216,492 B (grove) / 216,452 B (cove), 64 nodes,
   60 meshes, 60 materials, 0 images, 0 animations; 15 meshes per Puff.
 
 ## Runtime numbers (live nodes, measured by the probe and the capture run)

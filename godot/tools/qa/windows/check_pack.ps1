@@ -2,9 +2,10 @@
 #
 # Reads the embedded PCK (GDPC, format 4) in an exported EXE and compares its
 # entry names with the known-clean listing `pack_allowlist.txt` beside this
-# script (2,200 entries from the clean sealed 11.73 pack). It refuses any
-# unexpected entry, any missing entry, and any entry matching a stray or QA
-# path pattern:
+# script (2,228 entries: the 2,200 from the clean sealed 11.73 pack plus the
+# zone Puff atlases and allowlist rows added in pieces 454 and 456 to 2,216 and
+# 2,228). It refuses any unexpected entry, any missing entry, and any entry
+# matching a stray or QA path pattern:
 #   - a nested `godot/` directory (res://godot/...)
 #   - a `build/` folder anywhere (res://build/..., res://godot/build/...)
 #   - a `qa/` or `screenshots/` folder, a `probe386` name, or a qa_40x/qa_41x

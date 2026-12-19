@@ -439,6 +439,72 @@ func _ready() -> void:
 	# calls after this parent's _ready returns. Merge their static innards on the
 	# next idle turn, when every authored piece exists but before play.
 	call_deferred("_batch_static_art")
+	_conform_contact_shadows_soon()
+
+
+## 458: contact shadows are flat quads at the node origin + 18 mm. On a slope the
+## terrain rises through the quad (measured: 1.5 mm to 37 mm of ground above the
+## quad under 76 of 86 shadows in the seven zones), so the shadow is cut by the
+## ground and the cut line z-fights the walkable mesh. Each shadow is rebuilt as
+## an 8 x 8 grid whose height follows the terrain: never below the old flat
+## height, and 4 mm above the terrain where the terrain is higher. UVs stay 0..1
+## so the soft radial falloff shader is unchanged.
+func _conform_contact_shadows_soon() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if is_inside_tree():
+		_conform_contact_shadows()
+
+
+func _conform_contact_shadows() -> void:
+	var grid := 8
+	for node in get_tree().get_nodes_in_group("contact_shadow"):
+		var shadow := node as MeshInstance3D
+		if shadow == null or not (shadow.mesh is PlaneMesh):
+			continue
+		var plane := shadow.mesh as PlaneMesh
+		var r := plane.size.x * 0.5
+		var xform := shadow.global_transform
+		var inv_scale_y := 1.0 / maxf(0.0001, absf(xform.basis.y.y))
+		var verts := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var uvs := PackedVector2Array()
+		var indices := PackedInt32Array()
+		for j in grid + 1:
+			for i in grid + 1:
+				var u := float(i) / float(grid)
+				var v := float(j) / float(grid)
+				var local := Vector3(-r + 2.0 * r * u, 0.0, -r + 2.0 * r * v)
+				var at: Vector3 = xform * local
+				var h := _terrain_height(at.x, at.z)
+				# Also take the highest floor within 0.5 m of the quad: the meadow's
+				# ground, a stone pedestal, a platform or a batched floor a friend
+				# stands on. A roof far above the quad is outside that window.
+				var ray := PhysicsRayQueryParameters3D.create(Vector3(at.x, at.y + 0.5, at.z), Vector3(at.x, at.y - 0.5, at.z), 1)
+				var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+				if not hit.is_empty():
+					h = maxf(h if is_finite(h) else -INF, hit.position.y)
+				var lift := 0.0
+				if is_finite(h):
+					lift = maxf(0.0, h + 0.004 - at.y)
+				verts.append(Vector3(local.x, lift * inv_scale_y, local.z))
+				normals.append(Vector3.UP)
+				uvs.append(Vector2(u, v))
+				if i < grid and j < grid:
+					var a := j * (grid + 1) + i
+					var b := a + 1
+					var c := a + grid + 1
+					var d := c + 1
+					indices.append_array([a, b, c, b, d, c])
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		arrays[Mesh.ARRAY_NORMAL] = normals
+		arrays[Mesh.ARRAY_TEX_UV] = uvs
+		arrays[Mesh.ARRAY_INDEX] = indices
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		shadow.mesh = mesh
 
 
 ## 263: the first look froze for about a second on the frame that first drew the
@@ -4553,7 +4619,10 @@ func _add_find_ledge() -> void:
 	find_ledge.position = Vector3(FIND_LEDGE.x, foot, FIND_LEDGE.z)
 	add_child(find_ledge)
 	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x, height, FIND_LEDGE_SIZE.y), Vector3(0, height * 0.5, 0), stone)
-	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x + 0.3, 0.20, FIND_LEDGE_SIZE.y + 0.3), Vector3(0, height - 0.10, 0), pale)
+	# 458: the cap's top face was flush with the body's top face (measured 0.00 mm,
+	# 45 m2 overlapped): the landing surface z-fought itself. Sink the cap 3 mm so
+	# the body top is the only face at that height.
+	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x + 0.3, 0.20, FIND_LEDGE_SIZE.y + 0.3), Vector3(0, height - 0.103, 0), pale)
 	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x - 0.4, 0.06, FIND_LEDGE_SIZE.y - 0.4), Vector3(0, height + 0.01, 0), moss)
 	# A fallen stone at its foot and two chips in the face, so it is a rock in the
 	# Falls band and not a floating block.

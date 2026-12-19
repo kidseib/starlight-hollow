@@ -256,7 +256,7 @@ pack-based species feature.
   Licence: CC0 1.0 (`License.txt` in the pack). Source path in the approved
   pack:
   `C:\Users\error\freebuff\tools\cc0\kaykit-forest-nature-pack\KayKit_Forest_Nature_Pack_1.0_FREE\`.
-  Piece used: `fbx/Tree_Bare_1_A_Color1.fbx` (Bramble Puff twig crown, two
+  Piece used: `Assets/fbx/Tree_Bare_1_A_Color1.fbx` (Bramble Puff twig crown, two
   splayed copies, recoloured to the lighter wood swatch).
 - **KayKit Adventurers Character Pack 2.0 (FREE)**. Author: Kay Lousberg,
   <https://www.kaylousberg.com/>, <https://kaylousberg.itch.io/kaykit-adventurers>.

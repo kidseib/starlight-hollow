@@ -373,7 +373,10 @@ static func _lighthouse(landmark: Node3D, _accent: Color, cold: Material, out: P
 	# the empty air in front of the door. The ray target sits forward at z=1.80.
 	_solid(landmark, _cylinder(1.30, 4.1), Vector3(0, 2.45, 0), "LighthouseShaft")
 	_solid(landmark, _cylinder(0.9, 0.46), Vector3(0, 4.62, 0), "LighthouseGallery")
-	Scenery.column(landmark, 1.08, 0.12, Vector3(0, 4.52, 0), stone, 12)
+	# 458: the gallery disc was flush with the whitewashed gallery floor of the GLB
+	# (measured 0.00 mm, 3.5 m2 overlapped), so the two top faces z-fought around
+	# the tower; 6 mm up puts the disc above the floor with no visible gap.
+	Scenery.column(landmark, 1.08, 0.12, Vector3(0, 4.526, 0), stone, 12)
 	_beacon(landmark, dark, brass, cold, out)
 
 
