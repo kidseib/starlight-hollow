@@ -4028,6 +4028,20 @@ func _add_friends() -> void:
 
 
 func _decorate_friend(friend: Node3D) -> void:
+	# 454: a rebuilt one-mesh Puff carries its mouth, cheeks, shoes and tuft in
+	# its baked mesh and atlas, so the old six loose primitives are skipped.
+	# The GLB names the child Body; Godot's scene importer keeps one Body and
+	# renames later duplicates across the scene (Body2, Body3, Body4), so find
+	# the direct mesh child by class and name prefix, not by exact name.
+	for child in friend.get_children():
+		if not (child is MeshInstance3D):
+			continue
+		var baked_body := child as MeshInstance3D
+		if baked_body.mesh == null or baked_body.mesh.get_surface_count() == 0 or not String(baked_body.name).begins_with("Body"):
+			continue
+		var baked_mat: Material = baked_body.mesh.surface_get_material(0)
+		if baked_mat is BaseMaterial3D and (baked_mat as BaseMaterial3D).albedo_texture != null:
+			return
 	var ink := Scenery.material(Color("#25283d"))
 	var blush := Scenery.material(Color("#ff9fb2"), 0.55)
 	var foot := Scenery.material(Color("#6c5b7b"))

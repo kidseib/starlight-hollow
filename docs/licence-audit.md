@@ -212,3 +212,19 @@ not committed, and the new 256x256 `mossy_alpha10_atlas.png` is project-painted
 and extracted from the GLB. The old hidden `mossy_alpha8.glb` and
 `tools/build_mossy.py` are removed with their allowlist and credit lines. Base,
 author, licence link and every edit are logged in `godot/ASSET_CREDITS.md`.
+
+Updated 19 December 2026 (piece 454): the eight Letterleaf Grove and
+Pebblecount Cove zone Puffs (`godot/assets/models/grove-friends.glb` and
+`godot/assets/models/cove-friends.glb`) are rebuilt as one-mesh, one-material,
+one-128x128-atlas models from Quaternius Stylized Nature MegaKit
+(`Flower_4_Single`, `Fern_1`, `Petal_1`, `Petal_3`, `Petal_4`, `Plant_7`,
+`Bush_Common`, `Pebble_Round_1`, `Pebble_Round_2`, `Pebble_Round_3`,
+`Pebble_Square_1`, `Mushroom_Laetiporus`; Quaternius, CC0 1.0 Universal),
+KayKit Forest Nature Pack 1.0 FREE (`Tree_Bare_1_A_Color1`; Kay Lousberg,
+CC0 1.0) and KayKit Adventurers Character Pack 2.0 FREE (`shield_round`,
+`smokebomb`; Kay Lousberg, CC0 1.0) by `godot/tools/puffs_454_lib.py`,
+`godot/tools/build_grove_puffs_454.py` and `godot/tools/build_cove_puffs_454.py`.
+The outputs stay project-owned (MIT), the pack files are not committed and no
+pack mesh ships as it comes. The eight extracted 128x128 atlases
+(`*-friends_<Name>.png`) are project-painted. Base, author, licence links,
+source paths and every edit are logged in `godot/ASSET_CREDITS.md`.

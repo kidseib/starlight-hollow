@@ -223,6 +223,91 @@ Neither ships as it comes; only the edited, reshaped result is in the tree.
   from the GLB on import (`atlas`); 2,858 bytes, SHA-256
   `d25748291101e155634cd835b2556915ebfdf5e20f69838c505ed18701e60b8a`.
 
+## Zone Puffs (piece 454) — Letterleaf Grove and Pebblecount Cove
+
+The four Grove Puffs (`assets/models/grove-friends.glb`) and the four Cove Puffs
+(`assets/models/cove-friends.glb`) are rebuilt from approved CC0 packs and
+reshaped to the Starlight Hollow family style with Blender 4.5.3
+(`tools/puffs_454_lib.py` plus `tools/build_grove_puffs_454.py` and
+`tools/build_cove_puffs_454.py`). No pack piece ships as it comes; each pack
+mesh is triangulated, its UVs are remapped to one flat palette cell, and it is
+scaled, rotated, decimated where noted and joined with modelled geometry (round
+body, cream belly, face, brows, cheeks, arms, shoes and trim) into one mesh.
+Each Puff keeps its species hue plus teal, cream and gold trim, and carries one
+pack-based species feature.
+
+- **Quaternius Stylized Nature MegaKit** (Standard FREE tier). Author:
+  Quaternius (@Quaternius, <https://quaternius.com/>),
+  <https://quaternius.itch.io/stylized-nature-megakit>. Licence: CC0 1.0
+  Universal. Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\quaternius-stylized-nature-megakit\glTF\`.
+  Pieces used: `Flower_4_Single.gltf` (Leaf Puff petal hood, squashed into a
+  rosette behind the head), `Fern_1.gltf` (Leaf Puff belly leaf fold, Violet
+  Puff tail frond), `Petal_1.gltf` (Fuzzle Puff listening ears), `Petal_4.gltf`
+  (Fuzzle Puff tail tuft, Shell Puff fin tail), `Petal_3.gltf` (Violet Puff
+  petal ears), `Plant_7.gltf` (Bramble Puff leaf collar), `Bush_Common.gltf`
+  (Pebble Puff fluff, decimated to 0.25), `Pebble_Round_1.gltf`,
+  `Pebble_Round_3.gltf`, `Pebble_Square_1.gltf` (Pebble Puff stacked hat),
+  `Pebble_Round_2.gltf` (Bubble Puff cheek bubbles), `Pebble_Round_3.gltf`
+  again (Tidepool Puff rim stones), `Mushroom_Laetiporus.gltf` (Tidepool Puff
+  shelf, decimated to 0.16).
+- **KayKit Forest Nature Pack 1.0 (FREE)**. Author: Kay Lousberg,
+  <https://www.kaylousberg.com/>, <https://kaylousberg.itch.io/kaykit-forest>.
+  Licence: CC0 1.0 (`License.txt` in the pack). Source path in the approved
+  pack:
+  `C:\Users\error\freebuff\tools\cc0\kaykit-forest-nature-pack\KayKit_Forest_Nature_Pack_1.0_FREE\`.
+  Piece used: `fbx/Tree_Bare_1_A_Color1.fbx` (Bramble Puff twig crown, two
+  splayed copies, recoloured to the lighter wood swatch).
+- **KayKit Adventurers Character Pack 2.0 (FREE)**. Author: Kay Lousberg,
+  <https://www.kaylousberg.com/>, <https://kaylousberg.itch.io/kaykit-adventurers>.
+  Licence: CC0 1.0 (`License.txt` in the pack, creation date 22 October 2025).
+  Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\kaykit-character-pack-adventurers\KayKit_Adventurers_2.0_FREE\Assets\gltf\`.
+  Pieces used: `shield_round.gltf` (Shell Puff domed scallop shell on its back)
+  and `smokebomb.gltf` (Bubble Puff large bubble above the right hand).
+- Puff list (each: one mesh `Body`, one surface, one material `<Name> atlas`,
+  one 128x128 atlas, no animations; 3,200-triangle ceiling, 1,800-triangle
+  floor):
+  - Grove `Friend0` Leaf Puff — leaf-green sleeper, closed eyes, pink petal
+    hood (`Flower_4_Single`), fern fold (`Fern_1`), gold crown bead.
+  - Grove `Friend1` Fuzzle Puff — cream-yellow, open eyes, oversized
+    `Petal_1` ears with teal inner ear and gold rim rings, `Petal_4` tail tuft.
+  - Grove `Friend2` Violet Puff — tall violet, `Petal_3` petal ears, teal leaf
+    collar, gold spring-coil tail with `Fern_1` frond, gold chest star.
+  - Grove `Friend3` Bramble Puff — olive sleeper with brows, nose and freckles,
+    `Tree_Bare_1_A_Color1` twig crown, `Plant_7` shoulder leaf collar.
+  - Cove `Friend0` Pebble Puff — sand Puff with three stacked pebbles
+    (`Pebble_Round_1`, `Pebble_Round_3`, `Pebble_Square_1`), `Bush_Common`
+    fluff and a teal belly band.
+  - Cove `Friend1` Shell Puff — mint-aqua listener, `shield_round` scallop
+    shell dome with teal ridges and gold hinge bead, modelled teal-lined ears,
+    `Petal_4` fin tail, teal belly swirl.
+  - Cove `Friend2` Bubble Puff — pale-blue, `smokebomb` bubble, `Pebble_Round_2`
+    cheek bubbles, three floating bubbles with 1-2-3 ink dots, teal collar ring.
+  - Cove `Friend3` Tidepool Puff — sleepy mint, `Mushroom_Laetiporus` shelf cap
+    holding a teal pool, starlight pearl and gold rim star, `Pebble_Round_3`
+    rim stones.
+- `assets/models/grove-friends.glb`: 4 meshes / 4 materials / 4 images / 0
+  animations; Leaf Puff 2,582 tris, Fuzzle Puff 2,394 tris, Violet Puff 2,468
+  tris, Bramble Puff 2,890 tris; 261,556 bytes, SHA-256
+  `2e89d82fe04c7775da2ac1bfdf396051c80dbc9dad11d0ad9cfab32f1da9db2c`.
+- `assets/models/cove-friends.glb`: 4 meshes / 4 materials / 4 images / 0
+  animations; Pebble Puff 2,459 tris, Shell Puff 3,138 tris, Bubble Puff 2,868
+  tris, Tidepool Puff 3,168 tris; 348,196 bytes, SHA-256
+  `b1c293495b38c8a98c02b7a39b2643455735d16fdfcb40455bcc7439151717f5`.
+- The eight 128x128 atlases are project-painted in the shared palette and
+  extracted from the GLBs on import (one `<Name>` image per Puff, flat cell
+  colours for the pack pieces and modelled trim): `grove-friends_LeafPuff.png`
+  (1,345 B), `grove-friends_FuzzlePuff.png` (1,385 B),
+  `grove-friends_VioletPuff.png` (1,428 B), `grove-friends_BramblePuff.png`
+  (1,371 B), `cove-friends_PebblePuff.png` (1,375 B),
+  `cove-friends_ShellPuff.png` (1,386 B), `cove-friends_BubblePuff.png`
+  (1,301 B), `cove-friends_TidepoolPuff.png` (1,423 B).
+- Builders: `tools/puffs_454_lib.py` (23,249 B), `tools/build_grove_puffs_454.py`
+  (6,843 B), `tools/build_cove_puffs_454.py`, all project-owned (MIT). The old
+  15-mesh, 15-material untextured Puffs in these two GLBs are retired; the other
+  five zone friend GLBs are untouched.
+
 ## Project-generated work
 
 - `assets/models/player.glb` (the third-person hero child body, its 18 clips —

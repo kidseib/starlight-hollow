@@ -765,6 +765,32 @@ func _run() -> void:
 			_check(guarded.sources == 2, "A parent with a visible child is not merged (got %d sources)" % int(guarded.sources))
 			_check(parent_mesh.visible and shader_mesh.visible and transparent_mesh.visible, "Shader, transparent and parent-with-child props stay authored")
 			fixture.queue_free()
+			# 454: a group that is already exactly one mergeable mesh (a one-mesh
+			# zone Puff) is settled as batched with no batch node and no change
+			# to the mesh. A group with any second mesh is not settled.
+			var single_fixture := Node3D.new()
+			var lone_mesh := MeshInstance3D.new()
+			lone_mesh.mesh = BoxMesh.new()
+			single_fixture.add_child(lone_mesh)
+			game.island.add_child(single_fixture)
+			var settled := StaticBatch.merge_group(single_fixture)
+			_check(settled.sources == 0 and single_fixture.has_meta("static_batch_nodes") and single_fixture.get_children().size() == 1 and lone_mesh.visible,
+				"A single-mesh group is settled as already batched without a batch node (sources=%d meta=%s children=%d visible=%s)" % [
+					int(settled.sources), str(single_fixture.has_meta("static_batch_nodes")), single_fixture.get_child_count(), str(lone_mesh.visible)])
+			single_fixture.queue_free()
+			var mixed_fixture := Node3D.new()
+			var lone_a := MeshInstance3D.new()
+			lone_a.mesh = BoxMesh.new()
+			var shader_only := MeshInstance3D.new()
+			shader_only.mesh = BoxMesh.new()
+			shader_only.material_override = ShaderMaterial.new()
+			mixed_fixture.add_child(lone_a)
+			mixed_fixture.add_child(shader_only)
+			game.island.add_child(mixed_fixture)
+			StaticBatch.merge_group(mixed_fixture)
+			_check(not mixed_fixture.has_meta("static_batch_nodes") and lone_a.visible and shader_only.visible,
+				"A group with one mergeable mesh and a shader piece is not settled (meta=%s)" % str(mixed_fixture.has_meta("static_batch_nodes")))
+			mixed_fixture.queue_free()
 			var lesson_batches := 0
 			for lesson in game.island.lessons:
 				if lesson.has_meta("static_batch_nodes"):

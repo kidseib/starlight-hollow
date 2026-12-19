@@ -100,6 +100,7 @@ TESTS=(
   "child_model||tools/qa/qa_448_child_model.gd"
   "hero_tools||tools/qa/qa_450_hero_tools.gd"
   "mossy_puff||tools/qa/qa_453_mossy_puff.gd"
+  "zone_puffs||tools/qa/qa_454_zone_puffs.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
 )
 if [ "$FAST" -eq 0 ]; then

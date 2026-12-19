@@ -53,9 +53,30 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 		var item := node as MeshInstance3D
 		if exclusions.has(item):
 			continue
+		# Runtime contact shadows are a shader-driven flat disc under a prop;
+		# they are never authored geometry and never batch.
+		if item.is_in_group("contact_shadow") or String(item.name).begins_with("ContactShadow"):
+			continue
 		if _mergeable(item, root):
 			sources.append(item)
 	if sources.size() < 2:
+		# 454: a group whose only mesh under it is already one mergeable mesh
+		# (a one-mesh zone Puff, a one-mesh curio) has nothing to merge and is
+		# already at its final draw count. Mark it settled, with no batch node
+		# and no visibility change, so callers that ask "is this group batched?"
+		# get a truthful yes. A group that still carries a second authored or
+		# non-mergeable piece (shader, transparent, parent with child) is not
+		# settled and keeps its old behaviour.
+		if sources.size() == 1 and not root.has_meta("static_batch_nodes"):
+			var others := 0
+			for node in root.find_children("*", "MeshInstance3D", true, false):
+				var shadow := node.is_in_group("contact_shadow") or String((node as Node).name).begins_with("ContactShadow")
+				if node == sources[0] or shadow:
+					continue
+				others += 1
+			if others == 0:
+				root.set_meta("static_batch_nodes", [])
+				root.set_meta("static_batch_sources", [])
 		return report
 
 	var batches := {}

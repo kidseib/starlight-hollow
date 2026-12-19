@@ -114,6 +114,10 @@
 .godot/imported/cove-curios.glb-818094782e310f1eae22ca874145e833.scn
 .godot/imported/cove-driftwood.glb-b4c84afde37db1df26453a2810f5f8de.scn
 .godot/imported/cove-friends.glb-a4d2f9ca4c382758a82e11e193a9d833.scn
+.godot/imported/cove-friends_BubblePuff.png-4bd76f36efbe1b2d57f7382321d308b2.ctex
+.godot/imported/cove-friends_PebblePuff.png-575ec9d7f38655eaf242502db4834fd4.ctex
+.godot/imported/cove-friends_ShellPuff.png-f7d4fec312271c0dfb23ed523d3ca899.ctex
+.godot/imported/cove-friends_TidepoolPuff.png-3a8be10fd3c53b11669d810bb276ff10.ctex
 .godot/imported/cove-jetty.glb-48ddce38d66d67fe62ef050dc3a3fe93.scn
 .godot/imported/cove-lighthouse.glb-03b7aaf6d02d3c04a88c3a64808ca28e.scn
 .godot/imported/cove-net-pole.glb-2b1a50109226e28a7f5d5a9c992b6f62.scn
@@ -208,6 +212,10 @@
 .godot/imported/gift-line-fe6641b5.ogg-b84fb742025530c5ced540840263d1bf.oggvorbisstr
 .godot/imported/grove-curios.glb-608ec6d4ca55c586d16d1422ceca27b4.scn
 .godot/imported/grove-friends.glb-019eacddcf9dc2d842097a786e159dcb.scn
+.godot/imported/grove-friends_BramblePuff.png-bfedd914285748b52a85c93c9ed575f0.ctex
+.godot/imported/grove-friends_FuzzlePuff.png-98445fa7d106271c34095b837a7323c1.ctex
+.godot/imported/grove-friends_LeafPuff.png-ce3d4063b70ff19b117129a695564e85.ctex
+.godot/imported/grove-friends_VioletPuff.png-3bfc1eaae4d1a41cafb8003f79c13e2d.ctex
 .godot/imported/grove-puzzles.glb-2af4a885f0e8ca5bfd5ca5a46782ee36.scn
 .godot/imported/grove-storybook-shrine.glb-945c2224091eb636a1e8313b8a8a91af.scn
 .godot/imported/grove-storycap.glb-7733b8787e5d8983a4e30853311da95d.scn
@@ -1872,6 +1880,10 @@ assets/models/blaster_450_atlas.png.import
 assets/models/cove-curios.glb.import
 assets/models/cove-driftwood.glb.import
 assets/models/cove-friends.glb.import
+assets/models/cove-friends_BubblePuff.png.import
+assets/models/cove-friends_PebblePuff.png.import
+assets/models/cove-friends_ShellPuff.png.import
+assets/models/cove-friends_TidepoolPuff.png.import
 assets/models/cove-jetty.glb.import
 assets/models/cove-lighthouse.glb.import
 assets/models/cove-net-pole.glb.import
@@ -1895,6 +1907,10 @@ assets/models/falls.glb.import
 assets/models/far-gate-waystar.glb.import
 assets/models/grove-curios.glb.import
 assets/models/grove-friends.glb.import
+assets/models/grove-friends_BramblePuff.png.import
+assets/models/grove-friends_FuzzlePuff.png.import
+assets/models/grove-friends_LeafPuff.png.import
+assets/models/grove-friends_VioletPuff.png.import
 assets/models/grove-puzzles.glb.import
 assets/models/grove-storybook-shrine.glb.import
 assets/models/grove-storycap.glb.import
