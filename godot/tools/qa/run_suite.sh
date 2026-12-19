@@ -91,6 +91,7 @@ TESTS=(
   "story_gaps||tools/qa/qa_406_story_gaps.gd"
   "parked_clip_guard||tools/qa/qa_408_parked_clip_guard.gd"
   "hint_prompt||tools/qa/qa_429_hint_prompt.gd"
+  "speech_gaps||tools/qa/qa_434_speech_gaps.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
 )
 if [ "$FAST" -eq 0 ]; then

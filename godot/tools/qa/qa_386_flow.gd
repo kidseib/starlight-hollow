@@ -48,6 +48,15 @@ func _hint_ms(text: String) -> int:
 	return total
 
 
+## 434: bounded wait until the watcher has really seen the badge drawn for
+## `want_ms`, so the 1500 ms draw check does not depend on shot or route timing.
+func _wait_hint_drawn(text: String, want_ms: int, max_ms: int) -> int:
+	var deadline := Time.get_ticks_msec() + max_ms
+	while Time.get_ticks_msec() < deadline and _hint_ms(text) < want_ms:
+		await process_frame
+	return _hint_ms(text)
+
+
 func _wait_caption_clear(max_frames: int) -> int:
 	var waited := 0
 	while waited < max_frames and is_instance_valid(game.hud) and is_instance_valid(game.hud.caption_card) and game.hud.caption_card.visible:
@@ -695,6 +704,11 @@ func _scenario() -> void:
 		_stamp(), guard, str(game.hud.prompt_text), hint_at_gate, str(hint_shown_at_gate),
 	])
 	_check(hint_shown_at_gate and hint_at_gate.contains("Puff"), "The Puff the wind here badge is on screen when the child stands at the pinwheel")
+	# 434: hold the same stand until the badge has really been drawn long
+	# enough to read, instead of puffing a few hundred ms after the card
+	# clears; the 1500 ms threshold below is unchanged.
+	var drawn_before_puff := await _wait_hint_drawn("✧  Puff the wind here", 1600, 6000)
+	print("FLOW386 beat=pinwheel_hint_held since_play_s=%.2f puff_hint_drawn_ms=%d" % [_stamp(), drawn_before_puff])
 	var puffer = _puff_node()
 	var hits_before_pin := int(puffer.hits) if is_instance_valid(puffer) else 0
 	await _tap(KEY_F)
