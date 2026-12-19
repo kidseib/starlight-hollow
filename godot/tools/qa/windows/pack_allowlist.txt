@@ -209,7 +209,6 @@
 .godot/imported/grove-friends.glb-019eacddcf9dc2d842097a786e159dcb.scn
 .godot/imported/grove-puzzles.glb-2af4a885f0e8ca5bfd5ca5a46782ee36.scn
 .godot/imported/grove-storybook-shrine.glb-945c2224091eb636a1e8313b8a8a91af.scn
-.godot/imported/grove-storybook.glb-449235673f390a0c180d00f8737e0be3.scn
 .godot/imported/grove-storycap.glb-7733b8787e5d8983a4e30853311da95d.scn
 .godot/imported/grove.glb-ff4311a616a9aef38d478a65900f0da6.scn
 .godot/imported/guardian_alpha10.glb-cae4bb5164b9156762a0d5fb13017fd2.scn
@@ -1896,7 +1895,6 @@ assets/models/grove-curios.glb.import
 assets/models/grove-friends.glb.import
 assets/models/grove-puzzles.glb.import
 assets/models/grove-storybook-shrine.glb.import
-assets/models/grove-storybook.glb.import
 assets/models/grove-storycap.glb.import
 assets/models/grove.glb.import
 assets/models/guardian_alpha10.glb.import

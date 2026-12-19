@@ -15,6 +15,8 @@ var clutter_scale := 1.0
 ## random stream but add no nodes. The Grove uses this so skipping its repeated
 ## layers cannot re-roll anything built after them.
 var _discard_layers := false
+## 445: Hollow carries no dress pass of its own, so the shared scatter is thinned hardest there.
+var _hollow := false
 var rng := RandomNumberGenerator.new()
 
 const TREE_FILES := {
@@ -34,6 +36,7 @@ func setup(id: String, data: Dictionary, landscape: Node3D, blockers: Array[Vect
 	definition = data
 	terrain = landscape
 	exclusions = blockers
+	_hollow = id == "hollow"
 	rng.seed = hash(id)
 
 
@@ -125,11 +128,16 @@ func _build_grass() -> void:
 		if at == Vector3(INF, INF, INF):
 			continue
 		var scale := rng.randf_range(0.26, 0.52)
-		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale, scale)), at))
-		multi.set_instance_color(placed, Color("#7fa66a").lerp(Color("#c6dfaa"), rng.randf()))
+		var grass_yaw := rng.randf_range(0, TAU)
+		var grass_tint := Color("#7fa66a").lerp(Color("#c6dfaa"), rng.randf())
+		if _hollow and i % 5 != 0:
+			continue
+		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, grass_yaw).scaled(Vector3(scale, scale, scale)), at))
+		multi.set_instance_color(placed, grass_tint)
 		placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
+	node.name = "ScatterGrass"
 	node.multimesh = multi
 	node.material_override = surface
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -163,10 +171,13 @@ func _build_flowers() -> void:
 			continue
 		var scale := rng.randf_range(0.9, 1.3)
 		var yaw := rng.randf_range(0, TAU)
+		var petal_palette := [Color("#fff2c7"), Color("#ffb7cf"), Color("#cbb6ff"), Color("#ffd28b"), Color("#b9e7ff")]
+		var petal_col: Color = petal_palette[rng.randi_range(0, petal_palette.size() - 1)]
+		if _hollow and i % 3 != 0:
+			continue
 		stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 		heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
-		var petal_palette := [Color("#fff2c7"), Color("#ffb7cf"), Color("#cbb6ff"), Color("#ffd28b"), Color("#b9e7ff")]
-		heads.set_instance_color(placed, petal_palette[rng.randi_range(0, petal_palette.size() - 1)])
+		heads.set_instance_color(placed, petal_col)
 		placed += 1
 	for cluster in 32:
 		var center := _spot(24.0, 5.5)
@@ -183,10 +194,13 @@ func _build_flowers() -> void:
 			var at := Vector3(x, y, z)
 			var scale := rng.randf_range(1.15, 1.6)
 			var yaw := rng.randf_range(0, TAU)
+			var petal_palette := [Color("#fff2c7"), Color("#ffb7cf"), Color("#cbb6ff"), Color("#ffd28b"), Color("#b9e7ff"), Color("#ff9fb2")]
+			var petal_col: Color = petal_palette[rng.randi_range(0, petal_palette.size() - 1)]
+			if _hollow and leaf % 2 != 0:
+				continue
 			stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
-			var petal_palette := [Color("#fff2c7"), Color("#ffb7cf"), Color("#cbb6ff"), Color("#ffd28b"), Color("#b9e7ff"), Color("#ff9fb2")]
-			heads.set_instance_color(placed, petal_palette[rng.randi_range(0, petal_palette.size() - 1)])
+			heads.set_instance_color(placed, petal_col)
 			placed += 1
 	var hero_offsets: Array[Vector2] = [
 		Vector2(5.2, 4.4), Vector2(-5.4, 5.0), Vector2(6.4, -4.8),
@@ -207,10 +221,13 @@ func _build_flowers() -> void:
 			var at := Vector3(x, sy, z)
 			var scale := rng.randf_range(1.25, 1.7)
 			var yaw := rng.randf_range(0, TAU)
+			var hero_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
+			var hero_col: Color = hero_palette[rng.randi_range(0, hero_palette.size() - 1)]
+			if _hollow and leaf % 3 != 0:
+				continue
 			stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
-			var hero_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
-			heads.set_instance_color(placed, hero_palette[rng.randi_range(0, hero_palette.size() - 1)])
+			heads.set_instance_color(placed, hero_col)
 			placed += 1
 	for spec: Dictionary in definition.stations + definition.puzzles:
 		if not spec.has("at"):
@@ -230,19 +247,24 @@ func _build_flowers() -> void:
 				var at := Vector3(x, sy, z)
 				var scale := rng.randf_range(1.0, 1.4)
 				var yaw := rng.randf_range(0, TAU)
+				var station_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
+				var station_col: Color = station_palette[rng.randi_range(0, station_palette.size() - 1)]
+				if _hollow and leaf % 2 != 0:
+					continue
 				stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 				heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
-				var station_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
-				heads.set_instance_color(placed, station_palette[rng.randi_range(0, station_palette.size() - 1)])
+				heads.set_instance_color(placed, station_col)
 				placed += 1
 	stems.visible_instance_count = placed
 	heads.visible_instance_count = placed
 	var stem_node := MultiMeshInstance3D.new()
+	stem_node.name = "ScatterFlowerStems"
 	stem_node.multimesh = stems
 	stem_node.material_override = Scenery.material(Color("#5f9e4b"))
 	stem_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(stem_node)
 	var head_node := MultiMeshInstance3D.new()
+	head_node.name = "ScatterFlowerHeads"
 	head_node.multimesh = heads
 	head_node.material_override = _petal_material()
 	head_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -274,10 +296,13 @@ func _build_shrubs() -> void:
 			continue
 		var scale := rng.randf_range(0.35, 0.75)
 		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3.ONE * scale * 100.0)
+		if _hollow and i % 3 != 0:
+			continue
 		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.UP * 0.02))
 		placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
+	node.name = "ScatterShrubs"
 	node.multimesh = multi
 	add_child(node)
 
@@ -301,6 +326,8 @@ func _build_rocks() -> void:
 			* Basis(Vector3.RIGHT, rng.randf_range(-0.08, 0.08)) \
 			* Basis(Vector3.FORWARD, rng.randf_range(-0.08, 0.08)) \
 			* Basis().scaled(Vector3(size * rng.randf_range(0.92, 1.3), size * rng.randf_range(0.76, 1.05), size))
+		if _hollow and i % 2 != 0:
+			continue
 		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.DOWN * 0.07))
 		if size > 0.82:
 			_add_rock_collision(at, 0.5 * size)
@@ -313,6 +340,8 @@ func _build_rocks() -> void:
 		var size := rng.randf_range(0.14, 0.28)
 		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) \
 			* Basis().scaled(Vector3(size, size * rng.randf_range(0.6, 0.9), size * rng.randf_range(0.9, 1.2)))
+		if _hollow and i % 3 != 0:
+			continue
 		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.DOWN * 0.05))
 		placed += 1
 	multi.visible_instance_count = placed
@@ -322,6 +351,7 @@ func _build_rocks() -> void:
 	surface.roughness = 0.94
 	surface.metallic_specular = 0.08
 	var node := MultiMeshInstance3D.new()
+	node.name = "ScatterRocks"
 	node.multimesh = multi
 	node.material_override = surface
 	add_child(node)
@@ -353,19 +383,25 @@ func _build_mushrooms() -> void:
 		if at == Vector3(INF, INF, INF):
 			continue
 		var scale := rng.randf_range(0.7, 1.5)
+		var cap_yaw := rng.randf_range(0, TAU)
+		var cap_col := Color("#e46c74").lerp(Color("#ffd3a3"), rng.randf())
+		if _hollow and i % 3 != 0:
+			continue
 		stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.12 * scale))
-		caps.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale * 0.55, scale)), at + Vector3.UP * 0.25 * scale))
-		caps.set_instance_color(placed, Color("#e46c74").lerp(Color("#ffd3a3"), rng.randf()))
+		caps.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, cap_yaw).scaled(Vector3(scale, scale * 0.55, scale)), at + Vector3.UP * 0.25 * scale))
+		caps.set_instance_color(placed, cap_col)
 		placed += 1
 	stems.visible_instance_count = placed
 	caps.visible_instance_count = placed
 	if _discard_layers:
 		return
 	var stem_node := MultiMeshInstance3D.new()
+	stem_node.name = "ScatterMushroomStems"
 	stem_node.multimesh = stems
 	stem_node.material_override = Scenery.material(Color("#f4dfbd"))
 	add_child(stem_node)
 	var cap_node := MultiMeshInstance3D.new()
+	cap_node.name = "ScatterMushroomCaps"
 	cap_node.multimesh = caps
 	cap_node.material_override = _petal_material()
 	add_child(cap_node)
@@ -409,6 +445,7 @@ func _build_trees() -> void:
 			multi.set_instance_transform(i, Transform3D(basis, at + Vector3.UP * 0.02))
 			_add_tree_collision(at, 0.34 * scale, 3.4 * scale)
 		var node := MultiMeshInstance3D.new()
+		node.name = "ScatterTrees_" + key.get_basename()
 		node.multimesh = multi
 		add_child(node)
 	for i in 8:
@@ -416,7 +453,11 @@ func _build_trees() -> void:
 		if at == Vector3(INF, INF, INF):
 			continue
 		var blossom := AdventureContent.color(int(definition.palette.accent)).lerp(Color("#ffc5d9"), 0.45)
-		Scenery.orb(self, rng.randf_range(0.08, 0.16), at + Vector3.UP * 0.08, Scenery.material(blossom, 0.15))
+		var blossom_size := rng.randf_range(0.08, 0.16)
+		if _hollow and i % 2 != 0:
+			continue
+		var blossom_node := Scenery.orb(self, blossom_size, at + Vector3.UP * 0.08, Scenery.material(blossom, 0.15))
+		blossom_node.name = "ScatterBlossom"
 
 
 func _authored_mesh(path: String) -> Mesh:
@@ -490,13 +531,17 @@ func _build_petals() -> void:
 		if at == Vector3(INF, INF, INF):
 			continue
 		var yaw := rng.randf_range(0, TAU)
+		var petal_tint := palette[rng.randi_range(0, palette.size() - 1)]
+		if _hollow and i % 4 != 0:
+			continue
 		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw), at + Vector3.UP * 0.012))
-		multi.set_instance_color(placed, palette[rng.randi_range(0, palette.size() - 1)])
+		multi.set_instance_color(placed, petal_tint)
 		placed += 1
 	multi.visible_instance_count = placed
 	if _discard_layers:
 		return
 	var node := MultiMeshInstance3D.new()
+	node.name = "ScatterPetals"
 	node.multimesh = multi
 	node.material_override = surface
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -541,6 +586,7 @@ func _build_ridge_ring(count: int, near: float, far: float, low_y: float, high_y
 			Basis(Vector3.UP, angle).scaled(Vector3(scale, rng.randf_range(5.0, 12.0), scale * 0.8)), at))
 		multi.set_instance_color(i, base.lerp(grass, rng.randf_range(0.0, 0.3)))
 	var node := MultiMeshInstance3D.new()
+	node.name = "ScatterRidgeNear" if is_equal_approx(near, 56.0) else "ScatterRidgeFar"
 	node.multimesh = multi
 	node.material_override = _ridge_material(_haze_color(sky, grass))
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -600,6 +646,7 @@ func _build_clouds() -> void:
 			placed += 1
 	multi.visible_instance_count = placed
 	var node := MultiMeshInstance3D.new()
+	node.name = "ScatterClouds"
 	node.multimesh = multi
 	var surface := StandardMaterial3D.new()
 	surface.albedo_color = Color(0.94, 0.89, 0.80, 0.62)
@@ -625,7 +672,8 @@ func _build_fireflies() -> void:
 	if zone_id == "meadow":
 		at = Vector3(0, 1.2, 4.0)
 	var flies := CPUParticles3D.new()
-	flies.amount = 30
+	flies.name = "ScatterFireflies"
+	flies.amount = 12 if _hollow else 30
 	flies.lifetime = 6.0
 	flies.preprocess = 6.0
 	flies.emitting = true

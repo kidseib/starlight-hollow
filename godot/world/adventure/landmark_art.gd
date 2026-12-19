@@ -425,9 +425,12 @@ static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts)
 	# Collision is code-owned on both paths so the authored base stays solid and
 	# the missing-model fallback keeps the old footprint.
 	_solid(landmark, _cylinder(1.9, 0.5), Vector3(0, 0.25, 0), "MoonBase")
+	var orbits := Node3D.new()
+	orbits.name = "MoonOrbits"
+	landmark.add_child(orbits)
 	for i in 7:
 		var angle := TAU * i / 7.0
-		Scenery.orb(landmark, 0.12, Vector3(cos(angle) * 2.52, 2.30 + sin(angle) * 2.52, 0), glow)
+		Scenery.orb(orbits, 0.12, Vector3(cos(angle) * 2.52, 2.30 + sin(angle) * 2.52, 0), glow)
 	var light := OmniLight3D.new()
 	light.light_color = Color("#ffdda0")
 	light.light_energy = 0.85

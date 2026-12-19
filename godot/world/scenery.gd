@@ -26,6 +26,7 @@ static func material(color: Color, glow: float = 0.0) -> StandardMaterial3D:
 
 static func _material_make(color: Color, glow: float = 0.0) -> StandardMaterial3D:
 	var result := StandardMaterial3D.new()
+	result.set_meta("scenery_plain", true)
 	result.albedo_color = color
 	result.roughness = 0.90
 	result.metallic = 0.0

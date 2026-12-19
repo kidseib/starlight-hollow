@@ -25,6 +25,8 @@ var lanterns: Array[Dictionary] = []
 var celebration := -1.0
 var page_post: ZapTarget
 var pattern_seen := false
+## 445: trimmed court, batched static pieces.
+var court: Node3D = null
 
 
 func build(progress: AdventureSave, height_at: Callable) -> void:
@@ -129,7 +131,7 @@ func _lantern(at: Array, size: float, color: Color, action := Callable()) -> Nod
 		stand.add_child(target)
 		target.position.y = size
 		target.zapped.connect(action)
-	lanterns.append({"paper": paper, "awake": awake, "asleep": asleep, "target": target})
+	lanterns.append({"paper": paper, "awake": awake, "asleep": asleep, "target": target, "stand": stand, "model": model})
 	RenderStyle.blob_shadow(stand, size * 0.64, 0.17)
 	return stand
 
@@ -174,14 +176,18 @@ func _build_court() -> void:
 	var stone := Scenery.material(Color("#bd9c9e"))
 	var luminous := Scenery.material(Color("#ffcf90"), 0.56)
 	var quiet := Scenery.material(Color("#b2a0b5"))
-	for at: Array in [[-2,0,29.5],[-3.4,0,28.3],[-4.2,0,27],[-4.7,0,25.9],
-			[-6.2,0,22.7],[-6.3,0,20.2],[-5.7,0,17.4],[-4.3,0,14.4],[-2.6,0,11.7]]:
+	# 445: the court walk is five pavers with five embers (was nine and nine) and
+	# the two decorative court lanterns stand at the wish end (was four).
+	court = Node3D.new()
+	court.name = "WishingCourt"
+	add_child(court)
+	for at: Array in [[-2,0,29.5],[-4.2,0,27],[-6.2,0,22.7],[-5.7,0,17.4],[-2.6,0,11.7]]:
 		var point := _point(at)
-		var paver := Scenery.column(self, 0.52, 0.09, point + Vector3.UP * 0.03, stone, 7)
+		var paver := Scenery.column(court, 0.52, 0.09, point + Vector3.UP * 0.03, stone, 7)
 		paver.scale.z = 0.78
 		path.append(Scenery.orb(self, 0.096, point + Vector3(-0.49, 0.14, 0.19), quiet))
 		path[-1].set_meta("warm", luminous)
-	for at: Array in [[-4.7,0,10.9],[4.7,0,10.9],[-4.7,0,4.8],[4.8,0,4.8]]:
+	for at: Array in [[-4.7,0,10.9],[4.7,0,10.9]]:
 		_lantern(at, 0.67, Color("#f9bf9a"))
 	garland = Node3D.new()
 	add_child(garland)
@@ -191,8 +197,8 @@ func _build_court() -> void:
 		Scenery.column(garland, 0.11, 3.65, foot + Vector3.UP * 1.825, walnut, 9)
 		Scenery.orb(garland, 0.13, foot + Vector3.UP * 3.69, luminous)
 	var ground_y: float = ground.call(0.0, 3.7)
-	for i in 14:
-		var t := float(i) / 13.0
+	for i in 8:
+		var t := float(i) / 7.0
 		var p := Vector3(lerpf(-3.8, 3.8, t), ground_y + 3.50 - sin(PI * t) * 0.42, 3.70)
 		Scenery.orb(garland, 0.115, p, luminous)
 	constellations = Node3D.new()
@@ -231,6 +237,24 @@ func _build_book() -> void:
 	nameplate.position.y = 1.78
 	nameplate.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	book.add_child(nameplate)
+
+
+## 445: batch the static Hollow pieces once the island is built. Sources stay
+## in the tree hidden so visibility toggles (garland, book) keep working; the
+## paper of each lantern and the bell surfaces are left out because their
+## material_override toggles.
+func batch_static() -> void:
+	if court != null:
+		StaticGeometryBatch.merge_group(court)
+	if garland != null:
+		StaticGeometryBatch.merge_group(garland)
+	if book != null:
+		StaticGeometryBatch.merge_group(book)
+	for entry: Dictionary in lanterns:
+		var model = entry.get("model")
+		var paper = entry.get("paper")
+		if model is Node3D and paper != null:
+			StaticGeometryBatch.merge_group(model as Node3D, false, [paper])
 
 
 func _light_welcome() -> void:

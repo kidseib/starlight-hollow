@@ -243,6 +243,7 @@ func _ready() -> void:
 		if art:
 			stage_art = art.instantiate()
 			add_child(stage_art)
+	var cove_look := 0
 	for spec: Dictionary in definition.stations + definition.puzzles:
 		if spec.id == "meadow-shape":
 			continue
@@ -250,6 +251,10 @@ func _ready() -> void:
 		lesson.name = spec.id
 		lesson.help_after = checkpoint.help_after(spec.get("study", ""))
 		lesson.setup(spec, catalog, accent, checkpoint.solved.has(spec.id), int(checkpoint.pages.get(spec.id, 0)))
+		if id == "cove":
+			# 445: the eight Cove booths take five harbour looks in order.
+			lesson.harbour_look = cove_look % 5
+			cove_look += 1
 		if id == "meadow" and spec.id == "meadow-color":
 			lesson.rotation.y = -0.92
 		elif lesson.position.z > 8 and spec.has("subject") and not spec.has("reward"):
@@ -449,6 +454,8 @@ func _batch_static_art() -> void:
 		return
 	if id == "cove":
 		_batch_cove_actor_static()
+	if id == "hollow":
+		_hollow_static_batch()
 	for lesson in lessons:
 		var moving: Array = []
 		for part in [lesson.beacon, lesson.practice_ring]:
@@ -493,6 +500,71 @@ func _batch_cove_actor_static() -> void:
 		moving.append_array(lesson.markers)
 		moving.append_array(lesson.step_pads)
 		StaticBatch.merge_group(lesson, true, moving)
+
+
+## 445: Hollow batches its static props and shares its plain base materials
+## into one set so the same colour is one material instance across the zone.
+## `STARLIGHT_QA_NO_MERGE=1` already skips this whole deferred pass.
+func _hollow_static_batch() -> void:
+	if not is_inside_tree() or id != "hollow":
+		return
+	if is_instance_valid(wishing_lights) and wishing_lights.has_method("batch_static"):
+		wishing_lights.batch_static()
+	if is_instance_valid(landmark):
+		var orbits := landmark.find_child("MoonOrbits", false, false) as Node3D
+		if orbits != null:
+			StaticBatch.merge_group(orbits)
+	# Batch the imported island art by exact material (the terrain shader and
+	# every animated or transparent piece is left alone by StaticBatch).
+	if terrain_root != null:
+		var report: Dictionary = StaticBatch.merge_group(terrain_root)
+		print("HollowTerrainBatch sources=%d nodes=%d" % [int(report.sources), int(report.nodes)])
+	# One shared instance per exact base material, so the roughly 200 base
+	# materials of the Hollow collapse into one small shared set.
+	var shared := {}
+	for node in find_children("*", "MeshInstance3D", true, false):
+		var item := node as MeshInstance3D
+		if item == null or item.mesh == null:
+			continue
+		for s in item.mesh.get_surface_count():
+			var mat: Material = item.get_surface_override_material(s)
+			if mat == null:
+				mat = item.get_active_material(s)
+			if not (mat is BaseMaterial3D):
+				continue
+			var key := _material_key(mat)
+			if not shared.has(key):
+				shared[key] = mat
+			elif shared[key] != mat:
+				if item.material_override == mat:
+					item.material_override = shared[key]
+				else:
+					item.set_surface_override_material(s, shared[key])
+	var overrides := {}
+	for node in find_children("*", "GeometryInstance3D", true, false):
+		var gi := node as GeometryInstance3D
+		if gi == null or gi.material_override == null:
+			continue
+		var om := gi.material_override
+		if not (om is BaseMaterial3D):
+			continue
+		var okey := _material_key(om)
+		if not shared.has(okey):
+			shared[okey] = om
+		elif shared[okey] != om:
+			gi.material_override = shared[okey]
+	print("HollowMaterials shared=%d" % shared.size())
+
+
+func _material_key(material: Material) -> String:
+	var key := material.get_class()
+	for prop in material.get_property_list():
+		if int(prop.usage) & PROPERTY_USAGE_STORAGE == 0:
+			continue
+		if prop.name in ["resource_name", "resource_path", "resource_local_to_scene", "script"]:
+			continue
+		key += "|%s=%s" % [prop.name, str(material.get(prop.name))]
+	return key
 
 
 ## 215: the glade has one view a child reaches only by walking to the south-east
@@ -3561,6 +3633,8 @@ func _add_cove_read_356() -> void:
 	# 2. Rock shelves at the water edge and sea rocks in the shallows.
 	var shelf_places: Array = []
 	var rock_places: Array = []
+	# 445: rim rocks 51 -> 24: a shelf and a sea rock every 0.52 rad (12 each),
+	# no extra far scatter; the jetty gap stays clear.
 	var angle := -PI
 	while angle < PI:
 		var a := angle + rng.randf_range(-0.05, 0.05)
@@ -3571,11 +3645,7 @@ func _add_cove_read_356() -> void:
 			shelf_places.append([Vector3(COVE_CENTRE.x + cos(a) * shelf_r, COVE_SEA_LEVEL - 0.16, COVE_CENTRE.y + sin(a) * shelf_r), rng.randf_range(0.0, TAU), Vector3.ONE * rng.randf_range(0.8, 1.3)])
 			var rock_r := shore + rng.randf_range(1.8, 6.0)
 			rock_places.append([Vector3(COVE_CENTRE.x + cos(a + 0.12) * rock_r, COVE_SEA_LEVEL - 0.12, COVE_CENTRE.y + sin(a + 0.12) * rock_r), rng.randf_range(0.0, TAU), Vector3.ONE * rng.randf_range(0.7, 1.35)])
-		angle += 0.27
-	for i in 7:
-		var a2 := rng.randf_range(-PI, PI)
-		var r2 := _cove_shore_radius(a2) + rng.randf_range(8.0, 15.0)
-		rock_places.append([Vector3(COVE_CENTRE.x + cos(a2) * r2, COVE_SEA_LEVEL - 0.15, COVE_CENTRE.y + sin(a2) * r2), rng.randf_range(0.0, TAU), Vector3.ONE * rng.randf_range(0.9, 1.5)])
+		angle += 0.52
 	_cove_multimesh("CoveRockShelves", "res://assets/models/cove-rock-shelf.glb", shelf_places, mat)
 	_cove_multimesh("CoveSeaRocks", "res://assets/models/cove-sea-rock.glb", rock_places, mat)
 
@@ -3603,25 +3673,32 @@ func _add_cove_read_356() -> void:
 			else:
 				shell_places.append([Vector3(px, gy + 0.01, pz), yaw, Vector3.ONE * sc])
 			strand_i += 1
-		strand_angle += 0.14
+		# 445: strand 33 -> about 15: one strand spot every 0.30 rad instead of 0.14.
+		strand_angle += 0.30
 	_cove_multimesh("CoveStrandDriftwood", "res://assets/models/cove-driftwood.glb", drift_places, mat)
 	_cove_multimesh("CoveStrandWeed", "res://assets/models/cove-weed.glb", weed_places, mat)
 	_cove_multimesh("CoveStrandShells", "res://assets/models/cove-shell.glb", shell_places, mat)
 
-	# 4. Harbour shapes around the lighthouse: a rowboat pulled up, net poles
-	#    drying on the green, and a low jetty on the north shore behind it.
+	# 4. Harbour vignette around the lighthouse: the pulled-up rowboat and three
+	#    net poles drying in a tight arc beside it (445: one arrangement instead
+	#    of four poles scattered across the green), plus the low north jetty.
 	var boat_at := Vector2(7.5, 21.0)
 	if _cove_spot_clear(boat_at, path_pts, keep, 4.8, 0.4):
 		var boat := _cove_model("CoveRowboat", "res://assets/models/cove-rowboat.glb",
 			Vector3(boat_at.x, _cove_ground(boat_at.x, boat_at.y) + 0.05, boat_at.y), 0.55, 1.0, mat)
 		if boat != null:
 			boat.rotation.z = 0.06
-	var net_spots := [Vector2(10.8, 18.6), Vector2(12.0, 20.9), Vector2(12.8, 23.3), Vector2(13.2, 25.7)]
+	var net_spots := [Vector2(9.3, 19.9), Vector2(10.0, 21.3), Vector2(8.9, 23.0)]
 	var net_places: Array = []
 	for spot: Vector2 in net_spots:
 		if _cove_spot_clear(spot, path_pts, keep, 4.0):
 			net_places.append([Vector3(spot.x, _cove_ground(spot.x, spot.y), spot.y), atan2(-spot.x, 14.0 - spot.y), Vector3.ONE])
-	_cove_multimesh("CoveNetPoles", "res://assets/models/cove-net-pole.glb", net_places, mat)
+	var net_node := _cove_multimesh("CoveNetPoles", "res://assets/models/cove-net-pole.glb", net_places, mat)
+	if net_node != null:
+		var net_spots_built: Array = []
+		for pl in net_places:
+			net_spots_built.append(pl[0])
+		net_node.set_meta("placements", net_spots_built)
 	_cove_model("CoveJetty", "res://assets/models/cove-jetty.glb", Vector3(4.0, 0.45, -50.0), PI * 0.5, 1.0, mat)
 	print("COVE_READ_356 shelves=%d rocks=%d drift=%d weed=%d shell=%d nets=%d" % [
 		shelf_places.size(), rock_places.size(), drift_places.size(), weed_places.size(),

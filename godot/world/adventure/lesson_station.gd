@@ -52,6 +52,12 @@ var beat_player: AudioStreamPlayer3D
 var beat_audio := {}
 var focused := true
 var focus_layers := {}
+## 445: the Cove booths are restyled as five harbour looks (frame colour plus
+## small trim pieces on the beam and the base). -1 means the plain wood booth
+## every other zone keeps. Set before add_child().
+var harbour_look := -1
+var harbour_trim := -1
+var harbour_wood := Color.WHITE
 ## Non-empty when this stop teaches by doing instead of by zapping an answer
 ## row. "carry" lessons put loose stones in the world and ask the child to bring
 ## the right one to the hollow; "step" lessons put letter stones on the ground
@@ -112,7 +118,28 @@ func _ready() -> void:
 	_build_answer_sparkle()
 	_settle_on_ground()
 	_add_base_collision()
-	var wood := Scenery.material(Color("#8a5b3c"))
+	var wood_color := Color("#8a5b3c")
+	var leaf_color := Color("#5c9a5e")
+	if harbour_look >= 0:
+		harbour_trim = harbour_look % 5
+		match harbour_trim:
+			0:
+				wood_color = Color("#6f5a3e")
+				leaf_color = Color("#d9c38b")
+			1:
+				wood_color = Color("#3f7d84")
+				leaf_color = Color("#ffe2b0")
+			2:
+				wood_color = Color("#8a5b3c")
+				leaf_color = Color("#ffcf7a")
+			3:
+				wood_color = Color("#3f4f7a")
+				leaf_color = Color("#fff1cf")
+			_:
+				wood_color = Color("#6d5a8a")
+				leaf_color = Color("#b9e7ff")
+	harbour_wood = wood_color
+	var wood := Scenery.material(wood_color)
 	var stone := Scenery.material(Color("#b9aa92"))
 	var ink := Scenery.material(Color("#3e342f"))
 	var cream := Scenery.material(Color("#fff1cf"))
@@ -152,8 +179,9 @@ func _ready() -> void:
 		Scenery.orb(self, 0.17, Vector3(side * 1.62, beam_y + 0.06, -0.9), stone)
 	Scenery.box(self, Vector3(3.62, 0.16, 0.20), Vector3(0, beam_y, -0.9), wood)
 	Scenery.box(self, Vector3(3.30, 0.10, 0.26), Vector3(0, beam_y + 0.14, -0.9), stone)
+	var leaf_mat := Scenery.material(leaf_color)
 	for i in 7:
-		var leaf := Scenery.orb(self, 0.10, Vector3(-1.55 + i * 0.52, beam_y + 0.27 + sin(i * 1.7) * 0.07, -0.9), Scenery.material(Color("#5c9a5e")))
+		var leaf := Scenery.orb(self, 0.10, Vector3(-1.55 + i * 0.52, beam_y + 0.27 + sin(i * 1.7) * 0.07, -0.9), leaf_mat)
 		leaf.scale = Vector3(1.35, 0.55, 0.75)
 	Scenery.column(self, 0.018, 0.42, Vector3(0, beam_y - 0.22, -0.9), stone, 5)
 	beacon = Scenery.orb(self, 0.20, Vector3(0, beam_y - 0.55, -0.9), bright_surface)
@@ -167,6 +195,8 @@ func _ready() -> void:
 	# The pattern is the question, so it must exist for a body verb too. The old
 	# physical early return dropped it, which would have turned "what comes
 	# next?" into an unanswerable guess.
+	if harbour_trim >= 0:
+		_build_harbour_trim(wood, stone, ink)
 	_build_pattern_card()
 	if not physical.is_empty():
 		_build_physical()
@@ -207,6 +237,57 @@ func _ready() -> void:
 			"tap": _beat_tone(710.0, 0.12, 0.45)}
 	if solved:
 		_finish_visuals()
+
+
+## 445: small harbour trims fixed to the beam and the base of a Cove booth.
+## Decoration only: no hitboxes and no colliders, so every station interaction,
+## approach line and save id is unchanged. Each look has its own silhouette so
+## the eight booths stop reading as eight identical boxes.
+func _build_harbour_trim(wood: Material, stone: Material, ink: Material) -> void:
+	var made: Array[MeshInstance3D] = []
+	match harbour_trim:
+		0:
+			# Net mender: rope coil on the beam and three coral net floats.
+			for i in 3:
+				made.append(Scenery.orb(self, 0.13, Vector3(-1.25 + i * 1.25, 3.58, -0.86), Scenery.material(Color("#e46c74"))))
+			var coil := Scenery.ring(self, 0.30, 0.07, Vector3(1.95, 1.32, -0.82), Scenery.material(Color("#d9c38b")))
+			coil.rotation.x = PI * 0.5
+			made.append(coil)
+			made.append(Scenery.column(self, 0.05, 1.05, Vector3(1.95, 0.78, -0.84), wood, 6))
+		1:
+			# Shell stall: three scallop shells on the beam and a dish ring.
+			for i in 3:
+				var shell := Scenery.orb(self, 0.15, Vector3(-1.3 + i * 1.3, 3.58, -0.86), Scenery.material(Color("#ffd9b0") if i != 1 else Color("#ffb9a8")))
+				shell.scale = Vector3(1.25, 0.55, 0.6)
+				made.append(shell)
+			var dish := Scenery.ring(self, 0.42, 0.06, Vector3(-1.9, 0.10, 0.7), Scenery.material(Color("#ffe2b0")))
+			dish.rotation.x = PI * 0.5
+			made.append(dish)
+			made.append(Scenery.orb(self, 0.16, Vector3(-1.9, 0.14, 0.7), Scenery.material(Color("#ffb9a8"))))
+		2:
+			# Lantern keeper: two little warm paper lanterns hang under the beam.
+			for side in [-1.0, 1.0]:
+				made.append(Scenery.column(self, 0.018, 0.30, Vector3(side * 1.05, 3.42, -0.86), stone, 5))
+				made.append(Scenery.orb(self, 0.15, Vector3(side * 1.05, 3.18, -0.86), Scenery.material(Color("#ffd36e"), 0.85)))
+				made.append(Scenery.ring(self, 0.16, 0.03, Vector3(side * 1.05, 3.32, -0.86), stone))
+		3:
+			# Mast and sail: a cream sail pair on a short centre mast.
+			made.append(Scenery.column(self, 0.035, 0.55, Vector3(0, 3.85, -0.9), wood, 6))
+			for side in [-1.0, 1.0]:
+				var sail := Scenery.box(self, Vector3(0.82, 0.40, 0.06), Vector3(side * 0.50, 3.62, -0.88), Scenery.material(Color("#fff1cf")))
+				sail.rotation.z = side * 0.14
+				made.append(sail)
+			made.append(Scenery.orb(self, 0.09, Vector3(0, 4.16, -0.9), Scenery.material(Color("#ffd36e"), 0.6)))
+		_:
+			# Tide chart: three pale wave beads on the beam and two ink rings.
+			for i in 3:
+				made.append(Scenery.orb(self, 0.12, Vector3(-1.2 + i * 1.2, 3.60, -0.86), Scenery.material(Color("#a9d8ff"), 0.25)))
+			for i in 2:
+				var arc := Scenery.ring(self, 0.34 - i * 0.09, 0.05, Vector3(-1.75, 0.08, 0.75 + i * 0.16), ink)
+				arc.rotation.x = PI * 0.5
+				made.append(arc)
+	for i in made.size():
+		made[i].name = "HarbourTrim%d" % i
 
 
 func _build_pattern_card() -> void:
