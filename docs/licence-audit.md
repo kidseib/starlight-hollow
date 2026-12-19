@@ -243,3 +243,20 @@ pack mesh ships as it comes. The six extracted 128x128 atlases
 (`falls-friends_<Name>.png`, `peaks-friends_<Name>.png`) are project-painted.
 Base, author, licence links, source paths and every edit are logged in
 `godot/ASSET_CREDITS.md`.
+
+Updated 19 December 2026 (piece 460): the last six zone friends
+(`godot/assets/models/meadow-friends.glb`, `words-friends.glb` and
+`hollow-friends.glb`) are rebuilt as one-mesh, one-material,
+one-128x128-atlas models from Quaternius Stylized Nature MegaKit (`Petal_2`,
+`Mushroom_Common`, `Clover_2`, `Petal_1`, `Plant_1_Big`; Quaternius, CC0 1.0
+Universal) and KayKit Adventurers Character Pack 2.0 FREE (`spellbook_open`;
+Kay Lousberg, CC0 1.0) by `godot/tools/build_meadow_puffs_460.py`,
+`godot/tools/build_words_puffs_460.py` and
+`godot/tools/build_hollow_puffs_460.py` on the shared
+`godot/tools/puffs_454_lib.py`. The outputs stay project-owned (MIT), the pack
+files are not committed and no pack mesh ships as it comes. The six extracted
+128x128 atlases (`meadow-friends_<Name>.png`, `words-friends_<Name>.png`,
+`hollow-friends_<Name>.png`) are project-painted. Base, author, licence links,
+source paths and every edit are logged in `godot/ASSET_CREDITS.md`. The same
+pass corrects the `godot/ASSET_CREDITS.md` piece 456 builder byte sizes to
+6,131 B and 5,408 B and records the piece 460 allowlist at 2,240 entries.

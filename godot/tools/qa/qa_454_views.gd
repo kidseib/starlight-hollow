@@ -1,7 +1,7 @@
 extends "res://tools/qa/qa_base.gd"
 
-## Piece 454 / 456 scratch capture: before/after stills of the Grove, Cove,
-## Falls and Peaks Puffs
+## Piece 454 / 456 / 460 scratch capture: before/after stills of all 20 zone
+## Puffs (Meadow, Grove, Words, Cove, Falls, Peaks, Hollow)
 ## (third-person in-zone frame at a fixed stand in front of each Puff), the
 ## fixed-stand draw/primitives read per zone, and the live runtime model read
 ## (tris, surfaces, materials, textured surfaces) per Puff. Windowed D3D12
@@ -13,11 +13,15 @@ extends "res://tools/qa/qa_base.gd"
 ##   --script res://tools/qa/qa_454_views.gd -- <out dir>
 
 const STAND_DIST := 3.0
+const ZONES := ["meadow", "grove", "words", "cove", "falls", "peaks", "hollow"]
 const PUFFS := {
+	"meadow": ["Friend1"],
 	"grove": ["Friend0", "Friend1", "Friend2", "Friend3"],
+	"words": ["Friend0", "Friend1", "Friend2"],
 	"cove": ["Friend0", "Friend1", "Friend2", "Friend3"],
 	"falls": ["Friend0", "Friend1", "Friend2"],
 	"peaks": ["Friend0", "Friend1", "Friend2"],
+	"hollow": ["Friend0", "Friend1"],
 }
 
 
@@ -36,7 +40,7 @@ func _scenario() -> void:
 		game.hud.visible = false
 	print("V454_ENV adapter=%s api=%s window=%s warm=12" % [
 		RenderingServer.get_video_adapter_name(), RenderingServer.get_video_adapter_api_version(), str(root.size)])
-	for zone in ["grove", "cove", "falls", "peaks"]:
+	for zone in ZONES:
 		if not await _go(zone):
 			print("V454_FAIL zone=%s" % zone)
 			continue
@@ -54,7 +58,9 @@ func _scenario() -> void:
 			var fp := friend.global_position
 			var sx := fp.x + 0.35
 			var sz := fp.z + STAND_DIST
-			var g: float = island._ground_at(sx, sz)
+			var g: float = island._terrain_height(sx, sz)
+			if g == INF:
+				g = island._ground_at(sx, sz)
 			explorer.global_position = Vector3(sx, g + 0.12, sz)
 			explorer.velocity = Vector3.ZERO
 			explorer.third_person = true
@@ -64,15 +70,31 @@ func _scenario() -> void:
 			await _seconds(0.7)
 			_aim_at(target)
 			explorer.camera.make_current()
+			# Settle the chase camera until it stops moving, so the before and
+			# after reads share the same camera position regardless of frame rate.
+			# Freeze the body and step the chase camera with a fixed delta until it
+			# settles, so before and after share the same camera to the micrometre.
+			explorer.set_physics_process(false)
+			explorer.global_position = Vector3(sx, g + 0.12, sz)
+			explorer.velocity = Vector3.ZERO
+			var last_pos := Vector3(1e9, 1e9, 1e9)
+			for settle in 900:
+				_aim_at(target)
+				explorer._update_chase_camera(1.0 / 60.0)
+				var now_pos: Vector3 = explorer.camera.global_position
+				if now_pos.distance_to(last_pos) < 0.000001:
+					break
+				last_pos = now_pos
 			await _frames(12)
 			_aim_at(target)
 			await _frames(12)
 			await _capture("%s-%s" % [zone, fid])
+			explorer.set_physics_process(true)
 			var cam: Camera3D = explorer.camera
 			var draws := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
 			var prims := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 			var objs := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)
-			print("V454_STILL %s %s soldier=(%.2f,%.2f) puff=(%.2f,%.2f) cam=(%.2f,%.2f,%.2f) draws=%d prims=%d objects=%d" % [
+			print("V454_STILL %s %s soldier=(%.2f,%.2f) puff=(%.2f,%.2f) cam=(%.4f,%.4f,%.4f) draws=%d prims=%d objects=%d" % [
 				zone, fid, sx, sz, fp.x, fp.z, cam.global_position.x, cam.global_position.y, cam.global_position.z, draws, prims, objs])
 			if i == 0:
 				print("V454_FIXED %s stand=(%.2f,%.2f) look_at=(%.2f,%.2f) draws=%d prims=%d objects=%d" % [

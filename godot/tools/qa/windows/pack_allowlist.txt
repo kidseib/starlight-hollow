@@ -230,6 +230,8 @@
 .godot/imported/hollow-found-boat.ogg-e9a49823cdc099fdf7dc1f61edf60f1d.oggvorbisstr
 .godot/imported/hollow-found-starwell.ogg-83566942c22148ee37ad739a9b2184b2.oggvorbisstr
 .godot/imported/hollow-friends.glb-2d297735916827101387c1c4b875cce2.scn
+.godot/imported/hollow-friends_DewdropPuff.png-d04414a3f6c3645334fa374aae2aeecf.ctex
+.godot/imported/hollow-friends_LanternMoth.png-1bada15779a0d4ff5372feb0b71f74b3.ctex
 .godot/imported/hollow-gate-52990ce4.ogg-86eca0cf416574f6a06c7650cbac2ae1.oggvorbisstr
 .godot/imported/hollow-gate-b5016690.ogg-8b871a6c3da4aaa2571be1d70c4275b9.oggvorbisstr
 .godot/imported/hollow-hint-bells.ogg-c7fb0b88a12efb02baf9cf76586948dd.oggvorbisstr
@@ -507,6 +509,7 @@
 .godot/imported/meadow-arch.ogg-83e8da99f82765d211453880dfd674f2.oggvorbisstr
 .godot/imported/meadow-curios.glb-8110d73545e440035ea0f1dbf7eb42d8.scn
 .godot/imported/meadow-friends.glb-9af1fea64c867b3f3630c606e3c5749d.scn
+.godot/imported/meadow-friends_BumblePuff.png-0dcca674f2004ac857f56afaa9c2947b.ctex
 .godot/imported/meadow-path-lantern-unlit.glb-339080383f380de2786ed55830e18c26.scn
 .godot/imported/meadow-path-lantern.glb-0c3a08c9982f8450e4760db0aec642a0.scn
 .godot/imported/meadow-pond-bridge.glb-f26fad37a5eb2cad4e0fb658acdc5321.scn
@@ -1007,6 +1010,9 @@
 .godot/imported/wishing_lantern.glb-017fd0956a7adfc803dfede03bc36665.scn
 .godot/imported/words-curios.glb-12ad661a459c0b9b7f742b70bbe65f09.scn
 .godot/imported/words-friends.glb-84545632da0fed2b0c83a875cecc3731.scn
+.godot/imported/words-friends_CommaPuff.png-40864d16a57cdd96eb8682ed0dbd6569.ctex
+.godot/imported/words-friends_PagePuff.png-8f34087757926154702afd4c0b546d6a.ctex
+.godot/imported/words-friends_SongPuff.png-baf737ddd7f6fe538021b219d13d1a04.ctex
 .godot/imported/words-puzzles.glb-ff88d1124d33c033199a02addc45d01c.scn
 .godot/imported/words-storysong-arch.glb-8c876683a28cb1e6707ce4d03822d4cb.scn
 .godot/imported/words.glb-c0d4627c2b953d0fcfdb23491eeee1e4.scn
@@ -1927,6 +1933,8 @@ assets/models/grove.glb.import
 assets/models/guardian_alpha10.glb.import
 assets/models/hollow-curios.glb.import
 assets/models/hollow-friends.glb.import
+assets/models/hollow-friends_DewdropPuff.png.import
+assets/models/hollow-friends_LanternMoth.png.import
 assets/models/hollow-puzzles.glb.import
 assets/models/hollow.glb.import
 assets/models/honey_sculpt.glb.import
@@ -1938,6 +1946,7 @@ assets/models/market-lantern-spire.glb.import
 assets/models/market-spice-jar.glb.import
 assets/models/meadow-curios.glb.import
 assets/models/meadow-friends.glb.import
+assets/models/meadow-friends_BumblePuff.png.import
 assets/models/meadow-path-lantern-unlit.glb.import
 assets/models/meadow-path-lantern.glb.import
 assets/models/meadow-pond-bridge.glb.import
@@ -1981,6 +1990,9 @@ assets/models/storysong-stage.glb.import
 assets/models/wishing_lantern.glb.import
 assets/models/words-curios.glb.import
 assets/models/words-friends.glb.import
+assets/models/words-friends_CommaPuff.png.import
+assets/models/words-friends_PagePuff.png.import
+assets/models/words-friends_SongPuff.png.import
 assets/models/words-puzzles.glb.import
 assets/models/words-storysong-arch.glb.import
 assets/models/words.glb.import

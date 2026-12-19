@@ -552,7 +552,7 @@ def build_family(puffs, out_glb, atlas_dir, family):
             m.verts = [(v[0], v[1], v[2] - min_z) for v in m.verts]
         mn, mx = bounds(m.verts)
         body = finish_object("Body", m, material)
-        root = bpy.data.objects.new("Friend%d" % index, None)
+        root = bpy.data.objects.new(spec["id"], None)
         bpy.context.collection.objects.link(root)
         body.parent = root
         roots.append(root)

@@ -1,8 +1,8 @@
 extends "res://tools/qa/qa_base.gd"
 
-## Piece 454 / 456: the rebuilt Letterleaf Grove, Pebblecount Cove, Tallybrook
-## Falls and Pattern Peaks Puffs. Guards the contract of the one-mesh Puffs
-## (four Grove, four Cove, three Falls, three Peaks):
+## Piece 454 / 456 / 460: the rebuilt zone Puffs in all seven zones. Guards the
+## contract of the one-mesh Puffs (one Meadow, four Grove, three Words, four
+## Cove, three Falls, three Peaks, two Hollow = 20 Puffs):
 ##   - GLB: four FriendN roots (Friend0..3), each with one mesh node `Body`,
 ##     one surface, one material, one 128x128 atlas, 0 animations,
 ##     1,800-3,200 triangles, 0.9-1.3 m wide, 0.85-1.35 m tall, origin at feet.
@@ -12,13 +12,22 @@ extends "res://tools/qa/qa_base.gd"
 ##     batched, id/position/fact clip are unchanged, and the zap target box
 ##     (2 x 1.7 x 2 at y 0.7) and keep-out cylinder (layer 1, r 0.78, h 1.5 at
 ##     y 0.75) are unchanged.
-##   - Grove keeps its Bramble beat tie to Friend3.
-## Fails loud on the old tree (old grove/cove friends GLBs: 15 meshes each,
+##   - Grove keeps its Bramble beat tie to Friend3 and Peaks its Snow beat tie
+##     to Friend0 (the CharacterBeat table in character_beat.gd).
+##   - Words keeps the Page Puff story tied to Friend1.
+## Fails loud on the old tree (old friends GLBs in every zone: 15 meshes each,
 ## no atlas).
 ##
 ## Run: qa.ps1 -Scenario tools/qa/qa_454_zone_puffs.gd
 
 const EXPECTED := {
+	# Piece 460: the Meadow, Words and Hollow Puffs.
+	"meadow": {
+		"file": "res://assets/models/meadow-friends.glb",
+		"friends": [
+			["Friend1", "BumblePuff", 21.0, -0.6268681149598287, 6.0, "creature-intro-d1fe1d55"],
+		],
+	},
 	"grove": {
 		"file": "res://assets/models/grove-friends.glb",
 		"friends": [
@@ -26,6 +35,14 @@ const EXPECTED := {
 			["Friend1", "FuzzlePuff", 22.0, -0.0331, 26.0, "creature-intro-afaab6a1"],
 			["Friend2", "VioletPuff", 6.0, -0.2895, -30.0, "creature-intro-678e40c5"],
 			["Friend3", "BramblePuff", 43.2, -0.2243, 19.4, "creature-intro-7297db9c"],
+		],
+	},
+	"words": {
+		"file": "res://assets/models/words-friends.glb",
+		"friends": [
+			["Friend0", "SongPuff", -38.0, -0.5858648358186995, -20.0, "creature-intro-64c0c53f"],
+			["Friend1", "PagePuff", 24.0, 0.09504310313082137, 26.0, "creature-intro-17c5f3c7"],
+			["Friend2", "CommaPuff", 6.0, 0.21959608103811998, -20.0, "creature-intro-1c3e2802"],
 		],
 	},
 	"cove": {
@@ -54,7 +71,15 @@ const EXPECTED := {
 			["Friend2", "DreamPuff", 2.0, -0.8029113660731818, -32.0, "creature-intro-ce806536"],
 		],
 	},
+	"hollow": {
+		"file": "res://assets/models/hollow-friends.glb",
+		"friends": [
+			["Friend0", "LanternMoth", -15.0, -0.5312178479669524, -4.0, "creature-intro-228580c0"],
+			["Friend1", "DewdropPuff", 16.0, -1.2116812383115723, 13.0, "creature-intro-23a70c56"],
+		],
+	},
 }
+const ZONES := ["meadow", "grove", "words", "cove", "falls", "peaks", "hollow"]
 # CharacterBeat ties that must stay unchanged: zone -> [friend, beat page id, story clip].
 const BEATS := {
 	"grove": ["Friend3", "grove-bramble-nap", "story-grove-bramble-nap"],
@@ -77,7 +102,7 @@ func _scenario() -> void:
 		if game.hud.get_node_or_null("FirstViewWarmupVeil") == null:
 			break
 		await _frames(1)
-	for zone in ["grove", "cove", "falls", "peaks"]:
+	for zone in ZONES:
 		_check_zone_files(zone)
 		await _check_zone_runtime(zone)
 	_complete()
@@ -267,6 +292,11 @@ func _check_zone_runtime(zone: String) -> void:
 		_check(keep_out != null and keep_out.collision_layer == 1 and is_equal_approx(cyl_r, 0.78) and is_equal_approx(cyl_h, 1.5) and is_equal_approx(cyl_y, 0.75),
 			"%s %s keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer %d, r %.2f, h %.2f, y %.2f)" % [zone, fid, keep_out.collision_layer if keep_out != null else -1, cyl_r, cyl_h, cyl_y])
 		print("QA454 %s %s %-12s tris=%d textures=%d extra_meshes=%d meta=%s" % [zone, fid, puff_name, body_tris, textured, extra_meshes, str(friend.has_meta("static_batch_nodes"))])
+	# Words Page Puff story: Words-only, tied to Friend1.
+	if zone == "words":
+		_check(island.get("page_puff_friend") == island.friends_by_id.get("Friend1"), "words keeps the Page Puff story tied to Friend1")
+		var story = island.get("page_story")
+		_check(story != null and is_instance_valid(story), "words still builds its PagePuffStory stand")
 	# CharacterBeat ties: Grove Bramble on Friend3, Peaks Snow on Friend0.
 	if BEATS.has(zone):
 		var beat_row: Array = BEATS[zone]

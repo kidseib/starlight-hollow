@@ -22,8 +22,9 @@ was changed in this piece.
   (12 new lines, sorted), `godot/ASSET_CREDITS.md` and `docs/licence-audit.md`
   rows added.
 - `tools/qa/qa_454_zone_puffs.gd` (same name, same single line before
-  `guard_fixture` in `run_suite.sh`; suite entries stay 90) now covers six
-  zones: Grove, Cove, Falls and Peaks. Its beat check now reads a table: Grove
+  `guard_fixture` in `run_suite.sh`; suite entries stay 90) now covers four
+  zones: Grove, Cove, Falls and Peaks (14 Puffs). Its beat check now reads a
+  table: Grove
   Bramble beat on `Friend3` (`grove-bramble-nap`), Peaks Snow beat on `Friend0`
   (`peaks-warm-inside`).
 - `tools/qa/qa_454_views.gd` (evidence only, not in the suite) extended to
@@ -67,9 +68,12 @@ triangle count equals the GLB count for every Puff (2,578 / 2,384 / 2,804
 Falls; 3,072 / 2,209 / 2,660 Peaks).
 
 Before (old GLB, same capture script's live read): 32 mesh nodes, 7,236
-triangles, 31 surfaces, 18 materials, 0 textured under each friend (the old
-15-mesh Puff plus the six runtime primitives, their materials and the shadow
-disc).
+triangles, 31 surfaces, 18 materials, 0 textured under each friend. The 32
+mesh nodes are 15 old Puff meshes + 6 runtime primitives + 10 batcher
+`StaticBatch0..9` nodes + 1 `ContactShadow`; 7,236 triangles = 2,260 (old Puff)
++ 1,448 (five 288-triangle orbs and one 8-triangle prism) + 3,528 (the 10
+batched copies). The 18 materials are the 15 old Puff materials plus the 3
+primitive materials; the batcher reuses them.
 
 Unchanged and asserted per Puff: content id, `at` position, fact clip
 (`creature-intro-7b103cac`, `42857801`, `468f7289` for Falls;
@@ -78,8 +82,9 @@ Unchanged and asserted per Puff: content id, `at` position, fact clip
 y 0.75, `ZapTarget` layer 2 with box 2 x 1.7 x 2 at y 0.7. Peaks keeps its Snow
 CharacterBeat tied to `Friend0` with page `peaks-warm-inside` and clip
 `story-peaks-warm-inside`; Grove still keeps its Bramble beat on `Friend3`.
-Peaks Dream Puff's browser (Words) Page beat is untouched by this piece; the
-suite's character_beats test covers it.
+The Page Puff story is Words-only and tied to Words `Friend1`; Peaks Dream
+Puff has no Page beat. The suite's character_beats test covers the Words Page
+Puff story and the Peaks Snow character beat.
 
 ## Draws and primitives at a fixed stand
 
@@ -123,7 +128,7 @@ Evidence script `tools/qa/qa_454_views.gd` (not in the suite).
   `pass-lines=4240`, `fail-lines=0`, `exit=0`, `verdict=SUITE PASSED`.
   `zone_puffs.log`: 335 PASS, 0 FAIL. `guard_fixture` failed loud as designed
   (unguarded fixture probe), which the suite expects. Suite entries stay 90:
-  the existing `zone_puffs` line now covers six zones. Previous green suite
+  the existing `zone_puffs` line now covers four zones and 14 Puffs. Previous green suite
   (piece 454): 90 entries, 4,093 pass lines, 0 failures.
 - First full run into `build/qa/456` (same commit `615f33c`, tree clean) ended
   `SUITE FAILED: 1 script(s)`: `settings_pad_touch` (`qa_197_settings.gd`)

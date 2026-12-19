@@ -368,10 +368,83 @@ pack-based species feature.
   `falls-friends_MintPuff.png` (1,409 B), `peaks-friends_SnowPuff.png`
   (1,390 B), `peaks-friends_StarPuff.png` (1,360 B),
   `peaks-friends_DreamPuff.png` (1,398 B).
-- Builders: `tools/build_falls_puffs_456.py` (6,122 B) and
-  `tools/build_peaks_puffs_456.py` (5,409 B), project-owned (MIT). The old
+- Builders: `tools/build_falls_puffs_456.py` (6,131 B) and
+  `tools/build_peaks_puffs_456.py` (5,408 B), project-owned (MIT). The old
   15-mesh, 15-material untextured Puffs in these two GLBs are retired; the
   Meadow, Words and Hollow friend GLBs are untouched.
+
+## Zone Puffs (piece 460) — Sunbeam Meadow, Storysong Words and Lantern Hollow
+
+The remaining six zone friends (`assets/models/meadow-friends.glb`,
+`assets/models/words-friends.glb`, `assets/models/hollow-friends.glb`) are
+rebuilt from Quaternius Stylized Nature MegaKit and KayKit Adventurers 2.0
+pieces and reshaped to the Starlight Hollow family style with Blender 4.5.3
+(`tools/puffs_454_lib.py` plus `tools/build_meadow_puffs_460.py`,
+`tools/build_words_puffs_460.py` and `tools/build_hollow_puffs_460.py`). No
+pack piece ships as it comes; each pack mesh is triangulated, its UVs are
+remapped to one flat palette cell, and it is scaled, rotated and joined with
+modelled geometry (round body, cream belly, face, brows, cheeks, arms, shoes
+and trim) into one mesh. Each Puff keeps its species hue plus teal, cream and
+gold trim, and carries one pack-based species feature.
+
+- **Quaternius Stylized Nature MegaKit** (Standard FREE tier). Author:
+  Quaternius (@Quaternius, <https://quaternius.com/>),
+  <https://quaternius.itch.io/stylized-nature-megakit>. Licence: CC0 1.0
+  Universal. Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\quaternius-stylized-nature-megakit\glTF\`.
+  Pieces used in this build: `Petal_2.gltf` (Bumble Puff petal wings, two
+  copies), `Mushroom_Common.gltf` (Song Puff singing mushroom cap, decimated to
+  0.9), `Clover_2.gltf` (Comma Puff sleeper sprigs, two copies, decimated to
+  0.66), `Petal_1.gltf` (Lantern Moth petal wings, four copies) and
+  `Plant_1_Big.gltf` (Dewdrop Puff drooping leaf cap).
+- **KayKit Adventurers Character Pack 2.0 (FREE)**. Author: Kay Lousberg,
+  <https://www.kaylousberg.com/>, <https://kaylousberg.itch.io/kaykit-adventurers>.
+  Licence: CC0 1.0 (`License.txt` in the pack, creation date 22 October 2025).
+  Source path in the approved pack:
+  `C:\Users\error\freebuff\tools\cc0\kaykit-character-pack-adventurers\KayKit_Adventurers_2.0_FREE\Assets\gltf\`.
+  Piece used in this build: `spellbook_open.gltf` (Page Puff storybook on its
+  head). No KayKit Forest piece is used in this build.
+- Puff list (each: one mesh `Body`, one surface, one material `<Name> atlas`,
+  one 128x128 atlas, no animations; 3,200-triangle ceiling, 1,800-triangle
+  floor):
+  - Meadow `Friend1` Bumble Puff — golden yellow, two `Petal_2` petal wings on
+    its back, curled antennae with gold bead tips, two teal bee bands, gold
+    chest star.
+  - Words `Friend0` Song Puff — warm amber, `Mushroom_Common` singing cap, three
+    floating teal music notes, teal collar ring, gold chest star.
+  - Words `Friend1` Page Puff — cream, `spellbook_open` storybook on its head,
+    modelled cream page fans, gold bookmark ribbon, teal collar ring, gold
+    chest star.
+  - Words `Friend2` Comma Puff — warm brown sleeper, two `Clover_2` sprigs on
+    the crown, modelled belly comma mark, teal collar ring, gold chest star.
+  - Hollow `Friend0` Lantern Moth — warm amber, four `Petal_1` petal wings,
+    feathery antennae with gold bead tips, little hand lantern (starlight glow
+    in a gold ring frame), teal collar ring, gold chest star.
+  - Hollow `Friend1` Dewdrop Puff — teal-mint, `Plant_1_Big` drooping leaf cap
+    under a gold band, hanging dewdrop beads on the cap and belly, teal collar
+    ring, gold chest star.
+- `assets/models/meadow-friends.glb`: 1 mesh / 1 material / 1 image / 0
+  animations; Bumble Puff 2,396 tris; 58,352 bytes, SHA-256
+  `a15269aa53143b42dd2820e0c8aef70dea2fc0e5d66456383567557176b99fe0`.
+- `assets/models/words-friends.glb`: 3 meshes / 3 materials / 3 images / 0
+  animations; Song Puff 3,124 tris, Page Puff 2,434 tris, Comma Puff 3,136
+  tris; 225,176 bytes, SHA-256
+  `44953e188ece1810b4a1b047e50443d6995a9fdb0665b5b0414a1ada8ac41795`.
+- `assets/models/hollow-friends.glb`: 2 meshes / 2 materials / 2 images / 0
+  animations; Lantern Moth 2,650 tris, Dewdrop Puff 2,778 tris; 136,884 bytes,
+  SHA-256 `f163ffc9e0809d1ab24f31893605d647357415a4a3d00216e4b602f63d3d23c4`.
+- The six 128x128 atlases are project-painted in the shared palette and
+  extracted from the GLBs on import (one `<Name>` image per Puff, flat cell
+  colours for the pack pieces and modelled trim):
+  `meadow-friends_BumblePuff.png` (1,407 B), `words-friends_SongPuff.png`
+  (1,369 B), `words-friends_PagePuff.png` (1,364 B),
+  `words-friends_CommaPuff.png` (1,373 B), `hollow-friends_LanternMoth.png`
+  (1,416 B), `hollow-friends_DewdropPuff.png` (1,370 B).
+- Builders: `tools/build_meadow_puffs_460.py` (2,267 B),
+  `tools/build_words_puffs_460.py` (6,076 B) and
+  `tools/build_hollow_puffs_460.py` (5,189 B), project-owned (MIT). The old
+  15-mesh, 15-material untextured Puffs in these three GLBs are retired; with
+  them all 20 zone Puffs are one-mesh atlas models.
 
 ## Project-generated work
 
