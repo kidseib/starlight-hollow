@@ -241,24 +241,32 @@ func _run() -> void:
 			_check(bell_reload.discoveries.has("grove-between-bell"), "A reload keeps the Between Bell discovery")
 			hour.apply_hour(saved_hour, false)
 			await _frames(2)
-			# Alpha 11.3: the authored storybook landmark and its night-only
-			# Moonribbon. The model is replaced by a fallback slab if the GLB
-			# fails to import, so check the authored node by name.
+			# 444: the old authored storybook model is retired; the Grove landmark
+			# now stands on the GroveStorybookShrine (the storybook the voiced
+			# lines name and the star wick waits at). The old model and its
+			# fallback slab are both gone.
+			var shrine := game.island.find_child("GroveStorybookShrine", true, false) as Node3D
 			var book_model := game.island.landmark.find_child("GroveStorybook", true, false) as Node3D
-			var book_leaf := book_model.find_child("PageLeft", true, false) as Node3D if book_model else null
-			_check(book_model != null and book_leaf != null, "The Grove landmark uses the authored storybook model")
+			_check(shrine != null and book_model == null, "The Grove landmark uses the storybook shrine (old book model retired)")
 			# This test turns reduced motion on at boot to keep particles quiet, so
-			# turn it off for the live flutter proof and restore it afterwards.
+			# turn it off for the live wind-part proof and restore it afterwards.
+			var wind_part := Node3D.new()
+			wind_part.set_meta("rest_y", 0.0)
+			var wind_parts := LandmarkArt.Parts.new()
+			wind_parts.wind.append(wind_part)
 			explorer.reduced_motion = false
 			await _frames(3)
-			var leaf_before := book_leaf.rotation.z if book_leaf else 0.0
+			LandmarkArt.tick_wind(wind_parts, 1.0, false)
+			var moved := wind_part.rotation.y
 			await _frames(14)
-			_check(book_leaf != null and absf(book_leaf.rotation.z - leaf_before) > 0.001, "The storybook leaf flutters")
+			_check(absf(moved) > 0.001, "Landmark wind parts move when reduced motion is off")
 			explorer.reduced_motion = true
-			await _frames(3)
-			var still_a := book_leaf.rotation.z if book_leaf else 0.0
+			LandmarkArt.tick_wind(wind_parts, 2.0, true)
+			var still_a := wind_part.rotation.y
+			LandmarkArt.tick_wind(wind_parts, 3.0, true)
 			await _frames(20)
-			_check(book_leaf != null and is_equal_approx(book_leaf.rotation.z, still_a), "Reduced motion stills the storybook leaf")
+			_check(is_equal_approx(wind_part.rotation.y, still_a), "Reduced motion stills the landmark wind parts")
+			wind_part.free()
 			explorer.reduced_motion = true
 			var ribbon := game.island.secrets.get("grove-moonribbon") as Node3D
 			var ribbon_spec: Dictionary = game.island.secret_specs.get("grove-moonribbon", {})

@@ -972,8 +972,8 @@
         {
           "id": "Friend0",
           "at": [
-            -10,
-            -0.12337985007747586,
+            -16,
+            -0.1395,
             28
           ],
           "fact": [
@@ -1670,11 +1670,11 @@
       "landmark": {
         "kind": "book",
         "at": [
-          14,
+          -5,
           0,
-          -2
+          1
         ],
-        "yaw": -0.55,
+        "yaw": 0.16,
         "wonder": [
           "landmark-grove",
           "This storybook is older than the grove. Its pages remember every letter you found."
@@ -1739,8 +1739,8 @@
         {
           "id": "Friend0",
           "at": [
-            -12,
-            0.5673135531625865,
+            -18,
+            0.6117,
             30
           ],
           "fact": [
@@ -2934,9 +2934,9 @@
         {
           "id": "Friend0",
           "at": [
-            -10,
-            -0.8675857126162646,
-            30
+            -16,
+            -0.5989,
+            29.5
           ],
           "fact": [
             "creature-intro-a214b56f",

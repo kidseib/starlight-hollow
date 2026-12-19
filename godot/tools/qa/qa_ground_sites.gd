@@ -123,11 +123,10 @@ func _grove_sites() -> void:
 		await _mesh_audit("C", "GroveStorycaps", caps)
 	else:
 		_check(false, "C GroveStorycaps: present")
-	var edges := game.island.find_child("GroveEdges", true, false) as MultiMeshInstance3D
-	if is_instance_valid(edges):
-		await _mesh_audit("C", "GroveEdges", edges)
-	else:
-		_check(false, "C GroveEdges: present")
+	# 444: the 18 GroveEdges kerb box stones are deleted. One check keeps the same
+	# count as the old mesh audit and fails if the node comes back.
+	var edges: Node = game.island.find_child("GroveEdges", true, false)
+	_check(edges == null, "C GroveEdges: the 18 kerb box stones are removed")
 	var shrine := game.island.find_child("GroveStorybookShrine", true, false) as Node3D
 	if is_instance_valid(shrine):
 		var foot_ground := GroundProbe.height(shrine, shrine.global_position.x, shrine.global_position.z)

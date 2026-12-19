@@ -9,7 +9,6 @@ extends RefCounted
 ## centre of the ray target that explains its wonder. Adding a landmark means
 ## one registry row and one builder, not another branch in the runtime.
 
-const STORYBOOK_MODEL := "res://assets/models/grove-storybook.glb"
 const FALLS_WHEEL_MODEL := "res://assets/models/falls-wheel.glb"
 const PEAKS_SPIRE_MODEL := "res://assets/models/peaks-spire.glb"
 const COVE_LIGHTHOUSE_MODEL := "res://assets/models/cove-lighthouse.glb"
@@ -161,34 +160,15 @@ static func build(landmark: Node3D, kind: String, accent: Color, cold: Material)
 	return out
 
 
-static func _book(landmark: Node3D, accent: Color, _cold: Material, out: Parts) -> void:
+static func _book(landmark: Node3D, accent: Color, _cold: Material, _out: Parts) -> void:
+	# 444: the old grove-storybook.glb model is retired. The landmark now stands
+	# on the GroveStorybookShrine at (-5, 1); this keeps what the interaction
+	# needs: a low dais collider that matches the visible dais, the warm reading
+	# light on the pages and the floating motes. No tall book box (which would be
+	# an invisible wall with the model gone) and no leaves to flutter.
 	var glow := Scenery.material(accent, 0.55)
-	var stone := Scenery.material(Color("#b9aa92"))
-	var dark := Scenery.material(Color("#4a3b35"))
-	# The book itself is a hand-authored GLB (Alpha 11.3): beveled leather
-	# boards, a rounded spine with raised gold bands and a fanned page block.
-	# The plinth, collision and floating motes stay procedural so the existing
-	# footprint and ZapTarget still fit.
-	_solid(landmark, _cylinder(2.2, 0.35), Vector3(0, 0.18, 0))
-	Scenery.box(landmark, Vector3(4.6, 0.30, 2.1), Vector3(0, 0.43, 0), dark)
-	Scenery.box(landmark, Vector3(4.3, 0.14, 1.9), Vector3(0, 0.61, 0), stone)
-	var book := _model(STORYBOOK_MODEL)
-	var leaves: Array[Node3D] = []
-	if book:
-		book.name = "GroveStorybook"
-		landmark.add_child(book)
-		for leaf_name in ["PageLeft", "PageRight"]:
-			var leaf := book.find_child(leaf_name, true, false) as Node3D
-			if leaf:
-				leaf.set_meta("rest_z", leaf.rotation.z)
-				leaves.append(leaf)
-	else:
-		Scenery.box(landmark, Vector3(4.2, 2.7, 1.7), Vector3(0, 1.9, 0), dark)
-	out.leaves = leaves
-	_solid(landmark, _box(Vector3(4.3, 2.9, 1.9)), Vector3(0, 1.5, 0))
-	# A warm reading light in front of the pages. At night the book was a violet
-	# silhouette; the authored boards and page lines need one soft source to
-	# read from the path, not a brighter global night.
+	_solid(landmark, _cylinder(1.92, 0.35), Vector3(0, 0.18, 0), "StorybookDais")
+	# A warm reading light in front of the pages so the shrine reads at night.
 	var reading := OmniLight3D.new()
 	reading.light_color = Color("#ffd9a6")
 	reading.light_energy = 1.15
@@ -196,7 +176,7 @@ static func _book(landmark: Node3D, accent: Color, _cold: Material, out: Parts) 
 	reading.position = Vector3(0, 2.3, 2.4)
 	landmark.add_child(reading)
 	for i in 5:
-		var mote := 		Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.72), glow)
+		var mote := Scenery.orb(landmark, 0.09, Vector3(-1.6 + i * 0.8, 2.1 + sin(i) * 0.35, 0.72), glow)
 		mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 

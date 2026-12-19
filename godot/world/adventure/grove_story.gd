@@ -119,7 +119,8 @@ func _arch_position() -> Vector3:
 
 
 func _build_guardian() -> void:
-	var at := _arch_position() + Vector3(-2.7, 0, 4.4)
+	# 444: the guardian moves 2.5 m further off the arrival axis, to the shrine side.
+	var at := _arch_position() + Vector3(-5.2, 0, 4.4)
 	at.y = _ground(at.x, at.z)
 	guardian = StorybookCreature.new()
 	add_child(guardian)
@@ -311,7 +312,7 @@ func _build_rescue_alcove(id: String, entry: Dictionary) -> void:
 func _build_clearing_cover() -> void:
 	# The imported grove floor is bare brown earth in the middle of the island,
 	# which made the arrival read as a dirt car park. A terrain-following moss
-	# carpet with a soft edge and a few hundred tufts returns it to a forest
+	# carpet with a soft edge and about 150 tufts returns it to a forest
 	# clearing without touching the imported mesh.
 	await get_tree().physics_frame
 	var centre := Vector2(0.0, 22.0)
@@ -390,7 +391,7 @@ func _build_clearing_cover() -> void:
 	for point: Array in quest.definition.get("trails", []):
 		trail_points.append(Vector2(float(point[0]), float(point[1])))
 	for i in 620:
-		if placements.size() >= 420:
+		if placements.size() >= 150:
 			break
 		var angle := rng.randf() * TAU
 		var distance := sqrt(rng.randf()) * 20.5
