@@ -132,3 +132,12 @@ verdict=SUITE PASSED
 ## 6. Next step
 
 Cut build 11.75 after this piece is audited.
+
+## 7. 430 audit note (19 December 2026)
+
+Independent audit `docs/qa/430-audit.md` re-read the diff, the probe, the retained logs, the 387/393 notes, and reran the probe before and after the change, the three speech-guard probes, a fresh arrival-gap probe and a clean-tree 80-entry suite; the verdict is PASS WITH CORRECTIONS (docs-only wording, no code, probe or suite change). Two wording items are corrected here:
+
+1. **§2 item 2, wind hint line:** at pre-change `cc76a07` the 12 s Meadow wind hint is `meadow.gd:2386` (`hud.show_hint("✧  Puff the wind here", 12.0)`); `2393` is the post-change line, after the +7 lines of fixes 1 and 2. The behaviour statement (any live hint carried through a portal) is unchanged.
+2. **§3, "19 checks":** 18 checks are `_check` calls in `qa_429_hint_prompt.gd`; the 19th, "Play button leaves the title screen", comes from `qa_base._press_play()` during `_boot`. Both runs and the suite log 19 checks either way.
+
+Status note (not a correction): the push run `50422885429` on `827dd10`, in progress at handoff (§5), completed `success`: `windows-preview` 01:06:45–01:14:54Z; `Speech-guard probes` 01:13:00–01:14:46Z with 404 19/0 wall 34 s, 406 16/0 wall 26 s, 408 27/0 wall 46 s, 62 PASS / 0 FAIL / 0 ERROR, ObjectDB warnings 8/6/6; Import `qa_complete_campaign` 110/0 32 s; guard `PACK OK` 2200; artifact 136,687,426 B digest `sha256:70899d01…`, created 01:14:52Z; `android-preview` and `adventure-alpha-release` skipped. Own audit suite on `be4c5dd`: 80 entries / 3,542 PASS / 0 FAIL / exit 0 / tree clean, 24m05s.
