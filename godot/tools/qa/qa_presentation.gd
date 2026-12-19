@@ -5,7 +5,8 @@ extends "res://tools/qa/qa_base.gd"
 func _scenario() -> void:
 	await _skip_cinematic()
 	await _frames(14)
-	_check(game.world.has_node("MeadowWelcomeArch"), "Meadow displays the authored welcome arch")
+	# 441: the Sun Gate is the Meadow's one arrival gate; the old welcome arch is retired.
+	_check(game.world.has_node("MeadowSunGate") and game.world.find_child("star_tree_alpha8", true, false) != null, "Meadow shows its one arrival gate (Sun Gate) and the Star Tree")
 	await _capture("01-meadow-arrival")
 	_unlock_all()
 	_cross_arch("grove")

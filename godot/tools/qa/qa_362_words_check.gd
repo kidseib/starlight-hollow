@@ -11,10 +11,9 @@ const NEW_NODES := [
 	"WordsStoryArch", "WordsDressPebbles", "WordsTrailPebbles",
 	"WordsBuntingPoles", "WordsBuntingKnobs", "WordsBuntingRopes", "WordsBuntingFlags",
 ]
+# 441 look cut: one span of bunting on the two inner poles.
 const POLES := [
 	[-4.4, 23.0, 4.9], [4.4, 23.0, 4.9],
-	[-7.6, 27.4, 4.6], [7.6, 27.6, 4.6],
-	[-6.2, 16.6, 4.6], [6.2, 16.6, 4.6],
 ]
 const ARCH_SCALE := 0.80
 const CREST_TOP := 10.82
@@ -56,16 +55,16 @@ func _scenario() -> void:
 	var flags := island.find_child("WordsBuntingFlags", true, false) as MultiMeshInstance3D
 	_check(peb_d != null and peb_d.multimesh != null and peb_d.multimesh.instance_count == 30,
 		"WordsDressPebbles has 30 round stones (got %s)" % ("missing" if peb_d == null or peb_d.multimesh == null else str(peb_d.multimesh.instance_count)))
-	_check(peb_t != null and peb_t.multimesh != null and peb_t.multimesh.instance_count == 175,
-		"WordsTrailPebbles has 175 round stones (got %s)" % ("missing" if peb_t == null or peb_t.multimesh == null else str(peb_t.multimesh.instance_count)))
+	_check(peb_t != null and peb_t.multimesh != null and peb_t.multimesh.instance_count == 88,
+		"WordsTrailPebbles is halved to 88 round stones (was 175; got %s)" % ("missing" if peb_t == null or peb_t.multimesh == null else str(peb_t.multimesh.instance_count)))
 	_check(poles != null and poles.multimesh != null and poles.multimesh.instance_count == POLES.size(),
 		"WordsBuntingPoles has %d poles" % POLES.size())
 	_check(knobs != null and knobs.multimesh != null and knobs.multimesh.instance_count == POLES.size(),
 		"WordsBuntingKnobs has one gold knob per pole")
-	_check(flags != null and flags.multimesh != null and flags.multimesh.instance_count >= 50,
-		"WordsBuntingFlags has at least 50 pennants (%s)" % ("missing" if flags == null or flags.multimesh == null else str(flags.multimesh.instance_count)))
-	_check(ropes != null and ropes.multimesh != null and ropes.multimesh.instance_count >= 50,
-		"WordsBuntingRopes has at least 50 rope segments")
+	_check(flags != null and flags.multimesh != null and flags.multimesh.instance_count >= 20 and flags.multimesh.instance_count <= 28,
+		"WordsBuntingFlags is one span of about 24 pennants (got %s, was 68)" % ("missing" if flags == null or flags.multimesh == null else str(flags.multimesh.instance_count)))
+	_check(ropes != null and ropes.multimesh != null and ropes.multimesh.instance_count >= 20 and ropes.multimesh.instance_count <= 30,
+		"WordsBuntingRopes is one span (got %s, was 75)" % ("missing" if ropes == null or ropes.multimesh == null else str(ropes.multimesh.instance_count)))
 	_check(peb_d != null and peb_d.multimesh.use_colors and peb_d.multimesh.instance_count > 0,
 		"the round trail stones carry per-instance colours")
 	_check(flags != null and flags.multimesh != null and flags.multimesh.use_colors and flags.multimesh.mesh is PrismMesh,

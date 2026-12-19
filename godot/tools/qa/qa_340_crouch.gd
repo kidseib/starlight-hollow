@@ -338,9 +338,13 @@ func _zone_pickup_checks(zone: String) -> void:
 	print("CROUCH340_INVENTORY zone=%s total=%d walk_in=%d elevated=%d crouch_only=%d covers=%d" % [
 		zone, fun.pickups.size(), walk_in, elevated, found.size(), fun.covers.size(),
 	])
-	_check(fun.pickups.size() == 40, "crouch340 %s keeps 40 pickups" % zone)
-	_check(walk_in == 32 and elevated == 8,
-		"crouch340 %s keeps 32 walk-in and 8 elevated (crouch pickup stays in walk-in)" % zone)
+	# 441: the Meadow look cut keeps 24 route pickups; Grove and Words keep 40.
+	var want_total := 24 if zone == "meadow" else 40
+	var want_walk := 19 if zone == "meadow" else 32
+	var want_elevated := 5 if zone == "meadow" else 8
+	_check(fun.pickups.size() == want_total, "crouch340 %s keeps %d pickups" % [zone, want_total])
+	_check(walk_in == want_walk and elevated == want_elevated,
+		"crouch340 %s keeps %d walk-in and %d elevated (crouch pickup stays in walk-in)" % [zone, want_walk, want_elevated])
 	_check(found.size() == 1, "crouch340 %s has exactly one crouch-only pickup (%s)" % [zone, str(found)])
 	_check(fun.covers.size() == 1, "crouch340 %s builds one low cover for it" % zone)
 	if found.is_empty():

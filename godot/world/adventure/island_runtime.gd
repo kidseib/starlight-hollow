@@ -306,7 +306,6 @@ func _ready() -> void:
 		_add_peaks_read_364()
 	if id == "words":
 		_add_words_dress()
-		_add_words_frame()
 		_add_words_trails()
 		_add_words_read_362()
 	if id == "grove":
@@ -1511,10 +1510,23 @@ func _add_wind_perch(at: Vector3) -> void:
 	wind_perch.name = "WindPerch"
 	add_child(wind_perch)
 	wind_perch.position = Vector3(at.x, ground, at.z)
-	Scenery.box(wind_perch, Vector3(3.6, HEIGHT, 3.6), Vector3(0, HEIGHT * 0.5, 0), stone)
-	Scenery.box(wind_perch, Vector3(3.9, 0.22, 3.9), Vector3(0, HEIGHT - 0.11, 0), pale)
+	# 441 look cut: the perch was one plain 3.6 m box with a lip. It is rebuilt as
+	# a dressed stone tower inside the same 3.6 m collision box and the same top:
+	# a stepped plinth, corner pilasters, two string courses, a bracketed capital
+	# and the landing cap. Only the collision box below is solid.
+	var dark := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.55), 0.98)
+	Scenery.box(wind_perch, Vector3(4.1, 0.55, 4.1), Vector3(0, 0.275, 0), dark)
+	Scenery.box(wind_perch, Vector3(3.86, 0.45, 3.86), Vector3(0, 0.775, 0), stone)
+	Scenery.box(wind_perch, Vector3(3.6, HEIGHT - 1.35, 3.6), Vector3(0, 1.0 + (HEIGHT - 1.35) * 0.5, 0), stone)
+	for cx in [-1.60, 1.60]:
+		for cz in [-1.60, 1.60]:
+			Scenery.column(wind_perch, 0.28, HEIGHT - 1.15, Vector3(cx, 1.0 + (HEIGHT - 1.15) * 0.5, cz), pale, 8)
+			Scenery.box(wind_perch, Vector3(0.70, 0.34, 0.70), Vector3(cx, HEIGHT - 0.55, cz), dark)
+	for band_y in [2.6, 4.7]:
+		Scenery.box(wind_perch, Vector3(3.84, 0.26, 3.84), Vector3(0, band_y, 0), pale)
+	Scenery.box(wind_perch, Vector3(3.98, 0.34, 3.98), Vector3(0, HEIGHT - 0.36, 0), dark)
+	Scenery.box(wind_perch, Vector3(3.90, 0.22, 3.90), Vector3(0, HEIGHT - 0.11, 0), pale)
 	Scenery.box(wind_perch, Vector3(3.2, 0.06, 3.2), Vector3(0, HEIGHT + 0.01, 0), moss)
-	Scenery.box(wind_perch, Vector3(0.9, 0.5, 0.7), Vector3(-0.7, HEIGHT - 0.6, 1.25), stone)
 	var body := StaticBody3D.new()
 	body.name = "WindPerchBody"
 	body.collision_layer = 1
@@ -1736,10 +1748,10 @@ func _add_falls_dress() -> void:
 	var clumps: Array[Transform3D] = []
 	var clump_colors: Array[Color] = []
 	for drift: Array in [
-		[-6.2, 29.6, 2.0, 44], [-6.8, 26.4, 2.2, 52], [-3.0, 23.2, 1.8, 34],
-		[-2.4, 19.4, 2.6, 58], [1.9, 19.0, 2.4, 44], [2.9, 29.8, 2.2, 50],
-		[7.6, 29.6, 2.0, 38], [8.4, 21.0, 2.2, 44], [12.6, 28.9, 2.4, 48],
-		[16.4, 25.8, 2.0, 34],
+		[-6.2, 29.6, 2.0, 22], [-6.8, 26.4, 2.2, 26], [-3.0, 23.2, 1.8, 17],
+		[-2.4, 19.4, 2.6, 29], [1.9, 19.0, 2.4, 22], [2.9, 29.8, 2.2, 25],
+		[7.6, 29.6, 2.0, 19], [8.4, 21.0, 2.2, 22], [12.6, 28.9, 2.4, 24],
+		[16.4, 25.8, 2.0, 17],
 	]:
 		var centre := Vector2(float(drift[0]), float(drift[1]))
 		var radius: float = float(drift[2])
@@ -1765,9 +1777,8 @@ func _add_falls_dress() -> void:
 	#     segments a sphere, one draw, no collider.
 	var bush_spots: Array[Transform3D] = []
 	for bush: Array in [
-		[-4.6, 30.2, 1.05], [-6.0, 28.4, 0.92], [-3.2, 22.0, 1.10], [-1.8, 20.2, 0.86],
-		[2.8, 18.6, 1.00], [3.6, 30.4, 0.95], [7.0, 30.6, 0.88], [9.9, 18.9, 1.12],
-		[13.0, 19.2, 0.95], [16.6, 26.6, 1.02], [12.8, 26.2, 0.82], [-8.4, 25.4, 1.00],
+		[-4.6, 30.2, 1.05], [-6.0, 28.4, 0.92], [-3.2, 22.0, 1.10],
+		[2.8, 18.6, 1.00], [9.9, 18.9, 1.12], [16.6, 26.6, 1.02],
 	]:
 		var bx: float = float(bush[0])
 		var bz: float = float(bush[1])
@@ -1790,9 +1801,7 @@ func _add_falls_dress() -> void:
 	var boulders: Array[Transform3D] = []
 	for rock_spot: Array in [
 		[-6.4, 27.6, 0.85], [-8.2, 23.2, 0.95], [-2.9, 31.2, 0.62], [1.6, 18.6, 0.78],
-		[6.2, 18.7, 0.70], [-5.4, 20.2, 0.90], [13.4, 18.4, 0.80], [17.0, 27.9, 0.90],
-		[-9.8, 30.2, 1.00], [2.6, 31.4, 0.55], [-11.6, 21.0, 0.85],
-		[-3.9, 28.4, 1.35], [6.6, 19.6, 1.25], [13.8, 20.8, 1.30], [2.4, 17.9, 1.15],
+		[-5.4, 20.2, 0.90], [13.4, 18.4, 0.80], [-9.8, 30.2, 1.00], [13.8, 20.8, 1.30],
 	]:
 		var x: float = float(rock_spot[0])
 		var z: float = float(rock_spot[1])
@@ -1840,8 +1849,8 @@ func _add_falls_dress() -> void:
 	var cream := edge.lightened(0.24)
 	var gold := Color("#efd27a")
 	for drift: Array in [
-		[-6.0, 29.2, 1.2, 12, cream], [2.0, 19.8, 1.2, 11, gold],
-		[8.6, 21.2, 1.2, 11, cream], [-4.4, 22.0, 1.1, 9, gold],
+		[-6.0, 29.2, 1.2, 6, cream], [2.0, 19.8, 1.2, 5, gold],
+		[8.6, 21.2, 1.2, 5, cream], [-4.4, 22.0, 1.1, 4, gold],
 	]:
 		var bloom_centre := Vector2(float(drift[0]), float(drift[1]))
 		var bloom_radius: float = float(drift[2])
@@ -1863,7 +1872,7 @@ func _add_falls_dress() -> void:
 	#    as a made place with a centre, not as a patch of grass that happens to
 	#    move air. The perch's own stone foot is left bare.
 	var flags: Array[Transform3D] = []
-	var flag_count := 18
+	var flag_count := 10
 	for i in flag_count:
 		var angle := TAU * float(i) / float(flag_count)
 		var x: float = 11.0 + cos(angle) * 2.05
@@ -1883,8 +1892,8 @@ func _add_falls_dress() -> void:
 	# Up to seven stones on the west arc only: that frames the ring on the far side
 	# and leaves the way in from the worn path open. The ones whose spot is inside
 	# a pad's cleared bed or the perch's foot are skipped, so four stand.
-	for step in 7:
-		var angle := PI * 0.55 + PI * 0.90 * float(step) / 6.0
+	for step in 4:
+		var angle := PI * 0.55 + PI * 0.90 * float(step) / 3.0
 		var x: float = 11.0 + cos(angle) * 2.85
 		var z: float = 24.0 + sin(angle) * 2.85
 		if not free_spot.call(x, z, 0.25):
@@ -1918,8 +1927,8 @@ func _add_falls_dress() -> void:
 					slab_basis = slab_basis.scaled(Vector3(rng.randf_range(0.62, 0.86), 0.07, rng.randf_range(0.46, 0.62)))
 					apron.append(Transform3D(slab_basis, Vector3(ax, _dress_ground(ax, row_z) + 0.015, row_z)))
 					apron_colors.append(pale_tone.lerp(Color.WHITE, rng.randf_range(0.0, 0.22)))
-				row_x += 0.52
-			row_z += 0.62
+				row_x += 0.78
+			row_z += 0.92
 	if not apron.is_empty():
 		var apron_mesh := BoxMesh.new()
 		apron_mesh.size = Vector3(1.0, 1.0, 1.0)
@@ -1993,8 +2002,7 @@ func _add_falls_dress() -> void:
 	#    goes through `free_spot`, so no pad, perch or path is touched.
 	var shrubs: Array[Transform3D] = []
 	var shrub_spots := [
-		[-4.4, 29.4, 1.30], [-6.2, 31.0, 1.05], [-3.8, 26.4, 1.15],
-		[4.6, 30.2, 1.20], [6.4, 28.6, 1.35], [3.9, 26.8, 0.95],
+		[-4.4, 29.4, 1.30], [-6.2, 31.0, 1.05], [4.6, 30.2, 1.20], [6.4, 28.6, 1.35],
 	]
 	for shrub: Array in shrub_spots:
 		var sx: float = float(shrub[0])
@@ -2041,6 +2049,8 @@ func _add_falls_read_366() -> void:
 	mat.rim_enabled = true
 	mat.rim = 0.10
 	mat.rim_tint = 0.40
+	# 441: a 5 m pull-back was tried and reverted: its west pool sat on the wheel to
+	# falls-sub trail (nearest low water 0.003 m). The cascade keeps its spot.
 	var cascade_at := Vector3(0.0, 0.0, 11.6)
 	cascade_at.y = _ground_at(cascade_at.x, cascade_at.z)
 	var cascade_ok := false
@@ -2088,11 +2098,10 @@ func _add_falls_read_366() -> void:
 	# own footprint, stations, friends, finds, secrets, lantern, puff log,
 	# portal and spawn. The west spot moved from (-12.8, 19.4) to (-12.0, 21.6)
 	# in 368 so its plume footprint stays clear of the bowed west trail.
+	# 441 look cut: seven plumes, not sixteen; every one keeps its old spot.
 	for spot: Array in [
-		[-12.0, 21.6, 1.00], [12.4, 10.2, 0.95], [-11.8, 8.6, 0.95], [11.6, 6.4, 0.90],
-		[-15.6, 21.6, 0.95], [18.8, 12.8, 1.00], [5.8, 17.4, 0.90], [-6.8, 22.4, 0.95],
-		[10.4, 31.6, 0.90], [-8.2, 31.2, 0.95], [-16.2, 29.4, 0.95], [14.8, 33.0, 0.90],
-		[-13.2, 2.6, 1.00], [5.2, -17.8, 0.90], [-13.8, -15.6, 0.95], [27.6, 8.2, 0.95],
+		[-12.0, 21.6, 1.00], [12.4, 10.2, 0.95], [-11.8, 8.6, 0.95],
+		[18.8, 12.8, 1.00], [10.4, 31.6, 0.90], [-8.2, 31.2, 0.95], [27.6, 8.2, 0.95],
 	]:
 		var px: float = float(spot[0])
 		var pz: float = float(spot[1])
@@ -2463,7 +2472,7 @@ func _add_words_dress() -> void:
 	]:
 		var centre := Vector2(float(drift[0]), float(drift[1]))
 		var radius: float = float(drift[2])
-		for i in int(drift[3]):
+		for i in int(drift[3]) / 2:
 			var x: float = centre.x + rng.randf_range(-radius, radius)
 			var z: float = centre.y + rng.randf_range(-radius, radius)
 			if not free_spot.call(x, z):
@@ -2748,7 +2757,7 @@ func _add_words_trails() -> void:
 			return false
 		return true
 	# The bowl the earlier passes furnished. This pass leaves it alone apart from
-	# `_add_words_frame`, which is the one piece aimed at the arrival view.
+	# the arrival frame pass (retired in 441 along with its gate, dark boulders and canopy).
 	var furnished := func(x: float, z: float) -> bool:
 		return z > 6.5 and absf(x) < 17.0
 	# The glade's own trails, as the path builder draws them: the stage to every
@@ -2808,7 +2817,8 @@ func _add_words_trails() -> void:
 				var along := 0.0
 				while along < float(route.span):
 					var centre := stage + direction * along
-					along += rng.randf_range(1.15, 1.45)
+					# 441 look cut: one pebble every 2.3-2.9 m instead of 1.15-1.45 m.
+					along += rng.randf_range(2.30, 2.90)
 					var point := centre + (route.across as Vector2) * side * rng.randf_range(2.45, 2.85)
 					if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
 						continue
@@ -2830,15 +2840,15 @@ func _add_words_trails() -> void:
 	for route: Dictionary in routes:
 		var span: float = route.span
 		var across: Vector2 = route.across
-		for i in 52:
+		for i in 26:
 			var centre := stage + (route.direction as Vector2) * rng.randf_range(0.0, span)
 			var point := centre + across * rng.randf_range(2.1, 6.8) * (1.0 if rng.randf() < 0.5 else -1.0)
 			if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
 				continue
 			add_straw.call(point.x, point.y)
 	for drift: Array in [
-		[-25.0, -6.0, 3.4, 34], [25.0, -5.0, 3.4, 34], [-11.0, -30.0, 3.0, 28],
-		[13.0, -31.0, 3.0, 28], [-32.0, 8.0, 3.2, 26], [33.0, 4.0, 3.2, 26],
+		[-25.0, -6.0, 3.4, 17], [25.0, -5.0, 3.4, 17], [-11.0, -30.0, 3.0, 14],
+		[13.0, -31.0, 3.0, 14], [-32.0, 8.0, 3.2, 13], [33.0, 4.0, 3.2, 13],
 	]:
 		var centre := Vector2(float(drift[0]), float(drift[1]))
 		var radius: float = float(drift[2])
@@ -2933,100 +2943,6 @@ func _add_words_trails() -> void:
 	])
 
 
-## 212: the frame a child gets on arrival is the one the look measure scores, and
-## it was a field of mid-green with small bright lantern orbs in it: nothing dark
-## at eye level, nothing to read the lit glade against. Four dark boulders and two
-## tall dark stones stand a few metres either side of the way in, so the child
-## walks between two dark shapes into the warm glade. This is framing, not a new
-## prop language: the same boulder mesh and the zone's own trunk colour, darker
-## than the pale kerb it stands behind.
-func _add_words_frame() -> void:
-	if not is_instance_valid(words_dress):
-		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 0x212f
-	var trunk := AdventureContent.color(int(definition.palette.get("trunk", 0xA9744F)))
-	var edge := AdventureContent.color(int(definition.palette.get("edge", 0xE9C08A)))
-	var dark := Scenery.material(trunk.lerp(edge, 0.16), 0.55)
-	var rocks: Array[Transform3D] = []
-	for spot: Array in [
-		[-4.6, 28.4, 1.7], [4.8, 28.8, 1.6], [-5.6, 26.2, 1.5], [5.8, 25.8, 1.5],
-	]:
-		var x: float = float(spot[0])
-		var z: float = float(spot[1])
-		var size: float = float(spot[2])
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.85, 1.05), size))
-		rocks.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) - 0.14, z)))
-	var stones: Array[Transform3D] = []
-	for spot: Array in [[-7.4, 30.6, 2.7], [7.6, 31.0, 2.5]]:
-		var x: float = float(spot[0])
-		var z: float = float(spot[1])
-		var tall: float = float(spot[2])
-		var basis := Basis(Vector3.UP, rng.randf_range(-0.28, 0.28)).scaled(Vector3(rng.randf_range(0.62, 0.78), tall, rng.randf_range(0.42, 0.55)))
-		stones.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + tall * 0.46, z)))
-	if not rocks.is_empty():
-		_dress_multimesh("WordsFrameBoulders", Scenery.boulder_mesh(rng), rocks, dark, [], false, words_dress)
-	if not stones.is_empty():
-		var block := BoxMesh.new()
-		block.size = Vector3(1.0, 1.0, 1.0)
-		_dress_multimesh("WordsFrameStones", block, stones, dark, [], true, words_dress)
-	# Two dark canopies behind those stones, one each side of the way: the frame
-	# the child arrives in had no value darker than the field itself, so the glade
-	# read as one flat green plane. Six blobs of the zone's trunk colour, darkened,
-	# give the near corners a silhouette and put the lit stage between them.
-	var leaves: Array[Transform3D] = []
-	for cluster: Array in [[-5.2, 27.2, 1.35], [5.6, 26.6, 1.25]]:
-		var cx: float = float(cluster[0])
-		var cz: float = float(cluster[1])
-		var scale0: float = float(cluster[2])
-		for i in 3:
-			var x := cx + rng.randf_range(-0.9, 0.9)
-			var z := cz + rng.randf_range(-0.7, 0.7)
-			var size := scale0 * rng.randf_range(0.72, 1.0)
-			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.9, 1.15), size))
-			# Low: the top of these is about the child's waist, so they frame the
-			# bottom corners and the pink sky above them stays open. A taller canopy
-			# was measured and it cost the arrival frame 0.007 structure, because it
-			# cut the sky band the frame's spread comes from.
-			leaves.append(Transform3D(basis, Vector3(x, _dress_ground(x, z) + 0.42 + float(i) * 0.34, z)))
-	if not leaves.is_empty():
-		var bloom := SphereMesh.new()
-		bloom.radius = 0.5
-		bloom.height = 1.0
-		bloom.radial_segments = 8
-		bloom.rings = 5
-		var shade := Scenery.material(trunk.lerp(Color("#26331f"), 0.62), 0.30)
-		_dress_multimesh("WordsFrameCanopy", bloom, leaves, shade, [], false, words_dress)
-	# The gate. The glade's own line for its lamp says "a little lantern by the
-	# gate", and the zone had no gate: the way in ran between two banks and
-	# stopped. Two timber posts and a lintel make the arrival a doorway a child
-	# walks through, and the lantern hung under the lintel is the warm point in
-	# the middle of the arrival view. It is the same post, globe, cage and warm
-	# paper as the far bank, through the one builder.
-	var gate_ground := _dress_ground(0.0, 26.0)
-	var gate := Node3D.new()
-	gate.name = "WordsGate"
-	gate.position = Vector3(0.0, gate_ground, 26.0)
-	words_dress.add_child(gate)
-	var timber := PaperLantern.wood()
-	var brass := PaperLantern.brass()
-	for side: float in [-1.0, 1.0]:
-		Scenery.box(gate, Vector3(0.30, 3.05, 0.34), Vector3(side * 3.5, 1.52, 0.0), timber)
-		Scenery.box(gate, Vector3(0.44, 0.12, 0.46), Vector3(side * 3.5, 3.10, 0.0), brass)
-	Scenery.box(gate, Vector3(7.5, 0.30, 0.36), Vector3(0.0, 2.98, 0.0), timber)
-	Scenery.column(gate, 0.05, 0.26, Vector3(0.0, 2.70, 0.0), brass, 6)
-	PaperLantern.globe(gate, 0.38, Vector3(0.0, 2.32, 0.0), PaperLantern.warm_paper(0.62), 1.18)
-	PaperLantern.cage(gate, 0.40, 0.78, Vector3(0.0, 2.32, 0.0), brass, 0.030, 0.13)
-	var gate_light := OmniLight3D.new()
-	gate_light.light_color = Color("#ffd489")
-	gate_light.light_energy = 1.15
-	gate_light.omni_range = 6.5
-	gate_light.shadow_enabled = false
-	gate_light.position = Vector3(0.0, 2.32, 0.0)
-	gate.add_child(gate_light)
-	print("WORDS_FRAME boulders=%d stones=%d canopy=%d gate=1" % [rocks.size(), stones.size(), leaves.size()])
-
-
 ## 362: the Words look pass. The glade's stage was a small box behind a wider
 ## gate and its trails were edged with the shared pale cube kerb. This adds one
 ## aimable landmark on the walking line — a grand storybook theatre arch that
@@ -3069,10 +2985,9 @@ func _add_words_read_362() -> void:
 	# Bunting poles: two just inside the gate either side of the way in, two
 	# outside the gate posts, and two beside the theatre wings. All six are
 	# clear of the worn way and the gate posts.
+	# 441 look cut: one span of bunting across the way, on the two inner poles.
 	var pole_specs := [
 		[Vector2(-4.4, 23.0), 4.9], [Vector2(4.4, 23.0), 4.9],
-		[Vector2(-7.6, 27.4), 4.6], [Vector2(7.6, 27.6), 4.6],
-		[Vector2(-6.2, 16.6), 4.6], [Vector2(6.2, 16.6), 4.6],
 	]
 	var pole_mesh := CylinderMesh.new()
 	pole_mesh.top_radius = 0.06
@@ -3109,12 +3024,6 @@ func _add_words_read_362() -> void:
 	# and a short line from each tower shoulder to the pole by its wing.
 	var spans := [
 		[tops[0], tops[1], 0.65],
-		[Vector3(-3.24, base + 5.96, 14.0), tops[0], 0.95],
-		[Vector3(3.24, base + 5.96, 14.0), tops[1], 0.95],
-		[tops[0], tops[2], 0.45],
-		[tops[1], tops[3], 0.45],
-		[Vector3(-3.24, base + 4.96, 14.2), tops[4], 0.32],
-		[Vector3(3.24, base + 4.96, 14.2), tops[5], 0.32],
 	]
 	var rope_mesh := CylinderMesh.new()
 	rope_mesh.top_radius = 0.022
@@ -3140,7 +3049,7 @@ func _add_words_read_362() -> void:
 		var b: Vector3 = span[1]
 		var sag: float = float(span[2])
 		var flat_len := Vector2(b.x - a.x, b.z - a.z).length()
-		var steps := maxi(4, int(round(flat_len / 0.60)))
+		var steps := maxi(4, int(round(flat_len / 0.36)))
 		var prev := a
 		for j in range(1, steps + 1):
 			var t := float(j) / float(steps)

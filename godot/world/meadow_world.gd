@@ -18,7 +18,6 @@ const TREE_PATHS := {
 	"pine4": "res://assets/nature/PineTree_4.glb",
 }
 
-const WELCOME_ARCH := preload("res://assets/models/meadow_welcome_arch.glb")
 ## The authored pond bridge (W-09). Six stone metres of arch ring, parapet and
 ## lanterns replace the flat plank deck; the deck collider stays code-owned.
 const POND_BRIDGE := preload("res://assets/models/meadow-pond-bridge.glb")
@@ -63,7 +62,6 @@ func _ready() -> void:
 	_build_village_stalls()
 	_build_places_pass()
 	_build_read_pass()
-	_build_welcome_gate()
 	_build_landmarks()
 	_build_village_dressing()
 	# NOTE: the mesh the camera sees at the spawn is a merged `Ground` under the
@@ -107,7 +105,7 @@ func _batch_static_art() -> void:
 			continue
 		var label := String(child.name)
 		if label.begins_with("VillageStall") or label.begins_with("VillageProp") \
-			or label == "PondBridge" or label == "MeadowWelcomeArch" \
+			or label == "PondBridge" \
 			or (is_instance_valid(star_tree) and child == star_tree):
 			skipped.append(label)
 			continue
@@ -359,14 +357,6 @@ func _build_path_lantern(at: Vector3, wood: StandardMaterial3D, glow: StandardMa
 	light.omni_range = 3.6
 	light.position = at + Vector3.UP * 1.92
 	add_child(light)
-
-
-func _build_welcome_gate() -> void:
-	var arch := WELCOME_ARCH.instantiate() as Node3D
-	arch.name = "MeadowWelcomeArch"
-	add_child(arch)
-	var at := minf(height_at(-3.8, 24.5), height_at(3.8, 24.5))
-	arch.position = Vector3(0, at - 0.03, 24.5)
 
 
 func _scatter_grass() -> void:
@@ -989,8 +979,6 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 	add_child(group)
 	var teal := Scenery.material(Color("#1f6f6a"))
 	var basket := Scenery.material(Color("#8a6238"))
-	var dirt := Scenery.material(Color("#a98458"))
-	var dirt_pale := Scenery.material(Color("#b9966a"))
 	var cloth_mats: Array[Material] = [market_red, market_amber, market_blue, teal]
 	var goods_sets: Array = [
 		[produce_orange, market_red, produce_gold],
@@ -998,31 +986,10 @@ func _market_read(cloth_base: Material, cream: Material, warm: Material, wood: M
 		[cream, produce_orange, produce_gold],
 		[produce_gold, produce_green, market_red],
 	]
-	# 346: the worked-earth aisle from the south path, between the stall row and
-	# the blue pavilion, on to the focal canopy. Overlapping flat discs only: no
-	# collider, no light, no shader. It gives the eye one clear way through.
-	var lane: Array[Vector2] = [
-		Vector2(6.95, 1.35), Vector2(7.55, 2.35), Vector2(8.2, 3.4), Vector2(8.85, 4.55),
-		Vector2(9.2, 5.65), Vector2(9.08, 6.85), Vector2(8.62, 8.05), Vector2(7.9, 9.25),
-		Vector2(7.18, 10.25), Vector2(6.98, 10.85),
-	]
+	# 441 look cut: the 25 worked-earth aisle discs that covered the market lane
+	# are gone, so the lane reads as ground and the stall row is not a carpet.
 	var lane_discs := 0
-	for i in range(lane.size() - 1):
-		var a: Vector2 = lane[i]
-		var b: Vector2 = lane[i + 1]
-		var steps := maxi(1, ceili(a.distance_to(b) / 0.58))
-		var normal := Vector2(-(b - a).y, b.x - a.x).normalized()
-		for s in steps:
-			var t := (float(s) + 0.5) / float(steps)
-			var p: Vector2 = a.lerp(b, t) + normal * (0.18 if (s + i) % 2 == 0 else -0.18)
-			var radius := 0.62 + 0.06 * float((s + i) % 3)
-			var patch := Scenery.column(group, radius, 0.035, Vector3.ZERO, dirt if (s + i) % 4 != 0 else dirt_pale, 12)
-			patch.transform = Transform3D(Basis().scaled(Vector3(1.15, 1.0, 1.0)),
-				Vector3(p.x, height_at(p.x, p.y) + 0.026, p.y))
-			patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			patch.add_to_group("market_read")
-			lane_discs += 1
-	var static_pieces := lane_discs
+	var static_pieces := 0
 	for i in VillageStalls.STALLS.size():
 		var spec: Dictionary = VillageStalls.STALLS[i]
 		var at: Vector2 = spec["at"]
@@ -1333,7 +1300,25 @@ func _sway_hang(node: MultiMeshInstance3D, data: Array[Dictionary], flex: float)
 		multi.set_instance_transform(i, _hang_transform(data[i], flex))
 
 
+func _even_pick(items: Array[Dictionary], keep: int) -> Array[Dictionary]:
+	var picked: Array[Dictionary] = []
+	if items.is_empty() or keep <= 0:
+		return picked
+	if items.size() <= keep:
+		return items.duplicate()
+	for k in keep:
+		var idx := int(round(float(k) * float(items.size() - 1) / float(keep - 1))) if keep > 1 else 0
+		picked.append(items[mini(idx, items.size() - 1)])
+	return picked
+
+
 func _build_market_hang(warm: Material) -> void:
+	# 441 look cut: the four booths' full trim hung 54 strips, 17 lanterns and 16
+	# fruit bunches over the square. Six strips and four lanterns keep the warm
+	# hang; the fruit bunches are gone.
+	_hang_lantern_data = _even_pick(_hang_lantern_data, 4)
+	_hang_fruit_data = []
+	_hang_strip_data = _even_pick(_hang_strip_data, 6)
 	var hang_mat := StandardMaterial3D.new()
 	hang_mat.vertex_color_use_as_albedo = true
 	hang_mat.roughness = 0.86

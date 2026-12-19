@@ -6,7 +6,7 @@ extends "res://tools/qa/qa_base.gd"
 ## opening (same route as qa_380_flow.gd) to Letterleaf Grove, then the Grove
 ## storybook wick, the Grove zone lantern (the way opens), the walk back through
 ## the arch to Sunbeam Meadow, the pinwheel and bramble gate on the way to the
-## market, the Market honey-drop find, the Meadow crouch-only FunPickup39, a
+## market, the Market honey-drop find, the Meadow crouch-only pickup, a
 ## wind puff and a glide. No debug shortcut, no teleport, no injected save.
 ## Every beat is timed from the game's own wall clock and gets one still.
 ## A watcher samples the HUD every frame: captions (with word count and how
@@ -229,7 +229,7 @@ func poll(w: FlowWatch) -> void:
 	elif is_instance_valid(game.island.fun_pass):
 		var taken := int(game.island.fun_pass.taken_count)
 		if taken != w.fp_taken:
-			_ev(w, "fun_pickup_zone", "zone=%s taken=%d gain=%d crouch_only=%d" % [w.fp_zone, taken, taken - w.fp_taken, game.island.fun_pass.CROUCH_PICKUP_INDEX])
+			_ev(w, "fun_pickup_zone", "zone=%s taken=%d gain=%d crouch_only=%d" % [w.fp_zone, taken, taken - w.fp_taken, game.island.fun_pass._crouch_index()])
 			w.fp_taken = taken
 	if is_instance_valid(game.island) and is_instance_valid(game.island.zone_lantern):
 		var lit := bool(game.island.zone_lantern.is_lantern_lit())
@@ -767,7 +767,7 @@ func _scenario() -> void:
 	await _shot("386-08b-market-find-found")
 	await _seconds(0.8)
 
-	# --- the Meadow crouch-only pickup (FunPickup39) ------------------------
+	# --- the Meadow crouch-only pickup (FunPickup23 since 441) ---------------
 	var crouch_node: Node3D = _crouch_pickup()
 	if crouch_node == null:
 		_check(false, "The Meadow carries its crouch-only pickup")
@@ -775,8 +775,8 @@ func _scenario() -> void:
 		return
 	var cpos: Vector3 = crouch_node.global_position
 	print("FLOW386 route=crouch_pickup at=(%.2f,%.2f,%.2f) node=%s" % [cpos.x, cpos.y, cpos.z, str(crouch_node.name)])
-	var taken_before := int(game.island.fun_pass.taken_count)
-	# Walk the open grass to the low cover from the north-west.
+	# Walk the open grass to the low cover from the north-west. 441: a ground pickup
+	# sits on this approach walk now, so the standing count starts at the cover.
 	await _walk_to(_ground_now(cpos.x - 3.0, cpos.z + 6.0), 1.2, 30.0)
 	await _walk_to(_ground_now(cpos.x, cpos.z + 2.35), 0.6, 25.0)
 	await _turn_to(cpos, 0.05)
@@ -790,6 +790,8 @@ func _scenario() -> void:
 		explorer.global_position.distance_to(cpos),
 	])
 	_check(crouch_prompt_before == "Shift  Duck under", "The low cover shows its Shift Duck under prompt in minutes 1-10")
+	var taken_before := int(game.island.fun_pass.taken_count)
+	print("FLOW386 beat=crouch_before since_play_s=%.2f taken=%d" % [_stamp(), taken_before])
 	# Standing at the cover: a standing walk-in must not take it.
 	_key(KEY_W, true)
 	await _frames(24)
@@ -823,7 +825,7 @@ func _scenario() -> void:
 	print("FLOW386 beat=crouch_taken since_play_s=%.2f taken=%s frames=%d crouching_after=%s dist=%.2f" % [
 		_stamp(), str(crouch_taken), guard, str(explorer.crouching), explorer.global_position.distance_to(cpos),
 	])
-	_check(crouch_taken, "Holding Shift and walking under the low cover takes FunPickup39")
+	_check(crouch_taken, "Holding Shift and walking under the low cover takes the crouch-only pickup")
 	_check(not stood_taken, "A standing walk-in does not take the crouch-only pickup")
 	await _seconds(0.4)
 	await _shot("386-09c-crouch-taken")

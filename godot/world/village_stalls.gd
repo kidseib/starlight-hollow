@@ -1,7 +1,7 @@
 class_name VillageStalls
 extends RefCounted
 
-## One owner for the Meadow village stalls: the four stall places, the props
+## One owner for the Meadow village stalls: the three stall places, the props
 ## people left on the ground, and the solid-part sizes the colliders use. The
 ## world builder, the probe and the notes read these numbers instead of
 ## repeating them. Positions are metres on the Meadow ground; the market is a
@@ -17,6 +17,8 @@ extends RefCounted
 ## runs: three stalls in a square at z 0-7 and one more up the trail at z 17.4.
 ## Every footprint was checked against every walked segment before it was set.
 
+## 441: the fourth stall that stood up the trail at (6.2, 17.4) is gone, so the
+## arrival centre is empty and the market is one square of three.
 const STALL_SCENE := preload("res://assets/models/meadow-village-stall.glb")
 const SPECIAL_SCENE := preload("res://assets/models/meadow-village-stall-special.glb")
 
@@ -39,7 +41,6 @@ const STALLS := [
 	{"at": Vector2(5.60, 3.40), "yaw": -1.15, "scale": 1.04, "cloth": Color("#a8322a"), "special": false, "lit": false},
 	{"at": Vector2(7.00, 4.60), "yaw": -1.15, "scale": 1.00, "cloth": Color("#c98a1e"), "special": false, "lit": false},
 	{"at": Vector2(10.30, 7.60), "yaw": -1.15, "scale": 1.05, "cloth": Color("#3a3f8f"), "special": true, "lit": true},
-	{"at": Vector2(6.20, 17.40), "yaw": -1.55, "scale": 1.02, "cloth": Color("#1f6f6a"), "special": false, "lit": false},
 ]
 
 ## Props set down as if people had just left them. Kept out of every stall's

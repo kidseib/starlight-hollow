@@ -13,6 +13,8 @@ const StaticBatch = preload("res://world/static_geometry_batch.gd")
 const PICKUP_GAP := 12.0
 const MAX_INTERACTIONS_PER_ZONE := 40
 const MAX_PICKUPS_PER_ZONE := 40
+## 441 look cut: the Meadow route keeps 24 pickups instead of 40.
+const MEADOW_PICKUPS := 24
 const BASE_RATE := 22050
 ## 323: the highest base a pickup can have above its own ground and still be
 ## hand-reachable for the walk-in pickup. The 32 standing/lowered pickups sit
@@ -368,10 +370,16 @@ func _add_anchor(anchors: Array[Vector3], point: Vector3) -> void:
 func _build_pickups() -> void:
 	# Route points are already arc-spaced, so take every one. A coarser stride
 	# left visible 6-8 second walking holes on the long Meadow legs.
-	var stride := 1
-	for i in range(0, route_points.size(), stride):
-		if pickups.size() >= MAX_PICKUPS_PER_ZONE:
+	# 441 look cut: the Meadow takes 24 route points spread evenly over the same
+	# walked route. Grove and Words keep their 40.
+	var target := _target_pickups()
+	var total := route_points.size()
+	if total == 0:
+		return
+	for k in mini(target, total):
+		if pickups.size() >= target:
 			break
+		var i := 0 if target <= 1 else mini(int(round(float(k) * float(total - 1) / float(target - 1))), total - 1)
 		# Keep the authored station footprint readable; a pickup should reward
 		# motion, not hide behind the sign a child is already looking at. Nudge it
 		# to the shoulder instead of deleting that link in the chain, or two
@@ -394,7 +402,7 @@ func _build_pickups() -> void:
 		var across := PondBridgeFrame.across_of(point)
 		var crouches := along > 7.0 and along < 9.6 and absf(across) < 1.0
 		var elevated := pickups.size() % 5 == 2
-		var crouch_only := pickups.size() == CROUCH_PICKUP_INDEX
+		var crouch_only := pickups.size() == _crouch_index()
 		point.y += 0.18 if elevated else 0.0
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
 		point = _clear_of_props(point, i)
@@ -445,6 +453,16 @@ func _clear_of_props(point: Vector3, index: int) -> Vector3:
 			if _portal_safe_at(island, cx, cz, _is_elevated_index(index)):
 				return Vector3(cx, _ground_at(cx, cz), cz)
 	return point
+
+
+func _target_pickups() -> int:
+	return MEADOW_PICKUPS if zone_id == "meadow" else MAX_PICKUPS_PER_ZONE
+
+
+## 441: the crouch-only pickup stays the last route pickup, so the Meadow's
+## shorter route keeps it at the same route point as before.
+func _crouch_index() -> int:
+	return _target_pickups() - 1
 
 
 func _is_elevated_index(index: int) -> bool:

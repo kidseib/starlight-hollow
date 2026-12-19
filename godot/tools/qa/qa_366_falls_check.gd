@@ -12,11 +12,10 @@ extends "res://tools/qa/qa_base.gd"
 ##   qa.ps1 -Out build/qa/366-falls-check -Scenario tools/qa/qa_366_falls_check.gd
 
 const NEW_NODES := ["FallsTwinCascade", "FallsSprayPlumes"]
+# 441 look cut: seven plumes, every one at its old spot.
 const SPOTS := [
-	[-12.0, 21.6, 1.00], [12.4, 10.2, 0.95], [-11.8, 8.6, 0.95], [11.6, 6.4, 0.90],
-	[-15.6, 21.6, 0.95], [18.8, 12.8, 1.00], [5.8, 17.4, 0.90], [-6.8, 22.4, 0.95],
-			[10.4, 31.6, 0.90], [-8.2, 31.2, 0.95], [-16.2, 29.4, 0.95], [14.8, 33.0, 0.90],
-	[-13.2, 2.6, 1.00], [5.2, -17.8, 0.90], [-13.8, -15.6, 0.95], [27.6, 8.2, 0.95],
+	[-12.0, 21.6, 1.00], [12.4, 10.2, 0.95], [-11.8, 8.6, 0.95],
+	[18.8, 12.8, 1.00], [10.4, 31.6, 0.90], [-8.2, 31.2, 0.95], [27.6, 8.2, 0.95],
 ]
 const CASCADE_SCALE := 0.92
 # Measured GLB bounds at scale 1.0: x -11.347..11.297, y -0.350..11.625,
@@ -227,8 +226,8 @@ func _scenario() -> void:
 			if batch != null and batch.multimesh != null:
 				batches += 1
 				pieces += batch.multimesh.instance_count
-		_check(batches == 8 and pieces == 514 and kerbs == 0,
-			"FallsDress keeps its 8 remaining families (514 pieces) and no kerb (%d batches, %d pieces, %d kerb)" % [batches, pieces, kerbs])
+		_check(batches == 8 and pieces == 259 and kerbs == 0,
+			"FallsDress keeps its 8 families cut to 259 pieces (was 514) and no kerb (%d batches, %d pieces, %d kerb)" % [batches, pieces, kerbs])
 		_check(fd.get_child_count() == 10, "FallsDress keeps its apron body and mill pool (%d children)" % fd.get_child_count())
 
 	# 4. Nothing new collides, lights, zaps, scripts or casts a shadow.
@@ -291,8 +290,10 @@ func _scenario() -> void:
 		find_node = finds[0] as Node3D
 	_check(find_node != null and Vector2(find_node.global_position.x, find_node.global_position.z).distance_to(Vector2(24.0, 36.2)) < 0.05,
 		"the wind-shell find stays at (24, 36.2) (%s)" % ("missing" if find_node == null else "%.3f, %.3f" % [find_node.global_position.x, find_node.global_position.z]))
+	# 441 look cut: the Falls apron is halved from 54 slabs to 24, and each slab owns
+	# one shape in FallsApronBody, so the island carries 158 colliders (was 188).
 	var colliders := _count_colliders(island)
-	_check(colliders == 188, "the island keeps its existing 188 colliders (%d)" % colliders)
+	_check(colliders == 158, "the island keeps its 158 colliders after the 30 apron slabs cut (%d, was 188)" % colliders)
 
 	# 6. The cascade leaves the centre corridor open under the bridge.
 	var cascade_mesh: Mesh = null
