@@ -240,4 +240,38 @@ probe, not by these stills; no video capture was taken.
 
 ## Suite
 
-SUITE_PLACEHOLDER
+Full suite, Windows runner `godot/tools/qa/windows/qa.ps1 -Out build/qa/458`:
+
+- Run 1 on `5729fca` (458b): `entries=91 pass-lines=4259 fail-lines=0 exit=0
+  verdict=SUITE PASSED` but `tree=dirty`: Godot 4.7 generated `.uid` files for
+  the three new `.gd` tools on first boot and they were not committed yet.
+  The log is `godot/build/qa/458-work/suite.log`.
+- Those three `.uid` files are committed in `49ef544` (458c). Run 2 on
+  `49ef544` with a clean tree, output in `godot/build/qa/458/`:
+  `commit=49ef5444cd4ee6280e041645029d21981a68bccc`, `tree=clean`,
+  `entries=91`, `pass-lines=4259`, `fail-lines=0`, `exit=0`,
+  `verdict=SUITE PASSED`. Log: `godot/build/qa/458-work/suite2.log`.
+  `flicker.log` in that run: `QA qa_458_flicker: 19 check(s), 0 failure(s),
+  20 s`. `guard_fixture` still fails loud by design and the suite still passes.
+- Entry count 90 -> 91: the new guarded probe `qa_458_flicker.gd` is the one
+  added entry; the brief asks for a new guarded probe before `guard_fixture`.
+- Pass lines 4,240 -> 4,259 (+19 = the 19 checks of `qa_458_flicker.gd`, the
+  other 90 entries add the same 4,240 lines as before).
+
+## Handoff
+
+- Open follow-up: the authored exact-coplanar GLB pairs and the crossing card
+  candidates listed above are still in the tree and still in `scan_after.txt`.
+  They are the largest remaining z-fight candidates by area and should be
+  attacked in the GLB builders (puzzle stage plates, `cove-lighthouse.glb`
+  stone vs wet slate 0.05 mm, `island-arch.glb` vs walkable, wishing lantern,
+  MoonObservatory, treasure chest, SortingHollow boards, title panels).
+- Nine contact shadows still sit under a static-batch mesh or a friend body
+  mesh (`Mesh15/30/45`, `story-tree-static26`, `StaticBatch1`), listed above.
+- The dump tool reads 12 floats per MultiMesh instance while Godot stores 16;
+  fix the dump stride before scanning scatter instances.
+- Evidence files are all under `godot/build/qa/458-work/` (gitignored):
+  `scan_before.txt`, `scan_after.txt`, `dump_before/`, `dump_after/`,
+  `before/`, `after/`, `probe_on_before_tree.log`, `probe_final.log`,
+  `stills_before.log`, `stills_after.log`, `suite.log`, `suite2.log`.
+
