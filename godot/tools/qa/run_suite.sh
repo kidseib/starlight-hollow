@@ -97,6 +97,7 @@ TESTS=(
   "words_lines||tools/qa/qa_443_words_landmarks.gd"
   "look_cuts_2||tools/qa/qa_444_look_cuts_2.gd"
   "look_cuts_3||tools/qa/qa_445_look_cuts_3.gd"
+  "child_model||tools/qa/qa_448_child_model.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
 )
 if [ "$FAST" -eq 0 ]; then

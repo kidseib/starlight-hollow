@@ -82,6 +82,7 @@ way; only the attribution line is blank. The author is named in the credits row.
 | DejaVu Sans (`godot/assets/fonts/DejaVuSans.ttf`) | DejaVu authors, Bitstream Vera derived | Bitstream Vera Fonts licence | fine — fixed 10 Dec 2026 (note 2) | <https://dejavu-fonts.github.io/> |
 | Kokoro-82M voice clips (`godot/assets/adventure_voice/`, `godot/assets/voice/`) | Hexgrad | Apache-2.0 | accepted 10 Dec 2026 (note 3) | <https://huggingface.co/hexgrad/Kokoro-82M> |
 | Godot Engine 4.7.2 | Godot contributors | MIT | fine | <https://godotengine.org/license> |
+| Hero child body, piece 448: `godot/assets/models/player.glb` — reshaped and recoloured from KayKit Adventurers 2.0 (FREE) `Rogue.glb` + `rogue_texture.png`; pack skeleton, weights and textures replaced, 22-bone game rig and 18 clips kept; edits logged in `godot/ASSET_CREDITS.md` | Kay Lousberg (base, <https://www.kaylousberg.com/>) and Starlight Hollow project (edits, rig, clips, added pieces) | Base CC0 1.0 (<http://creativecommons.org/publicdomain/zero/1.0/>); output project-owned, MIT | fine — CC0 needs no attribution; credit logged | <https://kaylousberg.itch.io/kaykit-adventurers>, pack `License.txt` |
 | Project-generated models, textures, glyphs, code props and screenshots (the `11.15`, `11.16`, W-09, pond bridge, lantern, stall and quest rows in both credits files) | Starlight Hollow project | project-owned, now MIT | fine | `godot/ASSET_CREDITS.md`, `tools/blender/` |
 | Project-generated world-read pass, piece 346 (market lane, cloth skirts/fringe, produce trays/baskets, bell body, arch sign frame layers, lantern column) | Starlight Hollow project (kidseib2) | project-owned, MIT | fine | `godot/ASSET_CREDITS.md`, `godot/world/meadow_world.gd`, `godot/world/adventure/island_runtime.gd`, `godot/world/adventure/starlight_lantern.gd` |
 | Project-generated bridge crossing pass, piece 347 (open balustrade, thresholds, dark soffit, light keystone over the existing stone arch ring, four lantern posts, near-bank threshold flags, taller far gate crest) | Starlight Hollow project (kidseib2) | project-owned, MIT | fine | `godot/ASSET_CREDITS.md`, `godot/assets/models/meadow-pond-bridge.glb`, `tools/blender/build_pond_bridge.py`, `godot/world/meadow_world.gd` |
@@ -179,3 +180,10 @@ both beside the EXE.
 
 Re-check this file before the first public build. A new asset row, a new voice
 or a font change needs a new row here.
+
+Updated 19 December 2026 (piece 448): the explorer body `godot/assets/models/player.glb`
+is now built from the CC0 KayKit Adventurers 2.0 (FREE) `Rogue` base and reshaped
+and recoloured by `godot/tools/build_player_448.py`; the base pack is CC0 1.0 and
+the output stays project-owned (MIT). Base author, licence link, source pack path
+and every edit are logged in `godot/ASSET_CREDITS.md`; no pack file other than
+the edited, reshaped result ships, and no third-party reference image is used.

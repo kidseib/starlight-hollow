@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcqkwr1q4eypn"
-path="res://.godot/imported/player_Explorer palette.png-5d65b928bcd82474bfc94ded3061edc0.ctex"
+uid="uid://dj5enbbcgyq1x"
+path="res://.godot/imported/player_player448_atlas.png-e842e4f3c7979272ab399ffc6c0c2c0b.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "98b28b46811c3c94a62f8b83ba4b087b"
+"md5": "57a8d709b4d73c33c78b007ccbdb5714"
 }
 
 [deps]
 
-source_file="res://assets/models/player_Explorer palette.png"
-dest_files=["res://.godot/imported/player_Explorer palette.png-5d65b928bcd82474bfc94ded3061edc0.ctex"]
+source_file="res://assets/models/player_player448_atlas.png"
+dest_files=["res://.godot/imported/player_player448_atlas.png-e842e4f3c7979272ab399ffc6c0c2c0b.ctex"]
 
 [params]
 

@@ -153,12 +153,43 @@ embedded pack.
 
 ## Project-generated work
 
-- `assets/models/player.glb` (the third-person explorer body, its nine clips —
-  idle, run, jump_up, fall, land, glide, grab, pull_up, interact — and a
-  22-bone rig with two cape bones, `cape_a` and `cape_b`) is original project
-  artwork, made with Blender 4.5.3 from `tools/build_player.py`. The GLB
-  SHA-256 is
-  `b4931808b9bb1ce555abf381b02915311deaf7c004061daeacb3215543a67392`.
+- `assets/models/player.glb` (the third-person hero child body, its 18 clips —
+  idle, run, jump_up, fall, land, glide, grab, pull_up, interact and their nine
+  `*_hold` twins — and a 22-bone rig with two cape bones, `cape_a` and
+  `cape_b`) is built with Blender 4.5.3 from `tools/build_player_448.py`
+  (piece 448; the earlier original model and `tools/build_player.py` remain in
+  history). The rig and clips are the original project rig and clips. The body
+  geometry and texture are reshaped and recoloured from one CC0 base:
+  - **Base**: KayKit Adventurers Character Pack 2.0 (FREE), `Rogue.glb` and
+    `rogue_texture.png` (`Characters/gltf/`), by Kay Lousberg
+    (<https://www.kaylousberg.com/>, <https://kaylousberg.itch.io/kaykit-adventurers>),
+    licence CC0 1.0 (<http://creativecommons.org/publicdomain/zero/1.0/>;
+    pack `License.txt`, creation date 22 October 2025). The base is not
+    redistributed as it comes and the pack files are not committed.
+  - **Edits** (all in `tools/build_player_448.py`): base turned 180° to face
+    forward; T-pose arms rotated down to the game's arm-down rest pose
+    (81° each side); proportions remapped onto the 22-bone rig (overall height
+    2.18 m → body 1.65 m, 1.81 m with the cap pom; head scaled 0.40; torso,
+    arms, legs and cape rescaled to the game's limbs); pack skeleton and skin
+    weights discarded and the mesh weighted analytically to the game's bones
+    with the old builder's exact weight thresholds; all 1024×1024 pack swatches
+    remapped to the Starlight Hollow palette (sea teal, cream, sun gold, warm
+    leather, auburn hair, warm skin) and downsampled into one 512×512 atlas
+    with 16 new custom swatches; added modelled pieces: cream knitted
+    lantern-keeper cap with teal folded band, ear flaps, gold pom and front
+    star; hanging cream scarf tail with gold tip; leather satchel with dark
+    flap, diagonal strap and gold buckle on the right hip; buttoned belt
+    purse; hanging brass lantern charm with glowing glass and four cage bars
+    on the left hip; two-bead gold cape clasp with chain; gold hem trim on the
+    cape; gold star badge on the back of the cape. One mesh, one surface, one
+    material, one atlas, 10,420 triangles, 8,083 vertices.
+  - GLB: 891,496 B, SHA-256
+    `c6c783d333d8dfe4453d1e4557fd796b30d5efed96af30eaed2c98a82972d7cd`.
+    Builder: `tools/build_player_448.py`, SHA-256
+    `3a6ed04d764344724da6b1bf27eb422676d197ba65925aa8435a1a251149257d`.
+  - The old original model had GLB SHA-256
+    `b4931808b9bb1ce555abf381b02915311deaf7c004061daeacb3215543a67392`
+    (5,326-triangle PlayerBody, 64×64 palette, 22-bone rig, same 18 clips).
 
 - `assets/models/wishing_lantern.glb` is original project artwork, made with
   Blender 4.3.2 from `tools/build_wishing_lantern.py`. The GLB SHA-256 is
