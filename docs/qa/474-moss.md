@@ -256,8 +256,9 @@ new coplanar pair, contact shadows still conformed). Logs:
 ### 6.1 Run A (code commit `67f54a3`)
 
 `qa.ps1 -Out build/qa/474` on commit
-`67f54a35633d6abbf3ffc0aefe884f599b4a6c15`, log
-`godot/build/qa/474-suite.log`, summary `godot/build/qa/474/suite-summary.txt`:
+`67f54a35633d6abbf3ffc0aefe884f599b4a6c15`, log saved as
+`godot/build/qa/474-runA-suite.log`, summary as
+`godot/build/qa/474-runA-summary.txt`:
 
 - suite run 2026-12-20 08:31:33 UTC
 - `commit=67f54a35633d6abbf3ffc0aefe884f599b4a6c15`
@@ -275,7 +276,25 @@ new coplanar pair, contact shadows still conformed). Logs:
   failures)`, `mossy_puff (0 failures)`, `zone_puffs (0 failures)`, `flicker (0
   failures)`, `quest (0 failures)`, `quest_campaign (0 failures)`.
 
-### 6.2 Confirming clean-tree run on the docs commit
+### 6.2 Confirming clean-tree run on the docs commit `3f0ce73`
 
-(see the final handoff; this section is filled from the clean-tree run on the
-commit that adds this record)
+`qa.ps1 -Out build/qa/474` re-run on committed clean tree
+`3f0ce737cc09befd48c57017b02cd9c0dd0d9f9b` (the docs commit that adds this
+record), log `godot/build/qa/474-suite.log`, summary
+`godot/build/qa/474/suite-summary.txt`:
+
+- suite run 2026-12-20 09:00:40 UTC
+- `commit=3f0ce737cc09befd48c57017b02cd9c0dd0d9f9b`
+- `tree=clean`
+- `entries=91` (91 `ok` lines, 0 `FAIL` lines)
+- `pass-lines=4455`
+- `fail-lines=0`
+- `exit=0`
+- `verdict=SUITE PASSED`
+- only expected crash: `guard_fixture (expected loud crash: exit=1
+  failures=2)`; `flicker (0 failures)`, `mossy_puff (0 failures)`, `zone_puffs
+  (0 failures)`, `quest (0 failures)`, `quest_campaign (0 failures)`.
+
+Both runs match the 91-entry / 4,455-pass-line baseline exactly. The tree was
+clean during the confirming run; this section is added in one final docs-only
+commit after it (as piece 470 did with its docs commit).
