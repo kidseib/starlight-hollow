@@ -70,6 +70,9 @@ var land_timer := 0.0
 var interact_timer := 0.0
 var camera_blocked := false
 var camera_distance := 4.0
+## 489: smoothed boom extension (0..1 of the wanted arm) and body hide hysteresis.
+var _cam_safe := 1.0
+var _body_close := false
 var _chase_started := false
 var _cam_sphere: SphereShape3D
 var active := false
@@ -274,6 +277,10 @@ const CAM_DISTANCE := 4.0
 const CAM_HEIGHT := 1.8
 const CAM_SIDE := 0.85
 const CAM_MIN_BODY := 1.1
+## 489: the chase arm pulls in at once when scenery crosses the line of sight
+## and eases back out over about a second. Before, the push-out snapped back
+## in four frames, so turning past a post made the camera bounce in and out.
+const CAM_EXTEND_RATE := 3.5
 
 
 func _ready() -> void:
@@ -1189,7 +1196,13 @@ func _look(amount: Vector2) -> void:
 	# The body turns immediately; the eye overshoots a few degrees and settles.
 	# That tiny lead makes a quick turn read as a head turn instead of a snap.
 	camera_lead_yaw = clampf(camera_lead_yaw - amount.x * 0.045 * sensitivity, -0.12, 0.12)
-	camera.rotation.y = camera_lead_yaw
+	# 489: only the first-person eye takes the lead yaw. In third person the
+	# chase camera owns its rotation (look_at in _update_chase_camera); writing
+	# it here turned the view ~12 degrees sideways on every rendered frame that
+	# had no physics tick, and the next tick turned it back - a per-frame flicker
+	# on any machine drawing faster than 60 Hz.
+	if not third_person:
+		camera.rotation.y = camera_lead_yaw
 	if reduced_motion:
 		camera_lead_yaw = 0.0
 	# The held tool lags the view by a few centimetres. It is the cheapest
@@ -1433,7 +1446,7 @@ func _update_chase_camera(delta: float) -> void:
 	var offset := Vector3(CAM_SIDE, CAM_HEIGHT, CAM_DISTANCE)
 	offset = Basis(Vector3.RIGHT, clampf(look_pitch, -CHASE_ORBIT_LIMIT, CHASE_ORBIT_LIMIT)) * offset
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
-	var safe := 1.0
+	var cast_safe := 1.0
 	if is_inside_tree() and get_world_3d() != null:
 		var space := get_world_3d().direct_space_state
 		var query := PhysicsShapeQueryParameters3D.new()
@@ -1444,7 +1457,15 @@ func _update_chase_camera(delta: float) -> void:
 		query.motion = desired - head
 		var cast := space.cast_motion(query)
 		if cast.size() > 0:
-			safe = clampf(cast[0], 0.0, 1.0)
+			cast_safe = clampf(cast[0], 0.0, 1.0)
+	# 489: pull in at once, ease back out. A wall that suddenly crosses the arm
+	# still shortens it on the same tick, so the camera never enters geometry;
+	# when the post clears, the arm grows back smoothly instead of snapping.
+	if not _chase_started or cast_safe < _cam_safe:
+		_cam_safe = cast_safe
+	else:
+		_cam_safe = lerpf(_cam_safe, cast_safe, 1.0 - exp(-delta * CAM_EXTEND_RATE))
+	var safe := _cam_safe
 	var target := head + (desired - head) * safe
 	var ground := _ground_below(target)
 	if ground > -1.0e8:
@@ -1477,7 +1498,13 @@ func _update_chase_camera(delta: float) -> void:
 	camera_distance = pos.distance_to(head)
 	camera_blocked = safe < 0.999
 	if is_instance_valid(body):
-		body.visible = active and third_person and camera_distance > CAM_MIN_BODY
+		# Hysteresis so a boom held near the hide threshold does not blink the
+		# child on and off frame by frame (489).
+		if camera_distance > CAM_MIN_BODY + 0.15:
+			_body_close = false
+		elif camera_distance < CAM_MIN_BODY - 0.15:
+			_body_close = true
+		body.visible = active and third_person and not _body_close
 
 
 func _ground_below(at: Vector3) -> float:
