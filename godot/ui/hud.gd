@@ -56,6 +56,26 @@ var practice_step := -1
 var opening_count := 0
 var opening_total := 0
 var prompt_text := ""
+## 495: first-puzzle guide (the hub's three sunbeams). One objective card,
+## one small persistent prompt, and an edge arrow to the next thing. All of it
+## is plain HUD drawing like the adventure card and the prompt band.
+const GUIDE_FAR := 11.0
+var guide_active := false
+var guide_title := ""
+var guide_objective := ""
+var guide_step := ""
+var guide_prompt := ""
+var guide_target := Vector3.INF
+var guide_arrow_enabled := false
+var guide_arrow_pos := Vector2.ZERO
+var guide_arrow_angle := 0.0
+var guide_arrow_visible := false
+var guide_arrow_target_screen := Vector2.ZERO
+var guide_target_on_screen := false
+var guide_card_rect := Rect2()
+var guide_prompt_rect := Rect2()
+var guide_arrow_rect := Rect2()
+var guide_draws := 0
 ## One short first-time line, drawn in the prompt's own band. It is taught once
 ## and it follows the caption card, not the caption timer (piece 232's rule).
 var hint_text := ""
@@ -618,6 +638,8 @@ func _draw() -> void:
 			draw_circle(center, 8.0, Color(ink, 0.55), true, -1, true)
 			draw_circle(center, 4.6, Color(reticle, 0.55), false, 2.0, true)
 			draw_circle(center, 1.2, Color(reticle, 0.35), true, -1, true)
+	if guide_active:
+		_draw_first_guide()
 	if not adventure_title.is_empty() and not adventure_hidden:
 		var font := get_theme_default_font()
 		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]
@@ -708,6 +730,138 @@ func _draw() -> void:
 		elif pad_active:
 			hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  D↑  Puff  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
 		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 22 if large_ui or practice_step >= 0 else 16, cream)
+
+
+## 495: the first-puzzle guide's geometry for one view size. Pure layout so the
+## suite guard can measure both 1280x720 (the 1152x648 canvas inside it) and a
+## smaller handheld canvas with the same code the HUD draws.
+func guide_layout(view: Vector2, dir: Vector2, show_arrow: bool, touch: bool) -> Dictionary:
+	var compact := view.x < 1050.0
+	var title_size := 21 if compact else 22
+	var objective_size := 20 if compact else 21
+	var step_size := 18 if compact else 19
+	var prompt_size := 18 if compact else 19
+	var font := get_theme_default_font()
+	var title_text := guide_title.to_upper()
+	var card_w := maxf(font.get_string_size(title_text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x,
+			maxf(font.get_string_size(guide_objective, HORIZONTAL_ALIGNMENT_LEFT, -1, objective_size).x,
+			font.get_string_size(guide_step, HORIZONTAL_ALIGNMENT_LEFT, -1, step_size).x)) + 44.0
+	card_w = minf(card_w, view.x - 36.0)
+	var card_h := 128.0 if not compact else 122.0
+	var card := Rect2(Vector2(18.0, 18.0), Vector2(card_w, card_h))
+	var prompt_w := minf(font.get_string_size(guide_prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, prompt_size).x + 32.0, view.x - 32.0)
+	# On a handheld the bottom centre is crowded by touch controls and the
+	# caption band, so the small prompt sits under the card at the top-left;
+	# on desktop it sits just above the existing prompt band. Neither can reach
+	# the reticle.
+	var prompt := Rect2(Vector2(18.0, card.end.y + 10.0), Vector2(prompt_w, 38.0)) if touch \
+		else Rect2(Vector2((view.x - prompt_w) * 0.5, view.y - 124.0 - 19.0), Vector2(prompt_w, 38.0))
+	var safe_top := card.end.y + 14.0 + 17.0
+	var safe_bottom := 250.0 if touch else 132.0
+	var safe := Rect2(52.0, safe_top, maxf(20.0, view.x - 104.0), maxf(20.0, view.y - safe_top - safe_bottom))
+	var d := dir
+	if d.length() < 0.0001:
+		d = Vector2(0, 1)
+	d = d.normalized()
+	# The arrow sits on the screen edge (34 px inset) along the target bearing.
+	# If that spot is behind the top-left card or its prompt, nudge it along the
+	# same edge to the nearest clear spot; the chevron still points along d.
+	var margin := 34.0
+	var c := view * 0.5
+	var t := minf((c.x - margin) / maxf(absf(d.x), 0.0001), (c.y - margin) / maxf(absf(d.y), 0.0001))
+	var pos := c + d * t
+	var arrow_rect := Rect2(pos - Vector2(17, 17), Vector2(34, 34))
+	if arrow_rect.intersects(card):
+		if pos.y <= card.end.y + 17.0:
+			pos = Vector2(card.end.x + 20.0, margin)
+		else:
+			pos = Vector2(margin, card.end.y + 20.0)
+		arrow_rect = Rect2(pos - Vector2(17, 17), Vector2(34, 34))
+	if touch and arrow_rect.intersects(prompt):
+		if prompt.end.y + 20.0 <= view.y - margin:
+			pos.y = prompt.end.y + 20.0
+		else:
+			pos.x = prompt.end.x + 20.0
+		arrow_rect = Rect2(pos - Vector2(17, 17), Vector2(34, 34))
+	return {
+		"compact": compact,
+		"card": card, "card_title_y": card.position.y + (28.0 if not compact else 27.0),
+		"card_objective_y": card.position.y + (60.0 if not compact else 57.0),
+		"card_step_y": card.position.y + (92.0 if not compact else 88.0),
+		"title_size": title_size, "objective_size": objective_size, "step_size": step_size,
+		"prompt": prompt, "prompt_size": prompt_size,
+		"show_arrow": show_arrow, "arrow_pos": pos, "arrow_dir": d,
+		"arrow_angle": atan2(d.y, d.x), "arrow_rect": arrow_rect,
+		"safe_rect": safe,
+	}
+
+
+func _guide_projection() -> Dictionary:
+	var view := Vector2(size)
+	var target := guide_target
+	var cam: Camera3D = explorer.camera if is_instance_valid(explorer) else null
+	if cam == null or not target.is_finite():
+		return {"screen": Vector2.ZERO, "dir": Vector2(0, 1), "behind": false, "on_screen": false, "dist": 0.0, "show": false}
+	var behind := cam.is_position_behind(target)
+	var screen := cam.unproject_position(target)
+	var dist := cam.global_position.distance_to(target)
+	var local := cam.global_transform.affine_inverse() * target
+	var dir := Vector2(local.x, -local.y) if behind else screen - view * 0.5
+	if dir.length() < 0.0001:
+		dir = Vector2(0, 1)
+	dir = dir.normalized()
+	var on_screen := not behind and screen.x >= 0.0 and screen.y >= 0.0 and screen.x <= view.x and screen.y <= view.y
+	var show := guide_arrow_enabled and (not on_screen or dist > GUIDE_FAR)
+	return {"screen": screen, "dir": dir, "behind": behind, "on_screen": on_screen, "dist": dist, "show": show}
+
+
+func _draw_first_guide() -> void:
+	guide_draws += 1
+	var view := Vector2(size)
+	var proj := _guide_projection()
+	var touch := is_instance_valid(explorer) and explorer.touch_mode
+	var lay := guide_layout(view, proj.dir, proj.show, touch)
+	var ink := Color("#25273e")
+	var cream := HINT_TEXT
+	var card: Rect2 = lay.card
+	guide_card_rect = card
+	guide_arrow_target_screen = proj.screen
+	guide_target_on_screen = proj.on_screen
+	draw_style_box(_panel(BADGE_FILL, Color("#8f7fa6"), 16), card)
+	var middle := card.position.x + card.size.x * 0.5
+	_text(Vector2(middle, lay.card_title_y), guide_title.to_upper(), lay.title_size, cream)
+	_text(Vector2(middle, lay.card_objective_y), guide_objective, lay.objective_size, cream)
+	_text(Vector2(middle, lay.card_step_y), guide_step, lay.step_size, Color("#ffd29e"))
+	if not guide_prompt.is_empty() and not caption_card.visible:
+		var prompt: Rect2 = lay.prompt
+		guide_prompt_rect = prompt
+		draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), prompt)
+		_text(prompt.position + prompt.size * 0.5, guide_prompt, lay.prompt_size, PROMPT_TEXT)
+	guide_arrow_visible = lay.show_arrow
+	guide_arrow_pos = lay.arrow_pos
+	guide_arrow_angle = lay.arrow_angle
+	guide_arrow_rect = lay.arrow_rect
+	if lay.show_arrow:
+		var pos: Vector2 = lay.arrow_pos
+		var d: Vector2 = lay.arrow_dir
+		var perp := Vector2(-d.y, d.x)
+		draw_circle(pos, 16.0, Color("#25273ee6"), true, -1, true)
+		draw_circle(pos, 16.0, Color("#ffd98b"), false, 2.0, true)
+		draw_colored_polygon(PackedVector2Array([
+			pos + d * 10.0, pos - d * 5.0 + perp * 7.0, pos - d * 1.0, pos - d * 5.0 - perp * 7.0,
+		]), Color("#fff2cc"))
+
+
+## 495: set the first-puzzle guide's words and target in one call.
+func set_first_guide(active: bool, title: String, objective: String, step: String, prompt: String, target: Vector3, arrow: bool) -> void:
+	guide_active = active
+	guide_title = title
+	guide_objective = objective
+	guide_step = step
+	guide_prompt = _device_words(prompt)
+	guide_target = target
+	guide_arrow_enabled = arrow
+	queue_redraw()
 
 
 func _touch_button(at: Vector2, radius: float, icon: String, font_size: int, color: Color) -> void:
@@ -866,9 +1020,9 @@ func third_reticle_state() -> String:
 
 func _device_words(value: String) -> String:
 	if pad_active:
-		return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ")
+		return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A")
 	if is_instance_valid(explorer) and explorer.touch_mode:
-		return value.replace("Shift  ", "▼  ")
+		return value.replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦")
 	return value
 
 

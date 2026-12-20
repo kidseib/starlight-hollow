@@ -58,6 +58,16 @@ func _ready() -> void:
 	Scenery.place(marker, star, Vector3.ZERO, Scenery.material(Color("#ffe49a"), 1.7))
 	var ring := Scenery.ring(marker, 0.52, 0.04, Vector3.ZERO, Scenery.material(Color("#fff0b5"), 1.0))
 	ring.rotation_degrees.x = 90.0
+	# 495: a soft veil shaft under the floating marker, so the next sunbeam
+	# reads as a light column from the load-in spot and not only a small gem.
+	var veil := Scenery.material(Color("#ffe6a6"), 1.06)
+	veil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	veil.albedo_color.a = 0.095
+	var shaft := Scenery.column(marker, 0.22, 3.05, Vector3(0, -1.55, 0), veil)
+	shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var halo := Scenery.orb(marker, 0.58, Vector3.ZERO, veil)
+	halo.scale = Vector3(1.0, 1.35, 1.0)
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	marker_light = OmniLight3D.new()
 	marker_light.light_color = Color("#ffd77e")
 	marker_light.light_energy = 1.0
@@ -103,6 +113,13 @@ func _build_sunbeam(spec: Dictionary) -> void:
 	if kind == "mossy":
 		Scenery.orb(node, 0.20, Vector3.ZERO, gold).scale.y = 1.3
 		Scenery.ring(node, 0.44, 0.03, Vector3(0, -0.15, 0), cream).rotation_degrees.x = 90.0
+		# 495: a soft column of light from the beam up to the floating marker,
+		# so the first sunbeam is findable from the load-in behind the hub signs.
+		var first_veil := gold.duplicate() as StandardMaterial3D
+		first_veil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		first_veil.albedo_color.a = 0.11
+		var first_shaft := Scenery.column(node, 0.20, 7.6, Vector3(0, 3.8, 0), first_veil)
+		first_shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var light := OmniLight3D.new()
 		light.light_color = Color("#ffd77e")
 		light.light_energy = 0.55
@@ -510,6 +527,44 @@ func objective_text() -> String:
 	return "The first branch is awake! Find the Grove Arch"
 
 
+## 495: the hub guide's plain-language lines. The old objective_text() above
+## stays for the adventure card and older probes.
+func guide_objective() -> String:
+	var count := save.sunbeam_count()
+	if count == 0:
+		return "Zap Mossy Puff to wake the sunbeam" if rescue_ready else "Free Mossy Puff from the sleepy vines"
+	if count == 1:
+		return "Catch the floating sunbeam"
+	if count == 2:
+		return "Look up and zap the golden bud"
+	return "The lands are open! Follow an arch"
+
+
+func guide_step_text() -> String:
+	return "☀ %d of %d sunbeams lit" % [save.sunbeam_count(), total]
+
+
+func guide_prompt() -> String:
+	var count := save.sunbeam_count()
+	if count == 0:
+		if rescue_ready:
+			return "WASD Move • Mouse Look • Click: zap Mossy"
+		return "WASD Move • Mouse Look • Q Hold: vines"
+	if count == 1:
+		return "WASD Move • Mouse Look • Space: jump"
+	if count == 2:
+		return "WASD Move • Mouse Look • Click: zap bud"
+	return "Walk through the Grove arch"
+
+
+func guide_intro_line() -> String:
+	return "Move with WASD, look with the mouse, and click to fire at the sunbeam!"
+
+
+func lands_open_line() -> String:
+	return "The lands are open! Follow an arch to a new land."
+
+
 func current_position() -> Vector3:
 	for spec: Dictionary in specs:
 		if save.discoveries.has(spec.id):
@@ -521,12 +576,20 @@ func current_position() -> Vector3:
 	return Vector3(0, 0, 4)
 
 
+func _marker_lift() -> float:
+	# 495: the first (mossy) beam is raised high enough to clear the hub signs
+	# at load-in; the floating trail beam keeps its close marker.
+	if _current_id() == "meadow-sunbeam-mossy":
+		return 7.8
+	return 1.0 if _current_jump() else 3.15
+
+
 func _update_marker() -> void:
 	if not is_instance_valid(marker):
 		return
 	var at := current_position()
 	marker.visible = not finished and not save.opening_ready()
-	marker.global_position = at + Vector3.UP * (1.0 if _current_jump() else 3.15)
+	marker.global_position = at + Vector3.UP * _marker_lift()
 
 
 func _current_jump() -> bool:
@@ -544,7 +607,7 @@ func tick(delta: float) -> void:
 	time += delta
 	if is_instance_valid(marker):
 		marker.rotation.y += delta * 1.6
-		marker.position.y = current_position().y + (1.0 if _current_jump() else 3.15) + sin(time * 2.8) * 0.20
+		marker.position.y = current_position().y + _marker_lift() + sin(time * 2.8) * 0.20
 	for key: String in beams:
 		var node: Node3D = beams[key]
 		if not is_instance_valid(node):

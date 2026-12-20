@@ -92,6 +92,11 @@ var honey_intro := 0.0
 var honey_sneeze := 0.0
 var navigation := Vector3.INF
 var guide_time := 0.0
+## 495: first-puzzle guide state. The HUD card starts on the load-in frame;
+## the one-time controls hint waits until the lantern/Moss speech is quiet.
+var first_guide_hint_pending := false
+var first_guide_lands_time := 0.0
+var first_guide_lands_hint_pending := false
 var guide_target: Node3D
 var travel_queued := false
 var queued_recording: Array = []
@@ -1195,6 +1200,8 @@ func _begin_play() -> void:
 			progress.story["opening-lantern-ask"] = true
 			progress.write()
 			_frame_opening_destination()
+			first_guide_hint_pending = not bool(progress.story.get("first-guide-intro", false))
+			_refresh_first_guide()
 			# Moss finishes the job in the child's ear while the child already
 			# has the controls: three short lines, no box to dismiss.
 			if not progress.story.get("story-open-told", false):
@@ -1661,6 +1668,12 @@ func _opening_complete() -> void:
 	# passes guessing which step owned this stall; the breakdown is cheaper than
 	# another wrong attribution.
 	var perf := Time.get_ticks_usec()
+	# 495: three sunbeams done. The guide card switches to the open-lands line
+	# and points at the first land arch (Letterleaf Grove); the arches open
+	# exactly as before through refresh_portals() below.
+	first_guide_lands_time = 30.0
+	first_guide_lands_hint_pending = true
+	hud.clear_hint()
 	_update_tree()
 	var perf_tree := Time.get_ticks_usec()
 	if is_instance_valid(grove_trail):
@@ -2062,6 +2075,7 @@ func _process(delta: float) -> void:
 	else:
 		pip.scale = Vector3.ONE * 0.70
 	_update_prompt()
+	_tick_first_guide(delta)
 	_update_star_reward()
 	if is_instance_valid(star_finale):
 		star_finale.tick(delta)
@@ -3513,6 +3527,7 @@ func _refresh_status() -> void:
 	hud.adventure_hidden = island.id in ["meadow", "grove", "words"]
 	if island.id == "meadow":
 		hud.set_opening(progress.sunbeam_count(), 3)
+	_refresh_first_guide()
 	hud.set_tool(explorer.using_whisk, progress.bundles)
 	if is_instance_valid(island):
 		var opened := island.refresh_portals()
@@ -3529,6 +3544,57 @@ func _refresh_status() -> void:
 ## every collider that is not ground and ask again.
 func _ground_at(x: float, z: float) -> float:
 	return GroundProbe.height(self, x, z)
+
+
+## 495: keep the first-puzzle guide card, prompt and edge arrow in step with
+## the opening. Active in the Meadow hub only: until the third sunbeam, then
+## for 30 s while it points at the first land arch (Letterleaf Grove).
+func _refresh_first_guide() -> void:
+	if not is_instance_valid(hud) or not is_instance_valid(island) or not is_instance_valid(opening):
+		return
+	var active := island.id == "meadow" and not progress.ended \
+		and (not progress.opening_ready() or first_guide_lands_time > 0.0)
+	if not active:
+		hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
+		return
+	var target := Vector3.INF
+	var arrow := false
+	if progress.opening_ready():
+		target = _guide_to_arch("grove") + Vector3.UP * 2.0
+		arrow = true
+	else:
+		if is_instance_valid(opening.marker) and opening.marker.visible:
+			target = opening.marker.global_position
+		else:
+			target = opening.current_position() + Vector3.UP * 1.6
+		arrow = true
+	var title := "Sunbeam Meadow"
+	hud.set_first_guide(true, title, opening.guide_objective(), opening.guide_step_text(), opening.guide_prompt(), target, arrow)
+
+
+func _speech_busy() -> bool:
+	return voice.playing or not line_queue.is_empty() or not queued_recording.is_empty() \
+		or (is_instance_valid(hud) and hud.caption_card.visible)
+
+
+func _tick_first_guide(delta: float) -> void:
+	if not is_instance_valid(island) or island.id != "meadow" or not is_instance_valid(opening):
+		if is_instance_valid(hud) and hud.guide_active:
+			hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
+		return
+	if first_guide_lands_time > 0.0:
+		first_guide_lands_time = maxf(0.0, first_guide_lands_time - delta)
+	# The one-time controls line waits behind the lantern and Moss speech so it
+	# never cuts or repeats over them, then stays as the small guide prompt.
+	if first_guide_hint_pending and not _speech_busy() and not progress.opening_ready():
+		first_guide_hint_pending = false
+		hud.show_hint(opening.guide_intro_line(), 7.0)
+		progress.story["first-guide-intro"] = true
+		progress.write()
+	elif first_guide_lands_hint_pending and not _speech_busy():
+		first_guide_lands_hint_pending = false
+		hud.show_hint(opening.lands_open_line(), 7.0)
+	_refresh_first_guide()
 
 
 func _on_rescue_cleared() -> void:
