@@ -316,12 +316,54 @@ same size and counts), and the row is gone.
 
 ## 6. Full Windows suite
 
-Run on the committed tree with `qa.ps1 -Out build/qa/466` into a fresh output
-folder, run once. Result is recorded in §7.
+Run once on the committed tree (commit `e6d6997`, tree clean before and after)
+with `qa.ps1 -Out build/qa/466` into a fresh output folder. Log:
+`godot/build/qa/466-suite.log`; summary: `godot/build/qa/466/suite-summary.txt`.
 
-## 7. Result placeholders
+The run starts by printing `Unable to open Android 'build-tools' directory.`
+(the project's Android environment probe; no export is made).
 
-Filled after the runs and the committed-tree suite (see final commit).
+- **Verdict: SUITE PASSED**, exit 0.
+- `suite-summary.txt`: `commit=e6d6997e677f52c875b19bf75ceb3ddcaf606ae4`,
+  `tree=clean`, `entries=91`, `pass-lines=4455`, `fail-lines=0`, `exit=0`,
+  `verdict=SUITE PASSED`.
+- Entries: 91, all `ok`; every one with `(0 failures)` except `voice_library`
+  and `honey_personality` (printed without a count, no failures).
+- Fail lines: 0. The only expected non-zero entry is `guard_fixture`
+  (`expected loud crash: exit=1 failures=2`, the deliberate fixture that
+  proves the guard fails loud).
+- Wheel-relevant entries: `island_hours (0 failures)` (contains the 14-mesh
+  pin), `flicker (0 failures)` (`godot/build/qa/466/flicker.log`: 63 checks,
+  0 failure, 42 s), `adventure (0 failures)`, `quest (0 failures)`,
+  `quest_campaign (0 failures)`, `quest_pad_body (0 failures)`,
+  `puzzle_variety (0 failures)`.
+- The suite printed commit `e6d6997e677f52c875b19bf75ceb3ddcaf606ae4`, which was
+  HEAD at the run and before the record-only follow-up commit; the tree was
+  clean then and the only later change is this §6/§7 text.
+
+## 7. Quick reference of the measured numbers
+
+- GLB: 11 → 14 meshes (8 static + 6 rotor), 12 → 15 nodes, 28,168 → 31,568
+  tris, 45,116 → 50,933 position verts, 7 → 9 materials, 1,624,508 → 1,819,212
+  B, SHA-256 `da200223…` (first build) → final
+  `af3249bb990c97cc2eac43269716d11ddfc1a13d108f83390ee8bac5ce95efde`;
+  old `1db02e57…5f2d45374a`.
+- Pins: 11 → 14 (`qa_falls_wheel_capture.gd:21`, `island_hours_smoke.gd:343`).
+- Fixed stand draws/objects: +7 to +10 draws and +9 to +16 objects, +3,460 to
+  +4,156 prims (see §3.2 for the per-read table and run spread).
+- Probe: this tree 54 checks / 3 pre-existing failures / exit 1; `18631d5`
+  with the same probe 54 / 4 (adds "merged to 14 meshes (got 11)") / exit 1;
+  `18631d5` with its own probe 54 / 3 / exit 1.
+- Guard `qa_458_flicker`: 63 checks / 0 failures / exit 0 on this tree (61 s)
+  and on `18631d5` (122 s).
+- `island_hours_smoke.gd`: 290 PASS / 0 FAIL, exit 0;
+  `quest_smoke.gd`: 78 PASS / 0 FAIL, exit 0 (headless, this tree).
+- Geometry scan: falls 810 surfaces, 263,926 tris, coplanar pairs 266/268 on
+  repeated reads of the same dump, no `Tally` or `CountingWheel` row; the one
+  new 0.00 mm row (pointer vs mount, 114.02 cm²) was fixed in the builder.
+- PagePuffStory re-measure: two 0.00 mm pairs of 38.61 cm² (guard floor 40).
+- Suite: 91 entries, 4,455 pass lines, 0 fail lines, exit 0, SUITE PASSED,
+  commit `e6d6997e677f52c875b19bf75ceb3ddcaf606ae4`, tree clean.
 
 ## 8. Not proven / limits
 
