@@ -261,9 +261,36 @@ func _whisk(on: bool) -> void:
 
 
 func _aim(point: Vector3) -> void:
-        var offset := point - explorer.camera.global_position
-        explorer.rotation.y = atan2(-offset.x, -offset.z)
-        explorer.camera.rotation.x = atan2(offset.y, Vector2(offset.x, offset.z).length())
+        # 497: third-person shots travel on the chase camera's centre ray (491),
+        # not the child's head-look ray. Solve the child yaw and look_pitch that
+        # put the point on that centre ray, then snap the boom so the next tick
+        # aims from the settled camera. First person keeps its eye ray.
+        if not explorer.third_person:
+                var eye: Vector3 = explorer.camera.global_position
+                var offset := point - eye
+                explorer.rotation.y = atan2(-offset.x, -offset.z)
+                explorer.look_pitch = atan2(offset.y, Vector2(offset.x, offset.z).length())
+                explorer.camera.rotation.x = explorer.look_pitch
+                return
+        var head: Vector3 = explorer.global_position + Vector3(0, 1.45, 0)
+        var to := point - head
+        var want_yaw := atan2(-to.x, -to.z)
+        var want_elev := atan2(to.y, Vector2(to.x, to.z).length())
+        var pitch: float = clampf(want_elev, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+        var yaw_offset := 0.0
+        for i in 24:
+                var orbit: Vector3 = Basis(Vector3.RIGHT, clampf(pitch, -explorer.CHASE_ORBIT_LIMIT, explorer.CHASE_ORBIT_LIMIT)) * Vector3(explorer.CAM_SIDE, explorer.CAM_HEIGHT, explorer.CAM_DISTANCE)
+                var look: Vector3 = Basis(Vector3.RIGHT, pitch) * Vector3(0, 0, -explorer.AIM_REACH)
+                var dir_local := look - orbit
+                var elev := atan2(dir_local.y, Vector2(dir_local.x, dir_local.z).length())
+                yaw_offset = atan2(-dir_local.x, -dir_local.z)
+                var err := want_elev - elev
+                if absf(err) < 0.00001:
+                        break
+                pitch = clampf(pitch + err, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+        explorer.rotation.y = want_yaw - yaw_offset
+        explorer.look_pitch = pitch
+        explorer._chase_started = false
 
 
 func _key(code: Key, pressed: bool) -> void:

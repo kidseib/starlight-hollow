@@ -455,6 +455,37 @@ func _aim_at(point: Vector3) -> void:
 	explorer.camera.rotation.x = explorer.look_pitch
 
 
+## 497: aim a third-person shot the way 491's game aims it. The shot travels
+## along the chase camera's centre ray, not the child's old head-look ray, so
+## solve the child yaw and look_pitch that put a given point under that centre
+## ray (same chase boom and 16 m focus as Explorer), then snap the boom so the
+## next physics tick aims from the settled camera. First person keeps its eye
+## ray.
+func _aim_shot_at(point: Vector3) -> void:
+	if not explorer.third_person:
+		_aim_at(point)
+		return
+	var head: Vector3 = explorer.global_position + Vector3(0, 1.45, 0)
+	var to := point - head
+	var want_yaw := atan2(-to.x, -to.z)
+	var want_elev := atan2(to.y, Vector2(to.x, to.z).length())
+	var pitch: float = clampf(want_elev, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+	var yaw_offset := 0.0
+	for i in 24:
+		var orbit: Vector3 = Basis(Vector3.RIGHT, clampf(pitch, -explorer.CHASE_ORBIT_LIMIT, explorer.CHASE_ORBIT_LIMIT)) * Vector3(explorer.CAM_SIDE, explorer.CAM_HEIGHT, explorer.CAM_DISTANCE)
+		var look: Vector3 = Basis(Vector3.RIGHT, pitch) * Vector3(0, 0, -explorer.AIM_REACH)
+		var dir_local := look - orbit
+		var elev := atan2(dir_local.y, Vector2(dir_local.x, dir_local.z).length())
+		yaw_offset = atan2(-dir_local.x, -dir_local.z)
+		var err := want_elev - elev
+		if absf(err) < 0.00001:
+			break
+		pitch = clampf(pitch + err, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+	explorer.rotation.y = want_yaw - yaw_offset
+	explorer.look_pitch = pitch
+	explorer._chase_started = false
+
+
 func _zap_at(point: Vector3) -> void:
 	_aim_at(point)
 	await _frames(2)

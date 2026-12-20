@@ -2513,6 +2513,10 @@ func _zone_fingerprint_fields(id: String) -> Dictionary:
 func _story_without_arrival(story: Dictionary, id: String) -> Dictionary:
 	var copy := story.duplicate(true)
 	copy.erase("story-%s-arrive" % id)
+	# 497: piece 495's one-time guide hint flag is a HUD note written while the
+	# Meadow is live; no island build reads it, so it must not free the cached
+	# Meadow on the first return (close_clean round 2 logged it as stale).
+	copy.erase("first-guide-intro")
 	return copy
 
 

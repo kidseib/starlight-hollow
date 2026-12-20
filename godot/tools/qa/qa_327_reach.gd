@@ -286,7 +286,8 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 		await _frames(4)
 		var aimed: bool = explorer.current_target == item.target
 		if not aimed:
-			_aim_at(node.global_position)
+			# 497: third-person shots now use the camera-centre ray (491).
+			_aim_shot_at(node.global_position)
 			await _frames(4)
 			aimed = explorer.current_target == item.target
 		row.aimed = aimed
@@ -304,8 +305,8 @@ func _pickup_trial(zone: String, fun, index: int) -> Dictionary:
 			row.taken = true
 			row.note = "the wind puff took the elevated pickup"
 			return row
-		# Re-aim and zap it with the hand (E).
-		_aim_at(node.global_position)
+		# Re-aim and zap it with the hand (E) on the camera-centre ray.
+		_aim_shot_at(node.global_position)
 		await _frames(3)
 		aimed = aimed or explorer.current_target == item.target
 		row.aimed = aimed
