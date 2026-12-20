@@ -17,6 +17,11 @@ var complete := false
 var aiming := false
 var aim_pulse := 0.0
 var hit_flash := 0.0
+## 491: third-person reticle telemetry. `third_reticle_draws` counts the frames
+## the dot was actually painted; `last_third_reticle_state` is what it showed
+## (clear, empty, blocked). The guard reads these next to the drawn pixels.
+var third_reticle_draws := 0
+var last_third_reticle_state := ""
 var caption_time := 0.0
 ## 270: milliseconds the last `say()` took to set the text and fit the card.
 var last_say_ms := 0.0
@@ -580,9 +585,7 @@ func _draw() -> void:
 	var reticle := Color("#9df4de") if using_whisk else (Color("#ffd18a") if aiming else cream)
 	if using_whisk:
 		_badge(Vector2(size.x * 0.5, 36), "Leafwhisk  •  Basket %d" % basket_count, 17, Color("#9df4de"))
-	# The reticle belongs to the first-person eye. In third person the screen
-	# centre is the child's own back, so a centre draw would sit on the body;
-	# the target glow on the prop already shows what the aim found.
+	# The reticle belongs to the first-person eye.
 	if not explorer.third_person:
 		draw_circle(center, 8, ink, true, -1, true)
 		draw_circle(center, 5.5, reticle, false, 2.2, true)
@@ -595,6 +598,26 @@ func _draw() -> void:
 			var hit_color := Color(reticle, hit_flash)
 			for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
 				draw_line(center + direction * 9.0, center + direction * reach, hit_color, 2.0, true)
+	else:
+		# 491: a small centre dot in third person. Clear solid dot when a target
+		# is under the camera ray and nothing blocks it; dim hollow ring when the
+		# line is blocked or nothing is in range. Ink backing keeps it readable
+		# on grass, sky and the child's cream body at 1280x720 and on touch.
+		var state := third_reticle_state()
+		third_reticle_draws += 1
+		last_third_reticle_state = state
+		if state == "clear":
+			draw_circle(center, 8.0, ink, true, -1, true)
+			draw_circle(center, 3.2, reticle, true, -1, true)
+			if hit_flash > 0.0:
+				var hit_reach := 15.0 + (1.0 - hit_flash) * 6.0
+				var hit_color := Color(reticle, hit_flash)
+				for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+					draw_line(center + direction * 9.0, center + direction * hit_reach, hit_color, 2.0, true)
+		else:
+			draw_circle(center, 8.0, Color(ink, 0.55), true, -1, true)
+			draw_circle(center, 4.6, Color(reticle, 0.55), false, 2.0, true)
+			draw_circle(center, 1.2, Color(reticle, 0.35), true, -1, true)
 	if not adventure_title.is_empty() and not adventure_hidden:
 		var font := get_theme_default_font()
 		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]
@@ -822,6 +845,23 @@ func show_hint(value: String, seconds := 6.0) -> void:
 func clear_hint() -> void:
 	hint_text = ""
 	hint_time = 0.0
+
+
+## 491: what the third-person reticle is showing right now. `clear` is a target
+## under the camera centre with no blocker; `blocked` is scenery stopping the
+## camera ray before the child's look point; `empty` is no target in range;
+## `hidden` when it is not drawn (not playing, first person, or a title card).
+func third_reticle_state() -> String:
+	if not is_instance_valid(explorer) or not explorer.active or not explorer.third_person:
+		return "hidden"
+	if is_instance_valid(start_card) and start_card.visible:
+		return "hidden"
+	if explorer.aim_blocked:
+		return "blocked"
+	var locked: bool = is_instance_valid(explorer.current_target)
+	if locked:
+		return "clear"
+	return "empty"
 
 
 func _device_words(value: String) -> String:

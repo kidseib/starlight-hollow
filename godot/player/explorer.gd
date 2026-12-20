@@ -52,6 +52,10 @@ const CHASE_ORBIT_LIMIT := 0.9
 ## the golden bud, 16.2 m up: the old 12 m ray stopped 3 m short of it at every
 ## stance, whatever the pitch (piece 253).
 const AIM_REACH := 16.0
+## 491: how far past the head along the camera line the third-person shot ray
+## starts, so the cast does not begin inside the child and still reaches
+## AIM_REACH beyond the head.
+const AIM_PAST_HEAD := 0.45
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -82,6 +86,18 @@ var look_finger := -1
 var zap_finger := -1
 var thumb := Vector2.ZERO
 var current_target: ZapTarget
+## 491: third-person shot point. `aim_point` is where the camera forward ray
+## through the screen centre lands (a target, a blocking surface, or the range
+## end); `aim_hit_valid` says the ray hit something, `aim_blocked` says a
+## non-target surface stopped it before the child's look point, and `aim_locked`
+## is the clear reticle state (a target is under the dot and nothing blocks it).
+var aim_point := Vector3.ZERO
+var aim_hit_valid := false
+var aim_blocked := false
+var aim_locked := false
+## 491: point on the child's look ray the chase camera aims at (the head-look
+## raycast result or its 16 m end), so the camera turns with the look input.
+var aim_focus_point := Vector3.ZERO
 var pending_zap := false
 var pending_jump := false
 var recoil := 0.0
@@ -299,6 +315,13 @@ func _ready() -> void:
 			if anim != null:
 				anim.loop_mode = Animation.LOOP_LINEAR
 		body_player.play("idle")
+		# 491: the body clip is advanced in _drive_body, then the idle aim pose
+		# is written over the right arm. Manual mode keeps the animation from
+		# overwriting that arm pose later in the frame.
+		body_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	# 491: the third-person aim ray starts at the camera and must never hit the
+	# child's own walking capsule on its way through the screen centre.
+	aim.add_exception(self)
 	_build_held_blaster()
 	_build_sail()
 	wind = WindPuff.new()
@@ -523,6 +546,76 @@ func _keep_tools_rigid() -> void:
 			continue
 		var seat: Transform3D = held_seat[tool]
 		prop.global_transform = Transform3D(rigid * seat.basis, origin + rigid * seat.origin)
+	# 491: in third person the held tool points where the shot goes: its
+	# muzzle axis turns onto the camera aim point while its grip stays in the
+	# palm, so the model and the bolt agree even when the arm clip swings.
+	if third_person and active:
+		_aim_held_tool()
+
+
+## 491: turn the active third-person prop about its grip so its forward (-Z,
+## the muzzle axis) points at the camera aim point. The grip point stays exactly
+## in the mitten (qa_435 grip), the size stays rigid (qa_435 crouch), and the
+## body clips keep their motion.
+func _aim_held_tool() -> void:
+	var tool := "whisk" if using_whisk else "blaster"
+	if not held_seat.has(tool):
+		return
+	var prop: Node3D = held_whisk if tool == "whisk" else held_blaster
+	if not is_instance_valid(prop):
+		return
+	var row: Array = GRIP_TABLE[tool]
+	var grip_local: Vector3 = row[0]
+	var grip_world: Vector3 = prop.global_transform * grip_local
+	if aim_point.distance_squared_to(grip_world) < 0.04:
+		return
+	# The grip sits below the barrel, so pointing the grip-to-aim line along the
+	# prop axis leaves the muzzle a few degrees off. Turn about the grip so the
+	# muzzle point itself points at the aim point (three passes converge).
+	var muzzle_local := Vector3(0.0, 0.0, -0.55) if tool == "whisk" else Vector3(0.0, 0.005, -0.71)
+	var keep: float = (held_seat[tool] as Transform3D).basis.get_scale().x
+	var forward := (aim_point - grip_world).normalized()
+	var orient := Basis.looking_at(forward, Vector3.UP)
+	var new_basis := orient * Basis.from_scale(Vector3(keep, keep, keep))
+	for _pass in 3:
+		var muzzle_world := grip_world + new_basis * (muzzle_local - grip_local)
+		var to_aim := aim_point - muzzle_world
+		if to_aim.length_squared() < 0.0001:
+			break
+		orient = Basis.looking_at(to_aim.normalized(), Vector3.UP)
+		new_basis = orient * Basis.from_scale(Vector3(keep, keep, keep))
+	prop.global_transform = Transform3D(new_basis, grip_world - new_basis * grip_local)
+
+
+## 491: bring the right arm onto the shot line while the child stands in third
+## person. The idle clip stays the base pose; the shoulder turns so the arm
+## (elbow bend and all) points at the camera aim point, and the hand then holds
+## the tool there. Run, jump, glide and grab keep their authored swing so the
+## walk and air poses are untouched (qa_435 right-arm swing and reach).
+func _aim_right_arm() -> void:
+	if body_skeleton == null or aim_point == Vector3.ZERO:
+		return
+	var upper := body_skeleton.find_bone("upper_arm.R")
+	var hand := body_skeleton.find_bone("hand.R")
+	if upper < 0 or hand < 0:
+		return
+	var skel_inv := body_skeleton.global_transform.affine_inverse()
+	var target := skel_inv * aim_point
+	var shoulder: Vector3 = body_skeleton.get_bone_global_pose(upper).origin
+	var hand_at: Vector3 = body_skeleton.get_bone_global_pose(hand).origin
+	var to_hand := hand_at - shoulder
+	var to_target := target - shoulder
+	if to_hand.length() < 0.01 or to_target.length() < 0.08:
+		return
+	var delta := Quaternion(to_hand.normalized(), to_target.normalized())
+	var upper_global := body_skeleton.get_bone_global_pose(upper)
+	var wanted := Transform3D(Basis(delta) * upper_global.basis, upper_global.origin)
+	var parent := body_skeleton.get_bone_parent(upper)
+	if parent >= 0:
+		wanted = body_skeleton.get_bone_global_pose(parent).affine_inverse() * wanted
+	body_skeleton.set_bone_pose_rotation(upper, wanted.basis.get_rotation_quaternion())
+	if body_skeleton.has_method("force_update_all_bone_transforms"):
+		body_skeleton.force_update_all_bone_transforms()
 
 
 func set_active(value: bool) -> void:
@@ -943,22 +1036,40 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_chase_camera(delta)
 	if third_person:
-					# 283: the ray comes from the head's facing, not the camera's forward. Making
-			# it follow the camera was measured (gap 0.00000 rad) and REVERTED: the chase
-			# view clamps at ~1.09 rad where the look reaches 1.32, so the steep looks
-			# lost the golden bud and the Falls hour stand. That needs a camera change,
-			# which this piece does not make. See `docs/qa/283-aim-and-build.md`.
-
-		var aim_dir := Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
-		aim.global_position = global_position + Vector3(0, 1.45, 0) + aim_dir * 0.45
-		aim.global_basis = Basis.looking_at(aim_dir, Vector3.UP)
+		# 491: the shot travels along the chase camera's forward ray through the
+		# middle of the screen. The ray starts at the camera, so a near wall on
+		# the camera line is hit at the point the camera ray meets it, and its
+		# length keeps AIM_REACH of reach past the head as the old head ray did.
+		var cam_fwd := -camera.global_basis.z
+		var head_now := global_position + Vector3(0, 1.45, 0)
+		var past_head := maxf((head_now - camera.global_position).dot(cam_fwd), 0.0) + AIM_PAST_HEAD
+		aim.global_position = camera.global_position
+		aim.global_basis = camera.global_basis
+		aim.target_position = Vector3(0, 0, -(past_head + AIM_REACH))
+	else:
+		aim.position = Vector3.ZERO
+		aim.rotation = Vector3.ZERO
+		aim.target_position = Vector3(0, 0, -AIM_REACH)
 	aim.force_raycast_update()
 	var target := aim.get_collider() as ZapTarget
-	if not target and aim_assist and not using_whisk and pending_zap:
+	aim_hit_valid = aim.is_colliding()
+	aim_point = aim.get_collision_point() if aim_hit_valid else aim.to_global(aim.target_position)
+	aim_blocked = false
+	if third_person and aim_hit_valid and target == null:
+		var cam_fwd_now := -camera.global_basis.z
+		var focus_along := (aim_focus_point - camera.global_position).dot(cam_fwd_now)
+		var hit_along := camera.global_position.distance_to(aim_point)
+		if hit_along < focus_along - 0.05:
+			aim_blocked = true
+	# 491: when scenery blocks the camera ray before the look point, the shot
+	# hits that surface and never reaches a target behind it, so the near-miss
+	# cone does not run on a blocked shot.
+	if not target and aim_assist and not using_whisk and pending_zap and not aim_blocked:
 		target = _assist_target()
 	if target != current_target:
 		current_target = target
 		target_changed.emit(target)
+	aim_locked = target != null and not aim_blocked
 	recoil = move_toward(recoil, 0.0, delta * 5.4)
 	look_sway = look_sway.lerp(Vector2.ZERO, 1.0 - exp(-delta * 13.0))
 	var stride := clampf(velocity.length() / WALK_SPEED, 0.0, 1.0)
@@ -1312,7 +1423,9 @@ func _rumble(weak: float, strong: float, ms: int) -> void:
 
 
 func _zap_flash() -> void:
-	var endpoint := aim.get_collision_point() if aim.is_colliding() else aim.to_global(aim.target_position)
+	# 491: the bolt ends on the camera aim point: a target, the blocking
+	# surface the camera ray hit first, or the range end.
+	var endpoint := aim_point
 	var hue := fmod(Time.get_ticks_msec() * 0.001, 1.0) if rainbow else 0.13
 	var tint := Color.from_hsv(hue, 0.62 if rainbow else 0.55, 1.0)
 	# The head plus two shrinking tails read as a friendly comet. All three
@@ -1381,12 +1494,19 @@ func _switch_tool() -> void:
 
 
 func _assist_target() -> ZapTarget:
-	# Cast the forgiving cone from the aim ray, not from the camera: in third
-	# person the chase camera looks at the head, so its own ray points at the
-	# child's back and the ground. The aim node already carries the ray the child
-	# sees in both views, so the offsets below give each view the same help.
-	var start := aim.global_position
-	var axes := aim.global_basis
+	# Cast the forgiving cone along the child's look ray in both views, so the
+	# near-miss help stays the same measured band as first person. In third
+	# person `aim` is the camera ray through the screen centre; the assist keeps
+	# the old head-facing start so the two views help a near miss equally.
+	var start: Vector3
+	var axes: Basis
+	if third_person:
+		var dir := _look_dir()
+		start = global_position + Vector3(0, 1.45, 0) + dir * AIM_PAST_HEAD
+		axes = Basis.looking_at(dir, Vector3.UP)
+	else:
+		start = aim.global_position
+		axes = aim.global_basis
 	var endpoint := start - axes.z * AIM_REACH
 	var space := get_world_3d().direct_space_state
 	for amount in [0.0, 0.42, 0.86, 1.22]:
@@ -1431,6 +1551,7 @@ func toggle_view() -> void:
 		camera.rotation.z = 0.0
 		aim.position = Vector3.ZERO
 		aim.rotation = Vector3.ZERO
+		aim.target_position = Vector3(0, 0, -AIM_REACH)
 	_apply_view()
 	view_changed.emit(third_person)
 
@@ -1481,20 +1602,28 @@ func _update_chase_camera(delta: float) -> void:
 		pos.z = lerp(pos.z, target.z, k)
 		pos.y = lerp(pos.y, target.y, ky)
 	camera.global_position = pos
+	# 491: the chase camera looks where the child looks, not at the child's back.
+	# First find the point on the child's look ray (the same 16 m ray the raycast
+	# aims along, targets included); the camera then aims at that point through
+	# the middle of the screen, so the centre ray reaches it from any pitch and
+	# the steep bud/hour looks no longer clamp below the look pitch. The camera
+	# boom still sits behind, up and to the side exactly as before.
+	var focus := head + _look_dir() * AIM_REACH
+	if is_inside_tree() and get_world_3d() != null:
+		var focus_space := get_world_3d().direct_space_state
+		var focus_query := PhysicsRayQueryParameters3D.create(head, focus, 3, [get_rid()])
+		var focus_hit := focus_space.intersect_ray(focus_query)
+		if not focus_hit.is_empty():
+			focus = focus_hit.position
+	aim_focus_point = focus
 	# Fully blocked: the camera sits in the head and the look direction has no
 	# length. look_at would be degenerate, so hold the last good rotation for
 	# this frame; the body hides below and the child never sees a broken view.
 	if pos.distance_to(head + Vector3(0, 0.05, 0)) > 0.2:
-		camera.look_at(head + Vector3(0, 0.05, 0), Vector3.UP)
-		# Past the orbit limit the ground cast holds the camera at head height
-		# and looking at the head stops the view rising: measured at input 1.32
-		# the view pitch was 0.4977 while the aim ray pointed at 1.32. Tilt the
-		# view by the look beyond the orbit, so the aim point sits 0.42 rad above
-		# the centre, the same offset the old 0.9 limit already had, and stays in
-		# the frame (piece 253).
-		var over := maxf(look_pitch - CHASE_ORBIT_LIMIT, 0.0)
-		if over > 0.0001:
-			camera.rotate_object_local(Vector3.RIGHT, over)
+		if pos.distance_to(focus) > 0.05:
+			camera.look_at(focus, Vector3.UP)
+		else:
+			camera.global_basis = Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT))
 	camera_distance = pos.distance_to(head)
 	camera_blocked = safe < 0.999
 	if is_instance_valid(body):
@@ -1505,6 +1634,13 @@ func _update_chase_camera(delta: float) -> void:
 		elif camera_distance < CAM_MIN_BODY - 0.15:
 			_body_close = true
 		body.visible = active and third_person and not _body_close
+
+
+## 491: the child's look direction from yaw and pitch, the same clamp the mouse
+## and pad look input writes. The head-look ray, the chase camera focus and the
+## near-miss assist all read this one vector.
+func _look_dir() -> Vector3:
+	return Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
 
 
 func _ground_below(at: Vector3) -> float:
@@ -1525,6 +1661,8 @@ func _drive_body(delta: float) -> void:
 		return
 	if not held_placed:
 		_seat_held_tools()
+	if body_player.is_playing():
+		body_player.advance(delta)
 	var clip := "idle"
 	if grab_state == 1:
 		clip = "grab"
@@ -1550,6 +1688,11 @@ func _drive_body(delta: float) -> void:
 		body_player.speed_scale = clampf(velocity.length() / WALK_SPEED, 0.55, 1.3)
 	else:
 		body_player.speed_scale = 1.0
+	# 491: standing still in third person, the right arm aims with the tool.
+	# Moving clips keep their authored pose; the prop itself still points at the
+	# camera aim point in _keep_tools_rigid.
+	if third_person and active and current_clip == "idle" and not qa_hold_pose:
+		_aim_right_arm()
 	_keep_tools_rigid()
 
 
