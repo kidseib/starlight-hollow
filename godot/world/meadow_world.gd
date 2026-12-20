@@ -132,7 +132,10 @@ func _batch_static_art() -> void:
 		var item := child as MeshInstance3D
 		if item.is_in_group("contact_shadow") or String(item.name).begins_with("ContactShadow"):
 			continue
-		if item.get_script() != null or item.has_meta("static_batch_keep"):
+		# 486: use the batcher's full guard list (visible, visibility range,
+		# top_level, queued, skin, script, overlay, static_batch_keep), so a
+		# future hidden or range-limited loose mesh can never be merged and shown.
+		if not StaticGeometryBatch.is_mergeable(item, self):
 			continue
 		var at := item.global_position
 		var cell := Vector2i(floori(at.x / 40.0), floori(at.z / 40.0))

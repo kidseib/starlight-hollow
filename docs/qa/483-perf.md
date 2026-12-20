@@ -111,18 +111,22 @@ material, no skinned/untriangulated surface, non-uniform scale baked with
 inverse-transpose normals, sources kept in the tree hidden). Three small
 additions were made to that file: `merge_sources_into()` to batch a loose list
 under one root, a `static_batch_keep` meta that pins a node out of the batch,
-and a name prefix so several calls can share one root. New behaviour is off
-under `STARLIGHT_QA_NO_MERGE=1`, like the rest of the batcher.
+and a name prefix so several calls can share one root. `STARLIGHT_QA_NO_MERGE=1`
+turns off the older per-child batches and the new GroveStory and MeadowWorld
+additions. It does **not** turn off the puzzle stage-art merge in
+`island_runtime.gd`, which has no environment check (piece 485 measured this:
+the stage-art merge stayed on in its unbatched run).
 
-1. **Puzzle stage art in Grove, Falls, Words and Peaks**
+1. **Puzzle stage art in Grove, Falls, Words, Peaks and Hollow**
    (`godot/world/adventure/island_runtime.gd`). The Cove already merged its
    `*-puzzles` art per toggle group; this removes the `id == "cove"` gate so the
-   other four zones do the same. Each `Puzzle*Closed` / `Puzzle*Open` / `Step`
+   other five zones do the same. Each `Puzzle*Closed` / `Puzzle*Open` / `Step`
    group keeps its own visibility toggle (the batch nodes are children of that
    group), so `_stage_state`, `_step_forward`, `_show_partial` and the
    `WalkSurface` collision bodies are untouched. Measured at build:
    Grove 3 groups, 144 sources -> 30 draws; Falls 19 groups, 969 sources -> 161
-   draws; Words 7 groups, 131 -> 57; Peaks 5 groups, 157 -> 37. The three
+   draws; Words 7 groups, 131 -> 57; Peaks 5 groups, 157 -> 37; Hollow 1 group,
+   49 sources -> 5 draws. The three
    `measure-bridge-static*` meshes in Peaks stay authored and visible (pinned
    with `static_batch_keep`) so the flicker guard still reads them by name and
    visibility. Excluded: `WalkSurface` (hidden, owns collision), anything

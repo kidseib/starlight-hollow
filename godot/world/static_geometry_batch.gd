@@ -82,6 +82,12 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 	return _merge_sources(root, sources)
 
 
+## 486: the same guard list `merge_group` uses, exposed for callers that gather
+## loose sources themselves before `merge_sources_into` (MeadowWorld).
+static func is_mergeable(item: MeshInstance3D, root: Node3D) -> bool:
+	return _mergeable(item, root)
+
+
 ## 483: merge an explicit list of static MeshInstance3D nodes that live directly
 ## under root (loose scenery that has no per-prop group of its own). Same exact
 ## material sharing and same transforms as merge_group; the batch node is

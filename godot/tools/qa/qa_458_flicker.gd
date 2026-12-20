@@ -19,8 +19,12 @@ extends "res://tools/qa/qa_base.gd"
 ##
 ## Piece 462 adds guards for the authored-GLB and runtime coplanar pairs fixed
 ## in that piece, with the node names in every failure line:
-##   - puzzle stage slabs: no two visible slab-like cylinders under `<zone>-puzzles`
-##     may share a top plane within 2 mm over more than 0.05 m2.
+##   - puzzle stage slabs: no two slab-like cylinders under `<zone>-puzzles`
+##     (visible or hidden merged sources) may share a top plane within 2 mm over
+##     more than 0.05 m2. The check prints how many slabs it compared. Pairs
+##     that live in mutually exclusive toggle groups of the same mechanism
+##     (PuzzleNClosed vs PuzzleNOpen vs PuzzleNStep*) are not compared, because
+##     they are never shown together.
 ##   - title panels: TitleFrame and TitlePlate quads must sit at least 15 mm apart
 ##     along their billboard normal (QuadMesh.center_offset.z).
 ##   - island arch: arch root is at least 3 mm above the Walkable base, and the
@@ -69,8 +73,9 @@ func _scenario() -> void:
 		total_flat += int(sh["flat"])
 		_check(int(sh["count"]) > 0 and int(sh["flat"]) == 0,
 			"zone %s contact shadows conformed: %d shadow(s), %d flat quad(s)%s" % [zone, int(sh["count"]), int(sh["flat"]), "" if int(sh["flat"]) == 0 else " first=" + String(sh["first"])])
-		var slab_line := _puzzle_slabs_line(tree, zone)
-		_check(slab_line.is_empty(), "zone %s puzzle stage slabs clear of each other%s" % [zone, "" if slab_line.is_empty() else ": " + slab_line])
+		var slab := _puzzle_slabs_line(tree, zone)
+		var slab_line: String = slab["line"]
+		_check(slab_line.is_empty(), "zone %s puzzle stage slabs clear of each other (%d compared)%s" % [zone, int(slab["compared"]), "" if slab_line.is_empty() else ": " + slab_line])
 		var title_line := _title_layers_line(tree)
 		_check(title_line.is_empty(), "zone %s title layers clear in depth%s" % [zone, "" if title_line.is_empty() else ": " + title_line])
 		var arch_line := _arch_line(tree)
@@ -387,15 +392,43 @@ func _coplanar_pair_min(tris_a: Array, tris_b: Array, tol_m: float, label: Strin
 	return ""
 
 
-func _puzzle_slabs_line(tree: Node, zone: String) -> String:
+## 486: the Puzzle* toggle group a slab sits in ("Puzzle1Closed", "Puzzle1Open",
+## "Puzzle1Step2", ...), or "" when it is not under one.
+func _puzzle_toggle_of(node: Node, stage: Node) -> String:
+	var n: Node = node
+	while n != null and n != stage:
+		var s := String(n.name)
+		if s.begins_with("Puzzle"):
+			return s
+		n = n.get_parent()
+	return ""
+
+
+## 486: the mechanism number of a Puzzle* toggle group name ("Puzzle1Closed"
+## -> "1"), or "" when the name has no number.
+func _puzzle_mechanism_of(toggle: String) -> String:
+	if not toggle.begins_with("Puzzle"):
+		return ""
+	var out := ""
+	for i in range(6, toggle.length()):
+		var ch := toggle[i]
+		if ch >= "0" and ch <= "9":
+			out += ch
+		else:
+			break
+	return out
+
+
+func _puzzle_slabs_line(tree: Node, zone: String) -> Dictionary:
 	var stage := tree.find_child("%s-puzzles" % zone, true, false) as Node3D
 	if stage == null:
-		return ""
+		return {"line": "", "compared": 0}
 	# 462: on the fixed tree the replaced slabs carry meta "stage_slab"; check
 	# only those so authored stage art (gate stones, tables) is not misread as a
-	# slab. The meta slabs may already be hidden by the stage's static batching;
-	# their geometry is still the replacement slab, so the hidden originals are
-	# read. On a tree before the fix no slab has the meta, so fall back to the
+	# slab. 486: piece 483 hides the merged slab sources with the rest of the
+	# stage art, so this reads the slab geometry whether the node is visible or
+	# hidden, like the Peaks bridge-vs-slab check reads hidden slab holders. On
+	# a tree before the fix no slab has the meta, so fall back to the visible
 	# geometric filter and catch the stacked replacement slabs.
 	var marked: Array = []
 	for node in stage.find_children("*", "Node3D", true, false):
@@ -409,13 +442,17 @@ func _puzzle_slabs_line(tree: Node, zone: String) -> String:
 				if cm != null and cm.mesh != null:
 					marked.append(cm)
 	var candidates: Array = marked
+	var require_visible := false
 	if candidates.is_empty():
 		for node in stage.find_children("*", "MeshInstance3D", true, false):
 			candidates.append(node)
+		require_visible = true
 	var slabs: Array = []
 	for node in candidates:
 		var mi := node as MeshInstance3D
-		if mi == null or mi.mesh == null or not mi.is_visible_in_tree():
+		if mi == null or mi.mesh == null:
+			continue
+		if require_visible and not mi.is_visible_in_tree():
 			continue
 		if not (mi.mesh is ArrayMesh or mi.mesh is PrimitiveMesh):
 			continue
@@ -425,7 +462,7 @@ func _puzzle_slabs_line(tree: Node, zone: String) -> String:
 			continue
 		if minf(box.size.x, box.size.z) / maxf(0.001, width) < 0.65:
 			continue
-		var e := {"mi": mi, "box": box, "cyl": false, "cx": box.position.x + box.size.x * 0.5, "cz": box.position.z + box.size.z * 0.5, "r": width * 0.5, "top": box.end.y}
+		var e := {"mi": mi, "box": box, "cyl": false, "cx": box.position.x + box.size.x * 0.5, "cz": box.position.z + box.size.z * 0.5, "r": width * 0.5, "top": box.end.y, "toggle": _puzzle_toggle_of(mi, stage)}
 		if mi.mesh is CylinderMesh:
 			# A round slab under a rotated/scaled stage parent has a misleading
 			# world AABB; read its true world centre, radius and top face instead.
@@ -443,6 +480,13 @@ func _puzzle_slabs_line(tree: Node, zone: String) -> String:
 		for j in range(i + 1, slabs.size()):
 			var a: Dictionary = slabs[i]
 			var b: Dictionary = slabs[j]
+			var toggle_a: String = a["toggle"]
+			var toggle_b: String = b["toggle"]
+			if toggle_a != toggle_b:
+				var mech_a := _puzzle_mechanism_of(toggle_a)
+				var mech_b := _puzzle_mechanism_of(toggle_b)
+				if not mech_a.is_empty() and mech_a == mech_b:
+					continue
 			if absf(float(a["top"]) - float(b["top"])) >= 0.002:
 				continue
 			var dist := Vector2(float(a["cx"]) - float(b["cx"]), float(a["cz"]) - float(b["cz"])).length()
@@ -460,8 +504,8 @@ func _puzzle_slabs_line(tree: Node, zone: String) -> String:
 			var bb2: AABB = b["box"]
 			var ox := maxf(0.0, minf(ba2.end.x, bb2.end.x) - maxf(ba2.position.x, bb2.position.x))
 			var oz := maxf(0.0, minf(ba2.end.z, bb2.end.z) - maxf(ba2.position.z, bb2.position.z))
-			return "%s and %s slab tops %.2f mm apart over %.2f m2 (discs %.2f m apart, r %.2f + %.2f)" % [String((a["mi"] as MeshInstance3D).name), String((b["mi"] as MeshInstance3D).name), absf(float(a["top"]) - float(b["top"])) * 1000.0, maxf(ox * oz, 0.0001), dist, float(a["r"]), float(b["r"])]
-	return ""
+			return {"line": "%s and %s slab tops %.2f mm apart over %.2f m2 (discs %.2f m apart, r %.2f + %.2f)" % [String((a["mi"] as MeshInstance3D).name), String((b["mi"] as MeshInstance3D).name), absf(float(a["top"]) - float(b["top"])) * 1000.0, maxf(ox * oz, 0.0001), dist, float(a["r"]), float(b["r"])], "compared": slabs.size()}
+	return {"line": "", "compared": slabs.size()}
 
 
 func _title_layers_line(tree: Node) -> String:
