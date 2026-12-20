@@ -592,6 +592,9 @@
 .godot/imported/page-0.png-50c487438b289546d4f3450aaf7d0775.ctex
 .godot/imported/page-1.png-89446fafba0555f0a3d7985e26a0eb1e.ctex
 .godot/imported/page-2.png-84d3b3738fa75433b347f5f65376a7ae.ctex
+.godot/imported/paper-boat.glb-9142120a8b1672ff371350ffb6ec9db2.scn
+.godot/imported/paper-boat_MoonPaperBoat.png-1221ab93334019ec1222b8ad17e4bf3d.ctex
+.godot/imported/paper-boat_PaperBoat.png-0ec1467a4dacf70a8845db8c9325bfde.ctex
 .godot/imported/pattern-again.ogg-84930e2d4529157ab3703c0bd66ab157.oggvorbisstr
 .godot/imported/pattern-watch.ogg-44c6edad6dc7d6b5e14460e0e0720d8b.oggvorbisstr
 .godot/imported/peaks-curios.glb-063a499986ff180a1108020fd5ad4a12.scn
@@ -1966,6 +1969,9 @@ assets/models/mossy.glb.import
 assets/models/mossy_alpha10.glb.import
 assets/models/mossy_alpha10_atlas.png.import
 assets/models/ornaments.glb.import
+assets/models/paper-boat.glb.import
+assets/models/paper-boat_MoonPaperBoat.png.import
+assets/models/paper-boat_PaperBoat.png.import
 assets/models/peaks-curios.glb.import
 assets/models/peaks-friends.glb.import
 assets/models/peaks-friends_DreamPuff.png.import
