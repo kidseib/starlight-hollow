@@ -11,9 +11,11 @@ stills and draws/prims/objects, not in the suite), evidence-only
 `godot/tools/qa/qa_458_flicker.gd` (guard), `godot/tools/qa/dump_458_geometry.gd`
 + `godot/tools/zfight_scan_458.py`. Evidence is under the git-ignored
 `godot/build/qa/466-work/` (`before/`, `after/`, `wheelprobe/`,
-`wheelprobe-old/`, `wheelprobe-new/`, `flicker/`, `flicker-old/`, `puff_probe.log`,
-`focused.log`, `old_checks.log`, `dump/`, `scan.txt`) and the full suite is in
-`godot/build/qa/466`.
+`flicker/`, `puff_probe.log`, `focused.log`, `island_hours.log`,
+`quest_smoke.log`, `dump.log`, `dump/`, `scan.log`, `scan.txt`,
+`glb_measure.py`) and the full suite is in `godot/build/qa/466`. The
+`18631d5` probe and guard run logs are not kept in `466-work/`; the 469 audit
+reproduced the old-tree probe runs in `godot/build/qa/469/`.
 
 ## 1. What the wheel did before (start HEAD `18631d5`)
 
@@ -82,8 +84,8 @@ numbers, tally marks or pointer. Two checks pinned 11 meshes:
   width 0.30 → **0.48** at z 0.181, tinted dark ink `#2b2d48` via
   `Sprite3D.modulate`, so every numeral is dark on light in all four states.
   The glyph target and its `catalog.glyph(...)` source are unchanged.
-- **Pointer / notch.** A brass rail 1.46×0.08×0.14 sits on the row top
-  (oak, local y 0.30, z 0.05) and carries a brass-gold diamond notch
+- **Pointer / notch.** An oak rail 1.46×0.08×0.14 sits on the row top
+  (local y 0.30, z 0.05) and carries a brass-gold diamond notch
   0.15×0.15×0.06 (rotated 45°) with a cream knob, at row local
   (x of chosen stop, 0.345, 0.145). It slides to the chosen stop's x with a
   0.24 s cubic ease in/out. Chosen stop = `clamp(placed_count, 0, 2)`.
