@@ -12,12 +12,14 @@ run/main_scene="res://world/meadow.tscn"
 ; changes when the method is picked in the editor. It is edited here to say what
 ; the project runs: "Forward Plus" is the engine's own label for forward_plus.
 config/features=PackedStringArray("4.7", "Forward Plus")
-; Piece 294: the window's first picture. The engine draws this before any scene
+; Piece 494: the window's first picture. The engine draws this before any scene
 ; script runs, so the child never sees a bare dark rectangle while the world
-; builds; `ui/start_picture.gd` draws the same image on the handover veil, so
-; the handover from splash to game is the same picture, not a cut.
-boot_splash/bg_color=Color(0.086, 0.102, 0.180, 1)
-boot_splash/image="res://assets/start_picture.png"
+; builds. It is only the loading splash's night sky (gradient, 68 stars, warm
+; horizon glow) from `tools/qa/windows/qa_494_splash_sky.ps1`; the animated
+; `ui/loading_splash.gd` paints the same sky first and fades the Star Tree,
+; motes, title and progress in over it, so the launch does not cut.
+boot_splash/bg_color=Color(0.051, 0.067, 0.141, 1)
+boot_splash/image="res://assets/loading_splash_sky.png"
 boot_splash/fullsize=true
 boot_splash/use_filter=true
 

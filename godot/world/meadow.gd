@@ -658,23 +658,28 @@ func _warm_hidden_views() -> void:
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.z_index = 1000
 	hud.add_child(veil)
-	# 294: the veil is the start picture, not a flat rectangle. The picture is
-	# `assets/start_picture.png`, one imported image (the meadow at dusk with the
-	# game's name on it) that is also the engine's own boot splash, so what the
-	# window shows at launch is what it shows here — no jump, no bare colour. It
-	# costs two draws a frame and nothing else: no build, no font, no layout. The
-	# veil itself stays underneath, so a frame the picture cannot cover is still
-	# the colour this stage always used.
-	# `STARLIGHT_QA_NO_START_PICTURE=1` keeps the old flat veil, so the picture's
+	# 494: the veil is the loading splash, not a flat rectangle. `ui/loading_splash`
+	# draws the night sky, the Star Tree and its glow, drifting motes, the title,
+	# the lead line, the hint and a tip with `draw_*` calls only: no 3D scene, no
+	# shader, no texture, no layout engine. The engine's own boot picture
+	# (`assets/loading_splash_sky.png`) is the same sky without the foreground, so
+	# the window already looks like the splash before the first script frame and
+	# the foreground fades in over it. The veil stays underneath and is faded out
+	# together with the splash at the end of the sweep, so control is handed over
+	# on a fade into the first game frame, not a cut. The sweep and its timing are
+	# unchanged (no stage waits for the splash).
+	# `STARLIGHT_QA_NO_START_PICTURE=1` keeps the old flat veil, so the splash's
 	# cost and its frames can be measured against the same build without it.
+	var picture: Control = null
 	if OS.get_environment("STARLIGHT_QA_NO_START_PICTURE") == "1":
 		print("START294 off stage=handover")
 	else:
-		var picture: Control = START_PICTURE.new()
-		picture.name = "StartPicture"
+		picture = LOADING_SPLASH.new()
+		picture.name = "LoadingSplash"
 		veil.add_child(picture)
 		picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		print("START294 on stage=handover")
+		print("SPLASH494 on stage=handover")
 	# Measured 11.22b: warming into a second, 160x90 SubViewport that shares the
 	# world is *slower* than the main viewport (14.6 s -> 22.4 s) because the
 	# extra pass re-renders the whole scene each frame and particle pipeline
@@ -723,6 +728,7 @@ func _warm_hidden_views() -> void:
 		spatial.visible = true
 	print("PERF warm unhidden=%d of %d radius=%.0f" % [hidden.size(), hidden_total, WARM_UNHIDE_RADIUS])
 	mark_from = _perf_mark("unhide", mark_from)
+	_splash_stage(picture)
 	# 180: the first turn after control measured 540.9 / 543.9 / 545.7 ms in three
 	# runs of three, on the frame the child first looks sideways. The turned view
 	# compiles geometry the opening shot never drew, so two frames at plus and
@@ -771,6 +777,7 @@ func _warm_hidden_views() -> void:
 			int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
 			int(facing.keys), int(facing.meshes), str(facing.ranked.slice(0, 4))])
 	mark_from = _perf_mark("turn", mark_from)
+	_splash_stage(picture)
 	# 176: this ring used to warm every authored point on the island, twice
 	# over, and measured 12,118 ms of a 14,620 ms sweep. Only the points the
 	# first controllable frame can see earn a blocking pose now; everything
@@ -812,6 +819,7 @@ func _warm_hidden_views() -> void:
 	# draws) even though the arch itself had been drawn from a distance.
 	print("PERF warm ring_budget_ms=%d ring_skipped=%d" % [Time.get_ticks_msec() - ring_started, ring_skipped])
 	mark_from = _perf_mark("ring", mark_from)
+	_splash_stage(picture)
 	var label_atlas := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()… •✓✦↻♪▤✧↑←↓→↔“”’‘–—♥♡☀◎Ⅱ "
 	# 257: the label warm is one frame per node, so its cost is a count times a
 	# size. Print both, and how many distinct font sizes it really touches.
@@ -850,6 +858,7 @@ func _warm_hidden_views() -> void:
 	# neither their textures nor their layouts.
 	print("PERF warm labels_detail warmed=%d of %d sizes=%s" % [labels_warmed, labels_seen, str(label_sizes)])
 	mark_from = _perf_mark("labels", mark_from)
+	_splash_stage(picture)
 	# 182: the first turned view stalled 446-546 ms inside draw submission and the
 	# resource is the billboard sprite program. Hiding the twenty Sprite3D nodes
 	# removed the stall (worst 539 -> 12.6 ms, 0 frames over 22.2 ms); hiding the
@@ -1010,6 +1019,7 @@ func _warm_hidden_views() -> void:
 	if not caption_was:
 		hud.caption_card.hide()
 	mark_from = _perf_mark("hud", mark_from)
+	_splash_stage(picture)
 	# The two post-star props are not in the Meadow scene. Draw them once here,
 	# far below the island, so a starred return cannot compile 24 or 35 meshes
 	# on the frame the child first sees the new prop.
@@ -1054,12 +1064,17 @@ func _warm_hidden_views() -> void:
 	await get_tree().process_frame
 	await get_tree().physics_frame
 	_perf_mark("previews", mark_from)
+	_splash_stage(picture)
 	warm_camera.current = false
 	warm_camera.queue_free()
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_vsync_mode(previous_vsync)
 	Engine.max_fps = previous_max_fps
-	if veil.is_inside_tree():
+	# 494: fade the splash and the veil together into the first game frame. The
+	# splash frees the veil when the fade ends; the handover does not wait for it.
+	if is_instance_valid(picture):
+		picture.call("start_fade_out", 0.6)
+	elif veil.is_inside_tree():
 		veil.queue_free()
 	for row: Dictionary in hidden:
 		# A hidden child can be freed by a scene rebuild during the sweep; never
@@ -2830,8 +2845,14 @@ func _request_travel(id: String) -> void:
 ## a body that does not pay it.
 const TRAVEL_VEIL_COLOR := Color("#111321")
 const ENTRY_BEAT := preload("res://world/entry_beat.gd")
-## Piece 294: the picture the handover veil shows instead of a flat rectangle.
-const START_PICTURE := preload("res://ui/start_picture.gd")
+## Piece 294/494: the loading splash the handover veil shows.
+const LOADING_SPLASH := preload("res://ui/loading_splash.gd")
+
+
+## 494: lights the next pip on the splash's progress arc for each warm stage.
+func _splash_stage(picture: Control) -> void:
+	if picture != null and is_instance_valid(picture):
+		picture.call("note_stage")
 
 ## Piece 226: the question changed from "is the stop shorter" to "does the stop
 ## look like a freeze". Nothing can be painted while the main thread is inside
