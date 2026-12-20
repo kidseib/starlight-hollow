@@ -4211,18 +4211,20 @@ func _add_discovery(spec: Dictionary) -> void:
 			for spark in 3:
 				Scenery.orb(treasure, 0.035, Vector3(-0.11 + spark * 0.11, 0.13, 0.04), Scenery.material(Color("#fff3b0"), 0.8))
 		"boat":
-			# A folded paper boat: shallow hull, a triangular sail and a mast.
-			var hull := Scenery.box(treasure, Vector3(0.72, 0.12, 0.30), Vector3(0, -0.08, 0), shiny)
-			hull.rotation.z = 0.04
-			var port := Scenery.box(treasure, Vector3(0.64, 0.11, 0.06), Vector3(0, 0.01, 0.14), shiny)
-			port.rotation.x = -0.24
-			var starboard := Scenery.box(treasure, Vector3(0.64, 0.11, 0.06), Vector3(0, 0.01, -0.14), shiny)
-			starboard.rotation.x = 0.24
-			Scenery.column(treasure, 0.026, 0.54, Vector3(0.02, 0.28, 0), Scenery.material(Color("#b3855a")))
-			var sail_mesh := PrismMesh.new()
-			sail_mesh.size = Vector3(0.38, 0.46, 0.035)
-			var sail := Scenery.place(treasure, sail_mesh, Vector3(0.20, 0.34, 0), Scenery.material(Color("#fff4de"), 0.24))
-			sail.rotation.z = -0.12
+			# 470: both Paper Boat finds are one authored GLB with two roots of
+			# the same shape: the warm ordinary Words boat and the cooler moonlit
+			# Hollow recolour (tools/build_paper_boat.py). The find node, its
+			# position, spin and proximity pickup are unchanged.
+			var boats := load("res://assets/models/paper-boat.glb") as PackedScene
+			if boats != null:
+				var scene := boats.instantiate()
+				var wanted := "MoonPaperBoat" if id == "hollow" else "PaperBoat"
+				var model := scene.find_child(wanted, true, false) as Node3D
+				if model != null:
+					scene.remove_child(model)
+					model.position = Vector3.ZERO
+					treasure.add_child(model)
+				scene.queue_free()
 		"cup":
 			Scenery.column(treasure, 0.21, 0.30, Vector3(0, -0.05, 0), shiny, 12)
 			var cup_handle := TorusMesh.new()

@@ -26,13 +26,46 @@ build without opening the source tree.
   staged puzzles (`hollow-bell-sequence`, `hollow-moth-word`) are built from
   the project's own `LessonStation` scenery primitives (columns, rings, orbs,
   glyph pictures and step stones). No third-party mesh, texture or reference
-  image is included. The two new finds (`hollow-starwell`, `hollow-paper-boat`)
-  use authored code shapes (a stone well and a folded paper boat), not the
-existing treasure vocabulary. The moon landmark's new wonder
-  line is code-owned, not a new model.
+  image is included. The Hollow starwell (`hollow-starwell`) uses an authored
+  code shape (a stone well), not the existing treasure vocabulary. The two
+  Paper Boat finds (`words-paper-boat`, `hollow-paper-boat`) were rebuilt as
+  the authored GLB in the piece 470 section below. The moon landmark's new
+  wonder line is code-owned, not a new model.
 - Voice: nineteen new Hollow station/puzzle/find/wonder lines are baked
   locally with Kokoro-82M; see `docs/VOICE.md` and the
   Kokoro credit below. They ship as audio assets, not as a linked engine.
+
+## Project-generated Paper Boat finds (piece 470)
+
+- `assets/models/paper-boat.glb` — original project work, Blender 4.5.3, built
+  from `tools/build_paper_boat.py` (11,487 bytes, SHA-256
+  `70c8d51bf12cb84e760a0512c35edfeb4533132e17a0a2ec328f3866b94e306a`). No CC0
+  pack piece is used; no third-party mesh, texture or reference image is
+  included. It may be redistributed with the release (MIT, copyright 2026
+  kidseib2).
+- Two roots of the same shape: `PaperBoat` (the ordinary Words find,
+  `words-paper-boat`) and `MoonPaperBoat` (the moonlit Hollow find,
+  `hollow-paper-boat`, cooler paper tones with a soft pale rim). Each root:
+  one mesh `Body`, 1 surface, 1 material (`PaperBoat atlas` /
+  `MoonPaperBoat atlas`), one 128x128 atlas, 1,618 triangles / 1,567 Blender
+  source vertices (3,236 triangles for both roots). Whole GLB: 4 nodes, 2
+  meshes, 2 primitives, 2 materials, 2 images, 8,124 GLB position vertices, 0
+  animations, 0 skins, 0 cameras, 0 lights; 274,936 bytes; SHA-256
+  `e5caea44e26a2bd0c504a866855e91b6de7ad013534e439141ddc75e0959143d`.
+- Atlases extracted by Godot on import: `assets/models/paper-boat_PaperBoat.png`
+  (1,401 bytes, SHA-256 `20c5e0735b393c0d72cd838167eb85ce9486de65de3945c1ddc43db04a506535`)
+  and `assets/models/paper-boat_MoonPaperBoat.png` (1,388 bytes, SHA-256
+  `e4fe03ce6080a9de3960545ad05db5c02e3781cc2e304d8c1ba897b75eb373a0`).
+- Modelled parts (one body mesh per root): folded paper hull with pointed bow
+  and stern, rolled pale gunwale, keel and chine crease tubes, V-folded
+  triangle sail with a pale centre ridge and edge crease, three ink wish
+  strokes and one gold wish star, short mast stub with a gold bead, a side arm
+  and a small hanging lantern (gold frame, bright glass). No Light3D is added
+  and no collider is added; the find keeps its existing proximity pickup, root
+  position, spin and save key.
+- Replaces the 5 runtime primitives (3 boxes, 1 mast column, 1 PrismMesh sail;
+  3 materials) that `world/adventure/island_runtime.gd` `_add_discovery` built
+  for both finds before piece 470.
 
 ## Third-party assets
 
