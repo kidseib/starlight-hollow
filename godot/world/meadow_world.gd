@@ -118,6 +118,37 @@ func _batch_static_art() -> void:
 		total.groups += int(report.groups)
 		total.sources += int(report.sources)
 		total.nodes += int(report.nodes)
+	# 483: the meadow's own loose static primitives (path slabs, chips, lantern
+	# posts, fences, barrels, flowers, ground relief, market cords and flags)
+	# are direct MeshInstance3D children of this world with no group of their
+	# own, so the per-child pass above never saw them. Merge them per 40 m cell
+	# and per exact material: each cell keeps its own bounding box for frustum
+	# culling, the authored nodes stay in the tree hidden, and `Ground`/water
+	# (shader), quads, contact shadows and anything scripted are left alone.
+	var loose_cells := {}
+	for child in get_children():
+		if not (child is MeshInstance3D):
+			continue
+		var item := child as MeshInstance3D
+		if item.is_in_group("contact_shadow") or String(item.name).begins_with("ContactShadow"):
+			continue
+		if item.get_script() != null or item.has_meta("static_batch_keep"):
+			continue
+		var at := item.global_position
+		var cell := Vector2i(floori(at.x / 40.0), floori(at.z / 40.0))
+		if not loose_cells.has(cell):
+			loose_cells[cell] = []
+		(loose_cells[cell] as Array).append(item)
+	var cells: Array = loose_cells.keys()
+	cells.sort()
+	for cell: Vector2i in cells:
+		var items: Array = loose_cells[cell]
+		if items.size() < 2:
+			continue
+		var report := StaticGeometryBatch.merge_sources_into(self, items, "StaticBatch_%d_%d_" % [cell.x, cell.y])
+		total.groups += int(report.groups)
+		total.sources += int(report.sources)
+		total.nodes += int(report.nodes)
 	print("STATIC263 merge=on groups=%d sources=%d batches=%d kept=%s" % [
 		int(total.groups), int(total.sources), int(total.nodes), ",".join(skipped)])
 	# 299's flat pass across the authored groups was removed in 301: it merged the

@@ -5,6 +5,8 @@ extends Node3D
 ## beside the arch, three Letterlings trapped in three different places, and a
 ## Star Seed glade that opens when the word is finished.
 
+const StaticBatch := preload("res://world/static_geometry_batch.gd")
+
 signal narrated(line: Array)
 signal star_revealed
 signal star_taken
@@ -49,8 +51,34 @@ func _ready() -> void:
 	_build_rescues()
 	_build_glade()
 	_build_clearing_cover()
+	_batch_static_decoration()
 	quest.completed.connect(_on_word_complete)
 	quest.changed.connect(_on_quest_changed)
+
+
+## 483: the arch dressing, the guardian's staff, the rescue alcoves, the little
+## lever bases, the vines and the seed-glade furniture never move relative to
+## their own roots; only the whole root is tweened, hidden or rotated (a vine
+## shrinks as a node, a log slides as a node, the lever turns as a node). Each
+## root merges its own static pieces so the draws drop without touching its
+## animation, its collider or its visibility. Creatures (the guardian and the
+## letterlings) are left whole, like every other critter in the game.
+func _batch_static_decoration() -> void:
+	if OS.get_environment("STARLIGHT_QA_NO_MERGE") == "1":
+		return
+	for child in get_children():
+		if not (child is Node3D) or child is StorybookCreature:
+			continue
+		if child == glade:
+			continue
+		StaticBatch.merge_group(child as Node3D)
+	if is_instance_valid(glade):
+		# Direct meshes only: the curtain, the mote path, the pedestal and the
+		# star are separate nodes with their own animation or visibility.
+		StaticBatch.merge_group(glade, true)
+		for sub in glade.get_children():
+			if sub is Node3D and not (sub is MeshInstance3D) and not (sub is StaticBody3D):
+				StaticBatch.merge_group(sub as Node3D, true)
 
 
 func _dress_arch() -> void:

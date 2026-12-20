@@ -79,9 +79,27 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 				root.set_meta("static_batch_sources", [])
 		return report
 
+	return _merge_sources(root, sources)
+
+
+## 483: merge an explicit list of static MeshInstance3D nodes that live directly
+## under root (loose scenery that has no per-prop group of its own). Same exact
+## material sharing and same transforms as merge_group; the batch node is
+## parented to root. `name_prefix` keeps several calls on one root distinct.
+static func merge_sources_into(root: Node3D, sources: Array, name_prefix := "StaticBatch") -> Dictionary:
+	return _merge_sources(root, sources, name_prefix)
+
+
+static func _merge_sources(root: Node3D, sources: Array, name_prefix := "StaticBatch") -> Dictionary:
+	var report := {"groups": 0, "sources": 0, "nodes": 0}
+	if root == null or sources.is_empty():
+		return report
 	var batches := {}
 	var used_sources: Array[MeshInstance3D] = []
-	for item in sources:
+	for raw in sources:
+		var item := raw as MeshInstance3D
+		if item == null:
+			continue
 		var source_mesh := _array_mesh(item.mesh)
 		if source_mesh == null or source_mesh.get_surface_count() == 0:
 			continue
@@ -170,7 +188,7 @@ static func merge_group(root: Node3D, shallow := false, exclusions: Array = []) 
 			continue
 		mesh.surface_set_material(0, batch.material)
 		var node := MeshInstance3D.new()
-		node.name = "StaticBatch%d" % batch_index
+		node.name = "%s%d" % [name_prefix, batch_index]
 		node.mesh = mesh
 		node.cast_shadow = batch.shadow
 		node.gi_mode = batch.gi
@@ -315,6 +333,10 @@ static func _has_animated_descendant(root: Node3D) -> bool:
 
 static func _mergeable(item: MeshInstance3D, root: Node3D) -> bool:
 	if item == null or item.mesh == null or not item.visible:
+		return false
+	# 483: a caller can pin a node the check suite reads by name and visibility
+	# (the Peaks measure-bridge flicker guard) out of the batch.
+	if item.has_meta("static_batch_keep"):
 		return false
 	if item.is_queued_for_deletion() or item.skin != null:
 		return false

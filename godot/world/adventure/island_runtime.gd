@@ -303,10 +303,17 @@ func _ready() -> void:
 	# prop stays visible but the renderer sees a handful of shared draws. Exact
 	# material sharing (rather than repainting) keeps authored rim lighting and
 	# foliage colour identical; only the Cove is gated while this is proven.
-	if id == "cove" and stage_art != null:
+	# 483: the authored puzzle stage art is merged per toggle group in every
+	# zone, not only the Cove. Each mechanism's closed/open/step group keeps its
+	# own visibility toggle (the batch nodes are parented inside the group); the
+	# Peaks measure-bridge meshes stay authored and visible because the flicker
+	# guard reads them by name.
+	if stage_art != null:
+		for keep in stage_art.find_children("measure-bridge-static*", "MeshInstance3D", true, false):
+			(keep as MeshInstance3D).set_meta("static_batch_keep", true)
 		var batch: Dictionary = StaticBatch.merge_children(stage_art)
 		if OS.is_debug_build() and int(batch.groups) > 0:
-			print("CoveStaticBatch: %d group(s), %d source mesh(es) -> %d draw(s)" % [int(batch.groups), int(batch.sources), int(batch.nodes)])
+			print("StageStaticBatch zone=%s: %d group(s), %d source mesh(es) -> %d draw(s)" % [id, int(batch.groups), int(batch.sources), int(batch.nodes)])
 	for spec: Dictionary in definition.portals:
 		_add_portal(spec)
 	_add_zone_lantern()
