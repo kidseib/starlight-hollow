@@ -1609,11 +1609,17 @@ func _update_chase_camera(delta: float) -> void:
 	# the steep bud/hour looks no longer clamp below the look pitch. The camera
 	# boom still sits behind, up and to the side exactly as before.
 	var focus := head + _look_dir() * AIM_REACH
-	if is_inside_tree() and get_world_3d() != null:
+	# A fixed 16 m focus point on the look line keeps the view turning exactly
+	# with the mouse (qa_489); snapping the focus to a ray hit made the yaw
+	# deviate up to 0.09 rad per step when targets or terrain crossed the ray.
+	if absf(look_pitch) > CHASE_ORBIT_LIMIT and is_inside_tree() and get_world_3d() != null:
 		var focus_space := get_world_3d().direct_space_state
 		var focus_query := PhysicsRayQueryParameters3D.create(head, focus, 3, [get_rid()])
 		var focus_hit := focus_space.intersect_ray(focus_query)
-		if not focus_hit.is_empty():
+		# Steep looks beyond the orbit limit (the golden bud, the Falls hour
+		# stand) still aim the camera at the ZapTarget under the look ray, so
+		# those authored targets stay locked; the normal look sweep never snaps.
+		if not focus_hit.is_empty() and focus_hit.get("collider") is ZapTarget:
 			focus = focus_hit.position
 	aim_focus_point = focus
 	# Fully blocked: the camera sits in the head and the look direction has no
