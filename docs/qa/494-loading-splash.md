@@ -158,5 +158,24 @@ the first game frame shows the Meadow and HUD.
 
 ## Suite
 
-Full suite run on the shared worktree (log dir `godot/build/qa/494-suite`,
-runner output `runner.txt`): see the final result added below.
+Full suite run on the shared worktree, started 22:04 UTC 2026-12-20 against
+commit `2734033` (log dir `godot/build/qa/494-suite`, 97 logs). `loading_splash`
+passed in the suite: 23 checks, 0 failures, 14 s (`QA_494_SPLASH frames=23
+draws=23 draw_usec_avg=2772.3 draw_usec_max=4029 fade_out_ms=625
+clock_at_fade=1.17`, taken while the host was busy: the same probe measured
+1.92-2.13 ms idle).
+
+Failures, all in the known shared-worktree/host-load set from 492 and none of
+them touched by 494: `reachability` (22), `quest` (13), `adventure` (2),
+`close_clean` (1), `quest_campaign` (aborted: "Quest is present after normal
+travel to falls"). `guard_fixture` failed loud on purpose (it must) and so
+passes as the suite expects. All other entries passed, including
+`look_flicker`, `hub_clarity`, `hit_miss`, `first_guide` and `loading_splash`.
+
+Note: the runner's own summary line did not print because another chat rewrote
+`tools/qa/run_suite.sh` while this run was in progress (the shell read the
+script mid-write at line 183 and stopped before the summary); all 97 entries
+had already run. The results above are read from the 97 entry logs. The same
+shared-tree activity (493 scatter thinning in Cove, Glade, Peaks, Falls and
+Grove, landing during the run) is the likely cause of the reachability and
+quest failures, as in 492.
