@@ -98,7 +98,7 @@ painter, mesh accumulator, exporter).
   | triangles | 188 per find in-engine | 3,236 total = 1,618 per boat |
   | position vertices | — | 8,124 total (1,567 Blender source verts per boat) |
   | animations / skins / cameras / lights | 0 | 0 / 0 / 0 / 0 |
-  | model bounds (Blender) | hull 0.72 long, 0.57 tall (mast/sail) | x −0.430..0.430, y −0.193..0.193, z −0.115..0.587 (0.860 × 0.386 × 0.702 m) |
+  | model bounds (Blender) | hull 0.72 long; sail top +0.57 above the find origin; runtime union AABB at capture 0.720 × 0.745 × 0.729 | x −0.4296..0.4296, y −0.1935..0.1935, z −0.1146..0.5874 (0.859 × 0.387 × 0.702 m) |
 
   Atlas PNGs Godot extracts beside the GLB on import:
   `paper-boat_PaperBoat.png` 1,401 bytes, SHA-256
@@ -144,9 +144,11 @@ TP cam (24.9221, 3.5383, 19.3303), FP cam (27.9033, 0.3790, 20.4625).
 The stills were viewed (13 crops/zooms): the old find is a flat box with a
 stick mast and a flat triangle; the new find is a folded hull with pointed ends
 and a pale rim, a creased sail with visible ink strokes, a mast and a small
-hanging lantern. In the Hollow first-person still the moonlit boat reads as pale
-blue paper with a near-white rim and pale ink strokes against the dark ground;
-in the Words stills the warm zone light tints the cream paper orange-brown. In
+hanging lantern. In the Hollow first-person still the moonlit boat reads as mid-blue
+paper with a lighter rim and pale ink strokes against the dark ground (the
+palette is pale, but the Hollow night light darkens it: hull pixels about RGB
+25,49,97 to 102,122,175); in the Words stills the warm zone light tints the
+cream paper orange-brown. In
 the Words first-person still tall grass blades cross in front of the boat.
 This is a description of the stills only, not a play judgement.
 
@@ -166,10 +168,14 @@ draws / primitives / objects.
 | Hollow boat TP | 41 / 198,021 / 42 | 38 / 199,451 / 38 | −3 draws, +1,430 prims, −4 objects |
 | Hollow boat FP | 40 / 184,515 / 41 | 37 / 185,945 / 37 | −3 draws, +1,430 prims, −4 objects |
 
-The +1,430 primitives per view is the new boat (1,618 triangles) minus the old
-one (188 triangles). The Words neutral TP primitives are 52 higher than its
-boat TP value in both runs (scene read jitter), so only the per-view boat-vs-
-neutral deltas and the identical neutral reads are read as evidence.
+The +1,430 primitives per view is the difference between the before and after
+boat reads in the same view = the new boat (1,618 triangles) minus the old one
+(188 triangles). The Hollow reads are exact against the neutral read (197,833):
++188 before, +1,618 after. In Words TP the neutral read is 819,766 in both
+runs; the before boat TP read is 52 below it and the after boat TP read is
+1,378 above it (jitter of 240 primitives around the +1,430), so in Words only
+the same-view before-to-after change and the identical neutral reads are read
+as evidence (471 audit §6).
 
 ### 3.3 Runtime node read
 
