@@ -105,6 +105,7 @@ TESTS=(
   "aim_491|window|tools/qa/qa_491_3p_aim.gd"
   "hub_clarity||tools/qa/qa_490_hub_guard.gd"
   "first_guide|window|tools/qa/qa_495_first_guide.gd"
+  "zone_flow||tools/qa/qa_493_zone_flow.gd"
   "look_flicker|window|tools/qa/qa_489_look_flicker.gd"
   "loading_splash|window|tools/qa/qa_494_loading_splash.gd"
   "flicker||tools/qa/qa_458_flicker.gd"
