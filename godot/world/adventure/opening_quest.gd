@@ -152,6 +152,10 @@ func _build_sunbeam(spec: Dictionary) -> void:
 	var mote := SphereMesh.new()
 	mote.radius = 0.04
 	mote.height = 0.08
+	# 481: a 3 cm mote does not need the 4,224-triangle default sphere; every
+	# other mote in the game uses this 40-triangle form.
+	mote.radial_segments = 5
+	mote.rings = 3
 	mote.material = Scenery.material(Color("#fff2b4"), 1.8)
 	motes.mesh = mote
 	node.add_child(motes)
@@ -336,6 +340,9 @@ func _build_spark() -> void:
 	var mote := SphereMesh.new()
 	mote.radius = 0.032
 	mote.height = 0.064
+	# 481: 40-triangle mote, as every other mote in the game.
+	mote.radial_segments = 5
+	mote.rings = 3
 	mote.material = Scenery.material(Color("#fff2b4"), 1.8)
 	motes.mesh = mote
 	spark.add_child(motes)

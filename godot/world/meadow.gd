@@ -1841,6 +1841,9 @@ func _build_gate_bloom() -> void:
 	var spark := SphereMesh.new()
 	spark.radius = 0.055
 	spark.height = 0.11
+	# 481: 40-triangle mote; the default sphere is 4,224 triangles per particle.
+	spark.radial_segments = 5
+	spark.rings = 3
 	spark.material = Scenery.material(Color("#fff0b4"), 1.7)
 	gate_bloom.mesh = spark
 	add_child(gate_bloom)
