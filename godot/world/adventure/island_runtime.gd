@@ -3936,8 +3936,15 @@ func _add_portal(spec: Dictionary) -> void:
 		arch.add_child(thicket)
 		arch.set_meta("thicket", thicket)
 		var moss := Scenery.material(Color("#576e78"))
+		# 496: the seven leaning stems crossed their neighbours with their front
+		# and back faces on one plane (0.00 mm coplanar pairs over up to 964 cm2
+		# per arch, 6 arches per lock state): a shimmering bramble over every
+		# locked arch. Each stem now sits 20 mm deeper than the last (z centre
+		# 0.24 -> 0.18..0.30), so the 0.25 m deep stems still cross and still
+		# read as one thicket, but no two stem faces lie within 15 mm of each
+		# other (the scan tolerance and far past any z-fight range).
 		for i in 7:
-			var stem := Scenery.box(thicket, Vector3(0.21, 2.82, 0.25), Vector3((i - 3) * 0.49, 1.58, 0.24), moss)
+			var stem := Scenery.box(thicket, Vector3(0.21, 2.82, 0.25), Vector3((i - 3) * 0.49, 1.58, 0.24 + (i - 3) * 0.020), moss)
 			stem.rotation.z = cos(i * 1.6) * 0.29
 	var title := Label3D.new()
 	# 323: the 3 m left/right stands read 22 / 23 px line height at font 52,

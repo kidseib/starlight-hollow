@@ -124,7 +124,15 @@ for side in (-1, 1):
     # across the oak/gold pair). The cap now stands 6 mm proud of the beam top.
     box("PostCap%d" % int(side), (0.48, 0.48, 0.22), (side * 2.15, 0.95, 4.006), gold, 0.025, bucket=static)
 box("TopBeam", (4.86, 0.34, 0.34), (0, 0.95, 3.94), oak, 0.035, bucket=static)
-box("TopTrim", (4.92, 0.20, 0.10), (0, 0.80, 4.12), gold, 0.012, bucket=static)
+# 496: the gold roof trim sat at z 4.12 (4.07..4.17) with the oak top beam's top
+# at 4.11, so the trim's lower 40 mm was buried in the beam and the two boxes
+# crossed along a 3.86 m line on the beam's front face (and under both post
+# caps): a shimmer line along the whole top of the stage. The trim now rests
+# clear of the beam and of the two gold post caps (cap tops at 4.116): the
+# trim now sits at bottom 4.120, top 4.220, a 10 mm shadow reveal above the
+# beam and 4 mm above the caps. Touching or sinking either one by a millimetre
+# would put the trim back through the oak.
+box("TopTrim", (4.92, 0.20, 0.10), (0, 0.80, 4.170), gold, 0.012, bucket=static)
 
 # --- Curtains and valance ----------------------------------------------------
 for side, name in ((-1, "CurtainL"), (1, "CurtainR")):
