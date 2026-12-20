@@ -4263,6 +4263,9 @@ func _add_discovery(spec: Dictionary) -> void:
 				if model != null:
 					scene.remove_child(model)
 					model.position = Vector3.ZERO
+					# 478: drop the instantiated scene root as owner so adding the
+					# boat to the treasure node cannot print an owner warning.
+					model.owner = null
 					treasure.add_child(model)
 				scene.queue_free()
 		"cup":

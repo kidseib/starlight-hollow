@@ -55,7 +55,7 @@ var is_lit := false
 const POOL_SECONDS := 1.0
 const POOL_RADIUS := 2.4
 const POOL_ALPHA := 0.34
-## 474: optional visual-only keeper beside the lantern (Meadow only today).
+## 474: optional visual-only keeper beside the story lantern in Meadow, Grove and Hollow.
 var moss_keeper: Node3D
 var moss_home := Vector3.ZERO
 var pool_t := 0.0

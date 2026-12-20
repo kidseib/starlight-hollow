@@ -1,14 +1,24 @@
 extends SceneTree
 
 var errors := 0
-var base := "user://storage-paths-%d" % Time.get_ticks_usec()
+# 478: the old time-based name could collide with a leftover scratch folder from
+# an earlier run and fail four checks. The fixed marker plus this process id
+# cannot collide with another run; the folder is emptied at the start and
+# removed at the end, and `_finalize()` removes it on any early quit too.
+const SCRATCH_MARKER := "storage-paths-smoke-478"
+var base := "user://%s-pid%d" % [SCRATCH_MARKER, OS.get_process_id()]
 
 
 func _initialize() -> void:
     call_deferred("_run")
 
 
+func _finalize() -> void:
+    _remove_tree(base)
+
+
 func _run() -> void:
+    _remove_tree(base)
     var root_a := ProjectSettings.globalize_path(base).path_join("install-a")
     var root_b := ProjectSettings.globalize_path(base).path_join("install-b")
     var root_c := ProjectSettings.globalize_path(base).path_join("install-c")
@@ -106,9 +116,26 @@ func _run() -> void:
     _check(not FileAccess.file_exists(StoragePaths.portable_save_base(root_b) + "-0.json"),
         "Discovering a legacy save does not auto-import it")
     DirAccess.remove_absolute(ProjectSettings.globalize_path(legacy))
-    DirAccess.remove_absolute(ProjectSettings.globalize_path(base))
+    _remove_tree(base)
     print("Storage paths smoke: %d failure(s)" % errors)
     quit(1 if errors else 0)
+
+
+func _remove_tree(path: String) -> void:
+    var dir := DirAccess.open(path)
+    if dir == null:
+        return
+    dir.list_dir_begin()
+    var name := dir.get_next()
+    while name != "":
+        var child := path.path_join(name)
+        if dir.current_is_dir():
+            _remove_tree(child)
+        else:
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(child))
+        name = dir.get_next()
+    dir.list_dir_end()
+    DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func _copy_dir(from: String, to: String) -> void:
