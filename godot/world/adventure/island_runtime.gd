@@ -36,10 +36,24 @@ const WindColumnScript := preload("res://world/wind_column.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 const ZoneLanternScript := preload("res://world/adventure/zone_lantern.gd")
-## 474: Moss's visible presence beside the Meadow's first lantern (one mesh,
-## one material, one 128 atlas). Visual only: no collider, prompt, glyph
-## target, save key, voice trigger or light.
+## 474: Moss's visible presence beside the story lantern (one mesh, one
+## material, one 128 atlas). Visual only: no collider, prompt, glyph target,
+## save key, voice trigger or light. 476 adds Grove and Hollow and moves each
+## keeper clear of the worn trail; the numbers are in
+## docs/qa/476-keeper-placement.md.
 const MOSS_KEEPER := preload("res://assets/models/moss-keeper.glb")
+## 476: one keeper beside the lantern in every zone where Moss speaks.
+## `lateral` is the signed distance along the lantern's `side` vector; each
+## keeper also sits KEEPER_TOWARD metres toward the arriving child. Meadow and
+## Grove use the negative side, Hollow the positive side (measured against the
+## real IslandPaths ribbon for that zone).
+const MOSS_KEEPER_SPOTS := {
+	"meadow": {"lateral": -1.35},
+	"grove": {"lateral": -1.35},
+	"hollow": {"lateral": 1.35},
+}
+const KEEPER_TOWARD := 0.35
+const KEEPER_TURN := 0.35
 ## Collision layer reserved for walkable terrain, used by the trail builder.
 const TERRAIN_LAYER := 4
 
@@ -3829,17 +3843,25 @@ func _add_zone_lantern() -> void:
 	)
 	zone_lantern.eater_state.connect(func(dark: bool) -> void: lantern_state.emit(dark))
 	add_child(zone_lantern)
-	if id == "meadow":
-		# 474: beside the first lantern, toward the arriving child, clear of the
-		# lantern's hitbox (1.6 x 1.9 x 1.6). Facing the approach so the child
-		# sees her face on the way in. Visual only; nothing interactive is added.
+	var keeper_spot: Dictionary = MOSS_KEEPER_SPOTS.get(id, {})
+	if not keeper_spot.is_empty():
+		# 476: beside this zone's lantern on the side away from the worn trail
+		# ribbon, toward the arriving child, facing the arrival with a small turn
+		# toward the lantern. Measured: no keeper vertex sits inside the lantern's
+		# 1.6 x 1.9 x 1.6 ZapTarget box, and the whole footprint is clear of the
+		# ribbon (nearest point 0.54-0.88 m, alpha 0.0). Visual only: nothing
+		# interactive is added.
 		var toward_child := -approach.normalized()
 		var side := Vector3(approach.z, 0.0, -approach.x).normalized()
 		var keeper := MOSS_KEEPER.instantiate() as Node3D
 		keeper.name = "MossKeeper"
 		zone_lantern.add_child(keeper)
-		keeper.position = side * 1.15 + toward_child * 0.35
-		var face := (toward_child - side * 0.35).normalized()
+		keeper.position = side * float(keeper_spot.lateral) + toward_child * KEEPER_TOWARD
+		# Feet on the ground at her own spot: the terrain can differ a little
+		# from the lantern post's ground, and breath rises from this home height.
+		keeper.position.y = _ground_at(at.x + keeper.position.x, at.z + keeper.position.z) - zone_lantern.position.y
+		var turn := KEEPER_TURN if float(keeper_spot.lateral) >= 0.0 else -KEEPER_TURN
+		var face := (toward_child - side * turn).normalized()
 		keeper.rotation.y = atan2(face.x, face.z)
 		zone_lantern.moss_keeper = keeper
 		zone_lantern.moss_home = keeper.position

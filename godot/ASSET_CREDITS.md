@@ -63,14 +63,18 @@ build without opening the source tree.
   mitten hands holding a small warm paper lantern at the chest (bright painted
   atlas glass, gold cap, base, rings, ribs and star cut-out); two moss feet
   with gold toes. No Light3D is added (the lantern is paint only).
-- Presence (piece 474): a visual child named `MossKeeper` of the Meadow
-  `ZoneLantern`, placed beside the first lantern on the arrival side of the
-  path and facing the approach (`world/adventure/island_runtime.gd`
-  `_add_zone_lantern`). `world/adventure/zone_lantern.gd` `tick()` gives it a
-  slow side sway (0.035 rad at 1.15 rad/s) and a small breath rise (0.012 m at
-  1.8 rad/s), both held still under reduced motion. Visual only: no collider,
-  ZapTarget, prompt, glyph target, save key, voice trigger or light; every
-  Moss clip id, caption and speaker is unchanged.
+- Presence (piece 474, extended in piece 476): a visual child named
+  `MossKeeper` of the `ZoneLantern` in Meadow, Grove and Hollow, placed beside
+  the lantern on the far side from the worn trail and facing the arrival
+  (`world/adventure/island_runtime.gd` `_add_zone_lantern`, `MOSS_KEEPER_SPOTS`).
+  `world/adventure/zone_lantern.gd` `tick()` gives each one a slow side sway
+  (0.035 rad at 1.15 rad/s) and a small breath rise (0.012 m at 1.8 rad/s),
+  both held still under reduced motion. Visual only: no collider, ZapTarget,
+  prompt, glyph target, save key, voice trigger or light; every Moss clip id,
+  caption and speaker is unchanged. Piece 476 did not change any model file:
+  `moss-keeper.glb` and its extracted atlas keep the hash, tri count and
+  import rows recorded above; only the runtime placement and zone list
+  changed (numbers in `docs/qa/476-keeper-placement.md`).
 
 ## Project-generated Paper Boat finds (piece 470)
 
