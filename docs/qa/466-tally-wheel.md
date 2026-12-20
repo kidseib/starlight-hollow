@@ -345,9 +345,9 @@ The run starts by printing `Unable to open Android 'build-tools' directory.`
 
 - GLB: 11 → 14 meshes (8 static + 6 rotor), 12 → 15 nodes, 28,168 → 31,568
   tris, 45,116 → 50,933 position verts, 7 → 9 materials, 1,624,508 → 1,819,212
-  B, SHA-256 `da200223…` (first build) → final
-  `af3249bb990c97cc2eac43269716d11ddfc1a13d108f83390ee8bac5ce95efde`;
-  old `1db02e57…5f2d45374a`.
+  B, old SHA-256 `1db02e57…5f2d45374a` → new
+  `af3249bb990c97cc2eac43269716d11ddfc1a13d108f83390ee8bac5ce95efde`
+  (the first 466 build was `da200223…`; the pointer moved 5 mm after the scan).
 - Pins: 11 → 14 (`qa_falls_wheel_capture.gd:21`, `island_hours_smoke.gd:343`).
 - Fixed stand draws/objects: +7 to +10 draws and +9 to +16 objects, +3,460 to
   +4,156 prims (see §3.2 for the per-read table and run spread).
