@@ -55,6 +55,9 @@ var is_lit := false
 const POOL_SECONDS := 1.0
 const POOL_RADIUS := 2.4
 const POOL_ALPHA := 0.34
+## 474: optional visual-only keeper beside the lantern (Meadow only today).
+var moss_keeper: Node3D
+var moss_home := Vector3.ZERO
 var pool_t := 0.0
 var hold := 0.0
 var clock := 0.0
@@ -231,6 +234,12 @@ func tick(delta: float, child: Node3D) -> void:
 		return
 	clock += delta
 	flare = maxf(0.0, flare - delta * 0.9)
+	if is_instance_valid(moss_keeper):
+		# A slow, cheap idle: a small side sway and a gentle breath rise. Holds
+		# still under reduced motion. No new material, light or draw.
+		var still: bool = child != null and bool(child.get("reduced_motion"))
+		moss_keeper.rotation.z = 0.0 if still else sin(clock * 1.15) * 0.035
+		moss_keeper.position.y = moss_home.y + (0.0 if still else sin(clock * 1.8 + 0.4) * 0.012)
 	if is_lit:
 		pulse = 0.5 + 0.5 * sin(clock * 1.4)
 		glow.light_energy = 0.62 + pulse * 0.12 + flare * 1.6

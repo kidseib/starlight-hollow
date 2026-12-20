@@ -535,6 +535,8 @@
 .godot/imported/moon-line-b8ef8966.ogg-24a9ece8c9f4c0f1f0799ef731f0c221.oggvorbisstr
 .godot/imported/moon-line-ca4b0984.ogg-cad18cbe5579dac49d32ae9c3f57a258.oggvorbisstr
 .godot/imported/moon-line-f4a8eb0c.ogg-d2225bf662455b36c6d9a720895a5687.oggvorbisstr
+.godot/imported/moss-keeper.glb-2c186562540df93bb59683296b5e11c0.scn
+.godot/imported/moss-keeper_MossKeeper.png-b01a95c4be074f9c7e55d1b237d00d4c.ctex
 .godot/imported/moss-leave-grove.ogg-e3a2ce7dc0b6a0071a2fdcff6931f689.oggvorbisstr
 .godot/imported/moss-leave-hollow.ogg-ced358b3e03d7f5db74e3d1c59809157.oggvorbisstr
 .godot/imported/moss-leave-meadow.ogg-29563e44ba85f1acd3e0a0a61a0665b7.oggvorbisstr
@@ -1965,6 +1967,8 @@ assets/models/meadow-village-stall-special.glb.import
 assets/models/meadow-village-stall.glb.import
 assets/models/meadow.glb.import
 assets/models/meadow_welcome_arch.glb.import
+assets/models/moss-keeper.glb.import
+assets/models/moss-keeper_MossKeeper.png.import
 assets/models/mossy.glb.import
 assets/models/mossy_alpha10.glb.import
 assets/models/mossy_alpha10_atlas.png.import

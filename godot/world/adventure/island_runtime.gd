@@ -36,6 +36,10 @@ const WindColumnScript := preload("res://world/wind_column.gd")
 const IslandPathsScript := preload("res://world/adventure/island_paths.gd")
 const LandmarkArtBuilder := preload("res://world/adventure/landmark_art.gd")
 const ZoneLanternScript := preload("res://world/adventure/zone_lantern.gd")
+## 474: Moss's visible presence beside the Meadow's first lantern (one mesh,
+## one material, one 128 atlas). Visual only: no collider, prompt, glyph
+## target, save key, voice trigger or light.
+const MOSS_KEEPER := preload("res://assets/models/moss-keeper.glb")
 ## Collision layer reserved for walkable terrain, used by the trail builder.
 const TERRAIN_LAYER := 4
 
@@ -3825,6 +3829,20 @@ func _add_zone_lantern() -> void:
 	)
 	zone_lantern.eater_state.connect(func(dark: bool) -> void: lantern_state.emit(dark))
 	add_child(zone_lantern)
+	if id == "meadow":
+		# 474: beside the first lantern, toward the arriving child, clear of the
+		# lantern's hitbox (1.6 x 1.9 x 1.6). Facing the approach so the child
+		# sees her face on the way in. Visual only; nothing interactive is added.
+		var toward_child := -approach.normalized()
+		var side := Vector3(approach.z, 0.0, -approach.x).normalized()
+		var keeper := MOSS_KEEPER.instantiate() as Node3D
+		keeper.name = "MossKeeper"
+		zone_lantern.add_child(keeper)
+		keeper.position = side * 1.15 + toward_child * 0.35
+		var face := (toward_child - side * 0.35).normalized()
+		keeper.rotation.y = atan2(face.x, face.z)
+		zone_lantern.moss_keeper = keeper
+		zone_lantern.moss_home = keeper.position
 
 
 func _add_meadow_answer() -> void:

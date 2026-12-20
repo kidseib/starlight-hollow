@@ -35,6 +35,43 @@ build without opening the source tree.
   locally with Kokoro-82M; see `docs/VOICE.md` and the
   Kokoro credit below. They ship as audio assets, not as a linked engine.
 
+## Project-generated Moss keeper presence (piece 474)
+
+- `assets/models/moss-keeper.glb` — original project work, Blender 4.5.3, built
+  from `tools/build_moss_keeper.py` (10,772 bytes, SHA-256
+  `4b823e6dd19c203ab8c55b8b3113ff901fba9d54ad860c18dc160826e82179d2`). No CC0
+  pack piece is used; no third-party mesh, texture or reference image is
+  included. It may be redistributed with the release (MIT, copyright 2026
+  kidseib2).
+- One root `MossKeeper` with one mesh `Body`, 1 surface, 1 material
+  (`MossKeeper atlas`), one 128x128 atlas, 2,470 triangles / 1,430 Blender
+  source vertices (1,423 GLB position vertices); whole GLB: 2 nodes, 1 mesh, 1
+  primitive, 1 material, 1 image, 0 animations, 0 skins, 0 cameras, 0 lights;
+  63,240 bytes; SHA-256
+  `54c3440c60c93924b8c7a17b923994f9fd8ae137bfaf6a40013b491f4b23312d`.
+- Atlas extracted by Godot on import: `assets/models/moss-keeper_MossKeeper.png`
+  (1,450 bytes, SHA-256
+  `0d6a3eeb647dd5727e5d6b3a2f100d31207930b482c1c969e6759a4c7dab492d`).
+- Modelled parts (one mesh): a 1.15 m tall moss-cloaked lantern-keeper sprite,
+  origin at the feet, front +Z, 0.75 x 0.69 m footprint: bell skirt and torso
+  in moss greens with eight ragged hem leaves and six shoulder moss scales, a
+  cream front robe panel with a gold sun-star and five rays, a pale head with
+  a brighter cream face plate, two long moss strands with gold end beads, an
+  open teal leaf hood with a drooping return tip and gold bead, a gold face
+  rim and a gold brow star; two large ink eyes with cream whites and glints,
+  gentle brows, rosy cheeks and a soft smile; two moss sleeves and cream
+  mitten hands holding a small warm paper lantern at the chest (bright painted
+  atlas glass, gold cap, base, rings, ribs and star cut-out); two moss feet
+  with gold toes. No Light3D is added (the lantern is paint only).
+- Presence (piece 474): a visual child named `MossKeeper` of the Meadow
+  `ZoneLantern`, placed beside the first lantern on the arrival side of the
+  path and facing the approach (`world/adventure/island_runtime.gd`
+  `_add_zone_lantern`). `world/adventure/zone_lantern.gd` `tick()` gives it a
+  slow side sway (0.035 rad at 1.15 rad/s) and a small breath rise (0.012 m at
+  1.8 rad/s), both held still under reduced motion. Visual only: no collider,
+  ZapTarget, prompt, glyph target, save key, voice trigger or light; every
+  Moss clip id, caption and speaker is unchanged.
+
 ## Project-generated Paper Boat finds (piece 470)
 
 - `assets/models/paper-boat.glb` — original project work, Blender 4.5.3, built
