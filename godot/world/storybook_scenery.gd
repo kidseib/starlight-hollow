@@ -18,6 +18,16 @@ var _discard_layers := false
 ## 445: Hollow carries no dress pass of its own, so the shared scatter is thinned hardest there.
 var _hollow := false
 var rng := RandomNumberGenerator.new()
+## 493: per-zone flow pass. Scatter keeps its random stream (every skipped spot
+## still draws its numbers) but thins each family, clears a corridor along the
+## spawn -> landmark -> station routes, and cuts the flower beds at stations.
+## Hollow is pinned by the 445 guard and has no entry here, so it is unchanged.
+var _flow_cfg: Dictionary = {}
+var _routes: Array = []
+
+const ZONE_FLOW := {
+	"grove": {"grass": 0.72, "flowers": 0.55, "shrubs": 0.50, "rocks": 0.55, "mushrooms": 0.45, "trees": 0.65, "petals": 0.55, "blossoms": 0.60, "fireflies": 20, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
+}
 
 const TREE_FILES := {
 "grove": ["CommonTree_1.glb", "BirchTree_1.glb"],
@@ -38,6 +48,22 @@ func setup(id: String, data: Dictionary, landscape: Node3D, blockers: Array[Vect
 	exclusions = blockers
 	_hollow = id == "hollow"
 	rng.seed = hash(id)
+	_flow_cfg = ZONE_FLOW.get(id, {})
+	_routes.clear()
+	var spawn_row: Array = definition.get("spawn", [0, 0, 0])
+	var spawn2 := Vector2(float(spawn_row[0]), float(spawn_row[2]))
+	var goal2 := spawn2
+	if definition.has("center"):
+		var center_row: Array = definition.center
+		goal2 = Vector2(float(center_row[0]), float(center_row[2]))
+	var landmark: Dictionary = definition.get("landmark", {})
+	if landmark.has("at"):
+		var mark_row: Array = landmark.at
+		goal2 = Vector2(float(mark_row[0]), float(mark_row[2]))
+	_routes.append([spawn2, goal2])
+	for spec: Dictionary in definition.get("stations", []):
+		var row: Array = spec.get("at", [0, 0, 0])
+		_routes.append([goal2, Vector2(float(row[0]), float(row[2]))])
 
 
 func _ready() -> void:
@@ -92,6 +118,43 @@ func _blocked(x: float, z: float) -> bool:
 	return false
 
 
+func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var t := clampf((p - a).dot(ab) / maxf(ab.length_squared(), 0.0001), 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+
+func _route_near(x: float, z: float, margin_key: String) -> bool:
+	if _flow_cfg.is_empty():
+		return false
+	var margin: float = float(_flow_cfg.get(margin_key, 0.0))
+	if margin <= 0.0:
+		return false
+	var p := Vector2(x, z)
+	for seg: Array in _routes:
+		if _seg_dist(p, seg[0], seg[1]) <= margin:
+			return true
+	return false
+
+
+## Deterministic spread: four of every five kept at 0.8, every other at 0.5.
+func _keep_index(i: int, key: String) -> bool:
+	if _flow_cfg.is_empty():
+		return true
+	var keep: float = float(_flow_cfg.get(key, 1.0))
+	if keep >= 0.999:
+		return true
+	return (i * 37 + 11) % 100 < int(round(keep * 100.0))
+
+
+func _flow_skip(i: int, x: float, z: float, keep_key: String, margin_key: String) -> bool:
+	if _flow_cfg.is_empty():
+		return false
+	if not _keep_index(i, keep_key):
+		return true
+	return _route_near(x, z, margin_key)
+
+
 func _spot(radius: float, minimum := 7.0) -> Vector3:
 	for attempt in 24:
 		var angle := rng.randf_range(0, TAU)
@@ -131,6 +194,8 @@ func _build_grass() -> void:
 		var grass_yaw := rng.randf_range(0, TAU)
 		var grass_tint := Color("#7fa66a").lerp(Color("#c6dfaa"), rng.randf())
 		if _hollow and i % 5 != 0:
+			continue
+		if _flow_skip(i, at.x, at.z, "grass", "low_clear"):
 			continue
 		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, grass_yaw).scaled(Vector3(scale, scale, scale)), at))
 		multi.set_instance_color(placed, grass_tint)
@@ -175,6 +240,8 @@ func _build_flowers() -> void:
 		var petal_col: Color = petal_palette[rng.randi_range(0, petal_palette.size() - 1)]
 		if _hollow and i % 3 != 0:
 			continue
+		if _flow_skip(i, at.x, at.z, "flowers", "low_clear"):
+			continue
 		stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 		heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
 		heads.set_instance_color(placed, petal_col)
@@ -206,7 +273,8 @@ func _build_flowers() -> void:
 		Vector2(5.2, 4.4), Vector2(-5.4, 5.0), Vector2(6.4, -4.8),
 		Vector2(-6.2, -4.2), Vector2(1.2, 7.6), Vector2(-1.4, -7.8),
 	]
-	for offset in hero_offsets:
+	for offset_i in hero_offsets.size():
+		var offset: Vector2 = hero_offsets[offset_i]
 		var y := _ground(offset.x, offset.y)
 		if y == INF:
 			continue
@@ -224,6 +292,8 @@ func _build_flowers() -> void:
 			var hero_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
 			var hero_col: Color = hero_palette[rng.randi_range(0, hero_palette.size() - 1)]
 			if _hollow and leaf % 3 != 0:
+				continue
+			if _flow_skip(offset_i * 9 + leaf, x, z, "flowers", "low_clear"):
 				continue
 			stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 			heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
@@ -250,6 +320,8 @@ func _build_flowers() -> void:
 				var station_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
 				var station_col: Color = station_palette[rng.randi_range(0, station_palette.size() - 1)]
 				if _hollow and leaf % 2 != 0:
+					continue
+				if not _flow_cfg.is_empty() and (leaf >= int(_flow_cfg.get("bed_leaves", 5)) or _route_near(x, z, "low_clear")):
 					continue
 				stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.15 * scale))
 				heads.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.33 * scale))
@@ -298,6 +370,8 @@ func _build_shrubs() -> void:
 		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3.ONE * scale * 100.0)
 		if _hollow and i % 3 != 0:
 			continue
+		if _flow_skip(i, at.x, at.z, "shrubs", "route_margin"):
+			continue
 		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.UP * 0.02))
 		placed += 1
 	multi.visible_instance_count = placed
@@ -328,6 +402,8 @@ func _build_rocks() -> void:
 			* Basis().scaled(Vector3(size * rng.randf_range(0.92, 1.3), size * rng.randf_range(0.76, 1.05), size))
 		if _hollow and i % 2 != 0:
 			continue
+		if _flow_skip(i, at.x, at.z, "rocks", "route_margin"):
+			continue
 		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.DOWN * 0.07))
 		if size > 0.82:
 			_add_rock_collision(at, 0.5 * size)
@@ -341,6 +417,8 @@ func _build_rocks() -> void:
 		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) \
 			* Basis().scaled(Vector3(size, size * rng.randf_range(0.6, 0.9), size * rng.randf_range(0.9, 1.2)))
 		if _hollow and i % 3 != 0:
+			continue
+		if _flow_skip(i, at.x, at.z, "rocks", "low_clear"):
 			continue
 		multi.set_instance_transform(placed, Transform3D(basis, at + Vector3.DOWN * 0.05))
 		placed += 1
@@ -385,9 +463,12 @@ func _build_mushrooms() -> void:
 		var scale := rng.randf_range(0.7, 1.5)
 		var cap_yaw := rng.randf_range(0, TAU)
 		var cap_col := Color("#e46c74").lerp(Color("#ffd3a3"), rng.randf())
+		var stem_yaw := rng.randf_range(0, TAU)
 		if _hollow and i % 3 != 0:
 			continue
-		stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.12 * scale))
+		if _flow_skip(i, at.x, at.z, "mushrooms", "low_clear"):
+			continue
+		stems.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, stem_yaw).scaled(Vector3(scale, scale, scale)), at + Vector3.UP * 0.12 * scale))
 		caps.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, cap_yaw).scaled(Vector3(scale, scale * 0.55, scale)), at + Vector3.UP * 0.25 * scale))
 		caps.set_instance_color(placed, cap_col)
 		placed += 1
@@ -415,9 +496,13 @@ func _build_trees() -> void:
 		if at == Vector3(INF, INF, INF):
 			continue
 		var key: String = variants[i % variants.size()]
+		var tree_scale := rng.randf_range(0.82, 1.32)
+		var tree_yaw := rng.randf_range(0, TAU)
+		if _flow_skip(i, at.x, at.z, "trees", "route_margin"):
+			continue
 		if not groups.has(key):
 			groups[key] = []
-		groups[key].append([at, rng.randf_range(0.82, 1.32), rng.randf_range(0, TAU)])
+		groups[key].append([at, tree_scale, tree_yaw])
 	# Frame the Sun Arch from the landing path. Keep its central aisle and
 	# the left and right branches to the rescues clear.
 	if zone_id == "grove":
@@ -455,6 +540,8 @@ func _build_trees() -> void:
 		var blossom := AdventureContent.color(int(definition.palette.accent)).lerp(Color("#ffc5d9"), 0.45)
 		var blossom_size := rng.randf_range(0.08, 0.16)
 		if _hollow and i % 2 != 0:
+			continue
+		if _flow_skip(i, at.x, at.z, "blossoms", "route_margin"):
 			continue
 		var blossom_node := Scenery.orb(self, blossom_size, at + Vector3.UP * 0.08, Scenery.material(blossom, 0.15))
 		blossom_node.name = "ScatterBlossom"
@@ -533,6 +620,8 @@ func _build_petals() -> void:
 		var yaw := rng.randf_range(0, TAU)
 		var petal_tint := palette[rng.randi_range(0, palette.size() - 1)]
 		if _hollow and i % 4 != 0:
+			continue
+		if _flow_skip(i, at.x, at.z, "petals", "low_clear"):
 			continue
 		multi.set_instance_transform(placed, Transform3D(Basis(Vector3.UP, yaw), at + Vector3.UP * 0.012))
 		multi.set_instance_color(placed, petal_tint)
@@ -673,7 +762,7 @@ func _build_fireflies() -> void:
 		at = Vector3(0, 1.2, 4.0)
 	var flies := CPUParticles3D.new()
 	flies.name = "ScatterFireflies"
-	flies.amount = 12 if _hollow else 30
+	flies.amount = 12 if _hollow else int(_flow_cfg.get("fireflies", 30))
 	flies.lifetime = 6.0
 	flies.preprocess = 6.0
 	flies.emitting = true
