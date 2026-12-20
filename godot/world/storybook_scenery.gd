@@ -33,6 +33,15 @@ const ZONE_FLOW := {
 	"cove": {"grass": 0.65, "flowers": 0.48, "shrubs": 0.42, "rocks": 0.50, "mushrooms": 0.35, "trees": 0.60, "petals": 0.45, "blossoms": 0.60, "fireflies": 16, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 }
 
+## 499: solid edge frame. 493's thinning of the tree and boulder scatter left
+## 17/16/16/15/16 solid bodies in the five cut zones against the 24 the collision
+## guard needs. Each cut zone gets this many extra trees on its outer rings,
+## appended to the zone's own tree multi-meshes and solid like every other tree.
+## They stand clear of the 2.8 m route corridor (plus 0.9 m), outside the padded
+## camera/station bubbles and at least 4.0 m from every other tree and boulder,
+## so the open centre and the 493 crowd feel stay as they were.
+const EDGE_SOLID_TREES := 12
+
 const TREE_FILES := {
 "grove": ["CommonTree_1.glb", "BirchTree_1.glb"],
 "falls": ["CommonTree_2.glb", "CommonTree_3.glb"],
@@ -128,7 +137,7 @@ func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
 	return p.distance_to(a + ab * t)
 
 
-func _route_near(x: float, z: float, margin_key: String) -> bool:
+func _route_near(x: float, z: float, margin_key: String, extra := 0.0) -> bool:
 	if _flow_cfg.is_empty():
 		return false
 	var margin: float = float(_flow_cfg.get(margin_key, 0.0))
@@ -136,9 +145,52 @@ func _route_near(x: float, z: float, margin_key: String) -> bool:
 		return false
 	var p := Vector2(x, z)
 	for seg: Array in _routes:
-		if _seg_dist(p, seg[0], seg[1]) <= margin:
+		if _seg_dist(p, seg[0], seg[1]) <= margin + extra:
 			return true
 	return false
+
+
+## 499: like `_blocked`, with extra clearance for the solid edge trees so they
+## never crowd a station, landmark, portal, friend, secret or quest prop.
+func _blocked_padded(x: float, z: float, pad: float) -> bool:
+	for area in exclusions:
+		if Vector2(x - area.x, z - area.y).length() < area.z + pad:
+			return true
+	return false
+
+
+## 499: frame each cut zone's outer rings with solid trees from its own palette.
+func _edge_trees(groups: Dictionary, variants: Array, taken: Array[Vector2]) -> void:
+	var placed := 0
+	var radii := [44.0, 40.0, 36.0, 32.0, 28.0]
+	for ring in radii.size():
+		var radius: float = radii[ring]
+		for i in 48:
+			if placed >= EDGE_SOLID_TREES:
+				break
+			var angle := TAU * (float(i) + 0.5 * float(ring % 2)) / 48.0 + float(ring) * 0.37
+			var x := cos(angle) * radius
+			var z := sin(angle) * radius
+			if _blocked_padded(x, z, 2.0) or _route_near(x, z, "route_margin", 0.9):
+				continue
+			var p := Vector2(x, z)
+			var clear := true
+			for other in taken:
+				if p.distance_to(other) < 4.0:
+					clear = false
+					break
+			if not clear:
+				continue
+			var y := _ground(x, z)
+			if y == INF or y < -30.0 or y > 30.0:
+				continue
+			var key: String = variants[placed % variants.size()]
+			if not groups.has(key):
+				groups[key] = []
+			var tree_scale := 1.25 + 0.06 * float(placed % 4)
+			groups[key].append([Vector3(x, y, z), tree_scale, angle * 1.7 + float(placed)])
+			taken.append(p)
+			placed += 1
 
 
 ## Deterministic spread: four of every five kept at 0.8, every other at 0.5.
@@ -519,6 +571,20 @@ func _build_trees() -> void:
 				continue
 			var at := Vector3(point.x, y, point.y)
 			groups[key].append([at, 1.55, point.x * 0.23])
+	# 499: solid edge frame for the five zones 493 thinned.
+	if not _flow_cfg.is_empty():
+		var taken: Array[Vector2] = []
+		for key: String in groups:
+			for entry: Array in groups[key]:
+				var placed_at: Vector3 = entry[0]
+				taken.append(Vector2(placed_at.x, placed_at.z))
+		for child in get_children():
+			var multi_node := child as MultiMeshInstance3D
+			if multi_node != null and multi_node.name == "ScatterRocks" and multi_node.multimesh != null:
+				for i in multi_node.multimesh.visible_instance_count:
+					var origin: Vector3 = multi_node.multimesh.get_instance_transform(i).origin
+					taken.append(Vector2(origin.x, origin.z))
+		_edge_trees(groups, variants, taken)
 	for key: String in groups:
 		var entries: Array = groups[key]
 		var multi := MultiMesh.new()
