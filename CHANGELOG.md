@@ -14,6 +14,7 @@ Release notes for every build are generated from this file by
 
 ## Unreleased
 
+- **The two paper boats are real folded paper boats now.** The Words paper boat has a folded hull with pointed ends, a creased sail with a little wish written on it, a mast stub and a tiny hanging lantern; the Moon Paper Boat in the Hollow is the same shape in cool moonlit paper with a pale rim.
 - **The Cove is now a real coast.** Bright shallow turquoise water and a pale foam line ring the Cove where the ground meets the sea, with a timber jetty on the north shore, a rowboat pulled up and a row of net poles beside the lighthouse, and rock shelves, sea rocks, driftwood, kelp and shells along the shore. The lighthouse stays where it was and stays the tallest thing.
 - **The Grove's far pickup is clear and its trees and clouds are back.** A tree no longer stands beside the far Grove pickup, and the Grove's random trees, far hills and clouds return to their old places while the storybook shrine, violet storycaps and mossy edge stones stay.
 - **The Grove has its own storybook landmark.** A giant open storybook with a tall quill stands on a mossy dais in the open glade beside the arrival path, with big violet storycap mushrooms around it and the pale path blocks turned deep moss-green stone. The little repeated red-cap mushrooms and petal scatter are left out of the Grove, so the Grove reads as its own storybook place instead of another green field.
