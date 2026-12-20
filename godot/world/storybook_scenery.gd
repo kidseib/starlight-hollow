@@ -27,6 +27,7 @@ var _routes: Array = []
 
 const ZONE_FLOW := {
 	"grove": {"grass": 0.72, "flowers": 0.55, "shrubs": 0.50, "rocks": 0.55, "mushrooms": 0.45, "trees": 0.65, "petals": 0.55, "blossoms": 0.60, "fireflies": 20, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
+	"falls": {"grass": 0.70, "flowers": 0.50, "shrubs": 0.45, "rocks": 0.50, "mushrooms": 0.40, "trees": 0.65, "petals": 0.50, "blossoms": 0.60, "fireflies": 18, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 }
 
 const TREE_FILES := {
