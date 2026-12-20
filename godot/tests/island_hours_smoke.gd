@@ -340,7 +340,7 @@ func _run() -> void:
 			var rotor := game.island.landmark.find_child("WheelRotor", true, false) as Node3D
 			var wheel_meshes := wheel_model.find_children("*", "MeshInstance3D", true, false).size() if wheel_model else 0
 			_check(wheel_model != null and rotor != null, "The Falls landmark uses the authored mill wheel")
-			_check(wheel_meshes == 11, "The authored wheel is merged to 11 meshes (got %d)" % wheel_meshes)
+			_check(wheel_meshes == 14, "The authored wheel is merged to 14 meshes (got %d)" % wheel_meshes)
 			var bodies: Array = game.island.landmark.find_children("*", "StaticBody3D", true, false)
 			_check(bodies.size() >= 6, "The authored wheel has plinth, pier, gantry and disc collision")
 			var main_post := false

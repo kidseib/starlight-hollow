@@ -8,7 +8,8 @@ Tooling: `godot/tools/qa/qa_458_flicker.gd` (extended 51 → 63 checks),
 `godot/tools/qa/dump_458_geometry.gd` + `godot/tools/zfight_scan_458.py`
 (scan tolerance: ≤15 mm separation, ≥0.2 cm² overlap, |nA·nB| ≥ 0.995),
 `godot/tools/qa/qa_454_views.gd` (fixed stand), new evidence-only
-`godot/tools/qa/qa_464_closeups.gd` (not in the suite). Evidence is under
+`godot/tools/qa/qa_464_closeups.gd` and its Godot companion
+`godot/tools/qa/qa_464_closeups.gd.uid` (not in the suite). Evidence is under
 `godot/build/qa/464-work/` (git-ignored): `scan_before.txt` (`scan_now.txt`),
 `scan_after.txt`, `scan_now.log`, `scan_after.log`, `probe_new.log`,
 `probe_old.log`, `views_after/`, `views_before/` and the 11 close-up PNGs; the
@@ -17,9 +18,14 @@ full suite is in `godot/build/qa/464`.
 ## 1. What changed (source, with measured reason)
 
 All fixes are small offsets along the normal or shorter/longer hidden faces in
-the file that owns the geometry; visible outer faces, silhouette, colours,
-textures, colliders, interaction points and gameplay positions are unchanged
-(no play object moved; collision blocks unchanged).
+the file that owns the geometry; colliders, interaction points and gameplay
+positions are unchanged (no play object moved; collision blocks unchanged).
+Visible faces move by at most 4–10 mm on hidden or foot edges, not nowhere:
+the Grove `QuestTarget` sign board's bottom edge rises 5 mm (2.20 → 2.205),
+Falls `LedgeShelf` upright 2 (0.58 wide) shifts +4 mm in x (0.64 → 0.644), and
+the thicker plaques/posts, `SLAB_LIFT` slabs and the other offsets move small
+visible faces by 4–10 mm (see the measured list below; the 465 audit corrected
+the earlier blanket "unchanged" claim).
 
 - `godot/world/adventure/island_runtime.gd` — Falls `WindPerch`: plinth box
   height 0.45 → 0.455 (top unchanged, bottom 5 mm lower), body box starts
@@ -120,7 +126,7 @@ meadow 0 shadow nodes, words inside=1 (the words-library −14.9 mm row from
 | pair | before | after |
 |---|---|---|
 | grove `PopPad0` vs `Walkable` | 0.02 / 0.02 mm, 13,408.56 cm², 73 | 3.98 / 3.98 mm, 13,408.56 cm², 73 |
-| grove `QuestTarget` unnamed pair | 0.00 mm, 1,019.99 cm², 4 | no row |
+| grove `QuestTarget` unnamed pair | 0.00 mm, 1,019.99 cm², 4 | 5.00 mm, 1,019.99 cm², 4 |
 | falls `WindPerch` plinth vs box 2 | 0.00 mm, 148,995.99 cm², 4 | 5.00 mm, 148,995.99 cm², 4 |
 | falls `WindPerch` box 2 vs body | 0.00 mm, 129,599.99 cm², 4 | 5.00 mm, 129,599.99 cm², 4 |
 | falls `WindPerch` corner columns | 0.00 mm, 2,217.49×4 and 1,908.46×4 cm², 8 each | no ≤0.10 mm row |
@@ -163,23 +169,36 @@ After scan, remaining rows at 0.00–0.02 mm with ≥1 cm² overlap:
 - words: `words-animals` `@MeshInstance3D@6349` vs `StaticBatch1` 149.68 cm²
   at 0.00 mm (6 tri) at (−20.10, −0.04, −22.86) — same batched station box
   class as peaks-memory3, existed before, source not identified.
-- falls: authored `falls-puzzles` internal pairs at 0.00 mm (largest 872.44 /
-  612.74 / 602.75 / 429.71 / 243.60 / 116.50×3 / 106.50 / 24.43 / 21.90 cm²)
-  — authored stage art inside the puzzle models, small and not moved in this
-  piece (no source edit attempted); `Rotor_Mill_oak vs Rotor_Wet_iron` row
+- falls: no `falls-puzzles` row ≤0.05 mm after the fix (the 465 audit has no
+  falls row ≤0.15 mm). The runner-up internal 0.00 mm rows in the old list
+  (872.44 / 612.74 / 602.75 / 429.71 / 243.60 / 116.50×3 / 106.50 / 24.43 /
+  21.90 cm²) were generated runtime slabs vs authored puzzle art
+  (`@MeshInstance3D@4498`, `@4502`, `@4497`, `@4501`, `@4209`, `@4213`,
+  `@4105`, `@4438`); `SLAB_LIFT` moved the slabs +4.000 mm, so they are now
+  4.00 mm rows (corrected by the 465 audit). `Rotor_Mill_oak vs Rotor_Wet_iron`
   (13.53 maxsep / 0.00 min, 312 tri) is crossing geometry between spokes and
   iron brackets, not a coplanar face pair (guard scoped to the fixed
   oak-vs-paddle pair).
-- words: `Puzzle4Closed` vs `StaticBatch4` [words-library] 0.75 mm and
-  grove/peaks puzzle art vs stage batches >0.02 mm: authored stage art,
-  unchanged, above the 0.00–0.01 mm class and below 1 mm; left.
+- words/grove/peaks puzzle art vs stage batches: `Puzzle4Closed` vs
+  `StaticBatch4` [words-library] is **4.75 mm** (not 0.75 mm), grove
+  `Puzzle1Closed` vs `StaticBatch1` went 0.34 → **3.66 mm** and peaks
+  `Puzzle1Closed` vs `StaticBatch1` [peaks-lift] went 8.63 → **12.63 mm** (peaks
+  rows 3.03 → 7.03 and 9.0 → 13.0 mm). Cause: the generated runtime slabs in
+  those pairs (`@MeshInstance3D@2704`, `@6764`, `@5697`) moved +4.000 mm with
+  `SLAB_LIFT`. These are above 3 mm and left; corrected by the 465 audit.
 - All other near-coplanar rows ≤15 mm and crossing node pairs are unchanged
   in kind (totals in §2).
 
-Also found by the broad guard probe but NOT in the scanner's ≥1 cm² list:
-`PagePuffStory` deeper pair 37.71 cm² at 0.00 mm at (18.90, 1.56, 28.64)
-(guard scoped to the fixed posts/shelf pairs with a 40 cm² floor; the pair is
-left unfixed and unidentified in this piece).
+The 464 guard probe reported a `PagePuffStory` "deeper pair" of 37.71 cm² at
+0.00 mm at (18.90, 1.56, 28.64); the scan never listed it. Re-measured by the
+465 audit's correction with an evidence-only probe (`qa_466_puff_probe.gd`, the
+same triangle test as the guard, 0.5 mm tolerance, **no** overlap floor): the
+Words `PagePuffStory` has two 0.00 mm pairs, **38.61 cm² each**, between
+`@MeshInstance3D@3083` and `@MeshInstance3D@3084` at (18.91, 1.55, 28.56) and
+`@MeshInstance3D@3083` and `@MeshInstance3D@3085` at (20.09, 1.55, 28.64)
+(node names are generated and vary per run). They are not 37.71 cm² and are
+not the same spot as the old note; both sit under the guard's 40 cm² floor
+for `PagePuffStory`, so the guard does not report them. Left unfixed.
 
 ## 4. Guard `godot/tools/qa/qa_458_flicker.gd` (51 → 63 checks)
 
@@ -202,7 +221,7 @@ lines name both objects):
 - words `Stage_Stage_oak` vs `Stage_Story_gold`; `story_page` child mesh
   pairs (`cover_-1`/`cover_1`, `page_-1`/`page_1`); `PagePuffStory` child
   mesh pairs (≥40 cm² overlap floor; catches 72 cm² per-side target rows,
-  skips the 37.71 cm² unfixed deeper pair).
+  skips the two 38.61 cm² unfixed pairs re-measured in piece 466, §3).
 
 Measured runs (headless `qa.ps1 -Scenario tools/qa/qa_458_flicker.gd`):
 
@@ -211,8 +230,10 @@ Measured runs (headless `qa.ps1 -Scenario tools/qa/qa_458_flicker.gd`):
 - Pre-fix tree (detached worktree `.worktrees/464-old` at `dc87a36` with the
   new guard copied in): **63 check(s), 12 failure(s)**, exit 1, 57 s
   (`probe_old.log`): PopPad0 vs Walkable 0.02 mm; grove QuestTarget
-  163.76 cm²; WindPerch 37,249.03 cm²; WindColumn 4,130.53 cm²; LedgeShelf
-  6,381.79 cm²; CountingWheel 631.08 cm²; rotor oak/paddle 0.01 mm
+  163.76 cm²; WindPerch 37,249.03 cm²; WindColumn 4,130.53 cm² (the 465 audit
+  measured 4,402.01 cm² on the same check with nodes `@MeshInstance3D@4728` /
+  `@4733` instead of `@4810` / `@4815`: run and node-name spread, same spot);
+  LedgeShelf 6,381.79 cm²; CountingWheel 631.08 cm²; rotor oak/paddle 0.01 mm
   57.32 cm²; peaks bridge 28.13 cm²; slab vs static3 0.97 mm 26.94 cm²;
   Storysong oak/gold 0.01 mm 1,051.96 cm²; story_page page_±1 7.17 cm²;
   PagePuffStory posts/shelf 72.00 cm². All 12 lines are in `probe_old.log`.
@@ -257,7 +278,11 @@ forward_plus, warm=6 per shot, HUD hidden, free camera; not in the suite):
 `falls-rotor.png`, `grove-poppad0.png`, `grove-questtarget.png`,
 `peaks-measurebridge.png`, `words-storysong.png`, `words-storypage.png`,
 `words-pagepuffstory.png`. These were not visually reviewed in this piece;
-they are single frames, free camera.
+they are single frames, free camera. The 465 audit viewed all 11 as half-size
+copies: 10 read as closed solid props; `words-storypage` is **partly blocked**
+by a foreground plant and rock (the open page is visible only left of
+centre), so it does not count as a full look and the 2 mm lower left half
+cannot be judged from that still.
 
 ## 7. Part B: seven corrections in `docs/qa/462-glb-flicker.md` (text only)
 
@@ -327,16 +352,19 @@ verdict=SUITE PASSED
 - No frame-time or FPS measurement was made; no frame-time claim is made.
 - Flicker is temporal: scanner and guard measure geometry separations and
   areas; the 11 close-ups are single free-camera frames and were not reviewed
-  here. No live playthrough or motion review was done in this piece.
+  here (the 465 audit viewed the half-size copies; `words-storypage` is partly
+  blocked and does not count as a full look). No live playthrough or motion
+  review was done in this piece.
 - Before/after scans are two separate runs; totals shift between runs (cove
   after 214,639/415 vs 463 audit 215,635/418; grove/meadow counts differ by
   1–7 tri pairs). Named rows and separations are the comparison basis.
 - The 12 new guard checks are proven to fail on the pre-fix tree and pass on
   the fixed tree; the other 51 checks were already proven in 462/463.
 - Rows left in §3 (grove 2.72/1.89 cm², peaks-memory3 149.69, peaks unnamed
-  33.08, words-animals 149.68, falls puzzle art internals, PagePuffStory
-  37.71 deeper pair, spire brass 0.02/0.03 mm, stage art >0.5 mm) are measured
-  and unfixed.
+  33.08, words-animals 149.68, two PagePuffStory 38.61 cm² pairs under the
+  guard floor, spire brass 0.02/0.03 mm, and the slot-lifted 3.66–12.63 mm
+  puzzle-art rows) are measured and unfixed. The old "falls puzzle art
+  internals" rows are gone: `SLAB_LIFT` moved them to 4.00 mm.
 - The channel post nudge (x 1.21/1.89, 10 mm outward) is a small visible
   change to the mill sluice posts; it was not reviewed in a still; geometry is
   otherwise unchanged.
@@ -347,6 +375,7 @@ verdict=SUITE PASSED
 
 Remaining 0.00 mm rows are small batched-station box pairs (peaks-memory3
 149.69, words-animals 149.68 cm²), a peaks unnamed 33.08 cm² pair, grove
-2.7/1.9 cm² pairs, falls puzzle-art internals (≤872 cm²) and a PagePuffStory
-deeper 37.71 cm² pair; none is a play-prop base or target from this piece.
+2.7/1.9 cm² pairs and two guard-only PagePuffStory 38.61 cm² pairs (under
+the guard's 40 cm² floor); the old falls puzzle-art rows are gone (`SLAB_LIFT`
+put them at 4.00 mm). None is a play-prop base or target from this piece.
 A real player flicker retest on a Windows build is still needed.

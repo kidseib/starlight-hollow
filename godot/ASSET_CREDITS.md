@@ -531,9 +531,12 @@ gold trim, and carries one pack-based species feature.
   retired in piece 453; see the Mossy Puff entry below.)
 - Alpha 11.3's second slice adds `assets/models/falls-wheel.glb`, the authored
   mill wheel for Tallybrook Falls, built with Blender 4.5.3 from
-  `tools/build_falls_wheel.py`. It merges to 11 meshes (28,168 triangles /
-  45,116 vertices) and is 1,624,508 bytes; SHA-256
-  `0e269378411c1b176889b162186ccf826254914cb83838550cbe4cf59b5c97d6`.
+  `tools/build_falls_wheel.py`. (462/464 narrowed the paddle dividers by 4 mm
+  per face; 466 added the cream tally dial, its twelve ink marks and the fixed
+  head-beam notch.) It now merges to 14 meshes (8 static, 6 rotor; 31,568
+  triangles / 50,933 GLB position vertices, 9 materials) and is 1,819,212
+  bytes; SHA-256
+  `af3249bb990c97cc2eac43269716d11ddfc1a13d108f83390ee8bac5ce95efde`.
   This is an original project-generated asset; it may be redistributed with
   the release. No third-party mesh, texture or reference image is included.
 - Alpha 11.3's third slice adds `assets/models/peaks-spire.glb`, the authored
@@ -557,12 +560,24 @@ gold trim, and carries one pack-based species feature.
   release. No third-party mesh, texture or reference image is included.
 - Alpha 11.3's fifth slice adds `assets/models/storysong-stage.glb`, the
   authored puppet theatre for Storysong Glade, built with Blender 4.5.3 from
-  `tools/build_storysong_stage.py`. It merges to 11 MeshInstance3D nodes (10
-  material-merged static surfaces plus one wind pennant), 14,804 triangles,
-  7,550 Blender source vertices, and is 701,284 bytes; SHA-256
-  `93158af024adb68fcc499c17639e4bfcb4378d8fbfadcdde7c708b926a0eaeb5`.
+  `tools/build_storysong_stage.py`. (464 moved the PostCap trim 6 mm into the
+  stage beam.) It merges to 11 MeshInstance3D nodes (10 material-merged static
+  surfaces plus one wind pennant), 12,112 triangles, 19,255 GLB position
+  vertices (7,550 Blender source vertices), and is 701,300 bytes; SHA-256
+  `2b4d5c540f2dc358d460a14d61218c3456bd0ab4385579eb7c51b7b31dfe4973`.
   This is original project-generated artwork; it may be redistributed with the
   release. No third-party mesh, texture or reference image is included.
+- Alpha 11.3's puzzle stage art `assets/models/peaks-puzzles.glb` is built from
+  `src/world/puzzleArt.js` (464 moved the measure-bridge rim). It has 211
+  nodes, 169 meshes, 8,974 triangles, 147 materials and is 831,236 bytes;
+  SHA-256
+  `4e8182cc6ba3f6dbd0be8bec041897148e13abed4069c45a4d5b2cda5864d555`.
+  Original project-generated artwork; it may be redistributed with the release.
+  The adventure quest GLB `assets/models/quest/story_page.glb` (464 moved the
+  left page and cover half 2 mm into the other half) has 12 nodes, 12 meshes,
+  2,580 triangles, 3 materials and is 160,684 bytes; SHA-256
+  `acebe71260a04c8b41ed50512aa6cf74408c06e1edb1755e1a4fc4a86cd69a98`.
+  The other quest GLBs listed above keep their Alpha 7 sizes and are unchanged.
 - The Alpha 4 through Alpha 8 screenshots in `godot/docs/screenshots/` were
   captured from the project itself and may be redistributed with the release.
 

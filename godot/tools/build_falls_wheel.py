@@ -113,6 +113,10 @@ iron = material("Wet iron", (0.11, 0.13, 0.14), 0.48, 0.72)
 brass = material("Brass fittings", (0.62, 0.38, 0.10), 0.34, 0.68)
 moss = material("River moss", (0.16, 0.27, 0.13), 0.96)
 lantern = material("Lamp glass", (0.95, 0.62, 0.22), 0.32, emission=(1.0, 0.53, 0.16), strength=2.2)
+# 466: the tally dial on the near wheel face. Cream ring with one bold dark
+# mark per bucket, read against a fixed dark notch on the head beam.
+cream = material("Tally cream", (0.93, 0.85, 0.64), 0.58)
+ink = material("Tally ink", (0.035, 0.045, 0.085), 0.86)
 
 static = []
 rotor_parts = []
@@ -142,6 +146,11 @@ for side in (-1, 1):
 box("HeadBeam", (4.22, 0.66, 0.16), (0, 0.05, 2.62), oak, 0.02, bucket=static)
 box("HeadBeamUpper", (4.28, 0.22, 0.11), (0, -0.24, 2.71), oak, 0.015, bucket=static)
 box("HeadBeamLower", (4.28, 0.22, 0.11), (0, 0.34, 2.71), oak, 0.015, bucket=static)
+# 466: fixed dark notch on the head beam pointing down at the tally dial.
+box("TallyPointerMount", (0.24, 0.14, 0.10), (0, -0.34, 2.56), brass, 0.012, bucket=static)
+# 466: the pointer sits 5 mm proud of its mount's front face (a shared front
+# face at 0.00 mm, 114 cm2, was caught by the geometry scan).
+box("TallyPointer", (0.16, 0.10, 0.44), (0, -0.365, 2.36), ink, 0.012, bucket=static)
 # Flume floor and lips. The water plane sits just above this floor.
 box("FlumeFloor", (4.02, 0.52, 0.07), (0, 0.05, 2.70), oak_light, 0.012, bucket=static)
 for side in (-1, 1):
@@ -200,6 +209,17 @@ for side in (-1, 1):
     torus("Rim%d" % side, (0, y, wheel_z), shroud, 0.072, oak, bucket=rotor_parts)
     torus("Tire%d" % side, (0, y, wheel_z), tire, 0.036, iron, bucket=rotor_parts)
     torus("InnerBand%d" % side, (0, y + side * 0.015, wheel_z), 0.64, 0.030, brass, bucket=rotor_parts)
+
+# 466: tally dial ring proud of the near face, between the brass inner band
+# and the oak near rim, with twelve bold ink marks (one per bucket) so the
+# count reads from the landing path.
+dial_y = wheel_y - 0.34
+torus("TallyDial", (0, dial_y, wheel_z), 0.735, 0.062, cream, bucket=rotor_parts)
+for i in range(12):
+    angle = math.tau * i / 12.0
+    box("TallyMark%d" % i, (0.055, 0.048, 0.115),
+        (math.sin(angle) * 0.735, dial_y - 0.045, wheel_z + math.cos(angle) * 0.735),
+        ink, 0.008, (0, angle, 0), bucket=rotor_parts)
 
 for i in range(12):
     angle = math.tau * i / 12.0
