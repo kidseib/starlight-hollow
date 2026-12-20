@@ -30,6 +30,7 @@ const ZONE_FLOW := {
 	"falls": {"grass": 0.70, "flowers": 0.50, "shrubs": 0.45, "rocks": 0.50, "mushrooms": 0.40, "trees": 0.65, "petals": 0.50, "blossoms": 0.60, "fireflies": 18, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 	"peaks": {"grass": 0.62, "flowers": 0.50, "shrubs": 0.45, "rocks": 0.50, "mushrooms": 0.35, "trees": 0.60, "petals": 0.45, "blossoms": 0.60, "fireflies": 16, "route_margin": 2.8, "low_clear": 1.4, "bed_leaves": 3},
 	"words": {"grass": 0.68, "flowers": 0.48, "shrubs": 0.45, "rocks": 0.50, "mushrooms": 0.40, "trees": 0.60, "petals": 0.50, "blossoms": 0.60, "fireflies": 18, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
+	"cove": {"grass": 0.65, "flowers": 0.48, "shrubs": 0.42, "rocks": 0.50, "mushrooms": 0.35, "trees": 0.60, "petals": 0.45, "blossoms": 0.60, "fireflies": 16, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 }
 
 const TREE_FILES := {
