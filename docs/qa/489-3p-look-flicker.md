@@ -227,8 +227,8 @@ PASS / 0 FAIL, `QA qa_458_flicker: 63 check(s), 0 failure(s), 53 s` — no new
 rows.
 
 **Dirty tree and commit field — stated plainly, not hidden.** The suite was
-started at 19:16 UTC on clean tree `86348c9` (the code commit, verified
-`git status` empty before launch). While it ran, the other chat working in this
+started at about 19:17 UTC on clean tree `86348c9` (the code commit, verified
+`git status` empty immediately before launch; first log 19:18 UTC). While it ran, the other chat working in this
 checkout (piece 488/490) landed docs-only commit `98cf6af`
 (`docs/qa/487-build-11.79.md`, +222 lines; `git diff 86348c9..98cf6af` touches
 only that file) and left untracked `qa_490_*` probe files. `qa.ps1` stamps
