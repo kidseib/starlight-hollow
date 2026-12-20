@@ -543,23 +543,23 @@ func _aim(point: Vector3) -> void:
         explorer.look_pitch = atan2(offset.y, Vector2(offset.x, offset.z).length())
         explorer.camera.rotation.x = explorer.look_pitch
         return
-    var head: Vector3 = explorer.global_position + Vector3(0, 1.45, 0)
-    var to := point - head
-    var want_yaw := atan2(-to.x, -to.z)
-    var want_elev := atan2(to.y, Vector2(to.x, to.z).length())
-    var pitch: float = clampf(want_elev, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
-    var yaw_offset := 0.0
-    for i in 24:
+    var head: Vector3 = explorer.global_position + Vector3(0, 1.45 + explorer.landing_dip + explorer.pad_bob, 0)
+    var want := point - head
+    var yaw := atan2(-want.x, -want.z)
+    var pitch: float = clampf(atan2(want.y, Vector2(want.x, want.z).length()), -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+    for i in 30:
         var orbit: Vector3 = Basis(Vector3.RIGHT, clampf(pitch, -explorer.CHASE_ORBIT_LIMIT, explorer.CHASE_ORBIT_LIMIT)) * Vector3(explorer.CAM_SIDE, explorer.CAM_HEIGHT, explorer.CAM_DISTANCE)
         var look: Vector3 = Basis(Vector3.RIGHT, pitch) * Vector3(0, 0, -explorer.AIM_REACH)
-        var dir_local := look - orbit
-        var elev := atan2(dir_local.y, Vector2(dir_local.x, dir_local.z).length())
-        yaw_offset = atan2(-dir_local.x, -dir_local.z)
-        var err := want_elev - elev
-        if absf(err) < 0.00001:
+        var cam_off: Vector3 = Basis(Vector3.UP, yaw) * orbit
+        var fwd: Vector3 = Basis(Vector3.UP, yaw) * look - cam_off
+        var to_point: Vector3 = want - cam_off
+        var yaw_err := atan2(-to_point.x, -to_point.z) - atan2(-fwd.x, -fwd.z)
+        var elev_err := atan2(to_point.y, Vector2(to_point.x, to_point.z).length()) - atan2(fwd.y, Vector2(fwd.x, fwd.z).length())
+        yaw += yaw_err
+        pitch = clampf(pitch + elev_err, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+        if absf(yaw_err) < 0.00001 and absf(elev_err) < 0.00001:
             break
-        pitch = clampf(pitch + err, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
-    explorer.rotation.y = want_yaw - yaw_offset
+    explorer.rotation.y = yaw
     explorer.look_pitch = pitch
     explorer._chase_started = false
 
