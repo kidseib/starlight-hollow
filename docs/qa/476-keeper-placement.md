@@ -177,4 +177,27 @@ Focused runs on this tree:
 
 ## 5. Full suite
 
-(Added after the clean-tree run; see the final docs commit.)
+`qa.ps1 -Out build/qa/476` on the clean committed tree at `882ab12` (log
+`godot/build/qa/476-suite.log`, summary `godot/build/qa/476/suite-summary.txt`):
+
+- suite run 2026-12-20 10:30:01 UTC
+- `commit=882ab12219ab381437bd7a81044efac684c4dad2`
+- `tree=clean`
+- `entries=91` (91 `ok` lines, 0 `FAIL` lines)
+- `pass-lines=4455`
+- `fail-lines=0`
+- `exit=0`
+- `verdict=SUITE PASSED`
+- only expected crash: `guard_fixture (expected loud crash: exit=1 failures=2)`;
+  `flicker (0 failures)`, `mossy_puff (0 failures)`, `zone_puffs (0 failures)`,
+  `quest (0 failures)`, `quest_campaign (0 failures)`.
+
+Requested entries inside that run:
+
+- `qa_458_flicker` (`flicker.log`): 63 checks, 0 failures, 48 s, exit 0.
+- `island_hours_smoke` (`island_hours.log`): 290 PASS, 0 FAIL lines.
+- `quest_smoke` (`quest.log`): 78 PASS, 0 FAIL lines.
+- `opening_smoke` (`opening.log`): 48 PASS, 0 FAIL lines.
+
+Counts match the 91-entry / 4,455-pass-line baseline exactly. The tree was
+clean during the run; this section is added in one final docs-only commit.
