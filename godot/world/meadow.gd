@@ -2787,7 +2787,10 @@ func _set_opening_visibility() -> void:
 		for lesson in island.lessons:
 			lesson.set_focus(open)
 		for portal in island.portals:
-			portal.visible = open
+			# 490: the way out is always in sight from the load-in. A locked arch
+			# keeps its thicket and grey name until its lantern opens it, so the
+			# child can always see that there are other lands and which way.
+			portal.visible = true
 
 
 func _request_travel(id: String) -> void:
@@ -3346,7 +3349,17 @@ func _frame_opening_destination() -> void:
 	# visible but clipped at the upper-left edge, so the child had to hunt for
 	# the one thing the opening is about. This is only the initial gaze; input
 	# takes over immediately and movement is unchanged.
-	if not is_instance_valid(star_lantern) or not is_instance_valid(explorer):
+	if not is_instance_valid(explorer):
+		return
+	if is_instance_valid(island) and island.id == "meadow":
+		# 490: load facing the hub axis (the Star Tree and the ring of land
+		# arches), not 29 degrees off-axis at the opening lantern alone. The
+		# lantern now sits 29 degrees left of centre, still on screen.
+		var here := explorer.global_position
+		explorer.rotation.y = atan2(here.x, here.z - 4.0)
+		explorer.camera.rotation.x = 0.0
+		return
+	if not is_instance_valid(star_lantern):
 		return
 	var at: Vector3 = star_lantern.destination_world_position()
 	explorer.rotation.y = atan2(-(at.x - explorer.global_position.x), -(at.z - explorer.global_position.z))

@@ -29,8 +29,8 @@ const PATHS := [
 	[Vector2(-3, 19), Vector2(-7, 15), Vector2(-11, 10), Vector2(-15, 5), Vector2(-20, 0), Vector2(-25, -7), Vector2(-30, -16)],
 	[Vector2(0, 5), Vector2(1.5, 0), Vector2(0.5, -7), Vector2(0, -16), Vector2(0, -25), Vector2(0, -36), Vector2(0, -42)],
 	[Vector2(2, 5), Vector2(7, 2), Vector2(13, -3), Vector2(19, -8), Vector2(25, -12), Vector2(30, -16)],
-	[Vector2(13, 20), Vector2(19, 18), Vector2(25, 16), Vector2(31, 15), Vector2(40, 14)],
-	[Vector2(-13, 20), Vector2(-20, 17), Vector2(-28, 15), Vector2(-35, 14), Vector2(-40, 14)],
+	[Vector2(13, 20), Vector2(18, 17), Vector2(22, 13), Vector2(25, 8), Vector2(26, 4), Vector2(26, 2)],
+	[Vector2(-13, 20), Vector2(-18, 17), Vector2(-22, 13), Vector2(-25, 8), Vector2(-26, 4), Vector2(-26, 2)],
 ]
 
 var catalog: AdventureContent
@@ -478,8 +478,8 @@ func _plant_trees() -> void:
 		[-10.5, 29.0, "birch", 1.6, 0.4], [10.8, 30.2, "common", 1.5, 1.1],
 		[-17.5, 26.0, "common2", 1.8, 2.2], [18.5, 25.5, "birch3", 1.7, 0.2],
 		[-2.2, 10.2, "willow", 1.0, 0.6], [8.5, 9.8, "common3", 1.35, 2.4],
-		[-22.0, 19.5, "common5", 1.8, 1.4], [24.0, 20.5, "birch", 1.5, 2.8],
-		[-27.0, 7.0, "pine", 1.7, 0.5], [28.5, 5.5, "pine4", 1.55, 1.8],
+		[-22.0, 19.5, "common5", 1.8, 1.4], [32.0, 24.0, "birch", 1.5, 2.8],
+		[-32.0, 10.0, "pine", 1.7, 0.5], [34.0, 6.0, "pine4", 1.55, 1.8],
 		[-36.0, -4.0, "willow3", 1.7, 2.3], [36.0, -2.0, "common2", 1.8, 0.9],
 		[-14.0, -15.0, "birch3", 1.5, 1.7], [14.0, -18.0, "common5", 1.6, 2.0],
 		[-25.0, -25.0, "pine", 1.9, 0.2], [25.0, -27.0, "willow", 1.7, 1.3],
@@ -1926,26 +1926,26 @@ func _build_ground_relief() -> void:
 	var deep := Scenery.material(Color("#9dbb62"), 0.4)
 	var stone := Scenery.material(Color("#b0a894"), 0.6)
 	var tuft := Scenery.material(Color("#87b451"), 0.35)
+	# 490: fewer flat discs, tufts and pebbles near the arrival lane; the sheet
+	# reads calm instead of scattered.
 	var patches := [
-		Vector3(-6.5, 0.0, 26.0), Vector3(-3.0, 0.0, 24.0), Vector3(1.5, 0.0, 28.0),
-		Vector3(5.0, 0.0, 31.0), Vector3(-8.0, 0.0, 30.0), Vector3(3.0, 0.0, 22.0),
-		Vector3(-1.0, 0.0, 18.5), Vector3(-10.0, 0.0, 23.0),
+		Vector3(-6.5, 0.0, 26.0), Vector3(3.0, 0.0, 22.0), Vector3(-1.0, 0.0, 18.5),
 	]
 	for spot: Vector3 in patches:
 		var disc := Scenery.column(self, 0.9 + 0.25 * fmod(absf(spot.x), 3.0), 0.02, Vector3(spot.x, height_at(spot.x, spot.z) + 0.012, spot.z), mid if int(spot.x) % 2 == 0 else deep, 12)
 		disc.scale = Vector3(1.0, 1.0, 0.8)
 	# A darker band where the ground meets the trees north of the village.
-	for i in 9:
-		var x := -9.0 + i * 2.1
+	for i in 4:
+		var x := -9.0 + i * 4.2
 		var z := 33.5 + 0.6 * sin(i * 1.7)
 		Scenery.column(self, 1.25, 0.02, Vector3(x, height_at(x, z) + 0.01, z), deep, 12)
-	for i in 10:
-		var x := -7.0 + i * 1.6
+	for i in 4:
+		var x := -7.0 + i * 3.6
 		var z := 27.0 - 0.8 * fmod(i * 1.3, 2.0)
 		var clump := Scenery.column(self, 0.05, 0.26 + 0.05 * (i % 3), Vector3(x, height_at(x, z) + 0.12, z), tuft, 5)
 		clump.rotation.z = 0.12 * (i % 3 - 1)
-	for i in 4:
-		var x := -4.5 + i * 3.2
+	for i in 2:
+		var x := -4.5 + i * 5.0
 		var z := 25.5 + 0.7 * i
 		var pebble := Scenery.orb(self, 0.13 + 0.04 * i, Vector3(x, height_at(x, z) + 0.05, z), stone)
 		pebble.scale = Vector3(1.2, 0.55, 1.0)
@@ -2231,6 +2231,11 @@ func _build_landmarks() -> void:
 	for i in 7:
 		var angle := TAU * i / 7.0
 		var at := gate + Vector3(cos(angle) * 4.3, 0, sin(angle) * 4.3)
+		# 490: open the ring at the approach mouth. Stones 1 and 5 stood between
+		# the load-in and the Grove arch and cut its sightline; the other five
+		# still frame the gate from the sides and the far half.
+		if i == 1 or i == 5:
+			continue
 		var rock := _add_scene("res://assets/nature/Rock_4.glb", at, 2.3 + (i % 3) * 0.35, angle)
 		if rock:
 			_add_rock_collision(rock, 1.2)
@@ -2320,7 +2325,7 @@ func _build_village_dressing() -> void:
 			last = foot
 
 	# Flower barrels beside the walk.
-	for spot: Vector2 in [Vector2(-6.4, 22.2), Vector2(6.0, 18.4), Vector2(-6.2, 13.2), Vector2(5.2, 25.6)]:
+	for spot: Vector2 in [Vector2(-6.4, 22.2), Vector2(6.0, 18.4)]:
 		var at := Vector3(spot.x, height_at(spot.x, spot.y), spot.y)
 		Scenery.column(self, 0.44, 0.52, at + Vector3.UP * 0.26, wood, 10)
 		Scenery.ring(self, 0.47, 0.06, at + Vector3.UP * 0.50, dark)
@@ -2353,14 +2358,14 @@ func _build_village_dressing() -> void:
 	nook_light.omni_range = 4.5
 	nook_light.position = nook + Vector3(0, 2.1, 0)
 	add_child(nook_light)
-	for i in 5:
-		var angle := TAU * i / 5.0
+	for i in 3:
+		var angle := TAU * i / 3.0
 		var spot := nook + Vector3(cos(angle) * 1.15, 0.10, sin(angle) * 1.0)
 		Scenery.orb(self, 0.12, spot, petal_colors[i % petal_colors.size()]).scale.y = 0.6
 
 	# A woodpile and bench make the clearing feel lived in.
 	var pile := Vector3(-7.6, height_at(-7.6, 26.2), 26.2)
-	for row in 3:
+	for row in 2:
 		for i in 2 + row:
 			var log := Scenery.column(self, 0.15, 1.5, pile + Vector3((i - (1 + row) * 0.5) * 0.34, 0.16 + row * 0.30, 0), dark, 6)
 			log.rotation.z = PI * 0.5
@@ -2579,8 +2584,7 @@ func _build_meadow_read_370() -> void:
 	# every pad bed (1.6 m), pickups, finds, pots, puffs, colliders, the pond,
 	# the market, the garden, the stone circle and the Sun Gate's own footprint.
 	for spot: Array in [
-		[-14.5, 28.5, 1.00], [7.5, 26.0, 0.95], [-14.0, 26.0, 1.00], [15.5, 26.5, 0.95],
-		[-18.0, 23.5, 0.95], [20.0, 22.0, 1.00], [17.5, 15.5, 0.90], [-24.5, 23.5, 0.95],
+		[-18.0, 23.5, 0.95], [-24.5, 23.5, 0.95],
 		[-6.5, 6.0, 0.90], [17.5, 7.0, 1.00], [6.5, -4.5, 0.95], [-7.0, -4.0, 0.90],
 		[-10.0, -12.0, 1.00], [9.5, -12.5, 0.95], [-8.5, -27.0, 0.95], [9.0, -27.5, 1.00],
 	]:

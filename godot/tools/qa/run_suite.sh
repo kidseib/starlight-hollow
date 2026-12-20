@@ -102,6 +102,7 @@ TESTS=(
   "mossy_puff||tools/qa/qa_453_mossy_puff.gd"
   "zone_puffs||tools/qa/qa_454_zone_puffs.gd"
   "aim_491|window|tools/qa/qa_491_3p_aim.gd"
+  "hub_clarity||tools/qa/qa_490_hub_guard.gd"
   "look_flicker|window|tools/qa/qa_489_look_flicker.gd"
   "flicker||tools/qa/qa_458_flicker.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
