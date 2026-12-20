@@ -66,8 +66,13 @@ func _ready() -> void:
 	effects.max_polyphony = 4
 	steps.max_polyphony = 3
 	clips = {
-		"zap": _tone([680.0, 1240.0], 0.15, 0.16, 0.12),
-		"zap_hit": _tone([1046.5, 1568.0], 0.14, 0.11, 0.08),
+		# 492: the shot (miss = this alone) and its hit. Shaped clips now: soft
+		# attack, warm low body, low-passed air and a smooth tail, matched to the
+		# mix by peak in dBFS. The old two-note `_tone` pips peaked at 105 ms and
+		# cut off 35 ms later with 10-14% of their energy above 2 kHz; see
+		# docs/qa/492-hit-miss-sound.md.
+		"zap": _shot_clip(false),
+		"zap_hit": _shot_clip(true),
 		"coin": _tone([784.0, 1174.7, 1568.0], 0.34, 0.15),
 		"place": _tone([392.0, 523.25, 659.25], 0.46, 0.16),
 		"rescue": _tone([523.25, 659.25, 880.0], 0.52, 0.15),
@@ -421,6 +426,76 @@ func _ambient_stream(id: String) -> AudioStreamWAV:
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	stream.loop_end = count
 	ambients[id] = stream
+	return stream
+
+
+## 492: peak targets for the shot pair, in dBFS at unity (before the effects
+## bus gain). The hit sits 3 dB under the loudest effect (`land`, -18 dBFS);
+## the shot alone, which is what a miss plays, sits 9 dB under the hit.
+const ZAP_PEAK_DB := -29.5
+const ZAP_HIT_PEAK_DB := -20.0
+
+
+## 492: the shot effect. `hit` builds the warm low "bop" that answers a shot
+## that found something; without it this is the airy "pff" a miss plays on its
+## own. Both are generated here from shaped material: a raised-cosine attack,
+## a falling glide with no pitch step, a body low enough to stay warm on small
+## speakers, two stages of low-pass on the noise so the air never hisses, and a
+## tail that reaches zero before the clip ends. The peak is normalised to a
+## fixed target so the level cannot drift.
+func _shot_clip(hit: bool) -> AudioStreamWAV:
+	var length := 0.20 if hit else 0.13
+	var count := roundi(length * RATE)
+	var random := RandomNumberGenerator.new()
+	random.seed = 49201 if hit else 49202
+	var attack := 0.008 if hit else 0.011
+	var tau := 0.058 if hit else 0.028
+	var f0 := 294.0 if hit else 220.0
+	var f1 := 233.0 if hit else 176.0
+	var noise_mix := 0.30 if hit else 0.85
+	var fade_len := 0.045 if hit else 0.035
+	# Two cascaded one-pole low passes. The hit's air is about 800 Hz, the
+	# miss's about 980 Hz: soft breath, no white-noise edge up at 10 kHz.
+	var cut := 0.21 if hit else 0.25
+	var samples := PackedFloat32Array()
+	samples.resize(count)
+	var phase := 0.0
+	var lp1 := 0.0
+	var lp2 := 0.0
+	for i in count:
+		var time := float(i) / RATE
+		var f := lerpf(f0, f1, time / length)
+		phase += TAU * f / RATE
+		var env := 0.0
+		if time < attack:
+			env = 0.5 - 0.5 * cos(PI * time / attack)
+		else:
+			env = exp(-(time - attack) / tau)
+		var tail := 1.0
+		if time > length - fade_len:
+			tail = 0.5 + 0.5 * cos(PI * (time - (length - fade_len)) / fade_len)
+		# A sine body; the hit adds its sub-octave and a quiet fifth so it has
+		# weight without any partial above 600 Hz.
+		var body := sin(phase)
+		if hit:
+			# Sub-octave weight, a fifth and a touch of second harmonic: the
+			# body stays under 1 kHz while the "bop" still reads on small speakers.
+			body = body * 0.52 + sin(phase * 0.5) * 0.26 + sin(phase * 1.5) * 0.13 + sin(phase * 2.0) * 0.09
+		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), cut)
+		lp2 = lerpf(lp2, lp1, cut)
+		samples[i] = (body + lp2 * noise_mix) * env * tail
+	var peak := 0.0
+	for s in samples:
+		peak = maxf(peak, absf(s))
+	var scale := db_to_linear(ZAP_HIT_PEAK_DB if hit else ZAP_PEAK_DB) / maxf(peak, 1e-6)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	for i in count:
+		bytes.encode_s16(i * 2, roundi(clampf(samples[i] * scale, -1.0, 1.0) * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
 	return stream
 
 
