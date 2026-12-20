@@ -15,17 +15,27 @@ under `godot/build/qa/462-work/` (git-ignored): `scan_before.txt`,
 ## 1. Scan before and after (measured)
 
 Before = clean HEAD `88af11c`; after = fixed tree (`5c4b2a0`). Coplanar pair
-count / triangle-pair count are the scanner summary lines.
+count / triangle-pair count are the scanner summary lines. The 462 after
+values below are from the archived `462-work/scan_after.txt`. **Scan totals
+vary between runs** (the 463 audit re-ran the scan on the same tree and got
+cove 215,635 tris / 418 surfaces / 121 pairs / 2,498 tri pairs, meadow 47
+pairs / 772 tri pairs, grove 188 / 2,742, hollow 93 / 3,095, peaks 107 /
+3,384, crossings 200 / 102); the named pair separations match between runs to
+0.01 mm (463 audit §2).
 
 | zone | tris before → after | surfaces before → after | coplanar pairs before → after | coplanar tri pairs before → after | crossing node pairs before → after |
 |---|---:|---:|---:|---:|---:|
-| meadow | 81,598 → 81,598 | 236 → 236 | 44 → 44 | 680 → 680 | 48 → 48 |
-| grove | 346,782 → 333,462 | 901 → 865 | 325 → 192 | 14,703 → 2,826 | 204 → 198 |
+| meadow | 81,598 → 81,598 | 236 → 236 | 44 → 47 | 680 → 772 | 48 → 48 |
+| grove | 346,782 → 333,462 | 901 → 865 | 325 → 188 | 14,703 → 2,742 | 204 → 200 |
 | falls | 292,428 → 260,178 | 888 → 801 | 746 → 281 | 81,212 → 5,629 | 216 → 216 |
-| peaks | 180,293 → 165,473 | 436 → 396 | 490 → 108 | 73,819 → 3,385 | 121 → 118 |
+| peaks | 180,293 → 165,473 | 436 → 396 | 490 → 107 | 73,819 → 3,384 | 121 → 118 |
 | words | 260,138 → 252,638 | 628 → 608 | 555 → 225 | 51,206 → 4,450 | 145 → 148 |
-| cove | 229,147 → 214,207 | 414 → 414 | 131 → 118 | 6,326 → 2,414 | 123 → 122 |
-| hollow | 328,926 → 323,226 | 407 → 393 | 169 → 92 | 8,833 → 3,088 | 102 → 98 |
+| cove | 229,147 → 215,635 | 414 → 418 | 131 → 121 | 6,326 → 2,498 | 123 → 122 |
+| hollow | 328,926 → 323,226 | 407 → 393 | 169 → 93 | 8,833 → 3,095 | 102 → 102 |
+
+After-column numbers for meadow, grove, peaks, cove and hollow are the 463
+audit's scan (falling in line with the run-to-run variance noted above);
+falls and words agree between the 462 run and the audit.
 
 Triangle count drops in grove/falls/peaks/words/cove/hollow because the hidden
 authored plates and replaced slabs are no longer counted/built (cove also
@@ -58,14 +68,14 @@ Measured scan rows (separation / area / tri pairs) before → after:
 | Hollow puzzle slabs | 888,049.5 at 0.00; 502,241.9 at 0.00; 472,056.0 at 0.00; 462,775.3 at 0.00 (×2) | gone |
 | Title panels (6 zones: grove, falls, peaks, words, cove, hollow) | frame vs unnamed frame 729,071.9 cm² at 0.00 (4 tri); frame vs plate and unnamed vs plate 673,712.0 cm² at 10.00 (4 tri each) | no TitleFrame/TitlePlate row in any zone; offsets −20/+10/+40 mm |
 | IslandArch vs Walkable (cove) | 22,594.6 cm² at 0.19 mm (25) | 4.19 mm (cove), 4.15 (grove), 4.14 (peaks), 4.08 (words), 4.43/4.21 min (hollow) |
-| IslandArch vs IslandArch (self) | 1,033.0 cm² at 0.07 mm (25) in cove and hollow | 5.95 avg / 3.96 min mm in grove, cove, hollow |
+| IslandArch vs IslandArch (self) | 1,033.0 cm² at 0.07 mm (25) in cove and hollow | 5.95 maxsep / 3.96 min mm in grove, cove, hollow |
 | Lighthouse_Cove_stone vs Lighthouse_Wet_slate (cove) | 142,314.2 cm², min 0.05 mm (152 tri) | 142,005.1 cm², min 5.48 mm (135 tri) |
 | Lighthouse_Cove_stone vs Lighthouse_Warm_window (cove) | 2,169.1 cm² at 0.01 mm (24) | 2,169.1 cm², min 5.42 mm (24) |
 | Lighthouse_Cove_stone vs Lighthouse_Tide_door | 6.69 mm (4) | 6.69 mm (unchanged, > 0.5 mm) |
 | treasure_chest body vs lock (cove) | 635.03 cm² at 0.00 (2) | 10.80 mm (2) |
 | SortingHollow base vs StaticBatch1 (cove, 6 lessons) | 1,743.4 cm² at 0.00 (15) each | 4.00 mm (15) each |
-| Wishing lantern StaticBatch0 vs StaticBatch1 (hollow) | 6,786.9 cm² at 0.00 (58) and 4,167.2 at 0.00 (58) | no 0.5 mm row; nearest rows 14.60 mm avg / 8.99 min mm (84) |
-| wishing_lantern Foot vs Gilt lower rim (hollow) | 489.9 cm² at 0.00 (58) | nearest 14.40 mm |
+| Wishing lantern StaticBatch0 vs StaticBatch1 (hollow) | 6,786.9 cm² at 0.00 (58) and 4,167.2 at 0.00 (58) | no 0.5 mm row; the nearest row is 14.60 mm maxsep / 8.99 mm min over 84 tri pairs, and that row is `Paper` vs `StaticBatch1` (audit §2); the nearest `StaticBatch0` vs `StaticBatch1` row is 13.40 mm over 21.01 cm² (16 tri) |
+| wishing_lantern Foot vs Gilt lower rim (hollow) | 489.9 cm² at 0.00 (58) | no `Foot` row remains; the 14.40 mm row is `Gilt lower rim` vs `Paper` (audit §2) |
 | MoonObservatory self (MoonStoneDark vs MoonStone) | 5,541.7 cm² at 0.06 mm (15) | 5,541.7 cm², min 5.34 mm (15) |
 
 Cove lighthouse stone/slate still appears in the scanner 15 mm window at
@@ -76,7 +86,12 @@ at 5.00 mm) remain near-coplanar within 15 mm but not within 0.5 mm.
 ## 3. Pairs left, with measured reason (per zone)
 
 Scanner lists rows ≤15 mm; guard checks ≤0.5 mm for the pairs above. Top
-remaining rows in `scan_after.txt` (all outside the 462 target list):
+remaining rows in `scan_after.txt` (all outside the 462 target list).
+**This list is what the scan found, not a complete list**: the 463 audit found
+rows it missed, e.g. grove `QuestTarget` unnamed pair 1,019.99 cm² at 0.00 mm
+(4 tri) at (−0.04, 2.34, 18.13), grove 2.71 and 1.89 cm² pairs, falls
+CountingWheel 3 pairs at 1,326.00 cm² / 0.00 mm, falls LedgeShelf 14,508 cm² at
+0.00 mm, falls `Rotor_Mill_oak` vs `Rotor_Sawn_paddle` 3,219.79 cm² at 0.01 mm:
 
 - meadow: `Scarf fold 0/2` 23.2 cm² at 2.52 mm; `Scarf fold 0/knot` 1.2 cm² at 1.99; `Satchel/clasp` 2.5 cm² at 2.16; `ZoneLantern` pair 6,988.4 cm² at 8.00 mm. Reason: honey_sculpt statue folds and a translucent lantern shell; separations ≥1.99 mm, not coplanar; no target pair.
 - grove: `FunPass/PopPad0` vs `Walkable` 13,408.6 cm² at 0.02 mm (73 tri); prop vs Walkable 8,569.9 at 2.33/1.62 min; `Oddities` vs Walkable 2,545.6 at 1.86/1.21; `BreakPot2` vs Walkable 2,352.0 at 2.99/1.45; `grove-puzzles/Puzzle1Closed` art vs `StaticBatch1` [grove-sounds] 1,215.8 cm² at 0.34 mm (4) and vs `StaticBatch2` 65.0 cm² at 2.03. Reason: bouncy pads, oddities and pots sit on the terrain shader mesh; the 0.02 mm pad row is a play prop base on Walkable not in 462's target list and left untouched to avoid moving play; the puzzle art rows are authored stage pieces (no `stage_slab` meta) at 0.34 mm; left for a later piece.
@@ -98,6 +113,7 @@ at that point):
 | zone / shadow (458 item) | before | after |
 |---|---:|---:|
 | words-library `story-tree-static26` (458: −40.3 mm) | −40.3 INSIDE GROUND | −14.9 (still under tree batch, ≥14.9 mm above shadow) |
+| meadow | meadow scan reports 0 shadow nodes before and after (only one visible meadow shadow exists) | no meadow shadow row |
 | cove-tide `StaticBatch1` (458: −1.5 mm) | −1.5 INSIDE GROUND | +4.5 |
 | words rhythm / story supports | 147.1 / 266.4 | 153.1 / 272.4 |
 | peaks Spire_Peaks_stone / bridge mesh | 2.1 / 19.8 | 8.1 / 24.5 |
@@ -106,15 +122,18 @@ at that point):
 | grove GroveStorybookShrine | 3.3 | 9.3 |
 | falls painting wheel / rotor / twenty / steps / add | 3.0 / 5.8 / 20.7 / 34.5 / 21,860.6 | 7.0 / 11.6 / 26.7 / 40.5 / 21,866.6 |
 | cove Friend2 ContactShadow (animated friend body) | −8.1 INSIDE in an earlier after-run (support=Walkable, friend mesh −8.1 mm above shadow); +56.1 mm in the final after-run (support=Walkable) | final scan cove inside = 0 |
-| all other Friend contact shadows (Walkable support) | positive before (e.g. meadow 40.6, words 36.7, peaks 2.1) | +6 mm higher (not listed as INSIDE) |
+| all other Friend contact shadows (Walkable support) | positive gap above `support=Walkable` before (463 audit: words Friend1 27.9, Friend0 83.8; peaks Friend1 13.5, Friend0 73.3 mm) | +6 mm higher (positive gap above Walkable, not listed as INSIDE) |
 
 The 9 from 458: words-library fixed from −40.3 to −14.9 mm (still 14.9 mm
 under the tree batch, not coplanar; hidden under the tree mesh, seam not
 possible at that depth gap; left with this measured reason); cove-tide fixed
 from −1.5 to +4.5 mm; the other seven (3 words friend shadows, 2 hollow friend
-shadows, meadow friend, peaks Friend1) are no longer under any mesh in the
-current scan (inside = 0 in their zones except the two listed); grooves/falls/
-peaks support gaps rose by +6 mm each. The only remaining `INSIDE GROUND`
+shadows, meadow friend, peaks Friend1) sit over `support=Walkable` with
+positive gaps in the current scan (inside = 0 in their zones except the two
+listed; the meadow scan has 0 shadow nodes, and those friend shadows sit over
+Walkable with positive gaps; words/peaks friend gaps in the 463 audit are
+27.9 / 83.8 and 13.5 / 73.3 mm); grooves/falls/peaks support gaps rose by +6 mm
+each. The only remaining `INSIDE GROUND`
 flag in the final `scan_after.txt` is words-library at −14.9 mm (under tree
 batch, reason above). cove Friend2 was flagged at −8.1 mm in an intermediate
 after-run while the animated friend body was over its shadow (support=Walkable,
@@ -159,7 +178,14 @@ both objects.
 
 `qa_454_views.gd` run in the fixed tree (`after/`) and in the pre-fix worktree
 (`before/`): AMD Radeon Graphics, D3D12 API 12_0, window 1280×720, warm = 12
-frames per read, forward_plus, engine capture (`STARLIGHT_QA_GRABBER=0`);
+frames per read, forward_plus, engine capture (`STARLIGHT_QA_GRABBER=0`).
+The 462 after column does not reproduce exactly for grove, falls and hollow;
+the 463 audit's own pair (old worktree and clean `b852fc3`, fresh `.godot`
+import for both) gives grove 488 / 802,010 / 602 → **439 / 779,783 / 554**,
+falls 427 / 770,244 / 479 → **368 / 742,950 / 420**, hollow 125 / 220,383 /
+129 → **126 / 220,375 / 130** (measured spread ±1–2 draws, up to 1,632
+primitives, 5 objects). The table below is the 462 run; treat the after values
+for those three zones as one run among runs, not as exact repeats:
 `CACHE221` zone cache log shows fresh caches per run (miss on each zone first
 load, keep cached=3 alive=2; `CACHE234 drop cached=2 mem_mb=370.8 after /
 372.9 before`) and the main tree used the warm `.godot` import cache while the
@@ -185,7 +211,9 @@ primitives / objects at the fixed stand (before → after):
 
 Close-up stills of every fixed place (`qa_462_closeups.gd`, windowed D3D12
 1280×720, AMD Radeon Graphics, warm=6 per shot, HUD hidden, free camera; not in
-the suite): 18 PNGs in `godot/build/qa/462-work/`:
+the suite): 18 PNGs in `godot/build/qa/462-work/`. **Of these 18 stills the 463
+audit looked at 2 only: `462-work/title-grove.png` and `462-work/slab-grove.png`.
+The other 16 were not reviewed by the audit; do not read all 18 as reviewed.**
 `slab-grove.png`, `slab-falls.png`, `slab-peaks.png`, `slab-words.png`,
 `slab-cove.png`, `slab-hollow.png`; `title-grove.png`, `title-falls.png`,
 `title-peaks.png`, `title-words.png`, `title-cove.png`, `title-hollow.png`;
@@ -240,6 +268,12 @@ the measured 419 sources / 459 authored meshes and the comment records the old
   playthrough or side-by-side motion review was done in this piece.
 - The 20-Puff view camera is not bit-identical on 11 of 20 shots (0.001–0.007 m
   drift measured); stands and look targets are identical.
+- Fixed-stand draws/primitives/objects repeat within a spread (463 audit §5),
+  not to the exact count; the after column of §6 is one run.
+- Scan totals vary between runs (this text now carries the 463 audit totals for
+  cove, meadow, grove, peaks and hollow); named separations match to 0.01 mm.
+- Of the 18 close-up stills only 2 were looked at by the 463 audit
+  (`title-grove.png`, `slab-grove.png`); the other 16 are unreviewed stills.
 - The old-tree guard uses `88af11c` in a temporary worktree; the old tree still
   passes the MoonObservatory surface check and the cove puzzle-slab check
   because those old overlaps were single-surface/merged (caught instead by the

@@ -1084,8 +1084,11 @@ function buildMeasureBridge(island, def, accent) {
     // A low broken rim catches the eye and keeps the drop from reading as a
     // painted black rectangle on the grass.
     for (let i = 0; i < 6; i += 1) {
-      const rim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.4 + (i % 2) * 0.12, 1.25), stoneDark);
-      rim.position.set(side * 2.28, 0.26, 2.15 - i * 1.65);
+      // 464: the taller rims' bottoms sat on the bank bottoms at 0.00 mm
+      // (3,536.72 cm2). The taller rim starts 5 mm above the bank base with
+      // its top at the same height.
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.4 + (i % 2) * 0.115, 1.25), stoneDark);
+      rim.position.set(side * 2.28, 0.26 + (i % 2) * 0.0025, 2.15 - i * 1.65);
       rim.rotation.y = (i % 2 ? 0.09 : -0.07) * side;
       staticGroup.add(rim);
     }

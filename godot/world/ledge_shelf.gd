@@ -38,30 +38,43 @@ func setup(at: Vector3, ground: float, height: float, rock: Array = []) -> void:
 	var warm := Scenery.material(Color("#e8cf95") if rock.is_empty() else rock[4], 0.22)
 	# The collision block never changes: 2.05 x height x 1.85, top = ground +
 	# height. Every piece below sits outside it and carries no collision.
-	var block := Scenery.box(self, Vector3(1.9, height, 1.7), Vector3(0, height * 0.5, 0.0), stone)
+	# 464: the stone block's top sat on the warm lip's top at 0.00 mm (32,300
+	# cm2) and its front face on upright 0's back at 0.00 mm (14,508 cm2).
+	# The block top now stands 5 mm below the lip top (hidden under the lip);
+	# the collision block below still uses `height` unchanged.
+	var block := Scenery.box(self, Vector3(1.9, height, 1.7), Vector3(0, height * 0.5 - 0.005, 0.0), stone)
 	block.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	# A fractured trail-side face: four uprights of different widths and
 	# heights, each set a little further out than the last, with a dark gap
 	# between the second and third that reads at 8 m.
+	# 464: the uprights and chunks shared side faces (1,117.99 cm2 at 0.00 mm),
+	# touched the lip (580 cm2) and shared bottom faces in the ground (38.5 to
+	# 126 cm2). Upright 0 now reaches 4 mm into the block, upright 2 is 4 mm
+	# narrower at its hidden inner edge and reaches 5 mm up into the lip, and
+	# each foot sits at its own small depth (-6 to -20 mm) so no two bottom
+	# faces are coplanar. Visible outer faces and heights stay the same where
+	# they show.
 	var uprights := [
-		[Vector3(0.62, 2.34, 0.10), Vector3(-0.63, 1.17, 0.90), pale],
-		[Vector3(0.74, 1.72, 0.09), Vector3(-0.02, 0.86, 0.94), dark],
-		[Vector3(0.58, 2.62, 0.10), Vector3(0.64, 1.31, 0.91), stone],
-		[Vector3(0.40, 0.96, 0.09), Vector3(0.34, 0.48, 0.97), pale],
+		[Vector3(0.62, 2.34, 0.10), Vector3(-0.63, 1.17, 0.896), pale],
+		[Vector3(0.74, 1.726, 0.09), Vector3(-0.02, 0.857, 0.94), dark],
+		[Vector3(0.58, 2.633, 0.10), Vector3(0.644, 1.3085, 0.91), stone],
+		[Vector3(0.40, 0.972, 0.09), Vector3(0.34, 0.474, 0.97), pale],
 	]
 	for u in uprights:
 		Scenery.box(self, u[0], u[1], u[2])
 	# Two fallen chunks at the foot and a low rounded one, all below the reach
 	# of a jump and none of them a step to the top.
-	Scenery.box(self, Vector3(0.62, 0.46, 0.5), Vector3(-0.62, 0.23, 1.12), dark)
-	Scenery.box(self, Vector3(0.5, 0.32, 0.42), Vector3(0.58, 0.16, 1.18), stone)
+	Scenery.box(self, Vector3(0.62, 0.476, 0.5), Vector3(-0.62, 0.222, 1.12), dark)
+	Scenery.box(self, Vector3(0.5, 0.34, 0.42), Vector3(0.58, 0.15, 1.18), stone)
 	Scenery.orb(self, 0.24, Vector3(0.06, 0.12, 1.28), stone)
 	# The warm lip: thicker than the face, a hand's width proud, with a second
 	# pale band under it so the eye finds the one line the hands can catch.
 	Scenery.box(self, Vector3(2.18, 0.28, 1.98), Vector3(0, height - 0.14, 0.0), warm)
 	Scenery.box(self, Vector3(2.24, 0.05, 2.04), Vector3(0, height - 0.24, 0.0), pale)
 	# Moss on the lip and running down the joints of the face.
-	Scenery.box(self, Vector3(1.72, 0.07, 1.5), Vector3(0, height - 0.02, -0.1), moss)
+	# 464: the moss back face sat on the block back face at 0.00 mm (946 cm2);
+	# it now reaches 4 mm into the block.
+	Scenery.box(self, Vector3(1.72, 0.07, 1.5), Vector3(0, height - 0.02, -0.096), moss)
 	for spot in [Vector3(-0.42, height - 0.34, 0.93), Vector3(0.5, height - 0.62, 0.94), Vector3(-0.1, height - 1.1, 0.9), Vector3(0.72, height - 1.55, 0.92)]:
 		var patch := Scenery.box(self, Vector3(0.3, 0.08, 0.03), spot, moss)
 		patch.rotation.z = 0.18 if spot.x < 0.0 else -0.12

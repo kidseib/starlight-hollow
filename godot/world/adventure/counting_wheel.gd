@@ -41,7 +41,11 @@ func build(catalog: AdventureContent, items: Array) -> void:
 		var fixture := Node3D.new()
 		rotor.add_child(fixture)
 		fixture.rotation.z = TAU * i / 8.0
-		Scenery.box(fixture, Vector3(0.09, 0.76, 0.14), Vector3(0, 0.42, 0), endgrain)
+		# 464: the eight stems crossed each other near the hub with coplanar
+		# front/back faces at 0.00 mm (39.03 cm2 per neighbour pair). The stem
+		# now starts at radius 0.13 (hidden inside the hub orb) so neighbours do
+		# not overlap; the head and the outer end stay where they were.
+		Scenery.box(fixture, Vector3(0.09, 0.67, 0.14), Vector3(0, 0.465, 0), endgrain)
 		Scenery.box(fixture, Vector3(0.22, 0.12, 0.30), Vector3(0, 0.85, 0), oak)
 		Scenery.orb(fixture, 0.05, Vector3(0, 0.86, 0.17), brass)
 
@@ -56,11 +60,16 @@ func build(catalog: AdventureContent, items: Array) -> void:
 		Scenery.box(mount, Vector3(0.38, 0.11, 0.33), Vector3(0, 0.92, 0.02), brass)
 		mounts.append(mount)
 		var x: float = (float(i) - (items.size() - 1) * 0.5) * 0.52
-		plaques.append(Scenery.box(row, Vector3(0.39, 0.34, 0.06), Vector3(x, 0, 0.12), _waiting_color))
+		# 464: the plaque back faces sat on the row front face at 0.00 mm
+		# (1,326 cm2 each). The plaque is 10 mm thicker into the row; its
+		# front face and the glyph stay in place.
+		plaques.append(Scenery.box(row, Vector3(0.39, 0.34, 0.07), Vector3(x, 0, 0.115), _waiting_color))
 		Scenery.picture(row, catalog.glyph(int(items[i].glyph)), 0.30, Vector3(x, 0, 0.16), false)
 
 	Scenery.box(self, Vector3(0.76, 0.16, 1.46), Vector3(1.55, 0.16, 0.50), slate)
-	for x in [1.22, 1.88]:
+	# 464: the channel posts' inner faces sat on the trough side faces at
+	# 0.00 mm (136 cm2 strip); moved 10 mm outward, the look is unchanged.
+	for x in [1.21, 1.89]:
 		Scenery.box(self, Vector3(0.10, 0.14, 1.46), Vector3(x, 0.30, 0.50), mortar)
 	channel = Node3D.new()
 	add_child(channel)

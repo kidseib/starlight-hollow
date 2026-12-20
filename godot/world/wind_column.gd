@@ -37,7 +37,10 @@ func build(at: Vector3, ground: float, height := CAP) -> void:
 	var leaf := Scenery.material(Color("#a8d06a"), 0.10)
 	# The rising air itself: one soft cylinder, alpha, unshaded, no shadow. It is
 	# the cheapest way to show the volume the child is riding.
-	var body := Scenery.column(self, RADIUS * 0.94, height, Vector3(0, height * 0.5, 0), _air_material(), 14)
+	# 464: the body's bottom cap and the short foot column's bottom cap shared
+	# the base plane at 0.00 mm (69,582 cm2). The body now starts 4 mm above
+	# the base, inside the foot column; the top height is unchanged.
+	var body := Scenery.column(self, RADIUS * 0.94, height - 0.004, Vector3(0, 0.004 + (height - 0.004) * 0.5, 0), _air_material(), 14)
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	veil = body
 	# Three rings climb and turn at different speeds, so the column reads as air

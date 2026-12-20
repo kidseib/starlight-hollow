@@ -1656,12 +1656,17 @@ func _add_wind_perch(at: Vector3) -> void:
 	# a stepped plinth, corner pilasters, two string courses, a bracketed capital
 	# and the landing cap. Only the collision box below is solid.
 	var dark := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.55), 0.98)
+	# 464: the stacked boxes and the corner columns shared caps at 0.00 mm
+	# (plinth top vs box 2 bottom 148,996 cm2; box 2 top vs body bottom
+	# 129,600 cm2; four column caps 2,217 / 1,908 cm2 each). Each upper part
+	# now starts 5-10 mm inside the part below, so the buried cap is not
+	# coplanar; every visible outer face and the top height stay the same.
 	Scenery.box(wind_perch, Vector3(4.1, 0.55, 4.1), Vector3(0, 0.275, 0), dark)
-	Scenery.box(wind_perch, Vector3(3.86, 0.45, 3.86), Vector3(0, 0.775, 0), stone)
-	Scenery.box(wind_perch, Vector3(3.6, HEIGHT - 1.35, 3.6), Vector3(0, 1.0 + (HEIGHT - 1.35) * 0.5, 0), stone)
+	Scenery.box(wind_perch, Vector3(3.86, 0.455, 3.86), Vector3(0, 0.7725, 0), stone)
+	Scenery.box(wind_perch, Vector3(3.6, HEIGHT - 1.35 + 0.005, 3.6), Vector3(0, 1.0 + (HEIGHT - 1.35) * 0.5 - 0.0025, 0), stone)
 	for cx in [-1.60, 1.60]:
 		for cz in [-1.60, 1.60]:
-			Scenery.column(wind_perch, 0.28, HEIGHT - 1.15, Vector3(cx, 1.0 + (HEIGHT - 1.15) * 0.5, cz), pale, 8)
+			Scenery.column(wind_perch, 0.28, HEIGHT - 1.15 + 0.010, Vector3(cx, 1.0 + (HEIGHT - 1.15) * 0.5 - 0.005, cz), pale, 8)
 			Scenery.box(wind_perch, Vector3(0.70, 0.34, 0.70), Vector3(cx, HEIGHT - 0.55, cz), dark)
 	for band_y in [2.6, 4.7]:
 		Scenery.box(wind_perch, Vector3(3.84, 0.26, 3.84), Vector3(0, band_y, 0), pale)

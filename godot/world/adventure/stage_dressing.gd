@@ -13,6 +13,12 @@ extends RefCounted
 const PLATE_MIN_WIDTH := 1.6
 const PLATE_MAX_WIDTH := 9.0
 const PLATE_MAX_HEIGHT := 1.0
+## 464: every slab stands 4 mm above its authored plate's base plane. The
+## Peaks measure bridge had a slab top 0.97 mm below the bridge stub/lip top
+## (4,762.74 + 3,164.50 cm2 within 1 mm); the lift puts the slab top 2-5 mm
+## clear of that plane. All slabs move together, so their own 4 mm separation
+## is unchanged.
+const SLAB_LIFT := 0.004
 
 
 ## Sweeps an imported layer the child can currently see: warms its materials and
@@ -152,7 +158,7 @@ static func _replace_plates(root: Node3D, stone: Color, seed_value: int, visible
 		var width: float = maxf(group["width"], maxf(union.size.x, union.size.z))
 		var height: float = maxf(union.size.y, 0.18)
 		var radius := minf(width * 0.5, PLATE_MAX_WIDTH * 0.5)
-		var base_y: float = union.position.y
+		var base_y: float = union.position.y + SLAB_LIFT
 		var covered := false
 		for other_slab in existing:
 			var od: float = Vector2(center.x - float(other_slab["pos"].x), center.z - float(other_slab["pos"].y)).length()

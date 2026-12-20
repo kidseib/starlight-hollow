@@ -80,6 +80,33 @@ func _scenario() -> void:
 		if zone == "falls":
 			var fl := _find_ledge_line(tree)
 			_check(fl.is_empty(), "zone falls FindLedge top faces clear of each other%s" % ("" if fl.is_empty() else ": " + fl))
+			var wp := _named_children_pairs_line(tree, "WindPerch", COPLANAR_TOL_M, "WindPerch")
+			_check(wp.is_empty(), "zone falls WindPerch faces clear of each other%s" % ("" if wp.is_empty() else ": " + wp))
+			var wc := _named_children_pairs_line(tree, "WindColumn", COPLANAR_TOL_M, "WindColumn")
+			_check(wc.is_empty(), "zone falls WindColumn faces clear of each other%s" % ("" if wc.is_empty() else ": " + wc))
+			var ls := _named_children_pairs_line(tree, "LedgeShelf", COPLANAR_TOL_M, "LedgeShelf")
+			_check(ls.is_empty(), "zone falls LedgeShelf faces clear of each other%s" % ("" if ls.is_empty() else ": " + ls))
+			var cw := _named_children_pairs_line(tree, "CountingWheel", COPLANAR_TOL_M, "CountingWheel", 0.0025)
+			_check(cw.is_empty(), "zone falls CountingWheel planks and plaques clear of each other%s" % ("" if cw.is_empty() else ": " + cw))
+			var rotor := _rotor_line(tree)
+			_check(rotor.is_empty(), "zone falls mill wheel paddle and divider faces clear%s" % ("" if rotor.is_empty() else ": " + rotor))
+		if zone == "grove":
+			var pp := _pad_vs_walkable_line(tree, "PopPad0")
+			_check(pp.is_empty(), "zone grove PopPad0 base clear of Walkable%s" % ("" if pp.is_empty() else ": " + pp))
+			var qt := _named_children_pairs_line(tree, "QuestTarget", COPLANAR_TOL_M, "QuestTarget")
+			_check(qt.is_empty(), "zone grove QuestTarget faces clear of each other%s" % ("" if qt.is_empty() else ": " + qt))
+		if zone == "peaks":
+			var br := _peaks_bridge_line(tree)
+			_check(br.is_empty(), "zone peaks measure bridge faces clear of each other%s" % ("" if br.is_empty() else ": " + br))
+			var bs := _peaks_bridge_slab_line(tree)
+			_check(bs.is_empty(), "zone peaks measure bridge clear of puzzle stage slabs%s" % ("" if bs.is_empty() else ": " + bs))
+		if zone == "words":
+			var ss := _storysong_line(tree)
+			_check(ss.is_empty(), "zone words StorysongStage oak and gold faces clear%s" % ("" if ss.is_empty() else ": " + ss))
+			var sp := _story_page_line(tree)
+			_check(sp.is_empty(), "zone words story page halves clear of each other%s" % ("" if sp.is_empty() else ": " + sp))
+			var pf := _named_children_pairs_line(tree, "PagePuffStory", COPLANAR_TOL_M, "PagePuffStory", 0.004)
+			_check(pf.is_empty(), "zone words PagePuffStory faces clear of each other%s" % ("" if pf.is_empty() else ": " + pf))
 		if zone == "cove":
 			var lh := _lighthouse_line(tree)
 			_check(lh.is_empty(), "zone cove lighthouse gallery disc clear of Whitewash%s" % ("" if lh.is_empty() else ": " + lh))
@@ -268,6 +295,10 @@ func _clip_area_2d(A: Array, B: Array) -> float:
 ## First coplanar / near-coplanar overlapping triangle pair between two triangle
 ## lists, as a failure line with both object names, or "" when clear.
 func _coplanar_pair(tris_a: Array, tris_b: Array, tol_m: float, label: String) -> String:
+	return _coplanar_pair_min(tris_a, tris_b, tol_m, label, MIN_OVERLAP_M2)
+
+
+func _coplanar_pair_min(tris_a: Array, tris_b: Array, tol_m: float, label: String, min_area: float) -> String:
 	if tris_a.is_empty() or tris_b.is_empty():
 		return ""
 	var same := is_same(tris_a, tris_b)
@@ -350,7 +381,7 @@ func _coplanar_pair(tris_a: Array, tris_b: Array, tol_m: float, label: String) -
 				pa.append(Vector2(qa.dot(u), qa.dot(v)))
 				pb.append(Vector2(qb.dot(u), qb.dot(v)))
 			var area := _clip_area_2d(pa, pb)
-			if area >= MIN_OVERLAP_M2:
+			if area >= min_area:
 				var sample: Vector3 = (ta[0] + ta[1] + ta[2] + tb[0] + tb[1] + tb[2]) / 6.0
 				return "%s: coplanar faces %.2f mm apart over %.2f cm2 at (%.2f, %.2f, %.2f)" % [label, sep * 1000.0, area * 10000.0, sample.x, sample.y, sample.z]
 	return ""
@@ -566,6 +597,189 @@ func _wishing_line(tree: Node) -> String:
 				var line := _coplanar_pair(_node_tris(parts[i]), _node_tris(parts[j]), COPLANAR_TOL_M, "wishing_lantern %s vs %s" % [String((parts[i] as MeshInstance3D).name), String((parts[j] as MeshInstance3D).name)])
 				if not line.is_empty():
 					return line
+	return ""
+
+
+# ---------- 464 helpers ------------------------------------------------------
+
+func _collect_mesh_nodes(root: Node, out: Array) -> void:
+	for c in root.get_children():
+		var mi := c as MeshInstance3D
+		if mi != null and mi.mesh != null and mi.is_visible_in_tree() and not (mi.is_in_group("contact_shadow") or String(mi.name).begins_with("ContactShadow")):
+			out.append(mi)
+		_collect_mesh_nodes(c, out)
+
+
+func _all_tris(nodes: Array) -> Array:
+	var out: Array = []
+	for mi: MeshInstance3D in nodes:
+		out.append_array(_node_tris(mi))
+	return out
+
+
+func _pairs_line(nodes: Array, tol: float, label: String) -> String:
+	for i in nodes.size():
+		for j in range(i + 1, nodes.size()):
+			var a := nodes[i] as MeshInstance3D
+			var b := nodes[j] as MeshInstance3D
+			var line := _coplanar_pair(_node_tris(a), _node_tris(b), tol, "%s %s and %s" % [label, String(a.name), String(b.name)])
+			if not line.is_empty():
+				return line
+	return ""
+
+
+## Same as _pairs_line but only reports an overlap at least `min_area_m2`.
+func _pairs_line_min(nodes: Array, tol: float, label: String, min_area_m2: float) -> String:
+	for i in nodes.size():
+		for j in range(i + 1, nodes.size()):
+			var a := nodes[i] as MeshInstance3D
+			var b := nodes[j] as MeshInstance3D
+			var line := _coplanar_pair_min(_node_tris(a), _node_tris(b), tol, "%s %s and %s" % [label, String(a.name), String(b.name)], min_area_m2)
+			if not line.is_empty():
+				return line
+	return ""
+
+
+func _named_children_pairs_line(tree: Node, node_name: String, tol: float, label: String, min_area_m2 := 0.0) -> String:
+	var holder := tree.find_child(node_name, true, false) as Node3D
+	if holder == null or not holder.is_visible_in_tree():
+		return ""
+	var nodes: Array = []
+	_collect_mesh_nodes(holder, nodes)
+	if min_area_m2 > 0.0:
+		return _pairs_line_min(nodes, tol, label, min_area_m2)
+	return _pairs_line(nodes, tol, label)
+
+
+func _named_direct_children_pairs_line(tree: Node, node_name: String, tol: float, label: String) -> String:
+	var holder := tree.find_child(node_name, true, false) as Node3D
+	if holder == null or not holder.is_visible_in_tree():
+		return ""
+	var nodes: Array = []
+	for c in holder.get_children():
+		var mi := c as MeshInstance3D
+		if mi != null and mi.mesh != null and mi.is_visible_in_tree():
+			nodes.append(mi)
+	return _pairs_line(nodes, tol, label)
+
+
+func _rotor_line(tree: Node) -> String:
+	var holder := tree.find_child("WheelRotor", true, false) as Node3D
+	if holder == null or not holder.is_visible_in_tree():
+		return ""
+	var oak := holder.find_child("Rotor_Mill_oak", true, false) as MeshInstance3D
+	var paddle := holder.find_child("Rotor_Sawn_paddle", true, false) as MeshInstance3D
+	if oak == null or paddle == null:
+		return ""
+	return _coplanar_pair(_node_tris(oak), _node_tris(paddle), COPLANAR_TOL_M, "WheelRotor Rotor_Mill_oak and Rotor_Sawn_paddle")
+
+
+func _pad_vs_walkable_line(tree: Node, pad_name: String) -> String:
+	var pad := tree.find_child(pad_name, true, false) as Node3D
+	if pad == null or not pad.is_visible_in_tree():
+		return ""
+	# Only the current zone's ground is visible; earlier Walkable nodes belong
+	# to zones that are hidden right now.
+	var walk: MeshInstance3D = null
+	for c in tree.find_children("Walkable", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi != null and mi.mesh != null and mi.is_visible_in_tree():
+			walk = mi
+			break
+	if walk == null:
+		return ""
+	var nodes: Array = []
+	_collect_mesh_nodes(pad, nodes)
+	if nodes.is_empty():
+		return ""
+	# 464: the pad base sat on the ground at 0.02 mm; the fix lifts the base
+	# 4 mm, so a 1 mm near-coplanar tolerance catches the old stack and clears
+	# the new one.
+	return _coplanar_pair_min(_all_tris(nodes), _node_tris(walk), 0.001, "%s vs Walkable" % pad_name, 0.01)
+
+
+func _peaks_bridge_line(tree: Node) -> String:
+	var stage := tree.find_child("peaks-puzzles", true, false) as Node3D
+	if stage == null:
+		return ""
+	var closed: Node3D = null
+	for c in stage.find_children("Puzzle0Closed", "Node3D", true, false):
+		var n := c as Node3D
+		if n != null and n.is_visible_in_tree():
+			closed = n
+			break
+	if closed == null:
+		return ""
+	var nodes: Array = []
+	for c in closed.find_children("measure-bridge-static*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi != null and mi.mesh != null and mi.is_visible_in_tree():
+			nodes.append(mi)
+	return _pairs_line(nodes, COPLANAR_TOL_M, "measure bridge")
+
+
+func _peaks_bridge_slab_line(tree: Node) -> String:
+	var stage := tree.find_child("peaks-puzzles", true, false) as Node3D
+	if stage == null:
+		return ""
+	var closed: Node3D = null
+	for c in stage.find_children("Puzzle0Closed", "Node3D", true, false):
+		var n := c as Node3D
+		if n != null and n.is_visible_in_tree():
+			closed = n
+			break
+	if closed == null:
+		return ""
+	var static3: MeshInstance3D = null
+	for c in closed.find_children("measure-bridge-static3", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi != null and mi.mesh != null and mi.is_visible_in_tree():
+			static3 = mi
+			break
+	if static3 == null:
+		return ""
+	var slabs: Array = []
+	for node in closed.find_children("*", "Node3D", true, false):
+		var holder := node as Node3D
+		if holder == null or not holder.has_meta("stage_slab"):
+			continue
+		var self_mi := holder as MeshInstance3D
+		if self_mi != null and self_mi.mesh != null:
+			slabs.append(self_mi)
+		for c in holder.find_children("*", "MeshInstance3D", true, false):
+			var cm := c as MeshInstance3D
+			if cm != null and cm.mesh != null:
+				slabs.append(cm)
+	for slab_mi: MeshInstance3D in slabs:
+		# 464: the slab top sat 0.97 mm from the bridge wood plane; the fix
+		# lifts every slab 4 mm, so the guard needs a 1.5 mm near-coplanar margin.
+		var line := _coplanar_pair(_node_tris(slab_mi), _node_tris(static3), 0.0015, "measure-bridge stage slab %s vs measure-bridge-static3" % String(slab_mi.name))
+		if not line.is_empty():
+			return line
+	return ""
+
+
+func _storysong_line(tree: Node) -> String:
+	var oak := tree.find_child("Stage_Stage_oak", true, false) as MeshInstance3D
+	var gold := tree.find_child("Stage_Story_gold", true, false) as MeshInstance3D
+	if oak == null or gold == null or not oak.is_visible_in_tree():
+		return ""
+	return _coplanar_pair(_node_tris(oak), _node_tris(gold), COPLANAR_TOL_M, "StorysongStage Stage_Stage_oak vs Stage_Story_gold")
+
+
+func _story_page_line(tree: Node) -> String:
+	for node in tree.find_children("story_page", "Node3D", true, false):
+		var holder := node as Node3D
+		if holder == null or not holder.is_visible_in_tree():
+			continue
+		var nodes: Array = []
+		for c in holder.get_children():
+			var mi := c as MeshInstance3D
+			if mi != null and mi.mesh != null and mi.is_visible_in_tree():
+				nodes.append(mi)
+		var line := _pairs_line(nodes, COPLANAR_TOL_M, "story_page")
+		if not line.is_empty():
+			return line
 	return ""
 
 

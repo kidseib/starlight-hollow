@@ -640,7 +640,10 @@ func _build_pads() -> void:
 		node.name = "PopPad%d" % pads.size()
 		add_child(node)
 		node.position = at
-		Scenery.column(node, 0.66, 0.10, Vector3(0, 0.05, 0), Scenery.material(Color("#c9a881")), 18)
+		# 464: the pad base shared the ground plane at 0.02 mm (13,408.56 cm2).
+		# The visual base starts 4 mm above the ground; the node position (the
+		# pop trigger) and the pad top stay as they were.
+		Scenery.column(node, 0.66, 0.096, Vector3(0, 0.052, 0), Scenery.material(Color("#c9a881")), 18)
 		Scenery.ring(node, 0.60, 0.045, Vector3(0, 0.12, 0), Scenery.material(Color("#fff0a6"), 1.1)).rotation.x = PI * 0.5
 		Scenery.orb(node, 0.14, Vector3(0, 0.22, 0), Scenery.material(Color("#fff8cf"), 1.3))
 		pads.append({"node": node, "used": false})

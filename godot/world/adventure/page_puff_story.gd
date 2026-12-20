@@ -69,7 +69,9 @@ func _build_stand() -> void:
 	# reads as a place to walk up to, not another sign.
 	Scenery.box(self, Vector3(2.0, 0.12, 0.72), Vector3(0, 0.06, 0), dark_wood)
 	for x in [-0.82, 0.82]:
-		Scenery.box(self, Vector3(0.12, 0.86, 0.12), Vector3(x, 0.46, 0.16), wood)
+		# 464: the two post tops sat on the shelf bottom at 0.00 mm (144 cm2
+		# each). The posts now reach 10 mm up into the shelf.
+		Scenery.box(self, Vector3(0.12, 0.87, 0.12), Vector3(x, 0.465, 0.16), wood)
 		Scenery.box(self, Vector3(0.10, 0.36, 0.10), Vector3(x * 0.82, 0.78, -0.15), wood)
 	Scenery.box(self, Vector3(1.92, 0.08, 0.54), Vector3(0, 0.93, 0), wood)
 	Scenery.box(self, Vector3(1.84, 0.06, 0.08), Vector3(0, 1.68, -0.20), dark_wood)

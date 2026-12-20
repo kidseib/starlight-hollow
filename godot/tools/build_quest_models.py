@@ -160,9 +160,14 @@ def story_page():
     cover = material("page_cover", (0.35, 0.22, 0.34), 0.72)
     gold = material("page_gold", (1.0, 0.74, 0.30), 0.35, 0.25, (1.0, 0.55, 0.12), 1.2)
     for side in (-1, 1):
-        page = cube("page_%d" % side, (0.33 * side, 0.50, 0), (0.62, 0.78, 0.035), paper, 0.025)
+        # 464: the two page halves shared top/bottom planes at 0.00 mm (19.17
+        # cm2) and the two cover halves at 0.00 mm (298.83 cm2) where they meet
+        # under the spine. The left half sits 2 mm lower; the overlap is hidden
+        # by the spine box.
+        dz = -0.002 if side < 0 else 0.0
+        page = cube("page_%d" % side, (0.33 * side, 0.50, dz), (0.62, 0.78, 0.035), paper, 0.025)
         page.rotation_euler = (0, 0, math.radians(-8 * side))
-        cover_obj = cube("cover_%d" % side, (0.33 * side, 0.48, -0.045), (0.68, 0.84, 0.035), cover, 0.035)
+        cover_obj = cube("cover_%d" % side, (0.33 * side, 0.48, -0.045 + dz), (0.68, 0.84, 0.035), cover, 0.035)
         cover_obj.rotation_euler = (0, 0, math.radians(-8 * side))
         for row in range(3):
             cube("line_%d_%d" % (side, row), (0.33 * side, 0.30 + row * 0.18, 0.03), (0.44, 0.018, 0.012), cover, 0.006)

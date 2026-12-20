@@ -120,7 +120,9 @@ box("BackWall", (4.25, 0.24, 2.90), (0, 1.36, 2.02), velvet_dark, 0.025, bucket=
 for side in (-1, 1):
     cylinder("Post%d" % int(side), (side * 2.15, 0.95, 2.10), 0.24, 3.72, oak, 10, bucket=static)
     box("PostFoot%d" % int(side), (0.62, 0.62, 0.28), (side * 2.15, 0.95, 0.34), stone, 0.035, bucket=static)
-    box("PostCap%d" % int(side), (0.48, 0.48, 0.22), (side * 2.15, 0.95, 4.00), gold, 0.025, bucket=static)
+    # 464: the cap top and the TopBeam top shared z 4.11 at 0.00 mm (4,232 cm2
+    # across the oak/gold pair). The cap now stands 6 mm proud of the beam top.
+    box("PostCap%d" % int(side), (0.48, 0.48, 0.22), (side * 2.15, 0.95, 4.006), gold, 0.025, bucket=static)
 box("TopBeam", (4.86, 0.34, 0.34), (0, 0.95, 3.94), oak, 0.035, bucket=static)
 box("TopTrim", (4.92, 0.20, 0.10), (0, 0.80, 4.12), gold, 0.012, bucket=static)
 

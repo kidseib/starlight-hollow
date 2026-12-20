@@ -258,7 +258,9 @@ func _word_arch() -> void:
 		Scenery.box(target_node, Vector3(0.30, 2.65, 0.30), Vector3(1.35 * side, 1.32, 0), wood)
 		Scenery.orb(target_node, 0.18, Vector3(1.35 * side, 2.72, 0), gold)
 	Scenery.box(target_node, Vector3(3.05, 0.28, 0.32), Vector3(0, 2.54, 0), wood)
-	Scenery.box(target_node, Vector3(2.55, 0.20, 0.12), Vector3(0, 2.30, 0.18), cream)
+	# 464: the cream sign board's top face sat on the beam's bottom face at
+	# 0.00 mm (1,019.99 cm2). It now reaches 5 mm up into the beam.
+	Scenery.box(target_node, Vector3(2.55, 0.20, 0.12), Vector3(0, 2.305, 0.18), cream)
 	for i in definition.items.size():
 		var socket := Node3D.new()
 		socket.name = "Socket%d" % i

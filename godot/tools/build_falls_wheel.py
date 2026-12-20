@@ -216,7 +216,10 @@ for i in range(12):
     # its mill-bucket read from the front, where one angle alone is edge-on.
     box("Paddle%d" % i, (0.50, 0.58, 0.12), (x, wheel_y, z), oak_light, 0.014,
         (0, angle, 0), bucket=rotor_parts)
-    box("PaddleDivider%d" % i, (0.10, 0.58, 0.52),
+    # 464: the divider's two faces sat on the paddle's faces at 0.01 mm
+    # (3,219.79 cm2 across the 12 paddles). The divider is 4 mm thinner on each
+    # face, hidden inside the paddle at the join.
+    box("PaddleDivider%d" % i, (0.10, 0.57, 0.52),
         (math.sin(angle) * 0.98, wheel_y, wheel_z + math.cos(angle) * 0.98), oak, 0.010,
         (0, angle, 0), bucket=rotor_parts)
     # Two brackets tie each paddle to the rims instead of letting it float.
