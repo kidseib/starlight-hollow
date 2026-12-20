@@ -170,7 +170,28 @@ trees).
 
 ## 5. Full Windows suite
 
-PENDING_SUITE_LINE
+`qa.ps1 -Out build/qa/471` on the committed clean tree
+`de9b56e874951f732d8122e7050ad5fc29c55f27` (this audit's record commit; the
+follow-up docs commit after it only edits this file), log
+`godot/build/qa/471-suite.log`, summary `godot/build/qa/471/suite-summary.txt`:
+
+- suite run 2026-12-20 05:55:27 UTC
+- `commit=de9b56e874951f732d8122e7050ad5fc29c55f27`
+- `tree=clean`
+- `entries=91` (91 `ok` lines, 0 `FAIL` lines)
+- `pass-lines=4455` (baseline 4,455, unchanged)
+- `fail-lines=0`
+- `exit=0`
+- `verdict=SUITE PASSED`
+- only expected crash: `guard_fixture (expected loud crash: exit=1
+  failures=2)`. Relevant entries: `hollow_chapter (0 failures)`,
+  `island_hours (0 failures)`, `flicker (0 failures)`, `quest (0 failures)`,
+  `quest_campaign (0 failures)`, `adventure (0 failures)`. The first log line
+  is the environment probe "Unable to open Android 'build-tools' directory."
+  (no export was made). The owner warning in §3.4 appears in the suite logs
+  (12 suite logs contain `owner 'paper-boat'`: adventure, arrival_view,
+  art_style, flicker, hollow_chapter, island_hours, look_cuts_3, quest,
+  quest_campaign, reachability, w09_setpieces, zone_puffs).
 
 ## 6. Claims 470 did not prove itself
 
