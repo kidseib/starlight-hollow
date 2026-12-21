@@ -122,8 +122,15 @@ for side in (-1, 1):
     box("PostFoot%d" % int(side), (0.62, 0.62, 0.28), (side * 2.15, 0.95, 0.34), stone, 0.035, bucket=static)
     # 464: the cap top and the TopBeam top shared z 4.11 at 0.00 mm (4,232 cm2
     # across the oak/gold pair). The cap now stands 6 mm proud of the beam top.
-    box("PostCap%d" % int(side), (0.48, 0.48, 0.22), (side * 2.15, 0.95, 4.006), gold, 0.025, bucket=static)
-box("TopBeam", (4.86, 0.34, 0.34), (0, 0.95, 3.94), oak, 0.035, bucket=static)
+    # 501: the cap (z 3.896..4.116) sank 64 mm into the post top (z 3.96), so
+    # its bottom face crossed the post cylinder side in a ring at each top
+    # corner. The cap now sits on the post top: 150 mm tall, bottom 3.961
+    # (1 mm above the post top 3.960), top 4.111 (1 mm above the beam top).
+    box("PostCap%d" % int(side), (0.48, 0.48, 0.150), (side * 2.15, 0.95, 4.036), gold, 0.025, bucket=static)
+# 501: the 4.86 m beam ran through both 0.48 m caps (cap inner face x 1.91),
+# so the beam top plane at 4.110 crossed the cap sides and sat 8.04 mm from
+# the cap tops. It now ends at the cap inner faces: x -1.91..1.91, no overlap.
+box("TopBeam", (3.82, 0.34, 0.34), (0, 0.95, 3.94), oak, 0.035, bucket=static)
 # 496: the gold roof trim sat at z 4.12 (4.07..4.17) with the oak top beam's top
 # at 4.11, so the trim's lower 40 mm was buried in the beam and the two boxes
 # crossed along a 3.86 m line on the beam's front face (and under both post
@@ -141,7 +148,11 @@ for side, name in ((-1, "CurtainL"), (1, "CurtainR")):
     for fold in (-1, 0, 1):
         box("%sFold%d" % (name, fold + 1), (0.22, 0.08, 2.68),
             (side * 1.70 + fold * 0.34, 0.71, 2.18), velvet_dark, 0.02, bucket=static)
-box("Valance", (4.10, 0.18, 0.54), (0, 0.82, 3.60), velvet, 0.045, bucket=static)
+# 501: the valance (z 3.33..3.87) overlapped the beam (bottom z 3.77) by
+# 100 mm, so the beam's bottom plane cut the valance face. Its top now meets
+# the beam underside: z 3.33..3.77 (center 3.55, height 0.44). The bottom
+# edge stays at 3.33, 50 mm clear of the gold ArchTop (top 3.28).
+box("Valance", (4.10, 0.18, 0.44), (0, 0.82, 3.55), velvet, 0.045, bucket=static)
 # The valance is deliberately clean: earlier hanging swags filled the
 # opening and read as balloons in front of the painted triptych.
 # A shallow inner arch frames the stage opening without hiding the ray target.
