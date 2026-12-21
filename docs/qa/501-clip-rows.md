@@ -86,7 +86,7 @@ listed below; they come from Frame_Brass and Frame oak, not from a new asset).
   tide door/slate 4.21 mm 57 cm².
 - Rows after: 0 roof, 0 coplanar for every lighthouse node.
   Zone coplanar 64 → 61, roof pairs 25 → 14.
-- GLB: tris 8112 → 8256, verts 14365 → 14561, bytes 516320 → 528900
+- GLB: tris 8112 → 8200, verts 14365 → 14465, bytes 516320 → 520048
   (from the last cove build; slice caps added at every band).
 - Guard: 458 flicker lighthouse gallery-disc line, stone/slate/window line,
   Storysong oak/gold line all PASS.
