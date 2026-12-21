@@ -9,6 +9,10 @@ var solved: Dictionary = {}
 var stars: Dictionary = {}
 var discoveries: Dictionary = {}
 var collected: Dictionary = {}
+## 508: FunPass orbs the child has taken, keyed "zone:index" (meadow, grove,
+## words). Kept apart from `collected` on purpose: `collected` is Prism
+## sparkles and `sparkles()` prices counts it, so orbs must not inflate it.
+var orbs: Dictionary = {}
 var ended := false
 var pages: Dictionary = {}
 ## Character moments that earn a Codex story page but are not lesson puzzles.
@@ -130,6 +134,11 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		for i in content.zones[id].sparkles.size():
 			sparkle_ids["%s:%d" % [id, i]] = true
 	collected = _known_ids(latest.get("collected"), sparkle_ids)
+	var orb_ids := {}
+	for orb_zone in ["meadow", "grove", "words"]:
+		for orb_i in 40:
+			orb_ids["%s:%d" % [orb_zone, orb_i]] = true
+	orbs = _known_ids(latest.get("orbs"), orb_ids)
 	story_pages = _known_ids(latest.get("story_pages"), STORY_PAGE_IDS)
 	var saved_pages: Variant = latest.get("pages")
 	if saved_pages is Dictionary:
@@ -211,7 +220,7 @@ func write() -> void:
 		return
 	file.store_string(JSON.stringify({
 		"version": 1, "revision": revision, "profile": profile, "zone": zone, "ended": ended,
-		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "story_pages": story_pages.keys(), "collected": collected.keys(),
+		"solved": solved.keys(), "stars": stars.keys(), "discoveries": discoveries.keys(), "pages": pages, "story_pages": story_pages.keys(), "collected": collected.keys(), "orbs": orbs.keys(),
 		"story": story.keys(), "lantern_ways": lantern_ways.keys(), "return_lights": return_lights.keys(),
 		"hours": hours,
 		"quests": quests.keys(), "quest_items": quest_items.keys(),

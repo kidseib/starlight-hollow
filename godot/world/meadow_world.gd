@@ -280,6 +280,7 @@ func _build_water() -> void:
 			continue
 		var pad := _add_scene("res://assets/nature/Lilypad.glb", at, pad_scale, pad_yaw, false)
 		pad.scale.y = 0.2
+	var reed_occluders: Array = []
 	for i in 24:
 		var angle := rng.randf() * TAU
 		var radius := 6.4 + rng.randf() * 2.0
@@ -293,6 +294,26 @@ func _build_water() -> void:
 			continue
 		var reed := _add_scene("res://assets/nature/Plant_4.glb", at, reed_scale, reed_yaw)
 		reed.scale.y *= 1.8
+		reed_occluders.append([at, reed_scale])
+	# 508: the tall reed clumps are visual only, so the chase camera used to sit
+	# inside their leaves and hide the child. One camera-only body on layer 8
+	# (bit 128) gives the chase sphere cast a trunk per clump to pull in against;
+	# the child's own mask is layer 1, so she still walks between them.
+	var reed_guard := StaticBody3D.new()
+	reed_guard.name = "ReedCameraOccluder"
+	reed_guard.collision_layer = 128
+	reed_guard.collision_mask = 0
+	for entry: Array in reed_occluders:
+		var reed_at: Vector3 = entry[0]
+		var reed_size: float = entry[1]
+		var reed_shape := CollisionShape3D.new()
+		var reed_cylinder := CylinderShape3D.new()
+		reed_cylinder.radius = 0.85 * reed_size
+		reed_cylinder.height = 3.0
+		reed_shape.shape = reed_cylinder
+		reed_shape.position = Vector3(reed_at.x, height_at(reed_at.x, reed_at.z) + 1.3, reed_at.z)
+		reed_guard.add_child(reed_shape)
+	add_child(reed_guard)
 
 
 func _build_path_details() -> void:
@@ -2171,6 +2192,53 @@ func _build_pond_bridge() -> void:
 		rim.position = at
 		add_child(rim)
 	_build_pond_rim_stones(rim_spots)
+	# 508: the pond edge at the bridge. The rim posts used to be skipped for the
+	# whole 6 m bridge corridor, which left the pond open beside both ramp ends:
+	# a child stepped in there, then the rim posts inside stopped forward while
+	# strafe still moved. Three short seal boxes close the rim on each side of
+	# the bridge, and two rail boxes along the deck give the visible parapets a
+	# collider so the child cannot step off the deck into the water either.
+	var edge := StaticBody3D.new()
+	edge.name = "PondEdgeGuard"
+	edge.collision_layer = 1
+	edge.collision_mask = 0
+	edge.position = PondBridgeFrame.CENTRE
+	edge.rotation.y = PondBridgeFrame.YAW
+	for spec: Array in [
+		[Vector3(8.2, 0.90, 0.12), Vector3(0.0, 0.50, 1.74)],
+		[Vector3(8.2, 0.90, 0.12), Vector3(0.0, 0.50, -1.74)],
+		[Vector3(1.20, 1.55, 2.00), Vector3(3.85, 0.34, 2.30)],
+		[Vector3(1.50, 1.55, 2.00), Vector3(-4.85, 0.34, 2.30)],
+		[Vector3(1.00, 1.55, 1.50), Vector3(4.95, 0.34, -2.25)],
+	]:
+		var box := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = spec[0]
+		box.shape = shape
+		box.position = spec[1]
+		edge.add_child(box)
+	add_child(edge)
+	# 508: camera-only occluder for the bridge body (layer 8): the visible
+	# parapets, the deck underside and the arch, so the chase camera pulls in
+	# instead of sitting inside the planks when the child is on or beside it.
+	var arch := StaticBody3D.new()
+	arch.name = "PondBridgeCameraOccluder"
+	arch.collision_layer = 128
+	arch.collision_mask = 0
+	arch.position = PondBridgeFrame.CENTRE + Vector3(0, -0.08, 0)
+	arch.rotation.y = PondBridgeFrame.YAW
+	for spec: Array in [
+		[Vector3(8.2, 0.95, 0.24), Vector3(0.0, 0.50, 1.75)],
+		[Vector3(8.2, 0.95, 0.24), Vector3(0.0, 0.50, -1.75)],
+		[Vector3(8.2, 1.50, 3.20), Vector3(0.0, -0.80, 0.0)],
+	]:
+		var box := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = spec[0]
+		box.shape = shape
+		box.position = spec[1]
+		arch.add_child(box)
+	add_child(arch)
 
 
 ## The rim colliders were invisible posts: a child saw a sharp water edge with

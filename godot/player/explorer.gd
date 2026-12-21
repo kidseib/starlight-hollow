@@ -293,6 +293,10 @@ const CAM_DISTANCE := 4.0
 const CAM_HEIGHT := 1.8
 const CAM_SIDE := 0.85
 const CAM_MIN_BODY := 1.1
+## 508: layer 8 (bit 128) holds camera-only occluders: the bridge parapets and
+## the tall reed clumps. The child walks through them (her body mask is layer
+## 1); the chase sphere cast below sees them too and pulls the camera in.
+const CAMERA_OCCLUDER_LAYER := 128
 ## 489: the chase arm pulls in at once when scenery crosses the line of sight
 ## and eases back out over about a second. Before, the push-out snapped back
 ## in four frames, so turning past a post made the camera bounce in and out.
@@ -1572,7 +1576,7 @@ func _update_chase_camera(delta: float) -> void:
 		var space := get_world_3d().direct_space_state
 		var query := PhysicsShapeQueryParameters3D.new()
 		query.shape = _cam_sphere
-		query.collision_mask = 1
+		query.collision_mask = 1 | CAMERA_OCCLUDER_LAYER
 		query.exclude = [get_rid()]
 		query.transform = Transform3D(Basis(), head)
 		query.motion = desired - head

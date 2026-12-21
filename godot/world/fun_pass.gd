@@ -572,6 +572,8 @@ func _portal_safe_at(island: Node3D, cx: float, cz: float, elevated: bool) -> bo
 
 
 func _create_pickup(at: Vector3, big: bool, crouch_only := false) -> void:
+	var key := "%s:%d" % [zone_id, pickups.size()]
+	var saved_taken := save != null and save.orbs.has(key)
 	var node := Node3D.new()
 	node.name = "FunPickup%d" % pickups.size()
 	add_child(node)
@@ -593,9 +595,15 @@ func _create_pickup(at: Vector3, big: bool, crouch_only := false) -> void:
 	target.zapped.connect(_take_pickup.bind(pickups.size()))
 	if OS.get_environment("STARLIGHT_QA_NO_PREMERGE") != "1":
 		StaticBatch.merge_group(node)
-	pickups.append({"node": node, "base": node.position, "taken": false, "big": big, "target": target, "walk_in": walk_in, "crouch_only": crouch_only})
+	pickups.append({"node": node, "base": node.position, "taken": saved_taken, "big": big, "target": target, "walk_in": walk_in, "crouch_only": crouch_only, "key": key})
 	if crouch_only:
 		_build_crouch_cover(at)
+	if saved_taken:
+		# 508: taken on an earlier visit. No orb and no target, and it counts in
+		# this visit's tally so the HUD number always matches the save file.
+		node.visible = false
+		target.collision_layer = 0
+		taken_count += 1
 
 
 ## 340: a low four-post wooden ledge over the crouch pickup. It is visual only
@@ -774,6 +782,11 @@ func _take_pickup(index: int) -> void:
 	if bool(item.get("crouch_only", false)) and is_instance_valid(player) and not player.crouching:
 		return
 	item.taken = true
+	if save != null and item.has("key"):
+		# 508: written the moment the orb is taken, so an abrupt exit (Alt+F4)
+		# keeps exactly the orb the HUD has already counted.
+		save.orbs[item.key] = true
+		save.write()
 	interactions += 1
 	interaction_times.append(_time)
 	if _time - _last_take_time <= STREAK_WINDOW:

@@ -19,6 +19,8 @@ var total := 3
 var marker: Node3D
 var marker_light: OmniLight3D
 var starling: Node3D
+# 508: the ground ring that shows the tickle reach while the Leafwhisk is out.
+var range_ring: MeshInstance3D
 var starling_taken := false
 var spark_sapling: Node3D
 var spark: Node3D
@@ -241,6 +243,18 @@ func _build_rescue() -> void:
 		glow.omni_range = 2.2
 		tangle.add_child(glow)
 		tangles.append(tangle)
+	# 508: the reach, drawn on the ground under the child while the Leafwhisk is
+	# out. One rule: with the Leafwhisk out, a child inside this ring tickles the
+	# nearest vine free; no click. 5.7 m on the ground matches the 5.8 m camera
+	# reach used by _rescue_tick.
+	var range_mat := Scenery.material(Color("#d9f2a8"), 0.9)
+	range_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	range_mat.albedo_color.a = 0.55
+	range_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	range_ring = Scenery.ring(self, 5.7, 0.09, Vector3.ZERO, range_mat)
+	range_ring.name = "VineRangeRing"
+	range_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	range_ring.visible = false
 
 
 func _build_starling() -> void:
@@ -549,7 +563,9 @@ func guide_prompt() -> String:
 	if count == 0:
 		if rescue_ready:
 			return "WASD Move • Mouse Look • Click: zap Mossy"
-		return "WASD Move • Mouse Look • Q Hold: vines"
+		# 508: one rule, said plainly. Q brings out the Leafwhisk; standing inside
+		# the shown ring tickles the nearest vine free, with no click.
+		return "WASD Move • Mouse Look • Q: Leafwhisk tickles vines"
 	if count == 1:
 		return "WASD Move • Mouse Look • Space: jump"
 	if count == 2:
@@ -639,6 +655,11 @@ func tick(delta: float) -> void:
 
 
 func _rescue_tick(delta: float) -> void:
+	if is_instance_valid(range_ring):
+		range_ring.visible = not rescue_ready and not tangles.is_empty() and is_instance_valid(player) and player.using_whisk
+		if range_ring.visible:
+			var foot := player.global_position
+			range_ring.global_position = Vector3(foot.x, _ground(foot.x, foot.z) + 0.08, foot.z)
 	if rescue_ready or tangles.is_empty() or not is_instance_valid(player):
 		return
 	var near := false
@@ -661,7 +682,7 @@ func _rescue_tick(delta: float) -> void:
 		if not is_instance_valid(tangle):
 			continue
 		var progress: float = tangle.get_meta("progress", 0.0)
-		if tangle == best and player.using_whisk and player.zap_held():
+		if tangle == best and player.using_whisk:
 			progress = minf(1.0, progress + delta * 1.35)
 			var base: Vector3 = tangle.get_meta("base", tangle.position)
 			var toward := player.global_position + Vector3.UP * 1.0 - tangle.global_position

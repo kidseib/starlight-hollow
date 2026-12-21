@@ -3800,6 +3800,30 @@ func _add_cove_read_356() -> void:
 			net_spots_built.append(pl[0])
 		net_node.set_meta("placements", net_spots_built)
 	_cove_model("CoveJetty", "res://assets/models/cove-jetty.glb", Vector3(4.0, 0.45, -50.0), PI * 0.5, 1.0, mat)
+	# 508: the cove sea is not walkable either (the same rule as the Meadow pond).
+	# The cliff below the strand line is gentler than the child's floor limit, so
+	# she could run down it into the sea. One invisible wall at the plateau rim,
+	# 0.6 m inside the cliff edge and below the strand decor, closes it, with a
+	# gap on the jetty line. Not hand-tested; the route probes cover it.
+	var sea_guard := StaticBody3D.new()
+	sea_guard.name = "CoveSeaEdgeGuard"
+	sea_guard.collision_layer = 1
+	sea_guard.collision_mask = 0
+	var guard_a := -PI
+	while guard_a < PI:
+		var step := 0.12
+		var mid := guard_a + step * 0.5
+		if absf(wrapf(mid + PI * 0.5, -PI, PI)) > 0.06:
+			var edge_r := _cove_edge_radius(mid) - 0.6
+			var guard_box := CollisionShape3D.new()
+			var guard_shape := BoxShape3D.new()
+			guard_shape.size = Vector3(edge_r * step * 1.3, 1.9, 0.5)
+			guard_box.shape = guard_shape
+			guard_box.position = Vector3(COVE_CENTRE.x + cos(mid) * edge_r, 0.85, COVE_CENTRE.y + sin(mid) * edge_r)
+			guard_box.rotation.y = -(mid + PI * 0.5)
+			sea_guard.add_child(guard_box)
+		guard_a += step
+	add_child(sea_guard)
 	print("COVE_READ_356 shelves=%d rocks=%d drift=%d weed=%d shell=%d nets=%d" % [
 		shelf_places.size(), rock_places.size(), drift_places.size(), weed_places.size(),
 		shell_places.size(), net_places.size()])
