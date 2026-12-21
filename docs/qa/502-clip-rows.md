@@ -63,13 +63,14 @@ the geometry of both dumps (`copdetail.mjs` on `dump_w1` and `dump_w4` prints th
 same triangles at the same vertices); only the global triangle index shifts. They
 belong to row 5 (Falls puzzle stages), not to these two assets. Reported, not fixed.
 
-## Guards (word for word)
+## Guards (from the logs)
 
-Run headless, after the last edit:
-- `qa_458_flicker`: `FLICKER=0 PASS=63 FAIL=0`, includes
+Logs are in `godot/build/qa/501-work/guards/` (`flicker_502.log`,
+`look_502.log`):
+- `qa_458_flicker`: `QA qa_458_flicker: 63 check(s), 0 failure(s), 54 s`, includes
   `PASS: zone falls FindLedge top faces clear of each other` and
   `PASS: zone falls mill wheel paddle and divider faces clear`.
-- `qa_489_look_flicker`: `LOOK=0 PASS=15 FAIL=0`.
+- `qa_489_look_flicker`: `QA qa_489_look_flicker: 15 check(s), 0 failure(s), 44 s`.
 - zoom_flow, hub_clarity, hit_miss: not run (no route, pickup, station or hub geometry changed).
 
 ## Still open

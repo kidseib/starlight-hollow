@@ -18,7 +18,7 @@ between (`dump_503a`, `dump_503b`, `dump_503c`); no new row appeared in any of
 them and the last diff of node labels before/after `dump_503d` is empty.
 
 - coplanar pairs 132 → 128 (rows: 3 LedgeShelf + 1 WindColumn coplanar gone)
-- roof crossing node pairs 43 → 34 (rows: 5 LedgeShelf + 5 WindPerch|WindColumn gone)
+- roof crossing node pairs 43 → 34 (rows: 4 LedgeShelf + 5 WindPerch|WindColumn gone)
 - the falls-count and falls-more 12.50 mm rows are unchanged
 
 ## LedgeShelf (`ledge_shelf.gd`, a66b036)
@@ -90,16 +90,16 @@ cornice; 0.97 cleared it.)
 - Storysong curtain fold `velvet || velvet_shadow` 0.68 m: older than this work,
   left alone.
 
-## Guards (word for word)
+## Guards (from the logs)
 
-Run headless on the final tree:
-- `qa_458_flicker`: `FLICKER=0 PASS=63 FAIL=0`, includes
+Logs are in `godot/build/qa/501-work/guards/` (`flicker_503b.log`,
+`look_503b.log`, `flow_503.log`):
+- `qa_458_flicker`: `QA qa_458_flicker: 63 check(s), 0 failure(s), 52 s`, includes
   `PASS: zone falls LedgeShelf faces clear of each other`,
   `PASS: zone falls WindColumn faces clear of each other`,
   `PASS: zone falls WindPerch faces clear of each other`.
-- `qa_489_look_flicker`: `LOOK=0 PASS=15 FAIL=0`.
-- zoom_flow: run headless `FLOW=0 PASS=0 FAIL=0` (needs the windowed runner;
-  no route, pickup or station geometry changed).
+- `qa_489_look_flicker`: `QA qa_489_look_flicker: 15 check(s), 0 failure(s), 45 s`.
+- `qa_493_zone_flow`: `Zone flow guard: 7 check(s), 0 failure(s)`.
 - hub_clarity: not run (nothing near the hub changed).
 
 ## Not proven

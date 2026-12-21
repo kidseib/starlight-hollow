@@ -77,7 +77,7 @@ listed below; they come from Frame_Brass and Frame oak, not from a new asset).
   y 5.36, roof 6.25, beam/light 5.395; `island_runtime.gd` landmark_beam
   position 5.08 → 5.395.
 - Rows before (scan_before, lighthouse nodes `@Node3D@7836` and GLB children):
-  10 roof crossing rows (42×15.02, 42×13.50, 30×9.78, 30×8.76, 14×7.65,
+  11 roof crossing rows (42×15.02, 42×13.50, 30×9.78, 30×8.76, 14×7.65,
   12×6.26, 31×4.86, 4×1.39, 2×0.51, 2×0.50, 1×0.19 m; gallery disc 42+12 m,
   stone/whitewash 13.50, stone/slate 9.78, coral/whitewash 8.76,
   slate/whitewash 7.65, disc/slate 4.86, coral/slate 1.39, window/slate 0.51,
@@ -140,8 +140,11 @@ Headless with `--script res://tools/qa/<probe>.gd`:
   oak/gold, Cove gallery disc and stone/slate/window, mill wheel paddle and
   divider, FindLedge top faces, WindPerch, WindColumn, LedgeShelf.
 - `qa_489_look_flicker`: 15 PASS, 0 FAIL.
-- `qa_490_hub_guard`, `qa_492_hit_miss_guard`, `qa_493_zone_flow`: 0 PASS
-  lines headless; these probes need the windowed runner and were not finished.
+- `qa_490_hub_guard`, `qa_492_hit_miss_guard`, `qa_493_zone_flow`: logs in
+  `501-work/guards/` show them finished at 18:45 with `Hub clarity guard: 33
+  check(s), 0 failure(s)`, `Hit/miss sound guard: 31 check(s), 0 failure(s)` and
+  `Zone flow guard: 7 check(s), 0 failure(s)` (no PASS lines; each reports its own
+  summary line).
 - `qa_495_first_guide`: started, did not finish before the stop.
 - `qa_494_loading_splash`: not run.
 

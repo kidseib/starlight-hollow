@@ -61,17 +61,23 @@ files were newer than the GLBs afterwards).
 
 | GLB | tris | verts | meshes | nodes | bytes |
 |---|---|---|---|---|---|
-| cove-puzzles.glb | 15956 → 15956 | 25721 → 25721 | 421 → 421 | 480 → 480 (same names) | 1404792 → 1404792 |
-| falls-puzzles.glb | 33434 → 33434 | 66814 → 66814 | 1007 → 1007 | 1150 → 1150 (same names) | 3472048 → 3472048 |
-| grove-puzzles.glb | 24116 → 24116 | 66730 → 66730 | 167 → 167 | 228 → 228 (same names) | 2346760 → 2346816 (+56 B) |
-| hollow-puzzles.glb | 4270 → 4270 | 12808 → 12808 | 61 → 61 | 98 → 98 (same names) | 489444 → 489444 |
-| peaks-puzzles.glb | 8974 → 8974 | 20518 → 20518 | 169 → 169 | 211 → 211 (same names) | 831064 → 831120 (+56 B) |
-| words-puzzles.glb | 32652 → 32652 | 63906 → 63906 | 183 → 183 | 245 → 245 (same names) | 2423868 → 2423868 |
+| cove-puzzles.glb | 15956 → 15956 | 25721 → 25721 | 421 → 421 | 480 → 480 (same names) | 1404804 → 1404792 |
+| falls-puzzles.glb | 33434 → 33434 | 66814 → 66814 | 1007 → 1007 | 1150 → 1150 (same names) | 3471656 → 3472048 |
+| grove-puzzles.glb | 24116 → 24116 | 66730 → 66730 | 167 → 167 | 228 → 228 (same names) | 2346676 → 2346816 |
+| hollow-puzzles.glb | 4270 → 4270 | 12808 → 12808 | 61 → 61 | 98 → 98 (same names) | 489440 → 489444 |
+| peaks-puzzles.glb | 8974 → 8974 | 20518 → 20518 | 169 → 169 | 211 → 211 (same names) | 831236 → 831120 |
+| words-puzzles.glb | 32652 → 32652 | 63906 → 63906 | 183 → 183 | 245 → 245 (same names) | 2423820 → 2423868 |
 
-Only vertex positions changed (rim rocks, cone, post caps, lintel, curl in
-`buildPatternLift`, so grove and peaks only). Falls, words, cove, hollow GLBs
-are re-exported byte-for-byte the same as committed except JSON float text
-noise of equal length (same generator, same content). No GLB was hand-edited.
+Before bytes are the committed 496 files (`8ff7c31^` = `765b744`); after bytes
+are the committed 498 files. Only vertex positions changed, and only in grove
+and peaks (2 meshes, 78 vertices each, max move 40 mm: rim rocks, cone, post
+caps, lintel, curl in `buildPatternLift`). Falls, words, cove and hollow have
+0 differing vertices and the same node and mesh counts (`glbdiff.mjs`), but
+their byte size changed because the JSON float text from the exporter differs
+from the committed 496 file; the rebuild base already differed in byte size
+from the committed 496 files before any art edit (cove 1404792, falls 3472048,
+grove 2346760, hollow 489444, peaks 831064, words 2423868). No GLB was
+hand-edited.
 
 ## 3. What was wrong and what was done, per row
 
@@ -112,7 +118,8 @@ alone. Three source causes were found and fixed:
    - `shelfUnder` cone base reached 5 cm into the shelf disc, so its top rim
      crossed the slab base face in a 2.6 m radius ring (`StaticBatch1||11`
      36 crossings, 16.40 m in grove and peaks). Cone is now 3.32 tall at
-     y 3.46: base 34 mm below the slab base face, apex still y 1.80.
+     y 3.46: base y 5.12, 30 mm below the shelf disc bottom 5.15, apex still
+     y 1.80.
    - arch post caps' top faces reached above the lintel top face and cut
      through the beam. The lintel now **rests on the cap tops** (lintel centre
      y 5.032: bottom 4.833, cap top 4.832) and the curl stands on the lintel
