@@ -81,6 +81,12 @@ var _chase_started := false
 var _cam_sphere: SphereShape3D
 var active := false
 var touch_mode := false
+## 520: drop the first captured-pointer motion event after the pointer is
+## grabbed again (pause resume, console close, first Play). The re-capture can
+## deliver one big relative delta from where the pointer was (for example the
+## off-centre "Keep exploring" button) to the capture point; applying it as
+## look swung the view heading on resume (519 D2). Cleared by the first motion.
+var look_capture_grace := false
 var move_finger := -1
 var look_finger := -1
 var zap_finger := -1
@@ -636,7 +642,12 @@ func set_active(value: bool) -> void:
 	_apply_view()
 
 	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if value and not touch_mode and not force_visible else Input.MOUSE_MODE_VISIBLE
+	var wanted_mode: int = Input.MOUSE_MODE_CAPTURED if value and not touch_mode and not force_visible else Input.MOUSE_MODE_VISIBLE
+	if wanted_mode == Input.MOUSE_MODE_CAPTURED and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		# 520: every pointer grab (pause card, console close, first Play) gets
+		# one free motion event so the re-capture delta never turns the view.
+		look_capture_grace = true
+	Input.mouse_mode = wanted_mode
 	move_finger = -1
 	look_finger = -1
 	zap_finger = -1
@@ -681,6 +692,20 @@ func _input(event: InputEvent) -> void:
 		_handle_touch(event)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or qa_look_input):
+		# 520: the first real motion after the pointer is grabbed again can carry
+		# the jump from the old pointer spot to the capture point. Drop that one
+		# delta on the real captured path so resume keeps the heading; injected
+		# look (qa_look_input) keeps its exact pixel-to-angle gain. A zero-length
+		# motion (the engine's own capture reset) does not spend the grace.
+		if look_capture_grace:
+			if event.relative.length_squared() <= 0.25:
+				if not qa_look_input:
+					get_viewport().set_input_as_handled()
+				return
+			look_capture_grace = false
+			if not qa_look_input:
+				get_viewport().set_input_as_handled()
+				return
 		_look(event.relative * LOOK_STEP)
 	elif event.is_action_pressed("view"):
 		toggle_view()
