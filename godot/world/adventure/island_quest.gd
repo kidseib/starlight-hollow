@@ -515,7 +515,8 @@ func _build_item(item: Dictionary) -> void:
 		elif kind == "treasure":
 			glyph_at = Vector3(0, 0.60, 0.38)
 		var glyph := Scenery.picture(node, texture, 0.42, glyph_at, true)
-		glyph.no_depth_test = true
+		# 515: the in-world item glyph depth-tests like the prop it sits on.
+		glyph.no_depth_test = false
 	var glow := Scenery.material(accent, 0.5)
 	var ring := Scenery.ring(node, 0.62, 0.055, Vector3(0, 0.06, 0), glow)
 	ring.rotation.x = PI * 0.5
@@ -555,7 +556,8 @@ func _build_pad(item: Dictionary) -> void:
 	var badge := Scenery.column(node, 0.31, 0.12, Vector3(0, 1.02, -0.30), Scenery.material(Color("#564e75")), 10)
 	badge.rotation.x = PI * 0.5
 	var glyph := Scenery.picture(node, load(item.symbol), 0.49, Vector3(0, 1.02, -0.19), true)
-	glyph.no_depth_test = true
+	# 515: the pad badge glyph depth-tests like the badge disc behind it.
+	glyph.no_depth_test = false
 	var area := Area3D.new()
 	area.collision_layer = 0
 	area.collision_mask = 1

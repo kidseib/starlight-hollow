@@ -4,15 +4,18 @@ extends SceneTree
 ##
 ## Measured from the real buffers the game plays (AdventureSound builds its own
 ## clips), headless in the suite:
-##   A. Level: hit peak in [-22, -18] dBFS, miss peak <= -27 dBFS and at least
+##   A. Level: hit peak in [-27, -23] dBFS, miss peak <= -32 dBFS and at least
 ##      7 dB under the hit; RMS and 50 ms K-weighted loudness (short-term
 ##      loudness proxy) of the miss at least 7 dB under the hit; no clipped
 ##      samples; first and last sample silent and the largest sample-to-sample
 ##      step at least 12 dB under the peak (no edge click, no hard attack).
-##   B. Shape: attack to 90% of peak in 3..15 ms, peak by the first quarter of
-##      the clip (old clips peaked at 70-75%), last 5 ms more than 30 dB under
-##      peak, at least 85% of energy under 500 Hz and at most 3% above 2 kHz
-##      (old clips: 90-93% between 500 Hz and 2 kHz plus 6-10% at 2-5 kHz).
+##      (515: targets moved down from 492's -20 / -29.5 dBFS because the player
+##      still heard the pair as sharp on 11.82. See docs/qa/515-sound-and-signs.md.)
+##   B. Shape: attack to 90% of peak in 8..28 ms (515: slow, no instant
+##      transient), peak by the first quarter of the clip (old clips peaked at
+##      70-75%), last 5 ms more than 30 dB under peak, at least 85% of energy
+##      under 500 Hz, at most 3% above 2 kHz and at most 0.5% above 4 kHz in the
+##      first 50 ms (no high ping in the transient).
 ##   C. Burst: 10 shots that hit then 10 that miss, 120 ms apart, summed as the
 ##      effects player sums them. Prints the peak, RMS and loudest 400 ms
 ##      K-weighted loudness of the whole burst; peak must stay under -8 dBFS.
@@ -23,9 +26,11 @@ extends SceneTree
 
 const GAME := preload("res://world/meadow.tscn")
 const RATE := 22050
-const HIT_PEAK_LO := -22.0
-const HIT_PEAK_HI := -18.0
-const MISS_PEAK_HI := -27.0
+const HIT_PEAK_LO := -27.0
+const HIT_PEAK_HI := -23.0
+const MISS_PEAK_HI := -32.0
+const HEAD_HIGH_HI := 0.005
+const PLAY_HIT_PEAK_HI := -21.0
 const MISS_GAP_DB := 7.0
 const BURST_SPACING := 0.12
 const BURST_PEAK_HI := -8.0
@@ -192,6 +197,72 @@ func _band_shares(x: PackedFloat32Array) -> Array:
 	return [low / maxf(total, 1e-12), high / maxf(total, 1e-12)]
 
 
+## Energy share above 4 kHz in the first 50 ms (Hann window, zero-padded FFT)
+## as a fraction of the power above 40 Hz. This is the window where a click or
+## ping would sit.
+func _head_over_4k(x: PackedFloat32Array) -> float:
+	var n := mini(x.size(), roundi(0.05 * RATE))
+	var size := 1
+	while size < n:
+		size <<= 1
+	if size < 2:
+		return 0.0
+	var re := PackedFloat64Array()
+	var im := PackedFloat64Array()
+	re.resize(size)
+	im.resize(size)
+	for i in n:
+		var w := 0.5 - 0.5 * cos(TAU * float(i) / float(maxi(n - 1, 1)))
+		re[i] = x[i] * w
+	var j := 0
+	for i in range(1, size):
+		var bit := size >> 1
+		while j & bit:
+			j ^= bit
+			bit >>= 1
+		j ^= bit
+		if i < j:
+			var tr := re[i]
+			re[i] = re[j]
+			re[j] = tr
+			var ti := im[i]
+			im[i] = im[j]
+			im[j] = ti
+	var length := 2
+	while length <= size:
+		var ang := -TAU / float(length)
+		var wr := cos(ang)
+		var wi := sin(ang)
+		var start := 0
+		while start < size:
+			var cr := 1.0
+			var ci := 0.0
+			for k in length / 2:
+				var a := start + k
+				var b := a + length / 2
+				var vr := re[b] * cr - im[b] * ci
+				var vi := re[b] * ci + im[b] * cr
+				re[b] = re[a] - vr
+				im[b] = im[a] - vi
+				re[a] += vr
+				im[a] += vi
+				var nr := cr * wr - ci * wi
+				ci = cr * wi + ci * wr
+				cr = nr
+			start += length
+		length <<= 1
+	var high := 0.0
+	var total := 0.0
+	for k in range(1, size / 2):
+		var f := float(k) * float(RATE) / float(size)
+		var p := re[k] * re[k] + im[k] * im[k]
+		if f > 40.0:
+			total += p
+		if f > 4000.0:
+			high += p
+	return high / maxf(total, 1e-12)
+
+
 func _shape(x: PackedFloat32Array) -> Dictionary:
 	var n := x.size()
 	var peak := 0.0
@@ -227,6 +298,7 @@ func _shape(x: PackedFloat32Array) -> Dictionary:
 		"step_over_peak_db": _db(max_step / maxf(peak, 1e-9)),
 		"tail_rel_db": _db(tail_peak / maxf(peak, 1e-9)),
 		"clipped": clipped, "low_share": bands[0], "high_share": bands[1],
+		"head_high": _head_over_4k(x),
 	}
 
 
@@ -243,10 +315,18 @@ func _run() -> void:
 	var hit: PackedFloat32Array = _pcm(sound.clips["zap_hit"])
 	var m := _shape(miss)
 	var h := _shape(hit)
-	print("HITMISS492 SHAPE hit secs=%.3f peak_dbfs=%.2f rms_dbfs=%.2f k50_dbfs=%.2f attack_ms=%.1f peak_ms=%.1f tail_rel_db=%.1f step_over_peak_db=%.1f first_abs=%.5f last_abs=%.5f clipped=%d low_share=%.3f high_share=%.4f" % [
-		h.secs, h.peak_db, h.rms_db, h.k50_db, h.attack_ms, h.peak_ms, h.tail_rel_db, h.step_over_peak_db, h.first_abs, h.last_abs, h.clipped, h.low_share, h.high_share])
-	print("HITMISS492 SHAPE miss secs=%.3f peak_dbfs=%.2f rms_dbfs=%.2f k50_dbfs=%.2f attack_ms=%.1f peak_ms=%.1f tail_rel_db=%.1f step_over_peak_db=%.1f first_abs=%.5f last_abs=%.5f clipped=%d low_share=%.3f high_share=%.4f" % [
-		m.secs, m.peak_db, m.rms_db, m.k50_db, m.attack_ms, m.peak_ms, m.tail_rel_db, m.step_over_peak_db, m.first_abs, m.last_abs, m.clipped, m.low_share, m.high_share])
+	print("HITMISS492 SHAPE hit secs=%.3f peak_dbfs=%.2f rms_dbfs=%.2f k50_dbfs=%.2f attack_ms=%.1f peak_ms=%.1f tail_rel_db=%.1f step_over_peak_db=%.1f first_abs=%.5f last_abs=%.5f clipped=%d low_share=%.3f high_share=%.4f head_over4k=%.5f" % [
+		h.secs, h.peak_db, h.rms_db, h.k50_db, h.attack_ms, h.peak_ms, h.tail_rel_db, h.step_over_peak_db, h.first_abs, h.last_abs, h.clipped, h.low_share, h.high_share, h.head_high])
+	print("HITMISS492 SHAPE miss secs=%.3f peak_dbfs=%.2f rms_dbfs=%.2f k50_dbfs=%.2f attack_ms=%.1f peak_ms=%.1f tail_rel_db=%.1f step_over_peak_db=%.1f first_abs=%.5f last_abs=%.5f clipped=%d low_share=%.3f high_share=%.4f head_over4k=%.5f" % [
+		m.secs, m.peak_db, m.rms_db, m.k50_db, m.attack_ms, m.peak_ms, m.tail_rel_db, m.step_over_peak_db, m.first_abs, m.last_abs, m.clipped, m.low_share, m.high_share, m.head_high])
+	# 515: the played hit is zap + zap_hit summed from the same start.
+	var play_hit_peak := 0.0
+	for i in maxi(miss.size(), hit.size()):
+		var s := (miss[i] if i < miss.size() else 0.0) + (hit[i] if i < hit.size() else 0.0)
+		play_hit_peak = maxf(play_hit_peak, absf(s))
+	var play_hit_db := _db(play_hit_peak)
+	print("HITMISS492 PLAY hit_mix_peak_dbfs=%.2f miss_peak_dbfs=%.2f gap_db=%.2f" % [play_hit_db, m.peak_db, play_hit_db - m.peak_db])
+	_check(play_hit_db <= PLAY_HIT_PEAK_HI, "the played hit (zap + zap_hit) stays at or under %.0f dBFS (measured %.2f)" % [PLAY_HIT_PEAK_HI, play_hit_db])
 	# A. Levels and edges.
 	_check(h.peak_db >= HIT_PEAK_LO and h.peak_db <= HIT_PEAK_HI, "hit peak sits in [%.0f, %.0f] dBFS (measured %.2f)" % [HIT_PEAK_LO, HIT_PEAK_HI, h.peak_db])
 	_check(m.peak_db <= MISS_PEAK_HI, "miss peak is at or under %.0f dBFS (measured %.2f)" % [MISS_PEAK_HI, m.peak_db])
@@ -261,7 +341,8 @@ func _run() -> void:
 	# B. Shape.
 	for kind in [["hit", h], ["miss", m]]:
 		var s: Dictionary = kind[1]
-		_check(float(s.attack_ms) >= 3.0 and float(s.attack_ms) <= 15.0, "%s attack is soft: 90%% of peak at %.1f ms" % [kind[0], s.attack_ms])
+		_check(float(s.attack_ms) >= 8.0 and float(s.attack_ms) <= 28.0, "%s attack is soft: 90%% of peak at %.1f ms" % [kind[0], s.attack_ms])
+		_check(float(s.head_high) <= HEAD_HIGH_HI, "%s has no high ping in its first 50 ms: %.3f%% above 4 kHz (limit %.1f%%)" % [kind[0], 100.0 * float(s.head_high), 100.0 * HEAD_HIGH_HI])
 		_check(float(s.peak_ms) <= 0.25 * float(s.len_ms), "%s peaks in its first quarter (%.1f ms of %.0f)" % [kind[0], s.peak_ms, s.len_ms])
 		_check(float(s.tail_rel_db) <= -30.0, "%s last 5 ms is more than 30 dB under peak (%.1f dB)" % [kind[0], s.tail_rel_db])
 		_check(float(s.low_share) >= 0.85, "%s is warm: at least 85%% of energy under 500 Hz (%.1f%%)" % [kind[0], 100.0 * float(s.low_share)])

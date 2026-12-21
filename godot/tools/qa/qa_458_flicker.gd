@@ -517,6 +517,14 @@ func _title_layers_line(tree: Node) -> String:
 		if plate == null or not (plate.mesh is QuadMesh) or not plate.is_visible_in_tree():
 			continue
 		var plate_off: float = (plate.mesh as QuadMesh).center_offset.z
+		# 515: the arch sign must depth-test every layer (title, frame, plate); a
+		# sign with depth testing off draws over trees and walls in front of it.
+		var plate_mat := plate.material_override as StandardMaterial3D
+		if plate_mat != null and plate_mat.no_depth_test:
+			return "TitlePlate disables depth test in %s (515: signs must depth-test)" % String(arch.name)
+		var title_label := arch.get_meta("title_label", null) as Label3D
+		if title_label != null and title_label.no_depth_test:
+			return "arch title disables depth test in %s (515: signs must depth-test)" % String(arch.name)
 		var frames: Array = []
 		for c in arch.get_children():
 			if c == plate:
@@ -525,8 +533,10 @@ func _title_layers_line(tree: Node) -> String:
 			if fr == null or not (fr.mesh is QuadMesh) or not fr.is_visible_in_tree():
 				continue
 			var mo := fr.material_override as StandardMaterial3D
-			if mo == null or not mo.no_depth_test or mo.billboard_mode == BaseMaterial3D.BILLBOARD_DISABLED:
+			if mo == null or mo.billboard_mode == BaseMaterial3D.BILLBOARD_DISABLED:
 				continue
+			if mo.no_depth_test:
+				return "%s disables depth test in %s (515: signs must depth-test)" % [String(fr.name), String(arch.name)]
 			frames.append(fr)
 		if frames.is_empty():
 			return "TitlePlate has no TitleFrame quad sibling in %s" % String(arch.name)

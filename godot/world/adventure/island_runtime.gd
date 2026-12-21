@@ -4004,12 +4004,14 @@ func _add_portal(spec: Dictionary) -> void:
 	# Draw order, low to high: wind column air (0), plate (2), dark rim (3),
 	# cream fill (4). The fill must sit above the rim, or the rim's expanded
 	# glyph covers the cream fill and the name reads as a dark ghost from some
-	# camera angles (the 320 side stands showed exactly that). No depth test on
-	# the label and the plate, so the arch's ring, the wind column's rings and
-	# the pale veil cannot cut the sign from any stand.
+	# camera angles (the 320 side stands showed exactly that). 515: the label and
+	# the plate depth-test like any world object (kidseib2: signs drew over trees
+	# and walls). The stack sits 0.49-0.62 m in front of the arch plane, so the
+	# arch's own ring cannot cut it from the approach side, and `render_priority`
+	# keeps the stack in order and above the translucent wind column.
 	title.render_priority = 4
 	title.outline_render_priority = 3
-	title.no_depth_test = true
+	title.no_depth_test = false
 	arch.add_child(title)
 	title.position = Vector3(0, 8.68, 0.62)
 	arch.set_meta("title_label", title)
@@ -4029,9 +4031,9 @@ func _add_portal(spec: Dictionary) -> void:
 		[Vector2(10.98, 6.64), Color("#efdfbd"), 1.5],
 	]
 	# 462: each stack layer is pushed a few centimetres along its own billboard
-	# normal (no depth test, render_priority still fixes the order), so the wood,
-	# cream and dark quads are no longer coplanar in depth (measured 729,072 cm2
-	# at 0.00 mm between the frame and the dark plate).
+	# normal (render_priority still fixes the stack order; 515 depth-tests all of
+	# them), so the wood, cream and dark quads are no longer coplanar in depth
+	# (measured 729,072 cm2 at 0.00 mm between the frame and the dark plate).
 	for layer_index in frame_layers.size():
 		var layer: Array = frame_layers[layer_index]
 		var frame := MeshInstance3D.new()
@@ -4048,7 +4050,7 @@ func _add_portal(spec: Dictionary) -> void:
 		frame_mat.disable_receive_shadows = true
 		frame_mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 		frame_mat.render_priority = int(layer[2])
-		frame_mat.no_depth_test = true
+		frame_mat.no_depth_test = false
 		frame.material_override = frame_mat
 		frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		arch.add_child(frame)
@@ -4067,7 +4069,7 @@ func _add_portal(spec: Dictionary) -> void:
 	plate_mat.disable_receive_shadows = true
 	plate_mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 	plate_mat.render_priority = 2
-	plate_mat.no_depth_test = true
+	plate_mat.no_depth_test = false
 	plate.material_override = plate_mat
 	plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	arch.add_child(plate)

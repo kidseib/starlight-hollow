@@ -429,39 +429,43 @@ func _ambient_stream(id: String) -> AudioStreamWAV:
 	return stream
 
 
-## 492: peak targets for the shot pair, in dBFS at unity (before the effects
-## bus gain). The hit sits 3 dB under the loudest effect (`land`, -18 dBFS);
-## the shot alone, which is what a miss plays, sits 9 dB under the hit.
-const ZAP_PEAK_DB := -29.5
-const ZAP_HIT_PEAK_DB := -20.0
+## 515: peak targets for the shot pair, in dBFS at unity (before the effects
+## bus gain). The hit sits 7 dB under the loudest effect (`land`, -18 dBFS) and
+## under the music bed; the shot alone, which is what a miss plays, sits 9 dB
+## under the hit. 492's -20 / -29.5 pair read as still sharp on 11.82 and the
+## hit mix (zap + zap_hit) peaked at -18.5 dBFS; see docs/qa/515-sound-and-signs.md.
+const ZAP_PEAK_DB := -34.0
+const ZAP_HIT_PEAK_DB := -25.0
 
 
-## 492: the shot effect. `hit` builds the warm low "bop" that answers a shot
-## that found something; without it this is the airy "pff" a miss plays on its
-## own. Both are generated here from shaped material: a raised-cosine attack,
-## a falling glide with no pitch step, a body low enough to stay warm on small
-## speakers, two stages of low-pass on the noise so the air never hisses, and a
-## tail that reaches zero before the clip ends. The peak is normalised to a
-## fixed target so the level cannot drift.
+## 515: the shot effect. `hit` builds the soft rounded "boop" that answers a
+## shot that found something; without it this is the dull, quiet "thup" a miss
+## plays on its own. Both are generated from shaped material: a slow raised-cosine
+## attack (18 / 22 ms) with no instant transient, a falling low glide with no
+## pitch step, two stages of low-pass on the noise, a final one-pole low-pass on
+## the whole clip, a raised-cosine tail that reaches zero, and a 4 ms fade at each
+## end so neither edge can step. The peak is normalised to a fixed target so the
+## level cannot drift.
 func _shot_clip(hit: bool) -> AudioStreamWAV:
-	var length := 0.20 if hit else 0.13
+	var length := 0.24 if hit else 0.16
 	var count := roundi(length * RATE)
 	var random := RandomNumberGenerator.new()
-	random.seed = 49201 if hit else 49202
-	var attack := 0.008 if hit else 0.011
-	var tau := 0.058 if hit else 0.028
-	var f0 := 294.0 if hit else 220.0
-	var f1 := 233.0 if hit else 176.0
-	var noise_mix := 0.30 if hit else 0.85
-	var fade_len := 0.045 if hit else 0.035
-	# Two cascaded one-pole low passes. The hit's air is about 800 Hz, the
-	# miss's about 980 Hz: soft breath, no white-noise edge up at 10 kHz.
-	var cut := 0.21 if hit else 0.25
+	random.seed = 51501 if hit else 51502
+	var attack := 0.018 if hit else 0.022
+	var tau := 0.070 if hit else 0.034
+	var f0 := 196.0 if hit else 147.0
+	var f1 := 147.0 if hit else 110.0
+	var noise_mix := 0.24 if hit else 0.85
+	var fade_len := 0.075 if hit else 0.055
+	# Two cascaded one-pole low passes. The hit's air is about 420 Hz and the
+	# miss's about 456 Hz: dull breath, no white-noise edge up at 10 kHz.
+	var cut := 0.12 if hit else 0.13
 	var samples := PackedFloat32Array()
 	samples.resize(count)
 	var phase := 0.0
 	var lp1 := 0.0
 	var lp2 := 0.0
+	var smooth := 0.0
 	for i in count:
 		var time := float(i) / RATE
 		var f := lerpf(f0, f1, time / length)
@@ -474,16 +478,27 @@ func _shot_clip(hit: bool) -> AudioStreamWAV:
 		var tail := 1.0
 		if time > length - fade_len:
 			tail = 0.5 + 0.5 * cos(PI * (time - (length - fade_len)) / fade_len)
-		# A sine body; the hit adds its sub-octave and a quiet fifth so it has
-		# weight without any partial above 600 Hz.
+		# The hit is mostly pitched body (fundamental, soft fifth, touch of
+		# second harmonic, all under 400 Hz); the miss is mostly dull air with a
+		# quieter low thump so the two stay distinct.
 		var body := sin(phase)
 		if hit:
-			# Sub-octave weight, a fifth and a touch of second harmonic: the
-			# body stays under 1 kHz while the "bop" still reads on small speakers.
-			body = body * 0.52 + sin(phase * 0.5) * 0.26 + sin(phase * 1.5) * 0.13 + sin(phase * 2.0) * 0.09
+			body = body * 0.84 + sin(phase * 2.0) * 0.06 + sin(phase * 1.5) * 0.10
+		else:
+			body *= 0.55
 		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), cut)
 		lp2 = lerpf(lp2, lp1, cut)
-		samples[i] = (body + lp2 * noise_mix) * env * tail
+		var value := (body + lp2 * noise_mix) * env * tail
+		# A final one-pole low-pass rounds the whole wave: no edge, no ping.
+		smooth = lerpf(smooth, value, 0.22)
+		samples[i] = smooth
+	# 4 ms raised-cosine fade at both ends: first and last samples are zero and
+	# the slope is zero, so the clip cannot click at start or stop.
+	var edge := maxi(1, roundi(0.004 * RATE))
+	for i in edge:
+		var w := 0.5 - 0.5 * cos(PI * float(i) / float(edge))
+		samples[i] *= w
+		samples[count - 1 - i] *= w
 	var peak := 0.0
 	for s in samples:
 		peak = maxf(peak, absf(s))

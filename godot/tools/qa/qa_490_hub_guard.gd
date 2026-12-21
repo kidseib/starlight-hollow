@@ -116,6 +116,19 @@ func _run() -> void:
 		_check(vis_in_tree, "%s arch is visible at load-in" % want_title)
 		_check(meshes.size() > 0 and vis_meshes == meshes.size(), "%s arch art is drawn (%d/%d meshes visible)" % [want_title, vis_meshes, meshes.size()])
 		_check(title_text == want_title and label != null and label.is_visible_in_tree(), "%s name plate shows at load-in" % want_title)
+		# 515: every layer of the arch sign depth-tests, so a tree or wall in front
+		# of it hides it instead of the sign drawing over the world.
+		var depth_ok: bool = label != null and not label.no_depth_test
+		var plate := portal.get_meta("title_plate", null) as MeshInstance3D
+		if plate != null:
+			var plate_mat := plate.material_override as StandardMaterial3D
+			if plate_mat == null or plate_mat.no_depth_test:
+				depth_ok = false
+		for fr in portal.find_children("TitleFrame", "MeshInstance3D", true, false):
+			var fm := (fr as MeshInstance3D).material_override as StandardMaterial3D
+			if fm == null or fm.no_depth_test:
+				depth_ok = false
+		_check(depth_ok, "%s name sign depth-tests every layer (title, frame, plate)" % want_title)
 		_check(clear, "%s sightline from load-in eye is clear (ray %.1f m, clear=%s)" % [want_title, eye.distance_to(target), str(clear)])
 		_check(absf(bearing) <= CONE_DEG, "%s sits within %.0f deg of the load-in gaze (%.1f deg)" % [want_title, CONE_DEG, bearing])
 	game.queue_free()
