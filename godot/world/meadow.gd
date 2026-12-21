@@ -3627,6 +3627,11 @@ func _on_rescue_cleared() -> void:
 		mossy_creature.react("celebrate", 2.4)
 		mossy_creature.set_mood(StorybookCreature.Mood.HAPPY)
 	_send_mossy_home()
+	# 509: the vine job is done. Put the Leafwhisk away so the hand holds the
+	# Starbolt that the card now asks for ("Zap Mossy Puff to wake the sunbeam");
+	# a click with the Leafwhisk out only swings it and zaps nothing.
+	if is_instance_valid(explorer) and explorer.using_whisk:
+		explorer._switch_tool()
 	puff_target.collision_layer = 2
 	honey_sneeze = 0.7
 	if is_instance_valid(island) and is_instance_valid(island.honey):

@@ -412,10 +412,11 @@ func _route_opening() -> void:
 	await _frames(10)
 	print("FIRSTFIVE RESCUE ready=%s tangles=%d" % [str(game.opening.rescue_ready), game.opening.tangles.size()])
 	_check(game.opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff on the route")
-
-	_key(KEY_Q, true)
-	await _frames(2)
-	_key(KEY_Q, false)
+	# 509: the rescue puts the Leafwhisk away by itself, so the hand holds the
+	# Starbolt the card asks for. Tap Q only if it is somehow still out.
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when Mossy Puff is free")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	await _frames(150)
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
 	if not await _walk_checked(mossy, 3.4, 30.0, "walk to Mossy Puff"):

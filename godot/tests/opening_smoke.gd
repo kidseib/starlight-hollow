@@ -117,6 +117,7 @@ func _run() -> void:
 		for i in 16:
 			game.opening.tick(0.1)
 	_check(game.opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff")
+	_check(not explorer.using_whisk, "The Leafwhisk goes back to the Starbolt after the rescue")
 	_check(game.puff_target.collision_layer == 2, "Mossy Puff becomes zappable after the rescue")
 	explorer.zap_finger = -1
 	explorer.using_whisk = false
