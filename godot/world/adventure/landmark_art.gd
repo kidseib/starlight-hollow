@@ -376,22 +376,30 @@ static func _lighthouse(landmark: Node3D, _accent: Color, cold: Material, out: P
 	# 458: the gallery disc was flush with the whitewashed gallery floor of the GLB
 	# (measured 0.00 mm, 3.5 m2 overlapped), so the two top faces z-fought around
 	# the tower; 6 mm up puts the disc above the floor with no visible gap.
-	Scenery.column(landmark, 1.08, 0.12, Vector3(0, 4.526, 0), stone, 12)
+	# 501: the 120 mm thick disc still cut the tower cone and the GLB gallery
+	# deck (15.02 m + 6.26 m roof crossings). It is now a 20 mm cap hidden
+	# inside the deck (top 4.602, 22 mm above the whitewash top 4.580) and the
+	# 458 guard still reads it as the gallery disc.
+	Scenery.column(landmark, 1.08, 0.02, Vector3(0, 4.592, 0), stone, 12)
 	_beacon(landmark, dark, brass, cold, out)
 
 
 static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Material, out: Parts) -> void:
-	var lens := Scenery.orb(landmark, 0.54, Vector3(0, 5.08, 0), cold)
+	# 501: the lens (radius 0.54) at 5.08 reached down to 4.54, through the GLB
+	# gallery lip and neck (4.86 m roof crossings). The beacon now rests on the
+	# neck top 4.85: lens 5.39 (bottom 4.85, top 5.93), cage posts 4.75..5.93,
+	# roof bottom 5.93. Lens and roof touch it tangentially, no face is cut.
+	var lens := Scenery.orb(landmark, 0.54, Vector3(0, 5.395, 0), cold)
 	out.lens = lens
 	for i in 6:
 		var angle := float(i) * TAU / 6.0
-		Scenery.column(landmark, 0.063, 1.04, Vector3(sin(angle) * 0.72, 5.13, cos(angle) * 0.72), brass, 6)
+		Scenery.column(landmark, 0.063, 1.14, Vector3(sin(angle) * 0.72, 5.37, cos(angle) * 0.72), brass, 6)
 	var roof := CylinderMesh.new()
 	roof.top_radius = 0.14
 	roof.bottom_radius = 0.99
 	roof.height = 0.62
 	roof.radial_segments = 9
-	Scenery.place(landmark, roof, Vector3(0, 5.82, 0), dark)
+	Scenery.place(landmark, roof, Vector3(0, 6.25, 0), dark)
 	var beam_mat := Scenery.material(Color("#ffe5ad"), 0.29)
 	beam_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	beam_mat.albedo_color.a = 0.25
@@ -400,14 +408,14 @@ static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Mat
 	beam.bottom_radius = 0.18
 	beam.height = 9.2
 	beam.radial_segments = 12
-	var beam_node := Scenery.place(landmark, beam, Vector3(0, 5.08, 0), beam_mat)
+	var beam_node := Scenery.place(landmark, beam, Vector3(0, 5.395, 0), beam_mat)
 	beam_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	out.beam = beam_node
 	var light := OmniLight3D.new()
 	light.light_color = Color("#ffdd91")
 	light.light_energy = 0.95
 	light.omni_range = 8.0
-	light.position = Vector3(0, 5.08, 0)
+	light.position = Vector3(0, 5.395, 0)
 	landmark.add_child(light)
 	out.light = light
 

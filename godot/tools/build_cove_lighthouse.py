@@ -114,23 +114,49 @@ for i in range(8):
         stone, 0.025, (0, 0, -angle), bucket=static)
 
 # --- Battered tower -----------------------------------------------------------
-cylinder("TowerLower", (0, 0, 1.72), 1.34, 2.28, white, 12, bucket=static, radius_top=1.02)
-cylinder("TowerUpper", (0, 0, 3.72), 1.02, 1.72, white, 12, bucket=static, radius_top=0.80)
-cylinder("TowerCollar", (0, 0, 2.76), 1.07, 0.12, slate, 12, bucket=static)
+# 501: the tower was one frustum per half plus constant-radius bands wrapped
+# around it, so every band cap cut the tower cone (slate/whitewash 7.65 m,
+# coral/whitewash 8.76 m) and the cornice crossed the whitewash by 13.50 m.
+# The tower is now one stacked profile: each white slice ends where a band
+# starts, and each band is a frustum with the same taper, 40-50 mm proud, so
+# no cap cuts a side. Same heights, radii and 12 sides as before.
+def tower_r(z):
+    if z <= 2.86:
+        return 1.34 + (1.02 - 1.34) * (z - 0.58) / 2.28
+    return 1.02 + (0.80 - 1.02) * (z - 2.86) / 1.72
+
+
+def tower_slice(name, z0, z1, surface, bottom_in=0.0, top_out=0.0):
+    # A band starts 5 mm inside the white slice below (so its bottom cap does
+    # not reach the white side edge) and flares proud toward its top.
+    r0 = tower_r(z0) - bottom_in
+    r1 = tower_r(z1) + top_out
+    cylinder(name, (0, 0, (z0 + z1) * 0.5), r0, z1 - z0, surface, 12, bucket=static, radius_top=r1)
+
+
+tower_slice("TowerLower", 0.58, 2.21, white)
 # Two coral tide-bands: the lower one is higher than a child's shoulder so it
 # reads from the path, the upper one gives the white tower a clear middle.
-cylinder("CoralBand", (0, 0, 2.30), 1.16, 0.18, coral, 12, bucket=static)
-cylinder("CoralBandHigh", (0, 0, 3.20), 0.95, 0.14, coral, 12, bucket=static)
-cylinder("TowerCornice", (0, 0, 4.48), 0.91, 0.14, stone, 12, bucket=static)
+tower_slice("CoralBand", 2.21, 2.39, coral, 0.005, 0.050)
+tower_slice("TowerLowerMid", 2.39, 2.70, white)
+tower_slice("TowerCollar", 2.70, 2.82, slate, 0.005, 0.050)
+tower_slice("TowerLowerTop", 2.82, 3.13, white)
+tower_slice("CoralBandHigh", 3.13, 3.27, coral, 0.005, 0.040)
+tower_slice("TowerUpper", 3.27, 4.41, white)
+tower_slice("TowerCornice", 4.41, 4.55, stone, 0.005, 0.085)
 
 # --- Door and windows face local +Z (Blender -Y) ------------------------------
 # Recessed dark frame behind the blue door gives it depth at the base.
-box("DoorRecess", (0.70, 0.14, 1.30), (0, -1.24, 0.98), slate, 0.025, bucket=static)
-box("Door", (0.56, 0.20, 1.08), (0, -1.29, 0.91), blue, 0.045, bucket=static)
+# 501: the door stack was buried in the tower cone (max radius 1.34 over its
+# height); moved 0.18 forward so its back clears the cone at every height.
+box("DoorRecess", (0.70, 0.14, 1.30), (0, -1.42, 0.98), slate, 0.025, bucket=static)
+box("Door", (0.56, 0.20, 1.08), (0, -1.47, 0.91), blue, 0.045, bucket=static)
 # 462: 0.70 wide put the lintel sides on the DoorRecess sides at 0.00 mm
 # (206 cm2); 4 cm wider keeps the stone proud of the slate recess.
-box("DoorLintel", (0.74, 0.22, 0.11), (0, -1.29, 1.51), stone, 0.012, bucket=static)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, location=(0, -1.385, 0.91))
+# 501: the lintel back (-1.36) lay inside the slate recess (-1.49..-1.35)
+# and 13.5 mm from its back face; moved out in front of the recess.
+box("DoorLintel", (0.74, 0.22, 0.11), (0, -1.61, 1.51), stone, 0.012, bucket=static)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, location=(0, -1.565, 0.91))
 knob = bpy.context.object
 knob.name = "DoorKnob"
 knob.scale = (0.055, 0.045, 0.055)
@@ -140,33 +166,44 @@ static.append(knob)
 for index, z in enumerate((2.02, 3.10)):
     # 462: the glass bottom face lay on the sill top face at 0.00 mm (296 cm2).
     # The window sits 4 mm into the sill instead of flush on it.
+    # 501: the window stack was buried in the tower cone and the coral band
+    # (warm window vs slate 0.51 m, vs tower 0.19 m, vs coral 0.50 m). Shifted
+    # forward so its back clears the cone and band envelope at every height.
     wz = z + 0.004
-    box("WindowRear%d" % index, (0.42, 0.10, 0.58), (0, -1.04 + index * 0.10, wz), slate, 0.018, bucket=static)
-    box("WindowGlass%d" % index, (0.31, 0.09, 0.45), (0, -1.10 + index * 0.10, wz), glass, 0.018, bucket=static)
+    # Outward is -y; each layer starts in front of the one behind it.
+    rear_y, glass_y, frame_y, sill_y = (-1.24, -1.36, -1.39, -1.40) if index == 0 else (-1.15, -1.27, -1.30, -1.31)
+    box("WindowRear%d" % index, (0.42, 0.10, 0.58), (0, rear_y, wz), slate, 0.018, bucket=static)
+    box("WindowGlass%d" % index, (0.31, 0.09, 0.45), (0, glass_y, wz), glass, 0.018, bucket=static)
     for side in (-1, 1):
-        box("WindowFrame%d%s" % (index, side), (0.055, 0.13, 0.56), (side * 0.19, -1.11 + index * 0.10, wz),
+        box("WindowFrame%d%s" % (index, side), (0.055, 0.13, 0.56), (side * 0.19, frame_y, wz),
             stone, 0.008, bucket=static)
-    box("WindowSill%d" % index, (0.52, 0.17, 0.07), (0, -1.10 + index * 0.10, z - 0.26), stone, 0.008, bucket=static)
+    box("WindowSill%d" % index, (0.52, 0.17, 0.07), (0, sill_y, z - 0.26), stone, 0.008, bucket=static)
 
 # Small coral diamonds between the windows break up the whitewash silhouette.
+# 501: each tide mark sits 20 mm proud of the tower/band envelope instead of
+# being buried in the cone.
 for i, z in enumerate((1.50, 2.55, 3.58)):
-    box("TideMark%d" % i, (0.16, 0.05, 0.16), (0.0, -1.14 + i * 0.03, z), coral, 0.012,
+    box("TideMark%d" % i, (0.16, 0.05, 0.16), (0.0, -(tower_r(z) + 0.045 + 0.02), z), coral, 0.012,
         (0, 0, math.pi * 0.25), bucket=static)
 
 # --- Gallery ------------------------------------------------------------------
-cylinder("GalleryDeck", (0, 0, 4.60), 1.10, 0.16, stone, 12, bucket=static)
-cylinder("GalleryLip", (0, 0, 4.69), 1.18, 0.07, slate, 12, bucket=static)
+# 501: the gallery deck, lip and neck overlapped each other and the cornice
+# (stone/slate 9.78 m, cornice/whitewash 13.50 m). They now stack with gaps and
+# a flared lip: cornice top 4.55, gap, deck 4.57..4.70, lip 4.70..4.77 (bottom
+# 1.095 inside the deck top, flaring to 1.18), neck 4.77..4.85.
+cylinder("GalleryDeck", (0, 0, 4.635), 1.10, 0.13, stone, 12, bucket=static)
+cylinder("GalleryLip", (0, 0, 4.735), 1.095, 0.07, slate, 12, bucket=static, radius_top=1.18)
 for i in range(10):
     angle = math.tau * i / 10.0
     x = math.sin(angle) * 1.03
     y = math.cos(angle) * 1.03
-    box("RailingPost%d" % i, (0.065, 0.065, 0.62), (x, y, 4.98), brass, 0.006,
+    box("RailingPost%d" % i, (0.065, 0.065, 0.62), (x, y, 5.08), brass, 0.006,
         (0, 0, -angle), bucket=static)
-torus("RailingTop", (0, 0, 5.28), 1.03, 0.035, brass, bucket=static)
-torus("RailingMid", (0, 0, 5.04), 1.03, 0.022, brass, bucket=static)
+torus("RailingTop", (0, 0, 5.38), 1.03, 0.035, brass, bucket=static)
+torus("RailingMid", (0, 0, 5.10), 1.03, 0.022, brass, bucket=static)
 # The gallery is wider than the lantern cage, making a clear child-readable
 # silhouette rather than a straight white cylinder with a bulb on top.
-cylinder("GalleryNeck", (0, 0, 4.74), 0.73, 0.10, slate, 12, bucket=static)
+cylinder("GalleryNeck", (0, 0, 4.81), 0.73, 0.08, slate, 12, bucket=static)
 
 # --- Merge static geometry by material ---------------------------------------
 def merge_groups(objects, prefix):

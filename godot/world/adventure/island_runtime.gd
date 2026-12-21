@@ -1421,7 +1421,7 @@ func _tick_landmark(delta: float, reduced_motion: bool) -> void:
 		var angle := 1.25 if reduced_motion else 1.25 + time * 0.29
 		landmark_beam.rotation = Vector3(0, angle, 0)
 		landmark_beam.rotate_object_local(Vector3.RIGHT, PI * 0.5)
-		landmark_beam.position = Vector3(0, 5.08, 0) + Vector3(sin(angle), 0, cos(angle)) * 4.9
+		landmark_beam.position = Vector3(0, 5.395, 0) + Vector3(sin(angle), 0, cos(angle)) * 4.9
 	if is_instance_valid(landmark_rotor):
 		# The mill only turns once its counting wheel is repaired; reduced motion
 		# holds the current angle instead of snapping it back.
