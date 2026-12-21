@@ -380,6 +380,7 @@
 .godot/imported/letterling.glb-7f4b132dfea7fd166472eadb0b2c0be7.scn
 .godot/imported/line-08178097.ogg-7dca852290f116f25866391d27f025fd.oggvorbisstr
 .godot/imported/line-e236523d.ogg-7ffbdb51cde10a969e50ed887bfbfaeb.oggvorbisstr
+.godot/imported/loading_splash_sky.png-a3b7f972582566e87ce78fbe0b710343.ctex
 .godot/imported/loot-line-0f555435.ogg-e1425cdbfa92d595b1c90e6860447116.oggvorbisstr
 .godot/imported/loot-line-40ed15be.ogg-84bcb945141784aef3066b5f00833be0.oggvorbisstr
 .godot/imported/market-lantern-spire.glb-edcc6370818798a3791636b083ef5e8d.scn
@@ -900,7 +901,6 @@
 .godot/imported/star.svg-ec4063ec572b362dd28c5fc91ce2c80d.ctex
 .godot/imported/star_tree_alpha8.glb-3e7cee7df472ad554fae61866f7c711a.scn
 .godot/imported/starlight-icon.png-b5cf9cd77ac428965350da10d5134a85.ctex
-.godot/imported/start_picture.png-68293e622cdc59493d4a7515060bf27b.ctex
 .godot/imported/station-hint-11e658fe.ogg-2fb47406981a4ca5232663a3da0c0940.oggvorbisstr
 .godot/imported/station-hint-276b4016.ogg-9c2f9783e93f25bb704919162f7a0782.oggvorbisstr
 .godot/imported/station-hint-28768940.ogg-bdc62dd070f832c778a66439641b25ec.oggvorbisstr
@@ -1892,6 +1892,8 @@ assets/glyphs/story/hat.svg.import
 assets/glyphs/trail/leaf.svg.import
 assets/glyphs/trail/star.svg.import
 assets/glyphs/trail/sun.svg.import
+assets/loading_splash_sky.png
+assets/loading_splash_sky.png.import
 assets/models/blaster.glb.import
 assets/models/blaster_450_atlas.png.import
 assets/models/cove-curios.glb.import
@@ -2041,8 +2043,6 @@ assets/nature/meadow_detail.png.import
 assets/nature/meadow_ground.png.import
 assets/starlight-icon.png
 assets/starlight-icon.png.import
-assets/start_picture.png
-assets/start_picture.png.import
 licenses/Apache-2.0.txt
 licenses/CC0-1.0.txt
 licenses/LICENSE-DejaVu.txt
@@ -2062,8 +2062,8 @@ ui/developer_console.gd.remap
 ui/developer_console.gdc
 ui/hud.gd.remap
 ui/hud.gdc
-ui/start_picture.gd.remap
-ui/start_picture.gdc
+ui/loading_splash.gd.remap
+ui/loading_splash.gdc
 ui/video_quality.gd.remap
 ui/video_quality.gdc
 world/adventure/adventure_content.gd.remap
