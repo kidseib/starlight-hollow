@@ -104,7 +104,13 @@ func _run() -> void:
 
 	var picture: Control = null
 	var veil: Node = null
-	for i in 300:
+	# 521: the fresh-save cold open runs for about 4.4 s on the wall clock
+	# before the warm-up builds the veil, so a fixed frame count is a timing
+	# guess: 300 frames at 60 Hz was 5.0 s, but on a fast window (no vsync or a
+	# high-refresh display) the same 300 frames ended in about 2 s and never saw
+	# the veil (the 520 suite run 2 flake). Wait on real time for the node itself.
+	var launch_wait_started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - launch_wait_started < 15000:
 		await process_frame
 		veil = game.hud.get_node_or_null("FirstViewWarmupVeil")
 		if veil != null:
