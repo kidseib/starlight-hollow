@@ -37,10 +37,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass \
 | Letterleaf Grove | third person | after | 0.0425 → 0.0425 (**0.0000**) | −0.0897 → −0.0897 (**0.0000**) | 0.0000 / 0.0000 | 0 of 24 |
 | Letterleaf Grove | first person | before | −0.6415 → −1.6913 (**1.0498**) | 0.1166 → 0.2333 (**0.1166**) | 1.0498 / 0.1166 | (same run) |
 | Letterleaf Grove | first person | after | 0.4082 → 0.4082 (**0.0000**) | 0.0000 → 0.0000 (**0.0000**) | 0.0000 / 0.0000 | (same run) |
-| Sunlit Peaks | third person | before | 0.0425 → −1.0074 (**1.0499**) | −0.0897 → 0.0266 (**0.1163**) | 1.0498 / 0.1166 | 6 of 24 |
-| Sunlit Peaks | third person | after | 0.0425 → 0.0425 (**0.0000**) | −0.0897 → −0.0897 (**0.0000**) | 0.0000 / 0.0000 | 0 of 24 |
-| Sunlit Peaks | first person | before | −0.6415 → −1.6913 (**1.0498**) | 0.1166 → 0.2333 (**0.1166**) | 1.0498 / 0.1166 | (same run) |
-| Sunlit Peaks | first person | after | 0.4082 → 0.4082 (**0.0000**) | 0.0000 → 0.0000 (**0.0000**) | 0.0000 / 0.0000 | (same run) |
+| Pattern Peaks | third person | before | 0.0425 → −1.0074 (**1.0499**) | −0.0897 → 0.0266 (**0.1163**) | 1.0498 / 0.1166 | 6 of 24 |
+| Pattern Peaks | third person | after | 0.0425 → 0.0425 (**0.0000**) | −0.0897 → −0.0897 (**0.0000**) | 0.0000 / 0.0000 | 0 of 24 |
+| Pattern Peaks | first person | before | −0.6415 → −1.6913 (**1.0498**) | 0.1166 → 0.2333 (**0.1166**) | 1.0498 / 0.1166 | (same run) |
+| Pattern Peaks | first person | after | 0.4082 → 0.4082 (**0.0000**) | 0.0000 → 0.0000 (**0.0000**) | 0.0000 / 0.0000 | (same run) |
 
 `LOOK_AFTER` (−140 px, normal captured path, after the resume): **0.4082 rad** in every leg, before and after, so look still turns the view and the drop does not leave look dead. Logs: `godot/build/qa/520-before-{grove,peaks}/qa_520_resume_look.log` and `godot/build/qa/520-after-{grove,peaks}/qa_520_resume_look.log` (gitignored); still `p520-<land>-after-resume.png` per run.
 
