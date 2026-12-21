@@ -1450,16 +1450,21 @@ function buildPatternLift(island, def, accent) {
     post.position.set(s * 2.7, 2.3, 0);
     arch.add(post);
     const cap = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 0), mat(0x9a96b8));
-    cap.position.set(s * 2.7, 4.65, 0);
+    // 498: the cap's top face reached above the lintel beam top face and cut
+    // through it. The cap now stops 12 mm below the beam top.
+    cap.position.set(s * 2.7, 4.63, 0);
     cap.scale.set(1.2, 0.6, 1);
     arch.add(cap);
   }
+  // 498: the lintel ran through the two post caps (cap top y 4.832, lintel
+  // spanned 4.351..4.749). The lintel now rests on the cap tops and the curl
+  // stands on the lintel top (5.231).
   const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 6.0, 6), archStone);
-  lintel.position.y = 4.55;
+  lintel.position.y = 5.032;
   lintel.rotation.z = Math.PI / 2;
   arch.add(lintel);
   const curl = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.1, 6, 16, Math.PI), mat(0xb6b0cc));
-  curl.position.set(0, 4.95, 0);
+  curl.position.set(0, 5.335, 0);
   arch.add(curl);
   // Raised band holding the row, like a carved sign on the arch.
   const band = new THREE.Mesh(new THREE.BoxGeometry(4.8, 1.16, 0.16), mat(0x6f6a94));
@@ -1498,14 +1503,20 @@ function buildPatternLift(island, def, accent) {
   const shelfDisc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.0, 0.7, 12), mat(0x9a96b8));
   shelfDisc.position.y = 5.5;
   shelf.add(shelfDisc);
-  const shelfUnder = new THREE.Mesh(new THREE.ConeGeometry(2.7, 3.4, 9), mat(0x7d78a0));
-  shelfUnder.position.y = 3.5;
+  // 498: the cone reached 5 cm into the shelf disc, so its top rim crossed
+  // the stage slab base face in a 16 m ring. It now stops 34 mm below the
+  // slab base and 14 mm above the authored disc bottom.
+  const shelfUnder = new THREE.Mesh(new THREE.ConeGeometry(2.7, 3.32, 9), mat(0x7d78a0));
+  shelfUnder.position.y = 3.46;
   shelfUnder.rotation.x = Math.PI;
   shelf.add(shelfUnder);
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
     const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), mat(i % 2 ? 0x77739a : 0x8b87aa));
-    rock.position.set(Math.cos(a) * 3.25, 5.9, Math.sin(a) * 3.25);
+    // 498: the rim rocks sat with their centres on the shelf disc top and
+    // crossed the stage slab (it stands 4 mm above the disc top) in a ring of
+    // 30 crossings. They now rest on the slab top: bottom vertex 1 mm above it.
+    rock.position.set(Math.cos(a) * 3.25, 5.85 + 0.004 + 0.001 + 0.2354, Math.sin(a) * 3.25);
     rock.scale.set(1, 0.6, 1);
     shelf.add(rock);
   }

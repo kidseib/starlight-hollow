@@ -18,19 +18,26 @@ const SPOTS := {
 	],
 	"grove": [
 		["arch-lock", Vector3(2.0, 1.4, 46.0), Vector3(1.2, 0.6, 6.0)],
+		["lift-arch", Vector3(-8.67, 4.7, -43.33), Vector3(5.6, 1.4, 6.6)],
+		["lift-shelf", Vector3(-9.61, 5.4, -48.04), Vector3(5.2, 1.8, 6.2)],
 	],
 	"falls": [
 		["arch-lock", Vector3(2.0, 2.5, 46.0), Vector3(1.2, 0.6, 6.0)],
+		["cairn", Vector3(34.9, 1.6, -22.0), Vector3(6.4, 2.2, 7.4)],
 	],
 	"peaks": [
 		["arch-lock", Vector3(2.0, 1.0, 46.0), Vector3(1.2, 0.6, 6.0)],
+		["lift-arch", Vector3(36.6, 3.0, 25.4), Vector3(5.6, 1.6, 6.6)],
 	],
 	"words": [
 		["arch-lock", Vector3(2.0, 1.9, 46.0), Vector3(1.2, 0.6, 6.0)],
 		["storysong-roof", Vector3(-1.2, 5.2, 12.95), Vector3(1.6, 0.6, 6.2)],
+		["hollow-tree", Vector3(-12.0, 4.2, -28.7), Vector3(5.4, 1.6, 7.0)],
+		["story-tree", Vector3(30.4, 2.6, 24.6), Vector3(5.6, 1.4, 6.8)],
 	],
 	"cove": [
 		["arch-lock", Vector3(2.0, 2.4, 46.0), Vector3(1.2, 0.6, 6.0)],
+		["shell-gate", Vector3(35.8, 2.2, 15.9), Vector3(5.6, 1.6, 6.4)],
 	],
 	"hollow": [
 		["arch-lock", Vector3(-2.0, 0.3, -36.0), Vector3(1.2, 0.6, 6.0)],

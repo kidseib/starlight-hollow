@@ -429,10 +429,19 @@ static func stone_slab(parent: Node3D, radius: float, height: float, at: Vector3
 	var group := Node3D.new()
 	group.position = at
 	parent.add_child(group)
+	# 498: the foot stood inside the lower part of the body and its top rim
+	# (1.02 R) stuck out through the body side (1.01 R at the base, tapered to
+	# 0.93 R at the top), so the body side and the foot side crossed in a ring
+	# around every slab. The body now stands on top of the foot: same total
+	# height and same top radius, and the body base (0.99 R) sits inside the
+	# foot top (1.02 R) as a 3% ledge, so no two slab faces cross.
+	var total_h := maxf(height, 0.18)
+	var foot_h := maxf(height * 0.34, 0.1)
+	var body_h := maxf(0.08, total_h - foot_h)
 	var body := CylinderMesh.new()
 	body.top_radius = radius * 0.93
-	body.bottom_radius = radius * 1.01
-	body.height = maxf(height, 0.18)
+	body.bottom_radius = radius * 0.99
+	body.height = body_h
 	body.radial_segments = 30
 	# 462: the body's bottom cap and the foot's bottom cap shared one plane at
 	# the slab base (30 triangle pairs, 33 m2 per slab in the Falls), so the
@@ -441,12 +450,12 @@ static func stone_slab(parent: Node3D, radius: float, height: float, at: Vector3
 	var item := MeshInstance3D.new()
 	item.mesh = body
 	item.material_override = material(tint)
-	item.position.y = body.height * 0.5
+	item.position.y = foot_h + body_h * 0.5
 	group.add_child(item)
 	var foot_mesh := CylinderMesh.new()
 	foot_mesh.top_radius = radius * 1.02
 	foot_mesh.bottom_radius = radius * 0.96
-	foot_mesh.height = maxf(height * 0.34, 0.1)
+	foot_mesh.height = foot_h
 	foot_mesh.radial_segments = 30
 	var foot := MeshInstance3D.new()
 	foot.mesh = foot_mesh

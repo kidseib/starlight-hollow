@@ -105,9 +105,12 @@ static func _replace_plates(root: Node3D, stone: Color, seed_value: int, visible
 		if box.size.y > PLATE_MAX_HEIGHT or width < PLATE_MIN_WIDTH or width > PLATE_MAX_WIDTH:
 			continue
 		# A plate is round; planks, docks and signboards are long, and they are left
-		# exactly as authored.
+		# exactly as authored. 498: this rule now holds for dress() too. Before,
+		# dress() skipped it, so long horizontal beams under Puzzle* groups (the
+		# 6 m arch lintels, the bridge boxes) became 3 m round slabs that crossed
+		# the posts, caps and every stone near them.
 		var roundness := minf(box.size.x, box.size.z) / maxf(box.size.x, box.size.z)
-		if visible_only and roundness < 0.65:
+		if roundness < 0.65:
 			continue
 		var parent := item.get_parent() as Node3D
 		if parent == null:
