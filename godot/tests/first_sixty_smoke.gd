@@ -77,6 +77,12 @@ func _run() -> void:
 	# The direct verb checks above deliberately stand on a pickup and a pad.
 	# Rebuild the layer before timing the route so those probes do not create
 	# artificial empty stretches in a measurement of the child's opening walk.
+	# 509: a taken pickup is saved at once, so the rebuilt layer would restore
+	# the probe's own orb as taken and the clocked route would skip it. Forget
+	# the probe's orb record so the route starts with all pickups fresh, as a
+	# new player's opening does.
+	fun.save.orbs.erase(pickup.key)
+	fun.save.write()
 	fun.queue_free()
 	await _frames(3)
 	game.island._add_fun_pass()
