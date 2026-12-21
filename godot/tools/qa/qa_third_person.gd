@@ -214,6 +214,12 @@ func _scenario() -> void:
 		_check(ex.global_position.y > shelf.top - 0.2,
 			"the child ends on top (%.2f vs %.2f)" % [ex.global_position.y, shelf.top])
 		_check(ledge_hits == 0, "the camera stayed out of geometry at the ledge (%d hits)" % ledge_hits)
+		# 500: the steep down look moved to the Grove after 498 moved the Falls
+		# hourglass out from under the ledge. Travel there now and do it on the
+		# real ground beside the authored Grove SqueakPuff1.
+		game._travel("grove")
+		await _seconds(3.0)
+		await _frames(20)
 		await _steep_down_look()
 		# 283: the ray must point where the crosshair points. Before this piece the
 		# chase camera's forward and the aim ray were about 0.456 rad apart, so what
@@ -235,7 +241,7 @@ func _scenario() -> void:
 			if z != null and z.global_position.distance_to(ex.global_position) < 3.5:
 				stone = z
 				break
-		_check(stone != null, "the ledge carries a zap target within reach")
+		_check(stone != null, "the steep-down stand carries a zap target within reach")
 		if stone != null:
 			# The aim assist must cast along the aim ray in both views, not around the
 			# chase camera. A clean target floats 10 m out and up, clear of the ledge
@@ -405,20 +411,29 @@ func _steep_up_look() -> void:
 	_check(ex.current_target == bud_target, "the steep up-look finds the golden bud first (%s)" % str(ex.current_target))
 
 
-## The down half of the same look, from the lip of the ledge she has just
-## climbed: the Falls hour stand sits below it, 1.2 rad down, and is the first
-## thing the ray meets.
+## The down half of the same look. 500: 498 moved the Falls hourglass from
+## (5.8, 23.5) to (7.0, 27.0), clear of pad-shelf-south, so the hour stand is no
+## longer 1.2 rad below the Falls ledge (from the ledge's nearest top corner the
+## look is -0.84 rad and the target is 3.2 m from her feet). A Falls lesson
+## stone is picked up by walking within 0.95 m of it, so it cannot carry a close
+## stand either. The down half now uses the Grove's authored SqueakPuff1 (its
+## zap target sits 0.40 m over the ground and has no proximity pickup) and the
+## real ground 0.5 m beside it: the look is -1.15 rad down, the puff is the
+## ray's first hit and is 1.24 m from her feet. Same four checks and the same
+## -0.95 rad steepness threshold.
 func _steep_down_look() -> void:
 	var ex := explorer
-	var hour = game.island.hour
-	var target: ZapTarget = hour.target if is_instance_valid(hour) else null
-	_check(target != null, "the Falls hour stand is a zap target in the world")
+	var puff := game.island.find_child("SqueakPuff1", true, false) as Node3D
+	var target: ZapTarget = null
+	if puff != null:
+		for child in puff.get_children():
+			if child is ZapTarget:
+				target = child
+				break
+	_check(target != null, "the Grove SqueakPuff1 is a zap target in the world")
 	if target == null:
 		return
-	# The ledge top is a 3.4 m shelf; the far lip looks past its own body to the
-	# hour stand. This is the same stand 253 found, reached from the lip instead
-	# of from the middle.
-	await _stand_at(5.0, 24.4)
+	await _stand_at(target.global_position.x + 0.5, target.global_position.z)
 	var down_stand: Vector3 = ex.global_position
 	var reached: bool = await _look_to(target.global_position)
 	await _frames(2)
@@ -426,9 +441,9 @@ func _steep_down_look() -> void:
 		ex.look_pitch, str(ex.aim.get_collider()), target.name, str(down_stand),
 		str(target.global_position),
 	])
-	_check(reached, "the look reaches the Falls hour stand (%.3f rad down)" % ex.look_pitch)
+	_check(reached, "the look reaches the Grove SqueakPuff1 (%.3f rad down)" % ex.look_pitch)
 	_check(ex.look_pitch < -0.95, "the down-look is steep enough to need the raised limit (%.3f rad)" % ex.look_pitch)
-	_check(ex.current_target == target, "the steep down-look finds the hour stand first (%s)" % str(ex.current_target))
+	_check(ex.current_target == target, "the steep down-look finds the Grove SqueakPuff1 first (%s)" % str(ex.current_target))
 
 
 ## Aim at a point with the look input: one injected mouse step on the measured

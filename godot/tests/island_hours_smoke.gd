@@ -661,11 +661,17 @@ func _run() -> void:
 			# into one slab per footprint, so the Cove stage now carries 76 fewer
 			# authored slab meshes / sources: the pin is re-baselined to the measured
 			# 419 sources and 459 authored mesh nodes (was 495 / 573).
-			# The check still names one exact count; it is not a ceiling.
+			# 500: 498 made dress() keep the roundness rule too, so two long hidden
+			# Cove plates (roundness < 0.65) stay authored instead of becoming round
+			# slabs (replaced plates 18/18/1/1 -> 17/17/1/1). The 419 batch sources
+			# and the 502 total stage MeshInstance3D nodes are unchanged; there are 2
+			# more draw nodes (43 -> 45 draws) and 2 fewer unbatched authored meshes
+			# (459 -> 457). Re-baselined from 459 with 497-base as the before side;
+			# the check still names one exact count and is not a ceiling.
 			_check(stage_sources == 419, "The Cove stage batches exactly 419 authored source meshes (got %d)" % stage_sources)
 			var stage_meshes: int = game.island.stage_art.find_children("*", "MeshInstance3D", true, false).size()
 			var authored_stage_meshes := stage_meshes - stage_batches.size()
-			_check(authored_stage_meshes == 459, "All 459 authored stage meshes remain after batching (got %d)" % authored_stage_meshes)
+			_check(authored_stage_meshes == 457, "All 457 authored stage meshes remain after batching (got %d)" % authored_stage_meshes)
 			var sources_alive := true
 			for child in game.island.stage_art.get_children():
 				if not child.has_meta("static_batch_sources"):
