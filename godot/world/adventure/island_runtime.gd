@@ -4698,11 +4698,12 @@ func _add_find_ledge() -> void:
 	find_ledge.set_meta("top", foot + height)
 	find_ledge.position = Vector3(FIND_LEDGE.x, foot, FIND_LEDGE.z)
 	add_child(find_ledge)
-	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x, height, FIND_LEDGE_SIZE.y), Vector3(0, height * 0.5, 0), stone)
-	# 458: the cap's top face was flush with the body's top face (measured 0.00 mm,
-	# 45 m2 overlapped): the landing surface z-fought itself. Sink the cap 3 mm so
-	# the body top is the only face at that height.
-	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x + 0.3, 0.20, FIND_LEDGE_SIZE.y + 0.3), Vector3(0, height - 0.103, 0), pale)
+	# 502: the wider cap sat across the body top: its bottom face cut the body
+	# sides (8 crossings, 26.93 m) and its top was 3 mm under the body top
+	# (coplanar row, 450000 cm2). The body now stops 20 mm under the cap bottom
+	# and the cap top is the one landing face at height (collision top unchanged).
+	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x, height - 0.22, FIND_LEDGE_SIZE.y), Vector3(0, (height - 0.22) * 0.5, 0), stone)
+	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x + 0.3, 0.20, FIND_LEDGE_SIZE.y + 0.3), Vector3(0, height - 0.10, 0), pale)
 	Scenery.box(find_ledge, Vector3(FIND_LEDGE_SIZE.x - 0.4, 0.06, FIND_LEDGE_SIZE.y - 0.4), Vector3(0, height + 0.01, 0), moss)
 	# A fallen stone at its foot and two chips in the face, so it is a rock in the
 	# Falls band and not a floating block.
