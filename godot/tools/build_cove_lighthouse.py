@@ -188,11 +188,12 @@ for i, z in enumerate((1.50, 2.55, 3.58)):
 
 # --- Gallery ------------------------------------------------------------------
 # 501: the gallery deck, lip and neck overlapped each other and the cornice
-# (stone/slate 9.78 m, cornice/whitewash 13.50 m). They now stack with gaps and
-# a flared lip: cornice top 4.55, gap, deck 4.57..4.70, lip 4.70..4.77 (bottom
-# 1.095 inside the deck top, flaring to 1.18), neck 4.77..4.85.
-cylinder("GalleryDeck", (0, 0, 4.635), 1.10, 0.13, stone, 12, bucket=static)
-cylinder("GalleryLip", (0, 0, 4.735), 1.095, 0.07, slate, 12, bucket=static, radius_top=1.18)
+# (stone/slate 9.78 m, cornice/whitewash 13.50 m). They now stack with 5 mm
+# gaps and a flared lip: cornice top 4.55, deck 4.56..4.69, lip 4.695..4.765
+# (bottom 1.095, flaring to 1.18), neck 4.77..4.85. The 5 mm gaps keep the
+# 458 stone/slate guard (0.5 mm) clear.
+cylinder("GalleryDeck", (0, 0, 4.625), 1.10, 0.13, stone, 12, bucket=static)
+cylinder("GalleryLip", (0, 0, 4.730), 1.095, 0.07, slate, 12, bucket=static, radius_top=1.18)
 for i in range(10):
     angle = math.tau * i / 10.0
     x = math.sin(angle) * 1.03
@@ -204,6 +205,7 @@ torus("RailingMid", (0, 0, 5.10), 1.03, 0.022, brass, bucket=static)
 # The gallery is wider than the lantern cage, making a clear child-readable
 # silhouette rather than a straight white cylinder with a bulb on top.
 cylinder("GalleryNeck", (0, 0, 4.81), 0.73, 0.08, slate, 12, bucket=static)
+# 4.77..4.85: starts 5 mm above the lip top.
 
 # --- Merge static geometry by material ---------------------------------------
 def merge_groups(objects, prefix):

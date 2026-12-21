@@ -129,8 +129,9 @@ for side in (-1, 1):
     box("PostCap%d" % int(side), (0.48, 0.48, 0.150), (side * 2.15, 0.95, 4.036), gold, 0.025, bucket=static)
 # 501: the 4.86 m beam ran through both 0.48 m caps (cap inner face x 1.91),
 # so the beam top plane at 4.110 crossed the cap sides and sat 8.04 mm from
-# the cap tops. It now ends at the cap inner faces: x -1.91..1.91, no overlap.
-box("TopBeam", (3.82, 0.34, 0.34), (0, 0.95, 3.94), oak, 0.035, bucket=static)
+# the cap tops. It now ends 30 mm short of the cap inner faces: x -1.88..1.88
+# (the 491/458 guard fails on any coplanar overlap within 0.5 mm, facing or not).
+box("TopBeam", (3.76, 0.34, 0.34), (0, 0.95, 3.94), oak, 0.035, bucket=static)
 # 496: the gold roof trim sat at z 4.12 (4.07..4.17) with the oak top beam's top
 # at 4.11, so the trim's lower 40 mm was buried in the beam and the two boxes
 # crossed along a 3.86 m line on the beam's front face (and under both post

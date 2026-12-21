@@ -393,7 +393,7 @@ static func _beacon(landmark: Node3D, dark: Material, brass: Material, cold: Mat
 	out.lens = lens
 	for i in 6:
 		var angle := float(i) * TAU / 6.0
-		Scenery.column(landmark, 0.063, 1.14, Vector3(sin(angle) * 0.72, 5.37, cos(angle) * 0.72), brass, 6)
+		Scenery.column(landmark, 0.063, 1.12, Vector3(sin(angle) * 0.72, 5.36, cos(angle) * 0.72), brass, 6)
 	var roof := CylinderMesh.new()
 	roof.top_radius = 0.14
 	roof.bottom_radius = 0.99
