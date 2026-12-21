@@ -392,6 +392,9 @@ func _ready() -> void:
 	_load_island(progress.zone)
 	opening = OpeningQuest.new()
 	opening.setup(catalog, progress, explorer, sound)
+	# 512: once the vines are free the first step is Mossy Puff himself at home,
+	# so the marker and edge arrow follow him instead of the empty rise point.
+	opening.guide_live_target = Callable(self, "_guide_live_point")
 	opening.found.connect(_opening_found)
 	opening.completed.connect(_opening_complete)
 	opening.starling_found.connect(_opening_starling)
@@ -2633,6 +2636,16 @@ func _mossy_tick(delta: float) -> void:
 			_speak(MOSSY_FACT, MOSSY_CAPTION)
 
 
+func _guide_live_point() -> Vector3:
+	# 512: the first step's live target: Mossy Puff at home once he is free and
+	# before his sunbeam is woken. Vector3.INF at every other time.
+	if not is_instance_valid(opening) or not opening.rescue_ready or is_instance_valid(mossy_creature) == false:
+		return Vector3.INF
+	if opening.save.discoveries.has("meadow-sunbeam-mossy"):
+		return Vector3.INF
+	return mossy_creature.global_position
+
+
 func _send_mossy_home() -> void:
 	if not is_instance_valid(mossy_creature) or mossy_at_home:
 		return
@@ -2640,8 +2653,11 @@ func _send_mossy_home() -> void:
 	mossy_creature.react("celebrate", 2.2)
 	progress.story["mossy-home"] = true
 	progress.write()
-	var tween := create_tween()
-	tween.tween_property(mossy_creature, "position", mossy_home, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# 512: walk_to moves the creature's anchor with the tween, so the walk lands
+	# on the world-space home (4.6, y, 9.4). A tween on `position` alone left
+	# x at the vines (-7.8) because _process holds x at base_x.
+	var tween: Tween = mossy_creature.walk_to(mossy_home, 2.8)
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_callback(func() -> void:
 		if is_instance_valid(mossy_creature):
 			mossy_creature.set_mood(StorybookCreature.Mood.HAPPY)

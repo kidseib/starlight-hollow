@@ -581,10 +581,29 @@ func lands_open_line() -> String:
 	return "The lands are open! Follow an arch to a new land."
 
 
+## 512: optional live target for the current step. The first sunbeam's target
+## is the empty rise point at the vines; once Mossy Puff is free the step asks
+## for him at his home, so the meadow sets this to return his position and the
+## guide arrow and marker follow him instead of pointing at the vines.
+var guide_live_target := Callable()
+
+
+func _live_point() -> Vector3:
+	if guide_live_target.is_valid():
+		var point: Vector3 = guide_live_target.call()
+		if point.is_finite():
+			return point
+	return Vector3.INF
+
+
 func current_position() -> Vector3:
 	for spec: Dictionary in specs:
 		if save.discoveries.has(spec.id):
 			continue
+		if spec.id == "meadow-sunbeam-mossy":
+			var live := _live_point()
+			if live.is_finite():
+				return live
 		var node: Node3D = beams.get(spec.id)
 		if is_instance_valid(node):
 			return node.global_position
@@ -596,7 +615,8 @@ func _marker_lift() -> float:
 	# 495: the first (mossy) beam is raised high enough to clear the hub signs
 	# at load-in; the floating trail beam keeps its close marker.
 	if _current_id() == "meadow-sunbeam-mossy":
-		return 7.8
+		# 512: over Mossy himself the marker floats just above his head.
+		return 2.4 if _live_point().is_finite() else 7.8
 	return 1.0 if _current_jump() else 3.15
 
 
@@ -623,7 +643,10 @@ func tick(delta: float) -> void:
 	time += delta
 	if is_instance_valid(marker):
 		marker.rotation.y += delta * 1.6
-		marker.position.y = current_position().y + _marker_lift() + sin(time * 2.8) * 0.20
+		# 512: follow the live target in x and z too, so the marker walks with
+		# Mossy Puff to his home instead of staying over the vines.
+		var at := current_position()
+		marker.position = Vector3(at.x, at.y + _marker_lift() + sin(time * 2.8) * 0.20, at.z)
 	for key: String in beams:
 		var node: Node3D = beams[key]
 		if not is_instance_valid(node):

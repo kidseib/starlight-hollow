@@ -294,6 +294,23 @@ func place(at: Vector3) -> void:
 	base_y = at.y
 
 
+## 512: a scripted walk to a new resting spot. `_process` holds position.x at
+## base_x and position.y at base_y, so a plain tween on `position` only moved
+## z: 11.81 walked Mossy Puff to (-7.8, y, 9.4) instead of his home (4.6, y,
+## 9.4). This moves the anchor with the tween, so the whole walk lands on the
+## world-space spot `at`.
+func walk_to(at: Vector3, seconds: float) -> Tween:
+	var local := at
+	if get_parent() is Node3D:
+		local = (get_parent() as Node3D).to_local(at)
+	var from := position
+	var tween := create_tween()
+	tween.tween_method(func(t: float) -> void:
+		place(from.lerp(local, t))
+	, 0.0, 1.0, seconds)
+	return tween
+
+
 func set_mood(next: int, hold := 0.0) -> void:
 	mood = next
 	rest_mood = next
