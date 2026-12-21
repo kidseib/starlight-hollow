@@ -95,6 +95,13 @@ func title_shot() -> void:
 		honey.visible = true
 
 
+## 517: puts the title camera down when Play starts without the cold open, so it
+## cannot be the camera the warm-up restores at the handoff to control.
+func release_title_camera() -> void:
+	if is_instance_valid(camera):
+		camera.current = false
+
+
 func play() -> bool:
 	if playing or finished_once or lines.is_empty():
 		return false

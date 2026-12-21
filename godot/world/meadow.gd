@@ -653,6 +653,17 @@ func _warm_hidden_views() -> void:
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
+	# 517: a save whose opening is already done skips the cold open, so the title
+	# camera from intro_cinematic.title_shot() is still current when the warm-up
+	# starts. The warm-up hands `previous_camera` back at the end, and that was
+	# the title camera: the chase camera never became current, so the picture
+	# stayed on the wide title shot while the child walked and the look input
+	# turned an unseen camera (514 D1). Put the title camera down and make the
+	# child's camera current before it is saved here.
+	if is_instance_valid(cinematic) and not cinematic.playing:
+		cinematic.release_title_camera()
+	if is_instance_valid(explorer) and is_instance_valid(explorer.camera):
+		explorer.camera.current = true
 	var previous_camera := get_viewport().get_camera_3d()
 	var veil := ColorRect.new()
 	veil.name = "FirstViewWarmupVeil"
