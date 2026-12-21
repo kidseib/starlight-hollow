@@ -134,29 +134,37 @@ for side in (-1, 1):
     x = 1.70 * side
     # Square oak posts keep the wheel's silhouette open; the first round posts
     # read as cart shafts from the landing path.
-    box("Post%d" % side, (0.30, 0.30, 2.96), (x, 0.0, 1.48), oak, 0.025, bucket=static)
+    # 501: the post bottom lay on the plinth bottom at 0.00 mm (same-facing
+    # coplanar, 13.48 mm row was oak/stone) and the cap sank 40 mm into the
+    # post top. Post 0.02..2.92, cap 2.94..3.06, knob 3.07.
+    box("Post%d" % side, (0.30, 0.30, 2.90), (x, 0.0, 1.47), oak, 0.025, bucket=static)
     # Knee brace: a real diagonal from the plinth to the post, not a floating
     # stick. The rotation is about Blender Y, which becomes the visible X-Y
     # diagonal in Godot.
     box("Brace%d" % side, (0.15, 0.20, 1.26), (x - side * 0.32, -0.06, 2.05), oak, 0.02,
         (0, -side * 0.54, 0), bucket=static)
-    box("PostCap%d" % side, (0.38, 0.38, 0.12), (x, 0.0, 2.98), brass, 0.02, bucket=static)
-    sphere("PostKnob%d" % side, (x, 0.0, 3.09), (0.15, 0.15, 0.15), brass, bucket=static)
+    box("PostCap%d" % side, (0.38, 0.38, 0.12), (x, 0.0, 3.00), brass, 0.02, bucket=static)
+    sphere("PostKnob%d" % side, (x, 0.0, 3.07), (0.15, 0.15, 0.15), brass, bucket=static)
 
 box("HeadBeam", (4.22, 0.66, 0.16), (0, 0.05, 2.62), oak, 0.02, bucket=static)
 box("HeadBeamUpper", (4.28, 0.22, 0.11), (0, -0.24, 2.71), oak, 0.015, bucket=static)
 box("HeadBeamLower", (4.28, 0.22, 0.11), (0, 0.34, 2.71), oak, 0.015, bucket=static)
 # 466: fixed dark notch on the head beam pointing down at the tally dial.
-box("TallyPointerMount", (0.24, 0.14, 0.10), (0, -0.34, 2.56), brass, 0.012, bucket=static)
+# 501: mount y -0.43..-0.29, clear of the head beam back face (-0.28).
+box("TallyPointerMount", (0.24, 0.14, 0.10), (0, -0.36, 2.56), brass, 0.012, bucket=static)
 # 466: the pointer sits 5 mm proud of its mount's front face (a shared front
 # face at 0.00 mm, 114 cm2, was caught by the geometry scan).
 box("TallyPointer", (0.16, 0.10, 0.44), (0, -0.365, 2.36), ink, 0.012, bucket=static)
 # Flume floor and lips. The water plane sits just above this floor.
-box("FlumeFloor", (4.02, 0.52, 0.07), (0, 0.05, 2.70), oak_light, 0.012, bucket=static)
+# 501: the oak floor sat inside the oak head beam and its upper/lower caps
+# (Frame oak vs Frame Sawn paddle 26.85 m roof, 13.51 mm coplanar). Floor now
+# lies on top of the beam caps: z 2.77..2.84, 48 mm wide between the lips
+# (y -0.19..0.29), lips z 2.77..2.99.
+box("FlumeFloor", (4.02, 0.48, 0.07), (0, 0.05, 2.805), oak_light, 0.012, bucket=static)
 for side in (-1, 1):
-    box("FlumeLip%d" % side, (4.10, 0.10, 0.22), (0, 0.05 + side * 0.30, 2.78), oak, 0.015, bucket=static)
+    box("FlumeLip%d" % side, (4.10, 0.10, 0.22), (0, 0.05 + side * 0.30, 2.88), oak, 0.015, bucket=static)
 # A short side chute carries the water past the near cheek.
-box("Chute", (0.34, 0.96, 0.36), (0.0, 0.67, 2.63), oak, 0.02, bucket=static)
+box("Chute", (0.34, 0.96, 0.36), (0.0, 0.67, 2.43), oak, 0.02, bucket=static)
 
 # --- Back gantry and roof ------------------------------------------------------
 for side in (-1, 1):
@@ -166,10 +174,13 @@ for side in (-1, 1):
 box("BackBeam", (3.10, 0.18, 0.16), (0, -0.64, 2.58), oak, 0.015, bucket=static)
 # No hood: the open trough and the top of the wheel are the read. A short
 # feeder chute comes in from the bank behind the mill.
+# 501: the 1.90 m feeder floor reached into the head beam (oak vs paddle)
+# and its sides crossed the lips. Shortened, raised and narrowed: 1.60 m at
+# y -1.22, z 2.70 floor / 2.78 lips, floor 0.40 wide with 1 cm lip gaps.
 for side in (-1, 1):
-    box("FeederLip%d" % side, (0.10, 1.90, 0.24), (side * 0.26, -1.08, 2.72), oak, 0.015,
+    box("FeederLip%d" % side, (0.10, 1.60, 0.24), (side * 0.26, -1.22, 2.78), oak, 0.015,
         (-0.10, 0, 0), bucket=static)
-box("FeederFloor", (0.62, 1.90, 0.08), (0, -1.08, 2.64), oak_light, 0.012,
+box("FeederFloor", (0.40, 1.60, 0.08), (0, -1.22, 2.70), oak_light, 0.012,
     (-0.10, 0, 0), bucket=static)
 
 # --- Lantern -------------------------------------------------------------------
@@ -204,8 +215,10 @@ for side in (-1, 1):
     # The near shroud is deliberately smaller than the far one: the bucket
     # ends then show around it from the landing path instead of the wheel
     # reading as a spoked ship's wheel.
+    # 501: the iron tire overlapped the oak rim radially (9.26 m roof row,
+    # 13.53 mm coplanar). Tire inner radius now clears the rim outer by 4 mm.
     shroud = 0.86 if side < 0 else 1.04
-    tire = 0.935 if side < 0 else 1.115
+    tire = 0.97 if side < 0 else 1.15
     torus("Rim%d" % side, (0, y, wheel_z), shroud, 0.072, oak, bucket=rotor_parts)
     torus("Tire%d" % side, (0, y, wheel_z), tire, 0.036, iron, bucket=rotor_parts)
     torus("InnerBand%d" % side, (0, y + side * 0.015, wheel_z), 0.64, 0.030, brass, bucket=rotor_parts)
@@ -213,7 +226,8 @@ for side in (-1, 1):
 # 466: tally dial ring proud of the near face, between the brass inner band
 # and the oak near rim, with twelve bold ink marks (one per bucket) so the
 # count reads from the landing path.
-dial_y = wheel_y - 0.34
+# 501: dial y -0.40 (was -0.34) clears the near rim face at -0.232.
+dial_y = wheel_y - 0.40
 torus("TallyDial", (0, dial_y, wheel_z), 0.735, 0.062, cream, bucket=rotor_parts)
 for i in range(12):
     angle = math.tau * i / 12.0
@@ -239,13 +253,18 @@ for i in range(12):
     # 464: the divider's two faces sat on the paddle's faces at 0.01 mm
     # (3,219.79 cm2 across the 12 paddles). The divider is 4 mm thinner on each
     # face, hidden inside the paddle at the join.
-    box("PaddleDivider%d" % i, (0.10, 0.57, 0.52),
-        (math.sin(angle) * 0.98, wheel_y, wheel_z + math.cos(angle) * 0.98), oak, 0.010,
+    # 501: divider was 0.57 thick inside the 0.58 paddle faces (6.76 mm) and
+    # reached radius 1.24 inside the paddle (Rotor oak vs paddle 9.70 m).
+    # Now 0.54 thick (27 mm off the paddle faces) and radius 0.75..1.05,
+    # 1 cm short of the paddle inner face 1.06.
+    box("PaddleDivider%d" % i, (0.10, 0.54, 0.30),
+        (math.sin(angle) * 0.90, wheel_y, wheel_z + math.cos(angle) * 0.90), oak, 0.010,
         (0, angle, 0), bucket=rotor_parts)
     # Two brackets tie each paddle to the rims instead of letting it float.
     for side in (-1, 1):
-        box("PaddleBracket%d_%d" % (i, side), (0.12, 0.08, 0.36),
-            (math.sin(angle) * 0.93, wheel_y + side * 0.21, wheel_z + math.cos(angle) * 0.93),
+        # 501: bracket 0.36 long reached radius 1.11 into the paddle (1.06).
+        box("PaddleBracket%d_%d" % (i, side), (0.12, 0.08, 0.26),
+            (math.sin(angle) * 0.90, wheel_y + side * 0.21, wheel_z + math.cos(angle) * 0.90),
             iron, 0.006, (0, angle, 0), bucket=rotor_parts)
     for side in (-1, 1):
         sphere("PaddleBolt%d_%d" % (i, side), (x + math.sin(angle + 1.2) * 0.18,
