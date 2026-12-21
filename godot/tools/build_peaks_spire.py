@@ -142,8 +142,12 @@ cylinder("ShaftLower", (0, 0, 1.78), 1.12, 2.40, slate, 8, bucket=static, radius
 cylinder("ShaftCollar", (0, 0, 2.98), 0.88, 0.18, brass, 8, bucket=static)
 cylinder("ShaftUpper", (0, 0, 3.82), 0.76, 1.66, slate_light, 8, bucket=static, radius_top=0.46)
 # Four shallow vertical ribs give the shaft an octagonal, carved read.
+# 501: the four ribs sat on the +-x/+-y axes, so the -Y rib ran right behind
+# the wind windows and medallions (its front and back planes matched the
+# WindowSill front at 0.02 mm and the Star medallion at 4.77 mm). They now
+# sit on the four diagonals, leaving the window face clear.
 for i in range(4):
-    angle = math.tau * i / 4.0
+    angle = math.tau * (i + 0.5) / 4.0
     x = math.sin(angle) * 0.94
     y = math.cos(angle) * 0.94
     box("Rib%d" % i, (0.16, 0.20, 2.30), (x, y, 1.78), stone_warm, 0.025,
@@ -163,15 +167,18 @@ for i, z in enumerate((1.72, 2.36, 3.12)):
         bucket=static)
     box("WindowFrameR%d" % i, (0.055, 0.14, 0.68), (width * 0.62, -0.96 + i * 0.05, z), brass, 0.008,
         bucket=static)
-    box("WindowSill%d" % i, (width + 0.18, 0.18, 0.07), (0, -0.95 + i * 0.05, z - 0.33), brass, 0.008,
+    # 501: the sill front sat on the rib front plane at 0.02 mm; 3 cm forward.
+    box("WindowSill%d" % i, (width + 0.18, 0.18, 0.07), (0, -0.98 + i * 0.05, z - 0.33), brass, 0.008,
         bucket=static)
 
 # The three motifs the Peaks lessons use: Sun, Star, Leaf. Each is a shallow
 # brass ring with a distinct solid core, readable from the path.
+# 501: the Star and Leaf medallions sat almost flush with the dark window
+# recess front (4.77 mm / 12.16 mm). They now stand 23 mm proud of it.
 medallions = [
     ("Sun", 2.28, -0.995, gold, "disc"),
-    ("Star", 2.75, -0.905, silver, "diamond"),
-    ("Leaf", 3.22, -0.835, leaf_blue, "leaf"),
+    ("Star", 2.75, -0.98, silver, "diamond"),
+    ("Leaf", 3.22, -0.93, leaf_blue, "leaf"),
 ]
 for name, z, y, surface, shape in medallions:
     ring = torus("Medallion%sRing" % name, (0, y, z), 0.235, 0.027, brass,
@@ -181,7 +188,8 @@ for name, z, y, surface, shape in medallions:
                  (math.pi * 0.5, 0, 0), bucket=static)
         for spoke in range(8):
             angle = math.tau * spoke / 8.0
-            box("SunRay%d" % spoke, (0.035, 0.035, 0.14), (math.sin(angle) * 0.20, y - 0.01,
+            # 501: the rays lay 0.5 mm behind the brass ring front; 20 mm forward.
+            box("SunRay%d" % spoke, (0.035, 0.035, 0.14), (math.sin(angle) * 0.20, y - 0.03,
                 z + math.cos(angle) * 0.20), surface, 0.006,
                 (0, angle, 0), bucket=static)
     elif shape == "diamond":
@@ -203,9 +211,11 @@ for side in (-1, 1):
         (0, side * 0.12, 0), bucket=static)
     # A bright hem and a simple chevron keep the cloth from reading as a flag
     # texture stretched over a board.
-    box("BannerHem%d" % side, (0.58, 0.052, 0.08), (side * 1.06, 0.0, 3.49), gold, 0.008,
+    # 501: hem and mark were 4.74 mm from the cloth faces; 0.075 thick keeps
+    # them 20 mm proud of the 0.045 cloth on both sides.
+    box("BannerHem%d" % side, (0.58, 0.075, 0.08), (side * 1.06, 0.0, 3.49), gold, 0.008,
         bucket=static)
-    box("BannerMark%d" % side, (0.25, 0.052, 0.07), (side * 1.06, 0.0, 3.96), gold, 0.008,
+    box("BannerMark%d" % side, (0.25, 0.075, 0.07), (side * 1.06, 0.0, 3.96), gold, 0.008,
         (0, 0, side * 0.55), bucket=static)
 
 # --- Lantern head -------------------------------------------------------------
