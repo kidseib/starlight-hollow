@@ -164,7 +164,12 @@ func set_active(active: bool) -> void:
 	for body in find_children("*", "StaticBody3D", true, false):
 		# Direct, so a Meadow rebuilt in the same frame as re-entry can raycast
 		# its terrain when FunPass places pickups (`set_deferred` left layer 0).
-		body.collision_layer = (2 if body is ZapTarget else 1) if active else 0
+		# 508: camera-only occluders (layer 8) keep their layer, so the child and
+		# the sightline rays never touch them.
+		if body.has_meta("camera_occluder"):
+			body.collision_layer = 128 if active else 0
+		else:
+			body.collision_layer = (2 if body is ZapTarget else 1) if active else 0
 	for area: Area3D in find_children("*", "Area3D", true, false):
 		area.set_deferred("monitoring", active)
 		area.set_deferred("monitorable", active)
@@ -303,6 +308,7 @@ func _build_water() -> void:
 	reed_guard.name = "ReedCameraOccluder"
 	reed_guard.collision_layer = 128
 	reed_guard.collision_mask = 0
+	reed_guard.set_meta("camera_occluder", true)
 	for entry: Array in reed_occluders:
 		var reed_at: Vector3 = entry[0]
 		var reed_size: float = entry[1]
@@ -2225,6 +2231,7 @@ func _build_pond_bridge() -> void:
 	arch.name = "PondBridgeCameraOccluder"
 	arch.collision_layer = 128
 	arch.collision_mask = 0
+	arch.set_meta("camera_occluder", true)
 	arch.position = PondBridgeFrame.CENTRE + Vector3(0, -0.08, 0)
 	arch.rotation.y = PondBridgeFrame.YAW
 	for spec: Array in [
