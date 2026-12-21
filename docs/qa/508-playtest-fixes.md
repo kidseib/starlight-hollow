@@ -184,3 +184,8 @@ verdict. State at the stop: see section 6.
   Check each land against the written water rule, and finish the Meadow opening
   to 3 of 3 sunbeams by hand. Before that, the next code piece should find the
   `first_sixty` 5.7 s gap and re-run the full suite to a green verdict.
+
+**Update (509):** run 2 finished at 08:48:30 UTC: `entries=98`, `pass-lines=4622`,
+`fail-lines=0`, `exit=1`, `SUITE FAILED: 1 script(s)` — only `first_sixty`
+(5.7 s gap). See `docs/qa/509-first-sixty-gap.md` for the cause, the fix in
+`9082df3` and the green suite on that commit.
