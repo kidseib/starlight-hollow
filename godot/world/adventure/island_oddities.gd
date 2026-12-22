@@ -377,9 +377,16 @@ func _build_contraption() -> void:
 	boiler_light.omni_range = 4.0
 	boiler_light.position = Vector3(0, 0.8, 0.4)
 	boiler.add_child(boiler_light)
-	var target := ZapTarget.new(Vector3(2.0, 2.2, 1.6))
+	# 537 (D24): the click box wraps the boiler drum itself: the copper drum
+	# (r 0.53 with its bands), the dome (top 1.436), the crossbar, the pipes and
+	# the gauge that sticks out 0.63 on +Z. The old 2.0 x 2.2 x 1.6 box reached
+	# 0.8 m out from the drum and swallowed the Falls sluice handle's target box
+	# 0.3 m away, so a Leafwhisk click aimed at the golden handle from the wheel
+	# side picked the boiler (no `whisk` meta) and silently did nothing. The thin
+	# chimney and lever above the dome are not part of the box.
+	var target := ZapTarget.new(Vector3(1.16, 1.46, 1.28))
 	boiler.add_child(target)
-	target.position = Vector3(0, 0.9, 0)
+	target.position = Vector3(0, 0.73, 0)
 	target.zapped.connect(_pop_boiler)
 
 
