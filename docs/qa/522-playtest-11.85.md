@@ -26,7 +26,7 @@ water rule, ending, closing card or closing voice line was reached.**
 - Launch flags: `StarlightHollow.exe --windowed --rendering-driver d3d12 --resolution
   1200x690 --position 0,0` (window at (0,0), pointer centre (600,345)).
 - Input: only `godot/tools/qa/windows/mouselook.ps1` (focus, clickat, key, move) plus the
-  chat window grab `build/qa/522/work/shot.ps1`. Captures at full window 1200x690: 59
+  chat window grab `build/qa/522/work/shot.ps1`. Captures at full window 1200x690: 67
   PNGs + JPG previews in gitignored `build/qa/522/work/`; 14 committed at
   `docs/qa/522/stills/`. Clock (UTC) is in every capture name.
 
@@ -90,7 +90,7 @@ folder during the session; the game wrote it, I did not copy or edit saves.)
 
 ### D3 (carried from 514/519, still OPEN, severity LOW / clarity, game) — no task card in Letterleaf Grove
 
-- **Where:** Letterleaf Grove HUD, all 59 captures and all 5 launches.
+- **Where:** Letterleaf Grove HUD, all 67 captures and all 5 launches.
 - **What I saw:** the HUD shows only the `✦ N` counter (5 → 9), the legend
   `Click ✦ F ↻ Q ♪ R ▤ C ⏸ Esc`, the reticle, and the `Leafwhisk • Basket 0` chip while
   the whisk is out. There is no task card at the top-left, while Meadow shows
@@ -151,7 +151,7 @@ folder during the session; the game wrote it, I did not copy or edit saves.)
   clearly from the clearing. Other lands' arches not seen (locked).
 - **Aim and shot:** mouse aim works; reticle is centred; Leafwhisk out (`Q`), whisked the
   leaf drift and found sparkles; `E` on the egg had no effect (no target).
-- **Flicker / colour flash:** none seen in the 59 captures; no pink or full-screen flash.
+- **Flicker / colour flash:** none seen in the 67 captures; no pink or full-screen flash.
   Only full-screen changes: the `Gathering starlight` splash (not captured) and the dim
   pause overlay.
 - **Water rule:** **not tested** — no pond, river or sea edge reached; Grove has no open
@@ -178,7 +178,7 @@ folder during the session; the game wrote it, I did not copy or edit saves.)
 - D3 still open: no task card in Letterleaf Grove on 11.85.
 - The mouse tool `mouselook.ps1` drives focus, clicks, keys and relative look moves on
   11.85 as intended.
-- No pink or full-screen colour flash in 59 captures.
+- No pink or full-screen colour flash in 67 captures.
 
 **Not proven:**
 - Any Letterling rescue, the Sun Arch, the Grove Star Seed (0 of 3 letters).
@@ -205,7 +205,7 @@ folder during the session; the game wrote it, I did not copy or edit saves.)
 13. `004017-cal2-egg.png` — first person at the west bower, Leafwhisk out, pale-lilac egg (D4).
 14. `004054-cal2-egg-3p.png` — third person of the same spot.
 
-Other captures (`build/qa/522/work/`, gitignored): 59 PNG/JPG pairs. Scratch logs:
+Other captures (`build/qa/522/work/`, gitignored): 67 PNG/JPG pairs. Scratch logs:
 `%TEMP%\sh522-walk\data\logs\narration-*.log`.
 
 ## 9. Next step
@@ -214,3 +214,10 @@ A human at the mouse, or a walk with on-screen prompt text: finish the Grove let
 (S, U, N) and the Sun Arch, plant the Seed in Meadow, then Falls → Peaks → Words → Cove →
 tree finale → Hollow ending, with the water rule and a real FPS measurement. Also worth
 fixing next: D3 (Grove task card).
+
+## 10. Post-commit check (00:47 UTC)
+
+One more launch (pid 20016) re-walked to the west hanging-pod bower, put the reticle on the
+pale-lilac egg with the Leafwhisk out (`Q`), held `E` 1.8 s: no change, no prompt, no
+flash, save unchanged (`004719-s-try-on`, `004723-s-try-q`, `004728-s-try-e` in
+`build/qa/522/work/`, not committed). The egg does not react to `E` or `Q` + `E`.
