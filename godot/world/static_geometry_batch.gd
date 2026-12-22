@@ -130,6 +130,10 @@ static func _merge_sources(root: Node3D, sources: Array, name_prefix := "StaticB
 				can_merge = false
 				break
 		for child in item.get_children():
+			# 541: a camera-only occluder body carries no geometry of its own and
+			# must not stop its mesh from batching.
+			if child.has_meta("camera_occluder"):
+				continue
 			if child is Node3D and (child as Node3D).is_visible_in_tree():
 				can_merge = false
 				break

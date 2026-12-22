@@ -93,7 +93,17 @@ Not touched: `explorer._update_chase_camera` and its defaults (arm, offset, smoo
 | `qa_540_cascade_cam` | 46 checks, 0 failures, exit 0 | `older-qa_540_cascade_cam.log` |
 
 - `qa_540_cascade_cam` first ran 46/4 on a broad `MillSluice` attach (§6); with `MillSluice` out of the set it is 46/0 (the D27 deck keeps the full arm, and the owner-accepted D27 side effects are unchanged).
-- Full suite on a clean tree: SUITE_LINE
+- **Full suite run #1 on the clean `436b268` code** (summary commit `b6f5d4e`, the record draft; `docs/qa/541/suite-summary-run1.txt`): `entries=98`, `pass-lines=4619`, `fail-lines=4`, `exit=1`, `verdict=SUITE FAILED: 4 script(s)` (the by-design crashing `guard_fixture` log is identical to 540's and is not counted). Note the suite list is fixed in `run_suite.sh`; the new probe `qa_541_cam_occluders` is not one of the 98 entries and was run separately (above).
+- The 4 failing scripts were all caused by the new camera occluders. Each was fixed, then re-run on its own on the fixed tree, headless, the way the suite runs it:
+
+| Script | Run 1 | Cause | Fix | Re-run |
+| --- | --- | --- | --- | --- |
+| `collision_audit` | 349 failures (`HIDDEN COLLIDER .../CameraOccluder` — occluders under hidden stage art and hidden batch sources) | audit flags any hidden `StaticBody3D`; layer 128 is not play collision | `godot/tests/collision_audit.gd` `_audit_body`: skip bodies with meta `camera_occluder` | **0 failures, exit 0** (`rerun-collision_audit.log`) |
+| `island_hours` | 1 failure: Cove stage batches 355 instead of 419 sources | `static_geometry_batch.gd` refused to merge a mesh with a visible child; the occluder body is a visible `Node3D` child | `godot/world/static_geometry_batch.gd`: the "visible child blocks merge" loop skips children with meta `camera_occluder` | **290 PASS, 0 FAIL, exit 0** (`rerun-island_hours.log`) |
+| `look_cuts` | 1 failure: meadow arrival sight line hit `CameraOccluder on_tree=false` | `_sight_line` ray used the default all-layers mask and hit a camera occluder on the Sun Gate | `godot/tools/qa/qa_441_look_cuts.gd` `_sight_line`: mask out layer 128 (bit 7) | **37 checks, 0 failures, exit 0** (`rerun-look_cuts.log`) |
+| `quest_pad_body` | 3 failures: pads activated on arrival at Peaks | not reproduced: 4 headless re-runs on the new code (before and after the fixes) all read `0 failure(s)`; no occluder body is on the pads' layer-1 mask | none (treated as a suite-run flake, unproven) | **0 failures, exit 0** (`rerun-quest_pad_body.log`) |
+
+- **A second full suite run on the final tree was not done** (the hard stop arrived). The final tree therefore has no single green full-suite summary of its own; the evidence is run 1 plus the four individual re-runs above.
 
 ## 5. What is not proven
 
@@ -109,11 +119,13 @@ Not touched: `explorer._update_chase_camera` and its defaults (arm, offset, smoo
 
 1. **Pockets — 6 poses in 2 meshes (`words-story/StaticBatch0`, `words-story/StaticBatch5`, the Storysong Stage ring).** The mesh carries its own-triangle occluder (layer 128, triangle count matches the mesh), yet the boom reaches the camera inside the stage ring through an opening in the shell without touching a triangle. An occluder made of the mesh's own triangles cannot stop a boom that passes through a gap; closing this needs a filler shape (not the agreed pattern) or a follow-logic change (forbidden here). Printed per zone as `G541 POCKET`.
 2. **`MillSluice` left out (Falls).** The sluice timbers stand right behind the cascade-foot deck. With `MillSluice` in the occluder set, `qa_540_cascade_cam` failed 4 checks: at the D27 deck spots (6.8, 14.0 / 13.0 / 12.0) the arm shortened to 1.06 / 1.92 / 3.18 m instead of the full arm (≥ 3.4 m) that piece 540 proved and the owner accepted. The earlier wide sweep flagged 2 inside poses in 2 sluice meshes (at the sluice trough); `MillSluice/` is therefore out of the probe's scope and gets no occluder — a known gap between the sluice mechanism and the accepted D27 deck view, recorded here.
-3. **Head-inside / head-touch poses (16 head_inside, 61 head_touch across the 7 zones).** Cases where the child's own head is inside or within 0.22–0.24 m of a solid mesh (cascade slate overhang, Cove jetty, stage rings etc.). A concave `cast_motion` that starts in contact reports no hit, so no camera occluder can help; this needs a start-overlap check or play-collider work, out of scope in 541.
-4. **Star Tree crown** (`star_tree_alpha8/canopy_*`, `lobe_*`) is out of the scenery pool: the crown changes as the game opens and is foliage like the scatter trees. The trunk is in scope and has an occluder.
+3. **Other scripts that read physics layers.** Any ray or audit that uses the default all-layer mask (like `qa_441_look_cuts` did) now also sees layer-128 camera occluders; `collision_audit` and `qa_441_look_cuts` were taught to skip layer 128 / camera-occluder bodies in this piece. Other probes in the suite passed run 1 unchanged.
+4. **Head-inside / head-touch poses (16 head_inside, 61 head_touch across the 7 zones).** Cases where the child's own head is inside or within 0.22–0.24 m of a solid mesh (cascade slate overhang, Cove jetty, stage rings etc.). A concave `cast_motion` that starts in contact reports no hit, so no camera occluder can help; this needs a start-overlap check or play-collider work, out of scope in 541.
+5. **Star Tree crown** (`star_tree_alpha8/canopy_*`, `lobe_*`) is out of the scenery pool: the crown changes as the game opens and is foliage like the scatter trees. The trunk is in scope and has an occluder.
 
 ## 7. Files
 
 - Changed: `godot/world/adventure/island_runtime.gd` (+172 lines: `attach_camera_occluder`, `_is_scenery_solid_541`, `CAMERA_OCCLUDERS_541`, `MEADOW_CAMERA_OCCLUDERS_541`, `_add_camera_occluders_541`, `_refresh_camera_occluders_541`, call in `_batch_static_art`, stage-state hooks).
+- Follow-up fixes found by the full suite: `godot/world/static_geometry_batch.gd` (3 lines: a camera-occluder child does not block a merge), `godot/tests/collision_audit.gd` (skip camera-occluder bodies), `godot/tools/qa/qa_441_look_cuts.gd` (`_sight_line` masks out layer 128).
 - New: `godot/tools/qa/qa_541_cam_occluders.gd` (+ `.uid`), logs `docs/qa/541/*.log`.
 - Not changed: `meadow.gd`, `explorer.gd`, content files, `godot/VERSION`, any art/scene/import file.

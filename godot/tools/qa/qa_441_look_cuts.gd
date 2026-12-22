@@ -84,6 +84,9 @@ func _sight_line(eye: Vector3, target: Vector3) -> Dictionary:
 	var space := (game.get_world_3d() as World3D).direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(eye, target)
 	query.collide_with_areas = false
+	# 541: a sight line is about what is drawn; the camera's own layer-128
+	# occluders (opaque scenery guards, e.g. on the Sun Gate) are not props.
+	query.collision_mask = 0xFFFFFFFF ^ (1 << 7)
 	return space.intersect_ray(query)
 
 

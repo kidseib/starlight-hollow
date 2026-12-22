@@ -63,6 +63,10 @@ func _audit_body(body: StaticBody3D, island: Node) -> void:
         if not body.is_visible_in_tree() and body.collision_layer != 0:
             _flag("HIDDEN ZAP TARGET " + path)
         return
+    # 541: a camera-only occluder (layer 128, read by the chase cast alone) is not
+    # play collision; hidden stage art and hidden batch sources keep theirs.
+    if body.has_meta("camera_occluder"):
+        return
     if body.is_visible_in_tree():
         return
     if path.to_lower().contains("col"):
