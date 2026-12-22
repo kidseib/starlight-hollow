@@ -309,8 +309,13 @@ const CAMERA_OCCLUDER_LAYER := 128
 const CAM_EXTEND_RATE := 3.5
 
 
+## 526: the Falls pool bank stop lives on its own layer so the walking body
+## stops at the water while the aim ray passes over the bank to the props there.
+const BANK_LAYER := 16
+
 func _ready() -> void:
 	add_to_group("explorer")
+	collision_mask |= BANK_LAYER
 	_cam_sphere = SphereShape3D.new()
 	_cam_sphere.radius = 0.22
 	body_player = body.find_child("AnimationPlayer", true, false)

@@ -2192,7 +2192,7 @@ func _add_falls_dress() -> void:
 	pool_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pool_node.transform = Transform3D(pool_basis, pool_at)
 	falls_dress.add_child(pool_node)
-	_add_falls_pool_guard(pool_at, 0.4, 3.3 + 0.45, 2.4 + 0.45)
+	_add_falls_pool_guard(pool_at, 0.4, 3.3 + 0.12, 2.4 + 0.12)
 	# 9. The near frame. The arrival frame is one broad green field between two
 	#    pale stone runs, so the bottom corners are the same value as the middle.
 	#    Six dark shrubs at 3-5 m either side of the worn way frame the near field
@@ -3860,15 +3860,20 @@ func _add_cove_read_356() -> void:
 
 ## 526: the Falls hub pool is open water like the Meadow pond and the Cove sea,
 ## so the child stops softly at the bank instead of walking into the water. The
-## same soft-wall model as the Meadow guard: one invisible layer-1 StaticBody3D
-## ring of boxes, 0.45 m outside the pool's elliptical rim and 2.4 m tall. The
 ## pool is a 0.5 m sphere scaled (6.6, 0.20, 4.8) and turned 0.4 rad, so its rim
-## is the ellipse (3.3, 2.4) about `centre`. No walkway, pad, station or arch
-## lies inside the ring; the apron slabs and steps are all far outside it.
+## is the ellipse (3.3, 2.4) about `centre`; the ring sits just inside the rim
+## so the child's feet stop at the water's edge.
+##
+## Unlike Meadow and Cove, the Falls bench (Wick's Almost-Works Bench) and the
+## test-flight keepsake stand at the pool edge and are worked by the ordinary
+## aim ray across the water. A layer-1 wall would block that ray from the bank,
+## so this guard uses its own layer (BANK_LAYER = 16): the Explorer body walks
+## into it, the aim ray (mask 3) and the camera query (mask 1) do not see it.
+const BANK_LAYER := 16
 func _add_falls_pool_guard(centre: Vector3, yaw: float, radius_x: float, radius_z: float) -> void:
 	var guard := StaticBody3D.new()
 	guard.name = "FallsPoolEdgeGuard"
-	guard.collision_layer = 1
+	guard.collision_layer = BANK_LAYER
 	guard.collision_mask = 0
 	var count := 30
 	var points: Array[Vector2] = []

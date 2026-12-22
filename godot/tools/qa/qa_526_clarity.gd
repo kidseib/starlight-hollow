@@ -231,7 +231,9 @@ func _scenario() -> void:
 	# ======================= D13: Falls pool bank stop ========================
 	var pool_centre := Vector2(-7.6, 16.6)
 	var guard: Node = island.find_child("FallsPoolEdgeGuard", true, false)
-	_check(guard is StaticBody3D and (guard as StaticBody3D).collision_layer & 1, "D13: the Falls pool has a layer-1 bank guard")
+	_check(guard is StaticBody3D and (guard as StaticBody3D).collision_layer & 16, "D13: the Falls pool has a layer-16 bank guard the walking body collides with")
+	_check(guard is StaticBody3D and explorer.collision_mask & (guard as StaticBody3D).collision_layer != 0, "D13: the Explorer's walking body collides with the Falls bank guard")
+	_check(guard is StaticBody3D and explorer.aim.collision_mask & (guard as StaticBody3D).collision_layer == 0, "D13: the aim ray is not blocked by the Falls bank guard")
 	var bank_start := Vector3(-2.6, 0, 16.2)
 	var before_local := (Vector2(bank_start.x, bank_start.z) - pool_centre).rotated(0.4)
 	var before_rim: float = sqrt(pow(before_local.x / 3.3, 2.0) + pow(before_local.y / 2.4, 2.0))
@@ -249,7 +251,7 @@ func _scenario() -> void:
 	var walked: float = Vector2(bank_start.x, bank_start.z).distance_to(here)
 	print("G526 POOL start=%s rim_before=%.2f end=%s rim_after=%.2f walked=%.2f" % [str(bank_start.snapped(Vector3(0.1, 0.1, 0.1))), before_rim, str(explorer.position.snapped(Vector3(0.1, 0.1, 0.1))), rim, walked])
 	_check(walked > 0.6, "D13: the child really walked toward the pool (%.2f m)" % walked)
-	_check(rim >= 1.0 and rim <= 1.45, "D13: the child is stopped at the pool bank, outside the water rim (elliptical rim ratio %.2f)" % rim)
+	_check(rim >= 1.0 and rim <= 1.3, "D13: the child is stopped at the pool bank, outside the water rim (elliptical rim ratio %.2f)" % rim)
 	await _capture("526-falls-bank-stop")
 	explorer.third_person = false
 	explorer._apply_view()
