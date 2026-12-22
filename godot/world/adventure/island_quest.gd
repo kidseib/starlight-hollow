@@ -837,8 +837,12 @@ func _finish(restored: bool) -> void:
 		target_zap.collision_layer = 0
 	elif kind == "pattern":
 		pattern_trail.show()
-	elif kind == "wheel" and not restored and (explorer == null or not explorer.reduced_motion):
-		_spray_water()
+	elif kind == "wheel":
+		# 538: the finished wheel leaves the clickable layer (D25) so the aim ray
+		# passes through it to whatever is behind.
+		target_zap.collision_layer = 0
+		if not restored and (explorer == null or not explorer.reduced_motion):
+			_spray_water()
 	if not save.quests.has(quest_id):
 		save.quests[quest_id] = true
 		save.write()
