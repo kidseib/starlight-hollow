@@ -148,6 +148,15 @@ func nearby_prompt(at: Vector3) -> String:
 			if carrying.is_empty():
 				return "✦  Find paddle %d" % (placed.size() + 1)
 			return "✦  Fit paddle %s to the wheel" % carrying_label()
+		if authored_rescues and kind == "letters":
+			# 523: the Sun Arch prompt names the letter and the button, and says
+			# to stow the Leafwhisk first when it is still in hand (a click with
+			# the whisk out only swings it).
+			if carrying.is_empty():
+				return "✦  Bring a lost letter to the Sun Arch"
+			if explorer != null and explorer.using_whisk:
+				return "Q  Stow the Leafwhisk  •  then Click: place the letter %s" % carrying_label()
+			return "Click  place the letter %s in the Sun Arch" % carrying_label()
 		if carrying.is_empty():
 			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
 		return "✦  Place the %s" % carrying_label()
@@ -161,10 +170,8 @@ func nearby_prompt(at: Vector3) -> String:
 				return "✦  Pick up paddle %s" % carrying_label(id)
 			if kind == "story":
 				return "✦  Pick up the %s page" % carrying_label(id)
-			if authored_rescues and id == "grove-letter-u":
-				return "↓  Step on the wooden lever"
-			if authored_rescues and id == "grove-letter-n":
-				return "↑  Hop onto the spring cap"
+			if authored_rescues and kind == "letters":
+				return _authored_rescue_prompt(id)
 			if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
 				if kind == "letters":
 					return "Q  Leafwhisk  •  tickle the sleepy letter free"
@@ -172,6 +179,36 @@ func nearby_prompt(at: Vector3) -> String:
 			if kind == "treasure":
 				return "✦  Uncover the shell"
 			return "✦  Rescue the %s" % carrying_label(id)
+	return ""
+
+
+## 523: the Grove rescue prompt at a sleeping Letterling. It names the letter
+## and the key, button or move that frees it; the HUD maps the words to the
+## pad and to touch. Later letters wait their turn for the ordered word SUN.
+func _authored_rescue_prompt(id: String) -> String:
+	var label := carrying_label(id)
+	if definition.get("ordered", false):
+		var next_id := next_letter_id()
+		if not next_id.is_empty() and id != next_id:
+			return "✦  Find the letter %s first" % carrying_label(next_id)
+	match id:
+		"grove-letter-u":
+			return "↓  Step on the wooden lever: free the letter U"
+		"grove-letter-n":
+			return "↑  Hop onto the spring cap: free the letter N"
+	if item_specs[id].get("whisk", false):
+		if explorer != null and explorer.using_whisk:
+			return "Click  zap the letter %s free" % label
+		return "Q  Leafwhisk  •  then Click: free the letter %s" % label
+	return "✦  Rescue the letter %s" % label
+
+
+## 523: the next letter the ordered word still needs ("" when all are placed).
+func next_letter_id() -> String:
+	for spec in definition.get("items", []):
+		var item_id := str(spec.get("id", ""))
+		if not placed.has(item_id):
+			return item_id
 	return ""
 
 

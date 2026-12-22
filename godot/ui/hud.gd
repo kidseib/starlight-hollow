@@ -1022,7 +1022,7 @@ func _device_words(value: String) -> String:
 	if pad_active:
 		return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A")
 	if is_instance_valid(explorer) and explorer.touch_mode:
-		return value.replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦")
+		return value.replace("Q  ", "↻  ").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦")
 	return value
 
 

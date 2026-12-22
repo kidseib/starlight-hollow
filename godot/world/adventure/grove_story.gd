@@ -17,6 +17,15 @@ const RESCUES := {
 	"grove-letter-n": {"kind": "mushroom", "tint": "#ffd3bd", "grove_name": "Nim the N"},
 }
 
+## 523: the Listen key (R / pad Y / touch note) beside a sleeping Letterling
+## gives this rescue hint and pulses the spot, never a lesson replay.
+const RESCUE_HINTS := {
+	"grove-letter-s": "The letter S sleeps in the vines. Pick the Leafwhisk, then zap the letter S free.",
+	"grove-letter-u": "The letter U sleeps under the log. Step on the wooden lever to free the letter U.",
+	"grove-letter-n": "The letter N waits on the cap. Hop onto the spring cap to free the letter N.",
+}
+const LISTEN_REACH := 5.2
+
 var quest: IslandQuest
 var catalog: AdventureContent
 var save: AdventureSave
@@ -34,6 +43,8 @@ var hinted := false
 var time := 0.0
 var star_shine: MeshInstance3D
 var glade_gate: StaticBody3D
+## 523: one visible light-wisp cue per un-rescued Letterling (the task's D4).
+var markers_root: Node3D
 
 
 func setup(host_quest: IslandQuest, content: AdventureContent, checkpoint: AdventureSave, audio: AdventureSound, explorer: Explorer) -> void:
@@ -52,6 +63,7 @@ func _ready() -> void:
 	_build_glade()
 	_build_clearing_cover()
 	_batch_static_decoration()
+	_build_rescue_markers()
 	quest.completed.connect(_on_word_complete)
 	quest.changed.connect(_on_quest_changed)
 
@@ -208,6 +220,92 @@ func _build_rescues() -> void:
 
 func rescues_kind(id: String) -> String:
 	return RESCUES[id].kind
+
+
+## 523: a visible cue at each un-rescued Letterling, readable from the screen
+## alone: a soft ring in the letter's own tint on the ground and a three-orb
+## light-wisp above the sleeping egg. Built after the static batch so it keeps
+## its own node and can pulse and hide; every material depth-tests like any
+## other prop (515/516 rule), so trees and walls still hide it.
+func _build_rescue_markers() -> void:
+	markers_root = Node3D.new()
+	markers_root.name = "RescueCues"
+	add_child(markers_root)
+	for id: String in entries:
+		var entry: Dictionary = entries[id]
+		if entry.done:
+			continue
+		var node: Node3D = entry.node
+		if not is_instance_valid(node):
+			continue
+		var tint := Color(RESCUES[id].tint)
+		var cue := Node3D.new()
+		cue.name = "Cue-" + id
+		markers_root.add_child(cue)
+		cue.global_position = node.global_position
+		# The tint is darkened before it is used as glow so albedo plus emission
+		# lands on the letter's own colour instead of washing out to white.
+		var ring := Scenery.ring(cue, 0.84, 0.06, Vector3(0, 0.07, 0), Scenery.material(tint.darkened(0.40), 0.9))
+		ring.rotation.x = PI * 0.5
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var wisp := Node3D.new()
+		wisp.name = "Wisp"
+		cue.add_child(wisp)
+		var orbs: Array = [
+			Scenery.orb(wisp, 0.15, Vector3(0, 1.24, 0), Scenery.material(tint.darkened(0.50), 0.8)),
+			Scenery.orb(wisp, 0.30, Vector3(0, 1.62, 0), Scenery.material(tint.darkened(0.42), 1.0)),
+			Scenery.orb(wisp, 0.13, Vector3(0, 2.04, 0), Scenery.material(tint.darkened(0.46), 0.9)),
+		]
+		for orb: MeshInstance3D in orbs:
+			orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			# 515/516: the cue is a world prop, so it depth-tests.
+			var surface := orb.material_override as StandardMaterial3D
+			if surface != null:
+				surface.no_depth_test = false
+		entry.marker = cue
+		entry.marker_ring = ring
+		entry.marker_wisp = wisp
+		entry.marker_pulse = 0.0
+
+
+## 523: R beside a sleeping Letterling serves the rescue: pulse its cue and
+## speak a plain hint naming the letter and the action. True when a Letterling
+## (or its lever / spring cap) is close enough that this is the hint the child
+## meant, so the river of lesson replay stays out of the way.
+func listen(at: Vector3) -> bool:
+	if not is_instance_valid(quest) or quest.complete:
+		return false
+	var best := ""
+	var best_gap := LISTEN_REACH
+	for id: String in entries:
+		var entry: Dictionary = entries[id]
+		if entry.done:
+			continue
+		var node: Node3D = entry.node
+		if not is_instance_valid(node):
+			continue
+		var gap := at - node.global_position
+		var flat := Vector2(gap.x, gap.z).length()
+		for key in ["treadle", "spring"]:
+			if entry.has(key) and is_instance_valid(entry[key]):
+				var tgap: Vector3 = at - (entry[key] as Node3D).global_position
+				flat = minf(flat, Vector2(tgap.x, tgap.z).length())
+		if flat < best_gap:
+			best_gap = flat
+			best = id
+	if best.is_empty():
+		return false
+	if quest.definition.get("ordered", false) and best != _next_letter():
+		var next_id := _next_letter()
+		var next_label := str(quest.item_specs[next_id].get("label", next_id)) if quest.item_specs.has(next_id) else "?"
+		narrated.emit(["", "Find the letter %s first." % next_label])
+		return true
+	var chosen: Dictionary = entries[best]
+	chosen.marker_pulse = 1.0
+	if chosen.has("marker") and is_instance_valid(chosen.marker):
+		(chosen.marker as Node3D).visible = true
+	narrated.emit(["", str(RESCUE_HINTS.get(best, "Zap the sleepy letter free."))])
+	return true
 
 
 func _build_prop(id: String, entry: Dictionary) -> void:
@@ -493,6 +591,8 @@ func _rescue(id: String) -> void:
 	if not quest.carrying.is_empty() and quest.carrying != id:
 		return
 	entry.done = true
+	if entry.has("marker") and is_instance_valid(entry.marker):
+		(entry.marker as Node3D).visible = false
 	save.story["rescue-" + id] = true
 	save.write()
 	var collected := save.quest_items.has(id) or quest.carrying == id
@@ -700,9 +800,23 @@ func _process(delta: float) -> void:
 			save.story["story-grove-arrive"] = true
 			save.write()
 			narrated.emit(catalog.zones["grove"].get("story", {}).get("intro", ["story-grove-arrive", "Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes."]))
+	var calm := is_instance_valid(player) and player.reduced_motion
 	for id: String in entries:
 		var entry: Dictionary = entries[id]
 		var creature: StorybookCreature = entry.creature
+		if entry.has("marker") and is_instance_valid(entry.marker):
+			var cue: Node3D = entry.marker
+			if cue.visible:
+				var pulse := maxf(0.0, float(entry.get("marker_pulse", 0.0)) - delta * 1.6)
+				entry.marker_pulse = pulse
+				var sway := 0.0 if calm else sin(time * 2.2 + float(id.hash() % 7)) * 0.09
+				var wisp: Node3D = entry.get("marker_wisp")
+				if is_instance_valid(wisp):
+					wisp.position.y = 0.10 + sway + pulse * 0.35
+					wisp.scale = Vector3.ONE * (1.0 + pulse * 0.55)
+				var ring: MeshInstance3D = entry.get("marker_ring")
+				if is_instance_valid(ring):
+					ring.scale = Vector3.ONE * (1.0 + pulse * 0.30 + (0.0 if calm else sin(time * 3.0 + float(id.hash() % 5)) * 0.07))
 		if is_instance_valid(creature) and not entry.done:
 			creature.tremble = maxf(creature.tremble, 0.2)
 			_work_rescue(id, entry)

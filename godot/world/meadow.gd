@@ -1274,6 +1274,11 @@ func _pause() -> void:
 
 
 func _replay() -> void:
+	# 523: R beside a sleeping Letterling serves the rescue. It pulses that
+	# spot's cue and gives a plain hint naming the letter and the action, and
+	# it never replays a nearby lesson while a Letterling is in reach.
+	if island.id == "grove" and is_instance_valid(island.grove_story) and island.grove_story.listen(explorer.position):
+		return
 	var target := explorer.current_target
 	if is_instance_valid(target):
 		for lesson in island.lessons:
@@ -3356,7 +3361,14 @@ func _update_prompt() -> void:
 		hud.set_prompt(message)
 		return
 	if _opening_arc():
-		hud.set_prompt("")
+		# 523: the Grove Letterling rescues must read from the screen alone even
+		# during the opening arc, so the quest prompt stays on at the three
+		# rescue spots and the Sun Arch. Every other opening-arc zone stays
+		# quiet as before.
+		if island.id == "grove" and is_instance_valid(island.quest):
+			hud.set_prompt(island.quest.nearby_prompt(explorer.position))
+		else:
+			hud.set_prompt("")
 		return
 	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
 		message = "✦  Plant the star at the tree"
@@ -3602,7 +3614,12 @@ func _ground_at(x: float, z: float) -> float:
 ## the opening. Active in the Meadow hub only: until the third sunbeam, then
 ## for 30 s while it points at the first land arch (Letterleaf Grove).
 func _refresh_first_guide() -> void:
-	if not is_instance_valid(hud) or not is_instance_valid(island) or not is_instance_valid(opening):
+	if not is_instance_valid(hud) or not is_instance_valid(island):
+		return
+	if island.id == "grove":
+		_refresh_grove_guide()
+		return
+	if not is_instance_valid(opening):
 		return
 	var active := island.id == "meadow" and not progress.ended \
 		and (not progress.opening_ready() or first_guide_lands_time > 0.0)
@@ -3629,7 +3646,53 @@ func _speech_busy() -> bool:
 		or (is_instance_valid(hud) and hud.caption_card.visible)
 
 
+## 523: the Grove task card in the same guide style as the Meadow card: the
+## goal in plain words and live Letter progress, readable without sound. It
+## also drives the edge arrow to the next sleeping Letterling (or the Sun Arch
+## / Star Seed / home arch), so the next rescue can be found from the screen.
+func _refresh_grove_guide() -> void:
+	if not is_instance_valid(hud) or not is_instance_valid(island):
+		return
+	var quest = island.quest
+	var story = island.grove_story
+	if not is_instance_valid(quest) or quest.kind != "letters":
+		hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
+		return
+	var total: int = quest.item_specs.size()
+	var found: int = quest.placed.size() + (0 if quest.carrying.is_empty() else 1)
+	var objective := "Explore Letterleaf Grove"
+	var step := "Letters %d/%d" % [found, total]
+	var target := Vector3.INF
+	var arrow := false
+	if quest.complete:
+		if is_instance_valid(story) and story.is_waiting_for_star() and is_instance_valid(story.star):
+			objective = "Find the Star Seed beyond the Sun Arch"
+			target = story.star.global_position + Vector3.UP
+			arrow = true
+		elif progress.stars.has("grove") or _carrying_seed():
+			objective = "Return through the Sunbeam Meadow arch"
+			target = _guide_to_arch("meadow") + Vector3.UP * 2.0
+			arrow = true
+	elif not quest.carrying.is_empty():
+		objective = "Carry the letter %s to the Sun Arch" % quest.carrying_label()
+		if is_instance_valid(quest.target_node):
+			target = quest.target_node.global_position + Vector3.UP * 1.15
+			arrow = true
+	else:
+		objective = "Find 3 letters and open the Sun Arch"
+		var next_id: String = quest.next_letter_id()
+		if not next_id.is_empty() and is_instance_valid(story) and story.entries.has(next_id):
+			var node: Node3D = story.entries[next_id].node
+			if is_instance_valid(node):
+				target = node.global_position + Vector3.UP * 0.85
+				arrow = true
+	hud.set_first_guide(true, "Letterleaf Grove", objective, step, "", target, arrow)
+
+
 func _tick_first_guide(delta: float) -> void:
+	if is_instance_valid(island) and is_instance_valid(hud) and island.id == "grove":
+		_refresh_grove_guide()
+		return
 	if not is_instance_valid(island) or island.id != "meadow" or not is_instance_valid(opening):
 		if is_instance_valid(hud) and hud.guide_active:
 			hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
