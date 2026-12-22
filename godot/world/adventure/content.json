@@ -7253,8 +7253,8 @@
           "sign": 10,
           "pattern": [
             168,
-            169,
-            35
+            70,
+            169
           ],
           "choices": [
             {
@@ -7263,11 +7263,11 @@
             },
             {
               "key": "star",
-              "glyph": 169
+              "glyph": 70
             },
             {
               "key": "moth",
-              "glyph": 35
+              "glyph": 169
             }
           ],
           "answers": [

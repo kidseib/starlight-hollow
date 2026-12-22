@@ -459,7 +459,10 @@ func _build_step_stones() -> void:
 		add_child(card)
 		card.position = at + Vector3(0, 1.10, 0)
 		Scenery.orb(card, 0.42, Vector3.ZERO, stone).scale.z = 0.18
-		Scenery.picture(card, catalog.glyph(int(choices[i].glyph)), 0.68, Vector3(0, 0, 0.07), false)
+		# 533 (D22): the stone's bulge reaches z 0.0756 (0.42 x 0.18), so the
+		# 0.07 card sat inside it and the middle letters vanished. 0.10 keeps
+		# the whole word card in front of the stone.
+		Scenery.picture(card, catalog.glyph(int(choices[i].glyph)), 0.68, Vector3(0, 0, 0.10), false)
 
 
 ## A memory demonstration survives without answer cards: the station lights a
