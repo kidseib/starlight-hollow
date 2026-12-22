@@ -65,6 +65,7 @@ func _ready() -> void:
 	var handle := ZapTarget.new(Vector3(0.74, 0.70, 0.76))
 	add_child(handle)
 	handle.position = shadow.position
+	handle.set_meta("whisk", true)  # 534: a Leafwhisk click grabs the handle too.
 	handle.zapped.connect(_grab)
 	Scenery.orb(handle, 0.30, Vector3.ZERO, gold)
 	_build_terrace(gold, stone)

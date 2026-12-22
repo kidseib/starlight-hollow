@@ -44,6 +44,7 @@ func _ready() -> void:
 		var jar := ZapTarget.new(Vector3(1.35, 1.44, 1.03))
 		add_child(jar)
 		jar.position = Vector3((i - 1.5) * 1.53, 1.82, 0.15)
+		jar.set_meta("whisk", true)  # 534: a Leafwhisk click picks the jar too.
 		jar.zapped.connect(choose.bind(i))
 		jars.append(jar)
 		var colors := ["#6ce9db", "#ffc477", "#d0aaff", "#ffa0c8"]
@@ -62,6 +63,7 @@ func _ready() -> void:
 		var coin := ZapTarget.new(Vector3(0.78, 0.73, 0.67))
 		tray.add_child(coin)
 		coin.position = Vector3((i - 1) * 0.88, 0.52, 0.13)
+		coin.set_meta("whisk", true)  # 534: a Leafwhisk click adds the coin too.
 		coin.zapped.connect(add_coin.bind(i))
 		var disc := Scenery.column(coin, 0.34, 0.14, Vector3.ZERO, gold, 18)
 		disc.rotation.x = PI / 2

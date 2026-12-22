@@ -63,6 +63,7 @@ func _ready() -> void:
 		var pad := ZapTarget.new(Vector3(1.20, 1.30, 1.20))
 		add_child(pad)
 		pad.position = at + Vector3(0, 0.72, 0)
+		pad.set_meta("whisk", true)  # 534: a Leafwhisk click picks the shape too.
 		pad.zapped.connect(select.bind(i))
 		pad_nodes.append(pad)
 		# A small standing marker carries the same shape at eye height so the
@@ -88,6 +89,7 @@ func _ready() -> void:
 	signpost = ZapTarget.new(Vector3(1.4, 1.25, 0.7))
 	add_child(signpost)
 	signpost.position = Vector3(0, 2.95, -0.32)
+	signpost.set_meta("whisk", true)  # 534: a Leafwhisk click reads the sign too.
 	signpost.zapped.connect(_on_sign)
 	Scenery.box(self, Vector3(0.18, 2.75, 0.19), Vector3(0, 1.65, -0.34), wood)
 	var sign_card := FaceCamera.new()

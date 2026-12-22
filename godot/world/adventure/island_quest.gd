@@ -303,7 +303,10 @@ func _build_target() -> void:
 	if kind != "pattern":
 		target_zap = ZapTarget.new(Vector3(2.2, 2.2, 1.3))
 		target_zap.position = Vector3(0, 1.15, 0)
-		if kind == "treasure":
+		# 534: the chest and the counting wheel take a Leafwhisk click as well as
+		# a stowed click (explorer.gd zaps a target on a whisk swing only when
+		# it carries the `whisk` meta).
+		if kind == "treasure" or kind == "wheel":
 			target_zap.set_meta("whisk", true)
 		target_node.add_child(target_zap)
 		target_zap.zapped.connect(_on_target_zapped)
@@ -486,6 +489,7 @@ func _pattern_board() -> void:
 			Scenery.orb(target_node, 0.035, Vector3(x + (dot - i * 0.5) * 0.105, 1.02, 0.21), brass)
 	var preview := ZapTarget.new(Vector3(2.3, 0.98, 0.55))
 	preview.position = Vector3(0, 1.48, 0.08)
+	preview.set_meta("whisk", true)
 	target_node.add_child(preview)
 	preview.zapped.connect(_play_pattern)
 	_build_pattern_trail()
@@ -594,7 +598,10 @@ func _build_item(item: Dictionary) -> void:
 			cage.rotation.x = PI * 0.5
 	var zap := ZapTarget.new(Vector3(1.5, 2.0, 1.5))
 	zap.position = Vector3(0, 0.9, 0)
-	if item.get("whisk", false):
+	if item.get("whisk", false) or kind == "wheel":
+		# 534: a paddle picks up on a Leafwhisk click too (it has no `whisk`
+		# key in quests.json, which is the blaster-rescue flag for letters and
+		# shells, so the prompt stays `✦  Pick up paddle %s`).
 		zap.set_meta("whisk", true)
 	node.add_child(zap)
 	zap.zapped.connect(_on_item_zapped.bind(str(item.id)))

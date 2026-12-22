@@ -55,6 +55,7 @@ func _ready() -> void:
 	var target := ZapTarget.new(Vector3(2.65, 2.33, 0.33))
 	add_child(target)
 	target.position = PANEL_CENTER + Vector3(0, 0, 0.13)
+	target.set_meta("whisk", true)  # 534: a Leafwhisk click grabs the panel and writes.
 	target.zapped.connect(_grab)
 	ink = Node3D.new()
 	add_child(ink)
@@ -82,7 +83,9 @@ func tick(delta: float) -> void:
 	if finished:
 		return
 	hover_star.rotation.y += delta * 2.5
-	if not explorer.zap_held() or explorer.using_whisk:
+	# 534: holding the zap with the Leafwhisk out writes too (the panel target
+	# carries the `whisk` meta, so the swing starts the round).
+	if not explorer.zap_held():
 		holding = false
 		require_release = false
 		return

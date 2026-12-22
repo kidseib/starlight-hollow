@@ -96,6 +96,7 @@ func _build_control(choice: Dictionary) -> void:
 	var target := ZapTarget.new(Vector3(0.99, 1.03, 0.56))
 	target.position = Vector3(0, 1.40, 0.08)
 	post.add_child(target)
+	target.set_meta("whisk", true)  # 534: a Leafwhisk click chooses too.
 	target.zapped.connect(_choose.bind(choice))
 	choices.append({"spec": choice, "post": post, "target": target, "label": label})
 

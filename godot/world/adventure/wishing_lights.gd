@@ -130,6 +130,8 @@ func _lantern(at: Array, size: float, color: Color, action := Callable()) -> Nod
 		target = ZapTarget.new(Vector3(1.25, 1.65, 1.25) * size)
 		stand.add_child(target)
 		target.position.y = size
+		# 534: a Leafwhisk click lights the welcome lantern and sends the wish.
+		target.set_meta("whisk", true)
 		target.zapped.connect(action)
 	lanterns.append({"paper": paper, "awake": awake, "asleep": asleep, "target": target, "stand": stand, "model": model})
 	RenderStyle.blob_shadow(stand, size * 0.64, 0.17)
@@ -228,6 +230,7 @@ func _build_book() -> void:
 	page_post = ZapTarget.new(Vector3(1.20, 1.28, 0.80))
 	page_post.position.y = 1.15
 	book.add_child(page_post)
+	page_post.set_meta("whisk", true)  # 534: a Leafwhisk click opens the book too.
 	page_post.zapped.connect(func() -> void: credits_requested.emit())
 	var nameplate := Label3D.new()
 	nameplate.text = "Celebration book"

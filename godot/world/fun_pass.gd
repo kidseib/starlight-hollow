@@ -592,6 +592,7 @@ func _create_pickup(at: Vector3, big: bool, crouch_only := false) -> void:
 	ring.rotation.x = PI * 0.5
 	var target := ZapTarget.new(Vector3(1.25, 1.25, 1.25) if big else Vector3(1.0, 1.0, 1.0))
 	node.add_child(target)
+	target.set_meta("whisk", true)  # 534: a Leafwhisk click collects a pickup too.
 	target.zapped.connect(_take_pickup.bind(pickups.size()))
 	if OS.get_environment("STARLIGHT_QA_NO_PREMERGE") != "1":
 		StaticBatch.merge_group(node)
@@ -675,6 +676,7 @@ func _build_pots() -> void:
 		var target := ZapTarget.new(Vector3(1.35, 1.1, 1.35))
 		node.add_child(target)
 		target.position.y = 0.42
+		target.set_meta("whisk", true)  # 534: a Leafwhisk click breaks a pot too.
 		target.zapped.connect(_break_pot.bind(pots.size()))
 		# A pot is solid until it breaks: the child stops at its rim instead of
 		# walking through it. The body is removed with the pot in _break_pot.
@@ -709,6 +711,7 @@ func _build_puffs() -> void:
 		var target := ZapTarget.new(Vector3(1.15, 1.25, 1.15))
 		node.add_child(target)
 		target.position.y = 0.4
+		target.set_meta("whisk", true)  # 534: a Leafwhisk click squeaks a puff too.
 		target.zapped.connect(_squeak_puff.bind(puffs.size()))
 		puffs.append({"node": node, "squeaks": 0, "target": target, "base": node.position})
 	puff_count = puffs.size()
@@ -748,6 +751,7 @@ func _build_bonk_buddy() -> void:
 	_bonk.add_child(_bonk_target)
 	_bonk_target.position.y = 0.68
 	_bonk_target.set_meta("cool", 0.0)
+	_bonk_target.set_meta("whisk", true)  # 534: a Leafwhisk click bonks the buddy too.
 	_bonk_target.zapped.connect(_bonk_buddy)
 
 

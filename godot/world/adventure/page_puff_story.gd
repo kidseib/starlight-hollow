@@ -113,6 +113,7 @@ func _build_stand() -> void:
 		target.name = "StoryCardTargetMossy" if id == MOSSY else "StoryCardTargetStarry"
 		target.position = Vector3(0, 0, 0.06)
 		card.add_child(target)
+		target.set_meta("whisk", true)  # 534: a Leafwhisk click chooses too.
 		target.zapped.connect(_choose.bind(id))
 		targets[id] = target
 
@@ -237,6 +238,7 @@ func _build_stand() -> void:
 	replay_target.name = "StoryRetellTarget"
 	replay_target.position = Vector3(0, 1.12, 0.20)
 	add_child(replay_target)
+	replay_target.set_meta("whisk", true)  # 534: a Leafwhisk click retells too.
 	replay_target.zapped.connect(_retell)
 
 	var solid := StaticBody3D.new()

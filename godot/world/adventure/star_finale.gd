@@ -307,6 +307,7 @@ func _build_key() -> void:
 	target = ZapTarget.new(Vector3(1.6, 1.7, 1.6))
 	target.position = Vector3(0, 0.1, 0)
 	key.add_child(target)
+	target.set_meta("whisk", true)  # 534: a Leafwhisk click turns the key too.
 	target.zapped.connect(turn)
 	target.collision_layer = 0
 	var halo := Scenery.material(Color("#ffe6b0"), 0.5)

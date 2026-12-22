@@ -159,6 +159,7 @@ func _ready() -> void:
 	center_target = ZapTarget.new(Vector3(1.45, 0.92, 0.58))
 	add_child(center_target)
 	center_target.position = Vector3(0, 3.30, 0)
+	center_target.set_meta("whisk", true)  # 534: a Leafwhisk click reads the sign too.
 	center_target.zapped.connect(_on_sign)
 	var center_card := FaceCamera.new()
 	center_target.add_child(center_card)
@@ -213,6 +214,7 @@ func _ready() -> void:
 		add_child(target)
 		target.position = at
 		choice_home.append(at)
+		target.set_meta("whisk", true)  # 534: a Leafwhisk click picks a card too.
 		target.zapped.connect(select.bind(i))
 		targets.append(target)
 		Scenery.column(self, 0.13, 1.82, Vector3(at.x, 0.93, at.z), wood, 8)
@@ -431,6 +433,7 @@ func _build_carry_stones() -> void:
 		item_icons.append(Scenery.picture(node, catalog.glyph(int(choices[i].glyph)), 0.56, Vector3(0, 0.18, 0), true))
 		var target := ZapTarget.new(Vector3(1.2, 1.3, 1.2))
 		node.add_child(target)
+		target.set_meta("whisk", true)  # 534: a Leafwhisk click picks up a loose stone too.
 		target.zapped.connect(_pick_up.bind(i))
 		item_nodes.append(node)
 		item_targets.append(target)

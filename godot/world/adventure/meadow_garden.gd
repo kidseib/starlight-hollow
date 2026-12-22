@@ -33,6 +33,7 @@ func _ready() -> void:
 		var mark := ZapTarget.new(Vector3(1.65, 1.65, 1.7))
 		add_child(mark)
 		mark.position = Vector3(x, 0.77, 0)
+		mark.set_meta("whisk", true)  # 534: a Leafwhisk click gives a gift too.
 		mark.zapped.connect(_give.bind(kind))
 		Scenery.column(self, 0.89, 0.23, Vector3(x, 0.11, 0), earth)
 		var glow := Scenery.material(Color(TINT[kind]), 0.37)
@@ -50,6 +51,7 @@ func _ready() -> void:
 	var arch := ZapTarget.new(Vector3(2.64, 2.76, 1.2))
 	add_child(arch)
 	arch.position = Vector3(0, 1.38, -3.37)
+	arch.set_meta("whisk", true)  # 534: a Leafwhisk click offers a wish too.
 	arch.zapped.connect(_offer)
 	for side in [-1.0, 1.0]:
 		Scenery.column(self, 0.19, 2.9, Vector3(side * 1.58, 1.4, -3.37), wood, 8)

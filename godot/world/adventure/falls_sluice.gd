@@ -53,6 +53,7 @@ func build(wheel_quest: IslandQuest, ground: Callable, terrain := Callable()) ->
 	target = ZapTarget.new(Vector3(0.88, 1.1, 0.85))
 	add_child(target)
 	target.position = Vector3(0, 1.5, 0.12)
+	target.set_meta("whisk", true)  # 534: a Leafwhisk click pulls the handle too.
 	target.zapped.connect(_pull)
 
 	var entry := AdventureContent.vec(spec.crossing_entry)
