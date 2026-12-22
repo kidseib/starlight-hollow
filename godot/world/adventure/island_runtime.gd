@@ -2240,6 +2240,31 @@ const FALLS_CASCADE_SCALE := 0.92
 ## its colliders, its ray target, the wonder line and every pickup, pad, find,
 ## portal and walk line stay untouched. The old pale cube kerb is removed in
 ## _add_falls_dress with its RNG draws kept.
+## 540 (D27): the camera-only collider shape for the twin cascade: the same
+## triangles as the drawn mesh, in the cascade root's local space.
+func _cascade_guard_shape(root: Node3D, meshes: Array) -> ConcavePolygonShape3D:
+	var faces := PackedVector3Array()
+	if is_instance_valid(root):
+		var inv: Transform3D = root.global_transform.affine_inverse()
+		for item in meshes:
+			var mi := item as MeshInstance3D
+			if mi == null or mi.mesh == null:
+				continue
+			var rel: Transform3D = inv * mi.global_transform
+			for s in mi.mesh.get_surface_count():
+				var arrays: Array = mi.mesh.surface_get_arrays(s)
+				if arrays.size() <= Mesh.ARRAY_INDEX:
+					continue
+				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+				for i in idx:
+					faces.append(rel * verts[i])
+	var shape := ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(faces)
+	return shape
+
+
 func _add_falls_read_366() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color.WHITE
@@ -2273,6 +2298,23 @@ func _add_falls_read_366() -> void:
 			mi.material_override = mat
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(cascade)
+		# 540 (D27): the cascade is visual only (no collider, by design from 366), so
+		# the chase camera's sphere cast (mask 1 | 128) never saw its slate cliffs
+		# and the boom sat inside the east cliff when the child stood at the
+		# crossing's far-bank landing (camera 0.08-0.25 m from / inside the mesh).
+		# A camera-only body on layer 8 (bit 128) built from the cascade's own
+		# triangles, the pond bridge pattern from 508, makes the cast pull the camera
+		# in. Nothing else reads layer 128: the child, the aim ray and the ground ray
+		# never touch it; no mesh, material, light or ZapTarget changes.
+		var cam_guard := StaticBody3D.new()
+		cam_guard.name = "FallsCascadeCameraOccluder"
+		cam_guard.collision_layer = 128
+		cam_guard.collision_mask = 0
+		cam_guard.set_meta("camera_occluder", true)
+		var guard_shape := CollisionShape3D.new()
+		guard_shape.shape = _cascade_guard_shape(cascade as Node3D, cascade_meshes)
+		cam_guard.add_child(guard_shape)
+		cascade.add_child(cam_guard)
 		cascade_ok = true
 	else:
 		push_error("Falls read: missing falls-twin-cascade.glb")

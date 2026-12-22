@@ -3423,6 +3423,16 @@ func _update_prompt() -> void:
 	else:
 		if is_instance_valid(island.wishing_lights):
 			message = island.wishing_lights.prompt(explorer.position)
+		# 540 (D26): the counting wheel stand (0, 18) and the sluice handle (3.7, 16.7)
+		# are 3.9 m apart, so the sluice's 3.4 m prompt and the wheel's 5 m prompt
+		# overlap on the wheel's east side. The sluice line ("Repair the wheel to move
+		# this handle") was asked first and won there even with the reticle on the
+		# wheel, where a click fits a paddle. Now the target under the reticle wins:
+		# with the reticle on the quest's own target the quest prompt is asked first.
+		var reticle_on_quest := is_instance_valid(island.quest) and is_instance_valid(island.quest.target_zap) \
+				and explorer.current_target == island.quest.target_zap
+		if message.is_empty() and reticle_on_quest:
+			message = island.quest.nearby_prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.sluice):
 			message = island.sluice.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(star_finale):
