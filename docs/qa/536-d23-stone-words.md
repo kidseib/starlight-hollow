@@ -1,6 +1,6 @@
 # Piece 536 — D23 fixed (lantern-pattern step-stone word cards) and the Falls wheel checked by hand
 
-Date: 22 December 2026. Branch `godot-development`, start HEAD `1f01c59` (pulled, tree clean). Code commit **`73f301a`** (D23 fix + probe + 2 stills), Falls fixture and hand-check stills commit **`988b57e`**, probe `.uid` commit **`6cfb736`**, record/handoff commit (this one). No build, no export, no art bar change, no perf bar change, no suite list change; D18, D8/D9, the water notes and the answer order untouched. The words, glyphs, answers, order and prompt text are unchanged.
+Date: 22 December 2026. Branch `godot-development`, start HEAD `1f01c59` (pulled, tree clean). Code commit **`73f301a`** (D23 fix + probe + 2 stills), Falls fixture and hand-check stills commit **`988b57e`**, probe `.uid` commit **`6cfb736`**, record/handoff commit **`b41ca09`** and the small follow-up commit that restores `HANDOFF.md`/`MISSION_STATE.md` and sets these counts (docs only). No build, no export, no art bar change, no perf bar change, no suite list change; D18, D8/D9, the water notes and the answer order untouched. The words, glyphs, answers, order and prompt text are unchanged.
 
 ## 1. What covered the letters, and why 533's fix did not show
 
@@ -55,11 +55,11 @@ Run: `.toolchain/Godot_v4.7.2-stable_win64_console.exe --path godot --audio-driv
 
 ## 6. Full suite on a clean tree
 
-Command: `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/536-suite`, run at commit **`clean`** (code `73f301a` + Falls fixture/stills `988b57e` + probe `.uid` `6cfb736`, tracked tree clean before and after).
+Command: `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/536-suite`, run at commit **`6cfb736`** (code `73f301a` + Falls fixture/stills `988b57e` + probe `.uid` `6cfb736`, tracked tree clean before and after).
 
-**undefined** — run 6cfb7369ea1f4c9f2260fb7d9085e42ac94b043b, commit `clean`, `tree=98`, entries=4624, pass-lines=0, fail-lines=0, exit=SUITE PASSED (`godot/build/qa/536-suite/suite-summary.txt`).
+**SUITE PASSED** — run 2026-12-22 17:48:07 UTC, commit `6cfb7369ea1f4c9f2260fb7d9085e42ac94b043b`, `tree=clean`, entries=98, pass-lines=4624, fail-lines=0, exit=0 (`godot/build/qa/536-suite/suite-summary.txt`).
 
-No game code differs between `clean` and this record's commit (docs only: this record, `HANDOFF.md`, `MISSION_STATE.md`).
+No game code differs between `6cfb736` and this record's commit (docs only: this record, `HANDOFF.md`, `MISSION_STATE.md`).
 
 ## 7. Not proven
 
