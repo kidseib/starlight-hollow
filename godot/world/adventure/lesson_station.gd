@@ -461,7 +461,14 @@ func _build_step_stones() -> void:
 		var card := FaceCamera.new()
 		add_child(card)
 		card.position = at + Vector3(0, 1.10, 0)
-		Scenery.orb(card, 0.42, Vector3.ZERO, stone).scale.z = 0.18
+		# 536 (D23): the station's static batch baked this stone orb at the yaw it
+		# had when the zone loaded, while the word picture stayed a live FaceCamera
+		# sprite. As the child moved the frozen orb cut across the word (the 533
+		# check only measured the live orb). Keep the orb out of the batch so it
+		# always turns with the card and stays behind the picture.
+		var stone_orb := Scenery.orb(card, 0.42, Vector3.ZERO, stone)
+		stone_orb.scale.z = 0.18
+		stone_orb.set_meta("static_batch_keep", true)
 		# 533 (D22): the stone's bulge reaches z 0.0756 (0.42 x 0.18), so the
 		# 0.07 card sat inside it and the middle letters vanished. 0.10 keeps
 		# the whole word card in front of the stone.
