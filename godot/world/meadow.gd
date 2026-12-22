@@ -96,6 +96,8 @@ var guide_time := 0.0
 ## the one-time controls hint waits until the lantern/Moss speech is quiet.
 var first_guide_hint_pending := false
 var first_guide_lands_time := 0.0
+var plant_whisk_note := 0.0
+var plant_whisk_swing := 0.0
 var first_guide_lands_hint_pending := false
 var guide_target: Node3D
 var travel_queued := false
@@ -1217,7 +1219,10 @@ func _begin_play() -> void:
 	if is_instance_valid(island.honey):
 		island.honey.cheer(0.6)
 	if island.id != "meadow":
-		if not _story_intro():
+		# 526: in the Glade during the opening arc the arrival line is the entry
+		# narration; an automatic guide line here would park over it (434 rule)
+		# and replace the very line the child should hear. R still speaks it.
+		if not _story_intro() and not (island.id == "words" and _opening_arc()):
 			_guide()
 	elif not progress.opening_ready():
 		opening_step = -1
@@ -1946,6 +1951,7 @@ func _physics_process(delta: float) -> void:
 		opening.tick(delta)
 	sound.tick(delta, voice.playing and not voice.stream_paused, explorer.velocity.length() > 2 and explorer.is_on_floor(), explorer.velocity.length())
 	_update_opening()
+	_tick_plant_whisk(delta)
 	if explorer.velocity.length() > 1.2 or voice.playing:
 		idle_guide = 0
 	else:
@@ -1953,8 +1959,11 @@ func _physics_process(delta: float) -> void:
 		var wait := 11.0 if progress.upgrades.has("bell") else 24.0
 		if idle_guide >= wait:
 			idle_guide = 0
-			if not _opening_arc():
-				_guide()
+			# 526: the idle timer still refreshes the guide marker, but it never
+			# speaks the goal line again. A line is spoken on entry, when the step
+			# changes, or when the child asks with R.
+			if not _opening_arc() or island.id == "words":
+				_guide(false)
 	if travel_queued:
 		return
 	if is_instance_valid(sky_writer):
@@ -3068,7 +3077,7 @@ func _travel(id: String) -> void:
 	_refresh_status()
 	if not leave.is_empty():
 		return
-	if not _opening_arc() and not _story_intro():
+	if (not _opening_arc() or id == "words") and not _story_intro():
 		_guide()
 
 
@@ -3360,19 +3369,38 @@ func _update_prompt() -> void:
 	if not message.is_empty():
 		hud.set_prompt(message)
 		return
-	if _opening_arc():
-		# 523: the Grove Letterling rescues must read from the screen alone even
-		# during the opening arc, so the quest prompt stays on at the three
-		# rescue spots and the Sun Arch. Every other opening-arc zone stays
-		# quiet as before.
-		if island.id == "grove" and is_instance_valid(island.quest):
-			hud.set_prompt(island.quest.nearby_prompt(explorer.position))
-		else:
-			hud.set_prompt("")
+	# 526: the Star Seed plant spot names the act and the tool in hand, and it
+	# shows inside the opening arc too (the walk back from the Grove is in it).
+	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible:
+		var plant_gap := explorer.position - star_reward.position
+		if Vector2(plant_gap.x, plant_gap.z).length() < 3.6 and absf(plant_gap.y) < 3.0:
+			if explorer.using_whisk:
+				message = "Q  Stow the Leafwhisk  •  then Click: plant the Star Seed"
+			else:
+				message = "Click  plant the Star Seed"
+	# 526: a Starberry names itself and the button within reach, in the opening
+	# arc too. "Click" is the game's word for the zap button (pad X, touch ✦).
+	if message.is_empty() and island.id != "meadow" and is_instance_valid(island.berry):
+		var berry_gap := explorer.position - island.berry.position
+		if Vector2(berry_gap.x, berry_gap.z).length() < 4.2 and berry_gap.y < 3.2 and berry_gap.y > -1.6:
+			if explorer.using_whisk:
+				message = "Q  Stow the Leafwhisk  •  then Click: take the Starberry"
+			else:
+				message = "Click  take the Starberry"
+	if not message.is_empty():
+		hud.set_prompt(message)
 		return
-	if island.id == "meadow" and is_instance_valid(star_reward) and star_reward.visible and explorer.position.distance_to(star_reward.position) < 8.0:
-		message = "✦  Plant the star at the tree"
-	elif island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
+	if _opening_arc():
+		# 523/526: the Grove Letterling rescues and the Glade story pages must
+		# read from the screen alone even during the opening arc, so the quest
+		# prompt stays on in those two lands. The Meadow stays quiet here as
+		# before (its lantern, sunbeam and seed prompts are handled elsewhere).
+		message = ""
+		if island.id in ["grove", "words"] and is_instance_valid(island.quest):
+			message = island.quest.nearby_prompt(explorer.position)
+		hud.set_prompt(message)
+		return
+	if island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
 			var count := progress.sunbeam_count()
 			if count == 0 and not opening.rescue_ready:
@@ -3461,8 +3489,8 @@ func _migrate_opening_ask() -> void:
 	progress.write()
 
 
-func _guide() -> void:
-	if _opening_arc():
+func _guide(speak := true) -> void:
+	if _opening_arc() and island.id != "words":
 		return
 	var line: Array
 	var at := explorer.position
@@ -3512,7 +3540,30 @@ func _guide() -> void:
 		navigation = lesson.position if lesson else Vector3.ZERO
 		line = catalog.lines.explore
 	guide_time = 5.0
-	_record(line)
+	if speak:
+		_record(line)
+
+
+## 526: a Leafwhisk swing at the Star Seed plant spot is answered, not silent:
+## the caption says the spot needs the Starbolt and which key switches to it.
+## Fires once per swing and at most once every 5 s; the blaster still plants it.
+func _tick_plant_whisk(delta: float) -> void:
+	plant_whisk_note = maxf(0.0, plant_whisk_note - delta)
+	if not is_instance_valid(explorer) or not is_instance_valid(island) or island.id != "meadow":
+		return
+	var swing: float = explorer.whisk_swing
+	var rising := swing > plant_whisk_swing + 0.15
+	plant_whisk_swing = swing
+	if not rising or plant_whisk_note > 0.0 or not is_instance_valid(star_reward) or not star_reward.visible:
+		return
+	var gap := explorer.position - star_reward.position
+	if Vector2(gap.x, gap.z).length() > 3.8 or absf(gap.y) > 3.0:
+		return
+	var facing := -explorer.camera.global_transform.basis.z
+	if facing.dot((star_reward.global_position - explorer.camera.global_position).normalized()) < 0.72:
+		return
+	plant_whisk_note = 5.0
+	_record(["", "The Star Seed needs the Starbolt. Press F to switch."])
 
 
 func _guide_to_arch(destination: String) -> Vector3:
@@ -3619,26 +3670,118 @@ func _refresh_first_guide() -> void:
 	if island.id == "grove":
 		_refresh_grove_guide()
 		return
-	if not is_instance_valid(opening):
+	if island.id == "words":
+		_refresh_words_guide()
 		return
-	var active := island.id == "meadow" and not progress.ended \
-		and (not progress.opening_ready() or first_guide_lands_time > 0.0)
-	if not active:
+	if island.id == "meadow":
+		_refresh_meadow_guide()
+		return
+	hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
+
+
+## 495/526: the Meadow task card. Until the third sunbeam, and through the 30 s
+## open-lands window, it keeps the original opening guide text; after that, and
+## whenever the child carries the Star Seed, it carries the Meadow's own goal:
+## plant the seed, then visit the next land (or turn the key, or the ending).
+func _refresh_meadow_guide() -> void:
+	if not is_instance_valid(hud) or not is_instance_valid(island):
+		return
+	if island.id != "meadow" or not is_instance_valid(opening):
 		hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
 		return
+	var count := progress.stars.size()
+	var total := catalog.star_order.size()
+	var objective := ""
+	var step := "Starberries %d/%d" % [count, total]
+	var prompt := ""
 	var target := Vector3.INF
 	var arrow := false
-	if progress.opening_ready():
-		target = _guide_to_arch("grove") + Vector3.UP * 2.0
+	var opening_phase := not progress.opening_ready() and progress.stars.is_empty() and not progress.island_unlocked("grove")
+	if _carrying_seed():
+		objective = "Plant the Star Seed at the Star Tree"
+		step = "Star Seed 1/1"
+		if is_instance_valid(star_reward):
+			target = star_reward.global_position + Vector3.UP * 0.8
+			arrow = true
+	elif progress.ended:
+		if not progress.wishing_lights_complete():
+			objective = "Follow the moon lanterns to Lantern Hollow"
+			target = _guide_to_arch("hollow") + Vector3.UP * 2.0
+			arrow = true
+		elif progress.festival_ready():
+			objective = "The whole hollow is singing"
+		else:
+			objective = "Light the return lanterns"
+			step = "Lanterns %d/%d" % [progress.lantern_count(), total]
+			target = _guide_to_arch("hollow") + Vector3.UP * 2.0
+			arrow = true
+	elif count == total:
+		objective = "Turn the key at the Star Tree"
+		step = "Starberries %d/%d" % [total, total]
+		target = Vector3(0, 6.2, 5.0)
 		arrow = true
-	else:
-		if is_instance_valid(opening.marker) and opening.marker.visible:
+	elif opening_phase or (progress.opening_ready() and first_guide_lands_time > 0.0):
+		objective = opening.guide_objective()
+		step = opening.guide_step_text()
+		prompt = opening.guide_prompt()
+		if progress.opening_ready():
+			target = _guide_to_arch("grove") + Vector3.UP * 2.0
+		elif is_instance_valid(opening.marker) and opening.marker.visible:
 			target = opening.marker.global_position
 		else:
 			target = opening.current_position() + Vector3.UP * 1.6
 		arrow = true
-	var title := "Sunbeam Meadow"
-	hud.set_first_guide(true, title, opening.guide_objective(), opening.guide_step_text(), opening.guide_prompt(), target, arrow)
+	else:
+		var next_id := progress.next_island()
+		if next_id.is_empty():
+			objective = "Explore Sunbeam Meadow"
+		else:
+			objective = "Visit %s" % str(catalog.zones[next_id].name)
+			target = _guide_to_arch(next_id) + Vector3.UP * 2.0
+			arrow = true
+	hud.set_first_guide(true, "Sunbeam Meadow", objective, step, prompt, target, arrow)
+
+
+## 526: the Storysong Glade task card, in the Grove card's style: a plain goal
+## line, live page progress and the edge arrow to the next page, the Story Stage
+## or the Starberry. It shows during the opening arc too.
+func _refresh_words_guide() -> void:
+	if not is_instance_valid(hud) or not is_instance_valid(island):
+		return
+	var quest = island.quest
+	if not is_instance_valid(quest) or quest.kind != "story":
+		hud.set_first_guide(false, "", "", "", "", Vector3.INF, false)
+		return
+	var total: int = quest.item_specs.size()
+	var found: int = quest.placed.size() + (0 if quest.carrying.is_empty() else 1)
+	var objective := "Find 3 story pages"
+	var step := "Pages %d/%d" % [found, total]
+	var target := Vector3.INF
+	var arrow := false
+	if quest.complete:
+		if is_instance_valid(island.berry):
+			objective = "Find the Starberry"
+			target = island.berry.global_position
+			arrow = true
+		elif progress.stars.has("words"):
+			objective = "Return through the meadow arch"
+			target = _guide_to_arch("meadow") + Vector3.UP * 2.0
+			arrow = true
+		else:
+			objective = "Explore Storysong Glade"
+	elif not quest.carrying.is_empty():
+		objective = "Carry the %s page to the Story Stage" % quest.carrying_label()
+		if is_instance_valid(quest.target_node):
+			target = quest.target_node.global_position + Vector3.UP * 1.2
+			arrow = true
+	else:
+		var next_id: String = QuestRules.next_story_page(quest.definition, quest.placed)
+		if not next_id.is_empty() and quest.item_nodes.has(next_id):
+			var node: Node3D = quest.item_nodes[next_id]
+			if is_instance_valid(node):
+				target = node.global_position + Vector3.UP * 1.1
+				arrow = true
+	hud.set_first_guide(true, "Storysong Glade", objective, step, "", target, arrow)
 
 
 func _speech_busy() -> bool:
@@ -3690,8 +3833,11 @@ func _refresh_grove_guide() -> void:
 
 
 func _tick_first_guide(delta: float) -> void:
-	if is_instance_valid(island) and is_instance_valid(hud) and island.id == "grove":
-		_refresh_grove_guide()
+	if is_instance_valid(island) and is_instance_valid(hud) and island.id in ["grove", "words"]:
+		if island.id == "grove":
+			_refresh_grove_guide()
+		else:
+			_refresh_words_guide()
 		return
 	if not is_instance_valid(island) or island.id != "meadow" or not is_instance_valid(opening):
 		if is_instance_valid(hud) and hud.guide_active:
@@ -4237,7 +4383,9 @@ func _next_chapter_line() -> Array:
 
 
 func _story_intro() -> bool:
-	if _opening_arc():
+	# 526: the Storysong Glade speaks its arrival line during the opening arc
+	# too; the other opening lands keep their own intro paths.
+	if _opening_arc() and island.id != "words":
 		return false
 	if island.id == "meadow":
 		return false

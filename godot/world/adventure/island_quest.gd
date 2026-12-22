@@ -115,6 +115,10 @@ func tick(delta: float, player: Explorer) -> void:
 			if is_instance_valid(node) and node.visible and not calm and kind != "treasure":
 				node.position.y = float(node.get_meta("base_y", node.position.y)) + sin(time * 2.1 + float(id.hash() % 10)) * 0.08
 				node.rotation.y += delta * 0.45
+			if is_instance_valid(node) and node.visible and node.has_meta("cue_wisp"):
+				var wisp := node.get_meta("cue_wisp") as Node3D
+				if is_instance_valid(wisp):
+					wisp.position.y = 0.0 if calm else sin(time * 1.8 + 0.7) * 0.07
 	if is_instance_valid(wheel):
 		if jam > 0.0:
 			jam = maxf(0.0, jam - delta)
@@ -143,7 +147,14 @@ func nearby_prompt(at: Vector3) -> String:
 		return ""
 	if is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 5.0:
 		if kind == "story":
-			return "✦  Find the %s page" % carrying_label(QuestRules.next_story_page(definition, placed)) if carrying.is_empty() else "✦  Place the %s page" % carrying_label()
+			# 526: the Stage prompt names the page and the button, and says to
+			# stow the Leafwhisk first when it is in hand (a click with the whisk
+			# out only swings it).
+			if carrying.is_empty():
+				return "✦  Bring a story page to the Story Stage"
+			if explorer != null and explorer.using_whisk:
+				return "Q  Stow the Leafwhisk  •  then Click: place the %s page" % carrying_label()
+			return "Click  place the %s page on the Story Stage" % carrying_label()
 		if kind == "wheel":
 			if carrying.is_empty():
 				return "✦  Find paddle %d" % (placed.size() + 1)
@@ -169,7 +180,9 @@ func nearby_prompt(at: Vector3) -> String:
 			if kind == "wheel":
 				return "✦  Pick up paddle %s" % carrying_label(id)
 			if kind == "story":
-				return "✦  Pick up the %s page" % carrying_label(id)
+				if explorer != null and explorer.using_whisk:
+					return "Q  Stow the Leafwhisk  •  then Click: pick up the %s page" % carrying_label(id)
+				return "Click  pick up the %s page" % carrying_label(id)
 			if authored_rescues and kind == "letters":
 				return _authored_rescue_prompt(id)
 			if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
@@ -190,6 +203,10 @@ func _authored_rescue_prompt(id: String) -> String:
 	if definition.get("ordered", false):
 		var next_id := next_letter_id()
 		if not next_id.is_empty() and id != next_id:
+			# 526: when the next letter is already in hand, say what is missing:
+			# the letter goes into the Sun Arch before this one can be freed.
+			if carrying == next_id:
+				return "✦  Place the letter %s in the Sun Arch first" % carrying_label(next_id)
 			return "✦  Find the letter %s first" % carrying_label(next_id)
 	match id:
 		"grove-letter-u":
@@ -545,18 +562,23 @@ func _build_item(item: Dictionary) -> void:
 	var texture := _item_picture(item)
 	if texture != null:
 		var glyph_at := Vector3(0, 0.58, 0.48)
+		var glyph_width := 0.42
 		if kind == "wheel":
 			glyph_at = Vector3(0, 0.52, 0.16)
 		elif kind == "story":
-			glyph_at = Vector3(0, 0.62, 0.10)
+			# 526: a standing card face above the page, sized to read from 8 m.
+			glyph_at = Vector3(0, 1.05, 0.06)
+			glyph_width = 0.92
 		elif kind == "treasure":
 			glyph_at = Vector3(0, 0.60, 0.38)
-		var glyph := Scenery.picture(node, texture, 0.42, glyph_at, true)
+		var glyph := Scenery.picture(node, texture, glyph_width, glyph_at, true)
 		# 515: the in-world item glyph depth-tests like the prop it sits on.
 		glyph.no_depth_test = false
 	var glow := Scenery.material(accent, 0.5)
 	var ring := Scenery.ring(node, 0.62, 0.055, Vector3(0, 0.06, 0), glow)
 	ring.rotation.x = PI * 0.5
+	if kind == "story":
+		_build_story_cue(node)
 	if item.get("rescue", false) and not authored_rescues:
 		for i in 2:
 			var cage := Scenery.ring(node, 0.70, 0.045, Vector3(0, 0.35 + i * 0.42, 0), glow)
@@ -568,6 +590,30 @@ func _build_item(item: Dictionary) -> void:
 	node.add_child(zap)
 	zap.zapped.connect(_on_item_zapped.bind(str(item.id)))
 	item_nodes[item.id] = node
+
+
+## 526: the Storysong Glade page cue, the same model the Grove letters carry:
+## a dark-tinted ring on the ground and a three-orb wisp above the page. All of
+## it is a child of the page node, so taking the page hides the cue with it, and
+## every material depth-tests like any other prop.
+func _build_story_cue(node: Node3D) -> void:
+	var cue_ring := Scenery.ring(node, 0.98, 0.07, Vector3(0, 0.07, 0), Scenery.material(accent.darkened(0.38), 0.9))
+	cue_ring.rotation.x = PI * 0.5
+	cue_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var wisp := Node3D.new()
+	wisp.name = "PageWisp"
+	node.add_child(wisp)
+	var orbs: Array = [
+		Scenery.orb(wisp, 0.16, Vector3(0, 1.46, 0), Scenery.material(accent.darkened(0.50), 0.8)),
+		Scenery.orb(wisp, 0.32, Vector3(0, 1.88, 0), Scenery.material(accent.darkened(0.40), 1.0)),
+		Scenery.orb(wisp, 0.14, Vector3(0, 2.30, 0), Scenery.material(accent.darkened(0.46), 0.9)),
+	]
+	for orb: MeshInstance3D in orbs:
+		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var surface := orb.material_override as StandardMaterial3D
+		if surface != null:
+			surface.no_depth_test = false
+	node.set_meta("cue_wisp", wisp)
 
 
 func _shell_nook(node: Node3D) -> void:

@@ -84,7 +84,7 @@
       ]
     },
     "berry_unlock": {
-      "at": [6.8, 0, 7.9],
+      "at": [15.2, 0, 6.6],
       "line": ["chapter92-sluice-opened", "Splash! The crossing is open. The Starberry is on the far bank."]
     },
     "sluice": {

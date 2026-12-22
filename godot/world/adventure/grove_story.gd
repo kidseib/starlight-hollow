@@ -298,7 +298,12 @@ func listen(at: Vector3) -> bool:
 	if quest.definition.get("ordered", false) and best != _next_letter():
 		var next_id := _next_letter()
 		var next_label := str(quest.item_specs[next_id].get("label", next_id)) if quest.item_specs.has(next_id) else "?"
-		narrated.emit(["", "Find the letter %s first." % next_label])
+		# 526: when the next letter is already carried, name what is still
+		# missing: it goes into the Sun Arch first.
+		if quest.carrying == next_id:
+			narrated.emit(["", "Place the letter %s in the Sun Arch first." % next_label])
+		else:
+			narrated.emit(["", "Find the letter %s first." % next_label])
 		return true
 	var chosen: Dictionary = entries[best]
 	chosen.marker_pulse = 1.0

@@ -881,11 +881,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 		berry.position.y = float(berry.get_meta("hover_y")) + sin(time * 2.4) * 0.21
 		berry.rotation.y += delta * 0.85
 		if explorer.position.distance_to(berry.position) < 2.3:
-			berry.queue_free()
-			berry = null
-			if is_instance_valid(honey):
-				honey.cheer()
-			berry_collected.emit()
+			_collect_berry()
 	_tick_sparkles(explorer.position + Vector3.UP * 0.75, delta)
 	if is_instance_valid(shard):
 		shard.rotation.y = time
@@ -1548,7 +1544,39 @@ func update_berry() -> bool:
 	var beam_mesh := Scenery.column(berry, 0.32, 15, Vector3(0, 6, 0), beam)
 	beam_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	Scenery.ring(berry, 0.95, 0.046, Vector3(0, -0.26, 0), rose)
+	# 526: the same cue the other Starberries carry: a dark-tinted ring on the
+	# ground under the berry and a three-orb wisp around it, plus a zap target so
+	# a click on the berry takes it. Proximity pickup (2.3 m) stays as before.
+	var cue := Node3D.new()
+	cue.name = "BerryCue"
+	cue.position = Vector3(0, -1.32, 0)
+	berry.add_child(cue)
+	var cue_rose := Color("#ff5e9c")
+	var cue_ring := Scenery.ring(cue, 0.84, 0.06, Vector3(0, 0.07, 0), Scenery.material(cue_rose.darkened(0.40), 0.9))
+	cue_ring.rotation.x = PI * 0.5
+	cue_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for spec in [[0.15, 1.24, 0.50], [0.30, 1.62, 0.42], [0.13, 2.04, 0.46]]:
+		var cue_orb := Scenery.orb(cue, float(spec[0]), Vector3(0, float(spec[1]), 0), Scenery.material(cue_rose.darkened(float(spec[2])), 0.9))
+		cue_orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var surface := cue_orb.material_override as StandardMaterial3D
+		if surface != null:
+			surface.no_depth_test = false
+	var zap := ZapTarget.new(Vector3(1.7, 2.6, 1.7))
+	berry.add_child(zap)
+	zap.zapped.connect(_collect_berry)
 	return true
+
+
+## 526: one pickup path for the Starberry, whether the child walks into it or
+## clicks it. Safe to call twice in a frame: the second call sees no berry.
+func _collect_berry() -> void:
+	if not is_instance_valid(berry):
+		return
+	berry.queue_free()
+	berry = null
+	if is_instance_valid(honey):
+		honey.cheer()
+	berry_collected.emit()
 
 
 func _place_berry(adventure_route: bool) -> void:
@@ -2164,6 +2192,7 @@ func _add_falls_dress() -> void:
 	pool_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pool_node.transform = Transform3D(pool_basis, pool_at)
 	falls_dress.add_child(pool_node)
+	_add_falls_pool_guard(pool_at, 0.4, 3.3 + 0.45, 2.4 + 0.45)
 	# 9. The near frame. The arrival frame is one broad green field between two
 	#    pale stone runs, so the bottom corners are the same value as the middle.
 	#    Six dark shrubs at 3-5 m either side of the worn way frame the near field
@@ -3827,6 +3856,39 @@ func _add_cove_read_356() -> void:
 	print("COVE_READ_356 shelves=%d rocks=%d drift=%d weed=%d shell=%d nets=%d" % [
 		shelf_places.size(), rock_places.size(), drift_places.size(), weed_places.size(),
 		shell_places.size(), net_places.size()])
+
+
+## 526: the Falls hub pool is open water like the Meadow pond and the Cove sea,
+## so the child stops softly at the bank instead of walking into the water. The
+## same soft-wall model as the Meadow guard: one invisible layer-1 StaticBody3D
+## ring of boxes, 0.45 m outside the pool's elliptical rim and 2.4 m tall. The
+## pool is a 0.5 m sphere scaled (6.6, 0.20, 4.8) and turned 0.4 rad, so its rim
+## is the ellipse (3.3, 2.4) about `centre`. No walkway, pad, station or arch
+## lies inside the ring; the apron slabs and steps are all far outside it.
+func _add_falls_pool_guard(centre: Vector3, yaw: float, radius_x: float, radius_z: float) -> void:
+	var guard := StaticBody3D.new()
+	guard.name = "FallsPoolEdgeGuard"
+	guard.collision_layer = 1
+	guard.collision_mask = 0
+	var count := 30
+	var points: Array[Vector2] = []
+	for i in count:
+		var angle := TAU * float(i) / float(count)
+		var local := Vector2(cos(angle) * radius_x, sin(angle) * radius_z).rotated(-yaw)
+		points.append(Vector2(centre.x + local.x, centre.z + local.y))
+	for i in count:
+		var a: Vector2 = points[i]
+		var b: Vector2 = points[(i + 1) % count]
+		var mid := (a + b) * 0.5
+		var along := b - a
+		var box := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(along.length() + 0.26, 2.4, 0.44)
+		box.shape = shape
+		box.position = Vector3(mid.x, _ground_at(mid.x, mid.y) + 1.0, mid.y)
+		box.rotation.y = atan2(-along.y, along.x)
+		guard.add_child(box)
+	falls_dress.add_child(guard)
 
 
 ## The pond rim's own rock, so the falls bank is built from the same kit. The

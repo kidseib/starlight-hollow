@@ -556,13 +556,19 @@ func _build_trees() -> void:
 		var tree_yaw := rng.randf_range(0, TAU)
 		if _flow_skip(i, at.x, at.z, "trees", "route_margin"):
 			continue
+		# 526: no scatter tree in the Grove's south aisle to the Sun Arch, so the
+		# arch and its sockets read from the path in.
+		if zone_id == "grove" and absf(at.x) < 5.6 and at.z > 16.5 and at.z < 33.5:
+			continue
 		if not groups.has(key):
 			groups[key] = []
 		groups[key].append([at, tree_scale, tree_yaw])
 	# Frame the Sun Arch from the landing path. Keep its central aisle and
 	# the left and right branches to the rescues clear.
 	if zone_id == "grove":
-		for point in [Vector2(-5.9, 25.3), Vector2(5.2, 25.0), Vector2(-7.0, 16.5), Vector2(7.4, 16.0)]:
+		# 526: the four frame trees stand wider out so their crowns no longer sit
+		# between the south path and the Sun Arch; the arch keeps its frame.
+		for point in [Vector2(-8.6, 26.2), Vector2(8.8, 26.0), Vector2(-8.4, 15.2), Vector2(8.9, 15.0)]:
 			var key: String = variants[0]
 			if not groups.has(key):
 				groups[key] = []
