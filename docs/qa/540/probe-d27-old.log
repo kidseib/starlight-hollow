@@ -1,0 +1,337 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=6
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=20
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=231.1
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PASS: the title card is up at the start
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=47
+PERF warm unhidden=81 of 4154 radius=8
+PERF warm unhide=11
+PERF warm turn_pose yaw=-0.61 ms=23.6 draws=188 prims=415522 variants=6 meshes_facing=22 keys=[[13, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [1, "std:shade1,trans0,cull2,depth0:fmt34896613399"]]
+PERF warm turn_pose yaw=0.61 ms=18.8 draws=198 prims=420236 variants=6 meshes_facing=32 keys=[[22, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [2, "std:shade1,trans0,cull0,depth0,rim:fmt0"]]
+PERF warm turn=46
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=12 of 12 sizes={ 42: 8, 66: 1, 44: 1, 20: 2 }
+PERF warm labels=383
+PERF warm sprites_detail copies=0 of 79 tex_px=0 draws=523 ms=10.7
+PERF warm sprites=0
+PERF warm sprites=17
+PERF warm hud=120
+PERF warm previews=73
+PERF warmup total=702
+PERF control total=705 veil=702 started=11468
+PASS: Play leaves the title screen (waited through the hand-over)
+CACHE221 keep zone=falls cached=2 alive=2 mem_mb=351.5
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=3
+GROUP265 build=friends zone=falls ms=2
+GROUP265 build=curios zone=falls ms=12
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=380.8
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: the probe travels into Tallybrook Falls
+PASS: Falls: the sluice is open and the crossing deck is there
+PASS: Falls: the twin cascade node is in the world
+PASS: Falls: the twin cascade mesh triangles are readable (1952)
+G540C CASCADE tris=1952 guard=false layer=-1 meta=false
+ERROR: FAIL: D27: the cascade carries a camera-only occluder on layer 128 (guard false layer -1 meta false)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:199)
+       [2] _travel_to (res://tools/qa/qa_540_cascade_cam.gd:61)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+G540C LAND0 yaw=0.00 cam=(6.62, 3.47, 11.5) safe=1.000 dist=4.47 body=true inside=false clear=0.01
+PASS: D27 landing yaw 0.00: the chase camera is not inside the twin cascade mesh
+ERROR: FAIL: D27 landing yaw 0.00: the chase camera stays clear of the cascade mesh (0.01 m, cast sphere 0.22 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:215)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw 0.00: the chase arm pulls in against the cascade occluder (safe 1.000)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:216)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+PASS: D27 landing yaw 0.00: the child stays visible at the landing (arm 4.47 m, body true)
+G540C LAND1 yaw=0.20 cam=(7.4, 3.38, 11.25) safe=1.000 dist=4.47 body=true inside=true clear=0.14
+ERROR: FAIL: D27 landing yaw 0.20: the chase camera is not inside the twin cascade mesh
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:214)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw 0.20: the chase camera stays clear of the cascade mesh (0.14 m, cast sphere 0.22 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:215)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw 0.20: the chase arm pulls in against the cascade occluder (safe 1.000)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:216)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+PASS: D27 landing yaw 0.20: the child stays visible at the landing (arm 4.47 m, body true)
+G540C LAND2 yaw=0.39 cam=(8.08, 3.38, 10.88) safe=1.000 dist=4.47 body=true inside=false clear=0.02
+PASS: D27 landing yaw 0.39: the chase camera is not inside the twin cascade mesh
+ERROR: FAIL: D27 landing yaw 0.39: the chase camera stays clear of the cascade mesh (0.02 m, cast sphere 0.22 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:215)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw 0.39: the chase arm pulls in against the cascade occluder (safe 1.000)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:216)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+PASS: D27 landing yaw 0.39: the child stays visible at the landing (arm 4.47 m, body true)
+G540C LAND3 yaw=0.60 cam=(8.73, 3.38, 10.32) safe=1.000 dist=4.47 body=true inside=false clear=0.08
+PASS: D27 landing yaw 0.60: the chase camera is not inside the twin cascade mesh
+ERROR: FAIL: D27 landing yaw 0.60: the chase camera stays clear of the cascade mesh (0.08 m, cast sphere 0.22 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:215)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw 0.60: the chase arm pulls in against the cascade occluder (safe 1.000)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:216)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+PASS: D27 landing yaw 0.60: the child stays visible at the landing (arm 4.47 m, body true)
+G540C LAND4 yaw=-0.30 cam=(5.4, 3.38, 11.57) safe=1.000 dist=4.47 body=true inside=false clear=0.23
+PASS: D27 landing yaw -0.30: the chase camera is not inside the twin cascade mesh
+PASS: D27 landing yaw -0.30: the chase camera stays clear of the cascade mesh (0.23 m, cast sphere 0.22 m)
+ERROR: FAIL: D27 landing yaw -0.30: the chase arm pulls in against the cascade occluder (safe 1.000)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:216)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+PASS: D27 landing yaw -0.30: the child stays visible at the landing (arm 4.47 m, body true)
+G540C LAND5 yaw=-0.60 cam=(4.21, 3.38, 11.28) safe=1.000 dist=4.47 body=true inside=true clear=0.14
+ERROR: FAIL: D27 landing yaw -0.60: the chase camera is not inside the twin cascade mesh
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:214)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw -0.60: the chase camera stays clear of the cascade mesh (0.14 m, cast sphere 0.22 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:215)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27 landing yaw -0.60: the chase arm pulls in against the cascade occluder (safe 1.000)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:216)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+PASS: D27 landing yaw -0.60: the child stays visible at the landing (arm 4.47 m, body true)
+ERROR: FAIL: D27: the camera is outside the cascade mesh at all 6 landing headings (4)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:226)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27: the camera keeps 0.20 m clearance from the cascade at all 6 landing headings (1)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:227)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+ERROR: FAIL: D27: the arm pulls in against the cascade at all 6 landing headings (0)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_540_cascade_cam.gd:228)
+       [2] _seconds (res://tools/qa/qa_base.gd:250)
+G540C DECK0 at=(6.8, 15.0) cam=(7.65, 3.66, 19.0) safe=1.000 dist=4.47 body=true inside=false clear=7.16
+PASS: D27 deck at (6.8, 15.0): the camera stays clear of the cascade mesh (7.16 m, inside false)
+PASS: D27 deck at (6.8, 15.0): the camera stays on the full chase arm (distance 4.47 m)
+G540C DECK1 at=(6.8, 14.0) cam=(7.65, 3.66, 18.0) safe=1.000 dist=4.47 body=true inside=false clear=6.16
+PASS: D27 deck at (6.8, 14.0): the camera stays clear of the cascade mesh (6.16 m, inside false)
+PASS: D27 deck at (6.8, 14.0): the camera stays on the full chase arm (distance 4.47 m)
+G540C DECK2 at=(6.8, 13.0) cam=(7.71, 3.67, 17.12) safe=1.000 dist=4.47 body=true inside=false clear=5.29
+PASS: D27 deck at (6.8, 13.0): the camera stays clear of the cascade mesh (5.29 m, inside false)
+PASS: D27 deck at (6.8, 13.0): the camera stays on the full chase arm (distance 4.47 m)
+G540C DECK3 at=(6.8, 12.0) cam=(7.65, 3.67, 16.0) safe=1.000 dist=4.47 body=true inside=false clear=4.20
+PASS: D27 deck at (6.8, 12.0): the camera stays clear of the cascade mesh (4.20 m, inside false)
+PASS: D27 deck at (6.8, 12.0): the camera stays on the full chase arm (distance 4.47 m)
+ROUTE_RUN reset
+G540C DECK4 at=(6.8, 11.0) cam=(7.65, 3.67, 15.0) safe=1.000 dist=4.47 body=true inside=false clear=3.23
+PASS: D27 deck at (6.8, 11.0): the camera stays clear of the cascade mesh (3.23 m, inside false)
+PASS: D27: the deck south of the cascade foot keeps the full chase view at all 4 spots (4)
+G540C WALK frames=82 arrived=true pos=(7.18, 0.22, 8.22) min_dist=4.46 min_clear_during=1.04 inside_sampled=0 hidden_frames=0 body_start=true
+G540C WALKEND cam=(8.03, 3.47, 12.22) safe=1.000 dist=4.47 body=true inside=false clear=0.71
+PASS: D27: a real W walk carries the child across the crossing to the far bank (z 8.22)
+PASS: D27: at the end of the crossing walk the camera is clear of the cascade mesh (0.71 m, inside false)
+G540C DONE checks=46 failures=17
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=359.4
+QA qa_540_cascade_cam: 46 check(s), 17 failure(s), 30 s
