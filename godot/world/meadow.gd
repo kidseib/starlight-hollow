@@ -3395,8 +3395,17 @@ func _update_prompt() -> void:
 		# read from the screen alone even during the opening arc, so the quest
 		# prompt stays on in those two lands. The Meadow stays quiet here as
 		# before (its lantern, sunbeam and seed prompts are handled elsewhere).
+		# 529: the ending prompts stay on in the opening arc too, in the same
+		# order as below the arc: the Star Tree key (Meadow) and the Glade's
+		# hat/shade choice posts. They were skipped here, so the child saw the
+		# floating labels but no prompt pill.
 		message = ""
-		if island.id in ["grove", "words"] and is_instance_valid(island.quest):
+		if island.id == "meadow" and is_instance_valid(star_finale):
+			message = star_finale.prompt(explorer.position)
+		if message.is_empty() and island.id in ["grove", "words"] \
+				and is_instance_valid(island.regional_ending):
+			message = island.regional_ending.prompt(explorer.position)
+		if message.is_empty() and island.id in ["grove", "words"] and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
 		hud.set_prompt(message)
 		return
@@ -3545,8 +3554,9 @@ func _guide(speak := true) -> void:
 
 
 ## 526: a Leafwhisk swing at the Star Seed plant spot is answered, not silent:
-## the caption says the spot needs the Starbolt and which key switches to it.
-## Fires once per swing and at most once every 5 s; the blaster still plants it.
+## the caption says the spot needs the Starbolt and which key switches to it
+## (529: Q, the `tool` action). Fires once per swing and at most once every 5 s;
+## the blaster still plants it.
 func _tick_plant_whisk(delta: float) -> void:
 	plant_whisk_note = maxf(0.0, plant_whisk_note - delta)
 	if not is_instance_valid(explorer) or not is_instance_valid(island) or island.id != "meadow":
@@ -3563,7 +3573,9 @@ func _tick_plant_whisk(delta: float) -> void:
 	if facing.dot((star_reward.global_position - explorer.camera.global_position).normalized()) < 0.72:
 		return
 	plant_whisk_note = 5.0
-	_record(["", "The Star Seed needs the Starbolt. Press F to switch."])
+	# 529: Q is the input action `tool`, the one that switches tools (F is
+	# `puff`, the wind puff). The caption names the key the code reads.
+	_record(["", "The Star Seed needs the Starbolt. Press Q to switch."])
 
 
 func _guide_to_arch(destination: String) -> Vector3:
