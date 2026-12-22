@@ -560,6 +560,10 @@ func _build_item(item: Dictionary) -> void:
 		elif kind == "pattern":
 			model.scale = Vector3.ONE * 0.92
 	var texture := _item_picture(item)
+	if kind == "story" and texture != null:
+		# 526: the picture is mounted on a cream card with a dark plum rim so
+		# it reads as a card face from 5-10 m.
+		texture = _story_card_texture(texture)
 	if texture != null:
 		var glyph_at := Vector3(0, 0.58, 0.48)
 		var glyph_width := 0.42
@@ -568,7 +572,7 @@ func _build_item(item: Dictionary) -> void:
 		elif kind == "story":
 			# 526: a standing card face above the page, sized to read from 8 m.
 			glyph_at = Vector3(0, 1.05, 0.06)
-			glyph_width = 0.92
+			glyph_width = 1.12
 		elif kind == "treasure":
 			glyph_at = Vector3(0, 0.60, 0.38)
 		var glyph := Scenery.picture(node, texture, glyph_width, glyph_at, true)
@@ -590,6 +594,28 @@ func _build_item(item: Dictionary) -> void:
 	node.add_child(zap)
 	zap.zapped.connect(_on_item_zapped.bind(str(item.id)))
 	item_nodes[item.id] = node
+
+
+## 526: a story page's card face, composed once into one texture: a cream
+## square with a dark plum rim and the page's own picture centred on it. The
+## bare pale picture read as a blank square against the Glade's pale sky.
+func _story_card_texture(src: Texture2D) -> Texture2D:
+	var art := src.get_image()
+	if art == null:
+		return src
+	if art.is_compressed():
+		art.decompress()
+	art.convert(Image.FORMAT_RGBA8)
+	var side := 192
+	var card := Image.create(side, side, false, Image.FORMAT_RGBA8)
+	card.fill(Color(0, 0, 0, 0))
+	card.fill_rect(Rect2i(6, 6, side - 12, side - 12), Color("#3a2438"))
+	card.fill_rect(Rect2i(16, 16, side - 32, side - 32), Color("#fff1d0"))
+	var inset := 28
+	var fitted := art.duplicate() as Image
+	fitted.resize(side - inset * 2, side - inset * 2, Image.INTERPOLATE_BILINEAR)
+	card.blend_rect(fitted, Rect2i(0, 0, fitted.get_width(), fitted.get_height()), Vector2i(inset, inset))
+	return ImageTexture.create_from_image(card)
 
 
 ## 526: the Storysong Glade page cue, the same model the Grove letters carry:
