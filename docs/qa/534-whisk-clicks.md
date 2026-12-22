@@ -68,11 +68,22 @@ verdict=SUITE PASSED
 
 ## 5. Step 2 — `godot-alpha.11.89` build and Desktop delivery
 
-BUILD_PLACEHOLDER
+Built from the clone `C:\Users\error\freebuff\projects\starlight-build-11.89` (local clone, `core.autocrlf=false` set before the first checkout), checked out at `9c8341f`, stamp commit `79aab28925913d3534d51e0da3b0f477b6022d3f` (only `godot/VERSION` and `godot/project.godot` = `godot-alpha.11.89`; main `godot/VERSION` stays `godot-alpha.11.75`). Procedure as `docs/qa/530-build-11.88.md`.
+
+- Clone gate (`qa.ps1 -Out build/qa/534-gate`, 14:31–15:02 UTC): `suite run 2026-12-22 15:02:49 UTC, commit=79aab28925913d3534d51e0da3b0f477b6022d3f, tree=clean, entries=98, pass-lines=4624, fail-lines=0, exit=0, verdict=SUITE PASSED`.
+- Export (`build.ps1 -Gate build/qa/534-gate -Out build/windows-11.89-final`, 15:02–15:03 UTC): `GATE OK`, pack guard `entries=2250 allowlisted=2250 unexpected=0 missing=0 forbidden=0`, `SHA256SUMS 11 line(s), all verified`.
+- EXE: **208,646,464 bytes**, SHA-256 `28e09bb2dde3f476e9718d76d5ff98f0303019ff5c5d41b7167011fef6ef928e`; `BUILD.txt`: `godot-alpha.11.89`, `StarlightHollow.exe`, `208646464 bytes`, `2026-12-22 15:03 UTC`.
+- Stamp `windows-11.89-final`: 63 files, 274,705,509 bytes, `SHA256SUMS` 62 lines, seal check (`seal_check.ps1 -Seal`) exit 0 (`SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present`).
+- Boots of the stamped EXE: headless exit 0 (`BUILD170_EXPORT engine=4.7.2-stable (official) version=godot-alpha.11.89 renderer=forward_plus`, `ok=true checks=37 failures=0`, log 11,655 bytes, 0 ERROR / 0 WARNING lines, stderr 1 teardown warning: `6 ObjectDB instances were leaked at exit`); windowed D3D12 1920x1050 exit 0 (`ok=true checks=38 failures=0`, 9 stills `170-01`..`170-09`, log 14,017 bytes, 0 ERROR / 0 WARNING lines, stderr 0 bytes); GL fallback exit 0 (`START294 summary tag=gl first_frame_ms=32052 enter_ms=32370 control_ms=38387 veil_ms=2182 frames=699 mean_dt_ms=54.98 worst_dt_ms=26363.97 lum_frames=0 near_black=0`, `START294 end`, log 3,588 bytes, 0 ERROR / 0 WARNING lines, stderr 1 teardown warning + `2 resources still in use at exit`, the known GL teardown family).
+- Packed probes: `qa_517_packed` Grove 36/0 (12 s), Meadow 36/0 (10 s); `qa_520_packed` Grove 24/0 (12 s), Peaks 24/0 (10 s); `qa_523_packed` 67/0 (56 s); `qa_526_packed` 81/0 (134 s); all exit 0, stderr 0 bytes. The packed probes differ from the repo probes only in the `extends` line; no check, threshold or order changed.
+- Ally zip `StarlightHollow-ally-11.89.zip`: **198,436,088 bytes**, SHA-256 `83ff85025d712183f5d6e3bf1af060713c09e1aa968f5a6e4746515c4b2bacbb`, entries=63, backslashes=0, dirs=0, size_mismatch=0.
+- Desktop: `C:\Users\error\Desktop\StarlightHollow-11.89-2026-12-22` (63 files, 274,705,509 bytes, `sha256sum -c SHA256SUMS` 62/62 OK, EXE SHA-256 matches the stamp, `BUILD.txt` as above, seal check exit 0) and `C:\Users\error\Desktop\StarlightHollow-ally-11.89.zip` (same SHA-256 as the zip). `StarlightHollow-11.88-2026-12-22\` and `StarlightHollow-ally-11.88.zip` were deleted after 11.89 verified; nothing else on the Desktop was touched. The clone and the export folder are deleted.
 
 ## 6. Still of the rebuilt lantern station
 
-STILL_PLACEHOLDER
+`docs/qa/534/stills/534-lantern-stones.png`, 1200x690 PNG, 652,398 bytes. Captured 15:17 UTC with the probe `qa_534_still.gd` (toolchain console loading the stamped 11.89 EXE's own pack with `--main-pack`, fresh scratch data root, `STARLIGHT_QA_GRABBER=0`; 13 s, 5 checks, 0 failures; it boots a Hollow save, places the explorer at station-local (8.3, 0, 0.95) and aims at (2.85, 1.30, 0.2)).
+
+What the viewed file shows: the rebuilt lantern-pattern station in Lantern Hollow with the prompt banner "The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order."; the pattern card above the booth reads `moon`, the gold star card, `moth` — all three uncovered and clearly legible; below, the three step stones stand on their pads with gold halos. From this side spot the edge-on stone orbs partly cross the two word stones' cards (the orbs face the front walk-up; the 533 guard proves the word picture sits in front of the stone bulge, and the front view is not in this still). No word on the pattern card is covered. Earlier takes from three other spots were rejected for a post over the `o` of a word card or the `h` of `moth`.
 
 ## 7. What changed since 11.88
 
@@ -82,12 +93,12 @@ STILL_PLACEHOLDER
 
 ## 8. What is proven and what is not proven
 
-Proven (machine runs, 22 December 2026): the guard (59 checks, 0 failures); the full suite on `9c8341f`; 98 entries, 4,624 pass lines, 0 fail lines, `tree=clean` on `9c8341f`, and the stamped clone `79aab28` gate (see §5); BUILD_PROVEN_PLACEHOLDER.
+Proven (machine runs, 22 December 2026): the guard (59 checks, 0 failures); the full suite on `9c8341f`; 98 entries, 4,624 pass lines, 0 fail lines, `tree=clean` on `9c8341f`, and the stamped clone `79aab28` gate; the stamped EXE's three boots, the four packed probes, the pack guard (2,250/2,250), the seal check (0), the zip (63 entries, 0 backslashes, 0 size mismatches) and the Desktop copy (62/62 SHA-256 OK, seal check 0).
 
 Not proven: no pad or touch by eye (keyboard-driven probes only); nothing heard by ear (audio driver Dummy in every run); no new frame rate measurement; the 7-inch screen was not tested; no hand walk of 11.89 (the still of the lantern station is a probe capture, viewed as a file, not a walk); the remaining no-whisk targets listed in §3 were not changed or tested by click; no human has clicked the fixed places in the 11.89 build with a mouse by hand.
 
 ## 9. Commits and state
 
-- Main repo `godot-development`, pushed: `9c8341f` (fix + guard), then the record / handoff commit (this file).
+- Main repo `godot-development`, pushed: `9c8341f` (fix + guard), `47fe04a` (record §1–§4 + handoff, step 1), then the final commit that adds §5–§6, the still and the finished handoff.
 - Clone only (not pushed, deleted): `79aab28925913d3534d51e0da3b0f477b6022d3f` (stamp: `godot/VERSION` and `godot/project.godot` = `godot-alpha.11.89`).
 - Main repo `godot/VERSION` stays `godot-alpha.11.75`.
