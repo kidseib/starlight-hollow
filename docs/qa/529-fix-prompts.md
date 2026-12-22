@@ -9,7 +9,7 @@ Text and prompt fixes only: two source files (`godot/world/meadow.gd`, `godot/wo
 | --- | --- | --- | --- |
 | D15 | caption at the Star Seed spot with the Leafwhisk out | **fixed** | `The Star Seed needs the Starbolt. Press Q to switch.` |
 | D16 | opening-choice / key prompt missing in the opening arc | **fixed** | `✦  Wear the hat` / `✦  Share the shade` (Glade posts), `✦  Turn the key of starlight` (Star Tree key) |
-| D20 | Cove chest prompt silent about the Leafwhisk | **fixed, with one finding** | `Q  Stow the Leafwhisk  •  then Click: place the shell` (whisk out) · `Click  place the shell at the Tidewreck Chest` (stowed) |
+| D20 | Cove chest prompt silent about the Leafwhisk | **fixed, with one finding** | `Q  Stow the Leafwhisk  •  then Click: place the shell` (whisk out) · `Click  place the shell at the Tidewreck Chest` (stowed) — **simplified in piece 530 to `Click  place the shell at the Tidewreck Chest` in both states, see the note in §4** |
 
 **Which key switches tools (confirmed in the code): Q.** `project.godot` `[input]`: `tool` = physical key `81` (`Q`), plus right mouse button and joypad button 1; `puff` = physical key `70` (`F`), plus joypad button 11. `explorer.gd` `_handle_input`: `is_action_pressed("tool")` → `_switch_tool()`; `is_action_pressed("puff")` → `pending_puff = true` (the wind puff). So F is not the switch key; the older note that said F was wrong, and the D15 caption was the only text in the game that repeated it. The HUD turns the prompt words into pad and touch words (`hud.gd:1023-1025`: `Q  ` → `B  ` on pad, `↻  ` on touch).
 
@@ -42,6 +42,8 @@ Text and prompt fixes only: two source files (`godot/world/meadow.gd`, `godot/wo
   - `island.wishing_lights` and `island.sluice` prompts are never skipped here because Hollow and Falls are not opening-arc lands.
 
 ## 4. D20 — Cove chest prompt did not name the stow step
+
+> **Note (piece 530): the wording was simplified after this piece was done.** The stow line was dropped because the chest accepts a Leafwhisk click as well as a stowed click (the finding below), so the stow step is not needed. In both states the prompt now reads exactly `Click  place the shell at the Tidewreck Chest`. The guard `qa_529_prompts.gd` expects that one text in both states and is green (55 checks, 0 failures). The 538 wordings above are kept here as the record of what 529 shipped and why.
 
 - **Where:** `godot/world/adventure/island_quest.gd`, `nearby_prompt()`, the carried-item prompt at the quest target (the `kind == "treasure"` chest).
 - **Cause:** the treasure branch fell through to the generic `✦  Place the %s`, which names neither the button nor the Leafwhisk.

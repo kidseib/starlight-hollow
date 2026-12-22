@@ -170,12 +170,10 @@ func nearby_prompt(at: Vector3) -> String:
 			return "Click  place the letter %s in the Sun Arch" % carrying_label()
 		if carrying.is_empty():
 			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
-		# 529: the treasure chest is a Starbolt target, so with the Leafwhisk in
-		# hand the click only swings it. Say to stow the whisk first, then place
-		# the shell, in the same words as the page and letter prompts.
+		# 529/530: the treasure chest target carries the `whisk` meta (since
+		# alpha.7), so a click places the shell with the Leafwhisk out or stowed.
+		# One wording serves both states and names the click and the chest.
 		if kind == "treasure":
-			if explorer != null and explorer.using_whisk:
-				return "Q  Stow the Leafwhisk  •  then Click: place the %s" % carrying_label()
 			return "Click  place the %s at the %s" % [carrying_label(), definition.get("target", {}).get("label", "chest")]
 		return "✦  Place the %s" % carrying_label()
 	for id: String in item_nodes:

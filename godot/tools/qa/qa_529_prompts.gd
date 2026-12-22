@@ -251,20 +251,19 @@ func _scenario() -> void:
 		_check(cove.carrying == "cove-shell-three", "D20: the probe carries the third shell")
 		var placed_before := cove.placed.size()
 		await _stand_first(Vector3(chest.x, 0, chest.z + 2.6), chest + Vector3(0, 1.1, 0))
+		var chest_text := "Click  place the shell at the Tidewreck Chest"
 		var whisk_prompt: String = await _prompt_now()
 		print("G529 CHEST_WHISK text='%s'" % whisk_prompt)
-		_check(whisk_prompt.begins_with(switch_key + "  Stow the Leafwhisk"), "D20: with the whisk out the chest prompt opens with '%s  Stow the Leafwhisk' ('%s')" % [switch_key, whisk_prompt])
-		_check(whisk_prompt.contains("then Click: place the shell"), "D20: the chest prompt says to place the shell after the stow ('%s')" % whisk_prompt)
-		_check(not whisk_prompt.contains("✦"), "D20: the old bare '✦  Place the shell' wording is gone ('%s')" % whisk_prompt)
-		# With Q stowed the chest prompt names the click and the chest.
+		_check(whisk_prompt == chest_text, "D20: with the Leafwhisk out the chest prompt reads '%s' ('%s')" % [chest_text, whisk_prompt])
+		_check(not whisk_prompt.contains("Stow") and not whisk_prompt.contains("✦"), "D20: the chest prompt no longer asks to stow or uses the old bare wording ('%s')" % whisk_prompt)
+		# With Q stowed the chest prompt reads the same words.
 		await _tap(KEY_Q)
 		await _frames(6)
 		_check(not explorer.using_whisk, "D20: Q stows the Leafwhisk")
 		await _stand_first(Vector3(chest.x, 0, chest.z + 2.6), chest + Vector3(0, 1.1, 0))
 		var plain_prompt: String = await _prompt_now()
 		print("G529 CHEST_PLAIN text='%s'" % plain_prompt)
-		_check(plain_prompt.begins_with("Click") and plain_prompt.contains("place the shell") and plain_prompt.contains("Tidewreck Chest"),
-			"D20: with the Starbolt out the chest prompt names the click and the chest ('%s')" % plain_prompt)
+		_check(plain_prompt == chest_text, "D20: with the Leafwhisk stowed the chest prompt reads '%s' ('%s')" % [chest_text, plain_prompt])
 		# Observation, not an assertion: the chest's ZapTarget carries the `whisk`
 		# meta (island_quest.gd, since alpha.7), so a whisk click on it may place
 		# the shell too. Print what the run sees; the placing check below holds
@@ -287,7 +286,7 @@ func _scenario() -> void:
 			await _zap(0.4)
 			await _frames(6)
 		print("G529 CHEST_PLACED placed=%d carrying='%s'" % [cove.placed.size(), cove.carrying])
-		_check(cove.placed.size() == placed_before + 1 and cove.carrying.is_empty(), "D20: Click on the chest places the shell (via the stow the prompt names, or the whisk click if the chest takes it)")
+		_check(cove.placed.size() == placed_before + 1 and cove.carrying.is_empty(), "D20: Click on the chest places the shell (the prompt's one wording, with the Leafwhisk out or stowed)")
 
 	# ======================= D16: Glade opening choice ========================
 	game.progress.story.erase("star-lantern-lit")
