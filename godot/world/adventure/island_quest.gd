@@ -629,10 +629,12 @@ func _build_story_cue(node: Node3D) -> void:
 	var wisp := Node3D.new()
 	wisp.name = "PageWisp"
 	node.add_child(wisp)
+	# The wisp floats above the card (top of the card face is at 1.61 m) so the
+	# orbs never cover the picture.
 	var orbs: Array = [
-		Scenery.orb(wisp, 0.16, Vector3(0, 1.46, 0), Scenery.material(accent.darkened(0.50), 0.8)),
-		Scenery.orb(wisp, 0.32, Vector3(0, 1.88, 0), Scenery.material(accent.darkened(0.40), 1.0)),
-		Scenery.orb(wisp, 0.14, Vector3(0, 2.30, 0), Scenery.material(accent.darkened(0.46), 0.9)),
+		Scenery.orb(wisp, 0.14, Vector3(0, 1.98, 0), Scenery.material(accent.darkened(0.50), 0.8)),
+		Scenery.orb(wisp, 0.28, Vector3(0, 2.34, 0), Scenery.material(accent.darkened(0.40), 1.0)),
+		Scenery.orb(wisp, 0.12, Vector3(0, 2.68, 0), Scenery.material(accent.darkened(0.46), 0.9)),
 	]
 	for orb: MeshInstance3D in orbs:
 		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
