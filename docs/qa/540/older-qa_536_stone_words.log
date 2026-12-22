@@ -1,0 +1,215 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=4
+GROUP265 build=friends zone=falls ms=6
+GROUP265 build=curios zone=falls ms=21
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=231.5
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+QA: Play button signal fallback
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=5
+PERF warm unhidden=81 of 4154 radius=8
+PERF warm unhide=13
+PERF warm turn_pose yaw=-0.61 ms=33.7 draws=115 prims=410944 variants=6 meshes_facing=22 keys=[[13, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [1, "std:shade1,trans0,cull2,depth0:fmt34896613399"]]
+PERF warm turn_pose yaw=0.61 ms=21.7 draws=198 prims=420222 variants=6 meshes_facing=32 keys=[[22, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [2, "std:shade1,trans0,cull0,depth0,rim:fmt0"]]
+PERF warm turn=58
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=12 of 12 sizes={ 42: 8, 66: 1, 44: 1, 20: 2 }
+PERF warm labels=385
+PERF warm sprites_detail copies=0 of 79 tex_px=0 draws=523 ms=10.6
+PERF warm sprites=0
+PERF warm sprites=18
+PERF warm hud=125
+PERF warm previews=82
+PERF warmup total=691
+PERF control total=695 veil=691 started=13027
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002592 source=measured window_scale=1.0417 sensitivity=1.00
+CACHE221 keep zone=falls cached=2 alive=2 mem_mb=351.9
+StageDressing: Puzzle0Closed replaced 7 plate(s)
+StageDressing: Puzzle0Open replaced 7 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 5 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 49 source mesh(es) -> 5 draw(s)
+GROUP265 build=island_hour zone=hollow ms=2
+GROUP265 build=friends zone=hollow ms=4
+GROUP265 build=curios zone=hollow ms=44
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=379.2
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@4030 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@4049 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=212
+StaticGeometryBatch: hollow-lantern-pattern 74 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=74 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 29 meshes -> 6 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 38 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=38 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: the probe travels into Lantern Hollow
+PASS: the lantern-pattern station is built in the Hollow
+PASS: all three step stones carry a card (3)
+PASS: step card 1 carries a stone orb and a picture
+G536 CARD idx=1 orb_live=true orb_keep=true orb_source=none picture_z=0.100 bulge=0.0756 clear_by=0.0244 card_yaw=-2.599
+PASS: D23: step card 1's stone orb is live and turns with the card, not baked into the static batch
+PASS: D23: step card 1's picture sits in front of the stone's bulge (picture z 0.100, bulge 0.0756)
+PASS: step card 2 carries a stone orb and a picture
+G536 CARD idx=2 orb_live=true orb_keep=true orb_source=none picture_z=0.100 bulge=0.0756 clear_by=0.0244 card_yaw=-3.079
+PASS: D23: step card 2's stone orb is live and turns with the card, not baked into the static batch
+PASS: D23: step card 2's picture sits in front of the stone's bulge (picture z 0.100, bulge 0.0756)
+PASS: step card 3 carries a stone orb and a picture
+G536 CARD idx=3 orb_live=true orb_keep=true orb_source=none picture_z=0.100 bulge=0.0756 clear_by=0.0244 card_yaw=2.852
+PASS: D23: step card 3's stone orb is live and turns with the card, not baked into the static batch
+PASS: D23: step card 3's picture sits in front of the stone's bulge (picture z 0.100, bulge 0.0756)
+G536 FRONT card=0 eye=(-29.01, 0.51, 0.8) rect=[P: (292.0, 222.0), S: (94.0, 80.0)] width=93.7 (8.13% of view) on_screen=true rays=45 own=0 other=0 station=0
+PASS: D23: the front standing spot shows card 0 on screen ([P: (292.0, 222.0), S: (94.0, 80.0)])
+PASS: D23: card 0 reads at a usable size from the front spot (93.7 px wide, 8.1% of the view)
+PASS: D23: nothing of card 0's own stone or the station lies in front of its letters from the front spot (own 0, station 0 of 45 rays)
+PASS: D23: no other stone lies in front of card 0's letters from the front spot (0 of 45 rays)
+G536 FRONT card=1 eye=(-29.01, 0.51, 0.8) rect=[P: (544.0, 222.0), S: (85.0, 84.0)] width=84.8 (7.36% of view) on_screen=true rays=45 own=0 other=0 station=0
+PASS: D23: the front standing spot shows card 1 on screen ([P: (544.0, 222.0), S: (85.0, 84.0)])
+PASS: D23: card 1 reads at a usable size from the front spot (84.8 px wide, 7.4% of the view)
+PASS: D23: nothing of card 1's own stone or the station lies in front of its letters from the front spot (own 0, station 0 of 45 rays)
+PASS: D23: no other stone lies in front of card 1's letters from the front spot (0 of 45 rays)
+G536 FRONT card=2 eye=(-29.01, 0.51, 0.8) rect=[P: (727.0, 221.0), S: (75.0, 67.0)] width=74.8 (6.49% of view) on_screen=true rays=45 own=0 other=0 station=0
+PASS: D23: the front standing spot shows card 2 on screen ([P: (727.0, 221.0), S: (75.0, 67.0)])
+PASS: D23: card 2 reads at a usable size from the front spot (74.8 px wide, 6.5% of the view)
+PASS: D23: nothing of card 2's own stone or the station lies in front of its letters from the front spot (own 0, station 0 of 45 rays)
+PASS: D23: no other stone lies in front of card 2's letters from the front spot (0 of 45 rays)
+PASS: D23: the three word cards do not overlap each other from the front standing spot
+G536 VIEW spot=0 local=(7.2, 0.0, 1.0) eye_h=1.15 cam=(-29.01, 1.72, 0.8) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 0 ((7.2, 0.0, 1.0)) at 1.15 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=0 local=(7.2, 0.0, 1.0) eye_h=1.60 cam=(-29.01, 2.17, 0.8) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 0 ((7.2, 0.0, 1.0)) at 1.60 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=1 local=(6.4, 0.0, 1.0) eye_h=1.15 cam=(-28.79, 0.22, 1.57) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 1 ((6.4, 0.0, 1.0)) at 1.15 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=1 local=(6.4, 0.0, 1.0) eye_h=1.60 cam=(-28.79, 0.67, 1.57) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 1 ((6.4, 0.0, 1.0)) at 1.60 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=2 local=(8.5, 0.0, 0.4) eye_h=1.15 cam=(-29.94, 0.22, -0.28) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 2 ((8.5, 0.0, 0.4)) at 1.15 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=2 local=(8.5, 0.0, 0.4) eye_h=1.60 cam=(-29.94, 0.67, -0.28) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 2 ((8.5, 0.0, 0.4)) at 1.60 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=3 local=(7.2, 0.0, 2.4) eye_h=1.15 cam=(-27.66, 0.22, 0.42) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 3 ((7.2, 0.0, 2.4)) at 1.15 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=3 local=(7.2, 0.0, 2.4) eye_h=1.60 cam=(-27.66, 0.67, 0.42) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 3 ((7.2, 0.0, 2.4)) at 1.60 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=4 local=(7.2, 0.0, -0.4) eye_h=1.15 cam=(-30.36, 0.23, 1.18) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 4 ((7.2, 0.0, -0.4)) at 1.15 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 VIEW spot=4 local=(7.2, 0.0, -0.4) eye_h=1.60 cam=(-30.36, 0.68, 1.18) | card0 own=0 other=0 station=0 | card1 own=0 other=0 station=0 | card2 own=0 other=0 station=0
+PASS: D23: from view spot 4 ((7.2, 0.0, -0.4)) at 1.60 m eye height, no own stone or station piece covers any letter (own 0, station 0)
+G536 DONE checks=36 failures=0
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=339.1
+QA qa_536_stone_words: 36 check(s), 0 failure(s), 43 s

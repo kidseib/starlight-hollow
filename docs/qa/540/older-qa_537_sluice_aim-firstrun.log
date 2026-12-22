@@ -1,0 +1,236 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=6
+GROUP265 build=friends zone=falls ms=8
+GROUP265 build=curios zone=falls ms=19
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=231.4
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+QA: Play button signal fallback
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=7
+PERF warm unhidden=81 of 4172 radius=8
+PERF warm unhide=15
+PERF warm turn_pose yaw=-0.61 ms=45.3 draws=115 prims=410944 variants=6 meshes_facing=22 keys=[[13, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [1, "std:shade1,trans0,cull2,depth0:fmt34896613399"]]
+PERF warm turn_pose yaw=0.61 ms=28.4 draws=198 prims=420236 variants=6 meshes_facing=32 keys=[[22, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [2, "std:shade1,trans0,cull0,depth0,rim:fmt0"]]
+PERF warm turn=78
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=12 of 12 sizes={ 42: 8, 66: 1, 44: 1, 20: 2 }
+PERF warm labels=423
+PERF warm sprites_detail copies=0 of 79 tex_px=0 draws=521 ms=10.7
+PERF warm sprites=0
+PERF warm sprites=18
+PERF warm hud=124
+ERROR: FAIL: Play button leaves the title screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _press_play (res://tools/qa/qa_base.gd:209)
+       [2] _frames (res://tools/qa/qa_base.gd:244)
+PERF warm previews=88
+PERF warmup total=759
+PERF control total=763 veil=759 started=13506
+LOOK_GAIN per_px=0.002592 source=measured window_scale=1.0417 sensitivity=1.00
+CACHE221 keep zone=falls cached=2 alive=2 mem_mb=351.0
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=2
+GROUP265 build=friends zone=falls ms=2
+GROUP265 build=curios zone=falls ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=380.5
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: the probe travels into Tallybrook Falls
+PASS: Falls: the counting-wheel quest is complete (three paddles fitted)
+PASS: Falls: the sluice handle is built and the gate is closed
+PASS: Falls: the boiler oddity is built
+PASS: Falls: the boiler has its own zap target, apart from the sluice handle
+G537 PATHS wheel=@Node3D@4452/QuestTarget/@StaticBody3D@4546 layer=0 at=(0.0, 1.38, 18.0) | sluice=@Node3D@3212/MillSluice/@StaticBody3D@4555 layer=2 | boiler=Oddities/@Node3D@4347/@StaticBody3D@4372 layer=2
+G537 PATHS full wheel=/root/SunbeamMeadow/@Node3D@3212/@Node3D@4452/QuestTarget/@StaticBody3D@4546 sluice=/root/SunbeamMeadow/@Node3D@3212/MillSluice/@StaticBody3D@4555 boiler=/root/SunbeamMeadow/@Node3D@3212/Oddities/@Node3D@4347/@StaticBody3D@4372
+PASS: D24: the boiler target carries a box shape
+G537 BOX size=(1.16, 1.46, 1.28) centre=(3.6, 0.95, 16.4) low=0.22 high=1.68 drum_top=1.66 boiler=(3.6, 0.22, 16.4) handle_target=(3.7, 1.72, 16.82)
+PASS: D24: the boiler's click box hugs the drum in width and depth (1.16 x 1.46 x 1.28, was 2.00 x 2.20 x 1.60)
+PASS: D24: the boiler's click box still covers the whole drum and its gauge (1.16 x 1.46 x 1.28)
+PASS: D24: the boiler's click box covers the drum from the ground to the dome top (low 0.22, high 1.68, dome top 1.66)
+PASS: D24: the boiler's click box top now sits below the golden handle the child aims at (box top 1.68, handle 1.77)
+PASS: Falls: Q brings out the Leafwhisk
+G537 AIM spot=0 at=(-0.9, 17.42) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 hit=@Node3D@3212/MillSluice/@StaticBody3D@4555 locked=true point=(3.26, 1.76, 16.95) dist=4.19
+PASS: D24: from wheel-side spot 0 (-0.9, 17.42), the aim ray on the golden handle picks the sluice handle, not the boiler (@Node3D@3212/MillSluice/@StaticBody3D@4555)
+G537 AIM spot=1 at=(-1.5, 17.2) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 hit=@Node3D@3212/MillSluice/@StaticBody3D@4555 locked=true point=(3.26, 1.76, 16.93) dist=4.77
+PASS: D24: from wheel-side spot 1 (-1.5, 17.2), the aim ray on the golden handle picks the sluice handle, not the boiler (@Node3D@3212/MillSluice/@StaticBody3D@4555)
+G537 AIM spot=2 at=(0.6, 17.1) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 hit=@Node3D@3212/MillSluice/@StaticBody3D@4555 locked=true point=(3.26, 1.76, 16.93) dist=2.67
+PASS: D24: from wheel-side spot 2 (0.6, 17.1), the aim ray on the golden handle picks the sluice handle, not the boiler (@Node3D@3212/MillSluice/@StaticBody3D@4555)
+G537 AIM spot=3 at=(1.0, 17.35) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 hit=@Node3D@3212/MillSluice/@StaticBody3D@4555 locked=true point=(3.26, 1.75, 16.97) dist=2.29
+PASS: D24: from wheel-side spot 3 (1.0, 17.35), the aim ray on the golden handle picks the sluice handle, not the boiler (@Node3D@3212/MillSluice/@StaticBody3D@4555)
+G537 AIM spot=4 at=(-0.4, 17.2) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 hit=@Node3D@3212/MillSluice/@StaticBody3D@4555 locked=true point=(3.26, 1.76, 16.93) dist=3.67
+PASS: D24: from wheel-side spot 4 (-0.4, 17.2), the aim ray on the golden handle picks the sluice handle, not the boiler (@Node3D@3212/MillSluice/@StaticBody3D@4555)
+PASS: D24: the boiler is not picked from any of the 5 wheel-side spots on the handle (0 picked it)
+G537 NOTE behind-wheel spot 0 at=(-0.6, 19.2) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 dist=4.38 (completed wheel quest box, not asserted)
+G537 NOTE behind-wheel spot 1 at=(-1.6, 19.8) target=@Node3D@3212/MillSluice/@StaticBody3D@4555 dist=5.54 (completed wheel quest box, not asserted)
+G537 CLICK before target=@Node3D@3212/MillSluice/@StaticBody3D@4555 locked=true is_open=false
+PASS: D24: the click spot (-0.9, 17.42) aims at the sluice handle
+G537 CLICK after is_open=true gate=true blocker_layer=0 pops=0->0
+PASS: D24: a Leafwhisk click on the handle from the wheel side opens the sluice (is_open true)
+PASS: D24: the open gate is saved (falls-mill-sluice)
+PASS: D24: the crossing blocker is gone after the click (layer 0)
+PASS: D24: the click did not go to the boiler (pops 0, was 0)
+PASS: Falls: Q stows the Leafwhisk for the boiler click
+G537 BOILER at=(3.09, 14.06) target=Oddities/@Node3D@4347/@StaticBody3D@4372 hit=Oddities/@Node3D@4347/@StaticBody3D@4372
+PASS: D24: from the boiler's own front the aim ray picks the boiler (Oddities/@Node3D@4347/@StaticBody3D@4372)
+G537 BOILER pops=0->1
+PASS: D24: a stowed click on the boiler still pops it (pops 1, was 0)
+G537 DONE checks=26 failures=1
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=359.1
+QA qa_537_sluice_aim: 26 check(s), 1 failure(s), 25 s
