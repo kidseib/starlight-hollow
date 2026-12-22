@@ -577,6 +577,9 @@ func _batch_static_art() -> void:
 	# 299's flat pass across the island's authored groups was removed in 301: it
 	# merged the trees and the crown-density check could no longer find them, and it
 	# bought no time on the first-draw block.
+	# 541: after all merging, so the occluders land on the final batch meshes, and
+	# again over the next few frames so a batch a later pass touches is rebuilt.
+	_refresh_camera_occluders_541.call_deferred()
 
 
 func _batch_cove_actor_static() -> void:
@@ -2263,6 +2266,160 @@ func _cascade_guard_shape(root: Node3D, meshes: Array) -> ConcavePolygonShape3D:
 	shape.backface_collision = true
 	shape.set_faces(faces)
 	return shape
+
+
+## 541: camera-only occluder from a mesh's own triangles (the 540 cascade pattern,
+## generalised). The body is parented to the mesh, so the concave shape sits in
+## the mesh's local space; it lives on layer 8 (bit 128) only, which nothing but
+## the chase camera's sphere cast reads. Returns the body, or null.
+static func attach_camera_occluder(mi: MeshInstance3D) -> StaticBody3D:
+	if mi == null or mi.mesh == null:
+		return null
+	var faces := PackedVector3Array()
+	for s in mi.mesh.get_surface_count():
+		var arrays: Array = mi.mesh.surface_get_arrays(s)
+		if arrays.size() <= Mesh.ARRAY_VERTEX:
+			continue
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		if arrays.size() > Mesh.ARRAY_INDEX and arrays[Mesh.ARRAY_INDEX] != null:
+			for i in (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array):
+				faces.append(verts[i])
+		else:
+			faces.append_array(verts)
+	if faces.size() < 3:
+		return null
+	for c in mi.get_children():
+		if c.has_meta("camera_occluder"):
+			var existing := c as StaticBody3D
+			var cs0 := existing.get_child(0) as CollisionShape3D if existing != null else null
+			if cs0 != null and cs0.shape is ConcavePolygonShape3D and (cs0.shape as ConcavePolygonShape3D).get_faces().size() == faces.size():
+				return existing
+			# 541: a mesh merged again after its body was made gets its shape rebuilt
+			# from the triangles it draws now.
+			var rebuilt := ConcavePolygonShape3D.new()
+			rebuilt.backface_collision = true
+			rebuilt.set_faces(faces)
+			if cs0 != null:
+				cs0.shape = rebuilt
+			return existing
+	var shape := ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(faces)
+	var body := StaticBody3D.new()
+	body.name = "CameraOccluder"
+	body.collision_layer = 128
+	body.collision_mask = 0
+	body.set_meta("camera_occluder", true)
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	body.add_child(cs)
+	mi.add_child(body)
+	return body
+
+
+## 541: the scenery the sweep (qa_541_cam_occluders) proved the chase camera can
+## enter: per zone, exact island-relative paths and names of built structures
+## whose mesh descendants all get an occluder. Only flagged scenery is listed:
+## the zone's scenery batches, its built structures and its puzzle stage art.
+## Scatter trees and plants, flying hub/sky decor, optional oddities, stations,
+## props and the player are not scenery and carry no occluder here.
+const CAMERA_OCCLUDERS_541 := {
+	"hollow": {"paths": [], "groups": ["QuestTarget", "lantern-moon-observatory", "MoonOrbits"], "group_parents": ["island-arch"]},
+	"grove": {"paths": ["GroveStorybookShrine/GroveStorybookShrine"], "groups": ["QuestTarget"], "group_parents": ["island-arch"]},
+	"words": {"paths": ["WordsDress/WordsStoryArch/WordsStoryArch", "words-puzzles/Puzzle3Closed/Node46/Node45/story-tree-static10", "words-puzzles/Puzzle3Closed/Node46/Node45/story-tree-static5", "words-puzzles/Puzzle3Closed/Node46/Node45/story-tree-static6", "words-puzzles/Puzzle3Closed/Node46/Node45/story-tree-static7"], "groups": ["QuestTarget", "StorysongStage"], "group_parents": ["island-arch"]},
+	"falls": {"paths": [], "groups": ["QuestTarget", "FallsWheel", "WindColumn"], "group_parents": ["FallsWheel", "island-arch"]},
+	"peaks": {"paths": [], "groups": ["QuestTarget", "PeaksSpire"], "group_parents": ["island-arch"]},
+	"cove": {"paths": [], "groups": ["QuestTarget", "CoveJetty", "cove-add"], "group_parents": ["island-arch"]},
+	"meadow": {"paths": [], "groups": ["QuestTarget"], "group_parents": ["island-arch"]},
+}
+
+## 541: the Meadow's built structures in MeadowWorld (world-relative paths).
+const MEADOW_CAMERA_OCCLUDERS_541 := ["MeadowSunGate/MeadowSunGate", "MarketLanternSpire/MarketLanternSpire", "star_tree_alpha8/trunk", "MarketFocal334/StaticBatch1", "MarketFocal334/StaticBatch2", "PondBridgeRead/StaticBatch0", "PondBridgeRead/StaticBatch6", "PondBridge/MeadowPondBridge"]
+
+
+## 541: opaque, grown scenery only (the sweep's pool rule): no transparent
+## surface and at least 1.2 m across and 0.25 m tall.
+static func _is_scenery_solid_541(mi: MeshInstance3D) -> bool:
+	if mi == null or mi.mesh == null:
+		return false
+	var box: AABB = mi.get_aabb()
+	if maxf(box.size.x, maxf(box.size.y, box.size.z)) < 1.2 or box.size.y < 0.25:
+		return false
+	for s in mi.mesh.get_surface_count():
+		var mat: Material = mi.mesh.surface_get_material(s)
+		var b := mat as BaseMaterial3D
+		if b != null and (b.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or b.albedo_color.a < 0.92):
+			return false
+	return true
+
+
+## 541: one camera-only body per flagged scenery mesh, after all zone art is in.
+## 541: runs after the deferred merge pass, then on the next frames and once more
+## half a second later; attach_camera_occluder rebuilds a shape whose mesh has
+## changed since, so a batch merged late (words-story) ends up covered.
+func _refresh_camera_occluders_541() -> void:
+	_add_camera_occluders_541()
+	for i in 4:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		_add_camera_occluders_541()
+	await get_tree().create_timer(0.5).timeout
+	if is_inside_tree():
+		_add_camera_occluders_541()
+
+
+func _add_camera_occluders_541() -> void:
+	var spec: Dictionary = CAMERA_OCCLUDERS_541.get(id, {})
+	# Every merged static batch in the island (the zone's scenery and its puzzle
+	# stage art, one batch per material) that is on screen and is solid scenery.
+	# Batch numbers depend on merge order, so the prefix is the stable handle.
+	for node in find_children("StaticBatch*", "MeshInstance3D", true, false):
+		var batch_mi := node as MeshInstance3D
+		if batch_mi != null and _is_scenery_solid_541(batch_mi):
+			attach_camera_occluder(batch_mi)
+	# 541: solid scenery under any unnamed art group of the island itself (the
+	# entry arch with its title boards, the peaks wind ring and the like).
+	for c in (get_children() if id == "peaks" else []):
+		if c is Node3D and str(c.name).begins_with("@"):
+			for sub in c.find_children("*", "MeshInstance3D", true, false):
+				if _is_scenery_solid_541(sub as MeshInstance3D):
+					attach_camera_occluder(sub as MeshInstance3D)
+	for rel in spec.get("paths", []):
+		var mi := get_node_or_null(rel) as MeshInstance3D
+		if _is_scenery_solid_541(mi):
+			attach_camera_occluder(mi)
+	for group in spec.get("groups", []):
+		for node in find_children(str(group), "", true, false):
+			if node is MeshInstance3D and _is_scenery_solid_541(node as MeshInstance3D):
+				attach_camera_occluder(node as MeshInstance3D)
+			for sub in node.find_children("*", "MeshInstance3D", true, false):
+				if _is_scenery_solid_541(sub as MeshInstance3D):
+					attach_camera_occluder(sub as MeshInstance3D)
+	for group in spec.get("group_parents", []):
+		for node in find_children(str(group), "", true, false):
+			var par := node.get_parent()
+			if par != null and par != self:
+				for sub in par.find_children("*", "MeshInstance3D", true, false):
+					if _is_scenery_solid_541(sub as MeshInstance3D):
+						attach_camera_occluder(sub as MeshInstance3D)
+	if id == "meadow":
+		var home_world: Variant = get_parent().get("world")
+		if home_world != null and home_world is Node:
+			# The village stalls (3-4 m open timber booths) and the chunked scenery
+			# batches (StaticBatch_x_y_z) of the Meadow world.
+			for node in (home_world as Node).find_children("VillageStall*", "", true, false):
+				for sub in node.find_children("*", "MeshInstance3D", true, false):
+					if _is_scenery_solid_541(sub as MeshInstance3D):
+						attach_camera_occluder(sub as MeshInstance3D)
+			for node in (home_world as Node).find_children("StaticBatch_*", "MeshInstance3D", true, false):
+				var chunk := node as MeshInstance3D
+				if chunk != null and _is_scenery_solid_541(chunk):
+					attach_camera_occluder(chunk)
+			for rel in MEADOW_CAMERA_OCCLUDERS_541:
+				var mi2 := (home_world as Node).get_node_or_null(rel) as MeshInstance3D
+				if _is_scenery_solid_541(mi2):
+					attach_camera_occluder(mi2)
 
 
 func _add_falls_read_366() -> void:
@@ -4622,6 +4779,11 @@ func _hide_unused_stages() -> void:
 	for node in stage_art.find_children("Puzzle*", "Node3D", true, false):
 		if not keep.has(node):
 			node.visible = false
+			# 541: an unused mechanism never shows, so its camera occluders sleep.
+			for guard in node.find_children("*", "StaticBody3D", true, false):
+				var unused_body := guard as StaticBody3D
+				if unused_body != null and unused_body.has_meta("camera_occluder"):
+					unused_body.collision_layer = 0
 	# The imported grove puzzle shells include a giant translucent "pocket" that
 	# is meant to be an interior backdrop; in the open it projects across most of
 	# the screen as a hard-edged green wedge. Nothing gameplay depends on it.
@@ -4639,6 +4801,16 @@ func _stage_state(key: String, open: bool) -> void:
 		stages[i].visible = visible_stage
 		if colliders[i]:
 			colliders[i].set_deferred("collision_layer", 1 if visible_stage else 0)
+		# 541: a stage group that was hidden at build gets its camera occluders
+		# the first time it shows, so a hidden mechanism never blocks the camera.
+		if visible_stage:
+			for part in stages[i].find_children("*", "MeshInstance3D", true, false):
+				if _is_scenery_solid_541(part as MeshInstance3D):
+					attach_camera_occluder(part as MeshInstance3D)
+		for guard in stages[i].find_children("*", "StaticBody3D", true, false):
+			var body := guard as StaticBody3D
+			if body != null and body.has_meta("camera_occluder"):
+				body.set_deferred("collision_layer", 128 if visible_stage else 0)
 
 
 func _add_sparkles() -> void:
