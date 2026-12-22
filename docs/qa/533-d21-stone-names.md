@@ -10,7 +10,7 @@ Source + guard + docs + stills. No build, no export, no scene, no art, no perf n
 | D21 | lantern-pattern stones disagree with the prompt and hint | **fixed — the labels were wrong, not the art** | prompt (unchanged) `The lanterns wake in a pattern: moon, star, moth. Step the three stones in that order.`; hint (unchanged) `Moon first, then star, then moth. Watch the lanterns with me.`; the three stones now show the word `moon`, the gold **star** card, the word `moth`; the pattern card above the station shows moon, ★, moth in that order |
 | D22 | stone word cards show `mo  n`, `m…th`, `m  ss` | **fixed** | each step-stone word card sits fully in front of its stone (`picture z 0.100` against the stone bulge `0.0756`, clear by `0.0244 m`) |
 
-Guard `godot/tools/qa/qa_533_stone_names.gd`: **44 checks, 0 failures, 18 s, exit 0**. Full suite on `ce08d59`: **SUITE PASSED, entries=98, pass-lines=4624, fail-lines=0, exit=0** (see §5 for the `tree` field).
+Guard `godot/tools/qa/qa_533_stone_names.gd`: **44 checks, 0 failures, 18 s, exit 0**. Full suite on `ce08d59`: **SUITE PASSED, entries=98, pass-lines=4624, fail-lines=0, exit=0**; clean-tree rerun on `4d660db`: **SUITE PASSED, entries=98, pass-lines=4624, fail-lines=0, exit=0, tree=clean** (§5).
 
 ## 2. D21 — what was wrong and on which side
 
@@ -71,6 +71,21 @@ verdict=SUITE PASSED
 
 **The `tree=dirty` field is this piece's own stills folder.** The run started on the clean tree at `ce08d59` (nothing changed in the tracked files while it ran; `git diff` at the end showed no tracked file changed). The untracked folder `docs/qa/533/` (the nine stills of §6) was written while the suite was running, and `qa.ps1` reads `tree` from `git status --porcelain` at the end, which counts untracked files.
 
+**Clean-tree rerun** (`godot/tools/qa/windows/qa.ps1 -Out build/qa/533-suite-clean`, started 13:10:20 UTC on the committed tree, finished 13:40:51 UTC; `4d660db` is the docs/stills/handoff commit, `git diff ce08d59..4d660db` = docs, stills, `HANDOFF.md`, `MISSION_STATE.md` only, no code):
+
+```
+suite run 2026-12-22 13:40:51 UTC
+commit=4d660db9de242cd7deab10e14cf77309099de0b2
+tree=clean
+entries=98
+pass-lines=4624
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Summary `godot/build/qa/533-suite-clean/suite-summary.txt`, 98 logs.
+
 ## 6. The four on-screen checks (by hand)
 
 Build: scratch copy of Desktop `StarlightHollow-11.88-2026-12-22` at `%TEMP%\sh533-walk`; EXE SHA-256 `82a6762d3bd6672db47a9bafbf55a2a1892a3820986e5ff2732836b12b91c4af` (equal to the stamp); `BUILD.txt` `godot-alpha.11.88`. Window `--windowed --rendering-driver d3d12 --resolution 1200x690 --position 0,0`; real input through `mouselook.ps1` (plus `build/qa/533/work/type.ps1` / `shot.ps1` / `close.ps1`). Stills are 1200x690 screen captures in `docs/qa/533/stills/`; captures and helpers in gitignored `build/qa/533/`.
@@ -109,4 +124,4 @@ Not touched: answers, choice keys, solution order, stone pads/positions, art fil
 - Nothing by ear (Dummy audio driver); captions and prompt pills only.
 - Checks 2 and 3 used a scratch save with one flag removed (`words-ending-hat`, `star-planted`) instead of replaying the Glade story and the Seed pickup; check 1 used the 532 reset state and normal walking; check 4 walked from the spawn to the book.
 - Not checked: the other 529 §5 silent-block places (Falls wheel/paddles, Glade posts, Cove lens, Star Tree key, sluice, Hollow welcome/wish lanterns, lesson signs, sun clock, sky writer, toys); D18; water in Peaks/Hollow.
-- The suite summary's `tree=dirty` field (see §5); the tracked tree was at `ce08d59` with no change during the run.
+- The first suite summary's `tree=dirty` field (see §5); the tracked tree was at `ce08d59` with no change during the run. The clean-tree rerun on `4d660db` is the clean-tree proof.
