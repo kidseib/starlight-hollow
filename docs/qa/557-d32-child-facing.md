@@ -154,7 +154,12 @@ so a press is legitimate. Recorded as an observation.
 
 ## 6. Suite on the final tree
 
-PENDING_SUITE
+Full suite on the clean tree, run through `tools/qa/windows/qa.ps1 -Out build/qa/557-suite`
+(`godot/build/qa/557-suite/suite-summary.txt`, ignored), run `2026-12-23 16:44:50 UTC`:
+**SUITE PASSED — `entries=98`, `pass-lines=4624`, `fail-lines=0`, `exit=0`, `tree=clean`**,
+`commit=44f75c2a04258ad2c634eccf0107f57f23d27592` (the docs/handoff commit with the same code as
+`b47946b`; 98 `ok` entry lines, 0 `FAIL` entry lines). The run started 16:13 UTC on `5d8dbde` →
+`2764194` → `44f75c2`; no game file changed after `b47946b`.
 
 ## 7. New defects and observations
 
