@@ -1095,16 +1095,23 @@ func _add_inventor() -> void:
 	# the same ordinary layer-2 target as every other zap prop.
 	# 545: at (-5.65, 3.35) the whole bench, its back rail and its legs stood inside
 	# the Falls mill pool (pool rim ratio 0.45-0.85 of the 3.3 x 2.4 m ellipse about
-	# (-7.6, 16.6)). Moved to the bank south-east of the pool, clear of the water
-	# (nearest corner rim ratio 1.32, about 0.75 m outside the water edge) and of
-	# Wick (3.5 m from him; at (-3.36, 18.39) it stood right in front of him).
-	# It faces the same way, so its crank is still worked across the water.
+	# (-7.6, 16.6)). Moved out to the bank east of the pool, clear of the water.
+	# 546: the 545 spot (-3.9, 6.1) sat 0.15 m from paddle-three's pickup box
+	# (1.5 m cube about (-4.0, 21.0)); from there the crank's own target box and
+	# the probe's chase-camera ray met paddle three, and the crank faced the zone
+	# centre (away from the mill landing the child walks in from). Now at
+	# (-2.6, 5.4) on the open grass between the pool and the mill steps: rim ratio
+	# 1.75 at the centre (nearest corner 1.63), clear of paddle three's box and
+	# 2.9 m from Wick, and the crank (local +z) faces the mill landing
+	# (landmark + (0, 0, 7.9)): the child steps off the landing to the bench
+	# front with the crank toward them.
 	wick_bench = WickBench.new()
 	wick_bench.name = "WickBench"
-	var bench_at := landmark.position + Vector3(-3.9, 0, 6.1) if is_instance_valid(landmark) else Vector3(-3.9, 0, 6.1)
+	var bench_at := landmark.position + Vector3(-2.6, 0, 5.4) if is_instance_valid(landmark) else Vector3(-2.6, 0, 19.4)
 	bench_at.y = _ground_at(bench_at.x, bench_at.z)
 	wick_bench.position = bench_at
-	wick_bench.rotation.y = atan2(middle.x - bench_at.x, middle.z - bench_at.z)
+	var bench_landing := landmark.position + Vector3(0.0, 0.0, 7.9) if is_instance_valid(landmark) else Vector3(0.0, 0.0, 21.9)
+	wick_bench.rotation.y = atan2(bench_landing.x - bench_at.x, bench_landing.z - bench_at.z)
 	add_child(wick_bench)
 	wick_bench_target = wick_bench.target
 	wick_bench.activated.connect(_on_wick_bench_activated)
