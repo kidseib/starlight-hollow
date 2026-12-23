@@ -32,6 +32,9 @@ func _ready() -> void:
 	for i in catalog.hub.ornaments.size():
 		var item: Dictionary = catalog.hub.ornaments[i]
 		var hook := ZapTarget.new(Vector3(1.09, 1.09, 0.64))
+		# 557: explicitly marked small scenery, so the named-target line of sight
+		# ignores the ornament board in front of the Star Seed (the D29 case).
+		hook.add_to_group("named_small_scenery")
 		add_child(hook)
 		hook.position = base + Vector3((i - 2.5) * 1.10, 1.32, 0)
 		hook.zapped.connect(hang.bind(item))

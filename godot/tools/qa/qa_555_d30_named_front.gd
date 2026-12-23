@@ -150,6 +150,8 @@ func _scenario() -> void:
 	# is small scenery, so the line of sight ignores it and the named target
 	# still resolves (the D29 rule), and the press is tested in step 3.
 	_small = _box_body(Vector3(1.0, 1.4, 0.4), Vector3(seed.x, seed.y + 1.0, seed.z + 1.2), "QA555SmallProp")
+	# 557: small scenery is now an explicit mark (group named_small_scenery).
+	_small.add_to_group("named_small_scenery")
 	await _frames(26)
 	_check(explorer._named_prompt_target() == seed_target and explorer.current_target == seed_target, "D30 small: a small prop in front does not stop the named seed target")
 	_remove(_small)

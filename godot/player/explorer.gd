@@ -109,10 +109,15 @@ var prompt_target_frame := -100
 var prompt_target_anchor := Vector3.ZERO
 var prompt_target_range := 0.0
 ## 555: the named target must sit within this many degrees of the camera
-## forward direction (30 deg, cos = 0.8660), and a line-of-sight blocker is
-## ignored only when its whole collision shape is at most 2.0 m across.
+## forward direction (30 deg, cos = 0.8660). 557: it must also sit in front
+## of the child, within 60 degrees of the child's own forward (cos = 0.5), so a
+## target behind the child's back never wins just because the chase camera,
+## 4 m behind the child, happens to see it. A line-of-sight blocker is ignored
+## only when it is explicitly marked small scenery (group NAMED_SMALL_GROUP)
+## or is a clickable target (ZapTarget): an unmarked solid always blocks.
 const NAMED_PROMPT_COS := 0.8660254
-const NAMED_SMALL_PROP_MAX := 2.0
+const NAMED_CHILD_FACING_COS := 0.5
+const NAMED_SMALL_GROUP := "named_small_scenery"
 ## 491: third-person shot point. `aim_point` is where the camera forward ray
 ## through the screen centre lands (a target, a blocking surface, or the range
 ## end); `aim_hit_valid` says the ray hit something, `aim_blocked` says a
@@ -1650,7 +1655,9 @@ func _named_prompt_target() -> ZapTarget:
 
 ## 555: the named target may win only when it is alive, inside the pill's own
 ## horizontal range, within 30 degrees of the camera forward direction, and in
-## line of sight from the camera (small props and signs are ignored).
+## line of sight from the camera (small scenery and clickable targets are
+## ignored). 557: it must also sit in front of the child, within 60 degrees of
+## the child's own horizontal forward, so a target behind the child never wins.
 func _named_target_ok(target: ZapTarget, anchor: Vector3, range_m: float) -> bool:
 	if target == null or not is_instance_valid(target):
 		return false
@@ -1659,6 +1666,15 @@ func _named_target_ok(target: ZapTarget, anchor: Vector3, range_m: float) -> boo
 	if range_m > 0.0:
 		var gap := global_position - anchor
 		if Vector2(gap.x, gap.z).length() >= range_m:
+			return false
+	# 557: child-facing test. Measure from the child to the pill's own anchor
+	# (the target centre when no anchor was given), on the ground plane.
+	var focus := anchor if range_m > 0.0 else target.global_position
+	var to_focus := focus - global_position
+	to_focus.y = 0.0
+	if to_focus.length() > 0.05:
+		var child_forward := Basis(Vector3.UP, rotation.y) * Vector3(0, 0, -1)
+		if child_forward.dot(to_focus.normalized()) < NAMED_CHILD_FACING_COS:
 			return false
 	var cam := camera.global_position
 	var to_target := target.global_position - cam
@@ -1670,11 +1686,12 @@ func _named_target_ok(target: ZapTarget, anchor: Vector3, range_m: float) -> boo
 	return _named_line_of_sight(target)
 
 
-## 555: a second ray from the camera to the named target. It ignores only
-## small scenery (a collider whose whole shape is at most NAMED_SMALL_PROP_MAX
-## across on every axis: ornament hooks, learning signs, small props) and the
-## named target itself. Ground, walls, the Star Tree trunk and any other big
-## solid stop the line of sight.
+## 555: a second ray from the camera to the named target. 557: it ignores
+## only explicitly marked small scenery (group NAMED_SMALL_GROUP: the Tree
+## Workshop ornament hooks and other small props), plain clickable targets
+## (ZapTarget, e.g. learning signs and story signs), and the named target
+## itself. An unmarked solid always stops the line of sight, whatever its
+## size; ground, walls, the Star Tree trunk and big props are unmarked.
 func _named_line_of_sight(target: ZapTarget) -> bool:
 	if not is_inside_tree() or get_world_3d() == null:
 		return false
@@ -1698,56 +1715,7 @@ func _named_line_of_sight(target: ZapTarget) -> bool:
 
 
 func _is_small_scenery(body: PhysicsBody3D) -> bool:
-	var biggest := 0.0
-	var found := false
-	var body_scale := body.global_transform.basis.get_scale().abs()
-	var body_max := maxf(body_scale.x, maxf(body_scale.y, body_scale.z))
-	for owner_id in body.get_shape_owners():
-		var xf: Transform3D = body.shape_owner_get_transform(owner_id)
-		var own := xf.basis.get_scale().abs()
-		var own_max := maxf(own.x, maxf(own.y, own.z))
-		for idx in body.shape_owner_get_shape_count(owner_id):
-			var shape: Shape3D = body.shape_owner_get_shape(owner_id, idx)
-			if shape == null:
-				return false
-			var ext := _shape_extent(shape)
-			var top := maxf(ext.x, maxf(ext.y, ext.z))
-			if top == INF:
-				return false
-			biggest = maxf(biggest, top * own_max * body_max)
-			found = true
-	return found and biggest <= NAMED_SMALL_PROP_MAX
-
-
-func _shape_extent(shape: Shape3D) -> Vector3:
-	if shape is BoxShape3D:
-		return (shape as BoxShape3D).size
-	if shape is SphereShape3D:
-		return Vector3.ONE * (shape as SphereShape3D).radius * 2.0
-	if shape is CapsuleShape3D:
-		var cap := shape as CapsuleShape3D
-		var wide := cap.radius * 2.0
-		return Vector3(wide, cap.height, wide)
-	if shape is CylinderShape3D:
-		var cyl := shape as CylinderShape3D
-		var wide := cyl.radius * 2.0
-		return Vector3(wide, cyl.height, wide)
-	if shape is ConvexPolygonShape3D:
-		return _points_extent((shape as ConvexPolygonShape3D).points)
-	if shape is ConcavePolygonShape3D:
-		return _points_extent((shape as ConcavePolygonShape3D).get_faces())
-	return Vector3.ONE * INF
-
-
-func _points_extent(points: PackedVector3Array) -> Vector3:
-	if points.is_empty():
-		return Vector3.ONE * INF
-	var lo := points[0]
-	var hi := points[0]
-	for p in points:
-		lo = lo.min(p)
-		hi = hi.max(p)
-	return hi - lo
+	return body is ZapTarget or body.is_in_group(NAMED_SMALL_GROUP)
 
 
 ## 545: the target a press counts for: the one under the reticle now, or the one

@@ -137,6 +137,8 @@ func _scenario() -> void:
 	# ignored by the line of sight, so the named berry target resolves and one
 	# ordinary press takes the Starberry.
 	var small := _box_body(Vector3(0.4, 1.4, 1.0), Vector3(bp.x + 1.6, bp.y + 0.9, bp.z), "QA555BerrySmall")
+	# 557: small scenery is now an explicit mark (group named_small_scenery).
+	small.add_to_group("named_small_scenery")
 	await _frames(26)
 	_check(explorer.aim.get_collider() == small, "D30 berry small: the centre ray meets the small prop first (hit=%s)" % (str(explorer.aim.get_collider().name) if explorer.aim.get_collider() != null else "none"))
 	_check(explorer._named_prompt_target() == berry_target and explorer.current_target == berry_target, "D30 berry small: with a small prop in front the berry target resolves")
