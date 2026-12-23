@@ -90,7 +90,20 @@ and `godot/build/qa/557/green/` (gitignored).
 
 ## 4. Probes on the final tree (`b47946b`)
 
-PENDING_PROBES
+All eight probes run on the committed tree (`5d8dbde`; code identical to `b47946b`). Logs in
+`godot/build/qa/557/probes/` (gitignored). Headless = console build, `--headless --audio-driver Dummy`;
+windowed = `tools/qa/windows/qa.ps1 -Out build/qa/557/probes/<name> -Scenario tools/qa/<name>.gd`.
+
+| probe | checks | failures | exit | time | via | note |
+|---|---|---|---|---|---|---|
+| `qa_553_d29_star_seed` | 19 | 0 | 0 | 6 s | headless | D29 stance: hooks lose, one press plants |
+| `qa_555_d30_named_front` | 28 | 0 | 0 | 10 s | headless | named pill in front (Meadow) |
+| `qa_555_d30_falls_berry` | 23 | 0 | 0 | 10 s | headless | named pill in front (Falls berry) |
+| `qa_555_d31_named_clear` | 17 | 0 | 0 | 6 s | headless | prompt clearing |
+| `qa_545_press_tolerance` | 32 | 0 | 0 | 23 s | windowed | 0.30 s press tolerance unchanged |
+| `qa_548_d1_double_zap` | 13 | 0 | 0 | 21 s | windowed | no-double-zap unchanged |
+| `qa_540_prompt_order` | 24 | 0 | 0 | 23 s | windowed | prompt order unchanged |
+| `qa_529_prompts` | 55 | **1** | 1 | 33 s | windowed | the known D16 "away" failure: `D16: away from both posts the choice prompt is empty ('✦  Share the shade')` — the 0.30 s prompt hold; probe left alone as instructed |
 
 ## 5. Hand proof on the repo tree (`b47946b`)
 
