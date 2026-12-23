@@ -130,7 +130,23 @@ was discarded, the save reset and the click test done at 2.7 m.
 
 ## 6. Suite on the final tree
 
-(filled below after the suite run)
+Full suite on the clean committed tree `e1a017c` (`godot/tools/qa/windows/qa.ps1 -Out
+build/qa/555-suite`; summary `godot/build/qa/555-suite/suite-summary.txt`), run stamped
+`2026-12-23 14:32:00 UTC`:
+
+```
+commit=e1a017cdcf7173b719d356e795dc60caeb493602
+tree=clean
+entries=98
+pass-lines=4624
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**entries=98 / pass-lines=4624 / fail-lines=0 / exit=0 / tree=clean.** No tracked file was touched
+while it ran (the record write came after). The suite list does not include the 552/553/555 guards;
+they were run by hand (section 3 and 4). No new defect number.
 
 ## 7. New defects and observations
 
