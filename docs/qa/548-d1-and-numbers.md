@@ -73,7 +73,20 @@ tools/qa/qa_falls_wheel_capture.gd` (47 s, exit 1). Log:
 
 ## Part C — full suite on the final clean tree
 
-(Recorded after the run.)
+**SUITE PASSED** on commit `375038a` (clean tree), run 05:47:39 -> 06:19:17 UTC
+(about 31.5 min), `qa.ps1 -Out build/qa/548-suite`; summary
+`godot/build/qa/548-suite/suite-summary.txt`, console output
+`build/qa/548-suite.out`. No tracked file was edited during the run; `git status`
+was empty before the run and after it. The only commit between the code fix
+`5c7dfee` and this suite is docs (record, handoff, state) plus the guard `.uid`.
+
+- entries=98
+- pass-lines=4624
+- fail-lines=0
+- exit=0
+- commit=375038a2ed74985272a6b18e53428da4b74373a1
+- tree=clean
+- verdict=SUITE PASSED (`guard_fixture` ok as designed: exit=1 failures=2)
 
 ## Part D — false numbers corrected
 
