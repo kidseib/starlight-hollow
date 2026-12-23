@@ -1125,8 +1125,13 @@ func _physics_process(delta: float) -> void:
 		target_changed.emit(target)
 	aim_locked = target != null and not aim_blocked
 	# 545: the last target under the reticle stays clickable for the window; the
-	# clock only runs while no target is under it.
-	if target != null:
+	# clock only runs while no target is under it. A line stopped by scenery
+	# (aim_blocked, piece 491) is not a target leaving the reticle: nothing
+	# behind the slab is in reach, so the memory is cleared.
+	if aim_blocked:
+		zap_reach_left = 0.0
+		zap_reach_target = null
+	elif target != null:
 		zap_reach_target = target
 		zap_reach_left = ZAP_TOLERANCE
 	else:
@@ -1584,6 +1589,8 @@ func _switch_tool() -> void:
 ## 545: the target a press counts for: the one under the reticle now, or the one
 ## that was there within the tolerance window.
 func _zap_target_in_reach() -> ZapTarget:
+	if aim_blocked:
+		return null
 	if current_target != null:
 		return current_target
 	if zap_reach_left > 0.0 and is_instance_valid(zap_reach_target):
