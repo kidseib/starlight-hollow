@@ -133,7 +133,7 @@ fail-lines=0, exit=0, commit=b914a62ee0ffadd57bb89c65bf838bcb1ac7435f**, run sta
 script reads markdown; all 98 entries run from the committed `b914a62` engine scripts). To have
 `tree=clean` in a summary, the suite was run again, unchanged, on the committed tree:
 
-RUN2_PLACEHOLDER_553
+**SUITE PASSED, entries=98, pass-lines=4624, fail-lines=0, exit=0, tree=clean, commit=6de07abd213d9479338ddabc3e62880400991d8d**, run stamped `2026-12-23 12:36:50 UTC` (summary `godot/build/qa/553-suite2/suite-summary.txt`): the same numbers as run 1, with `tree=clean`.
 
 ## 8. New defects and observations
 
