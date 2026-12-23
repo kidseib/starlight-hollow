@@ -3373,7 +3373,7 @@ func _update_prompt() -> void:
 	# opening arc's teacher text, so they show in minutes 1-10 too. The rest of
 	# this layer keeps the first three zones quiet as before.
 	if not message.is_empty():
-		hud.set_prompt(message)
+		hud.set_prompt(message, true)
 		return
 	# 526: the Star Seed plant spot names the act and the tool in hand, and it
 	# shows inside the opening arc too (the walk back from the Grove is in it).
@@ -3394,7 +3394,7 @@ func _update_prompt() -> void:
 			else:
 				message = "Click  take the Starberry"
 	if not message.is_empty():
-		hud.set_prompt(message)
+		hud.set_prompt(message, true)
 		return
 	if _opening_arc():
 		# 523/526: the Grove Letterling rescues and the Glade story pages must
@@ -3413,7 +3413,7 @@ func _update_prompt() -> void:
 			message = island.regional_ending.prompt(explorer.position)
 		if message.is_empty() and island.id in ["grove", "words"] and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
-		hud.set_prompt(message)
+		hud.set_prompt(message, true)
 		return
 	if island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
@@ -3459,7 +3459,9 @@ func _update_prompt() -> void:
 			# of worksheet UI in the first ten minutes.
 			elif island.id not in ["meadow", "grove", "words"] and nearest and not nearest.solved and explorer.position.distance_to(nearest.position) < 7.0:
 				message = "✦  Zap a sign"
-	hud.set_prompt(message)
+	# 545: the world's prompt update holds a prompt that clears for the press
+	# window (see `hud.set_prompt`); a plain `set_prompt("")` still clears at once.
+	hud.set_prompt(message, true)
 
 
 func _opening_arc() -> bool:

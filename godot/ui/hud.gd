@@ -994,16 +994,24 @@ func _land_star(flight: Dictionary) -> void:
 
 
 ## The world writes its prompts with keyboard words. A pad shows its own.
-func set_prompt(value: String) -> void:
+## 545: `hold` is for the world's own prompt update (`meadow._update_prompt`):
+## when it comes back empty the last prompt stays up for the press window, so a
+## child at the edge of reach can still press again. A plain `set_prompt("")`
+## (probes, clean-up) still clears at once.
+func set_prompt(value: String, hold := false) -> void:
 	var text := _device_words(value)
 	if not text.is_empty():
 		prompt_text = text
 		prompt_hold_left = -1.0
 		return
-	if prompt_text.is_empty() or prompt_hold_left >= 0.0:
+	if hold and not prompt_text.is_empty():
+		# 545: the prompt is clearing; keep it up for the press window (the
+		# hold ticks down in `_process` and then clears the text).
+		if prompt_hold_left < 0.0:
+			prompt_hold_left = Explorer.ZAP_TOLERANCE
 		return
-	# 545: the prompt has just cleared; keep it up for the press window.
-	prompt_hold_left = Explorer.ZAP_TOLERANCE
+	prompt_text = ""
+	prompt_hold_left = -1.0
 
 
 ## One short teaching line in the prompt's band, for the first fall with room to
