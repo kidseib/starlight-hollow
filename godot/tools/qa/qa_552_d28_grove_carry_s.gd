@@ -1,11 +1,13 @@
 # Piece 552 guard (D28): in Letterleaf Grove, with the letter S carried, the
 # sleeping letter U at (24, 19) shows the prompt pill in third person and the
-# Listen key (R) speaks the Grove line "Place the letter S in the Sun Arch
-# first." instead of a lesson hint.
+# Listen key (R) captions the Grove line "Place the letter S in the Sun Arch
+# first." on the HUD (and never the bramble word-puzzle hint).
 #   qa.ps1 -Out build/qa/552/d28 -Scenario tools/qa/qa_552_d28_grove_carry_s.gd
 # The fixture is a live Grove save in the opening arc (the 551 hand-walk state):
 # zone grove, three Meadow sunbeams, no letter rescued, Sun Arch empty.
-# This is a regression guard: the behaviour it checks already holds on 33adf62.
+# On 33adf62 the prompt passes and the R caption fails: the Listen line has an
+# empty clip id and `meadow._on_island_narrated` drops empty-clip lines in the
+# opening arc. After the 552 fix both hold.
 extends "res://tools/qa/qa_base.gd"
 
 const GROVE_SAVE := "{\"arbor\":0,\"bundles\":{\"dust\":0,\"mote\":0,\"petal\":0},\"collected\":[],\"difficulty\":\"auto\",\"discoveries\":[\"meadow-sunbeam-mossy\",\"meadow-teacup\",\"meadow-first-spark\",\"meadow-sunbeam-trail\",\"meadow-sunbeam-root\"],\"ended\":false,\"gates\":[],\"gifts\":{\"dust\":0,\"mote\":0,\"petal\":0},\"grotto\":false,\"hours\":{},\"lantern_ways\":[],\"learning\":{\"letters\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"memory\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"numbers\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"patterns\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"time\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"words\":{\"attempts\":0,\"firstTry\":0,\"misses\":0}},\"legacy_bonus\":0,\"orbs\":[],\"pages\":{},\"placed\":[],\"profile\":\"normal\",\"quest_items\":[],\"quests\":[],\"return_lights\":[],\"revision\":26,\"shards\":[],\"solved\":[],\"stars\":[],\"story\":[\"opening-lantern-ask\",\"story-open-told\",\"mossy-home\",\"story-grove-arrive\"],\"story_pages\":[],\"upgrades\":[],\"version\":1,\"wishes\":0,\"zone\":\"grove\"}"
@@ -42,6 +44,7 @@ func _scenario() -> void:
 	_ensure_playing()
 	await _frames(8)
 	game.island.narrated.connect(func(line: Array) -> void: lines.append(str(line)))
+	game.hud.captions_enabled = true
 	var island: IslandRuntime = game.island
 	var hud = game.hud
 	var quest: IslandQuest = island.quest
@@ -67,14 +70,27 @@ func _scenario() -> void:
 	explorer.using_whisk = true
 	_stand(Vector3(u_node.global_position.x + 0.4, 0, u_node.global_position.z + 1.3))
 	await _frames(12)
+	# Let the "You did it!" reward line finish, as it would in play before a child presses R.
+	for i in 600:
+		if not game.voice.playing:
+			break
+		await _frames(1)
+	await _frames(6)
 	for attempt in 2:
 		lines.clear()
+		game.hud.caption.text = ""
+		game.hud.caption_time = 0.0
 		await _tap(KEY_R)
 		await _seconds(1.0)
 		var heard := " ".join(lines)
-		print("P552_D28_R attempt=%d lines='%s'" % [attempt, heard])
-		_check(heard.contains(WANT_LISTEN), "D28: R beside U speaks the Grove line ('%s')" % heard)
-		_check(not heard.contains("mmm... oss") and not heard.contains("zap the stone"), "D28: R does not speak the bramble word-puzzle hint ('%s')" % heard)
+		var caption := str(game.hud.caption.text)
+		await _frames(3)
+		var card: bool = game.hud.caption_card.visible
+		print("P552_D28_R attempt=%d lines='%s' caption='%s' card=%s time=%.2f active=%s captions=%s hold=%s" % [attempt, heard, caption, str(card), float(game.hud.caption_time), str(explorer.active), str(game.hud.captions_enabled), str(game.hud.captions_held())])
+		_check(lines.size() > 0 and lines[0].contains(WANT_LISTEN), "D28: R beside U emits the Grove line to the island ('%s')" % heard)
+		_check(caption.contains(WANT_LISTEN), "D28: R beside U shows the Grove line on the HUD caption ('%s')" % caption)
+		_check(card, "D28: the caption card is on screen after R (caption_time %.2f)" % float(game.hud.caption_time))
+		_check(not caption.contains("mmm... oss") and not caption.contains("zap the stone"), "D28: R does not show the bramble word-puzzle hint ('%s')" % caption)
 	# The nearest lesson (the Sleepy Bramble word puzzle) is more than 8 m away, so
 	# the absence of its hint above is not an accident of distance.
 	var near_lesson: float = 99.0

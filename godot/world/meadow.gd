@@ -1637,8 +1637,13 @@ func _on_island_narrated(line: Array) -> void:
 	# cutting an opening line that is speaking. Honey's quip lines stay off the
 	# speech channel so they cannot start and be cut by the next reward line
 	# (her quip signal and face still work; the channel just does not take it).
+	# 552 (D8): the Grove Letterling Listen lines (R) carry no baked clip, so
+	# their clip id is empty. They are answers the child asked for, not Honey's
+	# quips, so they caption in the opening arc like any other line; the 382
+	# empty-clip drop stays for every other zone.
 	var parsed := SpeechPolicy.parse(line)
-	if parsed != null and _opening_arc() and (parsed.clip.begins_with("honey-") or parsed.clip.is_empty()):
+	var grove_listen := parsed != null and parsed.clip.is_empty() and is_instance_valid(island) and island.id == "grove"
+	if parsed != null and _opening_arc() and (parsed.clip.begins_with("honey-") or (parsed.clip.is_empty() and not grove_listen)):
 		return
 	if parsed != null and _opening_arc() and _is_zone_lantern_clip(parsed.clip) and voice.playing:
 		if _defer_opening_line(line):
