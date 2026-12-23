@@ -864,6 +864,9 @@ func tick(delta: float, explorer: Explorer) -> void:
 	if is_instance_valid(wind):
 		wind.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(hour):
+		# 560 (D35): the Hollow bell-stone card holds the hourglass hint off.
+		if is_instance_valid(wishing_lights) and wishing_lights.hour_hint_hold() > 0.0:
+			hour.hold_hint(wishing_lights.hour_hint_hold())
 		hour.tick(delta, explorer)
 	if is_instance_valid(wishing_lights):
 		wishing_lights.tick(delta, explorer)

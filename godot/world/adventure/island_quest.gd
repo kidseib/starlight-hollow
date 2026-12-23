@@ -193,6 +193,15 @@ func nearby_prompt(at: Vector3) -> String:
 			prompt_range = 5.0
 			return "Click  place the letter %s in the Sun Arch" % carrying_label()
 		if carrying.is_empty():
+			# 560 (D34): the chest's own 5.0 m "Bring a lost piece" pill must
+			# not hide a shell that is already in reach. A visible, un-placed
+			# shell within its 4.6 m reach wins over the chest pill; with no
+			# shell in reach (placed, carried or far away) the chest pill is
+			# back. The ranges are unchanged.
+			if kind == "treasure":
+				var reach_id := _nearby_item(at)
+				if not reach_id.is_empty():
+					return _item_prompt(reach_id)
 			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
 		# 529/530: the treasure chest target carries the `whisk` meta (since
 		# alpha.7), so a click places the shell with the Leafwhisk out or stowed.
@@ -203,31 +212,47 @@ func nearby_prompt(at: Vector3) -> String:
 			prompt_range = 5.0
 			return "Click  place the %s at the %s" % [carrying_label(), definition.get("target", {}).get("label", "chest")]
 		return "✦  Place the %s" % carrying_label()
+	var reach_id := _nearby_item(at)
+	if not reach_id.is_empty():
+		return _item_prompt(reach_id)
+	return ""
+
+
+## 560 (D34): the first visible, un-placed item within the 4.6 m item reach,
+## or "". The 4.6 m item reach is unchanged.
+func _nearby_item(at: Vector3) -> String:
 	for id: String in item_nodes:
 		var node: Node3D = item_nodes[id]
 		if is_instance_valid(node) and node.visible and at.distance_to(node.global_position) < 4.6:
-			if kind == "pattern":
-				var next_id := QuestRules.next_sequence(definition, sequence_index)
-				return "Step on the %s stone next" % item_specs[next_id].label
-			if kind == "wheel":
-				return "✦  Pick up paddle %s" % carrying_label(id)
-			if kind == "story":
-				if explorer != null and explorer.using_whisk:
-					return "Q  Stow the Leafwhisk  •  then Click: pick up the %s page" % carrying_label(id)
-				prompt_target = _item_target(id)
-				prompt_anchor = node.global_position
-				prompt_range = 4.6
-				return "Click  pick up the %s page" % carrying_label(id)
-			if authored_rescues and kind == "letters":
-				return _authored_rescue_prompt(id)
-			if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
-				if kind == "letters":
-					return "Q  Leafwhisk  •  tickle the sleepy letter free"
-				return "Q  Leafwhisk  •  swirl the buried shell free"
-			if kind == "treasure":
-				return "✦  Uncover the shell"
-			return "✦  Rescue the %s" % carrying_label(id)
+			return id
 	return ""
+
+
+## 560 (D34): the pill for one item in reach. It is the same code and the same
+## words the item loop always used, now shared with the treasure branch above.
+func _item_prompt(id: String) -> String:
+	var node: Node3D = item_nodes[id]
+	if kind == "pattern":
+		var next_id := QuestRules.next_sequence(definition, sequence_index)
+		return "Step on the %s stone next" % item_specs[next_id].label
+	if kind == "wheel":
+		return "✦  Pick up paddle %s" % carrying_label(id)
+	if kind == "story":
+		if explorer != null and explorer.using_whisk:
+			return "Q  Stow the Leafwhisk  •  then Click: pick up the %s page" % carrying_label(id)
+		prompt_target = _item_target(id)
+		prompt_anchor = node.global_position
+		prompt_range = 4.6
+		return "Click  pick up the %s page" % carrying_label(id)
+	if authored_rescues and kind == "letters":
+		return _authored_rescue_prompt(id)
+	if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
+		if kind == "letters":
+			return "Q  Leafwhisk  •  tickle the sleepy letter free"
+		return "Q  Leafwhisk  •  swirl the buried shell free"
+	if kind == "treasure":
+		return "✦  Uncover the shell"
+	return "✦  Rescue the %s" % carrying_label(id)
 
 
 ## 523: the Grove rescue prompt at a sleeping Letterling. It names the letter

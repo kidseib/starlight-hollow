@@ -25,6 +25,13 @@ var lanterns: Array[Dictionary] = []
 var celebration := -1.0
 var page_post: ZapTarget
 var pattern_seen := false
+## 560 (D35): the hourglass hint must not land on a bell-stone card. It waits
+## while the "Make the bells sing  n / 3" card is up and for BELL_HINT_HOLD
+## seconds after any bell rang, then fires the first quiet time the child is
+## near the hourglass (IslandHour keeps its own 5.4 m radius and one-shot
+## latch).
+const BELL_HINT_HOLD := 2.5
+var bell_hint_hold := 0.0
 ## 445: trimmed court, batched static pieces.
 var court: Node3D = null
 
@@ -277,6 +284,7 @@ func _ring_bell(body: Node3D, spec: Dictionary) -> void:
 	chime.emit(spec.chime)
 	if _lit(spec.id):
 		return
+	bell_hint_hold = BELL_HINT_HOLD
 	save.gates[spec.id] = true
 	save.write()
 	_refresh()
@@ -344,7 +352,21 @@ func _refresh() -> void:
 		creature.set_process(wish_ready)
 
 
+## 560 (D35): seconds the hourglass hint must still hold off. The bell-stone
+## card is up while the welcome lantern is lit and fewer than three bells have
+## sung; after the last bell the countdown runs out the ring hold.
+func hour_hint_hold() -> float:
+	if not save.ended or save.wishing_lights_complete():
+		return 0.0
+	if not _lit(data.welcome.id):
+		return 0.0
+	if _bell_count() < bells.size():
+		return maxf(bell_hint_hold, 0.5)
+	return bell_hint_hold
+
+
 func tick(delta: float, explorer: Explorer) -> void:
+	bell_hint_hold = maxf(0.0, bell_hint_hold - delta)
 	if not save.ended:
 		return
 	# A lesson solved elsewhere on the island can open the wish. Re-run the

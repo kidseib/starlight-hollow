@@ -28,6 +28,11 @@ var lamp_material: StandardMaterial3D
 var lamp_light: OmniLight3D
 var fog_cards: Array[MeshInstance3D] = []
 var hint_cooldown := 0.0
+## 560 (D35): seconds the hint must still hold off. Another part of the game
+## (the Hollow bell-stone card) keeps it positive, so the one-shot hint fires
+## the first quiet time the child is near the hourglass instead of landing on
+## top of a lesson caption.
+var hint_hold := 0.0
 var hinted_once := false
 var applied_once := false
 var rng := RandomNumberGenerator.new()
@@ -80,9 +85,18 @@ func current_hour() -> String:
 	return hour_key
 
 
+## 560 (D35): hold the hint off for `seconds` (the longest call wins). The
+## caller sets it again each tick it wants the hint quiet.
+func hold_hint(seconds: float) -> void:
+	hint_hold = maxf(hint_hold, seconds)
+
+
 func tick(delta: float, player: Node3D) -> void:
 	hint_cooldown = maxf(0.0, hint_cooldown - delta)
+	hint_hold = maxf(0.0, hint_hold - delta)
 	if hinted_once or not is_instance_valid(player) or not is_instance_valid(stand):
+		return
+	if hint_hold > 0.0:
 		return
 	if player.global_position.distance_to(stand.global_position) > HINT_RADIUS:
 		return

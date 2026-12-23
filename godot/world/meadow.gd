@@ -2659,6 +2659,12 @@ func _hub_objects() -> Array:
 func _mossy_tick(delta: float) -> void:
 	if not is_instance_valid(mossy_creature):
 		return
+	# 560 (D36): the hub Puff only greets in the hub. The Meadow stays cached
+	# while another island is live, and another island's ground shares the hub
+	# xz, so the greet radius used to speak the Mossy Puff fact in Peaks and
+	# Cove (over the Starberry pickup).
+	if not is_instance_valid(island) or island.id != "meadow":
+		return
 	mossy_greet_cd = maxf(0.0, mossy_greet_cd - delta)
 	if not mossy_at_home:
 		return
@@ -3227,9 +3233,9 @@ func _collect_berry() -> void:
 	if not outro.is_empty() and not progress.story.has(outro[0]):
 		progress.story[outro[0]] = true
 		progress.write()
-		_record(outro)
+		_say_berry_line(outro)
 	else:
-		_record(catalog.lines.found)
+		_say_berry_line(catalog.lines.found)
 	# The berry is a main-path star: the mystery advances here even if this child
 	# never found a single hidden treasure.
 	_mystery_clue()
@@ -3239,6 +3245,20 @@ func _collect_berry() -> void:
 		_queue_line(next_chapter)
 	_refresh_status()
 	_celebrate(island)
+
+
+## 560 (D36): the Starberry pickup line always takes the caption at the moment
+## of pickup. As a story line it would park behind a clip that is playing, so
+## a nearby fact or hint could hold the caption over the berry moment; here it
+## is spoken at once (FORCE takes the channel) and the caption is its own.
+func _say_berry_line(line: Array) -> void:
+	var parsed := SpeechPolicy.parse(SpeechPolicy.forced(line))
+	if parsed == null:
+		return
+	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
+	if is_instance_valid(island):
+		island.note_line(parsed.clip)
+	_speak(catalog.clip(parsed.clip) if not parsed.clip.is_empty() else null, parsed.caption, true)
 
 
 func _discover(id: String) -> void:
