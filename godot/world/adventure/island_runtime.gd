@@ -1093,9 +1093,15 @@ func _add_inventor() -> void:
 	# Wick's bench is his character beat, not a landmark. It sits just off the
 	# mill path so the child finds it while circling the wheel, and its crank is
 	# the same ordinary layer-2 target as every other zap prop.
+	# 545: at (-5.65, 3.35) the whole bench, its back rail and its legs stood inside
+	# the Falls mill pool (pool rim ratio 0.45-0.85 of the 3.3 x 2.4 m ellipse about
+	# (-7.6, 16.6)). Moved to the bank south-east of the pool, clear of the water
+	# (nearest corner rim ratio 1.32, about 0.75 m outside the water edge) and of
+	# Wick (3.5 m from him; at (-3.36, 18.39) it stood right in front of him).
+	# It faces the same way, so its crank is still worked across the water.
 	wick_bench = WickBench.new()
 	wick_bench.name = "WickBench"
-	var bench_at := landmark.position + Vector3(-5.65, 0, 3.35) if is_instance_valid(landmark) else Vector3(-5.65, 0, 3.35)
+	var bench_at := landmark.position + Vector3(-3.9, 0, 6.1) if is_instance_valid(landmark) else Vector3(-3.9, 0, 6.1)
 	bench_at.y = _ground_at(bench_at.x, bench_at.z)
 	wick_bench.position = bench_at
 	wick_bench.rotation.y = atan2(middle.x - bench_at.x, middle.z - bench_at.z)
@@ -4065,7 +4071,8 @@ func _add_cove_read_356() -> void:
 ##
 ## Unlike Meadow and Cove, the Falls bench (Wick's Almost-Works Bench) and the
 ## test-flight keepsake stand at the pool edge and are worked by the ordinary
-## aim ray across the water. A layer-1 wall would block that ray from the bank,
+## aim ray across the water. (545: the bench's own feet stand on the bank since
+## the bench moved out of the water; the guard is unchanged.) A layer-1 wall would block that ray from the bank,
 ## so this guard uses its own layer (BANK_LAYER = 16): the Explorer body walks
 ## into it, the aim ray (mask 3) and the camera query (mask 1) do not see it.
 const BANK_LAYER := 16

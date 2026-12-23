@@ -56,6 +56,13 @@ const AIM_REACH := 16.0
 ## starts, so the cast does not begin inside the child and still reaches
 ## AIM_REACH beyond the head.
 const AIM_PAST_HEAD := 0.45
+## 545: one press tolerance window, shared by every click (page pickups, Stage
+## and chest clicks, book and card opens). A press made while no target is under
+## the reticle is kept this long, so it still counts when the reticle lands; a
+## target stays clickable this long after it leaves the reticle, so a press a
+## moment late still counts. A press never repeats: it fires at most one target,
+## once.
+const ZAP_TOLERANCE := 0.30
 
 @onready var camera: Camera3D = $Camera
 @onready var blaster: Node3D = $Camera/Blaster
@@ -105,6 +112,14 @@ var aim_locked := false
 ## raycast result or its 16 m end), so the camera turns with the look input.
 var aim_focus_point := Vector3.ZERO
 var pending_zap := false
+## 545: seconds left on a kept press that has no target yet, and seconds left on
+## the last target under the reticle after it left.
+var zap_buffer := 0.0
+var zap_reach_target: ZapTarget
+var zap_reach_left := 0.0
+## True on the tick a press lands on the target that just left the reticle, so
+## the hit sound still plays for it.
+var zap_grace_fired := false
 var pending_jump := false
 var recoil := 0.0
 var whisk: Node3D
@@ -665,6 +680,9 @@ func set_active(value: bool) -> void:
 			1.0 - 0.13 * land_squash, 1.0 + 0.065 * land_squash)
 	thumb = Vector2.ZERO
 	pending_zap = false
+	zap_buffer = 0.0
+	zap_reach_target = null
+	zap_reach_left = 0.0
 	pending_jump = false
 	pending_puff = false
 	jump_hold = false
@@ -838,6 +856,7 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	if grab_state > 0:
+		zap_buffer = 0.0
 		_grab(delta)
 		_set_glide_look(delta)
 		_drive_body(delta)
@@ -847,6 +866,7 @@ func _physics_process(delta: float) -> void:
 		beat_look_time = maxf(0.0, beat_look_time - delta)
 		pending_jump = false
 		pending_zap = false
+		zap_buffer = 0.0
 		pending_puff = false
 		jump_hold = false
 		jump_buffer = 0.0
@@ -1104,6 +1124,15 @@ func _physics_process(delta: float) -> void:
 		current_target = target
 		target_changed.emit(target)
 	aim_locked = target != null and not aim_blocked
+	# 545: the last target under the reticle stays clickable for the window; the
+	# clock only runs while no target is under it.
+	if target != null:
+		zap_reach_target = target
+		zap_reach_left = ZAP_TOLERANCE
+	else:
+		zap_reach_left = maxf(0.0, zap_reach_left - delta)
+		if zap_reach_left <= 0.0:
+			zap_reach_target = null
 	recoil = move_toward(recoil, 0.0, delta * 5.4)
 	look_sway = look_sway.lerp(Vector2.ZERO, 1.0 - exp(-delta * 13.0))
 	var stride := clampf(velocity.length() / WALK_SPEED, 0.0, 1.0)
@@ -1144,8 +1173,11 @@ func _physics_process(delta: float) -> void:
 		var charge := 1.0 if current_target != null and not using_whisk else 0.0
 		var alive := 1.0 + (0.0 if reduced_motion else sin(Time.get_ticks_msec() * 0.006) * 0.14)
 		muzzle_glow.scale = Vector3.ONE * (0.62 + charge * 0.42 + recoil * 0.85) * alive
+	zap_grace_fired = false
 	if pending_zap:
 		pending_zap = false
+		var hit: ZapTarget = _zap_target_in_reach()
+		zap_grace_fired = hit != null and current_target == null
 		if not using_whisk:
 			recoil = 1.0
 			fov_kick = -1.6
@@ -1153,14 +1185,32 @@ func _physics_process(delta: float) -> void:
 			zap_fired.emit()
 			if velocity.length() < 2.0:
 				play_interact()
-			if current_target:
-				current_target.zap()
+			if hit != null:
+				hit.zap()
 				_rumble(0.10, 0.18, 70)
+				zap_reach_left = 0.0
+				zap_reach_target = null
+			elif zap_buffer <= 0.0:
+				# 545: keep the press for the window; the reticle may land next.
+				zap_buffer = ZAP_TOLERANCE
 		else:
 			whisk_swing = 1.0
-			if current_target and current_target.has_meta("whisk"):
-				current_target.zap()
-				_rumble(0.08, 0.14, 60)
+			zap_grace_fired = false
+			if hit != null:
+				if hit.has_meta("whisk"):
+					hit.zap()
+					_rumble(0.08, 0.14, 60)
+				zap_reach_left = 0.0
+				zap_reach_target = null
+	elif zap_buffer > 0.0:
+		# 545: a kept press comes due as soon as a target is under the reticle.
+		zap_buffer = maxf(0.0, zap_buffer - delta)
+		if current_target != null:
+			zap_buffer = 0.0
+			current_target.zap()
+			_rumble(0.10, 0.18, 70)
+			zap_reach_left = 0.0
+			zap_reach_target = null
 	if using_whisk:
 		whisk_swing = move_toward(whisk_swing, 0.0, delta * 5.0)
 		if is_instance_valid(fan):
@@ -1509,6 +1559,9 @@ func begin_beat_look(point: Vector3, seconds := 1.25) -> void:
 	jump_buffer = 0.0
 	pending_jump = false
 	pending_zap = false
+	zap_buffer = 0.0
+	zap_reach_target = null
+	zap_reach_left = 0.0
 	pending_puff = false
 	jump_hold = false
 
@@ -1524,7 +1577,18 @@ func _switch_tool() -> void:
 
 	_apply_view()
 	pending_zap = false
+	zap_buffer = 0.0
 	tool_changed.emit(using_whisk)
+
+
+## 545: the target a press counts for: the one under the reticle now, or the one
+## that was there within the tolerance window.
+func _zap_target_in_reach() -> ZapTarget:
+	if current_target != null:
+		return current_target
+	if zap_reach_left > 0.0 and is_instance_valid(zap_reach_target):
+		return zap_reach_target
+	return null
 
 
 func _assist_target() -> ZapTarget:

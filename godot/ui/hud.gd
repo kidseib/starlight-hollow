@@ -56,6 +56,9 @@ var practice_step := -1
 var opening_count := 0
 var opening_total := 0
 var prompt_text := ""
+## 545: seconds left on a prompt that would otherwise clear (the same window as
+## Explorer.ZAP_TOLERANCE); -1 when no hold is running.
+var prompt_hold_left := -1.0
 ## 495: first-puzzle guide (the hub's three sunbeams). One objective card,
 ## one small persistent prompt, and an edge arrow to the next thing. All of it
 ## is plain HUD drawing like the adventure card and the prompt band.
@@ -309,6 +312,13 @@ func _process(delta: float) -> void:
 		hint_time = maxf(0.0, hint_time - delta)
 		if hint_time <= 0.0:
 			hint_text = ""
+		# 545: hold the last prompt for the window, so stepping to the edge of
+		# reach does not take the words away before the child can press again.
+		if prompt_hold_left >= 0.0:
+			prompt_hold_left = maxf(0.0, prompt_hold_left - delta)
+			if prompt_hold_left <= 0.0:
+				prompt_hold_left = -1.0
+				prompt_text = ""
 		tally_bump = maxf(0.0, tally_bump - delta * 3.2)
 		tally_flash = maxf(0.0, tally_flash - delta * 2.2)
 		streak_timer = maxf(0.0, streak_timer - delta)
@@ -985,7 +995,15 @@ func _land_star(flight: Dictionary) -> void:
 
 ## The world writes its prompts with keyboard words. A pad shows its own.
 func set_prompt(value: String) -> void:
-	prompt_text = _device_words(value)
+	var text := _device_words(value)
+	if not text.is_empty():
+		prompt_text = text
+		prompt_hold_left = -1.0
+		return
+	if prompt_text.is_empty() or prompt_hold_left >= 0.0:
+		return
+	# 545: the prompt has just cleared; keep it up for the press window.
+	prompt_hold_left = Explorer.ZAP_TOLERANCE
 
 
 ## One short teaching line in the prompt's band, for the first fall with room to

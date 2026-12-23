@@ -241,7 +241,7 @@ func _ready() -> void:
 	hud.effects_changed = func(volume: float) -> void: sound.bus_volume = volume
 	explorer.zap_fired.connect(func() -> void:
 		sound.effect("zap")
-		if is_instance_valid(explorer.current_target):
+		if is_instance_valid(explorer.current_target) or explorer.zap_grace_fired:
 			sound.effect("zap_hit")
 		hud.hit_flash = 1.0
 	)
@@ -557,6 +557,12 @@ func _notification(what: int) -> void:
 
 
 func _enter() -> void:
+	# 545: the Play press leaves the title at once, on every path (cold open,
+	# returning save, resume). `_begin_play()` used to hide the card only after
+	# its hidden warm-up (0.66-0.82 s here, longer under load), so a pressed Play
+	# could sit on the title card and read as a dropped press.
+	if is_instance_valid(hud):
+		hud.hide_menu()
 	# Time-to-control is the child-facing cost of the whole handoff (cinematic
 	# plus veil), and until 11.22b nothing measured it: the veil gated no run.
 	if play_started_ms == 0:
