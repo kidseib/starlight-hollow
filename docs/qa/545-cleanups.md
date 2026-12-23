@@ -131,8 +131,10 @@ bench's crank is the prop the child works across the water.
 `Vector3(-5.65, 0, 3.35)` → `Vector3(-3.9, 0, 6.1)` = world (-3.9, ground, 20.1), the
 bank south-east of the pool. Same facing rule (crank toward the pool), same mesh, no
 art, no new prop, no scene change. Re-measured by the scan script: bench rim ratio
-1.63 at the centre, nearest corner 1.32 (about 0.75 m outside the water edge), 5.09 m
-from the pool centre, 3.5 m from Wick. (A first move to (-3.36, 18.39), rim ratio 1.39,
+1.63 at the centre, nearest corner 1.42 in the scan logs (`scan2.log`/`scan3.log`, which
+used a slightly larger 0.78 m half-width footprint box than the real 0.75 m one, so the
+real solid corner is at least 1.42; the earlier 1.32 was not reproducible), 5.09 m
+from the pool centre, 3.5 m from Wick. Correction (piece 548): 1.32 was wrong. (A first move to (-3.36, 18.39), rim ratio 1.39,
 stood in front of Wick and put the bench between camera and Wick; it was never pushed
 in that state — the pushed code carries the final offset only.)
 
@@ -144,19 +146,22 @@ in that state — the pushed code carries the final offset only.)
 - `545-wick-bench-after-02-north.png` — from the same spot: pool water clear, Wick on
   the bank, bench out of this frame (off to the right).
 
-**Not proven.** Not walked by hand at this spot after the move; the guard ring around
-the pool is unchanged (layer 16; the probe scan shows the bench clear of it, 1.32 rim).
+**Not proven.** Not walked by hand at this spot after the move, and there is no log of
+a walk to the bench in this tree's evidence (the walk check is
+`qa_falls_wheel_capture.gd:55`; see piece 548). The guard ring around the pool is
+unchanged (layer 16; the probe scan shows the bench clear of it, 1.42 rim in the scan
+logs). Correction (piece 548): 1.32 and the walk claim were wrong.
 
 ## Full suite
 
 **Not green — stated plainly.** Three suite runs were made on the 545 tree:
 
-- Run 1 (`build/qa/545-suite`) stopped at 37 of 98 entries for the clock: the suite entry `finds` (`qa_238_secrets`) was red (2 failures, A and C prompt-drawn checks read 0 px) because the first prompt hold caught every `set_prompt("")`. Fixed in `1d55049`; `qa_238_secrets` re-run standalone 83 checks / 0 failures (104 s).
-- Run 2 (`build/qa/545-suite2`) stopped at 82 of 98 entries for the clock: one failure, `hint_prompt` (`qa_429_hint_prompt`, 19 checks / 1 failure, "The travel veil hides the crouch prompt"). Fixed in `e8d5c9f`; re-run 19 / 0 (12 s).
+- Run 1 (`build/qa/545-suite`) stopped for the clock and holds **44 entry logs** (one log per entry, not 37): the suite entry `finds` (`qa_238_secrets`) was red (2 failures, A and C prompt-drawn checks read 0 px) because the first prompt hold caught every `set_prompt("")`; `island_hours` was also red, 289 PASS / 1 FAIL ("The bench crank is visible from its ordinary approach"). `finds` fixed in `1d55049`; `qa_238_secrets` re-run standalone 83 checks / 0 failures (104 s).
+- Run 2 (`build/qa/545-suite2`) stopped for the clock and holds **86 entry logs** (not 82): two failures, `hint_prompt` (`qa_429_hint_prompt`, 19 checks / 1 failure, "The travel veil hides the crouch prompt") and `island_hours` 289 PASS / 1 FAIL ("The bench crank is visible from its ordinary approach", the same open bench failure as run 3). `hint_prompt` fixed in `e8d5c9f`; re-run 19 / 0 (12 s). Correction (piece 548): the first record said one failure and 37/82 logs.
 - Run 3 (`build/qa/545-suite3`, the full run on clean `e8d5c9f`, 03:28 → 03:56 UTC): **SUITE FAILED — entries=98, pass-lines=4125, fail-lines=1, exit=1, 7 scripts failed** (`island_hours`, `aim_491`, `flicker`, `guard_fixture`, `adventure`, `quest`, `quest_campaign`); summary commit `e8d5c9f`, `tree=dirty`.
   - `aim_491` (`qa_491_3p_aim`, 41 checks / 1 failure, "a blocked shot does not zap the target behind the slab"): a real regression from the reach memory — with scenery stopping the line the last target stayed in reach. Fixed in `0af356a`; after the fix `qa_491_3p_aim` 41 / 0 and `qa_545_press_tolerance` 32 / 0 (standalone).
   - `flicker`, `guard_fixture`, `adventure`, `quest`, `quest_campaign`: parse errors on class `Explorer`; the `0af356a` edit was half-applied in `explorer.gd` while those five scripts were starting, which is also why the summary says `tree=dirty`. Not a defect of the final code; not re-run in a full suite for the clock.
-  - `island_hours`: 1 failure, "The bench crank is visible from its ordinary approach" (the Falls capture path inside that entry, `qa_falls_wheel_capture` lines 47-59). The walk to the bench passes, but the probe stands 2 m in front of the bench toward the zone centre and aims at the crank; at the new bench spot the third-person camera 4 m behind that spot sits behind Wick, so the aim ray meets Wick before the crank. **Open, not fixed**: it is a consequence of the Part D move and needs the owner's call (bench spot/facing or the probe's approach).
+  - `island_hours`: 1 failure, "The bench crank is visible from its ordinary approach" (the Falls capture path inside that entry, `qa_falls_wheel_capture` lines 47-59). There is no log of a walk to the bench in this tree's evidence; the probe teleports the explorer 2 m in front of the bench (`island_hours_smoke.gd:313`) and aims at the crank; at the new bench spot the third-person camera 4 m behind that spot sits behind Wick, so the aim ray meets Wick before the crank. Correction (piece 548): the earlier "walk to the bench passes" claim was not backed by any log. **Open, not fixed**: it is a consequence of the Part D move and needs the owner's call (bench spot/facing or the probe's approach).
 - Final tree `0af356a`: a full-suite run was not repeated after the tree was clean again (hard stop already passed); the probes that cover the changed code were re-run standalone: `qa_491_3p_aim` 41/0, `qa_545_press_tolerance` 32/0, `qa_238_secrets` 83/0 (on `1d55049`), `qa_429_hint_prompt` 19/0 (on `e8d5c9f`), `qa_540_prompt_order` 24/0 (on `1d55049`).
 
 ## Not proven (all parts)

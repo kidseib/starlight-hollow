@@ -30,9 +30,10 @@ same size, no new prop, no scene change):
   landmark, on the open grass east of the pool.
 - Re-measured by script on the final code: ground 0.24; pool rim ratio 1.75 at the
   centre, 1.63 at the nearest footprint corner (pool ellipse 3.3 x 2.4 m about
-  (-7.6, 16.6)); nearest footprint corner 0.67 m outside paddle-three's box;
-  2.91 m from Wick. From 545's before-move spot (-5.65, 17.35) the bench is now
-  3.6 m away.
+  (-7.6, 16.6)); the solid footprint is 0.31 m from paddle-three's pickup box and
+  the crank target box is 0.26 m from it (audit 547 remeasure, still clear, no
+  overlap); 2.91 m from Wick. From 545's before-move spot (-5.65, 17.35) the bench
+  is now 3.6 m away. Correction (piece 548): the earlier 0.67 m figure was wrong.
 
 **Result.** `tests/island_hours_smoke.gd` headless on `86c7122`: **290 PASS, 0
 failures, exit 0** (545 final tree: 289 / 1). The same script's windowed `-Scenario`
@@ -96,12 +97,18 @@ console output `build/qa/546-suite.out`. No tracked file was edited during the r
 ## Not proven
 
 - The bench spot was not walked by hand with mouse and keyboard after the move; the
-  island_hours walk + ray checks and the stills stand in for that.
+  stills stand in for a look. `tests/island_hours_smoke.gd:313` teleports the explorer
+  2 m in front of the bench before its ray check (`bench + basis.z * 2 + 0.08`), so it
+  does not prove a walk. The walk check is `qa_falls_wheel_capture.gd:55` (`The player
+  can walk from the mill landing to Wick's bench`); its piece 548 result is in
+  `docs/548-d1-and-numbers.md` (`docs/qa/548-d1-and-numbers.md`).
 - The crank-third still is a steep top-down view when the child aims down 2 m from
   the bench; not judged by hand for feel.
-- The front stand (-1.16, 20.79) is 0.6 m from the foot of the mill steps; reachable
-  on grass (the island_hours walk to the bench and the chase-cam view pass), not
-  walked by hand.
+- The front stand (-1.16, 20.79) is 0.06 m in plan from the `FallsSteps` landing
+  collider (box 2.2 x 0.18 x 2.2 centred (0, y, 20.63); the bench body is 0.86 m from
+  it with no 3D overlap); not walked by hand. Walk-in reachability is not proven
+  without the `qa_falls_wheel_capture` walk check. Correction (piece 548): the
+  earlier 0.6 m from the mill steps and the "island_hours walk" claims were wrong.
 - Headless `qa_545_press_tolerance` failures and the headless `qa_540_prompt_order`
   hang in `_capture` are pre-existing run-mode limits of those two probes, not
   changed here (no probe edits in 546).
