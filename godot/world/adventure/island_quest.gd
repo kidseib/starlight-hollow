@@ -39,7 +39,10 @@ var target_node: Node3D
 var target_zap: ZapTarget
 ## 553: the target the current "Click ..." prompt names (null for any other
 ## prompt). Read by the Meadow prompt after `nearby_prompt` to name the press.
+## 555: the pill's own reach anchor and range for that target.
 var prompt_target: ZapTarget
+var prompt_anchor := Vector3.ZERO
+var prompt_range := 0.0
 var wheel: CountingWheel
 var chest_lid: Node3D
 var socket_nodes: Array[Node3D] = []
@@ -154,6 +157,8 @@ func _item_target(id: String) -> ZapTarget:
 
 func nearby_prompt(at: Vector3) -> String:
 	prompt_target = null
+	prompt_anchor = Vector3.ZERO
+	prompt_range = 0.0
 	if kind == "pattern" and is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 3.4:
 		return "✦  Listen to the stones" if complete else "✦  Hear the pattern here"
 	if complete:
@@ -168,6 +173,8 @@ func nearby_prompt(at: Vector3) -> String:
 			if explorer != null and explorer.using_whisk:
 				return "Q  Stow the Leafwhisk  •  then Click: place the %s page" % carrying_label()
 			prompt_target = target_zap
+			prompt_anchor = target_node.global_position
+			prompt_range = 5.0
 			return "Click  place the %s page on the Story Stage" % carrying_label()
 		if kind == "wheel":
 			if carrying.is_empty():
@@ -182,6 +189,8 @@ func nearby_prompt(at: Vector3) -> String:
 			if explorer != null and explorer.using_whisk:
 				return "Q  Stow the Leafwhisk  •  then Click: place the letter %s" % carrying_label()
 			prompt_target = target_zap
+			prompt_anchor = target_node.global_position
+			prompt_range = 5.0
 			return "Click  place the letter %s in the Sun Arch" % carrying_label()
 		if carrying.is_empty():
 			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
@@ -190,6 +199,8 @@ func nearby_prompt(at: Vector3) -> String:
 		# One wording serves both states and names the click and the chest.
 		if kind == "treasure":
 			prompt_target = target_zap
+			prompt_anchor = target_node.global_position
+			prompt_range = 5.0
 			return "Click  place the %s at the %s" % [carrying_label(), definition.get("target", {}).get("label", "chest")]
 		return "✦  Place the %s" % carrying_label()
 	for id: String in item_nodes:
@@ -204,6 +215,8 @@ func nearby_prompt(at: Vector3) -> String:
 				if explorer != null and explorer.using_whisk:
 					return "Q  Stow the Leafwhisk  •  then Click: pick up the %s page" % carrying_label(id)
 				prompt_target = _item_target(id)
+				prompt_anchor = node.global_position
+				prompt_range = 4.6
 				return "Click  pick up the %s page" % carrying_label(id)
 			if authored_rescues and kind == "letters":
 				return _authored_rescue_prompt(id)
@@ -238,6 +251,9 @@ func _authored_rescue_prompt(id: String) -> String:
 	if item_specs[id].get("whisk", false):
 		if explorer != null and explorer.using_whisk:
 			prompt_target = _item_target(id)
+			if item_nodes.has(id) and is_instance_valid(item_nodes[id]):
+				prompt_anchor = (item_nodes[id] as Node3D).global_position
+			prompt_range = 4.6
 			return "Click  zap the letter %s free" % label
 		return "Q  Leafwhisk  •  then Click: free the letter %s" % label
 	return "✦  Rescue the letter %s" % label

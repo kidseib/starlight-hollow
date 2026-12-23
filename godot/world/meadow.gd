@@ -3358,7 +3358,13 @@ func _update_prompt() -> void:
 	var message := ""
 	# 553: the target a "Click ..." pill names, handed to the explorer so the
 	# press lands on it even when a nearer clickable takes the centre ray.
+	# 555: clear the stored name first every frame, so a pill that clears or
+	# changes never leaves a stale target behind.
 	var named: ZapTarget = null
+	var named_anchor := Vector3.ZERO
+	var named_range := 0.0
+	if is_instance_valid(explorer):
+		explorer.clear_prompt_target()
 	# Piece 229: the dropped bundle asks for a held hand, and only while the child
 	# is beside it. It is the first thing asked, because standing next to it is the
 	# whole moment.
@@ -3393,6 +3399,8 @@ func _update_prompt() -> void:
 			else:
 				message = "Click  plant the Star Seed"
 				named = star_target
+				named_anchor = star_reward.position
+				named_range = 3.6
 	# 526: a Starberry names itself and the button within reach, in the opening
 	# arc too. "Click" is the game's word for the zap button (pad X, touch ✦).
 	if message.is_empty() and island.id != "meadow" and is_instance_valid(island.berry):
@@ -3403,9 +3411,11 @@ func _update_prompt() -> void:
 			else:
 				message = "Click  take the Starberry"
 				named = _berry_target()
+				named_anchor = island.berry.position
+				named_range = 4.2
 	if not message.is_empty():
 		hud.set_prompt(message, not _find_hands_owned())
-		_name_prompt(message, named)
+		_name_prompt(message, named, named_anchor, named_range)
 		return
 	if _opening_arc():
 		# 523/526: the Grove Letterling rescues and the Glade story pages must
@@ -3426,8 +3436,10 @@ func _update_prompt() -> void:
 			message = island.quest.nearby_prompt(explorer.position)
 			if not message.is_empty():
 				named = island.quest.prompt_target
+				named_anchor = island.quest.prompt_anchor
+				named_range = island.quest.prompt_range
 		hud.set_prompt(message, not _find_hands_owned())
-		_name_prompt(message, named)
+		_name_prompt(message, named, named_anchor, named_range)
 		return
 	if island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
@@ -3455,6 +3467,8 @@ func _update_prompt() -> void:
 			message = island.quest.nearby_prompt(explorer.position)
 			if not message.is_empty():
 				named = island.quest.prompt_target
+				named_anchor = island.quest.prompt_anchor
+				named_range = island.quest.prompt_range
 		if message.is_empty() and is_instance_valid(island.sluice):
 			message = island.sluice.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(star_finale):
@@ -3465,6 +3479,8 @@ func _update_prompt() -> void:
 			message = island.quest.nearby_prompt(explorer.position)
 			if not message.is_empty():
 				named = island.quest.prompt_target
+				named_anchor = island.quest.prompt_anchor
+				named_range = island.quest.prompt_range
 		if message.is_empty() and island.id == "meadow" and is_instance_valid(station):
 			if station.solved and explorer.position.distance_to(station.position) < 7.0:
 				message = "↻  Play again"
@@ -3482,13 +3498,19 @@ func _update_prompt() -> void:
 	# When the travel veil owns the hands (the child has left the zone), the
 	# prompt goes at once and is not held.
 	hud.set_prompt(message, not _find_hands_owned())
-	_name_prompt(message, named)
+	_name_prompt(message, named, named_anchor, named_range)
 
 
 ## 553: hand the explorer the target the pill names, when it names one.
-func _name_prompt(message: String, named: ZapTarget) -> void:
-	if is_instance_valid(explorer) and not message.is_empty() and named != null:
-		explorer.name_prompt_target(named)
+## 555: with the pill's own reach anchor and range so the explorer can check
+## the child is still inside it. Otherwise the name is cleared.
+func _name_prompt(message: String, named: ZapTarget, anchor := Vector3.ZERO, range_m := 0.0) -> void:
+	if not is_instance_valid(explorer):
+		return
+	if not message.is_empty() and named != null:
+		explorer.name_prompt_target(named, anchor, range_m)
+	else:
+		explorer.clear_prompt_target()
 
 
 func _berry_target() -> ZapTarget:

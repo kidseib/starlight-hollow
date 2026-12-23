@@ -102,8 +102,17 @@ var current_target: ZapTarget
 ## 553: the target the on-screen "Click ..." pill names, and the process frame
 ## it was named on. A press lands on it even when a nearer clickable takes the
 ## centre ray (the workshop ornament hooks stand in front of the Star Seed).
+## 555: the pill's own reach anchor and range, so the named target only wins
+## inside the pill's range, in front of the camera and in line of sight.
 var prompt_target: ZapTarget
 var prompt_target_frame := -100
+var prompt_target_anchor := Vector3.ZERO
+var prompt_target_range := 0.0
+## 555: the named target must sit within this many degrees of the camera
+## forward direction (30 deg, cos = 0.8660), and a line-of-sight blocker is
+## ignored only when its whole collision shape is at most 2.0 m across.
+const NAMED_PROMPT_COS := 0.8660254
+const NAMED_SMALL_PROP_MAX := 2.0
 ## 491: third-person shot point. `aim_point` is where the camera forward ray
 ## through the screen centre lands (a target, a blocking surface, or the range
 ## end); `aim_hit_valid` says the ray hit something, `aim_blocked` says a
@@ -1126,6 +1135,10 @@ func _physics_process(delta: float) -> void:
 	# named target also lands on it. First person is unchanged: there a blank ray
 	# still leaves the press to the 545 window.
 	var named := _named_prompt_target()
+	if named == null:
+		# 555: no valid named target now (used, out of range, turned away or
+		# blocked); drop the pointer so nothing stale survives this tick.
+		prompt_target = null
 	if named != null and named != target and (target != null or (third_person and aim_blocked)):
 		target = named
 		aim_blocked = false
@@ -1604,10 +1617,25 @@ func _switch_tool() -> void:
 
 
 ## 553: called by the prompt each frame it shows a "Click ..." pill that names
-## one target.
-func name_prompt_target(target: ZapTarget) -> void:
-	prompt_target = target
+## one target. 555: `anchor` is the pill's own reference point and `range_m`
+## its own reach; the target is only taken when it passes `_named_target_ok`
+## (in range, in front of the camera, in line of sight), otherwise the stored
+## target is cleared to null at once.
+func name_prompt_target(target: ZapTarget, anchor := Vector3.ZERO, range_m := 0.0) -> void:
+	prompt_target_anchor = anchor
+	prompt_target_range = range_m
 	prompt_target_frame = Engine.get_process_frames()
+	if _named_target_ok(target, anchor, range_m):
+		prompt_target = target
+	else:
+		prompt_target = null
+
+
+## 555: the pill cleared (or the item was used): forget the named target.
+func clear_prompt_target() -> void:
+	prompt_target = null
+	prompt_target_frame = -100
+	prompt_target_range = 0.0
 
 
 func _named_prompt_target() -> ZapTarget:
@@ -1615,9 +1643,111 @@ func _named_prompt_target() -> ZapTarget:
 		return null
 	if Engine.get_process_frames() - prompt_target_frame > 2:
 		return null
-	if not prompt_target.is_inside_tree() or prompt_target.collision_layer == 0:
+	if not _named_target_ok(prompt_target, prompt_target_anchor, prompt_target_range):
 		return null
 	return prompt_target
+
+
+## 555: the named target may win only when it is alive, inside the pill's own
+## horizontal range, within 30 degrees of the camera forward direction, and in
+## line of sight from the camera (small props and signs are ignored).
+func _named_target_ok(target: ZapTarget, anchor: Vector3, range_m: float) -> bool:
+	if target == null or not is_instance_valid(target):
+		return false
+	if not target.is_inside_tree() or target.collision_layer == 0:
+		return false
+	if range_m > 0.0:
+		var gap := global_position - anchor
+		if Vector2(gap.x, gap.z).length() >= range_m:
+			return false
+	var cam := camera.global_position
+	var to_target := target.global_position - cam
+	var dist := to_target.length()
+	if dist > 0.05:
+		var forward := -camera.global_basis.z
+		if forward.dot(to_target / dist) < NAMED_PROMPT_COS:
+			return false
+	return _named_line_of_sight(target)
+
+
+## 555: a second ray from the camera to the named target. It ignores only
+## small scenery (a collider whose whole shape is at most NAMED_SMALL_PROP_MAX
+## across on every axis: ornament hooks, learning signs, small props) and the
+## named target itself. Ground, walls, the Star Tree trunk and any other big
+## solid stop the line of sight.
+func _named_line_of_sight(target: ZapTarget) -> bool:
+	if not is_inside_tree() or get_world_3d() == null:
+		return false
+	var space := get_world_3d().direct_space_state
+	var from := camera.global_position
+	var to := target.global_position
+	var exclude: Array[RID] = [get_rid()]
+	for _step in 12:
+		var query := PhysicsRayQueryParameters3D.create(from, to, 3, exclude)
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			return true
+		var col: Object = hit.get("collider")
+		if col == target:
+			return true
+		if col is PhysicsBody3D and _is_small_scenery(col as PhysicsBody3D):
+			exclude.append((col as PhysicsBody3D).get_rid())
+			continue
+		return false
+	return false
+
+
+func _is_small_scenery(body: PhysicsBody3D) -> bool:
+	var biggest := 0.0
+	var found := false
+	var body_scale := body.global_transform.basis.get_scale().abs()
+	var body_max := maxf(body_scale.x, maxf(body_scale.y, body_scale.z))
+	for owner_id in body.get_shape_owners():
+		var xf: Transform3D = body.shape_owner_get_transform(owner_id)
+		var own := xf.basis.get_scale().abs()
+		var own_max := maxf(own.x, maxf(own.y, own.z))
+		for idx in body.shape_owner_get_shape_count(owner_id):
+			var shape: Shape3D = body.shape_owner_get_shape(owner_id, idx)
+			if shape == null:
+				return false
+			var ext := _shape_extent(shape)
+			var top := maxf(ext.x, maxf(ext.y, ext.z))
+			if top == INF:
+				return false
+			biggest = maxf(biggest, top * own_max * body_max)
+			found = true
+	return found and biggest <= NAMED_SMALL_PROP_MAX
+
+
+func _shape_extent(shape: Shape3D) -> Vector3:
+	if shape is BoxShape3D:
+		return (shape as BoxShape3D).size
+	if shape is SphereShape3D:
+		return Vector3.ONE * (shape as SphereShape3D).radius * 2.0
+	if shape is CapsuleShape3D:
+		var cap := shape as CapsuleShape3D
+		var wide := cap.radius * 2.0
+		return Vector3(wide, cap.height, wide)
+	if shape is CylinderShape3D:
+		var cyl := shape as CylinderShape3D
+		var wide := cyl.radius * 2.0
+		return Vector3(wide, cyl.height, wide)
+	if shape is ConvexPolygonShape3D:
+		return _points_extent((shape as ConvexPolygonShape3D).points)
+	if shape is ConcavePolygonShape3D:
+		return _points_extent((shape as ConcavePolygonShape3D).get_faces())
+	return Vector3.ONE * INF
+
+
+func _points_extent(points: PackedVector3Array) -> Vector3:
+	if points.is_empty():
+		return Vector3.ONE * INF
+	var lo := points[0]
+	var hi := points[0]
+	for p in points:
+		lo = lo.min(p)
+		hi = hi.max(p)
+	return hi - lo
 
 
 ## 545: the target a press counts for: the one under the reticle now, or the one
