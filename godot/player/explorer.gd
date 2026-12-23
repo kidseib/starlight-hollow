@@ -1191,6 +1191,9 @@ func _physics_process(delta: float) -> void:
 			if velocity.length() < 2.0:
 				play_interact()
 			if hit != null:
+				# 548: the press is spent on this target now; a kept press from
+				# an earlier off-target press must not fire a second action.
+				zap_buffer = 0.0
 				hit.zap()
 				_rumble(0.10, 0.18, 70)
 				zap_reach_left = 0.0
