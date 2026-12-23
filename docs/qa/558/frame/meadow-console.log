@@ -1,0 +1,11 @@
+frame run tag=meadow run=C:\Users\error\freebuff\build\qa\558-run\meadow at 17:58:48 UTC
+17:58:48 cache_before=False fixture=
+17:58:49 started pid=12900
+17:58:50 window_ready=True handle=11470596
+17:59:14 desktop top cpu: Freebuff(219405) RadeonSoftware(119109) Freebuff(89535) syncthing(18854) nyrna(8587)
+17:59:23 clicked Play (281,367)
+17:59:57 report 1 time=2026-12-23T09:59:54 | zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=58.0 process=23.56 ms physics=2.35 ms draw_calls=902 objects=1243
+18:00:12 report 2 time=2026-12-23T10:00:09 | zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.58 ms physics=1.92 ms draw_calls=902 objects=1333
+18:00:27 report 3 time=2026-12-23T10:00:24 | zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.49 ms physics=1.79 ms draw_calls=904 objects=1425
+18:00:27 processes_now=285
+18:00:27 cache_after_exists=True

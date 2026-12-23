@@ -1,0 +1,8 @@
+boot headless exit=0 stdout=11571 stderr=0
+boot headless lines ERROR=0 WARNING=0
+boot window exit=0 stdout=14053 stderr=0
+boot window lines ERROR=0 WARNING=0
+boot gl exit=0 stdout=3588 stderr=249
+boot gl lines ERROR=0 WARNING=0
+w-out files: 170-01-meadow-pads-sign.png, 170-02-meadow-sun-wheel-air.png, 170-03-falls-wide.png, 170-04-words-dusk.png, 170-05-words-night.png, 170-06-meadow-arrival.png, 170-07-market-path.png, 170-08-market-close.png, 170-09-bridge-lantern-lit.png, control.png, gl-dt.csv, start-picture.png
+BOOT_EXIT=0

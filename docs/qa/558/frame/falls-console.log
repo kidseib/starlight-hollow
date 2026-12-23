@@ -1,0 +1,11 @@
+frame run tag=falls run=C:\Users\error\freebuff\build\qa\558-run\falls at 18:00:39 UTC
+18:00:39 cache_before=False fixture=C:/Users/error/freebuff/build/qa/543-scratch/data/fixtures/falls-open.json
+18:00:40 started pid=10332
+18:00:41 window_ready=True handle=11536132
+18:00:53 desktop top cpu: Freebuff(219449) RadeonSoftware(119124) Freebuff(89556) syncthing(18855) nyrna(8588)
+18:00:56 clicked Play (281,367)
+18:01:28 report 1 time=2026-12-23T10:01:25 | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.69 ms physics=0.46 ms draw_calls=544 objects=805
+18:01:42 report 2 time=2026-12-23T10:01:39 | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.59 ms physics=1.58 ms draw_calls=544 objects=894
+18:01:57 report 3 time=2026-12-23T10:01:54 | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.51 ms physics=1.45 ms draw_calls=546 objects=985
+18:01:57 processes_now=285
+18:01:58 cache_after_exists=True
