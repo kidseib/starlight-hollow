@@ -1,0 +1,43 @@
+started pid=18160
+screen=1920x1080 rect=(-11,-45)-(1211,701) fg=84346660 game=84346660 match=True cursor=(960,525)
+fg=84346660 match=True
+clickat (281,367) sent=3 err=0
+clickat (281,367) sent=3 err=0
+fg=84346660 match=True
+key 79 vk=0x79
+key 52 vk=0x52
+key 45 vk=0x45
+key 50 vk=0x50
+key 4F vk=0x4F
+key 52 vk=0x52
+key 54 vk=0x54
+key return vk=0xD
+key 79 vk=0x79
+report 1 sent
+fg=84346660 match=True
+key 79 vk=0x79
+key 52 vk=0x52
+key 45 vk=0x45
+key 50 vk=0x50
+key 4F vk=0x4F
+key 52 vk=0x52
+key 54 vk=0x54
+key return vk=0xD
+key 79 vk=0x79
+report 2 sent
+fg=84346660 match=True
+key 79 vk=0x79
+key 52 vk=0x52
+key 45 vk=0x45
+key 50 vk=0x50
+key 4F vk=0x4F
+key 52 vk=0x52
+key 54 vk=0x54
+key return vk=0xD
+key 79 vk=0x79
+report 3 sent
+log narration-1798010553.log 0
+log report-1798010594.txt 1599
+log report-1798010616.txt 1599
+log report-1798010637.txt 1599
+done
