@@ -99,6 +99,11 @@ var look_finger := -1
 var zap_finger := -1
 var thumb := Vector2.ZERO
 var current_target: ZapTarget
+## 553: the target the on-screen "Click ..." pill names, and the process frame
+## it was named on. A press lands on it even when a nearer clickable takes the
+## centre ray (the workshop ornament hooks stand in front of the Star Seed).
+var prompt_target: ZapTarget
+var prompt_target_frame := -100
 ## 491: third-person shot point. `aim_point` is where the camera forward ray
 ## through the screen centre lands (a target, a blocking surface, or the range
 ## end); `aim_hit_valid` says the ray hit something, `aim_blocked` says a
@@ -1115,6 +1120,15 @@ func _physics_process(delta: float) -> void:
 		var hit_along := camera.global_position.distance_to(aim_point)
 		if hit_along < focus_along - 0.05:
 			aim_blocked = true
+	# 553: when the pill names the click ("Click  plant the Star Seed"), the aim
+	# resolves to that target rather than to a nearer clickable that takes the
+	# centre ray first. In third person a shot stopped by the scenery behind the
+	# named target also lands on it. First person is unchanged: there a blank ray
+	# still leaves the press to the 545 window.
+	var named := _named_prompt_target()
+	if named != null and named != target and (target != null or (third_person and aim_blocked)):
+		target = named
+		aim_blocked = false
 	# 491: when scenery blocks the camera ray before the look point, the shot
 	# hits that surface and never reaches a target behind it, so the near-miss
 	# cone does not run on a blocked shot.
@@ -1587,6 +1601,23 @@ func _switch_tool() -> void:
 	pending_zap = false
 	zap_buffer = 0.0
 	tool_changed.emit(using_whisk)
+
+
+## 553: called by the prompt each frame it shows a "Click ..." pill that names
+## one target.
+func name_prompt_target(target: ZapTarget) -> void:
+	prompt_target = target
+	prompt_target_frame = Engine.get_process_frames()
+
+
+func _named_prompt_target() -> ZapTarget:
+	if prompt_target == null or not is_instance_valid(prompt_target):
+		return null
+	if Engine.get_process_frames() - prompt_target_frame > 2:
+		return null
+	if not prompt_target.is_inside_tree() or prompt_target.collision_layer == 0:
+		return null
+	return prompt_target
 
 
 ## 545: the target a press counts for: the one under the reticle now, or the one

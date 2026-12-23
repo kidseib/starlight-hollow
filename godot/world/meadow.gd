@@ -3356,6 +3356,9 @@ func _place_find(node: Node3D) -> void:
 func _update_prompt() -> void:
 	explorer.glide_blocked = _glide_blocked()
 	var message := ""
+	# 553: the target a "Click ..." pill names, handed to the explorer so the
+	# press lands on it even when a nearer clickable takes the centre ray.
+	var named: ZapTarget = null
 	# Piece 229: the dropped bundle asks for a held hand, and only while the child
 	# is beside it. It is the first thing asked, because standing next to it is the
 	# whole moment.
@@ -3389,6 +3392,7 @@ func _update_prompt() -> void:
 				message = "Q  Stow the Leafwhisk  •  then Click: plant the Star Seed"
 			else:
 				message = "Click  plant the Star Seed"
+				named = star_target
 	# 526: a Starberry names itself and the button within reach, in the opening
 	# arc too. "Click" is the game's word for the zap button (pad X, touch ✦).
 	if message.is_empty() and island.id != "meadow" and is_instance_valid(island.berry):
@@ -3398,8 +3402,10 @@ func _update_prompt() -> void:
 				message = "Q  Stow the Leafwhisk  •  then Click: take the Starberry"
 			else:
 				message = "Click  take the Starberry"
+				named = _berry_target()
 	if not message.is_empty():
 		hud.set_prompt(message, not _find_hands_owned())
+		_name_prompt(message, named)
 		return
 	if _opening_arc():
 		# 523/526: the Grove Letterling rescues and the Glade story pages must
@@ -3418,7 +3424,10 @@ func _update_prompt() -> void:
 			message = island.regional_ending.prompt(explorer.position)
 		if message.is_empty() and island.id in ["grove", "words"] and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
+			if not message.is_empty():
+				named = island.quest.prompt_target
 		hud.set_prompt(message, not _find_hands_owned())
+		_name_prompt(message, named)
 		return
 	if island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
 		if explorer.position.distance_to(opening.current_position()) < 9.0:
@@ -3444,6 +3453,8 @@ func _update_prompt() -> void:
 				and explorer.current_target == island.quest.target_zap
 		if message.is_empty() and reticle_on_quest:
 			message = island.quest.nearby_prompt(explorer.position)
+			if not message.is_empty():
+				named = island.quest.prompt_target
 		if message.is_empty() and is_instance_valid(island.sluice):
 			message = island.sluice.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(star_finale):
@@ -3452,6 +3463,8 @@ func _update_prompt() -> void:
 			message = island.regional_ending.prompt(explorer.position)
 		if message.is_empty() and is_instance_valid(island.quest):
 			message = island.quest.nearby_prompt(explorer.position)
+			if not message.is_empty():
+				named = island.quest.prompt_target
 		if message.is_empty() and island.id == "meadow" and is_instance_valid(station):
 			if station.solved and explorer.position.distance_to(station.position) < 7.0:
 				message = "↻  Play again"
@@ -3469,6 +3482,22 @@ func _update_prompt() -> void:
 	# When the travel veil owns the hands (the child has left the zone), the
 	# prompt goes at once and is not held.
 	hud.set_prompt(message, not _find_hands_owned())
+	_name_prompt(message, named)
+
+
+## 553: hand the explorer the target the pill names, when it names one.
+func _name_prompt(message: String, named: ZapTarget) -> void:
+	if is_instance_valid(explorer) and not message.is_empty() and named != null:
+		explorer.name_prompt_target(named)
+
+
+func _berry_target() -> ZapTarget:
+	if not is_instance_valid(island) or not is_instance_valid(island.berry):
+		return null
+	for child in island.berry.get_children():
+		if child is ZapTarget:
+			return child
+	return null
 
 
 func _opening_arc() -> bool:

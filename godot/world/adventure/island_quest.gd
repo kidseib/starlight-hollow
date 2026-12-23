@@ -37,6 +37,9 @@ var item_specs: Dictionary = {}
 var item_nodes: Dictionary = {}
 var target_node: Node3D
 var target_zap: ZapTarget
+## 553: the target the current "Click ..." prompt names (null for any other
+## prompt). Read by the Meadow prompt after `nearby_prompt` to name the press.
+var prompt_target: ZapTarget
 var wheel: CountingWheel
 var chest_lid: Node3D
 var socket_nodes: Array[Node3D] = []
@@ -140,7 +143,17 @@ func tick(delta: float, player: Explorer) -> void:
 				ring.material_override = Scenery.material(Color("#ffb066"), 0.45)
 
 
+func _item_target(id: String) -> ZapTarget:
+	if not item_nodes.has(id) or not is_instance_valid(item_nodes[id]):
+		return null
+	for child in (item_nodes[id] as Node).get_children():
+		if child is ZapTarget:
+			return child
+	return null
+
+
 func nearby_prompt(at: Vector3) -> String:
+	prompt_target = null
 	if kind == "pattern" and is_instance_valid(target_node) and at.distance_to(target_node.global_position) < 3.4:
 		return "✦  Listen to the stones" if complete else "✦  Hear the pattern here"
 	if complete:
@@ -154,6 +167,7 @@ func nearby_prompt(at: Vector3) -> String:
 				return "✦  Bring a story page to the Story Stage"
 			if explorer != null and explorer.using_whisk:
 				return "Q  Stow the Leafwhisk  •  then Click: place the %s page" % carrying_label()
+			prompt_target = target_zap
 			return "Click  place the %s page on the Story Stage" % carrying_label()
 		if kind == "wheel":
 			if carrying.is_empty():
@@ -167,6 +181,7 @@ func nearby_prompt(at: Vector3) -> String:
 				return "✦  Bring a lost letter to the Sun Arch"
 			if explorer != null and explorer.using_whisk:
 				return "Q  Stow the Leafwhisk  •  then Click: place the letter %s" % carrying_label()
+			prompt_target = target_zap
 			return "Click  place the letter %s in the Sun Arch" % carrying_label()
 		if carrying.is_empty():
 			return "✦  Bring a lost piece to the %s" % definition.get("target", {}).get("label", "meeting place")
@@ -174,6 +189,7 @@ func nearby_prompt(at: Vector3) -> String:
 		# alpha.7), so a click places the shell with the Leafwhisk out or stowed.
 		# One wording serves both states and names the click and the chest.
 		if kind == "treasure":
+			prompt_target = target_zap
 			return "Click  place the %s at the %s" % [carrying_label(), definition.get("target", {}).get("label", "chest")]
 		return "✦  Place the %s" % carrying_label()
 	for id: String in item_nodes:
@@ -187,6 +203,7 @@ func nearby_prompt(at: Vector3) -> String:
 			if kind == "story":
 				if explorer != null and explorer.using_whisk:
 					return "Q  Stow the Leafwhisk  •  then Click: pick up the %s page" % carrying_label(id)
+				prompt_target = _item_target(id)
 				return "Click  pick up the %s page" % carrying_label(id)
 			if authored_rescues and kind == "letters":
 				return _authored_rescue_prompt(id)
@@ -220,6 +237,7 @@ func _authored_rescue_prompt(id: String) -> String:
 			return "↑  Hop onto the spring cap: free the letter N"
 	if item_specs[id].get("whisk", false):
 		if explorer != null and explorer.using_whisk:
+			prompt_target = _item_target(id)
 			return "Click  zap the letter %s free" % label
 		return "Q  Leafwhisk  •  then Click: free the letter %s" % label
 	return "✦  Rescue the letter %s" % label
