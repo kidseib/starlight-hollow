@@ -1,0 +1,40 @@
+packed 523 exit=0 sec=58 stderr=0 :: G523 DONE checks=67 failures=0 | QA qa_523_packed: 67 check(s), 0 failure(s), 55 s
+  still 523-carry-s.png
+  still 523-cue-s-from-path.png
+  still 523-grove-card-complete.png
+  still 523-prompt-n.png
+  still 523-prompt-s-whisk.png
+  still 523-prompt-s.png
+  still 523-prompt-u.png
+packed 526 exit=1 sec=134 stderr=2930 :: G526 DONE checks=81 failures=5 | QA qa_526_packed: 81 check(s), 5 failure(s), 132 s
+  still 526-falls-bank-stop.png
+  still 526-falls-berry-approach.png
+  still 526-falls-berry-taken.png
+  still 526-falls-hub-berry.png
+  still 526-glade-after-place.png
+  still 526-glade-card.png
+  still 526-glade-page-6m.png
+  still 526-glade-page-8m.png
+  still 526-glade-page-prompt.png
+  still 526-glade-stage-prompt.png
+  still 526-grove-carry-s-prompt.png
+  still 526-grove-south-arch.png
+  still 526-grove-south-east-arch.png
+  still 526-meadow-card-after-plant.png
+  still 526-meadow-card-arrival.png
+  still 526-meadow-card-seed.png
+  still 526-meadow-plant-prompt.png
+  still 526-meadow-whisk-answer.png
+packed 536 exit=0 sec=54 stderr=0 :: G536 DONE checks=36 failures=0 | QA qa_536_stone_words_packed: 36 check(s), 0 failure(s), 52 s
+  still 536-lantern-stones-front.png
+packed 537 exit=0 sec=32 stderr=0 :: G537 DONE checks=26 failures=0 | QA qa_537_sluice_aim_packed: 26 check(s), 0 failure(s), 30 s
+  still probe-537-sluice-open.png
+packed 538 exit=0 sec=34 stderr=0 :: G538 DONE checks=25 failures=0 | QA qa_538_wheel_done_packed: 25 check(s), 0 failure(s), 32 s
+  still probe-538-sluice-open-behind-wheel.png
+packed 540p exit=0 sec=29 stderr=0 :: G540 DONE checks=24 failures=0 | QA qa_540_prompt_order_packed: 24 check(s), 0 failure(s), 27 s
+  still probe-540-wheel-prompt.png
+packed 540c exit=0 sec=42 stderr=0 :: G540C DONE checks=46 failures=0 | QA qa_540_cascade_cam_packed: 46 check(s), 0 failure(s), 40 s
+  still probe-540-deck.png
+  still probe-540-landing.png
+packed 541 exit=0 sec=93 stderr=0 :: QA qa_541_cam_occluders_packed: 11 check(s), 0 failure(s), 91 s
+EXIT=0

@@ -1,0 +1,347 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=5
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=20
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=226.2
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=runner sized it window=1200x690 project=(1280, 720)
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PERF control total=4 veil=-1 started=13432
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002592 source=measured window_scale=1.0417 sensitivity=1.00
+PASS: the fixture loads into Tallybrook Falls (got 'falls')
+PASS: the fixture keeps the opening arc open (the 525 state)
+PASS: D11: the Falls Starberry is present at load
+G526 BERRY at=(15.2, 1.63, 6.6) ground=0.197 height=1.43 hover_y=1.45
+PASS: D11: the berry stands at the quest spot ([15.2, 0.0, 6.6])
+PASS: D11: the berry floats at child reach (1.43 m above the ground)
+G526 BERRY_SOIL first_hit=Walkable_col gap=0.00
+PASS: D11: the berry stands on open ground, not inside a prop (top 0.00 m over the terrain)
+PASS: D11: the berry has its cue with a ring and a three-orb wisp (4 meshes)
+PASS: D11: the berry cue materials depth-test
+PASS: D11: the berry carries a ZapTarget so a click can take it
+G526 BERRY_HUB eye=(6.8, 1.92, 15.2) blocked_by='' on_screen=true at=(576.0, 335.0)
+PASS: D11: nothing stands between the hub deck entry and the berry (hit '')
+PASS: D11: the berry is on screen from the hub deck entry ((576.0, 335.0))
+G526 BERRY_HUB_EXTRA eye=(6.8, 0.0, 10.6) blocked_by='FallsTwinCascade'
+G526 BERRY_HUB_EXTRA eye=(0.0, 0.0, 19.0) blocked_by='FallsTwinCascade'
+G526 BERRY_PROMPT text='Click  take the Starberry' gap=3.60 on_screen=true
+PASS: D11: the prompt at the berry names the button and the act ('Click  take the Starberry')
+PASS: D11: the berry is on screen from the approach stand
+PASS: D11: the pad prompt maps Click to X ('X  take the Starberry')
+G526 BERRY_AIM target=@StaticBody3D@2961:<StaticBody3D#479476071020>
+PASS: D11: the aim ray at the berry hits its ZapTarget
+PASS: D11: E takes the Starberry (berry_collected fired)
+PASS: D11: the Falls star is recorded in the save
+PASS: D11: the berry leaves the world once taken
+ROUTE_RUN reset
+PASS: D13: the Falls pool has a layer-16 bank guard the walking body collides with
+PASS: D13: the Explorer's walking body collides with the Falls bank guard
+PASS: D13: the aim ray is not blocked by the Falls bank guard
+G526 POOL start=(-2.6, 0.0, 16.2) rim_before=1.59 end=(-3.8, 0.3, 16.4) rim_after=1.22 walked=1.19
+PASS: D13: the child really walked toward the pool (1.19 m)
+PASS: D13: the child is stopped at the pool bank, outside the water rim (elliptical rim ratio 1.22)
+G526 QUIET reached=true
+G526 IDLE guide_time=4.10 events=0
+PASS: D12: the idle timer still refreshes the guide marker (guide_time 4.10)
+PASS: D12: the idle timer does not speak the goal line again (0 lines)
+PASS: D12: a second idle cycle is still silent (0 lines)
+ROUTE_RUN reset
+G526 REPLAY events=2 ids=["call-site-05b38371:queued", "call-site-05b38371.ogg:playing"]
+PASS: D12: R still speaks the guide line when the child asks for it
+PASS: the fixture starts with the Star Seed already planted
+CACHE221 keep zone=falls cached=2 alive=2 mem_mb=283.9
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StaticGeometryBatch: Puzzle0Closed 17 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle0Open 18 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle4Closed 18 meshes -> 16 draw(s)
+StageStaticBatch zone=words: 7 group(s), 131 source mesh(es) -> 57 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=5
+GROUP265 build=curios zone=words ms=24
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=418
+CACHE221 miss zone=words mem_mb=313.5
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@3701 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@3701 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1719 from=(16.0,-30.3)
+PASS: the probe travels into Storysong Glade
+PASS: D14: the Glade story quest is live and unfinished
+G526 CARD tag=glade-load active=true title='Storysong Glade' objective='Find 3 story pages' step='Pages 0/3' prompt='' target=(-9.0, 1.26, 24.0) arrow=true rect=[P: (18.0, 18.0), S: (250.0, 128.0)]
+PASS: D14: the Glade task card is drawn on load-in
+PASS: D14: card title reads 'Storysong Glade' (got 'Storysong Glade')
+PASS: D14: the goal line is non-empty and plain ('Find 3 story pages')
+PASS: D14: live progress reads 'Pages 0/3' (got 'Pages 0/3')
+PASS: D14: the edge arrow is armed in the Glade
+PASS: D14: the guide arrow targets the first page (words-page-sun)
+G526 GLADE_LOG entry_events=2 story_flag=true recent=["falls/:cancelled", "words/opening-lantern-words:queued", "words/opening-lantern-words.ogg:playing", "words/chapter93-story-guide:queued", "words/chapter93-story-guide.ogg:playing"]
+PASS: D14: the narration log gets a Glade entry on entry (["words/chapter93-story-guide", "words/chapter93-story-guide.ogg"])
+PASS: D14: the sun page is in the Glade
+G526 PAGE_CUE meshes=17 depth=true glyph_width=1.12 wisp=true
+PASS: D14: the page carries the ring and the three-orb wisp cue (17 meshes)
+PASS: D14: the page cue depth-tests like any prop
+PASS: D14: the page picture on its card face is 1.12 m wide
+G526 PAGE_FAR px=61.7 on_screen=true at=(576.0, 330.0)
+PASS: D14: the page picture reads from 8.5 m (62 px wide on screen)
+G526 PAGE_NEAR px=81.7 on_screen=true
+PASS: D14: the page picture reads from 6.5 m (82 px wide on screen)
+ROUTE_RUN reset
+G526 PAGE_PROMPT text='Click  pick up the sun page'
+PASS: D14: the page prompt names the button and the act ('Click  pick up the sun page')
+PASS: D14: the aim ray at the sun page hits its target
+G526 CARD tag=glade-carry active=true title='Storysong Glade' objective='Find 3 story pages' step='Pages 0/3' prompt='' target=(-9.0, 1.13, 24.0) arrow=true rect=[P: (18.0, 18.0), S: (250.0, 128.0)]
+G526 STAGE_PROMPT text='Γ£ª  Bring a story page to the Story Stage'
+G526 CARD tag=glade-placed active=true title='Storysong Glade' objective='Find 3 story pages' step='Pages 0/3' prompt='' target=(-9.0, 1.11, 24.0) arrow=true rect=[P: (18.0, 18.0), S: (250.0, 128.0)]
+PASS: D14: the guide arrow moves to the next page (words-page-sun)
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=358.1
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=12
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=362
+CACHE221 miss zone=meadow mem_mb=369.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: the probe travels into Sunbeam Meadow
+PASS: the fixture arrives in the Meadow with the Star Seed planted
+G526 CARD tag=meadow-arrival active=true title='Sunbeam Meadow' objective='Visit Pattern Peaks' step='Starberries 2/5' prompt='' target=(30.0, 1.3, -16.0) arrow=true rect=[P: (18.0, 18.0), S: (258.0, 128.0)]
+PASS: D5: the Meadow task card is drawn on arrival
+PASS: D5: card title reads 'Sunbeam Meadow' (got 'Sunbeam Meadow')
+G526 MEADOW next_island=peaks stars='Starberries 2/5'
+PASS: D5: after planting, the goal names the next land ('Visit Pattern Peaks')
+PASS: D5: the card carries live progress ('Starberries 2/5', expected 'Starberries 2/5')
+PASS: D5: the Meadow edge arrow is armed
+G526 MEADOW lands objective='The lands are open! Follow an arch' step='ΓÿÇ 3 of 3 sunbeams lit' opening='The lands are open! Follow an arch' open_step='ΓÿÇ 3 of 3 sunbeams lit'
+PASS: D5/495: the open-lands window keeps the opening guide text ('The lands are open! Follow an arch' / 'ΓÿÇ 3 of 3 sunbeams lit')
+G526 CARD tag=meadow-seed active=true title='Sunbeam Meadow' objective='Plant the Star Seed at the Star Tree' step='Star Seed 1/1' prompt='' target=(0.0, 0.26, 9.599999) arrow=true rect=[P: (18.0, 18.0), S: (364.0, 128.0)]
+PASS: D5: carrying the Seed, the goal is to plant it ('Plant the Star Seed at the Star Tree')
+PASS: D5: carrying the Seed, the counter reads 'Star Seed 1/1' (got 'Star Seed 1/1')
+PASS: D5: the arrow points at the Star Seed plant spot
+G526 PLANT_PROMPT text='Click  plant the Star Seed' reward_at=(0.0, -0.54, 9.599999)
+PASS: D6: the plant spot has a named prompt ('Click  plant the Star Seed')
+PASS: D6: Q brings out the Leafwhisk
+G526 PLANT_WHISK_PROMPT text='Q  Stow the Leafwhisk  ΓÇó  then Click: plant the Star Seed' using_whisk=true rose=true
+PASS: D6: with the whisk out, the prompt says to stow it first ('Q  Stow the Leafwhisk  ΓÇó  then Click: plant the Star Seed')
+G526 PLANT_WHISK events=2 has_planted=false
+PASS: D6: a Leafwhisk swing does not plant the Seed (the blaster still plants it)
+PASS: D6: the whisk swing at the plant spot is answered ('The Star Seed needs the Starbolt')
+PASS: D6: Q switches back to the Starbolt
+PASS: D6: with the blaster out, the prompt reads 'Click  plant the Star Seed' ('Click  plant the Star Seed')
+G526 PLANT_AIM target=@StaticBody3D@5493:<StaticBody3D#1977127817463>
+PASS: D6: Click with the Starbolt plants the Star Seed
+G526 CARD tag=meadow-after-plant active=true title='Sunbeam Meadow' objective='Visit Pattern Peaks' step='Starberries 2/5' prompt='' target=(30.0, 1.3, -16.0) arrow=true rect=[P: (18.0, 18.0), S: (258.0, 128.0)]
+PASS: D5: after planting, the card goal is the next land ('Visit Pattern Peaks')
+PASS: D5: after planting, the counter reads 'Starberries 2/5' ('Starberries 2/5')
+G526 GROVE_CLEAN items=["falls-paddle-one", "falls-paddle-two", "falls-paddle-three"] rescue_u=false rescue_s=false
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=385.6
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=2
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=92
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=355
+StaticGeometryBatch: @Node3D@6499 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6596 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6601 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6606 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6611 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@6686 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6687 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6697 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@6762 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6765 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6777 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6803 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6804 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6849 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=421.3
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: the probe travels into Letterleaf Grove
+PASS: D8: the Grove letter quest starts unfinished
+G526 GROVE_CARRY carrying=grove-letter-s check=grove-letter-u done=["grove-letter-s:true", "grove-letter-u:false", "grove-letter-n:false"]
+G526 D8_PROMPT text='Γ£ª  Place the letter S in the Sun Arch first'
+PASS: D8: with S carried, the prompt names what is missing ('Γ£ª  Place the letter S in the Sun Arch first')
+PASS: D8: the old 'Find the letter S first' wording is gone
+G526 D8_DEBUG entries=["grove-letter-s", "grove-letter-u", "grove-letter-n"] done_u=false done_s=true ordered=true story_quest=true
+G526 D8_LISTEN lines='Place the letter S in the Sun Arch first.' gap=4.00 carrying=grove-letter-s nearest_lesson=false busy=false r_events=[]
+PASS: D8: Listen beside U says to place S in the Sun Arch first ('Place the letter S in the Sun Arch first.')
+G526 D9_TREES aisle=0 nearest_south_frame=8.68 list=[]
+PASS: D9: no tree stands in the Grove's south aisle to the Sun Arch ([])
+G526 D9_RAYS blocked=[]
+PASS: D9: the Sun Arch sockets answer the ray from every south approach stand ([])
+PASS: D9: the Sun Arch is on screen from the south path
+G526 DONE checks=81 failures=5
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=310.8
+QA qa_526_packed: 81 check(s), 5 failure(s), 132 s
