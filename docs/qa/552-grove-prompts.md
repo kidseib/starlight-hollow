@@ -153,7 +153,7 @@ about a first press there. See §6 for the defect note.
 
 ## 7. Suite on the final tree
 
-SUITE_PLACEHOLDER — run on the clean record commit; numbers added in the follow-up commit.
+Full suite on the clean record commit `cc8b3dd` (`godot/tools/qa/windows/qa.ps1 -Out build/qa/552-suite`, summary `godot/build/qa/552-suite/suite-summary.txt`): **SUITE PASSED, entries=98, pass-lines=4624, fail-lines=0, exit=0, tree=clean, commit=cc8b3dd8983014d22c5b2e9b22cabefeeadcd2d5**, suite run stamped `2026-12-23 10:47:40 UTC`. All 98 entries ok (one `guard_fixture` designed loud crash, exit 1, 2 failures, as in every run); no FAIL entry line. These numbers were read back in piece 553; they match what 552 reported (SUITE PASSED, exit 0, 98/98 entries ok) — 552 had only left the numbers unwritten.
 
 ## 8. Not done / not proven
 
