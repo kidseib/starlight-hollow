@@ -1,0 +1,15 @@
+Frame reports of godot-alpha.11.94 (sealed Desktop EXE, scratch copies)
+Run root: C:\Users\error\freebuff\build\qa\562-run\<land>
+Window: windowed D3D12 1200x690 at (0,0), 60 Hz vsync, audio driver Dummy, dev profile (data/developer.enabled) only for the report command
+Cache: absent at launch (cache_before=False), present after the run (cache_after_exists=True) in both lands
+Desktop: idle (top CPU at the reading: Freebuff, RadeonSoftware, syncthing, nyrna; Meadow 280 processes, Falls 281)
+
+meadow (fresh save, Play clicked 22:54:19 UTC):
+  report 1 time=2026-12-23T14:54:50 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.81 ms physics=2.49 ms draw_calls=902 objects=1243
+  report 2 time=2026-12-23T14:55:11 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.59 ms physics=1.72 ms draw_calls=902 objects=1333
+  report 3 time=2026-12-23T14:55:32 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.47 ms physics=2.22 ms draw_calls=904 objects=1425
+
+falls (fixture falls-open.json as dev save slot 0, Play clicked 22:55:52 UTC):
+  report 1 time=2026-12-23T14:56:23 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.46 ms physics=1.72 ms draw_calls=544 objects=805
+  report 2 time=2026-12-23T14:56:44 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.43 ms physics=1.35 ms draw_calls=544 objects=894
+  report 3 time=2026-12-23T14:57:05 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.42 ms physics=1.24 ms draw_calls=546 objects=985

@@ -1,0 +1,11 @@
+frame run tag=falls run=C:\Users\error\freebuff\build\qa\562-run\falls at 22:55:37 UTC
+22:55:37 cache_before=False fixture=C:/Users/error/freebuff/build/qa/543-scratch/data/fixtures/falls-open.json
+22:55:38 started pid=16880
+22:55:38 window_ready=True handle=23070688
+22:55:50 desktop top cpu: Freebuff(227148) RadeonSoftware(121192) Freebuff(92982) syncthing(19222) nyrna(8754)
+22:55:52 clicked Play (281,367)
+22:56:26 report 1 System.Object[] | System.Object[] | System.Object[]
+22:56:47 report 2 System.Object[] | System.Object[] | System.Object[]
+22:57:07 report 3 System.Object[] | System.Object[] | System.Object[]
+22:57:08 processes_now=281
+22:57:08 cache_after_exists=True

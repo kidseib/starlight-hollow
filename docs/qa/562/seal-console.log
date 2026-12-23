@@ -1,0 +1,41 @@
+SEAL files=30 bytes=224922652 sums=29
+ASSET_CREDITS.md
+BUILD.txt
+BUILD-NOTES.md
+DEVELOPER-CONSOLE.md
+licenses\Apache-2.0.txt
+licenses\CC0-1.0.txt
+licenses\LICENSE-DejaVu.txt
+licenses\MIT-Godot.txt
+licenses\MIT-StarlightHollow.txt
+licenses\OFL-Fredoka.txt
+licenses\OFL-Nunito.txt
+logs\build.log
+logs\gl-fallback.log
+logs\headless.log
+logs\suite-summary.txt
+logs\window.log
+PORTABLE-SAVES.md
+RUNTIME_CREDITS.md
+SHA256SUMS
+StarlightHollow.exe
+START-HERE.txt
+stills\170-01-meadow-pads-sign.png
+stills\170-02-meadow-sun-wheel-air.png
+stills\170-03-falls-wide.png
+stills\170-04-words-dusk.png
+stills\170-05-words-night.png
+stills\170-06-meadow-arrival.png
+stills\170-07-market-path.png
+stills\170-08-market-close.png
+stills\170-09-bridge-lantern-lit.png
+seal  C:\Users\error\freebuff\projects\starlight-build-11.94\godot\build\windows-11.94-final
+present  logs/headless.log         11,562 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           13,954 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,588 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,084 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check exit=0

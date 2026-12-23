@@ -1,0 +1,12 @@
+folder files=30 bytes=224922652 exe_bytes=208659984 exe_sha256=b35c61cb4829d93beefea8f6ec377170aca4f192617e82ed3d3dbdcb4345d909
+BUILD.txt: godot-alpha.11.94 | StarlightHollow.exe | 208659984 bytes | 2026-12-23 22:36 UTC
+seal  C:\Users\error\Desktop\StarlightHollow-11.94-2026-12-23
+present  logs/headless.log         11,562 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           13,954 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,588 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,084 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal exit=0

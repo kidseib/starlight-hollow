@@ -1,0 +1,11 @@
+frame run tag=meadow run=C:\Users\error\freebuff\build\qa\562-run\meadow at 22:54:03 UTC
+22:54:03 cache_before=False fixture=
+22:54:04 started pid=25992
+22:54:05 window_ready=True handle=23005152
+22:54:17 desktop top cpu: Freebuff(227111) RadeonSoftware(121182) Freebuff(92963) syncthing(19221) nyrna(8754)
+22:54:19 clicked Play (281,367)
+22:54:53 report 1 System.Object[] | System.Object[] | System.Object[]
+22:55:14 report 2 System.Object[] | System.Object[] | System.Object[]
+22:55:35 report 3 System.Object[] | System.Object[] | System.Object[]
+22:55:36 processes_now=280
+22:55:36 cache_after_exists=True

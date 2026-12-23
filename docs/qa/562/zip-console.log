@@ -1,0 +1,10 @@
+ZIP C:/Users/error/freebuff/projects/starlight-build-11.94/godot/build/StarlightHollow-ally-11.94.zip entries=30 bytes=148663234 sha256=62d40acea409c7f2c6f27752e681743a54d78c6e6e5a6bb865fc402bc3878625 backslashes=0 dirs=0 size_mismatches=0
+desktop files=30 bytes=224920256 path=C:/Users/error/Desktop/StarlightHollow-11.93-2026-12-23
+Test-Path : Cannot bind argument to parameter 'LiteralPath' because it is an empty string.
+At C:\Users\error\freebuff\projects\starlight-build-11.94\godot\build\qa\562-tools\zip.ps1:39 char:28
++ if (Test-Path -LiteralPath $DesktopZip) {
++                            ~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Test-Path], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorEmptyStringNotAllowed,Microsoft.PowerShell.Commands.Test 
+   PathCommand
+ 

@@ -1,0 +1,12 @@
+packed 553 exit=0 sec=8 stderr=133 :: QA qa_553_d29_star_seed_packed: 19 check(s), 0 failure(s), 6 s
+packed 555front exit=0 sec=13 stderr=133 :: QA qa_555_d30_named_front_packed: 28 check(s), 0 failure(s), 10 s
+packed 555berry exit=0 sec=13 stderr=0 :: QA qa_555_d30_falls_berry_packed: 23 check(s), 0 failure(s), 10 s
+packed 555clear exit=0 sec=9 stderr=133 :: QA qa_555_d31_named_clear_packed: 17 check(s), 0 failure(s), 6 s
+packed 556d32 exit=0 sec=56 stderr=0 :: QA qa_556_d32_back_turn_packed: 41 check(s), 0 failure(s), 53 s
+packed 556d33 exit=0 sec=16 stderr=0 :: QA qa_556_d33_small_solid_packed: 20 check(s), 0 failure(s), 13 s
+packed 560d34 exit=0 sec=10 stderr=0 :: QA qa_560_d34_cove_pill_packed: 16 check(s), 0 failure(s), 7 s
+packed 560d35 exit=0 sec=18 stderr=0 :: QA qa_560_d35_hourglass_hint_packed: 20 check(s), 0 failure(s), 16 s
+packed 560d36 exit=0 sec=13 stderr=133 :: QA qa_560_d36_berry_caption_packed: 18 check(s), 0 failure(s), 10 s
+packed 540 exit=0 sec=30 stderr=0 :: G540 DONE checks=24 failures=0 | QA qa_540_prompt_order_packed: 24 check(s), 0 failure(s), 27 s
+packed 541 exit=0 sec=92 stderr=0 :: QA qa_541_cam_occluders_packed: 11 check(s), 0 failure(s), 88 s
+PROBES_EXIT=0

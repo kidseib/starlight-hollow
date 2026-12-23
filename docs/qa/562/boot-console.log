@@ -1,0 +1,2 @@
+w-out files: 170-01-meadow-pads-sign.png, 170-02-meadow-sun-wheel-air.png, 170-03-falls-wide.png, 170-04-words-dusk.png, 170-05-words-night.png, 170-06-meadow-arrival.png, 170-07-market-path.png, 170-08-market-close.png, 170-09-bridge-lantern-lit.png
+BOOT_EXIT=boot headless exit=0 stdout=11562 stderr=0 out-bad=0 stderr-bad=0 0,boot window exit=0 stdout=13954 stderr=133 out-bad=0 stderr-bad=1 0,boot gl exit=0 stdout=3588 stderr=0 out-bad=0 stderr-bad=0 0
