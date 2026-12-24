@@ -1,0 +1,9 @@
+qa_571_l1_words_pills EXIT=0 QA qa_571_l1_words_pills: 15 check(s), 0 failure(s), 23 s
+qa_571_l1_grove_pills EXIT=0 QA qa_571_l1_grove_pills: 11 check(s), 0 failure(s), 14 s
+qa_571_l1_cove_chest EXIT=0 QA qa_571_l1_cove_chest: 11 check(s), 0 failure(s), 15 s
+qa_571_l1_meadow_pills EXIT=0 QA qa_571_l1_meadow_pills: 17 check(s), 0 failure(s), 22 s
+qa_571_l3_cut_speech EXIT=0 QA qa_571_l3_cut_speech: 15 check(s), 0 failure(s), 20 s
+qa_571_l4_block_wording EXIT=0 QA qa_571_l4_block_wording: 15 check(s), 0 failure(s), 12 s
+qa_571_l5_seed_whisk_target EXIT=0 QA qa_571_l5_seed_whisk_target: 10 check(s), 0 failure(s), 13 s
+qa_571_l6_bell_field EXIT=1 QA qa_571_l6_bell_field: 10 check(s), 1 failure(s), 18 s
+DONE

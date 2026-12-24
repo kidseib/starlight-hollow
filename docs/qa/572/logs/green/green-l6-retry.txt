@@ -1,0 +1,6 @@
+qa_571_l6_bell_field EXIT=0 QA qa_571_l6_bell_field: 10 check(s), 0 failure(s), 14 s
+DONE
+qa_571_l6_bell_field EXIT=0 QA qa_571_l6_bell_field: 10 check(s), 0 failure(s), 15 s
+DONE
+qa_571_l6_bell_field EXIT=1 QA qa_571_l6_bell_field: 10 check(s), 1 failure(s), 15 s
+DONE

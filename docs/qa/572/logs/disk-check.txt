@@ -1,0 +1,4 @@
+On-disk check of the kept hard-check save slots (outside Godot, by shell):
+qa-1798116674-9780-0.json 2659 bytes bell_hint/until_msec matches: 0
+qa-1798116674-9780-1.json 2659 bytes bell_hint/until_msec matches: 0
+keys: {"arbor":0,"bundles":{"dust":0,"mote":0,"petal":0},"collected":["meadow:9","meadow:1","meadow:4","meadow:10","meadow:16","grove:25","grove:3","grove:9","grove:8","grove:5","grove:16","grove:10","grove:11","grove:15","meadow:0","falls:15","falls:3","meadow:3","meadow:15","falls:18","falls:9","falls:5","meadow:11","words:0","words:22","words:6","words:12","peaks:2","peaks:13","peaks:3","cove:1","cov
