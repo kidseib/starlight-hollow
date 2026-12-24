@@ -1,0 +1,118 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=341
+CACHE221 miss zone=meadow mem_mb=182.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=49
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=23.0 draws=143 prims=563250 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=12.2 draws=154 prims=567268 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=38
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=361
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.6
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=130
+PERF warm previews=85
+PERF warmup total=695
+PERF control total=4489 veil=695 started=9156
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+SPEECH321 env no_voice=false text_only=false zone=meadow
+SPEECH321_RECORD step=1 policy=CUT clip=meadow-arch slots=2 at_ms=1
+SPEECH321_STATE step=1 policy=CUT clip=meadow-arch caption='Choose a glowing arch. Each one leads somewhere new.' caption_time=3.709 want_hold=3.809 clip_len=3.459 card=true voice_playing=true queue=0 at_ms=99
+PASS: Step 1 shows the caption text it should
+PASS: Step 1 holds the caption for 3.81 s (3.71 left when read)
+PASS: Step 1 draws the caption card
+SPEECH321_RECORD step=2 policy=WAIT clip=call-site-33a3f8f5 slots=3 at_ms=105
+SPEECH321_QUEUE step=2 policy=WAIT clip=call-site-33a3f8f5 queue=1 caption='Choose a glowing arch. Each one leads somewhere new.' caption_time=3.609 playing_clip=meadow-arch.ogg at_ms=195
+PASS: Step 2 queues the waiting line (1 on the queue)
+PASS: Step 2 keeps the first caption on screen
+PASS: Step 2 keeps the first caption's hold (3.61 left, want 3.81)
+PASS: Step 2 lets the first line keep the voice
+ROUTE_RUN reset
+SPEECH321_STATE step=3 policy=WAIT clip=call-site-33a3f8f5 caption='Explore this island. Find a glowing sign, listen to Honey, and zap your answer.' caption_time=0.000 want_hold=5.874 clip_len=5.524 card=false voice_playing=false queue=0 at_ms=12242
+PASS: Step 3 shows the caption text it should
+SPEECH321_RECORD step=4 policy=FORCE clip=pattern-again slots=3 at_ms=12264
+SPEECH321_STATE step=4 policy=FORCE clip=pattern-again caption='Now you! Same order!' caption_time=2.322 want_hold=2.421 clip_len=2.071 card=true voice_playing=true queue=0 at_ms=12351
+PASS: Step 4 shows the caption text it should
+PASS: Step 4 holds the caption for 2.42 s (2.32 left when read)
+PASS: Step 4 draws the caption card
+SPEECH321_RECORD step=5 policy=CUT clip=praise-47aa2927 slots=2 at_ms=12357
+SPEECH321_STATE step=5 policy=CUT clip=praise-47aa2927 caption='You did it!' caption_time=1.903 want_hold=2.000 clip_len=1.519 card=true voice_playing=true queue=0 at_ms=12447
+PASS: Step 5 shows the caption text it should
+PASS: Step 5 holds the caption for 2.00 s (1.90 left when read)
+PASS: Step 5 draws the caption card
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_321_speech: 18 check(s), 3 failure(s), 24 s
+ERROR: FAIL: Step 3 holds the caption for 5.87 s (0.00 left when read)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _state (res://tools/qa/qa_321_speech.gd:125)
+       [2] _scenario (res://tools/qa/qa_321_speech.gd:91)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: Step 3 draws the caption card
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _state (res://tools/qa/qa_321_speech.gd:126)
+       [2] _scenario (res://tools/qa/qa_321_speech.gd:91)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _run (res://tools/qa/qa_base.gd:112)
+       [2] _scenario (res://tools/qa/qa_321_speech.gd:99)
+       [3] _frames (res://tools/qa/qa_base.gd:244)

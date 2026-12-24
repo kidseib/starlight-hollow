@@ -139,8 +139,16 @@ fail-lines / exit 0, SUITE PASSED (section 5).
 wording change to any other prompt, no range or aim change, no perf ceiling
 touched.
 
-Guards (headless, standalone, new `+ .uid`, not added to `run_suite.sh`, as
-with the 553/555/556/557/560 guards): `godot/tools/qa/qa_568_o8_arch_pill.gd`,
+Guards (standalone, new `+ .uid`, not added to `run_suite.sh`, as with the
+553/555/556/557/560 guards). **Mode, corrected in 571 (L2):** these five were
+run through `qa.ps1 -Scenario`, which starts a **windowed** game (no
+`--headless`); the 568 record called them "headless" and that was wrong. 569's
+audit showed the same: windowed runs, and `qa_568_o3_berry_line` failed
+headless 9/2 on its wait loop. 571 changed that wait loop to read the
+narration log, so `qa_568_o3_berry_line` now passes windowed 9/0 and headless
+9/0 with the same assertions. `qa_568_o8`, `o9`, `o4`, `o5` were run windowed
+in 568 and in 570's sealed probes (570's probe table is right; it was taken
+from `--headless` probes only for the guards it lists as headless): `godot/tools/qa/qa_568_o8_arch_pill.gd`,
 `qa_568_o9_seed_pill.gd`, `qa_568_o3_berry_line.gd`, `qa_568_o4_greet_cd.gd`,
 `qa_568_o5_bell_hold.gd`. Fixtures: the 523 Grove save as it is (O8), the same
 save with the letters quest complete (O9), the 560 D36 save (O3; O4 with zone
@@ -151,7 +159,9 @@ meadow and `star-lantern-lit`), the 560 D35 Hollow save (O5).
 Red: the game fix stashed onto `c5a1447` code (`git stash push -- godot/world
 godot/player`), same guards, same `qa.ps1 -Scenario` runs (`build/qa/568/red-*`).
 Green: the fixed tree (`build/qa/568/green-*`). Logs copied to
-`docs/qa/568/logs/{red,green}-<item>.log`.
+`docs/qa/568/logs/{red,green}-<item>.log`. **Both sides were windowed runs**
+(`qa.ps1 -Scenario` has no `--headless`; 571 L2): the "runtime" column below is
+wall-clock of that windowed run.
 
 | guard | `c5a1447` (red) | `29ffc47` (green) | runtime |
 |---|---|---|---|
@@ -200,7 +210,7 @@ Red failures and what changed:
   travelled gave `hold=0.46` from the 0.5 s bell-card floor only, which did
   not test the restore, so it was changed.
 
-## 4. Existing guards re-run on `29ffc47` (headless, `-Scenario`)
+## 4. Existing guards re-run on `29ffc47` (windowed, `-Scenario`; corrected by 571 L2 — `qa.ps1 -Scenario` starts a windowed game. The 570 probes later ran the same guards with `--headless` and got the same counts)
 
 | guard | result |
 |---|---|
@@ -255,7 +265,8 @@ No script failed (`grep "^FAIL"` on the suite log: none; 98 `ok` lines).
 ## 6. Hand proof
 
 **None of the five fixes was proven on screen by hand in this piece.** They
-are proven headless only (the guards above). The fix exists only in the main
+are proven by the automated guards above only (windowed runs; corrected by 571
+L2 — this record first said "headless"). The fix exists only in the main
 tree, so the sealed 11.94 EXE (the 566/567 scratch copy) cannot show any of
 them, and no windowed walk reached a fix before the clock ran out.
 
@@ -277,8 +288,9 @@ What went wrong in the try: the dev console `report` was used once and its
 `esc` left the pause card up; clicking it opened the Grown-ups gate, which
 could not be clicked closed; the run was restarted without the console, and
 without a position readout the walk overshot the seed pedestal and the pill
-band was under captions whenever a still was taken. **O9 stays a headless
-proof only.** O3 (a clip playing at the moment of berry pickup), O4 (a 6 s
+band was under captions whenever a still was taken. **O9 stays an
+automated-guard proof only** (windowed guard run; hand proof on the sealed
+11.95 build came later in 570). O3 (a clip playing at the moment of berry pickup), O4 (a 6 s
 trip away and back) and O5 (a rebuild inside 2.5 s of a bell) were not tried
 by hand at all; O8 (free S at the vines, carry it to the arch, turn the back)
 was not reached. A windowed hand proof on the repo tree is the open follow-up
