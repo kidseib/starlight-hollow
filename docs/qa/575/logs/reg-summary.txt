@@ -1,0 +1,17 @@
+qa_571_l1_meadow_pills rc=0 22s :: QA qa_571_l1_meadow_pills: 17 check(s), 0 failure(s), 19 s
+qa_571_l3_cut_speech rc=0 21s :: QA qa_571_l3_cut_speech: 15 check(s), 0 failure(s), 18 s
+qa_571_l4_block_wording rc=0 18s :: QA qa_571_l4_block_wording: 15 check(s), 0 failure(s), 13 s
+qa_571_l5_seed_whisk_target rc=0 19s :: QA qa_571_l5_seed_whisk_target: 10 check(s), 0 failure(s), 14 s
+qa_568_o3_berry_line rc=0 21s :: QA qa_568_o3_berry_line: 9 check(s), 0 failure(s), 16 s
+qa_568_o5_bell_hold rc=0 32s :: QA qa_568_o5_bell_hold: 13 check(s), 0 failure(s), 26 s
+qa_568_o8_arch_pill rc=0 23s :: QA qa_568_o8_arch_pill: 12 check(s), 0 failure(s), 18 s
+qa_568_o9_seed_pill rc=0 20s :: QA qa_568_o9_seed_pill: 9 check(s), 0 failure(s), 15 s
+qa_553_d29_star_seed rc=0 18s :: QA qa_553_d29_star_seed: 19 check(s), 0 failure(s), 12 s
+qa_555_d30_named_front rc=0 22s :: QA qa_555_d30_named_front: 28 check(s), 0 failure(s), 17 s
+qa_555_d30_falls_berry rc=0 27s :: QA qa_555_d30_falls_berry: 23 check(s), 0 failure(s), 22 s
+qa_555_d31_named_clear rc=0 18s :: QA qa_555_d31_named_clear: 17 check(s), 0 failure(s), 13 s
+qa_556_d32_back_turn rc=0 72s :: QA qa_556_d32_back_turn: 41 check(s), 0 failure(s), 67 s
+qa_560_d34_cove_pill rc=0 21s :: QA qa_560_d34_cove_pill: 16 check(s), 0 failure(s), 15 s
+qa_560_d35_hourglass_hint rc=0 31s :: QA qa_560_d35_hourglass_hint: 20 check(s), 0 failure(s), 26 s
+qa_voice_channel rc=0 32s :: QA qa_voice_channel: 8 check(s), 0 failure(s), 27 s
+REGRESSIONS DONE

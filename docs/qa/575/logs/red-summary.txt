@@ -1,0 +1,5 @@
+qa_574_a2_gone_target rc=1 14s :: QA qa_574_a2_gone_target: 11 check(s), 3 failure(s), 11 s
+qa_574_a3_chirp_replaces_chirp rc=1 17s :: QA qa_574_a3_chirp_replaces_chirp: 11 check(s), 3 failure(s), 14 s
+qa_574_a5_seed_aim_redirect rc=1 20s :: QA qa_574_a5_seed_aim_redirect: 11 check(s), 2 failure(s), 14 s
+qa_574_a6_hold_timebase rc=1 20s :: QA qa_574_a6_hold_timebase: 6 check(s), 1 failure(s), 15 s
+RED DONE
