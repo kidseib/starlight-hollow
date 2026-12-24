@@ -1,0 +1,29 @@
+== 565 suite: 2 failing scripts ==
+25:FAIL finds (exit=1 failures=5 error-lines=0) -> C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\565-suite\finds.log
+27:FAIL third_person (exit=1 failures=2 error-lines=0) -> C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\565-suite\third_person.log
+
+== finds.log: qa_238_secrets ==
+476:QA qa_238_secrets: 83 check(s), 5 failure(s), 189 s
+477:ERROR: FAIL: A held hand takes the find-meadow-rock find
+483:ERROR: FAIL: The save holds find-meadow-rock
+489:ERROR: FAIL: The save file on disk holds find-meadow-rock
+495:ERROR: FAIL: The find-meadow-rock find leaves the ground
+501:ERROR: FAIL: The find answers with the chime (0.00 s, playing=false)
+
+== third_person.log: qa_third_person ==
+227:ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+229:ASSIST band third=0.02 first=0.96
+244:QA qa_third_person: 53 check(s), 2 failure(s), 34 s
+245:ERROR: FAIL: third person helps a near miss (0.02 m band)
+252:ERROR: FAIL: both views help to the same offset (0.02 vs 0.96 m)
+
+== standalone recheck qa_third_person (build/qa/565-recheck-tp) ==
+251:ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+254:ASSIST band third=0.14 first=0.96
+269:QA qa_third_person: 55 check(s), 3 failure(s), 34 s
+270:ERROR: FAIL: the camera stayed out of geometry at the ledge (25 hits)
+275:ERROR: FAIL: third person helps a near miss (0.14 m band)
+282:ERROR: FAIL: both views help to the same offset (0.14 vs 0.96 m)
+
+== standalone recheck qa_238_secrets (build/qa/565-recheck-finds) ==
+482:QA qa_238_secrets: 83 check(s), 0 failure(s), 102 s
