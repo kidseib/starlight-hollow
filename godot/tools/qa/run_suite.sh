@@ -110,6 +110,10 @@ TESTS=(
   "loading_splash|window|tools/qa/qa_494_loading_splash.gd"
   "flicker||tools/qa/qa_458_flicker.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
+  "audit574_a2|window|tools/qa/qa_574_a2_gone_target.gd"
+  "audit574_a3|window|tools/qa/qa_574_a3_chirp_replaces_chirp.gd"
+  "audit574_a5|window|tools/qa/qa_574_a5_seed_aim_redirect.gd"
+  "audit574_a6|window|tools/qa/qa_574_a6_hold_timebase.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
