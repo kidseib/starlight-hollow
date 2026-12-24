@@ -1,0 +1,38 @@
+== 566 suite: no failing scripts ==
+ok-lines=98
+
+== 566 suite finds ==
+481:QA qa_238_secrets: 83 check(s), 0 failure(s), 111 s
+
+== 566 suite third_person ==
+61:PASS: the camera stayed out of geometry while running (0 hits)
+70:PASS: the camera stayed out of geometry while gliding (0 hits)
+163:PASS: the camera stayed out of geometry at the ledge (0 hits)
+227:ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+230:ASSIST band third=0.92 first=0.96
+246:QA qa_third_person: 53 check(s), 0 failure(s), 28 s
+
+== standalone qa_third_person run 1 (windowed -Scenario) ==
+250:ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+254:ASSIST band third=0.76 first=0.96
+269:QA qa_third_person: 55 check(s), 2 failure(s), 53 s
+270:ERROR: FAIL: the camera stayed out of geometry at the ledge (25 hits)
+275:ERROR: FAIL: both views help to the same offset (0.76 vs 0.96 m)
+
+== standalone qa_third_person run 2 (windowed -Scenario) ==
+250:ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+254:ASSIST band third=0.76 first=0.96
+269:QA qa_third_person: 55 check(s), 2 failure(s), 91 s
+270:ERROR: FAIL: the camera stayed out of geometry at the ledge (25 hits)
+275:ERROR: FAIL: both views help to the same offset (0.76 vs 0.96 m)
+
+== 565 windowed recheck qa_third_person ==
+251:ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+254:ASSIST band third=0.14 first=0.96
+269:QA qa_third_person: 55 check(s), 3 failure(s), 34 s
+270:ERROR: FAIL: the camera stayed out of geometry at the ledge (25 hits)
+275:ERROR: FAIL: third person helps a near miss (0.14 m band)
+282:ERROR: FAIL: both views help to the same offset (0.14 vs 0.96 m)
+
+== 565 standalone qa_238_secrets (finds) ==
+482:QA qa_238_secrets: 83 check(s), 0 failure(s), 102 s
