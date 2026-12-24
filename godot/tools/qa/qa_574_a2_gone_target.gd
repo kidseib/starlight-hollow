@@ -7,7 +7,11 @@
 #      target, a press plants nothing (old: still `Click  plant the Star Seed`);
 #   3. Layer back to 2: the Click pill and the named target are back;
 #   4. IslandQuest._click_pill on a layer-0 target returns no pill and no target
-#      (old: `Click  place the shell at the chest` with the target set).
+#      (old: `Click  place the shell at the chest` with the target set);
+#   5. Falls Starberry (meadow.gd:3547-3551): live Click pill and named target;
+#      target layer 0 (gone): no Click pill, no named target; layer 2: back;
+#   6. Grove glade Star Seed (meadow.gd:3572-3576): the same three steps.
+#      Steps 5 and 6 were added in 576 (B2).
 #
 #   qa.ps1 -Out build/qa/574/a2 -Scenario tools/qa/qa_574_a2_gone_target.gd
 extends "res://tools/qa/qa_base.gd"
@@ -104,4 +108,91 @@ func _scenario() -> void:
 	q.free()
 	t.queue_free()
 	await _frames(2)
+	# 5. Starberry gone branch (meadow.gd:3547-3551): the Falls Starberry.
+	progress.stars["grove"] = true
+	progress.gates["falls-mill-sluice"] = true
+	progress.quests["grove-lost-letters"] = true
+	progress.quests["falls-wheel-repair"] = true
+	for item in ["grove-letter-s", "grove-letter-u", "grove-letter-n", "falls-paddle-one", "falls-paddle-two", "falls-paddle-three"]:
+		progress.quest_items[item] = true
+	game.island.refresh_portals()
+	game._travel("falls")
+	await _seconds(1.6)
+	await _frames(14)
+	for i in 180:
+		if game.island.id == "falls" and is_instance_valid(game.island.berry):
+			break
+		await physics_frame
+	_ensure_playing()
+	await _frames(8)
+	var falls = game.island
+	var berry_ok: bool = falls.id == "falls" and is_instance_valid(falls.berry) and _child_target(falls.berry) != null
+	_check(berry_ok, "A2 berry: the guard reached the Falls Starberry and its target")
+	if not berry_ok:
+		_allow_early_exit()
+		_complete()
+		return
+	var berry: Node3D = falls.berry
+	var berry_target: ZapTarget = _child_target(berry)
+	var bspot := Vector3(berry.global_position.x + 3.0, 0.0, berry.global_position.z)
+	_place_at(bspot, PI * 0.5, -0.10)
+	await _frames(6)
+	_aim_shot_at(berry.global_position + Vector3(0, 0.4, 0))
+	await _frames(14)
+	var berry_live: String = hud.prompt_text
+	_check(berry_live.begins_with("Click") and berry_live.contains("take the Starberry") and explorer.prompt_target == berry_target, "A2 berry live: facing the Starberry the pill names the click and the named target ('%s')" % berry_live)
+	berry_target.collision_layer = 0
+	await _seconds(0.8)
+	await _frames(8)
+	var berry_gone: String = hud.prompt_text
+	print("A2 berry_gone pill='%s' block='%s' named=%s pt=%s" % [berry_gone, explorer.named_click_block(berry_target, berry.global_position, 4.2), str(explorer._named_prompt_target() != null), str(explorer.prompt_target != null)])
+	_check(explorer.named_click_block(berry_target, berry.global_position, 4.2) == "gone", "A2 berry gone: the block names the cause 'gone'")
+	_check(berry_gone.find("Click") < 0 and berry_gone.find("take the Starberry") < 0, "A2 berry gone: a gone Starberry shows no Click pill (old: 'Click  take the Starberry') ('%s')" % berry_gone)
+	_check(explorer.prompt_target == null and explorer._named_prompt_target() == null, "A2 berry gone: no named target survives (old: the gone berry was named)")
+	berry_target.collision_layer = 2
+	await _frames(14)
+	var berry_back: String = hud.prompt_text
+	_check(berry_back.begins_with("Click") and berry_back.contains("take the Starberry") and explorer.prompt_target == berry_target, "A2 berry back: the Click pill and the named target are back ('%s')" % berry_back)
+	# 6. Grove seed gone branch (meadow.gd:3572-3576): the glade Star Seed.
+	progress.story.erase("star-shard")
+	progress.quests["grove-lost-letters"] = true
+	for item in ["grove-letter-s", "grove-letter-u", "grove-letter-n"]:
+		progress.quest_items[item] = true
+	game.island.refresh_portals()
+	game._travel("grove")
+	await _seconds(1.6)
+	await _frames(14)
+	for i in 180:
+		if game.island.id == "grove" and is_instance_valid(game.island.grove_story) and game.island.grove_story.is_waiting_for_star() and is_instance_valid(game.island.grove_story.star) and game.island.grove_story.star.visible:
+			break
+		await physics_frame
+	_ensure_playing()
+	await _frames(8)
+	var grove = game.island
+	var story: GroveStory = grove.grove_story if grove.id == "grove" else null
+	var seed_ok: bool = story != null and story.is_waiting_for_star() and is_instance_valid(story.star) and is_instance_valid(story.star_target)
+	_check(seed_ok, "A2 seed: the guard reached the Grove glade Star Seed and its target")
+	if not seed_ok:
+		_allow_early_exit()
+		_complete()
+		return
+	var gsp: Vector3 = story.star.global_position
+	_place_at(Vector3(gsp.x, 0.0, gsp.z + 2.4), 0.0, -0.15)
+	await _frames(6)
+	_aim_shot_at(gsp + Vector3(0, 0.1, 0))
+	await _frames(12)
+	var seed_live: String = hud.prompt_text
+	_check(seed_live.begins_with("Click") and seed_live.contains("take the Star Seed") and explorer.prompt_target == story.star_target, "A2 seed live: facing the glade seed the pill names the click and the named target ('%s')" % seed_live)
+	story.star_target.collision_layer = 0
+	await _seconds(0.8)
+	await _frames(8)
+	var seed_gone: String = hud.prompt_text
+	print("A2 seed_gone pill='%s' block='%s' named=%s pt=%s" % [seed_gone, explorer.named_click_block(story.star_target, gsp, 3.6), str(explorer._named_prompt_target() != null), str(explorer.prompt_target != null)])
+	_check(explorer.named_click_block(story.star_target, gsp, 3.6) == "gone", "A2 seed gone: the block names the cause 'gone'")
+	_check(seed_gone.find("Click") < 0 and seed_gone.find("take the Star Seed") < 0, "A2 seed gone: a gone glade seed shows no Click pill (old: 'Click  take the Star Seed') ('%s')" % seed_gone)
+	_check(explorer.prompt_target == null and explorer._named_prompt_target() == null, "A2 seed gone: no named target survives (old: the gone seed was named)")
+	story.star_target.collision_layer = 2
+	await _frames(14)
+	var seed_back: String = hud.prompt_text
+	_check(seed_back.begins_with("Click") and seed_back.contains("take the Star Seed") and explorer.prompt_target == story.star_target, "A2 seed back: the Click pill and the named target are back ('%s')" % seed_back)
 	_complete()

@@ -6,7 +6,9 @@
 #   1. First chirp on the channel; second chirp replaces it;
 #   2. After the second chirp's hold runs out the channel stays quiet: the first
 #      chirp is not replayed (old: it was);
-#   3. A forced voice line cutting a chirp still replays the chirp (unchanged).
+#   3. A forced voice line cutting a chirp still replays the chirp, with a chirp
+#      event after the voice line's own event (unchanged; 576 B1 fixed the scan
+#      so that this check can fail).
 #
 #   qa.ps1 -Out build/qa/574/a3 -Scenario tools/qa/qa_574_a3_chirp_replaces_chirp.gd
 extends "res://tools/qa/qa_base.gd"
@@ -85,24 +87,39 @@ func _scenario() -> void:
 	_check(not first_replayed_after_second, "A3: the older chirp does not come back after the newer chirp (old: first, second, first)")
 	_check(str(game.hud.caption.text) != first, "A3: the older chirp's caption is not back on the channel ('%s')" % str(game.hud.caption.text))
 	# 3. A voice line cutting a chirp still replays the chirp (571 L3, unchanged).
+	# 576 (B1): the replay must be a chirp event that comes after the voice line's
+	# own `playing` event. The old scan started before `_speak(null, third)` and
+	# accepted that chirp's own event, so it passed even with no replay.
 	game._cancel_narration("qa574")
 	await _frames(10)
 	var third := "Honey says something a voice line cuts"
 	var mark2 := NarrationLog.events.size()
 	game._speak(null, third)
 	await _frames(3)
+	_check(str(game.hud.caption.text) == third and not game.voice.playing, "A3: the third chirp caption is on the channel before the voice line ('%s')" % str(game.hud.caption.text))
 	game._speak(clip, "A voice line takes the channel from the chirp.", true)
+	await _frames(3)
+	var clip_file: String = clip.resource_path.get_file()
+	var voice_at := -1
 	var third_again := false
 	var forced_started := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - forced_started < 9000:
 		var events2: Array = NarrationLog.events
+		voice_at = -1
+		third_again = false
 		for j in range(mark2, events2.size()):
 			var e2: Dictionary = events2[j]
-			if str(e2.status) == "playing" and str(e2.id) == "chirp" and str(e2.reason) == third.left(56):
+			if str(e2.status) != "playing":
+				continue
+			if str(e2.id) == clip_file and str(e2.source) == "voice":
+				voice_at = j
+			elif voice_at >= 0 and j > voice_at and str(e2.id) == "chirp" and str(e2.source) == "captioned" and str(e2.reason) == third.left(56):
 				third_again = true
 		if third_again:
 			break
 		await _frames(1)
-	print("A3 chirp_after_voice=%s" % str(third_again))
-	_check(third_again, "A3: a chirp cut by a voice line still plays again after it (571 L3 kept)")
+	print("A3 chirp_after_voice=%s voice_at=%d caption='%s'" % [str(third_again), voice_at, str(game.hud.caption.text)])
+	_check(voice_at >= 0, "A3: the voice line took the channel after the chirp (571 L3 setup)")
+	_check(third_again, "A3: a chirp cut by a voice line still plays again after it (571 L3 kept; a chirp event after the voice line's own event)")
+	_check(str(game.hud.caption.text) == third, "A3: the replayed chirp caption is back on the channel ('%s')" % str(game.hud.caption.text))
 	_complete()

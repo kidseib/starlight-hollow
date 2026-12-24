@@ -115,6 +115,10 @@ var cut_clip := ""
 var cut_resume := -1.0
 var _voice_caption := ""
 var _chirp_until_msec := 0
+## 576 (B3): a chirp's hold timer fires only if its own chirp is still the
+## newest line on the channel. An older chirp's timer left over from a chirp it
+## replaced must not end the newer quip or replay a cut clip early.
+var _chirp_seq := 0
 var line_queue: Array = []
 ## Set after the lantern payoff so an ambient Honey observation cannot cut the
 ## one line that names the next want. Honey still speaks story lines; only her
@@ -1381,11 +1385,13 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 		var hold := maxf(2.2, 0.058 * float(caption.length()))
 		_voice_caption = caption
 		_chirp_until_msec = Time.get_ticks_msec() + int(round(hold * 1000.0))
+		_chirp_seq += 1
+		var chirp_seq := _chirp_seq
 		NarrationLog.add("playing", "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
 		hud.say(caption, hold)
 		QaFirstFive.mark("speak.chirp", mark_started)
 		if not line_queue.is_empty() or not queued_recording.is_empty() or not cut_line.is_empty():
-			get_tree().create_timer(hold).timeout.connect(_finish_recording)
+			get_tree().create_timer(hold).timeout.connect(_finish_chirp.bind(chirp_seq))
 		return
 	# 269: two measurement switches, both off in play, so the frame a line lands on
 	# can be split into its parts. `NO_VOICE` keeps the caption and skips the voice
@@ -1399,6 +1405,9 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	_capture_cut(clip.resource_path.get_file().get_basename())
 	_voice_caption = caption
 	_chirp_until_msec = 0
+	# 576 (B3): a voice clip on the channel is never ended by an older chirp's
+	# hold timer.
+	_chirp_seq += 1
 	if not skip_voice:
 		voice.stream = clip
 		voice.play()
@@ -1474,6 +1483,7 @@ func _cancel_narration(reason: String) -> void:
 	cut_clip = ""
 	cut_resume = -1.0
 	_chirp_until_msec = 0
+	_chirp_seq += 1
 	NarrationLog.cancel_zone(island.id if is_instance_valid(island) else "boot", reason)
 
 
@@ -1481,10 +1491,16 @@ func _cancel_narration(reason: String) -> void:
 ## id, or "" for a chirp) takes it. Nothing is kept when the channel is quiet or
 ## already holds the same clip.
 func _capture_cut(next_id: String) -> void:
+	var by := next_id if not next_id.is_empty() else CUT_CHIRP
+	# 576 (B3): a chirp that replaces a chirp keeps the voice clip the older
+	# chirp had cut. The player lost that clip and the newer quip does not
+	# replace it; the newest chirp's hold end replays the clip
+	# (_finish_recording with ended_id == CUT_CHIRP == cut_clip).
+	if by == CUT_CHIRP and cut_clip == CUT_CHIRP and not cut_line.is_empty():
+		return
 	cut_line = []
 	cut_clip = ""
 	cut_resume = -1.0
-	var by := next_id if not next_id.is_empty() else CUT_CHIRP
 	# A paused clip reports `playing == false` (Godot 4 `stream_paused`), so the
 	# paused state is checked too: a paused clip is kept with its position and
 	# resumed from there later.
@@ -1505,6 +1521,14 @@ func _capture_cut(next_id: String) -> void:
 			return
 		cut_line = ["", _voice_caption]
 		cut_clip = by
+
+
+## 576 (B3): a chirp's hold timer answers only its own chirp; a timer from a
+## chirp that a newer line replaced is ignored.
+func _finish_chirp(seq: int) -> void:
+	if seq != _chirp_seq:
+		return
+	_finish_recording()
 
 
 func _finish_recording() -> void:

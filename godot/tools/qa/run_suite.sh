@@ -114,6 +114,7 @@ TESTS=(
   "audit574_a3|window|tools/qa/qa_574_a3_chirp_replaces_chirp.gd"
   "audit574_a5|window|tools/qa/qa_574_a5_seed_aim_redirect.gd"
   "audit574_a6|window|tools/qa/qa_574_a6_hold_timebase.gd"
+  "audit576_b3|window|tools/qa/qa_576_b3_chirp_cuts_clip_chain.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
