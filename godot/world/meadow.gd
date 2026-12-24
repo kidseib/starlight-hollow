@@ -1496,8 +1496,13 @@ func _capture_cut(next_id: String) -> void:
 			if voice.stream_paused:
 				cut_resume = voice.get_playback_position()
 	elif not _voice_caption.is_empty() and Time.get_ticks_msec() < _chirp_until_msec:
-		# A Honey chirp caption is on the channel with no clip (or a chirp cut by
-		# a later forced chirp).
+		# A Honey chirp caption is on the channel with no clip.
+		# 574 (A3): a chirp that replaces a chirp does not bring the older one
+		# back afterwards: the newest quip is the one that stays, and a stale
+		# line is not replayed over it. A voice line that cuts a chirp still
+		# keeps it
+		if by == CUT_CHIRP:
+			return
 		cut_line = ["", _voice_caption]
 		cut_clip = by
 
@@ -3517,8 +3522,11 @@ func _update_prompt() -> void:
 				named_anchor = star_reward.position
 				named_range = 3.6
 				var plant_block: String = explorer.named_click_block(star_target, star_reward.position, 3.6)
-				if plant_block.is_empty() or plant_block == "gone":
+				if plant_block.is_empty():
 					message = "Click  plant the Star Seed"
+				elif plant_block == "gone":
+					# 574 (A2): a gone target would not take the click; no pill, no name.
+					named = null
 				else:
 					message = IslandQuest.turn_pill(plant_block, "the Star Seed", "plant the Star Seed")
 	# 526: a Starberry names itself and the button within reach, in the opening
@@ -3534,8 +3542,11 @@ func _update_prompt() -> void:
 				named_anchor = island.berry.position
 				named_range = 4.2
 				var berry_block: String = explorer.named_click_block(named, island.berry.position, 4.2)
-				if berry_block.is_empty() or berry_block == "gone":
+				if berry_block.is_empty():
 					message = "Click  take the Starberry"
+				elif berry_block == "gone":
+					# 574 (A2): a gone target would not take the click; no pill, no name.
+					named = null
 				else:
 					message = IslandQuest.turn_pill(berry_block, "the Starberry", "take the Starberry")
 	# 568 (O9): the Grove Star Seed in the glade names itself like the Meadow's
@@ -3556,8 +3567,11 @@ func _update_prompt() -> void:
 			else:
 				# 571 (L1): "Click" only when the named click would land.
 				var seed_block: String = explorer.named_click_block(named, named_anchor, 3.6)
-				if seed_block.is_empty() or seed_block == "gone":
+				if seed_block.is_empty():
 					message = "Click  take the Star Seed"
+				elif seed_block == "gone":
+					# 574 (A2): a gone target would not take the click; no pill, no name.
+					named = null
 				else:
 					message = IslandQuest.turn_pill(seed_block, "the Star Seed", "take the Star Seed")
 	if not message.is_empty():

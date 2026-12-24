@@ -378,9 +378,14 @@ func hour_hint_hold() -> float:
 
 func tick(delta: float, explorer: Explorer) -> void:
 	bell_hint_hold = maxf(0.0, bell_hint_hold - delta)
-	# 571 (L6): once the wall-clock end has passed, clear it off the save object.
+	# 571 (L6) / 574 (A1, A6): once the wall-clock end has passed, clear it off the
+	# save object and end the delta hold on the same tick, so the two timebases
+	# agree at the clear. A slow frame can leave the summed delta short of the
+	# wall-clock end, and before 574 the field was cleared while the hold still
+	# showed a small residual.
 	if save != null and save.bell_hint_hold_until_msec > 0 and Time.get_ticks_msec() >= save.bell_hint_hold_until_msec:
 		save.bell_hint_hold_until_msec = 0
+		bell_hint_hold = 0.0
 	if not save.ended:
 		return
 	# A lesson solved elsewhere on the island can open the wish. Re-run the

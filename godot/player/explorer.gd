@@ -1145,8 +1145,14 @@ func _physics_process(delta: float) -> void:
 		# blocked); drop the pointer so nothing stale survives this tick.
 		prompt_target = null
 	if named != null and named != target and (target != null or (third_person and aim_blocked)):
-		target = named
-		aim_blocked = false
+		# 574 (A5): with the Leafwhisk out, a named target the whisk cannot act on
+		# (no "whisk" meta, e.g. the glade Star Seed whose pill says to stow
+		# first) must not pull the aim away from what is under the reticle: the
+		# press would only swing the whisk. With the whisk stowed the redirect is
+		# unchanged.
+		if not using_whisk or named.has_meta("whisk"):
+			target = named
+			aim_blocked = false
 	# 491: when scenery blocks the camera ray before the look point, the shot
 	# hits that surface and never reaches a target behind it, so the near-miss
 	# cone does not run on a blocked shot.

@@ -231,17 +231,24 @@ func _nearby_item(at: Vector3) -> String:
 ## 571 (L1/L4): the pill for a named click. `Click  <click_action>` with the
 ## named target set only when `explorer.named_click_block` says the click would
 ## land; otherwise the target stays null and the pill names the reason (too far,
-## blocked, or turned away) before the same click. With no explorer (a bare
-## quest harness) it keeps the old Click pill.
+## blocked, or turned away) before the same click. 574 (A2): a gone target (not
+## valid, not in the tree, or on layer 0 so the ray cannot see it) gives no pill
+## at all, since a click on it would do nothing. With no explorer (a bare quest
+## harness) it keeps the old Click pill.
 func _click_pill(target: ZapTarget, anchor: Vector3, range_m: float, what: String, click_action: String, turn_action: String) -> String:
 	var block := ""
 	if explorer != null:
 		block = explorer.named_click_block(target, anchor, range_m)
-	if block.is_empty() or block == "gone":
+	if block.is_empty():
 		prompt_target = target
 		prompt_anchor = anchor
 		prompt_range = range_m
 		return "Click  %s" % click_action
+	if block == "gone":
+		prompt_target = null
+		prompt_anchor = anchor
+		prompt_range = range_m
+		return ""
 	return turn_pill(block, what, turn_action)
 
 
