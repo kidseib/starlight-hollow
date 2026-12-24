@@ -102,6 +102,12 @@ var first_guide_lands_hint_pending := false
 var guide_target: Node3D
 var travel_queued := false
 var queued_recording: Array = []
+## 568 (O3): the clip that took the channel with force (the Starberry line) and
+## the line it cut on its way in, so the cut line is replayed whole when the
+## berry clip ends instead of being lost.
+var berry_cut_line: Array = []
+var berry_cut_clip := ""
+var _voice_caption := ""
 var line_queue: Array = []
 ## Set after the lantern payoff so an ambient Honey observation cannot cut the
 ## one line that names the next want. Honey still speaks story lines; only her
@@ -1376,6 +1382,9 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# instead of the whole line. Neither changes what a child hears or reads.
 	var skip_voice := OS.get_environment("STARLIGHT_QA_NO_VOICE") == "1"
 	var short_caption := OS.get_environment("STARLIGHT_QA_CAPTION_TEXT_ONLY") == "1"
+	# 568 (O3): remember the caption of the clip on the channel so a forced line
+	# can replay the line it cut.
+	_voice_caption = caption
 	if not skip_voice:
 		voice.stream = clip
 		voice.play()
@@ -1446,11 +1455,22 @@ func _cancel_narration(reason: String) -> void:
 		voice.stop()
 	queued_recording = []
 	line_queue.clear()
+	# 568 (O3): a cut line is not replayed across a cancel (travel, ending).
+	berry_cut_line = []
+	berry_cut_clip = ""
 	NarrationLog.cancel_zone(island.id if is_instance_valid(island) else "boot", reason)
 
 
 func _finish_recording() -> void:
 	if suppress_finish:
+		return
+	# 568 (O3): the berry clip just ended; replay the line it cut, whole, before
+	# anything parked behind it.
+	if not berry_cut_line.is_empty() and _voice_stream_id() == berry_cut_clip:
+		var again := berry_cut_line
+		berry_cut_line = []
+		berry_cut_clip = ""
+		_record(again)
 		return
 	if not queued_recording.is_empty():
 		var next := queued_recording
@@ -2657,6 +2677,11 @@ func _hub_objects() -> Array:
 
 
 func _mossy_tick(delta: float) -> void:
+	# 568 (O4): the greet cooldown runs in real time, also while the Meadow is
+	# cached in another land. It used to sit below the early return, so it froze
+	# away from the hub and a greet mid-cooldown could wait out its remaining
+	# seconds after the return.
+	mossy_greet_cd = maxf(0.0, mossy_greet_cd - delta)
 	if not is_instance_valid(mossy_creature):
 		return
 	# 560 (D36): the hub Puff only greets in the hub. The Meadow stays cached
@@ -2665,7 +2690,6 @@ func _mossy_tick(delta: float) -> void:
 	# Cove (over the Starberry pickup).
 	if not is_instance_valid(island) or island.id != "meadow":
 		return
-	mossy_greet_cd = maxf(0.0, mossy_greet_cd - delta)
 	if not mossy_at_home:
 		return
 	mossy_creature.look_at_node(explorer)
@@ -3255,6 +3279,16 @@ func _say_berry_line(line: Array) -> void:
 	var parsed := SpeechPolicy.parse(SpeechPolicy.forced(line))
 	if parsed == null:
 		return
+	# 568 (O3): the berry line still takes the caption at once (560 D36), but it
+	# no longer loses the line that was playing: remember it and replay it whole
+	# when the berry clip ends (`_finish_recording`).
+	berry_cut_line = []
+	berry_cut_clip = ""
+	if voice.playing and not voice.stream_paused:
+		var cut_id := _voice_stream_id()
+		if not cut_id.is_empty() and cut_id != parsed.clip:
+			berry_cut_line = [cut_id, _voice_caption]
+			berry_cut_clip = parsed.clip
 	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
 	if is_instance_valid(island):
 		island.note_line(parsed.clip)
@@ -3433,6 +3467,21 @@ func _update_prompt() -> void:
 				named = _berry_target()
 				named_anchor = island.berry.position
 				named_range = 4.2
+	# 568 (O9): the Grove Star Seed in the glade names itself like the Meadow's
+	# plant spot and the Starberry. It is a clickable target in its own right
+	# (`grove_story.star_target`); before 568 nothing named it, so the pill band
+	# was empty at the seed. The card and the arrow stay.
+	if message.is_empty() and island.id == "grove" and is_instance_valid(island.grove_story) \
+			and island.grove_story.is_waiting_for_star() and is_instance_valid(island.grove_story.star):
+		var seed_gap: Vector3 = explorer.position - island.grove_story.star.global_position
+		if Vector2(seed_gap.x, seed_gap.z).length() < 3.6 and absf(seed_gap.y) < 3.0:
+			if explorer.using_whisk:
+				message = "Q  Stow the Leafwhisk  •  then Click: take the Star Seed"
+			else:
+				message = "Click  take the Star Seed"
+				named = island.grove_story.star_target
+				named_anchor = island.grove_story.star.global_position
+				named_range = 3.6
 	if not message.is_empty():
 		hud.set_prompt(message, not _find_hands_owned())
 		_name_prompt(message, named, named_anchor, named_range)

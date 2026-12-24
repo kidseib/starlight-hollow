@@ -38,6 +38,10 @@ var court: Node3D = null
 
 func build(progress: AdventureSave, height_at: Callable) -> void:
 	save = progress
+	# 568 (O5): the hourglass hold survives a rebuild of the Hollow (travel away
+	# and back within the hold). The wall-clock end lives on the save, so a
+	# rebuilt Hollow picks up what is left of it.
+	bell_hint_hold = maxf(bell_hint_hold, maxf(0.0, float(save.bell_hint_hold_until_msec - Time.get_ticks_msec()) / 1000.0))
 	data = progress.content.finale
 	ground = height_at
 	welcome = _lantern(data.welcome.at, 1.05, Color("#ffcd8b"), _light_welcome)
@@ -285,6 +289,7 @@ func _ring_bell(body: Node3D, spec: Dictionary) -> void:
 	if _lit(spec.id):
 		return
 	bell_hint_hold = BELL_HINT_HOLD
+	save.bell_hint_hold_until_msec = Time.get_ticks_msec() + int(round(BELL_HINT_HOLD * 1000.0))
 	save.gates[spec.id] = true
 	save.write()
 	_refresh()

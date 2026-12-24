@@ -188,6 +188,13 @@ func nearby_prompt(at: Vector3) -> String:
 				return "✦  Bring a lost letter to the Sun Arch"
 			if explorer != null and explorer.using_whisk:
 				return "Q  Stow the Leafwhisk  •  then Click: place the letter %s" % carrying_label()
+			# 568 (O8): the pill only says Click when the click would land. The
+			# named target needs the child facing the arch (60 degrees), the
+			# camera within 30 degrees and a clear line of sight (the 555/557
+			# rules, unchanged; `named_click_lands` asks the same test). With the
+			# arch behind the child the pill asks to turn first instead.
+			if explorer != null and not explorer.named_click_lands(target_zap, target_node.global_position, 5.0):
+				return "↻  Turn to the Sun Arch  •  then Click: place the letter %s" % carrying_label()
 			prompt_target = target_zap
 			prompt_anchor = target_node.global_position
 			prompt_range = 5.0

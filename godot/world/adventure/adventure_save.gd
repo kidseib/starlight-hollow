@@ -2,6 +2,10 @@ class_name AdventureSave
 extends RefCounted
 
 var base: String
+## 568 (O5): wall-clock end (Time.get_ticks_msec) of the Hollow bell-stone
+## hourglass hold. Runtime only, never written to disk; it lives on the save
+## so a quick travel away and back (which rebuilds the Hollow) keeps the hold.
+var bell_hint_hold_until_msec := 0
 var profile := "normal"
 var content: AdventureContent
 var checkpoint := 0

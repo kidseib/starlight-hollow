@@ -1621,6 +1621,14 @@ func _switch_tool() -> void:
 	tool_changed.emit(using_whisk)
 
 
+## 568 (O8): true when a named "Click ..." pill for this target would land
+## right now: the same test `name_prompt_target` uses (in range, in front of
+## the child within 60 degrees, within 30 degrees of the camera, line of
+## sight). The prompt asks this before it claims the click.
+func named_click_lands(target: ZapTarget, anchor := Vector3.ZERO, range_m := 0.0) -> bool:
+	return _named_target_ok(target, anchor, range_m)
+
+
 ## 553: called by the prompt each frame it shows a "Click ..." pill that names
 ## one target. 555: `anchor` is the pill's own reference point and `range_m`
 ## its own reach; the target is only taken when it passes `_named_target_ok`
