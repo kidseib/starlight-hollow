@@ -1,0 +1,11 @@
+report-1798103659.txt | time=2026-12-24T01:14:19 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=59.0 process=16.59 ms physics=1.78 ms draw_calls=544 objects=805 
+report-1798103674.txt | time=2026-12-24T01:14:34 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.43 ms physics=1.91 ms draw_calls=544 objects=894 
+report-1798103689.txt | time=2026-12-24T01:14:49 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.64 ms physics=1.46 ms draw_calls=546 objects=985 
+report-1798103703.txt | time=2026-12-24T01:15:03 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=59.0 process=16.92 ms physics=1.45 ms draw_calls=546 objects=1036 
+report-1798103718.txt | time=2026-12-24T01:15:18 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.65 ms physics=1.59 ms draw_calls=546 objects=1036 
+report-1798103733.txt | time=2026-12-24T01:15:33 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.68 ms physics=1.17 ms draw_calls=547 objects=1037 
+report-1798103748.txt | time=2026-12-24T01:15:48 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.80 ms physics=1.22 ms draw_calls=546 objects=1036 
+report-1798103763.txt | time=2026-12-24T01:16:03 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.42 ms physics=1.30 ms draw_calls=546 objects=1036 
+report-1798103777.txt | time=2026-12-24T01:16:17 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.41 ms physics=0.94 ms draw_calls=546 objects=1036 
+report-1798103792.txt | time=2026-12-24T01:16:32 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.68 ms physics=2.06 ms draw_calls=546 objects=1036 
+report-1798103807.txt | time=2026-12-24T01:16:47 zone=falls yaw=0.0 pitch=-5.1 active=false profile=dev fps=60.0 process=16.66 ms physics=1.68 ms draw_calls=546 objects=1036 
