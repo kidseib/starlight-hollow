@@ -307,7 +307,7 @@ result.
   No build was allowed; the 11.97 Desktop build predates the fix. The guards and
   their stills are windowed dev-tree runs driven by injected input (`_key`,
   `pending_zap`), not a mouse-and-keyboard walk. A hand walk on a build that
-  contains `2e508f3` is still owed.
+  contains `2653531` is still owed.
 - **The real-mouse feel of the new aim is unmeasured.** The guard proves a
   press with the reticle above Puff / above the seed lands and that a slab or a
   back-turn still refuses; it does not measure how often a player hits in real
