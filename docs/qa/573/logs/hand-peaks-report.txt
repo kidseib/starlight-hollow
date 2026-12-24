@@ -1,0 +1,24 @@
+Starlight Hollow developer report
+time=2026-12-24T06:56:50
+zone=peaks pos=(2.508015, -0.293737, 7.576934) yaw=6.2 pitch=-5.1 active=false profile=dev
+save=C:/Users/error/freebuff/build/qa/573-scratch/data/saves/dev/starlight-hollow-adventure
+fps=60.0 process=16.52 ms physics=1.78 ms draw_calls=153 objects=457
+savepath=C:/Users/error/freebuff/build/qa/573-scratch/data/saves/dev/starlight-hollow-adventure
+portable=true error=0
+--- narration ---
+  4729 ms  cancelled                            zone=boot  source=travel  travel to peaks
+ 13816 ms  queued     story-peaks-arrive        zone=peaks  source=signal  Pattern Peaks remembers every step. Watch, then copy the
+ 13818 ms  playing    story-peaks-arrive.ogg    zone=peaks  source=voice  Pattern Peaks remembers every step. Watch, then copy the
+ 63478 ms  queued     hour-hint                 zone=peaks  source=signal  A little hourglass! Zap it and the whole island tries a 
+ 63480 ms  playing    hour-hint.ogg             zone=peaks  source=voice  A little hourglass! Zap it and the whole island tries a 
+187511 ms  playing    hour-hint.ogg             zone=peaks  source=voice  Developer replay
+191783 ms  queued     story-peaks-complete      zone=peaks  source=signal  The peaks are steady again! One Starberry is yours.
+191785 ms  playing    story-peaks-complete.ogg  zone=peaks  source=voice  The peaks are steady again! One Starberry is yours.
+195414 ms  queued     hour-hint                 zone=peaks  source=signal  Developer replay
+195415 ms  playing    hour-hint.ogg             zone=peaks  source=voice  Developer replay
+--- quests ---
+grove=complete
+falls=complete
+peaks=complete
+words=complete
+cove=complete

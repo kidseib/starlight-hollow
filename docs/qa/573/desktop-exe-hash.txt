@@ -1,0 +1,3 @@
+9aeaf8023136ea525971b36280396dca9a89be727086821582dc383fa5f5f500 */c/Users/error/freebuff/projects/starlight-build-11.96/godot/build/windows-11.96-final/StarlightHollow.exe
+9aeaf8023136ea525971b36280396dca9a89be727086821582dc383fa5f5f500 *StarlightHollow.exe
+adedd79c93b33789e48d17178cb5513b018bf6fedce82ebb932db039fd9ca469 */c/Users/error/Desktop/StarlightHollow-ally-11.96.zip

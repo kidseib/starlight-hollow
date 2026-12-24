@@ -1,0 +1,18 @@
+=== meadow start 14:22:19 cache_before=absent
+procs=264 cpu_load=13 top=Freebuff,Freebuff,RadeonSoftware,syncthing,bun
+pid=19704
+report 1 wall=14:22:56 report-1798122174.txt | time=2026-12-24T06:22:54 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 2 wall=14:23:10 report-1798122188.txt | time=2026-12-24T06:23:08 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 3 wall=14:23:24 report-1798122202.txt | time=2026-12-24T06:23:22 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 4 wall=14:23:38 report-1798122217.txt | time=2026-12-24T06:23:37 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 5 wall=14:23:53 report-1798122231.txt | time=2026-12-24T06:23:51 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 6 wall=14:24:07 report-1798122245.txt | time=2026-12-24T06:24:05 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 7 wall=14:24:21 report-1798122259.txt | time=2026-12-24T06:24:19 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 8 wall=14:24:36 report-1798122274.txt | time=2026-12-24T06:24:34 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 9 wall=14:24:50 report-1798122288.txt | time=2026-12-24T06:24:48 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 10 wall=14:25:04 report-1798122302.txt | time=2026-12-24T06:25:02 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+report 11 wall=14:25:18 report-1798122316.txt | time=2026-12-24T06:25:16 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/573-run/meadow/data/saves/dev/starlight-hollow-adventure 
+window_seconds=157
+cache_after=present
+procs=267 cpu_load=47 top=Freebuff,Freebuff,RadeonSoftware,syncthing,bun
+=== meadow end 14:25:29
