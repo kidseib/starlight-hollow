@@ -18,6 +18,9 @@ var specs: Array = []
 var total := 3
 var marker: Node3D
 var marker_light: OmniLight3D
+## 579: the golden beam and ground ring at the opening vines (see
+## `_build_vines_beacon`); null when the first sunbeam is already in the save.
+var vines_beacon: Node3D
 var starling: Node3D
 # 508: the ground ring that shows the tickle reach while the Leafwhisk is out.
 var range_ring: MeshInstance3D
@@ -75,7 +78,59 @@ func _ready() -> void:
 	marker_light.light_energy = 1.0
 	marker_light.omni_range = 3.8
 	marker.add_child(marker_light)
+	_build_vines_beacon()
 	_update_marker()
+
+
+## 579: a tall soft golden beam over the vine knot, plus a ground ring at its
+## foot, so a fresh player can see the first task from the spawn across the hub
+## (the floating marker is a small prism 7.8 m up and read as 1-2 px from
+## there). Same warm gold, soft see-through shaft and glow as the sunbeam
+## marker and the veil shafts. Built only while the first sunbeam is not in the
+## save; hidden the moment the vines are free (the rescue clears) or the
+## first sunbeam is taken, so nothing stays lit after the opening step.
+func _build_vines_beacon() -> void:
+	if save.discoveries.has("meadow-sunbeam-mossy"):
+		return
+	var spec := _spec("meadow-sunbeam-mossy")
+	if spec.is_empty():
+		return
+	vines_beacon = Node3D.new()
+	vines_beacon.name = "VinesBeacon"
+	add_child(vines_beacon)
+	var at := _beam_point(spec)
+	vines_beacon.global_position = Vector3(at.x, _ground(at.x, at.z), at.z)
+	var outer := Scenery.material(Color("#ffe6a6"), 1.05)
+	outer.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	outer.albedo_color.a = 0.15
+	var shaft := Scenery.column(vines_beacon, 0.62, 15.0, Vector3(0, 7.5, 0), outer, 12)
+	shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var core_mat := Scenery.material(Color("#fff4c8"), 1.25)
+	core_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	core_mat.albedo_color.a = 0.30
+	var core := Scenery.column(vines_beacon, 0.15, 15.0, Vector3(0, 7.5, 0), core_mat, 10)
+	core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var ring_mat := Scenery.material(Color("#fff0b5"), 1.35)
+	ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ring_mat.albedo_color.a = 0.80
+	var ring := Scenery.ring(vines_beacon, 1.75, 0.10, Vector3(0, 0.09, 0), ring_mat)
+	ring.name = "VinesRing"
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var light := OmniLight3D.new()
+	light.name = "VinesLight"
+	light.light_color = Color("#ffd77e")
+	light.light_energy = 1.1
+	light.omni_range = 5.5
+	light.position = Vector3(0, 1.3, 0)
+	vines_beacon.add_child(light)
+	_update_vines_beacon()
+
+
+func _update_vines_beacon() -> void:
+	if not is_instance_valid(vines_beacon):
+		return
+	vines_beacon.visible = _current_id() == "meadow-sunbeam-mossy" and not rescue_ready \
+			and not finished and not save.opening_ready()
 
 
 ## The terrain height under a point, and only the terrain. The first hit can be
@@ -621,6 +676,7 @@ func _marker_lift() -> float:
 
 
 func _update_marker() -> void:
+	_update_vines_beacon()
 	if not is_instance_valid(marker):
 		return
 	var at := current_position()
@@ -647,6 +703,14 @@ func tick(delta: float) -> void:
 		# Mossy Puff to his home instead of staying over the vines.
 		var at := current_position()
 		marker.position = Vector3(at.x, at.y + _marker_lift() + sin(time * 2.8) * 0.20, at.z)
+	if is_instance_valid(vines_beacon) and vines_beacon.visible:
+		var light := vines_beacon.get_node_or_null("VinesLight") as OmniLight3D
+		if light != null:
+			light.light_energy = 0.95 + 0.30 * sin(time * 2.6)
+		var vines_ring := vines_beacon.get_node_or_null("VinesRing") as Node3D
+		if vines_ring != null:
+			var pulse := 1.0 + 0.05 * sin(time * 2.2)
+			vines_ring.scale = Vector3(pulse, 1.0, pulse)
 	for key: String in beams:
 		var node: Node3D = beams[key]
 		if not is_instance_valid(node):

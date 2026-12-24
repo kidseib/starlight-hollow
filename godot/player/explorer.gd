@@ -1136,15 +1136,18 @@ func _physics_process(delta: float) -> void:
 			aim_blocked = true
 	# 553: when the pill names the click ("Click  plant the Star Seed"), the aim
 	# resolves to that target rather than to a nearer clickable that takes the
-	# centre ray first. In third person a shot stopped by the scenery behind the
-	# named target also lands on it. First person is unchanged: there a blank ray
-	# still leaves the press to the 545 window.
+	# centre ray first. 579: in third person the named target also wins when the
+	# centre ray hits nothing at all (open sky). The pill already says Click only
+	# when the named rules pass (reach, child 60 degrees, camera 30 degrees, clear
+	# line of sight), so a named click no longer misses because the reticle sits
+	# slightly off the prop and the ray flies past it. First person is unchanged:
+	# there a blank ray still leaves the press to the 545 window.
 	var named := _named_prompt_target()
 	if named == null:
 		# 555: no valid named target now (used, out of range, turned away or
 		# blocked); drop the pointer so nothing stale survives this tick.
 		prompt_target = null
-	if named != null and named != target and (target != null or (third_person and aim_blocked)):
+	if named != null and named != target and (target != null or third_person or aim_blocked):
 		# 574 (A5): with the Leafwhisk out, a named target the whisk cannot act on
 		# (no "whisk" meta, e.g. the glade Star Seed whose pill says to stow
 		# first) must not pull the aim away from what is under the reticle: the
@@ -1153,11 +1156,17 @@ func _physics_process(delta: float) -> void:
 		if not using_whisk or named.has_meta("whisk"):
 			target = named
 			aim_blocked = false
-	# 491: when scenery blocks the camera ray before the look point, the shot
-	# hits that surface and never reaches a target behind it, so the near-miss
-	# cone does not run on a blocked shot.
-	if not target and aim_assist and not using_whisk and pending_zap and not aim_blocked:
+	# 491/579: a blocked centre ray (scenery or the ground before the focus)
+	# stops the shot on that surface. The near-miss cone still runs on such a
+	# frame: each cone ray hits the first collider on its own line (mask 11), so
+	# a wall or the ground in front of the cone still stops it and a target is
+	# only returned when a cone ray reaches it. A press with the reticle on the
+	# ground right beside a low target (Puff, the Star Seed by its foot) now
+	# lands on it; when it finds one, the shot is not blocked.
+	if not target and aim_assist and not using_whisk and pending_zap:
 		target = _assist_target()
+		if target != null:
+			aim_blocked = false
 	if target != current_target:
 		current_target = target
 		target_changed.emit(target)
@@ -1759,9 +1768,10 @@ func _zap_target_in_reach() -> ZapTarget:
 
 func _assist_target() -> ZapTarget:
 	# Cast the forgiving cone along the child's look ray in both views, so the
-	# near-miss help stays the same measured band as first person. In third
-	# person `aim` is the camera ray through the screen centre; the assist keeps
-	# the old head-facing start so the two views help a near miss equally.
+	# near-miss help stays the same measured band as first person (qa_third_
+	# person checks the two views help to the same offset). 579: the cone itself,
+	# its offsets and its reach are unchanged; what changed is that the call site
+	# no longer skips it when the centre ray is blocked (see there).
 	var start: Vector3
 	var axes: Basis
 	if third_person:

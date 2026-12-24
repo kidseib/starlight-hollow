@@ -3598,6 +3598,31 @@ func _update_prompt() -> void:
 					named = null
 				else:
 					message = IslandQuest.turn_pill(seed_block, "the Star Seed", "take the Star Seed")
+	# 579: Mossy Puff is a named click target once the vines are free (the opening
+	# asks to zap him). Before this he had no named target, so his pill said only
+	# "Zap Mossy Puff" and a click had to land on the collider under the reticle;
+	# now the same named rules as the Star Seed decide the pill words (reach 9 m,
+	# the prompt's own reach; the child facing him within 60 degrees, the camera
+	# within 30 degrees, clear line of sight) and a Click pill always lands.
+	if message.is_empty() and island.id == "meadow" and not progress.ended \
+			and is_instance_valid(opening) and not progress.opening_ready() \
+			and progress.sunbeam_count() == 0 and opening.rescue_ready \
+			and is_instance_valid(puff_target) and is_instance_valid(mossy_creature):
+		var mossy_gap := explorer.position - mossy_creature.global_position
+		if Vector2(mossy_gap.x, mossy_gap.z).length() < 9.0:
+			if explorer.using_whisk:
+				message = "Q  Stow the Leafwhisk  •  then Click: zap Mossy Puff"
+			else:
+				named = puff_target
+				named_anchor = mossy_creature.global_position
+				named_range = 9.0
+				var puff_block: String = explorer.named_click_block(puff_target, named_anchor, 9.0)
+				if puff_block.is_empty():
+					message = "Click  zap Mossy Puff"
+				elif puff_block == "gone":
+					named = null
+				else:
+					message = IslandQuest.turn_pill(puff_block, "Mossy Puff", "zap Mossy Puff")
 	if not message.is_empty():
 		hud.set_prompt(message, not _find_hands_owned())
 		_name_prompt(message, named, named_anchor, named_range)
@@ -3640,6 +3665,25 @@ func _update_prompt() -> void:
 	else:
 		if is_instance_valid(island.wishing_lights):
 			message = island.wishing_lights.prompt(explorer.position)
+		# 579: the celebration book in Lantern Hollow is a named click target too.
+		# Its prompt ("Read the celebration book", within 3.7 m of the book) used
+		# to name nothing, so a click could land on the reticle only. Same named
+		# rules as the seed; the target is the book's post (it carries the whisk
+		# meta, so the Leafwhisk can still read the book).
+		if not message.is_empty() and message.contains("Read the celebration book") \
+				and is_instance_valid(island.wishing_lights.page_post):
+			var book_anchor: Vector3 = island.wishing_lights.book.global_position
+			named = island.wishing_lights.page_post
+			named_anchor = book_anchor
+			named_range = 3.7
+			var book_block: String = explorer.named_click_block(named, named_anchor, 3.7)
+			if book_block.is_empty():
+				message = "Click  read the celebration book"
+			elif book_block == "gone":
+				named = null
+				message = ""
+			else:
+				message = IslandQuest.turn_pill(book_block, "the celebration book", "read the celebration book")
 		# 540 (D26): the counting wheel stand (0, 18) and the sluice handle (3.7, 16.7)
 		# are 3.9 m apart, so the sluice's 3.4 m prompt and the wheel's 5 m prompt
 		# overlap on the wheel's east side. The sluice line ("Repair the wheel to move
@@ -3999,10 +4043,11 @@ func _refresh_meadow_guide() -> void:
 		prompt = opening.guide_prompt()
 		if progress.opening_ready():
 			target = _guide_to_arch("grove") + Vector3.UP * 2.0
-		elif is_instance_valid(opening.marker) and opening.marker.visible:
-			target = opening.marker.global_position
 		else:
-			target = opening.current_position() + Vector3.UP * 1.6
+			# 579: point the edge arrow at the task itself (the vines, or Mossy Puff
+			# once he is free), not at the marker 7.8 m above the vines. From the
+			# spawn the arrow now runs along the ground toward the golden beam.
+			target = opening.current_position() + Vector3.UP * 1.2
 		arrow = true
 	else:
 		var next_id := progress.next_island()

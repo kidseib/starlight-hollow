@@ -115,6 +115,8 @@ TESTS=(
   "audit574_a5|window|tools/qa/qa_574_a5_seed_aim_redirect.gd"
   "audit574_a6|window|tools/qa/qa_574_a6_hold_timebase.gd"
   "audit576_b3|window|tools/qa/qa_576_b3_chirp_cuts_clip_chain.gd"
+  "audit579_aim|window|tools/qa/qa_579_aim_quest_objects.gd"
+  "audit579_pointer|window|tools/qa/qa_579_vines_pointer.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(

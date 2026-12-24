@@ -636,18 +636,21 @@ func _draw() -> void:
 		var state := third_reticle_state()
 		third_reticle_draws += 1
 		last_third_reticle_state = state
+		# 579: a slightly larger dot and ring (still a dot, not a sight): the walker
+		# read the old 3.2 px dot as a speck against grass and the child's cream
+		# body. The states and what they mean are unchanged.
 		if state == "clear":
-			draw_circle(center, 8.0, ink, true, -1, true)
-			draw_circle(center, 3.2, reticle, true, -1, true)
+			draw_circle(center, 10.0, ink, true, -1, true)
+			draw_circle(center, 4.4, reticle, true, -1, true)
 			if hit_flash > 0.0:
 				var hit_reach := 15.0 + (1.0 - hit_flash) * 6.0
 				var hit_color := Color(reticle, hit_flash)
 				for direction in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
 					draw_line(center + direction * 9.0, center + direction * hit_reach, hit_color, 2.0, true)
 		else:
-			draw_circle(center, 8.0, Color(ink, 0.55), true, -1, true)
-			draw_circle(center, 4.6, Color(reticle, 0.55), false, 2.0, true)
-			draw_circle(center, 1.2, Color(reticle, 0.35), true, -1, true)
+			draw_circle(center, 10.0, Color(ink, 0.62), true, -1, true)
+			draw_circle(center, 6.0, Color(reticle, 0.72), false, 2.4, true)
+			draw_circle(center, 1.6, Color(reticle, 0.50), true, -1, true)
 	if guide_active:
 		_draw_first_guide()
 	if not adventure_title.is_empty() and not adventure_hidden:
