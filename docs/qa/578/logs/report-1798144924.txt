@@ -1,0 +1,23 @@
+Starlight Hollow developer report
+time=2026-12-24T12:42:04
+zone=peaks pos=(2.672685, -0.316131, 10.03902) yaw=-3.6 pitch=-5.1 active=false profile=dev
+save=C:/Users/error/freebuff/build/qa/578-scratch/data/saves/dev/starlight-hollow-adventure
+fps=60.0 process=16.85 ms physics=1.13 ms draw_calls=166 objects=481
+savepath=C:/Users/error/freebuff/build/qa/578-scratch/data/saves/dev/starlight-hollow-adventure
+portable=true error=0
+--- narration ---
+  4869 ms  cancelled                            zone=boot  source=travel  travel to peaks
+ 15534 ms  queued     chapter92-peaks-done      zone=peaks  source=signal  You helped the stones remember their song! Follow the li
+ 15535 ms  playing    chapter92-peaks-done.ogg  zone=peaks  source=voice  You helped the stones remember their song! Follow the li
+ 22884 ms  queued     hour-hint                 zone=peaks  source=signal  A little hourglass! Zap it and the whole island tries a 
+ 22886 ms  playing    hour-hint.ogg             zone=peaks  source=voice  A little hourglass! Zap it and the whole island tries a 
+ 65546 ms  queued     story-peaks-complete      zone=peaks  source=signal  The peaks are steady again! One Starberry is yours.
+ 65548 ms  playing    story-peaks-complete.ogg  zone=peaks  source=voice  The peaks are steady again! One Starberry is yours.
+ 69165 ms  queued     tree-all                  zone=peaks  source=signal  You found all five Starberries! Bring them to the Star T
+ 69166 ms  playing    tree-all.ogg              zone=peaks  source=voice  You found all five Starberries! Bring them to the Star T
+--- quests ---
+grove=complete
+falls=complete
+peaks=complete
+words=complete
+cove=complete

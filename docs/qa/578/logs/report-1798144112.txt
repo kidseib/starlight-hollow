@@ -1,0 +1,25 @@
+Starlight Hollow developer report
+time=2026-12-24T12:28:32
+zone=grove pos=(-18.31215, -0.120365, 9.237638) yaw=17.4 pitch=-5.1 active=false profile=dev
+save=C:/Users/error/freebuff/build/qa/578-scratch/data/saves/dev/starlight-hollow-adventure
+fps=60.0 process=16.51 ms physics=0.99 ms draw_calls=183 objects=452
+savepath=C:/Users/error/freebuff/build/qa/578-scratch/data/saves/dev/starlight-hollow-adventure
+portable=true error=0
+--- narration ---
+  4890 ms  cancelled                            zone=boot  source=travel  travel to grove
+ 15935 ms  queued     call-site-33a3f8f5        zone=grove  source=signal  Explore this island. Find a glowing sign, listen to Hone
+ 15935 ms  playing    call-site-33a3f8f5.ogg    zone=grove  source=voice  Explore this island. Find a glowing sign, listen to Hone
+ 23054 ms  queued     story-grove-arrive        zone=grove  source=signal  Letterleaf Grove has lost its letters. Listen, and help 
+ 23056 ms  playing    story-grove-arrive.ogg    zone=grove  source=voice  Letterleaf Grove has lost its letters. Listen, and help 
+ 29234 ms  queued     meadow-return-ask         zone=grove  source=signal  This little lantern is dark too. Point at it and hold, a
+ 29236 ms  playing    meadow-return-ask.ogg     zone=grove  source=voice  This little lantern is dark too. Point at it and hold, a
+ 75221 ms  queued                               zone=grove  source=signal  The letter S sleeps in the vines. Pick the Leafwhisk, th
+ 75221 ms  playing    chirp                     zone=grove  source=captioned  The letter S sleeps in the vines. Pick the Leafwhisk, th
+ 78878 ms  queued                               zone=grove  source=signal  The letter S sleeps in the vines. Pick the Leafwhisk, th
+ 78878 ms  playing    chirp                     zone=grove  source=captioned  The letter S sleeps in the vines. Pick the Leafwhisk, th
+--- quests ---
+grove=open
+falls=complete
+peaks=complete
+words=complete
+cove=complete

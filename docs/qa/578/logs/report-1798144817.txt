@@ -1,0 +1,29 @@
+Starlight Hollow developer report
+time=2026-12-24T12:40:17
+zone=meadow pos=(0.000583, -0.727932, 12.35253) yaw=0.0 pitch=-25.2 active=false profile=dev
+save=C:/Users/error/freebuff/build/qa/578-scratch/data/saves/dev/starlight-hollow-adventure
+fps=59.0 process=16.50 ms physics=1.29 ms draw_calls=455 objects=755
+savepath=C:/Users/error/freebuff/build/qa/578-scratch/data/saves/dev/starlight-hollow-adventure
+portable=true error=0
+--- narration ---
+  4869 ms  cancelled                            zone=boot  source=travel  travel to meadow
+ 19998 ms  queued     story-first-wick          zone=meadow  source=signal  The first lantern is dark. Its wick hides in the Grove s
+ 19999 ms  playing    story-first-wick.ogg      zone=meadow  source=voice  The first lantern is dark. Its wick hides in the Grove s
+ 24558 ms  queued     meadow-return-ask         zone=meadow  source=signal  This little lantern is dark too. Point at it and hold, a
+ 24559 ms  playing    meadow-return-ask.ogg     zone=meadow  source=voice  This little lantern is dark too. Point at it and hold, a
+ 37327 ms  queued     honey-the-grass-is-soft-here-i-ve-been-fca25aa49b6c  zone=meadow  source=signal  The grass is soft here. I've been told that's not a pers
+ 37328 ms  playing    honey-the-grass-is-soft-here-i-ve-been-fca25aa49b6c.ogg  zone=meadow  source=voice  The grass is soft here. I've been told that's not a pers
+ 59659 ms  queued     shard-place-c4c84a54      zone=meadow  source=signal  The Golden Star! It shines like a little sun.
+ 59663 ms  playing    shard-place-c4c84a54.ogg  zone=meadow  source=voice  The Golden Star! It shines like a little sun.
+ 61052 ms  queued     honey-little-bits-of-light-all-over-th-413f4010f952  zone=meadow  source=signal  Little bits of light, all over the islands. Nothing weir
+ 61053 ms  playing    honey-little-bits-of-light-all-over-th-413f4010f952.ogg  zone=meadow  source=voice  Little bits of light, all over the islands. Nothing weir
+ 66211 ms  queued     shard-place-c4c84a54      zone=meadow  source=signal  The Golden Star! It shines like a little sun.
+ 66213 ms  playing    shard-place-c4c84a54.ogg  zone=meadow  source=voice  The Golden Star! It shines like a little sun.
+ 69484 ms  queued     call-site-cdcb319a        zone=meadow  source=signal  Water always finds its way downhill.
+ 69487 ms  playing    call-site-cdcb319a.ogg    zone=meadow  source=voice  Water always finds its way downhill.
+--- quests ---
+grove=complete
+falls=open
+peaks=open
+words=open
+cove=open
