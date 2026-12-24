@@ -41,7 +41,13 @@ func build(progress: AdventureSave, height_at: Callable) -> void:
 	# 568 (O5): the hourglass hold survives a rebuild of the Hollow (travel away
 	# and back within the hold). The wall-clock end lives on the save, so a
 	# rebuilt Hollow picks up what is left of it.
-	bell_hint_hold = maxf(bell_hint_hold, maxf(0.0, float(save.bell_hint_hold_until_msec - Time.get_ticks_msec()) / 1000.0))
+	# 571 (L6): a finished hold is cleared from the save object at once, so no
+	# stale wall-clock end sits on it (it is never written to a save file).
+	var now := Time.get_ticks_msec()
+	var until := save.bell_hint_hold_until_msec
+	if until > 0 and until <= now:
+		save.bell_hint_hold_until_msec = 0
+	bell_hint_hold = maxf(bell_hint_hold, maxf(0.0, float(until - now) / 1000.0))
 	data = progress.content.finale
 	ground = height_at
 	welcome = _lantern(data.welcome.at, 1.05, Color("#ffcd8b"), _light_welcome)
@@ -372,6 +378,9 @@ func hour_hint_hold() -> float:
 
 func tick(delta: float, explorer: Explorer) -> void:
 	bell_hint_hold = maxf(0.0, bell_hint_hold - delta)
+	# 571 (L6): once the wall-clock end has passed, clear it off the save object.
+	if save != null and save.bell_hint_hold_until_msec > 0 and Time.get_ticks_msec() >= save.bell_hint_hold_until_msec:
+		save.bell_hint_hold_until_msec = 0
 	if not save.ended:
 		return
 	# A lesson solved elsewhere on the island can open the wish. Re-run the

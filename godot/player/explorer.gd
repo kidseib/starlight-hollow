@@ -1626,7 +1626,43 @@ func _switch_tool() -> void:
 ## the child within 60 degrees, within 30 degrees of the camera, line of
 ## sight). The prompt asks this before it claims the click.
 func named_click_lands(target: ZapTarget, anchor := Vector3.ZERO, range_m := 0.0) -> bool:
-	return _named_target_ok(target, anchor, range_m)
+	return named_click_block(target, anchor, range_m).is_empty()
+
+
+## 571 (L4): why the named click would not land right now, or "" when it
+## would. One of "far" (outside the pill's own reach), "turn" (the child's
+## back or the camera is turned away), "blocked" (something solid stops the
+## line of sight) or "gone" (no live target). It is the same test as
+## `_named_target_ok`, split by answer so the pill can say the right thing;
+## the aim rules themselves are unchanged.
+func named_click_block(target: ZapTarget, anchor := Vector3.ZERO, range_m := 0.0) -> String:
+	if target == null or not is_instance_valid(target):
+		return "gone"
+	if not target.is_inside_tree() or target.collision_layer == 0:
+		return "gone"
+	if range_m > 0.0:
+		var gap := global_position - anchor
+		if Vector2(gap.x, gap.z).length() >= range_m:
+			return "far"
+	# 557: child-facing test. Measure from the child to the pill's own anchor
+	# (the target centre when no anchor was given), on the ground plane.
+	var focus := anchor if range_m > 0.0 else target.global_position
+	var to_focus := focus - global_position
+	to_focus.y = 0.0
+	if to_focus.length() > 0.05:
+		var child_forward := Basis(Vector3.UP, rotation.y) * Vector3(0, 0, -1)
+		if child_forward.dot(to_focus.normalized()) < NAMED_CHILD_FACING_COS:
+			return "turn"
+	var cam := camera.global_position
+	var to_target := target.global_position - cam
+	var dist := to_target.length()
+	if dist > 0.05:
+		var forward := -camera.global_basis.z
+		if forward.dot(to_target / dist) < NAMED_PROMPT_COS:
+			return "turn"
+	if not _named_line_of_sight(target):
+		return "blocked"
+	return ""
 
 
 ## 553: called by the prompt each frame it shows a "Click ..." pill that names
@@ -1667,31 +1703,8 @@ func _named_prompt_target() -> ZapTarget:
 ## ignored). 557: it must also sit in front of the child, within 60 degrees of
 ## the child's own horizontal forward, so a target behind the child never wins.
 func _named_target_ok(target: ZapTarget, anchor: Vector3, range_m: float) -> bool:
-	if target == null or not is_instance_valid(target):
-		return false
-	if not target.is_inside_tree() or target.collision_layer == 0:
-		return false
-	if range_m > 0.0:
-		var gap := global_position - anchor
-		if Vector2(gap.x, gap.z).length() >= range_m:
-			return false
-	# 557: child-facing test. Measure from the child to the pill's own anchor
-	# (the target centre when no anchor was given), on the ground plane.
-	var focus := anchor if range_m > 0.0 else target.global_position
-	var to_focus := focus - global_position
-	to_focus.y = 0.0
-	if to_focus.length() > 0.05:
-		var child_forward := Basis(Vector3.UP, rotation.y) * Vector3(0, 0, -1)
-		if child_forward.dot(to_focus.normalized()) < NAMED_CHILD_FACING_COS:
-			return false
-	var cam := camera.global_position
-	var to_target := target.global_position - cam
-	var dist := to_target.length()
-	if dist > 0.05:
-		var forward := -camera.global_basis.z
-		if forward.dot(to_target / dist) < NAMED_PROMPT_COS:
-			return false
-	return _named_line_of_sight(target)
+	# 571: the one test lives in `named_click_block`; true when nothing blocks it.
+	return named_click_block(target, anchor, range_m).is_empty()
 
 
 ## 555: a second ray from the camera to the named target. 557: it ignores

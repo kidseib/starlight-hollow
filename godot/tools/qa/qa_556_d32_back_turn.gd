@@ -16,6 +16,9 @@
 #   qa.ps1 -Out build/qa/557/d32 -Scenario tools/qa/qa_556_d32_back_turn.gd
 # On ff11f24 the back-to scan and presses fail (the seed plants behind the
 # child's back); after the 557 fix all checks hold.
+# 571 (L1): the plant and Starberry pills now ask to turn first when the click
+# would not land, so the two back-turned pill checks expect the turn wording
+# (changed on purpose; the press checks are unchanged).
 extends "res://tools/qa/qa_base.gd"
 
 const GROVE_SAVE := "{\"arbor\":0,\"bundles\":{\"dust\":0,\"mote\":0,\"petal\":0},\"collected\":[],\"difficulty\":\"auto\",\"discoveries\":[\"meadow-sunbeam-mossy\",\"meadow-teacup\",\"meadow-first-spark\",\"meadow-sunbeam-trail\",\"meadow-sunbeam-root\"],\"ended\":false,\"gates\":[],\"gifts\":{\"dust\":0,\"mote\":0,\"petal\":0},\"grotto\":false,\"hours\":{},\"lantern_ways\":[],\"learning\":{\"letters\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"memory\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"numbers\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"patterns\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"time\":{\"attempts\":0,\"firstTry\":0,\"misses\":0},\"words\":{\"attempts\":0,\"firstTry\":0,\"misses\":0}},\"legacy_bonus\":0,\"orbs\":[],\"pages\":{},\"placed\":[],\"profile\":\"normal\",\"quest_items\":[],\"quests\":[],\"return_lights\":[],\"revision\":26,\"shards\":[],\"solved\":[],\"stars\":[],\"story\":[\"opening-lantern-ask\",\"story-open-told\",\"mossy-home\",\"story-grove-arrive\",\"rescue-grove-letter-s\",\"star-shard\"],\"story_pages\":[],\"upgrades\":[],\"version\":1,\"wishes\":0,\"zone\":\"meadow\"}"
@@ -143,7 +146,7 @@ func _scenario() -> void:
 		var named: ZapTarget = explorer._named_prompt_target()
 		print("P556 D32 press %s pill='%s' named=%s target_is_seed=%s" % [
 			tag, pill, str(named != null), str(explorer.current_target == seed_target)])
-		_check(pill.contains("plant the Star Seed"), "D32 press %s: the plant pill still shows in range ('%s')" % [tag, pill])
+		_check(pill.begins_with("↻") and pill.contains("Turn to the Star Seed") and pill.contains("plant the Star Seed"), "D32 press %s: back to the seed the pill asks to turn first ('%s')" % [tag, pill])
 		_check(named == null and explorer.current_target != seed_target and explorer.prompt_target != seed_target,
 			"D32 press %s: back to the seed the named target and the seed target do not resolve" % tag)
 		await _tap(KEY_E)
@@ -204,7 +207,7 @@ func _scenario() -> void:
 		var named2: ZapTarget = explorer._named_prompt_target()
 		print("P556 D32 berry away d=%.1f pill='%s' named=%s target_is_berry=%s" % [
 			d, pill2, str(named2 != null), str(explorer.current_target == berry_target)])
-		_check(pill2.contains("take the Starberry"), "D32 berry away %.1f m: the berry pill shows in range ('%s')" % [d, pill2])
+		_check(pill2.begins_with("↻") and pill2.contains("Turn to the Starberry") and pill2.contains("take the Starberry"), "D32 berry away %.1f m: back to the berry the pill asks to turn first ('%s')" % [d, pill2])
 		_check(named2 == null and explorer.current_target != berry_target and explorer.prompt_target != berry_target,
 			"D32 berry away %.1f m: back to the berry the named target and berry target do not resolve" % d)
 		await _tap(KEY_E)

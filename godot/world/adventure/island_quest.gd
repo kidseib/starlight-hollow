@@ -168,14 +168,13 @@ func nearby_prompt(at: Vector3) -> String:
 			# 526: the Stage prompt names the page and the button, and says to
 			# stow the Leafwhisk first when it is in hand (a click with the whisk
 			# out only swings it).
+			# 571 (L1): "Click" only when the named click would land; otherwise the
+			# pill says to turn, move closer or find a clear view first.
 			if carrying.is_empty():
 				return "✦  Bring a story page to the Story Stage"
 			if explorer != null and explorer.using_whisk:
 				return "Q  Stow the Leafwhisk  •  then Click: place the %s page" % carrying_label()
-			prompt_target = target_zap
-			prompt_anchor = target_node.global_position
-			prompt_range = 5.0
-			return "Click  place the %s page on the Story Stage" % carrying_label()
+			return _click_pill(target_zap, target_node.global_position, 5.0, "the Story Stage", "place the %s page on the Story Stage" % carrying_label(), "place the %s page on the Story Stage" % carrying_label())
 		if kind == "wheel":
 			if carrying.is_empty():
 				return "✦  Find paddle %d" % (placed.size() + 1)
@@ -191,14 +190,9 @@ func nearby_prompt(at: Vector3) -> String:
 			# 568 (O8): the pill only says Click when the click would land. The
 			# named target needs the child facing the arch (60 degrees), the
 			# camera within 30 degrees and a clear line of sight (the 555/557
-			# rules, unchanged; `named_click_lands` asks the same test). With the
-			# arch behind the child the pill asks to turn first instead.
-			if explorer != null and not explorer.named_click_lands(target_zap, target_node.global_position, 5.0):
-				return "↻  Turn to the Sun Arch  •  then Click: place the letter %s" % carrying_label()
-			prompt_target = target_zap
-			prompt_anchor = target_node.global_position
-			prompt_range = 5.0
-			return "Click  place the letter %s in the Sun Arch" % carrying_label()
+			# rules, unchanged). 571 (L4): the turn wording is kept for the
+			# back-turned case; far and blocked get their own words.
+			return _click_pill(target_zap, target_node.global_position, 5.0, "the Sun Arch", "place the letter %s in the Sun Arch" % carrying_label(), "place the letter %s" % carrying_label())
 		if carrying.is_empty():
 			# 560 (D34): the chest's own 5.0 m "Bring a lost piece" pill must
 			# not hide a shell that is already in reach. A visible, un-placed
@@ -213,11 +207,10 @@ func nearby_prompt(at: Vector3) -> String:
 		# 529/530: the treasure chest target carries the `whisk` meta (since
 		# alpha.7), so a click places the shell with the Leafwhisk out or stowed.
 		# One wording serves both states and names the click and the chest.
+		# 571 (L1): Click only when the named click would land.
 		if kind == "treasure":
-			prompt_target = target_zap
-			prompt_anchor = target_node.global_position
-			prompt_range = 5.0
-			return "Click  place the %s at the %s" % [carrying_label(), definition.get("target", {}).get("label", "chest")]
+			var chest_label: String = definition.get("target", {}).get("label", "chest")
+			return _click_pill(target_zap, target_node.global_position, 5.0, "the %s" % chest_label, "place the %s at the %s" % [carrying_label(), chest_label], "place the %s" % carrying_label())
 		return "✦  Place the %s" % carrying_label()
 	var reach_id := _nearby_item(at)
 	if not reach_id.is_empty():
@@ -235,6 +228,36 @@ func _nearby_item(at: Vector3) -> String:
 	return ""
 
 
+## 571 (L1/L4): the pill for a named click. `Click  <click_action>` with the
+## named target set only when `explorer.named_click_block` says the click would
+## land; otherwise the target stays null and the pill names the reason (too far,
+## blocked, or turned away) before the same click. With no explorer (a bare
+## quest harness) it keeps the old Click pill.
+func _click_pill(target: ZapTarget, anchor: Vector3, range_m: float, what: String, click_action: String, turn_action: String) -> String:
+	var block := ""
+	if explorer != null:
+		block = explorer.named_click_block(target, anchor, range_m)
+	if block.is_empty() or block == "gone":
+		prompt_target = target
+		prompt_anchor = anchor
+		prompt_range = range_m
+		return "Click  %s" % click_action
+	return turn_pill(block, what, turn_action)
+
+
+## 571 (L4): the words for a named click that would not land right now. The
+## back-turned case keeps the 568 wording exactly (`↻  Turn to the <target>  •
+## then Click: <action>`); a target out of reach or behind something solid says
+## so in plain words.
+static func turn_pill(block: String, what: String, action: String) -> String:
+	match block:
+		"far":
+			return "↻  Move closer to %s  •  then Click: %s" % [what, action]
+		"blocked":
+			return "↻  Find a clear view of %s  •  then Click: %s" % [what, action]
+	return "↻  Turn to %s  •  then Click: %s" % [what, action]
+
+
 ## 560 (D34): the pill for one item in reach. It is the same code and the same
 ## words the item loop always used, now shared with the treasure branch above.
 func _item_prompt(id: String) -> String:
@@ -247,10 +270,8 @@ func _item_prompt(id: String) -> String:
 	if kind == "story":
 		if explorer != null and explorer.using_whisk:
 			return "Q  Stow the Leafwhisk  •  then Click: pick up the %s page" % carrying_label(id)
-		prompt_target = _item_target(id)
-		prompt_anchor = node.global_position
-		prompt_range = 4.6
-		return "Click  pick up the %s page" % carrying_label(id)
+		# 571 (L1): Click only when the named click would land.
+		return _click_pill(_item_target(id), node.global_position, 4.6, "the %s page" % carrying_label(id), "pick up the %s page" % carrying_label(id), "pick up the %s page" % carrying_label(id))
 	if authored_rescues and kind == "letters":
 		return _authored_rescue_prompt(id)
 	if item_specs[id].get("whisk", false) and (explorer == null or not explorer.using_whisk):
@@ -282,11 +303,11 @@ func _authored_rescue_prompt(id: String) -> String:
 			return "↑  Hop onto the spring cap: free the letter N"
 	if item_specs[id].get("whisk", false):
 		if explorer != null and explorer.using_whisk:
-			prompt_target = _item_target(id)
+			# 571 (L1): Click only when the named click would land.
+			var whisk_anchor: Vector3 = Vector3.ZERO
 			if item_nodes.has(id) and is_instance_valid(item_nodes[id]):
-				prompt_anchor = (item_nodes[id] as Node3D).global_position
-			prompt_range = 4.6
-			return "Click  zap the letter %s free" % label
+				whisk_anchor = (item_nodes[id] as Node3D).global_position
+			return _click_pill(_item_target(id), whisk_anchor, 4.6, "the letter %s" % label, "zap the letter %s free" % label, "zap the letter %s free" % label)
 		return "Q  Leafwhisk  •  then Click: free the letter %s" % label
 	return "✦  Rescue the letter %s" % label
 

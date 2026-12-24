@@ -60,18 +60,45 @@ func _scenario() -> void:
 	print("P568_O3 before playing=%s vid=%s caption='%s'" % [str(game.voice.playing), game._voice_stream_id(), str(game.hud.caption.text)])
 	_check(game.voice.playing and game._voice_stream_id() == clip_id and str(game.hud.caption.text) == caption, "O3: a clip is playing before the pickup ('%s')" % str(game.hud.caption.text))
 	# Step onto the Starberry.
+	var pickup_ms := Time.get_ticks_msec()
 	_stand(Vector3(2.4, 0.0, 6.2))
 	await _frames(12)
 	print("P568_O3 pickup caption='%s' vid=%s star=%s" % [str(game.hud.caption.text), game._voice_stream_id(), str(progress.stars.has("peaks"))])
 	_check(str(game.hud.caption.text).begins_with("The peaks are steady again"), "O3: the berry line is the caption at pickup ('%s')" % str(game.hud.caption.text))
 	_check(progress.stars.has("peaks") and game.voice.playing and game._voice_stream_id() == berry_clip, "O3: the berry clip is on the channel at pickup (%s)" % game._voice_stream_id())
-	# Wait for the berry clip to end.
+	# 571 (L2): wait for the berry clip to end and the cut clip to play again by
+	# reading the narration log, so the wait works in a windowed run (the replay
+	# stays on the channel for seconds) and in a headless run (the replay and the
+	# next queued line can both finish inside the same tick, so a `while
+	# voice.playing` loop missed the replay; the assertions are the same).
+	# NarrationLog writes the clip's file name (with its extension), not the id.
+	var berry_file: String = (game.catalog.clip(berry_clip) as AudioStream).resource_path.get_file()
+	var clip_file: String = stream.resource_path.get_file()
+	var berry_seen := -1
+	var first_after := {}
 	var waited := 0
-	while game.voice.playing and waited < 1500:
+	while waited < 1800:
+		var events: Array = NarrationLog.events
+		if berry_seen < 0:
+			for i in range(events.size() - 1, -1, -1):
+				var e: Dictionary = events[i]
+				if str(e.status) == "playing" and str(e.id) == berry_file and str(e.source) == "voice" and int(e.time) >= pickup_ms:
+					berry_seen = i
+					break
+		elif berry_seen >= 0:
+			for i in range(berry_seen + 1, events.size()):
+				var e2: Dictionary = events[i]
+				if str(e2.status) == "playing" and str(e2.source) == "voice":
+					first_after = e2
+					break
+		if not first_after.is_empty():
+			break
 		await _frames(1)
 		waited += 1
-	await _frames(10)
-	print("P568_O3 after waited=%d playing=%s vid=%s caption='%s'" % [waited, str(game.voice.playing), game._voice_stream_id(), str(game.hud.caption.text)])
-	_check(game.voice.playing and game._voice_stream_id() == clip_id, "O3: the cut clip plays again after the berry clip, from its start (vid='%s')" % game._voice_stream_id())
-	_check(str(game.hud.caption.text) == caption, "O3: the replayed clip has its caption back ('%s')" % str(game.hud.caption.text))
+	await _frames(4)
+	var replay_id := str(first_after.get("id", ""))
+	var replay_had := str(first_after.get("reason", ""))
+	print("P568_O3 after waited=%d berry_seen=%d playing=%s vid=%s caption='%s' first_after='%s' reason='%s'" % [waited, berry_seen, str(game.voice.playing), game._voice_stream_id(), str(game.hud.caption.text), replay_id, replay_had])
+	_check(replay_id == clip_file, "O3: the cut clip plays again first after the berry clip, from its start (first voice line after the berry clip: '%s')" % replay_id)
+	_check(replay_had == caption.left(56), "O3: the replayed clip has its caption back ('%s')" % replay_had)
 	_complete()

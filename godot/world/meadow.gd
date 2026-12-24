@@ -102,12 +102,19 @@ var first_guide_lands_hint_pending := false
 var guide_target: Node3D
 var travel_queued := false
 var queued_recording: Array = []
-## 568 (O3): the clip that took the channel with force (the Starberry line) and
-## the line it cut on its way in, so the cut line is replayed whole when the
-## berry clip ends instead of being lost.
-var berry_cut_line: Array = []
-var berry_cut_clip := ""
+## 568 (O3) / 571 (L3): whatever was on the one speech channel when a later
+## line took it, kept so it is not lost: the voice clip or Honey chirp caption
+## that was cut (`cut_line = [clip id or "", caption]`), the id of the line
+## that cut it (`cut_clip`, or CUT_CHIRP for a chirp with no clip), and the
+## position a paused clip was at (`cut_resume`, -1 when it was not paused).
+## `_finish_recording` replays or resumes the cut line when the cutting line
+## ends. `_voice_caption` is the caption of whatever is on the channel now.
+const CUT_CHIRP := "chirp"
+var cut_line: Array = []
+var cut_clip := ""
+var cut_resume := -1.0
 var _voice_caption := ""
+var _chirp_until_msec := 0
 var line_queue: Array = []
 ## Set after the lantern payoff so an ambient Honey observation cannot cut the
 ## one line that names the next want. Honey still speaks story lines; only her
@@ -1363,6 +1370,8 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 			return
 		# Honey's commentary is a chirp with a caption and has no baked clip.
 		# Without this branch every quip would dereference a null stream.
+		# 571 (L3): a forced chirp that takes the channel keeps what it cut.
+		_capture_cut("")
 		if voice.playing:
 			# stop() emits finished, which would immediately pop the queue over
 			# this caption, so the handler is held off while it happens.
@@ -1370,10 +1379,12 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 			voice.stop()
 			suppress_finish = false
 		var hold := maxf(2.2, 0.058 * float(caption.length()))
+		_voice_caption = caption
+		_chirp_until_msec = Time.get_ticks_msec() + int(round(hold * 1000.0))
 		NarrationLog.add("playing", "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
 		hud.say(caption, hold)
 		QaFirstFive.mark("speak.chirp", mark_started)
-		if not line_queue.is_empty() or not queued_recording.is_empty():
+		if not line_queue.is_empty() or not queued_recording.is_empty() or not cut_line.is_empty():
 			get_tree().create_timer(hold).timeout.connect(_finish_recording)
 		return
 	# 269: two measurement switches, both off in play, so the frame a line lands on
@@ -1382,9 +1393,12 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# instead of the whole line. Neither changes what a child hears or reads.
 	var skip_voice := OS.get_environment("STARLIGHT_QA_NO_VOICE") == "1"
 	var short_caption := OS.get_environment("STARLIGHT_QA_CAPTION_TEXT_ONLY") == "1"
-	# 568 (O3): remember the caption of the clip on the channel so a forced line
-	# can replay the line it cut.
+	# 568 (O3) / 571 (L3): keep whatever is on the channel before this clip takes
+	# it (a playing clip, a paused clip, or a Honey chirp caption), and remember
+	# the caption of the clip now on the channel.
+	_capture_cut(clip.resource_path.get_file().get_basename())
 	_voice_caption = caption
+	_chirp_until_msec = 0
 	if not skip_voice:
 		voice.stream = clip
 		voice.play()
@@ -1455,22 +1469,58 @@ func _cancel_narration(reason: String) -> void:
 		voice.stop()
 	queued_recording = []
 	line_queue.clear()
-	# 568 (O3): a cut line is not replayed across a cancel (travel, ending).
-	berry_cut_line = []
-	berry_cut_clip = ""
+	# 568 (O3) / 571 (L3): a cut line is not replayed across a cancel (travel, ending).
+	cut_line = []
+	cut_clip = ""
+	cut_resume = -1.0
+	_chirp_until_msec = 0
 	NarrationLog.cancel_zone(island.id if is_instance_valid(island) else "boot", reason)
+
+
+## 571 (L3): remember what is on the channel right now before `next_id` (a clip
+## id, or "" for a chirp) takes it. Nothing is kept when the channel is quiet or
+## already holds the same clip.
+func _capture_cut(next_id: String) -> void:
+	cut_line = []
+	cut_clip = ""
+	cut_resume = -1.0
+	var by := next_id if not next_id.is_empty() else CUT_CHIRP
+	# A paused clip reports `playing == false` (Godot 4 `stream_paused`), so the
+	# paused state is checked too: a paused clip is kept with its position and
+	# resumed from there later.
+	if voice.playing or voice.stream_paused:
+		var was_id := _voice_stream_id()
+		if not was_id.is_empty() and was_id != next_id:
+			cut_line = [was_id, _voice_caption]
+			cut_clip = by
+			if voice.stream_paused:
+				cut_resume = voice.get_playback_position()
+	elif not _voice_caption.is_empty() and Time.get_ticks_msec() < _chirp_until_msec:
+		# A Honey chirp caption is on the channel with no clip (or a chirp cut by
+		# a later forced chirp).
+		cut_line = ["", _voice_caption]
+		cut_clip = by
 
 
 func _finish_recording() -> void:
 	if suppress_finish:
 		return
-	# 568 (O3): the berry clip just ended; replay the line it cut, whole, before
-	# anything parked behind it.
-	if not berry_cut_line.is_empty() and _voice_stream_id() == berry_cut_clip:
-		var again := berry_cut_line
-		berry_cut_line = []
-		berry_cut_clip = ""
-		_record(again)
+	# The line that was on the channel has ended (a clip, or a chirp's hold).
+	_chirp_until_msec = 0
+	# 568 (O3) / 571 (L3): the line that took the channel ended; replay the line
+	# it cut (or resume it from where it was paused), whole, before anything
+	# parked behind it.
+	var ended_id := CUT_CHIRP if cut_clip == CUT_CHIRP else _voice_stream_id()
+	if not cut_line.is_empty() and ended_id == cut_clip:
+		var again := cut_line
+		var resume_at := cut_resume
+		cut_line = []
+		cut_clip = ""
+		cut_resume = -1.0
+		if resume_at >= 0.0:
+			_resume_recording(again, resume_at)
+		else:
+			_record(again)
 		return
 	if not queued_recording.is_empty():
 		var next := queued_recording
@@ -1482,6 +1532,23 @@ func _finish_recording() -> void:
 		if _opening_arc() and not progress.opening_ready() and _is_opening_voice_clip(_voice_stream_id()):
 			return
 		_record(line_queue.pop_front())
+
+
+## 571 (L3): a clip that was paused when another line took the channel is
+## resumed where it stopped (not restarted), with its caption back.
+func _resume_recording(line: Array, at: float) -> void:
+	var clip_id := str(line[0])
+	var clip: AudioStream = catalog.clip(clip_id) if not clip_id.is_empty() else null
+	if clip == null:
+		_record(line)
+		return
+	var cap := str(line[1])
+	var pos := clampf(at, 0.0, maxf(0.0, clip.get_length() - 0.05))
+	_voice_caption = cap
+	voice.stream = clip
+	voice.play(pos)
+	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "resumed", cap.left(56))
+	hud.say(cap, maxf(0.4, clip.get_length() - pos))
 
 
 func _complete() -> void:
@@ -3279,16 +3346,9 @@ func _say_berry_line(line: Array) -> void:
 	var parsed := SpeechPolicy.parse(SpeechPolicy.forced(line))
 	if parsed == null:
 		return
-	# 568 (O3): the berry line still takes the caption at once (560 D36), but it
-	# no longer loses the line that was playing: remember it and replay it whole
-	# when the berry clip ends (`_finish_recording`).
-	berry_cut_line = []
-	berry_cut_clip = ""
-	if voice.playing and not voice.stream_paused:
-		var cut_id := _voice_stream_id()
-		if not cut_id.is_empty() and cut_id != parsed.clip:
-			berry_cut_line = [cut_id, _voice_caption]
-			berry_cut_clip = parsed.clip
+	# 568 (O3) / 571 (L3): the berry line still takes the caption at once (560
+	# D36) and `_speak(..., true)` keeps whatever it cuts (a clip, a paused clip
+	# or a chirp caption) so `_finish_recording` replays or resumes it.
 	NarrationLog.add("queued", parsed.clip, island.id if is_instance_valid(island) else "boot", "signal", parsed.caption.left(56))
 	if is_instance_valid(island):
 		island.note_line(parsed.clip)
@@ -3451,10 +3511,16 @@ func _update_prompt() -> void:
 			if explorer.using_whisk:
 				message = "Q  Stow the Leafwhisk  •  then Click: plant the Star Seed"
 			else:
-				message = "Click  plant the Star Seed"
+				# 571 (L1): "Click" only when the named click would land; otherwise
+				# the pill says to turn, move closer or find a clear view first.
 				named = star_target
 				named_anchor = star_reward.position
 				named_range = 3.6
+				var plant_block: String = explorer.named_click_block(star_target, star_reward.position, 3.6)
+				if plant_block.is_empty() or plant_block == "gone":
+					message = "Click  plant the Star Seed"
+				else:
+					message = IslandQuest.turn_pill(plant_block, "the Star Seed", "plant the Star Seed")
 	# 526: a Starberry names itself and the button within reach, in the opening
 	# arc too. "Click" is the game's word for the zap button (pad X, touch ✦).
 	if message.is_empty() and island.id != "meadow" and is_instance_valid(island.berry):
@@ -3463,10 +3529,15 @@ func _update_prompt() -> void:
 			if explorer.using_whisk:
 				message = "Q  Stow the Leafwhisk  •  then Click: take the Starberry"
 			else:
-				message = "Click  take the Starberry"
+				# 571 (L1): "Click" only when the named click would land.
 				named = _berry_target()
 				named_anchor = island.berry.position
 				named_range = 4.2
+				var berry_block: String = explorer.named_click_block(named, island.berry.position, 4.2)
+				if berry_block.is_empty() or berry_block == "gone":
+					message = "Click  take the Starberry"
+				else:
+					message = IslandQuest.turn_pill(berry_block, "the Starberry", "take the Starberry")
 	# 568 (O9): the Grove Star Seed in the glade names itself like the Meadow's
 	# plant spot and the Starberry. It is a clickable target in its own right
 	# (`grove_story.star_target`); before 568 nothing named it, so the pill band
@@ -3475,13 +3546,20 @@ func _update_prompt() -> void:
 			and island.grove_story.is_waiting_for_star() and is_instance_valid(island.grove_story.star):
 		var seed_gap: Vector3 = explorer.position - island.grove_story.star.global_position
 		if Vector2(seed_gap.x, seed_gap.z).length() < 3.6 and absf(seed_gap.y) < 3.0:
+			# 571 (L5): the named target is set with the Leafwhisk out too, so the
+			# seed always has its own named target behind the pill.
+			named = island.grove_story.star_target
+			named_anchor = island.grove_story.star.global_position
+			named_range = 3.6
 			if explorer.using_whisk:
 				message = "Q  Stow the Leafwhisk  •  then Click: take the Star Seed"
 			else:
-				message = "Click  take the Star Seed"
-				named = island.grove_story.star_target
-				named_anchor = island.grove_story.star.global_position
-				named_range = 3.6
+				# 571 (L1): "Click" only when the named click would land.
+				var seed_block: String = explorer.named_click_block(named, named_anchor, 3.6)
+				if seed_block.is_empty() or seed_block == "gone":
+					message = "Click  take the Star Seed"
+				else:
+					message = IslandQuest.turn_pill(seed_block, "the Star Seed", "take the Star Seed")
 	if not message.is_empty():
 		hud.set_prompt(message, not _find_hands_owned())
 		_name_prompt(message, named, named_anchor, named_range)
