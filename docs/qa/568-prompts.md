@@ -210,7 +210,7 @@ Red failures and what changed:
   travelled gave `hold=0.46` from the 0.5 s bell-card floor only, which did
   not test the restore, so it was changed.
 
-## 4. Existing guards re-run on `29ffc47` (windowed, `-Scenario`; corrected by 571 L2 — `qa.ps1 -Scenario` starts a windowed game. The 570 probes later ran the same guards with `--headless` and got the same counts)
+## 4. Existing guards re-run on `29ffc47` (windowed, `-Scenario`; corrected by 571 L2 — `qa.ps1 -Scenario` starts a windowed game. Corrected by 574 A4: the 570 probes did not re-run all of these headless — 570's probe table (§8) lists `qa_556_d32_back_turn`, `qa_555_d30_named_front`, `qa_555_d31_named_clear`, `qa_560_d34_cove_pill`, `qa_560_d35_hourglass_hint`, `qa_560_d36_berry_caption` and `qa_553_d29_star_seed` headless, `qa_540_prompt_order` windowed, and does not include `qa_523_grove_clarity` at all)
 
 | guard | result |
 |---|---|

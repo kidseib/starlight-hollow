@@ -227,10 +227,13 @@ Three guards failed in my standalone `-Scenario` re-runs the same way on `1167cd
 (`691cd6b`, fix stashed), so they are not caused by this piece:
 `qa_529_prompts` 57/1 (D16 choice prompt), `qa_434_speech_gaps` 12/5 (fresh
 save does not enter the armed arc), `qa_321_speech` 18/3 (Step 3 caption
-card). My re-run logs are `docs/qa/571/logs/reg-{reg3,base*}.log`. **The full
-suite on `1167cdd` (below) passes all 98 entries with 0 failures**, so the
-suite's own entries for these three guards were green; the difference is the
-suite's own run conditions, not the 571 change.
+card). My re-run logs are `docs/qa/571/logs/reg-{reg3,base*}.log`. Corrected by 574
+(A4): the full suite on `1167cdd` (below) passes all 98 entries with 0 failures,
+but it contains only one of these three guards — `qa_434_speech_gaps` is the
+suite entry `speech_gaps` (12/0 in the suite). `qa_529_prompts` and
+`qa_321_speech` are standalone and not in `run_suite.sh`; their standalone
+failures on both trees stay unexplained by this piece (they fail the same on
+`691cd6b`).
 
 ## 5. Suite on `1167cdd`
 
@@ -251,9 +254,10 @@ verdict=SUITE PASSED
 
 98 entries, **4,624 pass lines, 0 fail lines, exit 0**. Same totals as the 568
 suite (98 / 4,624 / 0). The eight new `qa_571_*` guards are standalone and not
-in `run_suite.sh`, as with the 553/555/556/557/560/568 guards; `qa_556_d32_back_turn`
-and `qa_568_o3_berry_line` are in the suite and passed. The run printed no
-`FAIL` line. Full run log: `docs/qa/571/logs/suite-run.log`. No guard was
+in `run_suite.sh`, as with the 553/555/556/557/560/568 guards. Corrected by 574
+(A4): neither `qa_556_d32_back_turn` nor `qa_568_o3_berry_line` is a suite
+entry either — both are standalone, and their green in §3/§4 came from the
+standalone windowed runs there. The run printed no `FAIL` line. Full run log: `docs/qa/571/logs/suite-run.log`. No guard was
 re-run for a race.
 
 ## 6. Stills (`docs/qa/571/stills/`)
