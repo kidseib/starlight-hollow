@@ -1,0 +1,4 @@
+=== falls start 19:23:52 cache_before=absent
+desktop_load start: procs=271 cpu_load=25%
+=== falls end 19:29:23 cache_after=present
+desktop_load end: procs=275 cpu_load=28%

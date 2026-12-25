@@ -186,6 +186,15 @@ func _out_of_scope(rel: String) -> bool:
 	return false
 
 
+## 584: the portal's swirl ring is an animated glow effect (it spins 0.45 rad/s
+## and swells when a door opens), not solid scenery: no play collider, no camera
+## occluder, and its own local thickness is 0.15 m. Its triangle positions move
+## with time, so a pose that grazes the moving ring is a race, not a camera clip.
+func _animated_portal_glow(mi: MeshInstance3D) -> bool:
+	var host := mi.get_parent()
+	return host != null and host.has_meta("swirl") and host.get_meta("swirl") == mi
+
+
 func _scenario() -> void:
 	await _frames(6)
 	var button: Button = game.hud.enter_button
@@ -233,6 +242,8 @@ func _sweep(zone: String) -> void:
 		if mi == null or not mi.is_visible_in_tree() or mi.mesh == null:
 			continue
 		var rel := _rel(mi)
+		if _animated_portal_glow(mi):
+			continue
 		var skip := _out_of_scope(rel)
 		for s in SKIP:
 			if rel.contains(s):

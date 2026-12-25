@@ -1,0 +1,4 @@
+=== meadow start 19:17:30 cache_before=absent
+desktop_load start: procs=270 cpu_load=26%
+=== meadow end 19:23:21 cache_after=present
+desktop_load end: procs=276 cpu_load=44%

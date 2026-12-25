@@ -1,0 +1,11 @@
+report-1798169099.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.46 ms physics=0.80 ms draw_calls=545 objects=806
+report-1798169124.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.64 ms physics=0.84 ms draw_calls=544 objects=894
+report-1798169146.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.60 ms physics=1.21 ms draw_calls=544 objects=983
+report-1798169173.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.46 ms physics=0.81 ms draw_calls=546 objects=1043
+report-1798169200.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.57 ms physics=0.82 ms draw_calls=546 objects=1125
+report-1798169223.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.61 ms physics=0.96 ms draw_calls=546 objects=1125
+report-1798169250.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.43 ms physics=1.02 ms draw_calls=546 objects=1125
+report-1798169275.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.43 ms physics=0.97 ms draw_calls=546 objects=1125
+report-1798169302.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.67 ms physics=0.93 ms draw_calls=547 objects=1126
+report-1798169328.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.42 ms physics=0.74 ms draw_calls=546 objects=1125
+report-1798169353.txt | zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.41 ms physics=0.78 ms draw_calls=546 objects=1125

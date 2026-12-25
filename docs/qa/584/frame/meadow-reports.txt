@@ -1,0 +1,11 @@
+report-1798168699.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.61 ms physics=0.99 ms draw_calls=907 objects=1249
+report-1798168761.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.57 ms physics=0.82 ms draw_calls=906 objects=1337
+report-1798168773.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.67 ms physics=1.20 ms draw_calls=906 objects=1427
+report-1798168810.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.72 ms physics=1.21 ms draw_calls=908 objects=1488
+report-1798168834.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.52 ms physics=0.77 ms draw_calls=908 objects=1571
+report-1798168862.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.67 ms physics=1.06 ms draw_calls=908 objects=1571
+report-1798168890.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.56 ms physics=1.10 ms draw_calls=908 objects=1571
+report-1798168917.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.91 ms physics=0.95 ms draw_calls=908 objects=1571
+report-1798168943.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.73 ms physics=0.95 ms draw_calls=908 objects=1571
+report-1798168966.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.64 ms physics=1.44 ms draw_calls=908 objects=1571
+report-1798168992.txt | zone=meadow pos=(0.0, -0.749471, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.58 ms physics=1.20 ms draw_calls=908 objects=1571

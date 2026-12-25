@@ -1,0 +1,36 @@
+ERROR: FAIL: D33 seed 1.9 m unmarked cube: one press through the cube plants nothing
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/584/probes/work/qa_556_d33_small_solid_packed.gd:130)
+       [2] _frames (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:244)
+ERROR: FAIL: D33 seed 1.0 m unmarked cube: one press through the cube plants nothing
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/584/probes/work/qa_556_d33_small_solid_packed.gd:145)
+       [2] _frames (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:244)
+ERROR: FAIL: D33 seed marked prop: a marked 1.4 m small prop in front does not stop the named seed target
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/584/probes/work/qa_556_d33_small_solid_packed.gd:157)
+       [2] _frames (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:244)
+ERROR: FAIL: D33 berry 1.9 m unmarked cube: one press through the cube takes nothing
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/584/probes/work/qa_556_d33_small_solid_packed.gd:212)
+       [2] _frames (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:244)
+ERROR: FAIL: D33 berry 1.0 m unmarked cube: the named target does not resolve
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/584/probes/work/qa_556_d33_small_solid_packed.gd:223)
+       [2] _frames (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:244)
+ERROR: FAIL: D33 berry 1.0 m unmarked cube: one press through the cube takes nothing
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/584/probes/work/qa_556_d33_small_solid_packed.gd:227)
+       [2] _frames (C:/Users/error/freebuff/build/qa/584/probes/work/qa_base.gd:244)

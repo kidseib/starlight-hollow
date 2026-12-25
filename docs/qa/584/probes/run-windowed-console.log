@@ -1,0 +1,12 @@
+windowed qa_571_l1_cove_chest exit=0 sec=15 stderr=0 :: QA qa_571_l1_cove_chest_packed: 11 check(s), 0 failure(s), 12 s
+windowed qa_571_l1_meadow_pills exit=0 sec=21 stderr=0 :: QA qa_571_l1_meadow_pills_packed: 17 check(s), 0 failure(s), 19 s
+windowed qa_571_l3_cut_speech exit=0 sec=20 stderr=0 :: QA qa_571_l3_cut_speech_packed: 15 check(s), 0 failure(s), 18 s
+windowed qa_571_l4_block_wording exit=0 sec=14 stderr=0 :: QA qa_571_l4_block_wording_packed: 15 check(s), 0 failure(s), 11 s
+windowed qa_571_l5_seed_whisk_target exit=0 sec=14 stderr=0 :: QA qa_571_l5_seed_whisk_target_packed: 10 check(s), 0 failure(s), 11 s
+windowed qa_571_l6_bell_field exit=0 sec=18 stderr=0 :: QA qa_571_l6_bell_field_packed: 10 check(s), 0 failure(s), 15 s
+windowed qa_574_a2_gone_target exit=0 sec=26 stderr=0 :: QA qa_574_a2_gone_target_packed: 23 check(s), 0 failure(s), 23 s
+windowed qa_574_a3_chirp_replaces_chirp exit=0 sec=21 stderr=0 :: QA qa_574_a3_chirp_replaces_chirp_packed: 14 check(s), 0 failure(s), 19 s
+windowed qa_574_a5_seed_aim_redirect exit=0 sec=14 stderr=0 :: QA qa_574_a5_seed_aim_redirect_packed: 11 check(s), 0 failure(s), 11 s
+windowed qa_574_a6_hold_timebase exit=0 sec=14 stderr=0 :: QA qa_574_a6_hold_timebase_packed: 6 check(s), 0 failure(s), 12 s
+windowed qa_576_b3_chirp_cuts_clip_chain exit=0 sec=19 stderr=0 :: QA qa_576_b3_chirp_cuts_clip_chain_packed: 14 check(s), 0 failure(s), 16 s
+windowed qa_541_cam_occluders exit=0 sec=83 stderr=0 :: QA qa_541_cam_occluders_packed: 11 check(s), 0 failure(s), 81 s
