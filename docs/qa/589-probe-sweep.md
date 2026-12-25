@@ -104,7 +104,27 @@ conditional tool switches, Grove letter work, or unrelated tests.
 
 ## 5. Full clean-tree suite
 
-(To be filled after the suite run on the clean tree at this piece's commit.)
+Run through the real Windows harness from `godot/`:
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/qa.ps1
+-Out build/qa/589-suite`, on the clean tree at commit `88fcc63`. Summary in
+`docs/qa/589/suite/suite-summary.txt`:
+
+```
+suite run 2026-12-25 09:56:28 UTC
+commit=88fcc63b2bc5b9ca62e4e06f2dc2f7e989480561
+tree=clean
+entries=112
+pass-lines=4902
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**entries=112 / pass-lines=4902 / fail-lines=0 / exit=0 / tree=clean — SUITE
+PASSED.** The two new entries ran in the suite and passed: `flow_380`
+(13 checks / 0 failures) and `flow_386` (26 checks / 0 failures). The pass-line
+count grew by 39 (4863 -> 4902), exactly the two route probes' pass lines. The
+console summary is in `docs/qa/589/suite/589-suite-console.log`.
 
 ## 6. What is still not proven
 
