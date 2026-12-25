@@ -219,3 +219,37 @@ void fragment() {
         var surface := _shadow_material.duplicate() as ShaderMaterial
         surface.set_shader_parameter("tint", Color(0.16, 0.13, 0.20, opacity))
         return surface
+
+## 594 (item 12): a dark ink ring with a thin warm lip around a small pale
+## target in the dusk lands, so the stone reads against pink or brown ground.
+## The ring is a torus laid flat: a painted ink outline with a rim-light lip,
+## never a box or a flat colour over the art.
+static func contrast_ink(parent: Node3D, at: Vector3, radius: float, thickness: float, y: float, lip_radius: float, lip_thickness: float, lip_y: float) -> void:
+        var ink_surface := Scenery.material(Color("#0b0710"), 0.0)
+        ink_surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        var ink_ring := Scenery.ring(parent, radius, thickness, at + Vector3(0, y, 0), ink_surface)
+        ink_ring.rotation.x = PI * 0.5
+        ink_ring.name = "ContrastInk"
+        ink_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        var lip_ring := Scenery.ring(parent, lip_radius, lip_thickness, at + Vector3(0, lip_y, 0), Scenery.material(Color("#fff1cf"), 0.35))
+        lip_ring.rotation.x = PI * 0.5
+        lip_ring.name = "ContrastLip"
+        lip_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## 594 (item 12): a warm rim light with a dark inner ink line around a small
+## pale target on the night land (Lantern Hollow), like a lantern catching the
+## stone edge: an unshaded warm ring and an ink line, no boxes or fills.
+static func contrast_rim(parent: Node3D, at: Vector3, radius: float, thickness: float, y: float, ink_radius: float, ink_thickness: float, ink_y: float) -> void:
+        var rim_surface := Scenery.material(Color("#ffe2a8"), 0.0)
+        rim_surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        var rim_ring := Scenery.ring(parent, radius, thickness, at + Vector3(0, y, 0), rim_surface)
+        rim_ring.rotation.x = PI * 0.5
+        rim_ring.name = "ContrastRim"
+        rim_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        var ink_surface := Scenery.material(Color("#0b0710"), 0.0)
+        ink_surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        var ink_ring := Scenery.ring(parent, ink_radius, ink_thickness, at + Vector3(0, ink_y, 0), ink_surface)
+        ink_ring.rotation.x = PI * 0.5
+        ink_ring.name = "ContrastInk"
+        ink_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

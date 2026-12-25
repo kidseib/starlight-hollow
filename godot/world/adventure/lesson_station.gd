@@ -442,6 +442,17 @@ func _build_carry_stones() -> void:
 		item_placed.append(false)
 
 
+## 594 (item 12): the dusk lands whose small pale targets need the extra
+## contrast help: Pattern Peaks (day, pink/brown ground: dark ink ring) and
+## Lantern Hollow (night ground: warm rim light).
+func _peaks_land() -> bool:
+	return str(definition.get("id", "")).begins_with("peaks-")
+
+
+func _hollow_land() -> bool:
+	return str(definition.get("id", "")).begins_with("hollow-")
+
+
 func _build_step_stones() -> void:
 	var stone := Scenery.material(Color("#b9aa92"))
 	var wood := Scenery.material(Color("#8a5b3c"))
@@ -457,6 +468,12 @@ func _build_step_stones() -> void:
 		step_materials.append(surface)
 		var halo := Scenery.ring(self, 0.66, 0.038, at + Vector3(0, 0.10, 0), gold)
 		halo.rotation.x = PI * 0.5
+		if _peaks_land():
+			# 594 (item 12): ink outline and warm lip on the pale step stone.
+			RenderStyle.contrast_ink(self, at, 0.72, 0.10, 0.105, 0.78, 0.022, 0.045)
+		elif _hollow_land():
+			# 594 (item 12): warm rim light and ink line for the night land.
+			RenderStyle.contrast_rim(self, at, 0.74, 0.07, 0.090, 0.70, 0.045, 0.108)
 		Scenery.column(self, 0.05, 0.66, at + Vector3(0, 0.40, 0), wood, 6)
 		var card := FaceCamera.new()
 		add_child(card)
@@ -491,6 +508,12 @@ func _build_echo_pads() -> void:
 		step_materials.append(surface)
 		var halo := Scenery.ring(self, 0.65, 0.04, at + Vector3(0, 0.11, 0), gold)
 		halo.rotation.x = PI * 0.5
+		if _peaks_land():
+			# 594 (item 12): ink outline and warm lip on the pale echo stone.
+			RenderStyle.contrast_ink(self, at, 0.70, 0.10, 0.105, 0.76, 0.022, 0.045)
+		elif _hollow_land():
+			# 594 (item 12): warm rim light and ink line for the night land.
+			RenderStyle.contrast_rim(self, at, 0.73, 0.07, 0.090, 0.69, 0.045, 0.108)
 		Scenery.column(self, 0.05, 0.78, at + Vector3(0, 0.42, 0), wood, 6)
 		var card := FaceCamera.new()
 		add_child(card)

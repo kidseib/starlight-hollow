@@ -128,6 +128,9 @@ TESTS=(
   "audit593_verbs|window|tools/qa/qa_593_verbs.gd"
   "audit593_r_hint|window|tools/qa/qa_593_r_hint.gd"
   "audit593_splash|window|tools/qa/qa_593_start_splash.gd"
+  "audit594_peaks_pad|window|tools/qa/qa_594_peaks_wrong_pad.gd"
+  "audit594_look|window|tools/qa/qa_594_look_sensitivity.gd"
+  "audit594_contrast|window|tools/qa/qa_594_dusk_contrast.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(

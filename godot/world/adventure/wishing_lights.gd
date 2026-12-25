@@ -178,6 +178,9 @@ func _bell(spec: Dictionary) -> void:
 	shape.position.y = 0.68
 	sensor.add_child(shape)
 	sensor.body_entered.connect(_ring_bell.bind(spec))
+	# 594 (item 12): a warm rim light with an inner ink line so the pale bell
+	# stone stands off the dark night ground.
+	RenderStyle.contrast_rim(node, Vector3.ZERO, 0.89, 0.08, 0.230, 0.79, 0.06, 0.225)
 	bells.append({"spec": spec, "node": node, "surface": surface, "awake": awake, "asleep": asleep})
 
 

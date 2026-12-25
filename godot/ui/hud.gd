@@ -1187,6 +1187,13 @@ func show_storage_error(message: String) -> void:
 	storage_notice.show()
 
 
+## 594 (item 11): the default look sensitivity for a new profile. 578 measured
+## about 0.12 deg/px, so a half turn needed a full desk sweep; 2.0 doubles it,
+## and the comfort slider now reaches 3.0 for a child who wants more.
+const DEFAULT_SENSITIVITY := 2.0
+const SENSITIVITY_MAX := 3.0
+
+
 func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStreamPlayer) -> void:
 
 
@@ -1203,7 +1210,7 @@ func bind_settings(player: Explorer, checkpoint: AdventureSave, voice: AudioStre
 	caption_size = clampi(int(settings.get_value("comfort", "caption_size", 2 if large_ui else 1)), 1, 3)
 	explorer.aim_assist = settings.get_value("comfort", "aim", true)
 	explorer.reduced_motion = settings.get_value("comfort", "motion", false)
-	explorer.sensitivity = settings.get_value("comfort", "sensitivity", 1.0)
+	explorer.sensitivity = settings.get_value("comfort", "sensitivity", DEFAULT_SENSITIVITY)
 	voice_player.volume_db = linear_to_db(maxf(settings.get_value("comfort", "voice", 1.0), 0.0001))
 	effects_volume = settings.get_value("comfort", "effects", 0.7)
 	quality = VideoQuality.normalize(settings.get_value("video", "quality", "low"))
@@ -1407,7 +1414,7 @@ func _show_comfort() -> void:
 		list.add_child(caption_size_button)
 		_toggle(list, "Reduced camera motion", explorer.reduced_motion, func(value: bool) -> void: explorer.reduced_motion = value, "motion")
 		_toggle(list, "Gentle aim assistance", explorer.aim_assist, func(value: bool) -> void: explorer.aim_assist = value, "aim")
-		_slider(list, "Look sensitivity", 0.25, 2.0, explorer.sensitivity, func(v: float) -> void: explorer.sensitivity = v, "sensitivity")
+		_slider(list, "Look sensitivity", 0.25, SENSITIVITY_MAX, explorer.sensitivity, func(v: float) -> void: explorer.sensitivity = v, "sensitivity")
 		_slider(list, "Dialogue", 0.0, 1.0, settings.get_value("comfort", "voice", 1.0), func(v: float) -> void: voice_player.volume_db = linear_to_db(maxf(v, 0.0001)), "voice")
 		_slider(list, "Music and effects", 0.0, 1.0, effects_volume, func(v: float) -> void:
 			effects_volume = v

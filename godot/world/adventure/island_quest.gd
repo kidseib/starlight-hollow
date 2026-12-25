@@ -790,6 +790,10 @@ func _build_pad(item: Dictionary) -> void:
 	var glow := Scenery.material(tint, 0.55)
 	var ring := Scenery.ring(node, 0.85, 0.06, Vector3(0, 0.24, 0), glow)
 	ring.rotation.x = PI * 0.5
+	if island_id == "peaks":
+		# 594 (item 12): an ink outline and warm lip so the pale remembering
+		# stone stands off the pink/brown ground.
+		RenderStyle.contrast_ink(node, Vector3.ZERO, 0.90, 0.12, 0.245, 0.955, 0.028, 0.158)
 	item_nodes[item.id] = node
 	if activated.has(item.id):
 		_set_pad_active(node, true)
@@ -870,8 +874,13 @@ func _on_pad_entered(body: Node3D, id: String) -> void:
 			_finish(false)
 		changed.emit()
 	else:
-		narrated.emit(definition.get("hint", catalog.lines.retry))
-		honey_line.emit(catalog.lines.retry)
+		# 594 (item 10): a wrong stone replays the song phrase on the board and
+		# answers with the hint that points at the glowing picture, instead of
+		# a bare "Almost! Try once more." with no clue which stone or order.
+		if kind == "pattern" and pattern_preview < 0.0:
+			_play_pattern()
+		var hint: Array = definition.get("hint", catalog.lines.retry)
+		narrated.emit(hint)
 		fumbled.emit()
 
 
