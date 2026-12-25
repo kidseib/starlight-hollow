@@ -1,0 +1,523 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=324
+CACHE221 miss zone=meadow mem_mb=182.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=29
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=16.4 draws=143 prims=563256 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=16.0 draws=154 prims=567274 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=36
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=366
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=10.1
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=126
+PERF warm previews=79
+PERF warmup total=666
+PERF control total=4465 veil=666 started=8767
+PASS: Control arrives
+NAME182_NEW frame=0 tag=baseline count=440
+NAME182_MAT frame=0 PlayerBody|rid=RID(21715354648713)|std:shade1:trans0:cull2:alb|surf=1|/root/SunbeamMeadow/Explorer/PlayerBody/PlayerRig/Skeleton3D/PlayerBody
+NAME182_MAT frame=0 StarBlaster|rid=RID(21642340204680)|std:shade1:trans0:cull2:alb|surf=1|/root/SunbeamMeadow/Explorer/PlayerBody/PlayerRig/Skeleton3D/HeldToolBone/HeldBlaster/StarBlaster
+NAME182_MAT frame=0 ContactShadow|rid=RID(75492640162109)|shader:|surf=1|/root/SunbeamMeadow/MossySpot/ContactShadow
+NAME182_MAT frame=0 Ground|rid=RID(25013889532061)|shader:meadow_ground.gdshader|surf=1|/root/SunbeamMeadow/@Node3D@78/Ground
+NAME182_MAT frame=0 @MeshInstance3D@80|rid=RID(25275882537118)|shader:meadow_water.gdshader|surf=1|/root/SunbeamMeadow/@Node3D@78/@MeshInstance3D@80
+NAME182_MAT frame=0 Lilypad|rid=RID(25318832210079)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/Root Scene/RootNode/Lilypad
+NAME182_MAT frame=0 Plant_4|rid=RID(25413321490593)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@85/RootNode/Plant_4
+NAME182_MAT frame=0 Willow_2|rid=RID(27775553503412)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@168/RootNode/Willow_2
+NAME182_MAT frame=0 CommonTree_3|rid=RID(27930172326070)|std:shade1:trans0:cull0|surf=3|/root/SunbeamMeadow/@Node3D@78/@Node3D@171/RootNode/CommonTree_3
+NAME182_MAT frame=0 PineTree_3|rid=RID(28252294873275)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@180/RootNode/PineTree_3
+NAME182_MAT frame=0 Willow_3|rid=RID(28535762714815)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@186/RootNode/Willow_3
+NAME182_MAT frame=0 CommonTree_2|rid=RID(27414776250542)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@189/RootNode/CommonTree_2
+NAME182_MAT frame=0 BirchTree_3|rid=RID(27590869909680)|std:shade1:trans0:cull0|surf=4|/root/SunbeamMeadow/@Node3D@78/@Node3D@192/RootNode/BirchTree_3
+NAME182_MAT frame=0 CommonTree_5|rid=RID(28089086116025)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@195/RootNode/CommonTree_5
+NAME182_MAT frame=0 PineTree_4|rid=RID(28402618728637)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@210/RootNode/PineTree_4
+NAME182_MAT frame=0 CommonTree_1|rid=RID(27281632264364)|std:shade1:trans0:cull0|surf=2|/root/SunbeamMeadow/@Node3D@78/@Node3D@231/RootNode/CommonTree_1
+NAME182_MAT frame=0 BirchTree_1|rid=RID(27096948670632)|std:shade1:trans0:cull0|surf=4|/root/SunbeamMeadow/@Node3D@78/@Node3D@261/RootNode/BirchTree_1
+NAME182_MAT frame=0 trunk|rid=RID(29076928594113)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/trunk
+NAME182_MAT frame=0 canopy_0|rid=RID(31662498906310)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/canopy_0
+NAME182_MAT frame=0 lobe_0_0|rid=RID(31791347925191)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/lobe_0_0
+NAME182_MAT frame=0 lobe_0_1|rid=RID(31903017074888)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/lobe_0_1
+NAME182_MAT frame=0 lobe_0_2|rid=RID(32023276159177)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/lobe_0_2
+NAME182_MAT frame=0 StaticBatch0|rid=RID(47540992999643)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@335/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(47571057770716)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@335/StaticBatch1
+NAME182_MAT frame=0 MeadowPondBridge|rid=RID(13791139987494)|std:shade1:trans0:cull2|surf=7|/root/SunbeamMeadow/@Node3D@78/PondBridge/MeadowPondBridge
+NAME182_MAT frame=0 Rock_1|rid=RID(48816598286564)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@379/RootNode/Rock_1
+NAME182_MAT frame=0 MeadowPathLantern-unlit|rid=RID(14620068675634)|std:shade1:trans0:cull2|surf=5|/root/SunbeamMeadow/@Node3D@78/PathLantern0/MeadowPathLantern-unlit
+NAME182_MAT frame=0 MeadowPathLantern|rid=RID(14388140441645)|std:shade1:trans0:cull2|surf=5|/root/SunbeamMeadow/@Node3D@78/PathLantern1/MeadowPathLantern
+NAME182_MAT frame=0 meadow-village-stall|rid=RID(15324443312190)|std:shade1:trans0:cull2|surf=11|/root/SunbeamMeadow/@Node3D@78/VillageStall0/meadow-village-stall
+NAME182_MAT frame=0 @MeshInstance3D@473|rid=RID(51943334478061)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall0/Goods/@MeshInstance3D@473
+NAME182_MAT frame=0 @MeshInstance3D@474|rid=RID(51973399249134)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall0/Goods/@MeshInstance3D@474
+NAME182_MAT frame=0 @MeshInstance3D@475|rid=RID(52003464020207)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall0/Goods/@MeshInstance3D@475
+NAME182_MAT frame=0 @MeshInstance3D@476|rid=RID(52012053954800)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall0/Goods/@MeshInstance3D@476
+NAME182_MAT frame=0 @MeshInstance3D@477|rid=RID(52020643889393)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall0/Goods/@MeshInstance3D@477
+NAME182_MAT frame=0 @MeshInstance3D@478|rid=RID(52029233823986)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall0/Goods/@MeshInstance3D@478
+NAME182_MAT frame=0 @MeshInstance3D@485|rid=RID(52106543235318)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall1/Goods/@MeshInstance3D@485
+NAME182_MAT frame=0 @MeshInstance3D@486|rid=RID(52115133169911)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall1/Goods/@MeshInstance3D@486
+NAME182_MAT frame=0 @MeshInstance3D@487|rid=RID(52123723104504)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall1/Goods/@MeshInstance3D@487
+NAME182_MAT frame=0 @MeshInstance3D@488|rid=RID(52153787875577)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall1/Goods/@MeshInstance3D@488
+NAME182_MAT frame=0 meadow-village-stall-special|rid=RID(14894946582583)|std:shade1:trans0:cull2|surf=7|/root/SunbeamMeadow/@Node3D@78/VillageStall2/meadow-village-stall-special
+NAME182_MAT frame=0 @MeshInstance3D@496|rid=RID(52226802319611)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@496
+NAME182_MAT frame=0 @MeshInstance3D@497|rid=RID(52256867090684)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@497
+NAME182_MAT frame=0 @MeshInstance3D@498|rid=RID(52286931861757)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@498
+NAME182_MAT frame=0 @MeshInstance3D@499|rid=RID(52316996632830)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@499
+NAME182_MAT frame=0 @MeshInstance3D@500|rid=RID(52347061403903)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@500
+NAME182_MAT frame=0 @MeshInstance3D@501|rid=RID(52377126174976)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@501
+NAME182_MAT frame=0 @MeshInstance3D@502|rid=RID(52407190946049)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@502
+NAME182_MAT frame=0 @MeshInstance3D@503|rid=RID(52437255717122)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageStall2/Goods/@MeshInstance3D@503
+NAME182_MAT frame=0 meadow-village-crate|rid=RID(15680925597769)|std:shade1:trans0:cull2|surf=2|/root/SunbeamMeadow/@Node3D@78/VillageProp_crate_73_37/meadow-village-crate
+NAME182_MAT frame=0 meadow-village-basket|rid=RID(15771119910987)|std:shade1:trans0:cull2|surf=3|/root/SunbeamMeadow/@Node3D@78/VillageProp_basket_50_30/meadow-village-basket
+NAME182_MAT frame=0 meadow-village-pot|rid=RID(15869904158798)|std:shade1:trans0:cull2|surf=2|/root/SunbeamMeadow/@Node3D@78/VillageProp_pot_61_25/meadow-village-pot
+NAME182_MAT frame=0 meadow-village-sack|rid=RID(15947213570128)|std:shade1:trans0:cull2|surf=2|/root/SunbeamMeadow/@Node3D@78/VillageProp_sack_76_63/meadow-village-sack
+NAME182_MAT frame=0 meadow-village-bucket|rid=RID(16024522981458)|std:shade1:trans0:cull2|surf=2|/root/SunbeamMeadow/@Node3D@78/VillageProp_bucket_50_70/meadow-village-bucket
+NAME182_MAT frame=0 meadow-village-cloth|rid=RID(16097537425492)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@78/VillageProp_cloth_53_86/meadow-village-cloth
+NAME182_MAT frame=0 StaticBatch0|rid=RID(53244709568779)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(53274774339852)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(53304839110925)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch2
+NAME182_MAT frame=0 StaticBatch3|rid=RID(53317724012814)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch3
+NAME182_MAT frame=0 StaticBatch4|rid=RID(53330608914703)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch4
+NAME182_MAT frame=0 StaticBatch5|rid=RID(53468047868176)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch5
+NAME182_MAT frame=0 StaticBatch6|rid=RID(53489522704657)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch6
+NAME182_MAT frame=0 StaticBatch7|rid=RID(53614076756242)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch7
+NAME182_MAT frame=0 StaticBatch8|rid=RID(53639846560019)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketRead346/StaticBatch8
+NAME182_MAT frame=0 StaticBatch6|rid=RID(54193897341205)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketFocal334/StaticBatch6
+NAME182_MAT frame=0 StaticBatch7|rid=RID(54305566490902)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketFocal334/StaticBatch7
+NAME182_MAT frame=0 StaticBatch1|rid=RID(54730768253207)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketBell/StaticBatch1
+NAME182_MAT frame=0 StaticBatch0|rid=RID(54863912239384)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/PondBridgeRead/StaticBatch0
+NAME182_MAT frame=0 Rock_4|rid=RID(56100862820634)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@778/RootNode/Rock_4
+NAME182_MAT frame=0 WoodLog_Moss|rid=RID(56410100465947)|std:shade1:trans0:cull0|surf=5|/root/SunbeamMeadow/@Node3D@78/@Node3D@821/RootNode/WoodLog_Moss
+NAME182_MAT frame=0 Bush_1|rid=RID(56564719288608)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@826/RootNode/Bush_1
+NAME182_MAT frame=0 StaticBatch0|rid=RID(56805237457187)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@849/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(56835302228260)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@849/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(56873956933925)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@849/StaticBatch2
+NAME182_MAT frame=0 StaticBatch3|rid=RID(56912611639590)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@849/StaticBatch3
+NAME182_MAT frame=0 StaticBatch4|rid=RID(57024280789287)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@849/StaticBatch4
+NAME182_MAT frame=0 StaticBatch5|rid=RID(57054345560360)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/@Node3D@849/StaticBatch5
+NAME182_MAT frame=0 StaticBatch_-1_0_0|rid=RID(25576530247842)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_0
+NAME182_MAT frame=0 StaticBatch_-1_0_1|rid=RID(25658134626467)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_1
+NAME182_MAT frame=0 StaticBatch_-1_0_2|rid=RID(25791278612644)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_2
+NAME182_MAT frame=0 StaticBatch_-1_0_3|rid=RID(25821343383717)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_3
+NAME182_MAT frame=0 StaticBatch_-1_0_4|rid=RID(46608985096395)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_4
+NAME182_MAT frame=0 StaticBatch_-1_0_5|rid=RID(46776488820940)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_5
+NAME182_MAT frame=0 StaticBatch_-1_0_6|rid=RID(46806553592013)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_6
+NAME182_MAT frame=0 StaticBatch_-1_0_7|rid=RID(47369194307801)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_7
+NAME182_MAT frame=0 StaticBatch_-1_0_8|rid=RID(47377784242394)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_8
+NAME182_MAT frame=0 StaticBatch_-1_0_9|rid=RID(47815870906589)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_9
+NAME182_MAT frame=0 StaticBatch_-1_0_10|rid=RID(48009144434912)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_10
+NAME182_MAT frame=0 StaticBatch_-1_0_11|rid=RID(48064979009761)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_11
+NAME182_MAT frame=0 StaticBatch_-1_0_12|rid=RID(51406463566054)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_12
+NAME182_MAT frame=0 StaticBatch_-1_0_13|rid=RID(51436528337127)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_13
+NAME182_MAT frame=0 StaticBatch_-1_0_14|rid=RID(51531017617640)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_14
+NAME182_MAT frame=0 StaticBatch_-1_0_15|rid=RID(51616916963561)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_15
+NAME182_MAT frame=0 StaticBatch_-1_0_16|rid=RID(52832392708359)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_16
+NAME182_MAT frame=0 StaticBatch_-1_0_17|rid=RID(53137335386378)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_17
+NAME182_MAT frame=0 StaticBatch_-1_0_20|rid=RID(57200374448425)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_20
+NAME182_MAT frame=0 StaticBatch_-1_0_21|rid=RID(57230439219498)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_21
+NAME182_MAT frame=0 StaticBatch_-1_0_22|rid=RID(57260503990571)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_22
+NAME182_MAT frame=0 StaticBatch_-1_0_24|rid=RID(57299158696236)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_24
+NAME182_MAT frame=0 StaticBatch_-1_0_25|rid=RID(57316338565421)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_25
+NAME182_MAT frame=0 StaticBatch_-1_0_26|rid=RID(57333518434606)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_26
+NAME182_MAT frame=0 StaticBatch_0_0_6|rid=RID(46866683134158)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_6
+NAME182_MAT frame=0 StaticBatch_0_0_7|rid=RID(47334834569432)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_7
+NAME182_MAT frame=0 StaticBatch_0_0_10|rid=RID(47949014892766)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_10
+NAME182_MAT frame=0 StaticBatch_0_0_11|rid=RID(47979079663839)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_11
+NAME182_MAT frame=0 StaticBatch_0_0_17|rid=RID(52480205390083)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_17
+NAME182_MAT frame=0 StaticBatch_0_0_19|rid=RID(52643414147332)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_19
+NAME182_MAT frame=0 StaticBatch_0_0_20|rid=RID(52652004081925)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_20
+NAME182_MAT frame=0 StaticBatch_0_0_21|rid=RID(52660594016518)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_21
+NAME182_MAT frame=0 StaticBatch_0_0_23|rid=RID(52866752446728)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_23
+NAME182_MAT frame=0 StaticBatch_0_0_35|rid=RID(57539676864815)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/StaticBatch_0_0_35
+NAME182_MAT frame=0 MeadowSunGate|rid=RID(73864847556914)|std:shade1:trans0:cull0:vcol|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowSunGate/MeadowSunGate
+NAME182_MAT frame=0 MarketLanternSpire|rid=RID(74723841016117)|std:shade1:trans0:cull0:vcol|surf=1|/root/SunbeamMeadow/@Node3D@78/MarketLanternSpire/MarketLanternSpire
+NAME182_MAT frame=0 @MeshInstance3D@1975|rid=RID(99505802314450)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/BridgeLantern/@MeshInstance3D@1975
+NAME182_MAT frame=0 @MeshInstance3D@1976|rid=RID(99535867085523)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/BridgeLantern/@MeshInstance3D@1976
+NAME182_MAT frame=0 @MeshInstance3D@1977|rid=RID(99544457020116)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/BridgeLantern/@MeshInstance3D@1977
+NAME182_MAT frame=0 @MeshInstance3D@2212|rid=RID(104152956928822)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowDroppedBundle/Body/@MeshInstance3D@2212
+NAME182_MAT frame=0 @MeshInstance3D@2213|rid=RID(104161546863415)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowDroppedBundle/Body/@MeshInstance3D@2213
+NAME182_MAT frame=0 @MeshInstance3D@2217|rid=RID(104225971372856)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowDroppedBundle/Body/@MeshInstance3D@2217
+NAME182_MAT frame=0 @MeshInstance3D@2226|rid=RID(104367705293626)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowFoundStone/Body/Find/@MeshInstance3D@2226
+NAME182_MAT frame=0 @MeshInstance3D@2227|rid=RID(104376295228219)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowFoundStone/Body/Find/@MeshInstance3D@2227
+NAME182_MAT frame=0 @MeshInstance3D@2223|rid=RID(104307575751481)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@78/MeadowFoundStone/Body/@MeshInstance3D@2223
+NAME182_MAT frame=0 Body|rid=RID(9487582756887)|std:shade1:trans0:cull2:alb|surf=1|/root/SunbeamMeadow/@Node3D@952/mossy_alpha10/Body
+NAME182_MAT frame=0 @MeshInstance3D@955|rid=RID(75514114998590)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@Node3D@954/@MeshInstance3D@955
+NAME182_MAT frame=0 @MeshInstance3D@956|rid=RID(75544179769663)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@Node3D@954/@MeshInstance3D@956
+NAME182_MAT frame=0 @MeshInstance3D@957|rid=RID(75574244540736)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@Node3D@954/@MeshInstance3D@957
+NAME182_MAT frame=0 @MeshInstance3D@959|rid=RID(75630079115585)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@MeshInstance3D@959
+NAME182_MAT frame=0 @MeshInstance3D@962|rid=RID(75642964017474)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@Node3D@960/@MeshInstance3D@962
+NAME182_MAT frame=0 @MeshInstance3D@966|rid=RID(75685913690435)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@MeshInstance3D@966
+NAME182_MAT frame=0 @MeshInstance3D@967|rid=RID(75694503625028)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@MeshInstance3D@967
+NAME182_MAT frame=0 @MeshInstance3D@968|rid=RID(75724568396101)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@952/@Node3D@953/@MeshInstance3D@968
+NAME182_MAT frame=0 @MeshInstance3D@982|rid=RID(75831942578503)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@981/@MeshInstance3D@982
+NAME182_MAT frame=0 @MeshInstance3D@983|rid=RID(75840532513096)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@981/@MeshInstance3D@983
+NAME182_MAT frame=0 @MeshInstance3D@1016|rid=RID(76029511074121)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@981/@MeshInstance3D@1016
+NAME182_MAT frame=0 @MeshInstance3D@1018|rid=RID(76059575845194)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@981/@MeshInstance3D@1018
+NAME182_MAT frame=0 @MeshInstance3D@1019|rid=RID(76093935583563)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@981/@MeshInstance3D@1019
+NAME182_MAT frame=0 @MeshInstance3D@1020|rid=RID(76102525518156)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@981/@MeshInstance3D@1020
+NAME182_MAT frame=0 @MeshInstance3D@1062|rid=RID(76965813944659)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1062
+NAME182_MAT frame=0 @MeshInstance3D@1063|rid=RID(76995878715732)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1063
+NAME182_MAT frame=0 @MeshInstance3D@1066|rid=RID(77090367996245)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1066
+NAME182_MAT frame=0 @MeshInstance3D@1067|rid=RID(77098957930838)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1067
+NAME182_MAT frame=0 @MeshInstance3D@1068|rid=RID(77107547865431)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1068
+NAME182_MAT frame=0 @MeshInstance3D@1069|rid=RID(77116137800024)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1069
+NAME182_MAT frame=0 @MeshInstance3D@1070|rid=RID(77124727734617)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/HoneyNest/@MeshInstance3D@1070
+NAME182_MAT frame=0 @MeshInstance3D@1106|rid=RID(77923591651684)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1121/@Node3D@1105/@MeshInstance3D@1106
+NAME182_MAT frame=0 @MeshInstance3D@1107|rid=RID(77953656422757)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1121/@Node3D@1105/@MeshInstance3D@1107
+NAME182_MAT frame=0 @MeshInstance3D@1151|rid=RID(78580721647980)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1151
+NAME182_MAT frame=0 @MeshInstance3D@1152|rid=RID(78610786419053)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1152
+NAME182_MAT frame=0 @MeshInstance3D@1153|rid=RID(78640851190126)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1153
+NAME182_MAT frame=0 @MeshInstance3D@1154|rid=RID(78670915961199)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1154
+NAME182_MAT frame=0 @MeshInstance3D@1160|rid=RID(240891830731608)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowRouteLure/WornPath/@MeshInstance3D@1160
+NAME182_MAT frame=0 @MeshInstance3D@1161|rid=RID(78795470012787)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/MeadowRouteLure/WornPath/@MeshInstance3D@1161
+NAME182_MAT frame=0 @MeshInstance3D@1162|rid=RID(78829829751156)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/MeadowRouteLure/WornPath/@MeshInstance3D@1162
+NAME182_MAT frame=0 ContactShadow|rid=RID(83163451752876)|shader:|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/ContactShadow
+NAME182_MAT frame=0 @MeshInstance3D@1503|rid=RID(83738977370547)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/@MeshInstance3D@1503
+NAME182_MAT frame=0 StaticBatch0|rid=RID(83202106458541)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(83232171229614)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(83262236000687)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch2
+NAME182_MAT frame=0 StaticBatch3|rid=RID(83678847828402)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch3
+NAME182_MAT frame=0 StaticBatch4|rid=RID(83820581749172)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch4
+NAME182_MAT frame=0 StaticBatch5|rid=RID(83970905604536)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch5
+NAME182_MAT frame=0 StaticBatch6|rid=RID(84000970375609)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch6
+NAME182_MAT frame=0 StaticBatch7|rid=RID(84112639525307)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-color/StaticBatch7
+NAME182_MAT frame=0 IslandArch|rid=RID(84391812399553)|std:shade1:trans0:cull2|surf=6|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/island-arch/IslandArch
+NAME182_MAT frame=0 @MeshInstance3D@1536|rid=RID(84576495993287)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/@MeshInstance3D@1536
+NAME182_MAT frame=0 @MeshInstance3D@1539|rid=RID(84636625535432)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/@MeshInstance3D@1539
+NAME182_MAT frame=0 @MeshInstance3D@1541|rid=RID(84666690306505)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/@Node3D@1540/@MeshInstance3D@1541
+NAME182_MAT frame=0 TitleFrame|rid=RID(84958748082634)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/TitleFrame
+NAME182_MAT frame=0 @MeshInstance3D@1549|rid=RID(84988812853707)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/@MeshInstance3D@1549
+NAME182_MAT frame=0 TitlePlate|rid=RID(85018877624780)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1535/TitlePlate
+NAME182_MAT frame=0 @MeshInstance3D@1551|rid=RID(85031762526669)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1550/@MeshInstance3D@1551
+NAME182_MAT frame=0 @MeshInstance3D@1554|rid=RID(85048942395854)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1550/@MeshInstance3D@1554
+NAME182_MAT frame=0 @MeshInstance3D@1556|rid=RID(85057532330447)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1550/@Node3D@1555/@MeshInstance3D@1556
+NAME182_MAT frame=0 TitleFrame|rid=RID(85126251807184)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1550/TitleFrame
+NAME182_MAT frame=0 @MeshInstance3D@1564|rid=RID(85156316578257)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1550/@MeshInstance3D@1564
+NAME182_MAT frame=0 TitlePlate|rid=RID(85186381349330)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1550/TitlePlate
+NAME182_MAT frame=0 @MeshInstance3D@1566|rid=RID(85199266251219)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1565/@MeshInstance3D@1566
+NAME182_MAT frame=0 @MeshInstance3D@1569|rid=RID(85216446120404)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1565/@MeshInstance3D@1569
+NAME182_MAT frame=0 @MeshInstance3D@1571|rid=RID(85225036054997)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1565/@Node3D@1570/@MeshInstance3D@1571
+NAME182_MAT frame=0 TitleFrame|rid=RID(85293755531734)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1565/TitleFrame
+NAME182_MAT frame=0 @MeshInstance3D@1579|rid=RID(85323820302807)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1565/@MeshInstance3D@1579
+NAME182_MAT frame=0 TitlePlate|rid=RID(85353885073880)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1565/TitlePlate
+NAME182_MAT frame=0 @MeshInstance3D@1581|rid=RID(85366769975769)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1580/@MeshInstance3D@1581
+NAME182_MAT frame=0 @MeshInstance3D@1584|rid=RID(85383949844954)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1580/@MeshInstance3D@1584
+NAME182_MAT frame=0 @MeshInstance3D@1586|rid=RID(85392539779547)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1580/@Node3D@1585/@MeshInstance3D@1586
+NAME182_MAT frame=0 TitleFrame|rid=RID(85461259256284)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1580/TitleFrame
+NAME182_MAT frame=0 @MeshInstance3D@1594|rid=RID(85491324027357)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1580/@MeshInstance3D@1594
+NAME182_MAT frame=0 TitlePlate|rid=RID(85521388798430)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1580/TitlePlate
+NAME182_MAT frame=0 @MeshInstance3D@1596|rid=RID(85534273700319)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1595/@MeshInstance3D@1596
+NAME182_MAT frame=0 @MeshInstance3D@1599|rid=RID(85551453569504)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1595/@MeshInstance3D@1599
+NAME182_MAT frame=0 @MeshInstance3D@1601|rid=RID(85560043504097)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1595/@Node3D@1600/@MeshInstance3D@1601
+NAME182_MAT frame=0 TitleFrame|rid=RID(85628762980834)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1595/TitleFrame
+NAME182_MAT frame=0 @MeshInstance3D@1609|rid=RID(85658827751907)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1595/@MeshInstance3D@1609
+NAME182_MAT frame=0 TitlePlate|rid=RID(85688892522980)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1595/TitlePlate
+NAME182_MAT frame=0 @MeshInstance3D@1611|rid=RID(85701777424869)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1610/@MeshInstance3D@1611
+NAME182_MAT frame=0 @MeshInstance3D@1614|rid=RID(85718957294054)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1610/@MeshInstance3D@1614
+NAME182_MAT frame=0 @MeshInstance3D@1616|rid=RID(85727547228647)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1610/@Node3D@1615/@MeshInstance3D@1616
+NAME182_MAT frame=0 TitleFrame|rid=RID(85796266705384)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1610/TitleFrame
+NAME182_MAT frame=0 @MeshInstance3D@1624|rid=RID(85826331476457)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1610/@MeshInstance3D@1624
+NAME182_MAT frame=0 TitlePlate|rid=RID(85856396247530)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1610/TitlePlate
+NAME182_MAT frame=0 @MeshInstance3D@1625|rid=RID(85886461018603)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/@MeshInstance3D@1625
+NAME182_MAT frame=0 @MeshInstance3D@1626|rid=RID(85895050953196)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/@MeshInstance3D@1626
+NAME182_MAT frame=0 @MeshInstance3D@1627|rid=RID(85903640887789)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/@MeshInstance3D@1627
+NAME182_MAT frame=0 @MeshInstance3D@1628|rid=RID(85912230822382)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/@MeshInstance3D@1628
+NAME182_MAT frame=0 @MeshInstance3D@1636|rid=RID(86285892977136)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/@MeshInstance3D@1636
+NAME182_MAT frame=0 @MeshInstance3D@1637|rid=RID(86315957748209)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/@MeshInstance3D@1637
+NAME182_MAT frame=0 Body|rid=RID(5746666242061)|std:shade1:trans0:cull2:alb|surf=1|/root/SunbeamMeadow/@Node3D@1477/ZoneLantern/MossKeeper/MossKeeper/Body
+NAME182_MAT frame=0 @MeshInstance3D@1649|rid=RID(86608015524344)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/Hourglass/@MeshInstance3D@1649
+NAME182_MAT frame=0 @MeshInstance3D@1650|rid=RID(86638080295417)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/Hourglass/@MeshInstance3D@1650
+NAME182_MAT frame=0 @MeshInstance3D@1651|rid=RID(86668145066490)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/Hourglass/@MeshInstance3D@1651
+NAME182_MAT frame=0 @MeshInstance3D@1659|rid=RID(86973087744507)|std:shade1:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/Hourglass/@MeshInstance3D@1659
+NAME182_MAT frame=0 @MeshInstance3D@1662|rid=RID(87011742450172)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/Hourglass/@MeshInstance3D@1662
+NAME182_MAT frame=0 @MeshInstance3D@1667|rid=RID(87123411599869)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/Hourglass/@MeshInstance3D@1667
+NAME182_MAT frame=0 @MeshInstance3D@1675|rid=RID(87497073754624)|shader:|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/@MeshInstance3D@1675
+NAME182_MAT frame=0 @MeshInstance3D@1676|rid=RID(87527138525697)|shader:|surf=1|/root/SunbeamMeadow/@Node3D@1477/IslandHour/@MeshInstance3D@1676
+NAME182_MAT frame=0 Body|rid=RID(87604447937026)|std:shade1:trans0:cull2:alb|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-friends/Friend1/Body
+NAME182_MAT frame=0 ContactShadow|rid=RID(87711822119427)|shader:|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-friends/Friend1/ContactShadow
+NAME182_MAT frame=0 StaticBatch0|rid=RID(87741886890500)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(87780541596165)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(87819196301830)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch2
+NAME182_MAT frame=0 StaticBatch3|rid=RID(87857851007495)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch3
+NAME182_MAT frame=0 StaticBatch4|rid=RID(87896505713160)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch4
+NAME182_MAT frame=0 StaticBatch5|rid=RID(87935160418825)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch5
+NAME182_MAT frame=0 StaticBatch6|rid=RID(87973815124490)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch6
+NAME182_MAT frame=0 StaticBatch7|rid=RID(89507118449200)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch7
+NAME182_MAT frame=0 StaticBatch8|rid=RID(89584427860529)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch8
+NAME182_MAT frame=0 StaticBatch9|rid=RID(89670327206450)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio0/StaticBatch9
+NAME182_MAT frame=0 StaticBatch0|rid=RID(89902255440439)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio1/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(90013924590137)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio1/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(90142773609018)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio1/StaticBatch2
+NAME182_MAT frame=0 StaticBatch3|rid=RID(90426241450558)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio1/StaticBatch3
+NAME182_MAT frame=0 StaticBatch4|rid=RID(90701119357508)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/meadow-curios/Curio1/StaticBatch4
+NAME182_MAT frame=0 @MeshInstance3D@1690|rid=RID(91658897064517)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1689/@MeshInstance3D@1690
+NAME182_MAT frame=0 @MeshInstance3D@1692|rid=RID(91688961835590)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1691/@MeshInstance3D@1692
+NAME182_MAT frame=0 @MeshInstance3D@1704|rid=RID(91869350462030)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1703/@MeshInstance3D@1704
+NAME182_MAT frame=0 @MeshInstance3D@1706|rid=RID(91925185036879)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1703/@MeshInstance3D@1706
+NAME182_MAT frame=0 @MeshInstance3D@1708|rid=RID(91955249807952)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1707/@MeshInstance3D@1708
+NAME182_MAT frame=0 @MeshInstance3D@1710|rid=RID(91989609546321)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1707/@MeshInstance3D@1710
+NAME182_MAT frame=0 @MeshInstance3D@1712|rid=RID(92187178041942)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup0/@MeshInstance3D@1712
+NAME182_MAT frame=0 @MeshInstance3D@1713|rid=RID(92217242813015)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup0/@MeshInstance3D@1713
+NAME182_MAT frame=0 @MeshInstance3D@1716|rid=RID(92350386799192)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup1/@MeshInstance3D@1716
+NAME182_MAT frame=0 @MeshInstance3D@1717|rid=RID(92380451570265)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup1/@MeshInstance3D@1717
+NAME182_MAT frame=0 @MeshInstance3D@1720|rid=RID(92492120719962)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup2/@MeshInstance3D@1720
+NAME182_MAT frame=0 @MeshInstance3D@1721|rid=RID(92500710654555)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup2/@MeshInstance3D@1721
+NAME182_MAT frame=0 @MeshInstance3D@1724|rid=RID(92612379804252)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup3/@MeshInstance3D@1724
+NAME182_MAT frame=0 @MeshInstance3D@1725|rid=RID(92620969738845)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup3/@MeshInstance3D@1725
+NAME182_MAT frame=0 @MeshInstance3D@1728|rid=RID(92732638888542)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup4/@MeshInstance3D@1728
+NAME182_MAT frame=0 @MeshInstance3D@1729|rid=RID(92741228823135)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup4/@MeshInstance3D@1729
+NAME182_MAT frame=0 @MeshInstance3D@1732|rid=RID(92852897972832)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup5/@MeshInstance3D@1732
+NAME182_MAT frame=0 @MeshInstance3D@1733|rid=RID(92861487907425)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup5/@MeshInstance3D@1733
+NAME182_MAT frame=0 @MeshInstance3D@1736|rid=RID(92973157057122)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup6/@MeshInstance3D@1736
+NAME182_MAT frame=0 @MeshInstance3D@1737|rid=RID(92981746991715)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup6/@MeshInstance3D@1737
+NAME182_MAT frame=0 @MeshInstance3D@1740|rid=RID(93093416141412)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup7/@MeshInstance3D@1740
+NAME182_MAT frame=0 @MeshInstance3D@1741|rid=RID(93102006076005)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup7/@MeshInstance3D@1741
+NAME182_MAT frame=0 @MeshInstance3D@1744|rid=RID(93213675225702)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup8/@MeshInstance3D@1744
+NAME182_MAT frame=0 @MeshInstance3D@1745|rid=RID(93222265160295)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup8/@MeshInstance3D@1745
+NAME182_MAT frame=0 @MeshInstance3D@1748|rid=RID(93333934309992)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup9/@MeshInstance3D@1748
+NAME182_MAT frame=0 @MeshInstance3D@1749|rid=RID(93342524244585)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup9/@MeshInstance3D@1749
+NAME182_MAT frame=0 @MeshInstance3D@1752|rid=RID(93454193394282)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup10/@MeshInstance3D@1752
+NAME182_MAT frame=0 @MeshInstance3D@1753|rid=RID(93462783328875)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup10/@MeshInstance3D@1753
+NAME182_MAT frame=0 @MeshInstance3D@1756|rid=RID(93574452478572)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup11/@MeshInstance3D@1756
+NAME182_MAT frame=0 @MeshInstance3D@1757|rid=RID(93583042413165)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup11/@MeshInstance3D@1757
+NAME182_MAT frame=0 @MeshInstance3D@1764|rid=RID(93814970647152)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup13/@MeshInstance3D@1764
+NAME182_MAT frame=0 @MeshInstance3D@1765|rid=RID(93823560581745)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup13/@MeshInstance3D@1765
+NAME182_MAT frame=0 @MeshInstance3D@1768|rid=RID(93935229731442)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup14/@MeshInstance3D@1768
+NAME182_MAT frame=0 @MeshInstance3D@1769|rid=RID(93943819666035)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup14/@MeshInstance3D@1769
+NAME182_MAT frame=0 @MeshInstance3D@1772|rid=RID(94055488815732)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup15/@MeshInstance3D@1772
+NAME182_MAT frame=0 @MeshInstance3D@1773|rid=RID(94064078750325)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup15/@MeshInstance3D@1773
+NAME182_MAT frame=0 @MeshInstance3D@1776|rid=RID(94175747900022)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup16/@MeshInstance3D@1776
+NAME182_MAT frame=0 @MeshInstance3D@1777|rid=RID(94184337834615)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup16/@MeshInstance3D@1777
+NAME182_MAT frame=0 @MeshInstance3D@1780|rid=RID(94296006984312)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup17/@MeshInstance3D@1780
+NAME182_MAT frame=0 @MeshInstance3D@1781|rid=RID(94304596918905)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup17/@MeshInstance3D@1781
+NAME182_MAT frame=0 @MeshInstance3D@1784|rid=RID(94416266068602)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup18/@MeshInstance3D@1784
+NAME182_MAT frame=0 @MeshInstance3D@1785|rid=RID(94424856003195)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup18/@MeshInstance3D@1785
+NAME182_MAT frame=0 @MeshInstance3D@1788|rid=RID(94536525152892)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup19/@MeshInstance3D@1788
+NAME182_MAT frame=0 @MeshInstance3D@1789|rid=RID(94545115087485)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup19/@MeshInstance3D@1789
+NAME182_MAT frame=0 @MeshInstance3D@1792|rid=RID(94656784237182)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup20/@MeshInstance3D@1792
+NAME182_MAT frame=0 @MeshInstance3D@1793|rid=RID(94665374171775)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup20/@MeshInstance3D@1793
+NAME182_MAT frame=0 @MeshInstance3D@1796|rid=RID(94777043321472)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup21/@MeshInstance3D@1796
+NAME182_MAT frame=0 @MeshInstance3D@1797|rid=RID(94785633256065)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup21/@MeshInstance3D@1797
+NAME182_MAT frame=0 @MeshInstance3D@1800|rid=RID(94897302405762)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup22/@MeshInstance3D@1800
+NAME182_MAT frame=0 @MeshInstance3D@1801|rid=RID(94905892340355)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup22/@MeshInstance3D@1801
+NAME182_MAT frame=0 @MeshInstance3D@1804|rid=RID(95017561490052)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup23/@MeshInstance3D@1804
+NAME182_MAT frame=0 @MeshInstance3D@1805|rid=RID(95026151424645)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup23/@MeshInstance3D@1805
+NAME182_MAT frame=0 @MeshInstance3D@1808|rid=RID(95137820574342)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup24/@MeshInstance3D@1808
+NAME182_MAT frame=0 @MeshInstance3D@1809|rid=RID(95146410508935)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup24/@MeshInstance3D@1809
+NAME182_MAT frame=0 @MeshInstance3D@1812|rid=RID(95258079658632)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup25/@MeshInstance3D@1812
+NAME182_MAT frame=0 @MeshInstance3D@1813|rid=RID(95266669593225)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup25/@MeshInstance3D@1813
+NAME182_MAT frame=0 @MeshInstance3D@1816|rid=RID(95378338742922)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup26/@MeshInstance3D@1816
+NAME182_MAT frame=0 @MeshInstance3D@1817|rid=RID(95386928677515)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup26/@MeshInstance3D@1817
+NAME182_MAT frame=0 @MeshInstance3D@1820|rid=RID(95498597827212)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup27/@MeshInstance3D@1820
+NAME182_MAT frame=0 @MeshInstance3D@1821|rid=RID(95507187761805)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup27/@MeshInstance3D@1821
+NAME182_MAT frame=0 @MeshInstance3D@1824|rid=RID(95618856911502)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup28/@MeshInstance3D@1824
+NAME182_MAT frame=0 @MeshInstance3D@1825|rid=RID(95627446846095)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup28/@MeshInstance3D@1825
+NAME182_MAT frame=0 @MeshInstance3D@1828|rid=RID(95739115995792)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup29/@MeshInstance3D@1828
+NAME182_MAT frame=0 @MeshInstance3D@1829|rid=RID(95747705930385)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup29/@MeshInstance3D@1829
+NAME182_MAT frame=0 @MeshInstance3D@1832|rid=RID(95859375080082)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup30/@MeshInstance3D@1832
+NAME182_MAT frame=0 @MeshInstance3D@1833|rid=RID(95867965014675)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup30/@MeshInstance3D@1833
+NAME182_MAT frame=0 @MeshInstance3D@1836|rid=RID(95979634164372)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup31/@MeshInstance3D@1836
+NAME182_MAT frame=0 @MeshInstance3D@1837|rid=RID(95988224098965)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup31/@MeshInstance3D@1837
+NAME182_MAT frame=0 @MeshInstance3D@1840|rid=RID(96099893248662)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup32/@MeshInstance3D@1840
+NAME182_MAT frame=0 @MeshInstance3D@1841|rid=RID(96108483183255)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup32/@MeshInstance3D@1841
+NAME182_MAT frame=0 @MeshInstance3D@1844|rid=RID(96220152332952)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup33/@MeshInstance3D@1844
+NAME182_MAT frame=0 @MeshInstance3D@1845|rid=RID(96228742267545)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup33/@MeshInstance3D@1845
+NAME182_MAT frame=0 @MeshInstance3D@1848|rid=RID(96340411417242)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup34/@MeshInstance3D@1848
+NAME182_MAT frame=0 @MeshInstance3D@1849|rid=RID(96349001351835)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup34/@MeshInstance3D@1849
+NAME182_MAT frame=0 @MeshInstance3D@1852|rid=RID(96460670501532)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup35/@MeshInstance3D@1852
+NAME182_MAT frame=0 @MeshInstance3D@1853|rid=RID(96469260436125)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup35/@MeshInstance3D@1853
+NAME182_MAT frame=0 @MeshInstance3D@1856|rid=RID(96580929585822)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup36/@MeshInstance3D@1856
+NAME182_MAT frame=0 @MeshInstance3D@1857|rid=RID(96589519520415)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup36/@MeshInstance3D@1857
+NAME182_MAT frame=0 @MeshInstance3D@1860|rid=RID(96701188670112)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup37/@MeshInstance3D@1860
+NAME182_MAT frame=0 @MeshInstance3D@1861|rid=RID(96709778604705)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup37/@MeshInstance3D@1861
+NAME182_MAT frame=0 @MeshInstance3D@1864|rid=RID(96821447754402)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup38/@MeshInstance3D@1864
+NAME182_MAT frame=0 @MeshInstance3D@1865|rid=RID(96830037688995)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup38/@MeshInstance3D@1865
+NAME182_MAT frame=0 @MeshInstance3D@1868|rid=RID(96941706838692)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup39/@MeshInstance3D@1868
+NAME182_MAT frame=0 @MeshInstance3D@1869|rid=RID(96950296773285)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/FunPickup39/@MeshInstance3D@1869
+NAME182_MAT frame=0 StaticBatch0|rid=RID(97083440759462)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/CrouchCover0/StaticBatch0
+NAME182_MAT frame=0 @MeshInstance3D@1877|rid=RID(97152160236199)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad0/@MeshInstance3D@1877
+NAME182_MAT frame=0 @MeshInstance3D@1878|rid=RID(97160750170792)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad0/@MeshInstance3D@1878
+NAME182_MAT frame=0 @MeshInstance3D@1879|rid=RID(97169340105385)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad0/@MeshInstance3D@1879
+NAME182_MAT frame=0 @MeshInstance3D@1880|rid=RID(97177930039978)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad1/@MeshInstance3D@1880
+NAME182_MAT frame=0 @MeshInstance3D@1881|rid=RID(97186519974571)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad1/@MeshInstance3D@1881
+NAME182_MAT frame=0 @MeshInstance3D@1882|rid=RID(97195109909164)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad1/@MeshInstance3D@1882
+NAME182_MAT frame=0 @MeshInstance3D@1883|rid=RID(97203699843757)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad2/@MeshInstance3D@1883
+NAME182_MAT frame=0 @MeshInstance3D@1884|rid=RID(97212289778350)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad2/@MeshInstance3D@1884
+NAME182_MAT frame=0 @MeshInstance3D@1885|rid=RID(97220879712943)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/PopPad2/@MeshInstance3D@1885
+NAME182_MAT frame=0 @MeshInstance3D@1886|rid=RID(97250944484016)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BreakPot0/@MeshInstance3D@1886
+NAME182_MAT frame=0 @MeshInstance3D@1887|rid=RID(97281009255089)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BreakPot0/@MeshInstance3D@1887
+NAME182_MAT frame=0 @MeshInstance3D@1891|rid=RID(97306779058866)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BreakPot1/@MeshInstance3D@1891
+NAME182_MAT frame=0 @MeshInstance3D@1892|rid=RID(97315368993459)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BreakPot1/@MeshInstance3D@1892
+NAME182_MAT frame=0 @MeshInstance3D@1896|rid=RID(97341138797236)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BreakPot2/@MeshInstance3D@1896
+NAME182_MAT frame=0 @MeshInstance3D@1897|rid=RID(97349728731829)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BreakPot2/@MeshInstance3D@1897
+NAME182_MAT frame=0 StaticBatch0|rid=RID(97375498535606)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/SqueakPuff0/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(97384088470199)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/SqueakPuff0/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(97392678404792)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/SqueakPuff0/StaticBatch2
+NAME182_MAT frame=0 StaticBatch0|rid=RID(97418448208570)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/SqueakPuff1/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(97427038143163)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/SqueakPuff1/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(97435628077756)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/SqueakPuff1/StaticBatch2
+NAME182_MAT frame=0 ClatterStone0|rid=RID(97482872718014)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/ClatterStack/ClatterStone0
+NAME182_MAT frame=0 @MeshInstance3D@1918|rid=RID(97547297227455)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@Node3D@1917/@MeshInstance3D@1918
+NAME182_MAT frame=0 @MeshInstance3D@1919|rid=RID(97555887162048)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@Node3D@1917/@MeshInstance3D@1919
+NAME182_MAT frame=0 @MeshInstance3D@1920|rid=RID(97564477096641)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@Node3D@1917/@MeshInstance3D@1920
+NAME182_MAT frame=0 @MeshInstance3D@1922|rid=RID(97577361998530)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@MeshInstance3D@1922
+NAME182_MAT frame=0 @MeshInstance3D@1925|rid=RID(97590246900419)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@Node3D@1923/@MeshInstance3D@1925
+NAME182_MAT frame=0 @MeshInstance3D@1929|rid=RID(97611721736900)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@MeshInstance3D@1929
+NAME182_MAT frame=0 @MeshInstance3D@1930|rid=RID(97620311671493)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@MeshInstance3D@1930
+NAME182_MAT frame=0 @MeshInstance3D@1931|rid=RID(97628901606086)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/BonkBuddy/@Node3D@1916/@MeshInstance3D@1931
+NAME182_MAT frame=0 Thorax|rid=RID(5892695130126)|std:shade1:trans0:cull2|surf=2|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/honey_sculpt/Thorax
+NAME182_MAT frame=0 Scarf fold 0|rid=RID(6214817677328)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/honey_sculpt/Scarf fold 0
+NAME182_MAT frame=0 Scarf fold 1|rid=RID(6386616369169)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/honey_sculpt/Scarf fold 1
+NAME182_MAT frame=0 Satchel|rid=RID(7030861463570)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/honey_sculpt/Satchel
+NAME182_MAT frame=0 Satchel flap|rid=RID(7159710482451)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/honey_sculpt/Satchel flap
+NAME182_MAT frame=0 Satchel clasp|rid=RID(7288559501332)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/honey_sculpt/Satchel clasp
+NAME182_MAT frame=0 @MeshInstance3D@1940|rid=RID(99072010617543)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1940
+NAME182_MAT frame=0 @MeshInstance3D@1941|rid=RID(99102075388616)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1941
+NAME182_MAT frame=0 @MeshInstance3D@1943|rid=RID(99157909963465)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1943
+NAME182_MAT frame=0 @MeshInstance3D@1945|rid=RID(99192269701834)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1945
+NAME182_MAT frame=0 @MeshInstance3D@1947|rid=RID(99252399243980)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1947
+NAME182_MAT frame=0 @MeshInstance3D@1951|rid=RID(99273874080461)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1951
+NAME182_MAT frame=0 @MeshInstance3D@1956|rid=RID(99303938851534)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1956
+NAME182_MAT frame=0 LeftUpper|rid=RID(7541962571797)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@Node3D@1963/LeftUpper
+NAME182_MAT frame=0 LeftUpper vein 0|rid=RID(7675106557974)|std:shade1:trans0:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@Node3D@1963/LeftUpper/LeftUpper vein 0
+NAME182_MAT frame=0 @MeshInstance3D@1965|rid=RID(99394133164751)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@MeshInstance3D@1965
+NAME182_MAT frame=0 @MeshInstance3D@1967|rid=RID(99402723099344)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@1477/@Node3D@1939/@Node3D@1966/@MeshInstance3D@1967
+NAME182_MAT frame=0 @MeshInstance3D@1986|rid=RID(99660421137109)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/WindPinwheel/@MeshInstance3D@1986
+NAME182_MAT frame=0 @MeshInstance3D@1987|rid=RID(99690485908182)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/WindPinwheel/Head/@MeshInstance3D@1987
+NAME182_MAT frame=0 @MeshInstance3D@1988|rid=RID(99720550679255)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/WindPinwheel/Head/@MeshInstance3D@1988
+NAME182_MAT frame=0 @MeshInstance3D@1989|rid=RID(99750615450328)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/WindPinwheel/Head/@MeshInstance3D@1989
+NAME182_MAT frame=0 @MeshInstance3D@1990|rid=RID(99780680221401)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/WindPinwheel/Head/@MeshInstance3D@1990
+NAME182_MAT frame=0 @MeshInstance3D@1991|rid=RID(99789270155994)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/WindUses/WindPinwheel/Head/@MeshInstance3D@1991
+NAME182_MAT frame=0 GateLeaf|rid=RID(99849399698139)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/Gate/Hinge/GateLeaf
+NAME182_MAT frame=0 @MeshInstance3D@1995|rid=RID(99879464469212)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/Gate/Hinge/@MeshInstance3D@1995
+NAME182_MAT frame=0 @MeshInstance3D@1996|rid=RID(99888054403805)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/Gate/Hinge/@MeshInstance3D@1996
+NAME182_MAT frame=0 @MeshInstance3D@1997|rid=RID(99896644338398)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/Gate/Hinge/@MeshInstance3D@1997
+NAME182_MAT frame=0 Leaf|rid=RID(99926709109471)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind0/Leaf
+NAME182_MAT frame=0 @MeshInstance3D@1999|rid=RID(99935299044064)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind1/@MeshInstance3D@1999
+NAME182_MAT frame=0 Pennant|rid=RID(99965363815137)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind1/Pennant
+NAME182_MAT frame=0 Leaf|rid=RID(99995428586210)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind2/Leaf
+NAME182_MAT frame=0 @MeshInstance3D@2002|rid=RID(100025493357283)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind3/@MeshInstance3D@2002
+NAME182_MAT frame=0 @MeshInstance3D@2004|rid=RID(100055558128356)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind3/@Node3D@2003/@MeshInstance3D@2004
+NAME182_MAT frame=0 @MeshInstance3D@2005|rid=RID(100085622899429)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind3/@Node3D@2003/@MeshInstance3D@2005
+NAME182_MAT frame=0 @MeshInstance3D@2006|rid=RID(100115687670502)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind3/@Node3D@2003/@MeshInstance3D@2006
+NAME182_MAT frame=0 @MeshInstance3D@2007|rid=RID(100145752441575)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind3/@Node3D@2003/@MeshInstance3D@2007
+NAME182_MAT frame=0 @MeshInstance3D@2008|rid=RID(100154342376168)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind4/@MeshInstance3D@2008
+NAME182_MAT frame=0 Pennant|rid=RID(100184407147241)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind4/Pennant
+NAME182_MAT frame=0 Leaf|rid=RID(100214471918314)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/WindUses/LooseWind5/Leaf
+NAME182_MAT frame=0 @MeshInstance3D@2013|rid=RID(100223061852907)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2012/@MeshInstance3D@2013
+NAME182_MAT frame=0 @MeshInstance3D@2014|rid=RID(100253126623980)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2012/@MeshInstance3D@2014
+NAME182_MAT frame=0 @MeshInstance3D@2015|rid=RID(100283191395053)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2012/@MeshInstance3D@2015
+NAME182_MAT frame=0 @MeshInstance3D@2019|rid=RID(100347615904495)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2018/@MeshInstance3D@2019
+NAME182_MAT frame=0 @MeshInstance3D@2020|rid=RID(100377680675568)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2018/@MeshInstance3D@2020
+NAME182_MAT frame=0 @MeshInstance3D@2022|rid=RID(100433515250417)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2018/@MeshInstance3D@2022
+NAME182_MAT frame=0 @MeshInstance3D@2026|rid=RID(100519414596339)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2025/@MeshInstance3D@2026
+NAME182_MAT frame=0 @MeshInstance3D@2029|rid=RID(100575249171188)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2028/@MeshInstance3D@2029
+NAME182_MAT frame=0 @MeshInstance3D@2035|rid=RID(100626788778741)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2028/@MeshInstance3D@2035
+NAME182_MAT frame=0 @MeshInstance3D@2039|rid=RID(100643968647926)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2038/@MeshInstance3D@2039
+NAME182_MAT frame=0 @MeshInstance3D@2040|rid=RID(100674033418999)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2038/@MeshInstance3D@2040
+NAME182_MAT frame=0 @MeshInstance3D@2042|rid=RID(100686918320888)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2038/@MeshInstance3D@2042
+NAME182_MAT frame=0 @MeshInstance3D@2054|rid=RID(100807177405178)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2053/@MeshInstance3D@2054
+NAME182_MAT frame=0 @MeshInstance3D@2055|rid=RID(100815767339771)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2053/@MeshInstance3D@2055
+NAME182_MAT frame=0 @MeshInstance3D@2061|rid=RID(100850127078140)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2060/@MeshInstance3D@2061
+NAME182_MAT frame=0 @MeshInstance3D@2062|rid=RID(100858717012733)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2060/@MeshInstance3D@2062
+NAME182_MAT frame=0 @MeshInstance3D@2068|rid=RID(100893076751102)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2067/@MeshInstance3D@2068
+NAME182_MAT frame=0 @MeshInstance3D@2069|rid=RID(100901666685695)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2067/@MeshInstance3D@2069
+NAME182_MAT frame=0 @MeshInstance3D@2076|rid=RID(100966091195137)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2075/@MeshInstance3D@2076
+NAME182_MAT frame=0 @MeshInstance3D@2077|rid=RID(100974681129730)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2075/@MeshInstance3D@2077
+NAME182_MAT frame=0 @MeshInstance3D@2078|rid=RID(101004745900803)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2075/@MeshInstance3D@2078
+NAME182_MAT frame=0 @MeshInstance3D@2080|rid=RID(101039105639172)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2075/@MeshInstance3D@2080
+NAME182_MAT frame=0 @MeshInstance3D@2084|rid=RID(101082055312133)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2075/@MeshInstance3D@2084
+NAME182_MAT frame=0 @MeshInstance3D@2086|rid=RID(101125004985094)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/@Node3D@2011/FirstSparkSapling/@MeshInstance3D@2086
+NAME182_MAT frame=0 @MeshInstance3D@2090|rid=RID(101215199298311)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/FirstSparkSapling/@MeshInstance3D@2090
+NAME182_MAT frame=0 @MeshInstance3D@2091|rid=RID(101223789232904)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/FirstSparkSapling/@MeshInstance3D@2091
+NAME182_MAT frame=0 @MeshInstance3D@2096|rid=RID(101271033873161)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/FirstSpark/@MeshInstance3D@2096
+NAME182_MAT frame=0 @MeshInstance3D@2097|rid=RID(101301098644234)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/FirstSpark/@MeshInstance3D@2097
+NAME182_MAT frame=0 @MeshInstance3D@2105|rid=RID(101468602368781)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2104/@MeshInstance3D@2105
+NAME182_MAT frame=0 @MeshInstance3D@2106|rid=RID(101477192303374)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2104/@MeshInstance3D@2106
+NAME182_MAT frame=0 @MeshInstance3D@2107|rid=RID(101507257074447)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/@Node3D@2104/@MeshInstance3D@2107
+NAME182_MAT frame=0 @MeshInstance3D@2110|rid=RID(101554501714704)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/VinesBeacon/@MeshInstance3D@2110
+NAME182_MAT frame=0 @MeshInstance3D@2111|rid=RID(101584566485777)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/VinesBeacon/@MeshInstance3D@2111
+NAME182_MAT frame=0 VinesRing|rid=RID(101614631256850)|std:shade1:trans1:cull0:emit|surf=1|/root/SunbeamMeadow/@Node3D@2011/VinesBeacon/VinesRing
+NAME182_MAT frame=0 @MeshInstance3D@2114|rid=RID(101657580929811)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2113/@MeshInstance3D@2114
+NAME182_MAT frame=0 @MeshInstance3D@2115|rid=RID(101666170864404)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2113/@MeshInstance3D@2115
+NAME182_MAT frame=0 @MeshInstance3D@2210|rid=RID(104110007255861)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2113/@MeshInstance3D@2210
+NAME182_MAT frame=0 @MeshInstance3D@2133|rid=RID(101850854458133)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2133
+NAME182_MAT frame=0 @MeshInstance3D@2134|rid=RID(103895258891053)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2134
+NAME182_MAT frame=0 @MeshInstance3D@2135|rid=RID(101910984000279)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2135
+NAME182_MAT frame=0 @MeshInstance3D@2136|rid=RID(101880919229206)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2136
+NAME182_MAT frame=0 @MeshInstance3D@2147|rid=RID(102052717921048)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2147
+NAME182_MAT frame=0 @MeshInstance3D@2148|rid=RID(103899553858329)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2148
+NAME182_MAT frame=0 @MeshInstance3D@2149|rid=RID(102091372626714)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2149
+NAME182_MAT frame=0 StaticBatch0|rid=RID(102460739814173)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/LanternColumn346/StaticBatch0
+NAME182_MAT frame=0 StaticBatch1|rid=RID(102490804585246)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/LanternColumn346/StaticBatch1
+NAME182_MAT frame=0 StaticBatch2|rid=RID(102546639160095)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/LanternColumn346/StaticBatch2
+NAME182_MAT frame=0 @MeshInstance3D@2159|rid=RID(102602473734944)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2159
+NAME182_MAT frame=0 @MeshInstance3D@2174|rid=RID(103594611180321)|std:shade0:trans1:cull2:emit|surf=1|/root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2174
+NAME182_MAT frame=0 @MeshInstance3D@2197|rid=RID(103912438760239)|std:shade1:trans0:cull0|surf=1|/root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2197
+NAME182_MAT frame=0 @MeshInstance3D@2198|rid=RID(103942503531312)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2198
+NAME182_MAT frame=0 @MeshInstance3D@2200|rid=RID(103976863269681)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2200
+NAME182_MAT frame=0 @MeshInstance3D@2201|rid=RID(103985453204274)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2201
+NAME182_MAT frame=0 @MeshInstance3D@2208|rid=RID(104071352550195)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2208
+NAME182_MAT frame=0 @MeshInstance3D@2209|rid=RID(104079942484788)|std:shade1:trans0:cull0:emit|surf=1|/root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2209
+NAME182_NEW frame=76 tag=walk count=1
+NAME182_MAT frame=76 TakeFlash0|rid=RID(92101278696020)|std:shade0:trans1:cull2|surf=1|/root/SunbeamMeadow/@Node3D@1477/FunPass/TakeFlash0
+NAME182_SUMMARY frames=300 fps_mean=59.7 ms_mean=16.75 worst=22.0 at_frame=1 materials=441
+PASS: The sample holds 300 frames
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_182_look: 4 check(s), 1 failure(s), 16 s
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _run (res://tools/qa/qa_base.gd:112)
+       [2] _scenario (res://tools/qa/qa_182_look.gd:138)
