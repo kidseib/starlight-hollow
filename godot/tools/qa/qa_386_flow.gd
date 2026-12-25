@@ -166,7 +166,8 @@ func _hud_quiet(w) -> bool:
 		return true
 	var cap_on: bool = is_instance_valid(hud.caption_card) and hud.caption_card.visible
 	var prompt_on: bool = str(hud.prompt_text) != ""
-	var hint_on: bool = str(hud.hint_text) != "" and not cap_on
+	# 581 reversed the old rule: the hint is drawn under a caption too.
+	var hint_on: bool = str(hud.hint_text) != ""
 	return not (cap_on or prompt_on or hint_on)
 
 
@@ -197,8 +198,10 @@ func poll(w: FlowWatch) -> void:
 			_ev(w, "over12", "words=%d text=%s" % [words, cap])
 	if str(hud.prompt_text) != w.last_prompt:
 		w.last_prompt = str(hud.prompt_text)
-		var shown: bool = w.last_prompt != "" and not (is_instance_valid(hud.caption_card) and hud.caption_card.visible)
-		_ev(w, "prompt", "prompt=[%s] shown_now=%s" % [w.last_prompt, str(shown)])
+		# 581 reversed the old rule: the prompt is drawn under a caption too.
+		var shown: bool = w.last_prompt != ""
+		var card_up: bool = is_instance_valid(hud.caption_card) and hud.caption_card.visible
+		_ev(w, "prompt", "prompt=[%s] shown_now=%s card_up=%s" % [w.last_prompt, str(shown), str(card_up)])
 	if str(hud.hint_text) != w.last_hint:
 		w.last_hint = str(hud.hint_text)
 		_ev(w, "hint", "hint=[%s]" % w.last_hint)
@@ -289,13 +292,13 @@ func poll(w: FlowWatch) -> void:
 		if misses != w.last_puff_misses:
 			w.last_puff_misses = misses
 			_ev(w, "puff_miss", "hits=%d misses=%d puffs=%d" % [hits, misses, int(puffer.puffs)])
-	# What the HUD really draws: the bottom band shows the caption card while
-	# one is up, and only then the hint or prompt badge (hud.gd).
+	# What the HUD really draws: 581 reversed the old rule, so the caption card
+	# sits above the prompt band and the hint or prompt badge is drawn under it.
 	var cap_now: bool = is_instance_valid(hud.caption_card) and hud.caption_card.visible
 	if cap_now != w.cap_on:
 		w.cap_on = cap_now
 		_ev(w, "caption_card", "visible=%s text=%s" % [str(cap_now), str(hud.caption.text).left(48)])
-	var hint_now := str(hud.hint_text) if (str(hud.hint_text) != "" and not cap_now) else ""
+	var hint_now := str(hud.hint_text)
 	if hint_now != w.hint_open:
 		if w.hint_open != "":
 			var held := now - w.hint_open_since
@@ -305,7 +308,7 @@ func poll(w: FlowWatch) -> void:
 		if hint_now != "":
 			w.hint_open_since = now
 			_ev(w, "hint_drawn_start", "hint=[%s]" % hint_now)
-	var prompt_now := str(hud.prompt_text) if (str(hud.prompt_text) != "" and not cap_now) else ""
+	var prompt_now := str(hud.prompt_text)
 	if prompt_now != w.prompt_drawn:
 		w.prompt_drawn = prompt_now
 		_ev(w, "prompt_shown", "prompt=[%s]" % prompt_now)
@@ -694,11 +697,11 @@ func _scenario() -> void:
 	await _turn_to(pin_aim, 0.04)
 	await _pitch_to(pin_aim)
 	await _frames(8)
-	# Wait out the caption card in the bottom band: the hint badge can only draw
-	# on the frame after it clears.
+	# Wait out the caption card so the route stand is steady; the hint badge is
+	# drawn under a caption too (581).
 	guard = await _wait_caption_clear(480)
 	var hint_at_gate := str(game.hud.hint_text)
-	var hint_shown_at_gate: bool = hint_at_gate != "" and not (is_instance_valid(game.hud.caption_card) and game.hud.caption_card.visible)
+	var hint_shown_at_gate: bool = hint_at_gate != ""
 	await _shot("386-06-pinwheel-gate-shut")
 	print("FLOW386 beat=pinwheel_ready since_play_s=%.2f waited_frames=%d prompt=[%s] hint=[%s] hint_shown=%s" % [
 		_stamp(), guard, str(game.hud.prompt_text), hint_at_gate, str(hint_shown_at_gate),

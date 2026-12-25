@@ -117,8 +117,10 @@ func poll(w: FlowWatch) -> void:
 		_ev(w, "caption", "words=%d shown=%s text=%s" % [words, str(cap_vis), cap])
 	if str(hud.prompt_text) != w.last_prompt:
 		w.last_prompt = str(hud.prompt_text)
-		var shown: bool = w.last_prompt != "" and not (is_instance_valid(hud.caption_card) and hud.caption_card.visible)
-		_ev(w, "prompt", "prompt=[%s] shown_now=%s" % [w.last_prompt, str(shown)])
+		# 581 reversed the old rule: the prompt is drawn under a caption too.
+		var shown: bool = w.last_prompt != ""
+		var card_up: bool = is_instance_valid(hud.caption_card) and hud.caption_card.visible
+		_ev(w, "prompt", "prompt=[%s] shown_now=%s card_up=%s" % [w.last_prompt, str(shown), str(card_up)])
 	if str(hud.hint_text) != w.last_hint:
 		w.last_hint = str(hud.hint_text)
 		_ev(w, "hint", "hint=[%s]" % w.last_hint)

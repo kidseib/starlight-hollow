@@ -1,0 +1,214 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=351
+CACHE221 miss zone=meadow mem_mb=182.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+FLOW380 beat=title tick_ms=6966 since_init_ms=4150 unix=1798181113.708 window=(1280, 720) screen=(1920, 1080)
+FLOW380 ev=zone t_ms=4153 since_play_s=-1.00 unix=1798181113.710 zone=meadow
+FLOW380 ev=sparkles t_ms=4153 since_play_s=-1.00 unix=1798181113.712 count=0
+FLOW380 ev=discovery t_ms=4154 since_play_s=-1.00 unix=1798181113.713 count=0 last=
+FLOW380 ev=sunbeams t_ms=4155 since_play_s=-1.00 unix=1798181113.714 count=0 opening_ready=false
+FLOW380 ev=fun_pickups t_ms=4156 since_play_s=-1.00 unix=1798181113.714 taken=0 zone=meadow
+FLOW380 shot=01-title size=1280x720 err=0
+FLOW380 ev=caption t_ms=5015 since_play_s=-1.00 unix=1798181114.573 words=10 shown=true text=You came. Good. We did not think anyone would come.
+PASS: Play button leaves the title screen
+FLOW380 beat=play tick_ms=7822 title_to_play_ms=856 unix=1798181114.587 hud_title_visible=false cinematic_playing=true
+FLOW380 beat=first_story_line since_play_s=0.20 caption=[You came. Good. We did not think anyone would come.] cinematic=true
+FLOW380 shot=02-first-story-line size=1280x720 err=0
+FLOW380 ev=caption t_ms=6998 since_play_s=1.99 unix=1798181116.557 words=8 shown=true text=The lanterns are going out. One by one.
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=43
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=21.5 draws=143 prims=563254 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=11.9 draws=154 prims=567272 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=37
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=351
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.4
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=111
+PERF warm previews=80
+PERF warmup total=650
+PERF control total=4451 veil=650 started=7822
+FLOW380 ev=caption t_ms=9469 since_play_s=4.46 unix=1798181119.028 words=12 shown=true text=The way north is shut. The first lantern is past the market.
+FLOW380 ev=active t_ms=9471 since_play_s=4.46 unix=1798181119.029 active=true time_to_control_ms=4451
+FLOW380 ev=entered t_ms=9472 since_play_s=4.47 unix=1798181119.030 entered=true
+FLOW380 beat=control since_play_s=4.51 time_to_control_ms=4451 active=true
+PASS: The opening cinematic hands control to the explorer
+FLOW380 check=control_caption got=true caption=[The way north is shut. The first lantern is past the market.]
+FLOW380 shot=03-first-control size=1280x720 err=0
+TURN_INJECTION current=0.000 want=1.101 mouse=2
+LOOK_GAIN per_px=0.002430 source=measured window_scale=1.1111 sensitivity=1.00
+TURN_INJECTION current=1.101 want=1.208 mouse=2
+FLOW380 ev=sparkles t_ms=11212 since_play_s=6.21 unix=1798181120.770 count=1
+FLOW380 route=spark_sapling arrived=true pos=(-5.679669, -0.784355, 27.08621)
+TURN_INJECTION current=1.208 want=0.362 mouse=2
+PITCH_INJECTION current=0.000 want=0.725 mouse=2
+FLOW380 shot=04-first-ask size=1280x720 err=0
+SPEECH388 park clip=opening-spark-found playing=story-open-three
+PERF opening_found total=1.4 tree=0.0 nav=0.0 line=1.0 status=0.3
+FLOW380 ev=discovery t_ms=11795 since_play_s=6.79 unix=1798181121.353 count=1 last=meadow-first-spark
+FLOW380 shot=04b-first-spark size=1280x720 err=0
+PASS: The First Spark is freed with a real zap
+FLOW380 ev=fun_pickups t_ms=13158 since_play_s=8.15 unix=1798181122.716 taken=1 zone=meadow
+FLOW380 ev=hint t_ms=13190 since_play_s=8.18 unix=1798181122.748 hint=[✧  Puff the wind here]
+NOTE: walk_to (-7.8, -1.118476, 15.2) stopped 8.0 m short after 0 dodge(s)
+WALK_DIAG target=(-7.8, -1.118476, 15.2) pos=(-6.153677, -0.847522, 22.98975) flat=7.96 active=true mouse=2 modal=false book=false travel=false voice=true queue=4 yaw=0.177 want_yaw=0.208 vel=0.49 frames=509 wall_ms=640 panels=[]
+FLOW380 shot=05-first-pickup size=1280x720 err=0
+FLOW380 ev=caption t_ms=13861 since_play_s=8.86 unix=1798181123.420 words=18 shown=true text=A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you.
+FLOW380 ev=sparkles t_ms=14212 since_play_s=9.21 unix=1798181123.770 count=2
+FLOW380 ev=fun_pickups t_ms=14216 since_play_s=9.21 unix=1798181123.773 taken=2 zone=meadow
+FLOW380 route=vines arrived=true pos=(-7.227195, -0.986703, 16.98969)
+FLOW380 shot=06-mossy-vines size=1280x720 err=0
+PASS: Q switches to the Leafwhisk
+FLOW380 ev=whisk t_ms=15647 since_play_s=10.64 unix=1798181125.205 using=true
+FLOW380 diag=tangle cam=(-5.164243, -0.583378, 17.49855) vine=(-9.5, 0.231943, 15.5) dist=4.84 whisk=true zap=false
+SPEECH388 drop clip=call-site-648cb2db playing=opening-spark-found why=story_waits
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=opening-spark-found
+FLOW380 ev=prompt t_ms=17753 since_play_s=12.75 unix=1798181127.311 prompt=[↻  Turn to Mossy Puff  •  then Click: zap Mossy Puff] shown_now=false
+FLOW380 ev=whisk t_ms=17754 since_play_s=12.75 unix=1798181127.312 using=false
+FLOW380 ev=rescue t_ms=17755 since_play_s=12.75 unix=1798181127.313 ready=true
+FLOW380 route=rescue ready=true hold_frames=91 cleared=3 attempts=3
+PASS: Holding the Leafwhisk frees Mossy Puff
+FLOW380 ev=prompt t_ms=17985 since_play_s=12.98 unix=1798181127.543 prompt=[Q  Stow the Leafwhisk  •  then Click: zap Mossy Puff] shown_now=false
+FLOW380 ev=whisk t_ms=17987 since_play_s=12.98 unix=1798181127.545 using=true
+FLOW380 ev=caption t_ms=19381 since_play_s=14.38 unix=1798181128.939 words=13 shown=true text=Mossy Puff is free! Zap your round friend to wake the first sunbeam.
+FLOW380 ev=prompt t_ms=19763 since_play_s=14.76 unix=1798181129.321 prompt=[] shown_now=false
+FLOW380 ev=fun_pickups t_ms=20945 since_play_s=15.94 unix=1798181130.504 taken=3 zone=meadow
+FLOW380 ev=prompt t_ms=21410 since_play_s=16.40 unix=1798181130.969 prompt=[Q  Stow the Leafwhisk  •  then Click: zap Mossy Puff] shown_now=false
+FLOW380 route=mossy arrived=true pos=(1.787143, -0.63529, 10.86789)
+PITCH_INJECTION current=0.725 want=-0.245 mouse=2
+PITCH_INJECTION current=-0.245 want=-0.339 mouse=2
+FLOW380 ev=fun_pickups t_ms=23693 since_play_s=18.69 unix=1798181133.251 taken=4 zone=meadow
+FLOW380 ev=hint t_ms=25596 since_play_s=20.59 unix=1798181135.154 hint=[]
+FLOW380 shot=07-sunbeam-one size=1280x720 err=0
+FLOW380 ev=fun_pickups t_ms=26579 since_play_s=21.57 unix=1798181136.136 taken=5 zone=meadow
+FLOW380 route=trail arrived=true pos=(4.734798, -0.844465, 12.41865)
+PERF opening_found total=2.1 tree=0.1 nav=0.0 line=1.6 status=0.4
+FLOW380 ev=caption t_ms=27099 since_play_s=22.09 unix=1798181136.657 words=5 shown=true text=Two sunbeams! One more, explorer!
+FLOW380 ev=discovery t_ms=27100 since_play_s=22.09 unix=1798181136.658 count=2 last=meadow-first-spark,meadow-sunbeam-trail
+FLOW380 ev=sunbeams t_ms=27101 since_play_s=22.09 unix=1798181136.658 count=1 opening_ready=false
+FLOW380 ev=prompt t_ms=27379 since_play_s=22.37 unix=1798181136.936 prompt=[] shown_now=false
+PASS: The route catches the floating sunbeam
+FLOW380 ev=hint t_ms=27782 since_play_s=22.78 unix=1798181137.340 hint=[↑  Hold to float down on your sail]
+FLOW380 route=bud arrived=true pos=(0.799385, -0.506476, 9.506007)
+FLOW380 shot=08-golden-bud size=1280x720 err=0
+FLOW380 beat=opening_ready since_play_s=25.92 sunbeams=1
+FLOW380 shot=09-opening-complete size=1280x720 err=0
+ROUTE_RUN reset
+FLOW380 route=lantern at=(-24.53732, -1.274094, -7.623894) lit_before=false
+FLOW380 ev=hint t_ms=34089 since_play_s=29.08 unix=1798181143.648 hint=[]
+FLOW380 ev=prompt t_ms=34207 since_play_s=29.20 unix=1798181143.765 prompt=[Shift  Duck under] shown_now=true
+FLOW380 ev=fun_pickups t_ms=34777 since_play_s=29.77 unix=1798181144.335 taken=6 zone=meadow
+FLOW380 ev=prompt t_ms=35427 since_play_s=30.42 unix=1798181144.984 prompt=[] shown_now=false
+FLOW380 ev=fun_pickups t_ms=35763 since_play_s=30.76 unix=1798181145.321 taken=7 zone=meadow
+FLOW380 ev=sparkles t_ms=37533 since_play_s=32.53 unix=1798181147.091 count=3
+FLOW380 route=lantern_arrived arrived=true pos=(-22.30019, -1.309016, -4.726611)
+FLOW380 shot=10-lantern-dark size=1280x720 err=0
+FLOW380 route=lantern_hold frames=180 lit=false
+FLOW380 shot=11-first-lantern size=1280x720 err=0
+FLOW380 route=grove_arch at=(-30.0, -1.018119, -16.0) locked=true
+FLOW380 route=portal_view arrived=true pos=(-26.27831, -1.11803, -10.35425)
+FLOW380 shot=12-first-portal size=1280x720 err=0
+FLOW380 ev=caption t_ms=44008 since_play_s=39.00 unix=1798181153.567 words=9 shown=true text=Choose a glowing arch. Each one leads somewhere new.
+FLOW380 ev=caption t_ms=47511 since_play_s=42.51 unix=1798181157.068 words=9 shown=true text=Light it and the path opens. That is all.
+FLOW380 ev=caption t_ms=50479 since_play_s=45.47 unix=1798181160.038 words=9 shown=true text=Take what the light leaves. You will need it.
+FLOW380 ev=caption t_ms=53267 since_play_s=48.26 unix=1798181162.825 words=12 shown=true text=The first lantern is dark. Its wick hides in the Grove storybook.
+ROUTE_RUN reset
+FLOW380 ev=caption t_ms=57826 since_play_s=52.82 unix=1798181167.384 words=10 shown=true text=Ooh! Something is sparkling in that little tree. Look up!
+FLOW380 ev=hint t_ms=61697 since_play_s=56.69 unix=1798181171.255 hint=[Move with WASD, look with the mouse, and click to fire at the sunbeam!]
+ROUTE_RUN reset
+FLOW380 ev=hint t_ms=68683 since_play_s=63.68 unix=1798181178.241 hint=[]
+FLOW380 beat=first_new_zone since_play_s=69.56 zone=meadow
+FLOW380 shot=13-first-new-zone size=1280x720 err=0
+FLOW380 done sortie_s=71.1 since_init_s=76.1 zone=meadow sunbeams=1 saved_lantern=false
+QA_TURN_INJECTIONS=12 PITCH_INJECTIONS=6 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+FLOW380 ev=active t_ms=76170 since_play_s=71.16 unix=1798181185.728 active=false time_to_control_ms=4451
+QA _qa_380_head_tmp: 12 check(s), 6 failure(s), 76 s
+ERROR: FAIL: The route wakes the first sunbeam
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/_qa_380_head_tmp.gd:321)
+       [2] _walk_to (res://tools/qa/qa_base.gd:804)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: The route looks up and wakes the third sunbeam
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/_qa_380_head_tmp.gd:352)
+       [2] _real_zap_at (res://tools/qa/_qa_380_head_tmp.gd:52)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: Three sunbeams complete the opening on the route
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/_qa_380_head_tmp.gd:353)
+       [2] _real_zap_at (res://tools/qa/_qa_380_head_tmp.gd:52)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: The first lantern catches on a real held zap
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/_qa_380_head_tmp.gd:385)
+       [2] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: The Grove portal arrives in Letterleaf Grove
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/_qa_380_head_tmp.gd:426)
+       [2] _shot (res://tools/qa/_qa_380_head_tmp.gd:66)
+ERROR: FAIL: The Meadow lantern is saved in the story flags
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/_qa_380_head_tmp.gd:427)
+       [2] _shot (res://tools/qa/_qa_380_head_tmp.gd:66)

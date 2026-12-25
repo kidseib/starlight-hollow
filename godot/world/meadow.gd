@@ -3677,11 +3677,19 @@ func _update_prompt() -> void:
 			named_anchor = book_anchor
 			named_range = 3.7
 			var book_block: String = explorer.named_click_block(named, named_anchor, 3.7)
-			if book_block.is_empty():
-				message = "Click  read the celebration book"
-			elif book_block == "gone":
+			# 587: close to the book in third person the child-facing-to-anchor
+			# rule can fail (block "turn") while the reticle ray is on the page
+			# post and one press already opens the book. The pill must match the
+			# press: when the press would open the book now, name the click and
+			# never ask to turn. A case where the press cannot open it (for
+			# example the back is turned) keeps the turn hint. Aim rules are
+			# unchanged; only the words follow the press's real target.
+			var book_press_opens: bool = explorer.current_target == named and not explorer.aim_blocked
+			if book_block == "gone":
 				named = null
 				message = ""
+			elif book_block.is_empty() or book_press_opens:
+				message = "Click  read the celebration book"
 			else:
 				message = IslandQuest.turn_pill(book_block, "the celebration book", "read the celebration book")
 		# 540 (D26): the counting wheel stand (0, 18) and the sluice handle (3.7, 16.7)
