@@ -136,7 +136,7 @@ prompt down. The first suite run on `3720e92` (clean tree, stopped after 75 of
 (`docs/qa/581/logs/suite-run1-finds-old-rule.log`). Part B was amended to the
 item-4 rule — the prompt must still be drawn while a visible caption is up
 (`carded > DRAWN_MIN`, message "B: the prompt is still drawn while a visible
-caption is up … 581 reversed the old rule") — in commit `HASH_A2`; the entry
+caption is up … 581 reversed the old rule") — in commit `2429bf5`; the entry
 then ran **83 checks, 0 failure(s)** (`docs/qa/581/logs/new-finds.log`,
 `S238_DRAW tag=card_up … px=9164 drawn=true`). The full suite was then run
 again from the clean tree at the final commit (section 5).
@@ -227,7 +227,44 @@ No new hand-walk stills exist: 11.97 predates this code and no build was made
 
 ## 5. Suite
 
-Filled in after the clean-tree run (see §9 for the run line).
+Full suite run through `qa.ps1` from a clean tree at HEAD `4518752`. Logs in
+`godot/build/qa/581-suite3/`, console
+`godot/build/qa/581-suite3-console.log`. Summary
+`godot/build/qa/581-suite3/suite-summary.txt` (values copied as they are):
+
+```
+suite run 2026-12-25 01:25:46 UTC
+commit=4518752dcbf777e484dc7492f473fee0d5cf56d2
+tree=clean
+entries=108
+pass-lines=4784
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**entries=108 / pass-lines=4784 / fail-lines=0 / exit=0 — SUITE PASSED** (console
+log: 108 `ok` lines, 0 `FAIL`; `guard_fixture` is the expected loud crash).
+
+Entries named for this piece, with their real counts from the same run:
+
+| entry | log | checks / failures | state |
+|---|---|---|---|
+| `audit579_aim` | `audit579_aim.log` | 21 / 0 | green |
+| `audit579_pointer` | `audit579_pointer.log` | 12 / 0 | green |
+| `third_person` (`qa_third_person`) | `third_person.log` | 53 / 0 | green (headless) |
+| `look_cuts_3` (`qa_445_look_cuts_3`) | `look_cuts_3.log` | 28 / 0 | green |
+| `audit581_hud` | `audit581_hud.log` | 19 / 0 | green |
+| `audit581_captions` | `audit581_captions.log` | 17 / 0 | green |
+| `audit581_book` | `audit581_book.log` | 23 / 0 | green |
+| `finds` (`qa_238_secrets`, amended in `2429bf5`) | `finds.log` | 83 / 0 | green |
+| `qa_534_whisk_clicks` | no log, not in `run_suite.sh` | — | **did not run** |
+
+`qa_534_whisk_clicks` is **not green in this run: it did not run**. The script
+`godot/tools/qa/qa_534_whisk_clicks.gd` exists but it is not listed in
+`godot/tools/qa/run_suite.sh`, so the suite has no entry or log for it. The
+section 6 line that lists `qa_534_whisk_clicks` as having run green is wrong
+for this run.
 
 ## 6. What could not be proven
 
