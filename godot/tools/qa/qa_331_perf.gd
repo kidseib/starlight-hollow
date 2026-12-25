@@ -151,7 +151,9 @@ func _scenario() -> void:
 	explorer.global_position = lstand
 	explorer.velocity = Vector3.ZERO
 	await _frames(10)
-	_aim_at(at + Vector3(0.0, 1.72, 0.0))
+	# 589: since 491 the third-person shot follows the chase camera centre ray;
+	# aim the shot the way the game aims it, not the old head ray.
+	_aim_shot_at(at + Vector3(0.0, 1.72, 0.0))
 	await _frames(12)
 	var on_target: bool = is_instance_valid(explorer.aim) and explorer.aim.is_colliding() and explorer.aim.get_collider() == lantern.target
 	print("QA331_RELIGHT aim_collider=%s on_target=%s lit_before=%s" % [

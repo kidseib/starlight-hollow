@@ -252,7 +252,11 @@ func _scenario() -> void:
 	await _frames(10)
 	print("SPEECH388 route=rescue ready=%s attempts=%d" % [str(opening.rescue_ready), guard2])
 	_check(opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff")
-	await _tap(KEY_Q)
+	# 589: piece 509 puts the Leafwhisk away when the rescue ends; tap Q only if
+	# some build leaves it in hand (588 fixed the same stale tap in the routes).
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when the rescue ends")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	await _frames(150)
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
 	await _walk_to(mossy, 3.4, 30.0)
@@ -303,9 +307,10 @@ func _scenario() -> void:
 	toward_spawn = toward_spawn.normalized()
 	await _walk_to(lat + toward_spawn * 3.0, 1.0, 60.0)
 	var lamp_point: Vector3 = lat + Vector3(0, 1.72, 0)
-	await _turn_to(lamp_point, 0.04)
-	await _pitch_to(lamp_point)
-	await _frames(4)
+	# 589: since 491 the third-person shot follows the chase camera centre ray;
+	# aim the shot the way the game aims it, then hold a real E (same fix as 588).
+	_aim_shot_at(lamp_point)
+	await _frames(10)
 	_key(KEY_E, true)
 	guard = 0
 	while guard < 180 and not lantern.is_lantern_lit():

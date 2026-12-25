@@ -1,0 +1,98 @@
+=== 388 before
+QA qa_388_grove_speech: 12 check(s), 6 failure(s), 71 s
+ERROR: FAIL: The route wakes the first sunbeam
+ERROR: FAIL: The route looks up and wakes the third sunbeam
+ERROR: FAIL: Three sunbeams complete the opening on the route
+ERROR: FAIL: The first lantern catches on a real held zap
+ERROR: FAIL: The Grove portal arrives in Letterleaf Grove
+ERROR: FAIL: The Grove storybook wick exists
+=== 388 after
+QA qa_388_grove_speech: 21 check(s), 0 failure(s), 52 s
+=== first_fifteen before
+QA qa_first_fifteen: 20 check(s), 6 failure(s), 47 s
+ERROR: FAIL: Holding the Leafwhisk frees Mossy Puff on the route
+ERROR: FAIL: The route wakes the first sunbeam
+ERROR: FAIL: Three sunbeams complete the opening on the route
+ERROR: FAIL: The timed route carries all three sunbeams
+ERROR: FAIL: The Grove arch is open at the end of the route
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== first_fifteen after
+QA qa_first_fifteen: 21 check(s), 7 failure(s), 47 s
+ERROR: FAIL: Holding the Leafwhisk frees Mossy Puff on the route
+ERROR: FAIL: The Leafwhisk is put away when the rescue ends
+ERROR: FAIL: The route wakes the first sunbeam
+ERROR: FAIL: Three sunbeams complete the opening on the route
+ERROR: FAIL: The timed route carries all three sunbeams
+ERROR: FAIL: The Grove arch is open at the end of the route
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== playthrough_a before
+QA qa_playthrough_a: 13 check(s), 8 failure(s), 47 s
+ERROR: FAIL: Explorer becomes active after the opening cinematic
+ERROR: FAIL: Mouse is captured for looking
+ERROR: FAIL: Zapping Mossy Puff wakes the first sunbeam
+ERROR: FAIL: Looking up and zapping the golden bud wakes the third sunbeam
+ERROR: FAIL: Three sunbeams complete the opening
+ERROR: FAIL: Zapping the right shape solves the meadow lesson
+ERROR: FAIL: Walking into the grove arch travels to Letterleaf Grove
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== playthrough_a after
+QA qa_playthrough_a: 25 check(s), 3 failure(s), 93 s
+ERROR: FAIL: Explorer becomes active after the opening cinematic
+ERROR: FAIL: Mouse is captured for looking
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== opening_loop before
+QA qa_opening_loop: 7 check(s), 2 failure(s), 19 s
+ERROR: FAIL: Holding the Leafwhisk frees Mossy Puff on the measure
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== opening_loop after
+QA qa_opening_loop: 7 check(s), 2 failure(s), 18 s
+ERROR: FAIL: Holding the Leafwhisk frees Mossy Puff on the measure
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== complete_campaign before
+QA qa_complete_campaign: 13 check(s), 7 failure(s), 32 s
+ERROR: FAIL: Explorer becomes active after the opening cinematic
+ERROR: FAIL: Mouse is captured for looking
+ERROR: FAIL: Zapping Mossy Puff wakes the first sunbeam
+ERROR: FAIL: Looking up and zapping the golden bud wakes the third sunbeam
+ERROR: FAIL: Three sunbeams complete the opening
+ERROR: FAIL: Walking into the grove arch travels to Letterleaf Grove
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== complete_campaign after
+QA qa_complete_campaign: 26 check(s), 4 failure(s), 77 s
+ERROR: FAIL: Explorer becomes active after the opening cinematic
+ERROR: FAIL: Mouse is captured for looking
+ERROR: FAIL: The opening must reach the planted Grove Seed
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== 331_perf before
+QA qa_331_perf: 6 check(s), 2 failure(s), 18 s
+ERROR: FAIL: The aim ray lands on the zone lantern target
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== 331_perf after
+QA qa_331_perf: 7 check(s), 1 failure(s), 18 s
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== 331_stills before
+QA qa_331_stills: 24 check(s), 1 failure(s), 27 s
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== 331_stills after
+QA qa_331_stills: 24 check(s), 1 failure(s), 26 s
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== 356_cove before
+QA qa_356_cove_check: 90 check(s), 2 failure(s), 26 s
+ERROR: FAIL: CoveJetty adds no collision body
+ERROR: FAIL: holding the hand lights the dark lantern
+=== 356_cove after
+QA qa_356_cove_check: 90 check(s), 1 failure(s), 26 s
+ERROR: FAIL: CoveJetty adds no collision body
+=== feel before
+QA qa_feel: 14 check(s), 3 failure(s), 28 s
+ERROR: FAIL: the camera settles a land in -1 ms
+ERROR: FAIL: the zap target is in aim
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== feel after
+QA qa_feel: 14 check(s), 3 failure(s), 27 s
+ERROR: FAIL: the camera settles a land in -1 ms
+ERROR: FAIL: the zap target is in aim
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+=== chapter_two before
+SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is "_wait_control() -> void".
+ERROR: Failed to load script "res://tools/qa/qa_chapter_two.gd" with error "Parse error".

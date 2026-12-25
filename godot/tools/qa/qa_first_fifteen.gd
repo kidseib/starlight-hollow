@@ -113,9 +113,11 @@ func _route_from_control() -> void:
 	_check(game.opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff on the route")
 
 	# Mossy Puff and the first sunbeam.
-	_key(KEY_Q, true)
-	await _frames(2)
-	_key(KEY_Q, false)
+	# 589: piece 509 puts the Leafwhisk away when the rescue ends; tap Q only if
+	# some build leaves it in hand (588 fixed the same stale tap in the routes).
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when the rescue ends")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	await _frames(150)
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
 	_check(await _walk_to(mossy, 3.4, 30.0), "The route walks to Mossy Puff")

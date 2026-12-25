@@ -67,9 +67,11 @@ func _scenario() -> void:
 	_capture("A02-rescued")
 
 	# Zap Mossy Puff to wake the first sunbeam.
-	_key(KEY_Q, true)
-	await _frames(2)
-	_key(KEY_Q, false)
+	# 589: piece 509 puts the Leafwhisk away when the rescue ends; tap Q only if
+	# some build leaves it in hand (588 fixed the same stale tap in the routes).
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when the rescue ends")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	# Freeing the vines sends Mossy home, so aim at the creature, not the
 	# marker node that stays behind at the old beam point.
 	await _frames(150)

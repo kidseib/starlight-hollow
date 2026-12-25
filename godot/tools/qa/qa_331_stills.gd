@@ -144,8 +144,10 @@ func _shoot_relight() -> void:
 	explorer.global_position = stand
 	explorer.velocity = Vector3.ZERO
 	await _frames(14)
-	_aim_at(at + Vector3.UP * 1.72)
-	await _frames(8)
+	# 589: since 491 the third-person shot follows the chase camera centre ray;
+	# aim the shot the way the game aims it, not the old head ray.
+	_aim_shot_at(at + Vector3.UP * 1.72)
+	await _frames(10)
 	Input.action_press("zap")
 	var waited := 0
 	while not lantern.is_lantern_lit() and waited < 180:

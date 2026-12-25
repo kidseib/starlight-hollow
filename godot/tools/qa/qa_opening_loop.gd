@@ -240,9 +240,11 @@ func _scenario() -> void:
 	if not game.opening.rescue_ready:
 		_check(false, "Holding the Leafwhisk frees Mossy Puff on the measure")
 		return
-	_key(KEY_Q, true)
-	await _frames(2)
-	_key(KEY_Q, false)
+	# 589: piece 509 puts the Leafwhisk away when the rescue ends; tap Q only if
+	# some build leaves it in hand (588 fixed the same stale tap in the routes).
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when the rescue ends")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	await _seconds(1.6)
 
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68

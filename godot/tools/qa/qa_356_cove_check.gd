@@ -365,8 +365,10 @@ func _scenario() -> void:
 		await _walk_to(Vector3(0.0, back_ground, 24.0), 1.4, 25.0)
 		var lantern_ground := float(island._ground_at(0.0, 34.5))
 		await _walk_to(Vector3(0.0, lantern_ground, 34.5), 1.0, 20.0)
-		_aim_at(lantern.global_position + Vector3(0.0, 1.72, 0.0))
-		await _frames(6)
+		# 589: since 491 the third-person shot follows the chase camera centre ray;
+		# aim the shot the way the game aims it, not the old head ray.
+		_aim_shot_at(lantern.global_position + Vector3(0.0, 1.72, 0.0))
+		await _frames(10)
 		_key(KEY_E, true)
 		await _seconds(1.5)
 		_key(KEY_E, false)

@@ -191,8 +191,10 @@ func _scenario() -> void:
 	var head: Vector3 = ex.global_position + Vector3(0, 1.45, 0)
 	clean.global_position = head + Basis(Vector3.UP, ex.rotation.y) * Vector3(0, 0, -3.0)
 	await _frames(2)
-	_aim_at(clean.global_position)
-	await _frames(3)
+	# 589: since 491 the third-person shot follows the chase camera centre ray;
+	# aim the shot the way the game aims it, not the old head ray.
+	_aim_shot_at(clean.global_position)
+	await _frames(6)
 	_check(ex.current_target == clean, "the zap target is in aim")
 	var rumble_before := _counter("rumble_events")
 	_key(KEY_E, true)

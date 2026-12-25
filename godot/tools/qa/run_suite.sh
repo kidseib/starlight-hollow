@@ -122,6 +122,8 @@ TESTS=(
   "audit581_book|window|tools/qa/qa_581_book_named_click.gd"
   "audit585_assist||tools/qa/qa_585_assist_line_of_sight.gd"
   "whisk_clicks||tools/qa/qa_534_whisk_clicks.gd"
+  "flow_380|window|tools/qa/qa_380_flow.gd"
+  "flow_386|window|tools/qa/qa_386_flow.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
