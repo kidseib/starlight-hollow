@@ -1158,17 +1158,19 @@ func _physics_process(delta: float) -> void:
 		if not using_whisk or named.has_meta("whisk"):
 			target = named
 			aim_blocked = false
-	# 491/579: a blocked centre ray (scenery or the ground before the focus)
-	# stops the shot on that surface. The near-miss cone still runs on such a
-	# frame: each cone ray hits the first collider on its own line (mask 11), so
-	# a wall or the ground in front of the cone still stops it and a target is
-	# only returned when a cone ray reaches it. A press with the reticle on the
-	# ground right beside a low target (Puff, the Star Seed by its foot) now
-	# lands on it; when it finds one, the shot is not blocked.
+	# 491/579/585: a blocked centre ray (scenery or the ground before the focus)
+	# stops the shot on that surface. The near-miss cone may still run on such a
+	# frame, but only an assist target with a clear camera-to-target line of
+	# sight is accepted: the same line the named rule uses, so an unmarked solid
+	# in front of the target (whatever its size) still stops the press, while
+	# ground beside a low target (Puff, the Star Seed by its foot) does not. A
+	# target picked through scenery is never reachable, so it is dropped.
 	if not target and aim_assist and not using_whisk and pending_zap:
-		target = _assist_target()
-		if target != null:
-			aim_blocked = false
+		var assisted := _assist_target()
+		if assisted != null and (not aim_blocked or _named_line_of_sight(assisted)):
+			target = assisted
+			if target != null:
+				aim_blocked = false
 	if target != current_target:
 		current_target = target
 		target_changed.emit(target)

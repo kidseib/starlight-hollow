@@ -120,6 +120,7 @@ TESTS=(
   "audit581_hud|window|tools/qa/qa_581_hud_legibility.gd"
   "audit581_captions|window|tools/qa/qa_581_captions_clear.gd"
   "audit581_book|window|tools/qa/qa_581_book_named_click.gd"
+  "audit585_assist||tools/qa/qa_585_assist_line_of_sight.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(

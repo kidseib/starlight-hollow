@@ -1,0 +1,175 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=5
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=428
+CACHE221 miss zone=meadow mem_mb=182.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=6
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=11
+PERF warm turn_pose yaw=-0.61 ms=38.5 draws=139 prims=562900 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=22.5 draws=154 prims=567268 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=65
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=362
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.9
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=142
+PERF warm previews=70
+PERF warmup total=677
+PERF control total=740 veil=677 started=9314
+P512 loadin | puff_layer=2 bits=2 parent=@Node3D@952 world=(-7.8, -0.27, 18.0) scale=(1.0, 1.01, 1.0) box_vis=true
+P512 loadin | aim_mask=3 aim_len=20.63 aim_colliding=false aim_collider=<Object#null> collider_puff=false aim_point=(-0.02, 0.65, 13.47) blocked=false current_target=<null> target_puff=false locked=false reticle=empty
+P512 loadin | cam=(0.85, 2.5, 34.0) fwd=(-0.04, -0.09, -1.0) raw_first=StaticBody3D raw_layer=128 raw_dist=28.12 | hub_layers=25 | child=(0.0, -0.75, 30.0) yaw=0.000 pitch=0.000 | sunbeams=0 rescue_ready=false
+P512 loadin mossy_at=(-7.8, -0.96, 18.0) home=(4.6, -0.66, 9.4) mood=2 puffs=56
+P512 vines_centre | puff_layer=2 bits=2 parent=@Node3D@952 world=(-7.8, -0.27, 18.0) scale=(0.99, 1.02, 0.99) box_vis=true
+P512 vines_centre | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@2103:<StaticBody3D#461876764725> collider_puff=false aim_point=(-6.72, 3.56, 24.79) blocked=false current_target=@StaticBody3D@2103:<StaticBody3D#461876764725> target_puff=false locked=true reticle=clear
+P512 vines_centre | cam=(-6.64, 3.86, 25.32) fwd=(-0.14, -0.49, -0.86) raw_first=StaticBody3D raw_layer=2 raw_dist=0.61 | hub_layers=25 | child=(-7.8, -0.86, 22.5) yaw=0.109 pitch=-0.418 | sunbeams=0 rescue_ready=false
+SPEECH388 park clip=opening-spark-found playing=story-open-three
+PERF opening_found total=2.8 tree=0.1 nav=0.0 line=2.0 status=0.6
+P512 vines_centre ZAP fired=1 puff_zapped=0 sunbeams=0 saved=false reticle=clear
+SPEECH388 drop clip=opening-spark-found playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=story-open-three
+P512 rescue rescue_ready=true layer_now=2 story=["opening-lantern-ask", "story-open-told", "mossy-home"]
+P512 after_rescue | puff_layer=2 bits=2 parent=@Node3D@952 world=(-7.8, -0.27, 18.0) scale=(1.0, 1.01, 1.0) box_vis=true
+P512 after_rescue | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(-7.64, 0.3, 19.0) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 after_rescue | cam=(-6.29, 3.28, 14.46) fwd=(-0.05, 0.0, -1.0) raw_first=- raw_layer=-1 raw_dist=30.00 | hub_layers=25 | child=(-7.14, -1.44, 11.53) yaw=0.000 pitch=-0.418 | sunbeams=0 rescue_ready=true
+P512 guide_at_rescue current_pos=(-7.8, -0.96, 18.0) marker=(-7.8, 1.63, 18.0) mossy=(-7.8, -0.96, 18.0) guide_target=(-7.8, 0.24, 18.0) objective=Zap Mossy Puff to wake the sunbeam prompt=WASD Move • Mouse Look • Click: zap Mossy reticle_arrow=false
+P512 home_settled | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.99, 1.01) box_vis=true
+P512 home_settled | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=GroundCollision:<StaticBody3D#200286407579> collider_puff=false aim_point=(-6.73, -1.2, 6.03) blocked=true current_target=<null> target_puff=false locked=false reticle=blocked
+P512 home_settled | cam=(-6.32, 3.48, 14.45) fwd=(-0.04, -0.49, -0.87) raw_first=StaticBody3D raw_layer=1 raw_dist=9.64 | hub_layers=25 | child=(-7.17, -1.24, 11.52) yaw=0.000 pitch=-0.418 | sunbeams=0 rescue_ready=true
+P512 home mossy_at=(4.6, -0.66, 9.4) home_expected=(4.6, -0.66, 9.4) at_home=true mood=3 parent=SunbeamMeadow parent_global=(0.0, 0.0, 0.0) to_local(home)=(4.6, -0.66, 9.4)
+P512 guide_at_home current_pos=(4.6, -0.66, 9.4) marker=(4.6, 1.84, 9.4) mossy=(4.6, -0.66, 9.4) guide_target=(4.6, 0.54, 9.4) objective=Zap Mossy Puff to wake the sunbeam prompt=WASD Move • Mouse Look • Click: zap Mossy reticle_arrow=true
+P512 grid_-10.4_11.6 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.99, 1.01) box_vis=true
+P512 grid_-10.4_11.6 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-3.08, 0.67, 10.88) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 grid_-10.4_11.6 | cam=(-14.19, 1.93, 13.02) fwd=(0.98, -0.11, -0.19) raw_first=StaticBody3D raw_layer=2 raw_dist=11.39 | hub_layers=25 | child=(-10.4, -1.4, 11.6) yaw=-1.423 pitch=-0.022 | sunbeams=0 rescue_ready=true
+P512 grid_-9.2_12.2 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.03, 9.4) scale=(0.99, 1.01, 0.99) box_vis=true
+P512 grid_-9.2_12.2 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(3.63, -0.09, 9.65) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 grid_-9.2_12.2 | cam=(-12.89, 1.88, 13.84) fwd=(0.96, -0.12, -0.24) raw_first=StaticBody3D raw_layer=2 raw_dist=17.17 | hub_layers=25 | child=(-9.2, -1.47, 12.2) yaw=-1.365 pitch=-0.026 | sunbeams=0 rescue_ready=true
+P512 grid_-8.4_11.4 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.03, 9.4) scale=(0.99, 1.02, 0.99) box_vis=true
+P512 grid_-8.4_11.4 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-2.45, 0.71, 10.86) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 grid_-8.4_11.4 | cam=(-12.14, 1.98, 12.87) fwd=(0.97, -0.13, -0.2) raw_first=StaticBody3D raw_layer=2 raw_dist=9.98 | hub_layers=25 | child=(-8.4, -1.42, 11.4) yaw=-1.409 pitch=-0.038 | sunbeams=0 rescue_ready=true
+P512 grid_-9.6_13.0 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.02, 9.4) scale=(1.0, 0.99, 1.0) box_vis=true
+P512 grid_-9.6_13.0 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(3.61, -0.09, 9.7) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 grid_-9.6_13.0 | cam=(-13.22, 1.9, 14.81) fwd=(0.95, -0.11, -0.29) raw_first=StaticBody3D raw_layer=2 raw_dist=17.69 | hub_layers=25 | child=(-9.599999, -1.44, 13.0) yaw=-1.319 pitch=-0.023 | sunbeams=0 rescue_ready=true
+P512 grid_-8.0_12.4 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.98, 1.01) box_vis=true
+P512 grid_-8.0_12.4 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(3.54, -0.06, 9.71) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 grid_-8.0_12.4 | cam=(-11.59, 2.15, 14.17) fwd=(0.95, -0.14, -0.28) raw_first=StaticBody3D raw_layer=2 raw_dist=15.91 | hub_layers=25 | child=(-8.0, -1.3, 12.4) yaw=-1.327 pitch=-0.049 | sunbeams=0 rescue_ready=true
+P512 grid_-11.0_13.2 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.02, 9.4) scale=(1.0, 1.0, 1.0) box_vis=true
+P512 grid_-11.0_13.2 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(3.43, -0.09, 9.74) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 grid_-11.0_13.2 | cam=(-14.68, 1.7, 14.97) fwd=(0.96, -0.09, -0.28) raw_first=StaticBody3D raw_layer=2 raw_dist=18.91 | hub_layers=25 | child=(-11.0, -1.57, 13.2) yaw=-1.332 pitch=-0.005 | sunbeams=0 rescue_ready=true
+P512 grid_-8.6_13.4 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.03, 9.4) scale=(0.99, 1.02, 0.99) box_vis=true
+P512 grid_-8.6_13.4 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(3.31, -0.03, 9.86) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 grid_-8.6_13.4 | cam=(-12.09, 2.12, 15.37) fwd=(0.93, -0.13, -0.33) raw_first=StaticBody3D raw_layer=2 raw_dist=16.48 | hub_layers=25 | child=(-8.599999, -1.29, 13.4) yaw=-1.270 pitch=-0.041 | sunbeams=0 rescue_ready=true
+P512 grid_-12.2_11.8 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.02, 9.4) scale=(1.0, 1.0, 1.0) box_vis=true
+P512 grid_-12.2_11.8 | aim_mask=3 aim_len=18.11 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-3.3, 0.01, 10.71) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 grid_-12.2_11.8 | cam=(-13.83, 0.24, 12.42) fwd=(0.99, -0.02, -0.16) raw_first=StaticBody3D raw_layer=2 raw_dist=10.67 | hub_layers=25 | child=(-12.25, -1.91, 11.84) yaw=-1.429 pitch=0.020 | sunbeams=0 rescue_ready=true
+P512 rim_-13.0_12.6 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.98, 1.01) box_vis=true
+P512 rim_-13.0_12.6 | aim_mask=3 aim_len=17.20 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-3.14, -0.13, 10.86) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 rim_-13.0_12.6 | cam=(-13.74, -0.11, 12.78) fwd=(0.98, 0.0, -0.18) raw_first=StaticBody3D raw_layer=2 raw_dist=10.77 | hub_layers=25 | child=(-13.03, -1.88, 12.5) yaw=-1.401 pitch=0.018 | sunbeams=0 rescue_ready=true
+P512 rim_-13.0_12.6 visuals_at_cam=["@MultiMeshInstance3D@1711/@Node3D@1477/SunbeamMeadow:-:-:76.2x1.6x87.8"]
+ROUTE_RUN reset
+P512 rim_-12.4_12.0 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.02, 9.4) scale=(1.0, 1.0, 1.0) box_vis=true
+P512 rim_-12.4_12.0 | aim_mask=3 aim_len=17.92 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-3.31, -0.01, 10.76) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 rim_-12.4_12.0 | cam=(-13.79, 0.17, 12.52) fwd=(0.99, -0.02, -0.17) raw_first=StaticBody3D raw_layer=2 raw_dist=10.62 | hub_layers=25 | child=(-12.4, -1.9, 12.0) yaw=-1.422 pitch=0.020 | sunbeams=0 rescue_ready=true
+P512 rim_-12.4_12.0 visuals_at_cam=["@MultiMeshInstance3D@1711/@Node3D@1477/SunbeamMeadow:-:-:76.3x1.8x88.0"]
+P512 rim_-11.8_12.6 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.03, 9.4) scale=(0.99, 1.02, 0.99) box_vis=true
+P512 rim_-11.8_12.6 | aim_mask=3 aim_len=18.63 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-2.67, 0.11, 11.0) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 rim_-11.8_12.6 | cam=(-13.78, 0.65, 13.42) fwd=(0.98, -0.05, -0.21) raw_first=StaticBody3D raw_layer=2 raw_dist=11.38 | hub_layers=25 | child=(-11.78, -1.75, 12.57) yaw=-1.381 pitch=0.005 | sunbeams=0 rescue_ready=true
+P512 rim_-11.8_12.6 visuals_at_cam=["@MultiMeshInstance3D@1711/@Node3D@1477/SunbeamMeadow:-:-:76.2x1.7x87.9"]
+P512 rim_-13.6_13.4 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.0, 0.99, 1.0) box_vis=true
+P512 rim_-13.6_13.4 | aim_mask=3 aim_len=16.60 aim_colliding=false aim_collider=<Object#null> collider_puff=false aim_point=(2.42, -0.57, 9.719999) blocked=false current_target=<null> target_puff=false locked=false reticle=empty
+P512 rim_-13.6_13.4 | cam=(-13.78, -0.27, 13.35) fwd=(0.98, -0.02, -0.22) raw_first=StaticBody3D raw_layer=128 raw_dist=17.23 | hub_layers=25 | child=(-13.64, -1.78, 13.29) yaw=-1.366 pitch=0.015 | sunbeams=0 rescue_ready=true
+P512 rim_-13.6_13.4 visuals_at_cam=["@MultiMeshInstance3D@1711/@Node3D@1477/SunbeamMeadow:-:-:76.2x1.7x87.9"]
+P512 rim_-12.8_13.6 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.99, 1.01) box_vis=true
+P512 rim_-12.8_13.6 | aim_mask=3 aim_len=20.63 aim_colliding=false aim_collider=<Object#null> collider_puff=false aim_point=(3.26, -0.02, 9.78) blocked=false current_target=<null> target_puff=false locked=false reticle=empty
+P512 rim_-12.8_13.6 | cam=(-16.42, 2.72, 15.33) fwd=(0.95, -0.13, -0.27) raw_first=StaticBody3D raw_layer=2 raw_dist=20.81 | hub_layers=25 | child=(-12.8, -0.7, 13.6) yaw=-1.339 pitch=-0.044 | sunbeams=0 rescue_ready=true
+P512 rim_-12.8_13.6 visuals_at_cam=[]
+P512 rim_-11.2_12.8 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.03, 9.4) scale=(0.99, 1.01, 0.99) box_vis=true
+P512 rim_-11.2_12.8 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(3.53, -0.11, 9.679999) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 rim_-11.2_12.8 | cam=(-14.93, 1.65, 14.47) fwd=(0.96, -0.09, -0.25) raw_first=StaticBody3D raw_layer=2 raw_dist=19.17 | hub_layers=25 | child=(-11.2, -1.61, 12.8) yaw=-1.359 pitch=-0.002 | sunbeams=0 rescue_ready=true
+P512 rim_-11.2_12.8 visuals_at_cam=[]
+P512 rim_-12.6_14.2 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.03, 9.4) scale=(0.99, 1.01, 0.99) box_vis=true
+P512 rim_-12.6_14.2 | aim_mask=3 aim_len=20.63 aim_colliding=false aim_collider=<Object#null> collider_puff=false aim_point=(3.33, -0.1, 9.809999) blocked=false current_target=<null> target_puff=false locked=false reticle=empty
+P512 rim_-12.6_14.2 | cam=(-16.24, 1.66, 16.08) fwd=(0.95, -0.09, -0.3) raw_first=StaticBody3D raw_layer=2 raw_dist=20.96 | hub_layers=25 | child=(-12.6, -1.57, 14.2) yaw=-1.303 pitch=0.005 | sunbeams=0 rescue_ready=true
+P512 rim_-12.6_14.2 visuals_at_cam=[]
+P512 rim_-14.2_12.4 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.98, 1.01) box_vis=true
+P512 rim_-14.2_12.4 | aim_mask=3 aim_len=16.94 aim_colliding=true aim_collider=@StaticBody3D@1727:<StaticBody3D#318700002413> collider_puff=false aim_point=(-3.32, -0.12, 10.77) blocked=false current_target=@StaticBody3D@1727:<StaticBody3D#318700002413> target_puff=false locked=true reticle=clear
+P512 rim_-14.2_12.4 | cam=(-14.67, -0.32, 12.58) fwd=(0.99, 0.02, -0.16) raw_first=StaticBody3D raw_layer=2 raw_dist=11.50 | hub_layers=25 | child=(-14.2, -1.97, 12.4) yaw=-1.419 pitch=0.031 | sunbeams=0 rescue_ready=true
+P512 rim_-14.2_12.4 visuals_at_cam=["@MultiMeshInstance3D@1711/@Node3D@1477/SunbeamMeadow:-:-:76.3x1.7x88.0"]
+P512 home_spot_0.0_4.0 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.02, 9.4) scale=(1.0, 1.0, 1.0) box_vis=true
+P512 home_spot_0.0_4.0 | aim_mask=3 aim_len=20.63 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(4.78, 0.42, 10.4) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 home_spot_0.0_4.0 | cam=(5.8, 3.96, 16.04) fwd=(-0.15, -0.53, -0.84) raw_first=StaticBody3D raw_layer=2 raw_dist=6.74 | hub_layers=25 | child=(4.6, -0.89, 13.4) yaw=0.129 pitch=-0.464 | sunbeams=0 rescue_ready=true
+PERF opening_found total=2.6 tree=0.1 nav=0.0 line=1.9 status=0.6
+P512 home_spot_0.0_4.0 ZAP fired=1 puff_zapped=1 sunbeams=1 saved=true reticle=clear
+P512 guide_after_zap current_pos=(5.6, 1.81, 13.2) marker=(5.6, 2.82, 13.2) guide_target=(5.6, 3.01, 13.2) objective=Catch the floating sunbeam step=☀ 1 of 3 sunbeams lit prompt=WASD Move • Mouse Look • Space: jump reticle_arrow=false
+P512 at_true_home mossy_at=(4.6, -0.66, 9.4) target_world=(4.6, 0.03, 9.4)
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-one-21bd69ea
+PERF opening_found total=2.1 tree=0.1 nav=0.0 line=1.4 status=0.5
+P512 true_home_0.0_4.0 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.02, 9.4) scale=(1.0, 1.0, 1.0) box_vis=true
+P512 true_home_0.0_4.0 | aim_mask=3 aim_len=20.56 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(4.86, -0.28, 10.76) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 true_home_0.0_4.0 | cam=(5.65, 4.53, 14.96) fwd=(-0.12, -0.75, -0.65) raw_first=StaticBody3D raw_layer=2 raw_dist=6.49 | hub_layers=25 | child=(4.6, -0.89, 13.4) yaw=0.123 pitch=-0.756 | sunbeams=2 rescue_ready=true
+P512 true_home_0.0_4.0 ZAP fired=1 puff_zapped=1 sunbeams=2 saved=true reticle=clear
+P512 before_hub_sweep | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.99, 1.01) box_vis=true
+P512 before_hub_sweep | aim_mask=3 aim_len=20.56 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(4.79, -0.67, 10.42) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 before_hub_sweep | cam=(5.65, 4.53, 14.96) fwd=(-0.12, -0.75, -0.65) raw_first=StaticBody3D raw_layer=2 raw_dist=6.94 | hub_layers=25 | child=(4.6, -0.89, 13.4) yaw=0.123 pitch=-0.756 | sunbeams=2 rescue_ready=true
+P512 after_hub_sweep_true | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.99, 1.01) box_vis=true
+P512 after_hub_sweep_true | aim_mask=3 aim_len=20.56 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(4.8, -0.64, 10.45) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 after_hub_sweep_true | cam=(5.65, 4.53, 14.96) fwd=(-0.12, -0.75, -0.65) raw_first=StaticBody3D raw_layer=2 raw_dist=6.87 | hub_layers=25 | child=(4.6, -0.89, 13.4) yaw=0.123 pitch=-0.756 | sunbeams=2 rescue_ready=true
+P512 after_hub_sweep_false | puff_layer=0 bits=0 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.99, 1.01) box_vis=false
+P512 after_hub_sweep_false | aim_mask=3 aim_len=20.56 aim_colliding=true aim_collider=GroundCollision:<StaticBody3D#200286407579> collider_puff=false aim_point=(4.78, -0.74, 10.37) blocked=true current_target=<null> target_puff=false locked=false reticle=blocked
+P512 after_hub_sweep_false | cam=(5.65, 4.53, 14.96) fwd=(-0.12, -0.75, -0.65) raw_first=StaticBody3D raw_layer=1 raw_dist=7.04 | hub_layers=30 | child=(4.6, -0.89, 13.4) yaw=0.123 pitch=-0.756 | sunbeams=2 rescue_ready=true
+P512 after_hub_sweep_true2 | puff_layer=2 bits=2 parent=@Node3D@952 world=(4.6, 0.01, 9.4) scale=(1.01, 0.98, 1.01) box_vis=true
+P512 after_hub_sweep_true2 | aim_mask=3 aim_len=20.56 aim_colliding=true aim_collider=@StaticBody3D@974:<StaticBody3D#277897811362> collider_puff=true aim_point=(4.81, -0.56, 10.52) blocked=false current_target=@StaticBody3D@974:<StaticBody3D#277897811362> target_puff=true locked=true reticle=clear
+P512 after_hub_sweep_true2 | cam=(5.65, 4.53, 14.96) fwd=(-0.12, -0.75, -0.65) raw_first=StaticBody3D raw_layer=2 raw_dist=6.77 | hub_layers=30 | child=(4.6, -0.89, 13.4) yaw=0.123 pitch=-0.756 | sunbeams=2 rescue_ready=true
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_512_mossy_aim: 1 check(s), 0 failure(s), 33 s
