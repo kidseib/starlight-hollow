@@ -301,8 +301,9 @@ func _flight(geo: Dictionary, hold: bool, release_at := 0.0) -> Dictionary:
 	return {"cross": cross, "land_y": land_y, "on_ledge": on_ledge, "glided": glided}
 
 
-## 232's rule, measured on a find's own prompt: a caption timer with no card on
-## screen must not hold it, and a card that is really up still must.
+## 232's rule, as 581 item 4 amended it, measured on a find's own prompt: a caption
+## timer with no card on screen must not hold it, and a card that is really up must
+## not hold it down either (the card now sits above the prompt band).
 func _prompt_rule() -> void:
 	var ok := await _go("meadow")
 	_check(ok, "The child reaches the Meadow for the prompt rule")
@@ -325,7 +326,8 @@ func _prompt_rule() -> void:
 		float(game.hud.caption_time), str(game.hud.caption_card.visible), blocked, str(blocked > DRAWN_MIN),
 	])
 	_check(blocked > DRAWN_MIN, "A: the prompt is drawn while no caption is on screen (%d px)" % blocked)
-	# B. A real card on screen holds it down, and the still proves the frame.
+	# B. A real card on screen leaves the prompt drawn (581 item 4: the card sits
+	# above the prompt band and the prompt stays up under it).
 	game.hud.captions_enabled = true
 	game.hud.caption_time = 0.0
 	game.hud.say(LINE, 3.0)
@@ -338,7 +340,7 @@ func _prompt_rule() -> void:
 	print("S238_DRAW tag=card_up caption_time=%.2f card=%s px=%d drawn=%s" % [
 		float(game.hud.caption_time), str(game.hud.caption_card.visible), carded, str(carded > DRAWN_MIN),
 	])
-	_check(carded <= DRAWN_MIN, "B: a visible caption still holds the prompt down (%d px)" % carded)
+	_check(carded > DRAWN_MIN, "B: the prompt is still drawn while a visible caption is up (%d px; 581 reversed the old rule)" % carded)
 	# C. The card goes and the prompt comes back, with a still of the frame.
 	game.hud.advance_caption()
 	for i in 420:
