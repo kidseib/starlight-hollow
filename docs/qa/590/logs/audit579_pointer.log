@@ -1,0 +1,86 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=12
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=415
+CACHE221 miss zone=meadow mem_mb=182.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=6
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=10
+PERF warm turn_pose yaw=-0.61 ms=34.9 draws=139 prims=562900 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=20.9 draws=154 prims=567274 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=60
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=344
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.0
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=124
+PERF warm previews=85
+PERF warmup total=648
+PERF control total=704 veil=648 started=9169
+PASS: pointer579: the fresh Meadow builds the vines beacon next to the opening marker
+PASS: pointer579: the beacon is visible at the spawn with its beam and ground ring (beacon=true meshes=3 ring=true)
+P579 pointer spawn cam=(2.708205, 1.925323, 33.33582) base_px=(576.0, 415.0) top_px=(576.0, 260.0) span=154.6 dist=21.2 hud=(1152.0, 648.0)
+PASS: pointer579: the beam's foot and a point 7 m up the shaft are both on screen from the spawn (base_on=true top_on=true)
+PASS: pointer579: the golden beam spans at least 40 px vertically at the spawn (measured 154.6 px)
+P579 pointer card active=true objective='Free Mossy Puff from the sleepy vines' arrow=true target=(-7.8, 1.372652, 15.2) vines=(-7.8, -0.02522, 15.2) gap=0.00 lift=1.40
+PASS: pointer579: the task card names the vines as the first task ('Free Mossy Puff from the sleepy vines')
+PASS: pointer579: the edge arrow is visible at the spawn toward the vines
+PASS: pointer579: the guide arrow targets the vines themselves, not the marker 7.8 m up (gap=0.00 lift=1.40)
+PASS: pointer579: the beacon hides as soon as the vines are free (rescue_ready)
+SPEECH388 park clip=opening-one-21bd69ea playing=story-open-three
+PERF opening_found total=1.5 tree=0.1 nav=0.0 line=1.0 status=0.4
+PASS: pointer579: the beacon stays hidden after the first sunbeam is taken
+PASS: pointer579: the card moves on to the next step after the rescue ('Catch the floating sunbeam')
+PASS: pointer579: the beacon is hidden when the opening is finished
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_579_vines_pointer: 12 check(s), 0 failure(s), 11 s

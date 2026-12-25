@@ -1,0 +1,33 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261225032149
+Username: ERRORALLY\error
+RunAs User: ERRORALLY\error
+Configuration Name: 
+Machine: ERRORALLY (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/build.ps1 -Godot C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe -Gate build/qa/590-gate-clean -Out build/windows-11.100-final -Transcript C:/Users/error/freebuff/projects/starlight-build-11.100/godot/build/qa/590/export.log
+Process ID: 21168
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+gate  C:\Users\error\freebuff\projects\starlight-build-11.100\godot\build\qa\590-gate-clean\suite-summary.txt
+      commit=5fd2968abd97b6b1c8bc4badf28d19edb6911cc7 exit=0 fail-lines=0 tree=clean
+      head=5fd2968abd97b6b1c8bc4badf28d19edb6911cc7
+
+GATE OK  commit=5fd2968abd97b6b1c8bc4badf28d19edb6911cc7 entries=112 pass-lines=4902 fail-lines=0 exit=0 tree=clean
+Exporting C:\Users\error\freebuff\projects\starlight-build-11.100\godot\build\windows-11.100-final\StarlightHollow.export-21168.exe
+
+
+Built C:\Users\error\freebuff\projects\starlight-build-11.100\godot\build\windows-11.100-final\StarlightHollow.exe (208,679,328 bytes) godot-alpha.11.100
+Credits: ASSET_CREDITS.md (13,457 bytes), RUNTIME_CREDITS.md (87,528 bytes), licenses/ (7 file(s))
+SHA256SUMS 11 line(s), all verified: ASSET_CREDITS.md, BUILD.txt, licenses/Apache-2.0.txt, licenses/CC0-1.0.txt, licenses/LICENSE-DejaVu.txt, licenses/MIT-Godot.txt, licenses/MIT-StarlightHollow.txt, licenses/OFL-Fredoka.txt, licenses/OFL-Nunito.txt, RUNTIME_CREDITS.md, StarlightHollow.exe
+**********************
+Windows PowerShell transcript end
+End time: 20261225032247
+**********************

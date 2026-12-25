@@ -1,0 +1,18 @@
+=== windowed ===
+windowed qa_388_grove_speech exit=0 sec=54 stderr=0 :: QA qa_388_grove_speech_packed: 21 check(s), 0 failure(s), 52 s
+windowed qa_first_fifteen exit=1 sec=54 stderr=3753 :: QA qa_first_fifteen_packed: 21 check(s), 7 failure(s), 50 s
+windowed qa_playthrough_a exit=1 sec=101 stderr=1523 :: QA qa_playthrough_a_packed: 25 check(s), 3 failure(s), 97 s
+windowed qa_complete_campaign exit=1 sec=1 stderr=412 :: 
+windowed qa_opening_loop exit=1 sec=23 stderr=988 :: QA qa_opening_loop_packed: 7 check(s), 2 failure(s), 19 s
+windowed qa_331_perf exit=1 sec=24 stderr=448 :: QA qa_331_perf_packed: 7 check(s), 1 failure(s), 20 s
+windowed qa_331_stills exit=1 sec=35 stderr=656 :: QA qa_331_stills_packed: 24 check(s), 1 failure(s), 31 s
+windowed qa_356_cove_check exit=1 sec=32 stderr=432 :: QA qa_356_cove_check_packed: 90 check(s), 1 failure(s), 28 s
+windowed qa_feel exit=1 sec=33 stderr=867 :: QA qa_feel_packed: 14 check(s), 2 failure(s), 29 s
+windowed qa_541_cam_occluders exit=0 sec=133 stderr=0 :: QA qa_541_cam_occluders_packed: 11 check(s), 0 failure(s), 129 s
+windowed qa_587_book_prompt_stills exit=0 sec=24 stderr=0 :: QA qa_587_book_prompt_stills_packed: 7 check(s), 0 failure(s), 20 s
+windowed qa_587_book_prompt_sweep exit=0 sec=72 stderr=0 :: QA qa_587_book_prompt_sweep_packed: 75 check(s), 0 failure(s), 68 s
+windowed qa_534_whisk_clicks exit=0 sec=67 stderr=0 :: QA qa_534_whisk_clicks_packed: 59 check(s), 0 failure(s), 63 s
+=== headless ===
+headless qa_556_d33_small_solid exit=0 sec=16 stderr=133 :: QA qa_556_d33_small_solid_packed: 20 check(s), 0 failure(s), 14 s
+=== PROBES DONE ===
+windowed qa_complete_campaign (with qa_playthrough_a.gd copied beside it) exit=1 sec=79 stderr=2163 :: QA qa_complete_campaign_packed: 26 check(s), 4 failure(s), 77 s

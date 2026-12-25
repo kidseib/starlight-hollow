@@ -1,0 +1,11 @@
+time=2026-12-25T03:44:36 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.54 ms physics=1.87 ms draw_calls=544 objects=805
+time=2026-12-25T03:44:50 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.40 ms physics=1.46 ms draw_calls=544 objects=894
+time=2026-12-25T03:45:04 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.59 ms physics=1.34 ms draw_calls=546 objects=985
+time=2026-12-25T03:45:18 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.74 ms physics=0.33 ms draw_calls=546 objects=1036
+time=2026-12-25T03:45:32 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.84 ms physics=1.53 ms draw_calls=546 objects=1036
+time=2026-12-25T03:45:46 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.80 ms physics=1.12 ms draw_calls=546 objects=1036
+time=2026-12-25T03:46:00 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.51 ms physics=1.28 ms draw_calls=546 objects=1036
+time=2026-12-25T03:46:14 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.83 ms physics=1.39 ms draw_calls=546 objects=1036
+time=2026-12-25T03:46:28 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.61 ms physics=1.11 ms draw_calls=547 objects=1037
+time=2026-12-25T03:46:42 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.42 ms physics=1.26 ms draw_calls=546 objects=1036
+time=2026-12-25T03:46:57 zone=falls pos=(0.0, 0.381438, fps=60.0 process=16.68 ms physics=1.30 ms draw_calls=546 objects=1036
