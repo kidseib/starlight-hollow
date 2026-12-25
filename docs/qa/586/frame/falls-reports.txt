@@ -1,0 +1,11 @@
+report-1798179554.txt | time=2026-12-24T22:19:14 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.41 ms physics=1.29 ms draw_calls=544 objects=805
+report-1798179568.txt | time=2026-12-24T22:19:28 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.47 ms physics=1.42 ms draw_calls=544 objects=894
+report-1798179582.txt | time=2026-12-24T22:19:42 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.89 ms physics=1.57 ms draw_calls=546 objects=985
+report-1798179596.txt | time=2026-12-24T22:19:56 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.44 ms physics=1.37 ms draw_calls=546 objects=1036
+report-1798179610.txt | time=2026-12-24T22:20:10 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.62 ms physics=1.48 ms draw_calls=546 objects=1036
+report-1798179624.txt | time=2026-12-24T22:20:24 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.65 ms physics=1.51 ms draw_calls=546 objects=1036
+report-1798179639.txt | time=2026-12-24T22:20:39 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.57 ms physics=1.33 ms draw_calls=546 objects=1036
+report-1798179653.txt | time=2026-12-24T22:20:53 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.44 ms physics=1.53 ms draw_calls=546 objects=1036
+report-1798179667.txt | time=2026-12-24T22:21:07 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.68 ms physics=1.60 ms draw_calls=546 objects=1036
+report-1798179681.txt | time=2026-12-24T22:21:21 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.95 ms physics=1.60 ms draw_calls=546 objects=1036
+report-1798179695.txt | time=2026-12-24T22:21:35 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.45 ms physics=1.51 ms draw_calls=547 objects=1037

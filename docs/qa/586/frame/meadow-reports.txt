@@ -1,0 +1,11 @@
+report-1798179344.txt | time=2026-12-24T22:15:44 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.65 ms physics=1.66 ms draw_calls=905 objects=1246
+report-1798179359.txt | time=2026-12-24T22:15:59 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.63 ms physics=1.80 ms draw_calls=905 objects=1336
+report-1798179374.txt | time=2026-12-24T22:16:14 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.51 ms physics=1.34 ms draw_calls=907 objects=1428
+report-1798179388.txt | time=2026-12-24T22:16:28 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.60 ms physics=0.40 ms draw_calls=907 objects=1480
+report-1798179403.txt | time=2026-12-24T22:16:43 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.48 ms physics=1.51 ms draw_calls=907 objects=1480
+report-1798179418.txt | time=2026-12-24T22:16:58 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=17.29 ms physics=1.64 ms draw_calls=907 objects=1480
+report-1798179432.txt | time=2026-12-24T22:17:12 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.52 ms physics=1.34 ms draw_calls=907 objects=1480
+report-1798179447.txt | time=2026-12-24T22:17:27 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.50 ms physics=1.56 ms draw_calls=907 objects=1480
+report-1798179462.txt | time=2026-12-24T22:17:42 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.52 ms physics=1.47 ms draw_calls=907 objects=1480
+report-1798179476.txt | time=2026-12-24T22:17:56 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.66 ms physics=0.26 ms draw_calls=907 objects=1480
+report-1798179491.txt | time=2026-12-24T22:18:11 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.66 ms physics=1.38 ms draw_calls=907 objects=1480
