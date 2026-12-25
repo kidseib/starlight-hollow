@@ -94,8 +94,27 @@ these two windowed probes would make it 112.
 
 ## 6. Full clean-tree suite
 
-(To be filled after the suite run on the clean tree at the commit for this
-piece.)
+Run through the real Windows harness from `godot/`:
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools/qa/windows/qa.ps1
+-Out build/qa/588-suite`, on the clean tree at commit `31c4924`. Summary in
+`docs/qa/588/suite/suite-summary.txt` (values copied as they are):
+
+```
+suite run 2026-12-25 08:48:31 UTC
+commit=31c492491b3239b3185df7cdac8e83211ba15d46
+tree=clean
+entries=110
+pass-lines=4863
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+**entries=110 / pass-lines=4863 / fail-lines=0 / exit=0 / tree=clean — SUITE
+PASSED.** No suite log has a `FAIL` line. The console summary is in
+`docs/qa/588/suite/588-suite-console.log`. Both flow probes are green as
+standalone runs above; they are not suite entries, so the suite entry count is
+still 110.
 
 ## 7. What is still not proven
 
