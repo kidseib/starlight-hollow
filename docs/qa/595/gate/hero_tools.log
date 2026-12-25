@@ -1,0 +1,151 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=6
+GROUP265 build=curios zone=meadow ms=21
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=318
+CACHE221 miss zone=meadow mem_mb=179.9
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=8991
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: the explorer is present
+PASS: the explorer is active before the prop checks
+PASS: the held tool bone rides hand.R
+PASS: the held Starbolt is a child of the hand.R bone attachment
+PASS: the held Leafwhisk is a child of the hand.R bone attachment
+PASS: the held Starbolt keeps its 0.62 seat scale (0.620)
+PASS: the held Leafwhisk keeps its 0.52 seat scale (0.520)
+QA450 held_blaster_meshes=1 held_whisk_meshes=2
+PASS: the held Starbolt is one mesh piece (1)
+PASS: the held Leafwhisk is body plus IntakeFan, two mesh pieces (2)
+PASS: blaster surface 0 has a material
+PASS: blaster surface 0 has an albedo atlas
+PASS: blaster atlas is square and at least 256 px (512x512)
+QA450 blaster tris=3442 surfaces=1 mats=1 atlases=1 bounds=[-0.204..0.204, -0.384..0.289, -0.656..0.230]
+PASS: the Starbolt is 3442 triangles (range 1500-4000)
+PASS: the Starbolt is one surface (1)
+PASS: the Starbolt uses one material (1)
+PASS: the Starbolt uses one atlas (1)
+PASS: the Starbolt mouth sits at z -0.656 (range -0.69 to -0.62)
+QA450 blaster bore_gap=0.021 spark_to_mouth=0.054 grip_gap=0.030
+PASS: the runtime muzzle spark sits just past the modelled mouth (0.054 m, max 0.08)
+PASS: the modelled bore is centred on the shot axis (0.021 m from the axis point, max 0.06)
+PASS: the Starbolt grip point lies on its handle (0.030 m to the nearest vertex, max 0.06)
+PASS: the Starbolt grip point is inside the model bounds
+PASS: whisk surface 0 has a material
+PASS: whisk surface 0 has an albedo atlas
+PASS: whisk atlas is square and at least 256 px (512x512)
+PASS: whisk surface 0 has a material
+PASS: whisk surface 0 has an albedo atlas
+PASS: whisk atlas is square and at least 256 px (512x512)
+QA450 whisk tris=4306 mats=1 atlases=1 bounds=[-0.250..0.250, -0.412..0.373, -0.493..0.271] fan=true
+PASS: the Leafwhisk is 4306 triangles (range 2000-5000)
+PASS: the Leafwhisk uses one material (1)
+PASS: the Leafwhisk uses one atlas (1)
+PASS: the Leafwhisk carries its IntakeFan node
+PASS: the first-person Leafwhisk also carries IntakeFan
+PASS: the Leafwhisk brush reaches z -0.493 (range -0.62 to -0.40)
+QA450 whisk brush_gap=0.057 grip_gap=0.026
+PASS: the runtime brush point sits just past the Leafwhisk fan (0.057 m, max 0.09)
+PASS: the Leafwhisk grip point lies on its stem (0.026 m to the nearest vertex, max 0.06)
+PASS: the Leafwhisk grip point is inside the model bounds
+PASS: first person view is active for the first-person checks
+PASS: the first-person Starbolt is mounted on the eye camera
+PASS: the first-person Leafwhisk is mounted on the eye camera
+PASS: the first-person view models are separate nodes from the third-person held tools
+PASS: the first-person check runs with the held tools still attached to hand.R
+PASS: first person shows the Starbolt view model and hides the Leafwhisk view model
+PASS: first person hides both third-person held tools
+PASS: first person hides the third-person body; the held tool stays on the hidden hand.R bone
+QA450 fp_draw first_person_meshes=3 surfaces=3 tris=4114 held_visible_meshes=0
+PASS: first person draws the view-model pieces: mesh, MuzzleRing and spark (3 meshes, 3 surfaces)
+PASS: first person draws none of the third-person held tools (0 visible)
+QA450 fp_home blaster=(0.400,-0.339,-0.840) whisk=(0.520,-0.409,-0.790)
+PASS: the first-person Starbolt sits low and right of the eye (0.400, -0.339, -0.840)
+PASS: the first-person Leafwhisk sits low and right of the eye (0.520, -0.409, -0.790)
+QA450 fp_blaster_meshes=1 fp_whisk_meshes=2
+PASS: the first-person Starbolt is one mesh piece (1)
+PASS: the first-person Leafwhisk is two mesh pieces (2)
+PASS: fp blaster surface 0 has a material
+PASS: fp blaster surface 0 has an albedo atlas
+PASS: fp blaster atlas is square and at least 256 px (512x512)
+PASS: the first-person Starbolt stays one surface (1)
+PASS: the first-person Starbolt keeps one material and one atlas (1, 1)
+PASS: the first-person Starbolt is 3442 triangles (range 1500-4000)
+PASS: fp whisk surface 0 has a material
+PASS: fp whisk surface 0 has an albedo atlas
+PASS: fp whisk atlas is square and at least 256 px (512x512)
+PASS: fp whisk surface 0 has a material
+PASS: fp whisk surface 0 has an albedo atlas
+PASS: fp whisk atlas is square and at least 256 px (512x512)
+PASS: the first-person Leafwhisk stays 4306 triangles
+PASS: the first-person Leafwhisk keeps one material and one atlas (1, 1)
+PASS: the first-person Leafwhisk carries IntakeFan
+PASS: the camera muzzle spark is a child of the first-person Starbolt
+QA450 fp_muzzle=(0.000,0.005,-0.710)
+PASS: the first-person muzzle stays at blaster-local (0, 0.005, -0.71)
+PASS: the first-person muzzle spark is visible
+QA450 fp_screen Starbolt view=1152x1152 lo=(848,717) hi=(1127,1168) span=278x451 centre=(987,943) behind=0 points=439
+PASS: the first-person Starbolt sits in front of the eye camera (0 points behind)
+PASS: the first-person Starbolt is on screen (visible span 278 x 435 px)
+PASS: the first-person Starbolt reads in the lower-right of the frame (visible centre 987, 934 of 1152x1152)
+PASS: the whole visible first-person Starbolt sits below the frame centre line (top 717, centre line 576)
+PASS: the first-person Starbolt is big enough to read (278 x 435 px visible, min 138 x 115)
+PASS: switching in first person shows only the Leafwhisk view model
+QA450 fp_draw whisk_meshes=2 surfaces=2 tris=4306 held_visible_meshes=0
+PASS: the first-person Leafwhisk draws its two mesh pieces and no held tool (2, 0)
+QA450 fp_screen Leafwhisk view=1152x1152 lo=(712,604) hi=(1567,1405) span=855x801 centre=(1139,1004) behind=0 points=790
+PASS: the first-person Leafwhisk sits in front of the eye camera (0 points behind)
+PASS: the first-person Leafwhisk is on screen (visible span 440 x 548 px)
+PASS: the first-person Leafwhisk reads in the lower-right of the frame (visible centre 932, 878 of 1152x1152)
+PASS: the whole visible first-person Leafwhisk sits below the frame centre line (top 604, centre line 576)
+PASS: the first-person Leafwhisk is big enough to read (440 x 548 px visible, min 138 x 115)
+PASS: switching back in first person shows the Starbolt view model again
+QA450 fp_exit third_person_camera_meshes=0 held_visible_meshes=1 held_tris=3442 fp_blaster_tris=3442
+PASS: back in third person no first-person view model is visible (0)
+PASS: third person draws the one held Starbolt mesh (3442 tris, same model as the first-person 3442)
+PASS: the explorer stays valid through the view swap
+PASS: the explorer stays active through the view swap
+PASS: in first person the Starbolt view model shows and the Leafwhisk hides
+PASS: after the switch in first person only the Leafwhisk view model shows
+PASS: in third person the held Leafwhisk shows and the Starbolt hides
+PASS: after the switch the held Starbolt shows and the Leafwhisk hides
+PASS: the tool switch returns to the Starbolt
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_450_hero_tools: 91 check(s), 0 failure(s), 5 s

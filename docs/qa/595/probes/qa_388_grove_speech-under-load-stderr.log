@@ -1,0 +1,12 @@
+ERROR: FAIL: opening-lantern-grove is heard whole, or is dropped in favour of a story-grove-arrive that plays whole (olg started=true shown=3303 ms, story-grove-arrive whole=true)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/595/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/595/probes/work/qa_388_grove_speech_packed.gd:424)
+       [2] _seconds (C:/Users/error/freebuff/build/qa/595/probes/work/qa_base.gd:250)
+ERROR: FAIL: No hint or chatter cue is cut short at the Grove (opening-lantern-grove(3303/5225))
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/595/probes/work/qa_base.gd:589)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/595/probes/work/qa_388_grove_speech_packed.gd:434)
+       [2] _seconds (C:/Users/error/freebuff/build/qa/595/probes/work/qa_base.gd:250)

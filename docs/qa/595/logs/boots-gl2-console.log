@@ -1,0 +1,4 @@
+=== gl start 18:38:51
+gl exit=0 stderr=249 START294 summary tag=gl first_frame_ms=25507 enter_ms=25589 control_ms=31582 veil_ms=2185 frames=609 mean_dt_ms=52.90 worst_dt_ms=20174.71 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00
+=== BOOTS2 DONE 18:39:29
+BOOTS2_EXIT=0 18:39:29

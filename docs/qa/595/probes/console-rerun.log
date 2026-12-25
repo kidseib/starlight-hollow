@@ -1,0 +1,7 @@
+rerun windowed qa_complete_campaign exit=0 sec=391 stderr=0 :: QA qa_complete_campaign_packed: 112 check(s), 0 failure(s), 387 s
+rerun-quiet windowed qa_388_grove_speech exit=0 sec=57 stderr=0 :: QA qa_388_grove_speech_packed: 21 check(s), 0 failure(s), 53 s
+rerun-quiet windowed qa_feel exit=1 sec=39 stderr=342 :: QA qa_feel_packed: 13 check(s), 1 failure(s), 33 s
+rerun-quiet windowed qa_574_a2_gone_target exit=0 sec=33 stderr=0 :: QA qa_574_a2_gone_target_packed: 23 check(s), 0 failure(s), 29 s
+RERUN3_DONE 18:57:51
+rerun-quiet headless qa_556_d33_small_solid exit=0 sec=16 stderr=133 :: QA qa_556_d33_small_solid_packed: 20 check(s), 0 failure(s), 14 s
+RERUN556_DONE 18:58:08

@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: A wind prop joins the group a blast reads
+PASS: The puff node is in its own group
+PASS: A puff moves a light prop (1 moved)
+PASS: The light prop answered the gust once (1)
+PASS: The light prop actually stirred (1.10)
+PASS: A prop too heavy for the gust is untouched (0)
+PASS: A prop too heavy for the gust is not solved
+PASS: A prop behind the child is outside the cone (0)
+PASS: A prop 3 m ahead is in the cone
+PASS: A prop 3 m behind is not in the cone
+PASS: A prop past the 6 m reach is not in the cone
+PASS: The 1.6 m near ball answers a puff at the feet
+PASS: The authored prop is solved by a puff
+PASS: A solved prop never counts a second move (1)
+PASS: A puff in the air gives a lift
+PASS: A second puff in the same air time gives no lift
+PASS: A puff on the floor gives no lift
+PASS: A puff with the sail open gives no lift
+PASS: The lift is below the jump (5.6 vs 7.4 m/s)
+PASS: A puff with no target moves nothing (0)
+PASS: A puff with no target is counted as a puff and no hit
+PASS: The gust clip is in the sound set
+PASS: The lift clip is in the sound set
+PASS: The gust plays through the effects player
+0 failure(s)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

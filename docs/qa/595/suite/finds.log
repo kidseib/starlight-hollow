@@ -1,0 +1,482 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=7
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=490
+CACHE221 miss zone=meadow mem_mb=182.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=50
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=24
+PERF warm turn_pose yaw=-0.61 ms=25.9 draws=143 prims=563256 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=15.7 draws=154 prims=567274 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=45
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=449
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=9.6
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=161
+PERF warm previews=105
+PERF warmup total=878
+PERF control total=4669 veil=878 started=11199
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+S238_SAVE base=user://qa-1798220688-88195 tag=run
+PASS: The child reaches the Meadow for the prompt rule
+PASS: A: the find still offers its line
+PASS: A: a caption timer is running
+PASS: A: no caption card is on screen
+S238_DRAW tag=blocked caption_time=3.27 card=false px=9164 drawn=true
+PASS: A: the prompt is drawn while no caption is on screen (9164 px)
+PASS: B: the caption card is on screen
+S238_DRAW tag=card_up caption_time=3.30 card=true px=9164 drawn=true
+PASS: B: the prompt is still drawn while a visible caption is up (9164 px; 581 reversed the old rule)
+S238_SHOT name=238-07-prompt-card-run size=(1280, 720) card=false
+S238_DRAW tag=drained caption_time=0.00 card=false px=9164 drawn=true
+PASS: C: the prompt is drawn again once the card is gone (9164 px)
+PASS: C: the frame the still was taken on had no card
+PASS: The find-meadow-rock find stands in meadow
+S238_PLACE flag=find-meadow-rock zone=meadow at=(15.0, -1.0, -17.0) group=2
+S238_AIM flag=find-meadow-rock dot=0.996 cam=(7.0, 3.0, -11.0) find=(15.0, -1.0, -17.0) dist=10.30 visible=true
+S238_SIZE name=238-01-meadow-rock px=64.2 of 1050
+S238_SHOT name=238-01-meadow-rock size=(1280, 720) hud=(1152.0, 648.0)
+S238_AT name=238-01-meadow-rock px=(619.0, 398.0) crop=(308, 167)
+S238_RANGE flag=find-meadow-rock gap=3.00 far_prompt=''
+PASS: At 3.0 m the find-meadow-rock find shows no prompt ('')
+S238_PROMPT flag=find-meadow-rock gap=1.80 prompt='✦  Hold to look'
+PASS: At 1.8 m the find-meadow-rock find asks for a hold ('✦  Hold to look')
+PASS: The line stays short (4 words)
+PASS: A tap does not take the find-meadow-rock find
+PASS: A held hand takes the find-meadow-rock find
+PASS: The save holds find-meadow-rock
+PASS: The save file on disk holds find-meadow-rock
+PASS: The find-meadow-rock find leaves the ground
+S238_CHIME flag=find-meadow-rock playing=true length=0.55
+PASS: The find answers with the chime (0.55 s, playing=true)
+PASS: The find-market-stall find stands in meadow
+S238_PLACE flag=find-market-stall zone=meadow at=(13.0, -1.0, 15.0) group=2
+ROUTE_RUN reset
+S238_AIM flag=find-market-stall dot=0.997 cam=(5.0, 2.0, 11.0) find=(13.0, -1.0, 15.0) dist=9.17 visible=true
+S238_SIZE name=238-02-market-drop px=72.8 of 1050
+S238_SHOT name=238-02-market-drop size=(1280, 720) hud=(1152.0, 648.0)
+S238_AT name=238-02-market-drop px=(621.0, 391.0) crop=(311, 161)
+S238_RANGE flag=find-market-stall gap=3.00 far_prompt=''
+PASS: At 3.0 m the find-market-stall find shows no prompt ('')
+S238_PROMPT flag=find-market-stall gap=1.80 prompt='✦  Hold to look'
+PASS: At 1.8 m the find-market-stall find asks for a hold ('✦  Hold to look')
+PASS: The line stays short (4 words)
+PASS: A tap does not take the find-market-stall find
+PASS: A held hand takes the find-market-stall find
+PASS: The save holds find-market-stall
+PASS: The save file on disk holds find-market-stall
+PASS: The find-market-stall find leaves the ground
+S238_CHIME flag=find-market-stall playing=true length=0.55
+PASS: The find answers with the chime (0.55 s, playing=true)
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=301.8
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=3
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=27
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=364.9
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: The child reaches falls
+PASS: The find-falls-wind find stands in falls
+S238_PLACE flag=find-falls-wind zone=falls at=(24.0, 5.0, 36.0) group=3
+S238_AIM flag=find-falls-wind dot=0.988 cam=(19.0, 10.0, 32.0) find=(24.0, 5.0, 36.0) dist=7.67 visible=true
+S238_SIZE name=238-03-falls-ledge px=78.3 of 1050
+S238_SHOT name=238-03-falls-ledge size=(1280, 720) hud=(1152.0, 648.0)
+S238_AT name=238-03-falls-ledge px=(602.0, 428.0) crop=(292, 197)
+S238_RANGE flag=find-falls-wind gap=3.00 far_prompt=''
+PASS: At 3.0 m the find-falls-wind find shows no prompt ('')
+S238_PROMPT flag=find-falls-wind gap=1.80 prompt='✦  Hold to look'
+PASS: At 1.8 m the find-falls-wind find asks for a hold ('✦  Hold to look')
+PASS: The line stays short (4 words)
+PASS: A tap does not take the find-falls-wind find
+PASS: A held hand takes the find-falls-wind find
+PASS: The save holds find-falls-wind
+PASS: The save file on disk holds find-falls-wind
+PASS: The find-falls-wind find leaves the ground
+S238_CHIME flag=find-falls-wind playing=true length=0.55
+PASS: The find answers with the chime (0.55 s, playing=true)
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=402.6
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 17 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 59 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Open 50 meshes -> 11 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 148 source mesh(es) -> 38 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=2
+GROUP265 build=friends zone=peaks ms=63
+GROUP265 build=curios zone=peaks ms=41
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=425.6
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+PASS: The child reaches peaks
+PASS: The find-peaks-cairn find stands in peaks
+S238_PLACE flag=find-peaks-cairn zone=peaks at=(-13.0, -1.0, -14.0) group=3
+SPEECH388 drop clip=puzzle-instruction-3146f3b1 playing=story-peaks-arrive why=non_story_cuts_story
+ROUTE_RUN reset
+S238_AIM flag=find-peaks-cairn dot=0.996 cam=(-12.0, 4.0, -4.0) find=(-13.0, -1.0, -14.0) dist=10.32 visible=true
+S238_SIZE name=238-04-peaks-cairn px=57.0 of 1050
+S238_SHOT name=238-04-peaks-cairn size=(1280, 720) hud=(1152.0, 648.0)
+S238_AT name=238-04-peaks-cairn px=(621.0, 394.0) crop=(310, 163)
+S238_RANGE flag=find-peaks-cairn gap=3.00 far_prompt=''
+PASS: At 3.0 m the find-peaks-cairn find shows no prompt ('')
+S238_PROMPT flag=find-peaks-cairn gap=1.80 prompt='✦  Hold to look'
+PASS: At 1.8 m the find-peaks-cairn find asks for a hold ('✦  Hold to look')
+PASS: The line stays short (4 words)
+PASS: A tap does not take the find-peaks-cairn find
+PASS: A held hand takes the find-peaks-cairn find
+PASS: The save holds find-peaks-cairn
+PASS: The save file on disk holds find-peaks-cairn
+PASS: The find-peaks-cairn find leaves the ground
+S238_CHIME flag=find-peaks-cairn playing=true length=0.55
+PASS: The find answers with the chime (0.55 s, playing=true)
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=448.1
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StaticGeometryBatch: Puzzle0Closed 17 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle0Open 18 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle4Closed 18 meshes -> 16 draw(s)
+StageStaticBatch zone=words: 7 group(s), 131 source mesh(es) -> 57 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=2
+GROUP265 build=friends zone=words ms=81
+GROUP265 build=curios zone=words ms=38
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=480
+CACHE221 miss zone=words mem_mb=477.3
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@5497 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@5497 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=2062 from=(16.0,-30.3)
+PASS: The child reaches words
+PASS: The find-words-shade find stands in words
+S238_PLACE flag=find-words-shade zone=words at=(18.0, 0.0, 23.0) group=3
+S238_AIM flag=find-words-shade dot=0.996 cam=(9.0, 4.0, 18.0) find=(18.0, 0.0, 23.0) dist=10.30 visible=true
+S238_SIZE name=238-05-words-shade px=64.1 of 1050
+S238_SHOT name=238-05-words-shade size=(1280, 720) hud=(1152.0, 648.0)
+S238_AT name=238-05-words-shade px=(619.0, 398.0) crop=(308, 167)
+S238_RANGE flag=find-words-shade gap=3.00 far_prompt=''
+PASS: At 3.0 m the find-words-shade find shows no prompt ('')
+S238_PROMPT flag=find-words-shade gap=1.80 prompt='✦  Hold to look'
+PASS: At 1.8 m the find-words-shade find asks for a hold ('✦  Hold to look')
+PASS: The line stays short (4 words)
+PASS: A tap does not take the find-words-shade find
+PASS: A held hand takes the find-words-shade find
+PASS: The save holds find-words-shade
+PASS: The save file on disk holds find-words-shade
+PASS: The find-words-shade find leaves the ground
+S238_CHIME flag=find-words-shade playing=true length=0.55
+PASS: The find answers with the chime (0.55 s, playing=true)
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=497.6
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 17 plate(s)
+StageDressing: Puzzle0Open replaced 17 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 206 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle0Open 176 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 419 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=3
+GROUP265 build=friends zone=cove ms=94
+GROUP265 build=curios zone=cove ms=25
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=529.9
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+StaticGeometryBatch: @Node3D@7391 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@7400 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@7408 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@7419 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@7426 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+PASS: The child reaches cove
+ROUTE_RUN reset
+PASS: The find-cove-pool find stands in cove
+S238_PLACE flag=find-cove-pool zone=cove at=(14.0, 1.0, 6.0) group=3
+S238_AIM flag=find-cove-pool dot=0.996 cam=(8.0, 5.0, 13.0) find=(14.0, 1.0, 6.0) dist=10.31 visible=true
+S238_SIZE name=238-06-cove-pool px=64.0 of 1050
+S238_SHOT name=238-06-cove-pool size=(1280, 720) hud=(1152.0, 648.0)
+S238_AT name=238-06-cove-pool px=(619.0, 398.0) crop=(308, 167)
+S238_RANGE flag=find-cove-pool gap=3.00 far_prompt=''
+PASS: At 3.0 m the find-cove-pool find shows no prompt ('')
+S238_PROMPT flag=find-cove-pool gap=1.80 prompt='✦  Hold to look'
+PASS: At 1.8 m the find-cove-pool find asks for a hold ('✦  Hold to look')
+PASS: The line stays short (4 words)
+PASS: A tap does not take the find-cove-pool find
+PASS: A held hand takes the find-cove-pool find
+PASS: The save holds find-cove-pool
+PASS: The save file on disk holds find-cove-pool
+PASS: The find-cove-pool find leaves the ground
+S238_CHIME flag=find-cove-pool playing=true length=0.55
+PASS: The find answers with the chime (0.55 s, playing=true)
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=475.3
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=3
+GROUP265 build=friends zone=falls ms=8
+GROUP265 build=curios zone=falls ms=26
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=519.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: The child reaches the Falls for the ledge proof
+PASS: The wind ledge is built in the Falls
+PASS: The wind perch is there to jump from
+S238_FLIGHT hold=false pressed=true glided=false cross=9.38 land_y=0.43 on_ledge=false end=(23.0, 0.0, 34.0)
+ROUTE_RUN reset
+S238_FLIGHT hold=true pressed=true glided=true cross=21.46 land_y=4.55 on_ledge=false end=(31.0, 5.0, 45.0)
+S238_FLIGHT hold=false pressed=true glided=true cross=-1.00 land_y=5.39 on_ledge=true end=(26.0, 5.0, 38.0)
+PASS: A plain jump never opens the sail
+PASS: Holding the jump opens the sail
+PASS: A plain jump crosses the ledge height 1.10 m short of its near edge
+PASS: A plain jump lands 4.94 m below the ledge top, on the Falls floor
+PASS: The sail is still 5.37 m above the ledge top when it crosses the near edge
+PASS: Let go above the ledge, the sail lands on it (y=5.39, top=5.37)
+S238_GLIDE top=5.37 near=10.47 far=17.97 release=13.85 | plain cross=9.38 land_y=0.43 glided=false | sail cross=21.46 land_y=4.55 | sail_landed_on=true
+S238_DONE taken=["find-meadow-rock", "find-market-stall", "find-falls-wind", "find-peaks-cairn", "find-words-shade", "find-cove-pool"]
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=421.1
+QA qa_238_secrets: 83 check(s), 0 failure(s), 112 s

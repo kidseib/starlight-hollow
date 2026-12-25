@@ -1,0 +1,25 @@
+=== lane a windowed 18:40:48 ===
+windowed qa_388_grove_speech exit=1 sec=95 stderr=1053 :: QA qa_388_grove_speech_packed: 21 check(s), 2 failure(s), 89 s
+windowed qa_356_cove_check exit=1 sec=60 stderr=432 :: QA qa_356_cove_check_packed: 90 check(s), 1 failure(s), 52 s
+windowed qa_568_o4_greet_cd exit=0 sec=39 stderr=0 :: QA qa_568_o4_greet_cd_packed: 9 check(s), 0 failure(s), 32 s
+windowed qa_568_o5_bell_hold exit=0 sec=39 stderr=0 :: QA qa_568_o5_bell_hold_packed: 13 check(s), 0 failure(s), 35 s
+windowed qa_540_prompt_order exit=0 sec=44 stderr=0 :: QA qa_540_prompt_order_packed: 24 check(s), 0 failure(s), 39 s
+windowed qa_feel exit=1 sec=40 stderr=342 :: QA qa_feel_packed: 13 check(s), 1 failure(s), 35 s
+windowed qa_571_l1_words_pills exit=0 sec=38 stderr=944 :: QA qa_571_l1_words_pills_packed: 15 check(s), 0 failure(s), 34 s
+windowed qa_574_a2_gone_target exit=1 sec=60 stderr=519 :: QA qa_574_a2_gone_target_packed: 23 check(s), 1 failure(s), 58 s
+windowed qa_594_dusk_contrast exit=0 sec=80 stderr=0 :: QA qa_594_dusk_contrast_packed: 14 check(s), 0 failure(s), 72 s
+windowed qa_593_start_splash exit=0 sec=41 stderr=0 :: QA qa_593_start_splash_packed: 8 check(s), 0 failure(s), 35 s
+windowed qa_594_peaks_wrong_pad exit=0 sec=37 stderr=0 :: QA qa_594_peaks_wrong_pad_packed: 11 check(s), 0 failure(s), 31 s
+windowed qa_593_verbs exit=0 sec=35 stderr=0 :: QA qa_593_verbs_packed: 13 check(s), 0 failure(s), 31 s
+windowed qa_593_r_hint exit=0 sec=43 stderr=0 :: QA qa_593_r_hint_packed: 11 check(s), 0 failure(s), 37 s
+windowed qa_594_look_sensitivity exit=0 sec=38 stderr=0 :: QA qa_594_look_sensitivity_packed: 10 check(s), 0 failure(s), 31 s
+windowed qa_591_start_control exit=0 sec=22 stderr=0 :: QA qa_591_start_control_packed: 7 check(s), 0 failure(s), 17 s
+windowed qa_587_book_prompt_stills exit=0 sec=38 stderr=0 :: QA qa_587_book_prompt_stills_packed: 7 check(s), 0 failure(s), 33 s
+windowed qa_opening_loop exit=1 sec=28 stderr=988 :: QA qa_opening_loop_packed: 7 check(s), 2 failure(s), 24 s
+=== lane a headless 18:53:55 ===
+headless qa_568_o3_berry_line-headless exit=0 sec=17 stderr=0 :: QA qa_568_o3_berry_line_packed: 9 check(s), 0 failure(s), 14 s
+headless qa_555_d30_named_front exit=0 sec=19 stderr=0 :: QA qa_555_d30_named_front_packed: 28 check(s), 0 failure(s), 15 s
+headless qa_555_d30_falls_berry exit=0 sec=20 stderr=0 :: QA qa_555_d30_falls_berry_packed: 23 check(s), 0 failure(s), 15 s
+headless qa_556_d33_small_solid exit=1 sec=31 stderr=943 :: QA qa_556_d33_small_solid_packed: 20 check(s), 2 failure(s), 24 s
+headless qa_560_d34_cove_pill exit=0 sec=14 stderr=0 :: QA qa_560_d34_cove_pill_packed: 16 check(s), 0 failure(s), 9 s
+=== lane a DONE 18:55:41 ===

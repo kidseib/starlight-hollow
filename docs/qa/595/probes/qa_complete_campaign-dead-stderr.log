@@ -1,0 +1,4 @@
+SCRIPT ERROR: Parse Error: Could not resolve super class path "C:/Users/error/freebuff/build/qa/595/probes/work/qa_playthrough_a_packed.gd".
+   at: GDScript::reload (C:/Users/error/freebuff/build/qa/595/probes/work/qa_complete_campaign_packed.gd:1)
+ERROR: Failed to load script "C:/Users/error/freebuff/build/qa/595/probes/work/qa_complete_campaign_packed.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

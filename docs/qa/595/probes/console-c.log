@@ -1,0 +1,6 @@
+=== lane c windowed 18:40:48 ===
+windowed qa_331_perf exit=1 sec=23 stderr=448 :: QA qa_331_perf_packed: 7 check(s), 1 failure(s), 19 s
+windowed qa_331_stills exit=1 sec=74 stderr=656 :: QA qa_331_stills_packed: 24 check(s), 1 failure(s), 66 s
+windowed qa_541_cam_occluders exit=0 sec=204 stderr=0 :: QA qa_541_cam_occluders_packed: 11 check(s), 0 failure(s), 196 s
+windowed qa_complete_campaign exit=1 sec=2 stderr=453 :: 
+=== lane c DONE 18:45:53 ===

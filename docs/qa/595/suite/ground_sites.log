@@ -1,0 +1,188 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=292
+CACHE221 miss zone=meadow mem_mb=179.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=7671
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: The world is playing
+SITE site=A label=spawn ground=-0.770 naive=-0.770 naive_delta=0.000 body=-0.770 body_delta=0.000 hidden=-0.770 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=nan prop_delta=nan stand_away=0.0 verdict=clean
+PASS: A spawn: the ground ray skips the child's body (-0.770 vs -0.770)
+PASS: A spawn: the site's first hit is the ground (-0.770 vs -0.770)
+SITE site=A label=sockets ground=-0.319 naive=-0.319 naive_delta=0.000 body=-0.319 body_delta=0.000 hidden=-0.319 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=0.581 prop_delta=0.900 stand_away=23.2 verdict=clean
+PASS: A sockets: the ground ray skips the child's body (-0.319 vs -0.319)
+PASS: A sockets: the site's first hit is the ground (-0.319 vs -0.319)
+SITE site=A label=mossy ground=-0.998 naive=-0.998 naive_delta=0.000 body=-0.998 body_delta=0.000 hidden=-0.998 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=-0.958 prop_delta=0.040 stand_away=14.3 verdict=clean
+PASS: A mossy: the ground ray skips the child's body (-0.998 vs -0.998)
+PASS: A mossy: the site's first hit is the ground (-0.998 vs -0.998)
+SITE site=A label=z4.0 ground=-0.231 naive=-0.231 naive_delta=0.000 body=-0.231 body_delta=0.000 hidden=-0.231 hit=@StaticBody3D@296 off=/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/@StaticBody3D@296 prop=nan prop_delta=nan stand_away=26.0 verdict=clean
+PASS: A z4.0: the ground ray skips the child's body (-0.231 vs -0.231)
+PASS: A z4.0: the site's first hit is the ground (-0.231 vs -0.231)
+SITE site=A label=z6.8 ground=-0.319 naive=-0.319 naive_delta=0.000 body=-0.319 body_delta=0.000 hidden=-0.319 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=nan prop_delta=nan stand_away=23.2 verdict=clean
+PASS: A z6.8: the ground ray skips the child's body (-0.319 vs -0.319)
+PASS: A z6.8: the site's first hit is the ground (-0.319 vs -0.319)
+SITE site=A label=z9.6 ground=-0.545 naive=-0.545 naive_delta=0.000 body=-0.545 body_delta=0.000 hidden=-0.545 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=nan prop_delta=nan stand_away=20.4 verdict=clean
+PASS: A z9.6: the ground ray skips the child's body (-0.545 vs -0.545)
+PASS: A z9.6: the site's first hit is the ground (-0.545 vs -0.545)
+SITE site=D label=lantern ground=-0.851 naive=-0.851 naive_delta=0.000 body=-0.851 body_delta=0.000 hidden=-0.851 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=-0.851 prop_delta=0.000 stand_away=8.8 verdict=clean
+PASS: D lantern: the ground ray skips the child's body (-0.851 vs -0.851)
+PASS: D lantern: the site's first hit is the ground (-0.851 vs -0.851)
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-three why=non_story_cuts_story
+SITE site=E label=beam-@Node3D@2012 ground=-1.118 naive=-1.118 naive_delta=0.000 body=-1.118 body_delta=0.000 hidden=-1.118 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=0.281 prop_delta=1.399 stand_away=16.7 verdict=clean
+PASS: E beam-@Node3D@2012: the ground ray skips the child's body (-1.118 vs -1.118)
+PASS: E beam-@Node3D@2012: the site's first hit is the ground (-1.118 vs -1.118)
+SITE site=E label=beam-@Node3D@2018 ground=-0.933 naive=-0.933 naive_delta=0.000 body=-0.933 body_delta=0.000 hidden=-0.933 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=2.043 prop_delta=2.976 stand_away=17.7 verdict=clean
+PASS: E beam-@Node3D@2018: the ground ray skips the child's body (-0.933 vs -0.933)
+PASS: E beam-@Node3D@2018: the site's first hit is the ground (-0.933 vs -0.933)
+SITE site=E label=beam-@Node3D@2038 ground=-0.231 naive=-0.231 naive_delta=0.000 body=-0.231 body_delta=0.000 hidden=-0.231 hit=@StaticBody3D@296 off=/root/SunbeamMeadow/@Node3D@78/star_tree_alpha8/@StaticBody3D@296 prop=16.129 prop_delta=16.360 stand_away=26.0 verdict=clean
+PASS: E beam-@Node3D@2038: the ground ray skips the child's body (-0.231 vs -0.231)
+PASS: E beam-@Node3D@2038: the site's first hit is the ground (-0.231 vs -0.231)
+SITE site=E label=beam-@Node3D@2053 ground=-1.222 naive=-1.222 naive_delta=0.000 body=-1.222 body_delta=0.000 hidden=-1.222 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=0.232 prop_delta=1.454 stand_away=17.3 verdict=clean
+PASS: E beam-@Node3D@2053: the ground ray skips the child's body (-1.222 vs -1.222)
+PASS: E beam-@Node3D@2053: the site's first hit is the ground (-1.222 vs -1.222)
+SITE site=E label=beam-@Node3D@2060 ground=-0.987 naive=-0.987 naive_delta=0.000 body=-0.987 body_delta=0.000 hidden=-0.987 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=0.182 prop_delta=1.169 stand_away=15.0 verdict=clean
+PASS: E beam-@Node3D@2060: the ground ray skips the child's body (-0.987 vs -0.987)
+PASS: E beam-@Node3D@2060: the site's first hit is the ground (-0.987 vs -0.987)
+SITE site=E label=beam-@Node3D@2067 ground=-1.186 naive=-1.186 naive_delta=0.000 body=-1.186 body_delta=0.000 hidden=-1.186 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=0.132 prop_delta=1.318 stand_away=18.0 verdict=clean
+PASS: E beam-@Node3D@2067: the ground ray skips the child's body (-1.186 vs -1.186)
+PASS: E beam-@Node3D@2067: the site's first hit is the ground (-1.186 vs -1.186)
+SITE site=E label=beam-FirstSpark ground=-0.834 naive=-0.834 naive_delta=0.000 body=-0.834 body_delta=0.000 hidden=-0.834 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=2.826 prop_delta=3.661 stand_away=8.2 verdict=clean
+PASS: E beam-FirstSpark: the ground ray skips the child's body (-0.834 vs -0.834)
+PASS: E beam-FirstSpark: the site's first hit is the ground (-0.834 vs -0.834)
+SITE site=E beams=7
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=209.1
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=13
+GROUP265 build=curios zone=grove ms=35
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=151
+StaticGeometryBatch: @Node3D@3383 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3480 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3485 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3490 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3495 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3570 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3571 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3581 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3646 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3649 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3661 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3687 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3688 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3733 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=243.4
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+TRAVEL_VEIL down zone=grove frames=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+SPEECH388 park clip=story-grove-arrive playing=opening-lantern-grove
+SITE site=B label=arch ground=-0.065 naive=-0.065 naive_delta=0.000 body=-0.065 body_delta=0.000 hidden=-0.065 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=nan prop_delta=nan stand_away=14.0 verdict=clean
+PASS: B arch: the ground ray skips the child's body (-0.065 vs -0.065)
+PASS: B arch: the site's first hit is the ground (-0.065 vs -0.065)
+SITE site=B label=guardian ground=-0.105 naive=-0.105 naive_delta=0.000 body=-0.105 body_delta=0.000 hidden=-0.105 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=-0.105 prop_delta=0.000 stand_away=10.9 verdict=clean
+PASS: B guardian: the ground ray skips the child's body (-0.105 vs -0.105)
+PASS: B guardian: the site's first hit is the ground (-0.105 vs -0.105)
+SPEECH388 drop clip=opening-lantern-wick-near playing=opening-lantern-grove why=parked_story_waits
+SITE site=B label=glade ground=-0.079 naive=-0.079 naive_delta=0.000 body=-0.079 body_delta=0.000 hidden=-0.079 hit=Explorer off=/root/SunbeamMeadow/Explorer prop=-0.079 prop_delta=0.000 stand_away=23.0 verdict=clean
+PASS: B glade: the ground ray skips the child's body (-0.079 vs -0.079)
+PASS: B glade: the site's first hit is the ground (-0.079 vs -0.079)
+SITE site=C mesh=ScatterGrass instances=800 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterGrass: no instance sits proud (0 of 800)
+SITE site=C mesh=ScatterFlowerStems instances=800 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterFlowerStems: no instance sits proud (0 of 800)
+SITE site=C mesh=ScatterFlowerHeads instances=800 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterFlowerHeads: no instance sits proud (0 of 800)
+SITE site=C mesh=ScatterShrubs instances=32 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterShrubs: no instance sits proud (0 of 32)
+SITE site=C mesh=ScatterRocks instances=44 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterRocks: no instance sits proud (0 of 44)
+SITE site=C mesh=ScatterTrees_CommonTree_1 instances=16 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterTrees_CommonTree_1: no instance sits proud (0 of 16)
+SITE site=C mesh=ScatterTrees_BirchTree_1 instances=10 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterTrees_BirchTree_1: no instance sits proud (0 of 10)
+SITE site=C mesh=ScatterRidgeFar instances=24 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterRidgeFar: no instance sits proud (0 of 24)
+SITE site=C mesh=ScatterRidgeNear instances=20 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterRidgeNear: no instance sits proud (0 of 20)
+SITE site=C mesh=ScatterClouds instances=56 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C ScatterClouds: no instance sits proud (0 of 56)
+SITE site=C scenery meshes=10
+SITE site=B mesh=tufts instances=150 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: B tufts: no instance sits proud (0 of 150)
+SITE site=C mesh=GroveStorycaps instances=11 proud=0 worst=0.00 at=(0.0, 0.0, 0.0)
+PASS: C GroveStorycaps: no instance sits proud (0 of 11)
+PASS: C GroveEdges: the 18 kerb box stones are removed
+PASS: C GroveStorybookShrine: foot sits on ground (0.000 m)
+SITES_DONE lines=18
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=251.1
+QA qa_ground_sites: 50 check(s), 0 failure(s), 13 s
