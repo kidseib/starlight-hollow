@@ -2,6 +2,11 @@
 # movement, look, jump and zap input. Starts from a clean isolated save.
 extends "res://tools/qa/qa_base.gd"
 
+## 591: generous, named cap for the handoff from the skipped cold open to
+## control: 1800 physics frames (30 s at 60 Hz). The measured handoff is about
+## 1 s (the covered warm-up); the cap only guards a broken handoff.
+const CONTROL_WAIT_FRAMES := 1800
+
 
 func _ground_at(x: float, z: float) -> Vector3:
 	return Vector3(x, game.world.height_at(x, z), z)
@@ -9,7 +14,25 @@ func _ground_at(x: float, z: float) -> Vector3:
 
 func _scenario() -> void:
 	await _tap(KEY_ENTER)
-	await _frames(10)
+	# 591: a player presses Enter to skip the cold open and then waits for
+	# control; the game runs its covered warm-up before the explorer becomes
+	# active. The old 10-frame snapshot read the game before that handoff
+	# (qa_591_start_control records the snapshot and the real handoff). Poll for
+	# the state the game really reaches: cinematic ended and explorer active,
+	# capped at CONTROL_WAIT_FRAMES = 1800 physics frames (30 s at 60 Hz).
+	var waited_frames := 0
+	var wait_started := Time.get_ticks_msec()
+	while waited_frames < CONTROL_WAIT_FRAMES:
+		await physics_frame
+		waited_frames += 1
+		if not (is_instance_valid(game.cinematic) and game.cinematic.playing) and explorer.active:
+			break
+	var waited_ms := Time.get_ticks_msec() - wait_started
+	print("P591 start enter_to_control_frames=%d waited_ms=%d cap_frames=%d active=%s mouse_mode=%d cinematic_playing=%s entered=%s" % [
+		waited_frames, waited_ms, CONTROL_WAIT_FRAMES, str(explorer.active),
+		int(Input.mouse_mode), str(is_instance_valid(game.cinematic) and game.cinematic.playing),
+		str(game.entered),
+	])
 	_note("spawn at %s facing %.2f" % [explorer.global_position, explorer.rotation.y])
 	_check(explorer.active, "Explorer becomes active after the opening cinematic")
 	if DisplayServer.get_name() == "headless":
@@ -23,6 +46,19 @@ func _scenario() -> void:
 		_check(explorer.qa_look_input, "Forced-unfocused look uses the injected input chain")
 	else:
 		_check(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "Mouse is captured for looking")
+		# 591: prove the captured pointer really turns the view. The first motion
+		# after a capture is the pointer jump (dropped by piece 520's grace); the
+		# second is an ordinary look through the real captured-pointer path.
+		var yaw_before: float = explorer.rotation.y
+		_mouse_move(360.0, -40.0)
+		await _frames(4)
+		_mouse_move(140.0, 0.0)
+		await _frames(8)
+		var yaw_delta := absf(wrapf(explorer.rotation.y - yaw_before, -PI, PI))
+		print("P591 look yaw_before=%.4f yaw_after=%.4f yaw_delta=%.4f px=140 mouse_mode=%d" % [
+			yaw_before, explorer.rotation.y, yaw_delta, int(Input.mouse_mode),
+		])
+		_check(yaw_delta > 0.05, "A real mouse motion turns the view at first control (yaw delta %.4f rad)" % yaw_delta)
 	_capture("A00-spawn")
 
 	# Walk with real W input toward the tangled vines.
@@ -140,6 +176,7 @@ func _scenario() -> void:
 			arch = portal
 	if arch == null:
 		_check(false, "Meadow has an open arch to the grove")
+		_complete()
 		return
 	await _walk_to(arch.global_position, 1.6, 60.0, func() -> bool: return game.island.id != "meadow")
 	await _frames(120)
@@ -148,6 +185,8 @@ func _scenario() -> void:
 	_note("island=%s position=%s" % [game.island.id, explorer.global_position])
 	if game.island.id == "grove":
 		await _finish_chapter()
+	# 591: this older probe predates the completion stamp (piece 401).
+	_complete()
 
 
 func _exercise_meadow_practice() -> void:
@@ -232,8 +271,12 @@ func _finish_chapter() -> void:
 
 
 func _aim_and_use(point: Vector3) -> void:
-	await _turn_to(point, 0.03)
-	await _pitch_to(point)
+	# 591: since 491 the third-person shot travels along the chase camera's
+	# centre ray, not the old head ray. Aim the shot the way the game aims it,
+	# then let the chase boom snap before the real use press (the Cove shell-two
+	# pickup missed with the old head-ray aim; cove-shell-one happened to land).
+	_aim_shot_at(point)
+	await _frames(3)
 	await _tap(KEY_E)
 	await _frames(16)
 

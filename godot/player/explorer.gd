@@ -1062,8 +1062,10 @@ func _physics_process(delta: float) -> void:
 			wall_touched.emit(normal)
 			fun_feedback(0.28, "wall")
 	# The dip settles over about a fifth of a second, so a land reads as
-	# weight and not as a flicker.
-		landing_dip = move_toward(landing_dip, 0.0, delta * 0.45)
+	# weight and not as a flicker. 591: this line was indented one level too
+	# deep inside the wall-touch branch, so the dip only decayed while sliding
+	# fast into a collision and an idle land left the camera low until a walk.
+	landing_dip = move_toward(landing_dip, 0.0, delta * 0.45)
 	pad_bob_v += (-62.0 * pad_bob - 9.0 * pad_bob_v) * delta
 	pad_bob += pad_bob_v * delta
 	if absf(pad_bob) < 0.0004 and absf(pad_bob_v) < 0.01:

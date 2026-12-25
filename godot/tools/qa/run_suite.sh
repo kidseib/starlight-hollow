@@ -124,6 +124,7 @@ TESTS=(
   "whisk_clicks||tools/qa/qa_534_whisk_clicks.gd"
   "flow_380|window|tools/qa/qa_380_flow.gd"
   "flow_386|window|tools/qa/qa_386_flow.gd"
+  "start_control|window|tools/qa/qa_591_start_control.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(

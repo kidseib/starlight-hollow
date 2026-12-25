@@ -35,6 +35,9 @@ func _scenario() -> void:
 	await _frames(20)
 	var ex = game.explorer
 	_check(ex.third_person, "the feel pass runs in third person")
+	# 591: the open spawn stand, kept for the synthetic-target zap check below.
+	var start_spot: Vector3 = ex.global_position
+	var start_yaw: float = ex.rotation.y
 
 	# Sharp turn: run, flip 120 degrees, time the camera until the chase offset
 	# is within 5 cm.
@@ -93,6 +96,7 @@ func _scenario() -> void:
 			break
 	var cam_min: float = ex.camera.global_position.y
 	var land_ms := -1
+	var land_frames := 0
 	var min_scale := 1.0
 	var min_dip := 0.0
 	var dust_at_land := false
@@ -111,10 +115,19 @@ func _scenario() -> void:
 			clip_at_land = ex.current_clip
 		if i > 6 and absf(ex.camera.global_position.y - cam_rest) < 0.02:
 			land_ms = Time.get_ticks_msec() - landed_at[0]
+			land_frames = i + 1
 			break
-	print("FEEL land settle_ms=%d cam_dip=%.3f clip=%s scale_min=%.3f dip_min=%.3f dust=%s" % [land_ms,
-		cam_rest - cam_min, clip_at_land, min_scale, min_dip, str(dust_at_land)])
-	_check(land_ms > 0 and land_ms < 500, "the camera settles a land in %d ms" % land_ms)
+	# 591: name the sample count and the frame time, and record the camera and
+	# dip offset left at the end of the window, so a settle time is measured and
+	# a missing settle shows what the camera actually did.
+	var cam_end_err: float = ex.camera.global_position.y - cam_rest
+	var dip_end: float = ex.landing_dip
+	var frame_ms := 1000.0 / maxf(float(Engine.physics_ticks_per_second), 0.001)
+	var avg_frame_ms := (float(land_ms) / float(land_frames)) if land_ms > 0 and land_frames > 0 else -1.0
+	print("FEEL land settle_ms=%d settle_frames=%d frame_ms=%.1f avg_frame_ms=%.1f cam_dip=%.3f cam_end_err=%.3f dip_end=%.3f clip=%s scale_min=%.3f dip_min=%.3f dust=%s" % [land_ms,
+		land_frames, frame_ms, avg_frame_ms, cam_rest - cam_min, cam_end_err, dip_end,
+		clip_at_land, min_scale, min_dip, str(dust_at_land)])
+	_check(land_ms > 0 and land_ms < 500, "the camera settles a land in %d ms (%d frames)" % [land_ms, land_frames])
 	_check(cam_rest - cam_min > 0.03, "the chase camera dips %.3f m on a land" % (cam_rest - cam_min))
 	_check(min_scale < 0.98, "the body squashes to %.3f on a land" % min_scale)
 	print("FEEL dust particles=%d draws %d->%d prims %d->%d" % [ex.dust.amount, draws_rest, draws_peak, prims_rest, prims_peak])
@@ -184,7 +197,16 @@ func _scenario() -> void:
 	await _frames(4)
 	await _capture("05-land-puff")
 
-	# A zap that hits: a clean target 3 m ahead, one use press.
+	# A zap that hits: a clean target 3 m ahead, one use press. The synthetic
+	# target is placed from the open spawn stand the probe started on: the
+	# walked-to spot can sit in a hollow where the chase ray meets terrain
+	# first (591 diagnostic: aim collider a StaticBody3D 1.5 m from the camera,
+	# aim_blocked=true), which is the terrain, not the game.
+	ex.velocity = Vector3.ZERO
+	ex.global_position = start_spot
+	ex.rotation.y = start_yaw
+	await _seconds(0.6)
+	await _frames(4)
 	var clean := ZapTarget.new(Vector3(0.4, 0.4, 0.4))
 	clean.name = "FeelTarget"
 	game.add_child(clean)
@@ -195,6 +217,12 @@ func _scenario() -> void:
 	# aim the shot the way the game aims it, not the old head ray.
 	_aim_shot_at(clean.global_position)
 	await _frames(6)
+	print("FEEL zap_setup child=%s cam=%s target=%s aim_collider=%s aim_point=%s blocked=%s current=%s pitch=%.3f yaw=%.3f" % [
+		str(ex.global_position), str(ex.camera.global_position), str(clean.global_position),
+		str(ex.aim.get_collider()), str(ex.aim_point) if ex.aim_hit_valid else "none",
+		str(ex.aim_blocked), str(ex.current_target.name) if is_instance_valid(ex.current_target) else "null",
+		ex.look_pitch, ex.rotation.y,
+	])
 	_check(ex.current_target == clean, "the zap target is in aim")
 	var rumble_before := _counter("rumble_events")
 	_key(KEY_E, true)
@@ -225,3 +253,5 @@ func _scenario() -> void:
 	ex.toggle_view()
 	_check(ex.third_person, "the view is back to third person")
 	await _frames(10)
+	# 591: this older probe predates the completion stamp (piece 401).
+	_complete()
