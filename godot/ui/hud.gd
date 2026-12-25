@@ -157,13 +157,44 @@ const KEY_ACTIONS := [
 ]
 const CAPTION_FONT_SIZES := [22, 27, 33]
 const CAPTION_WIDTHS := [670.0, 720.0, 760.0]
+## Minimum caption card heights. 581: the card also grows past these when a
+## long line needs the room, so a 217-character line still fits (see
+## `_fit_caption_card`).
 const CAPTION_HEIGHTS := [90.0, 112.0, 136.0]
 ## Shared visual palette for the prompt badge. The contrast test reads these
 ## constants instead of restating them, so a colour change cannot silently
 ## leave the audit measuring yesterday's look.
 const PROMPT_TEXT := Color("#ffe0a3")
 const HINT_TEXT := Color("#fff2d2")
-const BADGE_FILL := Color("#25273edf")
+## 581: denser badge fill (was #25273edf) so a bright meadow or pink Peaks sky
+## does not wash the badge out, plus a dark outline on every drawn label.
+const BADGE_FILL := Color("#25273ef2")
+const BADGE_RIM := Color("#8b7ba3")
+## 581: legibility at 1200x690. The prompt used to be 17 px on a 38 px badge,
+## the control strip 16 px and the adventure card 20/16/17 px, which the 578
+## walk read as small and faint on bright scenes. Same palette and shapes, one
+## step up in size, and the counter/tally text brought in line.
+const BADGE_HEIGHT := 42.0
+const BADGE_PAD_X := 40.0
+const PROMPT_FONT := 21
+const PROMPT_FONT_LARGE := 23
+const CONTROL_FONT := 18
+const CONTROL_FONT_LARGE := 22
+const CARD_TITLE_FONT := 22
+const CARD_GOAL_FONT := 19
+const CARD_STATUS_FONT := 19
+const TALLY_FONT := 24
+const STREAK_FONT := 20
+const WHISK_CHIP_FONT := 19
+const TEXT_OUTLINE_SIZE := 4
+const TEXT_OUTLINE := Color("#181a2c")
+## One band above the bottom edge: the prompt sits at PROMPT_BAND_LIFT up from
+## the bottom, the control strip at CONTROL_BAND_LIFT, and a caption card sits
+## above whichever prompt band is in use with CAPTION_GAP between them.
+const PROMPT_BAND_LIFT := 76.0
+const CONTROL_BAND_LIFT := 28.0
+const CAPTION_GAP := 10.0
+const GUIDE_PROMPT_TOP_LIFT := 124.0
 ## True once the child uses the controller, false again on any key or mouse
 ## input. Drives which control legend the HUD draws.
 var pad_active := false
@@ -342,15 +373,34 @@ func _process(delta: float) -> void:
 ## every visible frame; `say()` runs it too, because a line can land after this
 ## frame's `_process` and must be drawn at its real size on the first frame it
 ## plays on (piece 247).
+## 581: the caption card's bottom margin. The card sits ABOVE the prompt band
+## (or the guide's small prompt, or the touch prompt band), so a caption never
+## covers the prompt or the click pill and the prompt never hides behind it.
+func caption_bottom_margin() -> float:
+	if is_instance_valid(explorer) and explorer.touch_mode:
+		return 286.0 + BADGE_HEIGHT * 0.5 + CAPTION_GAP
+	if guide_active and not guide_prompt.is_empty():
+		return GUIDE_PROMPT_TOP_LIFT + 19.0 + CAPTION_GAP
+	return PROMPT_BAND_LIFT + BADGE_HEIGHT * 0.5 + CAPTION_GAP
+
+
 func _fit_caption_card() -> void:
-	# Grow the card with the words, not past the viewport. The prompt badge is
-	# hidden while a caption is up, so the bottom margin only has to clear the
-	# control hint and the safe area.
-	var width := minf(CAPTION_WIDTHS[clampi(caption_size, 1, 3) - 1], maxf(240.0, size.x - 36.0))
-	var tall: float = CAPTION_HEIGHTS[clampi(caption_size, 1, 3) - 1]
-	tall = minf(tall, maxf(60.0, size.y - 150.0))
+	# Grow the card with the words, not past the viewport. 581: the card sits
+	# above the prompt band and grows taller than its minimum when a long line
+	# needs the room; the prompt stays on screen underneath it.
+	var step := clampi(caption_size, 1, 3) - 1
+	var width := minf(CAPTION_WIDTHS[step], maxf(240.0, size.x - 36.0))
+	var font_size: int = CAPTION_FONT_SIZES[step]
+	var font: Font = caption.get_theme_font("font")
+	if font == null:
+		font = get_theme_default_font()
+	var inner_width := maxf(60.0, width - 32.0)
+	var text_height: float = font.get_multiline_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, inner_width, font_size).y
+	var min_tall: float = CAPTION_HEIGHTS[step]
+	var bottom := caption_bottom_margin()
+	var room: float = maxf(min_tall, size.y - bottom - 16.0)
+	var tall: float = minf(maxf(min_tall, text_height + 18.0), room)
 	caption_card.size = Vector2(width, tall)
-	var bottom := 172.0 if explorer.touch_mode else 60.0
 	caption_card.position = Vector2((size.x - width) * 0.5, size.y - bottom - caption_card.size.y)
 
 
@@ -614,7 +664,7 @@ func _draw() -> void:
 	var cream := HINT_TEXT
 	var reticle := Color("#9df4de") if using_whisk else (Color("#ffd18a") if aiming else cream)
 	if using_whisk:
-		_badge(Vector2(size.x * 0.5, 36), "Leafwhisk  •  Basket %d" % basket_count, 17, Color("#9df4de"))
+		_badge(Vector2(size.x * 0.5, 38), "Leafwhisk  •  Basket %d" % basket_count, WHISK_CHIP_FONT, Color("#9df4de"))
 	# The reticle belongs to the first-person eye.
 	if not explorer.third_person:
 		draw_circle(center, 8, ink, true, -1, true)
@@ -658,24 +708,24 @@ func _draw() -> void:
 		var status_line := "%s  •  ✦ %d" % ["♥".repeat(berries) + "♡".repeat(5 - berries), sparkles]
 		if opening_total > 0:
 			status_line += "  •  ☀ %d/%d" % [opening_count, opening_total]
-		var width := maxf(font.get_string_size(adventure_title, 0, -1, 20).x,
-				maxf(font.get_string_size(adventure_goal, 0, -1, 16).x,
-				font.get_string_size(status_line, 0, -1, 17).x)) + 38.0
-		draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), Rect2(Vector2(18, 18), Vector2(width, 96)))
+		var width := maxf(font.get_string_size(adventure_title, 0, -1, CARD_TITLE_FONT).x,
+				maxf(font.get_string_size(adventure_goal, 0, -1, CARD_GOAL_FONT).x,
+				font.get_string_size(status_line, 0, -1, CARD_STATUS_FONT).x)) + 38.0
+		draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), Rect2(Vector2(18, 18), Vector2(width, 104)))
 		var middle := 18 + width * 0.5
-		_text(Vector2(middle, 38), adventure_title, 20, cream)
-		_text(Vector2(middle, 64), adventure_goal, 16, cream)
-		_text(Vector2(middle, 90), status_line, 17, Color("#ffd29e"))
+		_text(Vector2(middle, 40), adventure_title, CARD_TITLE_FONT, cream)
+		_text(Vector2(middle, 69), adventure_goal, CARD_GOAL_FONT, cream)
+		_text(Vector2(middle, 97), status_line, CARD_STATUS_FONT, Color("#ffd29e"))
 	elif complete and not adventure_hidden:
 		_badge(Vector2(112, 47), "✓  Shapes", 20, Color("#c8f1a5"))
 	# 331: each orb taken sends one star from the orb's place on screen up to this
 	# top-right tally. The tally appears on the first landing and bumps and flashes
 	# with each one; every third quick take adds a short "N in a row!" line.
 	if pickup_tally_visible and pickup_tally > 0:
-		var chip_center := Vector2(size.x - 78.0, 50.0)
+		var chip_center := Vector2(size.x - 82.0, 52.0)
 		var grow := 1.0 + tally_bump * 0.35
 		var label := "✦ %d" % pickup_tally
-		var chip_font_size := int(round(22.0 * grow)) + int(round(tally_bump * 4.0))
+		var chip_font_size := int(round(float(TALLY_FONT) * grow)) + int(round(tally_bump * 4.0))
 		var chip_font := get_theme_default_font()
 		var chip_w := chip_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, chip_font_size).x
 		var box := Rect2(chip_center - Vector2(chip_w * 0.5 + 18.0, 18.0 * grow), Vector2(chip_w + 36.0, 36.0 * grow))
@@ -688,12 +738,12 @@ func _draw() -> void:
 		_text(chip_center, label, chip_font_size, Color("#ffe7aa").lerp(Color("#ffffff"), tally_flash))
 		if streak_timer > 0.0 and not streak_text.is_empty():
 			var s_font := get_theme_default_font()
-			var s_w := s_font.get_string_size(streak_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
+			var s_w := s_font.get_string_size(streak_text, HORIZONTAL_ALIGNMENT_LEFT, -1, STREAK_FONT).x
 			var s_x := minf(chip_center.x, size.x - s_w * 0.5 - 26.0)
 			var s_alpha := clampf(streak_timer * 2.5, 0.0, 1.0)
 			var badge_w := s_w + 26.0
-			draw_style_box(_panel(Color(0.11, 0.12, 0.20, 0.86 * s_alpha), Color(1.0, 0.85, 0.55, 0.85 * s_alpha), 12), Rect2(s_x - badge_w * 0.5, chip_center.y + 30.0, badge_w, 30.0))
-			_text(Vector2(s_x, chip_center.y + 45.0), streak_text, 18, Color(1.0, 0.95, 0.80, s_alpha))
+			draw_style_box(_panel(Color(0.11, 0.12, 0.20, 0.86 * s_alpha), Color(1.0, 0.85, 0.55, 0.85 * s_alpha), 12), Rect2(s_x - badge_w * 0.5, chip_center.y + 32.0, badge_w, 32.0))
+			_text(Vector2(s_x, chip_center.y + 48.0), streak_text, STREAK_FONT, Color(1.0, 0.95, 0.80, s_alpha))
 	for flight: Dictionary in star_flights:
 		var t := clampf(float(flight["age"]) / float(flight["dur"]), 0.0, 1.0)
 		var e := t * t * (3.0 - 2.0 * t)
@@ -709,19 +759,16 @@ func _draw() -> void:
 		var glyph_w := glyph_font.get_string_size("✦", HORIZONTAL_ALIGNMENT_LEFT, -1, star_fs).x
 		var glyph_color := Color("#fff2b4").lerp(Color("#ffffff"), e * 0.55)
 		draw_string(glyph_font, p + Vector2(-glyph_w * 0.5, glyph_font.get_ascent(star_fs) * 0.42), "✦", HORIZONTAL_ALIGNMENT_LEFT, -1, star_fs, glyph_color)
-	# The prompt belongs to the thing in front of the child, so it follows the
-	# caption card, not the caption timer. Piece 231 found the bug this fixes: a
-	# timer that was running with no card on the screen (captions switched off in
-	# the comfort settings, or a line caught before its card) held every prompt in
-	# the game down for the whole timer, with nothing on screen to say why. A card
-	# that is really up still holds the badge: the badge is wider than the card and
-	# sits inside its band, so it would poke out at the sides.
-	if not hint_text.is_empty() and not caption_card.visible:
+	# 581: the prompt stays up while a caption plays. The caption card now sits
+	# above the prompt band (`caption_bottom_margin`), so the two never overlap,
+	# and a child at the book or the seed still sees the click pill under the
+	# words. Piece 231's rule still holds when no caption card is on screen.
+	if not hint_text.is_empty():
 		# A first-time line takes the band while it is up; the prompt returns when
-		# it goes, so a child never reads two lines at once.
-		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), hint_text, 19 if large_ui else 17, HINT_TEXT)
-	elif not prompt_text.is_empty() and not caption_card.visible:
-		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else 76.0)), prompt_text, 19 if large_ui else 17, PROMPT_TEXT)
+		# it goes, so a child never reads two prompts at once.
+		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else PROMPT_BAND_LIFT)), hint_text, prompt_font_size(), HINT_TEXT)
+	elif not prompt_text.is_empty():
+		_badge(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else PROMPT_BAND_LIFT)), prompt_text, prompt_font_size(), PROMPT_TEXT)
 	if explorer.touch_mode:
 		var spots := explorer.controls()
 		draw_circle(spots.move, 66, Color("#24263d99"), true, -1, true)
@@ -737,12 +784,37 @@ func _draw() -> void:
 		_touch_button(spots.view, 31, "◉", 25, cream)
 		_touch_button(spots.codex, 31, "▤", 25, cream)
 	else:
-		var hint := "✦  Click    ✧  F    ↻  Q    ♪  R    ▤  C    Ⅱ  Esc"
-		if practice_step >= 0:
-			hint = ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
-		elif pad_active:
-			hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  D↑  Puff  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
-		_badge(Vector2(size.x * 0.5, size.y - 28), hint, 22 if large_ui or practice_step >= 0 else 16, cream)
+		_badge(Vector2(size.x * 0.5, size.y - CONTROL_BAND_LIFT), _control_hint_text(), control_font_size(), cream)
+
+
+## 581: the control strip's words (keyboard, pad or the one-time movement
+## practice). Shared by the drawing and the rect the legibility guard reads.
+func _control_hint_text() -> String:
+	var hint := "✦  Click    ✧  F    ↻  Q    ♪  R    ▤  C    Ⅱ  Esc"
+	if practice_step >= 0:
+		hint = ["✧", "↑  ←  ↓  →", "↔     Look around"][practice_step]
+	elif pad_active:
+		hint = "Sticks  Walk / Look  •  A  Hop  •  X  Use  •  D↑  Puff  •  B  Tool  •  Y  Listen  •  LB  Codex  •  Start  Pause"
+	return hint
+
+
+## 581: the sizes the HUD draws its prompt and control strip at, so the
+## legibility guard reads the same numbers the pixels come from.
+func prompt_font_size() -> int:
+	return PROMPT_FONT_LARGE if large_ui else PROMPT_FONT
+
+
+func control_font_size() -> int:
+	return CONTROL_FONT_LARGE if large_ui or practice_step >= 0 else CONTROL_FONT
+
+
+func prompt_badge_rect() -> Rect2:
+	var label := hint_text if not hint_text.is_empty() else prompt_text
+	return _badge_rect(Vector2(size.x * 0.5, size.y - (286.0 if explorer.touch_mode else PROMPT_BAND_LIFT)), label, prompt_font_size())
+
+
+func control_badge_rect() -> Rect2:
+	return _badge_rect(Vector2(size.x * 0.5, size.y - CONTROL_BAND_LIFT), _control_hint_text(), control_font_size())
 
 
 ## 495: the first-puzzle guide's geometry for one view size. Pure layout so the
@@ -750,10 +822,10 @@ func _draw() -> void:
 ## smaller handheld canvas with the same code the HUD draws.
 func guide_layout(view: Vector2, dir: Vector2, show_arrow: bool, touch: bool) -> Dictionary:
 	var compact := view.x < 1050.0
-	var title_size := 21 if compact else 22
-	var objective_size := 20 if compact else 21
-	var step_size := 18 if compact else 19
-	var prompt_size := 18 if compact else 19
+	var title_size := 22 if compact else 23
+	var objective_size := 21 if compact else 22
+	var step_size := 19 if compact else 20
+	var prompt_size := 20 if compact else 20
 	var font := get_theme_default_font()
 	var title_text := guide_title.to_upper()
 	var card_w := maxf(font.get_string_size(title_text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x,
@@ -845,10 +917,11 @@ func _draw_first_guide() -> void:
 	_text(Vector2(middle, lay.card_title_y), guide_title.to_upper(), lay.title_size, cream)
 	_text(Vector2(middle, lay.card_objective_y), guide_objective, lay.objective_size, cream)
 	_text(Vector2(middle, lay.card_step_y), guide_step, lay.step_size, Color("#ffd29e"))
-	if not guide_prompt.is_empty() and not caption_card.visible:
+	if not guide_prompt.is_empty():
+		# 581: stays up under a caption too; the caption card sits above it.
 		var prompt: Rect2 = lay.prompt
 		guide_prompt_rect = prompt
-		draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), prompt)
+		draw_style_box(_panel(BADGE_FILL, BADGE_RIM, 14), prompt)
 		_text(prompt.position + prompt.size * 0.5, guide_prompt, lay.prompt_size, PROMPT_TEXT)
 	guide_arrow_visible = lay.show_arrow
 	guide_arrow_pos = lay.arrow_pos
@@ -883,16 +956,24 @@ func _touch_button(at: Vector2, radius: float, icon: String, font_size: int, col
 	_text(at, icon, font_size, color)
 
 
+func _badge_rect(at: Vector2, label: String, font_size: int) -> Rect2:
+	var width := get_theme_default_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + BADGE_PAD_X
+	return Rect2(at - Vector2(width * 0.5, BADGE_HEIGHT * 0.5), Vector2(width, BADGE_HEIGHT))
+
+
 func _badge(at: Vector2, label: String, font_size: int, color: Color) -> void:
-	var width := get_theme_default_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 32
-	draw_style_box(_panel(BADGE_FILL, Color("#726582"), 14), Rect2(at - Vector2(width * 0.5, 19), Vector2(width, 38)))
+	draw_style_box(_panel(BADGE_FILL, BADGE_RIM, 14), _badge_rect(at, label, font_size))
 	_text(at, label, font_size, color)
 
 
 func _text(at: Vector2, label: String, font_size: int, color: Color) -> void:
 	var font := get_theme_default_font()
 	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	draw_string(font, at + Vector2(-width * 0.5, font.get_ascent(font_size) * 0.48), label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	var pos := at + Vector2(-width * 0.5, font.get_ascent(font_size) * 0.48)
+	# 581: a dark outline keeps every drawn label readable on a bright meadow or
+	# a pink Peaks sky, with the same warm text colour as before.
+	draw_string_outline(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, TEXT_OUTLINE_SIZE, TEXT_OUTLINE)
+	draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 
 func _panel(fill: Color, rim: Color, radius := 23) -> StyleBoxFlat:

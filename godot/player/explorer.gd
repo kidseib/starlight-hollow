@@ -1137,17 +1137,19 @@ func _physics_process(delta: float) -> void:
 	# 553: when the pill names the click ("Click  plant the Star Seed"), the aim
 	# resolves to that target rather than to a nearer clickable that takes the
 	# centre ray first. 579: in third person the named target also wins when the
-	# centre ray hits nothing at all (open sky). The pill already says Click only
-	# when the named rules pass (reach, child 60 degrees, camera 30 degrees, clear
-	# line of sight), so a named click no longer misses because the reticle sits
-	# slightly off the prop and the ray flies past it. First person is unchanged:
-	# there a blank ray still leaves the press to the 545 window.
+	# centre ray hits nothing at all (open sky). 581: first person gets the same
+	# rule. The pill says Click only when the named rules pass (reach, child 60
+	# degrees, camera 30 degrees, clear line of sight), and the 578 walk proved
+	# that a Click pill in first person could still do nothing when the small
+	# target sat just off the centre ray (the Celebration Book). A named target
+	# that passes those rules now wins in both views, so a Click pill always
+	# lands; an invalid name still leaves the raw ray in charge.
 	var named := _named_prompt_target()
 	if named == null:
 		# 555: no valid named target now (used, out of range, turned away or
 		# blocked); drop the pointer so nothing stale survives this tick.
 		prompt_target = null
-	if named != null and named != target and (target != null or third_person or aim_blocked):
+	if named != null and named != target:
 		# 574 (A5): with the Leafwhisk out, a named target the whisk cannot act on
 		# (no "whisk" meta, e.g. the glade Star Seed whose pill says to stow
 		# first) must not pull the aim away from what is under the reticle: the

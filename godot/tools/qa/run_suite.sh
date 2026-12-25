@@ -117,6 +117,9 @@ TESTS=(
   "audit576_b3|window|tools/qa/qa_576_b3_chirp_cuts_clip_chain.gd"
   "audit579_aim|window|tools/qa/qa_579_aim_quest_objects.gd"
   "audit579_pointer|window|tools/qa/qa_579_vines_pointer.gd"
+  "audit581_hud|window|tools/qa/qa_581_hud_legibility.gd"
+  "audit581_captions|window|tools/qa/qa_581_captions_clear.gd"
+  "audit581_book|window|tools/qa/qa_581_book_named_click.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
