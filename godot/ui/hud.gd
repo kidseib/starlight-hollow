@@ -73,6 +73,8 @@ var guide_arrow_enabled := false
 var guide_arrow_pos := Vector2.ZERO
 var guide_arrow_angle := 0.0
 var guide_arrow_visible := false
+var guide_arrow_label := "Guide"
+var guide_arrow_label_rect := Rect2()
 var guide_arrow_target_screen := Vector2.ZERO
 var guide_target_on_screen := false
 var guide_card_rect := Rect2()
@@ -198,6 +200,9 @@ const GUIDE_PROMPT_TOP_LIFT := 124.0
 ## True once the child uses the controller, false again on any key or mouse
 ## input. Drives which control legend the HUD draws.
 var pad_active := false
+## The device the Codex was opened with: its how-to view lists only that
+## device's controls, and stays put while the card is open.
+var codex_device := "keyboard_mouse"
 var effects_volume := 0.7
 var effects_changed: Callable
 var menu_stack: VBoxContainer
@@ -517,7 +522,7 @@ func _press_focused() -> bool:
 ## open, and the label must already be right when they look at it.
 func _on_view_changed(_third_person: bool) -> void:
 	if is_instance_valid(view_button):
-		view_button.text = "View: " + ("Third person" if explorer.third_person else "First person")
+		view_button.text = "Camera: " + ("Third person" if explorer.third_person else "First person")
 
 
 ## The one-line control legend, in whichever device's words apply right now.
@@ -936,6 +941,7 @@ func _draw_first_guide() -> void:
 	guide_arrow_pos = lay.arrow_pos
 	guide_arrow_angle = lay.arrow_angle
 	guide_arrow_rect = lay.arrow_rect
+	guide_arrow_label_rect = Rect2()
 	if lay.show_arrow:
 		var pos: Vector2 = lay.arrow_pos
 		var d: Vector2 = lay.arrow_dir
@@ -945,6 +951,18 @@ func _draw_first_guide() -> void:
 		draw_colored_polygon(PackedVector2Array([
 			pos + d * 10.0, pos - d * 5.0 + perp * 7.0, pos - d * 1.0, pos - d * 5.0 - perp * 7.0,
 		]), Color("#fff2cc"))
+		# 599: the arrow stays on desktop, so it carries its own word: a small
+		# pill just inside the edge that says what the circular chip is for.
+		var label_font := get_theme_default_font()
+		var label_size := 14
+		var text_w := label_font.get_string_size(guide_arrow_label, HORIZONTAL_ALIGNMENT_LEFT, -1, label_size).x
+		var pill_size := Vector2(text_w + 16.0, 22.0)
+		var center := pos - d * 46.0
+		center.x = clampf(center.x, pill_size.x * 0.5 + 6.0, view.x - pill_size.x * 0.5 - 6.0)
+		center.y = clampf(center.y, pill_size.y * 0.5 + 6.0, view.y - pill_size.y * 0.5 - 6.0)
+		guide_arrow_label_rect = Rect2(center - pill_size * 0.5, pill_size)
+		draw_style_box(_panel(BADGE_FILL, Color("#8f7fa6"), 10), guide_arrow_label_rect)
+		_text(center, guide_arrow_label, label_size, Color("#fff2cc"))
 
 
 ## 495: set the first-puzzle guide's words and target in one call.
@@ -1423,7 +1441,7 @@ func _show_comfort() -> void:
 		, "effects")
 		quality_button = _button(list, "Video quality: " + VideoQuality.label(quality), _cycle_quality)
 		fullscreen_button = _button(list, "Fullscreen: " + ("On" if VideoQuality.is_fullscreen() else "Off"), _toggle_fullscreen)
-		view_button = _button(list, "View: " + ("Third person" if explorer.third_person else "First person"), func() -> void:
+		view_button = _button(list, "Camera: " + ("Third person" if explorer.third_person else "First person"), func() -> void:
 			explorer.toggle_view())
 		_button(list, "Change keyboard keys", _show_keys)
 		_button(list, "Back", func() -> void: _close_modal(comfort))
@@ -1673,6 +1691,7 @@ func toggle_codex() -> void:
 		return
 	codex_was_active = is_instance_valid(explorer) and explorer.active
 	codex_page = 0
+	codex_device = active_device()
 	_render_codex()
 	_open_modal(codex)
 	_focus_first(codex)
@@ -1737,16 +1756,50 @@ func _render_treasures() -> void:
 		codex_content.add_child(_label("Every treasure found. The shelf is very proud of you.", 16, Color("#f5d59f")))
 
 
+## The active input for the how-to view: a pad event wins, then a touch tap or
+## a touch handheld before any key or mouse press, else keyboard and mouse.
+func active_device() -> String:
+	if is_instance_valid(explorer):
+		if not explorer.input_device_seen:
+			return "touch" if explorer.touch_mode else "keyboard_mouse"
+		return explorer.input_device
+	return "pad" if pad_active else "keyboard_mouse"
+
+
 func _render_how_to() -> void:
-	for line in [
-		"✦  Zap — click, E, X, or the big star",
-		"↻  Tool — Q, B, or the round arrow",
-		"♪  Listen again — R or Y",
-		"▤  Codex — C, LB, or the book button",
-		"Ⅱ  Pause — Esc or Start",
-		"Walk with the arrow keys, WASD, sticks or thumb pad.",
-		"Look around with the mouse, right stick or drag.",
-	]:
+	var device := codex_device
+	var titles := {"keyboard_mouse": "Controls for: Keyboard and mouse", "pad": "Controls for: Controller", "touch": "Controls for: Touch"}
+	var rows := {
+		"keyboard_mouse": [
+			"✦  Zap — click or E",
+			"↻  Tool — Q",
+			"♪  Listen again — R",
+			"▤  Codex — C",
+			"Ⅱ  Pause — Esc",
+			"Walk with the arrow keys or WASD.",
+			"Look around with the mouse.",
+		],
+		"pad": [
+			"✦  Zap — X",
+			"↻  Tool — B",
+			"♪  Listen again — Y",
+			"▤  Codex — LB",
+			"Ⅱ  Pause — Start",
+			"Walk with the left stick.",
+			"Look around with the right stick.",
+		],
+		"touch": [
+			"✦  Zap — the big star",
+			"↻  Tool — the round arrow",
+			"♪  Listen again — the note button",
+			"▤  Codex — the book button",
+			"Ⅱ  Pause — the pause button",
+			"Walk with the thumb pad.",
+			"Look around by dragging.",
+		],
+	}
+	codex_content.add_child(_label(str(titles.get(device, titles.keyboard_mouse)), 17, Color("#f5d59f")))
+	for line: String in rows.get(device, rows.keyboard_mouse):
 		codex_content.add_child(_label(line, 18, Color("#fff8ea")))
 	codex_content.add_child(_label("There is no wrong answer that takes a star away. Honey will wait for you.", 16, Color("#f5d59f")))
 
@@ -1785,12 +1838,19 @@ func show_celebration_book() -> void:
 		celebration_totals = _label("", 17, Color("#e2c3e6"))
 		celebration_totals.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		stack.add_child(celebration_totals)
+		var note := _label("Return lanterns wake on each island once the Star Tree wakes.\nCome back and zap them to light them.", 15, Color("#e3c5d9"))
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(note)
 		stack.add_child(HSeparator.new())
 		stack.add_child(_label("Created by kidseib and the Starlight Hollow team", 16, Color("#fff0d7")))
 		stack.add_child(_label("Godot Engine · Kokoro voice synthesis", 16, Color("#e3c5d9")))
 		stack.add_child(_label("See the download for full asset credits.", 16, Color("#e3c5d9")))
 		celebration_return = _button(stack, "Keep exploring", close_celebration_book)
-	celebration_totals.text = "%d Starberries  ·  %d discoveries  ·  %d return lanterns" % [save.stars.size(), save.discoveries.size(), save.lantern_count()]
+	celebration_totals.text = "Starberries found: %d of %d\nDiscoveries found: %d of %d\nReturn lanterns lit: %d of %d" % [
+		save.stars.size(), save.content.star_order.size(),
+		save.discoveries.size(), save.discovery_total(),
+		save.lantern_count(), save.lantern_total(),
+	]
 	_open_modal(celebration_book)
 	intro_shade.show()
 	explorer.set_active(false)

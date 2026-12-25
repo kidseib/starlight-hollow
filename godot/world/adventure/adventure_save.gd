@@ -87,7 +87,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	if latest.is_empty():
 		return
 	var station_ids := {"meadow-sundial": true, "peaks-trace": true}
-	var discovery_ids := {"meadow-sunstone": true}
+	var discovery_ids := known_discovery_ids()
 	var sparkle_ids := {}
 	var gate_ids := {}
 	gate_ids[content.finale.welcome.id] = true
@@ -119,16 +119,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		for lesson: Dictionary in world.stations + world.puzzles:
 			station_ids[lesson.id] = true
 		for secret: Dictionary in world.secrets:
-			discovery_ids[secret.id] = true
 			if secret.gate is Dictionary:
 				gate_ids[secret.gate.id] = true
-		var opening: Dictionary = world.get("opening", {})
-		for beam: Dictionary in opening.get("sunbeams", []):
-			discovery_ids[beam.id] = true
-		if opening.get("starling") is Dictionary:
-			discovery_ids[opening.starling.id] = true
-		if opening.get("spark") is Dictionary:
-			discovery_ids[opening.spark.id] = true
 		var story_data: Dictionary = world.get("story", {})
 		for key in ["intro", "outro"]:
 			var line: Variant = story_data.get(key)
@@ -582,6 +574,34 @@ func grotto_unlocked() -> bool:
 ## fit on the thirteen-slot Star Tree shelf. The Codex shows both totals; before
 ## this existed it divided secret discoveries by the shelf size, so the Moon
 ## Kettle could make the ledger read past its own maximum.
+## The discoveries a save may hold: every authored secret, the meadow
+## opening's sunbeams, starling and spark, and the sun-stone clue. One owner
+## for the save's whitelist and the closing card's total, so the card can
+## never say "out of" a number the save would drop on reload.
+func known_discovery_ids() -> Dictionary:
+	var ids := {"meadow-sunstone": true}
+	for world: Dictionary in content.zones.values():
+		for secret: Dictionary in world.secrets:
+			ids[secret.id] = true
+		var opening: Dictionary = world.get("opening", {})
+		for beam: Dictionary in opening.get("sunbeams", []):
+			ids[beam.id] = true
+		if opening.get("starling") is Dictionary:
+			ids[opening.starling.id] = true
+		if opening.get("spark") is Dictionary:
+			ids[opening.spark.id] = true
+	return ids
+
+
+func discovery_total() -> int:
+	return known_discovery_ids().size()
+
+
+## One return lantern for each Starberry island; the meadow hub has none.
+func lantern_total() -> int:
+	return content.star_order.size()
+
+
 func treasure_totals() -> Dictionary:
 	var found := 0
 	var total := 0

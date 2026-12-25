@@ -131,6 +131,8 @@ TESTS=(
   "audit594_peaks_pad|window|tools/qa/qa_594_peaks_wrong_pad.gd"
   "audit594_look|window|tools/qa/qa_594_look_sensitivity.gd"
   "audit594_contrast|window|tools/qa/qa_594_dusk_contrast.gd"
+  "audit599_card|window|tools/qa/qa_599_closing_card.gd"
+  "audit599_menus|window|tools/qa/qa_599_desktop_menus.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(

@@ -667,6 +667,11 @@ func _aim_right_arm() -> void:
 		body_skeleton.force_update_all_bone_transforms()
 
 
+## 599: unchanged since boot means touch on a touch handheld, else keyboard.
+var input_device := "keyboard_mouse"
+var input_device_seen := false
+
+
 func set_active(value: bool) -> void:
 	active = value
 	if not value and was_gliding:
@@ -725,6 +730,26 @@ func controls() -> Dictionary:
 
 
 func _input(event: InputEvent) -> void:
+	# 599: the device of the most recent real input, for menus that list one
+	# device's controls. A zero-length mouse motion (the pointer recapture the
+	# engine sends when a card opens) is not a device change.
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		input_device = "touch"
+		input_device_seen = true
+	elif event is InputEventJoypadButton:
+		input_device = "pad"
+		input_device_seen = true
+	elif event is InputEventJoypadMotion:
+		if absf((event as InputEventJoypadMotion).axis_value) > 0.35:
+			input_device = "pad"
+			input_device_seen = true
+	elif event is InputEventKey or event is InputEventMouseButton:
+		input_device = "keyboard_mouse"
+		input_device_seen = true
+	elif event is InputEventMouseMotion:
+		if (event as InputEventMouseMotion).relative.length_squared() > 0.25:
+			input_device = "keyboard_mouse"
+			input_device_seen = true
 	if not active:
 		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
