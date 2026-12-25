@@ -1,0 +1,20 @@
+=== falls start 23:32:28 cache_before=absent exe_sha=2a5d39eb0c37fa7ece3295fc3136804bccc1371a89487526ff9c149fe5f2e35e
+load_start: procs=274 cpu_load=14 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+pid=19116
+report 1 wall=23:33:04 report-1798241582.txt | time=2026-12-25T15:33:02 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 2 wall=23:33:19 report-1798241597.txt | time=2026-12-25T15:33:17 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 3 wall=23:33:34 report-1798241612.txt | time=2026-12-25T15:33:32 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 4 wall=23:33:48 report-1798241626.txt | time=2026-12-25T15:33:46 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 5 wall=23:34:03 report-1798241641.txt | time=2026-12-25T15:34:01 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 6 wall=23:34:18 report-1798241656.txt | time=2026-12-25T15:34:16 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 7 wall=23:34:32 report-1798241670.txt | time=2026-12-25T15:34:30 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 8 wall=23:34:47 report-1798241685.txt | time=2026-12-25T15:34:45 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 9 wall=23:35:01 report-1798241700.txt | time=2026-12-25T15:35:00 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 10 wall=23:35:16 report-1798241714.txt | time=2026-12-25T15:35:14 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 11 wall=23:35:31 report-1798241729.txt | time=2026-12-25T15:35:29 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/602-run/falls/data/saves/dev/starlight-hollow-adventure 
+window_seconds=161
+cache_after=present
+load_end: procs=274 cpu_load=39 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+=== falls end 23:35:42
+FALLS_EXIT=0 23:35:42
+FRAMES_DONE
