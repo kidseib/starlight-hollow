@@ -309,7 +309,14 @@ func _scenario() -> void:
 	print("FLOW380 route=rescue ready=%s hold_frames=%d cleared=%d attempts=%d" % [str(opening.rescue_ready), holds, tangles_cleared, guard2])
 	_check(opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff")
 	# --- Mossy Puff and the first sunbeam ---------------------------------
-	await _tap(KEY_Q)
+	# 588: piece 509 puts the Leafwhisk away when the rescue ends, so the child
+	# already holds the Starbolt that zaps Mossy. The old route tapped Q here to
+	# stow it; on the 509 rule that tap takes the whisk back out and every later
+	# zap (Mossy, the golden bud, the held lantern) only swings the whisk. Assert
+	# the auto-stow and tap Q only if some build ever leaves the whisk in hand.
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when the rescue ends")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	await _frames(150)
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
 	arrived = await _walk_to(mossy, 3.4, 30.0)
@@ -372,9 +379,15 @@ func _scenario() -> void:
 	arrived = await _walk_to(lat + toward_spawn * 3.0, 1.0, 60.0)
 	print("FLOW380 route=lantern_arrived arrived=%s pos=%s" % [str(arrived), str(explorer.global_position)])
 	var lamp_point: Vector3 = lat + Vector3(0, 1.72, 0)
-	await _turn_to(lamp_point, 0.04)
-	await _pitch_to(lamp_point)
-	await _frames(6)
+	# 588: since 491 the third-person shot travels along the chase camera's
+	# centre ray, not the child's head ray. Aim the shot the way the game aims
+	# it so the reticle is on the lantern target, then hold a real E.
+	_aim_shot_at(lamp_point)
+	await _frames(10)
+	print("FLOW380 route=lantern_aim collider=%s blocked=%s whisk=%s" % [
+		str(explorer.aim.get_collider().name) if explorer.aim.get_collider() != null else "none",
+		str(explorer.aim_blocked), str(explorer.using_whisk),
+	])
 	await _shot("10-lantern-dark")
 	_key(KEY_E, true)
 	guard = 0

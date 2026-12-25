@@ -452,7 +452,14 @@ func _scenario() -> void:
 	await _frames(10)
 	print("FLOW386 route=rescue ready=%s hold_frames=%d cleared=%d attempts=%d" % [str(opening.rescue_ready), holds, tangles_cleared, guard2])
 	_check(opening.rescue_ready, "Holding the Leafwhisk frees Mossy Puff")
-	await _tap(KEY_Q)
+	# 588: piece 509 puts the Leafwhisk away when the rescue ends, so the child
+	# already holds the Starbolt that zaps Mossy. The old route tapped Q here to
+	# stow it; on the 509 rule that tap takes the whisk back out and every later
+	# zap (Mossy, the golden bud, the held lantern) only swings the whisk. Assert
+	# the auto-stow and tap Q only if some build ever leaves the whisk in hand.
+	_check(not explorer.using_whisk, "The Leafwhisk is put away when the rescue ends")
+	if explorer.using_whisk:
+		await _tap(KEY_Q)
 	await _frames(150)
 	var mossy: Vector3 = game.mossy_creature.global_position + Vector3.UP * 0.68
 	arrived = await _walk_to(mossy, 3.4, 30.0)
@@ -535,9 +542,15 @@ func _scenario() -> void:
 	toward_spawn = toward_spawn.normalized()
 	arrived = await _walk_to(lat + toward_spawn * 3.0, 1.0, 60.0)
 	var lamp_point: Vector3 = lat + Vector3(0, 1.72, 0)
-	await _turn_to(lamp_point, 0.04)
-	await _pitch_to(lamp_point)
-	await _frames(4)
+	# 588: since 491 the third-person shot travels along the chase camera's
+	# centre ray, not the child's head ray. Aim the shot the way the game aims
+	# it so the reticle is on the lantern target, then hold a real E.
+	_aim_shot_at(lamp_point)
+	await _frames(10)
+	print("FLOW386 route=lantern_aim collider=%s blocked=%s whisk=%s" % [
+		str(explorer.aim.get_collider().name) if explorer.aim.get_collider() != null else "none",
+		str(explorer.aim_blocked), str(explorer.using_whisk),
+	])
 	_key(KEY_E, true)
 	guard = 0
 	while guard < 180 and not lantern.is_lantern_lit():
@@ -613,9 +626,11 @@ func _scenario() -> void:
 	var gstand := _ground_now(gpos.x + 2.15, gpos.z + 2.15)
 	arrived = await _walk_to(gstand, 0.7, 40.0)
 	var gpoint: Vector3 = gpos + Vector3(0, 1.72, 0)
-	await _turn_to(gpoint, 0.04)
-	await _pitch_to(gpoint)
-	await _frames(8)
+	# 588: since 491 the third-person shot travels along the chase camera's
+	# centre ray, not the child's head ray. Aim the shot the way the game aims
+	# it so the reticle is on the lantern target, then hold a real E.
+	_aim_shot_at(gpoint)
+	await _frames(10)
 	await _shot("386-03-grove-lantern-dark")
 	print("FLOW386 beat=grove_lantern_ready since_play_s=%.2f lit=%s prompt=[%s] hint=[%s] cap=[%s]" % [
 		_stamp(), str(glantern.is_lantern_lit()), str(game.hud.prompt_text), str(game.hud.hint_text), str(game.hud.caption.text),
