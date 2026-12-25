@@ -1,0 +1,11 @@
+time=2026-12-25T07:07:11 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.79 ms physics=1.78 ms draw_calls=545 objects=806
+time=2026-12-25T07:07:25 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.95 ms physics=1.23 ms draw_calls=544 objects=894
+time=2026-12-25T07:07:39 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.53 ms physics=0.99 ms draw_calls=546 objects=985
+time=2026-12-25T07:07:53 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.70 ms physics=1.12 ms draw_calls=546 objects=1036
+time=2026-12-25T07:08:07 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.43 ms physics=1.28 ms draw_calls=546 objects=1036
+time=2026-12-25T07:08:21 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.52 ms physics=1.30 ms draw_calls=546 objects=1036
+time=2026-12-25T07:08:35 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.43 ms physics=1.03 ms draw_calls=547 objects=1037
+time=2026-12-25T07:08:49 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.46 ms physics=1.24 ms draw_calls=546 objects=1036
+time=2026-12-25T07:09:03 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.82 ms physics=1.18 ms draw_calls=546 objects=1036
+time=2026-12-25T07:09:17 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.86 ms physics=1.20 ms draw_calls=546 objects=1036
+time=2026-12-25T07:09:31 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.42 ms physics=1.20 ms draw_calls=546 objects=1036

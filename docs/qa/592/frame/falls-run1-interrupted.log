@@ -1,0 +1,66 @@
+=== falls start 15:00:22 cache_before=absent
+procs=272 cpu_load=30 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+pid=22412
+report 1 wall=15:00:57 report-1798210855.txt | time=2026-12-25T07:00:55 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 2 wall=15:01:11 report-1798210869.txt | time=2026-12-25T07:01:09 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 3 wall=15:01:25 report-1798210883.txt | time=2026-12-25T07:01:23 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 4 wall=15:01:39 report-1798210897.txt | time=2026-12-25T07:01:37 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 5 wall=15:01:52 report-1798210910.txt | time=2026-12-25T07:01:50 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 6 wall=15:02:06 report-1798210924.txt | time=2026-12-25T07:02:04 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 7 wall=15:02:21 report-1798210939.txt | time=2026-12-25T07:02:19 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 8 wall=15:02:35 report-1798210954.txt | time=2026-12-25T07:02:34 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+report 9 wall=15:02:51 report-1798210969.txt | time=2026-12-25T07:02:49 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/592-run/falls/data/saves/dev/starlight-hollow-adventure 
+Get-Process : Cannot find a process with the process identifier 22412.
+At C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\551-work\act551.ps1:47 char:6
++ $p = Get-Process -Id $Pid_ -ErrorAction Stop
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (22412:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+Get-Process : Cannot find a process with the process identifier 22412.
+At C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\551-work\act551.ps1:47 char:6
++ $p = Get-Process -Id $Pid_ -ErrorAction Stop
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (22412:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+Get-Process : Cannot find a process with the process identifier 22412.
+At C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\551-work\act551.ps1:47 char:6
++ $p = Get-Process -Id $Pid_ -ErrorAction Stop
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (22412:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+basename: missing operand
+Try 'basename --help' for more information.
+sed: can't read : No such file or directory
+report 10 wall=15:03:01  | 
+Get-Process : Cannot find a process with the process identifier 22412.
+At C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\551-work\act551.ps1:47 char:6
++ $p = Get-Process -Id $Pid_ -ErrorAction Stop
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (22412:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+Get-Process : Cannot find a process with the process identifier 22412.
+At C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\551-work\act551.ps1:47 char:6
++ $p = Get-Process -Id $Pid_ -ErrorAction Stop
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (22412:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+Get-Process : Cannot find a process with the process identifier 22412.
+At C:\Users\error\freebuff\projects\StarlightHollow\godot\build\qa\551-work\act551.ps1:47 char:6
++ $p = Get-Process -Id $Pid_ -ErrorAction Stop
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (22412:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+ 
+basename: missing operand
+Try 'basename --help' for more information.
+sed: can't read : No such file or directory
+report 11 wall=15:03:12  | 
+window_seconds=149
+cache_after=present
+procs=281 cpu_load=68 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+=== falls end 15:03:23

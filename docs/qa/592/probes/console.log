@@ -1,0 +1,47 @@
+=== windowed standing 20 ===
+windowed qa_568_o8_arch_pill exit=0 sec=18 stderr=0 :: QA qa_568_o8_arch_pill_packed: 12 check(s), 0 failure(s), 15 s
+windowed qa_568_o9_seed_pill exit=0 sec=14 stderr=0 :: QA qa_568_o9_seed_pill_packed: 9 check(s), 0 failure(s), 12 s
+windowed qa_568_o3_berry_line exit=0 sec=19 stderr=0 :: QA qa_568_o3_berry_line_packed: 9 check(s), 0 failure(s), 16 s
+windowed qa_568_o4_greet_cd exit=0 sec=29 stderr=0 :: QA qa_568_o4_greet_cd_packed: 9 check(s), 0 failure(s), 25 s
+windowed qa_568_o5_bell_hold exit=0 sec=30 stderr=0 :: QA qa_568_o5_bell_hold_packed: 13 check(s), 0 failure(s), 25 s
+windowed qa_540_prompt_order exit=0 sec=31 stderr=0 :: QA qa_540_prompt_order_packed: 24 check(s), 0 failure(s), 27 s
+windowed qa_541_cam_occluders exit=0 sec=137 stderr=0 :: QA qa_541_cam_occluders_packed: 11 check(s), 0 failure(s), 133 s
+windowed qa_571_l1_words_pills exit=0 sec=32 stderr=0 :: QA qa_571_l1_words_pills_packed: 15 check(s), 0 failure(s), 27 s
+windowed qa_571_l1_grove_pills exit=0 sec=21 stderr=0 :: QA qa_571_l1_grove_pills_packed: 11 check(s), 0 failure(s), 16 s
+windowed qa_571_l1_cove_chest exit=0 sec=19 stderr=0 :: QA qa_571_l1_cove_chest_packed: 11 check(s), 0 failure(s), 15 s
+windowed qa_571_l1_meadow_pills exit=0 sec=26 stderr=0 :: QA qa_571_l1_meadow_pills_packed: 17 check(s), 0 failure(s), 22 s
+windowed qa_571_l3_cut_speech exit=0 sec=23 stderr=0 :: QA qa_571_l3_cut_speech_packed: 15 check(s), 0 failure(s), 20 s
+windowed qa_571_l4_block_wording exit=0 sec=16 stderr=0 :: QA qa_571_l4_block_wording_packed: 15 check(s), 0 failure(s), 12 s
+windowed qa_571_l5_seed_whisk_target exit=0 sec=17 stderr=0 :: QA qa_571_l5_seed_whisk_target_packed: 10 check(s), 0 failure(s), 13 s
+windowed qa_571_l6_bell_field exit=0 sec=23 stderr=0 :: QA qa_571_l6_bell_field_packed: 10 check(s), 0 failure(s), 18 s
+windowed qa_574_a2_gone_target exit=0 sec=32 stderr=0 :: QA qa_574_a2_gone_target_packed: 23 check(s), 0 failure(s), 28 s
+windowed qa_574_a3_chirp_replaces_chirp exit=0 sec=25 stderr=0 :: QA qa_574_a3_chirp_replaces_chirp_packed: 14 check(s), 0 failure(s), 21 s
+windowed qa_574_a5_seed_aim_redirect exit=0 sec=18 stderr=0 :: QA qa_574_a5_seed_aim_redirect_packed: 11 check(s), 0 failure(s), 13 s
+windowed qa_574_a6_hold_timebase exit=0 sec=18 stderr=0 :: QA qa_574_a6_hold_timebase_packed: 6 check(s), 0 failure(s), 15 s
+windowed qa_576_b3_chirp_cuts_clip_chain exit=0 sec=21 stderr=0 :: QA qa_576_b3_chirp_cuts_clip_chain_packed: 14 check(s), 0 failure(s), 18 s
+=== windowed named 13 ===
+windowed qa_388_grove_speech exit=0 sec=60 stderr=0 :: QA qa_388_grove_speech_packed: 21 check(s), 0 failure(s), 56 s
+windowed qa_first_fifteen exit=1 sec=53 stderr=3753 :: QA qa_first_fifteen_packed: 21 check(s), 7 failure(s), 49 s
+windowed qa_playthrough_a exit=0 sec=101 stderr=0 :: QA qa_playthrough_a_packed: 25 check(s), 0 failure(s), 97 s
+windowed qa_complete_campaign exit=0 sec=356 stderr=0 :: QA qa_complete_campaign_packed: 112 check(s), 0 failure(s), 352 s
+windowed qa_opening_loop exit=1 sec=23 stderr=988 :: QA qa_opening_loop_packed: 7 check(s), 2 failure(s), 19 s
+windowed qa_331_perf exit=1 sec=24 stderr=448 :: QA qa_331_perf_packed: 7 check(s), 1 failure(s), 20 s
+windowed qa_331_stills exit=1 sec=35 stderr=656 :: QA qa_331_stills_packed: 24 check(s), 1 failure(s), 31 s
+windowed qa_356_cove_check exit=1 sec=32 stderr=432 :: QA qa_356_cove_check_packed: 90 check(s), 1 failure(s), 28 s
+windowed qa_feel exit=0 sec=31 stderr=0 :: QA qa_feel_packed: 13 check(s), 0 failure(s), 27 s
+windowed qa_587_book_prompt_sweep exit=0 sec=72 stderr=0 :: QA qa_587_book_prompt_sweep_packed: 75 check(s), 0 failure(s), 68 s
+windowed qa_587_book_prompt_stills exit=0 sec=24 stderr=0 :: QA qa_587_book_prompt_stills_packed: 7 check(s), 0 failure(s), 20 s
+windowed qa_534_whisk_clicks exit=0 sec=68 stderr=0 :: QA qa_534_whisk_clicks_packed: 59 check(s), 0 failure(s), 63 s
+windowed qa_591_start_control exit=0 sec=13 stderr=0 :: QA qa_591_start_control_packed: 7 check(s), 0 failure(s), 8 s
+=== headless 10 ===
+headless qa_568_o3_berry_line-headless exit=0 sec=10 stderr=0 :: QA qa_568_o3_berry_line_packed: 9 check(s), 0 failure(s), 8 s
+headless qa_553_d29_star_seed exit=0 sec=8 stderr=0 :: QA qa_553_d29_star_seed_packed: 19 check(s), 0 failure(s), 6 s
+headless qa_555_d30_named_front exit=0 sec=13 stderr=133 :: QA qa_555_d30_named_front_packed: 28 check(s), 0 failure(s), 10 s
+headless qa_555_d30_falls_berry exit=0 sec=13 stderr=0 :: QA qa_555_d30_falls_berry_packed: 23 check(s), 0 failure(s), 11 s
+headless qa_555_d31_named_clear exit=0 sec=9 stderr=0 :: QA qa_555_d31_named_clear_packed: 17 check(s), 0 failure(s), 6 s
+headless qa_556_d32_back_turn exit=0 sec=55 stderr=133 :: QA qa_556_d32_back_turn_packed: 41 check(s), 0 failure(s), 53 s
+headless qa_556_d33_small_solid exit=0 sec=16 stderr=0 :: QA qa_556_d33_small_solid_packed: 20 check(s), 0 failure(s), 13 s
+headless qa_560_d34_cove_pill exit=0 sec=9 stderr=0 :: QA qa_560_d34_cove_pill_packed: 16 check(s), 0 failure(s), 7 s
+headless qa_560_d35_hourglass_hint exit=0 sec=18 stderr=0 :: QA qa_560_d35_hourglass_hint_packed: 20 check(s), 0 failure(s), 16 s
+headless qa_560_d36_berry_caption exit=0 sec=12 stderr=0 :: QA qa_560_d36_berry_caption_packed: 18 check(s), 0 failure(s), 10 s
+=== PROBES DONE ===

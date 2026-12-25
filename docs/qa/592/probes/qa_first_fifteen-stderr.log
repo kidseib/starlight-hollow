@@ -1,0 +1,48 @@
+ERROR: FAIL: Holding the Leafwhisk frees Mossy Puff on the route
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:113)
+       [2] _frames (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:244)
+ERROR: FAIL: The Leafwhisk is put away when the rescue ends
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:118)
+       [2] _frames (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:244)
+ERROR: FAIL: The route wakes the first sunbeam
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:130)
+       [2] _walk_to (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:804)
+       [3] _frames (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:244)
+ERROR: FAIL: Three sunbeams complete the opening on the route
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:155)
+       [2] _real_zap_at (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:28)
+       [3] _frames (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:244)
+ERROR: FAIL: The timed route carries all three sunbeams
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:156)
+       [2] _real_zap_at (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:28)
+       [3] _frames (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:244)
+ERROR: FAIL: The Grove arch is open at the end of the route
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:170)
+       [2] _walk_to (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:804)
+       [3] _frames (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:244)
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:589)
+       [1] _run (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:112)
+       [2] _scenario (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:33)
+       [3] _route_from_control (C:/Users/error/freebuff/build/qa/592/probes/work/qa_first_fifteen_packed.gd:187)
+       [4] _capture (C:/Users/error/freebuff/build/qa/592/probes/work/qa_base.gd:578)

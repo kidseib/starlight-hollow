@@ -1,0 +1,11 @@
+time=2026-12-25T06:57:44 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.62 ms physics=1.53 ms draw_calls=905 objects=1246
+time=2026-12-25T06:57:58 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.69 ms physics=1.65 ms draw_calls=905 objects=1336
+time=2026-12-25T06:58:13 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.56 ms physics=1.56 ms draw_calls=907 objects=1428
+time=2026-12-25T06:58:27 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=59.0 process=16.65 ms physics=1.41 ms draw_calls=907 objects=1480
+time=2026-12-25T06:58:42 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.87 ms physics=1.39 ms draw_calls=907 objects=1480
+time=2026-12-25T06:58:56 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.82 ms physics=0.29 ms draw_calls=907 objects=1480
+time=2026-12-25T06:59:11 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.90 ms physics=1.55 ms draw_calls=907 objects=1480
+time=2026-12-25T06:59:25 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.78 ms physics=0.35 ms draw_calls=907 objects=1480
+time=2026-12-25T06:59:40 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.79 ms physics=2.02 ms draw_calls=907 objects=1480
+time=2026-12-25T06:59:54 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.82 ms physics=0.57 ms draw_calls=907 objects=1480
+time=2026-12-25T07:00:09 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 fps=60.0 process=16.54 ms physics=1.31 ms draw_calls=907 objects=1480
