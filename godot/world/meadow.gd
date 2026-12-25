@@ -92,6 +92,12 @@ var honey_intro := 0.0
 var honey_sneeze := 0.0
 var navigation := Vector3.INF
 var guide_time := 0.0
+## 593 (item 7): the last guide line that Listen (R) spoke and when; R again
+## inside REPLAY_GUIDE_HOLD_MS keeps the guide on screen instead of restarting
+## the same voice clip.
+const REPLAY_GUIDE_HOLD_MS := 8000
+var _replay_guide_text := ""
+var _replay_guide_msec := 0
 ## 495: first-puzzle guide state. The HUD card starts on the load-in frame;
 ## the one-time controls hint waits until the lantern/Moss speech is quiet.
 var first_guide_hint_pending := false
@@ -1334,7 +1340,7 @@ func _replay() -> void:
 	if is_instance_valid(close_lesson) and close_lesson.position.distance_to(explorer.position) < 3.5:
 		close_lesson.replay()
 		return
-	_guide()
+	_guide(true, true)
 
 
 func _speak(clip: AudioStream, caption: String, force := false) -> void:
@@ -3811,7 +3817,7 @@ func _migrate_opening_ask() -> void:
 	progress.write()
 
 
-func _guide(speak := true) -> void:
+func _guide(speak := true, from_replay := false) -> void:
 	if _opening_arc() and island.id != "words":
 		return
 	var line: Array
@@ -3863,6 +3869,15 @@ func _guide(speak := true) -> void:
 		line = catalog.lines.explore
 	guide_time = 5.0
 	if speak:
+		# 593 (item 7): R on the same guide line inside the hold keeps the line
+		# on screen and never restarts its clip (578 walk: twice in 4 s).
+		if from_replay and line.size() >= 2:
+			var now := Time.get_ticks_msec()
+			if str(line[1]) == _replay_guide_text and now - _replay_guide_msec < REPLAY_GUIDE_HOLD_MS:
+				_replay_guide_msec = now
+				return
+			_replay_guide_text = str(line[1])
+			_replay_guide_msec = now
 		_record(line)
 
 

@@ -362,7 +362,7 @@ func _process(delta: float) -> void:
 			if float(done["age"]) >= float(done["dur"]):
 				star_flights.remove_at(i)
 				_land_star(done)
-	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled
+	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled and not startup_cover()
 	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
 		_fit_caption_card()
@@ -639,6 +639,13 @@ func advance_caption() -> void:
 		caption_time = 0.05
 
 
+## 593 (item 9): true while the launch title (the loading splash on the warm-up
+## veil) is still up or fading. The HUD waits instead of painting under it, so
+## the task card never ghosts through the fading title.
+func startup_cover() -> bool:
+	return get_node_or_null("FirstViewWarmupVeil") != null
+
+
 func _draw() -> void:
 	# The warmup runs before the explorer becomes active, so this must sit above
 	# the gameplay guard: the whole point is to rasterize HUD glyphs on the
@@ -656,6 +663,8 @@ func _draw() -> void:
 		for pickup_size in range(22, 41):
 			draw_string(pickup_font, Vector2(24, 170 + pickup_size), pickup_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pickup_size, Color.WHITE)
 	if not is_instance_valid(explorer) or not explorer.active:
+		return
+	if startup_cover():
 		return
 	if is_instance_valid(start_card) and start_card.visible:
 		return

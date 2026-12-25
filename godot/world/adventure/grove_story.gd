@@ -20,7 +20,7 @@ const RESCUES := {
 ## 523: the Listen key (R / pad Y / touch note) beside a sleeping Letterling
 ## gives this rescue hint and pulses the spot, never a lesson replay.
 const RESCUE_HINTS := {
-	"grove-letter-s": "The letter S sleeps in the vines. Pick the Leafwhisk, then zap the letter S free.",
+	"grove-letter-s": "The letter S sleeps in the vines. Press Q for the Leafwhisk, then Click: free the letter S.",
 	"grove-letter-u": "The letter U sleeps under the log. Step on the wooden lever to free the letter U.",
 	"grove-letter-n": "The letter N waits on the cap. Hop onto the spring cap to free the letter N.",
 }
@@ -273,14 +273,14 @@ func _build_rescue_markers() -> void:
 ## (or its lever / spring cap) is close enough that this is the hint the child
 ## meant, so the river of lesson replay stays out of the way.
 func listen(at: Vector3) -> bool:
-	if not is_instance_valid(quest) or quest.complete:
+	if not is_instance_valid(quest):
 		return false
 	var best := ""
 	var best_gap := LISTEN_REACH
+	var best_done := ""
+	var done_gap := LISTEN_REACH
 	for id: String in entries:
 		var entry: Dictionary = entries[id]
-		if entry.done:
-			continue
 		var node: Node3D = entry.node
 		if not is_instance_valid(node):
 			continue
@@ -290,10 +290,20 @@ func listen(at: Vector3) -> bool:
 			if entry.has(key) and is_instance_valid(entry[key]):
 				var tgap: Vector3 = at - (entry[key] as Node3D).global_position
 				flat = minf(flat, Vector2(tgap.x, tgap.z).length())
+		if entry.done:
+			# 593 (item 7): beside a completed Letterling R gives the next
+			# useful hint instead of falling through to the guide line.
+			if flat < done_gap:
+				done_gap = flat
+				best_done = id
+			continue
 		if flat < best_gap:
 			best_gap = flat
 			best = id
 	if best.is_empty():
+		if not best_done.is_empty():
+			narrated.emit(["", _next_rescue_hint()])
+			return true
 		return false
 	if quest.definition.get("ordered", false) and best != _next_letter():
 		var next_id := _next_letter()
@@ -311,6 +321,23 @@ func listen(at: Vector3) -> bool:
 		(chosen.marker as Node3D).visible = true
 	narrated.emit(["", str(RESCUE_HINTS.get(best, "Zap the sleepy letter free."))])
 	return true
+
+
+## 593 (item 7): the next useful hint once the Letterling you stand beside is
+## already free: carry to the arch, the next letter, or the seed/arch after.
+func _next_rescue_hint() -> String:
+	if quest.complete:
+		if is_waiting_for_star():
+			return "The Sun Arch is awake. Find the Star Seed beyond it."
+		if save.story.get("star-shard", false):
+			return "Take the Star Seed through the meadow arch."
+		return "Explore Letterleaf Grove."
+	if not quest.carrying.is_empty():
+		return "Place the letter %s in the Sun Arch first." % quest.carrying_label()
+	var next_id := _next_letter()
+	if not next_id.is_empty() and quest.item_specs.has(next_id):
+		return "Find the letter %s next." % str(quest.item_specs[next_id].get("label", next_id))
+	return "Explore Letterleaf Grove."
 
 
 func _build_prop(id: String, entry: Dictionary) -> void:

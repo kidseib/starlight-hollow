@@ -125,6 +125,9 @@ TESTS=(
   "flow_380|window|tools/qa/qa_380_flow.gd"
   "flow_386|window|tools/qa/qa_386_flow.gd"
   "start_control|window|tools/qa/qa_591_start_control.gd"
+  "audit593_verbs|window|tools/qa/qa_593_verbs.gd"
+  "audit593_r_hint|window|tools/qa/qa_593_r_hint.gd"
+  "audit593_splash|window|tools/qa/qa_593_start_splash.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
