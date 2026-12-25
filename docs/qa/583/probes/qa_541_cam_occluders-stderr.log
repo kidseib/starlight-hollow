@@ -1,0 +1,7 @@
+ERROR: FAIL: falls: the chase camera enters no solid scenery mesh (1 poses inside, 1 meshes: @Node3D@6698/@Node3D@7622/@MeshInstance3D@7625 x1 [no body parent=@Node3D@7622 grand=@Node3D@6698 kin=["island-arch", "@MeshInstance3D@7623", "@MeshInstance3D@7624", "@MeshInstance3D@7625", "@MeshInstance3D@7626", "@Label3 aabb=(0.00,2.46,4)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/583/probes/work/qa_base.gd:589)
+       [1] _sweep (C:/Users/error/freebuff/build/qa/583/probes/work/qa_541_cam_occluders_packed.gd:469)
+       [2] _scenario (C:/Users/error/freebuff/build/qa/583/probes/work/qa_541_cam_occluders_packed.gd:218)
+       [3] _seconds (C:/Users/error/freebuff/build/qa/583/probes/work/qa_base.gd:250)

@@ -1,0 +1,10 @@
+=== windowed ===
+windowed qa_568_o8_arch_pill exit=0 sec=18 stderr=0 :: QA qa_568_o8_arch_pill_packed: 12 check(s), 0 failure(s), 15 s
+windowed qa_568_o9_seed_pill exit=0 sec=15 stderr=0 :: QA qa_568_o9_seed_pill_packed: 9 check(s), 0 failure(s), 12 s
+windowed qa_568_o3_berry_line exit=0 sec=19 stderr=0 :: QA qa_568_o3_berry_line_packed: 9 check(s), 0 failure(s), 16 s
+windowed qa_568_o4_greet_cd exit=0 sec=29 stderr=0 :: QA qa_568_o4_greet_cd_packed: 9 check(s), 0 failure(s), 25 s
+windowed qa_568_o5_bell_hold exit=0 sec=30 stderr=0 :: QA qa_568_o5_bell_hold_packed: 13 check(s), 0 failure(s), 26 s
+windowed qa_540_prompt_order exit=0 sec=31 stderr=0 :: QA qa_540_prompt_order_packed: 24 check(s), 0 failure(s), 27 s
+windowed qa_541_cam_occluders exit=1 sec=144 stderr=829 :: QA qa_541_cam_occluders_packed: 11 check(s), 1 failure(s), 139 s
+windowed qa_571_l1_words_pills exit=0 sec=33 stderr=0 :: QA qa_571_l1_words_pills_packed: 15 check(s), 0 failure(s), 29 s
+windowed qa_571_l1_grove_pills exit=0 sec=21 stderr=0 :: QA qa_571_l1_grove_pills_packed: 11 check(s), 0 failure(s), 17 s

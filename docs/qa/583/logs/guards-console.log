@@ -1,0 +1,4 @@
+windowed qa_579_vines_pointer exit=0 sec=13 stderr=0 :: QA qa_579_vines_pointer_packed: 12 check(s), 0 failure(s), 10 s
+windowed qa_581_hud_legibility exit=0 sec=31 stderr=0 :: QA qa_581_hud_legibility_packed: 19 check(s), 0 failure(s), 28 s
+windowed qa_581_captions_clear exit=0 sec=33 stderr=0 :: QA qa_581_captions_clear_packed: 17 check(s), 0 failure(s), 29 s
+windowed qa_581_book_named_click exit=0 sec=29 stderr=0 :: QA qa_581_book_named_click_packed: 23 check(s), 0 failure(s), 25 s
