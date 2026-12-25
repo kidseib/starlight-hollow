@@ -3,16 +3,21 @@
 24 December 2026. Branch `godot-development`, start HEAD `6bb2764` (579 record,
 tree clean and level with origin). Code, guards and stills commit **`3720e92`**
 ("581: legible HUD at 1200x690, captions clear of the prompt, book named click
-in both views"); this record follows in a second commit. `godot/VERSION` stays
+in both views"); `godot/tools/qa/qa_238_secrets.gd` (the `finds` prompt rule)
+and its logs followed in **`2429bf5`**; the record draft is `4518752` and the
+suite numbers are in `a92772d`. `godot/VERSION` stays
 `godot-alpha.11.75`. No export, no build, nothing on the Desktop changed. The
 playable compare build is still
 `C:\Users\error\Desktop\StarlightHollow-11.97-2026-12-24` (source `a25e393`).
-`1051e69`/`a25e393` (11.97) and `6bb2764` have the same HUD and caption code;
-the book redirect line on `6bb2764` is
+`1051e69`/`a25e393` (11.97) and `6bb2764` have the same caption code, but not
+the same HUD code: `6bb2764` carries 579's reticle change (clear dot 3.2 → 4.4
+px on ink 8 → 10, ring 4.6 → 6.0 px at 2.0 → 2.4 wide, centre 1.2 → 1.6 px,
+alphas 0.55/0.55/0.35 → 0.62/0.72/0.50). The three 581 guards never inspect the
+reticle, and the book redirect line on `6bb2764` is
 `if named != null and named != target and (target != null or third_person or aim_blocked):`,
 where 11.97 had `... or (third_person and aim_blocked))` (stricter, so the
-first-person dead press is the same or worse there). A red count on `6bb2764`
-for these three guards is therefore a red count on 11.97's code too.
+first-person dead press is the same or worse there). The old red counts were
+measured on `6bb2764`; they were not re-run on 11.97's exact code.
 
 Items 3, 4 and 5 of `docs/qa/578-walk-11.97.md` §4. Items 1 and 2 (aim on
 quest objects, opening vines beacon) from 579 are untouched: `audit579_aim` and
@@ -27,15 +32,22 @@ was 0.875 alpha, with no outline:
 
 | What | Old (`6bb2764`) | New |
 |---|---|---|
-| Prompt font | 17 px | 21 px (23 px in first person / pad) |
-| Control strip font | 16 px | 18 px (22 px pad/touch) |
+| Prompt font | 17 px | 21 px (23 px when `large_ui` is on) |
+| Control strip font | 16 px | 18 px (22 px when `large_ui` is on or in the movement practice) |
 | Adventure card title/goal/status | 20/16/17 px | 22/19/19 px |
-| Guide card objective/step/prompt | 21/19/19 px | 23/22/20 px (compact 22/21/19/20) |
+| Guide card objective/step/prompt | 21/19/19 px | title 23, objective 22, step 20, prompt 20 px (compact 22/21/19/20) |
 | Text outline | none | 4 px `#181a2c` under every `_text()` draw |
 | Badge fill alpha | 0.875 (`#25273e` at `de`) | 0.949 (`#25273ef2`) |
-| Badge rim / height / side pad | `#8b7ba3` / 38 px / 32 px | `#8b7ba3` / 42 px / 40 px |
+| Badge rim / height / side pad | `#726582` / 38 px / 32 px | `#8b7ba3` / 42 px / 40 px |
 | Prompt text worst contrast over white | 7.69:1 | 9.81:1 |
-| Tally chip / streak | 21 px / small | 24 px / 20 px, chip moved to `(size.x-82, 52)` |
+| Tally chip / streak | 22 px / 18 px | 24 px / 20 px, chip moved to `(size.x-82, 52)` |
+
+`PROMPT_FONT_LARGE` (23 px) is used only when the `large_ui` comfort setting is
+on (`hud.gd:804`); `CONTROL_FONT_LARGE` (22 px) is used when `large_ui` is on
+or the one-time movement practice is active (`practice_step >= 0`, `hud.gd:808`).
+The badge rim colour changed from `#726582` to `#8b7ba3` (new `BADGE_RIM`;
+the `_badge` draw and the guide prompt now use it, while the adventure card
+and the other panels still use `#726582`).
 
 Measured on the grabbed 1200x690 frame (guard `audit581_hud`, caption hidden so
 no caption text is counted): prompt badge 216x38 → 267x42, glyph strokes 187 →
@@ -47,7 +59,7 @@ no caption text is counted): prompt badge 216x38 → 267x42, glyph strokes 187 �
 New named constants in `hud.gd` (`PROMPT_FONT`, `CONTROL_FONT`,
 `CARD_TITLE_FONT`, `CARD_GOAL_FONT`, `CARD_STATUS_FONT`, `TALLY_FONT`,
 `STREAK_FONT`, `WHISK_CHIP_FONT`, `TEXT_OUTLINE_SIZE`, `TEXT_OUTLINE`,
-`BADGE_HEIGHT`, `BADGE_PAD_X`), `_text()` draws a dark outline then the
+`BADGE_HEIGHT`, `BADGE_PAD_X`, `BADGE_RIM`), `_text()` draws a dark outline then the
 string, the prompt and control badges grow to 42 px with 40 px side pad, the
 badge fill is denser, the adventure card is 22/19/19 px (104 px tall) and the
 guide card is one step larger. The prompt badge centre stays at
@@ -159,15 +171,17 @@ pill `Click  read the celebration book`, block `''`, ray `none`, named target
 found, `current_target` not the post, **opened=false**. This is the 578 dead
 press (the walk stood about 0.6 m from the book after two presses).
 
-A scratch sweep (504 cases: 3 views × 6 distances × 28 aim offsets; scratch
-probe now deleted) found the hit pattern on `6bb2764`: 15/504 dead presses,
-all first person at r = 0.30–0.60 m. In third person every pill-Click case
+A scratch sweep probe (now deleted; its counts cannot be rechecked) reported
+first-person dead presses on `6bb2764`. In third person every pill-Click case
 already opened the book. Not fixed and left as it is (per "do not weaken
-`named_click_block`"): third person at r ≤ 0.6 m aiming at the book can show
-`↻  Turn to the celebration book` while the raw ray hits the box and a press
-still opens it (81/504 cases), because the child-facing-to-base-anchor rule
-fails that close; the wording is stricter than the press there, never
-dead.
+`named_click_block`"): in third person close to the book aiming at it, the
+pill can show `↻  Turn to the celebration book` while the raw ray hits the box
+and a press still opens it, because the child-facing-to-base-anchor rule fails
+that close; the wording is stricter than the press there, never dead. The 582
+audit's own probe (54 cases, `docs/qa/582-audit-581.md` check 3) measured that
+mismatch: 19 Turn-pill cases where the press opens, 28 Click-pill cases that
+open, 0 dead Click presses, `cam_dot` 0.989–0.999 and `child_dot` 0.455 or
+less.
 
 ### Fix
 
@@ -262,9 +276,8 @@ Entries named for this piece, with their real counts from the same run:
 
 `qa_534_whisk_clicks` is **not green in this run: it did not run**. The script
 `godot/tools/qa/qa_534_whisk_clicks.gd` exists but it is not listed in
-`godot/tools/qa/run_suite.sh`, so the suite has no entry or log for it. The
-section 6 line that lists `qa_534_whisk_clicks` as having run green is wrong
-for this run.
+`godot/tools/qa/run_suite.sh`, so the suite has no entry or log for it.
+Section 6 records that it did not run.
 
 ## 6. What could not be proven
 
@@ -272,11 +285,11 @@ for this run.
   playable is 11.97 (`a25e393`). The proof rests on the three windowed guards
   and their stills; how the new sizes feel by eye at 1200x690, or with a real
   mouse at the book in real play, was not measured.
-- **The 0.30–0.60 m first-person dead-press range as a walk path.** The guard
-  presses at 2.4 m in first person from the side; the sweep covered
-  0.30–0.60 m but the guard does not. The fix is view-wide, not distance-wide.
-- **The third-person close-range wording mismatch** (r ≤ 0.6 m: pill says
-  Turn while the raw press opens) is observed, unchanged and not guarded.
+- **The close first-person dead-press range as a walk path.** The guard
+  presses at 2.4 m in first person from the side; the deleted scratch sweep's
+  distances cannot be rechecked. The fix is view-wide, not distance-wide.
+- **The third-person close-range wording mismatch** (pill says Turn while the
+  raw press opens) is observed, unchanged and not guarded.
 - **Touch and pad layouts.** The caption margin, badge lifts and larger fonts
   have touch/pad values in `hud.gd`; no touch or gamepad run was made.
 - **Guide card width growth** (larger guide fonts) was checked for overlap at
@@ -287,17 +300,20 @@ for this run.
   updated or run; they will fail or log wrongly if run as they are. The copy of
   that rule inside `qa_238_secrets.gd` (suite alias `finds`) was updated to the
   new rule (section 2).
-- **`qa_445_look_cuts_3`, `qa_534_whisk_clicks`, `audit579_aim`,
-  `audit579_pointer`** ran green (section 5); no other standing probe was
-  changed.
+- **`qa_445_look_cuts_3`, `audit579_aim`, `audit579_pointer`** ran green
+  (section 5); `qa_534_whisk_clicks` did not run (section 5); no other standing
+  probe was changed.
 - **Sound, touch, gamepad, Ally hardware and uncapped frame time** were not
   tested in this piece.
 
 ## 7. State
 
-- Code, guards, `.uid`s, stills and logs: commit `3720e92` on
-  `godot-development`, pushed.
-- This record in the following commit.
+- Code, guards, `.uid`s and stills: commit `3720e92` on `godot-development`,
+  pushed.
+- `godot/tools/qa/qa_238_secrets.gd` and its logs
+  (`docs/qa/581/logs/new-finds.log`, `suite-run1-finds-old-rule.log`) came in
+  `2429bf5`, pushed.
+- This record draft `4518752` and the suite numbers in `a92772d`, pushed.
 - Scratch removed: `qa_581_probe_tmp.gd`, `qa_581_sweep_tmp.gd` (+ `.uid`),
   `_save581.json`; old-tree worktree `C:\Users\error\freebuff\build\qa\581-old`
   removed (`git worktree prune` left two older foreign worktree entries
@@ -313,5 +329,5 @@ suite. Open for the next piece: a hand walk on a build with `3720e92` to check
 the new HUD by eye at 1200x690 (Meadow, Peaks, Hollow, with a caption up), the
 book press by mouse in first person beside the book, and the guide card width
 in the other lands. Also decide whether the three old "caption hides prompt"
-probes get retired or updated, and whether the third-person ≤ 0.6 m wording
-gets a turn-then-click line that matches the raw press.
+probes get retired or updated, and whether the third-person close-range
+wording gets a turn-then-click line that matches the raw press.
