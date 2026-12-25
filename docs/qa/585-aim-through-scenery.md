@@ -78,7 +78,7 @@ exit 0; logs in `docs/qa/585/probes/`):
 
 | probe | checks / failures |
 |---|---|
-| `qa_491_3p_aim` (suite) | see suite |
+| `qa_491_3p_aim` (suite) | 41 / 0 |
 | `qa_512_mossy_aim` | 1 / 0 |
 | `qa_534_whisk_clicks` (not in suite) | 59 / 0 |
 | `qa_537_sluice_aim` | 26 / 0 |
@@ -100,11 +100,28 @@ exit 0; logs in `docs/qa/585/probes/`):
 | `qa_571_l5_seed_whisk_target` | 10 / 0 |
 | `qa_574_a2_gone_target` | 23 / 0 |
 | `qa_574_a5_seed_aim_redirect` | 11 / 0 |
-| `qa_third_person` (suite, headless) | see suite |
+| `qa_third_person` (suite, headless) | 53 / 0 |
 
 ## 4. Full clean-tree suite
 
-SUITE_PLACEHOLDER
+Full suite on the clean tree at commit `743a665` (the code, guard, stills and
+probe logs; only this record and the suite logs were added after the run).
+Command from `godot/`: `powershell -NoProfile -ExecutionPolicy Bypass -File
+tools/qa/windows/qa.ps1 -Out build/qa/585-suite`. Summary in
+`docs/qa/585/suite/suite-summary.txt`:
+
+- commit `743a66514cb1daa4321fe5220b93d2b42be87a0a`
+- `tree=clean`
+- entries 109
+- pass lines 4804
+- fail lines 0
+- exit 0
+- verdict SUITE PASSED
+
+Suite runs of the required and click probes (logs in `docs/qa/585/suite/`):
+`audit585_assist` 20/0, `audit579_aim` 21/0, `audit579_pointer` 12/0,
+`audit581_book` 23/0, `audit581_hud` 19/0, `audit581_captions` 17/0,
+`aim_491` 41/0, `third_person` 53/0, `audit574_a2` 23/0, `audit574_a5` 11/0.
 
 ## 5. Stills
 
