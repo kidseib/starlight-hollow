@@ -64,24 +64,36 @@ func _scenario() -> void:
 		err_at, running, turn_puffs - puffs_before_turn, run_puffs - turn_puffs])
 	_check(turn_ms > 0 and turn_ms < 600, "the camera settles a sharp turn in %d ms" % turn_ms)
 
-	# A turn on the pad's look path: a full right stick (2.1 rad/s, the pad
-	# step) for three quarters of a second.
+	# A turn on the pad's look path: a full right stick for three quarters of a
+	# second, the same `_look(stick * delta * 2.1)` call the gamepad path makes.
+	# 596: `_look` applies the comfort sensitivity, so the printed angle is the
+	# yaw actually turned (1.57 rad at sensitivity 1.0, 3.14 rad at the 594
+	# default 2.0), not the 2.1 rad/s stick input alone.
 	Input.action_press("forward")
 	await _seconds(0.8)
 	var pad_puffs: int = _counter("puff_events")
-	var pad_turned := 0.0
+	var pad_yaw0: float = ex.rotation.y
 	for i in 45:
 		ex._look(Vector2((1.0 / 60.0) * 2.1, 0))
-		pad_turned += (1.0 / 60.0) * 2.1
 		await physics_frame
 		if i == 20:
 			await _capture("06-pad-turn")
+	var pad_turned := absf(angle_difference(pad_yaw0, ex.rotation.y))
 	Input.action_release("forward")
-	print("FEEL pad_turn %.2f rad puffs=%d" % [pad_turned, _counter("puff_events") - pad_puffs])
+	print("FEEL pad_turn %.2f rad puffs=%d sensitivity=%.2f" % [pad_turned, _counter("puff_events") - pad_puffs, ex.sensitivity])
 	_check(_counter("puff_events") > pad_puffs, "a pad-speed turn makes a dust puff")
 
 	# Land: jump, wait for the land, then read the camera's dip and the time it
 	# takes to return to its standing height.
+	# 596: the chase camera's height is `head + CAM_HEIGHT * _cam_safe`, and the
+	# boom eases back out (CAM_EXTEND_RATE) after a turn or a run pulls it in, so
+	# the pre-jump height can still be 2-3 cm below the settled height and can
+	# extend further while she is in the air. Measuring the dip against the
+	# settled height AT THE LANDING SPOT (read after the landing, once the camera
+	# and the boom have stopped) measures the real dip; the old pre-jump sample
+	# mixed the boom's extension into it (at the 11.102 spot `_cam_safe` 0.987 ->
+	# 1.000 during the jump shrank the reading 0.054 -> 0.027). The pre-jump
+	# height is kept in the log as `cam_rest_pre`.
 	await _seconds(0.8)
 	var cam_rest: float = ex.camera.global_position.y
 	var lr_before: int = _counter("land_rumbles")
@@ -95,14 +107,14 @@ func _scenario() -> void:
 		if landed_at[0] != 0:
 			break
 	var cam_min: float = ex.camera.global_position.y
-	var land_ms := -1
-	var land_frames := 0
 	var min_scale := 1.0
 	var min_dip := 0.0
 	var dust_at_land := false
 	var clip_at_land := ""
 	var draws_peak := 0
 	var prims_peak := 0
+	var samples_y: Array[float] = []
+	var samples_ms: Array[int] = []
 	for i in 150:
 		await physics_frame
 		draws_peak = maxi(draws_peak, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
@@ -110,25 +122,42 @@ func _scenario() -> void:
 		cam_min = minf(cam_min, ex.camera.global_position.y)
 		min_scale = minf(min_scale, ex.body.scale.y)
 		min_dip = minf(min_dip, ex.landing_dip)
+		samples_y.append(ex.camera.global_position.y)
+		samples_ms.append(Time.get_ticks_msec() - landed_at[0])
 		if i < 12:
 			dust_at_land = dust_at_land or ex.get_node_or_null("LandDust").emitting
 			clip_at_land = ex.current_clip
-		if i > 6 and absf(ex.camera.global_position.y - cam_rest) < 0.02:
-			land_ms = Time.get_ticks_msec() - landed_at[0]
+		# Record the whole land, then read the settled height at the landing
+		# spot: stop once the dip is spent and the camera and boom have held
+		# still for five frames (596).
+		if i > 6 and ex.landing_dip == 0.0 and samples_y.size() >= 5:
+			var span := 0.0
+			for j in range(samples_y.size() - 5, samples_y.size()):
+				span = maxf(span, absf(samples_y[j] - samples_y[j - 1]))
+			if span < 0.0002:
+				break
+	var cam_rest_land: float = samples_y[samples_y.size() - 1]
+	var land_ms := -1
+	var land_frames := 0
+	# Same settle rule as before (within 2 cm of rest, not before frame 8), now
+	# against the settled height at the landing spot.
+	for i in range(7, samples_y.size()):
+		if absf(samples_y[i] - cam_rest_land) < 0.02:
+			land_ms = samples_ms[i]
 			land_frames = i + 1
 			break
 	# 591: name the sample count and the frame time, and record the camera and
 	# dip offset left at the end of the window, so a settle time is measured and
 	# a missing settle shows what the camera actually did.
-	var cam_end_err: float = ex.camera.global_position.y - cam_rest
+	var cam_end_err: float = ex.camera.global_position.y - cam_rest_land
 	var dip_end: float = ex.landing_dip
 	var frame_ms := 1000.0 / maxf(float(Engine.physics_ticks_per_second), 0.001)
 	var avg_frame_ms := (float(land_ms) / float(land_frames)) if land_ms > 0 and land_frames > 0 else -1.0
-	print("FEEL land settle_ms=%d settle_frames=%d frame_ms=%.1f avg_frame_ms=%.1f cam_dip=%.3f cam_end_err=%.3f dip_end=%.3f clip=%s scale_min=%.3f dip_min=%.3f dust=%s" % [land_ms,
-		land_frames, frame_ms, avg_frame_ms, cam_rest - cam_min, cam_end_err, dip_end,
-		clip_at_land, min_scale, min_dip, str(dust_at_land)])
+	print("FEEL land settle_ms=%d settle_frames=%d frame_ms=%.1f avg_frame_ms=%.1f cam_dip=%.3f cam_end_err=%.3f dip_end=%.3f clip=%s scale_min=%.3f dip_min=%.3f dust=%s cam_rest_pre=%.4f cam_rest_land=%.4f samples=%d" % [land_ms,
+		land_frames, frame_ms, avg_frame_ms, cam_rest_land - cam_min, cam_end_err, dip_end,
+		clip_at_land, min_scale, min_dip, str(dust_at_land), cam_rest, cam_rest_land, samples_y.size()])
 	_check(land_ms > 0 and land_ms < 500, "the camera settles a land in %d ms (%d frames)" % [land_ms, land_frames])
-	_check(cam_rest - cam_min > 0.03, "the chase camera dips %.3f m on a land" % (cam_rest - cam_min))
+	_check(cam_rest_land - cam_min > 0.03, "the chase camera dips %.3f m on a land" % (cam_rest_land - cam_min))
 	_check(min_scale < 0.98, "the body squashes to %.3f on a land" % min_scale)
 	print("FEEL dust particles=%d draws %d->%d prims %d->%d" % [ex.dust.amount, draws_rest, draws_peak, prims_rest, prims_peak])
 	_check(_counter("land_rumbles") == lr_before + 1,

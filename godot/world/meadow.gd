@@ -878,7 +878,12 @@ func _warm_hidden_views() -> void:
 		if skip_label_warm:
 			break
 		var label := node as Label3D
-		if label == null or label.text.is_empty():
+		# 596: a travel or a scene rebuild during the sweep detaches the old
+		# island, so a label in this snapshot can be gone or out of the tree by
+		# the time the loop reaches it (`qa_571_l1_words_pills` waited on the
+		# warmup while it travelled to Storysong Glade and logged four
+		# `!is_inside_tree()` errors here). Skip it instead of touching it.
+		if label == null or not is_instance_valid(label) or not label.is_inside_tree() or label.text.is_empty():
 			continue
 		labels_seen += 1
 		labels_warmed += 1
@@ -893,7 +898,8 @@ func _warm_hidden_views() -> void:
 		warm_camera.look_at(at, Vector3.UP)
 		warm_camera.current = true
 		await get_tree().process_frame
-		label.text = text_was
+		if is_instance_valid(label) and label.is_inside_tree():
+			label.text = text_was
 	# The four story beats are seen from close up and at angles the wide ring
 	# does not cover: under the golden bud looking up, in front of the Grove
 	# arch and the lesson board. Render those exact close views while the veil
