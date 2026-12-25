@@ -1,0 +1,3 @@
+=== gl retry start 22:49:08
+gl2 exit=0 stderr=0 START294 summary tag=gl first_frame_ms=27092 enter_ms=27174 control_ms=33107 veil_ms=2125 frames=573 mean_dt_ms=58.25 worst_dt_ms=21330.87 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00
+=== BOOTS2 DONE 22:49:49

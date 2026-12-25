@@ -1,0 +1,1114 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=160
+CACHE221 miss zone=meadow mem_mb=177.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+PERF control total=0 veil=-1 started=5590
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+SPEECH388 park clip=opening-one-21bd69ea playing=story-open-three
+PERF opening_found total=1.9 tree=0.1 nav=0.0 line=1.5 status=0.3
+SPEECH388 drop clip=opening-one-21bd69ea playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-two-8bf026f4 playing=story-open-three
+PERF opening_found total=2.5 tree=0.1 nav=0.0 line=2.0 status=0.4
+SPEECH388 drop clip=opening-two-8bf026f4 playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-three-addf58c5 playing=story-open-three
+PERF opening_found total=2.8 tree=0.1 nav=0.0 line=2.3 status=0.5
+SPEECH388 drop clip=opening-three-addf58c5 playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-grove-c5a4a514 playing=story-open-three
+PERF opening_complete total=2.9 tree=0.0 cheer=0.4 line=1.7 visibility=0.7 bloom=0.0
+SPEECH388 drop clip=physical-prompt-meadow-shape playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=praise-47aa2927 playing=story-open-three why=non_story_cuts_story
+PASS: Solved the meadow shape sign with controls
+SPEECH388 drop clip=praise-47aa2927 playing=story-open-three why=non_story_cuts_story
+PASS: Physical practice meadow-color is solved on foot
+PASS: Meadow signs open the normal campaign path
+PASS: Arch to grove is awake
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=205.2
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=26
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=110
+StaticGeometryBatch: @Node3D@3394 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3491 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3496 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3501 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3506 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3581 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3582 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3592 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3657 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3660 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3672 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3698 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3699 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3744 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=239.4
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+TRAVEL_VEIL down zone=grove frames=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: Normal arch travel reaches grove
+PASS: Quest is present after normal travel to grove
+PASS: Quest shows three pieces in grove
+PASS: Quest target is visible in grove
+PASS: Quest has a child-facing objective in grove
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near grove-letter-s
+PASS: A real zap picks up grove-letter-s
+PASS: Q switches back to the star bolt
+SPEECH388 park clip=story-grove-arrive playing=call-site-73fe2768
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap places grove-letter-s
+SPEECH388 drop clip=call-site-648cb2db playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near grove-letter-u
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap picks up grove-letter-u
+SPEECH388 drop clip=call-site-73fe2768 playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches back to the star bolt
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap places grove-letter-u
+SPEECH388 drop clip=call-site-648cb2db playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches to the Leafwhisk
+SPEECH388 drop clip=event-whisper-3 playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=event-grove-letter playing=call-site-73fe2768 why=parked_story_waits
+PASS: Quest prompt appears near grove-letter-n
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap picks up grove-letter-n
+SPEECH388 drop clip=call-site-73fe2768 playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches back to the star bolt
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=story-grove-arrive playing=call-site-73fe2768 why=story_waits
+SPEECH388 park clip=story-grove-complete playing=call-site-73fe2768
+SPEECH388 drop clip=chapter95-seed-revealed playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap places grove-letter-n
+PASS: Actual controls complete grove
+PASS: Completion saves grove
+PASS: Quest speaks guidance in grove
+PASS: Honey answers quest actions in grove
+PASS: HUD objective becomes complete in grove
+SPEECH388 drop clip=opening-lantern-wick-near playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=chapter95-seed-carried playing=call-site-73fe2768 why=parked_story_waits
+PASS: The completed word path gives the player the Grove Seed
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,quest_items,quests,solved,story
+CACHE227 field zone=meadow key=collected before={} after={"grove:15":true,"meadow:7":true}
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true}
+CACHE227 field zone=meadow key=quest_items before={} after={"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true}
+CACHE227 field zone=meadow key=quests before={} after={"grove-lost-letters":true}
+CACHE227 field zone=meadow key=solved before={} after={"meadow-color":true,"meadow-shape":true}
+CACHE227 field zone=meadow key=story before={} after={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-shard":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=258.7
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=7
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=168
+CACHE221 miss zone=meadow mem_mb=264.9
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: Planting the Grove Seed opens the next region
+PASS: The adventure earns the campaign star for grove
+PASS: Arch to falls is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=262.3
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=314.6
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+TRAVEL_VEIL down zone=falls frames=0
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: Normal arch travel reaches falls
+PASS: Quest is present after normal travel to falls
+PASS: Quest shows three pieces in falls
+PASS: Quest target is visible in falls
+PASS: Quest has a child-facing objective in falls
+SPEECH388 drop clip=chapter92-sluice-locked playing=story-falls-arrive why=non_story_cuts_story
+PASS: The sluice responds to the wheel's repair state
+PASS: Crossing collision matches the gate
+PASS: Diverted water matches the gate
+PASS: Quest prompt appears near falls-paddle-two
+SPEECH388 drop clip=chapter92-wheel-carry playing=story-falls-arrive why=non_story_cuts_story
+SPEECH388 drop clip=praise-47aa2927 playing=story-falls-arrive why=non_story_cuts_story
+SPEECH388 drop clip=chapter92-wheel-hint playing=story-falls-arrive why=non_story_cuts_story
+PASS: A skipped wheel number returns safely
+PASS: Quest prompt appears near falls-paddle-one
+SPEECH388 drop clip=chapter92-wheel-carry playing=story-falls-arrive why=non_story_cuts_story
+PASS: A real zap picks up falls-paddle-one
+SPEECH388 drop clip=chapter92-wheel-step playing=story-falls-arrive why=non_story_cuts_story
+PASS: A real zap places falls-paddle-one
+PASS: Quest prompt appears near falls-paddle-two
+SPEECH388 drop clip=chapter92-wheel-carry playing=story-falls-arrive why=non_story_cuts_story
+PASS: A real zap picks up falls-paddle-two
+SPEECH388 drop clip=chapter92-wheel-step playing=story-falls-arrive why=non_story_cuts_story
+PASS: A real zap places falls-paddle-two
+PASS: Quest prompt appears near falls-paddle-three
+SPEECH388 drop clip=chapter92-wheel-carry playing=story-falls-arrive why=non_story_cuts_story
+PASS: A real zap picks up falls-paddle-three
+SPEECH388 drop clip=chapter92-sluice-ready playing=story-falls-arrive why=non_story_cuts_story
+PASS: A real zap places falls-paddle-three
+PASS: The wheel needs the sluice to reveal the Falls Starberry
+SPEECH388 drop clip=chapter92-sluice-opened playing=story-falls-arrive why=non_story_cuts_story
+PASS: The sluice responds to the wheel's repair state
+PASS: Crossing collision matches the gate
+PASS: Diverted water matches the gate
+SPEECH388 drop clip=station-prompt-4ebe4607 playing=story-falls-arrive why=non_story_cuts_story
+PASS: The explorer can walk through the open gate ((7.179893, 0.253944, 8.702998), ["/root/SunbeamMeadow/@Node3D@4594/MillSluice/@Node3D@6016/@StaticBody3D@6019 (0.0, 0.974142, -0.225938)"])
+PASS: Actual controls complete falls
+PASS: Completion saves falls
+PASS: Quest speaks guidance in falls
+PASS: Honey answers quest actions in falls
+PASS: HUD objective becomes complete in falls
+PASS: Completing the adventure reveals the Starberry in falls
+PASS: A finished adventure rebuilds its missing Starberry node in falls
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,gates,quest_items,quests,stars,story
+CACHE227 field zone=meadow key=collected before={"grove:15":true,"meadow:7":true} after={"falls:15":true,"grove:15":true,"meadow:7":true}
+CACHE227 field zone=meadow key=gates before={} after={"falls-mill-sluice":true}
+CACHE227 field zone=meadow key=quest_items before={"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true} after={"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true}
+CACHE227 field zone=meadow key=quests before={"grove-lost-letters":true} after={"falls-wheel-repair":true,"grove-lost-letters":true}
+CACHE227 field zone=meadow key=stars before={} after={"falls":true,"grove":true}
+CACHE227 field zone=meadow key=story before={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-shard":true,"story-grove-arrive":true,"story-open-told":true} after={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=345.7
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=163
+CACHE221 miss zone=meadow mem_mb=352.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: The adventure earns the campaign star for falls
+PASS: Arch to peaks is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=346.7
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 17 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 59 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Open 50 meshes -> 11 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 148 source mesh(es) -> 38 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=1
+GROUP265 build=friends zone=peaks ms=8
+GROUP265 build=curios zone=peaks ms=10
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=367.7
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+TRAVEL_VEIL down zone=peaks frames=0
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+PASS: Normal arch travel reaches peaks
+PASS: Quest is present after normal travel to peaks
+PASS: Quest shows three pieces in peaks
+PASS: Quest target is visible in peaks
+PASS: Quest has a child-facing objective in peaks
+SPEECH388 drop clip=chapter92-peaks-hint playing=story-peaks-arrive why=non_story_cuts_story
+PASS: The board demonstrates the pattern through the interaction ray
+SPEECH388 drop clip=chapter92-peaks-hint playing=story-peaks-arrive why=non_story_cuts_story
+PASS: A wrong stone never clears progress or opens the trail
+SPEECH388 drop clip=chapter92-peaks-step playing=story-peaks-arrive why=non_story_cuts_story
+SPEECH388 drop clip=praise-47aa2927 playing=story-peaks-arrive why=non_story_cuts_story
+PASS: Walking onto a remembering stone accepts peaks-pad-sun
+SPEECH388 drop clip=chapter92-peaks-step playing=story-peaks-arrive why=non_story_cuts_story
+PASS: Walking onto a remembering stone accepts peaks-pad-star
+SPEECH388 drop clip=chapter92-peaks-done playing=story-peaks-arrive why=non_story_cuts_story
+PASS: Walking onto a remembering stone accepts peaks-pad-leaf
+PASS: Correct steps sound distinct notes and finish with the full motif
+PASS: Finishing the sequence lights the trail
+PASS: Actual controls complete peaks
+PASS: Completion saves peaks
+PASS: Quest speaks guidance in peaks
+PASS: Honey answers quest actions in peaks
+PASS: HUD objective becomes complete in peaks
+PASS: Completing the adventure reveals the Starberry in peaks
+PASS: A finished adventure rebuilds its missing Starberry node in peaks
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=quest_items,quests,stars,story
+CACHE227 field zone=meadow key=quest_items before={"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true} after={"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true,"peaks-pad-leaf":true,"peaks-pad-star":true,"peaks-pad-sun":true}
+CACHE227 field zone=meadow key=quests before={"falls-wheel-repair":true,"grove-lost-letters":true} after={"falls-wheel-repair":true,"grove-lost-letters":true,"peaks-step-pattern":true}
+CACHE227 field zone=meadow key=stars before={"falls":true,"grove":true} after={"falls":true,"grove":true,"peaks":true}
+CACHE227 field zone=meadow key=story before={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true} after={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"story-peaks-complete":true}
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=337.9
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=158
+CACHE221 miss zone=meadow mem_mb=343.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: The adventure earns the campaign star for peaks
+PASS: Arch to words is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=337.9
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StaticGeometryBatch: Puzzle0Closed 17 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle0Open 18 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle4Closed 18 meshes -> 16 draw(s)
+StageStaticBatch zone=words: 7 group(s), 131 source mesh(es) -> 57 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=1
+GROUP265 build=friends zone=words ms=4
+GROUP265 build=curios zone=words ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=114
+CACHE221 miss zone=words mem_mb=375.0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+TRAVEL_VEIL down zone=words frames=0
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@8806 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@8806 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PASS: Normal arch travel reaches words
+PASS: Quest is present after normal travel to words
+PASS: Quest shows three pieces in words
+PASS: Quest target is visible in words
+PASS: Quest has a child-facing objective in words
+ROUTE_RUN reset
+ROUTE_RUN reset
+SPEECH388 drop clip=honey-the-trees-are-doing-that-thing-a-5e0902b1bb55 playing=opening-lantern-words why=non_story_cuts_story
+ROUTE_RUN reset
+PASS: Arrival speaks the adventure objective in words
+PASS: An older out-of-order page remains compatible
+PASS: Quest prompt appears near words-page-hat
+PASS: An out-of-order page returns safely
+PASS: Quest prompt appears near words-page-sun
+PASS: A real zap picks up words-page-sun
+PASS: A real zap places words-page-sun
+PASS: Quest prompt appears near words-page-dog
+PASS: A real zap picks up words-page-dog
+PASS: A real zap places words-page-dog
+PASS: Quest prompt appears near words-page-hat
+PASS: A real zap picks up words-page-hat
+PASS: A real zap places words-page-hat
+PASS: The restored pages wait for a story choice
+PASS: Both finishes are available
+PASS: The audience choice changes the scene
+PASS: Replaying the chosen ending grants no duplicate reward
+PASS: Actual controls complete words
+PASS: Completion saves words
+PASS: Quest speaks guidance in words
+PASS: Honey answers quest actions in words
+PASS: HUD objective becomes complete in words
+PASS: Completing the adventure reveals the Starberry in words
+PASS: A finished adventure rebuilds its missing Starberry node in words
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=gates,quest_items,quests,stars,story
+CACHE227 field zone=meadow key=gates before={"falls-mill-sluice":true} after={"falls-mill-sluice":true,"words-ending-shade":true}
+CACHE227 field zone=meadow key=quest_items before={"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true,"peaks-pad-leaf":true,"peaks-pad-star":true,"peaks-pad-sun":true} after={"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true,"peaks-pad-leaf":true,"peaks-pad-star":true,"peaks-pad-sun":true,"words-page-dog":true,"words-page-hat":true,"words-page-sun":true}
+CACHE227 field zone=meadow key=quests before={"falls-wheel-repair":true,"grove-lost-letters":true,"peaks-step-pattern":true} after={"falls-wheel-repair":true,"grove-lost-letters":true,"peaks-step-pattern":true,"words-story-pages":true}
+CACHE227 field zone=meadow key=stars before={"falls":true,"grove":true,"peaks":true} after={"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE227 field zone=meadow key=story before={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"story-peaks-complete":true} after={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"story-peaks-complete":true,"story-words-arrive":true,"story-words-complete":true}
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=330.0
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=149
+CACHE221 miss zone=meadow mem_mb=335.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: The adventure earns the campaign star for words
+PASS: Arch to cove is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=330.0
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 17 plate(s)
+StageDressing: Puzzle0Open replaced 17 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 206 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle0Open 176 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 419 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=1
+GROUP265 build=friends zone=cove ms=8
+GROUP265 build=curios zone=cove ms=7
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=353.9
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+TRAVEL_VEIL down zone=cove frames=0
+StaticGeometryBatch: @Node3D@11302 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@11311 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11319 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11330 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11337 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+PASS: Normal arch travel reaches cove
+PASS: Quest is present after normal travel to cove
+PASS: Quest shows three pieces in cove
+PASS: Quest target is visible in cove
+PASS: Quest has a child-facing objective in cove
+PASS: Arrival speaks the adventure objective in cove
+PASS: The light and lens action begin dormant
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near cove-shell-one
+PASS: A real zap picks up cove-shell-one
+PASS: Q switches back to the star bolt
+PASS: A real zap places cove-shell-one
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near cove-shell-two
+PASS: A real zap picks up cove-shell-two
+PASS: Q switches back to the star bolt
+PASS: A real zap places cove-shell-two
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near cove-shell-three
+PASS: A real zap picks up cove-shell-three
+PASS: Q switches back to the star bolt
+PASS: A real zap places cove-shell-three
+PASS: The shell chest still needs the lighthouse lens action
+PASS: The player lights the Cove beacon
+PASS: Nearby lessons leave the lighthouse narration audible
+PASS: Actual controls complete cove
+PASS: Completion saves cove
+PASS: Quest speaks guidance in cove
+PASS: Honey answers quest actions in cove
+PASS: HUD objective becomes complete in cove
+PASS: Completing the adventure reveals the Starberry in cove
+PASS: A finished adventure rebuilds its missing Starberry node in cove
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,gates,quest_items,quests,stars,story
+CACHE227 field zone=meadow key=collected before={"falls:15":true,"grove:15":true,"meadow:7":true} after={"cove:1":true,"falls:15":true,"grove:15":true,"meadow:7":true}
+CACHE227 field zone=meadow key=gates before={"falls-mill-sluice":true,"words-ending-shade":true} after={"cove-beacon-lit":true,"falls-mill-sluice":true,"words-ending-shade":true}
+CACHE227 field zone=meadow key=quest_items before={"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true,"peaks-pad-leaf":true,"peaks-pad-star":true,"peaks-pad-sun":true,"words-page-dog":true,"words-page-hat":true,"words-page-sun":true} after={"cove-shell-one":true,"cove-shell-three":true,"cove-shell-two":true,"falls-paddle-one":true,"falls-paddle-three":true,"falls-paddle-two":true,"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true,"peaks-pad-leaf":true,"peaks-pad-star":true,"peaks-pad-sun":true,"words-page-dog":true,"words-page-hat":true,"words-page-sun":true}
+CACHE227 field zone=meadow key=quests before={"falls-wheel-repair":true,"grove-lost-letters":true,"peaks-step-pattern":true,"words-story-pages":true} after={"cove-treasure-dive":true,"falls-wheel-repair":true,"grove-lost-letters":true,"peaks-step-pattern":true,"words-story-pages":true}
+CACHE227 field zone=meadow key=stars before={"falls":true,"grove":true,"peaks":true,"words":true} after={"cove":true,"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE227 field zone=meadow key=story before={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"story-peaks-complete":true,"story-words-arrive":true,"story-words-complete":true} after={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-planted":true,"star-shard":true,"story-cove-arrive":true,"story-cove-complete":true,"story-falls-arrive":true,"story-falls-complete":true,"story-grove-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"story-peaks-complete":true,"story-words-arrive":true,"story-words-complete":true}
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=335.2
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=7
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=148
+CACHE221 miss zone=meadow mem_mb=341.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: The adventure earns the campaign star for cove
+PASS: Normal campaign reaches all five Starberries
+PASS: The Star Tree finale exists
+PASS: Honey puts the key on the lock
+PASS: The adventure-earned Starberries wake the final Star Tree
+PASS: Restoration lights the way to Hollow without a garden wish
+PASS: Arch to hollow is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=335.5
+StageDressing: Puzzle0Closed replaced 7 plate(s)
+StageDressing: Puzzle0Open replaced 7 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 5 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 49 source mesh(es) -> 5 draw(s)
+GROUP265 build=island_hour zone=hollow ms=0
+GROUP265 build=friends zone=hollow ms=3
+GROUP265 build=curios zone=hollow ms=26
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=361.4
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+TRAVEL_VEIL down zone=hollow frames=0
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13166 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13185 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=215
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: The original Hollow discoveries stay available
+PASS: The wish and credits wait for the playable finale
+PASS: Normal use lights the welcome lantern
+PASS: Walking onto a bell sounds its note
+PASS: One bell is saved immediately
+PASS: Walking onto a bell sounds its note
+PASS: Walking onto a bell sounds its note
+PASS: The Hollow chapter builds its lantern-pattern gate
+PASS: Physical practice hollow-lantern-pattern is solved on foot
+PASS: The lantern pattern is solved on foot before the wish
+ROUTE_RUN reset
+PASS: The wish finishes the celebration and transforms the Hollow
+PASS: The finale starts the celebration reprise
+PASS: The book opens the credits and pauses movement
+PASS: Closing the book returns player control
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=ended,gates,solved
+CACHE227 field zone=meadow key=ended before=false after=true
+CACHE227 field zone=meadow key=gates before={"cove-beacon-lit":true,"falls-mill-sluice":true,"words-ending-shade":true} after={"cove-beacon-lit":true,"falls-mill-sluice":true,"hollow-bell-amber":true,"hollow-bell-jade":true,"hollow-bell-violet":true,"hollow-welcome-light":true,"hollow-wishing-light":true,"words-ending-shade":true}
+CACHE227 field zone=meadow key=solved before={"meadow-color":true,"meadow-shape":true} after={"hollow-lantern-pattern":true,"meadow-color":true,"meadow-shape":true}
+CACHE221 free zone=hollow why=unproved
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=7
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=165
+CACHE221 miss zone=meadow mem_mb=373.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: Saved Grove Seed progress counts toward the full ending
+CACHE234 drop cached=1 mem_mb=254.4
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@14269 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@14783 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@14012 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@14012 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=157
+CACHE221 miss zone=meadow mem_mb=236.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+PERF control total=0 veil=-1 started=32923
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: Reload keeps all five quests and the final restoration
+PASS: Reload recovers a Grove star omitted by older builds
+PASS: Reload preserves the completed Wishing Lights
+PASS: Arch to hollow is awake
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=247.2
+StageDressing: Puzzle0Closed replaced 7 plate(s)
+StageDressing: Puzzle0Open replaced 7 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 5 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 49 source mesh(es) -> 5 draw(s)
+GROUP265 build=island_hour zone=hollow ms=0
+GROUP265 build=friends zone=hollow ms=4
+GROUP265 build=curios zone=hollow ms=26
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=273.0
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+TRAVEL_VEIL down zone=hollow frames=0
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@17018 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@17037 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=216
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Repeat visits restore the celebration book and music
+PASS: The celebration book stays replayable after reload
+PASS: Arch to meadow is awake
+CACHE221 free zone=hollow why=unproved
+CACHE221 hit zone=meadow cached=0 mem_mb=322.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+PASS: Reload retains the adventure Starberry in falls
+PASS: Reload retains the adventure Starberry in peaks
+PASS: Reload retains the adventure Starberry in words
+PASS: Reload retains the adventure Starberry in cove
+PASS: Reload does not pay quest rewards twice
+PASS: Arch to grove is awake
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=248.6
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=25
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=124
+StaticGeometryBatch: @Node3D@18268 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@18327 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@18328 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@18373 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=278.5
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+TRAVEL_VEIL down zone=grove frames=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+SPEECH388 park clip=story-lantern playing=chapter95-return
+PASS: Reload restores completed grove
+PASS: Reload restores quest pieces in grove
+PASS: Arch to meadow is awake
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=292.6
+CACHE221 hit zone=meadow cached=1 mem_mb=292.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+PASS: Arch to falls is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=292.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=333.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+TRAVEL_VEIL down zone=falls frames=0
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+SPEECH388 park clip=story-lantern playing=chapter95-return
+PASS: Reload restores completed falls
+PASS: Reload restores quest pieces in falls
+PASS: Reload preserves the opened crossing and flowing water
+PASS: Arch to meadow is awake
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=363.4
+CACHE221 hit zone=meadow cached=2 mem_mb=363.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+PASS: Arch to peaks is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=363.5
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 17 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 59 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Open 50 meshes -> 11 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 148 source mesh(es) -> 38 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=1
+GROUP265 build=friends zone=peaks ms=6
+GROUP265 build=curios zone=peaks ms=11
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=384.1
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+TRAVEL_VEIL down zone=peaks frames=0
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+SPEECH388 park clip=story-lantern playing=chapter95-return
+PASS: Reload restores completed peaks
+PASS: Reload restores quest pieces in peaks
+PASS: Reload lights the Peaks trail without replaying the motif
+PASS: Arch to meadow is awake
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=358.1
+CACHE221 hit zone=meadow cached=2 mem_mb=358.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+PASS: Arch to words is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=358.1
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StaticGeometryBatch: Puzzle0Closed 17 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle0Open 18 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle4Closed 18 meshes -> 16 draw(s)
+StageStaticBatch zone=words: 7 group(s), 131 source mesh(es) -> 57 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=1
+GROUP265 build=friends zone=words ms=7
+GROUP265 build=curios zone=words ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=97
+CACHE221 miss zone=words mem_mb=387.9
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+SPEECH388 drop clip=chapter95-return playing=opening-lantern-words why=non_story_cuts_story
+TRAVEL_VEIL down zone=words frames=0
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@21670 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@21670 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+SPEECH388 park clip=story-lantern playing=opening-lantern-words
+PASS: Reload restores completed words
+PASS: Reload restores quest pieces in words
+PASS: Reload restores the selected stage ending without replay
+PASS: Arch to meadow is awake
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=337.2
+CACHE221 hit zone=meadow cached=2 mem_mb=337.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+PASS: Arch to cove is awake
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=337.3
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 17 plate(s)
+StageDressing: Puzzle0Open replaced 17 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 206 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle0Open 176 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 419 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=1
+GROUP265 build=friends zone=cove ms=8
+GROUP265 build=curios zone=cove ms=6
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=361.3
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+TRAVEL_VEIL down zone=cove frames=0
+StaticGeometryBatch: @Node3D@23567 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@23576 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@23584 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@23595 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@23602 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+SPEECH388 park clip=story-lantern playing=chapter95-return
+PASS: Reload restores completed cove
+PASS: Reload restores quest pieces in cove
+PASS: Reload restores the lighthouse and shore lights
+PASS: Arch to meadow is awake
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=342.5
+CACHE221 hit zone=meadow cached=2 mem_mb=342.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+CACHE234 drop cached=2 mem_mb=256.3
+Quest campaign smoke: 0 failure(s)

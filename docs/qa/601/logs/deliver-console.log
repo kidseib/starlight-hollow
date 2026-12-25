@@ -1,0 +1,31 @@
+desktop files=30 bytes=224943780
+desktop_sha_check_exit=0
+29
+2a5d39eb0c37fa7ece3295fc3136804bccc1371a89487526ff9c149fe5f2e35e */c/Users/error/Desktop/StarlightHollow-11.103-2026-12-25/StarlightHollow.exe
+godot-alpha.11.103
+StarlightHollow.exe
+208673696 bytes
+2026-12-25 22:46 UTC
+desktop_seal_exit=0
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+ZIP C:\Users\error\freebuff\build\qa\601\StarlightHollow-ally-11.103.zip entries=30 bytes=148684967 sha256=a05ea51928ea708ba98d68c5aecbf83cf8fc3ac69694e8d403ddec924f68a680 backslashes=0 dirs=0 size_mismatches=0
+a05ea51928ea708ba98d68c5aecbf83cf8fc3ac69694e8d403ddec924f68a680 */c/Users/error/freebuff/build/qa/601/StarlightHollow-ally-11.103.zip
+a05ea51928ea708ba98d68c5aecbf83cf8fc3ac69694e8d403ddec924f68a680 */c/Users/error/Desktop/StarlightHollow-ally-11.103.zip
+---------                     -------
+224943780                     30 files
+unzip_test_exit=0 No errors detected in compressed data of /c/Users/error/freebuff/build/qa/601/StarlightHollow-ally-11.103.zip.
+removed 11.102 folder
+StarlightHollow-11.103-2026-12-25
+StarlightHollow-ally-11.100.zip
+StarlightHollow-ally-11.101.zip
+StarlightHollow-ally-11.102.zip
+StarlightHollow-ally-11.103.zip
+StarlightHollow-ally-11.94.zip
+StarlightHollow-ally-11.95.zip
+StarlightHollow-ally-11.96.zip
+StarlightHollow-ally-11.97.zip
+StarlightHollow-ally-11.98.zip
+StarlightHollow-ally-11.99.zip
+DELIVER_EXIT=0
+DELIVER_DONE

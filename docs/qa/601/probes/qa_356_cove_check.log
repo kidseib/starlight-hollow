@@ -1,0 +1,203 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=7
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=21
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=471
+CACHE221 miss zone=meadow mem_mb=175.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=157
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=8
+PERF warm turn_pose yaw=-0.61 ms=63.0 draws=143 prims=563254 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=14.1 draws=154 prims=567272 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=81
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=4
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=573
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=10.8
+PERF warm sprites=0
+PERF warm sprites=17
+PERF warm hud=159
+PERF warm previews=100
+PERF warmup total=1102
+PERF control total=1328 veil=1102 started=10365
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=294.1
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 17 plate(s)
+StageDressing: Puzzle0Open replaced 17 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 206 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle0Open 176 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 419 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=3
+GROUP265 build=friends zone=cove ms=10
+GROUP265 build=curios zone=cove ms=17
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=331.7
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+StaticGeometryBatch: @Node3D@3191 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@3200 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3208 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3219 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3226 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+PASS: CoveSea exists
+PASS: CoveSea adds no collision body
+PASS: CoveSea adds no ZapTarget
+PASS: CoveSea adds no light
+PASS: CoveSea adds no particles
+PASS: CoveSea casts no shadow (geometry nodes 1)
+PASS: CoveRockShelves exists
+PASS: CoveRockShelves adds no collision body
+PASS: CoveRockShelves adds no ZapTarget
+PASS: CoveRockShelves adds no light
+PASS: CoveRockShelves adds no particles
+PASS: CoveRockShelves casts no shadow (geometry nodes 1)
+PASS: CoveSeaRocks exists
+PASS: CoveSeaRocks adds no collision body
+PASS: CoveSeaRocks adds no ZapTarget
+PASS: CoveSeaRocks adds no light
+PASS: CoveSeaRocks adds no particles
+PASS: CoveSeaRocks casts no shadow (geometry nodes 1)
+PASS: CoveStrandDriftwood exists
+PASS: CoveStrandDriftwood adds no collision body
+PASS: CoveStrandDriftwood adds no ZapTarget
+PASS: CoveStrandDriftwood adds no light
+PASS: CoveStrandDriftwood adds no particles
+PASS: CoveStrandDriftwood casts no shadow (geometry nodes 1)
+PASS: CoveStrandWeed exists
+PASS: CoveStrandWeed adds no collision body
+PASS: CoveStrandWeed adds no ZapTarget
+PASS: CoveStrandWeed adds no light
+PASS: CoveStrandWeed adds no particles
+PASS: CoveStrandWeed casts no shadow (geometry nodes 1)
+PASS: CoveStrandShells exists
+PASS: CoveStrandShells adds no collision body
+PASS: CoveStrandShells adds no ZapTarget
+PASS: CoveStrandShells adds no light
+PASS: CoveStrandShells adds no particles
+PASS: CoveStrandShells casts no shadow (geometry nodes 1)
+PASS: CoveRowboat exists
+PASS: CoveRowboat adds no collision body
+PASS: CoveRowboat adds no ZapTarget
+PASS: CoveRowboat adds no light
+PASS: CoveRowboat adds no particles
+PASS: CoveRowboat casts no shadow (geometry nodes 1)
+PASS: CoveNetPoles exists
+PASS: CoveNetPoles adds no collision body
+PASS: CoveNetPoles adds no ZapTarget
+PASS: CoveNetPoles adds no light
+PASS: CoveNetPoles adds no particles
+PASS: CoveNetPoles casts no shadow (geometry nodes 1)
+PASS: CoveJetty exists
+PASS: CoveJetty adds no ZapTarget
+PASS: CoveJetty adds no light
+PASS: CoveJetty adds no particles
+PASS: CoveJetty casts no shadow (geometry nodes 1)
+COVE356_SHADOW geometry_nodes=9 mesh_nodes=3 multimesh_nodes=6 all_shadow_off=true
+PASS: CoveSea exists
+PASS: CoveSea is one mesh node (1)
+PASS: CoveSea has one surface (1)
+PASS: CoveSea carries vertex colours (672 of 672)
+PASS: CoveSea reaches the horizon (radius 250.0 m)
+PASS: CoveSea has a pale foam band at the shore
+PASS: CoveSea has a bright shallow turquoise band (clearly sea, not sky)
+PASS: CoveSea deepens to blue at the horizon
+PASS: CoveSea sits at y=-1.50
+PASS: CoveSea is below the plateau
+PASS: CoveLighthouse exists
+PASS: lighthouse stays at (0, 14) (0.00, 14.00)
+PASS: lighthouse foot stays on the ground (y 0.56 vs 0.56)
+PASS: lighthouse top is 7.87 m above sea datum and 7.31 m above its foot
+PASS: lighthouse (top 7.87) stays taller than every new prop (new top 3.28)
+PASS: the sea-glass find exists
+PASS: sea-glass find stays at (14, 6) (14.00, 6.00)
+PASS: sea-glass find starts untaken
+COVE356_CHECK objects=45 min_trail=3.34(CoveRowboat) min_pick=1.74(CoveStrandDriftwood/sparkle) min_find=13.95(CoveNetPoles) min_portal=5.41(CoveRockShelves) min_other=4.80(CoveStrandDriftwood/puzzle)
+PASS: every new object keeps 3.34 m from the trail ribbon edge (needs 1.4, CoveRowboat)
+PASS: every new object stays 1.74 m outside the take circle (needs 1.45, CoveStrandDriftwood/sparkle)
+PASS: every new object stays 13.95 m from the sea-glass find (needs 2.6, CoveNetPoles)
+PASS: every new object stays 5.41 m from the portal trigger (needs 2.35, CoveRockShelves)
+PASS: every new object stays 4.80 m from the other Cove objects (needs 1.5, CoveStrandDriftwood/puzzle)
+PASS: Cove story lines stay at 3 (six or fewer)
+PASS: Cove intro and outro lines are unchanged
+PASS: the child walks the main line to the lighthouse (at 0.0, 18.0)
+TURN_INJECTION current=0.000 want=-0.926 mouse=2
+LOOK_GAIN per_px=0.004860 source=measured window_scale=1.1111 sensitivity=2.00
+TURN_INJECTION current=-0.926 want=-1.029 mouse=2
+PASS: the child walks to the sea-glass find (at 13.9, 7.6)
+PASS: the sea-glass find is in reach (1.63 m, needs 2.20)
+PASS: the sea-glass find shows its prompt
+PASS: holding the hand takes the sea-glass find
+PASS: the Cove dark lantern exists
+PASS: the dark lantern stays at (0, 36)
+PASS: the dark lantern starts dark
+TURN_INJECTION current=-1.029 want=2.438 mouse=2
+STORY_NIGHT zone=cove hour=low-tide lit=1 fog=0.000536 ambient=0.582
+SPEECH388 park clip=boat-light-cove playing=hour-hint
+FEEL331 RELIGHT zone=cove opened=[] hold=true sound=relight beat=1.25
+ROUTE_RUN reset
+PASS: holding the hand lights the dark lantern
+PASS: Cove read check done
+QA_TURN_INJECTIONS=4 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=343.2
+QA qa_356_cove_check_packed: 90 check(s), 1 failure(s), 28 s

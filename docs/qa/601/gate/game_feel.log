@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=167
+CACHE221 miss zone=meadow mem_mb=177.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=0
+PASS  The Meadow is playing with an active explorer
+PASS  The HUD exists
+PASS  The Meadow FunPass exists
+PASS  HUD tally is synced to the Meadow (meadow)
+PASS  First take turns on a pooled flash at once
+PASS  First take asks the chime to play (1)
+PASS  Take sound log names the rising chime (fun-chime notes=987.8,1318.5,1975.5 pitch=1.00 dur=0.350 gain=-1.5 player=FunAudio)
+PASS  Orb pop overshoots scale (1.58)
+PASS  Orb is still visible at the pop peak
+PASS  Orb pop hides before a portal exit can fire
+PASS  First take launches one HUD star (1)
+PASS  Three orbs are taken (3)
+PASS  Three quick takes build a 3 streak (3)
+PASS  Every take asks a sound to play (3)
+PASS  Streak take uses the higher 5-note chime at raised pitch (fun-chime notes=880.0,1174.7,1568.0,2093.0,2637.0 pitch=1.10 dur=0.460 gain=-1.5 player=FunAudio)
+PASS  All three take sounds are logged (3)
+PASS  Streak take raises the sparkle burst size (27)
+PASS  All three stars land on the HUD (3)
+PASS  Each landing bumps the counter (3)
+PASS  HUD tally reads three (3)
+PASS  HUD shows the 3-in-a-row flourish (3 in a row!)
+PASS  Streak flourish has a short life (0.86 s)
+PASS  Standing still ~4 s emits one guide sparkle (1)
+PASS  Guide sparkle asks its soft chime to play (fun-guide-chime notes=1046.5,1318.51 pitch=1.00 dur=0.410 gain=-9.0 player=FunAudio)
+PASS  The Meadow lantern starts dark
+STORY_NIGHT zone=meadow hour=dawn lit=1 fog=0.000625 ambient=0.572
+FEEL331 RELIGHT zone=meadow opened=["grove"] hold=true sound=relight beat=1.25
+PASS  The lantern lights on the hold's pay
+PASS  The relight fires once (1)
+PASS  The relight ring is visible at the start of the beat
+PASS  The relight ring starts bright (0.85)
+PASS  The relight sparkle burst is on
+PASS  The relight sound is asked for (relight)
+PASS  A portal opens on the relight (1)
+PASS  The newly open portal starts a ring pulse
+PASS  The real hold starts a camera beat (1)
+PASS  The camera beat holds for its beat (1.25 s)
+PASS  Movement rests during the camera beat (0.00 m)
+PASS  The camera beat is still holding at 0.35 s
+PASS  Control returns when the beat ends (left 0.00 s, ends 1)
+PASS  The relight ring fades out
+PASS  The portal pulse finishes (1)
+PASS  No portal pulse is left running
+PASS  The child can walk again after the beat
+PASS  Prompt text stays short after the pass ()
+Game feel smoke: 0 failure(s)

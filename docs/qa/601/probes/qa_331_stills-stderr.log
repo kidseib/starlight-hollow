@@ -1,0 +1,8 @@
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/601/probes/work/qa_base.gd:589)
+       [1] _run (C:/Users/error/freebuff/build/qa/601/probes/work/qa_base.gd:112)
+       [2] _scenario (C:/Users/error/freebuff/build/qa/601/probes/work/qa_331_stills_packed.gd:25)
+       [3] _shoot_portal_pulse (C:/Users/error/freebuff/build/qa/601/probes/work/qa_331_stills_packed.gd:221)
+       [4] _shot (C:/Users/error/freebuff/build/qa/601/probes/work/qa_331_stills_packed.gd:48)

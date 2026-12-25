@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Normal save lives under the install's data folder
+PASS: Developer saves use a separate profile
+PASS: Unknown profiles cannot escape the data folder
+PASS: Settings live beside, not inside, save slots
+PASS: Install A creates its own save directory
+PASS: Install A stores its own progress
+PASS: Install B starts empty
+PASS: Install B has independent settings
+PASS: Moving the install folder preserves progress
+PASS: Moving the install folder preserves settings
+PASS: A legacy save and its settings can be adopted once
+PASS: The adopted slot keeps its progress
+PASS: Adoption never overwrites an existing portable slot
+PASS: A test install can opt into portable paths
+PASS: The injected root drives the normal save path
+PASS: The injected root drives settings
+PASS: The injected profile is explicit
+PASS: Developer progress has a separate root
+PASS: Developer settings are separate
+PASS: A writable fresh install prepares its data folders
+PASS: Logs live under the portable data root
+PASS: Screenshots live under the portable data root
+PASS: A fresh install starts without inherited progress
+PASS: An unwritable install reports a save failure
+PASS: The storage error is visible to the game
+PASS: Prepare never silently imports a user:// save
+PASS: Legacy adoption remains an explicit call
+PASS: Explicit legacy adoption copies the save
+PASS: A portable first run prepares before adoption
+PASS: The first portable run adopts the old save
+PASS: The adopted save is ready before loading
+PASS: Adoption happens only once
+PASS: Legacy saves are discoverable for an explicit import
+PASS: Discovering a legacy save does not auto-import it
+Storage paths smoke: 0 failure(s)
+ERROR: Could not create directory: 'C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/storage-paths-smoke-478-pid10508/readonly-install/data/saves'.
+   at: make_dir_recursive (core/io/dir_access.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] ensure_parent (res://world/adventure/storage_paths.gd:116)
+       [1] prepare (res://world/adventure/storage_paths.gd:120)
+       [2] ensure_writable (res://world/adventure/storage_paths.gd:174)
+       [3] _run (res://tests/storage_paths_smoke.gd:86)

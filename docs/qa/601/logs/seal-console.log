@@ -1,0 +1,11 @@
+seal  C:\Users\error\freebuff\build\starlight-build-11.103\godot\build\windows-11.103-final
+pstamp_seal_exit=0
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+indowed boot
+present  logs/gl-fallback.log       3,515 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,075 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
