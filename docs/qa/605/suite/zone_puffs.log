@@ -1,0 +1,869 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=140
+CACHE221 miss zone=meadow mem_mb=180.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=1 veil=-1 started=5520
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+QA454 meadow glb nodes=2 meshes=1 materials=1 images=1 anims=0
+PASS: meadow GLB has 2 nodes: 1 Friend roots and 1 Body meshes (2)
+PASS: meadow GLB has 1 meshes, 1 materials and 1 atlases
+PASS: meadow GLB carries no animations
+PASS: meadow Friend1 has exactly one child mesh node (1)
+PASS: meadow Friend1 child is named Body
+PASS: meadow Friend1 is a root with one Body mesh, not a loose mesh (BumblePuff)
+PASS: meadow Friend1 has one surface (1)
+PASS: meadow Friend1 material is BumblePuff atlas (BumblePuff atlas)
+PASS: meadow Friend1 material samples its atlas
+QA454 meadow Friend1 BumblePuff   tris=2396 verts=1285 size=1.030 x 1.210 x 0.970 min_y=0.000
+PASS: meadow Friend1 (BumblePuff) is 2396 triangles (range 1800-3200)
+PASS: meadow Friend1 (BumblePuff) is 1.03 wide and 1.21 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: meadow Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: meadow Friend1 extracted atlas is a 128x128 image
+PASS: meadow GLB roots are ["Friend1"] (["Friend1"])
+PASS: meadow runtime is active
+PASS: meadow has 1 friends (1)
+PASS: meadow content keeps 1 friend rows (1)
+PASS: meadow friends_by_id has 1 entries (1)
+PASS: meadow Friend1 content position is unchanged ([21.0, -0.62686811495983, 6.0])
+PASS: meadow Friend1 fact clip is unchanged and shipped (creature-intro-d1fe1d55)
+PASS: meadow Friend1 stands at its authored spot (21.000, -0.559, 6.000)
+PASS: meadow Friend1 carries the Body mesh
+PASS: meadow Friend1 Body is one surface (1)
+PASS: meadow Friend1 Body is 1.03 wide and 1.21 tall
+PASS: meadow Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: meadow Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: meadow Friend1 is settled as batched (one mesh, no batch node)
+PASS: meadow Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: meadow Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 meadow Friend1 BumblePuff   tris=2396 textures=1 extra_meshes=1 meta=true
+QA454 grove glb nodes=8 meshes=4 materials=4 images=4 anims=0
+PASS: grove GLB has 8 nodes: 4 Friend roots and 4 Body meshes (8)
+PASS: grove GLB has 4 meshes, 4 materials and 4 atlases
+PASS: grove GLB carries no animations
+PASS: grove Friend0 has exactly one child mesh node (1)
+PASS: grove Friend0 child is named Body
+PASS: grove Friend0 is a root with one Body mesh, not a loose mesh (LeafPuff)
+PASS: grove Friend0 has one surface (1)
+PASS: grove Friend0 material is LeafPuff atlas (LeafPuff atlas)
+PASS: grove Friend0 material samples its atlas
+QA454 grove Friend0 LeafPuff     tris=2582 verts=1594 size=1.062 x 1.283 x 0.933 min_y=0.000
+PASS: grove Friend0 (LeafPuff) is 2582 triangles (range 1800-3200)
+PASS: grove Friend0 (LeafPuff) is 1.06 wide and 1.28 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: grove Friend0 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: grove Friend0 extracted atlas is a 128x128 image
+PASS: grove Friend1 has exactly one child mesh node (1)
+PASS: grove Friend1 child is named Body
+PASS: grove Friend1 is a root with one Body mesh, not a loose mesh (FuzzlePuff)
+PASS: grove Friend1 has one surface (1)
+PASS: grove Friend1 material is FuzzlePuff atlas (FuzzlePuff atlas)
+PASS: grove Friend1 material samples its atlas
+QA454 grove Friend1 FuzzlePuff   tris=2394 verts=1278 size=1.030 x 1.211 x 1.049 min_y=0.000
+PASS: grove Friend1 (FuzzlePuff) is 2394 triangles (range 1800-3200)
+PASS: grove Friend1 (FuzzlePuff) is 1.03 wide and 1.21 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: grove Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: grove Friend1 extracted atlas is a 128x128 image
+PASS: grove Friend2 has exactly one child mesh node (1)
+PASS: grove Friend2 child is named Body
+PASS: grove Friend2 is a root with one Body mesh, not a loose mesh (VioletPuff)
+PASS: grove Friend2 has one surface (1)
+PASS: grove Friend2 material is VioletPuff atlas (VioletPuff atlas)
+PASS: grove Friend2 material samples its atlas
+QA454 grove Friend2 VioletPuff   tris=2468 verts=1438 size=1.048 x 1.227 x 1.019 min_y=-0.000
+PASS: grove Friend2 (VioletPuff) is 2468 triangles (range 1800-3200)
+PASS: grove Friend2 (VioletPuff) is 1.05 wide and 1.23 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: grove Friend2 origin is at the feet (min y -0.000, range -0.06..0.02)
+PASS: grove Friend2 extracted atlas is a 128x128 image
+PASS: grove Friend3 has exactly one child mesh node (1)
+PASS: grove Friend3 child is named Body
+PASS: grove Friend3 is a root with one Body mesh, not a loose mesh (BramblePuff)
+PASS: grove Friend3 has one surface (1)
+PASS: grove Friend3 material is BramblePuff atlas (BramblePuff atlas)
+PASS: grove Friend3 material samples its atlas
+QA454 grove Friend3 BramblePuff  tris=2890 verts=1601 size=1.118 x 1.267 x 0.915 min_y=0.000
+PASS: grove Friend3 (BramblePuff) is 2890 triangles (range 1800-3200)
+PASS: grove Friend3 (BramblePuff) is 1.12 wide and 1.27 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: grove Friend3 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: grove Friend3 extracted atlas is a 128x128 image
+PASS: grove GLB roots are ["Friend0", "Friend1", "Friend2", "Friend3"] (["Friend0", "Friend1", "Friend2", "Friend3"])
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=208.1
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=27
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=118
+StaticGeometryBatch: @Node3D@3383 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3480 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3485 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3490 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3495 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3570 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3571 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3581 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3646 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3649 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3661 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3687 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3688 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3733 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=242.5
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: grove runtime is active
+PASS: grove has 4 friends (4)
+PASS: grove content keeps 4 friend rows (4)
+PASS: grove friends_by_id has 4 entries (4)
+PASS: grove Friend0 content position is unchanged ([-16.0, -0.1395, 28.0])
+PASS: grove Friend0 fact clip is unchanged and shipped (creature-intro-df8afb45)
+PASS: grove Friend0 stands at its authored spot (-16.000, -0.070, 28.000)
+PASS: grove Friend0 carries the Body mesh
+PASS: grove Friend0 Body is one surface (1)
+PASS: grove Friend0 Body is 1.06 wide and 1.28 tall
+PASS: grove Friend0 Body has exactly one 128x128 textured surface (1)
+PASS: grove Friend0 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: grove Friend0 is settled as batched (one mesh, no batch node)
+PASS: grove Friend0 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: grove Friend0 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 grove Friend0 LeafPuff     tris=2582 textures=1 extra_meshes=1 meta=true
+PASS: grove Friend1 content position is unchanged ([22.0, -0.03311268829804, 26.0])
+PASS: grove Friend1 fact clip is unchanged and shipped (creature-intro-afaab6a1)
+PASS: grove Friend1 stands at its authored spot (22.000, 0.008, 26.000)
+PASS: grove Friend1 carries the Body mesh
+PASS: grove Friend1 Body is one surface (1)
+PASS: grove Friend1 Body is 1.03 wide and 1.21 tall
+PASS: grove Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: grove Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: grove Friend1 is settled as batched (one mesh, no batch node)
+PASS: grove Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: grove Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 grove Friend1 FuzzlePuff   tris=2394 textures=1 extra_meshes=1 meta=true
+PASS: grove Friend2 content position is unchanged ([6.0, -0.28947310574817, -30.0])
+PASS: grove Friend2 fact clip is unchanged and shipped (creature-intro-678e40c5)
+PASS: grove Friend2 stands at its authored spot (6.000, -0.264, -30.000)
+PASS: grove Friend2 carries the Body mesh
+PASS: grove Friend2 Body is one surface (1)
+PASS: grove Friend2 Body is 1.05 wide and 1.23 tall
+PASS: grove Friend2 Body has exactly one 128x128 textured surface (1)
+PASS: grove Friend2 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: grove Friend2 is settled as batched (one mesh, no batch node)
+PASS: grove Friend2 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: grove Friend2 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 grove Friend2 VioletPuff   tris=2468 textures=1 extra_meshes=1 meta=true
+PASS: grove Friend3 content position is unchanged ([43.2, -0.2243045073588, 19.4])
+PASS: grove Friend3 fact clip is unchanged and shipped (creature-intro-7297db9c)
+PASS: grove Friend3 stands at its authored spot (43.200, -0.156, 19.400)
+PASS: grove Friend3 carries the Body mesh
+PASS: grove Friend3 Body is one surface (1)
+PASS: grove Friend3 Body is 1.12 wide and 1.27 tall
+PASS: grove Friend3 Body has exactly one 128x128 textured surface (1)
+PASS: grove Friend3 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: grove Friend3 is settled as batched (one mesh, no batch node)
+PASS: grove Friend3 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: grove Friend3 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 grove Friend3 BramblePuff  tris=2890 textures=1 extra_meshes=1 meta=true
+PASS: grove keeps its CharacterBeat tied to Friend3
+PASS: grove still builds its CharacterBeat prop
+PASS: grove CharacterBeat page is unchanged (grove-bramble-nap, grove)
+PASS: grove beat ids are unchanged (grove-bramble-nap, story-grove-bramble-nap)
+QA454 words glb nodes=6 meshes=3 materials=3 images=3 anims=0
+PASS: words GLB has 6 nodes: 3 Friend roots and 3 Body meshes (6)
+PASS: words GLB has 3 meshes, 3 materials and 3 atlases
+PASS: words GLB carries no animations
+PASS: words Friend0 has exactly one child mesh node (1)
+PASS: words Friend0 child is named Body
+PASS: words Friend0 is a root with one Body mesh, not a loose mesh (SongPuff)
+PASS: words Friend0 has one surface (1)
+PASS: words Friend0 material is SongPuff atlas (SongPuff atlas)
+PASS: words Friend0 material samples its atlas
+QA454 words Friend0 SongPuff     tris=3124 verts=1750 size=1.031 x 1.282 x 0.931 min_y=0.000
+PASS: words Friend0 (SongPuff) is 3124 triangles (range 1800-3200)
+PASS: words Friend0 (SongPuff) is 1.03 wide and 1.28 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: words Friend0 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: words Friend0 extracted atlas is a 128x128 image
+PASS: words Friend1 has exactly one child mesh node (1)
+PASS: words Friend1 child is named Body
+PASS: words Friend1 is a root with one Body mesh, not a loose mesh (PagePuff)
+PASS: words Friend1 has one surface (1)
+PASS: words Friend1 material is PagePuff atlas (PagePuff atlas)
+PASS: words Friend1 material samples its atlas
+QA454 words Friend1 PagePuff     tris=2434 verts=1559 size=1.030 x 1.305 x 0.931 min_y=0.000
+PASS: words Friend1 (PagePuff) is 2434 triangles (range 1800-3200)
+PASS: words Friend1 (PagePuff) is 1.03 wide and 1.30 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: words Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: words Friend1 extracted atlas is a 128x128 image
+PASS: words Friend2 has exactly one child mesh node (1)
+PASS: words Friend2 child is named Body
+PASS: words Friend2 is a root with one Body mesh, not a loose mesh (CommaPuff)
+PASS: words Friend2 has one surface (1)
+PASS: words Friend2 material is CommaPuff atlas (CommaPuff atlas)
+PASS: words Friend2 material samples its atlas
+QA454 words Friend2 CommaPuff    tris=3136 verts=1853 size=1.030 x 1.288 x 0.953 min_y=0.000
+PASS: words Friend2 (CommaPuff) is 3136 triangles (range 1800-3200)
+PASS: words Friend2 (CommaPuff) is 1.03 wide and 1.29 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: words Friend2 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: words Friend2 extracted atlas is a 128x128 image
+PASS: words GLB roots are ["Friend0", "Friend1", "Friend2"] (["Friend0", "Friend1", "Friend2"])
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=261.4
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StaticGeometryBatch: Puzzle0Closed 17 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle0Open 18 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle4Closed 18 meshes -> 16 draw(s)
+StageStaticBatch zone=words: 7 group(s), 131 source mesh(es) -> 57 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=1
+GROUP265 build=friends zone=words ms=5
+GROUP265 build=curios zone=words ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=110
+CACHE221 miss zone=words mem_mb=309.0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@4295 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@4295 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PASS: words runtime is active
+PASS: words has 3 friends (3)
+PASS: words content keeps 3 friend rows (3)
+PASS: words friends_by_id has 3 entries (3)
+PASS: words Friend0 content position is unchanged ([-38.0, -0.5858648358187, -20.0])
+PASS: words Friend0 fact clip is unchanged and shipped (creature-intro-64c0c53f)
+PASS: words Friend0 stands at its authored spot (-38.000, -0.520, -20.000)
+PASS: words Friend0 carries the Body mesh
+PASS: words Friend0 Body is one surface (1)
+PASS: words Friend0 Body is 1.03 wide and 1.28 tall
+PASS: words Friend0 Body has exactly one 128x128 textured surface (1)
+PASS: words Friend0 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: words Friend0 is settled as batched (one mesh, no batch node)
+PASS: words Friend0 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: words Friend0 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 words Friend0 SongPuff     tris=3124 textures=1 extra_meshes=1 meta=true
+PASS: words Friend1 content position is unchanged ([24.0, 0.09504310313082, 26.0])
+PASS: words Friend1 fact clip is unchanged and shipped (creature-intro-17c5f3c7)
+PASS: words Friend1 stands at its authored spot (24.000, 0.151, 26.000)
+PASS: words Friend1 carries the Body mesh
+PASS: words Friend1 Body is one surface (1)
+PASS: words Friend1 Body is 1.03 wide and 1.30 tall
+PASS: words Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: words Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: words Friend1 is settled as batched (one mesh, no batch node)
+PASS: words Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: words Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 words Friend1 PagePuff     tris=2434 textures=1 extra_meshes=1 meta=true
+PASS: words Friend2 content position is unchanged ([6.0, 0.21959608103812, -20.0])
+PASS: words Friend2 fact clip is unchanged and shipped (creature-intro-1c3e2802)
+PASS: words Friend2 stands at its authored spot (6.000, 0.225, -20.000)
+PASS: words Friend2 carries the Body mesh
+PASS: words Friend2 Body is one surface (1)
+PASS: words Friend2 Body is 1.03 wide and 1.29 tall
+PASS: words Friend2 Body has exactly one 128x128 textured surface (1)
+PASS: words Friend2 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: words Friend2 is settled as batched (one mesh, no batch node)
+PASS: words Friend2 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: words Friend2 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 words Friend2 CommaPuff    tris=3136 textures=1 extra_meshes=1 meta=true
+PASS: words keeps the Page Puff story tied to Friend1
+PASS: words still builds its PagePuffStory stand
+QA454 cove glb nodes=8 meshes=4 materials=4 images=4 anims=0
+PASS: cove GLB has 8 nodes: 4 Friend roots and 4 Body meshes (8)
+PASS: cove GLB has 4 meshes, 4 materials and 4 atlases
+PASS: cove GLB carries no animations
+PASS: cove Friend0 has exactly one child mesh node (1)
+PASS: cove Friend0 child is named Body
+PASS: cove Friend0 is a root with one Body mesh, not a loose mesh (PebblePuff)
+PASS: cove Friend0 has one surface (1)
+PASS: cove Friend0 material is PebblePuff atlas (PebblePuff atlas)
+PASS: cove Friend0 material samples its atlas
+QA454 cove Friend0 PebblePuff   tris=2459 verts=2260 size=1.030 x 1.187 x 0.935 min_y=0.000
+PASS: cove Friend0 (PebblePuff) is 2459 triangles (range 1800-3200)
+PASS: cove Friend0 (PebblePuff) is 1.03 wide and 1.19 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: cove Friend0 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: cove Friend0 extracted atlas is a 128x128 image
+PASS: cove Friend1 has exactly one child mesh node (1)
+PASS: cove Friend1 child is named Body
+PASS: cove Friend1 is a root with one Body mesh, not a loose mesh (ShellPuff)
+PASS: cove Friend1 has one surface (1)
+PASS: cove Friend1 material is ShellPuff atlas (ShellPuff atlas)
+PASS: cove Friend1 material samples its atlas
+QA454 cove Friend1 ShellPuff    tris=3138 verts=1831 size=1.030 x 1.274 x 1.085 min_y=0.000
+PASS: cove Friend1 (ShellPuff) is 3138 triangles (range 1800-3200)
+PASS: cove Friend1 (ShellPuff) is 1.03 wide and 1.27 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: cove Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: cove Friend1 extracted atlas is a 128x128 image
+PASS: cove Friend2 has exactly one child mesh node (1)
+PASS: cove Friend2 child is named Body
+PASS: cove Friend2 is a root with one Body mesh, not a loose mesh (BubblePuff)
+PASS: cove Friend2 has one surface (1)
+PASS: cove Friend2 material is BubblePuff atlas (BubblePuff atlas)
+PASS: cove Friend2 material samples its atlas
+QA454 cove Friend2 BubblePuff   tris=2868 verts=1959 size=1.082 x 1.337 x 0.953 min_y=0.000
+PASS: cove Friend2 (BubblePuff) is 2868 triangles (range 1800-3200)
+PASS: cove Friend2 (BubblePuff) is 1.08 wide and 1.34 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: cove Friend2 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: cove Friend2 extracted atlas is a 128x128 image
+PASS: cove Friend3 has exactly one child mesh node (1)
+PASS: cove Friend3 child is named Body
+PASS: cove Friend3 is a root with one Body mesh, not a loose mesh (TidepoolPuff)
+PASS: cove Friend3 has one surface (1)
+PASS: cove Friend3 material is TidepoolPuff atlas (TidepoolPuff atlas)
+PASS: cove Friend3 material samples its atlas
+QA454 cove Friend3 TidepoolPuff tris=3168 verts=2326 size=1.030 x 1.225 x 0.915 min_y=0.000
+PASS: cove Friend3 (TidepoolPuff) is 3168 triangles (range 1800-3200)
+PASS: cove Friend3 (TidepoolPuff) is 1.03 wide and 1.23 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: cove Friend3 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: cove Friend3 extracted atlas is a 128x128 image
+PASS: cove GLB roots are ["Friend0", "Friend1", "Friend2", "Friend3"] (["Friend0", "Friend1", "Friend2", "Friend3"])
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=331.5
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 17 plate(s)
+StageDressing: Puzzle0Open replaced 17 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 206 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle0Open 176 meshes -> 17 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 419 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=1
+GROUP265 build=friends zone=cove ms=8
+GROUP265 build=curios zone=cove ms=7
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=356.4
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+StaticGeometryBatch: @Node3D@6180 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@6189 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6197 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6208 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6215 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+PASS: cove runtime is active
+PASS: cove has 4 friends (4)
+PASS: cove content keeps 4 friend rows (4)
+PASS: cove friends_by_id has 4 entries (4)
+PASS: cove Friend0 content position is unchanged ([-26.0, 0.81511365795306, 6.0])
+PASS: cove Friend0 fact clip is unchanged and shipped (creature-intro-58c3d549)
+PASS: cove Friend0 stands at its authored spot (-26.000, 0.884, 6.000)
+PASS: cove Friend0 carries the Body mesh
+PASS: cove Friend0 Body is one surface (1)
+PASS: cove Friend0 Body is 1.03 wide and 1.19 tall
+PASS: cove Friend0 Body has exactly one 128x128 textured surface (1)
+PASS: cove Friend0 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: cove Friend0 is settled as batched (one mesh, no batch node)
+PASS: cove Friend0 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: cove Friend0 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 cove Friend0 PebblePuff   tris=2459 textures=1 extra_meshes=1 meta=true
+PASS: cove Friend1 content position is unchanged ([24.0, 1.21194270339169, 26.0])
+PASS: cove Friend1 fact clip is unchanged and shipped (creature-intro-8ff3cd8d)
+PASS: cove Friend1 stands at its authored spot (24.000, 1.259, 26.000)
+PASS: cove Friend1 carries the Body mesh
+PASS: cove Friend1 Body is one surface (1)
+PASS: cove Friend1 Body is 1.03 wide and 1.27 tall
+PASS: cove Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: cove Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: cove Friend1 is settled as batched (one mesh, no batch node)
+PASS: cove Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: cove Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 cove Friend1 ShellPuff    tris=3138 textures=1 extra_meshes=1 meta=true
+PASS: cove Friend2 content position is unchanged ([4.0, 0.94182460664866, -20.0])
+PASS: cove Friend2 fact clip is unchanged and shipped (creature-intro-6a950aed)
+PASS: cove Friend2 stands at its authored spot (4.000, 0.960, -20.000)
+PASS: cove Friend2 carries the Body mesh
+PASS: cove Friend2 Body is one surface (1)
+PASS: cove Friend2 Body is 1.08 wide and 1.34 tall
+PASS: cove Friend2 Body has exactly one 128x128 textured surface (1)
+PASS: cove Friend2 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: cove Friend2 is settled as batched (one mesh, no batch node)
+PASS: cove Friend2 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: cove Friend2 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 cove Friend2 BubblePuff   tris=2868 textures=1 extra_meshes=1 meta=true
+PASS: cove Friend3 content position is unchanged ([36.4, 1.32629313610842, 6.4])
+PASS: cove Friend3 fact clip is unchanged and shipped (creature-intro-de96d91b)
+PASS: cove Friend3 stands at its authored spot (36.400, 1.393, 6.400)
+PASS: cove Friend3 carries the Body mesh
+PASS: cove Friend3 Body is one surface (1)
+PASS: cove Friend3 Body is 1.03 wide and 1.23 tall
+PASS: cove Friend3 Body has exactly one 128x128 textured surface (1)
+PASS: cove Friend3 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: cove Friend3 is settled as batched (one mesh, no batch node)
+PASS: cove Friend3 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: cove Friend3 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 cove Friend3 TidepoolPuff tris=3168 textures=1 extra_meshes=1 meta=true
+QA454 falls glb nodes=6 meshes=3 materials=3 images=3 anims=0
+PASS: falls GLB has 6 nodes: 3 Friend roots and 3 Body meshes (6)
+PASS: falls GLB has 3 meshes, 3 materials and 3 atlases
+PASS: falls GLB carries no animations
+PASS: falls Friend0 has exactly one child mesh node (1)
+PASS: falls Friend0 child is named Body
+PASS: falls Friend0 is a root with one Body mesh, not a loose mesh (SplashPuff)
+PASS: falls Friend0 has one surface (1)
+PASS: falls Friend0 material is SplashPuff atlas (SplashPuff atlas)
+PASS: falls Friend0 material samples its atlas
+QA454 falls Friend0 SplashPuff   tris=2578 verts=1433 size=1.030 x 1.330 x 0.960 min_y=0.000
+PASS: falls Friend0 (SplashPuff) is 2578 triangles (range 1800-3200)
+PASS: falls Friend0 (SplashPuff) is 1.03 wide and 1.33 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: falls Friend0 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: falls Friend0 extracted atlas is a 128x128 image
+PASS: falls Friend1 has exactly one child mesh node (1)
+PASS: falls Friend1 child is named Body
+PASS: falls Friend1 is a root with one Body mesh, not a loose mesh (PebblePuff)
+PASS: falls Friend1 has one surface (1)
+PASS: falls Friend1 material is PebblePuff atlas (PebblePuff atlas)
+PASS: falls Friend1 material samples its atlas
+QA454 falls Friend1 PebblePuff   tris=2384 verts=2013 size=1.030 x 1.284 x 0.934 min_y=0.000
+PASS: falls Friend1 (PebblePuff) is 2384 triangles (range 1800-3200)
+PASS: falls Friend1 (PebblePuff) is 1.03 wide and 1.28 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: falls Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: falls Friend1 extracted atlas is a 128x128 image
+PASS: falls Friend2 has exactly one child mesh node (1)
+PASS: falls Friend2 child is named Body
+PASS: falls Friend2 is a root with one Body mesh, not a loose mesh (MintPuff)
+PASS: falls Friend2 has one surface (1)
+PASS: falls Friend2 material is MintPuff atlas (MintPuff atlas)
+PASS: falls Friend2 material samples its atlas
+QA454 falls Friend2 MintPuff     tris=2804 verts=1621 size=1.030 x 1.323 x 0.937 min_y=0.000
+PASS: falls Friend2 (MintPuff) is 2804 triangles (range 1800-3200)
+PASS: falls Friend2 (MintPuff) is 1.03 wide and 1.32 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: falls Friend2 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: falls Friend2 extracted atlas is a 128x128 image
+PASS: falls GLB roots are ["Friend0", "Friend1", "Friend2"] (["Friend0", "Friend1", "Friend2"])
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=363.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=8 kerb=0 kerb_removed=24 flowers=16 ring=7 posts=4 apron=24 shrubs=3 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=6
+GROUP265 build=curios zone=falls ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=407.0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: falls runtime is active
+PASS: falls has 3 friends (3)
+PASS: falls content keeps 3 friend rows (3)
+PASS: falls friends_by_id has 3 entries (3)
+PASS: falls Friend0 content position is unchanged ([-18.0, 0.6117, 30.0])
+PASS: falls Friend0 fact clip is unchanged and shipped (creature-intro-7b103cac)
+PASS: falls Friend0 stands at its authored spot (-18.000, 0.666, 30.000)
+PASS: falls Friend0 carries the Body mesh
+PASS: falls Friend0 Body is one surface (1)
+PASS: falls Friend0 Body is 1.03 wide and 1.33 tall
+PASS: falls Friend0 Body has exactly one 128x128 textured surface (1)
+PASS: falls Friend0 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: falls Friend0 is settled as batched (one mesh, no batch node)
+PASS: falls Friend0 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: falls Friend0 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 falls Friend0 SplashPuff   tris=2578 textures=1 extra_meshes=1 meta=true
+PASS: falls Friend1 content position is unchanged ([24.0, 0.29592629042897, 24.0])
+PASS: falls Friend1 fact clip is unchanged and shipped (creature-intro-42857801)
+PASS: falls Friend1 stands at its authored spot (24.000, 0.362, 24.000)
+PASS: falls Friend1 carries the Body mesh
+PASS: falls Friend1 Body is one surface (1)
+PASS: falls Friend1 Body is 1.03 wide and 1.28 tall
+PASS: falls Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: falls Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: falls Friend1 is settled as batched (one mesh, no batch node)
+PASS: falls Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: falls Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 falls Friend1 PebblePuff   tris=2384 textures=1 extra_meshes=1 meta=true
+PASS: falls Friend2 content position is unchanged ([0.0, 0.28255887112168, -32.0])
+PASS: falls Friend2 fact clip is unchanged and shipped (creature-intro-468f7289)
+PASS: falls Friend2 stands at its authored spot (0.000, 0.300, -32.000)
+PASS: falls Friend2 carries the Body mesh
+PASS: falls Friend2 Body is one surface (1)
+PASS: falls Friend2 Body is 1.03 wide and 1.32 tall
+PASS: falls Friend2 Body has exactly one 128x128 textured surface (1)
+PASS: falls Friend2 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: falls Friend2 is settled as batched (one mesh, no batch node)
+PASS: falls Friend2 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: falls Friend2 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 falls Friend2 MintPuff     tris=2804 textures=1 extra_meshes=1 meta=true
+QA454 peaks glb nodes=6 meshes=3 materials=3 images=3 anims=0
+PASS: peaks GLB has 6 nodes: 3 Friend roots and 3 Body meshes (6)
+PASS: peaks GLB has 3 meshes, 3 materials and 3 atlases
+PASS: peaks GLB carries no animations
+PASS: peaks Friend0 has exactly one child mesh node (1)
+PASS: peaks Friend0 child is named Body
+PASS: peaks Friend0 is a root with one Body mesh, not a loose mesh (SnowPuff)
+PASS: peaks Friend0 has one surface (1)
+PASS: peaks Friend0 material is SnowPuff atlas (SnowPuff atlas)
+PASS: peaks Friend0 material samples its atlas
+QA454 peaks Friend0 SnowPuff     tris=3072 verts=2397 size=1.030 x 1.325 x 0.931 min_y=0.000
+PASS: peaks Friend0 (SnowPuff) is 3072 triangles (range 1800-3200)
+PASS: peaks Friend0 (SnowPuff) is 1.03 wide and 1.32 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: peaks Friend0 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: peaks Friend0 extracted atlas is a 128x128 image
+PASS: peaks Friend1 has exactly one child mesh node (1)
+PASS: peaks Friend1 child is named Body
+PASS: peaks Friend1 is a root with one Body mesh, not a loose mesh (StarPuff)
+PASS: peaks Friend1 has one surface (1)
+PASS: peaks Friend1 material is StarPuff atlas (StarPuff atlas)
+PASS: peaks Friend1 material samples its atlas
+QA454 peaks Friend1 StarPuff     tris=2209 verts=1217 size=1.030 x 1.327 x 0.933 min_y=0.000
+PASS: peaks Friend1 (StarPuff) is 2209 triangles (range 1800-3200)
+PASS: peaks Friend1 (StarPuff) is 1.03 wide and 1.33 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: peaks Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: peaks Friend1 extracted atlas is a 128x128 image
+PASS: peaks Friend2 has exactly one child mesh node (1)
+PASS: peaks Friend2 child is named Body
+PASS: peaks Friend2 is a root with one Body mesh, not a loose mesh (DreamPuff)
+PASS: peaks Friend2 has one surface (1)
+PASS: peaks Friend2 material is DreamPuff atlas (DreamPuff atlas)
+PASS: peaks Friend2 material samples its atlas
+QA454 peaks Friend2 DreamPuff    tris=2660 verts=1563 size=1.030 x 1.325 x 0.931 min_y=0.000
+PASS: peaks Friend2 (DreamPuff) is 2660 triangles (range 1800-3200)
+PASS: peaks Friend2 (DreamPuff) is 1.03 wide and 1.32 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: peaks Friend2 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: peaks Friend2 extracted atlas is a 128x128 image
+PASS: peaks GLB roots are ["Friend0", "Friend1", "Friend2"] (["Friend0", "Friend1", "Friend2"])
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=389.8
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 9 plate(s)
+StageDressing: Puzzle1Open replaced 9 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 17 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 59 meshes -> 13 draw(s)
+StaticGeometryBatch: Puzzle1Open 50 meshes -> 11 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 148 source mesh(es) -> 38 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=1
+GROUP265 build=friends zone=peaks ms=6
+GROUP265 build=curios zone=peaks ms=10
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=410.5
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+PASS: peaks runtime is active
+PASS: peaks has 3 friends (3)
+PASS: peaks content keeps 3 friend rows (3)
+PASS: peaks friends_by_id has 3 entries (3)
+PASS: peaks Friend0 content position is unchanged ([-16.0, -0.5989, 29.5])
+PASS: peaks Friend0 fact clip is unchanged and shipped (creature-intro-a214b56f)
+PASS: peaks Friend0 stands at its authored spot (-16.000, -0.529, 29.500)
+PASS: peaks Friend0 carries the Body mesh
+PASS: peaks Friend0 Body is one surface (1)
+PASS: peaks Friend0 Body is 1.03 wide and 1.32 tall
+PASS: peaks Friend0 Body has exactly one 128x128 textured surface (1)
+PASS: peaks Friend0 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: peaks Friend0 is settled as batched (one mesh, no batch node)
+PASS: peaks Friend0 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: peaks Friend0 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 peaks Friend0 SnowPuff     tris=3072 textures=1 extra_meshes=1 meta=true
+PASS: peaks Friend1 content position is unchanged ([22.0, -0.63827225558508, 30.0])
+PASS: peaks Friend1 fact clip is unchanged and shipped (creature-intro-9afea539)
+PASS: peaks Friend1 stands at its authored spot (22.000, -0.597, 30.000)
+PASS: peaks Friend1 carries the Body mesh
+PASS: peaks Friend1 Body is one surface (1)
+PASS: peaks Friend1 Body is 1.03 wide and 1.33 tall
+PASS: peaks Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: peaks Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: peaks Friend1 is settled as batched (one mesh, no batch node)
+PASS: peaks Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: peaks Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 peaks Friend1 StarPuff     tris=2209 textures=1 extra_meshes=1 meta=true
+PASS: peaks Friend2 content position is unchanged ([2.0, -0.80291136607318, -32.0])
+PASS: peaks Friend2 fact clip is unchanged and shipped (creature-intro-ce806536)
+PASS: peaks Friend2 stands at its authored spot (2.000, -0.777, -32.000)
+PASS: peaks Friend2 carries the Body mesh
+PASS: peaks Friend2 Body is one surface (1)
+PASS: peaks Friend2 Body is 1.03 wide and 1.32 tall
+PASS: peaks Friend2 Body has exactly one 128x128 textured surface (1)
+PASS: peaks Friend2 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: peaks Friend2 is settled as batched (one mesh, no batch node)
+PASS: peaks Friend2 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: peaks Friend2 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 peaks Friend2 DreamPuff    tris=2660 textures=1 extra_meshes=1 meta=true
+PASS: peaks keeps its CharacterBeat tied to Friend0
+PASS: peaks still builds its CharacterBeat prop
+PASS: peaks CharacterBeat page is unchanged (peaks-warm-inside, peaks)
+PASS: peaks beat ids are unchanged (peaks-warm-inside, story-peaks-warm-inside)
+QA454 hollow glb nodes=4 meshes=2 materials=2 images=2 anims=0
+PASS: hollow GLB has 4 nodes: 2 Friend roots and 2 Body meshes (4)
+PASS: hollow GLB has 2 meshes, 2 materials and 2 atlases
+PASS: hollow GLB carries no animations
+PASS: hollow Friend0 has exactly one child mesh node (1)
+PASS: hollow Friend0 child is named Body
+PASS: hollow Friend0 is a root with one Body mesh, not a loose mesh (LanternMoth)
+PASS: hollow Friend0 has one surface (1)
+PASS: hollow Friend0 material is LanternMoth atlas (LanternMoth atlas)
+PASS: hollow Friend0 material samples its atlas
+QA454 hollow Friend0 LanternMoth  tris=2650 verts=1445 size=1.131 x 1.249 x 0.976 min_y=0.000
+PASS: hollow Friend0 (LanternMoth) is 2650 triangles (range 1800-3200)
+PASS: hollow Friend0 (LanternMoth) is 1.13 wide and 1.25 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: hollow Friend0 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: hollow Friend0 extracted atlas is a 128x128 image
+PASS: hollow Friend1 has exactly one child mesh node (1)
+PASS: hollow Friend1 child is named Body
+PASS: hollow Friend1 is a root with one Body mesh, not a loose mesh (DewdropPuff)
+PASS: hollow Friend1 has one surface (1)
+PASS: hollow Friend1 material is DewdropPuff atlas (DewdropPuff atlas)
+PASS: hollow Friend1 material samples its atlas
+QA454 hollow Friend1 DewdropPuff  tris=2778 verts=1647 size=1.030 x 1.290 x 0.967 min_y=0.000
+PASS: hollow Friend1 (DewdropPuff) is 2778 triangles (range 1800-3200)
+PASS: hollow Friend1 (DewdropPuff) is 1.03 wide and 1.29 tall (width 0.9-1.3, height 0.85-1.35)
+PASS: hollow Friend1 origin is at the feet (min y 0.000, range -0.06..0.02)
+PASS: hollow Friend1 extracted atlas is a 128x128 image
+PASS: hollow GLB roots are ["Friend0", "Friend1"] (["Friend0", "Friend1"])
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=381.3
+StageDressing: Puzzle0Closed replaced 7 plate(s)
+StageDressing: Puzzle0Open replaced 7 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 5 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 49 source mesh(es) -> 5 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=4
+GROUP265 build=curios zone=hollow ms=25
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=406.9
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10111 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10130 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: hollow runtime is active
+PASS: hollow has 2 friends (2)
+PASS: hollow content keeps 2 friend rows (2)
+PASS: hollow friends_by_id has 2 entries (2)
+PASS: hollow Friend0 content position is unchanged ([-15.0, -0.53121784796695, -4.0])
+PASS: hollow Friend0 fact clip is unchanged and shipped (creature-intro-228580c0)
+PASS: hollow Friend0 stands at its authored spot (-15.000, -0.466, -4.000)
+PASS: hollow Friend0 carries the Body mesh
+PASS: hollow Friend0 Body is one surface (1)
+PASS: hollow Friend0 Body is 1.13 wide and 1.25 tall
+PASS: hollow Friend0 Body has exactly one 128x128 textured surface (1)
+PASS: hollow Friend0 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: hollow Friend0 is settled as batched (one mesh, no batch node)
+PASS: hollow Friend0 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: hollow Friend0 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 hollow Friend0 LanternMoth  tris=2650 textures=1 extra_meshes=1 meta=true
+PASS: hollow Friend1 content position is unchanged ([16.0, -1.21168123831157, 13.0])
+PASS: hollow Friend1 fact clip is unchanged and shipped (creature-intro-23a70c56)
+PASS: hollow Friend1 stands at its authored spot (16.000, -1.198, 13.000)
+PASS: hollow Friend1 carries the Body mesh
+PASS: hollow Friend1 Body is one surface (1)
+PASS: hollow Friend1 Body is 1.03 wide and 1.29 tall
+PASS: hollow Friend1 Body has exactly one 128x128 textured surface (1)
+PASS: hollow Friend1 has only the runtime blob shadow beside Body, no old primitives (1 extra meshes)
+PASS: hollow Friend1 is settled as batched (one mesh, no batch node)
+PASS: hollow Friend1 zap target is unchanged: 2 x 1.7 x 2 box at y 0.7 on layer 2 ((2.0, 1.7, 2.0), y 0.70, layer 2)
+PASS: hollow Friend1 keep-out is unchanged: layer 1, r 0.78, h 1.5 at y 0.75 (layer 1, r 0.78, h 1.50, y 0.75)
+QA454 hollow Friend1 DewdropPuff  tris=2778 textures=1 extra_meshes=1 meta=true
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=313.8
+QA qa_454_zone_puffs: 487 check(s), 0 failure(s), 26 s

@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: A truncated slot falls back to the surviving checkpoint
+PASS: Recovery keeps earlier progress instead of wiping it
+PASS: Unreadable saves start a clean campaign
+PASS: Unreadable saves do not invent stars
+PASS: The game can save again over a corrupt install
+PASS: The repaired save is readable next run
+PASS: String and out-of-range revisions are rejected
+PASS: A well formed legacy code is accepted
+PASS: Legacy import never drops existing stars
+PASS: Legacy import merges instead of replacing
+PASS: A tampered legacy code is rejected
+PASS: Settings write to the portable root
+PASS: Settings read back from the portable root
+PASS: Settings values survive a round trip
+PASS: Settings text values survive a round trip
+Storage recovery smoke: 0 failure(s)

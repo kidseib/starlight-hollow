@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REACH318 rule half=0.55 near=1.50 wide=0.88 fall=0.15 reach=6.00 near_ball=1.60
+REACH318 use=meadow kind=pinwheel radius=0.80 aim_up=2.35 stand=2.00 muzzle=1.81 near=false allow_before=31.5 allow_after=47.8 turn_before=0.0 turn_after=43.5
+PASS: meadow answers a look straight at the part that moves from 2 m
+PASS: meadow answers a look 20 deg off the part from 2 m
+REACH318 use=meadow kind=pinwheel radius=0.80 aim_up=2.35 stand=4.00 muzzle=3.64 near=false allow_before=31.5 allow_after=32.0 turn_before=0.0 turn_after=28.6
+PASS: meadow answers a look straight at the part that moves from 4 m
+PASS: meadow answers a look 20 deg off the part from 4 m
+PASS: meadow misses a look 36 deg off the part from 4 m
+PASS: meadow misses the look 44.4 deg off that 316 answered from 4 m
+REACH318 use=meadow kind=pinwheel radius=0.80 aim_up=2.35 stand=6.00 muzzle=5.58 near=false allow_before=31.5 allow_after=31.5 turn_before=18.0 turn_after=29.2
+PASS: meadow answers a look straight at the part that moves from 6 m
+PASS: meadow answers a look 20 deg off the part from 6 m
+PASS: meadow misses a look 36 deg off the part from 6 m
+PASS: meadow misses the look 44.4 deg off that 316 answered from 6 m
+REACH318 recorded kind=pinwheel stand=3.07 yaw=27 off_before=39.7 allow_before=31.5 hit_before=false off_after=40.6 allow_after=38.6 hit_after=false
+REACH318 use=falls kind=log radius=1.15 aim_up=1.05 stand=2.00 muzzle=1.45 near=true allow_before=31.5 allow_after=50.4 turn_before=0.0 turn_after=37.5
+PASS: falls answers a look straight at the part that moves from 2 m
+PASS: falls answers a look 20 deg off the part from 2 m
+REACH318 use=falls kind=log radius=1.15 aim_up=1.05 stand=4.00 muzzle=3.45 near=false allow_before=31.5 allow_after=33.7 turn_before=23.5 turn_after=28.6
+PASS: falls answers a look straight at the part that moves from 4 m
+PASS: falls answers a look 20 deg off the part from 4 m
+PASS: falls misses a look 36 deg off the part from 4 m
+PASS: falls misses the look 44.4 deg off that 316 answered from 4 m
+REACH318 use=falls kind=log radius=1.15 aim_up=1.05 stand=6.00 muzzle=5.45 near=false allow_before=31.5 allow_after=31.5 turn_before=26.9 turn_after=28.6
+PASS: falls answers a look straight at the part that moves from 6 m
+PASS: falls answers a look 20 deg off the part from 6 m
+PASS: falls misses a look 36 deg off the part from 6 m
+PASS: falls misses the look 44.4 deg off that 316 answered from 6 m
+REACH318 recorded kind=log stand=3.07 yaw=27 off_before=39.1 allow_before=31.5 hit_before=false off_after=32.5 allow_after=41.0 hit_after=true
+REACH318 use=words kind=bird radius=0.55 aim_up=0.23 stand=2.00 muzzle=1.63 near=false allow_before=31.5 allow_after=49.3 turn_before=50.4 turn_after=40.7
+PASS: words answers a look straight at the part that moves from 2 m
+PASS: words answers a look 20 deg off the part from 2 m
+REACH318 use=words kind=bird radius=0.55 aim_up=0.23 stand=4.00 muzzle=3.54 near=false allow_before=31.5 allow_after=32.9 turn_before=41.5 turn_after=28.6
+PASS: words answers a look straight at the part that moves from 4 m
+PASS: words answers a look 20 deg off the part from 4 m
+PASS: words misses a look 36 deg off the part from 4 m
+PASS: words misses the look 44.4 deg off that 316 answered from 4 m
+REACH318 use=words kind=bird radius=0.55 aim_up=0.23 stand=6.00 muzzle=5.51 near=false allow_before=31.5 allow_after=31.5 turn_before=0.0 turn_after=28.9
+PASS: words answers a look straight at the part that moves from 6 m
+PASS: words answers a look 20 deg off the part from 6 m
+PASS: words misses a look 36 deg off the part from 6 m
+PASS: words misses the look 44.4 deg off that 316 answered from 6 m
+REACH318 recorded kind=bird stand=3.07 yaw=27 off_before=22.5 allow_before=31.5 hit_before=true off_after=36.9 allow_after=39.8 hit_after=true
+PASS: the bird still answers 289's own walk (3.07 m, 27 deg off)
+REACH318 secret_prompt=2.20 secret_touch=2.60 secret_notice=2.90 hold=0.80
+REACH318 secret=meadow stone at=(16.00, 0.00, -16.00) prompt=2.20 touch_before=2.20 touch_after=2.60 notice=2.90
+REACH318 secret=market honey drop at=(7.60, 0.00, 11.40) prompt=2.20 touch_before=2.20 touch_after=2.60 notice=2.90
+REACH318 secret=peaks tin bell at=(-14.00, 0.00, -14.00) prompt=2.20 touch_before=2.20 touch_after=2.60 notice=2.90
+REACH318 secret=words paper bird at=(18.00, 0.00, 22.00) prompt=2.20 touch_before=2.20 touch_after=2.60 notice=2.90
+REACH318 secret=cove sea glass at=(14.00, 0.00, 6.00) prompt=2.20 touch_before=2.20 touch_after=2.60 notice=2.90
+REACH318 secret=falls wind shell at=(24.00, 0.00, 36.20) prompt=2.20 touch_before=2.20 touch_after=2.60 notice=2.90
+PASS: the find prompt is still 2.2 m
+PASS: the held hand counts further out than the prompt shows
+PASS: the press notice is 2.9 m, not 316's 3.2 m
+PASS: a press that lands short is still noticed
+PASS: a point 3 m ahead is still in the cone
+PASS: a point behind is still outside it
+PASS: a point past 6 m is still outside it
+PASS: a sized target still opens the cone up close
+PASS: at 6 m the cone is exactly 287's 31.5 deg
+PASS: no target opens it past the near ceiling
+PASS: the ceiling never falls below the cone
+0 failure(s)
