@@ -461,7 +461,12 @@ function buildVeilGate(island, def, accent) {
   lintel.rotation.z = Math.PI / 2;
   cluster.add(lintel);
   const capstone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), mat(moon ? 0xb6b0d8 : 0x9a96b8));
-  capstone.position.y = 4.7;
+  // 616: the capstone sat with its base 0.32 m inside the lintel top (lintel
+  // top 4.69, capstone base 4.37), and the stage dressing then stands a stone
+  // slab on the capstone's footprint that crossed the lintel and posts in a
+  // roof row. The capstone now rests 5 mm clear above the lintel top
+  // (base 4.70).
+  capstone.position.y = 5.03;
   capstone.scale.set(1.8, 0.6, 1);
   cluster.add(capstone);
 
