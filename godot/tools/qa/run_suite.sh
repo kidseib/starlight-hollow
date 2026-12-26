@@ -109,6 +109,7 @@ TESTS=(
   "look_flicker|window|tools/qa/qa_489_look_flicker.gd"
   "loading_splash|window|tools/qa/qa_494_loading_splash.gd"
   "flicker||tools/qa/qa_458_flicker.gd"
+  "windperch611||tools/qa/qa_611_windperch.gd"
   "guard_fixture||tools/qa/qa_360_fixture_unguarded.gd"
   "audit574_a2|window|tools/qa/qa_574_a2_gone_target.gd"
   "audit574_a3|window|tools/qa/qa_574_a3_chirp_replaces_chirp.gd"

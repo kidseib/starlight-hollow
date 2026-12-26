@@ -739,6 +739,15 @@ func _scenery_exclusions() -> Array[Vector4]:
 	if definition.has("spawn"):
 		var spawn_at: Array = definition.spawn
 		out.append(Vector4(float(spawn_at[0]), float(spawn_at[2]), 6.5, 0))
+	# 611: the Falls' wind plaza. The perch, the wind column, the ledge shelf
+	# and the three bounce pads teach the way up; the beacon marks it. Falls
+	# scatter keeps clear of them and of the arrival sight line to the perch.
+	if id == "falls":
+		for keep: Array in [
+			[14.0, 24.0, 4.4], [11.0, 24.0, 3.8], [4.2, 24.0, 3.4], [7.0, 24.0, 3.2],
+			[7.0, 20.2, 3.0], [9.2, 28.4, 3.0], [16.55, 24.0, 2.8], [6.8, 28.4, 3.2],
+		]:
+			out.append(Vector4(float(keep[0]), float(keep[1]), float(keep[2]), 0))
 	for spec: Dictionary in definition.stations + definition.puzzles:
 		if spec.has("at"):
 			out.append(Vector4(float(spec.at[0]), float(spec.at[2]), 7.5, 0))
@@ -1733,18 +1742,34 @@ func _add_wind_perch(at: Vector3) -> void:
 	# 129,600 cm2; four column caps 2,217 / 1,908 cm2 each). Each upper part
 	# now starts 5-10 mm inside the part below, so the buried cap is not
 	# coplanar; every visible outer face and the top height stay the same.
+	# 611: the 503 scan still found the body face cutting the two 3.84 m band
+	# boxes (8 crossings each, 14.40 m), the cornice (4 crossings, 13.89 m),
+	# the capitals and the pale slab, and the column caps on the body top and
+	# bottom planes. Height stack now, bottom to top, with 5 mm air between
+	# every part that used to cut another:
+	#   plinth 0..0.55 | base 0.545..1.000 | body 0.995..5.525 (3.6 sq)
+	#   pilasters 1.020..5.500 (buried in the body corners, 25 mm under the
+	#     body top so the two top caps are never coplanar)
+	#   bands 2.47..2.73 and 4.57..4.83 (four face strips each, inner face
+	#     at 1.82, 20 mm off the body face and 40 mm off each pilaster)
+	#   capitals 5.532..5.872 | cornice 5.877..6.217 (3.98 sq)
+	#   pale slab 6.222..6.400 (3.90 sq) | moss 6.405..6.435 (3.2 sq)
+	#   landing disc 6.442..6.474 (PerchDress, unchanged)
+	# Collision box and `top` are unchanged: 3.6 x 6.4 x 3.6, top ground+6.4.
 	Scenery.box(wind_perch, Vector3(4.1, 0.55, 4.1), Vector3(0, 0.275, 0), dark)
 	Scenery.box(wind_perch, Vector3(3.86, 0.455, 3.86), Vector3(0, 0.7725, 0), stone)
-	Scenery.box(wind_perch, Vector3(3.6, HEIGHT - 1.35 + 0.005, 3.6), Vector3(0, 1.0 + (HEIGHT - 1.35) * 0.5 - 0.0025, 0), stone)
+	Scenery.box(wind_perch, Vector3(3.6, 4.53, 3.6), Vector3(0, 3.26, 0), stone)
 	for cx in [-1.60, 1.60]:
 		for cz in [-1.60, 1.60]:
-			Scenery.column(wind_perch, 0.28, HEIGHT - 1.15 + 0.010, Vector3(cx, 1.0 + (HEIGHT - 1.15) * 0.5 - 0.005, cz), pale, 8)
-			Scenery.box(wind_perch, Vector3(0.70, 0.34, 0.70), Vector3(cx, HEIGHT - 0.55, cz), dark)
+			Scenery.column(wind_perch, 0.28, 4.48, Vector3(cx, 3.26, cz), pale, 8)
+			Scenery.box(wind_perch, Vector3(0.70, 0.34, 0.70), Vector3(cx, 5.702, cz), dark)
 	for band_y in [2.6, 4.7]:
-		Scenery.box(wind_perch, Vector3(3.84, 0.26, 3.84), Vector3(0, band_y, 0), pale)
-	Scenery.box(wind_perch, Vector3(3.98, 0.34, 3.98), Vector3(0, HEIGHT - 0.36, 0), dark)
-	Scenery.box(wind_perch, Vector3(3.90, 0.22, 3.90), Vector3(0, HEIGHT - 0.11, 0), pale)
-	Scenery.box(wind_perch, Vector3(3.2, 0.06, 3.2), Vector3(0, HEIGHT + 0.01, 0), moss)
+		for side in [-1.0, 1.0]:
+			Scenery.box(wind_perch, Vector3(2.56, 0.26, 0.10), Vector3(0, band_y, side * 1.87), pale)
+			Scenery.box(wind_perch, Vector3(0.10, 0.26, 2.56), Vector3(side * 1.87, band_y, 0), pale)
+	Scenery.box(wind_perch, Vector3(3.98, 0.34, 3.98), Vector3(0, 6.047, 0), dark)
+	Scenery.box(wind_perch, Vector3(3.90, 0.178, 3.90), Vector3(0, 6.311, 0), pale)
+	Scenery.box(wind_perch, Vector3(3.2, 0.03, 3.2), Vector3(0, 6.42, 0), moss)
 	var body := StaticBody3D.new()
 	body.name = "WindPerchBody"
 	body.collision_layer = 1
@@ -1996,7 +2021,9 @@ func _add_falls_dress() -> void:
 	var bush_spots: Array[Transform3D] = []
 	for bush: Array in [
 		[-4.6, 30.2, 1.05], [-6.0, 28.4, 0.92], [-3.2, 22.0, 1.10],
-		[2.8, 18.6, 1.00], [9.9, 18.9, 1.12], [16.6, 26.6, 1.02],
+		[2.8, 18.6, 1.00], [9.9, 18.9, 1.12],
+		# 611: the bush at (16.6, 26.6) stood against the perch beacon's foot
+		# and hid the pole from the middle; the beacon now stands clear.
 	]:
 		var bx: float = float(bush[0])
 		var bz: float = float(bush[1])
@@ -2019,7 +2046,9 @@ func _add_falls_dress() -> void:
 	var boulders: Array[Transform3D] = []
 	for rock_spot: Array in [
 		[-6.4, 27.6, 0.85], [-8.2, 23.2, 0.95], [-2.9, 31.2, 0.62], [1.6, 18.6, 0.78],
-		[-5.4, 20.2, 0.90], [13.4, 18.4, 0.80], [-9.8, 30.2, 1.00], [13.8, 20.8, 1.30],
+		[-5.4, 20.2, 0.90], [13.4, 18.4, 0.80], [-9.8, 30.2, 1.00],
+		# 611: the 1.30 m boulder at (13.8, 20.8) sat in the open south apron
+		# of the perch and read as a second lump beside the tower foot; gone.
 	]:
 		var x: float = float(rock_spot[0])
 		var z: float = float(rock_spot[1])
@@ -2220,8 +2249,11 @@ func _add_falls_dress() -> void:
 	#    dress, taken to 2-3 m; one batch, one draw, no collider, and every spot
 	#    goes through `free_spot`, so no pad, perch or path is touched.
 	var shrubs: Array[Transform3D] = []
+	# 611: the two east shrubs (4.6, 30.2) and (6.4, 28.6) sat in the arrival
+	# sight line to the wind column and the perch (they stood 1.0-1.5 m off the
+	# line at head height). The two west shrubs still frame the near field.
 	var shrub_spots := [
-		[-4.4, 29.4, 1.30], [-6.2, 31.0, 1.05], [4.6, 30.2, 1.20], [6.4, 28.6, 1.35],
+		[-4.4, 29.4, 1.30], [-6.2, 31.0, 1.05],
 	]
 	for shrub: Array in shrub_spots:
 		var sx: float = float(shrub[0])

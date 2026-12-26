@@ -47,7 +47,8 @@ func setup(at: Vector3, ground: float, height: float, rock: Array = []) -> void:
 	# caps (8 + 8 crossings). Stack now: block 0..height-0.37, band
 	# height-0.35..height-0.30, lip height-0.28..height, 20 mm gaps between.
 	# Block bottom sits 20 mm into the ground so it does not share the upright 0
-	# bottom plane at 0.00 mm (458 guard, 0.50 cm2). Top 2.51, 40 mm under band.
+	# bottom plane at 0.00 mm (458 guard, 0.50 cm2). Top 2.53, 20 mm under the
+	# band bottom at height-0.35 (2.55).
 	var block := Scenery.box(self, Vector3(1.9, height - 0.35, 1.7), Vector3(0, (height - 0.35) * 0.5 - 0.02, 0.0), stone)
 	block.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	# A fractured trail-side face: four uprights of different widths and

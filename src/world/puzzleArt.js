@@ -1504,8 +1504,8 @@ function buildPatternLift(island, def, accent) {
   shelfDisc.position.y = 5.5;
   shelf.add(shelfDisc);
   // 498: the cone reached 5 cm into the shelf disc, so its top rim crossed
-  // the stage slab base face in a 16 m ring. It now stops 34 mm below the
-  // slab base and 14 mm above the authored disc bottom.
+  // the stage slab base face in a 16 m ring. The cone base sits at y 5.12
+  // (3.46 - 3.32 / 2): 30 mm below the shelf disc bottom at 5.15 (5.5 - 0.7 / 2).
   const shelfUnder = new THREE.Mesh(new THREE.ConeGeometry(2.7, 3.32, 9), mat(0x7d78a0));
   shelfUnder.position.y = 3.46;
   shelfUnder.rotation.x = Math.PI;
@@ -1966,13 +1966,17 @@ function buildNumberCairn(island, def, accent) {
 
   // Four worn plinths, each smaller than the last: a cairn that is already a
   // little mountain before the child adds to it.
+  // 611: each plinth used to start 15 mm inside the top of the one below, so
+  // every pair cut each other in a ring of crossings (84 crossings, 15.21 m
+  // in the roof scan of the Falls stage art). Each plinth now sits 20 mm
+  // clear of the one under it; the stack top stays at 2.21 (cap 2.23).
   for (let i = 0; i < 4; i += 1) {
     const r = 2.35 - i * 0.38;
     const slab = new THREE.Mesh(
       new THREE.CylinderGeometry(r, r + 0.16, 0.58 - i * 0.03, 9),
       i % 2 ? stoneWarm : stone,
     );
-    slab.position.y = 0.3 + i * 0.55;
+    slab.position.y = [0.30, 0.885, 1.44, 1.965][i];
     slab.rotation.y = i * 0.5;
     base.add(slab);
   }
@@ -2003,19 +2007,24 @@ function buildNumberCairn(island, def, accent) {
     holder.rotation.y = -a + Math.PI / 2;
     base.add(holder);
 
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.02, blockH, 7), stoneWarm);
-    body.position.y = blockH / 2;
+    // 611: the rim and slab used to sink into the block top (they cut the
+    // block top face and each other). They now rest on it: block top at
+    // blockH - 0.08, rim 5 mm above it (0.06 thick), slab 5 mm above the
+    // rim (0.12 thick). The slab top stays at blockH + 0.11 as before.
+    const bodyH = blockH - 0.08;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.02, bodyH, 7), stoneWarm);
+    body.position.y = bodyH / 2;
     holder.add(body);
 
     // A dark ink rim separates the step from the teal grass however close the
     // child stands; the warm sandstone top reads as a step before it is earned.
     const rimMat = mat(0x45504a, { rough: 1 });
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.1, 7), rimMat);
-    rim.position.y = blockH - 0.02;
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.06, 7), rimMat);
+    rim.position.y = bodyH + 0.035;
     holder.add(rim);
     const slabMat = mat(0xdcc79a, { rough: 0.85 });
     const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.9, 0.12, 7), slabMat);
-    slab.position.y = blockH + 0.05;
+    slab.position.y = bodyH + 0.13;
     holder.add(slab);
 
     const glyph = def.choices.find((choice) => choice.id === def.sequence[i]);
@@ -2028,7 +2037,7 @@ function buildNumberCairn(island, def, accent) {
       ),
     );
     face.rotation.x = -Math.PI / 2;
-    face.position.y = blockH + 0.12;
+    face.position.y = bodyH + 0.192;
     face.visible = false;
     holder.add(face);
 

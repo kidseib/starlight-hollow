@@ -40,7 +40,7 @@ func build(at: Vector3, ground: float, height := CAP) -> void:
 	# 503: the body bottom cap sat 4 mm over the foot column bottom cap
 	# (69909 cm2 coplanar row). Body now starts 24 mm over the foot column top
 	# (0.104); the top height is unchanged. The air body radius drops from
-	# RADIUS * 0.94 (1.457) to 1.0 so it clears the WindPerch cornice west face
+	# RADIUS * 0.94 (1.457) to 0.97 so it clears the WindPerch cornice west face
 	# at x 12.01 (body edge 12.00); the gameplay RADIUS is unchanged.
 	var body := Scenery.column(self, 0.97, height - 0.104, Vector3(0, 0.104 + (height - 0.104) * 0.5, 0), _air_material(), 14)
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
