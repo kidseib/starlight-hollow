@@ -696,3 +696,87 @@ are unchanged and no other entry failed.
 - Gate verdict at `99b7973`: **SUITE FAILED: 1 script(s)**. After the
   `island_hours` count re-baseline the whole 124-entry gate must be run again
   on the new tree in its own block.
+---
+
+# Block five (26 December 2026): Cove mesh-count re-baseline and the 12-mesh proof
+
+Start HEAD = origin `a64fa03`, tree clean. No build; `godot/VERSION` stays
+`godot-alpha.11.75`; Desktop untouched. No tolerance, bar or other expectation
+changed.
+
+## 21. The 12-mesh proof (`b34c850` vs `a64fa03`)
+
+Tool and method: `docs/qa/616/suite/probe_cove_mesh_audit.gd` (copy in the
+clean clone as `res://audit_probe.gd`), headless, on the same clone checked out
+first at `a64fa03` (new Cove GLB) and then at `b34c850` (parent, old Cove GLB),
+one import each. It uses the same counting method as
+`tests/island_hours_smoke.gd`: children of `island.stage_art` with meta
+`static_batch_sources`, the `cove_static_batch` group, and every
+`MeshInstance3D` under `stage_art`. Logs and raw lists:
+`docs/qa/616/suite/audit/` (`cove_mesh_b34c850.log`, `cove_mesh_a64fa03.log`).
+
+Counts, same probe, same method:
+
+| measure | b34c850 | a64fa03 (99b7973 + test) | change |
+|---|---|---|---|
+| `stage_sources` (authored batch sources) | **419** | **407** | −12 |
+| batch nodes (`cove_static_batch` group) | 45 | 45 | 0 |
+| all `MeshInstance3D` under `stage_art` | 500 | 488 | −12 |
+| authored stage meshes (all − batch nodes) | **455** | **443** | −12 |
+
+Matching on the stable identity (mechanism group + parent + triangle count +
+position; runtime node names renumber when nodes are removed, so they are not
+an identity across trees):
+
+- **Only in `b34c850` (12 sources, nothing else):** six 20-triangle meshes in
+  `Puzzle0Closed` child `Node5` and the same six positions in `Puzzle0Open`
+  child `Node28` — the closed and the open state of the Great Shell gate:
+
+  | node in `b34c850` | group / parent | tris | position |
+  |---|---|---|---|
+  | `Mesh2` / `Mesh193` | `Puzzle0Closed` `Node5` / `Puzzle0Open` `Node28` | 20 | (31.98, 4.24, 2.74) |
+  | `Mesh3` / `Mesh194` | `Puzzle0Closed` `Node5` / `Puzzle0Open` `Node28` | 20 | (31.89, 4.66, 3.23) |
+  | `Mesh4` / `Mesh195` | `Puzzle0Closed` `Node5` / `Puzzle0Open` `Node28` | 20 | (31.80, 5.08, 3.72) |
+  | `Mesh7` / `Mesh198` | `Puzzle0Closed` `Node5` / `Puzzle0Open` `Node28` | 20 | (30.99, 4.24, 8.05) |
+  | `Mesh8` / `Mesh199` | `Puzzle0Closed` `Node5` / `Puzzle0Open` `Node28` | 20 | (30.89, 4.66, 8.54) |
+  | `Mesh9` / `Mesh200` | `Puzzle0Closed` `Node5` / `Puzzle0Open` `Node28` | 20 | (30.80, 5.08, 9.03) |
+
+  Those are the six coral arms removed in block three: three arms on each of
+  the two gate posts (x 31.80–31.98 and 30.99–30.80, rising y 4.24 → 5.08),
+  20-triangle tapered 5-sided cylinders, present once in the closed group and
+  once in the open group (2 × 6 = 12).
+- **Only in `a64fa03`:** **0 sources, 0 authored nodes.** Nothing appeared.
+- Every other source and mesh node matches one to one (same group, parent,
+  triangle count and position). The only other numeric change is inside the
+  batch draws: the batched draw triangles over the Cove stage fall from
+  720 + 720 + 360 + 360 to 640 + 640 + 320 + 320, i.e. exactly **240 triangles
+  fewer = 12 meshes × 20 triangles**. The batch node count stays 45.
+- Side note: the old authored pin of 457 was already 2 above the measured
+  **455** at `b34c850`; the new pin uses the measured 443.
+
+Conclusion: the drop is exactly the 12 coral-arm meshes (6 arms × closed/open
+copy), all children of the Cove `Puzzle0Closed` / `Puzzle0Open` gate groups.
+Nothing else vanished or appeared.
+
+## 22. Test re-baseline
+
+`godot/tests/island_hours_smoke.gd`, two lines only (about 671 and 674) plus
+the comment above them naming piece 616 and the removed arms:
+
+- `stage_sources == 419` → **`stage_sources == 407`**
+- `authored_stage_meshes == 457` → **`authored_stage_meshes == 443`**
+
+No other line, no tolerance, no other expectation changed.
+
+## 23. Results on the changed tree
+
+- `island_hours` (headless): **exit 0, `Island hours smoke: 0 failure(s)`**,
+  290 PASS lines (`godot/build/qa/616-probes-b5/island_hours.log`).
+- Fast guards on the same tree: all pass, exit 0 each: `qa_611_windperch` 40/0, `qa_feel` 13/0, `qa_579_aim_quest_objects` 21/0, `qa_579_vines_pointer` 12/0, `qa_599_closing_card` 23/0, `qa_599_desktop_menus` 23/0, `qa_327_reach` 128/0 (218 s). Counts in `docs/qa/616/probes_block5.txt`.
+
+## 24. Tree state after block five
+
+The 124-entry gate has NOT been run on the re-baselined tree yet (as
+instructed: no full gate in this block). The tree is ready for the gate block:
+HEAD = origin, clean, this commit changes only the two numbers in the test,
+the comment, this record and its evidence.
