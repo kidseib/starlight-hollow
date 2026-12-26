@@ -39,6 +39,15 @@ signal puffed(lifted: bool, found: int)
 ## pixels reads it through `look_gain_per_pixel()` rather than restating it, so
 ## a probe measures what ships (piece 247).
 const LOOK_STEP := 0.0027
+## 606: the comfort slider's 594 default (2.0) and range were set for the mouse.
+## The pad stick and the touch drag share `_look()`, so the same slider doubled
+## them too: full stick went 2.1 -> 4.2 rad/s and a touch drag 0.005 -> 0.010
+## rad/canvas px. These call-site scales put the 2.0 default back at the old
+## rates (full stick 2.1 rad/s, inside the 2-3 rad/s comfort band; touch 0.005
+## rad/canvas px) while the slider still scales every input and the mouse keeps
+## its 594 gain (2.0 -> 0.2785 deg/px in a 1280x720 window).
+const PAD_LOOK_SCALE := 0.5
+const TOUCH_LOOK_SCALE := 0.5
 ## The look input's own limit, and now the aim ray's too. Before piece 253 the
 ## input ran to 1.32 while the aim ray and the chase offset stopped at 0.9, so
 ## the top 0.42 rad of the child's look pointed the ray at nothing and the view
@@ -842,7 +851,7 @@ func _handle_touch(event: InputEvent) -> void:
 		if event.index == move_finger:
 			thumb = ((event.position - Vector2(spots.move)) / 56.0).limit_length()
 		elif event.index == look_finger:
-			_look(event.relative * 0.005)
+			_look(event.relative * 0.005 * TOUCH_LOOK_SCALE)
 
 
 func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
@@ -934,7 +943,7 @@ func _physics_process(delta: float) -> void:
 		var joy := Input.get_connected_joypads()
 		if not joy.is_empty():
 			move += _stick(joy[0], JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
-			_look(_stick(joy[0], JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y) * delta * 2.1)
+			_look(_stick(joy[0], JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y) * delta * 2.1 * PAD_LOOK_SCALE)
 		move = move.limit_length()
 	var direction := Vector3.ZERO
 	if not holding_beat:

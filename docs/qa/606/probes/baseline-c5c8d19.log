@@ -1,0 +1,119 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=5
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=353
+CACHE221 miss zone=meadow mem_mb=182.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=7
+PERF warm unhidden=47 of 1390 radius=8
+PERF warm unhide=11
+PERF warm turn_pose yaw=-0.61 ms=38.3 draws=139 prims=562900 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=23.3 draws=154 prims=567258 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=65
+PERF warm ring_points=2 of 34 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=377
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=9.2
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=142
+PERF warm previews=82
+PERF warmup total=706
+PERF control total=792 veil=706 started=9583
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+P606 SETUP sensitivity=1.000 default=2.00 look_step=0.0027 window_scale=1.1111 surface=Windows
+PASS: 606 look: the shipped mouse step is still 0.0027 rad (0.0027)
+LOOK_GAIN per_px=0.002430 source=measured window_scale=1.1111 sensitivity=1.00
+P606 MOUSE gain source=measured rad_per_px=0.002430 deg_per_px=0.1392 window_scale=1.1111 sensitivity=1.00
+PASS: 606 look: the mouse gain was measured through the real mouse chain
+P606 MOUSE run=1 turned=0.8748 rad px=360 wall_s=0.4871 rate=1.796 rad/s rad_per_px=0.002430 deg_per_px=0.1392
+P606 MOUSE run=2 turned=0.8748 rad px=360 wall_s=0.4916 rate=1.780 rad/s rad_per_px=0.002430 deg_per_px=0.1392
+P606 MOUSE run=3 turned=0.8748 rad px=360 wall_s=0.4962 rate=1.763 rad/s rad_per_px=0.002430 deg_per_px=0.1392
+P606 PAD run=1 turned=1.0500 rad physics_s=0.5000 wall_s=0.4948 rate=2.100 rad/s wall_rate=2.122 sec360=2.992 pad_scale=1.00
+P606 PAD run=2 turned=1.0500 rad physics_s=0.5000 wall_s=0.4869 rate=2.100 rad/s wall_rate=2.156 sec360=2.992 pad_scale=1.00
+P606 PAD run=3 turned=1.0500 rad physics_s=0.5000 wall_s=0.5038 rate=2.100 rad/s wall_rate=2.084 sec360=2.992 pad_scale=1.00
+P606 TOUCH run=1 turned=1.6200 rad px=360 wall_s=0.4787 rad_per_px=0.004500 rate=3.384 rad/s touch_mode=false
+P606 TOUCH run=2 turned=1.6200 rad px=360 wall_s=0.4904 rad_per_px=0.004500 rate=3.303 rad/s touch_mode=false
+P606 TOUCH run=3 turned=1.6200 rad px=360 wall_s=0.4986 rad_per_px=0.004500 rate=3.249 rad/s touch_mode=false
+P606 SUMMARY sensitivity=1.00 pad_rad_s=2.100..2.100 (360=2.992..2.992 s) mouse_rad_s=1.763..1.796 mouse_deg_px=0.1392 touch_rad_px=0.004..0.004 touch_rad_s=3.249..3.384
+P606 RATIOS pad_per_mouse_rate=1.169 touch_per_mouse_px=1.852 pad_per_touch_rate=0.621
+PASS: 606 look: full-stick pad look is in the 2-3 rad/s comfort band (measured 2.100..2.100 rad/s; old-doubled 4.2)
+P606 TOUCH expected_pre594_window_rad_px=0.004500 (0.005 / window_scale 1.1111)
+PASS: 606 look: touch drag is back near the pre-594 gain (0.004500 rad per injected px in this window; measured 0.004500..0.004500; old-doubled 0.009)
+P606 SLIDER sens3_rate=6.300 sens1_rate=2.100 default_rate=2.100 ratio3=3.000 ratio1=1.000
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_606_pad_touch_look: 9 check(s), 4 failure(s), 15 s
+ERROR: FAIL: 606 look: a new profile's Look sensitivity default is still 2.0 (got 1.00)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_606_pad_touch_look.gd:198)
+       [2] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: 606 look: the mouse keeps the 594 gain, at least 0.25 deg/px (got 0.1392)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_606_pad_touch_look.gd:211)
+       [2] _measure_look_gain (res://tools/qa/qa_base.gd:398)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: 606 look: the comfort slider still scales pad look (3.0 gives 1.5x the default 2.100 rad/s; got 6.300)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_606_pad_touch_look.gd:291)
+       [2] _measure_pad (res://tools/qa/qa_606_pad_touch_look.gd:101)
+       [3] _frames (res://tools/qa/qa_base.gd:244)
+ERROR: FAIL: 606 look: the comfort slider still scales pad look (1.0 gives 0.5x the default 2.100 rad/s; got 2.100)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:589)
+       [1] _scenario (res://tools/qa/qa_606_pad_touch_look.gd:293)
+       [2] _measure_pad (res://tools/qa/qa_606_pad_touch_look.gd:101)
+       [3] _frames (res://tools/qa/qa_base.gd:244)

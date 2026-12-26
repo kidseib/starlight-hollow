@@ -134,6 +134,7 @@ TESTS=(
   "audit599_card|window|tools/qa/qa_599_closing_card.gd"
   "audit599_menus|window|tools/qa/qa_599_desktop_menus.gd"
   "exit_audio||tools/qa/qa_605_exit_audio_leak.gd"
+  "audit606_look|window|tools/qa/qa_606_pad_touch_look.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(
