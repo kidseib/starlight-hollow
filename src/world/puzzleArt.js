@@ -682,27 +682,36 @@ function buildCountCrossing(island, def, accent, palette) {
 // seven drooping, five lifted) merged into one mesh. Every blade stays inside
 // `radius` of the clump centre, the same sphere the 616 icosahedron filled, so
 // the clump clears the trunk and its neighbours exactly as before.
+// 619: the octahedron blades read as star-shaped spikes. Each blade is now a
+// broad, soft rounded leaf (icosahedron, aspect near 1.3:1) so neighbours
+// overlap into one clump; an inner ring of five smaller lifted leaves and a
+// centre bud close the middle. Still one mesh per clump, still inside the
+// same `radius` sphere (outer reach 0.98 radius). 13 leaves x 20 tris = 260
+// tris per clump, 1,300 for the five clumps (617: 480).
 function leafClumpGeometry(radius) {
-  const blades = [];
+  const leaves = [];
   const layers = [
-    { n: 7, tilt: 0.62, a: 0.34, w: 0.40, len: 0.66, turn: 0 },
-    { n: 5, tilt: -0.35, a: 0.30, w: 0.36, len: 0.70, turn: 0.35 },
+    { n: 7, tilt: 0.52, a: 0.26, w: 0.52, t: 0.10, len: 0.78, turn: 0 },
+    { n: 5, tilt: -0.38, a: 0.10, w: 0.40, t: 0.09, len: 0.62, turn: 0.45 },
   ];
   for (const layer of layers) {
     for (let k = 0; k < layer.n; k += 1) {
       const phi = (k / layer.n) * Math.PI * 2 + layer.turn;
-      const blade = new THREE.OctahedronGeometry(1, 0);
-      blade.scale(layer.w * radius, 0.10 * radius, layer.len * radius);
-      blade.rotateX(layer.tilt);
-      blade.rotateY(phi);
+      const leaf = new THREE.IcosahedronGeometry(1, 0);
+      leaf.scale(layer.w * radius, layer.t * radius, layer.len * radius);
+      leaf.rotateX(layer.tilt);
+      leaf.rotateY(phi);
       const d = new THREE.Vector3(0, 0, 1)
         .applyEuler(new THREE.Euler(layer.tilt, phi, 0, 'YXZ'))
         .multiplyScalar(layer.a * radius);
-      blade.translate(d.x, d.y, d.z);
-      blades.push(blade);
+      leaf.translate(d.x, d.y, d.z);
+      leaves.push(leaf);
     }
   }
-  return mergeGeometries(blades, false);
+  const bud = new THREE.IcosahedronGeometry(1, 0);
+  bud.scale(0.34 * radius, 0.26 * radius, 0.30 * radius);
+  leaves.push(bud);
+  return mergeGeometries(leaves, false);
 }
 
 function buildHollowWordTree(island, def, accent) {
@@ -1758,9 +1767,26 @@ function buildShellGate(island, def, accent, palette) {
     // arcs crossed each other in the middle. Each arc is now compressed along
     // its bulge (scale 0.72/(R+0.05)) so its outer edge stops at x 0.03 from
     // the seam: every arc stays on its own valve and no two cross.
+    // 619: the arc ends were open pipe ends at z 0.62, 3..20 cm in front of the
+    // valve skin, so they read as standing in front of the valve. The arc's
+    // front-view shape is unchanged; only the last ~0.69 rad at each end now
+    // bends back in z (dz -0.62 m, smoothstep) and ends at the valve mid-plane,
+    // inside the ellipsoid, so the visible ridge reads as growing out of the
+    // shell. Same torus, same 140 triangles per arc, no vertex count change.
     for (let r = 0; r < 3; r++) {
       const R = 0.8 + r * 0.35;
-      const ridge = new THREE.Mesh(new THREE.TorusGeometry(R, 0.05, 5, 14, Math.PI), mat(0xffb7d0, { rough: 0.5 }));
+      const ridgeGeo = new THREE.TorusGeometry(R, 0.05, 5, 14, Math.PI);
+      const pos = ridgeGeo.attributes.position;
+      for (let vi = 0; vi < pos.count; vi++) {
+        const u = Math.atan2(pos.getY(vi), pos.getX(vi));
+        const e = Math.min(u, Math.PI - u);
+        const s = Math.min(1, Math.max(0, (0.69 - e) / 0.69));
+        const sm = s * s * (3 - 2 * s);
+        pos.setZ(vi, pos.getZ(vi) - 0.62 * sm);
+      }
+      pos.needsUpdate = true;
+      ridgeGeo.computeVertexNormals();
+      const ridge = new THREE.Mesh(ridgeGeo, mat(0xffb7d0, { rough: 0.5 }));
       ridge.position.set(-side * 1.6, 1.35 + r * 0.2, 0.62);
       ridge.rotation.z = side * Math.PI / 2;
       ridge.scale.y = 0.72 / (R + 0.05);

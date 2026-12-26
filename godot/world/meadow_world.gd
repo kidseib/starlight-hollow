@@ -30,7 +30,7 @@ const PATHS := [
 	[Vector2(0, 5), Vector2(1.5, 0), Vector2(0.5, -7), Vector2(0, -16), Vector2(0, -25), Vector2(0, -36), Vector2(0, -42)],
 	[Vector2(2, 5), Vector2(7, 2), Vector2(13, -3), Vector2(19, -8), Vector2(25, -12), Vector2(30, -16)],
 	[Vector2(13, 20), Vector2(18, 17), Vector2(22, 13), Vector2(25, 8), Vector2(26, 4), Vector2(26, 2)],
-	[Vector2(-13, 20), Vector2(-18, 17), Vector2(-22, 13), Vector2(-25, 8), Vector2(-26, 4), Vector2(-26, 2)],
+	[Vector2(-13, 20), Vector2(-18, 17), Vector2(-22, 13), Vector2(-25, 8), Vector2(-26, 4), Vector2(-26, 2), Vector2(-29, 2.23)],
 ]
 
 var catalog: AdventureContent
