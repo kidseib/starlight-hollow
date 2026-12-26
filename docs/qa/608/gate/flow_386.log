@@ -1,0 +1,406 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=358
+CACHE221 miss zone=meadow mem_mb=182.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+FLOW386 beat=title tick_ms=7895 since_init_ms=4564 unix=1798259540.154 window=(1280, 720) screen=(1920, 1080)
+FLOW386 ev=zone t_ms=4566 since_play_s=-1.00 zone=meadow
+FLOW386 ev=sparkles t_ms=4568 since_play_s=-1.00 count=0
+FLOW386 ev=discovery t_ms=4569 since_play_s=-1.00 count=0 last=
+FLOW386 ev=sunbeams t_ms=4570 since_play_s=-1.00 count=0 opening_ready=false
+FLOW386 ev=puff t_ms=4571 since_play_s=-1.00 hits=0 misses=0 last=0 puffs=0
+FLOW386 ev=puff_miss t_ms=4571 since_play_s=-1.00 hits=0 misses=0 puffs=0
+FLOW386 ev=caption t_ms=5266 since_play_s=-1.00 words=10 shown=true prev_shown_ms=0 voice=true clip=story-open-one text=You came. Good. We did not think anyone would come.
+FLOW386 ev=caption_card t_ms=5270 since_play_s=-1.00 visible=true text=You came. Good. We did not think anyone would co
+PASS: Play button leaves the title screen
+FLOW386 beat=play tick_ms=8586 title_to_play_ms=691 unix=1798259540.867 cinematic_playing=true
+FLOW386 ev=caption t_ms=7273 since_play_s=2.02 words=8 shown=true prev_shown_ms=2007 voice=true clip=story-open-two text=The lanterns are going out. One by one.
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=49
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=9
+FLOW386 ev=caption_card t_ms=9145 since_play_s=3.89 visible=false text=The lanterns are going out. One by one.
+PERF warm turn_pose yaw=-0.61 ms=26.3 draws=143 prims=563250 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=12.2 draws=154 prims=567268 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=42
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=366
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=9.1
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=147
+PERF warm previews=93
+PERF warmup total=732
+PERF control total=4560 veil=732 started=8586
+FLOW386 ev=caption t_ms=9824 since_play_s=4.57 words=12 shown=false prev_shown_ms=2551 voice=true clip=story-open-three text=The way north is shut. The first lantern is past the market.
+FLOW386 ev=active t_ms=9825 since_play_s=4.57 active=true time_to_control_ms=4560
+FLOW386 ev=entered t_ms=9826 since_play_s=4.57 entered=true
+FLOW386 beat=control since_play_s=4.61 time_to_control_ms=4560 active=true
+PASS: The opening cinematic hands control to the explorer
+TURN_INJECTION current=0.000 want=1.101 mouse=2
+LOOK_GAIN per_px=0.004860 source=measured window_scale=1.1111 sensitivity=2.00
+FLOW386 ev=caption_card t_ms=10451 since_play_s=5.20 visible=true text=The way north is shut. The first lantern is past
+TURN_INJECTION current=1.101 want=1.203 mouse=2
+FLOW386 ev=sparkles t_ms=10963 since_play_s=5.71 count=1
+TURN_INJECTION current=1.203 want=0.342 mouse=2
+PITCH_INJECTION current=0.000 want=0.752 mouse=2
+SPEECH388 park clip=opening-spark-found playing=story-open-three
+PERF opening_found total=2.3 tree=0.1 nav=0.0 line=1.7 status=0.5
+FLOW386 ev=discovery t_ms=11172 since_play_s=5.92 count=1 last=meadow-first-spark
+PASS: The First Spark is freed with a real zap
+FLOW386 ev=fun_pickup_zone t_ms=12135 since_play_s=6.88 zone=meadow taken=1 gain=1 crouch_only=39
+FLOW386 ev=hint t_ms=12173 since_play_s=6.92 hint=[✧  Puff the wind here]
+FLOW386 ev=hint_drawn_start t_ms=12175 since_play_s=6.92 hint=[✧  Puff the wind here]
+FLOW386 ev=sparkles t_ms=12399 since_play_s=7.14 count=2
+FLOW386 ev=fun_pickup_zone t_ms=12417 since_play_s=7.16 zone=meadow taken=2 gain=1 crouch_only=39
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-three why=non_story_cuts_story
+FLOW386 ev=whisk t_ms=13530 since_play_s=8.28 using=true
+PASS: Q switches to the Leafwhisk
+FLOW386 ev=caption t_ms=13946 since_play_s=8.69 words=18 shown=true prev_shown_ms=4122 voice=true clip=opening-spark-found text=A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you.
+FLOW386 ev=over12 t_ms=13951 since_play_s=8.70 words=18 text=A little spark sneezed itself loose! It zipped up to the Star Tree. I think it likes you.
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=opening-spark-found
+FLOW386 ev=prompt t_ms=15757 since_play_s=10.50 prompt=[↻  Turn to Mossy Puff  •  then Click: zap Mossy Puff] shown_now=true card_up=true
+FLOW386 ev=whisk t_ms=15759 since_play_s=10.50 using=false
+FLOW386 ev=rescue t_ms=15760 since_play_s=10.51 ready=true
+FLOW386 ev=prompt_shown t_ms=15761 since_play_s=10.51 prompt=[↻  Turn to Mossy Puff  •  then Click: zap Mossy Puff]
+FLOW386 route=rescue ready=true hold_frames=91 cleared=3 attempts=3
+PASS: Holding the Leafwhisk frees Mossy Puff
+PASS: The Leafwhisk is put away when the rescue ends
+FLOW386 ev=prompt t_ms=17783 since_play_s=12.53 prompt=[] shown_now=false card_up=true
+FLOW386 ev=prompt_shown t_ms=17788 since_play_s=12.53 prompt=[]
+FLOW386 ev=fun_pickup_zone t_ms=18914 since_play_s=13.66 zone=meadow taken=3 gain=1 crouch_only=39
+FLOW386 ev=prompt t_ms=19366 since_play_s=14.11 prompt=[↻  Turn to Mossy Puff  •  then Click: zap Mossy Puff] shown_now=true card_up=true
+FLOW386 ev=prompt_shown t_ms=19368 since_play_s=14.11 prompt=[↻  Turn to Mossy Puff  •  then Click: zap Mossy Puff]
+FLOW386 ev=caption t_ms=19530 since_play_s=14.28 words=13 shown=true prev_shown_ms=5584 voice=true clip=opening-mossy-7e6e3a7f text=Mossy Puff is free! Zap your round friend to wake the first sunbeam.
+FLOW386 ev=over12 t_ms=19532 since_play_s=14.28 words=13 text=Mossy Puff is free! Zap your round friend to wake the first sunbeam.
+PITCH_INJECTION current=0.752 want=-0.231 mouse=2
+FLOW386 ev=prompt t_ms=20273 since_play_s=15.02 prompt=[Click  zap Mossy Puff] shown_now=true card_up=true
+FLOW386 ev=prompt_shown t_ms=20275 since_play_s=15.02 prompt=[Click  zap Mossy Puff]
+SPEECH388 park clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f
+PERF opening_found total=2.5 tree=0.1 nav=0.0 line=1.8 status=0.5
+FLOW386 ev=discovery t_ms=20359 since_play_s=15.10 count=2 last=meadow-first-spark,meadow-sunbeam-mossy
+FLOW386 ev=sunbeams t_ms=20360 since_play_s=15.11 count=1 opening_ready=false
+FLOW386 ev=prompt t_ms=20627 since_play_s=15.37 prompt=[] shown_now=false card_up=true
+FLOW386 ev=prompt_shown t_ms=20632 since_play_s=15.38 prompt=[]
+PASS: The route wakes the first sunbeam
+FLOW386 ev=fun_pickup_zone t_ms=20776 since_play_s=15.52 zone=meadow taken=4 gain=1 crouch_only=39
+SPEECH388 drop clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f why=story_waits
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-mossy-7e6e3a7f
+PERF opening_found total=6.5 tree=0.1 nav=0.0 line=5.8 status=0.6
+FLOW386 ev=discovery t_ms=21420 since_play_s=16.16 count=3 last=meadow-first-spark,meadow-sunbeam-mossy,meadow-sunbeam-trail
+FLOW386 ev=sunbeams t_ms=21422 since_play_s=16.17 count=2 opening_ready=false
+PASS: The route catches the floating sunbeam
+FLOW386 ev=hint t_ms=22087 since_play_s=16.83 hint=[↑  Hold to float down on your sail]
+FLOW386 ev=glide_hint t_ms=22091 since_play_s=16.84 hinted=true
+FLOW386 ev=hint_drawn_end t_ms=22093 since_play_s=16.84 hint=[✧  Puff the wind here] held_ms=9914
+FLOW386 ev=hint_drawn_start t_ms=22094 since_play_s=16.84 hint=[↑  Hold to float down on your sail]
+PITCH_INJECTION current=-0.231 want=1.216 mouse=2
+SPEECH388 drop clip=opening-two-8bf026f4 playing=opening-mossy-7e6e3a7f why=story_waits
+SPEECH388 park clip=opening-three-addf58c5 playing=opening-mossy-7e6e3a7f
+PERF opening_found total=3.9 tree=0.2 nav=0.0 line=2.8 status=0.9
+SPEECH388 drop clip=opening-three-addf58c5 playing=opening-mossy-7e6e3a7f why=story_waits
+SPEECH388 park clip=opening-grove-c5a4a514 playing=opening-mossy-7e6e3a7f
+PERF opening_complete total=4.3 tree=0.1 cheer=0.6 line=2.3 visibility=1.3 bloom=0.0
+FLOW386 ev=hint t_ms=22897 since_play_s=17.64 hint=[]
+FLOW386 ev=discovery t_ms=22898 since_play_s=17.64 count=4 last=meadow-first-spark,meadow-sunbeam-mossy,meadow-sunbeam-trail,meadow-sunbeam-root
+FLOW386 ev=sunbeams t_ms=22900 since_play_s=17.65 count=3 opening_ready=true
+FLOW386 ev=hint_drawn_end t_ms=22901 since_play_s=17.65 hint=[↑  Hold to float down on your sail] held_ms=810
+PASS: The route looks up and wakes the third sunbeam
+PASS: Three sunbeams complete the opening on the route
+FLOW386 beat=opening_ready since_play_s=17.95 sunbeams=3
+FLOW386 ev=caption t_ms=24199 since_play_s=18.94 words=11 shown=true prev_shown_ms=4669 voice=true clip=opening-grove-c5a4a514 text=The Grove Arch is awake! Walk through when you are ready.
+ROUTE_RUN reset
+FLOW386 ev=gliding t_ms=25885 since_play_s=20.63 gliding=true starts=1
+FLOW386 beat=glide since_play_s=20.76 gliding=true frames=32 tries=1 starts=1 hinted=true hint=[] cap=[The Grove Arch is awake! Walk through when you are ready.]
+FLOW386 shot=386-01b-glide size=1280x720 err=0
+FLOW386 ev=gliding t_ms=26700 since_play_s=21.45 gliding=false starts=1
+PASS: Jumping and holding jump after the opening opens the paper sail
+PASS: The first real fall has taught the glide hint
+FLOW386 ev=caption t_ms=27819 since_play_s=22.56 words=12 shown=true prev_shown_ms=3620 voice=true clip=story-first-wick text=The first lantern is dark. Its wick hides in the Grove storybook.
+FLOW386 ev=prompt t_ms=29386 since_play_s=24.13 prompt=[Shift  Duck under] shown_now=true card_up=true
+FLOW386 ev=prompt_shown t_ms=29391 since_play_s=24.14 prompt=[Shift  Duck under]
+FLOW386 ev=fun_pickup_zone t_ms=30000 since_play_s=24.75 zone=meadow taken=5 gain=1 crouch_only=39
+FLOW386 ev=prompt t_ms=30636 since_play_s=25.38 prompt=[] shown_now=false card_up=true
+FLOW386 ev=prompt_shown t_ms=30641 since_play_s=25.39 prompt=[]
+FLOW386 ev=fun_pickup_zone t_ms=30942 since_play_s=25.69 zone=meadow taken=6 gain=1 crouch_only=39
+FLOW386 ev=caption_card t_ms=32711 since_play_s=27.46 visible=false text=The first lantern is dark. Its wick hides in the
+FLOW386 ev=hint t_ms=32722 since_play_s=27.47 hint=[The lands are open! Follow an arch to a new land.]
+FLOW386 ev=hint_drawn_start t_ms=32723 since_play_s=27.47 hint=[The lands are open! Follow an arch to a new land.]
+FLOW386 ev=sparkles t_ms=32739 since_play_s=27.48 count=3
+FLOW386 route=lantern_aim collider=@StaticBody3D@1640 blocked=false whisk=false
+STORY_NIGHT zone=meadow hour=dawn lit=1 fog=0.000625 ambient=0.572
+FEEL331 RELIGHT zone=meadow opened=[] hold=true sound=relight beat=1.25
+FLOW386 ev=caption t_ms=34328 since_play_s=29.07 words=9 shown=true prev_shown_ms=6509 voice=true clip=moss-light-meadow text=One lantern back. The Grove way is open now.
+FLOW386 ev=zone_lantern_lit t_ms=34329 since_play_s=29.07 lit=true zone=meadow
+FLOW386 ev=caption_card t_ms=34330 since_play_s=29.07 visible=true text=One lantern back. The Grove way is open now.
+PASS: The first lantern catches on a real held zap
+TRAVEL_VEIL up zone=grove
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=311.3
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=39
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=368
+StaticGeometryBatch: @Node3D@3474 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3571 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3576 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3581 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3586 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3661 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3662 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3672 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3737 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3740 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3752 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3778 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3779 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3824 7 meshes -> 1 draw(s)
+SPEECH388 drop clip=opening-lantern-grove playing=moss-leave-meadow why=non_story_cuts_story
+CACHE221 miss zone=grove mem_mb=346.8
+STORY_NIGHT zone=grove hour=green-noon lit=1 fog=0.000393 ambient=0.562
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+VEIL226 done zone=grove batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+FLOW386 ev=caption t_ms=41761 since_play_s=36.51 words=6 shown=true prev_shown_ms=7432 voice=false clip=moss-leave-meadow text=Go on. The Grove is listening.
+FLOW386 ev=hint t_ms=41762 since_play_s=36.51 hint=[]
+FLOW386 ev=zone t_ms=41763 since_play_s=36.51 zone=grove
+FLOW386 ev=zone_lantern_lit t_ms=41764 since_play_s=36.51 lit=false zone=grove
+FLOW386 ev=hint_drawn_end t_ms=41765 since_play_s=36.51 hint=[The lands are open! Follow an arch to a new land.] held_ms=9038
+NOTE: walk_to (-30.0, -1.018119, -16.0) stopped 56.6 m short after 0 dodge(s)
+WALK_DIAG target=(-30.0, -1.018119, -16.0) pos=(0.0, -0.079923, 32.0) flat=56.60 active=true mouse=2 modal=false book=false travel=false voice=false queue=0 yaw=0.000 want_yaw=0.559 vel=0.00 frames=1995 wall_ms=4802 panels=[]
+FLOW386 beat=grove_arrive since_play_s=36.93 zone=grove
+PASS: The Grove portal arrives in Letterleaf Grove
+TRAVEL_VEIL down zone=grove frames=7
+FLOW386 shot=386-01-grove-arrival size=1280x720 err=0
+FLOW386 beat=grove_ready since_play_s=38.67 pos=(0.0, -0.079923, 32.0) cap=[Go on. The Grove is listening.] prompt=[] hint=[]
+FLOW386 route=wick at=(-4.62,3.20,3.33) from=(0.0, -0.079923, 32.0)
+FLOW386 ev=caption t_ms=44117 since_play_s=38.86 words=15 shown=true prev_shown_ms=2357 voice=true clip=story-grove-arrive text=Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes.
+FLOW386 ev=over12 t_ms=44119 since_play_s=38.86 words=15 text=Letterleaf Grove has lost its letters. Listen, and help the little sounds find their homes.
+GROVE_ANSWER reached at=(-1.0, 0.0, 27.0)
+FLOW386 ev=prompt t_ms=45370 since_play_s=40.12 prompt=[✦  Bring a lost letter to the Sun Arch] shown_now=true card_up=true
+FLOW386 ev=prompt_shown t_ms=45375 since_play_s=40.12 prompt=[✦  Bring a lost letter to the Sun Arch]
+FLOW386 ev=fun_pickup_zone t_ms=46043 since_play_s=40.79 zone=grove taken=1 gain=1 crouch_only=39
+FLOW386 ev=prompt t_ms=46560 since_play_s=41.31 prompt=[] shown_now=false card_up=true
+FLOW386 ev=prompt_shown t_ms=46564 since_play_s=41.31 prompt=[]
+FLOW386 shot=386-02-grove-storybook size=1280x720 err=0
+SPEECH388 drop clip=opening-lantern-wick-near playing=story-grove-arrive why=non_story_cuts_story
+FLOW386 ev=fun_pickup_zone t_ms=47856 since_play_s=42.60 zone=grove taken=2 gain=1 crouch_only=39
+SPEECH388 park clip=opening-lantern-wick-take playing=story-grove-arrive
+FLOW386 ev=wick t_ms=48545 since_play_s=43.29 carrying=true zone=grove lit=false
+NOTE: walk_to (-4.62361, -0.088055, 5.232325) stopped 0.4 m short after 0 dodge(s)
+WALK_DIAG target=(-4.62361, -0.088055, 5.232325) pos=(-4.768816, -0.066665, 5.616864) flat=0.41 active=true mouse=2 modal=false book=false travel=false voice=true queue=0 yaw=-0.219 want_yaw=-0.361 vel=0.44 frames=2356 wall_ms=984 panels=[]
+FLOW386 route=wick_taken got=true since_play_s=43.40 pos=(-4.768816, -0.066665, 5.616864)
+PASS: Walking to the Grove storybook takes the star wick
+FLOW386 shot=386-02b-grove-wick size=1280x720 err=0
+FLOW386 ev=caption t_ms=50317 since_play_s=45.06 words=16 shown=true prev_shown_ms=6200 voice=true clip=opening-lantern-wick-take text=The star wick! It was hiding in the storybook's warm pages. The sky lantern needs it.
+FLOW386 ev=over12 t_ms=50321 since_play_s=45.07 words=16 text=The star wick! It was hiding in the storybook's warm pages. The sky lantern needs it.
+FLOW386 ev=prompt t_ms=51805 since_play_s=46.55 prompt=[✦  Bring a lost letter to the Sun Arch] shown_now=true card_up=true
+FLOW386 ev=prompt_shown t_ms=51809 since_play_s=46.55 prompt=[✦  Bring a lost letter to the Sun Arch]
+FLOW386 ev=fun_pickup_zone t_ms=52563 since_play_s=47.31 zone=grove taken=3 gain=1 crouch_only=39
+FLOW386 ev=prompt t_ms=53428 since_play_s=48.17 prompt=[] shown_now=false card_up=true
+FLOW386 ev=prompt_shown t_ms=53433 since_play_s=48.18 prompt=[]
+FLOW386 shot=386-03-grove-lantern-dark size=1280x720 err=0
+FLOW386 beat=grove_lantern_ready since_play_s=50.69 lit=false prompt=[] hint=[] cap=[The star wick! It was hiding in the storybook's warm pages. The sky lantern needs it.]
+FLOW386 ev=caption_card t_ms=56592 since_play_s=51.34 visible=false text=The star wick! It was hiding in the storybook's 
+STORY_NIGHT zone=grove hour=green-noon lit=2 fog=0.000368 ambient=0.583
+FEEL331 RELIGHT zone=grove opened=[] hold=true sound=relight beat=1.25
+FLOW386 ev=caption t_ms=56937 since_play_s=51.68 words=11 shown=true prev_shown_ms=6620 voice=true clip=moss-light-grove text=The Grove is brighter. Tally will pretend she did not notice.
+FLOW386 ev=zone_lantern_lit t_ms=56938 since_play_s=51.68 lit=true zone=grove
+FLOW386 ev=caption_card t_ms=56939 since_play_s=51.68 visible=true text=The Grove is brighter. Tally will pretend she di
+PASS: The Grove lantern catches on a real held zap
+FLOW386 beat=grove_lantern_lit since_play_s=51.86 hold_frames=68 ways=["grove", "falls"]
+FLOW386 shot=386-03b-grove-lantern-lit size=1280x720 err=0
+FLOW386 route=grove_exit_arch at=(0.0, -0.530761, 46.0) locked=false
+ROUTE_RUN reset
+FLOW386 ev=fun_pickup_zone t_ms=59978 since_play_s=54.72 zone=grove taken=4 gain=1 crouch_only=39
+FLOW386 shot=386-04-grove-exit-arch size=1280x720 err=0
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,lantern_ways,story
+CACHE227 field zone=meadow key=collected before={} after={"meadow:1":true,"meadow:16":true,"meadow:9":true}
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-first-spark":true,"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true}
+CACHE227 field zone=meadow key=lantern_ways before={} after={"falls":true,"grove":true}
+CACHE227 field zone=meadow key=story before={} after={"lantern-grove":true,"lantern-meadow":true,"leave-grove":true,"leave-meadow":true,"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=376.8
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=423
+CACHE221 miss zone=meadow mem_mb=384.7
+STORY_NIGHT zone=meadow hour=dawn lit=2 fog=0.000585 ambient=0.594
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FLOW386 ev=caption t_ms=61856 since_play_s=56.60 words=9 shown=true prev_shown_ms=4919 voice=true clip=moss-leave-grove text=The trees will tell the next one you came.
+FLOW386 ev=zone t_ms=61858 since_play_s=56.60 zone=meadow
+NOTE: walk_to (0.0, -0.530899, 45.0) stopped 64.1 m short after 0 dodge(s)
+WALK_DIAG target=(0.0, -0.530899, 45.0) pos=(-25.76471, -1.015343, -13.74118) flat=64.14 active=true mouse=2 modal=false book=false travel=false voice=true queue=0 yaw=-2.061 want_yaw=-2.728 vel=0.00 frames=3055 wall_ms=1294 panels=[]
+NOTE: walk_to (0.0, -0.414078, 47.2) stopped 66.2 m short after 0 dodge(s)
+WALK_DIAG target=(0.0, -0.414078, 47.2) pos=(-25.76471, -1.015343, -13.74118) flat=66.16 active=true mouse=2 modal=false book=false travel=false voice=true queue=0 yaw=-2.061 want_yaw=-2.742 vel=0.00 frames=3061 wall_ms=148 panels=[]
+FLOW386 beat=meadow_back since_play_s=56.95 zone=meadow pos=(-25.76471, -1.015343, -13.74118) cap=[The trees will tell the next one you came.]
+PASS: The Grove arch carries the child back to Sunbeam Meadow
+TRAVEL_VEIL down zone=meadow frames=7
+FLOW386 shot=386-05-meadow-arrival size=1280x720 err=0
+FLOW386 ev=fun_pickup_zone t_ms=64159 since_play_s=58.90 zone=meadow taken=7 gain=1 crouch_only=39
+FLOW386 ev=caption_card t_ms=65010 since_play_s=59.76 visible=false text=The trees will tell the next one you came.
+FLOW386 ev=hint t_ms=71697 since_play_s=66.44 hint=[✧  Puff the wind here]
+FLOW386 ev=hint_drawn_start t_ms=71702 since_play_s=66.45 hint=[✧  Puff the wind here]
+FLOW386 ev=dead t_ms=71703 since_play_s=66.45 dur=6.69 since_play=59.76 zone=meadow prompt=[] hint=[✧  Puff the wind here] cap=[The trees will tell the next one you came.]
+FLOW386 ev=caption t_ms=72341 since_play_s=67.09 words=17 shown=true prev_shown_ms=10485 voice=true clip=secret-meadow-teacup text=A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm.
+FLOW386 ev=over12 t_ms=72345 since_play_s=67.09 words=17 text=A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm.
+FLOW386 ev=sparkles t_ms=72346 since_play_s=67.09 count=15
+FLOW386 ev=discovery t_ms=72347 since_play_s=67.09 count=5 last=meadow-first-spark,meadow-sunbeam-mossy,meadow-sunbeam-trail,meadow-sunbeam-root,meadow-teacup
+FLOW386 ev=caption_card t_ms=72348 since_play_s=67.09 visible=true text=A Sun Teacup! It only comes out while the Moon K
+FLOW386 route=pinwheel at=(-2.8, -0.918919, 18.2) solved=false pos=(-4.123202, -0.894793, 18.17036) prompt=[] hint=[✧  Puff the wind here]
+FLOW386 ev=caption_card t_ms=78289 since_play_s=73.03 visible=false text=A Sun Teacup! It only comes out while the Moon K
+FLOW386 shot=386-06-pinwheel-gate-shut size=1280x720 err=0
+FLOW386 beat=pinwheel_ready since_play_s=73.53 waited_frames=298 prompt=[] hint=[✧  Puff the wind here] hint_shown=true
+PASS: The Puff the wind here badge is on screen when the child stands at the pinwheel
+FLOW386 beat=pinwheel_hint_held since_play_s=73.53 puff_hint_drawn_ms=17001
+PUFF287 moved zone=meadow kind=gate
+PUFF287 moved zone=meadow kind=pinwheel
+PUFF287 moved zone=meadow kind=pinwheel
+FLOW386 ev=hint t_ms=78794 since_play_s=73.54 hint=[]
+FLOW386 ev=wind_solved t_ms=78796 since_play_s=73.54 solved=true zone=meadow
+FLOW386 ev=puff t_ms=78797 since_play_s=73.54 hits=4 misses=0 last=4 puffs=1
+FLOW386 ev=hint_drawn_end t_ms=78798 since_play_s=73.54 hint=[✧  Puff the wind here] held_ms=7097
+FLOW386 beat=pinwheel_puff since_play_s=73.63 solved=true hits=4 misses=0 puffs=1
+PASS: A real F puff moves the Meadow pinwheel and swings the bramble gate
+FLOW386 shot=386-06b-pinwheel-gate-open size=1280x720 err=0
+FLOW386 ev=fun_pickup_zone t_ms=80027 since_play_s=74.77 zone=meadow taken=8 gain=1 crouch_only=39
+FLOW386 ev=fun_pickup_zone t_ms=80113 since_play_s=74.86 zone=meadow taken=9 gain=1 crouch_only=39
+FLOW386 shot=386-07-market-path size=1280x720 err=0
+FLOW386 beat=market_path since_play_s=76.19 pos=(1.052008, -0.905875, 15.82412) prompt=[] hint=[] cap=[A Sun Teacup! It only comes out while the Moon Kettle sleeps. They take turns being warm.]
+FLOW386 route=find_market at=(13.16,-0.96,14.60) taken=false
+FLOW386 ev=caption t_ms=82035 since_play_s=76.78 words=15 shown=true prev_shown_ms=9694 voice=true clip=hour-hint text=A little hourglass! Zap it and the whole island tries a different time of day.
+FLOW386 ev=over12 t_ms=82039 since_play_s=76.78 words=15 text=A little hourglass! Zap it and the whole island tries a different time of day.
+FLOW386 ev=caption_card t_ms=82040 since_play_s=76.78 visible=true text=A little hourglass! Zap it and the whole island 
+FLOW386 ev=sparkles t_ms=82693 since_play_s=77.44 count=16
+FLOW386 ev=prompt t_ms=82986 since_play_s=77.73 prompt=[✦  Hold to look] shown_now=true card_up=true
+FLOW386 ev=prompt_shown t_ms=82988 since_play_s=77.73 prompt=[✦  Hold to look]
+ROUTE_RUN reset
+FLOW386 ev=caption_card t_ms=87289 since_play_s=82.03 visible=false text=A little hourglass! Zap it and the whole island 
+FLOW386 shot=386-08-market-find-cover size=1280x720 err=0
+FLOW386 beat=find_ready since_play_s=82.54 waited_frames=240 prompt=[✦  Hold to look] hint=[] gap=2.02
+PASS: The market honey drop shows its Hold to look prompt in minutes 1-10
+FLOW386 ev=find_market t_ms=88459 since_play_s=83.20 found=true
+FLOW386 beat=find_taken since_play_s=83.41 found=true hold_frames=49
+PASS: Holding the hand at the market crate finds the honey drop
+FLOW386 ev=prompt t_ms=88774 since_play_s=83.52 prompt=[] shown_now=false card_up=false
+FLOW386 ev=prompt_shown t_ms=88776 since_play_s=83.52 prompt=[]
+FLOW386 shot=386-08b-market-find-found size=1280x720 err=0
+FLOW386 route=crouch_pickup at=(-4.57,-0.48,6.67) node=FunPickup39
+FLOW386 ev=fun_pickup_zone t_ms=92091 since_play_s=86.84 zone=meadow taken=10 gain=1 crouch_only=39
+FLOW386 ev=prompt t_ms=93816 since_play_s=88.56 prompt=[Shift  Duck under] shown_now=true card_up=false
+FLOW386 ev=prompt_shown t_ms=93818 since_play_s=88.56 prompt=[Shift  Duck under]
+FLOW386 ev=dead t_ms=93820 since_play_s=88.56 dur=5.04 since_play=83.52 zone=meadow prompt=[Shift  Duck under] hint=[] cap=[A little hourglass! Zap it and the whole island tries a different time of day.]
+FLOW386 shot=386-09-crouch-cover size=1280x720 err=0
+FLOW386 beat=crouch_ready since_play_s=89.42 waited_frames=0 prompt=[Shift  Duck under] hint=[] dist=2.69
+PASS: The low cover shows its Shift Duck under prompt in minutes 1-10
+FLOW386 beat=crouch_before since_play_s=89.42 taken=10
+FLOW386 beat=crouch_stand since_play_s=89.74 taken_standing=false dist=0.35
+FLOW386 ev=crouch t_ms=95551 since_play_s=90.30 crouching=true
+FLOW386 beat=crouch_down since_play_s=90.31 crouching=true frames=1
+FLOW386 shot=386-09b-crouch-down size=1280x720 err=0
+FLOW386 ev=fun_pickup_zone t_ms=96148 since_play_s=90.89 zone=meadow taken=11 gain=1 crouch_only=39
+FLOW386 ev=crouch t_ms=96163 since_play_s=90.91 crouching=false
+FLOW386 beat=crouch_taken since_play_s=91.00 taken=true frames=12 crouching_after=false dist=1.30
+PASS: Holding Shift and walking under the low cover takes the crouch-only pickup
+PASS: A standing walk-in does not take the crouch-only pickup
+FLOW386 ev=prompt t_ms=96443 since_play_s=91.19 prompt=[] shown_now=false card_up=false
+FLOW386 ev=prompt_shown t_ms=96446 since_play_s=91.19 prompt=[]
+FLOW386 shot=386-09c-crouch-taken size=1280x720 err=0
+FLOW386 ev=puff_miss t_ms=97301 since_play_s=92.05 hits=4 misses=1 puffs=2
+FLOW386 beat=puff_miss since_play_s=92.26 hits_before=4 hits_after=4 misses_before=0 misses_after=1 last=0
+PASS: A puff at nothing answers as a miss and moves nothing
+FLOW386 beat=glide_carrying since_play_s=93.78 gliding=false frames=70 starts_delta=0 blocked=true carrying=true
+PASS: The puff hint badge is really drawn on screen long enough to read (17011 ms)
+FLOW386 done sortie_s=95.1 since_init_s=100.4 zone=meadow sunbeams=3 wick=true lantern_grove=true ways=["grove", "falls"] gate=true find=true crouch_taken=true glide_starts=1
+MEASURE386 dead_max_s=6.67 dead_stretches=2 captions=8 glide_hint_drawn_ms=810 puff_hint_drawn_ms=17011
+QA_TURN_INJECTIONS=40 PITCH_INJECTIONS=9 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+FLOW386 ev=active t_ms=100641 since_play_s=95.39 active=false time_to_control_ms=4560
+CACHE234 drop cached=1 mem_mb=328.7
+QA qa_386_flow: 26 check(s), 0 failure(s), 101 s

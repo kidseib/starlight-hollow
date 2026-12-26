@@ -1,0 +1,34 @@
+=== meadow start 05:06:09 cache_before=absent exe_sha=ead221ca4dd064c6163b43e293f639e615427f4cc631706eafcbc2a967433d2f
+load_start: procs=270 cpu_load=26 top=svchost,Memory Compression,Freebuff,MsMpEng,msedgewebview2
+pid=1272
+fg=38078374 match=True
+clickat (281,367) sent=3 err=0
+clickat (281,367) sent=3 err=0
+sent 'report' cycle=True to pid 1272
+report 1 wall=05:06:59 report-1798261615.txt | time=2026-12-25T21:06:55 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 2 wall=05:07:16 report-1798261632.txt | time=2026-12-25T21:07:12 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 3 wall=05:07:33 report-1798261648.txt | time=2026-12-25T21:07:28 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 4 wall=05:07:50 report-1798261665.txt | time=2026-12-25T21:07:45 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 5 wall=05:08:07 report-1798261682.txt | time=2026-12-25T21:08:02 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 6 wall=05:08:23 report-1798261699.txt | time=2026-12-25T21:08:19 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 7 wall=05:08:39 report-1798261715.txt | time=2026-12-25T21:08:35 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 8 wall=05:08:56 report-1798261731.txt | time=2026-12-25T21:08:51 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 9 wall=05:09:12 report-1798261748.txt | time=2026-12-25T21:09:08 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 10 wall=05:09:28 report-1798261764.txt | time=2026-12-25T21:09:24 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 1272
+report 11 wall=05:09:45 report-1798261780.txt | time=2026-12-25T21:09:40 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'quit' cycle=True to pid 1272
+window_seconds=228
+cache_after=present
+load_end: procs=275 cpu_load=5 top=svchost,Memory Compression,Freebuff,MsMpEng,msedgewebview2
+=== meadow end 05:10:00
+MEADOW_EXIT=0 05:10:01

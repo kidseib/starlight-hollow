@@ -1,0 +1,34 @@
+=== falls start 05:10:02 cache_before=absent exe_sha=ead221ca4dd064c6163b43e293f639e615427f4cc631706eafcbc2a967433d2f
+load_start: procs=276 cpu_load=21 top=svchost,Memory Compression,Freebuff,MsMpEng,msedgewebview2
+pid=21336
+fg=3737836 match=True
+clickat (281,367) sent=3 err=0
+clickat (281,367) sent=3 err=0
+sent 'report' cycle=True to pid 21336
+report 1 wall=05:10:51 report-1798261846.txt | time=2026-12-25T21:10:46 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 2 wall=05:11:07 report-1798261863.txt | time=2026-12-25T21:11:03 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 3 wall=05:11:23 report-1798261879.txt | time=2026-12-25T21:11:19 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 4 wall=05:11:39 report-1798261895.txt | time=2026-12-25T21:11:35 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 5 wall=05:11:55 report-1798261911.txt | time=2026-12-25T21:11:51 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 6 wall=05:12:11 report-1798261927.txt | time=2026-12-25T21:12:07 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 7 wall=05:12:27 report-1798261943.txt | time=2026-12-25T21:12:23 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 8 wall=05:12:43 report-1798261958.txt | time=2026-12-25T21:12:38 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 9 wall=05:12:59 report-1798261974.txt | time=2026-12-25T21:12:54 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 10 wall=05:13:15 report-1798261990.txt | time=2026-12-25T21:13:10 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'report' cycle=True to pid 21336
+report 11 wall=05:13:31 report-1798262006.txt | time=2026-12-25T21:13:26 zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+sent 'quit' cycle=True to pid 21336
+window_seconds=220
+cache_after=present
+load_end: procs=273 cpu_load=11 top=svchost,Memory Compression,Freebuff,MsMpEng,msedgewebview2
+=== falls end 05:13:46
+FALLS_EXIT=0 05:13:46
