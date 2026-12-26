@@ -13,6 +13,15 @@ extends "res://tools/qa/qa_base.gd"
 ## is dropped rather than queued, the queue holds at most one pending line, and
 ## a line whose moment has passed is dropped rather than played late.
 ##
+## 603: the first poll that sees a new caption can be late. A line can start
+## inside the long travel/build frame (the leaving line, or the arrival line
+## when the leaving line ends during the build), and the probe's watcher only
+## polls on a frame. At that first poll the voice clip is already part way
+## through, and `voice.get_playback_position()` gives the time played before
+## the poll. The row keeps that as `pre_roll_ms` and `shown_ms` includes it, so
+## a clip that plays whole is not called cut because its first frame was late.
+## `observed_ms` keeps the poll-to-poll time alone.
+##
 ## Not in run_suite.sh. Stills: 388-01-grove-arrival, 388-02-grove-approach,
 ## 388-03-grove-wick-take.
 
@@ -122,9 +131,11 @@ func poll(w: Speech388Watch) -> void:
 	var cap := str(hud.caption.text) if is_instance_valid(hud.caption) else ""
 	if cap != w.last_cap:
 		if w.last_cap != "" and not w.row.is_empty():
-			w.row["shown_ms"] = int(round((now_s - w.row_start_s) * 1000.0))
-			print("SPEECH388 ev=end since_play_s=%.2f shown_ms=%d clip_len_ms=%d clip=%s" % [
-				now_s, int(w.row.shown_ms), int(w.row.clip_len_ms), str(w.row.clip),
+			var observed_ms := int(round((now_s - w.row_start_s) * 1000.0))
+			w.row["observed_ms"] = observed_ms
+			w.row["shown_ms"] = observed_ms + int(w.row.get("pre_roll_ms", 0))
+			print("SPEECH388 ev=end since_play_s=%.2f shown_ms=%d observed_ms=%d pre_roll_ms=%d clip_len_ms=%d clip=%s" % [
+				now_s, int(w.row.shown_ms), observed_ms, int(w.row.get("pre_roll_ms", 0)), int(w.row.clip_len_ms), str(w.row.clip),
 			])
 		w.last_cap = cap
 		if cap != "":
@@ -134,12 +145,19 @@ func poll(w: Speech388Watch) -> void:
 				var stream: AudioStream = game.catalog.clip(clip)
 				if stream != null:
 					clip_len_ms = int(round(stream.get_length() * 1000.0))
-			w.row = {"clip": clip, "cap": cap, "start_s": now_s, "shown_ms": -1, "clip_len_ms": clip_len_ms}
+			# 603: time this clip already played before the first poll that saw
+			# it. Non-zero when the line started inside a blocked travel frame.
+			var pre_roll_ms := 0
+			if not clip.is_empty() and is_instance_valid(game.voice) and game.voice.playing and game.voice.stream != null:
+				var playing_id := str(game.voice.stream.resource_path.get_file().get_basename())
+				if playing_id == clip:
+					pre_roll_ms = int(round(game.voice.get_playback_position() * 1000.0))
+			w.row = {"clip": clip, "cap": cap, "start_s": now_s, "shown_ms": -1, "clip_len_ms": clip_len_ms, "pre_roll_ms": pre_roll_ms}
 			w.row_start_s = now_s
 			rows.append(w.row)
-			print("SPEECH388 ev=start since_play_s=%.2f clip=%s clip_len_ms=%d voice=%s words=%d text=%s" % [
+			print("SPEECH388 ev=start since_play_s=%.2f clip=%s clip_len_ms=%d voice=%s pre_roll_ms=%d words=%d text=%s" % [
 				now_s, clip, clip_len_ms, str(is_instance_valid(game.voice) and game.voice.playing),
-				cap.strip_edges().split(" ", false).size(), cap,
+				pre_roll_ms, cap.strip_edges().split(" ", false).size(), cap,
 			])
 	if arrival_s < 0.0 and is_instance_valid(game.island) and str(game.island.id) == "grove" and not game.travel_queued:
 		arrival_s = now_s
@@ -391,8 +409,9 @@ func _scenario() -> void:
 		if int(row.get("shown_ms", -1)) < 0:
 			row["shown_ms"] = int(round((end_s - float(row.get("start_s", end_s))) * 1000.0))
 	for row in rows:
-		print("SPEECH388 row clip=%s start_s=%.2f shown_ms=%d len_ms=%d cap=[%s]" % [
-			str(row.clip), float(row.start_s), int(row.shown_ms), int(row.clip_len_ms), str(row.cap),
+		print("SPEECH388 row clip=%s start_s=%.2f shown_ms=%d observed_ms=%d pre_roll_ms=%d len_ms=%d cap=[%s]" % [
+			str(row.clip), float(row.start_s), int(row.shown_ms), int(row.get("observed_ms", row.shown_ms)),
+			int(row.get("pre_roll_ms", 0)), int(row.clip_len_ms), str(row.cap),
 		])
 	var tol := 180
 	var olg := _first_start("opening-lantern-grove", arrival_s - 0.5)
