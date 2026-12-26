@@ -1,7 +1,9 @@
 # Piece 611 — WindPerch rebuild, Falls plaza cleared, cairn stack fixed
 
-Branch `godot-development`. Code commits: `c9f0c1b` (fixes) and `98d7e33`
-(stills capture probe). Record, stills and suite logs are the follow-up commit.
+Branch `godot-development`. Commits: `c9f0c1b` (fixes), `98d7e33` (stills
+capture probe), `e8bdd64` (record, stills, scan and probe logs), then the
+record-finish commit that adds the clean suite logs, the red probe logs and
+section 11.
 
 ## 1. What this piece did
 
@@ -242,9 +244,10 @@ camera was moved to the path beside it and re-shot.
 
 ## 10. Proof
 
-- Full suite on clean tree at `c9f0c1b` (after `98d7e33`): logs in
-  `docs/qa/611/suite/` — see `suite-summary.txt` (values copied in section 11).
-- Five expected red probes re-run standalone, counts unchanged: see section 11.
+- Full suite on clean tree at `e8bdd64`: logs and `suite-summary.txt` in
+  `docs/qa/611/suite/` (124 per-test logs + summary), values in section 11.
+- Five expected red probes re-run standalone, counts unchanged: logs in
+  `docs/qa/611/red/`, values in section 11.
 - Scan before/after: `scan_before_falls.txt`, `scan_after_falls.txt` (in the
   record commit under `docs/qa/611/`).
 - Probe logs: `probe_after_headless.log`, `probe_after_windowed.log`,
@@ -253,7 +256,42 @@ camera was moved to the path beside it and re-shot.
 
 ## 11. Suite and red probes
 
-(to fill)
+**Full suite, clean tree, commit `e8bdd64`** (`qa.ps1 -Out build/qa/611-suite-clean`,
+per-test logs kept in `docs/qa/611/suite/`):
+
+```
+suite run 2026-12-26 08:33:21 UTC
+commit=e8bdd64460d29ac37f58a216fa9ea97fe38a6822
+tree=clean
+entries=124
+pass-lines=5074
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+124 entries = the 123 entries of the 608 gate plus the new `windperch611`.
+`guard_fixture` (the unguarded crash fixture) fails on purpose, as in every
+earlier run, and the suite counts it as expected. `windperch611` log line:
+`QA qa_611_windperch: 40 check(s), 0 failure(s), 11 s`.
+
+An earlier full run at `98d7e33` (`build/qa/611-suite/`) gave the same counts
+(entries 124, pass-lines 5074, fail-lines 0, exit 0) but `tree=dirty` because
+the record and stills were still untracked when it started; it was superseded
+by the clean-tree run above.
+
+**Five expected red probes, standalone, windowed, 1280×720, Dummy audio**
+(logs in `docs/qa/611/red/`):
+
+| Probe | Expected | Got | Moved? |
+|---|---|---|---|
+| `qa_first_fifteen` | 21 checks / 7 failures | 21 / 7 | no |
+| `qa_opening_loop` | 7 / 2 | 7 / 2 | no |
+| `qa_331_perf` | 7 / 1 | 7 / 1 | no |
+| `qa_331_stills` | 24 / 1 | 24 / 1 | no |
+| `qa_356_cove_check` | 90 / 1 | 90 / 1 | no |
+
+All five still exit 1, as before; none was fixed or weakened here.
 
 ## 12. Not proven / left alone
 

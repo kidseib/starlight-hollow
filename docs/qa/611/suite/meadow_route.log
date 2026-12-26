@@ -1,0 +1,189 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=147
+CACHE221 miss zone=meadow mem_mb=180.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5909
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: The Meadow builds its route lure
+ROUTE spawn=(0.0, -1.0, 30.0) arch=(-30.0, -1.0, -16.0) beacon=(-30.0, 9.0, -16.0) dist=54.9 points=19
+PASS: The route draws a path from the spawn to the arch
+PASS: The lens is untouched before the crest
+ROUTE sightline_spawn=true screen=(40.0, 435.0) path_seen=19/19 discs_in_frame=9
+PASS: Nothing stands between the child at spawn and the Grove beacon
+PASS: The Grove beacon is on screen from the spawn
+PASS: The beacon is visible from at least 80% of the path (19/19)
+PASS: The worn path is in the frame at spawn (9 of the first ten discs)
+PASS: The run's embers are on screen from the spawn
+ROUTE_RUN start lit=1 under_feet=1 runs=0 ember_screen=true
+PASS: The worn line starts dim: only the disc under the child's feet is warm (1 lit, 1 under feet)
+PASS: The run's ember train is built
+ROUTE pulse low=0.90 high=1.40
+PASS: The beacon light breathes (energy 0.90-1.40)
+ROUTE_SHOT skip=meadow-route-01-spawn (no window)
+ROUTE_SHOT skip=meadow-route-01b-line (no window)
+ROUTE seed star-lantern-lit=true
+ROUTE control waited=0.0 active=true
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-four why=non_story_cuts_story
+ROUTE_RUN walked lit=4
+PASS: Running over the discs wakes them without a press (4 lit)
+PASS: A half-walk leaves the line half lit, not complete
+ROUTE_SHOT skip=meadow-route-02b-run (no window)
+SPEECH388 drop clip=secret-meadow-teacup playing=story-open-five why=non_story_cuts_story
+ROUTE mid=(-5.0, -1.0, 15.0) clear=true fov=70.0 open=0.67 seconds=3.8
+PASS: The child can leave the spawn along the path
+PASS: The beacon stays visible from the middle of the route
+ROUTE_SHOT skip=meadow-route-02-mid (no window)
+SPEECH388 drop clip=honey-the-bark-is-cold-in-one-stripe-l-d624ad59b7e4 playing=story-open-five why=non_story_cuts_story
+ROUTE crest=(-17.0, -1.0, -6.0) fov=76.0 vista=true seconds=9.1 clear=true
+PASS: The crest vista fires on the walk
+PASS: The camera opens at the crest (fov=76.0)
+PASS: The arch is unobstructed from the crest
+PASS: The beacon's light is in the crest frame, not above it
+PASS: The sky is open over the crest, not a ceiling of leaves
+ROUTE open_share=1.00
+PASS: The crest frame is open, not a wall of leaves (100% of the frame reaches past 20 m)
+ROUTE_SHOT skip=meadow-route-03-crest (no window)
+ROUTE_WANT awake from=(-30.0, 9.0, -16.0) to=(-35.0, 3.0, -19.0)
+ROUTE_RUN complete runs=1 at=(-20.0, -1.0, -9.0)
+ROUTE_RUN finish lit=18 complete=true runs=1 energy=2.80
+PASS: One walk lights the whole worn line
+PASS: The beacon answers the finished run (energy 2.80)
+PASS: One finished run is counted, once
+ROUTE_SHOT skip=meadow-route-04-wake (no window)
+ROUTE_SHOT skip=meadow-route-05-line (no window)
+ROUTE arrival=(-24.0, -1.0, -11.0) total=15.0 s
+PASS: The walk ends at the grove arch a child would step through
+ROUTE_WANT landed at=(-35.0, 3.0, -19.0)
+ROUTE_WANT settle_wait=0.2
+ROUTE_WANT awake=true settled=true at=(-35.0, 3.0, -19.0) beyond=4.8 eye=(-23.0, -1.0, -13.0) pixel=(576.0, 529.0) beacon_pixel=(542.0, -22.0) screen=true clear=true
+PASS: The beacon's answer sends a light to the arch
+PASS: The light lands and stays instead of passing by
+PASS: The light waits beyond the gate (4.8 m)
+PASS: The light is in the child's frame at the arch
+PASS: Nothing hides the light from the arch
+ROUTE_SHOT skip=meadow-route-06-want (no window)
+ROUTE_RUN idle_stand=(-34.0, -1.0, 0.0) gap=15.0
+ROUTE_RUN idle_reached=(-31.0, -1.0, -3.0) gap=11.3
+ROUTE_RUN reset
+ROUTE_RUN idle lit=0 ready=true
+PASS: The line dims on its own after a run
+ROUTE_RUN second lit=4 runs=1
+PASS: A second run wakes the line again (4 lit)
+PASS: A partial second run does not count as a finish
+ROUTE_LEDGER spawn=(0.0, -1.0, 30.0) mid=(-5.0, -1.0, 15.0) crest=(-17.0, -1.0, -6.0) fov=76.0 total=15.0 seen=19/19 discs=9 pulse=0.50 lit=4 runs=1
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=224.2
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=24
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=119
+StaticGeometryBatch: @Node3D@3387 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3484 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3489 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3494 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3499 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3574 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3575 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3585 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3650 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3653 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3665 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3691 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3692 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3737 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=258.5
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 24.0)
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: The Grove has the light the Meadow promised
+ROUTE_ANSWER arrive=(0.0, 0.0, 32.0) spot=(-3.0, 2.0, 25.0) gap=7.8 screen=true clear=true
+PASS: The light waits where the child lands
+PASS: The light is on screen when the child lands
+PASS: The light is not hidden in the Grove
+ROUTE_SHOT skip=meadow-route-07-grove (no window)
+SPEECH388 park clip=story-grove-arrive playing=call-site-33a3f8f5
+GROVE_ANSWER reached at=(-2.0, 0.0, 27.0)
+SPEECH388 drop clip=return-grove-7e2b4c11 playing=call-site-33a3f8f5 why=parked_story_waits
+RETURN_LANTERN ReturnLantern reached at=(-2.0, 0.0, 26.0)
+PASS: Walking to the light answers it
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=266.1
+QA qa_meadow_route: 39 check(s), 0 failure(s), 49 s
+ERROR: Condition "p.d == 0" is true. Returning: Point2()
+   at: unproject_position (scene/3d/camera_3d.cpp:495)
+   GDScript backtrace (most recent call first):
+       [0] _on_screen (res://tools/qa/qa_meadow_route.gd:358)
+       [1] _scenario (res://tools/qa/qa_meadow_route.gd:66)
+       [2] _frames (res://tools/qa/qa_base.gd:248)
