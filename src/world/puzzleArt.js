@@ -292,8 +292,11 @@ function buildPocketRing(island, def, style, accent, rng) {
         tip.position.set((b - 1) * 0.55, 1.8 + b * 0.12, 0);
         coral.add(tip);
       }
+      // 616: the rock sat on the coral stem and cut it in 6 roof crossings. It
+      // now rests at the stem's foot on the outward side (local +z, radial),
+      // clear of the stem and of the neighbouring corals' arms.
       const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.7, 0), mat(0x8bbfc4));
-      rock.position.set(0.6, 0.3, 0.3);
+      rock.position.set(0, 0.3, 1.0);
       rock.scale.set(1, 0.55, 1);
       coral.add(rock);
       coral.position.set(x, y, z);
@@ -1457,19 +1460,23 @@ function buildPatternLift(island, def, accent) {
     const cap = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 0), mat(0x9a96b8));
     // 498: the cap's top face reached above the lintel beam top face and cut
     // through it. The cap now stops 12 mm below the beam top.
-    cap.position.set(s * 2.7, 4.63, 0);
+    // 616: the cap's base sat 0.14 m below the post top (post top 4.6, cap base
+    // 4.458), so the post tip cut the cap in a roof row. The cap now rests 5 mm
+    // above the post top; the lintel and curl moved up with it.
+    cap.position.set(s * 2.7, 4.807, 0);
     cap.scale.set(1.2, 0.6, 1);
     arch.add(cap);
   }
   // 498: the lintel ran through the two post caps (cap top y 4.832, lintel
   // spanned 4.351..4.749). The lintel now rests on the cap tops and the curl
   // stands on the lintel top (5.231).
+  // 616: lintel y 5.213 (bottom 5.014), 5 mm above the raised cap top (5.009).
   const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 6.0, 6), archStone);
-  lintel.position.y = 5.032;
+  lintel.position.y = 5.213;
   lintel.rotation.z = Math.PI / 2;
   arch.add(lintel);
   const curl = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.1, 6, 16, Math.PI), mat(0xb6b0cc));
-  curl.position.set(0, 5.335, 0);
+  curl.position.set(0, 5.516, 0);
   arch.add(curl);
   // Raised band holding the row, like a carved sign on the arch.
   const band = new THREE.Mesh(new THREE.BoxGeometry(4.8, 1.16, 0.16), mat(0x6f6a94));
@@ -1479,7 +1486,15 @@ function buildPatternLift(island, def, accent) {
   const rowTiles = [];
   for (let i = 0; i < row.length; i++) {
     const tile = buildGlyphTile(row[i], 0.74, accent);
-    tile.group.position.set((i - (row.length - 1) / 2) * 0.86, 3.62, 0.1);
+    // 616: tile back plate is 0.13 deep; at z 0.1 its back (0.035) sat inside the
+    // band (front face 0.08), so its walls and roofs crossed the band faces. The
+    // tile now clears the band front by 5 mm.
+    tile.group.position.set((i - (row.length - 1) / 2) * 0.86, 3.62, 0.15);
+    // 616: the gold ring sat 17 mm inside the tile's back plate (plate front
+    // 0.065, ring at 0.07 with 0.022 tube), so the ring crossed its own plate.
+    // It now clears the plate front by 5 mm; the glyph face moves with it.
+    tile.edge.position.z = 0.092;
+    tile.face.position.z = 0.115;
     arch.add(tile.group);
     rowTiles.push(tile);
   }
@@ -1489,9 +1504,11 @@ function buildPatternLift(island, def, accent) {
   for (let i = 0; i < sequence.length; i++) {
     const glyph = def.choices.find((c) => c.id === sequence[i])?.glyph ?? { kind: 'icon', text: '⭐' };
     const tile = buildGlyphTile(glyph, 0.68, accent);
-    tile.group.position.set((i - (sequence.length - 1) / 2) * 0.9, 2.5, 0.1);
+    tile.group.position.set((i - (sequence.length - 1) / 2) * 0.9, 2.5, 0.15);
     tile.face.visible = false;
     tile.edge.visible = false;
+    tile.edge.position.z = 0.092;
+    tile.face.position.z = 0.115;
     arch.add(tile.group);
     sockets.push(tile);
   }
@@ -1556,12 +1573,18 @@ function buildPatternLift(island, def, accent) {
   }
 
   // A narrow bridge from the raised deck to the shelf.
-  const bridge = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.14, 1.5), mat(0xa8a2c4));
+  // 616: the bridge and its rail ran 0.28 m into the shelf slab's side (the
+  // stage dressing stone slab that stands on the shelf disc), so the bridge
+  // underside crossed the slab side in 4 roof crossings. The bridge now stops
+  // 5 mm short of the slab side at bridge height (walk reach is unchanged: it
+  // is the fixed surfaceAt band, not this mesh).
+  const BRIDGE_LEN = 3.31;
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(BRIDGE_LEN, 0.14, 1.5), mat(0xa8a2c4));
   const bridgeGroup = new THREE.Group();
-  bridgeGroup.position.set(away.x * 3.45, 5.78, away.z * 3.45);
+  bridgeGroup.position.set(away.x * 3.305, 5.78, away.z * 3.305);
   bridgeGroup.rotation.y = Math.atan2(-away.z, away.x);
   bridgeGroup.add(bridge);
-  const bridgeRail = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.07, 0.07), mat(accent, { emissive: accent, emissiveIntensity: 0.4 }));
+  const bridgeRail = new THREE.Mesh(new THREE.BoxGeometry(BRIDGE_LEN, 0.07, 0.07), mat(accent, { emissive: accent, emissiveIntensity: 0.4 }));
   bridgeRail.position.set(0, 0.12, 0.68);
   bridgeGroup.add(bridgeRail);
   base.add(bridgeGroup);
@@ -1650,9 +1673,13 @@ function buildShellGate(island, def, accent, palette) {
     post.rotation.z = side * 0.06;
     cluster.add(post);
     for (let b = 0; b < 3; b++) {
-      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 1.1, 5), mat(b % 2 ? 0xff9ec4 : 0xffd0c0));
-      arm.position.set(side * 2.7 + (b - 1) * 0.28, 2.9 + b * 0.4, 0.1);
-      arm.rotation.z = side * (0.35 + b * 0.2);
+      // 616: the coral arms started inside the doorpost (z 0.1) and crossed each
+    // other and the post. They now sit in front of the post (z 0.52), spaced
+    // 0.5 m apart along the post and fanned slightly outward, 41 mm clear of
+    // the post front and clear of each other.
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 1.1, 5), mat(b % 2 ? 0xff9ec4 : 0xffd0c0));
+      arm.position.set(side * 2.7 + (b - 1) * 0.5, 2.9 + b * 0.42, 0.62);
+      arm.rotation.z = side * (0.35 - b * 0.1);
       cluster.add(arm);
     }
     const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.7, 0), mat(0x8bbfc4));
@@ -1660,13 +1687,17 @@ function buildShellGate(island, def, accent, palette) {
     rock.scale.set(1.2, 0.6, 1.2);
     cluster.add(rock);
   }
+  // 616: the lintel bottom (3.99) sat 0.21 m below the post tops (4.20), so the
+  // driftwood beam cut both coral posts in 12 roof crossings. The lintel (and the
+  // four shells hung on its face) now sit 0.24 m higher: bottom 4.23, 1.5 cm
+  // above the post tops.
   const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 6.1, 6), mat(0xc9a87c));
-  lintel.position.y = 4.25;
+  lintel.position.y = 4.49;
   lintel.rotation.z = Math.PI / 2;
   cluster.add(lintel);
   for (let i = 0; i < 4; i++) {
     const shell = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 6), mat(0xffe3f1, { rough: 0.5 }));
-    shell.position.set((i - 1.5) * 0.9, 4.0 - Math.abs(i - 1.5) * 0.08, 0.2);
+    shell.position.set((i - 1.5) * 0.9, 4.24 - Math.abs(i - 1.5) * 0.08, 0.2);
     shell.rotation.x = Math.PI;
     cluster.add(shell);
   }
@@ -1677,13 +1708,17 @@ function buildShellGate(island, def, accent, palette) {
     const pivot = new THREE.Group();
     pivot.position.set(side * 2.35, 0, 0);
     cluster.add(pivot);
+    // 616: the valve reached to the post axis and cut the post in 2 roof
+    // crossings. It now sits 0.4 m further inward, 0.35 m clear of the post.
     const valve = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), mat(0xffd0e0, { rough: 0.45 }));
     valve.scale.set(1.55, 2.0, 0.55);
-    valve.position.set(-side * 1.2, 1.55, 0);
+    valve.position.set(-side * 1.6, 1.55, 0);
     pivot.add(valve);
+    // 616: the ridges sat in the valve skin and crossed it. They now lie on
+    // the valve front (z 0.62, 2 cm clear of the skin at z 0.55).
     for (let r = 0; r < 3; r++) {
       const ridge = new THREE.Mesh(new THREE.TorusGeometry(0.8 + r * 0.35, 0.05, 5, 14, Math.PI), mat(0xffb7d0, { rough: 0.5 }));
-      ridge.position.set(-side * 1.2, 1.35 + r * 0.2, 0.3);
+      ridge.position.set(-side * 1.6, 1.35 + r * 0.2, 0.62);
       ridge.rotation.z = side * Math.PI / 2;
       pivot.add(ridge);
     }
@@ -1711,8 +1746,13 @@ function buildShellGate(island, def, accent, palette) {
   ];
   for (const spot of spots) {
     const rock = new THREE.Group();
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.46, 0.95, 6), mat(0x8bbfc4));
-    stem.position.y = 0.48;
+    // 616: the stem ran up into the pebble rock and crossed the rock's bottom
+    // face in 6 roof crossings. The stem now ends under the rock's bottom face
+    // (round rock face 0.642: stem top 0.600; flat rock face 0.761: stem top
+    // 0.750). The rock's rim still hangs below the stem top, so it reads seated.
+    const stemH = spot.round ? 0.6 : 0.75;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.46, stemH, 6), mat(0x8bbfc4));
+    stem.position.y = stemH * 0.5;
     rock.add(stem);
     const slab = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 0), mat(0x9aa8b8));
     slab.scale.set(spot.round ? 1.2 : 1.35, spot.round ? 0.6 : 0.4, 1.05);

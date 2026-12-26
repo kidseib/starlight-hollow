@@ -109,8 +109,13 @@ static func _replace_plates(root: Node3D, stone: Color, seed_value: int, visible
 		# dress() skipped it, so long horizontal beams under Puzzle* groups (the
 		# 6 m arch lintels, the bridge boxes) became 3 m round slabs that crossed
 		# the posts, caps and every stone near them.
-		var roundness := minf(box.size.x, box.size.z) / maxf(box.size.x, box.size.z)
-		if roundness < 0.65:
+		# 616: the world box is not enough. A long plank set diagonally (the Humming
+		# Lift lintel, bridge and rail) has a square world box, so the old box test
+		# called it round and stood a slab on it; that slab crossed the shelf slab,
+		# the shelf cone and the other new slabs. Measure the spread of the mesh's
+		# own vertices in the ground plane instead: a disc or ring has an even
+		# spread in every direction (variance ratio near 1), a plank is long in one.
+		if not _is_round_plate(item):
 			continue
 		var parent := item.get_parent() as Node3D
 		if parent == null:
@@ -212,6 +217,46 @@ static func _replace_plates(root: Node3D, stone: Color, seed_value: int, visible
 		_add_rim_stones(parent, Vector3(center.x, base_y, center.z), radius, height, stone, rng)
 	if replaced > 0 and OS.is_debug_build():
 		print("StageDressing: %s replaced %d plate(s)" % [root.name, replaced])
+
+
+## True when the mesh's world vertices spread almost evenly in the ground
+## plane (both covariance eigenvalues alike), which is what a round plate does
+## from any rotation. A box or plank, even turned diagonally, has one small one.
+static func _is_round_plate(item: MeshInstance3D) -> bool:
+	var faces := item.mesh.get_faces()
+	if faces.size() < 3:
+		return false
+	var xf := item.global_transform
+	var n := 0.0
+	var sx := 0.0
+	var sz := 0.0
+	for v in faces:
+		var w := xf * v
+		sx += w.x
+		sz += w.z
+		n += 1.0
+	var mx := sx / n
+	var mz := sz / n
+	var cxx := 0.0
+	var czz := 0.0
+	var cxz := 0.0
+	for v in faces:
+		var w := xf * v
+		var dx := w.x - mx
+		var dz := w.z - mz
+		cxx += dx * dx
+		czz += dz * dz
+		cxz += dx * dz
+	cxx /= n
+	czz /= n
+	cxz /= n
+	var trace := cxx + czz
+	var root := sqrt(maxf(0.0, trace * trace * 0.25 - (cxx * czz - cxz * cxz)))
+	var big := trace * 0.5 + root
+	var small := trace * 0.5 - root
+	if big <= 1e-12:
+		return false
+	return small / big >= 0.65
 
 
 ## A loose ring of bedded stones around the slab edge stops it reading as a
