@@ -580,6 +580,7 @@
           ],
           "yaw": 1.647548,
           
+          "sign_shift": [-4.6, 0],
           "title": "Pebblecount Cove",
           "color": 6283456,
           "needs": ""

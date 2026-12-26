@@ -813,16 +813,32 @@ function buildHollowWordTree(island, def, accent) {
   // lumps in the warm Hollow light. Each clump is now a rosette of pointed
   // leaf blades (12 blades, one mesh) inside the same radius, in a brighter
   // green with a little emissive so the warm light does not turn it brown.
+  // 621: one mid bright green for the whole crown (was two shades, big clumps
+  // 0x4fae3e and small 0x69c94d). The bridging clumps below overlap their
+  // neighbours, so all ten clumps share one material and one static batch:
+  // the 621 scan showed a new roof-crossing row between the two old colour
+  // batches when the ring overlapped them. Emissive stays 0x1e5a16 at 0.36.
+  const crownMat = mat(0x5cc041, { rough: 0.85, emissive: 0x1e5a16, emissiveIntensity: 0.36 });
   for (let i = 0; i < 5; i += 1) {
     const a = (i / 5) * Math.PI * 2;
     const big = i % 2 === 1;
-    const clump = new THREE.Mesh(
-      leafClumpGeometry(big ? 1.65 : 1.35),
-      mat(big ? 0x4fae3e : 0x69c94d, { rough: 0.85, emissive: 0x1e5a16, emissiveIntensity: big ? 0.32 : 0.4 }),
-    );
+    const clump = new THREE.Mesh(leafClumpGeometry(big ? 1.65 : 1.35), crownMat);
     const ring = big ? 2.4 : 2.95;
     clump.position.set(Math.cos(a) * ring, 8.1 + (i % 3) * 0.2 + (big ? 0 : 0.05), Math.sin(a) * ring);
     base.add(clump);
+  }
+  // 621: the five clumps read as five separate clumps with gaps between them.
+  // Five bridging clumps at the angles between them (i + 0.5 of 5) sit at
+  // radius 2.2 m and height 8.18 m, so each one overlaps the two clumps beside
+  // it (centre 1.43 m from a big clump, radius 1.5 + 1.65 m) and the crown
+  // reads as one mass. Same leaf rosette (13 leaves x 20 tris = 260 tris each,
+  // 1,300 for the ring; crown 2,600 tris, growth +1,300 this pass), same two
+  // greens and slight emissive, same low-poly icosahedron facets.
+  for (let i = 0; i < 5; i += 1) {
+    const a = ((i + 0.5) / 5) * Math.PI * 2;
+    const bridge = new THREE.Mesh(leafClumpGeometry(1.5), crownMat);
+    bridge.position.set(Math.cos(a) * 2.2, 8.18 + (i % 2 ? 0.06 : 0.0), Math.sin(a) * 2.2);
+    base.add(bridge);
   }
 
   let opened = false;
@@ -1770,9 +1786,15 @@ function buildShellGate(island, def, accent, palette) {
     // 619: the arc ends were open pipe ends at z 0.62, 3..20 cm in front of the
     // valve skin, so they read as standing in front of the valve. The arc's
     // front-view shape is unchanged; only the last ~0.69 rad at each end now
-    // bends back in z (dz -0.62 m, smoothstep) and ends at the valve mid-plane,
-    // inside the ellipsoid, so the visible ridge reads as growing out of the
-    // shell. Same torus, same 140 triangles per arc, no vertex count change.
+    // bends back in z (smoothstep) and ends at the valve mid-plane, inside the
+    // ellipsoid, so the visible ridge reads as growing out of the shell.
+    // 621: the mid-bulge inner surface (z 0.57) still stood 7.8-8.2 cm off the
+    // valve skin (0.488-0.493 at the three apexes: R 0.8/1.15/1.5 give
+    // dx -0.678/-0.690/-0.697, dy -0.2/0/+0.2). The whole arc moves in by
+    // 0.08 m: centre plane z 0.62 -> 0.54 and the end bend 0.62 -> 0.54 m, so
+    // the inner surface at the apex sits at z 0.49 on the skin and the ends
+    // still reach z 0 (mid-plane). Front read (x/y), seam gap and the 140
+    // triangles per arc are unchanged.
     for (let r = 0; r < 3; r++) {
       const R = 0.8 + r * 0.35;
       const ridgeGeo = new THREE.TorusGeometry(R, 0.05, 5, 14, Math.PI);
@@ -1782,12 +1804,12 @@ function buildShellGate(island, def, accent, palette) {
         const e = Math.min(u, Math.PI - u);
         const s = Math.min(1, Math.max(0, (0.69 - e) / 0.69));
         const sm = s * s * (3 - 2 * s);
-        pos.setZ(vi, pos.getZ(vi) - 0.62 * sm);
+        pos.setZ(vi, pos.getZ(vi) - 0.54 * sm);
       }
       pos.needsUpdate = true;
       ridgeGeo.computeVertexNormals();
       const ridge = new THREE.Mesh(ridgeGeo, mat(0xffb7d0, { rough: 0.5 }));
-      ridge.position.set(-side * 1.6, 1.35 + r * 0.2, 0.62);
+      ridge.position.set(-side * 1.6, 1.35 + r * 0.2, 0.54);
       ridge.rotation.z = side * Math.PI / 2;
       ridge.scale.y = 0.72 / (R + 0.05);
       pivot.add(ridge);

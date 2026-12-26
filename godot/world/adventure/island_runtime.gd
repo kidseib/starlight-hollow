@@ -4230,6 +4230,18 @@ func _add_portal(spec: Dictionary) -> void:
 	add_child(arch)
 	arch.position = AdventureContent.vec(spec.at)
 	arch.rotation.y = spec.yaw
+	# 621: an optional sideways offset for the whole name sign stack, in world
+	# metres [dx, dz], so one plate can sit clear of a foreground prop without
+	# moving the arch, its portal, its collider or its worn path. Zero for
+	# every arch that does not name it.
+	var sign_shift := Vector3.ZERO
+	if spec.has("sign_shift"):
+		var sh: Array = spec["sign_shift"]
+		var swx := float(sh[0])
+		var swz := float(sh[1]) if sh.size() > 1 else 0.0
+		var cyaw := cos(float(spec.yaw))
+		var syaw := sin(float(spec.yaw))
+		sign_shift = Vector3(swx * cyaw - swz * syaw, 0.0, swx * syaw + swz * cyaw)
 	arch.set_meta("destination", spec.to)
 	arch.set_meta("told", false)
 	var locked: bool = not checkpoint.island_unlocked(spec.to)
@@ -4328,7 +4340,7 @@ func _add_portal(spec: Dictionary) -> void:
 	title.outline_render_priority = 3
 	title.no_depth_test = false
 	arch.add_child(title)
-	title.position = Vector3(0, 8.68, 0.62)
+	title.position = Vector3(0, 8.68, 0.62) + sign_shift
 	arch.set_meta("title_label", title)
 	# The plate: a plain dark field behind the two lines, billboarded with the
 	# label, 9.2 x 5.45 m (the 323 glyph block measures about 8.2 x 4.1 m from
@@ -4341,9 +4353,13 @@ func _add_portal(spec: Dictionary) -> void:
 	# 346: wood frame and cream inner rule, drawn behind the dark field (lower
 	# render_priority) and billboarded with it. The dark plate stays the top
 	# opaque layer and keeps its own 98% clean-field bar.
+	# 621: the frame, rule and dark field widen by 0.60 m (11.88 / 11.58 /
+	# 11.26 m wide, same heights), so "Pebblecount" keeps a clear margin at
+	# both ends instead of its last "t" touching the plate border. Text size,
+	# height and world placement are unchanged.
 	var frame_layers: Array = [
-		[Vector2(11.28, 6.94), Color("#6e4f33"), 1.2],
-		[Vector2(10.98, 6.64), Color("#efdfbd"), 1.5],
+		[Vector2(11.88, 6.94), Color("#6e4f33"), 1.2],
+		[Vector2(11.58, 6.64), Color("#efdfbd"), 1.5],
 	]
 	# 462: each stack layer is pushed a few centimetres along its own billboard
 	# normal (render_priority still fixes the stack order; 515 depth-tests all of
@@ -4369,11 +4385,11 @@ func _add_portal(spec: Dictionary) -> void:
 		frame.material_override = frame_mat
 		frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		arch.add_child(frame)
-		frame.position = Vector3(0, 7.96, 0.49)
+		frame.position = Vector3(0, 7.96, 0.49) + sign_shift
 	var plate := MeshInstance3D.new()
 	plate.name = "TitlePlate"
 	var quad := QuadMesh.new()
-	quad.size = Vector2(10.66, 6.32)
+	quad.size = Vector2(11.26, 6.32)
 	quad.center_offset = Vector3(0, 0, 0.04)
 	plate.mesh = quad
 	var plate_mat := StandardMaterial3D.new()
@@ -4388,7 +4404,7 @@ func _add_portal(spec: Dictionary) -> void:
 	plate.material_override = plate_mat
 	plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	arch.add_child(plate)
-	plate.position = Vector3(0, 7.96, 0.5)
+	plate.position = Vector3(0, 7.96, 0.5) + sign_shift
 	arch.set_meta("title_plate", plate)
 	if checkpoint.stars.has(spec.to):
 		Scenery.orb(arch, 0.26, Vector3(0, 6.55, 0), glow)

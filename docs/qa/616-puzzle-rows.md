@@ -1043,6 +1043,12 @@ spiky low-poly star rosettes rather than soft foliage; in boot still `170-09`
 (Cove bridge lantern still) a "Cove" sign stands in front of a partly covered
 "Letterleaf Grove" sign (found by the 618 audit from stills only; nobody has
 confirmed it by hand). No before stills were taken in this block; the 616
+
+621 note: the ridge arcs no longer stand in front of the valve (619 bent the
+ends in, 621 pulled the mid-bulge 0.08 m onto the skin); the crown is no longer
+spiky rosettes with gaps (619 broad leaves, 621 a bridging ring of five clumps,
+one continuous mass); and in `170-09` the Grove plate now reads in full from
+the bridge deck (621 gate change). See `docs/qa/621-look-pass.md`.
 stills are the before.
 
 ## 34. Record text corrections (docs only; made in place above)

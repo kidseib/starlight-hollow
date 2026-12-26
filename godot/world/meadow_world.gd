@@ -1651,11 +1651,14 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	var arch := far_end - along * 2.6
 	var ground := height_at(arch.x, arch.z)
 	# 347: the far gate is taller and wider, so its crest, flags and orb clear
-	# the foreground vines from the middle of the span. The posts stay at 2.45 m
-	# either side of the line, outside the 2.15 m walk corridor.
+	# the foreground vines from the middle of the span. The posts stay outside
+	# the 2.15 m walk corridor. 621: the half-spacing is 2.65 m (was 2.45 m), so
+	# the right post and its head lamp sit clear of the Letterleaf Grove name
+	# plate in the 170-09 bridge-deck view. No collider is added or moved (the
+	# far gate adds no collider; only the deck body collides).
 	var post_height := 4.35
 	for side in [-1.0, 1.0]:
-		var foot: Vector3 = arch + across * (2.45 * side)
+		var foot: Vector3 = arch + across * (2.65 * side)
 		foot.y = height_at(foot.x, foot.z)
 		# Pale stone, not timber: dark posts vanished into the dark hedge behind
 		# them, and a gate the far bank does not show is not a gate.
@@ -1671,7 +1674,11 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		head.add_to_group("bridge_arch")
 
-	var beam_at := Vector3(arch.x, ground + 4.25, arch.z)
+	# 621: the crossbeam and the banner under it drop 0.55 m (beam centre
+	# ground + 3.70, was 4.25), so in the 170-09 bridge-deck view the beam sits
+	# below the "Grove" line of the name plate instead of across it. The
+	# opening is still 3.7 m over the gate ground, well clear of a child.
+	var beam_at := Vector3(arch.x, ground + 3.70, arch.z)
 	var beam := Scenery.box(body, Vector3(6.20, 0.34, 0.34), beam_at, stone)
 	beam.name = "BridgeGateBeam"
 	beam.transform = Transform3D(Basis(Vector3.UP, yaw), beam_at)
@@ -1680,7 +1687,7 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	# 334: a bright ochre cloth banner with a cream band, and a tall crest above
 	# the lintel, so the far end is a landmark from the near bank even when the
 	# low foreground vines sit beside the view. 347 raised and widened it.
-	var banner_at := Vector3(arch.x, ground + 3.55, arch.z)
+	var banner_at := Vector3(arch.x, ground + 3.00, arch.z)
 	var banner := Scenery.box(body, Vector3(4.40, 1.15, 0.08), banner_at, market_amber)
 	banner.transform = Transform3D(Basis(Vector3.UP, yaw), banner_at)
 	banner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1689,7 +1696,13 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	band.transform = Transform3D(Basis(Vector3.UP, yaw), banner_at)
 	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	band.add_to_group("bridge_arch")
-	var mast_at := Vector3(arch.x, ground + 4.25, arch.z)
+	# 621: the crest (mast, crossbar, orb, halo, finial, two flags, two
+	# streamers) moved from the middle of the gate onto the right post head
+	# (across +2.65 m, base ground + 4.70 m, on top of the post lamp orb). In
+	# the 170-09 view the old central mast and streamers crossed the first
+	# line of the Letterleaf Grove plate; on the right post the crest rises
+	# beside the plate and its streamers end above the plate's top edge.
+	var mast_at := Vector3(arch.x, ground + 4.70, arch.z) + across * 2.65
 	var mast := Scenery.column(body, 0.075, 2.55, mast_at + Vector3(0.0, 1.275, 0.0), wood, 7)
 	mast.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mast.add_to_group("bridge_arch")
@@ -1734,9 +1747,11 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	# leaving the beam.
 	_bridge_lantern = Node3D.new()
 	_bridge_lantern.name = "BridgeArchLantern"
-	_bridge_lantern.position = Vector3(arch.x, ground + 3.45, arch.z)
+	# 621: the lantern drops 0.55 m with the beam, and its cord is lengthened
+	# (0.30 -> 0.95 m) so it still reaches the lowered beam.
+	_bridge_lantern.position = Vector3(arch.x, ground + 2.90, arch.z)
 	add_child(_bridge_lantern)
-	var cord := Scenery.column(_bridge_lantern, 0.022, 0.30, Vector3(0.0, -0.15, 0.0), cream, 5)
+	var cord := Scenery.column(_bridge_lantern, 0.022, 0.95, Vector3(0.0, 0.175, 0.0), cream, 5)
 	cord.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var cap := Scenery.orb(_bridge_lantern, 0.15, Vector3(0.0, -0.32, 0.0), warm)
 	cap.scale = Vector3(1.0, 0.6, 1.0)
@@ -1753,7 +1768,7 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	lamp.light_energy = 1.45
 	lamp.omni_range = 8.0
 	lamp.shadow_enabled = false
-	lamp.position = Vector3(arch.x, ground + 2.55, arch.z)
+	lamp.position = Vector3(arch.x, ground + 2.00, arch.z)
 	add_child(lamp)
 	lamp.add_to_group("bridge_arch")
 	# Warm ground under the gate. Emissive, not a second light: the far bank has to
