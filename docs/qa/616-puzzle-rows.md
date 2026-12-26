@@ -395,3 +395,213 @@ valves open, puzzles solved) beyond what existing tests cover.
   in the Words GLB changed.
 
 No build, `godot/VERSION` untouched, Desktop untouched.
+
+---
+
+# Block three (26 December 2026): Words nodes 0/2/3/4 and the Cove coral arms
+
+Start HEAD = origin `b34c850` (clean tree). No build; `godot/VERSION` stays
+`godot-alpha.11.75`; Desktop untouched. This section is the final state of
+piece 616 and replaces the "left" lines about Words in sections 4 and 8.
+
+## 9. What changed
+
+All in `src/world/puzzleArt.js`; no size, position, reach, trigger, node name,
+pivot, collision, save or guard moved; no tolerance moved. `buildGlyphTile`
+itself is unchanged (the Humming Lift still uses its defaults).
+
+- **Words `Puzzle0Closed` — `buildHollowWordTree`**
+  - Five leaf clumps (radius 1.35 / 1.65) sat at 1.15 from the axis on the
+    trunk top (radius 2.15, top y 6.4) and cut the trunk and each other (21 +
+    69 triangle crossings). Now the big clumps stand 2.4 from the axis, the
+    small ones 2.95, at y 8.1–8.5; each clears the trunk and its neighbours.
+  - Three pane frames (torus r 0.44, tube 0.08) sat at z 1.94 inside the trunk
+    side (radius 2.29 there) and cut it (3 crossings). Now at z 2.32 just in
+    front of the trunk surface, glyph faces at z 2.44 (was 1.98).
+- **Words `Puzzle2Closed` — `buildRhythmGlade`**
+  - Lintel (cylinder r 0.2, y 5.15) cut both post tops (5.2) at its ends (10
+    crossings). Now y 5.405: bottom 5.205, 5 mm above the post tops.
+  - Beat tile edge ring (z 0.07, tube 0.022) sat inside the tile back plate
+    (front 0.065), glyph face (0.08) sat in the ring (6 crossings). Same fix
+    as the Humming Lift tiles: ring z 0.092, face z 0.115.
+- **Words `Puzzle3Closed` and `Puzzle4Closed` — `buildStoryTree`**
+  - The five crown blobs sat on the trunk top and the bough tips (y 4.9–6.7,
+    z −2.9..−3.2) and cut the trunk, the boughs, the lantern cords, caps and
+    globes, and each other (5.24 + 3.02 + 0.32 + 1.00 crossings per tree).
+    Now they form a canopy above the boughs at z −3.95, behind the lantern
+    row: radius 0.9–1.4 at x −5.15, −2.8, 0, 2.8, 5.15 and y 7.15–8.45; each
+    blob is clear of the trunk top, of the boughs, of the lantern row and of
+    its neighbours. The four tufts cap four canopy blobs (y 8.16–9.79).
+- **Cove `Puzzle0Closed` — `buildShellGate` (the look problem from block two)**
+  - Choice: **removed the three coral arms on each post.** In the block-two
+    still they read as six loose pale splinters floating beside the posts.
+    The only way to keep them without a crossing face was to leave a gap, and
+    a gap is what looked wrong. Without them the posts read as plain coral
+    pillars on rock feet, and the gate reads clean at player height (see
+    stills below). No other part of the gate moved.
+
+## 10. Exporter check and GLB changes (block three)
+
+Exported at the final source state into `glb_t8/`, compared byte for byte with
+the in-tree GLBs (`docs/qa/616/glb-block3-hashes.txt`):
+
+| GLB | size before → after | delta | rebuild vs in-tree |
+|---|---|---|---|
+| cove | 1,404,636 → 1,375,184 | −29,452 B | byte-identical |
+| grove | 2,346,840 | 0 | byte-identical |
+| hollow | 489,448 | 0 | byte-identical |
+| peaks | 831,152 | 0 | byte-identical |
+| words | 2,423,868 → 2,423,912 | +44 B | byte-identical |
+| falls | 3,471,984 | 0 | byte-identical |
+
+Only `cove-puzzles.glb` and `words-puzzles.glb` changed. The Cove file loses
+12 small meshes (the removed arms: nodes 480 → 468, materials 393 →
+381, accessors 1500 → 1452): JSON chunk 514,024 → 499,068 B (−14,956), binary
+buffer 890,584 → 876,088 B (−14,496). Hash (sha256): cove
+`5b8e49846ce928b70cc79043e613721653b53adf0db207355c1133be52bb03cd`,
+words `f07a89073ddb921e3634390212f86c97576074c0eedc5be0aa0f4e176d6b6b37`.
+
+## 11. Final scan table (all six zones, same dump tool, same scanner, 15 mm)
+
+Before = `docs/qa/616/scan_before_all.txt` (HEAD `8b7ff1b`), after =
+`docs/qa/616/scan_final_block3.txt` (dump `dump_t7` at final state, covers all
+six zones so the five earlier zones are re-measured in the same pass).
+
+Zone totals before → after:
+
+| zone | coplanar pairs | coplanar tri pairs | roof crossing node pairs |
+|---|---|---|---|
+| cove | 61 → 59 | 1569 → 1548 | 14 → **9** |
+| grove | 87 → 86 | 1613 → 1608 | 28 → **24** |
+| hollow | 47 → 47 | 2665 → 2665 | 14 → **13** |
+| peaks | 64 → 64 | 4048 → 4048 | 6 → **1** |
+| words | 113 → 113 | 2597 → 2597 | 19 → **5** |
+| falls | 123 → 123 | 3303 → 3303 | 17 → 17 |
+
+Puzzle roof rows, per zone and node. "Lines" = scanner pair lines, "rows" =
+triangle crossings, "m" = scanner summed crossing length:
+
+| zone / node | before | after | verdict |
+|---|---|---|---|
+| cove `Puzzle0Closed` | 6 lines, 21 rows / 4.69 m | 1 line, 1 row / 0.18 m | **below Falls** (2 / 0.44 m) |
+| grove `Puzzle0Closed` | 2 lines, 9 rows / 2.62 m | 1 line, 1 row / 0.17 m | **below Falls**, leaf brush, left as instructed |
+| grove `Puzzle1Closed` | 3 lines, 12 rows / 3.82 m | **0** | done |
+| hollow `Puzzle0Closed` | 1 line, 8 rows / 2.40 m | **0** | done |
+| peaks `Puzzle1Closed` | 5 lines, 51 rows / 15.40 m | **0** | done |
+| words `Puzzle0Closed` (`buildHollowWordTree`) | 4 lines, 61 rows / 26.03 m | **0** | done in block three |
+| words `Puzzle2Closed` (`buildRhythmGlade`) | 2 lines, 16 rows / 4.00 m | **0** | done in block three |
+| words `Puzzle3Closed` (`buildStoryTree`) | 4 lines, 35 rows / 8.71 m | **0** | done in block three |
+| words `Puzzle4Closed` (`buildStoryTree`, Library) | 4 lines, 35 rows / 8.71 m | **0** | done in block three |
+| falls `Puzzle5Closed` | 1 line, 2 rows / 0.44 m | 1 line, 2 rows / 0.44 m | the bar, unchanged |
+
+Every puzzle roof row left in the game, with its reason:
+
+- **cove `Puzzle0Closed`** `StaticBatch0 || StaticBatch12`: 1 row / 0.18 m at
+  (32.91, 2.56, 3.41). A pocket-ring coral arm brushes the gate doorpost.
+  Decorative, **below Falls' 2 / 0.44 m**.
+- **grove `Puzzle0Closed`** `StaticBatch1 || StaticBatch2`: 1 row / 0.17 m at
+  (36.25, 3.20, 14.97). Two bramble curtain leaves brush. Decorative,
+  **below Falls' 2 / 0.44 m**, left as instructed in block one.
+- **falls `Puzzle5Closed`**: 2 rows / 0.44 m — the bar itself, untouched.
+- **No puzzle node is above Falls' bar any more.**
+
+The 5 remaining Words-zone roof node pairs are station decor, not puzzle
+art, and were not touched by 616: `island-arch` (28 rows), `words-story`
+static vs static (8), `IslandHour` hourglass (4), `words-rhythm` static vs
+static (6), `StorysongStage` velvet vs shadow (3). Before 616 the same decor
+pairs were present; they are not puzzle nodes and not in the puzzle table.
+Coplanar pairs in all six zones are unchanged by block three (compare the
+zone table above and `docs/qa/616/scan_final_block3.txt`).
+
+## 12. Stills: Words before/after and the reworked Cove posts
+
+Captured windowed D3D12 1280x720 on the real GPU with
+`godot/tools/qa/qa_616_block3_stills.gd` ("before" = GLBs from `b34c850`,
+"after" = final GLBs), HUD hidden, eye 1.6 m above the ground (player height)
+looking straight at each site. 12 PNGs in `docs/qa/616/stills-b3/` plus the two
+run logs. I viewed all 12.
+
+What I see:
+
+- **Hollow Word Tree (words `Puzzle0Closed`)**
+  - Before: the crown is a squat brown lump sunk into the trunk top; only the
+    outer side of the two outer pane rings shows; the third ring is buried.
+  - After: the crown is five separate leaf blobs in a ring just above the
+    trunk top (they rest on it from this low view; a thin gap shows against
+    the sky between some blobs); the three pane rings now read clearly across
+    the trunk front. Reads as a tree with a low leafy crown and three round
+    panes; it is a different crown shape from before and a little taller.
+- **Clapping Glade (words `Puzzle2Closed`)**
+  - Before and after look almost the same from the front: stage disc, two
+    posts, lintel, banner, three beat tiles in the middle, two curls on the
+    posts. After: the lintel sits a little higher and now rests on the post
+    tops instead of cutting through them; nothing else visibly moves.
+- **Storykeeper's Tree (words `Puzzle3Closed`)**
+  - Before: dark crown blobs hug the lantern globes, the lanterns sit inside
+    the leaves, the `?` marker stone hides the middle.
+  - After: the crown
+ is five separate dark blobs in a high arc
+    under the sky, each with a small tuft on top; the lanterns now hang on
+    their cords below the crown and the cords read as cords. Clearer and
+    tidier; the tree is taller and the canopy is a little wider.
+- **Storykeeper's Library (words `Puzzle4Closed`)**
+  - Before: same hugging blobs around the lanterns, hexagon blobs read as one
+    lump.
+  - After: an umbrella-like canopy of five blobs with tufts, lanterns hanging
+    from cords below it; the cover colour and borrowed books stay as before.
+    Reads clean.
+- **Cove Great Shell (cove `Puzzle0Closed`)**
+  - At player height, wide (`cove-gate-height`) and closer (`cove-post-height`):
+    two plain tapered coral posts on rock feet, driftwood lintel with the
+    four pale shell points under it, the big pearl valve with its rope arcs
+    and the yellow pearl in the middle, the pocket corals behind. No pale
+    bars, no loose splinters, nothing floating. Removing the arms was the
+    right choice.
+- The block-two still (`docs/qa/616/stills/616-cove-shell-gate.png`) shows
+  the floating arms that were removed; there is no other before still for
+  the Cove arms.
+
+## 13. Probes (block three, clean tree at the final state)
+
+Logs in `godot/build/qa/616-probes-b3/` (not vendored); counts copied to
+`docs/qa/616/probes_block3.txt`. Headless unless
+marked windowed 1280x720.
+
+| probe | checks / fails | exit |
+|---|---|---|
+| `qa_611_windperch` (headless) | 40 / 0 | 0 |
+| `qa_feel` (windowed) | 13 / 0 | 0 |
+| `qa_579_aim_quest_objects` (windowed) | 21 / 0 | 0 |
+| `qa_579_vines_pointer` (windowed) | 12 / 0 | 0 |
+| `qa_599_closing_card` (windowed) | 23 / 0 | 0 |
+| `qa_599_desktop_menus` (windowed) | 23 / 0 | 0 |
+| `qa_327_reach` (headless) | 128 / 0 (217 s) | 0 |
+
+**Known debt, not re-run this block:** `qa_541_cam_occluders` fails 11 / 1
+(exit 1) on cove: one camera pose at spot (-22.75, 0.87, -27.25), camera
+(-21.90, 4.12, -23.25), 0.048 m from the cove-more prop
+`@Node3D@.../cove-more/@StaticBody3D@.../@Node3D@.../@MeshInstance3D@...`
+(a floating prop with a Sprite3D glow). It fails the same way at the
+starting HEAD `8b7ff1b` (`docs/qa/616/541_at_8b7.log`), so it is pre-existing
+debt, not 616.
+
+## 14. Gate owed
+
+**The full 124-entry gate is still owed.** It did not run in block three (as
+instructed: no long gate in this block). It must run in its own block on a
+fresh output directory against the final HEAD, and its five known reds
+(`qa_first_fifteen` 21/7, `qa_opening_loop` 7/2, `qa_331_perf` 7/1,
+`qa_331_stills` 24/1, `qa_356_cove_check` 90/1) must be confirmed unchanged.
+Until then the gate state of piece 616 is open.
+
+## 15. Proven / not proven (piece 616 final)
+
+**Proven by measurement:** the before/after scan numbers for all six zones;
+the two GLB files that changed and the byte-identical rebuild of the other
+four; 0 puzzle roof rows above Falls' bar; the fast probes above; the stills
+(12 viewed).
+
+**Not proven:** the full 124-entry gate (owed); walking or playing the
+changed puzzles by hand (no play test in any block); the open/solved state of
+the changed art (door open, lanterns lit, flowers open, glade solved) beyond
+what the probes cover; no human child or adult has looked at the stills.

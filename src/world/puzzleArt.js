@@ -727,7 +727,10 @@ function buildHollowWordTree(island, def, accent) {
   const panes = [];
   for (let i = 0; i < 3; i += 1) {
     const frame = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.08, 6, 14), barkDark);
-    frame.position.set((i - 1) * 1.05, 4.35, 1.94);
+    // 616: the pane frames sat at z 1.94 inside the trunk side (radius 2.29
+    // there) and cut it in 3 roof rows. They now stand just in front of the
+    // trunk surface (z 2.32, ring front 2.40), with the glyph faces at 2.44.
+    frame.position.set((i - 1) * 1.05, 4.35, 2.32);
     base.add(frame);
     const glyph = def.choices.find((choice) => choice.id === def.sequence[i]);
     const face = new THREE.Mesh(
@@ -738,7 +741,7 @@ function buildHollowWordTree(island, def, accent) {
           : { color: 0xfff0c0 },
       ),
     );
-    face.position.set((i - 1) * 1.05, 4.35, 1.98);
+    face.position.set((i - 1) * 1.05, 4.35, 2.44);
     face.visible = false;
     base.add(face);
     panes.push(face);
@@ -764,13 +767,19 @@ function buildHollowWordTree(island, def, accent) {
   }
 
   // A crown of leaf clumps, taller than the trunk so it reads as a tree.
+  // 616: the five clumps (radius 1.35..1.65) sat at 1.15 from the axis on the
+  // trunk top (radius 2.15), so they cut each other and the trunk in 62 roof
+  // rows. They now stand above the trunk top, the big ones 2.4 from the axis
+  // and the small ones 2.95, each clear of the trunk and of its neighbours.
   for (let i = 0; i < 5; i += 1) {
     const a = (i / 5) * Math.PI * 2;
+    const big = i % 2 === 1;
     const clump = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.35 + (i % 2) * 0.3, 0),
-      mat(i % 2 ? 0x7fae6a : 0x8fbe73, { rough: 0.9 }),
+      new THREE.IcosahedronGeometry(big ? 1.65 : 1.35, 0),
+      mat(big ? 0x7fae6a : 0x8fbe73, { rough: 0.9 }),
     );
-    clump.position.set(Math.cos(a) * 1.15, 6.5 + (i % 3) * 0.35, Math.sin(a) * 1.15);
+    const ring = big ? 2.4 : 2.95;
+    clump.position.set(Math.cos(a) * ring, 8.1 + (i % 3) * 0.2 + (big ? 0 : 0.05), Math.sin(a) * ring);
     base.add(clump);
   }
 
@@ -1672,16 +1681,8 @@ function buildShellGate(island, def, accent, palette) {
     post.position.set(side * 2.7, 2.1, 0);
     post.rotation.z = side * 0.06;
     cluster.add(post);
-    for (let b = 0; b < 3; b++) {
-      // 616: the coral arms started inside the doorpost (z 0.1) and crossed each
-    // other and the post. They now sit in front of the post (z 0.52), spaced
-    // 0.5 m apart along the post and fanned slightly outward, 41 mm clear of
-    // the post front and clear of each other.
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 1.1, 5), mat(b % 2 ? 0xff9ec4 : 0xffd0c0));
-      arm.position.set(side * 2.7 + (b - 1) * 0.5, 2.9 + b * 0.42, 0.62);
-      arm.rotation.z = side * (0.35 - b * 0.1);
-      cluster.add(arm);
-    }
+    // 616: the three coral arms crossed the post and each other, and when moved
+    // clear they read as loose splinters floating beside the post. Removed.
     const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.7, 0), mat(0x8bbfc4));
     rock.position.set(side * 2.7, 0.25, 0.2);
     rock.scale.set(1.2, 0.6, 1.2);
@@ -2675,7 +2676,9 @@ function buildRhythmGlade(island, def, accent) {
   }
   const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 7.8, 7), wood);
   lintel.rotation.z = Math.PI / 2;
-  lintel.position.y = 5.15;
+  // 616: the lintel (y 5.15, radius 0.2) cut the post tops (5.2) at both ends.
+  // It now rests 5 mm on the post tops: bottom 5.205.
+  lintel.position.y = 5.405;
   staticGroup.add(lintel);
   const banner = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.16, 0.18), woodLight);
   banner.position.y = 3.65;
@@ -2701,6 +2704,11 @@ function buildRhythmGlade(island, def, accent) {
     for (let i = 0; i < width; i += 1) {
       const choice = def.choices.find((c) => c.id === round.beats[i]);
       const tile = buildGlyphTile(choice?.glyph ?? { kind: 'beat', beat: round.beats[i] }, 0.68, accent);
+      // 616: the edge ring (z 0.07, tube 0.022) sat inside the tile back plate
+      // (front 0.065) and the glyph face (0.08) sat in the ring. Same fix as
+      // the Humming Lift tiles: ring at 0.092, face at 0.115.
+      tile.edge.position.z = 0.092;
+      tile.face.position.z = 0.115;
       tile.group.position.set((i - (width - 1) / 2) * 0.92, 2.6, 0.12);
       row.add(tile.group);
       const halo = makeSprite(accent, 1.15, 0.04);
@@ -3279,9 +3287,12 @@ function buildStoryTree(island, def, accent) {
     branch.rotation.z = tilt;
     staticGroup.add(branch);
   }
+  // 616: the crown blobs sat on the trunk top and bough tips and cut them, the
+  // lantern cords/caps/spheres and each other. They now form a canopy above
+  // the boughs (z -3.95, behind the lanterns), each blob clear of the others.
   for (const [x, y, z, s] of [
-    [-2.7, 6.0, -3.0, 1.6], [2.7, 5.9, -3.0, 1.7], [0, 6.7, -3.2, 1.9],
-    [-3.8, 5.0, -2.9, 1.1], [3.8, 4.9, -2.9, 1.2],
+    [-5.15, 7.2, -3.95, 0.9], [5.15, 7.15, -3.95, 0.95], [-2.8, 7.95, -3.95, 1.2],
+    [2.8, 7.95, -3.95, 1.3], [0, 8.45, -3.95, 1.4],
   ]) {
     const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), leaf);
     crown.position.set(x, y, z);
@@ -3289,7 +3300,8 @@ function buildStoryTree(island, def, accent) {
     crown.rotation.y = x * 0.3;
     staticGroup.add(crown);
   }
-  for (const [x, y, z] of [[-1.8, 6.5, -2.4], [1.9, 6.4, -2.5], [-4.1, 5.7, -2.8], [4.0, 5.6, -2.8]]) {
+  // 616: the four tufts sat on the old blobs; they now cap four canopy blobs.
+  for (const [x, y, z] of [[-2.8, 9.15, -3.95], [2.8, 9.22, -3.95], [0, 9.79, -3.95], [5.15, 8.16, -3.95]]) {
     const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), leafAlt);
     tuft.position.set(x, y, z);
     tuft.scale.set(1, 0.55, 0.8);

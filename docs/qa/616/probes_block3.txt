@@ -1,0 +1,9 @@
+04:21 start
+qa_611_windperch exit=0 QA qa_611_windperch: 40 check(s), 0 failure(s), 11 s
+qa_feel exit=0 QA qa_feel: 13 check(s), 0 failure(s), 40 s
+qa_579_aim_quest_objects exit=0 QA qa_579_aim_quest_objects: 21 check(s), 0 failure(s), 29 s
+qa_579_vines_pointer exit=0 QA qa_579_vines_pointer: 12 check(s), 0 failure(s), 15 s
+qa_599_closing_card exit=0 QA qa_599_closing_card: 23 check(s), 0 failure(s), 22 s
+qa_599_desktop_menus exit=0 QA qa_599_desktop_menus: 23 check(s), 0 failure(s), 38 s
+qa_327_reach exit=0 QA qa_327_reach: 128 check(s), 0 failure(s), 217 s
+04:27 done
