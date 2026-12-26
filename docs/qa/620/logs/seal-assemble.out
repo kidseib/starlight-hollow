@@ -1,0 +1,31 @@
+exe_sha256=7a2721e67eaf33b96faeeeec791f34f11b43c31fce486d45e1b921d0875fb466
+SHA256SUMS 29 line(s) over 29 files
+files=30 bytes=225036186
+sums_lines=29
+sha_exit=0
+29
+seal_check_exit=0
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+--- top level
+ASSET_CREDITS.md
+BUILD-NOTES.md
+BUILD.txt
+DEVELOPER-CONSOLE.md
+PORTABLE-SAVES.md
+RUNTIME_CREDITS.md
+SHA256SUMS
+START-HERE.txt
+StarlightHollow.exe
+licenses
+logs
+stills
+--- logs
+build.log
+gl-fallback.log
+headless.log
+suite-summary.txt
+window.log
+--- stills
+9

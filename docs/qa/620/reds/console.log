@@ -1,0 +1,5 @@
+RED qa_first_fifteen exit=1 stderr=2765 :: QA qa_first_fifteen: 21 check(s), 7 failure(s), 56 s
+RED qa_opening_loop exit=1 stderr=736 :: QA qa_opening_loop: 7 check(s), 2 failure(s), 23 s
+RED qa_331_perf exit=1 stderr=339 :: QA qa_331_perf: 7 check(s), 1 failure(s), 19 s
+RED qa_331_stills exit=1 stderr=465 :: QA qa_331_stills: 24 check(s), 1 failure(s), 27 s
+RED qa_356_cove_check exit=1 stderr=323 :: QA qa_356_cove_check: 90 check(s), 1 failure(s), 26 s

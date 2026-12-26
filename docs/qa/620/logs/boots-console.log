@@ -1,0 +1,10 @@
+
+=== headless start 20:08:35 cache_before=absent
+headless exit=0 stderr=0 BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:/Users/error/freebuff/build/qa/620/boot/h/out cache_after=present
+=== windowed start 20:09:00 cache_before=absent
+windowed exit=0 stderr=0 BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/qa/620/boot/w/out/170-01-meadow-pads-sign.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-02-meadow-sun-wheel-air.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-03-falls-wide.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-04-words-dusk.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-05-words-night.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-06-meadow-arrival.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-07-market-path.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-08-market-close.png", "C:/Users/error/freebuff/build/qa/620/boot/w/out/170-09-bridge-lantern-lit.png"] out=C:/Users/error/freebuff/build/qa/620/boot/w/out cache_after=present
+window stills=9
+=== gl tries 20:09:40
+gl try1 start=20:09:41 exit=0 stderr=0 cache_before=absent cache_after=present START294 summary tag=gl first_frame_ms=28311 enter_ms=28401 control_ms=33697 veil_ms=1470 frames=669 mean_dt_ms=51.66 worst_dt_ms=22526.80 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00
+gl_ok_try=1 20:10:22
+=== BOOTS DONE 20:10:22 gl_ok=True gl_try=1

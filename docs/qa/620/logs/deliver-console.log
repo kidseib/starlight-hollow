@@ -1,0 +1,8 @@
+desktop=/c/Users/error/Desktop/StarlightHollow-11.107-2026-12-26
+files=30 bytes=225036186
+exe_sha256=7a2721e67eaf33b96faeeeec791f34f11b43c31fce486d45e1b921d0875fb466
+exe_bytes=208763888
+sha_exit=0 ok=29
+seal_check_desktop_exit=0
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present

@@ -1,0 +1,2 @@
+gl try1 exit=0 stderr=0 cache_before=absent cache_after=present START294 summary tag=gl first_frame_ms=28311 enter_ms=28401 control_ms=33697 veil_ms=1470 frames=669 mean_dt_ms=51.66 worst_dt_ms=22526.80 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00
+BOOTS_DONE gl_ok=True gl_try=1 headless_exit=0 window_exit=0
