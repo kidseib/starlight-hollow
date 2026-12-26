@@ -1,0 +1,142 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=5
+GROUP265 build=curios zone=meadow ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=516
+CACHE221 miss zone=meadow mem_mb=182.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PASS: Play button leaves the title screen
+PERF warm audio=8
+PERF warm unhidden=46 of 1147 radius=8
+PERF warm unhide=10
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm turn_pose yaw=-0.61 ms=62.5 draws=161 prims=566536 variants=3 meshes_facing=26 keys=[[13, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [4, "std:shade1,trans0,cull0,depth0,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=56.7 draws=151 prims=567258 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=123
+PERF warm ring_points=2 of 32 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=391
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.3
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=143
+PERF warm previews=82
+PERF warmup total=779
+PERF control total=782 veil=779 started=9872
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=293.3
+StageDressing: Puzzle0Closed replaced 7 plate(s)
+StageDressing: Puzzle0Open replaced 7 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 5 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 49 source mesh(es) -> 5 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=5
+GROUP265 build=curios zone=hollow ms=43
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=322.5
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3207 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3226 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: book581: the finished Lantern Hollow with its Celebration Book is built
+BOOK581 book=(-4.0, 0.0, 8.0) post=(-4.0, 1.0, 8.0) layer=2 visible=true
+PASS: book581: the book shows and its page post is clickable (layer 2)
+BOOK581 FRONT pill='Click  read the celebration book' block='' named=true reticle=clear opened=true
+PASS: book581 front: the pill names the click ('Click  read the celebration book')
+PASS: book581 front: the named target resolves to the book's page post
+PASS: book581 front: the reticle reads clear under the Click pill (clear)
+PASS: book581 front: one press opens the celebration book
+BOOK581 BESIDE pill='Click  read the celebration book' block='' ray=Walkable_col named=true opened=true
+PASS: book581 beside: the named rules pass while the centre ray misses the post (block='' ray=Walkable_col)
+PASS: book581 beside: the pill says Click ('Click  read the celebration book')
+PASS: book581 beside: the named target wins the aim
+PASS: book581 beside: one press beside the book opens the celebration book
+BOOK581 BACK pill='↻  Turn to the celebration book  •  then Click: read the celebration book' named=false opened=false
+PASS: book581 back: the pill asks to turn first ('↻  Turn to the celebration book  •  then Click: read the celebration book')
+PASS: book581 back: the named target does not resolve with the book behind the child
+PASS: book581 back: a press with the back to the book opens nothing
+BOOK581 SLAB pill='↻  Find a clear view of the celebration book  •  then Click: read the celebration book' named=false opened=false
+PASS: book581 slab: a solid slab turns the pill into Find a clear view ('↻  Find a clear view of the celebration book  •  then Click: read the celebration book')
+PASS: book581 slab: the named target does not resolve through the slab
+PASS: book581 slab: a press through the slab opens nothing
+BOOK581 FIRST_BESIDE pill='Click  read the celebration book' block='' ray=none named=true target_is_post=true opened=true
+PASS: book581 first beside: the named rules pass while the eye ray misses the post (block='' ray=none)
+PASS: book581 first beside: the pill says Click ('Click  read the celebration book')
+PASS: book581 first beside: the named target resolves to the page post
+PASS: book581 first beside: a Click pill lands in first person too (old: dead press)
+BOOK581 FIRST_FRONT opened=true
+PASS: book581 first front: one press on the book opens it
+BOOK581 CAPTION up=true pill='Click  read the celebration book' opened=true
+PASS: book581 caption: the prompt stays under the caption and the first press opens the book
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=364.2
+QA qa_581_book_named_click: 23 check(s), 0 failure(s), 23 s
