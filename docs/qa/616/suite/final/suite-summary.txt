@@ -1,0 +1,9 @@
+suite run 2026-12-26 14:34 UTC (gate_run.sh, resumable runner, same list and rules as qa.ps1)
+clone commit=373de8f123d5b8411a88d30dde0d95e6c00c78b8
+clone tree=clean
+entries=124
+pass-lines=5074
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+runner wall seconds=2828

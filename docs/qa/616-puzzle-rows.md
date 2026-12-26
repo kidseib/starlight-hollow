@@ -780,3 +780,65 @@ The 124-entry gate has NOT been run on the re-baselined tree yet (as
 instructed: no full gate in this block). The tree is ready for the gate block:
 HEAD = origin, clean, this commit changes only the two numbers in the test,
 the comment, this record and its evidence.
+---
+
+# Block six (26 December 2026): the final 124-entry gate at `373de8f`
+
+No code, test, tolerance or version change in this block. `godot/VERSION`
+stays `godot-alpha.11.75`; Desktop untouched. Evidence copied to
+`docs/qa/616/suite/final/` (`suite-summary.txt`, `summary-table.tsv`,
+`done.tsv`, `left.txt`, `runner.log`, `import.log`, `logs/` 124 logs,
+`reds/`). The block-four run stays in `docs/qa/616/suite/block4/`.
+
+## 25. Gate run at `373de8f`
+
+- **Tree:** fresh clean clone `C:/Users/error/AppData/Local/Temp/616-gate-clone6`,
+  detached at `373de8f123d5b8411a88d30dde0d95e6c00c78b8`. `git status
+  --porcelain` 0 lines before the run. During the run Godot's own import
+  rewrote line endings on 1,024 `.import` files; `git diff --numstat` was 0
+  lines and the blob hashes equal HEAD, so no content changed; `git add -u`
+  returned status 0 and HEAD stayed `373de8f` after the run. The clone stayed
+  at `373de8f` with identical file content before, during and after.
+- **Runner:** same `docs/qa/616/suite/gate_run.sh`, same entry list parsed from
+  `godot/tools/qa/run_suite.sh`, same command lines and pass rules as
+  `qa.ps1`. No entry skipped, changed or relaxed. One call ran all 124 entries
+  in **2,828 s** (47 min).
+- **Recount from the kept logs:**
+  - entries = **124** of 124 (121 listed + 3 slow full-campaign)
+  - PASS lines (`^PASS`) = **5,074**
+  - FAIL lines (`^FAIL`) = **0**
+  - entries not ok = **0**
+  - suite exit code = **0**; verdict = **SUITE PASSED**
+  - `guard_fixture` = ok (expected loud crash: exit 1, 2 failures, guard FAIL
+    line present)
+  - `done.tsv` has 124 ok rows; `left.txt` 0 lines.
+
+## 26. Confirmed entries
+
+- `island_hours`: **ok**, exit 0, 0 failures, 290 PASS lines — now green with
+  the re-baselined Cove counts (407 sources / 443 authored, section 21).
+- `windperch611`: **ok**, exit 0, `QA qa_611_windperch: 40 check(s), 0
+  failure(s)`, 40 PASS lines.
+- `exit_audio`: **ok**, exit 0, `QA qa_605_exit_audio_leak: 3 check(s), 0
+  failure(s)`, 3 PASS lines.
+
+## 27. Known reds (not in the 124 list; run separately on the same clone)
+
+Windowed 1280x720, logs in `docs/qa/616/suite/final/reds/`. All five read
+exactly the expected counts:
+
+| probe | checks / fails | exit | expected |
+|---|---|---|---|
+| `qa_first_fifteen` | 21 / 7 | 1 | 21 / 7 |
+| `qa_opening_loop` | 7 / 2 | 1 | 7 / 2 |
+| `qa_331_perf` | 7 / 1 | 1 | 7 / 1 |
+| `qa_331_stills` | 24 / 1 | 1 | 24 / 1 |
+| `qa_356_cove_check` | 90 / 1 | 1 | 90 / 1 |
+
+## 28. Gate status at `373de8f`: GREEN
+
+**The gate is GREEN at `373de8f`.** All 124 suite entries pass (0 failures,
+exit 0, SUITE PASSED) on a clean clone of that commit, and the five known
+reds outside the suite read exactly their expected counts. This closes the
+gate that was red on `island_hours` at `99b7973` (section 19) after the
+re-baseline in block five.
