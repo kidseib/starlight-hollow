@@ -9,9 +9,12 @@ extends "res://tools/qa/qa_base.gd"
 ## Run: godot --path godot --audio-driver Dummy --resolution 1280x720 \
 ##   --qa-no-focus-pause --script res://tools/qa/qa_621_stills.gd -- <out dir>
 ## Name prefix: env S621_PREFIX (default "621").
+## 621b: the 170-06 boot camera (child at (21, -1, 2)) is behind env
+## S621_17006=1, at 1920x1050 to match the 11.107 boot still 170-06.
 
 const SHOTS := [
 	# zone, key, at, faceTo, eye local x, eye height (0 = terrain + 1.6 m, else gate ground + y), eye front distance, target local x, target height (above gate ground)
+	["cove", "cove-gate-height", Vector2(32, 6), Vector2(0, 0), 0.0, 0.0, 6.5, 0.0, 2.9],
 	["cove", "cove-ridges-side", Vector2(32, 6), Vector2(0, 0), -2.35, 1.75, 1.1, 0.0, 2.0],
 	["cove", "cove-arc-close", Vector2(32, 6), Vector2(0, 0), -0.9, 1.55, 1.6, 0.0, 1.9],
 	["cove", "cove-ridges-height", Vector2(32, 6), Vector2(0, 0), 0.0, 0.0, 3.8, 0.0, 2.0],
@@ -46,7 +49,12 @@ func _scenario() -> void:
 	await _seconds(0.8)
 	if is_instance_valid(game.hud):
 		game.hud.visible = false
-	# --- 170-06: the meadow arrival chase camera, same as boot still 170-06.
+	if OS.get_environment("S621_17006") == "1":
+		await _shot_17006(prefix)
+		print("V621_DONE")
+		_complete()
+		return
+	# --- 621a-arrival: the spawn chase camera, fov 70 (NOT the 621b 170-06 camera).
 	explorer.velocity = Vector3.ZERO
 	explorer.third_person = true
 	await _seconds(0.8)
@@ -90,6 +98,29 @@ func _scenario() -> void:
 		await _shot(tree, eye, target, "%s-%s" % [prefix, String(s[1])], 58.0)
 	print("V621_DONE")
 	_complete()
+
+
+func _shot_17006(prefix: String) -> void:
+	# 621b: the boot still 170-06 camera from godot/world/qa_170_build.gd: the
+	# child stands at the hub return point (21, -1, 2), faces the hub middle
+	# (0, 0, 0), third-person chase camera, fov 70, at 1920x1050.
+	root.size = Vector2i(1920, 1050)
+	await _frames(4)
+	explorer.set_active(true)
+	explorer.global_position = Vector3(21.0, 0.0, 2.0)
+	await _seconds(0.6)
+	var hub_middle := Vector3.ZERO
+	var hub_at: Vector3 = explorer.global_position
+	explorer.velocity = Vector3.ZERO
+	explorer.rotation.y = atan2(-(hub_middle.x - hub_at.x), -(hub_middle.z - hub_at.z))
+	explorer.third_person = true
+	await _seconds(0.8)
+	explorer.camera.make_current()
+	await _frames(6)
+	await _capture("%s-170-06" % prefix)
+	print("V621_STILL %s-170-06 window=%s cam=%s child=%s fov=%.1f yaw=%.4f" % [
+		prefix, str(root.size), str(explorer.camera.global_position), str(explorer.global_position),
+		explorer.camera.fov, explorer.rotation.y])
 
 
 func _meadow_shots(tree: Node, prefix: String) -> void:
