@@ -1,0 +1,8 @@
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:593)
+       [1] _run (res://tools/qa/qa_base.gd:112)
+       [2] _scenario (res://tools/qa/qa_331_stills.gd:25)
+       [3] _shoot_portal_pulse (res://tools/qa/qa_331_stills.gd:221)
+       [4] _shot (res://tools/qa/qa_331_stills.gd:48)

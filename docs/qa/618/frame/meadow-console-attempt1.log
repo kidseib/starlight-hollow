@@ -1,0 +1,4 @@
+exe_sha256=59d3f769dec97f09f071f047df517d97bdfbdced972d4efee2fc71359715c9db
+=== meadow start 17:09:05 cache_before=absent
+procs=275 cpu_load=28 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+pid=

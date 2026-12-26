@@ -1,0 +1,30 @@
+exe_sha256=59d3f769dec97f09f071f047df517d97bdfbdced972d4efee2fc71359715c9db
+=== meadow start 17:14:00 cache_before=absent (third launch: frame.sh copy 17:09:05 created data/ with saves/dev+developer.enabled only; windowed test launch 17:13 created cache)
+load_start: procs=269 cpu_load=28 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+pid=3712
+report 1 wall=17:13:26 report-1798305202.txt | time=2026-12-26T09:13:22 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.61 ms physics=1.82 ms draw_calls=905 objects=1246
+report 2 wall=17:13:45 report-1798305221.txt | time=2026-12-26T09:13:41 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.81 ms physics=1.12 ms draw_calls=905 objects=1336
+report 3 wall=17:14:04 report-1798305240.txt | time=2026-12-26T09:14:00 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.84 ms physics=1.39 ms draw_calls=907 objects=1428
+report 4 wall=17:14:23 report-1798305259.txt | time=2026-12-26T09:14:19 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.54 ms physics=1.55 ms draw_calls=907 objects=1480
+report 5 wall=17:14:42 report-1798305278.txt | time=2026-12-26T09:14:38 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.60 ms physics=1.23 ms draw_calls=907 objects=1480
+report 6 wall=17:15:02 report-1798305297.txt | time=2026-12-26T09:14:57 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.80 ms physics=1.31 ms draw_calls=907 objects=1480
+report 7 wall=17:15:21 report-1798305317.txt | time=2026-12-26T09:15:17 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.62 ms physics=1.12 ms draw_calls=907 objects=1480
+report 8 wall=17:15:40 report-1798305336.txt | time=2026-12-26T09:15:36 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.69 ms physics=1.67 ms draw_calls=907 objects=1480
+report 9 wall=17:15:59 report-1798305355.txt | time=2026-12-26T09:15:55 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=59.0 process=16.52 ms physics=1.39 ms draw_calls=907 objects=1480
+report 10 wall=17:16:18 report-1798305374.txt | time=2026-12-26T09:16:14 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=16.76 ms physics=1.47 ms draw_calls=907 objects=1480
+report 11 wall=17:16:38 report-1798305393.txt | time=2026-12-26T09:16:33 zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev save=C:/Users/error/freebuff/build/qa/618/run/meadow/data/saves/dev/starlight-hollow-adventure 
+  perf: fps=60.0 process=17.10 ms physics=1.42 ms draw_calls=907 objects=1480
+exited_after=1s
+cache_after=present
+load_end: procs=271 cpu_load=24 top=Freebuff,Freebuff,RadeonSoftware,bun,syncthing
+=== meadow end 17:16:57

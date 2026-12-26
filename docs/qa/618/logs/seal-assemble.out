@@ -1,0 +1,11 @@
+59d3f769dec97f09f071f047df517d97bdfbdced972d4efee2fc71359715c9db */c/Users/error/freebuff/build/starlight-build-11.106/godot/build/windows-11.106-final/StarlightHollow.exe
+SHA256SUMS 29 line(s) over 29 files
+files=30 bytes=224972398
+sums_lines=29
+sums_ok=0
+sha_exit=0
+29
+seal_check_exit=0
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
