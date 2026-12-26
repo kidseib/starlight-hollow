@@ -1,0 +1,154 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=20
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=485
+CACHE221 miss zone=meadow mem_mb=175.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=193
+PERF warm unhidden=46 of 1210 radius=8
+PERF warm unhide=8
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm turn_pose yaw=-0.61 ms=169.3 draws=161 prims=566886 variants=3 meshes_facing=33 keys=[[17, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [7, "std:shade1,trans0,cull0,depth0,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=12.1 draws=154 prims=567268 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=184
+PERF warm ring_points=2 of 32 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=577
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.7
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=158
+PERF warm previews=94
+PERF warmup total=1238
+PERF control total=1241 veil=1238 started=10143
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+PASS: O4: the fixture boots in Sunbeam Meadow
+PASS: O4: the hub Mossy Puff is at home
+PASS: O4: the fixture has the opening arc off (the Puff fact is spoken)
+P568_O4 first greet_cd=10.38 caption='This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!'
+PASS: O4: at home the Puff greets and speaks the fact (cooldown 10.4, caption 'This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!')
+TRAVEL_VEIL up zone=words
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=290.3
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle3Closed replaced 1 plate(s)
+StageDressing: Puzzle3Open replaced 1 plate(s)
+StageDressing: Puzzle4Closed replaced 2 plate(s)
+StageDressing: Puzzle4Open replaced 2 plate(s)
+StaticGeometryBatch: Puzzle0Closed 17 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle0Open 18 meshes -> 7 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle4Closed 18 meshes -> 16 draw(s)
+StageStaticBatch zone=words: 7 group(s), 131 source mesh(es) -> 57 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=8
+GROUP265 build=curios zone=words ms=31
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=427
+CACHE221 miss zone=words mem_mb=319.9
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+SPEECH388 drop clip=call-site-05b38371 playing=opening-lantern-words why=non_story_cuts_story
+VEIL226 done zone=words batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@2657 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@2657 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1671 from=(16.0,-30.3)
+PASS: O4: the child travelled to Storysong Glade
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+TRAVEL_VEIL down zone=words frames=7
+TRAVEL_VEIL up zone=meadow
+CACHE221 keep zone=words cached=2 alive=2 mem_mb=354.2
+CACHE221 hit zone=meadow cached=1 mem_mb=354.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+PASS: O4: the child travelled back to the Meadow
+P568_O4 return greet_cd=4.58 caption='Choose a glowing arch. Each one leads somewhere new.'
+PASS: O4: the greet cooldown ran down while the Meadow was cached elsewhere (cooldown 4.6)
+TRAVEL_VEIL down zone=meadow frames=2
+ROUTE_RUN reset
+P568_O4 again greeted=true caption_said=true greet_cd=11.00 caption='This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!'
+PASS: O4: back at the Puff the greet fires again within a few seconds (cooldown 11.0, caption 'This is a Mossy Puff. A Mossy Puff eats sunbeams for breakfast. Munch munch!')
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=307.1
+QA qa_568_o4_greet_cd_packed: 9 check(s), 0 failure(s), 26 s

@@ -1,0 +1,171 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=121
+CACHE221 miss zone=meadow mem_mb=172.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=4291
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: D32: the Star Seed reward shows at the Star Tree
+PASS: D32: the plant target exists
+ROUTE_RUN reset
+P556 D32 scan cells=294 hits=0
+PASS: D32 scan: of 294 back-to grid stances (audit grid: both sides, dx 0/0.6/1.2, dz 0.6..3.2, pitch -0.05..-0.40) the seed never resolves (0 hits)
+P556 D32 press south-dz0.8-exact pill='↻  Turn to the Star Seed  •  then Click: plant the Star Seed' named=false target_is_seed=false
+PASS: D32 press south-dz0.8-exact: back to the seed the pill asks to turn first ('↻  Turn to the Star Seed  •  then Click: plant the Star Seed')
+PASS: D32 press south-dz0.8-exact: back to the seed the named target and the seed target do not resolve
+PASS: D32 press south-dz0.8-exact: one press with the back to the seed plants nothing
+P556 D32 press south-dz0.6 pill='↻  Turn to the Star Seed  •  then Click: plant the Star Seed' named=false target_is_seed=false
+PASS: D32 press south-dz0.6: back to the seed the pill asks to turn first ('↻  Turn to the Star Seed  •  then Click: plant the Star Seed')
+PASS: D32 press south-dz0.6: back to the seed the named target and the seed target do not resolve
+PASS: D32 press south-dz0.6: one press with the back to the seed plants nothing
+P556 D32 press south-dz1.0 pill='↻  Turn to the Star Seed  •  then Click: plant the Star Seed' named=false target_is_seed=false
+PASS: D32 press south-dz1.0: back to the seed the pill asks to turn first ('↻  Turn to the Star Seed  •  then Click: plant the Star Seed')
+PASS: D32 press south-dz1.0: back to the seed the named target and the seed target do not resolve
+PASS: D32 press south-dz1.0: one press with the back to the seed plants nothing
+P556 D32 press south-dx0.6 pill='↻  Turn to the Star Seed  •  then Click: plant the Star Seed' named=false target_is_seed=false
+PASS: D32 press south-dx0.6: back to the seed the pill asks to turn first ('↻  Turn to the Star Seed  •  then Click: plant the Star Seed')
+PASS: D32 press south-dx0.6: back to the seed the named target and the seed target do not resolve
+PASS: D32 press south-dx0.6: one press with the back to the seed plants nothing
+P556 D32 press south-dx1.2 pill='↻  Turn to the Star Seed  •  then Click: plant the Star Seed' named=false target_is_seed=false
+PASS: D32 press south-dx1.2: back to the seed the pill asks to turn first ('↻  Turn to the Star Seed  •  then Click: plant the Star Seed')
+PASS: D32 press south-dx1.2: back to the seed the named target and the seed target do not resolve
+PASS: D32 press south-dx1.2: one press with the back to the seed plants nothing
+P556 D32 press north-dz0.6 pill='↻  Turn to the Star Seed  •  then Click: plant the Star Seed' named=false target_is_seed=false
+PASS: D32 press north-dz0.6: back to the seed the pill asks to turn first ('↻  Turn to the Star Seed  •  then Click: plant the Star Seed')
+PASS: D32 press north-dz0.6: back to the seed the named target and the seed target do not resolve
+PASS: D32 press north-dz0.6: one press with the back to the seed plants nothing
+PASS: D32: the Tree Workshop ornament hook is there in front of the Star Tree
+P556 D32 d29 pill='Click  plant the Star Seed' hit=@StaticBody3D@1265 named_is_seed=true target_is_seed=true
+PASS: D32 D29: the pill shows at the hook stance ('Click  plant the Star Seed')
+PASS: D32 D29: the centre ray meets the ornament hook first
+PASS: D32 D29: facing the seed with the hook under the ray the plant target resolves
+PASS: D32 D29: one ordinary press facing the seed plants it and earns the grove star
+PASS: D32 D29: the plant unlocks the Falls
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=212.8
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=4
+GROUP265 build=curios zone=falls ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=265.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: D32 berry: the guard reached the Falls
+PASS: D32 berry: the Starberry and its target exist
+SPEECH388 drop clip=station-prompt-4ebe4607 playing=story-falls-arrive why=non_story_cuts_story
+P556 D32 berry away d=2.5 pill='↻  Turn to the Starberry  •  then Click: take the Starberry' named=false target_is_berry=false
+PASS: D32 berry away 2.5 m: back to the berry the pill asks to turn first ('↻  Turn to the Starberry  •  then Click: take the Starberry')
+PASS: D32 berry away 2.5 m: back to the berry the named target and berry target do not resolve
+PASS: D32 berry away 2.5 m: one press with the back to the berry takes nothing
+P556 D32 berry away d=3.2 pill='↻  Turn to the Starberry  •  then Click: take the Starberry' named=false target_is_berry=false
+PASS: D32 berry away 3.2 m: back to the berry the pill asks to turn first ('↻  Turn to the Starberry  •  then Click: take the Starberry')
+PASS: D32 berry away 3.2 m: back to the berry the named target and berry target do not resolve
+PASS: D32 berry away 3.2 m: one press with the back to the berry takes nothing
+P556 D32 berry away d=4.0 pill='↻  Turn to the Starberry  •  then Click: take the Starberry' named=false target_is_berry=false
+PASS: D32 berry away 4.0 m: back to the berry the pill asks to turn first ('↻  Turn to the Starberry  •  then Click: take the Starberry')
+PASS: D32 berry away 4.0 m: back to the berry the named target and berry target do not resolve
+PASS: D32 berry away 4.0 m: one press with the back to the berry takes nothing
+P556 D32 berry facing pill='Click  take the Starberry' named_is_berry=true target_is_berry=true
+PASS: D32 berry facing: facing the Starberry the named berry target resolves
+PASS: D32 berry facing: one ordinary press takes the Starberry and earns the Falls star
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=286.4
+QA qa_556_d32_back_turn_packed: 41 check(s), 0 failure(s), 53 s

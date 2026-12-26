@@ -140,6 +140,15 @@ Reimported with `godot --headless --path godot --import` (exit 0).
 | roof triangles | 47279 | 46361 | −918 |
 | roof crossing node pairs | 34 | **17** | −17 |
 
+Note on `roof_triangles` (**live snapshot**, 612 audit): the geometry dump is a
+live capture, and bobbing props move a few triangles across the scanner's
+`centre y >= 1.6` roof rule. A fresh dump at HEAD (`2e76671`, 612 audit) gave
+**47,317** roof triangles, not 46,361, with the same node count (2,461) and
+175 rows identical to the kept scan; only the summary count and section-5
+heading differ. The 46,361 figure is one snapshot of the kept
+`scan_after_falls.txt` and does not repeat. The defect row counts and every
+listed row do repeat.
+
 Rows removed, exactly:
 
 - WindPerch internal: all 19 rows (4 coplanar + 15 roof rows). **No scan row
@@ -215,8 +224,12 @@ Worst frame 18.54 ms before and 18.38 ms after, both under the 45 fps floor
 2 removed frame shrubs/bush/boulder multimesh instances do not add draws).
 The +55 objects are **not isolated of anything else**: the cleared plaza
 changes where Falls scatter lands (scatter counts are unchanged), and the
-dress RNG re-rolled flowers 16 → 19. I did not split the object delta between
-the tower, the dress and the scatter.
+dress RNG re-rolled every later dress draw, not only the flowers 16 → 19.
+The flag **apron re-rolled too** (24 slabs, plus the `FallsApronBody` collider
+boxes rebuilt from the same transforms; counts unchanged), as the 612 audit
+notes in its section 6 — anything drawn after the removed list entries in
+`_add_falls_dress` re-rolls. I did not split the object delta between the
+tower, the dress and the scatter.
 
 ## 9. Stills viewed
 

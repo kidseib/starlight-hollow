@@ -1,0 +1,246 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=171
+CACHE221 miss zone=meadow mem_mb=179.9
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=6194
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: third person is the default view
+PASS: the body shows in third person
+PASS: the blaster view model is hidden in third person
+PASS: the body idles at spawn (idle)
+PASS: the camera starts outside geometry
+PASS: the camera sits about 4.45 m from the head (4.47 m)
+PASS: the camera is offset to the side (0.85 m)
+PASS: the camera is 4 m behind (4.00 m)
+PASS: the camera is 1.8 m above the head (3.25 m)
+BODY idle anim=idle playing=true speed=1.00 arm=(-0.430293, 0.477003, -0.408197, 0.648607)
+PASS: running plays the run clip (run)
+PASS: the run clip loops instead of stopping (playing true)
+PASS: the skeleton follows the run clip ((-0.441601, 0.536448, -0.30751, 0.650115))
+PASS: the run plays at full speed (1.00)
+PASS: the camera stayed out of geometry while running (0 hits)
+PASS: the jump plays jump_up (jump_up)
+RETUNE jump apex=2.88 air=1.40s camera=4.46..4.49 body=(443.0, 943.0)
+PASS: the descent plays fall
+LAND clip=land floor=true vy=0.00 timer=0.30 y=-0.87
+PASS: the landing plays land (land)
+PASS: the held jump glides and plays glide (glide)
+RETUNE glide rate=1.08 m/s camera=4.47 body=(443.0, 943.0)
+PASS: the glide descends at 1.08 m/s
+PASS: the camera stayed out of geometry while gliding (0 hits)
+PASS: the golden bud is a zap target in the world
+STEEP up look=1.2489 hit=@StaticBody3D@2051:<StaticBody3D#448656318426> target=@StaticBody3D@2051 stand=(0.0, -0.472263, 9.0) at=(0.0, 15.9692, 4.0)
+PASS: the look reaches the golden bud (1.249 rad up)
+PASS: the up-look is steep enough to need the raised limit (1.249 rad)
+PASS: the steep up-look finds the golden bud first (@StaticBody3D@2051:<StaticBody3D#448656318426>)
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=208.9
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=6
+GROUP265 build=curios zone=falls ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=261.8
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: the Falls carries its ledge shelf
+RETUNE ledge base=0.38 lip_above_base=2.81
+LEDGE start=(0.0, 0.0, 32.0)
+TURN_INJECTION current=0.000 want=-1.618 mouse=0
+LEDGE walk1=true at=(3.0, 0.0, 32.0)
+TURN_INJECTION current=-1.618 want=-0.225 mouse=0
+LEDGE walk2=true at=(4.0, 0.0, 29.0)
+TURN_INJECTION current=-0.225 want=-0.041 mouse=0
+WALK3 i=0 at=(4.0, 0.0, 29.0) yaw=-0.04 vel=4.30
+LEDGE walk3 at=(4.0, 0.0, 26.0)
+LEDGE face frames=1 error=0.001 yaw=0.01 at=(4.0, 0.0, 26.0)
+PASS: the child faces the lip before the press (0.00 rad)
+RETUNE ledge lip=3.19 above_stand=2.84 at=(4.0, 0.0, 26.0)
+PASS: the lip is 2.84 m above the grab stand
+LEDGE at=(4.0, 0.0, 26.0) reach=false grab=0 yaw=0.01
+PASS: the lip catch plays grab
+PASS: the pull plays pull_up
+PASS: the lip catch rumbles (2 -> 3)
+PASS: the child ends on top (3.79 vs 3.19)
+PASS: the camera stayed out of geometry at the ledge (0 hits)
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=293.2
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=25
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=124
+StaticGeometryBatch: @Node3D@5118 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5215 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5220 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5225 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5230 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@5305 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5306 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5316 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@5381 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5384 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5396 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5422 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5423 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5468 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=327.4
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+ROUTE_RUN reset
+PASS: the Grove SqueakPuff1 is a zap target in the world
+STEEP down look=-1.1424 hit=@StaticBody3D@4999:<StaticBody3D#1284866332274> target=@StaticBody3D@4999 stand=(26.63506, 0.160046, 13.20668) at=(26.13506, 0.515295, 13.20668)
+PASS: the look reaches the Grove SqueakPuff1 (-1.142 rad down)
+PASS: the down-look is steep enough to need the raised limit (-1.142 rad)
+PASS: the steep down-look finds the Grove SqueakPuff1 first (@StaticBody3D@4999:<StaticBody3D#1284866332274>)
+AIM283 gap=0.00000 rad view_pitch=1.1786 ray_pitch=1.1786
+PASS: the aim ray stays within the chase offset of the view (0.0000 rad)
+PASS: the steep-down stand carries a zap target within reach
+ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+PASS: third person helps a near miss (0.92 m band)
+PASS: first person helps a near miss (0.96 m band)
+ASSIST band third=0.92 first=0.96
+PASS: both views help to the same offset (0.92 vs 0.96 m)
+BLOCKED distance=0.02 blocked=true held=true
+PASS: a fully blocked camera sits on the head (0.02 m, blocked true)
+PASS: the blocked camera holds its last good rotation
+PASS: the blocked camera keeps a sane basis
+PASS: the body hides while the camera is fully blocked
+PASS: V switches to first person
+PASS: first person hides the body and shows the blaster
+PASS: V returns to third person
+PASS: the body shows again when the camera has room
+PASS: the toggle returns to where it started
+PASS: the view toggles mid-jump
+PASS: and back mid-jump, with the jump still running
+QA_TURN_INJECTIONS=3 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=3
+CACHE234 drop cached=2 mem_mb=277.5
+QA qa_third_person: 53 check(s), 0 failure(s), 30 s

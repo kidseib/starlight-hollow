@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=136
+CACHE221 miss zone=meadow mem_mb=179.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5551
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+P585 control ray=QA585Target target_now=true
+PASS: 585 control: the reticle on the target aims at it (QA585Target)
+P585 control press zaps=1
+PASS: 585 control: one press with the reticle on the target zaps it (zaps=1)
+P585 cube1.9 ray=QA585Cube19 blocked=true target_now=false los=false assist=true
+PASS: 585 cube1.9: the centre ray meets the unmarked cube first (QA585Cube19)
+PASS: 585 cube1.9: the centre ray is blocked by the cube
+PASS: 585 cube1.9: the camera-to-target line is blocked by the cube
+PASS: 585 cube1.9: the assist cone still reaches the target behind the cube
+PASS: 585 cube1.9: the target behind the cube is not the current aim target
+P585 cube1.9 press zaps=0 target_now=false blocked=true los=false buffer=0.033
+PASS: 585 cube1.9: a press through the unmarked 1.9 m cube zaps nothing (zaps=0)
+P585 cube1.0 ray=QA585Cube10 blocked=true target_now=false los=false assist=true
+PASS: 585 cube1.0: the centre ray meets the unmarked cube first (QA585Cube10)
+PASS: 585 cube1.0: the centre ray is blocked by the cube
+PASS: 585 cube1.0: the camera-to-target line is blocked by the cube
+PASS: 585 cube1.0: the assist cone still reaches the target behind the cube
+PASS: 585 cube1.0: the target behind the cube is not the current aim target
+P585 cube1.0 press zaps=0 target_now=false blocked=true los=false buffer=0.033
+PASS: 585 cube1.0: a press through the unmarked 1.0 m cube zaps nothing (zaps=0)
+P585 marked ray=QA585Marked blocked=true target_now=false los=true assist=true
+PASS: 585 marked: the centre ray meets the marked prop first (QA585Marked)
+PASS: 585 marked: the centre ray is blocked by the marked prop
+PASS: 585 marked: the camera-to-target line ignores the marked small prop
+PASS: 585 marked: the assist cone reaches the target behind the marked prop
+P585 marked press zaps=1
+PASS: 585 marked: a blocked centre ray with a marked small prop still zaps on one press (zaps=1)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_585_assist_line_of_sight: 20 check(s), 0 failure(s), 7 s

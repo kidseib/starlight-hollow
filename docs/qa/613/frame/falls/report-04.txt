@@ -1,0 +1,23 @@
+Starlight Hollow developer report
+time=2026-12-26T02:23:47
+zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+save=C:/Users/error/freebuff/build/qa/613/run/falls/data/saves/dev/starlight-hollow-adventure
+fps=60.0 process=16.46 ms physics=1.03 ms draw_calls=547 objects=1038
+savepath=C:/Users/error/freebuff/build/qa/613/run/falls/data/saves/dev/starlight-hollow-adventure
+portable=true error=0
+--- narration ---
+  5566 ms  cancelled                            zone=boot  source=travel  travel to falls
+ 28345 ms  queued     chapter92-wheel-guide     zone=falls  source=signal  Find paddles one, two, and three. Fit them to the counti
+ 28347 ms  playing    chapter92-wheel-guide.ogg  zone=falls  source=voice  Find paddles one, two, and three. Fit them to the counti
+ 31928 ms  queued     chapter92-wheel-hint      zone=falls  source=signal  Look at the wheel. The glowing number shows which paddle
+ 31930 ms  playing    chapter92-wheel-hint.ogg  zone=falls  source=voice  Look at the wheel. The glowing number shows which paddle
+ 31931 ms  queued     encourage-eda25cda        zone=falls  source=signal  Almost! Try once more.
+ 31932 ms  playing    encourage-eda25cda.ogg    zone=falls  source=voice  Almost! Try once more.
+ 34117 ms  queued     chapter92-wheel-hint      zone=falls  source=signal  Look at the wheel. The glowing number shows which paddle
+ 34118 ms  playing    chapter92-wheel-hint.ogg  zone=falls  source=voice  Look at the wheel. The glowing number shows which paddle
+--- quests ---
+grove=complete
+falls=open
+peaks=complete
+words=complete
+cove=complete

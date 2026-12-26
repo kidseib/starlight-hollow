@@ -1,0 +1,175 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=137
+CACHE221 miss zone=meadow mem_mb=179.9
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5349
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=208.0
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 5 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 4 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 67 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 971 source mesh(es) -> 161 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=6
+GROUP265 build=curios zone=falls ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=260.9
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+P611 PARTS total=22 body_y=0.995..5.525 plinth=0.000..0.550 base=0.545..1.000 columns=4 capitals=4 band_strips=8 cornice=5.877..6.217 slab=6.222..6.400 moss=6.405..6.435
+PASS: 611: WindPerch has 22 mesh parts (got 22)
+PASS: 611: plinth 0..0.55 (0.000..0.550)
+PASS: 611: base top 1.000
+PASS: 611: body 0.995..5.525 (0.995..5.525)
+PASS: 611: 4 pilasters and 4 capitals
+PASS: 611: 8 band strips (two bands of four) (got 8)
+PASS: 611: pilaster 1.02..5.50 (got 1.020..5.500)
+PASS: 611: pilaster clear of the body bottom and top planes
+PASS: 611: pilaster 1.02..5.50 (got 1.020..5.500)
+PASS: 611: pilaster clear of the body bottom and top planes
+PASS: 611: pilaster 1.02..5.50 (got 1.020..5.500)
+PASS: 611: pilaster clear of the body bottom and top planes
+PASS: 611: pilaster 1.02..5.50 (got 1.020..5.500)
+PASS: 611: pilaster clear of the body bottom and top planes
+PASS: 611: capital 5.532..5.872 (got 5.532..5.872)
+PASS: 611: capital clear of the body top and cornice bottom
+PASS: 611: capital 5.532..5.872 (got 5.532..5.872)
+PASS: 611: capital clear of the body top and cornice bottom
+PASS: 611: capital 5.532..5.872 (got 5.532..5.872)
+PASS: 611: capital clear of the body top and cornice bottom
+PASS: 611: capital 5.532..5.872 (got 5.532..5.872)
+PASS: 611: capital clear of the body top and cornice bottom
+PASS: 611: cornice 5.877..6.217 (5.877..6.217)
+PASS: 611: pale slab 6.222..6.400 (6.222..6.400)
+PASS: 611: moss 6.405..6.435 (6.405..6.435)
+PASS: 611: cornice well above the body top
+PASS: 611: every band strip inner 1.82 / outer 1.92, clear of the body and pilasters
+PASS: 611: 4 strips at y 2.6 and 4 strips at y 4.7 (got { 2.6: 4, 4.7: 4 })
+P611 BAND_GAP body_to_strip=0.020 m
+PASS: 611: band strips sit >= 15 mm off the body face (0.020 m)
+P611 OVERLAP non_buried_pairs=0 []
+PASS: 611: no WindPerch part box overlaps another except the buried pilasters
+PASS: 611: collision box 3.6 x 6.4 x 3.6 at y 3.2 unchanged
+PASS: 611: perch top meta = ground + 6.4 (6.621)
+P611 DISC readback unavailable in this renderer (dress code unchanged: 6.458 centre, 6.442..6.474)
+PASS: 611: the Falls scatter exclusions cover the seven wind landmarks and the arrival sight line
+P611 DRESS bushes=5 boulders=7 frame_shrubs=2 grass=191 unchanged group
+PASS: 611: 5 bushes left (16.6, 26.6 removed) (got 5)
+PASS: 611: 7 boulders left (13.8, 20.8 removed) (got 7)
+PASS: 611: 2 frame shrubs left, the two west ones (got 2)
+P611 SIGHT line_hits=0 removed_hits=0 [] []
+PASS: 611: no dress bush, boulder or frame shrub sits in the arrival -> perch sight line
+PASS: 611: the four removed dress spots are empty
+TURN_INJECTION current=0.000 want=-1.052 mouse=0
+P611 CAM stand=arrival eye=(-3.05,3.84,34.72) gap=5.22 inside_tower=false sees_top=true sees_mid=true fov=70.0
+P611 CAM stand=walk_path_a eye=(-0.65,3.68,32.72) gap=5.22 inside_tower=false sees_top=true sees_mid=true fov=70.0
+TURN_INJECTION current=-1.052 want=-1.237 mouse=0
+P611 CAM stand=walk_path_b eye=(0.70,3.62,29.51) gap=5.22 inside_tower=false sees_top=true sees_mid=true fov=70.0
+SPEECH388 drop clip=secret-ledge-4b7e2a19 playing=story-falls-arrive why=non_story_cuts_story
+TURN_INJECTION current=-1.237 want=-1.571 mouse=0
+P611 CAM stand=ledge_shelf eye=(0.20,6.46,24.85) gap=5.22 inside_tower=false sees_top=true sees_mid=true fov=70.0
+P611 CAM stand=pad_shelf eye=(3.14,6.24,24.59) gap=3.95 inside_tower=false sees_top=true sees_mid=true fov=70.0
+SPEECH388 drop clip=station-prompt-4ebe4607 playing=story-falls-arrive why=non_story_cuts_story
+P611 CAM stand=pad_shelf_north eye=(2.16,6.22,20.37) gap=4.95 inside_tower=false sees_top=true sees_mid=true fov=70.1
+P611 CAM stand=pad_south eye=(6.61,6.62,32.15) gap=5.16 inside_tower=false sees_top=true sees_mid=true fov=70.0
+PASS: 611: the chase camera is outside the tower and the perch top is in view from the arrival, walk path and shelf stands
+P611 FRAME headless=1 draws=0 objects=0 (windowed run prints the reading)
+QA_TURN_INJECTIONS=6 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=6
+CACHE234 drop cached=1 mem_mb=282.0
+QA qa_611_windperch: 40 check(s), 0 failure(s), 11 s

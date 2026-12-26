@@ -1,0 +1,130 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=8
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=401
+CACHE221 miss zone=meadow mem_mb=182.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=5
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=35.0 draws=139 prims=562900 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=21.1 draws=154 prims=567258 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=60
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=393
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.5
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=129
+PERF warm previews=84
+PERF warmup total=700
+PERF control total=761 veil=700 started=9831
+AIM491 VIEW window=(1280.0, 720.0) hud=(1152.0, 648.0) quality=low
+PASS: third person is the view under test
+PASS: the camera centre line is clear before the target is placed (-)
+AIM491 BEFORE old_ray_hit=(-12.0833, 1.856635, 10.42618) old_ray_collider=- old_to_after=14.89 m | camera_aim=(-2.67091, 1.961436, 21.95835) screen_err=0.00 px target_screen=(576.0, 324.0)
+AIM491 AFTER hit_collider=Aim491Target:<StaticBody3D#548463975756> locked=true gun_screen=(532.0, 457.0) gun_off=140 px gun_to_aim_angle=0.0021 rad arm_to_aim_angle=0.0000 rad
+PASS: the target is under the camera ray through the middle of the screen
+PASS: the camera aim point projects on the screen centre (0.00 px off)
+PASS: the target sits off the centre of the gun model on screen (140 px)
+PASS: the old head-look ray would hit 14.89 m away from the camera aim point
+PASS: the held Starbolt points at the camera aim point (0.0021 rad)
+PASS: the right arm points along the same line (0.0000 rad)
+AIM491 RETICLE clear state=clear drawn_state=clear draws=139 state_hud=(576.0, 324.0) centre=(576.0, 324.0)
+PASS: the third-person reticle shows clear when a target is under the dot
+PASS: the third-person reticle is drawn while playing (6 frames)
+PASS: the reticle centre is on screen at the middle ((576.0, 324.0) of (1152.0, 648.0))
+AIM491 PIXEL clear=(1.0, 0.8196, 0.5412, 1.0)
+AIM491 SHOT clear count=1 point=(-2.67091, 1.961436, 21.95835) target=Aim491Target:<StaticBody3D#548463975756> collider=Aim491Target:<StaticBody3D#548463975756> aim_point=(-2.67091, 1.961436, 21.95835) aim_screen=(576.0, 324.0) centre=(576.0, 324.0) aim_blocked=false locked=true
+PASS: one shot is fired (1)
+PASS: the shot zaps the target under the screen centre
+PASS: the shot lands at the camera aim point (0.000 m from it)
+PASS: the shot lands 14.89 m away from the old head-look hit point
+AIM491 BLOCK slab=(-2.0, 2.0, 22.0) aim=(-2.0, 2.0, 22.0) hit_on_slab=0.075 m target_still=<null>
+PASS: the blocking slab stops the camera ray before the target
+PASS: the blocked aim point is on the slab, 0.56 m before the target
+AIM491 RETICLE blocked state=blocked drawn_state=blocked draws=150 state_hud=(576.0, 324.0) centre=(576.0, 324.0)
+PASS: the reticle changes to blocked when scenery stops the line
+AIM491 PIXEL blocked=(0.7333, 0.7098, 0.6078, 1.0) delta=0.296
+PASS: the drawn reticle changes its centre pixels when blocked (0.296 RGB distance)
+AIM491 SHOT blocked count=1 point=(-2.317472, 1.966877, 22.39027) target=<null> collider=Aim491Blocker:<StaticBody3D#552742167434> aim_point=(-2.317472, 1.966877, 22.39027) aim_screen=(576.0, 324.0) centre=(576.0, 324.0) aim_blocked=true locked=false
+PASS: a blocked shot does not zap the target behind the slab
+PASS: the blocked shot lands on the slab at the camera ray hit point (0.000 m from it)
+PASS: the reticle returns to clear when the slab is gone
+AIM491 RETICLE empty state=empty drawn_state=empty draws=179 state_hud=(576.0, 324.0) centre=(576.0, 324.0)
+PASS: the reticle shows empty when nothing is in range (state empty)
+AIM491 PIXEL empty=(0.6353, 0.6235, 0.6039, 1.0) delta=0.419
+PASS: the empty reticle pixels differ from the clear ones (0.419 RGB distance)
+PASS: V switches to first person
+PASS: first person keeps the local aim ray (pos (0.0, 0.0, 0.0), len 16.0)
+PASS: the third-person reticle is not drawn in first person (state hidden)
+AIM491 FP aim_collider=Aim491FpTarget:<StaticBody3D#563647356236> target=Aim491FpTarget:<StaticBody3D#563647356236> point=(-6.729518, 1.11127, 17.56456) screen_err=0.00 px cam_angle=0.0000 rad reticle=hidden
+PASS: first person still locks the target under its own camera ray
+PASS: first person aim is still the camera forward ray (0.00 px, 0.0000 rad)
+AIM491 SHOT first-person count=1 point=(-6.729518, 1.11127, 17.56456) target=Aim491FpTarget:<StaticBody3D#563647356236> collider=Aim491FpTarget:<StaticBody3D#563647356236> aim_point=(-6.729518, 1.11127, 17.56456) aim_screen=(576.0, 324.0) centre=(576.0, 324.0) aim_blocked=false locked=true
+PASS: first person fire still zaps the target
+PASS: first person shot still lands at its aim hit point (0.000 m)
+AIM491 PIXEL first_person=(1.0, 0.8196, 0.5412, 1.0)
+PASS: the first-person aim dot is still drawn warm at the centre ((1.0, 0.8196, 0.5412, 1.0))
+PASS: V returns to third person
+PASS: the pad X button is still mapped to zap
+PASS: the look path the pad stick calls still turns the view
+AIM491 SHOT pad count=1 point=(-2.560063, 1.961141, 21.9045) target=Aim491PadTarget:<StaticBody3D#570358244244> collider=Aim491PadTarget:<StaticBody3D#570358244244> aim_point=(-2.560062, 1.961141, 21.9045) aim_screen=(576.0, 324.0) centre=(576.0, 324.0) aim_blocked=false locked=true
+AIM491 PAD locked=true zaps=1
+PASS: the pad X press fires and zaps the target under the reticle
+PASS: the pad shot lands at the camera aim point (0.000 m)
+PASS: touch drag looks and turns the view (touch_mode true)
+AIM491 SHOT touch count=1 point=(-2.306246, 2.023412, 21.8921) target=Aim491TouchTarget:<StaticBody3D#578797182393> collider=Aim491TouchTarget:<StaticBody3D#578797182393> aim_point=(-2.30625, 2.023407, 21.8921) aim_screen=(576.0, 324.0) centre=(576.0, 324.0) aim_blocked=false locked=true
+AIM491 TOUCH locked=true zaps=1 spot=(1074.0, 548.0)
+PASS: tapping the touch zap control fires and zaps the target under the reticle
+PASS: the touch shot lands at the camera aim point (0.000 m)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_491_3p_aim: 41 check(s), 0 failure(s), 12 s

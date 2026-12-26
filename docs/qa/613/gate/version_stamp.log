@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: godot/VERSION reads and is not empty (godot-alpha.11.105)
+PASS: VERSION is the godot-alpha.<n>.<n> form (godot-alpha.11.105)
+PASS: project.godot carries config/version as text
+PASS: project.godot's config/version is the godot-alpha.<n>.<n> form (godot-alpha.11.105)
+PASS: the running engine holds application/config/version
+PASS: the running engine's version is the godot-alpha.<n>.<n> form (godot-alpha.11.105)
+PASS: VERSION and project.godot agree (godot-alpha.11.105 vs godot-alpha.11.105)
+PASS: VERSION and the running engine agree (godot-alpha.11.105 vs godot-alpha.11.105)
+PASS: project.godot's text and the running engine agree (godot-alpha.11.105 vs godot-alpha.11.105)
+Version stamp smoke: 0 failure(s)
