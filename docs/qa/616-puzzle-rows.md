@@ -1034,8 +1034,11 @@ Before stills: `docs/qa/616/stills-b3/616b3b-hollow-tree.png`,
 Still not perfect (not part of this fix): the Hollow `?` station ornament
 still blocks the Hollow gate from a low front view; the ridge arcs still stand
 in front of the valve face at their ends (as in 616); the crown leaves are
-spiky low-poly star rosettes rather than soft foliage. No before stills were
-taken in this block; the 616 stills are the before.
+spiky low-poly star rosettes rather than soft foliage; in boot still `170-09`
+(Cove bridge lantern still) a "Cove" sign stands in front of a partly covered
+"Letterleaf Grove" sign (found by the 618 audit from stills only; nobody has
+confirmed it by hand). No before stills were taken in this block; the 616
+stills are the before.
 
 ## 34. Record text corrections (docs only; made in place above)
 
