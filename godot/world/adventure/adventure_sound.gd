@@ -45,6 +45,10 @@ var ducked := false
 ## can name the cue that played without listening (the suite uses Dummy audio).
 var last_effect := ""
 var effect_plays := 0
+## 605: true once `stop()` ran on the way out. `tick()` re-starts any bed that is
+## not playing, so without this latch the wait before quitting let the next
+## frame start the three beds again and the exit leak came back.
+var closing := false
 
 
 func _ready() -> void:
@@ -158,6 +162,8 @@ func _eater_stream() -> AudioStreamWAV:
 ## The zone owns its lantern, not the mixer. The mixer only follows the flag.
 func set_eater(dark: bool) -> void:
 	eater_dark = dark
+	if closing:
+		return
 	if not eater.playing:
 		eater.play()
 
@@ -322,6 +328,8 @@ func set_zone(id: String) -> void:
 
 
 func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
+	if closing:
+		return
 	ducked = speech
 	if not music.playing:
 		music.play()
@@ -559,6 +567,7 @@ func _noise(length: float, gain: float) -> AudioStreamWAV:
 
 
 func stop() -> void:
+	closing = true
 	music.stop()
 	if is_instance_valid(eater):
 		eater.stop()

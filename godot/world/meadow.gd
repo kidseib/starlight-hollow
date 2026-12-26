@@ -51,6 +51,8 @@ var square_armed := true
 var square_bell_cd := 0.0
 var workshop: TreeWorkshop
 var sound: AdventureSound
+## 605: set on the way out so a second close request cannot start a second wait.
+var closing := false
 var opening: OpeningQuest
 var star_lantern: StarlightLantern
 var meadow_return_lantern: MeadowReturnLantern
@@ -190,6 +192,9 @@ var star_flying := false
 
 
 func _ready() -> void:
+	# 605: the game closes its own way (stop the audio beds, let one audio mix
+	# step pass, then quit); see `_close_game_after_audio()`.
+	get_tree().auto_accept_quit = false
 	# 453: the old hidden mossy_alpha8.glb scene node is retired; a tiny marker
 	# keeps the authoring spot and the hidden blob-shadow carrier the creature
 	# used to hook to, while StorybookCreature draws the visible Mossy Puff.
@@ -564,6 +569,9 @@ func _notification(what: int) -> void:
 	# rendering servers are still up and can take them back.
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_drop_island_cache()
+		# 605: the closed window is the ordinary way out, so the audio beds are
+		# stopped and one mix step is allowed to pass before the process quits.
+		_close_game_after_audio()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and explorer.active:
 		# An automated run must not stop when the console or the capture tool takes
 		# focus: a paused game looks exactly like a route that cannot be walked, and
@@ -2778,6 +2786,24 @@ func _drop_island_cache() -> void:
 
 func _exit_tree() -> void:
 	_drop_island_cache()
+
+
+## 605: stop the audio beds and the voice, let about 0.25 s pass (one audio mix
+## step), then quit. Godot 4.7.2 frees a stopped playback on its next mix step
+## and stops the audio driver first at shutdown, so an immediate quit leaks the
+## three beds (6 ObjectDB instances) on stderr at exit (piece 604). `stop()`
+## latches so the per-frame sound tick cannot re-start a bed during the wait.
+## The wait only runs on the way out, so a player never sees it.
+func _close_game_after_audio() -> void:
+	if closing:
+		return
+	closing = true
+	if is_instance_valid(sound):
+		sound.stop()
+	if is_instance_valid(voice):
+		voice.stop()
+	await get_tree().create_timer(0.25, true, false, true).timeout
+	get_tree().quit()
 
 
 func _hub_objects() -> Array:

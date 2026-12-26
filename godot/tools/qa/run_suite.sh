@@ -133,6 +133,7 @@ TESTS=(
   "audit594_contrast|window|tools/qa/qa_594_dusk_contrast.gd"
   "audit599_card|window|tools/qa/qa_599_closing_card.gd"
   "audit599_menus|window|tools/qa/qa_599_desktop_menus.gd"
+  "exit_audio||tools/qa/qa_605_exit_audio_leak.gd"
 )
 if [ "$FAST" -eq 0 ]; then
   TESTS+=(

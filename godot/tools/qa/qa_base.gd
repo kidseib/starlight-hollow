@@ -223,8 +223,12 @@ func _shutdown() -> void:
 			game.voice.stop()
 		if is_instance_valid(game.sound):
 			game.sound.stop()
+		# 605: Godot 4.7.2 frees a stopped playback on its next audio mix step and
+		# stops the driver first at shutdown, so a 60 ms wait left the three beds
+		# (6 ObjectDB instances) leaked at exit on some runs. 250 ms lets the mix
+		# step run; `stop()` latches so the sound tick cannot re-start a bed.
 		await process_frame
-		OS.delay_msec(60)
+		OS.delay_msec(250)
 		await process_frame
 		game.queue_free()
 		await process_frame

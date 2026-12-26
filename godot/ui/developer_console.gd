@@ -214,9 +214,22 @@ func _run(command: String) -> void:
         "reload":
             get_tree().reload_current_scene()
         "quit":
-            get_tree().quit()
+            _quit_after_audio()
         _:
             _print("Unknown command '%s'. Type help." % verb)
+
+
+## 605: the developer `quit` verb takes the same way out as a window close: stop
+## the audio beds, let about 0.25 s pass (one audio mix step), then quit, so the
+## exit does not leak the three beds as `6 ObjectDB instances were leaked`.
+func _quit_after_audio() -> void:
+    if is_instance_valid(game):
+        if is_instance_valid(game.voice):
+            game.voice.stop()
+        if is_instance_valid(game.sound):
+            game.sound.stop()
+    await get_tree().create_timer(0.25, true, false, true).timeout
+    get_tree().quit()
 
 
 func _status() -> String:

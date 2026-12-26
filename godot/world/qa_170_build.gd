@@ -62,6 +62,20 @@ func _seconds(value: float) -> void:
 	await get_tree().create_timer(value).timeout
 
 
+## 605: stop the audio beds, let about 0.25 s pass (one audio mix step), then
+## quit with `code`. Godot 4.7.2 frees a stopped playback on its next mix step
+## and stops the audio driver first at shutdown, so quitting right here leaked
+## the three beds as `6 ObjectDB instances were leaked at exit` (piece 604).
+func _quit_after_audio(code: int) -> void:
+	if is_instance_valid(game):
+		if is_instance_valid(game.voice):
+			game.voice.stop()
+		if is_instance_valid(game.sound):
+			game.sound.stop()
+	await _seconds(0.25)
+	get_tree().quit(code)
+
+
 func _run() -> void:
 	print("BUILD170_EXPORT engine=%s version=%s renderer=%s adapter=%s window=%s data=%s" % [
 		Engine.get_version_info().string,
@@ -74,7 +88,7 @@ func _run() -> void:
 	_check(is_instance_valid(game), "the exported build boots its own game scene")
 	if not is_instance_valid(game):
 		print("BUILD170_EXPORT ok=false checks=%d failures=%d" % [checks, failures])
-		get_tree().quit(1)
+		await _quit_after_audio(1)
 		return
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
 		game.cinematic.finish()
@@ -91,7 +105,7 @@ func _run() -> void:
 	_check(in_control, "the exported build hands the child control (active=%s)" % str(in_control))
 	if not in_control:
 		print("BUILD170_EXPORT ok=false checks=%d failures=%d" % [checks, failures])
-		get_tree().quit(1)
+		await _quit_after_audio(1)
 		return
 	game.explorer.set_active(true)
 	# The stills are of the place, not of the caption band: the HUD would cover the
@@ -108,7 +122,7 @@ func _run() -> void:
 	_check(is_instance_valid(island) and island.id == "falls", "the exported build reaches Tallybrook Falls")
 	if not is_instance_valid(island) or island.id != "falls":
 		print("BUILD170_EXPORT ok=false checks=%d failures=%d" % [checks, failures])
-		get_tree().quit(2)
+		await _quit_after_audio(2)
 		return
 	print("BUILD170_EXPORT falls_build_ms=%d" % build_ms)
 	var ex = game.explorer
@@ -126,7 +140,7 @@ func _run() -> void:
 	_check(is_instance_valid(south) and is_instance_valid(north) and is_instance_valid(trail), "the shipped Falls names all three pads")
 	if not (is_instance_valid(south) and is_instance_valid(north) and is_instance_valid(trail)):
 		print("BUILD170_EXPORT ok=false checks=%d failures=%d" % [checks, failures])
-		get_tree().quit(3)
+		await _quit_after_audio(3)
 		return
 	for pair in [[south, "pad-shelf-south", 7.0, 24.0], [north, "pad-shelf-north", 7.0, 20.2], [trail, "pad-trail", 9.2, 28.4]]:
 		var pad: Node3D = pair[0]
@@ -435,7 +449,7 @@ func _run() -> void:
 	])
 	await _seconds(0.2)
 	if not driven:
-		get_tree().quit(0 if failures == 0 else 4)
+		await _quit_after_audio(0 if failures == 0 else 4)
 
 
 ## A child stands on the pad and touches nothing until she lands. Every number
