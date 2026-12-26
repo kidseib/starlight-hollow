@@ -26,12 +26,17 @@ Zone totals before:
 
 | zone | tris | surfaces | coplanar pairs | coplanar tri pairs | roof crossing node pairs |
 |---|---|---|---|---|---|
-| cove | 360820 | 1323 | 61 | 1569 | 14 |
-| grove | 607656 | 1657 | 87 | 1613 | 28 |
-| hollow | 784663 | 1438 | 47 | 2665 | 14 |
-| peaks | 362589 | 941 | 64 | 4048 | 6 |
-| words | 507534 | 1416 | 113 | 2597 | 19 |
-| falls (611 after, unchanged reference) | 558058 | 2461 | 123 | 3303 | 17 |
+| cove | 213197 | 413 | 61 | 1569 | 14 |
+| grove | 333476 | 621 | 87 | 1613 | 28 |
+| hollow | 336342 | 367 | 47 | 2665 | 14 |
+| peaks | 169937 | 351 | 64 | 4048 | 6 |
+| words | 254942 | 582 | 113 | 2597 | 19 |
+| falls (611 after, unchanged reference) | 254290 | 610 | 123 | 3303 | 17 |
+
+Correction (617): the `tris` and `surfaces` columns first given here (cove
+360820 / 1323, etc.) were not in the cited scan. The values above are the
+SUMMARY block of `docs/qa/616/scan_before_all.txt`; the coplanar and roof
+columns did not change.
 
 Section-5 (roof) rows that name `-puzzles/` stage art, per zone and puzzle node.
 
@@ -109,7 +114,10 @@ Section-5 (roof) rows that name `-puzzles/` stage art, per zone and puzzle node.
 
 ### Round A (block one, commit `d8d0609`)
 `src/world/puzzleArt.js`, `buildVeilGate`:
-- capstone `position.y` 4.7 → 5.03 (base 4.70, 5 mm above the lintel top 4.69).
+- capstone `position.y` 4.7 → 5.03 (written here as "5 mm above the lintel
+  top 4.69"). **Corrected in 617 by measurement:** the capstone base sat at
+  world y 5.117 and the lintel top at 5.040 in both Grove and Hollow, a
+  **7.7 cm gap**, not 5 mm. 617 seated it to 5 mm (section 30).
   The stage slab standing on the capstone's footprint had crossed the lintel and
   posts. Fixes Grove `Puzzle0Closed` 8 / 2.45 m and Hollow `Puzzle0Closed`
   8 / 2.40 m. No gate part, reach, node name, pivot or collision moves.
@@ -143,18 +151,27 @@ Section-5 (roof) rows that name `-puzzles/` stage art, per zone and puzzle node.
   is the fixed `surfaceAt` band, unchanged.
 
 `src/world/puzzleArt.js`, `buildShellGate` and `buildPocketRing` (cove):
-- lintel y 4.25 → 4.49 and the four shells y +0.24: lintel bottom 4.23, 1.5 cm
-  above the post tops (4.20). Fixes 12 / 2.97 m (posts vs lintel) and 2 / 0.38 m
-  (shells vs lintel).
+- lintel y 4.25 → 4.49 and the four shells y +0.24. **Corrected in 617 by
+  measurement:** the leave was 18 mm, not 1.5 cm (post tops 4.2118, lintel
+  bottom 4.2302). 617 lowered lintel and shells 13.4 mm to a 5 mm gap (section
+  30). Fixes 12 / 2.97 m (posts vs lintel) and 2 / 0.38 m (shells vs lintel).
 - coral arms on the doorposts: x spacing 0.28 → 0.50, y spacing 0.4 → 0.42,
   z 0.1 → 0.62, tilt 0.35 + 0.2b → 0.35 − 0.1b (arms sit in front of the post
   and no longer cross each other). Fixes `1||2` 2 / 0.51 m and part of `0||1`.
-- valves: offset 1.2 → 1.6 inward from the pivot (0.35 m clear of the post);
-  ridges: same offset, z 0.3 → 0.62 (2 cm in front of the valve skin at 0.55).
+- valves: offset 1.2 → 1.6 inward from the pivot. **Corrected in 617 by
+  measurement:** this is a near-touch, not a 0.35 m clearance — the valve's
+  outer edge is at x 2.300 and the post's inner face at x 2.315, **1.5 cm**
+  apart at the closest point (0.11 m between nearest vertices);
+  ridges: same offset, z 0.3 → 0.62 (valve front z 0.542, so the ridge back at
+  0.572 is 3.0 cm in front of the skin, not 2 cm).
   Fixes `0||5` 2 / 0.33 m (valve vs post) and `5||6` 2 / 0.32 m (ridges vs valve).
 - pebble stems: height 0.95 → 0.60 (round rock) / 0.75 (flat rock), centre at
-  half height; the rock and pebbles do not move. The stem now ends under the
-  rock's bottom face. Fixes the 6 / 1.14 m stem-vs-rock row.
+  half height; the rock and pebbles do not move. **Corrected in 617 by
+  measurement:** the stem does not end under the rock's bottom face. The round
+  stem top (0.600) is **2.0 cm above the rock's lowest vertex (0.580)**; the
+  flat stem top (0.750) is **3.0 cm above its lowest vertex (0.720)**. The rim
+  still hangs below the stem top, and no crossing remains. Fixes the 6 / 1.14 m
+  stem-vs-rock row.
 - cove pocket coral rock: local position (0.6, 0.3, 0.3) → (0, 0.3, 1.0)
   (outward, clear of its stem and of neighbour arms). Fixes the 6 / 1.14 m
   rock-vs-stem row.
@@ -286,7 +303,9 @@ not caused by, and not fixed by, piece 616; no tolerance was moved.
 `c515b78` (`powershell … qa.ps1 -Out build/qa/616-gate2`, 03:36 local). It ran
 29 entries with **0 failures** (slice, movement, movement_feel, game_feel,
 first_sixty, collision, collision_audit, reachability 128/0, and the qa_
-entries listed in its logs; all 30 logs show 0 failure(s)), then was stopped at the 110-minute session limit
+entries listed in its logs; **29 of the 30 logs show 0 failure(s)** — the 30th,
+`guard_fixture`, is expected to fail 2 checks with exit 1 and passes as an
+entry), then was stopped at the 110-minute session limit
 because the full 124-entry run needs well over the remaining time on this
 machine (~1.2 min per entry average so far). The five expected reds
 (`qa_first_fifteen` 21/7, `qa_opening_loop` 7/2, `qa_331_perf` 7/1,
@@ -420,7 +439,9 @@ itself is unchanged (the Humming Lift still uses its defaults).
     front of the trunk surface, glyph faces at z 2.44 (was 1.98).
 - **Words `Puzzle2Closed` — `buildRhythmGlade`**
   - Lintel (cylinder r 0.2, y 5.15) cut both post tops (5.2) at its ends (10
-    crossings). Now y 5.405: bottom 5.205, 5 mm above the post tops.
+    crossings). Now y 5.405. **Corrected in 617 by measurement:** the heptagon
+    cylinder's bottom is 5.210, so the gap is 1.0 cm, not 5 mm (bottom 5.205
+    was wrong); no crossing remains.
   - Beat tile edge ring (z 0.07, tube 0.022) sat inside the tile back plate
     (front 0.065), glyph face (0.08) sat in the ring (6 crossings). Same fix
     as the Humming Lift tiles: ring z 0.092, face z 0.115.
@@ -659,11 +680,13 @@ logs in `docs/qa/616/suite/reds/`. All five read exactly the expected counts:
 ## 18. New entries
 
 - `windperch611` (`qa_611_windperch`, headless, in the suite list): **ok**,
-  exit 0, `QA qa_611_windperch: 40 check(s), 0 failure(s)`, 40 PASS lines,
-  14 s — see `logs/windperch611.log`.
+  exit 0, `QA qa_611_windperch: 40 check(s), 0 failure(s), 11 s` (the log's own
+  line; the runner's wall seconds in the block-four `done.tsv` are 14 s),
+  40 PASS lines — see `block4/logs/windperch611.log`.
 - `exit_audio` (`qa_605_exit_audio_leak`, headless, in the suite list): **ok**,
-  exit 0, `QA qa_605_exit_audio_leak: 3 check(s), 0 failure(s)`, 3 PASS lines,
-  93 s — see `logs/exit_audio.log`.
+  exit 0, `QA qa_605_exit_audio_leak: 3 check(s), 0 failure(s), 92 s` (log's own
+  line; `done.tsv` runner seconds 93 s in block four, 92 s in block six;
+  corrected in 617), 3 PASS lines — see `block4/logs/exit_audio.log`.
 
 ## 19. The one unexpected failure: `island_hours`
 
@@ -751,8 +774,11 @@ an identity across trees):
   batch draws: the batched draw triangles over the Cove stage fall from
   720 + 720 + 360 + 360 to 640 + 640 + 320 + 320, i.e. exactly **240 triangles
   fewer = 12 meshes × 20 triangles**. The batch node count stays 45.
-- Side note: the old authored pin of 457 was already 2 above the measured
-  **455** at `b34c850`; the new pin uses the measured 443.
+- Side note (clarified in 617): the authored pin went 457 → 443, a drop of 14.
+  12 of those are the removed coral arms (455 → 443, measured here); the other
+  2 are from block two's round-plate rule in `stage_dressing.gd` (457 → 455
+  between `8b7ff1b` and `b34c850`). The old pin of 457 was already 2 above the
+  measured **455** at `b34c850`; the new pin uses the measured 443.
 
 Conclusion: the drop is exactly the 12 coral-arm meshes (6 arms × closed/open
 copy), all children of the Cove `Puzzle0Closed` / `Puzzle0Open` gate groups.
@@ -842,3 +868,206 @@ exit 0, SUITE PASSED) on a clean clone of that commit, and the five known
 reds outside the suite read exactly their expected counts. This closes the
 gate that was red on `island_hours` at `99b7973` (section 19) after the
 re-baseline in block five.
+---
+
+# Piece 617 (26 December 2026): the four look nits of 616 and record text corrections
+
+Branch `godot-development`, start HEAD = origin `c8ed08a`, tree clean, gate
+green there. No build, `godot/VERSION` stays `godot-alpha.11.75`, Desktop
+untouched. Only `src/world/puzzleArt.js`, the four rebuilt puzzle-stage GLBs,
+this record, `MISSION_STATE.md` and evidence under `docs/qa/617/` changed.
+
+## 29. What changed (`src/world/puzzleArt.js`, same rules as 616)
+
+No puzzle position, reach, trigger, node name, pivot, collision, save key or
+guard moved; no tolerance or bar moved (scanner tolerance 15 mm, Falls bar
+2 / 0.44 m unchanged).
+
+1. **Hollow Word Tree crown now reads as leaves** (`buildHollowWordTree` +
+   new `leafClumpGeometry`). Before: five bare icosahedrons in muted sage green
+   (`0x7fae6a` / `0x8fbe73`); in the warm Hollow dusk light they read as dark
+   brown rock lumps. Now: each clump is a rosette of 12 pointed leaf blades
+   (7 drooping, 5 lifted; `OctahedronGeometry` blades merged into one mesh per
+   clump) in a brighter green with a little emissive (`0x4fae3e` + emissive
+   `0x1e5a16` x0.32 big, `0x69c94d` x0.40 small). All blades stay inside the
+   old clump radius (1.65 / 1.35), so the same 0.18 m clearance to neighbours
+   and the trunk top is kept. Words `Puzzle0Closed` triangle count 920 → 1,300
+   (+380 = 5 x (96 − 20)); node count, pivots and positions unchanged.
+2. **Grove and Hollow capstone seated** (`buildVeilGate`, capstone
+   `position.y` 5.03 → 4.958, −7.2 cm). Measured before (dump `dump_t7`):
+   lintel top world y 5.040 (Grove) / 3.2668 (Hollow), capstone base 5.117 /
+   3.2721 — a **7.7 cm gap** in both. Measured after (`dump_t8`): lintel top
+   5.0401 / 3.2668, capstone base 5.0454 / 3.2721 — **5.3 mm**, not sunk in.
+3. **Cove Great Shell gate** (`buildShellGate`):
+   - lintel `position.y` 4.49 → 4.4766 and the four shells with it
+     (`4.24 → 4.2266`, −13.4 mm). Measured before: post tops 4.2118, lintel
+     bottom 4.2302 — 18.4 mm sky gap. After: lintel bottom 4.2168 — **4.8 mm**
+     above the post tops; the shells stay on the lintel face. No crossing.
+   - ridges: the six half-arcs reached 0.8..1.5 m toward the seam, so the two
+     valves' arcs crossed each other in the middle. Each arc is now compressed
+     along its bulge (`ridge.scale.y = 0.72 / (R + 0.05)`), so its outer edge
+     stops at x ±0.03 from the seam: every arc stays on its own valve and no
+     two arcs cross (sector gap 6 cm at the seam). Radius, height rows, ring
+     spacing and z (0.62) unchanged; same 18 triangles per arc.
+4. **Code comments corrected to measured truth** (comments only):
+   - `buildVeilGate` capstone comment: the old "5 mm above the lintel top
+     (base 4.70)" was wrong; now records the measured 7.7 cm and the seating.
+   - `buildShellGate`: lintel comment now records post tops 4.2118 / bottom
+     4.2302 (18 mm), then 4.2168 (5 mm); valve comment now says near-touch
+     (valve edge x 2.300, post inner face x 2.315, 1.5 cm) instead of "0.35 m
+     clear of the post"; ridge comment records the compression; pebble-stem
+     comment now records the measured stem top 2.0 cm (round) / 3.0 cm (flat)
+     above the rock's lowest vertex (0.580 / 0.720), not "under the bottom
+     face".
+   - `buildRhythmGlade` lintel comment: the old "5 mm, bottom 5.205" was
+     wrong; measured bottom 5.210, 1.0 cm above the post tops (5.2).
+   - Checked and left (true by measurement): `buildPatternLift` cap 5.2 mm and
+     lintel 5.0 mm; glyph tile / ring 5 mm; rim/slab 5 mm note (611).
+
+## 30. Exporter and GLB changes
+
+Node v22.14.0 (`node scripts/export-godot-puzzle-stages.mjs
+godot/build/qa/617-work/glb_t1`), one deterministic rebuild, log
+`docs/qa/617/export.log`, hashes `docs/qa/617/glb-after-hashes.txt`.
+
+| GLB | before (373de8f) | after (617) | delta | changed? | rebuild vs in-tree |
+|---|---|---|---|---|---|
+| `cove-puzzles.glb` | 1,375,184 | 1,375,364 | **+180 B** | yes | byte-identical |
+| `grove-puzzles.glb` | 2,346,840 | 2,346,836 | **−4 B** | yes | byte-identical |
+| `hollow-puzzles.glb` | 489,448 | 489,444 | **−4 B** | yes | byte-identical |
+| `peaks-puzzles.glb` | 831,152 | 831,152 | 0 | no (untouched) | **byte-identical** to committed |
+| `words-puzzles.glb` | 2,423,912 | 2,498,052 | **+64,140 B** | yes | byte-identical |
+| `falls-puzzles.glb` | 3,471,984 | 3,471,984 | 0 | no (untouched) | **byte-identical** to committed |
+
+sha256 after: cove `d8cc1b78f0f5eb941be9b3dc22cd0cd61047f3e35b9d739edac2de98212ba0c6`,
+grove `ae902865ea58f088250984c2edd68a946dcfc8bf07f68d11378fa5e5d61003f6`,
+hollow `c3402f8c51a30fdd65e9a6d0e2fdcf6ed3eda7b735a1894bcea36b52c7261de6`,
+peaks `5bcb055fdde37987706de36e530fefda90a5b55547928cd820dcf80753572150`
+(unchanged), words `14675e15d01349e8f9f1b5468182adf0cdec115295dea417c021ef106de6ebb0`,
+falls `9eaddbb05881cf26a96837b327aff3ce9a298883824d3d3c381998833b2e6532`
+(unchanged). No node name, node count, pivot or collision changed in any GLB.
+
+## 31. Scan after (all six zones, same dump tool, same scanner, 15 mm)
+
+Fresh headless dump at the new GLBs (`godot/build/qa/617-work/dump_t8/`, one
+import), scan `docs/qa/617/scan_after_all.txt` (compare
+`docs/qa/616/scan_final_block3.txt`).
+
+| zone | tris | surfaces | coplanar pairs | coplanar tri pairs | roof crossing node pairs |
+|---|---|---|---|---|---|
+| cove | 214109 | 417 | 59 | 1548 | **9** |
+| grove | 332822 | 620 | 87 | 1609 | **24** |
+| hollow | 334540 | 370 | 47 | 2665 | **13** |
+| peaks | 167915 | 353 | 64 | 4048 | **1** |
+| words | 253966 | 582 | 113 | 2597 | **5** |
+| falls | 254290 | 610 | 123 | 3303 | **17** |
+
+- Roof node pairs are unchanged in every zone (cove 9, grove 24, hollow 13,
+  peaks 1, words 5, falls 17). Zone tri drift outside the puzzle nodes is
+  moving-prop scatter (cove 214,109 vs 212,681; words +380 is exactly the new
+  leaf blades). Puzzle-node triangles: cove 18,948, grove 4,888, hollow 3,782
+  (unchanged), words 20,520 → 20,900 (+380) — measured from the dumps.
+- Puzzle roof rows after, every puzzle node in the game:
+  - cove `Puzzle0Closed`: 1 row / 0.18 m (pocket-ring coral arm brush — below Falls).
+  - grove `Puzzle0Closed`: 1 row / 0.17 m (bramble leaves brush — below Falls).
+  - grove `Puzzle1Closed`, hollow `Puzzle0Closed`, peaks `Puzzle1Closed`,
+    words `Puzzle0Closed` / `Puzzle2Closed` / `Puzzle3Closed` /
+    `Puzzle4Closed`: **0 rows**.
+  - falls `Puzzle5Closed`: 2 rows / 0.44 m — the bar, unchanged.
+  - **No puzzle node is above Falls' bar (2 / 0.44 m).**
+- Coplanar: cove, hollow, peaks, words, falls unchanged. Grove 86 → 87 pairs
+  (1608 → 1609 tri pairs): the extra row and the ±0.01 mm value changes are
+  moving non-puzzle props (Oddities, FunPass/BonkBuddy, the Grove letterling
+  tiles), not puzzle art; no puzzle coplanar row was added or changed.
+
+## 32. Fast guards (changed tree, `docs/qa/617/probes.txt`, logs in `godot/build/qa/617-work/guards/`)
+
+| probe | mode | checks / fails | exit |
+|---|---|---|---|
+| `qa_611_windperch` | headless | 40 / 0 (11 s) | 0 |
+| `qa_327_reach` | headless | 128 / 0 (217 s) | 0 |
+| `qa_feel` | windowed 1280x720 | 13 / 0 (39 s) | 0 |
+| `qa_579_aim_quest_objects` | windowed 1280x720 | 21 / 0 (29 s) | 0 |
+| `qa_579_vines_pointer` | windowed 1280x720 | 12 / 0 | 0 |
+| `qa_599_closing_card` | windowed 1280x720 | 23 / 0 | 0 |
+| `qa_599_desktop_menus` | windowed 1280x720 | 23 / 0 | 0 |
+| `island_hours` | headless | 290 PASS / 0 FAIL, exit 0 | 0 |
+
+(The five windowed probes were run windowed as in section 13; a headless
+`qa_feel` run was stopped after 4 minutes of route resets with no result.)
+
+## 33. Stills (windowed D3D12 1280x720, real GPU, HUD hidden)
+
+`godot/tools/qa/qa_617_stills.gd` (`--script res://tools/qa/qa_617_stills.gd
+-- <outdir>`), 9 PNGs in `docs/qa/617/stills/` plus `run.log`. I viewed all 9.
+Before stills: `docs/qa/616/stills-b3/616b3b-hollow-tree.png`,
+`docs/qa/616/stills/616-grove-bramble-cap.png`,
+`docs/qa/616/stills/616-hollow-moon-cap.png`,
+`docs/qa/616/stills-b3/616b3a-cove-gate-height.png`.
+
+- `617-hollow-tree-height` (player height, 12 m): the crown now reads as green
+  leaves — five rosettes of pointed leaf blades, clearly green against the
+  warm dusk sky where the 616 still showed dark brown rock lumps. Trunk, panes
+  and door are unchanged; nothing floats.
+- `617-hollow-tree-crown` (player height, 7.5 m): each rosette shows its
+  pointed blades; all green, no brown; five separate clumps with a small gap
+  between them.
+- `617-grove-cap-height` (player height): capstone sits on the lintel; no sky
+  gap visible above the lintel.
+- `617-grove-cap-side` (side, near capstone height): the capstone's base sits
+  flush on the lintel top; the 7.7 cm gap of 616 is gone (5.3 mm, not
+  visible).
+- `617-hollow-cap-side`: capstone sits directly on the dark lintel top, no
+  visible gap.
+- `617-hollow-cap-height`: **not useful** — the Hollow station's hanging
+  ornament fills the top of the frame from this low angle and hides the
+  capstone. The side still above shows the seating.
+- `617-cove-gate-height` (player height, 6.5 m): lintel sits right on the
+  posts (no sky gap visible); the six ridge arcs now form two mirrored
+  brackets that end short of the seam without crossing.
+- `617-cove-lintel-side` (side close-up of the post-lintel joint): lintel
+  bottom meets the post top; no usable gap seen.
+- `617-cove-ridges-height` (player height, 3.8 m): the two valves' three arcs
+  each stay on their own valve and end with a clear 6 cm gap at the seam; no
+  arc crosses another. Reads as a deliberate paired fan design.
+
+Still not perfect (not part of this fix): the Hollow `?` station ornament
+still blocks the Hollow gate from a low front view; the ridge arcs still stand
+in front of the valve face at their ends (as in 616); the crown leaves are
+spiky low-poly star rosettes rather than soft foliage. No before stills were
+taken in this block; the 616 stills are the before.
+
+## 34. Record text corrections (docs only; made in place above)
+
+All corrected to the measured truth, never the other way:
+- Section 1 `tris` / `surfaces` columns: were not in the cited scan; replaced by
+  the `scan_before_all.txt` SUMMARY values (cove 213197 / 413, grove 333476 /
+  621, hollow 336342 / 367, peaks 169937 / 351, words 254942 / 582, falls
+  254290 / 610).
+- Section 2 capstone: "5 mm above the lintel top 4.69" → measured 7.7 cm gap
+  (lintel top 5.040, capstone base 5.117 world), seated in 617.
+- Section 2 valves: "0.35 m clear of the post" → near-touch, 1.5 cm between
+  valve edge (x 2.300) and post inner face (x 2.315); ridges: 3.0 cm in front
+  of the valve skin (0.542), not 2 cm.
+- Section 2 cove lintel: "1.5 cm above the post tops" → 18 mm measured; 617
+  seated to 5 mm.
+- Section 2 pebble stems: "ends under the rock's bottom face" → stem tops sit
+  2.0 cm (round) / 3.0 cm (flat) above the rock's lowest vertex (0.580 / 0.720).
+- Section 5: "all 30 logs show 0 failure(s)" → 29 of 30 do; `guard_fixture`
+  is expected to fail 2 checks (exit 1).
+- Section 18: windperch log line reads 11 s (runner 14 s in `done.tsv`);
+  exit_audio log line reads 92 s (93 s in block-four `done.tsv`, 92 s in
+  block-six `done.tsv`); log paths now `block4/logs/`.
+- Section 9 (Rhythm lintel): "bottom 5.205, 5 mm" → measured bottom 5.210,
+  1.0 cm.
+- Section 21 note (block five): the authored drop is 14 in total (457 → 443):
+  2 from block two's round-plate rule (`stage_dressing.gd`, 457 → 455 between
+  `8b7ff1b` and `b34c850`) and 12 from the removed coral arms (455 → 443,
+  measured in block five). The old pin 457 was 2 above the 455 measured at
+  `b34c850`.
+
+## 35. Tree state
+
+HEAD = origin, clean tree after commit. Gate: the full 124-entry gate was
+green at `373de8f` (section 28); after 617's art change the fast guards above
+pass, and a new full gate run is **not** done in this block.

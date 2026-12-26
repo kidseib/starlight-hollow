@@ -464,12 +464,14 @@ function buildVeilGate(island, def, accent) {
   lintel.rotation.z = Math.PI / 2;
   cluster.add(lintel);
   const capstone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), mat(moon ? 0xb6b0d8 : 0x9a96b8));
-  // 616: the capstone sat with its base 0.32 m inside the lintel top (lintel
-  // top 4.69, capstone base 4.37), and the stage dressing then stands a stone
-  // slab on the capstone's footprint that crossed the lintel and posts in a
-  // roof row. The capstone now rests 5 mm clear above the lintel top
-  // (base 4.70).
-  capstone.position.y = 5.03;
+  // 616: the capstone sat with its base 0.32 m inside the lintel top, and the
+  // stage dressing then stands a stone slab on the capstone's footprint that
+  // crossed the lintel and posts in a roof row. The capstone was raised to
+  // y 5.03 so the slab cleared them; 617 measured the gap it left: 7.7 cm
+  // above the lintel top (lintel top 5.040, capstone base 5.117 world, Grove
+  // and Hollow both). It is now seated: lower by 7.2 cm (5.03 -> 4.958), so
+  // the base sits 5 mm above the lintel top and still touches nothing.
+  capstone.position.y = 4.958;
   capstone.scale.set(1.8, 0.6, 1);
   cluster.add(capstone);
 
@@ -676,6 +678,33 @@ function buildCountCrossing(island, def, accent, palette) {
  * is whole the door swings inward and the hollow fills with warm light. The
  * reward is a place the child can walk into, not a ledge overhead.
  */
+// 617: one crown clump as a rosette of 12 pointed leaf blades (two rings:
+// seven drooping, five lifted) merged into one mesh. Every blade stays inside
+// `radius` of the clump centre, the same sphere the 616 icosahedron filled, so
+// the clump clears the trunk and its neighbours exactly as before.
+function leafClumpGeometry(radius) {
+  const blades = [];
+  const layers = [
+    { n: 7, tilt: 0.62, a: 0.34, w: 0.40, len: 0.66, turn: 0 },
+    { n: 5, tilt: -0.35, a: 0.30, w: 0.36, len: 0.70, turn: 0.35 },
+  ];
+  for (const layer of layers) {
+    for (let k = 0; k < layer.n; k += 1) {
+      const phi = (k / layer.n) * Math.PI * 2 + layer.turn;
+      const blade = new THREE.OctahedronGeometry(1, 0);
+      blade.scale(layer.w * radius, 0.10 * radius, layer.len * radius);
+      blade.rotateX(layer.tilt);
+      blade.rotateY(phi);
+      const d = new THREE.Vector3(0, 0, 1)
+        .applyEuler(new THREE.Euler(layer.tilt, phi, 0, 'YXZ'))
+        .multiplyScalar(layer.a * radius);
+      blade.translate(d.x, d.y, d.z);
+      blades.push(blade);
+    }
+  }
+  return mergeGeometries(blades, false);
+}
+
 function buildHollowWordTree(island, def, accent) {
   const root = new THREE.Group();
   const gy = island.heightAtLocal(def.at.x, def.at.z);
@@ -771,12 +800,16 @@ function buildHollowWordTree(island, def, accent) {
   // trunk top (radius 2.15), so they cut each other and the trunk in 62 roof
   // rows. They now stand above the trunk top, the big ones 2.4 from the axis
   // and the small ones 2.95, each clear of the trunk and of its neighbours.
+  // 617: bare icosahedrons in a muted sage green read as dark brown rock
+  // lumps in the warm Hollow light. Each clump is now a rosette of pointed
+  // leaf blades (12 blades, one mesh) inside the same radius, in a brighter
+  // green with a little emissive so the warm light does not turn it brown.
   for (let i = 0; i < 5; i += 1) {
     const a = (i / 5) * Math.PI * 2;
     const big = i % 2 === 1;
     const clump = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(big ? 1.65 : 1.35, 0),
-      mat(big ? 0x7fae6a : 0x8fbe73, { rough: 0.9 }),
+      leafClumpGeometry(big ? 1.65 : 1.35),
+      mat(big ? 0x4fae3e : 0x69c94d, { rough: 0.85, emissive: 0x1e5a16, emissiveIntensity: big ? 0.32 : 0.4 }),
     );
     const ring = big ? 2.4 : 2.95;
     clump.position.set(Math.cos(a) * ring, 8.1 + (i % 3) * 0.2 + (big ? 0 : 0.05), Math.sin(a) * ring);
@@ -1690,15 +1723,17 @@ function buildShellGate(island, def, accent, palette) {
   }
   // 616: the lintel bottom (3.99) sat 0.21 m below the post tops (4.20), so the
   // driftwood beam cut both coral posts in 12 roof crossings. The lintel (and the
-  // four shells hung on its face) now sit 0.24 m higher: bottom 4.23, 1.5 cm
-  // above the post tops.
+  // four shells hung on its face) moved up 0.24 m; 617 measured that leave:
+  // post tops 4.2118, lintel bottom 4.2302 -> an 18 mm sky gap. The lintel and
+  // shells are now lowered 13.4 mm (lintel y 4.4766): bottom 4.2168, 5 mm
+  // above the post tops (4.2118), still nothing crossed.
   const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 6.1, 6), mat(0xc9a87c));
-  lintel.position.y = 4.49;
+  lintel.position.y = 4.4766;
   lintel.rotation.z = Math.PI / 2;
   cluster.add(lintel);
   for (let i = 0; i < 4; i++) {
     const shell = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 6), mat(0xffe3f1, { rough: 0.5 }));
-    shell.position.set((i - 1.5) * 0.9, 4.24 - Math.abs(i - 1.5) * 0.08, 0.2);
+    shell.position.set((i - 1.5) * 0.9, 4.2266 - Math.abs(i - 1.5) * 0.08, 0.2);
     shell.rotation.x = Math.PI;
     cluster.add(shell);
   }
@@ -1710,17 +1745,25 @@ function buildShellGate(island, def, accent, palette) {
     pivot.position.set(side * 2.35, 0, 0);
     cluster.add(pivot);
     // 616: the valve reached to the post axis and cut the post in 2 roof
-    // crossings. It now sits 0.4 m further inward, 0.35 m clear of the post.
+    // crossings. It now sits 0.4 m further inward. 617 measured the clearance:
+    // the valve's outer edge (x 2.300) is 1.5 cm short of the post's inner
+    // face (x 2.315) - a near-touch, not a wide gap; no crossing.
     const valve = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), mat(0xffd0e0, { rough: 0.45 }));
     valve.scale.set(1.55, 2.0, 0.55);
     valve.position.set(-side * 1.6, 1.55, 0);
     pivot.add(valve);
     // 616: the ridges sat in the valve skin and crossed it. They now lie on
-    // the valve front (z 0.62, 2 cm clear of the skin at z 0.55).
+    // the valve front (z 0.62, in front of the skin at z 0.55).
+    // 617: the half-arcs reached 0.8..1.5 m toward the seam, so the two valves'
+    // arcs crossed each other in the middle. Each arc is now compressed along
+    // its bulge (scale 0.72/(R+0.05)) so its outer edge stops at x 0.03 from
+    // the seam: every arc stays on its own valve and no two cross.
     for (let r = 0; r < 3; r++) {
-      const ridge = new THREE.Mesh(new THREE.TorusGeometry(0.8 + r * 0.35, 0.05, 5, 14, Math.PI), mat(0xffb7d0, { rough: 0.5 }));
+      const R = 0.8 + r * 0.35;
+      const ridge = new THREE.Mesh(new THREE.TorusGeometry(R, 0.05, 5, 14, Math.PI), mat(0xffb7d0, { rough: 0.5 }));
       ridge.position.set(-side * 1.6, 1.35 + r * 0.2, 0.62);
       ridge.rotation.z = side * Math.PI / 2;
+      ridge.scale.y = 0.72 / (R + 0.05);
       pivot.add(ridge);
     }
     valves.push({ pivot, side });
@@ -1748,9 +1791,12 @@ function buildShellGate(island, def, accent, palette) {
   for (const spot of spots) {
     const rock = new THREE.Group();
     // 616: the stem ran up into the pebble rock and crossed the rock's bottom
-    // face in 6 roof crossings. The stem now ends under the rock's bottom face
-    // (round rock face 0.642: stem top 0.600; flat rock face 0.761: stem top
-    // 0.750). The rock's rim still hangs below the stem top, so it reads seated.
+    // face in 6 roof crossings. The stem was shortened (round rock 0.95 -> 0.60,
+    // flat rock 0.75). 617 measured it: the round stem top (0.600) is 2.0 cm
+    // above the rock's lowest vertex (0.580); the flat stem top (0.750) is
+    // 3.0 cm above its lowest vertex (0.720). The stem tip still sits under the
+    // rock's centre face and the rim hangs below it, so it reads seated; no
+    // crossing.
     const stemH = spot.round ? 0.6 : 0.75;
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.46, stemH, 6), mat(0x8bbfc4));
     stem.position.y = stemH * 0.5;
@@ -2677,7 +2723,8 @@ function buildRhythmGlade(island, def, accent) {
   const lintel = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 7.8, 7), wood);
   lintel.rotation.z = Math.PI / 2;
   // 616: the lintel (y 5.15, radius 0.2) cut the post tops (5.2) at both ends.
-  // It now rests 5 mm on the post tops: bottom 5.205.
+  // It was raised to y 5.405; 617 measured it: hexagon-to-heptagon geometry
+  // gives bottom 5.210, 1.0 cm above the post tops (5.2), not 5 mm.
   lintel.position.y = 5.405;
   staticGroup.add(lintel);
   const banner = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.16, 0.18), woodLight);

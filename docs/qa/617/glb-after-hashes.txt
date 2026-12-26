@@ -1,0 +1,6 @@
+d8cc1b78f0f5eb941be9b3dc22cd0cd61047f3e35b9d739edac2de98212ba0c6 *godot/assets/models/cove-puzzles.glb
+9eaddbb05881cf26a96837b327aff3ce9a298883824d3d3c381998833b2e6532 *godot/assets/models/falls-puzzles.glb
+ae902865ea58f088250984c2edd68a946dcfc8bf07f68d11378fa5e5d61003f6 *godot/assets/models/grove-puzzles.glb
+c3402f8c51a30fdd65e9a6d0e2fdcf6ed3eda7b735a1894bcea36b52c7261de6 *godot/assets/models/hollow-puzzles.glb
+5bcb055fdde37987706de36e530fefda90a5b55547928cd820dcf80753572150 *godot/assets/models/peaks-puzzles.glb
+14675e15d01349e8f9f1b5468182adf0cdec115295dea417c021ef106de6ebb0 *godot/assets/models/words-puzzles.glb
