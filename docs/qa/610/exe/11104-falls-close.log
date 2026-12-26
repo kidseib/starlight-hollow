@@ -1,0 +1,24 @@
+06:20:35 === 11104-falls-close start land=falls exit=close us=06:20:35
+06:20:36 cache_before=absent exe_sha=ead221ca4dd064c6163b43e293f639e615427f4cc631706eafcbc2a967433d2f exe_bytes=208674496
+06:20:38 load_start: procs=269 cpu_load=23 top=Memory Compression,MsMpEng,Freebuff,bun,explorer
+06:20:38 pid=22584
+06:20:39 window_handle=2033922 wait_s=0.4
+06:20:39 fg=2033922 match=True
+06:20:51 clickat (281,367) sent=3 err=0
+06:20:54 clickat (281,367) sent=3 err=0
+06:21:02 report 1 wall=06:21:02 file=report-1798266062.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.67 ms physics=2.16 ms draw_calls=544 objects=805
+06:21:06 report 2 wall=06:21:06 file=report-1798266066.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.83 ms physics=1.53 ms draw_calls=545 objects=907
+06:21:09 report 3 wall=06:21:09 file=report-1798266069.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.58 ms physics=0.13 ms draw_calls=544 objects=1007
+06:21:13 report 4 wall=06:21:13 file=report-1798266072.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.65 ms physics=1.24 ms draw_calls=546 objects=1079
+06:21:16 report 5 wall=06:21:16 file=report-1798266076.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.94 ms physics=0.65 ms draw_calls=546 objects=1173
+06:21:19 report 6 wall=06:21:19 file=report-1798266079.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.82 ms physics=0.17 ms draw_calls=546 objects=1173
+06:21:23 report 7 wall=06:21:23 file=report-1798266083.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.79 ms physics=0.99 ms draw_calls=546 objects=1173
+06:21:26 report 8 wall=06:21:26 file=report-1798266086.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.87 ms physics=0.17 ms draw_calls=546 objects=1173
+06:21:30 report 9 wall=06:21:30 file=report-1798266090.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.92 ms physics=1.25 ms draw_calls=546 objects=1173
+06:21:33 report 10 wall=06:21:33 file=report-1798266093.txt zone=falls pos=(0.0, 0.381438, 32.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.59 ms physics=0.18 ms draw_calls=546 objects=1173
+06:21:33 window_close WM_CLOSE sent
+06:21:34 exit_by_itself=true exit_code=0 exit_seconds=0.67
+06:21:34 stderr_bytes=0 stdout_bytes=4358
+06:21:34 cache_after=present
+06:21:35 load_end: procs=270 cpu_load=34 top=Memory Compression,MsMpEng,Freebuff,bun,explorer
+06:21:35 === 11104-falls-close end

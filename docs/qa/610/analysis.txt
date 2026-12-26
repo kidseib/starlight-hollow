@@ -1,0 +1,37 @@
+== 11104-run2 meadow: frames=1805 sec=25.01 median_fps=72.25 median_ms=13.841 p99_ms=17.173 low1_fps=58.23 worst_ms=24.15 worst_at=8.035 over45=1
+   vsync=[0] max_fps=[0] unfocused_frames=0
+   over45: 8.035s/24.15ms/obj1542
+== 11104-run2 falls: frames=1497 sec=25.00 median_fps=59.85 median_ms=16.708 p99_ms=17.509 low1_fps=57.11 worst_ms=18.81 worst_at=23.780 over45=0
+   vsync=[0] max_fps=[0] unfocused_frames=0
+== 11104-run3 meadow: frames=1856 sec=25.01 median_fps=74.47 median_ms=13.428 p99_ms=16.649 low1_fps=60.06 worst_ms=23.44 worst_at=2.529 over45=2
+   vsync=[0] max_fps=[0] unfocused_frames=0
+   over45: 2.529s/23.44ms/obj1468, 8.089s/22.52ms/obj1542
+== 11104-run3 falls: frames=1498 sec=25.02 median_fps=59.85 median_ms=16.709 p99_ms=17.448 low1_fps=57.31 worst_ms=18.09 worst_at=5.179 over45=0
+   vsync=[0] max_fps=[0] unfocused_frames=0
+== 11103-run1 meadow: frames=1814 sec=25.00 median_fps=73.12 median_ms=13.677 p99_ms=17.756 low1_fps=56.32 worst_ms=21.83 worst_at=8.042 over45=0
+   vsync=[0] max_fps=[0] unfocused_frames=0
+== 11103-run1 falls: frames=1497 sec=25.01 median_fps=59.85 median_ms=16.709 p99_ms=17.405 low1_fps=57.45 worst_ms=38.69 worst_at=22.385 over45=1
+   vsync=[0] max_fps=[0] unfocused_frames=0
+   over45: 22.385s/38.69ms/obj852
+== 11103-run2 meadow: frames=1853 sec=25.00 median_fps=74.23 median_ms=13.471 p99_ms=16.587 low1_fps=60.29 worst_ms=22.30 worst_at=8.044 over45=1
+   vsync=[0] max_fps=[0] unfocused_frames=0
+   over45: 8.044s/22.3ms/obj1542
+== 11103-run2 falls: frames=1495 sec=25.00 median_fps=59.76 median_ms=16.733 p99_ms=17.425 low1_fps=57.39 worst_ms=46.05 worst_at=20.053 over45=1
+   vsync=[0] max_fps=[0] unfocused_frames=0
+   over45: 20.053s/46.05ms/obj852
+
+##### meadow spikes > 20 ms
+11104-run2: draws=953..958 objects=1429..1545 spikes=1: 8.04s/24.2ms/obj1542
+11104-run3: draws=953..958 objects=1429..1545 spikes=2: 2.53s/23.4ms/obj1468, 8.09s/22.5ms/obj1542
+11103-run1: draws=953..958 objects=1429..1545 spikes=2: 2.63s/20.0ms/obj1468, 8.04s/21.8ms/obj1542
+11103-run2: draws=953..958 objects=1429..1545 spikes=1: 8.04s/22.3ms/obj1542
+GROUP t~8.04s objects=1542 runs=4/4 ms=[24.2, 22.5, 21.8, 22.3] 11104-run2,11104-run3,11103-run1,11103-run2
+GROUP t~2.53s objects=1468 runs=2/4 ms=[23.4, 20.0] 11104-run3,11103-run1
+
+##### falls spikes > 20 ms
+11104-run2: draws=566..570 objects=852..889 spikes=0: 
+11104-run3: draws=566..570 objects=852..903 spikes=0: 
+11103-run1: draws=566..570 objects=852..920 spikes=1: 22.38s/38.7ms/obj852
+11103-run2: draws=566..570 objects=852..898 spikes=1: 20.05s/46.1ms/obj852
+GROUP t~20.05s objects=852 runs=1/4 ms=[46.1] 11103-run2
+GROUP t~22.38s objects=852 runs=1/4 ms=[38.7] 11103-run1

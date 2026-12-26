@@ -1,0 +1,23 @@
+Starlight Hollow developer report
+time=2026-12-25T22:23:48
+zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev
+save=C:/Users/error/freebuff/build/qa/610/run/11104-meadow-try2/data/saves/dev/starlight-hollow-adventure
+fps=60.0 process=16.95 ms physics=1.00 ms draw_calls=907 objects=1520
+savepath=C:/Users/error/freebuff/build/qa/610/run/11104-meadow-try2/data/saves/dev/starlight-hollow-adventure
+portable=true error=0
+--- narration ---
+  5619 ms  cancelled                            zone=boot  source=travel  travel to meadow
+ 15805 ms  queued     story-open-three          zone=meadow  source=signal  The way north is shut. The first lantern is past the mar
+ 15806 ms  playing    story-open-three.ogg      zone=meadow  source=voice  The way north is shut. The first lantern is past the mar
+ 19988 ms  queued     story-open-four           zone=meadow  source=signal  Light it and the path opens. That is all.
+ 19989 ms  playing    story-open-four.ogg       zone=meadow  source=voice  Light it and the path opens. That is all.
+ 22887 ms  queued     story-open-five           zone=meadow  source=signal  Take what the light leaves. You will need it.
+ 22888 ms  playing    story-open-five.ogg       zone=meadow  source=voice  Take what the light leaves. You will need it.
+ 25582 ms  queued     story-first-wick          zone=meadow  source=signal  The first lantern is dark. Its wick hides in the Grove s
+ 25583 ms  playing    story-first-wick.ogg      zone=meadow  source=voice  The first lantern is dark. Its wick hides in the Grove s
+--- quests ---
+grove=open
+falls=open
+peaks=open
+words=open
+cove=open

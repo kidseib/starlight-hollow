@@ -1,0 +1,24 @@
+06:23:11 === 11104-meadow-try2 start land=meadow exit=close us=06:23:11
+06:23:12 cache_before=absent exe_sha=ead221ca4dd064c6163b43e293f639e615427f4cc631706eafcbc2a967433d2f exe_bytes=208674496
+06:23:13 load_start: procs=271 cpu_load=31 top=Memory Compression,MsMpEng,Freebuff,bun,explorer
+06:23:14 pid=7204
+06:23:15 window_handle=2033924 wait_s=0.4
+06:23:15 fg=2033924 match=True
+06:23:27 clickat (281,367) sent=3 err=0
+06:23:29 clickat (281,367) sent=3 err=0
+06:23:38 report 1 wall=06:23:38 file=report-1798266218.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.69 ms physics=2.08 ms draw_calls=905 objects=1246
+06:23:41 report 2 wall=06:23:41 file=report-1798266221.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.85 ms physics=1.33 ms draw_calls=905 objects=1347
+06:23:45 report 3 wall=06:23:45 file=report-1798266225.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.84 ms physics=0.21 ms draw_calls=905 objects=1448
+06:23:48 report 4 wall=06:23:48 file=report-1798266228.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.95 ms physics=1.00 ms draw_calls=907 objects=1520
+06:23:52 report 5 wall=06:23:52 file=report-1798266232.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.74 ms physics=0.94 ms draw_calls=907 objects=1614
+06:23:55 report 6 wall=06:23:55 file=report-1798266235.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.66 ms physics=0.23 ms draw_calls=907 objects=1614
+06:23:59 report 7 wall=06:23:59 file=report-1798266238.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.75 ms physics=1.07 ms draw_calls=907 objects=1614
+06:24:02 report 8 wall=06:24:02 file=report-1798266242.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.86 ms physics=0.23 ms draw_calls=907 objects=1614
+06:24:05 report 9 wall=06:24:05 file=report-1798266245.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=59.0 process=16.67 ms physics=1.46 ms draw_calls=907 objects=1614
+06:24:09 report 10 wall=06:24:09 file=report-1798266249.txt zone=meadow pos=(0.0, -0.749613, 30.0) yaw=0.0 pitch=-5.1 active=false profile=dev | fps=60.0 process=16.87 ms physics=0.25 ms draw_calls=907 objects=1614
+06:24:09 window_close WM_CLOSE sent
+06:24:09 exit_by_itself=true exit_code=0 exit_seconds=0.55
+06:24:10 stderr_bytes=0 stdout_bytes=2887
+06:24:10 cache_after=present
+06:24:11 load_end: procs=270 cpu_load=26 top=Memory Compression,MsMpEng,Freebuff,bun,explorer
+06:24:11 === 11104-meadow-try2 end
