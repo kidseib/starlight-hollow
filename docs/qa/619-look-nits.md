@@ -26,9 +26,11 @@ path, away from the Grove arch: `content.json` meadow portal `cove` at
 (-29, 2.23) (`-1.352848`, from `MeadowWorld.height_at` via the hub scene)
 minus the same 0.07 m the old table y used. The worn path in
 `godot/world/meadow_world.gd` `PATHS` (line 8) gained one point,
-`Vector2(-29, 2.23)`, so the trail still ends at the arch and trees/grass keep
-their clearance. Nothing else moved: no other arch, path point, prop, trigger
-or collision. The arch is an instance of `island-arch.glb` placed from
+`Vector2(-29, 2.23)`, so the trail still ends at the arch. No hand-placed arch
+or prop moved: no other arch, path point, prop, trigger or collision. The
+meadow scatter re-rolled by RNG order from the new path point: grass −16,
+flowers −17, 26 random outer trees (from the audit's dump comparison). The
+arch is an instance of `island-arch.glb` placed from
 `content.json`; no GLB changed for this fix.
 
 After: from the same bridge camera the Cove plate is 17.1 m away, its right edge
@@ -74,9 +76,9 @@ thickness 0.10, length 0.78 x radius, ring offset 0.26), 5 inner lifted leaves
 (w 0.40, thickness 0.09, length 0.62 x radius, ring offset 0.10), and the bud
 (0.34 x 0.26 x 0.30 x radius). Neighbouring outer leaves overlap, so each
 rosette reads as one clump; the inner ring and bud close the centre. Outer
-reach 0.98 x radius, so every vertex stays inside the same sphere the 616
-clump filled and the 0.18 m clearance to neighbours and the trunk top is
-unchanged. Same bright green materials (`0x4fae3e` / `0x69c94d`, emissive
+reach 0.925 x radius, so every vertex stays inside the same sphere the 616
+clump filled; the clearance to neighbours and the trunk top is now about
+0.40 m (was 0.18 m). Same bright green materials (`0x4fae3e` / `0x69c94d`, emissive
 `0x1e5a16` x 0.32 / 0.40).
 
 **Triangle count (measured from the dumps, visible meshes).**
@@ -123,9 +125,11 @@ of `docs/qa/617/scan_after_all.txt`).
 | words | 253,966 -> 254,786 | 582 -> 582 | 113 -> 113 | **5 -> 5** |
 | falls | 254,290 -> 254,290 | 610 -> 610 | 123 -> 123 | **17 -> 17** |
 
-- Roof node pairs are the same in every zone. The cove tri drop (-996),
-  coplanar pair drift (grove -1, hollow -2) are moving non-puzzle props; every
-  puzzle node's coplanar and roof rows are unchanged.
+- Roof node pairs are the same in every zone. The cove tri and surface drift
+  (-996 tris, -3 surfaces) is dump-to-dump variance (the audit's cove 212,681
+  matches 616 block 3), not moving non-puzzle props; the coplanar pair drift
+  (grove -1, hollow -2) is moving non-puzzle props; every puzzle node's
+  coplanar and roof rows are unchanged.
 - Puzzle-node roof rows after, identical to before:
   - cove `Puzzle0Closed`: 1 row / 0.18 m (pocket-ring coral arm — below the bar);
   - grove `Puzzle0Closed`: 1 row / 0.17 m (bramble leaves — below the bar);
@@ -165,11 +169,12 @@ size).
 - `619b-sign-bridge` / `619a-sign-bridge` (the `170-09` free camera, 72 deg):
   before, the huge near "Cove" plate touched and covered the left edge of the
   "Letterleaf Grove" plate; after, the Cove plate sits clear to the left with a
-  visible gap and the Grove plate is unobstructed by it. In both, the Grove
-  second line ("Grove") is still partly crossed by the bridge gate's own
-  wooden crossbar and the top of the Cove plate ("Pebblecount") is above the
-  frame; that is the bridge gate in front of the Grove sign, not the Cove
-  sign, and it was not changed here.
+  visible gap and the Grove plate is unobstructed by it. In both, three parts
+  of the bridge gate in front still cross the Grove plate: the wooden crossbar
+  over "Grove", two hanging bars over "Letterleaf", and the gate post at the
+  right edge; the top of the Cove plate ("Pebblecount") is above the frame.
+  That is the bridge gate in front of the Grove sign, not the Cove sign, and it
+  was not changed here.
 - `619b-sign-lantern-player` / `619a-sign-lantern-player` (player eye height
   1.5 m, on the worn path at (-20.4, 2.0) beside the lit bridge lantern,
   looking at the arches): before, the Cove plate filled the top-left and its
@@ -181,6 +186,9 @@ size).
   and touched the frame top over "Pebblecount"; after, a clear gap between both
   plates and both full names read. The lit lantern is visible at the right of
   both after shots.
+- In the two readable sign stills (`619a-sign-lantern-player` and
+  `619a-sign-path-side`) the final "t" of "Pebblecount" touches the plate
+  border, and the frame top clips the plate's first line; both full names read.
 - `619b-cove-arc-close` / `619a-cove-arc-close` (player eye height close-up,
   left valve): before, the three arc ends are open square-cut pipe stubs
   standing clearly in front of the pale valve skin; after, the stubs are gone
@@ -201,7 +209,7 @@ size).
 - `619a-cove-lintel-side` (and the identical `619b-cove-lintel-side`): the
   post top meets the lintel bottom with no gap. The sawtooth edge in this
   close-up is the four hanging cone shells on the lintel and the six-sided
-  lintel end seen edge-on; the ridge arcs are about 1 m lower and are not in
+  lintel end seen edge-on; the ridge arcs are about 1.7 m lower and are not in
   this frame. This still did not change in 619 (nothing here was edited).
 - `619b-hollow-tree-crown` / `619a-hollow-tree-crown` (player height, 7.5 m):
   before, five rosettes of sharp pointed blades (star-shaped); after, five
@@ -216,10 +224,12 @@ size).
   reading as a leafy crown on the dark trunk in the warm Hollow light.
 
 **Not fixed / still open after 619 (seen in these stills):**
-- In the exact `170-09` bridge-deck camera the Grove plate's second line is
-  still partly crossed by the bridge gate's crossbar (the gate is in front,
-  not the Cove sign). From the player's path near the lantern both signs read
-  in full. Moving the gate or the Grove sign was not asked and not done.
+- In the exact `170-09` bridge-deck camera the Grove plate is still crossed by
+  three parts of the bridge gate in front: the wooden crossbar over "Grove",
+  two hanging bars over "Letterleaf", and the gate post at the right edge (the
+  gate is in front, not the Cove sign). From the player's path near the lantern
+  both signs read in full. Moving the gate or the Grove sign was not asked and
+  not done.
 - The Cove lintel side close-up still shows the hanging cone shells as a
   sawtooth edge under the lintel (by design; not a ridge arc).
 - The crown leaves are rounded but still visibly low-poly facets, not soft
@@ -230,7 +240,7 @@ size).
 - `docs/qa/616-puzzle-rows.md` §33, `617-cove-lintel-side` descriptor: was
   "lintel bottom meets the post top; no usable gap seen." Now states what the
   619 view shows: no gap, and the sawtooth edge is the hanging cone shells and
-  the six-sided lintel end, not a ridge arc (the ridges are 1 m lower).
+  the six-sided lintel end, not a ridge arc (the ridges are about 1.7 m lower).
 - `docs/qa/618-build-11.106.md` §9, `170-09` descriptor: the boot still's
   "read clean" clause now says the Cove name plate sat in front of the
   Letterleaf Grove plate (fixed in 619), instead of calling it clean.
@@ -248,13 +258,18 @@ size).
   with a mouse, gamepad or touch.
 - The full 124-entry gate was **not** re-run after 619. Only the fast guards
   above plus `qa_490_hub_guard` were run. A full gate is owed on the new HEAD.
-- The 170-09 bridge-deck view still does not show the Grove plate's second
-  line in full (bridge gate crossbar); the "both signs readable" proof comes
-  from the player-height lantern and path views.
+- The 170-09 bridge-deck view still does not show the Grove plate in full:
+  the bridge gate's crossbar crosses "Grove", two hanging bars cross
+  "Letterleaf", and the gate post stands over the right edge; the "both signs
+  readable" proof comes from the player-height lantern and path views.
 - The moved Cove arch was checked by the hub guard (sightline, bearing, name
   plate, depth, art meshes) and by the stills; no walk-through of the new path
-  end was done by hand. The trees/grass scatter changed only by the new path
-  point; empty ground around the arch was confirmed in the stills only.
+  end was done by hand. The trees/grass scatter re-rolled by RNG order from the
+  new path point (grass −16, flowers −17, 26 random outer trees, from the
+  audit's dump comparison); empty ground around the arch was confirmed in the
+  stills only.
+- The arc's middle bulge still stands about 8 cm off the valve skin; only the
+  ends enter the shell. The standoff was not re-measured after 619.
 - The ridge hooks use the existing 14-segment torus; the entry point into the
   shell is a small faceted wedge, not a modelled fillet. Frame cost was not
   measured after 619 (only the triangle counts above).
@@ -268,3 +283,37 @@ size).
   `docs/qa/619-look-nits.md`, the record wording above, `MISSION_STATE.md`.
 - `godot/VERSION` unchanged (`godot-alpha.11.75`), Desktop untouched, tree
   clean after commit, HEAD = origin.
+
+## 9. Commands used
+
+Helper scripts, by name: `godot/tools/qa/dump_458_geometry.gd` (geometry dump),
+`godot/tools/roof_scan_496.mjs` (15 mm scanner) and
+`godot/tools/qa/qa_619_stills.gd` (stills probe).
+
+```
+# geometry dump
+godot --headless --audio-driver Dummy --path godot \
+  --script res://tools/qa/dump_458_geometry.gd -- godot/build/qa/619-work/dump
+
+# scan at 15 mm, all six zones
+bun godot/tools/roof_scan_496.mjs godot/build/qa/619-work/dump \
+  docs/qa/619/scan_after.txt 15 cove,grove,hollow,peaks,words,falls
+
+# stills, windowed D3D12 1280x720 on the real GPU
+godot --path godot --audio-driver Dummy --resolution 1280x720 \
+  --script res://tools/qa/qa_619_stills.gd -- docs/qa/619/stills
+```
+
+`git status --porcelain` before the 619 edits (start `64d1b8f`): empty (clean).
+
+`git diff --numstat 64d1b8f fe33e3e -- src godot/world godot/tests godot/tools godot/assets`:
+
+```
+-        -        godot/assets/models/cove-puzzles.glb
+-        -        godot/assets/models/words-puzzles.glb
+133      0        godot/tools/qa/qa_619_stills.gd
+1        0        godot/tools/qa/qa_619_stills.gd.uid
+5        4        godot/world/adventure/content.json
+1        1        godot/world/meadow_world.gd
+37       11       src/world/puzzleArt.js
+```

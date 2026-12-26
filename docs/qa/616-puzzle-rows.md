@@ -1029,8 +1029,9 @@ Before stills: `docs/qa/616/stills-b3/616b3b-hollow-tree.png`,
   bottom meets the post top; no usable gap seen. (619 correction, from
   re-viewing the same still: the sawtooth edge in this close-up is the four
   hanging cone shells on the lintel and the six-sided lintel end seen
-  edge-on, not a ridge arc; the ridge arcs sit about 1 m lower and are not in
-  this frame. Nothing in this still changed in 619.)
+  edge-on, not a ridge arc; the ridge arcs sit about 1.7 m lower (arc top about
+  2.47 m, lintel bottom about 4.22 m) and are not in this frame. Nothing in
+  this still changed in 619.)
 - `617-cove-ridges-height` (player height, 3.8 m): the two valves' three arcs
   each stay on their own valve and end with a clear 6 cm gap at the seam; no
   arc crosses another. Reads as a deliberate paired fan design.
