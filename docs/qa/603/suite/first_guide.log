@@ -1,0 +1,189 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=7
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=335
+CACHE221 miss zone=meadow mem_mb=182.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=42
+PERF warm unhidden=49 of 1430 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=17.9 draws=143 prims=563242 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=11.7 draws=154 prims=567260 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=33
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=454
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=8.0
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=134
+PERF warm previews=89
+PERF warmup total=779
+PERF control total=854 veil=779 started=8137
+GUIDE495 VIEW window=(1280, 720) hud=(1152.0, 648.0) quality=low
+PASS: the child loads into Sunbeam Meadow
+PASS: fresh save starts with 0 of 3 sunbeams lit
+GUIDE495 STATE tag='load-in' view=(1152.0, 648.0) window=(1280, 720) active=true title='Sunbeam Meadow' objective='Free Mossy Puff from the sleepy vines' step='☀ 0 of 3 sunbeams lit' prompt='WASD Move • Mouse Look • Q: Leafwhisk tickles vines' card=[P: (18.0, 18.0), S: (407.0, 128.0)] prompt_rect=[P: (319.0, 505.0), S: (514.0, 38.0)] arrow_shown=true arrow_pos=(34.0, 296.0) arrow_angle_deg=-177.0 target_screen=(387.0, 314.0) target_on_screen=true card_draws=77
+PASS: load-in: guide card is drawn ('Sunbeam Meadow')
+PASS: load-in: objective line is present and names the first step ('Free Mossy Puff from the sleepy vines')
+PASS: load-in: step counter starts at the right value ('☀ 0 of 3 sunbeams lit')
+PASS: load-in: small prompt tells what to press ('WASD Move • Mouse Look • Q: Leafwhisk tickles vines')
+PASS: load-in: card is readable at (1152.0, 648.0) (407x128 px, title/objective/step >= 18 px)
+GUIDE495 SPEECH load-in busy=true voice_playing=true caption_card=true hint_text='' pending=true intro='["story-first-wick", "The first lantern is dark. Its wick hides in the Grove storybook."]'
+PASS: load-in: the new controls line waits behind the lantern/Moss speech instead of talking over it
+GUIDE495 MARKER tag='load-in' visible=true meshes=4/4 at=(-7.80,7.61,15.20) screen=(381.0, 155.0) on_screen=true behind=false over_beam=true
+PASS: load-in: the floating marker is visible with halo and shaft meshes (4/4)
+PASS: load-in: the first sunbeam marker projects on screen from the child's view ((381.0, 155.0))
+PASS: load-in: the marker sits over the current sunbeam
+GUIDE495 ARROW tag='load-in' target_world=(-7.80,1.19,15.20) camera=(0.85,2.50,34.00) dist=20.74 marker_screen=(387.0, 314.0) on_screen=true behind=false arrow_shown=true arrow_pos=(34.0, 296.0) arrow_angle_deg=-177.0 target_angle_deg=-177.0 position_angle_deg=-177.0 angle_err_deg=0.00 edge_gap_px=17.0 far_rule=11.0
+PASS: load-in: the guide card is active
+PASS: load-in: objective reads 'Free Mossy Puff from the sleepy vines' (got 'Free Mossy Puff from the sleepy vines')
+PASS: load-in: step counter reads '☀ 0 of 3 sunbeams lit' (got '☀ 0 of 3 sunbeams lit')
+PASS: load-in: the small guide prompt is present ('WASD Move • Mouse Look • Q: Leafwhisk tickles vines')
+PASS: load-in: the edge arrow is shown (target 20.74 m away, far rule 11.0 m, on_screen=true)
+PASS: load-in: the edge arrow points at the target (arrow -177.0 deg, target -177.0 deg, error 0.00 deg)
+PASS: load-in: the edge arrow is inside the view at [P: (17.0, 278.5262), S: (34.0, 34.0)]
+PASS: load-in: the edge arrow sits at the screen edge (17.0 px gap, pos (34.0, 296.0))
+PASS: load-in: the edge arrow is clear of the reticle
+PASS: load-in: the HUD edge arrow reads the same marker target as the guard (screen delta 0.00 px)
+PASS: load-in: the marker is on screen or the edge arrow points to it
+GUIDE495 LAYOUT tag='1280x720 window canvas' view=(1152.0, 648.0) touch=false card=[P: (18.0, 18.0), S: (407.0, 128.0)] prompt=[P: (319.0, 505.0), S: (514.0, 38.0)] arrow=[P: (17.0, 278.5262), S: (34.0, 34.0)] safe=[P: (52.0, 177.0), S: (1048.0, 339.0)] title_px=23 objective_px=22 step_px=20 prompt_px=20 covered=9.8% inside=true reticle_clear=true apart=true center_clear=true
+PASS: 1280x720 window canvas: the guide card, prompt and edge arrow fit inside the view
+PASS: 1280x720 window canvas: no guide piece covers the centre reticle (clear radius 26 px)
+PASS: 1280x720 window canvas: the guide card, prompt and edge arrow do not overlap each other
+PASS: 1280x720 window canvas: the guide covers 9.8% of the view (limit 16%)
+PASS: 1280x720 window canvas: the guide leaves the central view band clear
+PASS: 1280x720 window canvas: guide text is at least 18 px (objective 22, step 20, prompt 20)
+GUIDE495 LAYOUT tag='handheld 960x540' view=(960.0, 540.0) touch=true card=[P: (18.0, 18.0), S: (390.0, 122.0)] prompt=[P: (18.0, 150.0), S: (514.0, 38.0)] arrow=[P: (17.0, 229.5695), S: (34.0, 34.0)] safe=[P: (52.0, 171.0), S: (856.0, 119.0)] title_px=22 objective_px=21 step_px=19 prompt_px=20 covered=13.2% inside=true reticle_clear=true apart=true center_clear=true
+PASS: handheld 960x540: the guide card, prompt and edge arrow fit inside the view
+PASS: handheld 960x540: no guide piece covers the centre reticle (clear radius 26 px)
+PASS: handheld 960x540: the guide card, prompt and edge arrow do not overlap each other
+PASS: handheld 960x540: the guide covers 13.2% of the view (limit 16%)
+PASS: handheld 960x540: the guide leaves the central view band clear
+PASS: handheld 960x540: guide text is at least 18 px (objective 21, step 19, prompt 20)
+ROUTE_RUN reset
+GUIDE495 HINT wait_s=11.75 speech_busy=false hint_text='Move with WASD, look with the mouse, and click to fire at the sunbeam!' caption_card=false prompt='WASD Move • Mouse Look • Q: Leafwhisk tickles vines' story_flag=true
+PASS: the existing load-in speech finishes instead of being cut or looped (quiet after 11.75 s)
+PASS: after the lantern/Moss speech is quiet, the one-time controls line shows: 'Move with WASD, look with the mouse, and click to fire at the sunbeam!' (got 'Move with WASD, look with the mouse, and click to fire at the sunbeam!')
+PASS: the small guide prompt stays on screen after the one-time line
+PERF opening_found total=2.3 tree=0.1 nav=0.0 line=1.7 status=0.5
+GUIDE495 STATE tag='after-first' view=(1152.0, 648.0) window=(1280, 720) active=true title='Sunbeam Meadow' objective='Catch the floating sunbeam' step='☀ 1 of 3 sunbeams lit' prompt='WASD Move • Mouse Look • Space: jump' card=[P: (18.0, 18.0), S: (307.0, 128.0)] prompt_rect=[P: (377.0, 505.0), S: (398.0, 38.0)] arrow_shown=true arrow_pos=(1118.0, 80.0) arrow_angle_deg=-24.3 target_screen=(703.0, 267.0) target_on_screen=true card_draws=1018
+GUIDE495 ARROW tag='after-first' target_world=(5.60,3.20,13.20) camera=(0.85,2.50,34.00) dist=21.35 marker_screen=(703.0, 267.0) on_screen=true behind=false arrow_shown=true arrow_pos=(1118.0, 80.0) arrow_angle_deg=-24.3 target_angle_deg=-24.3 position_angle_deg=-24.3 angle_err_deg=0.00 edge_gap_px=17.0 far_rule=11.0
+PASS: after-first: the guide card is active
+PASS: after-first: objective reads 'Catch the floating sunbeam' (got 'Catch the floating sunbeam')
+PASS: after-first: step counter reads '☀ 1 of 3 sunbeams lit' (got '☀ 1 of 3 sunbeams lit')
+PASS: after-first: the small guide prompt is present ('WASD Move • Mouse Look • Space: jump')
+PASS: after-first: the edge arrow is shown (target 21.35 m away, far rule 11.0 m, on_screen=true)
+PASS: after-first: the edge arrow points at the target (arrow -24.3 deg, target -24.3 deg, error 0.00 deg)
+PASS: after-first: the edge arrow is inside the view at [P: (1101.0, 62.79262), S: (34.0, 34.0)]
+PASS: after-first: the edge arrow sits at the screen edge (17.0 px gap, pos (1118.0, 80.0))
+PASS: after-first: the edge arrow is clear of the reticle
+GUIDE495 LAYOUT tag='after-first handheld 960x540' view=(960.0, 540.0) touch=true card=[P: (18.0, 18.0), S: (293.0, 122.0)] prompt=[P: (18.0, 150.0), S: (398.0, 38.0)] arrow=[P: (909.0, 52.04706), S: (34.0, 34.0)] safe=[P: (52.0, 171.0), S: (856.0, 119.0)] title_px=22 objective_px=21 step_px=19 prompt_px=20 covered=10.0% inside=true reticle_clear=true apart=true center_clear=true
+PASS: after-first handheld 960x540: the guide card, prompt and edge arrow fit inside the view
+PASS: after-first handheld 960x540: no guide piece covers the centre reticle (clear radius 26 px)
+PASS: after-first handheld 960x540: the guide card, prompt and edge arrow do not overlap each other
+PASS: after-first handheld 960x540: the guide covers 10.0% of the view (limit 16%)
+PASS: after-first handheld 960x540: the guide leaves the central view band clear
+PASS: after-first handheld 960x540: guide text is at least 18 px (objective 21, step 19, prompt 20)
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-one-21bd69ea
+PERF opening_found total=4.6 tree=0.1 nav=0.0 line=4.2 status=0.3
+GUIDE495 STATE tag='after-second' view=(1152.0, 648.0) window=(1280, 720) active=true title='Sunbeam Meadow' objective='Look up and zap the golden bud' step='☀ 2 of 3 sunbeams lit' prompt='WASD Move • Mouse Look • Click: zap bud' card=[P: (18.0, 18.0), S: (349.0, 128.0)] prompt_rect=[P: (370.0, 505.0), S: (412.0, 38.0)] arrow_shown=true arrow_pos=(583.0, 34.0) arrow_angle_deg=-88.6 target_screen=(583.0, 47.0) target_on_screen=true card_draws=1105
+GUIDE495 ARROW tag='after-second' target_world=(0.00,17.01,4.00) camera=(0.85,2.50,34.00) dist=33.34 marker_screen=(583.0, 47.0) on_screen=true behind=false arrow_shown=true arrow_pos=(583.0, 34.0) arrow_angle_deg=-88.6 target_angle_deg=-88.6 position_angle_deg=-88.6 angle_err_deg=0.00 edge_gap_px=17.0 far_rule=11.0
+PASS: after-second: the guide card is active
+PASS: after-second: objective reads 'Look up and zap the golden bud' (got 'Look up and zap the golden bud')
+PASS: after-second: step counter reads '☀ 2 of 3 sunbeams lit' (got '☀ 2 of 3 sunbeams lit')
+PASS: after-second: the small guide prompt is present ('WASD Move • Mouse Look • Click: zap bud')
+PASS: after-second: the edge arrow is shown (target 33.34 m away, far rule 11.0 m, on_screen=true)
+PASS: after-second: the edge arrow points at the target (arrow -88.6 deg, target -88.6 deg, error 0.00 deg)
+PASS: after-second: the edge arrow is inside the view at [P: (566.1828, 17.0), S: (34.0, 34.0)]
+PASS: after-second: the edge arrow sits at the screen edge (17.0 px gap, pos (583.0, 34.0))
+PASS: after-second: the edge arrow is clear of the reticle
+GUIDE495 LAYOUT tag='after-second handheld 960x540' view=(960.0, 540.0) touch=true card=[P: (18.0, 18.0), S: (336.0, 122.0)] prompt=[P: (18.0, 150.0), S: (412.0, 38.0)] arrow=[P: (468.8453, 17.0), S: (34.0, 34.0)] safe=[P: (52.0, 171.0), S: (856.0, 119.0)] title_px=22 objective_px=21 step_px=19 prompt_px=20 covered=11.2% inside=true reticle_clear=true apart=true center_clear=true
+PASS: after-second handheld 960x540: the guide card, prompt and edge arrow fit inside the view
+PASS: after-second handheld 960x540: no guide piece covers the centre reticle (clear radius 26 px)
+PASS: after-second handheld 960x540: the guide card, prompt and edge arrow do not overlap each other
+PASS: after-second handheld 960x540: the guide covers 11.2% of the view (limit 16%)
+PASS: after-second handheld 960x540: the guide leaves the central view band clear
+PASS: after-second handheld 960x540: guide text is at least 18 px (objective 21, step 19, prompt 20)
+GUIDE495 ARCH before-third grove_locked=true words_locked=true opening_ready=false
+PASS: before the third sunbeam, the land arches are still locked
+SPEECH388 drop clip=opening-two-8bf026f4 playing=opening-one-21bd69ea why=story_waits
+SPEECH388 park clip=opening-three-addf58c5 playing=opening-one-21bd69ea
+PERF opening_found total=3.2 tree=0.1 nav=0.0 line=2.2 status=0.9
+SPEECH388 drop clip=opening-three-addf58c5 playing=opening-one-21bd69ea why=story_waits
+SPEECH388 park clip=opening-grove-c5a4a514 playing=opening-one-21bd69ea
+PERF opening_complete total=4.2 tree=0.1 cheer=0.7 line=2.0 visibility=1.4 bloom=0.0
+GUIDE495 STATE tag='after-third' view=(1152.0, 648.0) window=(1280, 720) active=true title='Sunbeam Meadow' objective='The lands are open! Follow an arch' step='☀ 3 of 3 sunbeams lit' prompt='Walk through the Grove arch' card=[P: (18.0, 18.0), S: (378.0, 128.0)] prompt_rect=[P: (434.5, 505.0), S: (283.0, 38.0)] arrow_shown=true arrow_pos=(34.0, 266.0) arrow_angle_deg=-173.9 target_screen=(317.0, 296.0) target_on_screen=true card_draws=1114
+GUIDE495 ARCH after-third opening_ready=true grove_locked=false words_locked=false grove_thicket=false words_thicket=false target_dist_to_grove=0.00
+GUIDE495 ARROW tag='after-third' target_world=(-30.00,0.98,-16.00) camera=(0.85,2.50,34.00) dist=58.77 marker_screen=(317.0, 296.0) on_screen=true behind=false arrow_shown=true arrow_pos=(34.0, 266.0) arrow_angle_deg=-173.9 target_angle_deg=-173.9 position_angle_deg=-173.9 angle_err_deg=0.00 edge_gap_px=17.0 far_rule=11.0
+PASS: after-third: the guide card is active
+PASS: after-third: objective reads 'The lands are open! Follow an arch' (got 'The lands are open! Follow an arch')
+PASS: after-third: step counter reads '☀ 3 of 3 sunbeams lit' (got '☀ 3 of 3 sunbeams lit')
+PASS: after-third: the small guide prompt is present ('Walk through the Grove arch')
+PASS: after-third: the edge arrow is shown (target 58.77 m away, far rule 11.0 m, on_screen=true)
+PASS: after-third: the edge arrow points at the target (arrow -173.9 deg, target -173.9 deg, error 0.00 deg)
+PASS: after-third: the edge arrow is inside the view at [P: (17.0, 248.8559), S: (34.0, 34.0)]
+PASS: after-third: the edge arrow sits at the screen edge (17.0 px gap, pos (34.0, 266.0))
+PASS: after-third: the edge arrow is clear of the reticle
+PASS: after the third sunbeam, the land arches open
+PASS: after the third sunbeam, the edge arrow moves to the first land arch (Grove, 0.00 m from target)
+PASS: after the third sunbeam, the Grove arch is in view from the load-in
+GUIDE495 LAYOUT tag='after-third handheld 960x540' view=(960.0, 540.0) touch=true card=[P: (18.0, 18.0), S: (362.0, 122.0)] prompt=[P: (18.0, 150.0), S: (283.0, 38.0)] arrow=[P: (17.0, 205.1545), S: (34.0, 34.0)] safe=[P: (52.0, 171.0), S: (856.0, 119.0)] title_px=22 objective_px=21 step_px=19 prompt_px=20 covered=10.8% inside=true reticle_clear=true apart=true center_clear=true
+PASS: after-third handheld 960x540: the guide card, prompt and edge arrow fit inside the view
+PASS: after-third handheld 960x540: no guide piece covers the centre reticle (clear radius 26 px)
+PASS: after-third handheld 960x540: the guide card, prompt and edge arrow do not overlap each other
+PASS: after-third handheld 960x540: the guide covers 10.8% of the view (limit 16%)
+PASS: after-third handheld 960x540: the guide leaves the central view band clear
+PASS: after-third handheld 960x540: guide text is at least 18 px (objective 21, step 19, prompt 20)
+GUIDE495 LANDS_LINE wait_s=6.25 speech_busy=false hint_text='The lands are open! Follow an arch to a new land.' caption='The Grove Arch is awake! Walk through when you are ready.' objective='The lands are open! Follow an arch' prompt='Walk through the Grove arch'
+PASS: after the third sunbeam speech is quiet, the lands-open line shows: 'The lands are open! Follow an arch to a new land.' (got 'The lands are open! Follow an arch to a new land.')
+PASS: the guide card still says the lands are open and 3 of 3 after the line
+GUIDE495 DONE view=(1152.0, 648.0) checks=89 failures=0
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_495_first_guide: 89 check(s), 0 failure(s), 30 s

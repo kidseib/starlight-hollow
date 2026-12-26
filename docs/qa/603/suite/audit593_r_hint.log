@@ -1,0 +1,123 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+StageDressing: Puzzle0Closed replaced 1 plate(s)
+StageDressing: Puzzle0Open replaced 1 plate(s)
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 49 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 138 source mesh(es) -> 36 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=5
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=40
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=298
+StaticGeometryBatch: @Node3D@2467 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@2564 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@2569 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@2574 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@2579 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@2654 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@2655 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@2665 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@2730 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@2733 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@2745 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@2771 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@2772 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@2817 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=210.7
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+QA: Play button signal fallback
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PASS: Play button leaves the title screen
+PERF warm audio=9
+PERF warm unhidden=83 of 3387 radius=8
+PERF warm unhide=16
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+PERF warm turn_pose yaw=-0.61 ms=44.0 draws=103 prims=413972 variants=6 meshes_facing=26 keys=[[17, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [1, "std:shade1,trans0,cull2,depth0:fmt34896613399"]]
+PERF warm turn_pose yaw=0.61 ms=27.3 draws=177 prims=421988 variants=7 meshes_facing=27 keys=[[17, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [3, "std:shade0,trans1,cull2,depth0,billboard2:fmt0"], [3, "std:shade0,trans1,cull2,depth0:fmt0"], [1, "std:shade1,trans0,cull2,depth0:fmt34896613399"]]
+PERF warm turn=75
+PERF warm ring_points=2 of 34 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=12 of 12 sizes={ 42: 8, 66: 1, 37: 1, 19: 1, 16: 1 }
+PERF warm labels=387
+PERF warm sprites_detail copies=0 of 55 tex_px=0 draws=273 ms=8.0
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=137
+PERF warm previews=68
+PERF warmup total=711
+PERF control total=716 veil=711 started=11561
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 24.0)
+PASS: 593 R: the Grove fixture loads
+PASS: 593 R: the channel is quiet before the Listen test
+P593 R_FIRST caption='Explore this island. Find a glowing sign, listen to Honey, and zap your answer.' playing=1 queued=1 spot=(0.0, 0.014985, 24.0)
+PASS: 593 R: the first R plays the guide clip once (1)
+PASS: 593 R: the first R shows the guide line ('Explore this island. Find a glowing sign, listen to Honey, and zap your answer.')
+P593 R_SECOND caption='Explore this island. Find a glowing sign, listen to Honey, and zap your answer.' playing=1 queued=1 gap_ms=1200
+PASS: 593 R: the second R inside the hold does not restart the same guide clip (old: 2, now 1)
+PASS: 593 R: the second R does not queue the same guide clip again (old: 2, now 1)
+PASS: 593 R: the guide caption stays on screen after the capped second R ('Explore this island. Find a glowing sign, listen to Honey, and zap your answer.')
+PASS: 593 R: S is rescued beside its Letterling ('grove-letter-s')
+P593 R_DONE caption='Place the letter S in the Sun Arch first.' carrying='grove-letter-s'
+PASS: 593 R: R at the completed letter S gives the next useful hint ('Place the letter S in the Sun Arch first.')
+PASS: 593 R: R at the completed letter S is not the same guide line ('Place the letter S in the Sun Arch first.')
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_593_r_hint: 11 check(s), 0 failure(s), 16 s

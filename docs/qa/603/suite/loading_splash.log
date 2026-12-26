@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PASS engine boot picture is the splash night sky (got res://assets/loading_splash_sky.png)
+PASS boot picture file exists
+PASS boot picture is small (960x540)
+PASS title constant is "Starlight Hollow: A Learning Adventure"
+PASS lead line exists (what the child will do)
+PASS loading hint text exists (Gathering starlight)
+PASS title, lead, hint and tip fit with real fonts at 16:9, 16:10, 4:3 and small windows (16:9=ok 16:10=ok 4:3=ok small 16:9=ok small window 800x450=ok small 4:3=ok)
+PASS the tip rotates between launches (Tip: look up — some lights wait above the path. -> Tip: a lit lantern opens the way to other lands.)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=360
+CACHE221 miss zone=meadow mem_mb=182.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PASS splash present at launch: LoadingSplash on FirstViewWarmupVeil
+PASS splash is seen at launch (clock 0.00 s after it appeared)
+PASS splash title reads the full game title
+PASS splash carry a loading hint
+PASS splash carries the lead line
+PASS splash carries a rotating tip (Tip: there is no hurry here. Take your time.)
+PASS splash covers the window (1152x648)
+PERF warm audio=59
+PERF warm unhidden=47 of 1428 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=25.9 draws=143 prims=563250 variants=2 meshes_facing=11 keys=[[9, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=13.5 draws=154 prims=567268 variants=3 meshes_facing=13 keys=[[10, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=43
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=4
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=422
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=139 ms=7.7
+PERF warm sprites=0
+PERF warm sprites=18
+PERF warm hud=125
+PERF warm previews=120
+PASS foreground fades in over the night sky (appear 0.00 at first sight -> 1.00)
+PASS loading hint follows the real load (warm stage pips advanced)
+PASS splash stayed up through the load (26 frames watched)
+PASS splash starts its fade-out when the warm-up sweep ends
+PERF warmup total=808
+PERF control total=4504 veil=808 started=8113
+PASS splash and veil are gone once the game is ready
+PASS fade-out moves alpha down over 44 samples (1.00 -> 0.00)
+PASS fade-out into the first game frame lasts about 0.6 s (measured 639 ms)
+PASS the warm-up finished and the child has the game after the splash fades
+QA_494_SPLASH frames=26 draws=26 draw_usec_avg=1935.0 draw_usec_max=6203 fade_out_ms=639 clock_at_fade=0.81 mid_shot=true parts_avg_usec: sky=16 stars=588 hills=35 tree=384 motes=417 progress=430 words=50 stills=C:/Users/error/freebuff/projects/StarlightHollow/godot/build/qa/494
+QA qa_494_loading_splash: 23 check(s), 0 failure(s), 11 s
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
